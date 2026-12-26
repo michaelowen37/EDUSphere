@@ -20431,64 +20431,81 @@ function GRADE1_SHAPES_MODULES() { return [
     id: 'flat-shapes-1',
     order: 1,
     title: 'Flat shapes',
-    tagline: 'Rhombus, hexagon, and what makes a shape',
+    tagline: 'Rhombus, hexagon, and two shape clubs',
     requires: ['shapes'],
     lesson: {
-      // Full standard from the start (pass KY): sides and vertices as the words that name a shape (TEKS 1.6D, formal
-      // geometric language), the rhombus and the hexagon beside the four kindergarten shapes, a square as a special rectangle
-      // and a special rhombus, what defines a shape and what does not (1.6B), stretched and turned shapes that keep their
-      // names (1.6A), and sorting by the number of sides, which every question kind asks.
+      // Rebuilt (pass QV, engineer E3, reader G1A's row 1 and M1). In plain terms: kindergarten proved a circle, a triangle, a square and a rectangle by
+      // counting. Here counting comes first and is not enough: six sides make a hexagon however it is bent, and four sides send a child on to how
+      // long the sides are and to the corners. The one new idea is the two clubs, one for square corners and one for matching sides, so a child can
+      // see why a square is a rectangle and a rhombus at once. Every shape is drawn from its own corner points (kind geo, QVE3_SHAPES).
       prose: true,
-      paragraphs: ['Shapes are told apart by their sides and their corners. A side is a straight edge. A corner is where two sides meet, and in math a corner is called a **vertex**, with more than one called **vertices**. A triangle has three straight sides and three vertices. A rectangle has four straight sides, four vertices and four square corners, with its opposite sides the same length, and a square is a special rectangle whose four sides are all the same length.', 'Two shapes are new this year. A **rhombus** has four straight sides that are all the same length, and it leans, so its corners are not square corners. Many people call it a diamond, and you can see rhombuses in the diamond pattern on an argyle sweater. A square is a special rhombus too, one that stands up straight with four square corners, so turn a square onto its corner and it is still a square. A **hexagon** has six straight sides and six vertices, the shape of the cells in a honeycomb. A circle has no straight sides and no vertices at all.', 'What makes a shape a shape is its number of sides and its number of vertices. Those are the attributes that define it. Its color, its size and which way it turns do not, so a tall thin triangle is still a triangle, a red hexagon and a green hexagon are both hexagons, a tiny square and a huge square are both squares, and a triangle that points down is still a triangle. A stretched-out hexagon is still a hexagon, because it still has six straight sides. To sort shapes, count the sides. Every shape with four sides goes together, the squares, the rectangles and the rhombuses, and every shape with three sides is a triangle.'],
-      keyIdea: 'A shape is named by its number of sides and vertices, never by its color, its size or which way it turns. A rhombus has four equal sides, and a hexagon has six sides.',
-      example: { kind: 'pair', a: { kind: 'shape', name: 'rhombus' }, b: { kind: 'shape', name: 'hexagon' }, caption: 'A rhombus, with four sides all the same length, and a hexagon, with six sides.' },
+      paragraphs: ['A side is a straight edge, and a corner is where two sides meet. In math a corner is called a **vertex**, and two or more are called **vertices**. To name a shape, count its sides first. Six straight sides and six vertices make a **hexagon**, like the cells of a honeycomb. A hexagon can be long, or lopsided, or shaped like a letter L. If it has six straight sides, it is a hexagon.', 'Four sides need a second look, at how long the sides are and at the corners. A **rhombus** has four sides that are all the same length, and many people call it a diamond. A leaning shape with two long sides and two short sides is not a rhombus.', 'Think of two clubs. The rectangle club asks for four sides and four square corners. The rhombus club asks for four sides that are all the same length. A square gets in both, so it is a special rectangle and a special rhombus, even when it stands on one corner. A long rectangle gets in just the first club, and a leaning rhombus gets in just the second.', 'What makes a shape a shape is its sides and its corners: how many there are, whether the sides are the same length, and whether the corners are square. A tall, thin triangle is still a triangle.'],
+      keyIdea: 'A shape is named by its sides and its corners, never by its color, its size or which way it turns. A rhombus has four sides all the same length, and a hexagon has six sides.',
+      example: { kind: 'geo', show: 's.rhombus.plain+s.hex.plain', caption: 'A rhombus, with four sides all the same length, and a hexagon, with six sides.' },
       // Real things beside the new shapes (pass KY): each line shows the drawn shape now, and its painting joins it once it comes.
-      pictures: [{ serial: 'P79', alt: 'The diamond pattern on an argyle sweater beside a rhombus', step: 3 }, { serial: 'P80', alt: 'A honeycomb beside a hexagon', step: 5 }],
+      pictures: [{ serial: 'P79', alt: 'The diamond pattern on an argyle sweater beside a rhombus', step: 7 }, { serial: 'P80', alt: 'A honeycomb beside a hexagon', step: 2 }],
       script: [
-        { say: 'A triangle has three straight sides and three corners. In math, a corner is called a vertex, and more than one are called vertices. Count the vertices of this triangle with me. One, two, three.', show: { kind: 'shape', name: 'triangle' } },
-        { say: 'A rectangle has four straight sides and four vertices. Every corner of a rectangle is a square corner, and its opposite sides are the same length.', show: { kind: 'shape', name: 'rectangle' } },
-        { say: 'A square is a special rectangle. It has four square corners too, and all four of its sides are the same length.', show: { kind: 'shape', name: 'square' } },
-        { say: 'This is a rhombus. It has four straight sides that are all the same length, and it leans, so its corners are not square corners. Many people call it a diamond, and you can see rhombuses in the diamond pattern on an argyle sweater.', show: { kind: 'shape', name: 'rhombus' } },
-        { say: 'A square is a special rhombus too. Its four sides are all the same length, and it stands up straight with square corners. Turn a square so it stands on a corner, and it is still a square.', show: { kind: 'shape', name: 'square', variant: 'turned' } },
-        { say: 'A hexagon has six straight sides and six vertices. The cells of a honeycomb are hexagons. Count the sides with me. One, two, three, four, five, six.', show: { kind: 'shape', name: 'hexagon' } },
-        { say: 'A circle is round. It has no straight sides and no vertices at all.', show: { kind: 'shape', name: 'circle' } },
-        { say: 'What makes a shape a shape? Its number of sides and its number of vertices. This tall, thin triangle still has three sides and three vertices, so it is still a triangle.', show: { kind: 'shape', name: 'triangle', variant: 'thin' } },
-        { say: 'Its color does not change a shape. A red hexagon and a green hexagon are both hexagons, because each one has six sides.', show: { kind: 'pair', a: { kind: 'item', shape: 'hexagon', colour: 'red' }, b: { kind: 'item', shape: 'hexagon', colour: 'green' } } },
-        { say: 'Its size does not change a shape either. A small square and a big square are both squares, with four equal sides and four square corners.', show: { kind: 'pair', a: { kind: 'shape', name: 'square', size: 'small' }, b: { kind: 'shape', name: 'square', size: 'big' } } },
-        { say: 'Which way it turns does not change a shape. This triangle points down, and it is still a triangle, with three sides and three vertices.', show: { kind: 'shape', name: 'triangle', variant: 'turned' } },
-        { say: 'A shape does not have to look neat to keep its name. This long hexagon is stretched out, but it still has six straight sides and six vertices, so it is a hexagon.', show: { kind: 'shape', name: 'hexagon', variant: 'long' } },
-        { say: 'To sort shapes, count the sides. Every shape with four sides goes together, the squares, the rectangles and the rhombuses. Every shape with three sides is a triangle.', show: { kind: 'pair', a: { kind: 'shape', name: 'rectangle' }, b: { kind: 'shape', name: 'rhombus', variant: 'leaning' } } },
+        { say: 'A side is straight, and a corner is where two sides meet. In math, a corner is called a vertex, and two or more are called vertices. This triangle has three sides and three vertices.', show: { kind: 'geo', show: 'v.tri.plain' } },
+        { say: 'To name a shape, count its sides first. One, two, three, four, five, six! A shape with six straight sides is a hexagon.', show: { kind: 'geo', show: 'n.hex.plain' } },
+        { say: 'A honeycomb is full of hexagons. They fit side by side, with no gaps between them.', show: { kind: 'geo', show: 'comb' } },
+        { say: 'How many vertices does this shape have? Start at the top, and touch each corner once. One, two, three, four, five, six. A hexagon has six vertices to match its six sides.', show: { kind: 'geo', show: 'v.hex.turned' } },
+        { say: 'A hexagon can be long, or lopsided, or look like a letter L. Count the sides of each one. Six, six, and six! All three are hexagons.', show: { kind: 'geo', show: 's.hex.long+s.hex.crooked+s.hex.ell' } },
+        { say: 'Which one is a hexagon? The first shape looks like a house, and it has only five sides. The second one has six sides, so that one is the hexagon.', show: { kind: 'geo', show: 's.pent.house+s.hex.plain' } },
+        { say: 'When a shape has four sides, counting is not enough. Look at how long the sides are, and look at the corners.', show: { kind: 'geo', show: 's.rect.plain+s.quad.crooked' } },
+        { say: 'This is a rhombus. It has four sides, and they are all the same length. Many people call it a diamond, and you can find one on an argyle sweater.', show: { kind: 'geo', show: 's.rhombus.plain' } },
+        { say: 'Which one is a rhombus? Both shapes lean. The first one has two long sides and two short sides, so it is not a rhombus. The second one has four sides the same length, so it is.', show: { kind: 'geo', show: 's.para.plain+s.rhombus.leaning' } },
+        { say: 'Now think of two shape clubs. To get in the rectangle club, a shape needs four sides and four square corners.', show: { kind: 'geo', show: 'club.rectangle' } },
+        { say: 'To get in the rhombus club, a shape needs four sides that are all the same length.', show: { kind: 'geo', show: 'club.rhombus' } },
+        { say: 'Here comes a square. Which club can it get in? It has four square corners, so the rectangle club says yes. All four sides are the same length, so the rhombus club says yes. It gets in both clubs!', show: { kind: 'geo', show: 'club.rectangle+s.square.plain+club.rhombus' } },
+        { say: 'So a square is a special rectangle, and it is a special rhombus too. Stand it on one corner, and it is still in both clubs.', show: { kind: 'geo', show: 's.square.plain+s.square.turned' } },
+        { say: 'This long rectangle gets in just the rectangle club. This rhombus gets in just the rhombus club. The last shape is crooked, so it gets in neither club.', show: { kind: 'geo', show: 's.rect.plain+s.rhombus.wide+s.quad.crooked' } },
+        { say: 'What makes a shape a shape? Look at its sides and its corners. This tall, thin triangle is closed, with three straight sides and three vertices, so it is still a triangle.', show: { kind: 'geo', show: 's.tri.thin' } },
+        { say: 'The first three shapes belong together by their sides. Which one belongs with them? The last one does, because it has four sides too, even if it looks odd.', show: { kind: 'geo', show: 's.square.plain.b+s.para.plain.b+s.trap.plain.b+s.quad.dart.y' } },
+        { say: 'Two of these are the same kind of shape. Which one is different? The middle one has five sides. The other two have six sides, so they are both hexagons.', show: { kind: 'geo', show: 's.hex.long+s.pent.plain+s.hex.turned' } },
+        { say: 'Now you try with a grown-up. Find a shape near you with four sides. Which club can it get in, and how do you know?', show: { kind: 'geo', show: 'club.rectangle+club.rhombus' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.6A (classify and sort regular and irregular two-dimensional shapes based on attributes using informal geometric language), 1.6B (distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes that do not define the shape) and 1.6D (identify two-dimensional shapes, including circles, triangles, rectangles, and squares, as special rectangles, rhombuses, and hexagons and describe their attributes using formal geometric language), and Common Core 1.G.A.1 (distinguish between defining attributes (e.g., triangles are closed and three-sided) versus non-defining attributes (e.g., color, orientation, overall size); build and draw shapes to possess defining attributes).'],
-    generators: ['f1-name', 'f1-tap', 'f1-sides', 'f1-vertices', 'f1-still', 'f1-what-counts', 'f1-tap-by-sides', 'f1-odd-one-out', 'f1-special'],
+    sources: ['Aligned with Texas TEKS 1.6A in part (classify and sort regular and irregular two-dimensional shapes based on attributes using informal geometric language; this lesson teaches sorting them by how many sides they have, how long the sides are and whether the corners are square, and leaves out a child telling the sorting in words of their own, which its last line starts with a grown-up) and 1.6D in part (identify two-dimensional shapes, including circles, triangles, rectangles, and squares, as special rectangles, rhombuses, and hexagons and describe their attributes using formal geometric language; this lesson teaches triangles, rectangles, squares, rhombuses and hexagons, and leaves out circles, which kindergarten\'s Shapes teaches), and Common Core 1.G.A.1 in part (distinguish between defining attributes (e.g., triangles are closed and three-sided) versus non-defining attributes (e.g., color, orientation, overall size); build and draw shapes to possess defining attributes; this lesson teaches the sides and corners that name a shape, and leaves out color and size, and building and drawing, which Drawing shapes teaches).'],
+    generators: ['qve3-which', 'qve3-vertices', 'qve3-belongs', 'qve3-club', 'qve3-odd'],
   },
   {
     id: 'drawing-shapes',
     order: 2,
     title: 'Drawing shapes',
-    tagline: 'Six shapes, corner by corner',
+    tagline: 'Keep the rule, and the rest is yours',
     requires: ['flat-shapes-1'],
     needsTouch: true,
     lesson: {
-      // Full standard from the start (pass KY, TEKS 1.6C, create two-dimensional figures): all six shapes are traced in the
-      // script, each said the way TRACE_LETTERS draws it, so every shape the questions ask for is drawn first. Its corners are counted
-      // with the one at the dot, as kindergarten's Tracing shapes counts them since pass QQ (reader RQ5's S7).
+      // Rebuilt (pass QV, engineer E3, reader G1A's row 2). In plain terms: the lesson was six traces. Now tracing is one kind of question among five, a
+      // rhombus or a hexagon most of the time, and the new idea is that a shape has a rule, closed, with this many straight sides, while its color, its
+      // size and the way it leans on the page are the child's own. So a child finds what went wrong with a drawing, ends a line that is not closed,
+      // picks the drawing that keeps a rule, and tells which change makes a new shape. The corners of a trace are counted with the one at the dot.
       prose: true,
-      paragraphs: ['A shape is a line that comes back to where it started, turning at every vertex. To draw one, start at the dot, keep your finger on the screen, and go all the way around until you are back at the dot. A circle curves the whole way around with no corners. Count every corner, and the one at the dot too. A triangle has three corners, a square and a rectangle have four square corners, a rhombus has four slanted corners, and a hexagon has six.', 'Go slowly, and stop at every corner before you turn. If the line stops early, the shape has a gap and is not finished, and a shape with a gap is not a shape at all.'],
-      keyIdea: 'Start at the dot, turn at every corner, and come all the way back to the dot.',
+      paragraphs: ['Every shape has a rule. A triangle\'s rule is three straight sides, all closed up. **Closed** means the line comes all the way back to where it started. Keep the rule, and the rest is up to you.', 'To draw a shape, start at the dot, keep your finger on the screen, and go all the way around until you are back at the dot. A circle curves the whole way with no corners. A triangle has three corners, a square and a rectangle have four square corners, a rhombus has four, and a hexagon has six, counting the one at the dot.', 'If a drawing goes wrong, look for four things. Is there a gap? Is a side curved? Are there too few sides, or too many? A side that bends has turned into two sides.', 'Paint a square red, make it bigger or turn it around, and it is still a square. Cut off one corner and it has five sides, so it is a new shape.'],
+      keyIdea: 'A shape keeps its rule: it is closed, and it has the right number of straight sides. Its color, its size and the way it turns are up to you.',
       example: { kind: 'trace', text: 'shape-hexagon', caption: 'Across the top, down and out, down and in, back across, and up to the dot. Six corners, and that is a hexagon.' },
       script: [
-        { say: 'Watch the circle. Start at the dot at the top, go around to the left, and come all the way back to the dot. A circle curves the whole way around, with no corners.', show: { kind: 'trace', text: 'shape-circle' } },
+        { say: 'Every shape has a rule. A triangle\'s rule is three straight sides, all closed up. Keep the rule, and the rest is up to you! Each of these is a triangle.', show: { kind: 'geo', show: 's.tri.plain.g+s.tri.thin.b+s.tri.wide.y' } },
+        { say: 'Closed means the line comes all the way back to where it started. The first shape is closed. The second one has a gap, so it is not a triangle yet.', show: { kind: 'geo', show: 'l.tri.plain.ok+l.tri.plain.gap' } },
+        { say: 'Watch the circle. Start at the dot at the top, go around to the left, and come all the way back to the dot. It has no corners at all.', show: { kind: 'trace', text: 'shape-circle' } },
         { say: 'The triangle starts at the dot at the top. Slide down to the right, go across the bottom, and go back up to the dot. It has three corners, counting the one at the dot.', show: { kind: 'trace', text: 'shape-triangle' } },
-        { say: 'Now the square. Start at the dot, go across the top, down the side, back across the bottom and up to the dot. It has four square corners, and all four sides are the same length.', show: { kind: 'trace', text: 'shape-square' } },
-        { say: 'A rectangle starts the same way. Go across the long top, down the short side, back across the long bottom, and up to the dot. It has four square corners, two long sides and two short sides.', show: { kind: 'trace', text: 'shape-rectangle' } },
-        { say: 'The rhombus starts at the dot at its top point. Slant down to the right, slant down to the bottom point, slant up to the left, and slant back up to the dot. All four sides are the same length, and every corner is slanted.', show: { kind: 'trace', text: 'shape-rhombus' } },
-        { say: 'The hexagon starts at the dot at its top left corner. Go across the top, slant down and out, slant down and in to the bottom, go back across, and slant up the other side to the dot. Count the corners with me. One, two, three, four, five, six.', show: { kind: 'trace', text: 'shape-hexagon' } },
+        { say: 'Now the square. Go across the top, down the side, back across the bottom, and up to the dot. All four sides are the same length.', show: { kind: 'trace', text: 'shape-square' } },
+        { say: 'The rectangle goes across the long top, down the short side, back across the long bottom, and up to the dot. It has two long sides and two short sides.', show: { kind: 'trace', text: 'shape-rectangle' } },
+        { say: 'The rhombus starts at its top point. Slant down to the right, slant down to the bottom point, slant up to the left, and slant back up to the dot. All four sides are the same length.', show: { kind: 'trace', text: 'shape-rhombus' } },
+        { say: 'The hexagon starts at its top left corner. Go across the top, slant down and out, slant down and in, go back across the bottom, and slant up to the dot. Six corners, counting the one at the dot!', show: { kind: 'trace', text: 'shape-hexagon' } },
+        { say: 'This is not a triangle. What went wrong? One side is curved, and every side has to be straight.', show: { kind: 'geo', show: 'l.tri.plain.curve' } },
+        { say: 'This is not a hexagon. What went wrong? Count the sides. One, two, three, four, five. It has too few sides. A shape can have too many sides, too.', show: { kind: 'geo', show: 'l.pent.plain.ok' } },
+        { say: 'This shape is not closed yet. Which ending makes a rectangle? One straight side closes it, and now it has four sides.', show: { kind: 'geo', show: 'e.rect.none.0+e.rect.straight.0' } },
+        { say: 'Look what a bend does. This ending bends, so it adds two sides. Three sides and two more make a shape with five sides.', show: { kind: 'geo', show: 'e.rect.none.0+e.rect.bent.0' } },
+        { say: 'Here is a rule. Four sides the same length, and no square corners. Which drawing follows the rule? The square has square corners, so it does not. The rhombus does.', show: { kind: 'geo', show: 'l.square.plain.ok+l.rhombus.leaning.ok' } },
+        { say: 'Paint a square red, make it smaller, or turn it around. Is it still a square? Yes! Its sides and corners stay the same.', show: { kind: 'geo', show: 's.square.plain.r+s.square.small.g+s.square.turned.g' } },
+        { say: 'Which change makes it a new shape? Cut off one corner of the square. That leaves a new side, so now it has five sides, and it is not a square.', show: { kind: 'geo', show: 's.square.plain.b+s.pent.cut.b' } },
+        { say: 'Here is a sneaky change. Make two sides of a square longer, and it is not a square anymore. Lean a square over, and it is a rhombus with no square corners.', show: { kind: 'geo', show: 's.rect.plain.b+s.rhombus.leaning.b' } },
+        { say: 'Now you try with a grown-up. Draw a hexagon nobody has ever drawn before. Count six straight sides, and close it up!', show: { kind: 'geo', show: 's.hex.crooked.y' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.6C (create two-dimensional figures, including circles, triangles, rectangles, and squares, as special rectangles, rhombuses, and hexagons) and Common Core 1.G.A.1 (build and draw shapes to possess defining attributes).'],
-    generators: ['g1-trace-shape', 'g1-trace-shape', 'g1-trace-shape', 'g1-trace-shape', 'g1-trace-shape'],
+    sources: ['Aligned with Texas TEKS 1.6C in part (create two-dimensional figures, including circles, triangles, rectangles, and squares, as special rectangles, rhombuses, and hexagons; this lesson teaches tracing all six on a line and choosing the side that finishes one, and leaves out drawing them with no line to follow, which its last line asks for with a grown-up) and 1.6B in part (distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes that do not define the shape; this lesson teaches it for two-dimensional figures, and leaves out three-dimensional figures, which Solids and their faces teaches), and Common Core 1.G.A.1 in part (distinguish between defining attributes (e.g., triangles are closed and three-sided) versus non-defining attributes (e.g., color, orientation, overall size); build and draw shapes to possess defining attributes; this lesson teaches both kinds of attributes and tracing, and leaves out building shapes and drawing them with no line to follow).'],
+    generators: ['g1-trace-shape', 'qve3-wrong', 'qve3-ending', 'qve3-rule', 'qve3-change'],
   },
   {
     id: 'solid-shapes-1',
@@ -20558,34 +20575,75 @@ function GRADE1_SHAPES_MODULES() { return [
     id: 'halves-and-fourths',
     order: 5,
     title: 'Halves and fourths',
-    tagline: 'Fair shares of a whole',
+    tagline: 'Fold it and see if the edges match',
     requires: ['flat-shapes-1'],
     lesson: {
-      // Full standard from the start (pass KY, TEKS 1.6G and 1.6H): a whole, fair shares as pieces the same size, halves and
-      // fourths with quarters as the other name, half of and fourth of, two halves and four fourths as the whole, the fourth
-      // smaller than the half of the same whole (Common Core 1.G.A.3), the different ways to cut halves and fourths, and the
-      // non-examples, two or four pieces that are not the same size. No painting: every picture here carries a count, and a
-      // painted count that disagreed with the words would teach the wrong thing (pass KL).
+      // Rebuilt (pass QV, engineer E3, reader G1A's row 6), and split: more parts and smaller parts moved to More shares, smaller shares. In plain terms:
+      // children say half for either of two parts, so the new idea is a test they can do with their own hands, fold it and see if the edges match. Two
+      // parts that match are halves, and four are fourths. The child says where to cut (partition, 1.6G), and finds what is not halves or fourths (1.6H).
+      // A rectangle is never cut corner to corner, since its pieces then look like two sizes when they are one. Every part is worked out from its cut (qve3Parts).
       prose: true,
-      paragraphs: ['A **whole** is all of something, with nothing cut away, the way one whole sandwich is a whole. Cut the whole into pieces that are the same size and you have made **fair shares**, also called equal parts. Two fair shares are called **halves**, and each piece is one half of the whole. Two halves make one whole. Halves can be cut in different ways, down the middle, across the middle, or from corner to corner, and each way makes two pieces the same size.', 'Cut the whole into four fair shares and the pieces are called **fourths**. Another name for a fourth is a **quarter**, so one fourth is one quarter. Each piece is one fourth of the whole, and four fourths make one whole. A circle can be cut into fair shares too. Cut a pizza down the middle for two halves, and cut it again across the middle for four fourths. A fourth is smaller than a half of the same whole, because the whole is shared among more pieces, so the more fair shares you cut, the smaller each share is.', 'Two pieces are not always halves. If a rectangle is cut into one big piece and one small piece, the pieces are not halves, because halves must be the same size. Four pieces of different sizes are not fourths either. To check for halves, ask two things. Are there two pieces, and are they the same size? To check for fourths, ask for four pieces that are all the same size.'],
-      keyIdea: 'Fair shares are pieces the same size. Two fair shares are halves, four are fourths, and a fourth is smaller than a half of the same whole.',
-      example: { kind: 'pair', a: { kind: 'shares', shape: 'circle', cut: 'half', shaded: 1 }, b: { kind: 'shares', shape: 'circle', cut: 'fourths', shaded: 1 }, caption: 'One half of a circle, and one fourth of the same circle. The fourth is smaller.' },
+      paragraphs: ['A **whole** is all of something, with nothing cut away. Cut it in parts that are the same size and you have made **fair shares**, also called equal parts. Two equal parts are called **halves**, and each one is one half of the whole.', 'Two parts are not always halves. If one part is big and one is small, they are not halves. To check, fold it. If the edges match, the two parts are the same size.', 'Four equal parts are called **fourths**. A fourth has another name, a **quarter**. Fourths can be squares, strips or triangles, if all four are the same size. Four parts of different sizes are not fourths, and three equal parts are neither halves nor fourths.', 'Halves can be made with a cut down the middle, across the middle or, on a square, from corner to corner.'],
+      keyIdea: 'Halves are two parts the same size. Fourths, or quarters, are four parts the same size. If the parts do not match, they are neither.',
+      example: { kind: 'geo', show: 'part.sandwich.half.1+part.sandwich.cross.1', caption: 'One half of a sandwich, and one fourth of a sandwich.' },
       script: [
-        { say: 'This square is a whole. A whole is all of something, with nothing cut away. One whole sandwich is a whole.', show: { kind: 'shares', shape: 'square', cut: 'none', shaded: 0 } },
-        { say: 'Cut the square down the middle into two pieces that are the same size. Pieces that are the same size are called fair shares, or equal parts.', show: { kind: 'shares', shape: 'square', cut: 'half', shaded: 0 } },
-        { say: 'Two fair shares are called halves. Each piece is one half of the square. The shaded piece is one half, and two halves make one whole.', show: { kind: 'shares', shape: 'square', cut: 'half', shaded: 1 } },
-        { say: 'Halves can be cut in different ways. This cut goes across the middle, and the two pieces are still the same size, so they are halves.', show: { kind: 'shares', shape: 'square', cut: 'half-across', shaded: 1 } },
-        { say: 'This cut goes from corner to corner. The two pieces are the same size, so they are halves too.', show: { kind: 'shares', shape: 'square', cut: 'half-slant', shaded: 1 } },
-        { say: 'Cut the whole into four fair shares, and the pieces are called fourths. Another name for a fourth is a quarter, so one fourth is one quarter. The shaded piece is one fourth of the square, and four fourths make one whole.', show: { kind: 'shares', shape: 'square', cut: 'fourths', shaded: 1 } },
-        { say: 'A circle can be cut into fair shares too. Cut a pizza down the middle and you have two halves. Cut it again across the middle and you have four fourths.', show: { kind: 'shares', shape: 'circle', cut: 'fourths', shaded: 0 } },
-        { say: 'Look at the pieces. A fourth is smaller than a half of the same whole, because the whole is shared among more pieces. The more fair shares you cut, the smaller each share is.', show: { kind: 'pair', a: { kind: 'shares', shape: 'circle', cut: 'half', shaded: 1 }, b: { kind: 'shares', shape: 'circle', cut: 'fourths', shaded: 1 } } },
-        { say: 'Now look at this rectangle. It is cut into two pieces, but one piece is big and one piece is small. These pieces are not halves, because halves must be the same size.', show: { kind: 'shares', shape: 'rectangle', cut: 'unequal-two', shaded: 0 } },
-        { say: 'This square is cut into four pieces, but the pieces are different sizes, so they are not fourths. Fair shares are always the same size.', show: { kind: 'shares', shape: 'square', cut: 'unequal-four', shaded: 0 } },
-        { say: 'To check for halves, ask two things. Are there two pieces, and are they the same size? To check for fourths, ask for four pieces that are all the same size, like these four.', show: { kind: 'shares', shape: 'square', cut: 'fourths-x', shaded: 0 } },
+        { say: 'Here is one whole sandwich. A whole is all of it, with nothing cut away.', show: { kind: 'geo', show: 'part.sandwich.none.0' } },
+        { say: 'Cut the sandwich in two parts that are the same size. We call them equal parts, or fair shares, because nobody gets more.', show: { kind: 'geo', show: 'apart.sandwich.half' } },
+        { say: 'Two equal parts are called halves. One part of this sandwich is colored in, and it is one half.', show: { kind: 'geo', show: 'part.sandwich.half.1' } },
+        { say: 'This pancake is cut in two parts too. But one part is big and one is small, so they are not halves. Halves have to be the same size.', show: { kind: 'geo', show: 'apart.pancake.off' } },
+        { say: 'How can you check? Fold it! Fold this napkin in the middle, and the edges match. So its two parts are halves.', show: { kind: 'geo', show: 'fold.napkin.half' } },
+        { say: 'Fold the napkin near one side, and the edges do not match. See the extra part? These are not halves.', show: { kind: 'geo', show: 'fold.napkin.off' } },
+        { say: 'Which cut makes halves? The first cut is near one side. The second cut goes down the middle of the pancake, so it makes two parts the same size.', show: { kind: 'geo', show: 'cut.pancake.off+cut.pancake.half' } },
+        { say: 'Halves can look different. Cut a sandwich down, or across, or from corner to corner. Each time, the two parts are the same size.', show: { kind: 'geo', show: 'part.sandwich.half.1+part.sandwich.across.1+part.sandwich.slant.1' } },
+        { say: 'Cut a pizza in four equal parts, and they are called fourths. A fourth has another name. It is a quarter!', show: { kind: 'geo', show: 'apart.pizza.cross' } },
+        { say: 'What part is colored in? One of four equal parts, so it is one fourth of the pizza. You can say one quarter of the pizza, too.', show: { kind: 'geo', show: 'part.pizza.cross.1' } },
+        { say: 'Fourths can be squares, or strips, or triangles. Count four parts of the sandwich, and check that they are all the same size.', show: { kind: 'geo', show: 'part.sandwich.cross.0+part.sandwich.strips.0+part.sandwich.x.0' } },
+        { say: 'Which cut makes fourths? Two cuts through the middle of the brownie make four parts, all the same size.', show: { kind: 'geo', show: 'cut.brownie.cross' } },
+        { say: 'Two of these show fourths. Which one does not show fourths? The last napkin has four parts, but they are different sizes.', show: { kind: 'geo', show: 'part.napkin.cross.0+part.napkin.strips.0+part.napkin.offcross.0' } },
+        { say: 'Here is a brownie in three equal parts. Are they halves, fourths or neither? Halves are two parts, and fourths are four parts, so these are neither.', show: { kind: 'geo', show: 'apart.brownie.three' } },
+        { say: 'Farouk cuts a piece of paper in two parts and says, these are halves. Is he right? No. One part is bigger, so they are not halves.', show: { kind: 'geo', show: 'part.paper.off.0' } },
+        { say: 'If all of the pancake is colored in, what part is that? It is the whole! Two halves make the whole pancake.', show: { kind: 'geo', show: 'part.pancake.half.2' } },
+        { say: 'Now you try with a grown-up. Fold a piece of paper in half and match the edges. Fold it in half again, and open it up. What are the four parts called?', show: { kind: 'geo', show: 'part.paper.cross.0' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.6G (partition two-dimensional figures into two and four fair shares or equal parts and describe the parts using words) and 1.6H (identify examples and non-examples of halves and fourths), and Common Core 1.G.A.3 (partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths, and quarters, and use the phrases half of, fourth of, and quarter of; describe the whole as two of, or four of the shares; understand for these examples that decomposing into more equal shares creates smaller shares).'],
-    generators: ['h1-halves-yes-no', 'h1-fourths-yes-no', 'h1-how-many-shares', 'h1-name-share', 'h1-tap-shows', 'h1-bigger', 'h1-make-whole', 'h1-quarter', 'h1-fair-yes-no'],
+    sources: ['Aligned with Texas TEKS 1.6G in part (partition two-dimensional figures into two and four fair shares or equal parts and describe the parts using words; this lesson teaches choosing the cuts that make two or four equal parts and the words halves, fourths and quarters, and leaves out cutting or folding a figure with the child\'s own hands, which its last line starts with a grown-up) and 1.6H (identify examples and non-examples of halves and fourths), and Common Core 1.G.A.3 in part (partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths, and quarters, and use the phrases half of, fourth of, and quarter of; describe the whole as two of, or four of the shares; understand for these examples that decomposing into more equal shares creates smaller shares; this lesson teaches choosing the cuts, the words halves, fourths and quarters, a fourth of and a quarter of, and leaves out how many shares make the whole and smaller shares from more of them, which More shares, smaller shares teaches).'],
+    generators: ['qve3-cut', 'qve3-kind', 'qve3-not', 'qve3-right', 'qve3-part'],
+  },
+  {
+    id: 'more-shares-smaller',
+    order: 5.5,
+    title: 'More shares, smaller shares',
+    tagline: 'When more friends share, each part is smaller',
+    requires: ['halves-and-fourths'],
+    lesson: {
+      // New (pass QV, engineer E3, reader G1A's row 7; Common Core 1.G.A.3's understanding, which Halves and fourths said in one line). In plain terms:
+      // four is more than two, so a child of six thinks a fourth is more than a half. Here friends share one pizza, the group grows, and each part
+      // shrinks as the child watches; then the parts are put back together to make the whole. The last idea is that half of a small pancake is not half of a big one.
+      prose: true,
+      paragraphs: ['When two friends share a pizza in equal parts, each friend gets one half. When four friends share a pizza just like it, each friend gets one fourth, and that is a smaller part. More parts means smaller parts, because the whole is the same size and has to go around more times.', 'Four is more than two, but one fourth is less than one half. The word fourth tells how many parts there are, not how big a part is. A fourth and a quarter are the same size, because they are two names for one thing.', 'All the parts together make the whole. Two halves make the whole, and so do four fourths. Two fourths together are as big as one half.', 'Half of a big pancake is more than half of a small one. Two halves are the same amount only when the two wholes are the same size.'],
+      keyIdea: 'More parts means smaller parts. One fourth is smaller than one half of the same whole, and two halves or four fourths make the whole again.',
+      example: { kind: 'geo', show: 'part.pizza.half.1+part.pizza.cross.1', caption: 'One half of a pizza, and one fourth of a pizza the same size. The fourth is smaller.' },
+      script: [
+        { say: 'Two friends share a pizza in equal parts. They cut it in halves, and each friend gets one half.', show: { kind: 'geo', show: 'kids.2+part.pizza.half.0' } },
+        { say: 'Now four friends share a pizza just like it. They cut it in fourths, and each friend gets one fourth.', show: { kind: 'geo', show: 'kids.4+part.pizza.cross.0' } },
+        { say: 'Look at one part from each pizza. Which is bigger, one half or one fourth of it? One half is bigger!', show: { kind: 'geo', show: 'piece.pizza.half+piece.pizza.cross' } },
+        { say: 'That may sound funny, because four is more than two. But the four tells how many parts there are. More parts means smaller parts.', show: { kind: 'geo', show: 'part.pizza.half.1+part.pizza.cross.1' } },
+        { say: 'Watch one part of this brownie. Two parts, then three, then four. Each time there are more parts, and the part gets smaller.', show: { kind: 'geo', show: 'part.brownie.half.1+part.brownie.three.1+part.brownie.strips.1' } },
+        { say: 'Friends share one sandwich in equal parts. When does each friend get the biggest part? When two friends share, because fewer parts means bigger parts.', show: { kind: 'geo', show: 'kids.2+kids.3+kids.4' } },
+        { say: 'When does each friend get the smallest part? When six friends share. That is a lot of friends for one sandwich!', show: { kind: 'geo', show: 'kids.2+kids.4+kids.6' } },
+        { say: 'Which is bigger, one fourth or one quarter of it? They are the same! A quarter of the pancake is another name for a fourth of the pancake.', show: { kind: 'geo', show: 'part.pancake.cross.1+part.pancake.cross.1' } },
+        { say: 'Now put the parts back together. How many halves make the whole? Two halves make the whole pancake.', show: { kind: 'geo', show: 'apart.pancake.half' } },
+        { say: 'How many fourths make the whole? Count the parts of this pizza. One, two, three, four. Four fourths make the whole.', show: { kind: 'geo', show: 'apart.pizza.cross' } },
+        { say: 'Part of this pizza is gone. How many more fourths make the whole? Three are here, and there is one empty spot, so one more.', show: { kind: 'geo', show: 'left.pizza.cross.3' } },
+        { say: 'The first sandwich has one half colored in. Which one has the same amount colored in? The last one! Two fourths together are as big as one half.', show: { kind: 'geo', show: 'part.sandwich.half.1+part.sandwich.cross.1+part.sandwich.cross.2' } },
+        { say: 'Two halves make the whole brownie, and four fourths make the whole brownie. So both have the same amount colored in.', show: { kind: 'geo', show: 'part.brownie.half.2+part.brownie.cross.4' } },
+        { say: 'Bartek eats half of one pancake, and Petunia eats half of the other. Do they eat the same amount? No. One whole pancake is bigger, so half of it is more.', show: { kind: 'geo', show: 'part.pancake.half.1+part.pancake.half.1.small' } },
+        { say: 'These two pancakes are the same size. Now half of one and half of the other are the same amount.', show: { kind: 'geo', show: 'part.pancake.half.1+part.pancake.half.1' } },
+        { say: 'Now you try with a grown-up. Fold a paper in half, then in half again, then one more time! What happens to each part?', show: { kind: 'geo', show: 'part.paper.half.1+part.paper.strips.1' } },
+      ],
+    },
+    sources: ['Aligned with Common Core 1.G.A.3 in part (partition circles and rectangles into two and four equal shares, describe the shares using the words halves, fourths, and quarters, and use the phrases half of, fourth of, and quarter of; describe the whole as two of, or four of the shares; understand for these examples that decomposing into more equal shares creates smaller shares; this lesson teaches the whole as two halves or four fourths, half of and a fourth of, and that more shares are smaller shares, and leaves out choosing where to cut, which Halves and fourths teaches) and Texas TEKS 1.6G in part (partition two-dimensional figures into two and four fair shares or equal parts and describe the parts using words; this lesson teaches describing the parts, and leaves out choosing where to cut, which Halves and fourths teaches).'],
+    generators: ['qve3-bigger', 'qve3-friends', 'qve3-whole', 'qve3-same', 'qve3-wholes'],
   },
   // Grade 1 measurement and data (pass KZ, earmark E7 part two): 19 TAC 111.3 (b)(7) and (b)(8) read in full on Cornell LII
   // and Common Core 1.MD read on thecorestandards.org before anything below was cited. Three modules at the full standard from
@@ -58963,91 +59021,307 @@ const SHAPES1 = [
 // Names that are also true of a shape (a square is a rectangle and a rhombus), and shapes that are also a given name.
 const ALSO_TRUE_OF = { square: ['rectangle', 'rhombus'] };
 const IS_ALSO = { rectangle: ['square'], rhombus: ['square'] };
-// How a look reads in a sentence, for the setups and the explanations.
-const LOOK_WORDS = { plain: '', thin: 'tall and thin', wide: 'short and wide', turned: 'turned', tall: 'standing tall', long: 'stretched out', leaning: 'leaning', small: 'very small' };
 const shape1 = (name) => SHAPES1.find((x) => x.name === name);
-const plural1 = (name) => (name === 'rhombus' ? 'rhombuses' : `${name}s`);
-const pickShape1 = (rng, not = []) => pick(rng, SHAPES1.filter((x) => !not.includes(x.name)));
-const shapeChoice = (sh, look) => { const suffix = look && look !== 'plain' ? '~' + look : ''; return `shape:${sh.name}${suffix}`; };
-// Wrong names for a shape: never a name that is also true of it.
-const wrongNames1 = (rng, sh, n) => shuffle(rng, SHAPES1.filter((x) => x.name !== sh.name && !(ALSO_TRUE_OF[sh.name] || []).includes(x.name))).slice(0, n);
-// Wrong pictures when a name is asked for: never a shape that is also that name.
-const wrongShapes1 = (rng, sh, n) => shuffle(rng, SHAPES1.filter((x) => x.name !== sh.name && !(IS_ALSO[sh.name] || []).includes(x.name))).slice(0, n);
-const TRACE_SHAPES_1 = ['shape-circle', 'shape-triangle', 'shape-square', 'shape-rectangle', 'shape-rhombus', 'shape-hexagon'];
+// A rhombus or a hexagon two times in three: kindergarten traces the other four.
+const TRACE_SHAPES_1 = ['shape-rhombus', 'shape-rhombus', 'shape-rhombus', 'shape-rhombus', 'shape-hexagon', 'shape-hexagon', 'shape-hexagon', 'shape-hexagon', 'shape-circle', 'shape-triangle', 'shape-square', 'shape-rectangle'];
+// Grade 1's flat shapes and fair shares, rebuilt (pass QV, engineer E3; prefix qve3). In plain terms: one drawing family, geo, draws every
+// shape, line, cut and share of four lessons (Flat shapes, Drawing shapes, Halves and fourths, More shares, smaller shares). A shape is held here as
+// its corner points, and a cut as where its lines go, so how many sides a shape has, whether they are the same length, whether its corners are square,
+// and whether two parts are the same size are all worked out from the drawing itself (qve3Facts, qve3Parts) and never typed beside it.
+export const QVE3_SHAPES = {
+  tri: { plain: [[50, 14], [90, 84], [10, 84]], thin: [[50, 6], [68, 92], [32, 92]], wide: [[66, 34], [94, 78], [6, 78]], down: [[10, 18], [90, 18], [50, 88]], slant: [[24, 10], [90, 86], [24, 86]] },
+  square: { plain: [[14, 14], [86, 14], [86, 86], [14, 86]], turned: [[50, 8], [92, 50], [50, 92], [8, 50]], tipped: [[34, 10], [90, 34], [66, 90], [10, 66]], small: [[28, 28], [72, 28], [72, 72], [28, 72]] },
+  rect: { plain: [[6, 26], [94, 26], [94, 74], [6, 74]], tall: [[27, 6], [73, 6], [73, 94], [27, 94]], thin: [[4, 38], [96, 38], [96, 62], [4, 62]], tipped: [[24, 8], [94, 64], [76, 86.5], [6, 30.5]] },
+  rhombus: { plain: [[50, 6], [80, 50], [50, 94], [20, 50]], leaning: [[36, 26], [95, 26], [64, 76.4], [5, 76.4]], wide: [[50, 22], [94, 50], [50, 78], [6, 50]] },
+  para: { plain: [[28, 32], [96, 32], [72, 68], [4, 68]], back: [[4, 32], [72, 32], [96, 68], [28, 68]], tall: [[32, 4], [68, 28], [68, 96], [32, 72]] },
+  trap: { plain: [[32, 24], [68, 24], [92, 78], [8, 78]] },
+  quad: { crooked: [[12, 34], [66, 10], [92, 72], [24, 90]], dart: [[50, 8], [92, 90], [50, 62], [8, 90]] },
+  pent: { plain: [[50, 8], [92, 40], [76, 88], [24, 88], [8, 40]], house: [[50, 8], [90, 44], [90, 90], [10, 90], [10, 44]], crooked: [[20, 14], [76, 20], [92, 58], [52, 90], [10, 64]], cut: [[14, 14], [58, 14], [86, 42], [86, 86], [14, 86]] },
+  hex: { plain: [[29, 13.6], [71, 13.6], [92, 50], [71, 86.4], [29, 86.4], [8, 50]], turned: [[50, 8], [86.4, 29], [86.4, 71], [50, 92], [13.6, 71], [13.6, 29]], long: [[22, 28], [78, 28], [96, 50], [78, 72], [22, 72], [4, 50]], crooked: [[16, 28], [54, 8], [86, 26], [92, 68], [46, 92], [12, 66]], ell: [[14, 10], [46, 10], [46, 56], [88, 56], [88, 90], [14, 90]] },
+  sept: { plain: [[50, 8], [84, 22], [94, 56], [70, 88], [30, 88], [6, 56], [16, 22]] },
+};
+const qve3Own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const qve3Gap = ([a, b], [c, d]) => Math.hypot(a - c, b - d);
+// What a list of corner points is: how many sides, whether they are all the same length, and whether every corner is a square corner.
+export function qve3Facts(name, look) {
+  const pts = QVE3_SHAPES[name][look]; const n = pts.length; const lens = pts.map((p, i) => qve3Gap(p, pts[(i + 1) % n]));
+  const square = pts.every((p, i) => { const a = pts[(i + n - 1) % n]; const b = pts[(i + 1) % n]; return Math.abs(((a[0] - p[0]) * (b[0] - p[0]) + (a[1] - p[1]) * (b[1] - p[1])) / (qve3Gap(a, p) * qve3Gap(b, p))) < 0.03; });
+  const opp = n === 4 && Math.abs(lens[0] - lens[2]) < 2 && Math.abs(lens[1] - lens[3]) < 2;
+  return { n, same: Math.max(...lens) / Math.min(...lens) < 1.04, square: square && n === 4, pairs: opp };
+}
+// The foods and papers that are cut, by the shape each one is, and the cuts each shape takes: two parts or four that match (two, four), two or four
+// that do not (offTwo, offFour), and three that match. A cut is where its straight lines go, as parts of the way across (xs) or down (ys), or
+// from corner to corner (diag 1 or 2); wedge is three lines from the middle. A rectangle is never cut corner to corner, since its four pieces that
+// way are the same size and look like two sizes.
+export const QVE3_FOODS = { pizza: 'circle', pancake: 'circle', sandwich: 'square', napkin: 'square', brownie: 'rect', paper: 'rect' };
+export const QVE3_CUTS = { none: {}, half: { xs: [0.5] }, across: { ys: [0.5] }, slant: { diag: 1 }, cross: { xs: [0.5], ys: [0.5] }, strips: { xs: [0.25, 0.5, 0.75] }, x: { diag: 2 }, off: { xs: [0.27] }, offacross: { ys: [0.28] }, offcross: { xs: [0.3], ys: [0.34] }, offstrips: { xs: [0.13, 0.42, 0.76] }, three: { xs: [1 / 3, 2 / 3] }, wedge: { rays: 3 } };
+export const QVE3_CUTS_OF = {
+  circle: { two: ['half', 'across', 'slant'], four: ['cross', 'x'], offTwo: ['off', 'offacross'], offFour: ['offcross'], three: ['wedge'] },
+  square: { two: ['half', 'across', 'slant'], four: ['cross', 'strips', 'x'], offTwo: ['off', 'offacross'], offFour: ['offcross', 'offstrips'], three: ['three'] },
+  rect: { two: ['half', 'across'], four: ['cross', 'strips'], offTwo: ['off', 'offacross'], offFour: ['offcross', 'offstrips'], three: ['three'] },
+};
+const QVE3_BODY = { circle: Array.from({ length: 96 }, (_, i) => [50 + 42 * Math.cos((i * Math.PI) / 48), 50 + 42 * Math.sin((i * Math.PI) / 48)]), square: [[12, 12], [88, 12], [88, 88], [12, 88]], rect: [[6, 27], [94, 27], [94, 73], [6, 73]] };
+// One piece cut by a straight line through p along d: the two pieces it makes, the one on the line's left (or above it) first.
+function qve3Split(poly, p, d) {
+  const side = ([x, y]) => (x - p[0]) * d[1] - (y - p[1]) * d[0]; const keep = (sign) => { const out = [];
+    poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length]; const sa = side(a) * sign; const sb = side(b) * sign; if (sa >= 0) out.push(a); if ((sa > 0 && sb < 0) || (sa < 0 && sb > 0)) { const t = sa / (sa - sb); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); } });
+    return out; };
+  return [keep(-1), keep(1)].filter((q) => q.length > 2 && qve3Area(q) > 1);
+}
+export const qve3Area = (poly) => Math.abs(poly.reduce((t, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return t + x * v - u * y; }, 0)) / 2;
+const qve3Box = (food) => { const b = QVE3_BODY[QVE3_FOODS[food]]; const xs = b.map((p) => p[0]); const ys = b.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+// The lines of a cut on a food, each a point and a direction, so the screen draws the very lines the parts are worked out from.
+export function qve3Lines(food, cut) {
+  const [x0, y0, x1, y1] = qve3Box(food); const c = QVE3_CUTS[cut]; const w = x1 - x0; const h = y1 - y0; const mid = [x0 + w / 2, y0 + h / 2];
+  return [...(c.xs || []).map((f) => [[x0 + f * w, mid[1]], [0, 1]]), ...(c.ys || []).map((f) => [[mid[0], y0 + f * h], [1, 0]]), ...(c.diag ? [[mid, [w, h]]] : []), ...(c.diag === 2 ? [[mid, [w, -h]]] : [])];
+}
+// The parts a cut makes, as pieces with corners; and whether they are all the same size, by their areas.
+export function qve3Parts(food, cut) {
+  const body = QVE3_BODY[QVE3_FOODS[food]];
+  if (QVE3_CUTS[cut].rays) { const arc = body.length / 3; return [0, 1, 2].map((k) => [[50, 50], ...Array.from({ length: arc + 1 }, (_, i) => body[(k * arc + i + 72) % 96])]); }
+  return qve3Lines(food, cut).reduce((ps, [p, d]) => ps.flatMap((q) => qve3Split(q, p, d)), [body]);
+}
+export const qve3Even = (food, cut) => { const a = qve3Parts(food, cut).map(qve3Area); return Math.max(...a) / Math.min(...a) < 1.02; };
+// A shape that is not closed yet, and four ways to end it: straight across, with a bend (two sides), stopping short, or curved. to is the bend's
+// corner. The base's own sides are its points less one, so what each ending makes is counted from the drawing.
+export const QVE3_ENDS = {
+  two: { pts: [[12, 64], [50, 6], [88, 64]], to: [50, 94], made: 'a triangle' },
+  rect: { pts: [[6, 40], [6, 88], [94, 88], [94, 40]], to: [50, 8], made: 'a rectangle' },
+  square: { pts: [[23, 38], [23, 92], [77, 92], [77, 38]], to: [50, 8], made: 'a square' },
+  rhombus: { pts: [[34, 42], [8, 90], [62.6, 90], [88.6, 42]], to: [61, 10], made: 'a rhombus' },
+  four: { pts: [[13.6, 29], [13.6, 71], [50, 92], [86.4, 71], [86.4, 29]], to: [50, 8], made: null },
+  five: { pts: [[29, 22], [8, 56], [29, 90], [71, 90], [92, 56], [71, 22]], to: [50, 4], made: 'a hexagon' },
+};
+const QVE3_NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const QVE3_COLORS = { g: 'green', b: 'blue', r: 'red', y: 'yellow' }; const QVE3_ENDINGS = ['none', 'straight', 'bent', 'short', 'curve'];
+const qve3Foods = (f) => qve3Own(QVE3_FOODS, f); const qve3Cut = (f, c) => qve3Foods(f) && (c === 'none' || Object.values(QVE3_CUTS_OF[QVE3_FOODS[f]]).some((l) => l.includes(c)));
+// One picture's words, read once for the screen, the names and the rules test: s a shape in a color, n its sides numbered, v its corners marked, l a
+// line drawing (whole, with a gap, or with a curved side), e an ending, club a club's sign, comb a honeycomb, kids friends who share, and the
+// foods: part (cut, some of it colored in), cut (lines to cut on), apart, left (some parts gone), piece (one part alone) and fold.
+export function qve3Read(tok) {
+  const p = String(tok).split('.'); const [k, a, b, c, d] = p; const shape = qve3Own(QVE3_SHAPES, a || '') && qve3Own(QVE3_SHAPES[a], b || '');
+  if (k === 's') return shape && p.length <= 4 && (c === undefined || qve3Own(QVE3_COLORS, c)) ? { k, shape: a, look: b, color: c || 'g' } : null;
+  if (k === 'n' || k === 'v') return shape && p.length === 3 ? { k, shape: a, look: b, color: 'g' } : null;
+  if (k === 'l') return shape && p.length === 4 && ['ok', 'gap', 'curve'].includes(c) ? { k, shape: a, look: b, fault: c } : null;
+  if (k === 'e') return qve3Own(QVE3_ENDS, a || '') && QVE3_ENDINGS.includes(b) && p.length === 4 && /^[0-3]$/.test(c) ? { k, base: a, end: b, turn: Number(c) } : null;
+  if (k === 'club') return p.length === 2 && ['rectangle', 'rhombus'].includes(a) ? { k, club: a } : null;
+  if (k === 'comb') return p.length === 1 ? { k } : null;
+  if (k === 'kids') return p.length === 2 && /^[2346]$/.test(a) ? { k, n: Number(a) } : null;
+  if (!qve3Cut(a, b)) return null; const total = qve3Parts(a, b).length;
+  if (k === 'part' || k === 'left') return /^[0-4]$/.test(c || '') && Number(c) <= total && (d === undefined || d === 'small') && p.length <= 5 ? { k, food: a, cut: b, n: Number(c), total, small: d === 'small' } : null;
+  if (k === 'cut' || k === 'apart' || k === 'piece') return p.length === 3 ? { k, food: a, cut: b, total } : null;
+  return k === 'fold' && p.length === 3 && qve3Lines(a, b).length === 1 ? { k, food: a, cut: b, total } : null;
+}
+export const qve3Of = (c) => { const m = /^geo:([a-z0-9.]+(?:\+[a-z0-9.]+){0,3})$/.exec(String(c).split('#')[0]); return m && m[1].split('+').every((t) => qve3Read(t)) ? m[1] : null; };
+export const qve3Tokens = (v) => { const s = v && typeof v.show === 'string' ? qve3Of(`geo:${v.show}`) : null; return s ? s.split('+') : []; };
+// What each picture is called: a shape by its sides and never by its name, since its name is what a question asks.
+const qve3Sides = (shape, look) => { const f = qve3Facts(shape, look); return `a shape with ${QVE3_NUM[f.n]} sides${f.n !== 4 ? '' : f.same && f.square ? ' the same length and square corners' : f.same ? ' the same length, leaning' : f.square ? ', two of them longer, and square corners' : f.pairs ? ', two of them longer, leaning' : ' of different lengths'}`; };
+const QVE3_CUT_SAID = { none: 'not cut', half: 'cut down the middle', across: 'cut across the middle', slant: 'cut on a slant through the middle', cross: 'cut down and across the middle', strips: 'cut in four strips the same size', x: 'cut on a slant both ways', off: 'cut near one side', offacross: 'cut near the top', offcross: 'cut in four parts of different sizes', offstrips: 'cut in four strips of different sizes', three: 'cut in three parts the same size', wedge: 'cut in three parts the same size' };
+const qve3Name = (tok) => { const f = qve3Read(tok); if (!f) return null; const food = f.food && `the ${f.small ? 'small ' : ''}${f.food}`; const cut = f.cut && QVE3_CUT_SAID[f.cut];
+  if (f.k === 's') return `${qve3Sides(f.shape, f.look)}, in ${QVE3_COLORS[f.color]}`; if (f.k === 'n') return `${qve3Sides(f.shape, f.look)}, each side numbered`; if (f.k === 'v') return `${qve3Sides(f.shape, f.look)}, a dot on each corner`;
+  if (f.k === 'l') return `${qve3Sides(f.shape, f.look)}${f.fault === 'gap' ? ', with a gap' : f.fault === 'curve' ? ', one side curved' : ', closed'}`;
+  if (f.k === 'e') return { none: 'a shape that is not closed yet', straight: 'an ending that goes straight across', bent: 'an ending that bends', short: 'an ending that stops short', curve: 'an ending that curves' }[f.end];
+  if (f.k === 'club') return `the ${f.club} club's sign`; if (f.k === 'comb') return 'a honeycomb'; if (f.k === 'kids') return `${QVE3_NUM[f.n]} friends`;
+  if (f.k === 'part') return f.cut === 'none' ? `${food}, ${f.n ? 'all colored in' : 'not cut'}` : `${food}, ${cut}${f.n ? `, ${QVE3_NUM[f.n]} of ${QVE3_NUM[f.total]} parts colored in` : ''}`;
+  if (f.k === 'left') return `${food}, with ${QVE3_NUM[f.n]} of ${QVE3_NUM[f.total]} parts here`; if (f.k === 'piece') return `one part of ${food}, ${cut}`;
+  return f.k === 'cut' ? `${food}, ${cut}` : f.k === 'apart' ? `${food}, ${cut}, the parts pulled apart` : `${food}, folded ${f.cut === 'off' || f.cut === 'offacross' ? 'near one side' : 'in the middle'}`; };
+export const qve3Said = (c) => { const s = qve3Of(c); if (!s) return null; const xs = s.split('+').map(qve3Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join('; ')}; and ${xs[xs.length - 1]}`; };
+// The word a line must say for each picture it shows (tests/scripts.test.mjs), where the picture is a thing with a name.
+export const qve3Heard = (tok) => { const f = qve3Read(tok); return !f ? [] : f.food ? [f.food] : f.k === 'kids' ? ['friend'] : f.k === 'comb' ? ['honeycomb'] : f.k === 'club' ? ['club'] : f.k === 'e' ? ['end|side'] : ['side|corner|vert|shape|triangle|square|rectangle|rhombus|hexagon']; };
+
+// One question of these lessons, in the one form every bank below makes: wrong is a list of [choice, its short name, why it is not the answer].
+const qve3Show = (s) => ({ kind: 'geo', show: s }); const qve3G = (s) => `geo:${s}`;
+const qve3Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes !== undefined ? yesNo(rng) : shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No',
+  aboutWords: [o.key], explain: o.explain, visual: o.show ? qve3Show(o.show) : null, explainVisual: null, ...(o.twoLooks ? { twoLooks: true } : null),
+  whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+const qve3Look = (rng, s) => pick(rng, Object.keys(QVE3_SHAPES[s])); const qve3Any = (rng, list) => { const s = pick(rng, list); return [s, qve3Look(rng, s)]; };
+// What a shape has, in the lesson's words, worked out from its points (qve3Facts).
+const qve3Has = ([s, l]) => { const f = qve3Facts(s, l); return f.n !== 4 ? `has ${QVE3_NUM[f.n]} sides` : f.same && f.square ? 'has four square corners and four sides the same length' : f.same ? 'has four sides the same length, and it leans' : f.pairs ? `has two long sides and two short sides${f.square ? '' : ', and it leans'}` : 'has four sides, and they are not all the same length'; };
+const qve3NameOf = ([s, l]) => { const f = qve3Facts(s, l); return f.n === 3 ? 'triangle' : f.n === 6 ? 'hexagon' : f.n === 4 && f.same && f.square ? 'square' : f.n === 4 && f.same ? 'rhombus' : f.n === 4 && f.square ? 'rectangle' : null; };
+const QVE3_BY_SIDES = { 3: ['tri'], 4: ['square', 'rect', 'rhombus', 'para', 'trap', 'quad'], 5: ['pent'], 6: ['hex'] };
+const qve3Hue = (rng) => pick(rng, Object.keys(QVE3_COLORS));
+// The clubs: what each shape shown may get in, worked out from its corners and its sides.
+const QVE3_CLUBS = ['Just the rectangle club', 'Just the rhombus club', 'Both clubs', 'Neither club'];
+const qve3ClubOf = ([s, l]) => { const f = qve3Facts(s, l); const r = f.n === 4 && f.square; const h = f.n === 4 && f.same; return QVE3_CLUBS[r && h ? 2 : r ? 0 : h ? 1 : 3]; };
+const QVE3_CLUB_POOL = QVE3_CLUBS.map((c) => Object.entries(QVE3_SHAPES).flatMap(([s, looks]) => Object.keys(looks).map((l) => [s, l])).filter((x) => x[0] !== 'sept' && x[0] !== 'pent' && qve3ClubOf(x) === c));
+// Two shapes of one kind in two looks, and one of another kind that a quick look mixes up with them.
+const QVE3_ODD = [['hex', 'pent', 'hexagons'], ['pent', 'hex', 'shapes with five sides'], ['rhombus', 'para', 'rhombuses'], ['para', 'rhombus', 'shapes with two long sides and two short sides'], ['rect', 'para', 'rectangles'], ['rect', 'rhombus', 'rectangles'], ['tri', 'quad', 'triangles'], ['hex', 'sept', 'hexagons']];
 Object.assign(GENERATORS, {
-  'f1-name': (rng) => {
-    const sh = pickShape1(rng); const look = pick(rng, sh.looks); const note = LOOK_WORDS[look];
-    return { type: 'choice', story: null, prompt: 'What shape is this?', choices: shuffle(rng, [sh.name, ...wrongNames1(rng, sh, 2).map((x) => x.name)]), answer: sh.name,
-      explain: note ? `It is ${note}, but that does not change its sides or its vertices. It ${sh.has}, so it is a ${sh.name}.` : `It ${sh.has}, so it is a ${sh.name}.`, visual: { kind: 'shape', name: sh.name, variant: look }, explainVisual: null };
+  // Which one is a hexagon, or a rhombus? A five-sided shape always stands by a hexagon, and a leaning shape with two long sides by a rhombus. A
+  // square is the rhombus one time in three, since it has four sides the same length.
+  'qve3-which': (rng) => {
+    const hex = rng() < 0.5; const right = hex ? ['hex', qve3Look(rng, 'hex')] : qve3Any(rng, ['rhombus', 'rhombus', 'square']); const col = qve3Hue(rng);
+    const wrong = [qve3Any(rng, [hex ? 'pent' : 'para']), qve3Any(rng, hex ? ['quad', 'trap', 'sept', 'para'] : ['rect', 'trap', 'quad'])]; const tile = ([s, l]) => qve3G(`s.${s}.${l}.${col}`); const name = hex ? 'hexagon' : 'rhombus';
+    return qve3Ask(rng, { prompt: `Which one is a ${name}?`, answer: tile(right), key: `qve3 which ${name}`, wrong: wrong.map((x) => [tile(x), 'This one', `${qve3Has(x)}.`]),
+      explain: hex ? 'This one is a hexagon. It has six straight sides.' : `This one is a rhombus. Its four sides are all the same length${right[0] === 'square' ? ', so a square is a rhombus too' : ''}.` });
   },
-  'f1-tap': (rng) => {
-    const sh = pickShape1(rng); const look = pick(rng, sh.looks);
-    const choices = shuffle(rng, [shapeChoice(sh, look), ...wrongShapes1(rng, sh, 2).map((x) => shapeChoice(x, pick(rng, x.looks)))]);
-    return { type: 'choice', story: null, prompt: `Tap the ${sh.name}.`, choices, answer: shapeChoice(sh, look),
-      explain: `This is the ${sh.name}. It ${sh.has}.`, visual: null, explainVisual: null };
+  // How many vertices? The shapes are turned, stretched and crooked. A count too low left a corner out, and one over
+  // counted the first one again; the three numbers are neighbors, and the answer is the lowest, the middle or the highest.
+  'qve3-vertices': (rng) => {
+    const n = pick(rng, [3, 4, 5, 5, 6, 6]); const [s, l] = qve3Any(rng, QVE3_BY_SIDES[n]); const lo = Math.max(3, n - randInt(rng, 0, 2)); const others = [lo, lo + 1, lo + 2].filter((c) => c !== n);
+    return qve3Ask(rng, { prompt: 'How many vertices does this shape have?', show: `s.${s}.${l}.${qve3Hue(rng)}`, answer: String(n), key: `qve3 vertices ${n}`,
+      wrong: others.map((c) => [String(c), capFirst(NUMBER_NAMES[c]), c < n ? 'leaves some corners out. Touch each one once as you count.' : c === n + 1 ? 'counts one corner twice. Remember where you started.' : 'is too many. Touch each corner once as you count.']),
+      explain: `Count each corner once, ${countUp(n)}. This shape has ${NUMBER_NAMES[n]} vertices.` });
   },
-  'f1-sides': (rng) => {
-    const sh = pickShape1(rng, ['circle']); const look = pick(rng, sh.looks);
-    return { type: 'choice', story: null, prompt: 'How many sides does this shape have?', choices: shuffle(rng, ['3', '4', '6']), answer: String(sh.sides),
-      explain: `Count the sides of the ${sh.name}, ${countUp(sh.sides)}. A ${sh.name} has ${sh.sides} sides, however it is turned or stretched.`, visual: { kind: 'shape', name: sh.name, variant: look }, explainVisual: null };
+  // Which one belongs? Three shapes with the same number of sides, all one color, and three to pick from, one of them with that many sides. The
+  // colors of the three to pick from are dealt by chance, so the one that matches by color is wrong two times in three.
+  'qve3-belongs': (rng) => {
+    const n = pick(rng, [3, 4, 4, 5, 6]); const all = QVE3_BY_SIDES[n].map((s) => shuffle(rng, Object.keys(QVE3_SHAPES[s])).map((l) => [s, l])); const four = n === 4 ? shuffle(rng, all).slice(0, 4).map((x) => x[0]) : all[0].slice(0, 4);
+    const near = n === 3 ? 4 : n === 6 ? 5 : pick(rng, [n - 1, n + 1]); const far = pick(rng, [3, 4, 5, 6].filter((k) => k !== n && k !== near)); const cols = shuffle(rng, Object.keys(QVE3_COLORS)).slice(0, 3); const deal = shuffle(rng, cols);
+    const tiles = [four[3], qve3Any(rng, QVE3_BY_SIDES[near]), qve3Any(rng, QVE3_BY_SIDES[far])]; const tile = ([s, l], i) => qve3G(`s.${s}.${l}.${deal[i]}`);
+    return qve3Ask(rng, { story: 'These three shapes belong together by their sides.', prompt: 'Which one belongs with them?', show: four.slice(0, 3).map(([s, l]) => `s.${s}.${l}.${cols[0]}`).join('+'), answer: tile(tiles[0], 0), key: `qve3 belongs ${n}`,
+      wrong: [1, 2].map((i) => [tile(tiles[i], i), 'This one', `has ${QVE3_NUM[i === 1 ? near : far]} sides. Count the sides of the three together.`]), explain: `Each of the three has ${QVE3_NUM[n]} sides, and so does this one.` });
   },
-  'f1-vertices': (rng) => {
-    const sh = pickShape1(rng); const look = pick(rng, sh.looks);
-    const choices = shuffle(rng, [String(sh.vertices), ...shuffle(rng, [0, 3, 4, 6].filter((n) => n !== sh.vertices)).slice(0, 2).map(String)]);
-    return { type: 'choice', story: null, prompt: 'How many vertices does this shape have?', choices, answer: String(sh.vertices),
-      explain: sh.vertices ? `A ${sh.name} has ${countWords(sh.vertices)} vertices, one at each corner where two sides meet.` : 'A circle is round all the way around, with no straight sides, so it has no vertices.', visual: { kind: 'shape', name: sh.name, variant: look }, explainVisual: null };
+  // Which club can it get in? The rectangle club asks for four square corners, the rhombus club for four sides the same length, and a square has both.
+  'qve3-club': (rng) => {
+    const k = randInt(rng, 0, 3); const x = pick(rng, QVE3_CLUB_POOL[k]); const f = qve3Facts(...x); const both = k === 2; const answer = QVE3_CLUBS[k];
+    const why = { 0: both ? 'leaves out a club. Look at how long its four sides are.' : f.n !== 4 ? 'asks for four sides. Count these.' : 'asks for four square corners. Look at these corners.',
+      1: both ? 'leaves out a club. Look at its corners.' : f.n !== 4 ? 'asks for four sides. Count these.' : 'asks for four sides the same length. Look at these sides.',
+      2: k === 0 ? 'would need all four sides the same length. Two of these are longer.' : k === 1 ? 'would need square corners, and these corners lean.' : f.n !== 4 ? 'would need four sides. Count these.' : 'would need square corners and sides the same length.', 3: 'cannot be. A club says yes. Look again at its corners and its sides.' };
+    return qve3Ask(rng, { story: 'This shape wants to get in a club.', prompt: 'Which club can it get in?', show: `s.${x[0]}.${x[1]}.${qve3Hue(rng)}`, answer, key: `qve3 club ${x[0]}`, wrong: QVE3_CLUBS.map((c, i) => [c, c, why[i]]).filter(([c]) => c !== answer),
+      explain: both ? 'Both clubs. It has four square corners, and its four sides are all the same length.' : k === 0 ? 'Just the rectangle club. It has four square corners, but two sides are longer.' : k === 1 ? 'Just the rhombus club. Its four sides are the same length, but its corners are not square corners.' : `Neither club. It ${f.n !== 4 ? `has ${QVE3_NUM[f.n]} sides, not four` : 'has four sides, but no square corners, and its sides are not all the same length'}.` });
   },
-  // A look, a color or a size never changes a shape (TEKS 1.6B); a leaning rhombus and a long rectangle are not squares.
-  'f1-still': (rng) => {
-    const r = rng();
-    if (r < 0.45) {
-      const sh = pickShape1(rng, ['circle']); const look = pick(rng, sh.looks.filter((x) => x !== 'plain'));
-      return { type: 'choice', story: `This ${sh.name} is ${LOOK_WORDS[look]}.`, prompt: `Is it still a ${sh.name}?`, choices: ['Yes', 'No'], answer: 'Yes',
-        explain: `Yes. Being ${LOOK_WORDS[look]} does not change its sides or its vertices. It still ${sh.has}, so it is still a ${sh.name}.`, visual: { kind: 'shape', name: sh.name, variant: look }, explainVisual: null };
-    }
-    if (r < 0.75) {
-      const sh = pickShape1(rng); const colour = pick(rng, ['red', 'blue', 'yellow']); const scale = pick(rng, ['big', 'small']);
-      return { type: 'choice', story: `This ${sh.name} is ${colour} and ${scale}.`, prompt: `Is it still a ${sh.name}?`, choices: ['Yes', 'No'], answer: 'Yes',
-        explain: `Yes. Its color and its size do not change a shape. It still ${sh.has}, so it is still a ${sh.name}.`, visual: { kind: 'item', shape: sh.name, colour, scale }, explainVisual: null };
-    }
-    return rng() < 0.5
-      ? { type: 'choice', story: 'This rhombus leans, so its corners are not square corners.', prompt: 'Is it a square?', choices: ['Yes', 'No'], answer: 'No',
-        explain: 'No. A square has four square corners. This rhombus has four equal sides, but it leans, so it is a rhombus and not a square.', visual: { kind: 'shape', name: 'rhombus', variant: pick(rng, ['plain', 'leaning']) }, explainVisual: null }
-      : { type: 'choice', story: 'This rectangle has two long sides and two short sides.', prompt: 'Is it a square?', choices: ['Yes', 'No'], answer: 'No',
-        explain: 'No. A square has four sides all the same length. This rectangle has two long sides and two short sides, so it is not a square.', visual: { kind: 'shape', name: 'rectangle', variant: pick(rng, ['plain', 'tall']) }, explainVisual: null };
+  // Two of one kind in two looks, and one that is close but not the same kind (QVE3_ODD).
+  'qve3-odd': (rng) => {
+    const [a, b, kind] = pick(rng, QVE3_ODD); const [l1, l2] = shuffle(rng, Object.keys(QVE3_SHAPES[a])); const col = qve3Hue(rng); const odd = [b, b === 'quad' ? 'dart' : qve3Look(rng, b)]; const tile = ([s, l]) => qve3G(`s.${s}.${l}.${col}`);
+    return qve3Ask(rng, { story: 'Two of these are the same kind of shape.', prompt: 'Which one is different?', answer: tile(odd), key: `qve3 odd ${[a, b].sort().join(' ')}`, twoLooks: true, wrong: [l1, l2].map((l) => [tile([a, l]), 'This one', `${a === 'rect' ? 'has square corners' : qve3Has([a, l]).replace(', and it leans', '')}, and so does one other shape here.`]),
+      explain: `This one is different. It ${qve3Has(odd)}. The other two are ${kind}.` });
   },
-  'f1-what-counts': (rng) => {
-    const defining = ['Its number of sides', 'Its number of vertices']; const not = ['Its color', 'Its size', 'Which way it turns'];
-    const why = 'A shape is named by its number of sides and its number of vertices. Its color, its size and which way it turns do not change its name.';
-    if (rng() < 0.5) { const a = pick(rng, defining); const w = shuffle(rng, not).slice(0, 2);
-      return { type: 'choice', story: null, prompt: 'Which of these can change what a shape is called?', choices: shuffle(rng, [a, ...w]), answer: a, explain: `${a} can change what a shape is called. ${why}`, visual: null, explainVisual: null }; }
-    const a = pick(rng, not); const w = shuffle(rng, defining).slice(0, 2);
-    return { type: 'choice', story: null, prompt: 'Which of these does not change what a shape is called?', choices: shuffle(rng, [a, ...w]), answer: a, explain: `${a} does not change what a shape is called. ${why}`, visual: null, explainVisual: null };
-  },
-  'f1-tap-by-sides': (rng) => {
-    const n = pick(rng, [0, 3, 4, 6]); const fits = SHAPES1.filter((x) => x.sides === n); const sh = pick(rng, fits); const look = pick(rng, sh.looks);
-    const wrongs = shuffle(rng, SHAPES1.filter((x) => x.sides !== n)).slice(0, 2);
-    const choices = shuffle(rng, [shapeChoice(sh, look), ...wrongs.map((x) => shapeChoice(x, pick(rng, x.looks)))]);
-    return { type: 'choice', story: null, prompt: n === 0 ? 'Tap the shape with no straight sides.' : `Tap the shape with ${countWords(n)} sides.`, choices, answer: shapeChoice(sh, look),
-      explain: n === 0 ? 'The circle is round all the way around, with no straight sides at all.' : `The ${sh.name} has ${countWords(n)} sides. Count them, ${countUp(n)}.`, visual: null, explainVisual: null };
-  },
-  'f1-odd-one-out': (rng) => {
-    const sh = pickShape1(rng, ['circle']); const looks = shuffle(rng, sh.looks).slice(0, 2);
-    const other = pick(rng, SHAPES1.filter((x) => x.name !== sh.name && !(IS_ALSO[sh.name] || []).includes(x.name)));
-    const choices = shuffle(rng, [shapeChoice(other, pick(rng, other.looks)), shapeChoice(sh, looks[0]), shapeChoice(sh, looks[1])].map((c, i) => `${c}#${i}`));
-    return { type: 'choice', story: 'Two of these are the same shape, even though they look different.', prompt: 'Tap the one that is a different shape.', choices, answer: choices.find((c) => c.startsWith(`shape:${other.name}`)),
-      explain: `Two of them are ${plural1(sh.name)}. Each one ${sh.has}, even though they look different. The ${other.name} ${other.has}, so it is the different one.`, visual: null, explainVisual: null };
-  },
-  'f1-special': (rng) => pick(rng, [
-    { type: 'choice', story: null, prompt: 'Is this square a rhombus too?', choices: ['Yes', 'No'], answer: 'Yes', explain: 'Yes. A rhombus has four straight sides all the same length, and so does a square. A square is a special rhombus, one with four square corners.', visual: { kind: 'shape', name: 'square', variant: pick(rng, ['plain', 'turned']) }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Is this rhombus a square?', choices: ['Yes', 'No'], answer: 'No', explain: 'No. This rhombus leans, so its corners are not square corners. A square needs four square corners.', visual: { kind: 'shape', name: 'rhombus', variant: pick(rng, ['plain', 'leaning']) }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Is this square a rectangle too?', choices: ['Yes', 'No'], answer: 'Yes', explain: 'Yes. A square has four straight sides and four square corners, like every rectangle, and all four of its sides are the same length. A square is a special rectangle.', visual: { kind: 'shape', name: 'square', variant: pick(rng, ['plain', 'small']) }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Is this rectangle a square?', choices: ['Yes', 'No'], answer: 'No', explain: 'No. This rectangle has two long sides and two short sides. A square has all four sides the same length, so this one is not a square.', visual: { kind: 'shape', name: 'rectangle', variant: pick(rng, ['plain', 'tall']) }, explainVisual: null },
-  ]),
+});
+
+// Drawing shapes (the same engineer). In plain terms: a shape follows its rule, closed, with this many straight sides, and everything else about it is
+// the child's to choose. The banks ask what went wrong with a drawing, which ending closes it, which drawing keeps a rule, and which change makes a new shape.
+const QVE3_WRONG = [
+  ['triangle', 3, { few: null, many: [['quad', 'dart'], ['trap', 'plain'], ['quad', 'crooked']], own: ['tri'] }], ['rectangle', 4, { few: [['tri', 'slant'], ['tri', 'plain']], many: [['pent', 'house'], ['pent', 'cut']], own: ['rect'] }],
+  ['rhombus', 4, { few: [['tri', 'plain'], ['tri', 'down']], many: [['pent', 'plain'], ['pent', 'crooked']], own: ['rhombus'] }], ['hexagon', 6, { few: [['pent', 'plain'], ['pent', 'crooked'], ['quad', 'crooked']], many: [['sept', 'plain']], own: ['hex'] }],
+];
+const QVE3_FAULTS = { gap: ['It has a gap', 'A gap', 'would leave the line open. This line goes all the way around.'], curve: ['One side is curved', 'A curved side', 'would bend. Every side here is straight.'], few: ['It has too few sides', 'Too few sides', 'would be fewer than'], many: ['It has too many sides', 'Too many sides', 'would be more than'] };
+// The rules a drawing can keep: the rule's words, the shapes that keep it, and those that nearly do (l a line drawing: ok, gap or curve). must always stands by.
+const QVE3_RULES = [
+  { rule: 'Three straight sides, and closed.', fits: ['tri'], beside: ['quad.dart.ok', 'trap.plain.ok'], must: ['tri.gap', 'tri.curve'] }, { rule: 'Six straight sides, and closed.', fits: ['hex'], beside: ['pent.plain.ok', 'pent.crooked.ok', 'sept.plain.ok'], must: ['hex.gap', 'hex.curve'] },
+  { rule: 'Five straight sides, and closed.', fits: ['pent'], beside: ['hex.plain.ok', 'hex.crooked.ok', 'quad.crooked.ok'], must: ['pent.gap', 'pent.curve'] }, { rule: 'Four sides the same length, and no square corners.', fits: ['rhombus'], beside: ['para.plain.ok', 'para.back.ok', 'rect.plain.ok'], must: ['square.ok'] },
+  { rule: 'Four square corners, and four sides the same length.', fits: ['square'], beside: ['rhombus.leaning.ok', 'rhombus.wide.ok', 'rhombus.plain.ok'], must: ['rect.ok'] }, { rule: 'Four square corners, two long sides and two short sides.', fits: ['rect'], beside: ['para.plain.ok', 'para.back.ok', 'trap.plain.ok'], must: ['square.ok'] },
+];
+const qve3LineWhy = ([s, l, f]) => (f === 'gap' ? 'has a gap, so it is not closed.' : f === 'curve' ? 'has a curved side, and a side must be straight.' : `${qve3Has([s, l])}.`);
+// Changes a child can make to a shape: true where the change makes a new kind of shape, worked out for the shape it starts as. Color, size and turning
+// never do; a side more always does; longer sides and leaning do only where the shape's name asks for matching sides or square corners.
+const QVE3_CHANGES = {
+  red: { said: 'Paint it red', name: 'Red paint', makes: () => false, why: 'changes its color, and nothing else about it.' }, big: { said: 'Make it bigger', name: 'A bigger size', makes: () => false, why: 'is still the same shape, just bigger.' },
+  small: { said: 'Make it smaller', name: 'A smaller size', makes: () => false, why: 'is still the same shape, just smaller.' }, turn: { said: 'Turn it around', name: 'Turning it', makes: () => false, why: 'moves it, and nothing else about it changes.' },
+  add: { said: 'Add one more side', name: 'Adding one', makes: () => true, why: 'would give it a new count, and a new name.' }, cut: { said: 'Cut off one corner', name: 'Cutting it', makes: () => true, why: 'would leave a new edge there. Count again.' },
+  long: { said: 'Make two sides longer', name: 'Making two longer', makes: (s) => s === 'square', why: 'would leave them not all the same length.', keep: 'changes how long they are, and not how many.' }, lean: { said: 'Lean it over', name: 'Leaning it over', makes: (s) => s === 'square' || s === 'rectangle', why: 'would leave it with no square corners.' },
+};
+const QVE3_CHANGE_FOR = { triangle: ['tri', ['red', 'big', 'small', 'turn', 'long', 'add', 'cut']], square: ['square', ['red', 'big', 'small', 'turn', 'long', 'lean', 'add', 'cut']], rectangle: ['rect', ['red', 'big', 'small', 'turn', 'lean', 'add', 'cut']], hexagon: ['hex', ['red', 'big', 'small', 'turn', 'long', 'add', 'cut']] };
+Object.assign(GENERATORS, {
+  // Trace a shape, a rhombus or a hexagon most of the time, since kindergarten traces the other four.
   'g1-trace-shape': (rng) => {
     const name = pick(rng, TRACE_SHAPES_1); const word = name.slice(6);
     return { type: 'trace', traceKind: 'shape', story: null, prompt: `Trace the ${word}. Start at the dot.`, choices: [], answer: name,
       explain: `That is a ${word}. ${SHAPE_STROKES[name]}`, visual: null, explainVisual: null };
+  },
+  // This is not a triangle. What went wrong? The drawing has one thing wrong, a gap, a curved side, or too few or too many sides (QVE3_WRONG).
+  'qve3-wrong': (rng) => {
+    const [name, n, r] = pick(rng, QVE3_WRONG); const f = pick(rng, ['gap', 'curve', ...(r.few ? ['few'] : []), 'many']); const x = f === 'few' || f === 'many' ? pick(rng, r[f]) : qve3Any(rng, r.own); const others = shuffle(rng, Object.keys(QVE3_FAULTS).filter((k) => k !== f)).slice(0, 2);
+    return qve3Ask(rng, { story: `This is not a ${name}.`, prompt: 'What went wrong?', show: `l.${x[0]}.${x[1]}.${f === 'gap' || f === 'curve' ? f : 'ok'}`, answer: QVE3_FAULTS[f][0], key: `qve3 wrong ${name} ${f}`, wrong: others.map((k) => [QVE3_FAULTS[k][0], QVE3_FAULTS[k][1], `${QVE3_FAULTS[k][2]}${k === 'few' || k === 'many' ? ` ${QVE3_NUM[n]}. Count these sides.` : ''}`]),
+      explain: f === 'gap' ? 'It has a gap, so the line is not closed.' : f === 'curve' ? `One side is curved, and every side of a ${name} is straight.` : `It has ${QVE3_NUM[qve3Facts(...x).n]} sides, and a ${name} has ${QVE3_NUM[n]}.` });
+  },
+  // Which ending makes a hexagon? The same open line is ended straight, with one side more, or with a bend, two sides more, and either can be the one asked for.
+  'qve3-ending': (rng) => {
+    const b = pick(rng, Object.keys(QVE3_ENDS)); const { pts, made } = QVE3_ENDS[b]; const sides = pts.length - 1; const bent = rng() < 0.5; const total = sides + (bent ? 2 : 1); const turn = b === 'rhombus' ? pick(rng, [0, 2]) : randInt(rng, 0, 3);
+    const thing = bent ? (total === 6 ? 'a hexagon' : `a shape with ${QVE3_NUM[total]} sides`) : made || `a shape with ${QVE3_NUM[total]} sides`; const tile = (e) => qve3G(`e.${b}.${e}.${turn}`); const third = pick(rng, ['short', 'curve']);
+    return qve3Ask(rng, { story: 'This shape is not closed yet.', prompt: `Which ending makes ${thing}?`, show: `e.${b}.none.${turn}`, answer: tile(bent ? 'bent' : 'straight'), key: `qve3 ending ${b}`,
+      wrong: [[tile(bent ? 'straight' : 'bent'), 'This ending', bent ? `is one side, so there are only ${QVE3_NUM[sides + 1]}.` : `bends, so it makes ${QVE3_NUM[sides + 2]} sides.`], [tile(third), 'This ending', third === 'short' ? 'stops short, so there is still a gap.' : 'is curved, and a side must be straight.']],
+      explain: bent ? `This ending bends, so it adds two sides. Now there are ${QVE3_NUM[total]}.` : `This ending is one straight side. Now there are ${QVE3_NUM[total]}, and the shape is closed.` });
+  },
+  // Which drawing keeps the rule? The rule says what it must have and never the shape's name; one drawing that nearly keeps it always stands by.
+  'qve3-rule': (rng) => {
+    const r = pick(rng, QVE3_RULES); const right = [...qve3Any(rng, r.fits), 'ok']; const m = pick(rng, r.must).split('.'); const wrong = [[m[0], qve3Look(rng, m[0]), m[1]], pick(rng, r.beside).split('.')]; const tile = (x) => qve3G(`l.${x.join('.')}`);
+    return qve3Ask(rng, { story: `Here is a rule. ${r.rule}`, prompt: 'Which drawing follows the rule?', answer: tile(right), key: `qve3 rule ${r.fits[0]}`, wrong: wrong.map((x) => [tile(x), 'This one', qve3LineWhy(x)]),
+      explain: `This one follows the rule. It ${qve3Has(right)}${/closed/.test(r.rule) ? ', and it is closed' : ''}.` });
+  },
+  // Which change makes a new shape, and which one leaves it the same shape? (QVE3_CHANGES)
+  'qve3-change': (rng) => {
+    const name = pick(rng, Object.keys(QVE3_CHANGE_FOR)); const [s, can] = QVE3_CHANGE_FOR[name]; const fresh = rng() < 0.5; const of = (yes) => shuffle(rng, can.filter((c) => QVE3_CHANGES[c].makes(name) === yes)); const a = of(fresh)[0]; const others = of(!fresh);
+    const w = others.filter((c, i) => i === others.findIndex((d) => (/^(?:big|small)$/.test(d) ? 'size' : d) === (/^(?:big|small)$/.test(c) ? 'size' : c))).slice(0, 2); const C1 = QVE3_CHANGES[a];
+    return qve3Ask(rng, { story: `This is a ${name}.`, prompt: fresh ? 'Which change makes it a new shape?' : `Which change leaves it a ${name}?`, show: `s.${s}.${qve3Look(rng, s)}.${pick(rng, ['g', 'b', 'y'])}`, answer: C1.said, key: `qve3 change ${name}`, wrong: w.map((c) => [QVE3_CHANGES[c].said, QVE3_CHANGES[c].name, fresh && QVE3_CHANGES[c].keep ? QVE3_CHANGES[c].keep : QVE3_CHANGES[c].why]),
+      explain: fresh ? `${C1.said}. Then it is not a ${name} anymore, because its ${a === 'long' ? 'sides are not all the same length' : a === 'lean' ? 'corners are not square corners' : 'number of sides is new'}.` : `${C1.said}. ${a === 'long' ? `It still has ${QVE3_NUM[qve3Facts(s, 'plain').n]} straight sides, so it is` : 'Its sides and corners stay the same, so it is'} still a ${name}.` });
+  },
+});
+
+// Halves and fourths, and More shares, smaller shares (the same engineer). In plain terms: two parts are halves only when they are the same size, and
+// four are fourths only then; the more parts a whole is cut in, the smaller each one is. Every size is worked out from the cut itself (qve3Parts).
+const QVE3_EATEN = ['pizza', 'pancake', 'sandwich', 'brownie']; const qve3Food = (rng, list = Object.keys(QVE3_FOODS)) => pick(rng, list); const qve3CutOf = (rng, food, kind) => pick(rng, QVE3_CUTS_OF[QVE3_FOODS[food]][kind]);
+const QVE3_PEOPLE = [['Farouk', 'he'], ['Priscilla', 'she'], ['Bartek', 'he'], ['Petunia', 'she']];
+// What the parts of a cut are: how many, and whether they match.
+const qve3Kind = (food, cut) => { const n = qve3Parts(food, cut).length; return !qve3Even(food, cut) ? 'Neither' : n === 2 ? 'Halves' : n === 4 ? 'Fourths' : 'Neither'; };
+const qve3PartsAre = (food, cut) => { const n = qve3Parts(food, cut).length; return `${QVE3_NUM[n]} parts, ${qve3Even(food, cut) ? `${n === 2 ? 'both' : 'all'} the same size` : 'and they are not the same size'}`; };
+const qve3An = (food) => (food === 'paper' ? 'a piece of paper' : `a ${food}`);
+Object.assign(GENERATORS, {
+  // Which cut makes halves, or fourths? The food is whole, and each tile shows where the cuts would go.
+  'qve3-cut': (rng) => {
+    const food = qve3Food(rng); const four = rng() < 0.5; const kind = four ? 'fourths' : 'halves'; const right = qve3CutOf(rng, food, four ? 'four' : 'two'); const off = qve3CutOf(rng, food, four ? 'offFour' : 'offTwo'); const other = qve3CutOf(rng, food, pick(rng, [four ? 'two' : 'four', 'three'])); const t = (c) => qve3G(`cut.${food}.${c}`);
+    return qve3Ask(rng, { story: `Let's cut this ${food}.`, prompt: `Which cut makes ${kind}?`, show: `part.${food}.none.0`, answer: t(right), key: `qve3 cut ${kind}`,
+      wrong: [[t(off), 'This cut', four ? 'makes four parts, but they are not the same size.' : 'makes one big part and one small part.'], [t(other), 'This cut', `makes ${QVE3_NUM[qve3Parts(food, other).length]} parts, and ${kind} are ${four ? 'four' : 'two'}.`]], explain: `This cut makes ${QVE3_NUM[four ? 4 : 2]} parts that are the same size, so they are ${kind}.` });
+  },
+  // Halves, fourths or neither? The parts are pulled apart, so a child counts them and looks at their sizes.
+  'qve3-kind': (rng) => {
+    const answer = pick(rng, ['Halves', 'Fourths', 'Neither']); const food = qve3Food(rng); const cut = qve3CutOf(rng, food, answer === 'Halves' ? 'two' : answer === 'Fourths' ? 'four' : pick(rng, ['offTwo', 'offFour', 'three'])); const n = qve3Parts(food, cut).length; const even = qve3Even(food, cut);
+    const why = { Halves: n === 2 ? 'must be the same size. One of these parts is bigger.' : 'are two equal parts. Count these parts.', Fourths: n === 4 ? 'must all be the same size. Look at these sizes.' : 'are four equal parts. Count these parts.', Neither: 'cannot be. These parts are the same size, so count them.' };
+    return qve3Ask(rng, { story: `This ${food} is cut in parts.`, prompt: 'Are they halves, fourths or neither?', show: `apart.${food}.${cut}`, answer, key: `qve3 kind ${food}`, wrong: ['Halves', 'Fourths', 'Neither'].filter((c) => c !== answer).map((c) => [c, c, why[c]]),
+      explain: `${answer}. There are ${QVE3_NUM[n]} parts, ${even ? `${n === 2 ? 'both' : 'all'} the same size${answer === 'Neither' ? ', and that is not two or four' : ''}` : 'but they are not the same size'}.` });
+  },
+  // Which one does not show halves, or fourths? Two tiles show it, cut in two ways, and one does not: a wrong size, or a wrong number of parts.
+  'qve3-not': (rng) => {
+    const four = rng() < 0.5; const kind = four ? 'fourths' : 'halves'; const food = qve3Food(rng); const [a, b] = shuffle(rng, QVE3_CUTS_OF[QVE3_FOODS[food]][four ? 'four' : 'two']); const odd = qve3CutOf(rng, food, pick(rng, [four ? 'offFour' : 'offTwo', four ? 'offFour' : 'offTwo', 'three', four ? 'two' : 'four'])); const t = (c) => qve3G(`part.${food}.${c}.0`);
+    return qve3Ask(rng, { story: `Two of these show ${kind}.`, prompt: `Which one does not show ${kind}?`, answer: t(odd), key: `qve3 not ${kind}`, twoLooks: true, wrong: [a, b].map((c) => [t(c), 'This one', `has ${QVE3_NUM[four ? 4 : 2]} parts the same size, so it shows ${kind}.`]),
+      explain: `This one has ${qve3PartsAre(food, odd)}, so it does not show ${kind}.` });
+  },
+  // Somebody cuts a thing and names its parts. Is it so? The number of parts is always right, so only their sizes tell.
+  'qve3-right': (rng) => {
+    const [who, he] = pick(rng, QVE3_PEOPLE); const four = rng() < 0.5; const yes = rng() < 0.5; const food = qve3Food(rng); const kind = four ? 'fourths' : 'halves'; const cut = qve3CutOf(rng, food, four ? (yes ? 'four' : 'offFour') : yes ? 'two' : 'offTwo'); const n = four ? 'four' : 'two';
+    return qve3Ask(rng, { story: `${who} cuts ${qve3An(food)} in ${n} parts and says, these are ${kind}.`, prompt: `Is ${he} right?`, show: `part.${food}.${cut}.0`, yes, key: `qve3 right ${kind}`, why: yes ? `would mean the parts are different sizes, but these ${n} parts match.` : `would mean the parts are the same size, but one is bigger.`,
+      explain: yes ? `Yes. The ${n} parts are the same size, so they are ${kind}.` : `No. There are ${n} parts, but they are not the same size, so they are not ${kind}.` });
+  },
+  // What part is colored in? One half, one fourth (or one quarter, its other name), or the whole.
+  'qve3-part': (rng) => {
+    const food = qve3Food(rng); const f = pick(rng, ['One fourth', 'One quarter']); const k = pick(rng, [0, 0, 1, 1, 1, 2]); const answer = ['One half', f, 'The whole'][k]; const cut = k === 2 ? pick(rng, ['none', qve3CutOf(rng, food, 'two'), qve3CutOf(rng, food, 'four')]) : qve3CutOf(rng, food, k ? 'four' : 'two'); const total = qve3Parts(food, cut).length;
+    const why = { 'One half': k === 2 ? 'would leave some of it with no color.' : 'would be one of two equal parts. Count all the parts.', [f]: k === 2 ? 'would leave most of it with no color.' : 'would be one of four equal parts. Count all the parts.', 'The whole': 'would be all of it. Some of this has no color.' };
+    return qve3Ask(rng, { story: `Look at this ${food}.`, prompt: 'What part is colored in?', show: `part.${food}.${cut}.${k === 2 ? total : 1}`, answer, key: `qve3 part ${food}`, wrong: ['One half', f, 'The whole'].filter((c) => c !== answer).map((c) => [c, c, why[c]]),
+      explain: k === 2 ? `The whole. All of the ${food} is colored in.` : `${answer}. One of ${k ? 'four' : 'two'} equal parts is colored in.` });
+  },
+  // One half or one fourth of the same thing, bigger or smaller? A fourth and a quarter are the same size, and that is asked too.
+  'qve3-bigger': (rng) => {
+    const food = qve3Food(rng, QVE3_EATEN); const big = rng() < 0.5; const same = rng() < 0.25; const f = pick(rng, ['One fourth', 'One quarter']); const word = big ? 'bigger' : 'smaller'; const pair = same ? ['One fourth', 'One quarter'] : shuffle(rng, ['One half', f]); const low = (c) => c.toLowerCase(); const answer = same ? 'They are the same' : big ? 'One half' : f;
+    const why = (c) => (same ? `is not ${word}. It has another name. Say both names again.` : c === 'They are the same' ? 'cannot be right. More parts means smaller parts.' : c === 'One half' ? 'is one of only two parts, so it is a big part.' : 'is one of four parts, and more parts means smaller parts.');
+    return qve3Ask(rng, { story: `Here is one whole ${food}.`, prompt: `Which is ${word}, ${low(pair[0])} or ${low(pair[1])} of it?`, show: `part.${food}.none.0`, answer, key: `qve3 bigger ${same ? 'same' : word}`, wrong: [...pair, 'They are the same'].filter((c) => c !== answer).map((c) => [c, c === 'They are the same' ? 'The same size' : c, why(c)]),
+      explain: same ? 'They are the same. A quarter is another name for a fourth.' : `${answer}. One of two parts is bigger than one of four parts of the same ${food}.` });
+  },
+  // Friends share one thing in equal parts. When is each part the biggest, or the smallest? The tiles are groups of friends.
+  'qve3-friends': (rng) => {
+    const food = qve3Food(rng, QVE3_EATEN); const big = rng() < 0.5; const ns = shuffle(rng, [2, 3, 4, 6]).slice(0, 3); const best = big ? Math.min(...ns) : Math.max(...ns); const t = (n) => qve3G(`kids.${n}`);
+    return qve3Ask(rng, { story: `Friends share one ${food} in equal parts.`, prompt: `When does each friend get the ${big ? 'biggest' : 'smallest'} part?`, show: `part.${food}.none.0`, answer: t(best), key: `qve3 friends ${big ? 'big' : 'small'}`, wrong: ns.filter((n) => n !== best).map((n) => [t(n), 'This group', big ? 'has more friends, so the food is cut in more parts.' : 'has fewer friends, so the food is cut in fewer parts.']),
+      explain: `When ${QVE3_NUM[best]} friends share. ${big ? 'Fewer parts means bigger parts.' : 'More parts means smaller parts.'}` });
+  },
+  // How many parts make the whole, or how many more do? Some parts are here, and an empty spot shows where each of the others goes.
+  'qve3-whole': (rng) => {
+    const food = qve3Food(rng, QVE3_EATEN); const [total, here] = pick(rng, [[4, 1], [4, 2], [4, 3], [2, 1], [4, 4], [2, 2]]); const cut = qve3CutOf(rng, food, total === 4 ? 'four' : 'two'); const all = here === total; const kind = total === 4 ? 'fourths' : 'halves'; const n = all ? total : total - here;
+    const others = shuffle(rng, [1, 2, 3, 4].filter((c) => c !== n && c !== here && c !== total)); const wrong = [...(all ? [] : [...new Set([here, total])].filter((c) => c !== n)), ...others].slice(0, 2);
+    const why = (c) => (all ? (c < n ? 'would leave a part of it out. Count every part.' : 'is too many. Count each part once.') : c === total ? `is how many ${kind} the whole has. Some are here already.` : c === here ? 'is how many are here now. Count the empty spots.' : 'does not fill the empty spots. Count them.');
+    return qve3Ask(rng, { story: all ? `Here is every part of a ${food}.` : `Part of this ${food} is gone.`, prompt: all ? `How many ${kind} make the whole?` : `How many more ${kind} make the whole?`, show: all ? `apart.${food}.${cut}` : `left.${food}.${cut}.${here}`, answer: String(n), key: `qve3 whole ${total} ${here}`, wrong: wrong.map((c) => [String(c), capFirst(QVE3_NUM[c]), why(c)]),
+      explain: all ? `${capFirst(QVE3_NUM[total])} ${kind} make the whole. Count them, ${countUp(total)}.` : `${capFirst(QVE3_NUM[here])} ${here === 1 ? 'is' : 'are'} here, and ${QVE3_NUM[n]} more ${n === 1 ? 'makes' : 'make'} ${QVE3_NUM[total]}, the whole ${food}.` });
+  },
+  // The same amount, cut another way: one half and two fourths, or all of it in two parts and in four.
+  'qve3-same': (rng) => {
+    const food = qve3Food(rng); const four = QVE3_FOODS[food] === 'circle' ? 'cross' : pick(rng, ['cross', 'strips']); const [a, aAmt, b, bn] = pick(rng, [['half.1', 0.5, four, 2], [`${four}.2`, 0.5, 'half', 1], ['half.2', 1, four, 4], [`${four}.4`, 1, 'half', 2]]); const amt = (c, n) => n / qve3Parts(food, c).length;
+    const pool = aAmt === 1 ? [[four, 3], [four, 2], ['half', 1]] : a[0] === 'h' ? [[four, 1], [four, 3], [four, 4]] : [[four, 1], [four, 3], ['half', 2]]; const wrong = shuffle(rng, pool).slice(0, 2); const t = ([c, n]) => qve3G(`part.${food}.${c}.${n}`);
+    return qve3Ask(rng, { story: `Look at how much of this ${food} is colored in.`, prompt: 'Which one has the same amount colored in?', show: `part.${food}.${a}`, answer: t([b, bn]), key: `qve3 same ${a}`, wrong: wrong.map((x) => [t(x), 'This one', `has ${amt(...x) > aAmt ? 'more' : 'less'} colored in than the top picture.`]),
+      explain: aAmt === 1 ? 'The same amount. Two halves make the whole, and so do four fourths.' : 'The same amount. Two fourths together are as big as one half.' });
+  },
+  // Half of this one and half of that one: the same amount only when the two wholes are the same size.
+  'qve3-wholes': (rng) => {
+    const [[a], [b]] = shuffle(rng, QVE3_PEOPLE); const food = qve3Food(rng, QVE3_EATEN); const yes = rng() < 0.5; const four = rng() < 0.4; const part = four ? 'a fourth' : 'half'; const cut = four ? 'cross' : 'half'; const small = yes ? [false, false] : shuffle(rng, [true, false]); const t = (s) => `part.${food}.${cut}.1${s ? '.small' : ''}`;
+    return qve3Ask(rng, { story: `${a} eats ${part} of one ${food}, and ${b} eats ${part} of the other.`, prompt: 'Do they eat the same amount?', show: small.map(t).join('+'), yes, key: `qve3 wholes ${food}`, why: yes ? `would mean one of them eats more, but each whole ${food} is the same size.` : `would mean the same amount, but one whole ${food} is bigger.`,
+      explain: yes ? `Yes. Each whole ${food} is the same size, so ${part} of each one is the same amount.` : `No. One whole ${food} is bigger, so ${part} of it is more.` });
   },
 });
 
@@ -59191,60 +59465,6 @@ Object.assign(GENERATORS, {
       return { type: 'choice', story: null, prompt: `Can ${f.pieces.toLowerCase()} make a ${f.result}?`, choices: ['Yes', 'No'], answer: 'Yes', explain: `Yes. ${f.why}`, visual: { kind: 'joined', figure: f.figure }, explainVisual: null }; }
     const n = pick(rng, JOIN_NO);
     return { type: 'choice', story: null, prompt: `Can ${n.pieces.toLowerCase()} make a ${n.result}?`, choices: ['Yes', 'No'], answer: 'No', explain: n.why, visual: null, explainVisual: null };
-  },
-});
-
-// Halves and fourths (pass KY, TEKS 1.6G and 1.6H). A cut shape is drawn by SharesPic in ui.jsx; the unequal cuts are the
-// non-examples, two or four pieces that are not the same size.
-const FAIR2 = ['half', 'half-across', 'half-slant']; const FAIR4 = ['fourths', 'fourths-strips', 'fourths-x']; const UNFAIR = ['unequal-two', 'unequal-four'];
-const SHARE_SHAPES = ['circle', 'square', 'rectangle'];
-const cutsFor = (shape, cuts) => cuts.filter((c) => !(shape === 'circle' && c === 'fourths-strips'));
-const pieceCount = (cut) => (FAIR4.includes(cut) || cut === 'unequal-four' ? 4 : cut === 'none' ? 1 : 2);
-const shareWhy = (shape, cut) => (FAIR2.includes(cut) ? `The ${shape} is cut into two pieces that are the same size, and two fair shares are halves.` : FAIR4.includes(cut) ? `The ${shape} is cut into four pieces that are the same size, and four fair shares are fourths.` : cut === 'unequal-two' ? `The ${shape} is cut into two pieces, but one piece is bigger than the other, so they are not fair shares.` : `The ${shape} is cut into four pieces of different sizes, so they are not fair shares.`);
-Object.assign(GENERATORS, {
-  'h1-halves-yes-no': (rng) => {
-    const shape = pick(rng, SHARE_SHAPES); const cut = pick(rng, cutsFor(shape, [...FAIR2, ...FAIR4, 'unequal-two'])); const yes = FAIR2.includes(cut);
-    return { type: 'choice', story: null, prompt: `Is this ${shape} cut into halves?`, choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `Yes. ${shareWhy(shape, cut)}` : FAIR4.includes(cut) ? `No. ${shareWhy(shape, cut)} Fourths are not halves.` : `No. ${shareWhy(shape, cut)} Halves must be the same size.`, visual: { kind: 'shares', shape, cut, shaded: 0 }, explainVisual: null };
-  },
-  'h1-fourths-yes-no': (rng) => {
-    const shape = pick(rng, SHARE_SHAPES); const cut = pick(rng, cutsFor(shape, [...FAIR4, ...FAIR2, 'unequal-four'])); const yes = FAIR4.includes(cut);
-    return { type: 'choice', story: null, prompt: `Is this ${shape} cut into fourths?`, choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `Yes. ${shareWhy(shape, cut)}` : FAIR2.includes(cut) ? `No. ${shareWhy(shape, cut)} Halves are not fourths.` : `No. ${shareWhy(shape, cut)} Fourths must be the same size.`, visual: { kind: 'shares', shape, cut, shaded: 0 }, explainVisual: null };
-  },
-  'h1-how-many-shares': (rng) => {
-    const shape = pick(rng, SHARE_SHAPES); const cut = pick(rng, cutsFor(shape, [...FAIR2, ...FAIR4])); const n = pieceCount(cut);
-    return { type: 'choice', story: null, prompt: `How many fair shares is this ${shape} cut into?`, choices: shuffle(rng, ['2', '3', '4']), answer: String(n),
-      explain: `${shareWhy(shape, cut)} Count the pieces, ${countUp(n)}.`, visual: { kind: 'shares', shape, cut, shaded: 0 }, explainVisual: null };
-  },
-  'h1-name-share': (rng) => {
-    const shape = pick(rng, SHARE_SHAPES); const cut = pick(rng, cutsFor(shape, [...FAIR2, ...FAIR4])); const half = FAIR2.includes(cut);
-    return { type: 'choice', story: `One piece of this ${shape} is shaded.`, prompt: `What part of the ${shape} is shaded?`, choices: shuffle(rng, ['One half', 'One fourth', 'One whole']), answer: half ? 'One half' : 'One fourth',
-      explain: half ? `The ${shape} is cut into two fair shares, so each piece is one half of it. One half is shaded.` : `The ${shape} is cut into four fair shares, so each piece is one fourth of it. One fourth is shaded.`, visual: { kind: 'shares', shape, cut, shaded: 1 }, explainVisual: null };
-  },
-  'h1-tap-shows': (rng) => {
-    const shape = pick(rng, SHARE_SHAPES); const halves = rng() < 0.5;
-    const right = pick(rng, cutsFor(shape, halves ? FAIR2 : FAIR4)); const wrongs = [halves ? 'unequal-two' : 'unequal-four', pick(rng, cutsFor(shape, halves ? FAIR4 : FAIR2))];
-    const chip = (cut) => `shares:${shape}:${cut}:0`;
-    return { type: 'choice', story: null, prompt: `Tap the ${shape} that is cut into ${halves ? 'halves' : 'fourths'}.`, choices: shuffle(rng, [right, ...wrongs].map(chip)), answer: chip(right),
-      explain: halves ? `This ${shape} is cut into two pieces that are the same size, so they are halves. The others are not halves, because one has four pieces and one has pieces of different sizes.` : `This ${shape} is cut into four pieces that are the same size, so they are fourths. The others are not fourths, because one has only two pieces and one has pieces of different sizes.`, visual: null, explainVisual: null };
-  },
-  'h1-bigger': (rng) => {
-    const [a, b] = shuffle(rng, ['Ben', 'Ada', 'Raj', 'Lily']).slice(0, 2); const food = pick(rng, ['sandwich', 'pizza', 'pancake']); const askBigger = rng() < 0.5;
-    const shape = food === 'sandwich' ? 'square' : 'circle';
-    return { type: 'choice', story: `${a} and ${b} each have a ${food} the same size. ${a} eats one half, and ${b} eats one fourth.`, prompt: askBigger ? 'Who eats the bigger piece?' : 'Who eats the smaller piece?', choices: [a, b], answer: askBigger ? a : b,
-      explain: `${askBigger ? a : b} does. A fourth is smaller than a half of the same whole, because the whole is shared among more pieces, so one half is the bigger piece and one fourth is the smaller piece.`, visual: { kind: 'pair', a: { kind: 'shares', shape, cut: 'half', shaded: 1 }, b: { kind: 'shares', shape, cut: 'fourths', shaded: 1 } }, explainVisual: null };
-  },
-  'h1-make-whole': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'How many halves make one whole?', choices: shuffle(rng, ['2', '3', '4']), answer: '2', explain: 'Two halves make one whole. Put the two fair shares back together and you have the whole again.', visual: { kind: 'shares', shape: 'circle', cut: 'half', shaded: 2 }, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'How many fourths make one whole?', choices: shuffle(rng, ['2', '3', '4']), answer: '4', explain: 'Four fourths make one whole. Put the four fair shares back together and you have the whole again.', visual: { kind: 'shares', shape: 'circle', cut: 'fourths', shaded: 4 }, explainVisual: null }),
-  'h1-quarter': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'What is another name for one fourth?', choices: shuffle(rng, ['One quarter', 'One half', 'One whole']), answer: 'One quarter', explain: 'One fourth is also called one quarter. Both names mean one of four fair shares.', visual: { kind: 'shares', shape: 'square', cut: 'fourths', shaded: 1 }, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'What is another name for one quarter?', choices: shuffle(rng, ['One fourth', 'One half', 'One whole']), answer: 'One fourth', explain: 'One quarter is also called one fourth. Both names mean one of four fair shares.', visual: { kind: 'shares', shape: 'circle', cut: 'fourths', shaded: 1 }, explainVisual: null }),
-  'h1-fair-yes-no': (rng) => {
-    const shape = pick(rng, SHARE_SHAPES); const cut = pick(rng, cutsFor(shape, [...FAIR2, ...FAIR4, ...UNFAIR])); const yes = !UNFAIR.includes(cut);
-    return { type: 'choice', story: null, prompt: `Are the pieces of this ${shape} fair shares?`, choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: `${yes ? 'Yes' : 'No'}. ${shareWhy(shape, cut)}${yes ? '' : ' Fair shares are always the same size.'}`, visual: { kind: 'shares', shape, cut, shaded: 0 }, explainVisual: null };
   },
 });
 
@@ -69889,6 +70109,8 @@ export function describeChoice(choice, q = null) {
   const jotSaid = qucSaid(raw); if (jotSaid) return jotSaid;
   // A poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D), said by qudSaid.
   const verseSaid = qudSaid(raw); if (verseSaid) return verseSaid;
+  // Grade 1's shapes, line drawings, cuts and shares (pass QV, engineer E3), said by qve3Said: a shape by its sides, never by its name.
+  const geoSaid = qve3Said(raw); if (geoSaid) return geoSaid;
   // A child's own drawings, plain and with a part added (pass QU, engineer E), said by queSaid.
   const draftSaid = queSaid(raw); if (draftSaid) return draftSaid;
   // A step of a job, a kind of page, a part of the plan for finding out, or a place to look (pass QU, engineer F), said by qufSaid.

@@ -42841,7 +42841,7 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   ok('SQ2: the things a child listened for stand in one row on every screen, and the same screens without the mark are caught', stacked(asked) === 0 && stacked(asked.map(({ sideBySide, ...q }) => q)) > 100, `${stacked(asked)} stacked`);
   // The drawn answers of these courses take the narrow padding three pictures in a row need, or each is drawn a sixth smaller.
   const roomy = (text) => ['atlas', 'serve', 'civic', 'hearth', 'money', 'stall', 'studio'].filter((k) => !new RegExp(`const snugTiles = [^\\n]*\\(\\?:[a-z|]*\\b${k}\\b`).test(text));
-  ok('SQ2: three drawn answers in a row take the narrow padding in all seven kinds of picture, and the list without them is caught', roomy(ui).length === 0 && roomy(ui.replace('|atlas|serve|civic|hearth|money|stall|studio):', '):')).length === 7, roomy(ui).join(' '));
+  ok('SQ2: three drawn answers in a row take the narrow padding in all seven kinds of picture, and the list without them is caught', roomy(ui).length === 0 && roomy(ui.replace(/^.*const snugTiles = .*$/m, (l) => l.replace(/\|(?:atlas|serve|civic|hearth|money|stall|studio)\b/g, ''))).length === 7, roomy(ui).join(' '));
   // The orange of Spain is small on the map, so the star that marks it is smaller still and the color shows round it.
   const star = (text) => Number((/qtcduiStar\(QTCD_ON\.sea\(at\)\[0\], QTCD_ON\.sea\(at\)\[1\], ([\d.]+)/.exec(text) || [])[1]);
   ok('SQ2: the star on the ocean map leaves orange Spain showing round it', star(ui) > 3 && star(ui) <= 5 && star(ui.replace('QTCD_ON.sea(at)[1], 4.8', 'QTCD_ON.sea(at)[1], 7.5')) > 5, String(star(ui)));

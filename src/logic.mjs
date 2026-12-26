@@ -1739,6 +1739,19 @@ export const COURSES = [
     readAloud: true,
     modules: LETTER_MODULES(),
   },
+  // Kindergarten's stories, poems and true books (pass QU). Every lesson is spoken, and every answer is a picture or is said aloud, since the
+  // child cannot read yet. An open course: each lesson opens after the ones it names in requires, by its idea.
+  {
+    id: 'stories-k',
+    linear: false,
+    keywords: ['stories', 'characters', 'setting', 'poems', 'true books', 'listening'],
+    grade: 'K',
+    subject: 'Reading',
+    title: 'Stories and True Books',
+    audience: 'Kindergarten',
+    readAloud: true,
+    modules: STORIESK_MODULES(),
+  },
 ];
 
 // Every module from every course, in one flat list, each stamped with its courseId.
@@ -2218,6 +2231,7 @@ export const GAMES = [
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
   { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1' },
+  { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'jigsaw-9', kind: 'jigsaw', title: 'Big Puzzle', side: 3, minGrade: '1' },
   { id: 'pairs-many', kind: 'pairs', title: 'Many Pairs', pairs: 6, minGrade: '1' },
   // Three kinds that work on any topic (2026-09-23, Mikey: visual, hands-on games over decks): Catch (a basket under
@@ -3091,6 +3105,7 @@ export const DEMO_ROUNDS = {
   'maze-big': 500,
   'dots-star': 500,
   'jump-sums': 500,
+  'jigsaw-stories-k': 500,
   'jigsaw-9': 500,
   'pairs-many': 500,
   'path-even': 500,
@@ -6118,6 +6133,116 @@ function LETTER_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3C in part (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations; this lesson has the child tell what each kind of word names, follow directions, find things by their position, put a story in order and choose the word that finishes a sentence, and leaves out hearing the child use the words in talk of their own) and Common Core L.K.5.A in part (sort common objects into categories (e.g., shapes, foods) to gain a sense of the concepts the categories represent; this lesson sorts words by what they name, and leaves out sorting the objects themselves).'],
     generators: ['qr9-job-which', 'qr9-job-belong', 'qr9-job-where', 'qr9-job-move', 'qr9-job-when', 'qr9-job-finish'],
+  },
+]; }
+
+// Kindergarten's Stories and True Books (pass QU): the lessons of the course stories-k, each in its engineer's own block.
+function STORIESK_MODULES() { return [
+  // Kindergarten's stories, the first three lessons (pass QU, engineer A). Each is fed by one table of tales (QUA_TALES), and every picture is
+  // one of its kind, tale: an animal, a place by day or at night, or a tale's trouble, try and fix.
+  {
+    id: 'who-and-where-k',
+    order: 1,
+    title: 'Who Is It Mostly About?',
+    tagline: 'The main character, what she is like, and where and when it happens',
+    requires: [],
+    lesson: {
+      // TEKS K.7B and K.7D. In plain terms: pre-K 4 asks who found the thing and where two friends went. The step is that a story can hold
+      // lots of characters and be mostly about one of them, whoever is named first; that what the main one does tells what she is like; and
+      // that a setting is a place and a time together, so the same barn at night is a new setting.
+      paragraphs: ['Anyone in a story is a character. A story can have lots of characters, and it is mostly about one of them. That one is the main character. The first name you hear may belong to somebody else, so listen for the one who wants something and does the most.', 'What a character does tells you what that character is like. Someone who gives a big piece away is kind. Someone who looks both ways is careful. Someone who tries again and again never gives up.', 'The setting is where a story happens and when it happens. A barn by day and the same barn at night are two settings. When the story goes to a new place, or the time is new, the setting changed.'],
+      keyIdea: 'The main character is the one a story is mostly about. The setting is where it happens and when it happens.',
+      example: { kind: 'tale', show: 'place.barn.day+place.barn.night', caption: 'It is the same barn. The time is new, so it is a new setting.', another: ['Think of a story you know. Who does the most in it? That is the main character.', 'Look at the sky in a picture. The sun or the moon tells you when the story happens.', 'Two stories can have the same setting and different main characters.'] },
+      pictures: [{ serial: 'P430', step: 14, alt: 'A girl of about five with two short black braids and dark brown skin in a green sweater, sitting on a rug beside her aunt, pointing at one page of an open picture book, her aunt a woman with short black curls and dark brown skin in a cream sweater' }],
+      script: [
+        { say: 'Listen to a story. Hen walked by. Pig was building a wall, and the wall fell down. Pig built it again, and again, and again.', show: { kind: 'tale', show: 'who.hen+who.pig' } },
+        { say: 'Who is it mostly about? Pig! The one it is mostly about is the main character. Hen came first, but only for a moment.', show: { kind: 'tale', show: 'who.pig' } },
+        { say: 'What is Pig like? Pig never gives up. The story does not have to say it, because what she does tells you.', show: { kind: 'tale', show: 'who.pig' } },
+        { say: 'Turtle gave the biggest piece away, so he is kind. Goat put one foot in the boat first, to see if it was safe, so she is careful.', show: { kind: 'tale', show: 'who.turtle+who.goat' } },
+        { say: 'Duck hid behind the door when her friends looked at her. She is shy. Cow walked into the dark all by herself. She is brave.', show: { kind: 'tale', show: 'who.duck+who.cow' } },
+        { say: 'Crab asked why the water comes back. He wants to find things out, and the word for that is curious.', show: { kind: 'tale', show: 'who.crab' } },
+        { say: 'Now, where are we, and when? This is the barn by day, and this is the barn at night. Where and when together make the setting.', show: { kind: 'tale', show: 'place.barn.day+place.barn.night' } },
+        { say: 'One dark night, Frog was at the pond. Which picture is the setting? The pond at night. The pond by day has the right place, and the wrong time.', show: { kind: 'tale', show: 'place.pond.day+place.pond.night' } },
+        { say: 'Every place has a day and a night. Here is the beach by day, and here it is at night. Look up at the sky to tell.', show: { kind: 'tale', show: 'place.beach.day+place.beach.night' } },
+        { say: 'Bee was in the garden by day, and she stayed right there until night came. Which picture is the setting now? The garden at night.', show: { kind: 'tale', show: 'place.garden.day+place.garden.night' } },
+        { say: 'Bear was in the woods at night. When the sun came up, he was still in the woods, and now it was day.', show: { kind: 'tale', show: 'place.woods.night+place.woods.day' } },
+        { say: 'Puppy played on the snowy hill all day, and at night the hill was dark and still. Did the setting change? Yes, the time is new.', show: { kind: 'tale', show: 'place.snow.day+place.snow.night' } },
+        { say: 'Pig was at the barn on a sunny day. Then Pig walked to the pond, and it was still day. Did the setting change? Yes, the place is new.', show: { kind: 'tale', show: 'place.barn.day+place.pond.day' } },
+        { say: 'Pig was at the barn by day. Then Hen came, too. Did the setting change? No. Only a friend is new, and it is still the barn by day.', show: { kind: 'tale', show: 'place.barn.day+who.hen' } },
+        { say: 'Now you try, with your grown-up. Open a storybook you love, and say who it is mostly about. Then point to the setting. Where is it, and when?', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.7B in part (identify and describe the main character(s); this lesson has the child choose who a story is mostly about and the word for what that character is like, and leaves out hearing the child describe one) and K.7D in part (describe the setting; this lesson has the child choose the picture of where and when, and leaves out hearing the child describe it), and Common Core RL.K.3 in part (with prompting and support, identify characters, settings, and major events in a story; this lesson leaves out the major events, which Something Goes Wrong teaches).'],
+    generators: ['qua-who-most', 'qua-who-like', 'qua-where-set', 'qua-where-now', 'qua-where-change'],
+  },
+  {
+    id: 'trouble-and-fix-k',
+    order: 2,
+    title: 'Something Goes Wrong',
+    tagline: 'The trouble, a try that does not work, and the fix',
+    requires: ['who-and-where-k'],
+    requiresWhy: 'Something Goes Wrong builds on Who Is It Mostly About?, since the trouble in a story is the main character\'s trouble.',
+    lesson: {
+      // TEKS K.7C and K.6D, with 113.1(b)(6)(C). In plain terms: pre-K 4's Tell it again puts three things in order, first, next and last. The
+      // step is what the parts are for: something goes wrong, a try does not work, and something fixes it. A retelling can be short and in a
+      // child's own words, and it is the same story while the trouble and the fix stay the same.
+      paragraphs: ['Most stories have a trouble, which is something that goes wrong. Somebody wants to fix it. The first try may not work, and that is all right, because the tries make a story fun to hear.', 'The fix comes near the end. It can be something nobody thought of at first. Duck could not fix her guitar, so she played a drum, and the party had its song.', 'When you tell a story again, use your own words and make it as short as you like. Keep the trouble, and keep the fix. If one of them is new, it is a new story.'],
+      keyIdea: 'A story has a trouble in the middle, and near the end something fixes it. Tell it again your own way, and keep the trouble and the fix the same.',
+      example: { kind: 'tale', show: 'pig.trouble+pig.try+pig.fix', caption: 'The wind blew the wall down. Sticks did not work. Bricks did.', another: ['Think of a time you spilled something. What went wrong, and what fixed it? That is a story.', 'A try that does not work is still a big part of a story. It makes us want to know what comes next.', 'Say it in one breath: something went wrong, so somebody did something, and then it was fixed.'] },
+      pictures: [{ serial: 'P431', step: 12, alt: 'A boy of about five with short curly red hair and fair skin with freckles in a yellow shirt, looking at his tall tower of wooden blocks as it falls over, his mouth open in surprise, his dad kneeling beside him, a man with short red hair and fair skin in a gray shirt' }],
+      script: [
+        { say: 'Pig was building a wall, and the wind blew the wall down. Something went wrong! What is the trouble? The trouble is the wall that fell down.', show: { kind: 'tale', show: 'pig.trouble' } },
+        { say: 'Pig made it out of sticks, and it fell down again. That was a try. A try is an idea that did not work yet.', show: { kind: 'tale', show: 'pig.try' } },
+        { say: 'Then Pig used bricks, and the wall stayed up. What fixed it? The bricks did! The fix comes near the end of a story.', show: { kind: 'tale', show: 'pig.fix' } },
+        { say: 'So the wall fell down, the sticks did not work, and the bricks did. The trouble, a try, and the fix.', show: { kind: 'tale', show: 'pig.trouble+pig.try+pig.fix' } },
+        { say: 'Here is a new one. Duck wanted to play a song, and a string broke on her guitar. Which part does this show? The trouble!', show: { kind: 'tale', show: 'duck.trouble' } },
+        { say: 'Duck hummed into a comb, and nobody could hear it. What is that? A try, because it did not work.', show: { kind: 'tale', show: 'duck.try' } },
+        { say: 'Then Duck played a drum, and they all danced. The guitar is still broken, and the song is saved. A fix can be something new!', show: { kind: 'tale', show: 'duck.fix' } },
+        { say: 'First, the pie fell in the mud. Next, Turtle washed the pie, and it fell apart. Then Turtle shared a watermelon, and last, everyone ate.', show: { kind: 'tale', show: 'turtle.trouble+turtle.try+turtle.fix' } },
+        { say: 'Can you tap the trouble, then the try, and then the fix? The pie in the mud, the pie he washed, and the watermelon.', show: { kind: 'tale', show: 'turtle.trouble+turtle.try+turtle.fix' } },
+        { say: 'You can tell the same story, only shorter. The pie fell in the mud, so Turtle shared a watermelon. The trouble and the fix are still there.', show: { kind: 'tale', show: 'turtle.trouble+turtle.fix' } },
+        { say: 'Listen to this one. The pie fell in the mud, so Turtle played a drum. Is that the same story? No, because the fix is new.', show: { kind: 'tale', show: 'turtle.trouble+duck.fix' } },
+        { say: 'And this one. The wind blew the wall down, so Turtle shared a watermelon. That is not the same story, because the trouble is new.', show: { kind: 'tale', show: 'pig.trouble+turtle.fix' } },
+        { say: 'Now you try, with your grown-up. Did something go wrong today, like a tower of blocks that fell? Tell the trouble, a try, and the fix.', show: { kind: 'icon', name: 'tower' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.7C in part (describe the elements of plot development, including the main events, the problem, and the resolution for texts read aloud with adult assistance; this lesson has the child find each one in pictures, and leaves out hearing the child describe them) and K.6D in part (retell texts in ways that maintain meaning; this lesson has the child tap a story in order and choose the retelling that keeps its trouble and its fix, and leaves out hearing the child retell one), Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(C) in part (use the sequential terms first, next, then, and last to retell events from stories and describe the change over time; this lesson teaches the order by saying the four words and having the child tap the events, and leaves out the child using the words and the change over time), and Common Core RL.K.2 in part (with prompting and support, retell familiar stories, including key details; this lesson leaves out hearing the child retell one) and RL.K.3 in part (with prompting and support, identify characters, settings, and major events in a story; this lesson teaches the major events, and Who Is It Mostly About? the characters and settings).'],
+    generators: ['qua-fix-trouble', 'qua-fix-how', 'qua-fix-part', 'qua-fix-order', 'qua-fix-retell'],
+  },
+  {
+    id: 'find-the-proof',
+    order: 3,
+    title: 'Which Part Tells You?',
+    tagline: 'Work it out, and point to the part that shows it',
+    requires: ['who-and-where-k'],
+    requiresWhy: 'Which Part Tells You? builds on Who Is It Mostly About?, since what a character is like is the first thing you work out and then show.',
+    lesson: {
+      // TEKS K.5F and K.6C, with 113.1(b)(6)(B). In plain terms: pre-K 4's Story clues guesses what comes next and how someone feels. The step is
+      // proof: a child tells what the story said from what we worked out, points to the very part that shows it, and joins a reason
+      // and what came of it with because and so. Three parts are said, one for each dot.
+      paragraphs: ['A story does not say everything. It tells you Duck hid behind the door, and you work out that Duck is shy. Nobody said it. You did the thinking.', 'When you work something out, point to the part that shows it. That part is your proof. The other parts can be true and still not show it.', 'Because tells why. Pig used bricks, because the wind blew the wall down. So tells what came of it. The wind blew the wall down, so Pig used bricks. It is the same proof, said two ways.'],
+      keyIdea: 'When you work something out, point to the part of the story that shows it. That part is your proof.',
+      example: { kind: 'tale', show: 'duck.trouble+duck.fix', caption: 'Why did Duck play a drum? Because a string broke on her guitar.', another: ['Ask, how do you know? Then go back to the story and find the part.', 'Try it both ways. The bridge was broken, so Goat rode in a boat. Goat rode in a boat, because the bridge was broken.', 'If no part shows it, it is only a guess. Guesses are fun, and proof is better.'] },
+      pictures: [{ serial: 'P432', step: 13, alt: 'A girl of about five with straight black hair in a short bob and light tan skin in a red vest, sitting on a sofa with her grandpa, one finger on a page of the open book in his lap, looking up at him, a man with thin gray hair and light tan skin in a blue shirt' }],
+      script: [
+        { say: 'Listen. Duck hid behind the door when her friends looked at her. The story never said that Duck is shy. We worked it out!', show: { kind: 'tale', show: 'who.duck' } },
+        { say: 'How do we know? We go back to the part that shows it. Duck hid behind the door. That part is the proof.', show: { kind: 'tale', show: 'who.duck' } },
+        { say: 'Here are three parts, one for each dot. Goat sat down to listen, Duck hid behind the door, and a string broke. Which part shows that Duck is shy? The middle one does.', show: { kind: 'dots', count: 3 } },
+        { say: 'A string broke on her guitar. That is true, but it does not show that Duck is shy. It only tells the trouble.', show: { kind: 'tale', show: 'duck.trouble' } },
+        { say: 'Did the story say that a string broke on the guitar, or did we work it out? The story said it. We heard those words.', show: { kind: 'tale', show: 'duck.trouble' } },
+        { say: 'They all danced to the drum, so Duck was happy at the end. Did the story say she was happy? No, we worked it out. If you hear the words, Duck was happy, then the story said it.', show: { kind: 'tale', show: 'duck.fix' } },
+        { say: 'Why did Duck play a drum? Because a string broke on her guitar. The word because tells why.', show: { kind: 'tale', show: 'duck.trouble+duck.fix' } },
+        { say: 'Why did Pig use bricks? Because the wind blew the wall down. Hen walked by, too, but Hen is not why.', show: { kind: 'tale', show: 'pig.trouble+pig.fix' } },
+        { say: 'What happened because of the trouble? The bridge was broken, so Goat rode in a boat. The word so tells what came of it.', show: { kind: 'tale', show: 'goat.trouble+goat.fix' } },
+        { say: 'Cow walked into the dark all by herself. Does this part show that Cow is brave? Yes, because someone brave does a scary thing.', show: { kind: 'tale', show: 'who.cow' } },
+        { say: 'Hen looked under the rug, just to see what was there. Does this part show that Hen is brave? No. It shows that Hen is curious.', show: { kind: 'tale', show: 'who.hen' } },
+        { say: 'Bee gave her own drink to the littlest flower, and that shows that Bee is kind. Zebra stopped, and looked, and listened first, and that shows that Zebra is careful.', show: { kind: 'tale', show: 'who.bee+who.zebra' } },
+        { say: 'Frog jumped, and jumped, and jumped one more time. Which part shows that Frog never gives up? That one! Point to the part that shows it.', show: { kind: 'tale', show: 'who.frog' } },
+        { say: 'Now you try, with your grown-up. Read a page of a storybook together. Say what somebody in it is like, and then point to the part that tells you.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.5F in part (make inferences and use evidence to support understanding with adult assistance; this lesson has the child tell what was said from what was worked out and choose the part that shows it, and leaves out the child making an inference in words of their own) and K.6C in part (use text evidence to support an appropriate response; this lesson has the child choose the evidence, and leaves out a response of the child\'s own), Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(B) in part (identify what happened and why in a story or event, using the words "because" and "so" to describe simple cause-and-effect relationships; this lesson teaches it with stories, by choosing, and leaves out events of long ago and the child saying the words), and Common Core RL.K.1 in part (with prompting and support, ask and answer questions about key details in a text; this lesson has the child answer, and leaves out asking).'],
+    generators: ['qua-proof-part', 'qua-proof-why', 'qua-proof-so', 'qua-proof-said', 'qua-proof-yesno'],
   },
 ]; }
 
@@ -66233,6 +66358,154 @@ Object.assign(GENERATORS, {
   'pk-fair': (rng) => qtpsFairShare(rng), 'pk-fair-way': (rng) => qtpsFairWay(rng), 'pk-fair-first': (rng) => qtpsFairFirst(rng), 'pk-fair-test': (rng) => qtpsFairTest(rng), 'pk-fair-cut': (rng) => qtpsFairCut(rng),
 });
 
+// ---- The tales of Stories and True Books (pass QU, engineer A): one table of twenty-four little tales, each told in our own words. In plain
+// terms: every tale has the one it is mostly about (its key), a friend who only passes by, a place, a time, a trouble, a try that did not
+// work, a fix, and one thing the main character does that shows what she or he is like. Every question of Who is it mostly about?, Something
+// goes wrong and Which part tells you? is made from this table, and so is every answer and every reason after a wrong tap, so no story and
+// no answer can disagree; later lessons of the course read it too. In the words, {h} is the main character's name, {s}, {p}, {o} and {self} are
+// she, her, her and herself, or he, his, him and himself.
+//   she    is the main character a she; at and when: the place and the time (QUA_PLACES, QUA_TIMES)
+//   pal    the friend, and by, what the friend does: that friend is in the story, and the story is not about that friend
+//   want   what the main character wanted; bad the trouble; tried the try; fixed the fix, told whole
+//   did    the fix said short, and why, the same as a question's words (Why did Pig use bricks?)
+//   trait  what the main character is like (QUA_TRAITS), and shows, the thing she or he did that shows it
+//   seen   the three pictures' names: the trouble, the try and the fix (drawn by QUATale in src/ui.jsx)
+//   feel   how the main character felt at the trouble; every tale ends happy. learn: what the tale can teach
+export const QUA_TALES = {
+  pig: { she: true, at: 'barn', when: 'day', pal: 'hen', by: 'Hen walked by', want: '{h} was building a wall', bad: 'the wind blew the wall down', tried: '{h} made it out of sticks, and it fell down again', fixed: '{h} used bricks, and the wall stayed up', did: '{h} used bricks', why: 'use bricks', trait: 'never', shows: '{h} built it again, and again, and again', seen: ['a wall that fell down', 'a wall made of sticks', 'a wall made of bricks'], feel: 'mad', learn: 'Keep trying, and try a new way.' },
+  hen: { she: true, at: 'barn', when: 'day', pal: 'cow', by: 'Cow waved from the grass', want: '{h} wanted to go in and sit on the hay', bad: 'the barn door was locked', tried: '{h} poked a pencil in the lock, and the pencil broke', fixed: '{h} found the key, and the door opened', did: '{h} found the key', why: 'look for the key', trait: 'curious', shows: '{h} looked under the rug, just to see what was there', seen: ['a door with a lock on it', 'a broken pencil and a lock', 'a key and an open door'], feel: 'sad', learn: 'Look around before you give up.' },
+  cow: { she: true, at: 'barn', when: 'night', pal: 'pig', by: 'Pig was asleep in the hay', want: '{h} wanted to find {p} blanket', bad: 'the lamp went out, and it was dark', tried: '{h} opened the window, and it was still dark', fixed: '{h} turned on a flashlight, and there was the blanket', did: '{h} turned on a flashlight', why: 'turn on a flashlight', trait: 'brave', shows: '{h} walked into the dark all by {self}', seen: ['a lamp that went out', 'a window', 'a flashlight that is on'], feel: 'scared', learn: 'You can be scared and still do it.' },
+  duck: { she: true, at: 'barn', when: 'night', pal: 'goat', by: 'Goat sat down to listen', want: '{h} wanted to play a song', bad: 'a string broke on {p} guitar', tried: '{h} hummed into a comb, and nobody could hear it', fixed: '{h} played a drum, and they all danced', did: '{h} played a drum', why: 'play a drum', trait: 'shy', shows: '{h} hid behind the door when {p} friends looked at {o}', seen: ['a guitar with a broken string', 'a comb', 'a drum'], feel: 'sad', learn: 'There is more than one way to do it.' },
+  frog: { she: false, at: 'pond', when: 'night', pal: 'duck', by: 'Duck swam by', want: '{h} wanted to sit on the big rock', bad: 'the rock was too tall', tried: '{h} jumped from a pebble, and {s} slid back down', fixed: '{h} climbed on Turtle, and up {s} went', did: '{h} climbed on Turtle', why: 'climb on Turtle', trait: 'never', shows: '{h} jumped, and jumped, and jumped one more time', seen: ['a rock that is too tall', 'Frog on a pebble', 'Frog on top of Turtle'], feel: 'mad', learn: 'A friend can help you reach.' },
+  goat: { she: true, at: 'pond', when: 'day', pal: 'frog', by: 'Frog sat in the sun', want: '{h} wanted to get to the other side', bad: 'the bridge was broken', tried: '{h} stood on a twig, and the twig sank', fixed: '{h} rode across in a boat', did: '{h} rode in a boat', why: 'ride in a boat', trait: 'careful', shows: '{h} put one foot in first, to see if it was safe', seen: ['a broken bridge', 'a twig in the water', 'Goat in a boat'], feel: 'sad', learn: 'Check first, and then go.' },
+  turtle: { she: false, at: 'pond', when: 'day', pal: 'bee', by: 'Bee buzzed by', want: '{h} was having a party', bad: 'the pie fell in the mud', tried: '{h} washed the pie, and it fell apart', fixed: '{h} shared a watermelon, and everyone ate', did: '{h} shared a watermelon', why: 'share a watermelon', trait: 'kind', shows: '{h} gave the biggest piece away', seen: ['a pie in the mud', 'a wet pie in a tub', 'a watermelon'], feel: 'sad', learn: 'A party is about being together.' },
+  chick: { she: true, at: 'pond', when: 'night', pal: 'cat', by: 'Cat went home to bed', want: '{h} wanted to sleep by the water', bad: 'something went splash, and splash, and splash', tried: '{h} hid under a bucket, and the splash got louder', fixed: '{h} shone a lamp on it, and it was only a fish', did: '{h} shone a lamp on it', why: 'shine a lamp', trait: 'brave', shows: '{h} was scared, and {s} went to look anyway', seen: ['a big splash', 'a bucket on top of Chick', 'a lamp and a fish'], feel: 'scared', learn: 'Look closer, and it may not be so scary.' },
+  crab: { she: false, at: 'beach', when: 'day', pal: 'otter', by: 'Otter took a nap', want: '{h} was making a sand castle', bad: 'a wave washed the castle away', tried: '{h} put a bucket in front, and the wave knocked it over', fixed: '{h} moved up the beach, and the castle stayed dry', did: '{h} moved up the beach', why: 'move up the beach', trait: 'curious', shows: '{h} asked why the water comes back', seen: ['a wave on a sand castle', 'a wave and a bucket', 'a dry sand castle'], feel: 'mad', learn: 'Try it in a new place.' },
+  otter: { she: false, at: 'beach', when: 'day', pal: 'crab', by: 'Crab dug a hole', want: '{h} wanted the snack in a shell', bad: 'the shell was shut tight', tried: '{h} sat on it, and it stayed shut', fixed: '{h} tapped it with a rock, and it opened', did: '{h} tapped it with a rock', why: 'use a rock', trait: 'never', shows: '{h} said, I will not stop until it opens', seen: ['a shell that is shut', 'Otter sitting on a shell', 'a rock and an open shell'], feel: 'mad', learn: 'The right tool can do the job.' },
+  elephant: { she: true, at: 'beach', when: 'night', pal: 'octopus', by: 'Octopus was looking at the moon', want: '{h} wanted to sleep in a tent', bad: '{s} was too big for the tent', tried: '{h} tried a box, and the box was too little', fixed: '{h} put two tents together, and {s} fit', did: '{h} put two tents together', why: 'put two tents together', trait: 'kind', shows: '{h} gave {p} pillow to a friend who had none', seen: ['Elephant and a little tent', 'Elephant and a little box', 'two tents together'], feel: 'sad', learn: 'Two together can do more than one.' },
+  octopus: { she: true, at: 'beach', when: 'night', pal: 'elephant', by: 'Elephant put up a tent', want: '{h} wanted to be warm', bad: '{s} had eight cold arms and only two socks', tried: '{h} put on a hat, and {p} arms were still cold', fixed: '{h} got under a quilt, and all eight arms were warm', did: '{h} got under a quilt', why: 'get under a quilt', trait: 'shy', shows: '{h} hid behind a rock when a friend said hello', seen: ['two socks', 'a hat', 'a quilt'], feel: 'sad', learn: 'One big thing can do the job of many.' },
+  bee: { she: true, at: 'garden', when: 'day', pal: 'ant', by: 'Ant marched by', want: '{h} was looking for a flower', bad: 'the flowers drooped in the dry soil', tried: '{h} turned on a fan, and they still drooped', fixed: '{h} gave them water, and they stood up tall', did: '{h} gave them water', why: 'give them water', trait: 'kind', shows: '{h} gave {p} own drink to the littlest flower', seen: ['a flower that droops', 'a fan', 'water and a tall flower'], feel: 'sad', learn: 'Find out what is wrong, and then help.' },
+  ant: { she: true, at: 'garden', when: 'day', pal: 'worm', by: 'Worm popped up to look', want: '{h} was taking an apple home', bad: 'the apple was too heavy', tried: '{h} pulled it with yarn, and the yarn broke', fixed: '{h} asked {p} sisters, and they moved it together', did: '{h} asked {p} sisters', why: 'ask {p} sisters', trait: 'careful', shows: '{h} looked both ways before {s} went on the path', seen: ['one ant and a big apple', 'an apple and broken yarn', 'four ants and a big apple'], feel: 'mad', learn: 'Ask for help with a big job.' },
+  snail: { she: false, at: 'garden', when: 'night', pal: 'bat', by: 'Bat flew over', want: '{h} wanted to see the other side', bad: 'the fence was too tall', tried: '{h} climbed a sunflower, and it bent back down', fixed: '{h} found a hole and went right under the fence', did: '{h} went under the fence', why: 'go under the fence', trait: 'shy', shows: '{h} slid into {p} shell when a friend said hello', seen: ['Snail and a tall fence', 'Snail on a sunflower', 'a hole under a fence'], feel: 'sad', learn: 'When you cannot go over, go under.' },
+  caterpillar: { she: false, at: 'garden', when: 'night', pal: 'snail', by: 'Snail slid by', want: '{h} wanted to see the moon', bad: 'a big leaf was in the way', tried: '{h} climbed a rock, and the leaf was still in the way', fixed: '{h} ate a hole in the leaf, and there was the moon', did: '{h} ate a hole in the leaf', why: 'eat a hole in the leaf', trait: 'curious', shows: '{h} asked what the moon is made of', seen: ['a big leaf', 'Caterpillar on a rock', 'the moon through a leaf'], feel: 'mad', learn: 'Use what you are good at.' },
+  bear: { she: false, at: 'woods', when: 'night', pal: 'robin', by: 'Robin sang one last song', want: '{h} wanted to go to sleep', bad: 'the ground was full of rocks', tried: '{h} slept on a log, and {s} rolled off', fixed: '{h} made a bed of leaves, and it was soft', did: '{h} made a bed of leaves', why: 'make a bed of leaves', trait: 'never', shows: '{h} said, that did not work, so I will try one more way', seen: ['the ground full of hard rocks', 'a log', 'a bed of leaves'], feel: 'mad', learn: 'If one way does not work, try another.' },
+  robin: { she: true, at: 'woods', when: 'day', pal: 'zebra', by: 'Zebra stopped to rest', want: '{h} was making a nest', bad: 'the nest had a hole in it', tried: '{h} put a feather in the hole, and it blew away', fixed: '{h} filled the hole with mud, and the mud got hard', did: '{h} filled the hole with mud', why: 'fill the hole with mud', trait: 'curious', shows: '{h} peeked in every nest to see how it was made', seen: ['a nest with a hole', 'a feather', 'a nest with mud on it'], feel: 'sad', learn: 'Look at how others do it.' },
+  zebra: { she: false, at: 'woods', when: 'day', pal: 'bear', by: 'Bear picked berries', want: '{h} was going home', bad: 'a tree fell across the path', tried: '{h} pulled it with a rope, and the rope broke', fixed: '{h} looked at a map and found a new path', did: '{h} looked at a map', why: 'look at a map', trait: 'careful', shows: '{h} stopped, and looked, and listened first', seen: ['a tree across a path', 'a broken rope', 'a map'], feel: 'mad', learn: 'There can be more than one way home.' },
+  bat: { she: true, at: 'woods', when: 'night', pal: 'caterpillar', by: 'Caterpillar ate a leaf', want: '{h} was getting dressed to go out', bad: 'one of {p} shoes was gone', tried: '{h} looked in a pot, and it was empty', fixed: '{h} looked in the cave, and there was {p} shoe', did: '{h} looked in the cave', why: 'look in the cave', trait: 'brave', shows: '{h} flew into the deep, dark cave all alone', seen: ['one shoe', 'an empty pot', 'a shoe in a cave'], feel: 'sad', learn: 'Keep looking in new places.' },
+  puppy: { she: false, at: 'snow', when: 'day', pal: 'calf', by: 'Calf made snowballs', want: '{h} wanted to slide down the hill', bad: 'the sled was broken', tried: '{h} sat on a rug, and the rug got stuck', fixed: '{h} sat in a tub, and down {s} went', did: '{h} sat in a tub', why: 'sit in a tub', trait: 'kind', shows: '{h} gave {p} hat to a friend with cold ears', seen: ['a broken sled', 'Puppy on a rug', 'Puppy in a tub'], feel: 'sad', learn: 'Look for a new way to have fun.' },
+  cat: { she: true, at: 'snow', when: 'night', pal: 'chick', by: 'Chick was already asleep', want: '{h} was walking home', bad: 'the snow covered up the path', tried: '{h} followed some footprints, and they went in a circle', fixed: '{h} saw the light in {p} window and walked to it', did: '{h} walked to the light', why: 'walk to the light', trait: 'brave', shows: '{h} went up the tall, dark hill all by {self}', seen: ['a path covered with snow', 'a circle of footprints', 'a house with a light on'], feel: 'scared', learn: 'Stop and look for a light you know.' },
+  calf: { she: true, at: 'snow', when: 'day', pal: 'puppy', by: 'Puppy rolled in the snow', want: '{h} was making a cow out of snow', bad: 'the big head fell off {p} snow cow', tried: '{h} tied it on with a belt, and it fell off again', fixed: '{h} made a little head, and it stayed on', did: '{h} made a little head', why: 'make a little head', trait: 'shy', shows: '{h} stood behind {p} mom when a friend said hello', seen: ['a snow cow with its head off', 'a belt and a big snowball', 'a snow cow with its head on'], feel: 'mad', learn: 'Smaller can be better.' },
+  duckling: { she: true, at: 'snow', when: 'night', pal: 'bear', by: 'Bear yawned', want: '{h} wanted some soup', bad: 'the soup was too hot', tried: '{h} blew on it, and it was still too hot', fixed: '{h} set the pot in the snow, and the soup cooled down', did: '{h} set the pot in the snow', why: 'set the pot in the snow', trait: 'careful', shows: '{h} waited, and {s} did not touch the hot pot', seen: ['a pot of hot soup', 'Duckling blowing on a pot', 'a pot in the snow'], feel: 'sad', learn: 'Good things are worth a wait.' },
+};
+export const QUA_WHO = Object.keys(QUA_TALES);
+// Six places, each by day and by night: how a story says it is there, and what the place is called.
+export const QUA_PLACES = { barn: ['at the barn', 'the barn'], pond: ['at the pond', 'the pond'], beach: ['at the beach', 'the beach'], garden: ['in the garden', 'the garden'], woods: ['in the woods', 'the woods'], snow: ['on the snowy hill', 'the snowy hill'] };
+export const QUA_TIMES = { day: ['One sunny day', 'by day', 'day'], night: ['One dark night', 'at night', 'night'] };
+// What a character can be like: the word a child taps, how we say it of someone, and what someone like that does.
+export const QUA_TRAITS = {
+  shy: { word: 'Shy', is: 'is shy', means: 'someone shy may hide when people look' }, kind: { word: 'Kind', is: 'is kind', means: 'someone kind helps and gives' }, brave: { word: 'Brave', is: 'is brave', means: 'someone brave does a scary thing' },
+  careful: { word: 'Careful', is: 'is careful', means: 'someone careful looks and checks first' }, curious: { word: 'Curious', is: 'is curious', means: 'someone curious wants to find things out' }, never: { word: 'Never gives up', is: 'never gives up', means: 'someone like that tries again and again' },
+};
+// Two that a child could fairly see in one act, so they are never set against each other: brave and never giving up, careful and curious, careful
+// and shy, brave and curious.
+const QUA_NEAR = [['brave', 'never'], ['careful', 'curious'], ['careful', 'shy'], ['brave', 'curious']]; const quaNear = (a, b) => QUA_NEAR.some((p) => p.includes(a) && p.includes(b));
+// Tales whose troubles are too alike for one to stand as the other's wrong answer (two kinds of dark, two beds, two broken lines, a wall and a castle).
+const QUA_ALIKE = [['cow', 'calf'], ['duck', 'duckling'], ['chick', 'duckling'], ['cow', 'chick'], ['cow', 'cat'], ['chick', 'cat'], ['elephant', 'octopus'], ['elephant', 'bear'], ['octopus', 'bear'], ['octopus', 'bat'], ['ant', 'zebra'], ['pig', 'crab'], ['frog', 'snail'], ['hen', 'snail'], ['robin', 'turtle'], ['robin', 'caterpillar'], ['zebra', 'cat'], ['zebra', 'goat'], ['frog', 'caterpillar'], ['frog', 'turtle'], ['elephant', 'puppy'], ['duck', 'duckling'], ['chick', 'duckling']];
+const quaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const quaName = (k) => quaCap(k);
+// A tale's words with the names put in, for its own main character or, in a retelling that went wrong, for another.
+const quaSay = (s, k) => { const she = QUA_TALES[k].she; return s.replace(/\{h\}/g, quaName(k)).replace(/\{s\}/g, she ? 'she' : 'he').replace(/\{p\}/g, she ? 'her' : 'his').replace(/\{o\}/g, she ? 'her' : 'him').replace(/\{self\}/g, she ? 'herself' : 'himself'); };
+export const quaPart = (k, part) => quaSay(QUA_TALES[k][part], k);
+const quaLine = (k, part) => `${quaCap(quaPart(k, part))}.`; const quaOpen = (k) => { const t = QUA_TALES[k]; return `${QUA_TIMES[t.when][0]}, ${quaName(k)} was ${QUA_PLACES[t.at][0]}.`; };
+const quaWhole = (k) => `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${quaLine(k, 'tried')} Then ${quaPart(k, 'fixed')}.`;
+// The same tale begun at its trouble, for a question whose picture or long answers need the room on a short phone (Check answer stays on
+// the screen at 375 by 667): the trouble names the main character, who has not been named yet.
+const quaBegun = (k) => { const h = quaName(k); return `Listen. ${quaCap(QUA_TALES[k].bad.replace('{p}', `${h}'s`).replace('{s}', h))}. ${quaLine(k, 'tried')} Then ${quaPart(k, 'did')}.`; };
+const quaOther = (rng, k, n = 1, ok = () => true) => shuffle(rng, QUA_WHO.filter((x) => x !== k && !QUA_ALIKE.some((p) => p.includes(x) && p.includes(k)) && ok(x))).slice(0, n);
+// The pictures: who.pig is Pig, place.barn.night the barn at night, pig.trouble, pig.try and pig.fix that tale's three pictures. One to three
+// stand side by side with a plus between them.
+export const QUA_PARTS = ['trouble', 'try', 'fix'];
+export const quaRead = (tok) => { const p = String(tok).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); if (p[0] === 'who') return p.length === 2 && own(QUA_TALES, p[1]) ? { kind: 'who', k: p[1] } : p.length === 2 && p[1] === 'worm' ? { kind: 'who', k: 'worm' } : null;
+  if (p[0] === 'place') return p.length === 3 && own(QUA_PLACES, p[1]) && own(QUA_TIMES, p[2]) ? { kind: 'place', at: p[1], when: p[2] } : null; return p.length === 2 && own(QUA_TALES, p[0]) && QUA_PARTS.includes(p[1]) ? { kind: 'scene', k: p[0], part: p[1] } : null; };
+export const quaOf = (c) => { const m = /^tale:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(quaRead) ? m[1] : null; };
+export const quaTokName = (tok) => { const f = quaRead(tok); return !f ? null : f.kind === 'who' ? quaName(f.k) : f.kind === 'place' ? `${QUA_PLACES[f.at][1]} ${QUA_TIMES[f.when][1]}` : QUA_TALES[f.k].seen[QUA_PARTS.indexOf(f.part)]; };
+export const quaSaid = (c) => { const tok = quaOf(c); if (!tok) return null; const xs = tok.split('+').map(quaTokName); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const quaTokens = (v) => { const s = v && typeof v.show === 'string' ? quaOf(`tale:${v.show}`) : null; return s ? s.split('+') : []; };
+// The word or two a lesson line names a picture by (the scripts test): an animal by its name, a place by its name and its time, and a tale's
+// picture by the thing in it.
+const QUA_HEARD = { 'pig.trouble': ['wall', 'wind|down'], 'pig.try': ['sticks'], 'pig.fix': ['bricks'], 'duck.trouble': ['guitar'], 'duck.try': ['comb'], 'duck.fix': ['drum'], 'turtle.trouble': ['pie', 'mud'], 'turtle.try': ['washed'], 'turtle.fix': ['watermelon'], 'goat.trouble': ['bridge'], 'goat.fix': ['boat'] };
+export const quaHeard = (tok) => { const f = quaRead(tok); return f.kind === 'who' ? [f.k] : f.kind === 'place' ? [f.at, f.when] : QUA_HEARD[tok] || quaTokName(tok).replace(/^(?:an?|the|only) /, '').split(' ').filter((w) => w.length > 3); };
+
+// What the banks share: one question from its parts. Every question is about one tale, and a round asks about a tale once while it can.
+const quaT = (t) => `tale:${t}`; const quaAsk = (rng, o) => ({ type: 'choice', story: o.story, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [`tale ${o.k}`],
+  explain: o.explain, visual: o.show ? { kind: 'tale', show: o.show, size: 160 } : null, explainVisual: null, whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: `would mean ${o.why}` } }, alsoRight: [] });
+
+// Who is it mostly about? The friend comes first, in the middle or last, so neither the first name nor the last one said is the answer.
+function quaMost(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const own = [quaLine(k, 'want'), quaLine(k, 'shows')]; own.splice(randInt(rng, 0, 2), 0, `${t.by}.`); const [x] = quaOther(rng, k, 1, (y) => y !== t.pal);
+  return quaAsk(rng, { k, story: `Listen. ${own.join(' ')}`, prompt: 'Who is it mostly about?', answer: quaT(`who.${k}`), explain: `It is mostly about ${quaName(k)}, so ${quaName(k)} is the main character. ${quaName(t.pal)} is in the story too, but only for a moment.`, wrong: [[quaT(`who.${t.pal}`), quaName(t.pal), 'is in the story, but only for a moment.'], [quaT(`who.${x}`), quaName(x), 'is not in this story at all.']] }); }
+// What is she or he like? One thing somebody does tells it, any of the table's for any of its animals, so a child listens to what Pig does this time
+// (never a snail's shell or a bat's flight for another animal).
+const QUA_OWN = ['snail', 'bat'];
+function quaLike(rng) { const k = pick(rng, QUA_WHO); const from = rng() < (QUA_OWN.includes(k) ? 0.3 : 0.08) ? k : pick(rng, QUA_WHO.filter((x) => !QUA_OWN.includes(x))); const trait = QUA_TALES[from].trait; const act = quaCap(quaSay(QUA_TALES[from].shows, k)); const T = QUA_TRAITS[trait]; const foils = shuffle(rng, Object.keys(QUA_TRAITS).filter((x) => x !== trait && !quaNear(x, trait))).slice(0, 2);
+  return quaAsk(rng, { k, story: `Listen. ${act}.`, prompt: `What is ${quaName(k)} like?`, answer: T.word, explain: `${act}. That tells you ${quaName(k)} ${T.is}, since ${T.means}.`, wrong: foils.map((x) => [QUA_TRAITS[x].word, x === 'never' ? 'Never giving up' : `Being ${x}`, `is something else. ${quaCap(QUA_TRAITS[x].means)}, and ${quaName(k)} did not.`]) }); }
+const quaPlaceName = (at, when) => `${QUA_PLACES[at][1]} ${QUA_TIMES[when][1]}`; const quaFlip = (w) => (w === 'day' ? 'night' : 'day');
+// Which picture is the setting: the right one, the same place at the other time, and another place at the same time.
+function quaPlaceTiles(rng, k, at, when, story, prompt, explain) { const far = pick(rng, Object.keys(QUA_PLACES).filter((p) => p !== at && p !== QUA_TALES[k].at)); const off = quaFlip(when);
+  return quaAsk(rng, { k, story, prompt, answer: quaT(`place.${at}.${when}`), explain, wrong: [[quaT(`place.${at}.${off}`), quaCap(quaPlaceName(at, off)), `has the right place and the wrong time. Look at the sky.`], [quaT(`place.${far}.${when}`), quaCap(quaPlaceName(far, when)), 'has the right time and the wrong place.']] }); }
+function quaSetting(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; return quaPlaceTiles(rng, k, t.at, t.when, `Listen. ${quaOpen(k)} ${quaLine(k, 'want')}`, 'Which picture is the setting?', `The setting is where and when. This one is ${quaPlaceName(t.at, t.when)}.`); }
+// The story goes on, and the time or the place is new. Which setting is it now?
+function quaNow(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const start = `Listen. ${quaOpen(k)}`; const h = quaName(k);
+  if (rng() < 0.5) { const w = quaFlip(t.when); return quaPlaceTiles(rng, k, t.at, w, `${start} ${h} stayed right there until ${w === 'night' ? 'night came' : 'the sun came up'}.`, 'Which picture is the setting now?', `It is the same place at a new time, ${quaPlaceName(t.at, w)}.`); }
+  const to = pick(rng, Object.keys(QUA_PLACES).filter((p) => p !== t.at)); const other = quaFlip(t.when);
+  return quaAsk(rng, { k, story: `${start} Then ${h} walked to ${QUA_PLACES[to][1]}, and it was still ${t.when === 'day' ? 'sunny' : 'dark'}.`, prompt: 'Which picture is the setting now?', answer: quaT(`place.${to}.${t.when}`), explain: `It is a new place at the same time, ${quaPlaceName(to, t.when)}.`, wrong: [[quaT(`place.${t.at}.${t.when}`), quaCap(quaPlaceName(t.at, t.when)), `is where ${h} was before.`], [quaT(`place.${to}.${other}`), quaCap(quaPlaceName(to, other)), 'has the wrong time. Look at the sky.']] }); }
+// Did the setting change? A new place or a new time is a change; a new friend or a new thing to do is none.
+function quaChange(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const h = quaName(k); const yes = rng() < 0.5; const way = rng() < 0.5; const s = t.she ? 'she' : 'he'; const to = pick(rng, Object.keys(QUA_PLACES).filter((p) => p !== t.at)); const same = quaPlaceName(t.at, t.when);
+  const next = yes ? (way ? `Then ${h} went to ${QUA_PLACES[to][1]}.` : t.when === 'day' ? 'Then night came.' : 'Then the sun came up, and it was day.') : way ? `Then ${quaName(t.pal)} came, too.` : `Then ${h} went to look for a snack there.`;
+  return quaAsk(rng, { k, story: `Listen. ${quaOpen(k)} ${next}`, prompt: 'Did the setting change?', yes, explain: yes ? `Yes. ${way ? 'The place is new' : 'The time is new'}, so the setting changed.` : `No. It is still ${same}. ${way ? 'Only a friend is new' : `Only what ${s} does is new`}.`,
+    why: yes ? `the setting stayed the same, but ${way ? `${h} went to a new place` : 'the time is new'}.` : `the setting is new, but it is still ${same}.` }); }
+
+// Something goes wrong. The trouble, the try and the fix of a tale told whole, in pictures.
+const quaScene = (k, part) => quaT(`${k}.${part}`); const quaSeen = (k, part) => `The picture of ${QUA_TALES[k].seen[QUA_PARTS.indexOf(part)]}`;
+function quaTrouble(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng, k); const own = rng() < 0.5 ? 'try' : 'fix';
+  return quaAsk(rng, { k, story: quaWhole(k), prompt: 'What is the trouble?', answer: quaScene(k, 'trouble'), explain: `${quaLine(k, 'bad')} That went wrong, so that is the trouble.`, wrong: [[quaScene(k, own), quaSeen(k, own), own === 'try' ? 'shows a try. It came after things went wrong.' : 'shows the fix. It came at the end.'], [quaScene(x, 'trouble'), quaSeen(x, 'trouble'), 'is not from this story.']] }); }
+function quaFix(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng, k); const far = rng() < 0.5;
+  return quaAsk(rng, { k, story: quaWhole(k), prompt: 'What fixed it?', answer: quaScene(k, 'fix'), explain: `${quaLine(k, 'fixed')} That fixed the trouble.`, wrong: [[quaScene(k, 'try'), quaSeen(k, 'try'), 'shows a try, and it did not work.'], far ? [quaScene(x, 'fix'), quaSeen(x, 'fix'), 'is not from this story.'] : [quaScene(k, 'trouble'), quaSeen(k, 'trouble'), 'shows what went wrong.']] }); }
+const QUA_PART_WORD = { trouble: 'The trouble', try: 'A try', fix: 'The fix' }; const QUA_PART_WHY = { trouble: 'is the thing that went wrong first.', try: 'is something that did not work.', fix: 'comes at the end, when it all works.' };
+function quaWhich(rng) { const k = pick(rng, QUA_WHO); const part = pick(rng, QUA_PARTS); const f = { trouble: 'bad', try: 'tried', fix: 'fixed' }[part];
+  return quaAsk(rng, { k, story: quaBegun(k), prompt: 'Which part does this show?', show: `${k}.${part}`, answer: QUA_PART_WORD[part], explain: `${quaLine(k, f)} ${{ trouble: 'That went wrong, so it is the trouble.', try: 'It did not work, so it was a try.', fix: 'It worked, so it is the fix.' }[part]}`, wrong: QUA_PARTS.filter((p) => p !== part).map((p) => [QUA_PART_WORD[p], QUA_PART_WORD[p], QUA_PART_WHY[p]]) }); }
+function quaOrder(rng) { const k = pick(rng, QUA_WHO); return { ...stepsQuestion(rng, { story: quaWhole(k), prompt: 'Tap the trouble, then the try, and then the fix.', steps: QUA_PARTS.map((p) => quaScene(k, p)), others: [], explain: `First ${quaPart(k, 'bad')}. Next ${quaPart(k, 'tried')}. Last ${quaPart(k, 'fixed')}.` }), aboutWords: [`tale ${k}`] }; }
+// Which short telling keeps the story the same? One keeps the trouble and the fix. The wrong ones are dealt three ways, so neither the
+// trouble nor the fix said twice among the choices tells the answer.
+function quaRetell(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus'); const tell = (a, b) => `${quaCap(quaSay(QUA_TALES[a].bad, k))}, so ${quaSay(QUA_TALES[b].did, k)}`;
+  const rows = [[tell(k, x), 'keeps the trouble, but it has a new fix.'], [tell(x, k), 'keeps the fix, but it has a new trouble.'], [tell(x, x), 'has a new trouble and a new fix.']]; const out = randInt(rng, 0, 2);
+  return quaAsk(rng, { k, story: quaBegun(k), prompt: 'Which tells the same story?', answer: tell(k, k), explain: 'It is shorter, and it keeps the same trouble and the same fix.', wrong: rows.filter((_, i) => i !== out).map(([c, why]) => [c, 'That telling', why]) }); }
+
+// Which part tells you? Something the story never says is worked out from a part of it, and that part is the proof.
+const quaIs = (k) => `${quaName(k)} ${QUA_TRAITS[QUA_TALES[k].trait].is}`;
+function quaProof(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const h = quaName(k); const upTo = `tells what ${h} was up to, not what ${h} is like.`; const trouble = [quaCap(quaPart(k, 'bad')), `tells the trouble, not what ${h} is like.`];
+  // One long part and one short one, so the longest is not the proof. A try of one who never gives up, and Bee's, would show it too, so those take another part.
+  const shown = [...(t.trait === 'never' || k === 'bee' ? [] : ['tried']), ...(['bee', 'turtle', 'zebra'].includes(k) ? [] : ['fixed'])].map((p) => [quaCap(quaPart(k, p)), upTo]); const long = [trouble, ...shown].sort((a, b) => b[0].length - a[0].length)[0];
+  const rest = [long, pick(rng, [[quaCap(quaPart(k, 'want')), upTo], [t.by, `is about ${quaName(t.pal)}, not ${h}.`], ...(long === trouble ? [] : [trouble])])];
+  return quaAsk(rng, { k, story: null, prompt: `Which part shows that ${quaIs(k)}?`, answer: quaCap(quaPart(k, 'shows')), explain: `The story never says it. That part shows it, since ${QUA_TRAITS[t.trait].means}.`, wrong: rest.map(([c, why]) => [c, 'That part', why]) }); }
+function quaWhy(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus'); const because = (s) => `Because ${s}`;
+  return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: `Why did ${quaName(k)} ${quaPart(k, 'why')}?`, answer: because(quaPart(k, 'bad')), explain: `The story shows it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[because(t.by), quaName(t.pal), `is in the story, but ${quaName(t.pal)} is not why.`], [because(quaSay(QUA_TALES[x].bad, k)), 'That part', 'is not in this story.']] }); }
+function quaSo(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const [x] = quaOther(rng, k);
+  return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${quaLine(k, 'bad')} ${t.by}. Then ${quaPart(k, 'fixed')}.`, prompt: 'What happened because of the trouble?', answer: `So ${quaPart(k, 'did')}`, explain: `So tells what came of it. ${quaCap(quaPart(k, 'bad'))}, so ${quaPart(k, 'did')}.`, wrong: [[`So ${t.by}`, quaName(t.pal), 'is in the story, but that did not come from the trouble.'], [`So ${quaSay(QUA_TALES[x].did, k)}`, 'That part', 'is not in this story.']] }); }
+// Did the story say it, or did we work it out? What the main character is like, or how she or he felt at the end, said in the story one time and only
+// shown in it the next, so the sentence asked about never tells the answer; now and then a thing that happened, which the story always says.
+function quaWorked(rng) { const k = pick(rng, QUA_WHO); const h = quaName(k); const said = rng() < 0.5; const event = said && rng() < 0.1; const like = rng() < 0.6; const line = event ? quaLine(k, 'bad') : like ? `${quaIs(k)}.` : `${h} was happy at the end.`; const A = 'The story said it'; const B = 'We worked it out';
+  return quaAsk(rng, { k, story: `Listen. ${quaLine(k, 'want')} ${said && !event && like ? line : quaLine(k, 'shows')} ${quaLine(k, 'bad')} Then ${quaPart(k, 'fixed')}.${said && !event && !like ? ` ${line}` : ''}`, prompt: `${line} Did the story say it, or did we work it out?`, answer: said ? A : B, explain: said ? 'You heard those words in the story, so the story said it.' : 'The story never says those words. Its parts show it, so we worked it out.', wrong: [said ? [B, 'Working it out', 'is for what the story does not say, and you heard this in it.'] : [A, 'The story', 'never says those words. Listen for the part that shows it.']] }); }
+// Does this part show it? The part that does, a part about something else, or a thing that shows something else (never a
+// snail's shell or a bat's flight, which no other animal here has).
+function quaShows(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const h = quaName(k); const T = QUA_TRAITS[t.trait]; const yes = rng() < 0.5; const like = yes || rng() < 0.6;
+  const from = yes ? k : like ? pick(rng, QUA_WHO.filter((x) => !QUA_OWN.includes(x) && QUA_TALES[x].trait !== t.trait && !quaNear(QUA_TALES[x].trait, t.trait))) : k; const T2 = QUA_TRAITS[QUA_TALES[from].trait]; const part = like ? quaSay(QUA_TALES[from].shows, k) : quaPart(k, 'want');
+  return quaAsk(rng, { k, story: `Listen to this part. ${quaCap(part)}.`, prompt: `Does this part show that ${h} ${T.is}?`, yes, explain: yes ? `Yes. ${quaCap(T.means)}, and that is what ${h} did.` : like ? `No. That part shows that ${h} ${T2.is}.` : `No. That part only tells what ${h} was up to.`,
+    why: yes ? `${h} did something else, but ${T.means}.` : `it shows that ${h} ${T.is}, but it tells something else about ${h}.` }); }
+Object.assign(GENERATORS, {
+  'qua-who-most': (rng) => quaMost(rng), 'qua-who-like': (rng) => quaLike(rng), 'qua-where-set': (rng) => quaSetting(rng), 'qua-where-now': (rng) => quaNow(rng), 'qua-where-change': (rng) => quaChange(rng),
+  'qua-fix-trouble': (rng) => quaTrouble(rng), 'qua-fix-how': (rng) => quaFix(rng), 'qua-fix-part': (rng) => quaWhich(rng), 'qua-fix-order': (rng) => quaOrder(rng), 'qua-fix-retell': (rng) => quaRetell(rng),
+  'qua-proof-part': (rng) => quaProof(rng), 'qua-proof-why': (rng) => quaWhy(rng), 'qua-proof-so': (rng) => quaSo(rng), 'qua-proof-said': (rng) => quaWorked(rng), 'qua-proof-yesno': (rng) => quaShows(rng),
+});
+
 // ---- Five new science lessons (pass QR, engineer S4): Test a push, Make some shade, The right place to live, Who changed this place? and
 // Get ready for the weather. In plain terms: each teaches a kindergarten standard no lesson taught. Every picture they show is a token of
 // one kind, world, read here (qrs4Read) and drawn by QRS4World in src/ui.jsx: stop.ball.4 is the ball that stopped at the fourth mark,
@@ -67555,6 +67828,8 @@ export function describeChoice(choice, q = null) {
   const careSaid = oo7Said(raw); if (careSaid) return careSaid;
   // Rules, helpers who serve, and a vote (pass QT, engineer CA), said by qtcaSaid.
   const serveSaid = qtcaSaid(raw); if (serveSaid) return serveSaid;
+  // The tales' animals, places and three pictures (pass QU, engineer A), said by quaSaid.
+  const taleSaid = quaSaid(raw); if (taleSaid) return taleSaid;
   // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.
@@ -79616,7 +79891,7 @@ export const WONDER = [
     id: 'w-early-words-or-pictures',
     theme: 'world',
     stage: 'early',
-    courseIds: ['letters-k'],
+    courseIds: ['letters-k', 'stories-k'],
     answerMode: 'pick',
     prompt: 'An author writes the words. An illustrator makes the pictures. Which do you think tells more of the story?',
     options: ['The words', 'The pictures', 'Not sure'],
@@ -85265,6 +85540,7 @@ export const COURSE_GAMES = {
   'first-sounds-pk': ['spot-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
   'counting-k': ['maze-small'],
   'letters-k': ['pairs-shapes'],
+  'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
 };
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up
 // (pass MC), so an older student always has a game to play while every course keeps one of its own to unlock.

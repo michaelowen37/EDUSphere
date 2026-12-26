@@ -601,7 +601,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // whose codes have the same shape, so that clause is set aside; another subject's rows are held by the checks above. A quote that ends in
   // an abbreviation (Martin Luther King, Jr.) keeps its period.
   const CODE = /(?<![\w.(])(?:(?:K|[1-8])\.\d{1,2}[A-Z]?|(?:US|WH|WG|GOVT|ECON)\.\d{1,2}[A-Z]?|113\.\d{1,2}\([bcd]\)\(\d{1,2}\)\([A-Z]\))(?![\w(]|\.\w)/g;
-  const citing = (id, line, plans) => { const bad = []; const cited = []; const text = line.replace(/, with grade \d math [\s\S]*?(?=, and NCSS)/, '');
+  const citing = (id, line, plans) => { const bad = []; const cited = []; const text = line.replace(/, with grade \d math [\s\S]*?(?=, and NCSS)/, '').replace(/Texas TEKS English Language Arts and Reading \(Adopted 2017\)[\s\S]*?(?=Texas TEKS Social Studies \(Adopted 2026\))/, '');   // a reading lesson's own codes, K.7C among them, are read against the reading plan (pass QU)
     const quotes = (c) => { const w = bare(codesOnly.get(c)); return [w, `${w}.`]; };
     let from = 0; for (;;) { CODE.lastIndex = from; const m = CODE.exec(text); if (!m) break; const c = m[0]; const at = m.index + c.length; from = at; if (!codesOnly.has(c)) { bad.push(`${id}: ${c} is no saved code`); continue; } cited.push(c);
       const rest = text.slice(at); const whole = quotes(c).find((q) => rest.startsWith(` (${q})`)); const part = quotes(c).find((q) => rest.startsWith(` in part (${q}; this lesson teaches `));

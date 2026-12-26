@@ -9138,6 +9138,206 @@ Mikey asked whether new users would wait on a slow first load, and noted his ins
   - Delivery: December 25, 2026, one pull request with the preview.
 - For future passes: what changed: the docs (as The records above says) and the tests and tools (as The new checks above says); no brief changed but one count in docs/INDEPENDENT-CHECKS.md's line on the grown-up's card, and item 22's count of early Wonder questions; NEW-CHAT says the lead keeps the Project's copy of Project Context, and how a run in lanes is started. What the pass learned: a question about sounds must not print its word, and one about print must not say it; a reason tells the true cause, and "it is there already" is almost never one; a bank with uneven words is dealt by its answer first, since a child finds the lucky button; a rule of spelling is said from the sound to the letter and tried on every word the lesson prints; when two hands change one story, the join is read whole by a person's eye, since a merge can write lines nobody wrote; a title never tells the find; moving never tells what is alive, in a lesson or in a home experiment; a lesson with more than two times or places shows all of them when it asks what comes next; and a writer's week can end inside a pass, so the stories are written before the reads that Opus can do.
 
+## 2026-12-26 (pass QS): kindergarten's Health, Technology and On the farm rebuilt, 23 lessons to 25, with a reason after every wrong tap; the thread on Opus 5.6
+
+- Pass QS ran in pass OG's thread on December 25, 2026, beside pass QR's checks and before its merge, by Mikey's standing word of December 22, 2026: "Please continue to new pass even if I don't merge right away always". It is delivered with passes QT and QU as one pull request. Mikey had merged pass QR (pull request 21) by 05:09 UTC on December 26. It ran in build mode, by his answer to Q158. Which lessons to add is Claude's choice, from reader KRC's report of pass PP. Old counts are pass QR's delivered tree and new ones 57f418d.
+- **Taking care of me (health-k), 13, 2 of them new.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Washing hands: Five steps, four places, and a count to twenty. 18 lines (6). In part K.2B, K.2C, 1.2.3.
+  - 2. How germs travel (new): Follow the path, and stop it. 16 lines. In part K.2C, 1.2.3, 7.2.1.
+  - 3. Brushing teeth: Three sides, two minutes, two times a day. 18 lines (6). In part K.2B, 1.2.4.
+  - 4. Sleep: A night in boxes, and the morning after it. 17 lines (6). In part K.7B, 1.2.4.
+  - 5. Moving every day (new): Little pieces of moving add up. 17 lines. In part K.7B, 1.2.4.
+  - 6. My plate: Five food groups, and a snack that fills a gap. 17 lines (6). Cites K.6C, K.6D; in part K.6A, 7.2.1.
+  - 7. People who help us stay healthy: Who to ask about your body, how a vaccine helps, and what gets rid of lice and ticks. 13 lines (10). Cites K.2A, K.2D; in part K.2C, 1.2.3, 1.2.7, 3.2.3.
+  - 8. How much to eat, and whose food: Your own hand shows how much, and why we never share food at school. 16 lines (9), after My plate. Cites K.6B; in part K.7A, 1.2.3, 7.2.1.
+  - 9. Emergencies, 911 and helmets: When to call 911, what to say, and how a belt and a helmet should sit. 14 lines (10). In part K.8A, K.8B, 1.2.3, 3.2.2.
+  - 10. My space and my no: The space around your body, a strong no, and how to tell who is a trusted adult. 14 lines (11), after People who help us stay healthy. Cites K.9A, K.9C, 3.2.1, 4.2.4; in part K.9B, K.12D, 4.2.3.
+  - 11. When someone keeps being mean: How bullying is different from an accident, and what one friend can do. 13 lines (8), after My space and my no. Cites K.12A, K.12B; in part K.12C, 4.2.5, 8.2.2.
+  - 12. Safe places, sharp things and my address: Where it is safe to play, what can cut, poke or burn, and what tells a helper where home is. 15 lines (9), after Emergencies, 911 and helmets. Cites K.10A; in part K.10B, K.10C, 1.2.3.
+  - 13. Medicine, and things that are not for kids: Medicine that is yours, things that are only for grown-ups, and what to do if you find some. 15 lines (9), after People who help us stay healthy. Cites K.14; in part K.13A, K.13B, 1.2.3, 4.2.3.
+- **Technology (tech-k), 8.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Tell and show: Something goes in, and something comes out. 17 lines (6). Cites 126.1(c)(8)(B); in part 1A-CS-02.
+  - 2. First, next, then, last: Steps in order. 18 lines (5), after Tell and show. Cites 126.1(c)(1)(A), 126.1(c)(1)(C); in part 1A-AP-08, 1A-AP-11.
+  - 3. Do it again: Patterns and loops. 17 lines (5), after First, next, then, last. Cites 126.1(c)(1)(B), 126.1(c)(2); in part 1A-AP-10.
+  - 4. Safe and kind online: Ask first, keep private things private, and tell a grown-up. 16 lines (7), after Do it again. Cites K.11, 126.1(c)(7)(A), 126.1(c)(7)(B); in part 126.1(c)(5), 1A-IC-18, 1A-NI-04, 1A-IC-17.
+  - 5. Someone made that: Every picture, song and game on a screen belongs to the person who made it, and devices have rules. 16 lines (10), after Safe and kind online. Cites 126.1(c)(6)(B); in part 126.1(c)(6)(A), 1A-AP-13.
+  - 6. Data is information: What data is, how you collect it, and how a device can search for information and bring it back. 15 lines (8), after Do it again. Cites 126.1(c)(4)(A), 126.1(c)(4)(B); in part 1A-DA-05, 1A-DA-06, 1A-DA-07.
+  - 7. Keys, saving and sitting up: The keys on a keyboard, how to open, change, save and print, and how to sit so your body stays comfortable. 16 lines (10), after Tell and show. In part 126.1(c)(8)(A), 126.1(c)(8)(C), 126.1(c)(8)(D), 126.1(c)(8)(E), 1A-CS-01.
+  - 8. Ask, plan, build: How to solve a real problem: ask questions, think of lots of ideas, draw the plan, build it with a grown-up, and test it. 17 lines (9), after First, next, then, last. In part 126.1(c)(3)(A), 126.1(c)(3)(B), 1A-AP-12, 1A-AP-14.
+- **On the farm (agriculture-k), 4.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Plants we eat: Which part of a plant each food is, where it grew, and what people make from it. 18 lines (8). Cites T2.K-2.c; in part 112.2(b)(13)(A).
+  - 2. From seed to harvest: The jobs a farmer does in a field, in order, and how a farmer knows what a row needs. 18 lines (8), after Plants we eat. Cites T1.K-2.a; in part 112.2(b)(12)(A), 112.2(b)(13)(C), T1.K-2.b, T2.K-2.a.
+  - 3. Farm animals: What each farm animal gives, what the farmer gives back, and how to visit one safely. 18 lines (9), after From seed to harvest. In part T2.K-2.b, T3.K-2.b, 112.2(b)(12)(B).
+  - 4. A day on the farm: How the weather picks a farmer's jobs, and how food gets from the farm to your table. 18 lines (6), after Farm animals. Cites T2.K-2.f, T5.K-2.a, T5.K-2.e, T5.K-2.f; in part T1.K-2.d, T4.K-2.b, 112.2(b)(12)(A), 112.2(b)(12)(B).
+- **What the old courses got wrong.** The lessons were four to ten lines where they are 13 to 18 now, their banks asked one question several ways, and no wrong tap said why. My plate said half a plate is fruits and vegetables, which the Dietary Guidelines, 2025 to 2030, no longer say as a rule. It is gone from two lessons, a painting's row (P62), a coloring page (D85), a word game and the plan's source line. Grade 4's painting CS142 still shows it and waits for grade 4's own review. The eleven rows of the National Health Education Standards stand once each, in the third edition's words (EARMARKS A4).
+- **Safety said as the sources say it.** Kindergarten names no gun, by Mikey's answer to Q163 ("Let's do guns in grade 3"; EARMARKS E61). My space and my no carries a consent note for the educator (pass QT, below).
+- **Choices Mikey can change (Claude's; none is his word).** Two lessons were added, How germs travel and Moving every day, and none was dropped. Washing hands comes first, then germs. Do it again cites Texas 126.1(c)(2) whole, since the child picks and orders two loops that walk a robot through a maze. The technology lessons still cite the CSTA standards of 2017, since the 2026 edition's site would not open (EARMARKS E71).
+- **The pass packet.** The engineers read pass OO's lesson packet (82,963 bytes) and banks packet (48,386), as pass QR's did, beside the common brief and KRC's report. No new start read was made. Findings traced to a line the packet left out: 0. Findings whose rule was in the packet and was missed: 1, a line that did not match its picture (reader SQ1). This count is the records engineer's, from the reports.
+
+### The checks
+
+- **The build.** Six lesson engineers, all Opus 5.6 (H1, H2 and H3 on Health, T1 and T2 on Technology, A1 on On the farm), and joiner J3. J3 settled half a plate, the order of Health, and three children's names that stood one letter from another child's.
+- **The code read, the screen read and the test runs** were made for passes QS and QT together and stand in pass QT's entry.
+- **Screen words.** Changed: the lines, banks, reasons and pictures of the 25 lessons, read by the screen read of SQ1 (Opus 5.6; reports/sq1.md). The short alignment read is made with the final read of the three passes and is pass QU's bullet (its report is to be reports/finu.md).
+- **The preview, usage, model share, check.sh, final read and delivery** are one set for the three passes. Pass QU's entry gives them.
+- For future passes: what changed is in pass QU's bullet, one for the three. What pass QS learned: a rule in a published guide can go away, so a number a lesson takes from it is looked for in every lesson, painting, coloring page, game and source line at once.
+
+## 2026-12-26 (pass QT): kindergarten's Me and my community and seven electives' courses rebuilt, 37 lessons to 42; a note beside lessons on body safety; and a course that needs consent never opens by itself; the thread on Opus 5.6
+
+- Pass QT was built on December 25, 2026, beside pass QS and from the same tree, and is delivered with it. Its design is readers KRD's and KRB's (pass PP).
+- **Me and my community (civics-k), 17, 4 of them new.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Rules at home, at school and in town: Every rule has a reason. 18 lines (10). Cites K.10C.
+  - 2. We vote: In class, in town and in our country. 18 lines (5), after Rules at home, at school and in town. In part K.9D.
+  - 3. Helpers who serve: Our town, our country, and why people work. 17 lines (5), after We vote. Cites K.13A, K.13B, 1.14D, 1.14E.
+  - 4. Needs first: How a family chooses what to buy. 16 lines (6). Cites K.7B, K.7D.
+  - 5. Our two flags and what they stand for: Fifty stars, thirteen stripes and one lone star. 17 lines (4). Cites K.9A, K.12A, 1.5A.
+  - 6. The two pledges: Words we say to our flags, and what they mean. 18 lines (9), after Our two flags and what they stand for. Cites K.12C; in part K.9C, K.12B.
+  - 7. Days we remember: Five holidays, and why we keep them. 17 lines (7), after Our two flags and what they stand for. Cites K.13C, 1.6A, 1.6B, 1.15C.
+  - 8. George Washington (new): A boy, a general, and the first president. 16 lines, after Our two flags and what they stand for. Cites K.6D, K.6E; in part K.6B, K.6C.
+  - 9. Three people who shaped Texas: Austin, Navarro and Houston. 16 lines (8), after George Washington. In part K.11B, K.11C, 1.9A.
+  - 10. Over, under, near and far: Words that tell where a thing is. 15 lines (8). Cites K.2D, 113.1(b)(8)(A).
+  - 11. Maps and globes: A map has a key, and a globe is a model of the whole Earth. 16 lines (8), after Over, under, near and far. In part 113.1(b)(8)(B), 113.1(b)(9)(B).
+  - 12. Find Texas on the globe (new): Continents, the ocean between them, and the piece where we live. 16 lines, after Maps and globes. Cites K.2A, K.2B, K.2C.
+  - 13. Columbus crosses the ocean (new): Three ships, one wide ocean, and people already there. 15 lines, after Find Texas on the globe. In part K.3A, K.2C.
+  - 14. My community, city, state and country (new): Each place is inside a bigger one. 16 lines, after Find Texas on the globe. Cites K.10A, K.10B.
+  - 15. Land, water and weather where we live: Look at the land and the weather, and you can tell how people live there. 18 lines (10), after Maps and globes. In part 113.1(b)(8)(C).
+  - 16. Families alike and different: What families do again and again, and kind words for a new way. 16 lines (9). In part 113.1(b)(6)(E).
+  - 17. Technology at home and school: The job stays the same, and the tool changes. 17 lines (9). In part 113.1(b)(6)(D).
+- **Economics (econ-k), 4.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Needs, wants and choices: Pick one, and let the other go. 15 lines (8). Cites K.7B; in part K.9(D), 1.9(B).
+  - 2. Earning income: Work earns money, and money goes around. 17 lines (8), after Needs, wants and choices. Cites K.9(A), K.9(B), K.9(C); in part K.9(D), 1.9(B).
+  - 3. Spending and saving: Coins in the jar add up. 14 lines (8), after Earning income. Cites 1.9(C), 1.9(D), 2.11(A), 2.11(B), 2.11(C).
+  - 4. Trading and markets: Why we use money, and what a price is. 15 lines (7), after Spending and saving. Cites K.1E.
+- **Business (business-k), 4.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Earning money: A stand earns by selling what other people want. 16 lines (8). Cites K.9(A), K.9(B), 1.9(A).
+  - 2. What a stand needs: What to buy first, what it costs, and the price. 16 lines (7), after Earning money. In part 2.11(F).
+  - 3. Save, spend and share: Tomorrow comes first, and then there is some to spend and some to share. 15 lines (8), after What a stand needs. Cites 1.9(C), 1.9(D), 2.11(B).
+  - 4. Borrow, lend and make: Borrow what you can give back, and see who makes and who buys. 18 lines (8), after Save, spend and share. Cites 2.11(D), 2.11(E); in part 2.11(F).
+- **Psychology (psychology-k), 4.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. My brain and my senses: The senses tell, the brain decides, and you can look again. 18 lines (10). Cites 115.12(b)(1), 115.12(b)(7)(B).
+  - 2. Remember it: Say it with your eyes closed, a little every day. 18 lines (9), after My brain and my senses. Cites 115.12(b)(4)(B).
+  - 3. My feelings: Every feeling has a name, and a feeling is not a fact. 18 lines (10), after Remember it. Cites 115.12(b)(3)(A); in part 115.12(b)(3)(B).
+  - 4. Making friends: Listen for what they like, and fix a fight with words. 16 lines (9), after My feelings. Cites 115.12(b)(3)(C), 115.12(b)(4)(A), 115.12(b)(5); in part 115.12(b)(3)(D), 115.12(b)(3)(E), 115.12(b)(3)(F).
+- **Philosophy (philosophy-k), 4.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. I wonder: Some questions you find out, some you think about, and but what about helps with both. 16 lines (9). In part I.A.1, SL.K.3.
+  - 2. Because: A reason is about the thing, and it is true, so go and look. 18 lines (9), after I wonder. Cites I.B.1.
+  - 3. My turn, your turn: One voice at a time, say it back, and you can change your mind. 17 lines (9), after Because. In part 113.1(b)(6)(E), I.A.2, I.E.2, SL.K.1.
+  - 4. Fair shares: The same for each, the one who needs it, or turns. 17 lines (8), after My turn, your turn. In part I.B.2.
+- **Speech (speech-k), 4.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Listening with my brain and body: Hear it, think about it, and say it back. 15 lines (9). Cites SL.K.1; in part 110.2(b)(1)(A), SL.K.2, SL.K.3.
+  - 2. First, then, do it: Hear the steps, say them back, then do them in order. 14 lines (9), after Listening with my brain and body. In part 110.2(b)(1)(B), SL.K.2, SL.K.3.
+  - 3. My clear voice: Put a picture in your friend's head. 14 lines (9), after First, then, do it. In part 110.2(b)(1)(C), SL.K.4, SL.K.5, SL.K.6.
+  - 4. My turn and kind words: Hook your words on to your friend's words. 14 lines (10), after My clear voice. Cites SL.K.1; in part 110.2(b)(1)(D), 110.2(b)(1)(E), SL.K.1.
+- **Art and music (arts-k), 5, 1 of them new.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Lines, shapes and forms: Follow a line and see where it goes. 14 lines (9). In part 117.102(b)(1)(A), 117.102(b)(1)(B).
+  - 2. Colors, patterns and balance (new): Mix it, repeat it, and keep it from leaning. 14 lines, after Lines, shapes and forms. In part 117.102(b)(1)(B).
+  - 3. What a picture says: One answer you can point to, and one that is all yours. 13 lines (7), after Colors, patterns and balance. Cites 117.102(b)(3)(C); in part 117.102(b)(3)(A), 117.102(b)(4)(B).
+  - 4. Beat and sound: One stays the same, and one likes to change. 13 lines (9), after What a picture says. In part 117.103(b)(1)(D), 117.103(b)(1)(E), 117.103(b)(4)(B), 117.103(b)(4)(C).
+  - 5. Voices and instruments: Five voices, and three ways to make an instrument sing. 15 lines (10), after Beat and sound. Cites 117.103(b)(1)(A); in part 117.103(b)(1)(B), 117.103(b)(1)(C), 117.103(b)(3)(A), 117.103(b)(4)(A).
+- **What the old courses got wrong.** One lesson of Me and my community told of Washington, Columbus, Austin and Navarro together, and no lesson named a continent. Washington and Columbus have lessons of their own now, and two more place Texas on the globe and a town inside its state. Every lesson that Texas's 2026 social studies standards reach cites them. Economics and Business asked nearly the same questions. Now Economics is about a family and a town, and Business is one little juice stand from its first idea to closing time.
+- **An older fault, found by engineer NQ and mended.** Finishing grade 4 Health opened the human sexuality course for grades 6 to 8, with no consent box, since `coursesToUnlock` turned on the next course up in the subject whatever it was. That went against the course's own rule and Texas Education Code 28.004(i-2). It is older than these passes. `coursesToUnlock` now passes over any course that needs a parent's consent, so only an educator, at its consent box, can assign one. Finishing grade 4 Health opens grade 6 Health.
+- **A consent note (engineer NQ; built on Q165's recommended choice while it waits).** Six lessons in four courses teach private parts, unsafe touch, abuse, violence or trafficking. The educator's report and the Add someone new box say so beside the course, with no tap needed: a Texas public school may need a parent's written consent first. It is a note and never a lock, nothing is stored, and no student sees it.
+- **Q164, Q165 and Q166 are open,** each in full in RULES-AUDIT section 11 and NEW-CHAT: whether the Families lesson names a family with two moms or two dads, whether the consent note should show, and how much of the hard part of Columbus's story kindergarten hears.
+- **Choices Mikey can change (Claude's; none is his word).** Five lessons were added and none dropped or merged, though reader KRD would have merged Economics and Business. Me and my community is `linear: false` now, as Health is, so a child stuck on one lesson is not held from the rest. The Washington lesson does not say that he held people in slavery, which is left for a later grade.
+- **Names.** Eleven children's names stood on two lessons or one letter from another child's, and were changed at the join. CHARACTERS lists who is in which lesson.
+- **The pass packet.** The same two packets of pass OO (82,963 and 48,386 bytes), read beside the common brief and readers KRD's and KRB's reports. Findings traced to a line the packet left out: 0. Findings whose rule was in the packet and was missed: 2, a spoken count that its picture did not draw (Earning income's coins) and a rope that looked like a worm (reader SQ2). This count is the records engineer's.
+
+### The checks
+
+- **The build.** Eight lesson engineers, all Opus 5.6 (CA, CB, CD and CE on Me and my community, EC, BU, PS and SA), engineer NQ, and joiners JT and J5.
+- **The code read of passes QS and QT (CRT, Opus 5.6, reports/crt.md).** 414,000 questions from 345 banks: no error, one answer in every list, and a reason for every wrong tap. Seven banks paid for one habit, such as always tapping the longest choice. They paid 45 to 54 in 100 and pay 26 to 41 now. Three banks' reasons only said the choice again, and three plants in the tests did not plant what they named. All are mended.
+- **The screen read of passes QS and QT (SQ1 and SQ2, Opus 5.6, reports/sq1.md and reports/sq2.md).** Every line of the 67 lessons and every bank was looked at. Because drew four blocks where its line said six. Columbus's star hid all of Spain. Every birthday cake had four candles, whatever the age. The voice said two coins and the picture drew three. Fourteen banks held a reason back that a child should hear. About 24 banks put Check answer below a 375 by 667 phone's screen. All are mended.
+- **The early run of check.sh (on the joined tree of passes QS and QT, in lanes; /tmp/qr/check-c2.log).** 49 of 53 steps passed, the whole rules test among them (4,965 passed, 0 failed). Four failed: the stories test, for ten morals that no longer echo their lessons; the words in the drawn pictures, for the letters of Keys and saving's keyboard, cut in half by the pointing hand and the lit key; the tile edges, whose plant used a seat belt that no tile shows any more; and the paper edges, which ran out of memory. Reader TB mended the second and third, and the fourth then passed whole, run alone. The first waits for the writer.
+- **Screen words.** Changed: the lines, banks, reasons and pictures of the 42 lessons, and the consent note on the educator's report and in the Add someone new box, read by the screen read of SQ1 and SQ2 (Opus 5.6; reports/sq1.md and reports/sq2.md); engineer NQ looked at the note. The short alignment read is made with the final read of the three passes and is pass QU's bullet (its report is to be reports/finu.md).
+- **The preview, usage, model share, check.sh, final read and delivery** are one set for the three passes. Pass QU's entry gives them.
+- For future passes: what changed is in pass QU's bullet, one for the three. What pass QT learned: a rule that opens a course by itself is read against every lock a course can have; two courses on near ideas are given different things to teach before either is built; and a plant in a test that rests on one drawing dies when that drawing leaves the lessons, so it is made of a plain shape.
+
+## 2026-12-26 (pass QU): two new kindergarten courses, Stories and True Books and Say It, Draw It, Write It, 21 lessons, so every row of kindergarten's Reading and Writing plan has a lesson; the thread on Opus 5.6
+
+- Pass QU was built on December 25 and 26, 2026 (UTC), on passes QS and QT's tree, from reader G0's design (/mnt/project-files/pass-g1/g0.md). It closes kindergarten: each of its courses is new from end to end since pass QQ. Mikey has 406 free lessons now (378) and 916 in all (888).
+- **Stories and True Books (stories-k), 13, a new course.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Who Is It Mostly About? (new): The main character, what she is like, and where and when it happens. 15 lines. In part K.7B, K.7D, RL.K.3.
+  - 2. Something Goes Wrong (new): The trouble, a try that does not work, and the fix. 13 lines, after Who Is It Mostly About?. In part K.7C, K.6D, 113.1(b)(6)(C), RL.K.2, RL.K.3.
+  - 3. Ask, Guess, and Find Out (new): Why this book, what to ask, and whether the guess was right. 14 lines, after The parts of a book. Cites RL.K.10; in part K.4, K.5A, K.5B, K.5C, RL.K.1, RI.K.10.
+  - 4. Which Part Tells You? (new): Work it out, and point to the part that shows it. 14 lines, after Who Is It Mostly About?. In part K.5F, K.6C, 113.1(b)(6)(B), RL.K.1.
+  - 5. A picture in your mind (new): Words can paint it. 16 lines. Cites K.5I; in part K.5D, K.9D, RL.K.4, L.K.5.D.
+  - 6. Alike and Not Alike (new): Two stories side by side, and a story beside your own day. 14 lines, after Something Goes Wrong. In part K.5E, K.6A, RL.K.9.
+  - 7. What the Story Teaches (new): A story can teach you something to use tomorrow. 14 lines, after Which Part Tells You?. In part K.7A, RL.K.1.
+  - 8. Stories Told for a Long Time (new): Fables, fairy tales, folktales and nursery rhymes. 17 lines, after What the Story Teaches. In part K.8A, RL.K.5.
+  - 9. Poems you can tap to (new): A rhyme at the end, and a beat. 16 lines, after Rhymes and Clapping syllables. In part K.8B, RL.K.5.
+  - 10. Who Is Talking? (new): Plays, and who tells a story. 14 lines, after Who Is It Mostly About?. In part K.8C, K.9E, RL.K.6.
+  - 11. A book of true things (new): The big idea, and the parts that help. 17 lines, after The parts of a book. Cites K.5G, K.8D.i, K.8D.ii; in part K.9C, RI.K.1, RI.K.2, RI.K.7.
+  - 12. Why did they write it? (new): To tell, to teach or to ask. 16 lines, after A book of true things. Cites K.8E, RI.K.8; in part K.9A.
+  - 13. Words, pictures and sounds (new): Put the parts together. 16 lines, after A book of true things. Cites K.5H, K.8F, RI.K.9; in part RI.K.3.
+- **Say It, Draw It, Write It (writing-k), 8, a new course.** Each with its own line, its spoken lines (the old count in brackets), the lesson it waits for, and its standards, printed from the tree by a script:
+  - 1. Plan My Story (new): Draw the beginning, the middle and the end, and then tell it. 17 lines. In part K.10A, K.10B, K.11A, W.K.3.
+  - 2. Who, and what they do (new): The two parts every sentence needs. 18 lines. In part K.10D.i, K.10D.ii, K.10D.iii, L.K.1.B, L.K.1.C, L.K.1.F.
+  - 3. Little words, big jobs (new): One little word can change the whole picture. 17 lines, after Words with a job. In part K.10D.iv, K.10D.v, K.10D.vi, K.7C, L.K.1.E.
+  - 4. Check my sentence (new): Four things to look for before you are done. 15 lines, after Words we know by sight and Spell a word. In part K.10D.vii, K.10D.viii, K.10D.ix, L.K.2.A, L.K.2.B, L.K.2.C, L.K.2.D.
+  - 5. Say a Little More (new): A friend asks, and you add a word or a picture that answers. 16 lines, after Plan My Story. In part K.10C, K.10E, K.6E, W.K.5, SL.K.5.
+  - 6. Teach someone how (new): Steps in order, or all about it. 16 lines, after A book of true things. Cites K.8D.iii; in part K.9B, K.11B, W.K.2, RI.K.3.
+  - 7. I Liked It, Because (new): Say what you liked, say why, and use a new word. 14 lines, after Which Part Tells You?. In part K.6B, K.6F, W.K.1, L.K.6.
+  - 8. Find out, then show it (new): Ask, look, note, show. 17 lines, after Teach someone how and Data is information. In part K.12A, K.12B, K.12C, K.12D, K.12E, W.K.7, W.K.8, L.K.1.D.
+- **Kindergarten's Reading plan is marked ready, and most of its rows are covered in part.** Every one of its 129 rows has a lesson now, and the coverage test asks for the mark when none waits (joiner JU). Each citation says what it leaves out, mostly what the app cannot hear or see: a child reading on her own, talking with others, or writing by hand. Five Common Core codes that no row lists are EARMARKS E109.
+- **One table feeds many questions.** Every story question reads one table of 24 short tales, all in our own words, and every true page reads one table of facts, each held to the science or farm lesson that teaches it. So an answer and its reason are worked out from the table and never typed twice.
+- **A poem with a beat.** In Poems you can tap to, a drum and a row of dots light on each strong beat as the device's voice says the line. No real voice was heard here, and the dots can drift by about half a second where a device does not report its words. Recorded clips will need beat times of their own (EARMARKS A302).
+- **Choices Mikey can change (Claude's; none is his word).** Both courses are `linear: false` and free, and each has one new game. Little Word Pairs repeats Letters' kind of game inside the grade: Letters' pairs are two pictures that look the same, and these are one little word apart (the frog on the log, the frog in the log). In The Boy Who Cried Wolf our sheep all get home safe.
+- **What still waits, said plainly.** Fable's week ran out on December 25 and ends on Sunday, December 27, at 4 PM Central. After it:
+  - The writer. Thirty-one lessons have no story and no Wonder question: three of pass QR's (Find the parts of a plant, What is that part for? and A plant's life, page by page), two of pass QS's (How germs travel and Moving every day), five of pass QT's (George Washington, Columbus crosses the ocean, Find Texas on the globe, My community, city, state and country, and Colors, patterns and balance) and all 21 of pass QU's. A child who passes one gets no gold book yet.
+  - Ten older morals no longer echo their rebuilt lessons, so the stories test has one failure until the writer mends them: Days we remember, Three people who shaped Texas, Safe places, sharp things and my address, Keys, saving and sitting up, Ask, plan, build, My turn and kind words, What a stand needs, Lines, shapes and forms, What a picture says, and Voices and instruments.
+  - The one Fable accuracy read of the 88 lessons: ACCURACY_QU. The stories: STORIES_QU.
+- **The pass packet.** No packet was cut for this pass. The engineers read the common brief and reader G0's design, and the lead's rules came through the brief, so its size is 3,529 bytes for the brief and 24,685 for the design, each to be read whole. No new start read was made, against Mikey's answer to Q161. Findings traced to a line the packet left out: 1, RULES-AUDIT's row on a choice that is also true (reader CRU's first). Findings whose rule was in the packet and was missed: 2, a reason not true of its page, and Check answer below a short phone's screen. This count is the records engineer's, from readers CRU's and TB's reports.
+- **The records (records engineer RECU, Opus 5.6, reports/recu.md).** The three entries; RULES-AUDIT; EARMARKS (A296, L1, L71 and L73 changed, and the new rows A303 and A304); NEW-CHAT, HANDOFF, WHATS-NEW, CHARACTERS, COMMIT-MESSAGE and PROJECT-CONTEXT.
+
+### The checks
+
+- **The build.** Eight lesson engineers, all Opus 5.6 (A, A2, A3 and B on stories-k, C, E and F on writing-k and D on poems and pictures in the mind), and joiner JU, who found five story lessons that had landed in the writing course.
+- **The code read (CRU, Opus 5.6, reports/cru.md).** Two faults a child would meet. "A frog catches a bug with its sticky tongue" could be called wrong under the title What Animals Eat, so a fact now names each title it fits. And a page of steps was said to tell true things. Three spoken lines were cut in two by the voice. In qud-see-helps a child could be right every time without listening, and is right 49 times in 100 now. CRU ran every part of the rules test, in groups.
+- **The sources and the child of five (SRC, Opus 5.6, reports/src.md).** All 57 Texas codes are quoted word for word. About 40 Common Core quotations were held against thecorestandards.org's pages, and eight were made whole. Three old tales said what their tellers do not, such as Jack planting the beans, and were mended. Perrault's Cinderella and Aesop's text were not opened, since the session's permission check refused the sites. The longest questions were cut by about a fifth: the retelling question went from 64 heard words to 52.
+- **The screen read (TB, Opus 5.6, reports/tb.md).** Every line of the 21 lessons and a question of all 116 banks, in both themes. Six drawings said something other than their words and were redrawn, such as sticks that stood while the words said they fell. Check answer was below a short phone's screen in five banks. TB also mended the early run's drawn letters and tile edges.
+- **The final read and the short alignment read.** FINAL_READ_QU.
+- **The records' checks.** Each a check that fails without it where a check can hold it (the docs sync test's checks on the newest entry, with their plants), and read by eye where none can: the lessons' names, lines and codes are printed from the tree by a script, and every other count is from the tool, the tree or the report it names.
+
+### Tests and tools
+
+- **The scoreboard (node tools/scoreboard.mjs --base, pass QR's delivered tree), old and new, for passes QS, QT and QU together.**
+
+  | | Old | New |
+  |---|---|---|
+  | Lessons: pre-K 3, pre-K 4, K, grade 1 | 109, 135, 134, 39 | 109, 135, 162, 39 |
+  | Common Core and NGSS rows with a lesson, kindergarten | 119 of 122 | 162 of 165 |
+  | Texas rows with a lesson, kindergarten | 198 of 300 | 263 of 308 |
+  | Question banks (404 new, 50 retired) | 2,866 | 3,220 |
+  | Courses, and games | 122, 160 | 124, 162 |
+
+- **The new checks.** A block for each engineer's lessons, whose judge works each answer and reason out from tables of its own, with plants; each of nineteen new kinds of drawing named by the line that shows it; the order of Me and my community by idea; the consent marks; what SQ1, SQ2 and TB found; and the beat code run with a stand-in voice.
+- **Screen words.** Changed: the 21 new lessons, the two courses' names and goal lines, two games, Keys and saving's keyboard and What's new, read by the screen read of TB (Opus 5.6; reports/tb.md). The short alignment read is made with the final read (its report is to be reports/finu.md).
+- **Tests.** The whole rules test: RULES_RUN_QU. The browser tests: BROWSER_RUN_QU.
+- **check.sh.** CHECK_SH_QU.
+- **Loosened.** Against pass QR's delivery (git diff origin/main HEAD -- tests check.sh tools, read on 57f418d), for passes QS, QT and QU. check.sh itself did not change. These allow more than before, each with its reason:
+  - Kinds of game repeated inside a grade, 10 to 11: Little Word Pairs teaches what one little word does, and Letters' Pairs matches things that look the same (joiner JU).
+  - The least number of example cards that hold words, 10 to 9: Washing hands' card of words went with its rebuild and shows a picture.
+  - A retelling question's habit bound, about 0.45 to 0.55 of taps: it has two choices now and not three, so chance is 0.50. And the judge no longer asks qub-big and qub-why-reason to say their sentences in the story, since a child hears them once, as the choices (SRC).
+  - Reasons that keep a lone big letter on the line of the word before it are counted in 129 banks (127); the two new ones are named.
+  - A code that a citation puts under Social Studies, such as K.7B, is no longer read against math's or reading's plan. The social studies plan's own check reads it.
+  - Do it again joins the coverage test's list of parts a child does by making something on the screen. "Hey diddle diddle" is not a doubled word.
+  - Nineteen new kinds of drawing are named to the edge, wording and taught-before-asked tools, each held to its line's words by a rule of its own.
+  - The lists of banks and pictures by name lost those the rebuilt lessons retired.
+  - Tightened: the tile edges' floor 1,450 drawings to 3,000; a one-choice bound 0.681 to 0.675; 17 older paintings wait for their words (26); the wait lists for paired pictures and for coloring pages are shorter; and the tile edges' plant is a plain grey square.
+- **The preview.** PREVIEW_QU.
+- **Usage.** USAGE_END_QU.
+- **Each model's share of the three passes.** MODEL_SHARE_QU.
+- **The advisor.** The thread offers no advisor tool, as since pass OG. No Fable read stands in its place yet: Fable's week had run out, so the accuracy read above waits for Sunday.
+- **To tell Mikey.**
+  - Kindergarten is whole: 162 lessons, each rebuilt or new since pass QQ, and every wrong tap that has a reason to give says why.
+  - It has two new courses, on stories and true books and on writing. A child finds the trouble and the fix, taps to a poem's beat, and checks a sentence.
+  - One older fault is closed: finishing grade 4 Health can no longer open the human sexuality course by itself.
+  - Thirty-one lessons have no story or Wonder question yet. The writer and the accuracy reader come after Sunday, December 27, at 4 PM Central.
+  - Q164, Q165 and Q166 wait for him, each with a recommended choice that holds until he answers.
+  - Next is pass QV, grade 1.
+  - Delivery: DELIVERY_QU.
+- For future passes: what changed: the docs (as The records above says) and the tests and tools (as The new checks above says); no brief in docs/INDEPENDENT-CHECKS.md changed. What the three passes learned: a true fact can fit two titles, so the table says every title it fits before a wrong choice is dealt; a five-year-old holds two retellings and not three; an answer that hides the button on a short phone is measured as it is built; an early run of check.sh on a half-finished tree finds what the reads cannot; and a tale's facts are opened at a telling of it before a lesson says them.
+
 ## Open items
 - Earmarks, and the accuracy items waiting for the review, are in one list, docs/EARMARKS.md (pass KD): kindergarten science (built in pass KK), math graphs and coins (built in pass KL), social studies (built in passes KM and KN), health (built in passes KO and KP), technology (built in passes KQ and KR), the letter strokes (built in pass KS), grade 1 math (E7, found in pass KT; part one, geometry, built in pass KY), grade 1 reading (E8, found in pass KU), science (E9), social studies (E10) and music (E11), built after the grade 1 review in that order, pre-K 3 (E12, found in pass MA, built after Listen and Point's review), the technology standard on digital content owners and tracing all 26 letters, the technology citations of grades 5, 6 and 7, the economics standards' third edition from grade 1 up, and the grade 2 Magnets citation.
 - Mikey to recheck tour cards 1 and 3 in Chrome on his laptop after pass JW (card 1 close under Add someone new, card 3 centered over the Backup classroom link).

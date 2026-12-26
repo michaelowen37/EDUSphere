@@ -20113,6 +20113,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Here are two groups. Which group has more dots? Both have a full frame, so look only at the rest. Seven is more than five, so the top group has more.', show: { kind: 'bundle', show: 'versus.10-7.5-10' } },
         { say: 'Now you try with a grown-up. Hold up all ten of your fingers. Your grown-up holds up some more, just for a blink. How many fingers did you both show?', show: { kind: 'fingers', count: 10 } },
       ],
+      pictures: [{ serial: 'P450', alt: 'A girl with long black braids and deep brown skin in a yellow overall dress, peeking over a wide cardboard box lid held up by her uncle, eyes bright with surprise, round green counters hidden behind the lid', step: 0 }],
     },
     sources: ['Aligned with Texas TEKS 1.2A (recognize instantly the quantity of structured arrangements), 19 TAC §111.3, Adopted 2012. Common Core has no grade 1 expectation for this.'],
     generators: ['qve1-two-frames', 'qve1-domino', 'qve1-which-shows', 'qve1-saw', 'qve1-which-more'],
@@ -20133,7 +20134,7 @@ function GRADE1_MATH_MODULES() { return [
       script: [
         { say: 'Marlo has a big pile of craft sticks, and counting them one by one takes forever! So Marlo ties ten sticks together. That is a bundle, and one bundle is one ten.', show: { kind: 'bundle', show: 'sticks.1.0' } },
         { say: 'How many sticks are there now? Count the bundles by tens. Ten, twenty, thirty. Then count the loose ones. 31, 32, 33, 34.', show: { kind: 'bundle', show: 'sticks.3.4' } },
-        { say: 'This is how we write it, a 3 and then a 4. The first place counts the tens, and the next place counts the loose ones.', show: { kind: 'bundle', show: 'mark.3.4' } },
+        { say: 'This is how we write 34, a 3 and then a 4. The first place counts the tens, and the next place counts the loose ones.', show: { kind: 'bundle', show: 'mark.3.4' } },
         { say: 'In 47, what does the 4 count? It is in the first place, so it counts 4 tens. The 7 counts 7 loose ones.', show: { kind: 'bundle', show: 'mark.4.7' } },
         { say: 'Turn the digits of 34 around, and look what happens. 43 has 4 tens and only 3 loose ones. The digits are the same, but the number is different!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'sticks.3.4' }, b: { kind: 'bundle', show: 'mark.4.3' } } },
         { say: 'So which digit counts the tens in 43? The 4 does. Which digit counts the loose ones? The 3 does.', show: { kind: 'bundle', show: 'mark.4.3' } },
@@ -20146,6 +20147,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'It works the other way around too. What is 5 plus 60? The 6 tens still go first, and the 5 ones go next. That makes 65.', show: { kind: 'bundle', show: 'sticks.6.5' } },
         { say: 'Now you try with a grown-up. Make bundles of ten out of straws or crayons, and leave a few loose. What number did you make? What does each digit count?', show: { kind: 'bundle', show: 'sticks.2.3' } },
       ],
+      pictures: [{ serial: 'P451', alt: 'A boy with wavy red hair and freckled light skin in a green striped sweater, sitting on a rug beside a big messy pile of plain wooden craft sticks, stretching a red rubber band between his fingers', step: 0 }],
     },
     sources: ['Aligned with Texas TEKS 1.2B in part (use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones; this lesson teaches tens and ones to 99, and leaves out hundreds and making a number in more than one way), 1.2C in part (use objects, pictures, and expanded and standard forms to represent numbers up to 120; this lesson teaches pictures, standard form and a ten number plus ones to 99, and leaves out the numbers from 100 to 120) and 1.3A (use concrete and pictorial models to determine the sum of a multiple of 10 and a one-digit number in problems up to 99), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.B.2 (understand that the two digits of a two-digit number represent amounts of tens and ones), with 1.NBT.B.2.a (10 can be thought of as a bundle of ten ones, called a "ten"), 1.NBT.B.2.b (the numbers from 11 to 19 are composed of a ten and one, two, three, four, five, six, seven, eight, or nine ones) and 1.NBT.B.2.c (the numbers 10, 20, 30, 40, 50, 60, 70, 80, 90 refer to one, two, three, four, five, six, seven, eight, or nine tens (and 0 ones)).'],
     generators: ['qve1-how-many-sticks', 'qve1-hear', 'qve1-digit-counts', 'qve1-ten-plus', 'qve1-which-sticks'],
@@ -20177,6 +20179,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'You can even open two bundles. Then 34 is 1 ten and 24 ones. It looks like a big pile, but it is still 34.', show: { kind: 'bundle', show: 'sticks.1.24' } },
         { say: 'Now you try with a grown-up. Make 2 bundles of ten straws, and put 3 loose ones beside them. Open one bundle, and count every straw. Is it still 23?', show: { kind: 'bundle', show: 'sticks.2.3' } },
       ],
+      pictures: [{ serial: 'P452', alt: 'A girl with short curly brown hair and warm tan skin in a purple hooded sweater, pulling a red rubber band off a bundle of plain wooden craft sticks as the sticks spill across a round wooden table', step: 1 }],
     },
     sources: ['Aligned with Texas TEKS 1.2B in part (use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones; this lesson teaches making a number to 99 in more than one way as tens and ones, and leaves out hundreds), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.B.2.a (10 can be thought of as a bundle of ten ones, called a "ten").'],
     generators: ['qve1-open-tens', 'qve1-open-ones', 'qve1-still', 'qve1-another-way', 'qve1-tens-and-many'],
@@ -20211,6 +20214,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'For 120, write the 1 for the hundred, a 2 for two tens, and then the 0, because there are no loose ones.', show: { kind: 'trace', text: '120' } },
         { say: 'Now you try with a grown-up. Think of a number from one hundred to one hundred twenty, and say it. Can your grown-up write it? Then trade places.', show: { kind: 'bundle', show: 'blocks.1.1.3' } },
       ],
+      pictures: [{ serial: 'P453', alt: 'A boy with short black curls and dark brown skin in an orange shirt, writing with a big blue crayon on a wide sheet of paper turned away from us, his grandmother with silver hair leaning in and smiling', step: 10 }],
     },
     sources: ['Aligned with Texas TEKS 1.2B in part (use concrete and pictorial models to compose and decompose numbers up to 120 in more than one way as so many hundreds, so many tens, and so many ones; this lesson teaches the numbers from 100 to 120 as so many hundreds, tens and ones, and leaves out making them in more than one way) and 1.2C (use objects, pictures, and expanded and standard forms to represent numbers up to 120), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.A.1 in part (count to 120, starting at any number less than 120; in this range, read and write numerals and represent a number of objects with a written numeral; this lesson teaches reading, writing and representing the numbers from 100 to 120, and leaves out the counting, which Counting to 120 teaches).'],
     generators: ['qve1-hear-hundred', 'qve1-hundred-parts', 'qve1-hundred-picture', 'qve1-hundred-plus', 'qve1-trace-number'],
@@ -66784,14 +66788,14 @@ Object.assign(GENERATORS, {
       note: (c) => { const w = Number(c); return { name: c, why: w === a || w === b ? 'is only one side. A domino has two sides to put together.' : w < n ? `is too few. One side has ${oe1Word(a)} and the other has ${oe1Word(b)}.` : `is too many. One side has ${oe1Word(a)} and the other has ${oe1Word(b)}.` }; } }); },
   // Quick looks: which picture shows 14? The wrong ones have a near number, or the same few with no full frame.
   'qve1-which-shows': (rng) => { const k = randInt(rng, 1, 9); const near = qq4Beside(rng, k, 1, 10); const flip = rng() < 0.5; const full = (x) => qve1Tile(flip ? `frames.g${x}.g10` : `frames.g10.g${x}`); const bare = (x) => qve1Tile(flip ? `frames.g${x}.g9` : `frames.g9.g${x}`);
-    const others = pick(rng, [[full(near), bare(k)], [full(near), bare(near)], qq4Near(rng, k, 1, 10).map(full)]);
+    const others = pick(rng, [[full(near), bare(k)], [full(near), bare(near === k + 1 ? k : near)], qq4Near(rng, k, 1, 10).map(full)]);
     return qq4Ask(rng, { prompt: `Which picture shows ${10 + k}?`, answer: full(k), others, about: [`looks ${10 + k}`], explain: `One full frame is ten, and ${oe1Word(k)} more ${k === 1 ? 'makes' : 'make'} ${10 + k}.`,
       note: (c) => { const n = qve1Count(c.slice(7)); return { name: 'This picture', why: /g9\b/.test(c) && !/g10/.test(c) ? 'has a frame with an empty space, so it has no full ten.' : n === 20 ? 'has two full frames, and that is 20.' : `has a full frame and ${oe1Word(n - 10)} more, and that is ${n}.` }; } }); },
   // Quick looks: the look told in words, a full frame and some more, or a full row of five and some more.
   'qve1-saw': (rng) => { const row = rng() < 0.3; const k = row ? randInt(rng, 1, 4) : randInt(rng, 1, 9); const n = (row ? 5 : 10) + k; const other = row ? 10 + k : 5 + k;
     return qq4Ask(rng, { story: `Selah saw a full ${row ? 'row of five' : 'frame'} and ${oe1Word(k)} more.`, prompt: 'How many dots is that?', answer: String(n), about: [`looks ${n}`], explainVisual: qve1Pic(row ? `frames.g${n}` : `frames.g10.g${k}`),
       others: qve1Wrong(rng, n, [other, k], [n - 1, n + 1]), explain: `A full ${row ? 'row' : 'frame'} is ${row ? 'five' : 'ten'}. ${row ? 'Five' : 'Ten'} and ${oe1Word(k)} make ${n}.`,
-      note: (c) => { const w = Number(c); return { name: c, why: w === k ? `leaves out the full ${row ? 'row' : 'frame'}. Put it with the ${oe1Word(k)} more.` : w === other ? (row ? 'would be ten and some more, but a row is only five.' : 'would be five and some more, but a full frame is more than five.') : `is not a full ${row ? 'row' : 'frame'} and ${oe1Word(k)} more. Start at ${row ? 'five' : 'ten'} and count on.` }; } }); },
+      note: (c) => { const w = Number(c); return { name: c, why: w === k ? `leaves out the full ${row ? 'row' : 'frame'}. Put it with the ${oe1Word(k)} more.` : w === other ? (row ? 'would be ten and some more, but a row is only five.' : 'would be five and some more, but a full frame is more than five.') : `is not a full ${row ? 'row' : 'frame'} and ${oe1Word(k)} more. Put ${row ? 'five' : 'ten'} and ${oe1Word(k)} together.` }; } }); },
   // Quick looks: two groups under one cover. Which group has more dots? One in four times they have the same, the full frame on the other side.
   'qve1-which-more': (rng) => { const a = randInt(rng, 1, 9); const same = rng() < 0.25; let b = a; while (!same && Math.abs(a - b) < 2) b = randInt(rng, 1, 9); const row = (k) => (rng() < 0.5 ? `10-${k}` : `${k}-10`); const top = row(a); const low = same ? `${top.split('-')[1]}-${top.split('-')[0]}` : row(b);
     const T = 'The top group'; const B1 = 'The bottom group'; const S = 'They have the same'; const right = same ? S : a > b ? T : B1;
@@ -66840,7 +66844,7 @@ Object.assign(GENERATORS, {
   // Open a ten: which picture shows 34 another way? The wrong ones lost the ten, kept every bundle and drew ten more besides, or miss by a few.
   // A number's own plain picture is never a wrong choice, since it is a true one.
   'qve1-another-way': (rng) => { const t = randInt(rng, 2, 5); const o = randInt(rng, 1, 8); const n = t * 10 + o; const tile = ([a, b]) => qve1Tile(`sticks.${a}.${b}`); const off = o + pick(rng, o === 1 ? [1, 2] : [-1, 1]);
-    const others = pick(rng, [[[t - 1, o], [t, 10 + o]], [[t - 1, o], [t - 1, 10 + off]], [[t, 10 + o], [t - 1, 10 + off]], ...(t > 2 ? [[[t - 2, 10 + o], [t, 10 + o]]] : [])]);
+    const others = pick(rng, [[[t - 1, o], [t, 10 + o]], [[t - 1, o], [t - 1, 10 + off]], [[t, 10 + o], [t - 1, 10 + off]], ...(t > 2 ? [[[t - 2, 10 + o], [t - 1, 10 + off]]] : [])]);
     return qq4Ask(rng, { story: `${n} is ${qve1Parts(t, o)}.`, prompt: `Which picture shows ${n} another way?`, answer: tile([t - 1, 10 + o]), others: others.map(tile), about: [`open ${n}`], explain: `${qve1Parts(t - 1, 10 + o)} is ${n} too. One ten came open.`,
       note: (c) => { const [a, b] = c.split('.').slice(1).map(Number); return { name: 'This picture', why: a === t - 1 && b === o ? `opened a ten and lost it. It has only ${a * 10 + b} sticks.` : `has ${qve1Parts(a, b)}, and that is ${a * 10 + b}.` }; } }); },
   // Open a ten, the other way: some tens and more than ten loose ones. What number is it?

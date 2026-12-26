@@ -898,6 +898,7 @@ const QRS3_CARD_LOOK = /^(?:pile~|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
   if (tile && look && QRS3_ROOMY.test(name)) size = Math.round(size * 1.28);
+  if (tile && look && /^on-/.test(look)) size = Math.round(size * 1.5);   // two things in one picture (pass QV, r1), so each reads on a small phone
   // A unique id for this drawing's clip paths (the people's coats and faces, pass MR), so two of one person on a page never share one.
   const uid = useId().replace(/:/g, '');
   const gold = C.gold; const green = C.green; const grey = '#8A9086'; const blue = '#4A86C5'; const red = '#C9573E'; const brown = '#8B5A2B';
@@ -1977,7 +1978,7 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
   // since pass MW a look that is a state its line names is said with it (pictureLookName: a broken crayon, a sleeping baby).
   // A look that needs the live palette (bird~big's gold beak) is a function of it, and since pass NE (EARMARKS A92) it is handed dkPaper too
   // (plate~food's rim on the dark theme's paper), and since pass NR the drawing's unique id, for a look with clip paths (teacher~hands).
-  const lookArt = look && (qvr1Scene(base, look) || ICON_LOOKS[`${base}~${look}`]);
+  const lookArt = look && (qvr1SceneOf(base, look) || ICON_LOOKS[`${base}~${look}`]);
   const shown = (typeof lookArt === 'function' ? lookArt({ grey, gold, dk, dkPaper, uid }) : lookArt) || body;
   // grow (pass NR, round three's screen read, its MUST FIX 2): [how much larger, the middle of the drawing's ink from top to bottom] draws the
   // drawing larger inside the same box, its ink's middle at the box's middle, for a thing with no words on a print question's tile
@@ -1990,10 +1991,10 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
 // hundredths, and how large the thing on it stands; the cat, the fox and the frog are the sign-in animals.
 const QVR1_TOPS = { bed: 58, hill: 24, rug: 44, box: 34, log: 38, stump: 34, raft: 56, sled: 46, crib: 20, drum: 26, rock: 34, block: 28, truck: 30, brick: 30, bench: 54 };
 function QVR1Scene({ what, on }) {
-  const k = 0.56; const top = 36 + (QVR1_TOPS[on] || 30) * 0.64; const animal = QVR1_ANIMALS.has(what);
+  const k = 0.56; const top = 36 + (QVR1_TOPS[on] || 30) * 0.64; const animal = QVR1_ANIMALS.has(what) || what === 'duck';   // the duck alone swims on its own water, so on a truck it is the sign-in duck
   return <g><g transform="translate(18 36) scale(0.64)"><IconPic name={on === 'hill' ? 'hill~plain' : on} size={100} /></g><g transform={`translate(${on === 'truck' ? 10 : 22} ${Math.max(0, top - 95 * k)}) scale(${k})`}>{animal ? <StudentPicture name={what} size={100} /> : <IconPic name={what} size={100} />}</g></g>;
 }
-const qvr1Scene = (base, look) => (/^on-[a-z]+$/.test(look) ? <QVR1Scene what={base} on={look.slice(3)} /> : null);
+const qvr1SceneOf = (base, look) => (/^on-[a-z]+$/.test(look) ? <QVR1Scene what={base} on={look.slice(3)} /> : null);
 // Another look of an icon, named after a tilde (pass MP), as a shape's look is (shape:triangle~thin): block~wood is the wooden block
 // of the material and magnet lessons, its grain on every face; baby~asleep (pass MV) is the baby asleep, for the lines that say a baby
 // is sleeping, her head tipped to one side, her eyes closed, a soft closed smile and her hands resting, with no bottle; and plate~food is MyPlate's plate, fruits and vegetables on half of it

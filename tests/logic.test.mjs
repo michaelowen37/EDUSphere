@@ -22036,8 +22036,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const loneVowels = (sentence) => { const toks = [...String(sentence).matchAll(/[A-Za-z]+/g)].map((m) => ({ w: m[0], at: m.index, end: m.index + m[0].length })); const s = String(sentence);
       return toks.filter((k, i) => { if (!/^[aeiou]$/i.test(k.w)) return false; const before = s.slice(0, k.at).replace(/\s+$/, ''); const after = s.slice(k.end).replace(/^\s+/, '');
         const setOff = (before === '' || /[,-]$/.test(before)) && (after === '' || /^[,.!?-]/.test(after)); return setOff && (sounded((toks[i - 1] || {}).w) || sounded((toks[i + 1] || {}).w)); }).length; };
-    const WAITING_A42 = new Set(['reading-1/read-the-word: Cuh, a, nnn.', 'reading-1/read-the-word: Duh, o, guh.', 'reading-1/read-the-word: Huh, a, tuh.', 'reading-1/read-the-word: Rrr, e, duh.', 'reading-1/read-the-word: Sss, i, ks.',
-      'reading-1/sh-ch-th: Shh, i, puh.', 'reading-1/sh-ch-th: Fff, i, shh.', 'reading-1/sh-ch-th: Mmm, u, and the chair sound.', 'reading-1/silent-e: Cuh, a, puh.', 'story read-the-word: Mmm-a-puh, mmm-a-puh, map!']);
+    const WAITING_A42 = new Set();   // grade 1's ten runs waited here until pass QV, which says each vowel by its word
     const found = new Set(); let read = 0;
     const look = (where, text) => { for (const sentence of String(text || '').split(L.SENTENCE_BREAK)) { if (!sentence.trim()) continue; read += 1; if (loneVowels(sentence.trim())) found.add(`${where}: ${sentence.trim()}`); } };
     for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) { let lines = []; try { lines = L.readAloudScript(m); } catch (e) { /* no script */ } for (const line of lines) look(`${c.id}/${m.id}`, typeof line === 'string' ? line : line.say || line.text || ''); }
@@ -22045,7 +22044,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const unlisted = [...found].filter((k) => !WAITING_A42.has(k)); const stale = [...WAITING_A42].filter((k) => !found.has(k));
     const near = ['C says cuh, a says the sound at the start of apple, and t says tuh.', 'Bus ends with sss, a hiss like a snake, so bus ends with S.', 'The letters a, e, i, o and u are the vowels.', 'Cuh, ay, puh.', 'E. Li. Jah.'].every((x) => x.split(L.SENTENCE_BREAK).every((y) => loneVowels(y) === 0))
       && ['Cuh, a, puh.', 'Mmm-a-puh, map!', 'Sss, i, ks.', 'Mmm, u, and the chair sound.', 'Buh, e, duh.'].every((x) => loneVowels(x) === 1);
-    ok(`no sounded-out run hands the voice a vowel letter alone, ten grade 1 runs waiting by name (EARMARKS A42; ${read} sentences read)`, read > 20000 && near && unlisted.length === 0 && stale.length === 0, `new: ${unlisted.join(' | ')}; listed but clean: ${stale.join(' | ')}; near misses ${near}`); }
+    ok(`no sounded-out run hands the voice a vowel letter alone, and none waits by name since pass QV mended grade 1's ten (EARMARKS A42; ${read} sentences read)`, read > 20000 && near && unlisted.length === 0 && stale.length === 0, `new: ${unlisted.join(' | ')}; listed but clean: ${stale.join(' | ')}; near misses ${near}`); }
   // The voice check page runs the app's own speech code (round one's code check, pass MO): its script, run in node:vm, holds every
   // function it calls, says each lesson row as the app does and plays the app's own sounds, so code that moves out of the page's
   // slices fails here rather than building a page that plays nothing.

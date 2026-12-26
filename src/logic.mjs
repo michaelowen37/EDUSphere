@@ -20363,7 +20363,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Magnolia counts crayons by tens. Ten, twenty, thirty, forty. How many boxes are there? She jumped four times, so there are four boxes.', show: { kind: 'bunch', show: 'box.4' } },
         { say: 'Magnolia counts these arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
         { say: 'Magnolia counts these sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
-        { say: 'Jumping works when every group has the same number of things. Look at one group, pick your jump, and jump once for each group.', show: { kind: 'bunch', show: 'sock.7' } },
+        { say: 'Jumping works when every group has the same number of things. Every pair here has two socks. Look at one group, pick your jump, and jump once for each group.', show: { kind: 'bunch', show: 'sock.7' } },
         { say: 'Now you try, with your grown-up. Put the shoes at home in pairs, and count them by twos. How many shoes are there?', show: { kind: 'bunch', show: 'shoe.4' } },
       ],
     },

@@ -60560,7 +60560,7 @@ Object.assign(GENERATORS, {
   },
   // Tens taken from tens. The start is drawn, and the tens left are the child's to find.
   'qve5-take': (rng) => {
-    const x = randInt(rng, 4, 9); const y = randInt(rng, 1, x - 2); const a = (x - y) * 10;
+    const left = randInt(rng, 2, 7); const y = randInt(rng, 1, 9 - left); const x = left + y; const a = left * 10;   // the tens left are dealt evenly, so no one answer comes most often
     const q = qve5Pick(rng, a, [[x * 10 - y, `takes away only ${y}.`], [a + 10, y === 1 ? 'is the number we started with.' : 'takes away too few tens.'], [a - 10, 'takes away too many tens.'], [a - 20, 'takes away too many tens.'], [(x + y) * 10, 'adds the tens, and the minus sign says take away.'], [x - y, 'counts the tens that are left, not what is in them.']], 3);
     return { type: 'choice', story: null, prompt: `What is ${x * 10} − ${y * 10}?`, ...q,
       explain: `${x} tens take away ${y} ${y === 1 ? 'ten' : 'tens'} is ${x - y} tens. That is ${a}.`, visual: { kind: 'tens', count: x }, explainVisual: { kind: 'tens', count: x - y }, aboutWords: [`take ${x} ${y}`] };

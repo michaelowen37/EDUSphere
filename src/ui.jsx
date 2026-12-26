@@ -6873,7 +6873,8 @@ const QUDUI_CAT = {
 };
 const qudCat = (move, sw) => <g><rect width="100" height="100" fill="#FBF3E2" /><path d="M6 82 L94 82 L99 94 L1 94 Z" fill={QUDUI.rug} {...qudSt(sw)} /><path d="M14 88 L86 88" fill="none" {...qudSt(sw, '#FFFFFF')} />{QUDUI_CAT[move](sw)}</g>;
 const qudCell = (f, on, sw) => (f.kind === 'drum' ? qudDrum(on, sw) : f.kind === 'cat' ? qudCat(f.move, sw) : f.kind === 'scene' ? QUDUI_SCENE[f.scene](f.vals, sw) : <g><rect width="100" height="100" fill={QUDUI.paper} />{Array.from({ length: f.n }, (_, i) => { const gap = Math.min(24, 88 / f.n); return qudDot(50 + (i - (f.n - 1) / 2) * gap, 50, Math.min(9, gap * 0.38), false, sw, i); })}</g>);
-// How much slower or quicker than logic's guess this device's voice says a line, kept for the visit and learned from each line's own end.
+// How much slower or quicker than logic's guess this device's voice says a line, kept for the visit and learned from the end of each line said whole
+// (a line cut short by a tap would teach it a pace too quick).
 let qudPace = 1;
 // The strong beat being said now, as its line and its number, for a picture that shows beats (watch), or null. A voice that reports each word
 // as it reaches it lights that word's beat (ev.type word); for one that does not, the beats are timed from the line's start by logic's guess,
@@ -6888,7 +6889,7 @@ function useBeatNow(watch) {
       if (ev.type === 'start') { clear(); setBeat(null); const beats = qudBeatsIn(ev.text); now = { id: ev.id, text: ev.text, beats, at: Date.now(), told: false }; for (const b of beats) light(b, qudMsTo(ev.text, b.at) * qudPace); return; }
       if (!now || now.id !== ev.id) return;
       if (ev.type === 'word') { if (!now.told) { now.told = true; clear(); } for (const b of now.beats) if (b.word === ev.at || (b.word < ev.at && b.at > ev.at)) light(b, qudMsTo(now.text.slice(b.word), b.at - b.word) * qudPace); return; }
-      const words = now.text.replace(/[\s.!?]+$/, ''); const guess = qudMsTo(words, words.length); if (guess > 900) { const k = (Date.now() - now.at) / guess; if (k > 0.4 && k < 2.5) qudPace = (qudPace + k) / 2; }
+      const words = now.text.replace(/[\s.!?]+$/, ''); const guess = qudMsTo(words, words.length); if (ev.whole && guess > 900) { const k = (Date.now() - now.at) / guess; if (k > 0.4 && k < 2.5) qudPace = (qudPace + k) / 2; }
       const last = now.beats[now.beats.length - 1]; const late = ev.whole && !now.told && last && !last.shown;
       if (!now.told) clear(); now = null; if (late) light(last, 0); else timers.push(setTimeout(() => setBeat(null), 300));
     };
@@ -10917,7 +10918,7 @@ let speechAlive = [];   // the utterances now speaking, held so the browser cann
 // Tells a picture of a poem's beats where the voice is (pass QU, engineer D; useBeatNow listens): a piece of speech has started, the voice has
 // reached a word in it (at, its place in the text, from a voice that reports words), or the piece has ended. Nobody listens unless such a
 // picture is on the screen, and nothing here changes what the voice says.
-const beatBus = { listeners: new Set(), pieces: 0, emit(ev) { for (const f of [...this.listeners]) f(ev); } };
+const beatBus = { listeners: new Set(), pieces: 0, emit(ev) { for (const f of [...this.listeners]) { try { f(ev); } catch (e) { /* a picture's fault never stops the reading */ } } } };
 function tellBeats(u, text, alive) {
   const id = ++beatBus.pieces; const { onstart, onend, onerror } = u; const ended = (then, said) => (ev) => { beatBus.emit({ type: 'end', id, whole: said && alive() }); then(ev); };
   u.onstart = (ev) => { onstart(ev); if (alive()) beatBus.emit({ type: 'start', id, text }); }; u.onend = ended(onend, true); u.onerror = ended(onerror, false);

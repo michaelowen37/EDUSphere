@@ -61357,7 +61357,8 @@ Object.assign(GENERATORS, {
 
 // ---- True books (pass QU, engineer B: A book of true things, Why did they write it? and Words, pictures and sounds). In plain terms: this is
 // the one table of facts the three lessons ask from, and the drawn page of a true book. Each fact says who it is about (who), what it does
-// (does, so "A rabbit" or "It" can start the sentence), which big idea it helps tell (idea, or null), the kindergarten lesson that teaches
+// (does, so "A rabbit" or "It" can start the sentence), which big idea it helps tell (idea, or null), another it could fairly go under too, so it is never
+// called wrong there (also), the kindergarten lesson that teaches
 // it (from), and that lesson's own words (proof), which the rules test finds in that lesson's script. No fact here is new to the app.
 // writing-k and grade 1 read the same table (QUB_FACTS, qubFact) and the same page (kind page).
 export const QUB_WHO = {
@@ -61376,11 +61377,11 @@ export const QUB_FACTS = [
   { who: 'duck', idea: 'move', does: 'swims with its wide, flat feet', from: 'what-is-that-part-for', proof: 'a duck swims with its wide, flat feet' },
   { who: 'duck', idea: null, does: 'picks up food with its bill', from: 'what-is-that-part-for', proof: 'the duck picks up food with it' },
   { who: 'duck', idea: null, does: 'finds what it needs at a pond', from: 'a-place-to-live', proof: 'This is a pond. Which one finds what it needs here? The duck does' },
-  { who: 'frog', idea: 'grab', does: 'catches a bug with its sticky tongue', from: 'what-is-that-part-for', proof: 'The tongue is long and sticky. It flips out fast to catch a bug' },
+  { who: 'frog', idea: 'grab', also: 'eat', does: 'catches a bug with its sticky tongue', from: 'what-is-that-part-for', proof: 'The tongue is long and sticky. It flips out fast to catch a bug' },
   { who: 'frog', idea: 'hear', does: 'hears with a flat circle behind its eye', from: 'what-is-that-part-for', proof: 'It is this flat circle behind its eye' },
   { who: 'frog', idea: 'move', does: 'jumps far with its long back legs', from: 'what-is-that-part-for', proof: 'a frog jumps far with its long back legs' },
   { who: 'frog', idea: null, does: 'has to keep its skin wet', from: 'a-place-to-live', proof: 'the frog, which has to keep its skin wet' },
-  { who: 'crab', idea: 'grab', does: 'holds its food with two claws', from: 'what-is-that-part-for', proof: 'The crab has two claws, and they open and shut to hold its food' },
+  { who: 'crab', idea: 'grab', also: 'eat', does: 'holds its food with two claws', from: 'what-is-that-part-for', proof: 'The crab has two claws, and they open and shut to hold its food' },
   { who: 'crab', idea: 'move', does: 'walks sideways on its legs', from: 'what-is-that-part-for', proof: 'A crab walks sideways on its legs' },
   { who: 'crab', idea: null, does: 'has eyes up on stalks', from: 'what-is-that-part-for', proof: 'The crab\'s eyes are up on stalks' },
   { who: 'elephant', idea: 'grab', does: 'picks up a branch with its trunk', from: 'what-is-that-part-for', proof: 'use to pick up a branch? Its trunk!' },
@@ -61394,17 +61395,17 @@ export const QUB_FACTS = [
   { who: 'bear', idea: null, does: 'needs lots of space', from: 'living-or-not', proof: 'A bear walks a long way to find its food, so it needs lots of space' },
   { who: 'bird', idea: 'eat', does: 'eats worms', from: 'a-place-to-live', proof: 'the bird eats a worm' },
   { who: 'cow', idea: 'give', does: 'makes milk', from: 'farm-animals-k', proof: 'A mother cow makes milk' },
-  { who: 'hen', idea: 'give', does: 'lays eggs in a soft nest', from: 'farm-animals-k', proof: 'A hen lays her eggs in a soft nest' },
+  { who: 'hen', idea: 'give', also: 'home', does: 'lays eggs in a soft nest', from: 'farm-animals-k', proof: 'A hen lays her eggs in a soft nest' },
   { who: 'hen', idea: null, does: 'gets food from the farmer', from: 'a-day-on-the-farm-k', proof: 'so the farmer feeds the hen' },
   { who: 'hen', idea: null, does: 'needs a shut door at night, to keep the fox out', from: 'farm-animals-k', proof: 'It comes near the hens at night, so the farmer shuts the door' },
   { who: 'sheep', idea: 'give', does: 'grows thick wool', from: 'farm-animals-k', proof: 'A sheep grows thick wool' },
   { who: 'sheep', idea: null, does: 'gets a kind of haircut once a year', from: 'farm-animals-k', proof: 'So once a year the farmer shears the wool off. It is like a haircut' },
   { who: 'sheep', idea: null, does: 'comes home with the farm dog', from: 'farm-animals-k', proof: 'Which animal brings the sheep home? The farm dog!' },
-  { who: 'horse', idea: 'give', does: 'pulls a wagon', from: 'farm-animals-k', proof: 'Which animal pulls the wagon? The horse does' },
+  { who: 'horse', idea: 'give', also: 'move', does: 'pulls a wagon', from: 'farm-animals-k', proof: 'Which animal pulls the wagon? The horse does' },
   { who: 'root', idea: 'plant', does: 'drinks up water', from: 'what-plants-need', proof: 'the roots of the plant drink it up' },
   { who: 'leaf', idea: 'plant', does: 'catches the light', from: 'find-the-plant-parts', proof: 'A leaf is flat and thin, and it catches the light' },
   { who: 'fruit', idea: 'plant', does: 'holds the seeds', from: 'find-the-plant-parts', proof: 'What makes it a fruit? The seeds are inside' },
-  { who: 'flower', idea: 'plant', does: 'gives food to the bees', from: 'find-the-plant-parts', proof: 'bees come to it for food' },
+  { who: 'flower', idea: 'plant', also: 'eat', does: 'gives food to the bees', from: 'find-the-plant-parts', proof: 'bees come to it for food' },
 ];
 // The seven big ideas those facts can help tell: a page's name, what the page is about, what one of its facts tells, and the big idea said
 // as a sentence, two ways.
@@ -61470,13 +61471,13 @@ Object.assign(GENERATORS, {
     const other = (xs) => pick(rng, xs); let facts; let answer; let wrong; let said; let key;
     if (rng() < 0.5) { const who = other(QUB_TOPICS); facts = qubSome(rng, QUB_FACTS.filter((f) => f.who === who), 3); const near = other(facts.filter((f) => f.idea)); const far = other(QUB_TOPICS.filter((w) => w !== who)); answer = QUB_WHO[who][2]; key = who;
       said = facts.map((f, i) => qubFact(f, i > 0)).join(' '); wrong = [[QUB_IDEAS[near.idea].about, 'That one', 'is in only one of the three sentences. Listen for what all three share.'], [QUB_WHO[far][2], QUB_WHO[far][2], 'are not on this page at all.']]; }
-    else { const idea = other(Object.keys(QUB_IDEAS)); facts = qubSome(rng, qubOf(idea), 3); const near = other(facts); const far = other(Object.keys(QUB_IDEAS).filter((i) => i !== idea)); answer = QUB_IDEAS[idea].about; key = idea;
+    else { const idea = other(Object.keys(QUB_IDEAS)); facts = qubSome(rng, qubOf(idea), 3); const near = other(facts); const far = other(Object.keys(QUB_IDEAS).filter((i) => i !== idea && !facts.some((f) => f.also === i))); answer = QUB_IDEAS[idea].about; key = idea;
       said = facts.map((f) => qubFact(f)).join(' '); wrong = [[QUB_WHO[near.who][2], QUB_WHO[near.who][2], 'are in only one of the three sentences. Listen for what all three share.'], [QUB_IDEAS[far].about, 'That one', 'is not on this page at all.']]; }
     return qubAsk(rng, { story: `Listen to this page. ${said}`, listen: QUB_LISTEN, prompt: 'What is this page mostly about?', heard: true, answer, wrong, key: `about ${key}`, explain: `All three sentences tell about it. ${answer}.` });
   },
   // A page's title, and the one fact of three that belongs under it. One of the others is about the same animal.
   'qub-belongs': (rng) => {
-    const idea = pick(rng, Object.keys(QUB_IDEAS)); const f = pick(rng, qubOf(idea)); const same = QUB_FACTS.filter((g) => g.who === f.who && g.idea && g.idea !== idea); const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.who !== f.who);
+    const idea = pick(rng, Object.keys(QUB_IDEAS)); const f = pick(rng, qubOf(idea)); const same = QUB_FACTS.filter((g) => g.who === f.who && g.idea && g.idea !== idea && g.also !== idea); const away = QUB_FACTS.filter((g) => g.idea && g.idea !== idea && g.also !== idea && g.who !== f.who);
     const two = [same.length ? pick(rng, same) : pick(rng, away)]; two.push(pick(rng, away.filter((g) => g !== two[0] && g.who !== two[0].who && g.idea !== two[0].idea)));
     return qubAsk(rng, { story: `The title says, ${QUB_IDEAS[idea].title}.`, prompt: 'Which one belongs on this page?', heard: true, show: qubPage(`title.${idea}`), answer: qubFact(f), wrong: two.map((g) => [qubFact(g), 'That one', `tells ${QUB_IDEAS[g.idea].tells}, and that is not what the title says.`]), key: `title ${idea}`,
       explain: `That one tells ${QUB_IDEAS[idea].tells}, just as the title says.` });
@@ -61590,7 +61591,7 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Words, pictures and sounds. Ten pages of a tablet book: the words tell a thing no picture can show (a name, an age, a day), the picture shows
+// Words, pictures and sounds. Eight pages of a tablet book: the words tell a thing no picture can show (a name, an age, a day), the picture shows
 // how it looks, and the sound says what is heard. Each entry holds the picture, what the words say, what the sound says, and the one thing each part alone
 // tells.
 export const QUB_THREE = [
@@ -61752,7 +61753,7 @@ Object.assign(GENERATORS, {
   // A poem heard, and the two of its words that rhyme, which are the ends of its lines: three pairs, all of them words of the poem.
   'qud-rhyme-pair': (rng) => {
     const k = pick(rng, QUD_KEYS); const p = QUD_POEMS[k]; const [e1, e2] = p.ends; const pair = (x, y) => { const [a, b] = rng() < 0.5 ? [x, y] : [y, x]; return `${qudUp(a)} and ${b}`; }; const no = 'are both in the poem, but they do not sound the same at the end.';
-    return qudAsk(rng, { story: `Listen. ${qudBoth(p)}`, listen: QUD_LISTEN, prompt: 'Which two words rhyme?', heard: true, show: qudShow('drum'), answer: pair(e1, e2), wrong: [pair(p.mids[0], e2), pair(e1, p.mids[1])].map((c) => [c, c, no]), key: `poem ${k}`, explain: `${qudUp(e1)} and ${e2} rhyme, and each one ends a line.`, after: qudShow(`row.${k}1+row.${k}2`) });
+    return qudAsk(rng, { story: `Listen. ${qudBoth(p)}`, listen: QUD_LISTEN, prompt: 'Which two words rhyme?', heard: true, show: qudShow('drum'), answer: pair(e1, e2), wrong: [pair(p.mids[0], e2), pair(e1, p.mids[1])].map((c) => [c, /are$/.test(c) ? 'Those words' : c, no]), key: `poem ${k}`, explain: `${qudUp(e1)} and ${e2} rhyme, and each one ends a line.`, after: qudShow(`row.${k}1+row.${k}2`) });
   },
   // One line, and its strong beats to tap and count. The drum lights on each one as the voice says the line.
   'qud-count-beats': (rng) => {
@@ -61796,13 +61797,13 @@ const qudFour = (rng, s) => { const vals = [0, 1, 2].map((i) => pick(rng, qudVal
 const qudWhy = (s, got, want) => { const i = got.findIndex((v, x) => v !== want[x]); const P = QUD_SCENES[s].parts[i]; return `${P[got[i]][1]}. Listen again for ${P.hear}.`; };
 const QUD_OPEN = ['Once there was', 'Far away there was', 'One day we saw', 'In my story there is'];
 // What a dog, a hen and others can be, what they did, and what a thing can be, for the word that helps you see.
-const QUD_WHO = ['dog', 'hen', 'goat', 'bear', 'pig', 'duck']; const QUD_WHO_IS = ['muddy', 'tiny', 'shaggy', 'spotted', 'skinny']; const QUD_DID = [['sat', 'on'], ['slept', 'on'], ['danced', 'on'], ['stood', 'on']];
-const QUD_ON = ['rug', 'bench', 'wagon', 'pillow', 'box']; const QUD_ON_IS = ['striped', 'rusty', 'crooked', 'purple', 'broken'];
+const QUD_WHO = ['dog', 'hen', 'goat', 'bear', 'pig', 'duck']; const QUD_DID = [['sat', 'on'], ['slept', 'on'], ['danced', 'on'], ['stood', 'on']];
+const QUD_ON = ['rug', 'bench', 'wagon', 'pillow', 'box']; const QUD_IS = ['muddy', 'tiny', 'spotted', 'striped', 'dusty', 'purple'];   // each fits an animal and a thing, so only listening tells whose word it is (pass QU, the code read)
 // How a picture goes missing. Each one has one way back that works (way), and one that sounds right and does not (not), with why.
 export const QUD_WAYS = { hear: 'Hear that part again', ask: 'Ask what the word means', look: 'Look at the picture on the page', think: 'Think about what you know' };
 const QUD_ASK_NOT = ['ask', 'is for a brand new one, and this story had none.']; const QUD_AGAIN = ['hear', 'gives you the very same strange sound one more time.']; const QUD_NEVER = ['hear', 'does not help, because the words never say it.'];
 export const QUD_LOST = [
-  ['A bus roars by, and you miss what the bear found.', 'hear', ['think', 'cannot tell you what you missed.']], ['You are looking out the window, and you miss what the pig said.', 'hear', ['think', 'cannot tell you what you missed.']], ['Your brother sneezes just when the owl tells her secret.', 'hear', QUD_ASK_NOT], ['You almost fall asleep, and now a goat is in the story. How did he get there?', 'hear', QUD_ASK_NOT], ['The phone rings, and you miss how the hen got out of the barn.', 'hear', ['think', 'cannot tell you what you missed.']],
+  ['A bus roars by, and you miss what the bear found.', 'hear', ['think', 'cannot tell you what you missed.']], ['You are looking out the window, and you miss what the pig said.', 'hear', ['look', 'cannot tell you what somebody said.']], ['Your brother sneezes just when the owl tells her secret.', 'hear', ['look', 'cannot tell you a secret that somebody said.']], ['You almost fall asleep, and now a goat is in the story. How did he get there?', 'hear', ['look', 'shows the goat, and not how he got there.']], ['The phone rings, and you miss how the hen got out of the barn.', 'hear', ['think', 'cannot tell you what you missed.']],
   ['The king was famished. You have never heard of famished.', 'ask', QUD_AGAIN], ['The path was perilous. You have never heard of perilous.', 'ask', QUD_AGAIN], ['The frog began to bellow. You have never heard of bellow.', 'ask', QUD_AGAIN], ['The bear felt drowsy. You have never heard of drowsy.', 'ask', QUD_AGAIN], ['The goat was stubborn. You have never heard of stubborn.', 'ask', QUD_AGAIN],
   ['The duck wears a funny hat. The words never say how it looks.', 'look', QUD_NEVER], ['The girl flies a kite. The words never say what color it is.', 'look', QUD_NEVER], ['They find a strange machine. The words never say what shape it is.', 'look', QUD_ASK_NOT], ['The pig builds a house. The words never say how big it is.', 'look', QUD_NEVER], ['A new animal comes to the farm. The words never say which one.', 'look', QUD_ASK_NOT],
   ['She left her ice in the sun, and she came back sad. The words never say why.', 'think', QUD_NEVER], ['He saw a bee on the flower, and he pulled his hand back fast. The words never say why.', 'think', QUD_NEVER], ['Grandpa looked at the dark clouds, and he went back for his umbrella. The words never say why.', 'think', QUD_ASK_NOT], ['The snow was deep, so she put on her thick boots. The words never say why.', 'think', QUD_ASK_NOT], ['The baby was asleep, so everybody whispered. The words never say why.', 'think', QUD_NEVER],
@@ -61841,7 +61842,7 @@ Object.assign(GENERATORS, {
   },
   // One sentence with two words that paint, one for who and one for what they are on, and a word for what they did.
   'qud-see-helps': (rng) => {
-    const who = pick(rng, QUD_WHO); const a = pick(rng, QUD_WHO_IS); const [did, on] = pick(rng, QUD_DID); const thing = pick(rng, QUD_ON); const b = pick(rng, QUD_ON_IS); const first = rng() < 0.5; const [answer, other, noun, else_] = first ? [a, b, who, thing] : [b, a, thing, who];
+    const who = pick(rng, QUD_WHO); const [a, b] = qudSome(rng, QUD_IS, 2); const [did, on] = pick(rng, QUD_DID); const thing = pick(rng, QUD_ON); const first = rng() < 0.5; const [answer, other, noun, else_] = first ? [a, b, who, thing] : [b, a, thing, who];
     return qudAsk(rng, { story: `Listen. The ${a} ${who} ${did} ${on} the ${b} ${thing}.`, listen: 'Listen, and make a picture in your mind.', prompt: `Which word helps you see the ${noun}?`, heard: true, answer, wrong: [[other, qudUp(other), `helps you see the ${else_}. Think about how the ${noun} looks.`], [did, qudUp(did), `tells what the ${who} did. It does not tell how the ${noun} looks.`]], key: `helps ${answer}`, explain: `The ${noun} is ${answer}, so ${answer} helps you see it.` });
   },
   // A picture goes missing, and there is one way back that works.
@@ -61883,7 +61884,7 @@ export const QUF_PLAN = { ask: 'a child asking a question', look: 'a child looki
 export const QUF_WAY = { draw: 'a drawing on paper', sound: 'a mouth making a sound', act: 'a child acting it out', steps: 'a page of steps, with a number by each one' };
 export const QUF_SPOT = { duck: 'pond', frog: 'pond', crab: 'beach', owl: 'forest', rabbit: 'field', cow: 'farm', hen: 'farm', sheep: 'farm', horse: 'farm' };
 // Where each animal would not be the first thing to look for: a duck may be on a farm, so a farm is never a wrong place for one.
-const QUF_AWAY = { duck: ['forest', 'field'], frog: ['beach', 'farm'], crab: ['farm', 'forest', 'field'], owl: ['beach', 'pond'], rabbit: ['beach', 'pond'], cow: ['beach', 'forest', 'pond'], hen: ['beach', 'forest', 'pond'], sheep: ['beach', 'forest', 'pond'], horse: ['beach', 'forest', 'pond'] };
+const QUF_AWAY = { duck: ['forest', 'field'], frog: ['beach', 'farm'], crab: ['farm', 'forest', 'field'], owl: ['beach', 'pond'], rabbit: ['beach', 'pond'], cow: ['beach', 'forest', 'pond'], sheep: ['beach', 'forest', 'pond'] };
 const QUF_STEP_SAID = { dog: ['a dog getting wet', 'a dog with soap on it', 'the soap rinsing off a dog', 'a dog with a towel'], sand: ['a bucket full of sand', 'a bucket turned over', 'a bucket lifted off a sandcastle', 'a sandcastle with a flag'], ice: ['juice pouring into a cup', 'a stick going into the juice', 'the cup in the freezer', 'an ice pop out of its cup'],
   paper: ['a gift going into a box', 'a box with its lid on', 'a box with paper around it', 'a box with a ribbon on top'], leaf: ['a leaf on a table', 'paper over the leaf', 'a crayon rubbing the paper', 'a leaf print on the wall'], bird: ['a pot upside down', 'a dish on top of the pot', 'water pouring into the dish', 'a bird at the bird bath'] };
 // Every picture of kind howto, read here (qufRead) and drawn by QUFHow in src/ui.jsx: dog.2 is step two of washing a dog, page.steps one of the
@@ -61945,7 +61946,7 @@ Object.assign(GENERATORS, {
   // on half the animals' pages, a true thing about another animal stands in for the step, so a true thing is not always right.
   'quf-write': (rng) => {
     const how = rng() < 0.5; const beast = !how && rng() < 0.4; const t = pick(rng, beast ? QUF_BEASTS : QUF_T); const h = QUF_HOW[t]; const hh = h || QUF_HOW[pick(rng, QUF_T)]; const step = pick(rng, hh.steps); const fact = h ? pick(rng, h.about)[0] : pick(rng, qufFacts(t)); const tale = pick(rng, [hh.tale, hh.more])[0]; const title = how ? h.title : h ? h.all : `All About ${qufAll(t)}`; const far = beast && rng() < 0.5 && pick(rng, QUF_BEASTS.filter((x) => x !== t));
-    return qubAsk(rng, { story: `You are the author. Your page is called ${title}.`, prompt: 'What could you write on it?', heard: true, answer: how ? step : fact, wrong: [[tale, 'That one', 'is made up, and this page tells true things.'], how ? [fact, 'That one', 'is true, but a page of steps tells what to do.'] : far ? [pick(rng, qufFacts(far)), 'That one', `is true, but it goes on a page about ${qufMany(far)}.`] : [step, 'That one', 'tells somebody what to do, and this page tells true things.']], key: h ? qufKey(t) : `about ${t}`,
+    return qubAsk(rng, { story: `You are the author. Your page is called ${title}.`, prompt: 'What could you write on it?', heard: true, answer: how ? step : fact, wrong: [[tale, 'That one', how ? 'is made up, and this page tells somebody what to do.' : 'is made up, and this page tells true things.'], how ? [fact, 'That one', 'is true, but a page of steps tells what to do.'] : far ? [pick(rng, qufFacts(far)), 'That one', `is true, but it goes on a page about ${qufMany(far)}.`] : [step, 'That one', 'tells somebody what to do, and this page tells true things.']], key: h ? qufKey(t) : `about ${t}`,
       explain: how ? 'That is one of the steps, so it helps your friend do it.' : `That is a true thing, so it belongs on a page called ${title}.` });
   },
 });
@@ -67825,7 +67826,7 @@ export const QUA_TRAITS = {
 // and shy, brave and curious.
 const QUA_NEAR = [['brave', 'never'], ['careful', 'curious'], ['careful', 'shy'], ['brave', 'curious']]; const quaNear = (a, b) => QUA_NEAR.some((p) => p.includes(a) && p.includes(b));
 // Tales whose troubles are too alike for one to stand as the other's wrong answer (two kinds of dark, two beds, two broken lines, a wall and a castle).
-const QUA_ALIKE = [['cow', 'calf'], ['duck', 'duckling'], ['chick', 'duckling'], ['cow', 'chick'], ['cow', 'cat'], ['chick', 'cat'], ['elephant', 'octopus'], ['elephant', 'bear'], ['octopus', 'bear'], ['octopus', 'bat'], ['ant', 'zebra'], ['pig', 'crab'], ['frog', 'snail'], ['hen', 'snail'], ['robin', 'turtle'], ['robin', 'caterpillar'], ['zebra', 'cat'], ['zebra', 'goat'], ['frog', 'caterpillar'], ['frog', 'turtle'], ['elephant', 'puppy'], ['duck', 'duckling'], ['chick', 'duckling']];
+const QUA_ALIKE = [['cow', 'calf'], ['duck', 'duckling'], ['chick', 'duckling'], ['cow', 'chick'], ['cow', 'cat'], ['chick', 'cat'], ['elephant', 'octopus'], ['elephant', 'bear'], ['octopus', 'bear'], ['octopus', 'bat'], ['ant', 'zebra'], ['pig', 'crab'], ['frog', 'snail'], ['hen', 'snail'], ['robin', 'turtle'], ['robin', 'caterpillar'], ['zebra', 'cat'], ['zebra', 'goat'], ['frog', 'caterpillar'], ['frog', 'turtle'], ['elephant', 'puppy']];
 const quaCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const quaName = (k) => quaCap(k);
 // A tale's words with the names put in, for its own main character or, in a retelling that went wrong, for another.
 const quaSay = (s, k) => { const she = QUA_TALES[k].she; return s.replace(/\{h\}/g, quaName(k)).replace(/\{s\}/g, she ? 'she' : 'he').replace(/\{p\}/g, she ? 'her' : 'his').replace(/\{o\}/g, she ? 'her' : 'him').replace(/\{self\}/g, she ? 'herself' : 'himself'); };
@@ -67967,7 +67968,7 @@ function qua2About(rng) { const s = qua2Tale(rng); const T = QUA2_LESSONS[s.teac
 // Which part teaches it? How the story starts, the part that teaches, and a part that teaches some other lesson. Of the old fables only the race stands
 // here, since the other two start with a thing you could learn from, too.
 function qua2Part(rng) { const s = qua2Tale(rng, ['race']); const T = QUA2_LESSONS[s.teach]; const [k] = qua2Off(rng, s, 1); const h = pick(rng, QUA_WHO.filter((w) => !s.set.includes(quaName(w)))); const [x] = quaOther(rng, h);
-  return quaAsk(rng, { k: s.teach, story: null, prompt: `Which part teaches us ${T.us}?`, answer: s.did, explain: `${s.did}. You can do that, too, so that part teaches it.`, wrong: [[s.set, 'That part', 'only tells how a story starts. Listen for what somebody does about it.'], [qua2Fill(QUA2_LESSONS[k].did, h, x), 'That part', `teaches us ${QUA2_LESSONS[k].us}.`]] }); }
+  return quaAsk(rng, { k: s.teach, story: null, prompt: `Which part teaches us ${T.us}?`, answer: s.did, explain: `${s.did}. You can do that, too, so that part teaches it.`, wrong: [[s.set, 'That part', 'only tells how a story starts. Listen for what somebody does about it.'], [k === 'keep' && rng() < 0.5 ? QUA2_FABLES.race.did : qua2Fill(QUA2_LESSONS[k].did, h, x), 'That part', `teaches us ${QUA2_LESSONS[k].us}.`]] }); }
 // Who could use it today? A child with a trouble of the same kind.
 function qua2Use(rng) { const s = qua2Tale(rng); const T = QUA2_LESSONS[s.teach]; const who = pick(rng, T.who);
   return quaAsk(rng, { k: s.teach, story: qua2Told(s), prompt: 'Who could use this story today?', answer: who, explain: `The story teaches us ${T.us}, and that can help ${quaLow(who)}.`, wrong: qua2Off(rng, s, 2).map((k) => [pick(rng, QUA2_LESSONS[k].who), 'That child', `needs a story that teaches us ${QUA2_LESSONS[k].us}.`]) }); }
@@ -68640,7 +68641,7 @@ export const QUC_HALF = {
 };
 const QUC_PARTS = ['Who', 'What they do', 'Nothing']; const QUC_LISTEN = 'Listen to the words.';
 // Who can do what, each in a short way and a longer one, and the words that only tell when, where, how or who else, short and long too.
-export const QUC_FIN = [['the bear', 'reads', 'reads a very funny book'], ['my sister', 'rides', 'rides a shiny red bike'], ['the baby', 'sleeps', 'sleeps all night'], ['the dog', 'digs', 'digs a big hole'], ['Grandpa', 'sings', 'sings a silly song'], ['the duck', 'swims', 'swims in the pond'], ['the frog', 'hops', 'hops over the big log'], ['the cat', 'climbs', 'climbs up the tall tree'], ['my teacher', 'paints', 'paints a picture'], ['the bird', 'flies', 'flies back to its nest']];
+export const QUC_FIN = [['the bear', 'reads', 'reads a very funny book'], ['my sister', 'rides', 'rides a shiny red bike'], ['the baby', 'sleeps', 'sleeps all night'], ['the dog', 'digs', 'digs a big hole'], ['Grandpa', 'sings', 'sings a silly song'], ['the duck', 'swims', 'swims in the pond'], ['the frog', 'hops', 'hops over the big log'], ['the cat', 'climbs', 'climbs up the tall tree'], ['my teacher', 'paints', 'paints a picture'], ['the bird', 'flies', 'flies over the tall trees']];
 export const QUC_EXTRA = { when: [['in the morning', 'before the sun comes up'], ['after lunch', 'after a big lunch']], where: [['on a rug', 'on the soft blue rug'], ['by the door', 'by the big front door']], how: [['very fast', 'as fast as can be'], ['softly', 'very, very softly']] };
 export const QUC_ELSE = [['and the cat', 'and the little black cat'], ['and a goat', 'and a goat with a bell'], ['and the pig', 'and the pig in the mud']];
 const QUC_BOTH = ['the big fluffy cat with the long tail', 'the baby', 'my funny little sister', 'Grandpa', 'the brown horse in the barn', 'a dog', 'the boy with the red hat', 'our old gray dog'];
@@ -68751,7 +68752,7 @@ export const QUC_LINES = [
   { text: 'The hat is from Deb.', word: 'hat', near: ['hit', 'hot'], name: 'Deb' }, { text: 'The pen is from Viv.', word: 'pen', near: ['pan', 'pin'], name: 'Viv' }, { text: 'My dog is Max.', word: 'dog', near: ['dig', 'dug'], name: 'Max' }, { text: 'The bug is on Ben.', word: 'bug', near: ['big', 'bag'], name: 'Ben' },
   { text: 'We can go to Kim.', word: 'can', near: [], name: 'Kim' }, { text: 'I can get Meg a cup.', word: 'cup', near: ['cap', 'cub'], name: 'Meg' }, { text: 'He and Gil are wet.', word: 'wet', near: [], name: 'Gil' }, { text: 'The map is from Sam.', word: 'map', near: ['mop', 'nap'], name: 'Sam' },
 ];
-export const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim'];
+export const QUC_NAMES = ['Gil', 'Deb', 'Viv', 'Sam', 'Ben', 'Meg', 'Max', 'Kim', 'Tom', 'Ned', 'Pam', 'Dan'];
 export const QUC_NOTNAMES = ['van', 'pen', 'map', 'hat', 'cup', 'dog', 'cat', 'bed', 'pig', 'bug', 'log', 'net'];
 const qucGap = (w) => w.replace(/[aeiou]/, '');
 // The mistakes a line can have, what is said about each, and the line with it made. mid is a big letter where none belongs.
@@ -68763,6 +68764,7 @@ export const qucSlip = (l, s) => QUC_SLIPS[s][1](l);
 const QUC_LOOK = { start: 'Look at the very first letter.', name: 'Look at the name.', end: 'Look at the very end.', word: 'Look for a sound with no letter.', mid: 'Look in the middle.' };
 const qucShould = (l) => ({ story: `This should say, ${l.text}`, listen: 'Listen, and look at this sentence.', unvoiced: 'For the grown-up: read the sentence below aloud the way it should sound.' });
 const qucPrint = (text) => ({ kind: 'print', text }); const qucWords = (s) => s.replace('.', '').split(' ');
+const qucThat = (w) => (/^(?:is|has)$/i.test(w) ? 'That word' : `The word ${w}`);   // never The word is is not first, or The word has has all its letters
 Object.assign(GENERATORS, {
   // One line with one mistake in it: which of three things is not right yet?
   'quc-check-what': (rng) => {
@@ -68779,7 +68781,7 @@ Object.assign(GENERATORS, {
     const s = rng() < 0.55 ? 'name' : 'start'; const l = pick(rng, QUC_LINES.filter((x) => (s === 'name' ? x.name : qucWords(x.text)[0].length > 1))); const line = qucSlip(l, s); const ws = qucWords(line); const first = ws[0]; const answer = s === 'name' ? l.name.toLowerCase() : first;
     const rest = ws.filter((w) => w !== answer && w.length > 1); const one = s === 'name' ? first : l.name || rest[rest.length - 1]; const wrong = [one, pick(rng, rest.filter((w) => w !== one))];
     return qucAsk(rng, { ...qucShould(l), prompt: 'Which word needs a big letter?', show: qucPrint(line), answer: `print:${answer}`, key: `quc big ${l.text}`, explain: s === 'name' ? `${l.name} is a name, so it starts with a big letter.` : 'It is the first word, so it starts with a big letter.',
-      wrong: wrong.map((w) => [`print:${w}`, `The word ${w}`, /^[A-Z]/.test(w) ? 'has a big letter already.' : 'is not first, and it is not a name.']) });
+      wrong: wrong.map((w) => [`print:${w}`, qucThat(w), /^[A-Z]/.test(w) ? 'has a big letter already.' : 'is not first, and it is not a name.']) });
   },
   // Three words, all written small: which one is a name?
   'quc-check-name': (rng) => {
@@ -68789,9 +68791,9 @@ Object.assign(GENERATORS, {
   // One line with a vowel gone: which word is missing a letter? The others are whole words of the same line.
   'quc-check-word': (rng) => {
     const l = pick(rng, QUC_LINES); const line = qucSlip(l, 'word'); const gap = qucGap(l.word); const rest = qucWords(l.text).filter((w) => w !== l.word && w.length > 1); const wrong = shuffle(rng, rest).sort((a, b) => (a.length === 2 ? 0 : 1) - (b.length === 2 ? 0 : 1)).slice(0, 2);
-    return qucAsk(rng, { ...qucShould(l), prompt: 'Which word is missing a letter?', show: qucPrint(line), answer: `print:${gap}`, key: `quc word ${l.text}`, explain: `It should be ${l.word}. It needs a letter for its middle sound.`, wrong: wrong.map((w) => [`print:${w}`, `The word ${w}`, 'has all its letters. Read the next one.']) });
+    return qucAsk(rng, { ...qucShould(l), prompt: 'Which word is missing a letter?', show: qucPrint(line), answer: `print:${gap}`, key: `quc word ${l.text}`, explain: `It should be ${l.word}. It needs a letter for its middle sound.`, wrong: wrong.map((w) => [`print:${w}`, qucThat(w), 'has all its letters. Read the next one.']) });
   },
-  // One line with a vowel gone, and the word written with three different vowels: which one fixes it?
+  // One line with a vowel gone, and three words that sound close, most of them one vowel apart: which one fixes it?
   'quc-check-fix': (rng) => {
     const l = pick(rng, QUC_LINES.filter((x) => x.near.length)); 
     return qucAsk(rng, { ...qucShould(l), prompt: 'Which word fixes it?', show: qucPrint(qucSlip(l, 'word')), answer: `print:${l.word}`, key: `quc fix ${l.word}`, explain: `It should be ${l.word}. Now every sound has a letter.`, wrong: l.near.map((w) => [`print:${w}`, `The word ${w}`, 'sounds close. Say the sentence again, and listen to every sound.']) });

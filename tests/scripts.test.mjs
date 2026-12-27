@@ -1534,7 +1534,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const prekBanks = new Set(L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules.flatMap((m) => m.generators || [])));
   for (const b of prekBanks) for (let s = 1; s <= 60; s++) { let q; try { q = L.generateQuestion(b, s); } catch (e) { continue; } walk([q.visual, q.explainVisual, q.choices], b); }
   // One thing on another (pass QV, r1: hen~on-hill) is drawn by QVR1Scene from its two names, so its holder must stand on QVR1_TOPS' list.
-  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~on-([a-z]+)$/.exec(name); return !!m && holders.has(m[1]); };
+  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~(?:on|by)-([a-z]+)$/.exec(name); return !!m && holders.has(m[1]); };
   const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name) && !(kind === 'icon' && onOne(name))).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');
   const missing = [...new Set(undrawn(named))]; const plant = undrawn([['icon', 'crayon~melted', 'plant']]).length === 1;
   ok('every look a lesson line or a pre-K question names is drawn: an icon\'s in ICON_LOOKS, a drawn animal\'s in StudentPicture\'s faces (pass MW, round two\'s code read; ' + named.length + ' named, ' + iconLooks.size + ' icon looks and ' + faceLooks.size + ' animal looks drawn; near miss caught)', named.length >= 10 && iconLooks.size >= 4 && faceLooks.size >= 1 && missing.length === 0 && plant, missing.slice(0, 5).join(', ')); }
@@ -1571,7 +1571,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const leftAsLetters = asLetters(lessonRows); const plantLetters = asLetters([{ ...byKey.get('first-sounds-5-0'), text: '[warm and gentle, drawing out key words] Sun and sock both start with sss.' }]);
   // A blended run's vowel: no vowel letter set off by commas is left in the words a run sends (round one's code check).
   const vowelLeft = (text) => /(^|,\s)[aeiou](?=[,.!?])/i.test(strip(text));
-  const RUNS = ['silent-e-1-2'];
+  const RUNS = [];
   // Pass NC's runs of a word's sounds (Sss, oh, puh; tuh and eye), a long vowel said as a word of its own after a sound, which the ledger
   // sends as its sound with its goal and never as the word (a run whose oh is left as the word, planted, caught).
   // Since round one: Sounds in a word's game (two lines after its line 4) and Sound by sound's Kite. and Coat. before their runs.
@@ -1722,7 +1722,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);

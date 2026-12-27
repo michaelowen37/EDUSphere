@@ -16534,6 +16534,10 @@ export const COLOR_PAGES = {
   'teach-the-steps': ['D493', 'A big shaggy dog in a round tub full of bubbles in a back yard, a bucket, a towel on a chair and a fence with flowers behind, drawn as an outline to color'],
   'what-i-liked': ['D494', 'A duck sitting at an easel under a tree, painting a picture of a big drum, a pot of brushes beside her, a bear on a log looking at the painting with a smile, four flowers in the grass and two birds on a branch'],
   'find-out-and-show': ['D495', 'A pond with a duck and three ducklings on it, a frog on a lily pad, tall cattails, and a picnic blanket on the grass with an open sketch pad and two crayons, drawn as an outline to color'],
+  'problem-and-fix': ['D522', 'A kitten peeking out from under a wooden porch, a round dish with a fish on it on the grass in front of the steps, a potted flower on each step, a hat stuck in a leafy tree and a long rake leaning on the fence, drawn as an outline to color'],
+  'why-they-did-it': ['D523', 'A pair of rain boots standing in a big puddle, an open umbrella with stripes beside them, a puppy with a wrapped box and a bow on the grass, a fence with a bird on it and a big smiling sun with rays, drawn as an outline to color'],
+  'guess-check-change': ['D526', 'A frog in a hat driving a bus down a road, a goat waving from a window, a tall ladder leaning on a hill and a big round moon with stars around it, drawn as an outline to color'],
+  'what-it-teaches': ['D527', 'A little tugboat pushing a giant ship into a harbor, a mouse in a life vest standing on the tugboat, a lion looking down from the rail of the ship, waves, two gulls and a lighthouse on a hill, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

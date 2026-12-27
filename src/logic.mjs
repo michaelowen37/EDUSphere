@@ -82441,6 +82441,138 @@ export const WONDER = [
       { voice: 'A skeptic', says: 'I used to think that rest was the prize at the end of every job. So I asked my uncle whether we could skip the job and just have the prize. He said that we could try it. One Saturday we did nothing at all. We sat on the couch from breakfast on, and we did not even take a walk. By noon I was bored, and my legs felt jumpy. Sitting did not feel like a prize anymore. I think rest only feels good when moving comes first. Maybe that is not true for everybody. But the next Saturday we raked the whole yard, and then the couch felt wonderful.' },
     ],
     closing: 'Move with a grown-up until you feel warm. Then rest. Which part did you like best?',
+  // Pass QT (writer WR2), for George Washington: the lesson puts his life in order, a boy, a general, the president. This asks whether the boy knew
+  // what he would be, and no answer is the right one. Each voice has a point of its own: growing cannot be felt, only seen by looking back; a picture
+  // of the grown-up self kept changing and each felt true; a child is a seed whose tree nobody has seen; and a grown-up's guess was wrong. Cares: Mom
+  // at the door, Dad at the table, Grandmother at bedtime, Grandpa in the yard and at the stove. Its lesson: george-washington.
+  {
+    id: 'w-early-did-the-boy-know',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['civics-k'],
+    answerMode: 'pick',
+    prompt: 'George Washington was a boy before he was a president. Do you think the boy knew what he would be?',
+    options: ['Maybe a little', 'No, not yet', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Mom marked my height on the door each birthday. Technically I grew every day, but I never once felt it happen.' },
+      { voice: 'An artist says', says: 'I drew myself grown up for Dad. One year I was a pilot, and the next a baker. The picture kept changing!' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother gave thanks for me each night. I believe a child is a seed, and nobody has seen the tree yet.' },
+      { voice: 'A skeptic says', says: 'Grandpa said I would be a ball player. I became a cook! I think nobody could tell, not even Grandpa.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Every birthday my mom stood me against the kitchen door. She laid a book flat on my head and drew a pencil line. I always asked how much I had grown that year. One year it was two inches, and I measured it with her ruler. Technically I had grown a little every single day. But I had never once felt it happen. I could only see it by looking back at the old lines. So I thought a boy could not feel what he was turning into. He would have to wait and look back, the way I did at the door.' },
+      { voice: 'An artist', says: 'When I was small I drew a picture of myself grown up. I showed it to my dad at the kitchen table. That year I drew a pilot with a long red scarf. The next year I drew a baker with flour on her nose. The year after that I was a deep sea diver. My dad kept every picture in a blue folder. He said that each one looked just like me. I liked how big and bright the grown-up me always was. The picture kept changing, and it never felt wrong. Every one of them felt true on the day I drew it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother tucked me in when I stayed at her house. Each night she gave thanks out loud for the day. Then she gave thanks for me, which made me giggle. I asked her what I would be when I grew up. She said that she did not know, and that it was a good thing. I believe a child is like a seed in the ground. Nobody has seen the tree yet, not even the seed. My grandmother said her job was only to water me. She did it with soup, with stories and with her thanks. I still feel thankful for all of that watering.' },
+      { voice: 'A skeptic', says: 'My grandpa watched me throw a ball in the yard. He told everyone that I would be a ball player one day. I believed him, because he was my grandpa. Then I found out how much I liked to cook with him. We made pancakes every Saturday, and mine got better and better. When I grew up I became a cook, and I never played ball. I think nobody could tell what I would be, not even Grandpa. A guess about a child is still only a guess. But I hold that loosely, since some children do seem to know. My grandpa ate my pancakes and laughed about his guess.' },
+    ],
+    closing: 'What do you like to do now that you might still like when you are grown?',
+  },
+  // Pass QT (writer WR2), for Columbus crosses the ocean: the lesson says people already lived on the islands when three ships came. This asks what a
+  // child on the island wonders, and no answer is the right one. Each voice has a point of its own: clues can be counted before anyone is met; a new
+  // arrival can feel like two feelings at once; a welcome can be ready before the guest; and a first guess about a stranger is only a guess. Cares:
+  // Dad on the steps, Mom's hand on the dock, Grandmother at her table, Uncle on the porch. Its lesson: columbus-crosses-the-ocean.
+  {
+    id: 'w-early-ships-on-the-sea',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['civics-k'],
+    answerMode: 'pick',
+    prompt: 'A child lives on an island. One morning, three big ships are out on the sea. What do you think the child wonders?',
+    options: ['Who is on them?', 'Will they be kind?', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A moving truck came to our street. Dad and I counted bikes coming off it. Two small ones! I guessed children.' },
+      { voice: 'An artist says', says: 'A strange boat came across our lake. Mom held my hand. My tummy felt fluttery, like its sails in the wind.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother set one more plate for whoever might knock. I believe a welcome can be ready before the guest is.' },
+      { voice: 'A skeptic says', says: 'A new boy looked grumpy to me. Uncle said to wait and watch. I think my first guess was just a guess.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning a big moving truck stopped on our street. My dad and I sat on the front steps to watch. I wanted to know who was coming to live there. So I counted the things that came down the ramp. I counted two small bikes and one tall one. I counted four chairs and a little red table. Technically I had not met anyone yet, but I had clues. Two small bikes meant two children, or so I guessed. That afternoon two girls came out to ride them. My guess was right that time, and I felt like a detective. I still like to look for clues before I decide.' },
+      { voice: 'An artist', says: 'We lived by a lake when I was little. One evening a boat I had never seen came across the water. Its sails were orange, and the sun made them glow. My mom held my hand while we watched from the dock. My tummy felt fluttery, the way the sails moved in the wind. I did not know if I was scared or glad. I think I was both of those at once. The feeling was big, and it had no name yet. Later the boat turned out to belong to a neighbor. I painted those orange sails many times after that evening.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother always set one more plate than we needed. I asked her who the extra plate was for. She said it was for whoever might knock on the door. Some nights nobody came, and she put the plate away. Some nights a neighbor came by, and there was a place ready. She said a small blessing over that empty plate too. I believe a welcome can be ready before the guest is. My grandmother did not know who would come to her door. She only knew how she wanted to meet them. I give thanks that I learned that at her table.' },
+      { voice: 'A skeptic', says: 'A new boy came to our street when I was six. He stood by his gate with his arms crossed. I told my uncle that the boy looked grumpy and mean. My uncle said that I should wait and watch a while. So I watched from our porch for two whole days. On the third day the boy waved at me first. He had only been shy, and he missed his old home. I think my first guess about a stranger was just a guess. It could have been right, and that time it was wrong. After that I tried to wait before I made up my mind.' },
+    ],
+    closing: 'When someone new comes, what do you wonder about first?',
+  },
+  // Pass QT (writer WR2), for Find Texas on the globe: the lesson shows the continents and the ocean between them. This asks whether our world should
+  // be called Earth or Ocean, and no answer is the right one. Each voice has a point of its own: a count on a globe (most of it is water, as it is);
+  // how the painted world looked and felt; a home named for where we stand; and a name depends on who does the naming. Cares: Dad spins the globe,
+  // Mom mixes the paint, Grandmother walks in her own yard, and Grandpa's boat goes out on calm water with a life jacket on the child. Its lesson:
+  // find-texas-on-the-globe.
+  {
+    id: 'w-early-earth-or-ocean',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['civics-k'],
+    answerMode: 'pick',
+    prompt: 'A globe has much more blue water than land. Should we call our world Earth, or Ocean?',
+    options: ['Earth', 'Ocean', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad spun our globe, and I poked it with my eyes shut. Technically, I hit water seven times out of ten.' },
+      { voice: 'An artist says', says: 'I painted the world for Mom, and the blue ran out first. From far away, I think home looks like a blue ball.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother walked barefoot and thanked the ground each morning. I believe we name a home for the place we stand.' },
+      { voice: 'A skeptic says', says: 'Grandpa fished, and he called it the sea\'s world. I think a fish would pick Ocean. Who gets to choose?' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad had an old globe on his desk. One day we made up a game with it. He spun the globe, and I shut my eyes. Then I poked it with one finger to stop it. We looked to see what my finger had landed on. I did that ten times, and my dad kept count. Technically, my finger landed on water seven times out of ten. It landed on land only three times. I was surprised, because I had lived on land my whole life. So I learned that my own street could fool me. The globe showed me more than my window did.' },
+      { voice: 'An artist', says: 'I wanted to paint the whole world for my mom. She gave me a big sheet of paper and a tray of paints. I painted the land green and brown in the middle. Then I started on the water all around it. The blue paint ran out before I was done. My mom laughed and mixed some more for me. When I stood back, the picture looked like a blue ball. The land was only a few small patches on it. I liked how calm all of that blue made me feel. I hung it over my bed and looked at it every night.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother liked to walk barefoot in her yard each morning. I walked beside her, and the grass was cold and wet. She wiggled her toes and said thank you to the ground. I asked her why she thanked plain old dirt. She told me that the ground held us up all day long. It held up her house, her chair and her two feet. I believe we name a home for the place where we stand. The sea is wide and good, and I am glad for it. But my grandmother stood on the earth, and so did I. I still say thanks when I feel the grass under my feet.' },
+      { voice: 'A skeptic', says: 'My grandpa fished from a small boat for most of his life. He took me along when the water was calm, and I wore my life jacket. He called the whole world the sea\'s world. He said the land was just the edge of it. I asked my teacher, and she called it Earth. I think the name depends on who is doing the naming. A fish would surely pick Ocean, if a fish could pick. People live on land, so people picked Earth. I hold that idea loosely, since nobody asked me either. My grandpa and I never did agree on a name.' },
+    ],
+    closing: 'If you could name our world, what would you call it?',
+  },
+  // Pass QT (writer WR2), for My community, city, state and country: the lesson says a community is a group of people who live and work together.
+  // This asks whether two people could be one, and no answer is the right one. Each voice has a point of its own: two made a start and six finished
+  // (bags counted); two side by side had a feeling of its own; two can be a great deal to each other; and with two, when one is away the whole thing
+  // stops. Cares: Dad at the creek, on the dry bank with gloves; the aunt at the fence; Grandmother at her table; Uncle on his porch. Its lesson:
+  // community-city-state-country.
+  {
+    id: 'w-early-two-a-community',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['civics-k'],
+    answerMode: 'pick',
+    prompt: 'A community is people who live and work together. Could just two people be a community?',
+    options: ['Yes, two can', 'It takes more', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I picked up trash by the creek and filled three bags. Then four neighbors came, and we filled twelve!' },
+      { voice: 'An artist says', says: 'My aunt and I painted one fence, side by side. Just two of us, and it felt like a whole small town.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother and I shared bread, just us two. She gave thanks for the company. I believe two can be plenty.' },
+      { voice: 'A skeptic says', says: 'Uncle and I had a club of two. When he got sick, there was no club. I think two is a bit thin.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One Saturday my dad and I picked up trash by the creek. We wore gloves, and we stayed on the dry bank. In one hour the two of us filled three bags. I counted them and lined them up by the path. The next Saturday four neighbors came along to help. That made six of us, and I counted bags again. We filled twelve bags in the same hour. Technically, each person filled more than before, and I wondered why. Maybe nobody had to stop and carry the bags alone. The creek looked clean for the first time, and that felt new. Two of us had made a start, and six of us had finished it.' },
+      { voice: 'An artist', says: 'My aunt had an old fence that needed new paint. She gave me a small brush and kept the big one. We painted side by side for a whole afternoon. She hummed, and I told her about my week. Sometimes we did not talk at all. I remember the smell of the paint and the warm boards. It was just the two of us and a quiet yard. But it felt full, like a whole small town. I think being together had a feeling of its own. I felt it again whenever I walked past that white fence.' },
+      { voice: 'A grandparent of faith', says: 'On Sunday nights my grandmother baked one small loaf. She cut it in half at her kitchen table. One half was for her, and one half was for me. Before we ate, she gave thanks for the bread. Then she gave thanks for the company, and she meant me. I asked her if two people were enough for a real supper. She said two was plenty when both of them showed up. I believe two people can be a great deal to each other. My grandmother and I washed the two plates together afterward. I am still thankful for those small, quiet suppers.' },
+      { voice: 'A skeptic', says: 'My uncle and I started a club when I was five. It was a bird club, and it had two members. We met on his porch and watched the feeder. Then my uncle got a bad cold and stayed in bed. For a whole week there was no bird club at all. I sat on the porch alone, and it was only me. I think two is a bit thin for a community. When one is away, the whole thing stops. But I hold that loosely, since it was still our club. My uncle got well, and the club met again on Saturday.' },
+    ],
+    closing: 'Who do you live and work with? Is it a few people, or a lot?',
+  },
+  // Pass QT (writer WR2), for Colors, patterns and balance: the lesson mixes two primary colors into something new. This asks whether green is a new
+  // color or still blue and yellow, and no answer is the right one. Each voice has a point of its own: under a magnifying glass a printed green is
+  // tiny blue and yellow dots, so both are still there; the moment the green came felt like a new friend; some things become more together (a soup);
+  // and what cannot be taken apart again may be new. Cares: Dad's magnifying glass, Mom at the paint plate, Grandmother at her pot, Grandpa in his
+  // shed. Its lesson: colors-patterns-and-balance.
+  {
+    id: 'w-early-is-green-new',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['arts-k'],
+    answerMode: 'pick',
+    prompt: 'Blue and yellow make green. Is green a new color, or is it still blue and yellow?',
+    options: ['A new color', 'Still blue and yellow', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad gave me his magnifying glass for my comic book. Technically, the green grass was tiny blue and yellow dots!' },
+      { voice: 'An artist says', says: 'Mom let me stir blue into yellow. When the green came, it felt like a new friend had walked in.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother made soup from carrots and onions. It tasted like neither. I believe some things become more together.' },
+      { voice: 'A skeptic says', says: 'Grandpa and I tried to get the blue back out of green paint. We could not! I think that makes it new.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a comic book with a bright green field in it. My dad let me look at it through his magnifying glass. Up close, the green was not green at all. It was made of tiny blue dots and tiny yellow dots. Technically, both colors were still there on the page. My eyes had mixed them when I looked from far away. I moved the glass up and down to watch it happen. The dots turned to green, and then back to dots. So I could not say that the blue and yellow were gone. They were only too small for me to see.' },
+      { voice: 'An artist', says: 'My mom set out a white plate and two jars of paint. She let me pour a little yellow in the middle. Then she let me stir in one drop of blue. At first there were blue streaks in the yellow. I kept on stirring, round and round the plate. All at once the streaks were gone, and there was green. It felt like a new friend had walked into the room. The green did not look like either of its parents. I painted a whole page of leaves with it that day. I felt proud, as if I had made the color myself.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother made soup every Friday in her big pot. She put in carrots, onions and a little salt. I tasted a carrot by itself, and it was sweet. The onion by itself was sharp, and it made me blink. But the soup tasted like neither one of them. It tasted like Friday at my grandmother\'s house. She gave thanks over the pot before we ate. I believe some things become more when they come together. The carrot and the onion were still in there somewhere. But they had made something that neither had alone.' },
+      { voice: 'A skeptic', says: 'My grandpa was painting a chair green in his shed. I asked him if we could get the blue back out. He said that we could try it and see. So we stirred the green paint with a spoon. We let it sit still in the jar all night. In the morning it was still green, all the way down. I think that if you cannot get them back, it is new. But I hold that loosely, since we only tried a spoon. Maybe there is a way that we did not think of. My grandpa just laughed and painted the chair.' },
+    ],
+    closing: 'What two things could you mix today, with a grown-up, to see what they make?',
   },
   // End of pass QR (writer WL2), Wonder questions.
   {

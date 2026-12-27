@@ -81760,13 +81760,13 @@ export const WONDER = [
     prompt: 'Turn a cup around, and it is still a cup. Turn a small b around, and it is a d. Why do you think letters are like that?',
     options: ['People chose it', 'Letters are special', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'My shoes went on the wrong feet. Still shoes, but they pinched! Technically, which way a thing faced did matter sometimes.' },
+      { voice: 'A scientist says', says: 'I drew an arrow for Dad to follow. Turned around, it sent him the wrong way! Technically, turning mattered for things that point.' },
       { voice: 'An artist says', says: 'I drew b and d face to face, like two friends talking. I think b and d are a pair, looking at each other.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother stitched her name on a towel. From the back, it was all turned around! I believe people agreed which side to read.' },
       { voice: 'A skeptic says', says: 'I held letters up to a mirror with Grandpa. Small o stayed o, and x stayed x! I think only some letters change.' },
     ],
     perspectives: [
-      { voice: 'A scientist', says: 'One morning I put my shoes on the wrong feet, just to see what would happen. My dad watched me walk across the kitchen. They were still my shoes, and they still had the same name. But they pinched my toes, and I walked like a duck. So I started to test other things. I turned my cup around, and it worked just the same. I turned my shirt around, and the pocket ended up on my back. Technically, the way a thing faced did matter sometimes, even when its name stayed put. A letter just went one step more, and it changed its name too. My dad helped me swap my shoes back before school.' },
+      { voice: 'A scientist', says: 'My dad and I played a game with a paper arrow. I laid it on the floor, and he walked the way that it pointed. Then I turned the arrow around, and he walked off toward the closet. It was the very same arrow. So I started to test other things. I turned my cup around, and it still held my milk. I turned my ball around, and nobody could tell. Technically, turning only mattered for a thing that pointed somewhere. Then I looked at a small b on my letter card. Its round part pointed one way, just like my arrow. A small d pointed the other way, and so it got a name of its own.' },
       { voice: 'An artist', says: 'I had a box of crayons and a big sheet of paper on the floor. I drew a small b in red, and I drew a small d in blue beside it. Their round parts almost touched in the middle. To my eyes they looked like two friends who were talking, face to face. So I gave each one a tiny smile. My mom asked me which one was which. I told her that b looked toward d, and d looked back at b. I think they are a pair, and each one is looking at the other. After that I did not mind them so much. I drew p and q next, and they looked like two friends hanging by their knees.' },
       { voice: 'A grandparent of faith', says: 'My grandmother stitched her name on a kitchen towel with green thread. I sat beside her and watched the needle go in and out. When she was done, I turned the towel over. Her name was there on the back too, but every letter was turned around. I asked her which side was the right one. She said that people long ago had agreed on one way to make each letter. That way a note written in one house could be read in another. I believe people agreed which side to read, and that it was a kind of gift to us. My grandmother hung the towel with its front side out, where everyone could see her name.' },
       { voice: 'A skeptic', says: 'People told me that letters changed when they turned around. I wanted to know whether it was true of all of them. So my grandpa held a little mirror, and I held up my letter cards one by one. Small b turned into d in the mirror, just as people said. Then I held up small o, and it was still o. Small x was still x as well. I went through the whole pile, and I made two heaps on the rug. One heap was for letters that changed, and one was for letters that stayed the same. I think only some letters change, so the rule was smaller than I had been told. My grandpa said that he had never checked.' },
@@ -81816,13 +81816,13 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad gave me a paper pinwheel. The wind was nowhere to see, but my pinwheel spun. Technically, the wind showed in what it did.' },
       { voice: 'An artist says', says: 'Mom hummed while she cooked. Her song had no shape I could draw, but my feet danced. I think her song was real.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother closed her eyes and said a quiet thanks. Her face went soft. I believe a real thing can be only felt.' },
+      { voice: 'A grandparent of faith says', says: 'A letter came from Grandmother\'s sister across the sea. She held it to her heart. I believe love is real, though nobody sees it.' },
       { voice: 'A skeptic says', says: 'I felt zzz on my own throat. Then I felt Grandpa\'s radio buzz, too. I think touching is one more way to check.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'My dad folded a pinwheel for me out of blue paper, and he pinned it to a stick. We took it out to the back step. I held it up, and nothing happened at first. Then the pinwheel began to spin, faster and faster. I looked all around for the thing that was pushing it. I could not see anything there at all. My dad said that it was the wind. I could not see the wind, but I could see the pinwheel spin and the leaves shake. Technically, I saw what the wind did, and that was how I knew it was there. I held my pinwheel up at every corner on our walk.' },
       { voice: 'An artist', says: 'My mom hummed when she cooked our supper. She did not know that she was doing it. I sat under the kitchen table with my crayons and listened. I could not see her song anywhere in the room. It had no color, and it had no shape that I could draw. But my feet began to tap on the floor, and soon they were dancing. Something had made them move, and it was not me. I think her song was real, because it got into my feet. I tried to draw it anyway, as a long yellow line that went up and down. My mom put my yellow song on the door of the fridge.' },
-      { voice: 'A grandparent of faith', says: 'Before we ate, my grandmother closed her eyes and said a quiet thanks. I kept one eye open to watch her. I wanted to see where the thanks went. I saw nothing leave the table, and I saw nothing come back. But her face went soft, and her shoulders came down. She looked the way I felt after a long drink of water. I asked her what she had felt, and she said that she felt held. I believe some real things are only felt, and that they are no smaller for it. My grandmother passed me the bread, and I tried closing both my eyes the next night.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a sister who lived far away across the sea. They had not seen each other since they were young. One day a letter came, and my grandmother read it at the window. Then she held the paper against her heart and closed her eyes. I asked her what she was doing. She said that she was feeling how much her sister loved her. I looked hard, and I could see only paper and ink. But I could see what it did to her face. I believe love is real, though nobody has ever seen it. It crossed a whole sea in an envelope. My grandmother let me lick the stamp for her answer.' },
       { voice: 'A skeptic', says: 'I said zzz with my hand on my throat, and I felt a buzz. I liked it, and I wanted to find out what else buzzed that way. So I went looking for other buzzes with my grandpa. He let me rest my hand on his little radio while it played. The radio buzzed under my fingers, and it buzzed harder when the music got loud. Then I put my hand back on my own throat and said zzz again. The two buzzes felt alike. I think touching was one more way to check, when my eyes had nothing to look at. After that we checked the washing machine, and it buzzed the most of all.' },
     ],
     closing: 'What can you feel but not see? Tell a grown-up one thing.',
@@ -81841,13 +81841,13 @@ export const WONDER = [
     prompt: 'Hat. Hot. Hut. One little sound changes the whole word. Can a small thing make a big change?',
     options: ['Yes, it can', 'Only sometimes', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'A tiny pebble got in my shoe. I limped to the park gate beside Dad. Technically, the smallest thing bothered me most.' },
+      { voice: 'A scientist says', says: 'Dad and I baked two loaves and left the yeast out of one. It stayed flat! Technically, one small spoon did the lifting.' },
       { voice: 'An artist says', says: 'I put one white dot in my painted bird\'s eye. It looked awake! I think one dot can wake a whole picture.' },
       { voice: 'A grandparent of faith says', says: 'A new family moved in next door. Grandmother said one word, welcome. They smiled all day. I believe one kind word is never small.' },
       { voice: 'A skeptic says', says: 'I moved one sock in my drawer. Nothing changed! One block under my tower made it fall. I think it depends.' },
     ],
     perspectives: [
-      { voice: 'A scientist', says: 'My dad and I were walking to the park, and something began to poke my foot. I tried to forget about it, and I could not. I limped past the bakery and past the mailbox. By the time we got to the park gate, I was hopping. My dad sat me on a bench and took off my shoe. A pebble fell out, and it was smaller than a pea. I could hardly believe that it had been the whole trouble. Technically, the smallest thing in my shoe had bothered me the most. I put the pebble in my pocket to show my mom. After that I shook out my shoes every morning before I put them on.' },
+      { voice: 'A scientist', says: 'My dad baked bread on Sundays, and he let me measure. The flour took four big cups. The yeast took only one small spoon. I asked whether so little could matter. So we made two bowls of dough, and we left the yeast out of one. We put a cloth over each bowl and waited. One dough puffed up until it pushed against the cloth. The other one sat there like a lump of clay. We baked them both anyway. One loaf was tall and soft, and the other was flat and hard. Technically, one small spoon had done all the lifting. We ate the tall loaf, and we kept the flat one to show my mom.' },
       { voice: 'An artist', says: 'I painted a bird on a big sheet of paper at our kitchen table. I gave it gray feathers and a round black eye. It looked flat to me, like a bird cut out of cloth. I did not know what was wrong with it. Then my mom showed me a trick with the very tip of the brush. I put one tiny dot of white in the eye of my bird. All at once it looked awake, and it seemed to look back at me. I had changed one dot, and nothing else. I think one dot can wake up a whole picture. I put white dots in the eyes of every animal that I painted that week.' },
       { voice: 'A grandparent of faith', says: 'A new family moved into the house beside ours, and nobody on the street knew them yet. Their boxes sat on the grass all morning. My grandmother walked over with me, and she had nothing in her hands. She said one word to them, and the word was welcome. The mother put down her box and smiled. The children smiled too, and soon one of them was showing me his turtle. It had taken my grandmother one breath to say it. I believe one kind word is never a small thing to the one who hears it. That evening the new family brought us a plate of sweet rolls.' },
       { voice: 'A skeptic', says: 'I had heard that small things could make big changes, and I wanted to test it. First I moved one sock from the front of my drawer to the back. Nothing happened at all, and nobody even noticed. Then I built a tall tower of blocks with my grandpa. I slid out one block from the very bottom. The whole tower came down across the rug. Both of them were small changes, and only one had mattered. I think it depends on which small thing it is. A bottom block sat under everything, and a sock at the back sat under nothing. My grandpa and I built the tower again, and I pulled a block from the top.' },
@@ -81870,13 +81870,13 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'First I tied my shoes. Then my socks would not go over them! Technically, some things only worked in one order.' },
       { voice: 'An artist says', says: 'One night Mom made pancakes for supper. Breakfast in the dark felt like a party! I think changing the order made it new.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother said thanks before we ate and again after. Both times felt right. I believe thank you belongs anywhere in the day.' },
+      { voice: 'A grandparent of faith says', says: 'My cousin and I quarreled at Grandmother\'s. She had us make up before bed. I believe sorry belongs before the day ends.' },
       { voice: 'A skeptic says', says: 'I asked Grandpa why coats go on before hats. He had no idea! I think some orders are just habits.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'One morning I wanted to get dressed in a new order. I put my shoes on first, and I tied them with my dad\'s help. Then I picked up my socks. I pulled and I pulled, and a sock would not go over a shoe. My dad did not say a word, but he was smiling. So I tried the other things that I did each morning. I could brush my hair before breakfast or after it, and both ways worked. I could not pour the milk before I had a bowl. Technically, some things only worked in one order, and some worked in any order. I took my shoes off, and I started again with the socks.' },
       { voice: 'An artist', says: 'One night my mom looked into the cupboard and laughed. She said that we were having breakfast for supper. She made pancakes while the window was dark, and I set out the syrup. I had eaten pancakes many times in the morning. That night they tasted like a party, and I ate them in my pajamas. Nothing about the pancakes had changed, and only their place in the day was new. I think a new order can make an old thing feel new. I asked if we could have supper for breakfast next. My mom said that soup at sunrise did not sound as good, and we both laughed.' },
-      { voice: 'A grandparent of faith', says: 'At my grandmother\'s table we said thank you before we ate. Then, when the plates were empty, she said thank you one more time. I asked her why we did not just say it once. She said that the first one was for the hope of the meal. The second one was for the meal itself, now that we were full. I thought about which one should come first, and I could not choose. Both of them felt right in their own place. I believe a thank you fits anywhere in a day, at the start or at the end. My grandmother let me say the second one by myself that night.' },
+      { voice: 'A grandparent of faith', says: 'One afternoon my cousin and I quarreled over a kite at my grandmother\'s house. We did not speak to each other at supper. I planned to stay mad until the morning, or longer. But my grandmother would not let us go to bed that way. She said that a quarrel grows in the dark, like a weed. So we said sorry in our pajamas, and it was hard to do. Then it was done, and I slept well. I believe some things belong before the day ends. A sorry is one of them, and a good night is another. In the morning the kite was just a kite again, and we flew it together.' },
       { voice: 'A skeptic', says: 'Every winter morning my grandpa put on his coat, and then he put on his hat. He did it the same way each time. I asked him why the coat had to come first. He stopped with one arm in a sleeve, and he said that he did not know. So we tried it the other way around. He put his hat on first, and then his coat, and he was just as warm. Washing my hands before I ate was different, because that order had a reason. I think some orders are only habits, and some are there to help. I liked to ask which kind each one was. My grandpa wore his hat first all that week.' },
     ],
     closing: 'What do you do first each morning? Could it come last? Ask a grown-up.',
@@ -81898,13 +81898,13 @@ export const WONDER = [
       { voice: 'A scientist says', says: 'Dad and I opened my broken toy truck. Inside were wheels and rods, like my old one. Technically, the new truck had old parts.' },
       { voice: 'An artist says', says: 'I stirred blue paint into yellow. Green came, and I had never made it before! I think new is how the first time feels.' },
       { voice: 'A grandparent of faith says', says: 'My baby cousin had Grandmother\'s chin. But her laugh was nobody else\'s. I believe each person is new, even with old parts.' },
-      { voice: 'A skeptic says', says: 'I drew an animal nobody had seen. It had duck feet and bird wings! I think I can only mix old things.' },
+      { voice: 'A skeptic says', says: 'Grandpa said nothing was all new. I asked him about today. Had it ever come before? I think each day is new.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'The wheel came off my new toy truck, and my dad said that we could look inside. He turned the little screws with his screwdriver, and he kept them in a cup on the shelf. Inside the truck I found two rods, four wheels and a spring. I had seen every one of those before. My old truck had the same wheels on the same kind of rod. Only the shape of the red shell on top was different. Technically, my new truck was made of old parts in a new order. I wondered what the parts themselves were made of. My dad put the wheel back on, and the truck rolled just as well as before.' },
       { voice: 'An artist', says: 'I had a pot of blue paint and a pot of yellow, and my mom gave me a clean plate. I put a spoon of each one on the plate. Then I stirred them together with my brush. Green came creeping out of the middle. I knew that green was an old color, since grass had always been green. But I had never made it with my own hands before. It felt as new to me as a present. I think new is how a thing feels the first time, even when it is old to everyone else. I painted a whole field with my green. My mom said that it was the greenest field she had seen.' },
       { voice: 'A grandparent of faith', says: 'My aunt brought her new baby to our house, and everyone leaned over the blanket. My grandmother looked for a long time. She said that the baby had her own chin and my aunt\'s dark hair. I looked for the old parts too, and I found my own ears. Then the baby laughed for the first time that day. It was a funny, hiccupping laugh, and nobody in our family laughed that way. My grandmother said that the laugh was the baby\'s own. I believe each person is new, even with a chin and ears from somebody else. My grandmother let me hold the baby\'s foot.' },
-      { voice: 'A skeptic', says: 'I wanted to draw an animal that nobody had ever seen. I sat at the table beside my grandpa, and I thought hard. First I gave it the feet of a duck. Then I gave it the wings of a bird and the long neck of a giraffe. I held it up, and my grandpa asked what the new parts were. I looked at it again, and I could not find one. Every part had come from an animal that I knew. I think I only knew how to mix old things in a new way. Maybe somebody else could think of a part that was all new. I named my animal a duckaffe, and I hung it by my bed.' },
+      { voice: 'A skeptic', says: 'My grandpa liked to say that there was nothing new under the sun. I wanted to test that. I showed him my new shoes, and he said that people had worn shoes for a very long time. I showed him a drawing that I had just made. He said that the paper came from an old tree. So I sat and thought harder. Then I asked him about today. I asked whether this day had ever come before, even one time. He rubbed his chin for a while. He said that it had not. I think things are made from old things, but each day is new. My grandpa said that I had him there.' },
     ],
     closing: 'Look at one new thing with a grown-up. What old things is it made from?',
   },
@@ -82056,13 +82056,13 @@ export const WONDER = [
     prompt: 'You can put your books away by color, or by size. Is there one best way to put things in order?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'Dad and I shelved my books two ways. By size looked neat, but finding one was slow. Technically, best depended on the job.' },
+      { voice: 'A scientist says', says: 'Dad and I lined up three books every way. Six ways! Four books had even more. Technically, I could not test them all.' },
       { voice: 'An artist says', says: 'I lined up my crayons like a rainbow. Then by how much I loved them! I think each order showed a new thing.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother set our table one way every night, the candle first. I believe her order was a way to say thanks.' },
       { voice: 'A skeptic says', says: 'I lined up toy animals in ABC order with Grandpa. The hen ended up far from her chicks! I think no order fits everything.' },
     ],
     perspectives: [
-      { voice: 'A scientist', says: 'My dad and I put my books on the shelf from the tallest to the shortest. The shelf looked very neat. Then he asked me to find the one about trains. I had to pull out six books before I found it. So we tried again, and we put books about the same thing together. That time I found the train book right away, but the shelf looked bumpy. Technically, the best order depended on the job that I wanted it to do. One order was good to look at, and the other was good for finding. I kept the bumpy one.' },
+      { voice: 'A scientist', says: 'I wanted to find the very best order for my books. My dad said that we should try every order, and then pick. We began with only three books. I lined them up, and he kept count on a pad. There were six ways to do it, and no more. Then we added a yellow book and began again. The count went up and up, until it reached twenty-four. My whole shelf had thirty books on it. Technically, there were too many orders for anybody to try them all. So I could not prove that one order was the best. I picked one that I liked, and I left room to change it.' },
       { voice: 'An artist', says: 'I tipped all my crayons onto the floor, and my mom sat down to watch. First I lined them up like a rainbow, from red to purple. Then I mixed them up and began again. That time I lined them up by how much I loved each one. The stubby blue one came first, because I had used it the most. I think each order showed me something new about the same crayons. The rainbow showed their colors, and the other line showed my own heart. My mom asked which line would go in the box, and I could not choose.' },
       { voice: 'A grandparent of faith', says: 'My grandmother set the table the same way every evening. The candle went down first, then the bread, and then the plates. I asked her once why she never changed the order. She said that her own mother had done it that way, and that it helped her to feel thankful. I believe her order was a quiet way to say thanks before we ate. It was not the fastest way to set a table. My cousin put the plates down first, and supper was just as good. But I liked to carry the candle for her.' },
       { voice: 'A skeptic', says: 'Somebody told me that ABC order was the best order of all. I wanted to see that for myself. So my grandpa and I lined up my toy farm animals by their first letters. The calf and the cow stood near each other, and that was fine. But the hen ended up far away from her chicks, and the lamb stood a long way from the sheep. I think ABC order was good for finding a name, and not so good for families. My grandpa said that it was a fair test. We put the babies back beside their mothers.' },
@@ -82274,13 +82274,13 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Who used our pond? Dad marked them down. Ducks, frogs, a turtle and us! Technically, many lived there, and we only visited.' },
       { voice: 'An artist says', says: 'Ants walked across my chalk picture on our step. I think the step was theirs too. I drew a road for them.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother thanked the garden before she picked a bean. I believe the earth is lent to us, and to the beaver too.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said good morning to the woods before we walked in. I believe we are guests there, and guests walk softly.' },
       { voice: 'A skeptic says', says: 'A sign said the field was for play. Grandpa pointed to a rabbit hole. I think the rabbit never read the sign.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'My dad and I sat by the pond for a whole morning with a pad of paper. I wanted to know who used the place. He made a mark each time I spotted somebody. There were ducks on the water and frogs at the edge. There was one turtle on a log. Two people walked by with a dog, and then there was us. Technically, many animals lived at that pond, and the people only visited. I had always called it our pond. After that morning I called it the pond, and I walked around the frogs.' },
       { voice: 'An artist', says: 'I drew a big chalk garden on our front step, and my mom sat beside me. Then a line of ants walked right across my flowers. At first I was mad, because the picture was mine. I watched them for a while. They came out of a crack by the door, and they went back into it. I think that step had been their road long before it was my paper. It was their place and mine at the same time. So I drew a chalk road for them, with a little bridge. They did not use it, and I liked it anyway.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother had a small garden behind her house. Before she picked the first bean of the summer, she stood still and said thank you. I asked her whom she was thanking, since the garden was hers. She said that the garden had only been lent to her for a while. I believe the earth is lent to us, and to the rabbits and the beavers as well. That was why she left the last row for whoever came in the night. In the morning some of the leaves were always nibbled. She did not mind, and she planted that row again each spring.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother and I often walked in the woods behind her house. She always stopped at the first tree. She said good morning to the woods, the way she did at a neighbor\'s door. I asked her why, since nobody was home. She said that plenty of somebodies were home, and that we were the ones visiting. The birds had nests there, and the foxes had dens. I believe we are guests in a place like that. A good guest walks softly and leaves things where they are. So I stopped picking up the snail shells. When we left, my grandmother said goodbye over her shoulder, and I said it too.' },
       { voice: 'A skeptic', says: 'There was a field near our house with a sign at its gate. My grandpa read it to me, and it said that the field was for children to play in. So I thought the matter was settled. Then he showed me a rabbit hole near the fence, with fresh dirt around it. The rabbit had dug its home there, sign or no sign. I think a sign told people what other people had agreed. It did not tell the rabbit anything. So I could not say whose field it was, and I played at the other end.' },
     ],
     closing: 'Look out a window with a grown-up. Who else lives in that place?',
@@ -82311,6 +82311,136 @@ export const WONDER = [
       { voice: 'A skeptic', says: 'I liked to be ready, so one summer morning I packed my mittens for a walk with my grandpa. I said that it was just in case. He asked me what else might happen, and I began to think. It might rain, or it might get dark. There might be snow, or a parade! Soon I wanted a flashlight, a coat and a very big drum. My bag was too heavy to lift. I think I could not carry something for every maybe. I had to pick the maybes that were likely. I took a hat, and I left the mittens on the stairs.' },
     ],
     closing: 'Ask a grown-up what tomorrow may bring. What would you get ready?',
+  },
+  // Pass QS (writer WR1), for Find the parts of a plant: the lesson names the parts of a plant. This asks whether a leaf that has fallen is still a
+  // part of its tree, and no answer is the right one. Each voice has a point of its own: a leaf pile that turned dark and crumbly and fed the tree; a
+  // pressed leaf that carried its tree along; a square of an old dress in a quilt, a thing that belongs to two places; and a tooth that was his and
+  // was not him. Cares: Dad keeps the pile with him, Mom shows her how to press the leaf, Grandmother sews, and Grandpa is at the table. Its lesson: find-the-plant-parts.
+  {
+    id: 'w-early-leaf-that-fell',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'A leaf is a part of a tree. Then the leaf falls off. Is it still a part of the tree?',
+    options: ['Yes', 'Not anymore', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I left a leaf pile under our maple. A year later it was dark and crumbly. Technically, the leaves fed the tree.' },
+      { voice: 'An artist says', says: 'Mom helped me press a red leaf in a heavy book. It kept its shape all winter. I think it carried its tree along.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sewed a patch of her old dress into a quilt. I believe a thing can belong to two places at once.' },
+      { voice: 'A skeptic says', says: 'My tooth fell out at Grandpa\'s. Was it still part of me? I think it was mine, but it was not me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One fall my dad and I raked the maple leaves into a pile under the tree. I asked him where they would go, and he said that we could find out. So we left the pile alone, and I checked it every month. At first the leaves were dry and red. By spring they were wet, flat and brown. A year later I dug into the bottom of the pile. The leaves there were dark and crumbly, and worms lived among them. My dad said that tree roots drink from soil like that. Technically, the leaves went back to feed the tree that dropped them. I still could not say when they stopped being leaves.' },
+      { voice: 'An artist', says: 'I found a red leaf on the sidewalk, and it was the best one that I had ever seen. My mom showed me how to press it flat inside a heavy book. We left it there for two whole weeks. When I opened the book, the leaf was as thin as paper. It still had the same points and the same little lines. I taped it to my window, and the light came through it. Every time I looked at it, I saw the big tree on our street. I think the leaf carried a little of its tree along with it. It was far from the branch, and it still looked like home.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a blue dress that she wore until it was too thin to mend. She did not throw it away. She cut a square from its skirt, and she sewed the square into a quilt for my bed. I asked her whether the square was still part of her dress. She thought about it while she threaded her needle. She said that it would always be her dress, and that now it was my quilt as well. I believe a thing can belong to two places at once. I believe people can, too, when they are loved in both. I slept under that blue square for years.' },
+      { voice: 'A skeptic', says: 'My front tooth fell out while I was eating toast at my grandpa\'s house. I held it in my hand and looked at it for a while. That morning it had been a part of me. Now it sat on the table like a tiny white stone. I asked my grandpa whether it was still part of me, and he asked what I thought. I pinched the tooth, and I felt nothing at all. Then I pinched my arm, and that hurt. I think the tooth was still mine, but it was not me anymore. Maybe a part has to be joined on to count. I kept it in a little tin box, just in case I was wrong.' },
+    ],
+    closing: 'Find one thing that fell from a plant with a grown-up. Where do you think it belongs now?',
+  },
+  // Pass QS (writer WR1), for What is that part for?: the lesson shows that animals grab, move, see and hear with very different parts. This asks which
+  // animal part a child would pick for a day, and no answer is the right one. Each voice has a point of its own: a morning with kitchen tongs for claws,
+  // which did two jobs where hands did all; paper wings change how a person stands; thanks for the hands she was given; and every part costs something
+  // (a coat over wings). Cares: Dad hands him the tongs, Mom makes the wings, Grandmother shells peas, and Grandpa fixes the gate. Its lesson: what-is-that-part-for.
+  {
+    id: 'w-early-one-animal-part',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'An elephant has a trunk, and a bird has wings. If you could have one animal part for a day, which would you pick?',
+    options: ['A trunk', 'Wings', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I wore Dad\'s kitchen tongs as claws all morning. I could carry toast but not button my shirt. Technically, hands did more jobs.' },
+      { voice: 'An artist says', says: 'Mom made me paper wings for the park. My arms felt long and light. I think wings change how you stand.' },
+      { voice: 'A grandparent of faith says', says: 'I wished for a tail. Grandmother held up her two hands and gave thanks for them. I believe my parts fit me well.' },
+      { voice: 'A skeptic says', says: 'I wanted wings. Grandpa asked how I would put on my coat or sleep on my back. I think every part costs something.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to know what it was like to have claws like a crab. So my dad gave me two pairs of kitchen tongs, one for each hand. I wore my claws for a whole morning, and I kept a list of jobs. I could pick up toast, and I could carry a sock across the room. I could not button my shirt, however hard I pinched. I could not turn one page of my book without turning five. Technically, my claws did two jobs well, and my hands did all of them. A crab does not need to button a shirt, of course. I gave the tongs back at lunch, and I was glad to see my fingers.' },
+      { voice: 'An artist', says: 'My mom cut two big wings out of a paper bag, and she tied them to my arms with ribbon. I painted every feather a different color. Then I wore my wings to the park, and I ran down the hill with my arms out wide. I did not leave the ground, and I did not mind. The wind pushed against the paper, and my arms felt long and light. I stood taller with them on. I think wings change how a person stands, even paper ones. A bird must feel the whole sky in its arms. When the ribbon came loose, I folded my wings and carried them home under my coat.' },
+      { voice: 'A grandparent of faith', says: 'I told my grandmother that I wished I had a tail like a monkey. She was shelling peas, and she did not stop. She asked me what I would do with it, and I said that I would hang from the plum tree. She laughed, and then she held up her two hands. She said that she gave thanks for those hands every morning. They had rocked babies, and they had pulled weeds, and they had shelled a hill of peas. I looked at my own hands for a while. I believe my parts were given to me, and that they fit me well. I still think a tail would be fun on Saturdays.' },
+      { voice: 'A skeptic', says: 'For one whole summer I wanted wings more than anything. I told my grandpa about it while he fixed the gate. He did not laugh at me. He asked how I would put my coat on over them. I had not thought about that. Then he asked how I would sleep on my back, and where my arms would go. I thought about a bird in our yard, and I saw that it had no hands at all. Its wings were its arms. I think every part costs something, and nobody gets wings for free. Maybe I would still pick them, for one day. I would just want my hands back by supper.' },
+    ],
+    closing: 'Tell a grown-up which animal part you would pick. What would be hard to do with it?',
+  },
+  // Pass QS (writer WR1), for A plant's life, page by page: the lesson keeps a plant diary. This asks which keeps a plant better, a drawn page or a
+  // memory, and no answer is the right one. Each voice has a point of its own: the pages kept the facts and his head kept the feeling; drawing is a way
+  // of looking slowly; a family remembers by telling, and a story has to be handed on; and a page can be wrong too (a dog drawn with five legs). Cares:
+  // Dad keeps the bean diary with him, Mom sets out the plant, Grandmother tells her garden, and Grandpa counts the dog with him. Its lesson: a-plant-diary.
+  {
+    id: 'w-early-the-page-or-my-head',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['science-k'],
+    answerMode: 'pick',
+    prompt: 'You can draw a plant each day, or you can just remember it. Which one keeps it better, the page or your head?',
+    options: ['The page', 'My head', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I drew my bean every day. I remembered it growing most on Monday. The pages said Thursday! Technically, the pages remembered better.' },
+      { voice: 'An artist says', says: 'I drew our plant beside Mom. I looked so long that I saw tiny hairs on its stem. I think drawing is looking.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept no diary. Each spring she told the story of her garden again. I believe telling is how a family remembers.' },
+      { voice: 'A skeptic says', says: 'My drawing of our dog had five legs. Grandpa and I counted the real dog. Four! I think a page can be wrong too.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I grew a bean in a cup on our windowsill, and my dad helped me keep a diary. Each morning we stood a stick beside the bean, and we made a mark at the top leaf. Then I drew the bean on a new page. At the end of two weeks, my dad asked me which day it had grown the most. I was sure that it was the first Monday. We laid the pages in a row and looked at the marks. The biggest jump was on a Thursday. Technically, the pages had remembered better than my head had. My head had kept the feeling, and the pages had kept the facts. I wanted both of them.' },
+      { voice: 'An artist', says: 'My mom put a plant on the table and gave me a pencil. I thought that I knew that plant, because it had sat in our kitchen all year. Then I tried to draw it. I had to look at each leaf to see which way it bent. I looked so long that I saw tiny hairs along the stem. I had never noticed them before. One leaf had a brown edge, and I drew that too. I think drawing is a way of looking slowly. My picture did not come out much like the plant. But after that day I remembered the plant better than I ever had, hairs and all.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother did not keep a diary, and she did not draw pictures. She kept her garden in stories. Every spring, when we planted the beans, she told me about the year the frost came late. She told me about the summer of the giant squash, and she held her arms out wide to show me. I heard those stories so many times that I could tell them myself. One day I told one to my little cousin, with my arms out wide. I believe telling is how a family remembers. A page can sit in a drawer for years. A story has to be handed on, and somebody has to be there to take it.' },
+      { voice: 'A skeptic', says: 'I drew a picture of our dog, and I was proud of it. I showed it to my grandpa, and he looked at it for a while. Then he asked me how many legs our dog had. I counted the legs in my drawing, and there were five. So we went out to the yard and counted the real dog. He had four, just as he always had. I think a page can be wrong, the same as a head can. People told me that writing a thing down made it true. After that I was not so sure. I fixed my drawing, and I started checking my pages against the dog.' },
+    ],
+    closing: 'Draw one thing you saw today with a grown-up. What did the drawing leave out?',
+  },
+  // Pass QS (writer WR1), for How germs travel: the lesson follows germs from hand to hand. This asks whether a kind thing can travel from person to
+  // person too, and no answer is the right one. Each voice has a point of its own: a count of five smiles, three of which went on; a tune that crossed
+  // the kitchen by ear; kindness comes around, though not by the same road (a plate that came back full); and kindness can stop at any step, so he is
+  // a step. Cares: Dad walks him to the bakery, Mom washes up, Grandmother carries the loaf next door, and Grandpa holds the door. Its lesson: how-germs-travel.
+  {
+    id: 'w-early-kindness-travels',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['health-k'],
+    answerMode: 'pick',
+    prompt: 'A cough can travel from hand to hand. Can a kind thing travel from person to person, too?',
+    options: ['Yes', 'Only sometimes', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I smiled at five people on our street and counted. Three smiled at somebody else! Technically, most of the smiles traveled.' },
+      { voice: 'An artist says', says: 'I hummed a song at breakfast. That night Mom whistled it while she washed up! I think a tune can travel by ear.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother took bread to a neighbor. A week later the plate came back with plums on it. I believe kindness comes around.' },
+      { voice: 'A skeptic says', says: 'Grandpa held a door for a man. The man let the next door shut! I think kindness can stop at any step.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to see whether a smile could travel the way a cold does. My dad said that we could test it on our walk to the bakery. We smiled and said good morning to five people, one at a time. Then we slowed down and watched what each one did next. Three of them smiled at the next person they passed. Two of them just kept walking, and one of those was in a hurry. Technically, three smiles out of five traveled on. I could not follow them any farther than the corner. My dad said that five people was a small test. I thought it was a good start, and I smiled at the baker.' },
+      { voice: 'An artist', says: 'One morning I woke up with a song in my head, and I hummed it over my breakfast. I hummed it while I put on my shoes. Then I forgot all about it. That night my mom was washing the dishes, and she began to whistle. It was my song, with every note in its place. She did not know where she had picked it up. I had not handed it to her, and she had not asked for it. It had just floated across the kitchen and gone in at her ear. I think a tune can travel like that, and a good mood can too. I hummed along, and she never knew why I was laughing.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother baked two loaves every Friday, and one of them was never for us. She carried it next door on her blue plate, and I walked beside her. The neighbor was an old man who lived alone. He never said very much. But a week later the blue plate came back, and it was full of plums from his tree. My grandmother gave some of the plums to the woman across the road. That woman brought us a jar of jam before the month was out. I believe kindness comes around, though not always by the same road. My grandmother never kept count of it. She just washed the blue plate and filled it again.' },
+      { voice: 'A skeptic', says: 'My grandpa always said that one good turn led to another. One day he held the shop door open for a man with a big box. The man walked through, and he did not look up. At the next door, the man let it swing shut behind him. I pointed that out to my grandpa on the way home. He said that I was right, and that the good turn had stopped there. I think kindness can stop at any step, just as a cold can. It only goes as far as each person carries it. So I could not count on it to travel by itself. I held the gate open for my grandpa, to keep it going.' },
+    ],
+    closing: 'Do one kind thing with a grown-up today. Then watch. Where does it go next?',
+  },
+  // Pass QS (writer WR1), for Moving every day: the lesson has moving in little pieces and a rest after. This asks which feels better, the moving or the
+  // rest after it, and no answer is the right one. Each voice has a point of its own: slow beats only felt slow because fast ones came first; rest and
+  // running each have a color; rest is a gift made on purpose; and rest may only feel good when moving comes first (a Saturday on the couch). Cares:
+  // Dad counts his heartbeats with him, Mom lies in the grass beside her, Grandmother sits in the porch swing, and his uncle tries the Saturday with him. Its lesson: moving-every-day.
+  {
+    id: 'w-early-moving-or-the-rest-after',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['health-k'],
+    answerMode: 'pick',
+    prompt: 'You run until your heart beats fast. Then you sit down, and it slows again. Which feels better, the moving or the rest after?',
+    options: ['The moving', 'The rest after', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad helped me count my heartbeats after a race, and again after a rest. Fast, then slow! Technically, slow only felt slow after fast.' },
+      { voice: 'An artist says', says: 'After tag, I lay in the grass beside Mom. Everything looked soft and blue. I think rest has a color.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother worked six days and rested on the seventh. I believe rest is a gift, and it was made on purpose.' },
+      { voice: 'A skeptic says', says: 'I thought rest was the prize. My uncle and I rested all Saturday. By noon I was bored! I think rest needs moving first.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad showed me how to feel my heartbeat with two fingers on my neck. I ran to the fence and back three times, and then we counted. My heart was going so fast that I lost my place. So I sat on the step for a few minutes, and we counted again. That time the beats were slow and easy to follow. I wanted to know which one I liked more. The fast beats felt exciting, and the slow beats felt calm. Technically, the slow ones only felt slow because the fast ones had come first. I did the whole test again the next day, just to feel the change.' },
+      { voice: 'An artist', says: 'We played tag in the field until nobody could run another step. Then I lay down in the grass beside my mom. My legs hummed, and my face was hot. The clouds seemed to drift a little faster than they really did. Everything looked soft, as if somebody had painted it with a wet brush. I could hear my own breath going in and out. I think rest has a color, and that day it was a pale, cool blue. Running had a color too, and it was bright orange. I liked the orange while I was in it. But I think I loved the blue, lying there with grass on my elbows.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother worked hard for six days of every week. She scrubbed and dug and carried, and she was never still. On the seventh day she put on her good dress and sat in the porch swing. I asked her once whether she was bored. She said that she was not bored at all. She said that rest was a gift, and that it was rude to leave a gift unopened. I believe rest was made on purpose, the same as work was. On those days I sat beside her, and we watched the road. My legs wanted to run, and I let them wait. The swing moved just enough for both of us.' },
+      { voice: 'A skeptic', says: 'I used to think that rest was the prize at the end of every job. So I asked my uncle whether we could skip the job and just have the prize. He said that we could try it. One Saturday we did nothing at all. We sat on the couch from breakfast on, and we did not even take a walk. By noon I was bored, and my legs felt jumpy. Sitting did not feel like a prize anymore. I think rest only feels good when moving comes first. Maybe that is not true for everybody. But the next Saturday we raked the whole yard, and then the couch felt wonderful.' },
+    ],
+    closing: 'Move with a grown-up until you feel warm. Then rest. Which part did you like best?',
   },
   // End of pass QR (writer WL2), Wonder questions.
   {

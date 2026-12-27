@@ -460,7 +460,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'yellow-and-green': 'the lesson\'s banana and grass and "easy to see ... because the colors are different", said as "like" and "tell apart"',
   };
   // tell-and-show (kindergarten technology) joined in round two, when a sentence of two words stopped counting as an echo.
-  const MORAL_WAITING = ['teen-numbers', 'subtracting-to-20', 'writing-numbers', 'quick-looks', 'counting-to-120', 'number-sentences-and-stories', 'solid-shapes-1', 'measuring-length', 'tallies-and-graphs', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'seed-to-plant-k', 'farm-animals-k', 'earning-money-k', 'hard-or-soft', 'magnets', 'habitats'];
+  const MORAL_WAITING = ['teen-numbers', 'subtracting-to-20', 'writing-numbers', 'quick-looks', 'counting-to-120', 'number-sentences-and-stories', 'solid-shapes-1', 'measuring-length', 'tallies-and-graphs', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'earning-money-k', 'hard-or-soft', 'magnets', 'habitats'];
   const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk', 'counting-k']);
   const missed = []; let read = 0;
   for (const c of L.COURSES) { if (!c.readAloud) continue;
@@ -682,7 +682,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
 // since round three did, found, won, held, knew and felt), while a word that only ends in -ed (red, bed, seed) is not a verb.
 // Kindergarten's Safe and kind online waits for its review ("Omar almost said it"), and the list only falls.
 { const ALMOST = /\b(?:almost|nearly) (?!(?:red|bed|shed|sled|seed|need|weed|speed|feed)\b)(?:[a-z]+ed|said|ran|took|fell|hit|went|threw|ate|broke|bit|got|gave|made|let|caught|slid|forgot|left|lost|tore|told|hid|sat|saw|had|came|stood|swung|did|found|won|held|knew|felt)\b/i;
-  const ALMOST_WAITING = ['safe-online-k'];
+  const ALMOST_WAITING = [];
   const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']); const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
   const hits = []; let read = 0;
   for (const [label, table] of [['', STORIES], ['course:', COURSE_STORIES], ['mastery:', MASTERY_STORIES]]) for (const [id, s] of Object.entries(table)) {

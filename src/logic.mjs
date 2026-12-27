@@ -20351,7 +20351,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'You know there are 9 green dots already, so do not count them again. Just say nine. Then count on the gold ones. Ten, eleven, twelve! That is what counting on means.', show: { kind: 'bundle', show: 'frames.g9.o3' } },
         { say: 'Counting on is like hopping. Start at 9 and take 3 hops, one for each gold dot. You land on 12, so 9 + 3 = 12.', show: { kind: 'bundle', show: 'hops.9.3' } },
         { say: 'Now look at this one, 3 + 9. The small number comes first. If you start at three, you have nine more to count, and that is a lot of counting!', show: { kind: 'bundle', show: 'frames.o3.g9' } },
-        { say: 'Which number should you start with, so you count the least? Start with the bigger number, wherever it is. That is 9, and then there are only three to count.', show: { kind: 'bundle', show: 'hops.9.3' } },
+        { say: 'Which number should you start with, so you count the least? Start with the bigger number, wherever it is. That is 9, and then only three hops take you to 12.', show: { kind: 'bundle', show: 'hops.9.3' } },
         { say: 'Is that fair? Yes! The two groups just trade places. No dot comes, and no dot goes, so both make 12.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.o3.g9' }, b: { kind: 'bundle', show: 'frames.g9.o3' } } },
         { say: 'So which one is the same as 3 + 9? It is 9 + 3. The same two numbers trade places, and the plus sign stays.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '3 + 9' }, b: { kind: 'letters', text: '9 + 3' } } },
         { say: 'It works past ten, too. What is 12 + 4? Say twelve, and then thirteen, fourteen, fifteen, sixteen. 12 + 4 = 16.', show: { kind: 'bundle', show: 'hops.12.4' } },
@@ -35876,9 +35876,9 @@ const tensWord = (n) => TENS_WORD[Math.floor(n / 10)];
 Object.assign(GENERATORS, {
   // Subtracting undoes adding: The equal sign asks it since pass QV, until add-to-subtract (EARMARKS E123) is built on it.
   'g1-sub-undo': (rng) => {
-    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, 10);
-    return { type: 'choice', story: null, prompt: `If ${a} + ${b} = ${a + b}, what is ${a + b} − ${b}?`, choices: nearNumbers(rng, a, 0, 20), answer: String(a),
-      explain: `Subtracting undoes adding. Taking the ${b} back off ${a + b} leaves the ${a} you started with, so ${a + b} − ${b} = ${a}.`, visual: null, explainVisual: null };
+    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, 10); const choices = nearNumbers(rng, a, 0, 20);
+    return { type: 'choice', story: null, prompt: `If ${a} + ${b} = ${a + b}, what is ${a + b} − ${b}?`, choices, answer: String(a),
+      explain: `Subtracting undoes adding. Taking the ${b} back off ${a + b} leaves the ${a} you started with, so ${a + b} − ${b} = ${a}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(choices.filter((c) => c !== String(a)).map((c) => [c, { name: c, why: `cannot be right. Put ${b} back with ${c}, and you get ${Number(c) + b}, not ${a + b}.` }])) };
   },
   // Ten less (pass KT, TEKS 1.5C and Common Core 1.NBT.C.5 name both ten more and ten less).
   // A multiple of ten plus a one-digit number (pass KT, TEKS 1.3A): the ten plus the ones fills in the ones.
@@ -66794,7 +66794,8 @@ export const qve1Count = (show) => { const [look, ...parts] = String(show).split
 // A look in words, for a screen reader: a tile (bundle:sticks.3.4) or a picture.
 const qve1Many = (n, one, more = `${one}s`) => `${n === 0 ? 'no' : n} ${n === 1 ? one : more}`;
 export const qve1Label = (show) => { const [look, ...parts] = String(show).split('.'); const n = parts.map(Number);
-  if (look === 'frames') { const each = parts.map((p) => qve1Count(`frames.${p}`)); return each.map((k) => (k === 10 ? 'a full ten frame' : `a ten frame with ${qve1Many(k, 'dot')}`)).join(' and '); }
+  if (look === 'frames') { const each = parts.map((p) => qve1Count(`frames.${p}`)); const out = parts.map((p) => [...p.matchAll(/(\d+)x/g)].reduce((a, m) => a + Number(m[1]), 0));   // crossed out, so that 15 − 6 and 15 − 7 are told apart by ear
+    return each.map((k, i) => `${k === 10 ? 'a full ten frame' : `a ten frame with ${qve1Many(k, 'dot')}`}${out[i] ? `, ${out[i] === k ? 'all' : out[i]} crossed out${i < each.length - 1 ? ',' : ''}` : ''}`).join(' and '); }
   if (look === 'versus') { const say = (p) => p.split('-').join(' and '); return `two groups in ten frames, ${say(parts[0])} dots on the top, ${say(parts[1])} dots on the bottom`; }
   if (look === 'twins') return `two rows of dots, ${n[0]} on the top and ${n[1]} on the bottom`;
   if (look === 'hops') { const back = parts[1][0] === 'b'; return `numbers in a row, with ${qve1Many(Number(parts[1].replace('b', '')), 'hop')} ${back ? 'back' : 'on'} from ${n[0]}`; }
@@ -66946,7 +66947,7 @@ const qve2AwayPair = (rng) => { const [n, b] = pick(rng, QVE2_AWAY); return { n,
 const QVE2_AWAY = oe1Range(11, 18).flatMap((n) => oe1Range(n - 9, 9).filter((b) => b > n - 10).map((b) => [n, b]));
 Object.assign(GENERATORS, {
   // Count on: which number do you start with? The smaller number works but counts far more; the others are how many in all, and one.
-  'qve2-start': (rng) => { const [big, small] = qve2OnPair(rng); const [x, y] = qve2Swap(rng, big, small); const third = small === 1 || rng() < 0.6 ? big + small : 1;
+  'qve2-start': (rng) => { const [big, small] = qve2OnPair(rng); const [x, y] = qve2Swap(rng, big, small); const third = small === 1 || rng() < 0.35 ? big + small : 1;
     return qve2Ask(rng, { story: `You want to find ${x} + ${y}.`, prompt: 'Which number should you start with, so you count the least?', answer: big, others: [small, third], about: qve2OnKey(big, small), explainVisual: qve2Pic(`hops.${big}.${small}`),
       explain: `Start with ${big}, the bigger number. Then there ${small === 1 ? 'is' : 'are'} only ${oe1Word(small)} to count.`,
       note: (w) => (w === small ? 'is the smaller number. You can start there, but then you have a lot more to count.' : w === 1 ? 'would count every single one. You already know how many are in each group.' : 'is how many there are in all. That is where you land, not where you start.') }); },
@@ -66969,7 +66970,7 @@ Object.assign(GENERATORS, {
   'qve2-trade-places': (rng) => { const [big, small] = qve2OnPair(rng, 1, 10); const [x, y] = qve2Swap(rng, big, small); const off = (n) => (n === 1 ? 2 : n + pick(rng, [-1, 1])); const b1 = off(big); const s1 = off(small); const flat = (p, q) => `${p} + ${q}`;
     const others = pick(rng, [[`${big} − ${small}`, flat(y, x === big ? b1 : s1)], [`${big} − ${small}`, flat(y === big ? b1 : s1, x)], [flat(y, x === big ? b1 : s1), flat(y === big ? b1 : s1, x)]]);
     return qve2Ask(rng, { prompt: `Which one is the same as ${x} + ${y}?`, answer: flat(y, x), others, about: qve2OnKey(big, small), explain: `The same two numbers trade places. No dot comes and no dot goes, so both make ${big + small}.`, explainVisual: { kind: 'pair', stack: true, a: qve2Pic(big === x ? `frames.g${big}.o${small}` : `frames.o${small}.g${big}`), b: qve2Pic(big === x ? `frames.o${small}.g${big}` : `frames.g${big}.o${small}`) },
-      note: (c) => { if (/−/.test(c)) return `takes ${oe1Word(small)} away. ${x} + ${y} puts them together.`; const v = c.split(' + ').map(Number).find((k) => k !== big && k !== small) ?? Number(c.split(' + ')[0]); return `has ${qve2An(v)} ${v} in it. Look for the same two numbers as ${x} + ${y}.`; } }); },
+      note: (c) => { if (/−/.test(c)) return `takes ${oe1Word(small)} away. ${x} + ${y} puts them together.`; const [m, k2] = c.split(' + '); if (m === k2) return `has ${m} twice. ${x} + ${y} has two different numbers.`; const v = c.split(' + ').map(Number).find((k) => k !== big && k !== small) ?? Number(c.split(' + ')[0]); return `has ${qve2An(v)} ${v} in it. Look for the same two numbers as ${x} + ${y}.`; } }); },
   // Make ten: how many go over to fill the frame? Slips: all of them, how many stay behind, one too many or too few.
   'qve2-go-over': (rng) => { const p = qve2TenPair(rng);
     return qve2Ask(rng, { story: `${p.x} + ${p.y}. Help the green frame make ten.`, prompt: `How many of the ${p.small} gold dots go over to fill the frame?`, visual: qve2Pic(qve2Before(p)), answer: p.need, others: qve2Wrong(rng, p.need, [p.left, p.need - 1, p.need - 2], [p.left, p.small, p.need + 1], 2), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)),
@@ -67024,7 +67025,7 @@ Object.assign(GENERATORS, {
   // Take away: the whole question, with no picture. Slips: stopping at ten, the small ones taken from each other, one too many or too few.
   'qve2-through-ten': (rng) => { const p = qve2AwayPair(rng); const n = p.left; const turned = 10 + Math.abs(p.o - p.b);
     return qve2Ask(rng, { prompt: `What is ${p.n} − ${p.b}?`, answer: n, others: qve2Wrong(rng, n, [n - 1, n - 2, n - 3], shuffle(rng, [10, n + 1, turned])), about: [`away ${p.n} ${p.b}`], explainVisual: qve2Pic(`frames.g${10 - p.rest}g${p.rest}x.g${p.o}x`), explain: `Take ${oe1Word(p.o)} to land on ten, and then ${oe1Word(p.rest)} more. That leaves ${n}.`,
-      note: (w) => (w === 10 ? 'is where you rest. You still have more to take away.' : w === turned && w !== n + 1 ? `is more than ten. Taking away ${oe1Word(p.b)} goes past ten.` : `is ${p.n} take away ${oe1Word(p.n - w)}. Take away ${oe1Word(p.b)}.`) }); },
+      note: (w) => (w === 10 ? 'is where you rest. You still have more to take away.' : w === turned && w !== n + 1 ? `is more than ten. Taking away ${oe1Word(p.b)} goes past ten.` : `is what is left when ${oe1Word(p.n - w)} ${p.n - w === 1 ? 'goes' : 'go'}. ${p.n - w > p.b ? `Only ${oe1Word(p.b)} go` : `${oe1Num(p.b)} have to go`} here.`) }); },
   // Take away a few: count back, never past ten. Slips: the start counted as one, one hop too far, adding.
   'qve2-count-back': (rng) => { const b = randInt(rng, 1, 4); const a = randInt(rng, 10 + b, 20); const n = a - b;
     return qve2Ask(rng, { prompt: `What is ${a} − ${b}?`, answer: n, others: qve2Wrong(rng, n, [n - 1, n - 2, n - 3], b === 1 ? [a, a + b, n + 3] : [...shuffle(rng, [n + 1, a, a + b]), n + 2]), about: [`back ${a} ${b}`], explainVisual: qve2Pic(`hops.${a}.b${b}`), explain: `Start at ${a} and count back ${oe1Word(b)}. You land on ${n}.`,

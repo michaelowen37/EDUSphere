@@ -682,7 +682,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
 // since round three did, found, won, held, knew and felt), while a word that only ends in -ed (red, bed, seed) is not a verb.
 // Kindergarten's Safe and kind online waits for its review ("Omar almost said it"), and the list only falls.
 { const ALMOST = /\b(?:almost|nearly) (?!(?:red|bed|shed|sled|seed|need|weed|speed|feed)\b)(?:[a-z]+ed|said|ran|took|fell|hit|went|threw|ate|broke|bit|got|gave|made|let|caught|slid|forgot|left|lost|tore|told|hid|sat|saw|had|came|stood|swung|did|found|won|held|knew|felt)\b/i;
-  const ALMOST_WAITING = ['safe-online-k'];
+  const ALMOST_WAITING = [];
   const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']); const courseOf = (id) => L.COURSES.find((c) => c.id === id || c.modules.some((m) => m.id === id));
   const hits = []; let read = 0;
   for (const [label, table] of [['', STORIES], ['course:', COURSE_STORIES], ['mastery:', MASTERY_STORIES]]) for (const [id, s] of Object.entries(table)) {

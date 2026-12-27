@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-27 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29549 clips, 3,501,223 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 428 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-27 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29549 clips, 3,501,246 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 428 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 24990 | 2,485,170 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 24990 | 2,485,193 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 25243 | 2,516,870 |
+| Pre-K to grade 2 | 25243 | 2,516,893 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -4277,7 +4277,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S1229-1: [quick brushing] Leo brushed fast, front teeth only, and he was done in ten seconds. Then he ran off to play.
 - S1229-2: His dentist looked in his mouth. [playful, mock-serious] The back pickets are unpainted, she said, on every side.
 - S1229-3: [explaining] Teeth are like a fence, she said, and every picket needs paint on three sides. The front is by the lips, and the back is by the tongue. The top is where we chew.
-- S1229-4: It takes two minutes, about as long as one song. [slowly, counting] Front, back and top, said Leo.
+- S1229-4: [explaining] It takes two minutes, she said, about as long as one song. [slowly, counting] Front, back and top, said Leo.
 - S1229-5: [a timer ticking] Leo set a timer, and two minutes felt long. But he brushed every tooth on all three sides, the front, the back and the top.
 - S1229-6: He did it morning and night, two times a day. When his dentist looked again, [proud] every picket was painted.
 - S1229-7: [slowly, warmly] Brush two times a day for two minutes. Brush the fronts, the backs and the chewing sides of every tooth.

@@ -403,7 +403,7 @@ for (const mod of L.MODULES) {
       if (show.word) { const words = t.toLowerCase().replace(/[^a-z ]/g, '').split(' '); if (![...t].every((c) => c === ' ' || L.TRACE_LETTERS[c]) || !words.every((w) => new RegExp(`\\b${w}\\b`).test(said.toLowerCase()))) mismatches.push(`${mod.id}: "${line.say}" shows the words ${t} writing themselves`); }
       else if (!def) mismatches.push(`${mod.id}: "${line.say}" shows an unknown trace ${t}`);
       else {
-        const fine = def.line ? /down|across|wav|zig|round|circle|line/.test(said) : t.startsWith('shape-') ? said.includes(t.slice(6)) : def.dots ? (/dot|picture/.test(said) || said.includes(t)) : (new RegExp(`\\b${t.toLowerCase()}\\b`).test(said) || /number|letter|line|arrow/.test(said));
+        const fine = def.mark ? said.toLowerCase().includes({ '.': 'period', '?': 'question mark', '!': 'exclamation point' }[t]) : def.line ? /down|across|wav|zig|round|circle|line/.test(said) : t.startsWith('shape-') ? said.includes(t.slice(6)) : def.dots ? (/dot|picture/.test(said) || said.includes(t)) : (new RegExp(`\\b${t.toLowerCase()}\\b`).test(said) || /number|letter|line|arrow/.test(said));
         if (!fine) mismatches.push(`${mod.id}: "${line.say}" shows ${t} drawing itself`);
       }
     }

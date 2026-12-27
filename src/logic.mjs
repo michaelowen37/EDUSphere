@@ -63700,12 +63700,14 @@ export function traceLetterDone(ch, paths, options = {}) {
   const len = (st) => st.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - st[i - 1][0], p[1] - st[i - 1][1]) : 0), 0); const ink = paths.flat();
   const middle = (st) => { const half = len(st) / 2; let n = 0; for (let i = 1; i < st.length; i++) { const d = Math.hypot(st[i][0] - st[i - 1][0], st[i][1] - st[i - 1][1]); if (n + d >= half && d > 0) { const t = (half - n) / d; return [st[i - 1][0] + (st[i][0] - st[i - 1][0]) * t, st[i - 1][1] + (st[i][1] - st[i - 1][1]) * t]; } n += d; } return st[0]; };
   const sum = (list) => list.reduce((n, st) => n + len(st), 0);
-  return def.strokes.every((st) => { const m = middle(st); return ink.some((p) => Math.hypot(p[0] - m[0], p[1] - m[1]) <= 14); }) && (paths.length >= def.strokes.length || sum(paths) >= 0.85 * sum(def.strokes));
+  return def.strokes.every((st) => { const m = middle(st); return ink.some((p) => Math.hypot(p[0] - m[0], p[1] - m[1]) <= (len(st) < 10 ? 11 : 14)); }) && (paths.length >= def.strokes.length || sum(paths) >= 0.85 * sum(def.strokes));
 }
 export const traceWordMatches = (q, given) => { const ts = traceTargets(q); return Array.isArray(given) && given.length === ts.length && ts.every((t, k) => traceMatches(t.ch, given[k], 14, { direction: !!q.checkDirection })); };
 
 // The words, each with a picture the app draws. A word's sounds are said as the reading lessons say them (cuh, the apple sound, tuh).
 export const QVR5_WORDS = ['cat', 'sun', 'hen', 'pig', 'bed', 'cup', 'dog', 'bus', 'map', 'net', 'hat', 'fox', 'web', 'box', 'pen', 'bag', 'fan', 'mop', 'nut'];
+// A word's picture: the cat and the fox are sign-in animals (kind pic), every other word is an icon.
+export const qvr5Pic = (w, size = null) => ({ kind: PICTURES.includes(w) ? 'pic' : 'icon', name: w, ...(size ? { size } : null) });
 const QVR5_TRACED = ['cat', 'sun', 'hen', 'pig', 'bed', 'cup', 'dog', 'bus', 'map', 'net', 'hat', 'fox'];
 const QVR5_VOWEL = { a: 'the apple sound', e: 'the elephant sound', i: 'the igloo sound', o: 'the octopus sound', u: 'the umbrella sound' };
 const QVR5_SOUND = { b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', m: 'mmm', n: 'nnn', p: 'puh', s: 'sss', t: 'tuh', w: 'wuh', ...QVR5_VOWEL };
@@ -63784,7 +63786,7 @@ Object.assign(GENERATORS, {
     return qvr5Ask(rng, { prompt, answer, key: `size ${size} ${answer}`, explain: `Small ${answer} ${QVR5_DOES[size]}`, after: qvr5Lined(`ok:${answer}`), wrong: Object.keys(QVR5_KIND).filter((s) => s !== size).map((s) => { const c = pick(rng, QVR5_KIND[s][1]); return [c, `Small ${c}`, QVR5_DOES[s]]; }) }); },
   'qvr5-line-sits': (rng) => { const w = pick(rng, QVR5_WORDS); const hangs = [...w].some((c) => qvr5Size(c) === 'hangs'); const off = hangs ? ['tail', pick(rng, ['up', 'down', 'climb'])] : qvr5Some(rng, ['up', 'down', 'climb'], 2);
     return qvr5Ask(rng, { story: `All of these say ${w}.`, listen: 'Look at each one.', prompt: 'Which word sits right on the line?', answer: `lined:ok:${w}`, key: `sits ${w}`, explain: `Every letter of ${w} sits on the bottom line.`, wrong: off.map((h) => [`lined:${h}:${w}`, 'That one', QVR5_OFF[h]]) }); },
-  'qvr5-line-size': (rng) => { const w = pick(rng, QVR5_WORDS.filter((x) => /[acemnorsuvwxzbdh]/.test(x))); const spots = [...w].map((c, i) => [i, 'acemnorsuvwxz'.includes(c) ? 'big' : 'bdh'.includes(c) ? 'tiny' : null]).filter((x) => x[1]); const [at, how] = pick(rng, spots); const c = w[at];
+  'qvr5-line-size': (rng) => { const w = pick(rng, QVR5_WORDS.filter((x) => /[acemnorsuvwxzbdh]/.test(x))); const spots = [...w].map((c, i) => [i, 'acemnorsuvwxz'.includes(c) ? 'big' : 'bdh'.includes(c) ? 'tiny' : null]).filter((x) => x[1] && !(x[0] === 0 && x[1] === 'big' && 'cosuvwxz'.includes(w[0]))); const [at, how] = pick(rng, spots);   // a big c at the start is only a capital, as in a name const c = w[at];
     return qvr5Ask(rng, { story: `This says ${w}.`, listen: 'Look at each letter.', prompt: 'Which letter is the wrong size?', show: qvr5Lined(`${how}${at}:${w}`), answer: c, key: `wrong size ${w}`, explain: how === 'big' ? `Small ${c} is too big. It should stop at the dashed line.` : `Small ${c} is too little. It should reach the top line.`,
       wrong: [...w].filter((x) => x !== c).map((x) => [x, `Small ${x}`, { small: 'is small and stops at the dashed line, just right.', tall: 'is tall and reaches the top line, just right.', hangs: 'hangs below the bottom line, just right.' }[qvr5Size(x)]]) }); },
   // The two wrong words miss the boxes in different places where they can, so all three boxes have to be read.
@@ -63799,7 +63801,7 @@ Object.assign(GENERATORS, {
   // The letter that comes next. A wrong one is a letter of the word from another place, or one the word does not have.
   'qvr5-word-next': (rng) => { const w = pick(rng, QVR5_WORDS); const n = pick(rng, [1, 2]); const other = n === 1 ? pick(rng, 'aeiou'.replace(w[1], '')) : pick(rng, [...'bdgmnpst'].filter((c) => !w.includes(c)));
     const place = n === 1 ? [w[2], `Small ${w[2]}`, `comes at the end of ${w}, and there is a sound before it.`] : [w[0], `Small ${w[0]}`, `is there already, at the start of ${w}.`];
-    return qvr5Ask(rng, { story: `Somebody is writing ${w}.`, listen: 'Listen, and look at the writing.', prompt: 'Which letter comes next?', show: { kind: 'pair', a: { kind: 'icon', name: w }, b: qvr5Lined(`upto${n}:${w}`) }, answer: w[n], key: `next ${n} ${w}`, explain: `Say ${w} slowly. Next comes ${w[n] === 'x' ? 'the sound at the end of six' : QVR5_SOUND[w[n]]}, so write ${w[n]}.`,
+    return qvr5Ask(rng, { story: `Somebody is writing ${w}.`, listen: 'Listen, and look at the writing.', prompt: 'Which letter comes next?', show: { kind: 'pair', a: qvr5Pic(w), b: qvr5Lined(`upto${n}:${w}`) }, answer: w[n], key: `next ${n} ${w}`, explain: `Say ${w} slowly. Next comes ${w[n] === 'x' ? 'the sound at the end of six' : QVR5_SOUND[w[n]]}, so write ${w[n]}.`,
       wrong: [place, [other, `Small ${other}`, `says ${QVR5_SOUND[other]}. Say ${w} slowly, and listen to its ${n === 1 ? 'middle' : 'end'}.`]] }); },
   'qvr5-word-name': (rng) => { const w = pick(rng, QVR5_NAMES); return qvr5Word({ story: `This is the name ${w}.`, listen: 'Listen to the name.', prompt: `Trace the big letter that starts it. ${QVR5_START}`, answer: w, at: [0], key: `name ${w}`, explain: `${w} is a name, so it starts with a big letter.` }); },
 

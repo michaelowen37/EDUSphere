@@ -1781,7 +1781,7 @@ export function courseNeedsTouch(courseId) {
   return MODULES.some((m) => m.courseId === courseId && m.needsTouch === true);
 }
 
-// The consent note beside a course (pass QT, engineer NQ, Q165; Mikey may still change it). In plain terms: a lesson that teaches
+// The consent note beside a course (pass QT, engineer NQ; Mikey's choice, his answer to Q165). In plain terms: a lesson that teaches
 // private parts, unsafe touch, or telling about abuse, dating or family violence or trafficking carries bodySafety: true. Texas law
 // asks a public school for a parent's written consent before that kind of lesson, so the educator reads this note beside the course
 // before assigning it. Whether a lesson falls under the law is for the school's district to say, which is why the words say "may" and

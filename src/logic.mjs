@@ -82371,7 +82371,7 @@ export const WONDER = [
     options: ['I watch what they do', 'I ask a friend', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'Mom and I watched our neighbor for a week. He fed the birds seven times. Technically, that was all I knew.' },
-      { voice: 'An artist says', says: 'Dad took me to see a quiet aunt. Her hands were soft and slow with the cat. Her hands told me first.' },
+      { voice: 'An artist says', says: 'We went to see a quiet aunt, Dad and I. Her hands were soft and slow with the cat. Her hands told me first.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother said to watch what people do when they think nobody sees. I believe that is where the truest part lives.' },
       { voice: 'A skeptic says', says: 'Grandpa and I saw a man frown at the bus stop. I said he was mean. I think he was only cold.' },
     ],
@@ -82395,13 +82395,13 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Mom and I listed true things about me. We got to twelve. Technically, no title held all twelve, so I picked the biggest one.' },
       { voice: 'An artist says', says: 'With Dad, I drew my page with no title at all. It was all muddy boots. The picture was the title.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother said my name was a title she had picked with love. I believe a name can hold a whole page.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother wrote one line about me in her family book each birthday. One said, She carries the eggs gently. I believe love sees truly.' },
       { voice: 'A skeptic says', says: 'Uncle asked if one title could fit me all year. I think I would need a new one every birthday.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'I wanted the title of my page to be true, so my mom and I made a list first. We wrote down every true thing about me that we could think of. I could whistle, I had a loose tooth, and I was scared of the vacuum. We got to twelve things before supper. Then I tried to find one title for all twelve, and I could not. Technically, a title only has to tell what the page is mostly about. So I counted, and four of my twelve things were about climbing. My page was called The Climber, and the vacuum got one small sentence.' },
       { voice: 'An artist', says: 'My dad gave me a big sheet of paper and said to make a page about me. I did not write a title, because I could not spell many words yet. I drew my rain boots instead, covered in mud up to the top. Then I drew the puddle, and the worm I had saved from it. When I was done, the whole page looked brown and happy. My dad asked what the page was called. I said that it did not need a name, since anybody could see what it was about. He hung it by the door, right over the real boots.' },
-      { voice: 'A grandparent of faith', says: 'I asked my grandmother what the title of a page about me should be. She said that I already had one, and it was my name. She told me how she and my mother had picked it before I was born. They had said it out loud many times to hear how it sounded. I believe a name can hold a whole page inside it. She said that every time she spoke my name, she meant all of me. Then she gave thanks for the day they chose it. I wrote my name at the top of my paper in my biggest letters.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept a thick family book, and each child had a page in it. On every birthday she wrote one line at the top of the page. I asked her to read me mine, the year that I was five. It said, She carries the eggs gently. I had hoped for something grander, about running or singing. She told me that she wrote down what she was most thankful for in each child. I believe the one who loves you can see your title better than you can. I carried the eggs in from the hens that morning with both hands, very slowly.' },
       { voice: 'A skeptic', says: 'I told my uncle that the title of my page would be The Fastest Runner. He asked me whether that would still be true in the winter. I thought about my heavy boots, and I was not so sure. Then he asked what the title had been when I was a baby. It would have been The Loud Sleeper, my mom said. I think a page about a person may need a new title every year. I could be wrong, since some things about me never changed. I still loved the same blue cup. So I left a space at the top and wrote the title in pencil.' },
     ],
     closing: 'Ask a grown-up what title they would give a page about you. Do you agree?',
@@ -82418,39 +82418,39 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad showed me the year in my favorite book. It was older than he was! Technically, the author never knew my name.' },
       { voice: 'An artist says', says: 'Mom read me a book about a girl in red boots. It felt like a letter with my name left off.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother read me the book her own grandmother read to her. I believe it was a gift sent ahead to me.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sang me a song whose maker nobody knew. I believe it was left for whoever needed it, and she thanked the maker.' },
       { voice: 'A skeptic says', says: 'Grandpa asked who my drawing was for. I did not know yet. I think an author may not know either.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'I loved one book so much that I thought it was made for me. So my dad showed me the small page at the front, where the year was printed. We counted back on our fingers, and then on paper. The book was older than my dad, and far older than I was. Technically, the author could not have known my name or my face. I was a little sad about that for one afternoon. Then my dad said that she had written it for children who liked foxes. I liked foxes very much. So I was one of the children she had been hoping for.' },
       { voice: 'An artist', says: 'My mom read me a book about a girl who wore red boots to bed. I had red boots too, and I had tried that very thing. When she read that page, my face went warm all over. It felt as if somebody had been watching through my window, in a kind way. I knew that the author lived far away and had never met me. But the book felt like a letter with my name left off the front. I slept with it under my pillow for a week. I wanted the girl in the boots to know that I had got it.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother had a storybook with a soft, cracked cover. Her own grandmother had read it to her by a lamp, a long time ago. When she read it to me, she used the same funny voice for the goose. I asked whether the author had written it for me. She said that the author had planted it like a tree. People plant trees for children they will never meet. I believe that book was a gift sent ahead to me, through many hands. My grandmother thanked the author out loud that night, as if the author could hear her from the kitchen.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother sang me to sleep with an old song, and I asked who had made it. She said that nobody knew the maker\'s name any more. Whoever it was had lived long ago, and had never heard of either of us. I asked whether the song could be for me, then. She said that it had been left like a coat on a hook by the door, for whoever came in cold. I believe a thing made with care is meant for anyone who needs it. That night the one who needed it was me. She thanked the maker out loud, name or no name.' },
       { voice: 'A skeptic', says: 'I once told my grandpa that my favorite book was written just for me. He did not say yes or no. He asked me who my drawing on the table was for. I had not decided yet, because I had only wanted to draw a whale. He said that maybe the author had only wanted to write a whale too. I think an author may not know who a book is for until somebody loves it. That was only my guess, since I had never asked an author. I gave the whale to my grandpa, and it turned out to be for him.' },
     ],
     closing: 'What would you like to make for somebody you have not met yet?',
   },
   // put-it-together (stories-k).
   {
-    id: 'w-early-pictures-or-sounds',
+    id: 'w-early-a-sound-in-the-next-room',
     theme: 'world',
     stage: 'early',
     courseIds: ['stories-k'],
     answerMode: 'pick',
-    prompt: 'You can have a story with only pictures, or a story with only sounds. Which one would you pick?',
-    options: ['Only the pictures', 'Only the sounds', 'Not sure'],
+    prompt: 'You hear a sound in the next room, and you cannot see what made it. Do you want to guess first, or go and look?',
+    options: ['Guess first', 'Go and look', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'Mom and I tried both. I remembered five things from the sounds and seven from the pictures. Technically, pictures won by two.' },
-      { voice: 'An artist says', says: 'Dad played me a story with no pictures. I made the giant purple in my head. Nobody could tell me that was wrong.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother told stories in the dark when the lights went out. I believe her voice was a lamp, and I was thankful for it.' },
-      { voice: 'A skeptic says', says: 'Uncle showed me a book with no words. We each told it a different way. I think pictures keep some secrets.' },
+      { voice: 'A scientist says', says: 'Mom made ten sounds behind a door, and I guessed each one. Seven were right. Technically, crumpled paper fooled me. It sounded like rain.' },
+      { voice: 'An artist says', says: 'From my bed I heard Dad\'s saw in the garage. In my head it was a long silver zipper. I stayed to keep it.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother knew each of us by our feet on her stairs. I believe love learns a sound, and she blessed us by name.' },
+      { voice: 'A skeptic says', says: 'Grandpa and I heard tapping at night. I guessed a woodpecker. It was a loose shutter. I think my ears needed my eyes.' },
     ],
     perspectives: [
-      { voice: 'A scientist', says: 'I wanted to know which kind of story stayed in my head better. So my mom and I tried both kinds with one story about a lost goat. First she played it for me with only the sounds. Afterward I told her everything that I remembered, and she counted five things. The next day I looked at the pictures alone, with nobody talking. That time I remembered seven things. Technically, the pictures won by two, but I had heard the story once already by then. My mom said that our test was not quite fair. We never did it again, because by then I knew that goat by heart.' },
-      { voice: 'An artist', says: 'My dad played me a story about a giant, and there were no pictures at all. I lay on the rug with my eyes shut. The voice said that the giant was tall, and it did not say one thing more about him. So I made him purple, with a beard like a cloud and very small ears. He was my giant, and nobody could tell me that he was wrong. Later I saw a book of the same story. The giant in it was brown and plain, and I felt a little sorry for him. I liked mine better, and I painted him that same night.' },
-      { voice: 'A grandparent of faith', says: 'One winter the lights went out at my grandmother\'s house for a whole evening. We could not see a book, and we could not see each other. So she told me stories in the dark, one after another. Her voice went high for the mouse and low for the bear. I believe her voice was a kind of lamp that night. I could see the whole forest by it, though the room was black. When the lights came back on, I was sorry. She said a thank you for the dark, because it had made us listen. After that night, I asked her for told stories even when the lamps worked.' },
-      { voice: 'A skeptic', says: 'My uncle had a book with pictures on every page and no words anywhere. He asked me to tell him the story from it. I said that the dog in it was running away from home. Then he told it his way, and in his story the dog was running to somebody. We turned back, and the pictures fit both stories. I think pictures show a lot and still keep some secrets. A sound story might keep other secrets, like the color of the dog. I could not decide which secrets I minded more. We told that book four more ways before lunch.' },
+      { voice: 'A scientist', says: 'My mom and I played a game with the kitchen door shut between us. She made a sound on her side, and I guessed what had made it. Then she opened the door, and I looked. We did ten sounds, and she kept the score on the back of an envelope. I guessed seven of them right, and the spoon in a cup was the easiest. Technically, my ears alone were right seven times out of ten. The crumpled paper fooled me, because it sounded just like rain on a roof. I liked guessing first, as long as I got to look afterward.' },
+      { voice: 'An artist', says: 'One Saturday I lay in bed and heard a long sound through the wall. It went up, and down, and up again. In my head I saw a silver zipper as long as our street, opening and shutting. I knew that it was only my dad with his saw in the garage. But I did not get up to look, because I wanted to keep my zipper a little longer. The sound was giving me a picture that the garage never would. When I came down to breakfast, there was sawdust on his sleeves. I drew the zipper anyway, with a tiny man pulling it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had seven grandchildren, and her stairs were old and loud. She sat in her chair at the top with her eyes on her knitting. Before any of us reached the door, she called out the right name. She never once got it wrong, even with my cousin who walked just like me. I asked her how she did it without looking. She said that she had listened to each of us since we could crawl. I believe love learns the sound of a person. She said a blessing for each name as she called it, before she had seen a single face.' },
+      { voice: 'A skeptic', says: 'One night at my grandpa\'s house, something went tap, tap, tap on the wall. I told him that it was a woodpecker, and I was very sure. He asked whether woodpeckers worked at night. I did not know, but I held on to my guess. So we put on our coats and took the big flashlight around the side of the house together. It was a loose shutter, knocking in the wind. I think a sound gave me a good place to start and a poor place to stop. I might have guessed right on another night. That night, my ears needed my eyes.' },
     ],
-    closing: 'Shut your eyes and listen for one minute. What story do the sounds tell?',
+    closing: 'Listen for a sound you cannot see. Make a guess, then look with a grown-up.',
   },
   // rhyme-and-beat (stories-k).
   {
@@ -82462,7 +82462,7 @@ export const WONDER = [
     prompt: 'What do you do every day that has a beat of its own?',
     options: ['Walking', 'Brushing my teeth', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'Dad and I counted my steps to the corner. Sixty steps, as even as a drum. Technically, I sped up near the puddles.' },
+      { voice: 'A scientist says', says: 'On our walk to the corner, Dad and I counted sixty steps, as even as a drum. Technically, I sped up near the puddles.' },
       { voice: 'An artist says', says: 'Mom stirred the pot, and I watched her spoon go around. It looked like a slow dance with one dancer.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother rocked me in her chair and hummed thanks. I believe that creak and hum was my first song.' },
       { voice: 'A skeptic says', says: 'Grandpa said the dripping tap had a beat. I listened and tapped. I think it only had drips, and the beat was mine.' },
@@ -82510,7 +82510,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Mom read one story to my sister and me. We learned two different things. Technically, some of that came from us.' },
       { voice: 'An artist says', says: 'Dad told me a story, and something in my chest went click. It felt like finding a shell that was already mine.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother said a story is a seed and a child is the soil. I believe both are needed, and she gave thanks for both.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said a story is a seed and a child is the soil. I believe both are needed, and she was thankful for both.' },
       { voice: 'A skeptic says', says: 'Grandpa told me a story, and I said it taught me kindness. He asked if I knew that before. I think I did.' },
     ],
     perspectives: [
@@ -82578,7 +82578,7 @@ export const WONDER = [
     options: ['Yes', 'No', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'Mom read me two books. I guessed one ending and not the other. I asked for both again. Technically, guessing spoiled nothing.' },
-      { voice: 'An artist says', says: 'Dad and I watched the sun go down. I knew how it would end. It was beautiful anyway, down to the last pink.' },
+      { voice: 'An artist says', says: 'From a hill, Dad and I saw the sun go down. I knew how it would end. It was beautiful anyway.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother knew how every one of her stories ended. She still smiled at the end, and I believe that smile was a thank you.' },
       { voice: 'A skeptic says', says: 'Grandpa asked if I had really guessed, or just hoped. I think I hoped the dog would come home. Lucky me, it did.' },
     ],
@@ -82623,9 +82623,9 @@ export const WONDER = [
     prompt: 'You can say, the fish reads a book. It cannot really happen. Is it still a sentence?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'Dad and I made ten silly sentences with cards. Each had a who and what it did. Technically, all ten passed my test.' },
+      { voice: 'A scientist says', says: 'With two piles of cards, Dad and I made ten silly sentences. Each had a who and what it did. Technically, all ten passed.' },
       { voice: 'An artist says', says: 'Mom said, the fish reads a book, and I saw it at once. Tiny glasses! My mind did not ask if it was real.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother sang me a song where the moon wore shoes. I believe some words are for joy, and I was thankful for them.' },
+      { voice: 'A grandparent of faith says', says: 'In Grandmother\'s song, the moon wore shoes. I believe some words are for joy, and I was thankful for them.' },
       { voice: 'A skeptic says', says: 'Grandpa said, the green sleeps loudly. I said that was no sentence. Then why is the fish one? I think I had no answer.' },
     ],
     perspectives: [
@@ -82692,10 +82692,10 @@ export const WONDER = [
     prompt: 'Can you like a story that makes you sad?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'Mom read me a sad book. I asked for it four nights in a row. Technically, I picked the sad one every time.' },
+      { voice: 'A scientist says', says: 'One sad book made me cry. I asked Mom for it four nights in a row. Technically, I picked the sad one each time.' },
       { voice: 'An artist says', says: 'Dad played a slow song, and my chest ached in a good way. Sad had a color, deep blue, and I liked that blue.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother told a sad story about her brother, and we both cried. I believe the tears were a thank you for him.' },
-      { voice: 'A skeptic says', says: 'Grandpa asked if I liked the sad story or liked being hugged after. I think it was some of both.' },
+      { voice: 'A skeptic says', says: 'Did I like the sad story, or the hug after it? Grandpa asked me that. I think it was some of both.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'My mom read me a book about an old dog, and it made me cry. The next night, she held up that book and a funny one about a pig. I picked the sad one, and I surprised us both. We kept track after that, with a mark for each night. I chose the sad book four nights in a row. Technically, something that I disliked would not have been picked four times. So I must have liked it, even with the tears. On the fifth night, I picked the pig. My mom said that even a scientist needs a rest.' },
@@ -82716,7 +82716,7 @@ export const WONDER = [
     options: ['Yes', 'No', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'Mom timed my day and my story. The day took twelve hours. The story took one minute. Technically, I left most of it out.' },
-      { voice: 'An artist says', says: 'Dad and I drew our walk. I left out the gray road and kept the red bird. It looked like how the walk felt.' },
+      { voice: 'An artist says', says: 'After our walk, Dad and I drew it. I left out the gray road and kept the red bird. It felt like the walk.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother gave thanks for the plain parts of each day, like the dishes. I believe they hold the day up. I left them in.' },
       { voice: 'A skeptic says', says: 'Uncle told about his fishing trip and left out the rain. I think every word was true, and I still got the wrong idea.' },
     ],
@@ -82738,7 +82738,7 @@ export const WONDER = [
     prompt: 'What question do you wish somebody would ask you?',
     options: ['What I made', 'How I feel', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'Mom and I counted the questions I got in one day. Nine! Technically, eight were about shoes and teeth. I wanted one about beetles.' },
+      { voice: 'A scientist says', says: 'In one day, Mom and I counted nine questions for me. Technically, eight were about shoes and teeth. I wanted one about beetles.' },
       { voice: 'An artist says', says: 'Dad asked why my painted tree was purple. Nobody had asked before! It felt like he opened a door and waited.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother asked each night what I was thankful for. I believe a good question is a gift you can open again.' },
       { voice: 'A skeptic says', says: 'Grandpa asked what I wished he would ask me. I did not know! I think I just wanted to be asked.' },

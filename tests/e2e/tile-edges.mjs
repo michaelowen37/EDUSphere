@@ -32,7 +32,7 @@ let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passe
 // Every kind of answer a tile draws as a drawing (choiceFace in ui.jsx): until round one's code check the counted groups, the clocks, the
 // writing and the looks of dots were left out as "read by their own checks", and none was; with them read, dots on a dark tile, bars on a
 // light one and digital clocks on a dark one fell short.
-const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
+const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
   'coder',   // since pass QS (engineer T1): Tell and show's, First, next, then, last's and Do it again's parts, steps, patterns, loops and paths
   'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'joined', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'print',
   'parts', 'fingers', 'things',   // since pass OE: the two parts, the hands and the blocks on an answer tile

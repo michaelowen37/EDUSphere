@@ -20851,103 +20851,149 @@ function GRADE1_READING_MODULES() { return [
   {
     id: 'tracing-more-small-letters',
     order: 6,
-    title: 'More small letters to trace',
-    tagline: 'Tall sticks, bumps and zigzags',
+    title: 'Tall, small and hanging',
+    tagline: 'Where each letter sits on the lines',
     needsTouch: true,
     lesson: {
-      // Full standard (pass KU): the questions ask six letters (h, k, m, r, w, z), so the script traces all six, each told the
-      // way the app draws it (TRACE_LETTERS), where the old lesson traced four and its any-letter question asked fifteen; the
-      // closing line teaches the space between words that TEKS 1.2F names, with a word row shown.
+      // Rebuilt in pass QV (engineer R5). Kindergarten traces all 26 small letters, one at a time, on a pad with no lines. This lesson's own
+      // idea is the size and the place of a letter on writing lines: every letter sits on the bottom line, some stay small, some reach up to
+      // the top line and some hang below, so every word has a shape. The words drawn on lines (kind lined) are made of the strokes the pad
+      // traces, set on the lines by qvr5Set, so a letter in a lesson, a tile and the pad stands the same way.
       prose: true,
-      paragraphs: ['Some small letters have a tall stick that reaches up to the top line, the way h and k do. Some have bumps, the way m and r do. Some zigzag, the way w and z do. Every one starts at its dot and follows the arrow, and the shape tells you which letter it is. An h with a short stick turns into an n, so the tall stick matters.', 'When you write words, leave a space between them, about the width of your finger, so each word stands on its own and a red hat reads as three words. Go slowly, and lift your finger when a line ends.'],
-      keyIdea: 'Tall sticks, bumps and zigzags. Start at the dot and follow the arrow, and leave a finger space between words.',
-      example: { kind: 'trace', text: 'h', caption: 'A tall stick down, then a bump over and down. That is small h.' },
+      paragraphs: ['Writing paper has lines to help you. Every small letter sits on the **bottom line**. Some letters stay **small**, like a, n and s, and they reach up only to the dashed line. Some are **tall**, like b, h and k, and they reach the top line. Some **hang**, like g, p and y, and their tails go below the bottom line.', 'That gives every word a shape. The word dog has a tall letter, a small letter and a letter that hangs. When the sizes are right and every letter sits on the line, a word is easy to read.'],
+      keyIdea: 'Every letter sits on the bottom line. Some stay small, some reach up tall, and some hang below.',
+      example: { kind: 'lined', show: 'ok:dog', caption: 'Small d is tall, small o is small, and small g hangs. All three sit on the line.' },
+      pictures: [{ serial: 'P486', alt: 'A girl writing in a notebook at a kitchen table while her grandpa watches', step: 15 }],
       script: [
-        { say: 'Some small letters have a tall stick that reaches up to the top line. Start at the dot. Go down the tall stick, then from the middle go up, over the bump, and down. That is small h.', show: { kind: 'trace', text: 'h', pace: 'quick' } },
-        { say: 'An h with a short stick turns into an n, so the tall stick matters. Start at the dot. A tall stick down, then a slant in to the middle, and a slant out to the bottom. That is small k.', show: { kind: 'trace', text: 'k', pace: 'quick' } },
-        { say: 'Some small letters have bumps. Start at the dot. A short line down, then up and over a bump, and up and over a second bump. That is small m.', show: { kind: 'trace', text: 'm', pace: 'quick' } },
-        { say: 'Start at the dot. A short line down, then up and over the start of a bump, and stop. That is small r.', show: { kind: 'trace', text: 'r', pace: 'quick' } },
-        { say: 'Some small letters zigzag. Start at the dot. Slant down, slant up, slant down, slant up, all in one line. That is small w.', show: { kind: 'trace', text: 'w', pace: 'quick' } },
-        { say: 'Start at the dot. Across the top, slide down to the bottom, and across again. That is small z.', show: { kind: 'trace', text: 'z', pace: 'quick' } },
-        { say: 'When you write words, leave a space between them, about the width of your finger, so a red hat reads as three words.', show: { kind: 'letters', text: 'a red hat' } },
-        { say: 'Tall sticks, bumps and zigzags. Start at the dot and follow the arrow, and lift your finger when a line ends.', show: { kind: 'trace', text: 'h', pace: 'quick' } },
+        { say: 'Writing paper has lines to help you. Here is the word dog, and all of its letters sit on the bottom line.', show: { kind: 'lined', show: 'ok:dog' } },
+        { say: 'Some small letters stay small. Small a starts near the dashed line in the middle, comes down to the bottom line, and never goes higher.', show: { kind: 'trace', text: 'a', ruled: true, pace: 'quick' } },
+        { say: 'Small s is one of the small ones, too. It winds down from the dashed line, and it stops on the bottom line.', show: { kind: 'trace', text: 's', ruled: true, pace: 'quick' } },
+        { say: 'Other letters are tall. Small h starts way up at the top line and comes all the way down.', show: { kind: 'trace', text: 'h', ruled: true, pace: 'quick' } },
+        { say: 'Small k is tall like h. Start at the top line, go straight down, and then make the two slants.', show: { kind: 'trace', text: 'k', ruled: true, pace: 'quick' } },
+        { say: 'And some letters hang! The circle of small g sits on the bottom line, but its tail goes below it.', show: { kind: 'trace', text: 'g', ruled: true, pace: 'quick' } },
+        { say: 'Small p hangs, too. Its line goes down past the bottom line, and its bump sits on top of it.', show: { kind: 'trace', text: 'p', ruled: true, pace: 'quick' } },
+        { say: 'So letters come in three sizes. Small n stays small, small b is tall, and small y hangs below the line.', show: { kind: 'lined', show: 'ok:n b y' } },
+        { say: 'The tall ones are b, d, f, h, k, l and t. The ones that hang are g, j, p, q and y. All the others stay small.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'ok:b d f h k l t' }, b: { kind: 'lined', show: 'ok:g j p q y' } } },
+        { say: 'That gives every word a shape. Put a box around each letter of dog, and you get a tall box, a small box, and a box that hangs.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'ok:dog' }, b: { kind: 'lined', show: 'boxes:dog' } } },
+        { say: 'Which word fits these boxes, ham or cup? The first box is tall, and small h is tall, so ham fits. Cup starts with a small letter, and it ends with one that hangs.', show: { kind: 'lined', show: 'boxes:ham' } },
+        { say: 'Which word sits right on the line? In the top one the letters float up off the line, and in the bottom one they all sit on it.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'up:cat' }, b: { kind: 'lined', show: 'ok:cat' } } },
+        { say: 'Uh-oh, look at this g. Its whole tail is up on the line, so the g is too high. The circle sits on the line, and the tail hangs under it.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'tail:dog' }, b: { kind: 'lined', show: 'ok:dog' } } },
+        { say: 'Which letter is the wrong size in hen? The h is tall, and the n is small, but the e goes all the way up to the top line. The e is too big!', show: { kind: 'lined', show: 'big1:hen' } },
+        { say: 'Now look at bed. This time the b is too little. A tall letter has to reach the top line, or it is hard to read.', show: { kind: 'lined', show: 'tiny0:bed' } },
+        { say: 'Your turn, with a grown-up. Draw three lines on paper, and write a small a, a small h and a small g. Which one hangs?', show: { kind: 'lined', show: 'ok:a h g' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson teaches tracing small letters one at a time, and leaving a space between words, and leaves out printing whole words, sentences and answers) and Common Core L.1.1.a (print all upper- and lowercase letters).'],
-    generators: ['r1-trace-tall', 'r1-trace-bumps', 'r1-trace-zigzag', 'r1-trace-any-small', 'r1-trace-any-small'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson teaches the size of each small letter and where it sits on the lines, which makes a word legible, and leaves out printing words, sentences and answers, and the spaces between words) and Common Core L.1.1.a in part (print all upper- and lowercase letters; this lesson traces six small letters on lines, and leaves out the other letters and printing with no guide to trace).'],
+    generators: ['qvr5-line-trace', 'qvr5-line-kind', 'qvr5-line-sits', 'qvr5-line-size', 'qvr5-line-shape'],
   },
   {
     id: 'trace-small-letters-3',
     order: 7,
-    title: 'Trace i, t and k',
-    tagline: 'Three more small letters',
+    title: 'Write a word',
+    tagline: 'Close together, all on one line',
     requires: ['tracing-more-small-letters'],
     needsTouch: true,
     lesson: {
-      // Full standard (pass KU): each letter told the way the app draws it (a short line and a dot; a line and a bar; a tall line
-      // and two slants), with the reason the finish matters (without it, each one is an l), and the finger space between words.
+      // Rebuilt in pass QV (engineer R5): from one letter to a whole word. Letters go down in the order they are heard, from the left, close but
+      // not touching, all on one line. A word is traced a letter at a time on the big pad (TraceWordPad), and each finished letter lands, in
+      // the child's own ink, in its place in the word on the lines above it.
       prose: true,
-      paragraphs: ['Three more small letters, and each one starts with one line down. The letter i is a short line with a dot on top. The letter t is taller, with a short bar across it. The letter k is a tall line with two slants that meet it in the middle. Take away the bar or the slants, and t and k are only a line, so the dot, the bar and the slants matter.', 'Start the same way, with one line down, and finish each letter its own way. When you write words, leave a finger space between them, so it reads as three words and not one.'],
-      keyIdea: 'One line down, then the rest. The dot, the bar and the slants tell i, t and k from l.',
-      example: { kind: 'trace', text: 'i', caption: 'A short line, then a dot on top. That is i.' },
+      paragraphs: ['To write a **word**, write its letters in the order you hear them, starting on the left. In cat, the first sound is cuh, so c goes first, then a, then t.', 'The letters of one word stand close together, but they do not touch, and they all sit on the same line. If there is a gap inside a word, it looks like two words. A name is a word, too, and it starts with a big letter.'],
+      keyIdea: 'Write the letters in the order you hear them, close together, all on one line.',
+      example: { kind: 'lined', show: 'ok:cat', caption: 'C, a, t. Close together, not touching, and all on the line.' },
+      pictures: [{ serial: 'P487', alt: 'Six ducklings swimming in a row, close together but not touching', step: 4 }],
       script: [
-        { say: 'Three more small letters, and each one starts with one line down. Start at the dot. A short line down, then a dot on top. That is i.', show: { kind: 'trace', text: 'i' } },
-        { say: 'Start at the dot. A line down, taller than the i, then a short bar across. That is t.', show: { kind: 'trace', text: 't' } },
-        { say: 'Start at the dot. A tall line down, then a slant in to the middle and a slant out to the bottom. That is k.', show: { kind: 'trace', text: 'k' } },
-        { say: 'Take away the bar or the slants, and t and k are only a line. The dot, the bar and the slants tell you which letter it is.', show: { kind: 'trace', text: 'l' } },
-        { say: 'When you write words, leave a finger space between them, so it is a kit reads as four words and not one.', show: { kind: 'letters', text: 'it is a kit' } },
+        { say: 'You can write every letter, so now you can write a whole word! Watch the letters c, a and t. Cat.', show: { kind: 'trace', text: 'cat', word: true } },
+        { say: 'Start on the left, with the sound you hear first. Cat starts with cuh, so c goes first.', show: { kind: 'lined', show: 'upto1:cat' } },
+        { say: 'What comes after cuh? The apple sound, so a goes next, right beside the c.', show: { kind: 'lined', show: 'upto2:cat' } },
+        { say: 'Tuh comes last, so the t goes last. Cat! All three letters sit on the same line.', show: { kind: 'lined', show: 'ok:cat' } },
+        { say: 'The letters of a word stay close, like ducklings in a row. This is sun. Its letters are close, and they do not touch.', show: { kind: 'lined', show: 'ok:sun' } },
+        { say: 'Here is sun again, but its letters are too far apart. Is it one word, or three? It is hard to tell.', show: { kind: 'lined', show: 'wide:sun' } },
+        { say: 'And here the letters of sun bump into each other. That is hard to read, too, so leave a tiny bit of room.', show: { kind: 'lined', show: 'bump:sun' } },
+        { say: 'Which bed is written well? The top one has a gap inside it, so it looks like two words. The bottom one is close together, all on one line.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'split1:bed' }, b: { kind: 'lined', show: 'ok:bed' } } },
+        { say: 'What about this one? Its letters climb up like stairs. A word stays on its line from the first letter to the last.', show: { kind: 'lined', show: 'climb:bed' } },
+        { say: 'Somebody is writing pig, and the p and the i are done. Which letter comes next? Say pig slowly. It ends with guh, so g comes next.', show: { kind: 'lined', show: 'upto2:pig' } },
+        { say: 'This should say hen, but one letter is missing. Say hen slowly. The elephant sound is in the middle, so the missing letter is e.', show: { kind: 'lined', show: 'blank1:hen' } },
+        { say: 'Watch all of hen. When one letter is done, move over a little and start the next one at its own dot.', show: { kind: 'trace', text: 'hen', word: true } },
+        { say: 'A name is a word, too, and a name starts with a big letter. This says Meg. The big M reaches the top line, and the small letters follow it.', show: { kind: 'trace', text: 'Meg', word: true } },
+        { say: 'Your turn, with a grown-up. Write sun on paper. Then look at it together. Are the letters close, and are they all on one line?', show: { kind: 'lined', show: 'ok:sun' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson teaches tracing small letters one at a time, and leaving a space between words, and leaves out printing whole words, sentences and answers) and Common Core L.1.1.a (print all upper- and lowercase letters).'],
-    generators: ['p1-trace-itk', 'p1-trace-itk', 'p1-trace-itk', 'p1-trace-itk', 'p1-trace-itk'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson traces whole words a letter at a time, and leaves out printing with no guide to trace, sentences and answers, and the spaces between words) and Common Core L.1.1.a in part (print all upper- and lowercase letters; this lesson traces the letters of short words and names, and leaves out the other letters and printing with no guide to trace).'],
+    generators: ['qvr5-word-trace', 'qvr5-word-well', 'qvr5-word-missing', 'qvr5-word-next', 'qvr5-word-name'],
   },
   {
     id: 'trace-small-letters-4',
     order: 8,
-    title: 'Trace c, v and x',
-    tagline: 'Curves and slants',
+    title: 'Write a sentence',
+    tagline: 'A big letter, finger spaces and an end mark',
     requires: ['trace-small-letters-3'],
     needsTouch: true,
     lesson: {
-      // Full standard (pass KU): each letter told the way the app draws it, with the reason a c stops (a circle would be an o)
-      // and a v comes to a point (a round bottom would be a u), and the finger space between words.
+      // Rebuilt in pass QV (engineer R5): from a word to a sentence. Pre-K 4 asks whether there is a space between words, and kindergarten
+      // checks a big letter, a name and a period; here the child writes all of it, meets a space in the wrong place, inside a word and too
+      // wide, and traces the three end marks, whose strokes stand in TRACE_LETTERS since this pass.
       prose: true,
-      paragraphs: ['Three small letters that are not straight lines. The letter c is one curve that starts at the top right, goes around to the left, and stops at the bottom right, so it is open on the right side. Keep going and it would close into an o. The letter v is two slants that meet in a sharp point at the bottom. Make the bottom round and it would be a u. The letter x is two slants that cross in the middle.', 'A curve that stops, a point, and a cross. When you write words, leave a finger space between them.'],
-      keyIdea: 'A curve that stops, a point, and a cross. Start at the dot.',
-      example: { kind: 'trace', text: 'c', caption: 'One curve, open on the right. That is c.' },
+      paragraphs: ['A **sentence** starts with a big letter. After each word, leave a space about as wide as your finger, and then start the next word. A space goes between two words, and never inside a word.', 'A sentence ends with a mark. A **period** ends a sentence that tells, a **question mark** ends one that asks, and an **exclamation point** ends one said with a strong feeling. All three have a dot that sits on the bottom line.'],
+      keyIdea: 'Start with a big letter, leave a finger space after each word, and end with a mark.',
+      example: { kind: 'lined', show: 'finger:We can hop.', caption: 'A big letter, a finger space after each word, and a period at the end.' },
+      pictures: [{ serial: 'P488', alt: 'A child pressing one finger down on a sheet of paper, with a pencil in the other hand', step: 2 }],
       script: [
-        { say: 'Three small letters that are not straight lines. Start at the dot, at the top right. Curve around to the left, down, and stop at the bottom right. That is c, open on the right side.', show: { kind: 'trace', text: 'c' } },
-        { say: 'Keep going and the curve would close into an o, so stop. Start at the dot. Slant down to a sharp point at the bottom, then slant up. That is v.', show: { kind: 'trace', text: 'v' } },
-        { say: 'Make the bottom round and it would be a u, so bring the two slants to a point. Start at the dot. Slant down, then cross it with another slant. That is x.', show: { kind: 'trace', text: 'x' } },
-        { say: 'A curve that stops, a point, and a cross. When you write words, leave a finger space between them, so a vet can reads as three words.', show: { kind: 'letters', text: 'a vet can' } },
+        { say: 'You can write words, so you can write a whole sentence! Watch this one. I run. It has a big letter, a space, a word and a period.', show: { kind: 'trace', text: 'I run.', word: true } },
+        { say: 'A sentence starts with a big letter. This one starts with big W. We can hop.', show: { kind: 'lined', show: 'ok:We can hop.' } },
+        { say: 'After each word, put one finger down on the paper. That is your space! Start the next word on the other side of your finger.', show: { kind: 'lined', show: 'finger:We can hop.' } },
+        { say: 'A space goes between two words, and never inside a word. Look at the top line. The word can fell apart!', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'ok:We ca n hop.' }, b: { kind: 'lined', show: 'ok:We can hop.' } } },
+        { say: 'This top line is sneaky. It has two spaces, just like the bottom line, but one is in the wrong place, so a letter went with the wrong word.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'ok:The do gran.' }, b: { kind: 'lined', show: 'ok:The dog ran.' } } },
+        { say: 'In this top line, two words touch, so they look like one long word. The writer needs one more finger space.', show: { kind: 'pair', stack: true, a: { kind: 'lined', show: 'ok:The dogran.' }, b: { kind: 'lined', show: 'ok:The dog ran.' } } },
+        { say: 'And here the spaces are so wide that the words drift apart. One finger is enough.', show: { kind: 'lined', show: 'far:The dog ran.' } },
+        { say: 'Now for the end marks. A period ends a sentence that tells. It is one small dot, so just tap it, right on the bottom line.', show: { kind: 'trace', text: '.', ruled: true } },
+        { say: 'A question mark ends a sentence that asks. Go up and around, come down a little, and stop. Then lift, and make the dot.', show: { kind: 'trace', text: '?', ruled: true } },
+        { say: 'An exclamation point ends a sentence with a strong feeling. Go straight down and stop. Then lift, and make the dot.', show: { kind: 'trace', text: '!', ruled: true } },
+        { say: 'What did this writer forget? The big letter is there, and there is a space between every two words. The end mark is missing!', show: { kind: 'lined', show: 'ok:Ben has a cup' } },
+        { say: 'And this writer? The end mark is there, and the spaces are there, but the first letter is small. The writer forgot the big letter.', show: { kind: 'lined', show: 'ok:the sun is hot.' } },
+        { say: 'One more. The big letter is there, and so is the end mark, but two words touch. This writer forgot a finger space.', show: { kind: 'lined', show: 'ok:Mycat naps.' } },
+        { say: 'Here is another whole sentence. I dig. Make the big letter, leave a finger space, write the word, and tap the period.', show: { kind: 'trace', text: 'I dig.', word: true } },
+        { say: 'Your turn, with a grown-up. Think of something you can do, and write it on paper, like I hop. Use your own finger for the space.', show: { kind: 'lined', show: 'finger:I hop.' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson teaches tracing small letters one at a time, and leaving a space between words, and leaves out printing whole words, sentences and answers) and Common Core L.1.1.a (print all upper- and lowercase letters).'],
-    generators: ['p1-trace-cvx', 'p1-trace-cvx', 'p1-trace-cvx', 'p1-trace-cvx', 'p1-trace-cvx'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson traces sentences of two words with a finger space between them and tells a right space from a wrong one, and leaves out printing with no guide to trace, longer sentences, and answers) and Common Core L.1.1.a in part (print all upper- and lowercase letters; this lesson traces the letters of short sentences, and leaves out the other letters and printing with no guide to trace).'],
+    generators: ['qvr5-sent-trace', 'qvr5-sent-space', 'qvr5-sent-forgot', 'qvr5-sent-big', 'qvr5-sent-mark'],
   },
   {
     id: 'trace-small-letters-5',
     order: 9,
-    title: 'Trace n, u and r',
-    tagline: 'Little arches',
+    title: 'Write your answer',
+    tagline: 'The question lends you its words',
     requires: ['trace-small-letters-4'],
     needsTouch: true,
     lesson: {
-      // Full standard (pass KU): the u is told with its second stroke (down, around, up, then a short line down), which the
-      // old lesson and its story left out though the pad draws it, and each letter is told the way the app draws it.
+      // Rebuilt in pass QV (engineer R5): why anybody writes a word or a sentence, to answer. An answer is one word or a whole sentence; the
+      // question's own words, turned around, start the sentence; and an answer tells what the question asks, a place for where, a color for
+      // what color, somebody for who.
       prose: true,
-      paragraphs: ['Three small letters with a little arch. The letter n is a line down, then up and over an arch and down. The letter u is the arch turned over: down, around the bottom and up, then a short line down on the right. The letter r is a line down, then up and over the start of an arch, and stop.', 'A line, then an arch. Put the three together, r, u, n, and you have written the word run. When you write words, leave a finger space between them.'],
-      keyIdea: 'A line, then a little arch. The u has a short line down at the end.',
-      example: { kind: 'trace', text: 'n', caption: 'A line down, then over the arch. That is n.' },
+      paragraphs: ['When somebody asks you something, you can write your **answer**. It can be one word, or it can be a whole sentence. A whole sentence is easy to understand, even for somebody who never heard the question.', 'The question lends you its words. Where is the cat? Take the cat and is, turn them around, and you have a start, the cat is. Then add what you know. Listen for what the question wants. Where asks for a place, who asks for a person or an animal, and what color asks for a color.'],
+      keyIdea: 'Turn the question\'s words around to start your answer, then add what you know.',
+      example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Where is the cat?' }, b: { kind: 'print', text: 'The cat is on the box.' }, caption: 'The question\'s words, the cat and is, turned around, start the answer.' },
+      pictures: [{ serial: 'P489', alt: 'A boy writing at a desk while his aunt points to a cat asleep on a chair', step: 0 }],
       script: [
-        { say: 'Three small letters with a little arch. Start at the dot. A line down, then up and over the arch, and down. That is n.', show: { kind: 'trace', text: 'n' } },
-        { say: 'Start at the dot. Down, around the bottom, and up. Then a short line down on the right. That is u, the arch turned over.', show: { kind: 'trace', text: 'u' } },
-        { say: 'Start at the dot. A line down, then up and over the start of an arch, and stop. That is r.', show: { kind: 'trace', text: 'r' } },
-        { say: 'Put the three together, r, u, n, and you have written the word run. When you write words, leave a finger space between them, so we run reads as two words.', show: { kind: 'letters', text: 'we run' } },
+        { say: 'Somebody asks you, Where is the cat? You could say it out loud, or you could write your answer.', show: { kind: 'jot', show: 'at.cat.on.box' } },
+        { say: 'An answer can be just one word. Who is on the box? Cat! One word is quick to write.', show: { kind: 'trace', text: 'cat', word: true } },
+        { say: 'Or an answer can be a whole sentence. The cat is on the box. Now anybody can understand it, even somebody who never heard the question.', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.cat.on.box', size: 150 }, b: { kind: 'print', text: 'The cat is on the box.' } } },
+        { say: 'Here is a trick. The question lends you its words! Where is the cat? Take the cat and is, turn them around, and you have a start. The cat is.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Where is the cat?' }, b: { kind: 'print', text: 'The cat is' } } },
+        { say: 'Which words start the answer to this one? What can the frog do? The frog can. Then you add what you know, like hop.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'What can the frog do?' }, b: { kind: 'print', text: 'The frog can' } } },
+        { say: 'Do not start with what can the, because then you are asking all over again. And do not start with the pond, because the question never said pond.', show: { kind: 'print', text: 'What can the frog do?' } },
+        { say: 'Listen for what the question wants. Where asks for a place. The duck is in the box. Yes, that tells where!', show: { kind: 'jot', show: 'at.duck.in.box' } },
+        { say: 'What if the answer to where is the duck is, the duck is yellow? That is true, but yellow is a color and not a place, so it does not answer the question.', show: { kind: 'jot', show: 'one.duck' } },
+        { say: 'What color asks for a color. What color is the bear? The bear is brown. That answers it.', show: { kind: 'jot', show: 'one.bear' } },
+        { say: 'Who asks for a person or an animal. Who is under the table? The dog is under the table. Does that answer the question? Yes, because it tells who.', show: { kind: 'jot', show: 'at.dog.under.table' } },
+        { say: 'Which sentence answers, Where is the frog? The frog is green tells a color. The log is brown is all about the log. The frog is by the log tells where, so that one is the answer.', show: { kind: 'jot', show: 'at.frog.by.log' } },
+        { say: 'These words are all mixed up. Can you put them in order? The word with the big letter goes first, and the word with the period goes last. The pig is pink.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'pig pink. The is' }, b: { kind: 'print', text: 'The pig is pink.' } } },
+        { say: 'Then write it so somebody can read it. Keep every letter on the line, and leave a finger space after each word.', show: { kind: 'lined', show: 'finger:The pig is pink.' } },
+        { say: 'Your turn, with a grown-up. Your grown-up asks, What can you do? Write your answer on paper, and start it with I can.', show: { kind: 'lined', show: 'finger:I can hop.' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson teaches tracing small letters one at a time, and leaving a space between words, and leaves out printing whole words, sentences and answers) and Common Core L.1.1.a (print all upper- and lowercase letters).'],
-    generators: ['p1-trace-nur', 'p1-trace-nur', 'p1-trace-nur', 'p1-trace-nur', 'p1-trace-nur'],
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2F in part (develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words; this lesson traces answers of one word and builds an answer that is a whole sentence, and leaves out printing with no guide to trace and writing an answer of the child\'s own) and Common Core L.1.1.a in part (print all upper- and lowercase letters; this lesson traces the letters of short answers, and leaves out the other letters and printing with no guide to trace).'],
+    generators: ['qvr5-ans-trace', 'qvr5-ans-which', 'qvr5-ans-does', 'qvr5-ans-order', 'qvr5-ans-start'],
   },
 ]; }
 
@@ -63091,6 +63137,11 @@ export const TRACE_LETTERS = {
   s: { strokes: [[[62, 48], [50, 42], [38, 49], [42, 58], [50, 63], [58, 68], [62, 77], [50, 85], [38, 80]]], curve: [[]] },
   j: { strokes: [[[56, 36], [56, 82], ...ringPts(42, 82, 14, 13, 0, 180, 6).slice(1)], [[56, 22], [56, 26]]], curve: [[], null] },
   y: { strokes: [[[30, 36], [50, 72]], [[70, 36], [50, 72], [38, 95]]] },
+  // The three end marks (pass QV, engineer R5), for grade 1's sentences: each dot sits on the bottom line, where i's body ends. A period is a dot
+  // alone, so a tap makes it (tap). The font draws them its own way, so no letter of it stands behind them (noGlyph).
+  '.': { strokes: [[[50, 81], [50, 85]]], mark: true, tap: true, noGlyph: true },
+  '?': { strokes: [[[32, 31], [37, 20], [50, 15], [63, 20], [68, 32], [62, 44], [52, 53], [50, 66]], [[50, 81], [50, 85]]], curve: [[], null], mark: true, noGlyph: true },
+  '!': { strokes: [[[50, 15], [50, 66]], [[50, 81], [50, 85]]], mark: true, noGlyph: true },
 };
 const TRACE_EASY = ['L', 'T', 'I', 'H', 'E', 'F'];
 const TRACE_MEDIUM = ['V', 'A', 'N', 'M'];
@@ -63154,9 +63205,6 @@ const TRACE_SMALL_ANY = [...TRACE_SMALL_EASY, ...TRACE_SMALL_ROUND];
 const TRACE_SMALL_TALL = ['h', 'k'];
 const TRACE_SMALL_BUMPS = ['m', 'r'];
 const TRACE_SMALL_ZIGZAG = ['w', 'z'];
-// Pass KU: the any-letter question of More small letters to trace asks the six letters that lesson traces (it had asked fifteen,
-// and a reviewed lesson traces every letter its questions ask); the other nine have lessons of their own.
-const TRACE_SMALL_MORE = [...TRACE_SMALL_TALL, ...TRACE_SMALL_BUMPS, ...TRACE_SMALL_ZIGZAG];
 // Earmark E6 (pass KS): the five tracing families kindergarten adds so every letter is traced both ways.
 const TRACE_BUMPS = ['B', 'D', 'P', 'R'];
 const TRACE_CURVES = ['G', 'J', 'S', 'U', 'Q'];
@@ -63173,6 +63221,8 @@ export function traceMatches(letter, paths, tolerance = 14, options = {}) {
   const def = TRACE_LETTERS[letter];
   if (!def || !Array.isArray(paths) || paths.length === 0) return false;
   const drawn = paths.flat();
+  // A period is one tap (pass QV): any ink there is counts, so long as all of it is on the dot.
+  if (def.tap) return drawn.length > 0 && drawn.every(([x, y]) => Math.hypot(x - def.strokes[0][1][0], y - def.strokes[0][1][1]) <= tolerance);
   if (drawn.length < 4) return false;
   const near = (p) => drawn.some(([x, y]) => Math.hypot(x - p[0], y - p[1]) <= tolerance);
   const sample = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]);
@@ -63499,21 +63549,6 @@ Object.assign(GENERATORS, {
   // Pre-K 4's three tracing kinds say each letter's strokes in TRACE_HOW's words (pass MM, the lesson check), as kindergarten's do.
   'pl-trace-first': traceQuestion(['L', 'T', 'O']),
   'pl-trace-more': traceQuestion(['I', 'H', 'E']),
-  'p1-trace-nur': (rng) => {
-    const L = pick(rng, ['n', 'u', 'r']);
-    return { type: 'trace', story: null, prompt: `Trace the small letter ${L}.`, choices: [], answer: L,
-      explain: `That is small ${L}. Start at the dot.`, visual: { kind: 'letters', text: L }, explainVisual: null };
-  },
-  'p1-trace-cvx': (rng) => {
-    const L = pick(rng, ['c', 'v', 'x']);
-    return { type: 'trace', story: null, prompt: `Trace the small letter ${L}.`, choices: [], answer: L,
-      explain: `That is small ${L}. Start at the dot.`, visual: { kind: 'letters', text: L }, explainVisual: null };
-  },
-  'p1-trace-itk': (rng) => {
-    const L = pick(rng, ['i', 't', 'k']);
-    return { type: 'trace', story: null, prompt: `Trace the small letter ${L}.`, choices: [], answer: L,
-      explain: `That is small ${L}. Start at the dot.`, visual: { kind: 'letters', text: L }, explainVisual: null };
-  },
   'pk-trace-van': (rng) => {
     const L = pick(rng, ['V', 'A', 'N']);
     return { type: 'trace', story: null, prompt: `Trace the letter ${L}.`, choices: [], answer: L,
@@ -63566,7 +63601,6 @@ Object.assign(GENERATORS, {
   'r1-trace-tall': traceQuestion(TRACE_SMALL_TALL),
   'r1-trace-bumps': traceQuestion(TRACE_SMALL_BUMPS),
   'r1-trace-zigzag': traceQuestion(TRACE_SMALL_ZIGZAG),
-  'r1-trace-any-small': traceQuestion(TRACE_SMALL_MORE),
 });
 // Pass QR: the parts of a small letter (Trace h, k, m, r, w and z, trace-small-tall). In plain terms: the lesson says each letter by its parts,
 // its line, its humps and its slants, and shows that a new letter is an old one with one change. Two banks ask about that, beside the lesson's
@@ -63613,6 +63647,171 @@ Object.assign(GENERATORS, {
   // This is small n. Make its short line tall. Which small letter is it now?
   'qr7-one-change': (rng) => { const c = pick(rng, QR7_CHANGES);
     return { type: 'choice', story: `This is small ${c.from}. ${c.change}`, prompt: 'Which small letter is it now?', ...qr7Deal(rng, c.to, c.not), explain: `It is small ${c.to} now. ${qr7Says(c.to)}`, visual: { kind: 'letters', text: c.from }, explainVisual: { kind: 'letters', text: `${c.from}   ${c.to}` } }; },
+});
+// ---------- Pass QV, engineer R5 (qvr5): grade 1's handwriting, from a letter on the lines to an answer ----------
+// In plain terms: kindergarten traces all 52 letters, one at a time, with no lines. Grade 1 writes: Tall, small and hanging puts each letter
+// on writing lines; Write a word sets letters side by side; Write a sentence adds a big letter, finger spaces and an end mark; and Write your
+// answer writes to say something. What holds for all of it:
+//   - one table of sizes (qvr5Size) and one drawing (qvr5Set) say where every letter stands, from the strokes TRACE_LETTERS holds, so the
+//     lesson, the tiles, the word above the pad and the pad itself never disagree;
+//   - a word or a sentence to trace is a trace question of its own kind (traceKind 'word'): the answer is the whole text, traceAt the places in
+//     it the child traces (all of it when it is not there), and what the child hands in is one list of lines a letter, in order. Each letter is
+//     checked on the big pad by traceMatches, exactly as a letter alone is, so a word is no easier and no harder than its letters;
+//   - writing on lines (a lined: tile) never says itself, since the question is how it looks;
+//   - every reason for a wrong tap is worked out from what the tapped writing or word shows.
+const QVR5_TALL = 'bdfhklt'; const QVR5_HANG = 'gjpqy';
+export const qvr5Size = (ch) => (QVR5_HANG.includes(ch) ? 'hangs' : QVR5_TALL.includes(ch) || /[A-Z?!]/.test(ch) ? 'tall' : 'small');
+// The three lines, in the pad's units: the top line, the dashed line and the bottom line. The letters that hang are drawn higher and a little
+// smaller on the pad so their tails stay on it (TRACE_LETTERS), so their lines stand higher there too, and qvr5Set brings them back to size.
+export const QVR5_LINES = { top: 15, mid: 42, base: 85 };
+export const qvr5Rule = (ch) => (qvr5Size(ch) === 'hangs' ? { top: 13.4, mid: 36, base: 72 } : QVR5_LINES);
+// Writing on lines is named by how it is written and its words: ok:dog; up, down, climb, wide, bump, tail (a hanging letter pulled up on the
+// line) and far (spaces too wide); split1 (a gap after the letter at 1), big1 and tiny0 (a letter the wrong size); upto2 (only the first two are
+// written), blank1 (the letter at 1 is missing), boxes (each letter's box and no letter) and finger (a fingertip in every space).
+const QVR5_HOW = /^(ok|up|down|climb|wide|bump|tail|far|boxes|finger|(?:split|big|tiny|upto|blank)\d):([A-Za-z][A-Za-z .?!]*)$/;
+export const qvr5Of = (show) => { const m = QVR5_HOW.exec(String(show)); if (!m) return null; const [, h, text] = m; const at = /\d$/.test(h) ? Number(h.slice(-1)) : -1; const how = h.replace(/\d$/, '');
+  return at >= text.length || [...text].some((ch) => ch !== ' ' && !TRACE_LETTERS[ch]) ? null : { how, at, text }; };
+// Where every letter stands: each one's scale and shift from its own strokes, the fingertips and the boxes, and how wide it all is.
+export function qvr5Set(show) {
+  const o = qvr5Of(show); if (!o) return null; const { how, at, text } = o; const items = []; const spaces = []; let x = 12; const L = QVR5_LINES;
+  [...text].forEach((ch, i) => {
+    if (ch === ' ') { const w = how === 'far' ? 150 : 40; spaces.push({ x0: x - 4, x1: x + w - 11 }); x += w; return; }
+    const pts = TRACE_LETTERS[ch].strokes.flat(); const xs = pts.map((p) => p[0]); const ys = pts.map((p) => p[1]); const rule = qvr5Rule(ch); const size = qvr5Size(ch);
+    const k = ((L.base - L.mid) / (rule.base - rule.mid)) * (how === 'big' && i === at ? 1.63 : how === 'tiny' && i === at ? 0.56 : 1);
+    const low = L.base + (Math.max(...ys) - rule.base) * k;
+    const dy = how === 'up' ? -24 : how === 'down' ? 20 : how === 'climb' ? -13 * i : how === 'tail' && size === 'hangs' ? L.base - low : 0;
+    const w = (Math.max(...xs) - Math.min(...xs)) * k;
+    items.push({ ch, i, size, k, dx: x - Math.min(...xs) * k, dy: L.base - rule.base * k + dy, x0: x, x1: x + w, hidden: how === 'boxes' || (how === 'upto' && i >= at) || (how === 'blank' && i === at) });
+    x += w + (how === 'wide' || (how === 'split' && i === at) ? 60 : how === 'bump' ? -7 : 16);
+  });
+  return { ...o, items, spaces, width: Math.round(x - 4 + 8) };
+}
+// How each way of writing is told to a screen reader; the voice never says a tile of writing (choiceSpeaks).
+const QVR5_SAID = { ok: 'on the line', up: 'above the line', down: 'below the line', climb: 'climbing up off the line', wide: 'its letters far apart', bump: 'its letters touching', tail: 'its hanging letter up on the line', far: 'its spaces very wide', split: 'a gap inside it', big: 'one letter too big', tiny: 'one letter too small', upto: 'not finished', blank: 'one letter missing', boxes: 'boxes', finger: 'a fingertip in each space' };
+export const qvr5Said = (raw) => { const o = /^lined:/.test(raw) ? qvr5Of(raw.slice(6)) : null; return o ? `the writing ${o.how === 'boxes' ? '' : `${o.text.replace(/[.?!]$/, '')}, `}${QVR5_SAID[o.how]}` : null; };
+
+// What a word or a sentence to trace asks for, letter by letter, and whether the child's lines are each of them (checkAnswer).
+export const traceTargets = (q) => (q && q.traceKind === 'word' ? (q.traceAt || [...q.answer].map((c, i) => i).filter((i) => q.answer[i] !== ' ')).map((i) => ({ at: i, ch: q.answer[i] })) : q ? [{ at: 0, ch: q.answer }] : []);
+export const traceWordMatches = (q, given) => { const ts = traceTargets(q); return Array.isArray(given) && given.length === ts.length && ts.every((t, k) => traceMatches(t.ch, given[k], 14, { direction: !!q.checkDirection })); };
+
+// The words, each with a picture the app draws. A word's sounds are said as the reading lessons say them (cuh, the apple sound, tuh).
+export const QVR5_WORDS = ['cat', 'sun', 'hen', 'pig', 'bed', 'cup', 'dog', 'bus', 'map', 'net', 'hat', 'fox', 'web', 'box', 'pen', 'bag', 'fan', 'mop', 'nut'];
+const QVR5_TRACED = ['cat', 'sun', 'hen', 'pig', 'bed', 'cup', 'dog', 'bus', 'map', 'net', 'hat', 'fox'];
+const QVR5_VOWEL = { a: 'the apple sound', e: 'the elephant sound', i: 'the igloo sound', o: 'the octopus sound', u: 'the umbrella sound' };
+const QVR5_SOUND = { b: 'buh', c: 'cuh', d: 'duh', f: 'fff', g: 'guh', h: 'huh', m: 'mmm', n: 'nnn', p: 'puh', s: 'sss', t: 'tuh', w: 'wuh', ...QVR5_VOWEL };
+const QVR5_NAMES = ['Meg', 'Ben', 'Sam', 'Kim', 'Deb', 'Max', 'Tom', 'Gil'];   // the names kindergarten's Check my sentence taught
+const QVR5_START = 'Start at the green dot.';
+const qvr5Spaced = (n) => ['start', 'middle', 'end'][n];
+// A question to tap: the answer, the wrong choices with a name and a reason each, and what is shown.
+const qvr5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
+  choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [o.key], explain: o.explain, visual: o.show || null, explainVisual: o.after || null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
+const qvr5Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+const qvr5Lined = (show) => ({ kind: 'lined', show });
+
+// 1. Tall, small and hanging. What each size does, in the lesson's words, and the letters the questions ask (i and j aside, whose dots stand
+// above the dashed line, so a child could fairly call them tall).
+const QVR5_DOES = { small: 'stays small, so it stops at the dashed line.', tall: 'is tall, so it reaches the top line.', hangs: 'hangs, so its tail goes below the bottom line.' };
+const QVR5_KIND = { small: ['Which small letter stays small?', 'acemnorsuvwxz'], tall: ['Which small letter is tall?', 'bdfhkt'], hangs: ['Which small letter hangs below the bottom line?', 'gpqy'] };
+// The ways a word can miss its line.
+const QVR5_OFF = { up: 'floats up above the line. Letters sit right on it.', down: 'sinks down below the line. Letters sit right on it.', climb: 'climbs up like stairs. Every letter sits on the same line.', tail: 'has a letter up too high. Its tail hangs below the line.' };
+// The words a row of boxes is matched with, by shape: T a tall box, s a small one, H one that hangs.
+const QVR5_BOXED = ['dog', 'bag', 'cup', 'sun', 'hat', 'bed', 'net', 'pen', 'hug', 'leg', 'yam', 'map', 'ham', 'bat', 'nut', 'mop', 'pup', 'peg', 'pet', 'get', 'hen', 'ten', 'bus', 'fan', 'cab', 'cap', 'nap', 'pan', 'van', 'web', 'gum', 'men', 'cat', 'tag', 'tub'];
+const qvr5Shape = (w) => [...w].map((c) => ({ tall: 'T', small: 's', hangs: 'H' })[qvr5Size(c)]).join('');
+const QVR5_BOX = { T: 'a tall letter', s: 'a small letter', H: 'a letter that hangs' }; const QVR5_BOXES = { T: 'is tall', s: 'is small', H: 'hangs' };
+
+// 2. Write a word. The ways a word's letters can stand wrong.
+const QVR5_APART = { wide: 'has its letters too far apart, so it is hard to see one word.', bump: 'has letters that bump into each other. Leave a tiny bit of room.', split: 'has a gap inside it, so it looks like two words.', climb: 'climbs up like stairs. Every letter sits on the same line.' };
+
+// 3. Write a sentence. Sentences of three or four short words, and what a finger space can do wrong, each worked out from the sentence itself.
+export const QVR5_SENTENCES = ['The dog ran.', 'We can hop.', 'The pig is big.', 'A bug bit me.', 'The sun is hot.', 'Meg has a net.', 'The fox hid.', 'Kim can jog.', 'Ben has a cup.', 'My cat naps.', 'We had fun.', 'The hen sat.'];
+const QVR5_I = ['run', 'hop', 'dig', 'sit', 'nap', 'hum', 'win', 'jog'];
+const qvr5Gaps = (s) => [...s].map((c, i) => (c === ' ' ? i : -1)).filter((i) => i > 0);
+const QVR5_SPACE = {
+  // A space moved one letter to the left or the right, never leaving an empty word.
+  shift: [(rng, s) => { const g = pick(rng, qvr5Gaps(s)); const moves = [s.slice(0, g - 1) + ' ' + s[g - 1] + s.slice(g + 1), s.slice(0, g) + s[g + 1] + ' ' + s.slice(g + 2)].filter((t) => !/ {2}|^ | [.]/.test(t)); return `ok:${pick(rng, moves)}`; }, 'has a space in the wrong place, so a letter went with the wrong word.'],
+  join: [(rng, s) => { const g = pick(rng, qvr5Gaps(s)); return `ok:${s.slice(0, g)}${s.slice(g + 1)}`; }, 'has two words that touch. A finger space goes between them.'],
+  split: [(rng, s) => { const spots = [...s].map((c, i) => i).filter((i) => i > 0 && /[a-z]/.test(s[i]) && s[i - 1] !== ' '); const g = pick(rng, spots); return `ok:${s.slice(0, g)} ${s.slice(g)}`; }, 'has a space inside a word, so the word fell apart.'],
+  far: [(rng, s) => `far:${s}`, 'has spaces so wide that the words drift apart. One finger is enough.'],
+};
+const QVR5_PARTS = { big: 'The big letter', space: 'A finger space', mark: 'The end mark' };
+const QVR5_FORGOT = {
+  big: [(rng, s) => s[0].toLowerCase() + s.slice(1), 'The first letter is small, so the writer forgot the big letter.', 'is there, at the very start.'],
+  space: [(rng, s) => { const g = pick(rng, qvr5Gaps(s)); return s.slice(0, g) + s.slice(g + 1); }, 'Two words touch, so the writer forgot a finger space.', 'is there after every word.'],
+  mark: [(rng, s) => s.slice(0, -1), 'There is no dot at the end, so the writer forgot the end mark.', 'is there, right after the last word.'],
+};
+const QVR5_MARKS = { '.': ['Tap the period at the end.', 'A period ends a sentence that tells.', ['The dog ran.', 'We can hop.', 'The sun is hot.', 'The hen sat.']],
+  '?': [`Trace the question mark at the end. ${QVR5_START}`, 'A question mark ends a sentence that asks.', ['Can we hop?', 'Is it hot?', 'Did Kim win?', 'Can Ben jog?']],
+  '!': [`Trace the exclamation point at the end. ${QVR5_START}`, 'An exclamation point ends a sentence with a strong feeling.', ['We did it!', 'Look at me!', 'I got a fox!', 'It is a bug!']] };
+
+// 4. Write your answer. Scenes an animal and a place make (the jot pictures), with each one's color as it is drawn.
+const QVR5_COLOR = { frog: 'green', cat: 'orange', dog: 'brown', duck: 'yellow', bear: 'brown', log: 'brown', box: 'brown', table: 'brown' };
+const QVR5_SCENES = [['frog', 'on', 'log'], ['frog', 'in', 'log'], ['cat', 'on', 'box'], ['cat', 'under', 'table'], ['dog', 'by', 'box'], ['dog', 'under', 'table'], ['duck', 'in', 'box'], ['duck', 'by', 'log'], ['bear', 'by', 'table'], ['bear', 'on', 'log'], ['frog', 'by', 'box'], ['duck', 'on', 'table']];
+const QVR5_ASKS = {
+  where: { q: ([w]) => `Where is the ${w}?`, wants: 'asks for a place', gets: 'tells the place', right: 'place', wrong: ['color', 'other'] },
+  color: { q: ([w]) => `What color is the ${w}?`, wants: 'asks for a color', gets: 'tells the color', right: 'color', wrong: ['place', 'other'] },
+  who: { q: ([, r, t]) => `Who is ${r} the ${t}?`, wants: 'asks who is there', gets: 'tells who', right: 'place', wrong: ['color', 'other'] },
+};
+const QVR5_TELLS = { place: ([w, r, t]) => `The ${w} is ${r} the ${t}.`, color: ([w]) => `The ${w} is ${QVR5_COLOR[w]}.`, other: ([, , t]) => `The ${t} is ${QVR5_COLOR[t]}.` };
+const qvr5Tells = (kind, [w, , t]) => ({ place: `tells where the ${w} is`, color: `tells what color the ${w} is`, other: `is all about the ${t}` })[kind];
+const qvr5Scene = ([w, r, t]) => ({ kind: 'jot', show: `at.${w}.${r}.${t}` });
+// A question whose answer is one short word the child can write.
+const QVR5_RIDDLES = [['What says moo?', 'cow'], ['What lays eggs?', 'hen'], ['What do you wear on your head?', 'hat'], ['What do you drink from?', 'cup'], ['What do you sleep in at night?', 'bed'], ['What is hot and bright in the sky?', 'sun'], ['What do you write with?', 'pen'], ['What do you catch fish in?', 'net'], ['What says woof?', 'dog'], ['What does a spider make?', 'web']];
+// A question, its answer in four words, and the words mixed up.
+const QVR5_MIXED = [['What color is the pig?', 'The pig is pink.'], ['What can the fox do?', 'The fox can dig.'], ['Who can hop?', 'My frog can hop.'], ['What does Ben have?', 'Ben has a map.'], ['What is hot?', 'The sun is hot.'], ['How is the hen?', 'The hen is wet.'], ['What can Meg do?', 'Meg can swim fast.'], ['Where is the cat?', 'It is in bed.'], ['What did Kim see?', 'Kim saw a bug.'], ['Who has the bag?', 'Sam has the bag.']];
+// A question, the words that start its answer, the question's own first words, another thing's start, and a start with a word the question
+// never said, with that other thing and that word.
+const QVR5_STARTS = [['Where is the hen?', 'The hen is', 'Where is the', 'The barn is', 'The hen can', 'barn', 'can'], ['What can the frog do?', 'The frog can', 'What can the', 'The pond can', 'The frog is', 'pond', 'is'], ['Where are the socks?', 'The socks are', 'Where are the', 'The shoes are', 'The socks can', 'shoes', 'can'],
+  ['What color is the bus?', 'The bus is', 'What color is', 'The road is', 'The bus has', 'road', 'has'], ['When will the bus come?', 'The bus will', 'When will the', 'The train will', 'The bus is', 'train', 'is'], ['Why is the baby sad?', 'The baby is', 'Why is the', 'The toy is', 'The baby can', 'toy', 'can'],
+  ['What is the dog doing?', 'The dog is', 'What is the', 'The bone is', 'The dog has', 'bone', 'has'], ['Where was the key?', 'The key was', 'Where was the', 'The door was', 'The key can', 'door', 'can'], ['How big is the box?', 'The box is', 'How big is', 'The lid is', 'The box has', 'lid', 'has'], ['Where can the fish swim?', 'The fish can', 'Where can the', 'The boat can', 'The fish has', 'boat', 'has']];
+const qvr5Word = (o) => ({ type: 'trace', traceKind: 'word', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, choices: [], answer: o.answer, ...(o.at ? { traceAt: o.at } : null), ...(o.icon ? { traceIcon: o.icon } : null), aboutWords: [o.key], explain: o.explain, visual: null, explainVisual: null });
+Object.assign(GENERATORS, {
+  // A letter on the lines, two of each size.
+  'qvr5-line-trace': (rng) => { const L = pick(rng, ['a', 's', 'h', 'k', 'g', 'p']);
+    return { type: 'trace', ruled: true, story: null, prompt: `Trace the small letter ${L}. ${QVR5_START}`, choices: [], answer: L, explain: `Small ${L} ${QVR5_DOES[qvr5Size(L)]}`, visual: null, explainVisual: null }; },
+  'qvr5-line-kind': (rng) => { const size = pick(rng, ['small', 'tall', 'hangs']); const [prompt, letters] = QVR5_KIND[size]; const answer = pick(rng, letters);
+    return qvr5Ask(rng, { prompt, answer, key: `size ${size} ${answer}`, explain: `Small ${answer} ${QVR5_DOES[size]}`, after: qvr5Lined(`ok:${answer}`), wrong: Object.keys(QVR5_KIND).filter((s) => s !== size).map((s) => { const c = pick(rng, QVR5_KIND[s][1]); return [c, `Small ${c}`, QVR5_DOES[s]]; }) }); },
+  'qvr5-line-sits': (rng) => { const w = pick(rng, QVR5_WORDS); const hangs = [...w].some((c) => qvr5Size(c) === 'hangs'); const off = hangs ? ['tail', pick(rng, ['up', 'down', 'climb'])] : qvr5Some(rng, ['up', 'down', 'climb'], 2);
+    return qvr5Ask(rng, { story: `All of these say ${w}.`, listen: 'Look at each one.', prompt: 'Which word sits right on the line?', answer: `lined:ok:${w}`, key: `sits ${w}`, explain: `Every letter of ${w} sits on the bottom line.`, wrong: off.map((h) => [`lined:${h}:${w}`, 'That one', QVR5_OFF[h]]) }); },
+  'qvr5-line-size': (rng) => { const w = pick(rng, QVR5_WORDS.filter((x) => /[acemnorsuvwxzbdh]/.test(x))); const spots = [...w].map((c, i) => [i, 'acemnorsuvwxz'.includes(c) ? 'big' : 'bdh'.includes(c) ? 'tiny' : null]).filter((x) => x[1]); const [at, how] = pick(rng, spots); const c = w[at];
+    return qvr5Ask(rng, { story: `This says ${w}.`, listen: 'Look at each letter.', prompt: 'Which letter is the wrong size?', show: qvr5Lined(`${how}${at}:${w}`), answer: c, key: `wrong size ${w}`, explain: how === 'big' ? `Small ${c} is too big. It should stop at the dashed line.` : `Small ${c} is too little. It should reach the top line.`,
+      wrong: [...w].filter((x) => x !== c).map((x) => [x, `Small ${x}`, { small: 'is small and stops at the dashed line, just right.', tall: 'is tall and reaches the top line, just right.', hangs: 'hangs below the bottom line, just right.' }[qvr5Size(x)]]) }); },
+  // The two wrong words miss the boxes in different places where they can, so all three boxes have to be read.
+  'qvr5-line-shape': (rng) => { const off = (a, b) => [0, 1, 2].filter((i) => qvr5Shape(a)[i] !== qvr5Shape(b)[i]); const w = pick(rng, QVR5_BOXED); const near = shuffle(rng, QVR5_BOXED.filter((x) => off(w, x).length === 1)); const one = near[0]; const two = near.find((x) => off(w, x)[0] !== off(w, one)[0]) || near[1];
+    return qvr5Ask(rng, { prompt: 'Which word fits these boxes?', show: qvr5Lined(`boxes:${w}`), answer: `print:${w}`, key: `boxes ${qvr5Shape(w)}`, explain: `The boxes and the letters match, from the first one to the last.`, after: qvr5Lined(`ok:${w}`),
+      wrong: [one, two].map((x) => { const i = off(w, x)[0]; return [`print:${x}`, 'That word', `has ${QVR5_BOX[qvr5Shape(x)[i]]} at the ${qvr5Spaced(i)}, and the ${['first', 'middle', 'last'][i]} box ${QVR5_BOXES[qvr5Shape(w)[i]]}.`]; }) }); },
+
+  'qvr5-word-trace': (rng) => { const w = pick(rng, QVR5_TRACED); return qvr5Word({ prompt: `Trace the word ${w}. ${QVR5_START}`, answer: w, icon: w, key: `write ${w}`, explain: `You wrote ${w}! Its letters are close together, all on one line.` }); },
+  'qvr5-word-well': (rng) => { const w = pick(rng, QVR5_WORDS); return qvr5Ask(rng, { story: `All of these say ${w}.`, listen: 'Look at each one.', prompt: 'Which word is written well?', answer: `lined:ok:${w}`, key: `well ${w}`, explain: `The letters of ${w} are close, not touching, and all on one line.`,
+    wrong: qvr5Some(rng, ['wide', 'bump', `split${pick(rng, [0, 1])}`, 'climb'], 2).map((h) => [`lined:${h}:${w}`, 'That one', QVR5_APART[h.replace(/\d/, '')]]) }); },
+  'qvr5-word-missing': (rng) => { const w = pick(rng, QVR5_WORDS); const at = pick(rng, [0, 1, 2]); return qvr5Word({ story: `This should say ${w}.`, listen: 'Listen. One letter is missing.', prompt: `Trace the letter that is missing. ${QVR5_START}`, answer: w, at: [at], icon: w, key: `missing ${at} ${w}`, explain: `The missing letter is ${w[at]}. Now it says ${w}.` }); },
+  // The letter that comes next. A wrong one is a letter of the word from another place, or one the word does not have.
+  'qvr5-word-next': (rng) => { const w = pick(rng, QVR5_WORDS); const n = pick(rng, [1, 2]); const other = n === 1 ? pick(rng, 'aeiou'.replace(w[1], '')) : pick(rng, [...'bdgmnpst'].filter((c) => !w.includes(c)));
+    const place = n === 1 ? [w[2], `Small ${w[2]}`, `comes at the end of ${w}, and there is a sound before it.`] : [w[0], `Small ${w[0]}`, `is there already, at the start of ${w}.`];
+    return qvr5Ask(rng, { story: `Somebody is writing ${w}.`, listen: 'Listen, and look at the writing.', prompt: 'Which letter comes next?', show: { kind: 'pair', a: { kind: 'icon', name: w }, b: qvr5Lined(`upto${n}:${w}`) }, answer: w[n], key: `next ${n} ${w}`, explain: `Say ${w} slowly. Next comes ${w[n] === 'x' ? 'the sound at the end of six' : QVR5_SOUND[w[n]]}, so write ${w[n]}.`,
+      wrong: [place, [other, `Small ${other}`, `says ${QVR5_SOUND[other]}. Say ${w} slowly, and listen to its ${n === 1 ? 'middle' : 'end'}.`]] }); },
+  'qvr5-word-name': (rng) => { const w = pick(rng, QVR5_NAMES); return qvr5Word({ story: `This is the name ${w}.`, listen: 'Listen to the name.', prompt: `Trace the big letter that starts it. ${QVR5_START}`, answer: w, at: [0], key: `name ${w}`, explain: `${w} is a name, so it starts with a big letter.` }); },
+
+  'qvr5-sent-trace': (rng) => { const v = pick(rng, QVR5_I); return qvr5Word({ story: `This says, I ${v}.`, prompt: `Trace the sentence. ${QVR5_START}`, answer: `I ${v}.`, key: `sentence ${v}`, explain: 'You wrote a whole sentence, with a big letter, a finger space and a period!' }); },
+  'qvr5-sent-space': (rng) => { const s = pick(rng, QVR5_SENTENCES); const two = qvr5Some(rng, Object.keys(QVR5_SPACE), 2).map((k) => [`lined:${QVR5_SPACE[k][0](rng, s)}`, 'That one', QVR5_SPACE[k][1]]);
+    return qvr5Ask(rng, { story: `This should say, ${s}`, listen: 'Look at each line.', prompt: 'Which one has its spaces right?', answer: `lined:ok:${s}`, key: `spaces ${s}`, explain: 'There is one finger space after each word, and none inside a word.', wrong: two }); },
+  'qvr5-sent-forgot': (rng) => { const s = pick(rng, QVR5_SENTENCES); const k = pick(rng, Object.keys(QVR5_FORGOT)); return qvr5Ask(rng, { story: `This should say, ${s}`, listen: 'Look at this sentence.', prompt: 'What did the writer forget?', show: qvr5Lined(`ok:${QVR5_FORGOT[k][0](rng, s)}`), answer: QVR5_PARTS[k], key: `forgot ${k} ${s}`, explain: QVR5_FORGOT[k][1], after: qvr5Lined(`ok:${s}`),
+    wrong: Object.keys(QVR5_PARTS).filter((x) => x !== k).map((x) => [QVR5_PARTS[x], QVR5_PARTS[x], QVR5_FORGOT[x][2]]) }); },
+  'qvr5-sent-big': (rng) => { const s = pick(rng, QVR5_SENTENCES); return qvr5Word({ story: `This should say, ${s}`, listen: 'Listen. The first letter is missing.', prompt: `Trace the big letter that starts it. ${QVR5_START}`, answer: s, at: [0], key: `big ${s}`, explain: 'Every sentence starts with a big letter.' }); },
+  'qvr5-sent-mark': (rng) => { const m = pick(rng, Object.keys(QVR5_MARKS)); const [prompt, explain, all] = QVR5_MARKS[m]; const s = pick(rng, all); return qvr5Word({ story: `This says, ${s}`, prompt, answer: s, at: [s.length - 1], key: `mark ${s}`, explain }); },
+
+  'qvr5-ans-trace': (rng) => { const [q, w] = pick(rng, QVR5_RIDDLES); return qvr5Word({ story: q, prompt: `The answer is ${w}. Trace it. ${QVR5_START}`, answer: w, icon: w, key: `riddle ${w}`, explain: `You wrote your answer in one word, ${w}!` }); },
+  // A color is asked for half the time, so the longest sentence, which is always the one that tells a place, is right only half the time.
+  'qvr5-ans-which': (rng) => { const k = pick(rng, ['color', 'color', 'where', 'who']); const s = pick(rng, QVR5_SCENES); const a = QVR5_ASKS[k];
+    return qvr5Ask(rng, { story: a.q(s), prompt: 'Which sentence answers the question?', heard: true, show: qvr5Scene(s), answer: QVR5_TELLS[a.right](s), key: `answers ${k} ${s[0]} ${s[2]}`, explain: `The question ${a.wants}, and that sentence ${a.gets}.`, wrong: a.wrong.map((t) => [QVR5_TELLS[t](s), 'That sentence', `${qvr5Tells(t, s)}, and the question ${a.wants}.`]) }); },
+  // Yes half the time, whether the sentence tells a place or a color, so the sentence alone answers nothing.
+  'qvr5-ans-does': (rng) => { const k = pick(rng, ['color', 'color', 'where', 'who']); const s = pick(rng, QVR5_SCENES); const a = QVR5_ASKS[k]; const yes = rng() < 0.5; const t = yes ? a.right : a.wrong[0];
+    return qvr5Ask(rng, { story: `${a.q(s)} ${QVR5_TELLS[t](s)}`, prompt: 'Does that answer the question?', show: qvr5Scene(s), fixed: ['Yes', 'No'], answer: yes ? 'Yes' : 'No', key: `does ${k} ${s[0]} ${s[2]}`, explain: yes ? `Yes. The question ${a.wants}, and the sentence ${a.gets}.` : `No. The question ${a.wants}, and the sentence ${qvr5Tells(t, s)}.`,
+      wrong: [yes ? ['No', 'The question', `${a.wants}, and the sentence ${k === 'who' ? `names the ${s[0]}` : qvr5Tells(t, s)}.`] : ['Yes', 'The question', `${a.wants}, but the sentence ${qvr5Tells(t, s)}.`]] }); },
+  'qvr5-ans-order': (rng) => { const [q, s] = pick(rng, QVR5_MIXED); const steps = s.split(' ').map((w) => `print:${w}`); let items = shuffle(rng, steps); if (items.every((x, i) => x === steps[i])) items = [...steps].reverse();
+    return { type: 'order', pick: steps.length, story: `${q} ${s}`, printedStory: 'Listen to a question and its answer.', prompt: 'Put the words of the answer in order.', items, choices: items, answer: steps.join(' | '), aboutWords: [`order ${s}`], explain: 'The big letter goes first, and the word with the period goes last.', visual: null, explainVisual: { kind: 'print', text: s } }; },
+  'qvr5-ans-start': (rng) => { const [q, a, again, other, verb, thing, word] = pick(rng, QVR5_STARTS); const all = [[`print:${again}`, 'That one', 'starts asking the question all over again. An answer tells.'], [`print:${other}`, 'That one', `starts with the ${thing}, and the question never said ${thing}.`], [`print:${verb}`, 'That one', `has the word ${word} in it, and the question never said ${word}.`]];
+    return qvr5Ask(rng, { story: `Somebody asks, ${q}`, listen: 'Listen to the question.', prompt: 'Which words start the answer?', show: { kind: 'print', text: q }, answer: `print:${a}`, key: `start ${a} ${q}`, explain: `Turn the question's words around, and you have a start.`, wrong: qvr5Some(rng, all, 2) }); },
 });
 // ---------- Pass QR, engineer L2 (qr2): kindergarten's letter sounds, in four lessons ----------
 // In plain terms: Letter sounds, More letter sounds, The last letter sounds and Vowel sounds. Pre-K 4 taught every letter's sound beside
@@ -69908,6 +70107,8 @@ export function describeChoice(choice, q = null) {
   const trueSaid = qubSaid(raw); if (trueSaid) return trueSaid;
   // Kindergarten's first writing lessons (pass QU, engineer C): an animal doing something, a place, a child, or a thing, said by qucSaid.
   const jotSaid = qucSaid(raw); if (jotSaid) return jotSaid;
+  // Writing on lines (pass QV, engineer R5): the words and how they stand, said by qvr5Said.
+  const linedSaid = qvr5Said(raw); if (linedSaid) return linedSaid;
   // A poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D), said by qudSaid.
   const verseSaid = qudSaid(raw); if (verseSaid) return verseSaid;
   // A child's own drawings, plain and with a part added (pass QU, engineer E), said by queSaid.
@@ -84003,6 +84204,8 @@ export function recentPrompts(events, moduleId, rounds = 2) {
 // Decides whether a typed or tapped answer is right.
 export function checkAnswer(question, given) {
   if (question.type === 'trace') {
+    // A word or a sentence is right when every letter of it is (pass QV): one list of lines a letter, in order.
+    if (question.traceKind === 'word') { try { return traceWordMatches(question, typeof given === 'string' ? JSON.parse(given) : given); } catch (e) { return false; } }
     try { return traceMatches(question.answer, typeof given === 'string' ? JSON.parse(given) : given, 14, { direction: !!question.checkDirection }); } catch (e) { return false; }
   }
   if (given === null || given === undefined) return false;

@@ -12690,6 +12690,8 @@ STORIES['moving-every-day'] = {
     '[excited] It was only a little piece, but he could make more. He danced while Grandma warmed the soup. After lunch he stretched up tall, and he hopped the hall again.',
     '[warmly] At bedtime Dunstan counted his pieces on his fingers. [in a small, quick voice] I did not do it all at once, he told Grandma. I did it in pieces!',
     '[slowly, warmly] You do not have to do it all at once! Little pieces add up. A rainy day does not have to be a sitting day.',
+  ],
+};
 // George Washington's story (pass QT, writer WR2). Mortimer hums everywhere, and his grandma reads him one of the 110 rules a boy
 // copied by hand long ago, the lesson's own rule on humming. He decides the boy grew up to be nobody at all; then the book shows a
 // general and a president, and he says the find himself, from the quarter on the table: it is the same face, a boy, next a general,
@@ -12848,6 +12850,549 @@ STORIES['lines-shapes-and-colors'] = {
 };
 // End of pass QR (writer WL2), stories.
 // End of pass QQ (writer WQ).
+// Pass QU (writer WR3), stories: begin.
+// A story on the train (who-and-where-k, pass QU, writer WR3): on a train, a girl is sure her uncle's story is about the fox who came first, until she counts on her fingers what the fox and the snail each did. Olympia is a one-off of this story.
+STORIES['who-and-where-k'] = {
+  about: 'a train ride, an uncle\'s story of a fox and a snail, and a count on five fingers of who did the most',
+  more: [{ serial: 'S4968', after: 1, alt: 'A snail climbing a bean pole beside a garden gate, a fox trotting away down the lane' }, { serial: 'S4969', after: 3, alt: 'The girl on the train seat holding up one finger and frowning at it' }, { serial: 'S4970', after: 4, alt: 'The girl holding her whole hand up, all five fingers spread, her eyes wide' }, { serial: 'S4971', after: 5, alt: 'The uncle grinning at the girl on the train, her hand still up' }],
+  title: 'A story on the train', art: 'S4967', cast: [],
+  alt: 'A girl leaning on her uncle on a train seat, hills going by in the window',
+  words: [
+    'The train rocked along, and Olympia leaned on her uncle. Here is a story, said Uncle. A fox trotted past a garden gate.',
+    'By the gate, a snail was climbing a bean pole. She slid back down. She climbed again, and again, and again.',
+    'Uncle stopped there. Who is it mostly about? he asked. The fox, said Olympia. He came first, and he is bigger.',
+    'But Olympia frowned. She held up one finger for the fox, since he only trotted past.',
+    'Then she counted for the snail, one finger for each thing the snail did. Climbing, sliding, climbing, climbing, climbing. Her whole hand was up!',
+    'It is mostly about the snail, said Olympia. The fox came first, but only for a moment, and the snail never gives up. Uncle grinned, and the train hummed on.',
+    'The one it is mostly about is the main character. What she does tells you what she is like.',
+  ],
+  audio: [
+    '[warmly] The train rocked along, and Olympia leaned on her uncle. [in a deep, slow voice] Here is a story, said Uncle. A fox trotted past a garden gate.',
+    '[in a deep, slow voice] By the gate, a snail was climbing a bean pole. She slid back down. She climbed again, and again, and again.',
+    '[calmly] Uncle stopped there. [in a deep, slow voice] Who is it mostly about? he asked. [in a quick, sure voice] The fox, said Olympia. He came first, and he is bigger.',
+    '[pause] [curious] But Olympia frowned. She held up one finger for the fox, since he only trotted past.',
+    '[slowly] Then she counted for the snail, one finger for each thing the snail did. Climbing, sliding, climbing, climbing, climbing. [surprised] Her whole hand was up!',
+    '[in a quick, sure voice] It is mostly about the snail, said Olympia. The fox came first, but only for a moment, and the snail never gives up. [warmly] Uncle grinned, and the train hummed on.',
+    '[slowly, warmly] The one it is mostly about is the main character. What she does tells you what she is like.',
+  ],
+};
+// The chain that would not hang (trouble-and-fix-k, pass QU, writer WR3): a boy's paper chain falls off the hall wall, more tape is a try that does not work, and from the floor he sees the bare birthday table. Tadeo is a one-off of this story.
+STORIES['trouble-and-fix-k'] = {
+  about: 'a paper chain for Grandma\'s birthday that kept falling off the wall, more tape that did not help, and a new place for it',
+  more: [{ serial: 'S4973', after: 1, alt: 'The paper chain in a heap on the hall floor, the boy looking down at it' }, { serial: 'S4974', after: 2, alt: 'The boy pressing a strip of tape onto a loop of the chain, a roll of tape beside him' }, { serial: 'S4975', after: 4, alt: 'The boy sitting on the hall floor, looking through a doorway at a long bare table with one plate on it' }, { serial: 'S4976', after: 5, alt: 'The paper chain lying down the middle of the long table, the grandma clapping beside the boy' }],
+  title: 'The chain that would not hang', art: 'S4972', cast: [],
+  alt: 'A dad taping a paper chain high across a hall while a boy holds its other end',
+  words: [
+    'Grandma was coming at noon, and Tadeo had made a paper chain for her birthday. Dad taped it high across the hall while Tadeo held the other end.',
+    'Down it came, with a soft swish. That is the trouble, said Tadeo. My chain fell down.',
+    'So they used more tape, with a strip on every single loop. The chain hung for one breath, and then it slid to the floor again.',
+    'More tape was a try, said Dad. A try that did not work yet, said Tadeo, and he sat down beside the chain to think.',
+    'From the floor, he could see into the kitchen. The long table was bare, with nothing on it but Grandma\'s plate.',
+    'It does not have to hang, said Tadeo. He laid the chain down the middle of the table, like a bright paper road. Grandma clapped when she saw it.',
+    'A try is an idea that did not work yet. A fix can be something new!',
+  ],
+  audio: [
+    '[warmly] Grandma was coming at noon, and Tadeo had made a paper chain for her birthday. [proud] Dad taped it high across the hall while Tadeo held the other end.',
+    '[surprised] Down it came, with a soft swish. [in a small, firm voice] That is the trouble, said Tadeo. My chain fell down.',
+    '[calmly] So they used more tape, with a strip on every single loop. [sadly] The chain hung for one breath, and then it slid to the floor again.',
+    '[in a low, easy voice] More tape was a try, said Dad. [in a small, firm voice] A try that did not work yet, said Tadeo, and he sat down beside the chain to think.',
+    '[pause] [curious] From the floor, he could see into the kitchen. The long table was bare, with nothing on it but Grandma\'s plate.',
+    '[in a small, firm voice] It does not have to hang, said Tadeo. [delighted] He laid the chain down the middle of the table, like a bright paper road. [warmly] Grandma clapped when she saw it.',
+    '[slowly, warmly] A try is an idea that did not work yet. A fix can be something new!',
+  ],
+};
+// Three parts of a morning (find-the-proof, pass QU, writer WR3): outside her uncle's bike shop a girl says the mail carrier is careful, and when he asks how she knows she points first to the blue cap, which is true and shows nothing. Ngozi is a one-off of this story.
+STORIES['find-the-proof'] = {
+  about: 'a mail carrier, a blue cap, a wave, a stop at the curb, and which of the three shows that she is careful',
+  more: [{ serial: 'S4978', after: 1, alt: 'A mail carrier in a blue cap waving as she walks along the sidewalk' }, { serial: 'S4979', after: 2, alt: 'The uncle bending down to ask, the girl pointing to the top of her own head' }, { serial: 'S4980', after: 3, alt: 'The girl frowning and tapping the step with one finger, her uncle waiting in the doorway' }, { serial: 'S4981', after: 5, alt: 'The mail carrier standing still at the curb and looking down the street, the girl grinning on the step behind her' }],
+  title: 'Three parts of a morning', art: 'S4977', cast: [],
+  alt: 'A girl on the front step of a bike shop, her uncle in the doorway beside one bike',
+  words: [
+    'Ngozi sat on the front step of her uncle\'s bike shop. The mail carrier is careful, said Ngozi. How do you know? asked Uncle.',
+    'Ngozi thought about the morning, and she told it in three parts. The mail carrier wore a blue cap. She waved at the shop. She stopped at the curb, and looked, and listened first.',
+    'Which part shows that she is careful? asked Uncle. The blue cap, said Ngozi, because I saw it first.',
+    'Then Ngozi frowned. Anybody can put on a blue cap, she said. She went back over her three parts, one at a time, and tapped the step for each.',
+    'It is the last part! said Ngozi. She stopped, and looked, and listened first, so that part is the proof.',
+    'And the cap? asked Uncle. The cap is true, said Ngozi, but it does not show that she is careful. Just then the mail carrier came back up the street and stopped at the curb, and Ngozi grinned.',
+    'How do we know? We go back to the part that shows it. That part is the proof.',
+  ],
+  audio: [
+    '[warmly] Ngozi sat on the front step of her uncle\'s bike shop. [in a clear, quick voice] The mail carrier is careful, said Ngozi. [in a rumbly, kind voice] How do you know? asked Uncle.',
+    '[calmly] Ngozi thought about the morning, and she told it in three parts. The mail carrier wore a blue cap. She waved at the shop. She stopped at the curb, and looked, and listened first.',
+    '[in a rumbly, kind voice] Which part shows that she is careful? asked Uncle. [in a clear, quick voice] The blue cap, said Ngozi, because I saw it first.',
+    '[pause] [curious] Then Ngozi frowned. [in a clear, quick voice] Anybody can put on a blue cap, she said. [slowly] She went back over her three parts, one at a time, and tapped the step for each.',
+    '[in a clear, quick voice] It is the last part! said Ngozi. She stopped, and looked, and listened first, so that part is the proof.',
+    '[in a rumbly, kind voice] And the cap? asked Uncle. [in a clear, quick voice] The cap is true, said Ngozi, but it does not show that she is careful. [warmly] Just then the mail carrier came back up the street and stopped at the curb, and Ngozi grinned.',
+    '[slowly, warmly] How do we know? We go back to the part that shows it. That part is the proof.',
+  ],
+};
+// A page for Nehal (a-true-book, pass QU, writer WR3): a girl draws a true page about her bicycle, with three words at the bottom, and her little cousin cannot find the bell; bigger words do not help, and she finds what a label needs. Folasade is a one-off of this story, and Nehal is her cousin.
+STORIES['a-true-book'] = {
+  about: 'a true page about a bicycle, three words at the bottom of it, and a little cousin who could not tell which word went with which part',
+  more: [{ serial: 'S4983', after: 1, alt: 'The girl holding her page up for her little cousin, three small scribbles along the bottom of it' }, { serial: 'S4984', after: 2, alt: 'The little cousin with one finger on the seat of the drawn bicycle' }, { serial: 'S4985', after: 4, alt: 'The girl looking at the bell on her real bicycle, her page in her hand' }, { serial: 'S4986', after: 5, alt: 'The cousin following a line with his finger up to the bell in the drawing, the girl smiling beside him' }],
+  title: 'A page for Nehal', art: 'S4982', cast: [],
+  alt: 'A girl on a garage floor drawing a big bicycle on a sheet of paper, her real bicycle standing beside her',
+  words: [
+    'Folasade was making a true page about her bicycle for her little cousin. On the garage floor, she drew the bicycle big, right in the middle of the paper.',
+    'Mom helped her write three words at the bottom, and they said wheel, seat and bell. Folasade held the page up for her cousin Nehal.',
+    'Which one is the bell? asked Nehal. He put his finger on the seat.',
+    'So Folasade and Mom wrote the three words again, much bigger this time. Nehal looked at the big words, and his finger went back to the seat.',
+    'Folasade looked from the word at the bottom to the bell at the top. They were far apart, and nothing joined them. The word needs a way to get there, she said.',
+    'She drew a line from each word to its own part. Then she read one word to Nehal, and his finger followed its line up to the bell in the drawing. Ding! said Nehal.',
+    'A label names one part, and it has a line.',
+  ],
+  audio: [
+    '[warmly] Folasade was making a true page about her bicycle for her little cousin. [calmly] On the garage floor, she drew the bicycle big, right in the middle of the paper.',
+    '[calmly] Mom helped her write three words at the bottom, and they said wheel, seat and bell. [proud] Folasade held the page up for her cousin Nehal.',
+    '[in a tiny, puzzled voice] Which one is the bell? asked Nehal. [calmly] He put his finger on the seat.',
+    '[calmly] So Folasade and Mom wrote the three words again, much bigger this time. [sadly] Nehal looked at the big words, and his finger went back to the seat.',
+    '[pause] [curious] Folasade looked from the word at the bottom to the bell at the top. They were far apart, and nothing joined them. [in a bright, steady voice] The word needs a way to get there, she said.',
+    '[delighted] She drew a line from each word to its own part. Then she read one word to Nehal, and his finger followed its line up to the bell in the drawing. [in a tiny, puzzled voice] Ding! said Nehal.',
+    '[slowly, warmly] A label names one part, and it has a line.',
+  ],
+};
+// The sign on the stoop (why-they-wrote-it, pass QU, writer WR3): a boy's sign asks the big kids on the stoop to be quiet, and nothing changes when he makes it bigger; he reads it as they would and finds that it never says why. Winthrop is a one-off of this story.
+STORIES['why-they-wrote-it'] = {
+  about: 'a napping baby by an open window, a ball on the stoop, and a sign that asked for quiet and never said why',
+  more: [{ serial: 'S4988', after: 1, alt: 'The boy taping a paper sign to the rail of the stoop' }, { serial: 'S4989', after: 3, alt: 'The boy sitting on the top step with his chin in his hands, looking at his sign' }, { serial: 'S4990', after: 4, alt: 'The boy drawing a sleeping baby on his sign, his dad kneeling beside him' }, { serial: 'S4991', after: 5, alt: 'A big kid tiptoeing past the stoop with a thumbs up, the boy smiling beside his sign and his dad' }],
+  title: 'The sign on the stoop', art: 'S4987', cast: [],
+  alt: 'A boy and his dad at an open front window beside a napping baby, two big kids with a ball on the stoop outside',
+  words: [
+    'Winthrop\'s baby sister napped by the open front window. Out on the stoop, two big kids bounced a ball, thump, thump, thump.',
+    'So Winthrop made a sign, and Dad helped him with the letters. It said, Please be quiet. Winthrop taped it to the rail of the stoop, where nobody could miss it.',
+    'The big kids read the sign and shrugged, and the ball went thump again. Winthrop made the same words bigger, and nothing changed.',
+    'He sat on the top step and read his sign the way a big kid would. Please be quiet, but why? My sign never tells them why, said Winthrop.',
+    'One more line, Dad! he said. Together they wrote, My baby sister is sleeping by this window. Winthrop drew her under the words.',
+    'The big kids read it. They looked up at the window, and then they whispered. They took the ball to the far end of the yard. One of them tiptoed back past the stoop and gave Winthrop a thumbs up.',
+    'An author who asks you to do something should tell you why. That is the reason.',
+  ],
+  audio: [
+    '[warmly] Winthrop\'s baby sister napped by the open front window. [calmly] Out on the stoop, two big kids bounced a ball, thump, thump, thump.',
+    '[calmly] So Winthrop made a sign, and Dad helped him with the letters. It said, Please be quiet. Winthrop taped it to the rail of the stoop, where nobody could miss it.',
+    '[sadly] The big kids read the sign and shrugged, and the ball went thump again. [calmly] Winthrop made the same words bigger, and nothing changed.',
+    '[pause] [curious] He sat on the top step and read his sign the way a big kid would. Please be quiet, but why? [in a soft, sure voice] My sign never tells them why, said Winthrop.',
+    '[in a soft, sure voice] One more line, Dad! he said. [calmly] Together they wrote, My baby sister is sleeping by this window. [warmly] Winthrop drew her under the words.',
+    '[gently] The big kids read it. They looked up at the window, and then they whispered. They took the ball to the far end of the yard. [delighted] One of them tiptoed back past the stoop and gave Winthrop a thumbs up.',
+    '[slowly, warmly] An author who asks you to do something should tell you why. That is the reason.',
+  ],
+};
+// The card with two sides (put-it-together, pass QU, writer WR3): a boy hunts for a surprise in his grandpa's greenhouse with a card whose words tell where and whose drawing tells which, and neither side is enough alone. Masaru is a one-off of this story.
+STORIES['put-it-together'] = {
+  about: 'a birthday surprise hidden in a greenhouse, a card with words on one side and a drawing on the other, and two doors with pots beside them',
+  more: [{ serial: 'S4993', after: 1, alt: 'The boy lifting a plain clay pot beside the front door of the greenhouse, nothing under it' }, { serial: 'S4994', after: 2, alt: 'The boy beside four plain pots in a row by the back door, one pot tipped in his hands' }, { serial: 'S4995', after: 4, alt: 'The boy holding the card flat at eye level and peeking at its two sides' }, { serial: 'S4996', after: 5, alt: 'The boy lifting a small striped pot on a low shelf, a red trowel with a ribbon under it' }],
+  title: 'The card with two sides', art: 'S4992', cast: [],
+  alt: 'A grandpa handing a card to a boy inside a greenhouse full of green plants',
+  words: [
+    'Grandpa had hidden a birthday surprise in his greenhouse. He gave Masaru a card with words on one side and a little drawing on the other.',
+    'The words say, Look under the pot by the door, read Grandpa. Masaru ran to the front door and lifted the pot beside it. Nothing!',
+    'The greenhouse had a back door too, with four pots in a row on the ground. Masaru tipped every one of them, and all he found was four damp circles.',
+    'The words were no help now. He turned the card over and looked at the drawing, which showed a pot with stripes. Stripes cannot tell me where, said Masaru.',
+    'He held the card flat and peeked at one side, and then at the other. The words tell me where, he said, and the picture tells me which. I have to put the two parts together!',
+    'By the door, and striped. On a low shelf beside the back door sat one small pot with stripes. Under it lay a new red trowel with a ribbon on it.',
+    'Each part tells you something different. Now put two parts together.',
+  ],
+  audio: [
+    '[warmly] Grandpa had hidden a birthday surprise in his greenhouse. [calmly] He gave Masaru a card with words on one side and a little drawing on the other.',
+    '[in a creaky, merry voice] The words say, Look under the pot by the door, read Grandpa. [excited] Masaru ran to the front door and lifted the pot beside it. [surprised] Nothing!',
+    '[calmly] The greenhouse had a back door too, with four pots in a row on the ground. Masaru tipped every one of them, and all he found was four damp circles.',
+    '[sadly] The words were no help now. He turned the card over and looked at the drawing, which showed a pot with stripes. [in a low, careful voice] Stripes cannot tell me where, said Masaru.',
+    '[pause] [curious] He held the card flat and peeked at one side, and then at the other. [in a low, careful voice] The words tell me where, he said, and the picture tells me which. I have to put the two parts together!',
+    '[excited] By the door, and striped. On a low shelf beside the back door sat one small pot with stripes. [delighted] Under it lay a new red trowel with a ribbon on it.',
+    '[slowly, warmly] Each part tells you something different. Now put two parts together.',
+  ],
+};
+// Too much dog (rhyme-and-beat, pass QU, writer WR3): a girl jumps rope to her own rhyme of two strong beats a line, her cousin asks for a bigger dog, and the long line trips her; she taps it on her knees and counts six. Rhiannon is a one-off of this story, and Kjell is her cousin.
+STORIES['rhyme-and-beat'] = {
+  about: 'a long jump rope in the driveway, a rhyme about a frog, and a second line that grew until two feet could not find where to land',
+  more: [{ serial: 'S4998', after: 2, alt: 'The cousin sitting on the grass beside the driveway, calling out with one hand by his mouth' }, { serial: 'S4999', after: 3, alt: 'The girl sitting on the driveway with the rope around her ankles, looking surprised' }, { serial: 'S5000', after: 4, alt: 'The girl sitting with the rope beside her, tapping both hands on her knees' }, { serial: 'S5001', after: 5, alt: 'The girl jumping high over the rope again, her dad and her grandma smiling as they turn it' }],
+  title: 'Too much dog', art: 'S4997', cast: [],
+  alt: 'A girl jumping over a long rope that her dad and her grandma turn in a driveway',
+  words: [
+    'Dad and Grandma turned the long rope in the driveway, and Rhiannon jumped. She had made up her own rhyme for it. A frog on a log is calling a dog!',
+    'Her feet came down on frog and log, and then on calling and dog. The rope sailed under every one.',
+    'Make the dog bigger, called her cousin Kjell from the grass. So Rhiannon sang, is calling a big brown wet muddy dog!',
+    'Her feet did not know when to land. The rope caught her ankles, and she sat down on the driveway with a bump.',
+    'Rhiannon tapped the new line on her knees, one tap for each strong beat. Calling, big, brown, wet, muddy, dog. Six taps, she said, and my first line has only two!',
+    'The rope does not count my words, said Rhiannon. It counts my strong beats. She took words out until two taps were left, and then she jumped her rhyme ten times over.',
+    'So we do not count the words. We count the strong beats.',
+  ],
+  audio: [
+    '[warmly] Dad and Grandma turned the long rope in the driveway, and Rhiannon jumped. She had made up her own rhyme for it. [in a bouncy, bright voice] A frog on a log is calling a dog!',
+    '[calmly] Her feet came down on frog and log, and then on calling and dog. [happily] The rope sailed under every one.',
+    '[in a slow, teasing voice] Make the dog bigger, called her cousin Kjell from the grass. [in a bouncy, bright voice] So Rhiannon sang, is calling a big brown wet muddy dog!',
+    '[surprised] Her feet did not know when to land. The rope caught her ankles, and she sat down on the driveway with a bump.',
+    '[pause] [curious] Rhiannon tapped the new line on her knees, one tap for each strong beat. Calling, big, brown, wet, muddy, dog. [in a bouncy, bright voice] Six taps, she said, and my first line has only two!',
+    '[in a bouncy, bright voice] The rope does not count my words, said Rhiannon. It counts my strong beats. [delighted] She took words out until two taps were left, and then she jumped her rhyme ten times over.',
+    '[slowly, warmly] So we do not count the words. We count the strong beats.',
+  ],
+};
+// Two boats on a rainy day (picture-in-your-mind, pass QU, writer WR3): a sister and a brother each draw the boat of their grandma's one sentence, and one sail is red and one green; she says the words again and finds that both drawings hold every word. Solveig is a one-off of this story, and Oswald is her brother.
+STORIES['picture-in-your-mind'] = {
+  about: 'a rainy day in a hammock, one sentence about a boat, and two drawings of it that did not match',
+  more: [{ serial: 'S5003', after: 1, alt: 'The girl and her brother each drawing a boat on a paper of their own with crayons' }, { serial: 'S5004', after: 2, alt: 'Two drawings of a tall boat side by side, one sail with red stripes and one sail with green stripes' }, { serial: 'S5005', after: 4, alt: 'The girl touching one drawing of a boat with one finger, her lips moving' }, { serial: 'S5006', after: 6, alt: 'Both drawings of the boat taped to the porch wall, side by side, the girl and her brother looking up at them' }],
+  title: 'Two boats on a rainy day', art: 'S5002', cast: [],
+  alt: 'A girl and her brother in a hammock on a porch in the rain, their grandma in a chair beside them',
+  words: [
+    'Rain drummed on the porch roof, and Solveig and her brother Oswald swung in the hammock. Once there was a tall boat with a striped sail on calm water, said Grandma.',
+    'Then Grandma went in to answer the telephone. Solveig and Oswald each drew the boat on a paper of their own.',
+    'The two boats did not match. Solveig\'s sail had red stripes, and Oswald\'s sail had green ones. Yours is wrong, said Oswald.',
+    'No, yours is, said Solveig. They would ask Grandma which sail was right, just as soon as she came back.',
+    'But Solveig said Grandma\'s words again, very slowly. Tall, striped, calm. She touched each drawing three times, once for every word.',
+    'Both boats are tall, she said. Both sails have stripes, and both have calm water. Grandma never said a color, so my mind picked red and yours picked green.',
+    'Oswald looked at the two papers for a long time. Then nobody is wrong, he said. They taped both boats to the porch wall, side by side.',
+    'The author\'s words painted it. Nobody showed you, so your mind drew it!',
+  ],
+  audio: [
+    '[warmly] Rain drummed on the porch roof, and Solveig and her brother Oswald swung in the hammock. [in a soft, crackly voice] Once there was a tall boat with a striped sail on calm water, said Grandma.',
+    '[calmly] Then Grandma went in to answer the telephone. [happily] Solveig and Oswald each drew the boat on a paper of their own.',
+    '[surprised] The two boats did not match. Solveig\'s sail had red stripes, and Oswald\'s sail had green ones. [in a loud, flat voice] Yours is wrong, said Oswald.',
+    '[in a light, quick voice] No, yours is, said Solveig. [calmly] They would ask Grandma which sail was right, just as soon as she came back.',
+    '[pause] [curious] But Solveig said Grandma\'s words again, very slowly. Tall, striped, calm. She touched each drawing three times, once for every word.',
+    '[in a light, quick voice] Both boats are tall, she said. Both sails have stripes, and both have calm water. Grandma never said a color, so my mind picked red and yours picked green.',
+    '[warmly] Oswald looked at the two papers for a long time. [in a loud, flat voice] Then nobody is wrong, he said. [delighted] They taped both boats to the porch wall, side by side.',
+    '[slowly, warmly] The author\'s words painted it. Nobody showed you, so your mind drew it!',
+  ],
+};
+// Just a walk (what-the-story-teaches, pass QU, writer WR3): a boy says the story of Hare and Tortoise is just a walk, and the next day he gives up on the long laces of his bowling shoes, until he thinks of somebody slow who went on step by step. Bogdan is a one-off of this story.
+STORIES['what-the-story-teaches'] = {
+  about: 'the old story of Hare and Tortoise at bedtime, a pair of bowling shoes with long laces the next day, and a boy who wanted to give up',
+  more: [{ serial: 'S5008', after: 1, alt: 'The boy on a bench at the bowling alley holding a bowling shoe with long white laces, his grandpa beside him' }, { serial: 'S5009', after: 2, alt: 'The boy scowling down at a knot in the laces of the shoe on his foot, his grandpa beside him' }, { serial: 'S5010', after: 3, alt: 'The grandpa reaching down toward the laces, the boy pulling his foot back and looking far away' }, { serial: 'S5011', after: 4, alt: 'The boy pointing at a floppy bow on his bowling shoe, his grandpa smiling' }],
+  title: 'Just a walk', art: 'S5007', cast: [],
+  alt: 'A dad on the edge of a bed telling a story to a boy under a blanket',
+  words: [
+    'At bedtime, Dad told the old story of Hare and Tortoise. Fast Hare took a nap, and slow Tortoise got there first. That story is just a walk, said Bogdan.',
+    'The next day, Grandpa took him bowling. The bowling shoes had long white laces, and Bogdan wanted to tie them all by himself.',
+    'He made a loop, and it fell open. He pulled hard, and he got a knot instead of a bow. I give up, said Bogdan. You do it, Grandpa.',
+    'I can do that, said Grandpa, and he reached down. But Bogdan pulled his foot back. He was thinking of somebody slow, who went on, step by step by step.',
+    'Wait, said Bogdan. I am Tortoise! He crossed the laces, and made one loop, and went around it, and pushed the lace through. It was a floppy bow, and it was all his own.',
+    'That story was not just a walk, he told Grandpa. It teaches me to keep trying. Then they went to pick out a big green bowling ball together.',
+    'What does this story teach? Keep trying. It is for someone who wants to give up.',
+  ],
+  audio: [
+    '[warmly] At bedtime, Dad told the old story of Hare and Tortoise. Fast Hare took a nap, and slow Tortoise got there first. [in a gruff little voice] That story is just a walk, said Bogdan.',
+    '[calmly] The next day, Grandpa took him bowling. The bowling shoes had long white laces, and Bogdan wanted to tie them all by himself.',
+    '[sadly] He made a loop, and it fell open. He pulled hard, and he got a knot instead of a bow. [in a gruff little voice] I give up, said Bogdan. You do it, Grandpa.',
+    '[in a slow, easy voice] I can do that, said Grandpa, and he reached down. [pause] [curious] But Bogdan pulled his foot back. He was thinking of somebody slow, who went on, step by step by step.',
+    '[in a gruff little voice] Wait, said Bogdan. I am Tortoise! [slowly] He crossed the laces, and made one loop, and went around it, and pushed the lace through. [delighted] It was a floppy bow, and it was all his own.',
+    '[in a gruff little voice] That story was not just a walk, he told Grandpa. It teaches me to keep trying. [warmly] Then they went to pick out a big green bowling ball together.',
+    '[slowly, warmly] What does this story teach? Keep trying. It is for someone who wants to give up.',
+  ],
+};
+// A cat or a goat (tales-long-told, pass QU, writer WR3): a girl hears the tale of the turnip from her grandma with a cat and from her uncle with a goat, and goes for the book to settle it; there is no book, and she hears what stayed the same. Of the turnip the tale keeps to the lesson, one by one they all pulled; who pulled last is each teller's own. Vasilisa is a one-off of this story.
+STORIES['tales-long-told'] = {
+  about: 'the old tale of the big turnip told twice in one evening, with a cat at the end of one telling and a goat at the end of the other',
+  more: [{ serial: 'S5013', after: 1, alt: 'The uncle telling the tale at the supper table, both his fists pulling on a rope that is not there' }, { serial: 'S5014', after: 3, alt: 'The girl in front of a shelf of books with empty hands, her grandma beside her' }, { serial: 'S5015', after: 4, alt: 'The girl sitting very still on the quilt, one finger on her lips' }, { serial: 'S5016', after: 5, alt: 'The girl kneeling up on the quilt and telling the tale, her grandma and her uncle laughing' }],
+  title: 'A cat or a goat', art: 'S5012', cast: [],
+  alt: 'A grandma telling a tale to a girl on a big bed with a patchwork quilt',
+  words: [
+    'On the big quilt, Grandma told the old tale of the turnip. They pulled, one by one, said Grandma, and last of all came a little cat.',
+    'After supper, Uncle told the tale too. They pulled, one by one, said Uncle, and last of all came a goat.',
+    'That is wrong, said Vasilisa. It was a cat. Uncle and Grandma only smiled at her, so she went to find the book and settle it.',
+    'There was no turnip book on any shelf in the house. It is a folktale, said Grandma. Long ago, people told it out loud, and my own grandma told it to me.',
+    'Vasilisa sat very still on the quilt. A cat, and then a goat. But one part had been just the same both times.',
+    'One by one, they all pulled, she said. That part comes back again and again, so I can tell it too! She knelt up on the quilt, and in her telling, last of all came her baby brother.',
+    'Long ago, people told it out loud. The same thing comes back again and again, and that makes it easy to tell.',
+  ],
+  audio: [
+    '[warmly] On the big quilt, Grandma told the old tale of the turnip. [in a soft, sing-song voice] They pulled, one by one, said Grandma, and last of all came a little cat.',
+    '[calmly] After supper, Uncle told the tale too. [in a booming, jolly voice] They pulled, one by one, said Uncle, and last of all came a goat.',
+    '[in a small, serious voice] That is wrong, said Vasilisa. It was a cat. [calmly] Uncle and Grandma only smiled at her, so she went to find the book and settle it.',
+    '[sadly] There was no turnip book on any shelf in the house. [in a soft, sing-song voice] It is a folktale, said Grandma. Long ago, people told it out loud, and my own grandma told it to me.',
+    '[pause] [curious] Vasilisa sat very still on the quilt. A cat, and then a goat. But one part had been just the same both times.',
+    '[in a small, serious voice] One by one, they all pulled, she said. That part comes back again and again, so I can tell it too! [delighted] She knelt up on the quilt, and in her telling, last of all came her baby brother.',
+    '[slowly, warmly] Long ago, people told it out loud. The same thing comes back again and again, and that makes it easy to tell.',
+  ],
+};
+// Which boy was it? (who-says-it, pass QU, writer WR3): a boy tells his grandpa on the telephone how a boy lost his cap, the way a storybook would, and Grandpa asks which boy; saying it louder does not help, and he finds the word that means him. Yohannes is a one-off of this story.
+STORIES['who-says-it'] = {
+  about: 'a red cap lost and found at the market, a telephone call to Grandpa, and a story told so grandly that Grandpa could not tell whose it was',
+  more: [{ serial: 'S5018', after: 1, alt: 'The boy and his mom on a bench at the market, his mom holding out a telephone to him' }, { serial: 'S5019', after: 2, alt: 'The boy telling his story into the telephone with one arm flung wide, his red cap on his knee' }, { serial: 'S5020', after: 5, alt: 'The boy looking down at the red cap in his two hands, the telephone on the bench beside him' }, { serial: 'S5021', after: 6, alt: 'The boy laughing into the telephone with his red cap on his head, his mom laughing too' }],
+  title: 'Which boy was it?', art: 'S5017', cast: [],
+  alt: 'A flower seller reaching from behind her table of flowers to hand a red cap to a boy, his mom beside him',
+  words: [
+    'At the market, Yohannes lost his red cap. A flower seller found it under her table and gave it back. It was the best thing that happened all day.',
+    'On the bench by the bread stall, Mom called Grandpa and held out the telephone. Yohannes wanted to tell it like a real storybook.',
+    'A boy lost his cap, said Yohannes. He looked everywhere, and a kind lady found it.',
+    'What a story, said Grandpa. Which boy was it, and do I know him?',
+    'The boy lost his cap, said Yohannes, a little louder. Yes, but who is he? asked Grandpa.',
+    'Yohannes looked down at the red cap in his own two hands. Storybooks say he and his, said Yohannes slowly, but this one happened to me.',
+    'Grandpa, I lost my cap, he said. I looked everywhere! Oh, it was you! said Grandpa, and he laughed for a long time.',
+    'The word I means me. Say I and my, and you are telling about you. A storyteller says he and his.',
+  ],
+  audio: [
+    '[warmly] At the market, Yohannes lost his red cap. A flower seller found it under her table and gave it back. [happily] It was the best thing that happened all day.',
+    '[calmly] On the bench by the bread stall, Mom called Grandpa and held out the telephone. Yohannes wanted to tell it like a real storybook.',
+    '[in a big, grand voice] A boy lost his cap, said Yohannes. He looked everywhere, and a kind lady found it.',
+    '[in a far, crackly voice] What a story, said Grandpa. Which boy was it, and do I know him?',
+    '[in a big, grand voice] The boy lost his cap, said Yohannes, a little louder. [in a far, crackly voice] Yes, but who is he? asked Grandpa.',
+    '[pause] [curious] Yohannes looked down at the red cap in his own two hands. [in a big, grand voice] Storybooks say he and his, said Yohannes slowly, but this one happened to me.',
+    '[in a big, grand voice] Grandpa, I lost my cap, he said. I looked everywhere! [in a far, crackly voice] Oh, it was you! said Grandpa, and he laughed for a long time.',
+    '[slowly, warmly] The word I means me. Say I and my, and you are telling about you. A storyteller says he and his.',
+  ],
+};
+// Bear and the umbrella (before-during-after-k, pass QU, writer WR3): a boy guesses from a cover that it will rain on Bear, the page says the sun shone all day, and he will not guess again, until the next picture gives him a new guess. Zephyr is a one-off of this story.
+STORIES['before-during-after-k'] = {
+  about: 'a bookmobile, a cover with a bear and a big umbrella, a guess about rain, and a day in the book with no rain at all',
+  more: [{ serial: 'S5023', after: 1, alt: 'The boy and his grandma sitting on the step of the bookmobile, the book opening in her lap' }, { serial: 'S5024', after: 3, alt: 'The boy frowning with his hands over his ears, his grandma beside him with the open book' }, { serial: 'S5025', after: 4, alt: 'A page of the book where the bear turns the umbrella upside down beside the water, the grandma\'s thumb on the page' }, { serial: 'S5026', after: 5, alt: 'The boy pointing at a page where the bear sits in the umbrella and floats down the river' }],
+  title: 'Bear and the umbrella', art: 'S5022', cast: [],
+  alt: 'A boy beside a bookmobile holding a book whose cover shows a bear with a big umbrella, his grandma behind him',
+  words: [
+    'The bookmobile parked by the playground every Thursday. Zephyr picked a book with a bear on its cover, and the bear held a big umbrella.',
+    'I guess it will rain on Bear, said Zephyr. He and Grandma sat down on the bookmobile step, and she opened the book.',
+    'The sun shone all day long, read Grandma, and Bear carried his umbrella down to the river.',
+    'No rain at all! Zephyr\'s guess was wrong, and his ears went hot. I am not guessing any more, he said.',
+    'Grandma waited with her thumb on the page. Zephyr peeked at the picture. Bear had turned the umbrella upside down beside the water.',
+    'Wait, I can change my guess, said Zephyr. I guess Bear will ride in it, like a boat! Grandma turned the page. There sat Bear in his umbrella, floating down the river.',
+    'So what about our guess? Change it! That is good thinking, and not a mistake.',
+  ],
+  audio: [
+    '[warmly] The bookmobile parked by the playground every Thursday. [excited] Zephyr picked a book with a bear on its cover, and the bear held a big umbrella.',
+    '[in a bright, bold voice] I guess it will rain on Bear, said Zephyr. [calmly] He and Grandma sat down on the bookmobile step, and she opened the book.',
+    '[in a soft, even voice] The sun shone all day long, read Grandma, and Bear carried his umbrella down to the river.',
+    '[sadly] No rain at all! Zephyr\'s guess was wrong, and his ears went hot. [in a bright, bold voice] I am not guessing any more, he said.',
+    '[pause] [curious] Grandma waited with her thumb on the page. Zephyr peeked at the picture. Bear had turned the umbrella upside down beside the water.',
+    '[in a bright, bold voice] Wait, I can change my guess, said Zephyr. I guess Bear will ride in it, like a boat! [calmly] Grandma turned the page. [delighted] There sat Bear in his umbrella, floating down the river.',
+    '[slowly, warmly] So what about our guess? Change it! That is good thinking, and not a mistake.',
+  ],
+};
+// A mouse and a giant (same-story-or-not, pass QU, writer WR3): two cousins trade stories in a blanket tent, and a tiny mouse in a puddle and a huge giant on a mountain seem to share nothing, until the lead goes through both again and hears the same kind of trouble. Peregrine is a one-off of this story, and Guillermo is his cousin.
+STORIES['same-story-or-not'] = {
+  about: 'two cousins in a blanket tent, a story about a mouse and a story about a giant, and what the two stories shared',
+  more: [{ serial: 'S5028', after: 1, alt: 'A giant on a mountain top scratching his head beside a cart with one wheel off' }, { serial: 'S5029', after: 3, alt: 'The two cousins on their backs in the tent, looking up at the blanket roof' }, { serial: 'S5030', after: 4, alt: 'The lead boy sitting up fast in the tent, the blanket shaking over his head' }, { serial: 'S5031', after: 6, alt: 'The cousin holding up the two open sides of his jacket to show its broken zipper, both boys laughing' }],
+  title: 'A mouse and a giant', art: 'S5027', cast: [],
+  alt: 'Two cousins inside a blanket tent, one flashlight between them',
+  words: [
+    'Inside the blanket tent, Peregrine and his cousin Guillermo traded stories by flashlight. Mine has a mouse, said Peregrine, and her little boat broke in the middle of a puddle.',
+    'Mine has a giant, said Guillermo, and the wheel broke off his cart on top of a mountain.',
+    'Peregrine thought the two stories were as different as stories could be. A mouse is tiny and a giant is huge, he said, and a puddle is not a mountain.',
+    'Then nothing is the same, said Guillermo. They lay on their backs and looked up at the blanket roof.',
+    'Peregrine went through both stories again in his head. A boat, and then a cart. He sat up so fast that the whole tent shook.',
+    'Something broke in both! he said. The boat broke, and the wheel broke, so it is the same kind of trouble.',
+    'And my zipper broke today, said Guillermo. That made three, and one of them was real.',
+    'Two stories can have the same kind of trouble. Something broke in both.',
+  ],
+  audio: [
+    '[warmly] Inside the blanket tent, Peregrine and his cousin Guillermo traded stories by flashlight. [in a breathy, eager voice] Mine has a mouse, said Peregrine, and her little boat broke in the middle of a puddle.',
+    '[in a loud, jolly voice] Mine has a giant, said Guillermo, and the wheel broke off his cart on top of a mountain.',
+    '[calmly] Peregrine thought the two stories were as different as stories could be. [in a breathy, eager voice] A mouse is tiny and a giant is huge, he said, and a puddle is not a mountain.',
+    '[in a loud, jolly voice] Then nothing is the same, said Guillermo. [calmly] They lay on their backs and looked up at the blanket roof.',
+    '[pause] [curious] Peregrine went through both stories again in his head. A boat, and then a cart. He sat up so fast that the whole tent shook.',
+    '[in a breathy, eager voice] Something broke in both! he said. The boat broke, and the wheel broke, so it is the same kind of trouble.',
+    '[in a loud, jolly voice] And my zipper broke today, said Guillermo. [delighted] That made three, and one of them was real.',
+    '[slowly, warmly] Two stories can have the same kind of trouble. Something broke in both.',
+  ],
+};
+// The big washer (who-and-does, pass QU, writer WR3): at the laundromat a girl runs to her dad and says only the big washer, twice, the second time louder, and he only nods; she finds that she said who and never said what it does. Hildegard is a one-off of this story.
+STORIES['who-and-does'] = {
+  about: 'a laundromat, a dad folding towels, and a girl who ran to him twice with only half of what she had to say',
+  more: [{ serial: 'S5038', after: 1, alt: 'The girl tugging her dad\'s sleeve at the table and pointing back at the big washer' }, { serial: 'S5039', after: 3, alt: 'The dad smiling and reaching for a towel, the girl beside him with her mouth wide open' }, { serial: 'S5040', after: 4, alt: 'The girl standing still with her mouth open and one finger in the air, her dad folding behind her' }, { serial: 'S5041', after: 5, alt: 'A puddle creeping across the floor from the big washer toward a sock basket, the dad letting a towel drop' }],
+  title: 'The big washer', art: 'S5037', cast: [],
+  alt: 'A girl on the floor by a big washer watching the clothes go around, her dad folding towels at a long table',
+  words: [
+    'At the laundromat, Dad folded towels at the long table. Hildegard sat on the floor by the big washer and watched their socks go around.',
+    'Then she saw something that Dad could not see from the table, and she ran to him. The big washer! said Hildegard.',
+    'Yes, it is a very big washer, said Dad, and he folded another towel.',
+    'The big washer! said Hildegard again, as loud as she could. Dad nodded and smiled, and he reached for the next towel.',
+    'Hildegard stopped with her mouth still open. She had said who it was, two times, and she had never said what it did.',
+    'The big washer leaks! she said. Dad dropped the towel. A puddle was creeping across the floor toward the sock basket.',
+    'Dad told the helper at the desk, who came with a mop. Next time, just say leaks, said Dad. No, said Hildegard. It needs both parts.',
+    'A sentence has two parts, a part that says who and a part that says what they do.',
+  ],
+  audio: [
+    '[warmly] At the laundromat, Dad folded towels at the long table. [calmly] Hildegard sat on the floor by the big washer and watched their socks go around.',
+    '[surprised] Then she saw something that Dad could not see from the table, and she ran to him. [in a high, hurried voice] The big washer! said Hildegard.',
+    '[in a calm, sleepy voice] Yes, it is a very big washer, said Dad, and he folded another towel.',
+    '[in a high, hurried voice] The big washer! said Hildegard again, as loud as she could. [calmly] Dad nodded and smiled, and he reached for the next towel.',
+    '[pause] [curious] Hildegard stopped with her mouth still open. She had said who it was, two times, and she had never said what it did.',
+    '[in a high, hurried voice] The big washer leaks! she said. [surprised] Dad dropped the towel. A puddle was creeping across the floor toward the sock basket.',
+    '[warmly] Dad told the helper at the desk, who came with a mop. [in a calm, sleepy voice] Next time, just say leaks, said Dad. [in a high, hurried voice] No, said Hildegard. It needs both parts.',
+    '[slowly, warmly] A sentence has two parts, a part that says who and a part that says what they do.',
+  ],
+};
+// A whale for Grandma (little-words-big-jobs, pass QU, writer WR3): at the post office a boy says his envelope is from Grandma, and the clerk slides it back to him, twice; he thinks of where its trip starts and where it ends, and changes one little word. Jarvis is a one-off of this story.
+STORIES['little-words-big-jobs'] = {
+  about: 'a drawing of a whale in a big envelope, a post office counter, and one little word that kept sending the envelope back',
+  more: [{ serial: 'S5043', after: 1, alt: 'The mom bending down to the boy at the counter, the clerk waiting with the envelope in front of him' }, { serial: 'S5044', after: 2, alt: 'The clerk sliding the envelope back across the counter to the boy, who looks surprised' }, { serial: 'S5045', after: 3, alt: 'The boy with one finger on the envelope, looking up as he thinks' }, { serial: 'S5046', after: 5, alt: 'The clerk stamping the envelope beside a mail bin, the boy and his mom smiling' }],
+  title: 'A whale for Grandma', art: 'S5042', cast: [],
+  alt: 'A boy holding a big envelope up to a post office counter, his mom beside him and a clerk behind the counter',
+  words: [
+    'Jarvis had drawn a whale for Grandma, who lived far away. At the post office, Mom let him hand the big envelope over the counter all by himself.',
+    'Tell the clerk who it is for, said Mom. It is from Grandma, said Jarvis.',
+    'The clerk smiled and slid the envelope right back across the counter to him. Jarvis pushed it over again and said the same words, slowly this time. Back it came.',
+    'Jarvis put one finger on the envelope and thought about its trip. It would start here, with him. It would end far away, at Grandma\'s door.',
+    'From means it is going away from somebody, he said. It is going away from me! So it is from me, and it goes to Grandma.',
+    'This time the clerk stamped the envelope with a thump and dropped it into the mail bin. One little word, said Mom. And a whole new trip, said Jarvis.',
+    'Change one little word, and the whole picture is different. From means it is going away.',
+  ],
+  audio: [
+    '[warmly] Jarvis had drawn a whale for Grandma, who lived far away. [proud] At the post office, Mom let him hand the big envelope over the counter all by himself.',
+    '[in a kind, even voice] Tell the clerk who it is for, said Mom. [in a clear, careful voice] It is from Grandma, said Jarvis.',
+    '[surprised] The clerk smiled and slid the envelope right back across the counter to him. [calmly] Jarvis pushed it over again and said the same words, slowly this time. Back it came.',
+    '[pause] [curious] Jarvis put one finger on the envelope and thought about its trip. It would start here, with him. It would end far away, at Grandma\'s door.',
+    '[in a clear, careful voice] From means it is going away from somebody, he said. It is going away from me! So it is from me, and it goes to Grandma.',
+    '[delighted] This time the clerk stamped the envelope with a thump and dropped it into the mail bin. [in a kind, even voice] One little word, said Mom. [in a clear, careful voice] And a whole new trip, said Jarvis.',
+    '[slowly, warmly] Change one little word, and the whole picture is different. From means it is going away.',
+  ],
+};
+// Do you sell huts? (check-my-sentence, pass QU, writer WR3): a girl's sign should say My hat shop, and her uncle reads My hut shop; she tells everybody what it says, and checks its start and its end, and only when she checks the sounds does she find the letter that is not there. Zipporah is a one-off of this story.
+STORIES['check-my-sentence'] = {
+  about: 'a table of paper hats at a craft fair, a sign written all alone, and an uncle who read it out loud just as it was written',
+  more: [{ serial: 'S5048', after: 1, alt: 'The uncle bending down to read the sign with his eyebrows up, the girl behind her table' }, { serial: 'S5049', after: 2, alt: 'The girl slumped at her table of paper hats with her chin on her fist' }, { serial: 'S5050', after: 4, alt: 'The girl leaning over her sign with one finger on it and her mouth open in surprise' }, { serial: 'S5051', after: 5, alt: 'The uncle wearing a paper hat and bowing, the girl laughing behind her table' }],
+  title: 'Do you sell huts?', art: 'S5047', cast: [],
+  alt: 'A girl behind a small table of paper hats at a craft fair, a paper sign on the table turned away from us',
+  words: [
+    'At the craft fair in the town hall, Zipporah had a table of her own. She sold paper hats, and she had written the sign all by herself.',
+    'She meant it to say, My hat shop. My hut shop? read Uncle. Do you sell little huts here?',
+    'It says hat, said Zipporah, and she said so to every person who stopped. By lunch she was tired of saying it, and she slumped down at her table.',
+    'So she read her sign again, the way a writer does. The start had its big letter, and the end had its period. Nothing is wrong with it, said Zipporah.',
+    'Last, she checked the sounds. She said hat as slowly as she could, and touched one letter on the sign for each sound. The apple sound in the middle had no letter at all!',
+    'My word is missing a letter, she said, and she squeezed it in. My hat shop, read Uncle. One hat, please! Zipporah was glad that he had asked about the huts.',
+    'Last, check the sounds. Finding a mistake just means you looked!',
+  ],
+  audio: [
+    '[warmly] At the craft fair in the town hall, Zipporah had a table of her own. She sold paper hats, and she had written the sign all by herself.',
+    '[calmly] She meant it to say, My hat shop. [in a slow, friendly voice] My hut shop? read Uncle. Do you sell little huts here?',
+    '[in a quick, peppery voice] It says hat, said Zipporah, and she said so to every person who stopped. [sadly] By lunch she was tired of saying it, and she slumped down at her table.',
+    '[calmly] So she read her sign again, the way a writer does. The start had its big letter, and the end had its period. [in a quick, peppery voice] Nothing is wrong with it, said Zipporah.',
+    '[pause] [curious] Last, she checked the sounds. She said hat as slowly as she could, and touched one letter on the sign for each sound. [surprised] The apple sound in the middle had no letter at all!',
+    '[in a quick, peppery voice] My word is missing a letter, she said, and she squeezed it in. [in a slow, friendly voice] My hat shop, read Uncle. One hat, please! [warmly] Zipporah was glad that he had asked about the huts.',
+    '[slowly, warmly] Last, check the sounds. Finding a mistake just means you looked!',
+  ],
+};
+// A whole, whole lot (what-i-liked, pass QU, writer WR3): after a puppet show a girl says she liked the dragon a whole lot, and her big sister says that only tells how much; saying it bigger does not help, and she shuts her eyes and finds her reason in the show. Yevgenia is a one-off of this story, and Orsolya is her big sister.
+STORIES['what-i-liked'] = {
+  about: 'two sisters after a puppet show in the park, a song, a dragon, and a little sister who could only say how much she liked him',
+  more: [{ serial: 'S5053', after: 1, alt: 'The little sister holding her arms out like the wings of a dragon, her big sister beside her on the grass' }, { serial: 'S5054', after: 3, alt: 'The big sister shrugging with both hands up, the little sister frowning at her' }, { serial: 'S5055', after: 4, alt: 'On a little puppet stage, a dragon puppet holding one wing over a small mouse puppet while rain falls' }, { serial: 'S5056', after: 6, alt: 'The grandpa with one hand on each sister\'s shoulder, both sisters smiling' }],
+  title: 'A whole, whole lot', art: 'S5052', cast: [],
+  alt: 'Two sisters walking across the grass with their grandpa, a small puppet stage behind them in the park',
+  words: [
+    'The puppet show in the park was over, and Yevgenia and her big sister Orsolya walked back across the grass with Grandpa.',
+    'I liked the song at the end, said Orsolya. I liked the dragon, said Yevgenia, and the dragon was the best of all.',
+    'Why? asked Orsolya. Because I liked him a whole lot, said Yevgenia.',
+    'That only tells how much, said Orsolya. Yevgenia said it again, with a whole, whole lot. Her sister just shrugged.',
+    'Yevgenia shut her eyes and saw the show again. The rain came down on the little stage. The dragon held out his wing, right over the mouse.',
+    'I liked the dragon, because he kept the mouse dry, said Yevgenia. He did it with his enormous wing!',
+    'That is a real reason, said Orsolya. I still like the song best. Grandpa said that both of them were right, and that nobody had to trade.',
+    'Now say why. That reason comes from the story, so it is a good one.',
+  ],
+  audio: [
+    '[warmly] The puppet show in the park was over, and Yevgenia and her big sister Orsolya walked back across the grass with Grandpa.',
+    '[in a tall, sure voice] I liked the song at the end, said Orsolya. [in a small, hot voice] I liked the dragon, said Yevgenia, and the dragon was the best of all.',
+    '[in a tall, sure voice] Why? asked Orsolya. [in a small, hot voice] Because I liked him a whole lot, said Yevgenia.',
+    '[in a tall, sure voice] That only tells how much, said Orsolya. [sadly] Yevgenia said it again, with a whole, whole lot. Her sister just shrugged.',
+    '[pause] [curious] Yevgenia shut her eyes and saw the show again. The rain came down on the little stage. The dragon held out his wing, right over the mouse.',
+    '[in a small, hot voice] I liked the dragon, because he kept the mouse dry, said Yevgenia. He did it with his enormous wing!',
+    '[in a tall, sure voice] That is a real reason, said Orsolya. I still like the song best. [warmly] Grandpa said that both of them were right, and that nobody had to trade.',
+    '[slowly, warmly] Now say why. That reason comes from the story, so it is a good one.',
+  ],
+};
+// Nothing ever happens to me (plan-my-story, pass QU, writer WR3): a boy at a campground has a true story after all, his boot stuck in the mud, and it comes out with the end in front; he draws three boxes in the dirt with a stick and tells it from them. Thibault is a one-off of this story.
+STORIES['plan-my-story'] = {
+  about: 'a campground where everybody tells a true story after supper, a boy with no story, and a boot that stuck in the mud that morning',
+  more: [{ serial: 'S5058', after: 1, alt: 'The boy pulling at one boot stuck in the mud beside a trail, his aunt holding his hand' }, { serial: 'S5059', after: 3, alt: 'The boy holding a stick and looking down at the smooth dirt beside the picnic table, his aunt at the table' }, { serial: 'S5060', after: 4, alt: 'The boy beside three boxes drawn in the dirt in a row, a boot in the mud in the first, himself hopping on one foot in the middle and a boot popping out in the last' }, { serial: 'S5061', after: 5, alt: 'The boy standing by his three boxes in the dirt and pointing at the first one with his stick, his aunt clapping' }],
+  title: 'Nothing ever happens to me', art: 'S5057', cast: [],
+  alt: 'A boy and his aunt at a picnic table at a campground, one tent behind them',
+  words: [
+    'At the campground, everybody would tell a true story after supper. Nothing ever happens to me, said Thibault.',
+    'What about your boot? asked Aunt. That morning, his boot had stuck fast in the mud by the trail.',
+    'Thibault tried telling it to the picnic table first. My boot popped out, he began. No, first I hopped, and no, wait, first it got stuck! It came out all mixed up, with the end in front.',
+    'He picked up a stick and looked at the smooth dirt beside the picnic table. Then he drew three boxes in a row.',
+    'In the first box he drew a boot in the mud. In the middle box he drew himself, hopping on one foot. In the last box he drew the boot popping out, and his big smile.',
+    'After supper, Thibault pointed to each box in turn. My boot got stuck. I hopped and pulled. It popped out, and I felt so proud!',
+    'Everybody clapped for the boot. And you said nothing ever happens to you, said Aunt.',
+    'Draw the beginning, the middle and the end of something that happened to you, and then tell your story. Little things make good stories, too.',
+  ],
+  audio: [
+    '[warmly] At the campground, everybody would tell a true story after supper. [in a thin, careful voice] Nothing ever happens to me, said Thibault.',
+    '[in a brisk, cheery voice] What about your boot? asked Aunt. [calmly] That morning, his boot had stuck fast in the mud by the trail.',
+    '[calmly] Thibault tried telling it to the picnic table first. [in a thin, careful voice] My boot popped out, he began. No, first I hopped, and no, wait, first it got stuck! [sadly] It came out all mixed up, with the end in front.',
+    '[pause] [curious] He picked up a stick and looked at the smooth dirt beside the picnic table. Then he drew three boxes in a row.',
+    '[slowly] In the first box he drew a boot in the mud. In the middle box he drew himself, hopping on one foot. In the last box he drew the boot popping out, and his big smile.',
+    '[warmly] After supper, Thibault pointed to each box in turn. [in a thin, careful voice] My boot got stuck. I hopped and pulled. It popped out, and I felt so proud!',
+    '[delighted] Everybody clapped for the boot. [in a brisk, cheery voice] And you said nothing ever happens to you, said Aunt.',
+    '[slowly, warmly] Draw the beginning, the middle and the end of something that happened to you, and then tell your story. Little things make good stories, too.',
+  ],
+};
+// The fox on the paper (add-a-little-more, pass QU, writer WR3): a girl tells her uncle the barber that she saw a fox, he asks where, and she says it again, longer and louder; she sees that nothing in it is new, and his question tells her what to add. Ayodele is a one-off of this story.
+STORIES['add-a-little-more'] = {
+  about: 'a barbershop, a drawing of a fox and nothing else, and an uncle whose questions waited with his comb in the air',
+  more: [{ serial: 'S5063', after: 1, alt: 'The uncle snipping with his scissors and looking over at the girl with his eyebrows up' }, { serial: 'S5064', after: 3, alt: 'A sheet of paper with a crayon fox in the middle and nothing else on it' }, { serial: 'S5065', after: 4, alt: 'The girl drawing a row of trash cans beside the fox on her paper' }, { serial: 'S5066', after: 5, alt: 'The girl holding up her drawing of the fox by the trash cans under a moon' }],
+  title: 'The fox on the paper', art: 'S5062', cast: [],
+  alt: 'A girl in a waiting chair at a barbershop with a drawing on her knees, her uncle cutting a customer\'s hair',
+  words: [
+    'Ayodele sat in the waiting chair at her uncle\'s barbershop with a drawing on her knees. I saw a fox, she said.',
+    'A fox! said Uncle, snipping away at a customer\'s hair. Where was it?',
+    'I saw a fox, and I saw it, said Ayodele, a little longer and a little louder. Uncle only waited, with his comb in the air.',
+    'Ayodele looked down at her paper. There was a fox on it, and nothing else. Her words were longer now. Nothing in them was new.',
+    'Your question tells me what to add, said Ayodele. She drew a row of trash cans beside the fox. I saw a fox by the trash cans, she said.',
+    'When was it? asked Uncle. Ayodele drew a moon. Mom and I saw a fox by the trash cans at night, from our window!',
+    'Uncle whistled, because now he could see the whole thing in his mind.',
+    'A question tells you what to add. Now your drawing and your words answer your friend.',
+  ],
+  audio: [
+    '[warmly] Ayodele sat in the waiting chair at her uncle\'s barbershop with a drawing on her knees. [in a proud, ringing voice] I saw a fox, she said.',
+    '[in a smooth, low voice] A fox! said Uncle, snipping away at a customer\'s hair. Where was it?',
+    '[in a proud, ringing voice] I saw a fox, and I saw it, said Ayodele, a little longer and a little louder. [calmly] Uncle only waited, with his comb in the air.',
+    '[pause] [curious] Ayodele looked down at her paper. There was a fox on it, and nothing else. Her words were longer now. Nothing in them was new.',
+    '[in a proud, ringing voice] Your question tells me what to add, said Ayodele. [calmly] She drew a row of trash cans beside the fox. [in a proud, ringing voice] I saw a fox by the trash cans, she said.',
+    '[in a smooth, low voice] When was it? asked Uncle. [delighted] Ayodele drew a moon. [in a proud, ringing voice] Mom and I saw a fox by the trash cans at night, from our window!',
+    '[warmly] Uncle whistled, because now he could see the whole thing in his mind.',
+    '[slowly, warmly] A question tells you what to add. Now your drawing and your words answer your friend.',
+  ],
+};
+// Just what you say (teach-the-steps, pass QU, writer WR3): a girl teaches her grandpa to make a cheese sandwich, he does just what she says, and the cheese lands on the tied bag, twice; she sees that nothing got the bread ready, and gives the steps that come before. Eleni is a one-off of this story.
+STORIES['teach-the-steps'] = {
+  about: 'a grandpa who does only what each step says, a cheese sandwich, and a bag of bread that was still tied shut',
+  more: [{ serial: 'S5068', after: 1, alt: 'One slice of cheese lying on top of the tied bag of bread, the grandpa\'s hand just letting go of it' }, { serial: 'S5069', after: 2, alt: 'The grandpa patting the cheese on the bag, the girl with both hands in the air' }, { serial: 'S5070', after: 3, alt: 'The girl looking closely at the tied bag of bread, her nose near the knot' }, { serial: 'S5071', after: 5, alt: 'A cheese sandwich cut from corner to corner on a plate, the girl and her grandpa each holding one half' }],
+  title: 'Just what you say', art: 'S5067', cast: [],
+  alt: 'A girl at a kitchen table pointing like a teacher, her grandpa across from her with a tied bag of bread and a plate of cheese',
+  words: [
+    'In Grandpa\'s kitchen, Eleni was the teacher today. Tell me the steps for a cheese sandwich, said Grandpa, and I will do just what you say.',
+    'Put the cheese on the bread, said Eleni. Grandpa set a slice of cheese on top of the bread bag, which was still tied shut.',
+    'No! Put the cheese on the bread, said Eleni, louder. Grandpa patted the cheese down on the bag and waited.',
+    'Eleni looked at the bag for a long moment. The bread was still inside it. Her step could not work, because nothing had got the bread ready.',
+    'I left out the steps that come before, she said. First, open the bag, and next, take out two slices. Then put the cheese on one, and last, put the other slice on top.',
+    'Grandpa did every step in order, and this time it worked just fine. A very good sandwich, said Grandpa. He cut it from corner to corner, and they shared it.',
+    'Each step gets things ready for the next one. When the steps are in order, it works just fine.',
+  ],
+  audio: [
+    '[warmly] In Grandpa\'s kitchen, Eleni was the teacher today. [in a merry, rumbling voice] Tell me the steps for a cheese sandwich, said Grandpa, and I will do just what you say.',
+    '[in a crisp, bossy voice] Put the cheese on the bread, said Eleni. [calmly] Grandpa set a slice of cheese on top of the bread bag, which was still tied shut.',
+    '[in a crisp, bossy voice] No! Put the cheese on the bread, said Eleni, louder. [calmly] Grandpa patted the cheese down on the bag and waited.',
+    '[pause] [curious] Eleni looked at the bag for a long moment. The bread was still inside it. Her step could not work, because nothing had got the bread ready.',
+    '[in a crisp, bossy voice] I left out the steps that come before, she said. First, open the bag, and next, take out two slices. Then put the cheese on one, and last, put the other slice on top.',
+    '[delighted] Grandpa did every step in order, and this time it worked just fine. [in a merry, rumbling voice] A very good sandwich, said Grandpa. [warmly] He cut it from corner to corner, and they shared it.',
+    '[slowly, warmly] Each step gets things ready for the next one. When the steps are in order, it works just fine.',
+  ],
+};
+// How a crab holds on (find-out-and-show, pass QU, writer WR3): two cousins tell each other, louder and louder, how a crab holds its food, and nobody wins; the lead sees that they never asked, and they look in a book and at a tide pool with their aunt, make a note in the sand and show the family with their hands. Its one fact, a crab holds its food with two claws, is the lesson's own. Gudrun is a one-off of this story, and Lisbet is her cousin.
+STORIES['find-out-and-show'] = {
+  about: 'two cousins on a beach who each told how a crab holds its food, a book, a tide pool, and a supper with no talking',
+  more: [{ serial: 'S5073', after: 2, alt: 'The lead girl flopped on her back on the sand with her arms out, her cousin and her aunt beside her' }, { serial: 'S5074', after: 3, alt: 'The aunt holding a book open, its page showing a crab with a bit of food in its two claws, the two cousins leaning in' }, { serial: 'S5075', after: 4, alt: 'The aunt and the two cousins crouching beside a tide pool, a small crab in it holding a scrap in its two claws' }, { serial: 'S5076', after: 6, alt: 'The two cousins at a supper table pinching pieces of bread with their hands held like the claws of a crab, their aunt laughing' }],
+  title: 'How a crab holds on', art: 'S5072', cast: [],
+  alt: 'Two cousins face to face on a beach, each with her hands on her hips, their aunt on a towel behind them',
+  words: [
+    'On the beach, Gudrun and her cousin Lisbet could not agree about crabs. A crab holds its food with its mouth, said Lisbet. With its legs, said Gudrun.',
+    'They said it back and forth, louder each time, until both ran out of breath. Nobody had won.',
+    'Gudrun flopped down on the sand. We keep telling, she said, and we never asked. How does a crab hold its food?',
+    'So they looked. Aunt opened her book about the seashore, and the page showed a crab with a bit of food in its two claws.',
+    'That is one answer, said Gudrun, and I want to see it too. Aunt walked them to a tide pool, where they crouched and watched without touching. A small crab picked up a scrap with its two claws.',
+    'Two answers, and they match! said Lisbet. Gudrun made a note in the sand, a tiny drawing of a claw, so they would not forget.',
+    'At supper they showed the family without a word. They held up their hands and pinched their bread like two crabs.',
+    'Ask, look, make a note, and show. One answer is good, and two answers that match are even better.',
+  ],
+  audio: [
+    '[warmly] On the beach, Gudrun and her cousin Lisbet could not agree about crabs. [in a sharp, sure voice] A crab holds its food with its mouth, said Lisbet. [in a low, stubborn voice] With its legs, said Gudrun.',
+    '[calmly] They said it back and forth, louder each time, until both ran out of breath. Nobody had won.',
+    '[pause] [curious] Gudrun flopped down on the sand. [in a low, stubborn voice] We keep telling, she said, and we never asked. How does a crab hold its food?',
+    '[calmly] So they looked. Aunt opened her book about the seashore, and the page showed a crab with a bit of food in its two claws.',
+    '[in a low, stubborn voice] That is one answer, said Gudrun, and I want to see it too. [gently] Aunt walked them to a tide pool, where they crouched and watched without touching. A small crab picked up a scrap with its two claws.',
+    '[in a sharp, sure voice] Two answers, and they match! said Lisbet. [calmly] Gudrun made a note in the sand, a tiny drawing of a claw, so they would not forget.',
+    '[delighted] At supper they showed the family without a word. They held up their hands and pinched their bread like two crabs.',
+    '[slowly, warmly] Ask, look, make a note, and show. One answer is good, and two answers that match are even better.',
+  ],
+};
+// End of pass QU (writer WR3), stories.
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

@@ -1,6 +1,6 @@
 # Story flow audit
 
-Generated 2026-12-25. 136 of 996 stories have at least one paragraph that reads robotic (choppy: three or more sentences in a row of six words or fewer; monotone: four or more sentences in a row within three words of one length; then, then: two sentences in a row starting with Then). A story's closing moral, a short refrain by design, is exempt from the choppy rule, and single-word sentences (a sound, a shout, a beat) do not count toward it. Pre-K 3 to grade 2 are held at zero by a rule test. Grades 3 and up were read by hand on 2026-09-28 (pass FQ): the flags that remain there are deliberate short sentences, lists, dialogue or step sequences, kept on purpose, so a flag from grade 3 up is a prompt to read, not an order to rewrite.
+Generated 2026-12-27. 136 of 1001 stories have at least one paragraph that reads robotic (choppy: three or more sentences in a row of six words or fewer; monotone: four or more sentences in a row within three words of one length; then, then: two sentences in a row starting with Then). A story's closing moral, a short refrain by design, is exempt from the choppy rule, and single-word sentences (a sound, a shout, a beat) do not count toward it. Pre-K 3 to grade 2 are held at zero by a rule test. Grades 3 and up were read by hand on 2026-09-28 (pass FQ): the flags that remain there are deliberate short sentences, lists, dialogue or step sequences, kept on purpose, so a flag from grade 3 up is a prompt to read, not an order to rewrite.
 
 ## By grade
 
@@ -8,7 +8,7 @@ Generated 2026-12-25. 136 of 996 stories have at least one paragraph that reads 
 |---|---|---|---|
 | PK3 | 113 | 0 | 0 |
 | PK4 | 139 | 0 | 0 |
-| K | 140 | 0 | 0 |
+| K | 145 | 0 | 0 |
 | 1 | 39 | 0 | 0 |
 | 2 | 23 | 0 | 0 |
 | 3 | 79 | 27 | 34 |
@@ -213,18 +213,16 @@ Generated 2026-12-25. 136 of 996 stories have at least one paragraph that reads 
 
 ## Even stretches and Then after Then across a paragraph break, early years
 
-59 cross a paragraph break: four sentences in a row of four words or more within three words of one length (monotone), or a Then right after a Then. Smooth one by lengthening or shortening one sentence of the four, or by joining two.
+56 cross a paragraph break: four sentences in a row of four words or more within three words of one length (monotone), or a Then right after a Then. Smooth one by lengthening or shortening one sentence of the four, or by joining two.
 
 | Grade | Kind | Story | Rule | Paragraphs |
 |---|---|---|---|---|
 | K | story | about-bullying | monotone | 3 and 4 of 7 |
 | K | story | about-bullying | monotone | 5 and 6 of 7 |
 | K | long | agriculture-k | monotone | 6 and 7 of 8 |
-| K | story | ask-plan-build | monotone | 3 and 4 of 7 |
 | K | story | beat-and-sound | monotone | 2 and 3 of 6 |
 | K | story | beat-and-sound | monotone | 3 and 4 of 6 |
 | K | story | because-k | monotone | 3 and 4 of 6 |
-| K | story | brushing-teeth | monotone | 5 and 6 of 7 |
 | K | story | coins-k | monotone | 3 and 4 of 7 |
 | K | story | comparing-numbers | monotone | 2 and 3 and 4 of 7 |
 | K | story | do-it-again | monotone | 3 and 4 of 6 |
@@ -242,7 +240,6 @@ Generated 2026-12-25. 136 of 996 stories have at least one paragraph that reads 
 | K | story | our-pledges | monotone | 2 and 3 of 7 |
 | K | story | portions-and-allergies | monotone | 3 and 4 of 7 |
 | K | story | remember-it | monotone | 5 and 6 of 7 |
-| K | story | safe-online-k | monotone | 1 and 2 of 6 |
 | K | story | spending-and-saving | monotone | 1 and 2 of 6 |
 | K | story | syllables | monotone | 3 and 4 of 7 |
 | K | long | tech-k | monotone | 5 and 6 of 8 |

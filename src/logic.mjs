@@ -569,6 +569,19 @@ export const COURSES = [
     readAloud: true, // the instructions are spoken; the words to read are shown, never spoken
     modules: GRADE1_READING_MODULES(),
   },
+  // Grade 1's stories and books (pass QV). Every story is spoken, two to five sentences long, and nothing has to be read to answer. An open course: each
+  // lesson opens after the ones it names in requires, by its idea.
+  {
+    id: 'stories-1',
+    linear: false,
+    keywords: ['stories', 'characters', 'problem', 'lesson', 'true books', 'listening'],
+    grade: '1',
+    subject: 'Reading',
+    title: 'Stories and Books',
+    audience: 'Grade 1',
+    readAloud: true,
+    modules: STORIES1_MODULES(),
+  },
   {
     id: 'numbers-2',
     grade: '2',
@@ -6682,6 +6695,155 @@ function STORIESK_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.5E in part (make connections to personal experiences, ideas in other texts, and society with adult assistance; this lesson has the child choose the match between two stories, between a story and a child\'s day, and between a story and the work people do in a town, and leaves out a connection in the child\'s own words) and K.6A in part (describe personal connections to a variety of sources; this lesson has the child choose a child\'s day that is like a story, and leaves out describing their own and sources that are not stories), and Common Core RL.K.9 in part (with prompting and support, compare and contrast the adventures and experiences of characters in familiar stories; this lesson has the child choose what is alike and what is not, and leaves out telling it).'],
     generators: ['qua3-alike-both', 'qua3-alike-only', 'qua3-alike-who', 'qua3-alike-me', 'qua3-alike-town'],
+  },
+]; }
+
+// Grade 1's Stories and Books (pass QV): the lessons of the course stories-1. The first four are engineer S1's, each fed by its own table of short
+// spoken stories (QVS1_FIX, QVS1_WHY, QVS1_TEACH and QVS1_BOOKS). A story is heard and never read, so no reading lesson has to come first.
+function STORIES1_MODULES() { return [
+  {
+    id: 'problem-and-fix',
+    order: 1,
+    title: 'A Try Can Teach You',
+    tagline: 'What each try does to the problem, and what it shows',
+    requires: [],
+    lesson: {
+      // TEKS 1.8C. In plain terms: kindergarten's Something Goes Wrong names the trouble, a try and the fix. The step is what the tries are for: each one
+      // makes the problem bigger or smaller or leaves it the same, and each one shows something the next try can use; and an ending can be
+      // a happy one while the problem is still there.
+      paragraphs: ['A story has a problem, and near the end somebody fixes it. The best part is often the middle, where somebody tries, and tries again. A try can make the problem bigger. It can make it smaller. Or the problem can stay the same.', 'A try that does not work can still show you something. A loud voice sent the kitten farther back, so now Monique knows that loud sounds scare it. A good next try uses that. It does not do the same thing over again.', 'Some endings are happy and fix nothing. Esteban put on his mittens, and his hands were warm, and his hat was still up in the tree. To see if a problem is fixed, look at the problem.'],
+      keyIdea: 'Each try does something to the problem, and each try shows you something. A good next try uses what the last one showed.',
+      example: { kind: 'saga', show: 'row.m.b.s', caption: 'The problem, a bigger ball, a smaller ball, and the star where it was fixed.', another: ['Draw a ball for a problem you had. Was it bigger or smaller after your first try?', 'Ask, what did that try show me? Then change just one thing and try again.', 'Listen for the end of a story. Is the problem gone, or did everyone only have a snack?'] },
+      pictures: [{ serial: 'P490', step: 14, alt: 'A girl of about six with a short brown ponytail and tan skin in a yellow shirt, kneeling on a rug beside a bridge of wooden blocks that has fallen in the middle, holding up one longer block and looking at the gap' }],
+      script: [
+        { say: 'Monique\'s kitten hid under the porch. That is the problem. A story has a problem, and near the end, somebody fixes it.', show: { kind: 'saga', show: 'at.kitten.hid' } },
+        { say: 'But look at what comes in the middle! She called it in a big, loud voice, and it went farther back. What did that try do to the problem? It got bigger.', show: { kind: 'saga', show: 'at.kitten.back' } },
+        { say: 'Was that try no good at all? It showed her something. What did she find out from that try? Loud sounds scare the kitten.', show: { kind: 'saga', show: 'at.kitten.back' } },
+        { say: 'What is a good next try? Be quiet and wait. That one uses what she found out. Call it even louder, and you do the same thing over again.', show: { kind: 'saga', show: 'at.kitten.half' } },
+        { say: 'She sat very still, and it came halfway out. That is not fixed yet, but it is a little better, so the problem got smaller.', show: { kind: 'saga', show: 'at.kitten.half' } },
+        { say: 'She put down a dish of fish, and the kitten came all the way out. Now it is fixed!', show: { kind: 'saga', show: 'at.kitten.out' } },
+        { say: 'Let\'s make the problem a ball. The loud voice made it a bigger ball. When she sat still, it was a smaller ball. The star is where she fixed it.', show: { kind: 'saga', show: 'row.m.b.s' } },
+        { say: 'Malcolm\'s bean plant fell over. He stood it up and let go, and it fell right over again. The problem stayed the same.', show: { kind: 'saga', show: 'at.plant.down' } },
+        { say: 'That try showed him something, too. The plant needs something to hold it up. He tied it to a strong stick, and it stood up tall.', show: { kind: 'saga', show: 'at.plant.up' } },
+        { say: 'Which row goes with this story? The first ball, then a ball just as big, and then the star.', show: { kind: 'saga', show: 'row.m.m' } },
+        { say: 'The wind blew Esteban\'s hat up into a tree. He threw his scarf at it, and the scarf got stuck, too. Oh, no! Now there are two things to get down.', show: { kind: 'saga', show: 'at.hat.stuck' } },
+        { say: 'Then he put on his mittens, and his hands were warm. That is nice. Is the problem fixed now? No! The hat is still up in the tree.', show: { kind: 'saga', show: 'at.hat.stuck' } },
+        { say: 'Grandpa reached up with a long rake, and down came the hat. Is the problem fixed now? Yes. A happy end is nice, and a fix takes the problem away.', show: { kind: 'saga', show: 'at.hat.down' } },
+        { say: 'People who build things try, and look, and try again. When a tower falls, they ask, what did that try show us?', show: { kind: 'icon', name: 'tower' } },
+        { say: 'Now you try, with your grown-up. Tell about a time something went wrong, and draw a ball for each try. Was it bigger, smaller or the same? End with a star.', show: { kind: 'saga', show: 'row.m.s.b' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.8C in part (describe plot elements, including the main events, the problem, and the resolution, for texts read aloud and independently; this lesson has the child choose what each try did to the problem, what it showed and whether the problem was fixed, in stories read aloud, and leaves out hearing the child describe them and stories the child reads alone), and with Common Core RL.1.3 in part (describe characters, settings, and major events in a story, using key details; this lesson teaches the major events, and leaves out the characters and the settings and hearing the child describe them).'],
+    generators: ['qvs1-fix-after', 'qvs1-fix-told', 'qvs1-fix-next', 'qvs1-fix-row', 'qvs1-fix-done'],
+  },
+  {
+    id: 'why-they-did-it',
+    order: 2,
+    title: 'Why Did They Do It?',
+    tagline: 'One act, two reasons, and the clue that tells',
+    requires: ['problem-and-fix'],
+    requiresWhy: 'Why Did They Do It? builds on A Try Can Teach You, since what a person does about a problem is where you first ask why.',
+    lesson: {
+      // TEKS 1.8B and 1.6F. In plain terms: kindergarten's Which Part Tells You? finds one proof for one idea. The step is that one thing done can have two
+      // reasons, so a good reader waits for the clue that fits one and not the other, and says so when it has not come yet; and that a thing
+      // done once is only a start, while the same kind of thing done twice tells what somebody is like.
+      paragraphs: ['Why did Keisha hide a box under the bed? It could be a present. Or she could be keeping it from the puppy. What somebody does can fit two reasons, so listen for a clue that fits only one.', 'Sometimes the clue has not come yet. It was a Tuesday. That is true, and it does not tell us why. It is fine to say, we do not know yet.', 'What people do can tell you what they are like, too. One time is a start. When it happens two times, you can be more sure. Patient, honest, gentle, fair, playful and thankful are good words for it.'],
+      keyIdea: 'One thing somebody does can have two reasons. Wait for the clue that fits only one. If you see the same kind of thing two times, you can be more sure.',
+      example: { kind: 'saga', show: 'at.bed.box+at.bed.bow', caption: 'She hid a box. Then she got out a bow and a card. Now we know why.', another: ['Ask, what else could it be? Then look for a clue.', 'When a friend does something that puzzles you, you can ask the friend why.', 'Pick a word for somebody in a book. Can you find two parts that show it?'] },
+      pictures: [{ serial: 'P491', step: 15, alt: 'A boy of about six with short curly black hair and medium brown skin in a green sweater, standing on tiptoe in a kitchen doorway with one finger to his lips, his aunt behind him with a cake on a plate, a woman with long black braids and medium brown skin in an orange dress' }],
+      script: [
+        { say: 'Keisha hid a box under the bed. Why did Keisha hide a box? Hmm. There could be two reasons.', show: { kind: 'saga', show: 'at.bed.box' } },
+        { say: 'Maybe it was a present for her mom. Or maybe the puppy chews up boxes. What she did fits those two reasons, so we wait for a clue.', show: { kind: 'saga', show: 'at.bed.box' } },
+        { say: 'Then she got out a bow and a card. There it is! So she hid it because it was a present for her mom.', show: { kind: 'saga', show: 'at.bed.bow' } },
+        { say: 'What if we hear this? A box in the hall had teeth marks all over it. That clue fits the puppy, so it fits the other reason. A new clue, and a new why!', show: { kind: 'icon', name: 'puppy' } },
+        { say: 'And what if we hear, it was a Tuesday? Do we know why yet? No. That is true, but it is no clue. We still have two reasons.', show: { kind: 'saga', show: 'at.bed.box' } },
+        { say: 'Vihaan wore rain boots on a sunny day. He jumped, and water flew up. Do we know why yet? Yes! There were puddles from last night.', show: { kind: 'saga', show: 'at.boots.puddle' } },
+        { say: 'You can go the other way, too. Tatiana put out five plates, because somebody was coming to eat. Which part shows that? Her grandma rang the bell.', show: { kind: 'saga', show: 'at.plates.five' } },
+        { say: 'The plates were blue. That part is true, and it does not tell why at all.', show: { kind: 'saga', show: 'at.plates.five' } },
+        { say: 'What somebody does can tell us what they are like. Raymond let the glue dry all the way. Somebody who waits and does not fuss is patient. Maybe Raymond is patient.', show: { kind: 'icon', name: 'glue' } },
+        { say: 'One time is a start. Which part shows it again? He waited for a turn on the slide. Now we have it two times, so we can be more sure.', show: { kind: 'icon', name: 'slide' } },
+        { say: 'Here are more words like that. Eloise said, I broke the cup. Somebody who tells the truth is honest.', show: { kind: 'icon', name: 'cup' } },
+        { say: 'Hiroshi set the egg down very softly. Somebody with a soft touch is gentle.', show: { kind: 'icon', name: 'egg' } },
+        { say: 'Shanice cut the apple into two even parts. Somebody who makes things even for everyone is fair.', show: { kind: 'icon', name: 'apple' } },
+        { say: 'Armando drew a card for the bus driver that said, Thanks. Somebody who is glad for what others do, and says so, is thankful.', show: { kind: 'icon', name: 'bus' } },
+        { say: 'Now listen for two. Ayumi made a spoon talk in a funny voice. Next, she said, I broke the cup. Then she hopped home like a frog. Which one did she show two times? Playful! She makes things fun.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'Now you try, with your grown-up. Think of somebody in a book. Say one word for what they are like, and find two parts that show it.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.8B in part (describe the main character(s) and the reason(s) for their actions; this lesson has the child choose the reason, the clue that shows it and the word for what somebody is like, and leaves out hearing the child describe them) and 1.6F in part (make inferences and use evidence to support understanding with adult assistance; this lesson has the child choose the inference and its evidence and tell when there is not enough yet, and leaves out inferences in the child\'s own words), and with Common Core RL.1.3 in part (describe characters, settings, and major events in a story, using key details; this lesson teaches the characters, and leaves out the settings and the major events and hearing the child describe them) and RL.1.1 in part (ask and answer questions about key details in a text; this lesson has the child answer, and leaves out asking).'],
+    generators: ['qvs1-why-clue', 'qvs1-why-which', 'qvs1-why-sure', 'qvs1-like-twice', 'qvs1-like-again'],
+  },
+  {
+    id: 'guess-check-change',
+    order: 3,
+    title: 'What Kind of Book Is It?',
+    tagline: 'The kind of book helps you guess what is inside',
+    requires: [],
+    lesson: {
+      // TEKS 1.6C. In plain terms: kindergarten's Ask, Guess, and Find Out guesses from a title and holds the guess up to the page. The step is the kind of
+      // book: a made-up story, a true book, a how-to book and a book of poems can all be about frogs, and each has something else inside, so a reader
+      // who knows the kind can guess better, and can mend a guess with what the page said.
+      paragraphs: ['Four books can be about frogs and be nothing alike. A made-up story has somebody with a problem. A true book has facts about real things. A how-to book has steps to follow, in order. A book of poems often has words that rhyme.', 'The title and the cover are clues. How to Fold a Paper Frog has steps. Frog Drives the Bus is made up, because a real frog cannot drive. Know the kind of book, and you know what to look for.', 'A guess is not for keeping. When the page tells you something new, use it. Goat got out a very tall ladder, so Goat will not need a rocket. The better guess uses the kind of book and the page.'],
+      keyIdea: 'Ask what kind of book it is, and guess what it will have. When the page tells you something new, use it to make a better guess.',
+      example: { kind: 'saga', show: 'book.frog.true+book.frog.steps', caption: 'Two books about frogs. One has facts, and one has steps.', another: ['Look at three books near you. What kind is each one?', 'A cookbook is a how-to book. What is the first step on one of its pages?', 'If you want to know what frogs eat, which kind of book would you pick?'] },
+      pictures: [{ serial: 'P492', step: 13, alt: 'A girl of about six with two long black braids and light brown skin in a purple jacket, sitting on the floor between two low shelves of books, holding a closed book in each hand and looking from one to the other' }],
+      script: [
+        { say: 'Here are two books about frogs. They have the same frog, but they are not the same kind of book. Let\'s find out how you can tell.', show: { kind: 'saga', show: 'book.frog.story+book.frog.true' } },
+        { say: 'This book is called Frog Drives the Bus. What kind of book is it? A made-up story! A real frog cannot drive. A made-up story has somebody with a problem.', show: { kind: 'saga', show: 'book.frog.story' } },
+        { say: 'This one is called All About Frogs. It is a true book, so it has facts about real things. A frog starts its life as an egg. That is a fact.', show: { kind: 'saga', show: 'book.frog.true' } },
+        { say: 'This one is called How to Fold a Paper Frog. It is a how-to book. It has steps to follow, in order. First, fold the green paper.', show: { kind: 'saga', show: 'book.frog.steps' } },
+        { say: 'And this is a book of poems. Lots of poems have words that rhyme. Frog on a log, lost in the fog!', show: { kind: 'saga', show: 'book.frog.poems' } },
+        { say: 'This book is called How to Bake Bread. What do you think is in it? Steps to follow, in order! The words how to are the clue.', show: { kind: 'saga', show: 'book.bread.steps' } },
+        { say: 'Can you pick a book by its cover? We want a how-to book about the moon. Which cover is it? The one with a one, a two and a three. The music note goes with poems.', show: { kind: 'saga', show: 'book.moon.steps+book.moon.poems' } },
+        { say: 'A made-up story can show something that could not really happen, like a truck with a hat on. On a true book, lines point to the real parts of the truck.', show: { kind: 'saga', show: 'book.truck.story+book.truck.true' } },
+        { say: 'This book is called All About Trucks. Which page could be in it? A dump truck has a back that tips up. That is a fact, so it fits.', show: { kind: 'saga', show: 'book.truck.true' } },
+        { say: 'You cannot catch me, said the loaf. Could this page be in a true book? No! A loaf of bread cannot talk.', show: { kind: 'saga', show: 'book.bread.story' } },
+        { say: 'Now let\'s guess. This book is called Goat Goes to the Moon. We guessed, Goat will ride in a rocket. Then the page said, Goat got out a very, very tall ladder.', show: { kind: 'saga', show: 'book.moon.story' } },
+        { say: 'What is a better guess now? Goat will climb up! We kept what still fits, the moon, and we used what the page said.', show: { kind: 'saga', show: 'book.moon.story' } },
+        { say: 'It works with a true book, too. We guessed, it will say the moon is cheese. The page said, the moon is made of rock. So now we guess, it will tell about moon rocks.', show: { kind: 'saga', show: 'book.moon.true' } },
+        { say: 'Now you try, with your grown-up. Pick two books about the same thing. What kind is each one, and what do you think is in it? Open them up and see.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.6C in part (make and correct or confirm predictions using text features, characteristics of genre, and structures with adult assistance; this lesson has the child predict from a title, a cover and the kind of book, and correct a guess with what a page said, by choosing, and leaves out predictions in the child\'s own words). That each kind of book looks one way here is this lesson\'s drawing, not a rule of real covers.'],
+    generators: ['qvs1-book-kind', 'qvs1-book-has', 'qvs1-book-cover', 'qvs1-book-page', 'qvs1-book-true', 'qvs1-book-guess'],
+  },
+  {
+    id: 'what-it-teaches',
+    order: 4,
+    title: 'Two Stories, One Lesson',
+    tagline: 'Stories that look nothing alike can teach the same thing',
+    requires: ['problem-and-fix'],
+    requiresWhy: 'Two Stories, One Lesson builds on A Try Can Teach You, since what happens to the problem is what teaches the lesson.',
+    lesson: {
+      // TEKS 1.8A. In plain terms: kindergarten's What the Story Teaches finds one story's lesson and the part that teaches it. The step is that the lesson is
+      // bigger than its story: two stories that share no person, place or thing can teach the same one; the topic, the lesson and what happened are three
+      // things; and a new name or place leaves a lesson alone, while a new middle takes it away.
+      paragraphs: ['A mouse helps a lion, and a tugboat helps a giant ship. Nobody and nothing is the same in those two stories, and they teach the same thing. Small helpers can do big things.', 'The topic is a word or two that tells what a story is about, like rushing. The lesson is an idea you can use yourself. Slow down to get it right. What happened is only in this one story.', 'What happens makes the lesson. Move a story to the snow, and it still teaches the same thing. Change the middle, and the lesson can be gone.'],
+      keyIdea: 'Two stories can look nothing alike and teach the same lesson. What happens in a story makes its lesson, not who is in it or where.',
+      example: { kind: 'saga', show: 'at.lion.net+at.tug.ship', caption: 'A mouse helps a lion, and a tugboat helps a ship. One lesson. Small helpers can do big things.', another: ['Think of a story you love. Can you think of a second one that teaches the same thing?', 'Take out who and where. What is left is close to the lesson.', 'People do not always find the same lesson in a story. Tell which part made you think of yours.'] },
+      pictures: [{ serial: 'P493', step: 15, alt: 'A boy of about six with long straight brown hair and fair skin in a blue shirt, sitting on a porch step between his two grandmas, an open book on his knees and a closed one beside him, one grandma with short white hair and fair skin, the other with a gray braid and tan skin' }],
+      script: [
+        { say: 'Here is an old, old story. Lion laughed, because Mouse said she could help him one day. How could a mouse that small help a lion?', show: { kind: 'saga', show: 'at.lion.net' } },
+        { say: 'When Lion was caught in a net, Mouse chewed the ropes, and Lion was free. It teaches us this. Small helpers can do big things.', show: { kind: 'saga', show: 'at.lion.net' } },
+        { say: 'Here is a new story. A giant ship could not turn around. A little tugboat pushed it, bit by bit, and the giant ship got home.', show: { kind: 'saga', show: 'at.tug.ship' } },
+        { say: 'There is no lion in it, no mouse, and no net. So what do they both teach? The very same thing! Small helpers can do big things.', show: { kind: 'saga', show: 'at.lion.net+at.tug.ship' } },
+        { say: 'In one story, Mouse chewed the ropes. Which part of a new story is like that? A little tugboat pushed the ship. Those are the parts that teach.', show: { kind: 'saga', show: 'at.lion.net+at.tug.ship' } },
+        { say: 'Dominic buttoned his coat as fast as he could, and it was crooked. He started again, one button at a time. Then his coat was straight.', show: { kind: 'saga', show: 'at.coat.crooked' } },
+        { say: 'The topic is a word or two that tells what a story is about. Here the topic is rushing. The lesson is an idea you can use, too. Slow down to get it right.', show: { kind: 'saga', show: 'at.coat.crooked' } },
+        { say: 'He started again, one button at a time. Is that the topic, the lesson, or what happened? It is what happened. It is only in this story.', show: { kind: 'saga', show: 'at.coat.crooked' } },
+        { say: 'Now change it. This time, it all happens in the snow, and the rest is the same. Does it still teach us to slow down? Yes! Only the place is new.', show: { kind: 'saga', show: 'at.coat.crooked' } },
+        { say: 'Change it again. This time, Dominic goes fast, and every button is right. Does it still teach us to slow down? No. What happens makes the lesson.', show: { kind: 'saga', show: 'at.coat.crooked' } },
+        { say: 'Which story teaches the same thing? Ant put away food before the winter came. Monique packed an umbrella before the rain came. They both teach us to get ready before we need it.', show: { kind: 'icon', name: 'ant' } },
+        { say: 'Dog tried to get a second bone and lost his own. That is about wanting more, and it teaches this. Be happy with what you have.', show: { kind: 'icon', name: 'bone' } },
+        { say: 'Raymond thought the loud dog was mean, and it was a sweet old dog. That is about meeting somebody new. Get to know somebody before you decide.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Kwabena said he would feed the fish, and he did it, even in the rain. That is about promises. Keep your promise.', show: { kind: 'icon', name: 'fish' } },
+        { say: 'Keisha spilled paint, and she made the blob into a whale. That is about making a mistake. A mistake can turn into something good.', show: { kind: 'saga', show: 'at.paint.whale' } },
+        { say: 'Penguin could not fly, and he swam the best of all. That is about what you can do best. Everybody is good at something.', show: { kind: 'icon', name: 'penguin' } },
+        { say: 'Now you try, with your grown-up. Tell each other a story that teaches, keep your promise. Yours can be true, and theirs can be made up.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.8A in part (discuss topics and determine theme using text evidence with adult assistance; this lesson has the child tell the topic from the theme, choose the theme two stories share and the part that shows it, and leaves out hearing the child discuss them). The Lion and the Mouse, The Ant and the Grasshopper and The Dog and Its Reflection are fables of Aesop, told here in our own words; the other stories are ours.'],
+    generators: ['qvs1-teach-both', 'qvs1-teach-same', 'qvs1-teach-topic', 'qvs1-teach-still', 'qvs1-teach-like'],
   },
 ]; }
 
@@ -68104,6 +68266,270 @@ export function qua2Read(p) { const own = (o, k) => Object.prototype.hasOwnPrope
   if (p[0] === 'stage') return p.length === 3 && p[1] !== p[2] && own(QUA_TALES, p[1]) && own(QUA_TALES, p[2]) ? { kind: 'stage', a: p[1], b: p[2], name: `${quaName(p[1])} and ${quaName(p[2])} on a stage`, heard: ['play|stage|actors'] } : null;
   if (p[0] === 'bookof') return p.length === 2 && own(QUA_TALES, p[1]) ? { kind: 'bookof', k: p[1], name: `a storybook about ${quaName(p[1])}`, heard: ['story|book'] } : null; return p.length === 1 && p[0] === 'teller' ? { kind: 'teller', name: 'a storyteller with a book', heard: ['storyteller|teller|grandma'] } : null; }
 
+// ---- Grade 1's short spoken stories (pass QV, engineer S1): the first four lessons of Stories and Books. In plain terms: four tables, each holding
+// little stories told in our own words, and every question, every answer and every reason after a wrong tap is made from its table, so no story and no
+// answer can disagree. The people are children with names no other lesson uses; kindergarten's animals and their twenty-four tales are the step below
+// and none is told again. In the words, {h} is the child's name, {s}, {S}, {p} and {o} are she, She, her and her, or he, He, his and him.
+//   QVS1_FIX    a problem, one try that did not help, one that helped a little, and the fix, with what each try did to the problem
+//   QVS1_WHY    one thing a child did, two reasons it could have, and the clue that settles each
+//   QVS1_TRAITS what a child can be like, with four things to do that show it
+//   QVS1_TEACH  eight lessons, each taught by three stories that share nothing else
+//   QVS1_BOOKS  six topics, each with a book of four kinds; QVS1_GUESS, a guess, the page that spoils it, and a better one
+const qvs1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qvs1Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+export const QVS1_GIRLS = ['Monique', 'Tatiana', 'Noelani', 'Keisha', 'Parveen', 'Eloise', 'Shanice', 'Cheyenne', 'Ayumi', 'Loretta'];
+export const QVS1_BOYS = ['Dominic', 'Esteban', 'Raymond', 'Malcolm', 'Hiroshi', 'Kwabena', 'Vihaan', 'Armando', 'Santino', 'Sheldon'];
+const qvs1Say = (s, h) => { const she = QVS1_GIRLS.includes(h); return qvs1Cap(s.replace(/\{h\}/g, h).replace(/\{s\}/g, she ? 'she' : 'he').replace(/\{S\}/g, she ? 'She' : 'He').replace(/\{p\}/g, she ? 'her' : 'his').replace(/\{o\}/g, she ? 'her' : 'him')); };
+// One question from its parts. about keeps a round from asking about one story twice while it can.
+const qvs1T = (t) => `saga:${t}`;
+const qvs1Ask = (rng, o) => ({ type: 'choice', story: o.story, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [].concat(o.k).map((k) => `story ${k}`),
+  explain: o.explain, visual: o.show ? { kind: 'saga', show: o.show, size: 130 } : null, explainVisual: null, whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: `would mean ${o.why}` } }, alsoRight: [] });
+
+// A problem and its tries. bad the problem; t and r the try that did not help and what came of it, grew true when it made the problem bigger and false
+// when the problem stayed the same; told what that try showed, and mis two things it did not show; t2 and r2 the try that helped a little; fix the
+// fix, told whole; next a good next try, which uses what was found out; again the same try over again; nice something pleasant that fixes nothing;
+// thing the thing the problem is about; still how it still stands when nothing fixed it.
+export const QVS1_FIX = {
+  kitten: { h: 'Monique', bad: '{h}\'s kitten hid under the porch', t: '{s} called it in a big, loud voice', r: 'it went farther back', grew: true, told: 'Loud sounds scare the kitten', mis: ['The kitten likes loud sounds', 'The kitten is asleep'], t2: '{s} sat very still', r2: 'it came halfway out', fix: '{s} put down a dish of fish, and the kitten came all the way out', next: 'Be quiet and wait', again: 'Call it even louder', nice: '{s} went in and had a good snack', still: 'the kitten is still under the porch' },
+  boot: { h: 'Dominic', bad: '{h}\'s boot was stuck in the mud', t: '{s} pulled as hard as {s} could', r: 'the boot sank deeper', grew: true, told: 'Pulling hard makes the boot sink', mis: ['The boot is too big', 'The mud is all gone'], t2: '{s} wiggled {p} foot a little', r2: 'the boot came up a little', fix: '{s} held Dad\'s hand and wiggled some more, and the boot popped out', next: 'Wiggle it, nice and slow', again: 'Pull even harder', nice: 'Dad told a joke, and {s} laughed', still: 'the boot is still in the mud' },
+  knot: { h: 'Tatiana', bad: '{h}\'s shoelace had a knot in it', t: '{s} pulled on both ends', r: 'the knot got tighter', grew: true, told: 'Pulling makes the knot tight', mis: ['Pulling makes the knot loose', 'The lace is too short'], t2: '{s} pushed a pencil into the knot', r2: 'one loop came a little loose', fix: '{s} pulled that one loop, and the whole knot came open', next: 'Find one loop to loosen', again: 'Pull both ends again', nice: '{s} sang a song about a shoe', still: 'the knot is still there' },
+  hat: { h: 'Esteban', bad: 'the wind blew {h}\'s hat up into a tree', t: '{s} threw {p} scarf at it', r: 'the scarf got stuck, too', grew: true, told: 'What he throws can get stuck, too', mis: ['What he throws comes right back', 'The tree is not very tall'], t2: '{s} shook a low branch', r2: 'the hat slid down a little', fix: 'Grandpa reached up with a long rake, and down came the hat', next: 'Reach it with something long', again: 'Throw a shoe at it', nice: '{s} put on {p} mittens', still: 'the hat is still up in the tree' },
+  juice: { h: 'Noelani', bad: '{h} spilled grape juice on the rug', t: '{s} rubbed it with {p} sleeve', r: 'the spot got wider', grew: true, told: 'Rubbing spreads the juice', mis: ['Rubbing cleans up the juice', 'The rug was always purple'], t2: '{s} pressed a towel on it', r2: 'the spot got lighter', fix: '{s} pressed with a wet towel until the spot was gone', next: 'Press on it with a towel', again: 'Rub it even harder', nice: '{s} drank the rest of the juice', still: 'the spot is still on the rug' },
+  lemonade: { h: 'Raymond', bad: '{h}\'s lemonade was too sour', t: '{s} squeezed in one more lemon', r: 'it was even more sour', grew: true, told: 'Lemon makes it sour', mis: ['Lemon makes it sweet', 'The cup is too small'], t2: '{s} put in one spoon of sugar', r2: 'it was a little less sour', fix: '{s} put in two more spoons of sugar, and it was just right', next: 'Put in something sweet', again: 'Squeeze in two more lemons', nice: '{s} found a blue straw', still: 'the lemonade is still too sour' },
+  baby: { h: 'Hiroshi', bad: '{h}\'s baby sister was crying', t: '{s} shook a loud rattle', r: 'the baby cried louder', grew: true, told: 'The noise upsets the baby', mis: ['The baby wants more noise', 'The baby is not sad'], t2: '{s} hummed a slow song', r2: 'the baby cried more softly', fix: '{s} found the baby\'s blanket, and the crying stopped', next: 'Do something soft and slow', again: 'Shake two loud rattles', nice: '{s} built a tower of blocks', still: 'the baby is still crying' },
+  squirrel: { h: 'Eloise', bad: 'a squirrel kept eating {h}\'s birdseed', t: '{s} put out a bigger bowl of seeds', r: 'two more squirrels came', grew: true, told: 'More seeds bring more squirrels', mis: ['Squirrels do not like seeds', 'The birds ate it all'], t2: '{s} hung the seeds up high', r2: 'the squirrel got only a few', fix: '{s} put a slippery pole under the seeds, and no squirrel could climb it', next: 'Put the seeds where it cannot climb', again: 'Put out even more seeds', nice: '{s} read a book about birds', still: 'the squirrel is still eating the seeds' },
+  fort: { h: 'Armando', bad: 'rain dripped through a hole in {h}\'s fort', t: '{s} poked the hole with a stick', r: 'the hole got bigger', grew: true, told: 'Poking tears the roof', mis: ['Poking mends the roof', 'The rain has stopped'], t2: '{s} put a towel over the hole', r2: 'it dripped more slowly', fix: '{s} set an umbrella on top, and the fort was dry', next: 'Cover the hole', again: 'Poke the hole again', nice: '{s} told a story about a whale', still: 'the rain still comes in' },
+  ants: { h: 'Ayumi', bad: 'ants got on {h}\'s picnic', t: '{s} dropped some crumbs for them', r: 'a lot more ants came', grew: true, told: 'Crumbs bring more ants', mis: ['Crumbs make ants go away', 'The ants are not hungry'], t2: '{s} moved the plates up on a rock', r2: 'only a few ants got there', fix: '{s} put lids on all the food, and the ants went home', next: 'Keep the food away from them', again: 'Drop even more crumbs', nice: '{s} saw a cloud like a boat', still: 'the ants are still on the picnic' },
+  box: { h: 'Keisha', bad: '{h}\'s big box would not fit through the door', t: '{s} pushed it at the door', r: 'it did not go in', grew: false, told: 'The box is wider than the door', mis: ['The box is thinner than the door', 'The door is shut'], t2: '{s} turned the box on its side', r2: 'half of it went in', fix: '{s} folded the box flat, and it went right in', next: 'Make the box thinner', again: 'Push the box again', nice: '{s} drew a smile on the box', still: 'the box is still outside the door' },
+  plant: { h: 'Malcolm', bad: '{h}\'s bean plant fell over', t: '{s} stood it up and let go', r: 'it fell right over again', grew: false, told: 'The plant needs something to hold it up', mis: ['The plant can stand up all alone', 'The plant is not real'], t2: '{s} leaned it on a straw', r2: 'it stood halfway up', fix: '{s} tied it to a strong stick, and it stood up tall', next: 'Give it something to lean on', again: 'Stand it up and let go again', nice: '{s} gave the plant a funny name', still: 'the plant is still lying down' },
+  lid: { h: 'Parveen', bad: 'the lid on {h}\'s jar was stuck', t: '{s} twisted it with wet hands', r: 'it did not move at all', grew: false, told: 'Wet hands slip on the lid', mis: ['Wet hands hold on the best', 'The jar has no lid'], t2: '{s} twisted it with a rubber glove on', r2: 'it turned a tiny bit', fix: 'Dad ran warm water on the lid, and it twisted right off', next: 'Dry off and get a better grip', again: 'Twist with wet hands again', nice: '{s} ate a carrot', still: 'the lid is still stuck' },
+  ball: { h: 'Kwabena', bad: '{h}\'s soccer ball went flat', t: '{s} pumped it up', r: 'it went flat again', grew: false, told: 'The air is getting out someplace', mis: ['The ball is much too full', 'Air cannot get out of the ball'], t2: '{s} put tape on a little hole', r2: 'the air came out more slowly', fix: '{s} put a rubber patch on the hole, and the ball stayed round', next: 'Look for a hole', again: 'Pump it up again', nice: '{s} played a drum', still: 'the ball is still flat' },
+  poster: { h: 'Shanice', bad: '{h}\'s poster would not stay on the wall', t: '{s} pushed it flat with {p} hands', r: 'it fell when {s} let go', grew: false, told: 'The poster needs something sticky', mis: ['The poster sticks all by itself', 'The wall is too far away'], t2: '{s} put tape on one corner', r2: 'that one corner stayed up', fix: '{s} put tape on all four corners, and it stayed up', next: 'Go and get some tape', again: 'Push on it again', nice: '{s} drew one more poster', still: 'the poster is still on the floor' },
+  crown: { h: 'Vihaan', bad: '{h}\'s paper crown slid down over {p} eyes', t: '{s} pushed it back up', r: 'it slid right down again', grew: false, told: 'The crown is too big for {p} head', mis: ['The crown is too small for {p} head', 'The crown is made of ice'], t2: '{s} wore a hat under it', r2: 'it slid only a little', fix: '{s} taped the crown to make it smaller, and it stayed on', next: 'Make the crown smaller', again: 'Push it up again', nice: '{s} put on a red cape', still: 'the crown still slides down' },
+  wheel: { h: 'Cheyenne', bad: 'a wheel fell off {h}\'s wagon', t: '{s} pushed it back on', r: 'it fell right off again', grew: false, told: 'The part that holds the wheel on is gone', mis: ['The wheel stays on all by itself', 'The wagon has too many wheels'], t2: '{s} tied it on with yarn', r2: 'it stayed on for a little while', fix: '{s} found the lost pin and put it in, and the wheel stayed on', next: 'Look for the part that fell out', again: 'Push the wheel on again', nice: '{s} sat down and ate a peach', still: 'the wheel is still off' },
+  bike: { h: 'Santino', bad: '{h}\'s bike squeaked', t: '{s} rode it slowly', r: 'it squeaked just the same', grew: false, told: 'Going fast is not why it squeaks', mis: ['It squeaks only when he goes fast', 'The bike makes no sound'], t2: '{s} wiped the dirt off the chain', r2: 'it squeaked more softly', fix: '{p} uncle put oil on the chain, and the squeak was gone', next: 'Find the part that squeaks', again: 'Ride even more slowly', nice: '{s} waved to a friend', still: 'the bike still squeaks' },
+  boat: { h: 'Loretta', bad: '{h}\'s paper boat got wet and sank', t: '{s} made one more just like it', r: 'that one sank, too', grew: false, told: 'Plain paper soaks up water', mis: ['Plain paper stays dry in water', 'The water is too warm'], t2: '{s} put crayon all over the bottom', r2: 'the boat floated a little longer', fix: '{s} made a boat out of foil, and it floated all day', next: 'Use something that will not get soaked', again: 'Make one more paper boat', nice: '{s} saw a duck swim by', still: 'the boat is still under the water' },
+  gate: { h: 'Sheldon', bad: '{h}\'s gate kept swinging open', t: '{s} shut it and walked away', r: 'the wind blew it open again', grew: false, told: 'The wind can push the gate', mis: ['The wind keeps the gate shut', 'The gate is too heavy to move'], t2: '{s} put a little stone by it', r2: 'it opened only a crack', fix: '{s} tied the gate with a rope, and it stayed shut', next: 'Find something to hold it shut', again: 'Shut it and walk away again', nice: '{s} gave {p} puppy a hug', still: 'the gate still swings open' },
+};
+export const QVS1_FIXES = Object.keys(QVS1_FIX);
+const qvs1F = (k, f) => qvs1Say(QVS1_FIX[k][f], QVS1_FIX[k].h); const qvs1Try = (k, two) => `${qvs1F(k, two ? 't2' : 't')}, and ${qvs1Low(qvs1F(k, two ? 'r2' : 'r'))}`;
+const QVS1_SIZE = { b: 'It got bigger', s: 'It got smaller', m: 'It stayed the same' };
+// What did that try do to the problem? Bigger, smaller or the same, each asked about as often.
+function qvs1After(rng) { const z = pick(rng, ['b', 's', 'm']); const k = pick(rng, QVS1_FIXES.filter((x) => z === 's' || QVS1_FIX[x].grew === (z === 'b'))); const r = qvs1F(k, z === 's' ? 'r2' : 'r');
+  const why = { b: 'would mean things got worse. Listen again to what came of it.', s: 'would mean the try helped a little. Listen again to what came of it.', m: 'would mean nothing is better or worse. Listen again to what came of it.' };
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k, z === 's')}.`, prompt: 'What did that try do to the problem?', answer: QVS1_SIZE[z], explain: `${r}. ${{ b: 'That is worse than before, so the problem got bigger.', s: 'That is a little better, so the problem got smaller.', m: 'Nothing is better, and nothing is worse, so the problem stayed the same.' }[z]}`, wrong: Object.keys(QVS1_SIZE).filter((x) => x !== z).map((x) => [QVS1_SIZE[x], QVS1_SIZE[x].replace('It ', '').replace(/^./, (c) => c.toUpperCase()).replace('Got', 'Getting').replace('Stayed', 'Staying'), why[x]]) }); }
+// What did she find out from that try? The two wrong ones are about the same thing, so the thing's name tells nothing.
+function qvs1Told(rng) { const k = pick(rng, QVS1_FIXES); const F = QVS1_FIX[k]; const s = QVS1_GIRLS.includes(F.h) ? 'she' : 'he';
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k)}.`, prompt: `What did ${s} find out from that try?`, answer: qvs1F(k, 'told'), explain: `${qvs1F(k, 'r')}. The try did not work, and it showed ${F.h} something. ${qvs1F(k, 'told')}.`, wrong: F.mis.map((m) => [qvs1Say(m, F.h), 'That', `is not what the try showed. Remember, ${qvs1Low(qvs1F(k, 'r')).replace(/^([a-z]+)/, (w) => w)}.`]) }); }
+// What is a good next try? One that uses what was found out, never the same try over again.
+function qvs1Next(rng) { const k = pick(rng, QVS1_FIXES); const F = QVS1_FIX[k]; const x = pick(rng, QVS1_FIXES.filter((y) => y !== k && !QVS1_SAME_NEXT.some((p) => p.includes(y) && p.includes(k))));
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k)}.`, prompt: 'What is a good next try?', answer: F.next, explain: `The first try showed something. ${qvs1F(k, 'told')}. A good next try uses that.`, wrong: [[F.again, 'That', 'does the same thing over again, and it did not work before.'], [QVS1_FIX[x].next, 'That', `is for another story. It would not help ${F.h} here.`]] }); }
+// Next tries that would help each other's problem, or that a child could fairly pick for both.
+export const QVS1_SAME_NEXT = [['kitten', 'baby'], ['fort', 'juice'], ['fort', 'ball'], ['fort', 'ants'], ['ball', 'wheel'], ['ball', 'bike'], ['ball', 'boat'], ['wheel', 'bike'], ['wheel', 'gate'], ['wheel', 'poster'], ['wheel', 'crown'], ['box', 'crown'], ['poster', 'fort'], ['poster', 'ball'], ['poster', 'crown'], ['poster', 'gate'], ['poster', 'wheel'], ['plant', 'gate'], ['plant', 'poster'], ['plant', 'wheel'], ['gate', 'poster'], ['boot', 'lid'], ['boot', 'kitten'], ['boot', 'baby'], ['boot', 'knot'], ['lid', 'knot'], ['lid', 'juice'], ['bike', 'baby'], ['squirrel', 'ants'], ['hat', 'kitten'], ['hat', 'box'], ['boot', 'wheel'], ['boot', 'crown'], ['boat', 'fort'], ['juice', 'fort'], ['lid', 'crown'], ['lid', 'boat'], ['knot', 'wheel'], ['knot', 'box'], ['bike', 'wheel'], ['gate', 'fort'], ['gate', 'squirrel'], ['boot', 'bike'], ['boot', 'hat'], ['bike', 'fort'], ['bike', 'crown'], ['ants', 'kitten'], ['kitten', 'bike'], ['kitten', 'squirrel']];
+// Which row goes with the story? A ball for the problem, one more for each try, as big as the problem was after it, and a star for the fix.
+function qvs1Row(rng) { const two = rng() < 0.5; const k = pick(rng, QVS1_FIXES); const g = QVS1_FIX[k].grew ? 'b' : 'm'; const flip = two && g === 'b' && rng() < 0.5; const alone = !two && rng() < 0.4;
+  const zs = two ? (flip ? ['s', g] : [g, 's']) : [alone ? 's' : g]; const tries = zs.map((z) => qvs1Try(k, z === 's')); const row = (xs) => qvs1T(`row.m.${xs.join('.')}`); const all = two ? [['b', 's'], ['s', 'b'], ['m', 's']] : [['b'], ['s'], ['m']]; const say = { b: 'bigger', s: 'smaller', m: 'the same' };
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${tries[0]}. ${two ? `Then ${qvs1Low(tries[1])}. ` : ''}At last, it was fixed.`, prompt: 'Which row goes with this story?', answer: row(zs), explain: two ? `After the first try the problem was ${say[zs[0]]}, and after the next one it was ${say[zs[1]]}. Then comes the star.` : `After the try, the problem was ${say[zs[0]]}. Then comes the star.`,
+    wrong: all.filter((xs) => xs.join() !== zs.join()).map((xs) => [row(xs), 'That row', two ? `shows a problem that was ${say[xs[0]]} after the first try, and then ${say[xs[1]]}.` : `shows a problem that was ${say[xs[0]]} after the try.`]) }); }
+// Is the problem fixed now? An ending can be a happy one and fix nothing.
+function qvs1Done(rng) { const k = pick(rng, QVS1_FIXES); const F = QVS1_FIX[k]; const yes = rng() < 0.5; const fix = qvs1F(k, 'fix'); const nice = qvs1F(k, 'nice');
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k)}. Then ${/^(?:Dad|Grandpa) /.test(yes ? fix : nice) ? (yes ? fix : nice) : qvs1Low(yes ? fix : nice)}.`, prompt: 'Is the problem fixed now?', yes, explain: yes ? `Yes. ${fix}. That took the problem away.` : `No. ${nice}, and that is fine, but ${F.still}.`,
+    why: yes ? `${F.still}, but listen to the end again.` : `the problem is gone, but ${F.still}.` }); }
+
+// Why did they do it? act what the child did and q the same words after did; a and b two reasons it could have, each with the clue that settles it; off a
+// reason that fits nothing; dull a true thing that tells no reason.
+export const QVS1_WHY = {
+  box: { h: 'Keisha', act: '{h} hid a box under the bed', q: 'hide a box', a: ['it was a present for {p} mom', '{s} got out a bow and a card'], b: ['the puppy chews up boxes', 'a box in the hall had teeth marks all over it'], off: 'the box was too hot', dull: 'it was a Tuesday' },
+  boots: { h: 'Vihaan', act: '{h} wore rain boots on a sunny day', q: 'wear rain boots', a: ['there were puddles from last night', '{s} jumped, and water flew up'], b: ['the boots were brand new', '{s} showed the boots to everybody {s} met'], off: 'it was snowing', dull: '{s} had a red shirt on' },
+  plates: { h: 'Tatiana', act: '{h} put out five plates, not four', q: 'put out five plates', a: ['somebody was coming to eat', '{p} grandma rang the bell'], b: ['{s} counted wrong', '{s} counted again and put one back'], off: 'nobody wanted to eat', dull: 'the plates were blue' },
+  sheet: { h: 'Dominic', act: '{h} put a sheet over {p} tomato plants', q: 'cover the plants', a: ['the night would be very cold', 'the radio said, snow tonight'], b: ['birds were eating the tomatoes', 'four birds sat on the fence, and the tomatoes had holes'], off: 'the plants were thirsty', dull: 'the sheet had stripes' },
+  lights: { h: 'Shanice', act: '{h} turned off all the lights', q: 'turn off the lights', a: ['{s} wanted to see the stars', '{s} sat at the window and looked up'], b: ['it was a surprise party', 'everyone hid behind the sofa with a cake'], off: '{s} wanted to read a book', dull: 'it was a Friday' },
+  muffin: { h: 'Malcolm', act: '{h} did not eat {p} muffin', q: 'keep the muffin', a: ['{s} was saving it for {p} sister', '{s} put it in a bag that said, For you, sis'], b: ['{p} tooth hurt', '{s} touched one side of {p} mouth and said, Ow'], off: '{s} had never seen a muffin', dull: 'the muffin was on a plate' },
+  ear: { h: 'Ayumi', act: '{h} put {p} ear on the door', q: 'put {p} ear on the door', a: ['{s} heard a kitten', 'a tiny meow came from the other side'], b: ['{s} was playing hide and seek', 'somebody counted to ten and yelled, Here I come'], off: 'the door was wet', dull: 'the door was green' },
+  coins: { h: 'Kwabena', act: '{h} counted the coins in {p} jar again', q: 'count the coins again', a: ['{s} was saving up for a drum', '{s} looked in the window of the music store'], b: ['one coin was lost', '{s} looked under the rug for one more coin'], off: 'the jar was full of water', dull: 'the jar was round' },
+  bike: { h: 'Noelani', act: '{h} walked beside {p} bike and did not ride it', q: 'walk beside {p} bike', a: ['a tire was flat', '{s} stopped to push air into the front tire'], b: ['{p} friend had no bike', 'two girls walked side by side and talked the whole way'], off: '{s} was in a hurry', dull: 'the bike was yellow' },
+  chair: { h: 'Raymond', act: '{h} put a big book on a chair', q: 'put a book on the chair', a: ['{s} needed to sit up higher', '{s} climbed on it, and then {s} could reach {p} plate'], b: ['{s} was saving the seat for a friend', '{s} waved to somebody and pointed at the chair'], off: 'the book was wet', dull: 'the book was green' },
+  early: { h: 'Eloise', act: '{h} got up before the sun', q: 'get up before the sun', a: ['{s} was going fishing', 'Grandpa was at the door with two long poles and some worms'], b: ['the calf needed milk', 'a hungry calf was calling from the barn'], off: 'it was time for bed', dull: '{s} had blue socks on' },
+  coat: { h: 'Hiroshi', act: '{h} wore {p} coat in the house', q: 'wear a coat in the house', a: ['the house was cold', '{s} could see {p} own breath in the kitchen'], b: ['{s} was about to go out', '{s} stood at the door and looked for the bus'], off: '{s} was in the bath', dull: 'the coat was brown' },
+  hush: { h: 'Parveen', act: '{h} whispered at lunch', q: 'whisper', a: ['the baby was asleep', 'the baby\'s eyes were shut'], b: ['it was a secret', '{p} friend giggled and said, I will not tell'], off: '{s} was far away', dull: 'lunch was at noon' },
+  ducks: { h: 'Santino', act: '{h} took the long way home', q: 'take the long way home', a: ['{s} wanted to see the baby ducks', '{s} stopped at the pond and counted to six'], b: ['the short way was closed', 'a sign on the short way said, Stop, no walking here'], off: '{s} was in a big hurry', dull: 'it was a Monday' },
+  hand: { h: 'Cheyenne', act: '{h} held out one hand and stood very still', q: 'hold out one hand', a: ['{s} wanted a bird to land on it', 'there were birdseeds in {p} hand'], b: ['there was a ladybug on it', 'something red with black spots walked on {p} thumb'], off: '{s} was running a race', dull: 'it was after lunch' },
+  room: { h: 'Armando', act: '{h} ran out of the room', q: 'run out of the room', a: ['{s} had something to show us', '{s} came back with {p} drawing and held it up'], b: ['{p} dad was home', 'a key turned in the front door, and {s} yelled, Dad'], off: '{s} was fast asleep', dull: 'the room had two windows' },
+};
+export const QVS1_WHYS = Object.keys(QVS1_WHY);
+const qvs1Row2 = (k) => { const W = QVS1_WHY[k]; const f = (s) => qvs1Say(s, W.h); return { h: W.h, act: f(W.act), q: qvs1Low(f(W.q)), two: [W.a, W.b].map(([why, clue]) => ({ why: qvs1Low(f(why)), clue: f(clue) })), off: qvs1Low(f(W.off)), dull: f(W.dull) }; };
+const qvs1Tail = (s) => s.replace(/^(?:She|He|His|Her|The|A|It|There|Four|Two|Everyone|Somebody|Something) /, (w) => w.toLowerCase());   // a name or a title keeps its capital
+// Why did she do it? Two reasons fit what was done, and the clue fits one of them.
+function qvs1Clue(rng) { const k = pick(rng, QVS1_WHYS); const W = qvs1Row2(k); const i = randInt(rng, 0, 1); const me = W.two[i]; const no = W.two[1 - i];
+  return qvs1Ask(rng, { k, story: `Listen. ${W.act}. Then ${qvs1Tail(me.clue)}.`, prompt: `Why did ${W.h} ${W.q}?`, answer: `Because ${me.why}`, explain: `Two reasons could fit what ${W.h} did, and one fits the clue. ${me.clue}.`, wrong: [[`Because ${no.why}`, 'That reason', `fits at first, but no clue shows that ${no.why}.`], [`Because ${W.off}`, 'That reason', 'does not fit any part of this story.']] }); }
+// Which part shows that? The reason is given, and the child finds its clue.
+function qvs1Which(rng) { const k = pick(rng, QVS1_WHYS); const W = qvs1Row2(k); const i = randInt(rng, 0, 1); const me = W.two[i]; const no = W.two[1 - i];
+  return qvs1Ask(rng, { k, story: `Listen. ${W.act}, because ${me.why}.`, prompt: 'Which part shows that?', answer: me.clue, explain: `${me.clue}. That is the clue. It fits this reason and not some other one.`, wrong: [[no.clue, 'That part', `shows a different reason. It would mean ${no.why}.`], [W.dull, 'That part', 'does not tell why at all.']] }); }
+// Do we know why yet? A true thing that tells no reason leaves both of them open.
+function qvs1Sure(rng) { const k = pick(rng, QVS1_WHYS); const W = qvs1Row2(k); const yes = rng() < 0.5; const me = W.two[randInt(rng, 0, 1)];
+  return qvs1Ask(rng, { k, story: `Listen. ${W.act}. ${yes ? me.clue : W.dull}.`, prompt: 'Do we know why yet?', yes, explain: yes ? `Yes. The second part is a clue. It was because ${me.why}.` : `No. Maybe ${W.two[0].why}. Maybe ${W.two[1].why}. We need a clue.`,
+    why: yes ? `the second part is no clue, but it helps us tell why ${W.h} did it.` : `there is a clue, but the second part does not tell why ${W.h} did it.` }); }
+
+// What a child can be like: the word, what somebody like that does, and four things to do that show it (after a child's name).
+export const QVS1_TRAITS = {
+  patient: { word: 'Patient', means: 'waits and does not fuss', acts: ['waited for a turn on the slide', 'let the glue dry all the way', 'sat still for the whole haircut', 'watched the pot of soil for nine days, until a sprout came up'] },
+  honest: { word: 'Honest', means: 'tells the truth', acts: ['said, I broke the cup', 'told Dad, I did not brush my teeth yet', 'said, I was the one who left the gate open', 'told the teacher, That is not my drawing'] },
+  gentle: { word: 'Gentle', means: 'has a soft touch', acts: ['petted the bunny with one finger', 'set the egg down very softly', 'patted the baby\'s back softly', 'picked up the snail with a leaf and put it in the grass'] },
+  fair: { word: 'Fair', means: 'makes things even for everyone', acts: ['cut the apple into two even parts', 'made the two teams the same size', 'took one sticker, the same as everybody', 'said, You pick first today, because I did last time'] },
+  playful: { word: 'Playful', means: 'makes things fun', acts: ['put a sock on one ear and danced', 'made a spoon talk in a funny voice', 'hopped home like a frog', 'wore a bowl for a hat'] },
+  thankful: { word: 'Thankful', means: 'is glad for what others do and says so', acts: ['drew a card for the bus driver that said, Thanks', 'said, Thank you for waiting for me', 'hugged Grandma for the good soup', 'wrote, Thank you, to the school nurse'] },
+};
+export const QVS1_LIKE = Object.keys(QVS1_TRAITS);
+// Two that a child could fairly see in one act, so they are never set against each other.
+export const QVS1_LIKE_NEAR = [['fair', 'honest'], ['fair', 'patient'], ['gentle', 'patient']]; const qvs1Near = (list, a, b) => list.some((p) => p.includes(a) && p.includes(b));
+const qvs1Apart = (rng, t) => { const u = pick(rng, QVS1_LIKE.filter((x) => x !== t && !qvs1Near(QVS1_LIKE_NEAR, x, t))); const v = pick(rng, QVS1_LIKE.filter((x) => x !== t && x !== u && !qvs1Near(QVS1_LIKE_NEAR, x, t) && !qvs1Near(QVS1_LIKE_NEAR, x, u))); return [u, v]; };
+const qvs1Kid = (rng) => { const h = pick(rng, [...QVS1_GIRLS, ...QVS1_BOYS]); return [h, QVS1_GIRLS.includes(h) ? 'she' : 'he']; };
+// Which one did she show two times? Three things done: two show one kind of person, and one shows another, once.
+function qvs1Twice(rng) { const t = pick(rng, QVS1_LIKE); const [u, v] = qvs1Apart(rng, t); const T = QVS1_TRAITS[t]; const [h, s] = qvs1Kid(rng); const own = shuffle(rng, T.acts).slice(0, 2); const once = pick(rng, QVS1_TRAITS[u].acts); const acts = [...own]; acts.splice(randInt(rng, 0, 2), 0, once);
+  return qvs1Ask(rng, { k: `like ${t}`, story: `Listen for two. ${h} ${acts[0]}. Next, ${s} ${acts[1]}. Then ${s} ${acts[2]}.`, prompt: `Which one did ${s} show two times?`, answer: T.word, explain: `${h} ${own[0]}, and ${s} ${own[1]}. Somebody ${t} ${T.means}.`, wrong: [[QVS1_TRAITS[u].word, QVS1_TRAITS[u].word, 'shows only one time. Listen for the one that comes twice.'], [QVS1_TRAITS[v].word, QVS1_TRAITS[v].word, `does not show at all. Somebody ${v} ${QVS1_TRAITS[v].means}.`]] }); }
+// We think she is patient. Which part shows it again? The second proof.
+function qvs1Again(rng) { const t = pick(rng, QVS1_LIKE); const [u, v] = qvs1Apart(rng, t); const T = QVS1_TRAITS[t]; const [h, s] = qvs1Kid(rng); const [first, more] = shuffle(rng, T.acts); const S = qvs1Cap(s);
+  return qvs1Ask(rng, { k: `like ${t}`, story: `Listen. ${h} ${first}. Maybe ${h} is ${t}.`, prompt: 'Which part shows it again?', answer: `${S} ${more}`, explain: `Somebody ${t} ${T.means}. Now we have it two times, so we can be more sure.`, wrong: [u, v].map((x) => [`${S} ${pick(rng, QVS1_TRAITS[x].acts)}`, 'That part', `shows that ${s} is ${x}. Somebody ${x} ${QVS1_TRAITS[x].means}.`]) }); }
+
+// What a story teaches. say the lesson; topic what the stories are about, in a word or two; us how a question says it; none why the lesson is not some
+// other story's; tales three stories, each with how it starts (set), the part that teaches (did), how it ends (end), the whole told short (short)
+// and a new middle that takes the lesson away (turn). The lion and the mouse, the ant and the grasshopper, and the dog and his reflection are Aesop's, told in our words.
+export const QVS1_TEACH = {
+  small: { say: 'Small helpers can do big things.', topic: 'Being small', us: 'that small helpers can do big things', none: 'nobody small does a big thing', tales: [
+    { h: 'Mouse', set: 'Lion laughed, because Mouse said she could help him one day', did: 'When Lion was caught in a net, Mouse chewed the ropes', end: 'Lion was free', short: 'Little Mouse chewed a net and let big Lion out', turn: 'Mouse runs away, and Lion gets out by himself' },
+    { h: 'Noelani', set: 'A ball rolled behind the sofa, and the big kids could not reach it', did: 'Noelani was the smallest, and she crawled in and got it', end: 'They all played again', short: 'The smallest kid got the ball that no big kid could reach', turn: 'a big kid gets the ball with one long arm' },
+    { h: 'the tugboat', set: 'A giant ship could not turn around', did: 'A little tugboat pushed it, bit by bit', end: 'The giant ship got home', short: 'A little tugboat pushed a giant ship home', turn: 'the giant ship turns around with no help' }] },
+  ready: { say: 'Get ready before you need it.', topic: 'Getting ready', us: 'to get ready early', none: 'nobody gets ready early', tales: [
+    { h: 'Ant', set: 'All summer long, Grasshopper sang and played', did: 'Ant put away food for the winter', end: 'When the snow came, Ant had plenty to eat', short: 'Ant put away food before the winter came', turn: 'Ant plays all summer, too, and there is still plenty to eat' },
+    { h: 'Monique', set: 'The sky was gray in the morning', did: 'Monique put an umbrella in her bag', end: 'At noon it rained, and she stayed dry', short: 'Monique packed an umbrella before the rain came', turn: 'Monique packs nothing, and it never rains' },
+    { h: 'Armando', set: 'Armando and his family were going camping', did: 'He put new batteries in the flashlight before they left', end: 'That night, he could see the path', short: 'Armando fixed his flashlight before the camping trip', turn: 'Armando packs nothing, and the moon is so bright that he can see' }] },
+  enough: { say: 'Be happy with what you have.', topic: 'Wanting more', us: 'to be happy with what we have', none: 'nobody wants more than they have', tales: [
+    { h: 'Dog', set: 'Dog had a bone, and he saw himself in the water and thought it was some other dog', did: 'He tried to get that bone, too, and he opened his mouth', end: 'His own bone fell in, and it was gone', short: 'Dog tried to get a second bone and lost his own', turn: 'Dog opens his mouth and gets two bones' },
+    { h: 'Shanice', set: 'Shanice had a red bike, and she wished for a blue one like her friend\'s', did: 'They traded for a day, and she missed her red one', end: 'She was so glad to get it back', short: 'Shanice wished for a new bike, and then she missed her own', turn: 'Shanice likes the blue bike best and keeps it' },
+    { h: 'Malcolm', set: 'Malcolm built a good tower, and he wanted it to be taller and taller', did: 'He put on one more block, and it all fell down', end: 'He said, It was just right before', short: 'Malcolm wanted a taller and taller tower, and it fell down', turn: 'Malcolm puts on ten more blocks, and it never falls' }] },
+  slow: { say: 'Slow down to get it right.', topic: 'Rushing', us: 'to slow down', none: 'nobody rushes', tales: [
+    { h: 'Dominic', set: 'Dominic buttoned his coat as fast as he could, and it was crooked', did: 'He started again, one button at a time', end: 'Then his coat was straight', short: 'Dominic\'s coat came out straight when he stopped rushing', turn: 'Dominic goes fast, and every button is right' },
+    { h: 'Eloise', set: 'Eloise ran with a bowl of soup, and it spilled', did: 'She got some more, and she walked, step by step', end: 'She did not spill a drop', short: 'Eloise spilled the soup when she ran, and not when she walked', turn: 'Eloise runs with the soup, and nothing spills' },
+    { h: 'Hiroshi', set: 'Hiroshi raced through his painting, and it smeared', did: 'On the next one, he let each color dry', end: 'It came out bright and clear', short: 'Hiroshi\'s painting smeared until he let each color dry', turn: 'Hiroshi races through it, and it looks great' }] },
+  first: { say: 'Get to know somebody before you decide.', topic: 'Meeting somebody new', us: 'to get to know somebody first', none: 'nobody meets anyone new', tales: [
+    { h: 'Ayumi', set: 'Ayumi thought the new boy was mad, because he did not talk', did: 'She sat with him, and he told her a funny joke', end: 'He was only shy', short: 'Ayumi thought the new boy was mad, and he was only shy', turn: 'the new boy is mad, just as Ayumi thought' },
+    { h: 'Raymond', set: 'The dog next door had a loud bark, and Raymond thought it was mean', did: 'He met it with his dad, and it wagged its tail', end: 'It was a sweet old dog', short: 'Raymond thought the loud dog was mean, and it was sweet', turn: 'the dog is mean, just as Raymond thought' },
+    { h: 'Tatiana', set: 'Tatiana thought her new neighbor was too old to be fun', did: 'She said hello, and he showed her three magic tricks', end: 'Now they are friends', short: 'Tatiana thought her neighbor was no fun, and he could do magic', turn: 'the neighbor is no fun, just as Tatiana thought' }] },
+  promise: { say: 'Keep your promise.', topic: 'Promises', us: 'to keep our promises', none: 'nobody makes a promise', tales: [
+    { h: 'Kwabena', set: 'Kwabena told his neighbor, I will feed your fish', did: 'It was raining hard, and he went over and fed them anyway', end: 'His neighbor came home to happy fish', short: 'Kwabena said he would feed the fish, and he did, even in the rain', turn: 'Kwabena stays home, and somebody else feeds the fish' },
+    { h: 'Parveen', set: 'Parveen told her brother, I will read to you tonight', did: 'Her friends were still outside, and she came in and read to him', end: 'He smiled the whole time', short: 'Parveen said she would read to her brother, and she came in to do it', turn: 'Parveen forgets, and her brother does not mind' },
+    { h: 'Esteban', set: 'Esteban told his cousin, I will save you a seat', did: 'Somebody asked for the seat, and Esteban said, It is for my cousin', end: 'His cousin got on the bus and sat right down', short: 'Esteban said he would save a seat, and he saved it', turn: 'Esteban gives the seat away, and his cousin does not mind' }] },
+  oops: { say: 'A mistake can turn into something good.', topic: 'Making a mistake', us: 'that a mistake can turn into something good', none: 'nobody makes a mistake', tales: [
+    { h: 'Keisha', set: 'Keisha spilled blue paint on her picture', did: 'She looked at the blob, and she gave it an eye and a tail', end: 'It was a whale, and she loved it', short: 'Keisha spilled some paint and made it into a whale', turn: 'Keisha spills nothing, and her picture stays the same' },
+    { h: 'Vihaan', set: 'Vihaan and his mom went the wrong way in the park', did: 'They looked around, and there was a little waterfall', end: 'Now it is the place they like best', short: 'Vihaan went the wrong way and found a waterfall', turn: 'Vihaan goes the right way and gets home' },
+    { h: 'Cheyenne', set: 'Cheyenne put too many bananas in the pancakes', did: 'Her dad put it all in a pan and baked it', end: 'It came out as banana bread', short: 'Cheyenne used too many bananas and got banana bread', turn: 'Cheyenne puts in just enough, and they eat pancakes' }] },
+  good: { say: 'Everybody is good at something.', topic: 'What you can do best', us: 'that everybody is good at something', none: 'nobody finds the thing they do best', tales: [
+    { h: 'Santino', set: 'Santino came in last in every race', did: 'Then the wagon broke, and he was the one who could fix it', end: 'Everybody clapped for him', short: 'Santino was not fast, and he was the best at fixing things', turn: 'Santino goes home before the wagon breaks' },
+    { h: 'Loretta', set: 'Loretta could not sing very well', did: 'The play needed a moon, and she painted a beautiful one', end: 'The whole room said, Oh', short: 'Loretta could not sing well, and she painted the best', turn: 'Loretta stays home from the play' },
+    { h: 'Penguin', set: 'Penguin could not fly when the gulls flew by', did: 'He dove in the water, and he swam faster than all of them', end: 'The gulls said, Teach us', short: 'Penguin could not fly, and he swam the best of all', turn: 'Penguin sits on the ice all day' }] },
+};
+export const QVS1_TEACHES = Object.keys(QVS1_TEACH);
+// Two lessons that one story could fairly teach, so neither is ever the other's wrong answer.
+export const QVS1_TEACH_NEAR = [['small', 'good'], ['small', 'first'], ['good', 'oops'], ['slow', 'oops'], ['slow', 'ready'], ['slow', 'enough'], ['first', 'good'], ['first', 'oops'], ['first', 'slow'], ['enough', 'oops'], ['ready', 'promise'], ['small', 'oops']];
+const qvs1Off = (rng, k, n) => { const out = []; for (const x of shuffle(rng, QVS1_TEACHES)) if (out.length < n && x !== k && !qvs1Near(QVS1_TEACH_NEAR, x, k)) out.push(x); return out; };
+const qvs1Pair = (rng, k) => shuffle(rng, [0, 1, 2]).slice(0, 2);
+// What do they both teach? Two stories that share nothing but the lesson.
+function qvs1Both(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEACH[k]; const [a, b] = qvs1Pair(rng, k).map((i) => T.tales[i].short);
+  return qvs1Ask(rng, { k, story: `Here are two stories. ${a}. ${b}.`, prompt: 'What do they both teach?', answer: T.say, explain: `The people and the places are new, and the lesson is the same one. ${T.say}`, wrong: qvs1Off(rng, k, 2).map((x) => [QVS1_TEACH[x].say, 'That lesson', `is for some other story. In these two, ${QVS1_TEACH[x].none}.`]) }); }
+// Which one teaches the same thing? Two stories to choose from, since three are more than a child can hold.
+function qvs1Same(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEACH[k]; const [i, j] = qvs1Pair(rng, k); const [x] = qvs1Off(rng, k, 1); const X = QVS1_TEACH[x];
+  return qvs1Ask(rng, { k, story: `Listen. ${T.tales[i].short}.`, prompt: 'Which story teaches the same thing?', answer: T.tales[j].short, explain: `They both teach us ${T.us}.`, wrong: [[pick(rng, X.tales).short, 'That story', `teaches us ${X.us}.`]] }); }
+// Is it the topic, the lesson, or what happened? One small thing said about a story, and which of the three it is.
+const QVS1_IS = { topic: 'The topic', lesson: 'The lesson', part: 'What happened' };
+function qvs1Topic(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEACH[k]; const t = pick(rng, T.tales); const is = pick(rng, Object.keys(QVS1_IS)); const line = is === 'topic' ? T.topic : is === 'lesson' ? T.say.replace(/\.$/, '') : t.did; const why = { topic: 'is only a word or two that tells what a story is about.', lesson: 'is an idea you can use, too, and not just this story.', part: 'is one thing somebody in the story did.' };
+  return qvs1Ask(rng, { k, story: `Listen. ${t.short}. Now hear this. ${line}.`, prompt: 'Is that the topic, the lesson, or what happened?', answer: QVS1_IS[is], explain: { topic: 'It is a word or two that tells what the story is about, so it is the topic.', lesson: 'It is an idea you can use yourself, so it is the lesson.', part: 'It is one thing in the story, so it is what happened.' }[is], wrong: Object.keys(QVS1_IS).filter((x) => x !== is).map((x) => [QVS1_IS[x], QVS1_IS[x], why[x]]) }); }
+// Does it still teach us that? A new name, a new time or a new place leaves the lesson; a new middle takes it away.
+const QVS1_SWAP = ['it all happens at night', 'it all happens far away', 'it all happens in the snow', 'it is a very long time ago'];
+function qvs1Still(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEACH[k]; const t = pick(rng, T.tales); const yes = rng() < 0.5; const swap = pick(rng, QVS1_SWAP.filter((s) => k !== 'ready' || !/snow/.test(s)));
+  return qvs1Ask(rng, { k, story: `Listen. ${t.short}. Now change it. This time, ${yes ? `${swap}, and the rest is the same` : t.turn}.`, prompt: `Does it still teach us ${T.us}?`, yes, explain: yes ? 'Yes. Only the time or the place is new. The same thing happens, so the lesson is the same.' : 'No. Now something new happens, and what happens makes the lesson.',
+    why: yes ? 'something new happens, but only the time or the place is new.' : 'the same thing happens, but this time the middle is new.' }); }
+// Which part is like that? The part that teaches in one story, matched to the part that teaches in another. Two parts to choose from, since three
+// are more than a child can hold.
+function qvs1Like(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEACH[k]; const [i, j] = qvs1Pair(rng, k); const a = T.tales[i]; const b = T.tales[j];
+  return qvs1Ask(rng, { k, story: `These stories teach us ${T.us}. In one, ${/^(?:He|She|They|It|When|On|Then|The|A|Her|Somebody) /.test(a.did) ? qvs1Low(a.did) : a.did}.`, prompt: 'Which part of a new story is like that?', answer: b.did, explain: `Both parts teach us ${T.us}.`, wrong: [rng() < 0.5 ? [b.set, 'That part', 'is how the new story starts, before the part that teaches.'] : [b.end, 'That part', 'is how the new story ends, after the part that teaches.']] }); }
+
+// Kinds of books: what each is called, what it has inside, and how it looks. Each topic has two titles and a page for each kind, with two facts for a
+// true book and two pages no true book could hold (each with why not).
+export const QVS1_KINDS = {
+  story: { word: 'A made-up story', has: 'Somebody with a problem', cover: 'shows something that could not really happen' },
+  true: { word: 'A true book', has: 'Facts about real things', cover: 'has lines that point to real parts' },
+  steps: { word: 'A how-to book', has: 'Steps to follow, in order', cover: 'has a one, a two and a three' },
+  poems: { word: 'A book of poems', has: 'Words that rhyme', cover: 'has short lines and a music note' },
+};
+export const QVS1_BOOKS = {
+  frog: { say: 'frogs', story: ['Frog Drives the Bus', 'The Frog Who Was Scared of Water'], true: ['All About Frogs', 'The Real Life of a Frog'], steps: ['How to Fold a Paper Frog', 'Make a Frog Mask'], poems: ['Hop, Plop, Drop', 'Frog on a Log'], pages: { story: 'Oh no, said Frog, this bus has no wheels', true: 'A frog starts its life as an egg', steps: 'First, fold the green paper', poems: 'Frog on a log, lost in the fog' }, facts: ['A frog starts its life as an egg', 'A frog has four legs'], no: [['Frog put on his hat and drove the bus', 'a frog cannot drive'], ['Oh no, said Frog, this bus has no wheels', 'a frog cannot talk']] },
+  moon: { say: 'the moon', story: ['The Moon Who Could Not Sleep', 'Goat Goes to the Moon'], true: ['All About the Moon', 'What Is the Moon Made Of?'], steps: ['How to Draw the Moon', 'Make a Moon Lamp'], poems: ['Moon, June, Spoon', 'Night Light, Moon Bright'], pages: { story: 'I am wide awake, said the Moon', true: 'The moon goes around the Earth', steps: 'First, draw a big circle', poems: 'Moon so bright, shine tonight' }, facts: ['The moon goes around the Earth', 'The moon is made of rock'], no: [['I am wide awake, said the Moon', 'the moon cannot talk'], ['Goat had lunch on the moon', 'no goat has been to the moon']] },
+  truck: { say: 'trucks', story: ['Little Truck Runs Away', 'The Truck Who Was Scared of the Dark'], true: ['All About Trucks', 'Real Trucks and Their Jobs'], steps: ['How to Build a Toy Truck', 'Make a Truck From a Box'], poems: ['Vroom, Zoom, Boom', 'Truck in the Muck'], pages: { story: 'Please leave the light on, said Little Truck', true: 'A dump truck has a back that tips up', steps: 'First, tape four lids on the box', poems: 'Truck in the muck, oh, what bad luck' }, facts: ['A dump truck has a back that tips up', 'A truck has wheels'], no: [['Please leave the light on, said Little Truck', 'a truck cannot talk'], ['Little Truck cried all night', 'a truck cannot cry']] },
+  bread: { say: 'bread', story: ['The Loaf That Ran Away', 'King Toast'], true: ['All About Bread', 'Real Bread Around the World'], steps: ['How to Bake Bread', 'Make Your Own Rolls'], poems: ['Crust, Crumb, Yum', 'Toast and Jam, Here I Am'], pages: { story: 'You cannot catch me, said the loaf', true: 'Bakers use flour to make bread', steps: 'First, mix the flour and the water', poems: 'Bread in the pan, eat it if you can' }, facts: ['Bakers use flour to make bread', 'Bread bakes in a hot oven'], no: [['You cannot catch me, said the loaf', 'a loaf cannot talk'], ['The loaf ran down the hill on its two legs', 'a loaf has no legs']] },
+  dog: { say: 'dogs', story: ['The Dog Who Said Meow', 'Dog Opens a Shop'], true: ['All About Dogs', 'Real Dogs With Real Jobs'], steps: ['How to Wash a Dog', 'Teach Your Dog to Sit'], poems: ['Wag, Bag, Zigzag', 'Pup, Pup, Hiccup'], pages: { story: 'May I help you, said Dog at his shop', true: 'A dog can smell things we cannot smell', steps: 'First, get the dog wet', poems: 'My dog Jig has a wig that is big' }, facts: ['A dog can smell things we cannot smell', 'A baby dog is called a puppy'], no: [['May I help you, said Dog at his shop', 'a dog cannot talk'], ['Dog read the news and made some toast', 'a dog cannot read']] },
+  boat: { say: 'boats', story: ['The Boat That Could Talk', 'Captain Duck'], true: ['All About Boats', 'Real Boats of Long Ago'], steps: ['How to Make a Foil Boat', 'Fold a Paper Boat'], poems: ['Float, Boat, Float', 'Row, Row, Row, Slow'], pages: { story: 'Hop in, said the boat, and bring a snack', true: 'A sail catches the wind', steps: 'First, press the foil over a bowl', poems: 'Little boat, float, float, float' }, facts: ['A sail catches the wind', 'A boat can float on water'], no: [['Hop in, said the boat, and bring a snack', 'a boat cannot talk'], ['Captain Duck put on his boots', 'a duck cannot be a captain']] },
+};
+export const QVS1_TOPICS = Object.keys(QVS1_BOOKS); export const QVS1_KIND = Object.keys(QVS1_KINDS);
+const qvs1Book = (rng) => { const b = pick(rng, QVS1_TOPICS); const kind = pick(rng, QVS1_KIND); return { b, kind, title: pick(rng, QVS1_BOOKS[b][kind]), off: shuffle(rng, QVS1_KIND.filter((x) => x !== kind)).slice(0, 2) }; };
+const qvs1Called = (t) => `This book is called ${t}${/\?$/.test(t) ? '' : '.'}`;
+// What kind of book is it, and what is in it? Every topic comes in every kind, so what the book is about never tells.
+function qvs1What(rng) { const { b, kind, title, off } = qvs1Book(rng); const K = QVS1_KINDS[kind];
+  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'What kind of book is it?', answer: K.word, explain: `The title tells you. ${K.word} has something special inside. ${K.has}.`, wrong: off.map((x) => [QVS1_KINDS[x].word, QVS1_KINDS[x].word, `has something else inside. ${QVS1_KINDS[x].has}.`]) }); }
+function qvs1Has(rng) { const { b, kind, title, off } = qvs1Book(rng); const K = QVS1_KINDS[kind];
+  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'What do you think is in it?', answer: K.has, explain: `It sounds like ${qvs1Low(K.word)}, so that is a good guess.`, wrong: off.map((x) => [QVS1_KINDS[x].has, 'That guess', `is for ${qvs1Low(QVS1_KINDS[x].word)}. This title does not sound like one.`]) }); }
+// Which cover is it? One topic, three covers, told apart by how each kind of book looks.
+function qvs1Cover(rng) { const { b, kind, off } = qvs1Book(rng); const K = QVS1_KINDS[kind];
+  return qvs1Ask(rng, { k: `book ${b}`, story: `Here are three books about ${QVS1_BOOKS[b].say}. We want ${qvs1Low(K.word)}.`, prompt: 'Which cover is it?', answer: qvs1T(`book.${b}.${kind}`), explain: `This cover ${K.cover}.`, wrong: off.map((x) => [qvs1T(`book.${b}.${x}`), 'That cover', `${QVS1_KINDS[x].cover}, so it is ${qvs1Low(QVS1_KINDS[x].word)}.`]) }); }
+// Which page is in it? Three pages on one topic, each from a different kind of book.
+function qvs1Page(rng) { const { b, kind, title, off } = qvs1Book(rng); const P = QVS1_BOOKS[b].pages;
+  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'Which page could be in it?', answer: P[kind], explain: `It is ${qvs1Low(QVS1_KINDS[kind].word)}, and this page fits. ${QVS1_KINDS[kind].has}.`, wrong: off.map((x) => [P[x], 'That page', `sounds like ${qvs1Low(QVS1_KINDS[x].word)}, and this title does not.`]) }); }
+// Could this page be in a true book?
+function qvs1True(rng) { const b = pick(rng, QVS1_TOPICS); const B = QVS1_BOOKS[b]; const yes = rng() < 0.5; const [no, why] = pick(rng, B.no); const page = yes ? pick(rng, B.facts) : no;
+  return qvs1Ask(rng, { k: `book ${b}`, story: `Here is one page. ${page}.`, prompt: 'Could this page be in a true book?', yes, explain: yes ? `Yes. It is a fact about ${B.say}, and a true book has facts.` : `No. Really, ${why}. That page is from a made-up story.`,
+    why: yes ? 'it is made up, but it is a fact about real things.' : `it is a fact, but really, ${why}.` }); }
+// A guess, the page that spoils it, and a better guess that uses the page. old is the guess we had; off leaves the page out.
+export const QVS1_GUESS = [
+  { title: 'The Loaf That Ran Away', guess: 'A dog will eat the loaf', page: 'the dog took one bite and fell asleep', better: 'The loaf will get away now', off: 'The dog is still running fast' },
+  { title: 'Captain Duck', guess: 'Duck will find gold', page: 'the map said, soup this way', better: 'Duck will find some soup', off: 'Duck does not have a map' },
+  { title: 'The Moon Who Could Not Sleep', guess: 'The stars will sing to her', page: 'all of the stars had gone home', better: 'Somebody else will help the Moon', off: 'The stars are right beside her' },
+  { title: 'Little Truck Runs Away', guess: 'Little Truck will hide in the barn', page: 'the barn door was shut tight', better: 'Little Truck will hide someplace else', off: 'The barn door is wide open' },
+  { title: 'The Dog Who Said Meow', guess: 'The cats will be mad at Dog', page: 'the cats laughed and sat down with Dog', better: 'The cats will be friends with Dog', off: 'The cats will never meet Dog' },
+  { title: 'What Is the Moon Made Of?', guess: 'It will say the moon is cheese', page: 'the moon is made of rock', better: 'It will tell about moon rocks', off: 'It will say the moon is a balloon' },
+  { title: 'The Real Life of a Frog', guess: 'It starts with a little frog', page: 'first, there is an egg', better: 'Next, something will come out of the egg', off: 'There are no eggs in this book' },
+  { title: 'How to Make a Foil Boat', guess: 'We will need wood', page: 'get some foil and a bowl', better: 'We will press the foil on the bowl', off: 'We will need nothing at all' },
+  { title: 'How to Wash a Dog', guess: 'We start with the soap', page: 'first, get the dog wet', better: 'The soap will come next', off: 'The dog will stay dry' },
+  { title: 'King Toast', guess: 'The king is a man', page: 'the king jumped out of the toaster', better: 'The king is a piece of toast', off: 'There is no king in this book' },
+  { title: 'The Frog Who Was Scared of Water', guess: 'Frog will never get wet', page: 'Frog put in one toe, and it felt nice', better: 'Frog will go for a swim', off: 'The water hurt his toe' },
+  { title: 'Goat Goes to the Moon', guess: 'Goat will ride in a rocket', page: 'Goat got out a very, very tall ladder', better: 'Goat will climb up', off: 'Goat has nothing to climb on' },
+  { title: 'The Truck Who Was Scared of the Dark', guess: 'Nobody will help the truck', page: 'a firefly flew in and lit up the room', better: 'The firefly will help the truck', off: 'The room is still dark' },
+  { title: 'The Boat That Could Talk', guess: 'The boat will talk to a fish', page: 'nobody heard the boat but one little girl', better: 'The boat will talk to the girl', off: 'Everybody can hear the boat' },
+  { title: 'Dog Opens a Shop', guess: 'Dog will sell bones', page: 'the sign on the shop said, Hats', better: 'Dog will sell hats', off: 'The shop has no sign' },
+  { title: 'How to Bake Bread', guess: 'It is ready to eat now', page: 'now it goes in the oven', better: 'It will bake for a while', off: 'We do not need an oven' },
+];
+function qvs1Better(rng) { const i = randInt(rng, 0, QVS1_GUESS.length - 1); const G = QVS1_GUESS[i];
+  return qvs1Ask(rng, { k: `guess ${i}`, story: `${qvs1Called(G.title)} We guessed, ${G.guess}. Then the page said, ${G.page}.`, prompt: 'What is a better guess now?', answer: G.better, explain: `The page said, ${G.page}. A better guess uses that.`, wrong: [[G.guess, 'That', 'is the guess we had before. The page gave us something new to use.'], [G.off, 'That guess', 'does not fit what the page said. Listen to the page again.']] }); }
+Object.assign(GENERATORS, {
+  'qvs1-fix-after': (rng) => qvs1After(rng), 'qvs1-fix-told': (rng) => qvs1Told(rng), 'qvs1-fix-next': (rng) => qvs1Next(rng), 'qvs1-fix-row': (rng) => qvs1Row(rng), 'qvs1-fix-done': (rng) => qvs1Done(rng),
+  'qvs1-why-clue': (rng) => qvs1Clue(rng), 'qvs1-why-which': (rng) => qvs1Which(rng), 'qvs1-why-sure': (rng) => qvs1Sure(rng), 'qvs1-like-twice': (rng) => qvs1Twice(rng), 'qvs1-like-again': (rng) => qvs1Again(rng),
+  'qvs1-teach-both': (rng) => qvs1Both(rng), 'qvs1-teach-same': (rng) => qvs1Same(rng), 'qvs1-teach-topic': (rng) => qvs1Topic(rng), 'qvs1-teach-still': (rng) => qvs1Still(rng), 'qvs1-teach-like': (rng) => qvs1Like(rng),
+  'qvs1-book-kind': (rng) => qvs1What(rng), 'qvs1-book-has': (rng) => qvs1Has(rng), 'qvs1-book-cover': (rng) => qvs1Cover(rng), 'qvs1-book-page': (rng) => qvs1Page(rng), 'qvs1-book-true': (rng) => qvs1True(rng), 'qvs1-book-guess': (rng) => qvs1Better(rng),
+});
+// The pictures of these lessons (kind saga, drawn by QVS1Saga in src/ui.jsx). row.m.b.s is a problem's row: a ball for the problem, one as big as it was
+// after each try, and a star for the fix. book.frog.story is a book's cover, and at.kitten.half one small scene. One or two stand side by side.
+export const QVS1_AT = {
+  'kitten.hid': ['a kitten under a porch', ['kitten', 'porch|hid']], 'kitten.back': ['a kitten far back in the dark under a porch', ['kitten|it', 'farther back']], 'kitten.half': ['a kitten halfway out from under a porch', ['kitten|it', 'halfway|quiet']], 'kitten.out': ['a kitten eating fish from a dish', ['kitten', 'dish']],
+  'plant.down': ['a bean plant that fell over', ['plant', 'fell']], 'plant.up': ['a bean plant tied to a stick', ['plant', 'stick']], 'hat.stuck': ['a hat and a scarf stuck in a tree', ['hat', 'tree|scarf']], 'hat.down': ['a rake and a hat on the grass', ['hat', 'rake']],
+  'bed.box': ['a box under a bed', ['box', 'bed|two reasons']], 'bed.bow': ['a box with a bow, and a card', ['bow', 'card']], 'boots.puddle': ['rain boots and a puddle', ['boots', 'puddles']], 'plates.five': ['five plates on a table', ['plates']],
+  'lion.net': ['a lion under a net and a mouse', ['lion', 'mouse']], 'tug.ship': ['a little tugboat pushing a giant ship', ['tugboat|ship']], 'coat.crooked': ['a coat buttoned the wrong way', ['button|coat']], 'paint.whale': ['a blob of blue paint with an eye and a tail', ['paint', 'whale']],
+};
+export const qvs1Read = (tok) => { const p = String(tok).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); if (p[0] === 'row') return p.length > 2 && p.length < 5 && p.slice(1).every((z) => /^[bsm]$/.test(z)) ? { kind: 'row', balls: p.slice(1) } : null;
+  if (p[0] === 'book') return p.length === 3 && own(QVS1_BOOKS, p[1]) && own(QVS1_KINDS, p[2]) ? { kind: 'book', b: p[1], look: p[2] } : null; const at = p.slice(1).join('.'); return p[0] === 'at' && own(QVS1_AT, at) ? { kind: 'at', at } : null; };
+export const qvs1Of = (c) => { const m = /^saga:([a-z.]+(?:\+[a-z.]+)?)$/.exec(String(c)); return m && m[1].split('+').every(qvs1Read) ? m[1] : null; };
+const qvs1Name = (tok) => { const f = qvs1Read(tok); if (f.kind === 'at') return QVS1_AT[f.at][0]; if (f.kind === 'book') return `a book cover about ${QVS1_BOOKS[f.b].say} that ${QVS1_KINDS[f.look].cover}`; const z = { b: 'a big ball', s: 'a small ball', m: 'a middle-sized ball' }; return `${f.balls.map((x) => z[x]).join(', ')} and a star`; };
+export const qvs1Said = (c) => { const tok = qvs1Of(c); return tok ? tok.split('+').map(qvs1Name).join(' and ') : null; };
+export const qvs1Tokens = (v) => { const s = v && typeof v.show === 'string' ? qvs1Of(`saga:${v.show}`) : null; return s ? s.split('+') : []; };
+// The word or two a lesson line names a picture by (the scripts test).
+export const qvs1Heard = (tok) => { const f = qvs1Read(tok); return f.kind === 'at' ? QVS1_AT[f.at][1] : f.kind === 'row' ? ['ball', 'star'] : [{ frog: 'frog', moon: 'moon', truck: 'truck', bread: 'bread|loaf|loaves', dog: 'dog', boat: 'boat' }[f.b]]; };
+
 // ---- Ask, Guess, and Find Out, Alike and Not Alike, and I Liked It, Because (pass QU, engineer A3): three more lessons on the table of tales. In
 // plain terms: everything a question says about a tale is read from QUA_TALES above, so no answer can disagree with a tale, and this one table
 // adds, for each of the twenty-four, what a reader's lesson needs:
@@ -69900,6 +70326,7 @@ export function describeChoice(choice, q = null) {
   const serveSaid = qtcaSaid(raw); if (serveSaid) return serveSaid;
   // The tales' animals, places and three pictures (pass QU, engineer A), said by quaSaid.
   const taleSaid = quaSaid(raw); if (taleSaid) return taleSaid;
+  const sagaSaid = qvs1Said(raw); if (sagaSaid) return sagaSaid;   // Grade 1's stories and books (pass QV, engineer S1)
   // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;
   // Me and my mind, and I wonder (pass QT, engineer PS): a sense, a dark shape, a face, a plan, a row of children or a share, said by qtpsSaid.

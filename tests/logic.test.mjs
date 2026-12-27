@@ -12258,18 +12258,8 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     if (genId === 'p3-more' && dotCount(q.answer) !== Math.max(...q.choices.map(dotCount))) problems.push('pre-K more wrong');
     // Grade 1, re-derived from the numbers in the words
     const g1 = text.match(/\d+/g) ? text.match(/\d+/g).map(Number) : [];
-    if ((genId === 'g1-add' || genId === 'g1-add-story') && Number(q.answer) !== g1[0] + g1[1]) problems.push('grade 1 add wrong');
-    if (genId === 'g1-make-ten-add') { const m2 = q.prompt.match(/(\d+) \+ (\d+)\?/); if (Number(q.answer) !== Number(m2[1]) + Number(m2[2])) problems.push('make ten add wrong'); }
-    if (genId === 'g1-add-pic' && dotCount(q.answer) !== g1[0] + g1[1]) problems.push('add picture wrong');
-    if (genId === 'g1-add-missing' && g1[0] + Number(q.answer) !== g1[1]) problems.push('missing addend wrong');
-    if ((genId === 'g1-sub' || genId === 'g1-sub-story') && Number(q.answer) !== g1[0] - g1[1]) problems.push('grade 1 subtract wrong');
     if (genId === 'g1-sub-undo') { const [a, b] = g1; if (Number(q.answer) !== a) problems.push('sub undo wrong'); }
-    if (genId === 'g1-sub-pic' && dotCount(q.answer) !== g1[0] - g1[1]) problems.push('sub picture wrong');
-    if (genId === 'g1-compare-diff' && Number(q.answer) !== g1[0] - g1[1]) problems.push('difference wrong');
     // Pass KT: the kinds added at the full standard, each re-derived from the numbers in the words.
-    if (genId === 'g1-add-start' && Number(q.answer) + g1[0] !== g1[1]) problems.push('missing start wrong');
-    if (genId === 'g1-sub-missing' && g1[0] - Number(q.answer) !== g1[1]) problems.push('missing take-away wrong');
-    if (genId === 'g1-sub-start' && Number(q.answer) - g1[0] !== g1[1]) problems.push('missing start of take-away wrong');
     if (genId === 'g1-more-less-same') { const [a, b] = g1; if (q.answer !== (a > b ? 'Greater than' : a < b ? 'Less than' : 'Equal to')) problems.push('greater, less or equal wrong'); }
     if (genId === 'g1-which-sign') { const [a, b] = g1; if (q.answer !== (a > b ? '>' : a < b ? '<' : '=')) problems.push('comparison sign wrong'); }
     if (genId === 'g1-bigger' && Number(q.answer) !== Math.max(...q.choices.map(Number))) problems.push('grade 1 bigger wrong');
@@ -21193,7 +21183,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const pr = L.deriveProgress(ev);
     ok('both memory checks count in the review tally', pr.review.asked === 2 && pr.review.correct === 1); }
   // Course search: every typed word must appear, and grades are matched every way they are said
-  ok('"grade 1 math" finds the two grade 1 math courses and nothing else', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'grade 1 math')).map((c) => c.id).join() === 'numbers-1,shapes-1');   // two courses since pass LC
+  ok('"grade 1 math" finds the three grade 1 math courses and nothing else', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'grade 1 math')).map((c) => c.id).join() === 'numbers-1,adding-1,shapes-1');   // two courses since pass LC, three since pass QV
   ok('"1st grade" and "first grade" find the same courses', JSON.stringify(L.COURSES.filter((c) => L.matchesCourseSearch(c, '1st grade')).map((c) => c.id)) === JSON.stringify(L.COURSES.filter((c) => L.matchesCourseSearch(c, 'first grade')).map((c) => c.id)) && L.COURSES.some((c) => L.matchesCourseSearch(c, '1st grade')));
   ok('"math" finds every math course', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'math')).length === L.COURSES.filter((c) => c.subject === 'Math').length);
   ok('"kinder reading" narrows to kindergarten reading', L.COURSES.filter((c) => L.matchesCourseSearch(c, 'kinder reading')).map((c) => c.id).join() === 'letters-k,stories-k,writing-k');
@@ -22954,7 +22944,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     // flag one (a planted "1 dot have no partner" caught, "11 dots have no partner" and "1 of the dots are red" passed). Since round one's
     // code read a count of minus one is read as one here, as the tidy step has read it since pass IB (grade 6's temperature bank says "-1
     // degree", never "-1 degrees", pinned), and a planted "-1 more are coming" is flagged.
-    const ONE_BANKS = ['s10-molarity', 'g1-add-pic', 'g1-sub-story', 'g1-compare-diff'];
+    const ONE_BANKS = ['s10-molarity', 'qve1-how-many-sticks', 'qve1-open-tens', 'qve2-dots-more'];   // since pass QV grade 1's own, in place of three old banks of adding and subtracting
     const oneVerbs = ONE_BANKS.flatMap((g) => Array.from({ length: 200 }, (_, i) => L.generateQuestion(g, i + 1)).filter((q) => /(?:^|[^\d.,/])(?<!\b\d+ [a-z]+ and )1 [a-z]+(?: of [a-z]+)? (are|were|have)\b/.test([q.story, q.prompt, q.explain].join(' '))).map((q) => g + ' ' + q.seed));
     const ones = ONE_BANKS.map((g) => Array.from({ length: 200 }, (_, i) => L.generateQuestion(g, i + 1)).filter((q) => /(?:^|[^\d.,/])1 [a-z]+/.test([q.story, q.prompt, q.explain].join(' '))).length);
     const temps = Array.from({ length: 300 }, (_, i) => L.generateQuestion('g6-temperature', i + 1)).map((q) => [q.story, q.prompt, q.explain, q.answer, ...(q.choices || [])].join(' '));
@@ -23147,20 +23137,20 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   ok('two misses, a loop back and two more misses is stuck, with the rounds and the lesson looped to', stuckInfo && stuckInfo.rounds === 4 && stuckInfo.loopedTo === L.prerequisitesOf('adding-to-20').slice(-1)[0] && L.stuckAfterReviewIds(stuck).includes('adding-to-20'));
   ok('a pass on the reopened lesson clears stuck', L.lightReviewStuck([...stuck, pass('adding-to-20', 30)], 'adding-to-20') === null);
   const sStuck = L.lightReviewSentences(stuck, 'S-77');
-  ok('the stuck sentence, in Mikey\'s wording, says the score, the rounds, the loop back and that the lesson keeps its star', sStuck.length === 1 && /cannot seem to get past \*Adding to 20\*/.test(sStuck[0]) && /scored one out of five on their practice review/.test(sStuck[0]) && /four rounds at it without a pass and one of those rounds was after looping back to \*Making Ten\*/.test(sStuck[0]) && /keep its star/.test(sStuck[0]) && !/clicking below/.test(sStuck[0]));
+  ok('the stuck sentence, in Mikey\'s wording, says the score, the rounds, the loop back and that the lesson keeps its star', sStuck.length === 1 && /cannot seem to get past \*Count on to add\*/.test(sStuck[0]) && /scored one out of five on their practice review/.test(sStuck[0]) && /four rounds at it without a pass and one of those rounds was after looping back to \*Making Ten\*/.test(sStuck[0]) && /keep its star/.test(sStuck[0]) && !/clicking below/.test(sStuck[0]));
   ok('the popup version adds the line that points at the Move forward button, the summary version leaves it out', /You can still move S-77 forward by clicking below\./.test(L.stuckSentence(stuck, 'adding-to-20', 'S-77')) && !/clicking below/.test(L.stuckSentence(stuck, 'adding-to-20', 'S-77', { action: false })) && L.lightReviewSentences(stuck, 'S-77', 3, { action: true })[0] === L.stuckSentence(stuck, 'adding-to-20', 'S-77'));
   const moved = [...stuck, L.makeMovedForwardEvent('adding-to-20', iso(30))];
   const stMoved = L.lightReviewState(moved, 'adding-to-20');
   ok('moving forward closes the review: not reviewing, nothing due, the star untouched', stMoved.stage === 'moved' && L.reviewingIds(moved).length === 0 && L.stuckAfterReviewIds(moved).length === 0 && (L.lightReviewDue(moved, iso(120)) || {}).moduleId !== 'adding-to-20' && L.deriveProgress(moved).perModule['adding-to-20'].mastered === true);
   ok('the lesson stays in the memory checks after moving forward', L.deriveProgress(moved).masteredIds.includes('adding-to-20'));
   const sMoved = L.lightReviewSentences(moved, 'S-77');
-  ok('the moved sentence names the day, the loop back, and that the lesson keeps flowing through memory checks', sMoved.length === 1 && /You moved S-77 forward on \*Adding to 20\* on October 30/.test(sMoved[0]) && /loop back to \*/.test(sMoved[0]) && /continue to flow through infrequent memory checks/.test(sMoved[0]));
+  ok('the moved sentence names the day, the loop back, and that the lesson keeps flowing through memory checks', sMoved.length === 1 && /You moved S-77 forward on \*Count on to add\* on October 30/.test(sMoved[0]) && /loop back to \*/.test(sMoved[0]) && /continue to flow through infrequent memory checks/.test(sMoved[0]));
   { const h = L.lightReviewHistory(moved, 'S-77');
     ok('the history lists each review and each Move Forward with its date, newest first', h.length === 2 && h[0].kind === 'moved' && h[1].kind === 'fail' && h.every((x) => !!x.at) && String(h[0].at) > String(h[1].at) && /^You moved S-77 forward/.test(h[0].text));
     const hs = L.lightReviewHistory(stuck, 'S-77');
     ok('a lesson stuck right now is in the history too, without the action line', hs.length === 2 && hs[0].kind === 'stuck' && !/clicking below/.test(hs[0].text));
     const note = L.weeklyNote('S-77', moved, iso(31));
-    ok('the weekly note carries the week\'s practice reviews and Move Forward', /Practice reviews:/.test(note) && /You moved S-77 forward on \*\*Adding to 20\*\*/.test(note));
+    ok('the weekly note carries the week\'s practice reviews and Move Forward', /Practice reviews:/.test(note) && /You moved S-77 forward on \*\*Count on to add\*\*/.test(note));
     const later = L.weeklyNote('S-77', moved, iso(32));
     ok('the weekly note carries only that week\'s practice reviews (the Move Forward of day 30, not the review of day 24)', /You moved S-77 forward/.test(later) && !/took a short practice review of/.test(later));
     ok('Who Needs Help lists a lesson stuck after its practice review', JSON.stringify(L.classView([{ id: 's-77', label: 'S-77', events: stuck }], iso(30))).includes('since a practice review reopened it')); }
@@ -23171,11 +23161,11 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const nv2 = [...nv, miss('adding-to-20', 7)]; const ns = L.neverMasteredStuck(nv2, 'adding-to-20');
     ok('two misses, a loop back and two more misses on a lesson never mastered is stuck', !!ns && ns.rounds === 4 && ns.loopedTo === pre && L.neverMasteredStuckIds(nv2).includes('adding-to-20'));
     const sn = L.neverStuckSentence(nv2, 'adding-to-20', 'S-77');
-    ok('its sentence offers Move Forward and says the lesson stays on the list', /^S-77 cannot seem to master \*Adding to 20\*\. They have had four rounds at it without a pass and one of those rounds was after looping back to/.test(sn) && /clicking below/.test(sn) && L.actionStuckItems(nv2, 'S-77').some((x) => x.moduleId === 'adding-to-20'));
+    ok('its sentence offers Move Forward and says the lesson stays on the list', /^S-77 cannot seem to master \*Count on to add\*\. They have had four rounds at it without a pass and one of those rounds was after looping back to/.test(sn) && /clicking below/.test(sn) && L.actionStuckItems(nv2, 'S-77').some((x) => x.moduleId === 'adding-to-20'));
     const nmv = [...nv2, L.makeMovedForwardEvent('adding-to-20', iso(8))]; const pr = L.deriveProgress(nmv).perModule['adding-to-20'];
     ok('Move Forward on a lesson never mastered gives no star, and it is not stuck any more', pr.mastered === false && pr.movedPast === true && L.neverMasteredStuck(nmv, 'adding-to-20') === null && L.movedPastIds(nmv).includes('adding-to-20'));
     const stOf = (evs) => (L.moduleStatuses(L.deriveProgress(evs), ['adding-to-20', 'subtracting-to-20']).find((x) => x.id === 'subtracting-to-20') || {}).status;
-    ok('Move Forward opens the next lesson (Subtracting to 20 comes after Adding to 20)', stOf(nv2) === 'locked' && stOf(nmv) === 'available');
+    ok('Move Forward opens the next lesson (Subtracting to 20 comes after Count on to add)', stOf(nv2) === 'locked' && stOf(nmv) === 'available');
     ok('a lesson moved past comes back as a fresh-try review three weeks later', L.lightReviewQueue(nmv, iso(30)).some((x) => x.moduleId === 'adding-to-20' && x.stage === 'fresh') && !L.lightReviewQueue(nmv, iso(28)).some((x) => x.moduleId === 'adding-to-20'));
     const fr = L.buildLightReview(nmv, 3, L.lightReviewQueue(nmv, iso(30)).find((x) => x.moduleId === 'adding-to-20'));
     const fclear = [...nmv, L.makeLightReviewEvent(fr, [1, 1, 1, 1, 1].map((c) => ({ correct: !!c })), iso(30), iso(30))];
@@ -23185,7 +23175,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const hn = L.lightReviewHistory(ffail, 'S-77');
     ok('the history logs the move past and the fresh try, with dates', hn.some((x) => x.kind === 'moved' && /before it was mastered/.test(x.text) && !!x.at) && hn.some((x) => x.kind === 'fail' && /fresh-try practice review/.test(x.text)));
     const cvj = JSON.stringify(L.classView([{ id: 's-77', label: 'S-77', events: nmv }], iso(9)));
-    ok('Who Needs Help notes the move past and no longer calls the lesson stuck', /was moved past/.test(cvj) && !/is stuck on \*\*Adding to 20\*\*/.test(cvj)); }
+    ok('Who Needs Help notes the move past and no longer calls the lesson stuck', /was moved past/.test(cvj) && !/is stuck on \*\*Count on to add\*\*/.test(cvj)); }
   ok('a new star after moving forward restarts the schedule like any star', L.lightReviewState([...moved, ...star('adding-to-20', 40, 41)], 'adding-to-20').stage === 'first');
   // Two a day at most, oldest first, offered together at the start of the day and taken back to back (Mikey, passes LI to
   // LM): three lessons starred on one day give two reviews on the day they fall due and the third the next day.
@@ -23209,11 +23199,11 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   { const mastered = ['count-to-10', 'making-ten', 'eleven-to-twenty', 'one-more-one-less']; let hits = 0; for (let s = 1; s <= 40; s++) { const a = L.buildAttempt('adding-to-20', s, mastered, { probe: ['making-ten'] }); if (a.review && a.review.moduleId === 'making-ten') hits++; }
     ok('memory checks favor the lessons a failed quick look back probes', hits >= 20); }
   const sClear = L.lightReviewSentences([...events, L.makeLightReviewEvent(review, [1, 1, 1, 1, 1].map((c) => ({ correct: !!c })), iso(23), iso(23))], 'S-77');
-  ok('the clear-pass sentence, in Mikey\'s style, names the gap, the score and that no further review is planned', sClear[0] === 'S-77 took a short five-question practice review of *Adding to 20* three weeks after mastering it, without any warning, and scored five out of five. That lesson is holding, so no further review is planned.');
+  ok('the clear-pass sentence, in Mikey\'s style, names the gap, the score and that no further review is planned', sClear[0] === 'S-77 took a short five-question practice review of *Count on to add* three weeks after mastering it, without any warning, and scored five out of five. That lesson is holding, so no further review is planned.');
   const sBare = L.lightReviewSentences([...events, bare], 'S-77');
-  ok('the bare-pass sentence names the two kinds of questions missed', /^S-77 took a short practice review of \*Adding to 20\* and scored three out of five\. They are keeping the idea but it is not yet firm, so another short review comes in a week\. We will start that review with the two kinds of questions S-77 missed, ".+" and ".+"\.$/.test(sBare[0]));
+  ok('the bare-pass sentence names the two kinds of questions missed', /^S-77 took a short practice review of \*Count on to add\* and scored three out of five\. They are keeping the idea but it is not yet firm, so another short review comes in a week\. We will start that review with the two kinds of questions S-77 missed, ".+" and ".+"\.$/.test(sBare[0]));
   const sFail = L.lightReviewSentences([...events, L.makeLightReviewEvent(review, [1, 1, 0, 0, 0].map((c) => ({ correct: !!c })), iso(33), iso(33))], 'S-77');
-  ok('the fail sentence reads in Mikey\'s words', /^S-77 took a short practice review of \*Adding to 20\* four weeks after mastering it and scored two out of five\. This prompted us to reopen and reassign the lesson as well as restructure the memory checks in a way that probes S-77's understanding of the prerequisites\. Depending on how this goes, there's a chance of additional lessons reopening\.$/.test(sFail[0]));
+  ok('the fail sentence reads in Mikey\'s words', /^S-77 took a short practice review of \*Count on to add\* four weeks after mastering it and scored two out of five\. This prompted us to reopen and reassign the lesson as well as restructure the memory checks in a way that probes S-77's understanding of the prerequisites\. Depending on how this goes, there's a chance of additional lessons reopening\.$/.test(sFail[0]));
   ok('a light review counts toward confidence like a memory check', L.computeConfidence('adding-to-20', [...events, clear]).reviewsAsked === 5);
 })(); }
 
@@ -26145,7 +26135,7 @@ const moreRightProblems = (L) => { const r = {};
   const STAYS = ". It stays on Sam's list as not yet mastered and comes back as a practice review for a fresh try";
   const queued = (ev, id) => L.lightReviewQueue(ev, now).some((q) => q.moduleId === id);
   // The Equal sign missed twice and moved past three weeks before the moment dueAt, so its fresh try falls due then.
-  const dueOn = (dueAt) => [L.makeCoursesEnabledEvent(['numbers-1'], ago(60)), rnd('the-equal-sign', ago(30), 1), rnd('the-equal-sign', ago(29), 1), L.makeMovedForwardEvent('the-equal-sign', new Date(dueAt - 21 * DAY).toISOString())];
+  const dueOn = (dueAt) => [L.makeCoursesEnabledEvent(['adding-1'], ago(60)), rnd('the-equal-sign', ago(30), 1), rnd('the-equal-sign', ago(29), 1), L.makeMovedForwardEvent('the-equal-sign', new Date(dueAt - 21 * DAY).toISOString())];
   const CASES = {
     // pre-K 3 before pre-K 4 (course ids put pre-K 4's first), the subject's order inside a grade (grade 3's Art before its Math, which
     // the course list puts first), and the course's title inside a grade and subject, as the Assigned now list sorts them (grade 12's
@@ -26177,24 +26167,24 @@ const moreRightProblems = (L) => { const r = {};
       const t = F.moduleStory('Sam', ev, Z, now); return t.includes('A practice review reopened this lesson, so it is back for a full round') && !t.includes('will reappear again later as a memory check'); },
     // What the move did for the lessons that need it, read from the gate (MUST FIX 1), the gate's own reading checked beside each.
     'View progress: a lesson moved past that no assigned lesson needs': (F) => movedSay(F, movedPast('counting-k', 'coins-k'), 'coins-k') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`,
-    'View progress: a lesson moved past that opened the lesson that needs it': (F) => { const ev = movedPast('numbers-1', 'the-equal-sign');
+    'View progress: a lesson moved past that opened the lesson that needs it': (F) => { const ev = movedPast('adding-1', 'the-equal-sign');
       return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it, so the lesson that needs it is open${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson moved past whose lessons that need it wait on another lesson too': (F) => { const ev = movedPast('numbers-1', 'tens-and-ones'); const g = gateOf(ev);   // Teen numbers until pass QV retired it
       return g.get('break-a-ten') === 'available' && g.get('counting-to-120') === 'locked'
         && movedSay(F, ev, 'tens-and-ones') === `Sam was moved past this lesson before mastering it, which counts for the lessons that need it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson moved past whose one lesson that needs it waits on another lesson too': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k');   // the coins come after the graphs since pass QQ, and need Six to ten too
       return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it, which counts for the lesson that needs it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson passed once before the move, which opened the lesson that needs it': (F) => { const ev = movedPast('numbers-1', 'the-equal-sign', 5, [rnd('the-equal-sign', ago(20), full('the-equal-sign'))]);
+    'View progress: a lesson passed once before the move, which opened the lesson that needs it': (F) => { const ev = movedPast('adding-1', 'the-equal-sign', 5, [rnd('the-equal-sign', ago(20), full('the-equal-sign'))]);
       return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson passed once before the move, the lesson that needs it waiting on another': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k', 5, [rnd('picture-graphs-k', ago(20), full('picture-graphs-k'))]);
       return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson moved past whose lesson that needs it was opened by hand': (F) => { const ev = movedPast('numbers-1', 'the-equal-sign', 5, [L.makeUnlockEvent('number-sentences-and-stories', ago(30))]);
+    'View progress: a lesson moved past whose lesson that needs it was opened by hand': (F) => { const ev = movedPast('adding-1', 'the-equal-sign', 5, [L.makeUnlockEvent('number-sentences-and-stories', ago(30))]);
       return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
     // The fresh try's day by the queue's own rule (SHOULD CONSIDER 5): due since a day gone, the queue offering it from the start of its
     // day; a day still to come is the case above. Since round two's read (SHOULD CONSIDER 8) the very day says "which is due today", its
     // hour still to come or already gone, where it read "which has been due since November 16" on November 16; a minute before today
     // began is a day gone.
-    'View progress: a fresh try whose day has gone': (F) => { const ev = movedPast('numbers-1', 'the-equal-sign', 36);
+    'View progress: a fresh try whose day has gone': (F) => { const ev = movedPast('adding-1', 'the-equal-sign', 36);
       return queued(ev, 'the-equal-sign') && movedSay(F, ev, 'the-equal-sign').endsWith(`for a fresh try, which has been due since ${day(ago(36), 21)}.`); },
     'View progress: a fresh try due later today': (F) => { const end = new Date(NOW); end.setHours(23, 59, 59, 999); const dueAt = NOW + Math.floor((end.getTime() - NOW) / 2);
       const ev = dueOn(dueAt); return dueAt > NOW && queued(ev, 'the-equal-sign') && movedSay(F, ev, 'the-equal-sign').endsWith('for a fresh try, which is due today.'); },

@@ -20489,11 +20489,12 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Ten can be made from two numbers or from three. 6 + 4 makes ten, and so does 2 + 3 + 5, because two plus three is five and five plus five is ten.', show: { kind: 'tenframe', filled: 10 } },
         { say: 'A number can be missing from any place in a number sentence, even one with four numbers. Take 4 + 3 on the left and a missing number plus 2 on the right. The left side is seven, so the right side must be seven too. Five plus two is seven, so the missing number is five.', show: { kind: 'pans', left: '4 + 3', right: '? + 2' } },
         { say: 'Subtraction sits on a side too. 9 - 3 = 4 + 2 is true, because nine take away three is six and four plus two is six.', show: { kind: 'letters', text: '9 - 3 = 4 + 2' } },
+        { say: 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine. For ten take away eight, ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 4 } } },
         { say: 'To check any number sentence, work out each side and ask if they are the same. The same means true. Not the same means false.', show: { kind: 'pans', left: '9 - 3', right: '4 + 2' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.5E (understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s)), 1.5F (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation), 1.5G (apply properties of operations to add and subtract two or three numbers) and 1.3C (compose 10 with two or more addends with and without concrete objects), and Common Core 1.OA.D.7 (understand the meaning of the equal sign, and determine if equations involving addition and subtraction are true or false), 1.OA.D.8 (determine the unknown whole number in an addition or subtraction equation relating three whole numbers), 1.OA.B.3 (apply properties of operations as strategies to add and subtract) and 1.OA.A.2 (solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20).'],
-    generators: ['eq1-true-false', 'eq1-missing-four', 'eq1-turn-around', 'eq1-three', 'eq1-first-two', 'eq1-make-ten', 'eq1-meaning', 'eq1-balance', 'eq1-which-true'],
+    sources: ['Aligned with Texas TEKS 1.5E (understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s)), 1.5F (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation), 1.5G (apply properties of operations to add and subtract two or three numbers) and 1.3C (compose 10 with two or more addends with and without concrete objects), and Common Core 1.OA.D.7 (understand the meaning of the equal sign, and determine if equations involving addition and subtraction are true or false), 1.OA.D.8 (determine the unknown whole number in an addition or subtraction equation relating three whole numbers), 1.OA.B.3 (apply properties of operations as strategies to add and subtract), 1.OA.B.4 (understand subtraction as an unknown-addend problem) and 1.OA.A.2 (solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20).'],
+    generators: ['eq1-true-false', 'eq1-missing-four', 'eq1-turn-around', 'eq1-three', 'eq1-first-two', 'eq1-make-ten', 'eq1-meaning', 'eq1-balance', 'eq1-which-true', 'g1-sub-undo'],
   },
   {
     id: 'number-sentences-and-stories',
@@ -35873,6 +35874,12 @@ const nearNumbers = (rng, right, lo, hi, n = 4) => {
 const TENS_WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const tensWord = (n) => TENS_WORD[Math.floor(n / 10)];
 Object.assign(GENERATORS, {
+  // Subtracting undoes adding: The equal sign asks it since pass QV, until add-to-subtract (EARMARKS E123) is built on it.
+  'g1-sub-undo': (rng) => {
+    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, 10);
+    return { type: 'choice', story: null, prompt: `If ${a} + ${b} = ${a + b}, what is ${a + b} − ${b}?`, choices: nearNumbers(rng, a, 0, 20), answer: String(a),
+      explain: `Subtracting undoes adding. Taking the ${b} back off ${a + b} leaves the ${a} you started with, so ${a + b} − ${b} = ${a}.`, visual: null, explainVisual: null };
+  },
   // Ten less (pass KT, TEKS 1.5C and Common Core 1.NBT.C.5 name both ten more and ten less).
   // A multiple of ten plus a one-digit number (pass KT, TEKS 1.3A): the ten plus the ones fills in the ones.
   // The same number made another way (pass KT, TEKS 1.2B, in more than one way): one ten traded for ten ones.

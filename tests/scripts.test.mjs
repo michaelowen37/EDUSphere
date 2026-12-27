@@ -399,7 +399,9 @@ for (const mod of L.MODULES) {
     }
     if (show.kind === 'trace') {
       const t = show.text; const def = L.TRACE_LETTERS[t];
-      if (!def) mismatches.push(`${mod.id}: "${line.say}" shows an unknown trace ${t}`);
+      // A whole word or sentence writing itself (pass QV, engineer R5): every letter has strokes, and the line says its words.
+      if (show.word) { const words = t.toLowerCase().replace(/[^a-z ]/g, '').split(' '); if (![...t].every((c) => c === ' ' || L.TRACE_LETTERS[c]) || !words.every((w) => new RegExp(`\\b${w}\\b`).test(said.toLowerCase()))) mismatches.push(`${mod.id}: "${line.say}" shows the words ${t} writing themselves`); }
+      else if (!def) mismatches.push(`${mod.id}: "${line.say}" shows an unknown trace ${t}`);
       else {
         const fine = def.line ? /down|across|wav|zig|round|circle|line/.test(said) : t.startsWith('shape-') ? said.includes(t.slice(6)) : def.dots ? (/dot|picture/.test(said) || said.includes(t)) : (new RegExp(`\\b${t.toLowerCase()}\\b`).test(said) || /number|letter|line|arrow/.test(said));
         if (!fine) mismatches.push(`${mod.id}: "${line.say}" shows ${t} drawing itself`);
@@ -499,10 +501,14 @@ ok('the lessons whose spoken script waits for their grade (EARMARKS A44) still w
 // trace is traced in that lesson first (First strokes once asked for waves and zigzags it never drew). Connect the dots
 // pictures are exempt: the skill there is the order of the numbers, which one picture teaches.
 const traceBad = new Set();
+const kinderTraced = new Set(L.COURSES.filter((c) => c.grade === 'K').flatMap((c) => c.modules).flatMap((m) => (m.lesson.script || []).filter((l) => l.show && l.show.kind === 'trace').map((l) => l.show.text)));
 for (const id of reviewedIds) { const m = L.getModule(id); if (!m || !m.needsTouch) continue;
   const shown = new Set((m.lesson.script || []).filter((s) => s.show && s.show.kind === 'trace').map((s) => s.show.text));
   for (const g of new Set(m.generators)) for (let seed = 1; seed <= 60; seed++) { const q = L.generateQuestion(g, seed);
-    if (q.type === 'trace' && q.traceKind !== 'dots' && !(L.TRACE_LETTERS[q.answer] || {}).dots && !shown.has(q.answer)) traceBad.add(`${id}: ${q.answer}`); } }
+    if (q.type === 'trace' && q.traceKind !== 'dots' && q.traceKind !== 'word' && !(L.TRACE_LETTERS[q.answer] || {}).dots && !shown.has(q.answer)) traceBad.add(`${id}: ${q.answer}`);
+    // A word or a sentence (pass QV) is letters children have traced one at a time in kindergarten: its lesson shows a whole word, or the mark or the
+    // big letter asked alone, writing itself first, and every small and big letter of it is traced by a lesson of the grade below.
+    if (q.type === 'trace' && q.traceKind === 'word') { const asked = L.traceTargets(q).map((t) => t.ch); if (![...shown].some((t) => t.length > 1) || asked.some((c) => (/[a-z]/i.test(c) ? !kinderTraced.has(c) : !shown.has(c)))) traceBad.add(`${id}: ${q.answer}`); } } }
 ok('every line, shape or letter a reviewed lesson asks a child to trace is traced in that lesson first', traceBad.size === 0, [...traceBad].join(', '));
 // Every tracing lesson shows the stroke drawing itself, never a static letter or a count of dots (Mikey, 2026-09-14).
 const traced = L.MODULES.filter((m) => m.needsTouch && m.lesson.script);

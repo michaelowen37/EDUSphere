@@ -20987,7 +20987,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'What color asks for a color. What color is the bear? The bear is brown. That answers it.', show: { kind: 'jot', show: 'one.bear' } },
         { say: 'Who asks for a person or an animal. Who is under the table? The dog is under the table. Does that answer the question? Yes, because it tells who.', show: { kind: 'jot', show: 'at.dog.under.table' } },
         { say: 'Which sentence answers, Where is the frog? The frog is green tells a color. The log is brown is all about the log. The frog is by the log tells where, so that one is the answer.', show: { kind: 'jot', show: 'at.frog.by.log' } },
-        { say: 'These words are all mixed up. Can you put them in order? The word with the big letter goes first, and the word with the period goes last. The pig is pink.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'pig pink. The is' }, b: { kind: 'print', text: 'The pig is pink.' } } },
+        { say: 'What color is the pig? The pig is pink. Put the words of that answer in order. The big letter goes first, the period goes last, and one word is left over. It is color!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'pig color pink. The is' }, b: { kind: 'print', text: 'The pig is pink.' } } },
         { say: 'Then write it so somebody can read it. Keep every letter on the line, and leave a finger space after each word.', show: { kind: 'lined', show: 'finger:The pig is pink.' } },
         { say: 'Your turn, with a grown-up. Your grown-up asks, What can you do? Write your answer on paper, and start it with I can.', show: { kind: 'lined', show: 'finger:I can hop.' } },
       ],
@@ -63692,6 +63692,16 @@ export const qvr5Said = (raw) => { const o = /^lined:/.test(raw) ? qvr5Of(raw.sl
 
 // What a word or a sentence to trace asks for, letter by letter, and whether the child's lines are each of them (checkAnswer).
 export const traceTargets = (q) => (q && q.traceKind === 'word' ? (q.traceAt || [...q.answer].map((c, i) => i).filter((i) => q.answer[i] !== ' ')).map((i) => ({ at: i, ch: q.answer[i] })) : q ? [{ at: 0, ch: q.answer }] : []);
+// Whether a letter of a word is finished, so its pad may move on by itself. traceMatches forgives a missing part (a body alone passes as i, and a
+// circle as a), which would carry a child off before the dot or the line, so here every stroke must have ink near its middle, and there must be as
+// many lines as the letter has strokes, or, for a child who writes it without lifting, nearly as much ink.
+export function traceLetterDone(ch, paths, options = {}) {
+  const def = TRACE_LETTERS[ch]; if (!traceMatches(ch, paths, 14, options)) return false; if (def.tap) return true;
+  const len = (st) => st.reduce((n, p, i) => (i ? n + Math.hypot(p[0] - st[i - 1][0], p[1] - st[i - 1][1]) : 0), 0); const ink = paths.flat();
+  const middle = (st) => { const half = len(st) / 2; let n = 0; for (let i = 1; i < st.length; i++) { const d = Math.hypot(st[i][0] - st[i - 1][0], st[i][1] - st[i - 1][1]); if (n + d >= half && d > 0) { const t = (half - n) / d; return [st[i - 1][0] + (st[i][0] - st[i - 1][0]) * t, st[i - 1][1] + (st[i][1] - st[i - 1][1]) * t]; } n += d; } return st[0]; };
+  const sum = (list) => list.reduce((n, st) => n + len(st), 0);
+  return def.strokes.every((st) => { const m = middle(st); return ink.some((p) => Math.hypot(p[0] - m[0], p[1] - m[1]) <= 14); }) && (paths.length >= def.strokes.length || sum(paths) >= 0.85 * sum(def.strokes));
+}
 export const traceWordMatches = (q, given) => { const ts = traceTargets(q); return Array.isArray(given) && given.length === ts.length && ts.every((t, k) => traceMatches(t.ch, given[k], 14, { direction: !!q.checkDirection })); };
 
 // The words, each with a picture the app draws. A word's sounds are said as the reading lessons say them (cuh, the apple sound, tuh).
@@ -63742,7 +63752,7 @@ const QVR5_FORGOT = {
 };
 const QVR5_MARKS = { '.': ['Tap the period at the end.', 'A period ends a sentence that tells.', ['The dog ran.', 'We can hop.', 'The sun is hot.', 'The hen sat.']],
   '?': [`Trace the question mark at the end. ${QVR5_START}`, 'A question mark ends a sentence that asks.', ['Can we hop?', 'Is it hot?', 'Did Kim win?', 'Can Ben jog?']],
-  '!': [`Trace the exclamation point at the end. ${QVR5_START}`, 'An exclamation point ends a sentence with a strong feeling.', ['We did it!', 'Look at me!', 'I got a fox!', 'It is a bug!']] };
+  '!': [`Trace the exclamation point at the end. ${QVR5_START}`, 'An exclamation point ends a sentence with a strong feeling.', ['We did it!', 'Look at me!', 'I can do it!', 'It is a bug!']] };
 
 // 4. Write your answer. Scenes an animal and a place make (the jot pictures), with each one's color as it is drawn.
 const QVR5_COLOR = { frog: 'green', cat: 'orange', dog: 'brown', duck: 'yellow', bear: 'brown', log: 'brown', box: 'brown', table: 'brown' };
@@ -63750,15 +63760,16 @@ const QVR5_SCENES = [['frog', 'on', 'log'], ['frog', 'in', 'log'], ['cat', 'on',
 const QVR5_ASKS = {
   where: { q: ([w]) => `Where is the ${w}?`, wants: 'asks for a place', gets: 'tells the place', right: 'place', wrong: ['color', 'other'] },
   color: { q: ([w]) => `What color is the ${w}?`, wants: 'asks for a color', gets: 'tells the color', right: 'color', wrong: ['place', 'other'] },
-  who: { q: ([, r, t]) => `Who is ${r} the ${t}?`, wants: 'asks who is there', gets: 'tells who', right: 'place', wrong: ['color', 'other'] },
+  who: { q: ([, r, t]) => `Who is ${r} the ${t}?`, wants: 'asks who is there', gets: 'tells who', right: 'place', wrong: ['other'] },   // never the animal's color: The frog is green names the frog, so a child could fairly take it
 };
 const QVR5_TELLS = { place: ([w, r, t]) => `The ${w} is ${r} the ${t}.`, color: ([w]) => `The ${w} is ${QVR5_COLOR[w]}.`, other: ([, , t]) => `The ${t} is ${QVR5_COLOR[t]}.` };
 const qvr5Tells = (kind, [w, , t]) => ({ place: `tells where the ${w} is`, color: `tells what color the ${w} is`, other: `is all about the ${t}` })[kind];
-const qvr5Scene = ([w, r, t]) => ({ kind: 'jot', show: `at.${w}.${r}.${t}` });
+const qvr5Scene = ([w, r, t]) => ({ kind: 'jot', show: `at.${w}.${r}.${t}`, size: 130 });
 // A question whose answer is one short word the child can write.
 const QVR5_RIDDLES = [['What says moo?', 'cow'], ['What lays eggs?', 'hen'], ['What do you wear on your head?', 'hat'], ['What do you drink from?', 'cup'], ['What do you sleep in at night?', 'bed'], ['What is hot and bright in the sky?', 'sun'], ['What do you write with?', 'pen'], ['What do you catch fish in?', 'net'], ['What says woof?', 'dog'], ['What does a spider make?', 'web']];
-// A question, its answer in four words, and the words mixed up.
-const QVR5_MIXED = [['What color is the pig?', 'The pig is pink.'], ['What can the fox do?', 'The fox can dig.'], ['Who can hop?', 'My frog can hop.'], ['What does Ben have?', 'Ben has a map.'], ['What is hot?', 'The sun is hot.'], ['How is the hen?', 'The hen is wet.'], ['What can Meg do?', 'Meg can swim fast.'], ['Where is the cat?', 'It is in bed.'], ['What did Kim see?', 'Kim saw a bug.'], ['Who has the bag?', 'Sam has the bag.']];
+// A question, its answer in four words, and a word the answer does not have, which is left over: the words the voice says, and not their capital
+// and their period alone, put them in order.
+const QVR5_MIXED = [['What color is the pig?', 'The pig is pink.', 'color'], ['What can the fox do?', 'The fox can dig.', 'do'], ['Who can hop?', 'My frog can hop.', 'who'], ['What does Ben have?', 'Ben has a map.', 'does'], ['What is hot?', 'The sun is hot.', 'what'], ['How is the hen?', 'The hen is wet.', 'how'], ['What can Meg do?', 'Meg can swim fast.', 'do'], ['Where is the cat?', 'It is in bed.', 'where'], ['What did Kim see?', 'Kim saw a bug.', 'did'], ['Who has the bag?', 'Sam has the bag.', 'who']];
 // A question, the words that start its answer, the question's own first words, another thing's start, and a start with a word the question
 // never said, with that other thing and that word.
 const QVR5_STARTS = [['Where is the hen?', 'The hen is', 'Where is the', 'The barn is', 'The hen can', 'barn', 'can'], ['What can the frog do?', 'The frog can', 'What can the', 'The pond can', 'The frog is', 'pond', 'is'], ['Where are the socks?', 'The socks are', 'Where are the', 'The shoes are', 'The socks can', 'shoes', 'can'],
@@ -63802,14 +63813,14 @@ Object.assign(GENERATORS, {
 
   'qvr5-ans-trace': (rng) => { const [q, w] = pick(rng, QVR5_RIDDLES); return qvr5Word({ story: q, prompt: `The answer is ${w}. Trace it. ${QVR5_START}`, answer: w, icon: w, key: `riddle ${w}`, explain: `You wrote your answer in one word, ${w}!` }); },
   // A color is asked for half the time, so the longest sentence, which is always the one that tells a place, is right only half the time.
-  'qvr5-ans-which': (rng) => { const k = pick(rng, ['color', 'color', 'where', 'who']); const s = pick(rng, QVR5_SCENES); const a = QVR5_ASKS[k];
-    return qvr5Ask(rng, { story: a.q(s), prompt: 'Which sentence answers the question?', heard: true, show: qvr5Scene(s), answer: QVR5_TELLS[a.right](s), key: `answers ${k} ${s[0]} ${s[2]}`, explain: `The question ${a.wants}, and that sentence ${a.gets}.`, wrong: a.wrong.map((t) => [QVR5_TELLS[t](s), 'That sentence', `${qvr5Tells(t, s)}, and the question ${a.wants}.`]) }); },
-  // Yes half the time, whether the sentence tells a place or a color, so the sentence alone answers nothing.
-  'qvr5-ans-does': (rng) => { const k = pick(rng, ['color', 'color', 'where', 'who']); const s = pick(rng, QVR5_SCENES); const a = QVR5_ASKS[k]; const yes = rng() < 0.5; const t = yes ? a.right : a.wrong[0];
+  'qvr5-ans-which': (rng) => { const k = pick(rng, ['color', 'where']); const s = pick(rng, QVR5_SCENES); const a = QVR5_ASKS[k];
+    return qvr5Ask(rng, { story: a.q(s), prompt: 'Which sentence answers it?', heard: true, show: qvr5Scene(s), answer: QVR5_TELLS[a.right](s), key: `answers ${k} ${s[0]} ${s[2]}`, explain: `The question ${a.wants}, and that sentence ${a.gets}.`, wrong: a.wrong.map((t) => [QVR5_TELLS[t](s), 'That sentence', `${qvr5Tells(t, s)}, and the question ${a.wants}.`]) }); },
+  // Yes half the time, and about half for a sentence that tells a place and for one that tells a color, so the sentence alone answers little.
+  'qvr5-ans-does': (rng) => { const k = pick(rng, ['color', 'color', 'color', 'color', 'color', 'where', 'where', 'where', 'where', 'who']); const s = pick(rng, QVR5_SCENES); const a = QVR5_ASKS[k]; const yes = rng() < 0.5; const t = yes ? a.right : a.wrong[0];
     return qvr5Ask(rng, { story: `${a.q(s)} ${QVR5_TELLS[t](s)}`, prompt: 'Does that answer the question?', show: qvr5Scene(s), fixed: ['Yes', 'No'], answer: yes ? 'Yes' : 'No', key: `does ${k} ${s[0]} ${s[2]}`, explain: yes ? `Yes. The question ${a.wants}, and the sentence ${a.gets}.` : `No. The question ${a.wants}, and the sentence ${qvr5Tells(t, s)}.`,
       wrong: [yes ? ['No', 'The question', `${a.wants}, and the sentence ${k === 'who' ? `names the ${s[0]}` : qvr5Tells(t, s)}.`] : ['Yes', 'The question', `${a.wants}, but the sentence ${qvr5Tells(t, s)}.`]] }); },
-  'qvr5-ans-order': (rng) => { const [q, s] = pick(rng, QVR5_MIXED); const steps = s.split(' ').map((w) => `print:${w}`); let items = shuffle(rng, steps); if (items.every((x, i) => x === steps[i])) items = [...steps].reverse();
-    return { type: 'order', pick: steps.length, story: `${q} ${s}`, printedStory: 'Listen to a question and its answer.', prompt: 'Put the words of the answer in order.', items, choices: items, answer: steps.join(' | '), aboutWords: [`order ${s}`], explain: 'The big letter goes first, and the word with the period goes last.', visual: null, explainVisual: { kind: 'print', text: s } }; },
+  'qvr5-ans-order': (rng) => { const [q, s, extra] = pick(rng, QVR5_MIXED); const steps = s.split(' ').map((w) => `print:${w}`); let items = shuffle(rng, [...steps, `print:${extra}`]); if (steps.every((x, i) => x === items[i])) items = [...items].reverse();
+    return { type: 'order', pick: steps.length, story: `${q} ${s}`, printedStory: 'Listen to a question and its answer.', prompt: 'Put the words of the answer in order. One word is left over.', items, choices: items, answer: steps.join(' | '), aboutWords: [`order ${s}`], explain: `${s} The big letter goes first, and the period goes last.`, visual: null, explainVisual: { kind: 'print', text: s } }; },
   'qvr5-ans-start': (rng) => { const [q, a, again, other, verb, thing, word] = pick(rng, QVR5_STARTS); const all = [[`print:${again}`, 'That one', 'starts asking the question all over again. An answer tells.'], [`print:${other}`, 'That one', `starts with the ${thing}, and the question never said ${thing}.`], [`print:${verb}`, 'That one', `has the word ${word} in it, and the question never said ${word}.`]];
     return qvr5Ask(rng, { story: `Somebody asks, ${q}`, listen: 'Listen to the question.', prompt: 'Which words start the answer?', show: { kind: 'print', text: q }, answer: `print:${a}`, key: `start ${a} ${q}`, explain: `Turn the question's words around, and you have a start.`, wrong: qvr5Some(rng, all, 2) }); },
 });

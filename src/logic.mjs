@@ -1990,7 +1990,9 @@ export const GROWN_UP_CARD_OTHER = new Set(['p4-print-tells',
   'rd-find-word', 'rd-find-rhyme', 'qr5-four-find', 'qr5-change-which', 'qr5-change-away',
   // Since pass QR (engineer L8) the banks of Words we know by sight and Spell a word that say a word or a line and show no letter alone: their
   // print would tell the word heard, or leave the question with nothing to go on.
-  'qr8-sight-find', 'qr8-sight-missing', 'qr8-sight-count', 'qr8-sight-line', 'qr8-spell-order', 'qr8-spell-count', 'qr8-spell-cuh']);
+  'qr8-sight-find', 'qr8-sight-missing', 'qr8-sight-count', 'qr8-sight-line', 'qr8-spell-order', 'qr8-spell-count', 'qr8-spell-cuh',
+  // Since pass QV (engineer r8) the three banks of grade 1's quick words that say a word to be found in print.
+  'qvr8-one-find', 'qvr8-two-find', 'qvr8-three-find']);
 export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-ls-first', 'p3-ls-yesno', 'p3-look-name',
   'p4-name-letter', 'p4-name-sound', 'p4-name-first', 'p4-name-yesno', 'p4-end-letter', 'p4-end-sound', 'p4-end-first', 'p4-end-yesno',
   'p4-soe-letter', 'p4-soe-sound', 'p4-soe-first', 'p4-soe-yesno', 'p4-wbs-first', 'p4-wbs-last', 'p4-wbs-yesno',
@@ -21757,9 +21759,120 @@ function GRADE1_READING_MODULES() { return [
     sources: ['Aligned with Texas TEKS 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches three vowel teams, oa, ow and igh, and leaves out the other teams, the diphthongs and the other kinds of syllable) and Common Core RF.1.3.c in part (know final -e and common vowel team conventions for representing long vowel sounds; this lesson teaches oa, ow and igh, and leaves out the final e and the other teams).'],
     generators: ['qvr2-oi-read', 'qvr2-oi-word', 'qvr2-oi-gap', 'qvr2-oi-sound', 'qvr2-oi-line'],
   },
+  // Quick words you can sound out (pass QV, engineer r8; g1b.md's lesson 20): twenty-five little words whose letters nearly all say what they always say. The new
+  // idea past kindergarten's Words we know by sight: the words a reader mixes up are one letter apart (then, than, them), and the line says which one is right.
+  {
+    id: 'quick-words-1',
+    order: 12,
+    title: 'Quick words you can sound out',
+    tagline: 'Sound it out, then know it fast',
+    lesson: {
+      prose: true,
+      paragraphs: ['Some little words are on nearly every page. The first few times, you sound them out. Soon you know each one the moment you see it.', 'Look at every letter, since then, than and them are only one letter apart. Than puts two things side by side. Then tells what comes next.', 'When you are not sure of a word, read the whole line. The right word makes the line say something.'],
+      keyIdea: 'Sound it out a few times, look at every letter, and soon you know the word the moment you see it.',
+      pictures: [{ serial: 'P530', alt: 'A boy of about six with short straight black hair and light brown skin, in a green and white striped shirt, lying on his tummy on a round blue rug and turning a page of a big picture book, his eyes wide', step: 0 }],
+      example: { kind: 'letters', text: 'We ran, and then we sat.', caption: 'Then tells what comes next.' },
+      script: [
+        { say: 'Some little words are on nearly every page. When you know them quickly, you can think about the story!', show: { kind: 'pair', a: { kind: 'icon', name: 'book~cover' }, b: { kind: 'print', text: 'that' } } },
+        { say: 'The first few times, sound a word out. Buh, the umbrella sound, tuh. But! Soon you know it the moment you see it.', show: { kind: 'print', text: 'but' } },
+        { say: 'Here are ten short ones. At, on, an, if, up. Had, did, him, but, its. Every letter says the sound you know.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'at on an if up' }, b: { kind: 'print', text: 'had did him but its' } } },
+        { say: 'The letters T and H are a team in all of these. This, that, them. Then, than, with.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'this that them' }, b: { kind: 'print', text: 'then than with' } } },
+        { say: 'Which word says then? Listen. We ate, and then we went out. The first one says than, and the next one says them. The last one says then. Only one letter is different, so look at every one.', show: { kind: 'print', text: 'than them then' } },
+        { say: 'Than puts two things side by side. Six is less than ten. Then tells what comes next. We ran, and then we sat.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Six is less than ten.' }, b: { kind: 'print', text: 'We ran, and then we sat.' } } },
+        { say: 'A silent e is at work in these four. Like, time, make, made. The vowel says its own name.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'like time' }, b: { kind: 'print', text: 'make made' } } },
+        { say: 'Will ends with two of the letter L, and long ends with the letters N and G. By ends with a y that says eye.', show: { kind: 'print', text: 'will long by' } },
+        { say: 'Or and for have one part to learn by heart. Together, the letters O and R say the word or, and you hear it again in for.', show: { kind: 'letters', text: 'or for', highlight: 'or' } },
+        { say: 'A quick word can rhyme with a thing you know. That rhymes with cat, than rhymes with van, and then rhymes with hen.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'van' }, { kind: 'icon', name: 'hen' }] } },
+        { say: 'Up rhymes with cup, but rhymes with nut, and will rhymes with hill.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'nut' }, { kind: 'icon', name: 'hill~plain' }] } },
+        { say: 'Did rhymes with lid, this rhymes with kiss, and by rhymes with fly.', show: { kind: 'row', items: [{ kind: 'icon', name: 'lid' }, { kind: 'icon', name: 'kiss' }, { kind: 'icon', name: 'fly' }] } },
+        { say: 'Which word rhymes with cake? The first one says time, and the next one says made. The last one says make. Make, cake. That is the one.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cake' }, b: { kind: 'print', text: 'time made make' } } },
+        { say: 'Read the line. Which word goes in the gap? Try each one. My hat is did the bed? That sounds all wrong. My hat is on the bed. Yes!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'My hat is ___ the bed.' }, b: { kind: 'print', text: 'did on or' } } },
+        { say: 'Read the line. Which letter finishes the word? With the letter a, it says bat. With the letter u, it says but. I ran fast, but he did not.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'I ran fast, b_t he did not.' }, b: { kind: 'print', text: 'a u e' } } },
+        { say: 'Small words can move things. Here is a frog on a log, a hen by a box, and a dog on a bed.', show: { kind: 'row', items: [{ kind: 'icon', name: 'frog~on-log' }, { kind: 'icon', name: 'hen~by-box' }, { kind: 'icon', name: 'dog~on-bed' }] } },
+        { say: 'Now read a line, and find its picture. The cat is by the box, not on it. Read to the very end, because one little not can change it all!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The cat is by the box, not on it.' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cat~on-box' }, { kind: 'icon', name: 'cat~by-box' }] } } },
+        { say: 'Your turn. Read this line to a grown-up, and then hunt for one of its words in a book together.', show: { kind: 'print', text: 'This is the cake I made for him.' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2B.vi in part (identifying and reading at least 100 high-frequency words from a research-based list; this lesson teaches 25 of them, found by their print and read inside a line, and leaves out the child reading them out loud, which the app cannot hear) and 1.2C.iv in part (spelling high-frequency words from a research-based list; this lesson asks for the one letter missing from a word, and leaves out writing the word), and Common Core RF.1.3.g in part (recognize and read grade-appropriate irregularly spelled words; this lesson teaches or and for, whose letters O and R share one sound, and leaves out the words of the next two lessons). The words are from the first 200 of the Texas Education Agency\'s High-Frequency Word List (2021, created by Devin Kearns), which says it "is based on an analysis of four databases containing common English words."'],
+    generators: ['qvr8-one-find', 'qvr8-one-gap', 'qvr8-one-spell', 'qvr8-one-rhyme', 'qvr8-one-line'],
+  },
+  // Quick words that break the rules (pass QV, engineer r8; g1b.md's lesson 21): twenty-six words with a part to learn by heart, each read beside words that keep the
+  // rule (said beside paid). The new idea: two words can sound just the same and be written two ways (there and their, to and two), and only the line says which.
+  {
+    id: 'quick-words-2',
+    order: 13,
+    title: 'Quick words that break the rules',
+    tagline: 'One part to learn by heart',
+    lesson: {
+      prose: true,
+      paragraphs: ['Some words keep the rules, and some have a part that breaks one. The letters A and I say the name of the letter A in paid, but in said they say the elephant sound. Learn that part by heart.', 'There and their sound just the same, and so do to and two. Your ears cannot tell you which one to write, so think about what the line means.', 'There is for a place, and it has the word here inside it. Their means it belongs to them. Two is the number after one.'],
+      keyIdea: 'Most of a word keeps the rules. Learn the part that breaks one by heart, and let the line tell you there from their.',
+      pictures: [{ serial: 'P531', alt: 'A boy of about seven with short curly red hair and light skin with freckles, in a purple shirt, holding up two different socks, one striped and one with dots, and looking puzzled', step: 16 }],
+      example: { kind: 'letters', text: 'Their dog is up there.', caption: 'Their tells whose dog it is, and there tells where it is.' },
+      script: [
+        { say: 'Some words break the rules! In paid and rain, the letters A and I say the name of the letter A. But this word is said, and there they say the elephant sound. That one part you learn by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'paid rain' }, b: { kind: 'letters', text: 'said', highlight: 'ai' } } },
+        { say: 'In some, come, one, other and does, you hear the umbrella sound. I would like some milk.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'some come one' }, b: { kind: 'print', text: 'other does' } } },
+        { say: 'In many and any, the letter A says the elephant sound. In been, two of the letter E say the igloo sound.', show: { kind: 'print', text: 'many any been' } },
+        { say: 'Could and would are twins. In both, the letter L makes no sound at all. I could swim. I would like to.', show: { kind: 'print', text: 'could would' } },
+        { say: 'Read each word. In which one do you hear the umbrella sound? The first one says home, and the next one says hop. The last one says some, and that is the one.', show: { kind: 'print', text: 'home hop some' } },
+        { say: 'There and their sound just the same! There is for a place, and it has the word here inside it. Their means it belongs to them.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The dog is up there.' }, b: { kind: 'print', text: 'It is their dog.' } } },
+        { say: 'To and two sound the same, as well. We go to bed. I have two hats. Two is the number after one, and to does not count.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'We go to bed.' }, b: { kind: 'print', text: 'I have two hats.' } } },
+        { say: 'Read the line. Which word goes in the gap? The bed belongs to the pups, so we want the word that means it belongs to them. It is the last one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The pups are in ___ bed.' }, b: { kind: 'print', text: 'there they their' } } },
+        { say: 'Who ends the way two does, and it asks for a person. People starts with a sound you know, puh, and then the letters E and O say the name of the letter E.', show: { kind: 'print', text: 'who people' } },
+        { say: 'Here are more to know. Your, were, her. First, word, use. Look at each one, and say it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'your were her' }, b: { kind: 'print', text: 'first word use' } } },
+        { say: 'And here are four more. All, call, water, about. The word all hides inside call. Can you find it?', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'all call' }, b: { kind: 'print', text: 'water about' } } },
+        { say: 'Which word says were? Listen. We were in bed. The first one says her, and the next one says we. The last one says were.', show: { kind: 'print', text: 'her we were' } },
+        { say: 'Read the line. Which letters finish the word? Get up, said Mom. By ear, you might write the letter e. But we know this part by heart. It is the letters A and I.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Get up, s__d Mom.' }, b: { kind: 'print', text: 'e ai ee' } } },
+        { say: 'Now read a line, and find its picture. There is one frog. Three ducks and one frog, so it is the first picture.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'There is one frog.' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'frog~one-duck' }, { kind: 'icon', name: 'frog~two-duck' }] } } },
+        { say: 'Here there are two hens. And here, they are all pigs. One, two and all are little words, but they change the whole picture.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hen~two-pig' }, { kind: 'icon', name: 'pig~all-hen' }] } },
+        { say: 'Your turn. Read this line, one word at a time, and then say it the way you talk.', show: { kind: 'print', text: 'Who said I could use your other sock?' }, voices: [['Read this line, one word at a time, and then say it the way you talk.', 'tell', 'turn']] },
+        { say: 'Did you say, who said I could use your other sock? You read every word, and lots of them break the rules!', show: { kind: 'print', text: 'Who said I could use your other sock?' } },
+        { say: 'Write the word said with a grown-up, and draw a heart under the part you know by heart.', show: { kind: 'letters', text: 'said', highlight: 'ai' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2B.vi in part (identifying and reading at least 100 high-frequency words from a research-based list; this lesson teaches 26 high-frequency words, found by their print and read inside a line, and leaves out the child reading them out loud, which the app cannot hear) and 1.2C.iv in part (spelling high-frequency words from a research-based list; this lesson asks for the letters missing from a word, and for there or their and to or two by what a line means, and leaves out writing the word), and Common Core RF.1.3.g in part (recognize and read grade-appropriate irregularly spelled words; this lesson leaves out the child reading them out loud). The words but said and does are from the first 300 of the Texas Education Agency\'s High-Frequency Word List (2021, created by Devin Kearns). It leaves out words with an ending, and holds say and do.'],
+    generators: ['qvr8-two-find', 'qvr8-two-gap', 'qvr8-two-same', 'qvr8-two-rule', 'qvr8-two-spell', 'qvr8-two-line'],
+  },
+  // Quick words that ask and tell (pass QV, engineer r8; g1b.md's lesson 22): twenty-one words, most with a team of letters. The new idea: an answer tells which asking
+  // word was used (at six answers when, the red one answers which, by bus answers how), so a reader can work backwards. Pre-K 4 asked what who and where words ask for.
+  {
+    id: 'quick-words-3',
+    order: 14,
+    title: 'Quick words that ask and tell',
+    tagline: 'The answer tells you what was asked',
+    lesson: {
+      prose: true,
+      paragraphs: ['When, which and how all ask. When asks for a time, which asks you to pick one, and how asks the way to do something.', 'You can work backwards, too. At six is a time, so somebody asked when. The red one picks one, so somebody asked which.', 'The letters O and W, and the letters O and U, can both say the sound at the end of cow, as in now and out. Learn which word has which.'],
+      keyIdea: 'An answer tells you what was asked. A time answers when, a pick answers which, and a way to do something answers how.',
+      pictures: [{ serial: 'P532', alt: 'A girl of about seven with two long black braids and brown skin, in a yellow raincoat, stepping off a small green town bus and waving to her grandpa, who waits at the stop with a closed red umbrella', step: 17 }],
+      example: { kind: 'letters', text: 'When can we go? At six.', caption: 'At six is a time, so the asking word is when.' },
+      script: [
+        { say: 'You know the letters O and W from snow. They have one more sound, the one at the end of cow. How, now, down.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cow' }, b: { kind: 'print', text: 'how now down' } } },
+        { say: 'The letters O and U can say the cow sound, too. Out, our. Two teams, and one sound! So learn by heart which word has which.', show: { kind: 'print', text: 'out our' } },
+        { say: 'Read each word. In which one do you hear the sound at the end of cow? The first one says low, and the next one says not. The last one says now, and that is the one.', show: { kind: 'print', text: 'low not now' } },
+        { say: 'Here are teams you know well. May, day, way. See, each. And in these, a silent e is at work.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'may day way' }, b: { kind: 'print', text: 'see each these' } } },
+        { say: 'Look and good have two of the letter O. Together, they say the sound in the middle of book.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'book' }, b: { kind: 'print', text: 'look good' } } },
+        { say: 'Write sounds just like the word right, but it has a quiet w in front. And in find, the letter I says its own name with no silent e to help it.', show: { kind: 'print', text: 'write find' } },
+        { say: 'Here are four more to know. More, part, number, into. Two words you know make the word into, in and to.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'more part' }, b: { kind: 'print', text: 'number into' } } },
+        { say: 'Which word says how? Listen. How do you do it? The first one says who, and the next one says now. The last one says how. Who and how have the same three letters!', show: { kind: 'print', text: 'who now how' } },
+        { say: 'These three words ask. When asks for a time. Which asks you to pick one. How asks the way to do something.', show: { kind: 'print', text: 'when which how' } },
+        { say: 'Now work backwards! Read the answer. Which asking word is missing? The answer is, at six. That is a time, so the asking word is when.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: '___ can we go? At six.' }, b: { kind: 'print', text: 'How When Which' } } },
+        { say: 'This time the answer is, the red one. It picks one, so the asking word is which. Which hat is my hat? The red one.', show: { kind: 'print', text: 'Which hat is my hat? The red one.' } },
+        { say: 'This answer is, by bus. It tells the way, so the asking word is how. And if the answer is a person, somebody asked who.', show: { kind: 'print', text: 'How did you get there? By bus.' } },
+        { say: 'Read the line. Which letters finish the word? The cat got out. Your ears cannot tell the letters O and W from O and U here, so know it by heart. Out has O and U.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The cat got __t.' }, b: { kind: 'print', text: 'ow ou oa' } } },
+        { say: 'Here is a pig that goes into a box, and here is a hen that comes out of one. Look at the arrow each time.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pig~into-box' }, { kind: 'icon', name: 'hen~out-box' }] } },
+        { say: 'Now read a line, and find its picture. See the duck go down the hill. Read every word, because a duck can go up a hill, and so can a frog!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'See the duck go down the hill.' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'duck~up-hill' }, { kind: 'icon', name: 'duck~down-hill' }, { kind: 'icon', name: 'frog~down-hill' }] } } },
+        { say: 'Your turn. Read this line, and do what it says.', show: { kind: 'print', text: 'Look up. Find a good thing to see.' }, voices: [['Read this line, and do what it says.', 'tell', 'turn']] },
+        { say: 'Did you look up, and find a good thing to see? You read every word, and then you did what the line said. That is what reading is for!', show: { kind: 'print', text: 'Look up. Find a good thing to see.' } },
+        { say: 'Play a game with a grown-up. You say an answer, like by bus, or the big one. The grown-up works out what was asked. Then trade!', show: { kind: 'print', text: 'when which how' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2B.vi in part (identifying and reading at least 100 high-frequency words from a research-based list; this lesson teaches 21 of them, found by their print and read inside a line, and leaves out the child reading them out loud, which the app cannot hear) and 1.2C.iv in part (spelling high-frequency words from a research-based list; this lesson asks for the letters missing from a word, and leaves out writing the word), and Common Core RF.1.3.g in part (recognize and read grade-appropriate irregularly spelled words; this lesson leaves out the child reading them out loud). The words are from the first 300 of the Texas Education Agency\'s High-Frequency Word List (2021, created by Devin Kearns). With Words we know by sight and the two lessons before this one, that makes 102 words of the list.'],
+    generators: ['qvr8-three-find', 'qvr8-three-ask', 'qvr8-three-sound', 'qvr8-three-spell', 'qvr8-three-line'],
+  },
   {
     id: 'read-the-sentence',
-    order: 12,
+    order: 15,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -21788,7 +21901,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 13,
+    order: 16,
     title: 'What happened?',
     tagline: 'Who, where, and what happened first',
     lesson: {
@@ -21817,7 +21930,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 14,
+    order: 17,
     title: 'Tall, small and hanging',
     tagline: 'Where each letter sits on the lines',
     needsTouch: true,
@@ -21855,7 +21968,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 15,
+    order: 18,
     title: 'Write a word',
     tagline: 'Close together, all on one line',
     requires: ['tracing-more-small-letters'],
@@ -21891,7 +22004,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 16,
+    order: 19,
     title: 'Write a sentence',
     tagline: 'A big letter, finger spaces and an end mark',
     requires: ['trace-small-letters-3'],
@@ -21928,7 +22041,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 17,
+    order: 20,
     title: 'Write your answer',
     tagline: 'The question lends you its words',
     requires: ['trace-small-letters-4'],
@@ -64308,6 +64421,145 @@ Object.assign(GENERATORS, {
   'qvr2-oi-line': (rng) => qvr2LineRead(rng, ...QVR2_LINES['qvr2-oi-line']),
 });
 
+// ---------- Pass QV, engineer r8 (qvr8): grade 1's quick words, and the banks of Quick words you can sound out, Quick words that break the rules, and
+// Quick words that ask and tell ----------
+// In plain terms: these are the words that stand on nearly every page, seventy-two of them beside the thirty-two of kindergarten's Words we know by
+// sight, so a hundred and four in all, a hundred and two of them on the Texas Education Agency's High-Frequency Word List (said and does are not on it,
+// since the list leaves out words with an ending; say and do are). The list's notes warn against calling a word irregular, so the lessons say a word has a part
+// to learn by heart. A word to read is on a quiet tile, and only the three find banks say one. A line to read holds only words taught by then.
+export const QVR8_WORDS = {
+  'quick-words-1': ['at', 'on', 'an', 'if', 'up', 'but', 'had', 'did', 'him', 'than', 'that', 'them', 'then', 'this', 'with', 'will', 'for', 'or', 'by', 'its', 'like', 'make', 'made', 'time', 'long'],
+  'quick-words-2': ['one', 'two', 'said', 'does', 'were', 'there', 'their', 'some', 'come', 'been', 'people', 'could', 'would', 'your', 'who', 'many', 'any', 'other', 'word', 'water', 'her', 'about', 'first', 'use', 'all', 'call'],
+  'quick-words-3': ['when', 'which', 'how', 'now', 'down', 'out', 'our', 'each', 'may', 'day', 'way', 'see', 'look', 'good', 'into', 'more', 'part', 'these', 'write', 'find', 'number'] };
+// A word heard alone and in a sentence, and the words a new reader takes for it. No near word sounds the same as the word asked for (to is never beside two).
+const QVR8_FIND = {
+  at: ['Look at the moon.', ['it', 'an', 'as']], on: ['The cat is on the bed.', ['no', 'an', 'in']], an: ['I see an ant.', ['and', 'on', 'at']], if: ['Clap if you like it.', ['is', 'of', 'it']], up: ['The sun is up.', ['but', 'by', 'if']], but: ['I am small, but I am fast.', ['by', 'up', 'not']],
+  had: ['She had a red hat.', ['has', 'have', 'did']], did: ['What did you see?', ['had', 'do', 'him']], him: ['Give the ball to him.', ['his', 'them', 'did']], than: ['Ten is more than six.', ['then', 'that', 'them']], that: ['That is my hat.', ['than', 'what', 'this']], them: ['I can see them.', ['then', 'they', 'him']],
+  then: ['We ate, and then we went out.', ['than', 'them', 'they']], this: ['This is my dog.', ['his', 'that', 'with']], with: ['Come with me.', ['will', 'this', 'what']], will: ['I will be six.', ['with', 'we', 'like']], for: ['This gift is for you.', ['or', 'from', 'of']], or: ['Is it hot or cold?', ['for', 'on', 'of']],
+  by: ['Come and sit by me.', ['my', 'be', 'but']], its: ['The dog wags its tail.', ['it', 'is', 'this']], like: ['I like milk.', ['time', 'make', 'will']], make: ['We make a cake.', ['made', 'like', 'time']], made: ['She made a cake.', ['make', 'had', 'like']], time: ['It is time for bed.', ['like', 'them', 'made']], long: ['A snake is long.', ['on', 'that', 'or']],
+  one: ['I have one nose.', ['on', 'some', 'no']], two: ['A bird has two wings.', ['who', 'the', 'do']], said: ['Come in, said Mom.', ['some', 'did', 'does']], does: ['What does it do?', ['do', 'some', 'said']], were: ['We were in bed.', ['her', 'we', 'there']], there: ['The dog is over there.', ['then', 'were', 'other']], their: ['They ate their lunch.', ['they', 'then', 'other']],
+  some: ['I want some milk.', ['come', 'said', 'does']], come: ['Come with me.', ['some', 'can', 'me']], been: ['Where have you been?', ['be', 'her', 'their']], people: ['Two people sat down.', ['other', 'water', 'would']], could: ['We could hear the rain.', ['would', 'come', 'call']], would: ['I would like some milk.', ['could', 'word', 'will']], your: ['Is this your hat?', ['you', 'for', 'or']],
+  who: ['Who is at the door?', ['two', 'what', 'the']], many: ['How many do you see?', ['any', 'made', 'my']], any: ['Do you have any milk?', ['many', 'and', 'their']], other: ['Put on your other sock.', ['her', 'there', 'their']], word: ['Can you read this word?', ['would', 'were', 'or']], water: ['Fish swim in water.', ['were', 'what', 'other']], her: ['That is her hat.', ['he', 'were', 'other']],
+  about: ['The book is about frogs.', ['could', 'other', 'any']], first: ['I was first in line.', ['their', 'from', 'word']], use: ['We use a cup.', ['was', 'up', 'its']], all: ['We ate it all.', ['call', 'an', 'will']], call: ['Call me at home.', ['all', 'can', 'come']],
+  when: ['When do we eat?', ['then', 'them', 'which']], which: ['Which hat is red?', ['with', 'when', 'water']], how: ['How do you do it?', ['now', 'who', 'her']], now: ['It is time to go now.', ['how', 'no', 'not']], down: ['Sit down.', ['how', 'would', 'did']], out: ['The cat got out.', ['our', 'about', 'up']], our: ['This is our house.', ['out', 'or', 'your']],
+  each: ['We each ate a plum.', ['see', 'which', 'may']], may: ['May I have some milk?', ['my', 'day', 'way']], day: ['It is a hot day.', ['way', 'may', 'did']], way: ['This is the way home.', ['may', 'day', 'was']], see: ['I can see you.', ['she', 'these', 'each']], look: ['Look at the moon.', ['good', 'could', 'like']], good: ['This cake is good.', ['look', 'go', 'down']],
+  into: ['The frog hops into the pond.', ['in', 'it', 'two']], more: ['I want more milk.', ['some', 'for', 'or']], part: ['This part is red.', ['at', 'up', 'that']], these: ['These socks are wet.', ['there', 'this', 'see']], write: ['I can write my name.', ['with', 'like', 'which']], find: ['Help me find my sock.', ['first', 'and', 'did']], number: ['Ten is a number.', ['other', 'now', 'people']],
+};
+// With a voice the question prints none of the words these lessons teach, since word, one and which are among them.
+const qvr8Says = (rng, id) => { const w = pick(rng, QVR8_WORDS[id]); const [line, near] = QVR8_FIND[w]; const wrong = shuffle(rng, near).slice(0, 2);
+  return { type: 'choice', story: `Listen to this word. ${capFirst(w)}. ${line}`, printedStory: 'Listen.', prompt: `Which word says ${w}?`, printed: 'Tap what you hear.', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+    explain: `This word says ${w}. ${line}`, visual: null, explainVisual: { kind: 'print', text: w }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => qr8SightWhy(o, w)), alsoRight: [] }; };
+// A line to read with a gap, and the one word that makes it say something. [line, word, wrong, wrong]. A reason reads the line back with the tapped word in
+// it, so the ear hears that it says nothing.
+const QVR8_ONE_GAPS = [['The pig is ___ the gate.', 'at', 'if', 'they'], ['My hat is ___ the bed.', 'on', 'did', 'or'], ['I see ___ ant.', 'an', 'up', 'if'], ['You can sit ___ you like.', 'if', 'of', 'at'], ['The sun is ___ in the sky.', 'up', 'an', 'it'], ['I ran fast, ___ he did not.', 'but', 'by', 'him'], ['She ___ a red hat on.', 'had', 'did', 'him'],
+  ['What ___ you do?', 'did', 'had', 'its'], ['The dog is for ___.', 'him', 'its', 'did'], ['Six is less ___ ten.', 'than', 'then', 'that'], ['I have less milk ___ you.', 'than', 'them', 'then'], ['Is ___ my bag?', 'that', 'than', 'what'], ['I have six cups. I like ___.', 'them', 'then', 'the'], ['We ran, and ___ we sat.', 'then', 'than', 'them'], ['He had a nap, and ___ he got up.', 'then', 'them', 'that'],
+  ['Can I have ___ cup?', 'this', 'then', 'with'], ['You can go ___ me.', 'with', 'this', 'will'], ['I ___ get the cake.', 'will', 'with', 'like'], ['This gift is ___ you.', 'for', 'or', 'if'], ['Is it a cat ___ a dog?', 'or', 'if', 'them'], ['Can I sit ___ you?', 'by', 'my', 'but'], ['The dog is in ___ bed.', 'its', 'it', 'is'], ['I ___ to swim.', 'like', 'time', 'by'],
+  ['We can ___ a cake.', 'make', 'long', 'had'], ['It is ___ for bed.', 'time', 'like', 'make'], ['A snake can be ___.', 'long', 'or', 'its']];
+const QVR8_TWO_GAPS = [['I have two cats and ___ dog.', 'one', 'who', 'been'], ['Get up, ___ Mom.', 'said', 'some', 'were'], ['What ___ the frog like?', 'does', 'said', 'been'], ['The kids ___ in bed.', 'were', 'her', 'any'], ['I would like ___ milk.', 'some', 'come', 'does'], ['You can ___ with us.', 'come', 'some', 'been'], ['I have ___ in bed.', 'been', 'would', 'who'], ['Six ___ got on the bus.', 'people', 'about', 'your'],
+  ['I ___ not get the lid off.', 'could', 'come', 'her'], ['I ___ like to go with you.', 'would', 'word', 'about'], ['Is this ___ cup?', 'your', 'you', 'could'], ['Do you see ___ it is?', 'who', 'two', 'other'], ['I do not have ___ cups.', 'many', 'said', 'come'], ['We do not have ___ milk.', 'any', 'an', 'were'], ['I have one sock. Get the ___ sock.', 'other', 'there', 'who'], ['You can read this ___.', 'word', 'would', 'were'],
+  ['A fish is in the ___.', 'water', 'were', 'what'], ['She fed ___ dog.', 'her', 'were', 'about'], ['Tell me ___ the frog.', 'about', 'but', 'any'], ['I was ___ to get up.', 'first', 'for', 'their'], ['You can ___ my cup.', 'use', 'was', 'does'], ['The kids ___ ran to me.', 'all', 'any', 'their'], ['I will ___ my dog.', 'call', 'all', 'could']];
+const qvr8Fill = (line, w) => { const s = line.replace('___', w); return s[0].toUpperCase() + s.slice(1); };
+const qvr8NoSense = (line) => (o) => ({ name: 'That word', why: `says ${o}. ${qvr8Fill(line, o)} That sounds all wrong.` });
+const QVR8_GAP_ASK = 'Read the line. Which word goes in the gap?';
+function qvr8Gap(rng, rows) {
+  const [line, w, ...wrong] = pick(rng, rows);
+  return { type: 'choice', story: null, prompt: QVR8_GAP_ASK, choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+    explain: `That word says ${w}. ${qvr8Fill(line, w)}`, visual: { kind: 'print', text: line }, explainVisual: { kind: 'print', text: qvr8Fill(line, w) }, whyNot: qvr1Whys(wrong, qvr1Print, qvr8NoSense(line)), alsoRight: [] };
+}
+// There or their, and to or two: words that sound just the same, so only what the line means tells which one it needs.
+const QVR8_SAME = { there: ['My hat is up ___.', 'Is ___ a frog in the pond?', 'I see a cat. It is up ___.', 'Can you go ___ with me?', 'We will be ___ at six.', 'The fish is in ___.', 'You can sit ___ by the gate.'], their: ['The pups are in ___ bed.', 'The kids have ___ hats on.', 'They like ___ dog.', 'They ate ___ cake.', 'The kids made ___ bed.', 'They had ___ milk.', 'The hens sat on ___ eggs.'],
+  two: ['She has one cat and ___ dogs.', 'One and one is ___.', 'A bike has ___ wheels.', 'He ate one plum, and I ate ___.', 'The king had ___ rings on.', 'I have ___ socks on.', 'A duck has ___ wings.'], to: ['We go ___ bed.', 'I like ___ swim.', 'Can you run ___ the gate?', 'She ran ___ the bus.', 'It is time ___ get up.', 'He gave it ___ me.', 'We went ___ the lake.'] };
+const QVR8_TWIN = { there: ['their', 'the', 'is the word for a place. This line tells who has something.'], their: ['there', 'they', 'means it belongs to them. This line tells about a place.'], two: ['to', 'who', 'is the number after one. This line does not count.'], to: ['two', 'do', 'is not a number. This line tells how many.'] };
+// Which part of a word breaks the rule: each set is written with the same vowel letters or the same start, one of them a quick word, and the sound each has.
+// A capital is a letter whose name is heard. Any word of a set may be asked for, so the quick word is right no more often than another.
+const QVR8_RULES = [{ said: 'elephant', paid: 'A', sad: 'apple' }, { been: 'igloo', bean: 'E', ban: 'apple' }, { some: 'umbrella', home: 'O', hop: 'octopus' }, { come: 'umbrella', cone: 'O', cop: 'octopus' }, { does: 'umbrella', rose: 'O', dot: 'octopus' }, { many: 'elephant', mane: 'A', man: 'apple' }, { any: 'elephant', ape: 'A', ant: 'apple' },
+  { one: 'umbrella', bone: 'O', on: 'octopus' }, { other: 'umbrella', those: 'O', pot: 'octopus' }, { people: 'E', pole: 'O', pet: 'elephant' }, { use: 'U', bus: 'umbrella', rose: 'O' }];
+const QVR8_TEAMS = [{ how: 'cow', hole: 'O', hot: 'octopus' }, { now: 'cow', low: 'O', not: 'octopus' }, { down: 'cow', grow: 'O', dot: 'octopus' }, { out: 'cow', oat: 'O', up: 'umbrella' }, { our: 'cow', oak: 'O', us: 'umbrella' }, { look: 'book', low: 'O', lock: 'octopus' }, { good: 'book', go: 'O', got: 'octopus' }, { day: 'A', deep: 'E', dad: 'apple' }, { may: 'A', me: 'E', man: 'apple' }, { way: 'A', we: 'E', wag: 'apple' },
+  { see: 'E', stay: 'A', set: 'elephant' }, { each: 'E', ate: 'A', end: 'elephant' }, { these: 'E', those: 'O', this: 'igloo' }, { find: 'I', fan: 'apple', fin: 'igloo' }, { write: 'I', rate: 'A', wet: 'elephant' }];
+const qvr8Heard = (s) => (s.length === 1 ? qvr2Name(s) : s === 'cow' ? 'the sound at the end of cow' : s === 'book' ? 'the sound in the middle of book' : `the ${s} sound`);
+function qvr8Sound(rng, sets) {
+  const set = pick(rng, sets); const w = pick(rng, Object.keys(set)); const wrong = Object.keys(set).filter((x) => x !== w); const want = qvr8Heard(set[w]);
+  return { type: 'choice', story: null, prompt: `Read each word. In which one do you hear ${want}?`, printed: 'Read each word. Which one has the sound you hear?', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+    explain: `That word says ${w}, and you hear ${want} in it.`, visual: null, explainVisual: { kind: 'print', text: w }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: 'That word', why: `says ${o}. You hear ${qvr8Heard(set[o])} in it.` })), alsoRight: [] };
+}
+// A line with a letter or a team of a quick word missing: [line, word, letters, wrong, wrong]. The first wrong one of the second and third lessons' rows is what the
+// ear would write, marked by a star. What a tapped one makes is worked out from the row, and QVR8_REAL says when that is a word.
+const QVR8_ONE_SPELL = [['Six is less th_n ten.', 'than', 'a', 'e', 'i'], ['We ran, and th_n we sat.', 'then', 'e', 'a', 'i'], ['I have six cups. I like th_m.', 'them', 'e', 'a', 'o'], ['Can I have th_s cup?', 'this', 'i', 'a', 'o'], ['Is th_t my bag?', 'that', 'a', 'u', 'i'], ['I ran fast, b_t he did not.', 'but', 'u', 'a', 'e'], ['She h_d a red hat on.', 'had', 'a', 'i', 'e'],
+  ['What d_d you do?', 'did', 'i', 'a', 'o'], ['This gift is for h_m.', 'him', 'i', 'e', 'u'], ['My hat is _n the bed.', 'on', 'o', 'a', 'u'], ['The sun is _p in the sky.', 'up', 'u', 'a', 'o'], ['You can sit _f you like.', 'if', 'i', 'o', 'a'], ['You can go w_th me.', 'with', 'i', 'a', 'e'], ['I w_ll get the cake.', 'will', 'i', 'e', 'a'], ['This gift is f_r you.', 'for', 'o', 'a', 'u'],
+  ['It is t_me for bed.', 'time', 'i', 'a', 'u'], ['I l_ke to swim.', 'like', 'i', 'a', 'o'], ['We can m_ke a cake.', 'make', 'a', 'o', 'u'], ['She ma_e a cake.', 'made', 'd', 'l', 'n'], ['A snake can be l_ng.', 'long', 'o', 'u', 'a'], ['Can I sit b_ you?', 'by', 'y', 'e', 'o'], ['The dog is in it_ bed.', 'its', 's', 't', 'n'], ['I see a_ ant.', 'an', 'n', 't', 's'], ['The pig is a_ the gate.', 'at', 't', 'n', 'f'], ['Is it a cat o_ a dog?', 'or', 'r', 'f', 'x']];
+const QVR8_TWO_SPELL = [['Get up, s__d Mom.', 'said', 'ai', '*e', 'ee'], ['I would like s__me milk.', 'some', 'o', '*u', 'i'], ['You can c__me with us.', 'come', 'o', '*u', 'a'], ['I have b__n in bed.', 'been', 'ee', '*i', 'ai'], ['Six p__ple got on the bus.', 'people', 'eo', '*ee', 'ai'], ['I c__ld not get the lid off.', 'could', 'ou', '*oo', 'ai'], ['I w__ld like to go.', 'would', 'ou', '*oo', 'ee'], ['Is this y__r cup?', 'your', 'ou', '*o', 'ee'],
+  ['Do you see __o it is?', 'who', 'wh', '*h', 'sh'], ['I do not have m__ny cups.', 'many', 'a', '*e', 'i'], ['We do not have __ny milk.', 'any', 'a', '*e', 'o'], ['A fish is in the w__ter.', 'water', 'a', '*o', 'e'], ['You can read this w__rd.', 'word', 'o', '*e', 'ee'], ['I was f__st to get up.', 'first', 'ir', '*er', 'ai'], ['What d__s the frog like?', 'does', 'oe', '*u', 'ee'], ['She has one cat and t__ dogs.', 'two', 'wo', '*oo', 'ee'], ['Tell me ab__t the frog.', 'about', 'ou', '*ow', 'ee']];
+const QVR8_THREE_SPELL = [['It is time to go n__.', 'now', 'ow', '*ou', 'ee'], ['The cat got __t.', 'out', 'ou', '*ow', 'oa'], ['Come and sit d__n by me.', 'down', 'ow', '*ou', 'ee'], ['The cat is in __r bed.', 'our', 'ou', '*ow', 'oa'], ['It is a hot d__.', 'day', 'ay', '*ai', 'oa'], ['This is the w__ to go.', 'way', 'ay', '*ai', 'ee'], ['You m__ have a cup.', 'may', 'ay', '*ai', 'y'], ['I can s__ you.', 'see', 'ee', '*ea', 'ay'],
+  ['They __ch had a cup.', 'each', 'ea', '*ee', 'oa'], ['You can l__k at it.', 'look', 'oo', '*u', 'ee'], ['This cake is g__d.', 'good', 'oo', '*u', 'ee'], ['I will f__nd my hat.', 'find', 'i', '*igh', 'a'], ['I can __ite my name.', 'write', 'wr', '*r', 'k'], ['Six is a n__mber.', 'number', 'u', 'o', 'ee'], ['I would like m__e milk.', 'more', 'or', 'ak', 'il'], ['I ate p__t of the cake.', 'part', 'ar', 'o', 'e'], ['Tell me __ich one you like.', 'which', 'wh', '*w', 'sh'], ['Tell me __en to go.', 'when', 'wh', '*w', 'm']];
+const QVR8_REAL = new Set(['then', 'than', 'thin', 'bat', 'bet', 'hid', 'dad', 'hem', 'hum', 'an', 'of', 'well', 'wall', 'far', 'fur', 'tame', 'lake', 'male', 'mane', 'lung', 'be', 'at', 'as', 'ox', 'on', 'seed', 'came', 'bin', 'tee', 'too', 'oat', 'oar', 'wee', 'say', 'my', 'leek', 'kite', 'make', 'mile', 'pot', 'pet', 'men']);
+const qvr8Spelled = (l) => (l.length === 1 ? `The letter ${l}` : l[0] === l[1] ? `Two of the letter ${l[0]}` : l.length === 3 ? `The letters ${l[0]}, ${l[1]} and ${l[2]}` : `The letters ${l[0]} and ${l[1]}`);
+function qvr8Spell(rng, rows) {
+  // The letter missing is picked first, so a letter missing from many words is not right more often than another.
+  const shares = {}; for (const r of rows) shares[r[2]] = Math.min(2, (shares[r[2]] || 0) + 1); const [line, w, right, ...rest] = rowByAnswer(rng, shares, rows, (r) => r[2]); const wrong = rest.map((x) => x.replace('*', '')); const ear = rest.find((x) => x[0] === '*'); const gap = /_+/;
+  const cut = line.split(/[^A-Za-z_]+/).find((x) => x.includes('_')); const makes = (o) => cut.replace(gap, o);
+  const why = (o) => ({ name: qvr8Spelled(o), why: ear === `*${o}` ? 'would fit by ear, but we learn this part by heart.' : QVR8_REAL.has(makes(o)) ? `${o.length === 1 ? 'makes' : 'make'} the word ${makes(o)}, and it makes no sense in this line.` : `${o.length === 1 ? 'does' : 'do'} not make a word here. Read the line again.` });
+  return { type: 'choice', story: null, prompt: rows === QVR8_ONE_SPELL ? 'Read the line. Which letter finishes the word?' : 'Read the line. Which letters finish the word?', choices: shuffle(rng, [right, ...wrong]).map(qvr1Print), answer: qvr1Print(right), aboutWords: [w],
+    explain: `The word is ${w}. ${line.replace(cut, w)}`, visual: { kind: 'print', text: line }, explainVisual: { kind: 'print', text: line.replace(cut, w) }, whyNot: qvr1Whys(wrong, qvr1Print, why), alsoRight: [] };
+}
+// A picture, and the quick word that rhymes with its name. The voice says the name, and each wrong word shares a letter or two with it.
+const QVR8_RHYMES = [['cat', 'that', ['them', 'an', 'will']], ['cat', 'at', ['an', 'it', 'but']], ['van', 'than', ['that', 'then', 'on']], ['van', 'an', ['at', 'on', 'up']], ['hen', 'then', ['him', 'than', 'had']], ['cup', 'up', ['but', 'if', 'at']], ['nut', 'but', ['than', 'up', 'at']], ['hill', 'will', ['him', 'its', 'had']], ['cake', 'make', ['time', 'made', 'like']], ['lid', 'did', ['had', 'like', 'its']], ['kiss', 'this', ['like', 'did', 'him']], ['fly', 'by', ['for', 'if', 'long']]];
+// A line with a small word that moves things: [animal, by or on, holder]. Two of the three near pictures are offered, so no picture shares the most.
+const QVR8_PLACES = [['cat', 'hen', 'dog', 'frog'], ['box', 'bed', 'log']];
+const qvr8Pick2 = (rng, three) => { const skip = Math.floor(rng() * 3); return three.filter((_, i) => i !== skip); };
+const qvr8Read = (rng, line, right, wrong, about, why) => { const tok = (v) => `icon:${v}`; return { type: 'choice', story: null, prompt: 'Read the line. Tap its picture.', choices: shuffle(rng, [right, ...wrong]).map(tok), answer: tok(right), sideBySide: true, aboutWords: about,
+  explain: `This line says, ${line}`, visual: { kind: 'print', text: line }, explainVisual: { kind: 'pair', stack: true, a: { kind: 'icon', name: right }, b: { kind: 'print', text: line } }, whyNot: Object.fromEntries(wrong.map((o) => [tok(o), { name: 'That picture', why: why(o) }])), alsoRight: [] }; };
+// Four animals: how many of the first kind, the rest of the other kind (duck~two-frog: two ducks and two frogs). And one going up or down a hill, into or out
+// of a box. QVR8Scene in src/ui.jsx draws both.
+export const QVR8_HERD = ['duck', 'frog', 'hen', 'pig'];
+const QVR8_COUNTS = { one: (x) => `There is one ${x}.`, two: (x) => `There are two ${x}s.`, all: (x) => `They are all ${x}s.` };
+export const QVR8_GO = { up: ['down', 'up the hill', 'hill'], down: ['up', 'down the hill', 'hill'], into: ['out', 'into the box', 'box'], out: ['into', 'out of the box', 'box'] };
+// An answer read first, and the asking word it tells: [question, answer]. Only one of the words offered can ask it.
+const QVR8_ASK = { When: ['___ can we go? At six.', '___ do you get up? At ten.', '___ did it rain? Last night.', '___ is my nap? At one.', '___ was the game? On a hot day.', '___ did he call you? At six.', '___ will you be back? At ten.'], Which: ['___ hat is my hat? The red one.', '___ cup do you like? The big one.', '___ sock is wet? This one.', '___ dog is his? That one.', '___ way do we go? Up the hill.', '___ bus is our bus? The long one.'],
+  How: ['___ did you get there? By bus.', '___ can I get this lid off? Twist it.', '___ did the frog get out? With a big hop.', '___ do we get there? By train.', '___ do you make it wet? With water.', '___ can he find the path? With a map.'], Who: ['___ has the cup? My mom.', '___ did that? My dog.', '___ is at the gate? A man.', '___ made this? Dad did.', '___ will go first? I will.'] };
+const QVR8_ASKS = { When: 'asks for a time, and the answer does not tell a time.', Which: 'asks you to pick one, and the answer picks nothing.', How: 'asks the way to do something, and the answer tells no way.', Who: 'asks for a person, and the answer does not name one.' };
+Object.assign(GENERATORS, {
+  'qvr8-one-find': (rng) => qvr8Says(rng, 'quick-words-1'),
+  'qvr8-one-gap': (rng) => qvr8Gap(rng, QVR8_ONE_GAPS),
+  'qvr8-one-spell': (rng) => qvr8Spell(rng, QVR8_ONE_SPELL),
+  'qvr8-one-rhyme': (rng) => {
+    const [pic, w, near] = pick(rng, QVR8_RHYMES); const wrong = shuffle(rng, near).slice(0, 2);
+    return { type: 'choice', story: null, prompt: `Which word rhymes with ${pic}?`, printed: "Which word rhymes with the picture's name?", choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w, pic],
+      explain: `${capFirst(w)}, ${pic}. They end the same way, so they rhyme.`, visual: qvr1Pic(pic), explainVisual: { kind: 'pair', a: qvr1Pic(pic), b: { kind: 'print', text: w } }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: 'That word', why: `says ${o}. ${capFirst(o)}, ${pic}. The ends do not match.` })), alsoRight: [] };
+  },
+  // The cat is by the box, not on it: the line has to be read to its end.
+  'qvr8-one-line': (rng) => {
+    const [xs, ys] = QVR8_PLACES; const x = pick(rng, xs); const y = pick(rng, ys); const p = pick(rng, ['by', 'on']); const q = p === 'by' ? 'on' : 'by'; const z = pick(rng, xs.filter((o) => o !== x)); const up = p === 'on' && rng() < 0.5;
+    const line = up ? `The ${x} is up on it. The ${z} is not.` : `The ${x} is ${p} the ${y}, not ${q} it.`; const wrong = qvr8Pick2(rng, [`${z}~${p}-${y}`, `${x}~${q}-${y}`, `${z}~${q}-${y}`]);
+    return qvr8Read(rng, line, `${x}~${p}-${y}`, wrong, [line], (o) => (o.startsWith(`${x}~`) ? `has the ${x} in another place. Read the small words in the line again.` : 'shows another animal. Read the second word in the line again.'));
+  },
+  'qvr8-two-find': (rng) => qvr8Says(rng, 'quick-words-2'),
+  'qvr8-two-gap': (rng) => qvr8Gap(rng, QVR8_TWO_GAPS),
+  'qvr8-two-same': (rng) => {
+    const w = pick(rng, Object.keys(QVR8_SAME)); const line = pick(rng, QVR8_SAME[w]); const [twin, third] = QVR8_TWIN[w];
+    return { type: 'choice', story: null, prompt: QVR8_GAP_ASK, choices: shuffle(rng, [w, twin, third]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+      explain: `${qvr8Fill(line, w)} ${{ there: 'It tells about a place.', their: 'It tells who has something.', two: 'It tells how many.', to: 'It does not count.' }[w]}`, visual: { kind: 'print', text: line }, explainVisual: { kind: 'print', text: qvr8Fill(line, w) },
+      whyNot: { [qvr1Print(twin)]: { name: 'That word', why: QVR8_TWIN[twin][2] }, [qvr1Print(third)]: qvr8NoSense(line)(third) }, alsoRight: [] };
+  },
+  'qvr8-two-rule': (rng) => qvr8Sound(rng, QVR8_RULES),
+  'qvr8-two-spell': (rng) => qvr8Spell(rng, QVR8_TWO_SPELL),
+  'qvr8-two-line': (rng) => {
+    const x = pick(rng, QVR8_HERD); const n = pick(rng, Object.keys(QVR8_COUNTS)); const [z, w] = shuffle(rng, QVR8_HERD.filter((o) => o !== x)); const m = n === 'two' ? 'one' : 'two'; const line = QVR8_COUNTS[n](x);
+    return qvr8Read(rng, line, `${x}~${n}-${z}`, qvr8Pick2(rng, [`${w}~${n}-${z}`, `${x}~${m}-${z}`, `${w}~${m}-${z}`]), [line], (o) => (o.startsWith(`${x}~`) ? `shows another number of ${x}s. Read the word before the last one again.` : 'shows other animals. Read the last word in the line again.'));
+  },
+  'qvr8-three-find': (rng) => qvr8Says(rng, 'quick-words-3'),
+  'qvr8-three-ask': (rng) => {
+    const w = pick(rng, Object.keys(QVR8_ASK)); const line = pick(rng, QVR8_ASK[w]); const wrong = shuffle(rng, Object.keys(QVR8_ASK).filter((o) => o !== w)).slice(0, 2);
+    return { type: 'choice', story: null, prompt: 'Read the answer. Which asking word is missing?', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+      explain: `${line.replace('___', w)} The answer ${{ When: 'tells a time', Which: 'picks one', How: 'tells a way', Who: 'tells who' }[w]}, so the asking word is ${w.toLowerCase()}.`, visual: { kind: 'print', text: line }, explainVisual: { kind: 'print', text: line.replace('___', w) }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: 'That word', why: `says ${o.toLowerCase()}. It ${QVR8_ASKS[o]}` })), alsoRight: [] };
+  },
+  'qvr8-three-sound': (rng) => qvr8Sound(rng, QVR8_TEAMS),
+  'qvr8-three-spell': (rng) => qvr8Spell(rng, QVR8_THREE_SPELL),
+  'qvr8-three-line': (rng) => {
+    const x = pick(rng, QVR8_HERD); const g = pick(rng, Object.keys(QVR8_GO)); const [other, words, holder] = QVR8_GO[g]; const z = pick(rng, QVR8_HERD.filter((o) => o !== x)); const line = `See the ${x} go ${words}.`;
+    return qvr8Read(rng, line, `${x}~${g}-${holder}`, qvr8Pick2(rng, [`${z}~${g}-${holder}`, `${x}~${other}-${holder}`, `${z}~${other}-${holder}`]), [line], (o) => (o.startsWith(`${x}~`) ? `has the ${x} going another way. Read the words after go again.` : 'shows another animal. Read the third word in the line again.'));
+  },
+});
+
 // Four sounds in a word (pass QR). Each picture word with two printed words near it: the word with a letter lost, wherever that makes a plain
 // word, and one with four letters too, so neither the longest word nor the shortest is always right.
 const QR5_FOUR = { frog: ['fog', 'flag'], clip: ['lip', 'clap'], drop: ['dot', 'drip'], flag: ['bag', 'flat'], drum: ['dug', 'drop'], crab: ['cab', 'crib'], sled: ['led', 'slid'], twig: ['wig', 'twin'],
@@ -69445,6 +69697,8 @@ const QST1_LISTS = {
 // Each line's picture by its words, for a screen reader and for the name a tapped picture says.
 for (const [xs, ys] of Object.values(QVR1_LINES)) for (const x of xs) for (const y of ys) LOOK_NAMES[`${x}~on-${y}`] = `${x} on a ${y}`;
 for (const [xs, ys, ps] of Object.values(QVR2_LINES)) for (const x of xs) for (const y of ys) for (const p of ps) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
+for (const x of QVR8_PLACES[0]) for (const y of QVR8_PLACES[1]) for (const p of ['by', 'on']) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
+for (const x of QVR8_HERD) { for (const z of QVR8_HERD) if (z !== x) Object.assign(LOOK_NAMES, { [`${x}~one-${z}`]: `one ${x} and three ${z}s`, [`${x}~two-${z}`]: `two ${x}s and two ${z}s`, [`${x}~all-${z}`]: `four ${x}s` }); for (const [g, [, words, holder]] of Object.entries(QVR8_GO)) LOOK_NAMES[`${x}~${g}-${holder}`] = `${x} going ${words}`; }
 // The four jobs, each a list of steps that stand in one order only, since each step needs the one before it.
 export const QST1_JOBS = { sandwich: ['bread', 'jam', 'shut', 'bite'], card: ['draw', 'tuck', 'seal', 'mail'], snowman: ['base', 'belly', 'head', 'cap'], picture: ['open', 'dip', 'paint', 'hang'] };
 // The pieces of a pattern, three shapes in three colors or a robot's three moves; and the moves a loop can repeat.

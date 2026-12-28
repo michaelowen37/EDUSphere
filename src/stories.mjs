@@ -4180,6 +4180,318 @@ STORIES['past-the-next-ten'] = {
     '[slowly, warmly] Fill the row first! Then add the ones that are left, and they start a new row.',
   ],
 };
+// The password (pass QV, writer WC). Blimp is buh, lll, the igloo sound, mmm, puh, five sounds (the lesson's own count); Kiran's four leave out mmm, which his shut lips
+// show him right before puh, as the lesson says of stump. Stump has five too, and Devi knocks four. Cares: a blanket fort on the floor.
+STORIES['sounds-in-a-row'] = {
+  about: 'a fort made of two chairs and a blanket, a password that needed a knock for every sound, and the sound that hid',
+  more: [{ serial: 'S5251', after: 1, alt: 'The boy knocking on a chair of the fort, the blanket hanging shut' }, { serial: 'S5252', after: 3, alt: 'The boy sitting on the rug with his lips shut tight and one finger on them' }, { serial: 'S5253', after: 4, alt: 'The blanket flung open and the boy crawling into the fort, his sister smiling inside' }, { serial: 'S5254', after: 5, alt: 'The big sister sitting outside the fort and knocking on a chair, the boy peeking out from the blanket and grinning' }],
+  title: 'The password', art: 'S5250', cast: [],
+  alt: 'A boy kneeling in front of a fort made of two chairs and a blanket, his big sister peeking out from under the blanket',
+  words: [
+    'Devi built a fort out of two chairs and a blanket, and she made a rule. Say the password, said Devi, and knock one time for every sound in it.',
+    'Today the password was blimp, like the fat airship on Kiran\'s pajamas. Easy, said Kiran. Buh, lll, the igloo sound, puh. He knocked on the chair four times, and the blanket stayed shut.',
+    'Wrong, said Devi from inside. So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.',
+    'Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. Mmm, said Kiran. Mmm was hiding right before puh!',
+    'He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. That made five, so he knocked five times, and the blanket flew open.',
+    'Tomorrow I pick the password, said Kiran. He picked stump, and it was Devi who sat outside and knocked four times. Wrong, said Kiran happily.',
+    'Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.',
+  ],
+  audio: [
+    '[playfully] Devi built a fort out of two chairs and a blanket, and she made a rule. [in a firm, big-sister voice] Say the password, said Devi, and knock one time for every sound in it.',
+    '[calmly] Today the password was blimp, like the fat airship on Kiran\'s pajamas. [in a small, eager voice] Easy, said Kiran. Buh, lll, the igloo sound, puh. [knocking on wood] [calmly] He knocked on the chair four times, and the blanket stayed shut.',
+    '[in a firm, big-sister voice] Wrong, said Devi from inside. [calmly] So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.',
+    '[pause] [thoughtful] Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. [in a small, eager voice] Mmm, said Kiran. Mmm was hiding right before puh!',
+    '[calmly] He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. [delighted] That made five, so he knocked five times, and the blanket flew open.',
+    '[in a small, eager voice] Tomorrow I pick the password, said Kiran. [playfully] He picked stump, and it was Devi who sat outside and knocked four times. [in a small, eager voice] Wrong, said Kiran happily.',
+    '[slowly, warmly] Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.',
+  ],
+};
+// Gas, said Nico (pass QV, writer WC). Snail with sss out is nail, clap with lll out is cap; gas with lll put in after guh is glass, and with rrr there it is grass (the lesson's lines).
+// Cares: Mom is beside the two-year-old the whole time and opens the door herself; his glass is plastic.
+STORIES['change-one-sound'] = {
+  about: 'a little brother at the back door with one small word, and the big sister who put a sound back in',
+  more: [{ serial: 'S5256', after: 1, alt: 'Mom crouching beside the small boy with her hands open, asking him to say it again' }, { serial: 'S5257', after: 2, alt: 'The big sister with one finger in the air, thinking about how her brother talked' }, { serial: 'S5258', after: 3, alt: 'The sister holding out a blue plastic glass of water, the small boy pushing it away with both hands' }, { serial: 'S5259', after: 5, alt: 'The small boy sitting on the green grass and patting it, his sister and his mom beside him in the yard' }],
+  title: 'Gas, said Nico', art: 'S5255', cast: [],
+  alt: 'A very small boy standing at the back door and pointing at it, his big sister and his mom looking at him',
+  words: [
+    'Nico was two, and he stood by the back door with one small word. Gas, said Nico. Gas!',
+    'We have no gas for you, little one, said Mom. She asked him to say it again, and he said it louder. It was still gas.',
+    'His big sister Ines knew how Nico talked. He said nail for snail, and he said cap for clap. He takes one sound out, said Ines, so I will put one back in!',
+    'I will put in lll, right after guh, said Ines. Glass! She held out his blue plastic glass of water, and Nico pushed it away with both hands.',
+    'So it matters what I put in, said Ines. I will try rrr in the same place. Grass!',
+    'Nico clapped his hands and pulled at the door. Mom opened it, and all three of them walked out onto the cool green grass. Gas, said Nico happily, and he sat right down in it.',
+    'Words are made of sounds, and one new sound makes a new word. It matters what you put in.',
+  ],
+  audio: [
+    '[gently] Nico was two, and he stood by the back door with one small word. [in a tiny, sure voice] Gas, said Nico. Gas!',
+    '[in a soft, puzzled voice] We have no gas for you, little one, said Mom. [calmly] She asked him to say it again, and he said it louder. It was still gas.',
+    '[thoughtful] His big sister Ines knew how Nico talked. He said nail for snail, and he said cap for clap. [pause] [in a clear, quick voice] He takes one sound out, said Ines, so I will put one back in!',
+    '[in a clear, quick voice] I will put in lll, right after guh, said Ines. Glass! [calmly] She held out his blue plastic glass of water, and Nico pushed it away with both hands.',
+    '[in a clear, quick voice] So it matters what I put in, said Ines. I will try rrr in the same place. Grass!',
+    '[delighted] Nico clapped his hands and pulled at the door. [warmly] Mom opened it, and all three of them walked out onto the cool green grass. [in a tiny, sure voice] Gas, said Nico happily, and he sat right down in it.',
+    '[slowly, warmly] Words are made of sounds, and one new sound makes a new word. It matters what you put in.',
+  ],
+};
+// A turn on the slide (pass QV, writer WC). Cake, lake, snake share their end, and cat only starts like cake; ball, bug, boat share their start, and coat only rhymes with boat;
+// sock, rock, block rhyme, and so does lock (the lesson's rows). Six, silly, seals start alike. Cares: Aunt Joy watches from the bench by the slide.
+STORIES['same-end-same-start'] = {
+  about: 'a game at the foot of the slide, a boy sent to the back of the line two times, and what he heard when he waited',
+  more: [{ serial: 'S5261', after: 1, alt: 'The girl at the slide shaking her head, the boy walking to the back of the line' }, { serial: 'S5262', after: 2, alt: 'The boy at the back of the line again, behind a very small girl with a very big hat' }, { serial: 'S5263', after: 3, alt: 'The boy with his arms crossed, thinking over both rows in his head' }, { serial: 'S5264', after: 5, alt: 'The boy coming down the slide with his arms up, his aunt clapping on the bench' }],
+  title: 'A turn on the slide', art: 'S5260', cast: [],
+  alt: 'A girl standing at the foot of a playground slide with one hand up, a boy first in a short line of children, his aunt on a bench',
+  words: [
+    'At the park, Tessa stood at the foot of the slide and made up a game. Say a word that fits my row, said Tessa, and you get a turn. Marcus\'s aunt Joy watched from the bench.',
+    'Cake, lake, snake, said Tessa. Cat, said Marcus, because cat started just like cake. Tessa shook her head and sent him to the back of the line.',
+    'Ball, bug, boat, said Tessa on his next turn. Marcus was ready with a rhyme. Coat, said Marcus. Back he went, behind a very small girl in a very big hat.',
+    'Marcus crossed his arms and went over both rows. The first row shared its end, said Marcus, and the second shared its start. I picked before I heard the whole row!',
+    'On his third turn he waited until Tessa was done. Sock, rock, block, said Tessa. Same end, said Marcus. Lock!',
+    'Down the slide he went, with Aunt Joy clapping. Marcus made a row of his own. Six, silly, seals. Tessa had to think for a long time.',
+    'A row can go two ways. Listen to the whole row to find out which.',
+  ],
+  audio: [
+    '[cheerfully] At the park, Tessa stood at the foot of the slide and made up a game. [in a bright, bossy voice] Say a word that fits my row, said Tessa, and you get a turn. [calmly] Marcus\'s aunt Joy watched from the bench.',
+    '[in a bright, bossy voice] Cake, lake, snake, said Tessa. [in a quick, sure voice] Cat, said Marcus, because cat started just like cake. [calmly] Tessa shook her head and sent him to the back of the line.',
+    '[in a bright, bossy voice] Ball, bug, boat, said Tessa on his next turn. [calmly] Marcus was ready with a rhyme. [in a quick, sure voice] Coat, said Marcus. [calmly] Back he went, behind a very small girl in a very big hat.',
+    '[pause] [thoughtful] Marcus crossed his arms and went over both rows. [in a quick, sure voice] The first row shared its end, said Marcus, and the second shared its start. I picked before I heard the whole row!',
+    '[calmly] On his third turn he waited until Tessa was done. [in a bright, bossy voice] Sock, rock, block, said Tessa. [in a quick, sure voice] Same end, said Marcus. Lock!',
+    '[delighted] Down the slide he went, with Aunt Joy clapping. [playfully] Marcus made a row of his own. Six, silly, seals. Tessa had to think for a long time.',
+    '[slowly, warmly] A row can go two ways. Listen to the whole row to find out which.',
+  ],
+};
+// The best ride at the lake (pass QV, writer WC). Raft with no fff says rat (the lesson's line): the sign's letters hang one by one, and the letter f fell. Cares: Grandpa runs the ride and
+// stands by the water in every scene, Yara wears her life vest, and every rider gets one. The pictures show the sign only from behind.
+STORIES['blends-both-ends'] = {
+  about: 'a raft ride that nobody wanted all morning, and the girl who walked around to read the sign herself',
+  more: [{ serial: 'S5266', after: 1, alt: 'A family hurrying away from the dock with a face, the girl and her grandpa waiting by the raft' }, { serial: 'S5267', after: 2, alt: 'Grandpa ringing his bell and waving his hat in a big circle, the girl beside him on the dock' }, { serial: 'S5268', after: 4, alt: 'The girl kneeling in the tall grass by the dock with something small and wooden held in both hands, her grandpa watching from the dock' }, { serial: 'S5269', after: 5, alt: 'A line of families all down the dock, the girl handing a life vest to a child, her grandpa laughing with his hat on the boards' }],
+  title: 'The best ride at the lake', art: 'S5265', cast: [],
+  alt: 'A girl in a life vest and her grandpa on a dock beside a wide wooden raft with a bench, a sign hanging above them seen from behind',
+  words: [
+    'Grandpa had the best ride at the lake fair, a wide wooden raft with a bench. He hung up his sign, letter by letter, and Yara buckled her life vest.',
+    'They waited all morning, and nobody came. One family read the sign, made a face, and hurried away. Maybe they cannot see us, said Grandpa.',
+    'So he rang his bell and waved his hat in big circles. A boy looked up at the sign and ran to hide behind his mother.',
+    'Yara walked around to the front and read the sign herself, one sound at a time. Rrr, the apple sound, tuh, said Yara. Rat rides? Grandpa, a letter fell off!',
+    'Yara hunted in the tall grass by the dock and found a wooden letter f. Raft ends with fff, tuh, said Yara. With no fff, it says rat!',
+    'Grandpa hung the letter back in its place, laughing so hard that his hat fell off. Soon there was a line all down the dock, and Yara handed out the vests.',
+    'In a blend, every letter keeps its sound. Skip a sound, and you read the wrong word.',
+  ],
+  audio: [
+    '[cheerfully] Grandpa had the best ride at the lake fair, a wide wooden raft with a bench. He hung up his sign, letter by letter, and Yara buckled her life vest.',
+    '[calmly] They waited all morning, and nobody came. One family read the sign, made a face, and hurried away. [in a deep, gravelly voice] Maybe they cannot see us, said Grandpa.',
+    '[bell ringing] [calmly] So he rang his bell and waved his hat in big circles. A boy looked up at the sign and ran to hide behind his mother.',
+    '[pause] [curious] Yara walked around to the front and read the sign herself, one sound at a time. [in a clear, small voice] Rrr, the apple sound, tuh, said Yara. Rat rides? Grandpa, a letter fell off!',
+    '[surprised] Yara hunted in the tall grass by the dock and found a wooden letter f. [in a clear, small voice] Raft ends with fff, tuh, said Yara. With no fff, it says rat!',
+    '[delighted] Grandpa hung the letter back in its place, laughing so hard that his hat fell off. Soon there was a line all down the dock, and Yara handed out the vests.',
+    '[slowly, warmly] In a blend, every letter keeps its sound. Skip a sound, and you read the wrong word.',
+  ],
+};
+// The diver and the king (pass QV, writer WC). The lesson says of sing's last sound that it comes out of your nose, and that it stops when you pinch your nose; ring, king, sing, swing and
+// string end with it. The story says only that the words came out wrong. Cares: Dad is in his chair; the ring is a big one from a ring toss game.
+STORIES['ck-ng-wh'] = {
+  about: 'a king who lost a golden ring in a blue rug sea, and a diver whose best words would not come out',
+  more: [{ serial: 'S5271', after: 1, alt: 'The little brother on the blue rug holding his nose with one hand and the big golden ring up high with the other' }, { serial: 'S5272', after: 2, alt: 'The little brother with his nose still pinched and his chin shaking, their dad laughing in his chair' }, { serial: 'S5273', after: 3, alt: 'The girl in the crown pinching her own nose, her eyes wide' }, { serial: 'S5274', after: 5, alt: 'The king and the diver fallen over on the blue rug sea, both pinching their noses and laughing, a foil medal on the diver' }],
+  title: 'The diver and the king', art: 'S5270', cast: [],
+  alt: 'A girl in a paper crown on a couch, her little brother in goggles at the edge of a blue rug, their dad in a chair',
+  words: [
+    'The blue rug was the sea, and the couch was the castle. Sofia was the king, and the king\'s big golden ring lay at the bottom.',
+    'Her little brother Sami was the diver. He held his nose, jumped in, and came up with the ring. But he kept his nose pinched shut, and ring and king came out wrong.',
+    'Say it louder, said Sofia. Sami pinched harder and shouted, and the words came out worse. Dad laughed from his chair. Sami\'s chin began to shake.',
+    'Sofia pinched her own nose and tried. Sing would not sing, and king would not ring. That sound comes out of your nose, said Sofia, and you shut the door on it!',
+    'Let go of your nose, diver, said Sofia. Sami let go and took the biggest breath he could. I have the ring, my king, said Sami. Every word rang like a bell.',
+    'The king gave the diver a foil medal. Then they both pinched their noses and tried sing, swing and string. They fell over on the sea, laughing.',
+    'N and g together make sing\'s last sound. Pinch your nose, and it stops!',
+  ],
+  audio: [
+    '[playfully] The blue rug was the sea, and the couch was the castle. Sofia was the king, and the king\'s big golden ring lay at the bottom.',
+    '[calmly] Her little brother Sami was the diver. He held his nose, jumped in, and came up with the ring. [amused] But he kept his nose pinched shut, and ring and king came out wrong.',
+    '[in a grand, giggly voice] Say it louder, said Sofia. [calmly] Sami pinched harder and shouted, and the words came out worse. Dad laughed from his chair. Sami\'s chin began to shake.',
+    '[pause] [curious] Sofia pinched her own nose and tried. Sing would not sing, and king would not ring. [in a grand, giggly voice] That sound comes out of your nose, said Sofia, and you shut the door on it!',
+    '[in a grand, giggly voice] Let go of your nose, diver, said Sofia. [calmly] Sami let go and took the biggest breath he could. [in a small, proud voice] I have the ring, my king, said Sami. [calmly] Every word rang like a bell.',
+    '[delighted] The king gave the diver a foil medal. Then they both pinched their noses and tried sing, swing and string. They fell over on the sea, laughing.',
+    '[slowly, warmly] N and g together make sing\'s last sound. Pinch your nose, and it stops!',
+  ],
+};
+// Two jobs on the fridge (pass QV, writer WC). Match ends with T, C and H, which say just the chair sound; scrub starts with sss, cuh, rrr, three sounds, and without all three it turns into
+// rub (the lesson's lines). The word scrub is said by nobody before Ruben reads it. Cares: Dad is at the sink and then at the bathroom door; the tub is dry.
+STORIES['three-letter-teams'] = {
+  about: 'a list with two jobs, a boy who read it by himself, and a tub that got patted like a puppy',
+  more: [{ serial: 'S5276', after: 2, alt: 'The boy beside a laundry basket with every sock matched in pairs on the floor' }, { serial: 'S5277', after: 3, alt: 'The boy at the bathroom door with one sock in his hand, looking at the tub' }, { serial: 'S5278', after: 4, alt: 'The boy patting the side of the tub with a dry sock, his dad looking in at the door' }, { serial: 'S5279', after: 5, alt: 'The boy leaning over the tub with a brush and a bar of soap, bubbles on the tub and on his nose' }],
+  title: 'Two jobs on the fridge', art: 'S5275', cast: [],
+  alt: 'A boy looking up at a list on the fridge, his dad fixing the sink behind him',
+  words: [
+    'Dad left a list on the fridge with two jobs on it. Ruben wanted to read it by himself, so Dad went on fixing the sink.',
+    'The first job had a hard word before the socks. Ruben said a sound for every letter, and it ended tuh, cuh, huh. That was no word.',
+    'Wait, said Ruben. Those last three letters are a team, and they say just the chair sound. Match! He matched every sock.',
+    'The second job had a long word before the tub. It began with three letters in a row. Another team, thought Ruben, and he skipped them. Rub the tub, said Ruben.',
+    'So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. Dad looked in and asked if the tub felt better.',
+    'Ruben ran back and looked hard at the long word. These three each keep a sound, said Ruben. Sss, cuh, rrr. Scrub! Out came the brush, and the tub got a real bath.',
+    'Three letters side by side are not always a team. Say all three, or scrub turns into rub.',
+  ],
+  audio: [
+    '[cheerfully] Dad left a list on the fridge with two jobs on it. Ruben wanted to read it by himself, so Dad went on fixing the sink.',
+    '[thoughtful] The first job had a hard word before the socks. Ruben said a sound for every letter, and it ended tuh, cuh, huh. That was no word.',
+    '[in a husky, cheerful voice] Wait, said Ruben. Those last three letters are a team, and they say just the chair sound. Match! [calmly] He matched every sock.',
+    '[calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Ruben, and he skipped them. [in a husky, cheerful voice] Rub the tub, said Ruben.',
+    '[playfully] So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. [amused] Dad looked in and asked if the tub felt better.',
+    '[pause] [curious] Ruben ran back and looked hard at the long word. [in a husky, cheerful voice] These three each keep a sound, said Ruben. Sss, cuh, rrr. Scrub! [calmly] Out came the brush, and the tub got a real bath.',
+    '[slowly, warmly] Three letters side by side are not always a team. Say all three, or scrub turns into rub.',
+  ],
+};
+// What is a be? (pass QV, writer WC). With the last letter covered, bed is be and web is we, and each reads true as an open vowel that says its name; one more letter at the end, and
+// the vowel is short again (the lesson's he and hen, be and bed, we and web). Cares: a bedroom at bedtime, nothing else.
+STORIES['open-vowels'] = {
+  about: 'a bedtime book read to a little brother, a cat that sat on the be, and what was hiding under a thumb',
+  more: [{ serial: 'S5281', after: 1, alt: 'The little brother with one hand up and a puzzled face, asking about the line his sister just read' }, { serial: 'S5282', after: 2, alt: 'The little brother laughing so hard that his pillow falls to the floor' }, { serial: 'S5283', after: 3, alt: 'The girl sliding her thumb away from the edge of the page, her eyes wide' }, { serial: 'S5284', after: 5, alt: 'The girl reading on with both thumbs sticking straight up, her little brother asleep' }],
+  title: 'What is a be?', art: 'S5280', cast: [],
+  alt: 'A girl sitting on the edge of a bed with a big picture book open in both hands, her little brother tucked in beside her',
+  words: [
+    'It was Leila\'s turn to read the bedtime book to Zaid. She held the big book open, and her thumbs lay on the page.',
+    'The cat sat on the be, read Leila. What is a be? asked Zaid. Leila did not know, so she read the next line.',
+    'A bug was in the we, read Leila. Zaid laughed so hard that his pillow slid to the floor. She read both lines again, loudly. They were just as silly.',
+    'Just then Leila saw the tip of a letter under her thumb. She slid her thumb away, and there sat the letter d. My thumb hid the last letter, said Leila.',
+    'That letter shuts the vowel in, said Leila, so the vowel is short. Bed! The cat sat on the bed. Under her other thumb was the letter b, and the bug was in a web.',
+    'Zaid fell asleep before the last page. Leila read on with both thumbs sticking straight up, and every bed stayed a bed.',
+    'A letter after a vowel shuts it in. Put one more letter at the end, and the vowel is short again.',
+  ],
+  audio: [
+    '[softly] It was Leila\'s turn to read the bedtime book to Zaid. She held the big book open, and her thumbs lay on the page.',
+    '[in a clear, careful voice] The cat sat on the be, read Leila. [in a sleepy, squeaky voice] What is a be? asked Zaid. [calmly] Leila did not know, so she read the next line.',
+    '[in a clear, careful voice] A bug was in the we, read Leila. [amused] Zaid laughed so hard that his pillow slid to the floor. [calmly] She read both lines again, loudly. They were just as silly.',
+    '[pause] [curious] Just then Leila saw the tip of a letter under her thumb. She slid her thumb away, and there sat the letter d. [in a clear, careful voice] My thumb hid the last letter, said Leila.',
+    '[in a clear, careful voice] That letter shuts the vowel in, said Leila, so the vowel is short. Bed! The cat sat on the bed. [calmly] Under her other thumb was the letter b, and the bug was in a web.',
+    '[warmly] Zaid fell asleep before the last page. Leila read on with both thumbs sticking straight up, and every bed stayed a bed.',
+    '[slowly, warmly] A letter after a vowel shuts it in. Put one more letter at the end, and the vowel is short again.',
+  ],
+};
+// Rain all day (pass QV, writer WC). Rain, snail, tail and train have A and I inside; tray and hay have A and Y at the end (the lesson's words and its rule, "use A and I inside a
+// word, and A and Y at the end"). Day ends with A and Y. Cares: a rainy morning indoors; the pictures show the painting's words from behind or far off.
+STORIES['ai-ay-ee-ea'] = {
+  about: 'a painting of the rain, a word across the top that sounded right and looked funny, and a hunt through a snail book',
+  more: [{ serial: 'S5286', after: 1, alt: 'Her brother tilting his head at the painting, the girl with her hands on her hips' }, { serial: 'S5287', after: 2, alt: 'The girl on the floor with her snail book open, hunting for words' }, { serial: 'S5288', after: 3, alt: 'The girl with one finger on a page of her book and her other hand in the air' }, { serial: 'S5289', after: 5, alt: 'The girl and her brother at the window watching the rain, her painting drying on the table far behind them' }],
+  title: 'Rain all day', art: 'S5285', cast: [],
+  alt: 'A girl in a paint smock painting gray rain on a big sheet of paper at a table by a rainy window',
+  words: [
+    'It rained all morning, so Mina painted the rain. She wanted its name across the top, so she wrote the letters r, a, y and n.',
+    'That looks funny, said her brother Jun, but I cannot say why. It sounds right, said Mina. It did sound right, and it still looked funny.',
+    'Mina pulled her snail book off the shelf and hunted for that same sound. She found rain, snail, tail and train. Later she found tray and hay.',
+    'Mina laid a finger on each word and looked at where the two letters stood. The letters A and I hide inside a word, said Mina. The letters A and Y wait at the end!',
+    'Rain had its sound inside. So Mina painted over the letter y and put the letter i in its place. Now it looks right, said Jun.',
+    'Mina added two more words, all and day, and she checked the last one twice. Rain all day. Outside, the rain kept on saying so.',
+    'Both teams say the name of the letter A. So use A and I inside a word, and A and Y at the end.',
+  ],
+  audio: [
+    '[softly] It rained all morning, so Mina painted the rain. She wanted its name across the top, so she wrote the letters r, a, y and n.',
+    '[in a low, lazy voice] That looks funny, said her brother Jun, but I cannot say why. [in a small, stubborn voice] It sounds right, said Mina. [calmly] It did sound right, and it still looked funny.',
+    '[calmly] Mina pulled her snail book off the shelf and hunted for that same sound. She found rain, snail, tail and train. Later she found tray and hay.',
+    '[pause] [thoughtful] Mina laid a finger on each word and looked at where the two letters stood. [in a small, stubborn voice] The letters A and I hide inside a word, said Mina. The letters A and Y wait at the end!',
+    '[calmly] Rain had its sound inside. So Mina painted over the letter y and put the letter i in its place. [in a low, lazy voice] Now it looks right, said Jun.',
+    '[playfully] Mina added two more words, all and day, and she checked the last one twice. Rain all day. Outside, the rain kept on saying so.',
+    '[slowly, warmly] Both teams say the name of the letter A. So use A and I inside a word, and A and Y at the end.',
+  ],
+};
+// The last line in the tent (pass QV, writer WC). Night is nnn, eye, tuh: five letters and three sounds, the letters I, G and H making one sound, the name of the letter I (the lesson's count).
+// Said letter by letter it is nnn, the igloo sound, guh, huh, tuh. The word night is said by nobody before Diego reads it. Cares: Uncle Rafa is on the porch beside the tent.
+STORIES['oa-ow-igh'] = {
+  about: 'three cousins in a tent with one flashlight, a last word of five letters, and three hands that made one light',
+  more: [{ serial: 'S5291', after: 1, alt: 'The boy reading the last line of a story out loud by the flashlight, his two cousins leaning in' }, { serial: 'S5292', after: 2, alt: 'The three cousins with their faces scrunched up, as if each had said one piece of a sneeze' }, { serial: 'S5293', after: 3, alt: 'Three hands wrapped around one flashlight' }, { serial: 'S5294', after: 5, alt: 'The tent dark and quiet in the yard, the uncle on the porch with one hand up to say good night' }],
+  title: 'The last line in the tent', art: 'S5290', cast: [],
+  alt: 'Three cousins lying on their tummies in a small tent in the yard, all holding one flashlight, their uncle on the porch close by',
+  words: [
+    'Three cousins lay in a tent in the yard, with Uncle Rafa on the porch. They had one flashlight, and all three wanted it, so all three held it.',
+    'Diego read the story aloud, and its last line had two words. The first was good. The second had five letters, and nobody knew it.',
+    'Let us each take a letter, said Diego. He said nnn and the igloo sound, Luz said guh, Paco said huh, and Diego said tuh. It sounded like a sneeze.',
+    'Diego looked at their three hands, wrapped around one flashlight. Three hands make one light, said Diego. What if these three letters make one sound?',
+    'The letter I comes first, so let us say its name, said Diego. All three said it together, like one voice. Nnn, eye, tuh. Night! The last line said good night.',
+    'Just then Uncle Rafa called those same two words from the porch. Good night, Diego called back. With a click, three thumbs pushed one button, and the light went out.',
+    'The letters I, G and H work together, and they make just one sound. Five letters, and only three sounds!',
+  ],
+  audio: [
+    '[softly] Three cousins lay in a tent in the yard, with Uncle Rafa on the porch. They had one flashlight, and all three wanted it, so all three held it.',
+    '[calmly] Diego read the story aloud, and its last line had two words. The first was good. [thoughtful] The second had five letters, and nobody knew it.',
+    '[in a quick, whispery voice] Let us each take a letter, said Diego. [calmly] He said nnn and the igloo sound, Luz said guh, Paco said huh, and Diego said tuh. It sounded like a sneeze.',
+    '[pause] [curious] Diego looked at their three hands, wrapped around one flashlight. [in a quick, whispery voice] Three hands make one light, said Diego. What if these three letters make one sound?',
+    '[in a quick, whispery voice] The letter I comes first, so let us say its name, said Diego. [calmly] All three said it together, like one voice. Nnn, eye, tuh. Night! [delighted] The last line said good night.',
+    '[warmly] Just then Uncle Rafa called those same two words from the porch. [in a quick, whispery voice] Good night, Diego called back. [flashlight clicking] [softly] With a click, three thumbs pushed one button, and the light went out.',
+    '[slowly, warmly] The letters I, G and H work together, and they make just one sound. Five letters, and only three sounds!',
+  ],
+};
+// The longest sound (pass QV, writer WC). The lesson: say ooh and your mouth stays still; say oy, and your mouth moves; ow, as if you bumped your toe, slides too. Held, an oy ends on a
+// long ee and an ow on an ooh, which is the slide. Cares: a game on the porch steps with her uncle; nothing else.
+STORIES['oi-ou'] = {
+  about: 'a porch game of holding one sound as long as you can, and the sound that slipped away like wet soap',
+  more: [{ serial: 'S5296', after: 1, alt: 'The girl holding a sound with her lips pushed out in a small round shape and her face turning pink, her uncle watching her mouth' }, { serial: 'S5297', after: 2, alt: 'The girl with her mouth stretched wide and her eyebrows up, her uncle holding up one finger for his point' }, { serial: 'S5298', after: 3, alt: 'The girl trying again with both hands on her cheeks' }, { serial: 'S5299', after: 5, alt: 'The uncle with his mouth gone small and round and his eyes wide, the girl taking the point with both arms up' }],
+  title: 'The longest sound', art: 'S5295', cast: [],
+  alt: 'A girl and her uncle sitting face to face on the porch steps, playing a game',
+  words: [
+    'On the porch, Uncle Malik and Aisha played the longest sound. One picked a sound, and the other had to hold it without changing it.',
+    'Aisha held mmm until her lips tickled. She held ooh until her face turned pink, and her mouth never moved. Now hold oy, said Uncle Malik.',
+    'Aisha took a huge breath and began. Her oy slid away and turned into a long ee. That is not oy anymore, said Uncle Malik. He took the point.',
+    'Aisha tried again with more air, and again with her hands on her cheeks. Each time the sound slipped away like a wet bar of soap.',
+    'So Aisha said it slowly and felt her own face. My mouth moved, said Aisha. Oy will not stay still, because it slides! Nobody can hold it.',
+    'Your turn, Uncle, said Aisha. Hold ow, as if you bumped your toe. His ow slid into an ooh before he could stop it. Aisha took the point, and soon the whole game.',
+    'Hold ooh, and your mouth stays still. Say oy or ow, and you can feel your mouth move. Some vowel sounds slide!',
+  ],
+  audio: [
+    '[playfully] On the porch, Uncle Malik and Aisha played the longest sound. One picked a sound, and the other had to hold it without changing it.',
+    '[calmly] Aisha held mmm until her lips tickled. She held ooh until her face turned pink, and her mouth never moved. [in a deep, teasing voice] Now hold oy, said Uncle Malik.',
+    '[calmly] Aisha took a huge breath and began. Her oy slid away and turned into a long ee. [in a deep, teasing voice] That is not oy anymore, said Uncle Malik. [calmly] He took the point.',
+    '[determined] Aisha tried again with more air, and again with her hands on her cheeks. Each time the sound slipped away like a wet bar of soap.',
+    '[pause] [curious] So Aisha said it slowly and felt her own face. [in a bright, bouncy voice] My mouth moved, said Aisha. Oy will not stay still, because it slides! Nobody can hold it.',
+    '[in a bright, bouncy voice] Your turn, Uncle, said Aisha. Hold ow, as if you bumped your toe. [delighted] His ow slid into an ooh before he could stop it. Aisha took the point, and soon the whole game.',
+    '[slowly, warmly] Hold ooh, and your mouth stays still. Say oy or ow, and you can feel your mouth move. Some vowel sounds slide!',
+  ],
+};
+// The joke nobody got (pass QV, writer WC). Broom has the vowel sound in moon and foot has the vowel sound in book (the lesson's words); the fix is the lesson's own, try one sound and then
+// the other, and keep the one that makes a word you know. The word broom is said by nobody before Elena reads it right. The joke turns on swept and slept.
+STORIES['oo-ew-aw'] = {
+  about: 'the best joke in a new joke book, told at supper to nobody\'s laughter, and the word with two O\'s that spoiled it',
+  more: [{ serial: 'S5301', after: 2, alt: 'Grandpa cupping one hand behind his ear with a puzzled face, Mom looking at him' }, { serial: 'S5302', after: 3, alt: 'The girl frowning at a word in her joke book with one finger on the page' }, { serial: 'S5303', after: 4, alt: 'Grandpa laughing and wiping his eyes with his napkin, Mom groaning with a hand on her forehead' }, { serial: 'S5304', after: 5, alt: 'The girl reading the next joke from her book without stopping, one finger in the air' }],
+  title: 'The joke nobody got', art: 'S5300', cast: [],
+  alt: 'A girl at the supper table holding up a small joke book, her grandpa putting down his fork and her mom her spoon',
+  words: [
+    'Elena had a new joke book, and she saved the best joke for supper. Grandpa put down his fork, and Mom put down her spoon.',
+    'The joke asked why something was late, and that something was a word with two O\'s. Elena gave them the short sound in book, and the word came out strange.',
+    'Why was the what late? asked Grandpa. Elena read it again, louder, with the very same sound. Mom looked at Grandpa, and nobody laughed at all.',
+    'Elena frowned at the word. Two O\'s can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Broom!',
+    'Why was the broom late? asked Elena. It overswept! Mom groaned, and Grandpa laughed until he wiped his eyes with his napkin.',
+    'The next joke had a foot in it, and the moon sound made it come out wrong. Elena did not even stop. She tried the sound in book, and the joke went on.',
+    'One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.',
+  ],
+  audio: [
+    '[cheerfully] Elena had a new joke book, and she saved the best joke for supper. Grandpa put down his fork, and Mom put down her spoon.',
+    '[calmly] The joke asked why something was late, and that something was a word with two O\'s. Elena gave them the short sound in book, and the word came out strange.',
+    '[in a slow, crackly voice] Why was the what late? asked Grandpa. [calmly] Elena read it again, louder, with the very same sound. Mom looked at Grandpa, and nobody laughed at all.',
+    '[pause] [thoughtful] Elena frowned at the word. [in a bright, giggly voice] Two O\'s can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Broom!',
+    '[in a bright, giggly voice] Why was the broom late? asked Elena. It overswept! [laughing] [calmly] Mom groaned, and Grandpa laughed until he wiped his eyes with his napkin.',
+    '[playfully] The next joke had a foot in it, and the moon sound made it come out wrong. Elena did not even stop. She tried the sound in book, and the joke went on.',
+    '[slowly, warmly] One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.',
+  ],
+};
+// The Great Ravi (pass QV, writer WC). Cat with the letter r after its vowel says cart, and the apple sound is gone; bid turns into bird and chip into chirp (the lesson's lines). The
+// new sound is written as the vowel sound in car, the lesson's name for it. Cares: a show in the living room; the cat and the cart are toys.
+STORIES['r-changes-it'] = {
+  about: 'a magic show with one trick, a cat that would not turn into a cart, and the letter that was the boss',
+  more: [{ serial: 'S5306', after: 1, alt: 'The boy holding up one card and sliding a smaller card into it, his grandma and his sister clapping on the couch' }, { serial: 'S5307', after: 2, alt: 'His sister giggling behind her hand, the boy staring at his card with his mouth open' }, { serial: 'S5308', after: 3, alt: 'The boy tapping the card with his wand and frowning' }, { serial: 'S5309', after: 5, alt: 'A toy cart rolling across the rug with a toy cat riding in it, the boy bowing and his grandma and his sister clapping' }],
+  title: 'The Great Ravi', art: 'S5305', cast: [],
+  alt: 'A boy in a paper top hat and a red cape bowing in front of a couch where his grandma and his big sister sit',
+  words: [
+    'The Great Ravi wore a paper top hat, and his show had one trick. He would turn a cat into a cart with one letter.',
+    'Grandma and his sister Anu clapped before he began. Ravi held up a card that said cat, and he slid the letter r in after the vowel.',
+    'Behold, said Ravi, and he read the word. Cuh, the apple sound, rrr, tuh. It came out bumpy, like a cat with a growl stuck in it. Anu giggled behind her hand.',
+    'Ravi tried it faster, and it was still no word. Tapping the card with his wand did not help.',
+    'Ravi said cart to himself and listened for the apple sound. It is gone, said Ravi. The letter r is the boss, and it changed the vowel! Cuh, the vowel sound in car, tuh. Cart!',
+    'Ravi turned a bid into a bird and a chip into a chirp. For his last trick, he rolled out a toy cart with his toy cat inside.',
+    'When the letter r stands right after a vowel, the letter r is the boss. The two letters make a new sound together.',
+  ],
+  audio: [
+    '[cheerfully] The Great Ravi wore a paper top hat, and his show had one trick. He would turn a cat into a cart with one letter.',
+    '[calmly] Grandma and his sister Anu clapped before he began. Ravi held up a card that said cat, and he slid the letter r in after the vowel.',
+    '[in a big, showy voice] Behold, said Ravi, and he read the word. Cuh, the apple sound, rrr, tuh. [calmly] It came out bumpy, like a cat with a growl stuck in it. Anu giggled behind her hand.',
+    '[calmly] Ravi tried it faster, and it was still no word. Tapping the card with his wand did not help.',
+    '[pause] [curious] Ravi said cart to himself and listened for the apple sound. [in a big, showy voice] It is gone, said Ravi. The letter r is the boss, and it changed the vowel! Cuh, the vowel sound in car, tuh. Cart!',
+    '[delighted] Ravi turned a bid into a bird and a chip into a chirp. For his last trick, he rolled out a toy cart with his toy cat inside.',
+    '[slowly, warmly] When the letter r stands right after a vowel, the letter r is the boss. The two letters make a new sound together.',
+  ],
+};
 STORIES['read-the-word'] = {
   about: 'three letters on a box, and the word that came out when they were pushed together',
   more: [{ serial: 'S336', after: 0, alt: 'The box with M A P on its side' }, { serial: 'S1640', after: 2, alt: 'Dad tapping the M, saying mmm' }, { serial: 'S1641', after: 3, alt: 'The finger sliding from M to A to P' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],
@@ -13958,6 +14270,7 @@ export const COURSE_STORIES = {
   // for four is cut in smaller parts than a cookie for two, a cloth measured from the 1 to the 10 is nine inches and not ten, three sticks from one line
   // go in order, half past 2 is an hour before half past 3, seven tally marks and four, and a bar that shows how many, not who (seven is three more than four).
   'shapes-1': { title: 'The puppet show at half past 3', about: 'a big box that became a puppet theater, a cookie for two and then for four, a curtain cut too short, three sticks, a clock after lunch, and a vote for the next show', art: 'S5215', alt: 'A girl and her grandpa in a back yard beside a big cardboard box, the grandpa holding a pencil and the girl patting the box', cast: [], words: ['On Saturday morning, Talia and Grandpa turned a big box into a puppet theater. The show would start at half past 3, and the whole street was invited.', 'First the stage needed a window. Talia drew a shape with four sides, but it leaned like a tired kite. Four sides are not enough, said Talia. She looked at its corners too and drew it again with four square corners. Grandpa cut out a fine rectangle.', 'Next came a square sign for the top. Only two paper triangles were left. Talia turned one over and pushed the two long sides together. A square, seam and all!', 'Then Grandpa brought out one big oatmeal cookie. Talia cut it into two equal parts, one half each. Just then her cousins Bo and June ran up the walk.', 'Now there are four of us, said Talia, and she cut each half in two. That made four fourths. Her own part was smaller now, because more parts means smaller parts. She did not mind a bit.', 'The red curtain had to be ten inches long. Talia marked the cloth at the 10 on the ruler, and Grandpa snipped. Too short! Her cloth had begun at the 1, not at the zero line. That made only nine inches, so the next piece started at the zero line.', 'A curtain needs a stick. Talia stood three sticks against the fence, so they all started at the same line. The shortest would fall through the window, and the longest would poke the neighbors. The one in the middle was just right.', 'After lunch Talia checked the kitchen clock. The long hand was at the 6, and the short hand was between the 2 and the 3. It has gone past the 2, said Talia, so it is half past 2. One hour to go, said Grandpa.', 'At half past 3 the neighbors sat down in the grass. Talia\'s frog puppet sang its song. Then Bo\'s dragon puppet sneezed so hard that the curtain flew right off its stick. Everybody clapped anyway.', 'Which puppet should have the next show, the frog or the dragon? Everybody shouted at once. So Talia made one tally mark for each answer. Every fifth mark crossed the other four. The dragon got seven marks, and the frog got four.', 'June colored a bar graph. The dragon bar stopped at the 7, three steps past the frog bar. Who picked the frog? asked Bo. The bars show only how many, said Talia, not who. But Grandpa was smiling down at his shoes.', 'Look at the corners, and join the parts. Share fairly, start at the zero line, and read both hands. Let one mark be one answer.'], more: [{ serial: 'S5216', after: 2, alt: 'A girl pushing two paper triangles together on the grass to make a square' }, { serial: 'S5217', after: 4, alt: 'A girl, her grandpa and two cousins on a porch step, each holding one small part of a big cookie' }, { serial: 'S5218', after: 6, alt: 'A girl standing three sticks side by side against a fence, one short, one in the middle and one long' }, { serial: 'S5219', after: 8, alt: 'A puppet theater made of a big box in a back yard, a frog puppet and a dragon puppet in its window, a red curtain flying off its stick, neighbors laughing in the grass' }], audio: ['[warmly] On Saturday morning, Talia and Grandpa turned a big box into a puppet theater. The show would start at half past 3, and the whole street was invited.', '[calmly] First the stage needed a window. Talia drew a shape with four sides, but it leaned like a tired kite. [in a bright, sure voice] Four sides are not enough, said Talia. [calmly] She looked at its corners too and drew it again with four square corners. Grandpa cut out a fine rectangle.', '[calmly] Next came a square sign for the top. Only two paper triangles were left. [pleased] Talia turned one over and pushed the two long sides together. A square, seam and all!', '[cheerful] Then Grandpa brought out one big oatmeal cookie. Talia cut it into two equal parts, one half each. [surprised] Just then her cousins Bo and June ran up the walk.', '[in a bright, sure voice] Now there are four of us, said Talia, and she cut each half in two. [calmly] That made four fourths. Her own part was smaller now, because more parts means smaller parts. [warmly] She did not mind a bit.', '[calmly] The red curtain had to be ten inches long. Talia marked the cloth at the 10 on the ruler, and Grandpa snipped. [dismayed] Too short! [pause] [curious] Her cloth had begun at the 1, not at the zero line. That made only nine inches, so the next piece started at the zero line.', '[calmly] A curtain needs a stick. Talia stood three sticks against the fence, so they all started at the same line. [playful] The shortest would fall through the window, and the longest would poke the neighbors. [pleased] The one in the middle was just right.', '[calmly] After lunch Talia checked the kitchen clock. The long hand was at the 6, and the short hand was between the 2 and the 3. [in a bright, sure voice] It has gone past the 2, said Talia, so it is half past 2. [in a low, easy voice] One hour to go, said Grandpa.', '[cheerful] At half past 3 the neighbors sat down in the grass. Talia\'s frog puppet sang its song. [a big sneeze] Then Bo\'s dragon puppet sneezed so hard that the curtain flew right off its stick. [delighted] Everybody clapped anyway.', '[calmly] Which puppet should have the next show, the frog or the dragon? Everybody shouted at once. So Talia made one tally mark for each answer. Every fifth mark crossed the other four. [slowly] The dragon got seven marks, and the frog got four.', '[calmly] June colored a bar graph. The dragon bar stopped at the 7, three steps past the frog bar. [in a small, squeaky voice] Who picked the frog? asked Bo. [in a bright, sure voice] The bars show only how many, said Talia, not who. [warmly] But Grandpa was smiling down at his shoes.', '[slowly, warmly] Look at the corners, and join the parts. Share fairly, start at the zero line, and read both hands. Let one mark be one answer.'] },
+  'reading-1': { title: 'Five notes from Grandpa', about: 'a grandpa who drove away for five days, five notes hidden around the house, and the last one, which had to be read like talking', art: 'CS5310', alt: 'A girl and her nana waving from the window as a big truck drives away down the street', cast: [], words: ['Grandpa drove a big truck, and on Sunday he left for five long days. Amara waved from the window with Nana until the truck was gone. I hid five notes, Grandpa had said. Find one a day, and I will be home before you know it.', 'On Monday, Nana gave her the first note. Look under the lap, read Amara. She looked at her own lap, and nothing was there but two knees.', 'So Amara read it again and said every sound. Lll, the apple sound, mmm, puh. Mmm was hiding, said Amara. Lamp! The second note was under the lamp by the couch.', 'On Tuesday, the second note sent her to find something. Find the cub, read Amara. She turned her toy bear cub upside down, and no note fell out.', 'Amara looked at the word again, all the way to the end. There stood a quiet letter e. One quiet letter turns it into a cube, said Amara. The third note was under her puzzle cube.', 'On Wednesday, the third note told her whom to ask. Ask the ship, read Amara. Her toy ship had nothing to say.', 'Amara looked again and saw two of the letter E, side by side. They say the name of the letter E, said Amara. Sheep! Her woolly toy sheep wore the fourth note on a ribbon.', 'On Thursday, the fourth note had one long word, with two short words hiding in it. Amara looked under her toy car. She looked at the pet, Nana\'s old cat, who only yawned.', 'A carpet is not a car or a pet, said Amara at last. I have to read all the way to the end! The last note lay under the hall carpet.', 'On Friday, Amara sat on the front step beside Nana with the last note. She read it one word at a time, and she got every word right.', 'That is not how Grandpa talks, said Amara, so I will go back and read it like talking.', 'Amara took a breath and read it again, smooth and easy. Sit on the step and read me out loud. I will be home when you get to the end. It sounded just like Grandpa.', 'A horn honked twice, and the big truck turned the corner. Amara stayed on the step and held Nana\'s hand. The truck door opened, and Grandpa held out his arms.', 'How did you know when I would get to the end? asked Amara. Grandpa winked at Nana, and Nana slid her telephone back into her pocket.', 'Say every sound, and look all the way to the end of a word. One word at a time is fine at first. Then go back, and read it like talking.'], more: [{ serial: 'CS5311', after: 1, alt: 'The girl looking down at her own lap with a note in her hand, her nana smiling beside her' }, { serial: 'CS5312', after: 3, alt: 'The girl holding her toy bear cub upside down and shaking it' }, { serial: 'CS5313', after: 6, alt: 'A woolly toy sheep with a note tied on a ribbon around its neck, the girl reaching for it' }, { serial: 'CS5314', after: 7, alt: 'The girl lying on the floor and looking under her toy car, an old cat yawning beside her' }, { serial: 'CS5315', after: 12, alt: 'A big truck at the curb with its door open and the grandpa holding out his arms, the girl and her nana on the front step' }], audio: ['[warmly] Grandpa drove a big truck, and on Sunday he left for five long days. [softly] Amara waved from the window with Nana until the truck was gone. [in a deep, rumbly voice] I hid five notes, Grandpa had said. Find one a day, and I will be home before you know it.', '[calmly] On Monday, Nana gave her the first note. [in a small, bright voice] Look under the lap, read Amara. [amused] She looked at her own lap, and nothing was there but two knees.', '[thoughtful] So Amara read it again and said every sound. Lll, the apple sound, mmm, puh. [in a small, bright voice] Mmm was hiding, said Amara. Lamp! [calmly] The second note was under the lamp by the couch.', '[calmly] On Tuesday, the second note sent her to find something. [in a small, bright voice] Find the cub, read Amara. [calmly] She turned her toy bear cub upside down, and no note fell out.', '[curious] Amara looked at the word again, all the way to the end. There stood a quiet letter e. [in a small, bright voice] One quiet letter turns it into a cube, said Amara. [calmly] The third note was under her puzzle cube.', '[calmly] On Wednesday, the third note told her whom to ask. [in a small, bright voice] Ask the ship, read Amara. [amused] Her toy ship had nothing to say.', '[curious] Amara looked again and saw two of the letter E, side by side. [in a small, bright voice] They say the name of the letter E, said Amara. Sheep! [calmly] Her woolly toy sheep wore the fourth note on a ribbon.', '[calmly] On Thursday, the fourth note had one long word, with two short words hiding in it. Amara looked under her toy car. She looked at the pet, Nana\'s old cat, who only yawned.', '[in a small, bright voice] A carpet is not a car or a pet, said Amara at last. I have to read all the way to the end! [calmly] The last note lay under the hall carpet.', '[calmly] On Friday, Amara sat on the front step beside Nana with the last note. She read it one word at a time, and she got every word right.', '[pause] [in a small, bright voice] That is not how Grandpa talks, said Amara, so I will go back and read it like talking.', '[calmly] Amara took a breath and read it again, smooth and easy. [in a small, bright voice] Sit on the step and read me out loud. I will be home when you get to the end. [softly] It sounded just like Grandpa.', '[truck horn honking] [excited] A horn honked twice, and the big truck turned the corner. [calmly] Amara stayed on the step and held Nana\'s hand. [joyfully] The truck door opened, and Grandpa held out his arms.', '[in a small, bright voice] How did you know when I would get to the end? asked Amara. [warmly] Grandpa winked at Nana, and Nana slid her telephone back into her pocket.', '[slowly, warmly] Say every sound, and look all the way to the end of a word. One word at a time is fine at first. Then go back, and read it like talking.'] },
   'fractions-intro': { title: 'The pizza that fed the whole street', about: 'a block party, three pizzas, and every fraction on the block', art: 'CS1', alt: 'A street block party with three pizzas on a folding table, children with paper plates, chalk marks on the sidewalk', cast: [], words: ['The pizzas arrived at noon: three of them, all the same size, for a street with more mouths than slices. The air smelled of cut grass and charcoal. Mrs. Okafor from number twelve picked up the knife. Somebody had to cut them, she said, and cutting is where fractions live.', 'The first pizza went into two equal pieces, halves, and Malik\'s sister took one. The second went into four equal pieces, fourths, and Malik took two. Equal pieces are the whole rule. Cut a pizza into four lopsided chunks, and the word fourth stops meaning anything.', 'Then the arguments started. Malik said his two fourths were less than his sister\'s one half, because a half was one big slice and he had two little ones. Mrs. Okafor laid the slices on one plate, crust to crust. Two fourths covered exactly the same space as one half. Same pizza, different cuts.', 'The third pizza had to reach everyone else, so it went into eighths. Wren got one and was sure it beat one of Malik\'s fourths, because eight is bigger than four. They held the slices side by side. Her eighth was half the size of his fourth. The bottom number counts the cuts, and more cuts make smaller pieces.', 'Wren\'s little brother took his eighths one at a time, grinning with sauce on his chin. One eighth, two eighths, three eighths. A fraction is built from unit pieces like that, and three eighths is simply three of them.', 'Then three latecomers ran up, and only two fourths were left. Mrs. Okafor did not flip a coin. She cut each slice into three equal pieces and gave every latecomer one piece of each. Two slices shared by three people is two thirds of a slice apiece. Nobody argued, which was a first for the afternoon.', 'When the pizzas were gone, Wren drew a chalk line on the sidewalk from 0 to 1 and cut it into eight equal steps. Her friends hopped behind her as she walked it: one eighth, two eighths, three eighths, four eighths. Four eighths landed exactly halfway, right where one half would be.', 'A fraction is a share of one whole, cut into equal parts. The bottom number says how many parts, the top says how many you have, and every fraction has its own spot on the line from 0 to 1. The street had eaten the lesson.'], more: [{ serial: 'CS63', after: 1, alt: 'A woman cutting one pizza into two halves and another into four fourths on a folding table' }, { serial: 'CS64', after: 2, alt: 'Two fourth slices and one half slice laid crust to crust on one plate, covering the same space' }, { serial: 'CS65', after: 3, alt: 'A girl holding up a thin eighth slice beside a boy with a wider fourth slice' }, { serial: 'CS66', after: 5, alt: 'One slice cut into three equal pieces as three latecomers run up the sidewalk' }, { serial: 'CS67', after: 6, alt: 'A girl hopping along a chalk number line on the sidewalk, eight equal steps from end to end' }] },
   'reading-3': { title: 'The day the newspaper came to school', about: 'a class that wrote its own newspaper and learned to read like editors', art: 'CS2', alt: 'A classroom holding up a freshly printed one-page newspaper, children at desks with red pens', cast: [], words: ['The class was going to make a newspaper. One page, real stories, printed for the whole school, with real bylines. Ms. Reyes handed out red pens and made one rule: every reader must understand every story on the first try.', 'The first job was headlines. A headline is the main idea in a few words. The story about the leaky gym roof had twelve facts in it, from the drip on the free-throw line to the bucket everyone called Gerald. The headline was four words long. Gym Roof Leaks Again.', 'The second job was hard words. The sports report called the fifth grade team unbeatable, and half the class stopped reading. So they took the word apart. Un means not. Able means can be. Unbeatable: cannot be beaten. Once you can see the pieces, a long word opens like a door.', 'Another story said the rain had been torrential. Nobody knew that word either, but the next sentence helped: the gutters overflowed, and the parking lot turned into a lake. Torrential rain is very heavy rain. The words around a stranger usually give it away, so the class left it in.', 'The lunch review was the trickiest. It said the Friday pizza was the best in the world. Fact or opinion? Nobody could check every pizza in the world, so it was an opinion. It stayed in the paper, but now it said whose opinion it was: the writer\'s.', 'The field trip story had its events in a jumble, like a puzzle dumped on a table. So the writers put them in order and showed the causes. The bus was late because of the rain, so lunch moved indoors, and then the sun came out just in time for the walk home.', 'The best story of all was a profile of Mr. Bell, the custodian. The writer never called him kind. She wrote what he did: he dried the gym floor with his own towels before the big game, and he knew every kid\'s name by October. Readers could see who he was from what he did.', 'When the page was printed, every reader in the school found the main ideas and opened the long words. They knew what was checked and what was only felt, followed each story in order and met Mr. Bell. That is reading to understand, and the class had learned it by working from the other side of the page.'], more: [{ serial: 'CS68', after: 1, alt: 'A bucket catching a drip on the free-throw line of a school gym' }, { serial: 'CS69', after: 2, alt: 'Children pulling a long word apart like puzzle pieces on a classroom table' }, { serial: 'CS70', after: 3, alt: 'Heavy rain overflowing the gutters and turning a school parking lot into a lake' }, { serial: 'CS71', after: 5, alt: 'A school bus in the rain, children eating lunch indoors, then sunshine on the walk home' }, { serial: 'CS72', after: 6, alt: 'A school custodian drying a gym floor with his own towels while children wave hello' }] },
   'reading-4': { title: 'The letter with the missing lines', about: 'a letter from a grandmother, and everything it said without saying', art: 'CS3', alt: 'A child at a kitchen table reading a two-page handwritten letter, a dictionary open beside it, a garden photo tucked in the envelope', cast: [], words: ['The letter was two pages long and said almost nothing directly. That was the point. It began with the weather, which is how you know someone has something else to say. It came from a grandmother who had just moved three hundred miles away.', 'The grandchild who read it had learned to summarize: keep the big events, drop the details. A summary is short on purpose. The big events were three: a move, a new garden and a question about visiting. Everything else, the rain, the neighbor and the price of tomatoes, was detail.', 'Then came the reading between the lines. The letter never said she was lonely. It said the house was quiet at night and that the garden was slow to grow when there was nobody to show it to. That is an inference: a guess with a clue behind it.', 'She wrote that the new town was as strange as a shoe on the wrong foot, a simile, because it compares with as. Later she wrote that the days were a long gray hallway, a metaphor, because it says the days were one. Both told the truth better than plain words would have.', 'The letter had a shape too. First the move, then the garden, then the question, with signal words holding it together: first, after that, finally. Structure is a map. A reader who knows the shape can find the question without reading every line twice. Hers was on the last page.', 'One word the reader did not know, disconsolate, sent them to the dictionary. The guide words at the top of each page, the first and last words on it, walked them there: past dirt, past disagree, to a page that began with disco and ended with discord. Disconsolate: unable to be comforted.', 'The words the grandmother chose did something the facts alone could not. A reader who only summarized would know she moved and planted a garden. A reader who inferred would know she missed them, and that the question at the end was not really about June. It was about whether anyone would come.', 'The reply went out that afternoon, in the same shape: first the news, then the feelings, finally the answer. It said yes. The visit was arranged for June, and the next letter from the grandmother began with the weather again, and then said, plainly, that the garden was finally growing. It had someone to show it to.'], more: [{ serial: 'CS108', after: 0, alt: 'An envelope with a pressed flower and two handwritten pages on a sunny kitchen table' }, { serial: 'CS109', after: 2, alt: 'A quiet house at night with one lamp on and a small garden outside the dark window' }, { serial: 'CS110', after: 3, alt: 'A left shoe on a right foot on one side and a long gray hallway on the other, like two pictures in a book' }, { serial: 'CS111', after: 5, alt: 'A child running a finger down a dictionary page, the guide words at the top of the page highlighted' }, { serial: 'CS112', after: 7, alt: 'A grandmother in a sun hat kneeling in a garden of tall green plants while a child waves from the gate' }] },

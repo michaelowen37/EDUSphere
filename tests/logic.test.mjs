@@ -24563,6 +24563,10 @@ const moreRightProblems = (L) => { const r = {};
   // A clock stays inside its answer (pass QV, the screen read): three digital clocks in a row stood past their tiles' right edges on a 390-pixel phone.
   const clockInside = (ui) => /aria-label=\{`digital clock showing[^\n]*maxWidth: '100%'/.test(ui) && /const snugTiles = [^\n]*chart:\(\?:\[cdb\]\|bl\|tt\)/.test(ui); const uiNow = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
   ok('a digital clock is held to its tile, and grade 1\'s clocks, bar graphs and T-charts take three pixels a side (pass QV, the screen read; the old drawing planted)', clockInside(uiNow) && !clockInside(uiNow.replace(/(digital clock showing[^\n]*)maxWidth: '100%', /, '$1')));
+  // Two things in one picture (pass QV, the screen read): on a dark answer tile each wears its pale edge, as it does alone; until then a brown doll on
+  // a log read 0.19 of her edge and a hen on a hill 0.52 (tests/e2e/tile-edges.mjs reads every one).
+  const edged = (ui) => ['QVR1Scene', 'QVR7Three', 'QVR8Scene'].every((f) => { const at = ui.indexOf(`function ${f}(`); const body = ui.slice(at, ui.indexOf('\n}\n', at)); const drawn = body.match(/<(?:IconPic|StudentPicture) [^>]*\/>/g) || []; return at > 0 && drawn.length > 0 && drawn.every((d) => /tile=\{(?:tile|dk)\}/.test(d)); }) && /const qvr8Animal = [^\n]*tile=\{dk\}[^\n]*tile=\{dk\}/.test(ui);
+  ok('two things in one picture are told when they stand on a dark answer tile (pass QV, the screen read; one of them left out planted)', edged(uiNow) && !edged(uiNow.replace(/(function QVR1Scene\([\s\S]*?) tile=\{tile\} \/>/, '$1 />')));
   // Every sign a text writes is printed (pass QV, the screen read): formatTeachingText read an equation past the printed minus sign, so 14 − 3 = 11
   // stood on the card as 3 = 11. Read in every bank and lesson of adding-1, and in the other courses that write the sign.
   const signs = (t) => (String(t).match(/[−+×÷=]/g) || []).length; const lost = (t, shown = L.formatTeachingText(t)) => signs(t) !== signs(shown);

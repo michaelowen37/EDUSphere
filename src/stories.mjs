@@ -17477,6 +17477,10 @@ export const COLOR_PAGES = {
   'why-they-did-it': ['D516', 'A pair of rain boots standing in a big puddle, an open umbrella with stripes beside them, a puppy with a wrapped box and a bow on the grass, a fence with a bird on it and a big smiling sun with rays, drawn as an outline to color'],
   'guess-check-change': ['D517', 'A frog in a hat driving a bus down a road, a goat waving from a window, a tall ladder leaning on a hill and a big round moon with stars around it, drawn as an outline to color'],
   'what-it-teaches': ['D518', 'A little tugboat pushing a giant ship into a harbor, a mouse in a life vest standing on the tugboat, a lion looking down from the rail of the ship, waves, two gulls and a lighthouse on a hill, drawn as an outline to color'],
+  'three-letter-teams': ['D538', 'A hen standing on top of a tall fridge with two magnets on it, a frog on a small bridge over a stream outside the window, a chick coming out of an egg on the table, and two striped socks on a string, drawn as an outline to color'],
+  'oi-ou': ['D539', 'A cow lying on a puffy cloud over a small house, an owl on the roof wearing a crown, a mouse sitting on a couch in the garden, and a round moon behind the cloud, drawn as an outline to color'],
+  'oo-ew-aw': ['D560', 'A goose in tall boots sitting on a round stool reading a big book, a hawk on a hook on the wall behind, a broom leaning in the corner, and a crescent moon in the window, drawn as an outline to color'],
+  'r-changes-it': ['D561', 'A horse in a long scarf sitting on the roof of a small car beside a barn, a bird on the barn, tall corn growing along the fence, and a big star on the barn door, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

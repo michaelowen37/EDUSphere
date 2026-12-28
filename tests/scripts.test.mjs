@@ -1735,7 +1735,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'three-letter-teams', 'oi-ou', 'oo-ew-aw', 'r-changes-it', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
     // Since pass QV (engineer R3) grade 1's three lessons by ear.
     'sounds-in-a-row', 'change-one-sound', 'same-end-same-start'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
@@ -1852,8 +1852,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     // Since pass NI (pre-K 4's V, Q and Y): the app's vvv, and the voice's yuh and kwuh.
     v: 'first sound of van', yuh: 'first sound of yes', kwuh: 'first two sounds of queen',
     // Since round one's code check (pass NC) the long vowels a run says as words, by the test's own words and their own IPA.
-    oh: 'middle sound of boat', eye: 'middle sound of kite', ooh: 'middle sound of moon', ay: 'middle sound of cake', ee: 'middle sound of feet' };
-  const VOWEL_IPA = { oh: '/oʊ/', eye: '/aɪ/', ooh: '/uː/', ay: '/eɪ/', ee: '/iː/' };
+    oh: 'middle sound of boat', ow: 'last sound of cow', oy: 'last sound of boy', aw: 'last sound of saw', er: 'last sound of her', eye: 'middle sound of kite', ooh: 'middle sound of moon', ay: 'middle sound of cake', ee: 'middle sound of feet' };
+  const VOWEL_IPA = { oh: '/oʊ/', eye: '/aɪ/', ooh: '/uː/', ay: '/eɪ/', ee: '/iː/', ow: '/aʊ/', oy: '/ɔɪ/', aw: '/ɔː/', er: '/ɝ/' };
   const ownOff = (recs, voices, vowels = L.VOWEL_WORDS) => { const out = [];
     for (const [name, v] of Object.entries(vowels)) if (!GOAL_OWN[name] || !String(v.goal).includes(GOAL_OWN[name]) || v.ipa !== VOWEL_IPA[name]) out.push(name);
     if (Object.keys(vowels).sort().join() !== Object.keys(VOWEL_IPA).sort().join()) out.push('the vowel words changed');

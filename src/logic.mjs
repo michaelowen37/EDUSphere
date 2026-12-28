@@ -20939,16 +20939,16 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Now write the movie with numbers, in the order it happened. 8 ducks, plus 5 ducks, equals 13 ducks. That is a number sentence!', show: { kind: 'letters', text: '8 + 5 = 13' } },
         { say: 'Here is a new movie. 12 frogs sit on a log, and 4 hop off. Crossed-out dots show the frogs that went. 12 − 4 = 8, so 8 frogs are on the log now.', show: { kind: 'bundle', show: 'frames.g8g2x.g2x' } },
         { say: 'Do not grab one word and run! 3 kids get on the bus, so there are more kids on it. Then 3 kids get off the bus, so there are fewer. The word get can go both ways!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8.o3' }, b: { kind: 'bundle', show: 'frames.g8g2x.g1x' } } },
-        { say: 'Sometimes a number hides. Octavio has 7 shells. Grandpa gives Octavio some shells. Now Octavio has 11 shells. How many shells did Grandpa give?', show: { kind: 'letters', text: '7 + ? = 11' } },
-        { say: 'Which number sentence tells this story? First 7, then some came, and now 11. The question mark is the mystery number, and here it hides in the middle.', show: { kind: 'letters', text: '7 + ? = 11' } },
+        { say: 'Sometimes a number hides. Octavio has 7 shells. Grandpa gives Octavio some shells. Now Octavio has 11 shells. How many shells did Grandpa give?', show: { kind: 'bundle', show: 'frames.g7' } },
+        { say: 'Which number sentence tells this story? 7, plus a question mark, equals 11. The question mark is the mystery number, and here it hides in the middle.', show: { kind: 'letters', text: '7 + ? = 11' } },
         { say: 'Start at 7 and count on until you land on 11. That takes 4 hops, so the mystery number is 4. Grandpa gave 4 shells.', show: { kind: 'bundle', show: 'hops.7.4' } },
-        { say: 'The mystery can even hide at the start. Some birds are on a wire. 5 fly away. Now there are 9 birds on the wire. How many birds were on the wire at the start?', show: { kind: 'letters', text: '? − 5 = 9' } },
+        { say: 'The mystery can even hide at the start. Some birds are on a wire. 5 fly away. Now there are 9 birds on the wire. That is a question mark, minus 5, equals 9. How many birds were on the wire at the start?', show: { kind: 'letters', text: '? − 5 = 9' } },
         { say: 'Run the movie backward! The 5 birds fly back to the 9. 9 + 5 = 14, so there were 14 birds at the start. Birds flew away, and still you add.', show: { kind: 'bundle', show: 'frames.g9.o5' } },
         { say: 'Now turn it around, and make a story for 12 − 5 = 7. How does the story start? With 12 of something. 12 cookies are on a plate.', show: { kind: 'letters', text: '12 − 5 = 7' } },
         { say: 'What happens next? The minus sign says some go away, so Dad takes 5 off. How does the story end? Now there are 7 cookies on the plate. That story fits!', show: { kind: 'bundle', show: 'frames.g7g3x.g2x' } },
         { say: 'Which story fits 8 + 3 = 11? Not one where 8 cats nap on a porch and 3 run off, because then there are fewer cats. The plus sign needs 3 cats to come.', show: { kind: 'bundle', show: 'frames.g8.o3' } },
         { say: 'Say how you got your answer, so someone can check it. Evangeline works out 8 + 5. 2 go to the 8 to make ten, and the 3 that are left make 13. Is that a right way? Yes!', show: { kind: 'bundle', show: 'frames.g8o2.o3' } },
-        { say: 'Octavio makes ten too, then adds all 5 and gets 15. Whose way is right? Only Evangeline has it right, because 2 of the 5 went to make the ten. When two ways are right, they both land on 13.', show: { kind: 'bundle', show: 'frames.g8o2.d2o3' } },
+        { say: 'Octavio makes ten too, then adds all 5 and gets 15. Whose way is right? Only Evangeline has it right, because 2 of the 5 went to make the ten. Next time, maybe only Octavio has it right, or they are both right!', show: { kind: 'bundle', show: 'frames.g8o2.d2o3' } },
         { say: 'Now you try, with a grown-up. Make up a tiny movie about people at dinner, with a plate and a spoon for each one. Do some people come, or do some go? Say the number sentence that tells it.', show: { kind: 'pair', a: { kind: 'icon', name: 'plate' }, b: { kind: 'icon', name: 'spoon' } } },
       ],
       pictures: [{ serial: 'P506', alt: 'A boy with curly dark brown hair and tan skin in a striped green shirt, holding out both hands as his grandpa pours a few seashells into them on a sunny beach', step: 4 }],
@@ -69079,12 +69079,12 @@ const qve8Came = (p, c) => (p > 10 ? `frames.g10.g${p - 10}o${c}` : `frames.g${p
 const qve8Went = (p, c) => { const o = p - 10; if (o <= 0) return `frames.g${p - c}g${c}x`; const rest = Math.max(0, c - o); return `frames.g${10 - rest}${rest ? `g${rest}x` : ''}.${c < o ? `g${o - c}` : ''}g${Math.min(c, o)}x`; };
 // One question. note gives the reason for each wrong choice, or a name and a reason where the choice needs a name of its own.
 const qve8Ask = (rng, { others, answer, note, called, ...rest }) => qq4Ask(rng, { answer: String(answer), others: [...new Set(others.map(String))].filter((c) => c !== String(answer)), note: (c) => ({ name: /^bundle:/.test(c) ? 'This picture' : /^\d+$/.test(c) || QVE8_KIDS.includes(c) ? c : called || 'That answer', why: note(/^\d+$/.test(c) ? Number(c) : c) }), ...rest });
-// The wrong number sentences for a story with a number hidden: the other sign, then two with the story's numbers in the wrong places. None is
-// another true way to find the hidden number (11 − 6 for 6 + ? = 11), so a child who thinks ahead is never marked wrong.
-const qve8Wrongs = ({ p, c, e, plus }, hide) => [
-  plus ? [`? − ${c} = ${e}`, `${c} + ${e} = ?`, `? + ${e} = ${c}`] : [`? + ${c} = ${e}`, `${e} − ${c} = ?`, `${c} − ? = ${e}`],
-  plus ? [`${p} − ? = ${e}`, `${p} + ${e} = ?`, `${e} + ? = ${p}`] : [`${p} + ? = ${e}`, `${e} − ? = ${p}`, `${p} + ${e} = ?`],
-  plus ? [`${p} − ${c} = ?`, `${p} + ? = ${c}`, `? + ${c} = ${p}`] : [`${p} + ${c} = ?`, `${c} − ? = ${p}`, `? − ${c} = ${p}`]][hide];
+// The two wrong number sentences for a story with a number hidden, one with each sign, each a sentence that could be true of some other story, so
+// neither the sign nor thinking about the numbers alone gives the answer. Neither is another true way to find the hidden number (11 − 6 for
+// 6 + ? = 11), so a child who thinks ahead is never marked wrong.
+const qve8Wrongs = ({ p, c, e, plus }, hide) => { const [lo, hi] = [Math.min(p, c), Math.max(p, c)];
+  if (hide === 1) return [`${p} + ${e} = ?`, plus ? `? − ${p} = ${e}` : `? − ${e} = ${p}`]; if (hide === 2) return plus ? [`${hi} − ${lo} = ?`, `${lo} + ? = ${hi}`] : [`${p} + ${c} = ?`, `? − ${c} = ${p}`];
+  return plus ? [`? − ${c} = ${e}`, `${c} + ${e} = ?`] : e > c ? [`? + ${c} = ${e}`, `${e} − ${c} = ?`] : [`${c} − ${e} = ?`, `${e} + ? = ${c}`]; };
 // The three sentences of a story with one number hidden; a hidden end is left for the question to ask.
 const qve8Told3 = (t, hide) => [t.say('start', hide === 0 ? 'some' : t.p), t.say(t.move, hide === 1 ? 'some' : t.c), ...(hide === 2 ? [] : [t.say('end', t.e)])].join(' ');
 // Three choices: the right one and two of the wrong ones, any two as often as any other.
@@ -69121,7 +69121,7 @@ const qve8Past = (rng) => qve8Any(rng, 1);
 Object.assign(GENERATORS, {
   // Stories: which number sentence tells this story? One number hides, at the start, in the middle or at the end (qve8Wrongs, above).
   'qve8-tells': (rng) => { const t = qve8Tale(rng); const hide = randInt(rng, 0, 2); const right = qve8Line(t.p, t.sign, t.c, t.e, hide);
-    return qve8Ask(rng, { story: qve8Told3(t, hide), prompt: 'Which number sentence tells this story?', answer: right, others: qve8Two(rng, qve8Wrongs(t, hide)), called: 'That number sentence', about: t.key,
+    return qve8Ask(rng, { story: qve8Told3(t, hide), prompt: 'Which number sentence tells this story?', answer: right, others: qve8Wrongs(t, hide), called: 'That number sentence', about: t.key,
       explain: `${['The start hides', `The number that ${t.move} hides`, 'The end hides'][hide]}, and the ${t.plus ? 'plus sign says some came' : 'minus sign says some went'}.`, explainVisual: { kind: 'letters', text: right }, note: (w) => qve8TellsWhy(t, hide, w) }); },
   // Stories: how many at the start, or how many came or went? The hidden number is never the end, so adding or taking away what you hear
   // is a slip. Half the time the start of a taking away story hides, the one kind that is worked out by adding.
@@ -69172,9 +69172,9 @@ Object.assign(GENERATORS, {
   'qve8-gap-picture': (rng) => { const gap = randInt(rng, 1, 4); const small = randInt(rng, 3, 10 - gap); const big = small + gap; const word = pick(rng, ['more', 'fewer']); const tile = (g, o) => `bundle:twins.${g}.${o}`; const way = (b2, s2) => (word === 'more' ? tile(b2, s2) : tile(s2, b2)); const off = gap === 1 || (big < 10 && rng() < 0.5) ? gap + 1 : gap - 1; const far = small + off <= 10 ? [small + off, small] : [big, big - off];
     return qve2Ask(rng, { prompt: `Which picture shows ${gap} ${word} green ${gap === 1 ? 'dot' : 'dots'} than gold dots?`, answer: way(big, small), others: qve8Two(rng, [way(small, big), way(...far), way(far[1], far[0])]), about: [`gap ${big} ${small} seen`], explain: `Look for ${gap} ${word === 'more' ? 'green' : 'gold'} ${gap === 1 ? 'dot' : 'dots'} with no partner.`,
       note: (w) => { const [g, o] = w.split('.').slice(1).map(Number); const d = Math.abs(g - o); return `has ${d} ${g > o ? 'green' : 'gold'} ${d === 1 ? 'dot' : 'dots'} with no partner, so it shows ${d} ${g > o ? 'more' : 'fewer'} green ${d === 1 ? 'dot' : 'dots'}.`; } }); },
-  // Past the next ten: how many more to the next ten?
+  // Past the next ten: how many more to the next ten? Under sixty the rows are shown, their empty boxes waiting; past it, only the number.
   'qve8-to-ten': (rng) => { const k = randInt(rng, 1, 9); const t = randInt(rng, 2, 8); const n = t * 10 + 10 - k; const top = t * 10 + 10; const o = 10 - k;
-    return qve2Ask(rng, { prompt: `How many more does ${n} need to reach ${top}?`, answer: k, others: qve1Wrong(rng, k, [o, 10], [k - 1, k + 1, k + 2, k - 2], 3), about: [`next ${n}`], explain: `${o} and ${k} make ten, so ${n} and ${k} make ${top}.`, explainVisual: n < 60 ? qve2Pic(`fill.${n}.${k}`) : qve2Pic(`jump.${n}.${k}`),
+    return qve2Ask(rng, { prompt: `How many more does ${n} need to reach ${top}?`, visual: n < 60 ? qve2Pic(`fill.${n}.0`) : null, answer: k, others: qve1Wrong(rng, k, [o, 10], [k - 1, k + 1, k + 2, k - 2], 3), about: [`next ${n}`], explain: `${o} and ${k} make ten, so ${n} and ${k} make ${top}.`, explainVisual: n < 60 ? qve2Pic(`fill.${n}.${k}`) : qve2Pic(`jump.${n}.${k}`),
       note: (w) => (w === 10 ? `is a whole ten. ${n} has ${oe1Word(o)} in its last row already.` : w === o ? 'is how many are in the last row now. Count the empty boxes.' : `would land on ${n + w}, not on ${top}.`) }); },
   // Past the next ten: some fill the row. How many are left to add?
   'qve8-left': (rng) => { const s = qve8Past(rng); const { n, b, need, left, top } = s;

@@ -26319,19 +26319,19 @@ const moreRightProblems = (L) => { const r = {};
       const t = F.moduleStory('Sam', ev, Z, now); return t.includes('A practice review reopened this lesson, so it is back for a full round') && !t.includes('will reappear again later as a memory check'); },
     // What the move did for the lessons that need it, read from the gate (MUST FIX 1), the gate's own reading checked beside each.
     'View progress: a lesson moved past that no assigned lesson needs': (F) => movedSay(F, movedPast('counting-k', 'coins-k'), 'coins-k') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`,
-    'View progress: a lesson moved past that opened the lesson that needs it': (F) => { const ev = movedPast('adding-1', 'the-equal-sign');
-      return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it, so the lesson that needs it is open${STAYS} from ${day(ago(5), 21)}.`; },
+    'View progress: a lesson moved past that opened the lesson that needs it': (F) => { const ev = movedPast('fractions-intro', 'fraction-meaning');   // The equal sign until pass QV gave it a second lesson that needs it
+      return gateOf(ev).get('equivalent-fractions') === 'available' && movedSay(F, ev, 'fraction-meaning') === `Sam was moved past this lesson before mastering it, so the lesson that needs it is open${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson moved past whose lessons that need it wait on another lesson too': (F) => { const ev = movedPast('numbers-1', 'tens-and-ones'); const g = gateOf(ev);   // Teen numbers until pass QV retired it
       return g.get('break-a-ten') === 'available' && g.get('counting-to-120') === 'locked'
         && movedSay(F, ev, 'tens-and-ones') === `Sam was moved past this lesson before mastering it, which counts for the lessons that need it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson moved past whose one lesson that needs it waits on another lesson too': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k');   // the coins come after the graphs since pass QQ, and need Six to ten too
       return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it, which counts for the lesson that needs it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson passed once before the move, which opened the lesson that needs it': (F) => { const ev = movedPast('adding-1', 'the-equal-sign', 5, [rnd('the-equal-sign', ago(20), full('the-equal-sign'))]);
-      return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
+    'View progress: a lesson passed once before the move, which opened the lesson that needs it': (F) => { const ev = movedPast('fractions-intro', 'fraction-meaning', 5, [rnd('fraction-meaning', ago(20), full('fraction-meaning'))]);
+      return gateOf(ev).get('equivalent-fractions') === 'available' && movedSay(F, ev, 'fraction-meaning') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson passed once before the move, the lesson that needs it waiting on another': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k', 5, [rnd('picture-graphs-k', ago(20), full('picture-graphs-k'))]);
       return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson moved past whose lesson that needs it was opened by hand': (F) => { const ev = movedPast('adding-1', 'the-equal-sign', 5, [L.makeUnlockEvent('number-sentences-and-stories', ago(30))]);
-      return gateOf(ev).get('number-sentences-and-stories') === 'available' && movedSay(F, ev, 'the-equal-sign') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
+    'View progress: a lesson moved past whose lesson that needs it was opened by hand': (F) => { const ev = movedPast('fractions-intro', 'fraction-meaning', 5, [L.makeUnlockEvent('equivalent-fractions', ago(30))]);
+      return gateOf(ev).get('equivalent-fractions') === 'available' && movedSay(F, ev, 'fraction-meaning') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
     // The fresh try's day by the queue's own rule (SHOULD CONSIDER 5): due since a day gone, the queue offering it from the start of its
     // day; a day still to come is the case above. Since round two's read (SHOULD CONSIDER 8) the very day says "which is due today", its
     // hour still to come or already gone, where it read "which has been due since November 16" on November 16; a minute before today

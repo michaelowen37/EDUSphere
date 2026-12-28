@@ -16539,6 +16539,7 @@ export const COLOR_PAGES = {
   'doubles-and-near': ['D515', 'Twin children in matching raincoats and boots jumping in two puddles side by side, a smaller child running to join them, a dog with an umbrella, a fence, flowers and a house behind'],
   'add-to-subtract': ['D528', 'A bear in a scarf lifting a blanket off a pile of toys on a rug, a ball, a toy train and a drum showing, a mouse peeking out from the other side, a lamp, a bookshelf and a round window behind'],
   'the-missing-number': ['D529', 'A fox detective in a checked cap looking under an upside down flowerpot with a magnifying glass, more flowerpots on a garden shelf, a snail on the path, sunflowers and a fence behind'],
+  'three-numbers': ['D566', 'A mother hen sitting on a big round nest while three chicks of different sizes snuggle in under her wings, a barn, a wheelbarrow full of hay and tall sunflowers behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -179,9 +179,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // A picture EARMARKS A6 lists asks for drawn writing its bans forbid, so its row waits to be re-planned.
   // The floor fell from 150 to 145 in pass QV (writer WY): grade 1's four handwriting stories were told anew around people and things,
   // what is written turned away or under a hand, so their eighteen rows were re-planned and left the list (163 before, 145 now).
+  // It fell again, to 141, in round four (writer WZ): Past one hundred's story has cans and boxes in its pictures, each sign's blank back
+  // toward us, so its four rows left the list (145 before, 141 now).
   const replan = replanSerials(earmarks); const csv = readFileSync('docs/LEONARDO-PROMPTS.csv', 'utf8').trim(); const want = csvText(ledger, earmarks);
   const waiting = want.split('\n').filter((l) => l.endsWith(',"Re-plan first (A6)"')).length;
-  ok('every Needed picture EARMARKS A6 lists waits as Re-plan first (A6) in the spreadsheet', replan.size >= 145 && waiting === all.filter((r) => replan.has(r[0]) && r[5] === 'Needed').length && waiting > 0, `${replan.size} listed, ${waiting} waiting`);
+  ok('every Needed picture EARMARKS A6 lists waits as Re-plan first (A6) in the spreadsheet', replan.size >= 141 && waiting === all.filter((r) => replan.has(r[0]) && r[5] === 'Needed').length && waiting > 0, `${replan.size} listed, ${waiting} waiting`);
   // Pass MM (round two's picture check): a course reviewed at the refined standard plans every picture around things (the
   // picture brief, item 3), so no picture of its own may still wait under A6. First Sounds and Letters' eleven were planned
   // around things in its round one while the A6 list still named them, and the spreadsheet told Mikey to re-plan eleven

@@ -20709,6 +20709,42 @@ function GRADE1_MATH_MODULES() { return [
     sources: ['Aligned with Texas TEKS 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches putting three numbers up to 100 in order, and two numbers up to 120, on a number line, and leaves out putting three numbers past 100 in order) and 1.2D (generate a number that is greater than or less than a given whole number up to 120), and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <), which Bigger and smaller to 100 teaches with the symbols.'],
     generators: ['ol1-dot', 'ol1-between', 'ol1-order', 'ol1-which-dot', 'ol1-right', 'ol1-farther-right', 'ol1-count-on', 'ol1-greater-of-two'],
   },
+  {
+    // A two-digit number and a one-digit number (new in pass QV, engineer E8, from planner G1A; Common Core 1.NBT.C.4, which no Texas grade 1
+    // standard asks). Make ten to add fills a frame from 7, 8 or 9. The new idea here: every ten can be filled, so stop at the next ten, and
+    // look at the ones first to know whether you get there at all. Shown as rows of ten boxes that fill, and as two jumps (qve1Scene's fill, jump).
+    id: 'past-the-next-ten',
+    order: 10,
+    title: 'Past the next ten',
+    tagline: 'Fill the row, then add what is left',
+    requires: ['make-ten-to-add', 'ten-more-ten-less'],
+    requiresWhy: 'Past the next ten builds on Make ten to add, since 28 + 5 fills a ten the way 8 + 5 does, and on Ten more, ten less, which counts by tens past twenty.',
+    lesson: {
+      prose: true,
+      paragraphs: ['28 dots are 2 full rows of ten and 8 more. To add 5, fill the row first. 28 needs 2 more to reach 30, so 2 of the 5 go there. 3 are left, and they start a new row, so 28 + 5 = 33.', 'Think of it as two jumps. Jump to the next ten, and then jump what is left. It is the trick you know from 8 + 5, with two more tens beside it.', 'Not every sum gets to a new ten. Look at the ones first. For 45 + 3, the 5 and the 3 make only 8, so you stop before 50, at 48. For 37 + 3, the 7 and the 3 make ten, so you land right on 40. For 46 + 7, the 6 and the 7 make more than ten, so you go past 50.'],
+      keyIdea: 'Fill the next ten first. Then add what is left.',
+      example: { kind: 'bundle', show: 'jump.28.2.3', caption: 'Jump 2 to reach 30. Then jump the 3 that are left. 28 + 5 = 33.' },
+      script: [
+        { say: 'Here are 28 green dots, in rows of ten. Two rows are full, and that is 20. The last row has 8 dots and two empty boxes.', show: { kind: 'bundle', show: 'fill.28.0' } },
+        { say: 'Now 5 gold dots come. What is 28 + 5? You could count every dot, but there is a faster way. Fill the row first!', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'How many more does 28 need to reach 30? It needs 2. So two gold dots fill the row, and now there are three full rows.', show: { kind: 'bundle', show: 'fill.28.2' } },
+        { say: 'You had 5 to add, and 2 went to fill the row. How many are left to add? 3 are left, and they start a new row. 30 and 3 make 33, so 28 + 5 = 33.', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'Here it is as two jumps. Jump 2 and land on 30. Then jump the 3 that are left, and land on 33.', show: { kind: 'bundle', show: 'jump.28.2.3' } },
+        { say: 'You know this trick already! 8 + 5 fills a ten and leaves 3, so it is 13. 28 + 5 fills a ten and leaves 3 too, so it is 33.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '8 + 5 = 13' }, b: { kind: 'letters', text: '28 + 5 = 33' } } },
+        { say: 'Does the row always fill up? No! Look at 45 + 3. The 5 and the 3 make only 8, so the row still has empty boxes. It stops before 50, at 48.', show: { kind: 'bundle', show: 'fill.45.3' } },
+        { say: 'Sometimes you land right on the ten. Look at 37 + 3. The 7 and the 3 make ten, so the row is full and nothing is left. That is 40.', show: { kind: 'bundle', show: 'fill.37.3' } },
+        { say: 'So look at the ones first. Where does 46 + 7 land? The 6 and the 7 make more than ten, so it goes past 50. It lands on 53.', show: { kind: 'bundle', show: 'jump.46.4.3' } },
+        { say: 'Octavio says 28 + 5 is 23. Can that be right? No! You start at 28 and get more, so you cannot land on 23. The new ten got lost.', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'Evangeline says 28 + 5 is 78. Uh-oh, those 5 dots turned into 5 whole tens! They are 5 ones, so they go with the 8 ones.', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'The small number can come first. 6 + 37 is the same as 37 + 6. Start with 37. Three dots fill the row, three are left, and that is 43.', show: { kind: 'bundle', show: 'fill.37.6' } },
+        { say: 'Big numbers work the same way. What is 68 + 4? Jump 2 and land on 70. Two are left, so jump 2 more. That is 72.', show: { kind: 'bundle', show: 'jump.68.2.2' } },
+        { say: 'Now you try, with a grown-up. Your grown-up says a number, like 47, and a small number, like 6. Say the next ten. Then say how many are left.', show: { kind: 'bundle', show: 'fill.47.0' } },
+      ],
+      pictures: [{ serial: 'P486', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, putting an egg into the last empty place of an egg tray in a farm kitchen, three more eggs in a small basket, her uncle bringing in an empty tray', step: 2 }],
+    },
+    sources: ['Aligned with Common Core 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a one-digit number, with a new ten made and without one, and leaves out a multiple of 10, which Ten more, ten less teaches, a written method, and hearing the child explain the reasoning).'],
+    generators: ['qve8-to-ten', 'qve8-left', 'qve8-sum', 'qve8-lands', 'qve8-row-picture', 'qve8-little-fact'],
+  },
   // Grade 1 equations and word problems (pass LB, earmark E7 part three (b)): the equal sign as the same as, with unknowns in
   // any of four terms, turn-around facts, three addends and ten made from two or three numbers (1.5E, 1.5F, 1.5G, 1.3C; Common
   // Core 1.OA.D.7, 1.OA.D.8, 1.OA.B.3, 1.OA.A.2), and stories to number sentences and back, with the strategy explained
@@ -20885,33 +20921,76 @@ function GRADE1_ADDING_MODULES() { return [
     generators: ['eq1-true-false', 'eq1-missing-four', 'eq1-turn-around', 'eq1-three', 'eq1-first-two', 'eq1-make-ten', 'eq1-meaning', 'eq1-balance', 'eq1-which-true', 'g1-sub-undo'],
   },
   {
+    // Rebuilt in pass QV (engineer E8, from planner G1A). The new idea: a number story is a small movie, so watch it first, then find which
+    // number is the mystery, at the start, in the middle or at the end. One word never tells (got and gives go both ways). Comparing left for How
+    // many more?, and counting on, making ten and doubles for the lessons that teach them; here a child judges whose way is right.
     id: 'number-sentences-and-stories',
     order: 6,
     title: 'Number sentences and stories',
-    tagline: 'From a story to a sentence and back',
+    tagline: 'Find the mystery number',
     requires: ['the-equal-sign'],
     lesson: {
-      // Full standard from the start (pass LB): a story to a number sentence for adding to, taking from and comparing (TEKS 1.5D,
-      // Common Core 1.OA.A.1), a number sentence to a story (1.3F), ten frames as the model, and three strategies explained in
-      // words, counting on, making ten and doubles (1.3E, 1.OA.C.6), with the missing number anywhere in the story.
       prose: true,
-      paragraphs: ['A story can become a **number sentence**. Ben had 8 shells and found 5 more. Finding more means adding, so the number sentence is 8 + 5 = 13, and Ben has 13 shells. Taking away is subtracting. Ada had 12 grapes and ate 4, so the number sentence is 12 - 4 = 8, and Ada has 8 grapes left. Comparing is a number sentence too. Raj has 9 stickers and Lily has 6, and 9 - 6 = 3, so Raj has 3 more.', 'A number sentence can become a story. Take 9 - 4 = 5. Nine birds sat on a wire, four flew away, and five were left. Any story with nine, four taken away and five left fits the sentence. Pictures help too. Two ten frames can show 7 + 5. Fill the first frame with seven and the second with five, and you can see twelve.', 'When you solve a problem, explain how you did it. One way is to **count on** from the bigger number. For 9 + 3, start at nine and count on three. Ten, eleven, twelve. Another way is to **make ten**. For 8 + 5, take 2 from the 5 to make 8 into 10, then add the 3 that is left, and 10 + 3 = 13. **Doubles** help too. 6 + 6 is 12, so 6 + 7 is one more, 13. Say which way you used, in words, with a picture, or with the number sentence. The missing number can be anywhere in a story. Lily had some marbles, got 4 more, and now has 11. Some plus four is eleven, so the number sentence is a missing number plus 4 equals 11, and the missing number is 7. Lily started with seven.'],
-      keyIdea: 'Turn a story into a number sentence, adding for more and subtracting for fewer. Then explain how you solved it, by counting on, making ten or using a double.',
-      example: { kind: 'pair', a: { kind: 'tenframe', filled: 7 }, b: { kind: 'tenframe', filled: 5 }, caption: 'Two ten frames show 7 + 5. Make ten by moving three counters over, and 10 + 2 is 12.' },
+      paragraphs: ['A number story is like a tiny movie, so watch it in your head before you add or take away. 8 ducks are on the pond, and 5 ducks swim over to them. Ducks came, so there are more, and the **number sentence** is 8 + 5 = 13. One word cannot tell you what to do. When 3 kids get on a bus there are more kids on it, and when 3 kids get off there are fewer.', 'The mystery number can hide anywhere in the story. 6 shells, then some more, and now 11 shells. Write it in the order it happened, with a question mark for the mystery, 6 + ? = 11. When the mystery is at the start, run the movie backward. Some birds are on a wire, 4 fly away, and 7 stay. Bring the 4 back to the 7, and there were 11 birds at the start.', 'A number sentence can turn into a story too. For 12 − 5 = 7, the story starts with 12, then 5 go away, and 7 are left at the end. When you have the answer, say how you got it, so that someone else can check your way.'],
+      keyIdea: 'Watch the story in your head first. Then find the mystery number, at the start, in the middle or at the end.',
+      example: { kind: 'letters', text: '6 + ? = 11', caption: '6 shells, then some more, and now 11 shells. The mystery number is in the middle, and it is 5.' },
       script: [
-        { say: 'A story can become a number sentence. Ben had 8 shells and found 5 more. Finding more means adding, so the number sentence is 8 + 5 = 13. Ben has 13 shells.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 8 }, b: { kind: 'dots', count: 5 } } },
-        { say: 'Taking away is subtracting. Ada had 12 grapes and ate 4. The number sentence is 12 - 4 = 8. Ada has 8 grapes left.', show: { kind: 'letters', text: '12 - 4 = 8' } },
-        { say: 'Comparing is a number sentence too. Raj has 9 stickers and Lily has 6. How many more does Raj have? 9 - 6 = 3, so Raj has 3 more.', show: { kind: 'letters', text: '9 - 6 = 3' } },
-        { say: 'A number sentence can become a story. Take 9 - 4 = 5. Nine birds sat on a wire, four flew away, and five were left. Any story with nine, four taken away and five left fits the sentence.', show: { kind: 'letters', text: '9 - 4 = 5' } },
-        { say: 'Pictures help too. Two ten frames show 7 + 5. Fill the first frame with seven and the second with five, and you can see twelve.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 7 }, b: { kind: 'tenframe', filled: 5 } } },
-        { say: 'When you solve a problem, explain how you did it. One way is to count on from the bigger number. For 9 + 3, start at nine and count on three. Ten, eleven, twelve, so 9 + 3 = 12.', show: { kind: 'letters', text: '9 + 3 = 12' } },
-        { say: 'Another way is to make ten. For 8 + 5, take 2 from the 5 to make 8 into 10, then add the 3 that is left. 10 + 3 = 13.', show: { kind: 'letters', text: '8 + 5 = 13' } },
-        { say: 'Doubles help too. 6 + 6 = 12, so 6 + 7 is one more, 13. Say which way you used, in words, with a picture, or with the number sentence.', show: { kind: 'letters', text: '6 + 6 = 12' } },
-        { say: 'The missing number can be anywhere in a story. Lily had some marbles, got 4 more, and now has 11. Some plus four is eleven, so the number sentence is a missing number plus 4 equals 11, and the missing number is 7. Lily started with seven.', show: { kind: 'pans', left: '? + 4', right: '11' } },
+        { say: 'A number story is like a tiny movie, so watch it in your head first. 8 ducks are on the pond. 5 ducks swim over to them. Gold dots show the ducks that came.', show: { kind: 'bundle', show: 'frames.g8.o5' } },
+        { say: 'Now write the movie with numbers, in the order it happened. 8 ducks, plus 5 ducks, equals 13 ducks. That is a number sentence!', show: { kind: 'letters', text: '8 + 5 = 13' } },
+        { say: 'Here is a new movie. 12 frogs sit on a log, and 4 hop off. Crossed-out dots show the frogs that went. 12 − 4 = 8, so 8 frogs are on the log now.', show: { kind: 'bundle', show: 'frames.g8g2x.g2x' } },
+        { say: 'Do not grab one word and run! 3 kids get on the bus, so there are more kids on it. Then 3 kids get off the bus, so there are fewer. The word get can go both ways!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8.o3' }, b: { kind: 'bundle', show: 'frames.g8g2x.g1x' } } },
+        { say: 'Sometimes a number hides. Octavio has 6 shells. Grandpa gives Octavio some shells. Now Octavio has 11 shells. How many shells did Grandpa give?', show: { kind: 'letters', text: '6 + ? = 11' } },
+        { say: 'Which number sentence tells this story? First 6, then some came, and now 11. The question mark is the mystery number, and here it hides in the middle.', show: { kind: 'letters', text: '6 + ? = 11' } },
+        { say: 'Start at 6 and count on until you land on 11. That takes 5 hops, so the mystery number is 5. Grandpa gave 5 shells.', show: { kind: 'bundle', show: 'hops.6.5' } },
+        { say: 'The mystery can even hide at the start. Some birds are on a wire. 4 fly away. Now there are 7 birds on the wire. How many birds were on the wire at the start?', show: { kind: 'letters', text: '? − 4 = 7' } },
+        { say: 'Run the movie backward! The 4 birds fly back to the 7. 7 + 4 = 11, so there were 11 birds at the start. Birds flew away, and still you add.', show: { kind: 'bundle', show: 'frames.g7.o4' } },
+        { say: 'Now turn it around, and make a story for 12 − 5 = 7. How does the story start? With 12 of something. 12 cookies are on a plate.', show: { kind: 'letters', text: '12 − 5 = 7' } },
+        { say: 'What happens next? The minus sign says some go away, so Dad takes 5 off. How does the story end? Now there are 7 cookies on the plate. That story fits!', show: { kind: 'bundle', show: 'frames.g7g3x.g2x' } },
+        { say: 'Which story fits 8 + 3 = 11? Not one where 8 cats nap on a porch and 3 run off, because then there are fewer cats. The plus sign needs 3 cats to come.', show: { kind: 'bundle', show: 'frames.g8.o3' } },
+        { say: 'Say how you got your answer, so someone can check it. Evangeline works out 8 + 5. 2 go to the 8 to make ten, and the 3 that are left make 13. Is that a right way? Yes!', show: { kind: 'bundle', show: 'frames.g8o2.o3' } },
+        { say: 'Octavio makes ten too, then adds all 5 and gets 15. Whose way is right? Only Evangeline has it right, because 2 of the 5 went to make the ten. When two ways are right, they both land on 13.', show: { kind: 'bundle', show: 'frames.g8o2.d2o3' } },
+        { say: 'Now you try, with a grown-up. Make up a tiny movie about your dinner table. Do some people come, or do some go? Say the number sentence that tells it.', show: { kind: 'pair', a: { kind: 'icon', name: 'plate' }, b: { kind: 'icon', name: 'spoon' } } },
       ],
+      pictures: [{ serial: 'P484', alt: 'A boy with curly dark brown hair and tan skin in a striped green shirt, holding out both hands as his grandpa pours a few seashells into them on a sunny beach', step: 4 }],
     },
-    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3E (explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects, pictorial models, and number sentences), 1.3F in part (generate and solve problem situations when given a number sentence involving addition or subtraction of numbers within 20; this lesson teaches choosing the story that goes with a number sentence, and leaves out making up a story) and 1.5D (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences), and Common Core 1.OA.A.1 (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions) and 1.OA.C.6 (add and subtract within 20, using strategies such as counting on, making ten, and creating equivalent but easier or known sums such as doubles).'],
-    generators: ['ns1-story-to-sentence', 'ns1-sentence-to-story', 'ns1-picture', 'ns1-strategy', 'ns1-count-on', 'ns1-doubles', 'ns1-which-operation', 'ns1-missing-in-story', 'ns1-how-many-more'],
+    sources: ['Aligned with Texas TEKS 1.3B in part (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3; this lesson teaches joining and separating with dots and number sentences, and leaves out comparing, which How many more? teaches, and using objects), 1.3E in part (explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects, pictorial models, and number sentences; this lesson teaches judging whose way is right, and leaves out hearing the child explain), 1.3F in part (generate and solve problem situations when given a number sentence involving addition or subtraction of numbers within 20; this lesson teaches choosing each part of a story for a number sentence, and leaves out a story in the child\'s own words, which its turn with a grown-up asks for) and 1.5D in part (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences; this lesson leaves out models a child can hold), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.A.1 in part (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions; this lesson teaches adding to and taking from, and leaves out comparing, which How many more? teaches, and putting together and taking apart two groups that are both there at once).'],
+    generators: ['qve8-tells', 'qve8-mystery', 'qve8-picture', 'qve8-fits', 'qve8-build', 'qve8-whose-way'],
+  },
+  {
+    // Comparing within twenty (new in pass QV, engineer E8, from planner G1A). Kindergarten's Match and count finds how many are left over, to
+    // ten, in a picture. The new idea here: ask who has more before you touch the numbers, since the word more can end in taking away. One gap is
+    // said two ways, 3 more and 3 fewer. Shown as two matched rows, then as a long bar over a short one with the gap dashed (qve1Scene's bars).
+    id: 'how-many-more-1',
+    order: 7,
+    title: 'How many more?',
+    tagline: 'Find the gap between two numbers',
+    requires: ['number-sentences-and-stories', 'subtracting-to-20'],
+    requiresWhy: 'How many more? builds on Number sentences and stories, since a comparing story hides its number the same way, and on Take away through ten, which finds the gap between two numbers up to 20.',
+    lesson: {
+      prose: true,
+      paragraphs: ['To compare two groups, line them up in pairs. The ones with no partner are the gap between them, and the gap is called the **difference**. 9 acorns and 6 acorns leave 3 with no partner. That is 3 more than 6, and it is 3 fewer than 9. There is one gap, and you can say it two ways.', 'You can find the gap without seeing it. Take the small number from the big one, 9 − 6 = 3, or count up from 6 to 9. For big numbers, draw a long bar over a short bar, and the gap is what the short bar needs to reach.', 'Be careful with the word more. Octavio has 12 shells, and that is 4 more than Evangeline has. So Evangeline has the short bar, and 12 − 4 = 8. The story said more, but you took away. First ask who has more. Then you know what to do.'],
+      keyIdea: 'Ask who has more first. The gap between the two numbers is the difference.',
+      example: { kind: 'bundle', show: 'bars.13.8.5', caption: 'The long bar is 13 and the short bar is 8. The gap is 5, because 13 − 8 = 5.' },
+      script: [
+        { say: 'Evangeline has 9 acorns, the green dots. Octavio has 6 acorns, the gold dots. Who has more acorns? Evangeline! But how many more? Line them up in pairs.', show: { kind: 'bundle', show: 'twins.9.6' } },
+        { say: 'A line joins each pair. Now look for the acorns with no partner. There are 3, so Evangeline has 3 more acorns than Octavio.', show: { kind: 'bundle', show: 'twins.9.6' } },
+        { say: 'Now say it the other way. Octavio has 3 fewer acorns than Evangeline. There is just one gap, and you can say it two ways. That gap is called the difference.', show: { kind: 'bundle', show: 'twins.9.6' } },
+        { say: 'You can find the gap with numbers. The small group matches part of the big group, so take that part away. 9 − 6 = 3.', show: { kind: 'letters', text: '9 − 6 = 3' } },
+        { say: 'Or count up from the small number to the big number. Start at 6 and hop to 9. That takes 3 hops, so the gap is 3.', show: { kind: 'bundle', show: 'hops.6.3' } },
+        { say: 'For bigger numbers, two bars are quick to draw. The long bar is 13, and the short bar is 8. The dashed box is the gap. 13 − 8 = 5.', show: { kind: 'bundle', show: 'bars.13.8.5' } },
+        { say: 'Now one bar is the mystery. Octavio has 8 shells. Evangeline has 5 more shells than Octavio. Who has more? Evangeline, so the long bar is the mystery.', show: { kind: 'bundle', show: 'bars.q.8.5' } },
+        { say: 'How many shells does Evangeline have? The long bar is as long as the short bar and the gap together. 8 + 5 = 13, so Evangeline has 13 shells.', show: { kind: 'bundle', show: 'bars.13.8.5' } },
+        { say: 'Here comes a sneaky one. Octavio has 12 shells. That is 4 more than Evangeline has. Who has more? Octavio! So the short bar is the mystery.', show: { kind: 'bundle', show: 'bars.12.q.4' } },
+        { say: 'How many shells does Evangeline have? Take the gap off the long bar. 12 − 4 = 8. You heard the word more, and still you took away!', show: { kind: 'bundle', show: 'bars.12.8.4' } },
+        { say: 'The word fewer can be sneaky too. Octavio has 7 stickers. That is 3 fewer than Evangeline has. So Evangeline has more, and 7 + 3 = 10. Evangeline has 10 stickers.', show: { kind: 'bundle', show: 'bars.10.7.3' } },
+        { say: 'Which picture shows 2 more green dots than gold dots? This one! Two green dots have no partner. If two gold dots had no partner, that would be 2 fewer green dots.', show: { kind: 'bundle', show: 'twins.7.5' } },
+        { say: 'What if every dot has a partner? Then nobody has more. They have the same number, and the gap is zero.', show: { kind: 'bundle', show: 'twins.7.7' } },
+        { say: 'Now you try, with a grown-up. Each of you grabs a handful of spoons, and you line them up in pairs. Say it both ways, how many more, and how many fewer.', show: { kind: 'icon', name: 'spoon' } },
+      ],
+      pictures: [{ serial: 'P485', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, and a boy with curly dark brown hair and tan skin in a striped green shirt, laying acorns side by side in two rows on a park bench', step: 0 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.3B in part (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3; this lesson teaches comparing with matched dots and with bars, the unknown the gap, the bigger number or the smaller one, and leaves out joining and separating, which Number sentences and stories teaches, and using objects), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.A.1 in part (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions; this lesson teaches comparing, and leaves out the others).'],
+    generators: ['qve8-gap', 'qve8-more-word', 'qve8-fewer-word', 'qve8-who', 'qve8-two-ways', 'qve8-gap-picture'],
   },
 ]; }
 
@@ -51405,8 +51484,8 @@ const qq5Sentence = (a, sign, b) => `${a} ${sign} ${b} = ${sign === '+' ? a + b 
 // The whole can come first too, as Every way to make a number writes it (7 = 5 + 2): "seven equals five plus two" (round one's S6).
 // Any run of numbers up to nineteen with signs between them is said, so a sum of three numbers (3 + 5 + 2) and a sentence with a sum on each
 // side are too: "three plus five plus two" (pass QQ, test fixer U1; grade 1's tens lesson handed the signs to the voice as printed).
-const QQ5_SIGNS = { '+': 'plus', '\u2212': 'minus', '=': 'equals' };
-export const qq5Aloud = (c) => { const t = String(c); if (!/^\d{1,2}(?: [+\u2212=] \d{1,2})+$/.test(t)) return c; const w = t.split(' ').map((x) => QQ5_SIGNS[x] || QQ5_NUM[Number(x)]); return w.every(Boolean) ? w.join(' ') : c; };
+const QQ5_SIGNS = { '+': 'plus', '\u2212': 'minus', '=': 'equals', '?': 'a hidden number' };
+export const qq5Aloud = (c) => { const t = String(c); if (!/^(?:\d{1,2}|\?)(?: [+\u2212=] (?:\d{1,2}|\?))+$/.test(t)) return c; const w = t.split(' ').map((x) => QQ5_SIGNS[x] || QQ5_NUM[Number(x)]); return w.every(Boolean) ? w.join(' ') : c; };
 // Every pair of numbers a story of joining uses (a at first and b that come, six to ten in all) and every pair a story of taking away uses
 // (a at first, six to ten, and b that go), one to five coming or going: twenty-five of each.
 const QQ5_INS = (() => { const out = []; for (let t = 6; t <= 10; t += 1) for (let b = 1; b <= 5; b += 1) if (t - b >= 1) out.push([t - b, b]); return out; })();
@@ -60583,8 +60662,6 @@ Object.assign(GENERATORS, {
 // so a sum can sit on either side and a number can be missing from any place; a story becomes a number sentence and a number
 // sentence becomes a story; and the way you solved it (count on, make ten, a double) is said in words.
 // -----------------------------------------------------------------------------------------------------------------
-const NAMES1 = ['Ben', 'Ada', 'Raj', 'Lily'];
-const THINGS1 = ['shells', 'grapes', 'stickers', 'marbles', 'crayons', 'blocks'];
 const bothWhy = (l, lv, r, rv) => `${l} is ${lv} and ${r} is ${rv}.`;
 Object.assign(GENERATORS, {
   'eq1-true-false': (rng) => {
@@ -60643,61 +60720,6 @@ Object.assign(GENERATORS, {
     const right = pick(rng, [`${a} + ${b} = ${c} + ${d}`, `${a} + ${b} = ${b} + ${a}`, `${s} = ${a} + ${b}`]);
     const wrongs = [`${a} + ${b} = ${c} + ${d + 1}`, `${a} + ${b} = ${s + 1}`];
     return { type: 'choice', story: null, prompt: 'Which number sentence is true?', choices: shuffle(rng, [right, ...wrongs]), answer: right, explain: `${right} is true, because both sides are ${s}. In the others, the two sides are not the same.`, visual: null, explainVisual: null };
-  },
-});
-
-// Number sentences and stories (pass LB). Stories use the course's question names and things, and every number is a digit in
-// the prompt so the picture and the words match.
-const plural1Of = (thing, n) => (n === 1 ? thing.replace(/s$/, '') : thing);
-Object.assign(GENERATORS, {
-  'ns1-story-to-sentence': (rng) => {
-    const who = pick(rng, NAMES1); const thing = pick(rng, THINGS1); const kind = pick(rng, ['join', 'take', 'compare']);
-    const a = randInt(rng, 5, 12); const b = randInt(rng, 2, Math.min(8, a - 2));
-    const story = kind === 'join' ? `${who} had ${a} ${thing} and found ${b} more.` : kind === 'take' ? `${who} had ${a} ${thing} and gave ${b} away.` : `${who} has ${a} ${thing} and ${pick(rng, NAMES1.filter((n) => n !== who))} has ${b}. How many more does ${who} have?`;
-    const right = kind === 'join' ? `${a} + ${b} = ${a + b}` : `${a} - ${b} = ${a - b}`; const wrongs = kind === 'join' ? [`${a} - ${b} = ${a - b}`, `${a} + ${b} = ${a + b + 1}`] : [`${a} + ${b} = ${a + b}`, `${a} - ${b} = ${a - b + 1}`];
-    const why = kind === 'join' ? `Finding more means adding. ${a} + ${b} = ${a + b}, so ${who} has ${a + b} ${thing}.` : kind === 'take' ? `Giving away means subtracting. ${a} - ${b} = ${a - b}, so ${who} has ${a - b} ${thing} left.` : `Comparing means subtracting. ${a} - ${b} = ${a - b}, so ${who} has ${a - b} more.`;
-    return { type: 'choice', story, prompt: 'Which number sentence matches the story?', choices: shuffle(rng, [right, ...wrongs]), answer: right, explain: why, visual: null, explainVisual: null };
-  },
-  'ns1-sentence-to-story': (rng) => {
-    const a = randInt(rng, 6, 12); const b = randInt(rng, 2, 5); const sub = rng() < 0.5; const eq = sub ? `${a} - ${b} = ${a - b}` : `${a} + ${b} = ${a + b}`;
-    const thing = pick(rng, ['birds', 'ducks', 'frogs', 'turtles']);
-    const takeStory = `${a} ${thing} sat by the pond. ${b} left. ${a - b} stayed.`;
-    const joinStory = `${a} ${thing} sat by the pond. ${b} more came. ${a + b} in all.`;
-    const other = `${b} ${thing} sat by the pond. ${a} more came. ${a + b + 1} in all.`;
-    const right = sub ? takeStory : joinStory; const wrongs = sub ? [joinStory, other] : [takeStory, other];
-    return { type: 'choice', story: null, prompt: `Which story matches ${eq}?`, choices: shuffle(rng, [right, ...wrongs]), answer: right, explain: sub ? `${eq} is a taking-away story. ${a} ${thing}, ${b} left, ${a - b} stayed.` : `${eq} is a joining story. ${a} ${thing}, ${b} more came, ${a + b} in all.`, visual: { kind: 'letters', text: eq }, explainVisual: null };
-  },
-  'ns1-picture': (rng) => {
-    const a = randInt(rng, 3, 10); const b = randInt(rng, 1, 10); const right = `${a} + ${b} = ${a + b}`;
-    return { type: 'choice', story: 'Two ten frames show an adding story.', prompt: 'Which number sentence matches the picture?', choices: shuffle(rng, [right, `${a} + ${b} = ${a + b + 1}`, `${a} - ${b} = ${Math.abs(a - b)}`]), answer: right, explain: `The first frame holds ${a} and the second holds ${b}. Put them together and ${a} + ${b} = ${a + b}.`, visual: { kind: 'pair', a: { kind: 'tenframe', filled: a }, b: { kind: 'tenframe', filled: b } }, explainVisual: null };
-  },
-  'ns1-strategy': (rng) => {
-    const a = randInt(rng, 7, 9); const b = randInt(rng, 3, 6); const toTen = 10 - a; const left = b - toTen;
-    const makeTen = `Make ten: ${a} + ${toTen} = 10, then 10 + ${left} = ${a + b}`; const countOn = `Start at ${a} and count on ${b}: ${Array.from({ length: b }, (_, i) => a + i + 1).join(', ')}`;
-    if (rng() < 0.5) return { type: 'choice', story: `You want to add ${a} + ${b}.`, prompt: 'Which explanation makes ten?', choices: shuffle(rng, [makeTen, countOn, `Take ${b} away from ${a}`]), answer: makeTen, explain: `Making ten takes ${toTen} from the ${b} to turn ${a} into 10, then adds the ${left} that is left. ${a} + ${b} = ${a + b}.`, visual: { kind: 'letters', text: `${a} + ${b}` }, explainVisual: null };
-    return { type: 'choice', story: `You want to add ${a} + ${b}.`, prompt: 'Which explanation counts on?', choices: shuffle(rng, [countOn, makeTen, `Take ${b} away from ${a}`]), answer: countOn, explain: `Counting on starts at the bigger number, ${a}, and counts ${b} more. ${a} + ${b} = ${a + b}.`, visual: { kind: 'letters', text: `${a} + ${b}` }, explainVisual: null };
-  },
-  'ns1-count-on': (rng) => {
-    const a = randInt(rng, 6, 15); const b = randInt(rng, 2, 4); const seq = Array.from({ length: b }, (_, i) => a + i + 1).join(', ');
-    return { type: 'choice', story: null, prompt: `Start at ${a} and count on ${countWords(b)}. What is ${a} + ${b}?`, choices: near1(rng, a + b, 5, 20, 3, 2), answer: String(a + b), explain: `Start at ${a} and count on, ${seq}. ${a} + ${b} = ${a + b}.`, visual: { kind: 'letters', text: `${a} + ${b}` }, explainVisual: null };
-  },
-  'ns1-doubles': (rng) => {
-    const d = randInt(rng, 3, 8);
-    return { type: 'choice', story: `${d} + ${d} = ${2 * d}.`, prompt: `What is ${d} + ${d + 1}?`, choices: near1(rng, 2 * d + 1, 5, 20, 3, 2), answer: String(2 * d + 1), explain: `${d} + ${d + 1} is one more than the double ${d} + ${d}. ${2 * d} and one more is ${2 * d + 1}.`, visual: { kind: 'letters', text: `${d} + ${d + 1}` }, explainVisual: null };
-  },
-  'ns1-which-operation': (rng) => {
-    const who = pick(rng, NAMES1); const thing = pick(rng, THINGS1); const a = randInt(rng, 7, 12); const b = randInt(rng, 2, 4); const join = rng() < 0.5;
-    const story = join ? `${who} had ${a} ${thing} and got ${b} more.` : `${who} had ${a} ${thing} and lost ${b}.`;
-    return { type: 'choice', story, prompt: 'To find how many now, do you add or take away?', choices: ['Add', 'Take away'], answer: join ? 'Add' : 'Take away', explain: join ? `Getting more means adding. ${a} + ${b} = ${a + b}, so ${who} has ${a + b} ${thing} now.` : `Losing some means taking away. ${a} - ${b} = ${a - b}, so ${who} has ${a - b} ${thing} now.`, visual: null, explainVisual: null };
-  },
-  'ns1-missing-in-story': (rng) => {
-    const who = pick(rng, NAMES1); const thing = pick(rng, THINGS1); const start = randInt(rng, 4, 12); const change = randInt(rng, 2, 6); const kind = pick(rng, ['start', 'change']);
-    if (kind === 'start') return { type: 'choice', story: `${who} had some ${thing}. ${who} got ${change} more and now has ${start + change}.`, prompt: `How many ${thing} did ${who} start with?`, choices: near1(rng, start, 1, 15, 3, 2), answer: String(start), explain: `Some plus ${change} is ${start + change}. Count on from ${change} to ${start + change}, or take ${change} from ${start + change}. The missing number is ${start}.`, visual: { kind: 'pans', left: '?' + ' + ' + change, right: `${start + change}` }, explainVisual: null };
-    return { type: 'choice', story: `${who} had ${start + change} ${thing} and gave some away. Now ${who} has ${start}.`, prompt: `How many ${thing} did ${who} give away?`, choices: near1(rng, change, 1, 10, 3, 2), answer: String(change), explain: `${start + change} take away some is ${start}. ${start + change} - ${change} = ${start}, so the missing number is ${change}.`, visual: { kind: 'pans', left: (start + change) + ' - ' + '?', right: `${start}` }, explainVisual: null };   // built in pieces so the spelling test does not read the blank as stray punctuation
-  },
-  'ns1-how-many-more': (rng) => {
-    const [w1, w2] = shuffle(rng, NAMES1).slice(0, 2); const thing = pick(rng, THINGS1); const a = randInt(rng, 6, 15); const b = randInt(rng, 2, a - 2);
-    return { type: 'choice', story: `${w1} has ${a} ${thing} and ${w2} has ${b}.`, prompt: `How many more does ${w1} have?`, choices: near1(rng, a - b, 1, 13, 3, 2), answer: String(a - b), explain: `Comparing means subtracting. ${a} - ${b} = ${a - b}, so ${w1} has ${a - b} more than ${w2}.`, visual: null, explainVisual: null };
   },
 });
 
@@ -68726,9 +68748,9 @@ export function qve1Scene(show) {
   const addFrame = (f) => { for (const k of ['cells', 'dots', 'ghosts', 'crosses']) out[k].push(...f[k]); };
   if (look === 'frames') { if (parts.length === 1) out.w = 170; parts.forEach((p, i) => addFrame(qve1Frame(p, i * QQ4_SIDE, 0))); }
   // twins.6.7 (pass QV, engineer E2): two rows of dots, one over the other, a line from each dot to its twin, so an extra dot has no line.
-  if (look === 'twins') { const [a, b] = nums; const many = Math.max(a, b); const x0 = (QVE1_WIDE - (many - 1) * QQ4_STEP) / 2; out.h = 80;
-    [a, b].forEach((n, r) => { for (let i = 0; i < n; i++) out.dots.push({ x: x0 + i * QQ4_STEP, y: 14 + r * 52, r: QQ4_DOT, tone: r ? 'o' : 'g' }); });
-    for (let i = 0; i < Math.min(a, b); i++) out.lines.push({ x1: x0 + i * QQ4_STEP, y1: 30, x2: x0 + i * QQ4_STEP, y2: 50 }); }
+  if (look === 'twins') { const [a, b] = nums; const many = Math.max(a, b); const step = many > 10 ? 364 / many : QQ4_STEP; const x0 = (QVE1_WIDE - (many - 1) * step) / 2; out.h = 80;   // past ten the dots stand closer (engineer E8)
+    [a, b].forEach((n, r) => { for (let i = 0; i < n; i++) out.dots.push({ x: x0 + i * step, y: 14 + r * 52, r: Math.min(QQ4_DOT, step * 0.4), tone: r ? 'o' : 'g' }); });
+    for (let i = 0; i < Math.min(a, b); i++) out.lines.push({ x1: x0 + i * step, y1: 30, x2: x0 + i * step, y2: 50 }); }
   // hops.9.3 and hops.17.b3 (pass QV, engineer E2): numbers side by side in boxes, the starting one shaded, and a hop from it for each count, on
   // or back (b), each hop with its own count over it, so the start is seen to have none.
   if (look === 'hops') { const start = nums[0]; const back = parts[1][0] === 'b'; const many = Number(parts[1].replace('b', '')); const step = back ? -1 : 1; const first = Math.min(start, start + step * many) - 1; const all = many + 3; const S = 40; const G = 48; const x0 = (QVE1_WIDE - all * G + (G - S)) / 2; out.h = 100;
@@ -68736,6 +68758,16 @@ export function qve1Scene(show) {
     for (let k = 1; k <= many; k++) { const at = (n) => x0 + (n - first) * G + S / 2; const [from, to] = [at(start + step * (k - 1)), at(start + step * k)]; out.arcs.push({ x1: from + step * 5, x2: to - step * 5, y: 52, step }); out.texts.push({ x: (from + to) / 2, y: 18, size: 18, text: String(k) }); } }
   if (look === 'versus') { out.h = QQ4_TALL * 2 + 34; parts.forEach((p, r) => p.split('-').forEach((n, i) => addFrame(qve1Frame(`g${n}`, i * QQ4_SIDE, r * (QQ4_TALL + 34)))));
     out.lines.push({ x1: 0, y1: QQ4_TALL + 17, x2: QVE1_WIDE, y2: QQ4_TALL + 17, soft: true }); }
+  // Engineer E8's three looks. bars.13.8.5: a long bar, a short bar under it, and the gap between them in a dashed box, each with its number, a q
+  // for the one nobody knows yet (bars.q.8.5). fill.28.5: rows of ten boxes, 28 green dots and then 5 gold ones, so the gold ones fill the row
+  // first. jump.28.2.3: from 28, a jump of 2 and a jump of 3, each landing in a box; a jump of none is left out.
+  if (look === 'bars') { const [big, small, gap] = qve8Bars(parts); const unit = 356 / big; out.h = 100; out.bars = [];
+    [[big, 0, 0, 'g', parts[0]], [small, 0, 54, 'o', parts[1]], [gap, small, 54, 'gap', parts[2]]].forEach(([n, from, y, tone, said]) => { if (!n) return; const x = 4 + from * unit + (tone === 'gap' ? 3 : 0); const w = n * unit - (tone === 'gap' ? 3 : 0); out.bars.push({ x, y: y + 3, w, h: 40, tone }); out.texts.push({ x: x + w / 2, y: y + 32, size: 26, text: said === 'q' ? '?' : said }); }); }
+  if (look === 'fill') { const [a, b] = nums; const S = 25; const rows = Math.ceil((a + b) / 10); out.w = 260; out.h = rows * S;
+    for (let i = 0; i < rows * 10; i++) { const x = (i % 10) * S + (i % 10 > 4 ? 10 : 0); const y = Math.floor(i / 10) * S; out.cells.push({ x: x + 1, y: y + 1, s: S - 2 }); if (i < a + b) out.dots.push({ x: x + S / 2, y: y + S / 2, r: 8, tone: i < a ? 'g' : 'o' }); } }
+  if (look === 'jump') { const [from, ...by] = nums; const jumps = by.filter(Boolean); const G = 122; const x0 = (QVE1_WIDE - jumps.length * G) / 2; let at = from; out.h = 106;
+    [0, ...jumps].forEach((n, i) => { at += n; const x = x0 + i * G; out.cells.push({ x: x - 24, y: 56, s: 48, start: i === 0 }); out.texts.push({ x, y: 88, size: 24, text: String(at) });
+      if (n) { out.arcs.push({ x1: x - G + 6, x2: x - 6, y: 52, step: 1 }); out.texts.push({ x: x - G / 2, y: 20, size: 20, text: `+ ${n}` }); } }); }
   // Sticks: bundles on the left, five to a row, and loose ones on the right, ten to a row, in the same places whatever the numbers are.
   const L1 = QVE1_LOOK;
   const sticksAt = (tens, ones, opened) => { const rows = Math.max(Math.ceil(tens / 5), Math.ceil(ones / 10), 1);
@@ -68758,11 +68790,13 @@ export function qve1Scene(show) {
       out.lines.push({ x1: 88, y1: 137, x2: 55, y2: 115 }); if (t) out.lines.push({ x1: 134, y1: 137, x2: 140 + (t * 20 - 9) / 2, y2: 115 }); if (o) out.lines.push({ x1: 178, y1: 137, x2: o > 1 ? 221 : 211, y2: 115 }); } }
   return out;
 }
+// The three numbers of two bars, the long one, the short one and the gap, the hidden one (q) worked out from the other two.
+const qve8Bars = (parts) => { const [a, b, g] = parts.map((p) => (p === 'q' ? null : Number(p))); return [a ?? b + g, b ?? a - g, g ?? a - b]; };
 // How many a look shows in all, counted from its name, or null for two groups to compare. The rules test holds the drawing to it.
 export const qve1Count = (show) => { const [look, ...parts] = String(show).split('.'); const n = parts.map(Number);
   if (look === 'frames') return parts.reduce((all, p) => all + [...p.matchAll(/([gob])(\d+)/g)].reduce((a, m) => a + Number(m[2]), 0), 0);
   if (['sticks', 'open', 'mark', 'plus'].includes(look)) return n[0] * 10 + n[1];
-  if (look === 'twins') return n[0] + n[1];
+  if (look === 'twins' || look === 'fill') return n[0] + n[1];
   return look === 'blocks' || look === 'digits' ? n[0] * 100 + n[1] * 10 + n[2] : null; };
 // A look in words, for a screen reader: a tile (bundle:sticks.3.4) or a picture.
 const qve1Many = (n, one, more = `${one}s`) => `${n === 0 ? 'no' : n} ${n === 1 ? one : more}`;
@@ -68771,6 +68805,9 @@ export const qve1Label = (show) => { const [look, ...parts] = String(show).split
     return each.map((k, i) => `${k === 10 ? 'a full ten frame' : `a ten frame with ${qve1Many(k, 'dot')}`}${out[i] ? `, ${out[i] === k ? 'all' : out[i]} crossed out${i < each.length - 1 ? ',' : ''}` : ''}`).join(' and '); }
   if (look === 'versus') { const say = (p) => p.split('-').join(' and '); return `two groups in ten frames, ${say(parts[0])} dots on the top, ${say(parts[1])} dots on the bottom`; }
   if (look === 'twins') return `two rows of dots, ${n[0]} on the top and ${n[1]} on the bottom`;
+  if (look === 'bars') { const say = (p) => (p === 'q' ? 'a question mark' : p); return `a long bar with ${say(parts[0])} and a short bar with ${say(parts[1])}${qve8Bars(parts)[2] ? `, and a gap with ${say(parts[2])}` : ''}`; }
+  if (look === 'fill') return `rows of ten boxes, ${qve1Many(n[0], 'green dot')}${n[1] ? ` and ${qve1Many(n[1], 'gold dot')} after them` : ''}`;
+  if (look === 'jump') return `a jump line from ${n[0]}, ${n.slice(1).filter(Boolean).map((j) => `a jump of ${j}`).join(' and then ')}`;
   if (look === 'hops') { const back = parts[1][0] === 'b'; return `numbers in a row, with ${qve1Many(Number(parts[1].replace('b', '')), 'hop')} ${back ? 'back' : 'on'} from ${n[0]}`; }
   const sticks = (t, o) => `${qve1Many(t, 'bundle')} of ten sticks and ${qve1Many(o, 'loose stick')}`;
   if (look === 'open') return `${sticks(n[0] - 1, n[1] + 10)}, ten of them on an open band`;
@@ -69009,6 +69046,154 @@ Object.assign(GENERATORS, {
     const wrong = shuffle(rng, [[p.o, 0], [p.o, near], [other, Math.max(1, p.b - other)]].map(([o, r]) => tile(o, r)).filter((t, i, l) => t !== tile(p.o, p.rest) && l.indexOf(t) === i)).slice(0, 2);
     return qve2Ask(rng, { prompt: `Which picture shows ${p.n} − ${p.b}?`, answer: tile(p.o, p.rest), others: wrong, about: [`away ${p.n} ${p.b}`], explain: `${oe1Num(p.o)} loose ${p.o === 1 ? 'one is' : 'ones are'} crossed out, and ${oe1Word(p.rest)} more from the ten. That is ${oe1Word(p.b)} gone.`,
       note: (c) => { const [, r, o] = /g(?:\d+)(?:g(\d+)x)?\.g(\d+)x$/.exec(c).map((v) => Number(v || 0)); return o !== p.o ? `starts with ${10 + o} dots, not ${p.n}.` : r === 0 ? `has only the loose ones crossed out. ${oe1Num(p.b)} have to go.` : `has ${oe1Word(o + r)} crossed out, and ${oe1Word(p.b)} have to go.`; } }); },
+});
+
+// ---- Pass QV (engineer E8): Number sentences and stories, How many more? and Past the next ten (grade 1; TEKS 1.3B, 1.3E, 1.3F and 1.5D, Common
+// Core 1.OA.A.1 and 1.NBT.C.4). In plain terms: eighteen banks, every answer and every reason worked out by arithmetic from the numbers of the
+// question. A story is a start, then some come or some go, then an end (QVE8_TALES), and any one of its three numbers can hide. A comparison is
+// a bigger number, a smaller one and the gap, told with more or with fewer, and any one can hide. A sum past the next ten is split where the ten
+// fills. Names here start with QVE8 or qve8.
+const QVE8_KIDS = ['Octavio', 'Evangeline'];
+// The stories, k a child's name. start and end say how many there are, came and went say what happens, and asks are the questions for a hidden
+// start, a hidden number that came and a hidden number that went. No sentence says more, and get, give and take go both ways, so no one word tells.
+const QVE8_TALES = [
+  { start: (n) => `${n} ducks are on the pond.`, came: (c) => `${c} ducks swim over to them.`, went: (c) => `${c} ducks fly away.`, end: (n) => `Now there are ${n} ducks on the pond.`, asks: ['How many ducks were on the pond at the start?', 'How many ducks swam over?', 'How many ducks flew away?'] },
+  { start: (n) => `${n} kids are on the bus.`, came: (c) => `${c} kids get on.`, went: (c) => `${c} kids get off.`, end: (n) => `Now there are ${n} kids on the bus.`, asks: ['How many kids were on the bus at the start?', 'How many kids got on?', 'How many kids got off?'] },
+  { start: (n) => `${n} cats nap on the porch.`, came: (c) => `${c} cats walk up and lie down.`, went: (c) => `${c} cats wake up and walk off.`, end: (n) => `Now there are ${n} cats on the porch.`, asks: ['How many cats were on the porch at the start?', 'How many cats walked up?', 'How many cats walked off?'] },
+  { start: (n) => `${n} frogs sit on a log.`, came: (c) => `${c} frogs hop on.`, went: (c) => `${c} frogs hop off.`, end: (n) => `Now there are ${n} frogs on the log.`, asks: ['How many frogs were on the log at the start?', 'How many frogs hopped on?', 'How many frogs hopped off?'] },
+  { start: (n) => `${n} cookies are on a plate.`, came: (c) => `Dad puts ${c} cookies on it.`, went: (c) => `Dad takes ${c} cookies off.`, end: (n) => `Now there are ${n} cookies on the plate.`, asks: ['How many cookies were on the plate at the start?', 'How many cookies did Dad put on?', 'How many cookies did Dad take off?'] },
+  { start: (n, k) => `${k} has ${n} shells.`, came: (c, k) => `Grandpa gives ${k} ${c} shells.`, went: (c, k) => `${k} gives Grandpa ${c} shells.`, end: (n, k) => `Now ${k} has ${n} shells.`, asks: [(k) => `How many shells did ${k} have at the start?`, 'How many shells did Grandpa give?', (k) => `How many shells did ${k} give?`] },
+  { start: (n, k) => `${k} has ${n} stickers.`, came: (c, k) => `${k} gets ${c} stickers from a friend.`, went: (c, k) => `A friend gets ${c} stickers from ${k}.`, end: (n, k) => `Now ${k} has ${n} stickers.`, asks: [(k) => `How many stickers did ${k} have at the start?`, 'How many stickers did the friend give?', 'How many stickers did the friend get?'] },
+];
+// One story of joining (plus) or of taking away: p at the start, c that come or go, e at the end, each at least two and none the same as another.
+const qve8Tale = (rng, plus = rng() < 0.5, lo = 3) => { const kid = pick(rng, QVE8_KIDS); let p; let c; let e;
+  do { const all = randInt(rng, 7, 18); c = randInt(rng, 2, 9); p = plus ? all - c : all; e = plus ? all : all - c; } while (Math.min(p, e) < lo || p === c || e === c);
+  const t = pick(rng, QVE8_TALES); const say = (part, n) => (n === 'some' ? capFirst(t[part](n, kid)) : t[part](n, kid));
+  const ask = (i) => { const q = t.asks[i === 0 ? 0 : plus ? 1 : 2]; return typeof q === 'function' ? q(kid) : q; };
+  return { p, c, e, plus, kid, say, ask, sign: plus ? '+' : '−', move: plus ? 'came' : 'went', other: plus ? 'went' : 'came', key: [`tale ${Math.min(p, e)} ${c}`] }; };
+// A number sentence with a question mark for the number that hides: 0 the start, 1 what came or went, 2 the end.
+const qve8Line = (a, sign, b, c, hide) => { const n = [a, b, c].map((x, i) => (i === hide ? '?' : x)); return `${n[0]} ${sign} ${n[1]} = ${n[2]}`; };
+// Dots for a story: gold ones that come, crossed-out ones that go, the loose ones first and then out of the ten.
+const qve8Came = (p, c) => (p > 10 ? `frames.g10.g${p - 10}o${c}` : `frames.g${p}.o${c}`);
+const qve8Went = (p, c) => { const o = p - 10; if (o <= 0) return `frames.g${p - c}g${c}x`; const rest = Math.max(0, c - o); return `frames.g${10 - rest}${rest ? `g${rest}x` : ''}.${c < o ? `g${o - c}` : ''}g${Math.min(c, o)}x`; };
+// One question. note gives the reason for each wrong choice, or a name and a reason where the choice needs a name of its own.
+const qve8Ask = (rng, { others, answer, note, called, ...rest }) => qq4Ask(rng, { answer: String(answer), others: [...new Set(others.map(String))].filter((c) => c !== String(answer)), note: (c) => ({ name: /^bundle:/.test(c) ? 'This picture' : /^\d+$/.test(c) || QVE8_KIDS.includes(c) ? c : called || 'That answer', why: note(/^\d+$/.test(c) ? Number(c) : c) }), ...rest });
+// The wrong number sentences for a story with a number hidden: the other sign, then two with the story's numbers in the wrong places. None is
+// another true way to find the hidden number (11 − 6 for 6 + ? = 11), so a child who thinks ahead is never marked wrong.
+const qve8Wrongs = ({ p, c, e, plus }, hide) => [
+  plus ? [`? − ${c} = ${e}`, `${c} + ${e} = ?`, `? + ${e} = ${c}`] : [`? + ${c} = ${e}`, `${e} − ${c} = ?`, `${c} − ? = ${e}`],
+  plus ? [`${p} − ? = ${e}`, `${p} + ${e} = ?`, `${e} + ? = ${p}`] : [`${p} + ? = ${e}`, `${e} − ? = ${p}`, `${p} + ${e} = ?`],
+  plus ? [`${p} − ${c} = ?`, `${p} + ? = ${c}`, `? + ${c} = ${p}`] : [`${p} + ${c} = ?`, `${c} − ? = ${p}`, `? − ${c} = ${p}`]][hide];
+// The three sentences of a story with one number hidden; a hidden end is left for the question to ask.
+const qve8Told3 = (t, hide) => [t.say('start', hide === 0 ? 'some' : t.p), t.say(t.move, hide === 1 ? 'some' : t.c), ...(hide === 2 ? [] : [t.say('end', t.e)])].join(' ');
+// Three choices: the right one and two of the wrong ones, any two as often as any other.
+const qve8Two = (rng, wrong) => shuffle(rng, wrong).slice(0, 2);
+// Two ways to work out one sum, both right, or one with a slip. Each way says its steps and where it lands.
+const qve8Ways = (rng, a, b) => { const need = 10 - a; const left = b - need; const n = a + b; const ways = [];
+  ways.push({ right: `${need} ${need === 1 ? 'goes' : 'go'} over to make 10, and ${left} left over ${left === 1 ? 'makes' : 'make'} ${n}`, slip: `${need} ${need === 1 ? 'goes' : 'go'} over to make 10, and then all ${b} make ${10 + b}`, why: `added all ${b}, after ${need} of them made the ten` });
+  if (b <= 5) ways.push({ right: `start at ${a} and count ${oe1Range(a + 1, n).join(', ')}`, slip: `start at ${a} and count ${oe1Range(a, n - 1).join(', ')}`, why: `counted the ${a}, and that is where you start` });
+  if (a - b === 1) ways.push({ right: `double ${b} is ${2 * b}, and one more is ${n}`, slip: `double ${b} is ${2 * b}, and one less is ${2 * b - 1}`, why: `went one less, and ${a} is one more than ${b}` });
+  if (a - b === -1) ways.push({ right: `double ${a} is ${2 * a}, and one more is ${n}`, slip: `double ${a} is ${2 * a}, and one less is ${2 * a - 1}`, why: `went one less, and ${b} is one more than ${a}` });
+  return shuffle(rng, ways); };
+const QVE8_SUMS = [[9, 3], [9, 4], [9, 5], [9, 8], [8, 3], [8, 4], [8, 5], [8, 7], [8, 9], [7, 4], [7, 5], [7, 6], [7, 8]];
+// Why a number sentence does not tell a story, by its first part that is wrong: the sign, then the start, then the rest.
+const qve8TellsWhy = (t, hide, line) => { const [a, sign, , , z] = line.split(' '); const { p, plus } = t;
+  if (sign !== t.sign) return plus ? 'has a minus sign. In this story some came.' : 'has a plus sign. In this story some went away.';
+  if (a === '?') return hide === 0 ? `says ${line.split(' ')[2]} ${t.move}, and the story says ${t.c}.` : `hides the start, and the story tells you the start. It is ${p}.`;
+  if (hide === 0) return `starts with ${a}, and the story does not say how many there were at the start.`; if (Number(a) !== p) return `starts with ${a}, and the story starts with ${p}.`;
+  return z === '?' ? 'hides the end, and the story tells you the end.' : `ends with ${z}. The story does not tell you the end.`; };
+// Two children and what they have: a bigger number, a smaller one and the gap, all different, twenty at most.
+const QVE8_THINGS = ['shells', 'acorns', 'stickers', 'buttons', 'crayons'];
+const qve8Gap = (rng) => { let small; let gap; do { small = randInt(rng, 3, 14); gap = randInt(rng, 2, 7); } while (small + gap > 20 || small === gap); const [long, short] = shuffle(rng, QVE8_KIDS); return { big: small + gap, small, gap, long, short, thing: pick(rng, QVE8_THINGS), key: [`gap ${small + gap} ${small}`] }; };
+// A gap told with the word more or fewer, the bigger number hidden (hideBig) or the smaller one: the one whose number is told, then the gap.
+const qve8Told = (g, word, hideBig) => { const { big, small, gap, long, short, thing } = g; const more = word === 'more';
+  const story = hideBig ? (more ? `${short} has ${small} ${thing}. ${long} has ${gap} more than that.` : `${short} has ${small} ${thing}. That is ${gap} fewer than ${long} has.`)
+    : more ? `${long} has ${big} ${thing}. That is ${gap} more than ${short} has.` : `${long} has ${big} ${thing}. ${short} has ${gap} fewer than that.`;
+  return { story, big: hideBig ? 'q' : big, small: hideBig ? small : 'q', kid: hideBig ? long : short, told: hideBig ? short : long }; };
+// One comparison with the bigger or the smaller number hidden: the slip goes the way the word sounds.
+const qve8OneHides = (rng, word) => { const hideBig = rng() < 0.5; const g = qve8Gap(rng); const { big, small, gap, thing } = g; const s = qve8Told(g, word, hideBig); const n = hideBig ? big : small; const known = hideBig ? small : big; const slip = hideBig ? small - gap : big + gap;
+  return qve2Ask(rng, { story: s.story, prompt: `How many ${thing} does ${s.kid} have?`, answer: n, others: qve2Wrong(rng, n, [slip, ...shuffle(rng, [known, gap]), n - 1, n - 2], [slip, known, n + 1, n + 2, n + 3]), about: g.key, explain: hideBig ? `${s.kid} has more, so put the gap on. ${small} + ${gap} = ${big}.` : `${s.kid} has fewer, so take the gap off. ${big} − ${gap} = ${small}.`, explainVisual: qve2Pic(`bars.${big}.${small}.${gap}`),
+    note: (w) => (w === slip ? `goes the wrong way. Ask first who has ${hideBig ? 'more' : 'fewer'}.` : w === known ? `is how many ${s.told} has.` : w === gap ? 'is only the gap between them.' : `would make a gap of ${Math.abs(known - w)}, and the gap is ${gap}.`) }); };
+// A two-digit number and a one-digit number. land says where the ones end up: below ten (-1), at ten (0) or past it (1). need fills the ten.
+const qve8Any = (rng, land = pick(rng, [-1, -1, 0, 1, 1, 1])) => { const t = randInt(rng, 2, 8); let o; let b; do { o = randInt(rng, 1, 9); b = randInt(rng, 2, 9); } while (Math.sign(o + b - 10) !== land); const n = t * 10 + o; return { n, b, land, need: 10 - o, left: b - (10 - o), top: t * 10 + 10, key: [`past ${n} ${b}`] }; };
+const qve8Past = (rng) => qve8Any(rng, 1);
+Object.assign(GENERATORS, {
+  // Stories: which number sentence tells this story? One number hides, at the start, in the middle or at the end (qve8Wrongs, above).
+  'qve8-tells': (rng) => { const t = qve8Tale(rng); const hide = randInt(rng, 0, 2); const right = qve8Line(t.p, t.sign, t.c, t.e, hide);
+    return qve8Ask(rng, { story: qve8Told3(t, hide), prompt: 'Which number sentence tells this story?', answer: right, others: qve8Two(rng, qve8Wrongs(t, hide)), called: 'That number sentence', about: t.key,
+      explain: `${['The start hides', `The number that ${t.move} hides`, 'The end hides'][hide]}, and the ${t.plus ? 'plus sign says some came' : 'minus sign says some went'}.`, explainVisual: { kind: 'letters', text: right }, note: (w) => qve8TellsWhy(t, hide, w) }); },
+  // Stories: how many at the start, or how many came or went? The hidden number is never the end, so adding or taking away what you hear is a slip.
+  'qve8-mystery': (rng) => { const t = qve8Tale(rng); const { p, c, e } = t; const hide = randInt(rng, 0, 1); const n = hide ? c : p; const [x, y] = hide ? [p, e] : [c, e]; const joins = hide === 0 && !t.plus; const slip = joins ? Math.abs(x - y) : x + y;
+    const seen = pick(rng, [x, y]); const others = qve2Wrong(rng, n, [slip, seen, n - 1, n - 2, n - 3], [slip, seen, n + 1, n + 2, n + 3]);
+    return qve2Ask(rng, { story: qve8Told3(t, hide), prompt: t.ask(hide), answer: n, others, about: t.key, explain: `${qve8Line(p, t.sign, c, e, hide)}. ${joins ? `Run it backward. ${e} and ${c} make ${n}.` : `${n} is the hidden number, because ${p} ${t.sign} ${c} = ${e}.`}`, explainVisual: { kind: 'letters', text: `${p} ${t.sign} ${c} = ${e}` },
+      note: (w) => { if (w === x || w === y) return 'is a number the story tells you. Find the one that hides.'; if (w === slip) return joins ? `takes ${Math.min(x, y)} from ${Math.max(x, y)}. The ones that went have to come back.` : `puts ${x} and ${y} together. The ${Math.max(x, y)} had the ${Math.min(x, y)} in them already.`; const got = hide ? (t.plus ? p + w : p - w) : t.plus ? w + c : w - c; return got < 1 ? 'does not fit. Too few would be left at the end.' : `would make the end ${got}, and the story ends with ${e}.`; } }); },
+  // Stories: which picture shows it? Gold dots came and crossed-out dots went. One wrong picture goes the other way, one has a number wrong.
+  'qve8-picture': (rng) => { let t; do t = qve8Tale(rng); while (Math.max(t.p, t.e) < 11 || (t.plus && t.p > 10)); const { p, c, plus } = t; const all = Math.max(t.p, t.e); const c2 = c === 2 ? 3 : c === 9 ? 8 : c + pick(rng, [-1, 1]);
+    const tile = (came, k) => `bundle:${came ? qve8Came(all - k, k) : qve8Went(all, k)}`;
+    return qve8Ask(rng, { story: `${t.say('start', p)} ${t.say(t.move, c)}`, prompt: 'Which picture shows this story?', answer: tile(plus, c), others: qve8Two(rng, [tile(!plus, c), tile(plus, c2), tile(!plus, c2)]), about: t.key, explain: plus ? `${p} green dots are there at the start, and ${c} gold dots come.` : `${p} dots are there at the start, and ${c} are crossed out, because they went.`,
+      note: (w) => { const gone = /x/.test(w); if (gone === plus) return gone ? 'has dots crossed out, as if some went. In this story some came.' : 'has gold dots that came. In this story some went.'; const k = gone ? [...w.matchAll(/(\d+)x/g)].reduce((s, m) => s + Number(m[1]), 0) : Number(/o(\d+)/.exec(w)[1]); return `has ${k} ${gone ? 'crossed out' : 'gold dots'}. Listen again for how many ${plus ? 'came' : 'went'}.`; } }); },
+  // Stories: which story fits this number sentence? Each choice is a start and what happens next, in the same words but for the numbers and the way it goes.
+  'qve8-fits': (rng) => { let t; do t = qve8Tale(rng); while (!t.plus && t.e <= t.c); const { p, c, e } = t; const tell = (n, move) => `${t.say('start', n)} ${t.say(move, c)}`;
+    const wrong = [tell(p, t.other), tell(e, t.move), tell(e, t.other)].filter((w, i) => i !== 0 || !t.plus || p > c);
+    return qve8Ask(rng, { prompt: `Which story fits ${p} ${t.sign} ${c} = ${e}?`, answer: tell(p, t.move), others: qve8Two(rng, wrong), about: t.key, explain: `It starts with ${p}, and ${c} ${t.plus ? 'come' : 'go'}, so ${e} are there at the end.`,
+      called: 'That story', note: (w) => (w.startsWith(t.say('start', e)) ? `starts with ${e}. The number sentence starts with ${p}.` : t.plus ? `has ${c} go away. A plus sign needs some to come.` : `has ${c} come. A minus sign needs some to go away.`) }); },
+  // Stories: a story made one part at a time for a number sentence, the start, what happens next or the end. The other parts are said.
+  'qve8-build': (rng) => { let t; do t = qve8Tale(rng); while (Math.abs(t.p - t.c) < 2 || (!t.plus && t.e <= t.c)); const { p, c, e, plus } = t; const part = randInt(rng, 0, 2); const eq = `${p} ${t.sign} ${c} = ${e}`; const miss = plus ? p - c : p + c;
+    const [story, prompt, answer, wrong] = part === 0 ? [`Here is the rest of a story for ${eq}. ${t.say(t.move, c)} ${t.say('end', e)}`, 'How does the story start?', t.say('start', p), [t.say('start', e), t.say('start', c)]]
+      : part === 1 ? [`Make a story for ${eq}. ${t.say('start', p)}`, 'What happens next?', t.say(t.move, c), qve8Two(rng, [t.say(t.other, c), t.say(t.move, e), t.say(t.other, e)])]
+        : [`Make a story for ${eq}. ${t.say('start', p)} ${t.say(t.move, c)}`, 'How does the story end?', t.say('end', e), qve8Two(rng, [...new Set([miss, p, c])].filter((k) => k > 1).map((k) => t.say('end', k)))];
+    return qve8Ask(rng, { story, prompt, answer, others: wrong, called: 'That part', about: t.key, explain: `The number sentence starts with ${p}, then ${c} ${plus ? 'come' : 'go'}, and it ends with ${e}.`,
+      note: (w) => { const k = Number(/\d+/.exec(w)[0]); if (part === 0) return `${k === e ? 'puts the end at the start' : `uses ${k}, the number that ${t.move}`}. Look at the first number.`; if (part === 1) return w === t.say(t.other, k) ? `has some ${plus ? 'go' : 'come'}. Look at the sign again.` : `uses ${k}, the number at the end. Look at the number after the sign.`; return k === miss ? 'goes the wrong way. Did some come, or did some go?' : k === p ? 'is how it started. Something happened after that.' : `is how many ${t.move}. Look at the last number.`; } }); },
+  // Stories: two children work out one sum. Whose way is right? One slips, or both are right by two different ways.
+  'qve8-whose-way': (rng) => { const [a, b] = pick(rng, QVE8_SUMS); const both = rng() < 0.34; const [one, two] = qve8Ways(rng, a, b); const kids = shuffle(rng, QVE8_KIDS); const bad = both ? null : pick(rng, kids); const slip = bad === kids[1] ? two : one; const tell = (k, w) => `${k} says ${k === bad ? w.slip : w.right}.`;
+    const answer = both ? 'They are both right' : `Only ${kids.find((k) => k !== bad)}`;
+    return qve8Ask(rng, { story: `Two kids work out ${a} + ${b}. ${tell(kids[0], one)} ${tell(kids[1], two)}`, prompt: 'Whose way is right?', answer, others: ['They are both right', ...QVE8_KIDS.map((k) => `Only ${k}`)].filter((x) => x !== answer), about: [`tale ${a} ${b}`], explainVisual: qve2Pic(`frames.g${a}o${10 - a}.o${a + b - 10}`),
+      explain: both ? `Two different ways, and both land on ${a + b}.` : `${bad} ${slip.why}. ${a} + ${b} = ${a + b}.`,
+      note: (w) => (both ? 'would mean one of them slipped. Check where each of them lands.' : w === 'They are both right' ? 'cannot be, because they land on two different numbers.' : `picks ${bad}, who ${slip.why}.`) }); },
+  // Comparing: how many more, or how many fewer? Two numbers and no picture, so the gap is worked out.
+  'qve8-gap': (rng) => { const g = qve8Gap(rng); const { big, small, gap, long, short, thing } = g; const more = rng() < 0.5; const first = rng() < 0.5;
+    return qve2Ask(rng, { story: first ? `${long} has ${big} ${thing}. ${short} has ${small} ${thing}.` : `${short} has ${small} ${thing}. ${long} has ${big} ${thing}.`, prompt: more ? `How many more ${thing} does ${long} have?` : `How many fewer ${thing} does ${short} have?`, answer: gap, others: qve2Wrong(rng, gap, [small, gap - 1, gap - 2, gap - 3], [...shuffle(rng, [big, small, big + small]), gap + 1]), about: g.key, explain: `${big} − ${small} = ${gap}. That is the gap between them.`, explainVisual: qve2Pic(`bars.${big}.${small}.${gap}`),
+      note: (w) => (w === big || w === small ? `is how many ${w === big ? long : short} has. Find the gap between the two.` : w === big + small ? 'puts them all together. Find only the ones with no partner.' : `is not the gap. ${small} and ${w} make ${small + w}, not ${big}.`) }); },
+  // Comparing: the gap is told with the word more. Half the time the bigger number hides, and half the time the smaller one, so more can mean take away.
+  'qve8-more-word': (rng) => qve8OneHides(rng, 'more'),
+  // Comparing: the same with the word fewer, which can mean add.
+  'qve8-fewer-word': (rng) => qve8OneHides(rng, 'fewer'),
+  // Comparing: who has more, or who has fewer, before any number is worked out. The one who is named with the number is not always the one with more.
+  'qve8-who': (rng) => { const g = qve8Gap(rng); const word = pick(rng, ['more', 'fewer']); const told = qve8Told(g, word, rng() < 0.5); const ask = pick(rng, ['more', 'fewer']); const answer = ask === 'more' ? g.long : g.short; const other = answer === g.long ? g.short : g.long;
+    return qve8Ask(rng, { story: told.story, prompt: `Who has ${ask} ${g.thing}?`, answer, others: [other, 'They have the same number'], about: [`${g.key[0]} who`], explain: `The story says ${word === 'more' ? `${g.long} has more, so ${g.short} has fewer` : `${g.short} has fewer, so ${g.long} has more`}.`, explainVisual: qve2Pic(`bars.${told.big}.${told.small}.${g.gap}`),
+      note: (w) => (w === other ? `has ${ask === 'more' ? 'fewer' : 'more'}. Listen for who the word ${word} goes with.` : `cannot be. The story says there is a gap of ${g.gap}.`) }); },
+  // Comparing: one gap, two ways to say it. The wrong ones turn it around, or change the number.
+  'qve8-two-ways': (rng) => { const g = qve8Gap(rng); const more = rng() < 0.5; const [a, b] = more ? [g.long, g.short] : [g.short, g.long]; const say = (x, n, w, y) => `${x} has ${n} ${w} than ${y}`; const [w1, w2] = more ? ['more', 'fewer'] : ['fewer', 'more']; const off = g.gap + (g.gap > 2 ? pick(rng, [-1, 1]) : 1);
+    return qve8Ask(rng, { story: `${a} has ${g.gap} ${w1} ${g.thing} than ${b}.`, prompt: 'Which one says the same thing another way?', answer: say(b, g.gap, w2, a), others: qve8Two(rng, [say(b, g.gap, w1, a), say(a, g.gap, w2, b), say(b, off, w2, a)]), about: [`gap ${g.gap} ways`], explain: `It is one gap of ${g.gap}. ${b} has ${w2}, because ${a} has ${w1}.`,
+      note: (w) => (w === say(b, off, w2, a) ? `changes the gap to ${off}. Listen for the number again.` : w === say(b, g.gap, w1, a) ? `gives ${b} ${w1}. The story says ${a} has ${w1}.` : `gives ${a} ${w2}. The story says ${a} has ${w1}.`) }); },
+  // Comparing: which picture shows 3 more green dots than gold ones? Two rows matched in pairs. The wrong ones are turned around, or have another gap.
+  'qve8-gap-picture': (rng) => { const gap = randInt(rng, 1, 4); const small = randInt(rng, 3, 10 - gap); const big = small + gap; const word = pick(rng, ['more', 'fewer']); const tile = (g, o) => `bundle:twins.${g}.${o}`; const way = (b2, s2) => (word === 'more' ? tile(b2, s2) : tile(s2, b2)); const off = gap === 1 || (big < 10 && rng() < 0.5) ? gap + 1 : gap - 1; const far = small + off <= 10 ? [small + off, small] : [big, big - off];
+    return qve2Ask(rng, { prompt: `Which picture shows ${gap} ${word} green ${gap === 1 ? 'dot' : 'dots'} than gold dots?`, answer: way(big, small), others: qve8Two(rng, [way(small, big), way(...far), way(far[1], far[0])]), about: [`gap ${big} ${small} seen`], explain: `Look for ${gap} ${word === 'more' ? 'green' : 'gold'} ${gap === 1 ? 'dot' : 'dots'} with no partner.`,
+      note: (w) => { const [g, o] = w.split('.').slice(1).map(Number); const d = Math.abs(g - o); return `has ${d} ${g > o ? 'green' : 'gold'} ${d === 1 ? 'dot' : 'dots'} with no partner, so it shows ${d} ${g > o ? 'more' : 'fewer'} green ${d === 1 ? 'dot' : 'dots'}.`; } }); },
+  // Past the next ten: how many more to the next ten?
+  'qve8-to-ten': (rng) => { const k = randInt(rng, 1, 9); const t = randInt(rng, 2, 8); const n = t * 10 + 10 - k; const top = t * 10 + 10; const o = 10 - k;
+    return qve2Ask(rng, { prompt: `How many more does ${n} need to reach ${top}?`, answer: k, others: qve1Wrong(rng, k, [o, 10], [k - 1, k + 1, k + 2, k - 2], 3), about: [`next ${n}`], explain: `${o} and ${k} make ten, so ${n} and ${k} make ${top}.`, explainVisual: n < 60 ? qve2Pic(`fill.${n}.${k}`) : qve2Pic(`jump.${n}.${k}`),
+      note: (w) => (w === 10 ? `is a whole ten. ${n} has ${oe1Word(o)} in its last row already.` : w === o ? 'is how many are in the last row now. Count the empty boxes.' : `would land on ${n + w}, not on ${top}.`) }); },
+  // Past the next ten: some fill the row. How many are left to add?
+  'qve8-left': (rng) => { const s = qve8Past(rng); const { n, b, need, left, top } = s;
+    return qve2Ask(rng, { story: `You want to find ${n} + ${b}. ${need} of the ${b} ${need === 1 ? 'fills' : 'fill'} the row, and you are at ${top}.`, prompt: 'How many are left to add?', answer: left, others: qve2Wrong(rng, left, [need, left - 1, left - 2], [b, need, left + 1, left + 2]), about: s.key, explain: `${b} take away ${need} is ${left}. So it is ${top} and ${left} more.`, explainVisual: qve2Pic(`jump.${n}.${need}.${left}`),
+      note: (w) => (w === b ? `is all ${b}. Some of them went to fill the row.` : w === need ? 'is how many went to fill the row. The rest are left.' : `and ${need} make ${w + need}, and you have ${b} to add.`) }); },
+  // Past the next ten: the sum, about half of them past a ten, some right on it and some that never get there.
+  'qve8-sum': (rng) => { const s = qve8Any(rng); const { n, b } = s; const a = n + b; const t = Math.floor(n / 10); const o = n % 10; const lost = a - 10; const tens = n + b * 10; const over = o + b < 10 ? a + 10 : null;
+    return qve2Ask(rng, { prompt: rng() < 0.75 ? `What is ${n} + ${b}?` : `What is ${b} + ${n}?`, answer: a, others: qve2Wrong(rng, a, [lost < n && s.land >= 0 ? lost : a - 1, a - 1, a - 2, n], [...shuffle(rng, [...(over ? [over] : []), ...(tens < 100 ? [tens] : [])]), a + 1, a + 2, a + 3]), about: s.key, explain: s.land < 0 ? `${o} and ${b} make ${o + b}, so there is no new ten. ${t * 10} and ${o + b} make ${a}.` : s.land === 0 ? `${o} and ${b} make ten, so the row is full. That is ${a}.` : `${n} needs ${s.need} to reach ${s.top}. ${s.left} ${s.left === 1 ? 'is' : 'are'} left, and that makes ${a}.`, explainVisual: a < 60 ? qve2Pic(`fill.${n}.${b}`) : qve2Pic(`jump.${n}.${s.land > 0 ? `${s.need}.${s.left}` : b}`),
+      note: (w) => (w < n ? `is less than ${n}. You add more, so you cannot land there.` : w === n ? 'is where you start. Nothing is added to it yet.' : w === tens ? `adds ${b} whole tens. The ${b} is ${b} ones.` : w === over ? `has a new ten, but ${o} and ${b} do not fill the row.` : `is ${n} and ${w - n} more. You add ${b}.`) }); },
+  // Past the next ten: look at the ones. Does it stop short of the next ten, land right on it, or go past? Each a third of the time.
+  'qve8-lands': (rng) => { const s = qve8Any(rng, randInt(rng, -1, 1)); const { n, b, top, land } = s; const o = n % 10; const all = [`It stops before ${top}`, `It lands right on ${top}`, `It goes past ${top}`]; const answer = all[land + 1];
+    return qve8Ask(rng, { prompt: `Look at the ones. Where does ${n} + ${b} land?`, answer, others: all.filter((c) => c !== answer), about: [`${s.key[0]} lands`], explain: `${o} and ${b} make ${o + b}${land < 0 ? ', and that is less than ten.' : land === 0 ? '. The row is just full.' : ', and that is more than ten.'}`, explainVisual: n + b < 60 ? qve2Pic(`fill.${n}.${b}`) : null,
+      note: (c) => (c === all[0] ? `would need the ones to make less than ten. Add ${o} and ${b}.` : c === all[1] ? `would need the ones to make just ten. Add ${o} and ${b}.` : `would need the ones to make more than ten. Add ${o} and ${b}.`) }); },
+  // Past the next ten: which picture shows 37 + 6? Green dots at the start and gold ones added. The wrong ones have a number wrong.
+  'qve8-row-picture': (rng) => { const n = randInt(rng, 2, 3) * 10 + randInt(rng, 4, 8); const b = randInt(rng, 10 - (n % 10), 9); const b2 = b + pick(rng, [-2, 2].filter((d) => b + d > 0 && b + d < 10)); const n2 = n + pick(rng, [-2, 2]); const tile = (x, y) => `bundle:fill.${x}.${y}`;
+    return qve2Ask(rng, { prompt: `Which picture shows ${n} + ${b}?`, answer: tile(n, b), others: qve8Two(rng, [tile(n, b2), tile(n2, b), tile(n - 10, b)]), about: [`past ${n} ${b}`], explain: `Look for ${n} green dots, and then ${b} gold dots.`,
+      note: (w) => { const [g, o] = w.split('.').slice(1).map(Number); return `has ${g} green ${g === 1 ? 'dot' : 'dots'} and ${o} gold. Look for ${g === n ? `${b} gold dots` : `${n} green dots`}.`; } }); },
+  // Past the next ten: a small fact you know tells the big one. 8 + 5 = 13, so what is 28 + 5?
+  'qve8-little-fact': (rng) => { const s = qve8Past(rng); const { n, b } = s; const o = n % 10; const a = n + b; const small = o + b; const tens = n - o;
+    return qve2Ask(rng, { story: `You know that ${o} + ${b} = ${small}.`, prompt: `So what is ${n} + ${b}?`, answer: a, others: qve2Wrong(rng, a, [...shuffle(rng, [a - 10, small]), a - 1], shuffle(rng, [a + 10, a + 1, a + 2])), about: s.key, explain: `${n} has ${tens / 10} more tens than ${o}. ${tens} and ${small} make ${a}.`, explainVisual: { kind: 'pair', stack: true, a: { kind: 'letters', text: `${o} + ${b} = ${small}` }, b: { kind: 'letters', text: `${n} + ${b} = ${a}` } },
+      note: (w) => (w === small ? `is only the small sum. The ${tens} is not in it yet.` : w === a + 10 ? 'has one ten too many. The new ten is in the small sum already.' : w === a - 10 ? `lost the new ten. ${tens} and ${small} make more than that.` : `is ${tens} and ${w - tens}. The small sum is ${small}.`) }); },
 });
 
 // ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes

@@ -44075,6 +44075,18 @@ for (const cfg of [
   ok('a round of each handwriting lesson is five questions and a triple dose fifteen, none asked twice', again.length === 0, again.slice(0, 3).join('; '));
 })(); }
 
+// The cold read of kindergarten's new lessons (pass QU, reader COLDU). Steps told with before name the last one as the last (Then tap the drum could be done
+// before the apple as well as after it); no real frog is said to drink, since a frog takes water in through its skin; and no wrong part in Which part tells you? shows
+// the thing asked about too (Duckling cooling the hot soup is careful, and Bat going to look in the cave is brave).
+{ await (async () => {
+  const deal = (g) => Array.from({ length: 1500 }, (_, i) => L.generateQuestion(g, i + 1)); const steps = deal('spk-do-steps').filter((q) => /Before you/.test(q.story)); const pretend = deal('qua2-old-pretend'); const proof = deal('qua-proof-part');
+  const loose = (q) => !/^Before you tap the \w+, tap the \w+\. Tap the \w+ last\.$/.test(q.story.replace(/^Listen\. /, '')); const drinks = (q) => q.choices.some((c) => /^Frog drank/.test(c));
+  const both = (q) => (/that Duckling is careful/.test(q.prompt) && q.choices.some((c) => /in the snow|blew on it/.test(c))) || (/that Bat is brave/.test(q.prompt) && q.choices.some((c) => /looked in the cave/.test(c)));
+  ok('steps told with before have one right order, no frog drinks, and no second part shows what Duckling or Bat is like (the cold read, pass QU; the old rows planted, each caught)', steps.length > 200 && !steps.some(loose) && !pretend.some(drinks) && !proof.some(both)
+    && proof.some((q) => /Duckling/.test(q.prompt)) && proof.some((q) => /Bat is/.test(q.prompt)) && loose({ story: 'Before you tap the apple, tap the chair. Then tap the drum.' }) && drinks({ choices: ['Frog drank some water', 'Frog told a joke', 'Frog took a nap'] })
+    && both({ prompt: 'Which part shows that Duckling is careful?', choices: ['Duckling set the pot in the snow, and the soup cooled down'] }) && both({ prompt: 'Which part shows that Bat is brave?', choices: ['Bat looked in the cave, and there was her shoe'] }));
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

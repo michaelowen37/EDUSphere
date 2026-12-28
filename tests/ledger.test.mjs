@@ -467,7 +467,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // the 5,343 pictures without the mastery stories' and the 5,367 with them (worked out from those counts at the join; to be read at the run).
   // 5,572 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more (S4917 to S5031 and S5037 to S5076, writers WR1, WR2 and
   // WR3), from 5,417: the floor stands between the 5,558 pictures without the mastery stories' and the 5,582 with them.
-  const ALT_FLOOR = 5572;
+  // 5,584 since pass QU's two kindergarten long stories brought 12 more (CS667 to CS678, writer WR4), from 5,572: the floor stands between
+  // the 5,570 pictures without the mastery stories' and the 5,594 with them.
+  const ALT_FLOOR = 5584;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -512,7 +514,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 1,910 since pass QQ's kindergarten Counting: 25 short story pictures and 6 of its first long story, 31 more, from 1,879.
   // 2,015 since pass QR's 21 kindergarten short stories (S4812 to S4916), 105 more, from 1,910.
   // 2,170 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more, from 2,015; 2,215 are read, 2,167 without the mastery stories'.
-  const NAME_FLOOR = 2170; const hits = []; let read = 0; let readMastery = 0;
+  // 2,182 since pass QU's two kindergarten long stories (CS667 to CS678, writer WR4) brought 12 more, from 2,170; 2,227 are read, 2,179 without the mastery stories'.
+  const NAME_FLOOR = 2182; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

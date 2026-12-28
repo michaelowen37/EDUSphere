@@ -9315,7 +9315,7 @@ Mikey asked whether new users would wait on a slow first load, and noted his ins
 - **Screen words.** Changed: the 21 new lessons, the two courses' names and goal lines, two games, Keys and saving's keyboard and What's new, read by the pass's screen read (TB, Opus 5.6; reports/tb.md). The short alignment read (made with the final read of the three passes; reports/finu.md) is still to come as this is written.
 - **Tests.** The whole rules test: RULES_RUN_QU. The browser tests: BROWSER_RUN_QU.
 - **check.sh.** CHECK_SH_QU.
-- **Loosened.** Against pass QR's delivery (git diff origin/main HEAD -- tests check.sh tools, read on 57f418d), for passes QS, QT and QU, and on 79cb180 for fixer MF's grade 1 mends. check.sh itself did not change in them. These allow more than before, each with its reason:
+- **Loosened.** Against pass QR's delivery (git diff origin/main HEAD -- tests check.sh tools, read on 57f418d), for passes QS, QT and QU, and on 79cb180 for fixer MF's grade 1 mends. check.sh changed in its time limits alone. These allow more than before, each with its reason:
   - Kinds of game repeated inside a grade, 10 to 11: Little Word Pairs teaches what one little word does, and Letters' Pairs matches things that look the same (joiner JU).
   - The least number of example cards that hold words, 10 to 9: Washing hands' card of words went with its rebuild and shows a picture.
   - A retelling question's habit bound, about 0.45 to 0.55 of taps: it has two choices now and not three, so chance is 0.50. And the judge no longer asks qub-big and qub-why-reason to say their sentences in the story, since a child hears them once, as the choices (SRC).
@@ -9324,6 +9324,7 @@ Mikey asked whether new users would wait on a slow first load, and noted his ins
   - Do it again joins the coverage test's list of parts a child does by making something on the screen. "Hey diddle diddle" is not a doubled word.
   - Nineteen new kinds of drawing are named to the edge, wording and taught-before-asked tools, each held to its line's words by a rule of its own.
   - Four of check.sh's time limits stand as pass QR raised them after its own whole run, and are named here again since no run has recorded them yet: "the planted-defect set's self-test" 560 to 850 seconds, "the standalone page" 240 to 330, "the question screens" 5400 to 8200 and "the grown-up's card" 3650 to 5900.
+  - Two more of check.sh's time limits, since the early whole run of December 27 (UTC) took more than two thirds of each beside other work: "the paper edges" 5200 to 7800 seconds (3,864 used) and "the drawn pictures' words" 3400 to 4800 (2,383 used).
   - BREATH_FLOORS.once 101 to 99: two grade 1 lines now say "Fff" and "Sss" as sounds alone, each asked for as two breaths, where they stood inside runs. Grade 1's rebuild puts those lessons on the list that plays one (fixer MF).
   - CCSS_WAITS gains '1 1.NBT.C.4': grade 1's plan had left the row out, and no lesson teaches it yet (fixer MF).
   - CCSS_WAITS gains '1 1.NBT.C.6': the same.

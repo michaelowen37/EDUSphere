@@ -91543,6 +91543,53 @@ export const WONDER = [
     closing: 'Think of a feeling that is hard to name. What would you call it?',
   },
   // End of pass QV (writer WG), Wonder questions.
+  // thank-you-letter and when-and-where-words (writing-1).
+  {
+    id: 'w-early-the-letter-that-came-late',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['writing-1'],
+    answerMode: 'pick',
+    prompt: 'You write, I am so happy today! Grandma reads your letter three days later. Is it still true?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I wrote Dad that it was raining. He read it on a sunny day! Technically, the date on top kept it true.' },
+      { voice: 'An artist says', says: 'Mom kept a letter I wrote at five. My happy day was still in it, like a flower pressed in a book.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept old letters in a tin and read them in winter. I believe the love in them never went stale.' },
+      { voice: 'A skeptic says', says: 'Uncle sent a card that said, wish you were here. He got home before it did! I think letters tell about then.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I once wrote my dad a letter while he was away at work for a week. I wrote that it was raining hard and that I was stuck inside. The letter took four days to reach him. He read it on a hot, sunny afternoon, and he laughed. Was my letter wrong by then? I thought hard about that. Technically, it was true for the day I wrote it. That is the reason a letter has a date at the top. The date tells the reader which day the words belong to. After that, I put the date on everything, even my drawings of bugs.' },
+      { voice: 'An artist', says: 'When I was five, I wrote my mom a letter that said I was the happiest girl in town. I had just learned to ride without the little wheels. She kept that letter in a drawer for years. One day I found it, and I was in a gloomy mood. I read my own wobbly words, and the happy day came back a little. It was like a flower pressed flat in a book. The color was paler, but it was still there. The letter had not kept the day itself. It had kept how the day felt, and I could visit it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept every letter she was ever sent in a blue tin. On winter nights she would take one out and read it to me. Some were older than my mother. The people in them wrote about weddings and new calves and bad colds. All of that was over long ago. But each one ended with love, and she said that part was not over. I believe she was right about that. The news in a letter grows old, and the love in it stays fresh. She gave thanks for every hand that had written to her. Then she put the lid back on gently.' },
+      { voice: 'A skeptic', says: 'My uncle went away for work, and he sent me a card from a town by the sea. It said, wish you were here. The card was very slow. He got home two days before it did. So he was sitting right beside me when I read that he wished I was there. We both laughed at that. I think a letter can only tell you about then. It cannot know what has happened since. So I began to ask about each one, is this still so? Sometimes it was, and sometimes it was not. I could not tell from the page alone. I had to go and find out.' },
+    ],
+    closing: 'Write one line about today with a grown-up. Read it again in three days. Is it still true?',
+  },
+  // thank-you-letter (writing-1).
+  {
+    id: 'w-early-thanked-and-forgot',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['writing-1'],
+    answerMode: 'pick',
+    prompt: 'A thank-you letter comes for you. You forgot what you did! How does that feel?',
+    options: ['Warm', 'A little funny', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A neighbor thanked me for nine newspapers. I had carried each one twenty steps! Dad said small can be big to somebody else.' },
+      { voice: 'An artist says', says: 'Mom read me a thank-you card from my teacher. It felt like finding a kind drawing of me.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said the good you forget is the best kind. I believe she was right, and I gave thanks for it.' },
+      { voice: 'A skeptic says', says: 'Grandpa\'s friend thanked me for sweeping his walk. I was only bored! I think it can be kind anyway. I am not sure.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Our neighbor went away for nine days, and I carried her newspaper to her porch each morning. It was twenty steps from the sidewalk to her door. I counted them once, because I liked to count. When she came home, she wrote me a real letter of thanks. I had nearly forgotten the whole thing. Nine papers and twenty steps did not seem like much to me. But she wrote that a pile of papers tells everybody a house is empty. Technically, I had measured the job from my side only. From her side it was much bigger. I felt taller for the rest of that week.' },
+      { voice: 'An artist', says: 'My teacher once sent a card to my house, and my mom read it out loud. She thanked me for sitting with a new girl at lunch. I had to think hard to remember doing it. Hearing it felt strange and lovely, like finding a drawing of myself that somebody else had made. In her drawing, I looked kinder than I felt most days. I wanted to grow into that picture. I pinned the card over my bed, where I could see it. On grumpy mornings it looked back at me. It showed me a girl I liked, and she had my face.' },
+      { voice: 'A grandparent of faith', says: 'When I was small, a letter came for me from an old neighbor down our lane. He thanked me for holding the gate for him all winter long. I did not remember one single time. I felt shy about it, and I told my grandmother so. She said the good we forget is the best kind. It was done without keeping count. I believe that she was right about that. The kindest things slip out of us the way a hum does. That night she gave thanks for my hands and for the gate. I gave thanks that somebody had noticed, and then I forgot again.' },
+      { voice: 'A skeptic', says: 'My grandpa had a friend with a bad knee, and one day I swept his front walk. I did it because I was bored, and the broom was there. A week later he sent me a note of thanks. It felt funny to read it, like wearing a coat that was not mine. Had I been kind, or only bored? I asked my grandpa what he thought. He said the walk was clean either way. I think a thing can be kind even when you did not mean it to be. But I was not sure, so I swept it again on purpose. That time it felt different.' },
+    ],
+    closing: 'Who did something small for you this week? Tell them thank you, and watch their face.',
+  },
+  // End of pass QV (writer WH), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

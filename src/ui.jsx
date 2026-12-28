@@ -7495,7 +7495,7 @@ function qve3DrawFood(f, e, sw, { apart = 0, gone = false } = {}) {
 }
 // A friend who shares, from the shoulders up, drawn quickly in the feeling faces' yellow, no one child's skin.
 const qve3Kid = (x, y, k, i, e, sw) => <g key={i} data-geo-kid="" transform={`translate(${x} ${y}) scale(${k})`} stroke={e} strokeWidth={sw / k} strokeLinejoin="round"><path d="M-17 34 Q-17 16 0 16 Q17 16 17 34 Z" fill={QVE3UI.shirt[i]} /><circle r="14" fill={QVE3UI.skin} /><path d={i % 2 ? 'M-14 1 Q-16 -17 0 -17 Q16 -17 14 1 Q8 -9 0 -8 Q-8 -9 -14 1 Z' : 'M-13 -4 Q-12 -17 0 -17 Q12 -17 13 -4 Q4 -11 -13 -4 Z'} fill={QVE3UI.hair[i]} /><path d="M-5 6 Q0 10 5 6" fill="none" /><circle cx="-5" cy="1" r="1.3" fill={OH1_INK} stroke="none" /><circle cx="5" cy="1" r="1.3" fill={OH1_INK} stroke="none" /></g>;
-const QVE3_SEATS = { 2: [[27, 46, 1.25], [73, 46, 1.25]], 3: [[50, 20, 0.86], [26, 70, 0.86], [74, 70, 0.86]], 4: [[27, 20, 0.86], [73, 20, 0.86], [27, 70, 0.86], [73, 70, 0.86]], 6: [[18, 20, 0.82], [50, 20, 0.82], [82, 20, 0.82], [18, 70, 0.82], [50, 70, 0.82], [82, 70, 0.82]] };
+const QVE3_SEATS = { 2: [[27, 46, 1.25], [73, 46, 1.25]], 3: [[50, 20, 0.86], [26, 70, 0.86], [74, 70, 0.86]], 4: [[27, 20, 0.86], [73, 20, 0.86], [27, 70, 0.86], [73, 70, 0.86]], 5: [[18, 20, 0.82], [50, 20, 0.82], [82, 20, 0.82], [34, 70, 0.82], [66, 70, 0.82]], 6: [[18, 20, 0.82], [50, 20, 0.82], [82, 20, 0.82], [18, 70, 0.82], [50, 70, 0.82], [82, 70, 0.82]] };
 // One cell. e is the edge's color (pale on a dark theme's tile), sw its width in the box's units.
 function qve3Cell(f, e, sw) {
   const st = { stroke: e, strokeWidth: sw, strokeLinejoin: 'round', strokeLinecap: 'round' };

@@ -1143,6 +1143,20 @@ export const COURSES = [
     modules: GRADE1_CIVICS_MODULES(),
   },
   {
+    id: 'history-1',
+    // Grade 1's second history course (pass QW, engineer XL): the stories and symbols of Texas and America that 19 TAC 113.2, Adopted 2026, asks for.
+    // civics-1 keeps the child's own community and the tools. An open course: each lesson opens after the ones it names in requires, by its idea. Its
+    // order is one list, HISTORY1_ORDER's, inside HISTORY1_MODULES below.
+    linear: false,
+    keywords: ['history', 'Texas', 'America', 'symbols', 'flag', 'song', 'long ago'],
+    grade: '1',
+    subject: 'History',
+    title: 'Stories of Texas and America',
+    audience: 'Grade 1',
+    readAloud: true,
+    modules: HISTORY1_MODULES(),
+  },
+  {
     id: 'civics-2',
     grade: '2',
     subject: 'History',
@@ -2327,6 +2341,7 @@ export const GAMES = [
   { id: 'buckets-writing-1', kind: 'buckets', title: 'Naming or Doing', rule: 'naming-doing', young: true, minGrade: '1' },   // Writing Sentences and Stories (pass QV, joiner JV5): a word names, or it says what somebody does
   { id: 'order-stories-1', kind: 'order', title: 'How a Story Goes', deck: 'stories1', young: true, minGrade: '1' },   // Stories and Books (pass QV, joiner JV5): the problem, what somebody did, and how it ended, put in order
   { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
+  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1' },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
@@ -3202,6 +3217,7 @@ export const DEMO_ROUNDS = {
   'spot-arts-k': 500,
   'pairs-first-steps': 500,
   'pairs-writing-k': 500,
+  'pairs-history-1': 500,
   'buckets-writing-1': 504, 'order-stories-1': 504,
   'dots-boat': 500,
   'pairs-more': 500,
@@ -3653,6 +3669,12 @@ export const PAIR_PICS = {
   'little-words': {
     pics: ['jot:at.frog.on.log', 'jot:at.frog.in.log', 'jot:at.frog.to.log', 'jot:at.frog.from.log', 'jot:at.dog.under.table', 'jot:at.dog.by.table', 'jot:at.duck.on.box', 'jot:at.duck.by.box', 'jot:at.cat.on.box'],
     almost: [['jot:at.frog.on.log', 'jot:at.frog.in.log'], ['jot:at.frog.to.log', 'jot:at.frog.from.log'], ['jot:at.dog.under.table', 'jot:at.dog.by.table'], ['jot:at.duck.on.box', 'jot:at.duck.by.box']],
+  },
+  // Symbol Pairs (pass QW, engineer XL), the game of Stories of Texas and America: pictures its lessons' lines draw. Each board holds two that are easy to
+  // mix up: two flags with one star, two flags of red, white and blue, or two big views of the land.
+  symbols: {
+    pics: ['civic:sym.bell', 'civic:sym.statue', 'civic:sym.eagle', 'civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:song.grain', 'civic:song.mountains', 'civic:song.sea', 'civic:song.skies'],
+    almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx'], ['civic:song.grain', 'civic:song.sea']],
   },
 };
 export function pairPicsBoard(set, round, pairs = 3) {
@@ -28654,35 +28676,133 @@ function GRADE1_CIVICS_MODULES() { return [
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.10C (explain the purpose for having rules at home, school, and in the community), and NCSS Theme VI (Power, Authority, and Governance).'],
     generators: ['c1-sign-means', 'c1-sign-color', 'c1-why-signs', 'c1-rule-or-law', 'c1-why-rules', 'c1-crossing'],
   },
+]; }
+
+// Grade 1's Stories of Texas and America (pass QW). Each group of lessons is a function of its own, listed in GROUPS below, and HISTORY1_ORDER gives every
+// lesson its place, in Texas's own order (19 TAC 113.2, 1.1 to 1.16), so nobody writes an order number by hand: a lesson takes its place in the list
+// as soon as its group is built. The next group adds its function's name to GROUPS and nothing else here. A lesson whose id is not in the list stops the app.
+function HISTORY1_MODULES() {
+  const HISTORY1_ORDER = ['onates-thanksgiving', 'pilgrims-cross-the-ocean', 'the-plymouth-thanksgiving', 'pilgrims-make-rules', 'the-boston-tea-party', 'the-midnight-ride', 'jefferson-writes-it-down', 'independence-hall', 'symbols-of-our-country', 'america-the-beautiful',
+    'the-comanche', 'the-bluebonnet-legend', 'life-at-a-mission', 'a-mission-becomes-the-alamo', 'stephen-f-austin', 'texas-says-it-is-free', 'travis-at-the-alamo', 'the-lone-star', 'a-country-divided', 'lincolns-life', 'juneteenth', 'deep-in-the-ground', 'the-gusher-at-spindletop', 'builders-of-the-oil-years',
+    'brave-on-the-bus', 'dr-kings-story', 'ruby-goes-to-school', 'dr-hector-garcia', 'two-memorials'];
+  const GROUPS = [HISTORY1_SYMBOLS_MODULES];
+  const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HISTORY1_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HISTORY1_ORDER`);
+  return built.sort((a, b) => HISTORY1_ORDER.indexOf(a.id) - HISTORY1_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
+}
+
+// Group L (pass QW, engineer XL): What does it stand for?, America the Beautiful and What the Texas flag says. The pages each fact was read on are in
+// pass QW's records (engineer XL's notes).
+function HISTORY1_SYMBOLS_MODULES() { return [
   {
     id: 'symbols-of-our-country',
-    order: 5,
-    title: 'Symbols of our country',
-    tagline: 'A bell, a statue, a mission and two flags',
-    requires: ['signs-around-town'],
+    title: 'What does it stand for?',
+    tagline: 'A cracked bell, a green statue and an eagle',
+    requires: ['our-two-flags'],
     lesson: {
-      // Full standard (pass KW): every symbol 1.13A names, with its facts checked. The Liberty Bell in Philadelphia, with
-      // the word Liberty cast into it and a crack that widened long ago; the Statue of Liberty in New York Harbor, a gift from
-      // France, copper gone green, holding a torch; the Alamo, an old mission in San Antonio where Texans fought in 1836; the
-      // United States flag with fifty stars and thirteen stripes; and the Texas flag with its one star. The old lesson said the
-      // bell "rang for freedom" as a fact; that is a story people tell, so the words cast into the bell carry it instead.
-      prose: true,
-      pictures: [{ serial: 'P1', alt: 'The Liberty Bell, with its long crack', step: 1 }, { serial: 'P2', alt: 'The Statue of Liberty holding up her torch', step: 2 }, { serial: 'P3', alt: 'The Alamo, the old mission in San Antonio', step: 3 }],
-      paragraphs: ['A **symbol** stands for something bigger than itself. The **Liberty Bell** is a big old bell in Philadelphia. The word Liberty, which means freedom, is written on it, and long ago a crack grew in it, so it does not ring anymore, but people keep it and visit it because it stands for freedom. The **Statue of Liberty** is a tall green statue holding up a torch, in the harbor of New York. It was a gift from the people of France, and it welcomes people who come to our country.', 'The **Alamo** is an old mission in San Antonio, Texas, where Texans fought a famous battle long ago. People say Remember the Alamo, and it stands for Texas courage. The flag of the United States has fifty stars, one for each state, and thirteen stripes for the first thirteen colonies. The Texas flag has one star, the Lone Star. It stands for Texas being free and staying together. Blue is for being loyal, white is for being pure, and red is for being brave.', 'The bell, the statue, the Alamo and the two flags stand for our country and our state, and we treat them with respect.'],
-      keyIdea: 'The Liberty Bell, the Statue of Liberty, the Alamo and the two flags are symbols. Each stands for something bigger than itself.',
-      example: { kind: 'flag', caption: 'Fifty stars for fifty states, and thirteen stripes for the first thirteen colonies.', formula: '50 stars, 13 stripes' },
+      // Rebuilt in pass QW from a lesson of five symbols. The two flags are kindergarten's (Our two flags) and What the Texas flag says's, and the Alamo waits for a lesson of its own.
+      // The one new idea is what a symbol is: something you can see that stands for something else. So the same frog is a symbol on a flag and just a frog on a
+      // log. That the bell rang on July 4, 1776 is a story people tell, and it is not said here. Its crack and its word are real.
+      paragraphs: ['A **symbol** is something you can see that stands for something else. Often it stands for something nobody can see, like love or freedom. A heart on a card stands for love. A frog on a class flag stands for the class. But a frog on a log is just a frog.',
+        'The **Liberty Bell** is in Philadelphia. It has a long crack, so it does not ring anymore, but the word Liberty is on it, and liberty means freedom. The **Statue of Liberty** stands on an island in New York Harbor. She was a gift from the people of France, and she stands for freedom too.',
+        'The **bald eagle** is our national bird, and it stands for our country, strong and free. All three are symbols of freedom and independence. Independence means a country rules itself.'],
+      keyIdea: 'A symbol is something you can see that stands for something else, like freedom or love.',
+      example: { kind: 'civic', show: 'sym.bell', caption: 'A bell that cannot ring still stands for freedom.' },
+      pictures: [{ serial: 'P1', alt: 'The Liberty Bell, with its long crack', step: 4 }, { serial: 'P2', alt: 'The Statue of Liberty holding up her torch', step: 7 }, { serial: 'P593', alt: 'A bald eagle with a white head and a yellow beak, sitting on a high branch', step: 9 }],
       script: [
-        { say: 'A symbol stands for something bigger than itself. Our flag is a symbol. It stands for the whole country.', show: { kind: 'flag' } },
-        { say: 'The Liberty Bell is a big old bell in Philadelphia. The word Liberty, which means freedom, is written on it. Long ago a crack grew in it, so it does not ring anymore, but people keep it and visit it because it stands for freedom.', show: { kind: 'letters', text: 'Liberty' } },
-        { say: 'The Statue of Liberty is a tall green statue holding up a torch, in the harbor of New York. It was a gift from the people of France, and it welcomes people who come to our country.', show: { kind: 'letters', text: 'Statue of Liberty' } },
-        { say: 'The Alamo is an old mission in San Antonio, Texas, where Texans fought a famous battle long ago. People say Remember the Alamo, and it stands for Texas courage.', show: { kind: 'letters', text: 'Alamo' } },
-        { say: 'The flag of the United States has fifty stars, one for each state, and thirteen stripes for the first thirteen colonies.', show: { kind: 'flag' } },
-        { say: 'The Texas flag has one star, the Lone Star. It stands for Texas being free and staying together. Blue is for being loyal, white is for being pure, and red is for being brave.', show: { kind: 'icon', name: 'star' } },
-        { say: 'The bell, the statue, the Alamo and the two flags stand for our country and our state, and we treat them with respect.', show: { kind: 'letters', text: 'bell statue Alamo flags' } },
+        { say: 'Bronwen made a card for her dad and put a big red heart on it. Nobody can see love. But Dad looked at that heart, and he knew just what it meant!', show: { kind: 'icon', name: 'heart' } },
+        { say: 'The heart on her card is a symbol. A symbol is something you can see that stands for something else, and often it is something nobody can see, like love.', show: { kind: 'icon', name: 'heart' } },
+        { say: 'This class put a frog on its flag. What does the frog on the flag stand for? The class! So here the frog is a symbol.', show: { kind: 'civic', show: 'frog' } },
+        { say: 'Now look at this frog. Is it a symbol here, or just a frog? Just a frog. It likes to sit on a log and eat flies, and it does not stand for anything.', show: { kind: 'pic', name: 'frog' } },
+        { say: 'This is the Liberty Bell. It is old, and it has a long crack in it, so it does not ring anymore. People still come to Philadelphia to see it.', show: { kind: 'civic', show: 'sym.bell' } },
+        { say: 'Why keep a bell that cannot ring? Look for the word on it. The word is Liberty, and liberty means freedom. What does the Liberty Bell stand for? Freedom!', show: { kind: 'civic', show: 'sym.bell' } },
+        { say: 'Freedom means people can choose what to say, what to believe and how to live. You cannot hold freedom in your hand. You can go and look at a bell, though, and think about it.', show: { kind: 'civic', show: 'sym.bell' } },
+        { say: 'This is the Statue of Liberty. She is tall and green, and she stands on an island in New York Harbor. She was a gift from the people of France, and she stands for freedom too.', show: { kind: 'civic', show: 'sym.statue' } },
+        { say: 'The statue holds up a torch, which is a light you can carry. What does her torch stand for? Welcome! Long ago, many people came here on ships, and the torch seemed to say welcome.', show: { kind: 'civic', show: 'sym.statue' } },
+        { say: 'Here is a bald eagle. It is not really bald! It has white feathers on its head and a yellow beak, and bald comes from an old word for white.', show: { kind: 'civic', show: 'sym.eagle' } },
+        { say: 'The eagle is our national bird. It is on our country\'s seal, a special mark for important papers. What does the eagle on the seal stand for? Our country, strong and free.', show: { kind: 'civic', show: 'sym.eagle' } },
+        { say: 'The bell, the statue and the eagle are all symbols of freedom and independence. Independence means a country rules itself.', show: { kind: 'civic', show: 'sym.bell+sym.statue+sym.eagle' } },
+        { say: 'Listen. A summer camp paints a bear on its sign. That bear is a symbol, and it stands for the camp. Out in the woods, a bear that eats berries is just a bear.', show: { kind: 'pic', name: 'bear' } },
+        { say: 'Which picture would make people think of a garden club? A flower! A good symbol makes people think of the thing it stands for.', show: { kind: 'icon', name: 'flower' } },
+        { say: 'Here is a clue. It is green, and it holds up a torch. Which symbol is it? The Statue of Liberty!', show: { kind: 'civic', show: 'sym.statue' } },
+        { say: 'Your turn, with a grown-up. Look around your home or your street for a symbol. What do you see, and what does it stand for?', show: { kind: 'icon', name: 'house' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.5A (explain the meaning of the stars and stripes on the American flag), 1.5D in part (identify historical symbols of liberty in Philadelphia, Pennsylvania, including the Liberty Bell and Independence Hall; this lesson teaches the Liberty Bell in Philadelphia, and leaves out Independence Hall), 1.10A in part (identify the symbolism of the Texas flag: the Lone Star as a symbol of Texas freedom because it represents unity and the colors on the flag: blue represents loyalty, white represents purity, and red represents bravery; this lesson teaches the Lone Star on the Texas flag and its colors, and leaves out what the star and the three colors stand for), K.8A in part (identify the Bald Eagle, the Liberty Bell, and the Statue of Liberty as national symbols of freedom and independence; this lesson teaches the Liberty Bell as a symbol that stands for freedom and the Statue of Liberty as one that welcomes people, and leaves out the Bald Eagle and independence), K.9A in part (identify the American flag as a national symbol of freedom; this lesson teaches the American flag as a symbol that stands for the whole country, and leaves out the flag as a symbol of freedom), K.12A in part (identify the Texas flag as a symbol of Texas pride; this lesson teaches the Texas flag as a symbol that stands for our state, and leaves out Texas pride) and 2.8F in part (identify the Alamo as a place where Texans, including James Bowie and David Crockett, fought bravely against Mexican forces and explain why the Alamo is remembered as a symbol of courage and sacrifice in Texas; this lesson teaches the Alamo as a place of battle that stands for Texas courage, and leaves out James Bowie, David Crockett, the Mexican forces they fought and the sacrifice of the defenders), and NCSS Theme X (Civic Ideals and Practices).'],
-    generators: ['c1-which-symbol', 'ck-flag-count', 'c1-texas-symbol', 'c1-symbol-where', 'c1-symbol-fact'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.8A (identify the Bald Eagle, the Liberty Bell, and the Statue of Liberty as national symbols of freedom and independence) and 1.5D in part (identify historical symbols of liberty in Philadelphia, Pennsylvania, including the Liberty Bell and Independence Hall; this lesson teaches the Liberty Bell in Philadelphia, and leaves out Independence Hall), and NCSS Theme X (Civic Ideals and Practices). The bell and the statue are as the National Park Service tells of them, and the eagle is our national bird by Public Law 118-206.'],
+    generators: ['qwl-sym-stands', 'qwl-sym-just', 'qwl-sym-clues', 'qwl-sym-facts', 'qwl-sym-pick'],
+  },
+  {
+    id: 'america-the-beautiful',
+    title: 'A song about the land',
+    tagline: 'What Katharine Lee Bates saw, line by line',
+    requires: ['land-water-and-weather'],
+    lesson: {
+      // New in pass QW. The verse is Katharine Lee Bates's own first stanza as her 1911 book prints it: published in the United States by 1911, so its words are free for anyone to use.
+      // Samuel Ward's tune (1882) is free too, and it waits for the note player. Texas prints Katherine; she spelled it Katharine. The verse asks God to be
+      // good to America, and the lesson says that this is Katharine's wish. It does not tell a child what to believe.
+      paragraphs: ['In 1893 a teacher named **Katharine Lee Bates** went to the top of a high mountain in Colorado and looked out. The land seemed as wide as the sea. She put what she saw into a poem, and later people sang it. The song is called **America the Beautiful**.',
+        'O beautiful for spacious skies, for amber waves of grain, for purple mountain majesties above the fruited plain! America! America! God shed His grace on thee, and crown thy good with brotherhood from sea to shining sea!',
+        'Spacious means wide open. Amber is a deep golden color, and the waves are tall grain bending in the wind. Majesties means the mountains look grand, like a king or a queen. A fruited plain is flat land full of good things growing. Brotherhood means people care for each other like a family.'],
+      keyIdea: 'America the Beautiful is a song about our land. Katharine Lee Bates wrote down what she saw.',
+      example: { kind: 'civic', show: 'song.mountains', caption: 'Purple mountain majesties.' },
+      pictures: [{ serial: 'P594', alt: 'A woman in a long dress and a hat, seen from behind, standing on a rocky mountaintop and looking out over wide flat land', step: 1 }],
+      script: [
+        { say: 'Long ago, in 1893, a teacher named Katharine Lee Bates went up a high mountain in Colorado. She rode in a wagon, all the way to the top!', show: { kind: 'civic', show: 'song.top' } },
+        { say: 'At the top she looked out, and the land seemed as wide as the sea. Katharine put what she saw into a poem. Later, people sang her poem, and it became a song.', show: { kind: 'civic', show: 'song.top' } },
+        { say: 'The song is called America the Beautiful, and it is about our land. Katharine wrote the words. The tune, the part you can hum, is by a man named Samuel Ward.', show: { kind: 'icon', name: 'note' } },
+        { say: 'Here is how it starts. O beautiful for spacious skies. Spacious means wide open, with lots and lots of room.', show: { kind: 'civic', show: 'song.skies' } },
+        { say: 'Next it says, for amber waves of grain. Grain is a plant like wheat, and we make bread from it. Amber is a deep golden color.', show: { kind: 'civic', show: 'song.grain' } },
+        { say: 'But why does it say waves? There is no water in a field! When the wind blows, the tall grain bends and rises, just like waves on the sea.', show: { kind: 'civic', show: 'song.grain' } },
+        { say: 'Then it says, for purple mountain majesties. Far-off mountains can look blue, and sometimes even purple. Majesties means they look grand, like a king or a queen.', show: { kind: 'civic', show: 'song.mountains' } },
+        { say: 'Above the fruited plain. A plain is wide, flat land. Fruited means it is full of good things growing.', show: { kind: 'civic', show: 'song.plain' } },
+        { say: 'The next part is Katharine\'s wish for our country. God shed His grace on thee. Thee is an old word for you, so she is asking God to be good to America.', show: { kind: 'civic', show: 'map.all' } },
+        { say: 'And crown thy good with brotherhood. Brotherhood means people care for each other like a family. So this part is about the people, not the land.', show: { kind: 'civic', show: 'song.people' } },
+        { say: 'From sea to shining sea! Our country has an ocean on each side, so the song goes all the way across our country, from one ocean to the other.', show: { kind: 'civic', show: 'song.coasts' } },
+        { say: 'Now hear it all together. O beautiful for spacious skies, for amber waves of grain, for purple mountain majesties above the fruited plain! America! America! God shed His grace on thee, and crown thy good with brotherhood from sea to shining sea!', show: { kind: 'civic', show: 'song.skies+song.grain+song.mountains' } },
+        { say: 'Which words come next? The song says, from sea. Then it says, to shining sea!', show: { kind: 'civic', show: 'song.sea' } },
+        { say: 'Listen. Osgood rides past a field, and the wind pushes the tall wheat down and up again. Which words of the song fit? Amber waves of grain!', show: { kind: 'civic', show: 'song.grain' } },
+        { say: 'You can do what Katharine did! Look at a place, and say what you see. Osgood looked at his snowy street and wrote this line. White roofs, soft and still.', show: { kind: 'icon', name: 'snow' } },
+        { say: 'Your turn, with a grown-up. Say or sing this verse together. Then look out a window. What do you see that could go in a song?', show: { kind: 'civic', show: 'song.skies' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.5B in part (recite the first stanza and identify the song from the melody of "America the Beautiful"; this lesson teaches the words of the first stanza in order, and leaves out hearing the child recite it, and the melody) and 1.5C (explain the meaning of "America the Beautiful" by Katherine Lee Bates, including features of America\'s landscape), and NCSS Theme III (People, Places, and Environments). The verse is from Katharine Lee Bates, America the Beautiful, 1911, and her trip is as the National Park Service and the Library of Congress tell it.'],
+    generators: ['qwl-song-picture', 'qwl-song-mean', 'qwl-song-next', 'qwl-song-fit', 'qwl-song-bates', 'qwl-song-write'],
+  },
+  {
+    id: 'the-lone-star',
+    title: 'What the Texas flag says',
+    tagline: 'One star, three colors, and what each one means',
+    requires: ['our-two-flags'],
+    lesson: {
+      // New in pass QW (19 TAC 113.2, 1.10A's words). Kindergarten's Our two flags counts stars and stripes and says that the whole flag stands for Texas; here each
+      // part of it stands for something of its own. The star is not one state of the fifty: it flew when Texas was its own country. Chile's real flag stands beside it,
+      // since both have one star. Deep in the Heart of Texas (1941) is taken to be under copyright, so its name is said and none of its words or notes.
+      paragraphs: ['The Texas flag has three colors, and each one stands for something. **Blue** is for being loyal, which means sticking by your friends. **White** is for being pure, which means clean and good, with nothing bad mixed in. **Red** is for being brave.',
+        'It has just one star, the **Lone Star**. It stands for Texas, free and together. Staying together as one is called **unity**. The flag of Chile has one star too, but its blue is only a small square in the corner. On the Texas flag, the blue goes all the way down one side.',
+        'Texas has songs too. Deep in the Heart of Texas is a song about Texas, and people like to clap along.'],
+      keyIdea: 'Blue is for loyal, white is for pure, and red is for brave. The Lone Star stands for Texas, free and together.',
+      example: { kind: 'civic', show: 'one.tx', caption: 'Blue, white, red and one star.' },
+      pictures: [{ serial: 'P595', alt: 'Two girls in the snow, one of them on her knees helping the other look for a lost mitten', step: 2 }],
+      script: [
+        { say: 'Wendeline looks up at the Texas flag. It is blue, white and red, with one white star. A flag cannot talk, but every part of this one says something!', show: { kind: 'civic', show: 'one.tx' } },
+        { say: 'Look at the blue stripe. It goes all the way down one side. What does the blue stripe stand for? Being loyal.', show: { kind: 'civic', show: 'lone.blue' } },
+        { say: 'Loyal means you stick by your friends, even when it is hard. The other children went in to get warm. Wendeline stayed out to help her friend find a lost mitten. That is blue, for loyal!', show: { kind: 'civic', show: 'lone.blue' } },
+        { say: 'Now look at the white stripe. It is on top. What does the white stripe stand for? Being pure. Pure means clean and good, with nothing bad mixed in.', show: { kind: 'civic', show: 'lone.white' } },
+        { say: 'Clean snow with no mud in it is pure. Your words can be pure too, when you tell the whole truth and mix in no tricks. That is white, for pure.', show: { kind: 'civic', show: 'lone.white' } },
+        { say: 'The red stripe is under the white one. What does the red stripe stand for? Being brave.', show: { kind: 'civic', show: 'lone.red' } },
+        { say: 'Brave means you do the right thing, even when you are scared. Wendeline\'s knees shook, but she stood up and sang for her whole school. That is red, for brave!', show: { kind: 'civic', show: 'lone.red' } },
+        { say: 'Then there is the star. This piece of the flag has just one, so we call it the Lone Star. Lone means all by itself.', show: { kind: 'civic', show: 'bit.star' } },
+        { say: 'What does the Lone Star stand for? Texas, free and together. Long ago, Texas was its own country, and this flag flew over it with just one star.', show: { kind: 'civic', show: 'tex.own' } },
+        { say: 'Why one star, and not ten? One star says that Texans stand together as one. That is called unity.', show: { kind: 'civic', show: 'lone.star' } },
+        { say: 'Do not mix it up with the United States flag, which has a star for every state. The star on the Texas flag is not counting states. It is all about Texas.', show: { kind: 'civic', show: 'one.us+one.tx' } },
+        { say: 'Here is a tricky one, the flag of Chile. Chile is a country in South America, and its flag has one star too! But look at the blue. It is only a small square in the corner.', show: { kind: 'civic', show: 'one.cl' } },
+        { say: 'Which flag is the Texas flag? This one, with one star and blue all the way down one side. The other flag is from Chile.', show: { kind: 'civic', show: 'one.tx+one.cl' } },
+        { say: 'Listen. A girl\'s best friend moves far away. She writes to him every week, and she never forgets. Which color of the Texas flag fits? Blue, for loyal.', show: { kind: 'civic', show: 'lone.blue' } },
+        { say: 'Which song is about Texas? Deep in the Heart of Texas! People like to clap along. America the Beautiful is about our whole country, and a birthday song is for a birthday.', show: { kind: 'icon', name: 'note' } },
+        { say: 'Your turn, with a grown-up. Find a Texas flag, or draw one. Point to each part, and tell what it stands for. Then ask your grown-up to sing Deep in the Heart of Texas, and clap along!', show: { kind: 'civic', show: 'one.tx' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.10A (identify the symbolism of the Texas flag: the Lone Star as a symbol of Texas freedom because it represents unity and the colors on the flag: blue represents loyalty, white represents purity, and red represents bravery) and 1.10B in part (recite the first four stanzas from and identify from the melody the song "Deep in the Heart of Texas"; this lesson teaches the song\'s name and that it is about Texas, and leaves out its words and its melody, which date from 1941 and are taken to be under copyright), and NCSS Theme X (Civic Ideals and Practices). The flag is as the Texas State Library describes it.'],
+    generators: ['qwl-lone-mean', 'qwl-lone-part', 'qwl-lone-story', 'qwl-lone-which', 'qwl-lone-song'],
   },
 ]; }
 
@@ -50485,7 +50605,6 @@ const CIV_GOOD_CHOICES = [['A friend drops their crayons.', 'Help pick them up',
 // MO's round seven a row whose lessons give no other good choice for that moment has none (set the table and put away your toys
 // answered another moment than the dropped crayons and the snack, and neither lesson says taking turns to talk).
 const CIV_GOOD_NOT = { 'Walk away': ['Walking away', 'leaves your friend to pick up every crayon alone.', null], 'Talk over them': ['Talking over them', 'means they cannot be heard, so it does not show you care.', null], 'Leave it on the floor': ['Leaving it on the floor', 'makes a mess that someone else has to clean up.', null] };
-const CIV_FLAG_COUNTS = [['How many stars are on our flag?', 50], ['How many stripes are on our flag?', 13]];
 // Why each answer is right, in the kindergarten lessons' own words (pass JZ): an explanation says what a helper does or why a
 // thing is a need, never the question back (Who teaches you at school? A teacher teaches you at school).
 // Since pass NZ (the lead, from fix engineer FA's report) the police officer's says the street alone: Helpers all around now asks who
@@ -51380,7 +51499,6 @@ Object.assign(GENERATORS, {
   'ck-good-choice': (rng) => { const c = pick(rng, CIV_GOOD_CHOICES); const choices = shuffle(rng, [c[1], c[2]]);
     return { type: 'choice', story: null, prompt: `What is the good choice when ${c[0].charAt(0).toLowerCase()}${c[0].slice(1).replace(/\.$/, '')}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, c[1], (w) => ({ name: CIV_GOOD_NOT[w][0], why: CIV_GOOD_NOT[w][1] })), alsoRight: CIV_GOOD_NOT[c[2]][2] ? [CIV_GOOD_NOT[c[2]][2]] : [] }; },
-  'ck-flag-count': (rng) => { const c = pick(rng, CIV_FLAG_COUNTS); return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, ['50', '13', '10']), answer: String(c[1]), explain: c[1] === 50 ? 'Our flag has 50 stars, one for each of the 50 states.' : 'Our flag has 13 stripes, for the 13 colonies that became our first states.', visual: null, explainVisual: null }; },
   // Grade 1 Our community (pass KW, full standard): every explanation gives the reason, every icon a question shows is named
   // in its words, and the banks grew to seven or more different questions per lesson.
   'c1-which-leader': (rng) => { const c = pick(rng, CIV_LEADERS); return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, CIV_LEADERS.map((x) => x[1])), answer: c[1], explain: `The ${c[1].toLowerCase()} ${c[0].replace(/^Who /, '').replace(/\?$/, '')}. ${{ Mayor: 'The mayor works at city hall.', Governor: 'A state is bigger than a city, and our state is Texas.', President: 'The country is bigger than a state, and the president works in the White House.' }[c[1]]}`, visual: null, explainVisual: null }; },
@@ -51415,13 +51533,6 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: c[0], prompt: 'Which reason for rules and laws is this?', choices: ['Keeping order', 'Keeping people safe', 'Settling disagreements fairly'], answer: c[1], explain: `This is ${c[1].toLowerCase()}, one of the three reasons we have rules and laws. The others are ${['Keeping order', 'Keeping people safe', 'Settling disagreements fairly'].filter((x) => x !== c[1]).map((x) => x.toLowerCase()).join(' and ')}.`, visual: null, explainVisual: null }; },
   // Mended in pass QV (reader G1C's M7): a turning car can still come on the walking person, so the first thing is a grown-up's hand and a look.
   'c1-crossing': (rng) => { const walk = randInt(rng, 0, 1) === 1; const right = walk ? 'Hold a grown-up\'s hand and look both ways' : 'Wait'; return { type: 'choice', story: walk ? 'At the crossing, the white walking person lights up.' : 'At the crossing, the red hand lights up.', prompt: walk ? 'What do you do first?' : 'What do you do?', choices: shuffle(rng, walk ? [right, 'Run across fast'] : [right, 'Walk across']), answer: right, explain: walk ? 'The white walking person means it is your turn. Hold a grown-up\'s hand, look left, right and left again, and then walk.' : 'The red hand means wait. Cars may be coming, so stay on the sidewalk.', visual: walk ? null : { kind: 'swatch', colour: 'red' }, explainVisual: null }; },
-  'c1-which-symbol': (rng) => { const c = pick(rng, [['A big old bell in Philadelphia with a crack, and the word Liberty on it', 'The Liberty Bell'], ['A tall green statue holding a torch, in the harbor of New York', 'The Statue of Liberty'], ['An old mission in San Antonio where Texans fought a famous battle', 'The Alamo'], ['Fifty stars and thirteen stripes', 'The United States flag'], ['One star, the Lone Star, with red, white and blue', 'The Texas flag']]);
-    return { type: 'choice', story: `${c[0]}.`, prompt: 'Which symbol is this?', choices: shuffle(rng, [c[1], ...shuffle(rng, ['The Liberty Bell', 'The Statue of Liberty', 'The Alamo', 'The United States flag', 'The Texas flag'].filter((x) => x !== c[1])).slice(0, 2)]), answer: c[1], explain: `${c[1]}. ${{ 'The Liberty Bell': 'It stands for freedom, and people visit it in Philadelphia.', 'The Statue of Liberty': 'It was a gift from France, and it welcomes people who come to our country.', 'The Alamo': 'People say Remember the Alamo, and it stands for Texas courage.', 'The United States flag': 'A star for each state, and a stripe for each of the first thirteen colonies.', 'The Texas flag': 'The Lone Star stands for Texas being free and staying together.' }[c[1]]}`, visual: null, explainVisual: null }; },
-  'c1-texas-symbol': (rng) => ({ type: 'choice', story: null, prompt: 'Which one is a Texas symbol?', choices: shuffle(rng, ['The Alamo', 'The Liberty Bell', 'The Statue of Liberty']), answer: 'The Alamo', explain: 'The Alamo is in San Antonio, Texas, where Texans fought a famous battle. The bell is in Philadelphia and the statue is in New York.', visual: null, explainVisual: null }),
-  'c1-symbol-where': (rng) => { const c = pick(rng, [['Where is the Liberty Bell?', 'Philadelphia', 'The Liberty Bell is in Philadelphia, where people visit it.'], ['Where does the Statue of Liberty stand?', 'In the harbor of New York', 'The Statue of Liberty stands in the harbor of New York, holding up her torch.'], ['Where is the Alamo?', 'San Antonio', 'The Alamo is an old mission in San Antonio, Texas.']]);
-    return { type: 'choice', story: null, prompt: c[0], choices: shuffle(rng, ['Philadelphia', 'In the harbor of New York', 'San Antonio']), answer: c[1], explain: c[2], visual: null, explainVisual: null }; },
-  'c1-symbol-fact': (rng) => { const c = pick(rng, [['Who gave the Statue of Liberty to our country?', ['The people of France', 'The people of Texas'], 'The people of France', 'The Statue of Liberty was a gift from the people of France, and it welcomes people who come to our country.'], ['What does the word Liberty on the bell mean?', ['Freedom', 'Loud'], 'Freedom', 'Liberty means freedom. The Liberty Bell stands for freedom.'], ['How many stars does the Texas flag have?', ['One', 'Fifty'], 'One', 'The Texas flag has one star, the Lone Star. The United States flag has fifty, one for each state.'], ['Does the Liberty Bell still ring?', ['No', 'Yes'], 'No', 'Long ago a crack grew in the Liberty Bell, so it does not ring anymore, but people keep it because it stands for freedom.']]);
-    return { type: 'choice', story: null, prompt: c[0], choices: c[1][0] === 'No' ? ['Yes', 'No'] : shuffle(rng, c[1]), answer: c[2], explain: c[3], visual: null, explainVisual: null }; },
   'c2-then-or-now': (rng) => { const c = pick(rng, CIV_THEN_NOW); return { type: 'choice', story: `${c[0]}.`, prompt: 'Is this from then or from now?', choices: ['Then', 'Now'], answer: c[1], explain: c[1] === 'Then' ? `${c[0]} is how people did it long ago.` : `${c[0]} is something people do today.`, visual: null, explainVisual: null }; },
   'c2-timeline-order': (rng) => { const born = 2010 + randInt(rng, 0, 8); const school = born + 5; const bike = school + randInt(rng, 1, 2);
     return orderQuestion(rng, 'Three events in a life.', 'Tap them in order, from earliest to latest.', [`Born in ${born}`, `Started school in ${school}`, `Learned to ride a bike in ${bike}`], `The smaller year comes first: ${born}, then ${school}, then ${bike}.`); },
@@ -57816,6 +57927,20 @@ const QTCD_WORDS = {
   'tex.mexico': ['a map with Texas and Mexico in one color', ['Mexico']], 'tex.own': ['a map with Texas in a color of its own', ['own country']], 'tex.state': ['a map with Texas and the United States in one color', ['state']],
 };
 Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QTCD_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QTCD_WORDS).map(([k, [, h]]) => [k, h])));
+// Grade 1's symbols, song and flag (pass QW, engineer XL; Stories of Texas and America, group L). More scenes of the same kind (civic), drawn by
+// QWLUI_DRAW in src/ui.jsx: the three symbols (sym), what the song tells of (song), the Texas flag with one part ringed (lone) and Chile's flag.
+Object.assign(OP4_SCENES, {
+  'sym.bell': qtcdScene('qwlBell'), 'sym.statue': qtcdScene('qwlStatue'), 'sym.eagle': qtcdScene('qwlEagle'),
+  'song.top': qtcdScene('qwlTop'), 'song.skies': qtcdScene('qwlSkies'), 'song.grain': qtcdScene('qwlGrain'), 'song.mountains': qtcdScene('qwlMountains'), 'song.plain': qtcdScene('qwlPlain'), 'song.sea': qtcdScene('qwlSea'), 'song.people': qtcdScene('qwlPeople'), 'song.coasts': qtcdScene('qwlCoasts', {}, 70),
+  'one.cl': { h: 100, back: 'plain', pieces: [{ what: 'flag', of: 'cl', at: [50, 50], w: 72 }] },
+  ...Object.fromEntries(['blue', 'white', 'red', 'star'].map((of) => [`lone.${of}`, qtcdScene('qwlPart', { of }, 70)])),
+});
+const QWL_WORDS = {
+  'sym.bell': ['the Liberty Bell', ['bell']], 'sym.statue': ['the Statue of Liberty', ['statue']], 'sym.eagle': ['a bald eagle', ['eagle']],
+  'song.top': ['a woman on a mountaintop, looking out over wide land', ['mountain|top']], 'song.skies': ['a wide blue sky over low land', ['skies|sky|window']], 'song.grain': ['a golden field bending in the wind', ['grain']], 'song.mountains': ['tall purple mountains', ['mountain']], 'song.plain': ['wide flat land with rows of fruit trees', ['plain']], 'song.sea': ['the sea with the sun shining on it', ['sea']], 'song.people': ['three people holding hands', ['people']], 'song.coasts': ['a map of our country with a star on each ocean\'s shore', ['ocean']],
+  'one.cl': ['the flag of Chile', ['Chile']], 'lone.blue': ['the Texas flag with a ring around the blue stripe', ['blue']], 'lone.white': ['the Texas flag with a ring around the white stripe', ['white']], 'lone.red': ['the Texas flag with a ring around the red stripe', ['red']], 'lone.star': ['the Texas flag with a ring around the star', ['star']],
+};
+Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QWL_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QWL_WORDS).map(([k, [, h]]) => [k, h])));
 
 // One question: o.wrong lists each wrong choice, the words that name it, and why it is wrong. The key is what the question is about, so a
 // round asks about one thing once while it can.
@@ -57830,6 +57955,170 @@ const qtcdYesNo = (rng, sets) => { const s = pick(rng, sets); const first = rng(
 const qtcdFrom = (rng, set, rows, o = {}) => { const keys = Object.keys(set); const a = pick(rng, [...new Set(rows.map((r) => r.a))]); const r = pick(rng, rows.filter((x) => x.a === a)); const others = shuffle(rng, keys.filter((k) => k !== a && !(r.skip || []).includes(k))).slice(0, (o.n || 3) - 1);
   return qtcdAsk(rng, { story: r.story, prompt: r.ask || o.ask, show: r.show, answer: set[a].c, key: `${o.key} ${r.key || a}`, explain: r.say || set[a].say, wrong: others.map((k) => [set[k].c, set[k].name || set[k].c, (r.why && r.why[k]) || set[k].why]), ...(o.sorted ? { sorted: o.sorted.filter((c) => c === set[a].c || others.some((k) => set[k].c === c)) } : {}) }); };
 const qtcdT = (t) => `civic:${t}`;
+
+// ---- Stories of Texas and America, group L (pass QW, engineer XL): the banks of What does it stand for?, A song about the land and What the Texas flag says.
+// In plain terms: a row holds a question, its one right answer and the choices that are false for that very row, each with its reason, so nothing true is
+// ever called wrong. A row names what it is about (k), and rows of two banks about one thing share the name, so a round asks about it once while it can.
+const qwlAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.sorted || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qwl ${o.k}`], explain: o.explain, visual: o.show || null, explainVisual: null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
+const qwlCivic = (t) => ({ kind: 'civic', show: t });
+// The answer first, each as likely as the next, and then a row that has it, so no answer carries a bank (rowByAnswer's idea, with these rows' own a).
+const qwlRow = (rng, rows) => { const a = pick(rng, [...new Set(rows.map((r) => r.a))]); return pick(rng, rows.filter((r) => r.a === a)); };
+const qwlTwo = (rng, set, a, no = []) => shuffle(rng, Object.keys(set).filter((k) => k !== a && !no.includes(k))).slice(0, 2);
+
+// What does the bell stand for? One wrong choice is a part of the thing you can see, and one is an idea that belongs to another symbol.
+const QWL_STANDS = [
+  { k: 'bell', a: 'Freedom', asks: [['What does the Liberty Bell stand for?', null], ['Bronwen looks at a bell with a long crack. What does it stand for?', 'sym.bell']], sees: [['A long crack', 'is a part of the bell you can see, not what it stands for.'], ['A loud ring', 'is a sound, and this bell does not ring anymore.']], ideas: ['love', 'camp'], say: 'Freedom. The word Liberty is on the bell, and liberty means freedom.' },
+  { k: 'statue', a: 'Freedom', asks: [['What does the Statue of Liberty stand for?', null], ['Bronwen sees this tall green statue. What does it stand for?', 'sym.statue']], sees: [['An island', 'is where the statue stands, not what she stands for.'], ['Something green', 'is how the statue looks, not what she stands for.']], ideas: ['love', 'camp'], say: 'Freedom. Liberty is in her name, and liberty means freedom.' },
+  { k: 'torch', a: 'Welcome', asks: [['What does the torch on the Statue of Liberty stand for?', null], ['People came on ships and saw this torch held up high. What did it seem to say?', 'sym.statue']], sees: [['Good night', 'is not it. The torch is held up to greet people.'], ['Stay away', 'is not it. People were glad to see the torch.']], ideas: ['love', 'camp'], say: 'Welcome. Many people came on ships, and the torch seemed to say welcome.' },
+  { k: 'heart', a: 'Love', asks: [['What does a heart on a card stand for?', null], ['Bronwen gives her dad a card with this on it. What does it stand for?', 'heart']], sees: [['Red paper', 'is what the heart is made of, not what it stands for.'], ['A crayon', 'is what draws the heart, not what it stands for.']], ideas: ['camp', 'welcome'], say: 'Love. Nobody can see love, but a heart on a card shows it.' },
+  { k: 'frog', a: 'The class', asks: [['A class puts a frog on its flag. What does the frog stand for?', null], ['A class made this flag. What does the frog on it stand for?', 'frog']], sees: [['A pond', 'is where a frog may live, not what this one stands for.'], ['A fly', 'is what a frog eats, not what this one stands for.']], ideas: ['love', 'freedom'], say: 'The class. The class chose the frog to stand for all of them.' },
+  { k: 'eagle', a: 'Our country', asks: [['What does the bald eagle on our country\'s seal stand for?', null], ['This is our national bird. What does it stand for?', 'sym.eagle']], sees: [['White feathers', 'are something you can see on the eagle, not what it stands for.'], ['A high nest', 'is where an eagle lives, not what it stands for.']], ideas: ['love', 'camp'], say: 'Our country. The eagle stands for our country, strong and free.' },
+  { k: 'bear', a: 'The camp', asks: [['A summer camp paints a bear on its sign. What does the bear stand for?', null], ['All the children at a camp wear a shirt with this bear. What does the bear stand for?', 'bear']], sees: [['Berries', 'are what a bear eats, not what this one stands for.'], ['Brown fur', 'is something you can see on a bear, not what this one stands for.']], ideas: ['love', 'freedom'], say: 'The camp. The bear on the sign stands for everyone at the camp.' },
+];
+const QWL_IDEAS = { love: ['Love', 'is what a heart on a card stands for.'], camp: ['A camp', 'needs a symbol the campers chose, such as a bear on their sign.'], welcome: ['Welcome', 'is what the torch on the statue stands for.'], freedom: ['Freedom', 'is what the Liberty Bell stands for.'] };
+function qwlStands(rng) { const r = qwlRow(rng, QWL_STANDS); const [prompt, show] = pick(rng, r.asks); return qwlAsk(rng, { prompt, show: !show ? null : show === 'heart' ? { kind: 'icon', name: 'heart' } : show === 'bear' ? { kind: 'pic', name: 'bear' } : qwlCivic(show), answer: r.a, wrong: [pick(rng, r.sees), QWL_IDEAS[pick(rng, r.ideas)]], k: r.k, explain: r.say }); }
+
+// A symbol here, or just the thing? Each thing is told of twice, once standing for something and once only being itself, so its name alone never tells.
+const QWL_JUST = [
+  ['bell', 'People ride a long way to stand near an old bell that cannot ring.', 'It makes them think of freedom.', 'A little bell hangs on a cat\'s collar.', 'Birds can hear the cat coming.'],
+  ['frog', 'A class paints a green frog on its flag.', 'Every child in the class waves it.', 'A green frog sits on a wet log.', 'It eats a fly and hops away.'],
+  ['eagle', 'An eagle is on our country\'s seal.', 'The seal goes on important papers.', 'An eagle catches a fish.', 'She takes it to her nest.'],
+  ['torch', 'A statue holds up a torch.', 'It seems to tell people they are welcome.', 'Long ago, a man held up a torch at night.', 'It lit up the path so he could see.'],
+  ['heart', 'Bronwen draws a heart at the end of her letter.', 'Grandma sees it and smiles.', 'A doctor listens to Bronwen\'s heart.', 'It goes thump, thump, thump.'],
+  ['bear', 'A camp puts a bear on every shirt.', 'Now everyone can tell who is from the camp.', 'A bear walks along a river.', 'It finds some berries and eats them.'],
+  ['flower', 'A garden club puts a flower on its sign.', 'People see it and think of the club.', 'A flower opens in the sun.', 'A bee lands on it.'],
+  ['fish', 'A town by a lake puts a fish on its flag.', 'The flag flies over the town hall.', 'A fish swims under a boat.', 'It hides in the weeds.'],
+];
+const QWL_STANDS_SHORT = { bell: 'freedom', frog: 'the class', eagle: 'our country', torch: 'welcome', heart: 'love', bear: 'the camp', flower: 'the garden club', fish: 'the town' };
+function qwlJust(rng) { const [k, s1, s2, j1, j2] = pick(rng, QWL_JUST); const sym = rng() < 0.5; const an = k === 'eagle' ? 'an' : 'a'; const J = `Just ${an} ${k}`; const S = 'A symbol';
+  return qwlAsk(rng, { story: sym ? `${s1} ${s2}` : `${j1} ${j2}`, prompt: `Is the ${k} a symbol here, or just ${an} ${k}?`, sorted: [S, J], answer: sym ? S : J, k: k === 'torch' ? 'torch' : k, explain: sym ? `A symbol. Here the ${k} stands for ${QWL_STANDS_SHORT[k]}.` : `Just ${an} ${k}. It does not stand for anything here.`,
+    wrong: [sym ? [J, `would mean the ${k} stands for nothing. Listen again to what people think of.`] : [S, `would mean the ${k} stands for something else, and nobody in this story uses it that way.`]] }); }
+
+// Which one is it? Clues, two at a time, over the three symbols' pictures.
+const QWL_SYMBOLS = { bell: ['The Liberty Bell', { alive: 'is made of metal, and it is not alive.', other: 'is brown, and it has a long crack in it.' }], statue: ['The Statue of Liberty', { alive: 'is made of metal, and she is not alive.', other: 'is green, and she holds up a torch.' }], eagle: ['The bald eagle', { alive: '', other: 'is a bird with a white head.' }] };
+const QWL_CLUES = [
+  { a: 'bell', c: 'It is very old. It has a long crack in it.' }, { a: 'bell', c: 'The word Liberty is on it. It cannot ring anymore.' }, { a: 'bell', c: 'People go to Philadelphia to see it. It is made of metal.' }, { a: 'bell', c: 'It once called people to come and hear the news.' },
+  { a: 'statue', c: 'It is tall and green. It holds up a torch.' }, { a: 'statue', c: 'It was a gift from the people of France.' }, { a: 'statue', c: 'It stands on an island. People ride a boat to see it.' }, { a: 'statue', c: 'People who came here on ships saw it, and it seemed to say welcome.' },
+  { a: 'eagle', c: 'It has a white head and a yellow beak.', why: 'alive' }, { a: 'eagle', c: 'It can build a nest.', why: 'alive' }, { a: 'eagle', c: 'It is on our country\'s seal. It is alive, too, and it can fly.', why: 'alive' }, { a: 'eagle', c: 'Its name has the word bald in it, but it is not bald at all.' },
+];
+function qwlClues(rng) { const r = qwlRow(rng, QWL_CLUES); return qwlAsk(rng, { story: r.c, prompt: 'Which symbol is it?', answer: `civic:sym.${r.a}`, k: r.a, explain: `${QWL_SYMBOLS[r.a][0]}. It ${r.a === 'bell' ? 'is an old bell with the word Liberty on it' : r.a === 'statue' ? 'is a tall statue on an island in New York Harbor' : 'is our national bird'}.`,
+  wrong: Object.keys(QWL_SYMBOLS).filter((x) => x !== r.a).map((x) => [`civic:sym.${x}`, QWL_SYMBOLS[x][1][r.why || 'other'], QWL_SYMBOLS[x][0]]) }); }
+
+// What the lesson told of the three symbols: where, who, what and why.
+const QWL_FACTS = [
+  { k: 'bell', q: 'Which city is the Liberty Bell in?', a: 'Philadelphia', w: [['New York', 'has the Statue of Liberty in its harbor.'], ['Austin', 'is the capital of Texas, and this bell is far from Texas.']], e: 'Philadelphia. People go there to see the bell.' },
+  { k: 'bell', q: 'Why does the Liberty Bell not ring anymore?', a: 'It has a crack', w: [['It is made of wood', 'is not so. The bell is made of metal.'], ['Nobody can find it', 'is not so. Many people go to see it.']], e: 'It has a crack. The crack grew, and then the bell could not ring.' },
+  { k: 'bell', q: 'What does the word liberty mean?', a: 'Freedom', w: [['Loud', 'is what a bell can be, not what liberty means.'], ['Old', 'is what the bell is, not what liberty means.']], e: 'Freedom. Liberty and freedom mean the same thing.' },
+  { k: 'statue', q: 'Where does the Statue of Liberty stand?', a: 'On an island in New York Harbor', w: [['On a hill in Philadelphia', 'is not it. Philadelphia has the Liberty Bell.'], ['On a farm in Texas', 'is not it. She stands with water all around her.']], e: 'On an island in New York Harbor. People ride a boat to see her.' },
+  { k: 'statue', q: 'Who gave the Statue of Liberty to our country?', a: 'The people of France', w: [['The people of Texas', 'live in our country, and this gift came from far away.'], ['A king', 'is one person, and many people gave this gift.']], e: 'The people of France. She was a gift from their country to ours.' },
+  { k: 'torch', q: 'What does the Statue of Liberty hold up high?', a: 'A torch', w: [['A bell', 'is another symbol, and it hangs in Philadelphia.'], ['A flag', 'is not in her hand. She holds up a light.']], e: 'A torch. It is a light that seemed to say welcome.' },
+  { k: 'eagle', q: 'Which bird is our national bird?', a: 'The bald eagle', w: [['The duck', 'is not our national bird. Think of a white head.'], ['The owl', 'is not our national bird. Think of a white head.']], e: 'The bald eagle. It stands for our country, strong and free.' },
+  { k: 'eagle', q: 'What is on a bald eagle\'s head?', a: 'White feathers', w: [['Nothing at all', 'is not so. Its name says bald, but its head is covered.'], ['A gold crown', 'is for a king, not for a bird.']], e: 'White feathers. The word bald comes from an old word for white.' },
+  { k: 'free', q: 'What does independence mean?', a: 'A country rules itself', w: [['A country has a bell', 'is not it. Many countries have bells.'], ['A country is very old', 'is not it. A new country can be independent too.']], e: 'A country rules itself. Nobody in another country tells it what to do.' },
+];
+function qwlFacts(rng) { const k = pick(rng, [...new Set(QWL_FACTS.map((r) => r.k))]); const r = pick(rng, QWL_FACTS.filter((x) => x.k === k)); return qwlAsk(rng, { prompt: r.q, answer: r.a, wrong: r.w, k: r.k, explain: r.e }); }
+
+// Choose a symbol for somebody: the picture that makes people think of them. Each picture is the answer of a row of its own.
+const QWL_PICKS = { flower: ['garden club', 'The club grows roses and beans.', 'flowers grow in a garden'], book: ['reading club', 'The children read together after school.', 'people read books'], note: ['singing club', 'The children sing in the hall on Friday.', 'music is what they make'], boat: ['sailing club', 'The club goes out on the lake with a grown-up.', 'boats go out on the water'],
+  tree: ['forest camp', 'The campers walk in the woods.', 'the woods are full of trees'], cake: ['baking club', 'The club bakes with a grown-up on Saturday.', 'cake is something they bake'], moon: ['night sky club', 'The club looks up after dark.', 'the moon shines at night'], snow: ['winter club', 'The club goes out to play on cold days.', 'snow falls in winter'], drum: ['marching band', 'The band plays loud beats down the street.', 'a drum keeps the beat'], pencil: ['drawing club', 'The children draw pictures of their pets.', 'they draw with pencils'] };
+const QWL_PICKS_CLASH = { flower: ['tree'], tree: ['flower'], note: ['drum'], drum: ['note'], book: ['pencil'], pencil: ['book'] };
+function qwlPick(rng) { const a = pick(rng, Object.keys(QWL_PICKS)); const [club, story, why] = QWL_PICKS[a]; return qwlAsk(rng, { story: `A ${club} wants a symbol for its sign. ${story}`, prompt: `Which picture would make people think of the ${club}?`, answer: `icon:${a}`, k: `pick ${a}`, explain: `The ${a}. It makes people think of the ${club}, because ${why}.`,
+  wrong: qwlTwo(rng, QWL_PICKS, a, QWL_PICKS_CLASH[a]).map((x) => [`icon:${x}`, `would make people think of ${QWL_PICKS[x][0] === 'forest camp' ? 'a forest camp' : `a ${QWL_PICKS[x][0]}`}.`, `The ${x}`]) }); }
+
+// ---- A song about the land. The song's words with the picture they paint.
+const QWL_SONG = {
+  skies: { words: 'spacious skies', tile: 'song.skies', name: 'This wide sky', why: 'is about lots of open sky.', means: ['O beautiful for spacious skies', 'spacious skies', 'lots and lots of open sky'] },
+  grain: { words: 'amber waves of grain', tile: 'song.grain', name: 'This golden field', why: 'is about wheat bending in the wind.', means: ['For amber waves of grain', 'amber waves of grain', 'golden wheat that bends in the wind'] },
+  mountains: { words: 'purple mountain majesties', tile: 'song.mountains', name: 'These tall mountains', why: 'are for the words about something tall and grand.', means: ['For purple mountain majesties', 'purple mountain majesties', 'high, far-off land that looks grand'] },
+  plain: { words: 'the fruited plain', tile: 'song.plain', name: 'This flat land', why: 'is for the words about flat land where good things grow.', means: ['Above the fruited plain', 'the fruited plain', 'wide, flat land where good things grow'] },
+  sea: { words: 'shining sea', tile: 'song.sea', name: 'This water', why: 'is for the words about the ocean.', means: ['From sea to shining sea', 'shining sea', 'the ocean with light on it'] },
+};
+const QWL_SONG_CLASH = { mountains: ['plain'], plain: ['mountains', 'grain'], grain: ['plain'] };   // the plain can have mountains near it, and a field of grain is flat land where good things grow
+function qwlSongPicture(rng) { const a = pick(rng, Object.keys(QWL_SONG)); const i = randInt(rng, 0, 2); const m = QWL_SONG[a].means[i]; return qwlAsk(rng, { story: i === 2 ? `One part of the song is about ${m}.` : i ? `The song says, ${m}.` : `The song says, ${m}.`, prompt: i === 2 ? 'Which picture goes with that part?' : 'Which picture goes with the words?', answer: `civic:${QWL_SONG[a].tile}`, k: `song ${a}`, explain: `The words are ${QWL_SONG[a].words}, and this picture shows ${{ skies: 'a big, open sky', grain: 'golden grain bending in the wind', mountains: 'tall purple mountains', plain: 'flat land full of good things growing', sea: 'the sun shining on the sea' }[a]}.`,
+  wrong: qwlTwo(rng, QWL_SONG, a, QWL_SONG_CLASH[a]).map((x) => [`civic:${QWL_SONG[x].tile}`, QWL_SONG[x].why, QWL_SONG[x].name]) }); }
+// What does the word mean? A meaning that could be true of two words is never dealt against either.
+const QWL_MEANS = {
+  spacious: { q: ['The song says, spacious skies.', 'What does spacious mean?'], a: 'Wide open', b: 'spacious', no: ['plain', 'across'], k: 'song skies' }, amber: { q: ['The song says, amber waves of grain.', 'What color is amber?'], a: 'Deep gold', b: 'amber', k: 'song grain' }, waves: { q: ['The song says, waves of grain.', 'What makes the waves?'], a: 'Wind in the tall grain', b: 'waves of grain', no: ['sea'], k: 'song grain' },
+  majesties: { q: ['The song says, purple mountain majesties.', 'What does majesties tell about the mountains?'], a: 'They look grand', b: 'majesties', k: 'song mountains' }, plain: { q: ['The song says, above the fruited plain.', 'What is a plain?'], a: 'Wide, flat land', b: 'plain', no: ['spacious', 'fruited', 'across'], k: 'song plain' }, fruited: { q: ['The song says, the fruited plain.', 'What does fruited mean?'], a: 'Full of good things growing', b: 'fruited', no: ['plain', 'waves'], k: 'song plain' },
+  brotherhood: { q: ['The song says, crown thy good with brotherhood.', 'What does brotherhood mean?'], a: 'People caring for each other', b: 'brotherhood', k: 'song people' }, thee: { q: ['The song says, God shed His grace on thee.', 'What does thee mean?'], a: 'You', b: 'thee', k: 'song thee' }, across: { q: ['The song says, from sea to shining sea.', 'How far does that go?'], a: 'All the way across our country', b: 'from sea to shining sea', no: ['spacious', 'plain'], k: 'song sea' },
+};
+function qwlSongMean(rng) { const k = pick(rng, Object.keys(QWL_MEANS)); const r = QWL_MEANS[k]; return qwlAsk(rng, { story: r.q[0], prompt: r.q[1], answer: r.a, k: r.k, explain: { spacious: 'Wide open. Spacious skies have lots and lots of room.', amber: 'Deep gold. The grain looks golden in the sun.', waves: 'Wind in the tall grain. The grain bends and rises, like waves on the sea.', majesties: 'They look grand, like a king or a queen.', plain: 'Wide, flat land. You can see a long way on a plain.', fruited: 'Full of good things growing. The song is glad for all that food.', brotherhood: 'People caring for each other. They act like one good family.', thee: 'You. Thee is an old word, and here it means America.', across: 'All the way across our country. It has an ocean on each side.' }[k],
+  wrong: qwlTwo(rng, QWL_MEANS, k, r.no || []).map((x) => [QWL_MEANS[x].a, `tells about other words in the song. Those words are ${QWL_MEANS[x].b}.`]) }); }
+// Which words come next? The verse in order, each part cut in two; the other choices are ends of other lines.
+export const QWL_VERSE = [['O beautiful for', 'spacious skies', 'skies'], ['For amber', 'waves of grain', 'grain'], ['For purple', 'mountain majesties', 'mountains'], ['Above the', 'fruited plain', 'plain'], ['God shed His', 'grace on thee', 'thee'], ['And crown thy good', 'with brotherhood', 'people'], ['From sea', 'to shining sea', 'sea']];
+const QWL_NEXT_LINE = [['O beautiful for spacious skies', 'For amber waves of grain', 'skies'], ['For amber waves of grain', 'For purple mountain majesties', 'grain'], ['For purple mountain majesties', 'Above the fruited plain', 'mountains'], ['And crown thy good with brotherhood', 'From sea to shining sea', 'people']];
+function qwlSongNext(rng) { const line = rng() < 0.36; const rows = line ? QWL_NEXT_LINE : QWL_VERSE; const r = pick(rng, rows); const ends = rows.filter((x) => x !== r && x[1] !== r[0]); return qwlAsk(rng, { story: `The song says, ${r[0]}.`, prompt: 'Which words come next?', answer: r[1], k: `song ${r[2]}`, explain: line ? `The song says, ${r[0]}, and then, ${r[1].charAt(0).toLowerCase()}${r[1].slice(1)}.` : `The song says, ${r[0]} ${r[1]}.`,
+  wrong: shuffle(rng, ends).slice(0, 2).map((x) => [x[1], line ? `comes right after another line, ${x[0]}.` : `comes after the words ${x[0].charAt(0) === 'O' ? x[0] : x[0].charAt(0) === 'G' ? x[0] : x[0].charAt(0).toLowerCase() + x[0].slice(1)}.`]) }); }
+// Somebody sees something today: which words of the song fit it?
+const QWL_FIT = [
+  ['skies', 'Osgood lies on his back in the grass. There is so much blue above him, and not one cloud.'], ['skies', 'On top of a hill, Osgood looks up. The air goes on and on, with room for a thousand birds.'],
+  ['grain', 'Osgood rides past a farm. The wheat is golden, and the wind pushes it down and up again.'], ['grain', 'Wind blows over a farm field, and the tall golden stalks bend one after another.'],
+  ['mountains', 'Far away, Osgood sees tall peaks with snow on top. They look grand in the evening light.'], ['mountains', 'The road goes up and up. Osgood sees rocky tops higher than the clouds.'],
+  ['plain', 'The land is flat as a table. Osgood sees rows of peach trees, and beans and corn.'], ['plain', 'Osgood stands on flat ground. Apples and pears hang on the trees all around him.'],
+  ['sea', 'Osgood stands on a beach with his aunt. The sun makes the water sparkle.'], ['sea', 'From a big ship, Osgood sees bright water on every side.'],
+  ['people', 'A storm knocks down a fence, and all the neighbors come to help fix it.'], ['people', 'A new family moves in, and everyone on the street brings them supper.'],
+];
+const QWL_FIT_WHY = { skies: ['Spacious skies', 'are words about the sky.'], grain: ['Amber waves of grain', 'are words about golden wheat in the wind.'], mountains: ['Purple mountain majesties', 'are words about high, rocky land.'], plain: ['The fruited plain', 'are words about flat land where good things grow.'], sea: ['Shining sea', 'are words about the ocean.'], people: ['Brotherhood', 'is a word about people caring for each other.'] };
+function qwlSongFit(rng) { const a = pick(rng, Object.keys(QWL_FIT_WHY)); const [, story] = pick(rng, QWL_FIT.filter(([k]) => k === a)); const no = { skies: ['mountains', 'sea'], sea: ['skies'], mountains: ['plain', 'skies'], plain: ['mountains', 'grain', 'skies'], grain: ['plain', 'skies'] }[a] || []; return qwlAsk(rng, { story, prompt: 'Which words of the song fit?', answer: QWL_FIT_WHY[a][0], k: `song ${a}`,
+  explain: `${QWL_FIT_WHY[a][0]}. ${a === 'people' ? 'It is a word' : 'These are words'} about ${{ skies: 'wide open sky', grain: 'golden grain that bends like waves', mountains: 'mountains that look grand', plain: 'flat land full of good things growing', sea: 'water with the sun on it', people: 'people who care for each other like a family' }[a]}.`, wrong: qwlTwo(rng, QWL_FIT_WHY, a, no).map((x) => QWL_FIT_WHY[x]) }); }
+// Katharine Lee Bates and her song.
+const QWL_BATES = [
+  { k: 'who', q: 'Who wrote the words of America the Beautiful?', a: 'Katharine Lee Bates', w: [['Samuel Ward', 'made the tune, not the words.'], ['George Washington', 'was our first president, and he lived long before this song.']], e: 'Katharine Lee Bates. She was a teacher who wrote poems.' },
+  { k: 'tune', q: 'Who made the tune of America the Beautiful, the part you can hum?', a: 'Samuel Ward', w: [['Katharine Lee Bates', 'wrote the words, not the tune.'], ['George Washington', 'was our first president, and he lived long before this song.']], e: 'Samuel Ward. His tune and her words became one song.' },
+  { k: 'where', q: 'Where was Katharine when she saw such wide land?', a: 'On top of a mountain', w: [['On a ship at sea', 'is not it. She said the land looked like a sea.'], ['In a city street', 'is not it. Tall buildings would hide the land.']], e: 'On top of a mountain in Colorado. From there she could see a long, long way.' },
+  { k: 'first', q: 'What were Katharine\'s words before they were a song?', a: 'A poem', w: [['A map', 'shows places, and her words told what she saw.'], ['A play', 'has people acting parts, and she wrote no parts.']], e: 'A poem. Later, people sang it.' },
+  { k: 'about', q: 'What is America the Beautiful about?', a: 'Our land and its people', w: [['A lost bell', 'is not in this song at all.'], ['A birthday party', 'is not in this song at all.']], e: 'Our land and its people. It has skies, grain, mountains and brotherhood in it.' },
+  { k: 'how', q: 'How did Katharine know what to put in her song?', a: 'She looked at the land', w: [['She asked a king', 'is not it. No king is in her story.'], ['She found it in a cave', 'is not it. She was up high, in the open air.']], e: 'She looked at the land and wrote down what she saw.' },
+  { k: 'wish', q: 'What is Katharine\'s wish at the end of the first part of the song?', a: 'That people care for each other', w: [['That it would snow', 'is not in the song.'], ['That everyone would move away', 'is not it. She was glad for our country.']], e: 'That people care for each other. Her word for it is brotherhood.' },
+  { k: 'ride', q: 'How did Katharine get to the top of the mountain?', a: 'In a wagon', w: [['In an airplane', 'is not it. There were no airplanes yet in 1893.'], ['On a boat', 'is for water, and she went up a mountain.']], e: 'In a wagon. It was 1893, and it was a long way up.' },
+];
+function qwlBates(rng) { const r = pick(rng, QWL_BATES); return qwlAsk(rng, { prompt: r.q, answer: r.a, wrong: r.w, k: `bates ${r.k}`, explain: r.e }); }
+// Say what you see: the line that tells about this place. Every line is the answer of its own place.
+const QWL_WRITE = {
+  snow: ['It is cold today. Snow fell on the houses all night long.', 'White roofs, soft and still', 'a cold white morning'], lake: ['Osgood is by a lake with his aunt. The sun is just coming up.', 'Pink light on quiet water', 'a lake at sunrise'], city: ['Osgood is high up in the city at night. He sees building after building.', 'A thousand windows, all aglow', 'a city at night'], fall: ['It is October. The wind shakes a tall maple tree.', 'Red leaves dancing down', 'a tree in the fall'],
+  desert: ['Osgood stops in the desert. It is hot, and hardly anything grows.', 'Dry sand and one tall cactus', 'a desert'], rain: ['Osgood stands at the window. The garden is getting wet.', 'Drip, drop, on every green leaf', 'a rainy garden'], beach: ['Osgood walks along the beach with his aunt. Birds fly over the sea.', 'Gulls that call above the foam', 'a beach'], farm: ['Osgood wakes up on a farm. It is early, and an animal is making noise.', 'A rooster sings to the barn', 'a farm in the morning'],
+};
+function qwlWrite(rng) { const a = pick(rng, Object.keys(QWL_WRITE)); return qwlAsk(rng, { story: QWL_WRITE[a][0], prompt: 'Which line tells what he sees or hears?', answer: QWL_WRITE[a][1], k: `write ${a}`, explain: `That line is about ${QWL_WRITE[a][2]}, and that is where Osgood is.`, wrong: qwlTwo(rng, QWL_WRITE, a).map((x) => [QWL_WRITE[x][1], `is a line about ${QWL_WRITE[x][2]}.`]) }); }
+
+// ---- What the Texas flag says. Four parts and what each stands for, asked both ways.
+const QWL_PARTS = {
+  blue: { part: 'The blue stripe', stands: 'Being loyal', about: 'sticking by your friends', color: 'Blue, for loyal' }, white: { part: 'The white stripe', stands: 'Being pure', about: 'being clean and good, with nothing bad mixed in', color: 'White, for pure' },
+  red: { part: 'The red stripe', stands: 'Being brave', about: 'doing the right thing even when you are scared', color: 'Red, for brave' }, star: { part: 'The star', stands: 'Texas, free and together', about: 'Texans standing together as one' },
+};
+const QWL_PART_IS = { blue: 'the blue stripe', white: 'the white stripe', red: 'the red stripe', star: 'the Lone Star' };
+function qwlLoneMean(rng) { const a = pick(rng, Object.keys(QWL_PARTS)); const seen = rng() < 0.5; return qwlAsk(rng, { prompt: seen ? 'What does this part of the Texas flag stand for?' : `What does ${QWL_PART_IS[a]} on the Texas flag stand for?`, show: seen ? qwlCivic(`lone.${a}`) : null, answer: QWL_PARTS[a].stands, k: `lone ${a}`, explain: `${QWL_PARTS[a].stands}. That is what ${QWL_PART_IS[a]} stands for.`, wrong: qwlTwo(rng, QWL_PARTS, a).map((x) => [QWL_PARTS[x].stands, `is what ${QWL_PART_IS[x]} stands for.`]) }); }
+function qwlLonePart(rng) { const a = pick(rng, Object.keys(QWL_PARTS)); const plain = rng() < 0.5; return qwlAsk(rng, { prompt: plain ? `Which part of the Texas flag is about ${QWL_PARTS[a].about}?` : a === 'star' ? 'Which part of the Texas flag stands for Texas, free and together?' : `Which part of the Texas flag stands for being ${{ blue: 'loyal', white: 'pure', red: 'brave' }[a]}?`, answer: QWL_PARTS[a].part, k: `lone ${a}`, explain: `${QWL_PARTS[a].part}. It stands for ${a === 'star' ? 'Texas, free and together' : `being ${{ blue: 'loyal', white: 'pure', red: 'brave' }[a]}`}.`, wrong: qwlTwo(rng, QWL_PARTS, a).map((x) => [QWL_PARTS[x].part, x === 'star' ? 'stands for Texas, free and together.' : `stands for being ${{ blue: 'loyal', white: 'pure', red: 'brave' }[x]}.`]) }); }
+// Which color fits the story? Each story was read against all three words, and only one is told of in it.
+const QWL_LONE_STORY = [
+  ['blue', 'Wendeline\'s friend is sick at home. Wendeline saves her a seat every day until she comes back.'], ['blue', 'A dog waits by the gate for her girl after school, every single day.'], ['blue', 'Grandpa\'s team has lost all year. He still wears its cap and cheers for it.'], ['blue', 'Two friends made a promise to help each other, and they are still doing it many years later.'],
+  ['white', 'Water comes up from a clean spring. Nothing dirty is mixed in it.'], ['white', 'A bowl of honey has nothing in it but honey.'], ['white', 'Wendeline tells just what happened. She does not mix in one made-up thing.'], ['white', 'New snow covers the field, and there is not a speck of mud in it.'],
+  ['red', 'A firefighter walks into the smoke to help someone get out.'], ['red', 'Wendeline is scared of the dentist. She opens her mouth wide anyway.'], ['red', 'A boy\'s voice shakes, but he tells the class what he thinks.'], ['red', 'Wendeline is scared of the dark. She goes down the hall to get her baby brother\'s blanket anyway.'],
+];
+const QWL_FITS = { blue: ['is for sticking by someone for a long time.', 'being loyal'], white: ['is for something clean and good, with nothing bad mixed in.', 'being pure'], red: ['is for doing something scary because it is right.', 'being brave'] };
+function qwlLoneStory(rng) { const a = pick(rng, ['blue', 'white', 'red']); const [, story] = pick(rng, QWL_LONE_STORY.filter(([k]) => k === a)); return qwlAsk(rng, { story, prompt: 'Which color of the Texas flag fits the story?', answer: QWL_PARTS[a].color, k: `lone ${a}`, explain: `${QWL_PARTS[a].color}. This story is about ${QWL_FITS[a][1]}.`, wrong: ['blue', 'white', 'red'].filter((x) => x !== a).map((x) => [QWL_PARTS[x].color, QWL_FITS[x][0]]) }); }
+// Which flag? The Texas flag beside two real flags: the United States', and Chile's, which has one star too.
+const QWL_FLAG = { tx: 'The Texas flag', us: 'The United States flag', cl: 'The flag of Chile' };
+const QWL_WHICH = [
+  { a: 'tx', q: 'Which flag is the Texas flag?', w: { us: 'has a star for every state.', cl: 'has one star too, but its blue is only a small square.' } }, { a: 'tx', q: 'Which flag has blue all the way down one side?', w: { us: 'has its blue in one corner.', cl: 'has its blue in one corner.' } }, { a: 'tx', q: 'Which flag stands for Texas, free and together?', w: { us: 'stands for our whole country.', cl: 'stands for a country in South America.' } }, { a: 'tx', q: 'Which flag\'s star is called the Lone Star?', w: { us: 'has many stars, so none is alone.', cl: 'has one star, but it stands for another country.' } },
+  { a: 'us', q: 'Which flag has a star for every state?', w: { tx: 'has one star, and it is all about Texas.', cl: 'has one star, and it is from another country.' } }, { a: 'us', q: 'Which flag stands for our whole country?', w: { tx: 'stands for one state.', cl: 'stands for a country in South America.' } }, { a: 'us', q: 'Which flag has many, many stars?', w: { tx: 'has just one star.', cl: 'has just one star.' } },
+  { a: 'cl', q: 'Which flag is from Chile, a country in South America?', w: { tx: 'is from Texas. Its blue goes all the way down.', us: 'is from our own country.' } }, { a: 'cl', q: 'Which flag has just one star, in a small blue square?', w: { tx: 'has one star, but its blue goes all the way down.', us: 'has many stars in its blue corner.' } }, { a: 'cl', q: 'Which flag looks a little like the Texas flag but is from another country?', w: { tx: 'is the Texas flag itself.', us: 'is from our own country.' } },
+];
+function qwlLoneWhich(rng) { const r = qwlRow(rng, QWL_WHICH); return qwlAsk(rng, { prompt: r.q, answer: `civic:one.${r.a}`, k: `flag ${r.a}`, explain: `${QWL_FLAG[r.a]}. ${{ tx: 'It has one star, and its blue goes all the way down one side.', us: 'It has a star for each state.', cl: 'It has one star in a small blue square.' }[r.a]}`, wrong: ['tx', 'us', 'cl'].filter((x) => x !== r.a).map((x) => [`civic:one.${x}`, r.w[x], QWL_FLAG[x]]) }); }
+// Which song? Names only: Deep in the Heart of Texas (1941) is taken to be under copyright, so none of its words or notes is here.
+const QWL_SONGS = { texas: ['Deep in the Heart of Texas', 'is about one state.'], land: ['America the Beautiful', 'is about our whole country.'], day: ['A birthday song', 'is for somebody\'s birthday.'] };
+const QWL_SONG_STORY = [
+  ['texas', 'Wendeline\'s class wants to sing about their own state.'], ['texas', 'A family moves far away, and they miss the Lone Star State.'], ['texas', 'At a ball game in Houston, people clap along to a song about their state.'],
+  ['land', 'People want a song about all fifty states together.'], ['land', 'Wendeline wants a song about grain, mountains and the shining sea.'], ['land', 'It is July 4, and a town wants a song about our whole country.'],
+  ['day', 'Wendeline turns seven today, and there is a cake on the table.'], ['day', 'Grandma is one year older today, and everyone wants to sing to her.'], ['day', 'The candles are lit, and it is time to sing and make a wish.'],
+];
+function qwlLoneSong(rng) { const a = pick(rng, Object.keys(QWL_SONGS)); const [, story] = pick(rng, QWL_SONG_STORY.filter(([k]) => k === a)); return qwlAsk(rng, { story, prompt: 'Which song fits?', answer: QWL_SONGS[a][0], k: `sung ${a}`, explain: `${QWL_SONGS[a][0]}. ${{ texas: 'It is a song about Texas.', land: 'It is a song about our whole country.', day: 'It is a song for a birthday.' }[a]}`, wrong: Object.keys(QWL_SONGS).filter((x) => x !== a).map((x) => QWL_SONGS[x]) }); }
+
+Object.assign(GENERATORS, {
+  'qwl-sym-stands': (rng) => qwlStands(rng), 'qwl-sym-just': (rng) => qwlJust(rng), 'qwl-sym-clues': (rng) => qwlClues(rng), 'qwl-sym-facts': (rng) => qwlFacts(rng), 'qwl-sym-pick': (rng) => qwlPick(rng),
+  'qwl-song-picture': (rng) => qwlSongPicture(rng), 'qwl-song-mean': (rng) => qwlSongMean(rng), 'qwl-song-next': (rng) => qwlSongNext(rng), 'qwl-song-fit': (rng) => qwlSongFit(rng), 'qwl-song-bates': (rng) => qwlBates(rng), 'qwl-song-write': (rng) => qwlWrite(rng),
+  'qwl-lone-mean': (rng) => qwlLoneMean(rng), 'qwl-lone-part': (rng) => qwlLonePart(rng), 'qwl-lone-story': (rng) => qwlLoneStory(rng), 'qwl-lone-which': (rng) => qwlLoneWhich(rng), 'qwl-lone-song': (rng) => qwlLoneSong(rng),
+});
 
 // ---- Our two flags and what they stand for.
 const QTCD_STANDS = {
@@ -95269,7 +95558,7 @@ export function makeCoursesEnabledEvent(courseIds, at) {
 // Courses that began inside another one (pass QV, joiner JV4, at the lead's word). Adding and subtracting to 20 was four lessons of Numbers to 120
 // until pass QV. A student assigned Numbers to 120 before then was assigned those lessons too, so they stay in view: the record is read as holding
 // both courses, and nothing is written into it. A course split later adds its row here, and the rules test holds what each kind of student sees.
-export const COURSE_SPLITS = [{ from: 'numbers-1', to: 'adding-1' }];
+export const COURSE_SPLITS = [{ from: 'numbers-1', to: 'adding-1' }, { from: 'civics-1', to: 'history-1' }];   // civics-1 gave its symbols lesson to history-1 in pass QW
 // The courses one setting assigns: the ones it names, and beside each that has since become two, its other half, unless the setting says without.
 function coursesOfSetting(e) {
   return e.courseIds.filter((id) => getCourse(id)).flatMap((id) => [id, ...COURSE_SPLITS.filter((s) => s.from === id && !e.courseIds.includes(s.to) && !(e.without || []).includes(s.to)).map((s) => s.to)]);
@@ -96875,6 +97164,7 @@ export const COURSE_GAMES = {
   'science-1': ['balance-ten'],
   'civics-k': ['sort-size'],
   'civics-1': ['path-goods'],
+  'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
   'civics-2': ['jump-differences'],
   'music-1': ['maze-big'],
   'music-4': ['pairs-music'],

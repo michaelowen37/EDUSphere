@@ -214,6 +214,9 @@ const READ_FROM_PICTURE = {
   'g1-between': ['a number line whose numbers the child reads'], 'g6-opposite': ['a number line whose numbers the child reads'],
   'ol1-farther-right': ['a number line whose numbers and points the child reads'], 'ol1-count-on': ['a number line the child counts along'],
   'ol1-greater-of-two': ['a number line whose points the child compares'], 'g6-temperature': ['a thermometer whose scale the child reads'],
+  // Grade 1 reads a scale to answer (pass QV, the screen read): every number of the ruler or of the graph's side is printed, the answer's among them.
+  'qve4-read': ['a ruler whose numbers the child reads'], 'qve4-spaces': ['a ruler whose spaces the child counts'], 'qve10-read-bar': ['a bar graph whose numbers the child reads'],
+  'qve10-one-more-bar': ['a bar graph whose bar goes up one'], 'qve10-bar-more': ['a bar graph whose bars the child compares'], 'qve10-bar-all': ['a bar graph whose bars the child adds'],
   'g7-what-percent': ['the two counts the percent is worked out from, when both are 50 of 100', (q) => q.visual.a === q.visual.b],
   'g7-percent-of': ['the grid\'s own hundred, when the answer is 100 (25% of 400)', (q) => q.answer === '100'],
 };

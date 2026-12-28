@@ -17477,6 +17477,10 @@ export const COLOR_PAGES = {
   'why-they-did-it': ['D516', 'A pair of rain boots standing in a big puddle, an open umbrella with stripes beside them, a puppy with a wrapped box and a bow on the grass, a fence with a bird on it and a big smiling sun with rays, drawn as an outline to color'],
   'guess-check-change': ['D517', 'A frog in a hat driving a bus down a road, a goat waving from a window, a tall ladder leaning on a hill and a big round moon with stars around it, drawn as an outline to color'],
   'what-it-teaches': ['D518', 'A little tugboat pushing a giant ship into a harbor, a mouse in a life vest standing on the tugboat, a lion looking down from the rail of the ship, waves, two gulls and a lighthouse on a hill, drawn as an outline to color'],
+  'two-words-in-one': ['D540', 'A snowman in a raincoat beside a mailbox, a beehive in a leafy tree, and a backpack and a flashlight on a picnic blanket'],
+  'one-or-more': ['D541', 'Three foxes in three boxes on a hill, one goat beside two trees, and four crabs walking along a shore below'],
+  'now-or-done': ['D560', 'A duck painting a picket fence halfway along, a frog filling a bucket at a pump, and a cat resting on a finished stone wall'],
+  'every-beat-has-a-vowel': ['D561', 'A rabbit with a basket of mittens beside a big pumpkin, a robot in a helmet, and a cactus in a pot on a garden wall'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

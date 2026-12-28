@@ -2678,8 +2678,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     "| **What pass OJ learned (Claude's, from the build, the reads and the report-file trial):**"];   // the learned row since the final read's M4
   const ANSWER = '- Q156. Answered in pass OJ (Mikey: "Yes to the Fable read"';
   // The line as pass PP left it, at Mikey's words of December 24 on models (a reader of its own, on Fable through pass PP and on Opus since); its
-  // words until then are in docs/CLAUDE-HISTORY.md, held by pass QQ's block at the end of this file.
-  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Fable through pass PP, on Opus since, by the model map below) reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.";
+  // words until then are in docs/CLAUDE-HISTORY.md, held by pass QQ's block at the end of this file. Pass QV changed it at his word of December 28,
+  // 2026 (Opus, and before any engineer); its pass QR words are in docs/CLAUDE-HISTORY.md's pass QV block.
+  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Opus, at his word of December 28, 2026) reads those sections whole at each pass's start, before any engineer, and returns the rows that bind the pass, which the lead reads.";
   const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
   const DIGESTS = { [qName]: '22517652', [mName]: '27520174', [kName]: 'ab2a8981', [iName]: 'e4ed4c2f', [cName]: '17adce4d' };
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };

@@ -20976,7 +20976,7 @@ function GRADE1_READING_MODULES() { return [
       example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Where is the cat?' }, b: { kind: 'print', text: 'The cat is on the box.' }, caption: 'The question\'s words, the cat and is, turned around, start the answer.' },
       pictures: [{ serial: 'P489', alt: 'A boy writing his answer at a desk while his aunt points to a cat asleep on a chair', step: 0 }],
       script: [
-        { say: 'Somebody asks you, Where is the cat? You could say it out loud, or you could write your answer.', show: { kind: 'jot', show: 'at.cat.on.box' } },
+        { say: 'The cat is on the box. Somebody asks you, Where is the cat? You could say your answer out loud, or you could write it.', show: { kind: 'jot', show: 'at.cat.on.box' } },
         { say: 'An answer can be just one word. Who is on the box? Cat! One word is quick to write.', show: { kind: 'trace', text: 'cat', word: true } },
         { say: 'Or an answer can be a whole sentence. The cat is on the box. Now anybody can understand it, even somebody who never heard the question.', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.cat.on.box', size: 150 }, b: { kind: 'print', text: 'The cat is on the box.' } } },
         { say: 'Here is a trick. The question lends you its words! Where is the cat? Take the cat and is, turn them around, and you have a start. The cat is.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Where is the cat?' }, b: { kind: 'print', text: 'The cat is' } } },

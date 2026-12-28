@@ -1548,8 +1548,10 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   for (const b of prekBanks) for (let s = 1; s <= 60; s++) { let q; try { q = L.generateQuestion(b, s); } catch (e) { continue; } walk([q.visual, q.explainVisual, q.choices], b); }
   // One thing on another (pass QV, r1: hen~on-hill) is drawn by QVR1Scene from its two names, so its holder must stand on QVR1_TOPS' list.
   const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~(?:on|by)-([a-z]+)$/.exec(name); return !!m && holders.has(m[1]); };
-  const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name) && !(kind === 'icon' && onOne(name))).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');
-  const missing = [...new Set(undrawn(named))]; const plant = undrawn([['icon', 'crayon~melted', 'plant']]).length === 1;
+  // Three of one thing (pass QV, r7: dish~three) is drawn by QVR7Three from the thing's own drawing, so the thing must be drawn: an icon of IconPic's, or the fox.
+  const threeOf = (name) => { const m = /^([a-z]+)~three$/.exec(name); return !!m && /function QVR7Three/.test(ui) && (m[1] === 'fox' || new RegExp(`(?:^|[\\s{,])${m[1]}: [<(]`, 'm').test(ui)); };
+  const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name) && !(kind === 'icon' && (onOne(name) || threeOf(name)))).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');
+  const missing = [...new Set(undrawn(named))]; const plant = undrawn([['icon', 'crayon~melted', 'plant'], ['icon', 'zeppelin~three', 'plant'], ['icon', 'dish~three', 'plant']]).length === 2;
   ok('every look a lesson line or a pre-K question names is drawn: an icon\'s in ICON_LOOKS, a drawn animal\'s in StudentPicture\'s faces (pass MW, round two\'s code read; ' + named.length + ' named, ' + iconLooks.size + ' icon looks and ' + faceLooks.size + ' animal looks drawn; near miss caught)', named.length >= 10 && iconLooks.size >= 4 && faceLooks.size >= 1 && missing.length === 0 && plant, missing.slice(0, 5).join(', ')); }
 // The audio ledger carries what Eleven needs (pass MW, Mikey: "I'm not reviewing any more audio for now since it's kind of
 // pointless.  Makes more sense to review it after Eleven Labs.  Just be sure to add emphasis tags and descriptions within the audio

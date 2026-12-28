@@ -32948,7 +32948,7 @@ const QSH3_SAFE_DOES = ['Listens to you', 'Keeps you safe', 'Stops when you say 
 const QSH3_SAFE_DOING = { 'Listens to you': 'Listening to you', 'Keeps you safe': 'Keeping you safe', 'Stops when you say stop': 'Stopping when you say stop', 'Helps when you are scared': 'Helping when you are scared' };
 const qsh3Lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 function qsh3Trusted(rng) { const good = rng() < 0.5; const [mine, rest] = good ? [QSH3_SAFE_DOES, QSH3_UNSAFE_DOES] : [QSH3_UNSAFE_DOES, QSH3_SAFE_DOES]; const ans = pick(rng, mine); const story = pick(rng, good ? [null, 'Jericho is picking a grown-up he can tell.'] : [null, 'Something feels wrong to Jericho.']);
-  return qsh3Ask(rng, { story, prompt: good ? 'What does a trusted adult do?' : 'What is a reason to tell?', answer: ans, key: `qsh3 trusted ${ans}`, explain: good ? `A trusted adult ${qsh3Lower(ans)}. You can tell by what they do.` : `If someone ${qsh3Lower(ans)}, tell a trusted adult. It is never your fault.`, wrong: shuffle(rng, rest).slice(0, 2).map((c) => (good ? [c, `A grown-up who ${qsh3Lower(c)}`, 'is not one to trust.'] : [c, QSH3_SAFE_DOING[c], 'is what a trusted adult does, not a reason to tell.'])) }); }
+  return qsh3Ask(rng, { story, prompt: good ? 'What does a trusted adult do?' : 'What is a reason to tell?', answer: ans, key: `qsh3 trusted ${ans}`, explain: good ? `A trusted adult ${qsh3Lower(ans)}. You can tell by what they do.` : `If someone ${qsh3Lower(ans)}, tell a trusted adult. It is never your fault.`, wrong: shuffle(rng, rest).slice(0, 2).map((c) => (good ? [c, `A grown-up who ${qsh3Lower(c)}`, 'is not one to trust.'] : [c, QSH3_SAFE_DOING[c], 'shows that you can trust a grown-up.'])) }); }
 const QSH3_NO_WHY = { 'say.no': { 'go.tell': 'came already, and he still feels bad.', 'go.again': 'came already, before he told anyone.' }, 'go.again': { 'space.wave': 'is for when something feels wrong, and nothing is wrong here.', all: 'is for later, because he has not told anyone yet.' }, 'go.check': { all: 'is for when someone asks him to go somewhere, and nobody did.' }, 'space.wave': { all: 'is for a friend who does not want a hug, and that is not happening here.' }, 'go.tell': { all: 'is for when something feels wrong, and nothing is wrong here.' }, 'go.away': { 'go.again': 'came already, before he told anyone.', 'space.wave': 'is for someone who will not stop, and nobody did that here.' } };
 const qsh3NoWhy = (t, ans) => QSH3_NO_WHY[t][ans] || QSH3_NO_WHY[t].all;
 const QSH3_NO = [
@@ -35597,10 +35597,12 @@ const BUZZY_TH = new Set(['this', 'that', 'then', 'them']);
 const DIGRAPH_SOUNDS = [['sh', 'shell', ''], ['ch', 'chair', ''], ['th', 'thumb', 'soft '], ['th', 'that', 'buzzy ']];
 const soundOf = (x) => DIGRAPH_SOUNDS[x[1] === 'sh' ? 0 : x[1] === 'ch' ? 1 : BUZZY_TH.has(x[0]) ? 3 : 2];
 const sameSound = (snd) => DIGRAPH_WORDS.filter((x) => soundOf(x) === snd && x[0] !== snd[1]);
-const soundWhy = (words, snd) => { const at = (w) => (DIGRAPH_WORDS.find((x) => x[0] === w)[2] === 'end' ? 'ends' : 'starts'); const [a, b] = words; const each = b && at(a) === at(b) ? `${capWord(a)} and ${b} both ${at(a).slice(0, -1)}` : b ? `${capWord(a)} ${at(a)} and ${b} ${at(b)}` : `${capWord(a)} ${at(a)}`;
+// A reason that opened "Then starts with t and h" is heard as what happens next, so that one word is called the word then (pass QU).
+const digraphOpen = (w) => (w === 'then' ? 'The word then' : capWord(w));
+const soundWhy = (words, snd) => { const at = (w) => (DIGRAPH_WORDS.find((x) => x[0] === w)[2] === 'end' ? 'ends' : 'starts'); const [a, b] = words; const each = b && at(a) === at(b) ? `${words.includes('then') ? `The words ${a}` : capWord(a)} and ${b} both ${at(a).slice(0, -1)}` : b ? `${digraphOpen(a)} ${at(a)} and ${b} ${at(b)}` : `${digraphOpen(a)} ${at(a)}`;
   return `${each} with the ${snd[2]}sound at the start of ${snd[1]}.`; };
 const digraphWhy = (w, pair, where) => pair === 'th'
-  ? `${capWord(w)} ${where} with t and h together. Here they sound ${BUZZY_TH.has(w) ? 'buzzy, with your voice on, as in that' : 'soft, with air between your teeth, as in thumb'}.`
+  ? `${digraphOpen(w)} ${where} with t and h together. Here they sound ${BUZZY_TH.has(w) ? 'buzzy, with your voice on, as in that' : 'soft, with air between your teeth, as in thumb'}.`
   : `${capWord(w)} ${where} with ${DIGRAPH_LETTERS[pair]} together, the sound at the start of ${DIGRAPH_ANCHOR[pair]}.`;
 const SILENT_E = [['cap', 'cape'], ['kit', 'kite'], ['hop', 'hope'], ['tap', 'tape'], ['pin', 'pine'], ['not', 'note'], ['cub', 'cube'], ['rob', 'robe'], ['mad', 'made'], ['rid', 'ride']];
 const SHORT_VOWEL_ANCHOR = { a: 'apple', e: 'elephant', i: 'igloo', o: 'octopus', u: 'umbrella' };

@@ -17524,6 +17524,10 @@ export const COLOR_PAGES = {
   'when-and-where-words': ['D552', 'A frog jumping over a hollow log and a cat walking around it, a pond with lily pads, a small bus on a road behind and rain clouds in one corner of the sky, drawn as an outline to color'],
   'words-for-names': ['D553', 'A bear in a big hat handing a kite to two ducks by a garden gate, a drum on the grass, a box of balls and a tree with a swing, drawn as an outline to color'],
   'fix-the-sentence': ['D574', 'A dog at a desk looking at a sheet of paper through a magnifying glass, a cup of pencils, a lamp, a stack of three books and a cat asleep on the rug below, drawn as an outline to color'],
+  'from-idea-to-plan': ['D528', 'A frog hopping out of an open tent, two sleeping bags and a lantern inside, a hat on the grass, pine trees and a moon behind, drawn as an outline to color'],
+  'say-more': ['D529', 'A wet dog shaking off water beside a round tub, drops flying everywhere, a towel over a chair and a cat hiding under it, drawn as an outline to color'],
+  'my-true-story': ['D530', 'A giant snowball wearing a tall hat beside a garden gate, a small sled, two mittens on the fence and a bird on the gate, drawn as an outline to color'],
+  'teach-somebody': ['D531', 'A paper crown with big jewels on a table, a roll of tape, five crayons and a sock puppet with two round eyes leaning on a jar, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

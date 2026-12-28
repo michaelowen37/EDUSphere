@@ -12818,19 +12818,19 @@ STORIES['community-city-state-country'] = {
   ],
 };
 // Lines, shapes and forms' story (pass QT, writer WR2): its old story, the orange that two colors made, went to Colors, patterns
-// and balance, where mixing is taught now. Ingeborg draws a yard for a toy sheep, and the sheep keeps walking out; she makes the
-// line thick and dark, which does not help, and then follows it with her finger and says the find herself: there is a gap, and a
+// and balance, where mixing is taught now. Ingeborg draws a yard for a toy sheep, and the sheep keeps walking out; she draws
+// the sheep a pile of hay to stay for, which does not help (writer WR4, pass QU; a thicker line until then), and then follows it with her finger and says the find herself: there is a gap, and a
 // line has to come back to its start to close and make a shape. The lesson's own picture is an ant walking in; this is a sheep
 // walking out. Cares: the toy sheep is as big as her hand, and both children draw on the floor at home.
 STORIES['lines-shapes-and-colors'] = {
   about: 'a yard drawn for a toy sheep, a sheep that kept walking out of it, and a line that had not come home',
-  more: [{ serial: 'S4963', after: 1, alt: 'The little brother walking the toy sheep off the edge of the paper' }, { serial: 'S4964', after: 2, alt: 'The girl pressing hard on her crayon to make the line thick and dark' }, { serial: 'S4965', after: 4, alt: 'The girl\'s finger at the end of the thick line, where the paper is bare' }, { serial: 'S4966', after: 6, alt: 'The toy sheep inside the closed line, the girl and her little brother smiling over it' }],
+  more: [{ serial: 'S4963', after: 1, alt: 'The little brother walking the toy sheep off the edge of the paper' }, { serial: 'S4964', after: 2, alt: 'The girl drawing a yellow pile of hay inside the curved line' }, { serial: 'S4965', after: 4, alt: 'The girl\'s finger at the end of the line, where the paper is bare' }, { serial: 'S4966', after: 6, alt: 'The toy sheep inside the closed line, the girl and her little brother smiling over it' }],
   title: 'The line that went for a walk', art: 'S4962', cast: [],
   alt: 'A small girl drawing one long curved line on a big paper on the floor, a toy sheep beside her',
   words: [
     'Ingeborg drew a yard for the toy sheep. Her crayon took a long, curved walk around the big paper and stopped.',
     'Her little brother walked the sheep along the line. Baa! Out it went, right off the paper.',
-    'The line is too thin, said Ingeborg. She drew over it again, thick and dark, and it took a long time.',
+    'The sheep is hungry, said Ingeborg. She drew a big yellow pile of hay in the yard, and it took a long time.',
     'Baa! The sheep walked out again. Ingeborg frowned and put her finger on the line, and she followed it around the curve.',
     'Her finger slid off the end. There is a gap! she said. My line went for a walk and never came home.',
     'She set her crayon on the end and drew the line back to its start. Now the line closes, she said, so it makes a shape!',
@@ -12840,7 +12840,7 @@ STORIES['lines-shapes-and-colors'] = {
   audio: [
     '[a crayon scratching on paper] Ingeborg drew a yard for the toy sheep. Her crayon took a long, curved walk around the big paper and stopped.',
     '[playfully] Her little brother walked the sheep along the line. [a sheep bleating] Baa! Out it went, right off the paper.',
-    '[in a small, firm voice, sure of herself] The line is too thin, said Ingeborg. [calmly] She drew over it again, thick and dark, and it took a long time.',
+    '[in a small, firm voice, sure of herself] The sheep is hungry, said Ingeborg. [calmly] She drew a big yellow pile of hay in the yard, and it took a long time.',
     '[a sheep bleating] Baa! The sheep walked out again. [calmly] Ingeborg frowned and put her finger on the line, and she followed it around the curve.',
     '[pause] [surprised] Her finger slid off the end. [in a small, firm voice, surprised] There is a gap! she said. My line went for a walk and never came home.',
     '[calmly] She set her crayon on the end and drew the line back to its start. [in a small, firm voice, proudly] Now the line closes, she said, so it makes a shape!',
@@ -12936,7 +12936,7 @@ STORIES['a-true-book'] = {
     'Folasade was making a true page about her bicycle for her little cousin. On the garage floor, she drew the bicycle big, right in the middle of the paper.',
     'Mom helped her write three words at the bottom, and they said wheel, seat and bell. Folasade held the page up for her cousin Nehal.',
     'Which one is the bell? asked Nehal. He put his finger on the seat.',
-    'So Folasade and Mom wrote the three words again, much bigger this time. Nehal looked at the big words, and his finger went back to the seat.',
+    'So Folasade read the three words out loud, with her finger under each one. Bell, she said. Nehal looked hard at the word, and his finger went back to the seat.',
     'Folasade looked from the word at the bottom to the bell at the top. They were far apart, and nothing joined them. The word needs a way to get there, she said.',
     'She drew a line from each word to its own part. Then she read one word to Nehal, and his finger followed its line up to the bell in the drawing. Ding! said Nehal.',
     'A label names one part, and it has a line.',
@@ -12945,7 +12945,7 @@ STORIES['a-true-book'] = {
     '[warmly] Folasade was making a true page about her bicycle for her little cousin. [calmly] On the garage floor, she drew the bicycle big, right in the middle of the paper.',
     '[calmly] Mom helped her write three words at the bottom, and they said wheel, seat and bell. [proud] Folasade held the page up for her cousin Nehal.',
     '[in a tiny, puzzled voice] Which one is the bell? asked Nehal. [calmly] He put his finger on the seat.',
-    '[calmly] So Folasade and Mom wrote the three words again, much bigger this time. [sadly] Nehal looked at the big words, and his finger went back to the seat.',
+    '[calmly] So Folasade read the three words out loud, with her finger under each one. [in a bright, steady voice] Bell, she said. [sadly] Nehal looked hard at the word, and his finger went back to the seat.',
     '[pause] [curious] Folasade looked from the word at the bottom to the bell at the top. They were far apart, and nothing joined them. [in a bright, steady voice] The word needs a way to get there, she said.',
     '[delighted] She drew a line from each word to its own part. Then she read one word to Nehal, and his finger followed its line up to the bell in the drawing. [in a tiny, puzzled voice] Ding! said Nehal.',
     '[slowly, warmly] A label names one part, and it has a line.',
@@ -13114,7 +13114,7 @@ STORIES['who-says-it'] = {
     'On the bench by the bread stall, Mom called Grandpa and held out the telephone. Yohannes wanted to tell it like a real storybook.',
     'A boy lost his cap, said Yohannes. He looked everywhere, and a kind lady found it.',
     'What a story, said Grandpa. Which boy was it, and do I know him?',
-    'The boy lost his cap, said Yohannes, a little louder. Yes, but who is he? asked Grandpa.',
+    'He is a boy with a red cap, said Yohannes, and his mom was there. Lots of boys have caps, said Grandpa. Who is he?',
     'Yohannes looked down at the red cap in his own two hands. Storybooks say he and his, said Yohannes slowly, but this one happened to me.',
     'Grandpa, I lost my cap, he said. I looked everywhere! Oh, it was you! said Grandpa, and he laughed for a long time.',
     'The word I means me. Say I and my, and you are telling about you. A storyteller says he and his.',
@@ -13124,7 +13124,7 @@ STORIES['who-says-it'] = {
     '[calmly] On the bench by the bread stall, Mom called Grandpa and held out the telephone. Yohannes wanted to tell it like a real storybook.',
     '[in a big, grand voice] A boy lost his cap, said Yohannes. He looked everywhere, and a kind lady found it.',
     '[in a far, crackly voice] What a story, said Grandpa. Which boy was it, and do I know him?',
-    '[in a big, grand voice] The boy lost his cap, said Yohannes, a little louder. [in a far, crackly voice] Yes, but who is he? asked Grandpa.',
+    '[in a big, grand voice] He is a boy with a red cap, said Yohannes, and his mom was there. [in a far, crackly voice] Lots of boys have caps, said Grandpa. Who is he?',
     '[pause] [curious] Yohannes looked down at the red cap in his own two hands. [in a big, grand voice] Storybooks say he and his, said Yohannes slowly, but this one happened to me.',
     '[in a big, grand voice] Grandpa, I lost my cap, he said. I looked everywhere! [in a far, crackly voice] Oh, it was you! said Grandpa, and he laughed for a long time.',
     '[slowly, warmly] The word I means me. Say I and my, and you are telling about you. A storyteller says he and his.',
@@ -13192,8 +13192,8 @@ STORIES['who-and-does'] = {
     'At the laundromat, Dad folded towels at the long table. Hildegard sat on the floor by the big washer and watched their socks go around.',
     'Then she saw something that Dad could not see from the table, and she ran to him. The big washer! said Hildegard.',
     'Yes, it is a very big washer, said Dad, and he folded another towel.',
-    'The big washer! said Hildegard again, as loud as she could. Dad nodded and smiled, and he reached for the next towel.',
-    'Hildegard stopped with her mouth still open. She had said who it was, two times, and she had never said what it did.',
+    'The big washer with our socks in it! said Hildegard. Dad nodded and smiled, and he reached for the next towel.',
+    'Hildegard stopped with her mouth still open. She had said a lot about who it was, and she had never said what it did.',
     'The big washer leaks! she said. Dad dropped the towel. A puddle was creeping across the floor toward the sock basket.',
     'Dad told the helper at the desk, who came with a mop. Next time, just say leaks, said Dad. No, said Hildegard. It needs both parts.',
     'A sentence has two parts, a part that says who and a part that says what they do.',
@@ -13202,8 +13202,8 @@ STORIES['who-and-does'] = {
     '[warmly] At the laundromat, Dad folded towels at the long table. [calmly] Hildegard sat on the floor by the big washer and watched their socks go around.',
     '[surprised] Then she saw something that Dad could not see from the table, and she ran to him. [in a high, hurried voice] The big washer! said Hildegard.',
     '[in a calm, sleepy voice] Yes, it is a very big washer, said Dad, and he folded another towel.',
-    '[in a high, hurried voice] The big washer! said Hildegard again, as loud as she could. [calmly] Dad nodded and smiled, and he reached for the next towel.',
-    '[pause] [curious] Hildegard stopped with her mouth still open. She had said who it was, two times, and she had never said what it did.',
+    '[in a high, hurried voice] The big washer with our socks in it! said Hildegard. [calmly] Dad nodded and smiled, and he reached for the next towel.',
+    '[pause] [curious] Hildegard stopped with her mouth still open. She had said a lot about who it was, and she had never said what it did.',
     '[in a high, hurried voice] The big washer leaks! she said. [surprised] Dad dropped the towel. A puddle was creeping across the floor toward the sock basket.',
     '[warmly] Dad told the helper at the desk, who came with a mop. [in a calm, sleepy voice] Next time, just say leaks, said Dad. [in a high, hurried voice] No, said Hildegard. It needs both parts.',
     '[slowly, warmly] A sentence has two parts, a part that says who and a part that says what they do.',
@@ -13218,7 +13218,7 @@ STORIES['little-words-big-jobs'] = {
   words: [
     'Jarvis had drawn a whale for Grandma, who lived far away. At the post office, Mom let him hand the big envelope over the counter all by himself.',
     'Tell the clerk who it is for, said Mom. It is from Grandma, said Jarvis.',
-    'The clerk smiled and slid the envelope right back across the counter to him. Jarvis pushed it over again and said the same words, slowly this time. Back it came.',
+    'The clerk smiled and slid the envelope right back across the counter to him. Jarvis thought it must be upside down, so he turned it around and pushed it over again. Back it came.',
     'Jarvis put one finger on the envelope and thought about its trip. It would start here, with him. It would end far away, at Grandma\'s door.',
     'From means it is going away from somebody, he said. It is going away from me! So it is from me, and it goes to Grandma.',
     'This time the clerk stamped the envelope with a thump and dropped it into the mail bin. One little word, said Mom. And a whole new trip, said Jarvis.',
@@ -13227,7 +13227,7 @@ STORIES['little-words-big-jobs'] = {
   audio: [
     '[warmly] Jarvis had drawn a whale for Grandma, who lived far away. [proud] At the post office, Mom let him hand the big envelope over the counter all by himself.',
     '[in a kind, even voice] Tell the clerk who it is for, said Mom. [in a clear, careful voice] It is from Grandma, said Jarvis.',
-    '[surprised] The clerk smiled and slid the envelope right back across the counter to him. [calmly] Jarvis pushed it over again and said the same words, slowly this time. Back it came.',
+    '[surprised] The clerk smiled and slid the envelope right back across the counter to him. [calmly] Jarvis thought it must be upside down, so he turned it around and pushed it over again. Back it came.',
     '[pause] [curious] Jarvis put one finger on the envelope and thought about its trip. It would start here, with him. It would end far away, at Grandma\'s door.',
     '[in a clear, careful voice] From means it is going away from somebody, he said. It is going away from me! So it is from me, and it goes to Grandma.',
     '[delighted] This time the clerk stamped the envelope with a thump and dropped it into the mail bin. [in a kind, even voice] One little word, said Mom. [in a clear, careful voice] And a whole new trip, said Jarvis.',
@@ -13373,7 +13373,7 @@ STORIES['find-out-and-show'] = {
   alt: 'Two cousins face to face on a beach, each with her hands on her hips, their aunt on a towel behind them',
   words: [
     'On the beach, Gudrun and her cousin Lisbet could not agree about crabs. A crab holds its food with its mouth, said Lisbet. With its legs, said Gudrun.',
-    'They said it back and forth, louder each time, until both ran out of breath. Nobody had won.',
+    'Lisbet said she was older, so she was right. Gudrun said she had seen more crabs, and nobody had won.',
     'Gudrun flopped down on the sand. We keep telling, she said, and we never asked. How does a crab hold its food?',
     'So they looked. Aunt opened her book about the seashore, and the page showed a crab with a bit of food in its two claws.',
     'That is one answer, said Gudrun, and I want to see it too. Aunt walked them to a tide pool, where they crouched and watched without touching. A small crab picked up a scrap with its two claws.',
@@ -13383,7 +13383,7 @@ STORIES['find-out-and-show'] = {
   ],
   audio: [
     '[warmly] On the beach, Gudrun and her cousin Lisbet could not agree about crabs. [in a sharp, sure voice] A crab holds its food with its mouth, said Lisbet. [in a low, stubborn voice] With its legs, said Gudrun.',
-    '[calmly] They said it back and forth, louder each time, until both ran out of breath. Nobody had won.',
+    '[calmly] Lisbet said she was older, so she was right. Gudrun said she had seen more crabs, and nobody had won.',
     '[pause] [curious] Gudrun flopped down on the sand. [in a low, stubborn voice] We keep telling, she said, and we never asked. How does a crab hold its food?',
     '[calmly] So they looked. Aunt opened her book about the seashore, and the page showed a crab with a bit of food in its two claws.',
     '[in a low, stubborn voice] That is one answer, said Gudrun, and I want to see it too. [gently] Aunt walked them to a tide pool, where they crouched and watched without touching. A small crab picked up a scrap with its two claws.',
@@ -16118,19 +16118,19 @@ STORIES['my-first-stand'] = {
   ],
 };
 // Earning money, told anew in pass QT (writer WR2): the old story was a baker's pay, which Economics teaches now, and the lesson is
-// the seller's question, what do people want. Nia sells what she loves, dinosaur drawings, and nobody buys; bigger teeth do not
-// help; then she watches her neighbors fan their faces and says the find herself: they want something for a hot day, so ask them
+// the seller's question, what do people want. Nia sells what she loves, dinosaur drawings, and nobody buys; standing the drawings up to be seen does not
+// help (writer WR4, pass QU; bigger teeth until then); then she watches her neighbors fan their faces and says the find herself: they want something for a hot day, so ask them
 // first. The lesson's child loves drums and sells juice; this stand sells paper fans, and Business's next two stories tell its next
 // two Saturdays. Cares: her dad sits beside the stand by the sidewalk.
 STORIES['earning-money-k'] = {
   about: 'twenty dinosaur drawings that nobody bought on a hot day, and the girl who watched what her neighbors did with their hats',
-  more: [{ serial: 'S3427', after: 1, alt: 'A neighbor smiling at the dinosaur drawings and walking on by' }, { serial: 'S3428', after: 2, alt: 'The girl drawing very big teeth on a dinosaur' }, { serial: 'S3429', after: 3, alt: 'A neighbor fanning his face with his hat, a woman behind him fanning hers with a letter' }, { serial: 'S3430', after: 6, alt: 'The girl handing a folded paper fan with a dinosaur on it to a neighbor, a line waiting' }],
+  more: [{ serial: 'S3427', after: 1, alt: 'A neighbor smiling at the dinosaur drawings and walking on by' }, { serial: 'S3428', after: 2, alt: 'The girl standing her dinosaur drawings up in a row against a box on the table' }, { serial: 'S3429', after: 3, alt: 'A neighbor fanning his face with his hat, a woman behind him fanning hers with a letter' }, { serial: 'S3430', after: 6, alt: 'The girl handing a folded paper fan with a dinosaur on it to a neighbor, a line waiting' }],
   title: 'Twenty dinosaurs', art: 'S3426', cast: [],
   alt: 'A small girl waiting behind a little table of dinosaur drawings by the sidewalk, her dad sitting beside her',
   words: [
     'Nia loved dinosaurs. She drew twenty of them, set them on a little table by the sidewalk, and waited beside her dad.',
     'Neighbors walked by, and they smiled at the dinosaurs. Nobody stopped, and nobody bought one.',
-    'I will draw bigger teeth, said Nia. She drew the biggest teeth she could, and still nobody bought a thing.',
+    'They cannot see them lying flat, said Nia. She stood every dinosaur up against a box, and still nobody bought a thing.',
     'Nia watched the next neighbor closely. He was fanning his face with his hat, and the woman behind him fanned hers with a letter.',
     'They do not want what I like, said Nia. They want something for a hot day, and I should have asked them first!',
     'So she asked every neighbor who passed. What would you buy today? Four of them said a fan, and one said a dinosaur.',
@@ -16140,7 +16140,7 @@ STORIES['earning-money-k'] = {
   audio: [
     '[playfully] Nia loved dinosaurs. She drew twenty of them, set them on a little table by the sidewalk, and waited beside her dad.',
     '[calmly] Neighbors walked by, and they smiled at the dinosaurs. Nobody stopped, and nobody bought one.',
-    '[in a small, sunny voice, sure of herself] I will draw bigger teeth, said Nia. [calmly] She drew the biggest teeth she could, and still nobody bought a thing.',
+    '[in a small, sunny voice, sure of herself] They cannot see them lying flat, said Nia. [calmly] She stood every dinosaur up against a box, and still nobody bought a thing.',
     '[curious] Nia watched the next neighbor closely. He was fanning his face with his hat, and the woman behind him fanned hers with a letter.',
     '[pause] [in a small, sunny voice, surprised] They do not want what I like, said Nia. They want something for a hot day, and I should have asked them first!',
     '[calmly] So she asked every neighbor who passed. [in a small, sunny voice, brightly] What would you buy today? [calmly] Four of them said a fan, and one said a dinosaur.',

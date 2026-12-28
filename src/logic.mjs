@@ -74861,9 +74861,10 @@ export const qvs2Heard = (tok) => { const f = qvs2Read(tok); return f.kind === '
 //   QVS4_KIND   things told by their group and what makes them different; QVS4_EVERY, small groups inside bigger ones; QVS4_LINE, words by their job
 const qvs4Low = (s) => s.charAt(0).toLowerCase() + s.slice(1); const qvs4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const qvs4Yes = (yes, meant, but) => ({ [yes ? 'No' : 'Yes']: { name: yes ? 'No' : 'Yes', why: `would mean ${meant}, but ${but}.` } });
+// The pictures are small beside long words, so Check answer stays on a 375 by 667 screen (joiner JV6).
 // One question from its parts. about keeps a round from asking about one thing twice while it can.
 const qvs4Ask = (rng, o) => ({ type: 'choice', story: o.story, prompt: o.prompt, choices: o.yes === undefined ? (o.keep ? o.keep : shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)])) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [`s4 ${o.k}`],
-  explain: o.explain, visual: o.icon ? { kind: 'icon', name: o.icon } : o.show ? { kind: 'folio', show: o.show, size: o.size || (o.show.includes('+') ? 240 : 130) } : null, explainVisual: null, whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : qvs4Yes(o.yes, o.meant, o.but), alsoRight: [] });
+  explain: o.explain, visual: o.icon ? { kind: 'icon', name: o.icon, size: 52 } : o.show ? { kind: 'folio', show: o.show, size: o.size || (o.show.includes('+') ? 240 : o.show.startsWith('two.') ? 84 : o.show.startsWith('hold.') ? 110 : 130) } : null, explainVisual: null, whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : qvs4Yes(o.yes, o.meant, o.but), alsoRight: [] });
 
 // A sign's reason has to fit what it asks. two: the two signs of one place; ask what it asks, for why, gone what makes the reason false, still a change that
 // leaves the reason true. off is a place whose reasons and signs fit nothing here, checked pair by pair.
@@ -76068,7 +76069,7 @@ Object.assign(GENERATORS, {
   // Somebody says yesterday, today or tomorrow on a day we know: which day do they mean?
   'qvw2-when-day': (rng) => {
     const d = pick(rng, QVW2_DAYS); const days = qvw2Days(d); const i = randInt(rng, 0, 2); const r = pick(rng, QVW2_TALK); const why = [`was yesterday. Did the ${r[0]} say yesterday?`, `is the day the ${r[0]} is talking. Did it say today?`, `is tomorrow. Did the ${r[0]} say tomorrow?`];
-    return qucAsk(rng, { story: `It is ${days[1]}. The ${r[0]} says, ${r[i + 1]} ${QVW2_WHEN[i]}.`, listen: `Listen to the ${r[0]}.`, prompt: `Which day is the ${r[4]}?`, heard: true, show: { ...qucJot(`days.${d}`), size: 170 }, answer: days[i], key: `qvw2 day ${d} ${i}`, explain: [`Yesterday is the day before ${days[1]}, so the ${r[4]} was on ${days[0]}.`, `Today is ${days[1]}, so the ${r[4]} is on ${days[1]}.`, `Tomorrow is the day after ${days[1]}, so the ${r[4]} is on ${days[2]}.`][i], wrong: [0, 1, 2].filter((x) => x !== i).map((x) => [days[x], days[x], why[x]]) });
+    return qucAsk(rng, { story: `It is ${days[1]}. The ${r[0]} says, ${r[i + 1]} ${QVW2_WHEN[i]}.`, listen: `Listen to the ${r[0]}.`, prompt: `Which day is the ${r[4]}?`, heard: true, show: { ...qucJot(`days.${d}`), size: 155 }, answer: days[i], key: `qvw2 day ${d} ${i}`, explain: [`Yesterday is the day before ${days[1]}, so the ${r[4]} was on ${days[0]}.`, `Today is ${days[1]}, so the ${r[4]} is on ${days[1]}.`, `Tomorrow is the day after ${days[1]}, so the ${r[4]} is on ${days[2]}.`][i], wrong: [0, 1, 2].filter((x) => x !== i).map((x) => [days[x], days[x], why[x]]) });
   },
   // Over, through, around or toward: the same animal and the same thing, and only the way it goes changes.
   'qvw2-when-way': (rng) => {
@@ -76573,7 +76574,7 @@ Object.assign(GENERATORS, {
   // A letter with a part left out, and what its reader has to ask.
   'qvw4-note-gone': (rng) => {
     const k = pick(rng, Object.keys(QVW4_LETTERS)); const p = pick(rng, QVW4_PARTS); const l = QVW4_LETTERS[k];
-    return qucAsk(rng, { story: `${l.to} asks, ${qvw4Low(QVW4_JOBS[p][2])}`, prompt: 'What is missing?', heard: true, show: qvw4Pic(`let.${k}.no${p}`, 185), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
+    return qucAsk(rng, { story: `${l.to} asks, ${qvw4Low(QVW4_JOBS[p][2])}`, listen: `Listen to ${l.to}.`, prompt: 'What is missing?', heard: true, show: qvw4Pic(`let.${k}.no${p}`, 185), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
   },
   // A letter not finished yet: which part comes next?
   'qvw4-note-next': (rng) => {

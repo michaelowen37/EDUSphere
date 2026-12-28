@@ -17504,6 +17504,9 @@ export const COLOR_PAGES = {
   'quick-words-1': ['D542', 'A frog on a log, a hen by a big open box, a dog asleep on a bed, a cat beside a cake on a low table, and a fly on the lid of a jar'],
   'quick-words-2': ['D543', 'Two ducks and one frog in a pond, four pigs in a row behind a fence, and a hen wearing two different socks'],
   'quick-words-3': ['D560', 'A duck going up a grassy hill, a pig going down the other side, a hen stepping out of a big box, and a small bus with a cow looking out of the window'],
+  'spell-it-in-order': ['D544', 'A duck pushing a toy truck, a fish jumping out of a pond, a crab waving one claw, a drum on a tree stump, and a flag on a little ship'],
+  'which-spelling': ['D545', 'A chick climbing out of an egg in a nest on a cliff, a big bell hanging from a branch, a snail on a leaf below, and a seal on a rock in the sea'],
+  'parts-that-help-you-find': ['D560', 'A mouse and a frog reading a giant open book on a hill, the mouse holding a big magnifying glass, ducks on a pond behind them, and a spider web in a bush'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

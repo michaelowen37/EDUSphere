@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-27 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29781 clips, 3,543,782 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 454 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-27 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29784 clips, 3,544,083 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 454 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 25222 | 2,527,729 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 25225 | 2,528,030 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 25475 | 2,559,429 |
+| Pre-K to grade 2 | 25478 | 2,559,730 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 916 |
 | story | 6376 |
-| lesson line | 21090 |
+| lesson line | 21093 |
 | long story title | 107 |
 | long story | 870 |
 | next long story title | 4 |
@@ -1924,7 +1924,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S227-3: [quietly] But nobody on the hill was loud. A family stood by one stone and held hands, and Sam's voice got small.
 - S227-4: [in a small, eager voice, whispering] Why is it so quiet? he asked. [in a low, kind voice] It is Memorial Day, said his aunt. Today people remember the ones who died serving our country.
 - S227-5: [a band playing a march] In November the flags came out again, and this time a band marched down the street. [calmly] Sam held his aunt's hand on the curb and thought hard.
-- S227-6: [pause] [in a small, eager voice, surprised] It is not the same day, he said. A flag does not tell me the day. I have to ask what the day is for!
+- S227-6: [pause] [in a small, eager voice, surprised] It is not the same day, he said. A flag does not tell me the day, so I have to ask what the day is for!
 - S227-7: [in a low, kind voice, warmly] This one is Veterans Day, said his aunt, for thanking people who served. [calmly] A man in a cap with a star walked by, slowly.
 - S227-8: [in a small, eager voice, brightly] Thank you for your service! called Sam. [delighted] The man smiled and waved back.
 - S227-9: [slowly, warmly] Some days are holidays, days to remember something together.
@@ -1933,7 +1933,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S230-1: [curious] Lena found an old photograph in a drawer. A young man in a white sailor hat stood on a big gray ship.
 - S230-2: [in a small, quick voice, curious] Who is that? she asked her grandpa. [in a slow, gravelly voice, amused] That is me, he said, and he laughed. I was in the Navy long ago, and that ship was my home.
-- S230-3: [calmly] Lena ran to tell her dad. [in a small, quick voice, excited] Grandpa works on a Navy ship! she said. He is a military member!
+- S230-3: [calmly] Lena ran to tell her dad. [in a small, quick voice, excited] Grandpa works on a Navy ship, she said, so he is a military member!
 - S230-4: [pause] [calmly] Then she stopped and looked out the window. Grandpa was in the garden in his straw hat, watering the beans, and there was no ship anywhere.
 - S230-5: [calmly] Lena went out to him. [in a small, quick voice, thoughtful] You are not on a ship now, she said. You served before, and you are done. So you are a veteran!
 - S230-6: [in a slow, gravelly voice, warmly] That is the word, said Grandpa. I served long ago, and other people serve now.
@@ -4240,7 +4240,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4927-1: [warmly] Chandra kept a diary of her pumpkin patch, and she drew a new page each time something changed. [proud] So far she had three. Seed, seedling and plant!
 - S4927-2: [curious] One morning a new seedling stood between the pumpkins. Nobody had planted it. [in a small, bright voice] It is in the pumpkin patch, said Chandra, so it must be a late pumpkin.
 - S4927-3: [calmly] She started a second diary, just for the little one. Days went by, and it grew. [puzzled] Its leaves had many little points, and a pumpkin leaf was wide and round.
-- S4927-4: [in a soft, easy voice] Maybe it is only a small pumpkin plant, said Mom. [calmly] Soon it opened yellow flowers, and so had the pumpkins.
+- S4927-4: [in a soft, easy voice] Maybe it is only a small pumpkin plant, said Mom. [calmly] Soon it opened yellow flowers, and so did the pumpkins.
 - S4927-5: [pause] [thoughtful] Chandra laid the two diaries side by side. [in a small, bright voice] A young plant is always small, she said, so size cannot tell me. But these leaves are a different kind. This is no pumpkin!
 - S4927-6: [excited] She kept drawing. The flowers fell, and little green balls grew in their place. One day they turned red. [delighted] Tomatoes! A tomato seed had landed there, and Mom guessed that a bird had dropped it.
 - S4927-7: [slowly, warmly] A seed grows into the kind of plant it came from, no matter where it lands.
@@ -4274,7 +4274,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4942-5: [pause] [curious] Mortimer looked at the general's face for a long time. Then he looked at the quarter Grandma had set on the table for the copy machine.
 - S4942-6: [in a small, husky voice, surprised] It is the same face! he said. The boy with the rules did grow up. Next he was a general, and last he was the president!
 - S4942-7: [warmly] Grandma put the quarter back in her pocket. Mortimer hummed all the way home, out on the sidewalk, where it bothered no one.
-- S4942-8: [slowly, warmly] He was a boy who worked hard. First he was a general, and then he helped the states join into one country, and he was their president.
+- S4942-8: [slowly, warmly] George Washington was a boy who worked hard. First he was a general, and then he helped the states join into one country, and he was their president.
 
 ### Whose bed was it? (S4947, columbus-crosses-the-ocean)
 
@@ -4294,7 +4294,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4952-3: [calmly] Grandpa set a globe on the table and said nothing. Garrett spun it slowly and looked for the biggest piece of land, to find Texas.
 - S4952-4: [curious] Garrett tried the wide one first. [in a dry, twinkly voice] That is Africa, said Grandpa, a whole continent. [calmly] So he tried the next big one. [in a dry, twinkly voice] That is North America, said Grandpa, the continent where we live.
 - S4952-5: [in a small, loud voice, puzzled] Then where is Texas? asked Garrett. [calmly] He looked near the bottom of our country, right by the water. [pause] He put one fingertip down, and Texas was gone under it.
-- S4952-6: [in a small, loud voice, surprised] It is just one piece! he said. Texas is one piece of North America, and a continent is much bigger than that.
+- S4952-6: [in a small, loud voice, surprised] It is just one piece! he said. Look how much more there is, all around it!
 - S4952-7: [in a dry, twinkly voice, amused] It is still a long drive, said Grandpa. [warmly] Garrett kept his fingertip on Texas a little longer, and he yawned.
 - S4952-8: [slowly, warmly] Texas is just one piece of North America. A continent is much bigger than that.
 
@@ -4305,7 +4305,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4957-3: [calmly] In the yard behind the building stood one old bench with a broken seat, and nobody ever sat on it.
 - S4957-4: [sandpaper scratching on wood] On Saturday, Hyacinth and Mom carried out sandpaper and a can of blue paint. Hyacinth sanded, and Mom mended the seat. [pause] [curious] A door opened, and then another.
 - S4957-5: [warmly] A man brought a brush. Two sisters brought a rag and a pail, and a grandpa brought lemonade for everyone. By noon the bench was blue, and Hyacinth knew four new names.
-- S4957-6: [in a small, careful voice, delighted] Now it is a community! she said. Living in one place was not enough. A community is people who live and work together!
+- S4957-6: [in a small, careful voice, delighted] Now it is a community! she said. Living in one place was not enough. We had to work together, too!
 - S4957-7: [calmly] That night she said where she lived, from small to big. [in a small, careful voice, proudly] I live in the city of San Antonio, in the state of Texas, in the United States.
 - S4957-8: [slowly, warmly] A community is a group of people who live and work together.
 
@@ -4318,7 +4318,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4962-5: [pause] [surprised] Her finger slid off the end. [in a small, firm voice, surprised] There is a gap! she said. My line went for a walk and never came home.
 - S4962-6: [calmly] She set her crayon on the end and drew the line back to its start. [in a small, firm voice, proudly] Now the line closes, she said, so it makes a shape!
 - S4962-7: [delighted] Her brother tried again and again. The sheep bumped along the inside of the line, and it stayed in the yard.
-- S4962-8: [slowly, warmly] A line has to close to make a shape. The line closes, and it makes a shape.
+- S4962-8: [slowly, warmly] Leave a gap, and the sheep walks right out. The line closes, and it makes a shape.
 
 ### A story on the train (S4967, who-and-where-k)
 
@@ -4364,7 +4364,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S4987-1: [warmly] Winthrop's baby sister napped by the open front window. [calmly] Out on the stoop, two big kids bounced a ball, thump, thump, thump.
 - S4987-2: [calmly] So Winthrop made a sign, and Dad helped him with the letters. It said, Please be quiet. Winthrop taped it to the rail of the stoop, where nobody could miss it.
-- S4987-3: [sadly] The big kids read the sign and shrugged, and the ball went thump again. [calmly] Winthrop made the same words bigger, and nothing changed.
+- S4987-3: [sadly] The big kids read the sign and shrugged, and the ball went thump again. [calmly] Winthrop moved his sign closer to the ball, and nothing changed.
 - S4987-4: [pause] [curious] He sat on the top step and read his sign the way a big kid would. Please be quiet, but why? [in a soft, sure voice] My sign never tells them why, said Winthrop.
 - S4987-5: [in a soft, sure voice] One more line, Dad! he said. [calmly] Together they wrote, My baby sister is sleeping by this window. [warmly] Winthrop drew her under the words.
 - S4987-6: [gently] The big kids read it. They looked up at the window, and then they whispered. They took the ball to the far end of the yard. [delighted] One of them tiptoed back past the stoop and gave Winthrop a thumbs up.
@@ -4521,7 +4521,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5067-1: [warmly] In Grandpa's kitchen, Eleni was the teacher today. [in a merry, rumbling voice] Tell me the steps for a cheese sandwich, said Grandpa, and I will do just what you say.
 - S5067-2: [in a crisp, bossy voice] Put the cheese on the bread, said Eleni. [calmly] Grandpa set a slice of cheese on top of the bread bag, which was still tied shut.
-- S5067-3: [in a crisp, bossy voice] No! Put the cheese on the bread, said Eleni, louder. [calmly] Grandpa patted the cheese down on the bag and waited.
+- S5067-3: [in a crisp, bossy voice] No! Put the cheese on the bread, said Eleni, and she threw up her hands. [calmly] Grandpa patted the cheese down on the bag and waited.
 - S5067-4: [pause] [curious] Eleni looked at the bag for a long moment. The bread was still inside it. Her step could not work, because nothing had got the bread ready.
 - S5067-5: [in a crisp, bossy voice] I left out the steps that come before, she said. First, open the bag, and next, take out two slices. Then put the cheese on one, and last, put the other slice on top.
 - S5067-6: [delighted] Grandpa did every step in order, and this time it worked just fine. [in a merry, rumbling voice] A very good sandwich, said Grandpa. [warmly] He cut it from corner to corner, and they shared it.
@@ -4837,10 +4837,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S3339-1: [warmly] Edwina loved to help on her aunt's farm, and watering was the best job of all. [proud] So she filled the can and watered every single row.
 - S3339-2: [gently] Her aunt stopped her at the beans. [in a low, kind voice] Look down first, she said. [calmly] The soil there was dark and wet already, and the beans did not need a drink.
-- S3339-3: [puzzled] But a job was a job! How could Edwina know which one to do? [in a low, kind voice] Walk along the row and look, said her aunt. The row will show you.
+- S3339-3: [puzzled] But a job was a job! How could Edwina know what each row needed? [in a low, kind voice] Walk along the row and look, said her aunt. The row will show you.
 - S3339-4: [pause] [curious] So Edwina walked along the corn and looked. The soil was dry and cracked. [in a small, bright voice] This row needs water, she said, and she poured.
 - S3339-5: [calmly] The carrots had weeds all around them, so she and her aunt pulled the weeds out. Then she came to the lettuce. [surprised] Something had left bites in the leaves, and little footprints too.
-- S3339-6: [in a small, bright voice] A rabbit! said Edwina. This row needs no water at all, because it needs a fence! [delighted] Her aunt laughed, and they put one up together before supper.
+- S3339-6: [in a small, bright voice] A rabbit! said Edwina. This row does not need water at all. It needs a fence! [delighted] Her aunt laughed, and they put one up together before supper.
 - S3339-7: [slowly, warmly] A farmer walks along the row and looks. Which job does this row need?
 
 ### The red barn (S3344, farm-animals-k)
@@ -4868,7 +4868,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3426-2: [calmly] Neighbors walked by, and they smiled at the dinosaurs. Nobody stopped, and nobody bought one.
 - S3426-3: [in a small, sunny voice, sure of herself] I will draw bigger teeth, said Nia. [calmly] She drew the biggest teeth she could, and still nobody bought a thing.
 - S3426-4: [curious] Nia watched the next neighbor closely. He was fanning his face with his hat, and the woman behind him fanned hers with a letter.
-- S3426-5: [pause] [in a small, sunny voice, surprised] They do not want what I like, said Nia. They want something for a hot day! I should have asked them first.
+- S3426-5: [pause] [in a small, sunny voice, surprised] They do not want what I like, said Nia. They want something for a hot day, and I should have asked them first!
 - S3426-6: [calmly] So she asked every neighbor who passed. [in a small, sunny voice, brightly] What would you buy today? [calmly] Four of them said a fan, and one said a dinosaur.
 - S3426-7: [paper folding] Nia folded her paper into fans, with a dinosaur on each one. [delighted] By noon there was a line, and the stand had earned twelve coins.
 - S3426-8: [slowly, warmly] A stand earns money only when somebody buys. So ask your neighbors what they want.
@@ -4888,7 +4888,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S3436-1: [cheerfully] When the fan stand closed, Maya had nine coins. She and her mom walked to the shop, and Maya spent every one on stickers.
 - S3436-2: [calmly] The next Saturday, Maya set up the stand. There was no paper and no tape, and there were no coins to buy any.
-- S3436-3: [sighs] A neighbor stopped and looked at the bare table. Maya held up a sticker, but nobody can fan a hot face with a sticker.
+- S3436-3: [sighs] A neighbor stopped and looked at the bare table. Maya held up a sticker, but nobody could fan a hot face with a sticker.
 - S3436-4: [calmly] Her friend Nia brought the last of the old paper, and by noon the stand had nine coins again. [pause] This time Maya set out three jars before she did anything else.
 - S3436-5: [in a small, low voice, firmly] Tomorrow comes first, she said. [coins dropping into a jar] Four coins went in the stand jar, for paper and tape.
 - S3436-6: [calmly] Three coins went in her own jar for fun. The last two went in the helping jar, for the dogs at the animal shelter.

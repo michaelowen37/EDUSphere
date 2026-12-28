@@ -177,9 +177,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   ok(`hands and skin are said where a person is drawn and nowhere else (clock hands, animal faces, solid faces, a class garden, a grown-up's shoe; since pass NY the person reader's rows and ${CATCHES.length} catches of its words)`, wrong.length === 0 && hasPerson('a crossing guard waving') && !hasPerson('the long hand on the 3') && !hasPerson('A clock with hands pointing to 3') && !hasPerson('a round clock with a plain white face, its only marks two black hands') && !hasPerson("a grown-up's big shoe") && hasPerson("a little boy's toes")
     && !hasPerson('A row of jars on a windowsill, wonder-filled and vibrant, stylized, curious, curious and patient') && !hasPerson('A progress bar on a laptop, wonder-filled and vibrant, stylized, curious, patient and hopeful') && hasPerson('a young patient on a clinic bed') && hasPerson('a patient and a chart on a clinic bed') && catchesMissed.length === 0, [...wrong, ...catchesMissed].join(','));
   // A picture EARMARKS A6 lists asks for drawn writing its bans forbid, so its row waits to be re-planned.
+  // The floor fell from 150 to 145 in pass QV (writer WY): grade 1's four handwriting stories were told anew around people and things,
+  // what is written turned away or under a hand, so their eighteen rows were re-planned and left the list (163 before, 145 now).
   const replan = replanSerials(earmarks); const csv = readFileSync('docs/LEONARDO-PROMPTS.csv', 'utf8').trim(); const want = csvText(ledger, earmarks);
   const waiting = want.split('\n').filter((l) => l.endsWith(',"Re-plan first (A6)"')).length;
-  ok('every Needed picture EARMARKS A6 lists waits as Re-plan first (A6) in the spreadsheet', replan.size >= 150 && waiting === all.filter((r) => replan.has(r[0]) && r[5] === 'Needed').length && waiting > 0, `${replan.size} listed, ${waiting} waiting`);
+  ok('every Needed picture EARMARKS A6 lists waits as Re-plan first (A6) in the spreadsheet', replan.size >= 145 && waiting === all.filter((r) => replan.has(r[0]) && r[5] === 'Needed').length && waiting > 0, `${replan.size} listed, ${waiting} waiting`);
   // Pass MM (round two's picture check): a course reviewed at the refined standard plans every picture around things (the
   // picture brief, item 3), so no picture of its own may still wait under A6. First Sounds and Letters' eleven were planned
   // around things in its round one while the A6 list still named them, and the spreadsheet told Mikey to re-plan eleven

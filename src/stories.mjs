@@ -17490,6 +17490,8 @@ export const COLOR_PAGES = {
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
   'how-many-more-1': ['D530', 'A squirrel with a long row of acorns and a smaller squirrel with a short row of acorns side by side under a big oak tree, a mushroom, a fence and hills behind, drawn as an outline to color'],
   'past-the-next-ten': ['D531', 'A hen beside an egg tray with one empty place, a chick rolling an egg toward it, a basket of eggs, a barn, a fence and sunflowers behind, drawn as an outline to color'],
+  'what-a-coin-is-worth': ['D536', 'A lemonade stand under a tree with a striped awning, a pitcher and three cups on its table, a round jar with coins in it, a bowl of lemons and a puppy sitting beside the stand, drawn as an outline to color'],
+  'count-the-coins': ['D537', 'A piggy bank on a rug with six coins in a row in front of it, a toy train on a shelf, a cat asleep on a cushion and a window with curtains, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

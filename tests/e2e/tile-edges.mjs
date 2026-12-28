@@ -60,6 +60,7 @@ const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's f
   'handy',   // since pass PP (engineer PC4): a hand and what it does, a step that keeps us clean or a moment of the day, on an answer tile
   'safely',   // since pass PP (engineer PC5): a slide, a swing, a place in a school or what a child does there, on an answer tile
   'compare', 'openline',   // pass QV (engineer E6): a sign, two numbers and the sign between them, or an open number line
+  'cents',   // pass QV (engineer E11): a coin or a group of coins, on an answer tile
   'bundle',   // pass QV (engineer E1): ten frames, bundles of ten sticks with loose ones, and a hundred square with strips and single squares
   'teens',   // since pass QQ (engineer KC4): a group past ten, a full ten frame and its loose ones, on an answer tile
   'fix',   // since pass OO (engineer EB4): a problem, a thing to try, a bridge, a change or a step, on an answer tile

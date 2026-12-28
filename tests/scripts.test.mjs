@@ -296,6 +296,8 @@ const PICTURE_NAMES = {
   // People, pictures of two people, and a family's food, music, clothes and days (pass OO, engineer EC1: People I know, Things my family
   // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
   folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
+  // Coins (pass QV, engineer E11): a line names every kind of coin it shows, or says coins; the rules test's truth judge (qve11t) reads the numbers.
+  cents: { every: true, unnamed: (h, said) => (/\bcoins?\b/i.test(said) ? [] : [...new Set(String(h.show).replace(/^[a-z]+\./, '').replace(/[^pndq]/g, ''))].map((k) => L.QVE11_COINS[k]).filter((c) => !new RegExp(`\\b(?:${c.one}|${c.many})\\b`, 'i').test(said)).map((c) => `the ${c.one}`)) },
   // Equal groups of real things (pass QV, engineer E5: Count the groups): a line names the things counted.
   bunch: { every: true, unnamed: (h, said) => { const t = L.QVE5_BUNCHES[String(h.show).split('.')[0]]; return t && new RegExp(`\\b(?:${t.unit}|${t.many})\\b`, 'i').test(said) ? [] : [`the ${t ? t.unit : h.show}`]; } },
 };
@@ -398,7 +400,8 @@ for (const mod of L.MODULES) {
       // Since pass QQ (engineer KC5) a sign in a number sentence is said by its name (4 + 3 = 7, "four plus three equals seven"), and a number
       // up to ten as its word; + and = had no name here, and a + alone was read as a pattern, which threw.
       const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point', '+': 'plus', '\u2212': 'minus', '=': 'equals', ...Object.fromEntries(OE4_WORD.map((w, i) => [String(i), w])) };
-      const fine = words.every((w) => said.includes(w.toLowerCase()) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
+      // Since pass QV (engineer E11) a number with the cent sign is said as its word and cents: 7¢, "seven cents".
+      const fine = words.every((w) => said.includes(w.toLowerCase()) || (/^\d+\u00a2$/.test(w) && said.includes(`${OE4_WORD[parseInt(w, 10)]} cent`)) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
       // Since pass QR a turn that asks the child to read a word sound by sound (Your turn. Say the three sounds) never says it, and the next
       // line does (Did you say mop?), so its letters are held to the next line's words: a turn
       // whose next line asks after another word still fails.

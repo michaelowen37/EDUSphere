@@ -17500,6 +17500,10 @@ export const COLOR_PAGES = {
   'one-or-more': ['D541', 'Three foxes in three boxes on a hill, one goat beside two trees, and four crabs walking along a shore below'],
   'now-or-done': ['D560', 'A duck painting a picket fence halfway along, a frog filling a bucket at a pump, and a cat resting on a finished stone wall'],
   'every-beat-has-a-vowel': ['D561', 'A rabbit with a basket of mittens beside a big pumpkin, a robot in a helmet, and a cactus in a pot on a garden wall'],
+  // Pass QV, engineer r8: the quick words.
+  'quick-words-1': ['D542', 'A frog on a log, a hen by a big open box, a dog asleep on a bed, a cat beside a cake on a low table, and a fly on the lid of a jar'],
+  'quick-words-2': ['D543', 'Two ducks and one frog in a pond, four pigs in a row behind a fence, and a hen wearing two different socks'],
+  'quick-words-3': ['D560', 'A duck going up a grassy hill, a pig going down the other side, a hen stepping out of a big box, and a small bus with a cow looking out of the window'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

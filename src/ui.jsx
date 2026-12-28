@@ -2178,7 +2178,7 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
   // since pass MW a look that is a state its line names is said with it (pictureLookName: a broken crayon, a sleeping baby).
   // A look that needs the live palette (bird~big's gold beak) is a function of it, and since pass NE (EARMARKS A92) it is handed dkPaper too
   // (plate~food's rim on the dark theme's paper), and since pass NR the drawing's unique id, for a look with clip paths (teacher~hands).
-  const lookArt = look && (look === 'three' ? <QVR7Three what={base} /> : qvr1SceneOf(base, look) || ICON_LOOKS[`${base}~${look}`]);
+  const lookArt = look && (look === 'three' ? <QVR7Three what={base} /> : qvr1SceneOf(base, look) || qvr8SceneOf(base, look, dk) || ICON_LOOKS[`${base}~${look}`]);
   const shown = (typeof lookArt === 'function' ? lookArt({ grey, gold, dk, dkPaper, uid }) : lookArt) || body;
   // grow (pass NR, round three's screen read, its MUST FIX 2): [how much larger, the middle of the drawing's ink from top to bottom] draws the
   // drawing larger inside the same box, its ink's middle at the box's middle, for a thing with no words on a print question's tile
@@ -2203,6 +2203,18 @@ function QVR7Three({ what }) {
   return <g>{[[26, 0], [0, 50], [52, 50]].map(([x, y]) => <g key={x} transform={`translate(${x} ${y}) scale(0.48)`}>{QVR1_ANIMALS.has(what) ? <StudentPicture name={what} size={100} /> : <IconPic name={what} size={100} />}</g>)}</g>;
 }
 const qvr1SceneOf = (base, look) => (/^(?:on|by)-[a-z]+$/.test(look) ? <QVR1Scene what={base} on={look.slice(3)} by={look.startsWith('by-')} /> : null);
+// Grade 1's quick words (pass QV, engineer r8): what a little word changes, drawn. Four animals in two rows, one, two or all four of them of the first kind
+// (duck~two-frog), on a card with an edge of its own, so two groups side by side never read as one; and one animal with an arrow, going up or down a hill, or
+// into or out of an open box. The arrow is the same in each and says which way, so the two directions differ by the arrow and by where the animal stands,
+// never by a color.
+const qvr8Animal = (name, x, y, k) => <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${k})`}>{QVR1_ANIMALS.has(name) || name === 'duck' ? <StudentPicture name={name} size={100} /> : <IconPic name={name} size={100} />}</g>;
+const QVR8_PATHS = { up: [40, 6, 0.4, 'M22 58 L22 30', 'M12 38 L22 24 L32 38'], down: [40, 6, 0.4, 'M22 30 L22 58', 'M12 50 L22 64 L32 50'], into: [4, 2, 0.42, 'M50 14 Q74 14 74 36', 'M64 30 L74 44 L84 30'], out: [2, 52, 0.42, 'M66 48 Q66 18 40 18 Q24 18 24 36', 'M14 30 L24 44 L34 30'] };
+function QVR8Scene({ what, how, other, dk }) {
+  if (how === 'one' || how === 'two' || how === 'all') { const first = how === 'one' ? 1 : how === 'two' ? 2 : 4; return <g><rect x="2" y="2" width="96" height="96" rx="9" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="2.5" />{[[7, 7], [51, 7], [7, 50], [51, 50]].map(([x, y], i) => qvr8Animal(i < first ? what : other, x, y, 0.42))}</g>; }
+  const [x, y, k, line, head] = QVR8_PATHS[how]; const ink = dk ? '#F4E3C8' : '#7A2E1A';
+  return <g><g transform={other === 'hill' ? 'translate(10 22) scale(0.8)' : how === 'out' ? 'translate(46 46) scale(0.54)' : 'translate(44 44) scale(0.56)'}><IconPic name={other === 'hill' ? 'hill~plain' : 'box'} size={100} /></g>{qvr8Animal(what, x, y, k)}<path d={line} fill="none" stroke={ink} strokeWidth="6" strokeLinecap="round" /><path d={head} fill="none" stroke={ink} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></g>;
+}
+const qvr8SceneOf = (base, look, dk) => { const m = /^(?:(one|two|all)-([a-z]+)|(up|down)-(hill)|(into|out)-(box))$/.exec(look); return m ? <QVR8Scene what={base} how={m[1] || m[3] || m[5]} other={m[2] || m[4] || m[6]} dk={dk} /> : null; };
 // Another look of an icon, named after a tilde (pass MP), as a shape's look is (shape:triangle~thin): block~wood is the wooden block
 // of the material and magnet lessons, its grain on every face; baby~asleep (pass MV) is the baby asleep, for the lines that say a baby
 // is sleeping, her head tipped to one side, her eyes closed, a soft closed smile and her hands resting, with no bottle; and plate~food is MyPlate's plate, fruits and vegetables on half of it

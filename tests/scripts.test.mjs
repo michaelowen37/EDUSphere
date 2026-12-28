@@ -1555,7 +1555,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const prekBanks = new Set(L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules.flatMap((m) => m.generators || [])));
   for (const b of prekBanks) for (let s = 1; s <= 60; s++) { let q; try { q = L.generateQuestion(b, s); } catch (e) { continue; } walk([q.visual, q.explainVisual, q.choices], b); }
   // One thing on another (pass QV, r1: hen~on-hill) is drawn by QVR1Scene from its two names, so its holder must stand on QVR1_TOPS' list.
-  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~(?:on|by)-([a-z]+)$/.exec(name); return !!m && holders.has(m[1]); };
+  // Grade 1's quick words (pass QV, r8) draw four animals of two kinds (duck~two-frog) and one going up or down a hill, into or out of a box: QVR8Scene.
+  const QVR8_SCENE = /^(?:duck|frog|hen|pig)~(?:(?:one|two|all)-(?:duck|frog|hen|pig)|(?:up|down)-hill|(?:into|out)-box)$/;
+  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~(?:on|by)-([a-z]+)$/.exec(name); return (!!m && holders.has(m[1])) || QVR8_SCENE.test(name); };
   // Three of one thing (pass QV, r7: dish~three) is drawn by QVR7Three from the thing's own drawing, so the thing must be drawn: an icon of IconPic's, or the fox.
   const threeOf = (name) => { const m = /^([a-z]+)~three$/.exec(name); return !!m && /function QVR7Three/.test(ui) && (m[1] === 'fox' || new RegExp(`(?:^|[\\s{,])${m[1]}: [<(]`, 'm').test(ui)); };
   const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name) && !(kind === 'icon' && (onOne(name) || threeOf(name)))).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');

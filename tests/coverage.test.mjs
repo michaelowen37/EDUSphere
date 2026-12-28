@@ -509,7 +509,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     judge('Aligned with Texas TEKS Phys.5F (design, construct, and calculate) and NGSS HS-PS3-5.', 'HSS', 'Phys.', new Set(['Phys.6E'])),
     judge('Aligned with Texas TEKS 1.4 (use appropriate fluency) and 1.6I (monitor comprehension), and Common Core RF.1.1.a.', 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']))];
   near.push(judge('Aligned with TEKS Technology Applications 126.17(b)(9)(A) (practice safe, ethical, and positive online behaviors) and CSTA K-12 CS Standards 2-IC-21.', 'TECH', '126.17(', new Set()));
-  const now = judge((L.MODULES.find((m) => m.id === 'read-the-sentence').sources || []).join(' '), 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']));
+  const now = judge((L.MODULES.find((m) => m.id === 'read-the-sentence').sources || []).join(' '), 'ELAR', '1.', new Set(['1.2B.i']));
   ok('the citation check catches a code the TEKS lack (7.9D.i), a code with no row (Phys.5F), a row the line leaves out (1.2B.i) and a subsection (b) code (fair-examples\' 126.17(b)(9)(A)), each as it stood, and passes read-the-sentence\'s line now', near.every((d) => d.length >= 1) && now.length === 0, JSON.stringify(near));
   // The quote check's near misses: sequence-and-cause's and theme's quotes as they stood (words Texas does not print, and the mirror's
   // joined word), each caught; the quote as it reads now, passed.

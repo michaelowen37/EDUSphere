@@ -16536,6 +16536,8 @@ export const COLOR_PAGES = {
   'find-out-and-show': ['D495', 'A pond with a duck and three ducklings on it, a frog on a lily pad, tall cattails, and a picnic blanket on the grass with an open sketch pad and two crayons, drawn as an outline to color'],
   'blends-both-ends': ['D508', 'A frog in a striped vest sitting on a raft on a pond, a crab on a tree stump at the edge, tall grass around it, a wrapped gift with a big bow beside the stump, and a round blimp floating in the sky'],
   'ck-ng-wh': ['D509', 'A king with a tall crown on a swing under a tree, a duck riding on the roof of a toy truck beside him, a sock hanging on a branch, a big rock and a stack of four bricks'],
+  'read-it-like-talk': ['D518', 'A girl on a striped rug reading a picture book aloud to a row of listeners, a teddy bear, a stuffed rabbit and a sleepy puppy, a lamp, a shelf with four books and a window with curtains behind them'],
+  'fix-it-as-you-read': ['D519', 'A boy at a picnic table under a tree looking closely at an open book through a round magnifying glass, a duck in a small round tub of water beside the table, a hat with dots on the bench and two butterflies'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

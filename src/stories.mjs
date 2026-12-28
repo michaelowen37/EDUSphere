@@ -17488,6 +17488,8 @@ export const COLOR_PAGES = {
   'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
+  'how-many-more-1': ['D530', 'A squirrel with a long row of acorns and a smaller squirrel with a short row of acorns side by side under a big oak tree, a mushroom, a fence and hills behind, drawn as an outline to color'],
+  'past-the-next-ten': ['D531', 'A hen beside an egg tray with one empty place, a chick rolling an egg toward it, a basket of eggs, a barn, a fence and sunflowers behind, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

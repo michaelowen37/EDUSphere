@@ -6570,7 +6570,7 @@ const PREK_DERIVE = {
       // Since pass QR kindergarten's three consonant sounds lessons, by the same reason.
       'letter-sounds', 'letter-sounds-more', 'letter-sounds-last', 'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter',
       // Since pass QR (engineer L8) Words we know by sight and Spell a word, whose lines say zzz, vvv and sss.
-      'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word',
+      'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'fix-it-as-you-read', 'words-by-sight', 'spell-a-word',
       // Since pass QR (engineer L9) the two lessons that put a word together by ear.
       'little-word-at-the-end', 'wait-for-the-last-sound'];
     const hisses = (t, once) => L.speechPieces(t, once ? { once: true } : {}).filter((p) => p.sound && p.sound.length === 1 && 'sfzv'.includes(p.sound));
@@ -11364,7 +11364,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // row does (tests/scripts.test.mjs), and may hold the line drawings of things (art) the row also draws.
     else if (q.visual && q.visual.kind === 'row') { if (!(Array.isArray(q.visual.items) && q.visual.items.length >= 2 && q.visual.items.length <= 3 && q.visual.items.every((h) => h && ['pic', 'shape', 'icon', 'art'].includes(h.kind) && typeof h.name === 'string' && h.name))) problems.push('row of pictures out of range'); }
     // Writing drawn as print (pass ND, the spacing lessons): a sentence, or a squeezed one, as words.
-    else if (q.visual && q.visual.kind === 'print') { if (typeof q.visual.text !== 'string' || !q.visual.text.trim() || !/^[A-Za-z_ .!?]+$/.test(q.visual.text) || !/[A-Za-z]/.test(q.visual.text)) problems.push('print picture is not writing'); }
+    else if (q.visual && q.visual.kind === 'print') { if (typeof q.visual.text !== 'string' || !q.visual.text.trim() || !/^[A-Za-z_ .,!?]+$/.test(q.visual.text) || !/[A-Za-z]/.test(q.visual.text)) problems.push('print picture is not writing'); }
     // A quick look (pass OE, engineer E2): a group under a cover (OE2_GlanceCover), one to six dots or things at places inside its box, the dots
     // as many as their count, or a counting row of one to three shapes.
     else if (q.visual && q.visual.kind === 'glance') { const g = q.visual.show || {}; const at = Array.isArray(g.at) ? g.at : []; const inBox = Array.isArray(g.box) && at.length >= 1 && at.length <= 6 && at.every((p) => Array.isArray(p) && p[0] >= 0 && p[1] >= 0 && p[0] <= g.box[0] - 1 && p[1] <= g.box[1] - 1);

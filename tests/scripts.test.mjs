@@ -63,7 +63,9 @@ const FRIEND_OR_ANIMALS = /\b(?:friends?|animals)\b/;
 // The number words by value, zero to ten, for the parts below (pass OE, engineer E4).
 const OE4_WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const PICTURE_NAMES = {
-  jot: { every: true, unnamed: (h, said) => L.qucTokens(h).flatMap((t) => L.qucHeard(t)).filter((w) => !new RegExp(`\\b(?:${w})`, 'i').test(said)) },   // who, what they do, where, a child, or a thing and its two words (pass QU)
+  // who, what they do, where, a child, or a thing and its two words (pass QU). Since pass QV (r4) grade 1's lines say some of them another way, each the
+  // same thing: next to for by, sang for sing, dug for dig, a nap for sleep, dots for spotted, and not big for tiny.
+  jot: { every: true, unnamed: (h, said) => L.qucTokens(h).flatMap((t) => L.qucHeard(t)).filter((w) => !new RegExp(`\\b(?:${{ by: 'by|next to', sing: 'sing|sang', dig: 'dig|dug', sleep: 'sleep|nap', spotted: 'spotted|dots', tiny: 'tiny|not big' }[w] || w})`, 'i').test(said)) },
   // Parts of a computer, steps, patterns, loops and a robot's paths (pass QS, engineer T1: Tell and show, First, next, then, last, and Do it
   // again): a line names every picture it shows, by the word or two that tell it (qst1Heard).
   coder: { every: true, unnamed: (h, said) => L.qst1Tokens(h).filter((t) => !L.qst1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst1Name(t)) },
@@ -1722,7 +1724,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'fix-it-as-you-read', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);

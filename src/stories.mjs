@@ -17532,6 +17532,10 @@ export const COLOR_PAGES = {
   'thank-you-letter': ['D557', 'A bear in a scarf putting an envelope into a big round mailbox by a garden fence, a kite with a long tail in the sky, a snail on a fence post, sunflowers and a path that leads to a cottage, drawn as an outline to color'],
   'ask-and-look': ['D562', 'A fox in a checked cap looking at a snail on a leaf through a round magnifying glass, an owl reading a big open book on a branch above, a pond with lily pads and a frog beside them, drawn as an outline to color'],
   'tell-what-you-found': ['D563', 'A rabbit standing on a tree stump and holding up a big homemade book with a crab on its cover, a duck, a mouse and a hedgehog sitting in the grass to listen, bunting between two trees and a basket of books, drawn as an outline to color'],
+  'ask-to-know-more': ['D558', 'A child with a hand cupped around an ear on a striped rug, listening to a sleeping cat, a wind chime by the window and a spinning top, with a bookshelf, a potted fern and a round table with a teapot'],
+  'give-the-steps': ['D559', 'Two children back to back on a patterned rug, each drawing on a big sheet of paper, with a jar of crayons between them, a basket of blocks, a sleeping cat and a round window'],
+  'add-to-the-talk': ['D560', 'Four children on a round rug passing a big ball of yarn from one to the next, the yarn making a zigzag between their hands, with a potted plant, a shelf of toys and a window with clouds'],
+  'meet-and-tell': ['D561', 'Three children by a gate, the one in the middle holding out a hand toward each of the other two, a dog with a spotted ear beside them, with sunflowers, a picket fence and a kite high in the sky'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

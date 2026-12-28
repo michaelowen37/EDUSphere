@@ -47,6 +47,7 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 | 1 | Sky, water and living things | Balance the Scale (balance) |
 | 1 | Our community | Step on the Goods (path) |
 | 1 | Beat, high, low, loud, soft | Big Maze (maze) |
+| 1 | Talking and Listening | Which Way Around (turn) |
 | 1 | Writing Sentences and Stories | Naming or Doing (buckets) |
 | 2 | Numbers to 1,000 | Huge Maze (maze), Space Shooter: Even Numbers (ship) |
 | 2 | Reading longer words and stories | Catch the Compound Words (catch) |

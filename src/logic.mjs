@@ -21880,7 +21880,7 @@ function GRADE1_READING_MODULES() { return [
       example: { kind: 'letters', text: 'cat cart', caption: 'Cat has the apple sound. Cart has the vowel sound in car.' },
       script: [
         { say: 'This is a cat. Put the letter r after its vowel, and the word says cart. The apple sound is gone!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'cart' }] }, b: { kind: 'print', text: 'cat   cart' } } },
-        { say: 'When the letter r stands right after a vowel, it is the boss. The two letters make a new sound together.', show: { kind: 'letters', text: 'cart', highlight: 'ar' } },
+        { say: 'When the letter r stands right after a vowel, as it does in cart, the letter r is the boss. The two letters make a new sound together.', show: { kind: 'letters', text: 'cart', highlight: 'ar' } },
         { say: 'The letters A and R say the vowel sound in car. Star, jar and card have it, too.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'car' }, { kind: 'icon', name: 'star' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'jar' }, { kind: 'icon', name: 'card' }] } } },
         { say: 'So do barn, yarn, shark, scarf and arm.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'barn' }, { kind: 'icon', name: 'yarn' }, { kind: 'icon', name: 'shark' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'scarf' }, { kind: 'icon', name: 'arm' }] } } },
         { say: 'The letters O and R say or. Cuh, or, nnn. Corn! It is the vowel sound in corn, and fork and horse have it, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'corn' }, { kind: 'icon', name: 'fork' }, { kind: 'icon', name: 'horse' }] } },
@@ -21888,7 +21888,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Girl, shirt and skirt have the vowel sound in bird.', show: { kind: 'row', items: [{ kind: 'icon', name: 'girl' }, { kind: 'icon', name: 'shirt' }, { kind: 'icon', name: 'skirt' }] } },
         { say: 'Here is a surprise. Fern has E and R, and nurse and purse have U and R, but all of them say er, just like bird! A fern is a green plant.', show: { kind: 'row', items: [{ kind: 'icon', name: 'fern' }, { kind: 'icon', name: 'nurse' }, { kind: 'icon', name: 'purse' }] } },
         { say: 'Your ears cannot tell which letters say er. Your eyes learn it, a word at a time.', show: { kind: 'print', text: 'fern   bird   nurse' } },
-        { say: 'Read the word. Which picture has the same vowel sound? Tuh, er, nnn. Turn! You hear er in bird, too.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'turn' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'car' }, { kind: 'icon', name: 'corn' }, { kind: 'icon', name: 'bird' }] } } },
+        { say: 'Read the word. Which picture has the same vowel sound? Tuh, er, nnn. Turn! Is it the car, the corn or the bird? You hear er in bird, so it is the bird.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'turn' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'car' }, { kind: 'icon', name: 'corn' }, { kind: 'icon', name: 'bird' }] } } },
         { say: 'Put the letter r after the vowel. Read the new word, and find its picture. Bid turns into bird.', show: { kind: 'pair', a: { kind: 'icon', name: 'bird' }, b: { kind: 'print', text: 'bid   bird' } } },
         { say: 'Take away the letter r. Read what is left, and find its picture. Curb turns into cub, hurt turns into hut, and port turns into pot.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cub' }, { kind: 'icon', name: 'hut' }, { kind: 'icon', name: 'pot' }] } },
         { say: 'Chirp turns into chip, and carp turns into cap. A carp is a big fish, and a cap is a hat.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chip' }, { kind: 'icon', name: 'cap' }] } },
@@ -64477,15 +64477,17 @@ const qvr6Part = (w) => g1Parts(w).find((p) => G1_HOME[p]);
 const qvr6Vow = (w, seen = []) => (qvr6Part(w) ? `the vowel sound in ${qvr6Home(qvr6Part(w), seen)}` : qvr2Vow(w));
 // A word said sound by sound; the words car and book, which name their own sounds, borrow another word there.
 const qvr6Run = (w) => g1Parts(w).map((p) => (G1_SAID[p] && G1_SAID[p].startsWith('the ') ? `the vowel sound in ${qvr6Home(p, [w])}` : g1Sound(p, w))).join(', ');
+// What sets two words of one vowel sound apart, as r2's qvr2Apart has it; a word that ends with its vowel sound (car) has it named by a word not on the screen.
+const qvr6Apart = (o, w, seen) => qvr2Apart(o, w).map((s) => { const m = /^the vowel sound in ([a-z]+)$/.exec(s || ''); return m ? qvr6Vow(m[1], seen) : s; });
 const QVR6_ACTS = new Set(['point', 'boil', 'chew', 'yawn', 'catch', 'hatch', 'match', 'split', 'splash', 'scrub', 'strong', ...QVR2_ACTS]);   // a picture of what one does, so its reason does not begin The boil
 // Why a tapped picture, or a tapped printed word, is not the one: its vowel first, and where the vowels are one, its first sound, its last, and a sound one has
 // and the other has not.
 const qvr6PicWhy = (o, w, seen, what = 'this word') => { const act = QVR6_ACTS.has(o); const name = act ? 'That picture' : `The ${o}`; const say = act ? `is for ${o}. It ` : ''; const want = g1Long(w) ? `the vowel in ${what} says ${g1Long(w)}` : `${what} has ${qvr6Vow(w, seen)}`;
   if (qvr6Vow(o) !== qvr6Vow(w)) return { name, why: act ? `is for ${o}, and ${want}.` : `has ${g1Long(o) ? `a vowel that says ${g1Long(o)}` : qvr6Vow(o, seen)}, and ${want}.` };
-  const d = qvr2Apart(o, w); return { name, why: d[0] === 'has no' ? `${say}has no ${d[1]}, and ${what} does.` : d[2] === null ? `${say}has ${d[1]} in it, and ${what} does not.` : `${say}${d[0]} ${d[1]}, and ${what} ${d[0]} ${d[2]}.` }; };
-const qvr6WordWhy = (o, w, seen) => { const own = (x) => (qvr6Part(x) ? `${qvr6Home(qvr6Part(x), seen)}'s` : null); const want = own(w) ? `we want ${own(w)}` : g1Long(w) ? `we want one that says ${g1Long(w)}` : `we want ${qvr2Vow(w)}`;
+  const d = qvr6Apart(o, w, seen); return { name, why: d[0] === 'has no' ? `${say}has no ${d[1]}, and ${what} does.` : d[2] === null ? `${say}has ${d[1]} in it, and ${what} does not.` : `${say}${d[0]} ${d[1]}, and ${what} ${d[0]} ${d[2]}.` }; };
+const qvr6WordWhy = (o, w, seen) => { const own = (x) => (qvr6Part(x) ? `${qvr6Home(qvr6Part(x), seen)}'s` : null); const want = own(w) ? `we want ${own(w)}` : g1Long(w) ? `we want a vowel that says ${g1Long(w)}` : `we want ${qvr2Vow(w)}`;
   if (qvr6Vow(o) !== qvr6Vow(w)) return { name: 'That word', why: `says ${o}. ${own(o) ? `Its vowel sound is ${own(o)}` : g1Long(o) ? `Its vowel says ${g1Long(o)}` : `It has ${qvr2Vow(o)}`}, and ${!own(o) && own(w) ? `we want ${qvr6Vow(w, seen)}` : want}.` };
-  const d = qvr2Apart(o, w); return { name: 'That word', why: `says ${o}. ${d[0] === 'has no' ? `It has no ${d[1]}, and the picture's word does.` : d[2] === null ? `It has ${d[1]}, and the picture's word does not.` : `It ${d[0]} ${d[1]}, and we want ${d[2]}.`}` }; };
+  const d = qvr6Apart(o, w, seen); return { name: 'That word', why: `says ${o}. ${d[0] === 'has no' ? `It has no ${d[1]}, and the picture's word does.` : d[2] === null ? `It has ${d[1]}, and the picture's word does not.` : `It ${d[0]} ${d[1]}, and we want ${d[2]}.`}` }; };
 // Read the word, silent, and tap its picture; and a picture, with the printed word that goes with it. The nearest wrong one comes seven times in ten.
 function qvr6Read(rng, near) {
   const w = pick(rng, Object.keys(near)); const three = [w, ...qvr2Two(rng, near[w])];
@@ -64502,8 +64504,8 @@ function qvr6Which(rng, near) {
 const QVR6_TWO_SOUNDS = { ow: ['cow', 'snow'], oo: ['moon', 'book'] };
 function qvr6Gap(rng, rows) {
   const [team, words, others] = pick(rng, pick(rng, rows)); const w = pick(rng, words); const wrong = pick(rng, others); const last = w.endsWith(team); const home = qvr6Home(qvr6Part(w), [w]);
-  const why = (o) => ({ name: `The letters ${qvr2Letters(o)}`, why: QVR6_TWO_SOUNDS[o] ? `can say the sounds in ${QVR6_TWO_SOUNDS[o].join(' and ')}, and this word has ${home}'s.` : G1_LONG[o] ? `say ${G1_LONG[o]}, and this word has ${home}'s vowel sound.` : G1_SAID[o] === G1_SAID[team] ? (last ? 'can say that, but they almost never end a word.' : 'can say that, but they mostly wait for the end of a word.') : `say the vowel sound in ${qvr6Home(o, [w])}, and this word has ${home}'s.` });
-  const spelled = (o) => (o === 'oo' ? { name: 'Two of the letter O', why: why(o).why } : why(o));
+  const why = (o) => ({ name: `The letters ${qvr2Letters(o)}`, why: QVR6_TWO_SOUNDS[o] ? `can say the sounds in ${QVR6_TWO_SOUNDS[o].join(' and ')}, and this word has ${home}'s.` : G1_LONG[o] ? `say ${G1_LONG[o]}, and this word has ${home}'s vowel sound.` : G1_SAID[o] === G1_SAID[qvr6Part(w)] ? (last ? 'can say that, but they almost never end a word.' : 'can say that, but they mostly wait for the end of a word.') : `say the vowel sound in ${qvr6Home(o, [w])}, and this word has ${home}'s.` });
+  const spelled = (o) => (/^(?:oo|ee)$/.test(o) ? { name: `Two of the letter ${o[0].toUpperCase()}`, why: why(o).why } : why(o));
   return { type: 'choice', story: null, prompt: "Which team finishes the picture's word?", choices: shuffle(rng, [team, ...wrong]).map(qvr1Print), answer: qvr1Print(team), aboutWords: [w],
     explain: `${capFirst(w)} has the vowel sound in ${home}, and its team is ${last ? 'at the end of' : 'inside'} the word. It is ${team === 'oo' ? 'two of the letter O' : `the letters ${qvr2Letters(team)}`}.`, visual: { kind: 'pair', a: qvr1Pic(w), b: { kind: 'print', text: w.replace(team, '__') } }, explainVisual: qvr1Card(w), whyNot: qvr1Whys(wrong, qvr1Print, spelled), alsoRight: [] };
 }
@@ -69719,7 +69721,7 @@ const QST1_LISTS = {
 };
 // Each line's picture by its words, for a screen reader and for the name a tapped picture says.
 for (const [xs, ys] of Object.values(QVR1_LINES)) for (const x of xs) for (const y of ys) LOOK_NAMES[`${x}~on-${y}`] = `${x} on a ${y}`;
-for (const [xs, ys, ps] of Object.values(QVR2_LINES)) for (const x of xs) for (const y of ys) for (const p of ps) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
+for (const [xs, ys, ps] of [...Object.values(QVR2_LINES), ...Object.values(QVR6_LINES)]) for (const x of xs) for (const y of ys) for (const p of ps) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
 // The four jobs, each a list of steps that stand in one order only, since each step needs the one before it.
 export const QST1_JOBS = { sandwich: ['bread', 'jam', 'shut', 'bite'], card: ['draw', 'tuck', 'seal', 'mail'], snowman: ['base', 'belly', 'head', 'cap'], picture: ['open', 'dip', 'paint', 'hang'] };
 // The pieces of a pattern, three shapes in three colors or a robot's three moves; and the moves a loop can repeat.

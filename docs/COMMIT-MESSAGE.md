@@ -6,7 +6,7 @@ QS, QT, QU: kindergarten whole, 60 lessons rebuilt and 28 new
 - Stories: 31 new for the kindergarten lessons that had none, eight told anew, 39 mended, 31 Wonder questions, and a long story for each new course (neither has the core cast yet, EARMARKS L75).
 - The accuracy read of all 88 lessons (Fable): seven faults that had to be mended, among them a jar of eight coins counted as six and a question with two right answers, and 46 smaller ones, all mended.
 - Twenty of grade 1's lessons had lines that were wrong, and those are mended ahead of its rebuild. Q164, Q165 and Q166 are answered, each with option A.
-- Tests: check.sh: CHECK_SH_QU.
+- Tests: check.sh: 50 of 53 steps passed in the whole run (243 minutes); the other three were mended and run again whole, and passed.
 
 Passes: QS, QT, QU
 

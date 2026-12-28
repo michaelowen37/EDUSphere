@@ -17488,6 +17488,12 @@ export const COLOR_PAGES = {
   'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
+  'it-wants-you-to': ['D550', 'A hedgehog setting up a wooden signpost beside a patch of sprouts, a watering can, two snails walking around the patch on a curvy path, a gate and a big sun, drawn as an outline to color'],
+  'what-its-mostly-about': ['D551', 'A duck standing on top of a round table with three thick legs, a beaver tightening one leg, a toolbox, a frog holding a lamp and a wall of plain picture frames, drawn as an outline to color'],
+  'labels-and-captions': ['D552', 'A mouse on a ladder hanging a big framed picture of a hen, a rabbit holding a long blank strip to go under it, a pail of paste and three more empty frames leaning on the wall, drawn as an outline to color'],
+  'in-order-or-all-about': ['D553', 'A bear pinning blank cards on a string between two trees, the sun coming up behind a hill on one side, the moon and stars on the other side, an owl on a branch and a hen on a fence, drawn as an outline to color'],
+  'two-books-one-topic': ['D554', 'An owl on a branch with an open book under each wing, a mouse with a flashlight below, a pond with ice melting at its edge, and a big full moon, drawn as an outline to color'],
+  'which-kind-of': ['D555', 'Two big hoops lying on the grass that cross in the middle, a duck where they cross, a robin in one hoop, a fish in a round bowl in the other, flowers and tall grass all around, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

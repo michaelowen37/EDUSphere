@@ -3838,6 +3838,110 @@ STORIES['number-sentences-and-stories'] = {
     'Turn the story into a number sentence. Then say how you solved it.',
   ],
 };
+// The password (pass QV, writer WC). Blimp is buh, lll, the igloo sound, mmm, puh, five sounds (the lesson's own count); Kiran's four leave out mmm, which his shut lips
+// show him right before puh, as the lesson says of stump. Stump has five too, and Devi knocks four. Cares: a blanket fort on the floor.
+STORIES['sounds-in-a-row'] = {
+  about: 'a fort made of two chairs and a blanket, a password that needed a knock for every sound, and the sound that hid',
+  more: [{ serial: 'S5251', after: 1, alt: 'The boy knocking on a chair of the fort, the blanket hanging shut' }, { serial: 'S5252', after: 3, alt: 'The boy sitting on the rug with his lips shut tight and one finger on them' }, { serial: 'S5253', after: 4, alt: 'The blanket flung open and the boy crawling into the fort, his sister smiling inside' }, { serial: 'S5254', after: 5, alt: 'The big sister sitting outside the fort and knocking on a chair, the boy peeking out from the blanket and grinning' }],
+  title: 'The password', art: 'S5250', cast: [],
+  alt: 'A boy kneeling in front of a fort made of two chairs and a blanket, his big sister peeking out from under the blanket',
+  words: [
+    'Devi built a fort out of two chairs and a blanket, and she made a rule. Say the password, said Devi, and knock one time for every sound in it.',
+    'Today the password was blimp, like the fat airship on Kiran\'s pajamas. Easy, said Kiran. Buh, lll, the igloo sound, puh. He knocked on the chair four times, and the blanket stayed shut.',
+    'Wrong, said Devi from inside. So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.',
+    'Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. Mmm, said Kiran. Mmm was hiding right before puh!',
+    'He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. That made five, so he knocked five times, and the blanket flew open.',
+    'Tomorrow I pick the password, said Kiran. He picked stump, and it was Devi who sat outside and knocked four times. Wrong, said Kiran happily.',
+    'Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.',
+  ],
+  audio: [
+    '[playfully] Devi built a fort out of two chairs and a blanket, and she made a rule. [in a firm, big-sister voice] Say the password, said Devi, and knock one time for every sound in it.',
+    '[calmly] Today the password was blimp, like the fat airship on Kiran\'s pajamas. [in a small, eager voice] Easy, said Kiran. Buh, lll, the igloo sound, puh. [knocking on wood] [calmly] He knocked on the chair four times, and the blanket stayed shut.',
+    '[in a firm, big-sister voice] Wrong, said Devi from inside. [calmly] So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.',
+    '[pause] [thoughtful] Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. [in a small, eager voice] Mmm, said Kiran. Mmm was hiding right before puh!',
+    '[calmly] He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. [delighted] That made five, so he knocked five times, and the blanket flew open.',
+    '[in a small, eager voice] Tomorrow I pick the password, said Kiran. [playfully] He picked stump, and it was Devi who sat outside and knocked four times. [in a small, eager voice] Wrong, said Kiran happily.',
+    '[slowly, warmly] Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.',
+  ],
+};
+// Gas, said Nico (pass QV, writer WC). Snail with sss out is nail, clap with lll out is cap; gas with lll put in after guh is glass, and with rrr there it is grass (the lesson's lines).
+// Cares: Mom is beside the two-year-old the whole time and opens the door herself; his glass is plastic.
+STORIES['change-one-sound'] = {
+  about: 'a little brother at the back door with one small word, and the big sister who put a sound back in',
+  more: [{ serial: 'S5256', after: 1, alt: 'Mom crouching beside the small boy with her hands open, asking him to say it again' }, { serial: 'S5257', after: 2, alt: 'The big sister with one finger in the air, thinking about how her brother talked' }, { serial: 'S5258', after: 3, alt: 'The sister holding out a blue plastic glass of water, the small boy pushing it away with both hands' }, { serial: 'S5259', after: 5, alt: 'The small boy sitting on the green grass and patting it, his sister and his mom beside him in the yard' }],
+  title: 'Gas, said Nico', art: 'S5255', cast: [],
+  alt: 'A very small boy standing at the back door and pointing at it, his big sister and his mom looking at him',
+  words: [
+    'Nico was two, and he stood by the back door with one small word. Gas, said Nico. Gas!',
+    'We have no gas for you, little one, said Mom. She asked him to say it again, and he said it louder. It was still gas.',
+    'His big sister Ines knew how Nico talked. He said nail for snail, and he said cap for clap. He takes one sound out, said Ines, so I will put one back in!',
+    'I will put in lll, right after guh, said Ines. Glass! She held out his blue plastic glass of water, and Nico pushed it away with both hands.',
+    'So it matters what I put in, said Ines. I will try rrr in the same place. Grass!',
+    'Nico clapped his hands and pulled at the door. Mom opened it, and all three of them walked out onto the cool green grass. Gas, said Nico happily, and he sat right down in it.',
+    'Words are made of sounds, and one new sound makes a new word. It matters what you put in.',
+  ],
+  audio: [
+    '[gently] Nico was two, and he stood by the back door with one small word. [in a tiny, sure voice] Gas, said Nico. Gas!',
+    '[in a soft, puzzled voice] We have no gas for you, little one, said Mom. [calmly] She asked him to say it again, and he said it louder. It was still gas.',
+    '[thoughtful] His big sister Ines knew how Nico talked. He said nail for snail, and he said cap for clap. [pause] [in a clear, quick voice] He takes one sound out, said Ines, so I will put one back in!',
+    '[in a clear, quick voice] I will put in lll, right after guh, said Ines. Glass! [calmly] She held out his blue plastic glass of water, and Nico pushed it away with both hands.',
+    '[in a clear, quick voice] So it matters what I put in, said Ines. I will try rrr in the same place. Grass!',
+    '[delighted] Nico clapped his hands and pulled at the door. [warmly] Mom opened it, and all three of them walked out onto the cool green grass. [in a tiny, sure voice] Gas, said Nico happily, and he sat right down in it.',
+    '[slowly, warmly] Words are made of sounds, and one new sound makes a new word. It matters what you put in.',
+  ],
+};
+// A turn on the slide (pass QV, writer WC). Cake, lake, snake share their end, and cat only starts like cake; ball, bug, boat share their start, and coat only rhymes with boat;
+// sock, rock, block rhyme, and so does lock (the lesson's rows). Six, silly, seals start alike. Cares: Aunt Joy watches from the bench by the slide.
+STORIES['same-end-same-start'] = {
+  about: 'a game at the foot of the slide, a boy sent to the back of the line two times, and what he heard when he waited',
+  more: [{ serial: 'S5261', after: 1, alt: 'The girl at the slide shaking her head, the boy walking to the back of the line' }, { serial: 'S5262', after: 2, alt: 'The boy at the back of the line again, behind a very small girl with a very big hat' }, { serial: 'S5263', after: 3, alt: 'The boy with his arms crossed, thinking over both rows in his head' }, { serial: 'S5264', after: 5, alt: 'The boy coming down the slide with his arms up, his aunt clapping on the bench' }],
+  title: 'A turn on the slide', art: 'S5260', cast: [],
+  alt: 'A girl standing at the foot of a playground slide with one hand up, a boy first in a short line of children, his aunt on a bench',
+  words: [
+    'At the park, Tessa stood at the foot of the slide and made up a game. Say a word that fits my row, said Tessa, and you get a turn. Marcus\'s aunt Joy watched from the bench.',
+    'Cake, lake, snake, said Tessa. Cat, said Marcus, because cat started just like cake. Tessa shook her head and sent him to the back of the line.',
+    'Ball, bug, boat, said Tessa on his next turn. Marcus was ready with a rhyme. Coat, said Marcus. Back he went, behind a very small girl in a very big hat.',
+    'Marcus crossed his arms and went over both rows. The first row shared its end, said Marcus, and the second shared its start. I picked before I heard the whole row!',
+    'On his third turn he waited until Tessa was done. Sock, rock, block, said Tessa. Same end, said Marcus. Lock!',
+    'Down the slide he went, with Aunt Joy clapping. Marcus made a row of his own. Six, silly, seals. Tessa had to think for a long time.',
+    'A row can go two ways. Listen to the whole row to find out which.',
+  ],
+  audio: [
+    '[cheerfully] At the park, Tessa stood at the foot of the slide and made up a game. [in a bright, bossy voice] Say a word that fits my row, said Tessa, and you get a turn. [calmly] Marcus\'s aunt Joy watched from the bench.',
+    '[in a bright, bossy voice] Cake, lake, snake, said Tessa. [in a quick, sure voice] Cat, said Marcus, because cat started just like cake. [calmly] Tessa shook her head and sent him to the back of the line.',
+    '[in a bright, bossy voice] Ball, bug, boat, said Tessa on his next turn. [calmly] Marcus was ready with a rhyme. [in a quick, sure voice] Coat, said Marcus. [calmly] Back he went, behind a very small girl in a very big hat.',
+    '[pause] [thoughtful] Marcus crossed his arms and went over both rows. [in a quick, sure voice] The first row shared its end, said Marcus, and the second shared its start. I picked before I heard the whole row!',
+    '[calmly] On his third turn he waited until Tessa was done. [in a bright, bossy voice] Sock, rock, block, said Tessa. [in a quick, sure voice] Same end, said Marcus. Lock!',
+    '[delighted] Down the slide he went, with Aunt Joy clapping. [playfully] Marcus made a row of his own. Six, silly, seals. Tessa had to think for a long time.',
+    '[slowly, warmly] A row can go two ways. Listen to the whole row to find out which.',
+  ],
+};
+// The best ride at the lake (pass QV, writer WC). Raft with no fff says rat (the lesson's line): the sign's letters hang one by one, and the letter f fell. Cares: Grandpa runs the ride and
+// stands by the water in every scene, Yara wears her life vest, and every rider gets one. The pictures show the sign only from behind.
+STORIES['blends-both-ends'] = {
+  about: 'a raft ride that nobody wanted all morning, and the girl who walked around to read the sign herself',
+  more: [{ serial: 'S5266', after: 1, alt: 'A family hurrying away from the dock with a face, the girl and her grandpa waiting by the raft' }, { serial: 'S5267', after: 2, alt: 'Grandpa ringing his bell and waving his hat in a big circle, the girl beside him on the dock' }, { serial: 'S5268', after: 4, alt: 'The girl kneeling in the tall grass by the dock with something small and wooden held in both hands, her grandpa watching from the dock' }, { serial: 'S5269', after: 5, alt: 'A line of families all down the dock, the girl handing a life vest to a child, her grandpa laughing with his hat on the boards' }],
+  title: 'The best ride at the lake', art: 'S5265', cast: [],
+  alt: 'A girl in a life vest and her grandpa on a dock beside a wide wooden raft with a bench, a sign hanging above them seen from behind',
+  words: [
+    'Grandpa had the best ride at the lake fair, a wide wooden raft with a bench. He hung up his sign, letter by letter, and Yara buckled her life vest.',
+    'They waited all morning, and nobody came. One family read the sign, made a face, and hurried away. Maybe they cannot see us, said Grandpa.',
+    'So he rang his bell and waved his hat in big circles. A boy looked up at the sign and ran to hide behind his mother.',
+    'Yara walked around to the front and read the sign herself, one sound at a time. Rrr, the apple sound, tuh, said Yara. Rat rides? Grandpa, a letter fell off!',
+    'Yara hunted in the tall grass by the dock and found a wooden letter f. Raft ends with fff, tuh, said Yara. With no fff, it says rat!',
+    'Grandpa hung the letter back in its place, laughing so hard that his hat fell off. Soon there was a line all down the dock, and Yara handed out the vests.',
+    'In a blend, every letter keeps its sound. Skip a sound, and you read the wrong word.',
+  ],
+  audio: [
+    '[cheerfully] Grandpa had the best ride at the lake fair, a wide wooden raft with a bench. He hung up his sign, letter by letter, and Yara buckled her life vest.',
+    '[calmly] They waited all morning, and nobody came. One family read the sign, made a face, and hurried away. [in a deep, gravelly voice] Maybe they cannot see us, said Grandpa.',
+    '[bell ringing] [calmly] So he rang his bell and waved his hat in big circles. A boy looked up at the sign and ran to hide behind his mother.',
+    '[pause] [curious] Yara walked around to the front and read the sign herself, one sound at a time. [in a clear, small voice] Rrr, the apple sound, tuh, said Yara. Rat rides? Grandpa, a letter fell off!',
+    '[surprised] Yara hunted in the tall grass by the dock and found a wooden letter f. [in a clear, small voice] Raft ends with fff, tuh, said Yara. With no fff, it says rat!',
+    '[delighted] Grandpa hung the letter back in its place, laughing so hard that his hat fell off. Soon there was a line all down the dock, and Yara handed out the vests.',
+    '[slowly, warmly] In a blend, every letter keeps its sound. Skip a sound, and you read the wrong word.',
+  ],
+};
 STORIES['read-the-word'] = {
   about: 'three letters on a box, and the word that came out when they were pushed together',
   more: [{ serial: 'S336', after: 0, alt: 'The box with M A P on its side' }, { serial: 'S1640', after: 2, alt: 'Dad tapping the M, saying mmm' }, { serial: 'S1641', after: 3, alt: 'The finger sliding from M to A to P' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],

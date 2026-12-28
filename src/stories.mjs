@@ -17488,6 +17488,10 @@ export const COLOR_PAGES = {
   'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
+  'read-with-a-question': ['D548', 'A soft chair beside a tall lamp, an open book with a ribbon in it on the seat, a small rug, a goldfish in a round bowl on a low table, and one round moon in the window, drawn as an outline to color'],
+  'see-it-in-your-mind': ['D549', 'A wide bowl heaped with popcorn, a lemon with one slice cut from it, a fuzzy cat asleep on a round rug, a kettle with steam rising from it and a window with rain running down it, drawn as an outline to color'],
+  'books-remind-me': ['D570', 'A small school with one big door and four windows, a round tree beside it, a dog looking out over a low gate, a bicycle leaning on the tree, and a banana on a bench, drawn as an outline to color'],
+  'nearly-the-same-words': ['D571', 'A cat peeking over the top of a big box, a bat with its wings open beside a round moon, a baseball bat and a ball on the grass, and three wide steps going up, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

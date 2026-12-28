@@ -17466,6 +17466,9 @@ export const COLOR_PAGES = {
   'ck-ng-wh': ['D506', 'A king with a tall crown on a swing under a tree, a duck riding on the roof of a toy truck beside him, a sock hanging on a branch, a big rock and a stack of four bricks'],
   'make-ten-to-add': ['D507', 'A child at a kitchen counter putting the last muffin into a full baking tin, more muffins on a plate beside it, a mixing bowl, a rolling pin, a cat on a stool and a window with curtains'],
   'doubles-and-near': ['D508', 'Twin children in matching raincoats and boots jumping in two puddles side by side, a smaller child running to join them, a dog with an umbrella, a fence, flowers and a house behind'],
+  'open-vowels': ['D509', 'A fly with big eyes sitting on top of a wooden box, a hen standing beside the box, a crab on a small rug, and a wide sky with three puffy clouds'],
+  'ai-ay-ee-ea': ['D510', 'A seal riding in the front car of a toy train, a snail on a big leaf beside the track, a bee above a tree, and a sheep eating hay from a tray'],
+  'oa-ow-igh': ['D511', 'A goat in a coat standing in a boat on a lake at night, a toad on a floating log, a crow on the edge of the boat, and a big moon with stars'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

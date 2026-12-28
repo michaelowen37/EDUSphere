@@ -1707,10 +1707,10 @@ export const CURRICULUM = [
     // not yet taught are earmark E8 in docs/EARMARKS.md.
     source: 'Texas Essential Knowledge and Skills, Grade 1 English Language Arts and Reading (19 TAC §110.3, Adopted 2017); Common Core Grade 1 Reading: Foundational Skills, Literature and Language',
     standards: [
-      { framework: 'TEKS', code: '1.2A.iii', text: 'Distinguishing between long and short vowel sounds in one-syllable words.', moduleIds: ['silent-e'] },
+      { framework: 'TEKS', code: '1.2A.iii', text: 'Distinguishing between long and short vowel sounds in one-syllable words.', moduleIds: ['silent-e', 'open-vowels'] },
       { framework: 'TEKS', code: '1.2B.i', text: 'Decoding words in isolation and in context by applying common letter sound correspondences.', moduleIds: ['read-the-word', 'read-the-sentence'] },
       { framework: 'TEKS', code: '1.2B.ii', text: 'Decoding words with initial and final consonant blends, digraphs, and trigraphs.', moduleIds: ['blends-both-ends', 'sh-ch-th', 'ck-ng-wh'] },
-      { framework: 'TEKS', code: '1.2B.iii', text: 'Decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables.', moduleIds: ['read-the-word', 'silent-e'] },
+      { framework: 'TEKS', code: '1.2B.iii', text: 'Decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables.', moduleIds: ['read-the-word', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh'] },
       { framework: 'TEKS', code: '1.2F', text: 'Develop handwriting by printing words, sentences, and answers legibly leaving appropriate spaces between words.', moduleIds: ['tracing-more-small-letters', 'trace-small-letters-3', 'trace-small-letters-4', 'trace-small-letters-5'] },
       { framework: 'TEKS', code: '1.4', text: 'Use appropriate fluency (rate, accuracy, and prosody) when reading grade-level text.', moduleIds: ['read-the-sentence'] },
       { framework: 'TEKS', code: '1.6I', text: 'Monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down.', moduleIds: ['read-the-sentence', 'what-happened'] },
@@ -1785,8 +1785,8 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'RF.1.2.C', text: 'Isolate and pronounce initial, medial vowel, and final sounds (phonemes) in spoken single-syllable words.', moduleIds: ['sounds-in-a-row'] },
       { framework: 'CCSS', code: 'RF.1.2.D', text: 'Segment spoken single-syllable words into their complete sequence of individual sounds (phonemes).', moduleIds: ['sounds-in-a-row'] },
       { framework: 'CCSS', code: 'RF.1.3.A', text: 'Know the spelling-sound correspondences for common consonant digraphs.', moduleIds: ['sh-ch-th', 'ck-ng-wh'] },
-      { framework: 'CCSS', code: 'RF.1.3.B', text: 'Decode regularly spelled one-syllable words.', moduleIds: ['read-the-word', 'blends-both-ends'] },
-      { framework: 'CCSS', code: 'RF.1.3.C', text: 'Know final -e and common vowel team conventions for representing long vowel sounds.', moduleIds: ['silent-e'] },
+      { framework: 'CCSS', code: 'RF.1.3.B', text: 'Decode regularly spelled one-syllable words.', moduleIds: ['read-the-word', 'blends-both-ends', 'open-vowels'] },
+      { framework: 'CCSS', code: 'RF.1.3.C', text: 'Know final -e and common vowel team conventions for representing long vowel sounds.', moduleIds: ['silent-e', 'ai-ay-ee-ea', 'oa-ow-igh'] },
       { framework: 'CCSS', code: 'RF.1.4.A', text: 'Read grade-level text with purpose and understanding.', moduleIds: ['read-the-sentence'] },
       { framework: 'CCSS', code: 'RF.1.4.C', text: 'Use context to confirm or self-correct word recognition and understanding, rereading as necessary.', moduleIds: ['read-the-sentence'] },
       { framework: 'CCSS', code: 'RL.1.1', text: 'Ask and answer questions about key details in a text.', moduleIds: ['what-happened'] },

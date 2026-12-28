@@ -103,6 +103,13 @@ second out says so (`without`), so an educator can turn it off and it stays off.
 grade's course in that subject opens until both are finished, and a course below them opens the first, never the second. Where an educator turned the
 second off, the higher grade does not wait for it.
 
+**The next course (pass QV).** Finishing a course opens its next one, once. The courses of a subject stand in one line (`subjectPath`): grade by grade,
+and inside a grade in the order the screens list them, a second half right after its first. The next one is the first course after the finished one
+that belongs to the same grade and is not on yet, else the first course of the next grade up. If that one is on already, nothing opens. So a child who
+comes up through math gets Numbers to 120, then Adding and subtracting to 20, then Shapes, measuring and graphs, then grade 2. Until pass QV a
+finished course was looked at again after every later round, and each round opened one more course. Now passing a finished lesson again opens
+nothing, and a course an educator turned off is not opened again by a round that did not itself finish the course before it.
+
 ## Loop-back
 
 After `LOOP_BACK_AFTER` (2) failed rounds in a row on a module, counted since that

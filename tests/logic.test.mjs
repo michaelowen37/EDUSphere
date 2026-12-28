@@ -24734,7 +24734,7 @@ const moreRightProblems = (L) => { const r = {};
 // are measured; and children who know only a trick are counted. A wrong question, reason, line and picture are planted for each check.
 // ---------------------------------------------------------------------
 { await (async () => {
-  const MODS = { 'number-sentences-and-stories': 'adding-1', 'how-many-more-1': 'adding-1', 'past-the-next-ten': 'numbers-1' }; const ids = Object.keys(MODS);
+  const MODS = { 'number-sentences-and-stories': 'adding-1', 'how-many-more-1': 'adding-1', 'past-the-next-ten': 'adding-1' }; const ids = Object.keys(MODS);
   const ints = (t) => (String(t).match(/\d+/g) || []).map(Number); const pic = (c) => { const s = L.qve1Scene(String(c).replace('bundle:', '')); const tone = { g: 0, o: 0 }; for (const d of s.dots) tone[d.tone]++; return { ...tone, all: s.dots.length, gone: s.crosses.length, cells: s.cells.length, bars: s.bars || [], texts: s.texts.map((t) => t.text), wide: s.w }; };
   // A story read again from its words: what each sentence with a number or some does. A start is a sentence of being there, an end says Now.
   const COME = /swim over|get on\b|walk up|hop on\b|puts|Grandpa gives|from a friend/; const GO = /fly away|get off|walk off|hop off|takes|gives Grandpa|A friend gets/;
@@ -44967,6 +44967,32 @@ for (const cfg of [
     && both({ prompt: 'Which part shows that Duckling is careful?', choices: ['Duckling set the pot in the snow, and the soup cooled down'] }) && both({ prompt: 'Which part shows that Bat is brave?', choices: ['Bat looked in the cave, and there was her shoe'] }));
 })(); }
 
+// Finishing a course opens its next one once (pass QV, joiner JV5). In plain terms: this block plays rounds as the app does, writing the setting that
+// each opening writes, and passes finished lessons again and again. Until pass QV every later round opened one more course, so a child who finished
+// kindergarten math had grade 5 math seven rounds later; that code is planted here as it stood, and each check must fail on it.
+{ await (async () => {
+  const at = '2026-12-28T10:00:00.000Z'; const same = (a, b) => JSON.stringify(a) === JSON.stringify(b); const pass = (id) => L.makeQuickPlacedEvent(id, at); const ids = (c) => L.getCourse(c).modules.map((m) => m.id);
+  const old = (events) => { const on = L.enabledCourseIds(events); const done = L.deriveProgress(events).passedIds; const fin = (id) => L.getCourse(id).modules.every((m) => done.includes(m.id)); const out = [];
+    for (const id of on) { const c = L.getCourse(id); if (!fin(id)) continue; const second = L.COURSE_SPLITS.find((s) => s.from === id && !on.includes(s.to)); if (second) { out.push(second.to); continue; }
+      const up = L.COURSES.filter((x) => x.subject === c.subject && L.GRADES.indexOf(x.grade) > L.GRADES.indexOf(c.grade) && !on.includes(x.id) && !x.consent && !L.COURSE_SPLITS.some((s) => s.to === x.id)).sort(L.byGradeOrder); if (up.length && !out.includes(up[0].id)) out.push(up[0].id); } return out; };
+  // One round: a lesson passed, and whatever that opens written beside what is on, as the result screen writes it.
+  const play = (opens, events, lessons) => { let log = events; const opened = []; for (const id of lessons) { log = [...log, pass(id)]; const up = opens(log); if (up.length) { opened.push(...up); log = [...log, L.makeCoursesEnabledEvent([...L.enabledCourseIds(log), ...up], at)]; } } return { log, opened }; };
+  const all = (F) => { const bad = []; const say = (name, good) => { if (!good) bad.push(name); };
+    const k = play(F, [L.makeCoursesEnabledEvent(['counting-k', 'letters-k'], at)], ids('counting-k')); say('finishing kindergarten math opens Numbers to 120', same(k.opened, ['numbers-1']));
+    say('eight more passes open nothing more', same(play(F, k.log, ids('counting-k').slice(0, 8)).opened, [])); say('passes in another course open nothing either', same(play(F, k.log, ids('letters-k').slice(0, 5)).opened, []));
+    const off = [...k.log, L.makeCoursesEnabledEvent(['counting-k', 'letters-k'], at)]; say('what an educator turned off stays off, and nothing opens in its place', same(play(F, off, ids('counting-k').slice(0, 3)).opened, []));
+    const up = play(F, k.log, ['numbers-1', 'adding-1', 'shapes-1'].flatMap(ids)); say('grade 1 math opens one course at a time, and grade 2 after the last', same(up.opened, ['adding-1', 'shapes-1', 'numbers-2']));
+    const r = play(F, [L.makeCoursesEnabledEvent(['reading-1'], at)], ['reading-1', 'stories-1', 'writing-1'].flatMap(ids)); say('grade 1 reading, stories and writing open in turn, and then grade 2 reading', same(r.opened, ['stories-1', 'writing-1', 'reading-2']));
+    const g = play(F, [L.makeCoursesEnabledEvent(['numbers-1', 'adding-1', 'shapes-1'], at)], ['shapes-1', 'numbers-1', 'adding-1', 'shapes-1'].flatMap(ids)); say('all of grade 1 math assigned, grade 2 opens once, when both halves are finished', same(g.opened, ['numbers-2']));
+    return bad; };
+  const now = all(L.coursesToUnlock); const planted = all(old);
+  ok('finishing a course opens its next one once, and passing its lessons again opens nothing more, a grade\'s own courses before the next grade\'s (the code that opened one more course every round planted)', now.length === 0 && planted.length >= 6 && planted.includes('eight more passes open nothing more') && planted.includes('what an educator turned off stays off, and nothing opens in its place'), JSON.stringify({ now, planted }));
+  // Every course of a subject stands once on its path, a grade never before a lower one, and each second half right after its first.
+  const subjects = [...new Set(L.COURSES.map((c) => c.subject))]; const path = subjects.map((s) => L.subjectPath(s));
+  ok('each subject\'s path holds each of its courses once, lower grades first, a second half right after its first', path.flat().length === L.COURSES.length && new Set(path.flat()).size === L.COURSES.length && path.every((p) => p.every((c, i) => !i || L.GRADES.indexOf(c.grade) >= L.GRADES.indexOf(p[i - 1].grade)))
+    && L.COURSE_SPLITS.every((s) => { const p = L.subjectPath(L.getCourse(s.to).subject).map((c) => c.id); return p.indexOf(s.to) === p.indexOf(s.from) + 1; }));
+})(); }
+
 // A course that became two (pass QV, joiner JV4). Numbers to 120 gave its adding lessons to Adding and subtracting to 20, and this block holds what each
 // kind of student sees: one whose record was made before then, one assigned Numbers to 120 alone since, one whose educator turned the second half off,
 // one who comes up from kindergarten, and one who finishes the halves in either order. The code as it stood before the split is planted, each part caught.
@@ -44988,7 +45014,7 @@ for (const cfg of [
     const alone = [set(['numbers-1'])]; say('assigned the first half alone since the split, a student sees it alone', same(F.on(alone), ['numbers-1'])); say('finishing the first half opens the second and nothing else', same(F.opens([...alone, ...passed('numbers-1')]), ['adding-1']));
     const both = [set(['numbers-1', 'adding-1', 'shapes-1'])]; say('grade 2 waits for the second half', F.opens([...both, ...passed('numbers-1', 'shapes-1')]).length === 0); say('and for the first', F.opens([...both, ...passed('adding-1', 'shapes-1')]).length === 0);
     say('both finished open grade 2', same(F.opens([...both, ...passed('numbers-1', 'adding-1')]), ['numbers-2'])); say('kindergarten opens the first half, not the second', same(F.opens([set(['counting-k']), ...passed('counting-k')]), ['numbers-1']));
-    say('the second half alone opens grade 2', same(F.opens([set(['adding-1']), ...passed('adding-1')]), ['numbers-2'])); say('shapes alone opens grade 2 as before', same(F.opens([set(['shapes-1']), ...passed('shapes-1')]), ['numbers-2']));
+    say('the second half alone opens grade 1\'s next course, Shapes, which it lacks (grade 2 until joiner JV5)', same(F.opens([set(['adding-1']), ...passed('adding-1')]), ['shapes-1'])); say('shapes alone opens grade 2 as before', same(F.opens([set(['shapes-1']), ...passed('shapes-1')]), ['numbers-2']));
     return bad; };
   const now = seen({ on: L.enabledCourseIds, opens: L.coursesToUnlock }); const plants = { 'the reading before the split': seen({ on: rawOn, opens: L.coursesToUnlock }), 'the opening before the split': seen({ on: L.enabledCourseIds, opens: rawOpens }), 'a reader deaf to without': seen({ on: deaf, opens: (ev) => rawOpens(ev, deaf) }) };
   ok('a student who had Numbers to 120 before it became two courses keeps the adding lessons, an educator can turn them off, and grade 2 waits for both halves (the code before the split and a reader deaf to without planted)', now.length === 0

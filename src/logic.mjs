@@ -4915,28 +4915,37 @@ export function keptArt(picture, art) { return String(picture || '').startsWith(
 export function coloringUnlocked(events) {
   return Math.min(COLORING_PICTURES.length, 1 + deriveProgress(events).passedIds.length);
 }
-// In plain terms: finishing a course opens the next one up in its subject. Where one course became two (COURSE_SPLITS, below), its second half
-// comes first: finishing Numbers to 120 opens Adding and subtracting to 20, and no higher grade's course in that subject opens until both halves are
-// finished, whichever course was finished last, so nobody reaches grade 2 math without adding to 20 (pass QV, joiner JV4, at the lead's word). A second
-// half opens after its first, never by a course below it: by its title it would have come before it. Where an educator turned the second half off, its
-// lessons were judged known, so it stays off and the higher grade does not wait for it.
+// The courses of one subject, one after another as a child meets them (pass QV, joiner JV5): grade by grade, and inside a grade in the order the
+// screens list them, but the second half of a course that became two (COURSE_SPLITS, below) comes right after its first. So grade 1's math runs
+// Numbers to 120, Adding and subtracting to 20, and then Shapes, measuring and graphs.
+export function subjectPath(subject) {
+  const second = (c) => COURSE_SPLITS.some((s) => s.to === c.id);
+  return COURSES.filter((c) => c.subject === subject && !second(c)).sort(byGradeOrder).flatMap((c) => [c, ...COURSE_SPLITS.filter((s) => s.from === c.id).map((s) => getCourse(s.to))]);
+}
+// In plain terms: finishing a course opens its next one, once, and passing its lessons again opens nothing more. The next one is the course after it on
+// its subject's path: first a course of the same grade the child does not have yet, else the first course of the next grade up. If that one is on
+// already, nothing opens. Until pass QV a finished course was looked at again after every later round and opened the next course not yet on, so eight
+// rounds opened eight courses (joiner JV4's find; joiner JV5's mend). A course an educator turned off is never opened again by a round that did not
+// itself finish the course before it. Where one course became two, no higher grade's course in that subject opens until both halves are finished,
+// whichever was finished last, so nobody reaches grade 2 math without adding to 20 (joiner JV4, at the lead's word); where an educator turned the
+// second half off, its lessons were judged known, so it stays off and the higher grade does not wait for it.
 export function coursesToUnlock(events) {
-  const enabled = enabledCourseIds(events);
+  const enabled = enabledCourseIds(events); const grade = (c) => GRADES.indexOf(c.grade);
   const done = deriveProgress(events).passedIds; // a pass is enough to unlock the next course; the star is separate
-  const finished = (id) => { const c = getCourse(id); return !!c && c.modules.every((m) => done.includes(m.id)); };
-  const opensNow = (s) => enabled.includes(s.from) && !enabled.includes(s.to) && !courseTurnedOff(events, s.to);
+  const finished = (id, passed = done) => { const c = getCourse(id); return !!c && c.modules.every((m) => passed.includes(m.id)); };
+  let before = null; const justFinished = (id) => { before = before || deriveProgress(events.slice(0, -1)).passedIds; return !finished(id, before); };
+  const half = (s) => (enabled.includes(s.from) && !enabled.includes(s.to) && !courseTurnedOff(events, s.to)) || [s.from, s.to].some((x) => enabled.includes(x) && !finished(x));
   const out = [];
   for (const id of enabled) {
-    const c = getCourse(id);
-    if (!c || !finished(id)) continue;
-    const second = COURSE_SPLITS.find((s) => s.from === id && opensNow(s));
-    if (second) { if (!out.includes(second.to)) out.push(second.to); continue; }
+    if (!finished(id)) continue;
+    const c = getCourse(id); const path = subjectPath(c.subject);
     // A course that needs a parent's consent never opens by itself: only an educator, at its consent box, can assign it (pass QT; until
     // then finishing grade 4's Health opened the human sexuality course for grades 6 to 8).
-    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent && !COURSE_SPLITS.some((s) => s.to === x.id)).sort(byGradeOrder);
-    const waits = later.length && COURSE_SPLITS.some((s) => { const half = getCourse(s.to); return half.subject === later[0].subject && GRADES.indexOf(half.grade) < GRADES.indexOf(later[0].grade)
-      && (opensNow(s) || [s.from, s.to].some((x) => enabled.includes(x) && !finished(x))); });
-    if (later.length && !waits && !out.includes(later[0].id)) out.push(later[0].id);
+    const next = path.slice(path.indexOf(c) + 1).find((x) => !x.consent && (grade(x) > grade(c) || (!enabled.includes(x.id) && !courseTurnedOff(events, x.id))));
+    if (!next || enabled.includes(next.id) || out.includes(next.id)) continue;
+    if (courseTurnedOff(events, next.id) && !justFinished(id)) continue;
+    const waits = grade(next) > grade(c) && COURSE_SPLITS.some((s) => { const a = getCourse(s.to); return a.subject === c.subject && grade(a) < grade(next) && half(s); });
+    if (!waits) out.push(next.id);
   }
   return out;
 }
@@ -20815,47 +20824,11 @@ function GRADE1_MATH_MODULES() { return [
     generators: ['qve6-dot', 'qve6-about', 'qve6-lines', 'qve6-between', 'qve6-near'],
   },
   {
-    // A two-digit number and a one-digit number (new in pass QV, engineer E8, from planner G1A; Common Core 1.NBT.C.4, which no Texas grade 1
-    // standard asks). Make ten to add fills a frame from 7, 8 or 9. The new idea here: every ten can be filled, so stop at the next ten, and
-    // look at the ones first to know whether you get there at all. Shown as rows of ten boxes that fill, and as two jumps (qve1Scene's fill, jump).
-    id: 'past-the-next-ten',
-    order: 10,
-    title: 'Past the next ten',
-    tagline: 'Fill the row, then add what is left',
-    requires: ['make-ten-to-add', 'ten-more-ten-less'],
-    requiresWhy: 'Past the next ten builds on Make ten to add, since 28 + 5 fills a ten the way 8 + 5 does, and on Ten more, ten less, which counts by tens past twenty.',
-    lesson: {
-      prose: true,
-      paragraphs: ['28 dots are 2 full rows of ten and 8 more. To add 5, fill the row first. 28 needs 2 more to reach 30, so 2 of the 5 go there. 3 are left, and they start a new row, so 28 + 5 = 33.', 'Think of it as two jumps. Jump to the next ten, and then jump what is left. It is the trick you know from 8 + 5, with two more tens beside it.', 'Not every sum gets to a new ten. Look at the ones first. For 45 + 3, the 5 and the 3 make only 8, so you stop before 50, at 48. For 37 + 3, the 7 and the 3 make ten, so you land right on 40. For 46 + 7, the 6 and the 7 make more than ten, so you go past 50.'],
-      keyIdea: 'Fill the next ten first. Then add what is left.',
-      example: { kind: 'bundle', show: 'jump.28.2.3', caption: 'Jump 2 to reach 30. Then jump the 3 that are left. 28 + 5 = 33.' },
-      script: [
-        { say: 'Here are 28 green dots, in rows of ten. Two rows are full, and that is 20. The last row has 8 dots and two empty boxes.', show: { kind: 'bundle', show: 'fill.28.0' } },
-        { say: 'Now 5 gold dots come. What is 28 + 5? You could count every dot, but there is a faster way. Fill the row first!', show: { kind: 'bundle', show: 'fill.28.5' } },
-        { say: 'How many more does 28 need to reach 30? It needs 2. So two gold dots fill the row, and now there are three full rows.', show: { kind: 'bundle', show: 'fill.28.2' } },
-        { say: 'You had 5 to add, and 2 went to fill the row. How many are left to add? 3 are left, and they start a new row. 30 and 3 make 33, so 28 + 5 = 33.', show: { kind: 'bundle', show: 'fill.28.5' } },
-        { say: 'Here it is as two jumps. Jump 2 and land on 30. Then jump the 3 that are left, and land on 33.', show: { kind: 'bundle', show: 'jump.28.2.3' } },
-        { say: 'You know this trick already! 8 + 5 fills a ten and leaves 3, so it is 13. 28 + 5 fills a ten and leaves 3 too, so it is 33.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '8 + 5 = 13' }, b: { kind: 'letters', text: '28 + 5 = 33' } } },
-        { say: 'Does the row always fill up? No! Look at 45 + 3. The 5 and the 3 make only 8, so the row still has empty boxes. It stops before 50, at 48.', show: { kind: 'bundle', show: 'fill.45.3' } },
-        { say: 'Sometimes you land right on the ten. Look at 37 + 3. The 7 and the 3 make ten, so the row is full and nothing is left. That is 40.', show: { kind: 'bundle', show: 'fill.37.3' } },
-        { say: 'So look at the ones first. Where does 46 + 7 land? The 6 and the 7 make more than ten, so it goes past 50. It lands on 53.', show: { kind: 'bundle', show: 'jump.46.4.3' } },
-        { say: 'Octavio says 28 + 5 is 23. Can that be right? No! You start at 28 and get more, so you cannot land on 23. The new ten got lost.', show: { kind: 'bundle', show: 'fill.28.5' } },
-        { say: 'Evangeline says 28 + 5 is 78. Uh-oh, those 5 dots turned into 5 whole tens! They are 5 ones, so they go with the 8 ones.', show: { kind: 'bundle', show: 'fill.28.5' } },
-        { say: 'The small number can come first. 6 + 37 is the same as 37 + 6. Start with 37. Three dots fill the row, three are left, and that is 43.', show: { kind: 'bundle', show: 'fill.37.6' } },
-        { say: 'Big numbers work the same way. What is 68 + 4? Jump 2 and land on 70. Two are left, so jump 2 more. That is 72.', show: { kind: 'bundle', show: 'jump.68.2.2' } },
-        { say: 'Now you try, with a grown-up. Your grown-up says a number, like 47, and a small number, like 6. Say the next ten. Then say how many are left.', show: { kind: 'bundle', show: 'fill.47.0' } },
-      ],
-      pictures: [{ serial: 'P508', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, putting an egg into the last empty place of an egg tray in a farm kitchen, three more eggs in a small basket, her uncle bringing in an empty tray', step: 2 }],
-    },
-    sources: ['Aligned with Common Core 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a one-digit number, with a new ten made and without one, and leaves out a multiple of 10, which Ten more, ten less teaches, a written method, and hearing the child explain the reasoning).'],
-    generators: ['qve8-to-ten', 'qve8-left', 'qve8-sum', 'qve8-lands', 'qve8-row-picture', 'qve8-little-fact'],
-  },
-  {
     // Coins by value, and how they trade (new in pass QV, engineer E11; TEKS 1.4A and 1.4B). Kindergarten names the coins and says each one's cents;
     // here a coin is worth what it trades for. The new idea: a trade is fair when the cents match, whatever the number or the size of the coins. The
     // coins are kind cents (qve11Scene), one scale throughout, with a house on the nickel and a torch on the dime, as the real backs have.
     id: 'what-a-coin-is-worth',
-    order: 10,
+    order: 11,
     title: 'What a coin is worth',
     tagline: 'Fair trades, and the cent sign',
     requires: ['coins-k', 'count-the-groups'],
@@ -20891,7 +20864,7 @@ function GRADE1_MATH_MODULES() { return [
     // Counting a handful of pennies, nickels and dimes (new in pass QV, engineer E11; TEKS 1.4C). Count the groups jumps by one number the whole way;
     // the new idea here is that the jump changes when the coin changes, so the coins are put in order first. No quarters, as the standard has it.
     id: 'count-the-coins',
-    order: 11,
+    order: 12,
     title: 'Count the coins',
     tagline: 'Change your jump when the coin changes',
     requires: ['what-a-coin-is-worth'],
@@ -21215,7 +21188,8 @@ function GRADE1_ADDING_MODULES() { return [
     order: 9,
     title: 'Number sentences and stories',
     tagline: 'Find the mystery number',
-    requires: ['the-equal-sign'],
+    requires: ['the-missing-number'],
+    requiresWhy: 'Number sentences and stories builds on Find the hidden number, which finds the number behind a question mark; here a story hides it.',
     lesson: {
       prose: true,
       paragraphs: ['A number story is like a tiny movie, so watch it in your head before you add or take away. 8 ducks are on the pond, and 5 ducks swim over to them. Ducks came, so there are more, and the **number sentence** is 8 + 5 = 13. One word cannot tell you what to do. When 3 kids get on a bus there are more kids on it, and when 3 kids get off there are fewer.', 'The mystery number can hide anywhere in the story. 7 shells, then some more, and now 11 shells. Write it in the order it happened, with a question mark for the mystery, 7 + ? = 11. When the mystery is at the start, run the movie backward. Some birds are on a wire, 5 fly away, and 9 stay. Bring the 5 back to the 9, and there were 14 birds at the start.', 'A number sentence can turn into a story too. For 12 − 5 = 7, the story starts with 12, then 5 go away, and 7 are left at the end. When you have the answer, say how you got it, so that someone else can check your way.'],
@@ -21227,7 +21201,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Here is a new movie. 12 frogs sit on a log, and 4 hop off. Crossed-out dots show the frogs that went. 12 − 4 = 8, so 8 frogs are on the log now.', show: { kind: 'bundle', show: 'frames.g8g2x.g2x' } },
         { say: 'Do not grab one word and run! 3 kids get on the bus, so there are more kids on it. Then 3 kids get off the bus, so there are fewer. The word get can go both ways!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8.o3' }, b: { kind: 'bundle', show: 'frames.g8g2x.g1x' } } },
         { say: 'Sometimes a number hides. Octavio has 7 shells. Grandpa gives Octavio some shells. Now Octavio has 11 shells. How many shells did Grandpa give?', show: { kind: 'bundle', show: 'frames.g7' } },
-        { say: 'Which number sentence tells this story? 7, plus a question mark, equals 11. The question mark is the mystery number, and here it hides in the middle.', show: { kind: 'letters', text: '7 + ? = 11' } },
+        { say: 'Which number sentence tells this story? 7, plus a question mark, equals 11. The question mark is the hidden number. In a story it is the mystery, and here it hides in the middle.', show: { kind: 'letters', text: '7 + ? = 11' } },
         { say: 'Start at 7 and count on until you land on 11. That takes 4 hops, so the mystery number is 4. Grandpa gave 4 shells.', show: { kind: 'bundle', show: 'hops.7.4' } },
         { say: 'The mystery can even hide at the start. Some birds are on a wire. 5 fly away. Now there are 9 birds on the wire. That is a question mark, minus 5, equals 9. How many birds were on the wire at the start?', show: { kind: 'letters', text: '? − 5 = 9' } },
         { say: 'Run the movie backward! The 5 birds fly back to the 9. 9 + 5 = 14, so there were 14 birds at the start. Birds flew away, and still you add.', show: { kind: 'bundle', show: 'frames.g9.o5' } },
@@ -21248,7 +21222,7 @@ function GRADE1_ADDING_MODULES() { return [
     // ten, in a picture. The new idea here: ask who has more before you touch the numbers, since the word more can end in taking away. One gap is
     // said two ways, 3 more and 3 fewer. Shown as two matched rows, then as a long bar over a short one with the gap dashed (qve1Scene's bars).
     id: 'how-many-more-1',
-    order: 7,
+    order: 10,
     title: 'How many more?',
     tagline: 'Find the gap between two numbers',
     requires: ['number-sentences-and-stories', 'subtracting-to-20'],
@@ -21278,6 +21252,43 @@ function GRADE1_ADDING_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS 1.3B in part (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3; this lesson teaches comparing with matched dots and with bars, the unknown the gap, the bigger number or the smaller one, and leaves out joining and separating, which Number sentences and stories teaches, and using objects) and 1.5D in part (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences; this lesson teaches bars and number sentences for a comparing story, and leaves out models a child can hold), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.A.1 in part (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions; this lesson teaches comparing, and leaves out the others).'],
     generators: ['qve8-gap', 'qve8-more-word', 'qve8-fewer-word', 'qve8-who', 'qve8-two-ways', 'qve8-gap-picture'],
+  },
+  {
+    // A two-digit number and a one-digit number (new in pass QV, engineer E8, from planner G1A; Common Core 1.NBT.C.4, which no Texas grade 1
+    // standard asks). Make ten to add fills a frame from 7, 8 or 9. The new idea here: every ten can be filled, so stop at the next ten, and
+    // look at the ones first to know whether you get there at all. Shown as rows of ten boxes that fill, and as two jumps (qve1Scene's fill, jump).
+    // It closes Adding and subtracting to 20 rather than sitting in Numbers to 120, where a child met it before Make ten to add (joiner JV5).
+    id: 'past-the-next-ten',
+    order: 11,
+    title: 'Past the next ten',
+    tagline: 'Fill the row, then add what is left',
+    requires: ['make-ten-to-add', 'ten-more-ten-less'],
+    requiresWhy: 'Past the next ten builds on Make ten to add, since 28 + 5 fills a ten the way 8 + 5 does, and on Ten more, ten less, which counts by tens past twenty.',
+    lesson: {
+      prose: true,
+      paragraphs: ['28 dots are 2 full rows of ten and 8 more. To add 5, fill the row first. 28 needs 2 more to reach 30, so 2 of the 5 go there. 3 are left, and they start a new row, so 28 + 5 = 33.', 'Think of it as two jumps. Jump to the next ten, and then jump what is left. It is the trick you know from 8 + 5, with two more tens beside it.', 'Not every sum gets to a new ten. Look at the ones first. For 45 + 3, the 5 and the 3 make only 8, so you stop before 50, at 48. For 37 + 3, the 7 and the 3 make ten, so you land right on 40. For 46 + 7, the 6 and the 7 make more than ten, so you go past 50.'],
+      keyIdea: 'Fill the next ten first. Then add what is left.',
+      example: { kind: 'bundle', show: 'jump.28.2.3', caption: 'Jump 2 to reach 30. Then jump the 3 that are left. 28 + 5 = 33.' },
+      script: [
+        { say: 'Here are 28 green dots, in rows of ten. Two rows are full, and that is 20. The last row has 8 dots and two empty boxes.', show: { kind: 'bundle', show: 'fill.28.0' } },
+        { say: 'Now 5 gold dots come. What is 28 + 5? You could count every dot, but there is a faster way. Fill the row first!', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'How many more does 28 need to reach 30? It needs 2. So two gold dots fill the row, and now there are three full rows.', show: { kind: 'bundle', show: 'fill.28.2' } },
+        { say: 'You had 5 to add, and 2 went to fill the row. How many are left to add? 3 are left, and they start a new row. 30 and 3 make 33, so 28 + 5 = 33.', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'Here it is as two jumps. Jump 2 and land on 30. Then jump the 3 that are left, and land on 33.', show: { kind: 'bundle', show: 'jump.28.2.3' } },
+        { say: 'You know this trick already! 8 + 5 fills a ten and leaves 3, so it is 13. 28 + 5 fills a ten and leaves 3 too, so it is 33.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '8 + 5 = 13' }, b: { kind: 'letters', text: '28 + 5 = 33' } } },
+        { say: 'Does the row always fill up? No! Look at 45 + 3. The 5 and the 3 make only 8, so the row still has empty boxes. It stops before 50, at 48.', show: { kind: 'bundle', show: 'fill.45.3' } },
+        { say: 'Sometimes you land right on the ten. Look at 37 + 3. The 7 and the 3 make ten, so the row is full and nothing is left. That is 40.', show: { kind: 'bundle', show: 'fill.37.3' } },
+        { say: 'So look at the ones first. Where does 46 + 7 land? The 6 and the 7 make more than ten, so it goes past 50. It lands on 53.', show: { kind: 'bundle', show: 'jump.46.4.3' } },
+        { say: 'Octavio says 28 + 5 is 23. Can that be right? No! You start at 28 and get more, so you cannot land on 23. The new ten got lost.', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'Evangeline says 28 + 5 is 78. Uh-oh, those 5 dots turned into 5 whole tens! They are 5 ones, so they go with the 8 ones.', show: { kind: 'bundle', show: 'fill.28.5' } },
+        { say: 'The small number can come first. 6 + 37 is the same as 37 + 6. Start with 37. Three dots fill the row, three are left, and that is 43.', show: { kind: 'bundle', show: 'fill.37.6' } },
+        { say: 'Big numbers work the same way. What is 68 + 4? Jump 2 and land on 70. Two are left, so jump 2 more. That is 72.', show: { kind: 'bundle', show: 'jump.68.2.2' } },
+        { say: 'Now you try, with a grown-up. Your grown-up says a number, like 47, and a small number, like 6. Say the next ten. Then say how many are left.', show: { kind: 'bundle', show: 'fill.47.0' } },
+      ],
+      pictures: [{ serial: 'P508', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, putting an egg into the last empty place of an egg tray in a farm kitchen, three more eggs in a small basket, her uncle bringing in an empty tray', step: 2 }],
+    },
+    sources: ['Aligned with Common Core 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a one-digit number, with a new ten made and without one, and leaves out a multiple of 10, which Ten more, ten less teaches, a written method, and hearing the child explain the reasoning).'],
+    generators: ['qve8-to-ten', 'qve8-left', 'qve8-sum', 'qve8-lands', 'qve8-row-picture', 'qve8-little-fact'],
   },
 ]; }
 
@@ -22382,7 +22393,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'two-words-in-one',
-    order: 12,
+    order: 16,
     title: 'Two words in one',
     tagline: 'Joined whole, or squeezed',
     lesson: {
@@ -22419,7 +22430,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'one-or-more',
-    order: 13,
+    order: 17,
     title: 'More than one',
     tagline: 'An S, or an E and an S',
     lesson: {
@@ -22454,7 +22465,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'now-or-done',
-    order: 14,
+    order: 18,
     title: 'Now or done',
     tagline: 'The endings that tell when',
     lesson: {
@@ -22489,7 +22500,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'every-beat-has-a-vowel',
-    order: 15,
+    order: 19,
     title: 'Every beat has a vowel',
     tagline: 'How to read a word with two beats',
     lesson: {
@@ -22528,7 +22539,7 @@ function GRADE1_READING_MODULES() { return [
   // idea past kindergarten's Words we know by sight: the words a reader mixes up are one letter apart (then, than, them), and the line says which one is right.
   {
     id: 'quick-words-1',
-    order: 12,
+    order: 20,
     title: 'Quick words you can sound out',
     tagline: 'Sound it out, then know it fast',
     lesson: {
@@ -22565,7 +22576,7 @@ function GRADE1_READING_MODULES() { return [
   // rule (said beside paid). The new idea: two words can sound just the same and be written two ways (there and their, to and two), and only the line says which.
   {
     id: 'quick-words-2',
-    order: 13,
+    order: 21,
     title: 'Quick words that break the rules',
     tagline: 'One part to learn by heart',
     lesson: {
@@ -22602,7 +22613,7 @@ function GRADE1_READING_MODULES() { return [
   // word was used (at six answers when, the red one answers which, by bus answers how), so a reader can work backwards. Pre-K 4 asked what who and where words ask for.
   {
     id: 'quick-words-3',
-    order: 14,
+    order: 22,
     title: 'Quick words that ask and tell',
     tagline: 'The answer tells you what was asked',
     lesson: {
@@ -22637,7 +22648,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'spell-it-in-order',
-    order: 12,
+    order: 23,
     title: 'Spell every sound',
     tagline: 'A tile for each sound, in order',
     lesson: {
@@ -22673,7 +22684,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'which-spelling',
-    order: 13,
+    order: 24,
     title: 'One sound, two spellings',
     tagline: 'What comes right before it?',
     lesson: {
@@ -22711,7 +22722,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-the-sentence',
-    order: 16,
+    order: 25,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -22747,7 +22758,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-it-like-talk',
-    order: 13,
+    order: 26,
     title: 'Read it like talking',
     tagline: 'Put the words in groups',
     lesson: {
@@ -22783,7 +22794,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'fix-it-as-you-read',
-    order: 14,
+    order: 27,
     title: 'Does it make sense?',
     tagline: 'Stop, look and fix it',
     lesson: {
@@ -22819,7 +22830,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 15,
+    order: 28,
     title: 'What happened?',
     tagline: 'Tell it again, and keep it true',
     lesson: {
@@ -22854,7 +22865,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 16,
+    order: 29,
     title: 'Tall, small and hanging',
     tagline: 'Where each letter sits on the lines',
     needsTouch: true,
@@ -22892,7 +22903,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 17,
+    order: 30,
     title: 'Write a word',
     tagline: 'Close together, all on one line',
     requires: ['tracing-more-small-letters'],
@@ -22928,7 +22939,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 18,
+    order: 31,
     title: 'Write a sentence',
     tagline: 'A big letter, finger spaces and an end mark',
     requires: ['trace-small-letters-3'],
@@ -22965,7 +22976,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 19,
+    order: 32,
     title: 'Write your answer',
     tagline: 'The question lends you its words',
     requires: ['trace-small-letters-4'],
@@ -23026,7 +23037,7 @@ function GRADE2_MATH_MODULES() { return [
     order: 2,
     title: 'Adding two-digit numbers',
     tagline: 'Carry a ten',
-    requires: ['make-ten-to-add'],
+    requires: ['make-ten-to-add', 'past-the-next-ten'],
     lesson: {
       paragraphs: [
         'Add the ones first. If they come to ten or more, that makes a new ten. Carry it over to the tens.',

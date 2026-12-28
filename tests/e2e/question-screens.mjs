@@ -2228,25 +2228,25 @@ const ponder = () => page.evaluate(() => {
     const firstCombo = theme === 'light' && w === 375;
     // Each place runs on its own: an error in one is a fault of that place, and the next place still runs.
     const step = async (name, fn) => { try { await fn(); } catch (e) { fault(`${name} stopped`, String(e && e.message).slice(0, 240)); } };
-    // a. A question as it appears, sentence by sentence (Adding to 20's story question: two sentences of setup, then the question).
+    // a. A question as it appears, sentence by sentence (Making ten's take away question: two sentences of setup, then the question; it was Adding to 20's until pass QV rebuilt that lesson).
     await step('the question', async () => {
-      await showQ('g1-add-story', 1);
-      if (!(await waitLit(pg, '[data-question-card]', 'Here are 8 balls.'))) fault('the question never marked its first sentence');
+      await showQ('kn-take-from-ten', 1);
+      if (!(await waitLit(pg, '[data-question-card]', 'Ten dots fill the frame.'))) fault('the question never marked its first sentence');
       await look('question, its first sentence', '[data-question-card]', lookRight); const qLines = await linesOf(pg, '[data-question-setup], [data-question-text]');
       if (firstCombo) {   // plants, each put back: a faint at 0.3 and a faint that fades
         await pg.evaluate(() => { const st = document.createElement('style'); st.id = '__raPale'; st.textContent = '[data-read-ahead]{opacity:0.3 !important}'; document.head.appendChild(st); });
         plants.pale = !lookRight(await readLook('[data-question-card]', pg)); await pg.evaluate(() => { document.getElementById('__raPale').remove(); const st = document.createElement('style'); st.id = '__raFade'; st.textContent = '[data-read-ahead]{transition:opacity 200ms !important}'; document.head.appendChild(st); });
         plants.fade = !(await noFade(pg)); await pg.evaluate(() => document.getElementById('__raFade').remove()); }
-      if (!(await waitLit(pg, '[data-question-card]', 'Then 2 more come.'))) fault('the question never moved on to its second sentence');
-      else { await look('question, its second sentence', '[data-question-card]', lookRight); const m = await marksIn(pg, '[data-question-card]'); if (m.ahead.join('|') !== 'How many are there now?') fault('the second sentence: only the question ahead is faint', m);
+      if (!(await waitLit(pg, '[data-question-card]', 'Then six dots go away.'))) fault('the question never moved on to its second sentence');
+      else { await look('question, its second sentence', '[data-question-card]', lookRight); const m = await marksIn(pg, '[data-question-card]'); if (m.ahead.join('|') !== 'How many dots are left?') fault('the second sentence: only the question ahead is faint', m);
         // Plant, put back: the sentence already read marked faint, caught as a faint before the sentence being read.
-        if (firstCombo) { plants.before = await pg.evaluate(() => { const el = [...document.querySelectorAll('[data-question-setup] span')].find((x) => x.textContent.trim() === 'Here are 8 balls.'); if (!el) return false; el.setAttribute('data-read-ahead', ''); el.setAttribute('data-ra-plant', ''); return true; }) && (await readLook('[data-question-card]', pg)).before === true;
+        if (firstCombo) { plants.before = await pg.evaluate(() => { const el = [...document.querySelectorAll('[data-question-setup] span')].find((x) => x.textContent.trim() === 'Ten dots fill the frame.'); if (!el) return false; el.setAttribute('data-read-ahead', ''); el.setAttribute('data-ra-plant', ''); return true; }) && (await readLook('[data-question-card]', pg)).before === true;
           await pg.evaluate(() => { const el = document.querySelector('[data-ra-plant]'); if (el) { el.removeAttribute('data-read-ahead'); el.removeAttribute('data-ra-plant'); } }); } }
       if (!(await waitRest(pg, '[data-question-card]'))) fault('the question left a word faint after its end', await marksIn(pg, '[data-question-card]'));
       if (JSON.stringify(await linesOf(pg, '[data-question-setup], [data-question-text]')) !== JSON.stringify(qLines)) fault('the look moved the question\'s words', { mid: qLines, rest: await linesOf(pg, '[data-question-setup], [data-question-text]') });
       // Hear it again reads the same way, and the same button stops it with nothing left faint; near miss: a faint mark left behind.
       await pg.getByRole('button', { name: 'Hear it again', exact: true }).first().click();
-      if (!(await waitLit(pg, '[data-question-card]', 'Here are 8 balls.'))) fault('Hear it again marked nothing');
+      if (!(await waitLit(pg, '[data-question-card]', 'Ten dots fill the frame.'))) fault('Hear it again marked nothing');
       await pg.getByRole('button', { name: 'Stop reading', exact: true }).first().click(); await pg.waitForTimeout(60);
       if (await anyMarks(pg)) fault('Stop reading left a mark', await marksIn(pg, 'body'));
       if (firstCombo) plants.left = await pg.evaluate(() => { const el = document.querySelector('[data-question-text]'); el.setAttribute('data-read-ahead', ''); const n = document.querySelectorAll('[data-read-ahead], [data-read-lit]').length; el.removeAttribute('data-read-ahead'); return n > 0; });
@@ -2263,19 +2263,19 @@ const ponder = () => page.evaluate(() => {
     });
     // c. A tapped answer while the question is read leaves nothing faint (the tapped number is said, so the question's reading is over).
     await step('a tapped answer', async () => {
-      await showQ('g1-add-story', 2);
+      await showQ('kn-take-from-ten', 2);
       if (!(await waitLit(pg, '[data-question-card]'))) fault('the second question marked nothing');
       await pg.locator('button[data-choice]').first().click(); await pg.waitForTimeout(60);
       if ((await marksIn(pg, '[data-question-card]')).ahead.length) fault('a tapped answer left the question faint');
     });
-    // d. After a right answer: Correct and the explanation (Quick looks: three sentences, a line each) on the green strip.
+    // d. After a right answer: Correct and the explanation (Open a ten: three sentences, a line each) on the green strip.
     await step('after a right answer', async () => {
-      await showQ('ql1-empty', 1); const ans = await pg.evaluate(() => window.__eduTest.question.answer);
+      await showQ('qve1-tens-and-many', 1); const ans = await pg.evaluate(() => window.__eduTest.question.answer);
       await pg.locator(`button[data-choice="${ans}"]`).first().click(); await pg.getByRole('button', { name: 'Check answer', exact: true }).click();
       if (!(await waitLit(pg, '[data-feedback]', 'Correct'))) fault('the card after a right answer marked nothing');
       else await look('explanation, on the green strip', '[data-feedback]', lookOn);
-      if (!(await waitLit(pg, '[data-feedback]', 'The frame holds ten.'))) fault('the explanation never marked its first line');
-      else { await look('explanation, its first line', '[data-feedback]', lookOn); const m = await marksIn(pg, '[data-feedback]'); if (m.ahead.length !== 2 || m.ahead.some((t) => /Correct|frame holds/.test(t))) fault('only the explanation\'s later lines are faint', m); }
+      if (!(await waitLit(pg, '[data-feedback]', '11 ones have a ten inside.'))) fault('the explanation never marked its first line');
+      else { await look('explanation, its first line', '[data-feedback]', lookOn); const m = await marksIn(pg, '[data-feedback]'); if (m.ahead.length !== 2 || m.ahead.some((t) => /Correct|ten inside/.test(t))) fault('only the explanation\'s later lines are faint', m); }
       if (!(await waitRest(pg, '[data-feedback]'))) fault('the explanation left a word faint after its end', await marksIn(pg, '[data-feedback]'));
     });
     // The reason after a wrong tap while the voice reads it (pass NQ, Mikey's answer to Q112, "Q112 - C"): for each of its sentences in
@@ -2409,7 +2409,7 @@ const ponder = () => page.evaluate(() => {
     await ctx.close(); }
   // With no voice on the device nothing is faint, a question as it appears and the grown-up's card alike.
   { const { ctx, pg, isScreen } = await openRA('dark', 375, 667, false);
-    for (const [g, s] of [['g1-add-story', 1], ['pl-tap-letter', 3]]) { await pg.evaluate(([gg, ss]) => window.__eduTest.showQuestion(gg, ss), [g, s]); await isScreen('practice'); await pg.waitForTimeout(1200); if (await anyMarks(pg)) faults.push(`no voice: ${g} has a mark`); }
+    for (const [g, s] of [['kn-take-from-ten', 1], ['pl-tap-letter', 3]]) { await pg.evaluate(([gg, ss]) => window.__eduTest.showQuestion(gg, ss), [g, s]); await isScreen('practice'); await pg.waitForTimeout(1200); if (await anyMarks(pg)) faults.push(`no voice: ${g} has a mark`); }
     await ctx.close(); }
   console.log(`INFO - the read-along's faint, by place (theme, width, place, opacity, worst contrast): ${figures.join('; ')}`);
   ok(`the read-along sentence by sentence on a question, a heard question's printed frame, the card after a right answer, a pre-reader's Wonder question and cards, a reader's Wonder question and voices, and the whole book: mid-read the words ahead faint at 4.5 to 1 or better on their own ground, the rest at full ink with no box, no look fading and no word moved; nothing faint once the voice stops by its end, Stop reading, a tapped answer or leaving, nor with no voice; a named Wonder choice keeps its green and grow; the whole book's page follows the paragraph being read, holds for a reader who scrolled away and follows again once they scroll to the voice; and since pass NQ (Mikey's answer to Q112, "Q112 - C") the reason after a wrong tap, a reason and one printed in other words, at full ink with no mark on its clay strip while each of its sentences is said (pass NP; ${combos} theme and size pairs; a read sentence marked faint, a faint at 0.3, a fade, a mark left behind, a choice without its green and a 0.97 faint on the clay strip, planted, caught)`,

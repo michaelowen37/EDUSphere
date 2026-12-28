@@ -550,6 +550,17 @@ export const COURSES = [
     modules: GRADE1_MATH_MODULES(),
   },
   {
+    // Grade 1 math, adding and subtracting to twenty (pass QV): a course of its own, so that Numbers to 120 is not twenty-three lessons long. Its
+    // lessons keep their ids, so a star earned while they stood in Numbers to 120 still counts.
+    id: 'adding-1',
+    grade: '1',
+    subject: 'Math',
+    title: 'Adding and subtracting to 20',
+    audience: 'Grade 1',
+    readAloud: true, // first graders are still learning to read; questions stay spoken and tapped
+    modules: GRADE1_ADDING_MODULES(),
+  },
+  {
     // Grade 1 math, second course (pass LC): the geometry, measurement and data strands of 19 TAC 111.3 (b)(6) to (b)(8), eight
     // modules at the full standard, so that neither course is nineteen lessons long and each title says what it holds.
     id: 'shapes-1',
@@ -20390,71 +20401,152 @@ function GRADE1_MATH_MODULES() { return [
     sources: ['Aligned with Texas TEKS 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches putting three numbers up to 100 in order, and two numbers up to 120, on a number line, and leaves out putting three numbers past 100 in order) and 1.2D (generate a number that is greater than or less than a given whole number up to 120), and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <), which Bigger and smaller to 100 teaches with the symbols.'],
     generators: ['ol1-dot', 'ol1-between', 'ol1-order', 'ol1-which-dot', 'ol1-right', 'ol1-farther-right', 'ol1-count-on', 'ol1-greater-of-two'],
   },
-  {
-    id: 'adding-to-20',
-    order: 10,
-    title: 'Adding to 20',
-    tagline: 'Count on, or make ten',
-    requires: ['making-ten'],   // it came through Teen numbers until pass QV retired that lesson
-    lesson: {
-      // Full standard (pass KT): counting on from the bigger number with the reason (fewer counts, and the two groups add the
-      // same in either order), making ten with the two steps said, a missing number in the middle or at the start, and a
-      // joining story, which its question kinds ask. TEKS 1.3B, 1.3D and 1.5F and Common Core 1.OA.A.1, 1.OA.B.3, 1.OA.C.5,
-      // 1.OA.C.6 and 1.OA.D.8 quoted from the published texts.
-      prose: true,
-      paragraphs: ['**Adding** means putting two groups together to find how many in all. To add, start with the bigger number and **count on**, one count for each one in the smaller group. For eight and three, say eight, then nine, ten, eleven. Eight and three make eleven. Starting with the bigger number means fewer counts, so there are fewer places to slip, and three and eight make eleven too, the same two groups in the other order.', 'When the sum goes past ten, **make ten** first. For eight and five, two of the five fill the ten, and three are left over. Ten and three more is thirteen, so eight plus five is thirteen. Ten is an easy number to add to, because a teen number is a ten and some more.', 'A number can be missing in the middle. Eight plus what makes fifteen? Count on from eight until you reach fifteen and count the steps. Nine, ten, eleven, twelve, thirteen, fourteen, fifteen. Seven steps, so the missing number is seven. When the missing number comes first, turn the sum around. What plus four makes nine is the same as four plus what makes nine, so count on from four to nine. In a story, add when groups join. Seven cars are in the lot and five more drive in. Count on five from seven, and there are twelve cars now.'],
-      keyIdea: 'Start with the bigger number and count on. When the sum is past ten, make ten first, then add what is left.',
-      example: { kind: 'tenframe', filled: 8, caption: 'Eight and five. Two fill the ten frame, three are left, so eight and five make thirteen.' },
-      script: [
-        { say: 'Adding means putting two groups together to find how many in all. Here are eight dots, and three more are coming.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'To add, start with the bigger number and count on. Say eight, then count the three more. Nine, ten, eleven. Eight and three make eleven.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'Why start with the bigger number? Fewer counts, so fewer places to slip. Three and eight make eleven too, the same two groups in the other order.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 8 } } },
-        { say: 'Making ten is a faster way when the sum goes past ten. Here, eight spaces of the ten frame are full, and we want to add five more.', show: { kind: 'tenframe', filled: 8 } },
-        { say: 'Two of the five fill the frame, and that makes ten. Three are still left over. Ten and three more is thirteen, so eight plus five is thirteen.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'A number can be missing in the middle. Eight plus what makes fifteen? Count on from eight until you reach fifteen. Nine, ten, eleven, twelve, thirteen, fourteen, fifteen. That took seven counts, so the missing number is seven.', show: { kind: 'dots', count: 8 } },
-        { say: 'The missing number can come first too. What plus four makes nine? Turn it around and count on from four. Five, six, seven, eight, nine. Five counts, so the missing number is five.', show: { kind: 'dots', count: 4 } },
-        { say: 'In a story, add when groups join. Seven cars are in the lot and five more drive in. Start at seven and count on five. Eight, nine, ten, eleven, twelve. There are twelve cars now.', show: { kind: 'dots', count: 7 } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3D (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10) and 1.5F in part (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; this lesson teaches equations with three terms, and leaves out equations with four terms), and Common Core 1.OA.A.1 (word problems of adding to and putting together with unknowns in all positions), 1.OA.B.3 (if 8 + 3 = 11 is known, then 3 + 8 = 11 is also known), 1.OA.C.5 (relate counting to addition), 1.OA.C.6 (counting on and making ten) and 1.OA.D.8 (the unknown whole number in an addition equation).'],
-    generators: ['g1-add', 'g1-add-story', 'g1-make-ten-add', 'g1-add-pic', 'g1-add-missing', 'g1-add-start'],
-  },
-  {
-    id: 'subtracting-to-20',
-    order: 11,
-    title: 'Subtracting to 20',
-    tagline: 'Count back, or go to ten',
-    lesson: {
-      // Full standard (pass KT): counting back with the reason, taking away across ten in two steps (decomposing a number
-      // leading to a 10, TEKS 1.3D), subtracting as the undoing of adding and as a missing-addend question (Common Core
-      // 1.OA.B.4), a missing number in the middle or at the start, comparing two groups by matching, and a take-away story,
-      // which its question kinds ask.
-      prose: true,
-      paragraphs: ['**Subtracting** means taking some away and finding how many are left. To subtract, **count back**, one step for each one taken away. For twelve take away three, start at twelve and say eleven, ten, nine. Three steps back, so nine are left. When you take away across ten, go to ten first. For thirteen take away four, take three away to land on ten, then take one more. Ten take away one is nine.', 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine, and if you know one you know the other. That gives you another way to subtract. For ten take away eight, ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', 'A number can be missing in the middle. Twelve take away what leaves five? Count back from twelve to five and count the steps. Seven steps, so seven were taken away. When the missing number comes first, use adding. What take away four leaves eight? Eight and four make twelve, so it was twelve. Subtracting also **compares** two groups. Match nine dots with six dots in pairs, and three dots have no partner, so nine is three more than six. In a story, subtract when some go away. Fifteen birds sit on a wire and six fly away. Count back six from fifteen, and nine birds are left.'],
-      keyIdea: 'Count back one step for each one taken away, or go to ten first. Subtracting undoes adding, so nine and four make thirteen and thirteen take away four is nine.',
-      example: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 6 }, caption: 'Nine dots and six dots. Three have no partner, so nine is three more than six.' },
-      script: [
-        { say: 'Subtracting means taking some away and finding how many are left. Here are twelve dots, a full ten and two more. Three of them are going away.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 2 } } },
-        { say: 'To subtract, count back, one step for each dot taken away. Start at twelve. Eleven, ten, nine. Three steps back, and nine are left. Twelve take away three is nine.', show: { kind: 'dots', count: 9 } },
-        { say: 'When you take away across ten, go to ten first. Thirteen take away four. Take three away to land on ten, then take one more away. Ten take away one is nine.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine. If you know one, you know the other.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'That gives you another way to subtract. Ten take away eight? Ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', show: { kind: 'tenframe', filled: 8 } },
-        { say: 'A number can be missing in the middle. Twelve take away what leaves five? Count back from twelve to five. Eleven, ten, nine, eight, seven, six, five. Seven steps, so seven were taken away.', show: { kind: 'dots', count: 5 } },
-        { say: 'When the missing number comes first, use adding. What take away four leaves eight? Eight and four make twelve, so it was twelve.', show: { kind: 'pair', a: { kind: 'dots', count: 8 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'Subtracting also compares two groups. Here are nine dots and six dots. Match them in pairs, and three dots have no partner, so nine is three more than six.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 6 } } },
-        { say: 'In a story, subtract when some go away. Fifteen birds sit on a wire, and six fly away. Count back six from fifteen. Fourteen, thirteen, twelve, eleven, ten, nine. Nine birds are left.', show: { kind: 'pair', a: { kind: 'tenframe', filled: 10 }, b: { kind: 'dots', count: 5 } } },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3D (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10) and 1.5F in part (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation; this lesson teaches equations with three terms, and leaves out equations with four terms), and Common Core 1.OA.A.1 (word problems of taking from and comparing with unknowns in all positions), 1.OA.B.4 (understand subtraction as an unknown-addend problem), 1.OA.C.5 (relate counting to addition and subtraction), 1.OA.C.6 (decomposing a number leading to a ten, and the relationship between addition and subtraction) and 1.OA.D.8 (the unknown whole number in a subtraction equation).'],
-    generators: ['g1-sub', 'g1-sub-story', 'g1-sub-undo', 'g1-sub-pic', 'g1-compare-diff', 'g1-sub-missing', 'g1-sub-start'],
-  },
   // Grade 1 equations and word problems (pass LB, earmark E7 part three (b)): the equal sign as the same as, with unknowns in
   // any of four terms, turn-around facts, three addends and ten made from two or three numbers (1.5E, 1.5F, 1.5G, 1.3C; Common
   // Core 1.OA.D.7, 1.OA.D.8, 1.OA.B.3, 1.OA.A.2), and stories to number sentences and back, with the strategy explained
   // (1.3E, 1.3F, 1.5D; 1.OA.A.1, 1.OA.C.6). Each at the full standard from the start.
+]; }
+
+// Grade 1 math, adding and subtracting to twenty (pass QV). Engineer E2's four lessons come first, each one step past kindergarten's Making ten
+// and Joining and taking away: how to get to an answer past ten without counting every one. The pictures are kind bundle (qve1Scene: ten frames
+// with a dot moved or crossed out, two rows of twins, and hops over the numbers), and the banks are the QVE2 block. The equal sign and Number
+// sentences and stories came over from Numbers to 120 as they were, their ids unchanged.
+function GRADE1_ADDING_MODULES() { return [
+  {
+    id: 'adding-to-20',
+    order: 1,
+    title: 'Count on to add',
+    tagline: 'Start with the bigger number',
+    requires: ['eleven-to-twenty', 'making-ten'],   // the last is where two misses loop back to
+    lesson: {
+      // Counting on one to four from the bigger number, whichever number is said first, to twenty; the start is not a count; and the two numbers
+      // can trade places. Kindergarten counts on over a picture within ten. A bigger second number is Make ten to add's.
+      prose: true,
+      paragraphs: ['To **count on**, say how many you already have and count only the new ones. Nine dots are here and three more come. Say nine, and then ten, eleven, twelve. That is just three counts instead of twelve.', 'The number you start with is not a count. The dots it stands for were there already. So for 9 + 3 the first count is ten. A child who puts up a first finger for the nine stops one too soon, at eleven.', 'You can start with either number, because the two numbers in an adding problem can trade places. 3 + 9 is the same as 9 + 3, since no dot comes and no dot goes. So look for the bigger number first, wherever it is, and count on the smaller one.'],
+      keyIdea: 'Say the bigger number, wherever it is, and count on the smaller one. The number you start with is not a count.',
+      example: { kind: 'bundle', show: 'hops.9.3', caption: 'Start at 9 and take 3 hops. 9 + 3 = 12.' },
+      script: [
+        { say: 'Here are 9 green dots, and 3 gold dots come too. How many dots are there in all? You could count every dot from one, but there is a much faster way.', show: { kind: 'bundle', show: 'frames.g9.o3' } },
+        { say: 'You know there are 9 green dots already, so do not count them again. Just say nine. Then count on the gold ones. Ten, eleven, twelve! That is what counting on means.', show: { kind: 'bundle', show: 'frames.g9.o3' } },
+        { say: 'Counting on is like hopping. Start at 9 and take 3 hops, one for each gold dot. You land on 12, so 9 + 3 = 12.', show: { kind: 'bundle', show: 'hops.9.3' } },
+        { say: 'Now look at this one, 3 + 9. The small number comes first. If you start at three, you have nine more to count, and that is a lot of counting!', show: { kind: 'bundle', show: 'frames.o3.g9' } },
+        { say: 'Which number should you start with, so you count the least? Start with the bigger number, wherever it is. That is 9, and then only three hops take you to 12.', show: { kind: 'bundle', show: 'hops.9.3' } },
+        { say: 'Is that fair? Yes! The two groups just trade places. No dot comes, and no dot goes, so both make 12.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.o3.g9' }, b: { kind: 'bundle', show: 'frames.g9.o3' } } },
+        { say: 'So which one is the same as 3 + 9? It is 9 + 3. The same two numbers trade places, and the plus sign stays.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '3 + 9' }, b: { kind: 'letters', text: '9 + 3' } } },
+        { say: 'It works past ten, too. What is 12 + 4? Say twelve, and then thirteen, fourteen, fifteen, sixteen. 12 + 4 = 16.', show: { kind: 'bundle', show: 'hops.12.4' } },
+        { say: 'What is 2 + 15? Do not start at two, or you will be counting all morning! Start at fifteen. Sixteen, seventeen. That makes 17.', show: { kind: 'bundle', show: 'hops.15.2' } },
+        { say: 'Fingers help you keep track. Nadira adds 8 + 3 and puts up one finger for each count, 9, 10, 11. Is the counting right? Yes! There are three fingers, and the first one is for 9.', show: { kind: 'bundle', show: 'hops.8.3' } },
+        { say: 'Zephyr adds 8 + 3 too, and puts up a finger for 8, then 9, then 10. Is the counting right? No, the 8 got a finger! The 8 is where you start, so it is not a count.', show: { kind: 'letters', text: '8, 9, 10' } },
+        { say: 'One more time. Zephyr puts up fingers for 9, 10, 11, 12. Is the counting right? No, that is one finger too many! 8 + 3 needs only three.', show: { kind: 'letters', text: '9, 10, 11, 12' } },
+        { say: 'Now you try with a grown-up. Put 9 spoons in a cup, and say nine. Your grown-up drops in one more spoon at a time. Count on out loud! How many spoons are in the cup?', show: { kind: 'bundle', show: 'frames.g9' } },
+      ],
+      pictures: [{ serial: 'P465', alt: 'A girl with a short black bob and light brown skin in a teal raincoat, hopping along a row of flat gray stepping stones across a shallow garden pond, her arms out wide, her aunt clapping on the far side', step: 2 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.3D in part (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10; this lesson teaches adding by counting on from the bigger number, and leaves out making 10, decomposing a number leading to a 10, and subtracting), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.C.5 in part (relate counting to addition and subtraction; this lesson leaves out subtraction), 1.OA.C.6 in part (add and subtract within 20, using strategies such as counting on; this lesson teaches counting on, and leaves out the other strategies, subtracting and fluency within 10) and 1.OA.B.3 in part (apply properties of operations as strategies to add and subtract; this lesson teaches that if 8 + 3 = 11 is known, then 3 + 8 = 11 is also known, and leaves out adding three numbers in any order).'],
+    generators: ['qve2-start', 'qve2-dots-more', 'qve2-count-on', 'qve2-counting-right', 'qve2-trade-places'],
+  },
+  {
+    id: 'make-ten-to-add',
+    order: 2,
+    title: 'Make ten to add',
+    tagline: 'Fill the frame, then add what is left',
+    lesson: {
+      // TEKS 1.3D, making 10: the bigger number, 7, 8 or 9, takes just enough from the other to be ten, and what is left over is added on. The slip
+      // it works on is filling the ten and then adding the whole second number again.
+      prose: true,
+      paragraphs: ['Ten is an easy number to add to, because ten and three more is thirteen. So when a sum goes past ten, **make ten** first. For 8 + 5, the 8 needs two more to be ten. Two of the five go over and fill the frame, and three are left over. Ten and three make thirteen.', 'The number in all does not change, because no dot comes and no dot goes. Two dots only move next door. That is why 8 + 5 is the same as 10 + 3.', 'Watch the dots that went over. They are part of the ten now, so do not add them again. For 8 + 5 it is 10 + 3, never 10 + 5. The bigger number gets the help, because it needs fewer to be ten. In 4 + 9, one of the four goes over to the 9, and three are left over.'],
+      keyIdea: 'Give the bigger number just enough to be ten. Then add only what is left over.',
+      example: { kind: 'bundle', show: 'frames.g8o2.d2o3', caption: 'Two go over to make ten, and three are left over. 8 + 5 is 10 + 3, and that is 13.' },
+      script: [
+        { say: 'This is 8 + 5. You could count on five times, but it is easy to lose your place. Here is a trick for big sums. Make a ten!', show: { kind: 'bundle', show: 'frames.g8.o5' } },
+        { say: 'The green frame has two empty spaces. How many of the 5 go over to fill the frame? Two! The dashed rings show where they came from.', show: { kind: 'bundle', show: 'frames.g8o2.d2o3' } },
+        { say: 'Two of the five went over. How many are left over? Three.', show: { kind: 'bundle', show: 'frames.g8o2.d2o3' } },
+        { say: 'Now it is easy. A full ten and three more make 13, so 8 + 5 = 13.', show: { kind: 'bundle', show: 'frames.g8o2.o3' } },
+        { say: 'Did the number change? No! Two dots only moved next door. No dot came and no dot left. So 8 + 5 is the same as 10 + 3.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8.o5' }, b: { kind: 'bundle', show: 'frames.g8o2.o3' } } },
+        { say: 'Watch out for a slip. Zephyr fills the frame, and then adds all five again. That is 10 + 5, and it is too many! Two of the five moved already.', show: { kind: 'bundle', show: 'frames.g8o2.o5' } },
+        { say: 'Try 9 + 6. Nine needs just one to make ten. One goes over, and five are left over. What is 9 + 6? Ten and five make 15.', show: { kind: 'bundle', show: 'frames.g9o1.d1o5' } },
+        { say: 'Seven needs more help. For 7 + 4, three go over, and only one is left over. Ten and one make 11.', show: { kind: 'bundle', show: 'frames.g7o3.d3o1' } },
+        { say: 'What if the bigger number comes last, as in 4 + 9? It still gets the help, because it needs only one. Three are left over, and ten and three make 13.', show: { kind: 'bundle', show: 'frames.d1o3.g9o1' } },
+        { say: 'What if both numbers are the same, as in 8 + 8? Then either one can help the other. Two go over, and six are left over. Ten and six make 16.', show: { kind: 'bundle', show: 'frames.g8o2.d2o6' } },
+        { say: 'After you make ten, which picture shows 8 + 6? It is the top one. It has a full frame, and four are left over. The bottom one still has an empty space, so ten is not made yet.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8o2.o4' }, b: { kind: 'bundle', show: 'frames.g8o1.o5' } } },
+        { say: 'You can do it with no picture at all. Think of 9 + 7. The 9 takes one, and the 7 has six left. So 9 + 7 is the same as 10 + 6, and that is 16.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '9 + 7' }, b: { kind: 'letters', text: '10 + 6' } } },
+        { say: 'Now you try with a grown-up. Hold up nine fingers. Your grown-up holds up five. Put up your last finger, and your grown-up folds one down. How many are left over? How many fingers in all?', show: { kind: 'fingers', count: 9 } },
+      ],
+      pictures: [{ serial: 'P466', alt: 'A boy with short blond hair and pale skin in a red apron, moving one brown roll from a small plate into the last empty hole of a baking tin, his grandfather with a gray beard holding the tin steady', step: 1 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.3D in part (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10; this lesson teaches adding by making 10, and leaves out subtracting and decomposing a number leading to a 10), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.C.6 in part (add and subtract within 20, using strategies such as making ten; this lesson teaches making ten, and leaves out the other strategies, subtracting and fluency within 10).'],
+    generators: ['qve2-go-over', 'qve2-left-over', 'qve2-make-ten-sum', 'qve2-same-as-ten', 'qve2-ten-picture'],
+  },
+  {
+    id: 'doubles-and-near',
+    order: 3,
+    title: 'Doubles and next door',
+    tagline: 'One you know tells you another',
+    lesson: {
+      // Common Core 1.OA.C.6's known sums: the doubles to ten and ten, each said on a line, and a sum one away from a double worked out from it. A
+      // quick look at two rows is the start of knowing facts to ten by heart, which a tap cannot time.
+      prose: true,
+      paragraphs: ['A **double** is a number added to itself, like 4 + 4. In a picture its two rows match, and every dot has a twin. Doubles are easy to remember, and it is worth knowing them all, from 1 + 1 to 10 + 10.', 'A double you know can tell you a new fact. 6 + 6 is 12. Next door is 6 + 7, with just one dot more, so it is 13. The other neighbor is 6 + 5, with one dot fewer, so it is 11.', 'Two doubles are next door to 4 + 5. One is 4 + 4, which is 8, and one more is 9. The other is 5 + 5, which is 10, and one fewer is 9. Use whichever one you know best.'],
+      keyIdea: 'A double is a number and its twin. If you know a double, you know the sums next door, because they are one more or one fewer.',
+      example: { kind: 'bundle', show: 'twins.6.7', caption: '6 + 6 is 12, and 6 + 7 has one more. That is 13.' },
+      script: [
+        { say: 'Look at these two rows. Every dot on top has a twin below, so the rows match. 4 + 4 is a double, and it makes 8.', show: { kind: 'bundle', show: 'twins.4.4' } },
+        { say: 'You know one double already. Look at your hands! Five fingers and five fingers, 5 + 5 = 10.', show: { kind: 'fingers', count: 10 } },
+        { say: 'The small ones are quick. 1 + 1 = 2, 2 + 2 = 4, and 3 + 3 = 6. What is double 3? It is three and three more, so it is 6.', show: { kind: 'bundle', show: 'twins.3.3' } },
+        { say: 'Now some bigger ones. An egg box has two rows of six, and 6 + 6 = 12.', show: { kind: 'bundle', show: 'twins.6.6' } },
+        { say: 'Two weeks have seven days and seven days. 7 + 7 = 14.', show: { kind: 'bundle', show: 'twins.7.7' } },
+        { say: 'What is 8 + 8? It is 16. A spider has eight legs, so two spiders have sixteen legs!', show: { kind: 'bundle', show: 'twins.8.8' } },
+        { say: 'Two rows of nine make 18, and 10 + 10 = 20. You know all the doubles to twenty now!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'twins.9.9' }, b: { kind: 'bundle', show: 'twins.10.10' } } },
+        { say: 'Here is the clever part. 6 + 6 = 12. So what is 6 + 7? It is right next door! One more dot came, and it has no twin. One more than 12 is 13.', show: { kind: 'bundle', show: 'twins.6.7' } },
+        { say: 'You can go next door the other way. 6 + 5 has one dot fewer than 6 + 6. One fewer than 12 is 11.', show: { kind: 'bundle', show: 'twins.6.5' } },
+        { say: 'Which double is next door to 4 + 5? One is 4 + 4. That makes 8, and one more is 9.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'twins.4.5' }, b: { kind: 'bundle', show: 'twins.4.4' } } },
+        { say: 'There is a neighbor on the other side too. 5 + 5 is next door to 4 + 5. That makes 10, and one fewer is 9. You get the same answer!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'twins.4.5' }, b: { kind: 'bundle', show: 'twins.5.5' } } },
+        { say: 'Which picture shows double 7? Look for two rows of 7 that match. It is the top one. The bottom one has an extra dot with no twin, so it shows 7 + 8.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'twins.7.7' }, b: { kind: 'bundle', show: 'twins.7.8' } } },
+        { say: 'Now a quick look. Tap the eye, and see if the rows match. How many dots did you see?', show: { kind: 'glance', show: { kind: 'bundle', show: 'twins.3.4' } } },
+        { say: 'You saw three and three, and one more with no twin. 3 + 3 is 6, and one more is 7.', show: { kind: 'bundle', show: 'twins.3.4' } },
+        { say: 'Now you try with a grown-up. Hold up some fingers on one hand, and ask your grown-up to copy you. Say the double. Then your grown-up puts up one more. What is the sum next door?', show: { kind: 'fingers', count: 4 } },
+      ],
+      pictures: [{ serial: 'P467', alt: 'Twin sisters with curly auburn hair and freckled fair skin in matching blue striped sweaters, leaping into a big pile of autumn leaves at the same moment, their little brother in a green jacket running over to join them', step: 7 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.3D in part (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10; this lesson teaches adding with a double that is known, and leaves out making 10, decomposing a number leading to a 10, and subtracting), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.C.6 in part (add and subtract within 20, demonstrating fluency for addition and subtraction within 10; use strategies such as creating equivalent but easier or known sums; this lesson teaches the doubles to 10 + 10 and the sums one away from a double, and leaves out the other strategies, subtracting, and fluency, which a tap cannot time).'],
+    generators: ['qve2-double', 'qve2-next-door', 'qve2-which-double', 'qve2-quick-rows', 'qve2-which-rows'],
+  },
+  {
+    id: 'subtracting-to-20',
+    order: 4,
+    title: 'Take away through ten',
+    tagline: 'Land on ten, then take the rest',
+    requires: ['make-ten-to-add'],   // a ten and its loose ones: where two misses loop back to, rather than the doubles
+    lesson: {
+      // TEKS 1.3D, decomposing a number leading to a 10: take the loose ones to land on ten, then take the rest from the ten. Counting back is for
+      // one to four, and the start is not a count, as in Count on to add. The slip it works on is stopping at ten.
+      prose: true,
+      paragraphs: ['The minus sign, −, says **take away**. When only a few go away, count back. For 17 − 3, start at seventeen and say sixteen, fifteen, fourteen. The seventeen is where you start, so it is not a count.', 'When more go away, land on ten first. For 13 − 4, take away the three loose ones, and you land on ten. You had four to take, so there is one more. Take it from the ten, and nine are left. So 13 − 4 = 9.', 'Ten is a place to rest, not the answer. Ask how many you still have to take. For 12 − 5, two get you to ten, and three more go after that. Ten take away three is seven. To check, put them back. Seven and five make twelve, so 12 − 5 = 7 is right.'],
+      keyIdea: 'Take away enough to land on ten. Then take the rest away from the ten.',
+      example: { kind: 'bundle', show: 'frames.g9g1x.g3x', caption: 'Take away 3 to land on ten, then 1 more. 13 − 4 = 9.' },
+      script: [
+        { say: 'Here are 12 dots, and 2 are crossed out. They go away! The minus sign says take away. 12 − 2 is twelve take away two.', show: { kind: 'bundle', show: 'frames.g10.g2x' } },
+        { say: 'For a small number, count back. Say twelve, and then eleven, ten. Two hops back, so 12 − 2 = 10.', show: { kind: 'bundle', show: 'hops.12.b2' } },
+        { say: 'What is 17 − 3? The 17 is where you start, so it is not a count. Sixteen, fifteen, fourteen. That makes 14.', show: { kind: 'bundle', show: 'hops.17.b3' } },
+        { say: 'Now a trickier one, 13 − 4. Counting back past ten is easy to mix up. So land on ten first, and take a rest there.', show: { kind: 'bundle', show: 'frames.g10.g3' } },
+        { say: 'How many do you take away first, to land on ten? Take the three loose ones. Only the full ten is left.', show: { kind: 'bundle', show: 'frames.g10.g3x' } },
+        { say: 'You had four to take, and three are gone. How many more do you take away? Just one, and it comes out of the ten.', show: { kind: 'bundle', show: 'frames.g9g1x.g3x' } },
+        { say: 'Ten take away one is nine. So 13 − 4 = 9.', show: { kind: 'bundle', show: 'frames.g9' } },
+        { say: 'Do not stop at ten! Nadira says 13 − 4 is 10. Three are crossed out, but four have to go. Ten is only a place to rest.', show: { kind: 'bundle', show: 'frames.g10.g3x' } },
+        { say: 'Try 12 − 5. Take two, and land on ten. How many more? Two and three make five, so take three more. Ten take away three is 7.', show: { kind: 'bundle', show: 'frames.g7g3x.g2x' } },
+        { say: 'Which picture shows 15 − 6? It is the top one. Five loose ones are crossed out, and one more from the ten. That is six. The bottom one has only five crossed out, so it stops at ten.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g9g1x.g5x' }, b: { kind: 'bundle', show: 'frames.g10.g5x' } } },
+        { say: 'You can do it in your head. What is 16 − 8? Take six to land on ten. Then take two more, and 8 are left. That is a double turned around!', show: { kind: 'bundle', show: 'frames.g8g2x.g6x' } },
+        { say: 'Are you sure about 13 − 4? Put the four back! Nine and four make 13, so 13 − 4 = 9 is right.', show: { kind: 'bundle', show: 'frames.g9.o4' } },
+        { say: 'Now you try with a grown-up. Make a row of ten crayons and three more below. Your grown-up says a number from four to nine. Take that many away. How many do you take first, to land on ten?', show: { kind: 'bundle', show: 'frames.g10.g3' } },
+      ],
+      pictures: [{ serial: 'P468', alt: 'A boy with a black topknot and warm brown skin in a yellow vest, taking a rest on the wide middle landing of a wooden staircase beside his mother, a stuffed rabbit under his arm, more stairs above and below them', step: 3 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.3D in part (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10; this lesson teaches subtracting by counting back and by decomposing a number leading to a 10, and leaves out adding and making 10), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.C.5 in part (relate counting to addition and subtraction; this lesson leaves out addition) and 1.OA.C.6 in part (add and subtract within 20, using strategies such as decomposing a number leading to a ten; this lesson teaches that strategy and counting back, and leaves out the other strategies, adding and fluency within 10).'],
+    generators: ['qve2-land-on-ten', 'qve2-still-to-take', 'qve2-through-ten', 'qve2-count-back', 'qve2-crossed-out'],
+  },
   {
     id: 'the-equal-sign',
-    order: 12,
+    order: 5,
     title: 'The equal sign',
     tagline: 'The same on both sides',
     requires: ['adding-to-20', 'subtracting-to-20'],
@@ -20477,15 +20569,16 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Ten can be made from two numbers or from three. 6 + 4 makes ten, and so does 2 + 3 + 5, because two plus three is five and five plus five is ten.', show: { kind: 'tenframe', filled: 10 } },
         { say: 'A number can be missing from any place in a number sentence, even one with four numbers. Take 4 + 3 on the left and a missing number plus 2 on the right. The left side is seven, so the right side must be seven too. Five plus two is seven, so the missing number is five.', show: { kind: 'pans', left: '4 + 3', right: '? + 2' } },
         { say: 'Subtraction sits on a side too. 9 - 3 = 4 + 2 is true, because nine take away three is six and four plus two is six.', show: { kind: 'letters', text: '9 - 3 = 4 + 2' } },
+        { say: 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine. For ten take away eight, ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 4 } } },
         { say: 'To check any number sentence, work out each side and ask if they are the same. The same means true. Not the same means false.', show: { kind: 'pans', left: '9 - 3', right: '4 + 2' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.5E (understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s)), 1.5F (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation), 1.5G (apply properties of operations to add and subtract two or three numbers) and 1.3C (compose 10 with two or more addends with and without concrete objects), and Common Core 1.OA.D.7 (understand the meaning of the equal sign, and determine if equations involving addition and subtraction are true or false), 1.OA.D.8 (determine the unknown whole number in an addition or subtraction equation relating three whole numbers) and 1.OA.B.3 (apply properties of operations as strategies to add and subtract).'],
-    generators: ['eq1-true-false', 'eq1-missing-four', 'eq1-turn-around', 'eq1-three', 'eq1-first-two', 'eq1-make-ten', 'eq1-meaning', 'eq1-balance', 'eq1-which-true'],
+    sources: ['Aligned with Texas TEKS 1.5E (understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s)), 1.5F (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation), 1.5G (apply properties of operations to add and subtract two or three numbers) and 1.3C (compose 10 with two or more addends with and without concrete objects), and Common Core 1.OA.D.7 (understand the meaning of the equal sign, and determine if equations involving addition and subtraction are true or false), 1.OA.D.8 (determine the unknown whole number in an addition or subtraction equation relating three whole numbers), 1.OA.B.3 (apply properties of operations as strategies to add and subtract), 1.OA.B.4 (understand subtraction as an unknown-addend problem) and 1.OA.A.2 (solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20).'],
+    generators: ['eq1-true-false', 'eq1-missing-four', 'eq1-turn-around', 'eq1-three', 'eq1-first-two', 'eq1-make-ten', 'eq1-meaning', 'eq1-balance', 'eq1-which-true', 'g1-sub-undo'],
   },
   {
     id: 'number-sentences-and-stories',
-    order: 13,
+    order: 6,
     title: 'Number sentences and stories',
     tagline: 'From a story to a sentence and back',
     requires: ['the-equal-sign'],
@@ -20509,7 +20602,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'The missing number can be anywhere in a story. Lily had some marbles, got 4 more, and now has 11. Some plus four is eleven, so the number sentence is a missing number plus 4 equals 11, and the missing number is 7. Lily started with seven.', show: { kind: 'pans', left: '? + 4', right: '11' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.3E (explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects, pictorial models, and number sentences), 1.3F in part (generate and solve problem situations when given a number sentence involving addition or subtraction of numbers within 20; this lesson teaches choosing the story that goes with a number sentence, and leaves out making up a story) and 1.5D (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences), and Common Core 1.OA.A.1 (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions) and 1.OA.C.6 (add and subtract within 20, using strategies such as counting on, making ten, and creating equivalent but easier or known sums such as doubles).'],
+    sources: ['Aligned with Texas TEKS 1.3B (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3), 1.3E (explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects, pictorial models, and number sentences), 1.3F in part (generate and solve problem situations when given a number sentence involving addition or subtraction of numbers within 20; this lesson teaches choosing the story that goes with a number sentence, and leaves out making up a story) and 1.5D (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences), and Common Core 1.OA.A.1 (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions) and 1.OA.C.6 (add and subtract within 20, using strategies such as counting on, making ten, and creating equivalent but easier or known sums such as doubles).'],
     generators: ['ns1-story-to-sentence', 'ns1-sentence-to-story', 'ns1-picture', 'ns1-strategy', 'ns1-count-on', 'ns1-doubles', 'ns1-which-operation', 'ns1-missing-in-story', 'ns1-how-many-more'],
   },
 ]; }
@@ -21424,7 +21517,7 @@ function GRADE2_MATH_MODULES() { return [
     order: 2,
     title: 'Adding two-digit numbers',
     tagline: 'Carry a ten',
-    requires: ['adding-to-20'],
+    requires: ['make-ten-to-add'],
     lesson: {
       paragraphs: [
         'Add the ones first. If they come to ten or more, that makes a new ten. Carry it over to the tens.',
@@ -36144,75 +36237,11 @@ const nearNumbers = (rng, right, lo, hi, n = 4) => {
 const TENS_WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const tensWord = (n) => TENS_WORD[Math.floor(n / 10)];
 Object.assign(GENERATORS, {
-  'g1-add': (rng) => {
-    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, Math.min(10, 20 - a));
-    return { type: 'choice', story: null, prompt: `${a} + ${b} = ?`, choices: nearNumbers(rng, a + b, 0, 20), answer: String(a + b),
-      explain: `Start at ${Math.max(a, b)}, the bigger number, and count on ${Math.min(a, b)}. That lands on ${a + b}, so ${a} + ${b} = ${a + b}.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  'g1-add-story': (rng) => {
-    const a = randInt(rng, 3, 10); const b = randInt(rng, 2, Math.min(10, 20 - a)); const thing = kidThing(rng);
-    return { type: 'choice', story: `Here are ${a} ${thing}. Then ${b} more come.`, prompt: 'How many are there now?', choices: nearNumbers(rng, a + b, 0, 20), answer: String(a + b),
-      explain: `Groups joined, so add. Start at ${a} and count on ${b}, and there are ${a + b} ${thing} now.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  'g1-make-ten-add': (rng) => {
-    const a = randInt(rng, 6, 9); const b = randInt(rng, 10 - a + 1, 9);
-    const toTen = 10 - a; const rest = b - toTen;
-    return { type: 'choice', story: `Make ten first. ${a} + ${toTen} = 10. Then add the rest.`, prompt: `What is ${a} + ${b}?`, choices: nearNumbers(rng, a + b, 10, 20), answer: String(a + b),
-      explain: `${toTen} of the ${b} fill the ten, so ${a} + ${toTen} = 10. Then ${rest} is left, and 10 + ${rest} = ${a + b}.`, visual: { kind: 'tenframe', filled: a }, explainVisual: null };
-  },
-  'g1-add-pic': (rng) => {
-    const a = randInt(rng, 2, 8); const b = randInt(rng, 1, 10 - a);
-    return { type: 'choice', story: `Here are ${a} dots, and ${b} more are coming.`, prompt: 'Tap the group that shows the total.', choices: shuffle(rng, distinctCounts(rng, 3, 10, a + b).map((c) => `dots:${c}`)), answer: `dots:${a + b}`,
-      explain: `${a} and ${b} more is ${a + b}, so the group of ${a + b} dots shows the total.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  'g1-add-missing': (rng) => {
-    const a = randInt(rng, 2, 9); const total = randInt(rng, a + 1, Math.min(20, a + 10));
-    return { type: 'choice', story: null, prompt: `${a} + ? = ${total}`, choices: nearNumbers(rng, total - a, 1, 10), answer: String(total - a),
-      explain: `Count on from ${a} until you reach ${total}, and count the steps. That takes ${total - a} steps, so the missing number is ${total - a}.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  // The unknown at the start of a sum (pass KT, TEKS 1.3B and Common Core 1.OA.D.8): turn the sum around and count on.
-  'g1-add-start': (rng) => {
-    const b = randInt(rng, 2, 9); const total = randInt(rng, b + 1, Math.min(20, b + 10));
-    return { type: 'choice', story: null, prompt: `? + ${b} = ${total}`, choices: nearNumbers(rng, total - b, 1, 10), answer: String(total - b),
-      explain: `Turn the sum around, because ${b} plus the missing number is the same as the missing number plus ${b}. Count on from ${b} to ${total}, and that takes ${total - b} steps, so the missing number is ${total - b}.`, visual: { kind: 'dots', count: b }, explainVisual: null };
-  },
-  'g1-sub': (rng) => {
-    const a = randInt(rng, 5, 20); const b = randInt(rng, 1, Math.min(10, a - 1));
-    return { type: 'choice', story: null, prompt: `${a} − ${b} = ?`, choices: nearNumbers(rng, a - b, 0, 20), answer: String(a - b),
-      explain: `Count back ${b} steps from ${a}, one step for each one taken away. That lands on ${a - b}, so ${a} − ${b} = ${a - b}.`, visual: null, explainVisual: null };
-  },
-  'g1-sub-story': (rng) => {
-    const a = randInt(rng, 6, 20); const b = randInt(rng, 2, Math.min(10, a - 1)); const thing = kidThing(rng);
-    return { type: 'choice', story: `There are ${a} ${thing}. Then ${b} go away.`, prompt: 'How many are left?', choices: nearNumbers(rng, a - b, 0, 20), answer: String(a - b),
-      explain: `Some went away, so subtract. Count back ${b} from ${a}, and ${a - b} ${thing} are left.`, visual: null, explainVisual: null };
-  },
+  // Subtracting undoes adding: The equal sign asks it since pass QV, until add-to-subtract (EARMARKS E123) is built on it.
   'g1-sub-undo': (rng) => {
-    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, 10);
-    return { type: 'choice', story: null, prompt: `If ${a} + ${b} = ${a + b}, what is ${a + b} − ${b}?`, choices: nearNumbers(rng, a, 0, 20), answer: String(a),
-      explain: `Subtracting undoes adding. Taking the ${b} back off ${a + b} leaves the ${a} you started with, so ${a + b} − ${b} = ${a}.`, visual: null, explainVisual: null };
-  },
-  'g1-sub-pic': (rng) => {
-    const a = randInt(rng, 4, 10); const b = randInt(rng, 1, a - 1);
-    return { type: 'choice', story: `Here are ${a} dots. Then ${b} ${b === 1 ? 'goes' : 'go'} away.`, prompt: 'Tap the group that shows what is left.', choices: shuffle(rng, distinctCounts(rng, 3, 10, a - b).map((c) => `dots:${c}`)), answer: `dots:${a - b}`,
-      explain: `${a} take away ${b} leaves ${a - b}, so the group of ${a - b} dots shows what is left.`, visual: { kind: 'dots', count: a }, explainVisual: null };
-  },
-  // Mended in pass QV (reader G1A's M8): both groups are drawn, the bigger above the smaller, since the reason matches them in pairs.
-  'g1-compare-diff': (rng) => {
-    const two = distinctCounts(rng, 2, 10, randInt(rng, 2, 10)); const big = Math.max(...two); const small = Math.min(...two); const d = big - small; const dots = (n) => `${n} ${n === 1 ? 'dot' : 'dots'}`;
-    return { type: 'choice', story: null, prompt: `Here are ${dots(big)} and ${dots(small)}. How many more are in the big group?`, choices: nearNumbers(rng, d, 1, 9), answer: String(d),
-      explain: `Match the two groups in pairs. ${dots(d)} ${d === 1 ? 'has' : 'have'} no partner, so ${big} is ${d} more than ${small}.`, visual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } }, explainVisual: null };
-  },
-  // The unknown in the middle of a take-away (pass KT): count back from the start to what is left and count the steps.
-  'g1-sub-missing': (rng) => {
-    const a = randInt(rng, 6, 20); const left = randInt(rng, Math.max(0, a - 10), a - 1);
-    return { type: 'choice', story: null, prompt: `${a} − ? = ${left}`, choices: nearNumbers(rng, a - left, 1, 10), answer: String(a - left),
-      explain: `Count back from ${a} until you reach ${left}, and count the steps. That takes ${a - left} steps, so ${a - left} ${a - left === 1 ? 'was' : 'were'} taken away.`, visual: null, explainVisual: null };
-  },
-  // The unknown at the start of a take-away (pass KT): adding undoes subtracting, so add what was taken away to what is left.
-  'g1-sub-start': (rng) => {
-    const b = randInt(rng, 1, 10); const left = randInt(rng, 1, Math.min(10, 20 - b));
-    return { type: 'choice', story: null, prompt: `? − ${b} = ${left}`, choices: nearNumbers(rng, left + b, 1, 20), answer: String(left + b),
-      explain: `Use adding, because adding undoes subtracting. ${left} and ${b} make ${left + b}, so the number at the start was ${left + b}.`, visual: null, explainVisual: null };
+    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, 10); const choices = nearNumbers(rng, a, 0, 20);
+    return { type: 'choice', story: null, prompt: `If ${a} + ${b} = ${a + b}, what is ${a + b} − ${b}?`, choices, answer: String(a),
+      explain: `Subtracting undoes adding. Taking the ${b} back off ${a + b} leaves the ${a} you started with, so ${a + b} − ${b} = ${a}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(choices.filter((c) => c !== String(a)).map((c) => [c, { name: c, why: `cannot be right. Put ${b} back with ${c}, and you get ${Number(c) + b}, not ${a + b}.` }])) };
   },
   // Ten less (pass KT, TEKS 1.5C and Common Core 1.NBT.C.5 name both ten more and ten less).
   // A multiple of ten plus a one-digit number (pass KT, TEKS 1.3A): the ten plus the ones fills in the ones.
@@ -67936,6 +67965,7 @@ Object.assign(GENERATORS, {
 //   sticks.3.4        3 bundles and 4 loose sticks (up to 29 loose, in rows of ten).
 //   open.3.4          3 bundles and 4 loose sticks with one bundle come open: 2 bundles, its loose ten on the band, and the 4 below.
 //   mark.3.4          the sticks over the number, a line from each digit to what it counts. plus.3.4: a plus sign between the two groups.
+//   twins.6.7         two rows of dots, each dot joined to its twin. hops.9.3, hops.17.b3: 3 hops on from 9, or back from 17, over the numbers.
 //   blocks.1.1.2      a hundred square, 1 strip of ten and 2 single squares. digits.1.1.2: the same over its number, with the lines.
 const QVE1_WIDE = 364; const QVE1_LOOK = { tall: 44, row: 52, bundle: 47, loose: 11.4, looseX: 246 };
 const qve1Frame = (part, x, y) => { const dots = []; const ghosts = []; const crosses = []; let at = 0;
@@ -67945,9 +67975,18 @@ const qve1Frame = (part, x, y) => { const dots = []; const ghosts = []; const cr
   return { cells: qq4Frame(0, x, y).cells, dots, ghosts, crosses }; };
 export function qve1Scene(show) {
   const [look, ...parts] = String(show).split('.'); const nums = parts.map(Number);
-  const out = { w: QVE1_WIDE, h: QQ4_TALL, cells: [], dots: [], ghosts: [], crosses: [], bundles: [], loose: [], bands: [], squares: [], texts: [], lines: [] };
+  const out = { w: QVE1_WIDE, h: QQ4_TALL, cells: [], dots: [], ghosts: [], crosses: [], bundles: [], loose: [], bands: [], squares: [], texts: [], lines: [], arcs: [] };
   const addFrame = (f) => { for (const k of ['cells', 'dots', 'ghosts', 'crosses']) out[k].push(...f[k]); };
   if (look === 'frames') { if (parts.length === 1) out.w = 170; parts.forEach((p, i) => addFrame(qve1Frame(p, i * QQ4_SIDE, 0))); }
+  // twins.6.7 (pass QV, engineer E2): two rows of dots, one over the other, a line from each dot to its twin, so an extra dot has no line.
+  if (look === 'twins') { const [a, b] = nums; const many = Math.max(a, b); const x0 = (QVE1_WIDE - (many - 1) * QQ4_STEP) / 2; out.h = 80;
+    [a, b].forEach((n, r) => { for (let i = 0; i < n; i++) out.dots.push({ x: x0 + i * QQ4_STEP, y: 14 + r * 52, r: QQ4_DOT, tone: r ? 'o' : 'g' }); });
+    for (let i = 0; i < Math.min(a, b); i++) out.lines.push({ x1: x0 + i * QQ4_STEP, y1: 30, x2: x0 + i * QQ4_STEP, y2: 50 }); }
+  // hops.9.3 and hops.17.b3 (pass QV, engineer E2): numbers side by side in boxes, the starting one shaded, and a hop from it for each count, on
+  // or back (b), each hop with its own count over it, so the start is seen to have none.
+  if (look === 'hops') { const start = nums[0]; const back = parts[1][0] === 'b'; const many = Number(parts[1].replace('b', '')); const step = back ? -1 : 1; const first = Math.min(start, start + step * many) - 1; const all = many + 3; const S = 40; const G = 48; const x0 = (QVE1_WIDE - all * G + (G - S)) / 2; out.h = 100;
+    for (let i = 0; i < all; i++) { out.cells.push({ x: x0 + i * G, y: 56, s: S, start: first + i === start }); out.texts.push({ x: x0 + i * G + S / 2, y: 84, size: 22, text: String(first + i) }); }
+    for (let k = 1; k <= many; k++) { const at = (n) => x0 + (n - first) * G + S / 2; const [from, to] = [at(start + step * (k - 1)), at(start + step * k)]; out.arcs.push({ x1: from + step * 5, x2: to - step * 5, y: 52, step }); out.texts.push({ x: (from + to) / 2, y: 18, size: 18, text: String(k) }); } }
   if (look === 'versus') { out.h = QQ4_TALL * 2 + 34; parts.forEach((p, r) => p.split('-').forEach((n, i) => addFrame(qve1Frame(`g${n}`, i * QQ4_SIDE, r * (QQ4_TALL + 34)))));
     out.lines.push({ x1: 0, y1: QQ4_TALL + 17, x2: QVE1_WIDE, y2: QQ4_TALL + 17, soft: true }); }
   // Sticks: bundles on the left, five to a row, and loose ones on the right, ten to a row, in the same places whatever the numbers are.
@@ -67976,12 +68015,16 @@ export function qve1Scene(show) {
 export const qve1Count = (show) => { const [look, ...parts] = String(show).split('.'); const n = parts.map(Number);
   if (look === 'frames') return parts.reduce((all, p) => all + [...p.matchAll(/([gob])(\d+)/g)].reduce((a, m) => a + Number(m[2]), 0), 0);
   if (['sticks', 'open', 'mark', 'plus'].includes(look)) return n[0] * 10 + n[1];
+  if (look === 'twins') return n[0] + n[1];
   return look === 'blocks' || look === 'digits' ? n[0] * 100 + n[1] * 10 + n[2] : null; };
 // A look in words, for a screen reader: a tile (bundle:sticks.3.4) or a picture.
 const qve1Many = (n, one, more = `${one}s`) => `${n === 0 ? 'no' : n} ${n === 1 ? one : more}`;
 export const qve1Label = (show) => { const [look, ...parts] = String(show).split('.'); const n = parts.map(Number);
-  if (look === 'frames') { const each = parts.map((p) => qve1Count(`frames.${p}`)); return each.map((k) => (k === 10 ? 'a full ten frame' : `a ten frame with ${qve1Many(k, 'dot')}`)).join(' and '); }
+  if (look === 'frames') { const each = parts.map((p) => qve1Count(`frames.${p}`)); const out = parts.map((p) => [...p.matchAll(/(\d+)x/g)].reduce((a, m) => a + Number(m[1]), 0));   // crossed out, so that 15 − 6 and 15 − 7 are told apart by ear
+    return each.map((k, i) => `${k === 10 ? 'a full ten frame' : `a ten frame with ${qve1Many(k, 'dot')}`}${out[i] ? `, ${out[i] === k ? 'all' : out[i]} crossed out${i < each.length - 1 ? ',' : ''}` : ''}`).join(' and '); }
   if (look === 'versus') { const say = (p) => p.split('-').join(' and '); return `two groups in ten frames, ${say(parts[0])} dots on the top, ${say(parts[1])} dots on the bottom`; }
+  if (look === 'twins') return `two rows of dots, ${n[0]} on the top and ${n[1]} on the bottom`;
+  if (look === 'hops') { const back = parts[1][0] === 'b'; return `numbers in a row, with ${qve1Many(Number(parts[1].replace('b', '')), 'hop')} ${back ? 'back' : 'on'} from ${n[0]}`; }
   const sticks = (t, o) => `${qve1Many(t, 'bundle')} of ten sticks and ${qve1Many(o, 'loose stick')}`;
   if (look === 'open') return `${sticks(n[0] - 1, n[1] + 10)}, ten of them on an open band`;
   if (look === 'sticks' || look === 'plus') return sticks(n[0], n[1]);
@@ -68100,6 +68143,126 @@ const qve1PastWrong = (rng, n, many, heard = false) => { const rest = n - 100; c
   const others = qve1Wrong(rng, n, heard ? pick(rng, [[long, bare], [long, turned], [bare, turned], [turned, near]]) : rng() < 0.5 ? [long, turned, near] : [long, bare, turned, near], [near, n + 10], many);
   const note = (c) => { const w = Number(c); return w === long ? 'has too many digits. Three are enough, one for each place.' : w === bare && w < 100 ? (t ? 'has no hundred in it.' : 'left out the zero that holds the tens place, so it is not past one hundred.') : w === turned ? `is ${qve1TensOnes(w)}. The tens and the ones got turned around.` : `is ${qve1TensOnes(w)}. Look at each place again.`; };
   return { others, note }; };
+
+// ---- Pass QV (engineer E2): Count on to add, Make ten to add, Doubles and next door, and Take away through ten (grade 1; TEKS 1.3D, Common Core
+// 1.OA.B.3, 1.OA.C.5 and 1.OA.C.6). In plain terms: twenty banks on getting past ten without counting every one, each answer and each reason
+// worked out by arithmetic from the two numbers of the question. The pictures are E1's (qve1Scene): ten frames whose dots move or are crossed
+// out, two rows of twins, and hops over the numbers. Names here start with QVE2 or qve2.
+const QVE2_KIDS = ['Nadira', 'Zephyr'];
+const qve2Is = (n) => (n === 1 ? 'is' : 'are');
+const qve2An = (n) => (n === 8 || n === 11 || n === 18 ? 'an' : 'a');
+// Three wrong numbers, some below the answer and some above, how many of each by chance, so a child who always taps the smallest, a middle or the
+// biggest number is right about as often as any other. The slips come first in each list.
+const qve2Wrong = (rng, right, lows, highs, many = 3) => { const keep = (l) => l.filter((w, i) => w > 0 && w !== right && l.indexOf(w) === i); const lo = keep(lows.filter((w) => w < right)); const hi = keep(highs.filter((w) => w > right));
+  const below = Math.max(many - hi.length, Math.min(lo.length, randInt(rng, 0, many))); return [...lo.slice(0, below), ...hi.slice(0, many - below)]; };
+// One question of choices that are numbers or words: note gives the reason for each wrong one.
+const qve2Ask = (rng, { others, answer, note, ...rest }) => qq4Ask(rng, { answer: String(answer), others: others.map(String), note: (c) => ({ name: /^bundle:/.test(c) ? 'This picture' : /^(Yes|No),/.test(c) ? 'That answer' : c, why: note(/^\d+$/.test(c) ? Number(c) : c) }), ...rest });
+const qve2Pic = (show) => ({ kind: 'bundle', show });
+const qve2Swap = (rng, a, b) => (rng() < 0.5 ? [a, b] : [b, a]);
+// Counting on: a bigger number from five to sixteen and one to four more, to twenty at most.
+const qve2OnPair = (rng, low = 1, top = 16) => { const small = randInt(rng, low, 4); return [randInt(rng, 5, Math.min(top, 20 - small)), small]; };
+const qve2OnKey = (big, small) => [`on ${big} ${small}`];
+// Making ten: 9, 8 or 7, and at times 6, and a number that takes it past ten, never the bigger of the two. need fills the ten and left is what stays.
+const QVE2_TENS = [...[9, 8, 7].flatMap((big) => Array.from({ length: 3 }, () => [big, big === 7 ? 4 : 3, big])), [6, 5, 6]];   // one, two and three go over equally often, and four at times
+const qve2TenPair = (rng) => { const [big, lo, hi] = pick(rng, QVE2_TENS); const small = randInt(rng, lo, hi); const need = 10 - big; const [x, y] = qve2Swap(rng, big, small); return { big, small, need, left: small - need, x, y, sum: big + small, first: x === big }; };
+// The two frames of a making ten sum, in the order it is said: before anything moves, and after, moved going over and stay staying.
+const qve2Before = (p) => (p.first ? `frames.g${p.big}.o${p.small}` : `frames.o${p.small}.g${p.big}`);
+const qve2After = (p, moved, stay, rings = false) => { const from = `${rings ? `d${moved}` : ''}o${stay}`; const full = `g${p.big}${moved ? `o${moved}` : ''}`; return p.first ? `frames.${full}.${from}` : `frames.${from}.${full}`; };
+// Taking away through ten: eleven to eighteen, and a number up to nine that goes past ten. o is the loose ones and rest is what goes after ten.
+const qve2AwayPair = (rng) => { const [n, b] = pick(rng, QVE2_AWAY); return { n, b, o: n - 10, rest: b - (n - 10), left: n - b }; };
+const QVE2_AWAY = oe1Range(11, 18).flatMap((n) => oe1Range(n - 9, 9).filter((b) => b > n - 10).map((b) => [n, b]));
+Object.assign(GENERATORS, {
+  // Count on: which number do you start with? The smaller number works but counts far more; the others are how many in all, a number
+  // next to the right one, and one.
+  'qve2-start': (rng) => { const [big, small] = qve2OnPair(rng); const [x, y] = qve2Swap(rng, big, small); const near = big + pick(rng, small === 1 ? [-1] : [-1, 1].filter((d) => big + d !== small && big + d !== big + small)); const third = pick(rng, small === 1 ? [big + small, near] : [big + small, near, 1]);
+    return qve2Ask(rng, { story: `You want to find ${x} + ${y}.`, prompt: 'Which number should you start with, so you count the least?', answer: big, others: [small, third], about: qve2OnKey(big, small), explainVisual: qve2Pic(`hops.${big}.${small}`),
+      explain: `Start with ${big}, the bigger number. Then there ${small === 1 ? 'is' : 'are'} only ${oe1Word(small)} to count.`,
+      note: (w) => (w === small ? 'is the smaller number. You can start there, but then you have a lot more to count.' : w === 1 ? 'would count every single one. You already know how many are in each group.' : w === near ? 'is not one of your two numbers. Listen for them again.' : 'is how many there are in all. That is where you land, not where you start.') }); },
+  // Count on: a frame of green dots and a few gold ones. How many in all? Slips: the start counted as one, one too many, the green ones alone.
+  'qve2-dots-more': (rng) => { const [big, small] = qve2OnPair(rng, 1, 10); const n = big + small; const flip = rng() < 0.5; const gold = `${small} gold ${small === 1 ? 'dot' : 'dots'}`;
+    return qve2Ask(rng, { story: flip ? `Here ${qve2Is(small)} ${gold} and ${big} green dots.` : `Here are ${big} green dots and ${gold}.`, prompt: 'How many dots are there in all?', visual: qve2Pic(flip ? `frames.o${small}.g${big}` : `frames.g${big}.o${small}`), answer: n, others: qve2Wrong(rng, n, small === 1 ? [big, n - 2, n - 3] : [n - 1, big, n - 2, n - 3], [n + 1, n + 2, n + 3]),
+      about: qve2OnKey(big, small), explain: `Start at ${big} and count on ${oe1Word(small)}. You land on ${n}.`,
+      note: (w) => (w === big ? 'is only the green dots. Count on the gold ones too.' : w === n - 1 ? `is one too few. The ${big} is where you start, and it is not a count.` : w < n ? 'stops too soon. Every gold dot gets one count.' : w === n + 1 ? 'is one too many. Touch each gold dot just once.' : 'goes too far. Every gold dot gets only one count.') }); },
+  // Count on with no picture, the small number first or last, to twenty.
+  'qve2-count-on': (rng) => { const [big, small] = qve2OnPair(rng); const [x, y] = qve2Swap(rng, big, small); const n = big + small;
+    return qve2Ask(rng, { prompt: `What is ${x} + ${y}?`, answer: n, others: qve2Wrong(rng, n, [...shuffle(rng, small === 1 ? [big] : [n - 1, big]), big - small, n - 2, n - 3], [n + 1, n + 2, n + 3]), about: qve2OnKey(big, small), explainVisual: qve2Pic(`hops.${big}.${small}`), explain: `Start at ${big} and count on ${oe1Word(small)}. You land on ${n}.`,
+      note: (w) => (w === big ? `is where you start. Count on ${oe1Word(small)} more from there.` : w === n - 1 ? `is one too few. The ${big} is where you start, and it is not a count.` : w === big - small ? `is less than ${big}. The plus sign says there are more.` : w < n ? `stops too soon. Count on ${oe1Word(small)} from ${big}.` : w === n + 1 ? `is one too many. Count on only ${oe1Word(small)}.` : `goes too far. Count on only ${oe1Word(small)}.`) }); },
+  // Count on: a child's fingers, right a third of the time, the start given a finger a third, one finger too many a third.
+  'qve2-counting-right': (rng) => { const [big, small] = qve2OnPair(rng, 2); const [x, y] = [big, small]; const how = randInt(rng, 0, 2); const from = how === 1 ? big : big + 1; const many = how === 2 ? small + 1 : small; const kid = pick(rng, QVE2_KIDS);
+    const all = ['Yes, it is right', `No, the ${big} got a finger`, 'No, one finger too many']; const answer = all[how]; const listen = 'Listen to the first number again.';
+    return qve2Ask(rng, { story: `${kid} adds ${x} + ${y} and puts up one finger for each count, ${oe1Range(from, from + many - 1).join(', ')}.`, prompt: 'Is the counting right?', answer, others: all.filter((c) => c !== answer), about: qve2OnKey(big, small), explainVisual: qve2Pic(`hops.${big}.${small}`),
+      explain: how === 0 ? `The first finger is for ${big + 1}, and there are ${oe1Word(small)} fingers.` : how === 1 ? `The ${big} is where you start, so it gets no finger. The first finger is for ${big + 1}.` : `That is ${oe1Word(small + 1)} fingers. ${big} + ${small} needs only ${oe1Word(small)}.`,
+      note: (c) => (c === all[0] ? (how === 1 ? `would need the first finger to be one more than ${big}. ${listen}` : `would mean just ${oe1Word(small)} fingers went up. Count them again.`) : c === all[1] ? `would mean the first finger was for ${big}. ${listen}` : `would mean ${oe1Word(small + 1)} fingers went up. Only ${oe1Word(small)} did.`) }); },
+  // Count on: which one is the same as 3 + 9? The two numbers trade places. Beside it, a minus sign, or one number changed by one.
+  'qve2-trade-places': (rng) => { const [big, small] = qve2OnPair(rng, 1, 10); const [x, y] = qve2Swap(rng, big, small); const off = (n) => (n === 1 ? 2 : n + pick(rng, [-1, 1])); const b1 = off(big); const s1 = off(small); const flat = (p, q) => `${p} + ${q}`;
+    const others = pick(rng, [[`${big} − ${small}`, flat(y, x === big ? b1 : s1)], [`${big} − ${small}`, flat(y === big ? b1 : s1, x)], [flat(y, x === big ? b1 : s1), flat(y === big ? b1 : s1, x)]]);
+    return qve2Ask(rng, { prompt: `Which one is the same as ${x} + ${y}?`, answer: flat(y, x), others, about: qve2OnKey(big, small), explain: `The same two numbers trade places. No dot comes and no dot goes, so both make ${big + small}.`, explainVisual: { kind: 'pair', stack: true, a: qve2Pic(big === x ? `frames.g${big}.o${small}` : `frames.o${small}.g${big}`), b: qve2Pic(big === x ? `frames.o${small}.g${big}` : `frames.g${big}.o${small}`) },
+      note: (c) => { if (/−/.test(c)) return `takes ${oe1Word(small)} away. ${x} + ${y} puts them together.`; const [m, k2] = c.split(' + '); if (m === k2) return `has ${m} twice. ${x} + ${y} has two different numbers.`; const v = c.split(' + ').map(Number).find((k) => k !== big && k !== small) ?? Number(c.split(' + ')[0]); return `has ${qve2An(v)} ${v} in it. Look for the same two numbers as ${x} + ${y}.`; } }); },
+  // Make ten: how many go over to fill the frame? Slips: all of them, how many stay behind, one too many or too few.
+  'qve2-go-over': (rng) => { const p = qve2TenPair(rng);
+    return qve2Ask(rng, { story: `${p.x} + ${p.y}. Help the green frame make ten.`, prompt: `How many of the ${p.small} gold dots go over to fill the frame?`, visual: qve2Pic(qve2Before(p)), answer: p.need, others: qve2Wrong(rng, p.need, [p.need - 1, p.need - 2], shuffle(rng, [p.small, p.need + 1, p.need + 2, p.need + 3])), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)),
+      explain: `${oe1Num(p.big)} needs ${oe1Word(p.need)} more to be ten, so ${oe1Word(p.need)} ${p.need === 1 ? 'goes' : 'go'} over.`,
+      note: (w) => (w === p.small ? 'is all of them. The frame would be full before that.' : w < p.need ? 'would leave an empty space in the green frame.' : 'is too many. The green frame would be full before that.') }); },
+  // Make ten: how many are left over after the frame is full? Slips: all of them, how many went over, one too many or too few.
+  'qve2-left-over': (rng) => { const p = qve2TenPair(rng);
+    return qve2Ask(rng, { story: `${p.x} + ${p.y}. Some gold dots go over to make ten.`, prompt: `How many of the ${p.small} are left over?`, visual: qve2Pic(qve2Before(p)), answer: p.left, others: qve2Wrong(rng, p.left, [p.need, p.left - 1, p.left - 2], [p.need, p.small, p.left + 1, p.left + 2]), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)),
+      explain: `${oe1Num(p.need)} of the ${oe1Word(p.small)} ${p.need === 1 ? 'goes' : 'go'} over to fill the frame. ${oe1Num(p.left)} ${qve2Is(p.left)} left over.`,
+      note: (w) => (w === p.small ? 'is all of them. Some went over to fill the frame.' : w === p.need ? 'is how many went over. The ones left over stayed behind.' : w < p.left ? 'is too few. Take away only the ones that fill the empty spaces.' : 'is too many. Fill every empty space first.') }); },
+  // Make ten: the whole sum, with no picture. The slip that matters most fills the ten and then adds all of the second number again.
+  'qve2-make-ten-sum': (rng) => { const p = qve2TenPair(rng); const n = p.sum;
+    return qve2Ask(rng, { prompt: `What is ${p.x} + ${p.y}?`, answer: n, others: qve2Wrong(rng, n, [n - 1, 10, n - 2], [10 + p.small, n + 1, n + 2]), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)), explain: `${oe1Num(p.need)} ${p.need === 1 ? 'goes' : 'go'} over to make ten, and ${oe1Word(p.left)} ${qve2Is(p.left)} left over. Ten and ${oe1Word(p.left)} make ${n}.`,
+      note: (w) => (w === 10 ? 'is only the full ten. Some are left over.' : w === 10 + p.small ? `is ten and all ${oe1Word(p.small)}. Some of the ${oe1Word(p.small)} went to make the ten.` : w < 10 ? 'is less than ten, and these make a ten and more.' : `is ten and ${oe1Word(w - 10)}. That is ${w < n ? 'too few' : 'too many'} left over.`) }); },
+  // Make ten: 8 + 5 is the same as ten and what? Slips: ten and all five, ten and the ones that went over, one too many or too few.
+  'qve2-same-as-ten': (rng) => { const p = qve2TenPair(rng); const others = qve2Wrong(rng, p.left, [p.need, p.left - 1, p.left - 2], [p.small, p.need, p.left + 1], 2);
+    return qve2Ask(rng, { prompt: `Which one is the same as ${p.x} + ${p.y}?`, answer: `10 + ${p.left}`, others: others.map((v) => `10 + ${v}`), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)), explain: `The ${p.big} takes ${oe1Word(p.need)} to be ten. ${oe1Num(p.left)} of the ${oe1Word(p.small)} ${qve2Is(p.left)} left over.`,
+      note: (c) => { const v = Number(c.split(' + ')[1]); return v === p.small ? `still has all ${oe1Word(p.small)}. Some of them went to make the ten.` : v === p.need ? 'adds the ones that went over. They are in the ten already.' : `has too ${v > p.left ? 'many' : 'few'} left over. Count what the ${p.big} needs again.`; } }); },
+  // Make ten: which picture shows the sum with the ten made? Slips: all of them still there, the frame not full yet, one too many or too few left.
+  'qve2-ten-picture': (rng) => { const p = qve2TenPair(rng); const tile = (moved, stay) => `bundle:${qve2After(p, moved, stay)}`; const more = p.left === 1 || rng() < 0.5 ? p.left + 1 : p.left - 1; const wrong = [[p.need, p.small], [p.need - 1, p.left + 1], ...(more === p.small ? [] : [[p.need, more]])];
+    return qve2Ask(rng, { prompt: `After you make ten, which picture shows ${p.x} + ${p.y}?`, answer: tile(p.need, p.left), others: shuffle(rng, wrong).slice(0, 2).map(([m, s]) => tile(m, s)), about: [`ten ${p.big} ${p.small}`], explain: `Look for a full frame. Then ${oe1Word(p.left)} ${qve2Is(p.left)} left over.`,
+      note: (c) => { const stay = Number(/(?:^|\.)o(\d+)(?:\.|$)/.exec(c.slice(7))[1]); const full = c.includes(`g${p.big}o${p.need}`); return !full ? 'still has an empty space by the green dots, so ten is not made yet.' : stay === p.small ? `has a full ten and all ${oe1Word(p.small)} besides. Some of them went over.` : `has one too ${stay > p.left ? 'many' : 'few'} left over beside the ten.`; } }); },
+  // Doubles: what is 6 + 6, or double 6? Slips: one six alone, the two written side by side (66), a number next door, a double next door.
+  'qve2-double': (rng) => { const d = randInt(rng, 2, 10); const n = d * 2; const side = Number(`${d}${d}`);
+    return qve2Ask(rng, { prompt: rng() < 0.5 ? `What is ${d} + ${d}?` : `What is double ${d}?`, answer: n, others: qve2Wrong(rng, n, [...shuffle(rng, [n - 1, d]), n - 2], shuffle(rng, [n + 1, n + 2, side])), about: [`double ${d}`], explainVisual: qve2Pic(`twins.${d}.${d}`), explain: `Two rows of ${oe1Word(d)} make ${n}.`,
+      note: (w) => (w === d ? 'is only one of the rows. A double has two.' : w === side && side !== n + 1 && side !== n + 2 ? `puts one ${d} beside the other ${d}. Add them together.` : w % 2 ? 'leaves one dot with no twin, and in a double every dot has one.' : `is double ${w / 2}, not double ${d}.`) }); },
+  // Doubles: a double given, and the sum next door asked, one more or one fewer. Slips: the double itself, a step the wrong way, two steps.
+  'qve2-next-door': (rng) => { const d = randInt(rng, 3, 9); const up = d < 9 ? rng() < 0.5 : false; const e = up ? d + 1 : d - 1; const [x, y] = qve2Swap(rng, d, e); const two = d * 2; const n = d + e;
+    return qve2Ask(rng, { story: `You know that ${d} + ${d} = ${two}.`, prompt: `So what is ${x} + ${y}?`, answer: n, others: qve2Wrong(rng, n, up ? [two, two - 1, two - 2] : [n - 1, n - 2, n - 3], up ? [n + 1, n + 2, n + 3] : [two, two + 1, two + 2]), about: [`next ${Math.min(d, e)}`], explainVisual: qve2Pic(`twins.${d}.${e}`), explain: `${x} + ${y} has one dot ${up ? 'more' : 'fewer'} than ${d} + ${d}. One ${up ? 'more' : 'fewer'} than ${two} is ${n}.`,
+      note: (w) => (w === two ? `is the double. ${x} + ${y} has one dot ${up ? 'more' : 'fewer'}.` : w > two !== up ? `goes the wrong way. ${oe1Num(e)} is one ${up ? 'more' : 'fewer'} than ${oe1Word(d)}.` : `is too far from ${two}. Only one dot changed.`) }); },
+  // Doubles: which double is next door to 4 + 5? Either neighbor, never both. The wrong ones have neither number in them.
+  'qve2-which-double': (rng) => { const a = randInt(rng, 2, 9); const b = a + 1; const [x, y] = qve2Swap(rng, a, b); const c = pick(rng, [a, b]); const far = oe1Range(1, 10).filter((k) => k !== a && k !== b && Math.abs(k - c) < 5); const near = far.filter((k) => k === a - 1 || k === b + 1); const one = pick(rng, near); const two = pick(rng, far.filter((k) => k !== one)); const twice = (k) => `${k} + ${k}`;
+    return qve2Ask(rng, { prompt: `Which double is next door to ${x} + ${y}?`, answer: twice(c), others: [twice(one), twice(two)], about: [`next ${a}`], explainVisual: qve2Pic(`twins.${c === a ? `${a}.${b}` : `${b}.${a}`}`), explain: `${twice(c)} is ${2 * c}, and ${x} + ${y} is just one ${c === a ? 'more' : 'fewer'}. That is ${a + b}.`,
+      note: (t) => { const k = Number(t.split(' + ')[0]); return `is not next door. There is no ${k} in ${x} + ${y}.`; } }); },
+  // Doubles: a quick look at two rows, matching or one dot apart. Slips: one row alone, the rows taken for a match, or a match missed.
+  'qve2-quick-rows': (rng) => { const a = randInt(rng, 2, 6); const b = rng() < 0.4 ? a : a === 6 ? 5 : a + 1; const [t, u] = qve2Swap(rng, a, b); const n = a + b; const same = a === b;
+    return qve2Ask(rng, { story: 'Tap the eye and take a quick look.', prompt: 'How many dots did you see?', visual: { kind: 'glance', show: qve2Pic(`twins.${t}.${u}`) }, answer: n, others: qve2Wrong(rng, n, [n - 1, Math.max(a, b), n - 2], [n + 1, n + 2, n + 3]), about: [`rows ${Math.min(a, b)} ${Math.max(a, b)}`], explain: same ? `The rows match, ${oe1Word(a)} and ${oe1Word(a)}. That makes ${n}.` : `${oe1Num(Math.min(a, b))} and ${oe1Word(Math.min(a, b))} match, and one more dot has no twin. That makes ${n}.`,
+      note: (w) => (w === a || w === b ? 'is only one of the rows. There were two.' : (w % 2 === 1) !== !same ? (same ? 'would leave one dot with no twin, and every dot had one.' : 'would be two rows that match. One dot had no twin.') : `is too ${w < n ? 'few' : 'many'}. Look at how long the rows are.`) }); },
+  // Doubles: which picture shows double 6, or 6 + 7? The rows must be the right length, and match or not.
+  'qve2-which-rows': (rng) => { const d = randInt(rng, 3, 9); const next = rng() < 0.5; const e = d + 1; const tile = ([p, q]) => `bundle:twins.${p}.${q}`; const want = next ? qve2Swap(rng, d, e) : [d, d];
+    const wrong = next ? [[d, d], [e, e], [d - 1, d]] : [[d, d + pick(rng, [-1, 1])], [d + 1, d + 1], [d - 1, d - 1]]; const others = next ? shuffle(rng, wrong).slice(0, 2) : [wrong[0], pick(rng, wrong.slice(1))];
+    return qve2Ask(rng, { prompt: next ? `Which picture shows ${want[0]} + ${want[1]}?` : `Which picture shows double ${d}?`, answer: tile(want), others: others.map((r) => tile(next && want[0] > want[1] ? [r[1], r[0]] : r)), about: [`rows ${d} ${want[1] === d ? want[0] : want[1]}`], explain: next ? `One row has ${d}, and the other has one more, with no twin.` : `Both rows have ${oe1Word(d)}, so every dot has a twin.`,
+      note: (c) => { const [p, q] = c.split('.').slice(1).map(Number); return p === q ? (next ? `has two rows of ${p} that match. ${want[0]} + ${want[1]} has one dot with no twin.` : `has two rows of ${p}, so it is double ${p}.`) : `has a row of ${p} and a row of ${q}${next ? '' : ', so the rows do not match'}.`; } }); },
+  // Take away: how many go first, to land on ten? Slips: all of them at once, how many go after ten, one too many or too few.
+  'qve2-land-on-ten': (rng) => { const p = qve2AwayPair(rng);
+    return qve2Ask(rng, { story: `You want to find ${p.n} − ${p.b}.`, prompt: 'How many do you take away first, to land on ten?', visual: qve2Pic(`frames.g10.g${p.o}`), answer: p.o, others: qve2Wrong(rng, p.o, [p.rest, p.o - 1, p.o - 2], [p.rest, p.b, p.o + 1, p.o + 2]), about: [`away ${p.n} ${p.b}`], explainVisual: qve2Pic(`frames.g10.g${p.o}x`), explain: `${p.n} is ten and ${oe1Word(p.o)}. Take ${oe1Word(p.o)} away, and you land on ten.`,
+      note: (w) => (w === p.b ? 'is all of them at once. That goes right past ten.' : w < p.o ? 'is too few. There would still be more than ten.' : 'is too many. That goes past ten.') }); },
+  // Take away: some are gone and ten are left. How many more go? Slips: how many go in all, how many went first, one too many or too few.
+  'qve2-still-to-take': (rng) => { const p = qve2AwayPair(rng);
+    return qve2Ask(rng, { story: `${p.n} − ${p.b}. You took ${oe1Word(p.o)} away and landed on ten.`, prompt: 'How many more do you take away?', visual: qve2Pic(`frames.g10.g${p.o}x`), answer: p.rest, others: qve2Wrong(rng, p.rest, [p.o, p.rest - 1, p.rest - 2], [p.b, p.o, p.rest + 1, p.rest + 2]), about: [`away ${p.n} ${p.b}`], explainVisual: qve2Pic(`frames.g${10 - p.rest}g${p.rest}x.g${p.o}x`), explain: `${oe1Num(p.o)} and ${oe1Word(p.rest)} make ${oe1Word(p.b)}, so take ${oe1Word(p.rest)} more.`,
+      note: (w) => (w === p.b ? `is how many go in all. ${oe1Num(p.o)} of them ${p.o === 1 ? 'is' : 'are'} gone already.` : `would make ${oe1Word(p.o + w)} gone in all. ${oe1Num(p.b)} have to go.`) }); },
+  // Take away: the whole question, with no picture. Slips: stopping at ten, the small ones taken from each other, one too many or too few.
+  'qve2-through-ten': (rng) => { const p = qve2AwayPair(rng); const n = p.left; const turned = 10 + Math.abs(p.o - p.b);
+    return qve2Ask(rng, { prompt: `What is ${p.n} − ${p.b}?`, answer: n, others: qve2Wrong(rng, n, [n - 1, n - 2, n - 3], shuffle(rng, [10, n + 1, turned])), about: [`away ${p.n} ${p.b}`], explainVisual: qve2Pic(`frames.g${10 - p.rest}g${p.rest}x.g${p.o}x`), explain: `Take ${oe1Word(p.o)} to land on ten, and then ${oe1Word(p.rest)} more. That leaves ${n}.`,
+      note: (w) => (w === 10 ? 'is where you rest. You still have more to take away.' : w === turned && w !== n + 1 ? `is more than ten. Taking away ${oe1Word(p.b)} goes past ten.` : `is what is left when ${oe1Word(p.n - w)} ${p.n - w === 1 ? 'goes' : 'go'}. ${p.n - w > p.b ? `Only ${oe1Word(p.b)} go` : `${oe1Num(p.b)} have to go`} here.`) }); },
+  // Take away a few: count back, never past ten. Slips: the start counted as one, one hop too far, adding.
+  'qve2-count-back': (rng) => { const b = randInt(rng, 1, 4); const a = randInt(rng, 10 + b, 20); const n = a - b;
+    return qve2Ask(rng, { prompt: `What is ${a} − ${b}?`, answer: n, others: qve2Wrong(rng, n, [n - 1, n - 2, n - 3], b === 1 ? [a, a + b, n + 3] : [...shuffle(rng, [n + 1, a, a + b]), n + 2]), about: [`back ${a} ${b}`], explainVisual: qve2Pic(`hops.${a}.b${b}`), explain: `Start at ${a} and count back ${oe1Word(b)}. You land on ${n}.`,
+      note: (w) => (w === a ? 'is where you start. Nothing is gone yet.' : w > a ? `is more than ${a}. The minus sign says take away.` : w === n + 1 ? `stops one too soon. The ${a} is where you start, and it is not a count.` : w > n ? `stops too soon. Count back ${oe1Word(b)}.` : `goes back too far. Count back only ${oe1Word(b)}.`) }); },
+  // Take away: which picture shows 15 − 6? Slips: stopping at ten, one more or one fewer crossed out, another number of dots.
+  'qve2-crossed-out': (rng) => { const p = qve2AwayPair(rng); const tile = (o, r) => `bundle:frames.g${10 - r}${r ? `g${r}x` : ''}.g${o}x`; const near = p.rest > 1 && rng() < 0.5 ? p.rest - 1 : p.rest + 1; const other = p.o === 1 || (p.o < 8 && rng() < 0.5) ? p.o + 1 : p.o - 1;
+    const wrong = shuffle(rng, [[p.o, 0], [p.o, near], [other, Math.max(1, p.b - other)]].map(([o, r]) => tile(o, r)).filter((t, i, l) => t !== tile(p.o, p.rest) && l.indexOf(t) === i)).slice(0, 2);
+    return qve2Ask(rng, { prompt: `Which picture shows ${p.n} − ${p.b}?`, answer: tile(p.o, p.rest), others: wrong, about: [`away ${p.n} ${p.b}`], explain: `${oe1Num(p.o)} loose ${p.o === 1 ? 'one is' : 'ones are'} crossed out, and ${oe1Word(p.rest)} more from the ten. That is ${oe1Word(p.b)} gone.`,
+      note: (c) => { const [, r, o] = /g(?:\d+)(?:g(\d+)x)?\.g(\d+)x$/.exec(c).map((v) => Number(v || 0)); return o !== p.o ? `starts with ${10 + o} dots, not ${p.n}.` : r === 0 ? `has only the loose ones crossed out. ${oe1Num(p.b)} have to go.` : `has ${oe1Word(o + r)} crossed out, and ${oe1Word(p.b)} have to go.`; } }); },
+});
 
 // ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes
 // the quantity of up to 3 [up to 6] objects without counting (subitizes) in organized and random arrangements"). In plain terms: every
@@ -89579,6 +89742,7 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 export const COURSE_GAMES = {
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many'],   // the house's nine dots (pass MA; it was pre-K 3's)
+  'adding-1': ['jump-sums'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game
   'shapes-1': ['catch-hexagons'],
   'reading-1': ['jigsaw-9'],
   'numbers-2': ['maze-huge', 'ship-even'],
@@ -89646,7 +89810,7 @@ export const COURSE_GAMES = {
   'civics-k': ['sort-size'],
   'civics-1': ['path-goods'],
   'civics-2': ['jump-differences'],
-  'music-1': ['maze-big', 'jump-sums'],
+  'music-1': ['maze-big'],
   'music-4': ['pairs-music'],
   'health-k': ['dots-rocket'],
   'tech-k': ['walk-tech-k'],

@@ -16711,7 +16711,8 @@ export const COURSE_GOALS = {
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
-  'numbers-1': 'Counting, adding and subtracting to twenty, numbers to one hundred twenty in tens and ones, and what the equal sign means',
+  'numbers-1': 'Reading, writing, counting and comparing numbers to one hundred twenty, and seeing the tens and ones inside them',
+  'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, and telling a story with a number sentence',
   'shapes-1': 'Flat and solid shapes, halves and fourths, measuring length, telling time, and reading tally charts and graphs',
   'reading-1': 'Reading whole words and whole sentences, and telling what happened',
   'science-1': 'Finding the patterns in the sky, in water and in what animals need',
@@ -17463,6 +17464,8 @@ export const COLOR_PAGES = {
   'same-end-same-start': ['D504', 'A bear and a bee sitting on a log by a lake, a big cake with four candles on a tree stump in front of them, a striped ball in the grass and a kite in the sky, drawn as an outline to color'],
   'blends-both-ends': ['D505', 'A frog in a striped vest sitting on a raft on a pond, a crab on a tree stump at the edge, tall grass around it, a wrapped gift with a big bow beside the stump, and a round blimp floating in the sky'],
   'ck-ng-wh': ['D506', 'A king with a tall crown on a swing under a tree, a duck riding on the roof of a toy truck beside him, a sock hanging on a branch, a big rock and a stack of four bricks'],
+  'make-ten-to-add': ['D507', 'A child at a kitchen counter putting the last muffin into a full baking tin, more muffins on a plate beside it, a mixing bowl, a rolling pin, a cat on a stool and a window with curtains'],
+  'doubles-and-near': ['D508', 'Twin children in matching raincoats and boots jumping in two puddles side by side, a smaller child running to join them, a dog with an umbrella, a fence, flowers and a house behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

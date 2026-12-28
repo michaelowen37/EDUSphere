@@ -7074,6 +7074,153 @@ function STORIES1_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.2D in part (demonstrate print awareness by identifying the information that different parts of a book provide; this lesson teaches the contents page, page numbers, the glossary and the title page, and leaves out the child finding them in a real book, which the app cannot see), 1.2E in part (alphabetize a series of words to the first or second letter and use a dictionary to find words; this lesson has the child put words in order and choose the word that is on a page, and leaves out using a real dictionary) and 1.3A in part (use a resource such as a picture dictionary or digital resource to find words; this lesson teaches it on drawn pages and tells how a digital dictionary works, and leaves out using a real one), and Common Core RI.1.5 in part (know and use various text features (e.g., headings, tables of contents, glossaries, electronic menus, icons) to locate key facts or information in a text; this lesson teaches tables of contents and glossaries, and leaves out headings, electronic menus and icons).'],
     generators: ['qvr9-pf-page', 'qvr9-pf-in', 'qvr9-pf-where', 'qvr9-pf-mean', 'qvr9-pf-abc', 'qvr9-pf-on'],
   },
+  // Old tales, tellers, plays and poems (pass QV, engineer S2): four lessons, each fed by its own table (QVS2_TALES, QVS2_TELL, QVS2_PLACES and
+  // QVS2_POEMS, with their sisters). A tale, a play and a poem are heard here and never read, so no reading lesson has to come first.
+  {
+    id: 'once-upon-a-time',
+    order: 5,
+    title: 'Old Tales in New Clothes',
+    tagline: 'The big parts that make a tale the same tale',
+    requires: ['what-it-teaches'],
+    requiresWhy: 'Old Tales in New Clothes builds on Two Stories, One Lesson, where the small parts of a story changed and its lesson stayed.',
+    lesson: {
+      // TEKS 1.9A. In plain terms: kindergarten's Stories Told for a Long Time names the four kinds of old story. The step is how one tale stays itself while
+      // people retell it: it has big parts that have to stay and small parts that can change; things in it come in threes, and the third time is
+      // the one that is different; and tales come from many lands.
+      paragraphs: ['People told old tales out loud, and every teller changed them a little. The wolf can be a fox. The pigs can be ducks. Those are small parts. Somebody blows the weak houses down. That is a big part, and it has to stay.', 'Old tales love the number three. Two times it goes the same way, and the third time is different. That is why you can guess what comes next.', 'Old tales come from all over the world. The Three Little Pigs comes from England, Little Red Riding Hood from France, The Three Billy Goats Gruff from Norway, Peach Boy from Japan, Yeh-Shen from China, Half Chicken from Spain, and Anansi from Ghana, in Africa.'],
+      keyIdea: 'An old tale can put on new clothes and still be the same tale. Its small parts change, and its big parts stay. Often things come in threes.',
+      example: { kind: 'yarn', show: 't.pigs+t.goats', caption: 'A wolf and three houses, and a troll under a bridge. Change the hats and the colors, and you still know the tales.', another: ['Ask, what if the wolf were a fox? Is it still the same tale?', 'Count to three in an old tale. What is different the third time?', 'Ask somebody in your family for an old tale. Did they hear it out loud, or in a book?'] },
+      pictures: [{ serial: 'P538', step: 15, alt: 'A girl of about six with a long black braid and brown skin in a yellow dress, sitting on a rug and holding up a duck puppet with a tiny hat, her grandpa with a white mustache and brown skin beside her, holding up a fox puppet and puffing out his cheeks' }],
+      script: [
+        { say: 'Once upon a time! Lots of old tales start like that. People told them out loud, and every teller changed them a little. So how do you know it is still the same tale?', show: { kind: 'tale', show: 'teller' } },
+        { say: 'Here is The Three Little Pigs, from England. A wolf huffs and puffs. Down comes the straw house! Down comes the stick house! But the brick house stands.', show: { kind: 'yarn', show: 't.pigs' } },
+        { say: 'Now let\'s put new clothes on it. A fox huffs and puffs at three ducks, and only the stone house stands. Which old tale is this? The Three Little Pigs!', show: { kind: 'yarn', show: 't.pigs' } },
+        { say: 'The wolf can be a fox, and the pigs can be ducks. Those are small parts. Which part has to stay? Somebody blows the weak houses down. That is a big part.', show: { kind: 'yarn', show: 't.pigs' } },
+        { say: 'In Goldilocks and the Three Bears, a girl goes in when nobody is home. She tries three bowls, three chairs and three beds. Too hot, too cold, just right!', show: { kind: 'yarn', show: 't.bears' } },
+        { say: 'Do you hear all those threes? Listen to this old tale. The first key does not turn. The next key does not turn. What happens the third time? The last key opens the door!', show: { kind: 'icon', name: 'key' } },
+        { say: 'Three times, three dots! Two times it goes the same way, and the third time is different. That is how old tales surprise you, and it makes them easy to remember, too.', show: { kind: 'dots', count: 3, frame: 5 } },
+        { say: 'Little Red Riding Hood comes from France. A wolf dresses up as Grandma to trick a girl. What big ears you have! Her basket could have soup in it, or pears. That part is small.', show: { kind: 'yarn', show: 't.hood' } },
+        { say: 'Old tales come from all over the world. The Three Billy Goats Gruff comes from Norway. A grumpy troll says, Who is that going over my bridge? The littlest goat says, Wait for my big brother.', show: { kind: 'yarn', show: 't.goats' } },
+        { say: 'Peach Boy comes from Japan. A baby comes down the river in a giant peach! When he is big, he shares his dumplings with a dog, a monkey and a bird, and they all go to help his town.', show: { kind: 'yarn', show: 't.peach' } },
+        { say: 'Yeh-Shen comes from China. She has a magic fish, and she loses a gold shoe. Does that sound like Cinderella? Two lands can have tales that are almost cousins.', show: { kind: 'yarn', show: 't.shoe' } },
+        { say: 'Half Chicken comes from Spain, and people tell it in Mexico, too. He has one leg and one wing. He helps the water, the fire and the wind, and they help him back. Now he stands on a roof and turns with the wind.', show: { kind: 'yarn', show: 't.half' } },
+        { say: 'Anansi the spider comes from Ghana, in Africa. He puts all the good ideas in a pot, to hide them up in a tree. But his son has a better idea. So Anansi did not have them all!', show: { kind: 'yarn', show: 't.anansi' } },
+        { say: 'Somebody in an old tale says, I will huff, and I will puff! Which picture is that tale? The one with the wolf and the houses. The other picture has a bridge.', show: { kind: 'yarn', show: 't.pigs+t.goats' } },
+        { say: 'Which tale comes from Japan? Peach Boy. And think of Anansi\'s Pot. Where does that tale come from? Ghana.', show: { kind: 'yarn', show: 't.peach+t.anansi' } },
+        { say: 'Now you try, with your grown-up. Pick an old tale you both know, from a book or from your head, and put new clothes on it. Change who is in it, and where. Keep the big parts! Can your grown-up guess the tale?', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.9A in part (demonstrate knowledge of distinguishing characteristics of well-known children\'s literature such as folktales, fables, fairy tales, and nursery rhymes; this lesson has the child know folktales and fairy tales by the parts that stay when they are retold, by their threes and by the land they come from, and leaves out fables and nursery rhymes, which kindergarten\'s Stories Told for a Long Time teaches, and hearing the child say how they know). Little Red Riding Hood was printed in France by Charles Perrault in 1697, The Three Little Pigs in England in Joseph Jacobs\'s English Fairy Tales, The Three Billy Goats Gruff by Peter Christen Asbjørnsen and Jørgen Moe in Norway, and Yeh-Shen (Ye Xian) in China by Duan Chengshi around the year 850. Peach Boy (Momotaro) is a folktale of Japan, Half Chicken (Medio Pollito) of Spain, and Anansi and the pot of wisdom of the Akan people of Ghana. All are told here in our own words.'],
+    generators: ['qvs2-old-dress', 'qvs2-old-big', 'qvs2-old-third', 'qvs2-old-land', 'qvs2-old-says'],
+  },
+  {
+    id: 'who-tells-it',
+    order: 6,
+    title: 'The Other Side of the Story',
+    tagline: 'One thing happened, and two people tell it',
+    requires: ['why-they-did-it'],
+    requiresWhy: 'The Other Side of the Story builds on Why Did They Do It?, since what is inside somebody is the part that only that person can tell.',
+    lesson: {
+      // TEKS 1.10E and Common Core RL.1.6. In plain terms: kindergarten's Who Is Talking? tells I from he and she. The step is two tellings of one event: the word I
+      // moves to whoever is telling, who did what stays the same, each teller knows an inside part the other cannot see, and a story can change its teller
+      // partway. Where a story says I, only one child is in it, so the I can be nobody else.
+      paragraphs: ['Loretta dropped a cake, and Kwabena jumped back. When Loretta tells it, she says I dropped it. When Kwabena tells it, he says I jumped back. One thing happened, and the word I moves to the teller.', 'Each teller knows a part that nobody else can see. Loretta knows that she felt bad. Kwabena knows that he was scared for his shoes. If you hear just one side, you miss a part.', 'A story can change its teller in the middle. Listen for the words. If a name turns into I, somebody new is telling it.'],
+      keyIdea: 'The same thing can be told two ways. The word I moves to whoever is telling, and each teller knows a part that nobody else can see.',
+      example: { kind: 'yarn', show: 'one.a+one.b', caption: 'Loretta says, I dropped the cake. Kwabena says, Loretta dropped the cake. It is one cake.', another: ['When two friends are upset, ask each one, what happened? Then listen to both sides.', 'Find a book where somebody says I on the first page. Who is it?', 'Tell a story about your day. Then tell it the way your shoe would!'] },
+      pictures: [{ serial: 'P539', step: 14, alt: 'Two children of about six at a kitchen table, a boy with short curly red hair and fair skin in a green shirt and a girl with straight black hair to her chin and light tan skin in a purple shirt, a spilled cup of milk between them, each one pointing at the cup and talking to a woman with a gray bun and light tan skin who is listening' }],
+      script: [
+        { say: 'Splat! A cake is on the floor. Loretta and Kwabena were both there, and each one will tell you about it. Will they say the same words?', show: { kind: 'yarn', show: 'two' } },
+        { say: 'Here is Loretta. I dropped the cake, and Kwabena jumped back. Who is telling it? The teller says Kwabena\'s name, and says I. So it must be Loretta.', show: { kind: 'yarn', show: 'one.a' } },
+        { say: 'Now Kwabena tells it. What does he say? Loretta dropped the cake, and I jumped back. The word I moved! It goes with whoever is telling.', show: { kind: 'yarn', show: 'one.b' } },
+        { say: 'Listen again. Loretta dropped the cake, and Kwabena jumped back. Who is telling it now? You hear both names, and nobody says I. So it is somebody outside the story.', show: { kind: 'yarn', show: 'out' } },
+        { say: 'Do the two of them tell the same thing? Loretta says that she dropped the cake, and Kwabena says that Loretta dropped it. Yes! It is one cake, told two ways.', show: { kind: 'yarn', show: 'one.a+one.b' } },
+        { say: 'But what if Loretta says, I dropped the cake, and Kwabena says, I dropped the cake? Do the two of them tell the same thing? No. Now each one takes the same part.', show: { kind: 'yarn', show: 'one.a+one.b' } },
+        { say: 'Here is the best thing about two tellers. Which part can only Loretta tell? I felt so bad about dropping it. That was inside her, and nobody else can see in there.', show: { kind: 'yarn', show: 'in.a' } },
+        { say: 'Which part can only Kwabena tell? I was scared it would hit my shoes. Loretta did not know that until he told her.', show: { kind: 'yarn', show: 'in.b' } },
+        { say: 'The cake fell, and there was frosting all over the floor. That part is easy. Anybody there could see it, so anybody can tell it.', show: { kind: 'icon', name: 'cake' } },
+        { say: 'A story can change its teller partway! Vihaan is all alone in this story. Part one. Vihaan found an old key. Part two. I put it in the lock. Part three. I opened the little door.', show: { kind: 'yarn', show: 'parts.oii' } },
+        { say: 'Where does the teller change? At part two. First you hear the name Vihaan, and then you hear I. So Vihaan takes over.', show: { kind: 'yarn', show: 'parts.oii' } },
+        { say: 'It can go the other way, too. Part one. I found an old key. Part two. I put it in the lock. Part three. Vihaan opened the little door. That one changes at part three.', show: { kind: 'yarn', show: 'parts.iio' } },
+        { say: 'And in lots of stories, it never changes. One teller goes all the way to the end.', show: { kind: 'yarn', show: 'parts.ooo' } },
+        { say: 'Real people have two sides, too. When a cake falls or a game goes wrong, a good friend asks, what was it like for you? Then you know the whole story, and not just half.', show: { kind: 'yarn', show: 'two' } },
+        { say: 'Now you try, with your grown-up. Think of something that happened to you both. You tell it, and say I. Then your grown-up tells it. What did you hear that you did not know? You could make a book of it!', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.10E in part (listen to and experience first- and third-person texts; this lesson has the child hear the same event in the first person and the third, and tell who is telling, and leaves out listening to a whole book of each), and with Common Core RL.1.6 in part (identify who is telling the story at various points in a text; this lesson has the child choose the teller of short pieces and the place where the teller changes, and leaves out a whole book).'],
+    generators: ['qvs2-tell-who', 'qvs2-tell-turn', 'qvs2-tell-only', 'qvs2-tell-change', 'qvs2-tell-same'],
+  },
+  {
+    id: 'plays',
+    order: 7,
+    title: 'What the Stage Tells You',
+    tagline: 'A play has no teller, so everybody has to show you',
+    requires: ['who-tells-it'],
+    requiresWhy: 'What the Stage Tells You builds on The Other Side of the Story, since a play is a story with no teller at all.',
+    lesson: {
+      // TEKS 1.9C. In plain terms: kindergarten's Who Is Talking? hears who said a line in a play. The step is how a play tells a story with no teller: the stage shows
+      // the setting, the script has words to say, words to do and things to put on the stage, what is going on tells how to say a line, an actor shows
+      // what a story would tell, and each character who talks needs one actor.
+      paragraphs: ['In a play, nobody tells you, it was night on a farm. The stage shows you a barn and a moon, or a character says, look at that moon! Where and when a play happens is its setting.', 'A play is written down in a script. Some of its words are for saying. Some tell the actors what to do. Some tell what to put on the stage. When you watch, you hear only the words for saying.', 'An actor can say one line in lots of ways. Come here is a whisper when the baby is asleep, and a shout when the puppy is far away. What is going on tells you how.'],
+      keyIdea: 'A play has no teller. The stage shows the setting, and the characters show the rest by what they say, how they say it, and what they do.',
+      example: { kind: 'yarn', show: 's.farm.day+s.beach.night', caption: 'Two stages. One shows a farm in the day, and one shows the beach at night.', another: ['Say, oh, no, three ways. Be sad, be scared, and then laugh.', 'Make a stage from a box. What two things show where your play is?', 'Watch a show with the sound off. Can you still tell how somebody feels?'] },
+      pictures: [{ serial: 'P540', step: 15, alt: 'A boy of about six with brown skin and short black curls in a paper crown and a red cape, standing on a small wooden stage in front of a painted castle, one arm up high, and a girl with light brown skin and two short brown braids in a cardboard horse costume beside him' }],
+      script: [
+        { say: 'The lights go down, and the curtain opens. In a play, nobody tells you the story. So how do you find out what is going on?', show: { kind: 'yarn', show: 'shut' } },
+        { say: 'Look at the stage! You see a barn, a cow and the sun. This play is on a farm, in the day. Where and when it happens is called the setting.', show: { kind: 'yarn', show: 's.farm.day' } },
+        { say: 'The characters help you, too. Look at those waves! The moon is so big! Which stage goes with this play? The beach at night.', show: { kind: 'yarn', show: 's.beach.night' } },
+        { say: 'Somebody writes a play down, and that is called the script. A script has three kinds of words in it, and you hear only one kind.', show: { kind: 'yarn', show: 'script' } },
+        { say: 'Some words are for a character to say. Good morning, Cow! What do we do with these words? Say them. The actor says them out loud.', show: { kind: 'icon', name: 'cow' } },
+        { say: 'Some words tell an actor what to do. The script says, Santino waves a hat. What do we do with these words? Do them. The actor waves, and nobody reads that part out loud.', show: { kind: 'yarn', show: 'script' } },
+        { say: 'And some words tell what goes on the stage. A red barn and some hay. What do we do with these words? Put them on the stage. They are part of the setting.', show: { kind: 'yarn', show: 's.farm.day' } },
+        { say: 'Now, how do you say a line? The baby is asleep. Shanice says, Come here. How should she say it? In a whisper.', show: { kind: 'icon', name: 'baby' } },
+        { say: 'This time, the puppy is far across the field. Shanice says, Come here. How should she say it? In a big, loud voice! The words are the same, and what is going on is not.', show: { kind: 'icon', name: 'puppy' } },
+        { say: 'Good actors can use a slow, sad voice, a sleepy voice, a shaky, scared voice, and even a laugh. Try it. Oh, no! My ice cream fell. Oh, no! A giant is on the stairs.', show: { kind: 'yarn', show: 'cast.2' } },
+        { say: 'Snow is falling. A story says, Armando was cold. In a play, nobody tells us that. How can the actor show it? Rub both arms and say, Brrr! Now everybody can see it.', show: { kind: 'icon', name: 'snow' } },
+        { say: 'Let\'s get some actors. Ayumi says, I hear a noise. Terrence says, It is only Grandma\'s cat! How many actors do we need? Two actors, one for each character who talks.', show: { kind: 'yarn', show: 'cast.2' } },
+        { say: 'But what about Grandma? We only heard about her, so she does not need an actor. Neither does the cat, if it never comes out.', show: { kind: 'icon', name: 'grandma' } },
+        { say: 'If Ayumi talks again, it is still one actor. So do not count the lines. Count each name that talks one time.', show: { kind: 'yarn', show: 'cast.2' } },
+        { say: 'Before the curtain opens, real actors practice one line again and again, a new way each time, until it sounds true. You can do that, too.', show: { kind: 'yarn', show: 'shut' } },
+        { say: 'Now you try, with your grown-up. Make up a play for two, and a teddy can watch. Put two things on your stage to show the setting. Then talk, and move, and do not tell us anything!', show: { kind: 'icon', name: 'teddy' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.9C in part (discuss elements of drama such as characters and setting; this lesson has the child choose a play\'s setting, count its characters, sort the words of its script and choose how a line is said and shown, and leaves out hearing the child discuss them).'],
+    generators: ['qvs2-play-set', 'qvs2-play-script', 'qvs2-play-voice', 'qvs2-play-show', 'qvs2-play-cast'],
+  },
+  {
+    id: 'poems',
+    order: 8,
+    title: 'What Poets Play With',
+    tagline: 'A line that comes back, and words that start alike',
+    requires: [],
+    lesson: {
+      // TEKS 1.9B. In plain terms: kindergarten's Poems You Can Tap To has the rhyme at the ends and the beat, and Same end, same start has words that start alike. The step is
+      // what a poet does with them on purpose: a line that comes back, and may come back with one new word that changes everything; a first sound that
+      // fits the thing the poem is about; and a last word that has to rhyme and make sense, too.
+      paragraphs: ['A poet plays with sounds. Some poems have words that rhyme at the ends. Some have a line that comes back. Some have lots of words that start alike.', 'When a line comes back, you know it already, so you can say it, too. Sometimes it comes back with one new word. Drip, drop, says the rain. Drip, drop, stops the rain. One word, and the rain is over.', 'A good poet picks a sound that fits. A snake says sss, so a poem about a snake can have soft, slow words that slide.'],
+      keyIdea: 'A poet can bring a line back, or pick words that start alike and sound like the thing the poem is about. Then the sound helps tell the poem.',
+      example: { kind: 'yarn', show: 'v.back+v.start', caption: 'A line with a star comes back. Words with the same dot start alike.', another: ['Pick a line you like, and say it at the start and at the end of your day.', 'What sound does a bee make? Find words that start with it, like zip and zoom.', 'Listen to a song. The part that comes back is the part everybody sings.'] },
+      pictures: [{ serial: 'P541', step: 14, alt: 'A girl of about six with a short black afro and dark brown skin in an orange raincoat, standing at a window with rain running down the glass, tapping the glass with one finger, a frog on the sill outside' }],
+      script: [
+        { say: 'Poets play with sounds, the way music does, and today you will catch them at it. A poet has lots of tricks. Let\'s look for three.', show: { kind: 'icon', name: 'music' } },
+        { say: 'You know the first one. My uncle has a big brown goat. It ate the buttons off my coat. What is the poet playing with? Words that rhyme at the ends. Goat and coat!', show: { kind: 'yarn', show: 'v.end' } },
+        { say: 'Here is the next one. Drip, drop, says the rain. The frogs come out to sing. Drip, drop, says the rain. My boots are by the door. Which line comes back? Drip, drop, says the rain.', show: { kind: 'yarn', show: 'v.back' } },
+        { say: 'A line that comes back is like a friend at the door. You know it already, so you can say it along with the poet. And do you hear any rhymes in that poem? No, not one! It is still a poem.', show: { kind: 'yarn', show: 'v.back' } },
+        { say: 'Now watch out. It can come back a little bit new. Drip, drop, says the rain. The frogs come out to sing. Drip, drop, stops the rain. Which word is new? Stops! One word, and the rain is over.', show: { kind: 'icon', name: 'rain' } },
+        { say: 'You even know an old poem with a line that comes back. Hickory, dickory, dock. The mouse ran up the clock. The clock struck one, the mouse ran down. Hickory, dickory, dock!', show: { kind: 'icon', name: 'clock' } },
+        { say: 'The third trick is words that start alike. Peter Piper picked a peck of pickled peppers. Puh, puh, puh! That one is hard to say, and that is why people love it.', show: { kind: 'yarn', show: 'v.start' } },
+        { say: 'The best poets pick a sound that fits. This poem is about a snake. So soft, so slow, so smooth she slides. A snake says sss, and that line is full of sss!', show: { kind: 'icon', name: 'snake' } },
+        { say: 'Look, a long, lean, lazy lady. Those words start alike, too, but they start with lll. Which line sounds like a snake? The one with sss.', show: { kind: 'icon', name: 'snake' } },
+        { say: 'Which line has lots of words that start with buh? Bump, bounce, bop, and back again. That is just right for a ball, because a ball goes bump, bump.', show: { kind: 'icon', name: 'ball' } },
+        { say: 'You can finish a poem, too. The last word has to pass two tests. It has to rhyme, and it has to make sense.', show: { kind: 'yarn', show: 'v.end' } },
+        { say: 'We put our boots on in the rain. And then we rode home on the... Which word ends the poem? Bus makes sense, but it does not rhyme with rain. Brain rhymes, but nobody rides home on a brain. Train passes both tests!', show: { kind: 'icon', name: 'train' } },
+        { say: 'Up the tower we go. We pass a nest of birds. Up the tower we go. What is the poet playing with? A line that comes back. See how fast you caught it?', show: { kind: 'yarn', show: 'v.back' } },
+        { say: 'Poets listen before they write. What does the rain say? What does the clock say? Then they pick their words.', show: { kind: 'icon', name: 'rain' } },
+        { say: 'Now you try, with your grown-up. Say one line about your day, like, This is my house. Say something new. Then bring your line back, and change one word if you want. You made a poem!', show: { kind: 'icon', name: 'house' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.9B in part (discuss rhyme, rhythm, repetition, and alliteration in a variety of poems; this lesson has the child choose the line that comes back, the word that changed, the line whose first sound fits and the word that rhymes, and leaves out rhythm, which kindergarten\'s Poems You Can Tap To teaches, and hearing the child discuss them). Hickory, Dickory, Dock and Peter Piper are old rhymes; the other poems are ours.'],
+    generators: ['qvs2-poem-back', 'qvs2-poem-new', 'qvs2-poem-fits', 'qvs2-poem-end', 'qvs2-poem-play'],
+  },
 ]; }
 
 // Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
@@ -73092,6 +73239,284 @@ export const qvs1Tokens = (v) => { const s = v && typeof v.show === 'string' ? q
 // The word or two a lesson line names a picture by (the scripts test).
 export const qvs1Heard = (tok) => { const f = qvs1Read(tok); return f.kind === 'at' ? QVS1_AT[f.at][1] : f.kind === 'row' ? ['ball', 'star'] : [{ frog: 'frog', moon: 'moon', truck: 'truck', bread: 'bread|loaf|loaves', dog: 'dog', boat: 'boat' }[f.b]]; };
 
+// ---- Grade 1's old tales, tellers, plays and poems (pass QV, engineer S2): the lessons once-upon-a-time, who-tells-it, plays and poems of Stories and
+// Books. In plain terms: seven tables, and every question, answer and reason after a wrong tap is made from its table, so none can disagree with it. The
+// children are engineer S1's twenty. Nobody is eaten, and every tale is told in our own words.
+//   QVS2_TALES  eight old tales: name, land, big the parts that make it that tale, small parts that can change, dress the tale in new clothes, says
+//               what somebody says in it, doing what it is about, clue one line to know it by, sees what its picture shows
+//   QVS2_THIRD  things that happen the same way twice, with what happens the third time and the same thing over again
+//   QVS2_TELL   one thing that happened to two children, told by each and by somebody outside, with what only each could know and what anybody could see
+//   QVS2_ALONE  three things one child did all alone, told from outside and told by the child
+//   QVS2_PLACES and the tables after it, a play: where it is, what its script says, how to say a line, how to show what nobody says, who talks
+//   QVS2_POEMS  a line that comes back, two lines between, and the word that is new the last time; QVS2_SOUNDS and QVS2_ENDS, words that start alike and rhyme
+const qvs2Y = (t) => `yarn:${t}`;
+const qvs2Ask = (rng, o) => ({ type: 'choice', story: o.story, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [`story ${o.k}`],
+  explain: o.explain, visual: null, explainVisual: null, whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: `would mean ${o.why}` } }, alsoRight: [] });
+const qvs2But = (rng, list, no) => pick(rng, list.filter((x) => ![].concat(no).includes(x)));
+export const QVS2_TALES = {
+  pigs: { name: 'The Three Little Pigs', land: 'England', doing: 'blowing houses down', clue: 'A wolf huffs and puffs, and only the brick house stands', sees: 'a wolf and three houses',
+    big: ['Somebody blows the weak houses down', 'Only the strong house is left standing'], small: ['It all happens on a warm day in the spring', 'One of them has a green hat with a feather'],
+    dress: ['A fox huffs and puffs at three ducks. The house of leaves falls, the house of hay falls, and the stone house stands', 'Three mice each build a fort. A bear blows, and only the fort made of rock is left', 'A crow flaps her big wings at three frogs, and down come the paper house and the grass house. She cannot move the house of logs'],
+    says: [['I will huff, and I will puff!', 'The wolf'], ['I made mine out of bricks, and it will not fall down.', 'The last one to build'], ['Straw is quick! I will be done by lunch.', 'The first one to build']] },
+  bears: { name: 'Goldilocks and the Three Bears', doing: 'trying out somebody else\'s things', clue: 'A girl tries the bowls, the chairs and the beds, and the last one is just right', sees: 'three bowls and three chairs, big to small',
+    big: ['Somebody goes in when nobody is home, and tries things out', 'The first is too hot, the next too cold, and the last just right'], small: ['It is raining a little, and the front door is painted red', 'There is a round rug by the fire, and a clock on the wall'],
+    dress: ['A boy walks in when the foxes are out. One pillow is too hard, one is too soft, and the last one is just right', 'A mouse visits an empty owl nest. She tries all the soups, and the smallest one is just right', 'A puppy goes into the lions\' house when they are out for a walk. He sits in all the chairs, and the little one breaks'],
+    says: [['Somebody sat in my chair!', 'A small somebody, back from a walk'], ['This one is too hot, and this one is just right.', 'The girl'], ['Somebody ate up all of my breakfast!', 'The smallest one of the family']] },
+  hood: { name: 'Little Red Riding Hood', land: 'France', doing: 'dressing up to trick a child', clue: 'A wolf dresses up as Grandma, and a girl says, What big ears you have', sees: 'a wolf in a grandma\'s cap, and a basket',
+    big: ['Somebody dresses up to trick a child', 'The child looks and says, What big ears you have'], small: ['The basket has soup and pears in it', 'It all happens on a windy Monday morning'],
+    dress: ['A fox puts on Grandpa\'s glasses and gets in his chair. A boy in a blue cap says, What long teeth you have', 'A cat dresses up as Granny Mouse. A little mouse comes with a cake, and looks, and looks again', 'A sly bear wears an aunt\'s nightgown. A girl with a jar of jam says, What fuzzy hands you have'],
+    says: [['What big eyes you have!', 'The girl'], ['I have a basket for Grandma.', 'The girl'], ['Come closer, dear. I have a bad cold.', 'The wolf, in Grandma\'s bed,']] },
+  goats: { name: 'The Three Billy Goats Gruff', land: 'Norway', doing: 'getting past somebody grumpy', clue: 'A grumpy troll lives under a bridge, and the goats want to get over it', sees: 'goats on a bridge and a troll under it',
+    big: ['Somebody grumpy down below will not let them by', 'The little one says, Wait for my big brother'], small: ['The grass on the hill has yellow flowers in it', 'One of them has a bell on a blue string'],
+    dress: ['Three sheep, small, big and biggest, want to cross a log. A mean giant lives under the log', 'A small pony trots over the river. Do not stop me, he says to the monster down below. My big sister is coming next', 'One by one, three deer go over a bridge. A grumpy dragon sticks his head out from under it'],
+    says: [['Who is that going over my bridge?', 'The troll'], ['Wait for my big brother. He is coming next.', 'The littlest one'], ['There is sweet green grass on the other side.', 'One of the goats']] },
+  peach: { name: 'Peach Boy', land: 'Japan', doing: 'coming out of a giant fruit', clue: 'A baby comes down the river in a giant fruit, and he grows up and helps his town', sees: 'a boy in a giant peach on a river',
+    big: ['A little one comes out of a giant fruit', 'He shares his food, and three animals go along with him'], small: ['The old woman has a blue dress and a straw hat', 'It is a hot day, and the birds are all singing'],
+    dress: ['A tiny girl floats up to a farm inside a melon. She grows up, and a cat, a fox and a crow go with her to help the town', 'Grandpa cuts a giant plum, and out climbs a baby. When he is big, he shares his rice cakes with three animals', 'A big pear bobs down the stream, and a boy is asleep inside it. One day he goes off to be a hero, with three animals'],
+    says: [['Have a dumpling, and come with me to help.', 'The boy who came down the river'], ['I came down the river inside a fruit.', 'The boy'], ['Look, there is a baby in it!', 'The old woman who found him']] },
+  shoe: { name: 'Yeh-Shen', land: 'China', doing: 'losing a shoe at a party', clue: 'A girl has a magic fish, and she loses a gold shoe', sees: 'a gold shoe and a big fish',
+    big: ['A lost shoe shows who she is', 'A magic animal is a good friend to her'], small: ['It rains a little on the way to the party', 'She has a green coat with a long blue belt'],
+    dress: ['A girl\'s best friend is a magic bird. At the dance she loses one silver boot, and a king looks for her', 'A boy is good to a magic goat. He runs home from a feast with one red sandal on, and a queen finds the other one', 'A magic turtle helps a girl who works all day. One of her blue slippers is lost, and it fits nobody but her'],
+    says: [['This gold shoe fits me!', 'The girl'], ['My fish is my best friend.', 'The girl'], ['Where is the girl who ran away from the party?', 'The king']] },
+  half: { name: 'Half Chicken', land: 'Spain', doing: 'getting help from the wind and the water', clue: 'Somebody with one leg and one wing helps the wind, and the wind helps him back', sees: 'a chicken with one leg up on a roof',
+    big: ['He helps the water, the wind or the fire, and it helps him back', 'He has only half as many legs and wings as his brothers'], small: ['He goes to the city on a Friday, with a bun in a bag', 'The road to the city has a tall green tree beside it'],
+    dress: ['A duck with one leg and one wing cleans up the river. Later, the river carries him out of trouble', 'A little owl with one eye and one wing sets out to see the king. She helps the wind, and it lifts her to the top of a tower', 'A frog has one front leg and one back leg. He gives wood to a cold little fire, and the fire is kind to him later'],
+    says: [['I helped you, Wind, so please help me now!', 'The one on the roof'], ['I have one leg, and I can hop to the city.', 'The one who sets out alone'], ['I may be half as big, but I will go and see the king.', 'The one who hops away from home']] },
+  anansi: { name: 'Anansi\'s Pot', land: 'Ghana', doing: 'hiding all the good ideas', clue: 'A spider hides all the good ideas in a pot, and his son still has a better one', sees: 'a spider with a pot by a tree',
+    big: ['Somebody wants to keep all the good ideas', 'He thinks he has every good idea, and his child has one more'], small: ['The tree has red birds in it, and a nest near the top', 'His house is small, and it has a round door'],
+    dress: ['A crab puts all the good ideas in a jar to hide them. His little girl tells him a better way to carry it', 'Fox wants to hide every good idea in a box up on a hill. The box is in his way, and his son knows what to do', 'A queen locks up all the good ideas in the land, so no one else can have any. Then a child has a new one'],
+    says: [['I will hide all the good ideas up in this tree.', 'The spider'], ['Father, put the pot on your back.', 'The spider\'s son'], ['Oh, no! I did not have all the good ideas after all.', 'The spider']] },
+};
+const QVS2_T = Object.keys(QVS2_TALES); const QVS2_FROM = QVS2_T.filter((k) => QVS2_TALES[k].land);
+// Tales that a line about one could fairly fit, never set against each other: a brave little one with animals beside him, and somebody who is helped by an animal.
+export const QVS2_NEAR = [['peach', 'half'], ['peach', 'shoe']]; const qvs2Two = (rng, k, from = QVS2_T) => shuffle(rng, from.filter((x) => x !== k && !QVS2_NEAR.some((p) => p.includes(x) && p.includes(k)))).slice(0, 2);
+// Which old tale is this? It comes in new clothes, so only its big parts can tell.
+function qvs2Dress(rng) { const k = pick(rng, QVS2_T); const T = QVS2_TALES[k];
+  return qvs2Ask(rng, { k: `tale ${k}`, story: `Listen to an old tale in new clothes. ${pick(rng, T.dress)}.`, prompt: 'Which old tale is this?', answer: T.name, explain: `The small parts are new, and a big part stayed. ${T.big[0]}.`, wrong: qvs2Two(rng, k).map((x) => [QVS2_TALES[x].name, QVS2_TALES[x].name, `tells about ${QVS2_TALES[x].doing}. Nobody does that here.`]) }); }
+// Which part has to stay? A big part of this tale, beside a small one of its own and a big one of some other tale.
+function qvs2Big(rng) { const k = pick(rng, QVS2_T); const T = QVS2_TALES[k]; const [x] = qvs2Two(rng, k);
+  return qvs2Ask(rng, { k: `tale ${k}`, story: `We are putting new clothes on ${T.name}.`, prompt: 'Which part has to stay?', answer: pick(rng, T.big), explain: `That is a big part. Take it out, and it is not ${T.name} anymore.`, wrong: [[pick(rng, T.small), 'That part', 'is a small one. Change it, and you still know the tale.'], [pick(rng, QVS2_TALES[x].big), 'That part', 'belongs to some other old tale. It is not in this one.']] }); }
+// What happens the third time? Two times it goes the same way, and the third is the one that is different.
+export const QVS2_THIRD = {
+  key: [['The first key does not turn', 'The next key does not turn'], 'The last key opens the door', 'The last key does not turn'],
+  king: [['A robin sings to the sleeping king, and he snores', 'A crow sings to him, and he snores'], 'A tiny wren sings, and the king wakes up', 'An owl sings to the king, and he snores'],
+  wagon: [['The horse cannot pull the wagon out of the mud', 'The cow cannot pull it out'], 'The little donkey pulls the wagon out', 'The ox cannot pull the wagon out'],
+  road: [['The wide road goes to a wall', 'The straight road goes to a wall'], 'The crooked road goes to the castle', 'The narrow road goes to a wall'],
+  boat: [['The gold boat sinks', 'The silver boat sinks'], 'The plain wooden boat floats', 'The shiny copper boat sinks'],
+  sister: [['The oldest sister walks right past the hungry old man', 'The next sister walks past him, too'], 'The youngest sister stops and shares', 'The youngest sister walks past him'],
+  bell: [['The king rings the bell, and nobody comes', 'The queen rings it, and nobody comes'], 'The baker rings it, and the whole town comes', 'The baker rings it, and nobody comes'],
+  apple: [['Jack bites the red apple, and nothing happens', 'He bites the green apple, and nothing happens'], 'He bites the yellow apple, and he can fly', 'He bites the yellow apple, and nothing happens'],
+  bucket: [['The bucket goes down the well and comes up empty', 'It goes down again and comes up empty'], 'The bucket comes up full of gold', 'The bucket comes up empty'],
+  laugh: [['A singer cannot make the princess laugh', 'A clown cannot make her laugh'], 'A boy with a silly duck makes her laugh', 'A dancer in a hat cannot make her laugh'],
+  egg: [['The first egg has a chick in it', 'The next egg has a chick in it'], 'The last egg has a tiny dragon in it', 'The last egg has a chick in it'],
+  hen: [['The gray goose will not come out of the rain', 'The white goose will not come out of it'], 'The smallest goose runs in, and they all follow', 'The spotted goose will not come out of the rain'],
+  story: [['The first guest tells a story, and the queen yawns', 'The next guest tells a story, and she yawns'], 'The gardener tells a story, and the queen claps', 'The mayor tells a story, and the queen yawns'],
+  seed: [['The first seed grows into a weed', 'The next seed grows into a weed'], 'The last seed grows as tall as a house', 'The last seed grows into a weed'],
+  coat: [['The long coat does not fit the king', 'The short coat does not fit him'], 'The old patched coat fits the king', 'The fancy coat does not fit the king'],
+  horn: [['The giant blows the horn, and no sound comes out', 'His brother blows it, and no sound comes out'], 'A mouse blows the horn, and it plays a song', 'His uncle blows it, and no sound comes out'],
+  hill: [['The oldest boy slides back down the glass hill', 'The next boy slides back down it'], 'The youngest boy gets to the top of the hill', 'The tallest boy slides back down the hill'],
+  rope: [['The rope from the farmer breaks', 'The rope from the sailor breaks'], 'The rope of the old woman holds', 'The rope of the old woman breaks'],
+};
+const QVS2_3 = Object.keys(QVS2_THIRD);
+function qvs2Third(rng) { const k = pick(rng, QVS2_3); const [two, ans, again] = QVS2_THIRD[k]; const x = QVS2_THIRD[qvs2But(rng, QVS2_3, k)];
+  return qvs2Ask(rng, { k: `third ${k}`, story: `Listen to this old tale. ${two.join('. ')}.`, prompt: 'What happens the third time?', answer: ans, explain: 'It went the same way two times. In an old tale, the third time is the one that is different.', wrong: [[again, 'That', 'is the same thing over again. Old tales save the surprise for the third time.'], [x[1], 'That', 'is about something else. Nobody talked about that in this tale.']] }); }
+// Whose tale is it? From the land to the tale, or from the tale, by its name or by its clue, to the land.
+function qvs2Land(rng) { const k = pick(rng, QVS2_FROM); const T = QVS2_TALES[k]; const off = shuffle(rng, QVS2_FROM.filter((x) => x !== k)).slice(0, 2).map((x) => QVS2_TALES[x]); const explain = `${T.name} comes from ${T.land}. ${T.clue}.`;
+  return rng() < 0.4 ? qvs2Ask(rng, { k: `tale ${k}`, story: null, prompt: `Which tale comes from ${T.land}?`, answer: T.name, explain, wrong: off.map((x) => [x.name, x.name, `comes from ${x.land}.`]) })
+    : qvs2Ask(rng, { k: `tale ${k}`, story: rng() < 0.5 ? `Think of ${T.name}.` : `Listen. ${T.clue}.`, prompt: 'Where does that tale come from?', answer: T.land, explain, wrong: off.map((x) => [x.land, x.land, `is where ${x.name} comes from.`]) }); }
+// Which picture is that tale? Somebody in it says one line.
+function qvs2Says(rng) { const k = pick(rng, QVS2_T); const T = QVS2_TALES[k]; const [line, who] = pick(rng, T.says);
+  return qvs2Ask(rng, { k: `tale ${k}`, story: `Somebody in an old tale says, ${line}`, prompt: 'Which picture is that tale?', answer: qvs2Y(`t.${k}`), explain: `${who} says that in ${T.name}.`, wrong: qvs2Two(rng, k).map((x) => [qvs2Y(`t.${x}`), 'That picture', `shows ${QVS2_TALES[x].sees}. Nobody says that line there.`]) }); }
+
+// One thing that happened to two children. In the words {a} and {b} are their names, and {ap} {ao} {bp} {bo} are his or her, him or her. a the way the
+// first child tells it, b the way the other does, out the way somebody outside does; ina and inb what was inside each; seen what anybody could see or hear.
+export const QVS2_TELL = {
+  cake: { a: 'I dropped the cake, and {b} jumped back', b: '{a} dropped the cake, and I jumped back', out: '{a} dropped the cake, and {b} jumped back', ina: 'I felt so bad about dropping it', inb: 'I was scared it would hit my shoes', seen: 'There was frosting all over the floor' },
+  ball: { a: 'I threw the ball too far, and {b} ran after it', b: '{a} threw the ball too far, and I ran after it', out: '{a} threw the ball too far, and {b} ran after it', ina: 'I did not mean to throw it so far', inb: 'I thought I could never catch up to it', seen: 'The ball rolled all the way down the hill' },
+  hide: { a: 'I hid behind the door, and {b} looked for me', b: '{a} hid behind the door, and I looked for {ao}', out: '{a} hid behind the door, and {b} looked for {ao}', ina: 'I was trying so hard not to laugh', inb: 'I had no idea where to look next', seen: 'The door was open just a crack' },
+  drum: { a: 'I played my drum, and it woke {b} up', b: '{a} played the drum, and it woke me up', out: '{a} played the drum, and it woke {b} up', ina: 'I thought everybody would like my song', inb: 'I was having the best dream', seen: 'The drum went boom, boom, boom, boom' },
+  hat: { a: 'I made a hat for {b}, and {b} put it on', b: '{a} made a hat for me, and I put it on', out: '{a} made a hat for {b}, and {b} put it on', ina: 'I wanted it to be a nice surprise', inb: 'I liked it, and it itched a little', seen: 'The hat had three yellow stripes' },
+  light: { a: 'I turned off the light, and {b} yelled', b: '{a} turned off the light, and I yelled', out: '{a} turned off the light, and {b} yelled', ina: 'I wanted it to be a funny joke', inb: 'I was more scared than I looked', seen: 'The whole room got very, very dark' },
+  swing: { a: 'I pushed the swing, and {b} went way up', b: '{a} pushed the swing, and I went way up', out: '{a} pushed the swing, and {b} went way up', ina: 'I was afraid of pushing too hard', inb: 'I felt like a bird up there', seen: 'The swing went up and down, up and down' },
+  soup: { a: 'I put pepper in the soup, and {b} sneezed', b: '{a} put pepper in the soup, and I sneezed', out: '{a} put pepper in the soup, and {b} sneezed', ina: 'I was trying to make it taste better', inb: 'I felt a tickle way up in my nose', seen: 'The soup was in a big blue pot' },
+  race: { a: 'I won the race, and {b} came in next', b: '{a} won the race, and I came in next', out: '{a} won the race, and {b} came in next', ina: 'I could not believe I was first', inb: 'I was sad, and then I was proud', seen: 'Everybody clapped when it was over' },
+  frog: { a: 'I found a frog, and {b} gave it a name', b: '{a} found a frog, and I gave it a name', out: '{a} found a frog, and {b} gave it a name', ina: 'I was looking for a bug when I saw it', inb: 'I was thinking of my grandpa\'s name', seen: 'The frog sat still on a wet green leaf' },
+  show: { a: 'I forgot my line in the show, and {b} whispered it', b: '{a} forgot a line in the show, and I whispered it', out: '{a} forgot a line in the show, and {b} whispered it', ina: 'I could not think of one single word', inb: 'I hoped that no one would hear me help', seen: 'The lights on the stage were on' },
+  tower: { a: 'I built a tower, and {b} bumped it', b: '{a} built a tower, and I bumped it', out: '{a} built a tower, and {b} bumped it', ina: 'I wanted it to be as tall as me', inb: 'I did not see it, and I felt awful', seen: 'The blocks went all over the round rug' },
+};
+const QVS2_TELLS = Object.keys(QVS2_TELL); const QVS2_OUT = 'Somebody outside the story';
+const qvs2Fill = (s, a, b) => s.replace(/\{a\}/g, a).replace(/\{b\}/g, b).replace(/\{ao\}/g, QVS1_GIRLS.includes(a) ? 'her' : 'him');
+const qvs2Pair = (rng) => { const [g, b] = [pick(rng, QVS1_GIRLS), pick(rng, QVS1_BOYS)]; return rng() < 0.5 ? [g, b] : [b, g]; }; const qvs2S = (h) => (QVS1_GIRLS.includes(h) ? 'she' : 'he');
+// Who is telling it? The teller never says his or her own name, and somebody outside says both.
+function qvs2Who(rng) { const k = pick(rng, QVS2_TELLS); const [a, b] = qvs2Pair(rng); const way = pick(rng, ['a', 'b', 'out']); const line = qvs2Fill(QVS2_TELL[k][way], a, b); const answer = { a, b, out: QVS2_OUT }[way];
+  return qvs2Ask(rng, { k: `tell ${k}`, story: `This is about ${rng() < 0.5 ? `${a} and ${b}` : `${b} and ${a}`}. Listen. ${line}.`, prompt: 'Who is telling it?', answer, explain: way === 'out' ? 'You hear both names, and nobody says I or me. So the teller is not in the story.' : `The teller says ${way === 'a' ? b : a}'s name, and says I or me. So that must be ${answer}.`,
+    wrong: [a, b, QVS2_OUT].filter((c) => c !== answer).map((c) => (c === QVS2_OUT ? [c, 'Somebody outside', 'would say both names. This teller says I or me.'] : way === 'out' ? [c, c, 'would say I or me, and nobody says that here.'] : [c, c, 'would not say that name. We call ourselves I and me.'])) }); }
+// Now the other one tells it. What does she say? I moves to the new teller, and who did what stays the same.
+function qvs2Turn(rng) { const k = pick(rng, QVS2_TELLS); const E = QVS2_TELL[k]; const [a, b] = qvs2Pair(rng); const from = pick(rng, ['a', 'b']); const to = pick(rng, [from === 'a' ? 'b' : 'a', 'out']); const name = { a, b }; const f = (x) => qvs2Fill(E[x], a, b); const swap = (x) => qvs2Fill(E[x], b, a);
+  const now = to === 'out' ? 'Now somebody outside the story tells it.' : `Now ${name[to]} tells it.`;
+  return qvs2Ask(rng, { k: `tell ${k}`, story: `${name[from]} says, ${f(from)}. ${now}`, prompt: to === 'out' ? 'What does the new teller say?' : `What does ${qvs2S(name[to])} say?`, answer: f(to), explain: to === 'out' ? 'The new teller was not there, so you hear both names and no I. Who did what stays the same.' : `It is ${name[to]} talking, so ${name[to]} is I or me now. Who did what stays the same.`,
+    wrong: to === 'out' ? [[f(from), 'That', `still has I or me in it, so it is ${name[from]} talking.`], [swap('out'), 'That', 'mixes up who did what.']] : [[swap(from), 'That', 'mixes up who did what.'], [f('out'), 'That', `has both names, and ${name[to]} would say I or me.`]] }); }
+// Which part can only she tell? What was inside her, which nobody could see.
+function qvs2Only(rng) { const k = pick(rng, QVS2_TELLS); const E = QVS2_TELL[k]; const [a, b] = qvs2Pair(rng); const first = rng() < 0.5; const [me, no] = first ? [a, b] : [b, a];
+  return qvs2Ask(rng, { k: `tell ${k}`, story: `${qvs2Fill(E.out, a, b)}.`, prompt: `Which part can only ${me} tell?`, answer: first ? E.ina : E.inb, explain: `That was inside ${me}, and nobody else can see in there. So only ${me} can tell it.`, wrong: [[first ? E.inb : E.ina, 'That part', `fits what ${no} did, so it is ${no}'s to tell.`], [E.seen, 'That part', 'is something anybody there could see or hear.']] }); }
+// Where does the teller change? One child is all alone in the story, so the only I there can be is that child.
+export const QVS2_ALONE = [
+  [['{h} got up before the sun', '{h} made some toast', '{h} ate it on the steps'], ['I got up before the sun', 'I made some toast', 'I ate it on the steps']],
+  [['{h} found an old key', '{h} put it in the lock', '{h} opened the little door'], ['I found an old key', 'I put it in the lock', 'I opened the little door']],
+  [['{h} heard a noise', '{h} looked under the bed', '{h} saw two green eyes'], ['I heard a noise', 'I looked under the bed', 'I saw two green eyes']],
+  [['{h} dug a hole', '{h} put in three seeds', '{h} waited and waited'], ['I dug a hole', 'I put in three seeds', 'I waited and waited']],
+  [['{h} climbed the hill', '{h} sat down on a rock', '{h} could see the whole town'], ['I climbed the hill', 'I sat down on a rock', 'I could see the whole town']],
+  [['{h} got a big box', '{h} cut a window in it', '{h} made a rocket'], ['I got a big box', 'I cut a window in it', 'I made a rocket']],
+  [['{h} lost a blue sock', '{h} looked in the dryer', '{h} found six more socks'], ['I lost a blue sock', 'I looked in the dryer', 'I found six more socks']],
+  [['{h} walked in the snow', '{h} made one big ball', '{h} gave it a hat'], ['I walked in the snow', 'I made one big ball', 'I gave it a hat']],
+];
+function qvs2Change(rng) { const i = randInt(rng, 0, QVS2_ALONE.length - 1); const h = pick(rng, [...QVS1_GIRLS, ...QVS1_BOYS]); const at = pick(rng, [1, 2, 3]); const start = randInt(rng, 0, 1); const parts = [0, 1, 2].map((n) => QVS2_ALONE[i][n >= at ? 1 - start : start][n].replace('{h}', h)); const TILES = { 1: 'At part two', 2: 'At part three', 3: 'It never changes' };
+  return qvs2Ask(rng, { k: `alone ${i}`, story: `${h} is all alone in this story. Part one. ${parts[0]}. Part two. ${parts[1]}. Part three. ${parts[2]}.`, prompt: 'Where does the teller change?', answer: TILES[at], explain: at === 3 ? (start ? `It says I in all three parts, so ${h} tells the whole thing.` : `It says ${h} in all three parts, so somebody outside tells the whole thing.`) : start ? `First it says I, and then it says ${h}. So somebody outside takes over there.` : `First it says ${h}, and then it says I. So ${h} takes over there.`,
+    wrong: [1, 2, 3].filter((x) => x !== at).map((x) => (x === 3 ? [TILES[3], 'That', 'would mean one teller all the way. Listen for I, and then for the name.'] : [TILES[x], ['', 'Part two', 'Part three'][x], 'has the same teller as the part before it.'])) }); }
+// Do the two of them tell the same thing? They do when the names and the I fit together, and not when both say the same part was theirs.
+function qvs2Same(rng) { const k = pick(rng, QVS2_TELLS); const E = QVS2_TELL[k]; const [a, b] = qvs2Pair(rng); const yes = rng() < 0.5; const side = rng() < 0.5 ? 'a' : 'b'; const other = side === 'a' ? 'b' : 'a'; const name = { a, b };
+  return qvs2Ask(rng, { k: `tell ${k}`, story: `${name[side]} says, ${qvs2Fill(E[side], a, b)}. ${name[other]} says, ${yes ? qvs2Fill(E[other], a, b) : qvs2Fill(E[side], b, a)}.`, prompt: 'Do the two of them tell the same thing?', yes, explain: yes ? 'Yes. The words I and me moved, and who did what stayed the same.' : `No. ${a} and ${b} tell it with the same words, so now each one takes the same part.`, why: yes ? 'they mix up who did what, but the two of them agree.' : 'they agree about who did what, but both of them take the same part.' }); }
+
+// A play's place, told by what the characters say. sees the setting's name, says two lines that give it away, and QVS2_WHEN the same for day and night.
+export const QVS2_PLACES = {
+  farm: { sees: 'a farm', says: ['The cow wants her hay!', 'Shut the barn door!'] }, beach: { sees: 'the beach', says: ['Look at those waves!', 'I have sand in my shoes!'] }, woods: { sees: 'the woods', says: ['Look at all these tall trees!', 'Is that a deer behind the log?'] },
+  kitchen: { sees: 'a kitchen', says: ['The soup is on the stove!', 'Please put the cups in the sink!'] }, castle: { sees: 'a castle', says: ['The king is up in his tower!', 'Close the big gate!'] }, town: { sees: 'a town', says: ['Here comes the bus!', 'The store is right across the street!'] },
+};
+export const QVS2_WHEN = { day: { sees: 'the day', says: ['The sun is in my eyes!', 'What a sunny day!'] }, night: { sees: 'the night', says: ['The moon is so big!', 'I can see a hundred stars!'] } };
+const QVS2_P = Object.keys(QVS2_PLACES);
+function qvs2Set(rng) { const p = pick(rng, QVS2_P); const t = pick(rng, ['day', 'night']); const u = t === 'day' ? 'night' : 'day'; const x = qvs2But(rng, QVS2_P, p); const [a, b] = qvs2Pair(rng); const when = pick(rng, QVS2_WHEN[t].says); const [one, two] = shuffle(rng, [pick(rng, QVS2_PLACES[p].says), when]);
+  return qvs2Ask(rng, { k: `place ${p}`, story: `The play starts. ${a} says, ${one} ${b} says, ${two}`, prompt: 'Which stage goes with this play?', answer: qvs2Y(`s.${p}.${t}`), explain: `The characters told us. The place is ${QVS2_PLACES[p].sees}, and the time is ${QVS2_WHEN[t].sees}.`, wrong: [[qvs2Y(`s.${p}.${u}`), 'That stage', `has the right place at the wrong time. Listen for the ${/moon|stars/.test(when) ? /moon|stars/.exec(when)[0] : 'sun'}.`], [qvs2Y(`s.${x}.${t}`), 'That stage', `shows ${QVS2_PLACES[x].sees}, and nobody talks about that place.`]] }); }
+// What do we do with these words from the script? A line is said, an act is done, and a thing goes on the stage.
+export const QVS2_SCRIPT = {
+  say: ['Good morning, Cow!', 'Who took my lunch?', 'I can see your feet!', 'Please open the door.', 'Wait for me!', 'I am not tired at all.', 'Is there a dragon in here?', 'We need a bigger boat.', 'You found my hat!', 'Come down from that tree!'],
+  do: ['{h} waves a hat.', '{h} tiptoes to the door.', '{h} looks under the bench.', '{h} puts on a crown.', '{h} falls down laughing.', '{h} hides behind the tree.', '{h} knocks three times.', '{h} spins around.', '{h} rows the boat.', '{h} drops the basket.'],
+  put: ['A red barn and some hay.', 'A tall tree and a bench.', 'A door with a big lock.', 'A long table with a cake on it.', 'A moon and four stars.', 'A little boat with a sail.', 'A bed with a blue blanket.', 'A gold chair for the king.', 'A pond made of blue cloth.', 'Three rocks and a cave.'],
+};
+const QVS2_JOB = { say: 'Say them', do: 'Do them', put: 'Put them on the stage' };
+function qvs2Script(rng) { const job = pick(rng, ['say', 'do', 'put']); const h = pick(rng, [...QVS1_GIRLS, ...QVS1_BOYS]); const words = pick(rng, QVS2_SCRIPT[job]).replace('{h}', h);
+  const off = { say: ['Saying them', 'is for what a character says out loud. No character would say this.'], do: ['Doing them', 'is for what an actor does. Nobody moves in these words.'], put: ['Putting them there', 'is for things you can see, like a tree or a chair.'] };
+  return qvs2Ask(rng, { k: `script ${words.toLowerCase().replace(/[^a-z ]/g, '')}`, story: `The script says, ${words}`, prompt: 'What do we do with these words?', answer: QVS2_JOB[job], explain: { say: 'A character is talking, so an actor says the words out loud.', do: `These words tell what ${h} does. The actor does it, and nobody reads it out loud.`, put: 'These are things we can see, so they are part of the setting.' }[job], wrong: ['say', 'do', 'put'].filter((x) => x !== job).map((x) => [QVS2_JOB[x], ...off[x]]) }); }
+// How should she say it? What is going on tells how, and the same words can be said lots of ways. no lists the ways that could not fit.
+export const QVS2_WAYS = { whisper: ['In a whisper', 'A whisper', 'is for a secret, or when somebody is asleep.'], loud: ['In a big, loud voice', 'A loud voice', 'is for somebody far away.'], sad: ['In a slow, sad voice', 'A sad voice', 'is for when something sad happens.'], sleepy: ['In a sleepy voice', 'A sleepy voice', 'is for the end of a long day.'], laugh: ['With a laugh', 'A laugh', 'is for something funny.'], scared: ['In a shaky, scared voice', 'A scared voice', 'is for something scary.'] };
+export const QVS2_VOICE = [
+  ['whisper', 'The baby is asleep', 'Come here', ['loud', 'laugh']], ['whisper', 'It is a secret, and people are close by', 'I know what is in the box', ['loud', 'sad']], ['whisper', 'A deer is near, and {h} does not want it to run', 'Look at that', ['loud', 'sad']], ['whisper', 'Everybody is asleep, and {h} wants some water', 'Where is my cup', ['loud', 'laugh']],
+  ['loud', 'The puppy is far across the field', 'Come here', ['whisper', 'sleepy']], ['loud', 'A friend is way up on top of the hill', 'Look at me', ['whisper', 'sad']], ['loud', 'The bus is about to leave without {o}', 'Wait for me', ['whisper', 'sleepy']], ['loud', 'It is windy, and Dad is far down the beach', 'I am over here', ['whisper', 'sleepy']],
+  ['sad', 'All of {p} ice cream fell on the ground', 'Oh, no', ['laugh', 'sleepy']], ['sad', '{p} best friend is moving away', 'I will miss you', ['laugh', 'scared']], ['sad', 'The rain washed {p} sand castle away', 'It is gone', ['laugh', 'sleepy']], ['sad', 'The party is over, and {s} missed it', 'I am too late', ['laugh', 'scared']],
+  ['sleepy', '{s} played hard all day, and now it is bedtime', 'I am not tired', ['loud', 'scared']], ['sleepy', '{s} can hardly keep {p} eyes open', 'Good night', ['loud', 'scared']], ['sleepy', 'The alarm rings, and it is still dark out', 'Is it time to get up', ['laugh', 'loud']],
+  ['laugh', 'The dog has {p} hat on', 'Look at that', ['sad', 'scared']], ['laugh', 'Grandpa told a very silly joke', 'Tell it again', ['sad', 'sleepy']], ['laugh', '{s} put both boots on the wrong feet', 'Look at me', ['sad', 'sleepy']],
+  ['scared', 'It is dark, and something big goes thump', 'Who is there', ['laugh', 'sleepy']], ['scared', 'A giant is coming up the stairs', 'Oh, no', ['laugh', 'sleepy']], ['scared', 'The old bridge is starting to break', 'I want to go back', ['laugh', 'sleepy']],
+];
+function qvs2Voice(rng) { const i = randInt(rng, 0, QVS2_VOICE.length - 1); const [way, sit, line, no] = QVS2_VOICE[i]; const [h] = qvs2Pair(rng); const say = qvs1Say(sit, h);
+  return qvs2Ask(rng, { k: `line ${line.toLowerCase().replace(/[^a-z ]/g, '')}`, story: `${say}. ${h} says, ${line}.`, prompt: `How should ${qvs2S(h)} say it?`, answer: QVS2_WAYS[way][0], explain: `Listen to what is going on. ${say}. So that is how the line should sound.`, wrong: no.map((x) => [QVS2_WAYS[x][0], QVS2_WAYS[x][1], `${QVS2_WAYS[x][2]} That is not going on here.`]) }); }
+// How can the actor show it? Nobody tells it, so the actor's body and voice have to. near lists the acts that could fairly show each other.
+export const QVS2_SHOW = {
+  cold: ['was cold', 'Rub both arms and say, Brrr'], tired: ['was tired', 'Yawn, and drag both feet'], hot: ['was too hot', 'Wave a hat like a fan and say, Whew'], hungry: ['was hungry', 'Rub a tummy and look at the pie'], proud: ['was proud of a drawing', 'Hold it up high and smile'], scared: ['was scared', 'Hide behind a chair and peek out'], angry: ['was angry', 'Stomp one foot and fold both arms'],
+  late: ['was late', 'Look at the clock and run'], lost: ['was lost', 'Turn the map around and say, Which way'], heavy: ['had a heavy box', 'Lift it slowly, with a big, long grunt'], dark: ['was in the dark', 'Put both hands out and feel the way'], rain: ['was in the rain', 'Open an umbrella and hop over a puddle'], thirsty: ['was thirsty', 'Drink the whole cup and ask for more'], sorry: ['was sorry', 'Look down at the floor and give the toy back'],
+};
+export const QVS2_SHOW_NEAR = [['cold', 'scared'], ['cold', 'rain'], ['tired', 'hot'], ['tired', 'heavy'], ['hot', 'heavy'], ['hot', 'thirsty'], ['hungry', 'thirsty'], ['scared', 'dark'], ['lost', 'dark'], ['lost', 'late'], ['late', 'scared'], ['late', 'angry'], ['late', 'rain'], ['sorry', 'scared'], ['sorry', 'tired'], ['angry', 'heavy'], ['scared', 'lost'], ['tired', 'sorry'], ['tired', 'dark']];
+const QVS2_SHOWS = Object.keys(QVS2_SHOW);
+function qvs2Show(rng) { const k = pick(rng, QVS2_SHOWS); const [h] = qvs2Pair(rng); const off = shuffle(rng, QVS2_SHOWS.filter((x) => x !== k && !QVS2_SHOW_NEAR.some((p) => p.includes(x) && p.includes(k)))).slice(0, 2); const [is, act] = QVS2_SHOW[k];
+  return qvs2Ask(rng, { k: `show ${k}`, story: `A story says, ${h} ${is}. In a play, nobody tells us that.`, prompt: 'How can the actor show it?', answer: act, explain: `Now everybody can see it, and nobody has to say, ${h} ${is}.`, wrong: off.map((x) => [QVS2_SHOW[x][1], 'That', `looks like somebody who ${QVS2_SHOW[x][0]}.`]) }); }
+// How many actors? One for each character who talks, however many times, and none for somebody who is only talked about.
+export const QVS2_CAST = [
+  ['Grandma', ['I hear a noise.', 'It sounds like Grandma\'s cat.', 'It is coming from that box!', 'Let\'s open it!']], ['the uncle', ['That cake smells good.', 'My uncle made it.', 'It has nine candles!', 'I hope he saves us some.']], ['the dad', ['The boat is full of water!', 'My dad left it out in the rain.', 'Get a bucket.', 'This will take all day.']], ['the mail carrier', ['It snowed all night!', 'The mail carrier left big footprints.', 'Let\'s follow them.', 'They go right to our door.']],
+  ['the sister', ['This tent keeps falling down.', 'My sister put it up in one minute.', 'Did she use this rope?', 'We should ask her.']], ['the bus driver', ['This map is upside down.', 'The bus driver gave it to me.', 'Turn it around.', 'Now I see our street!']], ['the neighbor', ['The kite is stuck on the roof.', 'The neighbor has a long ladder.', 'Let\'s go and ask her.', 'I will hold the string.']], ['the dentist', ['Look, a tooth came out!', 'The dentist said it would.', 'Can I see it?', 'It is so little!']],
+];
+const QVS2_NUM = { 2: 'Two actors', 3: 'Three actors', 4: 'Four actors' };
+function qvs2Cast(rng) { const i = randInt(rng, 0, QVS2_CAST.length - 1); const [who, lines] = QVS2_CAST[i]; const n = pick(rng, [2, 2, 2, 3, 3, 3, 4, 4]); const seat = n === 4 ? [0, 1, 2, 3] : n === 3 ? pick(rng, [[0, 1, 2], [0, 1, 2, 0], [0, 1, 2, 1]]) : pick(rng, [[0, 1, 0], [0, 1, 0, 1], [0, 1, 1]]); const g = shuffle(rng, QVS1_GIRLS); const b = shuffle(rng, QVS1_BOYS); const kids = shuffle(rng, [g[0], b[0], g[1], b[1]]).slice(0, n);
+  const list = n === 2 ? kids.join(' and ') : `${kids.slice(0, -1).join(', ')} and ${kids[n - 1]}`;
+  return qvs2Ask(rng, { k: `cast ${i}`, story: seat.map((s, j) => `${kids[s]} ${j && seat[j - 1] === s ? 'talks again' : 'says'}${j && seat[j - 1] === s ? '.' : ','} ${lines[j]}`).join(' '), prompt: 'How many actors do we need?', answer: QVS2_NUM[n], explain: `${list} talk, and each one needs an actor. We only hear about ${who}.`,
+    wrong: [2, 3, 4].filter((x) => x !== n).map((x) => [QVS2_NUM[x], QVS2_NUM[x], x > n ? 'would be too many. Count each name that talks one time.' : 'would be too few. Somebody who talks would have no actor.']) }); }
+
+// Poems of our own. r the line that comes back, x and y the lines between, was and now the word that changes the last time, off a word from the lines between.
+export const QVS2_POEMS = {
+  rain: { r: 'Drip, drop, says the rain', x: 'The frogs come out to sing', y: 'My boots are by the door', was: 'says', now: 'stops', off: 'sing' },
+  train: { r: 'Here comes the little train', x: 'It rolls along the river', y: 'It climbs the yellow hill', was: 'little', now: 'sleepy', off: 'yellow' },
+  owl: { r: 'Not yet, said the owl', x: 'The sky is turning pink', y: 'The mice are all in bed', was: 'said', now: 'yawned', off: 'pink' },
+  pot: { r: 'Stir the pot, nice and slow', x: 'In goes one fat carrot', y: 'In go all the peas', was: 'slow', now: 'fast', off: 'fat' },
+  wind: { r: 'The wind is at my window', x: 'It wants to borrow my hat', y: 'It wants to read my book', was: 'wind', now: 'moon', off: 'book' },
+  dog: { r: 'Where is my old brown dog', x: 'He is not on the stairs', y: 'He is not in the tub', was: 'where', now: 'here', off: 'tub' },
+  sea: { r: 'In and out goes the sea', x: 'It brings me a white shell', y: 'It takes away my castle', was: 'sea', now: 'crab', off: 'shell' },
+  snow: { r: 'Hush, hush, falls the snow', x: 'The gate has a new white hat', y: 'I cannot find the road', was: 'falls', now: 'melts', off: 'find' },
+  tap: { r: 'Tap it on the table', x: 'You can use a pencil', y: 'You can use a spoon', was: 'table', now: 'pillow', off: 'pencil' },
+  seed: { r: 'Sleep now, little seed', x: 'The ground is cold and hard', y: 'The bees are still away', was: 'sleep', now: 'wake', off: 'hard' },
+  road: { r: 'Down the road comes a bus', x: 'My bag is on my back', y: 'My lunch is in my hand', was: 'bus', now: 'band', off: 'bag' },
+  climb: { r: 'Up the tower we go', x: 'We pass a nest of birds', y: 'We count a hundred steps', was: 'up', now: 'down', off: 'nest' },
+};
+const QVS2_V = Object.keys(QVS2_POEMS); const qvs2New = (P) => qvs1Cap(P.r.replace(new RegExp(`\\b${P.was}\\b`, 'i'), P.now));
+// Which line comes back? Any line of a poem can be the one the poet brings back, so no line is right every time it is offered.
+function qvs2Back(rng) { const k = pick(rng, QVS2_V); const P = QVS2_POEMS[k]; const [r, x, y] = shuffle(rng, [P.r, P.x, P.y]); const first = rng() < 0.5;
+  return qvs2Ask(rng, { k: `poem ${k}`, story: `Listen to this poem. ${(first ? [r, x, r, y] : [x, r, y, r]).join('. ')}.`, prompt: 'Which line comes back?', answer: r, explain: 'You hear that line two times. When it comes back, you can say it along with the poet.', wrong: [x, y].map((l) => [l, 'That line', 'comes just one time. Listen again for a line you hear two times.']) }); }
+// Which word is new? The line comes back with one word changed, and the change can go either way.
+function qvs2NewWord(rng) { const k = pick(rng, QVS2_V); const P = QVS2_POEMS[k]; const line = [P.x, P.y].find((l) => new RegExp(`\\b${P.off}\\b`, 'i').test(l)); const flip = rng() < 0.5; const [one, two] = flip ? [qvs2New(P), P.r] : [P.r, qvs2New(P)]; const [old, now] = flip ? [P.now, P.was] : [P.was, P.now];
+  return qvs2Ask(rng, { k: `poem ${k}`, story: `One line comes back a little bit new. ${one}. ${line}. ${two}.`, prompt: 'Which word is new?', answer: now, explain: `First the poet said, ${one}. Then it was, ${two}. One new word changes the whole poem!`, wrong: [[old, 'That word', 'is in the line the first time, and then it is gone.'], [P.off, 'That word', 'is in the middle. It is not in the line that comes back.']] }); }
+// What a thing sounds like, by the sound its words start with. good lines whose words start with that sound, other a line that starts alike with some
+// other sound, named in snd2, and plain a line that does not.
+export const QVS2_SOUNDS = {
+  snake: { a: 'a snake', snd: 'sss', noise: 'A snake says sss', good: ['So soft, so slow, so smooth she slides', 'Silent and slim, she slips past a stone'], snd2: 'lll', other: 'Look, a long, lean, lazy lady', plain: 'There she goes, under the tree' },
+  ball: { a: 'a ball that bounces', snd: 'buh', noise: 'A ball goes bump, bump', good: ['Bump, bounce, bop, and back again', 'Big blue ball, bounce by the bench'], snd2: 'rrr', other: 'Round and red and ready to roll', plain: 'I got it on my birthday' },
+  clock: { a: 'a clock', snd: 'tuh', noise: 'A clock goes tick, tock', good: ['Tick, tock, tap, tell the time', 'Tiny taps, ten at a time'], snd2: 'buh', other: 'Big and brown, by the bed', plain: 'It hangs on the wall' },
+  rain: { a: 'the rain', snd: 'puh', noise: 'Rain goes pit, pat', good: ['Pit, pat, plop, on the path by the pond', 'Plink, plunk, puddles on the porch'], snd2: 'guh', other: 'Gray and gloomy, the garden gets wet', plain: 'I look up at the dark sky' },
+  wind: { a: 'the wind', snd: 'wuh', noise: 'Wind goes whoosh', good: ['Whoosh, went the wild wind in the woods', 'Wet and windy, it whips and it whirls'], snd2: 'fff', other: 'Feathers and flags fly over the fence', plain: 'My hat is up on the roof' },
+  night: { a: 'a quiet night', snd: 'shh', noise: 'We say shh when we want it quiet', good: ['Shut the shades, and shh, little sheep', 'Shadows and sheep, shiny shoes, shh'], snd2: 'duh', other: 'Dogs and ducks and a dozing deer', plain: 'We are all in our beds' },
+  train: { a: 'a train', snd: 'chuh', noise: 'A train goes choo, choo', good: ['Choo, choo, chug, little chimney, chug', 'Chug, chug, children, cheer for the train'], snd2: 'lll', other: 'Little lights in a long, long line', plain: 'We ride it to see Grandma' },
+  horse: { a: 'a horse that trots', snd: 'cuh', noise: 'A horse goes clip, clop', good: ['Clip, clop, can you catch the colt', 'Clatter and clack, over cold, clean stones'], snd2: 'nnn', other: 'Nice and neat, a nibbling nose', plain: 'She lives in the red barn' },
+  drum: { a: 'a drum', snd: 'duh', noise: 'A drum goes dum, dum', good: ['Dum, dum, diddle, dum, do it again', 'Down the drive with a dum, dum, dum'], snd2: 'sss', other: 'Six silver sticks on a silver stool', plain: 'I got one from my uncle' },
+  cow: { a: 'a cow', snd: 'mmm', noise: 'A cow says moo', good: ['Moo, moo, munching in the meadow', 'Merry and muddy, my cow says moo'], snd2: 'buh', other: 'Brown and big, by the barn', plain: 'She sleeps when the sun goes down' },
+};
+const QVS2_N = Object.keys(QVS2_SOUNDS);
+function qvs2Fits(rng) { const k = pick(rng, QVS2_N); const S = QVS2_SOUNDS[k]; const good = pick(rng, S.good); const ask = rng() < 0.5; const story = `This poem is about ${S.a}.`; const plain = [S.plain, 'That line', 'has no sound that keeps coming back at the start of its words.'];
+  return ask ? qvs2Ask(rng, { k: `sound ${k}`, story, prompt: `Which line sounds like ${S.a}?`, answer: good, explain: `${S.noise}, and lots of words in that line start with ${S.snd}.`, wrong: [[S.other, 'That line', `has words that start with ${S.snd2}. That is not the noise it makes.`], plain] })
+    : qvs2Ask(rng, { k: `sound ${k}`, story, prompt: `Which line has lots of words that start with ${S.snd2}?`, answer: S.other, explain: `Say it slowly, and you hear ${S.snd2} again and again at the start of its words.`, wrong: [[good, 'That line', `has words that start with ${S.snd}.`], plain] }); }
+// Which word ends the poem? It has to rhyme, and it has to make sense. Each last line has two first lines, so a word that is right for one is wrong for the other.
+// No line here, nor in QVS2_POEMS, has three words that start alike, or What is the poet playing with? would have two true answers (qvs2t holds it).
+export const QVS2_ENDS = [
+  ['And then she walked all over the', [['The little cat ran up and down', 'town', 'frown'], ['The little cat gave me a hug', 'rug', 'shrug']]],
+  ['I saw a mouse with a long, pink', [['I saw a fish, I saw a whale', 'tail', 'hail'], ['I saw a cow, I saw two crows', 'nose', 'goes']]],
+  ['And then we rode home on the', [['We put our boots on in the rain', 'train', 'brain'], ['The driver waved, and smiled at us', 'bus', 'fuss']]],
+  ['And in the morning, the ground was', [['The snow came down all through the night', 'white', 'kite'], ['The wind came up, so big and bold', 'cold', 'hold']]],
+  ['It ate the buttons off my', [['My uncle has a big brown goat', 'coat', 'boat'], ['My uncle\'s goat rolled in the dirt', 'shirt', 'hurt']]],
+  ['And landed right on top of my', [['The frog came out, so very slow', 'toe', 'go'], ['The frog jumped up so I could see', 'knee', 'he']]],
+  ['The moon looked in to see my', [['I said good night to Uncle Ned', 'bed', 'said'], ['The night was still, as still as a mouse', 'house', 'blouse']]],
+  ['I filled the bucket with my', [['I built a castle in the sand', 'hand', 'stand'], ['I worked all day, and all afternoon', 'spoon', 'soon']]],
+  ['I asked the bee, where will you', [['A honey bee flew by, so low', 'go', 'snow'], ['The sun went down, the grass was deep', 'sleep', 'sheep']]],
+  ['She likes to dig holes with her', [['We have a pig, her name is Rose', 'nose', 'knows'], ['We have a pig who likes to shout', 'snout', 'about']]],
+  ['She waved, and gave a flower to', [['A girl stood by the apple tree', 'me', 'free'], ['The sky was big, the sky was blue', 'you', 'few']]],
+];
+const qvs2Lines = (i, w) => `${QVS2_ENDS[i][1][w][0]}. ${QVS2_ENDS[i][0]}`;
+function qvs2End(rng) { const i = randInt(rng, 0, QVS2_ENDS.length - 1); const w = randInt(rng, 0, 1); const [first, ans, silly] = QVS2_ENDS[i][1][w]; const last = first.split(' ').pop(); const sense = QVS2_ENDS[i][1][1 - w][1];
+  return qvs2Ask(rng, { k: `end ${i}`, story: `Help the poet. ${qvs2Lines(i, w)}...`, prompt: 'Which word ends the poem?', answer: ans, explain: `It has to pass two tests. ${qvs1Cap(ans)} rhymes with ${last}, and it makes sense.`, wrong: [[sense, qvs1Cap(sense), `makes sense, but it does not rhyme with ${last}.`], [silly, qvs1Cap(silly), `rhymes with ${last}, but it does not make sense there.`]] }); }
+// What is the poet playing with? Each poem here holds just one of the three.
+const QVS2_PLAY = { rhyme: 'Words that rhyme at the ends', back: 'A line that comes back', alike: 'Words that start alike' };
+function qvs2Play(rng) { const way = pick(rng, ['rhyme', 'back', 'alike']); const i = randInt(rng, 0, QVS2_ENDS.length - 1); const w = randInt(rng, 0, 1); const P = QVS2_POEMS[pick(rng, QVS2_V)]; const S = QVS2_SOUNDS[pick(rng, QVS2_N.filter((n) => n !== 'clock'))]; const good = rng() < 0.6; const line = good ? pick(rng, S.good) : S.other; const snd = good ? S.snd : S.snd2; const last = QVS2_ENDS[i][1][w][0].split(' ').pop();
+  const poem = { rhyme: `${qvs2Lines(i, w)} ${QVS2_ENDS[i][1][w][1]}`, back: `${P.r}. ${pick(rng, [P.x, P.y])}. ${P.r}`, alike: `${line}. ${S.plain}` }[way];
+  const off = { rhyme: ['Rhyming words', 'end with the same sound. The ends of these lines do not.'], back: ['That', 'would be the very same line, two times. No line does that here.'], alike: ['That', 'would be the same first sound, word after word. It does not do that.'] };
+  return qvs2Ask(rng, { k: `play ${way}`, story: `Listen to this poem. ${poem}.`, prompt: 'What is the poet playing with?', answer: QVS2_PLAY[way], explain: { rhyme: `${qvs1Cap(last)} and ${QVS2_ENDS[i][1][w][1]} sound the same at the end.`, back: `${P.r}. You hear it two times.`, alike: `So many of those words start with ${snd}.` }[way], wrong: ['rhyme', 'back', 'alike'].filter((x) => x !== way).map((x) => [QVS2_PLAY[x], ...off[x]]) }); }
+Object.assign(GENERATORS, {
+  'qvs2-old-dress': (rng) => qvs2Dress(rng), 'qvs2-old-big': (rng) => qvs2Big(rng), 'qvs2-old-third': (rng) => qvs2Third(rng), 'qvs2-old-land': (rng) => qvs2Land(rng), 'qvs2-old-says': (rng) => qvs2Says(rng),
+  'qvs2-tell-who': (rng) => qvs2Who(rng), 'qvs2-tell-turn': (rng) => qvs2Turn(rng), 'qvs2-tell-only': (rng) => qvs2Only(rng), 'qvs2-tell-change': (rng) => qvs2Change(rng), 'qvs2-tell-same': (rng) => qvs2Same(rng),
+  'qvs2-play-set': (rng) => qvs2Set(rng), 'qvs2-play-script': (rng) => qvs2Script(rng), 'qvs2-play-voice': (rng) => qvs2Voice(rng), 'qvs2-play-show': (rng) => qvs2Show(rng), 'qvs2-play-cast': (rng) => qvs2Cast(rng),
+  'qvs2-poem-back': (rng) => qvs2Back(rng), 'qvs2-poem-new': (rng) => qvs2NewWord(rng), 'qvs2-poem-fits': (rng) => qvs2Fits(rng), 'qvs2-poem-end': (rng) => qvs2End(rng), 'qvs2-poem-play': (rng) => qvs2Play(rng),
+});
+// The pictures of these lessons (kind yarn, drawn by QVS2Yarn in src/ui.jsx). t.pigs is an old tale's picture, s.farm.day a stage with its setting, and the
+// rest small scenes: who tells a thing (two, one.a, one.b, out), what is inside a child (in.a, in.b), a story's three parts by who tells each (parts.oii, o for
+// a book and i for the child), the script's page, and a poem's lines (v.back the first and third alike, v.start the same dot at the start of words, v.end at the ends).
+export const QVS2_AT = {
+  'two': ['a girl and a boy, each telling about one cake', ['cake|tell|teller']], 'one.a': ['a girl telling about a cake', ['Loretta']], 'one.b': ['a boy telling about a cake', ['Kwabena|he']], 'out': ['an open book with a cake in it', ['outside']], 'in.a': ['a girl with a heart inside a cloud', ['inside|Loretta']], 'in.b': ['a boy with a shoe inside a cloud', ['shoes']],
+  'parts.oii': ['a book, then a boy, then a boy again', ['part two']], 'parts.iio': ['a boy, then a boy again, then a book', ['part three']], 'parts.ooo': ['a book in all three parts', ['never changes']],
+  'shut': ['a stage with its curtain closed', ['curtain']], 'script': ['a page with words to say, words to do and things for the stage', ['script']], 'cast.2': ['two actors on a stage', ['actors|Two|actor']],
+  'v.back': ['four lines of a poem, the first and the third with a star', ['back']], 'v.start': ['words in a row that start with the same dot', ['start']], 'v.end': ['two lines that end with the same dot', ['rhyme']],
+};
+const qvs2Own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+export const qvs2Read = (tok) => { const p = String(tok).split('.'); if (p[0] === 't') return p.length === 2 && qvs2Own(QVS2_TALES, p[1]) ? { kind: 'tale', k: p[1] } : null; if (p[0] === 's') return p.length === 3 && qvs2Own(QVS2_PLACES, p[1]) && qvs2Own(QVS2_WHEN, p[2]) ? { kind: 'stage', p: p[1], t: p[2] } : null; return qvs2Own(QVS2_AT, tok) ? { kind: 'at', at: tok } : null; };
+export const qvs2Of = (c) => { const m = /^yarn:([a-z0-9.]+(?:\+[a-z0-9.]+)?)$/.exec(String(c)); return m && m[1].split('+').every(qvs2Read) ? m[1] : null; };
+const qvs2Name = (tok) => { const f = qvs2Read(tok); return f.kind === 'at' ? QVS2_AT[f.at][0] : f.kind === 'tale' ? QVS2_TALES[f.k].sees : `a stage that shows ${QVS2_PLACES[f.p].sees} in ${QVS2_WHEN[f.t].sees}`; };
+export const qvs2Said = (c) => { const tok = qvs2Of(c); return tok ? tok.split('+').map(qvs2Name).join(' and ') : null; };
+export const qvs2Tokens = (v) => { const s = v && typeof v.show === 'string' ? qvs2Of(`yarn:${v.show}`) : null; return s ? s.split('+') : []; };
+// The word or two a lesson line names a picture by (the scripts test).
+export const qvs2Heard = (tok) => { const f = qvs2Read(tok); return f.kind === 'at' ? QVS2_AT[f.at][1] : f.kind === 'tale' ? [{ pigs: 'wolf|house', bears: 'chairs|three', hood: 'ears|basket', goats: 'goat|bridge|troll', peach: 'peach', shoe: 'shoe', half: 'chicken|roof', anansi: 'spider|Anansi' }[f.k]] : [f.p === 'farm' ? 'farm|barn|stage' : f.p]; };
+// END of engineer S2's old tales, tellers, plays and poems
+
 // ---- Ask, Guess, and Find Out, Alike and Not Alike, and I Liked It, Because (pass QU, engineer A3): three more lessons on the table of tales. In
 // plain terms: everything a question says about a tale is read from QUA_TALES above, so no answer can disagree with a tale, and this one table
 // adds, for each of the twenty-four, what a reader's lesson needs:
@@ -75062,6 +75487,7 @@ export function describeChoice(choice, q = null) {
   const serveSaid = qtcaSaid(raw); if (serveSaid) return serveSaid;
   // The tales' animals, places and three pictures (pass QU, engineer A), said by quaSaid.
   const taleSaid = quaSaid(raw); if (taleSaid) return taleSaid;
+  const yarnSaid = qvs2Said(raw); if (yarnSaid) return yarnSaid;   // Old tales, tellers, plays and poems (pass QV, engineer S2)
   const sagaSaid = qvs1Said(raw); if (sagaSaid) return sagaSaid;   // Grade 1's stories and books (pass QV, engineer S1)
   // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;

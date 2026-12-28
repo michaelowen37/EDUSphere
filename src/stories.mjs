@@ -17507,6 +17507,10 @@ export const COLOR_PAGES = {
   'spell-it-in-order': ['D543', 'A duck pushing a toy truck, a fish jumping out of a pond, a crab waving one claw, a drum on a tree stump, and a flag on a little ship'],
   'which-spelling': ['D544', 'A chick climbing out of an egg in a nest on a cliff, a big bell hanging from a branch, a snail on a leaf below, and a seal on a rock in the sea'],
   'parts-that-help-you-find': ['D545', 'A mouse and a frog reading a giant open book on a hill, the mouse holding a big magnifying glass, ducks on a pond behind them, and a spider web in a bush'],
+  'once-upon-a-time': ['D546', 'A fox puffing out his cheeks in front of three houses in a row, one of leaves, one of sticks and one of round stones, a duck in a hat waving from the window of the stone house, two ducks running to its door, a tree and a cloud, drawn as an outline to color'],
+  'who-tells-it': ['D547', 'A bear cub and a raccoon standing on two sides of a cake that has fallen on the kitchen floor, the cub with both paws on his cheeks, the raccoon jumping back on one foot, a stove, a table and a hanging lamp behind them, drawn as an outline to color'],
+  'plays': ['D572', 'A small stage with a curtain pulled to both sides, a rabbit in a crown and a goat in a long cape acting on it, a cardboard castle and a big moon behind them, and three mice watching from the front row, drawn as an outline to color'],
+  'poems': ['D573', 'A snake in a scarf sliding past a stone in the garden, rain falling on a row of puddles, three frogs singing on a log and a pair of boots by an open door, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

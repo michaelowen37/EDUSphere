@@ -198,6 +198,7 @@ const PICTURE_NAMES = {
   serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },
   // Animals, places by day and at night, and a tale's trouble, try and fix (pass QU, engineer A: kindergarten's story lessons): a line names every
   // picture it shows, by the word or two that tell it (quaHeard).
+  yarn: { every: true, unnamed: (h, said) => L.qvs2Tokens(h).filter((t) => !L.qvs2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // old tales, tellers, plays and poems (pass QV, engineer S2): a tale by its thing, a stage by its place, a scene by its word
   saga: { every: true, unnamed: (h, said) => L.qvs1Tokens(h).filter((t) => !L.qvs1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // grade 1's stories and books (pass QV, engineer S1): a row by its ball and star, a cover by its topic, a scene by its things
   tale: { every: true, unnamed: (h, said) => L.quaTokens(h).filter((t) => !L.quaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.quaTokName(t)) },
   // Senses, shapes in the dark, faces, friends, reasons and shares (pass QT, engineer PS: My brain and my senses to Fair shares): a line names

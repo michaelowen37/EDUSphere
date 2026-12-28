@@ -20338,7 +20338,7 @@ function GRADE1_ADDING_MODULES() { return [
     order: 1,
     title: 'Count on to add',
     tagline: 'Start with the bigger number',
-    requires: ['making-ten', 'eleven-to-twenty'],
+    requires: ['eleven-to-twenty', 'making-ten'],   // the last is where two misses loop back to
     lesson: {
       // Counting on one to four from the bigger number, whichever number is said first, to twenty; the start is not a count; and the two numbers
       // can trade places. Kindergarten counts on over a picture within ten. A bigger second number is Make ten to add's.
@@ -20389,7 +20389,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Seven needs more help. For 7 + 4, three go over, and only one is left over. Ten and one make 11.', show: { kind: 'bundle', show: 'frames.g7o3.d3o1' } },
         { say: 'What if the bigger number comes last, as in 4 + 9? It still gets the help, because it needs only one. Three are left over, and ten and three make 13.', show: { kind: 'bundle', show: 'frames.d1o3.g9o1' } },
         { say: 'What if both numbers are the same, as in 8 + 8? Then either one can help the other. Two go over, and six are left over. Ten and six make 16.', show: { kind: 'bundle', show: 'frames.g8o2.d2o6' } },
-        { say: 'Which picture shows 8 + 6 after you make ten? It is the top one. It has a full frame, and four are left over. The bottom one still has an empty space, so ten is not made yet.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8o2.o4' }, b: { kind: 'bundle', show: 'frames.g8o1.o5' } } },
+        { say: 'After you make ten, which picture shows 8 + 6? It is the top one. It has a full frame, and four are left over. The bottom one still has an empty space, so ten is not made yet.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g8o2.o4' }, b: { kind: 'bundle', show: 'frames.g8o1.o5' } } },
         { say: 'You can do it with no picture at all. Think of 9 + 7. The 9 takes one, and the 7 has six left. So 9 + 7 is the same as 10 + 6, and that is 16.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '9 + 7' }, b: { kind: 'letters', text: '10 + 6' } } },
         { say: 'Now you try with a grown-up. Hold up nine fingers. Your grown-up holds up five. Put up your last finger, and your grown-up folds one down. How many are left over? How many fingers in all?', show: { kind: 'fingers', count: 9 } },
       ],
@@ -20417,7 +20417,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Now some bigger ones. An egg box has two rows of six, and 6 + 6 = 12.', show: { kind: 'bundle', show: 'twins.6.6' } },
         { say: 'Two weeks have seven days and seven days. 7 + 7 = 14.', show: { kind: 'bundle', show: 'twins.7.7' } },
         { say: 'What is 8 + 8? It is 16. A spider has eight legs, so two spiders have sixteen legs!', show: { kind: 'bundle', show: 'twins.8.8' } },
-        { say: 'Two rows of nine make 18, and 10 + 10 = 20. You know all the doubles to twenty now!', show: { kind: 'bundle', show: 'twins.9.9' } },
+        { say: 'Two rows of nine make 18, and 10 + 10 = 20. You know all the doubles to twenty now!', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'twins.9.9' }, b: { kind: 'bundle', show: 'twins.10.10' } } },
         { say: 'Here is the clever part. 6 + 6 = 12. So what is 6 + 7? It is right next door! One more dot came, and it has no twin. One more than 12 is 13.', show: { kind: 'bundle', show: 'twins.6.7' } },
         { say: 'You can go next door the other way. 6 + 5 has one dot fewer than 6 + 6. One fewer than 12 is 11.', show: { kind: 'bundle', show: 'twins.6.5' } },
         { say: 'Which double is next door to 4 + 5? One is 4 + 4. That makes 8, and one more is 9.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'twins.4.5' }, b: { kind: 'bundle', show: 'twins.4.4' } } },
@@ -20437,6 +20437,7 @@ function GRADE1_ADDING_MODULES() { return [
     order: 4,
     title: 'Take away through ten',
     tagline: 'Land on ten, then take the rest',
+    requires: ['make-ten-to-add'],   // a ten and its loose ones: where two misses loop back to, rather than the doubles
     lesson: {
       // TEKS 1.3D, decomposing a number leading to a 10: take the loose ones to land on ten, then take the rest from the ten. Counting back is for
       // one to four, and the start is not a count, as in Count on to add. The slip it works on is stopping at ten.
@@ -66936,8 +66937,8 @@ const qve2Swap = (rng, a, b) => (rng() < 0.5 ? [a, b] : [b, a]);
 // Counting on: a bigger number from five to sixteen and one to four more, to twenty at most.
 const qve2OnPair = (rng, low = 1, top = 16) => { const small = randInt(rng, low, 4); return [randInt(rng, 5, Math.min(top, 20 - small)), small]; };
 const qve2OnKey = (big, small) => [`on ${big} ${small}`];
-// Making ten: 9, 8 or 7 and a number that takes it past ten, never the bigger of the two. need fills the ten and left is what stays.
-const QVE2_TENS = [[9, 3, 9], [8, 3, 8], [8, 3, 8], [7, 4, 7]];
+// Making ten: 9, 8 or 7, and at times 6, and a number that takes it past ten, never the bigger of the two. need fills the ten and left is what stays.
+const QVE2_TENS = [...[9, 8, 7].flatMap((big) => Array.from({ length: 3 }, () => [big, big === 7 ? 4 : 3, big])), [6, 5, 6]];   // one, two and three go over equally often, and four at times
 const qve2TenPair = (rng) => { const [big, lo, hi] = pick(rng, QVE2_TENS); const small = randInt(rng, lo, hi); const need = 10 - big; const [x, y] = qve2Swap(rng, big, small); return { big, small, need, left: small - need, x, y, sum: big + small, first: x === big }; };
 // The two frames of a making ten sum, in the order it is said: before anything moves, and after, moved going over and stay staying.
 const qve2Before = (p) => (p.first ? `frames.g${p.big}.o${p.small}` : `frames.o${p.small}.g${p.big}`);
@@ -66946,11 +66947,12 @@ const qve2After = (p, moved, stay, rings = false) => { const from = `${rings ? `
 const qve2AwayPair = (rng) => { const [n, b] = pick(rng, QVE2_AWAY); return { n, b, o: n - 10, rest: b - (n - 10), left: n - b }; };
 const QVE2_AWAY = oe1Range(11, 18).flatMap((n) => oe1Range(n - 9, 9).filter((b) => b > n - 10).map((b) => [n, b]));
 Object.assign(GENERATORS, {
-  // Count on: which number do you start with? The smaller number works but counts far more; the others are how many in all, and one.
-  'qve2-start': (rng) => { const [big, small] = qve2OnPair(rng); const [x, y] = qve2Swap(rng, big, small); const third = small === 1 || rng() < 0.35 ? big + small : 1;
+  // Count on: which number do you start with? The smaller number works but counts far more; the others are how many in all, a number
+  // next to the right one, and one.
+  'qve2-start': (rng) => { const [big, small] = qve2OnPair(rng); const [x, y] = qve2Swap(rng, big, small); const near = big + pick(rng, small === 1 ? [-1] : [-1, 1].filter((d) => big + d !== small && big + d !== big + small)); const third = pick(rng, small === 1 ? [big + small, near] : [big + small, near, 1]);
     return qve2Ask(rng, { story: `You want to find ${x} + ${y}.`, prompt: 'Which number should you start with, so you count the least?', answer: big, others: [small, third], about: qve2OnKey(big, small), explainVisual: qve2Pic(`hops.${big}.${small}`),
       explain: `Start with ${big}, the bigger number. Then there ${small === 1 ? 'is' : 'are'} only ${oe1Word(small)} to count.`,
-      note: (w) => (w === small ? 'is the smaller number. You can start there, but then you have a lot more to count.' : w === 1 ? 'would count every single one. You already know how many are in each group.' : 'is how many there are in all. That is where you land, not where you start.') }); },
+      note: (w) => (w === small ? 'is the smaller number. You can start there, but then you have a lot more to count.' : w === 1 ? 'would count every single one. You already know how many are in each group.' : w === near ? 'is not one of your two numbers. Listen for them again.' : 'is how many there are in all. That is where you land, not where you start.') }); },
   // Count on: a frame of green dots and a few gold ones. How many in all? Slips: the start counted as one, one too many, the green ones alone.
   'qve2-dots-more': (rng) => { const [big, small] = qve2OnPair(rng, 1, 10); const n = big + small; const flip = rng() < 0.5; const gold = `${small} gold ${small === 1 ? 'dot' : 'dots'}`;
     return qve2Ask(rng, { story: flip ? `Here ${qve2Is(small)} ${gold} and ${big} green dots.` : `Here are ${big} green dots and ${gold}.`, prompt: 'How many dots are there in all?', visual: qve2Pic(flip ? `frames.o${small}.g${big}` : `frames.g${big}.o${small}`), answer: n, others: qve2Wrong(rng, n, small === 1 ? [big, n - 2, n - 3] : [n - 1, big, n - 2, n - 3], [n + 1, n + 2, n + 3]),
@@ -66973,7 +66975,7 @@ Object.assign(GENERATORS, {
       note: (c) => { if (/−/.test(c)) return `takes ${oe1Word(small)} away. ${x} + ${y} puts them together.`; const [m, k2] = c.split(' + '); if (m === k2) return `has ${m} twice. ${x} + ${y} has two different numbers.`; const v = c.split(' + ').map(Number).find((k) => k !== big && k !== small) ?? Number(c.split(' + ')[0]); return `has ${qve2An(v)} ${v} in it. Look for the same two numbers as ${x} + ${y}.`; } }); },
   // Make ten: how many go over to fill the frame? Slips: all of them, how many stay behind, one too many or too few.
   'qve2-go-over': (rng) => { const p = qve2TenPair(rng);
-    return qve2Ask(rng, { story: `${p.x} + ${p.y}. Help the green frame make ten.`, prompt: `How many of the ${p.small} gold dots go over to fill the frame?`, visual: qve2Pic(qve2Before(p)), answer: p.need, others: qve2Wrong(rng, p.need, [p.left, p.need - 1, p.need - 2], [p.left, p.small, p.need + 1], 2), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)),
+    return qve2Ask(rng, { story: `${p.x} + ${p.y}. Help the green frame make ten.`, prompt: `How many of the ${p.small} gold dots go over to fill the frame?`, visual: qve2Pic(qve2Before(p)), answer: p.need, others: qve2Wrong(rng, p.need, [p.need - 1, p.need - 2], shuffle(rng, [p.small, p.need + 1, p.need + 2, p.need + 3])), about: [`ten ${p.big} ${p.small}`], explainVisual: qve2Pic(qve2After(p, p.need, p.left, true)),
       explain: `${oe1Num(p.big)} needs ${oe1Word(p.need)} more to be ten, so ${oe1Word(p.need)} ${p.need === 1 ? 'goes' : 'go'} over.`,
       note: (w) => (w === p.small ? 'is all of them. The frame would be full before that.' : w < p.need ? 'would leave an empty space in the green frame.' : 'is too many. The green frame would be full before that.') }); },
   // Make ten: how many are left over after the frame is full? Slips: all of them, how many went over, one too many or too few.
@@ -66991,7 +66993,7 @@ Object.assign(GENERATORS, {
       note: (c) => { const v = Number(c.split(' + ')[1]); return v === p.small ? `still has all ${oe1Word(p.small)}. Some of them went to make the ten.` : v === p.need ? 'adds the ones that went over. They are in the ten already.' : `has too ${v > p.left ? 'many' : 'few'} left over. Count what the ${p.big} needs again.`; } }); },
   // Make ten: which picture shows the sum with the ten made? Slips: all of them still there, the frame not full yet, one too many or too few left.
   'qve2-ten-picture': (rng) => { const p = qve2TenPair(rng); const tile = (moved, stay) => `bundle:${qve2After(p, moved, stay)}`; const more = p.left === 1 || rng() < 0.5 ? p.left + 1 : p.left - 1; const wrong = [[p.need, p.small], [p.need - 1, p.left + 1], ...(more === p.small ? [] : [[p.need, more]])];
-    return qve2Ask(rng, { prompt: `Which picture shows ${p.x} + ${p.y} after you make ten?`, answer: tile(p.need, p.left), others: shuffle(rng, wrong).slice(0, 2).map(([m, s]) => tile(m, s)), about: [`ten ${p.big} ${p.small}`], explain: `Look for a full frame. Then ${oe1Word(p.left)} ${qve2Is(p.left)} left over.`,
+    return qve2Ask(rng, { prompt: `After you make ten, which picture shows ${p.x} + ${p.y}?`, answer: tile(p.need, p.left), others: shuffle(rng, wrong).slice(0, 2).map(([m, s]) => tile(m, s)), about: [`ten ${p.big} ${p.small}`], explain: `Look for a full frame. Then ${oe1Word(p.left)} ${qve2Is(p.left)} left over.`,
       note: (c) => { const stay = Number(/(?:^|\.)o(\d+)(?:\.|$)/.exec(c.slice(7))[1]); const full = c.includes(`g${p.big}o${p.need}`); return !full ? 'still has an empty space by the green dots, so ten is not made yet.' : stay === p.small ? `has a full ten and all ${oe1Word(p.small)} besides. Some of them went over.` : `has one too ${stay > p.left ? 'many' : 'few'} left over beside the ten.`; } }); },
   // Doubles: what is 6 + 6, or double 6? Slips: one six alone, the two written side by side (66), a number next door, a double next door.
   'qve2-double': (rng) => { const d = randInt(rng, 2, 10); const n = d * 2; const side = Number(`${d}${d}`);

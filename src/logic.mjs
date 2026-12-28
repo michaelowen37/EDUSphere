@@ -7042,7 +7042,7 @@ function STORIES1_MODULES() { return [
         { say: 'Do you hear all those threes? Listen to this old tale. The first key does not turn. The next key does not turn. What happens the third time? The last key opens the door!', show: { kind: 'icon', name: 'key' } },
         { say: 'Three times, three dots! Two times it goes the same way, and the third time is different. That is how old tales surprise you, and it makes them easy to remember, too.', show: { kind: 'dots', count: 3, frame: 5 } },
         { say: 'Little Red Riding Hood comes from France. A wolf dresses up as Grandma to trick a girl. What big ears you have! Her basket could have soup in it, or pears. That part is small.', show: { kind: 'yarn', show: 't.hood' } },
-        { say: 'Old tales come from all over the world. The Three Billy Goats Gruff comes from Norway. Who is that going over my bridge? says a grumpy troll. Wait for my big brother, says the littlest goat.', show: { kind: 'yarn', show: 't.goats' } },
+        { say: 'Old tales come from all over the world. The Three Billy Goats Gruff comes from Norway. A grumpy troll says, Who is that going over my bridge? The littlest goat says, Wait for my big brother.', show: { kind: 'yarn', show: 't.goats' } },
         { say: 'Peach Boy comes from Japan. A baby comes down the river in a giant peach! When he is big, he shares his dumplings with a dog, a monkey and a bird, and they all go to help his town.', show: { kind: 'yarn', show: 't.peach' } },
         { say: 'Yeh-Shen comes from China. She has a magic fish, and she loses a gold shoe. Does that sound like Cinderella? Two lands can have tales that are almost cousins.', show: { kind: 'yarn', show: 't.shoe' } },
         { say: 'Half Chicken comes from Spain, and people tell it in Mexico, too. He has one leg and one wing. He helps the water, the fire and the wind, and they help him back. Now he stands on a roof and turns with the wind.', show: { kind: 'yarn', show: 't.half' } },
@@ -7144,7 +7144,7 @@ function STORIES1_MODULES() { return [
       pictures: [{ serial: 'P541', step: 14, alt: 'A girl of about six with a short black afro and dark brown skin in an orange raincoat, standing at a window with rain running down the glass, tapping the glass with one finger, a frog on the sill outside' }],
       script: [
         { say: 'Poets play with sounds, the way music does, and today you will catch them at it. A poet has lots of tricks. Let\'s look for three.', show: { kind: 'icon', name: 'music' } },
-        { say: 'You know the first one. My grandpa has a big gray goat. It ate the buttons off my coat. What is the poet playing with? Words that rhyme at the ends. Goat and coat!', show: { kind: 'yarn', show: 'v.end' } },
+        { say: 'You know the first one. My uncle has a big brown goat. It ate the buttons off my coat. What is the poet playing with? Words that rhyme at the ends. Goat and coat!', show: { kind: 'yarn', show: 'v.end' } },
         { say: 'Here is the next one. Drip, drop, says the rain. The frogs come out to sing. Drip, drop, says the rain. My boots are by the door. Which line comes back? Drip, drop, says the rain.', show: { kind: 'yarn', show: 'v.back' } },
         { say: 'A line that comes back is like a friend at the door. You know it already, so you can say it along with the poet. And do you hear any rhymes in that poem? No, not one! It is still a poem.', show: { kind: 'yarn', show: 'v.back' } },
         { say: 'Now watch out. It can come back a little bit new. Drip, drop, says the rain. The frogs come out to sing. Drip, drop, stops the rain. Which word is new? Stops! One word, and the rain is over.', show: { kind: 'icon', name: 'rain' } },
@@ -71904,7 +71904,7 @@ export const QVS2_POEMS = {
   rain: { r: 'Drip, drop, says the rain', x: 'The frogs come out to sing', y: 'My boots are by the door', was: 'says', now: 'stops', off: 'sing' },
   train: { r: 'Here comes the little train', x: 'It rolls along the river', y: 'It climbs the yellow hill', was: 'little', now: 'sleepy', off: 'yellow' },
   owl: { r: 'Not yet, said the owl', x: 'The sky is turning pink', y: 'The mice are all in bed', was: 'said', now: 'yawned', off: 'pink' },
-  pot: { r: 'Stir the pot, and stir it slow', x: 'In goes one fat carrot', y: 'In go all the peas', was: 'slow', now: 'fast', off: 'fat' },
+  pot: { r: 'Stir the pot, nice and slow', x: 'In goes one fat carrot', y: 'In go all the peas', was: 'slow', now: 'fast', off: 'fat' },
   wind: { r: 'The wind is at my window', x: 'It wants to borrow my hat', y: 'It wants to read my book', was: 'wind', now: 'moon', off: 'book' },
   dog: { r: 'Where is my old brown dog', x: 'He is not on the stairs', y: 'He is not in the tub', was: 'where', now: 'here', off: 'tub' },
   sea: { r: 'In and out goes the sea', x: 'It brings me a white shell', y: 'It takes away my castle', was: 'sea', now: 'crab', off: 'shell' },
@@ -71940,16 +71940,17 @@ function qvs2Fits(rng) { const k = pick(rng, QVS2_N); const S = QVS2_SOUNDS[k]; 
   return ask ? qvs2Ask(rng, { k: `sound ${k}`, story, prompt: `Which line sounds like ${S.a}?`, answer: good, explain: `${S.noise}, and lots of words in that line start with ${S.snd}.`, wrong: [[S.other, 'That line', `has words that start with ${S.snd2}. That is not the noise it makes.`], plain] })
     : qvs2Ask(rng, { k: `sound ${k}`, story, prompt: `Which line has lots of words that start with ${S.snd2}?`, answer: S.other, explain: `Say it slowly, and you hear ${S.snd2} again and again at the start of its words.`, wrong: [[good, 'That line', `has words that start with ${S.snd}.`], plain] }); }
 // Which word ends the poem? It has to rhyme, and it has to make sense. Each last line has two first lines, so a word that is right for one is wrong for the other.
+// No line here, nor in QVS2_POEMS, has three words that start alike, or What is the poet playing with? would have two true answers (qvs2t holds it).
 export const QVS2_ENDS = [
   ['And then she walked all over the', [['The little cat ran up and down', 'town', 'frown'], ['The little cat gave me a hug', 'rug', 'shrug']]],
   ['I saw a mouse with a long, pink', [['I saw a fish, I saw a whale', 'tail', 'hail'], ['I saw a cow, I saw two crows', 'nose', 'goes']]],
-  ['And then we rode home on the', [['We put our boots on in the rain', 'train', 'brain'], ['We waved at you, you waved at us', 'bus', 'fuss']]],
-  ['And in the morning, the world was', [['The snow came down all through the night', 'white', 'kite'], ['The wind blew hard, the snow blew bold', 'cold', 'hold']]],
-  ['It ate the buttons off my', [['My grandpa has a big gray goat', 'coat', 'boat'], ['My grandpa\'s goat rolled in the dirt', 'shirt', 'hurt']]],
-  ['And landed right on top of my', [['The frog hopped fast, the frog hopped slow', 'toe', 'go'], ['The frog jumped up so I could see', 'knee', 'he']]],
+  ['And then we rode home on the', [['We put our boots on in the rain', 'train', 'brain'], ['The driver waved, and smiled at us', 'bus', 'fuss']]],
+  ['And in the morning, the world was', [['The snow came down all through the night', 'white', 'kite'], ['The wind came up, so big and bold', 'cold', 'hold']]],
+  ['It ate the buttons off my', [['My uncle has a big brown goat', 'coat', 'boat'], ['My uncle\'s goat rolled in the dirt', 'shirt', 'hurt']]],
+  ['And landed right on top of my', [['The frog came out, so very slow', 'toe', 'go'], ['The frog jumped up so I could see', 'knee', 'he']]],
   ['The moon looked in to see my', [['I said good night to Uncle Ned', 'bed', 'said'], ['The night was still, as still as a mouse', 'house', 'blouse']]],
   ['I filled the bucket with my', [['I built a castle in the sand', 'hand', 'stand'], ['I worked all day, and all afternoon', 'spoon', 'soon']]],
-  ['I asked the bee, where will you', [['The bee flew by, the bee flew low', 'go', 'snow'], ['The sun went down, the woods were deep', 'sleep', 'sheep']]],
+  ['I asked the bee, where will you', [['A honey bee flew by, so low', 'go', 'snow'], ['The sun went down, the grass was deep', 'sleep', 'sheep']]],
   ['She likes to dig holes with her', [['We have a pig, her name is Rose', 'nose', 'knows'], ['We have a pig who likes to shout', 'snout', 'about']]],
   ['She waved, and gave a flower to', [['A girl stood by the apple tree', 'me', 'free'], ['The sky was big, the sky was blue', 'you', 'few']]],
 ];

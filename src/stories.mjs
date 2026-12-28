@@ -17489,7 +17489,7 @@ export const COLOR_PAGES = {
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
   'once-upon-a-time': ['D546', 'A fox puffing out his cheeks in front of three houses in a row, one of leaves, one of sticks and one of round stones, a duck in a hat waving from the window of the stone house, two ducks running to its door, a tree and a cloud, drawn as an outline to color'],
-  'who-tells-it': ['D547', 'A bear cub and a raccoon standing on two sides of a cake that has fallen on the kitchen floor, the cub with both paws on his cheeks, the raccoon jumping back on one foot, a stove, a table and a clock with no numbers behind them, drawn as an outline to color'],
+  'who-tells-it': ['D547', 'A bear cub and a raccoon standing on two sides of a cake that has fallen on the kitchen floor, the cub with both paws on his cheeks, the raccoon jumping back on one foot, a stove, a table and a hanging lamp behind them, drawn as an outline to color'],
   'plays': ['D572', 'A small stage with a curtain pulled to both sides, a rabbit in a crown and a goat in a long cape acting on it, a cardboard castle and a big moon behind them, and three mice watching from the front row, drawn as an outline to color'],
   'poems': ['D573', 'A snake in a scarf sliding past a stone in the garden, rain falling on a row of puddles, three frogs singing on a log and a pair of boots by an open door, drawn as an outline to color'],
 };

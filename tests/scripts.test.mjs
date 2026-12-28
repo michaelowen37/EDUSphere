@@ -1742,14 +1742,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // Since pass NE Start or end of the name and Write it by its sounds too, by the same reason (Claude's design), and since pass NF Hear
   // it in a word, which says C's name starts with sss beside C's own cuh. Since pass NI Q, V and Y, by the same reason: V's vvv is held
   // as fff is, and its lesson sets van beside fan.
-  const ONE = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y',
-    // Since pass QR kindergarten's three consonant sounds lessons, by the same reason (S and F, V and Z).
-    'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
-    // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
-    // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'spell-it-in-order', 'which-spelling', 'one-or-more', 'now-or-done', 'three-letter-teams', 'oi-ou', 'oo-ew-aw', 'r-changes-it', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'fix-it-as-you-read', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
-    // Since pass QV (engineer R3) grade 1's three lessons by ear.
-    'sounds-in-a-row', 'change-one-sound', 'same-end-same-start'];
+  const ONE = ['sounds-in-a-word', 'very-first-sound', 'sound-by-sound', 'letters-and-sounds', 'hear-it-in-the-name', 'end-of-the-name', 'start-or-end', 'write-by-sounds', 'hear-it-in-a-word', 'q-v-and-y', 'letter-sounds', 'letter-sounds-more', 'letter-sounds-last', 'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'three-letter-teams', 'oi-ou', 'oo-ew-aw', 'r-changes-it', 'one-or-more', 'now-or-done', 'spell-it-in-order', 'which-spelling', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'fix-it-as-you-read', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound', 'sounds-in-a-row', 'change-one-sound', 'same-end-same-start'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
   const oneForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goalOne) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].one);
   const twoForm = (n) => L.goalTag(L.SOUND_RECORDINGS[n].goal) + ' ' + L.ipaQuoted(L.SOUND_RECORDINGS[n].ipa);

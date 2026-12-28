@@ -1592,7 +1592,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // Pass QR's runs (the first tests; engineer L9's Wait for the last sound), a word said sound by sound to its last one, each read here in the
   // ledger: every consonant and every long vowel goes as its own sound with its goal, and none as a letter or a word.
   const QR_RUNS = ['0-1', '1-1', '2-1', '2-2', '3-1', '3-2', '4-1', '4-3', '5-1', '6-1', '6-5', '7-1', '8-2', '9-0', '9-1', '11-0', '11-2', '12-0', '12-2', '13-0', '14-2', '15-1'].map((k) => `wait-for-the-last-sound-${k}`);
-  const vowelWordLeft = (text) => /(?:^|[\s,])(?:oh|eye|ooh)(?=[,.!?\s])/i.test(strip(text));
+  const vowelWordLeft = (text) => /(?:^|[\s,])(?:oh|eye|ooh|ay|ee)(?=[,.!?\s])/i.test(strip(text));
   const wordSmall = (text, word) => !text.includes(word.toUpperCase()); const plantSmall = wordSmall('[warm and gentle, drawing out key words] Our word is red.', 'red');
   let missed = 0; const runKeys = []; const runVowels = []; let games = 0; const small = []; const stressBad = []; let stressed = 0; const sentencesOf = (t) => String(t || '').split(L.SENTENCE_BREAK).filter(Boolean);
   // A line's stress list: each word or phrase is said in the line, and the line's clips carry it in capitals.
@@ -1851,8 +1851,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     // Since pass NI (pre-K 4's V, Q and Y): the app's vvv, and the voice's yuh and kwuh.
     v: 'first sound of van', yuh: 'first sound of yes', kwuh: 'first two sounds of queen',
     // Since round one's code check (pass NC) the long vowels a run says as words, by the test's own words and their own IPA.
-    oh: 'middle sound of boat', eye: 'middle sound of kite', ooh: 'middle sound of moon' };
-  const VOWEL_IPA = { oh: '/oʊ/', eye: '/aɪ/', ooh: '/uː/' };
+    oh: 'middle sound of boat', eye: 'middle sound of kite', ooh: 'middle sound of moon', ay: 'middle sound of cake', ee: 'middle sound of feet' };
+  const VOWEL_IPA = { oh: '/oʊ/', eye: '/aɪ/', ooh: '/uː/', ay: '/eɪ/', ee: '/iː/' };
   const ownOff = (recs, voices, vowels = L.VOWEL_WORDS) => { const out = [];
     for (const [name, v] of Object.entries(vowels)) if (!GOAL_OWN[name] || !String(v.goal).includes(GOAL_OWN[name]) || v.ipa !== VOWEL_IPA[name]) out.push(name);
     if (Object.keys(vowels).sort().join() !== Object.keys(VOWEL_IPA).sort().join()) out.push('the vowel words changed');

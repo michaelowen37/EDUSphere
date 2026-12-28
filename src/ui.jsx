@@ -13039,7 +13039,10 @@ const SPELLED_RUN = /((?<![A-Za-z'])[A-Za-z](?:(?:, (?:and[ \u00A0])?| and[ \u00
 // it ("(Pre-K 3),"). Kept whole as a hyphenated word alone, it still broke after its hyphen or before its number: Since you last looked
 // read "pre- / K 4 math" at 320 by 568 in both themes, so the grade is one kept word wherever an educator's sentence prints it (the
 // report's lines, View progress, the Practice Reviews card and an Action Item, the weekly note, the summary and Who Needs Help).
-const WHOLE_WORD = /(\S*[Pp]re-K \d+\S*|\S+-\S+)/;
+// Since pass QV (engineer E2's look at a phone, joiner JV3) a sum or a comparison is one kept word too, up to four numbers of one to three
+// digits with their signs and an unknown among them: "6 + 6 = 12", "12 − 2", "8 + ? = 13", "9 > 4". It broke as "6 + / 6 = 12" in every
+// math lesson read aloud.
+const WHOLE_WORD = /(\S*[Pp]re-K \d+\S*|\S+-\S+|(?:\b\d{1,3}|\?)(?: [+−×÷=<>-] (?:\d{1,3}|\?)){1,3}[.,?!;:]?)/;
 function partsWhole(text, keyPrefix = 'p') {
   const s = String(text); const out = []; let n = 0;
   const hyphens = (t) => String(t).split(WHOLE_WORD).forEach((w, i) => { if (!w) return; out.push(i % 2 && w.length <= 22 ? <span key={`${keyPrefix}-h${n++}`} data-whole-word="" style={{ whiteSpace: 'nowrap' }}>{w}</span> : w); });

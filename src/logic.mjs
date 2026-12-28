@@ -6744,7 +6744,7 @@ function GRADE1_WRITING_MODULES() { return [
     lesson: {
       paragraphs: [
         'Look around you. A person, a place and a thing all have words that name them, and those words are called nouns.',
-        'A robin is any bird with an orange chest, but Robin can be just one child. The capital tells you which one the writer means.',
+        'A robin is a bird with an orange chest, but Robin can be just one child. The capital tells you which one the writer means.',
       ],
       keyIdea: 'A noun names a person, a place or a thing.',
       example: { kind: 'print', text: 'The cat\'s bed is wet.', caption: 'The bed belongs to the cat, so cat gets an apostrophe and an s.' },
@@ -6755,8 +6755,8 @@ function GRADE1_WRITING_MODULES() { return [
         { say: 'Which word names a place? Now say baker, bakery and bread, because one of them is somewhere you can go. A baker works there and sells bread there, so the bakery is the place.', show: { kind: 'icon', name: 'bread' } },
         { say: 'Which word names a thing? Say swimmer, pool and towel. You can touch a towel and hang it up to dry, so that one is the thing.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pool' }, { kind: 'icon', name: 'towel' }] } },
         { say: 'Here are lots more nouns for you. There is a pilot, an airport and a plane, a librarian, a library and a book, and a camper, a forest and a tent.', show: { kind: 'row', items: [{ kind: 'icon', name: 'library' }, { kind: 'icon', name: 'book' }, { kind: 'icon', name: 'tent' }] } },
-        { say: 'Listen to this sentence. The tired farmer sat on the ground beside the tractor. Which word is the noun? Tired tells how somebody felt, and sat tells what somebody did, but farmer names a person.', show: { kind: 'icon', name: 'tractor' } },
-        { say: 'A robin is any bird with an orange chest. But a child can be named Robin, too! It is the same word, and only the child\'s own name gets a capital.', show: { kind: 'icon', name: 'robin' } },
+        { say: 'Listen to this sentence. The tired farmer sat very still. Which word is the noun? Tired tells how somebody felt, and sat tells what somebody did, but farmer names a person.', show: { kind: 'icon', name: 'tractor' } },
+        { say: 'A robin is a bird with an orange chest. But a child can be named Robin, too! It is the same word, and only the child\'s own name gets a capital.', show: { kind: 'icon', name: 'robin' } },
         { say: 'Robin can see a robin. Which line is written right? The top line gives the bird a capital, and the bird is not named Robin, so the bottom line is right.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Robin can see a Robin.' }, b: { kind: 'print', text: 'Robin can see a robin.' } } },
         { say: 'Rose, Daisy, Poppy and Penny can all be names, and then they start big. A rose, a daisy and a poppy are flowers, and a penny is a coin, so those start small.', show: { kind: 'row', items: [{ kind: 'icon', name: 'flower' }, { kind: 'icon', name: 'penny' }] } },
         { say: 'Here is one hat, and now here are two hats. Most nouns just add an s when there is more than one. Say cups, socks, kites, drums and balls.', show: { kind: 'jot', show: 'many.one.hat+many.two.hat' } },
@@ -6833,7 +6833,7 @@ function GRADE1_WRITING_MODULES() { return [
       pictures: [{ serial: 'P475', alt: 'A girl of about six with straight black hair in a ponytail and light tan skin in an orange jacket pointing at one tiny striped hat on a low shelf of three hats, her aunt with short gray hair and glasses reaching for it', step: 4 }],
       script: [
         { say: 'This is a hat. What is it like? It is tiny, and it is wet. A word that tells what a person, a place or a thing is like is called an adjective.', show: { kind: 'jot', show: 'is.hat.tiny.wet' } },
-        { say: 'Listen to this sentence. The sleepy cat sat down on my favorite blanket. Which word is the adjective? Cat is a noun, and sat is a verb, but sleepy tells what the cat is like.', show: { kind: 'jot', show: 'one.cat' } },
+        { say: 'Listen to this sentence. The sleepy cat sat down on my blanket. Which word is the adjective? Cat is a noun, and sat is a verb, but sleepy tells what the cat is like.', show: { kind: 'jot', show: 'one.cat' } },
         { say: 'An adjective can come last, too. The room stayed quiet. My drum sounds loud. The baby looks happy, the boots got muddy, and the soup tastes salty.', show: { kind: 'icon', name: 'drum' } },
         { say: 'Here are more adjectives for you. The horse is tall and old. The dog is hungry, the sock is soft, and the girl is brave. The soup is hot, the hat is new, the duck is funny, and the box is empty.', show: { kind: 'jot', show: 'one.dog+one.duck+is.hat.big.wet' } },
         { say: 'Now look at these three hats. Which word picks out only the last hat? Try the word tiny. It fits the last hat and no other one, so tiny is enough.', show: { kind: 'jot', show: 'is.hat.big.striped+is.hat.big.spotted+is.hat.tiny.striped' } },
@@ -6871,7 +6871,7 @@ function STORIES1_MODULES() { return [
       paragraphs: ['A story has a problem, and near the end somebody fixes it. The best part is often the middle, where somebody tries, and tries again. A try can make the problem bigger. It can make it smaller. Or the problem can stay the same.', 'A try that does not work can still show you something. A loud voice sent the kitten farther back, so now Monique knows that loud sounds scare it. A good next try uses that. It does not do the same thing over again.', 'Some endings are happy and fix nothing. Ignacio put on his mittens, and his hands were warm, and his hat was still up in the tree. To see if a problem is fixed, look at the problem.'],
       keyIdea: 'Each try does something to the problem, and each try shows you something. A good next try uses what the last one showed.',
       example: { kind: 'saga', show: 'row.m.b.s', caption: 'The problem, a bigger ball, a smaller ball, and the star where it was fixed.', another: ['Draw a ball for a problem you had. Was it bigger or smaller after your first try?', 'Ask, what did that try show me? Then change just one thing and try again.', 'Listen for the end of a story. Is the problem gone, or did everyone only have a snack?'] },
-      pictures: [{ serial: 'P477', step: 13, alt: 'A girl of about six with a short brown ponytail and tan skin in a yellow shirt, kneeling on a rug beside a bridge of wooden blocks that has fallen in the middle, holding up one longer block and looking at the gap' }],
+      pictures: [{ serial: 'P476', step: 13, alt: 'A girl of about six with a short brown ponytail and tan skin in a yellow shirt, kneeling on a rug beside a bridge of wooden blocks that has fallen in the middle, holding up one longer block and looking at the gap' }],
       script: [
         { say: 'Monique\'s kitten hid under the porch. That is the problem. A story has a problem, and near the end, somebody fixes it.', show: { kind: 'saga', show: 'at.kitten.hid' } },
         { say: 'But look at what comes in the middle! She called it in a big, loud voice, and it went farther back. What did that try do to the problem? It got bigger.', show: { kind: 'saga', show: 'at.kitten.back' } },
@@ -6907,7 +6907,7 @@ function STORIES1_MODULES() { return [
       paragraphs: ['Why did Keisha hide a box under the bed? It could be a present. Or she could be keeping it from the puppy. What somebody does can fit two reasons, so listen for a clue that fits only one.', 'Sometimes the clue has not come yet. It was a Tuesday. That is true, and it does not tell us why. It is fine to say, we do not know yet.', 'What people do can tell you what they are like, too. One time is a start. When it happens two times, you can be more sure. Patient, honest, gentle, fair, playful and thankful are good words for it.'],
       keyIdea: 'One thing somebody does can have two reasons. Wait for the clue that fits only one. If you see the same kind of thing two times, you can be more sure.',
       example: { kind: 'saga', show: 'at.bed.box+at.bed.bow', caption: 'She hid a box. Then she got out a bow and a card. Now we know why.', another: ['Ask, what else could it be? Then look for a clue.', 'When a friend does something that puzzles you, you can ask the friend why.', 'Pick a word for somebody in a book. Can you find two parts that show it?'] },
-      pictures: [{ serial: 'P478', step: 8, alt: 'A boy of about six with short straight black hair and tan skin in an orange shirt, sitting at a table with his chin in his hands, watching the glue dry on a small wooden birdhouse, a bottle of glue beside it' }],
+      pictures: [{ serial: 'P477', step: 8, alt: 'A boy of about six with short straight black hair and tan skin in an orange shirt, sitting at a table with his chin in his hands, watching the glue dry on a small wooden birdhouse, a bottle of glue beside it' }],
       script: [
         { say: 'Keisha hid a box under the bed. Why did Keisha hide a box? Hmm. There could be two reasons.', show: { kind: 'saga', show: 'at.bed.box' } },
         { say: 'Maybe it was a present for her mom. Or maybe the puppy chews up boxes. What she did fits those two reasons, so we wait for a clue.', show: { kind: 'saga', show: 'at.bed.box' } },
@@ -6943,7 +6943,7 @@ function STORIES1_MODULES() { return [
       paragraphs: ['Four books can be about frogs and be nothing alike. A made-up story has somebody with a problem. A true book has facts about real things. A how-to book has steps to follow, in order. A book of poems often has words that rhyme.', 'The title and the cover are clues. How to Fold a Paper Frog has steps. Frog Drives the Bus is made up, because a real frog cannot drive. Know the kind of book, and you know what to look for.', 'A guess is not for keeping. When the page tells you something new, use it. Goat got out a very tall ladder, so Goat will not need a rocket. The better guess uses the kind of book and the page.'],
       keyIdea: 'Ask what kind of book it is, and guess what it will have. When the page tells you something new, use it to make a better guess.',
       example: { kind: 'saga', show: 'book.frog.true+book.frog.steps', caption: 'Two books about frogs. One has facts, and one has steps.', another: ['Look at three books near you. What kind is each one?', 'A cookbook is a how-to book. What is the first step on one of its pages?', 'If you want to know what frogs eat, which kind of book would you pick?'] },
-      pictures: [{ serial: 'P479', step: 13, alt: 'A girl of about six with two long black braids and light brown skin in a purple jacket, sitting on the floor between two low shelves of books, holding a closed book in each hand and looking from one to the other' }],
+      pictures: [{ serial: 'P478', step: 13, alt: 'A girl of about six with two long black braids and light brown skin in a purple jacket, sitting on the floor between two low shelves of books, holding a closed book in each hand and looking from one to the other' }],
       script: [
         { say: 'Here are two books about frogs. They have the same frog, but they are not the same kind of book. Let\'s find out how you can tell.', show: { kind: 'saga', show: 'book.frog.story+book.frog.true' } },
         { say: 'This book is called Frog Drives the Bus. What kind of book is it? A made-up story! A real frog cannot drive. A made-up story has somebody with a problem.', show: { kind: 'saga', show: 'book.frog.story' } },
@@ -6978,7 +6978,7 @@ function STORIES1_MODULES() { return [
       paragraphs: ['A mouse helps a lion, and a tugboat helps a giant ship. Nobody and nothing is the same in those two stories, and they teach the same thing. Small helpers can do big things.', 'The topic is what a story is about, in just a few words, like rushing. The lesson is an idea you can use yourself. Slow down to get it right. What happened is only in this one story.', 'What happens makes the lesson. Move a story to the snow, or make the lion a bear, and it still teaches the same thing. Change the middle, and the lesson can be gone.'],
       keyIdea: 'Two stories can look nothing alike and teach the same lesson. What happens in a story makes its lesson, not who is in it or where.',
       example: { kind: 'saga', show: 'at.lion.net+at.tug.ship', caption: 'A mouse helps a lion, and a tugboat helps a ship. One lesson. Small helpers can do big things.', another: ['Think of a story you love. Can you think of a second one that teaches the same thing?', 'Take out who and where. What is left is close to the lesson.', 'People do not always find the same lesson in a story. Tell which part made you think of yours.'] },
-      pictures: [{ serial: 'P480', step: 16, alt: 'A boy of about six with long straight brown hair and fair skin in a blue shirt, sitting on a porch step between his two grandmas, an open book on his knees and a closed one beside him, one grandma with short white hair and fair skin, the other with a gray braid and tan skin' }],
+      pictures: [{ serial: 'P479', step: 16, alt: 'A boy of about six with long straight brown hair and fair skin in a blue shirt, sitting on a porch step between his two grandmas, an open book on his knees and a closed one beside him, one grandma with short white hair and fair skin, the other with a gray braid and tan skin' }],
       script: [
         { say: 'Here is an old, old story. Lion laughed, because Mouse said she could help him one day. How could a mouse that small help a lion?', show: { kind: 'saga', show: 'at.lion.net' } },
         { say: 'When Lion was caught in a net, Mouse chewed the ropes, and Lion was free. It teaches us this. Small helpers can do big things.', show: { kind: 'saga', show: 'at.lion.net' } },
@@ -21650,7 +21650,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'open-vowels',
-    order: 6,
+    order: 9,
     title: 'Nothing shuts it in',
     tagline: 'A vowel at the end says its name',
     lesson: {
@@ -21687,7 +21687,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'ai-ay-ee-ea',
-    order: 7,
+    order: 10,
     title: 'Two vowels, one name',
     tagline: 'Teams that say A and E',
     lesson: {
@@ -21724,7 +21724,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'oa-ow-igh',
-    order: 8,
+    order: 11,
     title: 'Teams that say O and I',
     tagline: 'Two letters, or three',
     lesson: {
@@ -21759,7 +21759,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-the-sentence',
-    order: 9,
+    order: 12,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -21788,7 +21788,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 10,
+    order: 13,
     title: 'What happened?',
     tagline: 'Who, where, and what happened first',
     lesson: {
@@ -21817,7 +21817,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 11,
+    order: 14,
     title: 'Tall, small and hanging',
     tagline: 'Where each letter sits on the lines',
     needsTouch: true,
@@ -21830,7 +21830,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['Writing paper has lines to help you. Every small letter sits on the **bottom line**. Some letters stay **small**, like a, n and s, and they reach up only to the dashed line. Some are **tall**, like b, h and k, and they reach the top line. Some **hang**, like g, p and y, and their tails go below the bottom line.', 'That gives every word a shape. The word dog has a tall letter, a small letter and a letter that hangs. When the sizes are right and every letter sits on the line, a word is easy to read.'],
       keyIdea: 'Every letter sits on the bottom line. Some stay small, some reach up tall, and some hang below.',
       example: { kind: 'lined', show: 'ok:dog', caption: 'Small d is tall, small o is small, and small g hangs. All three sit on the line.' },
-      pictures: [{ serial: 'P481', alt: 'A girl writing on lined paper at a kitchen table while her grandpa, a grown-up, watches', step: 15 }],
+      pictures: [{ serial: 'P480', alt: 'A girl writing on lined paper at a kitchen table while her grandpa, a grown-up, watches', step: 15 }],
       script: [
         { say: 'Writing paper has lines to help you. Here is the word dog, and all of its letters sit on the bottom line.', show: { kind: 'lined', show: 'ok:dog' } },
         { say: 'Some small letters stay small. Small a starts near the dashed line in the middle, comes down to the bottom line, and never goes higher.', show: { kind: 'trace', text: 'a', ruled: true, pace: 'quick' } },
@@ -21855,7 +21855,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 12,
+    order: 15,
     title: 'Write a word',
     tagline: 'Close together, all on one line',
     requires: ['tracing-more-small-letters'],
@@ -21868,7 +21868,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['To write a **word**, write its letters in the order you hear them, starting on the left. In cat, the first sound is cuh, so c goes first, then a, then t.', 'The letters of one word stand close together, but they do not touch, and they all sit on the same line. If there is a gap inside a word, it looks like two words. A name is a word, too, and it starts with a big letter.'],
       keyIdea: 'Write the letters in the order you hear them, close together, all on one line.',
       example: { kind: 'lined', show: 'ok:cat', caption: 'C, a, t. Close together, not touching, and all on the line.' },
-      pictures: [{ serial: 'P482', alt: 'Six ducklings swimming in a row, close together but not touching', step: 4 }],
+      pictures: [{ serial: 'P481', alt: 'Six ducklings swimming in a row, close together but not touching', step: 4 }],
       script: [
         { say: 'You can write every letter, so now you can write a whole word! Watch the letters c, a and t. Cat.', show: { kind: 'trace', text: 'cat', word: true } },
         { say: 'Start on the left, with the sound you hear first. Cat starts with cuh, so c goes first.', show: { kind: 'lined', show: 'upto1:cat' } },
@@ -21891,7 +21891,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 13,
+    order: 16,
     title: 'Write a sentence',
     tagline: 'A big letter, finger spaces and an end mark',
     requires: ['trace-small-letters-3'],
@@ -21904,7 +21904,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['A **sentence** starts with a big letter. After each word, leave a space about as wide as your finger, and then start the next word. A space goes between two words, and never inside a word.', 'A sentence ends with a mark. A **period** ends a sentence that tells, a **question mark** ends one that asks, and an **exclamation point** ends one said with a strong feeling. All three have a dot that sits on the bottom line.'],
       keyIdea: 'Start with a big letter, leave a finger space after each word, and end with a mark.',
       example: { kind: 'lined', show: 'finger:We can hop.', caption: 'A big letter, a finger space after each word, and a period at the end.' },
-      pictures: [{ serial: 'P483', alt: 'A child pressing one finger down on a sheet of paper, with a pencil in the other hand', step: 2 }],
+      pictures: [{ serial: 'P482', alt: 'A child pressing one finger down on a sheet of paper, with a pencil in the other hand', step: 2 }],
       script: [
         { say: 'You can write words, so you can write a whole sentence! Watch this one. I run. It has a big letter, a space, a word and a period.', show: { kind: 'trace', text: 'I run.', word: true } },
         { say: 'A sentence starts with a big letter. This one starts with big W. We can hop.', show: { kind: 'lined', show: 'ok:We can hop.' } },
@@ -21928,7 +21928,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 14,
+    order: 17,
     title: 'Write your answer',
     tagline: 'The question lends you its words',
     requires: ['trace-small-letters-4'],
@@ -21941,7 +21941,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['When somebody asks you something, you can write your **answer**. It can be one word, or it can be a whole sentence. A whole sentence is easy to understand, even for somebody who never heard the question.', 'The question lends you its words. Where is the cat? Take the cat and is, turn them around, and you have a start, the cat is. Then add what you know. Listen for what the question wants. Where asks for a place, who asks for a person or an animal, and what color asks for a color.'],
       keyIdea: 'Turn the question\'s words around to start your answer, then add what you know.',
       example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Where is the cat?' }, b: { kind: 'print', text: 'The cat is on the box.' }, caption: 'The question\'s words, the cat and is, turned around, start the answer.' },
-      pictures: [{ serial: 'P484', alt: 'A boy writing his answer at a desk while his aunt points to a cat asleep on a chair', step: 0 }],
+      pictures: [{ serial: 'P483', alt: 'A boy writing his answer at a desk while his aunt points to a cat asleep on a chair', step: 0 }],
       script: [
         { say: 'The cat is on the box. Somebody asks you, Where is the cat? You could say your answer out loud, or you could write it.', show: { kind: 'jot', show: 'at.cat.on.box' } },
         { say: 'An answer can be just one word. Who is on the box? Cat! One word is quick to write.', show: { kind: 'trace', text: 'cat', word: true } },
@@ -72904,11 +72904,13 @@ export const goalTag = (goal) => '[' + goal + ']';
 // The long vowels the phoneme lessons say (pass NC, the standards review of Domain III's III.B.11 to III.B.13): every word has a vowel, and
 // the app's own five short vowels stay on trial (Mikey's answer to Q60, "Q60 - B", read as "the vowels not yet"; EARMARKS A42), so the
 // lessons' words have a long vowel the device's voice says as a word of its own: oh (the middle of boat), eye (of kite) and ooh (of
-// moon). A line writes each as that word (Puh, eye.), and the voice says it; no new sound is made, so nothing new waits for Mikey's ear.
+// moon), and since pass QV ay (of cake) and ee (of feet). A line writes each as that word (Puh, eye.), and the voice says it; no new sound is made, so nothing new waits for Mikey's ear.
 // For the recordings each is sent in the phonetic alphabet with its goal, as the voice's own huh and shh are (VOICE_SOUNDS), but only
 // where a line sets it off beside a speech sound in a run of a word's sounds (Buh, oh, tuh; the audio ledger reads it so), never an
 // exclamation (Oh, look!). Claude's design, recorded in RULES-AUDIT section 4.
-export const VOWEL_WORDS = { oh: { ipa: '/oʊ/', short: 'the long o of boat, said like the word oh', goal: 'saying just the middle sound of boat, a long, round oh' }, eye: { ipa: '/aɪ/', short: 'the long i of kite, said like the word eye', goal: 'saying just the middle sound of kite, a long eye that glides' }, ooh: { ipa: '/uː/', short: 'the long oo of moon, said like the word ooh', goal: 'saying just the middle sound of moon, a long, round ooh' } };
+export const VOWEL_WORDS = { oh: { ipa: '/oʊ/', short: 'the long o of boat, said like the word oh', goal: 'saying just the middle sound of boat, a long, round oh' }, eye: { ipa: '/aɪ/', short: 'the long i of kite, said like the word eye', goal: 'saying just the middle sound of kite, a long eye that glides' }, ooh: { ipa: '/uː/', short: 'the long oo of moon, said like the word ooh', goal: 'saying just the middle sound of moon, a long, round ooh' },
+  // Since pass QV (grade 1's long vowels: Rrr, ay, nnn), the two that were left as words, so a recording could say ay as eye.
+  ay: { ipa: '/eɪ/', short: 'the long a of cake, said like the name of the letter A', goal: 'saying just the middle sound of cake, a long, gliding ay' }, ee: { ipa: '/iː/', short: 'the long e of feet, said like the name of the letter E', goal: 'saying just the middle sound of feet, a long, smiling ee' } };
 // A run of a word's sounds (pass NC): a long vowel word set off by a comma or an and right after one of the app's sounds or the voice's
 // shh (Sss, oh, puh; shh and ooh), so the sentence says a word's sounds one by one. Hissed sounds there are one breath (onceInRun).
 export function namesWordSounds(sentence) {

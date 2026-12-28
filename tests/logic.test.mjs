@@ -41692,7 +41692,7 @@ const low2 = (s) => String(s).toLowerCase().replace(/[.!?]$/, '');
 // dose would repeat a question, or when a child who knows only a trick would pass. Beside every check a mistake is planted that it must catch.
 // A bank whose best trick is over the common line, with its own line near its reading and why.
 const QVS1T_BOUND = { 'qvs1-book-guess longest': 0.55 };   // two better guesses share each title, and the longer one is right when its page is read, half the time
-const QVS1T_MODS = { 'problem-and-fix': { codes: ['1.8C'], cc: ['RL.1.3'], paint: 'P477', page: 'D515' }, 'why-they-did-it': { codes: ['1.8B', '1.6F'], cc: ['RL.1.3', 'RL.1.1'], paint: 'P478', page: 'D516' }, 'guess-check-change': { codes: ['1.6C'], cc: ['RL.1.5'], paint: 'P479', page: 'D517' }, 'what-it-teaches': { codes: ['1.8A'], cc: ['RL.1.2'], paint: 'P480', page: 'D518' } };
+const QVS1T_MODS = { 'problem-and-fix': { codes: ['1.8C'], cc: ['RL.1.3'], paint: 'P476', page: 'D515' }, 'why-they-did-it': { codes: ['1.8B', '1.6F'], cc: ['RL.1.3', 'RL.1.1'], paint: 'P477', page: 'D516' }, 'guess-check-change': { codes: ['1.6C'], cc: ['RL.1.5'], paint: 'P478', page: 'D517' }, 'what-it-teaches': { codes: ['1.8A'], cc: ['RL.1.2'], paint: 'P479', page: 'D518' } };
 const QVS1T_SHE = ['Monique', 'Tatiana', 'Noelani', 'Keisha', 'Parveen', 'Eloise', 'Shanice', 'Cheyenne', 'Ayumi', 'Loretta']; const QVS1T_HE = ['Dominic', 'Ignacio', 'Raymond', 'Malcolm', 'Hiroshi', 'Kwabena', 'Vihaan', 'Armando', 'Santino', 'Terrence'];
 // What came of a try: worse, a little better, or the same as before.
 const QVS1T_SIZE = { b: /farther back|sank deeper|got tighter|got stuck, too|got wider|more sour|cried louder|two more squirrels|hole got bigger|a lot more ants/, s: /halfway|a little|came a little loose|got lighter|less sour|more softly|only a few|more slowly|half of it|a tiny bit|one corner stayed up|only a crack/, m: /did not go in|fell right over again|did not move at all|went flat again|fell when|slid right down again|fell right off again|squeaked just the same|sank, too|blew it open again/ };
@@ -41779,6 +41779,86 @@ const qvs1tFault = (g, q) => { const words = [q.story, q.prompt, ...q.choices, q
   const badCites = MODS.flatMap((id) => cited(id, L.getModule(id).sources.join(' '))); ok('the four lessons cite their expectations by their own words, in part, with the plan, the earmarks, a painting and a coloring page beside them, and their children\'s names are no other lesson\'s (pass QV, qvs1t; a word of a citation changed planted)', badCites.length === 0 && artBad.length === 0 && mine.length >= 4 && a > 0 && b > a && c > 0 && d > c && twice.length === 0 && cited('problem-and-fix', L.getModule('problem-and-fix').sources.join(' ').replace('resolution', 'end')).length === 1, JSON.stringify([badCites, artBad, twice]));
 })(); }
 // END qvs1t
+// Grade 1's first three writing lessons hold their rules (pass QV, joiner JV3, since engineer W1 left no block; qvw1t). In plain terms: each question
+// is answered again from its words alone, with lists of nouns, verbs and adjectives typed here and never the lessons' tables; the block fails when the
+// two disagree, when a second choice fits, when a wrong tap has no reason, when a reason gives the answer away, when a triple dose repeats a question, or
+// when a child who always taps the first, the longest or the same tile would pass. A mistake is planted beside each check.
+{ await (async () => {
+  const MODS = { 'naming-words': { codes: ['1.11D.iii'], cc: ['L.1.1.B', 'L.1.2.A'], paint: 'P473', page: 'D512' }, 'doing-words': { codes: ['1.11D.i', '1.11D.ii'], cc: ['L.1.1.C', 'L.1.1.E'], paint: 'P474', page: 'D513' }, 'telling-more-words': { codes: ['1.11D.iv'], cc: ['L.1.1.F', 'L.1.1.H'], paint: 'P475', page: 'D514' } };
+  const set = (s) => new Set(s.split(' '));
+  const WHO = set('farmer teacher baker pilot swimmer librarian camper artist girl boy twins puppy kitten bird goose cat dog baby'); const WHERE = set('farm school bakery airport pool library forest room'); const WHAT = set('tractor desk bread plane towel book tent horse sock soup bus duck boots drum hat box');
+  const LIKE = set('tired happy big warm brave tiny old dark new soft wet small quiet long loud red busy tall hungry cold shy sad kind quick little strong sleepy funny muddy salty hot empty');
+  const DID = set('sat sang ran ate waved found stopped hid opened fell laughed went smiled landed slept closed jumped walked swam dug climbed waited helped flew drew came played saw barked got sounds looks stayed lost tastes');
+  const MANY = { foot: 'feet', tooth: 'teeth', goose: 'geese', mouse: 'mice', man: 'men', woman: 'women', child: 'children', hat: 'hats', cup: 'cups', sock: 'socks', kite: 'kites', drum: 'drums', ball: 'balls' };
+  const PAST = { eat: 'ate', come: 'came', give: 'gave', fall: 'fell', make: 'made', take: 'took', swim: 'swam', fly: 'flew', draw: 'drew', write: 'wrote', hide: 'hid', dig: 'dug', sit: 'sat', find: 'found', walk: 'walked', jump: 'jumped', climb: 'climbed', wash: 'washed', play: 'played', help: 'helped', wait: 'waited' };
+  const ONE = ['The bus', 'My sister', 'The cow', 'The goose', 'The child', 'Grandma']; const LOTS = ['The dogs', 'My sisters', 'The children', 'The geese', 'The mice', 'Ben and Sam'];
+  const { COLOR_PAGES } = await import('../src/stories.mjs'); const { CURRICULUM } = await import('../src/curriculum.mjs'); const plan = CURRICULUM.filter((x) => x.grade === '1').flatMap((x) => x.standards || []);
+  const TEKS = readFileSync(new URL('../docs/standards/tea-teks-elar-k-8-2017.txt', import.meta.url), 'utf8').split('\n'); const says = (c) => String((TEKS.find((l) => l.startsWith(`${c}\t`)) || '').split('\t')[1] || '').replace(/(?:;|\.)(?: and)?$/, '');
+  const L_PLAN = (c, mod) => plan.some((r) => r.code === c && r.moduleIds.includes(mod));
+  const bare = (c) => c.replace(/^\w+:/, '');
+  // Every choice that is right, by the question's words alone.
+  const fits = (q) => { const s = (q.story || '').replace(/^Listen\. /, ''); const by = (fn) => q.choices.filter((c) => fn(bare(c))); let m; const g = q.genId;
+    if (g === 'qvw1-name-kind') { m = /names a (person|place|thing)\?$/.exec(q.prompt); return by((w) => ({ person: WHO, place: WHERE, thing: WHAT })[m[1]].has(w)); }
+    if (g === 'qvw1-name-find') return by((w) => s.includes(w) && (WHO.has(w) || WHERE.has(w) || WHAT.has(w)));
+    if (g === 'qvw1-do-find') return by((w) => s.includes(w) && DID.has(w));
+    if (g === 'qvw1-tell-find') return by((w) => s.includes(w) && LIKE.has(w));
+    // A line written right: it is the line heard, it starts big, and the name in it is big once and small once.
+    if (g === 'qvw1-name-own') return by((l) => l.toLowerCase() === s.toLowerCase() && /^[A-Z]/.test(l) && (l.match(/\b(?:Rose|Daisy|Robin|Penny|Poppy)\b/g) || []).length === 1 && !/\b(?:a|A|The|the) (?:Rose|Daisy|Robin|Penny|Poppy)\b/.test(l));
+    if (g === 'qvw1-name-more') { m = /one (\w+)/.exec(s); return by((w) => w === MANY[m[1]]); }
+    // The word heard, with its mark only where a thing comes right after it.
+    if (g === 'qvw1-name-whose') { const line = q.visual.text; const own = /___ (?:bed|hat|cup|map)/.test(line); m = /\b(\w+?)('?s)\b(?= (?:bed|hat|cup|map|ran|sat)|\.)/.exec(s); const heard = [...s.matchAll(/\b(cat|dog|pig|hen|duck|frog|bug|kid)'?s\b/g)][0]; return by((w) => w === heard[1] + (own ? "'s" : 's')); }
+    if (g === 'qvw1-do-who') { const v = /^Here is the end\. (\w+)/.exec(s)[1]; return by((w) => (/s$/.test(v) ? ONE : LOTS).includes(w)); }
+    if (g === 'qvw1-do-when') return by((t) => t.endsWith(/ will /.test(s) ? '.next' : / is \w+ing /.test(s) ? '.now' : '.done') && s.toLowerCase().startsWith(`the ${t.split('.')[1]} `));
+    if (g === 'qvw1-do-day') return by((d) => d === (/ will /.test(s) ? 'Tomorrow' : / are \w+ing /.test(s) ? 'Right now' : 'Yesterday'));
+    if (g === 'qvw1-do-past') { m = /^Every day I (\w+) /.exec(s); return by((w) => w === PAST[m[1]]); }
+    if (g === 'qvw1-do-two') { m = /^What is (\w+) in/.exec(q.prompt); const noun = new RegExp(`\\b(?:the|a|my|that|some|more|green|cold|warm|long) ${m[1]}\\b`, 'i').test(s); return by((c) => c === (noun ? 'A noun' : 'A verb')); }
+    if (g === 'qvw1-tell-which') { m = /the (first|middle|last) /.exec(q.prompt); const three = q.visual.show.split('+').map((t) => t.split('.').slice(2)); const at = ['first', 'middle', 'last'].indexOf(m[1]); return by((w) => three[at].includes(w) && three.filter((t) => t.includes(w)).length === 1); }
+    if (g === 'qvw1-tell-an') { const an = / an\?$/.test(q.prompt); return by((w) => /^[aeiou]/.test(w) === an); }
+    if (g === 'qvw1-tell-same') { m = /^Which (\w+) /.exec(q.prompt); return by((c) => c === (new RegExp(`(?:Then|After lunch,) the ${m[1]} `).test(s) ? 'The same one' : 'Maybe a new one')); }
+    if (g === 'qvw1-tell-about') { m = /what the (\w+) is like/.exec(q.prompt); return by((l) => { const b = new RegExp(`(\\w+) ${m[1]}\\b`, 'i').exec(l); return !!b && !/^(the|a|an)$/i.test(b[1]); }); }
+    return []; };
+  const saysIt = (q, c) => { const a = bare(q.answer).replace(/\.$/, ''); const why = q.whyNot[c].why; return a.length > 2 && !/^jot:/.test(q.answer) && new RegExp(`(?<![\\w'-])${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w'-])`, 'i').test(why); };
+  const wrongIn = (q) => { const out = []; const f = fits(q); if (f.length !== 1 || f[0] !== q.answer) out.push(`fits ${JSON.stringify(f)}`);
+    for (const c of q.choices) if (c !== q.answer) { const e = q.whyNot && q.whyNot[c]; if (!e || !e.name || !/\.$|\?$/.test(e.why || '')) out.push(`no reason ${c}`); else { if (saysIt(q, c) && !/noun|verb|A |same/i.test(q.answer)) out.push(`reason gives it away: ${e.why}`); if (`${e.name} ${e.why}`.split(/\s+/).length > 20) out.push('a long reason'); } }
+    if (!q.explain) out.push('no explanation'); return out; };
+  const bad = []; const pools = {}; const habit = {}; const some = {};
+  for (const [mod, want] of Object.entries(MODS)) { const M = L.getModule(mod);
+    for (const g of M.generators) { const seen = new Set(); const h = { long: 0, short: 0, tile: {}, offered: {}, at: [0, 0, 0] }; const N = 400;
+      for (let i = 1; i <= N; i += 1) { const q = { ...L.generateQuestion(g, i), genId: g }; some[g] = some[g] || q; seen.add(L.questionKey(q)); for (const w of wrongIn(q)) if (bad.length < 12) bad.push(`${g} ${i}: ${w}`);
+        const len = q.choices.map((c) => bare(c).length); const a = q.choices.indexOf(q.answer); h.at[a] += 1; if (len[a] === Math.max(...len) && len.filter((x) => x === len[a]).length === 1) h.long += 1; if (len[a] === Math.min(...len) && len.filter((x) => x === len[a]).length === 1) h.short += 1; }
+      pools[g] = seen.size; habit[g] = [Math.max(...h.at) / N, h.long / N, h.short / N].map((x) => Math.round(x * 100) / 100); }
+    const src = M.lesson.script.map((l) => l.say).join(' '); const cite = M.sources.join(' ');
+    if (M.lesson.script.length < 10 || M.lesson.script.length > 18 || M.lesson.script.some((l) => !l.show)) bad.push(`${mod}: its lines`);
+    for (const c of want.codes) if (!says(c) || !cite.includes(`${c} in part (${says(c)}; this lesson`)) bad.push(`${mod}: ${c} is not in its own words`);
+    for (const c of [...want.codes, ...want.cc]) if (!cite.includes(c) || !L_PLAN(c, mod)) bad.push(`${mod}: ${c} is not cited, or not in the plan`);
+    if (!M.lesson.pictures.some((p) => p.serial === want.paint) || !(COLOR_PAGES[mod] || []).includes(want.page)) bad.push(`${mod}: its painting or its page`);
+    if (!/with a grown-up/.test(M.lesson.script.at(-1).say)) bad.push(`${mod}: no turn`); if (!src) bad.push('no lines'); }
+  ok('Naming words, Doing words and Words that tell more: every question has one right answer by the words alone and a reason for each wrong tap that keeps the answer (400 seeds a bank)', bad.length === 0, bad.join(' | '));
+  const short = Object.entries(pools).filter(([, n]) => n < 15); ok(`the sixteen banks hold enough questions (the fewest ${Math.min(...Object.values(pools))})`, Object.keys(pools).length === 16 && short.length === 0, JSON.stringify(short));
+  const tricks = Object.entries(habit).filter(([g, [at, long, brief]]) => at > (some[g].choices.length === 2 ? 0.58 : 0.42) || (some[g].choices.length > 2 && (long > 0.62 || brief > 0.62))); ok('no place, and no longest or shortest tile, answers one of the sixteen banks', tricks.length === 0, JSON.stringify(tricks));
+  // Plants: a second right answer, a wrong answer, a reason that says the answer, and a reason gone.
+  const q0 = some['qvw1-name-kind']; const other = q0.choices.find((c) => c !== q0.answer); const plants = [wrongIn({ ...q0, answer: other }).length > 0, wrongIn({ ...q0, whyNot: { ...q0.whyNot, [other]: { name: 'That word', why: `is not ${q0.answer}.` } } }).length > 0, wrongIn({ ...q0, whyNot: {} }).length > 0,
+    ...Object.values(some).map((q) => wrongIn({ ...q, answer: q.choices.find((c) => c !== q.answer) }).some((w) => w.startsWith('fits')))];
+  ok('and the check fails on a planted mistake in each of the sixteen banks', plants.every(Boolean), JSON.stringify(plants));
+  // Two lines W1 wrote named more than one right word: a sentence that asks for the noun has one noun in it, and one that asks for the adjective has one.
+  const line = (mod, k) => L.getModule(mod).lesson.script.map((l) => l.say).find((t) => t.includes(k)); const heard = (t) => /Listen to this sentence\. (.+?)\. Which/.exec(t)[1].toLowerCase().split(/\s+/);
+  const nouns = (t) => heard(t).filter((w) => WHO.has(w) || WHERE.has(w) || WHAT.has(w) || w === 'ground' || w === 'blanket'); const likes = (t) => heard(t).filter((w) => LIKE.has(w) || w === 'favorite');
+  ok('the line that asks for the noun has one noun in its sentence, and the line that asks for the adjective has one adjective', nouns(line('naming-words', 'Which word is the noun?')).length === 1 && likes(line('telling-more-words', 'Which word is the adjective?')).length === 1 && nouns('Listen to this sentence. The tired farmer sat on the ground beside the tractor. Which').length === 3 && likes('Listen to this sentence. The sleepy cat sat down on my favorite blanket. Which').length === 2);
+})(); }
+// END qvw1t
+// No sum breaks at a line's end (pass QV, engineer E2's look at a phone, joiner JV3). In plain terms: every line, question, choice and reason of every
+// course read aloud that prints a sum or a comparison (6 + 6 = 12) is split as the screen splits it, by WHOLE_WORD read from ui.jsx, and each sum of up to four
+// numbers must come out inside one kept piece. The old pattern, planted, fails.
+{ await (async () => {
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const WW = new RegExp(/^const WHOLE_WORD = \/(.+)\/;$/m.exec(ui)[1]); const old = /(\S*[Pp]re-K \d+\S*|\S+-\S+)/;
+  const SUM = /(?:\d{1,3}|\?) [+−×÷=<>] (?:\d{1,3}|\?)(?: [+−×÷=<>] (?:\d{1,3}|\?))*/g; const cut = (t, re) => { const kept = String(t).split(re).filter((x, i) => i % 2); return [...String(t).matchAll(SUM)].map((m) => m[0].trim()).filter((m) => (m.match(/[+−×÷=<>]/g) || []).length <= 3 && !kept.some((k) => k.includes(m) && k.length <= 22)); };
+  let sums = 0; let oldCut = 0; const bad = [];
+  for (const c of L.COURSES.filter((x) => x.readAloud)) for (const m of c.modules) { const texts = [...(m.lesson.script || []).map((l) => l.say), ...(m.lesson.paragraphs || []), m.lesson.keyIdea];
+    for (const g of m.generators) for (let i = 1; i <= 12; i += 1) { const q = L.generateQuestion(g, i); texts.push(q.story, q.prompt, q.explain, ...Object.values(q.whyNot || {}).map((e) => e && e.why)); }
+    for (const t of texts.filter(Boolean)) { const n = (String(t).match(SUM) || []).length; if (!n) continue; sums += n; oldCut += cut(t, old).length; for (const x of cut(t, WW)) if (bad.length < 8) bad.push(`${m.id}: ${x}`); } }
+  ok(`no sum or comparison breaks at a line's end in any course read aloud (${sums} read; the old pattern left ${oldCut} free to break)`, bad.length === 0 && sums > 300 && oldCut > 300, bad.join(' | '));
+  const one = (t, re) => cut(t, re).length; ok('and the check reads the sums it was made for', one('Make ten first, so 6 + 6 = 12.', old) === 1 && one('Make ten first, so 6 + 6 = 12.', WW) === 0 && one('What is 12 − 2?', WW) === 0 && one('8 + ? = 13', WW) === 0 && String('pre-K 4 and a grown-up').split(WW).filter((x, i) => i % 2).join('|') === 'pre-K 4|grown-up');
+})(); }
 // Kindergarten's next three lessons on the table of tales hold their rules (pass QU, engineer A3: Ask, Guess, and Find Out, Alike and Not Alike, and
 // I Liked It, Because). In plain terms: this block works out every question's answer a second time from the words a child hears and the
 // picture shown, with its own small lists and never the lessons' tables, and fails when the two disagree, when a second choice also fits,

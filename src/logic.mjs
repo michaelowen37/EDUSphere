@@ -2307,7 +2307,8 @@ export const GAMES = [
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
   { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color' },
-  { id: 'pairs-writing-1', kind: 'pairs', title: 'One or More', pairs: 3, pics: 'one-or-more', young: true, minGrade: '1' },   // Writing Sentences and Stories (pass QV): one foot and two feet are not a pair
+  { id: 'buckets-writing-1', kind: 'buckets', title: 'Naming or Doing', rule: 'naming-doing', young: true, minGrade: '1' },   // Writing Sentences and Stories (pass QV, joiner JV5): a word names, or it says what somebody does
+  { id: 'order-stories-1', kind: 'order', title: 'How a Story Goes', deck: 'stories1', young: true, minGrade: '1' },   // Stories and Books (pass QV, joiner JV5): the problem, what somebody did, and how it ended, put in order
   { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
@@ -2546,6 +2547,8 @@ export const RULE_DECKS = {
   'primary-source': { a: { label: 'Primary sources', items: ['diary', 'letter', 'treaty', 'tax roll', 'photograph', 'poster', 'census', 'deed'] }, b: { label: 'Secondary sources', items: ['textbook', 'biography', 'documentary', 'summary', 'lecture', 'retelling', 'analysis', 'study'] } },
   squares: { a: { label: 'Square numbers', items: numbersWhere((n) => Number.isInteger(Math.sqrt(n)), 1, 144) }, b: { label: 'Not square', items: numbersWhere((n) => !Number.isInteger(Math.sqrt(n)), 2, 99) } },
   halves: { a: { label: 'Equal to one half', items: ['2/4', '3/6', '4/8', '5/10', '6/12', '7/14', '8/16', '10/20'] }, b: { label: 'Not one half', items: ['2/3', '3/4', '1/3', '2/5', '3/5', '5/8', '1/4', '4/6'] } },
+  // Grade 1's own words for them, all words its reading lessons teach by then, each only a name or only a thing to do to a six-year-old (pass QV, JV5).
+  'naming-doing': { a: { label: 'Naming words', items: ['frog', 'pig', 'hen', 'cat', 'kite', 'van', 'bug', 'bed', 'goat', 'mom'] }, b: { label: 'Doing words', items: ['eat', 'sing', 'sit', 'hop', 'dig', 'run', 'jump', 'ask', 'make', 'read'] } },
   'noun-verb': { a: { label: 'Nouns', items: ['dog', 'city', 'river', 'teacher', 'apple', 'bridge', 'pencil', 'garden', 'ocean', 'doctor'] }, b: { label: 'Verbs', items: ['run', 'jump', 'think', 'sing', 'build', 'swim', 'read', 'climb', 'write', 'carry'] } },
   'adjective-adverb': { a: { label: 'Adjectives', items: ['quick', 'tall', 'bright', 'soft', 'angry', 'tiny', 'loud', 'brave', 'cold', 'sweet'] }, b: { label: 'Adverbs', items: ['quickly', 'softly', 'loudly', 'bravely', 'gently', 'slowly', 'rarely', 'boldly', 'calmly', 'sadly'] } },
   living: { a: { label: 'Living things', items: ['tree', 'fish', 'moss', 'ant', 'bird', 'mushroom', 'frog', 'grass', 'snake', 'bee'] }, b: { label: 'Not living', items: ['rock', 'cloud', 'spoon', 'fire', 'river', 'car', 'wind', 'sand', 'chair', 'coin'] } },
@@ -3181,7 +3184,7 @@ export const DEMO_ROUNDS = {
   'spot-arts-k': 500,
   'pairs-first-steps': 500,
   'pairs-writing-k': 500,
-  'pairs-writing-1': 500,
+  'buckets-writing-1': 504, 'order-stories-1': 504,
   'dots-boat': 500,
   'pairs-more': 500,
   'sort-color': 500,
@@ -3626,12 +3629,6 @@ export const PAIR_PICS = {
   'first-steps': {
     pics: ['pic:whale', 'pic:fish', 'pic:turtle', 'pic:frog', 'pic:duck', 'pic:bear', 'pic:fox', 'pic:rabbit', 'pic:cat', 'pic:snail', 'pic:owl', 'pic:bee', 'shape:triangle', 'shape:circle', 'solid:cube', 'solid:sphere', 'solid:cone', 'solid:cylinder'],
     almost: [['pic:fox', 'pic:cat'], ['pic:whale', 'pic:fish']],
-  },
-  // One or More (pass QV, engineer W1), the game of Writing Sentences and Stories: the pictures of Naming words. Two pictures of every board show the
-  // same thing, one of it and more than one, so a child has to look at how many.
-  'one-or-more': {
-    pics: ['jot:many.one.foot', 'jot:many.two.foot', 'jot:many.one.child', 'jot:many.two.child', 'jot:many.one.hat', 'jot:many.two.hat', 'jot:many.two.tooth', 'jot:many.two.goose', 'jot:many.three.mouse', 'jot:many.two.man', 'jot:many.two.woman'],
-    almost: [['jot:many.one.foot', 'jot:many.two.foot'], ['jot:many.one.child', 'jot:many.two.child'], ['jot:many.one.hat', 'jot:many.two.hat']],
   },
   // Little Word Pairs (pass QU, engineer C), the game of Say It, Draw It, Write It: the pictures of Little words, big jobs. Two pictures of every board
   // differ only by one little word (on and in, to and from, under and by, on and by), so a child has to look at where the animal is.
@@ -4741,6 +4738,16 @@ export async function checkLicenseCode(code, now = new Date(), publicJwk = LICEN
   return { ok: true, id: info.id, name: info.name || '', year: info.year || '', until: info.until };
 }
 export const ORDER_DECKS = {
+  // Small stories for grade 1's Stories and Books (pass QV, joiner JV5): somebody has a problem, somebody does something about it, and it is fixed.
+  // Four lines in easy words, and each line can only come after the one before it, so there is one right order.
+  stories1: [
+    { title: 'The kite', steps: ['a girl flies a kite', 'it gets stuck in a tree', 'her dad gets it down', 'she flies it again'] },
+    { title: 'The cut', steps: ['a boy runs too fast', 'he falls and cuts his knee', 'his mom cleans the cut', 'the cut feels better'] },
+    { title: 'The mud', steps: ['a dog jumps in the mud', 'he gets mud on the rug', 'we scrub the rug', 'the rug is clean again'] },
+    { title: 'The bag', steps: ['we fill a bag with apples', 'the bag rips', 'the apples roll away', 'we pick them all up'] },
+    { title: 'The cat', steps: ['the cat runs away', 'we call and call', 'we hear a meow in the shed', 'we take the cat home'] },
+    { title: 'The milk', steps: ['a cup tips over', 'milk runs off the table', 'we wipe it up', 'the table is dry again'] },
+  ],
   processes: [
     { title: 'The water cycle', steps: ['the sun warms the sea', 'water evaporates', 'vapor cools into clouds', 'rain falls', 'rivers carry it back'] },
     { title: 'A frog\'s life', steps: ['an egg in the pond', 'a tadpole', 'a tadpole with legs', 'a small frog', 'a frog that lays eggs'] },
@@ -5994,23 +6001,23 @@ function LETTER_MODULES() { return [
     tagline: 'Little words that are everywhere',
     requires: ['sounding-out'],
     lesson: {
-      paragraphs: ['Some little words, like the, is and to, are in almost every book. When you know them the moment you see them, reading gets easy. Lots of them you can already sound out, like in, it, can, not, get and and.', 'Others have a tricky part, a letter that does not say its usual sound. In was, the letter s says zzz. In of, the letter f says vvv. Sound out what you can, and learn the tricky part by heart.', 'Look at every letter, since little words can look alike. Was and saw have the same letters, and he, she and the all end the same way.'],
-      keyIdea: 'Sound out what you can, and learn the tricky part by heart. Then you know the word the moment you see it.',
+      paragraphs: ['Some little words, like the, is and to, are in almost every book. When you know them the moment you see them, reading gets easy. Lots of them you can already sound out, like in, it, can, not, get and and.', 'Others have one part to learn by heart, a letter that does not say its usual sound. In was, the letter s says zzz. In of, the letter f says vvv. Sound out what you can, and learn that one part by heart.', 'Look at every letter, since little words can look alike. Was and saw have the same letters, and he, she and the all end the same way.'],
+      keyIdea: 'Sound out what you can, and learn the one part that is different by heart. Then you know the word the moment you see it.',
       example: { kind: 'print', text: 'I have a cat', caption: 'This line says, I have a cat. Three of its words are little words you know by sight.' },
       pictures: [{ serial: 'P341', step: 0, alt: 'A girl of about five with black hair in one thick side braid and medium brown skin in a coral-pink sweater, curled up in a big armchair with a large picture book open on her lap, one finger on its page, her aunt sitting on the wide arm of the chair and looking at the page with her, a woman with short curly black hair, round glasses and medium brown skin in a slate-blue shirt, both smiling' }],
       script: [
         { say: 'Some little words are in almost every book. When you know them the moment you see them, reading gets easy!', show: { kind: 'pair', a: { kind: 'icon', name: 'book~cover' }, b: { kind: 'print', text: 'the' } } },
         { say: 'Lots of little words you can sound out. In, it, can, not, get, and. Every letter says the sound you know.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'in it can' }, b: { kind: 'print', text: 'not get and' } } },
-        { say: 'Some words have a tricky part, a letter that does not say its usual sound. This word is was. It ends with the letter s, but you hear zzz.', show: { kind: 'print', text: 'was' } },
-        { say: 'So sound out what you can, and learn the tricky part by heart. Is, his, has and as have the same tricky part, an s that says zzz.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'is his' }, b: { kind: 'print', text: 'has as' } } },
+        { say: 'Some words have one part to learn by heart, a letter that does not say its usual sound. This word is was. It ends with the letter s, but you hear zzz.', show: { kind: 'print', text: 'was' } },
+        { say: 'So sound out what you can, and learn that one part by heart. Is, his, has and as have the same part to learn, an s that says zzz.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'is his' }, b: { kind: 'print', text: 'has as' } } },
         { say: 'This word says of. It ends with the letter f, but you hear vvv. A cup of milk!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'of' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'milk' }] } } },
         { say: 'In go, no and so, the letter o says its own name. In he, she, we, me and be, the letter e says its own name.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'go no so' }, b: { kind: 'print', text: 'he she we me be' } } },
         { say: 'In to and do, the letter o says something else again. We go to bed. What do you see?', show: { kind: 'print', text: 'to do' } },
-        { say: 'The tricky part can be in the middle, too. In what, the letter a says the umbrella sound. In from, the letter o says the umbrella sound.', show: { kind: 'print', text: 'what from' } },
+        { say: 'The part to learn can be in the middle, too. In what, the letter a says the umbrella sound. In from, the letter o says the umbrella sound.', show: { kind: 'print', text: 'what from' } },
         { say: 'This is the word we see most of all, the. And two words are just one letter, I and a.', show: { kind: 'print', text: 'the I a' } },
         { say: 'Here are five more to know by heart. My, you, they, are, have. Look at each one, and say it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'my you they' }, b: { kind: 'print', text: 'are have' } } },
         { say: 'Look at every letter. Which word says was? This one starts with s, so it says saw. The other one starts with w, and it says was.', show: { kind: 'print', text: 'saw was' } },
-        { say: 'Which word can you sound out all the way, can or his? Can! And which word has a tricky part? His, because its s says zzz.', show: { kind: 'print', text: 'can his' } },
+        { say: 'Which word can you sound out all the way, can or his? Can! And which word has a part to learn by heart? His, because its s says zzz.', show: { kind: 'print', text: 'can his' } },
         { say: 'Listen to this line. We can go to bed. Which word is missing? You can read we, go, to and bed, so the missing word is can.', show: { kind: 'print', text: 'we ___ go to bed' } },
         { say: 'Listen. He has a cat. Which line says what you heard? The top line starts with she, so it is the bottom one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'she has a cat' }, b: { kind: 'print', text: 'he has a cat' } } },
         { say: 'How many times do you see the word the? Two times! It can start with a big T or a small t. And watch out for they, which only looks a little like it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The cat and the' }, b: { kind: 'print', text: 'dog are wet. They nap.' } } },
@@ -6033,7 +6040,7 @@ function LETTER_MODULES() { return [
     requires: ['words-by-sight'],
     lesson: {
       paragraphs: ['Reading turns letters into sounds, and spelling turns sounds into letters. Say a word slowly, write a letter for each sound, and keep them in order. Sun has three sounds, so it has three letters, s, u and n.', 'The sound cuh can be written more than one way, and the next letter helps you choose. Before a, o and u, we almost always write the letter c, as in cat. Before e and i, we write the letter k, as in king. At the end of a short word, right after the vowel, we often write both letters, c and k, as in duck.', 'Some words have a part you cannot get by ear, and you learn it by heart. Was sounds like it ends with zzz, but we write the letter s.'],
-      keyIdea: 'Say the word slowly, and write a letter for each sound, in order. Learn the tricky parts by heart.',
+      keyIdea: 'Say the word slowly, and write a letter for each sound, in order. Some words have one part to learn by heart.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'bed' }, b: { kind: 'letters', text: 'b e d' }, caption: 'Bed has three sounds, buh, the elephant sound and duh, so we write three letters.' },
       pictures: [{ serial: 'P342', step: 0, alt: 'A boy of about five with straight light brown hair to his eyebrows and fair freckled skin in a grass-green sweater, sitting at a kitchen table and drawing one long pencil line on a big blank sheet of paper, his older brother sitting beside him and watching, a boy of about twelve with straight light brown hair combed to one side and fair freckled skin in a rust-orange shirt, both smiling' }],
       script: [
@@ -7040,7 +7047,7 @@ function STORIES1_MODULES() { return [
       // starts, so it also says which part a page in between belongs to; and when lots of words share a first letter, the second one puts them in order.
       paragraphs: ['A book about real things has parts that help you find what you want. The **contents page** is near the front. It lists the parts of the book and the page where each one starts.', 'The **glossary** is near the back of some books. It is a short list of words from the book, in ABC order, and it tells what each one means.', 'A dictionary is a whole book of words in ABC order. When words start with the same letter, look at the second letter. The top of a page often shows the first word and the last word on that page.'],
       keyIdea: 'You do not have to turn every page. Use the contents page to find a part, and a glossary or a dictionary to find a word.',
-      pictures: [{ serial: 'P536', alt: 'A boy of about seven with curly red hair and fair freckled skin in a green striped shirt, sitting on a rug and running one finger along a row of a big open book, a gray cat curled up asleep beside him', step: 16 }],
+      pictures: [{ serial: 'P518', alt: 'A boy of about seven with curly red hair and fair freckled skin in a green striped shirt, sitting on a rug and running one finger along a row of a big open book, a gray cat curled up asleep beside him', step: 16 }],
       example: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14', caption: 'The part about crabs starts on page 7.' },
       script: [
         { say: 'You have a big book about animals, and you want the part about ducks. Do you have to turn every page? No! Some parts of a book are made for finding things.', show: { kind: 'icon', name: 'book~duck-front' } },
@@ -7048,8 +7055,8 @@ function STORIES1_MODULES() { return [
         { say: 'We want to read about ducks. Which page do we turn to? Find the word on the list, and slide your finger across. Page 11!', show: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14', ring: 2 } },
         { say: 'Then look for that number on the pages. Lots of books have it at the bottom. Here is page 11, so this is the place.', show: { kind: 'finder', show: 'number|11' } },
         { say: 'Here is a puzzle. The book is open at page 9, and there is no 9 on the list. Which part are we in? Crabs starts on page 7, and ducks does not start until page 11. So page 9 is still about crabs!', show: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14', ring: 1 } },
-        { say: 'Near the back, some books have a glossary. It is a short list of words from the book, in ABC order, and it tells what each word means.', show: { kind: 'finder', show: "glossary|cub=a young bear or lion|den=a wild animal's home|gill=the part a fish breathes with" } },
-        { say: 'What does the word den mean? Find it on the page, and read the line under it. It says, a wild animal\'s home.', show: { kind: 'finder', show: "glossary|cub=a young bear or lion|den=a wild animal's home|gill=the part a fish breathes with", ring: 1 } },
+        { say: 'Near the back, some books have a glossary. It is a short list of words from the book, in ABC order, and it tells what each word means.', show: { kind: 'finder', show: "glossary|cub=a young bear, lion or fox|den=a wild animal's hidden home|gill=the part a fish breathes with" } },
+        { say: 'What does the word den mean? Find it on the page, and read the line under it. It says, a wild animal\'s home.', show: { kind: 'finder', show: "glossary|cub=a young bear, lion or fox|den=a wild animal's hidden home|gill=the part a fish breathes with", ring: 1 } },
         { say: 'Now we want to find out who wrote the book. Which part of the book do we open? Not the contents page, and not the glossary. The title page has the names of the people who made the book.', show: { kind: 'icon', name: 'book~duck-title' } },
         { say: 'A dictionary is a whole book of words in ABC order. The first letter gets you close. But lots of words start with the letter B! What do you do then?', show: { kind: 'print', text: 'bus   bat   bed' } },
         { say: 'Look at the second letter. These have U, A and E. A comes first, then E, and then U. So in ABC order it goes bat, bed, bus.', show: { kind: 'print', text: 'bat   bed   bus' } },
@@ -7058,7 +7065,7 @@ function STORIES1_MODULES() { return [
         { say: 'Which word is on this page, too, cat, cot or cut? Chin has H second, and crab has R. A is too soon, and U is too late. O comes between H and R, so it is cot!', show: { kind: 'pair', stack: true, a: { kind: 'finder', show: 'dictionary|chin|crab' }, b: { kind: 'print', text: 'cat   cot   cut' } } },
         { say: 'A dictionary on a tablet has no pages to turn. Ask a grown-up first. Then type the first letters of your word, and tap it on the list.', show: { kind: 'icon', name: 'tablet' } },
         { say: 'Your turn. You want to know what the word fang means, and the book has a contents page and a glossary. Which one do you open?', show: { kind: 'icon', name: 'book~duck-story' }, voices: [['Which one do you open?', 'ask', 'turn']] },
-        { say: 'Did you say the glossary? Good! It tells you what words mean. A fang is a long, sharp tooth.', show: { kind: 'finder', show: "glossary|den=a wild animal's home|fang=a long, sharp tooth|gill=the part a fish breathes with", ring: 1 } },
+        { say: 'Did you say the glossary? Good! It tells you what words mean. A fang is a long, sharp tooth.', show: { kind: 'finder', show: "glossary|den=a wild animal's hidden home|fang=a long, sharp tooth|gill=the part a fish breathes with", ring: 1 } },
         { say: 'Now find a real book about animals with a grown-up. Does it have a contents page? Pick one part, and go right to it. Then look up a new word together in a dictionary.', show: { kind: 'icon', name: 'book~duck-front' } },
       ],
     },
@@ -20838,7 +20845,7 @@ function GRADE1_MATH_MODULES() { return [
       paragraphs: ['A penny is worth 1 cent, a nickel 5, a dime 10 and a quarter 25. To write that a dime is worth ten cents, write the number and then the **cent sign**, 10¢. The sign says what the ten is counting.', 'Coins trade for one another. Five pennies are five cents, and so is one nickel. Two nickels are ten cents, and so is one dime. Two dimes and one nickel are twenty-five cents, and so is one quarter.', 'A trade is **fair** when both sides are worth the same number of cents. The number of coins does not matter, and the size of the coins does not matter. Count the cents.'],
       keyIdea: 'A trade is fair when both sides are worth the same number of cents. Count the cents, not the coins.',
       example: { kind: 'cents', show: 'ddn~q', caption: 'Two dimes and one nickel are twenty-five cents. One quarter is twenty-five cents too, so the trade is fair.' },
-      pictures: [{ serial: 'P518', alt: 'A girl with a long black braid and brown skin in a green striped shirt, at a kitchen table with her grandma, sliding two nickels across the table while her grandma holds out one dime', step: 7 }],
+      pictures: [{ serial: 'P503', alt: 'A girl with a long black braid and brown skin in a green striped shirt, at a kitchen table with her grandma, sliding two nickels across the table while her grandma holds out one dime', step: 7 }],
       script: [
         { say: 'You know these four coins. A penny is worth one cent, a nickel is worth five, a dime is worth ten, and a quarter is worth twenty-five.', show: { kind: 'cents', show: 'tag.pndq' } },
         { say: 'Turn a coin over, and its back can help you. Most nickels show a house with a round top. Most dimes show a torch.', show: { kind: 'cents', show: 'nd' } },
@@ -20873,7 +20880,7 @@ function GRADE1_MATH_MODULES() { return [
       paragraphs: ['When the coins are all one kind, count with one jump. Count dimes by tens and nickels by fives. Slide pennies two at a time, and count them by twos. Four dimes are forty cents, and six nickels are thirty cents.', 'When the coins are mixed up, put them in order first, dimes, then nickels, then pennies. Any order gives the same answer, but this one is the easiest to count.', 'Then change your jump when the coin changes. Two dimes, one nickel and two pennies are ten, twenty, twenty-five, twenty-six, twenty-seven. That is twenty-seven cents.'],
       keyIdea: 'Start with the dimes, then the nickels, then the pennies. When the coin changes, change your jump.',
       example: { kind: 'cents', show: 'count.ddnpp', caption: 'Ten, twenty, twenty-five, twenty-six, twenty-seven. These coins are worth twenty-seven cents.' },
-      pictures: [{ serial: 'P519', alt: 'A boy with curly light brown hair and tan skin in a yellow shirt, kneeling on a rug beside a tipped-over jar and lining up three dimes, a nickel and two pennies in a row', step: 5 }],
+      pictures: [{ serial: 'P504', alt: 'A boy with curly light brown hair and tan skin in a yellow shirt, kneeling on a rug beside a tipped-over jar and lining up three dimes, a nickel and two pennies in a row', step: 5 }],
       script: [
         { say: 'Anselmo has four dimes. A dime is worth ten cents, so count by tens. Ten, twenty, thirty, forty. How much are these coins worth? Forty cents!', show: { kind: 'cents', show: 'count.dddd' } },
         { say: 'These are nickels. A nickel is worth five cents, so count by fives. Five, ten, fifteen, twenty, twenty-five, thirty. Thirty cents!', show: { kind: 'cents', show: 'count.nnnnnn' } },
@@ -21212,7 +21219,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Octavio makes ten too, then adds all 5 and gets 15. Whose way is right? Only Evangeline has it right, because 2 of the 5 went to make the ten. Next time, maybe only Octavio has it right, or they are both right!', show: { kind: 'bundle', show: 'frames.g8o2.d2o3' } },
         { say: 'Now you try, with a grown-up. Make up a tiny movie about people at dinner, with a plate and a spoon for each one. Do some people come, or do some go? Say the number sentence that tells it.', show: { kind: 'pair', a: { kind: 'icon', name: 'plate' }, b: { kind: 'icon', name: 'spoon' } } },
       ],
-      pictures: [{ serial: 'P506', alt: 'A boy with curly dark brown hair and tan skin in a striped green shirt, holding out both hands as his grandpa pours a few seashells into them on a sunny beach', step: 4 }],
+      pictures: [{ serial: 'P500', alt: 'A boy with curly dark brown hair and tan skin in a striped green shirt, holding out both hands as his grandpa pours a few seashells into them on a sunny beach', step: 4 }],
     },
     sources: ['Aligned with Texas TEKS 1.3B in part (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3; this lesson teaches joining and separating with dots and number sentences, and leaves out comparing, which How many more? teaches, and using objects), 1.3E in part (explain strategies used to solve addition and subtraction problems up to 20 using spoken words, objects, pictorial models, and number sentences; this lesson teaches judging whose way is right, and leaves out hearing the child explain), 1.3F in part (generate and solve problem situations when given a number sentence involving addition or subtraction of numbers within 20; this lesson teaches choosing each part of a story for a number sentence, and leaves out a story in the child\'s own words, which its turn with a grown-up asks for) and 1.5D in part (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences; this lesson teaches dots and number sentences for a story, and leaves out models a child can hold), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.A.1 in part (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions; this lesson teaches adding to and taking from, and leaves out comparing, which How many more? teaches, and putting together and taking apart two groups that are both there at once).'],
     generators: ['qve8-tells', 'qve8-mystery', 'qve8-picture', 'qve8-fits', 'qve8-build', 'qve8-whose-way'],
@@ -21248,7 +21255,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'What if every dot has a partner? Then nobody has more. They have the same number, and the gap is zero.', show: { kind: 'bundle', show: 'twins.7.7' } },
         { say: 'Now you try, with a grown-up. Each of you grabs a handful of spoons, and you line them up in pairs. Say it both ways, how many more, and how many fewer.', show: { kind: 'icon', name: 'spoon' } },
       ],
-      pictures: [{ serial: 'P507', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, and a boy with curly dark brown hair and tan skin in a striped green shirt, laying acorns side by side in two rows on a park bench', step: 0 }],
+      pictures: [{ serial: 'P501', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, and a boy with curly dark brown hair and tan skin in a striped green shirt, laying acorns side by side in two rows on a park bench', step: 0 }],
     },
     sources: ['Aligned with Texas TEKS 1.3B in part (use objects and pictorial models to solve word problems involving joining, separating, and comparing sets within 20 and unknowns as any one of the terms in the problem such as 2 + 4 = [ ]; 3 + [ ] = 7; and 5 = [ ] - 3; this lesson teaches comparing with matched dots and with bars, the unknown the gap, the bigger number or the smaller one, and leaves out joining and separating, which Number sentences and stories teaches, and using objects) and 1.5D in part (represent word problems involving addition and subtraction of whole numbers up to 20 using concrete and pictorial models and number sentences; this lesson teaches bars and number sentences for a comparing story, and leaves out models a child can hold), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.A.1 in part (use addition and subtraction within 20 to solve word problems involving situations of adding to, taking from, putting together, taking apart, and comparing, with unknowns in all positions; this lesson teaches comparing, and leaves out the others).'],
     generators: ['qve8-gap', 'qve8-more-word', 'qve8-fewer-word', 'qve8-who', 'qve8-two-ways', 'qve8-gap-picture'],
@@ -21285,7 +21292,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Big numbers work the same way. What is 68 + 4? Jump 2 and land on 70. Two are left, so jump 2 more. That is 72.', show: { kind: 'bundle', show: 'jump.68.2.2' } },
         { say: 'Now you try, with a grown-up. Your grown-up says a number, like 47, and a small number, like 6. Say the next ten. Then say how many are left.', show: { kind: 'bundle', show: 'fill.47.0' } },
       ],
-      pictures: [{ serial: 'P508', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, putting an egg into the last empty place of an egg tray in a farm kitchen, three more eggs in a small basket, her uncle bringing in an empty tray', step: 2 }],
+      pictures: [{ serial: 'P502', alt: 'A girl with long wavy red hair and light skin with freckles in a yellow sweater, putting an egg into the last empty place of an egg tray in a farm kitchen, three more eggs in a small basket, her uncle bringing in an empty tray', step: 2 }],
     },
     sources: ['Aligned with Common Core 1.NBT.C.4 in part (add within 100, including adding a two-digit number and a one-digit number, and adding a two-digit number and a multiple of 10; this lesson teaches a two-digit number and a one-digit number, with a new ten made and without one, and leaves out a multiple of 10, which Ten more, ten less teaches, a written method, and hearing the child explain the reasoning).'],
     generators: ['qve8-to-ten', 'qve8-left', 'qve8-sum', 'qve8-lands', 'qve8-row-picture', 'qve8-little-fact'],
@@ -22111,7 +22118,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['A team can have three letters. The letters T, C and H together say just the chair sound, as in catch. The letters D, G and E together say juh, as in badge. Both teams wait for the end of a word, right after a short vowel.', 'Three letters side by side are not always a team. In string, splash and scrub, each of the first three letters keeps a sound of its own. Say all three.', 'Match has five letters and only three sounds. Split has five letters and five sounds.'],
       keyIdea: 'The letters T, C and H say one sound together, and so do D, G and E. The first three letters of string, splash and scrub say three.',
-      pictures: [{ serial: 'P522', alt: 'A brown hen standing on top of a tall white fridge in a sunny kitchen, looking down with her head tipped to one side', step: 16 }],
+      pictures: [{ serial: 'P505', alt: 'A brown hen standing on top of a tall white fridge in a sunny kitchen, looking down with her head tipped to one side', step: 16 }],
       example: { kind: 'letters', text: 'match split', caption: 'Match ends with three letters that say one sound. Split starts with three letters that say three sounds.' },
       script: [
         { say: 'A team can have three letters! The letters T, C and H work together, and they say just the chair sound. Cuh, the apple sound, the chair sound. Catch!', show: { kind: 'pair', a: { kind: 'icon', name: 'catch' }, b: { kind: 'letters', text: 'catch', highlight: 'tch' } } },
@@ -22219,7 +22226,7 @@ function GRADE1_READING_MODULES() { return [
       // New in pass QV (engineer r2; g1b.md's lesson 11): the first vowel teams. The new idea is where a team stands: the letters A and I inside a word, and
       // A and Y at its end. The rule is said with often, and three words that break it (bread, head, said) are shown on a line.
       prose: true,
-      paragraphs: ['Sometimes two letters side by side make one vowel sound. They are called a **vowel team**. The letters A and I often say the name of the letter A, as in rain. The letters A and Y say it, too, as in tray.', 'How do you know which one to use? Look at where it stands. Our words almost never end with the letter I, so A and I stay inside a word, and A and Y take the end.', 'Two of the letter E, as in tree, say the name of the letter E, and so do the letters E and A in leaf. A few words, such as bread, head and said, break the rule. Try the name first, and if it does not make a word you know, try a short sound.'],
+      paragraphs: ['Sometimes two letters side by side make one vowel sound. They are called a **vowel team**. The letters A and I often say the name of the letter A, as in rain. The letters A and Y say it, too, as in tray.', 'How do you know which one to use? Look at where it stands. Our words almost never end with the letter I, so A and I stay inside a word, and A and Y take the end.', 'Two of the letter E, as in tree, say the name of the letter E, and so do the letters E and A in leaf. A few words, such as bread, head and said, do not do this. Try the name first, and if it does not make a word you know, try a short sound.'],
       keyIdea: 'Two vowels side by side often say one name. Use A and I inside a word, and A and Y at the end.',
       pictures: [{ serial: 'P471', alt: 'A gray seal riding on top of a small red toy train that rolls along a track through green grass', step: 17 }],
       example: { kind: 'letters', text: 'rain tray', caption: 'Rain has its team inside the word. Tray has its team at the end.' },
@@ -22238,7 +22245,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Read each word. In which one do you hear the name of the letter E? The first one says main, and the next one says men. The last one says mean, and that is the one.', show: { kind: 'print', text: 'main   men   mean' } },
         { say: 'Which word goes with this picture? The first one says well, and the next one says whale. The last one has two of the letter E, and it says wheel.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'wheel' }, b: { kind: 'print', text: 'well   whale   wheel' } } },
         { say: 'Read this word, and find its picture. Fff, ee, tuh. Is it the leaf, the feet or the seal? It is the feet.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'feet' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'leaf' }, { kind: 'icon', name: 'feet' }, { kind: 'icon', name: 'seal' }] } } },
-        { say: 'A few words break the rule. In bread, head and said, the team says the elephant sound. When the name does not make a word you know, try a short sound.', show: { kind: 'print', text: 'bread   head   said' } },
+        { say: 'A few words do not do this. In bread, head and said, the team says the elephant sound. When the name does not make a word you know, try a short sound.', show: { kind: 'print', text: 'bread   head   said' } },
         { say: 'Now read a line. A snail on a leaf. A bee can sit on a leaf, too, so read every word.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a snail on a leaf' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'snail~on-leaf' }, { kind: 'icon', name: 'bee~on-leaf' }] } } },
         { say: 'Your turn. Read this line, and see it in your mind.', show: { kind: 'print', text: 'a seal on a train' } },
         { say: 'Did you see a seal on a train? With a grown-up, hunt for vowel teams in a book. Point to both letters, and say one sound.', show: { kind: 'icon', name: 'seal~on-train' } },
@@ -22293,7 +22300,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Some vowel sounds slide. Say oy, and feel your mouth move from one shape to another. The letters O and I say that sound inside a word, as in coin, and the letters O and Y say it at the end, as in boy.', 'The letters O and U say another sliding sound, ow, as in house. The letters O and W can say it, too, as in cow. In snow, though, the letters O and W say the name of the letter O.', 'So how do you read a new word with O and W in it? Try both sounds, and keep the one that makes a word you know.'],
       keyIdea: 'The letters O and I, or O and Y, say the vowel sound in boy. The letters O and U say the vowel sound in cow. The letters O and W have two sounds, so try both.',
-      pictures: [{ serial: 'P523', alt: 'A black and white cow lying on top of a big puffy white cloud in a clear blue sky, chewing happily, green hills far below', step: 16 }],
+      pictures: [{ serial: 'P506', alt: 'A black and white cow lying on top of a big puffy white cloud in a clear blue sky, chewing happily, green hills far below', step: 16 }],
       example: { kind: 'letters', text: 'coin house cow', caption: 'Coin has the vowel sound in boy. House and cow have the other sliding sound, ow.' },
       script: [
         { say: 'Say ooh, and hold it. Your mouth stays still. Now say oy. Did you feel your mouth move? Some vowel sounds slide!', show: { kind: 'letters', text: 'boy', highlight: 'oy' } },
@@ -22329,7 +22336,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Two of the letter O can say ooh, as in moon. They can also say the short sound in book. The letters look just the same, so try both sounds, and keep the one that makes a word you know.', 'The letters E and W can say ooh, too, as in chew. They mostly stand at the end of a word.', 'The letters A and W say aw, as in saw. You find them at the end of claw and inside hawk.'],
       keyIdea: 'Two of the letter O have two sounds, one in moon and one in book. The letters E and W say the sound in moon, and the letters A and W say the sound in saw.',
-      pictures: [{ serial: 'P524', alt: 'A brown hawk perched on the tip of a glowing yellow crescent moon in a deep blue night sky with a few stars', step: 16 }],
+      pictures: [{ serial: 'P507', alt: 'A brown hawk perched on the tip of a glowing yellow crescent moon in a deep blue night sky with a few stars', step: 16 }],
       example: { kind: 'letters', text: 'moon book saw', caption: 'Moon and book have the same two letters in the middle, and two sounds. Saw has a sound of its own.' },
       script: [
         { say: 'Here are two of the letter O, side by side. In moon, they say ooh. Mmm, ooh, nnn. Moon!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moon' }, b: { kind: 'letters', text: 'moon', highlight: 'oo' } } },
@@ -22365,7 +22372,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['The letter r changes the vowel that stands right before it. Cat has the apple sound. Put the letter r after its vowel, and it turns into cart, with a new sound.', 'The letters A and R say the vowel sound in car. The letters O and R say or, as in corn.', 'The letters E and R, I and R, and U and R all say er, as in fern, bird and nurse. You cannot hear which one a word has, so you learn it by reading the word many times.'],
       keyIdea: 'When the letter r stands right after a vowel, the two make a new sound together, as in car, corn and bird.',
-      pictures: [{ serial: 'P525', alt: 'A brown horse sitting carefully on the roof of a small red car parked on a country road, green fields around it', step: 17 }],
+      pictures: [{ serial: 'P508', alt: 'A brown horse sitting carefully on the roof of a small red car parked on a country road, green fields around it', step: 17 }],
       example: { kind: 'letters', text: 'cat cart', caption: 'Cat has the apple sound. Cart has the vowel sound in car.' },
       script: [
         { say: 'This is a cat. Put the letter r after its vowel, and the word says cart. The apple sound is gone!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'cart' }] }, b: { kind: 'print', text: 'cat   cart' } } },
@@ -22402,7 +22409,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Some long words are two little words side by side, with no space between them. Cup and cake make cupcake. Find the first little word, read it, and then read the one that is left.', 'Some words only look that way. A car and a pet are hiding in carpet, but a carpet is not a car or a pet. Ask if both little words help tell what it is.', 'People also squeeze two words together. Can not turns into can\'t, and it is turns into it\'s. The tiny mark is an **apostrophe**, and it stands where letters were left out.'],
       keyIdea: 'A long word can be two little words joined. An apostrophe shows where letters were left out.',
-      pictures: [{ serial: 'P526', alt: 'A girl of about six with a short black bob and light brown skin in a yellow raincoat, a blue backpack on her back, holding her uncle\'s hand on a wet path and pointing to a red mailbox', step: 17 }],
+      pictures: [{ serial: 'P509', alt: 'A girl of about six with a short black bob and light brown skin in a yellow raincoat, a blue backpack on her back, holding her uncle\'s hand on a wet path and pointing to a red mailbox', step: 17 }],
       example: { kind: 'print', text: 'sun   set   sunset', caption: 'Sun and set are two words. Sunset is both of them in one.' },
       script: [
         { say: 'Here is a cup, and here is a cake. Put the two words side by side, with no space between them, and you get cupcake!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'cake' }] }, b: { kind: 'icon', name: 'cupcake' } } },
@@ -22439,7 +22446,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['The letter S at the end of a word can mean more than one. One ship, three ships. Read all the way to the end, because one small letter changes the picture in your mind.', 'After a hiss, a shh or the chair sound, an S alone would get lost. So the ending is E and S, and it adds a beat. Fox has one beat, and foxes has two.', 'Cakes ends with E and S as well, but cake had its E all along. Only the S is new.'],
       keyIdea: 'S at the end can mean more than one. After a hiss, a shh or the chair sound, the ending is E and S, and it is a beat of its own.',
-      pictures: [{ serial: 'P527', alt: 'Three small red foxes sitting in three plain cardboard boxes in a row on a grassy hill, one fox in each box, their ears and noses poking out', step: 15 }],
+      pictures: [{ serial: 'P510', alt: 'Three small red foxes sitting in three plain cardboard boxes in a row on a grassy hill, one fox in each box, their ears and noses poking out', step: 15 }],
       example: { kind: 'print', text: 'one fox   three foxes', caption: 'Fox ends with a hiss, so it takes E and S.' },
       script: [
         { say: 'Here is one ship, and here are three ships. The letter S at the end of a word can mean more than one.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ship' }, { kind: 'icon', name: 'ship~three' }] } },
@@ -22474,7 +22481,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['An ending can tell you when. Painting means somebody is still doing it, and painted means it is over.', 'The ending E and D has three sounds. It says tuh in jumped and duh in played, and in wanted it is a new beat. It is a beat only after tuh or duh.', 'Sled ends with E and D, too, but take them off and no word is left. An ending comes off, and a word you know stays behind.'],
       keyIdea: 'The ending I, N and G means it is still going on. The ending E and D means it is over.',
-      pictures: [{ serial: 'P528', alt: 'A boy of about six with short curly red hair and freckled fair skin in a green sweater, up on one foot in the middle of a hop on a living room rug, his grandma in a purple cardigan clapping beside him', step: 15 }],
+      pictures: [{ serial: 'P511', alt: 'A boy of about six with short curly red hair and freckled fair skin in a green sweater, up on one foot in the middle of a hop on a living room rug, his grandma in a purple cardigan clapping beside him', step: 15 }],
       example: { kind: 'print', text: 'paint   painting   painted', caption: 'Paint has no ending. Painting is going on, and painted is over.' },
       script: [
         { say: 'Look, the duck is painting a fence! The letters I, N and G are the ending, and they mean it is still going on.', show: { kind: 'jot', show: 'when.duck.paint.now' } },
@@ -22509,7 +22516,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Every beat in a word has a vowel sound. Rabbit has two beats, and it has two vowel sounds, one for each.', 'To read a longer word, find the vowels first. Then read one beat, read the next one, and put them together. Bas, ket, basket.', 'Count sounds, not letters. Boat has two vowel letters and one beat, because the letters O and A are a team. Kite has one beat, because its e is silent.'],
       keyIdea: 'Every beat has one vowel sound. Find the vowels, and read one beat at a time.',
-      pictures: [{ serial: 'P529', alt: 'A big round orange pumpkin on a hay bale in a garden with one large shiny blue button resting on top of it, a brown rabbit beside the bale looking up', step: 17 }],
+      pictures: [{ serial: 'P512', alt: 'A big round orange pumpkin on a hay bale in a garden with one large shiny blue button resting on top of it, a brown rabbit beside the bale looking up', step: 17 }],
       example: { kind: 'print', text: 'rab   bit   rabbit', caption: 'Two vowel sounds, so rabbit has two beats.' },
       script: [
         { say: 'This is a rabbit. Say it, and clap the beats. Rabbit has two!', show: { kind: 'icon', name: 'rabbit' } },
@@ -22546,7 +22553,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Some little words are on nearly every page. The first few times, you sound them out. Soon you know each one the moment you see it.', 'Look at every letter, since then, than and them are only one letter apart. Than puts two things side by side. Then tells what comes next.', 'When you are not sure of a word, read the whole line. The right word makes the line say something.'],
       keyIdea: 'Sound it out a few times, look at every letter, and soon you know the word the moment you see it.',
-      pictures: [{ serial: 'P530', alt: 'A boy of about six with short straight black hair and light brown skin, in a green and white striped shirt, lying on his tummy on a round blue rug and turning a page of a big picture book, his eyes wide', step: 0 }],
+      pictures: [{ serial: 'P513', alt: 'A boy of about six with short straight black hair and light brown skin, in a green and white striped shirt, lying on his tummy on a round blue rug and turning a page of a big picture book, his eyes wide', step: 0 }],
       example: { kind: 'letters', text: 'We ran, and then we sat.', caption: 'Then tells what comes next.' },
       script: [
         { say: 'Open any book, and some little words are on nearly every page. Know them quickly, and you can think about the story!', show: { kind: 'pair', a: { kind: 'icon', name: 'book~cover' }, b: { kind: 'print', text: 'that' } } },
@@ -22572,21 +22579,21 @@ function GRADE1_READING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.2B.vi in part (identifying and reading at least 100 high-frequency words from a research-based list; this lesson teaches 25 of them, found by their print and read inside a line, and leaves out the child reading them out loud, which the app cannot hear) and 1.2C.iv in part (spelling high-frequency words from a research-based list; this lesson asks for the one letter missing from a word, and leaves out writing the word), and Common Core RF.1.3.g in part (recognize and read grade-appropriate irregularly spelled words; this lesson teaches or and for, whose letters O and R share one sound, and leaves out the words of the next two lessons). The words are from the first 200 of the Texas Education Agency\'s High-Frequency Word List (2021, created by Devin Kearns), which says it "is based on an analysis of four databases containing common English words."'],
     generators: ['qvr8-one-find', 'qvr8-one-gap', 'qvr8-one-spell', 'qvr8-one-rhyme', 'qvr8-one-line'],
   },
-  // Quick words that break the rules (pass QV, engineer r8; g1b.md's lesson 21): twenty-six words with a part to learn by heart, each read beside words that keep the
+  // Quick words with a part to learn (pass QV, engineer r8; g1b.md's lesson 21): twenty-six words with a part to learn by heart, each read beside words that keep the
   // rule (said beside paid). The new idea: two words can sound just the same and be written two ways (there and their, to and two), and only the line says which.
   {
     id: 'quick-words-2',
     order: 21,
-    title: 'Quick words that break the rules',
+    title: 'Quick words with a part to learn',
     tagline: 'One part to learn by heart',
     lesson: {
       prose: true,
-      paragraphs: ['Some words keep the rules, and some have a part that breaks one. The letters A and I say the name of the letter A in paid, but in said they say the elephant sound. Learn that part by heart.', 'There and their sound just the same, and so do to and two. Your ears cannot tell you which one to write, so think about what the line means.', 'There is for a place, and it has the word here inside it. Their means it belongs to them. Two is the number after one.'],
-      keyIdea: 'Most of a word keeps the rules. Learn the part that breaks one by heart, and let the line tell you there from their.',
-      pictures: [{ serial: 'P531', alt: 'A boy of about seven with short curly red hair and light skin with freckles, in a purple shirt, holding up two different socks, one striped and one with dots, and looking puzzled', step: 16 }],
+      paragraphs: ['In some words most of the letters say their sounds, and there is one part to learn by heart. The letters A and I say the name of the letter A in paid, but in said they say the elephant sound. That is the part to learn.', 'There and their sound just the same, and so do to and two. Your ears cannot tell you which one to write, so think about what the line means.', 'There is for a place, and it has the word here inside it. Their means it belongs to them. Two is the number after one.'],
+      keyIdea: 'Most of the letters say their sounds. Learn the one part that is different by heart, and let the line tell you there from their.',
+      pictures: [{ serial: 'P514', alt: 'A boy of about seven with short curly red hair and light skin with freckles, in a purple shirt, holding up two different socks, one striped and one with dots, and looking puzzled', step: 16 }],
       example: { kind: 'letters', text: 'Their dog is up there.', caption: 'Their tells whose dog it is, and there tells where it is.' },
       script: [
-        { say: 'Some words break the rules! In paid and rain, the letters A and I say the name of the letter A. But this word is said, and there they say the elephant sound. That one part you learn by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'paid rain' }, b: { kind: 'letters', text: 'said', highlight: 'ai' } } },
+        { say: 'Some words have one part to learn by heart. In paid and rain, the letters A and I say the name of the letter A. But this word is said, and there they say the elephant sound. That is the part to learn!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'paid rain' }, b: { kind: 'letters', text: 'said', highlight: 'ai' } } },
         { say: 'In some, come, one, other and does, you hear the umbrella sound. I would like some milk.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'some come one' }, b: { kind: 'print', text: 'other does' } } },
         { say: 'In many and any, the letter A says the elephant sound. In been, two of the letter E say the igloo sound.', show: { kind: 'print', text: 'many any been' } },
         { say: 'Could and would are twins. In both, the letter L makes no sound at all. I could swim. I would like to.', show: { kind: 'print', text: 'could would' } },
@@ -22602,7 +22609,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Now read a line, and find its picture. There is one frog. Three ducks and one frog, so it is the first picture.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'There is one frog.' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'frog~one-duck' }, { kind: 'icon', name: 'frog~two-duck' }] } } },
         { say: 'Here there are two hens. And here, they are all pigs. One, two and all are little words, but they change the whole picture.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hen~two-pig' }, { kind: 'icon', name: 'pig~all-hen' }] } },
         { say: 'Your turn. Read this line, one word at a time, and then say it the way you talk.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Who said I could' }, b: { kind: 'print', text: 'use your other sock?' } }, voices: [['Read this line, one word at a time, and then say it the way you talk.', 'tell', 'turn']] },
-        { say: 'Did you say, who said I could use your other sock? You read every word, and lots of them break the rules!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Who said I could' }, b: { kind: 'print', text: 'use your other sock?' } } },
+        { say: 'Did you say, who said I could use your other sock? You read every word, even the ones with a part to learn by heart!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Who said I could' }, b: { kind: 'print', text: 'use your other sock?' } } },
         { say: 'Write the word said with a grown-up, and draw a heart under the part you know by heart.', show: { kind: 'letters', text: 'said', highlight: 'ai' } },
       ],
     },
@@ -22620,7 +22627,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['When, which and how all ask. When asks for a time, which asks you to pick one, and how asks the way to do something.', 'You can work backwards, too. At six is a time, so somebody asked when. The red one picks one, so somebody asked which.', 'The letters O and W, and the letters O and U, can both say the sound at the end of cow, as in now and out. Learn which word has which.'],
       keyIdea: 'An answer tells you what was asked. A time answers when, a pick answers which, and a way to do something answers how.',
-      pictures: [{ serial: 'P532', alt: 'A girl of about seven with two long black braids and brown skin, in a yellow raincoat, stepping off a small green town bus and waving to her grandpa, who waits at the stop with a closed red umbrella', step: 17 }],
+      pictures: [{ serial: 'P515', alt: 'A girl of about seven with two long black braids and brown skin, in a yellow raincoat, stepping off a small green town bus and waving to her grandpa, who waits at the stop with a closed red umbrella', step: 17 }],
       example: { kind: 'letters', text: 'When can we go? At six.', caption: 'At six is a time, so the asking word is when.' },
       script: [
         { say: 'You know the letters O and W from snow. They have one more sound, the one at the end of cow. How, now, down.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'cow' }, b: { kind: 'print', text: 'how now down' } } },
@@ -22658,7 +22665,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Spelling turns sounds into letters. Say the word slowly, count its sounds, and give each sound one tile. Some tiles hold one letter, and some hold a **team**. Fish has four letters, but it has three sounds, so it takes three tiles, f, i and the letters S and H together.', 'Keep the tiles in order. When two sounds stand close together, as in stamp, it is easy to skip one, so listen for every sound.', 'Then check the word. Touch each tile, and say its sound. If a sound has no letter, put one in. If two letters traded places, trade them back.'],
       keyIdea: 'Say the word slowly, and give every sound one tile, in order. Two letters that make one sound share a tile.',
-      pictures: [{ serial: 'P534', alt: 'A girl of about six with a short black bob and light brown skin in a yellow sweater, sitting on a small wooden bench at a low table and holding a green pencil over a big blank sheet of white paper', step: 13 }],
+      pictures: [{ serial: 'P516', alt: 'A girl of about six with a short black bob and light brown skin in a yellow sweater, sitting on a small wooden bench at a low table and holding a green pencil over a big blank sheet of white paper', step: 13 }],
       example: { kind: 'letters', text: 'f   i   sh', caption: 'Fish has three sounds, so it takes three tiles.' },
       script: [
         { say: 'Fish has three sounds. Fff, the igloo sound, shh. But count its letters, and there are four! How can that be?', show: { kind: 'pair', a: { kind: 'icon', name: 'fish' }, b: { kind: 'letters', text: 'fish' } } },
@@ -22694,7 +22701,7 @@ function GRADE1_READING_MODULES() { return [
       prose: true,
       paragraphs: ['Nail and bell end with the same sound, but nail has one letter L and bell has two. Look at what stands right before that last sound. In bell it is a **short vowel**, and after a short vowel we almost always write more letters.', 'So duck, patch, bell and cliff have extra letters at the end, and milk, bench, nail and leaf do not.', 'Vowel teams go by place. Inside a word we write the letters A and I, or O and I, as in rain and coin. At the end we write the letters A and Y, or O and Y, as in tray and boy. A few words, such as much, rich, bus and yes, do not follow the rule, so learn those by heart.'],
       keyIdea: 'Listen for what comes right before the last sound. After a short vowel, it almost always takes more letters.',
-      pictures: [{ serial: 'P535', alt: 'A small yellow chick stepping out of a cracked white egg in a nest of straw, a brown hen beside the nest looking down at it', step: 16 }],
+      pictures: [{ serial: 'P517', alt: 'A small yellow chick stepping out of a cracked white egg in a nest of straw, a brown hen beside the nest looking down at it', step: 16 }],
       example: { kind: 'letters', text: 'bell nail', caption: 'Bell has a short vowel before its last sound, so it has two of the letter L. Nail does not.' },
       script: [
         { say: 'Bell and nail both end with lll. But bell has two of the letter L, and nail has just one. Why?', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bell' }, { kind: 'icon', name: 'nail' }] }, b: { kind: 'print', text: 'bell   nail' } } },
@@ -22712,7 +22719,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'Listen to this word. Oil. Which team goes in the gap? It is not at the end, so we write the letters O and I. Toy has it at the end, so we write O and Y.', show: { kind: 'print', text: '__l   t__' } },
         { say: 'Which one is spelled right? This is rain, and its team is inside the word. So it is the one with the letters A and I.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'rain' }, b: { kind: 'print', text: 'rayn   rain   roin' } } },
         { say: 'Now tap the tiles in order to spell lock. Two of these tiles can say cuh. After a short vowel we want the letters C and K, so the letter K is left over.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'lock' }, b: { kind: 'print', text: 'k   o   ck   l' } } },
-        { say: 'A few words break the rule. Much, rich, bus and yes have a short vowel, and they get no extra letters. Learn those by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'much rich' }, b: { kind: 'print', text: 'bus yes' } } },
+        { say: 'A few words do not do this. Much, rich, bus and yes have a short vowel, and they get no extra letters. Learn those by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'much rich' }, b: { kind: 'print', text: 'bus yes' } } },
         { say: 'Your turn, with a grown-up and a pencil. A chick can hatch. Say hatch slowly, and write it on paper. What comes right before the chair sound?', show: { kind: 'row', items: [{ kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'paper~blank' }] }, voices: [['Say hatch slowly, and write it on paper.', 'tell', 'turn']] },
         { say: 'Did you write hatch with T, C and H at the end? The apple sound comes right before it, and that is a short vowel. Now try desk and hill.', show: { kind: 'pair', a: { kind: 'icon', name: 'hatch' }, b: { kind: 'print', text: 'hatch' } } },
       ],
@@ -65012,7 +65019,7 @@ const QR8_COUNTS = [
   ['is', 'He is hot, she is hot', 'and it is hot.', 3], ['is', 'It is his hat,', 'and it is wet.', 2], ['is', 'His dog is in', 'the bag.', 1],
   ['was', 'He was hot, she was', 'hot and it was hot.', 3], ['was', 'It was hot. I saw', 'a dog. It was wet.', 2], ['was', 'I saw a cat, and', 'it was in the van.', 1],
   ['no', 'No, no, no! You can', 'not do it.', 3], ['no', 'No, it is not hot.', 'No, I can not go.', 2], ['no', 'No, you can not', 'get it.', 1]];
-// The words with every letter saying its usual sound, and the words with a tricky part, each with the letter and what it says instead.
+// The words with every letter saying its usual sound, and the words with one part to learn by heart, each with the letter and what it says instead.
 const QR8_EASY = ['in', 'it', 'can', 'not', 'get', 'and'];
 const QR8_TRICKY = { is: ['s', 'says zzz, not sss'], his: ['s', 'says zzz, not sss'], has: ['s', 'says zzz, not sss'], as: ['s', 'says zzz, not sss'], was: ['s', 'says zzz, not sss'], of: ['f', 'says vvv, not fff'], to: ['o', 'does not say the octopus sound'], do: ['o', 'does not say the octopus sound'],
   go: ['o', 'says its own name'], no: ['o', 'says its own name'], so: ['o', 'says its own name'], he: ['e', 'says its own name'], we: ['e', 'says its own name'], me: ['e', 'says its own name'], be: ['e', 'says its own name'], what: ['a', 'says the umbrella sound'], from: ['o', 'says the umbrella sound'] };
@@ -65045,7 +65052,7 @@ Object.assign(GENERATORS, {
   'qr8-sight-tricky': (rng) => {
     const tricky = Object.keys(QR8_TRICKY); const askTricky = rng() < 0.5; const [right, wrong] = askTricky ? [pick(rng, tricky), shuffle(rng, QR8_EASY).slice(0, 2)] : [pick(rng, QR8_EASY), shuffle(rng, tricky).slice(0, 2)];
     const say = (w) => (QR8_TRICKY[w] ? `says ${w}, and its letter ${QR8_TRICKY[w][0]} ${QR8_TRICKY[w][1]}.` : `says ${w}, and every letter says the sound you know.`);
-    return { type: 'choice', story: null, prompt: askTricky ? 'Which word has a tricky part?' : 'Which word can you sound out all the way?', choices: shuffle(rng, [right, ...wrong]).map(qr8Print), answer: qr8Print(right), aboutWords: [right],
+    return { type: 'choice', story: null, prompt: askTricky ? 'Which word has a part to learn by heart?' : 'Which word can you sound out all the way?', choices: shuffle(rng, [right, ...wrong]).map(qr8Print), answer: qr8Print(right), aboutWords: [right],
       explain: `This word ${say(right)}`, visual: null, explainVisual: { kind: 'print', text: right }, whyNot: Object.fromEntries(wrong.map((o) => [qr8Print(o), { name: 'That word', why: say(o) }])), alsoRight: [] };
   },
   // A line heard, and the three lines that are a word apart.
@@ -65758,7 +65765,7 @@ function qvr6Which(rng, near) {
 // often as another, and two teams with one sound are never both offered but where the place tells them apart (oi inside a word, oy at its end).
 const QVR6_TWO_SOUNDS = { ow: ['cow', 'snow'], oo: ['moon', 'book'] };
 function qvr6Gap(rng, rows) {
-  const [team, words, others] = pick(rng, pick(rng, rows)); const w = pick(rng, words); const wrong = pick(rng, others); const last = w.endsWith(team); const home = qvr6Home(qvr6Part(w), [w]);
+  const [team, words, others] = pick(rng, pick(rng, rows)); const w = pick(rng, words); const wrong = pick(rng, others); const last = w.endsWith(team); const home = G1_HOME[qvr6Part(w)] ? qvr6Home(qvr6Part(w), [w]) : words.find((x) => x !== w);   // a long team's sound is named by another of its words
   const why = (o) => ({ name: `The letters ${qvr2Letters(o)}`, why: QVR6_TWO_SOUNDS[o] ? `can say the sounds in ${QVR6_TWO_SOUNDS[o].join(' and ')}, and this word has ${home}'s.` : G1_LONG[o] ? `say ${G1_LONG[o]}, and this word has ${home}'s vowel sound.` : G1_SAID[o] === G1_SAID[qvr6Part(w)] ? (last ? 'can say that, but they almost never end a word.' : 'can say that, but they mostly wait for the end of a word.') : `say the vowel sound in ${qvr6Home(o, [w])}, and this word has ${home}'s.` });
   const spelled = (o) => (/^(?:oo|ee)$/.test(o) ? { name: `Two of the letter ${o[0].toUpperCase()}`, why: why(o).why } : why(o));
   return { type: 'choice', story: null, prompt: "Which team finishes the picture's word?", choices: shuffle(rng, [team, ...wrong]).map(qvr1Print), answer: qvr1Print(team), aboutWords: [w],
@@ -65789,7 +65796,10 @@ const [QVR6_OW, QVR6_OH] = [['down', 'brown', 'gown', 'frown', 'growl', 'plow', 
 // Moon and book. Roof, root and room (two sounds in American speech), pool (pull) and look (Luke) are asked nowhere.
 const QVR6_OO_READ = { moon: ['spoon', 'broom', 'book'], spoon: ['stew', 'moon', 'screw'], broom: ['book', 'boot', 'moon'], boot: ['book', 'foot', 'broom'], tooth: ['boot', 'foot', 'goose'], goose: ['moon', 'book', 'tooth'], book: ['boot', 'hook', 'broom'], foot: ['boot', 'book', 'tooth'], hook: ['hawk', 'book', 'foot'], wood: ['hook', 'foot', 'yawn'], chew: ['claw', 'screw', 'moon'], screw: ['straw', 'stew', 'spoon'], stew: ['straw', 'screw', 'saw'], saw: ['stew', 'paw', 'straw'], paw: ['saw', 'claw', 'hook'], claw: ['paw', 'chew', 'straw'], straw: ['stew', 'saw', 'screw'], yawn: ['moon', 'spoon', 'paw'], hawk: ['hook', 'yawn', 'book'] };
 const QVR6_OO_NEAR = { moon: ['man', 'moan', 'mean'], spoon: ['spin', 'span', 'soon'], broom: ['brim', 'boom', 'bring'], boot: ['boat', 'bat', 'foot'], tooth: ['teeth', 'toad', 'tight'], goose: ['geese', 'gas', 'goat'], book: ['back', 'beak', 'hook'], foot: ['feet', 'fat', 'boot'], hook: ['hawk', 'hike', 'hood'], wood: ['weed', 'wide', 'hood'], chew: ['chin', 'cheek', 'grew'], screw: ['scream', 'crew', 'scrub'], stew: ['stay', 'step', 'blew'], saw: ['say', 'sea', 'paw'], paw: ['pay', 'pea', 'saw'], claw: ['clay', 'clap', 'draw'], straw: ['stray', 'strap', 'stream'], yawn: ['yam', 'lawn', 'dawn'], hawk: ['hook', 'hike', 'hack'] };
-const QVR6_OO_GAPS = [[['oo', ['moon', 'spoon', 'broom', 'boot', 'tooth', 'goose', 'book', 'foot', 'hook', 'wood'], [['aw', 'oa'], ['aw', 'ay'], ['aw', 'ee']]]], [['ew', ['chew', 'screw', 'stew'], [['aw', 'oy'], ['aw', 'ay']]]], [['aw', ['saw', 'paw', 'claw', 'straw', 'yawn', 'hawk'], [['ew', 'oo'], ['ew', 'oo'], ['ew', 'oy'], ['oo', 'ay']]]]];
+const QVR6_OO_GAPS = [[['oo', ['moon', 'spoon', 'broom', 'boot', 'tooth', 'goose', 'book', 'foot', 'hook', 'wood'], [['aw', 'oa'], ['aw', 'ay'], ['aw', 'ee']]]], [['ew', ['chew', 'screw', 'stew'], [['aw', 'oy'], ['aw', 'ay']]]], [['aw', ['saw', 'paw', 'claw', 'straw', 'yawn', 'hawk'], [['ew', 'oo'], ['ew', 'oo'], ['ew', 'oy'], ['oo', 'ay']]]],
+  // Teams from the lessons before, asked again: OO and EW say one sound and are never offered together, so without these OO was right 48 times in 100
+  // for a child who always taps it (joiner JV5).
+  [['oa', ['goat', 'boat', 'soap', 'coat'], [['oo', 'aw'], ['ew', 'aw']]], ['ee', ['feet', 'sheep', 'bee', 'wheel'], [['oo', 'aw'], ['ew', 'aw']]]]];
 const [QVR6_MOON, QVR6_BOOK] = [['zoo', 'cool', 'soon', 'food', 'noon', 'boot', 'hoot', 'tool', 'tooth', 'loop', 'spoon'], ['good', 'took', 'cook', 'stood', 'hood', 'foot', 'shook', 'hook', 'wood', 'brook']];
 // The letter r changes a vowel. A gap never offers two of er, ir and ur, and shirt, cart and fork are asked no gap.
 const QVR6_R_READ = { car: ['cart', 'star', 'corn'], star: ['car', 'scarf', 'skirt'], jar: ['car', 'yarn', 'star'], card: ['cart', 'car', 'corn'], barn: ['bird', 'yarn', 'corn'], cart: ['card', 'skirt', 'corn'], shark: ['shirt', 'scarf', 'fork'], scarf: ['skirt', 'star', 'shark'], arm: ['yarn', 'car', 'barn'], yarn: ['barn', 'jar', 'arm'], corn: ['cart', 'horse', 'barn'], fork: ['fern', 'corn', 'shark'], horse: ['nurse', 'fork', 'purse'], bird: ['barn', 'card', 'girl'], shirt: ['shark', 'skirt', 'cart'], girl: ['bird', 'purse', 'horse'], skirt: ['scarf', 'shirt', 'cart'], nurse: ['purse', 'horse', 'bird'], purse: ['nurse', 'horse', 'shirt'], fern: ['fork', 'corn', 'barn'] };
@@ -65842,7 +65852,7 @@ Object.assign(GENERATORS, {
 });
 
 
-// ---------- Pass QV, engineer r8 (qvr8): grade 1's quick words, and the banks of Quick words you can sound out, Quick words that break the rules, and
+// ---------- Pass QV, engineer r8 (qvr8): grade 1's quick words, and the banks of Quick words you can sound out, Quick words with a part to learn, and
 // Quick words that ask and tell ----------
 // In plain terms: these are the words that stand on nearly every page, seventy-two of them beside the thirty-two of kindergarten's Words we know by
 // sight, so a hundred and four in all, a hundred and two of them on the Texas Education Agency's High-Frequency Word List (said and does are not on it,
@@ -66102,7 +66112,7 @@ Object.assign(GENERATORS, {
 // the page it starts on; a glossary, its rows a word and what it means; the top of a dictionary page, its first word and its last; one page with its number.
 const QVR9_CHAPTERS = ['Frogs', 'Ducks', 'Crabs', 'Fish', 'Bugs', 'Moths', 'Hens', 'Pigs', 'Dogs', 'Cats', 'Cubs', 'Nests', 'Shells', 'Webs', 'Eggs', 'Ants'];
 // The glossary's words by the book they are in, each with a meaning a child can read or hear (written plainly by its engineer; not yet read against a dictionary, whose page could not be opened).
-export const QVR9_MEANS = { animals: { cub: 'a young bear or lion', den: "a wild animal's home", fang: 'a long, sharp tooth', gill: 'the part a fish breathes with', flock: 'a group of birds', hatch: 'to come out of an egg' }, ships: { deck: 'the floor of a ship', hull: 'the main body of a ship', mast: 'a tall pole that holds a sail', raft: 'a flat boat', dock: 'a place to tie up a boat', cabin: 'a small room on a ship' }, plants: { bud: 'a flower that is not open yet', husk: 'the dry cover on corn', moss: 'a soft, low green plant', stem: 'the part that holds a flower up', twig: 'a very small branch', cob: 'the middle of an ear of corn' } };
+export const QVR9_MEANS = { animals: { cub: 'a young bear, lion or fox', den: "a wild animal's hidden home", fang: 'a long, sharp tooth', gill: 'the part a fish breathes with', flock: 'a group of birds or sheep', hatch: 'to come out of an egg' }, ships: { deck: 'a floor on a ship', hull: 'the bottom and sides of a ship', mast: 'a tall pole that holds a sail', raft: 'a flat boat with no sides', dock: 'a place to tie up a boat', cabin: 'a small room on a ship' }, plants: { bud: 'a flower or leaf not open yet', husk: 'the leafy cover on corn', moss: 'a soft, low green plant', stem: 'the part that holds a flower up', twig: 'a very small branch', cob: 'the middle of an ear of corn' } };
 const qvr9Finder = (kind, rows, ring = null) => ({ kind: 'finder', show: [kind, ...rows.map((r) => (Array.isArray(r) ? r.join('=') : r))].join('|'), ...(ring === null ? {} : { ring }) });
 // What a finder's show says, read back for the screen and the tests: { kind, rows } or null where it is none.
 export function qvr9Read(show) { const [kind, ...rest] = String(show || '').split('|'); const rows = rest.map((r) => r.split('=')); const two = rows.length >= 2 && rows.length <= 5 && rows.every((r) => r.length === 2 && r[0] && r[1]);
@@ -66801,12 +66811,14 @@ const qvr7Text = (text) => ({ kind: 'print', text });
 const qvr7Miss = (rng, three) => { const skip = randInt(rng, 0, 2); return three.filter((_, i) => i !== skip); };
 
 // Two words in one. Each word that has a picture, by its two little words, and the pairs that are nearly right (one little word changed by a sound).
-export const QVR7_JOINED = { cupcake: ['cup', 'cake', 'cap', 'cane'], pancake: ['pan', 'cake', 'pin', 'cave'], snowman: ['snow', 'man', 'slow', 'men'], sunset: ['sun', 'set', 'sand', 'sit'], raincoat: ['rain', 'coat', 'ran', 'cot'], backpack: ['back', 'pack', 'bake', 'pick'], bathtub: ['bath', 'tub', 'bat', 'tube'], sandbox: ['sand', 'box', 'send', 'fox'],
+export const QVR7_JOINED = { snowball: ['snow', 'ball', 'slow', 'bell'], teapot: ['tea', 'pot', 'ten', 'pet'], cupcake: ['cup', 'cake', 'cap', 'cane'], pancake: ['pan', 'cake', 'pin', 'cave'], snowman: ['snow', 'man', 'slow', 'men'], sunset: ['sun', 'set', 'sand', 'sit'], raincoat: ['rain', 'coat', 'ran', 'cot'], backpack: ['back', 'pack', 'bake', 'pick'], bathtub: ['bath', 'tub', 'bat', 'tube'], sandbox: ['sand', 'box', 'send', 'fox'],
   beehive: ['bee', 'hive', 'bay', 'hid'], mailbox: ['mail', 'box', 'mill', 'fox'], teacup: ['tea', 'cup', 'ten', 'cap'], flashlight: ['flash', 'light', 'fish', 'lit'], peanut: ['pea', 'nut', 'pay', 'net'] };
 // Pictures that start with the same little word as one of those, so the end has to be read as well. They are only ever a wrong picture, never read.
 const QVR7_STARTS = { snowball: ['snow', 'ball'], sunflower: ['sun', 'flower'], teapot: ['tea', 'pot'] };
 // The pictures set beside each one: first those that share a little word with it, wherever some do.
-const QVR7_JOINED_NEAR = { cupcake: ['pancake', 'teacup', 'backpack'], pancake: ['cupcake', 'sandbox', 'peanut'], snowman: ['snowball', 'raincoat', 'mailbox'], sunset: ['sunflower', 'sandbox', 'bathtub'], raincoat: ['snowman', 'flashlight', 'backpack'], backpack: ['bathtub', 'raincoat', 'pancake'], bathtub: ['backpack', 'beehive', 'teacup'], sandbox: ['mailbox', 'sunset', 'peanut'], beehive: ['peanut', 'bathtub', 'teacup'], mailbox: ['sandbox', 'snowman', 'raincoat'], teacup: ['teapot', 'cupcake', 'peanut'], flashlight: ['sunset', 'mailbox', 'raincoat'], peanut: ['teacup', 'beehive', 'pancake'] };
+const QVR7_JOINED_NEAR = { snowball: ['snowman', 'bathtub', 'sandbox'], teapot: ['teacup', 'cupcake', 'beehive'], cupcake: ['pancake', 'teacup', 'backpack'], pancake: ['cupcake', 'sandbox', 'peanut'], snowman: ['snowball', 'raincoat', 'mailbox'], sunset: ['sunflower', 'sandbox', 'bathtub'], raincoat: ['snowman', 'flashlight', 'backpack'], backpack: ['bathtub', 'raincoat', 'pancake'], bathtub: ['backpack', 'beehive', 'teacup'], sandbox: ['mailbox', 'sunset', 'peanut'], beehive: ['peanut', 'bathtub', 'teacup'], mailbox: ['sandbox', 'snowman', 'raincoat'], teacup: ['teapot', 'cupcake', 'peanut'], flashlight: ['sunset', 'mailbox', 'raincoat'], peanut: ['teacup', 'beehive', 'pancake'] };
+// Which joined words two-read asks, by the half their first wrong picture shares: the first half (twice as often), the second half, or neither.
+const QVR7_HALF = [['snowman', 'snowball', 'sunset', 'teacup', 'teapot'], ['snowman', 'snowball', 'sunset', 'teacup', 'teapot'], ['cupcake', 'pancake', 'sandbox', 'mailbox'], ['raincoat', 'backpack', 'bathtub', 'beehive', 'flashlight', 'peanut']];
 const qvr7JoinWhy = (o, w) => { const [a, b] = QVR7_JOINED[o] || QVR7_STARTS[o]; const [c, d] = QVR7_JOINED[w];
   return qvr7Say(`The ${o}`, b === d ? `ends with ${b}, too, but it starts with ${a}. Read the start again.` : a === c ? `starts with ${a}, too, but it ends with ${b}. Read the end again.` : a === d || b === c ? `has ${a === d ? a : b} in the other place. Read the start and the end again.` : `is made of ${a} and ${b}. Read both little words again.`); };
 // Words that look like two words in one, and are not.
@@ -66864,8 +66876,9 @@ QVR2_LINES['qvr7-beat-line'] = [['rabbit', 'mitten', 'magnet', 'napkin', 'button
 
 Object.assign(GENERATORS, {
   // A long word shown, and three pictures; one of them shares a little word with it wherever one can.
-  'qvr7-two-read': (rng) => { const w = pick(rng, Object.keys(QVR7_JOINED_NEAR)); const [a, b] = QVR7_JOINED[w];
-    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(w), right: qvr1Tok(w), wrong: qvr2Two(rng, QVR7_JOINED_NEAR[w]).map((o) => [qvr1Tok(o), qvr7JoinWhy(o, w)]), about: [w], pics: true, explain: `This word is ${a} and ${b}. It says ${w}.`, after: qvr1Card(w) }); },
+  // Three times in four a wrong picture shares one of the word's halves (snowman and snowball, sandbox and mailbox), so both halves must be read (JV5).
+  'qvr7-two-read': (rng) => { const w = pick(rng, pick(rng, QVR7_HALF)); const [a, b] = QVR7_JOINED[w]; const [twin, ...rest] = QVR7_JOINED_NEAR[w];
+    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(w), right: qvr1Tok(w), wrong: [twin, pick(rng, rest)].map((o) => [qvr1Tok(o), qvr7JoinWhy(o, w)]), about: [w], pics: true, explain: `This word is ${a} and ${b}. It says ${w}.`, after: qvr1Card(w) }); },
   // A picture, and three pairs of printed words: which two make its word?
   'qvr7-two-join': (rng) => { const w = pick(rng, Object.keys(QVR7_JOINED)); const [a, b, a2, b2] = QVR7_JOINED[w]; const tok = (x, y) => `print:${x} + ${y}`; const why = (x, y) => qvr7Say('That pair', x !== a && y !== b ? `says ${x} and ${y}. Say the picture's word slowly, and read again.` : x !== a ? `starts with ${x}. Listen to the start of the picture's word.` : `ends with ${y}. Listen to the end of the picture's word.`);
     return qvr7Ask(rng, { prompt: "Which two words make the picture's word?", show: qvr1Pic(w), right: tok(a, b), wrong: qvr7Miss(rng, [[a2, b], [a, b2], [a2, b2]]).map(([x, y]) => [tok(x, y), why(x, y)]), about: [w], explain: `${capFirst(a)} and ${b} make ${w}.`, after: qvr1Card(w) }); },
@@ -71212,7 +71225,9 @@ const QVE8_TALES = [
 // One story of joining (plus) or of taking away: p at the start, c that come or go, e at the end, each at least two and none the same as another.
 const qve8Tale = (rng, plus = rng() < 0.5, lo = 3) => { const kid = pick(rng, QVE8_KIDS); let p; let c; let e;
   do { const all = randInt(rng, 7, 18); c = randInt(rng, 2, 9); p = plus ? all - c : all; e = plus ? all : all - c; } while (Math.min(p, e) < lo || p === c || e === c);
-  const t = pick(rng, QVE8_TALES); const say = (part, n) => (n === 'some' ? capFirst(t[part](n, kid)) : t[part](n, kid));
+  return qve8Teller(rng, kid, { p, c, e, plus }); };
+// The words for a story whose numbers are known: which of the stories, what each part says, and what is asked.
+const qve8Teller = (rng, kid, { p, c, e, plus }) => { const t = pick(rng, QVE8_TALES); const say = (part, n) => (n === 'some' ? capFirst(t[part](n, kid)) : t[part](n, kid));
   const ask = (i) => { const q = t.asks[i === 0 ? 0 : plus ? 1 : 2]; return typeof q === 'function' ? q(kid) : q; };
   return { p, c, e, plus, kid, say, ask, sign: plus ? '+' : '−', move: plus ? 'came' : 'went', other: plus ? 'went' : 'came', key: [`tale ${Math.min(p, e)} ${c}`] }; };
 // A number sentence with a question mark for the number that hides: 0 the start, 1 what came or went, 2 the end.
@@ -71222,20 +71237,23 @@ const qve8Came = (p, c) => (p > 10 ? `frames.g10.g${p - 10}o${c}` : `frames.g${p
 const qve8Went = (p, c) => { const o = p - 10; if (o <= 0) return `frames.g${p - c}g${c}x`; const rest = Math.max(0, c - o); return `frames.g${10 - rest}${rest ? `g${rest}x` : ''}.${c < o ? `g${o - c}` : ''}g${Math.min(c, o)}x`; };
 // One question. note gives the reason for each wrong choice, or a name and a reason where the choice needs a name of its own.
 const qve8Ask = (rng, { others, answer, note, called, ...rest }) => qq4Ask(rng, { answer: String(answer), others: [...new Set(others.map(String))].filter((c) => c !== String(answer)), note: (c) => ({ name: /^bundle:/.test(c) ? 'This picture' : /^\d+$/.test(c) || QVE8_KIDS.includes(c) ? c : called || 'That answer', why: note(/^\d+$/.test(c) ? Number(c) : c) }), ...rest });
-// The two wrong number sentences for a story with a number hidden, one with each sign, each a sentence that could be true of some other story, so
-// neither the sign nor thinking about the numbers alone gives the answer. Neither is another true way to find the hidden number (11 − 6 for
-// 6 + ? = 11), so a child who thinks ahead is never marked wrong.
-const qve8Wrongs = ({ p, c, e, plus }, hide) => { const [lo, hi] = [Math.min(p, c), Math.max(p, c)];
-  if (hide === 1) return [`${p} + ${e} = ?`, plus ? `? − ${p} = ${e}` : `? − ${e} = ${p}`]; if (hide === 2) return plus ? [`${hi} − ${lo} = ?`, `${lo} + ? = ${hi}`] : [`${p} + ${c} = ?`, `? − ${c} = ${p}`];
-  return plus ? [`? − ${c} = ${e}`, `${c} + ${e} = ?`] : e > c ? [`? + ${c} = ${e}`, `${e} − ${c} = ?`] : [`${c} − ${e} = ?`, `${e} + ? = ${c}`]; };
+// Every number sentence two numbers can make with a third one hidden, each with the story it tells (p at the start, c that came or went, e at the
+// end). Three are dealt from two pairs of numbers, one number apart, and then any one of the three is taken as the story's, so no look of a sentence
+// is right more often than another (until joiner JV5 the wrong ones were almost never right anywhere, and the choices alone told two times in
+// three). No two of the three hide the same number, so none is another true way to find it (11 − 6 for 6 + ? = 11).
+const qve8Lines = (x, y) => [[x, y - x, true, 1], [y - x, x, true, 0], [y, y - x, false, 1], [y, x, false, 2], [x + y, x, false, 0], [x + y, y, false, 0], [x, y, true, 2], [y, x, true, 2]]
+  .map(([p, c, plus, hide]) => ({ p, c, plus, hide, e: plus ? p + c : p - c })).filter((l) => l.c >= 2 && l.c <= 9 && Math.min(l.p, l.e) >= 3 && l.p !== l.c && l.e !== l.c && Math.max(l.p, l.e) <= 18)
+  .map((l) => ({ ...l, line: qve8Line(l.p, l.plus ? '+' : '−', l.c, l.e, l.hide), hidden: [l.p, l.c, l.e][l.hide] }));
+const qve8Three = (rng) => { for (;;) { const x = randInt(rng, 3, 8); const y = randInt(rng, x + 2, 15); const near = [y - 1, y + 1].filter((n) => n - x > 1); const three = shuffle(rng, [...qve8Lines(x, y), ...qve8Lines(x, pick(rng, near))]).slice(0, 3);
+  if (three.length === 3 && new Set(three.map((l) => l.hidden)).size === 3 && new Set(three.map((l) => l.line)).size === 3 && new Set(three.map((l) => l.plus)).size === 2) return three; } };
 // The three sentences of a story with one number hidden; a hidden end is left for the question to ask.
 const qve8Told3 = (t, hide) => [t.say('start', hide === 0 ? 'some' : t.p), t.say(t.move, hide === 1 ? 'some' : t.c), ...(hide === 2 ? [] : [t.say('end', t.e)])].join(' ');
 // Three choices: the right one and two of the wrong ones, any two as often as any other.
 const qve8Two = (rng, wrong) => shuffle(rng, wrong).slice(0, 2);
 // Two ways to work out one sum, both right, or one with a slip. Each way says its steps and where it lands.
 const qve8Ways = (rng, a, b) => { const need = 10 - a; const left = b - need; const n = a + b; const ways = [];
-  ways.push({ right: `${need} ${need === 1 ? 'goes' : 'go'} over to make 10, and ${left} left over ${left === 1 ? 'makes' : 'make'} ${n}`, slip: `${need} ${need === 1 ? 'goes' : 'go'} over to make 10, and then all ${b} make ${10 + b}`, why: `added all ${b}, after ${need} of them made the ten` });
-  if (b <= 5) ways.push({ right: `start at ${a} and count ${oe1Range(a + 1, n).join(', ')}`, slip: `start at ${a} and count ${oe1Range(a, n - 1).join(', ')}`, why: `counted the ${a}, and that is where you start` });
+  ways.push({ right: `${a} and ${need} make 10, and ${left} more make ${n}`, slip: `${a} and ${need} make 10, and ${b} more make ${10 + b}`, why: `added all ${b}, after ${need} of them made the ten` });
+  if (b <= 5) ways.push({ right: `count on, ${oe1Range(a + 1, n).join(', ')}`, slip: `count on, ${oe1Range(a, n - 1).join(', ')}`, why: `counted the ${a}, and that is where you start` });
   if (a - b === 1) ways.push({ right: `double ${b} is ${2 * b}, and one more is ${n}`, slip: `double ${b} is ${2 * b}, and one less is ${2 * b - 1}`, why: `went one less, and ${a} is one more than ${b}` });
   if (a - b === -1) ways.push({ right: `double ${a} is ${2 * a}, and one more is ${n}`, slip: `double ${a} is ${2 * a}, and one less is ${2 * a - 1}`, why: `went one less, and ${b} is one more than ${a}` });
   return shuffle(rng, ways); };
@@ -71243,9 +71261,10 @@ const QVE8_SUMS = [[9, 3], [9, 4], [9, 5], [9, 8], [8, 3], [8, 4], [8, 5], [8, 7
 // Why a number sentence does not tell a story, by its first part that is wrong: the sign, then the start, then the rest.
 const qve8TellsWhy = (t, hide, line) => { const [a, sign, , , z] = line.split(' '); const { p, plus } = t;
   if (sign !== t.sign) return plus ? 'has a minus sign. In this story some came.' : 'has a plus sign. In this story some went away.';
-  if (a === '?') return hide === 0 ? `says ${line.split(' ')[2]} ${t.move}, and the story says ${t.c}.` : `hides the start, and the story tells you the start. It is ${p}.`;
+  const mid = line.split(' ')[2]; if (a === '?') return hide === 0 ? (Number(mid) !== t.c ? `says ${mid} ${t.move}, and the story says ${t.c}.` : `ends with ${z}, and the story ends with ${t.e}.`) : `hides the start, and the story tells you the start. It is ${p}.`;
   if (hide === 0) return `starts with ${a}, and the story does not say how many there were at the start.`; if (Number(a) !== p) return `starts with ${a}, and the story starts with ${p}.`;
-  return z === '?' ? 'hides the end, and the story tells you the end.' : `ends with ${z}. The story does not tell you the end.`; };
+  if (z === '?') return hide === 2 ? `says ${mid} ${t.move}, and the story says ${t.c}.` : 'hides the end, and the story tells you the end.';
+  return hide === 1 ? `ends with ${z}, and the story ends with ${t.e}.` : `ends with ${z}. The story does not tell you the end.`; };
 // Two children and what they have: a bigger number, a smaller one and the gap, all different, twenty at most.
 const QVE8_THINGS = ['shells', 'acorns', 'stickers', 'buttons', 'crayons'];
 const qve8Gap = (rng) => { let small; let gap; do { small = randInt(rng, 3, 14); gap = randInt(rng, 2, 7); } while (small + gap > 20 || small === gap); const [long, short] = shuffle(rng, QVE8_KIDS); return { big: small + gap, small, gap, long, short, thing: pick(rng, QVE8_THINGS), key: [`gap ${small + gap} ${small}`] }; };
@@ -71262,9 +71281,9 @@ const qve8OneHides = (rng, word) => { const hideBig = rng() < 0.5; const g = qve
 const qve8Any = (rng, land = pick(rng, [-1, -1, 0, 1, 1, 1])) => { const t = randInt(rng, 2, 8); let o; let b; do { o = randInt(rng, 1, 9); b = randInt(rng, 2, 9); } while (Math.sign(o + b - 10) !== land); const n = t * 10 + o; return { n, b, land, need: 10 - o, left: b - (10 - o), top: t * 10 + 10, key: [`past ${n} ${b}`] }; };
 const qve8Past = (rng) => qve8Any(rng, 1);
 Object.assign(GENERATORS, {
-  // Stories: which number sentence tells this story? One number hides, at the start, in the middle or at the end (qve8Wrongs, above).
-  'qve8-tells': (rng) => { const t = qve8Tale(rng); const hide = randInt(rng, 0, 2); const right = qve8Line(t.p, t.sign, t.c, t.e, hide);
-    return qve8Ask(rng, { story: qve8Told3(t, hide), prompt: 'Which number sentence tells this story?', answer: right, others: qve8Wrongs(t, hide), called: 'That number sentence', about: t.key,
+  // Stories: which number sentence tells this story? One number hides, at the start, in the middle or at the end (qve8Three, above).
+  'qve8-tells': (rng) => { const three = qve8Three(rng); const l = pick(rng, three); const { hide, line: right } = l; const t = qve8Teller(rng, pick(rng, QVE8_KIDS), l);
+    return qve8Ask(rng, { story: qve8Told3(t, hide), prompt: 'Which number sentence tells this story?', answer: right, others: three.map((o) => o.line).filter((o) => o !== right), called: 'That number sentence', about: t.key,
       explain: `${['The start hides', `The number that ${t.move} hides`, 'The end hides'][hide]}, and the ${t.plus ? 'plus sign says some came' : 'minus sign says some went'}.`, explainVisual: { kind: 'letters', text: right }, note: (w) => qve8TellsWhy(t, hide, w) }); },
   // Stories: how many at the start, or how many came or went? The hidden number is never the end, so adding or taking away what you hear
   // is a slip. Half the time the start of a taking away story hides, the one kind that is worked out by adding.
@@ -71292,7 +71311,7 @@ Object.assign(GENERATORS, {
   // Stories: two children work out one sum. Whose way is right? One slips, or both are right by two different ways.
   'qve8-whose-way': (rng) => { const [a, b] = pick(rng, QVE8_SUMS); const both = rng() < 0.34; const [one, two] = qve8Ways(rng, a, b); const kids = shuffle(rng, QVE8_KIDS); const bad = both ? null : pick(rng, kids); const slip = bad === kids[1] ? two : one; const tell = (k, w) => `${k} says ${k === bad ? w.slip : w.right}.`;
     const answer = both ? 'They are both right' : `Only ${kids.find((k) => k !== bad)}`;
-    return qve8Ask(rng, { story: `Two kids work out ${a} + ${b}. ${tell(kids[0], one)} ${tell(kids[1], two)}`, prompt: 'Whose way is right?', answer, others: ['They are both right', ...QVE8_KIDS.map((k) => `Only ${k}`)].filter((x) => x !== answer), about: [`tale ${a} ${b}`], explainVisual: qve2Pic(`frames.g${a}o${10 - a}.o${a + b - 10}`),
+    return qve8Ask(rng, { story: `What is ${a} + ${b}? ${tell(kids[0], one)} ${tell(kids[1], two)}`, prompt: 'Whose way is right?', answer, others: ['They are both right', ...QVE8_KIDS.map((k) => `Only ${k}`)].filter((x) => x !== answer), about: [`tale ${a} ${b}`], explainVisual: qve2Pic(`frames.g${a}o${10 - a}.o${a + b - 10}`),
       explain: both ? `Two different ways, and both land on ${a + b}.` : `${bad} ${slip.why}. ${a} + ${b} = ${a + b}.`,
       note: (w) => (both ? 'would mean one of them slipped. Check where each of them lands.' : w === 'They are both right' ? 'cannot be, because they land on two different numbers.' : `picks ${bad}, who ${slip.why}.`) }); },
   // Comparing: how many more, or how many fewer? Two numbers and no picture, so the gap is worked out.
@@ -93561,7 +93580,8 @@ export const COURSE_GAMES = {
   'counting-k': ['maze-small'],
   'letters-k': ['pairs-shapes'],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
-  'writing-1': ['pairs-writing-1'],   // pass QV: one foot and two feet are not a pair
+  'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
+  'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
 };
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up

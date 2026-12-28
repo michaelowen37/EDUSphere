@@ -4350,7 +4350,7 @@ STORIES['open-vowels'] = {
     'Just then Leila saw the tip of a letter under her thumb. She slid her thumb away, and there sat the letter d. My thumb hid the last letter, said Leila.',
     'That letter shuts the vowel in, said Leila, so the vowel is short. Bed! The cat sat on the bed. Under her other thumb was the letter b, and the bug was in a web.',
     'Zaid fell asleep before the last page. Leila read on with both thumbs sticking straight up, and every bed stayed a bed.',
-    'A letter after a vowel shuts it in. Put one more letter at the end, and the vowel is short again.',
+    'A letter after a vowel can shut it in. Put one more letter at the end, and the vowel is short again.',
   ],
   audio: [
     '[softly] It was Leila\'s turn to read the bedtime book to Zaid. She held the big book open, and her thumbs lay on the page.',
@@ -4359,7 +4359,7 @@ STORIES['open-vowels'] = {
     '[pause] [curious] Just then Leila saw the tip of a letter under her thumb. She slid her thumb away, and there sat the letter d. [in a clear, careful voice] My thumb hid the last letter, said Leila.',
     '[in a clear, careful voice] That letter shuts the vowel in, said Leila, so the vowel is short. Bed! The cat sat on the bed. [calmly] Under her other thumb was the letter b, and the bug was in a web.',
     '[warmly] Zaid fell asleep before the last page. Leila read on with both thumbs sticking straight up, and every bed stayed a bed.',
-    '[slowly, warmly] A letter after a vowel shuts it in. Put one more letter at the end, and the vowel is short again.',
+    '[slowly, warmly] A letter after a vowel can shut it in. Put one more letter at the end, and the vowel is short again.',
   ],
 };
 // Rain all day (pass QV, writer WC). Rain, snail, tail and train have A and I inside; tray and hay have A and Y at the end (the lesson's words and its rule, "use A and I inside a

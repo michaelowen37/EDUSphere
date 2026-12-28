@@ -2029,6 +2029,8 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   // Since pass QV two of grade 1's handwriting banks (engineer R5; found by joiner JV4): which letter comes next, whose word would be printed for a child to
   // copy its letter from, and which letter is the wrong size.
   'qvr5-line-size', 'qvr5-word-next',
+  // And Spell every sound's which sound is not written yet (engineer R9; found by joiner JV5): with no voice its word is printed, and copying gives the answer.
+  'qvr9-sp-skip',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
 // ("Q96 - A") moved them to the card's list; the rules test holds every letters bank of a read-aloud course to the card's list or this
@@ -22666,7 +22668,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['Spelling turns sounds into letters. Say the word slowly, count its sounds, and give each sound one tile. Some tiles hold one letter, and some hold a **team**. Fish has four letters, but it has three sounds, so it takes three tiles, f, i and the letters S and H together.', 'Keep the tiles in order. When two sounds stand close together, as in stamp, it is easy to skip one, so listen for every sound.', 'Then check the word. Touch each tile, and say its sound. If a sound has no letter, put one in. If two letters traded places, trade them back.'],
       keyIdea: 'Say the word slowly, and give every sound one tile, in order. Two letters that make one sound share a tile.',
       pictures: [{ serial: 'P516', alt: 'A girl of about six with a short black bob and light brown skin in a yellow sweater, sitting on a small wooden bench at a low table and holding a green pencil over a big blank sheet of white paper', step: 13 }],
-      example: { kind: 'letters', text: 'f   i   sh', caption: 'Fish has three sounds, so it takes three tiles.' },
+      example: { kind: 'letters', text: 'fish', caption: 'Fish has three sounds, so it takes three tiles. The letters S and H share one tile.' },
       script: [
         { say: 'Fish has three sounds. Fff, the igloo sound, shh. But count its letters, and there are four! How can that be?', show: { kind: 'pair', a: { kind: 'icon', name: 'fish' }, b: { kind: 'letters', text: 'fish' } } },
         { say: 'The letters S and H are a team, and they make just one sound. So put them on one tile. Fish takes three tiles, one for each sound.', show: { kind: 'letters', text: 'f   i   sh' } },
@@ -65796,10 +65798,10 @@ const [QVR6_OW, QVR6_OH] = [['down', 'brown', 'gown', 'frown', 'growl', 'plow', 
 // Moon and book. Roof, root and room (two sounds in American speech), pool (pull) and look (Luke) are asked nowhere.
 const QVR6_OO_READ = { moon: ['spoon', 'broom', 'book'], spoon: ['stew', 'moon', 'screw'], broom: ['book', 'boot', 'moon'], boot: ['book', 'foot', 'broom'], tooth: ['boot', 'foot', 'goose'], goose: ['moon', 'book', 'tooth'], book: ['boot', 'hook', 'broom'], foot: ['boot', 'book', 'tooth'], hook: ['hawk', 'book', 'foot'], wood: ['hook', 'foot', 'yawn'], chew: ['claw', 'screw', 'moon'], screw: ['straw', 'stew', 'spoon'], stew: ['straw', 'screw', 'saw'], saw: ['stew', 'paw', 'straw'], paw: ['saw', 'claw', 'hook'], claw: ['paw', 'chew', 'straw'], straw: ['stew', 'saw', 'screw'], yawn: ['moon', 'spoon', 'paw'], hawk: ['hook', 'yawn', 'book'] };
 const QVR6_OO_NEAR = { moon: ['man', 'moan', 'mean'], spoon: ['spin', 'span', 'soon'], broom: ['brim', 'boom', 'bring'], boot: ['boat', 'bat', 'foot'], tooth: ['teeth', 'toad', 'tight'], goose: ['geese', 'gas', 'goat'], book: ['back', 'beak', 'hook'], foot: ['feet', 'fat', 'boot'], hook: ['hawk', 'hike', 'hood'], wood: ['weed', 'wide', 'hood'], chew: ['chin', 'cheek', 'grew'], screw: ['scream', 'crew', 'scrub'], stew: ['stay', 'step', 'blew'], saw: ['say', 'sea', 'paw'], paw: ['pay', 'pea', 'saw'], claw: ['clay', 'clap', 'draw'], straw: ['stray', 'strap', 'stream'], yawn: ['yam', 'lawn', 'dawn'], hawk: ['hook', 'hike', 'hack'] };
-// AW comes four times in ten, OO and EW three each, and every AW word offers both of them, so no one team tapped every time is right more than 40 in 100
+// AW comes six times in sixteen, OO and EW five each, and every AW word offers both of them, so no team tapped every time is right much over 40 in 100
 // (OO was right 48 in 100 until joiner JV5; OO and EW say one sound, so an OO word can never offer EW).
 const QVR6_OO_SETS = [[['oo', ['moon', 'spoon', 'broom', 'boot', 'tooth', 'goose', 'book', 'foot', 'hook', 'wood'], [['aw', 'oa'], ['aw', 'ay'], ['aw', 'ee']]]], [['ew', ['chew', 'screw', 'stew'], [['aw', 'oy'], ['aw', 'ay']]]], [['aw', ['saw', 'paw', 'claw', 'straw', 'yawn', 'hawk'], [['ew', 'oo']]]]];const [QVR6_MOON, QVR6_BOOK] = [['zoo', 'cool', 'soon', 'food', 'noon', 'boot', 'hoot', 'tool', 'tooth', 'loop', 'spoon'], ['good', 'took', 'cook', 'stood', 'hood', 'foot', 'shook', 'hook', 'wood', 'brook']];
-const QVR6_OO_GAPS = [3, 3, 4].flatMap((n, i) => Array(n).fill(QVR6_OO_SETS[i]));
+const QVR6_OO_GAPS = [5, 5, 6].flatMap((n, i) => Array(n).fill(QVR6_OO_SETS[i]));
 // The letter r changes a vowel. A gap never offers two of er, ir and ur, and shirt, cart and fork are asked no gap.
 const QVR6_R_READ = { car: ['cart', 'star', 'corn'], star: ['car', 'scarf', 'skirt'], jar: ['car', 'yarn', 'star'], card: ['cart', 'car', 'corn'], barn: ['bird', 'yarn', 'corn'], cart: ['card', 'skirt', 'corn'], shark: ['shirt', 'scarf', 'fork'], scarf: ['skirt', 'star', 'shark'], arm: ['yarn', 'car', 'barn'], yarn: ['barn', 'jar', 'arm'], corn: ['cart', 'horse', 'barn'], fork: ['fern', 'corn', 'shark'], horse: ['nurse', 'fork', 'purse'], bird: ['barn', 'card', 'girl'], shirt: ['shark', 'skirt', 'cart'], girl: ['bird', 'purse', 'horse'], skirt: ['scarf', 'shirt', 'cart'], nurse: ['purse', 'horse', 'bird'], purse: ['nurse', 'horse', 'shirt'], fern: ['fork', 'corn', 'barn'] };
 const QVR6_R_SWAP = [['cat', 'cart', ['cat', 'card', 'corn']], ['ban', 'barn', ['bird', 'yarn', 'corn']], ['bid', 'bird', ['barn', 'card', 'girl']], ['skit', 'skirt', ['shirt', 'scarf', 'cart']], ['am', 'arm', ['yarn', 'car', 'jar']], ['cart', 'cat', ['cart', 'cap', 'hut']], ['curb', 'cub', ['cap', 'hut', 'cat']], ['hurt', 'hut', ['cat', 'cub', 'pot']], ['port', 'pot', ['hut', 'cat', 'chip']], ['chirp', 'chip', ['cap', 'cub', 'pot']], ['carp', 'cap', ['cat', 'cub', 'chip']]];
@@ -65876,7 +65878,8 @@ const QVR8_FIND = {
   into: ['The frog hops into the pond.', ['in', 'it', 'two']], more: ['I want more milk.', ['some', 'for', 'or']], part: ['This part is red.', ['at', 'up', 'that']], these: ['These socks are wet.', ['there', 'this', 'see']], write: ['I can write my name.', ['with', 'like', 'which']], find: ['Help me find my sock.', ['first', 'and', 'did']], number: ['Ten is a number.', ['other', 'now', 'people']],
 };
 // With a voice the question prints none of the words these lessons teach, since word, one and which are among them.
-const qvr8Says = (rng, id) => { const w = pick(rng, QVR8_WORDS[id]); const [line, near] = QVR8_FIND[w]; const wrong = shuffle(rng, near).slice(0, 2);
+// That is left out, since "Which word says that?" is a question of its own (joiner JV5); it is read in the lesson's other banks.
+const qvr8Says = (rng, id) => { const w = pick(rng, QVR8_WORDS[id].filter((x) => x !== 'that')); const [line, near] = QVR8_FIND[w]; const wrong = shuffle(rng, near).slice(0, 2);
   return { type: 'choice', story: `Listen to this word. ${capFirst(w)}. ${line}`, printedStory: 'Listen.', prompt: `Which word says ${w}?`, printed: 'Tap what you hear.', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
     explain: `This word says ${w}. ${line}`, visual: null, explainVisual: { kind: 'print', text: w }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => qr8SightWhy(o, w)), alsoRight: [] }; };
 // A line to read with a gap, and the one word that makes it say something. [line, word, wrong, wrong]. A reason reads the line back with the tapped word in
@@ -65956,7 +65959,7 @@ Object.assign(GENERATORS, {
   'qvr8-one-rhyme': (rng) => {
     const [pic, w, near] = pick(rng, QVR8_RHYMES); const wrong = shuffle(rng, near).slice(0, 2);
     return { type: 'choice', story: null, prompt: `Which word rhymes with ${pic}?`, printed: "Which word rhymes with the picture's name?", choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w, pic],
-      explain: `${capFirst(w)}, ${pic}. They end the same way, so they rhyme.`, visual: qvr1Pic(pic), explainVisual: { kind: 'pair', a: qvr1Pic(pic), b: { kind: 'print', text: w } }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: 'That word', why: `says ${o}. ${capFirst(o)}, ${pic}. The ends do not match.` })), alsoRight: [] };
+      explain: `The words ${w} and ${pic} end the same way, so they rhyme.`, visual: qvr1Pic(pic), explainVisual: { kind: 'pair', a: qvr1Pic(pic), b: { kind: 'print', text: w } }, whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: 'That word', why: `says ${o}. ${capFirst(o)}, ${pic}. The ends do not match.` })), alsoRight: [] };
   },
   // The cat is by the box, not on it: the line has to be read to its end.
   'qvr8-one-line': (rng) => {
@@ -66930,7 +66933,7 @@ Object.assign(GENERATORS, {
     return qvr7Ask(rng, { prompt: 'Take away the ending. Which word is left?', show: qvr7Text(w), right: `print:${base}`, wrong: near.map((o) => [`print:${o}`, qvr7Say(qvr7That, `says ${o}. Cover only the ending with a finger, and read what is left.`)]), about: [w], explain: `${capFirst(w)} is ${base} with an ending on it.`, after: qvr7Text(`${w}   ${base}`) }); },
   // A word of two beats, and three pictures.
   'qvr7-beat-read': (rng) => { const w = pick(rng, Object.keys(QVR7_BEAT_NEAR)); const [a, b] = QVR7_BEATS[w];
-    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(w), right: qvr1Tok(w), wrong: qvr2Two(rng, QVR7_BEAT_NEAR[w]).map((o) => { const [x, y] = QVR7_BEATS[o]; return [qvr1Tok(o), qvr7Say(`The ${o}`, x[0] !== a[0] ? `starts with ${g1Sound(x[0])}, and this word starts with ${g1Sound(a[0])}.` : `has ${y} for its last beat. Read the last beat of this word again.`)]; }), about: [w], pics: true, explain: `${capFirst(a)}, ${b}. This word says ${w}.`, after: qvr1Card(w) }); },
+    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(w), right: qvr1Tok(w), wrong: qvr2Two(rng, QVR7_BEAT_NEAR[w]).map((o) => { const [x, y] = QVR7_BEATS[o]; return [qvr1Tok(o), qvr7Say(`The ${o}`, x[0] !== a[0] ? `starts with ${g1Sound(x[0])}, and this word starts with ${g1Sound(a[0])}.` : `has ${y} for its last beat. Read the last beat of this word again.`)]; }), about: [w], pics: true, explain: `This word says ${w}. Its beats are ${a}, ${b}.`, after: qvr1Card(w) }); },
   // Three little groups of letters: only one has a vowel, so only one can be a beat.
   'qvr7-beat-can': (rng) => { const w = pick(rng, QVR7_CAN); const v = w.match(/[aeiou]/)[0].toUpperCase();
     return qvr7Ask(rng, { prompt: 'Which of these can be a beat?', right: `print:${w}`, wrong: [2, 3].map((n) => pick(rng, QVR7_CANNOT.filter((x) => x.length === n))).map((o) => [`print:${o}`, qvr7Say(`The letters ${o.length === 3 ? `${o[0].toUpperCase()}, ${o[1].toUpperCase()} and ${o[2].toUpperCase()}` : `${o[0].toUpperCase()} and ${o[1].toUpperCase()}`}`, 'have no vowel with them, so nothing opens your mouth.')]), about: [w], explain: `It has the letter ${v}, and that is a vowel. It says ${w}.`, after: { kind: 'letters', text: w, highlight: w.match(/[aeiou]/)[0] } }); },
@@ -66938,7 +66941,7 @@ Object.assign(GENERATORS, {
   'qvr7-beat-count': (rng) => qvr7Count(rng, QVR7_BEAT_COUNT, 'Read the word. How many beats does it have?', (w, x, n, how) => (x < n ? 'would be too few. Find every vowel, and say a beat for each one.' : n === 1 ? { team: 'would be too many. Its vowel letters are a team, and make one sound.', quiet: 'would be too many. The e at the end is silent, so it adds no beat.', one: 'would be too many. Only one letter here is a vowel.' }[how] : 'would be too many. Say it slowly, and count the vowel sounds.'), (w, n) => `This word says ${w}. It has ${['one vowel sound', 'two vowel sounds', 'three vowel sounds'][n - 1]}.`),
   // A picture, and its word with one beat gone.
   'qvr7-beat-gone': (rng) => { const [w, i, near] = pick(rng, QVR7_GAPS); const beat = QVR7_BEATS[w][i]; const rest = QVR7_BEATS[w][1 - i];
-    return qvr7Ask(rng, { prompt: 'Which beat is missing?', show: { kind: 'pair', a: qvr1Pic(w), b: qvr7Text(i ? `${rest}___` : `___${rest}`) }, right: `print:${beat}`, wrong: shuffle(rng, near).slice(0, 2).map((o) => [`print:${o}`, qvr7BeatWhy(o, beat)]), about: [w, String(i)], explain: `${capFirst(QVR7_BEATS[w][0])}, ${QVR7_BEATS[w][1]}. The missing beat says ${beat}.`, after: qvr1Card(w) }); },
+    return qvr7Ask(rng, { prompt: 'Which beat is missing?', show: { kind: 'pair', a: qvr1Pic(w), b: qvr7Text(i ? `${rest}___` : `___${rest}`) }, right: `print:${beat}`, wrong: shuffle(rng, near).slice(0, 2).map((o) => [`print:${o}`, qvr7BeatWhy(o, beat)]), about: [w, String(i)], explain: `The missing beat says ${beat}. The word is ${w}.`, after: qvr1Card(w) }); },
   'qvr7-beat-line': (rng) => qvr2LineRead(rng, ...QVR2_LINES['qvr7-beat-line']),
 });
 

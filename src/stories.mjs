@@ -17477,6 +17477,8 @@ export const COLOR_PAGES = {
   'why-they-did-it': ['D516', 'A pair of rain boots standing in a big puddle, an open umbrella with stripes beside them, a puppy with a wrapped box and a bow on the grass, a fence with a bird on it and a big smiling sun with rays, drawn as an outline to color'],
   'guess-check-change': ['D517', 'A frog in a hat driving a bus down a road, a goat waving from a window, a tall ladder leaning on a hill and a big round moon with stars around it, drawn as an outline to color'],
   'what-it-teaches': ['D518', 'A little tugboat pushing a giant ship into a harbor, a mouse in a life vest standing on the tugboat, a lion looking down from the rail of the ship, waves, two gulls and a lighthouse on a hill, drawn as an outline to color'],
+  'what-a-coin-is-worth': ['D536', 'A lemonade stand under a tree with a striped awning, a pitcher and three cups on its table, a round jar with coins in it, a bowl of lemons and a puppy sitting beside the stand, drawn as an outline to color'],
+  'count-the-coins': ['D537', 'A piggy bank on a rug with six coins in a row in front of it, a toy train on a shelf, a cat asleep on a cushion and a window with curtains, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

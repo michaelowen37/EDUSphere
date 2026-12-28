@@ -291,6 +291,8 @@ const PICTURE_NAMES = {
   // People, pictures of two people, and a family's food, music, clothes and days (pass OO, engineer EC1: People I know, Things my family
   // does and How families celebrate): a line names everyone and everything its picture shows, by op1Heard and op1Nouns.
   folk: { every: true, unnamed: (h, said) => L.op1Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.op1Heard(t)})\\b`, 'i').test(said)).map((t) => L.op1Said(`folk:${t}`)) },
+  // Coins (pass QV, engineer E11): a line names every kind of coin it shows, or says coins; the rules test's truth judge (qve11t) reads the numbers.
+  cents: { every: true, unnamed: (h, said) => (/\bcoins?\b/i.test(said) ? [] : [...new Set(String(h.show).replace(/^[a-z]+\./, '').replace(/[^pndq]/g, ''))].map((k) => L.QVE11_COINS[k]).filter((c) => !new RegExp(`\\b(?:${c.one}|${c.many})\\b`, 'i').test(said)).map((c) => `the ${c.one}`)) },
   // Equal groups of real things (pass QV, engineer E5: Count the groups): a line names the things counted.
   bunch: { every: true, unnamed: (h, said) => { const t = L.QVE5_BUNCHES[String(h.show).split('.')[0]]; return t && new RegExp(`\\b(?:${t.unit}|${t.many})\\b`, 'i').test(said) ? [] : [`the ${t ? t.unit : h.show}`]; } },
 };

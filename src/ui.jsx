@@ -2126,12 +2126,13 @@ function QVR1Scene({ what, on, by = false }) {
 }
 const qvr1SceneOf = (base, look) => (/^(?:on|by)-[a-z]+$/.test(look) ? <QVR1Scene what={base} on={look.slice(3)} by={look.startsWith('by-')} /> : null);
 // Grade 1's quick words (pass QV, engineer r8): what a little word changes, drawn. Four animals in two rows, one, two or all four of them of the first kind
-// (duck~two-frog); and one animal with an arrow, going up or down a hill, or into or out of an open box. The arrow is the same in each and says which way, so
-// the two directions differ by the arrow and by where the animal stands, never by a color.
+// (duck~two-frog), on a card with an edge of its own, so two groups side by side never read as one; and one animal with an arrow, going up or down a hill, or
+// into or out of an open box. The arrow is the same in each and says which way, so the two directions differ by the arrow and by where the animal stands,
+// never by a color.
 const qvr8Animal = (name, x, y, k) => <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${k})`}>{QVR1_ANIMALS.has(name) || name === 'duck' ? <StudentPicture name={name} size={100} /> : <IconPic name={name} size={100} />}</g>;
 const QVR8_PATHS = { up: [40, 6, 0.4, 'M22 58 L22 30', 'M12 38 L22 24 L32 38'], down: [40, 6, 0.4, 'M22 30 L22 58', 'M12 50 L22 64 L32 50'], into: [4, 2, 0.42, 'M50 14 Q74 14 74 36', 'M64 30 L74 44 L84 30'], out: [2, 52, 0.42, 'M66 48 Q66 18 40 18 Q24 18 24 36', 'M14 30 L24 44 L34 30'] };
 function QVR8Scene({ what, how, other, dk }) {
-  if (how === 'one' || how === 'two' || how === 'all') { const first = how === 'one' ? 1 : how === 'two' ? 2 : 4; return <g>{[[2, 2], [52, 2], [2, 51], [52, 51]].map(([x, y], i) => qvr8Animal(i < first ? what : other, x, y, 0.46))}</g>; }
+  if (how === 'one' || how === 'two' || how === 'all') { const first = how === 'one' ? 1 : how === 'two' ? 2 : 4; return <g><rect x="2" y="2" width="96" height="96" rx="9" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="2.5" />{[[7, 7], [51, 7], [7, 50], [51, 50]].map(([x, y], i) => qvr8Animal(i < first ? what : other, x, y, 0.42))}</g>; }
   const [x, y, k, line, head] = QVR8_PATHS[how]; const ink = dk ? '#F4E3C8' : '#7A2E1A';
   return <g><g transform={other === 'hill' ? 'translate(10 22) scale(0.8)' : how === 'out' ? 'translate(46 46) scale(0.54)' : 'translate(44 44) scale(0.56)'}><IconPic name={other === 'hill' ? 'hill~plain' : 'box'} size={100} /></g>{qvr8Animal(what, x, y, k)}<path d={line} fill="none" stroke={ink} strokeWidth="6" strokeLinecap="round" /><path d={head} fill="none" stroke={ink} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></g>;
 }

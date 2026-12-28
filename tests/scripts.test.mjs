@@ -1547,7 +1547,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const prekBanks = new Set(L.COURSES.filter((c) => c.grade === 'PK3' || c.grade === 'PK4').flatMap((c) => c.modules.flatMap((m) => m.generators || [])));
   for (const b of prekBanks) for (let s = 1; s <= 60; s++) { let q; try { q = L.generateQuestion(b, s); } catch (e) { continue; } walk([q.visual, q.explainVisual, q.choices], b); }
   // One thing on another (pass QV, r1: hen~on-hill) is drawn by QVR1Scene from its two names, so its holder must stand on QVR1_TOPS' list.
-  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~(?:on|by)-([a-z]+)$/.exec(name); return !!m && holders.has(m[1]); };
+  // Grade 1's quick words (pass QV, r8) draw four animals of two kinds (duck~two-frog) and one going up or down a hill, into or out of a box: QVR8Scene.
+  const QVR8_SCENE = /^(?:duck|frog|hen|pig)~(?:(?:one|two|all)-(?:duck|frog|hen|pig)|(?:up|down)-hill|(?:into|out)-box)$/;
+  const holders = new Set((ui.match(/const QVR1_TOPS = \{([^}]+)\}/) || ['', ''])[1].match(/[a-z]+(?=:)/g) || []); const onOne = (name) => { const m = /^[a-z]+~(?:on|by)-([a-z]+)$/.exec(name); return (!!m && holders.has(m[1])) || QVR8_SCENE.test(name); };
   const undrawn = (list) => list.filter(([kind, name]) => !(kind === 'icon' ? iconLooks : faceLooks).has(name) && !(kind === 'icon' && onOne(name))).map(([kind, name, where]) => kind + ':' + name + ' (' + where + ')');
   const missing = [...new Set(undrawn(named))]; const plant = undrawn([['icon', 'crayon~melted', 'plant']]).length === 1;
   ok('every look a lesson line or a pre-K question names is drawn: an icon\'s in ICON_LOOKS, a drawn animal\'s in StudentPicture\'s faces (pass MW, round two\'s code read; ' + named.length + ' named, ' + iconLooks.size + ' icon looks and ' + faceLooks.size + ' animal looks drawn; near miss caught)', named.length >= 10 && iconLooks.size >= 4 && faceLooks.size >= 1 && missing.length === 0 && plant, missing.slice(0, 5).join(', ')); }

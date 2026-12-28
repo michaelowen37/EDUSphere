@@ -17515,6 +17515,12 @@ export const COLOR_PAGES = {
   'see-it-in-your-mind': ['D549', 'A wide bowl heaped with popcorn, a lemon with one slice cut from it, a fuzzy cat asleep on a round rug, a kettle with steam rising from it and a window with rain running down it, drawn as an outline to color'],
   'books-remind-me': ['D570', 'A small school with one big door and four windows, a round tree beside it, a dog looking out over a low gate, a bicycle leaning on the tree, and a banana on a bench, drawn as an outline to color'],
   'nearly-the-same-words': ['D571', 'A cat peeking over the top of a big box, a bat with its wings open beside a round moon, a baseball bat and a ball on the grass, and three wide steps going up, drawn as an outline to color'],
+  'it-wants-you-to': ['D550', 'A hedgehog setting up a wooden signpost beside a patch of sprouts, a watering can, two snails walking around the patch on a curvy path, a gate and a big sun, drawn as an outline to color'],
+  'what-its-mostly-about': ['D551', 'A duck standing on top of a round table with three thick legs, a beaver tightening one leg, a toolbox, a frog holding a lamp and a wall of plain picture frames, drawn as an outline to color'],
+  'labels-and-captions': ['D552', 'A mouse on a ladder hanging a big framed picture of a hen, a rabbit holding a long blank strip to go under it, a pail of paste and three more empty frames leaning on the wall, drawn as an outline to color'],
+  'in-order-or-all-about': ['D553', 'A bear pinning blank cards on a string between two trees, the sun coming up behind a hill on one side, the moon and stars on the other side, an owl on a branch and a hen on a fence, drawn as an outline to color'],
+  'two-books-one-topic': ['D554', 'An owl on a branch with an open book under each wing, a mouse with a flashlight below, a pond with ice melting at its edge, and a big full moon, drawn as an outline to color'],
+  'which-kind-of': ['D555', 'Two big hoops lying on the grass that cross in the middle, a duck where they cross, a robin in one hoop, a fish in a round bowl in the other, flowers and tall grass all around, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

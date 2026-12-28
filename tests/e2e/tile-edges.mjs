@@ -78,6 +78,7 @@ const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's f
   'atlas',   // since pass QT (engineer CE): Over, under, near and far's to Land, water and weather's places, maps, globes and houses
   'money',   // since pass QT (engineer EC): Needs, wants and choices' to Trading and markets' coins, jars, banks, stores and workers
   'yarn',   // since pass QV (engineer S2): old tales, stages, two tellers and a poem's lines, each in its own frame
+  'folio',   // since pass QV (engineer S4): signs, pages, books and rings, each in its own frame
   'saga',   // since pass QV (engineer S1): Stories and Books' rows of balls, book covers and small scenes, each in its own frame
   'tale',   // since pass QU (engineer A): Stories and True Books' animals, places and tales, each in its own frame
   'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint

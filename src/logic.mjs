@@ -4910,17 +4910,28 @@ export function keptArt(picture, art) { return String(picture || '').startsWith(
 export function coloringUnlocked(events) {
   return Math.min(COLORING_PICTURES.length, 1 + deriveProgress(events).passedIds.length);
 }
+// In plain terms: finishing a course opens the next one up in its subject. Where one course became two (COURSE_SPLITS, below), its second half
+// comes first: finishing Numbers to 120 opens Adding and subtracting to 20, and no higher grade's course in that subject opens until both halves are
+// finished, whichever course was finished last, so nobody reaches grade 2 math without adding to 20 (pass QV, joiner JV4, at the lead's word). A second
+// half opens after its first, never by a course below it: by its title it would have come before it. Where an educator turned the second half off, its
+// lessons were judged known, so it stays off and the higher grade does not wait for it.
 export function coursesToUnlock(events) {
   const enabled = enabledCourseIds(events);
   const done = deriveProgress(events).passedIds; // a pass is enough to unlock the next course; the star is separate
+  const finished = (id) => { const c = getCourse(id); return !!c && c.modules.every((m) => done.includes(m.id)); };
+  const opensNow = (s) => enabled.includes(s.from) && !enabled.includes(s.to) && !courseTurnedOff(events, s.to);
   const out = [];
   for (const id of enabled) {
     const c = getCourse(id);
-    if (!c || !c.modules.every((m) => done.includes(m.id))) continue;
+    if (!c || !finished(id)) continue;
+    const second = COURSE_SPLITS.find((s) => s.from === id && opensNow(s));
+    if (second) { if (!out.includes(second.to)) out.push(second.to); continue; }
     // A course that needs a parent's consent never opens by itself: only an educator, at its consent box, can assign it (pass QT; until
     // then finishing grade 4's Health opened the human sexuality course for grades 6 to 8).
-    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent).sort(byGradeOrder);
-    if (later.length && !out.includes(later[0].id)) out.push(later[0].id);
+    const later = COURSES.filter((x) => x.subject === c.subject && GRADES.indexOf(x.grade) > GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent && !COURSE_SPLITS.some((s) => s.to === x.id)).sort(byGradeOrder);
+    const waits = later.length && COURSE_SPLITS.some((s) => { const half = getCourse(s.to); return half.subject === later[0].subject && GRADES.indexOf(half.grade) < GRADES.indexOf(later[0].grade)
+      && (opensNow(s) || [s.from, s.to].some((x) => enabled.includes(x) && !finished(x))); });
+    if (later.length && !waits && !out.includes(later[0].id)) out.push(later[0].id);
   }
   return out;
 }
@@ -22363,7 +22374,7 @@ function GRADE2_MATH_MODULES() { return [
     order: 3,
     title: 'Subtracting two-digit numbers',
     tagline: 'Borrow a ten',
-    requires: ['subtracting-to-20'],
+    requires: ['break-a-ten', 'subtracting-to-20'],   // borrowing a ten is opening one (pass QV); two misses still go back to Taking away
     lesson: {
       paragraphs: [
         'Subtract the ones first. If you cannot, borrow a ten from the tens place and turn it into ten ones.',
@@ -90351,9 +90362,24 @@ export function checkPrerequisiteGraph() {
 }
 
 // Which courses an educator has switched on for this learner. With no setting, all courses are on.
-// Stored as an event like everything else, so the history of who enabled what is kept.
+// Stored as an event like everything else, so the history of who enabled what is kept. A setting that assigns a course and leaves out the one
+// that began inside it (COURSE_SPLITS) says so in `without`, so an educator's choice is told apart from a setting written before there were two.
 export function makeCoursesEnabledEvent(courseIds, at) {
-  return { type: 'courses_enabled', at, courseIds: [...courseIds] };
+  const without = COURSE_SPLITS.filter((s) => courseIds.includes(s.from) && !courseIds.includes(s.to)).map((s) => s.to);
+  return { type: 'courses_enabled', at, courseIds: [...courseIds], ...(without.length ? { without } : {}) };
+}
+// Courses that began inside another one (pass QV, joiner JV4, at the lead's word). Adding and subtracting to 20 was four lessons of Numbers to 120
+// until pass QV. A student assigned Numbers to 120 before then was assigned those lessons too, so they stay in view: the record is read as holding
+// both courses, and nothing is written into it. A course split later adds its row here, and the rules test holds what each kind of student sees.
+export const COURSE_SPLITS = [{ from: 'numbers-1', to: 'adding-1' }];
+// The courses one setting assigns: the ones it names, and beside each that has since become two, its other half, unless the setting says without.
+function coursesOfSetting(e) {
+  return e.courseIds.filter((id) => getCourse(id)).flatMap((id) => [id, ...COURSE_SPLITS.filter((s) => s.from === id && !e.courseIds.includes(s.to) && !(e.without || []).includes(s.to)).map((s) => s.to)]);
+}
+// True when a setting once held this course and the latest one does not: somebody turned it off, rather than never having assigned it.
+export function courseTurnedOff(events, courseId) {
+  const held = events.filter((e) => e.type === 'courses_enabled').map((e) => coursesOfSetting(e).includes(courseId));
+  return held.includes(true) && !held[held.length - 1];
 }
 // Teacher notes live on the student's log as events, so they ride along in every backup and
 // survive a reset like the course settings do. A removed note stays in the log, hidden.
@@ -90711,7 +90737,7 @@ export function setCertificateState(roster, id, grade, state) {
 export function certificatesPending(student, grades) { return grades.filter((g) => !((student && student.certificates) || {})[g]); }
 export function enabledCourseIds(events) {
   let ids = COURSES.map((c) => c.id);
-  for (const e of events) if (e.type === 'courses_enabled') ids = e.courseIds.filter((id) => getCourse(id));
+  for (const e of events) if (e.type === 'courses_enabled') ids = coursesOfSetting(e);
   return ids;
 }
 

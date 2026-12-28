@@ -44450,6 +44450,41 @@ for (const cfg of [
     && both({ prompt: 'Which part shows that Duckling is careful?', choices: ['Duckling set the pot in the snow, and the soup cooled down'] }) && both({ prompt: 'Which part shows that Bat is brave?', choices: ['Bat looked in the cave, and there was her shoe'] }));
 })(); }
 
+// A course that became two (pass QV, joiner JV4). Numbers to 120 gave its adding lessons to Adding and subtracting to 20, and this block holds what each
+// kind of student sees: one whose record was made before then, one assigned Numbers to 120 alone since, one whose educator turned the second half off,
+// one who comes up from kindergarten, and one who finishes the halves in either order. The code as it stood before the split is planted, each part caught.
+{ await (async () => {
+  const at = '2026-10-01T10:00:00.000Z'; const later = '2026-12-30T10:00:00.000Z'; const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const old = (ids) => ({ type: 'courses_enabled', at, courseIds: ids }); const passed = (...courses) => courses.flatMap((c) => (L.getCourse(c) ? L.getCourse(c).modules.map((m) => m.id) : [c]).map((id) => L.makeQuickPlacedEvent(id, at)));
+  const set = (ids) => L.makeCoursesEnabledEvent(ids, later); const MOVED = ['adding-to-20', 'subtracting-to-20', 'the-equal-sign', 'number-sentences-and-stories'];
+  // The two functions as they stood before the split, planted.
+  const rawOn = (events) => { let ids = L.COURSES.map((c) => c.id); for (const e of events) if (e.type === 'courses_enabled') ids = e.courseIds.filter((id) => L.getCourse(id)); return ids; };
+  const rawOpens = (events, on = L.enabledCourseIds) => { const enabled = on(events); const done = L.deriveProgress(events).passedIds; const out = [];
+    for (const id of enabled) { const c = L.getCourse(id); if (!c || !c.modules.every((m) => done.includes(m.id))) continue; const up = L.COURSES.filter((x) => x.subject === c.subject && L.GRADES.indexOf(x.grade) > L.GRADES.indexOf(c.grade) && !enabled.includes(x.id) && !x.consent).sort(L.byGradeOrder); if (up.length && !out.includes(up[0].id)) out.push(up[0].id); } return out; };
+  const deaf = (events) => L.enabledCourseIds(events.map((e) => (e.without ? { ...e, without: undefined } : e)));   // a reader that never hears without
+  const seen = (F) => { const bad = []; const say = (name, good) => { if (!good) bad.push(name); };
+    const before = [old(['numbers-1', 'shapes-1']), ...passed(...MOVED), ...passed('numbers-1')]; const kept = JSON.stringify(before);
+    say('an old record holds both halves', same(F.on(before), ['numbers-1', 'adding-1', 'shapes-1'])); say('an old record with no work yet holds both', same(F.on([old(['numbers-1'])]), ['numbers-1', 'adding-1']));
+    { const st = new Map(L.moduleStatuses(L.deriveProgress(before), F.on(before)).map((x) => [x.id, x.status])); say('the moved lessons keep what was earned', MOVED.every((id) => ['passed', 'mastered'].includes(st.get(id))) && st.get('make-ten-to-add') === 'available' && L.buildReport('T', before).enabledCourseIds.includes('adding-1') === F.on(before).includes('adding-1')); }
+    say('nothing is written into the record', JSON.stringify(before) === kept);
+    const off = [...before, set(['numbers-1', 'shapes-1'])]; say('an educator can turn the second half off', same(F.on(off), ['numbers-1', 'shapes-1'])); say('and it stays off, grade 2 not waiting for it', !F.opens(off).includes('adding-1') && F.opens(off).includes('numbers-2'));
+    const alone = [set(['numbers-1'])]; say('assigned the first half alone since the split, a student sees it alone', same(F.on(alone), ['numbers-1'])); say('finishing the first half opens the second and nothing else', same(F.opens([...alone, ...passed('numbers-1')]), ['adding-1']));
+    const both = [set(['numbers-1', 'adding-1', 'shapes-1'])]; say('grade 2 waits for the second half', F.opens([...both, ...passed('numbers-1', 'shapes-1')]).length === 0); say('and for the first', F.opens([...both, ...passed('adding-1', 'shapes-1')]).length === 0);
+    say('both finished open grade 2', same(F.opens([...both, ...passed('numbers-1', 'adding-1')]), ['numbers-2'])); say('kindergarten opens the first half, not the second', same(F.opens([set(['counting-k']), ...passed('counting-k')]), ['numbers-1']));
+    say('the second half alone opens grade 2', same(F.opens([set(['adding-1']), ...passed('adding-1')]), ['numbers-2'])); say('shapes alone opens grade 2 as before', same(F.opens([set(['shapes-1']), ...passed('shapes-1')]), ['numbers-2']));
+    return bad; };
+  const now = seen({ on: L.enabledCourseIds, opens: L.coursesToUnlock }); const plants = { 'the reading before the split': seen({ on: rawOn, opens: L.coursesToUnlock }), 'the opening before the split': seen({ on: L.enabledCourseIds, opens: rawOpens }), 'a reader deaf to without': seen({ on: deaf, opens: (ev) => rawOpens(ev, deaf) }) };
+  ok('a student who had Numbers to 120 before it became two courses keeps the adding lessons, an educator can turn them off, and grade 2 waits for both halves (the code before the split and a reader deaf to without planted)', now.length === 0
+    && plants['the reading before the split'].includes('an old record holds both halves') && plants['the reading before the split'].includes('an old record with no work yet holds both') && plants['the reading before the split'].includes('the moved lessons keep what was earned')
+    && ['finishing the first half opens the second and nothing else', 'grade 2 waits for the second half', 'and for the first', 'kindergarten opens the first half, not the second'].every((x) => plants['the opening before the split'].includes(x)) && plants['a reader deaf to without'].includes('an educator can turn the second half off'), JSON.stringify({ now, plants }));
+  // Each split names two courses of one grade and subject, and a setting says without only where a half is left out.
+  const row = (s) => { const [a, b] = [L.getCourse(s.from), L.getCourse(s.to)]; return !!a && !!b && a.grade === b.grade && a.subject === b.subject; };
+  ok('each course split names two courses of one grade and subject, and a setting says without only where the second half is left out (a pair of two grades planted)', L.COURSE_SPLITS.length >= 1 && L.COURSE_SPLITS.every(row) && !row({ from: 'numbers-1', to: 'numbers-2' })
+    && same(set(['numbers-1']).without, ['adding-1']) && !('without' in set(['numbers-1', 'adding-1'])) && !('without' in set(['shapes-1'])));
+  // Grade 2's borrowing needs opening a ten as well as taking away, and its adding needs making a ten.
+  const need = (id) => L.getModule(id).requires || []; ok('grade 2 needs the grade 1 lessons its ideas stand on', ['break-a-ten', 'subtracting-to-20'].every((x) => need('subtracting-with-regrouping').includes(x)) && need('adding-with-regrouping').includes('make-ten-to-add') && need('hundreds-tens-ones').includes('tens-and-ones'));
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

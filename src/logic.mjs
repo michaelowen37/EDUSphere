@@ -62825,7 +62825,7 @@ Object.assign(GENERATORS, {
   'qve10-can-answer': (rng) => { const { s, icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const good = (set) => { const i = pick(rng, QVE10_ICONS[set]); return rng() < 0.7 ? [`How many children ${qve10Say(i)}?`, i] : [QVE10_SETS[set].which, null]; };
     const [answer, icon] = good(s); const [x, y] = shuffle(rng, Object.keys(QVE10_ICONS).filter((o) => o !== s)); const off = (set) => { const [ask, i] = good(set); const it = i ? qve10Say(i).replace(/^(?:like|picked) | best$/g, '') : QVE10_ABOUT[set]; return [ask, { name: 'That one', why: `asks about ${it}, and no bar on this graph is for ${it}.` }]; };
     const never = pick(rng, Object.keys(QVE10_CANNOT[s])); const wrong = [off(x), rng() < 0.65 ? off(y) : [never, { name: 'That one', why: QVE10_CANNOT[s][never] }]];
-    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 108, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
+    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 100, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
 });
 
 // -----------------------------------------------------------------------------------------------------------------

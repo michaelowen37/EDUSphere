@@ -7396,8 +7396,8 @@ function SPEECH1_MODULES() { return [
         { say: 'Archibald wants to draw what you drew, and he cannot see your paper. All he has is your words. Will your words be enough?', show: { kind: 'studio', show: 'kid.c.think' } },
         { say: 'Draw a square. Draw a circle on top of the square. Draw a triangle under the square. Which picture do the steps make? This one!', show: { kind: 'studio', show: 'heap.cst' } },
         { say: 'Now trade two little words. Draw a circle under the square, and a triangle on top of it. Look, a new picture! Little words can move things.', show: { kind: 'studio', show: 'heap.cst+heap.tsc' } },
-        { say: 'Here are two hats, a red one and a blue one. Thandiwe says, put the red hat right there. What does Archibald still need to know? Where to put it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'hat' }] } },
-        { say: 'Then Thandiwe says, put the hat on the chair. Now he knows where to put it. Does he know which one to take? No! There are two.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
+        { say: 'Here are two hats, a red one and a blue one. Thandiwe says, put the red hat right there. What does Archibald still need to know? Where to put it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat~red' }, { kind: 'icon', name: 'hat' }] } },
+        { say: 'Then Thandiwe says, put the hat on the chair. Now he knows where to put it. Does he know which one to take? No! There are two.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat~red' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
         { say: 'Put the red hat on the chair, says Thandiwe. Which one, and where. Nothing is missing, so off goes Archibald!', show: { kind: 'studio', show: 'kid.h.talk+kid.c.stand' } },
         { say: 'Sometimes a step gets lost. Lisandro says, wet your hands, and rub on the soap. Then dry them with a towel. Oh, no! Now the towel is full of bubbles.', show: { kind: 'icon', name: 'soap' } },
         { say: 'Which step did Lisandro leave out? Wash off the soap. What went wrong tells you what was missing.', show: { kind: 'studio', show: 'kid.l.think' } },
@@ -7436,7 +7436,7 @@ function SPEECH1_MODULES() { return [
         { say: 'I would pick the museum, because it has a real dinosaur bone. That one is kind, and it gives a reason.', show: { kind: 'icon', name: 'dinosaur' } },
         { say: 'That is a silly trip, because sand is itchy. It has a reason, and it could hurt Florentina\'s feelings. I just do not agree. That one is kind, and gives no reason.', show: { kind: 'studio', show: 'kid.f.stand' } },
         { say: 'You can change your mind, too. I did not think of that, says Florentina. Those are six very smart words!', show: { kind: 'studio', show: 'kid.f.think' } },
-        { say: 'Here is a rule a class can agree on. Thandiwe, Ozias and Jedidiah each start with three chips. Each time you talk, one of your chips goes in the cup.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.2.down+chips.j.1.down' } },
+        { say: 'Here is a rule a class can agree on. Thandiwe, Ozias and Jedidiah each start with three chips. Each time you talk, one of your chips goes in the cup.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.3.down+chips.j.3.down' } },
         { say: 'Who should talk next? Look for a hand that is up. Thandiwe, Ozias and Jedidiah all have one up. Thandiwe has the most chips left, so she has talked the least. It is her turn!', show: { kind: 'studio', show: 'chips.h.3.up+chips.o.2.up+chips.j.1.up' } },
         { say: 'What if Thandiwe\'s hand is down? She has the most chips, and she may still be thinking. Then the next turn is for Ozias, because his hand is up.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.2.up' } },
         { say: 'While you talk, look at your friends, because they show you what will help. At the back of the room, they lean in to hear. Talk louder! They look puzzled. Slow down, and stop after each idea.', show: { kind: 'studio', show: 'spot.room' } },
@@ -22892,7 +22892,7 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'How many children answered? One mark is one child, so count both rows. Six for the ball and four for the block is ten, so ten children answered.', show: { kind: 'chart', show: 't.ball6.block4' } },
         { say: 'Baraka asks each girl and boy one question. Do you pick the ball or the teddy bear? Here are the answers as they came in. Ball, teddy bear, ball, ball. It is hard to see how many picked each one.', show: { kind: 'chart', show: 'a.ball.teddy.ball.ball' } },
         { say: 'So he sorts them in a T-chart. Its lines make a big letter T, with one side for each answer. The ball side gets three marks, and the teddy bear side gets one.', show: { kind: 'chart', show: 'tt.ball3.teddy1' } },
-        { say: 'Which T-chart shows his answers? The first one, with three for the ball. The other one has the ball marks and the teddy bear marks turned around.', show: { kind: 'pair', a: { kind: 'chart', show: 'tt.ball3.teddy1', size: 130 }, b: { kind: 'chart', show: 'tt.ball1.teddy3', size: 130 } } },
+        { say: 'Which T-chart shows his answers? The first one, with three for the ball. The other one has the ball marks and the teddy bear marks turned around.', show: { kind: 'pair', a: { kind: 'chart', show: 'tt.ball3.teddy1', size: 164 }, b: { kind: 'chart', show: 'tt.ball1.teddy3', size: 164 } } },
         { say: 'Now check a chart. Seven children answered. Count the apple marks and the banana marks, and there are six. Six is fewer than seven. What happened? One answer was missed.', show: { kind: 'chart', show: 'tt.apple4.banana2' } },
         { say: 'Five children answered this time, and there are six marks, four for the apple and two for the banana. That is more marks than children. What happened? One child was counted two times. With just as many marks as children, every answer is there.', show: { kind: 'chart', show: 'tt.apple4.banana2' } },
         { say: 'Your turn. With a grown-up, make a T-chart on paper. Ask some people if they like apples or bananas more, and make one mark for each answer. Then count the people, and check your marks.', show: { kind: 'chart', show: 'tt.apple5.banana6' } },
@@ -22923,9 +22923,9 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'How many more children picked the ball than the block? The ball bar stops at the 6, and the block bar stops at the 4. The ball bar goes two steps past it, so two more.', show: { kind: 'chart', show: 'b.ball6.block4' } },
         { say: 'How many fewer children picked the banana than the apple? The banana bar stops at the 1, and the apple bar stops at the 4. That is three steps, so three fewer.', show: { kind: 'chart', show: 'b.apple4.banana1' } },
         { say: 'Bars can lie down too. Which fruit did the most children pick? The watermelon, because its bar is the longest. It stops at the 7. The apple bar stops at the 5, and the banana bar stops at the 2.', show: { kind: 'chart', show: 'bl.apple5.banana2.watermelon7' } },
-        { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 120 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 120 } } },
+        { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 150 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 150 } } },
         { say: 'How many children answered in all? Each child gave one answer, so put all the bars together. Start with the longest bar, and count on. Five for dogs, and three more for birds is eight, and two more for fish is ten.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
-        { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 104 } } },
+        { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }], short: true }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 134 } } },
         { say: 'Which question can this graph answer? How many children like dogs best? Yes. How many children picked the ball? No, this graph is about pets. How old are the dogs? No. The bars show only how many children gave each answer, not how old, how big or who.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
         { say: 'Your turn. With a grown-up, count the spoons and the cups on your table. Build two towers, with one block for each thing. Which tower is taller, and how many more blocks does it have?', show: { kind: 'chart', show: 'b.ball3.block5', size: 130 } },
       ],
@@ -71857,10 +71857,15 @@ export function qve1Scene(show) {
     return rows * L1.row - (L1.row - L1.tall); };
   if (['sticks', 'open', 'mark', 'plus'].includes(look)) { const [t, o] = nums; const opened = look === 'open';
     out.h = sticksAt(opened ? t - 1 : t, opened ? o + 10 : o, opened);
-    if (look === 'plus') out.texts.push({ x: 217, y: out.h / 2 + 14, size: 42, text: '+' });
+    // The plus sign stands in a gap of its own (pass QV, the screen read): between five bundles and the loose sticks there was no room, and it
+    // was drawn on top of the fifth bundle in 50 + 4.
+    if (look === 'plus') { out.w = QVE1_WIDE + 32; out.loose.forEach((l) => { l.x += 32; }); out.texts.push({ x: 256, y: L1.tall / 2 + 14, size: 42, text: '+' }); }
     if (look === 'mark') { const foot = out.h; out.h += 84; out.texts.push({ x: 160, y: foot + 72, size: 58, text: String(t) }, { x: 200, y: foot + 72, size: 58, text: String(o) });
-      out.lines.push({ x1: 152, y1: foot + 27, x2: Math.min(t, 5) * L1.bundle / 2, y2: foot + 5 });
-      if (o) out.lines.push({ x1: 206, y1: foot + 27, x2: L1.looseX + (Math.min(o, 10) * L1.loose) / 2, y2: foot + 5 }); } }
+      // Each line ends just under its own sticks (pass QV, the screen read): with 62, two rows of bundles beside one row of loose sticks, both
+      // lines began in empty space. Past five bundles the line meets the full row, to the right of the short row under it.
+      const under = (rows) => (rows - 1) * L1.row + L1.tall + 5; const full = t > 5 && t < 9;
+      out.lines.push({ x1: 152, y1: foot + 27, x2: full ? Math.max(5 * L1.bundle / 2, (t - 5) * L1.bundle + 12) : Math.min(t, 5) * L1.bundle / 2, y2: under(full ? 1 : Math.ceil(t / 5)) });
+      if (o) out.lines.push({ x1: 206, y1: foot + 27, x2: L1.looseX + (Math.min(o, 10) * L1.loose) / 2, y2: under(Math.ceil(o / 10)) }); } }
   // Blocks: a square of one hundred, strips of ten standing beside it, and single squares two to a row, all of one size of little square.
   if (look === 'blocks' || look === 'digits') { const [h, t, o] = nums; const S = 11; const add = (x, y) => out.squares.push({ x, y, s: S }); out.w = 260; out.h = 110;
     for (let i = 0; i < 100 * h; i++) add((i % 10) * S, Math.floor(i / 10) * S);
@@ -72974,7 +72979,7 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   'bird~perch': 'bird up on a fence', 'bird~ground': 'bird down on the grass', 'cookie~nibble': 'cookie with tiny bites in its edge', 'cookie~bite': 'cookie with one huge bite in it',
   'dog~drenched': 'dog with water dripping off him', 'yarn~tangle': 'yarn all in knots', 'pumpkin~giant': 'pumpkin bigger than the dog beside it', 'pumpkin~little': 'pumpkin smaller than the dog beside it',
   'raft~river': 'flat boat made of logs', 'burrow~home': 'prairie dog in a hole under the ground', 'frame~tilt': 'picture frame hanging with one side lower', 'frame~level': 'picture frame hanging level',
-  'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
+  'hat~red': 'red hat', 'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
   // Since round three's screen read (pass NR): That reminds me!'s line 2 draws three clouds in a day sky, and a screen reader says so.
   'cloud~three': 'three clouds in the sky',
   // Since pass OA's fix round: Owl's crayons are three crayons, the jar Cat opens is open, and the bubble beside the space bubble is a
@@ -95733,7 +95738,9 @@ export function studentSummary(events, moduleIds) {
 // This is a formatting pass, not a rewrite; the lessons themselves are being rewritten in
 // the drawn-out style course by course.
 // ---------------------------------------------------------------------
-const EQUATION_RE = /(\(?-?[\d.]+[a-z]?\)?(?:\s*[-+×÷*\/]\s*\(?-?[\d.]+[a-z]?\)?)*\s*=\s*\(?-?[\d.]+[a-z]?\)?(?:\s*[-+×÷*\/]\s*\(?-?[\d.]+[a-z]?\)?)*)/g;
+// The minus sign counts as an operator in both its forms, the typed hyphen and the printed − (pass QV, the screen read): only the hyphen was read, so
+// the line 14 − 3 = 11 was printed as 3 = 11, a wrong fact, in every explanation that wrote the printed sign. A hidden number's ? is a number here too.
+const EQUATION_RE = /(\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?(?:\s*[-−+×÷*\/]\s*\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?)*\s*=\s*\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?(?:\s*[-−+×÷*\/]\s*\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?)*)/g;
 export function formatTeachingText(text) {
   const src = String(text || '');
   if (!src.trim() || src.includes('\n') || src.includes('[[') || src.includes('**')) return src;

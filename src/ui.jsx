@@ -2562,6 +2562,8 @@ const QRS3_JOB_ART = {
 };
 const QRS3Job = ({ kind, dk }) => <g>{QRS3_CARD(dk)}{QRS3_JOB_ART[kind]}</g>;
 const ICON_LOOKS = {
+  // The app's hat in red with a blue band (pass QV, the screen read): Say It So I Can Do It says a red hat and a blue one, and both were drawn blue.
+  'hat~red': ({ dk }) => <g><ellipse cx="50" cy="66" rx="40" ry="10" fill={dk ? '#D2654C' : '#B8452E'} stroke="#5E1D12" strokeWidth="3" /><path d="M28 64V40a22 14 0 0 1 44 0v24" fill={dk ? '#DC7A63' : '#CE5A42'} stroke="#5E1D12" strokeWidth="3" /><rect x="29.5" y="53" width="41" height="8" fill="#3F5F9E" /></g>,
   // What a word means' pictures (pass QR, engineer L6). The other halves of three pairs are the app's own yarn, boat, nest and dog.
   'door~gap': ({ dk, gold }) => <QR6Door dk={dk} gold={gold} gap />,
   'door~shut': ({ dk, gold }) => <QR6Door dk={dk} gold={gold} />,
@@ -3344,7 +3346,7 @@ const qve10Tile = (show) => (/^t\./.test(show) ? 224 : 100);
 function DigitalPic({ hour = 3, minute = 0, size = 120, tile = false }) {
   const text = `${hour}:${String(minute).padStart(2, '0')}`;
   return (
-    <svg viewBox="0 0 100 56" width={size} role="img" aria-label={`digital clock showing ${text}`} style={{ display: 'block', margin: '0 auto', height: 'auto' }}>
+    <svg viewBox="0 0 100 56" width={size} role="img" aria-label={`digital clock showing ${text}`} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
       <rect x="4" y="4" width="92" height="48" rx="10" fill="#2E3A36" stroke={tile && C.mode === 'dark' ? '#9CC7B0' : '#2E2E2E'} strokeWidth="2" />
       <rect x="12" y="12" width="76" height="32" rx="5" fill="#1B2422" />
       <text x="50" y="30" textAnchor="middle" dominantBaseline="central" fontFamily={FONT} fontSize="24" fontWeight="700" fill="#9CF0B0">{text}</text>
@@ -24214,7 +24216,9 @@ function EduSphereScreens() {
     // a side each stood 12 pixels to the right of its tile's middle, over its edge, and past it on a 320-pixel phone (found by the tile edges
     // check in pass QR), so their tiles take three a side too, and each drawing is held to its tile's inside. Their scenes (world:, bio:, nature: and skylab:) do as
     // well: three in a row drew 50 pixels wide on that phone, a ring around a monkey's ear ten, and now 64.
-    const snugTiles = sumFour || (!!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 3 && !!rowTileColumns(q) && q.choices.some((c) => /^(?:world|verse|geo|blox|bio|nature|skylab|atlas|serve|civic|hearth|page|lined|jot|howto|money|stall|studio):/.test(String(c)) || (/^icon:/.test(String(c)) && QRS3_ROOMY.test(String(c).slice(5)))));
+    // Grade 1's clocks, bar graphs and T-charts (chart:) take three a side too (pass QV, the screen read): a clock drew 72 wide on a 390-pixel phone, its
+    // numbers eight tall, and a digital clock stood past its tile's right edge.
+    const snugTiles = sumFour || (!!q && q.type === 'choice' && Array.isArray(q.choices) && q.choices.length === 3 && !!rowTileColumns(q) && q.choices.some((c) => /^(?:chart:(?:[cdb]|bl|tt)\.|(?:world|verse|geo|blox|bio|nature|skylab|atlas|serve|civic|hearth|page|lined|jot|howto|money|stall|studio):)/.test(String(c)) || (/^icon:/.test(String(c)) && QRS3_ROOMY.test(String(c).slice(5)))));
     // Three whole scenes to pick from with no picture above them (pass ON, engineer M1: Push and pull's told bank, and the weather and season
     // questions). In plain terms: three in one row drew each scene 76 pixels wide on a phone, a pushing hand about eight, small for a
     // three-year-old to tell from a pulling one; so two stand above and the third under them, each 130 wide, and Check answer still ends

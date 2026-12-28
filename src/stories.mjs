@@ -19087,6 +19087,8 @@ export const COLOR_PAGES = {
   'water-changes': ['D130', 'A sunny kitchen where grandpa\'s kettle steams on the stove, a tray of ice cubes sits on the counter and one cube melts into a puddle, a child watching'],
   'animal-needs': ['D131', 'A puppy in a sunny laundry room with a food bowl, a water dish and a soft striped bed, a chew toy, a child kneeling to pet it and a window with a tree outside'],
   'leaders-near-and-far': ['D132', 'A town hall, a bigger state capitol with a dome and the White House side by side along a tree-lined street, with lampposts, people walking and clouds'],
+  'how-we-know-long-ago': ['D589', 'A grandpa and a child on an attic floor beside an open trunk, with a quilt, a toy horse on wheels, an old lace-up boot and a round-topped lamp around them'],
+  'before-and-after': ['D590', 'A long string stretched between two trees with four pictures pinned on it in a row, a candle, an oil lamp, a wagon and a car, and a dog and two birds looking up'],
   'goods-and-services': ['D133', 'A town sidewalk with a hat shop window full of hats and a barber shop with a striped pole, a barber cutting a boy\'s hair inside, shoppers walking by'],
   'maps-of-my-world': ['D134', 'A backyard map seen from above showing the house roof, a patio table, a sandbox, garden rows, a tree, a swing set and a doghouse, with a plain four-point compass rose in the corner'],
   'signs-around-town': ['D135', 'A town corner with an eight-sided stop sign, a car stopped in front of it, a crossing guard helping children across, a traffic light, a school and trees'],

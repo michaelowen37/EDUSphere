@@ -20877,72 +20877,137 @@ function GRADE1_SHAPES_MODULES() { return [
     sources: ['Aligned with Common Core 1.MD.A.1 in part (order three objects by length; compare the lengths of two objects indirectly by using a third object; this lesson teaches both on pictures and in words, and leaves out the child doing it by hand, which its turn with a grown-up asks for). Texas asks for no such standard in grade 1, so no TEKS is named here.'],
     generators: ['qve4-three', 'qve4-in-order', 'qve4-string', 'qve4-words', 'qve4-what-to-do'],
   },
+  // Time and data, rebuilt in pass QV (engineer E10, grade 1's read): Hours and half hours was one lesson of twelve lines and is two now, On the
+  // hour and Half past; Tally marks and graphs was one of ten and is two, Tally marks and T-charts and Bar graphs. The pictures are kind chart
+  // (qve10Scene), the banks the QVE10 block.
   {
+    // In plain terms: a child reads the short hand alone first, then learns what the long hand at the 12 says, because the common slip is to
+    // read the long hand and say 12 o'clock.
     id: 'hours-and-half-hours',
     order: 11,
-    title: 'Hours and half hours',
-    tagline: 'Reading a clock',
+    title: 'On the hour',
+    tagline: 'The short hand tells the hour',
     requires: ['eleven-to-twenty'],
     lesson: {
-      // Full standard from the start (pass KZ, TEKS 1.7E, Common Core 1.MD.B.3): the two hands by their jobs, o'clock when the
-      // minute hand points straight up, half past when it points straight down with the hour hand halfway to the next number,
-      // sixty minutes in an hour and thirty in half, and the digital clock as the hour, two dots and the minutes, with the two
-      // clocks showing the same time. Paintings P85 and P86 show a real wall clock and a real digital clock on their lines.
-      prose: true,
-      paragraphs: ['A clock has a face with the numbers 1 to 12 around it and two hands that turn. The short hand is the **hour hand**, and it tells which hour it is. The long hand is the **minute hand**, and it tells how far into the hour you are. When the minute hand points straight up to the 12, it is **o\'clock**, and the hour hand points right at the hour. Hour hand on the 3, minute hand straight up, three o\'clock.', 'An hour is sixty minutes, so half an hour is thirty minutes. When the minute hand has gone halfway around the clock, straight down to the 6, it is **half past** the hour. The hour hand has moved too. It sits halfway between two numbers, because half of the hour has gone by, and the hour is the number it just passed. Minute hand on the 6, hour hand between the 3 and the 4, half past three.', 'A **digital clock** has no hands. It shows the hour, then two dots, then the minutes. Three, two dots, two zeros is three o\'clock, and three, two dots, three zero is half past three, because thirty minutes have gone by. Both kinds of clock can show the same time. To tell the time, look at the minute hand first, straight up for o\'clock and straight down for half past, and then look at the hour hand to find the hour.'],
-      keyIdea: 'The short hand is the hour hand and the long hand is the minute hand. Minute hand straight up is o\'clock, straight down is half past.',
-      example: { kind: 'pair', a: { kind: 'clock', hour: 8, minute: 30 }, b: { kind: 'digital', hour: 8, minute: 30 }, caption: 'Half past eight, on a clock with hands and on a digital clock.' },
-      pictures: [{ serial: 'P85', alt: 'A round wall clock with a short hour hand and a long minute hand', step: 0 }, { serial: 'P86', alt: 'A digital alarm clock on a nightstand', step: 8 }],
+      paragraphs: ['A clock has a face with the numbers 1 to 12 around it and two hands that turn. The short hand is the **hour hand**, and it tells which hour it is. The long hand is the **minute hand**. When the long hand is at the 12, a new hour is just starting, and we say **o\'clock**. If the short hand is at the 3, it is 3 o\'clock.', 'The long hand is at the 12 for every o\'clock, so it cannot tell you which hour it is. Look for the short hand. In one hour the long hand goes all the way around, and the short hand moves just one number. One hour after 3 o\'clock, it is 4 o\'clock. After the 12 comes the 1, so one hour after 12 o\'clock, it is 1 o\'clock.', 'A **digital clock** has no hands. It shows the hour first, then two dots, then the minutes. Two zeros mean no minutes have gone by, so 3:00 is 3 o\'clock. Both kinds of clock can show the same time.'],
+      keyIdea: 'The short hand tells the hour. The long hand at the 12 says the hour is just starting, so we say o\'clock.',
+      example: { kind: 'chart', show: 'c.3.0', caption: 'The long hand is at the 12, and the short hand is at the 3. It is 3 o\'clock.' },
+      pictures: [{ serial: 'P85', alt: 'A round wall clock with a short hour hand and a long minute hand', step: 0 }, { serial: 'P86', alt: 'A digital alarm clock on a nightstand', step: 9 }],
       script: [
-        { say: 'This is a clock. It has a face with the numbers 1 to 12 around it and two hands that turn. The short hand is the hour hand. The long hand is the minute hand.', show: { kind: 'clock', hour: 3, minute: 0 } },
-        { say: 'When the long minute hand points straight up to the 12, it is o\'clock, and the short hour hand points right at the hour. Here it points to the 3, so it is three o\'clock.', show: { kind: 'clock', hour: 3, minute: 0 } },
-        { say: 'Now the hour hand points to the 8, and the minute hand still points straight up. It is eight o\'clock.', show: { kind: 'clock', hour: 8, minute: 0 } },
-        { say: 'The hour hand visits every number in turn, so there are twelve o\'clocks. One o\'clock, two o\'clock, three o\'clock, four o\'clock, five o\'clock, six o\'clock, seven o\'clock, eight o\'clock, nine o\'clock, ten o\'clock, eleven o\'clock, twelve o\'clock.', show: { kind: 'clock', hour: 12, minute: 0 } },
-        { say: 'An hour is sixty minutes. Half of an hour is thirty minutes. When the minute hand has gone halfway around, straight down to the 6, it is half past the hour.', show: { kind: 'clock', hour: 3, minute: 30 } },
-        { say: 'Look at the hour hand now. It sits halfway between the 3 and the 4, because half of the hour has gone by. The hour is the number it just passed, the 3, so it is half past three.', show: { kind: 'clock', hour: 3, minute: 30 } },
-        { say: 'Here the minute hand points down to the 6, and the hour hand is between the 10 and the 11. The hour it just passed is 10, so it is half past ten.', show: { kind: 'clock', hour: 10, minute: 30 } },
-        { say: 'Half past works the same way for every hour. Half past one, half past two, half past three, half past four, half past five, half past six, half past seven, half past eight, half past nine, half past ten, half past eleven, half past twelve.', show: { kind: 'clock', hour: 12, minute: 30 } },
-        { say: 'A digital clock has no hands. It shows the hour, then two dots, then the minutes. Three, two dots, two zeros means three o\'clock, because no minutes have gone by yet.', show: { kind: 'digital', hour: 3, minute: 0 } },
-        { say: 'Half past three on a digital clock is three, two dots, three zero, because thirty minutes have gone by.', show: { kind: 'digital', hour: 3, minute: 30 } },
-        { say: 'Both kinds of clock can show the same time. The clock with hands says half past eight, and the digital clock says eight, two dots, three zero. That is half past eight too, because three zero is thirty minutes.', show: { kind: 'pair', a: { kind: 'clock', hour: 8, minute: 30 }, b: { kind: 'digital', hour: 8, minute: 30 } } },
-        { say: 'To tell the time, look at the minute hand first. Straight up means o\'clock. Straight down means half past. Then look at the hour hand to find the hour. This clock says eleven o\'clock.', show: { kind: 'clock', hour: 11, minute: 0 } },
+        { say: 'This is a clock. It has the numbers 1 to 12 around it, and it has two hands that turn. The short hand is the hour hand. The long hand is the minute hand.', show: { kind: 'chart', show: 'c.3.0' } },
+        { say: 'Look at just the short hand first. Which hand tells the hour? The short hand. It is at the 3, so the hour is 3.', show: { kind: 'chart', show: 'c.3.0h' } },
+        { say: 'Now find the long hand. It is at the 12, and it points straight up. That means a new hour is just starting, and no minutes have gone by.', show: { kind: 'chart', show: 'c.3.0' } },
+        { say: 'Put the two hands together. The long hand is at the 12, so we say o\'clock. The short hand is at the 3. What time is it? It is 3 o\'clock.', show: { kind: 'chart', show: 'c.3.0' } },
+        { say: 'Look out! Demetrio says it is 12 o\'clock. Is he right? No. He read the long hand, and the long hand is at the 12 for every o\'clock. The short hand is at the 5, so it is 5 o\'clock.', show: { kind: 'chart', show: 'c.5.0' } },
+        { say: 'Which clock shows 8 o\'clock? The first one, because its short hand is at the 8. The short hand on the other clock is at the 9, so that one shows 9 o\'clock.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.8.0', size: 120 }, b: { kind: 'chart', show: 'c.9.0', size: 120 } } },
+        { say: 'Now which hand is at the 12? Both hands are! The short hand and the long hand are at the 12 together, so it is 12 o\'clock.', show: { kind: 'chart', show: 'c.12.0' } },
+        { say: 'It is 3 o\'clock. What time will it be in one hour? The long hand goes all the way around, back to the 12. The short hand moves just one number, from the 3 to the 4. It will be 4 o\'clock.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.3.0', size: 120 }, b: { kind: 'chart', show: 'c.4.0', size: 120 } } },
+        { say: 'It is 1 o\'clock. What time was it one hour ago? Go back one number. The number before the 1 is the 12, because the numbers go around in a ring. It was 12 o\'clock.', show: { kind: 'chart', show: 'c.1.0' } },
+        { say: 'A digital clock has no hands. It shows the hour first, then two dots, then the minutes. The two zeros mean no minutes have gone by. It is 7 o\'clock.', show: { kind: 'chart', show: 'd.7.0' } },
+        { say: 'Which digital clock shows the same time as a clock with hands? Read the short hand. It is at the 10. Then look for a 10 before the two dots. Both clocks say 10 o\'clock.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.10.0', size: 120 }, b: { kind: 'chart', show: 'd.10.0', size: 120 } } },
+        { say: 'Every number on the clock gets a turn. The short hand has come to 11 o\'clock now. Where will it go next? To the 12, and then to the 1 again.', show: { kind: 'chart', show: 'c.11.0' } },
+        { say: 'Your turn. With a grown-up, find a clock that has hands. Which hand is the short one? Look again when the long hand is at the 12, and say what time it is.', show: { kind: 'chart', show: 'c.6.0' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.7E (tell time to the hour and half hour using analog and digital clocks) and Common Core 1.MD.B.3 (tell and write time in hours and half-hours using analog and digital clocks).'],
-    generators: ['tm1-oclock', 'tm1-half-past', 'tm1-which-clock', 'tm1-hands', 'tm1-up-or-down', 'tm1-digital-read', 'tm1-match-digital', 'tm1-minutes', 'tm1-hand-between', 'tm1-write-digital'],
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.7E in part (tell time to the hour and half hour using analog and digital clocks; this lesson teaches time to the hour, and Half past teaches the half hour) and Common Core 1.MD.B.3 in part (tell and write time in hours and half-hours using analog and digital clocks; this lesson teaches telling time in hours, and leaves out writing it by hand).'],
+    generators: ['qve10-oclock', 'qve10-show-clock', 'qve10-same-hour', 'qve10-which-hand', 'qve10-hour-later', 'qve10-hour-right'],
   },
   {
-    id: 'tallies-and-graphs',
+    // In plain terms: half past is half of a turn, so the short hand has moved half of its way too. A child who knows that never says the hour
+    // the short hand is coming to, and sees when a clock is drawn wrong.
+    id: 'half-past',
     order: 12,
-    title: 'Tally marks and graphs',
-    tagline: 'Collecting data and showing it',
-    requires: ['picture-graphs-k'],
+    title: 'Half past',
+    tagline: 'Half way around, half way there',
+    requires: ['hours-and-half-hours', 'halves-and-fourths'],
     lesson: {
-      // Full standard from the start (pass KZ, TEKS 1.8A to 1.8C, Common Core 1.MD.C.4): collecting data by asking, tally
-      // marks with the fifth across the other four, a T-chart, a picture graph and a bar graph of the same data, and the
-      // questions a graph answers (most, fewest, how many more, how many in all), with a graph made from tally marks.
-      prose: true,
-      paragraphs: ['**Data** is information you collect. Ask every child in a class which pet they have, write down each answer, and you have collected data. That is called collecting data. A quick way to write an answer down is a **tally mark**, one small line for each answer. When you reach five, draw the fifth line across the other four, the way a gate closes. Then the marks come in groups of five, and you can count them by fives first and then by ones. A tally chart sorts the answers into groups, dogs, fish and birds, with tally marks beside each. A **T-chart** is a chart with two columns and a line between them, in the shape of the letter T, one column for each kind of answer.', 'A **picture graph** shows the same data with one picture for each answer, every row starting at the same end. A **bar graph** shows each group as a bar. The taller the bar, the more answers in that group, and you read the top of each bar against the numbers up the side to find how many. You can make a graph from tally marks. Count each row of tallies, then draw that many pictures, or a bar that tall.', 'A graph answers questions. Which group has the most? The tallest bar. Which has the fewest? The shortest bar. How many more dogs than fish? Compare the two bars, four dogs and two fish, so two more. How many in all? Add the groups, four dogs, two fish and three birds, nine in all. A graph can also give you new questions to ask, such as how many fewer fish than dogs there are.'],
-      keyIdea: 'Data is information you collect. Tally marks count it in groups of five. A picture graph or a bar graph shows it, so you can see the most, the fewest and how many in all.',
-      example: { kind: 'bargraph', rows: [{ icon: 'dog', count: 4 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }], caption: 'A bar graph of pets. Four dogs, two fish and three birds, nine in all.' },
-      // A painting of the real thing (Mikey, pass KZ: a generated picture wherever it would look better than a drawing): a
-      // teacher tallying a class's answers on the collecting-data line, which names no counts, so no painted count can disagree.
-      pictures: [{ serial: 'P87', alt: 'A teacher writing each answer down as a tally mark on a whiteboard while children raise their hands', step: 0 }],
+      paragraphs: ['In one hour the long hand goes all the way around the clock, and that takes sixty minutes. Half way around, it is at the 6. Half of the hour has gone by, thirty minutes, so we say **half past**.', 'The short hand moves too, slowly. When half of the hour has gone by, it is half way to the next number. At half past 3 it is between the 3 and the 4. It has gone past the 3, and it has not come to the 4 yet, so the hour is still 3.', 'A digital clock shows half past 3 as 3:30, because thirty minutes have gone by. Some people read that as three thirty, and it is the same time. Half an hour after half past 3, the long hand is back at the 12, and it is 4 o\'clock.'],
+      keyIdea: 'At half past, the long hand is half way around, so the short hand is half way to the next number. The hour is the number it has gone past.',
+      example: { kind: 'chart', show: 'c.3.30', caption: 'The long hand is at the 6, and the short hand has gone past the 3. It is half past 3.' },
+      pictures: [{ serial: 'P514', alt: 'A girl with short black hair and brown skin in a red coat standing on a round stone path that goes all the way around a small pond, exactly half way around from a wooden bench', step: 1 }],
       script: [
-        { say: 'Data is information you collect. Ask every child in a class which pet they have, write down each answer, and you have collected data. That is called collecting data.', show: { kind: 'tally', rows: [{ icon: 'dog', count: 4 }, { icon: 'fish', count: 2 }] } },
-        { say: 'A tally mark is one small line for one answer. Count the tally marks for dogs. One, two, three, four. Four children have a dog.', show: { kind: 'tally', rows: [{ icon: 'dog', count: 4 }] } },
-        { say: 'When you reach five, draw the fifth line across the other four, the way a gate closes. Then the marks come in groups of five, and you can count them by fives first and then by ones. Five, six, seven.', show: { kind: 'tally', rows: [{ icon: 'dog', count: 7 }] } },
-        { say: 'This tally chart sorts the answers into three groups, dogs, fish and birds, with tally marks beside each. Count by fives, then by ones. Seven dogs, three fish and five birds.', show: { kind: 'tally', rows: [{ icon: 'dog', count: 7 }, { icon: 'fish', count: 3 }, { icon: 'bird', count: 5 }] } },
-        { say: 'A T-chart has two columns with a line between them, in the shape of the letter T. One column holds one kind of answer, and the other column holds the other. Six balls and four blocks.', show: { kind: 'tally', rows: [{ icon: 'ball', count: 6 }, { icon: 'block', count: 4 }], layout: 'tchart' } },
-        { say: 'A picture graph shows the same data with one picture for each answer, every row starting at the same end. Four dogs, two fish and three birds.', show: { kind: 'picto', rows: [{ icon: 'dog', count: 4 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] } },
-        { say: 'A bar graph shows each group as a bar. The taller the bar, the more answers in that group. Read the top of each bar against the numbers up the side to find how many. The dog bar reaches 4.', show: { kind: 'bargraph', rows: [{ icon: 'dog', count: 4 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] } },
-        { say: 'A graph answers questions. Which group has the most? The tallest bar, the dogs. Which has the fewest? The shortest bar, the fish. How many more dogs than fish? Four and two, so two more.', show: { kind: 'bargraph', rows: [{ icon: 'dog', count: 4 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] } },
-        { say: 'To find how many in all, add the groups. Four dogs, two fish and three birds make nine in all. A graph can give you new questions too, such as how many fewer fish than dogs there are.', show: { kind: 'bargraph', rows: [{ icon: 'dog', count: 4 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] } },
-        { say: 'You can make a graph from tally marks. Count each row of tallies, then draw that many pictures, or a bar that tall. Six balls become a bar that reaches 6.', show: { kind: 'pair', a: { kind: 'tally', rows: [{ icon: 'ball', count: 6 }, { icon: 'block', count: 4 }] }, b: { kind: 'bargraph', rows: [{ icon: 'ball', count: 6 }, { icon: 'block', count: 4 }] } } },
+        { say: 'It is 3 o\'clock, and a new hour is just starting. The long hand is at the 12. In one hour it will go all the way around, and that takes sixty minutes.', show: { kind: 'chart', show: 'c.3.0' } },
+        { say: 'Now the long hand is only half way around. It went from the 12 down to the 6. Half of the hour has gone by, and half of an hour is thirty minutes.', show: { kind: 'chart', show: 'c.3.30f' } },
+        { say: 'Where is the short hand at half past 3? Half of the hour has gone by, so the short hand has gone half way to the next number. It is between the 3 and the 4.', show: { kind: 'chart', show: 'c.3.30' } },
+        { say: 'What time is it? The long hand is at the 6, so we say half past. The short hand has gone past the 8. It is half past 8.', show: { kind: 'chart', show: 'c.8.30' } },
+        { say: 'Look out! The short hand is between the 5 and the 6. Is it half past 5 or half past 6? It has gone past the 5, and it has not come to the 6 yet. It is half past 5.', show: { kind: 'chart', show: 'c.5.30' } },
+        { say: 'This one is between the 12 and the 1. The short hand has gone past the 12, so it is half past 12.', show: { kind: 'chart', show: 'c.12.30' } },
+        { say: 'Which clock shows half past 4? The first one. Its short hand is half way between the 4 and the 5. The other clock is drawn wrong! Its short hand is right at the 4, as if the hour had just started.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.4.30', size: 120 }, b: { kind: 'chart', show: 'c.4.30w', size: 120 } } },
+        { say: 'A digital clock shows half past 9 like this. The 9 is the hour, and the 30 means thirty minutes have gone by.', show: { kind: 'chart', show: 'd.9.30' } },
+        { say: 'Which digital clock shows the same time as this clock with hands? The short hand has gone past the 2, so look for a 2 before the two dots, and a 30 after them. Both clocks say half past 2.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.2.30', size: 120 }, b: { kind: 'chart', show: 'd.2.30', size: 120 } } },
+        { say: 'It is 7 o\'clock. What time will it be in half an hour? The long hand goes half way around, down to the 6. It will be half past 7.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.7.0', size: 120 }, b: { kind: 'chart', show: 'c.7.30', size: 120 } } },
+        { say: 'It is half past 7. What time will it be in half an hour? The long hand goes from the 6 back up to the 12, and a new hour starts. It will be 8 o\'clock.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.7.30', size: 120 }, b: { kind: 'chart', show: 'c.8.0', size: 120 } } },
+        { say: 'Which time comes first in one afternoon, half past 2 or 3 o\'clock? At half past 2, the short hand has not come to the 3 yet. So half past 2 comes first, and 3 o\'clock comes last.', show: { kind: 'pair', a: { kind: 'chart', show: 'c.2.30', size: 120 }, b: { kind: 'chart', show: 'c.3.0', size: 120 } } },
+        { say: 'Your turn. With a grown-up, look at a clock with hands when the long hand is at the 6. Which two numbers is the short hand between? Then say the time.', show: { kind: 'chart', show: 'c.10.30' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.8A in part (collect, sort, and organize data in up to three categories using models/representations such as tally marks or T-charts; this lesson teaches collecting answers, tally marks in groups of five, a tally chart and a T-chart, and leaves out collecting data of one\'s own), 1.8B in part (use data to create picture and bar-type graphs; this lesson teaches how a row of tally marks becomes a row of pictures or a bar of that height, and leaves out making a whole graph) and 1.8C (draw conclusions and generate and answer questions using information from picture and bar-type graphs), and Common Core 1.MD.C.4 (organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another).'],
-    generators: ['dg1-count-tally', 'dg1-fives', 'dg1-read-bar', 'dg1-bar-most', 'dg1-bar-more', 'dg1-bar-total', 'dg1-tally-to-graph', 'dg1-which-shows', 'dg1-collect', 'dg1-graph-question'],
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.7E in part (tell time to the hour and half hour using analog and digital clocks; this lesson teaches time to the half hour, and On the hour teaches the hour) and Common Core 1.MD.B.3 in part (tell and write time in hours and half-hours using analog and digital clocks; this lesson teaches telling time in half-hours, and leaves out writing it by hand).'],
+    generators: ['qve10-half', 'qve10-same-half', 'qve10-show-half', 'qve10-where-hand', 'qve10-first-time', 'qve10-half-later'],
+  },
+  {
+    // In plain terms: one mark is one child's answer, so the marks and the children can be checked against each other, and the fifth mark makes a
+    // group nobody has to count again. The graphs that stood here are Bar graphs, next.
+    id: 'tallies-and-graphs',
+    order: 13,
+    title: 'Tally marks and T-charts',
+    tagline: 'One mark for one answer',
+    requires: ['count-the-groups', 'picture-graphs-k'],
+    lesson: {
+      paragraphs: ['**Data** is information you collect. Ask every child in a class which pet they like best, and write down each answer. A quick way to write is a **tally mark**, one small line for one answer. The fifth mark goes across the other four, like a gate, and that makes a group of five.', 'Groups of five are fast to count. Two groups of five and two more are five, ten, eleven, twelve. After a full group, the next mark starts a new group.', 'A tally chart has one row for each answer. A **T-chart** has two sides, one for each of two answers, and its lines make a big letter T. One mark is one child, so you can check your chart. If seven children answered and there are only six marks, one answer was missed. If there are eight marks, one child was counted two times.'],
+      keyIdea: 'Make one tally mark for each answer. The fifth mark goes across the other four, so you can count by fives.',
+      example: { kind: 'chart', show: 't.dog7', caption: 'One group of five and two more. Seven children like dogs best.' },
+      // The painting of a teacher tallying a class's answers names no counts, so no painted count can disagree.
+      pictures: [{ serial: 'P87', alt: 'A teacher writing each answer down as a tally mark on a whiteboard while children raise their hands', step: 0 }, { serial: 'P515', alt: 'A boy with short brown hair and light tan skin in a striped shirt, holding a clipboard and a pencil and asking a girl with two black braids and dark brown skin a question on a playground', step: 7 }],
+      script: [
+        { say: 'Which pet do the children in this class like best? Ask every child, and write down each answer. The information you collect is called data.', show: { kind: 'chart', show: 'a.dog.fish.dog.bird.dog' } },
+        { say: 'Here is a fast way to write an answer down. Make one small line. It is called a tally mark, and one mark is one child\'s answer. How many children like dogs best? One, two, three, four.', show: { kind: 'chart', show: 't.dog4' } },
+        { say: 'One more child likes dogs best. Which picture is right now? The bottom one. The fifth mark goes across the other four, like a gate, and that makes a group of five.', show: { kind: 'pair', stack: true, a: { kind: 'chart', show: 't.dog4', size: 230 }, b: { kind: 'chart', show: 't.dog5', size: 230 } } },
+        { say: 'And one more child likes dogs best! The group of five is full, so the new mark starts a new group. Now there are six marks.', show: { kind: 'chart', show: 't.dog6' } },
+        { say: 'Which picture shows 12? You do not have to count every mark. Count by fives, and then count on. Five, ten, eleven, twelve. Two groups of five and two more is twelve.', show: { kind: 'chart', show: 't.fish12' } },
+        { say: 'This tally chart has a row for each fruit. How many children picked the apple? Seven. How many picked the banana? Five. How many picked the orange? Three.', show: { kind: 'chart', show: 't.apple7.banana5.orange3' } },
+        { say: 'How many children answered? One mark is one child, so count both rows. Six for the ball and four for the block is ten, so ten children answered.', show: { kind: 'chart', show: 't.ball6.block4' } },
+        { say: 'Baraka asks his friends to pick the ball or the teddy bear. Here are the answers as they came in. Ball, teddy bear, ball, ball. It is hard to see how many picked each one.', show: { kind: 'chart', show: 'a.ball.teddy.ball.ball' } },
+        { say: 'So he sorts them in a T-chart. Its lines make a big letter T, with one side for each answer. The ball side gets three marks, and the teddy bear side gets one.', show: { kind: 'chart', show: 'tt.ball3.teddy1' } },
+        { say: 'Which T-chart shows his answers? The first one, with three for the ball. The other one has the ball marks and the teddy bear marks turned around.', show: { kind: 'pair', a: { kind: 'chart', show: 'tt.ball3.teddy1', size: 130 }, b: { kind: 'chart', show: 'tt.ball1.teddy3', size: 130 } } },
+        { say: 'Now check a chart. Seven children answered. Count the apple marks and the banana marks, and there are six. Six is fewer than seven. What happened? One answer was missed.', show: { kind: 'chart', show: 'tt.apple4.banana2' } },
+        { say: 'Five children answered this time, and there are six marks. That is more marks than children. What happened? One child was counted two times. With just as many marks as children, every answer is there.', show: { kind: 'chart', show: 'tt.apple4.banana2' } },
+        { say: 'Your turn. With a grown-up, make a T-chart on paper. Ask some people if they like apples or bananas more, and make one mark for each answer. Then count the people, and check your marks.', show: { kind: 'chart', show: 'tt.apple5.banana6' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.8A in part (collect, sort, and organize data in up to three categories using models/representations such as tally marks or T-charts; this lesson teaches tally marks, a tally chart, sorting answers into a T-chart and checking it, and leaves out the child collecting data by asking people, which its turn with a grown-up asks for).'],
+    generators: ['qve10-tally', 'qve10-next-mark', 'qve10-show-tally', 'qve10-make-chart', 'qve10-check-chart', 'qve10-all-marks'],
+  },
+  {
+    // In plain terms: the marks of Tally marks and T-charts become bars, and a bar is read at its end against the numbers, so nobody counts again. A
+    // graph also has things it cannot say, which are close to what it can.
+    id: 'bar-graphs-1',
+    order: 14,
+    title: 'Bar graphs',
+    tagline: 'Read where the bar stops',
+    requires: ['tallies-and-graphs', 'picture-graphs-k'],
+    lesson: {
+      paragraphs: ['A **bar graph** has one bar for each answer and numbers along one side. Each child is one step, so five marks make a bar that goes to the 5. To find how many, look where the bar stops and read the number. You do not have to count again.', 'The longest bar has the most, and the shortest bar has the fewest. To find how many more, look at the part of the longer bar that goes past the other one. To find how many in all, put the bars together. Bars can stand up or lie down, and they are read the same way.', 'A graph answers some questions and not others. A graph of the pets children like best tells how many children like dogs best. It does not tell how old the dogs are, who picked them, or which pet the teacher likes.'],
+      keyIdea: 'A bar goes as far as its count. Look where it stops, and read the number.',
+      example: { kind: 'chart', show: 'b.dog5.fish2.bird3', caption: 'The dog bar stops at the 5, so five children like dogs best.' },
+      pictures: [{ serial: 'P516', alt: 'Two children, a girl with curly red hair and pale skin in a blue dress and a boy with black hair and golden skin in a yellow shirt, standing three towers of wooden blocks of three different heights in a row on a low table', step: 12 }],
+      script: [
+        { say: 'Children told Iolana which pet they like best, and she made one tally mark for each child. Five for dogs, two for fish and three for birds. Now she will make a bar graph.', show: { kind: 'chart', show: 't.dog5.fish2.bird3' } },
+        { say: 'A bar graph has a bar for each answer, and numbers up the side. Each child is one step. There are five marks for dogs, so the dog bar goes up five steps and stops at the 5.', show: { kind: 'chart', show: 'b.dog5.fish0.bird0' } },
+        { say: 'Which bar graph shows these marks? This one. The dog bar goes to the 5, the fish bar goes to the 2, and the bird bar goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 't.dog5.fish2.bird3', size: 140 }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 130 } } },
+        { say: 'How many children like birds best? You do not have to count again. Find the bird bar, look where it stops, and read the number. It stops at the 3, so three children do.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
+        { say: 'Which toy did the most children pick? The ball bar is the longest, so it is the ball. The teddy bear bar is the shortest, so the fewest children picked the teddy bear. The block bar is in the middle.', show: { kind: 'chart', show: 'b.ball6.block4.teddy2' } },
+        { say: 'How many more children picked the ball than the block? The ball bar stops at the 6, and the block bar stops at the 4. The ball bar goes two steps past it, so two more.', show: { kind: 'chart', show: 'b.ball6.block4' } },
+        { say: 'How many fewer children picked the banana than the apple? The banana bar stops at the 1, and the apple bar stops at the 4. That is three steps, so three fewer.', show: { kind: 'chart', show: 'b.apple4.banana1' } },
+        { say: 'Bars can lie down too. Which fruit did the most children pick? The orange, because its bar is the longest. It stops at the 7. The apple bar stops at the 5, and the banana bar stops at the 2.', show: { kind: 'chart', show: 'bl.apple5.banana2.orange7' } },
+        { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 120 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 120 } } },
+        { say: 'How many children answered in all? Each child gave one answer, so put all the bars together. Five for dogs, and three more for birds is eight, and two more for fish is ten.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
+        { say: 'Here is a picture graph of the same data, with one picture for each child. A bar graph has one step where a picture graph has one picture. The dog row and the dog bar both say five.', show: { kind: 'pair', a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 130 } } },
+        { say: 'Which question can this graph answer? How many children like dogs best? Yes. How old are the dogs? No. Which pet does the teacher like best? No. The bars show only how many children gave each answer, not how old, how big or who.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
+        { say: 'Your turn. With a grown-up, count the spoons, the forks and the cups on your table. Build a tower of blocks for each one, one block for each thing. Which tower is the tallest, and how many more blocks does it have than the shortest?', show: { kind: 'chart', show: 'b.ball3.teddy5.block4' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC 111.3, Adopted 2012) 1.8B in part (use data to create picture and bar-type graphs; this lesson teaches how marks become the bars of a graph and choosing the graph that shows them, and leaves out the child making a graph by hand, which its turn with a grown-up asks for) and 1.8C in part (draw conclusions and generate and answer questions using information from picture and bar-type graphs; this lesson teaches drawing conclusions, answering questions and telling which question a graph can answer, and leaves out the child making up a question), and Common Core 1.MD.C.4 (organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another).'],
+    generators: ['qve10-make-bars', 'qve10-read-bar', 'qve10-one-more-bar', 'qve10-bar-more', 'qve10-bar-all', 'qve10-can-answer'],
   },
 ]; }
 
@@ -59934,119 +59999,203 @@ Object.assign(GENERATORS, {
     return qve4Ask(rng, { story: k === 'far' ? `The ${a} and the ${b} are in two rooms. Shirin wants to know which is longer.` : `Shirin wants to know which is longer. The ${a} and the ${b} both go past the end of the string.`, prompt: 'What should she do?', answer: P.answer, show: `w.${a}-${k === 'far' ? 'n' : 'l'}.${b}-${k === 'far' ? 'n' : 'l'}`, about: [`qve4 rooms ${[a, b].sort().join(' ')}`], wrong: Object.fromEntries(no.map((c) => [c, { name: 'That', why: P.wrong[c] }])), explain: P.say }); },
 });
 
-// Time to the hour and half hour (pass KZ, TEKS 1.7E). A choice 'clock:3:30' or 'digital:3:30' is a clock the screen draws.
-const timeWords = (h, m) => (m === 30 ? `Half past ${hourWord(h)}` : `${capFirst(hourWord(h))} o'clock`);   // capitalized wholes, as choices read
-const otherHour = (rng, h) => { const d = pick(rng, [1, 2, -1]); return ((h + d + 11) % 12) + 1; };
+// -----------------------------------------------------------------------------------------------------------------
+// On the hour, Half past, Tally marks and T-charts, and Bar graphs (grade 1; pass QV, engineer E10). In plain terms: one picture kind (chart; a tile is
+// chart:c.4.30) for a clock and for a class's answers, and the banks that ask about them. Every answer and every reason is worked out from
+// the hour, the marks or the counts a picture is made of, never written per question; the screen only draws what qve10Scene hands it.
+//
+//   c.4.0  c.4.30    a clock with hands, the hour and then 0 or 30. A letter after it: h the short hand alone, f the half of the face the long
+//                    hand has passed is shaded, w drawn wrong (the short hand still right at the hour at half past).
+//   d.4.30           a digital clock.
+//   t.dog7.fish3     a tally chart, one row for each answer, one to three rows; an l after a count leaves its last five marks uncrossed.
+//   tt.ball6.block4  a T-chart, two answers side by side.
+//   b.dog5.fish2     a bar graph standing up, two or three bars; bl the same lying down. A bar of 0 is not drawn yet.
+//   a.dog.fish.dog   the answers as they came in, one picture for each child.
+// -----------------------------------------------------------------------------------------------------------------
+// What the children were asked, and how each answer is said: of many children, of one child, and by its name.
+export const QVE10_SETS = {
+  pet: { which: 'Which pet do the most children like best?', dog: ['like dogs best', 'likes dogs best', 'dog'], fish: ['like fish best', 'likes fish best', 'fish'], bird: ['like birds best', 'likes birds best', 'bird'] },
+  toy: { which: 'Which toy did the most children pick?', ball: ['picked the ball', 'picks the ball', 'ball'], teddy: ['picked the teddy bear', 'picks the teddy bear', 'teddy bear'], block: ['picked the block', 'picks the block', 'block'] },
+  fruit: { which: 'Which fruit did the most children pick?', apple: ['picked the apple', 'picks the apple', 'apple'], banana: ['picked the banana', 'picks the banana', 'banana'], orange: ['picked the orange', 'picks the orange', 'orange'] },
+};
+const QVE10_ICONS = { pet: ['dog', 'fish', 'bird'], toy: ['ball', 'teddy', 'block'], fruit: ['apple', 'banana', 'orange'] };
+const QVE10_OF = Object.fromEntries(Object.entries(QVE10_ICONS).flatMap(([s, list]) => list.map((i) => [i, QVE10_SETS[s][i]])));
+export const qve10Name = (icon) => QVE10_OF[icon][2];
+// The hour a number of hours away on the ring of twelve: after 12 comes 1, and before 1 comes 12.
+export const qve10Hour = (h) => ((((h - 1) % 12) + 12) % 12) + 1;
+// A picture's token, read into its parts, or null where the screen could not draw it.
+export function qve10Read(token) { const [kind, ...parts] = String(token).split('.');
+  if (kind === 'c' || kind === 'd') { const h = Number(parts[0]); const m = /^(0|30)([hfw])?$/.exec(parts[1] || ''); if (parts.length !== 2 || !/^\d+$/.test(parts[0]) || h < 1 || h > 12 || !m || (kind === 'd' && m[2]) || (/[fw]/.test(m[2] || '') && m[1] === '0')) return null; return { kind, hour: h, minute: Number(m[1]), flag: m[2] || null }; }
+  if (kind === 'a') return parts.length >= 2 && parts.length <= 8 && parts.every((i) => QVE10_OF[i]) ? { kind, list: parts } : null;
+  const most = { t: 20, tt: 10, b: 8, bl: 8 }[kind]; if (!most) return null; const rows = parts.map((p) => { const m = /^([a-z]+?)(\d+)(l)?$/.exec(p); return m && QVE10_OF[m[1]] && Number(m[2]) <= most && (!m[3] || (/^t/.test(kind) && Number(m[2]) > 0 && Number(m[2]) % 5 === 0)) ? { icon: m[1], n: Number(m[2]), loose: !!m[3] } : null; });
+  return rows.every(Boolean) && new Set(rows.map((r) => r.icon)).size === rows.length && rows.length <= 3 && rows.length >= (kind === 't' ? 1 : 2) && (kind !== 'tt' || rows.length === 2) ? { kind, rows } : null; }
+// The marks of one row: four lines and a fifth across them for each full group, then the loose ones; the last five stay loose where a row says so.
+const qve10Marks = (r, x, y) => { const groups = Math.floor(r.n / 5) - (r.loose ? 1 : 0); const rest = r.n - groups * 5; const out = [];
+  for (let k = 0; k < groups; k += 1) { const at = x + k * 38; for (let i = 0; i < 4; i += 1) out.push({ x1: at + i * 7, y1: y, x2: at + i * 7, y2: y + 24 }); out.push({ x1: at - 4, y1: y + 20, x2: at + 25, y2: y + 4, cross: true }); }
+  for (let i = 0; i < rest; i += 1) out.push({ x1: x + groups * 38 + i * 7, y1: y, x2: x + groups * 38 + i * 7, y2: y + 24 }); return out; };
+// Where everything stands, in the picture's own units, so a test can hold a hand's turn, a row's marks and a bar's height to what is said of them.
+export function qve10Scene(token) { const p = qve10Read(token); if (!p) return null;
+  if (p.kind === 'c') { const half = p.minute === 30; return { ...p, w: 100, h: 100, short: qve10Hour(p.hour) % 12 * 30 + (half && p.flag !== 'w' ? 15 : 0), long: p.flag === 'h' ? null : half ? 180 : 0, shaded: p.flag === 'f' }; }
+  if (p.kind === 'd') return { ...p, w: 100, h: 56, text: `${p.hour}:${p.minute ? '30' : '00'}` };
+  if (p.kind === 'a') { const per = p.list.length > 5 ? 4 : p.list.length; return { ...p, w: per * 46 + 8, h: Math.ceil(p.list.length / per) * 46 + 8, items: p.list.map((icon, i) => ({ icon, x: 6 + (i % per) * 46, y: 6 + Math.floor(i / per) * 46 })) }; }
+  if (p.kind === 't') return { ...p, w: 206, h: p.rows.length * 40 + 6, rows: p.rows.map((r, i) => ({ ...r, y: 4 + i * 40, marks: qve10Marks(r, 56, 11 + i * 40) })) };
+  if (p.kind === 'tt') { const deep = Math.max(...p.rows.map((r) => (r.n > 5 ? 2 : 1))); return { ...p, w: 132, h: 48 + deep * 34, rows: p.rows.map((r, i) => { const x = i * 66 + 20; const first = Math.min(r.n, 5); return { ...r, x: i * 66 + 15, marks: [...qve10Marks({ ...r, n: first }, x, 48), ...qve10Marks({ ...r, n: r.n - first }, x, 82)] }; }) }; }
+  const top = Math.max(6, ...p.rows.map((r) => r.n)); const step = top > 6 ? 13 : 16; const long = top * step;
+  if (p.kind === 'b') { const base = 8 + long; return { ...p, w: 26 + p.rows.length * 36 + 6, h: base + 36, top, step, base, left: 26, rows: p.rows.map((r, i) => ({ ...r, x: 26 + 8 + i * 36, long: r.n * step })) }; }
+  const across = 22; return { ...p, w: 42 + top * across + 12, h: p.rows.length * 36 + 26, top, step: across, base: p.rows.length * 36 + 4, left: 42, rows: p.rows.map((r, i) => ({ ...r, y: 8 + i * 36, long: r.n * across })) }; }
+// A tile's token (chart:t.dog12), or null.
+export const qve10Of = (c) => { const m = /^chart:([a-z0-9.]+)$/.exec(String(c)); return m && qve10Read(m[1]) ? { kind: 'chart', show: m[1] } : null; };
+// Said for a screen reader as a child sees it: where each hand is, the groups and the loose marks, how far a bar goes. It never says the time or the total.
+export const qve10Said = (c) => { const v = qve10Of(c); if (!v) return null; const p = qve10Read(v.show); const next = qve10Hour(p.hour + 1);
+  if (p.kind === 'd') return `a digital clock that says ${p.hour}:${p.minute ? '30' : '00'}`;
+  if (p.kind === 'c') return `a clock with the short hand ${p.minute && p.flag !== 'w' ? `between the ${p.hour} and the ${next}` : `at the ${p.hour}`}${p.flag === 'h' ? '' : ` and the long hand at the ${p.minute ? 6 : 12}`}`;
+  if (p.kind === 'a') return `the answers ${p.list.map(qve10Name).join(', ')}`;
+  if (p.kind === 't' || p.kind === 'tt') { const row = (r) => { const g = Math.floor(r.n / 5) - (r.loose ? 1 : 0); const k = r.n - g * 5; const said = [...(g ? [`${countWords(g)} ${g === 1 ? 'group' : 'groups'} of five`] : []), ...(k || !g ? [`${countWords(k)} loose ${k === 1 ? 'mark' : 'marks'}`] : [])].join(' and '); return `${said} for the ${qve10Name(r.icon)}`; }; return `${p.kind === 't' ? 'tally marks' : 'a T-chart'}, ${p.rows.map(row).join(', ')}`; }
+  return `a bar graph, ${p.rows.map((r) => `the ${qve10Name(r.icon)} bar ${r.n ? `up to the ${r.n}` : 'not drawn yet'}`).join(', ')}`; };
+// What a lesson line should name of a picture (the scripts test's rule): at least one of the answers a chart shows. A clock is a time, which its line says.
+export const qve10Nouns = (show) => { const p = qve10Read(show); return !p || p.kind === 'c' || p.kind === 'd' ? [] : [...new Set(p.list || p.rows.map((r) => r.icon))].map(qve10Name); };
+
+// The parts the banks share: a time in words, a question put together in one way, and other hours close by.
+const qve10Time = (h, m) => (m ? `Half past ${qve10Hour(h)}` : `${qve10Hour(h)} o'clock`);
+const qve10Low = (t) => t.replace('Half', 'half');
+const qve10Ask = (rng, { story = null, prompt, answer, wrong, show = null, explain, about, row = false }) => ({ type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...Object.keys(wrong)]), answer, explain, whyNot: wrong, alsoRight: [], aboutWords: about, ...(row ? { sideBySide: true } : null), visual: show ? { kind: 'chart', show } : null, explainVisual: null });
+const qve10This = (what, why) => ({ name: `This ${what}`, why });
+const qve10Near = (rng, h, n, not = []) => shuffle(rng, [-2, -1, 1, 2].map((d) => qve10Hour(h + d)).filter((x) => !not.includes(x))).slice(0, n);
+const qve10Some = (rng, list, n = 2) => Object.fromEntries(shuffle(rng, list).slice(0, n));
+const qve10Cap = (n) => (n > 20 ? String(n) : capFirst(countWords(n)));
+// Two wrong numbers beside the right one, each with its reason: both under it, both over it, or one on each side, a third of the time each where there
+// are enough, so the number in the middle is not the one to tap.
+const qve10Two = (rng, n, slips) => { const ok = slips.filter(([x], i, l) => x > 0 && x !== n && l.findIndex(([y]) => y === x) === i); const low = shuffle(rng, ok.filter(([x]) => x < n)); const high = shuffle(rng, ok.filter(([x]) => x > n)); const ways = [...(low.length > 1 ? [low.slice(0, 2)] : []), ...(high.length > 1 ? [high.slice(0, 2)] : []), ...(low.length && high.length ? [[low[0], high[0]]] : [])]; return pick(rng, ways); };
+const qve10Counted = (list) => Object.fromEntries(list.map(([x, why]) => [String(x), { name: qve10Cap(x), why }]));
+
+// On the hour.
 Object.assign(GENERATORS, {
-  'tm1-oclock': (rng) => {
-    const h = randInt(rng, 1, 12); const right = timeWords(h, 0); const o = otherHour(rng, h);
-    return { type: 'choice', story: null, prompt: 'What time is it?', choices: shuffle(rng, [right, timeWords(o, 0), timeWords(h, 30)]), answer: right,
-      explain: `The minute hand points straight up to the 12, so it is o'clock, and the hour hand points right at the ${h}. It is ${right.toLowerCase()}.`, visual: { kind: 'clock', hour: h, minute: 0 }, explainVisual: null };
-  },
-  'tm1-half-past': (rng) => {
-    const h = randInt(rng, 1, 12); const right = timeWords(h, 30); const next = (h % 12) + 1;
-    return { type: 'choice', story: null, prompt: 'What time is it?', choices: shuffle(rng, [right, timeWords(next, 30), timeWords(h, 0)]), answer: right,
-      explain: `The minute hand points straight down to the 6, so it is half past. The hour hand sits between the ${h} and the ${next}, and the hour it just passed is ${h}. It is ${right.toLowerCase()}.`, visual: { kind: 'clock', hour: h, minute: 30 }, explainVisual: null };
-  },
-  'tm1-which-clock': (rng) => {
-    const h = randInt(rng, 1, 12); const m = pick(rng, [0, 30]); const o = otherHour(rng, h); const right = `clock:${h}:${m}`;
-    return { type: 'choice', story: null, prompt: `Tap the clock that shows ${timeWords(h, m).toLowerCase()}.`, choices: shuffle(rng, [right, `clock:${o}:${m}`, `clock:${h}:${m === 30 ? 0 : 30}`]), answer: right,
-      explain: m === 30 ? `Half past ${hourWord(h)} has the minute hand straight down to the 6 and the hour hand between the ${h} and the ${(h % 12) + 1}.` : `${capFirst(hourWord(h))} o'clock has the minute hand straight up to the 12 and the hour hand right at the ${h}.`, visual: null, explainVisual: null };
-  },
-  'tm1-hands': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'Which hand is the hour hand?', choices: ['The short hand', 'The long hand'], answer: 'The short hand', explain: 'The short hand is the hour hand. It tells which hour it is.', visual: { kind: 'clock', hour: randInt(rng, 1, 12), minute: 0 }, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'Which hand is the minute hand?', choices: ['The short hand', 'The long hand'], answer: 'The long hand', explain: 'The long hand is the minute hand. It tells how far into the hour you are.', visual: { kind: 'clock', hour: randInt(rng, 1, 12), minute: 30 }, explainVisual: null }),
-  'tm1-up-or-down': (rng) => {
-    const h = randInt(rng, 1, 12); const up = rng() < 0.5;
-    return { type: 'choice', story: up ? 'The minute hand points straight up to the 12.' : 'The minute hand points straight down to the 6.', prompt: 'Is it o\'clock or half past?', choices: ['O\'clock', 'Half past'], answer: up ? 'O\'clock' : 'Half past',
-      explain: up ? 'Straight up to the 12 means o\'clock. No minutes of the hour have gone by yet.' : 'Straight down to the 6 means half past. The minute hand has gone halfway around, thirty minutes.', visual: { kind: 'clock', hour: h, minute: up ? 0 : 30 }, explainVisual: null };
-  },
-  'tm1-digital-read': (rng) => {
-    const h = randInt(rng, 1, 12); const m = pick(rng, [0, 30]); const right = timeWords(h, m); const o = otherHour(rng, h);
-    return { type: 'choice', story: null, prompt: 'What time does this digital clock show?', choices: shuffle(rng, [right, timeWords(h, m === 30 ? 0 : 30), timeWords(o, m)]), answer: right,
-      explain: m === 30 ? `The hour is ${h}, and the minutes say three zero, thirty minutes, so it is ${right.toLowerCase()}.` : `The hour is ${h}, and the minutes show two zeros, so no minutes have gone by. It is ${right.toLowerCase()}.`, visual: { kind: 'digital', hour: h, minute: m }, explainVisual: null };
-  },
-  'tm1-match-digital': (rng) => {
-    const h = randInt(rng, 1, 12); const m = pick(rng, [0, 30]); const o = otherHour(rng, h); const right = `digital:${h}:${m}`;
-    return { type: 'choice', story: null, prompt: 'Tap the digital clock that shows the same time as this clock.', choices: shuffle(rng, [right, `digital:${o}:${m}`, `digital:${h}:${m === 30 ? 0 : 30}`]), answer: right,
-      explain: `The clock with hands shows ${timeWords(h, m).toLowerCase()}. On a digital clock that is ${h}, two dots, ${m === 30 ? 'three zero' : 'two zeros'}.`, visual: { kind: 'clock', hour: h, minute: m }, explainVisual: null };
-  },
-  'tm1-minutes': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'How many minutes are in one hour?', choices: shuffle(rng, ['60', '30', '12']), answer: '60', explain: 'An hour is sixty minutes. The minute hand goes all the way around the clock in one hour.', visual: null, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'How many minutes are in half an hour?', choices: shuffle(rng, ['30', '60', '6']), answer: '30', explain: 'Half an hour is thirty minutes, half of sixty. The minute hand goes halfway around, from the 12 down to the 6.', visual: null, explainVisual: null }),
-  'tm1-hand-between': (rng) => {
-    const h = randInt(rng, 1, 12); const next = (h % 12) + 1; const right = timeWords(h, 30);
-    return { type: 'choice', story: `The minute hand points down to the 6. The hour hand is between the ${h} and the ${next}.`, prompt: 'What time is it?', choices: shuffle(rng, [right, timeWords(next, 30), timeWords(h, 0)]), answer: right,
-      explain: `Minute hand down to the 6 means half past. The hour hand has passed the ${h} and not reached the ${next}, so the hour is ${h}. It is ${right}.`, visual: { kind: 'clock', hour: h, minute: 30 }, explainVisual: null };
-  },
-  'tm1-write-digital': (rng) => {
-    const h = randInt(rng, 1, 12); const m = pick(rng, [0, 30]); const o = otherHour(rng, h); const mm = (x) => String(x).padStart(2, '0');
-    return { type: 'choice', story: null, prompt: `How is ${timeWords(h, m).toLowerCase()} written on a digital clock?`, choices: shuffle(rng, [`${h}:${mm(m)}`, `${h}:${mm(m === 30 ? 0 : 30)}`, `${o}:${mm(m)}`]), answer: `${h}:${mm(m)}`,
-      explain: `A digital clock shows the hour, two dots, then the minutes. ${timeWords(h, m)} is ${h}, two dots, ${m === 30 ? 'three zero' : 'two zeros'}.`, visual: null, explainVisual: null };
-  },
+  // What time is it? A 12 is offered about half the time, since the long hand always points there.
+  'qve10-oclock': (rng) => { const h = randInt(rng, 1, 12); const slip = h !== 12 && rng() < 0.6; const others = qve10Near(rng, h, slip ? 1 : 2, [12]);
+    return qve10Ask(rng, { prompt: pick(rng, ['What time is it?', 'What time does this clock show?']), answer: qve10Time(h, 0), show: `c.${h}.0`, about: [`qve10 clock ${h}`],
+      wrong: Object.fromEntries([...(slip ? [[qve10Time(12, 0), { name: "12 o'clock", why: 'is where the long hand is. The short hand tells the hour.' }]] : []), ...others.map((x) => [qve10Time(x, 0), { name: qve10Time(x, 0), why: `would have the short hand at the ${x}. Look for the short hand.` }])]),
+      explain: `The long hand is at the 12, so it is o'clock. The short hand is at the ${h}, so it is ${h} o'clock.` }); },
+  // The other way round: a time said, and three clocks.
+  'qve10-show-clock': (rng) => { const h = randInt(rng, 1, 12); const slip = h !== 12 && rng() < 0.4; const others = [...(slip ? [12] : []), ...qve10Near(rng, h, slip ? 1 : 2, slip ? [12] : [])];
+    return qve10Ask(rng, { prompt: `Which clock shows ${h} o'clock?`, answer: `chart:c.${h}.0`, about: [`qve10 clock ${h}`], row: true, wrong: Object.fromEntries(others.map((x) => [`chart:c.${x}.0`, qve10This('clock', x === 12 ? 'has both hands at the 12. The short hand tells the hour.' : `has its short hand at the ${x}, so it shows ${x} o'clock.`)])),
+      explain: `The short hand is at the ${h}${h === 12 ? ', and so is the long hand' : ' and the long hand is at the 12'}, so it is ${h} o'clock.` }); },
+  // A clock with hands and a digital clock, either way round.
+  'qve10-same-hour': (rng) => { const h = randInt(rng, 1, 12); const toDigital = rng() < 0.5; const slip = h !== 12 && rng() < 0.5; const others = [...(slip ? [12] : []), ...qve10Near(rng, h, slip ? 1 : 2, [12])]; const [from, to] = toDigital ? ['c', 'd'] : ['d', 'c'];
+    return qve10Ask(rng, { prompt: `Which ${toDigital ? 'digital clock' : 'clock with hands'} shows the same time?`, answer: `chart:${to}.${h}.0`, show: `${from}.${h}.0`, about: [`qve10 clock ${h}`], row: true,
+      wrong: Object.fromEntries(others.map((x) => [`chart:${to}.${x}.0`, qve10This('clock', toDigital ? (x === 12 ? 'says 12 for the hour, and only the long hand is at the 12.' : `says ${x} for the hour, and the short hand is not at the ${x}.`) : `has its short hand at the ${x}. Look at the number before the two dots.`)])),
+      explain: `The hour is ${h} on both clocks, and no minutes have gone by. Both say ${h} o'clock.` }); },
+  // Which hand? What each one does, and where each one is; at 12 o'clock both of them are in one place.
+  'qve10-which-hand': (rng) => { const S = 'The short hand'; const L = 'The long hand'; const B = 'Both hands'; const k = pick(rng, ['tells', 'at', 'at', 'one', 'top', 'top', 'round', 'round', 'both']); const h = k === 'both' ? 12 : randInt(rng, 1, 11); const top = pick(rng, ['Which hand is at the 12?', 'Which hand points straight up?']);
+    const row = { tells: ['Which hand tells the hour?', S, { [L]: "is at the 12 for every o'clock, so it cannot tell the hour.", [B]: 'do not. One of them is at the 12.' }, `The short hand tells the hour. Here it is at the ${h}.`], at: [`Which hand is at the ${h}?`, S, { [L]: 'is at the 12 now. Look at the other end of the clock.', [B]: 'are not there. One of them is at the 12.' }, `The short hand is at the ${h}, so the hour is ${h}.`],
+      one: ['Which hand moves just one number in one hour?', S, { [L]: 'goes all the way around in one hour.', [B]: 'do not. One of them goes all the way around.' }, 'In one hour the short hand moves from one number to the next.'], top: [top, L, { [S]: `is at the ${h} now.`, [B]: `are not. One of them is at the ${h}.` }, "The long hand is at the 12, so it is o'clock."],
+      round: [pick(rng, ['Which hand goes all the way around in one hour?', 'Which hand is the minute hand?']), L, null, null], both: [top, B, { [S]: 'is there, and it is not alone.', [L]: 'is there, and it is not alone.' }, "Both hands are at the 12, so it is 12 o'clock."] }[k];
+    if (k === 'round') { const names = /minute/.test(row[0]); row[2] = names ? { [S]: 'is the hour hand.', [B]: 'have two different names.' } : { [S]: 'moves just one number in one hour.', [B]: 'do not. One of them moves just one number.' }; row[3] = names ? 'The long hand is the minute hand, and the short hand is the hour hand.' : 'The long hand goes all the way around in one hour, and comes back to the 12.'; }
+    return qve10Ask(rng, { prompt: row[0], answer: row[1], show: `c.${h}.0`, about: [`qve10 clock ${h}`], wrong: Object.fromEntries(Object.entries(row[2]).map(([c, why]) => [c, { name: c, why }])), explain: row[3] }); },
+  // One hour on, and one hour back.
+  'qve10-hour-later': (rng) => { const h = randInt(rng, 1, 12); const on = rng() < 0.55; const d = on ? 1 : -1; const t = (k) => qve10Time(h + k, 0);
+    return qve10Ask(rng, { story: `It is ${h} o'clock.`, prompt: on ? 'What time will it be in one hour?' : 'What time was it one hour ago?', answer: t(d), show: `c.${h}.0`, about: [`qve10 clock ${h}`],
+      wrong: qve10Some(rng, [[t(-d), { name: t(-d), why: on ? 'was the time one hour ago. Go on to the next number.' : 'is the time in one hour. Go back one number.' }], [t(0), { name: t(0), why: 'is the time now. An hour moves the short hand one number.' }], [t(2 * d), { name: t(2 * d), why: 'is two hours away. The short hand moves just one number in an hour.' }]]),
+      explain: `In one hour the short hand moves one number. ${on ? 'After' : 'Before'} the ${h} comes the ${qve10Hour(h + d)}, so it ${on ? 'will be' : 'was'} ${t(d)}.` }); },
+  // Is he right? Half the time he is; when he is not, he read the long hand or the number next door.
+  'qve10-hour-right': (rng) => { const yes = rng() < 0.5; const h = yes && rng() < 0.3 ? 12 : randInt(rng, 1, 11); const says = yes ? h : rng() < 0.5 ? 12 : qve10Near(rng, h, 1, [12])[0];
+    return qve10Ask(rng, { story: `Demetrio says it is ${says} o'clock.`, prompt: 'Is he right?', answer: yes ? 'Yes' : 'No', show: `c.${h}.0`, about: [`qve10 clock ${h}`],
+      wrong: yes ? { No: { name: 'No', why: `would mean the short hand is not at the ${says}. Find the short hand again.` } } : { Yes: { name: 'Yes', why: says === 12 ? 'would mean the short hand is at the 12. Only the long hand is there.' : `would mean the short hand is at the ${says}. Find the short hand again.` } },
+      explain: yes ? `Yes. The short hand is at the ${h}, so it is ${h} o'clock.` : `No. The short hand is at the ${h}, so it is ${h} o'clock.${says === 12 ? ' He read the long hand.' : ''}` }); },
 });
 
-// Data (pass KZ, TEKS 1.8A to 1.8C): tally marks, picture graphs and bar graphs of the same sets of things the kindergarten
-// picture graphs use (KG_SETS), so every icon is one the lessons have named.
-const dgRows = (rng, set, n, max = 6, min = 1) => { const icons = shuffle(rng, [...set.icons]).slice(0, n); const counts = distinctCounts(rng, n, max, randInt(rng, min, max)); return icons.map((icon, i) => ({ icon, count: counts[i] })); };
+// Half past.
 Object.assign(GENERATORS, {
-  'dg1-count-tally': (rng) => {
-    const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 1, 12); const [one, many] = set.names[icon];
-    // The explanation in pieces (the spelling test reads a template inside a template as a space before punctuation).
-    const fives = Math.floor(n / 5); const groups = fives === 1 ? 'One group of five' : `${capFirst(countWords(fives))} groups of five`;
-    const extra = n % 5 ? ` and ${countWords(n % 5)} more` : ''; const thing = n === 1 ? one : many;
-    const byFives = `Count the groups of five first, then the single marks. ${groups}${extra} make ${n}, so ${n} ${thing}.`;
-    const byOnes = `Count the marks, ${countUp(n)}. There ${n === 1 ? 'is' : 'are'} ${n} ${thing}.`;
-    return { type: 'choice', story: null, prompt: `How many tally marks are there for ${many}?`, choices: shuffle(rng, distinctCounts(rng, 4, 12, n).map(String)), answer: String(n),
-      explain: n >= 5 ? byFives : byOnes, visual: { kind: 'tally', rows: [{ icon, count: n }] }, explainVisual: null };
-  },
-  'dg1-fives': (rng) => {
-    const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 5, 12); const g = Math.floor(n / 5);
-    return { type: 'choice', story: `Here are the tally marks for ${set.names[icon][1]}.`, prompt: 'How many groups of five are there?', choices: shuffle(rng, ['1', '2', '3']), answer: String(g),
-      explain: `A group of five has four lines with the fifth drawn across them. There ${g === 1 ? 'is' : 'are'} ${countWords(g)} ${g === 1 ? 'group' : 'groups'} of five${n % 5 ? ' and ' + countWords(n % 5) + ' more' : ''}, so ${n} marks in all.`, visual: { kind: 'tally', rows: [{ icon, count: n }] }, explainVisual: null };
-  },
-  'dg1-read-bar': (rng) => {
-    const set = pick(rng, KG_SETS); const rows = dgRows(rng, set, randInt(rng, 2, 3)); const r = pick(rng, rows); const [one, many] = set.names[r.icon];
-    return { type: 'choice', story: null, prompt: `Look at this bar graph. How many ${many} are there?`, choices: shuffle(rng, distinctCounts(rng, 4, 6, r.count).map(String)), answer: String(r.count),
-      explain: `Read the top of the ${one} bar against the numbers up the side. It reaches ${r.count}, so there ${r.count === 1 ? 'is' : 'are'} ${r.count} ${r.count === 1 ? one : many}.`, visual: { kind: 'bargraph', rows }, explainVisual: null };
-  },
-  'dg1-bar-most': (rng) => {
-    const set = pick(rng, KG_SETS); const rows = dgRows(rng, set, 3); const fewest = rng() < 0.5; const sorted = [...rows].sort((x, y) => y.count - x.count); const want = fewest ? sorted[2] : sorted[0];
-    return { type: 'choice', story: null, prompt: fewest ? 'Look at this bar graph. Which group has the fewest?' : 'Look at this bar graph. Which group has the most?', choices: shuffle(rng, rows.map((r) => `icon:${r.icon}`)), answer: `icon:${want.icon}`,
-      explain: fewest ? `The ${set.names[want.icon][1]} bar is the shortest. It reaches ${want.count}, so that group has the fewest.` : `The ${set.names[want.icon][1]} bar is the tallest. It reaches ${want.count}, so that group has the most.`, visual: { kind: 'bargraph', rows }, explainVisual: null };
-  },
-  'dg1-bar-more': (rng) => {
-    const set = pick(rng, KG_SETS); const rows = dgRows(rng, set, 2); const [big, small] = [...rows].sort((x, y) => y.count - x.count); const diff = big.count - small.count; const fewer = rng() < 0.5;
-    return { type: 'choice', story: null, prompt: fewer ? `Look at this bar graph. How many fewer ${set.names[small.icon][1]} than ${set.names[big.icon][1]} are there?` : `Look at this bar graph. How many more ${set.names[big.icon][1]} than ${set.names[small.icon][1]} are there?`, choices: shuffle(rng, distinctCounts(rng, 4, 6, diff).map(String)), answer: String(diff),
-      explain: `The ${set.names[big.icon][1]} bar reaches ${big.count} and the ${set.names[small.icon][1]} bar reaches ${small.count}. ${capFirst(countWords(big.count))} take away ${countWords(small.count)} is ${countWords(diff)}, so ${diff} ${fewer ? 'fewer' : 'more'}.`, visual: { kind: 'bargraph', rows }, explainVisual: null };
-  },
-  'dg1-bar-total': (rng) => {
-    const set = pick(rng, KG_SETS); const rows = dgRows(rng, set, randInt(rng, 2, 3), 4); const total = rows.reduce((t, r) => t + r.count, 0);
-    return { type: 'choice', story: null, prompt: `Look at this bar graph. How many ${set.what} are there in all?`, choices: shuffle(rng, distinctCounts(rng, 4, 12, total).map(String)), answer: String(total),
-      explain: `Add the groups. ${capFirst(rows.map((r) => `${countWords(r.count)} ${set.names[r.icon][r.count === 1 ? 0 : 1]}`).join(' and '))} make ${countWords(total)} in all.`, visual: { kind: 'bargraph', rows }, explainVisual: null };
-  },
-  'dg1-tally-to-graph': (rng) => {
-    const set = pick(rng, KG_SETS); const icon = pick(rng, set.icons); const n = randInt(rng, 1, 6); const bar = rng() < 0.5;
-    return { type: 'choice', story: `A tally chart has ${countWords(n)} tally ${n === 1 ? 'mark' : 'marks'} for ${set.names[icon][1]}.`, prompt: bar ? `How high should the ${set.names[icon][1]} bar reach on a bar graph?` : `How many pictures go in the ${set.names[icon][1]} row of a picture graph?`, choices: shuffle(rng, distinctCounts(rng, 4, 6, n).map(String)), answer: String(n),
-      explain: bar ? `One tally mark for each answer, and the bar reaches that number. ${capFirst(countWords(n))} tally marks make a bar that reaches ${n}.` : `One tally mark for each answer, and one picture for each answer. ${capFirst(countWords(n))} tally mark${n === 1 ? ' becomes one picture' : 's become ' + countWords(n) + ' pictures'}.`, visual: { kind: 'tally', rows: [{ icon, count: n }] }, explainVisual: null };
-  },
-  'dg1-which-shows': (rng) => pick(rng, [
-    { type: 'choice', story: null, prompt: 'Which one writes one small line for each answer, in groups of five?', choices: shuffle(rng, ['Tally marks', 'A bar graph', 'A clock']), answer: 'Tally marks', explain: 'Tally marks are one small line for each answer, with the fifth line drawn across the other four to make a group of five.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Which one shows each group as a bar you read against the numbers up the side?', choices: shuffle(rng, ['A bar graph', 'Tally marks', 'A ruler']), answer: 'A bar graph', explain: 'A bar graph shows each group as a bar. The taller the bar, the more answers in that group.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Which chart has two columns with a line between them, in the shape of the letter T?', choices: shuffle(rng, ['A T-chart', 'A picture graph', 'A clock']), answer: 'A T-chart', explain: 'A T-chart has two columns with a line between them, one column for each kind of answer.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Which one draws one picture for each answer, with every row starting at the same end?', choices: shuffle(rng, ['A picture graph', 'Tally marks', 'A ruler']), answer: 'A picture graph', explain: 'A picture graph shows one picture for each answer, every row starting at the same end, so the longer row has more.', visual: null, explainVisual: null },
-  ]),
-  'dg1-collect': (rng) => pick(rng, [
-    { type: 'choice', story: null, prompt: 'Asking every child which pet they have and writing the answers down is called what?', choices: shuffle(rng, ['Collecting data', 'Telling time', 'Measuring length']), answer: 'Collecting data', explain: 'Data is information you collect. Asking everyone and writing down each answer is collecting data.', visual: null, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'When you reach five tally marks, what do you draw?', choices: shuffle(rng, ['The fifth line across the other four', 'A circle around them', 'A bigger line']), answer: 'The fifth line across the other four', explain: 'The fifth line goes across the other four, the way a gate closes, so the marks come in groups of five you can count by fives.', visual: { kind: 'tally', rows: [{ icon: 'ball', count: 5 }] }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'What is data?', choices: shuffle(rng, ['Information you collect', 'A kind of clock', 'A unit of length']), answer: 'Information you collect', explain: 'Data is information you collect, such as which pet each child has.', visual: null, explainVisual: null },
-  ]),
-  'dg1-graph-question': (rng) => {
-    const set = pick(rng, KG_SETS); const rows = dgRows(rng, set, 3);
-    const yes = pick(rng, [`Which group has the most ${set.what}?`, `How many ${set.what} are there in all?`, `Which group has the fewest ${set.what}?`]);
-    return { type: 'choice', story: 'A graph answers some questions and not others.', prompt: 'Which question can this bar graph answer?', choices: shuffle(rng, [yes, 'What time is it?', 'How long is the pencil?']), answer: yes,
-      explain: `This graph shows how many ${set.what} are in each group, so it can answer ${yes.toLowerCase().replace(/\?$/, '')}. It says nothing about the time or about length.`, visual: { kind: 'bargraph', rows }, explainVisual: null };
-  },
+  // What time is it? Mostly half past, and some o'clocks, so half past is not always the answer.
+  'qve10-half': (rng) => { const h = randInt(rng, 1, 12); const half = rng() < 0.7; const T = (k, m) => qve10Time(h + k, m); const N = (k) => qve10Hour(h + k); const prompt = pick(rng, ['What time is it?', 'What time does this clock show?']);
+    if (!half) return qve10Ask(rng, { prompt, answer: T(0, 0), show: `c.${h}.0`, about: [`qve10 clock ${h}`], wrong: qve10Some(rng, [[T(0, 30), { name: T(0, 30), why: 'would have the long hand at the 6. Look for the long hand.' }], [T(1, 0), { name: T(1, 0), why: `would have the short hand at the ${N(1)}.` }], [T(-1, 30), { name: T(-1, 30), why: `would have the short hand between the ${N(-1)} and the ${h}.` }]]), explain: `The long hand is at the 12, so it is o'clock. The short hand is right at the ${h}, so it is ${h} o'clock.` });
+    const next = [T(1, 30), { name: T(1, 30), why: `has not come yet. The short hand is not at the ${N(1)} yet.` }]; const prev = [T(-1, 30), { name: T(-1, 30), why: `would have the short hand between the ${N(-1)} and the ${h}.` }]; const zero = [T(0, 0), { name: T(0, 0), why: 'would have the long hand at the 12. Look for the long hand.' }];
+    return qve10Ask(rng, { prompt, answer: T(0, 30), show: `c.${h}.30`, about: [`qve10 clock ${h}`], wrong: Object.fromEntries(rng() < 0.75 ? [next, pick(rng, [prev, zero])] : [prev, zero]),
+      explain: `The long hand is at the 6, so it is half past. The short hand has gone past the ${h}, so it is half past ${h}.` }); },
+  // The two kinds of clock at half past, either way round.
+  'qve10-same-half': (rng) => { const h = randInt(rng, 1, 12); const toDigital = rng() < 0.5; const [from, to] = toDigital ? ['c', 'd'] : ['d', 'c']; const N = (k) => qve10Hour(h + k); const tile = (k, m) => `chart:${to}.${N(k)}.${m}`;
+    const why = toDigital ? { next: `says ${N(1)} for the hour, and the short hand is not at the ${N(1)} yet.`, prev: `says ${N(-1)} for the hour, and the short hand is past the ${h}.`, zero: 'says no minutes have gone by, and the long hand is at the 6.' } : { next: `has its short hand between the ${N(1)} and the ${N(2)}. Read the hour again.`, prev: `has its short hand between the ${N(-1)} and the ${h}. Read the hour again.`, zero: 'has its long hand at the 12, so no minutes have gone by.' };
+    return qve10Ask(rng, { prompt: `Which ${toDigital ? 'digital clock' : 'clock with hands'} shows the same time?`, answer: tile(0, 30), show: `${from}.${h}.30`, about: [`qve10 clock ${h}`], row: true, wrong: qve10Some(rng, [[tile(1, 30), qve10This('clock', why.next)], [tile(-1, 30), qve10This('clock', why.prev)], [tile(0, 0), qve10This('clock', why.zero)]]), explain: `Both clocks say half past ${h}. The hour is ${h}, and thirty minutes have gone by.` }); },
+  // Three clocks, one of them often drawn as a child draws it, with the short hand still right at the hour.
+  'qve10-show-half': (rng) => { const h = randInt(rng, 1, 12); const N = (k) => qve10Hour(h + k); const w = rng() < 0.75;
+    const rest = shuffle(rng, [[`chart:c.${N(1)}.30`, qve10This('clock', `has its short hand past the ${N(1)}, so it shows half past ${N(1)}.`)], [`chart:c.${N(-1)}.30`, qve10This('clock', `has its short hand before the ${h}. It has not come to the ${h} yet.`)], [`chart:c.${h}.0`, qve10This('clock', 'has its long hand at the 12, not half way around.')]]);
+    return qve10Ask(rng, { prompt: `Which clock shows half past ${h}?`, answer: `chart:c.${h}.30`, about: [`qve10 clock ${h}`], row: true, wrong: Object.fromEntries([...(w ? [[`chart:c.${h}.30w`, qve10This('clock', `has its short hand right at the ${h}, as if the hour had just started.`)]] : []), ...rest].slice(0, 2)),
+      explain: `The long hand is at the 6, half way around. So the short hand is half way between the ${h} and the ${N(1)}.` }); },
+  // No picture: where is each hand at half past? A child has to see the clock in the mind.
+  'qve10-where-hand': (rng) => { const h = pick(rng, [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]); const long = rng() < 0.35; const N = (k) => qve10Hour(h + k); const between = (k) => `Between the ${N(k)} and the ${N(k + 1)}`; const at = (n) => `At the ${n}`; const one = (c, why) => [c, { name: c, why }];
+    return qve10Ask(rng, { prompt: `Where is the ${long ? 'long' : 'short'} hand at half past ${h}?`, answer: long ? at(6) : between(0), about: [`qve10 clock ${h}`],
+      wrong: qve10Some(rng, long ? [one(at(12), `is where it is at ${h} o'clock.`), one(between(0), 'is where the short hand is.'), one(at(h), 'is the hour, and the long hand does not tell the hour.')] : [one(at(h), `is where it is at ${h} o'clock. Half an hour has gone by since then.`), one(between(-1), `is where it is at half past ${N(-1)}.`), one(at(6), 'is where the long hand is.'), one(between(1), `is where it is at half past ${N(1)}.`)]),
+      explain: long ? 'At half past, the long hand has gone half way around, from the 12 down to the 6.' : `Half of the hour has gone by, so the short hand is half way from the ${h} to the ${N(1)}.` }); },
+  // Which time comes first, or last? Three times in one afternoon, close together.
+  'qve10-first-time': (rng) => { const start = randInt(rng, 2, 10); const at = shuffle(rng, [0, 1, 2, 3]).slice(0, 3).sort((a, b) => a - b).map((k) => start + k); const T = (i) => qve10Time(Math.floor(at[i] / 2) || 12, at[i] % 2 ? 30 : 0); const L = (i) => qve10Low(T(i)); const first = rng() < 0.5; const right = first ? 0 : 2; const far = 2 - right;
+    return qve10Ask(rng, { story: 'All three times are in one afternoon.', prompt: `Which time comes ${first ? 'first' : 'last'}?`, answer: T(right), about: [`qve10 clock ${Math.floor(at[right] / 2)}`], wrong: { [T(1)]: { name: T(1), why: first ? `comes before ${L(2)}, and one other time comes before it.` : `comes after ${L(0)}, and one other time comes after it.` }, [T(far)]: { name: T(far), why: `comes ${first ? 'after' : 'before'} ${L(1)}, so it is not ${first ? 'first' : 'last'}.` } },
+      explain: `In order, they go ${L(0)}, ${L(1)}, and then ${L(2)}.` }); },
+  // Half an hour on: from o'clock to half past, and from half past to the next hour.
+  'qve10-half-later': (rng) => { const h = randInt(rng, 1, 12); const half = rng() < 0.5; const T = (k, m) => qve10Time(h + k, m); const now = T(0, half ? 30 : 0); const answer = half ? T(1, 0) : T(0, 30); const hour = half ? T(1, 30) : T(1, 0); const ago = half ? T(0, 0) : T(-1, 30);
+    return qve10Ask(rng, { story: `It is ${qve10Low(now)}.`, prompt: 'What time will it be in half an hour?', answer, show: `c.${h}.${half ? 30 : 0}`, about: [`qve10 clock ${h}`],
+      wrong: qve10Some(rng, [[hour, { name: hour, why: 'is a whole hour away. The long hand goes just half way around.' }], [ago, { name: ago, why: 'was half an hour ago. Go ahead, not back.' }], [now, { name: now, why: 'is the time now. In half an hour the long hand moves.' }]]),
+      explain: half ? `The long hand goes from the 6 back up to the 12, so a new hour starts. It will be ${answer}.` : `The long hand goes from the 12 down to the 6. It will be half past ${h}.` }); },
+});
+
+// Tally marks and T-charts.
+const qve10Set = (rng, n) => { const s = pick(rng, Object.keys(QVE10_ICONS)); return { s, icons: shuffle(rng, QVE10_ICONS[s]).slice(0, n) }; };
+const qve10Say = (icon, one = false) => QVE10_OF[icon][one ? 1 : 0];
+const qve10Fives = (n) => { const g = Math.floor(n / 5); const k = n % 5; return `${g ? `${qve10Cap(g)} ${g === 1 ? 'group' : 'groups'} of five` : ''}${g && k ? ' and ' : ''}${k ? `${g ? countWords(k) : qve10Cap(k)} more` : ''}`; };
+Object.assign(GENERATORS, {
+  // How many? Counted by fives, then by ones. The slips are a cross mark left out, a group left out or counted twice, and one off.
+  'qve10-tally': (rng) => { const { icons: [icon] } = qve10Set(rng, 1); const n = randInt(rng, 5, 18); const g = Math.floor(n / 5); const slips = [[n - 5, 'leaves out a group of five.'], [n + 5, 'has one group of five too many.'], [n - 1, 'is one too few. Count by fives, and then count on.'], [n + 1, 'is one too many. Count by fives, and then count on.'], ...(g > 1 ? [[n - g, 'counts just four in each group. The mark across is a mark too.']] : [])];
+    return qve10Ask(rng, { prompt: `How many children ${qve10Say(icon)}?`, answer: String(n), show: `t.${icon}${n}`, about: [`qve10 ${icon}`], wrong: qve10Counted(qve10Two(rng, n, slips)), explain: `Count by fives, and then count on. ${qve10Fives(n)} is ${countWords(n)}.` }); },
+  // One more child answers. The fifth mark crosses the four, and the mark after a full group stands alone.
+  'qve10-next-mark': (rng) => { const { icons: [icon] } = qve10Set(rng, 1); const n = pick(rng, [2, 3, 4, 4, 4, 5, 5, 6, 7, 8, 9, 9, 9, 10, 10, 11, 12]); const tile = (k, l = '') => `chart:t.${icon}${k}${l}`; const closes = (n + 1) % 5 === 0; const same = [tile(n), qve10This('picture', 'has the same marks as before. One more child means one more mark.')]; const two = [tile(n + 2), qve10This('picture', 'has two more marks, and only one more child answered.')]; const group = [tile(n + 5), qve10This('picture', 'has five more marks, and only one more child answered.')]; const loose = [tile(n + 1, 'l'), qve10This('picture', 'does not have the fifth mark across the other four.')];
+    return qve10Ask(rng, { story: `One more child ${qve10Say(icon, true)}.`, prompt: 'Which picture is right now?', answer: tile(n + 1), show: `t.${icon}${n}`, about: [`qve10 ${icon}`], wrong: Object.fromEntries(closes ? [loose, pick(rng, [same, two])] : shuffle(rng, [same, two, group]).slice(0, 2)),
+      explain: closes ? 'One more child means one more mark. It is the fifth, so it goes across the other four.' : `One more child means one more mark${n % 5 ? '' : ', and it starts a new group'}.` }); },
+  // A number, and three rows of marks.
+  'qve10-show-tally': (rng) => { const { icons: [icon] } = qve10Set(rng, 1); const n = randInt(rng, 6, 15); const near = [[n - 5, 'has one group of five too few.'], [n + 5, 'has one group of five too many.'], [n - 1, 'has one mark too few.'], [n + 1, 'has one mark too many.']]; const two = qve10Two(rng, n, near);
+    return qve10Ask(rng, { prompt: `Which picture shows ${n}?`, answer: `chart:t.${icon}${n}`, about: [`qve10 ${icon}`], wrong: Object.fromEntries(two.map(([x, why]) => [`chart:t.${icon}${x}`, qve10This('picture', why)])), explain: `Count by fives, and then count on. ${qve10Fives(n)} is ${countWords(n)}.` }); },
+  // The answers as they came in, sorted into a T-chart.
+  'qve10-make-chart': (rng) => { const { icons: [a, b] } = qve10Set(rng, 2); let p; let q; do { p = randInt(rng, 1, 5); q = randInt(rng, 1, 5); } while (p === q || p + q < 4 || p + q > 7); const tile = (x, y) => `chart:tt.${a}${x}.${b}${y}`; const list = shuffle(rng, [...Array(p).fill(a), ...Array(q).fill(b)]); const [A, B] = [qve10Name(a), qve10Name(b)];
+    const off = (x, y) => { const icon = x === p ? B : A; const more = x + y > p + q; return [tile(x, y), qve10This('chart', `has one mark too ${more ? 'many' : 'few'} on the ${icon} side.`)]; }; const near = [off(p + 1, q), off(p, q + 1), ...(p > 1 ? [off(p - 1, q)] : []), ...(q > 1 ? [off(p, q - 1)] : [])].filter(([t]) => t !== tile(q, p));
+    return qve10Ask(rng, { story: 'Here are the answers as they came in.', prompt: 'Which T-chart shows them?', answer: tile(p, q), show: `a.${list.join('.')}`, about: [`qve10 ${a}`], row: true, wrong: Object.fromEntries([[tile(q, p), qve10This('chart', `has the ${A} marks and the ${B} marks turned around.`)], shuffle(rng, near)[0]]), explain: `Make one mark for each answer. The ${A} side gets ${countWords(p)}, and the ${B} side gets ${countWords(q)}.` }); },
+  // Children against marks: one mark for one child, so a different number means something went wrong.
+  'qve10-check-chart': (rng) => { const want = pick(rng, ['One answer was missed', 'One child was counted two times', 'Every answer is there']); const kids = randInt(rng, 5, 10); const total = kids + { 'One answer was missed': -1, 'One child was counted two times': 1, 'Every answer is there': 0 }[want]; const { icons: [a, b] } = qve10Set(rng, 2); const p = randInt(rng, Math.max(1, total - 7), Math.min(7, total - 1)); const marks = total === kids ? 'There are just as many marks as children.' : total < kids ? 'There are fewer marks than children.' : 'There are more marks than children.';
+    const why = { 'One answer was missed': `would mean fewer than ${countWords(kids)} marks. Count both sides.`, 'One child was counted two times': `would mean more than ${countWords(kids)} marks. Count both sides.`, 'Every answer is there': `would mean just ${countWords(kids)} marks in all. Count both sides.` };
+    return qve10Ask(rng, { story: `${qve10Cap(kids)} children answered.`, prompt: 'What happened?', answer: want, show: `tt.${a}${p}.${b}${total - p}`, about: [`qve10 ${a}`], wrong: Object.fromEntries(Object.keys(why).filter((c) => c !== want).map((c) => [c, { name: 'That', why: why[c] }])), explain: `There ${total === 1 ? 'is' : 'are'} ${countWords(total)} ${total === 1 ? 'mark' : 'marks'} for ${countWords(kids)} children. ${marks}` }); },
+  // How many answered in all? One mark for each child, so the rows together are the children.
+  'qve10-all-marks': (rng) => { const { icons } = qve10Set(rng, 2); let p; let q; do { p = randInt(rng, 2, 9); q = randInt(rng, 2, 9); } while (p === q || p + q > 14); const n = p + q; const row = (k, icon) => [k, `leaves out the ${qve10Name(icon)} row.`];
+    return qve10Ask(rng, { story: 'Each child gave one answer.', prompt: 'How many children answered?', answer: String(n), show: `t.${icons[0]}${p}.${icons[1]}${q}`, about: [`qve10 ${icons[0]}`], wrong: qve10Counted(qve10Two(rng, n, [row(p, icons[1]), row(q, icons[0]), [n + 1, 'is one too many. Count by fives in each row first.'], [n - 1, 'is one too few. Count by fives in each row first.'], [n + 5, 'has one group of five too many.']])), explain: `One mark is one child, so count both rows. ${qve10Cap(p)} and ${countWords(q)} is ${countWords(n)}.` }); },
+});
+
+// Bar graphs.
+const qve10Counts = (rng, n, most, few = 1) => { const all = shuffle(rng, Array.from({ length: most - few + 1 }, (_, i) => few + i)); return all.slice(0, n); };
+const qve10Bars = (icons, counts, kind = 'b') => `${kind}.${icons.map((i, k) => `${i}${counts[k]}`).join('.')}`;
+// What a graph cannot answer, close to what it can, each with why not. A question offers one that speaks of the children and one that does not, so the
+// word children never gives the answer.
+export const QVE10_CANNOT = {
+  pet: { 'How old are the dogs?': 'asks about age. The bars show only how many children.', 'How big are the birds?': 'asks about size. The bars show only how many children.', 'Which pet does the teacher like best?': 'asks about the teacher. The bars show only the children.', 'Which children like fish best?': 'asks for names. The bars show how many, not who.', 'How old are the children?': 'asks about age. The bars show only how many children.', 'How tall are the children?': 'asks about size. The bars show only how many children.', 'How many legs does a dog have?': 'asks about one dog. The bars show only how many children.' },
+  toy: { 'How much does the ball cost?': 'asks about money. The bars show only how many children.', 'How heavy is the block?': 'asks about weight. The bars show only how many children.', 'Which toy does the teacher want?': 'asks about the teacher. The bars show only the children.', 'Which children picked the ball?': 'asks for names. The bars show how many, not who.', 'How old are the children?': 'asks about age. The bars show only how many children.', 'How tall are the children?': 'asks about size. The bars show only how many children.', 'How big is the teddy bear?': 'asks about size. The bars show only how many children.' },
+  fruit: { 'How many seeds are in the apple?': 'asks about seeds. The bars show only how many children.', 'How much does the banana cost?': 'asks about money. The bars show only how many children.', 'Which fruit does the teacher want?': 'asks about the teacher. The bars show only the children.', 'Which children picked the orange?': 'asks for names. The bars show how many, not who.', 'How old are the children?': 'asks about age. The bars show only how many children.', 'How tall are the children?': 'asks about size. The bars show only how many children.', 'How big is the banana?': 'asks about size. The bars show only how many children.' },
+};
+Object.assign(GENERATORS, {
+  // From the marks to the bars.
+  'qve10-make-bars': (rng) => { const { icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 6); const tile = (x) => `chart:${qve10Bars(icons, x)}`; const [i, j] = shuffle(rng, [0, 1, 2]).slice(0, 2); const turned = c.map((v, k) => (k === i ? c[j] : k === j ? c[i] : v)); const at = randInt(rng, 0, 2); const by = c[at] === 6 ? -1 : c[at] === 1 ? 1 : pick(rng, [-1, 1]); const off = c.map((v, k) => (k === at ? v + by : v)); const [first, second] = [i, j].sort();
+    return qve10Ask(rng, { prompt: 'Which bar graph shows these marks?', answer: tile(c), show: qve10Bars(icons, c, 't'), about: [`qve10 ${icons[at]}`], row: true, wrong: { [tile(turned)]: qve10This('graph', `has the ${qve10Name(icons[first])} bar and the ${qve10Name(icons[second])} bar turned around.`), [tile(off)]: qve10This('graph', `has the ${qve10Name(icons[at])} bar up to the ${off[at]}. Count the ${qve10Name(icons[at])} marks again.`) },
+      explain: `Each bar goes up to the number of its marks. The ${icons.map((x, k) => `${['', 'the ', 'and the '][k]}${qve10Name(x)} bar goes to the ${c[k]}`).join(', ')}.` }); },
+  // Read one bar at its end, never by counting.
+  'qve10-read-bar': (rng) => { const lying = rng() < 0.4; const { icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const at = randInt(rng, 0, 2); const n = c[at]; const other = pick(rng, [0, 1, 2].filter((k) => k !== at)); const near = shuffle(rng, [n - 1, n + 1].filter((x) => x > 0 && x <= 8 && x !== c[other]))[0]; const third = [0, 1, 2].find((k) => k !== at && k !== other); const bar = (k) => [String(c[k]), { name: qve10Cap(c[k]), why: `is where the ${qve10Name(icons[k])} bar stops. Find the other bar.` }];
+    return qve10Ask(rng, { prompt: `How many children ${qve10Say(icons[at])}?`, answer: String(n), show: qve10Bars(icons, c, lying ? 'bl' : 'b'), about: [`qve10 ${icons[at]}`], wrong: Object.fromEntries([bar(other), near === undefined ? bar(third) : [String(near), { name: qve10Cap(near), why: `is one line too ${near > n ? 'far' : 'soon'}. Look at just where the bar stops.` }]]),
+      explain: `Find the ${qve10Name(icons[at])} bar and look where it stops. It stops at the ${n}, so the number is ${countWords(n)}.` }); },
+  // One more child: the bar grows by one step.
+  'qve10-one-more-bar': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); const c = qve10Counts(rng, icons.length, 7); const at = randInt(rng, 0, icons.length - 1); const n = c[at]; const slips = [[n, 'is where it was before. One more child makes it one step longer.'], [n + 2, 'is two steps more, and only one more child answered.'], [n - 1, 'would make the bar shorter, and one more child answered.'], ...icons.map((x, k) => [k === at ? 0 : c[k], `is where the ${qve10Name(x)} bar stops.`])];
+    return qve10Ask(rng, { story: `One more child ${qve10Say(icons[at], true)}.`, prompt: `Which number does the ${qve10Name(icons[at])} bar go to now?`, answer: String(n + 1), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${icons[at]}`], wrong: qve10Counted(qve10Two(rng, n + 1, slips)), explain: `The bar stopped at the ${n}. One more child is one more step, so now it goes to the ${n + 1}.` }); },
+  // How many more, how many fewer? The part of the longer bar that goes past the other.
+  'qve10-bar-more': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); const d = pick(rng, [1, 2, 3, 3, 4, 4, 5, 5, 6]); const less = randInt(rng, 1, 8 - d); const c = icons.map(() => 0); const [i, j, rest] = shuffle(rng, icons.map((_, k) => k)); c[i] = less + d; c[j] = less; if (rest !== undefined) c[rest] = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8].filter((x) => x !== less && x !== less + d)); const more = rng() < 0.5; const [big, small] = [icons[i], icons[j]]; const than = more ? small : big; const who = qve10Say(more ? big : small); const slips = [[c[i], `is the whole ${qve10Name(big)} bar. Find how far it goes past the other one.`], [c[j], `is the whole ${qve10Name(small)} bar. Find how far the other one goes past it.`], [d + 1, 'is one too many. Count the steps between the ends of the two bars.'], [d + 2, 'is two too many. Count the steps between the ends of the two bars.'], [d - 1, 'is one too few. Count the steps between the ends of the two bars.']];
+    return qve10Ask(rng, { prompt: `How many ${more ? 'more' : 'fewer'} children ${who.replace(' best', '')} than ${/ best$/.test(who) ? `${qve10Say(than).replace(/^like | best$/g, '')}` : `the ${qve10Name(than)}`}?`, answer: String(d), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${big}`], wrong: qve10Counted(qve10Two(rng, d, slips)),
+      explain: `The ${qve10Name(big)} bar goes to the ${c[i]}, and the ${qve10Name(small)} bar goes to the ${c[j]}. From ${countWords(c[j])} to ${countWords(c[i])} is ${countWords(d)} ${d === 1 ? 'step' : 'steps'}.` }); },
+  // How many answered in all? The bars put together.
+  'qve10-bar-all': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); let c; do { c = qve10Counts(rng, icons.length, 7); } while (c.reduce((a, b) => a + b, 0) > 12 || c.reduce((a, b) => a + b, 0) < 5); const n = c.reduce((a, b) => a + b, 0); const k = randInt(rng, 0, icons.length - 1); const top = Math.max(...c); const slips = [[top, 'is just the longest bar. Put all the bars together.'], [n - c[k], `leaves out the ${qve10Name(icons[k])} bar.`], [n + 1, 'is one too many. Start with the longest bar, and count on.'], [n - 1, 'is one too few. Start with the longest bar, and count on.'], [n + c[k], `counts the ${qve10Name(icons[k])} bar two times.`]];
+    return qve10Ask(rng, { story: 'Each child gave one answer.', prompt: 'How many children answered in all?', answer: String(n), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${icons[k]}`], wrong: qve10Counted(qve10Two(rng, n, slips)), explain: `Put all the bars together. ${capFirst([...c].sort((a, b) => b - a).map(countWords).join(' and '))} is ${countWords(n)}.` }); },
+  // Which question can this graph answer? The other two are close: about the same things, and nowhere on the graph.
+  'qve10-can-answer': (rng) => { const { s, icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const k = randInt(rng, 0, 2); const answer = pick(rng, [`How many children ${qve10Say(icons[k])}?`, `How many children ${qve10Say(icons[k])}?`, QVE10_SETS[s].which, QVE10_SETS[s].which, 'How many children answered in all?']); const no = shuffle(rng, Object.keys(QVE10_CANNOT[s])); const kids = no.find((x) => /children/.test(x)); const two = [kids, no.find((x) => !/children/.test(x) && QVE10_CANNOT[s][x] !== QVE10_CANNOT[s][kids])];
+    return qve10Ask(rng, { story: s === 'pet' ? 'Children told Iolana which pet they like best.' : `Children told Iolana which ${s} they picked.`, prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), about: [`qve10 ${icons[k]}`], wrong: Object.fromEntries(two.map((x) => [x, { name: 'That one', why: QVE10_CANNOT[s][x] }])), explain: 'The bars show how many children gave each answer, so they can tell you that.' }); },
 });
 
 // -----------------------------------------------------------------------------------------------------------------
@@ -71287,6 +71436,8 @@ export function describeChoice(choice, q = null) {
   const laidSaid = qq8Said(raw); if (laidSaid) return laidSaid;
   // Lengths in units, on a ruler, in order or by a string (pass QV, engineer E4: grade 1's measuring), said as a child sees them (qve4Said).
   const gaugeSaid = qve4Said(raw); if (gaugeSaid) return gaugeSaid;
+  // A clock, a chart of answers or a bar graph (pass QV, engineer E10: grade 1's time and data), said as a child sees it (qve10Said).
+  const dialSaid = qve10Said(raw); if (dialSaid) return dialSaid;
   // Kindergarten's light, sky and weather (pass QR): a skylab picture is said as its lesson says it, the ball, dim and gray, or the windsock, full.
   const labSaid = qrs1Said(raw); if (labSaid) return labSaid;
   // The stand's pictures (pass QT, engineer BU): a thing and its price, a jar, a day, a spot on the street or a worker, said by its name.

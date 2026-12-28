@@ -99,6 +99,7 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'split',   // since pass QQ (engineer KC6): Every way to make a number's lists of ways, their empty row, and the dots beside a cloth
   'skylab',   // since pass QR (engineer S1): Light and shadows', Day and night's and Kinds of weather's things, walls, times of day, Earth, charts and wind
   'measure',   // since pass QV (engineer E4): a thing over units, on a ruler, in order, or in two rooms with a string
+  'chart',   // since pass QV (engineer E10): a clock, tally marks, a T-chart or a bar graph
   'lay', 'sorted',   // since pass QQ (engineer KC8): Longer and taller's ribbons and towers, and Sorting's shapes in their trays
   'serve',   // since pass QT (engineer CA): Rules at home, at school and in town's to We vote's rules, helpers, workers, votes and ages
   'howto',   // since pass QU (engineer F): a step of a job, a kind of page, a part of the plan for finding out, a way to show an answer, a book or a place to look
@@ -120,7 +121,7 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'move'];   // since pass ON (engineer E1): Push and pull's and Start, stop and turn's things, hands, feet, arrows and walls
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
-const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray',
+const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray',
   'bunch',   // since pass QV (engineer E5): Count the groups' pairs, hands, starfish, boxes and bundles
   'hundred'];   // since pass QQ (engineer KC6): Count to one hundred's rows of a hundred chart
 // Left out, each by name (above): writing and the holders.
@@ -133,7 +134,7 @@ const BAR = 0.95;
 // A diagram's guides (pass NF): the faint lines a bar graph and a point's grid draw to lead the eye, marked data-guide in src/ui.jsx and
 // hidden for the shot, since they are drawn faint on purpose and are no edge a child must find. A guide must look like one (a bare line,
 // no fill, no wider than GUIDE_WIDEST of its picture's units) and sit in a kind GUIDED names, so a part a child must find cannot hide as one.
-const GUIDED = ['bargraph', 'plot']; const GUIDE_WIDEST = 1;
+const GUIDED = ['chart', 'plot']; const GUIDE_WIDEST = 1;
 const guideLook = (g) => g.tag === 'line' && (g.fill === null || g.fill === 'none') && Number(g.width) > 0 && Number(g.width) <= GUIDE_WIDEST;
 // The paper's palette (pass NF): a clock, a ten-frame and a fraction bar on the paper draw in the light palette, B, as every drawing there
 // does, so none wears a color the dark theme's own palette names and the light one does not (THEMES in src/ui.jsx, read from the source).
@@ -424,7 +425,7 @@ const readPaper = async (scope, visual, where) => {
         if (sc && sc.type === 'shelf' && wherePlant.across === null) { const c = sc.bottom.findIndex((x, i) => x !== 'x' && i > 0); if (c > 0) wherePlant.across = await movedFaults(sc.bottom[c], c === 1 ? 'translate(33 0)' : 'translate(-33 0)'); }
         if (sc && sc.type === 'tree' && sc.pos === 'behind' && wherePlant.beside === null) wherePlant.beside = await movedFaults(sc.thing, 'translate(45 0)'); } }
       // A diagram's guides, each held to a guide's look and to a kind GUIDED names (pass NF).
-      if (diagram) for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
+      if (diagram || v.kind === 'chart') for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
       // The paper's palette (pass NF): a clock, a ten-frame or a fraction bar wears no color of the dark theme's own.
       if (PALETTE_KINDS.includes(v.kind)) { paletteRead += 1; const own = (await colorsIn(page, d.i)).filter((c) => DARK_OWN.includes(c)); if (own.length) darkOwn.push(`${where}: ${nameOf(v)} wears ${own.join(', ')}`); }
       // The diagrams' plant (pass NF), once, on the day-and-night picture, which reads: its deeper gold (the sun's edge and its rays) turned
@@ -433,7 +434,7 @@ const readPaper = async (scope, visual, where) => {
       // The guides' plants (pass NF), once, on the first bar graph, which reads: read with its guides shown, it falls short, so the guides
       // are what the rule leaves out; a bar marked a guide, caught by the guide's look; and a guide line 1.2 units wide, caught (each put
       // back after its reading).
-      if (guidesShown === null && v.kind === 'bargraph' && r && r.shares[0] >= BAR) {
+      if (guidesShown === null && v.kind === 'chart' && /^b\./.test(v.show) && r && r.shares[0] >= BAR) {
         const gs = await shoot(page, d.i, null, false, true); const rg = gs ? await readEdge(page, gs, [paper]) : null; guidesShown = rg ? rg.shares[0] : -1;
         const marked = await page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const bar = f && [...f.querySelectorAll('rect')].find((x) => x.getAttribute('fill') && x.getAttribute('fill') !== 'none' && !x.closest('svg svg')); if (!bar) return false; bar.setAttribute('data-guide', ''); bar.setAttribute('data-guide-plant', ''); return true; }, d.i);
         plantGuideBar = marked ? (await guidesIn(page, d.i)).filter((g) => !guideLook(g)).length : -1;
@@ -452,7 +453,7 @@ const readPaper = async (scope, visual, where) => {
       // The plants, once, on the first digital clock that reads: its every color turned the paper's own, caught; its dark outline turned
       // the paper's color, the dark body just inside reading, passed; that outline at seven units wide, caught; and every paper turned the
       // dark theme's card color in the page, read as that color from the page, and the clock read against it, caught.
-      if (plantTurned === null && v.kind === 'digital' && r && r.shares[0] >= BAR) {
+      if (plantTurned === null && v.kind === 'chart' && /^d\./.test(v.show) && r && r.shares[0] >= BAR) {
         const p = await shoot(page, d.i, { all: paper }); const rp = p ? await readEdge(page, p, [paper]) : null; plantTurned = !!rp && rp.shares[0] < BAR;
         const m = await shoot(page, d.i, { strokes: paper }); const rm = m ? await readEdge(page, m, [paper]) : null; nearMelted = !!rm && rm.shares[0] >= BAR;
         const w = await shoot(page, d.i, { strokes: paper, width: 7 }); const rw = w ? await readEdge(page, w, [paper]) : null; plantWide = !!rw && rw.shares[0] < BAR;

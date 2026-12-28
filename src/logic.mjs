@@ -2024,6 +2024,9 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   'qr5-change-picture', 'qr5-change-letter', 'qr5-change-add',
   // Since pass QR (engineer L8) Spell a word's two banks that ask for a letter.
   'qr8-spell-next', 'qr8-spell-heart',
+  // Since pass QV two of grade 1's handwriting banks (engineer R5; found by joiner JV4): which letter comes next, whose word would be printed for a child to
+  // copy its letter from, and which letter is the wrong size.
+  'qvr5-line-size', 'qvr5-word-next',
   ...GROWN_UP_CARD_OTHER]);
 // The letters questions waiting on Mikey's word. Pass NG's eight letter-name kinds waited here on Q96 until his answer in pass NH
 // ("Q96 - A") moved them to the card's list; the rules test holds every letters bank of a read-aloud course to the card's list or this

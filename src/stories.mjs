@@ -3718,7 +3718,7 @@ STORIES['two-units'] = {
   // cube is shorter than a paper clip: the shelf is six paper clips long, which is nine cubes (the lesson's ribbon is nine cubes and six paper
   // clips), and the gap is eight cubes, so six looks smaller than eight and the shelf still does not fit. It was Twelve Clips and Six Cubes.
   about: 'a shelf measured in paper clips and a gap measured in cubes, and why the numbers lied',
-  more: [{ serial: 'S3820', after: 1, alt: 'A girl laying paper clips end to end along a small wooden shelf on the floor' }, { serial: 'S3821', after: 2, alt: 'Cubes laid end to end across a gap between a dresser and a wall' }, { serial: 'S3822', after: 4, alt: 'The shelf held up to the gap, too long to fit, the girl surprised' }, { serial: 'S3823', after: 5, alt: 'Cubes laid along the shelf and along the gap, side by side' }],
+  more: [{ serial: 'S3820', after: 1, alt: 'A girl laying paper clips end to end along a small wooden shelf on the floor' }, { serial: 'S3821', after: 2, alt: 'Cubes laid end to end across a gap between a dresser and a wall' }, { serial: 'S3822', after: 4, alt: 'The shelf held up to the gap, too long to fit, the girl surprised' }, { serial: 'S3823', after: 6, alt: 'Cubes laid along the shelf and along the gap, side by side' }],
   title: 'Six Clips and Eight Cubes', art: 'S3819', cast: [],
   alt: 'A small girl kneeling on a bedroom floor with a row of paper clips along a little shelf and a row of cubes along the wall beside her dresser',
   words: [
@@ -4056,7 +4056,7 @@ STORIES['add-to-subtract'] = {
     'It was library day, and Morwenna had thirteen books to take back. She piled them up by the door, and there were only nine.',
     'How many were still hiding in the house? Morwenna started to count back nine steps from thirteen, and she got mixed up on the way down.',
     'So she asked it another way. Nine and what number make thirteen? she said. Ten, eleven, twelve, thirteen. Four books are hiding!',
-    'So Morwenna hunted in every single room of the house. One book was under her bed, one was behind the couch, and one was in the laundry basket.',
+    'So Morwenna went hunting through the house, one room at a time. One book was under her bed, one was behind the couch, and one was in the laundry basket.',
     'Morwenna put them on the pile and checked. Nine and three make twelve, she said, not thirteen. One book is still out there.',
     'She found it in the kitchen, where Mom was reading it with her feet up. It is about dinosaurs, said Mom, and I am not done! Morwenna waited two more pages, and then nine and four made thirteen.',
     'A whole and its two parts belong together. So when you take away, ask it as adding. Adding is a good way to check, too.',
@@ -4065,7 +4065,7 @@ STORIES['add-to-subtract'] = {
     '[calmly] It was library day, and Morwenna had thirteen books to take back. [worried] She piled them up by the door, and there were only nine.',
     '[uncertain] How many were still hiding in the house? [slowly] Morwenna started to count back nine steps from thirteen, and she got mixed up on the way down.',
     '[pause] [curious] So she asked it another way. [in a low, thoughtful voice] Nine and what number make thirteen? she said. Ten, eleven, twelve, thirteen. Four books are hiding!',
-    '[eagerly] So Morwenna hunted in every single room of the house. One book was under her bed, one was behind the couch, and one was in the laundry basket.',
+    '[eagerly] So Morwenna went hunting through the house, one room at a time. One book was under her bed, one was behind the couch, and one was in the laundry basket.',
     '[calmly] Morwenna put them on the pile and checked. [in a low, thoughtful voice] Nine and three make twelve, she said, not thirteen. One book is still out there.',
     '[delighted] She found it in the kitchen, where Mom was reading it with her feet up. [in a warm, laughing voice] It is about dinosaurs, said Mom, and I am not done! [warmly] Morwenna waited two more pages, and then nine and four made thirteen.',
     '[slowly, warmly] A whole and its two parts belong together. So when you take away, ask it as adding. Adding is a good way to check, too.',
@@ -14511,9 +14511,9 @@ STORIES['order-by-length'] = {
   words: [
     'At the yard sale next door, Carmen found a little blue bench. Would it fit under her bedroom window? The window was at home, and the bench was here.',
     'She held her arms as wide as the bench and walked home beside Mom, stiff as a scarecrow.',
-    'On the stairs her nose itched, and Carmen scratched it. When she put them back up, she had no idea how wide they had been.',
+    'On the stairs her nose itched, and Carmen scratched it. When she put her arms back up, she had no idea how wide they had been.',
     'Arms change. Carmen needed something that would stay the same all the way. In her pocket was a long piece of string.',
-    'Back at the sale with Mom, she held the string along the bench, which stopped before its end. At home, the wall under her window went past the end of the string.',
+    'Back at the sale with Mom, she held the string along the bench. The bench stopped first. At home, the wall under her window went past the end of the string.',
     'The bench is shorter than the string, said Carmen, and the string is shorter than the wall. So the bench is shorter than the wall!',
     'Mom carried the bench home, and it slid in under the window. The bench and the wall had never met before.',
     'Use the same string for both. Then you can tell which is longer, even when they never meet.',
@@ -14521,9 +14521,9 @@ STORIES['order-by-length'] = {
   audio: [
     '[warmly] At the yard sale next door, Carmen found a little blue bench. [curious] Would it fit under her bedroom window? The window was at home, and the bench was here.',
     '[calmly] She held her arms as wide as the bench and walked home beside Mom, stiff as a scarecrow.',
-    '[calmly] On the stairs her nose itched, and Carmen scratched it. [dismayed] When she put them back up, she had no idea how wide they had been.',
+    '[calmly] On the stairs her nose itched, and Carmen scratched it. [dismayed] When she put her arms back up, she had no idea how wide they had been.',
     '[pause] [thoughtful] Arms change. Carmen needed something that would stay the same all the way. In her pocket was a long piece of string.',
-    '[calmly] Back at the sale with Mom, she held the string along the bench, which stopped before its end. At home, the wall under her window went past the end of the string.',
+    '[calmly] Back at the sale with Mom, she held the string along the bench. The bench stopped first. At home, the wall under her window went past the end of the string.',
     '[in a clear, busy voice] The bench is shorter than the string, said Carmen, and the string is shorter than the wall. So the bench is shorter than the wall!',
     '[delighted] Mom carried the bench home, and it slid in under the window. The bench and the wall had never met before.',
     '[slowly, warmly] Use the same string for both. Then you can tell which is longer, even when they never meet.',
@@ -15088,7 +15088,7 @@ STORIES['two-books-one-topic'] = {
 // A guest for a week (ask-to-know-more, pass QV, writer WG): a boy hears that a guest is coming on Friday and runs off before the end, sure that it is Grandpa; he listens to the end the second time, sorts what he was told into when, how long and where, and asks for the part still missing, who. The guest is his aunt's goldfish. Tarun is a one-off of this story.
 STORIES['ask-to-know-more'] = {
   about: 'news about a guest, a boy who ran off before the end of it, and the one part nobody had told him',
-  more: [{ serial: 'S5453', after: 1, alt: 'A checkerboard set out on the rug and a fat pillow on the couch, the boy patting the pillow' }, { serial: 'S5454', after: 2, alt: 'The boy stopped in the middle of the room, turned back toward his mom in the doorway and listening' }, { serial: 'S5455', after: 3, alt: 'The boy counting on his fingers, three of them up, with a puzzled look' }, { serial: 'S5456', after: 5, alt: 'The boy on a chair beside a fishbowl with one goldfish, a checkerboard on the table between them' }],
+  more: [{ serial: 'S5453', after: 1, alt: 'A checkerboard set out on the rug and a fat pillow on the couch, the boy patting the pillow' }, { serial: 'S5454', after: 2, alt: 'The boy stopped in the middle of the room, turned back toward his mom in the doorway and listening' }, { serial: 'S5455', after: 3, alt: 'The boy counting on his fingers, three of them up, with a puzzled look' }, { serial: 'S5456', after: 5, alt: 'The boy on a chair beside a fish tank with one goldfish, a checkerboard on the table between them' }],
   title: 'A guest for a week', art: 'S5452', cast: [],
   alt: 'A mom in a doorway with one hand up as she begins her news, her boy already running off down the hall',
   words: [
@@ -15097,7 +15097,7 @@ STORIES['ask-to-know-more'] = {
     'I was not done, said Mom from the doorway. Tarun stopped and listened, all the way to the end this time. A guest is coming on Friday, for one week, and will stay in your room.',
     'Tarun sorted it out on his fingers. On Friday tells when, he said. A week tells how long, and my room tells where.',
     'But you never said who, so that part is still missing. Who is coming? Captain is, said Mom. Aunt Hildegard is going on a trip, and Captain is her goldfish.',
-    'Tarun looked at the checkers and laughed. On Friday, he put the pillow away and moved a chair beside the fishbowl. He played both sides of the board, and Captain watched every move.',
+    'Tarun looked at the checkers and laughed. On Friday, he put the pillow away and moved a chair beside the fish tank. He played both sides of the board, and Captain watched every move.',
     'First, listen all the way to the end. Then ask for the part that is still missing.',
   ],
   audio: [
@@ -15106,7 +15106,7 @@ STORIES['ask-to-know-more'] = {
     '[in a calm, smiling voice] I was not done, said Mom from the doorway. [calmly] Tarun stopped and listened, all the way to the end this time. [in a calm, smiling voice] A guest is coming on Friday, for one week, and will stay in your room.',
     '[pause] [curious] Tarun sorted it out on his fingers. [in a quick, husky voice] On Friday tells when, he said. A week tells how long, and my room tells where.',
     '[in a quick, husky voice] But you never said who, so that part is still missing. Who is coming? [in a calm, smiling voice] Captain is, said Mom. Aunt Hildegard is going on a trip, and Captain is her goldfish.',
-    '[amused] Tarun looked at the checkers and laughed. [warmly] On Friday, he put the pillow away and moved a chair beside the fishbowl. He played both sides of the board, and Captain watched every move.',
+    '[amused] Tarun looked at the checkers and laughed. [warmly] On Friday, he put the pillow away and moved a chair beside the fish tank. He played both sides of the board, and Captain watched every move.',
     '[slowly, warmly] First, listen all the way to the end. Then ask for the part that is still missing.',
   ],
 };
@@ -15347,12 +15347,12 @@ STORIES['my-true-story'] = {
 // Behind the couch (teach-somebody, pass QV, writer WH): a boy going away for two nights writes his sister a page, How to Feed the Fish, and hides behind the couch to test it; at pour in the food she asks the empty room how much and tips the jar, and he pops up; he sees that he left out what he knew by heart, since he will not be there, writes one pinch, and the page works with him silent. The lesson's own example is the rice, how much. Dunstan is a one-off of this story, and Opal is his sister.
 STORIES['teach-somebody'] = {
   about: 'a goldfish, a page of steps, and a boy who hid behind the couch to see whether the page could do his job',
-  more: [{ serial: 'S5428', after: 1, alt: 'The sister holding a jar of fish food over the goldfish bowl, looking at the page in her other hand' }, { serial: 'S5429', after: 2, alt: 'The boy crouched behind the couch biting his sleeve' }, { serial: 'S5430', after: 3, alt: 'The boy popping up from behind the couch with both arms in the air, his sister turning with the jar in her hand' }, { serial: 'S5431', after: 5, alt: 'The sister dropping one pinch of food into the goldfish bowl, the goldfish swimming up to it' }],
+  more: [{ serial: 'S5428', after: 1, alt: 'The sister holding a jar of fish food over the goldfish tank, looking at the page in her other hand' }, { serial: 'S5429', after: 2, alt: 'The boy crouched behind the couch biting his sleeve' }, { serial: 'S5430', after: 3, alt: 'The boy popping up from behind the couch with both arms in the air, his sister turning with the jar in her hand' }, { serial: 'S5431', after: 5, alt: 'The sister dropping one pinch of food into the goldfish tank, the goldfish swimming up to it' }],
   title: 'Behind the couch', art: 'S5427', cast: [],
-  alt: 'A boy peeking over the back of a couch, his sister holding a sheet of paper beside a goldfish bowl',
+  alt: 'A boy peeking over the back of a couch, his sister holding a sheet of paper beside a goldfish tank',
   words: [
     'Dunstan was going to Grandma\'s, so he wrote his sister Opal a page, How to Feed the Fish. He would not be there to help, so he hid behind the couch to test it.',
-    'Open the jar, read Opal. Pour in the food. She held the whole jar over the bowl, and there she stopped.',
+    'Open the jar, read Opal. Pour in the food. She held the whole jar over the fish tank, and there she stopped.',
     'How much food? asked Opal. The empty room did not answer, and behind the couch Dunstan bit his sleeve to keep quiet.',
     'Opal shrugged and began to tip the jar. Stop! yelled Dunstan, and he popped up like toast. Only a pinch!',
     'He looked at his page. I know how much by heart, so I forgot to write it, said Dunstan. I will be at Grandma\'s, and the page has to say it all.',
@@ -15362,7 +15362,7 @@ STORIES['teach-somebody'] = {
   ],
   audio: [
     '[warmly] Dunstan was going to Grandma\'s, so he wrote his sister Opal a page, How to Feed the Fish. [calmly] He would not be there to help, so he hid behind the couch to test it.',
-    '[in a cool, sure voice] Open the jar, read Opal. Pour in the food. [calmly] She held the whole jar over the bowl, and there she stopped.',
+    '[in a cool, sure voice] Open the jar, read Opal. Pour in the food. [calmly] She held the whole jar over the fish tank, and there she stopped.',
     '[in a cool, sure voice] How much food? asked Opal. [calmly] The empty room did not answer, and behind the couch Dunstan bit his sleeve to keep quiet.',
     '[calmly] Opal shrugged and began to tip the jar. [in a loud, squeaky voice] Stop! yelled Dunstan, and he popped up like toast. Only a pinch!',
     '[pause] [thoughtful] He looked at his page. [in a loud, squeaky voice] I know how much by heart, so I forgot to write it, said Dunstan. I will be at Grandma\'s, and the page has to say it all.',

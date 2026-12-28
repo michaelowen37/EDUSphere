@@ -91075,7 +91075,7 @@ export const WONDER = [
     stage: 'early',
     courseIds: ['adding-1'],
     answerMode: 'pick',
-    prompt: 'You have two hands, two eyes and two feet. Why do you think so much of you comes in twos?',
+    prompt: 'Most people have two hands, two eyes and two feet. Why do you think so much of us comes in twos?',
     options: ['So one can help the other', 'So they match', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'Dad held up a pencil. With one eye shut, my finger missed its tip. Technically, two eyes did a job that one could not.' },

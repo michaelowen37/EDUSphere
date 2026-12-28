@@ -12888,7 +12888,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 // with the reason the one answer is the lesson, or wait by name for their course's review (EARMARKS A31). Both lists only fall.
 { await (async () => { const inCourse = new Set(L.COURSES.flatMap((c) => c.modules.flatMap((m) => (L.MODULES.find((x) => x.id === m.id) || { generators: [] }).generators)));
   const SAME_KEPT = { 'p3-help-grownup': 'Very First Steps\' one answer for every hard moment is the lesson: get a grown-up' };
-  const SAME_WAITING = ['s1-living-needs', 'gc-same-mean', 's3-what-stops-it', 's6-remove-a-link', 's9-closer-relative', 's11-steady-speed', 's12-single-day', 's12-where-elements', 'c3-vote-winner'];   // r-count-letters off since pass QR: its words now have two to five letters
+  const SAME_WAITING = ['gc-same-mean', 's3-what-stops-it', 's6-remove-a-link', 's9-closer-relative', 's11-steady-speed', 's12-single-day', 's12-where-elements', 'c3-vote-winner'];   // r-count-letters off since pass QR: its words now have two to five letters
   const placed = []; const leaning = []; const same = []; let banks = 0;
   for (const g of Object.keys(L.GENERATORS)) { if (!inCourse.has(g)) continue;
     const at = new Map(); const keys = new Set(); const answers = new Set(); let n = 0; let most = 0;
@@ -12901,7 +12901,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
   // A bank whose answer leans to one place (round two's code check, pass MM): 70 percent of the time with two choices, or 55
   // with three or more, lets a child who always taps that place pass most rounds. Those found wait by name for their course's
   // review (EARMARKS A31), and the list only falls.
-  const LEANING_WAITING = ['s1-undo', 's1-need-or-not', 's9-shows-trait', 's7-which-shows'];
+  const LEANING_WAITING = ['s1-undo', 's9-shows-trait', 's7-which-shows'];
   const newLean = leaning.filter((g) => !LEANING_WAITING.includes(g)); const leanGone = LEANING_WAITING.filter((g) => !leaning.includes(g));
   ok(`no choice bank leans to one place, 70 percent of the time with two choices or 55 with more, but the ${LEANING_WAITING.length} that wait for their course's review; the list only falls`, newLean.length === 0 && leanGone.length === 0, `leaning, not listed: ${newLean.join(', ')}; listed, no longer leaning: ${leanGone.join(', ')}`);
   const unlisted = same.filter((g) => !SAME_KEPT[g] && !SAME_WAITING.includes(g)); const stale = [...Object.keys(SAME_KEPT), ...SAME_WAITING].filter((g) => !same.includes(g));

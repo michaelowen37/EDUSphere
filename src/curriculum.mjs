@@ -1344,7 +1344,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'NGSS 1-PS4-2', text: 'Make observations to construct an evidence-based account that objects in darkness can be seen only when illuminated.', moduleIds: ['light-and-shadows'] },
       { framework: 'CCSS', code: 'NGSS 1-PS4-3', text: 'Plan and conduct an investigation to determine the effect of placing objects made with different materials in the path of a beam of light.', moduleIds: ['light-and-shadows'] },
       { framework: 'CCSS', code: 'NGSS K-ESS2-1', text: 'Use and share observations of local weather conditions to describe patterns over time.', moduleIds: ['kinds-of-weather'] },
-      { framework: 'CCSS', code: 'NGSS K-LS1-1', text: 'Use observations to describe patterns of what plants and animals (including humans) need to survive.', moduleIds: ['living-or-not', 'what-plants-need', 'animal-needs'] },
+      { framework: 'CCSS', code: 'NGSS K-LS1-1', text: 'Use observations to describe patterns of what plants and animals (including humans) need to survive.', moduleIds: ['living-or-not', 'what-plants-need'] },
       { framework: 'CCSS', code: 'NGSS K-PS3-1', text: "Make observations to determine the effect of sunlight on Earth's surface.", moduleIds: ['hot-and-cold'] },
       // Pass QR (engineer S4): the seven kindergarten expectations of the Next Generation Science Standards no lesson taught before pass QR, each read in the
       // National Academies Press's copy of the standards and taught in part, as each lesson's citation says.
@@ -1387,12 +1387,14 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '1.11C', text: 'Describe ways to conserve water such as turning off the faucet when brushing teeth and protect natural sources of water such as keeping trash out of bodies of water.', moduleIds: [] },
       { framework: 'TEKS', code: '1.12B', text: 'Describe and record examples of interactions and dependence between living and nonliving components in terrariums or aquariums.', moduleIds: [] },
       { framework: 'TEKS', code: '1.12C', text: 'Identify and illustrate how living organisms depend on each other through food chains.', moduleIds: [] },
-      { framework: 'TEKS', code: '1.13B', text: 'Record observations of and describe basic life cycles of animals, including a bird, a mammal, and a fish.', moduleIds: [] },
-      { framework: 'TEKS', code: '1.13C', text: 'Compare ways that young animals resemble their parents.', moduleIds: [] },
+      { framework: 'TEKS', code: '1.13B', text: 'Record observations of and describe basic life cycles of animals, including a bird, a mammal, and a fish.', moduleIds: ['how-animals-grow'] },
+      { framework: 'TEKS', code: '1.13C', text: 'Compare ways that young animals resemble their parents.', moduleIds: ['like-their-parents'] },
       { framework: 'CCSS', code: 'NGSS 1-ESS1-1', text: 'Use observations of the sun, moon, and stars to describe patterns that can be predicted.', moduleIds: ['sun-moon-patterns', 'day-and-night'] },
       { framework: 'CCSS', code: 'NGSS 1-ESS1-2', text: 'Make observations at different times of year to relate the amount of daylight to the time of year.', moduleIds: ['sun-moon-patterns'] },
       { framework: 'CCSS', code: 'NGSS 2-PS1-4', text: 'Construct an argument with evidence that some changes caused by heating or cooling can be reversed and some cannot.', moduleIds: ['water-changes'] },
       { framework: 'CCSS', code: 'NGSS 1-LS1-1', text: 'Use materials to design a solution to a human problem by mimicking how plants and/or animals use their external parts to help them survive, grow, and meet their needs.', moduleIds: ['animal-needs'] },
+      { framework: 'CCSS', code: 'NGSS 1-LS1-2', text: 'Read texts and use media to determine patterns in behavior of parents and offspring that help offspring survive.', moduleIds: ['how-parents-help'] },
+      { framework: 'CCSS', code: 'NGSS 1-LS3-1', text: 'Make observations to construct an evidence-based account that young plants and animals are like, but not exactly like, their parents.', moduleIds: ['like-their-parents'] },
     ],
   },
   // The form of a TEKS row (the form grade 2 Math's rows took on December 9, 2026, and every TEKS row of the Reading, Writing

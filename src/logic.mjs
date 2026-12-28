@@ -71945,7 +71945,7 @@ export const QVS2_ENDS = [
   ['And then she walked all over the', [['The little cat ran up and down', 'town', 'frown'], ['The little cat gave me a hug', 'rug', 'shrug']]],
   ['I saw a mouse with a long, pink', [['I saw a fish, I saw a whale', 'tail', 'hail'], ['I saw a cow, I saw two crows', 'nose', 'goes']]],
   ['And then we rode home on the', [['We put our boots on in the rain', 'train', 'brain'], ['The driver waved, and smiled at us', 'bus', 'fuss']]],
-  ['And in the morning, the world was', [['The snow came down all through the night', 'white', 'kite'], ['The wind came up, so big and bold', 'cold', 'hold']]],
+  ['And in the morning, the ground was', [['The snow came down all through the night', 'white', 'kite'], ['The wind came up, so big and bold', 'cold', 'hold']]],
   ['It ate the buttons off my', [['My uncle has a big brown goat', 'coat', 'boat'], ['My uncle\'s goat rolled in the dirt', 'shirt', 'hurt']]],
   ['And landed right on top of my', [['The frog came out, so very slow', 'toe', 'go'], ['The frog jumped up so I could see', 'knee', 'he']]],
   ['The moon looked in to see my', [['I said good night to Uncle Ned', 'bed', 'said'], ['The night was still, as still as a mouse', 'house', 'blouse']]],

@@ -79594,77 +79594,6 @@ export const WONDER = [
     ],
     closing: 'Think of a story you love. What in it is pretend, and what feels real?',
   },
-  // Pass QV (writer WD), Wonder questions for Reading words and sentences (reading-1): three for the lessons of its second half.
-  // read-it-like-talk (reading-1).
-  {
-    id: 'w-early-read-to-the-dog',
-    theme: 'world',
-    stage: 'early',
-    courseIds: ['reading-1'],
-    answerMode: 'pick',
-    prompt: 'You read your book out loud to a dog. The dog does not know the words. Is the dog still listening?',
-    options: ['Yes', 'No', 'Not sure'],
-    simple: [
-      { voice: 'A scientist says', says: 'With Dad, I read to our dog. My lively voice kept her six pages, my flat voice one. Technically, she heard the voice.' },
-      { voice: 'An artist says', says: 'I read to my baby cousin on Mom\'s lap. The words went past him, and the room went soft and slow anyway.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother read to her old aunt, who could hardly hear. I believe being read to is company, and company is a blessing.' },
-      { voice: 'A skeptic says', says: 'Grandpa said the dog only wanted a biscuit. I think he was half right. The reading was good practice for me.' },
-    ],
-    perspectives: [
-      { voice: 'A scientist', says: 'I wanted to know whether our dog listened when I read to her, so my dad helped me test it. On Monday I read a book in my liveliest voice, with growls for the bear. She lay beside me for six whole pages. On Tuesday I read the same book in a flat voice, like a robot. She got up and left after one page. Technically, the words had been the same on both days. Only my voice had changed, and she had followed my voice. So I wrote in my notebook that she listened to the sound and not the words. I read to her every night after that.' },
-      { voice: 'An artist', says: 'My baby cousin could not talk yet, and my mom sat him on her lap while I read to him. He did not know one word of my book about the moon. He looked at my mouth and at the pages, and he held my sleeve. I remember how the room changed while I read. The clock seemed quieter, and the lamp made a small yellow circle around the three of us. The story went right past him, and something else stayed. It felt like being wrapped in the same blanket. When I closed the book, he patted the cover with a flat hand.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother read aloud every afternoon to her old aunt, who was nearly ninety and could hardly hear. I sat on the footstool and watched the two of them. My grandmother held the book in one hand and her aunt\'s hand in the other. I asked her why she read to somebody who could not catch the words. She told me that the reading was only the wrapping, and the gift was the hour together. I believe that she was right about that. Being read to is being kept company, and I count company among the blessings. Her aunt always smiled at the last page, and so did I.' },
-      { voice: 'A skeptic', says: 'I told my grandpa that our dog loved it when I read to him. Grandpa said that the dog loved the biscuit in my pocket. I did not like that answer, so I tried reading with no biscuit at all. The dog stayed for a while, and then he went to sleep. I think Grandpa was half right, and I am not sure about the other half. But I noticed one thing that was certain. Nobody stopped me when I read a word wrong, so I just tried it again. Maybe the listening hardly mattered, and the reading was mostly good for me. I still do not know what the dog got out of it.' },
-    ],
-    closing: 'Who could you read to this week who would not know the words?',
-  },
-  // quick-words-3 (reading-1).
-  {
-    id: 'w-early-answer-with-no-question',
-    theme: 'world',
-    stage: 'early',
-    courseIds: ['reading-1'],
-    answerMode: 'pick',
-    prompt: 'Your friend walks in and says, by bus! Nobody asked anything. Can there be an answer with no question?',
-    options: ['Yes', 'No', 'Not sure'],
-    simple: [
-      { voice: 'A scientist says', says: 'I said seven to ten people, and Mom kept count. Nine asked, seven what? Technically, my answer made the question come after.' },
-      { voice: 'An artist says', says: 'I painted a blue door with Dad, and I did not know why. It felt like an answer waiting for somebody to ask.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother said thank you at her window each dawn, and nobody had asked. I believe a thanks answers a gift.' },
-      { voice: 'A skeptic says', says: 'Uncle used to shout, because! I had asked nothing. I think it was only a word until somebody asked why.' },
-    ],
-    perspectives: [
-      { voice: 'A scientist', says: 'I wondered what people would do with an answer that had no question, and I tried it out. I walked up to ten people that week and said the word seven. My mom came along, and she kept the count on an envelope. Nine of the ten asked me the very same thing, which was, seven what? The tenth was my baby cousin, and she only laughed. Technically, I had not found an answer with no question. I had found that an answer makes people go looking for its question. The question still came, but it came second. I told my mom that the order could be turned around.' },
-      { voice: 'An artist', says: 'One rainy afternoon my dad gave me a big sheet of paper, and I painted a blue door. I did not know why it was a door, or why it was blue. It simply came out of the brush that way. When I looked at it afterward, I had a strange feeling. The door looked like an answer, sure of itself and finished. But I could not think what anybody had asked. I hung it over my bed and looked at it for weeks. It felt like something waiting, the way a set table waits for supper. I liked it more because the question had not come yet.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother stood at her kitchen window at dawn every day, and she said thank you out loud. Nobody else was in the room except me, with my bowl of oatmeal. Nobody had asked her anything at all. I asked her once who she was answering. She said that the morning had been handed to her again, and a gift ought to get an answer. I believe that is a true kind of answer, even with no question in it. Some answers are for what we are given and not for what we are asked. I started saying my own small thanks at that window beside her.' },
-      { voice: 'A skeptic', says: 'My uncle had a habit that made me laugh when I was small. He would walk into a quiet room and shout the word because. I always told him that I had not asked him anything. He said that he was saving me the trouble. I think his because was not an answer at all on those days. It was only a word hanging in the air, like a coat with nobody inside it. It turned into an answer the moment that I asked him why. So maybe a question is what makes a sentence into an answer. I am not certain, and I still shout because sometimes.' },
-    ],
-    closing: 'Say an answer to a grown-up, like at six. What do they ask you back?',
-  },
-  // now-or-done (reading-1).
-  {
-    id: 'w-early-will-am-did',
-    theme: 'world',
-    stage: 'early',
-    courseIds: ['reading-1'],
-    answerMode: 'pick',
-    prompt: 'I will paint. I am painting. I painted! Which one feels best to say?',
-    options: ['I will paint', 'I am painting', 'I painted'],
-    simple: [
-      { voice: 'A scientist says', says: 'Dad and I counted eleven days of waiting for the fair and one day there. Technically, most of my fun came before.' },
-      { voice: 'An artist says', says: 'I painted a fence with Mom. I loved the wet shine and the sound of the brush. When it was done, I missed it.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother sat by her finished rows of beans each evening and gave thanks. I believe done work is a blessing to rest in.' },
-      { voice: 'A skeptic says', says: 'Grandpa asked which part I liked best. I think I liked whichever one I was not in. I am still testing that.' },
-    ],
-    perspectives: [
-      { voice: 'A scientist', says: 'The fair came to our town once a year, and I wanted to know which part of it was best. My dad gave me a calendar, and we marked the days. I counted eleven days of looking forward, and every one of them had some fun in it. The fair itself lasted one day, and then it was over. Afterward I counted the days when I still talked about it, and there were four. Technically, the fair gave me sixteen good days, and I was at it for only one. Most of my fun had come from the days of saying that we will go. I told my dad that waiting was part of the fair.' },
-      { voice: 'An artist', says: 'My mom let me help her paint the garden fence one summer, with my own small brush. I remember the wet shine of the paint and the soft sound of the bristles. The green went on dark, and it turned lighter as it dried. My arm got tired, and I did not want to stop. For that whole afternoon I was in the middle of something. When the last board was done, the fence looked fine and neat. But I felt a little sad, the way I feel when a song ends. The finished fence was for everybody who walked by. The painting of it had been mine.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother worked in her bean rows all day, and she did not talk much while she worked. In the evening she sat on an upturned bucket at the end of the garden. She looked back along the rows that she had hoed, and she was quiet for a long while. I sat down on the grass beside her. She told me that this was her favorite minute of the day. The work was done, and nobody could take it back out of the day. I believe that finished work is a blessing we are allowed to rest in. She gave thanks for the rows, and then we went in for supper.' },
-      { voice: 'A skeptic', says: 'My grandpa and I built a birdhouse, and he asked me which part I had liked best. Before we began, I had said that the building would be the best part. While we were building, I kept wishing that it was done. After it was done, I missed the days of planning it. I think I liked best whichever part I was not in at the time. That is a funny thing to find out about yourself. Grandpa said that he was the same, and that it might be worth testing. So on the next job I tried to like the part I was in. It worked a little better, and I am still testing it.' },
-    ],
-    closing: 'What are you doing right now that you will be glad you did?',
-  },
-  // End of pass QV (writer WD), Wonder questions.
   {
     id: 'w-time',
     theme: 'world',
@@ -91100,13 +91029,13 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad and I ate one supper with no words. I got bread by pointing. Technically, I could ask for things, but not ask why.' },
       { voice: 'An artist says', says: 'I drew a sun and a swing and left it on Mom\'s chair. She took me to the park! I think pictures can ask.' },
-      { voice: 'A grandparent of faith says', says: 'In church, Grandmother squeezed my hand three times. It meant I love you. I believe love had signs before it had words.' },
+      { voice: 'A grandparent of faith says', says: 'In church, Grandmother gave my hand three squeezes. They meant I love you. I believe love had signs before it had words.' },
       { voice: 'A skeptic says', says: 'I waved at my baby cousin, and she only stared. My uncle said she had not learned waving. I think signs must be learned.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'One evening my dad and I tried to eat a whole supper without one word. I pointed at the bread, and he passed it to me. I kept a count on my napkin of everything that worked. Then I wanted to know why the soup was green. I pointed at the soup, and my dad only gave me more of it. I raised my eyebrows, and he raised his back at me. Technically, my signs could ask for a thing, but they could not ask why. I had six marks on my napkin and one question still inside me. After supper I asked it out loud, and the answer was spinach.' },
       { voice: 'An artist', says: 'My mom was busy on the telephone, and I wanted to go to the park. So I took a sheet of paper and my crayons to the kitchen floor. I drew a big yellow sun at the top of the page. Under it I drew the swing, with two long ropes and a small me on the seat. I left the paper on her chair, and I waited by the door. My mom hung up, and she sat down right on my drawing. Then she laughed, and she went to find her shoes. I think a picture could ask a question without making a sound. We stayed at the swings until the real sun looked like mine.' },
-      { voice: 'A grandparent of faith', says: 'In my grandmother\'s church, children were expected to sit very still. One Sunday I began to fidget, and I was afraid that she was cross with me. She only took my hand and squeezed it three times, slowly. I looked up, and her eyes were smiling at the corners. After the service I asked her what the squeezes meant. She said that they meant I love you, one squeeze for each word. Her own mother had done it to her in that same pew. I believe that love had signs long before it had words. I squeezed her hand three times on the walk home, and she squeezed back four.' },
+      { voice: 'A grandparent of faith', says: 'In my grandmother\'s church, children were expected to sit very still. One Sunday I began to fidget, and I was afraid that she was mad at me. She only took my hand and squeezed it three times, slowly. I looked up, and her eyes were smiling at the corners. After the service I asked her what the squeezes meant. She said that they meant I love you, one squeeze for each word. Her own mother had done it to her in that same pew. I believe that love had signs long before it had words. I squeezed her hand three times on the walk home, and she squeezed back four.' },
       { voice: 'A skeptic', says: 'My uncle told me that everybody in the world understood a wave. I thought that it was probably true, but I wanted to test it. My baby cousin was sitting on a blanket in the yard, and her mother was beside her. I stood in front of her, and I waved my best wave. She only stared at my hand, as if it were a bird. My uncle laughed, and he said that she had not learned waving yet. So a wave was not something that she was born knowing. I think a sign only said something to a person who had learned it. A week later she flapped her whole arm at me, and I counted that.' },
     ],
     closing: 'Show a grown-up something with no words. Can they tell what you mean?',
@@ -91319,6 +91248,77 @@ export const WONDER = [
     closing: 'Think of a hen on a fridge. What color is your hen? Ask a grown-up about theirs.',
   },
   // End of pass QV (writer WC), Wonder questions for reading-1.
+  // Pass QV (writer WD), Wonder questions for Reading words and sentences (reading-1): three for the lessons of its second half.
+  // read-it-like-talk (reading-1).
+  {
+    id: 'w-early-read-to-the-dog',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'You read your book out loud to a dog. The dog does not know the words. Is the dog still listening?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'With Dad, I read to our dog. My lively voice kept her six pages, my flat voice one. Technically, she heard the voice.' },
+      { voice: 'An artist says', says: 'I read to my baby cousin on Mom\'s lap. The words went past him, and the room went soft and slow anyway.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother read to her old aunt, who could hardly hear. I believe being read to is company, and company is a blessing.' },
+      { voice: 'A skeptic says', says: 'Grandpa said the dog only wanted a biscuit. I think he was half right. The reading was good practice for me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to know whether our dog listened when I read to her, so my dad helped me test it. On Monday I read a book in my liveliest voice, with growls for the bear. She lay beside me for six whole pages. On Tuesday I read the same book in a flat voice, like a robot. She got up and left after one page. Technically, the words had been the same on both days. Only my voice had changed, and she had followed my voice. So I wrote in my notebook that she listened to the sound and not the words. I read to her every night after that.' },
+      { voice: 'An artist', says: 'My baby cousin could not talk yet, and my mom sat him on her lap while I read to him. He did not know one word of my book about the moon. He looked at my mouth and at the pages, and he held my sleeve. I remember how the room changed while I read. The clock seemed quieter, and the lamp made a small yellow circle around the three of us. The story went right past him, and something else stayed. It felt like being wrapped in the same blanket. When I closed the book, he patted the cover with a flat hand.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother read aloud every afternoon to her old aunt, who was nearly ninety and could hardly hear. I sat on the footstool and watched the two of them. My grandmother held the book in one hand and her aunt\'s hand in the other. I asked her why she read to somebody who could not catch the words. She told me that the reading was only the wrapping, and the gift was the hour together. I believe that she was right about that. Being read to is being kept company, and I count company among the blessings. Her aunt always smiled at the last page, and so did I.' },
+      { voice: 'A skeptic', says: 'I told my grandpa that our dog loved it when I read to him. Grandpa said that the dog loved the biscuit in my pocket. I did not like that answer, so I tried reading with no biscuit at all. The dog stayed for a while, and then he went to sleep. I think Grandpa was half right, and I am not sure about the other half. But I noticed one thing that was certain. Nobody stopped me when I read a word wrong, so I just tried it again. Maybe the listening hardly mattered, and the reading was mostly good for me. I still do not know what the dog got out of it.' },
+    ],
+    closing: 'Who could you read to this week who would not know the words?',
+  },
+  // quick-words-3 (reading-1).
+  {
+    id: 'w-early-answer-with-no-question',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'Your friend walks in and says, by bus! Nobody asked anything. Can there be an answer with no question?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I said seven to ten people, and Mom kept count. Nine asked, seven what? Technically, my answer made the question come after.' },
+      { voice: 'An artist says', says: 'I painted a blue door with Dad, and I did not know why. It felt like an answer waiting for somebody to ask.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said thank you at her window each dawn, and nobody had asked. I believe a thanks answers a gift.' },
+      { voice: 'A skeptic says', says: 'Uncle used to shout, because! I had asked nothing. I think it was only a word until somebody asked why.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wondered what people would do with an answer that had no question, and I tried it out. I walked up to ten people that week and said the word seven. My mom came along, and she kept the count on an envelope. Nine of the ten asked me the very same thing, which was, seven what? The tenth was my baby cousin, and she only laughed. Technically, I had not found an answer with no question. I had found that an answer makes people go looking for its question. The question still came, but it came second. I told my mom that the order could be turned around.' },
+      { voice: 'An artist', says: 'One rainy afternoon my dad gave me a big sheet of paper, and I painted a blue door. I did not know why it was a door, or why it was blue. It simply came out of the brush that way. When I looked at it afterward, I had a strange feeling. The door looked like an answer, sure of itself and finished. But I could not think what anybody had asked. I hung it over my bed and looked at it for weeks. It felt like something waiting, the way a set table waits for supper. I liked it more because the question had not come yet.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother stood at her kitchen window at dawn every day, and she said thank you out loud. Nobody else was in the room except me, with my bowl of oatmeal. Nobody had asked her anything at all. I asked her once who she was answering. She said that the morning had been handed to her again, and a gift ought to get an answer. I believe that is a true kind of answer, even with no question in it. Some answers are for what we are given and not for what we are asked. I started saying my own small thanks at that window beside her.' },
+      { voice: 'A skeptic', says: 'My uncle had a habit that made me laugh when I was small. He would walk into a quiet room and shout the word because. I always told him that I had not asked him anything. He said that he was saving me the trouble. I think his because was not an answer at all on those days. It was only a word hanging in the air, like a coat with nobody inside it. It turned into an answer the moment that I asked him why. So maybe a question is what makes a sentence into an answer. I am not certain, and I still shout because sometimes.' },
+    ],
+    closing: 'Say an answer to a grown-up, like at six. What do they ask you back?',
+  },
+  // now-or-done (reading-1).
+  {
+    id: 'w-early-will-am-did',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'I will paint. I am painting. I painted! Which one feels best to say?',
+    options: ['I will paint', 'I am painting', 'I painted'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I counted eleven days of waiting for the fair and one day there. Technically, most of my fun came before.' },
+      { voice: 'An artist says', says: 'I painted a fence with Mom. I loved the wet shine and the sound of the brush. When it was done, I missed it.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sat by her finished rows of beans each evening and gave thanks. I believe done work is a blessing to rest in.' },
+      { voice: 'A skeptic says', says: 'Grandpa asked which part I liked best. I think I liked whichever one I was not in. I am still testing that.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'The fair came to our town once a year, and I wanted to know which part of it was best. My dad gave me a calendar, and we marked the days. I counted eleven days of looking forward, and every one of them had some fun in it. The fair itself lasted one day, and then it was over. Afterward I counted the days when I still talked about it, and there were four. Technically, the fair gave me sixteen good days, and I was at it for only one. Most of my fun had come from the days of saying that we will go. I told my dad that waiting was part of the fair.' },
+      { voice: 'An artist', says: 'My mom let me help her paint the garden fence one summer, with my own small brush. I remember the wet shine of the paint and the soft sound of the bristles. The green went on dark, and it turned lighter as it dried. My arm got tired, and I did not want to stop. For that whole afternoon I was in the middle of something. When the last board was done, the fence looked fine and neat. But I felt a little sad, the way I feel when a song ends. The finished fence was for everybody who walked by. The painting of it had been mine.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother worked in her bean rows all day, and she did not talk much while she worked. In the evening she sat on an upturned bucket at the end of the garden. She looked back along the rows that she had hoed, and she was quiet for a long while. I sat down on the grass beside her. She told me that this was her favorite minute of the day. The work was done, and nobody could take it back out of the day. I believe that finished work is a blessing we are allowed to rest in. She gave thanks for the rows, and then we went in for supper.' },
+      { voice: 'A skeptic', says: 'My grandpa and I built a birdhouse, and he asked me which part I had liked best. Before we began, I had said that the building would be the best part. While we were building, I kept wishing that it was done. After it was done, I missed the days of planning it. I think I liked best whichever part I was not in at the time. That is a funny thing to find out about yourself. Grandpa said that he was the same, and that it might be worth testing. So on the next job I tried to like the part I was in. It worked a little better, and I am still testing it.' },
+    ],
+    closing: 'What are you doing right now that you will be glad you did?',
+  },
+  // End of pass QV (writer WD), Wonder questions.
   // Pass QV (writer WE): the first Wonder questions of grade 1's Stories and Books and Writing Sentences and Stories.
   // parts-that-help-you-find (stories-1).
   {
@@ -91337,8 +91337,8 @@ export const WONDER = [
     ],
     perspectives: [
       { voice: 'A scientist', says: 'When I was small, I thought the dictionary was the boss of all words. Then my teacher said soon, and my dad said soon, and the two did not seem to match. So my dad helped me ask six people what soon means. Two of them said in a few minutes, and two said some time today. One said this week, and my mom said when it is ready. Technically, that was four answers from six people. Then we opened my dad\'s dictionary, and it said, in a short time. That line had room for all four. I decided that the people who make a dictionary must listen first and write second.' },
-      { voice: 'An artist', says: 'My mom used the word cozy long before I knew what it meant. She said it when she tucked the yellow blanket around my feet. She said it again when rain ran down the window and the lamp was on. Nobody told me what the word meant, and I never asked. I only felt warm and small and safe each time I heard it. Years later, I found cozy in a dictionary at school. The line under it was short and gray, and it had no blanket in it at all. So I drew a lamp and two feet beside it in my notebook. That was my own way of saying what it means.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother said bless you over me every night, long before I could read a single word. I did not know what a blessing was. I only knew that her hand was warm on my hair, and that the dark felt friendly afterward. When I was older, I looked up bless in the big dictionary at school. It gave me three careful lines, and I was glad to have them. But I believe the word had come to me years before, as a gift from her. She had it from her own mother. I am thankful for every person who carried it along, all the way down to me.' },
+      { voice: 'An artist', says: 'My mom used the word cozy long before I knew what it meant. She said it when she tucked the yellow blanket around my feet. She said it again when rain ran down the window and the lamp was on. Nobody told me what the word meant, and I never asked. I only felt warm and small and safe each time I heard it. One day I found cozy in a dictionary at school. The line under it was short and gray, and it had no blanket in it at all. So I drew a lamp and two feet beside it in my notebook. That was my own way of saying what it means.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother said bless you over me every night, long before I could read a single word. I did not know what a blessing was. I only knew that her hand was warm on my hair, and that the dark felt friendly afterward. One day I looked up bless in the big dictionary at school. It gave me three careful lines, and I was glad to have them. But I believe the word had come to me years before, as a gift from her. She had it from her own mother. I am thankful for every person who carried it along, all the way down to me.' },
       { voice: 'A skeptic', says: 'My grandpa called his old slippers his boats. Where are my boats, he would say, and I would bring them from under his chair. One day I told my teacher that my grandpa wore boats in the house, and she laughed. So after school my grandpa got down his dictionary and read me the line for boat. It said that a boat goes on water, and it said nothing about feet. But the word worked fine in his front room. I think a word means something once two people agree on it. I hold that idea loosely, though. Outside his house, nobody knew what I was talking about.' },
     ],
     closing: 'Is there a word your family says that only your family knows? Who told you what it means?',
@@ -91359,7 +91359,7 @@ export const WONDER = [
       { voice: 'A skeptic says', says: 'Uncle never fixed his squeaky truck door. We got used to it. I think some problems stay, and a story can say so.' },
     ],
     perspectives: [
-      { voice: 'A scientist', says: 'I liked to check things, so one rainy day my dad and I went through ten of my storybooks. We made a mark for each one where the problem got fixed by the last page. Nine of the books got a mark. In the tenth, a boy lost his kite over the sea, and it never came back. Technically, that book broke the pattern, and I felt a little cross with it. But then I noticed something odd. A week later, I could not remember how most of the nine had ended. I still knew just where that kite was. I had gone on thinking about it every single night.' },
+      { voice: 'A scientist', says: 'I liked to check things, so one rainy day my dad and I went through ten of my storybooks. We made a mark for each one where the problem got fixed by the last page. Nine of the books got a mark. In the tenth, a boy lost his kite over the sea, and it never came back. Technically, that book broke the pattern, and I felt a little mad at it. But then I noticed something odd. A week later, I could not remember how most of the nine had ended. I still knew just where that kite was. I had gone on thinking about it every single night.' },
       { voice: 'An artist', says: 'One evening my mom was telling me a story about a little fox who could not find its way home. Then the soup boiled over, and she ran to the stove. She did not come back to the story that night. I lay in bed with the fox still out in the dark woods. It felt like a tune that had stopped before its last note. So I got my crayons and drew three ways home for it. One went over a bridge, one went under a fence, and one followed the moon. In the morning I could not choose between them. I taped all three to my wall.' },
       { voice: 'A grandparent of faith', says: 'My grandmother once told me about a girl whose village well went dry. The girl walked a long way with her bucket, and that was where the story stopped. I waited for the rain to come, and it did not. I asked my grandmother what happened next. She asked me what I would bring that girl if I met her on the road. I said a cup of water, and then a second bucket. She kissed the top of my head. I believe some stories are left open on purpose, so that the fixing falls to us. I have been grateful for that unfinished story ever since.' },
       { voice: 'A skeptic', says: 'My uncle had an old truck, and its door squeaked every time it opened. He oiled it once, and it still squeaked. He oiled it again, and I thought it squeaked a little louder. After that, he let it be. I waited for the day the squeak would get fixed, the way things do in books. That day never came at all. After a while, I could tell that my uncle was home just from that sound. I think some problems do not get fixed, and people go on living beside them. A story that said so would not be a bad story. It might be a true one, though I cannot be sure.' },
@@ -91384,7 +91384,7 @@ export const WONDER = [
     perspectives: [
       { voice: 'A scientist', says: 'One morning my teacher called me quiet, and I wondered if that was the word for me. So my mom helped me keep a list for one whole day. Every time somebody used a word for what I was like, we wrote it down. By bedtime we had seven words. My teacher had said quiet, and my dad had said loud, at supper. My friend had said funny, and my mom had said stubborn, about my socks. Technically, every one of them had been true for a few minutes. I decided that one word can tell about one moment of a person. For a whole day, I needed at least seven.' },
       { voice: 'An artist', says: 'My mom once asked me which color I would be, if I were a color. I said yellow right away, and I painted a big yellow shape on my paper. It looked bright, but it also looked lonely, like a sun with no sky. So I put some blue beside it for my rainy-day self. Then I added a red stripe for when I am mad, and a soft green for sleepy mornings. Last, I dotted on some purple, just because I liked it. My mom looked at it for a long time. She said that it looked like somebody she knew. I think I am more of a patchwork than one word.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother had one word for me, and it was beloved. She did not say that I was good, or clever, or quick, though I tried to be all three. She said beloved when I spilled the milk, and again when I giggled in church. I asked her once if one word was really enough for a whole girl. She said it was not a word about what I did. It was a word about how dearly I was loved. I believe that one word can be enough when it is given and not earned. I still say a quiet thank you for it. I have tried to hand it on.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had one word for me, and it was beloved. She never called me good, or clever, or quick, though I tried to be all three. She said beloved when I spilled the milk, and again when I giggled in church. I asked her once if one word was really enough for a whole girl. She said it was not a word about what I did. It was a word about how dearly I was loved. I believe that one word can be enough when it is given and not earned. I still say a quiet thank you for it. I have tried to hand it on.' },
       { voice: 'A skeptic', says: 'My big brother called me slow, because I took so long to tie my shoes. For a while I believed him, since he was older. Then one afternoon my grandpa counted out loud while I ran from his back step to the gate. He only got as far as six. My brother ran it too, and my grandpa got to seven. So I was slow at laces and quick at running, both on the same day. I think one word is like a hat. It fits you in one kind of weather, and you can take it off. I try not to let one word stick to anybody for too long.' },
     ],
     closing: 'What one word would you pick for yourself today? Would you pick the same word tomorrow?',

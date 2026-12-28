@@ -1450,9 +1450,6 @@ Reviewed to the full standard so far: 285 of 2030 items; first pass only (accura
 |  | `w-biggest-number` | Is there a biggest number of all? |
 | yes (LC, full standard, new: If you turn a square so it stands on a corner, is it still a square? (TEKS 1.6B, what defines a shape); two short voices for a pre-reader, four perspectives, a closing question) | `w-turned-square` | If you turn a square so it stands on a corner, is it still a square? |
 |  | `w-story-true` | Can a story be true and made up at the same time? |
-|  | `w-early-read-to-the-dog` | You read your book out loud to a dog. The dog does not know the words. Is the dog still listening? |
-|  | `w-early-answer-with-no-question` | Your friend walks in and says, by bus! Nobody asked anything. Can there be an answer with no question? |
-|  | `w-early-will-am-did` | I will paint. I am painting. I painted! Which one feels best to say? |
 |  | `w-time` | A clock measures time. But what is time? Is it a thing, like a rock, or is it something else? |
 |  | `w-new-word` | Where do words come from? Who decided that "dog" means a dog? |
 |  | `w-true-for-everyone` | Is anything true for everyone, everywhere? Or is everything just someone's opinion? |
@@ -2019,6 +2016,9 @@ Reviewed to the full standard so far: 285 of 2030 items; first pass only (accura
 |  | `w-early-my-voice-in-the-song` | Three letters can work together to say just one sound. When you sing with other people, where does your own voice go? |
 |  | `w-early-the-one-beside-you` | The letter r changes the vowel beside it. Does the person beside you change you, too? |
 |  | `w-early-the-cow-in-your-mind` | Read a silly line, like a cow on a cloud, and you see it in your mind. Does everybody see the same cow? |
+|  | `w-early-read-to-the-dog` | You read your book out loud to a dog. The dog does not know the words. Is the dog still listening? |
+|  | `w-early-answer-with-no-question` | Your friend walks in and says, by bus! Nobody asked anything. Can there be an answer with no question? |
+|  | `w-early-will-am-did` | I will paint. I am painting. I painted! Which one feels best to say? |
 |  | `w-early-who-told-the-dictionary` | A dictionary tells what a word means. Who told the dictionary? |
 |  | `w-early-never-gets-fixed` | In most stories, somebody fixes the problem near the end. Would you like a story where it never gets fixed? |
 |  | `w-early-one-word-for-you` | One word, like tiny, can pick out a hat. Can one word tell what you are like? |

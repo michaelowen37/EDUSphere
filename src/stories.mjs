@@ -3866,8 +3866,8 @@ STORIES['count-the-groups'] = {
     'Hugo did not want to count one by one. So he stood the boots up in pairs, and each pair was one group of two.',
     'He jumped once for each pair in the row. Two, four, six, eight, ten! Ten boots, he told Grandma.',
     'But the last red boot stood all by itself, and Hugo had jumped two for it anyway. A jump of two is right only when every group has two, he said. So it is eight, and one more makes nine.',
-    'Nine boots for five children? One boot was missing! They all looked under the bench.',
-    'Then Hugo looked down at his own feet and laughed. The other red boot was still on his left foot! He stood it by its partner and jumped again. Two, four, six, eight, ten.',
+    'Nine boots for five children? One boot was missing! The cousins all got down to look under the bench.',
+    'Then Hugo looked down and laughed. The other red boot was still on his left foot! He stood it by its partner and jumped again. Two, four, six, eight, ten.',
     'Jumping works when every group has the same number of things. The last number you say tells how many things there are.',
   ],
   audio: [
@@ -3875,8 +3875,8 @@ STORIES['count-the-groups'] = {
     '[calmly] Hugo did not want to count one by one. [eagerly] So he stood the boots up in pairs, and each pair was one group of two.',
     '[confidently] He jumped once for each pair in the row. [in a quick, sure voice] Two, four, six, eight, ten! Ten boots, he told Grandma.',
     '[pause] [curious] But the last red boot stood all by itself, and Hugo had jumped two for it anyway. [in a quick, sure voice] A jump of two is right only when every group has two, he said. So it is eight, and one more makes nine.',
-    '[surprised] Nine boots for five children? One boot was missing! [playfully] They all looked under the bench.',
-    '[delighted] Then Hugo looked down at his own feet and laughed. The other red boot was still on his left foot! [warmly] He stood it by its partner and jumped again. Two, four, six, eight, ten.',
+    '[surprised] Nine boots for five children? One boot was missing! [playfully] The cousins all got down to look under the bench.',
+    '[delighted] Then Hugo looked down and laughed. The other red boot was still on his left foot! [warmly] He stood it by its partner and jumped again. Two, four, six, eight, ten.',
     '[slowly, warmly] Jumping works when every group has the same number of things. The last number you say tells how many things there are.',
   ],
 };
@@ -4735,7 +4735,7 @@ STORIES['quick-words-3'] = {
   words: [
     'Mom was on the phone with Grandma, and Thibault could hear only Mom\'s half. He tugged her sleeve to ask, and Mom put a finger to her lips.',
     'At six, said Mom into the phone, and after a while, by bus. The last thing she said was just, the red one.',
-    'Three answers and not one question! Thibault flopped down on the rug. What had Grandma asked?',
+    'Three answers and not one question! Thibault flopped down on the rug and thought about Grandma. What had she asked?',
     'He turned the first answer over in his head. At six is a time, whispered Thibault, so Grandma asked when.',
     'By bus tells the way, so she asked how. The red one picks one out of a few, so Grandma must have asked which. Thibault knew of only one red thing that went on trips.',
     'Mom put down the phone and found him by the door with his red backpack on. We go to Grandma\'s at six, by bus, said Thibault.',
@@ -4745,7 +4745,7 @@ STORIES['quick-words-3'] = {
   audio: [
     '[curious] Mom was on the phone with Grandma, and Thibault could hear only Mom\'s half. He tugged her sleeve to ask, and Mom put a finger to her lips.',
     '[in a low, smiling voice] At six, said Mom into the phone, and after a while, by bus. [calmly] The last thing she said was just, the red one.',
-    '[frustrated] Three answers and not one question! Thibault flopped down on the rug. What had Grandma asked?',
+    '[frustrated] Three answers and not one question! Thibault flopped down on the rug and thought about Grandma. What had she asked?',
     '[pause] [thoughtful] He turned the first answer over in his head. [in a quiet, careful voice] At six is a time, whispered Thibault, so Grandma asked when.',
     '[in a quiet, careful voice] By bus tells the way, so she asked how. The red one picks one out of a few, so Grandma must have asked which. [excited] Thibault knew of only one red thing that went on trips.',
     '[warmly] Mom put down the phone and found him by the door with his red backpack on. [in a quiet, careful voice] We go to Grandma\'s at six, by bus, said Thibault.',

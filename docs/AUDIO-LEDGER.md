@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35742 clips, 4,111,861 characters in all; the longest clip is 608 characters and the longest whole story 3,662, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35742 clips, 4,111,884 characters in all; the longest clip is 608 characters and the longest whole story 3,662, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31183 | 3,095,808 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31183 | 3,095,831 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 31436 | 3,127,508 |
+| Pre-K to grade 2 | 31436 | 3,127,531 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -2423,8 +2423,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5077-2: [calmly] Hugo did not want to count one by one. [eagerly] So he stood the boots up in pairs, and each pair was one group of two.
 - S5077-3: [confidently] He jumped once for each pair in the row. [in a quick, sure voice] Two, four, six, eight, ten! Ten boots, he told Grandma.
 - S5077-4: [pause] [curious] But the last red boot stood all by itself, and Hugo had jumped two for it anyway. [in a quick, sure voice] A jump of two is right only when every group has two, he said. So it is eight, and one more makes nine.
-- S5077-5: [surprised] Nine boots for five children? One boot was missing! [playfully] They all looked under the bench.
-- S5077-6: [delighted] Then Hugo looked down at his own feet and laughed. The other red boot was still on his left foot! [warmly] He stood it by its partner and jumped again. Two, four, six, eight, ten.
+- S5077-5: [surprised] Nine boots for five children? One boot was missing! [playfully] The cousins all got down to look under the bench.
+- S5077-6: [delighted] Then Hugo looked down and laughed. The other red boot was still on his left foot! [warmly] He stood it by its partner and jumped again. Two, four, six, eight, ten.
 - S5077-7: [slowly, warmly] Jumping works when every group has the same number of things. The last number you say tells how many things there are.
 
 ### The Ladybug Mailbox (S5082, ten-more-ten-less)
@@ -2778,7 +2778,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5262-1: [curious] Mom was on the phone with Grandma, and Thibault could hear only Mom's half. He tugged her sleeve to ask, and Mom put a finger to her lips.
 - S5262-2: [in a low, smiling voice] At six, said Mom into the phone, and after a while, by bus. [calmly] The last thing she said was just, the red one.
-- S5262-3: [frustrated] Three answers and not one question! Thibault flopped down on the rug. What had Grandma asked?
+- S5262-3: [frustrated] Three answers and not one question! Thibault flopped down on the rug and thought about Grandma. What had she asked?
 - S5262-4: [pause] [thoughtful] He turned the first answer over in his head. [in a quiet, careful voice] At six is a time, whispered Thibault, so Grandma asked when.
 - S5262-5: [in a quiet, careful voice] By bus tells the way, so she asked how. The red one picks one out of a few, so Grandma must have asked which. [excited] Thibault knew of only one red thing that went on trips.
 - S5262-6: [warmly] Mom put down the phone and found him by the door with his red backpack on. [in a quiet, careful voice] We go to Grandma's at six, by bus, said Thibault.

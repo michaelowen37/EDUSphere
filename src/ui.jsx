@@ -11327,6 +11327,8 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // says those letters stand together; and a word on its tiles, its pieces set apart by three spaces (s   t   a   m   p), draws as one line of
     // print (tiles) and stands under its picture from four tiles on, where stamp stood on three lines (pass QV's screen read).
     const lit = (v) => !!v && v.kind === 'letters' && !!v.highlight && /^[A-Za-z]{5,}$/.test(v.text);
+    // A lit word of two to four letters keeps beside its picture on one line, a little smaller on a narrow phone, where ship broke as sh over ip.
+    const litShort = (v) => !!v && v.kind === 'letters' && !!v.highlight && /^[A-Za-z]{2,4}$/.test(v.text);
     const tileCount = (v) => (v && v.kind === 'letters' && !v.highlight && !v.line && /^[a-z_]{1,4}(?: {2,}[a-z_]{1,4}){2,}$/.test(v.text) ? v.text.split(/ +/).length : 0);
     const stack = !!visual.stack || [visual.a, visual.b].some((v) => spelled(v, true) || lit(v) || tileCount(v) > 3);
     // Two counted groups (dots, or a row of shapes drawn like dots) share one frame as wide as the bigger group, up to five
@@ -11391,7 +11393,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
     // with it, and a stacked pair of writing inside it (drawn as a lesson's own, lessonHalf, so its own halves grow by these rules).
     const bigHalf = (v) => wide || (stackedRun && writing(v)) || (upright && (grows(v) || counts(v))) || (stackedRun && nestWriting(v));
     const lessonHalf = (v) => stackedRun && nestWriting(v);
-    const kept = (v) => (!stack && spelled(v, false) ? { ...v, whole: true } : tileCount(v) ? { ...v, tiles: true } : v);
+    const kept = (v) => (!stack && (spelled(v, false) || litShort(v)) ? { ...v, whole: true } : tileCount(v) ? { ...v, tiles: true } : v);
     // A half may carry its step (pass MO): Two steps' "each picture you tap gets a number" shows the fish with a gold 1 and the ball
     // with a 2, as practice will draw them.
     // Each half draws at 85 percent beside its partner. Its drift (motion on) is a transform too, and its last frame took the half's
@@ -11534,18 +11536,18 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
       const words = visual.text.split(' ');
       return (
         <p style={{ fontSize: lessonGrows ? Math.round(44 * k) : 44, fontWeight: 700, letterSpacing: 6, margin: '6px 0', textAlign: 'center', color: B.green }}>
-          {words.map((w, wi) => {
+          {((all) => (visual.whole ? <FitText size={lessonGrows ? Math.round(44 * k) : 44} min={20}>{all}</FitText> : all))(words.map((w, wi) => {
             const at = visual.highlight === 'first' ? 0 : visual.highlight === 'last' ? w.length - 1 : w.toLowerCase().lastIndexOf(visual.highlight.toLowerCase());
             const len = visual.highlight === 'first' || visual.highlight === 'last' ? 1 : visual.highlight.length;
             const before = at >= 0 ? w.slice(0, at) : w; const hot = at >= 0 ? w.slice(at, at + len) : ''; const after = at >= 0 ? w.slice(at + len) : '';
             return (
-              <span key={`${animKey}-${wi}`} style={{ display: 'inline-block', marginRight: wi < words.length - 1 ? 18 : 0 }}>
+              <span key={`${animKey}-${wi}`} style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: wi < words.length - 1 ? 18 : 0 }}>
                 {before}
                 {hot && <span data-lit="" className={animate ? 'edu-stress' : undefined} style={{ display: 'inline-block', color: C.mode === 'dark' ? LIT_LETTER_DARK : B.gold, transform: 'scale(1.12)', transformOrigin: 'center', animationDelay: `${0.4 + wi * 0.9}s` }}>{hot}</span>}
                 {after}
               </span>
             );
-          })}
+          }))}
         </p>
       );
     }

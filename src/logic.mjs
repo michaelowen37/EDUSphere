@@ -8016,7 +8016,7 @@ function STORIES1_MODULES() { return [
         { say: 'Here is a page about a magnet. A nail sticks to it. A paper clip jumps up to it. A crayon falls off it. The big idea is, a magnet pulls on some things.', show: { kind: 'icon', name: 'magnet' } },
         { say: 'Do all three hold it up? No. A crayon falls off. That one shows what a magnet leaves alone.', show: { kind: 'folio', show: 'loose.magnet' } },
         { say: 'A cow gives us milk, a sheep gives us wool, and a hen gives us eggs. The big idea is, we get good things from a farm. Do all three hold it up? Yes!', show: { kind: 'icon', name: 'cow' } },
-        { say: 'Now you try, with your grown-up. Say one big idea about somebody you love. Then find three details that hold it up, the way legs hold up a table.', show: { kind: 'icon', name: 'table' } },
+        { say: 'Now you try, with your grown-up. Say one big idea about somebody you love, like your grandma. Then find three details that hold it up, the way legs hold up a table.', show: { kind: 'icon', name: 'grandma' } },
       ],
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.9D.i (the central idea and supporting evidence with adult assistance) and 1.6G (evaluate details to determine what is most important with adult assistance), and with Common Core RI.1.2 in part (identify the main topic and retell key details of a text; this lesson has the child find the big idea and the details that hold it up, and leaves out the retelling) and RI.1.1 in part (ask and answer questions about key details in a text; this lesson has the child answer, and leaves out asking).'],

@@ -20965,7 +20965,7 @@ function GRADE1_ADDING_MODULES() { return [
       keyIdea: 'The equal sign means the same as. Work out both sides, and see if they are worth the same.',
       example: { kind: 'bundle', show: 'tip.4p3.5p2', caption: '4 + 3 is 7, and 5 + 2 is 7. The balance is level, so 4 + 3 = 5 + 2 is true.' },
       script: [
-        { say: 'Here is a balance. One side has 4 blocks and 3 blocks, and the other side has 7. It sits level, because both sides have the same number of blocks.', show: { kind: 'bundle', show: 'tip.4p3.7' } },
+        { say: 'Here is a balance. One side has 4 blocks and 3 blocks, and the other side has 7. It stays level, because both sides have the same number of blocks.', show: { kind: 'bundle', show: 'tip.4p3.7' } },
         { say: 'The equal sign says just that. It means the same as. So 4 + 3 = 7 says that 4 + 3 is the same as 7.', show: { kind: 'letters', text: '4 + 3 = 7' } },
         { say: 'Now one more block comes to the side with 7. Uh oh! The side with more goes down. 4 + 3 is not the same as 8, so no equal sign goes there.', show: { kind: 'bundle', show: 'tip.4p3.8' } },
         { say: 'Let us turn the balance around. Is 7 = 4 + 3 true? Yes! It is still level. The 7 can sit on either side.', show: { kind: 'bundle', show: 'tip.7.4p3' } },
@@ -21620,7 +21620,7 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 120 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 120 } } },
         { say: 'How many children answered in all? Each child gave one answer, so put all the bars together. Start with the longest bar, and count on. Five for dogs, and three more for birds is eight, and two more for fish is ten.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
         { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 104 } } },
-        { say: 'Which question can this graph answer? How many children like dogs best? Yes. How old are the dogs? No. Which pet does the teacher like best? No. The bars show only how many children gave each answer, not how old, how big or who.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
+        { say: 'Which question can this graph answer? How many children like dogs best? Yes. How many children picked the ball? No, this graph is about pets. How old are the dogs? No. The bars show only how many children gave each answer, not how old, how big or who.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
         { say: 'Your turn. With a grown-up, count the spoons and the cups on your table. Build two towers, with one block for each thing. Which tower is taller, and how many more blocks does it have?', show: { kind: 'chart', show: 'b.ball3.block5', size: 130 } },
       ],
     },
@@ -60402,7 +60402,8 @@ export const QVE9_FIGS = {
   cornertri2: ['corner', [qve9T([0, 0], [0, 2], [-2, 2]), qve9T([0, 0], [2, 2], [0, 2])]],
   circhalf2: ['circle', [qve9Half(180), qve9Half(0)]], circquarter4: ['circle', [0, 90, 180, 270].map(qve9Quarter)], circhalfq2: ['circle', [qve9Half(90), qve9Quarter(270), qve9Quarter(0)]], halfquarter2: ['half', [qve9Quarter(180), qve9Quarter(270)]],
 };
-const qve9Fig = (f) => qve3Own(QVE9_FIGS, f || ''); export const qve9Makes = (f) => QVE9_OUT[QVE9_FIGS[f][0]][0];
+const qve9Fig = (f) => qve3Own(QVE9_FIGS, f || '');
+export const qve9Makes = (f) => QVE9_OUT[QVE9_FIGS[f][0]][0];
 // The whole side two pieces share, where the two are pushed together: it is drawn red while they stand apart.
 export const qve9Shared = (f) => { const [, ps] = QVE9_FIGS[f]; if (ps.length !== 2) return null; const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.001; const sides = (q) => q.map((p, i) => [p, q[(i + 1) % q.length]]); const long = (s) => Math.hypot(s[0][0] - s[1][0], s[0][1] - s[1][1]);
   return sides(ps[0][1]).filter(([a, b]) => long([a, b]) > 0.5 && sides(ps[1][1]).some(([c, d]) => (near(a, c) && near(b, d)) || (near(a, d) && near(b, c))))[0] || null; };
@@ -60555,8 +60556,9 @@ Object.assign(GENERATORS, {
     return qve9Ask(rng, { story: 'This shape has a gap.', prompt: 'Which piece fills the gap?', show: `m.${f}.${i}.${h}`, answer: tile(right), key: `qve9 gap ${f}`, wrong: w.map((k) => [tile(k), 'This piece', `${QVE9_LOOK[k]}. The gap does not.`]), explain: `This piece ${QVE9_LOOK[right]}, and so does the gap.` });
   },
   // Two pieces with a red side each. The same two triangles make a square one way and a bigger triangle another way.
+  // Each wrong tile is a shape two pieces make in another question, so no tile gives itself away by never being right (pass QV, joiner JV4).
   'qve9-red': (rng) => {
-    const f = pick(rng, [...QVE9_PAIRS, 'sqtri2', 'cornertri2']); const made = qve9Makes(f); const h = qve9Hue(rng); const sameSet = (x) => QVE9_PAIRS.some((y) => qve9Makes(y) === qve9Makes(x) && qve9Pieces(y) === qve9Pieces(f)); const outs = shuffle(rng, QVE9_ALL).filter((x, i, a) => qve9Clear(made, qve9Makes(x)) && a.findIndex((y) => qve9Makes(y) === qve9Makes(x)) === i).sort((x, y) => sameSet(y) - sameSet(x)).slice(0, 2); const tile = (x) => qve9C(`w.${x}.${h === 'r' ? 'g' : h}`);
+    const f = pick(rng, [...QVE9_PAIRS, 'sqtri2', 'cornertri2']); const made = qve9Makes(f); const h = qve9Hue(rng); const sameSet = (x) => QVE9_PAIRS.some((y) => qve9Makes(y) === qve9Makes(x) && qve9Pieces(y) === qve9Pieces(f)); const outs = shuffle(rng, QVE9_PAIRS).filter((x, i, a) => qve9Clear(made, qve9Makes(x)) && a.findIndex((y) => qve9Makes(y) === qve9Makes(x)) === i).sort((x, y) => sameSet(y) - sameSet(x)).slice(0, 2); const tile = (x) => qve9C(`w.${x}.${h === 'r' ? 'g' : h}`);
     return qve9Ask(rng, { story: 'Put the red sides of these two pieces together.', prompt: 'What shape do they make?', show: `r.${f}.${randInt(rng, 0, 3)}.${h === 'r' ? 'g' : h}`, answer: tile(f), key: `qve9 red ${f}`, wrong: outs.map((x) => [tile(x), 'This one', `${QVE9_LOOK[qve9Makes(x)]}. These two pieces do not make that.`]), explain: `They make this one. It ${QVE9_LOOK[made]}.` });
   },
   // One shape made another way. One wrong tile is the very same way again, so the picture above has to be read, and one makes another shape.
@@ -60582,7 +60584,6 @@ const QVE9_BOXES = [['22x21', '1'], ['222x221', '1'], ['33x32', '1'], ['222x222x
 const QVE9_FILL = [['1'], ['11', '2', '1x1'], ['111', '3', '1x1x1'], ['22', '11x11'], ['01x11', '10x11', '11x10']]; const qve9Class = (g) => QVE9_FILL.findIndex((xs) => xs.includes(g));
 const QVE9_TOWERS = ['21x10', '21x11', '22x11', '31x10', '221x110', '211x110', '12x01', '11x11', '111x110', '21', '211', '22x10', '321x100', '32x11', '211x100', '222x111', '31x11', '311x110', '221x111', '32x21'].filter((g) => { const h = qve9Piles(g); return h.every((r, y) => r.every((n, x) => n >= qve9At(h, x + 1, y) && n >= qve9At(h, x, y + 1))); });
 const QVE9_DOUBLE = { 11: ['11x11', '22'], 2: ['22', '2x2', '11x11'], 111: ['111x111', '222'], 3: ['33', '3x3'], '11x11': ['22x22'], '11x10': ['111x111', '22x20'] };
-const QVE9_OTHER = ['1', '11', '111', '21x10', '11x10', '11x11', '111x110', '22x10', '21x11', '111x111', '22', '22x11', '222', '22x22', '333', '222x220', '22x21', '321x100'];
 const QVE9_TOPS = { yes: [['prism', 'stand'], ['cylinder', 'can'], ['cylinder', 'coin'], ['box', 'flat'], ['box', 'tall'], ['cube', 'plain']], no: [['cone', 'plain'], ['cone', 'wide'], ['prism', 'tent'], ['prism', 'long'], ['prism', 'wedge'], ['cylinder', 'lying'], ['sphere', 'plain']] };
 const QVE9_TOP_WHY = { cone: 'comes to a point at the top, so a block would tip off.', prism: 'comes to a thin edge at the top, so a block would tip off.', cylinder: 'has its curved side on top, so a block would tip off.', sphere: 'is round on top, so a block would roll off.' };
 Object.assign(GENERATORS, {
@@ -60610,8 +60611,10 @@ Object.assign(GENERATORS, {
     return qve9Ask(rng, { story: 'This is almost a box.', prompt: 'Which block fills the gap?', show: `c.${box}.${h}`, answer: tile(piece), key: `qve9 finish ${me}`, wrong: w.map((g) => [tile(g), 'This block', why(g)]), explain: `The gap needs ${qve9Many(need, 'cube')}${me === 4 ? ', and it turns a corner' : ''}.` });
   },
   // Join a joined block to its twin: the new block holds twice as many cubes, however the two are put together.
+  // The tiles have four, six and eight cubes, one of each, all blocks two alike make, so only the block in the picture tells which (pass QV, joiner JV4).
   'qve9-twins': (rng) => {
-    const n = pick(rng, [2, 3, 4]); const g = pick(rng, Object.keys(QVE9_DOUBLE).filter((x) => qve9Cubes(x).all === n)); const right = pick(rng, QVE9_DOUBLE[g]); const h = qve9Hue(rng); const tile = (x) => qve9C(`k.${x}.${h}`); const count = (x) => qve9Cubes(x).all; const pool = shuffle(rng, [...QVE9_OTHER, '222x111'].filter((x) => count(x) !== 2 * n && count(x) !== n && Math.abs(count(x) - 2 * n) < 3)); const twin = pick(rng, Object.values(QVE9_DOUBLE).flat().filter((x) => count(x) !== 2 * n)); const w = [twin, pool.find((x) => count(x) !== count(twin))];
+    const n = pick(rng, [2, 3, 4]); const g = pick(rng, Object.keys(QVE9_DOUBLE).filter((x) => qve9Cubes(x).all === n)); const right = pick(rng, QVE9_DOUBLE[g]); const h = qve9Hue(rng); const tile = (x) => qve9C(`k.${x}.${h}`); const count = (x) => qve9Cubes(x).all;
+    const w = shuffle(rng, [2, 3, 4].filter((x) => x !== n)).map((x) => pick(rng, QVE9_DOUBLE[pick(rng, Object.keys(QVE9_DOUBLE).filter((k) => qve9Cubes(k).all === x))]));
     return qve9Ask(rng, { story: 'Join two blocks just like this one.', prompt: 'Which one could they make?', show: `c.${g}.${h}`, answer: tile(right), key: `qve9 twins ${n}`, wrong: w.map((x) => [tile(x), 'This one', `has ${count(x) < 2 * n ? 'too few' : 'too many'} cubes. Count the cubes in two of the blocks.`]), explain: `One block has ${QVE9_NUM[n]} cubes, and two blocks have ${QVE9_NUM[2 * n]}. So does this one.` });
   },
   // What can hold up another block? A triangular prism can, but only standing on its end.
@@ -61015,6 +61018,8 @@ export const QVE10_CANNOT = {
   toy: { 'How much does the ball cost?': 'asks about money. The bars only count answers.', 'How heavy is the block?': 'asks about weight. The bars only count answers.', 'Which toy does the teacher want?': 'asks about the teacher, and the teacher is not on the graph.', 'Which of the children picked the ball?': 'asks for names, and there are no names on the graph.', 'How old are these children?': 'asks about age. The bars only count answers.', 'How tall are these children?': 'asks about size. The bars only count answers.', 'How big is the teddy bear?': 'asks about size. The bars only count answers.' },
   fruit: { 'How many seeds are inside of the apple?': 'asks about seeds. The bars only count answers.', 'How much does the banana cost?': 'asks about money. The bars only count answers.', 'Which fruit does the teacher want?': 'asks about the teacher, and the teacher is not on the graph.', 'Which of the children picked the watermelon?': 'asks for names, and there are no names on the graph.', 'How old are these children?': 'asks about age. The bars only count answers.', 'How tall are these children?': 'asks about size. The bars only count answers.', 'How big is the banana?': 'asks about size. The bars only count answers.' },
 };
+// What each set of answers is about, as a reason says it.
+const QVE10_ABOUT = { pet: 'pets', toy: 'toys', fruit: 'fruit' };
 Object.assign(GENERATORS, {
   // From the marks to the bars.
   'qve10-make-bars': (rng) => { const { icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 6); const tile = (x) => `chart:${qve10Bars(icons, x)}`; const [i, j] = shuffle(rng, [0, 1, 2]).slice(0, 2); const turned = c.map((v, k) => (k === i ? c[j] : k === j ? c[i] : v)); const at = randInt(rng, 0, 2); const by = c[at] === 6 ? -1 : c[at] === 1 ? 1 : pick(rng, [-1, 1]); const off = c.map((v, k) => (k === at ? v + by : v)); const [first, second] = [i, j].sort();
@@ -61035,8 +61040,13 @@ Object.assign(GENERATORS, {
   'qve10-bar-all': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); let c; do { c = qve10Counts(rng, icons.length, 7); } while (c.reduce((a, b) => a + b, 0) > 12 || c.reduce((a, b) => a + b, 0) < 5); const n = c.reduce((a, b) => a + b, 0); const k = randInt(rng, 0, icons.length - 1); const top = Math.max(...c); const slips = [[top, 'is just the longest bar. Put all the bars together.'], [n - c[k], `leaves out the ${qve10Name(icons[k])} bar.`], [n + 1, 'is one too many. Start with the longest bar, and count on.'], [n - 1, 'is one too few. Start with the longest bar, and count on.'], [n + c[k], `counts the ${qve10Name(icons[k])} bar two times.`]];
     return qve10Ask(rng, { story: 'Each child gave one answer.', prompt: 'How many children answered in all?', answer: String(n), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${icons[k]}`], wrong: qve10Counted(qve10Two(rng, n, slips)), explain: `Put all the bars together. ${capFirst([...c].sort((a, b) => b - a).map(countWords).join(' and '))} is ${countWords(n)}.` }); },
   // Which question can this graph answer? The other two are close: about the same things, and nowhere on the graph.
-  'qve10-can-answer': (rng) => { const { s, icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const k = randInt(rng, 0, 2); const answer = pick(rng, [`How many children ${qve10Say(icons[k])}?`, `How many children ${qve10Say(icons[k])}?`, QVE10_SETS[s].which, QVE10_SETS[s].which, 'How many children answered in all?']); const no = shuffle(rng, Object.keys(QVE10_CANNOT[s])); const kids = no.find((x) => /children/.test(x)); const two = [kids, no.find((x) => !/children/.test(x) && QVE10_CANNOT[s][x] !== QVE10_CANNOT[s][kids])];
-    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 130, about: [`qve10 ${icons[k]}`], wrong: Object.fromEntries(two.map((x) => [x, { name: 'That one', why: QVE10_CANNOT[s][x] }])), explain: 'The bars show how many children gave each answer, so they can tell you that.' }); },
+// Every question here is one some bar graph answers, or one that no graph of answers can, so the graph itself has to be read: what are its bars about?
+  // About two in three offer three good questions, one on what this graph shows and one on each of the other two things children were asked (pass QV,
+  // joiner JV4: until then only one of the three was a question for a graph at all, so a child who never looked was always right).
+  'qve10-can-answer': (rng) => { const { s, icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const good = (set) => { const i = pick(rng, QVE10_ICONS[set]); return rng() < 0.7 ? [`How many children ${qve10Say(i)}?`, i] : [QVE10_SETS[set].which, null]; };
+    const [answer, icon] = good(s); const [x, y] = shuffle(rng, Object.keys(QVE10_ICONS).filter((o) => o !== s)); const off = (set) => { const [ask, i] = good(set); const it = i ? qve10Say(i).replace(/^(?:like|picked) | best$/g, '') : QVE10_ABOUT[set]; return [ask, { name: 'That one', why: `asks about ${it}, and no bar on this graph is for ${it}.` }]; };
+    const never = pick(rng, Object.keys(QVE10_CANNOT[s])); const wrong = [off(x), rng() < 0.65 ? off(y) : [never, { name: 'That one', why: QVE10_CANNOT[s][never] }]];
+    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 108, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
 });
 
 // -----------------------------------------------------------------------------------------------------------------

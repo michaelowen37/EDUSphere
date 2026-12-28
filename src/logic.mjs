@@ -28715,7 +28715,7 @@ function HISTORY1_SYMBOLS_MODULES() { return [
         { say: 'This class put a frog on its flag. What does the frog on the flag stand for? The class! So here the frog is a symbol.', show: { kind: 'civic', show: 'frog' } },
         { say: 'Now look at this frog. Is it a symbol here, or just a frog? Just a frog. It likes to sit on a log and eat flies, and it does not stand for anything.', show: { kind: 'pic', name: 'frog' } },
         { say: 'This is the Liberty Bell. It is old, and it has a long crack in it, so it does not ring anymore. People still come to Philadelphia to see it.', show: { kind: 'civic', show: 'sym.bell' } },
-        { say: 'Why keep a bell that cannot ring? Look for the word on it. The word is Liberty, and liberty means freedom. What does the Liberty Bell stand for? Freedom!', show: { kind: 'civic', show: 'sym.bell' } },
+        { say: 'Why keep a bell that cannot ring? For a word on it! The word is Liberty, and liberty means freedom. What does the Liberty Bell stand for? Freedom!', show: { kind: 'civic', show: 'sym.bell' } },
         { say: 'Freedom means people can choose what to say, what to believe and how to live. You cannot hold freedom in your hand. You can go and look at a bell, though, and think about it.', show: { kind: 'civic', show: 'sym.bell' } },
         { say: 'This is the Statue of Liberty. She is tall and green, and she stands on an island in New York Harbor. She was a gift from the people of France, and she stands for freedom too.', show: { kind: 'civic', show: 'sym.statue' } },
         { say: 'The statue holds up a torch, which is a light you can carry. What does her torch stand for? Welcome! Long ago, many people came here on ships, and the torch seemed to say welcome.', show: { kind: 'civic', show: 'sym.statue' } },
@@ -28749,7 +28749,7 @@ function HISTORY1_SYMBOLS_MODULES() { return [
       script: [
         { say: 'Long ago, in 1893, a teacher named Katharine Lee Bates went up a high mountain in Colorado. She rode in a wagon, all the way to the top!', show: { kind: 'civic', show: 'song.top' } },
         { say: 'At the top she looked out, and the land seemed as wide as the sea. Katharine put what she saw into a poem. Later, people sang her poem, and it became a song.', show: { kind: 'civic', show: 'song.top' } },
-        { say: 'The song is called America the Beautiful, and it is about our land. Katharine wrote the words. The tune is the notes you can hum, and a man named Samuel Ward wrote it.', show: { kind: 'icon', name: 'note' } },
+        { say: 'The song is called America the Beautiful, and it is about our land. Katharine wrote the words. The tune is the music you can hum, and a man named Samuel Ward wrote it.', show: { kind: 'icon', name: 'music' } },
         { say: 'Here is how it starts. O beautiful for spacious skies. Spacious means wide open, with lots and lots of room.', show: { kind: 'civic', show: 'song.skies' } },
         { say: 'Next it says, for amber waves of grain. Grain is a plant like wheat, and we make bread from it. Amber is a deep golden color.', show: { kind: 'civic', show: 'song.grain' } },
         { say: 'But why does it say waves? There is no water in a field! When the wind blows, the tall grain bends and rises, just like waves on the sea.', show: { kind: 'civic', show: 'song.grain' } },
@@ -58021,11 +58021,11 @@ const QWL_FACTS = [
 function qwlFacts(rng) { const k = pick(rng, [...new Set(QWL_FACTS.map((r) => r.k))]); const r = pick(rng, QWL_FACTS.filter((x) => x.k === k)); return qwlAsk(rng, { prompt: r.q, answer: r.a, wrong: r.w, k: r.k, explain: r.e }); }
 
 // Choose a symbol for somebody: the picture that makes people think of them. Each picture is the answer of a row of its own.
-const QWL_PICKS = { flower: ['garden club', 'The club grows roses and beans.', 'flowers grow in a garden'], book: ['reading club', 'The children read together after school.', 'people read books'], note: ['singing club', 'The children sing in the hall on Friday.', 'music is what they make'], boat: ['sailing club', 'The club goes out on the lake with a grown-up.', 'boats go out on the water'],
+const QWL_PICKS = { flower: ['garden club', 'The club grows roses and beans.', 'flowers grow in a garden'], book: ['reading club', 'The children read together after school.', 'people read books'], music: ['singing club', 'The children sing in the hall on Friday.', 'music is what they make'], boat: ['sailing club', 'The club goes out on the lake with a grown-up.', 'boats go out on the water'],
   tree: ['forest camp', 'The campers walk in the woods.', 'the woods are full of trees'], cake: ['baking club', 'The club bakes with a grown-up on Saturday.', 'cake is something they bake'], moon: ['night sky club', 'The club looks up after dark.', 'the moon shines at night'], snow: ['winter club', 'The club goes out to play on cold days.', 'snow falls in winter'], drum: ['marching band', 'The band plays loud beats down the street.', 'a drum keeps the beat'], pencil: ['drawing club', 'The children draw pictures of their pets.', 'they draw with pencils'] };
-const QWL_PICKS_CLASH = { flower: ['tree'], tree: ['flower'], note: ['drum'], drum: ['note'], book: ['pencil'], pencil: ['book'] };
-function qwlPick(rng) { const a = pick(rng, Object.keys(QWL_PICKS)); const [club, story, why] = QWL_PICKS[a]; return qwlAsk(rng, { story: `A ${club} wants a symbol for its sign. ${story}`, prompt: `Which picture would make people think of the ${club}?`, answer: `icon:${a}`, k: `pick ${a}`, explain: `The ${a}. It makes people think of the ${club}, because ${why}.`,
-  wrong: qwlTwo(rng, QWL_PICKS, a, QWL_PICKS_CLASH[a]).map((x) => [`icon:${x}`, `would make people think of ${QWL_PICKS[x][0] === 'forest camp' ? 'a forest camp' : `a ${QWL_PICKS[x][0]}`}.`, `The ${x}`]) }); }
+const QWL_PICKS_CLASH = { flower: ['tree'], tree: ['flower'], music: ['drum'], drum: ['music'], book: ['pencil'], pencil: ['book'] };
+function qwlPick(rng) { const a = pick(rng, Object.keys(QWL_PICKS)); const [club, story, why] = QWL_PICKS[a]; return qwlAsk(rng, { story: `A ${club} wants a symbol for its sign. ${story}`, prompt: `Which picture would make people think of the ${club}?`, answer: `icon:${a}`, k: `pick ${a}`, explain: `The ${a === 'music' ? 'music note' : a}. It makes people think of the ${club}, because ${why}.`,
+  wrong: qwlTwo(rng, QWL_PICKS, a, QWL_PICKS_CLASH[a]).map((x) => [`icon:${x}`, `would make people think of ${QWL_PICKS[x][0] === 'forest camp' ? 'a forest camp' : `a ${QWL_PICKS[x][0]}`}.`, `The ${x === 'music' ? 'music note' : x}`]) }); }
 
 // ---- A song about the land. The song's words with the picture they paint.
 const QWL_SONG = {

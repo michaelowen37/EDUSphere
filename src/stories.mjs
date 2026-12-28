@@ -16707,6 +16707,7 @@ export const COURSE_GOALS = {
   'counting-k': 'Counting with confidence, seeing how numbers grow and shrink, and showing what was counted in a graph',
   'letters-k': 'Turning letters into sounds and sounds into the first read words',
   'stories-k': 'Hearing who a story is mostly about, what goes wrong and what fixes it, what a true page tells you, and how a poem keeps its beat',
+  'writing-1': 'Choosing the words a sentence is made of, and putting them together to tell something true',
   'writing-k': 'Saying a whole thought, drawing it, and putting the first words and sentences on a page',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
@@ -17469,6 +17470,9 @@ export const COLOR_PAGES = {
   'open-vowels': ['D509', 'A fly with big eyes sitting on top of a wooden box, a hen standing beside the box, a crab on a small rug, and a wide sky with three puffy clouds'],
   'ai-ay-ee-ea': ['D510', 'A seal riding in the front car of a toy train, a snail on a big leaf beside the track, a bee above a tree, and a sheep eating hay from a tray'],
   'oa-ow-igh': ['D511', 'A goat in a coat standing in a boat on a lake at night, a toad on a floating log, a crow on the edge of the boat, and a big moon with stars'],
+  'naming-words': ['D512', 'A goose family by a pond, one big goose and two little ones, a mouse in a hat on a rock, three flowers and a wooden bridge behind, drawn as an outline to color'],
+  'doing-words': ['D513', 'A bear painting a picket fence with a wide brush, a bucket beside him, a duck flying a kite over a hill, and a frog on a rock, drawn as an outline to color'],
+  'telling-more-words': ['D514', 'A shelf with three hats, a tiny striped one, a big striped one and a big spotted one, a sleepy cat under the shelf on a round rug, and an umbrella in a stand, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

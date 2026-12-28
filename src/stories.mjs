@@ -14530,6 +14530,208 @@ STORIES['order-by-length'] = {
   ],
 };
 // End of pass QV (writer WB), stories.
+// Pass QV (writer WE): the first stories of grade 1's Stories and Books and Writing Sentences and Stories.
+// The giraffe that got wet twice (problem-and-fix, pass QV, writer WE): a boy wants his toy giraffe to sail across a washtub and stay dry, a paper plate and a sponge each tip it in, and he sees what each try showed him before the third. Emeka is a one-off of this story.
+STORIES['problem-and-fix'] = {
+  about: 'a toy giraffe, a washtub in the yard, and two tries that each showed a boy something',
+  more: [{ serial: 'S5401', after: 1, alt: 'A soft, folded paper plate in the water of the washtub, the aunt lifting the toy giraffe out by its neck' }, { serial: 'S5402', after: 2, alt: 'A sponge rolled over in the washtub, the toy giraffe tipping into the water beside it, the boy and his aunt watching' }, { serial: 'S5403', after: 3, alt: 'The boy sitting on the grass, looking hard at the soggy paper plate in his hands, the sponge beside him and his aunt behind him' }, { serial: 'S5404', after: 5, alt: 'The toy giraffe lying on its back on a plastic lid, floating across the washtub, the boy and his aunt cheering' }],
+  title: 'The giraffe that got wet twice', art: 'S5400', cast: [],
+  alt: 'A boy holding a toy giraffe beside a washtub of water in a yard, his aunt sitting next to the tub',
+  words: [
+    'Emeka wanted his toy giraffe to sail across the washtub and stay dry. Aunt filled the tub in the yard and sat down beside it.',
+    'First, he stood the giraffe on a thin paper plate. The plate went soft and folded, and in went the giraffe. Aunt fished it out by its neck.',
+    'Next, he tried a sponge. It floated, so Emeka stood the giraffe on top. Over went the sponge, and the giraffe got wet again.',
+    'Those tries were no good at all, said Emeka. He wanted to throw the sponge over the fence. But he looked at the soggy plate for a long time.',
+    'Wait, said Emeka. The plate showed me that paper goes soft. The sponge showed me that a tall giraffe tips over. So I need something hard, and the giraffe has to lie down.',
+    'He laid the giraffe flat on a plastic lid and gave it a push. It sailed all the way across on its back, like somebody at the beach. Aunt cheered.',
+    'Was that try no good at all? No! It showed you something. A good next try uses what you found out.',
+  ],
+  audio: [
+    '[cheerful] Emeka wanted his toy giraffe to sail across the washtub and stay dry. [calmly] Aunt filled the tub in the yard and sat down beside it.',
+    '[curious] First, he stood the giraffe on a thin paper plate. The plate went soft and folded, and in went the giraffe. [gently] Aunt fished it out by its neck.',
+    '[cheerful] Next, he tried a sponge. It floated, so Emeka stood the giraffe on top. [surprised] Over went the sponge, and the giraffe got wet again.',
+    '[in a quick, eager voice] Those tries were no good at all, said Emeka. [calmly] He wanted to throw the sponge over the fence. [pause] [curious] But he looked at the soggy plate for a long time.',
+    '[in a quick, eager voice] Wait, said Emeka. The plate showed me that paper goes soft. The sponge showed me that a tall giraffe tips over. So I need something hard, and the giraffe has to lie down.',
+    '[calmly] He laid the giraffe flat on a plastic lid and gave it a push. [delighted] It sailed all the way across on its back, like somebody at the beach. Aunt cheered.',
+    '[slowly, warmly] Was that try no good at all? No! It showed you something. A good next try uses what you found out.',
+  ],
+};
+// A shoe beside the peas (why-they-did-it, pass QV, writer WE): a girl sees her grandma put a sneaker in the freezer, decides she forgot where shoes go and puts it away, and it comes back; her brother has another reason, she sees that the act fits both, and they wait for the clue, a blob of gum. Its one fact from outside the lesson, cold gum lets go, is said by Grandma. Fumiko is a one-off of this story, and Yusuke is her brother.
+STORIES['why-they-did-it'] = {
+  about: 'a sneaker in the freezer, two reasons that both fit, and the clue stuck to the bottom of the shoe',
+  more: [{ serial: 'S5406', after: 1, alt: 'The girl setting the cold sneaker down by the front door, her little brother watching' }, { serial: 'S5407', after: 2, alt: 'The freezer open with the sneaker back beside the peas, the little brother grinning' }, { serial: 'S5408', after: 3, alt: 'The girl holding the freezer door and thinking, one finger on her chin' }, { serial: 'S5409', after: 5, alt: 'The grandma holding the sneaker upside down and tapping a pink blob of gum on its bottom with a spoon, the two children watching' }],
+  title: 'A shoe beside the peas', art: 'S5405', cast: [],
+  alt: 'A girl watching her grandma put one sneaker into the freezer beside a bag of peas',
+  words: [
+    'Fumiko saw Grandma put one sneaker in the freezer, right beside the peas. Grandma shut the door and went away humming.',
+    'Grandma forgot where shoes go, Fumiko told her brother Yusuke. So Fumiko took the cold sneaker out and set it by the front door.',
+    'After lunch, the sneaker was back beside the peas. Yusuke grinned. She is hiding it for a game, he said, and we have to find the other one!',
+    'Fumiko held the freezer door and thought about it. Forgetting fit. A game fit, too, and she could not tell which one was right.',
+    'There could be two reasons, said Fumiko, and a shoe in the freezer fits them both. We have to wait for a clue.',
+    'Before supper, Grandma took the sneaker out and turned it over in her hands. Gum! A pink blob was stuck to the bottom, and one tap of a spoon popped it off. There is the clue, said Fumiko. You froze it because of the gum! Cold gum lets go, said Grandma.',
+    'There could be two reasons. What somebody did fits them both, so we wait for a clue.',
+  ],
+  audio: [
+    '[curious] Fumiko saw Grandma put one sneaker in the freezer, right beside the peas. [calmly] Grandma shut the door and went away humming.',
+    '[in a clear, careful voice] Grandma forgot where shoes go, Fumiko told her brother Yusuke. [calmly] So Fumiko took the cold sneaker out and set it by the front door.',
+    '[surprised] After lunch, the sneaker was back beside the peas. Yusuke grinned. [in a small, bouncy voice] She is hiding it for a game, he said, and we have to find the other one!',
+    '[pause] [curious] Fumiko held the freezer door and thought about it. Forgetting fit. A game fit, too, and she could not tell which one was right.',
+    '[in a clear, careful voice] There could be two reasons, said Fumiko, and a shoe in the freezer fits them both. We have to wait for a clue.',
+    '[calmly] Before supper, Grandma took the sneaker out and turned it over in her hands. [surprised] Gum! A pink blob was stuck to the bottom, and one tap of a spoon popped it off. [in a clear, careful voice] There is the clue, said Fumiko. You froze it because of the gum! [in a soft, crinkly voice] Cold gum lets go, said Grandma.',
+    '[slowly, warmly] There could be two reasons. What somebody did fits them both, so we wait for a clue.',
+  ],
+};
+// The book that did it wrong (guess-check-change, pass QV, writer WE): at a laundromat a boy guesses how a made-up book will go, holds on to the whole guess when the page says something else, and then keeps what still fits, the cake, and uses what the page said, the basket. The book and its bear are made up for this story. Cornelius is a one-off of this story.
+STORIES['guess-check-change'] = {
+  about: 'a boy at the laundromat whose guess about a bear and a cake went wrong, and the better guess he made from the page',
+  more: [{ serial: 'S5411', after: 1, alt: 'The boy pointing at the book with a sure smile while his dad turns the page' }, { serial: 'S5412', after: 2, alt: 'The boy with his arms folded, the open book showing a bear going out a door with a basket' }, { serial: 'S5413', after: 3, alt: 'The boy frowning at the book on his dad\'s knees' }, { serial: 'S5414', after: 5, alt: 'The open book showing a bear knocking on the door of a hen, the boy with both arms up beside his dad' }],
+  title: 'The book that did it wrong', art: 'S5410', cast: [],
+  alt: 'A boy and his dad on a bench at a laundromat with a picture book, clothes going around in a washer behind them',
+  words: [
+    'The clothes went around and around at the laundromat. Dad read to Cornelius from a book in the basket. It was called Bear Bakes a Cake.',
+    'I know what happens, said Cornelius. Bear bakes a cake and eats it all up. Dad turned the page. It said, Bear had no eggs.',
+    'He bakes it anyway, said Cornelius, and he folded his arms. The next page said, Bear went out the door with a basket.',
+    'Cornelius frowned at the book. It was doing the whole story wrong! His guess was gone, and he did not want a new one.',
+    'Cornelius looked at the cover for a while. The cake still fits, he said slowly, because it is in the name. And the page said a basket.',
+    'So I keep the cake, and I use the basket, said Cornelius. Bear is going out to get eggs for it! Dad turned the page, and there was Bear, knocking on Hen\'s door.',
+    'What is a better guess now? We kept what still fits, and we used what the page said.',
+  ],
+  audio: [
+    '[warmly] The clothes went around and around at the laundromat. Dad read to Cornelius from a book in the basket. It was called Bear Bakes a Cake.',
+    '[in a loud, sure voice] I know what happens, said Cornelius. Bear bakes a cake and eats it all up. [calmly] Dad turned the page. It said, Bear had no eggs.',
+    '[in a loud, sure voice] He bakes it anyway, said Cornelius, and he folded his arms. [calmly] The next page said, Bear went out the door with a basket.',
+    '[puzzled] Cornelius frowned at the book. It was doing the whole story wrong! His guess was gone, and he did not want a new one.',
+    '[pause] [curious] Cornelius looked at the cover for a while. [in a loud, sure voice] The cake still fits, he said slowly, because it is in the name. And the page said a basket.',
+    '[in a loud, sure voice] So I keep the cake, and I use the basket, said Cornelius. Bear is going out to get eggs for it! [delighted] Dad turned the page, and there was Bear, knocking on Hen\'s door.',
+    '[slowly, warmly] What is a better guess now? We kept what still fits, and we used what the page said.',
+  ],
+};
+// Only one story at bedtime (what-it-teaches, pass QV, writer WE): a boy may hear one bedtime story again and has to pick between his grandpa's, about a slow truck, and his sister's, about a crooked tree; they are nothing alike, so he cannot, until he sees what each one was good at and that the two teach one thing, the lesson's own Everybody is good at something. Both small tales are made up for this story. Aurelio is a one-off of this story, and Thisbe is his sister.
+STORIES['what-it-teaches'] = {
+  about: 'a slow old truck, a crooked little tree, and a boy who was allowed only one story at bedtime',
+  more: [{ serial: 'S5416', after: 1, alt: 'A slow old truck pulling a bus out of the mud with a rope' }, { serial: 'S5417', after: 2, alt: 'A crooked little tree in a park with one low, bent branch like a seat' }, { serial: 'S5418', after: 3, alt: 'The boy with the blanket pulled over his head, his grandpa and his big sister looking at each other' }, { serial: 'S5419', after: 5, alt: 'The boy popping out of the blanket with one finger up, his grandpa laughing' }],
+  title: 'Only one story at bedtime', art: 'S5415', cast: [],
+  alt: 'A boy in bed, his grandpa in a chair on one side and his big sister on the other, each with a hand up to tell a story',
+  words: [
+    'One story at bedtime was the rule. Tonight Aurelio could hear Grandpa\'s story again, or his big sister Thisbe\'s, and he had to pick.',
+    'Grandpa\'s story had a slow old truck that lost every race. Then a bus got stuck in the mud, and only the truck could pull it out.',
+    'Thisbe\'s story had a crooked little tree that nobody wanted to draw. But its low, bent branch made the best seat in the whole park.',
+    'Aurelio tried to pick the better one. A truck and a tree were nothing alike, so how could he tell? He pulled the blanket over his head.',
+    'Under the blanket, he went on thinking. The truck story had no tree, and the tree story had no truck. But the truck was good at pulling, and the tree was good for sitting.',
+    'Out of the blanket he popped. They teach the very same thing, said Aurelio. Everybody is good at something! So it is one lesson, and one lesson counts as one story. Grandpa laughed, and Aurelio got both.',
+    'Two stories can look nothing alike. So what do they both teach? The very same thing!',
+  ],
+  audio: [
+    '[warmly] One story at bedtime was the rule. Tonight Aurelio could hear Grandpa\'s story again, or his big sister Thisbe\'s, and he had to pick.',
+    '[calmly] Grandpa\'s story had a slow old truck that lost every race. [cheerful] Then a bus got stuck in the mud, and only the truck could pull it out.',
+    '[calmly] Thisbe\'s story had a crooked little tree that nobody wanted to draw. [cheerful] But its low, bent branch made the best seat in the whole park.',
+    '[puzzled] Aurelio tried to pick the better one. A truck and a tree were nothing alike, so how could he tell? He pulled the blanket over his head.',
+    '[pause] [curious] Under the blanket, he went on thinking. The truck story had no tree, and the tree story had no truck. But the truck was good at pulling, and the tree was good for sitting.',
+    '[delighted] Out of the blanket he popped. [in a bright, sleepy voice] They teach the very same thing, said Aurelio. Everybody is good at something! So it is one lesson, and one lesson counts as one story. [warmly] Grandpa laughed, and Aurelio got both.',
+    '[slowly, warmly] Two stories can look nothing alike. So what do they both teach? The very same thing!',
+  ],
+};
+// No seahorses in it (parts-that-help-you-find, pass QV, writer WE): a big brother says a big sea book has no seahorses, his little sister turns pages as fast as he did and gets nowhere, and at the very front she finds a list with a number beside each part and works out that the number is the page. The moral names the contents page in the lesson's own three sentences. Birgitta is a one-off of this story, and Sylvester is her brother.
+STORIES['parts-that-help-you-find'] = {
+  about: 'a big book about the sea, a brother who said it had no seahorses, and the list his sister found at the very front',
+  more: [{ serial: 'S5421', after: 1, alt: 'The girl with the heavy book on her lap, turning its pages fast, a crab and a whale on the open pages' }, { serial: 'S5422', after: 2, alt: 'The girl holding the big book open at its very front and peering into it, the cover of the book toward us' }, { serial: 'S5423', after: 4, alt: 'The book open at a page with a yellow seahorse curling its tail, the girl\'s finger on the bottom corner of the page' }, { serial: 'S5424', after: 5, alt: 'The big brother staring with his mouth open while the girl holds up the open book with the seahorse' }],
+  title: 'No seahorses in it', art: 'S5420', cast: [],
+  alt: 'A big brother turning the pages of a big book about the sea, his little sister watching beside him on a sofa',
+  words: [
+    'Sylvester said the big sea book had no seahorses in it. He had turned pages for a long time and found only sharks and shells.',
+    'His little sister Birgitta pulled the book onto her lap. She turned pages as fast as he had. Crabs and whales went by, and more sharks.',
+    'Her arms got tired, so she shut the book and opened it at the very front. One page there had no pictures, only a list.',
+    'Birgitta read down the list. Crabs, sharks, shells, and there it was, seahorses! Beside each word stood a number, and the number for seahorses was forty.',
+    'I think the number is the page, said Birgitta. She looked at the bottom of the pages until she came to forty. A yellow seahorse looked back at her.',
+    'Sylvester stared at the book. How did you get there so fast? he asked. It is all at the front, said Birgitta. The list tells where every part starts.',
+    'Near the front is the contents page. It lists the parts of the book, and beside each part is a number. That number is the page where the part starts.',
+  ],
+  audio: [
+    '[calmly] Sylvester said the big sea book had no seahorses in it. He had turned pages for a long time and found only sharks and shells.',
+    '[cheerful] His little sister Birgitta pulled the book onto her lap. She turned pages as fast as he had. [calmly] Crabs and whales went by, and more sharks.',
+    '[pause] [curious] Her arms got tired, so she shut the book and opened it at the very front. One page there had no pictures, only a list.',
+    '[curious] Birgitta read down the list. Crabs, sharks, shells, and there it was, seahorses! [calmly] Beside each word stood a number, and the number for seahorses was forty.',
+    '[in a light, steady voice] I think the number is the page, said Birgitta. [calmly] She looked at the bottom of the pages until she came to forty. [delighted] A yellow seahorse looked back at her.',
+    '[surprised] Sylvester stared at the book. [in a gruff, older voice] How did you get there so fast? he asked. [in a light, steady voice] It is all at the front, said Birgitta. The list tells where every part starts.',
+    '[slowly, warmly] Near the front is the contents page. It lists the parts of the book, and beside each part is a number. That number is the page where the part starts.',
+  ],
+};
+// A note from Aunt (naming-words, pass QV, writer WE): an aunt who is saving her voice writes a note, Please give ivy a drink, and a boy takes a cup to his little cousin Ivy, who does not want it; he reads the note again, sees the small letter and waters the plant. The pair is the lesson's kind (Rose and a rose), with a word the lesson does not use. Quillon is a one-off of this story, and Ivy is his cousin.
+STORIES['naming-words'] = {
+  about: 'an aunt who wrote notes all day, a little cousin who did not want a drink, and one small letter',
+  more: [{ serial: 'S5431', after: 1, alt: 'The boy holding out a cup with a lid to his little cousin on the rug' }, { serial: 'S5432', after: 2, alt: 'The little cousin laughing and pushing the cup away, the boy making a silly face' }, { serial: 'S5433', after: 3, alt: 'The boy reading the small note closely, the cup still in his other hand' }, { serial: 'S5434', after: 5, alt: 'The boy pouring water from the cup into the pot of a drooping ivy plant on the windowsill, his aunt clapping' }],
+  title: 'A note from Aunt', art: 'S5430', cast: [],
+  alt: 'An aunt with a scarf around her neck handing a small folded note to a boy',
+  words: [
+    'Aunt had a sore throat and was saving her voice, so she wrote Quillon little notes all day. The new one said, Please give ivy a drink.',
+    'That was easy. Ivy was his little cousin, and she was two. Quillon filled her cup with the lid and held it out to her.',
+    'Ivy pushed the cup away, because she had milk already. He tried again with a silly face. She laughed at the face and pushed the cup away again.',
+    'Quillon went back to the note, with the cup still in his hand. He read it slowly this time. The word ivy began with a small letter.',
+    'My cousin\'s name gets a capital, said Quillon, because it is her own name. This ivy starts small. So it is not Ivy at all!',
+    'He looked around the room. On the windowsill sat the ivy plant, and its leaves hung down like wet socks. Quillon poured the water into its pot. Aunt clapped her hands without a sound.',
+    'It is the same word, and only the child\'s own name gets a capital.',
+  ],
+  audio: [
+    '[warmly] Aunt had a sore throat and was saving her voice, so she wrote Quillon little notes all day. [curious] The new one said, Please give ivy a drink.',
+    '[cheerful] That was easy. Ivy was his little cousin, and she was two. Quillon filled her cup with the lid and held it out to her.',
+    '[calmly] Ivy pushed the cup away, because she had milk already. He tried again with a silly face. [gently] She laughed at the face and pushed the cup away again.',
+    '[pause] [curious] Quillon went back to the note, with the cup still in his hand. He read it slowly this time. The word ivy began with a small letter.',
+    '[in a slow, thinking voice] My cousin\'s name gets a capital, said Quillon, because it is her own name. This ivy starts small. So it is not Ivy at all!',
+    '[calmly] He looked around the room. On the windowsill sat the ivy plant, and its leaves hung down like wet socks. [delighted] Quillon poured the water into its pot. Aunt clapped her hands without a sound.',
+    '[slowly, warmly] It is the same word, and only the child\'s own name gets a capital.',
+  ],
+};
+// Too late for Biscuit (doing-words, pass QV, writer WE): a girl reads her grandpa's note, I washed the dog, too fast, and runs over with a sponge to a dog that is clean and dry; she reads it again, finds the ending on washed and says what will would have told her, and the dog rolls in the mud. Zipporah is a one-off of this story, and Biscuit is the dog.
+STORIES['doing-words'] = {
+  about: 'a note on the mat, a girl with a sponge, and a dog that was clean before she got there',
+  more: [{ serial: 'S5436', after: 1, alt: 'The girl in rain boots running across the grass with a sponge in her hand' }, { serial: 'S5437', after: 2, alt: 'A dry, fluffy little dog sitting on a step beside the grandpa, a tub upside down on the grass, the girl holding her sponge' }, { serial: 'S5438', after: 3, alt: 'The girl reading the note again, slowly, the sponge under her arm' }, { serial: 'S5439', after: 5, alt: 'The little dog rolling in the mud by the fence, the grandpa with a hand on his head and the girl holding up her sponge and laughing' }],
+  title: 'Too late for Biscuit', art: 'S5435', cast: [],
+  alt: 'A girl in a doorway picking up a note from the mat, a little house across the yard behind her',
+  words: [
+    'A note lay on the mat. It was from Grandpa, who lived across the yard. Zipporah read it fast. I washed the dog, it said.',
+    'Washing Biscuit was the best job in the world. Zipporah pulled on her rain boots, grabbed a sponge and ran across the grass to help.',
+    'But Biscuit sat on the step with Grandpa, dry and fluffy, smelling of soap. The tub was upside down, and a sponge had nothing left to do.',
+    'Zipporah pulled the note out of her pocket and read it again, slowly this time. Washed, she read. That word had an ending on it.',
+    'Washed means it is over, Grandpa, said Zipporah. If you want my help, write, I will wash the dog. Will means it has not happened yet.',
+    'Just then, Biscuit hopped off the step and rolled in the mud by the fence. Now you will wash the dog, said Zipporah, and I am right on time! They scrubbed him together, and then washed their own hands.',
+    'Verbs tell when, too. Washed means it is over. When you hear will, it has not happened yet.',
+  ],
+  audio: [
+    '[warmly] A note lay on the mat. It was from Grandpa, who lived across the yard. [cheerful] Zipporah read it fast. I washed the dog, it said.',
+    '[excited] Washing Biscuit was the best job in the world. Zipporah pulled on her rain boots, grabbed a sponge and ran across the grass to help.',
+    '[puzzled] But Biscuit sat on the step with Grandpa, dry and fluffy, smelling of soap. The tub was upside down, and a sponge had nothing left to do.',
+    '[pause] [curious] Zipporah pulled the note out of her pocket and read it again, slowly this time. Washed, she read. That word had an ending on it.',
+    '[in a high, firm voice] Washed means it is over, Grandpa, said Zipporah. If you want my help, write, I will wash the dog. Will means it has not happened yet.',
+    '[surprised] Just then, Biscuit hopped off the step and rolled in the mud by the fence. [in a high, firm voice] Now you will wash the dog, said Zipporah, and I am right on time! [warmly] They scrubbed him together, and then washed their own hands.',
+    '[slowly, warmly] Verbs tell when, too. Washed means it is over. When you hear will, it has not happened yet.',
+  ],
+};
+// Bring me the big one (telling-more-words, pass QV, writer WE): a girl who cannot move, because her grandma is halfway through her braid, sends her little brother for the big book, twice, and gets the wrong one twice; she sees the shelf in her mind, where every book is big, and finds the one word that fits no other. Xanthe is a one-off of this story, and Uriah is her brother.
+STORIES['telling-more-words'] = {
+  about: 'a girl who could not move, a shelf where every book was big, and the one word that fit only hers',
+  more: [{ serial: 'S5441', after: 1, alt: 'A little boy holding up a big book with a truck on its cover' }, { serial: 'S5442', after: 2, alt: 'The little boy holding up a big book with a moose on its cover, the grandma trying not to laugh' }, { serial: 'S5443', after: 3, alt: 'The girl with her eyes shut, thinking, and a shelf with three big books behind her' }, { serial: 'S5444', after: 5, alt: 'The little boy carrying a big book between two fingers of each hand, far from his shirt, a spot of red jam on its cover' }],
+  title: 'Bring me the big one', art: 'S5440', cast: [],
+  alt: 'A girl sitting very still on a stool while her grandma braids her hair',
+  words: [
+    'Xanthe could not move. Grandma was halfway through a braid, and Grandma always said a braid needs a still head. But braids take a long time, and Xanthe wanted her book.',
+    'Uriah, bring me the big book, called Xanthe. Her little brother ran to the shelf and came back with a big book about trucks. That one was his.',
+    'The big one, said Xanthe, a little louder. This time, Uriah brought a big book about a moose. Grandma\'s hands shook, because she was trying not to laugh.',
+    'Xanthe shut her eyes and saw the shelf in her mind. Three books stood on it, and every one was big. Big is no help at all, said Xanthe.',
+    'What did her book have that the others did not? It had jam on it, from Sunday breakfast! Bring the sticky book, said Xanthe. Sticky fits no other book, so sticky is enough.',
+    'Uriah carried the book back between two fingers, far from his shirt. It was the right one. Grandma tied the braid and went to find a washcloth.',
+    'Pick the one word that fits no other. Then one word is enough.',
+  ],
+  audio: [
+    '[warmly] Xanthe could not move. Grandma was halfway through a braid, and Grandma always said a braid needs a still head. [calmly] But braids take a long time, and Xanthe wanted her book.',
+    '[in a sweet, bossy voice] Uriah, bring me the big book, called Xanthe. [calmly] Her little brother ran to the shelf and came back with a big book about trucks. That one was his.',
+    '[in a sweet, bossy voice] The big one, said Xanthe, a little louder. [calmly] This time, Uriah brought a big book about a moose. [gently] Grandma\'s hands shook, because she was trying not to laugh.',
+    '[pause] [curious] Xanthe shut her eyes and saw the shelf in her mind. Three books stood on it, and every one was big. [in a sweet, bossy voice] Big is no help at all, said Xanthe.',
+    '[curious] What did her book have that the others did not? It had jam on it, from Sunday breakfast! [in a sweet, bossy voice] Bring the sticky book, said Xanthe. Sticky fits no other book, so sticky is enough.',
+    '[delighted] Uriah carried the book back between two fingers, far from his shirt. It was the right one. [warmly] Grandma tied the braid and went to find a washcloth.',
+    '[slowly, warmly] Pick the one word that fits no other. Then one word is enough.',
+  ],
+};
+// End of pass QV (writer WE), stories.
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

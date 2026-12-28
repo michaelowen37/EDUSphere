@@ -91319,6 +91319,100 @@ export const WONDER = [
     closing: 'Think of a hen on a fridge. What color is your hen? Ask a grown-up about theirs.',
   },
   // End of pass QV (writer WC), Wonder questions for reading-1.
+  // Pass QV (writer WE): the first Wonder questions of grade 1's Stories and Books and Writing Sentences and Stories.
+  // parts-that-help-you-find (stories-1).
+  {
+    id: 'w-early-who-told-the-dictionary',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['stories-1'],
+    answerMode: 'pick',
+    prompt: 'A dictionary tells what a word means. Who told the dictionary?',
+    options: ['The people who made it', 'Everyone who says the words', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I asked six people what soon means. We got four answers! Technically, the book only wrote down what people say.' },
+      { voice: 'An artist says', says: 'Mom said cozy before I knew what it meant. Her blanket told me. I felt the word first, and looked it up much later.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother said bless you long before I could read. I believe words are gifts, handed down. I am thankful for each one.' },
+      { voice: 'A skeptic says', says: 'Grandpa called his slippers his boats. No book says that! I think a word means what two people agree on. Maybe.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'When I was small, I thought the dictionary was the boss of all words. Then my teacher said soon, and my dad said soon, and the two did not seem to match. So my dad helped me ask six people what soon means. Two of them said in a few minutes, and two said some time today. One said this week, and my mom said when it is ready. Technically, that was four answers from six people. Then we opened my dad\'s dictionary, and it said, in a short time. That line had room for all four. I decided that the people who make a dictionary must listen first and write second.' },
+      { voice: 'An artist', says: 'My mom used the word cozy long before I knew what it meant. She said it when she tucked the yellow blanket around my feet. She said it again when rain ran down the window and the lamp was on. Nobody told me what the word meant, and I never asked. I only felt warm and small and safe each time I heard it. Years later, I found cozy in a dictionary at school. The line under it was short and gray, and it had no blanket in it at all. So I drew a lamp and two feet beside it in my notebook. That was my own way of saying what it means.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother said bless you over me every night, long before I could read a single word. I did not know what a blessing was. I only knew that her hand was warm on my hair, and that the dark felt friendly afterward. When I was older, I looked up bless in the big dictionary at school. It gave me three careful lines, and I was glad to have them. But I believe the word had come to me years before, as a gift from her. She had it from her own mother. I am thankful for every person who carried it along, all the way down to me.' },
+      { voice: 'A skeptic', says: 'My grandpa called his old slippers his boats. Where are my boats, he would say, and I would bring them from under his chair. One day I told my teacher that my grandpa wore boats in the house, and she laughed. So after school my grandpa got down his dictionary and read me the line for boat. It said that a boat goes on water, and it said nothing about feet. But the word worked fine in his front room. I think a word means something once two people agree on it. I hold that idea loosely, though. Outside his house, nobody knew what I was talking about.' },
+    ],
+    closing: 'Is there a word your family says that only your family knows? Who told you what it means?',
+  },
+  // problem-and-fix (stories-1).
+  {
+    id: 'w-early-never-gets-fixed',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['stories-1'],
+    answerMode: 'pick',
+    prompt: 'In most stories, somebody fixes the problem near the end. Would you like a story where it never gets fixed?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I checked ten of my books. In nine, the problem got fixed. Technically, I thought about the tenth one the longest.' },
+      { voice: 'An artist says', says: 'Mom stopped a story when the soup boiled over. The lost fox stayed lost all night. I drew three ways home for it.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother told of a girl whose well stayed dry. What would you bring her, she asked. I believe some endings are ours.' },
+      { voice: 'A skeptic says', says: 'Uncle never fixed his squeaky truck door. We got used to it. I think some problems stay, and a story can say so.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I liked to check things, so one rainy day my dad and I went through ten of my storybooks. We made a mark for each one where the problem got fixed by the last page. Nine of the books got a mark. In the tenth, a boy lost his kite over the sea, and it never came back. Technically, that book broke the pattern, and I felt a little cross with it. But then I noticed something odd. A week later, I could not remember how most of the nine had ended. I still knew just where that kite was. I had gone on thinking about it every single night.' },
+      { voice: 'An artist', says: 'One evening my mom was telling me a story about a little fox who could not find its way home. Then the soup boiled over, and she ran to the stove. She did not come back to the story that night. I lay in bed with the fox still out in the dark woods. It felt like a tune that had stopped before its last note. So I got my crayons and drew three ways home for it. One went over a bridge, one went under a fence, and one followed the moon. In the morning I could not choose between them. I taped all three to my wall.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother once told me about a girl whose village well went dry. The girl walked a long way with her bucket, and that was where the story stopped. I waited for the rain to come, and it did not. I asked my grandmother what happened next. She asked me what I would bring that girl if I met her on the road. I said a cup of water, and then a second bucket. She kissed the top of my head. I believe some stories are left open on purpose, so that the fixing falls to us. I have been grateful for that unfinished story ever since.' },
+      { voice: 'A skeptic', says: 'My uncle had an old truck, and its door squeaked every time it opened. He oiled it once, and it still squeaked. He oiled it again, and I thought it squeaked a little louder. After that, he let it be. I waited for the day the squeak would get fixed, the way things do in books. That day never came at all. After a while, I could tell that my uncle was home just from that sound. I think some problems do not get fixed, and people go on living beside them. A story that said so would not be a bad story. It might be a true one, though I cannot be sure.' },
+    ],
+    closing: 'Think of a story you know. What if its problem had stayed? How would the last page go?',
+  },
+  // telling-more-words (writing-1).
+  {
+    id: 'w-early-one-word-for-you',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['writing-1'],
+    answerMode: 'pick',
+    prompt: 'One word, like tiny, can pick out a hat. Can one word tell what you are like?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Mom and I wrote down every word people called me that day. Seven! Technically, quiet and loud were both there.' },
+      { voice: 'An artist says', says: 'Mom asked what color I was. I painted yellow, and it looked lonely. So I added four more, and that looked like me.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother called me beloved. One word! I believe it was enough, because of who said it. I still thank her for it.' },
+      { voice: 'A skeptic says', says: 'My brother called me slow. Then Grandpa counted while I ran to the gate. I think one word fits only some days.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning my teacher called me quiet, and I wondered if that was the word for me. So my mom helped me keep a list for one whole day. Every time somebody used a word for what I was like, we wrote it down. By bedtime we had seven words. My teacher had said quiet, and my dad had said loud, at supper. My friend had said funny, and my mom had said stubborn, about my socks. Technically, every one of them had been true for a few minutes. I decided that one word can tell about one moment of a person. For a whole day, I needed at least seven.' },
+      { voice: 'An artist', says: 'My mom once asked me which color I would be, if I were a color. I said yellow right away, and I painted a big yellow shape on my paper. It looked bright, but it also looked lonely, like a sun with no sky. So I put some blue beside it for my rainy-day self. Then I added a red stripe for when I am mad, and a soft green for sleepy mornings. Last, I dotted on some purple, just because I liked it. My mom looked at it for a long time. She said that it looked like somebody she knew. I think I am more of a patchwork than one word.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had one word for me, and it was beloved. She did not say that I was good, or clever, or quick, though I tried to be all three. She said beloved when I spilled the milk, and again when I sang too loudly in church. I asked her once if one word was really enough for a whole girl. She said it was not a word about what I did. It was a word about how dearly I was loved. I believe that one word can be enough when it is given and not earned. I still say a quiet thank you for it. I have tried to hand it on.' },
+      { voice: 'A skeptic', says: 'My big brother called me slow, because I took so long to tie my shoes. For a while I believed him, since he was older. Then one afternoon my grandpa counted out loud while I ran from his back step to the gate. He only got as far as six. My brother ran it too, and my grandpa got to seven. So I was slow at laces and quick at running, both on the same day. I think one word is like a hat. It fits you in one kind of weather, and you can take it off. I try not to let one word stick to anybody for too long.' },
+    ],
+    closing: 'What one word would you pick for yourself today? Would you pick the same word tomorrow?',
+  },
+  // telling-more-words (writing-1).
+  {
+    id: 'w-early-a-cat-or-the-cat',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['writing-1'],
+    answerMode: 'pick',
+    prompt: 'A cat walks down your street, and it is just a cat. When does it turn into the cat?',
+    options: ['When I see it again', 'When I give it a name', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I watched the feeder. On day three, I knew one bird by its bent tail. Technically, it took three looks.' },
+      { voice: 'An artist says', says: 'Mom and I passed a tree every day. Then I drew its bent branch. After that, it was the tree, and I waved.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother greeted every hen by name. I believe nothing was just a hen to her. Each one was the one. I am thankful.' },
+      { voice: 'A skeptic says', says: 'A dog came by Grandpa\'s step three days. I think it turned into the dog when I missed it. Or when it missed me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad hung a bird feeder outside our kitchen window, and little brown birds came to it. On the first day, they all looked the same to me. I said, a bird is eating, and that was all I could say. On the second day, I started to look for differences. On the third day, I saw that one bird had a bent tail feather. Technically, nothing about that bird had changed in three days. Only my looking had changed. After that, I said, the bird is back, and my dad knew just which one I meant. It took three careful looks to turn a bird into the bird.' },
+      { voice: 'An artist', says: 'My mom and I walked past the same tree every day on our way to the shop. It was only a tree, one of many on that street. Then one afternoon I sat down on a bench beside my mom and drew it. I drew its bent branch, the knot like an eye, and the root that lifted the sidewalk. It took me a long time. The next morning, the tree looked different to me. It was not a tree any longer. It was the tree, the one whose bent branch I knew by heart. I waved at it, and my mom waved too. I think drawing a thing is one way of meeting it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept hens, and she said good morning to each one by name. To me, at first, a hen was a hen. I could not tell most of them apart at all. She showed me that one had a pale ring around her eye, and one always came last to the corn. By the end of that summer, I knew every one of them. I asked her how long it takes for a hen to become the hen. She said that each one had been the hen all along, and I was the one who had caught up. I believe that every creature is already known. I give thanks that I learned to look.' },
+      { voice: 'A skeptic', says: 'One week a thin brown dog walked past my grandpa\'s back step. It came on Monday, and I said, there goes a dog. It came again on Tuesday and on Wednesday, and my grandpa and I watched it from the step. On Thursday it did not come, and I kept looking down the path. I said, where is the dog? My grandpa raised his eyebrows at that little word. I think a thing turns into the one you know on the day you would miss it. I am not certain, though. Maybe it happened on Tuesday, and I only noticed on Thursday.' },
+    ],
+    closing: 'Is there an animal, a tree or a place that turned into the one you know? When did it happen?',
+  },
+  // End of pass QV (writer WE), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

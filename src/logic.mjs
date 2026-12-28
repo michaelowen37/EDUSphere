@@ -28555,7 +28555,7 @@ function GRADE1_CIVICS_MODULES() { return [
       keyIdea: 'A compass rose shows north, south, east and west, and those four words tell which way one place is from another.',
       example: { kind: 'atlas', show: 'blocks.0s0lyg0p0', caption: 'The school is north of the star, and the store is east of it.' },
       script: [
-        { say: 'Kesia is new in town, and she has a map. The star shows where she is. How can she say which way to go?', show: { kind: 'atlas', show: 'blocks.0s0lyg0p0' } },
+        { say: 'Kesia is new in town, and she has a map. How can she say which way to go?', show: { kind: 'atlas', show: 'blocks.0s0lyg0p0' } },
         { say: 'She looks for the compass rose. A compass rose is a little drawing on a map, and it shows north, south, east and west.', show: { kind: 'atlas', show: 'rose.all' } },
         { say: 'Read the letters. N means north, S means south, E means east and W means west. This gold arm points to the W, so it points west.', show: { kind: 'atlas', show: 'rose.w' } },
         { say: 'On this map, north is up at the top and south is down at the bottom. East is to the right, and west is to the left.', show: { kind: 'atlas', show: 'blocks.0s0lyg0p0' } },
@@ -28627,7 +28627,7 @@ function GRADE1_CIVICS_MODULES() { return [
       // chosen by voting, and names both capitals, which the questions ask. Pass QW (engineer XG) kept its words, told them in more lines with
       // a picture on each, and grew its banks: who leads, whose job, which building, how one is chosen, and which place the work is for. Every picture is named by the words over it.
       prose: true,
-      pictures: [{ serial: 'P4', alt: 'The Texas State Capitol in Austin, with its pink granite dome', step: 4 }, { serial: 'P5', alt: 'The White House in Washington, D.C.', step: 6 }],
+      pictures: [{ serial: 'P575', step: 2, alt: 'A mayor at the head of a long table in a city hall, talking with four members of the city council, a map of the city spread out between them' }, { serial: 'P4', alt: 'The Texas State Capitol in Austin, with its pink granite dome', step: 4 }, { serial: 'P5', alt: 'The White House in Washington, D.C.', step: 6 }],
       paragraphs: ['A **public official** is a person chosen to lead and to work for everyone in a place. Places come in sizes. A city is inside a state, and a state is inside our country, and each has its own leader. A **mayor** leads a city or a town. The mayor works at city hall with the city council, and together they decide about the city\'s parks, streets, police and fire trucks.', 'A **governor** leads a state. Our state is Texas, and the governor works at the state capitol in Austin, the capital of Texas, where the state\'s laws are made and the governor signs them. A **president** leads the whole country, the United States. The president lives and works in the White House in Washington, D.C., the capital of the country, and speaks for the country to the rest of the world.', 'Nobody is born a mayor, a governor or a president. People choose them by **voting**, and the votes are counted by the rules. The winner gets the job for a few years. Then people vote again. Mayor for the city, governor for the state, president for the country.'],
       keyIdea: 'Mayor for the city, governor for the state, president for the country. People choose all three by voting.',
       example: { kind: 'atlas', show: 'dot.austin', caption: 'Austin is the capital of Texas, where the governor works. The capital of the whole country is Washington, D.C.' },

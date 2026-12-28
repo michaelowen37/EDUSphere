@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 29, 2026 (first grade math, reading and writing made new)
+
+- First grade math, reading and writing are new from beginning to end. There are one hundred seven lessons now, and there used to be twenty-eight. Children bundle sticks into tens, count coins, read a ruler and split a sandwich into fair shares. They blend sounds, spell words, and find out what an old tale teaches. When a child taps a wrong answer, the voice nearly always says why that one does not fit.
+- There are four new first grade courses for you to look at. Adding and subtracting to 20 was part of Numbers to 120, and it is a course of its own now. Stories and Books and Writing Sentences and Stories go along with reading. Talking and Listening helps children ask good questions and give clear steps, and you turn that one on yourself. Like the rest of first grade, they need your school's code.
+- We fixed how courses open. When a child finished a course, the app opened the next one, and then it kept opening one more after every round. Now a finished course opens the next one, and that is all. If you turned a course off, it stays off.
+- If a child was already in the middle of first grade, nothing they earned is gone. Their stars are where they were. They will see new lessons beside the ones they know, and a new lesson may come before the next one they expected. Every lesson has its own short story, and each course ends with a longer one.
+
 ## December 28, 2026 (kindergarten made new from end to end, with two new courses on stories and writing)
 
 - Kindergarten is finished. Every course a kindergartner opens is new or written again, from washing hands to beat and sound, and there are one hundred sixty-two lessons in all. Children follow a germ and stop it, find Texas on a globe, vote in class and run a little juice stand. When a child taps a wrong answer, the voice says why that one does not fit. A child who passed an older lesson still has it.

@@ -7141,7 +7141,7 @@ function STORIES1_MODULES() { return [
         { say: 'A drowsy puppy is a little sleepy, and an exhausted one is very, very sleepy. A nervous puppy is a little scared, and a terrified one is very, very scared.', show: { kind: 'icon', name: 'puppy' } },
         { say: 'Grumpy is a little mad, and furious is very, very mad. You can tap on a door, knock on it, or pound on it. Somebody who is furious may pound!', show: { kind: 'icon', name: 'door' } },
         { say: 'When you stroll, you go slowly, just for fun. You can jog, or go even faster and race. And if you like a dog, you can love it. If you love it with all your heart, you adore it.', show: { kind: 'icon', name: 'dog' } },
-        { say: 'Now for words that tell how. There are so many ways to look! He peeked means that he took a quick look from a hiding place, the way this cat does.', show: { kind: 'saga', show: 'at.cat.peek' } },
+        { say: 'Now for words that tell how. There are so many ways to look! He peeked means that he took a quick look from a hiding place. This cat is peeking over a box!', show: { kind: 'saga', show: 'at.cat.peek' } },
         { say: 'He stared means that he looked for a long, long time, and a cat is good at that. He glanced means that he took one fast look. And if he glared, he looked in a mad way.', show: { kind: 'saga', show: 'at.cat.peek' } },
         { say: 'Raymond looked at the fish tank all through lunch. Which word fits best? Stared! That was no fast look.', show: { kind: 'icon', name: 'fish' } },
         { say: 'How did the cat go by? It tiptoed, with no sound. It stomped, with loud feet. It strolled, nice and slow. Or it dashed, because it wanted to be first.', show: { kind: 'saga', show: 'at.cat.peek' } },

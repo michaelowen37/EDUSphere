@@ -4955,25 +4955,37 @@ export function subjectPath(subject) {
 // its subject's path: first a course of the same grade the child does not have yet, else the first course of the next grade up. If that one is on
 // already, nothing opens. Until pass QV a finished course was looked at again after every later round and opened the next course not yet on, so eight
 // rounds opened eight courses (joiner JV4's find; joiner JV5's mend). A course an educator turned off is never opened again by a round that did not
-// itself finish the course before it. Where one course became two, no higher grade's course in that subject opens until both halves are finished,
-// whichever was finished last, so nobody reaches grade 2 math without adding to 20 (joiner JV4, at the lead's word); where an educator turned the
-// second half off, its lessons were judged known, so it stays off and the higher grade does not wait for it.
+// itself finish the course before it. Where one course became two, a child who finishes a course of that grade waits for both halves before the next
+// grade's course in that subject opens, whichever was finished last, so nobody goes from grade 1 to grade 2 math without adding to 20 (joiner JV4, at the
+// lead's word); where an educator turned the second half off, its lessons were judged known, so it stays off and the higher grade does not wait for it.
+// A child who is in a higher grade already waits for neither half: finishing grade 4 opens grade 5, even with a new grade 1 lesson not done yet.
+// Since pass QV's code read the next one is chosen by the courses the child had when the course was finished (whenFinished), not by the ones on now. Read
+// from the ones on now, reading-1 opened Stories and Books, and then Writing after the next round and grade 2 after the one after, since the course just
+// opened was already on. A course finished in a round that opened nothing (a quick check, or an educator's mark on a piece of writing) opens its next one
+// at the next round, unless the child is in a higher grade of that subject by then.
 export function coursesToUnlock(events) {
   const enabled = enabledCourseIds(events); const grade = (c) => GRADES.indexOf(c.grade);
   const done = deriveProgress(events).passedIds; // a pass is enough to unlock the next course; the star is separate
   const finished = (id, passed = done) => { const c = getCourse(id); return !!c && c.modules.every((m) => passed.includes(m.id)); };
   let before = null; const justFinished = (id) => { before = before || deriveProgress(events.slice(0, -1)).passedIds; return !finished(id, before); };
+  // The record as it stood when a finished course was finished: its events up to that round, found by halving. With no course setting that early, every
+  // course counted as on without anybody choosing it, so the settings of now are read instead.
+  const whenFinished = (id) => { let low = 0; let high = events.length; while (high - low > 1) { const mid = (low + high) >> 1; if (finished(id, deriveProgress(events.slice(0, mid)).passedIds)) high = mid; else low = mid; }
+    const then = events.slice(0, high); return then.some((e) => e.type === 'courses_enabled') ? enabledCourseIds(then) : enabled; };
   const half = (s) => (enabled.includes(s.from) && !enabled.includes(s.to) && !courseTurnedOff(events, s.to)) || [s.from, s.to].some((x) => enabled.includes(x) && !finished(x));
   const out = [];
   for (const id of enabled) {
     if (!finished(id)) continue;
-    const c = getCourse(id); const path = subjectPath(c.subject);
+    const c = getCourse(id); const after = subjectPath(c.subject); const rest = after.slice(after.indexOf(c) + 1);
     // A course that needs a parent's consent never opens by itself: only an educator, at its consent box, can assign it (pass QT; until
     // then finishing grade 4's Health opened the human sexuality course for grades 6 to 8).
-    const next = path.slice(path.indexOf(c) + 1).find((x) => !x.consent && (grade(x) > grade(c) || (!enabled.includes(x.id) && !courseTurnedOff(events, x.id))));
+    const nextFor = (had) => rest.find((x) => !x.consent && (grade(x) > grade(c) || (!had.includes(x.id) && !courseTurnedOff(events, x.id))));
+    let next = nextFor(enabled);
+    if (!next || enabled.includes(next.id)) continue;
+    if (!justFinished(id)) { if (rest.some((x) => grade(x) > grade(c) && enabled.includes(x.id))) continue; next = nextFor(whenFinished(id)); }
     if (!next || enabled.includes(next.id) || out.includes(next.id)) continue;
     if (courseTurnedOff(events, next.id) && !justFinished(id)) continue;
-    const waits = grade(next) > grade(c) && COURSE_SPLITS.some((s) => { const a = getCourse(s.to); return a.subject === c.subject && grade(a) < grade(next) && half(s); });
+    const waits = grade(next) > grade(c) && COURSE_SPLITS.some((s) => { const a = getCourse(s.to); return a.subject === c.subject && a.grade === c.grade && half(s); });
     if (!waits) out.push(next.id);
   }
   return out;

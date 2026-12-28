@@ -20863,7 +20863,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['Writing paper has lines to help you. Every small letter sits on the **bottom line**. Some letters stay **small**, like a, n and s, and they reach up only to the dashed line. Some are **tall**, like b, h and k, and they reach the top line. Some **hang**, like g, p and y, and their tails go below the bottom line.', 'That gives every word a shape. The word dog has a tall letter, a small letter and a letter that hangs. When the sizes are right and every letter sits on the line, a word is easy to read.'],
       keyIdea: 'Every letter sits on the bottom line. Some stay small, some reach up tall, and some hang below.',
       example: { kind: 'lined', show: 'ok:dog', caption: 'Small d is tall, small o is small, and small g hangs. All three sit on the line.' },
-      pictures: [{ serial: 'P486', alt: 'A girl writing in a notebook at a kitchen table while her grandpa watches', step: 15 }],
+      pictures: [{ serial: 'P486', alt: 'A girl writing on lined paper at a kitchen table while her grandpa, a grown-up, watches', step: 15 }],
       script: [
         { say: 'Writing paper has lines to help you. Here is the word dog, and all of its letters sit on the bottom line.', show: { kind: 'lined', show: 'ok:dog' } },
         { say: 'Some small letters stay small. Small a starts near the dashed line in the middle, comes down to the bottom line, and never goes higher.', show: { kind: 'trace', text: 'a', ruled: true, pace: 'quick' } },
@@ -20974,7 +20974,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['When somebody asks you something, you can write your **answer**. It can be one word, or it can be a whole sentence. A whole sentence is easy to understand, even for somebody who never heard the question.', 'The question lends you its words. Where is the cat? Take the cat and is, turn them around, and you have a start, the cat is. Then add what you know. Listen for what the question wants. Where asks for a place, who asks for a person or an animal, and what color asks for a color.'],
       keyIdea: 'Turn the question\'s words around to start your answer, then add what you know.',
       example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Where is the cat?' }, b: { kind: 'print', text: 'The cat is on the box.' }, caption: 'The question\'s words, the cat and is, turned around, start the answer.' },
-      pictures: [{ serial: 'P489', alt: 'A boy writing at a desk while his aunt points to a cat asleep on a chair', step: 0 }],
+      pictures: [{ serial: 'P489', alt: 'A boy writing his answer at a desk while his aunt points to a cat asleep on a chair', step: 0 }],
       script: [
         { say: 'Somebody asks you, Where is the cat? You could say it out loud, or you could write your answer.', show: { kind: 'jot', show: 'at.cat.on.box' } },
         { say: 'An answer can be just one word. Who is on the box? Cat! One word is quick to write.', show: { kind: 'trace', text: 'cat', word: true } },
@@ -63692,8 +63692,8 @@ export const qvr5Said = (raw) => { const o = /^lined:/.test(raw) ? qvr5Of(raw.sl
 
 // What a word or a sentence to trace asks for, letter by letter, and whether the child's lines are each of them (checkAnswer).
 export const traceTargets = (q) => (q && q.traceKind === 'word' ? (q.traceAt || [...q.answer].map((c, i) => i).filter((i) => q.answer[i] !== ' ')).map((i) => ({ at: i, ch: q.answer[i] })) : q ? [{ at: 0, ch: q.answer }] : []);
-// Whether a letter of a word is finished, so its pad may move on by itself. traceMatches forgives a missing part (a body alone passes as i, and a
-// circle as a), which would carry a child off before the dot or the line, so here every stroke must have ink near its middle, and there must be as
+// Whether a letter of a word is finished, so its pad may move on by itself. traceMatches forgives a missing part (a circle
+// alone passes as a, and a cup with no line as u), which would carry a child off before the last stroke, so here every stroke must have ink near its middle, and there must be as
 // many lines as the letter has strokes, or, for a child who writes it without lifting, nearly as much ink.
 export function traceLetterDone(ch, paths, options = {}) {
   const def = TRACE_LETTERS[ch]; if (!traceMatches(ch, paths, 14, options)) return false; if (def.tap) return true;
@@ -63786,7 +63786,8 @@ Object.assign(GENERATORS, {
     return qvr5Ask(rng, { prompt, answer, key: `size ${size} ${answer}`, explain: `Small ${answer} ${QVR5_DOES[size]}`, after: qvr5Lined(`ok:${answer}`), wrong: Object.keys(QVR5_KIND).filter((s) => s !== size).map((s) => { const c = pick(rng, QVR5_KIND[s][1]); return [c, `Small ${c}`, QVR5_DOES[s]]; }) }); },
   'qvr5-line-sits': (rng) => { const w = pick(rng, QVR5_WORDS); const hangs = [...w].some((c) => qvr5Size(c) === 'hangs'); const off = hangs ? ['tail', pick(rng, ['up', 'down', 'climb'])] : qvr5Some(rng, ['up', 'down', 'climb'], 2);
     return qvr5Ask(rng, { story: `All of these say ${w}.`, listen: 'Look at each one.', prompt: 'Which word sits right on the line?', answer: `lined:ok:${w}`, key: `sits ${w}`, explain: `Every letter of ${w} sits on the bottom line.`, wrong: off.map((h) => [`lined:${h}:${w}`, 'That one', QVR5_OFF[h]]) }); },
-  'qvr5-line-size': (rng) => { const w = pick(rng, QVR5_WORDS.filter((x) => /[acemnorsuvwxzbdh]/.test(x))); const spots = [...w].map((c, i) => [i, 'acemnorsuvwxz'.includes(c) ? 'big' : 'bdh'.includes(c) ? 'tiny' : null]).filter((x) => x[1] && !(x[0] === 0 && x[1] === 'big' && 'cosuvwxz'.includes(w[0]))); const [at, how] = pick(rng, spots);   // a big c at the start is only a capital, as in a name const c = w[at];
+  // One letter is too big or too little. A big c, o or s at the start is never asked, since it is only a capital, as in a name.
+  'qvr5-line-size': (rng) => { const w = pick(rng, QVR5_WORDS.filter((x) => /[acemnorsuvwxzbdh]/.test(x))); const spots = [...w].map((c, i) => [i, 'acemnorsuvwxz'.includes(c) ? 'big' : 'bdh'.includes(c) ? 'tiny' : null]).filter((x) => x[1] && !(x[0] === 0 && x[1] === 'big' && 'cosuvwxz'.includes(w[0]))); const [at, how] = pick(rng, spots); const c = w[at];
     return qvr5Ask(rng, { story: `This says ${w}.`, listen: 'Look at each letter.', prompt: 'Which letter is the wrong size?', show: qvr5Lined(`${how}${at}:${w}`), answer: c, key: `wrong size ${w}`, explain: how === 'big' ? `Small ${c} is too big. It should stop at the dashed line.` : `Small ${c} is too little. It should reach the top line.`,
       wrong: [...w].filter((x) => x !== c).map((x) => [x, `Small ${x}`, { small: 'is small and stops at the dashed line, just right.', tall: 'is tall and reaches the top line, just right.', hangs: 'hangs below the bottom line, just right.' }[qvr5Size(x)]]) }); },
   // The two wrong words miss the boxes in different places where they can, so all three boxes have to be read.

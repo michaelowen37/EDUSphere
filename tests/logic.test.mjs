@@ -44760,6 +44760,12 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   const wrong = (ls) => ls.filter((l) => l.show && SHOWS.some(([say, bad]) => say.test(l.say) && bad.test(l.show.name || l.show.show || ''))).map((l) => `${l.id}: ${l.say.slice(0, 40)}`);
   const plants = [['Look at this bike wheel.', { name: 'wheel' }], ['Our class has a green door.', { name: 'door' }], ['The baby is asleep.', { name: 'baby' }], ['Dominic goes fast, and every button is right.', { show: 'at.coat.crooked' }], ['What is a good next try?', { show: 'at.kitten.half' }]].map(([say, show]) => ({ id: 'plant', say, show }));
   ok('grade 1\'s reading, stories and writing lines draw the very thing they say (pass QV; the five faults, planted, caught)', lines.length > 1000 && !wrong(lines).length && wrong(plants).length === plants.length, JSON.stringify(wrong(lines)));
+  // What a page prints never hands over the answer: a reason in "Which letter comes next?" never prints the word being written, and the
+  // printed line "Tap what you hear." (what a device with a voice shows) never holds the word asked for.
+  const spells = (q) => { const word = q.story.match(/writing (\w+)\./)[1]; return Object.values(q.whyNot).some((n) => new RegExp(`\\b${word}\\b`).test(`${n.name} ${n.says || ''} ${JSON.stringify(n)}`)); };
+  const hands = (q) => (q.printed.toLowerCase().match(/[a-z]+/g) || []).some((x) => q.answer === `print:${x}`); const bad = []; let read2 = 0;
+  for (let n = 1; n <= 150; n++) { const q = L.generateQuestion('qvr5-word-next', n); read2 += 1; if (spells(q)) bad.push(`next ${n}`); for (const b of ['qvr8-one-find', 'qvr8-two-find', 'qvr8-three-find']) { const f = L.generateQuestion(b, n); if (f.printed !== 'Tap what you hear.' || hands(f)) bad.push(`${b} ${n}`); } }
+  ok('a reason or a printed line never prints the answer of the two banks a voice asks (pass QV; both planted, caught)', read2 === 150 && !bad.length && spells({ story: 'Somebody is writing fox.', whyNot: { x: { name: 'Small x', says: 'comes at the end of fox.' } } }) && hands({ printed: 'Tap what you hear.', answer: 'print:you' }), bad.slice(0, 5).join(', '));
 })(); }
 // Pass QT's screen read of kindergarten's civics, money, speaking and art lessons (reader SQ2): what a child sees must say what the voice
 // says, big enough to see on a phone. Each check also runs on the fault the read found, planted back, and must catch it.

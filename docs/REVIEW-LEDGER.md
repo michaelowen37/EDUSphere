@@ -2,7 +2,7 @@
 
 Generated 2026-12-28 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1974 items; first pass only (accuracy, punctuation, audio tags): 0 (966 modules with their lessons, stories and question banks, 109 long stories, 4 next long stories, 164 games and 590 Wonder questions). Colons today: 2221 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 2006 items; first pass only (accuracy, punctuation, audio tags): 0 (995 modules with their lessons, stories and question banks, 109 long stories, 4 next long stories, 165 games and 590 Wonder questions). Colons today: 2221 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -487,8 +487,22 @@ Reviewed to the full standard so far: 285 of 1974 items; first pass only (accura
 |  | 1 | Stories and Books | A Try Can Teach You (`problem-and-fix`) | 0 | none |  | qvs1-fix-after, qvs1-fix-told, qvs1-fix-next, qvs1-fix-row, qvs1-fix-done |
 |  | 1 | Stories and Books | Why Did They Do It? (`why-they-did-it`) | 0 | none |  | qvs1-why-clue, qvs1-why-which, qvs1-why-sure, qvs1-like-twice, qvs1-like-again |
 |  | 1 | Stories and Books | What Kind of Book Is It? (`guess-check-change`) | 0 | none |  | qvs1-book-kind, qvs1-book-has, qvs1-book-cover, qvs1-book-page, qvs1-book-true, qvs1-book-guess |
+|  | 1 | Stories and Books | One Question in Your Pocket (`read-with-a-question`) | 0 | none |  | qvs3-ask-did, qvs3-ask-which, qvs3-ask-open, qvs3-ask-pick, qvs3-ask-stay |
+|  | 1 | Stories and Books | Words for Your Ears and Nose (`see-it-in-your-mind`) | 0 | none |  | qvs3-mind-part, qvs3-mind-word, qvs3-mind-add, qvs3-mind-mood, qvs3-mind-swap |
+|  | 1 | Stories and Books | A Bird That Swims (`which-kind-of`) | 0 | none |  | qvs4-kind-riddle, qvs4-kind-what, qvs4-kind-same, qvs4-kind-every, qvs4-kind-word |
+|  | 1 | Stories and Books | Nearly the Same Words (`nearly-the-same-words`) | 0 | none |  | qvs3-near-step, qvs3-near-mean, qvs3-near-way, qvs3-near-fit, qvs3-near-two |
+|  | 1 | Stories and Books | A Link That Helps (`books-remind-me`) | 0 | none |  | qvs3-link-kind, qvs3-link-big, qvs3-link-guess, qvs3-link-say, qvs3-link-part |
 |  | 1 | Stories and Books | Two Stories, One Lesson (`what-it-teaches`) | 0 | none |  | qvs1-teach-both, qvs1-teach-same, qvs1-teach-topic, qvs1-teach-still, qvs1-teach-like |
+|  | 1 | Stories and Books | Old Tales in New Clothes (`once-upon-a-time`) | 0 | none |  | qvs2-old-dress, qvs2-old-big, qvs2-old-third, qvs2-old-land, qvs2-old-says |
+|  | 1 | Stories and Books | The Other Side of the Story (`who-tells-it`) | 0 | none |  | qvs2-tell-who, qvs2-tell-turn, qvs2-tell-only, qvs2-tell-change, qvs2-tell-same |
+|  | 1 | Stories and Books | What the Stage Tells You (`plays`) | 0 | none |  | qvs2-play-set, qvs2-play-script, qvs2-play-voice, qvs2-play-show, qvs2-play-cast |
+|  | 1 | Stories and Books | What Poets Play With (`poems`) | 0 | none |  | qvs2-poem-back, qvs2-poem-new, qvs2-poem-fits, qvs2-poem-end, qvs2-poem-play |
+|  | 1 | Stories and Books | Does the Reason Fit? (`it-wants-you-to`) | 0 | none |  | qvs4-ask-want, qvs4-ask-reason, qvs4-ask-should, qvs4-ask-side, qvs4-ask-still |
+|  | 1 | Stories and Books | What Holds It Up? (`what-its-mostly-about`) | 0 | none |  | qvs4-big-main, qvs4-big-hold, qvs4-big-loose, qvs4-big-title, qvs4-big-all |
+|  | 1 | Stories and Books | What the Picture Cannot Say (`labels-and-captions`) | 0 | none |  | qvs4-part-told, qvs4-part-caption, qvs4-part-head, qvs4-part-help, qvs4-part-chart |
 |  | 1 | Stories and Books | Go Right to It (`parts-that-help-you-find`) | 0 | none |  | qvr9-pf-page, qvr9-pf-in, qvr9-pf-where, qvr9-pf-mean, qvr9-pf-abc, qvr9-pf-on |
+|  | 1 | Stories and Books | Put the Page in Order (`in-order-or-all-about`) | 0 | none |  | qvs4-time-next, qvs4-time-mix, qvs4-time-first, qvs4-time-page, qvs4-time-right |
+|  | 1 | Stories and Books | Two Books Know More (`two-books-one-topic`) | 0 | none |  | qvs4-two-new, qvs4-two-need, qvs4-two-from, qvs4-two-agree, qvs4-two-tap |
 | yes (KV, full standard: 19 TAC 112.3 (Adopted 2021) read in full; the old plan cited "1.8C", words in no published text, and the 2021 grade 1 standard has no Sun and Moon expectation (Texas teaches them in grade 2, 2.9A), so the lesson is cited to 1.5A (patterns) and NGSS 1-ESS1-1 and 1-ESS1-2; a nine-line script where there were four: east to west every day, low in the morning and high at midday, the Earth turning, the moon from a thin curve to half to full and back in about a month, the moon sometimes up by day, stars in the same patterns, long summer days and short winter days, never look straight at the sun; the bank grew from six different questions to twenty, every explanation with its reason; the story already matched) | 1 | Sky, water and living things | Patterns in the sky (`sun-moon-patterns`) | 1 | The same place every day (S362) | 0 | s1-when-sun, s1-pattern-next, s1-tap-sky-time, s1-sun-where, s1-moon-shape, s1-predict-sun, s1-sun-high, s1-daylight, s1-stars, s1-look-sun |
 | yes (KV, full standard: cited to the 2021 codes 1.6B, 1.8A and 1.8B in place of the 2010 "1.5B"; the script says ice is frozen water, heat melts it and cold freezes it, boiling makes steam and steam cools back into drops, a puddle dries into the air, melted butter and candle wax harden again, and a cooked egg or a baked cake never goes back; the questions predict what heat or cold will do and which changes can be undone; the bank grew from five different questions to eighteen; the story already matched) | 1 | Sky, water and living things | Water changes (`water-changes`) | 0 | Ice, water, ice (S365) | 0 | s1-heat-or-cold, s1-tap-hot, s1-tap-cold, s1-what-happens-ice, s1-predict-heat, s1-undo, s1-uses-heat, s1-same-water |
 | yes (KV, full standard: cited to the 2021 codes 1.12A and 1.13A in place of the 2010 "1.9A", and to NGSS 1-LS1-1 for the copying of animal parts; the script says every animal needs food, water, air and a safe place to live, that living things grow and make young while a toy dog does not, which body parts a fish, a bird and a dog use (fins and gills, wings and a beak and feathers, legs and fur and teeth), where each lives, and that a helmet copies a shell and a coat copies fur; the bank grew from five different questions to twenty-two; the story already matched) | 1 | Sky, water and living things | What animals need (`animal-needs`) | 0 | What the puppy needed (S368) | 0 | s1-where-it-lives, s1-tap-home, s1-need-or-not, s1-body-part, s1-tap-part-animal, s1-copy-animal, s1-living-needs |
@@ -503,6 +517,21 @@ Reviewed to the full standard so far: 285 of 1974 items; first pass only (accura
 |  | 1 | Writing Sentences and Stories | Naming words (`naming-words`) | 0 | none |  | qvw1-name-kind, qvw1-name-find, qvw1-name-own, qvw1-name-more, qvw1-name-whose |
 |  | 1 | Writing Sentences and Stories | Doing words (`doing-words`) | 0 | none |  | qvw1-do-who, qvw1-do-when, qvw1-do-day, qvw1-do-past, qvw1-do-find, qvw1-do-two |
 |  | 1 | Writing Sentences and Stories | Words that tell more (`telling-more-words`) | 0 | none |  | qvw1-tell-which, qvw1-tell-find, qvw1-tell-an, qvw1-tell-same, qvw1-tell-about |
+|  | 1 | Writing Sentences and Stories | When and where words (`when-and-where-words`) | 0 | none |  | qvw2-when-tells, qvw2-when-line, qvw2-when-order, qvw2-when-day, qvw2-when-way, qvw2-when-mix |
+|  | 1 | Writing Sentences and Stories | Words for names (`words-for-names`) | 0 | none |  | qvw2-name-who, qvw2-name-tell, qvw2-name-short, qvw2-name-two, qvw2-name-yes, qvw2-name-all |
+|  | 1 | Writing Sentences and Stories | Fix the sentence (`fix-the-sentence`) | 0 | none |  | qvw2-fix-mark, qvw2-fix-stop, qvw2-fix-spell, qvw2-fix-many, qvw2-fix-what, qvw2-fix-done |
+|  | 1 | Writing Sentences and Stories | From an idea to a plan (`from-idea-to-plan`) | 0 | none |  | qvw3-plan-list, qvw3-plan-small, qvw3-plan-note, qvw3-plan-where, qvw3-plan-gap |
+|  | 1 | Writing Sentences and Stories | A detail that helps (`say-more`) | 0 | none |  | qvw3-more-join, qvw3-more-end, qvw3-more-ask, qvw3-more-see, qvw3-more-where, qvw3-more-fit |
+|  | 1 | Writing Sentences and Stories | My true story (`my-true-story`) | 0 | none |  | qvw3-mine-start, qvw3-mine-end, qvw3-mine-later, qvw3-mine-feel, qvw3-mine-who, qvw3-mine-rhyme |
+|  | 1 | Writing Sentences and Stories | How-to pages that work (`teach-somebody`) | 0 | none |  | qvw3-teach-need, qvw3-teach-gap, qvw3-teach-reader, qvw3-teach-line, qvw3-teach-title |
+|  | 1 | Writing Sentences and Stories | What I think (`what-i-think`) | 0 | none |  | qvw4-think-check, qvw4-think-reason, qvw4-think-page, qvw4-think-end, qvw4-think-part |
+|  | 1 | Writing Sentences and Stories | Thank-you letter (`thank-you-letter`) | 0 | none |  | qvw4-note-ring, qvw4-note-gone, qvw4-note-next, qvw4-note-line, qvw4-note-date, qvw4-note-body |
+|  | 1 | Writing Sentences and Stories | Ask and look (`ask-and-look`) | 0 | none |  | qvw4-ask-best, qvw4-ask-fits, qvw4-ask-book, qvw4-ask-page, qvw4-ask-who, qvw4-ask-now |
+|  | 1 | Writing Sentences and Stories | Tell what you found (`tell-what-you-found`) | 0 | none |  | qvw4-tell-own, qvw4-tell-use, qvw4-tell-way, qvw4-tell-cover, qvw4-tell-ask |
+|  | 1 | Talking and Listening | Ask for the Missing Part (`ask-to-know-more`) | 0 | none |  | qvt1-ask-end, qvt1-ask-told, qvt1-ask-part, qvt1-ask-split, qvt1-ask-enough |
+|  | 1 | Talking and Listening | Say It So I Can Do It (`give-the-steps`) | 0 | none |  | qvt1-steps-make, qvt1-steps-clear, qvt1-steps-gone, qvt1-steps-trade, qvt1-steps-same |
+|  | 1 | Talking and Listening | Make the Talk Grow (`add-to-the-talk`) | 0 | none |  | qvt1-talk-add, qvt1-talk-whose, qvt1-talk-kind, qvt1-talk-signs, qvt1-talk-next |
+|  | 1 | Talking and Listening | You Two Should Meet! (`meet-and-tell`) | 0 | none |  | qvt1-meet-share, qvt1-meet-gave, qvt1-meet-order, qvt1-meet-feel, qvt1-meet-need |
 |  | 2 | Numbers to 1,000 | Hundreds, tens and ones (`hundreds-tens-ones`) | 4 | Stacks of pennies (S386) | 2 | g2-place-value, g2-expanded, g2-digit-means, g2-build-3digit, g2-hundred-more |
 |  | 2 | Numbers to 1,000 | Adding two-digit numbers (`adding-with-regrouping`) | 6 | Bundles of stickers (S389) | 0 | g2-add, g2-add-story, g2-add-carry-ones, g2-add-missing, g2-add-three |
 |  | 2 | Numbers to 1,000 | Subtracting two-digit numbers (`subtracting-with-regrouping`) | 7 | Borrow a ten (S392) | 1 | g2-sub, g2-sub-story, g2-sub-borrow-ones, g2-sub-check, g2-sub-compare |
@@ -1007,6 +1036,7 @@ Reviewed to the full standard so far: 285 of 1974 items; first pass only (accura
 | no | 1 | Our community | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 1 | Beat, high, low, loud, soft | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 1 | Writing Sentences and Stories | none yet (program item L1 in docs/EARMARKS.md) | |
+| no | 1 | Talking and Listening | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 2 | Numbers to 1,000 | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 2 | Reading longer words and stories | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 2 | Writing sentences | none yet (program item L1 in docs/EARMARKS.md) | |
@@ -1139,6 +1169,7 @@ Reviewed to the full standard so far: 285 of 1974 items; first pass only (accura
 | no | 1 | Our community | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 1 | Beat, high, low, loud, soft | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 1 | Writing Sentences and Stories | none yet (program item L9 in docs/EARMARKS.md) | |
+| no | 1 | Talking and Listening | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Numbers to 1,000 | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Reading longer words and stories | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Writing sentences | none yet (program item L9 in docs/EARMARKS.md) | |
@@ -1258,6 +1289,7 @@ Reviewed to the full standard so far: 285 of 1974 items; first pass only (accura
 |  | Boat (`dots-boat`) | dots | writing-2 |
 |  | More Pairs (`pairs-more`) | pairs | science-2 |
 | yes (MJ, the refined standard read again through the accuracy, lesson, story and flow, and Wonder, game and picture checks and a second read: red and blue boxes with a light wash, its tile red and blue, shapes 48 across or 13 percent of a narrow board, a right drop says its color, a wrong drop wobbles with a still clay ring. Earlier: MB: Red and Blue moved to Very First Steps, whose Red and Blue lesson says its rule word for word; its spoken instructions name the colors.) | Red and Blue (`sort-color`) | sort | very-first-steps-pk3 |
+|  | Which Way Around (`turn-speech-1`) | turn | speech-1 |
 |  | Naming or Doing (`buckets-writing-1`) | buckets | writing-1 |
 |  | How a Story Goes (`order-stories-1`) | order | stories-1 |
 |  | Little Word Pairs (`pairs-writing-k`) | pairs | writing-k |

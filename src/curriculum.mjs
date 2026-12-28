@@ -1702,9 +1702,9 @@ export const CURRICULUM = [
     ],
   },
   {
-    grade: '1', subject: 'Reading', status: 'planned',
-    // The map prints the source, so how it was read stays here (pass MS, round one's screen check): read in full in pass KU; the codes
-    // not yet taught are earmark E8 in docs/EARMARKS.md.
+    grade: '1', subject: 'Reading', status: 'ready',
+    // The map prints the source, so how it was read stays here (pass MS, round one's screen check): read in full in pass KU; every code
+    // has its lesson since pass QV, and what a lesson leaves out waits in docs/EARMARKS.md (E8 names the rows).
     source: 'Texas Essential Knowledge and Skills, Grade 1 English Language Arts and Reading (19 TAC §110.3, Adopted 2017); Common Core Grade 1 Reading: Foundational Skills, Literature and Language',
     standards: [
       { framework: 'TEKS', code: '1.2A.iii', text: 'Distinguishing between long and short vowel sounds in one-syllable words.', moduleIds: ['silent-e', 'open-vowels'] },
@@ -1816,14 +1816,12 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'RL.1.5', text: 'Explain major differences between books that tell stories and books that give information, drawing on a wide reading of a range of text types.', moduleIds: ['guess-check-change'] },
       { framework: 'CCSS', code: 'RL.1.6', text: 'Identify who is telling the story at various points in a text.', moduleIds: ['who-tells-it'] },
       { framework: 'CCSS', code: 'RL.1.9', text: 'Compare and contrast the adventures and experiences of characters in stories.', moduleIds: ['books-remind-me'] },
-      { framework: 'CCSS', code: 'RI.1.1', text: 'Ask and answer questions about key details in a text.', moduleIds: ['read-with-a-question'] },
+      { framework: 'CCSS', code: 'RI.1.1', text: 'Ask and answer questions about key details in a text.', moduleIds: ['read-with-a-question', 'what-its-mostly-about'] },
       { framework: 'CCSS', code: 'RI.1.4', text: 'Ask and answer questions to help determine or clarify the meaning of words and phrases in a text.', moduleIds: ['nearly-the-same-words'] },
       { framework: 'CCSS', code: 'L.1.4.A', text: 'Use sentence-level context as a clue to the meaning of a word or phrase.', moduleIds: ['nearly-the-same-words'] },
       { framework: 'CCSS', code: 'L.1.5.D', text: 'Distinguish shades of meaning among verbs differing in manner (e.g., look, peek, glance, stare, glare, scowl) and adjectives differing in intensity (e.g., large, gigantic) by defining or choosing them or by acting out the meanings.', moduleIds: ['nearly-the-same-words'] },
-      { framework: 'CCSS', code: 'RI.1.1', text: 'Ask and answer questions about key details in a text.', moduleIds: ['what-its-mostly-about'] },
       { framework: 'CCSS', code: 'RI.1.2', text: 'Identify the main topic and retell key details of a text.', moduleIds: ['what-its-mostly-about'] },
       { framework: 'CCSS', code: 'RI.1.3', text: 'Describe the connection between two individuals, events, ideas, or pieces of information in a text.', moduleIds: ['in-order-or-all-about'] },
-      { framework: 'CCSS', code: 'RI.1.5', text: 'Know and use various text features (e.g., headings, tables of contents, glossaries, electronic menus, icons) to locate key facts or information in a text.', moduleIds: ['labels-and-captions'] },
       { framework: 'CCSS', code: 'RI.1.6', text: 'Distinguish between information provided by pictures or other illustrations and information provided by the words in a text.', moduleIds: ['labels-and-captions'] },
       { framework: 'CCSS', code: 'RI.1.7', text: 'Use the illustrations and details in a text to describe its key ideas.', moduleIds: ['labels-and-captions'] },
       { framework: 'CCSS', code: 'RI.1.8', text: 'Identify the reasons an author gives to support points in a text.', moduleIds: ['it-wants-you-to'] },
@@ -1847,7 +1845,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'L.1.2.A', text: 'Capitalize dates and names of people.', moduleIds: ['naming-words', 'thank-you-letter'] },
       { framework: 'CCSS', code: 'L.1.2.D', text: 'Use conventional spelling for words with common spelling patterns and for frequently occurring irregular words.', moduleIds: ['fix-the-sentence'] },
       { framework: 'CCSS', code: 'L.1.2.E', text: 'Spell untaught words phonetically, drawing on phonemic awareness and spelling conventions.', moduleIds: ['spell-it-in-order'] },
-      { framework: 'CCSS', code: 'RI.1.5', text: 'Know and use various text features (e.g., headings, tables of contents, glossaries, electronic menus, icons) to locate key facts or information in a text.', moduleIds: ['parts-that-help-you-find'] },
+      { framework: 'CCSS', code: 'RI.1.5', text: 'Know and use various text features (e.g., headings, tables of contents, glossaries, electronic menus, icons) to locate key facts or information in a text.', moduleIds: ['labels-and-captions', 'parts-that-help-you-find'] },
       { framework: 'CCSS', code: 'L.1.2.B', text: 'Use end punctuation for sentences.', moduleIds: ['fix-the-sentence'] },
       { framework: 'CCSS', code: 'L.1.2.C', text: 'Use commas in dates and to separate single words in a series.', moduleIds: ['thank-you-letter'] },
       { framework: 'CCSS', code: 'W.1.1', text: 'Write opinion pieces in which they introduce the topic or name the book they are writing about, state an opinion, supply a reason for the opinion, and provide some sense of closure.', moduleIds: ['what-i-think'] },

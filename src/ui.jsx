@@ -519,8 +519,8 @@ function QVR5Letter({ it, ink, w = 8 }) {
 // page with its number at the bottom. Its words are real words to read, taken from show by qvr9Read, and ring lays a gold band under one row, the row the
 // lesson is reading. Each page is white paper with a gray edge in both themes, as the app's other book pages are, so its ink is always dark.
 function QVR9Page({ show, ring = null }) {
-  const page = qvr9Read(show); if (!page) return null; const { kind, rows } = page; const ink = '#24291F'; const soft = '#5C6770'; const list = kind === 'contents' || kind === 'glossary';
-  const H = list ? 48 + rows.length * 29 : kind === 'dictionary' ? 104 : 150; const X = kind === 'number' ? 90 : 4; const W = 300 - 2 * X;
+  const page = qvr9Read(show); if (!page) return null; const { kind, rows } = page; const ink = '#24291F'; const soft = '#5C6770'; const list = kind === 'contents' || kind === 'glossary'; const step = kind === 'glossary' ? 43 : 29;   // a meaning stands under its word, large enough to read on a phone
+  const H = list ? 48 + rows.length * step : kind === 'dictionary' ? 104 : 150; const X = kind === 'number' ? 90 : 4; const W = 300 - 2 * X;
   const word = (x, y, s, size, more = {}) => <text x={x} y={y} fontSize={size} fill={ink} fontFamily={FONT} {...more}>{s}</text>;
   // Words that spell nothing, as the app's other drawn pages have: gray lines, two or three to a row.
   const bars = (ys, from, to) => ys.map((y, i) => <path key={y} d={`M${from} ${y} H${from + (to - from) * (i % 2 ? 0.3 : 0.42)} M${from + (to - from) * (i % 2 ? 0.38 : 0.5)} ${y} H${to - (i % 2 ? 0 : 14)}`} fill="none" stroke="#B4BDB8" strokeWidth="4" strokeLinecap="round" />);
@@ -528,9 +528,9 @@ function QVR9Page({ show, ring = null }) {
     <svg data-finder={show} viewBox={`0 0 300 ${H}`} role="img" aria-label={qvr9PageSaid(show)} style={{ width: '100%', maxWidth: 300, height: 'auto', display: 'block', margin: '0 auto' }}>
       <rect x={X} y="3" width={W} height={H - 6} rx="4" fill="#FFFDF5" stroke="#6F7A76" strokeWidth="2.5" />
       {list && <g>{word(150, 27, kind === 'contents' ? 'Contents' : 'Glossary', 18, { textAnchor: 'middle', fontWeight: 700 })}<path d="M18 36 H282" stroke="#9AA39E" strokeWidth="1.5" /></g>}
-      {list && rows.map(([a, b], i) => { const y = 59 + i * 29; return <g key={a}>{ring === i && <rect x="11" y={y - 19} width="278" height="27" rx="5" fill="#FBE7A6" stroke="#94741A" strokeWidth="1.5" />}
+      {list && rows.map(([a, b], i) => { const y = 59 + i * step; return <g key={a}>{ring === i && <rect x="11" y={y - 19} width="278" height={step - 2} rx="5" fill="#FBE7A6" stroke="#94741A" strokeWidth="1.5" />}
         {word(20, y, a, kind === 'contents' ? 20 : 18, { fontWeight: kind === 'contents' ? 500 : 700 })}
-        {kind === 'contents' ? <g><path d="M108 55 H244" transform={`translate(0 ${y - 59})`} stroke={soft} strokeWidth="2" strokeDasharray="0.1 8" strokeLinecap="round" />{word(278, y, b, 20, { textAnchor: 'end', fontWeight: 600 })}</g> : word(74, y, b, 14)}</g>; })}
+        {kind === 'contents' ? <g><path d="M108 55 H244" transform={`translate(0 ${y - 59})`} stroke={soft} strokeWidth="2" strokeDasharray="0.1 8" strokeLinecap="round" />{word(278, y, b, 20, { textAnchor: 'end', fontWeight: 600 })}</g> : word(34, y + 18, b, 16)}</g>; })}
       {kind === 'dictionary' && <g>{word(18, 31, rows[0][0], 22, { fontWeight: 700 })}{word(282, 31, rows[1][0], 22, { fontWeight: 700, textAnchor: 'end' })}<path d="M18 42 H282" stroke="#9AA39E" strokeWidth="1.5" />{bars([58, 73, 88], 20, 136)}{bars([58, 73, 88], 164, 280)}</g>}
       {kind === 'number' && <g><rect x="106" y="16" width="88" height="46" rx="3" fill="#CFEAF7" /><ellipse cx="146" cy="44" rx="17" ry="10" fill="#F2C14E" stroke="#94741A" strokeWidth="2" /><circle cx="131" cy="33" r="8" fill="#F2C14E" stroke="#94741A" strokeWidth="2" /><path d="M124 32 L115 35 L124 37 Z" fill="#E8833A" stroke="#9A4A14" strokeWidth="1.5" strokeLinejoin="round" />{bars([76, 90, 104], 108, 192)}{word(150, 136, rows[0][0], 22, { textAnchor: 'middle', fontWeight: 700 })}</g>}
     </svg>

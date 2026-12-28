@@ -17521,6 +17521,9 @@ export const COLOR_PAGES = {
   'in-order-or-all-about': ['D553', 'A bear pinning blank cards on a string between two trees, the sun coming up behind a hill on one side, the moon and stars on the other side, an owl on a branch and a hen on a fence, drawn as an outline to color'],
   'two-books-one-topic': ['D554', 'An owl on a branch with an open book under each wing, a mouse with a flashlight below, a pond with ice melting at its edge, and a big full moon, drawn as an outline to color'],
   'which-kind-of': ['D555', 'Two big hoops lying on the grass that cross in the middle, a duck where they cross, a robin in one hoop, a fish in a round bowl in the other, flowers and tall grass all around, drawn as an outline to color'],
+  'when-and-where-words': ['D552', 'A frog jumping over a hollow log and a cat walking around it, a pond with lily pads, a small bus on a road behind and rain clouds in one corner of the sky, drawn as an outline to color'],
+  'words-for-names': ['D553', 'A bear in a big hat handing a kite to two ducks by a garden gate, a drum on the grass, a box of balls and a tree with a swing, drawn as an outline to color'],
+  'fix-the-sentence': ['D574', 'A dog at a desk looking at a sheet of paper through a magnifying glass, a cup of pencils, a lamp, a stack of three books and a cat asleep on the rug below, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -88239,6 +88239,86 @@ export const WONDER = [
     closing: 'What did you find out this week? Who did you show, or will you keep it?',
   },
   // End of pass QU (writer WR3), Wonder questions.
+  // Pass QV (writer WC), for Three letters together: the lesson's letters T, C and H work together and say just one sound. This asks where one voice
+  // goes when many sing, and no answer is the right one. Each voice has a point of its own: a voice is still there, and a finger over one ear proves it
+  // (a closed ear makes your own voice louder inside your head); two voices make a sound that neither makes alone; someone who loves you can always
+  // find your voice; and one voice matters more in a small group than in a big one. Cares: Dad, Mom, Grandmother and Grandpa are each beside the child. Its lesson: three-letter-teams.
+  {
+    id: 'w-early-my-voice-in-the-song',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'Three letters can work together to say just one sound. When you sing with other people, where does your own voice go?',
+    options: ['It is still there', 'It joins the big sound', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad had me press one ear shut while we all sang. My own voice got louder inside. Technically, it never left.' },
+      { voice: 'An artist says', says: 'Mom and I hummed two notes at once. A new sound shimmered between us. I think it belonged to us both.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sang beside me at church. She said she could always find my voice. I believe every voice is heard.' },
+      { voice: 'A skeptic says', says: 'Grandpa dared me to only move my lips. Nobody noticed! I think one voice matters more in a small group.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Our whole family sang on my grandmother\'s birthday, and I wanted to know where my voice went. First I stopped singing in the middle of the song. The song went on without me, and I could not hear any hole in it. Then my dad showed me something to try. He told me to press one finger over one ear and to sing again. All at once my own voice got louder inside my head. Technically, my voice had been there the whole time. It had only been hard to pick out among nine others. I tried it with each ear, one after the other, and it worked both times.' },
+      { voice: 'An artist', says: 'My mom and I hummed in the car while we waited for the rain to stop. She held one low note, and I held a higher one. Something happened in the air between us. There was a third sound, a kind of shimmer, that was not hers and not mine. When I stopped humming, the shimmer stopped too. When she stopped, it was gone again. I think my voice did not go anywhere when we sang together. It helped to make something that neither of us could make alone. To me it felt like mixing blue paint with yellow and watching green come up.' },
+      { voice: 'A grandparent of faith', says: 'On Sundays everyone sang together at our church, and I stood beside my grandmother. There were so many voices that I could not hear my own. I asked her whether my singing even counted. She bent down and told me that she could always find my voice in the crowd. She said that she knew it the way she knew my step on the stairs. That made me stand a little taller, and I sang the next song with my whole heart. I believe every voice is heard by someone who loves it. My grandmother thanked me for my song that night, as if I had sung it alone.' },
+      { voice: 'A skeptic', says: 'My grandpa and I sang in a big group at a picnic, and I had a doubt. I did not think that my one voice changed anything. So he dared me to test it, and I only moved my lips for a whole song. Nobody noticed, and the song sounded just the same to me. Then we tried it at home, where only three of us were singing. This time my grandpa heard the gap at once, and he poked me in the ribs. I think one voice matters more when the group is small. In a big crowd it may matter only to the one who is singing.' },
+    ],
+    closing: 'Sing or hum with a grown-up. Can you still hear your own voice?',
+  },
+  // Pass QV (writer WC), for The letter r changes a vowel: the lesson's letter r stands right after a vowel and changes its sound. This asks whether
+  // the person beside you changes you, and no answer is the right one. Each voice has a point of its own: a habit can be caught and counted, and it
+  // fades when the neighbor leaves; a color looks different beside each neighbor and is still the same color (yellow on blue looks bright and warm, and
+  // on red paler and a little green); calm can be shared without a word; and some parts of a person do not move at all. Cares: Mom counts and helps
+  // with the paper, Grandmother sits beside her in the storm, and the uncle is at the supper table. Its lesson: r-changes-it.
+  {
+    id: 'w-early-the-one-beside-you',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'The letter r changes the vowel beside it. Does the person beside you change you, too?',
+    options: ['Yes, a little', 'No, I stay me', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My cousin hummed all day. By supper, Mom counted me humming four times. Technically, I caught it like a yawn.' },
+      { voice: 'An artist says', says: 'Mom laid my yellow paper on blue, then on red. It looked different each time. I think neighbors change how we look.' },
+      { voice: 'A grandparent of faith says', says: 'Thunder scared me. Grandmother sat beside me, calm and slow. Soon I was calm too. I believe her peace was a gift.' },
+      { voice: 'A skeptic says', says: 'Uncle laughed at everything, and I laughed more beside him. I still did not like beets. I think part of me stays put.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My cousin stayed with us for a week, and he hummed all day long. I told my mom that it did not bother me and that I never hummed. She smiled and said that we should count. That afternoon she made a mark on paper every time I hummed. By supper there were four marks, and I had not noticed one of them. Technically, I had caught the humming the way people catch a yawn. The next week my cousin went home, and we counted again. There was one mark on the first day and none after that. I had changed beside him, and I changed back when he left.' },
+      { voice: 'An artist', says: 'I cut a square of yellow paper, and my mom helped me try something with it. First we laid it on a big sheet of blue. The yellow looked bright and warm, like a window at night. Then we laid the very same square on a sheet of red. Now it looked paler, and a little bit green. I had not changed the square at all, and only its neighbor was new. I think people are like that yellow square. I felt loud beside my quiet friend and quiet beside my loud one. I was the same girl both times, and I still looked different.' },
+      { voice: 'A grandparent of faith', says: 'Thunder frightened me when I was small, and one night a big storm came. I ran to my grandmother, who was folding towels at the table. She did not tell me to be brave. She only moved over and let me sit close beside her. Her hands kept working, slow and steady, and her breathing was slow too. After a while my own breathing slowed down to match hers. The thunder was just as loud, and I was not so afraid. I believe her peace was a gift that she shared without a word. I thanked her in the morning, and she said that I had helped with the towels.' },
+      { voice: 'A skeptic', says: 'My uncle laughed at nearly everything, and I laughed more when I sat beside him. So I wondered whether a person beside me could change all of me. I made a test of it at supper. My uncle loved beets, and I did not like them at all. I sat right beside him for a whole week of suppers. I laughed at his jokes every single night. I still did not like the beets, not even a little. I think the people beside me change some parts of me and leave other parts alone. My uncle said that the beets were his, then, and he took them.' },
+    ],
+    closing: 'Who sits beside you most days? Do you two do anything the same way?',
+  },
+  // Pass QV (writer WC), for Sounds that slide: the lesson ends on a silly line to read and see in your mind, a cow on a cloud. This asks whether
+  // everybody sees the same cow, and no answer is the right one. Each voice has a point of its own: two drawings of one line can be laid side by side
+  // and their differences counted; a picture in the mind keeps growing while you look at it; one telling hands out a picture to each listener, a gift
+  // made new each time; and some of the picture has to match, or words would not work. Cares: Dad, Mom, Grandmother and Grandpa are each beside the child. Its lesson: oi-ou.
+  {
+    id: 'w-early-the-cow-in-your-mind',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'Read a silly line, like a cow on a cloud, and you see it in your mind. Does everybody see the same cow?',
+    options: ['Yes, the same cow', 'No, each cow is new', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My sister and I each drew a toad on a loaf. Dad counted six differences. We had read the same five words.' },
+      { voice: 'An artist says', says: 'I shut my eyes to see my cow. Mom waited. A bell came, then a pink sky. My picture kept growing.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother told stories in the dark. My sister and I each saw our own fox. I believe she gave two gifts with one telling.' },
+      { voice: 'A skeptic says', says: 'Grandpa asked where my cow was. On top, I said. His was too. I think some of the picture has to match.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My sister and I read the same silly line in a book, a toad on a loaf. I was sure that we both saw the same thing. Our dad gave each of us a sheet of paper and told us to draw it. We were not allowed to peek at each other. Then we put the two drawings side by side and counted. My toad was green, and her toad was brown with spots. My loaf was sliced, and hers was whole. We found six things that were different. We had both read the very same five words. I learned that day to ask what someone else sees.' },
+      { voice: 'An artist', says: 'I read about a cow on a cloud, and my mom told me to shut my eyes. At first I saw only a cow and a cloud, plain as a stamp. I kept looking, and my mom waited beside me. Then a bell showed up on a blue ribbon around the neck of my cow. After that the sky behind her turned pink, the way it does before supper. Her tail began to swish, and the cloud sagged a little under her. The longer I looked, the more there was to see. I think the picture in my mind was never finished. I painted her that afternoon, and I ran out of room.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother told us stories after the lamp was out. My sister and I shared one big bed, and there were no pictures to look at. In the morning we talked about the fox in her story. My fox was small and red, and my sister\'s fox was tall and gray. We asked our grandmother which fox was the right one. She laughed and said that she had been given one story and had handed out two. I believe that the pictures in our minds are a gift, made new for each of us. I thanked her for my fox, and my sister thanked her for hers.' },
+      { voice: 'A skeptic', says: 'I heard that everybody sees a different picture, and I did not quite believe it. So I asked my grandpa about his cow on a cloud. His cow was black and white, and mine was brown. That part was different, just as people said. Then he asked me where my cow was. I told him that she was on top of the cloud, and his was on top too. Neither of us had put her under it or beside it. I think some of the picture has to match, or words would not work at all. The rest was ours to make up, and I wondered how much.' },
+    ],
+    closing: 'Think of a hen on a fridge. What color is your hen? Ask a grown-up about theirs.',
+  },
+  // End of pass QV (writer WC), Wonder questions for reading-1.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

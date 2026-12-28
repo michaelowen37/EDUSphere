@@ -8059,7 +8059,7 @@ function STORIES1_MODULES() { return [
         { say: 'You want to know what the brakes do. Which heading do you look under? How They Stop! You do not have to read the whole page. You go right to that part.', show: { kind: 'folio', show: 'head.truck' } },
         { say: 'And this is a chart. This chart shows the birds we saw. It has a row for ducks, a row for robins and a row for hens. Each dot is one bird.', show: { kind: 'folio', show: 'chart.birds.5.2.3' } },
         { say: 'Did we see more ducks than robins? Yes! The duck row has five dots, and the robin row has two. You can see it right away on the chart.', show: { kind: 'folio', show: 'chart.birds.5.2.3' } },
-        { say: 'So which part of the page helps the most? That depends on what you want. To find the part about baby whales, look for a heading.', show: { kind: 'folio', show: 'part.heading' } },
+        { say: 'So which part of the page helps the most? That depends on what you want. To find the part about what dogs eat, look for a heading.', show: { kind: 'folio', show: 'part.heading' } },
         { say: 'To know who is in the picture, look for the caption.', show: { kind: 'folio', show: 'part.caption' } },
         { say: 'To see which of five dogs is the fastest, look for a chart. The rows let you compare.', show: { kind: 'folio', show: 'part.chart' } },
         { say: 'Somebody picked each of those parts to help you. When you pick up a pencil and make a page, you can use them, too.', show: { kind: 'icon', name: 'pencil' } },

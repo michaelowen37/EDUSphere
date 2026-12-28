@@ -7065,12 +7065,12 @@ function GRADE1_WRITING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11A in part (plan a first draft by generating ideas for writing such as by drawing and brainstorming; this lesson teaches listing ideas, picking one and planning it in a few words, and leaves out drawing and the child\'s own list, which the last line hands to a grown-up) and 1.11B.i in part (organizing with structure; this lesson has the child choose what goes at the beginning, in the middle and at the end, and leaves out developing the draft itself), and with Common Core W.1.5 in part (this lesson teaches keeping to one topic before writing, and leaves out answering real friends).'],
     generators: ['qvw3-plan-list', 'qvw3-plan-small', 'qvw3-plan-note', 'qvw3-plan-where', 'qvw3-plan-gap'],
   },
-  // Say more (pass QV, engineer W3). Kindergarten answered where, when and who. The one new thing: each joining word makes a promise about what comes next
+  // A detail that helps (pass QV, engineer W3). Kindergarten answered where, when and who. The one new thing: each joining word makes a promise about what comes next
   // (and one more thing, but a surprise, because a reason), and a detail earns its place when it shows something and belongs to this story.
   {
     id: 'say-more',
     order: 8,
-    title: 'Say more',
+    title: 'A detail that helps',
     tagline: 'Add what a reader wants, and join it with and, but or because',
     requires: ['from-idea-to-plan'],
     requiresWhy: { 'from-idea-to-plan': 'You go back and add to a story, and From an idea to a plan is where you start one.' },
@@ -7111,7 +7111,7 @@ function GRADE1_WRITING_MODULES() { return [
     title: 'My true story',
     tagline: 'Start it, show how it felt, and know when it is over',
     requires: ['say-more'],
-    requiresWhy: { 'say-more': 'You choose lines that show things, as Say more does.' },
+    requiresWhy: { 'say-more': 'You choose lines that show things, as A detail that helps does.' },
     lesson: {
       paragraphs: [
         'A story about you says I, me and my. Start by telling when it was and who was there, so a reader can come along with you.',
@@ -7142,12 +7142,12 @@ function GRADE1_WRITING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.12A in part (dictate or compose literary texts, including personal narratives and poetry; this lesson teaches how a personal narrative starts, moves on, shows a feeling and ends, and how two last lines rhyme, and leaves out dictating or composing the child\'s own story, which the last line hands to a grown-up, and other poems), and with Common Core W.1.3 in part (this lesson teaches the order of events, words that tell how much time went by, details that show a feeling and an end, all by choosing, and leaves out the child\'s own writing).'],
     generators: ['qvw3-mine-start', 'qvw3-mine-end', 'qvw3-mine-later', 'qvw3-mine-feel', 'qvw3-mine-who', 'qvw3-mine-rhyme'],
   },
-  // Teach somebody how (pass QV, engineer W3). Kindergarten put steps in order, and traded two to see if the page still worked. The one new thing: the page
+  // How-to pages that work (pass QV, engineer W3). Kindergarten put steps in order, and traded two to see if the page still worked. The one new thing: the page
   // has to work with nobody there to help, so it lists what you need, answers a reader's question before it is asked, and is tested by doing only what it says.
   {
     id: 'teach-somebody',
     order: 10,
-    title: 'Teach somebody how',
+    title: 'How-to pages that work',
     tagline: 'A page that works even when you are not there',
     requires: ['doing-words'],
     requiresWhy: { 'doing-words': 'A step starts with a verb, which Doing words teaches.' },
@@ -7485,8 +7485,13 @@ function SPEECH1_MODULES() { return [
   },
 ]; }
 
-// Grade 1's Stories and Books (pass QV): the lessons of the course stories-1. The first four are engineer S1's, each fed by its own table of short
+// Grade 1's Stories and Books (pass QV): the lessons of the course stories-1. Four are engineer S1's (A Try Can Teach You, Why Did They Do It?, What Kind of Book Is It? and Two Stories, One Lesson), each fed by its own table of short
 // spoken stories (QVS1_FIX, QVS1_WHY, QVS1_TEACH and QVS1_BOOKS). A story is heard and never read, so no reading lesson has to come first.
+// The rest, in the course's own order (joiner JV6):
+// Old tales, tellers, plays and poems (pass QV, engineer S2): four lessons, each fed by its own table (QVS2_TALES, QVS2_TELL, QVS2_PLACES and
+// QVS2_POEMS, with their sisters). A tale, a play and a poem are heard here and never read, so no reading lesson has to come first.
+// Engineer S3's four lessons (pass QV), fed by the tables QVS3_ASK to QVS3_TWO: a question kept in mind, words for the senses, links, and near words.
+// True pages, signs and words that sort (pass QV, engineer S4): six lessons, each asked from its own tables (the QVS4_ ones). They name no child.
 function STORIES1_MODULES() { return [
   {
     id: 'problem-and-fix',
@@ -7594,7 +7599,6 @@ function STORIES1_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.6C in part (make and correct or confirm predictions using text features, characteristics of genre, and structures with adult assistance; this lesson has the child predict from a title, a cover and the kind of book, and correct a guess with what a page said, by choosing, and leaves out predictions in the child\'s own words), and with Common Core RL.1.5 in part (explain major differences between books that tell stories and books that give information, drawing on a wide reading of a range of text types; this lesson has the child choose what a made-up story, a true book, a how-to book and a book of poems each have, and leaves out the child\'s own explaining and the wide reading). That each kind of book looks one way here is this lesson\'s drawing, not a rule of real covers.'],
     generators: ['qvs1-book-kind', 'qvs1-book-has', 'qvs1-book-cover', 'qvs1-book-page', 'qvs1-book-true', 'qvs1-book-guess'],
   },
-  // Engineer S3's four lessons (pass QV), fed by the tables QVS3_ASK to QVS3_TWO: a question kept in mind, words for the senses, links, and near words.
   {
     id: 'read-with-a-question',
     order: 4,
@@ -7804,8 +7808,6 @@ function STORIES1_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.8A in part (discuss topics and determine theme using text evidence with adult assistance; this lesson has the child tell the topic from the theme, choose the theme two stories share and the part that shows it, and leaves out hearing the child discuss them), and with Common Core RL.1.2 in part (retell stories, including key details, and demonstrate understanding of their central message or lesson; this lesson teaches the lesson of a story, and leaves out retelling). The Lion and the Mouse, The Ant and the Grasshopper and The Dog and Its Reflection are fables of Aesop, told here in our own words; the other stories are ours.'],
     generators: ['qvs1-teach-both', 'qvs1-teach-same', 'qvs1-teach-topic', 'qvs1-teach-still', 'qvs1-teach-like'],
   },
-  // Old tales, tellers, plays and poems (pass QV, engineer S2): four lessons, each fed by its own table (QVS2_TALES, QVS2_TELL, QVS2_PLACES and
-  // QVS2_POEMS, with their sisters). A tale, a play and a poem are heard here and never read, so no reading lesson has to come first.
   {
     id: 'once-upon-a-time',
     order: 10,
@@ -7951,7 +7953,6 @@ function STORIES1_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.9B in part (discuss rhyme, rhythm, repetition, and alliteration in a variety of poems; this lesson has the child choose the line that comes back, the word that changed, the line whose first sound fits and the word that rhymes, and leaves out rhythm, which kindergarten\'s Poems You Can Tap To teaches, and hearing the child discuss them). Hickory, Dickory, Dock and Peter Piper are old rhymes; the other poems are ours.'],
     generators: ['qvs2-poem-back', 'qvs2-poem-new', 'qvs2-poem-fits', 'qvs2-poem-end', 'qvs2-poem-play'],
   },
-  // ---- True pages, signs and words that sort (pass QV, engineer S4): six lessons, each asked from its own tables (the QVS4_ ones). They name no child.
   {
     id: 'it-wants-you-to',
     order: 14,
@@ -8163,7 +8164,6 @@ function STORIES1_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.6H (synthesize information to create new understanding with adult assistance) and 1.9F (recognize characteristics of multimodal and digital texts), and with Common Core RI.1.9 in part (identify basic similarities in and differences between two texts on the same topic (e.g., in illustrations, descriptions, or procedures); this lesson has the child tell what each of two books said and whether both can be right, and leaves out their pictures and their steps).'],
     generators: ['qvs4-two-new', 'qvs4-two-need', 'qvs4-two-from', 'qvs4-two-agree', 'qvs4-two-tap'],
   },
-  // ---- End of engineer S4's six lessons.
 ]; }
 
 // Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
@@ -76190,7 +76190,7 @@ Object.assign(GENERATORS, {
   },
 });
 
-// ---- Planning, adding, telling and teaching (pass QV, engineer W3: From an idea to a plan, Say more, My true story, and Teach somebody how). In
+// ---- Planning, adding, telling and teaching (pass QV, engineer W3: From an idea to a plan, A detail that helps, My true story, and How-to pages that work). In
 // plain terms: every question of the four lessons is made from the tables below, so its answer and its reasons cannot disagree with its words, and all
 // of it is heard. QVW3_DAYS holds fourteen little true stories, each about one time. idea is the story in one line; like, a thing to say about it where
 // nothing happens; note, the words that bring it back; at, how it began, two things in the middle, and how it turned out; after, what came when the
@@ -76256,7 +76256,7 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Say more. The three joining words: and adds one more thing, but gets us ready for a surprise, and because tells why. Each row is the first part
+// A detail that helps. The three joining words: and adds one more thing, but gets us ready for a surprise, and because tells why. Each row is the first part
 // and the next part.
 export const QVW3_JOIN = {
   And: [['I have a red crayon', 'a blue one'], ['We packed a sandwich', 'an apple'], ['I put on one sock', 'one shoe'], ['We saw a cow', 'a little calf'], ['I drew a tree', 'a house'], ['My sister has a pen', 'a pencil'], ['We need a pot', 'a lid']],
@@ -76399,7 +76399,7 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Teach somebody how. Nine jobs a child can do: what the page is called, what you need, its steps, two lines of somebody's story about it (did), and
+// How-to pages that work. Nine jobs a child can do: what the page is called, what you need, its steps, two lines of somebody's story about it (did), and
 // gone, each step that can be left out with the later step nobody can do without it. No stove, no blade, nothing small to swallow.
 export const QVW3_JOBS = {
   crown: { how: 'Make a Paper Crown', day: 'Made a Paper Crown', need: ['Paper', 'Tape', 'Crayons'], steps: ['Fold the paper into a long strip.', 'Draw bright jewels on the strip with crayons.', 'Wrap the strip around your head.', 'Tape the two ends together.'], did: ['I folded some paper into a long strip.', 'I taped it, and I wore it all day.'], gone: [[0, 1], [2, 3]] },
@@ -76571,7 +76571,7 @@ Object.assign(GENERATORS, {
   // A letter with a part left out, and what its reader has to ask.
   'qvw4-note-gone': (rng) => {
     const k = pick(rng, Object.keys(QVW4_LETTERS)); const p = pick(rng, QVW4_PARTS); const l = QVW4_LETTERS[k];
-    return qucAsk(rng, { story: `${l.to} asks, ${qvw4Low(QVW4_JOBS[p][2])}`, prompt: 'What is missing from the letter?', heard: true, show: qvw4Pic(`let.${k}.no${p}`, 215), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
+    return qucAsk(rng, { story: `${l.to} asks, ${qvw4Low(QVW4_JOBS[p][2])}`, prompt: 'What is missing?', heard: true, show: qvw4Pic(`let.${k}.no${p}`, 185), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
   },
   // A letter not finished yet: which part comes next?
   'qvw4-note-next': (rng) => {

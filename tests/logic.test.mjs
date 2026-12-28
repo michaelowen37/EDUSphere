@@ -42997,7 +42997,7 @@ const qvs4tFault = (g, q) => { const words = [q.story || '', q.prompt, ...q.choi
     for (const c of want.codes) if (!says(c) || !cite.includes(`${c} in part (${says(c)}; this lesson`)) bad.push(`${mod}: ${c} is not in its own words`);
     for (const c of [...want.codes, ...want.cc]) if (!cite.includes(c) || !plan.some((r) => r.code === c && r.moduleIds.includes(mod))) bad.push(`${mod}: ${c} is not cited, or not in the plan`);
     if (!M.lesson.pictures.some((p) => p.serial === want.paint) || !(COLOR_PAGES[mod] || []).includes(want.page)) bad.push(`${mod}: its painting or its page`); }
-  ok('From an idea to a plan, Say more, My true story and Teach somebody how: every question has one right answer by its words alone, with a reason for each wrong tap that keeps the answer (600 seeds a bank)', bad.length === 0, bad.join(' | '));
+  ok('From an idea to a plan, A detail that helps, My true story and How-to pages that work: every question has one right answer by its words alone, with a reason for each wrong tap that keeps the answer (600 seeds a bank)', bad.length === 0, bad.join(' | '));
   const ids = Object.keys(pools); const short = ids.filter((g) => pools[g] < 16); ok(`the twenty-two banks hold enough questions (the fewest ${Math.min(...Object.values(pools))})`, ids.length === 22 && short.length === 0, JSON.stringify(pools));
   // What a child who only knows a trick would get: the place, the longest or the shortest choice, the last thing said, a word of the question again, and the same tile.
   const words = (t) => new Set(low(t).split(/[^a-z]+/).filter((w) => w.length > 3)); const most = (q, f) => { const v = q.choices.map(f); const top = Math.max(...v); return v.filter((x) => x === top).length === 1 ? q.choices[v.indexOf(top)] : null; };

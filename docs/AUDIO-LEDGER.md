@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35742 clips, 4,111,884 characters in all; the longest clip is 608 characters and the longest whole story 3,662, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35742 clips, 4,111,969 characters in all; the longest clip is 608 characters and the longest whole story 3,670, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31183 | 3,095,831 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31183 | 3,095,916 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 31436 | 3,127,531 |
+| Pre-K to grade 2 | 31436 | 3,127,616 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -2483,7 +2483,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5107-1: [cheerful] The whole family was coming for supper, and Yusuf had the long table to set. [calmly] Six chairs stood on one side, and six faced them from the other.
 - S5107-2: [confidently] Every chair had a twin, so Yusuf did not count. [in a bright, proud voice] Six and six is twelve, he said, and he set out twelve plates.
-- S5107-3: [surprised] Then the doorbell rang. Aunt Nina had brought a friend with a red accordion. [warmly] Mom squeezed one more chair in at the end of one side.
+- S5107-3: [surprised] Then the doorbell rang. Aunt Samira had brought a friend with a red accordion. [warmly] Mom squeezed one more chair in at the end of one side.
 - S5107-4: [uncertain] Now there were six chairs on one side and seven on the other. [slowly] Yusuf began to count every chair from one, and the cousins kept sitting down and getting up.
 - S5107-5: [pause] [curious] Yusuf stopped at the new chair, the only one with no twin. [in a bright, proud voice] I know six and six, he said. Six and seven is right next door, so it is one more. Thirteen!
 - S5107-6: [delighted] Yusuf set the thirteenth plate without counting anything. [playfully] The man in the chair with no twin played his accordion until the soup came.
@@ -2491,33 +2491,33 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Library Day (S5112, add-to-subtract)
 
-- S5112-1: [calmly] It was library day, and Petra had thirteen books to take back. [worried] She piled them up by the door, and there were only nine.
-- S5112-2: [uncertain] How many were still hiding in the house? [slowly] Petra started to count back nine steps from thirteen, and she got mixed up on the way down.
+- S5112-1: [calmly] It was library day, and Morwenna had thirteen books to take back. [worried] She piled them up by the door, and there were only nine.
+- S5112-2: [uncertain] How many were still hiding in the house? [slowly] Morwenna started to count back nine steps from thirteen, and she got mixed up on the way down.
 - S5112-3: [pause] [curious] So she asked it another way. [in a low, thoughtful voice] Nine and what number make thirteen? she said. Ten, eleven, twelve, thirteen. Four books are hiding!
-- S5112-4: [eagerly] So Petra hunted in every single room of the house. One book was under her bed, one was behind the couch, and one was in the laundry basket.
-- S5112-5: [calmly] Petra put them on the pile and checked. [in a low, thoughtful voice] Nine and three make twelve, she said, not thirteen. One book is still out there.
-- S5112-6: [delighted] She found it in the kitchen, where Mom was reading it with her feet up. [in a warm, laughing voice] It is about dinosaurs, said Mom, and I am not done! [warmly] Petra waited two more pages, and then nine and four made thirteen.
+- S5112-4: [eagerly] So Morwenna hunted in every single room of the house. One book was under her bed, one was behind the couch, and one was in the laundry basket.
+- S5112-5: [calmly] Morwenna put them on the pile and checked. [in a low, thoughtful voice] Nine and three make twelve, she said, not thirteen. One book is still out there.
+- S5112-6: [delighted] She found it in the kitchen, where Mom was reading it with her feet up. [in a warm, laughing voice] It is about dinosaurs, said Mom, and I am not done! [warmly] Morwenna waited two more pages, and then nine and four made thirteen.
 - S5112-7: [slowly, warmly] A whole and its two parts belong together. So when you take away, ask it as adding. Adding is a good way to check, too.
 
 ### Under the Blue Bowl (S5117, the-missing-number)
 
 - S5117-1: [cheerful] Mom had baked eleven little lemon cakes for the party next door. [calmly] Eight sat on the big plate, and the rest were under a blue bowl, saved for Grandpa.
-- S5117-2: [in a calm, kind voice] No peeking until Grandpa comes, said Mom. [curious] But Ximena wanted to know how many cakes were hiding under there.
-- S5117-3: [eagerly] Ximena saw an eight and an eleven, so she added them. [in a quick, bubbly voice] Nineteen cakes for Grandpa! she said.
-- S5117-4: [pause] [thoughtfully] Then she put her number in to check it. Eight cakes and nineteen more would be far more than eleven. [in a quick, bubbly voice] Eleven is the whole already, said Ximena.
+- S5117-2: [in a calm, kind voice] No peeking until Grandpa comes, said Mom. [curious] But Araceli wanted to know how many cakes were hiding under there.
+- S5117-3: [eagerly] Araceli saw an eight and an eleven, so she added them. [in a quick, bubbly voice] Nineteen cakes for Grandpa! she said.
+- S5117-4: [pause] [thoughtfully] Then she put her number in to check it. Eight cakes and nineteen more would be far more than eleven. [in a quick, bubbly voice] Eleven is the whole already, said Araceli.
 - S5117-5: [carefully] So she started at eight and counted on to eleven. Nine, ten, eleven. [in a quick, bubbly voice] Three are hiding, she said, and she checked again. Eight and three make eleven!
 - S5117-6: [warmly] At last Grandpa came, and he lifted the blue bowl. [surprised] Only two cakes sat under it. [playfully] Everybody turned to look at her little brother Zain, who had yellow crumbs on his chin.
-- S5117-7: [in a quick, bubbly voice] My number was right, said Ximena. Somebody changed the cakes!
+- S5117-7: [in a quick, bubbly voice] My number was right, said Araceli. Somebody changed the cakes!
 - S5117-8: [slowly, warmly] Both sides have to be the same. Always put your number in and check.
 
 ### Apples for the Pie (S5122, three-numbers)
 
-- S5122-1: [cheerful] Grandpa's pie needed fifteen apples, so everybody picked from the little tree in the yard. [calmly] Vikram picked seven, his sister Uma picked five, and Grandpa picked three.
+- S5122-1: [cheerful] Grandpa's pie needed fifteen apples, so everybody picked from the little tree in the yard. [calmly] Vikram picked seven, his sister Parvati picked five, and Grandpa picked three.
 - S5122-2: [uncertain] Was that enough for a pie? [carefully] Vikram tried to add all three numbers at once, and they tangled up in his head.
 - S5122-3: [in a gruff, kind voice] You can add only two at a time, said Grandpa. [calmly] So Vikram began with seven and five, and he ran out of fingers.
-- S5122-4: [pause] [curious] Then he looked at the three heaps again. [in a clear, eager voice] Seven and three make ten! he said. [calmly] He pushed his heap and Grandpa's together, and he skipped right over Uma's.
-- S5122-5: [in a small, firm voice] You skipped me, said Uma, and she folded her arms. [in a clear, eager voice] It is fair, Vikram told her, because I can add in any order. No apple came, and no apple left.
-- S5122-6: [warmly] Vikram added her five last, and ten and five made fifteen, just enough for the pie. Uma thought it over. [in a small, firm voice] Last is the best place, she said, [gently] and she carried her five apples in all by herself.
+- S5122-4: [pause] [curious] Then he looked at the three heaps again. [in a clear, eager voice] Seven and three make ten! he said. [calmly] He pushed his heap and Grandpa's together, and he skipped right over Parvati's.
+- S5122-5: [in a small, firm voice] You skipped me, said Parvati, and she folded her arms. [in a clear, eager voice] It is fair, Vikram told her, because I can add in any order. No apple came, and no apple left.
+- S5122-6: [warmly] Vikram added her five last, and ten and five made fifteen, just enough for the pie. Parvati thought it over. [in a small, firm voice] Last is the best place, she said, [gently] and she carried her five apples in all by herself.
 - S5122-7: [slowly, warmly] You can add only two at a time. Look for two that make ten, because you can add in any order.
 
 ### Being Fair to Bruno (S5127, how-many-more-1)
@@ -2592,12 +2592,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Two jobs on the fridge (S5197, three-letter-teams)
 
-- S5197-1: [cheerfully] Dad left a list on the fridge with two jobs on it. Ruben wanted to read it by himself, so Dad went on fixing the sink.
-- S5197-2: [thoughtful] The first job had a hard word before the socks. Ruben said a sound for every letter, and it ended tuh, cuh, huh. That was no word.
-- S5197-3: [in a husky, cheerful voice] Wait, said Ruben. Those last three letters are a team, and they say just the chair sound. Match! [calmly] He matched every sock.
-- S5197-4: [calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Ruben, and he skipped them. [in a husky, cheerful voice] Rub the tub, said Ruben.
+- S5197-1: [cheerfully] Dad left a list on the fridge with two jobs on it. Leandro wanted to read it by himself, so Dad went on fixing the sink.
+- S5197-2: [thoughtful] The first job had a hard word before the socks. Leandro said a sound for every letter, and it ended tuh, cuh, huh. That was no word.
+- S5197-3: [in a husky, cheerful voice] Wait, said Leandro. Those last three letters are a team, and they say just the chair sound. Match! [calmly] He matched every sock.
+- S5197-4: [calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Leandro, and he skipped them. [in a husky, cheerful voice] Rub the tub, said Leandro.
 - S5197-5: [playfully] So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. [amused] Dad looked in and asked if the tub felt better.
-- S5197-6: [pause] [curious] Ruben ran back and looked hard at the long word. [in a husky, cheerful voice] These three each keep a sound, said Ruben. Sss, cuh, rrr. Scrub! [calmly] Out came the brush, and the tub got a real bath.
+- S5197-6: [pause] [curious] Leandro ran back and looked hard at the long word. [in a husky, cheerful voice] These three each keep a sound, said Leandro. Sss, cuh, rrr. Scrub! [calmly] Out came the brush, and the tub got a real bath.
 - S5197-7: [slowly, warmly] Three letters side by side are not always a team. Say all three, or scrub turns into rub.
 
 ### What is a be? (S5202, open-vowels)
@@ -2622,12 +2622,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The last line in the tent (S5212, oa-ow-igh)
 
-- S5212-1: [softly] Three cousins lay in a tent in the yard, with Uncle Rafa on the porch. They had one flashlight, and all three wanted it, so all three held it.
+- S5212-1: [softly] Three cousins lay in a tent in the yard, with Uncle Basilio on the porch. They had one flashlight, and all three wanted it, so all three held it.
 - S5212-2: [calmly] Diego read the story aloud, and its last line had two words. The first was good. [thoughtful] The second had five letters, and nobody knew it.
 - S5212-3: [in a quick, whispery voice] Let us each take a letter, said Diego. [calmly] He said nnn and the igloo sound, Luz said guh, Paco said huh, and Diego said tuh. It sounded like a sneeze.
 - S5212-4: [pause] [curious] Diego looked at their three hands, wrapped around one flashlight. [in a quick, whispery voice] Three hands make one light, said Diego. What if these three letters make one sound?
 - S5212-5: [in a quick, whispery voice] The letter I comes first, so let us say its name, said Diego. [calmly] All three said it together, like one voice. Nnn, eye, tuh. Night! [delighted] The last line said good night.
-- S5212-6: [warmly] Just then Uncle Rafa called those same two words from the porch. [in a quick, whispery voice] Good night, Diego called back. [flashlight clicking] [softly] With a click, three thumbs pushed one button, and the light went out.
+- S5212-6: [warmly] Just then Uncle Basilio called those same two words from the porch. [in a quick, whispery voice] Good night, Diego called back. [flashlight clicking] [softly] With a click, three thumbs pushed one button, and the light went out.
 - S5212-7: [slowly, warmly] The letters I, G and H work together, and they make just one sound. Five letters, and only three sounds!
 
 ### The longest sound (S5217, oi-ou)
@@ -2723,12 +2723,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### One word only (S5237, one-or-more)
 
 - S5237-1: [cheerful] Grandpa was off to the market with his basket, and he had a game. [in a slow, teasing voice] Write me one word, said Grandpa, and I will bring back what it says. One word only!
-- S5237-2: [eager] Dhruv wanted peaches, a whole heap of them. He wrote peach three times on the paper. [in a slow, teasing voice] That is three words, said Grandpa, and he handed it back.
-- S5237-3: [pause] [thoughtful] Dhruv chewed the end of his pencil. How could one word ask for more than one peach?
-- S5237-4: [excited] Then he had it. He needed an ending! [in a quick, proud voice] Peach ends with the chair sound, said Dhruv, so it takes E and S.
+- S5237-2: [eager] Suresh wanted peaches, a whole heap of them. He wrote peach three times on the paper. [in a slow, teasing voice] That is three words, said Grandpa, and he handed it back.
+- S5237-3: [pause] [thoughtful] Suresh chewed the end of his pencil. How could one word ask for more than one peach?
+- S5237-4: [excited] Then he had it. He needed an ending! [in a quick, proud voice] Peach ends with the chair sound, said Suresh, so it takes E and S.
 - S5237-5: [in a quick, proud voice] Peaches, he read. One word, and it means more than one! [calmly] Grandpa read it to the very end and set off.
-- S5237-6: [curious] Later, Grandpa put a paper bag on the table. Dhruv looked inside and counted. Two peaches! [in a slow, teasing voice] Two is more than one, said Grandpa. You never said how many.
-- S5237-7: [warmly] Dhruv had pictured a heap, and Grandpa had pictured two. They ate one peach each.
+- S5237-6: [curious] Later, Grandpa put a paper bag on the table. Suresh looked inside and counted. Two peaches! [in a slow, teasing voice] Two is more than one, said Grandpa. You never said how many.
+- S5237-7: [warmly] Suresh had pictured a heap, and Grandpa had pictured two. They ate one peach each.
 - S5237-8: [slowly, warmly] The letter S at the end of a word can mean more than one. Read to the very end, because one small letter changes the picture in your mind.
 
 ### The board at the garden gate (S5242, now-or-done)
@@ -2754,13 +2754,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The card that promised cake (S5252, quick-words-1)
 
-- S5252-1: [warmly] Lachlan made a birthday card for his big sister Bronwyn, and inside it he wrote the nicest thing he could think of.
-- S5252-2: [cheerful] Bronwyn read the card out loud at breakfast. [in a bright, bouncy voice] I like you more, then cake, she read. Oh good, where is the cake?
+- S5252-1: [warmly] Lachlan made a birthday card for his big sister Severine, and inside it he wrote the nicest thing he could think of.
+- S5252-2: [cheerful] Severine read the card out loud at breakfast. [in a bright, bouncy voice] I like you more, then cake, she read. Oh good, where is the cake?
 - S5252-3: [worried] Lachlan had not made a cake, and he could not think why she asked. He looked at his card, and every word looked right to him.
 - S5252-4: [pause] [carefully] So he read his line again slowly, and he looked at every letter. One small word was not the word he wanted.
 - S5252-5: [in a small, serious voice] I wrote then, said Lachlan, and then tells what comes next. I wanted than! Than puts two things side by side, you and cake.
-- S5252-6: [calmly] Only one letter was different. He rubbed out the E and wrote an A. [in a bright, bouncy voice] More than cake, read Bronwyn from the card, [warmly] and she hugged him hard.
-- S5252-7: [delighted] Just then Dad came in with a birthday cake. [in a bright, bouncy voice] More than cake, said Bronwyn, and then cake!
+- S5252-6: [calmly] Only one letter was different. He rubbed out the E and wrote an A. [in a bright, bouncy voice] More than cake, read Severine from the card, [warmly] and she hugged him hard.
+- S5252-7: [delighted] Just then Dad came in with a birthday cake. [in a bright, bouncy voice] More than cake, said Severine, and then cake!
 - S5252-8: [slowly, warmly] Than puts two things side by side, and then tells what comes next. Only one letter is different, so look at every one.
 
 ### The book with the hearts (S5257, quick-words-2)
@@ -5068,12 +5068,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The night the wind burped (S5307, see-it-in-your-mind)
 
-- S5307-1: [calmly] The lights went out at Grandma's house with a click. [softly] Kenji and his cousin Ulla sat on the sofa in the dark.
+- S5307-1: [calmly] The lights went out at Grandma's house with a click. [softly] Haruto and his cousin Ulla sat on the sofa in the dark.
 - S5307-2: [in a small, breathy voice] The wind is howling at the window, whispered Ulla, and the stairs are creaking. [calmly] She pulled the blanket up to her nose.
-- S5307-3: [in a bright, steady voice] There is nothing to be scared of, said Kenji. [calmly] It did not help one bit, and Ulla only held on to his sleeve.
-- S5307-4: [curious] Then Kenji sniffed, and something smelled like butter. [calmly] From the kitchen came a pop, pop, pop, where Grandma stood at the stove with her flashlight.
-- S5307-5: [pause] [in a bright, steady voice] Listen, said Kenji. The wind is humming a soft song at the window. Rain is tapping on the roof, popcorn is popping, and we are under one big, warm blanket.
-- S5307-6: [in a small, breathy voice] But it is the same wind, said Ulla. [in a bright, steady voice] Same wind, same window, said Kenji, and I only traded the words. [in a small, breathy voice] Then the wind burped at the window, said Ulla. [delighted] They were still laughing when Grandma came in with the bowl.
+- S5307-3: [in a bright, steady voice] There is nothing to be scared of, said Haruto. [calmly] It did not help one bit, and Ulla only held on to his sleeve.
+- S5307-4: [curious] Then Haruto sniffed, and something smelled like butter. [calmly] From the kitchen came a pop, pop, pop, where Grandma stood at the stove with her flashlight.
+- S5307-5: [pause] [in a bright, steady voice] Listen, said Haruto. The wind is humming a soft song at the window. Rain is tapping on the roof, popcorn is popping, and we are under one big, warm blanket.
+- S5307-6: [in a small, breathy voice] But it is the same wind, said Ulla. [in a bright, steady voice] Same wind, same window, said Haruto, and I only traded the words. [in a small, breathy voice] Then the wind burped at the window, said Ulla. [delighted] They were still laughing when Grandma came in with the bowl.
 - S5307-7: [slowly, warmly] Same wind, same window. A writer can pick words for your ears and your nose. Words can give you a feeling, too.
 
 ### Which page for the penguin? (S5312, which-kind-of)
@@ -5348,10 +5348,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5447-1: [warmly] At the campfire, everybody had to tell one true thing. [calmly] Lucienne had copied hers from her frog book, word for word.
 - S5447-2: [calmly] But it was dark all around Dad's fire, and she could not read her own page. She would have to say it out loud, in her own words.
-- S5447-3: [in a bright, clear voice] A frog needs to stay nice and dry, said Lucienne. [calmly] The words were new, and they were all hers. Her cousin Bram nodded.
+- S5447-3: [in a bright, clear voice] A frog needs to stay nice and dry, said Lucienne. [calmly] The words were new, and they were all hers. Her cousin Anatole nodded.
 - S5447-4: [a frog croaking far away] [curious] Down the hill, something went croak, and then came a splash.
 - S5447-5: [pause] [surprised] Lucienne sat up straight. [in a bright, clear voice] Wait, said Lucienne. Those were my own words, but they are not still true. The frogs are down in the wet!
-- S5447-6: [in a bright, clear voice] It is not good for a frog to dry out, said Lucienne. [in a husky, eager voice] So where should we look for one? asked Bram. [in a bright, clear voice] By the pond! said Lucienne.
+- S5447-6: [in a bright, clear voice] It is not good for a frog to dry out, said Lucienne. [in a husky, eager voice] So where should we look for one? asked Anatole. [in a bright, clear voice] By the pond! said Lucienne.
 - S5447-7: [warmly] In the morning, Dad walked them down to the pond. Two green frogs sat in the mud at the edge, wet and shining.
 - S5447-8: [slowly, warmly] When you tell what you found, check two things. Are they my own words? Is it still true? When both are a yes, you are ready.
 

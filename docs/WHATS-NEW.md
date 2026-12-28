@@ -9,12 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
-## December 26, 2026 (kindergarten made new from end to end, with two new courses on stories and writing)
+## December 28, 2026 (kindergarten made new from end to end, with two new courses on stories and writing)
 
 - Kindergarten is finished. Every course a kindergartner opens is new or written again, from washing hands to beat and sound, and there are one hundred sixty-two lessons in all. Children follow a germ and stop it, find Texas on a globe, vote in class and run a little juice stand. When a child taps a wrong answer, the voice says why that one does not fit. A child who passed an older lesson still has it.
 - Two new reading courses are open, and both are free. In Stories and True Books, children find the trouble in a story and how it gets fixed, look for the part that proves it, and tap along to the beat of a poem. In Say It, Draw It, Write It, they plan a story in pictures, add a little more, and check a sentence before they say that it is done. You can assign them today.
 - There is a new note for you beside four courses, such as Taking care of me. It says which lesson teaches about body safety, and that a public school in Texas may need a parent's permission in writing first. We also fixed something that was not right: finishing fourth grade health can no longer open the course on human sexuality by itself. Only you can assign that one.
-- Thirty-one of kindergarten's newest lessons are still waiting for their short stories, and those are coming soon. The lessons and their questions work without them, so there is no need to wait.
+- Every kindergarten lesson has a short story of its own now, and thirty-one of them are new. When a child finishes one of the two new reading courses, a longer story opens, about a missing last page or a friend who is moving away. We also mended twenty lessons in first grade that said something not quite right, such as naming a shape by its corners alone.
 
 ## December 25, 2026 (kindergarten letters and kindergarten science made new)
 

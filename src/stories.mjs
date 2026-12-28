@@ -17485,6 +17485,7 @@ export const COLOR_PAGES = {
   'add-to-subtract': ['D522', 'A bear in a scarf lifting a blanket off a pile of toys on a rug, a ball, a toy train and a drum showing, a mouse peeking out from the other side, a lamp, a bookshelf and a round window behind'],
   'the-missing-number': ['D523', 'A fox detective in a checked cap looking under an upside down flowerpot with a magnifying glass, more flowerpots on a garden shelf, a snail on the path, sunflowers and a fence behind'],
   'three-numbers': ['D524', 'A mother hen sitting on a big round nest while three chicks of different sizes snuggle in under her wings, a barn, a wheelbarrow full of hay and tall sunflowers behind'],
+  'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

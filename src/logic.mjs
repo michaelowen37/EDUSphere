@@ -21166,69 +21166,116 @@ function GRADE1_SHAPES_MODULES() { return [
     id: 'solid-shapes-1',
     order: 3,
     title: 'Solids and their faces',
-    tagline: 'Box, cube, tent, can, cone, ball',
+    tagline: 'Count the faces you cannot see',
     requires: ['flat-shapes-1'],
     lesson: {
-      // Full standard from the start (pass KY, TEKS 1.6E): faces, edges and vertices as the formal words, the rectangular
-      // prism with the cube as its special case (the way a square is a special rectangle), the triangular prism with its two
-      // triangle faces and three rectangle faces, the curved solids with their flat faces counted, the real things each is
-      // shaped like, and a solid that keeps its name in any color or size (1.6B). A cone's point is left out of the vertex
-      // counts, since books disagree on whether to count it.
+      // Rebuilt (pass QV, engineer E9, reader G1A's row 3). In plain terms: kindergarten named the solids and asked which ones roll. Here the one new idea
+      // is that a solid has faces and corners nobody can see from the front, and a child can still count them: the picture is seen through, with
+      // the edges in back dotted, or it is taken apart and its faces laid out. Then a cube is a special rectangular prism, and clay shows what
+      // makes a solid new and what does not. A cone's point is never called a vertex or asked about, since books disagree on it.
       prose: true,
-      paragraphs: ['A flat shape lies flat on paper, but a solid shape takes up room, and you can hold it. The flat side of a solid is called a **face**. Where two faces meet there is an **edge**, and where the edges come together there is a **vertex**. A toy block is a cube. A cube has six faces, and every face is a square. It has twelve edges and eight vertices. A cereal box, a book and a brick are each a **rectangular prism**. It has six faces too, each one a rectangle, and eight vertices. A cube is a special rectangular prism, the way a square is a special rectangle, because all six of its faces are squares.', 'A **triangular prism** has two faces that are triangles, one at each end, and three faces that are rectangles. That makes five faces and six vertices. A camping tent and a wedge of cheese have this shape. The faces of a solid are flat shapes, so trace around one face of a cube and you draw a square, and trace around one end of a triangular prism and you draw a triangle.', 'Some solids are round. A ball and a globe are each a **sphere**, round all over, with no flat faces and no vertices. A soup can and a drum are each a **cylinder**, with two flat faces that are circles and one curved surface between them, and no vertices. An ice cream cone and a party hat are each a **cone**, with one flat face, a circle, and a curved surface that comes to a point at the top. A solid keeps its name in any color and any size. A tiny cube and a big cube are both cubes, because each one has six square faces and eight vertices.'],
-      keyIdea: 'A solid is named by its faces and vertices. A rectangular prism has six rectangle faces, and a triangular prism has two triangle faces and three rectangle faces.',
-      example: { kind: 'pair', a: { kind: 'solid', name: 'box' }, b: { kind: 'solid', name: 'prism' }, caption: 'A rectangular prism and a triangular prism. Each one is named by the shape of its faces.' },
-      pictures: [{ serial: 'P81', alt: 'A cereal box beside a rectangular prism', step: 2 }, { serial: 'P82', alt: 'A camping tent beside a triangular prism', step: 4 }],
+      paragraphs: ['A solid takes up room, and you can hold it. A flat side of a solid is called a **face**. From the front you can see just three faces of a cube, but it has six. Count the ones in back too, or take the cube apart and count six squares.', 'An **edge** is where two faces meet, and a **vertex** is a corner, where edges meet. A cube has eight of them. A **rectangular prism**, like a cereal box, has six faces and eight vertices too. A square is a special rectangle, so a cube is a special rectangular prism.', 'A **triangular prism** has two triangle faces and three rectangle faces, so it has five faces and six vertices. A **cylinder** has two circle faces and a curved side. A **cone** has one circle face, and its curved side comes to a point. A **sphere** is round all over, with no flat faces.', 'Paint a clay cube, turn it over or make all of it bigger, and it is still a cube. Slice off a corner, and it has one more face, so it is a new solid.'],
+      keyIdea: 'A solid is named by its faces. Count the faces and the vertices in back too, even when you cannot see them.',
+      example: { kind: 'blox', show: 'x.cube.plain+x.prism.tent', caption: 'A cube and a triangular prism, with the edges in back dotted. The cube has six faces, and the triangular prism has five.' },
+      pictures: [{ serial: 'P81', alt: 'A cereal box beside a rectangular prism', step: 5 }, { serial: 'P82', alt: 'A camping tent beside a triangular prism', step: 8 }],
       script: [
-        { say: 'A flat shape lies flat on paper, but a solid shape takes up room, and you can hold it. A ball is a sphere, round all over, with no flat faces and no vertices.', show: { kind: 'solid', name: 'sphere' } },
-        { say: 'A toy block is a cube. The flat side of a solid is called a face. A cube has six faces, and every face is a square. Where two faces meet there is an edge, and where the edges come together there is a vertex. A cube has eight vertices.', show: { kind: 'solid', name: 'cube' } },
-        { say: 'A cereal box is a rectangular prism. So is a book, and so is a brick. It has six faces too, and each face is a rectangle. It has eight vertices, the same as a cube.', show: { kind: 'solid', name: 'box' } },
-        { say: 'A cube is a special rectangular prism, the way a square is a special rectangle. All six of its faces are squares, and a square is a special rectangle, so a cube is a rectangular prism too.', show: { kind: 'solid', name: 'cube' } },
-        { say: 'A triangular prism has two faces that are triangles, one at each end, and three faces that are rectangles. That makes five faces and six vertices. A camping tent and a wedge of cheese have this shape.', show: { kind: 'solid', name: 'prism' } },
-        { say: 'A soup can is a cylinder, and so is a drum. It has two flat faces, both circles, and one curved surface between them. A cylinder has no vertices.', show: { kind: 'solid', name: 'cylinder' } },
-        { say: 'An ice cream cone is a cone, and so is a party hat. It has one flat face, a circle, and a curved surface that comes to a point at the top.', show: { kind: 'solid', name: 'cone' } },
-        { say: 'The faces of a solid are flat shapes. Trace around one end of a triangular prism and you draw a triangle. Trace around one face of a cube and you draw a square.', show: { kind: 'pair', a: { kind: 'solid', name: 'prism' }, b: { kind: 'shape', name: 'triangle' } } },
-        { say: 'A solid keeps its name in any color and any size. A tiny cube and a big cube are both cubes, because each one has six square faces and eight vertices.', show: { kind: 'solid', name: 'cube' } },
+        { say: 'A solid takes up room, so you can hold it. Its flat sides are called faces. From the front, you can see just three faces of this cube.', show: { kind: 'blox', show: 'o.cube.plain' } },
+        { say: 'But a cube has more than three. Pretend you can see right through it, and the dotted lines show you the edges in back.', show: { kind: 'blox', show: 'x.cube.plain' } },
+        { say: 'How many faces does this solid have? Count the top and the bottom, the front and the back, and the two ends. A cube has six faces!', show: { kind: 'blox', show: 'x.cube.plain' } },
+        { say: 'Now take the cube apart, and lay out all of its faces. You get six squares, and every one is the same size.', show: { kind: 'blox', show: 'f.cube.plain' } },
+        { say: 'An edge is where two faces meet, and a vertex is a corner. How many vertices does this solid have? Four are on the top, and four are on the bottom, so a cube has eight.', show: { kind: 'blox', show: 'v.cube.plain' } },
+        { say: 'This is a rectangular prism, the shape of a cereal box. It has six faces and eight vertices, just like a cube. But most of its faces are long.', show: { kind: 'blox', show: 'x.box.tall' } },
+        { say: 'Is this a rectangular prism? Yes, a cube is one too! A square is a special rectangle, so a cube is a special rectangular prism.', show: { kind: 'blox', show: 'o.cube.plain.b' } },
+        { say: 'Is this a cube? No. Some of its faces are long rectangles, and every face of a cube is a square.', show: { kind: 'blox', show: 'o.box.post.b' } },
+        { say: 'Some tents have this shape, a triangular prism. It has a triangle at each end and three rectangles between them. That makes five faces.', show: { kind: 'blox', show: 'x.prism.tent' } },
+        { say: 'What is this solid called? Stand the tent shape on its end, and it is still a triangular prism.', show: { kind: 'blox', show: 'o.prism.stand' } },
+        { say: 'A cylinder has two faces, and both are circles. Its side is curved, so its side is not a face. It has no vertices, because it has no corners.', show: { kind: 'blox', show: 'x.cylinder.can' } },
+        { say: 'A cone has one face, a circle, and its curved side comes to a point. A sphere is round all over, so it has no faces at all.', show: { kind: 'blox', show: 'o.cone.plain+o.sphere.plain' } },
+        { say: 'Here is every flat face of one solid. Which solid is it? Two are triangles and three are rectangles, so it is the triangular prism.', show: { kind: 'blox', show: 'f.prism.tent+o.prism.tent' } },
+        { say: 'This tent shape has two triangles, but only one of them is laid out here. One face is missing. Which face is it? It must be the other triangle, since four faces are here and the solid has five.', show: { kind: 'blox', show: 'x.prism.tent+f.prism.tent.triangle' } },
+        { say: 'This cube is made of clay. Which change leaves it a cube? Paint it, or turn it over, or make all of it bigger, and it still has six square faces.', show: { kind: 'blox', show: 'o.cube.plain.r+o.cube.turned.b' } },
+        { say: 'Which change makes it a new solid? Stretch the cube to be taller, or slice off a corner. Now the faces are different, so it is not a cube.', show: { kind: 'blox', show: 'o.box.tower.r+o.cut.cube.r' } },
+        { say: 'Now you try with a grown-up. Find a box, and put a sticker on every face. How many stickers did you need?', show: { kind: 'blox', show: 'x.box.flat' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.6E (identify three-dimensional solids, including spheres, cones, cylinders, rectangular prisms (including cubes), and triangular prisms, and describe their attributes using formal geometric language) and 1.6B (distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes that do not define the shape), and Common Core 1.G.A.1 (defining attributes versus non-defining attributes such as color, orientation and overall size; the solids are named as 1.G.A.2 names them, cubes, right rectangular prisms, right circular cones and right circular cylinders, without the formal names its footnote says students need not learn).'],
-    generators: ['so1-name', 'so1-tap', 'so1-faces', 'so1-vertices', 'so1-face-shape', 'so1-real', 'so1-special', 'so1-prism-faces', 'so1-which-solid'],
+    sources: ['Aligned with Texas TEKS 1.6E in part (identify three-dimensional solids, including spheres, cones, cylinders, rectangular prisms (including cubes), and triangular prisms, and describe their attributes using formal geometric language; this lesson teaches naming all six and counting their faces and vertices, and leaves out a child describing a solid out loud in those words) and 1.6B in part (distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes that do not define the shape; this lesson teaches it for three-dimensional figures, and leaves out two-dimensional figures, which Drawing shapes teaches), and Common Core 1.G.A.1 in part (distinguish between defining attributes (e.g., triangles are closed and three-sided) versus non-defining attributes (e.g., color, orientation, overall size); build and draw shapes to possess defining attributes; this lesson teaches both kinds of attributes for solids, and leaves out building and drawing).'],
+    generators: ['qve9-count', 'qve9-count', 'qve9-name', 'qve9-whose', 'qve9-missing', 'qve9-clay', 'qve9-is'],
   },
   {
     id: 'joining-shapes',
     order: 4,
     title: 'Joining shapes',
-    tagline: 'Two triangles make a square',
+    tagline: 'One shape, made many ways',
     requires: ['flat-shapes-1'],
     lesson: {
-      // Full standard from the start (pass KY, TEKS 1.6F): the same pieces make different shapes depending on how they are
-      // joined, and the same target shape can be made in more than one way; the trapezoid is taught here, where the
-      // standard first needs it (two trapezoids make a hexagon). Every figure the questions ask about is drawn in the script.
+      // Rebuilt (pass QV, engineer E9, reader G1A's row 4 and M2). In plain terms: the old questions named what a picture already showed. Here the child
+      // does the joining in the mind: two sides are red and are pushed together, a gap waits for its piece, and one piece is slid and turned until it
+      // fills a shape. The one new idea is that how pieces are joined decides what they make, so the same two triangles make a square or a bigger
+      // triangle, and one hexagon can be made four ways or more. Half circles and quarter circles are new here (Common Core 1.G.A.2).
       prose: true,
-      paragraphs: ['You can join shapes to make a new shape, the way you fit puzzle pieces together. Put two triangles together along their longest sides and they make a square. Join the same two triangles along a short side instead and they make a bigger triangle. The pieces are the same, so the shape they make depends on how you join them. Two long triangles make a rectangle, and two triangles with all their sides the same length, joined bottom to bottom, make a rhombus.', 'Squares join too. Two squares side by side make a rectangle, three squares in a row make a longer rectangle, and four squares make a bigger square, two on top and two underneath. A **trapezoid** has four sides, with two level sides, one long and one short. Three triangles in a row make a trapezoid, six triangles meeting in the middle make a hexagon, and two trapezoids make a hexagon too, one on top of the other.', 'So the same shape can be made in more than one way. A square can be made from two triangles, from four triangles meeting in the middle, or from four small squares. A hexagon can be made from six triangles or from two trapezoids. To see what pieces a shape is made of, look for the seams, the lines where the pieces meet, and count the pieces between them.'],
-      keyIdea: 'Joining shapes makes a new shape, and the same shape can be made in more than one way. Two triangles make a square, and two squares make a rectangle.',
-      example: { kind: 'joined', figure: 'square-2tri', caption: 'Two triangles joined along their longest sides make a square.' },
+      paragraphs: ['You can join shapes to make a new shape. Two triangles pushed together along their longest sides make a square. The same two triangles joined along two short sides make a bigger triangle. The line where pieces meet is a **seam**.', 'A **trapezoid** has four sides, and one long side is across from a short side. Two trapezoids make a hexagon. So do six triangles, and so do three rhombuses, so one shape can be made in more than one way.', 'A circle cut down the middle makes two **half circles**. Cut each half circle in two, and you have four **quarter circles**. A quarter circle has two straight sides and one curved side.', 'To fill a gap, look at its sides. You may need to turn a piece before it fits, the way you turn a puzzle piece. To find the pieces in a shape, look for the seams.'],
+      keyIdea: 'The way you join pieces decides the shape they make, and one shape can be made in more than one way.',
+      example: { kind: 'blox', show: 's.sqtri2+s.sqrect2', caption: 'A square made of two triangles, and a square made of two rectangles.' },
+      pictures: [{ serial: 'P496', alt: 'A girl with short black curls and dark brown skin in a green sweater kneeling by a big paper hexagon on a wooden floor, sliding a yellow paper triangle toward the last gap, her grandmother with gray braids watching from a chair', step: 8 }],
       script: [
-        { say: 'You can join shapes to make a new shape, the way you fit puzzle pieces together. Put two triangles together along their longest sides, and they make a square.', show: { kind: 'joined', figure: 'square-2tri' } },
-        { say: 'Join the same two triangles another way, along a short side, and they make a bigger triangle. The pieces are the same. The shape they make depends on how you join them.', show: { kind: 'joined', figure: 'triangle-2tri' } },
-        { say: 'Two long triangles make a rectangle. The line where the pieces meet is called the seam.', show: { kind: 'joined', figure: 'rect-2tri' } },
-        { say: 'Two triangles with all their sides the same length, joined bottom to bottom, make a rhombus.', show: { kind: 'joined', figure: 'rhombus-2tri' } },
-        { say: 'Two squares side by side make a rectangle.', show: { kind: 'joined', figure: 'rect-2sq' } },
-        { say: 'Three squares in a row make a longer rectangle.', show: { kind: 'joined', figure: 'rect-3sq' } },
-        { say: 'Four squares make a bigger square, two on top and two underneath.', show: { kind: 'joined', figure: 'square-4sq' } },
-        { say: 'This shape is a trapezoid. It has four sides, with two level sides, one long and one short. Three triangles in a row make a trapezoid.', show: { kind: 'joined', figure: 'trapezoid-3tri' } },
-        { say: 'Six triangles make a hexagon, all meeting in the middle.', show: { kind: 'joined', figure: 'hexagon-6tri' } },
-        { say: 'Two trapezoids make a hexagon too, one on top of the other. So a hexagon can be made in more than one way.', show: { kind: 'joined', figure: 'hexagon-2trap' } },
-        { say: 'A square can be made in more than one way as well. Two triangles make a square, and so do four triangles meeting in the middle, and so do four small squares.', show: { kind: 'joined', figure: 'square-4tri' } },
-        { say: 'To see what pieces a shape is made of, look for the seams, the lines where the pieces meet, and count the pieces between them. This big triangle is made of four small triangles.', show: { kind: 'joined', figure: 'triangle-4tri' } },
+        { say: 'You can join shapes to make a new shape. Put the red sides of these two triangles together. What shape do they make?', show: { kind: 'blox', show: 'r.sqtri2.0' } },
+        { say: 'They make a square! The line where two pieces meet is called a seam.', show: { kind: 'blox', show: 's.sqtri2' } },
+        { say: 'Here are the same two triangles, but now two short sides are red. Join them this way, and they make a bigger triangle. So the way you join them matters!', show: { kind: 'blox', show: 'r.cornertri2.0+s.cornertri2' } },
+        { say: 'This piece is a trapezoid. It has one long side across from a short side. Join two trapezoids by their long sides, and they make a hexagon.', show: { kind: 'blox', show: 'p.trapezoid+s.hextrap2' } },
+        { say: 'Six triangles make a hexagon too, and they all meet in the middle.', show: { kind: 'blox', show: 's.hextri6' } },
+        { say: 'Which picture shows another way to make a hexagon? The first picture shows the same way again, with six triangles. The second one is made of three rhombuses, so that is another way!', show: { kind: 'blox', show: 's.hextri6+s.hexrhom3' } },
+        { say: 'How many of these pieces fill the shape? In your mind, slide one triangle in, turn the next one, and slide in one more. It takes three triangles.', show: { kind: 'blox', show: 'q.traptri3+w.traptri3+s.traptri3' } },
+        { say: 'How many rhombuses fill a hexagon? It takes three, one on the left, one on the right, and one in between.', show: { kind: 'blox', show: 'q.hexrhom3+w.hexrhom3+s.hexrhom3' } },
+        { say: 'This shape has a gap. Which piece fills the gap? The gap has three straight sides, so a triangle goes there.', show: { kind: 'blox', show: 'm.hextraptri3.2+p.triangle' } },
+        { say: 'Turn a piece if it does not fit at first. It is still the same triangle, even when it points down.', show: { kind: 'blox', show: 'p.triangle.0+p.triangle.2' } },
+        { say: 'Two half circles make a circle. Each one has a straight side and a curved side, so join the straight sides.', show: { kind: 'blox', show: 'r.circhalf2.0+s.circhalf2' } },
+        { say: 'Four quarter circles make a circle too. A quarter circle has two straight sides and one curved side.', show: { kind: 'blox', show: 'p.quarter+s.circquarter4' } },
+        { say: 'Look at the seams. Which pieces made this shape? This rectangle is made of one square and two triangles.', show: { kind: 'blox', show: 's.rectsqtri+l.rectsqtri' } },
+        { say: 'You can keep on joining. Two triangles make a rhombus, and three of those rhombuses make a hexagon.', show: { kind: 'blox', show: 's.rhomtri2+s.hexrhom3' } },
+        { say: 'One square can be made in many ways. These are made of triangles, of rectangles and of smaller squares.', show: { kind: 'blox', show: 's.sqtri4+s.sqrect2+s.sqsq4' } },
+        { say: 'Now you try with a grown-up. Cut a paper square from corner to corner. How many shapes can you make with the two triangles?', show: { kind: 'blox', show: 'l.sqtri2' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.6F in part (compose two-dimensional shapes by joining two, three, or four figures to produce a target shape in more than one way if possible; this lesson teaches which shapes two, three, four or six joined shapes make, and more than one way to make a square, a rectangle and a hexagon, and leaves out joining the shapes oneself) and Common Core 1.G.A.2 (compose two-dimensional shapes (rectangles, squares, trapezoids, triangles, half-circles, and quarter-circles) or three-dimensional shapes (cubes, right rectangular prisms, right circular cones, and right circular cylinders) to create a composite shape, and compose new shapes from the composite shape; here the flat shapes).'],
-    generators: ['j1-made-what', 'j1-how-many', 'j1-which-pieces', 'j1-tap-result', 'j1-more-ways', 'j1-can'],
+    sources: ['Aligned with Texas TEKS 1.6F in part (compose two-dimensional shapes by joining two, three, or four figures to produce a target shape in more than one way if possible; this lesson teaches which shape two pieces make, which piece fills a gap and which other pieces make the same shape, and leaves out joining the pieces by hand) and Common Core 1.G.A.2 in part (compose two-dimensional shapes (rectangles, squares, trapezoids, triangles, half-circles, and quarter-circles) or three-dimensional shapes (cubes, right rectangular prisms, right circular cones, and right circular cylinders) to create a composite shape, and compose new shapes from the composite shape; this lesson teaches it for two-dimensional shapes, and leaves out solids, which Stacking solids teaches, and joining the pieces by hand).'],
+    generators: ['qve9-gap', 'qve9-red', 'qve9-way', 'qve9-fill', 'qve9-seams'],
+  },
+  {
+    id: 'stacking-solids',
+    order: 5,
+    title: 'Stacking solids',
+    tagline: 'Find the cube that hides',
+    requires: ['solid-shapes-1'],
+    lesson: {
+      // New (pass QV, engineer E9, reader G1A's row 5; Common Core 1.G.A.2's solids, which Texas does not ask). In plain terms: blocks join into bigger
+      // solids, and the blocks can still be found inside. The one new idea is that nothing floats, so a cube on top proves there is a cube under it that
+      // nobody can see. Kindergarten asked what rolls and what stacks; here a triangular prism is stood on its end to hold up a block.
+      prose: true,
+      paragraphs: ['Blocks can join to make a bigger solid. Two cubes side by side make a rectangular prism, and two cylinders, one on top of the other, make a taller cylinder. Two triangular prisms can even make a cube.', 'Some joined solids have no name of their own, but you can still find the blocks inside. A cone on a cylinder is made of a cone and a cylinder.', 'When cubes are piled up, one may be hiding. A cube cannot float, so if one sits up high, there is another cube under it. Count each pile from the bottom up.', 'A block needs a flat face on top to hold up another block. A triangular prism lying down has a thin edge on top. Stand it on its end, and it has a flat top.'],
+      keyIdea: 'Blocks join to make bigger solids. A cube cannot float, so when a cube sits up high, count the one hiding under it too.',
+      example: { kind: 'blox', show: 'c.21x10+d.21x10', caption: 'Three cubes show, but one more hides under the top. Lift the top cube, and you can see all four.' },
+      pictures: [{ serial: 'P495', alt: 'A boy with straight black hair and tan skin in an orange sweater building a tower of plain wooden cubes at a low table, holding one cube over a gap near the top, his dad kneeling beside him', step: 10 }],
+      script: [
+        { say: 'Push these two blocks together. What solid do they make? Two cubes side by side make a rectangular prism!', show: { kind: 'blox', show: 'a.cubes2x+b.cubes2x' } },
+        { say: 'Put a cylinder on top of another cylinder just as wide, and you get one taller cylinder.', show: { kind: 'blox', show: 'a.cyl2+b.cyl2' } },
+        { say: 'Each of these blocks is a rectangular prism, half as tall as a cube. Stack one on the other, and together they make a cube.', show: { kind: 'blox', show: 'a.half2+b.half2' } },
+        { say: 'Now try two triangular prisms. Push their slanted faces together, and they make a cube too!', show: { kind: 'blox', show: 'a.wedge2+b.wedge2' } },
+        { say: 'Which blocks made this solid? It has a point on top, so look for a cone. Under it is a cylinder.', show: { kind: 'blox', show: 'b.conecyl' } },
+        { say: 'This tower has three blocks in it. Start at the bottom, and you can name each one, a cube, a cylinder and a cone.', show: { kind: 'blox', show: 'b.tower' } },
+        { say: 'You want to stand a block on top. Which one has a flat top? The cone comes to a point, but the cylinder has a flat face on top.', show: { kind: 'blox', show: 'o.cone.plain+o.cylinder.can' } },
+        { say: 'A triangular prism lying down comes to a thin edge at the top. Stand it on its end, and its top is flat.', show: { kind: 'blox', show: 'o.prism.tent+o.prism.stand' } },
+        { say: 'How many cubes made this? You can see three. But look at the one up high. A cube cannot float, so one more cube is hiding under it. That makes four!', show: { kind: 'blox', show: 'c.21x10' } },
+        { say: 'Lift the top cube, and there it is. Count each pile from the bottom up, and you will never miss one.', show: { kind: 'blox', show: 'd.21x10' } },
+        { say: 'This is almost a box. Which block fills the gap? The gap is two cubes long, so a block of two cubes fills it.', show: { kind: 'blox', show: 'c.22x11+k.11' } },
+        { say: 'Join two blocks just like this one. Which one could they make? Two cubes and two more cubes make a block of four.', show: { kind: 'blox', show: 'c.11+c.11x11' } },
+        { say: 'Now you try with a grown-up. Build a tower of boxes or blocks, and take turns. Which one has to go on top, and why?', show: { kind: 'blox', show: 'b.spire' } },
+      ],
+    },
+    sources: ['Aligned with Common Core 1.G.A.2 in part (compose two-dimensional shapes (rectangles, squares, trapezoids, triangles, half-circles, and quarter-circles) or three-dimensional shapes (cubes, right rectangular prisms, right circular cones, and right circular cylinders) to create a composite shape, and compose new shapes from the composite shape; this lesson teaches it for solids, and leaves out flat shapes, which Joining shapes teaches, and stacking the blocks by hand, which its last line asks for with a grown-up).'],
+    generators: ['qve9-push', 'qve9-inside', 'qve9-hidden', 'qve9-finish', 'qve9-twins', 'qve9-top'],
   },
   {
     id: 'halves-and-fourths',
-    order: 5,
+    order: 6,
     title: 'Halves and fourths',
     tagline: 'Fold it and see if the edges match',
     requires: ['flat-shapes-1'],
@@ -21267,7 +21314,7 @@ function GRADE1_SHAPES_MODULES() { return [
   },
   {
     id: 'more-shares-smaller',
-    order: 6,
+    order: 7,
     title: 'More shares, smaller shares',
     tagline: 'When more friends share, each part is smaller',
     requires: ['halves-and-fourths'],
@@ -21309,7 +21356,7 @@ function GRADE1_SHAPES_MODULES() { return [
   // graphs and bar graphs with the questions a graph answers.
   {
     id: 'measuring-length',
-    order: 7,
+    order: 8,
     title: 'Measuring length',
     tagline: 'Same-size units, end to end',
     requires: ['longer-and-heavier'],
@@ -21345,7 +21392,7 @@ function GRADE1_SHAPES_MODULES() { return [
     // Two units for one thing (pass QV, engineer E4, new; TEKS 1.7C, which Measuring length had held in two lines and no true idea of why). In plain
     // terms: the thing stays the same and the unit changes, so the number changes, and a child learns to say which way before measuring.
     id: 'two-units',
-    order: 8,
+    order: 9,
     title: 'Cubes and clips',
     tagline: 'One ribbon, two numbers',
     requires: ['measuring-length'],
@@ -21377,7 +21424,7 @@ function GRADE1_SHAPES_MODULES() { return [
     // A ruler (pass QV, engineer E4, new; TEKS 1.7A and 1.7D). In plain terms: Measuring length had told a child what a ruler is over a picture of
     // cubes, and every length in it came out exact. Here the ruler is drawn, with its zero line, and a ribbon can end between two numbers.
     id: 'reading-a-ruler',
-    order: 9,
+    order: 10,
     title: 'Read a ruler',
     tagline: 'Start at the zero line',
     requires: ['measuring-length'],
@@ -21409,7 +21456,7 @@ function GRADE1_SHAPES_MODULES() { return [
     // terms: a string held along one thing and carried to another says which is longer, and sometimes it cannot say, which is worth knowing too.
     // A thing longer than the string runs out of its picture, so a child sees just what the string tells and no more (qve4Scene).
     id: 'order-by-length',
-    order: 10,
+    order: 11,
     title: 'Longest to shortest',
     tagline: 'Three in order, and a string that travels',
     requires: ['measuring-length'],
@@ -60168,146 +60215,333 @@ Object.assign(GENERATORS, {
   },
 });
 
-// Solids (pass KY, TEKS 1.6E). A choice 'solid:box' is the rectangular prism and 'solid:prism' the triangular prism, drawn by
-// the screen. A cone's point is never asked as a vertex, since books disagree on whether to count it.
-const SOLIDS1 = [
-  { name: 'sphere', label: 'sphere', faces: 0, vertices: 0, face: null, things: ['A ball', 'A globe'], has: 'is round all over, with no flat faces and no vertices' },
-  { name: 'cube', label: 'cube', faces: 6, vertices: 8, face: 'square', things: ['A toy block'], has: 'has six flat faces that are all squares, and eight vertices' },
-  { name: 'box', label: 'rectangular prism', faces: 6, vertices: 8, face: 'rectangle', things: ['A cereal box', 'A book', 'A brick'], has: 'has six flat faces that are all rectangles, and eight vertices' },
-  { name: 'prism', label: 'triangular prism', faces: 5, vertices: 6, face: 'triangle', things: ['A camping tent', 'A wedge of cheese'], has: 'has two triangle faces, one at each end, and three rectangle faces' },
-  { name: 'cylinder', label: 'cylinder', faces: 2, vertices: 0, face: 'circle', things: ['A soup can', 'A drum'], has: 'has two flat circle faces and one curved surface between them' },
-  { name: 'cone', label: 'cone', faces: 1, vertices: null, face: 'circle', things: ['An ice cream cone', 'A party hat'], has: 'has one flat circle face and a curved surface that comes to a point' },
-];
-const SOLID_ALSO = { cube: ['rectangular prism'] };   // a cube is a rectangular prism too
-const SOLID_FACES_WHY = {
-  sphere: 'A sphere is round all over, so it has no flat faces at all.', cube: 'A cube has six flat faces, and every one of them is a square.', box: 'A rectangular prism has six flat faces, and each one is a rectangle.',
-  prism: 'A triangular prism has five flat faces, two triangles at the ends and three rectangles between them.', cylinder: 'A cylinder has two flat faces, the circles at its ends, with a curved surface between them.', cone: 'A cone has one flat face, the circle at its bottom, and a curved surface that comes to a point.',
+// Grade 1's solids and joined shapes, rebuilt (pass QV, engineer E9; prefix qve9). In plain terms: one drawing family, blox, draws every solid,
+// every pile of blocks and every shape made of pieces in these three lessons. A solid is kept as its corner points in space, so its faces, its
+// corners, which edges are behind it (drawn dotted) and which faces a child can see are all worked out from the very points the screen draws,
+// and never typed beside them. A joined flat shape is kept as its pieces, so its seams, its gap and its outline are its own.
+const QVE9_AWAY = [0.45, 1, 0.414];   // the way toward the child's eye: a face is seen when it leans this way
+const qve9Flat = ([x, y, z]) => [x - 0.45 * y, 0.12 * x + 0.36 * y - z];
+const qve9Dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const qve9Less = (a, b) => a.map((v, i) => v - b[i]);
+const qve9Cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const qve9Unit = (a) => { const d = Math.hypot(...a) || 1; return a.map((v) => v / d); };
+const qve9Mean = (ps) => ps[0].map((_, i) => ps.reduce((t, p) => t + p[i], 0) / ps.length);
+// A solid with only flat faces, from its corners and the corners each face joins; each face's way out is found, not given.
+const qve9Poly = (pts, faces) => { const mid = qve9Mean(pts); return { pts, faces: faces.map((ids) => { const q = ids.map((i) => pts[i]); let n = qve9Unit(qve9Cross(qve9Less(q[1], q[0]), qve9Less(q[2], q[0]))); if (qve9Dot(n, qve9Less(q[0], mid)) < 0) n = n.map((v) => -v); return { q, ids, n }; }) }; };
+const QVE9_SIX = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+const qve9Box = (w, d, h) => qve9Poly([[-w / 2, -d / 2, 0], [w / 2, -d / 2, 0], [w / 2, d / 2, 0], [-w / 2, d / 2, 0], [-w / 2, -d / 2, h], [w / 2, -d / 2, h], [w / 2, d / 2, h], [-w / 2, d / 2, h]], QVE9_SIX);
+// A triangular prism: the triangle (tri, two numbers a corner) pulled along one way, front to back (y), side to side (x) or straight up (z).
+const qve9Prism = (tri, len, way) => { const at = (t, s) => tri.map(([a, b]) => (way === 'y' ? [a, s, b] : way === 'x' ? [s, a, b] : [a, b, s])); const ends = way === 'z' ? [0, len] : [-len / 2, len / 2]; return qve9Poly([...at(tri, ends[0]), ...at(tri, ends[1])], [[0, 1, 2], [3, 4, 5], [0, 1, 4, 3], [1, 2, 5, 4], [2, 0, 3, 5]]); };
+const qve9Ring = (r, c, way, n) => ({ q: Array.from({ length: 48 }, (_, i) => { const a = (i * Math.PI) / 24; const u = r * Math.cos(a); const v = r * Math.sin(a); return way === 'x' ? [c[0], c[1] + u, c[2] + v] : [c[0] + u, c[1] + v, c[2]]; }), n, r, round: true });
+const qve9Can = (r, h, way = 'z') => { const f = way === 'x' ? [qve9Ring(r, [-h / 2, 0, r], 'x', [-1, 0, 0]), qve9Ring(r, [h / 2, 0, r], 'x', [1, 0, 0])] : [qve9Ring(r, [0, 0, 0], 'z', [0, 0, -1]), qve9Ring(r, [0, 0, h], 'z', [0, 0, 1])]; return { pts: f.flatMap((x) => x.q), faces: f, curved: true }; };
+const qve9Cone = (r, h, down = false) => { const f = qve9Ring(r, [0, 0, down ? h : 0], 'z', [0, 0, down ? 1 : -1]); return { pts: [...f.q, [0, 0, down ? 0 : h]], faces: [f], curved: true }; };
+const qve9Spin = (m, deg) => { const a = (deg * Math.PI) / 180; const t = ([x, y, z]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a), z]; return { ...m, pts: m.pts.map(t), faces: m.faces.map((f) => ({ ...f, q: f.q.map(t), n: t(f.n) })) }; };
+const qve9Move = (m, [a, b, c]) => { const t = ([x, y, z]) => [x + a, y + b, z + c]; return { ...m, pts: m.pts.map(t), faces: m.faces.map((f) => ({ ...f, q: f.q.map(t) })) }; };
+const QVE9_TENT = [[-0.55, 0], [0.55, 0], [0, 0.95]]; const QVE9_WEDGE = [[-0.6, 0], [0.6, 0], [-0.6, 0.9]];
+// Each solid in its looks. small is the cube drawn small in its box; cut is the cube with one corner sliced off, drawn on a line and never asked.
+export const QVE9_SOLIDS = {
+  cube: { plain: () => qve9Box(1, 1, 1), turned: () => qve9Spin(qve9Box(1, 1, 1), 32), small: () => qve9Box(1, 1, 1) },
+  box: { tall: () => qve9Box(0.9, 0.5, 1.5), flat: () => qve9Box(1.5, 1, 0.5), long: () => qve9Box(2, 1, 1), tower: () => qve9Box(1, 1, 2), post: () => qve9Box(0.7, 0.7, 1.5), book: () => qve9Box(1.2, 0.3, 1.6) },
+  prism: { tent: () => qve9Prism([[-0.4, 0], [0.4, 0], [0, 0.75]], 1.25, 'y'), long: () => qve9Prism(QVE9_TENT, 1.9, 'x'), stand: () => qve9Prism([[-0.65, 0.4], [0.65, 0.4], [0, -0.7]], 1.8, 'z'), wedge: () => qve9Prism(QVE9_WEDGE, 1.75, 'y') },
+  cylinder: { can: () => qve9Can(0.5, 1.15), coin: () => qve9Can(0.8, 0.32), tall: () => qve9Can(0.4, 1.8), lying: () => qve9Can(0.45, 1.6, 'x') },
+  cone: { plain: () => qve9Cone(0.55, 1.3), wide: () => qve9Cone(0.85, 0.8), down: () => qve9Cone(0.5, 1.3, true) },
+  sphere: { plain: () => null, small: () => null },
+  cut: { cube: () => qve9Poly([[-0.5, -0.5, 0], [0.5, -0.5, 0], [0.5, 0.5, 0], [-0.5, 0.5, 0], [-0.5, -0.5, 1], [0.5, -0.5, 1], [-0.5, 0.5, 1], [0.5, 0.5, 0.5], [0, 0.5, 1], [0.5, 0, 1]], [[0, 1, 2, 3], [4, 5, 9, 8, 6], [0, 1, 5, 4], [1, 2, 7, 9, 5], [2, 3, 6, 8, 7], [3, 0, 4, 6], [7, 8, 9]]) },
 };
-const SOLID_VERT_WHY = { sphere: 'A sphere has no vertices, because it has no corners where edges meet.', cube: 'A cube has eight vertices, one at each corner where its edges come together.', box: 'A rectangular prism has eight vertices, one at each corner where its edges come together.', prism: 'A triangular prism has six vertices, three at each triangle end.', cylinder: 'A cylinder has no vertices. Its two faces are circles, and a circle has no corners.' };
-const solid1 = (name) => SOLIDS1.find((x) => x.name === name);
-const wrongSolidNames = (rng, so, n) => shuffle(rng, SOLIDS1.filter((x) => x.name !== so.name && !(SOLID_ALSO[so.name] || []).includes(x.label))).slice(0, n);
-const wrongSolidPics = (rng, so, n) => shuffle(rng, SOLIDS1.filter((x) => x.name !== so.name && !(SOLID_ALSO[x.name] || []).includes(so.label))).slice(0, n);
+const qve9Has2 = (s, l) => qve3Own(QVE9_SOLIDS, s || '') && qve3Own(QVE9_SOLIDS[s], l || '');
+const qve9Seen = (f) => qve9Dot(f.n, QVE9_AWAY) > 0.02;
+// What a flat face is, from its own corners: a triangle, a square, a longer rectangle or a circle.
+export const qve9FaceKind = (f) => { if (f.round) return 'circle'; if (f.q.length === 3) return 'triangle'; const [a, b] = [Math.hypot(...qve9Less(f.q[1], f.q[0])), Math.hypot(...qve9Less(f.q[2], f.q[1]))]; return f.q.length === 4 ? (Math.max(a, b) / Math.min(a, b) < 1.03 ? 'square' : 'rectangle') : 'other'; };
+// A solid counted from its points: its faces by kind, how many of them and of its corners can be seen from the front, and its corners.
+export function qve9Facts(s, l) {
+  const m = QVE9_SOLIDS[s][l](); if (!m) return { faces: 0, seen: 0, vertices: 0, seenVertices: 0, kinds: {}, curved: true };
+  const kinds = {}; m.faces.forEach((f) => { const k = qve9FaceKind(f); kinds[k] = (kinds[k] || 0) + 1; }); const up = m.faces.filter(qve9Seen);
+  return { faces: m.faces.length, seen: up.length, vertices: m.curved ? 0 : m.pts.length, seenVertices: m.curved ? 0 : new Set(up.flatMap((f) => f.ids)).size, kinds, curved: !!m.curved };
+}
+
+// Blocks joined in space: each block, where its bottom stands, and which way the next ones move to be drawn apart. made is the solid they make.
+const qve9B = (name, m, at = [0, 0, 0]) => [name, m, at];
+export const QVE9_BUILDS = {
+  cubes2x: { made: ['box', 'long'], apart: [0.55, 0, 0], blocks: () => [qve9B('cube', qve9Box(1, 1, 1)), qve9B('cube', qve9Box(1, 1, 1), [1, 0, 0])] },
+  cubes2z: { made: ['box', 'tower'], apart: [0, 0, 0.6], blocks: () => [qve9B('cube', qve9Box(1, 1, 1)), qve9B('cube', qve9Box(1, 1, 1), [0, 0, 1])] },
+  cyl2: { made: ['cylinder', 'tall'], apart: [0, 0, 0.55], blocks: () => [qve9B('cylinder', qve9Can(0.4, 0.9)), qve9B('cylinder', qve9Can(0.4, 0.9), [0, 0, 0.9])] },
+  coins2: { made: ['cylinder', 'can'], apart: [0, 0, 0.5], blocks: () => [qve9B('cylinder', qve9Can(0.5, 0.57)), qve9B('cylinder', qve9Can(0.5, 0.57), [0, 0, 0.57])] },
+  half2: { made: ['cube', 'plain'], apart: [0, 0, 0.45], blocks: () => [qve9B('rectangular prism', qve9Box(1, 1, 0.5)), qve9B('rectangular prism', qve9Box(1, 1, 0.5), [0, 0, 0.5])] },
+  halfx2: { made: ['cube', 'plain'], apart: [0.45, 0, 0], blocks: () => [qve9B('rectangular prism', qve9Box(0.5, 1, 1), [-0.25, 0, 0]), qve9B('rectangular prism', qve9Box(0.5, 1, 1), [0.25, 0, 0])] },
+  wedge2: { made: ['cube', 'plain'], apart: [0.4, 0, 0.4], blocks: () => [qve9B('triangular prism', qve9Prism([[-0.5, 0], [0.5, 0], [-0.5, 1]], 1, 'y')), qve9B('triangular prism', qve9Prism([[0.5, 0], [0.5, 1], [-0.5, 1]], 1, 'y'))] },
+  slabs2: { made: ['box', 'flat'], apart: [0, 0, 0.4], blocks: () => [qve9B('rectangular prism', qve9Box(1.5, 1, 0.25)), qve9B('rectangular prism', qve9Box(1.5, 1, 0.25), [0, 0, 0.25])] },
+  conecyl: { apart: [0, 0, 0.5], blocks: () => [qve9B('cylinder', qve9Can(0.5, 1)), qve9B('cone', qve9Cone(0.5, 0.9), [0, 0, 1])] },
+  conecube: { apart: [0, 0, 0.5], blocks: () => [qve9B('cube', qve9Box(1, 1, 1)), qve9B('cone', qve9Cone(0.48, 0.9), [0, 0, 1])] },
+  cylcube: { apart: [0, 0, 0.5], blocks: () => [qve9B('cube', qve9Box(1, 1, 1)), qve9B('cylinder', qve9Can(0.42, 0.9), [0, 0, 1])] },
+  cubecyl: { apart: [0, 0, 0.5], blocks: () => [qve9B('cylinder', qve9Can(0.7, 0.7)), qve9B('cube', qve9Box(0.8, 0.8, 0.8), [0, 0, 0.7])] },
+  house: { apart: [0, 0, 0.5], blocks: () => [qve9B('cube', qve9Box(1, 1, 1)), qve9B('triangular prism', qve9Prism([[-0.5, 0], [0.5, 0], [0, 0.75]], 1, 'y'), [0, 0, 1])] },
+  barn: { apart: [0, 0, 0.5], blocks: () => [qve9B('rectangular prism', qve9Box(2, 1, 0.8)), qve9B('triangular prism', qve9Prism([[-0.5, 0], [0.5, 0], [0, 0.7]], 2, 'x'), [0, 0, 0.8])] },
+  hat: { apart: [0, 0, 0.5], blocks: () => [qve9B('rectangular prism', qve9Box(1.7, 1.2, 0.35)), qve9B('cone', qve9Cone(0.5, 1), [0, 0, 0.35])] },
+  drum: { apart: [0, 0, 0.5], blocks: () => [qve9B('rectangular prism', qve9Box(1.7, 1.2, 0.35)), qve9B('cylinder', qve9Can(0.5, 0.9), [0, 0, 0.35])] },
+  tower: { apart: [0, 0, 0.4], blocks: () => [qve9B('cube', qve9Box(1, 1, 1)), qve9B('cylinder', qve9Can(0.42, 0.7), [0, 0, 1]), qve9B('cone', qve9Cone(0.42, 0.8), [0, 0, 1.7])] },
+  rocket: { apart: [0, 0, 0.4], blocks: () => [qve9B('cylinder', qve9Can(0.6, 0.6)), qve9B('cylinder', qve9Can(0.42, 0.8), [0, 0, 0.6]), qve9B('cone', qve9Cone(0.42, 0.8), [0, 0, 1.4])] },
+  spire: { apart: [0, 0, 0.4], blocks: () => [qve9B('cube', qve9Box(0.9, 0.9, 0.9)), qve9B('cube', qve9Box(0.9, 0.9, 0.9), [0, 0, 0.9]), qve9B('cone', qve9Cone(0.42, 0.8), [0, 0, 1.8])] },
+};
+
+// Cubes by their piles: 21x10 is two rows, the back one first, each number how many cubes tall that spot is. seen leaves out a cube with
+// another right against its top, its front and its right side, which no one can see from the front.
+export const qve9Piles = (g) => (/^[0-4]{1,4}(?:x[0-4]{1,4}){0,2}$/.test(String(g)) && !/^[0x]+$/.test(g) && new Set(String(g).split('x').map((r) => r.length)).size === 1 ? String(g).split('x').map((r) => [...r].map(Number)) : null);
+const qve9At = (h, x, y) => (h[y] && h[y][x]) || 0;
+export const qve9Cubes = (g) => { const h = qve9Piles(g); let all = 0; let seen = 0; h.forEach((r, y) => r.forEach((n, x) => { for (let z = 0; z < n; z += 1) { all += 1; if (z === n - 1 || qve9At(h, x + 1, y) <= z || qve9At(h, x, y + 1) <= z) seen += 1; } })); return { all, seen }; };
+
+// Flat shapes joined from pieces. Every piece is a list of corners (a curve is many short steps); out names the outline the pieces make.
+const QVE9_H = Math.sqrt(3) / 2; const qve9Arc = (from, to, r = 1) => Array.from({ length: 25 }, (_, i) => { const a = ((from + ((to - from) * i) / 24) * Math.PI) / 180; return [r * Math.cos(a), r * Math.sin(a)]; });
+const QVE9_RIM = Array.from({ length: 6 }, (_, i) => [Math.cos((i * Math.PI) / 3), Math.sin((i * Math.PI) / 3)]); const QVE9_O = [0, 0];
+const qve9T = (a, b, c) => ['triangle', [a, b, c]]; const qve9R = (kind, x, y, w, h) => [kind, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]]; const [QV0, QV1, QV2, QV3, QV4, QV5] = QVE9_RIM;
+const qve9G = (x, y) => [x + y / 2, -y * QVE9_H];   // a point on the grid of equal triangles, x steps along and y rows up
+export const QVE9_OUT = {
+  hexagon: ['hexagon', QVE9_RIM], bigtri: ['triangle', [qve9G(0, 0), qve9G(2, 0), qve9G(0, 2)]], trapezoid: ['trapezoid', [qve9G(0, 0), qve9G(2, 0), qve9G(1, 1), qve9G(0, 1)]], rhombus: ['rhombus', [qve9G(0, 0), qve9G(1, 0), qve9G(1, 1), qve9G(0, 1)]],
+  square: ['square', [[0, 0], [2, 0], [2, 2], [0, 2]]], rect: ['rectangle', [[0, 0], [4, 0], [4, 2], [0, 2]]], longrect: ['rectangle', [[0, 0], [6, 0], [6, 2], [0, 2]]], corner: ['triangle', [[0, 0], [2, 2], [-2, 2]]],
+  widetrap: ['trapezoid', [[2, 0], [4, 0], [6, 2], [0, 2]]], circle: ['circle', Array.from({ length: 96 }, (_, i) => [Math.cos((i * Math.PI) / 48), Math.sin((i * Math.PI) / 48)])], half: ['half circle', qve9Arc(180, 360)],
+};
+const qve9Half = (a) => ['half circle', qve9Arc(a, a + 180)]; const qve9Quarter = (a) => ['quarter circle', [...qve9Arc(a, a + 90), QVE9_O]];
+export const QVE9_FIGS = {
+  hextri6: ['hexagon', QVE9_RIM.map((p, i) => qve9T(QVE9_O, p, QVE9_RIM[(i + 1) % 6]))],
+  hextrap2: ['hexagon', [['trapezoid', [QV3, QV4, QV5, QV0]], ['trapezoid', [QV0, QV1, QV2, QV3]]]],
+  hexrhom3: ['hexagon', [['rhombus', [QVE9_O, QV1, QV2, QV3]], ['rhombus', [QVE9_O, QV3, QV4, QV5]], ['rhombus', [QVE9_O, QV5, QV0, QV1]]]],
+  hextraptri3: ['hexagon', [['trapezoid', [QV0, QV1, QV2, QV3]], qve9T(QVE9_O, QV3, QV4), qve9T(QVE9_O, QV4, QV5), qve9T(QVE9_O, QV5, QV0)]],
+  hexmix: ['hexagon', [['trapezoid', [QV0, QV1, QV2, QV3]], ['rhombus', [QVE9_O, QV3, QV4, QV5]], qve9T(QVE9_O, QV5, QV0)]],
+  bigtri4: ['bigtri', [qve9T(qve9G(0, 0), qve9G(1, 0), qve9G(0, 1)), qve9T(qve9G(1, 0), qve9G(2, 0), qve9G(1, 1)), qve9T(qve9G(0, 1), qve9G(1, 1), qve9G(0, 2)), qve9T(qve9G(1, 0), qve9G(1, 1), qve9G(0, 1))]],
+  bigtritrap: ['bigtri', [['trapezoid', [qve9G(0, 0), qve9G(2, 0), qve9G(1, 1), qve9G(0, 1)]], qve9T(qve9G(0, 1), qve9G(1, 1), qve9G(0, 2))]],
+  bigtrirhom: ['bigtri', [['rhombus', [qve9G(0, 0), qve9G(1, 0), qve9G(1, 1), qve9G(0, 1)]], qve9T(qve9G(1, 0), qve9G(2, 0), qve9G(1, 1)), qve9T(qve9G(0, 1), qve9G(1, 1), qve9G(0, 2))]],
+  traptri3: ['trapezoid', [qve9T(qve9G(0, 0), qve9G(1, 0), qve9G(0, 1)), qve9T(qve9G(1, 0), qve9G(1, 1), qve9G(0, 1)), qve9T(qve9G(1, 0), qve9G(2, 0), qve9G(1, 1))]],
+  traprhom: ['trapezoid', [['rhombus', [qve9G(0, 0), qve9G(1, 0), qve9G(1, 1), qve9G(0, 1)]], qve9T(qve9G(1, 0), qve9G(2, 0), qve9G(1, 1))]],
+  trapsq: ['widetrap', [qve9R('square', 2, 0, 2, 2), qve9T([0, 2], [2, 0], [2, 2]), qve9T([4, 0], [6, 2], [4, 2])]],
+  rhomtri2: ['rhombus', [qve9T(qve9G(0, 0), qve9G(1, 0), qve9G(0, 1)), qve9T(qve9G(1, 0), qve9G(1, 1), qve9G(0, 1))]],
+  sqtri2: ['square', [qve9T([0, 0], [2, 0], [0, 2]), qve9T([2, 0], [2, 2], [0, 2])]],
+  sqtri4: ['square', [qve9T([0, 0], [2, 0], [1, 1]), qve9T([2, 0], [2, 2], [1, 1]), qve9T([2, 2], [0, 2], [1, 1]), qve9T([0, 2], [0, 0], [1, 1])]],
+  sqsq4: ['square', [qve9R('square', 0, 0, 1, 1), qve9R('square', 1, 0, 1, 1), qve9R('square', 0, 1, 1, 1), qve9R('square', 1, 1, 1, 1)]],
+  sqrect2: ['square', [qve9R('rectangle', 0, 0, 1, 2), qve9R('rectangle', 1, 0, 1, 2)]],
+  sqrectsq: ['square', [qve9R('rectangle', 0, 0, 2, 1), qve9R('square', 0, 1, 1, 1), qve9R('square', 1, 1, 1, 1)]],
+  rectsq2: ['rect', [qve9R('square', 0, 0, 2, 2), qve9R('square', 2, 0, 2, 2)]],
+  recttri2: ['rect', [qve9T([0, 0], [4, 0], [0, 2]), qve9T([4, 0], [4, 2], [0, 2])]],
+  rectsqtri: ['rect', [qve9R('square', 0, 0, 2, 2), qve9T([2, 0], [4, 0], [2, 2]), qve9T([4, 0], [4, 2], [2, 2])]],
+  rectsq3: ['longrect', [qve9R('square', 0, 0, 2, 2), qve9R('square', 2, 0, 2, 2), qve9R('square', 4, 0, 2, 2)]],
+  rectrectsq: ['longrect', [qve9R('rectangle', 0, 0, 4, 2), qve9R('square', 4, 0, 2, 2)]],
+  cornertri2: ['corner', [qve9T([0, 0], [0, 2], [-2, 2]), qve9T([0, 0], [2, 2], [0, 2])]],
+  circhalf2: ['circle', [qve9Half(180), qve9Half(0)]], circquarter4: ['circle', [0, 90, 180, 270].map(qve9Quarter)], circhalfq2: ['circle', [qve9Half(90), qve9Quarter(270), qve9Quarter(0)]], halfquarter2: ['half', [qve9Quarter(180), qve9Quarter(270)]],
+};
+const qve9Fig = (f) => qve3Own(QVE9_FIGS, f || ''); export const qve9Makes = (f) => QVE9_OUT[QVE9_FIGS[f][0]][0];
+// The whole side two pieces share, where the two are pushed together: it is drawn red while they stand apart.
+export const qve9Shared = (f) => { const [, ps] = QVE9_FIGS[f]; if (ps.length !== 2) return null; const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.001; const sides = (q) => q.map((p, i) => [p, q[(i + 1) % q.length]]); const long = (s) => Math.hypot(s[0][0] - s[1][0], s[0][1] - s[1][1]);
+  return sides(ps[0][1]).filter(([a, b]) => long([a, b]) > 0.5 && sides(ps[1][1]).some(([c, d]) => (near(a, c) && near(b, d)) || (near(a, d) && near(b, c))))[0] || null; };
+// The pieces a tile shows by themselves, each on its own true shape.
+const QVE9_TILES = { triangle: QVE9_FIGS.hextri6[1][0][1], corner: [[0, 0], [2, 2], [0, 2]], square: [[0, 0], [2, 0], [2, 2], [0, 2]], rectangle: [[0, 0], [4, 0], [4, 2], [0, 2]], rhombus: QVE9_OUT.rhombus[1], trapezoid: QVE9_OUT.trapezoid[1], half: QVE9_OUT.half[1], quarter: qve9Quarter(270)[1], circle: QVE9_OUT.circle[1] };
+
+// The tokens. o a solid, x the same seen through with its back edges dotted, v its corners dotted too, f its faces laid out (.triangle leaves one
+// triangle out), p one flat face or piece, b blocks joined, a the blocks apart, c cubes in piles, d the cubes with each layer lifted, k a block of
+// cubes at one size for a tile, s a joined shape with its seams, m the same with one piece gone, w only its outline, q one of its pieces at the
+// same size, l its pieces apart, r two pieces apart with the sides that meet in red (.0 to .3 turns the whole picture).
+const QVE9_HUES = { g: 'green', b: 'blue', r: 'red', y: 'yellow' }; const QVE9_FACE = ['triangle', 'square', 'rectangle', 'circle'];
+export function qve9Read(tok) {
+  const p = String(tok).split('.'); const last = p.length > 1 && qve3Own(QVE9_HUES, p.at(-1)) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
+  if (k === 'o' || k === 'x' || k === 'v') return n === 3 && qve9Has2(a, b) ? { ...t, solid: a, look: b } : null;
+  if (k === 'f') return qve9Has2(a, b) && a !== 'sphere' && (n === 3 || (n === 4 && (qve9Facts(a, b).kinds[c] || 0) > 0)) ? { ...t, solid: a, look: b, gone: c || null } : null;
+  if (k === 'p') return (n === 2 || (n === 3 && /^[0-3]$/.test(b))) && qve3Own(QVE9_TILES, a || '') ? { ...t, piece: a, turn: Number(b || 0) } : null;
+  if (k === 'b' || k === 'a') return n === 2 && qve3Own(QVE9_BUILDS, a || '') ? { ...t, build: a } : null;
+  if (k === 'c' || k === 'd' || k === 'k') return n === 2 && qve9Piles(a) ? { ...t, piles: a } : null;
+  if (!qve9Fig(a)) return null; const ps = QVE9_FIGS[a][1];
+  if (k === 's' || k === 'w' || k === 'q' || k === 'l') return n === 2 ? { ...t, fig: a } : null;
+  if (k === 'm') return n === 3 && /^\d$/.test(b) && Number(b) < ps.length ? { ...t, fig: a, gap: Number(b) } : null;
+  return k === 'r' && n === 3 && /^[0-3]$/.test(b) && qve9Shared(a) ? { ...t, fig: a, turn: Number(b) } : null;
+}
+export const qve9Of = (c) => { const m = /^blox:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c).split('#')[0]); return m && m[1].split('+').every((t) => qve9Read(t)) ? m[1] : null; };
+export const qve9Tokens = (v) => { const s = v && typeof v.show === 'string' ? qve9Of(`blox:${v.show}`) : null; return s ? s.split('+') : []; };
+
+// The drawing: every token as a list of plain strokes in a box 100 wide and tall (at the corners' places, a fill by its shade 0 to 3, a dash for
+// what is behind), so the screen only paints and the rules test reads the very picture a child sees.
+const qve9Hull = (ps) => { const s = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = (xs) => xs.reduce((h, p) => { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 1e-9) h.pop(); h.push(p); return h; }, []); return [...half(s).slice(0, -1), ...half([...s].reverse()).slice(0, -1)]; };
+const qve9Shade = (n) => (n[2] > 0.7 ? 0 : n[1] >= Math.abs(n[0]) ? 1 : 2);
+const qve9Block = (m, through = false, dots = false) => { const P = (q) => q.map(qve9Flat); const hull = qve9Hull(P(m.pts)); const up = m.faces.filter(qve9Seen); const out = [{ pts: hull, fill: m.curved ? 1 : 2 }, ...up.map((f) => ({ pts: P(f.q), fill: qve9Shade(f.n) }))];
+  if (through && !m.curved) { const shown = new Set(up.flatMap((f) => f.ids.map((a, i) => [a, f.ids[(i + 1) % f.ids.length]].sort((x, y) => x - y).join()))); const all = new Set(m.faces.flatMap((f) => f.ids.map((a, i) => [a, f.ids[(i + 1) % f.ids.length]].sort((x, y) => x - y).join()))); [...all].filter((e) => !shown.has(e)).forEach((e) => out.push({ pts: P(e.split(',').map((i) => m.pts[i])), open: true, dash: true })); }
+  if (through && m.curved) m.faces.filter((f) => !qve9Seen(f)).forEach((f) => { const q = P(f.q); const on = q.map((p) => hull.some((h) => Math.hypot(h[0] - p[0], h[1] - p[1]) < 1e-6)); const at = on.findIndex((v, i) => v && !on[(i + 1) % 48]); const arc = []; for (let i = 0; i <= 48; i += 1) { const j = (at + i) % 48; arc.push(q[j]); if (i > 1 && on[j]) break; } if (at >= 0) out.push({ pts: arc, open: true, dash: true }); });
+  if (dots) { const seen = new Set(up.flatMap((f) => f.ids)); m.pts.forEach((p, i) => out.push({ dot: qve9Flat(p), hidden: !seen.has(i) })); }
+  return out; };
+// A face laid flat at its true size, its first side along the bottom.
+const qve9Lay = (f) => { if (f.round) return Array.from({ length: 48 }, (_, i) => [f.r * Math.cos((i * Math.PI) / 24), f.r * Math.sin((i * Math.PI) / 24)]); const u = qve9Unit(qve9Less(f.q[1], f.q[0])); const v = qve9Unit(qve9Cross(f.n, u)); const q = f.q.map((p) => { const d = qve9Less(p, f.q[0]); return [qve9Dot(d, u), qve9Dot(d, v)]; }); return Math.max(...q.map((p) => p[1])) > 0.01 ? q.map(([x, y]) => [x, -y]) : q; };
+const qve9Span = (ps) => { const xs = ps.map((p) => p[0]); const ys = ps.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+const qve9Points = (it) => (it.dot ? [it.dot] : it.pts); const qve9Map = (its, fn) => its.map((it) => (it.dot ? { ...it, dot: fn(it.dot) } : { ...it, pts: it.pts.map(fn) }));
+const qve9Fit = (its, room = 90, unit = null) => { const [x0, y0, x1, y1] = qve9Span(its.flatMap(qve9Points)); const s = unit || room / Math.max(x1 - x0, y1 - y0); return qve9Map(its, ([x, y]) => [50 + (x - (x0 + x1) / 2) * s, 50 + (y - (y0 + y1) / 2) * s]); };
+// Pictures side by side in rows of two, or of three when there are more than four, all at one size, in the middle of their own squares.
+const qve9Rows = (list, slots = list.length) => { const cols = slots === 1 ? 1 : slots <= 4 ? 2 : 3; const rows = Math.ceil(slots / cols); const cell = 100 / Math.max(cols, rows); const size = Math.max(...list.map((q) => { const [a, b, c, d] = qve9Span(q.pts); return Math.max(c - a, d - b); })); const s = (cell * 0.9) / size; const top = (100 - rows * cell) / 2;
+  return list.map((q, i) => { const [a, b, c, d] = qve9Span(q.pts); const cx = (100 - cols * cell) / 2 + ((i % cols) + 0.5) * cell; const cy = top + (Math.floor(i / cols) + 0.5) * cell; return { ...q, pts: q.pts.map(([x, y]) => [cx + (x - (a + c) / 2) * s, cy + (y - (b + d) / 2) * s]) }; }); };
+const qve9Turn = (ps, k) => ps.map(([x, y]) => [[x, y], [-y, x], [-x, -y], [y, -x]][k]);
+const qve9PileDraw = (g, lift = 0) => { const h = qve9Piles(g); const out = []; const tall = Math.max(...h.flat()); for (let z = 0; z < tall; z += 1) h.forEach((r, y) => r.forEach((n, x) => { if (z < n) out.push(...qve9Block(qve9Move(qve9Box(1, 1, 1), [x, y, z * (1 + lift)]))); })); return out; };
+export function qve9Draw(tok) {
+  const f = qve9Read(tok); if (!f) return []; const { k } = f;
+  if (k === 'o' || k === 'x' || k === 'v') { if (f.solid === 'sphere') { const r = f.look === 'small' ? 27 : 42; const at = (R, sx, sy, dx, dy) => Array.from({ length: 48 }, (_, i) => [50 + dx + R * sx * Math.cos((i * Math.PI) / 24), 50 + dy + R * sy * Math.sin((i * Math.PI) / 24)]); return [{ pts: at(r, 1, 1, 0, 0), fill: 2 }, { pts: at(r, 0.78, 0.78, -r * 0.14, -r * 0.14), fill: 1, bare: true }, { pts: at(r, 0.36, 0.3, -r * 0.34, -r * 0.4), fill: 0, bare: true }]; }
+    const m = QVE9_SOLIDS[f.solid][f.look](); return qve9Fit(qve9Block(m, k !== 'o', k === 'v'), f.look === 'small' ? 54 : 88); }
+  if (k === 'f') { const m = QVE9_SOLIDS[f.solid][f.look](); let left = f.gone ? 1 : 0; const fs = m.faces.filter((x) => !(left && qve9FaceKind(x) === f.gone && (left -= 1, true))); return qve9Rows(fs.map((x) => ({ pts: qve9Lay(x), fill: 1 })), m.faces.length); }
+  if (k === 'p') return qve9Fit([{ pts: qve9Turn(QVE9_TILES[f.piece], f.turn), fill: 1 }], 64);
+  if (k === 'b' || k === 'a') { const B = QVE9_BUILDS[f.build]; const go = k === 'a' ? 1 : 0; return qve9Fit(B.blocks().flatMap(([, m, at], i) => qve9Block(qve9Move(m, at.map((v, j) => v + go * i * B.apart[j])))), 90); }
+  if (k === 'c' || k === 'd' || k === 'k') { const its = qve9PileDraw(f.piles, k === 'd' ? 0.75 : 0); return qve9Fit(its, 90, k === 'k' ? 25 : null); }
+  const [out, ps] = QVE9_FIGS[f.fig]; const whole = QVE9_OUT[out][1]; const [x0, y0, x1, y1] = qve9Span(whole); const s = 88 / Math.max(x1 - x0, y1 - y0); const place = ([x, y]) => [50 + (x - (x0 + x1) / 2) * s, 50 + (y - (y0 + y1) / 2) * s];
+  if (k === 'w') return [{ pts: whole.map(place), fill: 0 }];
+  if (k === 's') return ps.map(([, q], i) => ({ pts: q.map(place), fill: i % 3 }));
+  if (k === 'm') return [...ps.map(([, q], i) => ({ pts: q.map(place), fill: i % 3 })).filter((_, i) => i !== f.gap), { pts: ps[f.gap][1].map(place), gap: true, dash: true }];
+  if (k === 'q') return qve9Fit([{ pts: ps[0][1], fill: 1 }], 0, s);
+  if (k === 'l') return qve9Rows(ps.map(([, q], i) => ({ pts: q, fill: i % 3 })));
+  const red = qve9Shared(f.fig); const mids = ps.map(([, q]) => qve9Mean(q)); const len = Math.hypot(red[1][0] - red[0][0], red[1][1] - red[0][1]); let n = [(red[1][1] - red[0][1]) / len, (red[0][0] - red[1][0]) / len]; if (n[0] * (mids[1][0] - mids[0][0]) + n[1] * (mids[1][1] - mids[0][1]) < 0) n = n.map((v) => -v); const by = (x1 - x0) * 0.13;
+  return qve9Fit(ps.flatMap(([, q], i) => { const go = ([x, y]) => [x + (i ? 1 : -1) * by * n[0], y + (i ? 1 : -1) * by * n[1]]; return [{ pts: qve9Turn(q.map(go), f.turn), fill: i }, { pts: qve9Turn(red.map(go), f.turn), open: true, red: true }]; }), 88);
+}
+
+// What these lessons call things, and one question in the one form every bank below makes: wrong is a list of [choice, its short name, why it is not the answer].
+const QVE9_NAME = { cube: 'cube', box: 'rectangular prism', prism: 'triangular prism', cylinder: 'cylinder', cone: 'cone', sphere: 'sphere', cut: 'cube with one corner cut off' };
+const QVE9_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+const qve9Many = (n, one) => `${QVE9_NUM[n]} ${one}${n === 1 ? '' : 's'}`; const qve9AnyLook = (rng, s) => pick(rng, Object.keys(QVE9_SOLIDS[s])); const qve9C = (s) => `blox:${s}`; const qve9Hue = (rng) => pick(rng, Object.keys(QVE9_HUES));
+const qve9Ask = (rng, o) => { const q = qve3Ask(rng, { ...o, show: null }); return { ...q, visual: o.show ? { kind: 'blox', show: o.show } : null }; };
+const qve9And = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+// The flat faces of a solid in words, from its own points: two triangle faces and three rectangle faces.
+const qve9FaceWords = (s, l) => { const { kinds, curved } = qve9Facts(s, l); const xs = QVE9_FACE.filter((k) => kinds[k]).map((k) => qve9Many(kinds[k], `${k} face`)); return `${xs.length ? qve9And(xs) : 'no flat faces'}${curved && xs.length ? ' and a curved side' : ''}`; };
+// What a picture is called for a child who hears the screen: a solid by its faces, never by the name a question asks for.
+const QVE9_STANDS = { lying: ', lying on its side', stand: ', standing on its end', down: ', with its point at the bottom', turned: ', turned', small: ', small', long: ', long', tall: ', tall', tower: ', tall', post: ', tall and thin', flat: ', low and flat', book: ', standing up and thin', coin: ', low and flat', wide: ', low and wide' };
+const qve9Count = (list) => { const n = {}; list.forEach((x) => { n[x] = (n[x] || 0) + 1; }); return n; };
+const QVE9_ORDER = ['cube', 'rectangular prism', 'triangular prism', 'cylinder', 'cone', 'trapezoid', 'rhombus', 'rectangle', 'square', 'triangle', 'half circle', 'quarter circle'];   // one order for a list, so the same blocks are always said the same way
+const qve9Listed = (list) => qve9And(Object.entries(qve9Count([...list].sort((a, b) => QVE9_ORDER.indexOf(a) - QVE9_ORDER.indexOf(b)))).map(([k, n]) => (n === 1 ? `a ${k}` : qve9Many(n, k)))); const qve9Pieces = (f) => qve9Listed(QVE9_FIGS[f][1].map(([k]) => k)); const qve9Blocks = (b) => qve9Listed(QVE9_BUILDS[b].blocks().map(([n]) => n));
+const QVE9_PIECE = { triangle: 'triangle', corner: 'triangle', square: 'square', rectangle: 'rectangle', rhombus: 'rhombus', trapezoid: 'trapezoid', half: 'half circle', quarter: 'quarter circle', circle: 'circle' };
+const qve9Tell = (tok) => { const f = qve9Read(tok); if (!f) return null; const { k } = f; const hue = f.hue === 'g' ? '' : ` in ${QVE9_HUES[f.hue]}`; const solid = f.solid && (f.solid === 'cut' ? 'a cube with one corner cut off' : `a ${f.solid === 'sphere' ? 'round solid' : 'solid'} with ${qve9FaceWords(f.solid, f.look)}`);
+  if (k === 'o') return `${solid}${QVE9_STANDS[f.look] || ''}${hue}`; if (k === 'x' || k === 'v') return `a see-through solid, its back edges dotted${k === 'v' ? ', a dot on each vertex' : ''}${QVE9_STANDS[f.look] || ''}${hue}`;
+  if (k === 'f') { const m = { ...qve9Facts(f.solid, f.look).kinds }; if (f.gone) m[f.gone] -= 1; const xs = QVE9_FACE.filter((x) => m[x]).map((x) => qve9Many(m[x], x)); return `faces laid out, ${qve9And(xs)}${f.gone ? ', and one empty spot' : ''}`; }
+  if (k === 'p') return `a ${QVE9_PIECE[f.piece]}${hue}`; if (k === 'b') return `a solid made of ${qve9Blocks(f.build)}`; if (k === 'a') return `${qve9Blocks(f.build)}, apart`;
+  if (k === 'c' || k === 'k') { const c = qve9Cubes(f.piles); return k === 'k' ? `a block of ${qve9Many(c.all, 'cube')}, ${f.piles.split('x').map((r) => [...r].join(' and ')).join(', then ')} tall` : `cubes in piles, ${qve9Many(c.seen, 'cube')} showing`; } if (k === 'd') return `${qve9Many(qve9Cubes(f.piles).all, 'cube')}, with each layer lifted`;
+  if (k === 's') return `a shape made of ${qve9Pieces(f.fig)}, and the whole shape ${QVE9_LOOK[qve9Makes(f.fig)]}`; if (k === 'w') return `a ${qve9Makes(f.fig)}`; if (k === 'q') return `a ${QVE9_FIGS[f.fig][1][0][0]}`; if (k === 'l') return `${qve9Pieces(f.fig)}, apart`;
+  return k === 'm' ? 'a shape with one gap' : `${qve9Pieces(f.fig)}, apart, with a red side on each`; };
+export const qve9Said = (c) => { const s = qve9Of(c); return s ? s.split('+').map(qve9Tell).join('; and ') : null; };
+// The word a line must say for each picture it shows (tests/scripts.test.mjs).
+export const qve9Heard = (tok) => { const f = qve9Read(tok); return !f ? [] : f.solid && f.k !== 'f' ? [f.solid === 'box' ? 'rectangular prism|box|solid|cube' : f.solid === 'prism' ? 'triangular prism|solid' : f.solid === 'cut' ? 'corner' : f.solid] : f.k === 'f' ? ['face|square|triangle'] : f.build || f.piles ? ['cube|cylinder|cone|block|prism|solid'] : ['shape|triangle|square|rectangle|rhombus|trapezoid|hexagon|circle']; };
+
+// Solids and their faces (solid-shapes-1).
+const QVE9_KINDS6 = ['cube', 'box', 'prism', 'cylinder', 'cone', 'sphere'];
+const QVE9_NAMED = { cube: 'has six square faces', box: 'has six rectangle faces', prism: 'has two triangle faces', cylinder: 'has two circle faces', cone: 'has one circle face and a point', sphere: 'has no flat faces' };
+// What can be done to a clay solid, and why it stays the same solid or turns into a new one. fresh is each solid a change makes new.
+const QVE9_CLAY = {
+  paint: ['Paint it another color', 'changes its color, and its faces stay the same.'], turn: ['Turn it over', 'moves it, and its faces stay the same.'], big: ['Make all of it bigger', 'changes its size, and its faces keep their shape.'], small: ['Make all of it smaller', 'changes its size, and its faces keep their shape.'],
+  taller: ['Stretch it to be taller', 'makes it taller, and its faces are the same kind as before.'], corner: ['Slice off a corner', 'leaves a new flat face.'], ball: ['Roll it into a ball', 'leaves no flat faces.'], point: ['Slice off its point', 'leaves a second flat face.'], flat: ['Press one side flat', 'leaves one flat face.'], pinch: ['Pinch one end to a point', 'takes away a flat face.'],
+};
+const QVE9_FRESH = { cube: ['taller', 'corner', 'ball'], box: ['corner', 'ball'], prism: ['corner', 'ball'], cylinder: ['pinch', 'ball'], cone: ['point', 'ball'], sphere: ['taller', 'flat'] };
+const qve9ClayWhy = (s, c) => (c === 'taller' && s === 'cube' ? 'leaves some faces long, and a square is not long.' : c === 'taller' && s === 'sphere' ? 'leaves the clay longer one way, like an egg.' : QVE9_CLAY[c][1]);
 Object.assign(GENERATORS, {
-  'so1-name': (rng) => {
-    const so = pick(rng, SOLIDS1);
-    return { type: 'choice', story: null, prompt: 'What solid is this?', choices: shuffle(rng, [so.label, ...wrongSolidNames(rng, so, 2).map((x) => x.label)]), answer: so.label,
-      explain: `It ${so.has}, so it is a ${so.label}.`, visual: { kind: 'solid', name: so.name }, explainVisual: null };
+  // Faces or vertices, counted on a solid seen through. The slip is to count only what shows from the front, or to count a curved side as a face.
+  'qve9-count': (rng) => {
+    const face = rng() < 0.55; const s = pick(rng, face ? ['cube', 'box', 'prism', 'prism', 'prism', 'cylinder', 'cone'] : ['cube', 'box', 'box', 'prism', 'prism', 'cylinder']); const l = pick(rng, Object.keys(QVE9_SOLIDS[s]).filter((x) => x !== 'small')); const f = qve9Facts(s, l); const n = face ? f.faces : f.vertices; const front = face ? f.seen : f.seenVertices;
+    const spare = shuffle(rng, [face ? f.vertices : f.faces, n + (face ? 1 : 2), n - 1].filter((v, i, a) => v !== n && v !== front && a.indexOf(v) === i)); const slips = f.curved ? (face ? [n + 1, n === 1 ? 0 : 1] : [2, 1]) : front === n ? spare.slice(0, 2) : [front, spare[0]]; const word = face ? 'faces' : 'vertices';
+    const why = (v) => (f.curved ? (face ? (v > n ? 'counts the curved side too. A face is flat.' : v ? 'leaves out the flat face in back.' : 'leaves out the flat face.') : 'counts a round edge. A vertex is a corner, and nothing here has a corner.') : v < n ? `leaves some out. Count the ${word} in back too.` : `is too many. Count each ${face ? 'face' : 'vertex'} just once.`);
+    return qve9Ask(rng, { prompt: `How many ${word} does this solid have?`, show: `x.${s}.${l}.${qve9Hue(rng)}`, answer: String(n), key: `qve9 count ${s} ${word}`, wrong: slips.map((v) => [String(v), capFirst(QVE9_NUM[v]), why(v)]),
+      explain: face ? `It has ${qve9FaceWords(s, l)}. ${f.curved ? 'Only the flat parts are faces.' : `That makes ${QVE9_NUM[n]}.`}` : n ? `It has ${n === 8 ? 'eight' : 'six'} vertices, counting the ones in back.` : `It has no vertices, because it has no corners where edges meet.` });
   },
-  'so1-tap': (rng) => {
-    const so = pick(rng, SOLIDS1);
-    return { type: 'choice', story: null, prompt: `Tap the ${so.label}.`, choices: shuffle(rng, [so, ...wrongSolidPics(rng, so, 2)].map((x) => `solid:${x.name}`)), answer: `solid:${so.name}`,
-      explain: `This is the ${so.label}. It ${so.has}.`, visual: null, explainVisual: null };
+  // The name of a solid that stands, lies or stretches in a way a child may not have met.
+  'qve9-name': (rng) => {
+    const s = pick(rng, ['box', 'box', 'prism', 'prism', 'cylinder', 'cone', 'cube', 'sphere']); const l = qve9AnyLook(rng, s); const near = { box: ['cube', 'prism'], prism: ['box', 'cone', 'cube'], cylinder: ['cone', 'sphere', 'box'], cone: ['cylinder', 'prism', 'sphere'], cube: ['prism', 'cylinder'], sphere: ['cone', 'cylinder'] }[s]; const t = (x) => capFirst(QVE9_NAME[x]);
+    return qve9Ask(rng, { prompt: 'What is this solid called?', show: `o.${s}.${l}.${qve9Hue(rng)}`, answer: t(s), key: `qve9 name ${s}`, wrong: shuffle(rng, near).slice(0, 2).map((x) => [t(x), `A ${QVE9_NAME[x]}`, `${QVE9_NAMED[x]}. This solid does not.`]), explain: `${t(s)}. It has ${qve9FaceWords(s, l)}.` });
   },
-  'so1-faces': (rng) => {
-    const so = pick(rng, SOLIDS1);
-    const choices = shuffle(rng, [String(so.faces), ...shuffle(rng, [0, 1, 2, 5, 6].filter((n) => n !== so.faces)).slice(0, 2).map(String)]);
-    return { type: 'choice', story: null, prompt: 'How many flat faces does this solid have?', choices, answer: String(so.faces), explain: SOLID_FACES_WHY[so.name], visual: { kind: 'solid', name: so.name }, explainVisual: null };
+  // All the flat faces of a solid, laid out: which solid were they?
+  'qve9-whose': (rng) => {
+    const s = pick(rng, ['cube', 'box', 'box', 'prism', 'prism', 'cylinder', 'cone']); const l = pick(rng, Object.keys(QVE9_SOLIDS[s]).filter((x) => x !== 'turned' && x !== 'small')); const near = { cube: ['box', 'prism', 'cylinder'], box: ['cube', 'prism', 'cylinder'], prism: ['box', 'cone', 'cube'], cylinder: ['cone', 'sphere', 'box'], cone: ['cylinder', 'sphere', 'prism'] }[s];
+    const h = qve9Hue(rng); const tile = (x, y) => qve9C(`o.${x}.${y}.${h}`); const w = shuffle(rng, near).slice(0, 2).map((x) => [x, qve9AnyLook(rng, x)]);
+    return qve9Ask(rng, { story: 'Here is every flat face of one solid.', prompt: 'Which solid is it?', show: `f.${s}.${l}.${h}`, answer: tile(s, l), key: `qve9 whose ${s}`, wrong: w.map(([x, y]) => [tile(x, y), 'This one', `has ${qve9FaceWords(x, y)}.`]), explain: `This one has ${qve9FaceWords(s, l)}.` });
   },
-  'so1-vertices': (rng) => {
-    const so = pick(rng, SOLIDS1.filter((x) => x.vertices !== null));
-    const choices = shuffle(rng, [String(so.vertices), ...shuffle(rng, [0, 6, 8].filter((n) => n !== so.vertices)).slice(0, 2).map(String)]);
-    return { type: 'choice', story: null, prompt: 'How many vertices does this solid have?', choices, answer: String(so.vertices), explain: SOLID_VERT_WHY[so.name], visual: { kind: 'solid', name: so.name }, explainVisual: null };
+  // The solid beside its faces, one of them gone. A kind of face that is all here already is the slip.
+  'qve9-missing': (rng) => {
+    const [s, l] = pick(rng, [['cube', 'plain'], ['box', 'tall'], ['box', 'post'], ['box', 'post'], ['box', 'long'], ['prism', 'tent'], ['prism', 'long'], ['prism', 'stand'], ['prism', 'wedge'], ['cylinder', 'can'], ['cylinder', 'coin'], ['cylinder', 'lying']]); const { kinds } = qve9Facts(s, l); const gone = pick(rng, Object.keys(kinds)); const h = qve9Hue(rng); const NAME = { triangle: 'This triangle', square: 'This square', rectangle: 'This long rectangle', circle: 'This circle' };
+    const rest = shuffle(rng, QVE9_FACE.filter((k) => k !== gone && kinds[k])); const wrong = [...rest, ...shuffle(rng, QVE9_FACE.filter((k) => k !== gone && !kinds[k]))].slice(0, 2);
+    return qve9Ask(rng, { story: 'Here is a solid and its faces.', prompt: 'One face is missing. Which face is it?', show: `x.${s}.${l}.${h}+f.${s}.${l}.${gone}.${h}`, answer: qve9C(`p.${gone}.${h}`), key: `qve9 missing ${s}`,
+      wrong: wrong.map((k) => [qve9C(`p.${k}.${h}`), NAME[k], kinds[k] ? `is here already. The solid has ${qve9Many(kinds[k], k)}, and you can count ${kinds[k] === 1 ? 'it' : 'them all'}.` : 'is not one of the faces on this solid.']), explain: `The solid has ${qve9Many(kinds[gone], `${gone} face`)}, and only ${QVE9_NUM[kinds[gone] - 1]} ${kinds[gone] === 2 ? 'is' : 'are'} here.` });
   },
-  'so1-face-shape': (rng) => {
-    const so = pick(rng, SOLIDS1.filter((x) => x.face));
-    const prompt = { cube: 'What shape is each face of this cube?', box: 'What shape is each face of this rectangular prism?', prism: 'What shape are the two end faces of this triangular prism?', cylinder: 'What shape are the two flat faces of this cylinder?', cone: 'What shape is the flat face of this cone?' }[so.name];
-    const avoid = so.name === 'cube' ? ['rectangle', 'rhombus'] : so.name === 'box' ? ['square'] : [];
-    const wrongs = shuffle(rng, ['circle', 'triangle', 'square', 'rectangle', 'hexagon'].filter((x) => x !== so.face && !avoid.includes(x))).slice(0, 2);
-    const why = { cube: 'Every face of a cube is a square. Trace around one and you draw a square.', box: 'Every face of a rectangular prism is a rectangle. Trace around one and you draw a rectangle.', prism: 'The two end faces of a triangular prism are triangles. Trace around one end and you draw a triangle.', cylinder: 'The two flat faces of a cylinder are circles, one at each end.', cone: 'The one flat face of a cone is a circle, at its bottom.' }[so.name];
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [so.face, ...wrongs].map((x) => `shape:${x}`)), answer: `shape:${so.face}`, explain: why, visual: { kind: 'solid', name: so.name }, explainVisual: null };
+  // Clay that is painted, turned, stretched or cut: is it the same solid still?
+  'qve9-clay': (rng) => {
+    const s = pick(rng, QVE9_KINDS6); const fresh = rng() < 0.5; const isNew = (c) => QVE9_FRESH[s].includes(c); const usable = Object.keys(QVE9_CLAY).filter((c) => isNew(c) || ['paint', 'turn', 'big', 'small', 'taller'].includes(c)); const right = pick(rng, usable.filter((c) => isNew(c) === fresh)); const wrong = shuffle(rng, usable.filter((c) => isNew(c) !== fresh)).filter((c, i, a) => !(c === 'small' && a.includes('big'))).slice(0, 2); const T = (c) => QVE9_CLAY[c][0];
+    return qve9Ask(rng, { story: `This ${QVE9_NAME[s]} is made of clay.`, prompt: fresh ? 'Which change makes it a new solid?' : `Which change leaves it a ${QVE9_NAME[s]}?`, show: `o.${s}.${pick(rng, Object.keys(QVE9_SOLIDS[s]).filter((x) => !['small', 'lying', 'down'].includes(x)))}.${qve9Hue(rng)}`, answer: T(right), key: `qve9 clay ${s}`, wrong: wrong.map((c) => [T(c), 'That', qve9ClayWhy(s, c)]), explain: `${T(right)}. That ${qve9ClayWhy(s, right)}` });
   },
-  'so1-real': (rng) => {
-    const so = pick(rng, SOLIDS1); const thing = pick(rng, so.things);
-    return { type: 'choice', story: null, prompt: `${thing} is shaped like which solid?`, choices: shuffle(rng, [so.label, ...wrongSolidNames(rng, so, 2).map((x) => x.label)]), answer: so.label,
-      explain: `${thing} is a ${so.label}. It ${so.has}.`, visual: null, explainVisual: null };   // no picture: the solid itself would give the answer away
-  },
-  'so1-special': (rng) => pick(rng, [
-    { type: 'choice', story: null, prompt: 'Is this cube a rectangular prism too?', choices: ['Yes', 'No'], answer: 'Yes', explain: 'Yes. A cube has six faces that are all squares, and every square is a special rectangle, so a cube is a special rectangular prism.', visual: { kind: 'solid', name: 'cube' }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Is this rectangular prism a cube?', choices: ['Yes', 'No'], answer: 'No', explain: 'No. A cube has six faces that are all squares. The faces of this rectangular prism are longer than they are tall, so it is not a cube.', visual: { kind: 'solid', name: 'box' }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Is this triangular prism a rectangular prism?', choices: ['Yes', 'No'], answer: 'No', explain: 'No. Its two end faces are triangles, and a rectangular prism has six faces that are all rectangles.', visual: { kind: 'solid', name: 'prism' }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Does this sphere have any flat faces?', choices: ['Yes', 'No'], answer: 'No', explain: 'No. A sphere is round all over, so it has no flat faces and no vertices.', visual: { kind: 'solid', name: 'sphere' }, explainVisual: null },
-  ]),
-  'so1-prism-faces': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'How many faces of this triangular prism are triangles?', choices: shuffle(rng, ['2', '3', '5']), answer: '2', explain: 'Two of its faces are triangles, one at each end. The other three faces are rectangles.', visual: { kind: 'solid', name: 'prism' }, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'How many faces of this triangular prism are rectangles?', choices: shuffle(rng, ['2', '3', '5']), answer: '3', explain: 'Three of its faces are rectangles, the ones between the two triangle ends. It has five faces in all.', visual: { kind: 'solid', name: 'prism' }, explainVisual: null }),
-  'so1-which-solid': (rng) => {
-    const asks = [
-      { name: 'cylinder', prompt: 'Which solid has two flat circle faces and a curved surface between them?' },
-      { name: 'sphere', prompt: 'Which solid has no flat faces at all?' },
-      { name: 'cone', prompt: 'Which solid has one flat face and comes to a point at the top?' },
-      { name: 'prism', prompt: 'Which solid has two triangle faces and three rectangle faces?' },
-      { name: 'cube', prompt: 'Which solid has six faces that are all squares?' },
-      { name: 'box', prompt: 'Which solid has six rectangle faces, like a cereal box?' },
-    ];
-    const ask = pick(rng, asks); const so = solid1(ask.name);
-    const wrongs = shuffle(rng, SOLIDS1.filter((x) => x.name !== so.name && !(SOLID_ALSO[so.name] || []).includes(x.label) && !(so.name === 'box' && x.name === 'cube'))).slice(0, 2);
-    return { type: 'choice', story: null, prompt: ask.prompt, choices: shuffle(rng, [so.label, ...wrongs.map((x) => x.label)]), answer: so.label, explain: `A ${so.label} ${so.has}.`, visual: null, explainVisual: null };
+  // A cube is a rectangular prism too, but most rectangular prisms are not cubes.
+  'qve9-is': (rng) => {
+    const cube = rng() < 0.4; const yes = rng() < 0.5; const s = yes ? (cube ? 'cube' : pick(rng, ['cube', 'cube', 'box'])) : cube ? 'box' : pick(rng, ['prism', 'cylinder', 'prism']); const l = qve9AnyLook(rng, s); const words = qve9FaceWords(s, l); const what = cube ? 'cube' : 'rectangular prism';
+    return qve9Ask(rng, { prompt: `Is this a ${what}?`, show: `o.${s}.${l}.${qve9Hue(rng)}`, yes, key: `qve9 is ${what} ${s}`, why: yes ? (s === 'cube' && !cube ? 'would mean a square is not a rectangle, but a square is a special rectangle.' : `would mean its faces do not fit, but it has ${words}.`) : `would mean only ${cube ? 'square' : 'rectangle'} faces, but this one has ${words}.`,
+      explain: yes ? (s === 'cube' && !cube ? 'Yes. A square is a special rectangle, so a cube is a special rectangular prism.' : `Yes. It has ${words}.`) : `No. It has ${words}.` });
   },
 });
 
-// Joining shapes (pass KY, TEKS 1.6F). Every figure is drawn by JoinedPic in ui.jsx under the same key.
-const JOINED = [
-  { figure: 'square-2tri', pieces: 'Two triangles', count: 2, piece: 'triangle', result: 'square', story: 'Two triangles are joined along their longest sides.', how: 'joined along their longest sides', why: 'Two triangles joined along their longest sides make a square, with four sides the same length and four square corners.' },
-  { figure: 'triangle-2tri', pieces: 'Two triangles', count: 2, piece: 'triangle', result: 'triangle', story: 'Two triangles are joined along a short side.', how: 'joined along a short side', why: 'Two triangles joined along a short side make a bigger triangle, with three sides and three vertices.' },
-  { figure: 'rect-2tri', pieces: 'Two triangles', count: 2, piece: 'triangle', result: 'rectangle', story: 'Two long triangles are joined along their longest sides.', how: 'the long ones, joined along their longest sides', why: 'Two long triangles joined along their longest sides make a rectangle, with two long sides and two short sides.' },
-  { figure: 'rhombus-2tri', pieces: 'Two triangles', count: 2, piece: 'triangle', result: 'rhombus', story: 'Two triangles with all their sides the same length are joined bottom to bottom.', how: 'joined bottom to bottom', why: 'Two triangles with all their sides the same length, joined bottom to bottom, make a rhombus, with four sides the same length.' },
-  { figure: 'rect-2sq', pieces: 'Two squares', count: 2, piece: 'square', result: 'rectangle', story: 'Two squares sit side by side.', how: 'side by side', tap: 'two squares side by side', why: 'Two squares side by side make a rectangle, with two long sides and two short sides.' },
-  { figure: 'rect-3sq', pieces: 'Three squares', count: 3, piece: 'square', result: 'rectangle', story: 'Three squares sit in a row.', how: 'in a row', tap: 'three squares in a row', why: 'Three squares in a row make a longer rectangle, with two long sides and two short sides.' },
-  { figure: 'square-4sq', pieces: 'Four squares', count: 4, piece: 'square', result: 'square', story: 'Four squares sit two on top and two underneath.', how: 'two on top and two underneath', tap: 'four squares, two on top and two underneath,', why: 'Four squares, two on top and two underneath, make a bigger square, with four sides the same length.' },
-  { figure: 'square-4tri', pieces: 'Four triangles', count: 4, piece: 'triangle', result: 'square', story: 'Four triangles meet in the middle.', how: 'meeting in the middle', why: 'Four triangles meeting in the middle make a square, with four sides the same length and four square corners.' },
-  { figure: 'triangle-4tri', pieces: 'Four triangles', count: 4, piece: 'triangle', result: 'triangle', story: 'Four triangles sit three in the corners and one in the middle.', how: 'three in the corners and one in the middle', why: 'Four triangles, three in the corners and one in the middle, make a bigger triangle, with three sides and three vertices.' },
-  { figure: 'trapezoid-3tri', pieces: 'Three triangles', count: 3, piece: 'triangle', result: 'trapezoid', story: 'Three triangles sit in a row.', how: 'in a row', tap: 'three triangles in a row', why: 'Three triangles in a row make a trapezoid, with four sides and two level sides, one long and one short.' },
-  { figure: 'hexagon-6tri', pieces: 'Six triangles', count: 6, piece: 'triangle', result: 'hexagon', story: 'Six triangles meet in the middle.', how: 'meeting in the middle', tap: 'six triangles meeting in the middle', why: 'Six triangles meeting in the middle make a hexagon, with six sides and six vertices.' },
-  { figure: 'hexagon-2trap', pieces: 'Two trapezoids', count: 2, piece: 'trapezoid', result: 'hexagon', story: 'Two trapezoids sit one on top of the other.', how: 'one on top of the other', tap: 'two trapezoids, one on top of the other,', why: 'Two trapezoids, one on top of the other, make a hexagon, with six sides and six vertices.' },
-];
-const JOIN_RESULTS = ['square', 'triangle', 'rectangle', 'rhombus', 'trapezoid', 'hexagon'];
-const JOIN_LABELS = [...new Set(JOINED.map((f) => f.pieces))];
-const labelsFor = (result) => [...new Set(JOINED.filter((f) => f.result === result).map((f) => f.pieces))];
-// Yes and no pairs for Can these make that? The no pairs are the plainly impossible ones: straight-sided pieces never make a
-// circle, and two, three or four squares never make a triangle, or two squares a hexagon.
-const JOIN_NO = [
-  { pieces: 'Two squares', result: 'triangle', why: 'No. Two squares side by side make a rectangle, with four square corners, never a triangle.' },
-  { pieces: 'Two squares', result: 'hexagon', why: 'No. Two squares side by side make a rectangle, which has four sides. A hexagon needs six.' },
-  { pieces: 'Three squares', result: 'triangle', why: 'No. Three squares in a row make a long rectangle, with four square corners, never a triangle.' },
-  { pieces: 'Four squares', result: 'triangle', why: 'No. Four squares make a bigger square or a long rectangle, with square corners, never a triangle.' },
-  { pieces: 'Two squares', result: 'circle', why: 'No. Squares have straight sides and square corners, so they can never make a round circle.' },
-  { pieces: 'Two triangles', result: 'circle', why: 'No. Triangles have straight sides, so they can never make a round circle.' },
-  { pieces: 'Six triangles', result: 'circle', why: 'No. Six triangles meeting in the middle make a hexagon, with six straight sides, never a round circle.' },
-];
+// Joining shapes (joining-shapes). What each piece and each outline is like, in the words of the reasons.
+const QVE9_LOOK = { triangle: 'has three straight sides', corner: 'has three straight sides', square: 'has four sides the same length', rectangle: 'has two long sides and two short sides', rhombus: 'has four sides the same length, and it leans', trapezoid: 'has one long side across from a short side', half: 'has one straight side and one curved side', quarter: 'has two straight sides and one curved side', hexagon: 'has six sides', circle: 'is curved all the way around', 'half circle': 'has one straight side and one curved side', 'quarter circle': 'has two straight sides and one curved side' };
+// A shape that is also the other one, so the two never stand together as a right and a wrong choice.
+const QVE9_ALSO = { square: ['rectangle', 'rhombus'], rectangle: ['square'], rhombus: ['square'] }; const qve9Clear = (a, b) => a !== b && !(QVE9_ALSO[a] || []).includes(b);
+const QVE9_ALL = Object.keys(QVE9_FIGS); const QVE9_PAIRS = QVE9_ALL.filter((f) => QVE9_FIGS[f][1].length === 2); const QVE9_SAME = QVE9_ALL.filter((f) => new Set(QVE9_FIGS[f][1].map(([k]) => k)).size === 1);
+// The tile that shows a piece: a triangle cut from a square has a square corner, and one from the grid of equal triangles has none.
+const qve9Even = (f) => /^(?:hex|bigtri|trap(?!sq)|rhom)/.test(f); const qve9TileOf = (f, i) => { const k = QVE9_FIGS[f][1][i][0]; return k === 'half circle' ? 'half' : k === 'quarter circle' ? 'quarter' : k === 'triangle' && !qve9Even(f) ? 'corner' : k; };
 Object.assign(GENERATORS, {
-  'j1-made-what': (rng) => {
-    const f = pick(rng, JOINED); const wrongs = shuffle(rng, JOIN_RESULTS.filter((x) => x !== f.result && !(ALSO_TRUE_OF[f.result] || []).includes(x))).slice(0, 2);
-    return { type: 'choice', story: f.story, prompt: 'What shape do they make?', choices: shuffle(rng, [f.result, ...wrongs]), answer: f.result, explain: f.why, visual: { kind: 'joined', figure: f.figure }, explainVisual: null };
+  // The gap a piece leaves: which piece goes back in it? Each tile may be turned, so its sides tell and not the way it stands.
+  'qve9-gap': (rng) => {
+    const f = pick(rng, QVE9_ALL.filter((x) => x !== 'recttri2')); const ps = QVE9_FIGS[f][1]; const kind = pick(rng, [...new Set(ps.map(([k]) => k))]); const i = pick(rng, ps.map(([k], x) => (k === kind ? x : -1)).filter((x) => x >= 0)); const right = qve9TileOf(f, i); const near = /^(?:circ|half)/.test(f) ? ['half', 'quarter', 'corner'] : qve9Even(f) ? ['triangle', 'rhombus', 'trapezoid'] : ['corner', 'square', 'rectangle', 'half']; const h = qve9Hue(rng); const tile = (k) => qve9C(`p.${k}.${randInt(rng, 0, 3)}.${h}`); const w = shuffle(rng, near.filter((k) => k !== right)).slice(0, 2);
+    return qve9Ask(rng, { story: 'This shape has a gap.', prompt: 'Which piece fills the gap?', show: `m.${f}.${i}.${h}`, answer: tile(right), key: `qve9 gap ${f}`, wrong: w.map((k) => [tile(k), 'This piece', `${QVE9_LOOK[k]}. The gap does not.`]), explain: `This piece ${QVE9_LOOK[right]}, and so does the gap.` });
   },
-  'j1-how-many': (rng) => {
-    const f = pick(rng, JOINED); const choices = shuffle(rng, [String(f.count), ...shuffle(rng, [2, 3, 4, 6].filter((n) => n !== f.count)).slice(0, 2).map(String)]);
-    return { type: 'choice', story: null, prompt: `How many ${f.piece}s make this ${f.result}?`, choices, answer: String(f.count), explain: `Count the pieces between the seams. ${f.pieces} make this ${f.result}, so the answer is ${f.count}.`, visual: { kind: 'joined', figure: f.figure }, explainVisual: null };
+  // Two pieces with a red side each. The same two triangles make a square one way and a bigger triangle another way.
+  'qve9-red': (rng) => {
+    const f = pick(rng, [...QVE9_PAIRS, 'sqtri2', 'cornertri2']); const made = qve9Makes(f); const h = qve9Hue(rng); const sameSet = (x) => QVE9_PAIRS.some((y) => qve9Makes(y) === qve9Makes(x) && qve9Pieces(y) === qve9Pieces(f)); const outs = shuffle(rng, QVE9_ALL).filter((x, i, a) => qve9Clear(made, qve9Makes(x)) && a.findIndex((y) => qve9Makes(y) === qve9Makes(x)) === i).sort((x, y) => sameSet(y) - sameSet(x)).slice(0, 2); const tile = (x) => qve9C(`w.${x}.${h === 'r' ? 'g' : h}`);
+    return qve9Ask(rng, { story: 'Put the red sides of these two pieces together.', prompt: 'What shape do they make?', show: `r.${f}.${randInt(rng, 0, 3)}.${h === 'r' ? 'g' : h}`, answer: tile(f), key: `qve9 red ${f}`, wrong: outs.map((x) => [tile(x), 'This one', `${QVE9_LOOK[qve9Makes(x)]}. These two pieces do not make that.`]), explain: `They make this one. It ${QVE9_LOOK[made]}.` });
   },
-  'j1-which-pieces': (rng) => {
-    const f = pick(rng, JOINED); const wrongs = shuffle(rng, JOIN_LABELS.filter((l) => !labelsFor(f.result).includes(l))).slice(0, 2);
-    return { type: 'choice', story: null, prompt: `Which shapes were joined to make this ${f.result}?`, choices: shuffle(rng, [f.pieces, ...wrongs]), answer: f.pieces, explain: `${f.why} Look for the seams, the lines where the pieces meet.`, visual: { kind: 'joined', figure: f.figure }, explainVisual: null };
+  // One shape made another way. One wrong tile is the very same way again, so the picture above has to be read, and one makes another shape.
+  'qve9-way': (rng) => {
+    const target = pick(rng, ['hexagon', 'hexagon', 'square', 'square', 'rectangle', 'rectangle', 'triangle', 'trapezoid', 'circle']); const mine = shuffle(rng, QVE9_ALL.filter((f) => qve9Makes(f) === target)); const h = qve9Hue(rng); const tile = (f) => qve9C(`s.${f}.${h}`); const same = (f) => QVE9_FIGS[f][1].some(([k]) => QVE9_FIGS[mine[0]][1].some(([j]) => j === k)); const far = shuffle(rng, QVE9_ALL.filter((f) => qve9Clear(target, qve9Makes(f)))).sort((a, b) => same(b) - same(a)); const w = [mine[0], far[0]];
+    return qve9Ask(rng, { story: `This ${target} is made of ${qve9Pieces(mine[0])}.`, prompt: `Which picture shows another way to make a ${target}?`, show: `s.${mine[0]}.${h}`, answer: tile(mine[1]), key: `qve9 way ${target}`, wrong: w.map((f, i) => [tile(f), 'This one', i ? `makes another shape. It ${QVE9_LOOK[qve9Makes(f)]}.` : 'shows the same way again. Look for pieces that are not the same.']), explain: `This ${target} is made of ${qve9Pieces(mine[1])}.` });
   },
-  'j1-tap-result': (rng) => {
-    const f = pick(rng, JOINED.filter((x) => x.tap)); const avoid = f.result === 'square' ? ['rectangle', 'rhombus'] : [];
-    const wrongs = shuffle(rng, JOIN_RESULTS.filter((x) => x !== f.result && !avoid.includes(x))).slice(0, 2);
-    return { type: 'choice', story: null, prompt: `Tap the shape that ${f.tap} make.`, choices: shuffle(rng, [f.result, ...wrongs].map((x) => `shape:${x}`)), answer: `shape:${f.result}`, explain: f.why, visual: null, explainVisual: null };
+  // The whole shape with no seams, and one piece at the same size: how many pieces fill it?
+  'qve9-fill': (rng) => {
+    const n = pick(rng, [2, 3, 3, 4, 4, 6]); const f = pick(rng, QVE9_SAME.filter((x) => QVE9_FIGS[x][1].length === n)); const nums = shuffle(rng, [2, 3, 4, 6].filter((v) => v !== n && Math.abs(v - n) < 4)).slice(0, 2); const h = qve9Hue(rng);
+    return qve9Ask(rng, { story: 'Here is one piece, and here is a whole shape.', prompt: 'How many of these pieces fill the shape?', show: `q.${f}.${h}+w.${f}.${h}`, answer: String(n), key: `qve9 fill ${f}`, wrong: nums.map((v) => [String(v), capFirst(QVE9_NUM[v]), v < n ? 'would leave part of the shape empty.' : 'would be too many, and some would not fit inside.']), explain: `${capFirst(QVE9_NUM[n])} pieces fill it, with no gaps and none on top of each other.` });
   },
-  // Mended in pass QV (reader G1A's M2): one way to make a shape is drawn, and the child taps a picture of another way. In words alone ("Three
-  // triangles") more than one choice could make the shape, joined some other way, so every choice is a drawn figure, and each shows one shape.
-  'j1-more-ways': (rng) => {
-    const target = pick(rng, ['square', 'rectangle', 'hexagon']); const [shown, right] = shuffle(rng, JOINED.filter((f) => f.result === target));
-    const also = IS_ALSO[target] || [];   // a square is a special rectangle, so it is never a wrong choice for one
-    const wrongs = []; for (const f of shuffle(rng, JOINED.filter((x) => x.result !== target && !also.includes(x.result)))) if (wrongs.length < 2 && !wrongs.some((w) => w.result === f.result)) wrongs.push(f);
-    const low = (f) => f.pieces.charAt(0).toLowerCase() + f.pieces.slice(1); const chip = (f) => `joined:${f.figure}`;
-    return { type: 'choice', story: `Here is ${aOrAn(target)} ${target} made from ${low(shown)}.`, prompt: `Which picture shows another way to make ${aOrAn(target)} ${target}?`, choices: shuffle(rng, [right, ...wrongs].map(chip)), answer: chip(right),
-      explain: `${right.why} So ${aOrAn(target)} ${target} can be made in more than one way.`, visual: { kind: 'joined', figure: shown.figure }, explainVisual: null,
-      whyNot: Object.fromEntries(wrongs.map((f) => [chip(f), { name: `That ${f.result}`, why: `is made from ${low(f)}, and it is not ${aOrAn(target)} ${target}.` }])), alsoRight: [] };
+  // The seams tell which pieces are inside: the tiles are the pieces of this shape and the pieces of two others.
+  'qve9-seams': (rng) => {
+    const f = pick(rng, QVE9_ALL); const h = qve9Hue(rng); const ps = QVE9_FIGS[f][1]; const n = ps.length; const near = shuffle(rng, QVE9_ALL.filter((x) => qve9Pieces(x) !== qve9Pieces(f))).sort((a, b) => (qve9Makes(b) === qve9Makes(f)) - (qve9Makes(a) === qve9Makes(f))); const w = [near[0], near.find((x) => qve9Pieces(x) !== qve9Pieces(near[0]))]; const tile = (x) => qve9C(`l.${x}.${h}`);
+    const why = (x) => { const m = QVE9_FIGS[x][1].length; if (m !== n) return `has ${qve9Many(m, 'piece')}. Count the pieces between the seams.`; const extra = QVE9_FIGS[x][1].map(([k]) => k).find((k) => !ps.some(([j]) => j === k)); return extra ? `has a ${extra}, and there is no ${extra} between these seams.` : 'does not have these pieces. Match them one at a time.'; };
+    return qve9Ask(rng, { story: 'Look at the seams.', prompt: 'Which pieces made this shape?', show: `s.${f}.${h}`, answer: tile(f), key: `qve9 seams ${f}`, wrong: w.map((x) => [tile(x), 'This tile', why(x)]), explain: `The seams show ${qve9Pieces(f)}.` });
   },
-  'j1-can': (rng) => {
-    if (rng() < 0.55) { const f = pick(rng, JOINED);
-      return { type: 'choice', story: null, prompt: `Can ${f.pieces.toLowerCase()} make a ${f.result}?`, choices: ['Yes', 'No'], answer: 'Yes', explain: `Yes. ${f.why}`, visual: { kind: 'joined', figure: f.figure }, explainVisual: null }; }
-    const n = pick(rng, JOIN_NO);
-    return { type: 'choice', story: null, prompt: `Can ${n.pieces.toLowerCase()} make a ${n.result}?`, choices: ['Yes', 'No'], answer: 'No', explain: n.why, visual: null, explainVisual: null };
+});
+
+// Stacking solids (stacking-solids). Boxes with a piece out of them: the box as it stands, and the piece that fills it, both as piles of cubes.
+const QVE9_BOXES = [['22x21', '1'], ['222x221', '1'], ['33x32', '1'], ['222x222x221', '1'], ['22x11', '11'], ['21x21', '1x1'], ['22x20', '2'], ['222x220', '2'], ['222x211', '11'], ['33x31', '2'], ['221x221', '1x1'], ['222x111', '111'], ['33x30', '3'], ['221x221x221', '1x1x1'], ['222x200', '22'], ['333x311', '22'], ['322x322', '11x11'], ['222x211x211', '11x11'], ['21x11', '01x11'], ['222x221x211', '01x11']];
+const QVE9_FILL = [['1'], ['11', '2', '1x1'], ['111', '3', '1x1x1'], ['22', '11x11'], ['01x11', '10x11', '11x10']]; const qve9Class = (g) => QVE9_FILL.findIndex((xs) => xs.includes(g));
+const QVE9_TOWERS = ['21x10', '21x11', '22x11', '31x10', '221x110', '211x110', '12x01', '11x11', '111x110', '21', '211', '22x10', '321x100', '32x11', '211x100', '222x111', '31x11', '311x110', '221x111', '32x21'].filter((g) => { const h = qve9Piles(g); return h.every((r, y) => r.every((n, x) => n >= qve9At(h, x + 1, y) && n >= qve9At(h, x, y + 1))); });
+const QVE9_DOUBLE = { 11: ['11x11', '22'], 2: ['22', '2x2', '11x11'], 111: ['111x111', '222'], 3: ['33', '3x3'], '11x11': ['22x22'], '11x10': ['111x111', '22x20'] };
+const QVE9_OTHER = ['1', '11', '111', '21x10', '11x10', '11x11', '111x110', '22x10', '21x11', '111x111', '22', '22x11', '222', '22x22', '333', '222x220', '22x21', '321x100'];
+const QVE9_TOPS = { yes: [['prism', 'stand'], ['cylinder', 'can'], ['cylinder', 'coin'], ['box', 'flat'], ['box', 'tall'], ['cube', 'plain']], no: [['cone', 'plain'], ['cone', 'wide'], ['prism', 'tent'], ['prism', 'long'], ['prism', 'wedge'], ['cylinder', 'lying'], ['sphere', 'plain']] };
+const QVE9_TOP_WHY = { cone: 'comes to a point at the top, so a block would tip off.', prism: 'comes to a thin edge at the top, so a block would tip off.', cylinder: 'has its curved side on top, so a block would tip off.', sphere: 'is round on top, so a block would roll off.' };
+Object.assign(GENERATORS, {
+  // Two blocks pushed together make one plain solid. The slip is to say what each block is, two cubes and so a cube.
+  'qve9-push': (rng) => {
+    const b = pick(rng, Object.keys(QVE9_BUILDS).filter((x) => QVE9_BUILDS[x].made)); const [s, l] = QVE9_BUILDS[b].made; const round = s === 'cylinder'; const h = qve9Hue(rng); const tile = (x, y) => qve9C(`o.${x}.${y}.${h}`); const near = { box: ['cube', 'prism', 'cylinder'], cube: ['box', 'prism', 'cylinder'], cylinder: ['box', 'cone', 'sphere'] }[s]; const w = [near[0], pick(rng, near.slice(1))]; const look = { cube: 'plain', box: l === 'tower' ? 'post' : 'tower', prism: 'tent', cylinder: 'can', cone: 'plain', sphere: 'plain' };
+    const why = (x) => (x === 'cube' ? 'is the same length every way. These two blocks together are longer one way.' : x === 'box' ? (round ? 'has no curved side, and these blocks do.' : 'is longer one way. These two blocks together are not.') : x === 'prism' ? 'has a triangle at each end. These two blocks together do not.' : x === 'cone' ? 'comes to a point, and these blocks do not.' : x === 'sphere' ? 'has no flat faces, and these blocks do.' : 'has a curved side. These blocks have only flat faces.');
+    return qve9Ask(rng, { story: 'Push these two blocks together.', prompt: 'What solid do they make?', show: `a.${b}.${h}`, answer: tile(s, l), key: `qve9 push ${b}`, wrong: w.map((x) => [tile(x, look[x]), 'This one', why(x)]), explain: `They make this one, a ${QVE9_NAME[s]}.` });
+  },
+  // A joined solid with no name of its own, and the blocks still to be found in it.
+  'qve9-inside': (rng) => {
+    const all = Object.keys(QVE9_BUILDS).filter((x) => !QVE9_BUILDS[x].made); const b = pick(rng, all); const names = (x) => QVE9_BUILDS[x].blocks().map(([n]) => n); const T = (x) => capFirst(qve9Blocks(x)); const n = names(b).length; const has = names(b); const near = shuffle(rng, all.filter((x) => T(x) !== T(b) && names(x).length === n && !(has.includes('cube') && names(x).includes('rectangular prism')) && !(has.includes('rectangular prism') && names(x).includes('cube')))); const spare = shuffle(rng, all.filter((x) => T(x) !== T(b) && names(x).length === n)); const w = []; [...near, ...spare].forEach((x) => { if (w.length < 2 && !w.some((y) => T(y) === T(x))) w.push(x); });
+    const why = (x) => { const c = qve9Count(names(x)); const m = qve9Count(has); const extra = Object.keys(c).find((k) => !m[k]); const more = Object.keys(c).find((k) => c[k] > (m[k] || 0)); return extra ? `is not right. There is no ${extra} in this solid.` : `is not right. There is only one ${more} in this solid.`; };
+    return qve9Ask(rng, { prompt: 'Which blocks made this solid?', show: `b.${b}.${qve9Hue(rng)}`, answer: T(b), key: `qve9 inside ${T(b)}`, wrong: w.map((x) => [T(x), 'That', why(x)]), explain: `${T(b)}. Look for each block, from the bottom to the top.` });
+  },
+  // Cubes in piles, some with a cube nobody can see. The slip is the number that shows.
+  'qve9-hidden': (rng) => {
+    const under = QVE9_TOWERS.filter((g) => qve9Cubes(g).all > qve9Cubes(g).seen); const g = pick(rng, rng() < 0.65 ? under : QVE9_TOWERS.filter((x) => !under.includes(x))); const { all, seen } = qve9Cubes(g); const w = all > seen ? [seen, pick(rng, [all + 1, seen > 2 ? seen - 1 : all + 2])] : shuffle(rng, [all + 1, all - 1]);
+    return qve9Ask(rng, { story: 'No cube floats, and none hide in back.', prompt: 'How many cubes made this?', show: `c.${g}.${qve9Hue(rng)}`, answer: String(all), key: `qve9 hidden ${g}`, wrong: w.map((v) => [String(v), capFirst(QVE9_NUM[v]), v < all ? (v === seen ? 'counts only the cubes you can see. Something holds up the top.' : 'leaves out some cubes. Count each pile from the bottom up.') : 'is too many. Count each pile from the bottom up.']),
+      explain: all > seen ? `${capFirst(QVE9_NUM[seen])} cubes show, and ${all - seen === 1 ? 'one more is' : `${QVE9_NUM[all - seen]} more are`} hidden under the top.` : 'Every cube shows, and nothing is hidden under the top.' });
+  },
+  // A box with one piece out of it. The gap is measured in cubes, and a bent gap needs a bent piece.
+  'qve9-finish': (rng) => {
+    const [box, piece] = pick(rng, QVE9_BOXES); const me = qve9Class(piece); const h = qve9Hue(rng); const tile = (g) => qve9C(`k.${g}.${h}`); const w = shuffle(rng, [0, 1, 2, 3, 4].filter((c) => c !== me && Math.abs(c - me) < 3)).slice(0, 2).map((c) => pick(rng, QVE9_FILL[c])); const need = qve9Cubes(piece).all; const why = (g) => { const n = qve9Cubes(g).all; return n < need ? 'is too small, so part of the gap stays empty.' : n > need ? 'is too big, so part of it sticks out.' : qve9Class(g) === 4 ? 'turns a corner, and the gap is straight.' : 'is straight, and the gap turns a corner.'; };
+    return qve9Ask(rng, { story: 'This is almost a box.', prompt: 'Which block fills the gap?', show: `c.${box}.${h}`, answer: tile(piece), key: `qve9 finish ${me}`, wrong: w.map((g) => [tile(g), 'This block', why(g)]), explain: `The gap needs ${qve9Many(need, 'cube')}${me === 4 ? ', and it turns a corner' : ''}.` });
+  },
+  // Join a joined block to its twin: the new block holds twice as many cubes, however the two are put together.
+  'qve9-twins': (rng) => {
+    const n = pick(rng, [2, 3, 4]); const g = pick(rng, Object.keys(QVE9_DOUBLE).filter((x) => qve9Cubes(x).all === n)); const right = pick(rng, QVE9_DOUBLE[g]); const h = qve9Hue(rng); const tile = (x) => qve9C(`k.${x}.${h}`); const count = (x) => qve9Cubes(x).all; const pool = shuffle(rng, [...QVE9_OTHER, '222x111'].filter((x) => count(x) !== 2 * n && count(x) !== n && Math.abs(count(x) - 2 * n) < 3)); const twin = pick(rng, Object.values(QVE9_DOUBLE).flat().filter((x) => count(x) !== 2 * n)); const w = [twin, pool.find((x) => count(x) !== count(twin))];
+    return qve9Ask(rng, { story: 'Join two blocks just like this one.', prompt: 'Which one could they make?', show: `c.${g}.${h}`, answer: tile(right), key: `qve9 twins ${n}`, wrong: w.map((x) => [tile(x), 'This one', `has ${count(x) < 2 * n ? 'too few' : 'too many'} cubes. Count the cubes in two of the blocks.`]), explain: `One block has ${QVE9_NUM[n]} cubes, and two blocks have ${QVE9_NUM[2 * n]}. So does this one.` });
+  },
+  // What can hold up another block? A triangular prism can, but only standing on its end.
+  'qve9-top': (rng) => {
+    const right = pick(rng, [['prism', 'stand'], ...QVE9_TOPS.yes]); const w = shuffle(rng, QVE9_TOPS.no).filter((x, i, a) => a.findIndex((y) => y[0] === x[0]) === i).slice(0, 2); const h = qve9Hue(rng); const tile = ([s, l]) => qve9C(`o.${s}.${l}.${h}`);
+    return qve9Ask(rng, { story: 'You want to stand a block on top.', prompt: 'Which one has a flat top?', answer: tile(right), key: `qve9 top ${right[0]}`, wrong: w.map((x) => [tile(x), 'This one', QVE9_TOP_WHY[x[0]]]), explain: `This one has a flat face on top, so a block can stand on it.` });
   },
 });
 
@@ -73045,7 +73279,6 @@ export function describeChoice(choice, q = null) {
   // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
   const teensSaid = qq4Said(raw); if (teensSaid) return teensSaid;
   // Pass QV: a joined figure by the shape it makes and its pieces (grade 1's Joining shapes).
-  const joinedOne = raw.startsWith('joined:') && JOINED.find((x) => x.figure === raw.slice(7)); if (joinedOne) return `${aOrAn(joinedOne.result)} ${joinedOne.result} made from ${joinedOne.pieces.charAt(0).toLowerCase()}${joinedOne.pieces.slice(1)}`;
   const bundleSaid = qve1Said(raw); if (bundleSaid) return bundleSaid;   // pass QV
   const compareSaid = qve6Said(raw); if (compareSaid) return compareSaid;   // pass QV (engineer E6)
   // Pass QS (engineer H2): a night, a step, somebody moving, a food or a plate, in the lessons' own words.
@@ -73139,7 +73372,7 @@ export function describeChoice(choice, q = null) {
   // A poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D), said by qudSaid.
   const verseSaid = qudSaid(raw); if (verseSaid) return verseSaid;
   // Grade 1's shapes, line drawings, cuts and shares (pass QV, engineer E3), said by qve3Said: a shape by its sides, never by its name.
-  const geoSaid = qve3Said(raw); if (geoSaid) return geoSaid;
+  const geoSaid = qve3Said(raw) || qve9Said(raw); if (geoSaid) return geoSaid;
   // A child's own drawings, plain and with a part added (pass QU, engineer E), said by queSaid.
   const draftSaid = queSaid(raw); if (draftSaid) return draftSaid;
   // A step of a job, a kind of page, a part of the plan for finding out, or a place to look (pass QU, engineer F), said by qufSaid.

@@ -204,6 +204,7 @@ const PICTURE_NAMES = {
   // every picture it shows, by the word or two that tell it (qtpsHeard).
   verse: { every: true, unnamed: (h, said) => L.qudTokens(h).filter((t) => !L.qudHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qudHeard(t).join(', ')})`) },   // a poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D)
   geo: { every: true, unnamed: (h, said) => L.qve3Tokens(h).filter((t) => !L.qve3Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qve3Heard(t).join(', ')})`) },   // grade 1's shapes, cuts and shares (pass QV, engineer E3)
+  blox: { every: true, unnamed: (h, said) => L.qve9Tokens(h).filter((t) => !L.qve9Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qve9Heard(t).join(', ')})`) },   // grade 1's solids and joined shapes (pass QV, engineer E9)
   draft: { every: true, unnamed: (h, said) => L.queTokens(h).filter((t) => !L.queHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.queName(t)) },
   mind: { every: true, unnamed: (h, said) => L.qtpsTokens(h).filter((t) => !L.qtpsHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtpsName(t)) },
   // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line

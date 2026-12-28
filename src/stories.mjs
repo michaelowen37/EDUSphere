@@ -3942,6 +3942,110 @@ STORIES['blends-both-ends'] = {
     '[slowly, warmly] In a blend, every letter keeps its sound. Skip a sound, and you read the wrong word.',
   ],
 };
+// The diver and the king (pass QV, writer WC). The lesson says of sing's last sound that it comes out of your nose, and that it stops when you pinch your nose; ring, king, sing, swing and
+// string end with it. The story says only that the words came out wrong. Cares: Dad is in his chair; the ring is a big one from a ring toss game.
+STORIES['ck-ng-wh'] = {
+  about: 'a king who lost a golden ring in a blue rug sea, and a diver whose best words would not come out',
+  more: [{ serial: 'S5271', after: 1, alt: 'The little brother on the blue rug holding his nose with one hand and the big golden ring up high with the other' }, { serial: 'S5272', after: 2, alt: 'The little brother with his nose still pinched and his chin shaking, their dad laughing in his chair' }, { serial: 'S5273', after: 3, alt: 'The girl in the crown pinching her own nose, her eyes wide' }, { serial: 'S5274', after: 5, alt: 'The king and the diver fallen over on the blue rug sea, both pinching their noses and laughing, a foil medal on the diver' }],
+  title: 'The diver and the king', art: 'S5270', cast: [],
+  alt: 'A girl in a paper crown on a couch, her little brother in goggles at the edge of a blue rug, their dad in a chair',
+  words: [
+    'The blue rug was the sea, and the couch was the castle. Sofia was the king, and the king\'s big golden ring lay at the bottom.',
+    'Her little brother Sami was the diver. He held his nose, jumped in, and came up with the ring. But he kept his nose pinched shut, and ring and king came out wrong.',
+    'Say it louder, said Sofia. Sami pinched harder and shouted, and the words came out worse. Dad laughed from his chair. Sami\'s chin began to shake.',
+    'Sofia pinched her own nose and tried. Sing would not sing, and king would not ring. That sound comes out of your nose, said Sofia, and you shut the door on it!',
+    'Let go of your nose, diver, said Sofia. Sami let go and took the biggest breath he could. I have the ring, my king, said Sami. Every word rang like a bell.',
+    'The king gave the diver a foil medal. Then they both pinched their noses and tried sing, swing and string. They fell over on the sea, laughing.',
+    'N and g together make sing\'s last sound. Pinch your nose, and it stops!',
+  ],
+  audio: [
+    '[playfully] The blue rug was the sea, and the couch was the castle. Sofia was the king, and the king\'s big golden ring lay at the bottom.',
+    '[calmly] Her little brother Sami was the diver. He held his nose, jumped in, and came up with the ring. [amused] But he kept his nose pinched shut, and ring and king came out wrong.',
+    '[in a grand, giggly voice] Say it louder, said Sofia. [calmly] Sami pinched harder and shouted, and the words came out worse. Dad laughed from his chair. Sami\'s chin began to shake.',
+    '[pause] [curious] Sofia pinched her own nose and tried. Sing would not sing, and king would not ring. [in a grand, giggly voice] That sound comes out of your nose, said Sofia, and you shut the door on it!',
+    '[in a grand, giggly voice] Let go of your nose, diver, said Sofia. [calmly] Sami let go and took the biggest breath he could. [in a small, proud voice] I have the ring, my king, said Sami. [calmly] Every word rang like a bell.',
+    '[delighted] The king gave the diver a foil medal. Then they both pinched their noses and tried sing, swing and string. They fell over on the sea, laughing.',
+    '[slowly, warmly] N and g together make sing\'s last sound. Pinch your nose, and it stops!',
+  ],
+};
+// Two jobs on the fridge (pass QV, writer WC). Match ends with T, C and H, which say just the chair sound; scrub starts with sss, cuh, rrr, three sounds, and without all three it turns into
+// rub (the lesson's lines). The word scrub is said by nobody before Ruben reads it. Cares: Dad is at the sink and then at the bathroom door; the tub is dry.
+STORIES['three-letter-teams'] = {
+  about: 'a list with two jobs, a boy who read it by himself, and a tub that got patted like a puppy',
+  more: [{ serial: 'S5276', after: 2, alt: 'The boy beside a laundry basket with every sock matched in pairs on the floor' }, { serial: 'S5277', after: 3, alt: 'The boy at the bathroom door with one sock in his hand, looking at the tub' }, { serial: 'S5278', after: 4, alt: 'The boy patting the side of the tub with a dry sock, his dad looking in at the door' }, { serial: 'S5279', after: 5, alt: 'The boy leaning over the tub with a brush and a bar of soap, bubbles on the tub and on his nose' }],
+  title: 'Two jobs on the fridge', art: 'S5275', cast: [],
+  alt: 'A boy looking up at a list on the fridge, his dad fixing the sink behind him',
+  words: [
+    'Dad left a list on the fridge with two jobs on it. Ruben wanted to read it by himself, so Dad went on fixing the sink.',
+    'The first job had a hard word before the socks. Ruben said a sound for every letter, and it ended tuh, cuh, huh. That was no word.',
+    'Wait, said Ruben. Those last three letters are a team, and they say just the chair sound. Match! He matched every sock.',
+    'The second job had a long word before the tub. It began with three letters in a row. Another team, thought Ruben, and he skipped them. Rub the tub, said Ruben.',
+    'So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. Dad looked in and asked if the tub felt better.',
+    'Ruben ran back and looked hard at the long word. These three each keep a sound, said Ruben. Sss, cuh, rrr. Scrub! Out came the brush, and the tub got a real bath.',
+    'Three letters side by side are not always a team. Say all three, or scrub turns into rub.',
+  ],
+  audio: [
+    '[cheerfully] Dad left a list on the fridge with two jobs on it. Ruben wanted to read it by himself, so Dad went on fixing the sink.',
+    '[thoughtful] The first job had a hard word before the socks. Ruben said a sound for every letter, and it ended tuh, cuh, huh. That was no word.',
+    '[in a husky, cheerful voice] Wait, said Ruben. Those last three letters are a team, and they say just the chair sound. Match! [calmly] He matched every sock.',
+    '[calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Ruben, and he skipped them. [in a husky, cheerful voice] Rub the tub, said Ruben.',
+    '[playfully] So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. [amused] Dad looked in and asked if the tub felt better.',
+    '[pause] [curious] Ruben ran back and looked hard at the long word. [in a husky, cheerful voice] These three each keep a sound, said Ruben. Sss, cuh, rrr. Scrub! [calmly] Out came the brush, and the tub got a real bath.',
+    '[slowly, warmly] Three letters side by side are not always a team. Say all three, or scrub turns into rub.',
+  ],
+};
+// What is a be? (pass QV, writer WC). With the last letter covered, bed is be and web is we, and each reads true as an open vowel that says its name; one more letter at the end, and
+// the vowel is short again (the lesson's he and hen, be and bed, we and web). Cares: a bedroom at bedtime, nothing else.
+STORIES['open-vowels'] = {
+  about: 'a bedtime book read to a little brother, a cat that sat on the be, and what was hiding under a thumb',
+  more: [{ serial: 'S5281', after: 1, alt: 'The little brother with one hand up and a puzzled face, asking about the line his sister just read' }, { serial: 'S5282', after: 2, alt: 'The little brother laughing so hard that his pillow falls to the floor' }, { serial: 'S5283', after: 3, alt: 'The girl sliding her thumb away from the edge of the page, her eyes wide' }, { serial: 'S5284', after: 5, alt: 'The girl reading on with both thumbs sticking straight up, her little brother asleep' }],
+  title: 'What is a be?', art: 'S5280', cast: [],
+  alt: 'A girl sitting on the edge of a bed with a big picture book open in both hands, her little brother tucked in beside her',
+  words: [
+    'It was Leila\'s turn to read the bedtime book to Zaid. She held the big book open, and her thumbs lay on the page.',
+    'The cat sat on the be, read Leila. What is a be? asked Zaid. Leila did not know, so she read the next line.',
+    'A bug was in the we, read Leila. Zaid laughed so hard that his pillow slid to the floor. She read both lines again, loudly. They were just as silly.',
+    'Just then Leila saw the tip of a letter under her thumb. She slid her thumb away, and there sat the letter d. My thumb hid the last letter, said Leila.',
+    'That letter shuts the vowel in, said Leila, so the vowel is short. Bed! The cat sat on the bed. Under her other thumb was the letter b, and the bug was in a web.',
+    'Zaid fell asleep before the last page. Leila read on with both thumbs sticking straight up, and every bed stayed a bed.',
+    'A letter after a vowel shuts it in. Put one more letter at the end, and the vowel is short again.',
+  ],
+  audio: [
+    '[softly] It was Leila\'s turn to read the bedtime book to Zaid. She held the big book open, and her thumbs lay on the page.',
+    '[in a clear, careful voice] The cat sat on the be, read Leila. [in a sleepy, squeaky voice] What is a be? asked Zaid. [calmly] Leila did not know, so she read the next line.',
+    '[in a clear, careful voice] A bug was in the we, read Leila. [amused] Zaid laughed so hard that his pillow slid to the floor. [calmly] She read both lines again, loudly. They were just as silly.',
+    '[pause] [curious] Just then Leila saw the tip of a letter under her thumb. She slid her thumb away, and there sat the letter d. [in a clear, careful voice] My thumb hid the last letter, said Leila.',
+    '[in a clear, careful voice] That letter shuts the vowel in, said Leila, so the vowel is short. Bed! The cat sat on the bed. [calmly] Under her other thumb was the letter b, and the bug was in a web.',
+    '[warmly] Zaid fell asleep before the last page. Leila read on with both thumbs sticking straight up, and every bed stayed a bed.',
+    '[slowly, warmly] A letter after a vowel shuts it in. Put one more letter at the end, and the vowel is short again.',
+  ],
+};
+// Rain all day (pass QV, writer WC). Rain, snail, tail and train have A and I inside; tray and hay have A and Y at the end (the lesson's words and its rule, "use A and I inside a
+// word, and A and Y at the end"). Day ends with A and Y. Cares: a rainy morning indoors; the pictures show the painting's words from behind or far off.
+STORIES['ai-ay-ee-ea'] = {
+  about: 'a painting of the rain, a word across the top that sounded right and looked funny, and a hunt through a snail book',
+  more: [{ serial: 'S5286', after: 1, alt: 'Her brother tilting his head at the painting, the girl with her hands on her hips' }, { serial: 'S5287', after: 2, alt: 'The girl on the floor with her snail book open, hunting for words' }, { serial: 'S5288', after: 3, alt: 'The girl with one finger on a page of her book and her other hand in the air' }, { serial: 'S5289', after: 5, alt: 'The girl and her brother at the window watching the rain, her painting drying on the table far behind them' }],
+  title: 'Rain all day', art: 'S5285', cast: [],
+  alt: 'A girl in a paint smock painting gray rain on a big sheet of paper at a table by a rainy window',
+  words: [
+    'It rained all morning, so Mina painted the rain. She wanted its name across the top, so she wrote the letters r, a, y and n.',
+    'That looks funny, said her brother Jun, but I cannot say why. It sounds right, said Mina. It did sound right, and it still looked funny.',
+    'Mina pulled her snail book off the shelf and hunted for that same sound. She found rain, snail, tail and train. Later she found tray and hay.',
+    'Mina laid a finger on each word and looked at where the two letters stood. The letters A and I hide inside a word, said Mina. The letters A and Y wait at the end!',
+    'Rain had its sound inside. So Mina painted over the letter y and put the letter i in its place. Now it looks right, said Jun.',
+    'Mina added two more words, all and day, and she checked the last one twice. Rain all day. Outside, the rain kept on saying so.',
+    'Both teams say the name of the letter A. So use A and I inside a word, and A and Y at the end.',
+  ],
+  audio: [
+    '[softly] It rained all morning, so Mina painted the rain. She wanted its name across the top, so she wrote the letters r, a, y and n.',
+    '[in a low, lazy voice] That looks funny, said her brother Jun, but I cannot say why. [in a small, stubborn voice] It sounds right, said Mina. [calmly] It did sound right, and it still looked funny.',
+    '[calmly] Mina pulled her snail book off the shelf and hunted for that same sound. She found rain, snail, tail and train. Later she found tray and hay.',
+    '[pause] [thoughtful] Mina laid a finger on each word and looked at where the two letters stood. [in a small, stubborn voice] The letters A and I hide inside a word, said Mina. The letters A and Y wait at the end!',
+    '[calmly] Rain had its sound inside. So Mina painted over the letter y and put the letter i in its place. [in a low, lazy voice] Now it looks right, said Jun.',
+    '[playfully] Mina added two more words, all and day, and she checked the last one twice. Rain all day. Outside, the rain kept on saying so.',
+    '[slowly, warmly] Both teams say the name of the letter A. So use A and I inside a word, and A and Y at the end.',
+  ],
+};
 STORIES['read-the-word'] = {
   about: 'three letters on a box, and the word that came out when they were pushed together',
   more: [{ serial: 'S336', after: 0, alt: 'The box with M A P on its side' }, { serial: 'S1640', after: 2, alt: 'Dad tapping the M, saying mmm' }, { serial: 'S1641', after: 3, alt: 'The finger sliding from M to A to P' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],

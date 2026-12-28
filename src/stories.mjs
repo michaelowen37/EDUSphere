@@ -17463,7 +17463,7 @@ export const COLOR_PAGES = {
   'same-end-same-start': ['D504', 'A bear and a bee sitting on a log by a lake, a big cake with four candles on a tree stump in front of them, a striped ball in the grass and a kite in the sky, drawn as an outline to color'],
   'blends-both-ends': ['D505', 'A frog in a striped vest sitting on a raft on a pond, a crab on a tree stump at the edge, tall grass around it, a wrapped gift with a big bow beside the stump, and a round blimp floating in the sky'],
   'ck-ng-wh': ['D506', 'A king with a tall crown on a swing under a tree, a duck riding on the roof of a toy truck beside him, a sock hanging on a branch, a big rock and a stack of four bricks'],
-  'half-past': ['D534', 'A child walking around a round duck pond on a path of stepping stones, half way around from a big tree, with three ducks, water lilies, reeds, a small bridge and hills behind'],
+  'half-past': ['D534', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D535', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
 };
 

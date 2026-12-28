@@ -17473,6 +17473,10 @@ export const COLOR_PAGES = {
   'naming-words': ['D512', 'A goose family by a pond, one big goose and two little ones, a mouse in a hat on a rock, three flowers and a wooden bridge behind, drawn as an outline to color'],
   'doing-words': ['D513', 'A bear painting a picket fence with a wide brush, a bucket beside him, a duck flying a kite over a hill, and a frog on a rock, drawn as an outline to color'],
   'telling-more-words': ['D514', 'A shelf with three hats, a tiny striped one, a big striped one and a big spotted one, a sleepy cat under the shelf on a round rug, and an umbrella in a stand, drawn as an outline to color'],
+  'problem-and-fix': ['D515', 'A kitten peeking out from under a wooden porch, a round dish with a fish on it on the grass in front of the steps, a potted flower on each step, a hat stuck in a leafy tree and a long rake leaning on the fence, drawn as an outline to color'],
+  'why-they-did-it': ['D516', 'A pair of rain boots standing in a big puddle, an open umbrella with stripes beside them, a puppy with a wrapped box and a bow on the grass, a fence with a bird on it and a big smiling sun with rays, drawn as an outline to color'],
+  'guess-check-change': ['D517', 'A frog in a hat driving a bus down a road, a goat waving from a window, a tall ladder leaning on a hill and a big round moon with stars around it, drawn as an outline to color'],
+  'what-it-teaches': ['D518', 'A little tugboat pushing a giant ship into a harbor, a mouse in a life vest standing on the tugboat, a lion looking down from the rail of the ship, waves, two gulls and a lighthouse on a hill, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

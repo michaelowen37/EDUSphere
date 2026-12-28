@@ -1,8 +1,8 @@
 # Review ledger
 
-Generated 2026-12-27 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
+Generated 2026-12-28 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 1955 items; first pass only (accuracy, punctuation, audio tags): 0 (948 modules with their lessons, stories and question banks, 109 long stories, 4 next long stories, 163 games and 590 Wonder questions). Colons today: 2221 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 1962 items; first pass only (accuracy, punctuation, audio tags): 0 (952 modules with their lessons, stories and question banks, 109 long stories, 4 next long stories, 164 games and 590 Wonder questions). Colons today: 2221 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -485,6 +485,10 @@ Reviewed to the full standard so far: 285 of 1955 items; first pass only (accura
 |  | 1 | Writing Sentences and Stories | Naming words (`naming-words`) | 0 | none |  | qvw1-name-kind, qvw1-name-find, qvw1-name-own, qvw1-name-more, qvw1-name-whose |
 |  | 1 | Writing Sentences and Stories | Doing words (`doing-words`) | 0 | none |  | qvw1-do-who, qvw1-do-when, qvw1-do-day, qvw1-do-past, qvw1-do-find, qvw1-do-two |
 |  | 1 | Writing Sentences and Stories | Words that tell more (`telling-more-words`) | 0 | none |  | qvw1-tell-which, qvw1-tell-find, qvw1-tell-an, qvw1-tell-same, qvw1-tell-about |
+|  | 1 | Talking and Listening | Ask for the Missing Part (`ask-to-know-more`) | 0 | none |  | qvt1-ask-end, qvt1-ask-told, qvt1-ask-part, qvt1-ask-split, qvt1-ask-enough |
+|  | 1 | Talking and Listening | Say It So I Can Do It (`give-the-steps`) | 0 | none |  | qvt1-steps-make, qvt1-steps-clear, qvt1-steps-gone, qvt1-steps-trade, qvt1-steps-same |
+|  | 1 | Talking and Listening | Make the Talk Grow (`add-to-the-talk`) | 0 | none |  | qvt1-talk-add, qvt1-talk-whose, qvt1-talk-kind, qvt1-talk-signs, qvt1-talk-next |
+|  | 1 | Talking and Listening | You Two Should Meet! (`meet-and-tell`) | 0 | none |  | qvt1-meet-share, qvt1-meet-gave, qvt1-meet-order, qvt1-meet-feel, qvt1-meet-need |
 |  | 2 | Numbers to 1,000 | Hundreds, tens and ones (`hundreds-tens-ones`) | 4 | Stacks of pennies (S386) | 2 | g2-place-value, g2-expanded, g2-digit-means, g2-build-3digit, g2-hundred-more |
 |  | 2 | Numbers to 1,000 | Adding two-digit numbers (`adding-with-regrouping`) | 6 | Bundles of stickers (S389) | 0 | g2-add, g2-add-story, g2-add-carry-ones, g2-add-missing, g2-add-three |
 |  | 2 | Numbers to 1,000 | Subtracting two-digit numbers (`subtracting-with-regrouping`) | 7 | Borrow a ten (S392) | 1 | g2-sub, g2-sub-story, g2-sub-borrow-ones, g2-sub-check, g2-sub-compare |
@@ -989,6 +993,7 @@ Reviewed to the full standard so far: 285 of 1955 items; first pass only (accura
 | no | 1 | Our community | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 1 | Beat, high, low, loud, soft | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 1 | Writing Sentences and Stories | none yet (program item L1 in docs/EARMARKS.md) | |
+| no | 1 | Talking and Listening | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 2 | Numbers to 1,000 | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 2 | Reading longer words and stories | none yet (program item L1 in docs/EARMARKS.md) | |
 | no | 2 | Writing sentences | none yet (program item L1 in docs/EARMARKS.md) | |
@@ -1121,6 +1126,7 @@ Reviewed to the full standard so far: 285 of 1955 items; first pass only (accura
 | no | 1 | Our community | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 1 | Beat, high, low, loud, soft | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 1 | Writing Sentences and Stories | none yet (program item L9 in docs/EARMARKS.md) | |
+| no | 1 | Talking and Listening | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Numbers to 1,000 | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Reading longer words and stories | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Writing sentences | none yet (program item L9 in docs/EARMARKS.md) | |
@@ -1240,6 +1246,7 @@ Reviewed to the full standard so far: 285 of 1955 items; first pass only (accura
 |  | Boat (`dots-boat`) | dots | writing-2 |
 |  | More Pairs (`pairs-more`) | pairs | science-2 |
 | yes (MJ, the refined standard read again through the accuracy, lesson, story and flow, and Wonder, game and picture checks and a second read: red and blue boxes with a light wash, its tile red and blue, shapes 48 across or 13 percent of a narrow board, a right drop says its color, a wrong drop wobbles with a still clay ring. Earlier: MB: Red and Blue moved to Very First Steps, whose Red and Blue lesson says its rule word for word; its spoken instructions name the colors.) | Red and Blue (`sort-color`) | sort | very-first-steps-pk3 |
+|  | Which Way Around (`turn-speech-1`) | turn | speech-1 |
 |  | One or More (`pairs-writing-1`) | pairs | writing-1 |
 |  | Little Word Pairs (`pairs-writing-k`) | pairs | writing-k |
 | yes (MK, the refined standard read again through the lesson and accuracy, story and flow, and Wonder, game and picture checks and a second read: a wrong step shows a clay edge, with motion off too, and a small wobble that keeps the chip inside its cell, for 700 ms; a tap two cells away does nothing; a cut corner steps through the right cell between; its tile shows no seconds; the shapes wear a thin dark outline. Earlier: MB, new: Step on the Circles for Listen and Point, circles against squares in the same four colors, the rule Circle and Square says; tap or drag for the youngest, no clock on the board; played at five sizes.) | Step on the Circles (`path-circles`) | path | listen-and-point-pk3 |

@@ -17488,10 +17488,10 @@ export const COLOR_PAGES = {
   'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
-  'ask-to-know-more': ['D558', 'A child with a hand cupped around an ear on a stone bridge, listening to a duck, a frog on a lily pad and a bird on a branch, with a rowboat, cattails and round hills behind, drawn as an outline to color'],
-  'give-the-steps': ['D559', 'Two children back to back on a patterned rug, each drawing on a big sheet of paper, with a jar of crayons between them, a basket of blocks, a sleeping cat and a round window, drawn as an outline to color'],
-  'add-to-the-talk': ['D560', 'Four children on a round rug passing a big ball of yarn from one to the next, the yarn making a zigzag between their hands, with a potted plant, a shelf of toys and a window with clouds, drawn as an outline to color'],
-  'meet-and-tell': ['D561', 'Three children by a gate, the one in the middle holding out a hand toward each of the other two, a dog with a spotted ear beside them, with sunflowers, a picket fence and a kite high in the sky, drawn as an outline to color'],
+  'ask-to-know-more': ['D558', 'A child with a hand cupped around an ear on a garden bench, listening to a robin on a branch, a squirrel by the bench and a bee on a tall flower, with a birdhouse, a picket fence and round hills behind'],
+  'give-the-steps': ['D559', 'Two children back to back on a patterned rug, each drawing on a big sheet of paper, with a jar of crayons between them, a basket of blocks, a sleeping cat and a round window'],
+  'add-to-the-talk': ['D560', 'Four children on a round rug passing a big ball of yarn from one to the next, the yarn making a zigzag between their hands, with a potted plant, a shelf of toys and a window with clouds'],
+  'meet-and-tell': ['D561', 'Three children by a gate, the one in the middle holding out a hand toward each of the other two, a dog with a spotted ear beside them, with sunflowers, a picket fence and a kite high in the sky'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

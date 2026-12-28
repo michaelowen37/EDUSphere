@@ -88239,6 +88239,121 @@ export const WONDER = [
     closing: 'What did you find out this week? Who did you show, or will you keep it?',
   },
   // End of pass QU (writer WR3), Wonder questions.
+  // Pass QV (writer WA), for What a coin is worth: the lesson says a dime is worth ten cents and a nickel five, however big they
+  // are. This asks what makes a coin worth anything, and no answer is the right one. The older money questions ask about earning,
+  // choosing and saving; none asks where worth comes from. Each voice has a point of its own: worth is not weight (a nickel weighs
+  // more than a dime and is worth less); a coin is a small picture that people trust; a coin
+  // is worth what love does with it (the woman's two small coins, Mark 12:41-44); and a coin works only while both people agree,
+  // tried with a stone at Grandpa's stand. Cares: coins stay on a scale, a table and in a basket, each with a grown-up beside the child.
+  // Its lesson: what-a-coin-is-worth.
+  {
+    id: 'w-early-what-makes-a-coin-worth',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['numbers-1'],
+    answerMode: 'pick',
+    prompt: 'A dime is smaller than a nickel, but it is worth more. What do you think makes a coin worth something?',
+    options: ['What it is made of', 'People agree on it', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad let me weigh a nickel and a dime on his kitchen scale. The nickel was heavier! Technically, worth was not weight.' },
+      { voice: 'An artist says', says: 'Mom and I rubbed a crayon over paper on a quarter. A face came up! I think a coin is a picture people trust.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother put her smallest coin in the church basket and whispered thanks. I believe a coin is worth what love does with it.' },
+      { voice: 'A skeptic says', says: 'I tried to pay Grandpa with a flat gray stone. He said no! I think a coin works only when both people agree.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad kept a small scale in the kitchen for weighing flour. One evening I asked him if I could weigh the coins from his pocket. He set a nickel on the scale, and I read the number out loud. Then he took the nickel off and set down a dime. The dime was lighter, and it was thinner and smaller too. I was sure that the heavier coin had to be worth more. But I knew that a dime was worth ten cents and a nickel was worth five. Technically, the worth of a coin was not its weight. My dad put the coins back in his pocket, and I washed my hands for supper.' },
+      { voice: 'An artist', says: 'My mom showed me how to make a rubbing. She laid a quarter under a sheet of thin paper, and she held it still. I rubbed the side of a brown crayon over the top. A face came up out of the paper, a little at a time. We did the other side, and an eagle came up with its wings out. I asked my mom why anybody would draw so carefully on something so small. She said that a great many hands would hold it. I think a coin was a tiny picture that people agreed to trust. I taped my rubbings above my bed, and my mom put the quarter back in her purse.' },
+      { voice: 'A grandparent of faith', says: 'On Sunday mornings my grandmother gave me a coin for the basket at church. One week she gave me a nickel, and she kept one thin dime for herself. When the basket came down our row, she dropped her dime in. Then she closed her eyes and whispered a thank-you. Afterward she told me about a woman who gave two tiny coins. It was all that the woman had, and it was counted as a great gift. I believe a coin is worth what love does with it. In that basket her dime was worth a whole week of thanks. We walked home slowly, and she held my hand at the corner.' },
+      { voice: 'A skeptic', says: 'My grandpa ran a little vegetable stand at the end of his lane. One morning I wanted a peach, and I had no money at all. So I found a flat gray stone, and I told him that it was a coin. He said that he could not take it, because the baker would not take it from him. I said that a dime was only a bit of metal, and that my stone was prettier. He said that a dime worked because he and the baker both said yes to it. I think a coin was worth something only while people agreed. I swept the stand for him, and he paid me with a peach.' },
+    ],
+    closing: 'Look at a coin with a grown-up. What do you see on each side of it?',
+  },
+  // Pass QV (writer WA), for Greater than and less than signs: the lesson writes is greater than with a sign, not a word. This asks
+  // whether a person can say something with no words at all, and no answer is the right one. The older questions about signs ask who
+  // is talking on a sign with words, and whether pictures on paper hold music; this one asks what can be said without words. Each
+  // voice has a point of its own: pointing can ask for a thing and cannot ask why (a supper with no words);
+  // a picture can ask; love had signs before it had words (three squeezes of a hand); and a sign says something only to a person
+  // who has learned it (a baby cousin who did not know a wave). Cares: the baby is on a blanket with her mother beside her.
+  // Its lesson: greater-and-less-signs.
+  {
+    id: 'w-early-say-it-with-no-words',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['numbers-1'],
+    answerMode: 'pick',
+    prompt: 'A little sign can say is greater than, and it is not a word. Can you say something with no words at all?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I ate one supper with no words. I got bread by pointing. Technically, I could ask for things, but not ask why.' },
+      { voice: 'An artist says', says: 'I drew a sun and a swing and left it on Mom\'s chair. She took me to the park! I think pictures can ask.' },
+      { voice: 'A grandparent of faith says', says: 'In church, Grandmother squeezed my hand three times. It meant I love you. I believe love had signs before it had words.' },
+      { voice: 'A skeptic says', says: 'I waved at my baby cousin, and she only stared. My uncle said she had not learned waving. I think signs must be learned.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One evening my dad and I tried to eat a whole supper without one word. I pointed at the bread, and he passed it to me. I kept a count on my napkin of everything that worked. Then I wanted to know why the soup was green. I pointed at the soup, and my dad only gave me more of it. I raised my eyebrows, and he raised his back at me. Technically, my signs could ask for a thing, but they could not ask why. I had six marks on my napkin and one question still inside me. After supper I asked it out loud, and the answer was spinach.' },
+      { voice: 'An artist', says: 'My mom was busy on the telephone, and I wanted to go to the park. So I took a sheet of paper and my crayons to the kitchen floor. I drew a big yellow sun at the top of the page. Under it I drew the swing, with two long ropes and a small me on the seat. I left the paper on her chair, and I waited by the door. My mom hung up, and she sat down right on my drawing. Then she laughed, and she went to find her shoes. I think a picture could ask a question without making a sound. We stayed at the swings until the real sun looked like mine.' },
+      { voice: 'A grandparent of faith', says: 'In my grandmother\'s church, children were expected to sit very still. One Sunday I began to fidget, and I was afraid that she was cross with me. She only took my hand and squeezed it three times, slowly. I looked up, and her eyes were smiling at the corners. After the service I asked her what the squeezes meant. She said that they meant I love you, one squeeze for each word. Her own mother had done it to her in that same pew. I believe that love had signs long before it had words. I squeezed her hand three times on the walk home, and she squeezed back four.' },
+      { voice: 'A skeptic', says: 'My uncle told me that everybody in the world understood a wave. I thought that it was probably true, but I wanted to test it. My baby cousin was sitting on a blanket in the yard, and her mother was beside her. I stood in front of her, and I waved my best wave. She only stared at my hand, as if it were a bird. My uncle laughed, and he said that she had not learned waving yet. So a wave was not something that she was born knowing. I think a sign only said something to a person who had learned it. A week later she flapped her whole arm at me, and I counted that.' },
+    ],
+    closing: 'Show a grown-up something with no words. Can they tell what you mean?',
+  },
+  // Pass QV (writer WA), for One fact, four ways: the lesson puts back what was taken away, so adding undoes taking away. This asks
+  // whether everything can be undone, and no answer is the right one. The older question about saying sorry asks why it is hard and
+  // why it helps; here the grandparent's point is that a word cannot be put back and can be mended. Each voice has a point of its
+  // own: pouring went back and stirring did not (sugar stirred into water does not come out on a spoon); an erased line leaves a
+  // soft mark; forgiving adds something back; and never sometimes means not yet, though one knot does not prove it of everything.
+  // Its lesson: add-to-subtract.
+  {
+    id: 'w-early-can-everything-be-undone',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['adding-1'],
+    answerMode: 'pick',
+    prompt: 'Take four away, and adding four puts them back. Can everything be undone?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I poured water from a cup to a bowl and back. Then we stirred in sugar. Technically, only the pouring went back.' },
+      { voice: 'An artist says', says: 'Mom gave me an eraser for my crooked line. A pale gray line stayed behind. I think undone things can leave a little mark.' },
+      { voice: 'A grandparent of faith says', says: 'I called my sister a mean name. Grandmother said words cannot be put back, but sorry can mend. I believe forgiving adds something back.' },
+      { voice: 'A skeptic says', says: 'Grandpa said my knot would never come out. I picked at it all afternoon, and it did! I think never can mean not yet.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I were playing with water at the kitchen sink. I poured a cup of water into a bowl, and then I poured it back. I did it five times, and it worked every time. So I decided that anything I did could be undone. My dad handed me a spoon of sugar to test my idea. I stirred the sugar into the cup until I could not see it. Then I tried to get it back out with the spoon. I fished and fished, and the spoon came up with only sweet water. Technically, the pouring went back, and the stirring did not. My dad drank the sugar water, and he made a terrible face.' },
+      { voice: 'An artist', says: 'I was drawing our house, and the line of the roof came out crooked. My mom handed me her pink eraser, and I rubbed the line away. The dark line was gone, but a pale gray line was still there. I drew the new roof right beside the old one. When the picture was finished, the pale line still showed under the chimney. I thought that it would spoil the drawing, but it did not. It looked as if the house remembered how it was built. I think an undone thing could still leave a soft mark behind. My mom hung the house on the cupboard door with a piece of tape.' },
+      { voice: 'A grandparent of faith', says: 'One afternoon I was angry, and I called my little sister a mean name. She ran to our grandmother and cried into her apron. I said right away that I took it back. She said that a word was like a feather shaken out of a pillow. Nobody could gather it up and put it back inside. She said that I could not undo it, but I could mend it. So I told my sister that I was sorry, and I meant it. My sister looked at me for a while, and then she forgave me. I believe that forgiving adds back something that was taken away. We shelled peas together on the step until supper.' },
+      { voice: 'A skeptic', says: 'I had pulled my shoelace into a hard little knot, tight as a pea. My grandpa looked at it through his glasses and shook his head. He said that a knot like that would never come undone. I did not like the word never, so I decided to test it. I pushed at the knot with my thumbnail, over and over. Then one loop moved a tiny bit, and after that it all came loose. I think never sometimes only meant not yet. It was only one knot, though, and it took me the whole afternoon. That evening my grandpa taught me a better bow.' },
+    ],
+    closing: 'What did you undo today? Is there something that you could mend with a grown-up?',
+  },
+  // Pass QV (writer WA), for Doubles and next door: the lesson finds a double on a child's own two hands. This asks why so much of a
+  // person comes in twos, and no answer is the right one. The older question about two hands and a jar asks which hand did the work;
+  // this one asks why there are two at all. Each voice has a point of its own: two eyes did a job that one could not (touching a
+  // pencil's tip with one eye covered is harder, a true thing to try; his scores are his own); twos make a thing look finished, though
+  // the two sides of a face are not quite the same; two hands are for holding on and for giving; and the twos are only part of the
+  // story, since a nose and a mouth come in ones. Cares: his uncle holds the stool at the mirror. Its lesson: doubles-and-near.
+  {
+    id: 'w-early-why-so-many-twos',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['adding-1'],
+    answerMode: 'pick',
+    prompt: 'You have two hands, two eyes and two feet. Why do you think so much of you comes in twos?',
+    options: ['So one can help the other', 'So they match', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad held up a pencil. With one eye shut, my finger missed its tip. Technically, two eyes did a job that one could not.' },
+      { voice: 'An artist says', says: 'I painted half a butterfly, and Mom helped me fold the paper. Two wings matched! I think twos make a thing look finished.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother held me with one hand and handed out bread with the other. I believe two hands are for holding and for giving.' },
+      { voice: 'A skeptic says', says: 'Uncle said all of me comes in twos. We checked the mirror. One nose, one mouth! I think twos are only part of me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad told me that two eyes could do something that one eye could not. He held a pencil straight up, at the length of my arm. I had to bring one finger down from above and touch its tip. With both eyes open, I touched it on the first try. Then I covered my left eye with my hand, and I tried again. My finger came down in front of the pencil and missed it. I tried ten times with one eye, and I missed four of them. Technically, my two eyes together told me how far away the pencil was. My dad wrote the scores on an envelope.' },
+      { voice: 'An artist', says: 'I painted one wing of a butterfly on the left side of a paper. My mom showed me how to fold the paper in half and press it flat. When I opened it, there were two wings, and they matched. Every blue spot had a twin on the other side. I held the paper up beside my face in the mirror. I had an eye on each side too, and an ear, and an arm. I think twos made a thing look finished, like a song that came back home. One eyebrow sat a little higher than the other one. I liked the butterfly better for its smudged wing, and I liked my eyebrow too.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother baked bread on Fridays, and she carried some to the neighbors. She held my hand in her left hand the whole way. In her right hand she carried the basket of loaves. She gave the loaf with her one free hand, and she said a blessing over the house. I asked her once if it would be easier with both hands. She said that she had been given two hands for two jobs. One was for holding on to the people she loved. The other was for giving something away. I believe that is one reason we were made with two. When my own hands were empty, she filled one with a warm roll.' },
+      { voice: 'A skeptic', says: 'My uncle liked to say big things at the supper table. One night he said that everything on a person came in twos. After supper I stood on a stool in front of the mirror, and my uncle held the stool. I counted one nose, and I counted one mouth. I told my uncle that his rule had holes in it. He laughed, and he asked me why some parts came in ones. I did not know, and I still wonder about it. I think the twos were only a part of the story. We went through the whole list again, and he let me keep the score.' },
+    ],
+    closing: 'Look in a mirror with a grown-up. What do you have two of, and what do you have one of?',
+  },
+  // End of pass QV (writer WA), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

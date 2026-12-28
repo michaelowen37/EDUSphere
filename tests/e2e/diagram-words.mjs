@@ -211,9 +211,8 @@ Object.assign(U.C, U.THEMES.light);
 // data the child reads the answer from are named below with the reason, each for the case it covers only; a light ray planted with
 // its answer shown must fail.
 const READ_FROM_PICTURE = {
-  'g1-between': ['a number line whose numbers the child reads'], 'g6-opposite': ['a number line whose numbers the child reads'],
-  'ol1-farther-right': ['a number line whose numbers and points the child reads'], 'ol1-count-on': ['a number line the child counts along'],
-  'ol1-greater-of-two': ['a number line whose points the child compares'], 'g6-temperature': ['a thermometer whose scale the child reads'],
+  'g6-opposite': ['a number line whose numbers the child reads'],
+  'g6-temperature': ['a thermometer whose scale the child reads'],
   'g7-what-percent': ['the two counts the percent is worked out from, when both are 50 of 100', (q) => q.visual.a === q.visual.b],
   'g7-percent-of': ['the grid\'s own hundred, when the answer is 100 (25% of 400)', (q) => q.answer === '100'],
 };

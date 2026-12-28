@@ -38749,31 +38749,6 @@ Object.assign(GENERATORS, {
 Object.assign(GENERATORS, {
 });
 
-// Grade 1 number sense. Spoken and tapped. Answers are arithmetic on the numbers shown.
-// Full standard (pass KT): every explanation says the answer and the reason in whole sentences (count on from ten; the
-// first digit is the tens; the sign opens toward the bigger number), setups read as sentences, a question that shows a
-// ten and some more shows both, and the bank grows with the unknown at the start of a sum or a take-away, ten less, a
-// ten plus a one-digit number, a number made another way, and the comparison signs.
-const nearNumbers = (rng, right, lo, hi, n = 4) => {
-  const out = [right]; let guard = 0;
-  while (out.length < n && guard++ < 60) { const c = Math.max(lo, Math.min(hi, right + pick(rng, [-10, -2, -1, 1, 2, 10]))); if (!out.includes(c)) out.push(c); }
-  return shuffle(rng, out.map(String));
-};
-Object.assign(GENERATORS, {
-  // Ten less (pass KT, TEKS 1.5C and Common Core 1.NBT.C.5 name both ten more and ten less).
-  // A multiple of ten plus a one-digit number (pass KT, TEKS 1.3A): the ten plus the ones fills in the ones.
-  // The same number made another way (pass KT, TEKS 1.2B, in more than one way): one ten traded for ten ones.
-  'g1-order-three': (rng) => {
-    const nums = []; let guard = 0;
-    while (nums.length < 3 && guard++ < 40) { const n = randInt(rng, 10, 99); if (!nums.includes(n)) nums.push(n); }
-    const sorted = [...nums].sort((x, y) => x - y);
-    const right = sorted.join(', ');
-    const wrong1 = [...sorted].reverse().join(', '); const wrong2 = [sorted[1], sorted[0], sorted[2]].join(', ');
-    return { type: 'choice', story: `${nums.join(', ')}.`, prompt: 'Which puts them in order, smallest first?', choices: shuffle(rng, [...new Set([right, wrong1, wrong2])]), answer: right,
-      explain: `Smallest to biggest is ${right}, because fewer tens comes first, and when the tens match, fewer ones comes first.`, visual: null, explainVisual: null };
-  },
-});
-
 // Grade 2. Answers are arithmetic on the numbers in the question.
 const COINS = [['penny', 1], ['nickel', 5], ['dime', 10], ['quarter', 25]];
 const coinName = (v) => COINS.find((c) => c[1] === v)[0];
@@ -61776,9 +61751,6 @@ const SHAPES1 = [
   { name: 'rhombus', sides: 4, vertices: 4, looks: ['plain', 'leaning', 'wide'], has: 'has four straight sides all the same length and leans, so its corners are not square corners' },
   { name: 'hexagon', sides: 6, vertices: 6, looks: ['plain', 'long', 'turned'], has: 'has six straight sides and six vertices' },
 ];
-// Names that are also true of a shape (a square is a rectangle and a rhombus), and shapes that are also a given name.
-const ALSO_TRUE_OF = { square: ['rectangle', 'rhombus'] };
-const IS_ALSO = { rectangle: ['square'], rhombus: ['square'] };
 const shape1 = (name) => SHAPES1.find((x) => x.name === name);
 // A rhombus or a hexagon two times in three: kindergarten traces the other four.
 const TRACE_SHAPES_1 = ['shape-rhombus', 'shape-rhombus', 'shape-rhombus', 'shape-rhombus', 'shape-hexagon', 'shape-hexagon', 'shape-hexagon', 'shape-hexagon', 'shape-circle', 'shape-triangle', 'shape-square', 'shape-rectangle'];
@@ -61798,7 +61770,7 @@ export const QVE3_SHAPES = {
   hex: { plain: [[29, 13.6], [71, 13.6], [92, 50], [71, 86.4], [29, 86.4], [8, 50]], turned: [[50, 8], [86.4, 29], [86.4, 71], [50, 92], [13.6, 71], [13.6, 29]], long: [[22, 28], [78, 28], [96, 50], [78, 72], [22, 72], [4, 50]], crooked: [[8, 46], [38, 10], [92, 18], [80, 58], [58, 94], [24, 82]], ell: [[14, 10], [46, 10], [46, 56], [88, 56], [88, 90], [14, 90]] },
   sept: { plain: [[50, 8], [84, 22], [94, 56], [70, 88], [30, 88], [6, 56], [16, 22]] },
 };
-const qve3Own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
 const qve3Gap = ([a, b], [c, d]) => Math.hypot(a - c, b - d);
 // What a list of corner points is: how many sides, whether they are all the same length, and whether every corner is a square corner.
 export function qve3Facts(name, look) {
@@ -61852,16 +61824,16 @@ export const QVE3_ENDS = {
 };
 const QVE3_NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
 const QVE3_COLORS = { g: 'green', b: 'blue', r: 'red', y: 'yellow' }; const QVE3_ENDINGS = ['none', 'straight', 'bent', 'short', 'curve'];
-const qve3Foods = (f) => qve3Own(QVE3_FOODS, f); const qve3Cut = (f, c) => qve3Foods(f) && (c === 'none' || Object.values(QVE3_CUTS_OF[QVE3_FOODS[f]]).some((l) => l.includes(c)));
+const qve3Foods = (f) => hasOwnName(QVE3_FOODS, f); const qve3Cut = (f, c) => qve3Foods(f) && (c === 'none' || Object.values(QVE3_CUTS_OF[QVE3_FOODS[f]]).some((l) => l.includes(c)));
 // One picture's words, read once for the screen, the names and the rules test: s a shape in a color, n its sides numbered, v its corners marked, l a
 // line drawing (whole, with a gap, or with a curved side), e an ending, club a club's sign, comb a honeycomb, kids friends who share, and the
 // foods: part (cut, some of it colored in), cut (lines to cut on), apart, left (some parts gone), piece (one part alone) and fold.
 export function qve3Read(tok) {
-  const p = String(tok).split('.'); const [k, a, b, c, d] = p; const shape = qve3Own(QVE3_SHAPES, a || '') && qve3Own(QVE3_SHAPES[a], b || '');
-  if (k === 's') return shape && p.length <= 4 && (c === undefined || qve3Own(QVE3_COLORS, c)) ? { k, shape: a, look: b, color: c || 'g' } : null;
+  const p = String(tok).split('.'); const [k, a, b, c, d] = p; const shape = hasOwnName(QVE3_SHAPES, a || '') && hasOwnName(QVE3_SHAPES[a], b || '');
+  if (k === 's') return shape && p.length <= 4 && (c === undefined || hasOwnName(QVE3_COLORS, c)) ? { k, shape: a, look: b, color: c || 'g' } : null;
   if (k === 'n' || k === 'v') return shape && p.length === 3 ? { k, shape: a, look: b, color: 'g' } : null;
   if (k === 'l') return shape && p.length === 4 && ['ok', 'gap', 'curve'].includes(c) ? { k, shape: a, look: b, fault: c } : null;
-  if (k === 'e') return qve3Own(QVE3_ENDS, a || '') && QVE3_ENDINGS.includes(b) && p.length === 4 && /^[0-3]$/.test(c) ? { k, base: a, end: b, turn: Number(c) } : null;
+  if (k === 'e') return hasOwnName(QVE3_ENDS, a || '') && QVE3_ENDINGS.includes(b) && p.length === 4 && /^[0-3]$/.test(c) ? { k, base: a, end: b, turn: Number(c) } : null;
   if (k === 'club') return p.length === 2 && ['rectangle', 'rhombus'].includes(a) ? { k, club: a } : null;
   if (k === 'comb') return p.length === 1 ? { k } : null;
   if (k === 'kids') return p.length === 2 && /^[2346]$/.test(a) ? { k, n: Number(a) } : null;
@@ -62010,7 +61982,6 @@ Object.assign(GENERATORS, {
 const QVE3_EATEN = ['pizza', 'pancake', 'sandwich', 'brownie']; const qve3Food = (rng, list = Object.keys(QVE3_FOODS)) => pick(rng, list); const qve3CutOf = (rng, food, kind) => pick(rng, QVE3_CUTS_OF[QVE3_FOODS[food]][kind]);
 const QVE3_PEOPLE = [['Farouk', 'he'], ['Priscilla', 'she'], ['Bartek', 'he'], ['Petunia', 'she']];
 // What the parts of a cut are: how many, and whether they match.
-const qve3Kind = (food, cut) => { const n = qve3Parts(food, cut).length; return !qve3Even(food, cut) ? 'Neither' : n === 2 ? 'Halves' : n === 4 ? 'Fourths' : 'Neither'; };
 const qve3PartsAre = (food, cut) => { const n = qve3Parts(food, cut).length; return `${QVE3_NUM[n]} parts, ${qve3Even(food, cut) ? `${n === 2 ? 'both' : 'all'} the same size` : 'and they are not the same size'}`; };
 const qve3An = (food) => (food === 'paper' ? 'a piece of paper' : `a ${food}`);
 Object.assign(GENERATORS, {
@@ -62115,7 +62086,7 @@ export const QVE9_SOLIDS = {
   sphere: { plain: () => null, small: () => null },
   cut: { cube: () => qve9Poly([[-0.5, -0.5, 0], [0.5, -0.5, 0], [0.5, 0.5, 0], [-0.5, 0.5, 0], [-0.5, -0.5, 1], [0.5, -0.5, 1], [-0.5, 0.5, 1], [0.5, 0.5, 0.5], [0, 0.5, 1], [0.5, 0, 1]], [[0, 1, 2, 3], [4, 5, 9, 8, 6], [0, 1, 5, 4], [1, 2, 7, 9, 5], [2, 3, 6, 8, 7], [3, 0, 4, 6], [7, 8, 9]]) },
 };
-const qve9Has2 = (s, l) => qve3Own(QVE9_SOLIDS, s || '') && qve3Own(QVE9_SOLIDS[s], l || '');
+const qve9Has2 = (s, l) => hasOwnName(QVE9_SOLIDS, s || '') && hasOwnName(QVE9_SOLIDS[s], l || '');
 const qve9Seen = (f) => qve9Dot(f.n, QVE9_AWAY) > 0.02;
 // What a flat face is, from its own corners: a triangle, a square, a longer rectangle or a circle.
 export const qve9FaceKind = (f) => { if (f.round) return 'circle'; if (f.q.length === 3) return 'triangle'; const [a, b] = [Math.hypot(...qve9Less(f.q[1], f.q[0])), Math.hypot(...qve9Less(f.q[2], f.q[1]))]; return f.q.length === 4 ? (Math.max(a, b) / Math.min(a, b) < 1.03 ? 'square' : 'rectangle') : 'other'; };
@@ -62193,7 +62164,7 @@ export const QVE9_FIGS = {
   cornertri2: ['corner', [qve9T([0, 0], [0, 2], [-2, 2]), qve9T([0, 0], [2, 2], [0, 2])]],
   circhalf2: ['circle', [qve9Half(180), qve9Half(0)]], circquarter4: ['circle', [0, 90, 180, 270].map(qve9Quarter)], circhalfq2: ['circle', [qve9Half(90), qve9Quarter(270), qve9Quarter(0)]], halfquarter2: ['half', [qve9Quarter(180), qve9Quarter(270)]],
 };
-const qve9Fig = (f) => qve3Own(QVE9_FIGS, f || '');
+const qve9Fig = (f) => hasOwnName(QVE9_FIGS, f || '');
 export const qve9Makes = (f) => QVE9_OUT[QVE9_FIGS[f][0]][0];
 // The whole side two pieces share, where the two are pushed together: it is drawn red while they stand apart.
 export const qve9Shared = (f) => { const [, ps] = QVE9_FIGS[f]; if (ps.length !== 2) return null; const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 0.001; const sides = (q) => q.map((p, i) => [p, q[(i + 1) % q.length]]); const long = (s) => Math.hypot(s[0][0] - s[1][0], s[0][1] - s[1][1]);
@@ -62207,11 +62178,11 @@ const QVE9_TILES = { triangle: QVE9_FIGS.hextri6[1][0][1], corner: [[0, 0], [2, 
 // same size, l its pieces apart, r two pieces apart with the sides that meet in red (.0 to .3 turns the whole picture).
 const QVE9_HUES = { g: 'green', b: 'blue', r: 'red', y: 'yellow' }; const QVE9_FACE = ['triangle', 'square', 'rectangle', 'circle'];
 export function qve9Read(tok) {
-  const p = String(tok).split('.'); const last = p.length > 1 && qve3Own(QVE9_HUES, p.at(-1)) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
+  const p = String(tok).split('.'); const last = p.length > 1 && hasOwnName(QVE9_HUES, p.at(-1)) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
   if (k === 'o' || k === 'x' || k === 'v') return n === 3 && qve9Has2(a, b) ? { ...t, solid: a, look: b } : null;
   if (k === 'f') return qve9Has2(a, b) && a !== 'sphere' && (n === 3 || (n === 4 && (qve9Facts(a, b).kinds[c] || 0) > 0)) ? { ...t, solid: a, look: b, gone: c || null } : null;
-  if (k === 'p') return (n === 2 || (n === 3 && /^[0-3]$/.test(b))) && qve3Own(QVE9_TILES, a || '') ? { ...t, piece: a, turn: Number(b || 0) } : null;
-  if (k === 'b' || k === 'a') return n === 2 && qve3Own(QVE9_BUILDS, a || '') ? { ...t, build: a } : null;
+  if (k === 'p') return (n === 2 || (n === 3 && /^[0-3]$/.test(b))) && hasOwnName(QVE9_TILES, a || '') ? { ...t, piece: a, turn: Number(b || 0) } : null;
+  if (k === 'b' || k === 'a') return n === 2 && hasOwnName(QVE9_BUILDS, a || '') ? { ...t, build: a } : null;
   if (k === 'c' || k === 'd' || k === 'k') return n === 2 && qve9Piles(a) ? { ...t, piles: a } : null;
   if (!qve9Fig(a)) return null; const ps = QVE9_FIGS[a][1];
   if (k === 's' || k === 'w' || k === 'q' || k === 'l') return n === 2 ? { ...t, fig: a } : null;
@@ -62838,17 +62809,6 @@ Object.assign(GENERATORS, {
     const [answer, icon] = good(s); const [x, y] = shuffle(rng, Object.keys(QVE10_ICONS).filter((o) => o !== s)); const off = (set) => { const [ask, i] = good(set); const it = i ? qve10Say(i).replace(/^(?:like|picked) | best$/g, '') : QVE10_ABOUT[set]; return [ask, { name: 'That one', why: `asks about ${it}, and no bar on this graph is for ${it}.` }]; };
     const never = pick(rng, Object.keys(QVE10_CANNOT[s])); const wrong = [off(x), rng() < 0.65 ? off(y) : [never, { name: 'That one', why: QVE10_CANNOT[s][never] }]];
     return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 108, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
-});
-
-// -----------------------------------------------------------------------------------------------------------------
-// Grade 1 number sense (pass LA, earmark E7 part three (a)): quick looks at structured arrangements (1.2A), counting on and
-// back from any number to 120 with skip counting and greater or less (1.5A, 1.5B, 1.2D), and open number lines (1.2F).
-// In plain terms: a dice is read by its pattern, a count can start anywhere, and a number line puts greater to the right.
-// -----------------------------------------------------------------------------------------------------------------
-const DICE_WORDS = { 1: 'one is a single dot right in the middle', 2: 'two is one dot in each of two corners', 3: 'three is two corners and the middle, in a slanted line', 4: 'four is one dot in every corner', 5: 'five is four corners and one in the middle', 6: 'six is two rows of three' };
-const near1 = (rng, answer, lo, hi, n, spread = 3) => { const out = new Set([answer]); let guard = 0; while (out.size < n && guard++ < 200) { const v = answer + randInt(rng, -spread, spread); if (v >= lo && v <= hi) out.add(v); } return shuffle(rng, [...out]).map(String); };   // nearby wrong answers, as strings
-Object.assign(GENERATORS, {
-  // The choices are shuffled since pass MM: each list ran in order with its answer in the middle, every time.
 });
 
 // Very First Steps (pass LN): three sizes for Big and Little, the way the three bears' bowls come in three, and a color
@@ -64308,8 +64268,6 @@ Object.assign(GENERATORS, {
 
 // Kindergarten number sense beyond counting. Every answer is arithmetic on the numbers
 // drawn, so nothing here can be wrong. Stories use everyday things a child knows.
-const KID_THINGS = ['apples', 'blocks', 'birds', 'cars', 'cookies', 'balls', 'ducks', 'stars', 'fish', 'hats'];
-const kidThing = (rng) => KID_THINGS[randInt(rng, 0, KID_THINGS.length - 1)];
 // The slips a child makes finding one more (step 1) or one less (step -1) than n: the start number again, a step the wrong way, two or
 // three steps instead of one, and two the wrong way. qq2StepOthers draws howMany of them from low to ten; qq2StepWhy says which slip a tapped
 // number t is, worked out from the two numbers (pass QQ).
@@ -65747,7 +65705,6 @@ Object.assign(GENERATORS, {
   },
 });
 
-const capWord = (w) => w[0].toUpperCase() + w.slice(1);
 // Rhymes (rebuilt in pass QR, engineer L4). In plain terms: every bank had printed its words, and the two that rhymed always shared their
 // last two letters, so matching letters answered all of them. Now each word is a picture named aloud and none is printed while the voice can
 // speak, several rhymes are spelled two ways (bee and key, bear and chair), and the wrong choices are chosen to sound close: a word that
@@ -66618,7 +66575,7 @@ const qvr4Lines = (a, b) => ({ kind: 'pair', stack: true, a: qvr4Print(a), b: qv
 // One question from its parts: wrong is a list of [the choice, its name, why it is wrong].
 const qvr4Ask = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), ...(o.unvoiced ? { unvoicedStory: o.unvoiced } : null), prompt: o.prompt, choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [o.key],
   explain: o.explain, visual: o.show || null, explainVisual: o.after || null, whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
-const qvr4Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+
 
 // Read the sentence. A picture (kindergarten's jot drawings, which draw an animal at a place, an animal doing something, or a thing big or tiny, wet or
 // with dots) is kept as its slots, so the sentence that fits it, a picture one slot away, and what is wrong with that picture all come from the slots.
@@ -66720,7 +66677,7 @@ const qvr4Retold = (x, how) => { const [a, b, c] = x.again; const p = how === 'm
 Object.assign(GENERATORS, {
   // Read a sentence, silent, and tap the picture it tells about. Each wrong picture is one word away, and the two are off in different words.
   'qvr4-sent-pic': (rng) => {
-    const s = qvr4Scene(rng); const slots = qvr4Some(rng, QVR4_SLOTS[s.k], 2); const wrong = slots.map((x) => [qvr4Turn(rng, s, x), x]);
+    const s = qvr4Scene(rng); const slots = someOf(rng, QVR4_SLOTS[s.k], 2); const wrong = slots.map((x) => [qvr4Turn(rng, s, x), x]);
     return qvr4Ask(rng, { prompt: 'Read the sentence. Tap its picture.', show: qvr4Print(qvr4Says(s)), answer: qvr4Pic(s), key: `qvr4 pic ${qvr4Tok(s)}`, explain: `The sentence says, ${qvr4Says(s)}`, after: { kind: 'pair', stack: true, a: { kind: 'jot', show: qvr4Tok(s) }, b: qvr4Print(qvr4Says(s)) }, wrong: wrong.map(([o, x]) => [qvr4Pic(o), 'That picture', qvr4Off(o, x)]) });
   },
   // Does the sentence match the picture? Both are on the screen (g1b.md's M1: the old question never showed the sentence). A no is one word off.
@@ -66747,7 +66704,7 @@ Object.assign(GENERATORS, {
     const form = randInt(rng, 1, 4); let text; let right; let wrong; let key;
     if (form <= 2) { const s = { k: 'at', who: pick(rng, QVR4_WHO), rel: pick(rng, form === 1 ? ['on', 'in', 'by'] : ['on', 'in']), t: pick(rng, ['log', 'box']) }; const same = { ...s, who: pick(rng, QVR4_WHO.filter((w) => w !== s.who)) }; const moved = qvr4Turn(rng, s, 'rel'); const where = `${QVR4_REL[s.rel]} the ${s.t}`; key = `${form} ${qvr4Tok(s)}`;
       if (form === 1) { text = `Tap the ${s.who} ${where}.`; right = s; wrong = [[same, qvr4Off(same, 'who')], [moved, qvr4Off(moved, 'rel')]]; } else { text = `Tap the ${s.who} that is not ${where}.`; right = moved; const there = { ...moved, who: same.who }; wrong = [[s, `shows the ${s.who} ${where}. Did you see the word not?`], [there, qvr4Off(there, 'who')]]; } }
-    else if (form === 3) { const animal = rng() < 0.5; const [x, y] = qvr4Some(rng, animal ? QVR4_WHO : QVR4_IS, 2); text = `Do not tap a ${x}.`; key = `3 ${x}`; const mk = (z, i) => (animal ? { k: 'at', who: z, rel: ['on', 'in', 'by'][i], t: 'log' } : { k: 'is', t: z, size: i === 1 ? 'big' : 'tiny', look: i === 2 ? 'wet' : 'spotted' }); const [i, j, k] = shuffle(rng, [0, 1, 2]); right = mk(y, i); wrong = [mk(x, j), mk(x, k)].map((o) => [o, `shows a ${x}. Did you see the word not?`]); }
+    else if (form === 3) { const animal = rng() < 0.5; const [x, y] = someOf(rng, animal ? QVR4_WHO : QVR4_IS, 2); text = `Do not tap a ${x}.`; key = `3 ${x}`; const mk = (z, i) => (animal ? { k: 'at', who: z, rel: ['on', 'in', 'by'][i], t: 'log' } : { k: 'is', t: z, size: i === 1 ? 'big' : 'tiny', look: i === 2 ? 'wet' : 'spotted' }); const [i, j, k] = shuffle(rng, [0, 1, 2]); right = mk(y, i); wrong = [mk(x, j), mk(x, k)].map((o) => [o, `shows a ${x}. Did you see the word not?`]); }
     else { const t = pick(rng, QVR4_IS); const size = pick(rng, ['big', 'big', 'tiny']); const look = size === 'tiny' ? 'wet' : pick(rng, ['wet', 'spotted']); const wet = look === 'wet'; right = { k: 'is', t, size, look }; text = size === 'big' ? `Tap the big ${t} that ${wet ? 'is wet' : 'is not wet'}.` : `Tap the wet ${t} that is not big.`; key = `4 ${qvr4Tok(right)}`; const a = qvr4Turn(rng, right, 'size'); const b = qvr4Turn(rng, right, 'look'); wrong = [[a, qvr4Off(a, 'size')], [b, wet ? qvr4Off(b, 'look') : `has a ${t} that is wet. Read to the end of the sentence again.`]]; }
     return qvr4Ask(rng, { prompt: 'Read the sentence. Do what it says.', show: qvr4Print(text), answer: qvr4Pic(right), key: `qvr4 do ${key}`, explain: `The sentence says, ${text}`, after: { kind: 'pair', stack: true, a: { kind: 'jot', show: qvr4Tok(right) }, b: qvr4Print(text) }, wrong: wrong.map(([o, why]) => [qvr4Pic(o), 'That picture', why]) });
   },
@@ -66759,7 +66716,7 @@ Object.assign(GENERATORS, {
   },
   // Where does the tiny stop go? The good place is after who, or after what they did; the wrong ones pull apart words that go together.
   'qvr4-like-group': (rng) => {
-    const r = pick(rng, QVR4_GROUPS); const w = r.join(' ').split(' '); const cut = (n) => `${w.slice(0, n).join(' ')} | ${w.slice(n).join(' ')}`; const wrong = qvr4Some(rng, [1, 2, w.length - 1], 2);
+    const r = pick(rng, QVR4_GROUPS); const w = r.join(' ').split(' '); const cut = (n) => `${w.slice(0, n).join(' ')} | ${w.slice(n).join(' ')}`; const wrong = someOf(rng, [1, 2, w.length - 1], 2);
     return qvr4Ask(rng, { prompt: 'Which one has its tiny stop in a good place?', answer: qvr4Tile(cut(3)), key: `qvr4 group ${r[0]}`, explain: `${r[0]} is one group, and ${r[1].replace(/\.$/, '')} is the next.`, after: qvr4Print(cut(3)), wrong: wrong.map((n) => [qvr4Tile(cut(n)), 'That line', n === 1 ? `leaves the word ${w[0].toLowerCase()} alone at the start, and it goes with the words after it.` : n === 2 ? `pulls the word ${w[1]} away from ${w[2]}, and those two go together.` : `leaves the word ${w[n].replace('.', '')} all alone at the end.`]) });
   },
   // Up or down at the end? Half go up. The question mark alone is not enough, since a question with what, when or which comes down.
@@ -66801,7 +66758,7 @@ Object.assign(GENERATORS, {
   },
   // What did the reader do to get help? Four ways, as often as one another, and three of them offered.
   'qvr4-fix-help': (rng) => {
-    const k = pick(rng, Object.keys(QVR4_HELP)); const story = pick(rng, QVR4_HELPED[k]); const he = QVR4_READERS.find(([n]) => story.includes(n))[1]; const wrong = qvr4Some(rng, Object.keys(QVR4_HELP).filter((o) => o !== k), 2);
+    const k = pick(rng, Object.keys(QVR4_HELP)); const story = pick(rng, QVR4_HELPED[k]); const he = QVR4_READERS.find(([n]) => story.includes(n))[1]; const wrong = someOf(rng, Object.keys(QVR4_HELP).filter((o) => o !== k), 2);
     return qvr4Ask(rng, { story, prompt: `What did ${he} do to get help?`, answer: QVR4_HELP[k], key: `qvr4 help ${story}`, explain: `${{ again: 'Going back over the same words', look: 'The drawing', know: 'Something already known', ask: 'Wondering out loud' }[k]} helped. ${{ again: 'The words are still there.', look: 'Then the letters have to agree with it.', know: 'What you know can help you understand.', ask: 'A good question tells you what to look for.' }[k]}`, wrong: wrong.map((o) => [QVR4_HELP[o], QVR4_HELP[o], QVR4_HELP_WHY[o]]) });
   },
   // Who are the characters? One answer leaves somebody out, and one takes in a thing.
@@ -66813,7 +66770,7 @@ Object.assign(GENERATORS, {
   // three are dealt, so the answer that shares a part with each of the others is not always the right one.
   'qvr4-hap-where': (rng) => {
     const x = pick(rng, QVR4_TALES); const say = (p, t) => capFirst(`${p}, ${t}`);
-    return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: 'Where and when does it happen?', answer: say(x.at, x.t), key: `qvr4 tale ${x.who} ${x.at}`, explain: `The story says they were ${x.at}. ${x.clue}, so it was ${qvr4When(x.t)}.`, wrong: qvr4Some(rng, [[say(x.off, x.t), 'That answer', 'has the right time, but the story names another place.'], [say(x.at, x.late), 'That answer', 'has the right place, but the story has a clue for another time.'], [say(x.off, x.late), 'That answer', 'has another place and another time. Listen for both of them.']], 2) });
+    return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: 'Where and when does it happen?', answer: say(x.at, x.t), key: `qvr4 tale ${x.who} ${x.at}`, explain: `The story says they were ${x.at}. ${x.clue}, so it was ${qvr4When(x.t)}.`, wrong: someOf(rng, [[say(x.off, x.t), 'That answer', 'has the right time, but the story names another place.'], [say(x.at, x.late), 'That answer', 'has the right place, but the story has a clue for another time.'], [say(x.off, x.late), 'That answer', 'has another place and another time. Listen for both of them.']], 2) });
   },
   // First or last, in a story told out of order by before and after. The part heard first is never the answer to first.
   'qvr4-hap-order': (rng) => {
@@ -66822,12 +66779,12 @@ Object.assign(GENERATORS, {
   },
   // A retelling, in other words: just right, a part missing, out of order, or a part made up.
   'qvr4-hap-retell': (rng) => {
-    const x = pick(rng, QVR4_TALES); const how = pick(rng, Object.keys(QVR4_RETOLD)); const wrong = qvr4Some(rng, Object.keys(QVR4_RETOLD).filter((o) => o !== how && QVR4_RETOLD_WHY[o][how]), 2);
+    const x = pick(rng, QVR4_TALES); const how = pick(rng, Object.keys(QVR4_RETOLD)); const wrong = someOf(rng, Object.keys(QVR4_RETOLD).filter((o) => o !== how && QVR4_RETOLD_WHY[o][how]), 2);
     return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)} Now somebody retells it. ${qvr4Retold(x, how)}`, prompt: 'How is the retelling?', answer: QVR4_RETOLD[how], key: `qvr4 tale ${x.who} ${x.at}`, explain: { right: 'The words are new, and what happened is the same. That is a good retelling.', missing: `Nobody told us that ${x.again[1]}.`, order: `In the story, ${x.again[0]} before ${x.again[1]}.`, made: `The story never says ${x.made}.` }[how], wrong: wrong.map((o) => [QVR4_RETOLD[o], QVR4_RETOLD[o], QVR4_RETOLD_WHY[o][how]]) });
   },
   // Which part of the story tells you? For the time, and for one thing the story shows and never says.
   'qvr4-hap-proof': (rng) => {
-    const x = pick(rng, QVR4_TALES); const time = rng() < 0.5; const [what, at] = time ? [`it was ${qvr4When(x.t)}`, null] : x.shows; const answer = time ? x.clue : x.says[at]; const wrong = qvr4Some(rng, x.says.filter((s, i) => i !== (time ? x.hint : at)), 2);
+    const x = pick(rng, QVR4_TALES); const time = rng() < 0.5; const [what, at] = time ? [`it was ${qvr4When(x.t)}`, null] : x.shows; const answer = time ? x.clue : x.says[at]; const wrong = someOf(rng, x.says.filter((s, i) => i !== (time ? x.hint : at)), 2);
     return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: `Which part tells you that ${what}?`, answer, key: `qvr4 tale ${x.who} ${x.at}`, explain: `${answer}. That is how we know that ${what}.`, wrong: wrong.map((s) => [s, 'That part', 'is in the story, but it tells us something else.']) });
   },
 });
@@ -68517,7 +68474,7 @@ const qvr5Spaced = (n) => ['start', 'middle', 'end'][n];
 const qvr5Ask = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
   choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [o.key], explain: o.explain, visual: o.show || null, explainVisual: o.after || null,
   whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
-const qvr5Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+
 const qvr5Lined = (show) => ({ kind: 'lined', show });
 
 // 1. Tall, small and hanging. What each size does, in the lesson's words, and the letters the questions ask (i and j aside, whose dots stand
@@ -68583,7 +68540,7 @@ Object.assign(GENERATORS, {
     return { type: 'trace', ruled: true, story: null, prompt: `Trace the small letter ${L}. ${QVR5_START}`, choices: [], answer: L, explain: `Small ${L} ${QVR5_DOES[qvr5Size(L)]}`, visual: null, explainVisual: null }; },
   'qvr5-line-kind': (rng) => { const size = pick(rng, ['small', 'tall', 'hangs']); const [prompt, letters] = QVR5_KIND[size]; const answer = pick(rng, letters);
     return qvr5Ask(rng, { prompt, answer, key: `size ${size} ${answer}`, explain: `Small ${answer} ${QVR5_DOES[size]}`, after: qvr5Lined(`ok:${answer}`), wrong: Object.keys(QVR5_KIND).filter((s) => s !== size).map((s) => { const c = pick(rng, QVR5_KIND[s][1]); return [c, `Small ${c}`, QVR5_DOES[s]]; }) }); },
-  'qvr5-line-sits': (rng) => { const w = pick(rng, QVR5_WORDS); const hangs = [...w].some((c) => qvr5Size(c) === 'hangs'); const off = hangs ? ['tail', pick(rng, ['up', 'down', 'climb'])] : qvr5Some(rng, ['up', 'down', 'climb'], 2);
+  'qvr5-line-sits': (rng) => { const w = pick(rng, QVR5_WORDS); const hangs = [...w].some((c) => qvr5Size(c) === 'hangs'); const off = hangs ? ['tail', pick(rng, ['up', 'down', 'climb'])] : someOf(rng, ['up', 'down', 'climb'], 2);
     return qvr5Ask(rng, { story: `All of these say ${w}.`, listen: 'Look at each one.', prompt: 'Which word sits right on the line?', answer: `lined:ok:${w}`, key: `sits ${w}`, explain: `Every letter of ${w} sits on the bottom line.`, wrong: off.map((h) => [`lined:${h}:${w}`, 'That one', QVR5_OFF[h]]) }); },
   // One letter is too big or too little. A big c, o or s at the start is never asked, since it is only a capital, as in a name.
   'qvr5-line-size': (rng) => { const w = pick(rng, QVR5_WORDS.filter((x) => /[acemnorsuvwxzbdh]/.test(x))); const spots = [...w].map((c, i) => [i, 'acemnorsuvwxz'.includes(c) ? 'big' : 'bdh'.includes(c) ? 'tiny' : null]).filter((x) => x[1] && !(x[0] === 0 && x[1] === 'big' && 'cosuvwxz'.includes(w[0]))); const [at, how] = pick(rng, spots); const c = w[at];
@@ -68596,7 +68553,7 @@ Object.assign(GENERATORS, {
 
   'qvr5-word-trace': (rng) => { const w = pick(rng, QVR5_TRACED); return qvr5Word({ prompt: `Trace the word ${w}. ${QVR5_START}`, answer: w, icon: w, key: `write ${w}`, explain: `You wrote ${w}! Its letters are close together, all on one line.` }); },
   'qvr5-word-well': (rng) => { const w = pick(rng, QVR5_WORDS); return qvr5Ask(rng, { story: `All of these say ${w}.`, listen: 'Look at each one.', prompt: 'Which word is written well?', answer: `lined:ok:${w}`, key: `well ${w}`, explain: `The letters of ${w} are close, not touching, and all on one line.`,
-    wrong: qvr5Some(rng, ['wide', 'bump', `split${pick(rng, [0, 1])}`, 'climb'], 2).map((h) => [`lined:${h}:${w}`, 'That one', QVR5_APART[h.replace(/\d/, '')]]) }); },
+    wrong: someOf(rng, ['wide', 'bump', `split${pick(rng, [0, 1])}`, 'climb'], 2).map((h) => [`lined:${h}:${w}`, 'That one', QVR5_APART[h.replace(/\d/, '')]]) }); },
   'qvr5-word-missing': (rng) => { const w = pick(rng, QVR5_WORDS); const at = pick(rng, [0, 1, 2]); return qvr5Word({ story: `This should say ${w}.`, listen: 'Listen. One letter is missing.', prompt: `Trace the letter that is missing. ${QVR5_START}`, answer: w, at: [at], icon: w, key: `missing ${at} ${w}`, explain: `The missing letter is ${w[at]}. Now it says ${w}.` }); },
   // The letter that comes next. A wrong one is a letter of the word from another place, or one the word does not have.
   'qvr5-word-next': (rng) => { const w = pick(rng, QVR5_WORDS); const n = pick(rng, [1, 2]); const other = n === 1 ? pick(rng, 'aeiou'.replace(w[1], '')) : pick(rng, [...'bdgmnpst'].filter((c) => !w.includes(c)));
@@ -68606,7 +68563,7 @@ Object.assign(GENERATORS, {
   'qvr5-word-name': (rng) => { const w = pick(rng, QVR5_NAMES); return qvr5Word({ story: `This is the name ${w}.`, listen: 'Listen to the name.', prompt: `Trace the big letter that starts it. ${QVR5_START}`, answer: w, at: [0], key: `name ${w}`, explain: `${w} is a name, so it starts with a big letter.` }); },
 
   'qvr5-sent-trace': (rng) => { const v = pick(rng, QVR5_I); return qvr5Word({ story: `This says, I ${v}.`, prompt: `Trace the sentence. ${QVR5_START}`, answer: `I ${v}.`, key: `sentence ${v}`, explain: 'You wrote a whole sentence, with a big letter, a finger space and a period!' }); },
-  'qvr5-sent-space': (rng) => { const s = pick(rng, QVR5_SENTENCES); const two = qvr5Some(rng, Object.keys(QVR5_SPACE), 2).map((k) => [`lined:${QVR5_SPACE[k][0](rng, s)}`, 'That one', QVR5_SPACE[k][1]]);
+  'qvr5-sent-space': (rng) => { const s = pick(rng, QVR5_SENTENCES); const two = someOf(rng, Object.keys(QVR5_SPACE), 2).map((k) => [`lined:${QVR5_SPACE[k][0](rng, s)}`, 'That one', QVR5_SPACE[k][1]]);
     return qvr5Ask(rng, { story: `This should say, ${s}`, listen: 'Look at each line.', prompt: 'Which one has its spaces right?', answer: `lined:ok:${s}`, key: `spaces ${s}`, explain: 'There is one finger space after each word, and none inside a word.', wrong: two }); },
   'qvr5-sent-forgot': (rng) => { const s = pick(rng, QVR5_SENTENCES); const k = pick(rng, Object.keys(QVR5_FORGOT)); return qvr5Ask(rng, { story: `This should say, ${s}`, listen: 'Look at this sentence.', prompt: 'What did the writer forget?', show: qvr5Lined(`ok:${QVR5_FORGOT[k][0](rng, s)}`), answer: QVR5_PARTS[k], key: `forgot ${k} ${s}`, explain: QVR5_FORGOT[k][1], after: qvr5Lined(`ok:${s}`),
     wrong: Object.keys(QVR5_PARTS).filter((x) => x !== k).map((x) => [QVR5_PARTS[x], QVR5_PARTS[x], QVR5_FORGOT[x][2]]) }); },
@@ -68624,7 +68581,7 @@ Object.assign(GENERATORS, {
   'qvr5-ans-order': (rng) => { const [q, s, extra] = pick(rng, QVR5_MIXED); const steps = s.split(' ').map((w) => `print:${w}`); let items = shuffle(rng, [...steps, `print:${extra}`]); if (steps.every((x, i) => x === items[i])) items = [...items].reverse();
     return { type: 'order', pick: steps.length, story: `${q} ${s}`, printedStory: 'Listen to a question and its answer.', prompt: 'Put the words of the answer in order. One word is left over.', items, choices: items, answer: steps.join(' | '), aboutWords: [`order ${s}`], explain: `${s} The big letter goes first, and the period goes last.`, visual: null, explainVisual: { kind: 'print', text: s } }; },
   'qvr5-ans-start': (rng) => { const [q, a, again, other, verb, thing, word] = pick(rng, QVR5_STARTS); const all = [[`print:${again}`, 'That one', 'starts asking the question all over again. An answer tells.'], [`print:${other}`, 'That one', `starts with the ${thing}, and the question never said ${thing}.`], [`print:${verb}`, 'That one', `has the word ${word} in it, and the question never said ${word}.`]];
-    return qvr5Ask(rng, { story: `Somebody asks, ${q}`, listen: 'Listen to the question.', prompt: 'Which words start the answer?', show: { kind: 'print', text: q }, answer: `print:${a}`, key: `start ${a} ${q}`, explain: `Turn the question's words around, and you have a start.`, wrong: qvr5Some(rng, all, 2) }); },
+    return qvr5Ask(rng, { story: `Somebody asks, ${q}`, listen: 'Listen to the question.', prompt: 'Which words start the answer?', show: { kind: 'print', text: q }, answer: `print:${a}`, key: `start ${a} ${q}`, explain: `Turn the question's words around, and you have a start.`, wrong: someOf(rng, all, 2) }); },
 });
 // ---------- Pass QR, engineer L2 (qr2): kindergarten's letter sounds, in four lessons ----------
 // In plain terms: Letter sounds, More letter sounds, The last letter sounds and Vowel sounds. Pre-K 4 taught every letter's sound beside
@@ -73933,7 +73890,7 @@ export function qua2Read(p) { const own = (o, k) => Object.prototype.hasOwnPrope
 // wrong tap is worked out from the tables below. The children are eight of the studio's drawn children (QTSA_KIDS, letters c d f h j l o v), and a
 // question is made by kindergarten Speech's own maker, qtsaAsk. A story is heard; no question asks for reading.
 export const QVT1_KIDS = ['d', 'l', 'o', 'v', 'f', 'j', 'c', 'h'];
-const qvt1Name = (w) => QTSA_KIDS[w][0]; const qvt1She = (w) => QTSA_KIDS[w][1]; const qvt1His = (w) => QTSA_KIDS[w][2]; const qvt1Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const qvt1Name = (w) => QTSA_KIDS[w][0]; const qvt1She = (w) => QTSA_KIDS[w][1]; const qvt1His = (w) => QTSA_KIDS[w][2]; 
 const qvt1See = (show) => ({ kind: 'studio', show, size: 118 });
 
 // Ask for the Missing Part. What will he bring? One thing broke, one stays home and one is coming, and the one that is coming is said first, in the
@@ -73942,7 +73899,7 @@ export const QVT1_BRING = { drum: 'drum', kite: 'kite', camera: 'camera', bell: 
 const QVT1_BREAKS = ['drum', 'kite', 'camera', 'bell', 'guitar', 'truck', 'umbrella', 'flashlight'];
 function qvt1End(rng) { const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w); const he = qvt1She(w); const b = pick(rng, QVT1_BREAKS); const [a, c] = qtsaSome(rng, Object.keys(QVT1_BRING).filter((x) => x !== b), 2); const T = QVT1_BRING;
   const said = pick(rng, [`I will bring my ${T[b]}. No, wait! My ${T[b]} is broken, so I will bring my ${T[a]}. My ${T[c]} has to stay home.`, `I will bring my ${T[a]}. I wanted to bring my ${T[b]}, and it is broken. My ${T[c]} has to stay home.`, `My ${T[c]} has to stay home. I wanted to bring my ${T[b]}, and it is broken. So I will bring my ${T[a]}.`]);
-  return qtsaAsk(rng, { story: `${N} says, ${qvt1Low(said).replace(/^i /, 'I ')}`, prompt: `What will ${N} bring to school?`, answer: `icon:${a}`, key: `qvt1 bring ${b}`, explain: `${N} will bring the ${T[a]}. The ${T[b]} is broken, and the ${T[c]} stays home.`,
+  return qtsaAsk(rng, { story: `${N} says, ${lowFirst(said).replace(/^i /, 'I ')}`, prompt: `What will ${N} bring to school?`, answer: `icon:${a}`, key: `qvt1 bring ${b}`, explain: `${N} will bring the ${T[a]}. The ${T[b]} is broken, and the ${T[c]} stays home.`,
     wrong: [[`icon:${b}`, `The ${T[b]}`, `is broken, so ${he} cannot bring it. Listen to the end.`], [`icon:${c}`, `The ${T[c]}`, `has to stay home. ${qtsaCap(he)} told us that, too.`]] }); }
 // News has four parts: where, when, who and how. The teller gives two of them, in either order, and leaves out two.
 export const QVT1_NEWS = {
@@ -73985,7 +73942,7 @@ export const QVT1_ENOUGH = [
   [['What is your sister good at?', 'She can whistle any song.', 'Lots.'], ['How old is your sister?', 'My sister is nine, and she will be ten in May.', 'Big.']], [['How did you get so muddy?', 'I slid down the hill in the rain.', 'I just did.'], ['Who has to wash those pants?', 'My mom and I wash our clothes on Sunday.', 'Somebody.']],
   [['What happened to your tower?', 'My brother bumped the table, and it fell.', 'It broke.'], ['What did your tower look like?', 'My tower had red blocks and blue blocks and a flag.', 'Like a tower.']]];
 function qvt1Enough(rng) { const i = randInt(rng, 0, QVT1_ENOUGH.length - 1); const j = randInt(rng, 0, 1); const [ask, full, little] = QVT1_ENOUGH[i][j]; const off = QVT1_ENOUGH[i][1 - j][1]; const w = pick(rng, QVT1_KIDS);
-  return qtsaAsk(rng, { story: `${qvt1Name(w)} asks, ${qvt1Low(ask)}`, prompt: 'Which answer tells enough?', see: qvt1See(`kid.${w}.ask`), answer: full, key: `qvt1 enough ${i}`, explain: 'It answers what was asked, in a whole sentence.', wrong: [[little, 'That answer', 'leaves us guessing. We want to know more than that.'], [off, 'That answer', 'is a whole sentence, and it answers some other question.']] }); }
+  return qtsaAsk(rng, { story: `${qvt1Name(w)} asks, ${lowFirst(ask)}`, prompt: 'Which answer tells enough?', see: qvt1See(`kid.${w}.ask`), answer: full, key: `qvt1 enough ${i}`, explain: 'It answers what was asked, in a whole sentence.', wrong: [[little, 'That answer', 'leaves us guessing. We want to know more than that.'], [off, 'That answer', 'is a whole sentence, and it answers some other question.']] }); }
 
 // Say It So I Can Do It. Which picture do the steps make? Three shapes in a stack, told from the middle, from the bottom up or from the top down.
 const QVT1_SHAPES = { c: 'circle', s: 'square', t: 'triangle', v: 'star', h: 'heart' };
@@ -74013,13 +73970,13 @@ export const QVT1_GONE = [
   { g: 'lift', said: ['Walk into the elevator', 'Get off at our floor'], bad: 'We are just standing here, and it has not moved.', miss: 'Push the button for our floor' }, { g: 'star', said: ['Cut out a paper star', 'Stick it on the card'], bad: 'It keeps sliding right off.', miss: 'Put glue on the back' }];
 const QVT1_GONE_NEAR = [['soap', 'paint'], ['milk', 'sandwich'], ['bike', 'snow'], ['star', 'mail']];
 function qvt1Gone(rng) { const i = randInt(rng, 0, QVT1_GONE.length - 1); const G = QVT1_GONE[i]; const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w); const at = randInt(rng, 0, 1); const far = pick(rng, QVT1_GONE.filter((x) => x !== G && !QVT1_GONE_NEAR.some((p) => p.includes(x.g) && p.includes(G.g))));
-  return qtsaAsk(rng, { story: `${N} says, ${qvt1Low(G.said[0])}. Then ${qvt1Low(G.said[1])}. Oh, no! ${G.bad}`, prompt: `Which step did ${N} leave out?`, answer: G.miss, key: `qvt1 gone ${i}`, explain: `${G.miss}. It goes after the first step and before the last one.`, wrong: [[G.said[at], 'That step', `is one ${qvt1She(w)} did say. Listen for what went wrong.`], [far.miss, 'That step', 'belongs to another job. It would not help with this one.']] }); }
+  return qtsaAsk(rng, { story: `${N} says, ${lowFirst(G.said[0])}. Then ${lowFirst(G.said[1])}. Oh, no! ${G.bad}`, prompt: `Which step did ${N} leave out?`, answer: G.miss, key: `qvt1 gone ${i}`, explain: `${G.miss}. It goes after the first step and before the last one.`, wrong: [[G.said[at], 'That step', `is one ${qvt1She(w)} did say. Listen for what went wrong.`], [far.miss, 'That step', 'belongs to another job. It would not help with this one.']] }); }
 // Which two steps can trade places? Some pairs are free and some have to stay in order. Half of each kind say one doing word twice, so how a pair is
 // worded tells nothing.
 export const QVT1_FREE = ['Get your hat, and get your bag', 'Feed the cat, and make your bed', 'Set out the forks, and set out the plates', 'Draw a tree, and color in the sun', 'Hug Grandma, and hug Grandpa', 'Put away the blocks, and water the plant', 'Wipe the table, and wipe the chairs', 'Sharpen your pencil, and get some paper', 'Pick up the red sock, and pick up the blue sock', 'Zip up your coat, and find your gloves'];
 export const QVT1_FIXED = [['Write the card, and put it in the envelope', 'you cannot write on a card that is shut inside'], ['Get on the bus, and get off the bus', 'you have to be on it before you can get off'], ['Climb up the hill, and climb back down', 'you have to be up there before you can come down'], ['Open the box, and open the present inside it', 'the present is shut in the box'], ['Build a tower, and knock it down', 'it has to be there before it can fall'], ['Catch the ball, and throw it back', 'you have to have it before you can throw it'],
   ['Pick up the phone, and put down the phone', 'you have to be holding it before you can put it down'], ['Unlock the gate, and walk in', 'nobody can walk through a locked gate'], ['Buy a ticket, and give it to the driver', 'you have to have one before you can give it'], ['Fold the paper hat, and put it on', 'it is only flat paper until you fold it']];
-function qvt1Trade(rng) { const free = rng() < 0.5; const frees = qtsaSome(rng, QVT1_FREE, free ? 1 : 2); const fixed = qtsaSome(rng, QVT1_FIXED, free ? 2 : 1); const it = (s) => s.split(', and ').map(qvt1Low);
+function qvt1Trade(rng) { const free = rng() < 0.5; const frees = qtsaSome(rng, QVT1_FREE, free ? 1 : 2); const fixed = qtsaSome(rng, QVT1_FIXED, free ? 2 : 1); const it = (s) => s.split(', and ').map(lowFirst);
   return qtsaAsk(rng, free ? { prompt: 'Which two steps can trade places?', answer: frees[0], key: `qvt1 trade ${frees[0]}`, explain: `You can do either one first, and it all still gets done.`, wrong: fixed.map(([s, why]) => [s, 'Those two', `cannot trade, because ${why}.`]) }
     : { prompt: 'Which two steps have to stay in order?', answer: fixed[0][0], key: `qvt1 trade ${fixed[0][0]}`, explain: `They cannot trade places, because ${fixed[0][1]}.`, wrong: frees.map((s) => [s, 'Those two', `work both ways. You could ${it(s)[1]} first.`]) }); }
 // Are the steps still in the same order? Two jobs that could go either way, said once with first and then, and once with before or after.
@@ -74039,13 +73996,13 @@ export const QVT1_GROW = [
   { say: 'I can ride with no training wheels', echo: 'You do not need them', add: ['I fell six times when I learned to ride', 'Who ran along beside your bike?'] }, { say: 'We heard an owl last night', echo: 'You heard an owl at night', add: ['Owls wake up when it gets dark', 'Did it hoot two times?'] }];
 const QVT1_GROW_NEAR = [[0, 9], [0, 7], [1, 6], [5, 9]];   // two talks one line could be argued to fit
 function qvt1Grow(rng) { const i = randInt(rng, 0, QVT1_GROW.length - 1); const G = QVT1_GROW[i]; const j = randInt(rng, 0, 1); const k = pick(rng, QVT1_GROW.map((_, n) => n).filter((n) => n !== i && !QVT1_GROW_NEAR.some((p) => p.includes(n) && p.includes(i)))); const off = QVT1_GROW[k].add[randInt(rng, 0, 1)]; const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w);
-  return qtsaAsk(rng, { story: `${N} says, ${G.say.startsWith('I ') ? G.say : qvt1Low(G.say)}.`, prompt: `Which one adds something new to what ${N} said?`, see: qvt1See(`kid.${w}.talk`), answer: G.add[j], key: `qvt1 grow ${i}`, explain: j ? `It asks for more about what ${N} said, so the talk can grow.` : `It is about what ${N} said, and it is new, so the talk grew.`,
+  return qtsaAsk(rng, { story: `${N} says, ${G.say.startsWith('I ') ? G.say : lowFirst(G.say)}.`, prompt: `Which one adds something new to what ${N} said?`, see: qvt1See(`kid.${w}.talk`), answer: G.add[j], key: `qvt1 grow ${i}`, explain: j ? `It asks for more about what ${N} said, so the talk can grow.` : `It is about what ${N} said, and it is new, so the talk grew.`,
     wrong: [[G.echo, 'That one', `only repeats what ${N} told us, so the talk stays the same size.`], [off, 'That one', `is new, and it is not about what ${N} said.`]] }); }
 // Whose idea is he adding to? Three ideas for one Friday, and a line that fits only one of them.
 export const QVT1_IDEAS = { picnic: ['have a picnic', 'We will need a big blanket to sit on', 'sitting on a blanket'], kites: ['fly kites', 'It has to be windy that day', 'wind'], paint: ['paint the wall', 'We cannot lean on it until it dries', 'waiting for it to dry'], bread: ['bake bread', 'I will help squish the dough', 'dough'], seeds: ['plant a garden', 'We will have to water it every day', 'watering'], show: ['put on a puppet show', 'I can hide behind the curtain', 'hiding behind a curtain'],
   train: ['ride the train', 'I hope we go through a tunnel', 'a tunnel'], race: ['have a race', 'Where will the finish line be?', 'a finish line'], fort: ['build a fort out of boxes', 'I will cut a window in the side', 'cutting a window'], mail: ['write letters to a ship captain', 'My dad has some stamps', 'stamps'], birds: ['look for birds', 'We will have to be very quiet, or they will all fly away', 'staying quiet'], wash: ['wash the school bus', 'It will take a lot of soap', 'soap'] };
 function qvt1Whose(rng) { const ks = qtsaSome(rng, Object.keys(QVT1_IDEAS), 3); const [a, b, c, u] = qtsaSome(rng, QVT1_KIDS, 4); const who = [a, b, c]; const at = randInt(rng, 0, 2); const I = QVT1_IDEAS; const N = qvt1Name;
-  const [line, clue] = [I[ks[at]][1], I[ks[at]][2]]; const said = /^I |^We'/.test(line) ? line : qvt1Low(line);
+  const [line, clue] = [I[ks[at]][1], I[ks[at]][2]]; const said = /^I |^We'/.test(line) ? line : lowFirst(line);
   return qtsaAsk(rng, { story: `${N(a)} says, let us ${I[ks[0]][0]}. ${N(b)} says, let us ${I[ks[1]][0]}. ${N(c)} says, let us ${I[ks[2]][0]}. Then ${N(u)} says, ${said}${/[?]$/.test(said) ? '' : '.'}`, prompt: `Who had the idea that ${N(u)} is adding to?`, answer: N(who[at]), key: `qvt1 whose ${ks[at]}`, explain: `${N(who[at])} said, let us ${I[ks[at]][0]}, and ${N(u)} is talking about ${clue}. They fit.`,
     wrong: [0, 1, 2].filter((n) => n !== at).map((n) => [N(who[n]), `${N(who[n])}'s idea`, `was to ${I[ks[n]][0]}. This is about ${clue}.`]) }); }
 // Which one is kind, and gives a reason? Which gives none, and which could hurt? A friend says what is best. One answer is kind with no reason, one has a reason and is not kind.
@@ -74058,7 +74015,7 @@ export const QVT1_AGREE = [
 // Each of the three is asked for a third of the time, so none is right every time it stands on the screen.
 function qvt1Agree(rng) { const i = randInt(rng, 0, QVT1_AGREE.length - 1); const [say, good, bare, mean] = QVT1_AGREE[i]; const [w, u] = qtsaSome(rng, QVT1_KIDS, 2); const N = qvt1Name(u); const he = qvt1She(u); const M = qvt1Name(w); const k = pick(rng, ['good', 'bare', 'mean']); const T = { good, bare, mean };
   const why = { good: 'is kind, and a reason comes with it.', bare: 'is kind enough, and it leaves out the reason.', mean: `could hurt ${M}.` };
-  return qtsaAsk(rng, { story: `${M} says, ${qvt1Low(say)}. ${N} does not think so.`, prompt: { good: 'Which one is kind, and gives a reason?', bare: 'Which one is kind, and gives no reason?', mean: `Which one could hurt ${M}'s feelings?` }[k], see: qvt1See(`kid.${w}.talk+kid.${u}.think`), answer: T[k], key: `qvt1 agree ${i}`,
+  return qtsaAsk(rng, { story: `${M} says, ${lowFirst(say)}. ${N} does not think so.`, prompt: { good: 'Which one is kind, and gives a reason?', bare: 'Which one is kind, and gives no reason?', mean: `Which one could hurt ${M}'s feelings?` }[k], see: qvt1See(`kid.${w}.talk+kid.${u}.think`), answer: T[k], key: `qvt1 agree ${i}`,
     explain: { good: `${N} says what ${he} thinks and why, and nobody's feelings get hurt.`, bare: `It is kind, and ${M} still has to wonder why.`, mean: `Even with a reason in it, it is not kind. ${N} can say the reason and leave the rest out.` }[k], wrong: Object.keys(T).filter((x) => x !== k).map((x) => [T[x], 'That one', why[x]]) }); }
 // What will help? What the listeners do tells the talker what to change: louder, slower with stops, or a turn for somebody else.
 const QVT1_HELP = { loud: 'Talk louder', slow: 'Slow down, and stop after each idea', turn: 'Let somebody else talk' };
@@ -74130,10 +74087,10 @@ Object.assign(GENERATORS, {
 //   QVS1_TRAITS what a child can be like, with four things to do that show it
 //   QVS1_TEACH  eight lessons, each taught by three stories that share nothing else
 //   QVS1_BOOKS  six topics, each with a book of four kinds; QVS1_GUESS, a guess, the page that spoils it, and a better one
-const qvs1Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qvs1Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
 export const QVS1_GIRLS = ['Monique', 'Tatiana', 'Noelani', 'Keisha', 'Parveen', 'Eloise', 'Shanice', 'Cheyenne', 'Ayumi', 'Loretta'];
 export const QVS1_BOYS = ['Dominic', 'Ignacio', 'Raymond', 'Malcolm', 'Hiroshi', 'Kwabena', 'Vihaan', 'Armando', 'Santino', 'Terrence'];
-const qvs1Say = (s, h) => { const she = QVS1_GIRLS.includes(h); return qvs1Cap(s.replace(/\{h\}/g, h).replace(/\{s\}/g, she ? 'she' : 'he').replace(/\{S\}/g, she ? 'She' : 'He').replace(/\{p\}/g, she ? 'her' : 'his').replace(/\{o\}/g, she ? 'her' : 'him')); };
+const qvs1Say = (s, h) => { const she = QVS1_GIRLS.includes(h); return capFirst(s.replace(/\{h\}/g, h).replace(/\{s\}/g, she ? 'she' : 'he').replace(/\{S\}/g, she ? 'She' : 'He').replace(/\{p\}/g, she ? 'her' : 'his').replace(/\{o\}/g, she ? 'her' : 'him')); };
 // One question from its parts. about keeps a round from asking about one story twice while it can.
 const qvs1T = (t) => `saga:${t}`;
 const qvs1Ask = (rng, o) => ({ type: 'choice', story: o.story, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [].concat(o.k).map((k) => `story ${k}`),
@@ -74166,7 +74123,7 @@ export const QVS1_FIX = {
   gate: { h: 'Terrence', bad: '{h}\'s gate kept swinging open', t: '{s} shut it and walked away', r: 'the wind blew it open again', grew: false, told: 'The wind can push the gate', mis: 'The wind keeps the gate shut', told2: 'A stone can hold the gate a little', mis2: 'A stone makes the gate open more', t2: '{s} put a little stone by it', r2: 'it opened only a crack', fix: '{s} tied the gate with a rope, and it stayed shut', next: 'Find something to hold it shut', again: 'Shut it and walk away again', nice: '{s} gave {p} puppy a hug', still: 'the gate still swings open' },
 };
 export const QVS1_FIXES = Object.keys(QVS1_FIX);
-const qvs1F = (k, f) => qvs1Say(QVS1_FIX[k][f], QVS1_FIX[k].h); const qvs1Try = (k, two) => `${qvs1F(k, two ? 't2' : 't')}, and ${qvs1Low(qvs1F(k, two ? 'r2' : 'r'))}`;
+const qvs1F = (k, f) => qvs1Say(QVS1_FIX[k][f], QVS1_FIX[k].h); const qvs1Try = (k, two) => `${qvs1F(k, two ? 't2' : 't')}, and ${lowFirst(qvs1F(k, two ? 'r2' : 'r'))}`;
 const QVS1_SIZE = { b: 'It got bigger', s: 'It got smaller', m: 'It stayed the same' };
 // What did that try do to the problem? Bigger, smaller or the same, each asked about as often.
 function qvs1After(rng) { const z = pick(rng, ['b', 's', 'm']); const k = pick(rng, QVS1_FIXES.filter((x) => z === 's' || QVS1_FIX[x].grew === (z === 'b'))); const r = qvs1F(k, z === 's' ? 'r2' : 'r');
@@ -74176,7 +74133,7 @@ function qvs1After(rng) { const z = pick(rng, ['b', 's', 'm']); const k = pick(r
 // child must hear which try it was and what came of it; no tile is right every time it is offered.
 function qvs1Told(rng) { const k = pick(rng, QVS1_FIXES); const h = QVS1_FIX[k].h; const s = QVS1_GIRLS.includes(h) ? 'she' : 'he'; const two = rng() < 0.5; const f = (x) => qvs1F(k, x); const r = f(two ? 'r2' : 'r');
   return qvs1Ask(rng, { k, story: `Listen. ${f('bad')}. ${qvs1Try(k, two)}.`, prompt: `What did ${s} find out from that try?`, answer: f(two ? 'told2' : 'told'), explain: `${r}. ${two ? 'That is a little better' : 'The try did not work'}, and it showed ${h} something. ${f(two ? 'told2' : 'told')}.`,
-    wrong: [[f(two ? 'mis2' : 'mis'), 'That', `is not what the try showed. Remember, ${qvs1Low(r)}.`], [f(two ? 'told' : 'told2'), 'That', `is about some other try. In this one, ${qvs1Low(f(two ? 't2' : 't'))}.`]] }); }
+    wrong: [[f(two ? 'mis2' : 'mis'), 'That', `is not what the try showed. Remember, ${lowFirst(r)}.`], [f(two ? 'told' : 'told2'), 'That', `is about some other try. In this one, ${lowFirst(f(two ? 't2' : 't'))}.`]] }); }
 // What is a good next try? One that uses what was found out, never the same try over again.
 function qvs1Next(rng) { const k = pick(rng, QVS1_FIXES); const F = QVS1_FIX[k]; const x = pick(rng, QVS1_FIXES.filter((y) => y !== k && !QVS1_SAME_NEXT.some((p) => p.includes(y) && p.includes(k))));
   return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k)}.`, prompt: 'What is a good next try?', answer: F.next, explain: `The first try showed something. ${qvs1F(k, 'told')}. A good next try uses that.`, wrong: [[F.again, 'That', 'does the same thing over again, and it did not work before.'], [QVS1_FIX[x].next, 'That', `is for another story. It would not help ${F.h} here.`]] }); }
@@ -74185,11 +74142,11 @@ export const QVS1_SAME_NEXT = [['kitten', 'baby'], ['fort', 'juice'], ['fort', '
 // Which row goes with the story? A ball for the problem, one more for each try, as big as the problem was after it, and a star for the fix.
 function qvs1Row(rng) { const two = rng() < 0.5; const k = pick(rng, QVS1_FIXES); const g = QVS1_FIX[k].grew ? 'b' : 'm'; const flip = two && g === 'b' && rng() < 0.5; const alone = !two && rng() < 0.4;
   const zs = two ? (flip ? ['s', g] : [g, 's']) : [alone ? 's' : g]; const tries = zs.map((z) => qvs1Try(k, z === 's')); const row = (xs) => qvs1T(`row.m.${xs.join('.')}`); const all = two ? [['b', 's'], ['s', 'b'], ['m', 's']] : [['b'], ['s'], ['m']]; const say = { b: 'bigger', s: 'smaller', m: 'the same' };
-  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${tries[0]}. ${two ? `Then ${qvs1Low(tries[1])}. ` : ''}At last, it was fixed.`, prompt: 'Which row goes with this story?', answer: row(zs), explain: two ? `After the first try the problem was ${say[zs[0]]}, and after the next one it was ${say[zs[1]]}. Then comes the star.` : `After the try, the problem was ${say[zs[0]]}. Then comes the star.`,
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${tries[0]}. ${two ? `Then ${lowFirst(tries[1])}. ` : ''}At last, it was fixed.`, prompt: 'Which row goes with this story?', answer: row(zs), explain: two ? `After the first try the problem was ${say[zs[0]]}, and after the next one it was ${say[zs[1]]}. Then comes the star.` : `After the try, the problem was ${say[zs[0]]}. Then comes the star.`,
     wrong: all.filter((xs) => xs.join() !== zs.join()).map((xs) => [row(xs), 'That row', two ? `shows a problem that was ${say[xs[0]]} after the first try, and then ${say[xs[1]]}.` : `shows a problem that was ${say[xs[0]]} after the try.`]) }); }
 // Is the problem fixed now? An ending can be a happy one and fix nothing.
 function qvs1Done(rng) { const k = pick(rng, QVS1_FIXES); const F = QVS1_FIX[k]; const yes = rng() < 0.5; const fix = qvs1F(k, 'fix'); const nice = qvs1F(k, 'nice');
-  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k)}. Then ${/^(?:Dad|Grandpa) /.test(yes ? fix : nice) ? (yes ? fix : nice) : qvs1Low(yes ? fix : nice)}.`, prompt: 'Is the problem fixed now?', yes, explain: yes ? `Yes. ${fix}. That took the problem away.` : `No. ${nice}, and that is fine, but ${F.still}.`,
+  return qvs1Ask(rng, { k, story: `Listen. ${qvs1F(k, 'bad')}. ${qvs1Try(k)}. Then ${/^(?:Dad|Grandpa) /.test(yes ? fix : nice) ? (yes ? fix : nice) : lowFirst(yes ? fix : nice)}.`, prompt: 'Is the problem fixed now?', yes, explain: yes ? `Yes. ${fix}. That took the problem away.` : `No. ${nice}, and that is fine, but ${F.still}.`,
     why: yes ? `${F.still}, but listen to the end again.` : `the problem is gone, but ${F.still}.` }); }
 
 // Why did they do it? act what the child did and q the same words after did; a and b two reasons it could have, each with the clue that settles it; off a
@@ -74213,7 +74170,7 @@ export const QVS1_WHY = {
   room: { h: 'Armando', act: '{h} ran out of the room', q: 'run out of the room', a: ['{s} had something to show us', '{s} came back with {p} drawing and held it up'], b: ['{p} dad was home', 'a key turned in the front door, and {s} yelled, Dad'], off: '{s} was fast asleep', dull: 'the room had two windows and a rug' },
 };
 export const QVS1_WHYS = Object.keys(QVS1_WHY);
-const qvs1Row2 = (k) => { const W = QVS1_WHY[k]; const f = (s) => qvs1Say(s, W.h); return { h: W.h, act: f(W.act), q: qvs1Low(f(W.q)), two: [W.a, W.b].map(([why, clue]) => ({ why: qvs1Low(f(why)), clue: f(clue) })), off: qvs1Low(f(W.off)), dull: f(W.dull) }; };
+const qvs1Row2 = (k) => { const W = QVS1_WHY[k]; const f = (s) => qvs1Say(s, W.h); return { h: W.h, act: f(W.act), q: lowFirst(f(W.q)), two: [W.a, W.b].map(([why, clue]) => ({ why: lowFirst(f(why)), clue: f(clue) })), off: lowFirst(f(W.off)), dull: f(W.dull) }; };
 const qvs1Tail = (s) => s.replace(/^(?:She|He|His|Her|The|A|It|There|Four|Two|Everyone|Somebody|Something) /, (w) => w.toLowerCase());   // a name or a title keeps its capital
 // Why did she do it? Two reasons fit what was done, and the clue fits one of them.
 function qvs1Clue(rng) { const k = pick(rng, QVS1_WHYS); const W = qvs1Row2(k); const i = randInt(rng, 0, 1); const me = W.two[i]; const no = W.two[1 - i];
@@ -74244,7 +74201,7 @@ const qvs1Kid = (rng) => { const h = pick(rng, [...QVS1_GIRLS, ...QVS1_BOYS]); r
 function qvs1Twice(rng) { const t = pick(rng, QVS1_LIKE); const [u, v] = qvs1Apart(rng, t); const T = QVS1_TRAITS[t]; const [h, s] = qvs1Kid(rng); const own = shuffle(rng, T.acts).slice(0, 2); const once = pick(rng, QVS1_TRAITS[u].acts); const acts = [...own]; acts.splice(randInt(rng, 0, 2), 0, once);
   return qvs1Ask(rng, { k: `like ${t}`, story: `Listen for two. ${h} ${acts[0]}. Next, ${s} ${acts[1]}. Then ${s} ${acts[2]}.`, prompt: `Which one did ${s} show two times?`, answer: T.word, explain: `${h} ${own[0]}, and ${s} ${own[1]}. Somebody ${t} ${T.means}.`, wrong: [[QVS1_TRAITS[u].word, QVS1_TRAITS[u].word, 'shows only one time. Listen for the one that comes twice.'], [QVS1_TRAITS[v].word, QVS1_TRAITS[v].word, `does not show at all. Somebody ${v} ${QVS1_TRAITS[v].means}.`]] }); }
 // We think she is patient. Which part shows it again? The second proof.
-function qvs1Again(rng) { const t = pick(rng, QVS1_LIKE); const [u, v] = qvs1Apart(rng, t); const T = QVS1_TRAITS[t]; const [h, s] = qvs1Kid(rng); const [first, more] = shuffle(rng, T.acts); const S = qvs1Cap(s);
+function qvs1Again(rng) { const t = pick(rng, QVS1_LIKE); const [u, v] = qvs1Apart(rng, t); const T = QVS1_TRAITS[t]; const [h, s] = qvs1Kid(rng); const [first, more] = shuffle(rng, T.acts); const S = capFirst(s);
   return qvs1Ask(rng, { k: `like ${t}`, story: `Listen. ${h} ${first}. Maybe ${h} is ${t}.`, prompt: 'Which part shows it again?', answer: `${S} ${more}`, explain: `Somebody ${t} ${T.means}. Now we have it two times, so we can be more sure.`, wrong: [u, v].map((x) => [`${S} ${pick(rng, QVS1_TRAITS[x].acts)}`, 'That part', `shows that ${s} is ${x}. Somebody ${x} ${QVS1_TRAITS[x].means}.`]) }); }
 
 // What a story teaches. say the lesson; topic what the stories are about, in a few words; us how a question says it; none why the lesson is not some
@@ -74308,7 +74265,7 @@ function qvs1Still(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEAC
 // Which part is like that? The part that teaches in one story, matched to the part that teaches the same thing in another; the other tile is the part that
 // teaches in a story with some other lesson, so each part is right in one question and wrong in the next.
 function qvs1Like(rng) { const k = pick(rng, QVS1_TEACHES); const T = QVS1_TEACH[k]; const [i, j] = qvs1Pair(rng, k); const a = T.tales[i]; const b = T.tales[j]; const [x] = qvs1Off(rng, k, 1); const X = QVS1_TEACH[x];
-  return qvs1Ask(rng, { k, story: `These stories teach us ${T.us}. In one, ${/^(?:It|When|A|Somebody|The) /.test(a.did) ? qvs1Low(a.did) : a.did}.`, prompt: 'Which part of a new story is like this one?', answer: b.did, explain: `Both parts teach us ${T.us}.`, wrong: [[pick(rng, X.tales).did, 'That part', `comes from a story that teaches us ${X.us}.`]] }); }
+  return qvs1Ask(rng, { k, story: `These stories teach us ${T.us}. In one, ${/^(?:It|When|A|Somebody|The) /.test(a.did) ? lowFirst(a.did) : a.did}.`, prompt: 'Which part of a new story is like this one?', answer: b.did, explain: `Both parts teach us ${T.us}.`, wrong: [[pick(rng, X.tales).did, 'That part', `comes from a story that teaches us ${X.us}.`]] }); }
 
 // Kinds of books: what each is called, what it has inside, and how it looks. Each topic has two titles and a page for each kind, with two facts for a
 // true book and two pages no true book could hold (each with why not).
@@ -74334,13 +74291,13 @@ const qvs1Called = (t) => `This book is called ${t}.`;
 function qvs1What(rng) { const { b, kind, title, off } = qvs1Book(rng); const K = QVS1_KINDS[kind];
   return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'What kind of book is it?', answer: K.word, explain: `The title tells you. ${K.word} has something special inside. ${K.has}.`, wrong: off.map((x) => [QVS1_KINDS[x].word, QVS1_KINDS[x].word, `has something else inside. ${QVS1_KINDS[x].has}.`]) }); }
 function qvs1Has(rng) { const { b, kind, title, off } = qvs1Book(rng); const K = QVS1_KINDS[kind];
-  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'What do you think is in it?', answer: K.has, explain: `It sounds like ${qvs1Low(K.word)}, so that is a good guess.`, wrong: off.map((x) => [QVS1_KINDS[x].has, 'That guess', `is for ${qvs1Low(QVS1_KINDS[x].word)}. This title does not sound like one.`]) }); }
+  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'What do you think is in it?', answer: K.has, explain: `It sounds like ${lowFirst(K.word)}, so that is a good guess.`, wrong: off.map((x) => [QVS1_KINDS[x].has, 'That guess', `is for ${lowFirst(QVS1_KINDS[x].word)}. This title does not sound like one.`]) }); }
 // Which cover is it? One topic, three covers, told apart by how each kind of book looks.
 function qvs1WhichCover(rng) { const { b, kind, off } = qvs1Book(rng); const K = QVS1_KINDS[kind];
-  return qvs1Ask(rng, { k: `book ${b}`, story: `Here are three books about ${QVS1_BOOKS[b].say}. We want ${qvs1Low(K.word)}.`, prompt: 'Which cover is it?', answer: qvs1T(`book.${b}.${kind}`), explain: `This cover ${K.cover}.`, wrong: off.map((x) => [qvs1T(`book.${b}.${x}`), 'That cover', `${QVS1_KINDS[x].cover}, so it is ${qvs1Low(QVS1_KINDS[x].word)}.`]) }); }
+  return qvs1Ask(rng, { k: `book ${b}`, story: `Here are three books about ${QVS1_BOOKS[b].say}. We want ${lowFirst(K.word)}.`, prompt: 'Which cover is it?', answer: qvs1T(`book.${b}.${kind}`), explain: `This cover ${K.cover}.`, wrong: off.map((x) => [qvs1T(`book.${b}.${x}`), 'That cover', `${QVS1_KINDS[x].cover}, so it is ${lowFirst(QVS1_KINDS[x].word)}.`]) }); }
 // Which page is in it? Three pages on one topic, each from a different kind of book.
 function qvs1Page(rng) { const { b, kind, title, off } = qvs1Book(rng); const P = QVS1_BOOKS[b].pages;
-  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'Which page could be in it?', answer: P[kind], explain: `It is ${qvs1Low(QVS1_KINDS[kind].word)}, and this page fits. ${QVS1_KINDS[kind].has}.`, wrong: off.map((x) => [P[x], 'That page', `sounds like ${qvs1Low(QVS1_KINDS[x].word)}, and this title does not.`]) }); }
+  return qvs1Ask(rng, { k: `book ${b}`, story: qvs1Called(title), prompt: 'Which page could be in it?', answer: P[kind], explain: `It is ${lowFirst(QVS1_KINDS[kind].word)}, and this page fits. ${QVS1_KINDS[kind].has}.`, wrong: off.map((x) => [P[x], 'That page', `sounds like ${lowFirst(QVS1_KINDS[x].word)}, and this title does not.`]) }); }
 // Could this page be in a true book?
 function qvs1True(rng) { const b = pick(rng, QVS1_TOPICS); const B = QVS1_BOOKS[b]; const yes = rng() < 0.5; const [no, why] = pick(rng, B.no); const page = yes ? pick(rng, B.facts) : no;
   return qvs1Ask(rng, { k: `book ${b}`, story: `Here is one page. ${page}.`, prompt: 'Could this page be in a true book?', yes, explain: yes ? `Yes. It is a fact about ${B.say}, and a true book has facts.` : `No. Really, ${why}. That page is from a made-up story.`,
@@ -74447,7 +74404,7 @@ export const QVS3_THREE = [
   ['The stinky mud squelched, and it was slimy on my toes', { nose: 'stinky', ears: 'squelched', skin: 'slimy' }], ['The blue bird squawked on an icy branch', { eyes: 'blue', ears: 'squawked', skin: 'icy' }], ['The spicy noodles sizzled in the shiny pan', { tongue: 'spicy', ears: 'sizzled', eyes: 'shiny' }],
   ['The stinky bus honked at the purple truck', { nose: 'stinky', ears: 'honked', eyes: 'purple' }], ['The warm, salty ocean roared', { skin: 'warm', tongue: 'salty', ears: 'roared' }],
 ];
-function qvs3Three(rng) { const i = randInt(rng, 0, QVS3_THREE.length - 1); const [line, W] = QVS3_THREE[i]; const k = pick(rng, Object.keys(W)); const cap = qvs1Cap;
+function qvs3Three(rng) { const i = randInt(rng, 0, QVS3_THREE.length - 1); const [line, W] = QVS3_THREE[i]; const k = pick(rng, Object.keys(W)); const cap = capFirst;
   return qvs1Ask(rng, { k: `three ${i}`, story: `Listen. ${line}.`, prompt: `Which word is for your ${k}?`, answer: cap(W[k]), explain: `${cap(W[k])} helps you ${QVS3_DOES[k]} it.`, wrong: Object.keys(W).filter((x) => x !== k).map((x) => [cap(W[x]), cap(W[x]), `is for your ${x}. It helps you ${QVS3_DOES[x]} something.`]) }); }
 // One thing to tell about, with a line for four parts of you. One line is said, and the child adds the line for the part that was asked.
 export const QVS3_ADD = {
@@ -74533,7 +74490,7 @@ export const QVS3_MEAN = [['wet', ['damp', ['The towel was damp, so it dried in 
   ['happy', ['pleased', ['She was pleased, and she gave a small smile', 'He was pleased with his drawing, and he nodded']], ['thrilled', ['He was thrilled, and he jumped up and down', 'She was thrilled, and she hugged everyone in the room']]], ['mad', ['grumpy', ['He was grumpy, and he got over it by lunch', 'She was grumpy, and she did not want to play for a minute']], ['furious', ['She was furious, and her face turned red', 'He was furious, and he stomped all the way home']]],
   ['scared', ['nervous', ['He was nervous, but he went on stage anyway', 'She was nervous, so she held my hand at the start']], ['terrified', ['The cat was terrified, and it hid all night', 'He was terrified, and he shook from head to toe']]], ['sleepy', ['drowsy', ['She was drowsy, and she let out a little yawn', 'He was drowsy, but he heard the end of the story']], ['exhausted', ['He was exhausted, and he fell asleep with his shoes on', 'She was exhausted, and she could not walk one more step']]]];
 function qvs3Mean(rng) { const i = randInt(rng, 0, QVS3_MEAN.length - 1); const R = QVS3_MEAN[i]; const z = randInt(rng, 0, 1); const [word, lines] = R[z + 1]; const line = pick(rng, lines); const [x] = qvs3Some(rng, QVS3_MEAN.filter((y) => y !== R && !(/sleepy|cold/.test(y[0] + R[0]) && /scared|mad|wet/.test(y[0] + R[0]))), 1); const say = (r, s) => `${s ? 'Very, very' : 'A little'} ${r[0]}`; const z2 = randInt(rng, 0, 1);
-  return qvs1Ask(rng, { k: `mean ${i}`, story: `Listen. ${line}.`, prompt: `What does ${word} mean?`, answer: say(R, z), explain: `The rest of the line tells you how much. ${qvs1Cap(word)} means ${say(R, z).toLowerCase()}.`, wrong: [[say(R, 1 - z), 'That', z ? 'is too small for what happened. Listen to the rest of the line.' : 'is too much for what happened. Listen to the rest of the line.'], [say(x, z2), 'That', 'does not go with the rest of the line. Listen to it again.']] }); }
+  return qvs1Ask(rng, { k: `mean ${i}`, story: `Listen. ${line}.`, prompt: `What does ${word} mean?`, answer: say(R, z), explain: `The rest of the line tells you how much. ${capFirst(word)} means ${say(R, z).toLowerCase()}.`, wrong: [[say(R, 1 - z), 'That', z ? 'is too small for what happened. Listen to the rest of the line.' : 'is too much for what happened. Listen to the rest of the line.'], [say(x, z2), 'That', 'does not go with the rest of the line. Listen to it again.']] }); }
 // How somebody does it. Four families of four; means says each word plainly.
 export const QVS3_WAY = [
   ['looked', { peeked: ['took a quick look from a hiding place', ['{h} hid behind the door and looked out with one eye', '{h} lifted a corner of the paper to see what was in the gift']], stared: ['looked for a long, long time', ['{h} looked at the fish tank all through lunch', '{h} looked and looked at the giant bones, and did not blink']], glanced: ['took one fast look', ['{h} looked up at the clock for a second and ran on', '{h} looked up from {p} book for a second and then read some more']], glared: ['looked in a mad way', ['{h} was mad, and looked hard at the one who took the last grape', '{h} looked with angry eyes at the hole in {p} kite']] }],
@@ -74542,13 +74499,13 @@ export const QVS3_WAY = [
   ['touched something', { patted: ['touched softly with a flat hand', ['{h} put a soft hand on the sleepy cat, again and again', '{h} touched the horse softly with a flat hand']], grabbed: ['took hold of something fast', ['The cup began to fall, and {h} got it just in time', 'The wind took {p} paper, and {h} got it back in one quick move']], squeezed: ['pressed hard from both sides', ['{h} pressed the wet sponge until all the water came out', '{h} pressed on half a lemon until the juice came out']], poked: ['touched with one fingertip', ['{h} put one finger into the soft bread dough', '{h} touched the jelly with one fingertip to see it shake']] }],
 ];
 function qvs3Way(rng) { const n = randInt(rng, 0, QVS3_WAY.length - 1); const [, W] = QVS3_WAY[n]; const w = pick(rng, Object.keys(W)); const h = pick(rng, [...QVS1_GIRLS, ...QVS1_BOYS]); const off = qvs3Some(rng, Object.keys(W).filter((x) => x !== w), 2);
-  return qvs1Ask(rng, { k: `way ${n}`, story: `Listen. ${qvs1Say(pick(rng, W[w][1]), h)}.`, prompt: 'Which word fits best?', answer: qvs1Cap(w), explain: `${qvs1Cap(w)} means ${W[w][0]}.`, wrong: off.map((x) => [qvs1Cap(x), qvs1Cap(x), `means ${W[x][0]}. That is not what ${h} did.`]) }); }
+  return qvs1Ask(rng, { k: `way ${n}`, story: `Listen. ${qvs1Say(pick(rng, W[w][1]), h)}.`, prompt: 'Which word fits best?', answer: capFirst(w), explain: `${capFirst(w)} means ${W[w][0]}.`, wrong: off.map((x) => [capFirst(x), capFirst(x), `means ${W[x][0]}. That is not what ${h} did.`]) }); }
 // Does the word fit? One line where it does, and one where the rest of the line says something else.
 export const QVS3_FIT = [['stared', 'looked for a long, long time', '{h} stared at the fish all through lunch', '{h} stared at the fish for half a second'], ['glanced', 'took one fast look', '{h} glanced at the clock and ran on', '{h} glanced at the clock all morning long'], ['whispered', 'talked in a very soft voice', '{h} whispered, and the baby slept on', '{h} whispered, and people across the street heard it'],
   ['shouted', 'talked in a very loud voice', '{h} shouted, and people across the street heard it', '{h} shouted, and the baby slept on beside {o}'], ['gobbled', 'ate very fast', '{h} gobbled the noodles, and they were gone in no time', '{h} gobbled the noodles, one tiny bite at a time'], ['nibbled', 'ate with tiny bites', '{h} nibbled the cracker, and it lasted all day', '{h} nibbled the pie, and it was gone in one bite'], ['soaked', 'very, very wet', '{h} was soaked, and water ran out of {p} shoes', '{h} was soaked, with one drop on {p} sleeve'],
   ['freezing', 'very, very cold', 'It was freezing, and the pond turned to ice', 'It was freezing, and the snowman melted in the sun'], ['exhausted', 'very, very sleepy', '{h} was exhausted, and fell asleep with {p} shoes on', '{h} was exhausted, and ran around the yard ten more times'], ['strolled', 'walked slowly, just for fun', '{h} strolled, and stopped at every flower', '{h} strolled so fast that nobody could catch up'], ['tiptoed', 'walked without a sound', '{h} tiptoed, and the cat slept on', '{h} tiptoed so hard that the whole floor shook'], ['furious', 'very, very mad', '{h} was furious, and {p} face turned red', '{h} was furious, and {s} smiled and hummed a song']];
 function qvs3Fit(rng) { const [w, means, good, bad] = pick(rng, QVS3_FIT); const yes = rng() < 0.5; const h = pick(rng, [...QVS1_GIRLS, ...QVS1_BOYS]);
-  return qvs1Ask(rng, { k: `fit ${w}`, story: `Listen. ${qvs1Say(yes ? good : bad, h)}.`, prompt: `Does the word ${w} fit?`, yes, explain: `${yes ? 'Yes' : 'No'}. ${qvs1Cap(w)} means ${means}${yes ? ', and the rest of the line says so, too' : ', and the rest of the line says something else'}.`, why: `${w} ${yes ? 'does not fit' : 'fits'}, but it means ${means}.` }); }
+  return qvs1Ask(rng, { k: `fit ${w}`, story: `Listen. ${qvs1Say(yes ? good : bad, h)}.`, prompt: `Does the word ${w} fit?`, yes, explain: `${yes ? 'Yes' : 'No'}. ${capFirst(w)} means ${means}${yes ? ', and the rest of the line says so, too' : ', and the rest of the line says something else'}.`, why: `${w} ${yes ? 'does not fit' : 'fits'}, but it means ${means}.` }); }
 // One word, two meanings: the rest of the line tells which one it is.
 export const QVS3_TWO = { bat: [['An animal with wings', 'The bat flew out of the cave at night'], ['A stick for hitting a ball', 'She swung the bat with two hands']], bark: [['The sound a dog makes', 'We heard a bark from behind the gate'], ['The outside of a tree', 'The bark was rough, and an ant walked up it']], ring: [['The sound of a phone', 'The ring woke the baby, so Dad said hello very softly'], ['A little circle for your finger', 'Her ring was gold, with a blue stone on it']],
   trunk: [['An elephant\'s long nose', 'It picked up a peanut with its trunk'], ['The thick part of a tree', 'We hugged the trunk and looked up at the leaves'], ['The back of a car', 'Dad put the bags in the trunk and drove home']], wave: [['A big curl of water', 'A wave knocked down our sand castle'], ['A hello with your hand', 'He gave us a wave from the bus window']], nail: [['The hard tip of your finger', 'She painted one nail pink'], ['A thin, pointy piece of metal', 'He hit the nail with a hammer']], light: [['Not heavy', 'The box was so light that a baby could lift it'], ['Not dark', 'It was light out, because the sun was up']],
@@ -74788,7 +74745,7 @@ export const QVS2_POEMS = {
   road: { r: 'Down the road comes a bus', x: 'My bag is on my back', y: 'My lunch is in my hand', was: 'bus', now: 'band', off: 'bag' },
   climb: { r: 'Up the tower we go', x: 'We pass a nest of birds', y: 'We count a hundred steps', was: 'up', now: 'down', off: 'nest' },
 };
-const QVS2_V = Object.keys(QVS2_POEMS); const qvs2New = (P) => qvs1Cap(P.r.replace(new RegExp(`\\b${P.was}\\b`, 'i'), P.now));
+const QVS2_V = Object.keys(QVS2_POEMS); const qvs2New = (P) => capFirst(P.r.replace(new RegExp(`\\b${P.was}\\b`, 'i'), P.now));
 // Which line comes back? Any line of a poem can be the one the poet brings back, so no line is right every time it is offered.
 function qvs2Back(rng) { const k = pick(rng, QVS2_V); const P = QVS2_POEMS[k]; const [r, x, y] = shuffle(rng, [P.r, P.x, P.y]); const first = rng() < 0.5;
   return qvs2Ask(rng, { k: `poem ${k}`, story: `Listen to this poem. ${(first ? [r, x, r, y] : [x, r, y, r]).join('. ')}.`, prompt: 'Which line comes back?', answer: r, explain: 'You hear that line two times. When it comes back, you can say it along with the poet.', wrong: [x, y].map((l) => [l, 'That line', 'comes just one time. Listen again for a line you hear two times.']) }); }
@@ -74830,13 +74787,13 @@ export const QVS2_ENDS = [
 ];
 const qvs2Lines = (i, w) => `${QVS2_ENDS[i][1][w][0]}. ${QVS2_ENDS[i][0]}`;
 function qvs2End(rng) { const i = randInt(rng, 0, QVS2_ENDS.length - 1); const w = randInt(rng, 0, 1); const [first, ans, silly] = QVS2_ENDS[i][1][w]; const last = first.split(' ').pop(); const sense = QVS2_ENDS[i][1][1 - w][1];
-  return qvs2Ask(rng, { k: `end ${i}`, story: `Help the poet. ${qvs2Lines(i, w)}...`, prompt: 'Which word ends the poem?', answer: ans, explain: `It has to pass two tests. ${qvs1Cap(ans)} rhymes with ${last}, and it makes sense.`, wrong: [[sense, qvs1Cap(sense), `makes sense, but it does not rhyme with ${last}.`], [silly, qvs1Cap(silly), `rhymes with ${last}, but it does not make sense there.`]] }); }
+  return qvs2Ask(rng, { k: `end ${i}`, story: `Help the poet. ${qvs2Lines(i, w)}...`, prompt: 'Which word ends the poem?', answer: ans, explain: `It has to pass two tests. ${capFirst(ans)} rhymes with ${last}, and it makes sense.`, wrong: [[sense, capFirst(sense), `makes sense, but it does not rhyme with ${last}.`], [silly, capFirst(silly), `rhymes with ${last}, but it does not make sense there.`]] }); }
 // What is the poet playing with? Each poem here holds just one of the three.
 const QVS2_PLAY = { rhyme: 'Words that rhyme at the ends', back: 'A line that comes back', alike: 'Words that start alike' };
 function qvs2Play(rng) { const way = pick(rng, ['rhyme', 'back', 'alike']); const i = randInt(rng, 0, QVS2_ENDS.length - 1); const w = randInt(rng, 0, 1); const P = QVS2_POEMS[pick(rng, QVS2_V)]; const S = QVS2_SOUNDS[pick(rng, QVS2_N.filter((n) => n !== 'clock'))]; const good = rng() < 0.6; const line = good ? pick(rng, S.good) : S.other; const snd = good ? S.snd : S.snd2; const last = QVS2_ENDS[i][1][w][0].split(' ').pop();
   const poem = { rhyme: `${qvs2Lines(i, w)} ${QVS2_ENDS[i][1][w][1]}`, back: `${P.r}. ${pick(rng, [P.x, P.y])}. ${P.r}`, alike: `${line}. ${S.plain}` }[way];
   const off = { rhyme: ['Rhyming words', 'end with the same sound. The ends of these lines do not.'], back: ['That', 'would be the very same line, two times. No line does that here.'], alike: ['That', 'would be the same first sound, word after word. It does not do that.'] };
-  return qvs2Ask(rng, { k: `play ${way}`, story: `Listen to this poem. ${poem}.`, prompt: 'What is the poet playing with?', answer: QVS2_PLAY[way], explain: { rhyme: `${qvs1Cap(last)} and ${QVS2_ENDS[i][1][w][1]} sound the same at the end.`, back: `${P.r}. You hear it two times.`, alike: `Lots of those words start with ${snd}.` }[way], wrong: ['rhyme', 'back', 'alike'].filter((x) => x !== way).map((x) => [QVS2_PLAY[x], ...off[x]]) }); }
+  return qvs2Ask(rng, { k: `play ${way}`, story: `Listen to this poem. ${poem}.`, prompt: 'What is the poet playing with?', answer: QVS2_PLAY[way], explain: { rhyme: `${capFirst(last)} and ${QVS2_ENDS[i][1][w][1]} sound the same at the end.`, back: `${P.r}. You hear it two times.`, alike: `Lots of those words start with ${snd}.` }[way], wrong: ['rhyme', 'back', 'alike'].filter((x) => x !== way).map((x) => [QVS2_PLAY[x], ...off[x]]) }); }
 Object.assign(GENERATORS, {
   'qvs2-old-dress': (rng) => qvs2Dress(rng), 'qvs2-old-big': (rng) => qvs2Big(rng), 'qvs2-old-third': (rng) => qvs2Third(rng), 'qvs2-old-land': (rng) => qvs2Land(rng), 'qvs2-old-says': (rng) => qvs2Says(rng),
   'qvs2-tell-who': (rng) => qvs2Who(rng), 'qvs2-tell-turn': (rng) => qvs2Turn(rng), 'qvs2-tell-only': (rng) => qvs2Only(rng), 'qvs2-tell-change': (rng) => qvs2Change(rng), 'qvs2-tell-same': (rng) => qvs2Same(rng),
@@ -74852,8 +74809,8 @@ export const QVS2_AT = {
   'shut': ['a stage with its curtain closed', ['curtain']], 'script': ['a page with words to say, words to do and things for the stage', ['script']], 'cast.2': ['two actors on a stage', ['actors|Two|actor']],
   'v.back': ['four lines of a poem, the first and the third with a star', ['back']], 'v.start': ['words in a row that start with the same dot', ['start']], 'v.end': ['two lines that end with the same dot', ['rhyme']],
 };
-const qvs2Own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-export const qvs2Read = (tok) => { const p = String(tok).split('.'); if (p[0] === 't') return p.length === 2 && qvs2Own(QVS2_TALES, p[1]) ? { kind: 'tale', k: p[1] } : null; if (p[0] === 's') return p.length === 3 && qvs2Own(QVS2_PLACES, p[1]) && qvs2Own(QVS2_WHEN, p[2]) ? { kind: 'stage', p: p[1], t: p[2] } : null; return qvs2Own(QVS2_AT, tok) ? { kind: 'at', at: tok } : null; };
+
+export const qvs2Read = (tok) => { const p = String(tok).split('.'); if (p[0] === 't') return p.length === 2 && hasOwnName(QVS2_TALES, p[1]) ? { kind: 'tale', k: p[1] } : null; if (p[0] === 's') return p.length === 3 && hasOwnName(QVS2_PLACES, p[1]) && hasOwnName(QVS2_WHEN, p[2]) ? { kind: 'stage', p: p[1], t: p[2] } : null; return hasOwnName(QVS2_AT, tok) ? { kind: 'at', at: tok } : null; };
 export const qvs2Of = (c) => { const m = /^yarn:([a-z0-9.]+(?:\+[a-z0-9.]+)?)$/.exec(String(c)); return m && m[1].split('+').every(qvs2Read) ? m[1] : null; };
 const qvs2Name = (tok) => { const f = qvs2Read(tok); return f.kind === 'at' ? QVS2_AT[f.at][0] : f.kind === 'tale' ? QVS2_TALES[f.k].sees : `a stage that shows ${QVS2_PLACES[f.p].sees} in ${QVS2_WHEN[f.t].sees}`; };
 export const qvs2Said = (c) => { const tok = qvs2Of(c); return tok ? tok.split('+').map(qvs2Name).join(' and ') : null; };
@@ -74871,7 +74828,7 @@ export const qvs2Heard = (tok) => { const f = qvs2Read(tok); return f.kind === '
 //   QVS4_CAPS, QVS4_HEADS, QVS4_CHART, QVS4_HELPS  pictures with captions, pages with headings, charts, and what each part is for
 //   QVS4_STEPS, QVS4_EVENTS, QVS4_TITLES  things that happen in order, small events that could come in any order, and titles
 //   QVS4_KIND   things told by their group and what makes them different; QVS4_EVERY, small groups inside bigger ones; QVS4_LINE, words by their job
-const qvs4Low = (s) => s.charAt(0).toLowerCase() + s.slice(1); const qvs4Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 const qvs4Yes = (yes, meant, but) => ({ [yes ? 'No' : 'Yes']: { name: yes ? 'No' : 'Yes', why: `would mean ${meant}, but ${but}.` } });
 // The pictures are small beside long words, so Check answer stays on a 375 by 667 screen (joiner JV6).
 // One question from its parts. about keeps a round from asking about one thing twice while it can.
@@ -74897,9 +74854,9 @@ const qvs4Sign = (rng) => { const p = pick(rng, QVS4_PLACES); const P = QVS4_ASK
 function qvs4Reason(rng) { const { p, P, me, no, far, at } = qvs4Sign(rng);
   return qvs4Ask(rng, { k: p, show: `sign.${p}`, story: `${at}${me.ask}.`, prompt: 'Which reason fits?', answer: me.for, explain: `${me.for}. That tells why the sign asks.`, wrong: [[no.for, 'That', 'could be true, but it does not tell why the sign asks this.'], [far.for, 'That', `is for a sign at ${QVS4_ASKS[P.off].at}. It has nothing to do with this one.`]] }); }
 function qvs4Should(rng) { const { p, P, me, no, far } = qvs4Sign(rng);
-  return qvs4Ask(rng, { k: p, show: `torn.${p}`, story: `The top of this sign at ${P.at} is gone, but you can still hear the reason. ${me.for}.`, prompt: 'What did the sign ask?', answer: me.ask, explain: `${me.for}. So the sign asked, ${qvs4Low(me.ask)}.`, wrong: [[no.ask, 'That', `needs some other reason, like this. ${no.for}.`], [far.ask, 'That', `is for a sign at ${QVS4_ASKS[P.off].at}. This reason would not help it.`]] }); }
+  return qvs4Ask(rng, { k: p, show: `torn.${p}`, story: `The top of this sign at ${P.at} is gone, but you can still hear the reason. ${me.for}.`, prompt: 'What did the sign ask?', answer: me.ask, explain: `${me.for}. So the sign asked, ${lowFirst(me.ask)}.`, wrong: [[no.ask, 'That', `needs some other reason, like this. ${no.for}.`], [far.ask, 'That', `is for a sign at ${QVS4_ASKS[P.off].at}. This reason would not help it.`]] }); }
 function qvs4Still(rng) { const { p, me, at } = qvs4Sign(rng); const yes = rng() < 0.5; const now = yes ? me.still : me.gone;
-  return qvs4Ask(rng, { k: p, show: `sign.${p}`, story: `${at}${me.ask}. ${me.for}. Now ${now}.`, prompt: 'Is the reason still true?', yes, explain: yes ? `Yes. ${qvs4Cap(now)}, and that does not change the reason.` : `No. ${qvs4Cap(now)}. The reason has run out, so the sign can come down.`, meant: yes ? 'the reason ran out' : 'nothing changed', but: yes ? 'the new thing leaves the reason just as it was' : 'something did. Hear the last part again' }); }
+  return qvs4Ask(rng, { k: p, show: `sign.${p}`, story: `${at}${me.ask}. ${me.for}. Now ${now}.`, prompt: 'Is the reason still true?', yes, explain: yes ? `Yes. ${capFirst(now)}, and that does not change the reason.` : `No. ${capFirst(now)}. The reason has run out, so the sign can come down.`, meant: yes ? 'the reason ran out' : 'nothing changed', but: yes ? 'the new thing leaves the reason just as it was' : 'something did. Hear the last part again' }); }
 export const QVS4_FROM = { do: ['Do something', 'would ask you to do a job. Listen for a word like please.'], think: ['Think something', 'would tell you what is best, and hope that you agree.'], know: ['Learn something true', 'would tell a fact that you could check.'], story: ['Enjoy a story', 'would tell what happened to somebody made up.'] };
 export const QVS4_WANTS = {
   tree: { do: 'Please help us water the new trees on Saturday', think: 'Trees are the best thing on our whole street', know: 'The roots of a tree drink up water', story: 'The tree put on a scarf and went to look for its leaves' },
@@ -74926,7 +74883,7 @@ export const QVS4_SIDES = [
 ];
 function qvs4Side(rng) { const S = pick(rng, QVS4_SIDES); const flip = rng() < 0.5; const [one, two] = flip ? [S.b, S.a] : [S.a, S.b]; const w = randInt(rng, 0, 2); const said = w === 2 ? S.none : (w ? two : one)[randInt(rng, 1, 2)]; const names = ['The first writer', 'The second writer', 'Neither one'];
   const why = ['wants something, but the new part gives no reason for it.', 'wants something, but the new part gives no reason for it.', 'would mean it helps nobody. But it does tell why one of them could be right.'];
-  return qvs4Ask(rng, { k: `side ${S.k}`, show: 'two.pencil.pencil', story: `The first writer says, ${qvs4Low(one[0])}. The second writer says, ${qvs4Low(two[0])}. Now hear this. ${said}.`, prompt: 'Who does that help?', answer: names[w], explain: w === 2 ? 'It is true, but it gives no reason for one or the other.' : `${said}. That is a reason for this. ${(w ? two : one)[0]}.`, wrong: names.map((n, i) => [n, n, why[i]]).filter(([n]) => n !== names[w]) }); }
+  return qvs4Ask(rng, { k: `side ${S.k}`, show: 'two.pencil.pencil', story: `The first writer says, ${lowFirst(one[0])}. The second writer says, ${lowFirst(two[0])}. Now hear this. ${said}.`, prompt: 'Who does that help?', answer: names[w], explain: w === 2 ? 'It is true, but it gives no reason for one or the other.' : `${said}. That is a reason for this. ${(w ? two : one)[0]}.`, wrong: names.map((n, i) => [n, n, why[i]]).filter(([n]) => n !== names[w]) }); }
 
 // Two big ideas for each thing. In each: the big idea said whole, a title that fits it, a title that fits only one detail, and three details. wide a title for far more than the page.
 export const QVS4_BIG = {
@@ -74971,12 +74928,12 @@ export const QVS4_PUT = {
   sail: { icon: 'boat', a: 'A sailboat needs wind to push it', two: [['On Monday, there was no wind', 'The sailboat did not sail far on Monday', 'Monday', 'Some people sail to work on Monday'], ['The wind is blowing toward the island', 'The sailboat can ride the wind to the island', 'an island', 'You can ride a horse on the island']] },
 };
 export const QVS4_PUTS = Object.keys(QVS4_PUT);
-const qvs4Two = (rng) => { const t = pick(rng, QVS4_PUTS); const P = QVS4_PUT[t]; const i = randInt(rng, 0, 1); const [b, sum, of, near] = P.two[i]; const [b2, sum2, of2] = P.two[1 - i]; return { t, P, b, sum, of, near, b2, sum2, of2, books: `The first book says, ${qvs4Low(P.a)}. The second book says, ${qvs4Low(b)}.` }; };
+const qvs4Two = (rng) => { const t = pick(rng, QVS4_PUTS); const P = QVS4_PUT[t]; const i = randInt(rng, 0, 1); const [b, sum, of, near] = P.two[i]; const [b2, sum2, of2] = P.two[1 - i]; return { t, P, b, sum, of, near, b2, sum2, of2, books: `The first book says, ${lowFirst(P.a)}. The second book says, ${lowFirst(b)}.` }; };
 const qvs4Shelf = (t) => `two.${QVS4_PUT[t].icon}.${QVS4_PUT[t].icon}`;
 function qvs4Now(rng) { const { t, P, b, sum, sum2, of2, books } = qvs4Two(rng); const again = rng() < 0.5 ? P.a : b;
   return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: books, prompt: 'Put them together. What new thing do you know?', answer: sum, explain: `Neither book said that by itself. You put the two together, and you worked it out.`, wrong: [[sum2, 'That', `may be true, but these two books say nothing about ${of2}.`], [again, 'That', 'is not new. One of the books said it already.']] }); }
 function qvs4Need(rng) { const { t, P, b, sum, of, near, b2 } = qvs4Two(rng);
-  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: `The first book says, ${qvs4Low(P.a)}. We read one more book, and then we knew this. ${sum}.`, prompt: 'What did the second book say?', answer: b, explain: `The first book did not tell about ${of}. The second one did, so we could put them together.`, wrong: [[b2, 'That', `would help us know about something else. We needed to hear about ${of}.`], [near, 'That', 'would not help. Put it with the first book, and you still do not know this.']] }); }
+  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: `The first book says, ${lowFirst(P.a)}. We read one more book, and then we knew this. ${sum}.`, prompt: 'What did the second book say?', answer: b, explain: `The first book did not tell about ${of}. The second one did, so we could put them together.`, wrong: [[b2, 'That', `would help us know about something else. We needed to hear about ${of}.`], [near, 'That', 'would not help. Put it with the first book, and you still do not know this.']] }); }
 function qvs4Who(rng) { const { t, P, b, sum, books } = qvs4Two(rng); const w = randInt(rng, 0, 2); const names = ['The first book', 'The second book', 'We put them together']; const said = [P.a, b, sum][w];
   const why = ['said something else. Listen to the first book again.', 'said something else. Listen to the second book again.', 'would mean no book said it. But one of the books did say it.'];
   return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: `${books} Now hear this. ${said}.`, prompt: 'Where did that come from?', answer: names[w], explain: w === 2 ? 'Neither book said it. We needed both of them to work it out.' : `${names[w]} said so, in those very words.`, wrong: names.map((n, i) => [n, i === 2 ? 'That' : n, why[i]]).filter(([n]) => n !== names[w]) }); }
@@ -74987,7 +74944,7 @@ export const QVS4_AGREE = [
   ['butterfly', 'A butterfly was a caterpillar first', 'A butterfly has four wings', 'A butterfly was never a caterpillar', 'it was a caterpillar first'], ['magnet', 'A magnet pulls on nails', 'A magnet can be shaped like a horseshoe', 'A magnet does not pull on nails', 'a magnet does pull on nails'], ['cow', 'A cow eats grass', 'A cow has four legs', 'A cow never eats grass', 'a cow does eat grass'], ['hen', 'A hen has feathers', 'A hen gives us eggs', 'A hen has fur', 'a hen has feathers'],
 ];
 function qvs4Agree(rng) { const [icon, a, fits, clash, so] = pick(rng, QVS4_AGREE); const yes = rng() < 0.5; const flip = rng() < 0.5; const b = yes ? fits : clash; const [x, y] = flip ? [b, a] : [a, b];
-  return qvs4Ask(rng, { k: `agree ${icon}`, show: `two.${icon}.${icon}`, story: `The first book says, ${qvs4Low(x)}. The second book says, ${qvs4Low(y)}.`, prompt: 'Can both books be right?', yes, explain: yes ? 'Yes. They say two different things, and the two things fit together.' : `No. Those two cannot both be so. Look in one more book, and you will find that ${so}.`, meant: yes ? 'one of the books has to be wrong' : 'the two things fit together', but: yes ? 'both things can be so' : 'if one is right, the other is wrong' }); }
+  return qvs4Ask(rng, { k: `agree ${icon}`, show: `two.${icon}.${icon}`, story: `The first book says, ${lowFirst(x)}. The second book says, ${lowFirst(y)}.`, prompt: 'Can both books be right?', yes, explain: yes ? 'Yes. They say two different things, and the two things fit together.' : `No. Those two cannot both be so. Look in one more book, and you will find that ${so}.`, meant: yes ? 'one of the books has to be wrong' : 'the two things fit together', but: yes ? 'both things can be so' : 'if one is right, the other is wrong' }); }
 // A book on a tablet has buttons. What each one is best for: what you would hear, how something moves, and what only words can tell.
 export const QVS4_TAP = {
   robin: ['what a robin\'s song is like', 'how a robin flaps its wings', 'how many eggs a robin lays'], train: ['how loud a train whistle is', 'how the wheels of a train go around', 'how old this train is'], toad: ['what a toad\'s call is like', 'how a toad hops', 'where toads go in the winter'], drum: ['if a drum is loud or soft', 'how the drummer\'s hands go up and down', 'who made this drum'], wind: ['how the wind howls', 'how the trees bend in the wind', 'what day the big wind came'],
@@ -75007,8 +74964,8 @@ export const QVS4_CAPS = {
 };
 export const QVS4_CAPPED = Object.keys(QVS4_CAPS);
 function qvs4Told(rng) { const t = pick(rng, QVS4_CAPPED); const P = QVS4_CAPS[t]; const w = randInt(rng, 0, 2); const names = ['The picture', 'The caption', 'Neither one']; const said = [P.sees, P.know, P.none][w];
-  const why = ['does not show that. Look at it again.', `does not say that. It says, ${qvs4Low(P.cap)}.`, `would mean you cannot find it here. Look and listen again.`];
-  return qvs4Ask(rng, { k: t, show: `cap.${t}`, story: `Look at the picture. The caption says, ${qvs4Low(P.cap)}. Now hear this. ${said}.`, prompt: 'Which one told you so?', answer: names[w], explain: [`You can see it. ${P.sees}.`, `Your eyes cannot tell you that. The caption says, ${qvs4Low(P.cap)}.`, 'You cannot see it, and the caption does not say it. So we do not know it.'][w], wrong: names.map((n, i) => [n, n, why[i]]).filter(([n]) => n !== names[w]) }); }
+  const why = ['does not show that. Look at it again.', `does not say that. It says, ${lowFirst(P.cap)}.`, `would mean you cannot find it here. Look and listen again.`];
+  return qvs4Ask(rng, { k: t, show: `cap.${t}`, story: `Look at the picture. The caption says, ${lowFirst(P.cap)}. Now hear this. ${said}.`, prompt: 'Which one told you so?', answer: names[w], explain: [`You can see it. ${P.sees}.`, `Your eyes cannot tell you that. The caption says, ${lowFirst(P.cap)}.`, 'You cannot see it, and the caption does not say it. So we do not know it.'][w], wrong: names.map((n, i) => [n, n, why[i]]).filter(([n]) => n !== names[w]) }); }
 function qvs4Caption(rng) { const t = pick(rng, QVS4_CAPPED); const P = QVS4_CAPS[t]; const best = pick(rng, [P.cap, P.more]); const w = pick(rng, ['cap', 'more']); const x = pick(rng, QVS4_CAPPED.filter((y) => y !== t));
   return qvs4Ask(rng, { k: t, show: `bare.${t}`, story: 'The words under the picture are gone.', prompt: 'Which one tells more than the picture shows?', answer: best, explain: `You cannot see that in the picture, so the caption tells you something new.`, wrong: [[P.sees, 'That', 'is true, but the picture shows it already. It tells you nothing new.'], [QVS4_CAPS[x][w], 'That', `goes under a picture of ${QVS4_CAPS[x].of}. There is none here.`]] }); }
 // Pages with three headings. Each heading comes with something a reader could want to know that belongs under it.
@@ -75042,18 +74999,18 @@ export const QVS4_STEPS = {
 };
 export const QVS4_FLOWS = Object.keys(QVS4_STEPS);
 function qvs4Next(rng) { const t = pick(rng, QVS4_FLOWS); const S = QVS4_STEPS[t]; const i = randInt(rng, 0, 1); const next = S.at[i + 2]; const back = S.at[i + 1]; const far = i ? S.at[0] : S.at[3];
-  return qvs4Ask(rng, { k: t, show: `flow.${t}`, story: `This page is about ${S.of}. ${S.at[i]}. Then ${qvs4Low(S.at[i + 1])}.`, prompt: 'What comes next?', answer: next, explain: `${S.at[i + 1]}, and next, ${qvs4Low(next)}.`, wrong: [[back, 'That part', 'was told already. Listen for what comes after it.'], [far, 'That part', i ? 'comes at the very start, before the parts you heard.' : 'comes later. One more thing has to happen before it.']] }); }
+  return qvs4Ask(rng, { k: t, show: `flow.${t}`, story: `This page is about ${S.of}. ${S.at[i]}. Then ${lowFirst(S.at[i + 1])}.`, prompt: 'What comes next?', answer: next, explain: `${S.at[i + 1]}, and next, ${lowFirst(next)}.`, wrong: [[back, 'That part', 'was told already. Listen for what comes after it.'], [far, 'That part', i ? 'comes at the very start, before the parts you heard.' : 'comes later. One more thing has to happen before it.']] }); }
 function qvs4Right(rng) { const t = pick(rng, QVS4_FLOWS.filter((x) => !QVS4_STEPS[x].turns)); const S = QVS4_STEPS[t]; const cut = randInt(rng, 0, 3); const at = [0, 1, 2, 3].filter((x) => x !== cut); const yes = rng() < 0.5; const k = randInt(rng, 0, 1); const list = yes ? at : k ? [at[0], at[2], at[1]] : [at[1], at[0], at[2]]; const [early, late] = yes ? [0, 0] : k ? [at[1], at[2]] : [at[0], at[1]];
-  return qvs4Ask(rng, { k: t, show: `flow.${t}`, story: `This page is about ${S.of}. ${list.map((x) => S.at[x]).join('. ')}.`, prompt: 'Is this page in the right order?', yes, explain: yes ? 'Yes. Each part comes after the one before it.' : `No. Two parts traded places. ${S.at[early]}, and only after that, ${qvs4Low(S.at[late])}.`, meant: yes ? 'two of the parts traded places' : 'each part comes in its turn', but: yes ? 'each part comes right in its turn' : 'two of the parts traded places' }); }
+  return qvs4Ask(rng, { k: t, show: `flow.${t}`, story: `This page is about ${S.of}. ${list.map((x) => S.at[x]).join('. ')}.`, prompt: 'Is this page in the right order?', yes, explain: yes ? 'Yes. Each part comes after the one before it.' : `No. Two parts traded places. ${S.at[early]}, and only after that, ${lowFirst(S.at[late])}.`, meant: yes ? 'two of the parts traded places' : 'each part comes in its turn', but: yes ? 'each part comes right in its turn' : 'two of the parts traded places' }); }
 // Small things we did. Any of them could come first, so only the time words can tell.
 export const QVS4_EVENTS = [['we saw a duck', 'We saw a duck'], ['we fed the hen', 'We fed the hen'], ['we flew a kite', 'We flew a kite'], ['we made a hat', 'We made a hat'], ['we sang a song', 'We sang a song'], ['we planted a seed', 'We planted a seed'], ['we picked up shells', 'We picked up shells'], ['we rode a bus', 'We rode a bus'], ['we read a book', 'We read a book'], ['we built a tower', 'We built a tower']];
 export const QVS4_TIMES = [['In the morning', 'At noon', 'At night'], ['On Monday', 'On Tuesday', 'On Wednesday'], ['First', 'After that', 'At last'], ['Two days ago', 'Yesterday', 'Today'], ['In the spring', 'In the summer', 'In the fall']];
 function qvs4Mix(rng) { const T = pick(rng, QVS4_TIMES); const ev = shuffle(rng, QVS4_EVENTS).slice(0, 3); const order = pick(rng, [[1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0], [0, 2, 1]]); const last = rng() < 0.5; const at = last ? 2 : 0;
-  return qvs4Ask(rng, { k: `mix ${T[0]}`, story: `This page got mixed up. ${order.map((i) => `${T[i]}, ${ev[i][0]}`).join('. ')}.`, prompt: `Which part goes ${last ? 'last' : 'first'}?`, answer: ev[at][1], explain: `The words ${qvs4Low(T[at])} tell you. That part goes ${last ? 'last' : 'first'}.`.replace('The words first tell', 'The word first tells').replace('The words yesterday tell', 'The word yesterday tells').replace('The words today tell', 'The word today tells'), wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [ev[i][1], 'That part', `has the time words, ${qvs4Low(T[i])}. ${i === 1 ? 'So it goes in the middle.' : `So it goes ${last ? 'first' : 'last'}.`}`]) }); }
+  return qvs4Ask(rng, { k: `mix ${T[0]}`, story: `This page got mixed up. ${order.map((i) => `${T[i]}, ${ev[i][0]}`).join('. ')}.`, prompt: `Which part goes ${last ? 'last' : 'first'}?`, answer: ev[at][1], explain: `The words ${lowFirst(T[at])} tell you. That part goes ${last ? 'last' : 'first'}.`.replace('The words first tell', 'The word first tells').replace('The words yesterday tell', 'The word yesterday tells').replace('The words today tell', 'The word today tells'), wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [ev[i][1], 'That part', `has the time words, ${lowFirst(T[i])}. ${i === 1 ? 'So it goes in the middle.' : `So it goes ${last ? 'first' : 'last'}.`}`]) }); }
 // Before, after and while turn the telling around: what is said first may not be what was done first.
-function qvs4Before(rng) { const [a, b] = shuffle(rng, QVS4_EVENTS).slice(0, 2); const w = pick(rng, ['before', 'after', 'while']); const lead = rng() < 0.5; const same = 'Both at the same time'; const first = w === 'while' ? same : (w === 'after') ? b[1] : a[1]; const said = lead ? `${qvs4Cap(w)} ${b[0]}, ${a[0]}` : `${a[1]} ${w} ${b[0]}`;
+function qvs4Before(rng) { const [a, b] = shuffle(rng, QVS4_EVENTS).slice(0, 2); const w = pick(rng, ['before', 'after', 'while']); const lead = rng() < 0.5; const same = 'Both at the same time'; const first = w === 'while' ? same : (w === 'after') ? b[1] : a[1]; const said = lead ? `${capFirst(w)} ${b[0]}, ${a[0]}` : `${a[1]} ${w} ${b[0]}`;
   const back = w === 'while' ? null : w === 'after' ? a[1] : b[1]; const not = (c) => [c, c === same ? 'That' : 'That one', c === same ? `would need the word while. Listen for the word ${w}.` : w === 'while' ? 'did not come first. The word while means two things go on together.' : `came second. Listen for the word ${w}.`];
-  return qvs4Ask(rng, { k: `before ${w}`, story: `Listen for the little word. ${said}.`, prompt: 'Which one did we do first?', answer: first, explain: w === 'while' ? 'The word while means that two things go on together.' : `The word ${w} tells you. ${first}, and then ${qvs4Low(back)}.`, wrong: (w === 'while' ? [a[1], b[1]] : [back, same]).map(not) }); }
+  return qvs4Ask(rng, { k: `before ${w}`, story: `Listen for the little word. ${said}.`, prompt: 'Which one did we do first?', answer: first, explain: w === 'while' ? 'The word while means that two things go on together.' : `The word ${w} tells you. ${first}, and then ${lowFirst(back)}.`, wrong: (w === 'while' ? [a[1], b[1]] : [back, same]).map(not) }); }
 // Titles of pages that go by time, and titles of pages that tell all about a thing in any order.
 export const QVS4_TITLES = { time: ['From Egg to Frog', 'One Day at the Fire Station', 'How a Seed Grows Up', 'Our Trip to the Lake', 'The Week It Snowed', 'How Our House Was Built', 'Grandpa, From Boy to Man', 'One Year in an Apple Tree', 'From Sheep to Sweater', 'The Day We Lost the Dog'], about: ['Kinds of Boats', 'What Frogs Look Like', 'Birds of Every Color', 'What Is in a Toolbox', 'Things That Roll', 'What Dogs Can Do', 'Rocks, Big and Small', 'Where Animals Sleep', 'All Kinds of Hats', 'What Is in the Sea'] };
 function qvs4Which(rng) { const time = rng() < 0.5; const K = QVS4_TITLES; const me = pick(rng, time ? K.time : K.about); const two = shuffle(rng, time ? K.about : K.time).slice(0, 2);
@@ -75078,10 +75035,10 @@ const qvs4Tell = (k) => { const R = QVS4_KIND[k]; return R.tell || `${R.kind} th
 // The riddle, three ways: both halves, the group without the mark, or the mark without the group. So the same three pictures can have any one of them for
 // the answer, and only the words tell which. A zebra can swim if it has to, so the seal is never asked the second way.
 function qvs4Riddle(rng) { const k = pick(rng, QVS4_KINDS); const R = QVS4_KIND[k]; const near = pick(rng, R.near); const far = pick(rng, R.far); const ways = k === 'seal' ? [0, 2] : [0, 1, 2]; const way = pick(rng, ways);
-  const me = [k, qvs4Cap(R.is), `is ${qvs4Tell(k)}.`]; const three = [me, near, far]; const [c, n, w] = three[way]; const story = [`It is ${qvs4Tell(k)}.`, `It is ${R.kind}, but it is not one that ${R.mark}.`, `It is one that ${R.mark}, but it is not ${R.kind}.`][way];
+  const me = [k, capFirst(R.is), `is ${qvs4Tell(k)}.`]; const three = [me, near, far]; const [c, n, w] = three[way]; const story = [`It is ${qvs4Tell(k)}.`, `It is ${R.kind}, but it is not one that ${R.mark}.`, `It is one that ${R.mark}, but it is not ${R.kind}.`][way];
   return qvs4Ask(rng, { k, story, prompt: 'What is it?', answer: `icon:${c}`, explain: way ? `Both parts fit. ${n} ${w}` : `It is ${R.is}. It fits both parts, ${R.kind}, and one that ${R.mark}.`, wrong: three.filter((x) => x[0] !== c).map(([c2, n2, w2]) => [`icon:${c2}`, n2, w2]) }); }
 function qvs4WhatIs(rng) { const k = pick(rng, QVS4_KINDS); const R = QVS4_KIND[k];
-  return qvs4Ask(rng, { k, icon: k, story: null, prompt: `What is ${R.is}?`, answer: qvs4Cap(qvs4Tell(k)), explain: `${qvs4Cap(R.is)} is ${qvs4Tell(k)}. That names its group, and then what makes it different.`, wrong: R.not.map((x) => [qvs4Cap(qvs4Tell(x)), 'That', `tells what ${QVS4_KIND[x].is} is.`]) }); }
+  return qvs4Ask(rng, { k, icon: k, story: null, prompt: `What is ${R.is}?`, answer: capFirst(qvs4Tell(k)), explain: `${capFirst(R.is)} is ${qvs4Tell(k)}. That names its group, and then what makes it different.`, wrong: R.not.map((x) => [capFirst(qvs4Tell(x)), 'That', `tells what ${QVS4_KIND[x].is} is.`]) }); }
 function qvs4Same(rng) { const k = pick(rng, QVS4_KINDS); const R = QVS4_KIND[k]; const w = randInt(rng, 0, 1); const mate = pick(rng, w ? R.far : R.near); const others = QVS4_KINDS.flatMap((x) => (x === k ? [] : QVS4_KIND[x].both)).filter((s) => !R.both.includes(s) && !qvs4Too(k, mate[0], s)); const x = pick(rng, others); const n = mate[1].replace(/^A soft /, 'A ').replace(/^(?:A|An|The|That) /, (a) => ({ 'The ': 'the ', 'That ': 'a ' }[a] || a.toLowerCase())).replace(/^Toast/, 'toast').replace(/^Ice/, 'ice');
   return qvs4Ask(rng, { k, show: `mate.${k}.${mate[0]}`, story: `Here are ${R.is} and ${n}.`, prompt: 'How are they the same?', answer: R.both[w], explain: `${R.both[w]}. So they can go in one group.`, wrong: [[R.both[1 - w], 'That', `fits only one. ${mate[1]} ${mate[2]}`], [x, 'That', 'does not fit the two of them. Think about each one.']] }); }
 // Is a line true of both things? Only what could fairly be said of the pair, so the third answer is never true by accident.
@@ -75090,11 +75047,11 @@ export const qvs4Too = (a, b, s) => { const t = (QVS4_TRUE[s] || `${a} ${b}`).sp
 // A small group inside a bigger one: every duck is a bird, and a robin is a bird that is no duck.
 export const QVS4_EVERY = [['duck', 'duck', 'bird', 'a robin'], ['apple', 'apple', 'fruit', 'a banana'], ['ant', 'ant', 'bug', 'a fly'], ['bus', 'bus', 'thing you ride in', 'a train'], ['sock', 'sock', 'thing you wear', 'a hat'], ['puppy', 'puppy', 'dog', 'a big old dog'], ['cactus', 'cactus', 'plant', 'a tree'], ['hen', 'hen', 'farm animal', 'a cow'], ['drum', 'drum', 'thing that makes music', 'a guitar'], ['kite', 'kite', 'toy', 'a doll'], ['milk', 'glass of milk', 'drink', 'a glass of water'], ['igloo', 'igloo', 'home', 'a hut']];
 function qvs4Every(rng) { const [icon, small, big, other] = pick(rng, QVS4_EVERY); const yes = rng() < 0.5; const an = (w) => `${/^[aeiou]/.test(w) ? 'an' : 'a'} ${w}`;
-  return qvs4Ask(rng, { k: `every ${icon}`, icon, story: null, prompt: yes ? `Is every ${small} ${an(big)}?` : `Is every ${big} ${an(small)}?`, yes, explain: yes ? `Yes. ${qvs4Cap(an(small))} is one kind of ${big}, so every ${small} is in the bigger group.` : `No. ${qvs4Cap(other)} is ${an(big)}, too, and it is not ${an(small)}.`, meant: yes ? `some ${small} is not ${an(big)}` : `the group has only one kind of thing`, but: yes ? 'each one is' : 'think of some others' }); }
+  return qvs4Ask(rng, { k: `every ${icon}`, icon, story: null, prompt: yes ? `Is every ${small} ${an(big)}?` : `Is every ${big} ${an(small)}?`, yes, explain: yes ? `Yes. ${capFirst(an(small))} is one kind of ${big}, so every ${small} is in the bigger group.` : `No. ${capFirst(other)} is ${an(big)}, too, and it is not ${an(small)}.`, meant: yes ? `some ${small} is not ${an(big)}` : `the group has only one kind of thing`, but: yes ? 'each one is' : 'think of some others' }); }
 // What a word tells: an order, an action or a place. Each line has one of each, and each is asked about.
 export const QVS4_LINE = [['First', 'hid', 'under', 'First, the cat hid under the bed'], ['Next', 'jumped', 'over', 'Next, the frog jumped over a log'], ['Last', 'slept', 'inside', 'Last, the puppy slept inside a box'], ['Then', 'ran', 'behind', 'Then the bunny ran behind a tree'], ['Second', 'climbed', 'above', 'Second, the squirrel climbed above the nest'], ['Finally', 'sat', 'beside', 'Finally, the duck sat beside the pond'], ['Third', 'swam', 'below', 'Third, the fish swam below the boat'], ['Later', 'flew', 'around', 'Later, the robin flew around the barn']];
 function qvs4Word(rng) { const L = pick(rng, QVS4_LINE); const w = randInt(rng, 0, 2); const names = ['When it came', 'What somebody did', 'Where it was']; const why = ['would be a word like first or next.', 'would be a word for a thing you can do, like run.', 'would be a word for a place, like under or beside.'];
-  return qvs4Ask(rng, { k: `word ${L[1]}`, story: `${L[3]}.`, prompt: `What does the word ${qvs4Low(L[w])} tell you?`, answer: names[w], explain: [`The word ${qvs4Low(L[0])} puts things in order.`, `The word ${L[1]} is an action.`, `The word ${L[2]} tells the place.`][w], wrong: names.map((n, i) => [n, 'That', why[i]]).filter(([n]) => n !== names[w]) }); }
+  return qvs4Ask(rng, { k: `word ${L[1]}`, story: `${L[3]}.`, prompt: `What does the word ${lowFirst(L[w])} tell you?`, answer: names[w], explain: [`The word ${lowFirst(L[0])} puts things in order.`, `The word ${L[1]} is an action.`, `The word ${L[2]} tells the place.`][w], wrong: names.map((n, i) => [n, 'That', why[i]]).filter(([n]) => n !== names[w]) }); }
 Object.assign(GENERATORS, {
   'qvs4-ask-want': (rng) => qvs4From(rng), 'qvs4-ask-reason': (rng) => qvs4Reason(rng), 'qvs4-ask-should': (rng) => qvs4Should(rng), 'qvs4-ask-side': (rng) => qvs4Side(rng), 'qvs4-ask-still': (rng) => qvs4Still(rng),
   'qvs4-big-main': (rng) => qvs4Main(rng), 'qvs4-big-hold': (rng) => qvs4Hold(rng), 'qvs4-big-loose': (rng) => qvs4Loose(rng), 'qvs4-big-title': (rng) => qvs4Title(rng), 'qvs4-big-all': (rng) => qvs4All(rng),
@@ -76486,13 +76443,13 @@ export const QVW4_LETTERS = {
   hat: { from: 'Rolf', to: 'Grandma', date: 'July 5, 2026', body: ['Thank you for the hat.', 'My ears are warm now!'], bye: 'Love,', gift: 'hat' } };
 export const QVW4_PARTS = ['date', 'greet', 'body', 'close', 'name']; const QVW4_UPTO = { one: 1, two: 2, three: 3, four: 4 };
 export const QVW4_COVERS = { kite: 'Kites', drum: 'Drums', boat: 'Boats', hat: 'Hats', fish: 'Fish', moon: 'The Moon', tent: 'Tents', bus: 'Buses', shoe: 'Shoes' }; const QVW4_BARE = { notitle: 'title', noart: 'picture', noname: 'name' };
-const qvw4Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
 // A picture's name, read: what it is, and for a letter the parts it shows and the one in the ring.
 export const qvw4Read = (tok) => { const [k, a, b, more] = String(tok).split('.'); if (more !== undefined || !a) return null;
-  if (qvw4Has(QVW4_CARDS, k)) return b === undefined && qvw4Has(QVW4_CARDS[k], a) ? { kind: k, t: a } : null; if (!b) return null;
-  if (k === 'let' && qvw4Has(QVW4_LETTERS, a)) { const ring = QVW4_PARTS.includes(b) ? b : null; const gone = /^no/.test(b) && QVW4_PARTS.includes(b.slice(2)) ? b.slice(2) : null; const upto = qvw4Has(QVW4_UPTO, b) ? QVW4_UPTO[b] : null;
+  if (hasOwnName(QVW4_CARDS, k)) return b === undefined && hasOwnName(QVW4_CARDS[k], a) ? { kind: k, t: a } : null; if (!b) return null;
+  if (k === 'let' && hasOwnName(QVW4_LETTERS, a)) { const ring = QVW4_PARTS.includes(b) ? b : null; const gone = /^no/.test(b) && QVW4_PARTS.includes(b.slice(2)) ? b.slice(2) : null; const upto = hasOwnName(QVW4_UPTO, b) ? QVW4_UPTO[b] : null;
     return ring || gone || upto || b === 'full' ? { kind: 'let', t: a, ring, gone, parts: QVW4_PARTS.filter((p, i) => p !== gone && (!upto || i < upto)) } : null; }
-  return k === 'cov' && qvw4Has(QVW4_COVERS, a) && (b === 'full' || qvw4Has(QVW4_BARE, b)) ? { kind: 'cov', t: a, gone: b === 'full' ? null : QVW4_BARE[b] } : null; };
+  return k === 'cov' && hasOwnName(QVW4_COVERS, a) && (b === 'full' || hasOwnName(QVW4_BARE, b)) ? { kind: 'cov', t: a, gone: b === 'full' ? null : QVW4_BARE[b] } : null; };
 export const qvw4Of = (c) => { const m = /^memo:([a-z.]+(?:\+[a-z.]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qvw4Read) ? m[1] : null; };
 export const qvw4Tokens = (v) => { const s = v && typeof v.show === 'string' ? qvw4Of(`memo:${v.show}`) : null; return s ? s.split('+') : []; };
 // What a picture is called; a letter with a ring, or a part gone, never says which part, since that is what a question asks.
@@ -76500,7 +76457,7 @@ const qvw4TokSaid = (tok) => { const f = qvw4Read(tok); if (f.kind === 'let') { 
 export const qvw4Said = (c) => { const s = qvw4Of(c); if (!s) return null; const xs = s.split('+').map(qvw4TokSaid); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The word a lesson line has to say when it shows a picture.
 export const qvw4Heard = (tok) => { const f = qvw4Read(tok); return !f ? '' : f.kind === 'let' ? 'letters?|wrote|write|writing' : f.kind === 'cov' ? `${f.t}|cover` : QVW4_CARDS[f.kind][f.t][1]; };
-const qvw4Pic = (show, size) => ({ kind: 'memo', show, ...(size ? { size } : null) }); const qvw4Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const qvw4Pic = (show, size) => ({ kind: 'memo', show, ...(size ? { size } : null) }); 
 const qvw4YesNo = (rng, o) => qucAsk(rng, { ...o, fixed: yesNo(rng), answer: o.yes ? 'Yes' : 'No', wrong: [[o.yes ? 'No' : 'Yes', o.yes ? 'No' : 'Yes', o.why]] });
 
 // What I think. A book, with a fact anybody can check in it and what somebody thinks, both about one thing, so the subject never tells which is which.
@@ -76586,12 +76543,12 @@ Object.assign(GENERATORS, {
   // A letter with a part left out, and what its reader has to ask.
   'qvw4-note-gone': (rng) => {
     const k = pick(rng, Object.keys(QVW4_LETTERS)); const p = pick(rng, QVW4_PARTS); const l = QVW4_LETTERS[k];
-    return qucAsk(rng, { story: `${l.to} asks, ${qvw4Low(QVW4_JOBS[p][2])}`, listen: `Listen to ${l.to}.`, prompt: 'What is missing?', heard: true, show: qvw4Pic(`let.${k}.no${p}`, 185), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
+    return qucAsk(rng, { story: `${l.to} asks, ${lowFirst(QVW4_JOBS[p][2])}`, listen: `Listen to ${l.to}.`, prompt: 'What is missing?', heard: true, show: qvw4Pic(`let.${k}.no${p}`, 185), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
   },
   // A letter not finished yet: which part comes next?
   'qvw4-note-next': (rng) => {
     const k = pick(rng, Object.keys(QVW4_LETTERS)); const n = randInt(rng, 1, 4); const p = QVW4_PARTS[n]; const l = QVW4_LETTERS[k]; const word = ['one', 'two', 'three', 'four'][n - 1];
-    return qucAsk(rng, { prompt: 'What comes next in this letter?', heard: true, show: qvw4Pic(`let.${k}.${word}`, 215), answer: QVW4_JOBS[p][0], key: `qvw4 next ${p}`, explain: `${QVW4_JOBS[p][0]} comes right after ${qvw4Low(QVW4_JOBS[QVW4_PARTS[n - 1]][0])}. It ${QVW4_JOBS[p][1]}`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], QVW4_PARTS.indexOf(x) < n ? 'is there already. Look at the letter again.' : 'comes later. Something else goes before it.']) });
+    return qucAsk(rng, { prompt: 'What comes next in this letter?', heard: true, show: qvw4Pic(`let.${k}.${word}`, 215), answer: QVW4_JOBS[p][0], key: `qvw4 next ${p}`, explain: `${QVW4_JOBS[p][0]} comes right after ${lowFirst(QVW4_JOBS[QVW4_PARTS[n - 1]][0])}. It ${QVW4_JOBS[p][1]}`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], QVW4_PARTS.indexOf(x) < n ? 'is there already. Look at the letter again.' : 'comes later. Something else goes before it.']) });
   },
   // How a letter starts and how it ends: Dear goes with the reader, and Love with the writer. The child reads the lines.
   'qvw4-note-line': (rng) => {
@@ -76643,7 +76600,7 @@ Object.assign(GENERATORS, {
   // A question, and the best place to look for its answer.
   'qvw4-ask-best': (rng) => {
     const s = pick(rng, Object.keys(QVW4_WONDER)); const q = pick(rng, QVW4_WONDER[s]);
-    return qucAsk(rng, { story: `You ask, ${qvw4Low(q)}`, prompt: 'Where is the best place to look?', heard: true, answer: QVW4_SOURCES[s], key: `qvw4 best ${q}`, explain: { eyes: 'It is right here, so you can see it for yourself.', ask: 'It happened to somebody you know, so that is the one to ask.', book: 'It is far away or long ago, so a true book can tell you.' }[s],
+    return qucAsk(rng, { story: `You ask, ${lowFirst(q)}`, prompt: 'Where is the best place to look?', heard: true, answer: QVW4_SOURCES[s], key: `qvw4 best ${q}`, explain: { eyes: 'It is right here, so you can see it for yourself.', ask: 'It happened to somebody you know, so that is the one to ask.', book: 'It is far away or long ago, so a true book can tell you.' }[s],
       wrong: Object.keys(QVW4_SOURCES).filter((x) => x !== s).map((x) => [QVW4_SOURCES[x], { eyes: 'Looking', ask: 'Asking', book: 'A true book' }[x], `would not help here. This ${QVW4_NOSRC[x][s]}`]) });
   },
   // The other way round: what you have, and the question it can answer.
@@ -76654,19 +76611,19 @@ Object.assign(GENERATORS, {
   // Which book? Two true books about one animal, and a made-up story or a true book about some other one.
   'qvw4-ask-book': (rng) => {
     const a = pick(rng, Object.keys(QVW4_ANIMALS)); const [A, tale, asks] = QVW4_ANIMALS[a]; const k = pick(rng, Object.keys(QVW4_SHELF)); const near = pick(rng, Object.keys(QVW4_SHELF).filter((x) => x !== k)); const b = pick(rng, Object.keys(QVW4_ANIMALS).filter((x) => x !== a)); const B = QVW4_ANIMALS[b][0];
-    return qucAsk(rng, { story: `You ask, ${qvw4Low(asks[k])}`, prompt: 'Which book should you pick?', heard: true, answer: QVW4_SHELF[k](A), key: `qvw4 book ${a}`, explain: `It is a true book about ${A.toLowerCase()} and ${QVW4_SHELF_ABOUT[k]}.`,
+    return qucAsk(rng, { story: `You ask, ${lowFirst(asks[k])}`, prompt: 'Which book should you pick?', heard: true, answer: QVW4_SHELF[k](A), key: `qvw4 book ${a}`, explain: `It is a true book about ${A.toLowerCase()} and ${QVW4_SHELF_ABOUT[k]}.`,
       wrong: [[QVW4_SHELF[near](A), 'That book', `is true, but it tells about ${QVW4_SHELF_ABOUT[near]}.`], rng() < 0.5 ? [tale, 'That book', `is a story somebody made up. It cannot tell you about real ${A.toLowerCase()}.`] : [QVW4_SHELF[k](B), 'That book', `is about ${B.toLowerCase()}, and you asked about ${A.toLowerCase()}.`]] });
   },
   // A question and a page that is true: does it answer? A page that answers does it in other words, so matching words does not help.
   'qvw4-ask-page': (rng) => {
     const [who, q, yes1, no1, tells] = pick(rng, QVW4_PAGES); const yes = rng() < 0.5;
-    return qvw4YesNo(rng, { story: `You asked, ${q}? The page says, ${qvw4Low(yes ? yes1 : no1)}.`, prompt: 'Does this page answer it?', yes, key: `qvw4 pages ${who}`, explain: yes ? 'Yes. It uses other words, and it still tells what you asked.' : `No. It is true, and it tells about ${tells}. You asked something else.`,
+    return qvw4YesNo(rng, { story: `You asked, ${q}? The page says, ${lowFirst(yes ? yes1 : no1)}.`, prompt: 'Does this page answer it?', yes, key: `qvw4 pages ${who}`, explain: yes ? 'Yes. It uses other words, and it still tells what you asked.' : `No. It is true, and it tells about ${tells}. You asked something else.`,
       why: yes ? 'would mean the page does not tell. Listen to the page again.' : `would mean the page tells what you asked. Listen again. It is about ${tells}.` });
   },
   // Who knows best?
   'qvw4-ask-who': (rng) => {
     const who = pick(rng, Object.keys(QVW4_PEOPLE)); const q = pick(rng, QVW4_PEOPLE[who]);
-    return qucAsk(rng, { story: `You ask, ${qvw4Low(q)}`, prompt: 'Who could best tell you?', heard: true, answer: who, key: `qvw4 who ${who}`, explain: `${who} knows a lot about ${QVW4_KNOWS[who]}. Go with a grown-up when you ask.`, wrong: qucSome(rng, Object.keys(QVW4_PEOPLE).filter((x) => x !== who), 2).map((x) => [x, x, `knows a lot about ${QVW4_KNOWS[x]}, and you asked about something else.`]) });
+    return qucAsk(rng, { story: `You ask, ${lowFirst(q)}`, prompt: 'Who could best tell you?', heard: true, answer: who, key: `qvw4 who ${who}`, explain: `${who} knows a lot about ${QVW4_KNOWS[who]}. Go with a grown-up when you ask.`, wrong: qucSome(rng, Object.keys(QVW4_PEOPLE).filter((x) => x !== who), 2).map((x) => [x, x, `knows a lot about ${QVW4_KNOWS[x]}, and you asked about something else.`]) });
   },
   // What has happened so far: what should you do now?
   'qvw4-ask-now': (rng) => {
@@ -76708,12 +76665,12 @@ Object.assign(GENERATORS, {
   // of the two true lines, so nobody can tell which one is copied without hearing the page.
   'qvw4-tell-own': (rng) => {
     const [t, one, two, off] = pick(rng, QVW4_SAYS); const three = rng() < 0.5 ? [one, two, off] : [two, one, off]; const ks = ['page', 'own', 'off']; const k = pick(rng, ks); const said = Object.fromEntries(ks.map((x, i) => [x, three[i]]));
-    return qucAsk(rng, { story: `The page says, ${qvw4Low(said.page)}.`, prompt: QVW4_TELLASK[k], heard: true, answer: said[k], key: `qvw4 own ${t}`, explain: { page: 'Every word is the same as on the page.', own: 'The words are new, and it is still true.', off: 'The words are new, and now it is not what the page said.' }[k], wrong: ks.filter((x) => x !== k).map((x) => [said[x], 'That one', QVW4_TOLD[x]]) });
+    return qucAsk(rng, { story: `The page says, ${lowFirst(said.page)}.`, prompt: QVW4_TELLASK[k], heard: true, answer: said[k], key: `qvw4 own ${t}`, explain: { page: 'Every word is the same as on the page.', own: 'The words are new, and it is still true.', off: 'The words are new, and now it is not what the page said.' }[k], wrong: ks.filter((x) => x !== k).map((x) => [said[x], 'That one', QVW4_TOLD[x]]) });
   },
   // Use what you found to answer a friend.
   'qvw4-tell-use': (rng) => {
     const row = pick(rng, QVW4_USE); const [t, found, asks, say] = row; const off = qucSome(rng, QVW4_USE.filter((x) => x !== row && !QVW4_USE_NEAR.some((p) => p.includes(x[0]) && p.includes(t))), 2);
-    return qucAsk(rng, { story: `You found this out. ${found}. A friend asks, ${asks}?`, prompt: 'What could you say?', heard: true, answer: say, key: `qvw4 use ${t}`, explain: `You know that ${qvw4Low(found)}, so you can tell your friend.`, wrong: off.map((x) => [x[3], 'That one', `would help if you found out that ${qvw4Low(x[1])}.`]) });
+    return qucAsk(rng, { story: `You found this out. ${found}. A friend asks, ${asks}?`, prompt: 'What could you say?', heard: true, answer: say, key: `qvw4 use ${t}`, explain: `You know that ${lowFirst(found)}, so you can tell your friend.`, wrong: off.map((x) => [x[3], 'That one', `would help if you found out that ${lowFirst(x[1])}.`]) });
   },
   // Who wants to know, and where are they? The best way to tell it.
   'qvw4-tell-way': (rng) => {
@@ -79402,6 +79359,9 @@ function lowerLead(text) {
   return /^(The|A|An|About|Around|Why|Where|When|What|How|Who|Farmed|Farming|Writing|Followed|Hunted|Fished|Gathered|Built|Lived|Grew|Traded|Moved|Raised|Planted|Made|In|On|At|After|Before|For|From|With|By|People|Colonists|Settlers|Soldiers|Slavery|One|Two|Three|Each|Every|Some|Many|Most)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
 }
 export function capFirst(text) { const t = String(text); return t.charAt(0).toUpperCase() + t.slice(1); }
+// The same, made small (She to she), and a few things dealt from a list: one of each for grade 1's lessons, which had four and two (pass QV's code read).
+export function lowFirst(text) { const t = String(text); return t.charAt(0).toLowerCase() + t.slice(1); }
+export function someOf(rng, list, n) { return shuffle(rng, list).slice(0, n); }
 // -----------------------------------------------------------------------------------------------------------------
 // Number words, tidied (2026-10-02, pass IB). In plain terms: a computed question can land on exactly one of
 // something, and a template written for many then says 1 meters, or it lands on 8 and says a 8-inch nose. This last
@@ -92688,7 +92648,7 @@ export function recentPrompts(events, moduleId, rounds = 2) {
 export function checkAnswer(question, given) {
   if (question.type === 'trace') {
     // A word or a sentence is right when every letter of it is (pass QV): one list of lines a letter, in order.
-    if (question.traceKind === 'word') { try { return traceWordMatches(question, typeof given === 'string' ? JSON.parse(given) : given); } catch (e) { return false; } }
+    if (question.traceKind === 'word') return traceWordMatches(question, typeof given === 'string' ? safeJson(given) : given);
     try { return traceMatches(question.answer, typeof given === 'string' ? JSON.parse(given) : given, 14, { direction: !!question.checkDirection }); } catch (e) { return false; }
   }
   if (given === null || given === undefined) return false;

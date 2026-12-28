@@ -12195,7 +12195,6 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // Grade 1, re-derived from the numbers in the words
     const g1 = text.match(/\d+/g) ? text.match(/\d+/g).map(Number) : [];
     // Pass KT: the kinds added at the full standard, each re-derived from the numbers in the words.
-    if (genId === 'g1-order-three') { const arr = q.answer.split(', ').map(Number); if (!arr.every((v, i) => i === 0 || v > arr[i - 1])) problems.push('order wrong'); }
     // Grade 1 reading, re-derived from the shown word or sentence
     const shown = q.visual && q.visual.kind === 'letters' ? q.visual.text : '';
     const NUMW = ['one', 'two', 'three', 'four', 'five', 'six'];

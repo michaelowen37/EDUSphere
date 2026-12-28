@@ -20879,61 +20879,146 @@ function GRADE1_READING_MODULES() { return [
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
-      // Full standard (pass KU): a spoken script that shows each sentence it reads, teaches the capital letter and the three
-      // end marks (a period for telling, a question mark for asking, an exclamation point for a strong feeling), the spaces
-      // between words, reading smoothly the way you talk after reading word by word, and reading a word again when it does
-      // not make sense; a new question kind asks which mark ends a sentence.
-      prose: true,
-      paragraphs: ['A **sentence** is words in a row that tell you something, and it has a start and an end. It starts with a capital letter and ends with a mark. A **period**, the little dot, ends a sentence that tells. A **question mark** ends a sentence that asks. An **exclamation point** ends a sentence said with a strong feeling. The spaces between the words show where one word ends and the next begins.', 'Read a sentence one word at a time, and then read it again smoothly, the way you talk, so it sounds the way a person says it, not one word at a time. The circle is red. If a word does not make sense, go back and read it again. Then do what the sentence says. It tells you the circle is red, so find the red circle.'],
-      keyIdea: 'A sentence starts with a capital letter and ends with a period, a question mark or an exclamation point. Read it the way you talk.',
-      example: { kind: 'letters', text: 'The circle is red.', caption: 'Capital T at the start, a period at the end, and spaces between the words.' },
+      // Rebuilt in pass QV (engineer r4; g1b.md's lesson 29, M1 and M6). The step up from kindergarten's Check my sentence: a big letter and a period do
+      // not make a sentence whole, and the same words in another order ask instead of tell. Every line to read uses words taught by here.
+      paragraphs: ['A **sentence** is words in a row that say one whole thing. It starts with a capital letter, a big one, and it ends with a mark. The spaces show where one word stops and the next one starts.', 'A capital and a period are not enough. The big dog. That names a dog, and then it stops. The dog can dig. Now we know who it is about, and we know the rest, too.', 'A sentence can tell or ask. The dog is wet. Is the dog wet? The words are the same, but their order changed. The one that tells ends with a **period**, and the one that asks ends with a **question mark**. A line said with a strong feeling ends with an **exclamation point**.', 'Read every word, right up to the mark. One little word, such as on, in or not, can change the whole picture.'],
+      keyIdea: 'A sentence says one whole thing, from its capital letter to its mark. Read every word, because one little word can change the picture.',
+      pictures: [{ serial: 'P482', alt: 'A big spotted dog asleep on a plain wooden box in a yard while a small gray cat peeks out from inside the box next to it', step: 11 }],
+      example: { kind: 'letters', text: 'The dog can dig.', caption: 'A capital at the start, a period at the end, and one whole thing in between.' },
       script: [
-        { say: 'Look at this sentence. A sentence is words in a row that tell you something, and it has a start and an end. It starts with a capital letter and ends with a mark.', show: { kind: 'letters', text: 'The circle is red.' } },
-        { say: 'Read this sentence one word at a time. The. Circle. Is. Red. Four words, with a space between each one, so you can see where each word begins.', show: { kind: 'letters', text: 'The circle is red.' } },
-        { say: 'Now read it again smoothly, the way you talk, so it sounds the way a person says it, not one word at a time. The circle is red.', show: { kind: 'letters', text: 'The circle is red.' } },
-        { say: 'Look at the end of the sentence. The little dot is a period. A period ends a sentence that tells you something.', show: { kind: 'letters', text: 'The circle is red.' } },
-        { say: 'Look at this sentence. Is the circle red? It asks something, so it ends with a question mark, a curl with a dot under it.', show: { kind: 'letters', text: 'Is the circle red?' } },
-        { say: 'Look at this one. The circle is red! It is said with a strong feeling, so it ends with an exclamation point, a line with a dot under it.', show: { kind: 'letters', text: 'The circle is red!' } },
-        { say: 'If a word does not make sense when you read it, go back and read it again. Then do what the sentence says. It tells you the circle is red, so find the red circle.', show: { kind: 'item', shape: 'circle', colour: 'red' } },
-        { say: 'Read this sentence. I see three cats. It tells you how many, so you count three.', show: { kind: 'letters', text: 'I see three cats.' } },
-        { say: 'Read it the way you talk. A sentence starts with a capital letter and ends with a period, a question mark or an exclamation point.', show: { kind: 'letters', text: 'The circle is red.' } },
+        { say: 'The cat is in the box. That is a sentence. A sentence says one whole thing.', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.cat.in.box' }, b: { kind: 'print', text: 'The cat is in the box.' } } },
+        { say: 'It starts with a capital letter, a big one, and it ends with a mark. The spaces show where each word stops.', show: { kind: 'print', text: 'The cat is in the box.' } },
+        { say: 'But a big letter and a period are not enough. Read this. The big dog. What about the dog? Nobody said!', show: { kind: 'print', text: 'The big dog.' } },
+        { say: 'Now read this. The dog can dig. We know who it is, and we know what he can do. That is whole!', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'do.dog.dig' }, b: { kind: 'print', text: 'The dog can dig.' } } },
+        { say: 'Sat in the mud. Who sat there? This line never says who, so it is not whole.', show: { kind: 'print', text: 'Sat in the mud.' } },
+        { say: 'Which one is a whole sentence? The top line names a hen, and then it stops. The bottom line says, The hen is wet. That one is whole.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The hen in the pen.' }, b: { kind: 'print', text: 'The hen is wet.' } } },
+        { say: 'A sentence can tell, or it can ask. The dog is wet. That tells, so it ends with a period. Is the dog wet? That asks, so it ends with a question mark.', voices: [['Is the dog wet?', 'ask'], ['The dog is wet.', 'tell']], show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The dog is wet.' }, b: { kind: 'print', text: 'Is the dog wet?' } } },
+        { say: 'Did you see? Both lines have the same words! Only their order changed.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The dog is wet.' }, b: { kind: 'print', text: 'Is the dog wet?' } } },
+        { say: 'Now the marks are gone. Which one needs a question mark? The top line tells something. The bottom line starts with can, and it asks. So it is the bottom one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The frog can hop' }, b: { kind: 'print', text: 'Can the frog hop' } } },
+        { say: 'Say a line with a strong feeling, and it ends with an exclamation point. I can do it!', voices: [['I can do it!', 'happy']], show: { kind: 'print', text: 'I can do it!' } },
+        { say: 'Read every word, right up to the mark. The duck is on the log. The duck is in the log. One little word changed, and so did the picture!', show: { kind: 'jot', show: 'at.duck.on.log+at.duck.in.log' } },
+        { say: 'Does this sentence match the picture? It says, The dog is on the box. The dog is next to the box, so the answer is no.', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.dog.by.box' }, b: { kind: 'print', text: 'The dog is on the box.' } } },
+        { say: 'The frog can hop to the log. The frog can hop from the log. Look at which way he goes!', show: { kind: 'jot', show: 'at.frog.to.log+at.frog.from.log' } },
+        { say: 'This hat is big, and it has dots. This one is wet, and it is not big. Read about the size, and read about the rest, too.', show: { kind: 'jot', show: 'is.hat.big.spotted+is.hat.tiny.wet' } },
+        { say: 'The duck can swim. The cat can nap. The frog can sing. A cup, a sock and a kite can not do any of that!', show: { kind: 'jot', show: 'do.duck.swim+do.cat.sleep+do.frog.sing' } },
+        { say: 'Some sentences tell you what to do. This one says, Tap the cat that is not on the log. Watch for the word not! It turns the whole thing around, so tap the cat in the box.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Tap the cat that is not on the log.' }, b: { kind: 'jot', show: 'at.cat.on.log+at.cat.in.box' } } },
+        { say: 'Your turn. Read this, and see it in your mind.', show: { kind: 'print', text: 'The dog is next to the log.' } },
+        { say: 'Did you see a dog next to a log? Now say one whole sentence about your day to a grown-up. Who is it about, and what did they do?', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.dog.by.log' }, b: { kind: 'print', text: 'The dog is next to the log.' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2B.i in part (decoding words in isolation and in context by applying common letter sound correspondences; this lesson teaches decoding words in context, in a sentence, and leaves out decoding them in isolation), 1.4 in part (use appropriate fluency (rate, accuracy, and prosody) when reading grade-level text; this lesson teaches reading one sentence one word at a time and then again smoothly, the way you talk, and leaves out reading a longer text and reading aloud to a listener) and 1.6I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down), and Common Core RF.1.1.a (recognize the distinguishing features of a sentence (e.g., first word, capitalization, ending punctuation)), RF.1.4.a (read grade-level text with purpose and understanding) and RF.1.4.c (use context to confirm or self-correct word recognition and understanding, rereading as necessary).'],
-    generators: ['r1-sentence-picture', 'r1-sentence-which', 'r1-sentence-colour', 'r1-sentence-count', 'r1-sentence-yes-no', 'r1-end-mark'],
+    sources: ['Aligned with Texas TEKS 1.2B.i in part (decoding words in isolation and in context by applying common letter sound correspondences; this lesson teaches decoding words in context, in a sentence, and leaves out decoding them in isolation), and Common Core RF.1.1.a (recognize the distinguishing features of a sentence (e.g., first word, capitalization, ending punctuation)) and RF.1.4.a (read grade-level text with purpose and understanding).'],
+    generators: ['qvr4-sent-pic', 'qvr4-sent-match', 'qvr4-sent-whole', 'qvr4-sent-mark', 'qvr4-sent-do'],
+  },
+  {
+    id: 'read-it-like-talk',
+    order: 7,
+    title: 'Read it like talking',
+    tagline: 'Put the words in groups',
+    lesson: {
+      // New in pass QV (engineer r4; g1b.md's lesson 30). What a mark and a meaning tell the voice. The plan's three clips to compare became one
+      // reading at a time with three names for it, which a child of six can hold; a question with what comes down, so the mark alone is not enough.
+      paragraphs: ['The first time you read a line, go one word at a time and get every word right. Then read it again, and put the words in groups. The big dog is one group. Sat on the rug is the next.', 'The mark at the end tells your voice what to do. A period means a full stop. The end of a printed line does not, so keep going until you see a mark. Your voice goes up for a question you answer with yes or no. It comes down for a question with what, when or which, and it comes down when you tell something.', 'The words tell your voice how to feel. Good news sounds excited, bad news sounds sad, and a sleeping pup needs a soft voice. Reading well is not a race. Go at the speed of talking.'],
+      keyIdea: 'Read it once to get the words, and again in groups, like talking. The marks and the meaning tell your voice what to do.',
+      pictures: [{ serial: 'P483', alt: 'A girl with two short black puffs of hair and dark brown skin in a green shirt reading a big picture book aloud to a sleepy brown puppy on a round rug beside a window', step: 14 }],
+      example: { kind: 'letters', text: 'The big dog | sat on the rug.', caption: 'Two groups, with a tiny stop between them.' },
+      script: [
+        { say: 'Listen to this. The. Big. Dog. Sat. On. The. Rug. Every word stood alone. That is one word at a time.', show: { kind: 'print', text: 'The big dog sat on the rug.' } },
+        { say: 'Listen again. The big dog sat on the rug. Now it sounds like talking!', show: { kind: 'print', text: 'The big dog sat on the rug.' } },
+        { say: 'One word at a time is fine at first, because you have to get every word right. Then go back, and read it like talking.', show: { kind: 'print', text: 'The big dog sat on the rug.' } },
+        { say: 'Put the words in groups. The big dog is one group. It tells who. Sat on the rug is the next group. It tells what he did.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The big dog' }, b: { kind: 'print', text: 'sat on the rug.' } } },
+        { say: 'Listen to this one. The big. Dog sat on the. Rug. It had stops in the wrong place, and they broke the groups up.', show: { kind: 'print', text: 'The big dog sat on the rug.' } },
+        { say: 'This little line shows a tiny stop. Which one has its tiny stop in a good place? The top one pulls big away from dog. The bottom one stops after the whole group, so it is the bottom one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The big | dog sat on the rug.' }, b: { kind: 'print', text: 'The big dog | sat on the rug.' } } },
+        { say: 'A period is a full stop. Let your voice come down, and take a breath.', show: { kind: 'print', text: 'The sun is hot.' } },
+        { say: 'But the end of a printed line is not a stop! The pup ran up the hill. Keep going until you see the period.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The pup ran up' }, b: { kind: 'print', text: 'the hill. He is wet.' } } },
+        { say: 'Where is the first full stop? Look for the first period. The word just before it is hill.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The pup ran up' }, b: { kind: 'print', text: 'the hill. He is wet.' } } },
+        { say: 'Is the dog wet? You can say yes or no to that, so your voice goes up at the end.', voices: [['Is the dog wet?', 'ask']], show: { kind: 'print', text: 'Is the dog wet?' } },
+        { say: 'What is in the box? You can not say yes or no to that one. A question with what, when or which comes down at the end.', voices: [['What is in the box?', 'tell']], show: { kind: 'print', text: 'What is in the box?' } },
+        { say: 'Does your voice go up or down at the end of this one? The dog is wet. It tells you something, so it goes down.', voices: [['The dog is wet.', 'tell']], show: { kind: 'print', text: 'The dog is wet.' } },
+        { say: 'The words tell your voice how to feel, too. I got a pup! That is great news, so it gets an excited voice.', voices: [['I got a pup!', 'happy']], show: { kind: 'print', text: 'I got a pup!' } },
+        { say: 'My fish is sick. That is not good news. A sad voice fits, slow and low.', voices: [['My fish is sick.', 'sad']], show: { kind: 'print', text: 'My fish is sick.' } },
+        { say: 'Hush. The pup is in bed. Somebody is asleep, so a soft voice fits.', voices: [['The pup is in bed.', 'kind'], ['Hush.', 'kind']], show: { kind: 'print', text: 'Hush. The pup is in bed.' } },
+        { say: 'Reading well is not a race. If you rush, words get lost. Go at the speed of talking.', show: { kind: 'print', text: 'The big dog sat on the rug.' } },
+        { say: 'Your turn. Read this one word at a time. Then read it again, like talking.', show: { kind: 'print', text: 'The red hen can hop on the box.' } },
+        { say: 'Did the second time sound better? Read a page of a book to a grown-up, two times. Ask what changed.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.4 in part (use appropriate fluency (rate, accuracy, and prosody) when reading grade-level text; this lesson teaches what each of the three sounds like and where a voice stops, rises and falls, and leaves out the child reading aloud, which the app cannot hear), and Common Core RF.1.4.b in part (read grade-level text orally with accuracy, appropriate rate, and expression on successive readings; this lesson teaches reading a line once for its words and again like talking, and leaves out hearing the child read).'],
+    generators: ['qvr4-like-how', 'qvr4-like-group', 'qvr4-like-stop', 'qvr4-like-lift', 'qvr4-like-feel'],
+  },
+  {
+    id: 'fix-it-as-you-read',
+    order: 8,
+    title: 'Does it make sense?',
+    tagline: 'Stop, look and fix it',
+    lesson: {
+      // New in pass QV (engineer r4; g1b.md's lesson 31). Two tests for every word: the letters fit, and the line makes sense. A word is never
+      // guessed from a picture alone: the letters come first, and the picture is a way to check.
+      paragraphs: ['Everybody reads a word wrong sometimes. Good readers catch it. When a line makes no sense, stop, go back, and look at every letter.', 'A word has to pass two tests. Do the letters fit? Does it make sense? A word that passes only one of them is not the word on the page.', 'When you are still stuck, there are four ways to get help. Read it again. Look at the picture, and then check the letters. Think of real life. Ask a question.'],
+      keyIdea: 'A word has to pass two tests. The letters fit, and it makes sense. If it does not, stop, go back and fix it.',
+      pictures: [{ serial: 'P484', alt: 'A boy with short straight black hair and light tan skin in an orange sweater sitting at a table with a finger on the page of an open book and a puzzled smile, a small toy ship beside the book', step: 1 }],
+      example: { kind: 'letters', text: 'bed bad', caption: 'One letter can change what a line means, so look at every letter.' },
+      script: [
+        { say: 'Everybody reads a word wrong sometimes. Good readers catch it, and they fix it!', show: { kind: 'icon', name: 'book' } },
+        { say: 'This line says, The pup sat on my lap. What if you read, The pup sat on my lip? That makes no sense. Stop!', show: { kind: 'print', text: 'The pup sat on my lap.' } },
+        { say: 'Go back, and look at every letter. Lll, the apple sound, puh. Lap! Now read the whole line one more time.', show: { kind: 'letters', text: 'l a p' } },
+        { say: 'Listen, and look. Somebody read this line, and said, The duck is in the path. Which word did they get wrong? You heard path, but this word is bath.', show: { kind: 'print', text: 'The duck is in the bath.' } },
+        { say: 'Which part of the word did they get wrong? Path and bath have the same middle and the same end. Only the start is wrong.', show: { kind: 'print', text: 'path   bath' } },
+        { say: 'Watch the middle, too. Pin and pan are the same but for the middle. And cap and cat are the same but for the end.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'pin   pan' }, b: { kind: 'print', text: 'cap   cat' } } },
+        { say: 'At every period, ask, does it make sense? I sat on my bed. Yes, you can sit on a bed. I fed my bed. No! Nobody feeds a bed.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'I sat on my bed.' }, b: { kind: 'print', text: 'I fed my bed.' } } },
+        { say: 'Here is a tricky one. This line says, I have a red cup. If you read, I have a red hat, it makes sense, and it is still wrong. The letters say cup!', show: { kind: 'print', text: 'I have a red cup.' } },
+        { say: 'So a word has to pass two tests. Do the letters fit? Does it make sense?', show: { kind: 'print', text: 'cup' } },
+        { say: 'Which word passes both tests? Bat starts with buh, but nobody naps in a bat. Cot makes sense, but it starts with cuh. Bed passes both!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'I nap in my b__.' }, b: { kind: 'print', text: 'bat   cot   bed' } } },
+        { say: 'A picture can help you check. Read the words first. Then look up, and see if they agree.', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.duck.on.log' }, b: { kind: 'print', text: 'The duck is on the log.' } } },
+        { say: 'When you are still stuck, there are four ways to get help. Here is the first one. Read it again, slowly. The words are still there!', show: { kind: 'print', text: 'The duck is on the log.' } },
+        { say: 'The next way is to look at the picture. You read frog, but the picture shows a duck? Go back, and check the letters.', show: { kind: 'jot', show: 'at.duck.on.log' } },
+        { say: 'You can think of real life, too. This line says the dog can dig. You have seen a dog dig, so it makes sense.', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'do.dog.dig' }, b: { kind: 'print', text: 'The dog can dig.' } } },
+        { say: 'And you can ask a question. Who is this? Why did he do that? Then read on, and look for the answer.', show: { kind: 'icon', name: 'question' } },
+        { say: 'What did she do to get help? The story was about snow, and she remembered how cold snow is. She thought of real life.', show: { kind: 'icon', name: 'snow' } },
+        { say: 'Your turn. Read this line. Does it make sense?', show: { kind: 'print', text: 'I can cut the grass with a sock.' } },
+        { say: 'Did you say no? Nobody can cut grass with a sock! Now read a page to a grown-up, and stop one time to ask, did that make sense?', show: { kind: 'row', items: [{ kind: 'icon', name: 'grass' }, { kind: 'icon', name: 'sock' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.6I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down), and Common Core RF.1.4.c (use context to confirm or self-correct word recognition and understanding, rereading as necessary).'],
+    generators: ['qvr4-fix-slip', 'qvr4-fix-part', 'qvr4-fix-tests', 'qvr4-fix-sense', 'qvr4-fix-help'],
   },
   {
     id: 'what-happened',
-    order: 7,
+    order: 9,
     title: 'What happened?',
-    tagline: 'Who, where, and what happened first',
+    tagline: 'Tell it again, and keep it true',
     lesson: {
-      // Full standard (pass KU): a spoken script over a little story that names the character (who), the setting (where),
-      // finding the words that answer (text evidence), reading again when you lose track, and the order of events with
-      // first, then and last, which the story and a new question kind ask; the old lesson cited 1.6 with words that are not
-      // the standard's, and is now cited to the codes it teaches.
-      prose: true,
-      paragraphs: ['A story tells you what happened. The people or animals it happens to are the **characters**, and where it happens is the **setting**. Mia has a dog. The dog ran to the hill. Who has the dog? Mia, the character. Where did the dog run? To the hill, the setting.', 'The answer to a question about a story is in the story, so find the words that tell you. If you lose track, read the story again, slowly, and the words will still be there. A question can also ask about a color or a number the story gives, such as a red hat or three cats.', 'Stories happen in order. First one thing happens, then the next, and last the end. First Mia fed the dog. Then the dog ran to the hill. Last the dog went to sleep. Telling a story in that order, first, then, last, is how it makes sense to someone else.'],
-      keyIdea: 'Who is the character, and where is the setting. The words in the story give the answer, in order, first, then, last.',
-      example: { kind: 'letters', text: 'The dog ran to the hill.', caption: 'Where did the dog run? To the hill. The words tell you.' },
+      // Rebuilt in pass QV (engineer r4; g1b.md's lesson 32, M7 and M8). Every story is spoken, so a child who understands it never fails on reading
+      // the answers. The step up from kindergarten's stories: two characters, a time told only by a clue, before and after, and a retelling to judge.
+      paragraphs: ['The people and animals in a story are its **characters**. Where and when it happens is its **setting**. A story does not always say when. Look for a clue, such as the moon or the snow.', 'Things happen in order. First, then and last tell you the order, and so do before and after. Be careful, because the part you hear first is not always the part that happened first.', 'When you **retell** a story, you tell it again in your own words. The words can change. What happened has to stay the same, so leave nothing big out, keep it in order, and do not make anything up. The parts of the story are your proof.'],
+      keyIdea: 'Who was there, where and when was it, and what happened first, then and last? Retell it in your own words, and keep what happened the same.',
+      pictures: [{ serial: 'P485', alt: 'A green frog leaping over a fallen log at night under a round moon while a brown duck beside the log opens her bill to sing', step: 1 }],
+      example: { kind: 'letters', text: 'First. Then. Last.', caption: 'Tell the parts in the order they happened.' },
       script: [
-        { say: 'A story tells you what happened. Read this story. Mia has a dog. The dog ran to the hill.', show: { kind: 'letters', text: 'Mia has a dog. The dog ran to the hill.' } },
-        { say: 'Look at the first sentence. The people or animals a story happens to are the characters. Who has the dog? Mia. Mia is the character.', show: { kind: 'letters', text: 'Mia has a dog.' } },
-        { say: 'Where a story happens is the setting. Where did the dog run? To the hill. The hill is the setting.', show: { kind: 'icon', name: 'hill' } },
-        { say: 'The answer to a question about a story is in the story, so find the words that tell you. The words ran to the hill answer where.', show: { kind: 'letters', text: 'ran to the hill' } },
-        { say: 'Read the story again if you lose track, slowly, and the words will still be there.', show: { kind: 'letters', text: 'Mia has a dog. The dog ran to the hill.' } },
-        { say: 'A question can ask about a color or a number the story gives. Read this. Ben got a red hat. What color is the hat? Red, because the story says red.', show: { kind: 'letters', text: 'Ben got a red hat.' } },
-        { say: 'Stories happen in order. First one thing happens, then the next, and last the end. Read this story. First Mia fed the dog. Then the dog ran to the hill. Last the dog went to sleep.', show: { kind: 'letters', text: 'First Mia fed the dog. Then the dog ran to the hill. Last the dog went to sleep.' } },
-        { say: 'What happened first? Mia fed the dog. What happened last? The dog went to sleep. Telling a story in order, first, then, last, is how it makes sense to someone else.', show: { kind: 'letters', text: 'first then last' } },
-        { say: 'Who is the character, and where is the setting. The words in the story give the answer, in order, first, then, last.', show: { kind: 'letters', text: 'who where first then last' } },
+        { say: 'Listen to a story. The moon was out. Duck and Frog were next to a log. First, Duck sang a song. Then Frog hopped. Last, Frog went to sleep.', show: { kind: 'jot', show: 'do.duck.sing+do.frog.hop+do.frog.sleep' } },
+        { say: 'The people and animals in a story are its characters. Duck is a character, and so is Frog.', show: { kind: 'jot', show: 'one.duck+one.frog' } },
+        { say: 'Is the log a character? No. A log is a thing. It is only where they were.', show: { kind: 'icon', name: 'log' } },
+        { say: 'Who are the characters? Only Duck leaves somebody out. Duck and the log has a thing in it. Duck and Frog is the answer.', show: { kind: 'jot', show: 'one.duck+one.frog' } },
+        { say: 'Where and when does it happen? That is the setting. It happens next to a log, at night.', show: { kind: 'jot', show: 'at.duck.by.log' } },
+        { say: 'Wait. Nobody said it was night! But the moon was out, and that is a clue.', show: { kind: 'icon', name: 'moon' } },
+        { say: 'Which part tells you that it was night? Duck sang a song. That is in the story, but it does not show the time. The moon was out. That is the proof!', show: { kind: 'icon', name: 'moon' } },
+        { say: 'First, then and last put the parts in order. First, Duck sang. Then Frog hopped. Last, Frog went to sleep.', show: { kind: 'jot', show: 'do.duck.sing+do.frog.hop+do.frog.sleep' } },
+        { say: 'Watch out for before! Before Duck sang, she had a swim. What happened first? You heard about the song first, but the swim came first.', show: { kind: 'jot', show: 'do.duck.swim+do.duck.sing' } },
+        { say: 'Watch out for after, too! Frog hopped after Duck sang. What happened last? The hop did, because it came after the song.', show: { kind: 'jot', show: 'do.duck.sing+do.frog.hop' } },
+        { say: 'When you retell a story, you tell it again in your own words. The words can change. What happened has to stay the same.', show: { kind: 'jot', show: 'do.duck.sing+do.frog.hop+do.frog.sleep' } },
+        { say: 'How is this retelling? First, Duck made music. Then Frog jumped. Last, Frog shut his eyes. The words are new, and the story is the same. It is just right!', show: { kind: 'jot', show: 'do.duck.sing+do.frog.hop+do.frog.sleep' } },
+        { say: 'How is this one? First, Duck sang. Last, Frog went to sleep. Nobody told about the hop, so a part is missing.', show: { kind: 'jot', show: 'do.duck.sing+do.frog.sleep' } },
+        { say: 'How about this? First, Frog hopped. Then Duck sang. Last, Frog went to sleep. The song came before the hop, so it is out of order.', show: { kind: 'jot', show: 'do.frog.hop+do.duck.sing+do.frog.sleep' } },
+        { say: 'And this? First, Duck sang. Then a bear dug a hole. Last, Frog went to sleep. A bear? The story never said that, so a part is made up!', show: { kind: 'jot', show: 'do.duck.sing+do.bear.dig+do.frog.sleep' } },
+        { say: 'Your turn. Tell the story of Duck and Frog in your own words. What came first, what came then, and what came last?', show: { kind: 'jot', show: 'do.duck.sing+do.frog.hop+do.frog.sleep' } },
+        { say: 'Now retell your own day to a grown-up. Who was there? Where and when was it? What happened first, then and last?', show: { kind: 'icon', name: 'house' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.6I (monitor comprehension and make adjustments such as re-reading, using background knowledge, checking for visual cues, and asking questions when understanding breaks down), 1.7C (use text evidence to support an appropriate response), 1.8B in part (describe the main character(s) and the reason(s) for their actions; this lesson teaches naming the main character, and leaves out the reasons for a character\'s actions), 1.8C in part (describe plot elements, including the main events, the problem, and the resolution, for texts read aloud and independently; this lesson teaches the main events in order, and leaves out the problem and the resolution) and 1.8D (describe the setting), and Common Core RL.1.1 (ask and answer questions about key details in a text) and RL.1.3 (describe characters, settings, and major events in a story, using key details).'],
-    generators: ['r1-who', 'r1-where', 'r1-what-colour', 'r1-how-many', 'r1-true-false', 'r1-order-events'],
+    sources: ['Aligned with Texas TEKS 1.7C (use text evidence to support an appropriate response), 1.7D in part (retell texts in ways that maintain meaning; this lesson teaches what keeps a retelling true and has the child judge one, and leaves out hearing the child retell), 1.8B in part (describe the main character(s) and the reason(s) for their actions; this lesson teaches who the characters are, and leaves out the reasons for their actions), 1.8C in part (describe plot elements, including the main events, the problem, and the resolution, for texts read aloud and independently; this lesson teaches the main events of a story read aloud, and leaves out the problem, the resolution and texts read independently) and 1.8D (describe the setting), and Common Core RL.1.1 (ask and answer questions about key details in a text), RL.1.2 in part (retell stories, including key details, and demonstrate understanding of their central message or lesson; this lesson teaches retelling, and leaves out the message or lesson) and RL.1.3 (describe characters, settings, and major events in a story, using key details).'],
+    generators: ['qvr4-hap-who', 'qvr4-hap-where', 'qvr4-hap-order', 'qvr4-hap-retell', 'qvr4-hap-proof'],
   },
   {
     id: 'tracing-more-small-letters',
-    order: 8,
+    order: 10,
     title: 'More small letters to trace',
     tagline: 'Tall sticks, bumps and zigzags',
     needsTouch: true,
@@ -20961,7 +21046,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 9,
+    order: 11,
     title: 'Trace i, t and k',
     tagline: 'Three more small letters',
     requires: ['tracing-more-small-letters'],
@@ -20986,7 +21071,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 10,
+    order: 12,
     title: 'Trace c, v and x',
     tagline: 'Curves and slants',
     requires: ['trace-small-letters-3'],
@@ -21010,7 +21095,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 11,
+    order: 13,
     title: 'Trace n, u and r',
     tagline: 'Little arches',
     requires: ['trace-small-letters-4'],
@@ -35647,13 +35732,9 @@ Object.assign(GENERATORS, {
 
 // Grade 1 reading. Word lists carry the facts the checker needs.
 // Read the word's and Sh, ch and th's banks left in pass QV for engineer r1's block (G1_WORDS, below). Full standard (pass KU):
-// explanations say the answer and the reason; the order of events and the end mark of a sentence have kinds of their own.
-const COLOUR_WORDS = ['red', 'blue', 'yellow', 'green'];
+// explanations say the answer and the reason. Read the sentence's and What happened?'s banks left in the same pass for engineer r4's block (qvr4, below).
 const SILENT_E = [['cap', 'cape'], ['kit', 'kite'], ['hop', 'hope'], ['tap', 'tape'], ['pin', 'pine'], ['not', 'note'], ['cub', 'cube'], ['rob', 'robe'], ['mad', 'made'], ['rid', 'ride']];
 const SHORT_VOWEL_ANCHOR = { a: 'apple', e: 'egg', i: 'igloo', o: 'octopus', u: 'up' };
-const STORY_NAMES = ['Sam', 'Ben', 'Mia', 'Zoe', 'Max', 'Ava'];
-const STORY_ANIMALS = ['dog', 'cat', 'hen', 'pig', 'fox'];
-const STORY_PLACES = ['the box', 'the bed', 'the hill', 'the shop', 'the bus'];
 Object.assign(GENERATORS, {
   'r1-add-e': (rng) => {
     const [short, long] = pick(rng, SILENT_E); const v = short[1];
@@ -35681,79 +35762,6 @@ Object.assign(GENERATORS, {
     const others = shuffle(rng, SILENT_E.filter((x) => x[0] !== short)).slice(0, 2).map((x) => x[0]);
     return { type: 'choice', story: `Take the silent e off ${long}.`, prompt: 'Which word is left?', choices: shuffle(rng, [short, ...others]), answer: short,
       explain: `${capWord(long)} without the e is ${short}, and the ${v} goes back to its short sound.`, visual: { kind: 'letters', text: long }, explainVisual: null };
-  },
-  'r1-sentence-picture': (rng) => {
-    const sh = pick(rng, ['circle', 'square', 'triangle']); const c = pick(rng, COLOUR_WORDS);
-    const wrongShape = pick(rng, ['circle', 'square', 'triangle'].filter((x) => x !== sh)); const wrongColor = pick(rng, COLOUR_WORDS.filter((x) => x !== c));
-    return { type: 'choice', story: null, prompt: 'Read the sentence. Tap what it says.', choices: shuffle(rng, [`item:${sh}-${c}`, `item:${wrongShape}-${c}`, `item:${sh}-${wrongColor}`]), answer: `item:${sh}-${c}`,
-      explain: `The sentence says the ${sh} is ${c}, so this ${c} ${sh} is the one.`, visual: { kind: 'letters', text: `The ${sh} is ${c}.` }, explainVisual: null };
-  },
-  'r1-sentence-which': (rng) => {
-    const sh = pick(rng, ['circle', 'square', 'triangle']); const c = pick(rng, COLOUR_WORDS);
-    const right = `The ${sh} is ${c}.`;
-    const w1 = `The ${pick(rng, ['circle', 'square', 'triangle'].filter((x) => x !== sh))} is ${c}.`; const w2 = `The ${sh} is ${pick(rng, COLOUR_WORDS.filter((x) => x !== c))}.`;
-    return { type: 'choice', story: null, prompt: 'Which sentence matches the picture?', choices: shuffle(rng, [right, w1, w2]), answer: right,
-      explain: `The picture is a ${c} ${sh}, so the sentence that says the ${sh} is ${c} matches it.`, visual: { kind: 'item', shape: sh, colour: c }, explainVisual: null };
-  },
-  'r1-sentence-colour': (rng) => {
-    const sh = pick(rng, ['circle', 'square', 'triangle']); const c = pick(rng, COLOUR_WORDS);
-    return { type: 'choice', story: null, prompt: 'Read the sentence. What color is it?', choices: shuffle(rng, [c, ...shuffle(rng, COLOUR_WORDS.filter((x) => x !== c)).slice(0, 2)]), answer: c,
-      explain: `The sentence says the ${sh} is ${c}, so the color is ${c}.`, visual: { kind: 'letters', text: `The ${sh} is ${c}.` }, explainVisual: null };
-  },
-  'r1-sentence-count': (rng) => {
-    const n = randInt(rng, 1, 5); const thing = pick(rng, ['cats', 'hats', 'cups', 'pens', 'dogs']);
-    return { type: 'choice', story: null, prompt: 'Read the sentence. How many?', choices: shuffle(rng, distinctCounts(rng, 3, 6, n).map(String)), answer: String(n),
-      explain: `The sentence says ${NUMBER_WORDS[n - 1]} ${n === 1 ? thing.slice(0, -1) : thing}, and ${NUMBER_WORDS[n - 1]} is ${n}.`, visual: { kind: 'letters', text: `I see ${NUMBER_WORDS[n - 1]} ${n === 1 ? thing.slice(0, -1) : thing}.` }, explainVisual: null };
-  },
-  'r1-sentence-yes-no': (rng) => {
-    const sh = pick(rng, ['circle', 'square', 'triangle']); const c = pick(rng, COLOUR_WORDS); const yes = randInt(rng, 0, 1) === 1;
-    const shownColor = yes ? c : pick(rng, COLOUR_WORDS.filter((x) => x !== c));
-    return { type: 'choice', story: null, prompt: 'Read the sentence. Is it true about the picture?', choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `The sentence says the ${sh} is ${c}, and the ${sh} is ${c}, so it is true.` : `The sentence says ${c}, but the ${sh} is ${shownColor}, so it is not true.`, visual: { kind: 'item', shape: sh, colour: shownColor }, explainVisual: { kind: 'letters', text: `The ${sh} is ${c}.` } };
-  },
-  // The mark at the end of a sentence (pass KU, Common Core RF.1.1.a): a period tells, a question mark asks, an exclamation point shouts.
-  'r1-end-mark': (rng) => {
-    const sh = pick(rng, ['circle', 'square', 'triangle']); const c = pick(rng, COLOUR_WORDS); const kind = pick(rng, ['tell', 'ask', 'shout']);
-    const text = kind === 'tell' ? `The ${sh} is ${c}.` : kind === 'ask' ? `Is the ${sh} ${c}?` : `The ${sh} is ${c}!`;
-    const answer = kind === 'tell' ? '.' : kind === 'ask' ? '?' : '!';
-    const why = kind === 'tell' ? 'This sentence tells you something, so it ends with a period, the little dot.' : kind === 'ask' ? 'This sentence asks something, so it ends with a question mark.' : 'This sentence is said with a strong feeling, so it ends with an exclamation point.';
-    return { type: 'choice', story: null, prompt: 'Look at the end of this sentence. Which mark is there?', choices: ['.', '?', '!'], answer,
-      explain: why, visual: { kind: 'letters', text }, explainVisual: null };
-  },
-  'r1-who': (rng) => {
-    const name = pick(rng, STORY_NAMES); const animal = pick(rng, STORY_ANIMALS); const place = pick(rng, STORY_PLACES);
-    const others = shuffle(rng, STORY_NAMES.filter((x) => x !== name)).slice(0, 2);
-    return { type: 'choice', story: `${name} has a ${animal}. The ${animal} ran to ${place}.`, prompt: `Who has the ${animal}?`, choices: shuffle(rng, [name, ...others]), answer: name,
-      explain: `The story says ${name} has a ${animal}, so ${name} is the character who has it.`, visual: null, explainVisual: null };
-  },
-  'r1-where': (rng) => {
-    const name = pick(rng, STORY_NAMES); const animal = pick(rng, STORY_ANIMALS); const place = pick(rng, STORY_PLACES);
-    const others = shuffle(rng, STORY_PLACES.filter((x) => x !== place)).slice(0, 2);
-    return { type: 'choice', story: `${name} has a ${animal}. The ${animal} ran to ${place}.`, prompt: `Where did the ${animal} run?`, choices: shuffle(rng, [place, ...others]), answer: place,
-      explain: `The story says the ${animal} ran to ${place}, so ${place} is where it went.`, visual: null, explainVisual: null };
-  },
-  'r1-what-colour': (rng) => {
-    const name = pick(rng, STORY_NAMES); const c = pick(rng, COLOUR_WORDS); const thing = pick(rng, ['hat', 'cup', 'bag', 'kite', 'ball']);
-    return { type: 'choice', story: `${name} got a ${c} ${thing}. ${name} put it on the bed.`, prompt: `What color is the ${thing}?`, choices: shuffle(rng, [c, ...shuffle(rng, COLOUR_WORDS.filter((x) => x !== c)).slice(0, 2)]), answer: c,
-      explain: `The story says a ${c} ${thing}, so the ${thing} is ${c}.`, visual: null, explainVisual: null };
-  },
-  'r1-how-many': (rng) => {
-    const name = pick(rng, STORY_NAMES); const n = randInt(rng, 2, 6); const thing = pick(rng, ['cats', 'hats', 'cups', 'pens', 'dogs']);
-    return { type: 'choice', story: `${name} has ${NUMBER_WORDS[n - 1]} ${thing}. ${name} likes them a lot.`, prompt: `How many ${thing} does ${name} have?`, choices: shuffle(rng, distinctCounts(rng, 3, 6, n).map(String)), answer: String(n),
-      explain: `The story says ${NUMBER_WORDS[n - 1]} ${thing}, and ${NUMBER_WORDS[n - 1]} is ${n}.`, visual: null, explainVisual: null };
-  },
-  'r1-true-false': (rng) => {
-    const name = pick(rng, STORY_NAMES); const animal = pick(rng, STORY_ANIMALS); const place = pick(rng, STORY_PLACES); const yes = randInt(rng, 0, 1) === 1;
-    const claimPlace = yes ? place : pick(rng, STORY_PLACES.filter((x) => x !== place));
-    return { type: 'choice', story: `${name} has a ${animal}. The ${animal} ran to ${place}.`, prompt: `In the story, did the ${animal} run to ${claimPlace}?`, choices: ['Yes', 'No'], answer: yes ? 'Yes' : 'No',
-      explain: yes ? `Yes. The story says the ${animal} ran to ${place}, and the words are right there.` : `No. The story says ${place}, not ${claimPlace}, so the words tell you it did not.`, visual: null, explainVisual: null };
-  },
-  // The order of events (pass KU, TEKS 1.8C and Common Core RL.1.3): first, then, last, read from the story's own words.
-  'r1-order-events': (rng) => {
-    const name = pick(rng, STORY_NAMES); const animal = pick(rng, STORY_ANIMALS); const place = pick(rng, STORY_PLACES); const askFirst = randInt(rng, 0, 1) === 1;
-    const first = `${name} fed the ${animal}`; const middle = `The ${animal} ran to ${place}`; const last = `The ${animal} went to sleep`;
-    return { type: 'choice', story: `First ${name} fed the ${animal}. Then the ${animal} ran to ${place}. Last the ${animal} went to sleep.`, prompt: askFirst ? 'What happened first?' : 'What happened last?', choices: shuffle(rng, [first, middle, last]), answer: askFirst ? first : last,
-      explain: askFirst ? `The story starts with the word first, and then says ${name} fed the ${animal}, so that happened first.` : `The story ends with the word last, and then says the ${animal} went to sleep, so that happened last.`, visual: null, explainVisual: null };
   },
 });
 
@@ -62730,6 +62738,227 @@ Object.assign(GENERATORS, {
   'qvr1-place-line': (rng) => qvr1LineRead(rng, ...QVR1_LINES['qvr1-place-line']),
 });
 
+// ---------- Pass QV, engineer r4 (qvr4): grade 1's sentences and stories, the banks of Read the sentence, Read it like talking, Does it make sense?
+// and What happened? ----------
+// In plain terms: a line a child has to read is printed and never said, and a story is said and never has to be read. Every reason for a wrong tap is
+// worked out from the row the question came from, so none is typed by hand for one choice. The words to read use only what is taught by then: the
+// letters, the teams and the silent e before these lessons, and kindergarten's words by sight.
+const qvr4Print = (t) => ({ kind: 'print', text: t });
+const qvr4Lines = (a, b) => ({ kind: 'pair', stack: true, a: qvr4Print(a), b: qvr4Print(b) });
+// One question from its parts: wrong is a list of [the choice, its name, why it is wrong].
+const qvr4Ask = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.listen ? { printedStory: o.listen } : null), ...(o.unvoiced ? { unvoicedStory: o.unvoiced } : null), prompt: o.prompt, choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [o.key],
+  explain: o.explain, visual: o.show || null, explainVisual: o.after || null, whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
+const qvr4Some = (rng, xs, n) => shuffle(rng, xs).slice(0, n);
+
+// Read the sentence. A picture (kindergarten's jot drawings, which draw an animal at a place, an animal doing something, or a thing big or tiny, wet or
+// with dots) is kept as its slots, so the sentence that fits it, a picture one slot away, and what is wrong with that picture all come from the slots.
+const QVR4_WHO = ['frog', 'cat', 'dog', 'duck'];
+const QVR4_REL = { on: 'on', in: 'in', by: 'next to', to: 'to', from: 'from' };
+const QVR4_ACT = { hop: 'hop', dig: 'dig', swim: 'swim', sleep: 'nap', sing: 'sing' };
+const QVR4_ACTING = { hop: 'hopping', dig: 'digging', swim: 'swimming', sleep: 'sleeping', sing: 'singing' };
+const QVR4_IS = ['hat', 'cup', 'sock', 'kite'];
+const qvr4Tok = (s) => `${s.k === 'at' ? `at.${s.who}.${s.rel}.${s.t}` : s.k === 'do' ? `do.${s.who}.${s.act}` : `is.${s.t}.${s.size}.${s.look}`}`;
+const qvr4Pic = (s) => `jot:${qvr4Tok(s)}`;
+const qvr4Says = (s) => (s.k === 'at' ? (s.rel === 'to' || s.rel === 'from' ? `The ${s.who} can hop ${s.rel} the ${s.t}.` : `The ${s.who} is ${QVR4_REL[s.rel]} the ${s.t}.`) : s.k === 'do' ? `The ${s.who} can ${QVR4_ACT[s.act]}.`
+  : s.size === 'big' ? (s.look === 'wet' ? `The big ${s.t} is wet.` : `The big ${s.t} has dots.`) : s.look === 'wet' ? `The wet ${s.t} is not big.` : `The ${s.t} with dots is not big.`);
+const QVR4_SLOTS = { at: ['who', 'rel', 't'], do: ['who', 'act'], is: ['size', 'look', 't'] };
+const qvr4Vals = (s, slot) => (slot === 'who' ? QVR4_WHO : slot === 'act' ? Object.keys(QVR4_ACT) : slot === 'rel' ? (s.rel === 'to' || s.rel === 'from' ? ['to', 'from'] : ['on', 'in', 'by']) : slot === 't' ? (s.k === 'at' ? ['log', 'box'] : QVR4_IS) : slot === 'size' ? ['tiny', 'big'] : ['wet', 'spotted']);
+const qvr4Scene = (rng, at = 5, act = 2) => { const n = randInt(rng, 1, 10);
+  return n <= at ? { k: 'at', who: pick(rng, QVR4_WHO), rel: pick(rng, ['on', 'in', 'by', 'on', 'in', 'by', 'to', 'from']), t: pick(rng, ['log', 'box']) } : n <= at + act ? { k: 'do', who: pick(rng, QVR4_WHO), act: pick(rng, Object.keys(QVR4_ACT)) }
+    : { k: 'is', t: pick(rng, QVR4_IS), size: pick(rng, ['tiny', 'big']), look: pick(rng, ['wet', 'spotted']) }; };
+const qvr4Turn = (rng, s, slot) => ({ ...s, [slot]: pick(rng, qvr4Vals(s, slot).filter((v) => v !== s[slot])) });
+// What is wrong with a picture whose one slot is off, said by what the picture shows, never by what the sentence says.
+const qvr4Off = (s, slot) => (slot === 'who' ? `shows a ${s.who}, and the sentence does not say ${s.who}.` : slot === 't' ? `shows a ${s.t}, and the sentence does not say ${s.t}.` : slot === 'act' ? `shows the ${s.who} ${QVR4_ACTING[s.act]}, and the sentence does not say ${QVR4_ACT[s.act]}.`
+  : slot === 'rel' ? (s.rel === 'to' || s.rel === 'from' ? 'has the hop going the other way. Read the little word after hop again.' : `shows the ${s.who} ${QVR4_REL[s.rel]} the ${s.t}. Read the little words again.`) : slot === 'size' ? `has a ${s.size === 'big' ? 'big' : 'very little'} ${s.t}. Read about its size again.` : `has a ${s.t} ${s.look === 'wet' ? 'that is wet' : 'with dots'}, and the sentence does not say so.`);
+// Three lines each: one that is whole, one that says who and stops, and one that never says who. The whole one is the shortest as often as not, so
+// a long line is not a clue, and none of the last kind could be an order (cut the grass would be whole).
+const QVR4_WHOLE = [['The hen is wet.', 'The fat red hen in the pen.', 'On top of the nest.'], ['My dog can dig.', 'My big black dog.', 'In the wet mud next to the pond.'], ['It fell.', 'The fish in the net.', 'Got stuck in the net.'], ['We ran up the hill.', 'The top of the hill.', 'Up and up to the top.'], ['She has a red kite.', 'A big red kite.', 'With a red kite.'],
+  ['The moth is on the lamp.', 'The moth next to the lamp.', 'Is on the lamp.'], ['His sock is wet.', 'His left sock with the dots.', 'Is still wet from the bath.'], ['I can ring the bell.', 'The big bell on the hill.', 'Can ring the bell.'], ['The truck is stuck.', 'The big truck from the shop.', 'Stuck in the mud.'], ['A king sat on a rock.', 'The king of the hill.', 'Sat on a rock.'],
+  ['They got a cab.', 'The cab next to the shop.', 'Got in the cab with me.'], ['He fed the pig.', 'The pig in the pen.', 'Fed the pig in the pen.'], ['The bus is late.', 'The bus to the pond.', 'Is late.'], ['The duck had a nap.', 'The duck and the six chicks.', 'Had a long nap in the sun.']];
+// The same words that tell and that ask, with their marks left off, and a piece that is not whole.
+const QVR4_MARKS = [['The dog is wet', 'Is the dog wet', 'The wet dog'], ['The frog can hop', 'Can the frog hop', 'The frog on the log'], ['He was in bed', 'Was he in bed', 'His big bed'], ['They are at the shop', 'Are they at the shop', 'The shop on the hill'], ['The pig is in the pen', 'Is the pig in the pen', 'The pig in the pen'], ['We can get on the bus', 'Can we get on the bus', 'The bus to the shop'],
+  ['The moth is on the lamp', 'Is the moth on the lamp', 'On top of the lamp'], ['It is a crab', 'Is it a crab', 'A big red crab'], ['My sock was on the bed', 'Was my sock on the bed', 'My sock on the bed'], ['You can swim', 'Can you swim', 'A swim in the pond'], ['The truck is stuck', 'Is the truck stuck', 'Stuck in the mud'], ['She is on the path', 'Is she on the path', 'The path to the pond']];
+const qvr4Tile = (t) => `print:${t}`;
+
+// Read it like talking. A sentence in its two groups, who and the rest; a small line shows where the voice takes a tiny stop.
+const QVR4_GROUPS = [['The big dog', 'sat on the rug.'], ['The red hen', 'is in the pen.'], ['My wet sock', 'is on the rock.'], ['The black cat', 'had a long nap.'], ['The fat frog', 'can swim in the pond.'], ['A sad king', 'sat on a bench.'], ['The last bus', 'is at the shop.'], ['The thin moth', 'is on the lamp.'], ['His best hat', 'fell in the mud.'], ['A big fish', 'swam up to me.'], ['The wet pup', 'ran to the bath.'], ['My left hand', 'has a ring on it.']];
+const QVR4_READERS = [['Humberto', 'he'], ['Francine', 'she'], ['Takeshi', 'he'], ['Roxanne', 'she'], ['Eduardo', 'he'], ['Sheldon', 'he']];
+const qvr4CapEach = (t) => t.replace(/\.$/, '').split(' ').map((w) => `${capFirst(w)}.`).join(' ');
+const QVR4_HOW = { talk: 'Like talking', word: 'One word at a time', stop: 'With stops in the wrong place' };
+// How each reading is said by the voice, and why a wrong name for it is wrong.
+const qvr4Read = (r, how) => { const w = `${r[0]} ${r[1]}`.replace(/\.$/, '').split(' '); return how === 'talk' ? `${r[0]} ${r[1]}` : how === 'word' ? qvr4CapEach(w.join(' ')) : `${w.slice(0, 2).join(' ')}. ${capFirst(w.slice(2, -1).join(' '))}. ${capFirst(w[w.length - 1])}.`; };
+const QVR4_HOW_WHY = { talk: { word: 'would have no stops inside the line, and this had a stop after every word.', stop: 'would have no stops inside the line, and this one stopped two times.' }, word: { talk: 'would stop after every word, and this never stopped until the end.', stop: 'would stop after every word, and some of these words ran together.' }, stop: { talk: 'would break the line in odd spots, and this never stopped until the end.', word: 'would let some words run together, and here every word stood alone.' } };
+// Up at the end, or down. A question yes or no can answer goes up; one that asks what, when or which, and a line that tells, come down.
+const QVR4_LIFT = { yn: ['Is the cat in the tub?', 'Can you swim?', 'Is this hat big?', 'Did the bus stop?', 'Was the bath hot?', 'Can a frog sing?', 'Do they have a pup?', 'Is it time to go?', 'Are you on the bus?', 'Did he win?'], wh: ['What is in the box?', 'What can a frog do?', 'When did the bus stop?', 'Which hat is his?', 'What is on the lamp?', 'When can we swim?', 'Which dog is wet?', 'What do you have?'], tell: ['The cat is in the tub.', 'We can swim.', 'The bus did stop.', 'He has a pup.'] };
+// The voice that fits what a line means. No line says its own feeling.
+const QVR4_FEEL = { excited: ['Yes! I can do it!', 'I got a pup!', 'Run! We can win!', 'We can go to the pond!', 'We did it! We did it!'], sad: ['My fish is sick.', 'I lost my red hat.', 'My best cup broke.', 'They left, and I miss them.', 'He can not go with us.'], soft: ['Hush. The pup is in bed.', 'The duck is on its nest. Do not wake it.', 'Shh. Dad is in bed.', 'The sun has set. Go to bed.', 'A moth is on my hand. Hush.'] };
+const QVR4_VOICES = { excited: 'An excited voice', sad: 'A sad voice', soft: 'A soft voice' };
+const QVR4_VOICE_WHY = { excited: { sad: 'is for something great, and this line tells about something that went wrong.', soft: 'is for something great and loud, and this line wants quiet.' }, sad: { excited: 'is for something that went wrong, and this line tells about something great.', soft: 'is for something that went wrong, and nothing went wrong here.' }, soft: { excited: 'is for a quiet time, and nobody here wants quiet.', sad: 'is for a quiet time, and this line tells about something that went wrong.' } };
+// Two printed lines where the first period hides in the middle of the second: the word before it, the last word of the first line, and the very last word.
+const QVR4_STOPS = [['The pup ran up', 'the hill. He is wet.', 'hill', 'up', 'wet'], ['My hat fell in', 'the mud. It is a mess.', 'mud', 'in', 'mess'], ['The duck can swim', 'to me. I have a snack.', 'me', 'swim', 'snack'], ['The cat sat on', 'the bed. I let him nap.', 'bed', 'on', 'nap'], ['A frog is in the', 'grass. It can hop.', 'grass', 'the', 'hop'], ['We got on the', 'bus. It was hot.', 'bus', 'the', 'hot'], ['The truck got', 'stuck. He had to dig.', 'stuck', 'got', 'dig'], ['She fed the fish', 'a bit. Then it hid.', 'bit', 'fish', 'hid'],
+  ['The king went up', 'the path. He was hot.', 'path', 'up', 'hot'], ['Ten ants ran in', 'the box. Then I ran.', 'box', 'in', 'ran'], ['The wind has', 'a chill. Get a hat.', 'chill', 'has', 'hat'], ['The shop has a', 'big drum. I hit it.', 'drum', 'a', 'it'], ['His kite is on', 'the shed. We can get it.', 'shed', 'on', 'it']];
+
+// Does it make sense? A line, the word that was read wrong, what was said in its place, and two more words of the line.
+const QVR4_SLIPS = [['The duck is in the tub.', 'tub', 'tug', ['duck', 'the']], ['I have a big ship.', 'ship', 'shop', ['have', 'big']], ['The frog is on the log.', 'log', 'lot', ['frog', 'on']], ['She has a red hat.', 'hat', 'bat', ['red', 'has']], ['My dog dug in the mud.', 'mud', 'mad', ['dog', 'dug']], ['He can hop to the rock.', 'hop', 'hip', ['can', 'rock']], ['The crab is in the net.', 'crab', 'crib', ['net', 'in']], ['We sat on a bench.', 'sat', 'sit', ['bench', 'we']], ['The moth is on the lamp.', 'lamp', 'damp', ['moth', 'on']], ['They can swim in the pond.', 'swim', 'swing', ['they', 'pond']], ['The king has a ring.', 'ring', 'wing', ['king', 'has']],
+  ['The truck is at the shop.', 'truck', 'trick', ['shop', 'at']], ['A bug is on my hand.', 'bug', 'bud', ['my', 'hand']], ['The fish is in the dish.', 'dish', 'dash', ['fish', 'in']], ['His sock is wet.', 'sock', 'rock', ['his', 'wet']], ['The chick hid in the grass.', 'chick', 'thick', ['hid', 'grass']], ['The hut is on the hill.', 'hut', 'hat', ['hill', 'on']], ['I can run to the bus.', 'bus', 'bug', ['run', 'can']], ['We had fun at the pond.', 'fun', 'sun', ['had', 'pond']], ['The cat is in bed.', 'bed', 'bell', ['cat', 'in']]];
+const QVR4_PARTS = ['The start', 'The middle', 'The end'];
+// Which part of the word went wrong, by its sounds: the first, the last, or the vowel in the middle.
+const qvr4Part = (w, said) => { const [a, b] = [g1Sounds(w), g1Sounds(said)]; return a[0] !== b[0] ? 0 : a[a.length - 1] !== b[b.length - 1] ? 2 : 1; };
+const qvr4PartSound = (w, i) => { const s = g1Sounds(w); return i === 0 ? s[0] : i === 2 ? s[s.length - 1] : g1Sound(g1Vowel(w)); };
+// A line with its last letters gone, the word that passes both tests, a word with the right start and no sense, and a word with sense and another start.
+const QVR4_TESTS = [['The dog can dig in the m__.', 'mud', 'mop', 'sand'], ['The fish can s__.', 'swim', 'sing', 'flop'], ['The chick is in its n__.', 'nest', 'nap', 'hut'], ['I had milk in my c__.', 'cup', 'cat', 'jug'], ['We can get on the b__.', 'bus', 'bug', 'ship'], ['I had a bath in the t__.', 'tub', 'tent', 'pond'], ['The f__ swam in the pond.', 'frog', 'fan', 'duck'], ['I fed the p__.', 'pig', 'pot', 'cat'], ['The sun is h__.', 'hot', 'hat', 'big'], ['I ran up the h__.', 'hill', 'hen', 'path'], ['I set the cup on the d__.', 'desk', 'dig', 'bench'],
+  ['I sat on the b__.', 'bench', 'buzz', 'rug'], ['Ten f__ swam up to me.', 'fish', 'fans', 'ducks'], ['The wind made my k__ go up.', 'kite', 'king', 'flag'], ['The sh__ is at the dock.', 'ship', 'shin', 'truck'], ['The pig is in its p__.', 'pen', 'pin', 'hut'], ['We slept in a t__ at camp.', 'tent', 'tag', 'hut']];
+// Two lines that part in one word: the one that makes sense, the one that does not, and what is so about each.
+const QVR4_SENSE = [['The fish can swim.', 'The dish can swim.', 'fish do swim', 'a dish cannot swim'], ['The hen sat on a nest.', 'The nest sat on a hen.', 'a hen does sit on a nest', 'a nest cannot sit down'], ['I cut the grass.', 'I cut the sun.', 'people do cut grass', 'nobody can cut the sun'], ['The dog ran to me.', 'The log ran to me.', 'a dog can run', 'a log cannot run'], ['I have a cup of milk.', 'I have a cup of truck.', 'milk does go in a cup', 'a truck does not go in a cup'], ['We got on the bus.', 'We got on the buzz.', 'people do ride a bus', 'nobody can ride on a buzz'],
+  ['The pup is wet from the bath.', 'The pup is wet from the sun.', 'a bath does get a pup wet', 'the sun does not get a pup wet'], ['I can ring the bell.', 'I can ring the sock.', 'a bell does ring', 'a sock does not ring'], ['The king sat on a bench.', 'The king sat on a wish.', 'a king can sit on a bench', 'nobody can sit on a wish'], ['A bug is in my cup.', 'A ship is in my cup.', 'a bug can fit in a cup', 'a ship is far too big for a cup'], ['I can nap in my tent.', 'I can nap in my hat.', 'a child can nap in a tent', 'a child cannot fit in a hat'], ['He fed the pig.', 'He fed the pen.', 'a pig does eat', 'a pen does not eat']];
+// Four ways to get help, and what a reader did for each. No story says the words on the buttons.
+const QVR4_HELP = { again: 'Read it again', look: 'Looked at the picture', know: 'Thought of real life', ask: 'Asked a question' };
+const QVR4_HELP_WHY = { again: 'would mean going back over the same words, and that is not what helped here.', look: 'would mean using the drawing on the page, and that is not what helped here.', know: 'would mean using something already known, and that is not what helped here.', ask: 'would mean wondering something out loud, and that is not what helped here.' };
+const QVR4_HELPED = { again: ['Takeshi got to the end and felt lost. So he went back to the top and started over.', 'Roxanne went too fast. So she went over the same line one more time, slowly.', 'Eduardo missed a word. So he went back two lines, and this time he got it.', 'Francine was not listening to herself. So she started the page over.'], look: ['Humberto could not tell what the king was holding. Then he saw a drawing of the king with a drum.', 'Francine was not sure what a sled was. Then she saw one drawn at the top of the page.', 'Sheldon said ship, but the page showed a shop. So he checked every letter.', 'Roxanne thought the frog was in the box. The drawing showed it on top, so she checked the words.'],
+  know: ['The story was about snow. Sheldon remembered how cold his hands got in the snow, and it made sense.', 'The pup in the story shook after its bath. Takeshi has a pup, and his does that, too.', 'The girl in the story had a loose tooth. Francine lost a tooth last week, so she understood.', 'The bus in the story was late. Eduardo remembered waiting for a bus in the rain, and it made sense.'], ask: ['Eduardo stopped and said, who is talking now? Then he kept going, and he found out.', 'Roxanne said, why is the frog hiding? Her teacher helped her find the part that told.', 'Humberto stopped and said, where did they go? Two lines later, he found out.', 'Sheldon said to his grandma, what does damp mean? She told him it means a little wet.'] };
+
+// What happened? One row a story: who is in it, a thing in it, the place, the time, the clue for the time, what they did in order (as the story says
+// it, and as somebody retells it), a part made up, a place and a time that are wrong, one more thing the story shows, with the part that shows it,
+// and, where a part hints at the time as well as the clue does (a star at evening), hint, so that part is never a wrong answer about the time.
+const QVR4_TALES = [
+  { who: 'Francine', and: 'her dad', thing: 'the wave', at: 'at the beach', t: 'in the morning', clue: 'The sun was just coming up', says: ['They dug a big hole', 'A wave came in and filled it', 'They sat right down in it and laughed'], again: ['they dug', 'the sea filled the hole', 'they sat in it'], made: 'they found a crab', off: 'at the park', late: 'at night', shows: ['they had fun', 2] },
+  { who: 'Takeshi', and: 'his grandpa', thing: 'the bus', at: 'at the bus stop', t: 'in winter', clue: 'Snow was falling', says: ['They stamped their feet to keep warm', 'The bus came around the corner', 'They rode all the way home'], again: ['they stamped their feet', 'the bus came', 'they went home'], made: 'they built a snowman', off: 'at school', late: 'in summer', shows: ['they were cold', 0], hint: 0 },
+  { who: 'Roxanne', and: 'her cat', thing: 'the milk', at: 'in the kitchen', t: 'at night', clue: 'The moon was shining in', says: ['Roxanne got a cup of milk', 'The cat knocked it over', 'Roxanne wiped the floor'], again: ['Roxanne got some milk', 'the cat spilled it', 'Roxanne cleaned up'], made: 'Roxanne fed the fish', off: 'in the yard', late: 'in the morning', shows: ['the cat made a mess', 1] },
+  { who: 'Eduardo', and: 'his sister', thing: 'the rain', at: 'in the garden', t: 'in the morning', clue: 'They had just had breakfast', says: ['They planted a row of beans', 'It began to rain', 'They ran in and shut the door'], again: ['they put beans in the ground', 'rain came down', 'they went inside'], made: 'they picked some flowers', off: 'at the beach', late: 'at night', shows: ['they did not want to get wet', 2] },
+  { who: 'Humberto', and: 'his mom', thing: 'the star', at: 'at the park', t: 'in the evening', clue: 'The sun was going down', says: ['They raced to the big tree', 'They lay down in the grass to rest', 'A star came out'], again: ['they ran to a tree', 'they took a rest', 'they saw a star'], made: 'they climbed the tree', off: 'at the store', late: 'in the morning', shows: ['the race made them tired', 1], hint: 2 },
+  { who: 'Francine', and: 'her teacher', thing: 'the lunch box', at: 'at school', t: 'in the morning', clue: 'The first bell had just rung', says: ['Francine lost her lunch box', 'Her teacher got down and looked under every chair', 'They found it on the shelf'], again: ['Francine could not find her lunch box', 'her teacher helped her look', 'it was on the shelf'], made: 'Francine went home', off: 'at the park', late: 'at night', shows: ['her teacher was kind', 1] },
+  { who: 'Sheldon', and: 'his hen', thing: 'the shade', at: 'in the yard', t: 'in summer', clue: 'It was hot, and school was out', says: ['Sheldon sat down in the shade', 'The hen hopped up on his lap', 'They both shut their eyes'], again: ['Sheldon got out of the sun', 'the hen sat on him', 'they had a nap'], made: 'they went for a swim', off: 'in the kitchen', late: 'in winter', shows: ['the hen liked Sheldon', 1], hint: 0 },
+  { who: 'Roxanne', and: 'her grandma', thing: 'the train', at: 'on a train', t: 'at night', clue: 'Stars went by the window', says: ['Roxanne ate an apple', 'The train went into a dark tunnel', "Roxanne held on tight to her grandma's hand"], again: ['Roxanne had a snack', 'the train went under a hill', 'they held hands'], made: 'they got off the train', off: 'at school', late: 'in the morning', shows: ['Roxanne was a little scared', 2] },
+  { who: 'Eduardo', and: 'his uncle', thing: 'the bread', at: 'at the market', t: 'at noon', clue: 'It was time for lunch', says: ['They sat down with some bread', 'A hungry bird hopped up to them', 'They gave the bird a crumb'], again: ['they had bread', 'a bird came by', 'they fed it'], made: 'they bought a hat', off: 'at the beach', late: 'at night', shows: ['they were kind to the bird', 2], hint: 0 },
+  { who: 'Takeshi', and: 'his baby brother', thing: 'the hat', at: 'in the car', t: 'in winter', clue: 'Ice was on the window', says: ['The baby dropped his hat', 'Takeshi gave it back', 'The baby laughed and dropped it one more time'], again: ['the baby let go of his hat', 'Takeshi got it for him', 'the hat fell again'], made: 'the baby fell asleep', off: 'on a bus', late: 'in summer', shows: ['the baby thought it was a game', 2] },
+  { who: 'Humberto', and: 'his cat', thing: 'the book', at: 'on the bed', t: 'at night', clue: 'The stars were out', says: ['Humberto held up a book', 'The cat put a paw on the page', 'They both yawned and curled up'], again: ['Humberto got a book', 'the cat touched it', 'they lay down to sleep'], made: 'the cat ran away', off: 'on the porch', late: 'in the morning', shows: ['they were sleepy', 2], hint: 2 },
+  { who: 'Sheldon', and: 'his dad', thing: 'the tent', at: 'in a tent', t: 'in the morning', clue: 'The birds were just waking up', says: ['Something went thump', 'They opened the tent and looked out', 'A pine cone was on the ground'], again: ['they heard a noise', 'they peeked outside', 'they found a pine cone'], made: 'they saw a deer', off: 'in the car', late: 'at night', shows: ['they wanted to know what made the noise', 1] },
+];
+const qvr4Tale = (x) => `${x.clue}. ${x.who} and ${x.and} were ${x.at}. First, ${qvr4Low(x.says[0], x)}. Then ${qvr4Low(x.says[1], x)}. Last, ${qvr4Low(x.says[2], x)}.`;
+const qvr4When = (t) => t.replace(/^(?:in the|in|at) /, '');   // in the morning is morning
+// The first word of a part in the middle of a sentence: small, but for a name.
+const qvr4Low = (s, x) => (s.startsWith(x.who) ? s : `${s[0].toLowerCase()}${s.slice(1)}`);
+// A story told out of the order it happened, by before and after: what came first, next and last, in the order they happened.
+const QVR4_TWIST = [['Before Francine had lunch, she fed the cat. Then she had a nap.', ['She fed the cat', 'She had lunch', 'She had a nap']], ['Takeshi beat his drum after he had a snack. Before the snack, he washed his hands.', ['He washed his hands', 'He had a snack', 'He beat his drum']], ['Before Humberto went out, he put on his boots. Then he jumped in a puddle.', ['He put on his boots', 'He went out', 'He jumped in a puddle']], ['Roxanne went down the slide after she sat on the swing. Before the swing, she tied her shoe.', ['She tied her shoe', 'She sat on the swing', 'She went down the slide']],
+  ['Before Eduardo made a card, he found a red pencil. Then he gave the card to his aunt.', ['He found a red pencil', 'He made a card', 'He gave away the card']], ['Sheldon got in bed after he brushed his teeth. Before that, he picked up his blocks.', ['He picked up his blocks', 'He brushed his teeth', 'He got in bed']], ['Before Roxanne painted a fish, she put on an old shirt. Then she hung the fish on the wall.', ['She put on an old shirt', 'She painted a fish', 'She hung up the fish']], ['Francine rode home after she got a book. Before she got it, she sang with her class.', ['She sang with her class', 'She got a book', 'She rode home']],
+  ['Before Takeshi opened the door, he looked out the window. Then he hugged his grandma.', ['He looked out the window', 'He opened the door', 'He hugged his grandma']], ['Humberto dried his dog after he gave it a bath. Before the bath, he filled the tub.', ['He filled the tub', 'He gave his dog a bath', 'He dried his dog']]];
+const QVR4_RETOLD = { right: 'It is just right', missing: 'A part is missing', order: 'It is out of order', made: 'A part is made up' };
+const QVR4_RETOLD_WHY = { right: { missing: 'would mean every part was told, and one was not.', order: 'would mean the parts were told as they happened, and they were not.', made: 'would mean every part came from the story, and one did not.' }, missing: { right: 'would mean a part was skipped, and all three were told.', order: 'would mean a part was skipped, and all three were told.' },
+  order: { right: 'would mean two parts traded places, and they did not.', missing: 'would mean two parts traded places, and the parts we heard did not.', made: 'would mean two parts traded places, and they did not.' }, made: { right: 'would mean something new was put in, and nothing was.', missing: 'would mean something new was put in, and nothing was.', order: 'would mean something new was put in, and nothing was.' } };
+const qvr4Retold = (x, how) => { const [a, b, c] = x.again; const p = how === 'missing' ? [a, c] : how === 'order' ? [b, a, c] : how === 'made' ? [a, x.made, c] : [a, b, c]; return p.length === 2 ? `First, ${p[0]}. Last, ${p[1]}.` : `First, ${p[0]}. Then ${p[1]}. Last, ${p[2]}.`; };
+Object.assign(GENERATORS, {
+  // Read a sentence, silent, and tap the picture it tells about. Each wrong picture is one word away, and the two are off in different words.
+  'qvr4-sent-pic': (rng) => {
+    const s = qvr4Scene(rng); const slots = qvr4Some(rng, QVR4_SLOTS[s.k], 2); const wrong = slots.map((x) => [qvr4Turn(rng, s, x), x]);
+    return qvr4Ask(rng, { prompt: 'Read the sentence. Tap its picture.', show: qvr4Print(qvr4Says(s)), answer: qvr4Pic(s), key: `qvr4 pic ${qvr4Tok(s)}`, explain: `The sentence says, ${qvr4Says(s)}`, after: { kind: 'pair', stack: true, a: { kind: 'jot', show: qvr4Tok(s) }, b: qvr4Print(qvr4Says(s)) }, wrong: wrong.map(([o, x]) => [qvr4Pic(o), 'That picture', qvr4Off(o, x)]) });
+  },
+  // Does the sentence match the picture? Both are on the screen (g1b.md's M1: the old question never showed the sentence). A no is one word off.
+  'qvr4-sent-match': (rng) => {
+    const yes = rng() < 0.5; const s = qvr4Scene(rng, 6, 1); const slot = pick(rng, QVR4_SLOTS[s.k]); const said = yes ? s : qvr4Turn(rng, s, slot); const text = qvr4Says(said);
+    const word = { who: `the word ${said.who}`, t: `the word ${said.t}`, act: `the word ${QVR4_ACT[said.act]}`, rel: said.rel === 'by' ? 'the words next to' : `the word ${said.rel}`, size: 'what it says about big', look: said.look === 'wet' ? 'the word wet' : 'the word dots' }[slot];
+    return qvr4Ask(rng, { prompt: 'Read the sentence. Does it match the picture?', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: qvr4Tok(s) }, b: qvr4Print(text) }, fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', key: `qvr4 match ${qvr4Tok(s)}`, explain: yes ? `Yes. The sentence says, ${text} The picture shows it.` : `No. The sentence says, ${text} The picture shows something else.`,
+      wrong: yes ? [['No', 'No', 'would mean a word in the sentence does not fit, but the picture shows every one.']] : [['Yes', 'Yes', `would mean every word fits the picture, but ${word} does not. Look again.`]] });
+  },
+  // Which one is whole? All three have a big letter and a period, so the look of a line does not tell.
+  'qvr4-sent-whole': (rng) => {
+    const [whole, who, does] = pick(rng, QVR4_WHOLE);
+    return qvr4Ask(rng, { prompt: 'Which one is a whole sentence?', answer: qvr4Tile(whole), key: `qvr4 whole ${whole}`, explain: `${whole} That tells who or what it is about, and the rest of it, too.`, after: qvr4Print(whole), wrong: [[qvr4Tile(who), 'That line', 'names somebody or something, and then it stops. We never find out any more.'], [qvr4Tile(does), 'That line', 'never says who or what it is about.']] });
+  },
+  // The same words in two orders, and a piece: which one tells, and which one asks?
+  'qvr4-sent-mark': (rng) => {
+    const [tell, asks, piece] = pick(rng, QVR4_MARKS); const q = rng() < 0.5; const [right, other] = q ? [asks, tell] : [tell, asks];
+    return qvr4Ask(rng, { prompt: q ? 'Which one needs a question mark?' : 'Which one needs a period?', answer: qvr4Tile(right), key: `qvr4 mark ${tell}`, explain: q ? 'That one asks something, so it ends with a question mark.' : 'That one tells something, so it ends with a period.', after: qvr4Print(`${right}${q ? '?' : '.'}`),
+      wrong: [[qvr4Tile(other), 'That line', q ? 'tells us something. It does not ask, so it ends another way.' : 'asks us something. It does not tell, so it ends another way.'], [qvr4Tile(piece), 'That line', 'is only a piece. It is not a whole sentence yet, so no mark fits it.']] });
+  },
+  // Do what the sentence says. The word not turns some of them around.
+  'qvr4-sent-do': (rng) => {
+    const form = randInt(rng, 1, 4); let text; let right; let wrong; let key;
+    if (form <= 2) { const s = { k: 'at', who: pick(rng, QVR4_WHO), rel: pick(rng, ['on', 'in', 'by']), t: pick(rng, ['log', 'box']) }; const same = { ...s, who: pick(rng, QVR4_WHO.filter((w) => w !== s.who)) }; const moved = qvr4Turn(rng, s, 'rel'); const where = `${QVR4_REL[s.rel]} the ${s.t}`; key = `${form} ${qvr4Tok(s)}`;
+      if (form === 1) { text = `Tap the ${s.who} ${where}.`; right = s; wrong = [[same, qvr4Off(same, 'who')], [moved, qvr4Off(moved, 'rel')]]; } else { text = `Tap the ${s.who} that is not ${where}.`; right = moved; const there = { ...moved, who: same.who }; wrong = [[s, `shows the ${s.who} ${where}. Did you see the word not?`], [there, qvr4Off(there, 'who')]]; } }
+    else if (form === 3) { const animal = rng() < 0.5; const [x, y] = qvr4Some(rng, animal ? QVR4_WHO : QVR4_IS, 2); text = `Do not tap a ${x}.`; key = `3 ${x}`; const mk = (z, i) => (animal ? { k: 'at', who: z, rel: ['on', 'in', 'by'][i], t: 'log' } : { k: 'is', t: z, size: i === 1 ? 'big' : 'tiny', look: i === 2 ? 'wet' : 'spotted' }); const [i, j, k] = shuffle(rng, [0, 1, 2]); right = mk(y, i); wrong = [mk(x, j), mk(x, k)].map((o) => [o, `shows a ${x}. Did you see the word not?`]); }
+    else { const t = pick(rng, QVR4_IS); const look = pick(rng, ['wet', 'spotted']); const size = pick(rng, ['big', 'big', 'tiny']); const wet = look === 'wet'; right = { k: 'is', t, size, look }; text = size === 'big' ? `Tap the big ${t} that ${wet ? 'is wet' : 'is not wet'}.` : `Tap the ${t} that is not big and ${wet ? 'is wet' : 'has dots'}.`; key = `4 ${qvr4Tok(right)}`; const a = qvr4Turn(rng, right, 'size'); const b = qvr4Turn(rng, right, 'look'); wrong = [[a, qvr4Off(a, 'size')], [b, wet ? qvr4Off(b, 'look') : `has a ${t} that is wet. Read to the end of the sentence again.`]]; }
+    return qvr4Ask(rng, { prompt: 'Read the sentence. Do what it says.', show: qvr4Print(text), answer: qvr4Pic(right), key: `qvr4 do ${key}`, explain: `The sentence says, ${text}`, after: { kind: 'pair', stack: true, a: { kind: 'jot', show: qvr4Tok(right) }, b: qvr4Print(text) }, wrong: wrong.map(([o, why]) => [qvr4Pic(o), 'That picture', why]) });
+  },
+  // One reading, heard, of a line shown: like talking, a word at a time, or with its stops in the wrong place.
+  'qvr4-like-how': (rng) => {
+    const r = pick(rng, QVR4_GROUPS); const how = pick(rng, Object.keys(QVR4_HOW)); const [n, he] = pick(rng, QVR4_READERS); const line = r.join(' ');
+    return qvr4Ask(rng, { story: `Listen to ${n} read this line. ${qvr4Read(r, how)}`, listen: `Listen to ${n} read this line.`, unvoiced: `For the grown-up: read this line aloud ${{ talk: 'smoothly, like talking', word: 'one word at a time, with a stop after each', stop: 'with a stop after its second word and before its last word' }[how]}. Then ask.`, prompt: `How did ${he} read it?`, show: qvr4Print(line), answer: QVR4_HOW[how], key: `qvr4 how ${line}`,
+      explain: { talk: 'That sounded like talking. The words went together, and the only stop was at the period.', word: 'Every word stood alone. That is fine the first time. Next time, put the words in groups.', stop: 'The stops broke up words that go together.' }[how], wrong: Object.keys(QVR4_HOW).filter((k) => k !== how).map((k) => [QVR4_HOW[k], QVR4_HOW[k], QVR4_HOW_WHY[k][how]]) });
+  },
+  // Where does the tiny stop go? The good place is after who, or after what they did; the wrong ones pull apart words that go together.
+  'qvr4-like-group': (rng) => {
+    const r = pick(rng, QVR4_GROUPS); const w = r.join(' ').split(' '); const cut = (n) => `${w.slice(0, n).join(' ')} | ${w.slice(n).join(' ')}`; const wrong = qvr4Some(rng, [1, 2, w.length - 1], 2);
+    return qvr4Ask(rng, { prompt: 'Which one has its tiny stop in a good place?', answer: qvr4Tile(cut(3)), key: `qvr4 group ${r[0]}`, explain: `${r[0]} is one group, and ${r[1].replace(/\.$/, '')} is the next.`, after: qvr4Print(cut(3)), wrong: wrong.map((n) => [qvr4Tile(cut(n)), 'That line', n === 1 ? `leaves the word ${w[0].toLowerCase()} alone at the start, and it goes with the words after it.` : n === 2 ? `pulls the word ${w[1]} away from ${w[2]}, and those two go together.` : `leaves the word ${w[n].replace('.', '')} all alone at the end.`]) });
+  },
+  // Up or down at the end? Half go up. The question mark alone is not enough, since a question with what, when or which comes down.
+  'qvr4-like-lift': (rng) => {
+    const k = rng() < 0.5 ? 'yn' : rng() < 0.7 ? 'wh' : 'tell'; const line = pick(rng, QVR4_LIFT[k]); const up = k === 'yn';
+    return qvr4Ask(rng, { prompt: 'Read this. Does your voice go up or down at the end?', show: qvr4Print(line), answer: up ? 'Up' : 'Down', key: `qvr4 lift ${line}`, explain: up ? 'Up. You can say yes or no to this question, so the voice goes up at the end.' : k === 'wh' ? 'Down. You cannot say yes or no to this question, so the voice comes down at the end.' : 'Down. This line tells something, so the voice comes down at the end.',
+      wrong: up ? [['Down', 'Down', 'is for telling, or for a question that needs more than yes or no.']] : [['Up', 'Up', k === 'wh' ? 'is for a question you answer with yes or no, and yes does not answer this one.' : 'is for a question you answer with yes or no, and this line does not ask.']] });
+  },
+  // The voice that fits what the line means.
+  'qvr4-like-feel': (rng) => {
+    const k = pick(rng, Object.keys(QVR4_FEEL)); const line = pick(rng, QVR4_FEEL[k]);
+    return qvr4Ask(rng, { prompt: 'Read this. Which voice fits it?', show: qvr4Print(line), answer: QVR4_VOICES[k], key: `qvr4 feel ${line}`, explain: { excited: 'An excited voice. Something great is going on here.', sad: 'A sad voice. Something went wrong here.', soft: 'A soft voice. Somebody here needs quiet.' }[k], wrong: Object.keys(QVR4_VOICES).filter((o) => o !== k).map((o) => [QVR4_VOICES[o], QVR4_VOICES[o], QVR4_VOICE_WHY[o][k]]) });
+  },
+  // The first full stop is at the first period, not where the first printed line runs out.
+  'qvr4-like-stop': (rng) => {
+    const [a, b, right, end, last] = pick(rng, QVR4_STOPS);
+    return qvr4Ask(rng, { prompt: 'Where is the first full stop? Tap the word just before it.', show: qvr4Lines(a, b), answer: qvr4Tile(right), key: `qvr4 stop ${a}`, explain: `The first period comes right after ${right}, so that is the first full stop.`, wrong: [[qvr4Tile(end), 'That word', 'has no period after it. The line runs out there, and the sentence keeps going.'], [qvr4Tile(last), 'That word', 'does have a period after it, but there is another period before that one.']] });
+  },
+  // Somebody reads the line shown and gets one word wrong. The voice says what they said, and the child finds the word on the page.
+  'qvr4-fix-slip': (rng) => {
+    const [line, w, said, others] = pick(rng, QVR4_SLIPS); const [n, he] = pick(rng, QVR4_READERS); const heard = line.replace(new RegExp(`\\b${w}\\b`), said);
+    return qvr4Ask(rng, { story: `${n} read this line, and said, ${heard}`, listen: `${n} read this line. Listen to what ${he} said.`, unvoiced: `For the grown-up: read this line aloud, but say ${said} for one of its words. Then ask.`, prompt: `Which word did ${he} get wrong?`, show: qvr4Print(line), answer: qvr4Tile(w), key: `qvr4 slip ${line}`, explain: `${capFirst(he)} said ${said}. The word on the page says ${w}.`, after: qvr4Print(line), wrong: others.map((o) => [qvr4Tile(o), 'That word', `says ${o}, and ${he} said ${o}, too.`]) });
+  },
+  // One word, and what somebody said for it: was it the start, the middle or the end that went wrong? A third each.
+  'qvr4-fix-part': (rng) => {
+    const at = randInt(rng, 0, 2); const [, w, said] = pick(rng, QVR4_SLIPS.filter((r) => qvr4Part(r[1], r[2]) === at)); const [n, he] = pick(rng, QVR4_READERS);
+    return qvr4Ask(rng, { story: `${n} read this word, and said ${said}.`, listen: `${n} read this word. Listen to what ${he} said.`, unvoiced: `For the grown-up: say ${said}, and then ask.`, prompt: `Which part of the word did ${he} get wrong?`, show: qvr4Print(w), fixed: [...QVR4_PARTS], answer: QVR4_PARTS[at], key: `qvr4 part ${w}`, explain: `This word says ${w}. ${QVR4_PARTS[at]} says ${qvr4PartSound(w, at)}, and ${he} said ${qvr4PartSound(said, at)}.`,
+      wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [QVR4_PARTS[i], QVR4_PARTS[i], `says ${qvr4PartSound(w, i)}, and ${he} said that part right.`]) });
+  },
+  // The two tests at once: the letters must fit, and the line must make sense. Each wrong word passes only one.
+  'qvr4-fix-tests': (rng) => {
+    const [line, w, letters, sense] = pick(rng, QVR4_TESTS); const start = line.match(/([a-z]+)__/)[1];
+    return qvr4Ask(rng, { prompt: 'Which word passes both tests?', show: qvr4Print(line), answer: qvr4Tile(w), key: `qvr4 tests ${line}`, explain: `The letters fit, and it makes sense. ${line.replace(`${start}__`, w)}`, after: qvr4Print(line.replace(`${start}__`, w)), wrong: [[qvr4Tile(letters), 'That word', `says ${letters}. It starts the right way, but the line would make no sense.`], [qvr4Tile(sense), 'That word', `says ${sense}. That makes sense, but look at the letters. It starts another way.`]] });
+  },
+  // Does it make sense? Half do. The two lines of a row part in one word, so the start of a line tells nothing.
+  'qvr4-fix-sense': (rng) => {
+    const yes = rng() < 0.5; const [good, bad, so, not] = pick(rng, QVR4_SENSE); const line = yes ? good : bad;
+    return qvr4Ask(rng, { prompt: 'Read this line. Does it make sense?', show: qvr4Print(line), fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', key: `qvr4 sense ${good}`, explain: yes ? `Yes. ${capFirst(so)}.` : `No. ${capFirst(not)}.`, wrong: yes ? [['No', 'No', `would mean this cannot make sense, but ${so}.`]] : [['Yes', 'Yes', `would mean this makes sense, but ${not}.`]] });
+  },
+  // What did the reader do to get help? Four ways, as often as one another, and three of them offered.
+  'qvr4-fix-help': (rng) => {
+    const k = pick(rng, Object.keys(QVR4_HELP)); const story = pick(rng, QVR4_HELPED[k]); const he = QVR4_READERS.find(([n]) => story.includes(n))[1]; const wrong = qvr4Some(rng, Object.keys(QVR4_HELP).filter((o) => o !== k), 2);
+    return qvr4Ask(rng, { story, prompt: `What did ${he} do to get help?`, answer: QVR4_HELP[k], key: `qvr4 help ${story}`, explain: `${{ again: 'Going back over the same words', look: 'The drawing', know: 'Something already known', ask: 'Wondering out loud' }[k]} helped. ${{ again: 'The words are still there.', look: 'Then the letters have to agree with it.', know: 'What you know can help you understand.', ask: 'A good question tells you what to look for.' }[k]}`, wrong: wrong.map((o) => [QVR4_HELP[o], QVR4_HELP[o], QVR4_HELP_WHY[o]]) });
+  },
+  // Who are the characters? One answer leaves somebody out, and one takes in a thing.
+  'qvr4-hap-who': (rng) => {
+    const x = pick(rng, QVR4_TALES); const [a, b] = rng() < 0.5 ? [x.who, x.and] : [x.and, x.who]; const only = b === x.who ? x.and : x.who;
+    return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: 'Who are the characters?', answer: capFirst(`${a} and ${b}`), key: `qvr4 tale ${x.who} ${x.at}`, explain: `The story happens to ${x.who} and ${x.and}, so they are its characters.`, wrong: [[capFirst(`${a} and ${x.thing}`), 'That answer', `has ${x.thing} in it, and that is a thing, not a person or an animal.`], [`Only ${only}`, 'That answer', 'leaves out somebody who was there in the story, too.']] });
+  },
+  // Where and when? The place is said, and the time is only in a clue. One wrong answer has the wrong place, and one the wrong time.
+  'qvr4-hap-where': (rng) => {
+    const x = pick(rng, QVR4_TALES); const say = (p, t) => capFirst(`${p}, ${t}`);
+    return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: 'Where and when does it happen?', answer: say(x.at, x.t), key: `qvr4 tale ${x.who} ${x.at}`, explain: `The story says they were ${x.at}. ${x.clue}, so it was ${qvr4When(x.t)}.`, wrong: [[say(x.off, x.t), 'That answer', 'has the right time, but the story names another place.'], [say(x.at, x.late), 'That answer', 'has the right place, but the story has a clue for another time.']] });
+  },
+  // First or last, in a story told out of order by before and after. The part heard first is never the answer to first.
+  'qvr4-hap-order': (rng) => {
+    const [text, parts] = pick(rng, QVR4_TWIST); const first = rng() < 0.5; const i = first ? 0 : 2;
+    return qvr4Ask(rng, { story: `Listen. ${text}`, prompt: first ? 'What happened first?' : 'What happened last?', answer: parts[i], key: `qvr4 twist ${parts[0]}`, explain: `${parts[0]}. Then ${parts[1][0].toLowerCase()}${parts[1].slice(1)}. Last, ${parts[2][0].toLowerCase()}${parts[2].slice(1)}.`, wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [parts[j], 'That part', first ? 'happened later. Something else came before it.' : 'happened sooner. Something else came after it.']) });
+  },
+  // A retelling, in other words: just right, a part missing, out of order, or a part made up.
+  'qvr4-hap-retell': (rng) => {
+    const x = pick(rng, QVR4_TALES); const how = pick(rng, Object.keys(QVR4_RETOLD)); const wrong = qvr4Some(rng, Object.keys(QVR4_RETOLD).filter((o) => o !== how && QVR4_RETOLD_WHY[o][how]), 2);
+    return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)} Now somebody retells it. ${qvr4Retold(x, how)}`, prompt: 'How is the retelling?', answer: QVR4_RETOLD[how], key: `qvr4 tale ${x.who} ${x.at}`, explain: { right: 'The words are new, and what happened is the same. That is a good retelling.', missing: `Nobody told us that ${x.again[1]}.`, order: `In the story, ${x.again[0]} before ${x.again[1]}.`, made: `The story never says ${x.made}.` }[how], wrong: wrong.map((o) => [QVR4_RETOLD[o], QVR4_RETOLD[o], QVR4_RETOLD_WHY[o][how]]) });
+  },
+  // Which part of the story tells you? For the time, and for one thing the story shows and never says.
+  'qvr4-hap-proof': (rng) => {
+    const x = pick(rng, QVR4_TALES); const time = rng() < 0.5; const [what, at] = time ? [`it was ${qvr4When(x.t)}`, null] : x.shows; const answer = time ? x.clue : x.says[at]; const wrong = qvr4Some(rng, x.says.filter((s, i) => i !== (time ? x.hint : at)), 2);
+    return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: `Which part tells you that ${what}?`, answer, key: `qvr4 tale ${x.who} ${x.at}`, explain: `${answer}. That is how we know that ${what}.`, wrong: wrong.map((s) => [s, 'That part', `is in the story, but it does not show that ${what}.`]) });
+  },
+});
+
 // Four sounds in a word (pass QR). Each picture word with two printed words near it: the word with a letter lost, wherever that makes a plain
 // word, and one with four letters too, so neither the longest word nor the shortest is always right.
 const QR5_FOUR = { frog: ['fog', 'flag'], clip: ['lip', 'clap'], drop: ['dot', 'drip'], flag: ['bag', 'flat'], drum: ['dug', 'drop'], crab: ['cab', 'crib'], sled: ['led', 'slid'], twig: ['wig', 'twin'],
@@ -86364,6 +86593,7 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
   'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh',   // pass QV (engineer r1): grade 1's, a word's sounds said in a run
+  'fix-it-as-you-read',   // pass QV (engineer r4): a line sounds a word out, and a reason names a sound
   'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss
   'little-word-at-the-end', 'wait-for-the-last-sound'];   // pass QR (engineer L9): a word's sounds said in a run
 export function oneBreathGenerators() { return ONE_BREATH_LESSONS.flatMap((id) => { const m = getModule(id); return m ? m.generators : []; }); }

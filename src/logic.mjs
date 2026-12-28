@@ -67097,13 +67097,13 @@ const qve7Side = (t) => { const m = /^(q|\d+)(?:([pm])(q|\d+))?$/.exec(t); const
   const value = a === null || b === null ? null : b === undefined ? a : m[2] === 'p' ? a + b : a - b; return { a, b, op: m[2], value, label: `${a ?? '?'}${m[2] ? ` ${QVE7_OPS[m[2]]} ${b ?? '?'}` : ''}` }; };
 // Where the parts of the four pictures sit. The side of a balance with more goes down; held, or while a number hides, it sits level.
 function qve7Look(look, parts, out) {
-  if (look === 'tip') { const S = 18; const held = parts[2] === 'held'; const two = parts.slice(0, 2).map(qve7Side); const lean = held || two.some((d) => d.value === null) ? 0 : Math.sign(two[0].value - two[1].value); out.h = 166;
+  if (look === 'tip') { const S = 18; const held = parts[2] === 'held'; const two = parts.slice(0, 2).map(qve7Side); const lean = held || two.some((d) => d.value === null) ? 0 : Math.sign(two[0].value - two[1].value); out.h = 168;
     const ys = [80 + lean * 18, 80 - lean * 18]; const pile = (n, cols, x, foot, tone, off = 0) => { for (let i = 0; i < n; i++) out.blocks.push({ x: x + (i % cols) * S, y: foot - (Math.floor(i / cols) + 1) * S, s: S - 1, tone, ghost: i >= n - off }); };
     two.forEach((d, i) => { const cx = i ? 282 : 82; const foot = ys[i]; const bag = (x) => { out.plates.push({ x, y: foot - 44, w: 44, h: 44, kind: 'bag' }); out.texts.push({ x: x + 22, y: foot - 12, size: 30, text: '?' }); };
       if (d.op === 'p') { if (d.a === null) bag(cx - 58); else pile(d.a, 3, cx - 62, foot, 'g'); if (d.b === null) bag(cx + 14); else pile(d.b, 3, cx + 8, foot, 'o'); }
       else if (d.a === null) bag(cx - 22); else pile(d.a, 5, cx - 45, foot, 'g', d.op === 'm' ? d.b || 0 : 0);
-      out.plates.push({ x: cx - 70, y: foot, w: 140, h: 7, kind: 'plate' }); if (held) out.plates.push({ x: cx - 24, y: foot + 7, w: 48, h: 41, kind: 'brick' }); out.texts.push({ x: cx, y: 158, size: 28, text: d.label }); });
-    out.beam = { y1: ys[0] + 7, y2: ys[1] + 7, foot: 128 }; }
+      out.plates.push({ x: cx - 70, y: foot, w: 140, h: 7, kind: 'plate' }); out.plates.push(held ? { x: cx - 24, y: foot + 7, w: 48, h: 45, kind: 'brick' } : { x: cx - 5, y: foot + 7, w: 10, h: 14, kind: 'post' }); out.texts.push({ x: cx, y: 161, size: 28, text: d.label }); });
+    out.beam = { y1: ys[0] + 21, y2: ys[1] + 21, top: 101, foot: 132 }; }
   // A bar cut into as many boxes as the whole, and under it the same length cut in two. A hidden one is an empty dashed bar with a question mark.
   if (look === 'parts') { const U = 18; const [a, b] = parts.slice(0, 2).map((p) => Number(p.replace('q', ''))); const x0 = (QVE1_WIDE - (a + b) * U) / 2; out.h = 122;
     const bar = (n, x, y, tone, hides, up) => { if (hides) out.plates.push({ x: x + 1, y, w: n * U - 3, h: U + 8, kind: 'gone' }); else for (let i = 0; i < n; i++) out.blocks.push({ x: x + i * U, y: y + 4, s: U - 1, tone, ghost: false }); out.texts.push({ x: x + (n * U) / 2, y: hides ? y + 22 : up ? y - 4 : y + U + 26, size: 24, text: hides ? '?' : String(n) }); };

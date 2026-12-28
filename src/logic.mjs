@@ -90982,6 +90982,88 @@ export const WONDER = [
     closing: 'What did you find out this week? Who did you show, or will you keep it?',
   },
   // End of pass QU (writer WR3), Wonder questions.
+  // Pass QV (writer WG): three Wonder questions of grade 1, one for Stories and Books and two for Talking and Listening.
+  // plays (stories-1), where a play has no teller and a teddy can watch: is a play with nobody watching still a play? Each voice
+  // has its own point: the scientist did his show both ways and found that a watcher changed it; the artist danced for the coats in
+  // the hall, her mom in the kitchen, and kept it as a secret of her own; the grandparent's grandmother sang to an empty kitchen,
+  // and she believes a song is always heard; the skeptic tests his grandpa's a play is meant for somebody on a sandwich and a letter.
+  {
+    id: 'w-early-play-with-nobody-watching',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['stories-1'],
+    answerMode: 'pick',
+    prompt: 'You put on a play in your room, and nobody is there to watch. Is it still a play?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I did my puppet show for nobody, and then for Dad. With Dad, I talked louder and slower. Technically, the watcher changed the show.' },
+      { voice: 'An artist says', says: 'I danced in the hall for the coats on their hooks. Mom was cooking. It felt like a secret, and I loved it.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother sang while she kneaded bread, alone in her kitchen. I believe a song is always heard. I am thankful I listened.' },
+      { voice: 'A skeptic says', says: 'My big brother said it was only playing. Grandpa said a play is for somebody. I think mine was for later. Maybe.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I had a puppet show about a wolf and a goose, and one rainy afternoon I gave it to an empty room. Afterward I wondered if it had counted. So I tried it two ways, the way I tried everything. First I did the whole show again with nobody watching. After supper I did it once more, with my dad in the big chair. With nobody there, I mumbled, and I skipped the part about the bridge. With my dad there, I spoke up and waited for him to laugh. Technically, the words were the same both times. But the show was not the same show. I decided that a watcher is one of the parts of a play.' },
+      { voice: 'An artist', says: 'Our front hall had a row of coats on hooks, and for a while they were my audience. My mom was busy in the kitchen, and I could hear her spoon in the pot. I put on my yellow rain hat and danced the whole story of a lost duck. The long gray coat looked like a tall man leaning in to see. The red scarf looked like somebody clapping. Nobody real was watching me at all. It still felt like a play to me, a small and secret one. I remember how the floor shook under my feet. I think the best part was that it belonged only to me.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother sang while she kneaded her bread, early, before the house was awake. She did not sing for me, because she thought that I was still asleep. I used to sit in the hall and listen through the door. One morning I asked her who the songs were for, since the kitchen was empty. She laughed and said that an empty kitchen is never quite empty. I believe that she was right about that. I believe that a song given with a whole heart is always heard. She never once sang to be clapped for. I am thankful that I heard her all the same, and I still hum those songs.' },
+      { voice: 'A skeptic', says: 'I made up a play with my trucks on my grandpa\'s porch, a long one about a rescue. My big brother walked by and said that it was not a play at all. He said that it was only playing, since nobody was watching. I asked my grandpa what the difference was. He rubbed his chin and said that a play is meant for somebody. So I tested that idea on other things. A sandwich that nobody eats is still a sandwich. But a letter that nobody reads may not be much of a letter. I think my play was meant for somebody who had not come yet. I could be wrong about that, and I still wonder.' },
+    ],
+    closing: 'If you made up a play, who would you want to watch it?',
+  },
+  // add-to-the-talk (speech-1), where you do not have to agree with everybody: if two friends agree about everything, is there anything
+  // left to talk about? The scientist timed a talk that ran out in four minutes and one about fog that did not (fog is a cloud that
+  // touches the ground, as he found out later); the artist's all-purple picture woke up with one orange door; the grandparent's
+  // grandmother and her sister never agreed about the salt, the child in her chair at the table, well back from the stove; the
+  // skeptic's grandpa said yes to everything, and he could not tell what his grandpa thought.
+  {
+    id: 'w-early-agree-about-everything',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['speech-1'],
+    answerMode: 'pick',
+    prompt: 'You and a friend agree about everything. Is there anything left to talk about?',
+    options: ['Yes, lots', 'Not much', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'In Dad\'s car, my cousin and I agreed about everything. I timed us. Technically, we ran out of talk in four minutes.' },
+      { voice: 'An artist says', says: 'My friend and I loved purple, so our whole picture was purple. Mom called it sleepy. My friend added orange, and it woke up.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother and her sister never agreed about salt in the soup. They loved each other all their lives. I believe love has room.' },
+      { voice: 'A skeptic says', says: 'One day Grandpa said yes to everything I said. It was no fun! I think I could not tell what he really thought.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My cousin and I liked all the same things, and one day we rode to the lake in the back of my dad\'s car. We agreed that dogs were the best animal. We agreed that green was the best color. I was timing us on my dad\'s old watch, because I timed everything that summer. Technically, we ran out of things to say in four minutes. Then my cousin said that fog is a cloud, and I said that it is not. We talked about fog for the rest of the ride. My cousin was right, as I found out later. I learned more about fog that day than about dogs or green.' },
+      { voice: 'An artist', says: 'My best friend and I both loved purple more than any other color. One afternoon my mom gave us a big paper to share, and we painted all of it purple. We made purple hills, a purple sky and a purple house. When it was dry, my mom said that it looked a little sleepy. I thought so too, and I could not say why. Then my friend got mad and painted an orange door on the house. I did not like it at first. But the orange made every bit of the purple look brighter. I think a picture needs one color that does not agree with the rest.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother and her sister cooked together every Sunday, and they never once agreed about the salt. One said that the soup wanted a pinch more. The other said that it had plenty already. They went on like that over the pot for as long as I knew them. From my chair at the table, I waited for one of them to win. Nobody ever did, and nobody was ever angry. They only laughed and tasted the soup again. I believe that love has room in it for two minds. I am thankful for both of those women, and for a soup that was a little different every week.' },
+      { voice: 'A skeptic', says: 'One afternoon my grandpa played a trick on me, and he agreed with everything I said. I said that trucks were better than trains, and he said yes. I said that it would snow in July, and he said yes to that too. At first it felt fine to be right about everything. Then it stopped being any fun at all. I could not tell what he really thought about anything. So I think that agreeing is nice, but it does not tell you very much. I asked him to argue with me again, and he did. I am still not sure how much agreeing is too much.' },
+    ],
+    closing: 'What is one thing you and a friend do not agree about? Is it fun to talk about?',
+  },
+  // meet-and-tell (speech-1), where feelings have names of their own: is there a feeling that has no name yet? A question about
+  // feelings, for the count of early ones. The scientist's list had eleven names (happy, sad, mad, scared, shy, proud, lonely,
+  // nervous, sleepy, silly and brave) and a twelfth feeling; the artist found the colors of waking from a nap, and no word; the
+  // grandparent's grandmother hummed at the window when words ran out; the skeptic and his grandpa looked in a dictionary for the
+  // feeling of a stair that is not there, and found surprised and startled, neither quite right.
+  {
+    id: 'w-early-feeling-with-no-name',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['speech-1'],
+    answerMode: 'pick',
+    prompt: 'Nervous, proud and lonely are names for feelings. Is there a feeling that has no name yet?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Mom and I wrote down every feeling name we knew. Eleven! Then summer ended, and I felt glad and sad. Technically, that made twelve.' },
+      { voice: 'An artist says', says: 'Waking up from a nap felt gray, then yellow. I had no word for it. Mom gave me paint, and I found its colors.' },
+      { voice: 'A grandparent of faith says', says: 'When words ran out, my grandmother hummed at the window. I believe some feelings are prayers with no words. I am thankful for them.' },
+      { voice: 'A skeptic says', says: 'Grandpa said every feeling has a name. What about stepping on a stair that is not there? I think that name is still coming.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One winter my mom and I made a list of every feeling name we knew. We wrote happy, sad, mad, scared, shy, proud, lonely, nervous, sleepy, silly and brave. That made eleven names, and I thought that the list was finished. Then the last day of summer came, months later. I was glad about school and sad about the lake, both at the same moment. I looked all the way down my list, and that feeling was not on it. Technically, I had eleven names and at least twelve feelings. My mom said that I could name the new one myself. I called it the last day feeling, and I still do.' },
+      { voice: 'An artist', says: 'There is a feeling I get when I wake up from a nap and do not know what time it is. When I was small, it came nearly every afternoon. The room looked gray and strange, and then, bit by bit, it turned back into my room. I tried to tell my mom about it, and I could not find the word. So she gave me my paints and asked me to show her. I painted a gray page with one yellow corner growing in. My mom looked at it and said that she knew that feeling too. I never did find a word for it. I only found its colors.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a word for nearly everything, and she used them well. But some evenings she stood at the kitchen window and only hummed. I asked her once what she was feeling. She said that she did not know its name, and that it did not need one. She said that it was something like missing and something like thanks, both together. I believe that some feelings are prayers with no words in them. I believe that they are heard all the same. I am thankful that she let me stand beside her and hum along. I still do not know the name of that feeling, and I still know it well.' },
+      { voice: 'A skeptic', says: 'My grandpa told me that every feeling has a name, if you look hard enough. I was not so sure, so I picked a hard one to test him. It was the feeling of stepping on a stair that is not there. Your foot comes down, and your tummy jumps, and then it is over. We looked through his big dictionary together for a whole evening. We found surprised, and we found startled, and neither one was quite right. My grandpa said that maybe its name was still on the way. I think somebody has to make each name up, sometime. I hold that idea loosely, but nobody has shown me that name yet.' },
+    ],
+    closing: 'Think of a feeling that is hard to name. What would you call it?',
+  },
+  // End of pass QV (writer WG), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

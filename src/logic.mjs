@@ -67046,7 +67046,7 @@ export const QVR8_GO = { up: ['down', 'up the hill', 'hill'], down: ['up', 'down
 // An answer read first, and the asking word it tells: [question, answer]. Only one of the words offered can ask it.
 const QVR8_ASK = { When: ['___ can we go? At six.', '___ do you get up? At ten.', '___ did it rain? Last night.', '___ is my nap? At one.', '___ was the game? On a hot day.', '___ did he call you? At six.', '___ will you be back? At ten.'], Which: ['___ hat is my hat? The red one.', '___ cup do you like? The big one.', '___ sock is wet? This one.', '___ dog is his? That one.', '___ way do we go? Up the hill.', '___ bus is our bus? The long one.'],
   How: ['___ did you get there? By bus.', '___ can I get this lid off? Twist it.', '___ did the frog get out? With a big hop.', '___ do we get there? By train.', '___ do you make it wet? With water.', '___ can he find the path? With a map.'], Who: ['___ has the cup? My mom.', '___ did that? My dog.', '___ is at the gate? A man.', '___ made this? Dad did.', '___ will go first? I will.'] };
-const QVR8_ASKS = { When: 'asks for a time, and the answer does not tell a time.', Which: 'asks you to pick one, and the answer picks nothing.', How: 'asks the way to do something, and the answer tells no way.', Who: 'asks for a person or an animal, and the answer does not name one.' };
+const QVR8_ASKS = { When: 'asks for a time, and the answer does not tell a time.', Which: 'asks you to pick one, and the answer picks nothing.', How: 'asks the way to do something, and the answer tells no way.', Who: 'asks for a person or an animal, and the answer names none.' };
 Object.assign(GENERATORS, {
   'qvr8-one-find': (rng) => qvr8Says(rng, 'quick-words-1'),
   'qvr8-one-gap': (rng) => qvr8Gap(rng, QVR8_ONE_GAPS),
@@ -67175,7 +67175,7 @@ const qvr9EndWhy = (p, w, k) => { const { e, long, other } = qvr9Fam(w); const s
 const QVR9_PLACE = { ai: ['paint', 'chain', 'mail', 'sail', 'wait', 'brain'], ay: ['play', 'day', 'way', 'say', 'stay', 'may'], oi: ['coin', 'soil', 'boil', 'point', 'join', 'foil'], oy: ['boy', 'toy', 'joy', 'soy'] };
 const QVR9_TWIN = { ai: 'ay', ay: 'ai', oi: 'oy', oy: 'oi' }; const QVR9_OTHER = { ai: ['oi', 'oy'], ay: ['oy', 'oi'], oi: ['ai', 'ay'], oy: ['ay', 'ai'] };
 const qvr9TeamSay = (t) => (/^o/.test(t) ? 'the sound inside coin' : 'the name of the letter A');
-const qvr9PlaceWhy = (o, t, w) => { const end = QVR9_ENDTEAM.has(t); const say = (x) => (o === QVR9_TWIN[t] ? (end ? 'can say that sound, but they almost never end a word.' : 'can say that sound, but they mostly wait for the end of a word.') : `say ${qvr9TeamSay(o)}, and ${x} does not have that.`); return { name: qvr9Cap(o), why: say(w), printedWhy: say('the word') }; };
+const qvr9PlaceWhy = (o, t, w) => { const end = QVR9_ENDTEAM.has(t); const say = (x) => (o === QVR9_TWIN[t] ? (end ? 'can say that sound, but they almost never end a word.' : 'can say that, but they mostly wait for the end of a word.') : `say ${qvr9TeamSay(o)}, and ${x} does not have that.`); return { name: qvr9Cap(o), why: say(w), printedWhy: say('the word') }; };
 const QVR9_ENDTEAM = new Set(['ay', 'oy']);
 // Three spellings of a word: the right one; the same sound spelled the other way; and one that ends with, or has, another sound.
 const QVR9_WRITE = ['duck', 'sock', 'clock', 'milk', 'mask', 'desk', 'patch', 'hatch', 'bench', 'peach', 'bell', 'hill', 'doll', 'nail', 'tail', 'seal', 'cliff', 'leaf', 'loaf', 'rain', 'train', 'tray', 'hay'];

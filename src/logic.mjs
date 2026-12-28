@@ -21344,7 +21344,7 @@ function GRADE1_SHAPES_MODULES() { return [
       script: [
         { say: 'Two friends share a pizza in equal parts, so they cut it in halves, and each friend gets one half.', show: { kind: 'geo', show: 'kids.2+part.pizza.half.0' } },
         { say: 'Now four friends share a pizza just like it. They cut it in fourths, and each friend gets one fourth.', show: { kind: 'geo', show: 'kids.4+part.pizza.cross.0' } },
-        { say: 'Look at one part from each pizza. Which is bigger, one half or one fourth of it? One half is bigger!', show: { kind: 'geo', show: 'piece.pizza.half+piece.pizza.cross' } },
+        { say: 'Look at one part from each pizza. Which is bigger, one half or one fourth of it? It is one half!', show: { kind: 'geo', show: 'piece.pizza.half+piece.pizza.cross' } },
         { say: 'That may sound funny, because four is more than two. But the four tells how many parts the pizza has. More parts means smaller parts.', show: { kind: 'geo', show: 'part.pizza.half.1+part.pizza.cross.1' } },
         { say: 'Watch one part of this brownie as we cut two parts, then three, then four. Each time there are more parts, and the part gets smaller.', show: { kind: 'geo', show: 'part.brownie.half.1+part.brownie.three.1+part.brownie.strips.1' } },
         { say: 'Friends share one sandwich in equal parts. When does each friend get the biggest part? When only two friends share it, because fewer parts means bigger parts.', show: { kind: 'geo', show: 'kids.2+kids.3+kids.4' } },
@@ -22125,7 +22125,7 @@ function GRADE1_READING_MODULES() { return [
       paragraphs: ['Everybody reads a word wrong sometimes. Good readers catch it. When a line makes no sense, stop, go back, and look at every letter.', 'A word has to pass two tests. Do the letters fit? Does it make sense? A word that passes only one of them is not the word on the page.', 'When you are still stuck, there are four ways to get help. Read it again. Look at the picture, and then check the letters. Think of real life. Ask a question.'],
       keyIdea: 'A word has to pass two tests. The letters fit, and it makes sense. If it does not, stop, go back and fix it.',
       pictures: [{ serial: 'P486', alt: 'A boy with short straight black hair and light tan skin in an orange sweater sitting at a table with a finger on the page of an open book and a puzzled smile, a small toy ship beside the book', step: 0 }],
-      example: { kind: 'letters', text: 'bed bad', caption: 'One letter can change what a line means, so look at every letter.' },
+      example: { kind: 'letters', text: 'bed bad', caption: 'This says bed, and this says bad. One letter can change what a line means, so look at every letter.' },
       script: [
         { say: 'Everybody reads a word wrong sometimes, even in an easy book. Good readers catch it, and they fix it!', show: { kind: 'icon', name: 'book' } },
         { say: 'This line says, The pup sat on my lap. What if you read, The pup sat on my lip? That makes no sense. Stop!', show: { kind: 'print', text: 'The pup sat on my lap.' } },
@@ -63305,7 +63305,7 @@ const QVR3_ENDINGS = [
   ['Busy bees buzz by a...', 'buh', ['boat', 'bed'], ['tree', 'house', 'fan']], ['Cool cats carry a...', 'cuh', ['cake', 'key', 'cup'], ['hat', 'spoon', 'fish']], ['Silly seals sing to the...', 'sss', ['sun', 'snail'], ['fish', 'moon', 'lamp']],
   ['Funny fish follow a...', 'fff', ['frog', 'fan'], ['duck', 'boat', 'moon']], ['My mom makes a...', 'mmm', ['map', 'moon'], ['cake', 'hat', 'kite']], ['Tiny turtles take a...', 'tuh', ['tent', 'tub'], ['cake', 'book', 'lamp']],
   ['Dizzy ducks dance by the...', 'duh', ['door', 'desk'], ['sock', 'lamp', 'house']], ['Happy hens hide a...', 'huh', ['hat', 'house'], ['sun', 'sock', 'key']], ['Little lambs like the...', 'lll', ['lake', 'lamp'], ['cake', 'bird', 'sock']],
-  ['Red rabbits run to the...', 'rrr', ['rug', 'rock'], ['sun', 'hill', 'tent']], ['Pretty pigs paint a...', 'puh', ['pan', 'pencil'], ['wig', 'star', 'fish']], ['Goofy goats get a...', 'guh', ['globe', 'glass'], ['boat', 'net', 'star']],
+  ['Red rabbits run to the...', 'rrr', ['rug', 'rock'], ['sun', 'bed', 'tent']], ['Pretty pigs paint a...', 'puh', ['pan', 'pencil'], ['wig', 'star', 'fish']], ['Goofy goats get a...', 'guh', ['globe', 'glass'], ['boat', 'net', 'star']],
   ['Nice newts need a...', 'nnn', ['net', 'nest'], ['bed', 'sun', 'cup']], ['Wet worms want a...', 'wuh', ['wig', 'web'], ['net', 'sock', 'cake']],
 ];
 Object.assign(GENERATORS, {
@@ -69946,7 +69946,7 @@ Object.assign(GENERATORS, {
     const line = (h, b, kind) => { const p = kind === 'plus' ? (rng() < 0.5 ? [h, '+', b, '=', h + b] : [b, '+', h, '=', h + b]) : kind === 'went' ? [h + b, '−', h, '=', b] : [h, '−', b, '=', h - b]; const at = kind === 'plus' ? (p[0] === h && !(p[2] === h) ? 0 : 2) : kind === 'went' ? 2 : 0; return { ...qve7Hide(p, at), h, sees: p.filter((q, i) => i !== at && typeof q === 'number') }; };
     const any = (h) => { const kind = pick(rng, h > 3 ? ['plus', 'plus', 'went', 'start'] : ['plus', 'plus', 'went']); return line(h, kind === 'start' ? randInt(rng, 1, h - 1) : randInt(rng, 2, 9), kind); };
     const other = pick(rng, oe1Range(2, 9).filter((k) => k !== x)); const three = [rng() < 0.25 ? line(x, x, pick(rng, ['plus', 'went'])) : any(x), line(other, x, pick(rng, ['plus', 'went'])), any(x + pick(rng, x > 2 ? [-1, 1] : [1]))]; if (new Set(three.map((t) => t.text)).size < 3) continue; const by = Object.fromEntries(three.map((t) => [t.text, t]));
-    return qve7Ask(rng, { prompt: `In which one is the hidden number ${x}?`, answer: three[0].text, others: [three[1].text, three[2].text], about: [`holds ${x}`], explain: `Put ${qve2An(x)} ${x} in, and ${three[0].fill(x)}. Both sides are the same.`, note: (t) => (by[t].sees.includes(x) && by[t].h !== x ? `has ${qve2An(x)} ${x} you can see. The one that hides is ${by[t].h}.` : `hides ${qve2An(by[t].h)} ${by[t].h}, because ${by[t].fill(by[t].h)}.`) }); } },
+    return qve7Ask(rng, { prompt: `In which one is the hidden number ${x}?`, answer: three[0].text, others: [three[1].text, three[2].text], about: [`holds ${x}`], explain: `Put ${qve2An(x)} ${x} in, and ${three[0].fill(x)}. Both sides are the same.`, who: () => 'That one', note: (t) => (by[t].sees.includes(x) && by[t].h !== x ? `has ${qve2An(x)} ${x} you can see. The one that hides is ${by[t].h}, because ${by[t].fill(by[t].h)}.` : `hides ${qve2An(by[t].h)} ${by[t].h}, because ${by[t].fill(by[t].h)}.`) }); } },
   // The hidden number: which one tells you what it is? Putting back for a hidden start, half the time, and taking away for a hidden part.
   'qve7-find-it': (rng) => { for (;;) { const a = randInt(rng, 2, 9); const b = randInt(rng, 2, 9); const n = a + b; if (n < 7 || a === b) continue; const kind = pick(rng, ['start', 'start', 'plus', 'went']); const h = kind === 'start' ? qve7Hide([n, '−', b, '=', a], 0) : kind === 'went' ? qve7Hide([n, '−', a, '=', b], 2) : rng() < 0.5 ? qve7Hide([a, '+', b, '=', n], 0) : qve7Hide([b, '+', a, '=', n], 2);
     const up = kind === 'start'; if (up && a < b) continue; const right = up ? `${a} + ${b}` : `${n} − ${b}`; const turned = up ? `${a} − ${b}` : `${n} + ${b}`; const off = b + pick(rng, b > 2 && !up ? [-1, 1] : b + 1 === a ? [2] : [1]); const near = up ? `${a} + ${off}` : `${n} − ${off}`;
@@ -88339,6 +88339,9 @@ export function buildAttempt(moduleId, seed, passedIds, options = {}) {
     // lessons' triple doses, and changes no round of one dose. The rules test holds the yes or no banks' blind reads in a triple dose.
     if (q.type !== 'trace' && echoes(q, core)) for (const g of banks) { if (g === order[i % order.length] || isTraceBank(g)) continue; const alt = fresh(g, core); if (!same(alt, core) && !echoes(alt, core) && (mixed || (Array.isArray(alt.aboutWords) && alt.aboutWords.length > 0) || (Array.isArray(alt.asksFirstOf) && alt.asksFirstOf.length > 0))) { q = alt; break; } }
     if (same(q, core)) break;
+    // Two banks can trace one word, a letter of cat left out and then the whole of cat (Three-letter words' tracing, pass QV): the second
+    // is a new question, but the child would write the word just written, so it is drawn again, up to forty times, for another word.
+    if (q.type === 'trace') { const last = [...core].reverse().find((c) => c.type === 'trace'); for (let t = 0; t < 40 && last && last.answer === q.answer && questionKey(last) !== questionKey(q); t++) { const alt = moduleQuestion(q.genId, randInt(rng, 1, 2147483646), mod.id); if (!taken(alt, pool(alt, core))) q = alt; } }
     if (q.type === 'trace' && taken(q, core.slice(setStart))) setStart = core.length;   // a trace that comes again begins the next set
     core.push(q);
   }

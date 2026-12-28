@@ -17463,6 +17463,7 @@ export const COLOR_PAGES = {
   'same-end-same-start': ['D504', 'A bear and a bee sitting on a log by a lake, a big cake with four candles on a tree stump in front of them, a striped ball in the grass and a kite in the sky, drawn as an outline to color'],
   'blends-both-ends': ['D505', 'A frog in a striped vest sitting on a raft on a pond, a crab on a tree stump at the edge, tall grass around it, a wrapped gift with a big bow beside the stump, and a round blimp floating in the sky'],
   'ck-ng-wh': ['D506', 'A king with a tall crown on a swing under a tree, a duck riding on the roof of a toy truck beside him, a sock hanging on a branch, a big rock and a stack of four bricks'],
+  'greater-and-less-signs': ['D526', 'A scarecrow with both arms open wide toward a tall pile of pumpkins, one small pumpkin behind its back, a crow on the fence and a barn with a round window'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

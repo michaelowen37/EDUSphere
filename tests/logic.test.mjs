@@ -21090,7 +21090,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     ok('a pass opens the next writing module', L.moduleStatuses(L.deriveProgress([sent, met]), ['writing-4']).find((x) => x.id === 'opinion-paragraph').status === 'available');
     ok('the module story tells the writing record', L.moduleStory('x', [sent, met], 'topic-sentences').includes('marked as meeting the bar')); }
   { const oq = L.generateQuestion('ord-life-cycle', 5); const life = oq.explain;   // the bank of numbers it read went in pass QV, with grade 1's old comparing lesson
-    ok('an order question is judged as a sequence', L.checkAnswer(oq, oq.answer) && !L.checkAnswer(oq, oq.items.join(' | ')) && oq.answer.split(' | ').every((x, i, a) => i === 0 || life.indexOf(x) > life.indexOf(a[i - 1]))); }
+    ok('an order question is judged as a sequence', L.checkAnswer(oq, oq.answer) && !L.checkAnswer(oq, oq.items.join(' | ')) && life.endsWith(` ${oq.answer.split(' | ').join(', then ')}.`)); }
   // Placement check
   { ok('placement grades follow the band and skip spoken and hidden courses', JSON.stringify(L.placementGrades('Math', 'middle')) === '["6","7","8"]' && JSON.stringify(L.placementGrades('Reading', 'elementary')) === '["3","4","5"]' && JSON.stringify(L.placementGrades('Math', 'early')) === '["2"]');
     const probe = L.buildPlacementProbe('Math', '6', 11);

@@ -14923,7 +14923,7 @@ STORIES['plays'] = {
     'Just tell Grandma it is night, whispered Nefeli. Oswald shook his head. He thought about what night was like at their house.',
     'I know, said Oswald. We can show it! He gave a huge yawn and rubbed his eyes. Next he tiptoed across the rug. Nefeli lay down and snored a bear\'s snore.',
     'Oh my, it is the middle of the night, said Grandma. Oswald grinned under his bear ears, because nobody had told her so. The moon turned up at bedtime, stuck to the bottom of Grandma\'s slipper.',
-    'In a play, nobody tells you the story. So the actors show it, and now everybody can see it.',
+    'In most plays, nobody tells you the story. So the actors show it, and now everybody can see it.',
   ],
   audio: [
     '[cheerful] Oswald and his little sister Nefeli had a play ready for Grandma. [calmly] It was about two bears at night, so a paper moon was taped to the bookcase.',
@@ -14932,7 +14932,7 @@ STORIES['plays'] = {
     '[in a tiny, growly voice] Just tell Grandma it is night, whispered Nefeli. [calmly] Oswald shook his head. [pause] [curious] He thought about what night was like at their house.',
     '[in a quick, bright voice] I know, said Oswald. We can show it! [calmly] He gave a huge yawn and rubbed his eyes. [softly] Next he tiptoed across the rug. Nefeli lay down and snored a bear\'s snore.',
     '[in a soft, crackly voice] Oh my, it is the middle of the night, said Grandma. [warmly] Oswald grinned under his bear ears, because nobody had told her so. [amused] The moon turned up at bedtime, stuck to the bottom of Grandma\'s slipper.',
-    '[slowly, warmly] In a play, nobody tells you the story. So the actors show it, and now everybody can see it.',
+    '[slowly, warmly] In most plays, nobody tells you the story. So the actors show it, and now everybody can see it.',
   ],
 };
 // Wiggle, wiggle (poems, pass QV, writer WG): a girl wants a poem about her loose tooth, her brother says a poem has to rhyme, booth is the only rhyme she finds, and she brings her line back in its place; on the day the tooth comes out she changes one word. Solveig is a one-off of this story, and Tobiah is her brother.

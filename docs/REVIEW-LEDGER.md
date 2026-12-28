@@ -2,7 +2,7 @@
 
 Generated 2026-12-27 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 286 of 1916 items; first pass only (accuracy, punctuation, audio tags): 0 (916 modules with their lessons, stories and question banks, 107 long stories, 4 next long stories, 162 games and 590 Wonder questions). Colons today: 2183 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 286 of 1916 items; first pass only (accuracy, punctuation, audio tags): 0 (916 modules with their lessons, stories and question banks, 109 long stories, 4 next long stories, 162 games and 590 Wonder questions). Colons today: 2183 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -938,8 +938,8 @@ Reviewed to the full standard so far: 286 of 1916 items; first pass only (accura
 | no | K | Taking care of me | none yet (program item L1 in docs/EARMARKS.md) | |
 | yes (QQ, new: The judge's helpers, Counting's first long story (L1, at Mikey's answer to Q115), at the first celebration. Mike, Chloe and Frederick help Georgette judge the children's harvest table at the town fair: a scattered table counted by making a ten first and counting on to fourteen, gold stars matched one with one until two carrots have no partner and zero stars are left in the bag, a fair start for the longest cucumber, a tall pumpkin and a small watermelon on a balance, and two stars Chloe cuts from the empty bag so the match comes out equal; written in pass QQ and still to be read through the story, flow, picture and accuracy checks.) | K | Counting | The judge's helpers (CS661) | 0 |
 | no | K | Letters | none yet (program item L1 in docs/EARMARKS.md) | |
-| no | K | Stories and True Books | none yet (program item L1 in docs/EARMARKS.md) | |
-| no | K | Say It, Draw It, Write It | none yet (program item L1 in docs/EARMARKS.md) | |
+|  | K | Stories and True Books | The book with no last page (CS667) | 0 |
+|  | K | Say It, Draw It, Write It | A book for Katarina (CS673) | 0 |
 |  | K | Tell, show, step and repeat | Mike and the robot that listened (CS373) | 0 |
 |  | K | I can listen, I can say | The circle that learned to listen (CS511) | 0 |
 |  | K | Me and my mind | The rainy day club (CS487) | 0 |

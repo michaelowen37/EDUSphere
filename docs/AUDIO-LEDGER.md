@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-27 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29784 clips, 3,544,083 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 454 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-27 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 29812 clips, 3,551,142 characters in all; the longest clip is 608 characters and the longest whole story 3,615, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 456 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 25225 | 2,528,030 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 25253 | 2,535,089 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 25478 | 2,559,730 |
+| Pre-K to grade 2 | 25506 | 2,566,789 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -105,8 +105,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 | story title | 916 |
 | story | 6376 |
 | lesson line | 21093 |
-| long story title | 107 |
-| long story | 870 |
+| long story title | 109 |
+| long story | 896 |
 | next long story title | 4 |
 | next long story | 41 |
 | game welcome | 338 |
@@ -4313,7 +4313,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S4962-1: [a crayon scratching on paper] Ingeborg drew a yard for the toy sheep. Her crayon took a long, curved walk around the big paper and stopped.
 - S4962-2: [playfully] Her little brother walked the sheep along the line. [a sheep bleating] Baa! Out it went, right off the paper.
-- S4962-3: [in a small, firm voice, sure of herself] The line is too thin, said Ingeborg. [calmly] She drew over it again, thick and dark, and it took a long time.
+- S4962-3: [in a small, firm voice, sure of herself] The sheep is hungry, said Ingeborg. [calmly] She drew a big yellow pile of hay in the yard, and it took a long time.
 - S4962-4: [a sheep bleating] Baa! The sheep walked out again. [calmly] Ingeborg frowned and put her finger on the line, and she followed it around the curve.
 - S4962-5: [pause] [surprised] Her finger slid off the end. [in a small, firm voice, surprised] There is a gap! she said. My line went for a walk and never came home.
 - S4962-6: [calmly] She set her crayon on the end and drew the line back to its start. [in a small, firm voice, proudly] Now the line closes, she said, so it makes a shape!
@@ -4355,7 +4355,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S4982-1: [warmly] Folasade was making a true page about her bicycle for her little cousin. [calmly] On the garage floor, she drew the bicycle big, right in the middle of the paper.
 - S4982-2: [calmly] Mom helped her write three words at the bottom, and they said wheel, seat and bell. [proud] Folasade held the page up for her cousin Nehal.
 - S4982-3: [in a tiny, puzzled voice] Which one is the bell? asked Nehal. [calmly] He put his finger on the seat.
-- S4982-4: [calmly] So Folasade and Mom wrote the three words again, much bigger this time. [sadly] Nehal looked at the big words, and his finger went back to the seat.
+- S4982-4: [calmly] So Folasade read the three words out loud, with her finger under each one. [in a bright, steady voice] Bell, she said. [sadly] Nehal looked hard at the word, and his finger went back to the seat.
 - S4982-5: [pause] [curious] Folasade looked from the word at the bottom to the bell at the top. They were far apart, and nothing joined them. [in a bright, steady voice] The word needs a way to get there, she said.
 - S4982-6: [delighted] She drew a line from each word to its own part. Then she read one word to Nehal, and his finger followed its line up to the bell in the drawing. [in a tiny, puzzled voice] Ding! said Nehal.
 - S4982-7: [slowly, warmly] A label names one part, and it has a line.
@@ -4427,7 +4427,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5017-2: [calmly] On the bench by the bread stall, Mom called Grandpa and held out the telephone. Yohannes wanted to tell it like a real storybook.
 - S5017-3: [in a big, grand voice] A boy lost his cap, said Yohannes. He looked everywhere, and a kind lady found it.
 - S5017-4: [in a far, crackly voice] What a story, said Grandpa. Which boy was it, and do I know him?
-- S5017-5: [in a big, grand voice] The boy lost his cap, said Yohannes, a little louder. [in a far, crackly voice] Yes, but who is he? asked Grandpa.
+- S5017-5: [in a big, grand voice] He is a boy with a red cap, said Yohannes, and his mom was there. [in a far, crackly voice] Lots of boys have caps, said Grandpa. Who is he?
 - S5017-6: [pause] [curious] Yohannes looked down at the red cap in his own two hands. [in a big, grand voice] Storybooks say he and his, said Yohannes slowly, but this one happened to me.
 - S5017-7: [in a big, grand voice] Grandpa, I lost my cap, he said. I looked everywhere! [in a far, crackly voice] Oh, it was you! said Grandpa, and he laughed for a long time.
 - S5017-8: [slowly, warmly] The word I means me. Say I and my, and you are telling about you. A storyteller says he and his.
@@ -4458,8 +4458,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5037-1: [warmly] At the laundromat, Dad folded towels at the long table. [calmly] Hildegard sat on the floor by the big washer and watched their socks go around.
 - S5037-2: [surprised] Then she saw something that Dad could not see from the table, and she ran to him. [in a high, hurried voice] The big washer! said Hildegard.
 - S5037-3: [in a calm, sleepy voice] Yes, it is a very big washer, said Dad, and he folded another towel.
-- S5037-4: [in a high, hurried voice] The big washer! said Hildegard again, as loud as she could. [calmly] Dad nodded and smiled, and he reached for the next towel.
-- S5037-5: [pause] [curious] Hildegard stopped with her mouth still open. She had said who it was, two times, and she had never said what it did.
+- S5037-4: [in a high, hurried voice] The big washer with our socks in it! said Hildegard. [calmly] Dad nodded and smiled, and he reached for the next towel.
+- S5037-5: [pause] [curious] Hildegard stopped with her mouth still open. She had said a lot about who it was, and she had never said what it did.
 - S5037-6: [in a high, hurried voice] The big washer leaks! she said. [surprised] Dad dropped the towel. A puddle was creeping across the floor toward the sock basket.
 - S5037-7: [warmly] Dad told the helper at the desk, who came with a mop. [in a calm, sleepy voice] Next time, just say leaks, said Dad. [in a high, hurried voice] No, said Hildegard. It needs both parts.
 - S5037-8: [slowly, warmly] A sentence has two parts, a part that says who and a part that says what they do.
@@ -4468,7 +4468,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5042-1: [warmly] Jarvis had drawn a whale for Grandma, who lived far away. [proud] At the post office, Mom let him hand the big envelope over the counter all by himself.
 - S5042-2: [in a kind, even voice] Tell the clerk who it is for, said Mom. [in a clear, careful voice] It is from Grandma, said Jarvis.
-- S5042-3: [surprised] The clerk smiled and slid the envelope right back across the counter to him. [calmly] Jarvis pushed it over again and said the same words, slowly this time. Back it came.
+- S5042-3: [surprised] The clerk smiled and slid the envelope right back across the counter to him. [calmly] Jarvis thought it must be upside down, so he turned it around and pushed it over again. Back it came.
 - S5042-4: [pause] [curious] Jarvis put one finger on the envelope and thought about its trip. It would start here, with him. It would end far away, at Grandma's door.
 - S5042-5: [in a clear, careful voice] From means it is going away from somebody, he said. It is going away from me! So it is from me, and it goes to Grandma.
 - S5042-6: [delighted] This time the clerk stamped the envelope with a thump and dropped it into the mail bin. [in a kind, even voice] One little word, said Mom. [in a clear, careful voice] And a whole new trip, said Jarvis.
@@ -4530,7 +4530,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### How a crab holds on (S5072, find-out-and-show)
 
 - S5072-1: [warmly] On the beach, Gudrun and her cousin Lisbet could not agree about crabs. [in a sharp, sure voice] A crab holds its food with its mouth, said Lisbet. [in a low, stubborn voice] With its legs, said Gudrun.
-- S5072-2: [calmly] They said it back and forth, louder each time, until both ran out of breath. Nobody had won.
+- S5072-2: [calmly] Lisbet said she was older, so she was right. Gudrun said she had seen more crabs, and nobody had won.
 - S5072-3: [pause] [curious] Gudrun flopped down on the sand. [in a low, stubborn voice] We keep telling, she said, and we never asked. How does a crab hold its food?
 - S5072-4: [calmly] So they looked. Aunt opened her book about the seashore, and the page showed a crab with a bit of food in its two claws.
 - S5072-5: [in a low, stubborn voice] That is one answer, said Gudrun, and I want to see it too. [gently] Aunt walked them to a tide pool, where they crouched and watched without touching. A small crab picked up a scrap with its two claws.
@@ -4866,7 +4866,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S3426-1: [playfully] Nia loved dinosaurs. She drew twenty of them, set them on a little table by the sidewalk, and waited beside her dad.
 - S3426-2: [calmly] Neighbors walked by, and they smiled at the dinosaurs. Nobody stopped, and nobody bought one.
-- S3426-3: [in a small, sunny voice, sure of herself] I will draw bigger teeth, said Nia. [calmly] She drew the biggest teeth she could, and still nobody bought a thing.
+- S3426-3: [in a small, sunny voice, sure of herself] They cannot see them lying flat, said Nia. [calmly] She stood every dinosaur up against a box, and still nobody bought a thing.
 - S3426-4: [curious] Nia watched the next neighbor closely. He was fanning his face with his hat, and the woman behind him fanned hers with a letter.
 - S3426-5: [pause] [in a small, sunny voice, surprised] They do not want what I like, said Nia. They want something for a hot day, and I should have asked them first!
 - S3426-6: [calmly] So she asked every neighbor who passed. [in a small, sunny voice, brightly] What would you buy today? [calmly] Four of them said a fan, and one said a dinosaur.

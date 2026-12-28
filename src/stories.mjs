@@ -17528,6 +17528,10 @@ export const COLOR_PAGES = {
   'say-more': ['D529', 'A wet dog shaking off water beside a round tub, drops flying everywhere, a towel over a chair and a cat hiding under it, drawn as an outline to color'],
   'my-true-story': ['D530', 'A giant snowball wearing a tall hat beside a garden gate, a small sled, two mittens on the fence and a bird on the gate, drawn as an outline to color'],
   'teach-somebody': ['D531', 'A paper crown with big jewels on a table, a roll of tape, five crayons and a sock puppet with two round eyes leaning on a jar, drawn as an outline to color'],
+  'what-i-think': ['D556', 'A goat with a cooking pot on its head for a hat trotting down a road into a little town, a duck in an apron waving from a shop door, a cart of apples, a round lamp post and hills behind, drawn as an outline to color'],
+  'thank-you-letter': ['D557', 'A bear in a scarf putting an envelope into a big round mailbox by a garden fence, a kite with a long tail in the sky, a snail on a fence post, sunflowers and a path that leads to a cottage, drawn as an outline to color'],
+  'ask-and-look': ['D562', 'A fox in a checked cap looking at a snail on a leaf through a round magnifying glass, an owl reading a big open book on a branch above, a pond with lily pads and a frog beside them, drawn as an outline to color'],
+  'tell-what-you-found': ['D563', 'A rabbit standing on a tree stump and holding up a big homemade book with a crab on its cover, a duck, a mouse and a hedgehog sitting in the grass to listen, bunting between two trees and a basket of books, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

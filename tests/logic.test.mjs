@@ -44740,9 +44740,23 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   const row = ['qr9-job-where', 'qr9-job-move', 'qr8-dict-between'].filter((g) => !Array.from({ length: 60 }, (_, i) => L.generateQuestion(g, i + 1)).every((q) => q.sideBySide === true && q.choices.length === 3));
   const ui = (await import('node:fs')).readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const rule = ui.match(/const spelled = \(v, more\) => .*?;\n/); const spelled = rule ? new Function(`${rule[0]} return spelled;`)() : null;
   const said = spelled ? ['f r o g', 'b e _ t', 'c a t', 'p _ t', 'a n', 'A B C D', 'frog'].map((text) => [true, false].map((more) => Number(spelled({ kind: 'letters', text }, more))).join('')).join() : '';
-  ok('two rows of things and two words of a dictionary stand their answers in one row, and a word spelled beside its picture keeps to one line (pass QR)', !row.length && said === '10,10,01,01,01,00,00' && /spelled\(visual\.a, true\) \|\| spelled\(visual\.b, true\)/.test(ui) && /spelled\(v, false\) \? \{ \.\.\.v, whole: true \}/.test(ui), JSON.stringify({ row, said }));
+  ok('two rows of things and two words of a dictionary stand their answers in one row, and a word spelled beside its picture keeps to one line (pass QR)', !row.length && said === '10,10,01,01,01,00,00' && /\[visual\.a, visual\.b\]\.some\(\(v\) => spelled\(v, true\) \|\| /.test(ui) && /spelled\(v, false\) \? \{ \.\.\.v, whole: true \}/.test(ui), JSON.stringify({ row, said }));
   const through = (src) => /const lettersDrawn = [^;]*?letterSpacing: 6 \* ch\.length, lineHeight: 0, verticalAlign: 'middle', pointerEvents: 'none' \}/.test(src);
   ok('the gap between two letters lets a tap through to the answer under it (pass QR; the old gap, planted, caught)', through(ui) && !through(ui.replace("verticalAlign: 'middle', pointerEvents: 'none' }", "verticalAlign: 'middle' }")));
+})(); }
+// Pass QV's screen read of grade 1's reading, stories and writing lessons (reader SCV2): what a child sees says what the voice says, and a
+// word is never broken in two beside its picture. Each check also runs on the fault the read found, planted back, and must catch it.
+{ await (async () => {
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const mods = ['reading-1', 'stories-1', 'writing-1'].flatMap((c) => L.getCourse(c).modules); const lines = mods.flatMap((m) => m.lesson.script.map((l) => ({ id: m.id, ...l })));
+  const lit = new Function(`${(/const lit = \(v\) => .*?;\n/.exec(ui) || ['const lit = () => null;'])[0]} return lit;`)(); const count = new Function(`${(/const tileCount = \(v\) => .*?;\n/.exec(ui) || ['const tileCount = () => null;'])[0]} return tileCount;`)();
+  const one = (text, highlight) => ({ kind: 'letters', text, ...(highlight ? { highlight } : {}) });
+  const read = [[lit, one('catch', 'tch'), true], [lit, one('ship', 'sh'), false], [count, one('s   t   a   m   p'), 5], [count, one('r   i   ng'), 3], [count, one('t   r   u   ck'), 4], [count, one('cat   hat'), 0], [count, one('f r o g'), 0]].filter(([f, v, want]) => f(v) !== want).map(([, v]) => v.text);
+  ok('a long word with a lit part, and a word on four tiles or more, stand under their picture in one piece (pass QV)', !read.length && /spelled\(v, true\) \|\| lit\(v\) \|\| tileCount\(v\) > 3/.test(ui) && /tileCount\(v\) \? \{ \.\.\.v, tiles: true \}/.test(ui), JSON.stringify(read));
+  // The lines whose picture showed another thing: a car's tire for a bike's wheel, a brown door for a green one, a baby awake, a crooked coat with every button right.
+  const SHOWS = [[/\bbike\b/, /^(?:wheel|car)$/], [/\bgreen door\b/, /^door$/], [/\bbaby is asleep\b/, /^baby$/], [/\bevery button is right\b/, /crooked/], [/\bnext try\b/, /half$/]];
+  const wrong = (ls) => ls.filter((l) => l.show && SHOWS.some(([say, bad]) => say.test(l.say) && bad.test(l.show.name || l.show.show || ''))).map((l) => `${l.id}: ${l.say.slice(0, 40)}`);
+  const plants = [['Look at this bike wheel.', { name: 'wheel' }], ['Our class has a green door.', { name: 'door' }], ['The baby is asleep.', { name: 'baby' }], ['Dominic goes fast, and every button is right.', { show: 'at.coat.crooked' }], ['What is a good next try?', { show: 'at.kitten.half' }]].map(([say, show]) => ({ id: 'plant', say, show }));
+  ok('grade 1\'s reading, stories and writing lines draw the very thing they say (pass QV; the five faults, planted, caught)', lines.length > 1000 && !wrong(lines).length && wrong(plants).length === plants.length, JSON.stringify(wrong(lines)));
 })(); }
 // Pass QT's screen read of kindergarten's civics, money, speaking and art lessons (reader SQ2): what a child sees must say what the voice
 // says, big enough to see on a phone. Each check also runs on the fault the read found, planted back, and must catch it.

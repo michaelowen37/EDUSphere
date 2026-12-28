@@ -24514,7 +24514,9 @@ function EduSphereScreens() {
             // and full with motion off) and a green edge until it is tapped, then the next one does, while the taps so far are the
             // direction's own (round three's alignment read: a wrong choice greys out and a trace draws itself after two misses, but a
             // wrong order only cleared, so a child who could not hold three steps could try for ever); mastery still counts the first try.
-            <div data-steps={q.pick} style={{ display: 'grid', gap: 10, gridTemplateColumns: `repeat(${q.items.length === 4 ? 2 : 3}, minmax(0, 1fr))`, maxWidth: q.items.length === 4 ? 360 : 480, margin: '0 auto' }}>
+            // Since pass QV two or more words to put in order are one print group, as a grid of answers is: "color" fitted alone drew smaller
+            // than the four words beside it at 320 pixels.
+            <PrintGroupIf on={q.items.filter((c) => /^print:/.test(String(c))).length >= 2}><div data-steps={q.pick} style={{ display: 'grid', gap: 10, gridTemplateColumns: `repeat(${q.items.length === 4 ? 2 : 3}, minmax(0, 1fr))`, maxWidth: q.items.length === 4 ? 360 : 480, margin: '0 auto' }}>
               {q.items.map((c) => {
                 const at = orderPicked.indexOf(c); const placed = at >= 0;
                 // Four loops under a map (Do it again's path) draw smaller on a short phone, so Check answer stands above its fold (it ended at 761).
@@ -24537,7 +24539,7 @@ function EduSphereScreens() {
                   </button>
                 );
               })}
-            </div>
+            </div></PrintGroupIf>
           ) : q.type === 'order' ? (
             <div>
               {/* Tap the pieces in order; they move up into the sequence. Tapping a placed piece takes it back. */}

@@ -9560,22 +9560,22 @@ const QVW4UI_CARD = {
   'way.print': (sw) => <g><rect width="100" height="100" fill={QVW4UI.wall} /><rect y="80" width="100" height="20" fill={QVW4UI.desk} /><rect x="24" y="10" width="34" height="26" fill="#FFFFFF" {...qucSt(sw)} /><path d="M30 18 H52 M30 25 H48" stroke={OH1_INK} strokeWidth="2.4" strokeLinecap="round" /><rect x="10" y="34" width="62" height="34" rx="5" fill={QVW4UI.gray} {...qucSt(sw)} /><circle cx="62" cy="43" r="3" fill={QVW4UI.green} {...qucSt(sw * 0.7)} /><path d="M20 56 H62 V84 H20 Z" fill="#FFFFFF" {...qucSt(sw)} /><path d="M27 65 H55 M27 73 H50" stroke={OH1_INK} strokeWidth="2.4" strokeLinecap="round" />{[0, 1, 2, 3, 4].map((i) => <rect key={i} x="76" y={78 - i * 5} width="20" height="5" fill="#FFFFFF" {...qucSt(sw * 0.8)} />)}</g>,
 };
 // Where each part of a letter stands on its page, for its words and for the ring around it.
-const QVW4UI_AT = { date: [44, 9, 49, 11], greet: [7, 23, 52, 12], body: [7, 38, 86, 25], close: [42, 66, 50, 12], name: [42, 80, 40, 12] };
+const QVW4UI_AT = { date: [41, 4, 54, 12], greet: [4, 17, 54, 12], body: [4, 29.5, 91, 21], close: [42, 51.5, 50, 12], name: [42, 62.5, 40, 12] };
 const qvw4Letter = (f, sw) => { const l = QVW4_LETTERS[f.t]; const at = QVW4UI_AT[f.ring]; const has = (p) => f.parts.includes(p);
-  return <g><rect width="100" height="100" fill={QVW4UI.desk} /><rect x="4" y="4" width="92" height="92" rx="1.5" fill={QVW4UI.sheet} {...qucSt(sw)} />{has('date') && qvw4Word(90, 17.4, 6.8, l.date, 'end')}{has('greet') && qvw4Word(10, 31.6, 6.8, `Dear ${l.to},`, 'start')}{has('body') && l.body.map((t, i) => <g key={t}>{qvw4Word(10, 47 + i * 11, 6.8, t, 'start')}</g>)}{has('close') && qvw4Word(46, 74.4, 6.8, l.bye, 'start')}{has('name') && qvw4Word(46, 88.4, 6.8, l.from, 'start')}
+  return <g><rect width="100" height="78" fill={QVW4UI.sheet} />{has('date') && qvw4Word(92, 12.6, 7.2, l.date, 'end')}{has('greet') && qvw4Word(8, 25.6, 7.2, `Dear ${l.to},`, 'start')}{has('body') && l.body.map((t, i) => <g key={t}>{qvw4Word(8, 38 + i * 9.4, 7.2, t, 'start')}</g>)}{has('close') && qvw4Word(46, 60, 7.2, l.bye, 'start')}{has('name') && qvw4Word(46, 71, 7.2, l.from, 'start')}
     {at && <rect data-ring={f.ring} x={at[0]} y={at[1]} width={at[2]} height={at[3]} rx="5.5" fill="none" stroke={QVW4UI.ring} strokeWidth="1.9" />}</g>; };
-const qvw4Cover = (f, sw) => { const i = Object.keys(QVW4_COVERS).indexOf(f.t); return <g><rect width="100" height="100" fill={QVW4UI.desk} /><path d="M20 5 H85 V95 H20 Q14 95 14 89 V11 Q14 5 20 5 Z" fill={QVW4UI.cover[i % 4]} {...qucSt(sw)} /><path d="M22 5 V95" {...qucSt(sw)} />{f.gone !== 'title' && qvw4Word(54, 21, 12, QVW4_COVERS[f.t], 'middle', '800')}{f.gone !== 'picture' && <g><rect x="33" y="28" width="42" height="42" fill="#FFFFFF" {...qucSt(sw)} />{pp6uiIcon(f.t, 36, 31, 0.36)}</g>}{f.gone !== 'name' && qvw4Word(54, 86, 9.5, `by ${['Brigid', 'Jed', 'Dagny', 'Rolf'][i % 4]}`)}</g>; };
+const qvw4Cover = (f, sw) => { const i = Object.keys(QVW4_COVERS).indexOf(f.t); return <g><rect width="100" height="100" fill={QVW4UI.desk} /><path d="M20 5 H85 V95 H20 Q14 95 14 89 V11 Q14 5 20 5 Z" fill={QVW4UI.cover[i % 4]} {...qucSt(sw)} /><path d="M22 5 V95" {...qucSt(sw)} />{f.gone !== 'title' && qvw4Word(54, 21, 12, QVW4_COVERS[f.t], 'middle', '800')}{f.gone !== 'picture' && <g><rect x="33" y="28" width="42" height="42" fill="#FFFFFF" {...qucSt(sw)} />{pp6uiIcon(f.t, 36, 31, 0.36)}</g>}{f.gone !== 'name' && qvw4Word(54, 86, 9.5, `by ${['Brigid', 'Boris', 'Dagny', 'Rolf'][i % 4]}`)}</g>; };
 const qvw4Cell = (tok, sw) => { const f = qvw4Read(tok); return f.kind === 'let' ? qvw4Letter(f, sw) : f.kind === 'cov' ? qvw4Cover(f, sw) : QVW4UI_CARD[tok](sw); };
 // One picture (memo:let.kite.date), or up to four side by side with a line between, at size pixels wide.
 function QVW4Memo({ show = '', size = 110 }) {
-  const clip = `qvw${useId().replace(/:/g, '')}`; const toks = qvw4Of(`memo:${show}`) ? String(show).split('+') : null; if (!toks) return null; const w = toks.length * 100;
+  const clip = `qvw${useId().replace(/:/g, '')}`; const toks = qvw4Of(`memo:${show}`) ? String(show).split('+') : null; if (!toks) return null; const w = toks.length * 100; const h = toks[0].startsWith('let') ? 78 : 100;   // a letter is a wide page, so its question fits a short phone
   const sw = Math.min(2.4, Math.max(toks[0].startsWith('let') ? 0.6 : 1.3, (1.6 * w) / Math.max(1, size))); const fw = Math.max(1, (2.2 * w) / Math.max(1, size));
   return (
-    <svg viewBox={`0 0 ${w} 100`} width={size} height={Math.round((size * 100) / w)} role="img" aria-label={describeChoice(`memo:${show}`)} data-memo={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      <defs><clipPath id={clip}><rect x="0" y="0" width="100" height="100" /></clipPath>{frameClip(`${clip}f`, w, 100, fw)}</defs>
+    <svg viewBox={`0 0 ${w} ${h}`} width={size} height={Math.round((size * h) / w)} role="img" aria-label={describeChoice(`memo:${show}`)} data-memo={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+      <defs><clipPath id={clip}><rect x="0" y="0" width="100" height={h} /></clipPath>{frameClip(`${clip}f`, w, h, fw)}</defs>
       <g clipPath={`url(#${clip}f)`}>{toks.map((t, i) => <g key={`${t}${i}`} data-memo-cell={t} transform={`translate(${i * 100} 0)`}><g clipPath={`url(#${clip})`}>{qvw4Cell(t, sw)}</g></g>)}</g>
-      {toks.slice(1).map((t, i) => <path key={`${t}${i}`} d={`M${(i + 1) * 100} 0 L${(i + 1) * 100} 100`} stroke={OH1_INK} strokeWidth={fw} />)}
-      <rect x={fw / 2} y={fw / 2} width={w - fw} height={100 - fw} rx="4" fill="none" stroke={OH1_INK} strokeWidth={fw} />
+      {toks.slice(1).map((t, i) => <path key={`${t}${i}`} d={`M${(i + 1) * 100} 0 L${(i + 1) * 100} ${h}`} stroke={OH1_INK} strokeWidth={fw} />)}
+      <rect x={fw / 2} y={fw / 2} width={w - fw} height={h - fw} rx="4" fill="none" stroke={OH1_INK} strokeWidth={fw} />
     </svg>
   );
 }

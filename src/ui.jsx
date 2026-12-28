@@ -11272,7 +11272,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   if (visual.kind === 'real') return <div style={{ padding: '6px 0' }}><OM4Thing show={visual.show || []} pose={visual.pose || null} size={at(typeof visual.size === 'number' ? visual.size : 110)} paper /></div>;
   if (visual.kind === 'weigh') return <div style={{ padding: '6px 0' }}>{Array.isArray(visual.on) || Array.isArray(visual.scales) ? <OK1Scale on={visual.on || null} scales={visual.scales || null} size={at(typeof visual.size === 'number' ? visual.size : (visual.scales ? 80 : 150))} paper /> : <OK1Things show={visual.show || []} size={at(typeof visual.size === 'number' ? visual.size : 100)} paper />}</div>;
   if (visual.kind === 'trace' && visual.word) return <div style={{ padding: '6px 0' }}><QVR5Demo text={visual.text} animKey={animKey} nudge={nudge} /></div>;   // a whole word (pass QV)
-  if (visual.kind === 'finder') return <div style={{ padding: '6px 0' }}><QVR9Page show={visual.show || ''} ring={typeof visual.ring === 'number' ? visual.ring : null} /></div>;   // pass QV (engineer r9)
+  if (visual.kind === 'finder') return <div style={{ padding: '2px 0' }}><QVR9Page show={visual.show || ''} ring={typeof visual.ring === 'number' ? visual.ring : null} /></div>;   // pass QV (engineer r9)
   if (visual.kind === 'lined') return <div key={animKey} style={{ padding: '6px 0' }}><QVR5Line show={visual.show} paper high={124} /></div>;
   if (visual.kind === 'trace') return <div style={{ padding: '6px 0' }}><TraceDemo ruled={!!visual.ruled} letter={visual.text} animKey={animKey} pace={visual.pace} nudge={nudge} /></div>;
   // The ways to make a number, in rows, or some dots beside a cloth (pass QQ, engineer KC6).
@@ -11541,7 +11541,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
             const len = visual.highlight === 'first' || visual.highlight === 'last' ? 1 : visual.highlight.length;
             const before = at >= 0 ? w.slice(0, at) : w; const hot = at >= 0 ? w.slice(at, at + len) : ''; const after = at >= 0 ? w.slice(at + len) : '';
             return (
-              <span key={`${animKey}-${wi}`} style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: wi < words.length - 1 ? 18 : 0 }}>
+              <span key={`${animKey}-${wi}`} style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: wi < words.length - 1 ? 18 : 0, padding: visual.whole ? `0 ${(0.07 * len).toFixed(2)}em` : undefined }}>   {/* room for the lit part's swell, or a word lit at its end (cape) never measures as fitting and shrinks to its smallest */}
                 {before}
                 {hot && <span data-lit="" className={animate ? 'edu-stress' : undefined} style={{ display: 'inline-block', color: C.mode === 'dark' ? LIT_LETTER_DARK : B.gold, transform: 'scale(1.12)', transformOrigin: 'center', animationDelay: `${0.4 + wi * 0.9}s` }}>{hot}</span>}
                 {after}

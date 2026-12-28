@@ -20330,8 +20330,9 @@ function GRADE1_MATH_MODULES() { return [
 
 // Grade 1 math, adding and subtracting to twenty (pass QV). Engineer E2's four lessons come first, each one step past kindergarten's Making ten
 // and Joining and taking away: how to get to an answer past ten without counting every one. The pictures are kind bundle (qve1Scene: ten frames
-// with a dot moved or crossed out, two rows of twins, and hops over the numbers), and the banks are the QVE2 block. The equal sign and Number
-// sentences and stories came over from Numbers to 120 as they were, their ids unchanged.
+// with a dot moved or crossed out, two rows of twins, and hops over the numbers), and the banks are the QVE2 block. Engineer E7's
+// four follow, on the QVE7 block: One fact, four ways, The equal sign, Find the hidden number, and Three numbers to add. Number sentences and
+// stories came over from Numbers to 120 as it was, its id unchanged.
 function GRADE1_ADDING_MODULES() { return [
   {
     id: 'adding-to-20',
@@ -20466,40 +20467,147 @@ function GRADE1_ADDING_MODULES() { return [
     generators: ['qve2-land-on-ten', 'qve2-still-to-take', 'qve2-through-ten', 'qve2-count-back', 'qve2-crossed-out'],
   },
   {
-    id: 'the-equal-sign',
+    id: 'add-to-subtract',
     order: 5,
+    title: 'One fact, four ways',
+    tagline: 'Adding tells you taking away',
+    requires: ['subtracting-to-20'],
+    lesson: {
+      // Common Core 1.OA.B.4: subtracting is asking which number is missing from an adding fact. Three numbers belong together, so one adding fact
+      // gives two taking away facts. The slips it works on are adding the whole again (13 + 4 for 13 − 4) and counting back nine for 11 − 9.
+      prose: true,
+      paragraphs: ['Three numbers can belong together, like 9, 4 and 13. Put 9 and 4 together and you have 13. Take the 4 away and you have 9. These numbers make a **fact family**, with 9 + 4 = 13, 4 + 9 = 13, 13 − 4 = 9 and 13 − 9 = 4. Thirteen is the whole, and nine and four are its parts.', 'So an adding fact you know tells you a taking away fact. For 14 − 6, ask what goes with six to make fourteen. Eight does, so 14 − 6 = 8. You did not have to count back at all.', 'For 11 − 9, counting back takes nine steps. Ask it as adding, and it takes two. Start at nine and count up to eleven. For 11 − 2, counting back is the quick way. You can also check any taking away by adding. If 15 − 8 is 7, then 7 and 8 must make 15, and they do.'],
+      keyIdea: 'Three numbers belong together. To take away, ask what is missing from the adding fact.',
+      example: { kind: 'bundle', show: 'parts.9.4', caption: '9 and 4 make 13. So 13 − 4 = 9, and 13 − 9 = 4.' },
+      script: [
+        { say: 'Here are 9 green dots and 4 gold dots. Put them together, and there are 13. That is 9 + 4 = 13.', show: { kind: 'bundle', show: 'frames.g9.o4' } },
+        { say: 'Now take the 4 gold dots away. What is left? The 9 green ones! So 13 − 4 = 9.', show: { kind: 'bundle', show: 'frames.g9.o4x' } },
+        { say: 'This time the 9 green dots go away, and the 4 gold ones stay. So 13 − 9 = 4.', show: { kind: 'bundle', show: 'frames.g9x.o4' } },
+        { say: 'One picture gave us all of these facts, because 9, 4 and 13 belong together. 13 is the whole, and 9 and 4 are its parts. We call their facts a fact family.', show: { kind: 'bundle', show: 'parts.9.4' } },
+        { say: 'Adding can trade places, too. So the family has four facts, 9 + 4 = 13, 4 + 9 = 13, 13 − 4 = 9 and 13 − 9 = 4.', show: { kind: 'pair', stack: true, a: { kind: 'pair', stack: true, a: { kind: 'letters', text: '9 + 4 = 13' }, b: { kind: 'letters', text: '4 + 9 = 13' } }, b: { kind: 'pair', stack: true, a: { kind: 'letters', text: '13 − 4 = 9' }, b: { kind: 'letters', text: '13 − 9 = 4' } } } },
+        { say: 'Here is a family with 5, 7 and 12. Which one is not true, 12 − 5 = 7 or 12 + 5 = 7? It is 12 + 5 = 7. The 12 is the whole already, so when you add to it, you get more than 12.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '12 − 5 = 7' }, b: { kind: 'letters', text: '12 + 5 = 7' } } },
+        { say: 'Now for the best part. Which adding fact helps you with 14 − 6? It is 8 + 6 = 14. Take the 6 away from 14, and the 8 is left. So 14 − 6 = 8!', show: { kind: 'bundle', show: 'parts.8.6' } },
+        { say: 'Even if nobody gives you the fact, you can ask for it. You want to find 12 − 7. Ask it as adding. 7 and what number make 12? It is 5, so 12 − 7 = 5.', show: { kind: 'bundle', show: 'parts.7.q5' } },
+        { say: 'You want to find 11 − 9. You could count back nine steps, but that is a long way! Start at 9 and count up to 11 instead. Ten, eleven. Only two steps, so 11 − 9 = 2.', show: { kind: 'bundle', show: 'hops.9.2' } },
+        { say: 'What about 11 − 2? Which way takes fewer steps? Count back this time. Ten, nine. Counting up from 2 to 11 would take nine steps.', show: { kind: 'bundle', show: 'hops.11.b2' } },
+        { say: 'And 12 − 6? Counting back takes six steps, and counting up takes six steps. Both take the same, because 6 + 6 is a double.', show: { kind: 'bundle', show: 'parts.6.6' } },
+        { say: 'A cloth is hiding some dots. There are 12 dots in all, and you can see 7. How many dots are under the cloth? Think of 7 and what number make 12. Five are hiding!', show: { kind: 'bundle', show: 'cloth.7' } },
+        { say: 'Adding is a good way to check, too. Priyanka says that 15 − 8 is 6. Put the 8 back with the 6. That makes 14, not 15, so 6 is not right.', show: { kind: 'bundle', show: 'frames.g6.o8' } },
+        { say: 'Try again. Priyanka says that 15 − 8 is 7. Put the 8 back with the 7. That makes 15, so Priyanka is right!', show: { kind: 'bundle', show: 'frames.g7.o8' } },
+        { say: 'Now you try with a grown-up. Count out 12 spoons. Close your eyes while your grown-up hides some under a towel. Look at the ones you can see. How many are hiding? Then trade places!', show: { kind: 'bundle', show: 'cloth.8' } },
+      ],
+      pictures: [{ serial: 'P502', alt: 'A girl with two dark braids and medium brown skin in a coral pajama top, lifting one corner of a big striped blanket to peek at the toy animals hidden under it, her father with a short beard sitting on the rug and grinning', step: 11 }],
+    },
+    sources: ['Aligned with Common Core 1.OA.B.4 (understand subtraction as an unknown-addend problem) and 1.OA.C.6 in part (add and subtract within 20, using strategies such as the relationship between addition and subtraction; this lesson teaches that strategy, and leaves out the other strategies and fluency within 10), and with Texas TEKS 1.3D in part (apply basic fact strategies to add and subtract within 20, including making 10 and decomposing a number leading to a 10; this lesson teaches subtracting with an adding fact that is known, and leaves out making 10 and decomposing a number leading to a 10), 19 TAC §111.3, Adopted 2012.'],
+    generators: ['qve7-helps', 'qve7-and-what', 'qve7-odd-one', 'qve7-fewer-steps', 'qve7-cloth', 'qve7-put-back'],
+  },
+  {
+    id: 'the-equal-sign',
+    order: 6,
     title: 'The equal sign',
     tagline: 'The same on both sides',
     requires: ['adding-to-20', 'subtracting-to-20'],
     lesson: {
-      // Full standard from the start (pass LB): the equal sign means the same as, not the answer comes next (TEKS 1.5E, Common
-      // Core 1.OA.D.7); a sum on either side or both; true and false; turn-around facts and adding three numbers in any order,
-      // ten first (1.5G, 1.OA.B.3); ten from two or three numbers (1.3C); a missing number in any of four places (1.5F, 1.OA.D.8).
-      // Number sentences are written in digits here so the lines say exactly what the pictures show.
+      // TEKS 1.5E and Common Core 1.OA.D.7: the equal sign says both sides are worth the same, not that the answer comes next, so a sum, a
+      // difference or one number can sit on either side. The slip it works on is writing the sum right after the sign and going on (5 + 2 = 7 + 1).
+      // Missing numbers and adding three numbers left for the two lessons after it in pass QV.
       prose: true,
-      paragraphs: ['The **equal sign** means the same as. 4 + 3 = 7 says that four plus three is the same as seven, so both sides of the sign have the same value. The equal sign is not a signal that the answer comes next. It works the way a balance works. Whatever sits on one side must weigh the same as the other side, so 7 = 4 + 3 is true too, with the seven on the left and the four plus three on the right.', 'Both sides can have a sum. 4 + 3 = 5 + 2 is true, because four plus three is seven and five plus two is seven too. 4 + 3 = 5 + 3 is false, because five plus three is eight, and seven is not the same as eight. You can swap the two numbers you add and the sum stays the same, so 3 + 5 = 5 + 3. These are **turn-around facts**. When you add three numbers, you can add them in any order. For 7 + 3 + 5, add 7 + 3 first to make ten, then 10 + 5 is 15. Ten can be made from two numbers or from three. 6 + 4 makes ten, and so does 2 + 3 + 5.', 'A number can be missing from any place in a number sentence, even one with four numbers. Take 4 + 3 on the left and a missing number plus 2 on the right. The left side is seven, so the right side must be seven too. Five plus two is seven, so the missing number is five. Subtraction sits on a side too. 9 - 3 = 4 + 2 is true, because nine take away three is six and four plus two is six. To check any number sentence, work out each side and ask if they are the same. The same means true, and not the same means false.'],
-      keyIdea: 'The equal sign means the same as. Work out each side, and if both sides are the same the number sentence is true.',
-      example: { kind: 'pans', left: '4 + 3', right: '5 + 2', caption: 'Four plus three is seven, and five plus two is seven. The balance is level, so 4 + 3 = 5 + 2 is true.' },
+      paragraphs: ['The **equal sign**, =, means the same as. 4 + 3 = 7 says that four and three is the same as seven. Think of a balance. When both sides are worth the same, it sits level. When one side has more, that side goes down, and no equal sign belongs there.', 'The equal sign does not say that the answer comes next. 7 = 4 + 3 is true, and so is 4 + 3 = 5 + 2, because both sides are 7. Taking away can sit on a side, as in 7 = 8 − 1. There does not have to be anything to work out, so 6 = 6 is true as well.', 'To check, work out one side, then the other side, and ask if they are the same. In 5 + 2 = 7 + 1, one side is 7 and the other is 8, so it is not true, even though 5 + 2 is 7. Sometimes you can tell without working anything out. In 2 + 6 = 6 + 2, the same two numbers only trade places.'],
+      keyIdea: 'The equal sign means the same as. Work out both sides, and see if they are worth the same.',
+      example: { kind: 'bundle', show: 'tip.4p3.5p2', caption: '4 + 3 is 7, and 5 + 2 is 7. The balance is level, so 4 + 3 = 5 + 2 is true.' },
       script: [
-        { say: 'The equal sign means the same as. 4 + 3 = 7 says that four plus three is the same as seven. Both sides of the sign have the same value.', show: { kind: 'pans', left: '4 + 3', right: '7' } },
-        { say: 'The equal sign is not a signal that the answer comes next. It works the way a balance works. Whatever sits on one side must weigh the same as the other side, so 7 = 4 + 3 is true too.', show: { kind: 'pans', left: '7', right: '4 + 3' } },
-        { say: 'Both sides can have a sum. 4 + 3 = 5 + 2 is true, because four plus three is seven and five plus two is seven too.', show: { kind: 'pans', left: '4 + 3', right: '5 + 2' } },
-        { say: '4 + 3 = 5 + 3 is false. Four plus three is seven, but five plus three is eight, and seven is not the same as eight.', show: { kind: 'letters', text: '4 + 3 = 5 + 3' } },
-        { say: 'You can swap the two numbers you add and the sum stays the same. 3 + 5 = 5 + 3. These are turn-around facts, so if you know 3 + 5 is 8, you know 5 + 3 is 8 too.', show: { kind: 'letters', text: '3 + 5 = 5 + 3' } },
-        { say: 'When you add three numbers, you can add them in any order. For 7 + 3 + 5, add 7 + 3 first to make ten, then 10 + 5 is 15. Making ten first makes the adding easy.', show: { kind: 'letters', text: '7 + 3 + 5' } },
-        { say: 'Ten can be made from two numbers or from three. 6 + 4 makes ten, and so does 2 + 3 + 5, because two plus three is five and five plus five is ten.', show: { kind: 'tenframe', filled: 10 } },
-        { say: 'A number can be missing from any place in a number sentence, even one with four numbers. Take 4 + 3 on the left and a missing number plus 2 on the right. The left side is seven, so the right side must be seven too. Five plus two is seven, so the missing number is five.', show: { kind: 'pans', left: '4 + 3', right: '? + 2' } },
-        { say: 'Subtraction sits on a side too. 9 - 3 = 4 + 2 is true, because nine take away three is six and four plus two is six.', show: { kind: 'letters', text: '9 - 3 = 4 + 2' } },
-        { say: 'Subtracting undoes adding. Nine and four make thirteen, so thirteen take away four is nine. For ten take away eight, ask what you add to eight to make ten. Eight and two make ten, so the answer is two.', show: { kind: 'pair', a: { kind: 'dots', count: 9 }, b: { kind: 'dots', count: 4 } } },
-        { say: 'To check any number sentence, work out each side and ask if they are the same. The same means true. Not the same means false.', show: { kind: 'pans', left: '9 - 3', right: '4 + 2' } },
+        { say: 'Here is a balance. One side has 4 blocks and 3 blocks, and the other side has 7. It sits level, because both sides have the same number of blocks.', show: { kind: 'bundle', show: 'tip.4p3.7' } },
+        { say: 'The equal sign says just that. It means the same as. So 4 + 3 = 7 says that 4 + 3 is the same as 7.', show: { kind: 'letters', text: '4 + 3 = 7' } },
+        { say: 'Now one more block comes to the side with 7. Uh oh! The side with more goes down. 4 + 3 is not the same as 8, so no equal sign goes there.', show: { kind: 'bundle', show: 'tip.4p3.8' } },
+        { say: 'Let us turn the balance around. Is 7 = 4 + 3 true? Yes! It is still level. The 7 can sit on either side.', show: { kind: 'bundle', show: 'tip.7.4p3' } },
+        { say: 'Some people think the equal sign says that the answer comes next. It does not! Is 4 + 3 = 5 + 2 true? Yes. 4 + 3 is 7, and 5 + 2 is 7.', show: { kind: 'bundle', show: 'tip.4p3.5p2' } },
+        { say: 'Taking away can sit on a side too. Is 7 = 8 − 1 true? Take one block off the 8, and 7 are left. Both sides are the same, so it is true.', show: { kind: 'bundle', show: 'tip.7.8m1' } },
+        { say: 'What about 6 = 6? There is nothing to add and nothing to take away. It is still true, because 6 is the same as 6!', show: { kind: 'bundle', show: 'tip.6.6' } },
+        { say: 'Which one is the same as 6, 10 − 4 or 6 + 4? It is 10 − 4. Do not pick 6 + 4 just because you see a 6. That is 10.', show: { kind: 'bundle', show: 'tip.6.10m4' } },
+        { say: 'Two bricks hold this balance still. Then they come out! Which side goes down? 6 + 2 is 8, and 5 + 4 is 9. So the 5 + 4 side goes down.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'tip.6p2.5p4.held' }, b: { kind: 'bundle', show: 'tip.6p2.5p4' } } },
+        { say: 'Jovan writes 5 + 2 = 7 + 1. Why is it not true? One side is 7 and the other is 8. Jovan wrote the 7 for 5 + 2, and then kept on going.', show: { kind: 'bundle', show: 'tip.5p2.7p1' } },
+        { say: 'How can you make this balance level? One side has 7, and the other side has 5. You can put 2 on the light side, or take 2 off the heavy side.', show: { kind: 'bundle', show: 'tip.4p3.5' } },
+        { say: 'Which one is true, 3 + 5 = 8 + 1 or 3 + 5 = 6 + 2? Check both sides each time. 3 + 5 is 8. 8 + 1 is 9, and 6 + 2 is 8. So 3 + 5 = 6 + 2 is true.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '3 + 5 = 8 + 1' }, b: { kind: 'letters', text: '3 + 5 = 6 + 2' } } },
+        { say: 'Here is one you can do without adding at all. Is 2 + 6 = 6 + 2 true? Yes, the same two numbers trade places.', show: { kind: 'letters', text: '2 + 6 = 6 + 2' } },
+        { say: 'Now you try with a grown-up. Hold up 7 fingers. Your grown-up holds up 7 another way, with other fingers. Say your side, then say the same as, then say the other side!', show: { kind: 'fingers', count: 7 } },
       ],
+      pictures: [{ serial: 'P503', alt: 'A boy with a round face, straight black hair and light tan skin in a purple hoodie, sitting on the low end of a wooden seesaw while his big sister in a white cap pushes down on the high end to make it level, a small park behind them', step: 10 }],
     },
-    sources: ['Aligned with Texas TEKS 1.5E (understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s)), 1.5F (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation), 1.5G (apply properties of operations to add and subtract two or three numbers) and 1.3C (compose 10 with two or more addends with and without concrete objects), and Common Core 1.OA.D.7 (understand the meaning of the equal sign, and determine if equations involving addition and subtraction are true or false), 1.OA.D.8 (determine the unknown whole number in an addition or subtraction equation relating three whole numbers), 1.OA.B.3 (apply properties of operations as strategies to add and subtract), 1.OA.B.4 (understand subtraction as an unknown-addend problem) and 1.OA.A.2 (solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20).'],
-    generators: ['eq1-true-false', 'eq1-missing-four', 'eq1-turn-around', 'eq1-three', 'eq1-first-two', 'eq1-make-ten', 'eq1-meaning', 'eq1-balance', 'eq1-which-true', 'g1-sub-undo'],
+    sources: ['Aligned with Texas TEKS 1.5E (understand that the equal sign represents a relationship where expressions on each side of the equal sign represent the same value(s)), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.D.7 (understand the meaning of the equal sign, and determine if equations involving addition and subtraction are true or false).'],
+    generators: ['qve7-is-true', 'qve7-which-true', 'qve7-goes-down', 'qve7-same-as', 'qve7-make-level', 'qve7-why-not'],
+  },
+  {
+    id: 'the-missing-number',
+    order: 7,
+    title: 'Find the hidden number',
+    tagline: 'It can hide anywhere',
+    requires: ['add-to-subtract', 'the-equal-sign'],   // the last is where two misses loop back to
+    lesson: {
+      // TEKS 1.5F and Common Core 1.OA.D.8: the unknown in any of the three or four places of an adding or taking away sentence, found by making
+      // both sides the same, and checked by putting it in. The slip it works on is adding the two numbers you see, whatever the signs say. The
+      // question mark hides a number, as Making ten says; the voice says a hidden number, since a voice reads a lone question mark as nothing.
+      prose: true,
+      paragraphs: ['A question mark can hide a number. In 8 + ? = 11, ask what goes with 8 to make 11. Three does. Put it in to check, and 8 + 3 = 11 is true. If you just add the numbers you see, you get 19, and 8 + 19 is far more than 11.', 'The number can hide in any place. In 14 − ? = 9, some went away and 9 are left, so find how many went. In ? − 3 = 5, the hidden number is how many there were at the start. Put the 3 back with the 5, and you have 8.', 'Both sides can have two numbers. In 4 + 3 = ? + 2, work out the side with nothing hidden. That is 7. The other side must be 7 too, and 5 + 2 is 7, so the hidden number is 5. It is not 7, because the 2 has to count as well.'],
+      keyIdea: 'The hidden number makes both sides the same. Find it, put it in, and check.',
+      example: { kind: 'bundle', show: 'parts.8.q3', caption: '8 and what number make 11? 8 + 3 = 11, so the hidden number is 3.' },
+      script: [
+        { say: 'A question mark is hiding a number! 8 plus a hidden number equals 11. What is the hidden number?', show: { kind: 'letters', text: '8 + ? = 11' } },
+        { say: 'Both sides have to be the same, and one side is 11. So start at 8 and count up to 11. Nine, ten, eleven. That is 3, so 3 is hiding.', show: { kind: 'bundle', show: 'hops.8.3' } },
+        { say: 'Always put your number in and check. 8 + 3 = 11. Both sides are the same, so it is right!', show: { kind: 'letters', text: '8 + 3 = 11' } },
+        { say: 'Look out for a slip. Jovan sees 8 and 11, adds them, and says 19. But 8 + 19 is much more than 11. The 11 is the whole already!', show: { kind: 'bundle', show: 'parts.8.q3' } },
+        { say: 'The number can hide in front. A hidden number plus 5 equals 12. 7 and 5 make 12, so the hidden number is 7.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '? + 5 = 12' }, b: { kind: 'bundle', show: 'parts.q7.5' } } },
+        { say: 'Sometimes the whole is hiding. A hidden number equals 6 plus 7. Now you do add them, because those are both parts. The hidden number is 13.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '? = 6 + 7' }, b: { kind: 'bundle', show: 'parts.6.7.q' } } },
+        { say: 'Next, some go away. 14 take away a hidden number equals 9. How many went, if 9 are left? Take 9 away from 14, and that is 5.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '14 − ? = 9' }, b: { kind: 'bundle', show: 'parts.9.q5' } } },
+        { say: 'Check it with dots. Cross out 5 of the 14, and 9 are left. So 14 − 5 = 9 is right.', show: { kind: 'bundle', show: 'frames.g9g1x.g4x' } },
+        { say: 'Here is the sneaky one. A hidden number take away 3 equals 5. The start is hiding! Put the 3 back with the 5, and you have 8.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '? − 3 = 5' }, b: { kind: 'bundle', show: 'parts.5.3.q' } } },
+        { say: 'The start is hiding. So which one tells you the hidden number, 5 + 3 or 5 − 3? It is 5 + 3, and that is 8. You see a minus sign, but you are putting the 3 back.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '? − 3 = 5' }, b: { kind: 'letters', text: '5 + 3 = 8' } } },
+        { say: 'Both sides can have two numbers. 4 plus 3 equals a hidden number plus 2. Start with the side where nothing hides. 4 + 3 is 7.', show: { kind: 'bundle', show: 'tip.4p3.qp2' } },
+        { say: 'So the other side has to be 7 too. The hidden number is not 7, because the 2 counts as well. 5 and 2 make 7, so 5 is hiding.', show: { kind: 'bundle', show: 'tip.4p3.5p2' } },
+        { say: 'In which one is the hidden number 4? Put a 4 into each one. 6 + 4 is 10, so it fits the top one. 4 + 4 is 8, so it does not fit the bottom one.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '6 + ? = 10' }, b: { kind: 'letters', text: '4 + ? = 10' } } },
+        { say: 'Now you try with a grown-up. Your grown-up writes a number sentence, like 9 + 4 = 13, and covers one number with a finger. Work out what is hiding. Then lift the finger and check!', show: { kind: 'letters', text: '9 + 4 = 13' } },
+      ],
+      pictures: [{ serial: 'P504', alt: 'A boy with curly brown hair and olive skin in a yellow raincoat, crouching to peek under an upside down flowerpot in a garden bed, his grandmother with white hair in a bun holding a watering can and watching', step: 0 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.5F (determine the unknown whole number in an addition or subtraction equation when the unknown may be any one of the three or four terms in the equation), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.D.8 (determine the unknown whole number in an addition or subtraction equation relating three whole numbers).'],
+    generators: ['qve7-plus-hidden', 'qve7-away-hidden', 'qve7-start-hidden', 'qve7-both-sides', 'qve7-holds', 'qve7-find-it'],
+  },
+  {
+    id: 'three-numbers',
+    order: 8,
+    title: 'Three numbers to add',
+    tagline: 'Look for two that make ten',
+    requires: ['make-ten-to-add'],   // where two misses loop back to
+    lesson: {
+      // TEKS 1.3C, 1.5G and Common Core 1.OA.B.3 and 1.OA.A.2: numbers can be added in any order, so look for the two that make ten, then a double;
+      // ten can have three parts; and two numbers can be taken away in either order. The slips it works on are stopping after two numbers and
+      // using a number twice.
+      prose: true,
+      paragraphs: ['You can add only two numbers at a time, so for 8 + 5 + 2 you have to choose which two go first. It does not matter for the answer, because no dot comes and no dot goes. It matters for you, because some ways are much easier.', 'Look for two that **make ten**, wherever they stand. In 8 + 5 + 2, the 8 and the 2 make ten, and five more is 15. If there is no ten, look for a double. In 4 + 3 + 4, two fours are 8, and three more is 11. Once you have used a number, it is used up. Do not add it again.', 'Three numbers can make ten all by themselves, like 2 + 3 + 5. Taking away works in either order too. For 15 − 2 − 5, take the 5 first and you land on ten. Then take the 2, and 8 are left.'],
+      keyIdea: 'Add in any order. Look for two that make ten, and then add the one that is left.',
+      example: { kind: 'bundle', show: 'frames.g8b2.o5', caption: '8 and 2 make ten, and 5 more is 15. So 8 + 5 + 2 = 15.' },
+      script: [
+        { say: 'Today there are three groups! Here are 8 green dots, 5 gold dots and 2 blue dots. How many are there in all?', show: { kind: 'bundle', show: 'trio.8.5.2' } },
+        { say: 'You can add only two at a time. You could start with 8 + 5, but look closer. Which two numbers make ten? The 8 and the 2!', show: { kind: 'bundle', show: 'trio.8.5.2' } },
+        { say: 'So the 8 and the 2 go together and fill the frame. Then add the 5 that is left. Ten and five make 15. That was easy!', show: { kind: 'bundle', show: 'frames.g8b2.o5' } },
+        { say: 'Is it fair to skip over the 5, and add the 8 and the 2 first? Yes! You can add in any order. No dot came, and no dot left, so it is 15 every way.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'trio.8.5.2' }, b: { kind: 'bundle', show: 'frames.g8b2.o5' } } },
+        { say: 'You want to add 6 + 1 + 4. Which two numbers make ten? 6 and 4. Not 6 and 1, because they make 7. So it is ten and one more, and that is 11.', show: { kind: 'bundle', show: 'frames.g6b4.o1' } },
+        { say: 'So which one is the same as 7 + 5 + 3? It is 10 + 5, because the 7 and the 3 made the ten.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '7 + 5 + 3' }, b: { kind: 'letters', text: '10 + 5' } } },
+        { say: 'Look out for a slip. After the 7 and the 3 make ten, they are used up. Jovan adds the 3 again, and that is one group too many! Only the 5 is left.', show: { kind: 'bundle', show: 'frames.g7b3.o5' } },
+        { say: 'What is 4 + 3 + 4? No two of them make ten. So look for a double! 4 and 4 make 8, and 3 more make 11.', show: { kind: 'bundle', show: 'trio.4.3.4' } },
+        { say: 'And 2 + 6 + 5? There is no ten and no double here. Start with the biggest number, and add one at a time. 6 and 5 make 11, and 2 more make 13.', show: { kind: 'bundle', show: 'trio.2.6.5' } },
+        { say: 'Three numbers can make ten all by themselves. Which three numbers make ten, 2 + 3 + 5 or 6 + 4 + 2? It is 2 + 3 + 5. 6 and 4 make ten already, so 2 more is too many.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'frames.g2o3b5' }, b: { kind: 'bundle', show: 'frames.g6o4.b2' } } },
+        { say: 'Now a story. Priyanka has 4 red crayons, 6 blue crayons and 5 green crayons. How many crayons are there in all? 4 and 6 make ten, and 5 more make 15.', show: { kind: 'bundle', show: 'trio.4.6.5' } },
+        { say: 'You can take two numbers away in any order too. What is 15 − 2 − 5? Take the 5 first, and land on ten. Then take 2 more, and 8 are left.', show: { kind: 'bundle', show: 'frames.g8g2x.g5x' } },
+        { say: 'Now you try with a grown-up. Make three small piles of socks, such as 6, 4 and 3. Can you find two piles that make ten? If not, look for a double. How many socks are there in all?', show: { kind: 'bundle', show: 'trio.6.4.3' } },
+      ],
+      pictures: [{ serial: 'P505', alt: 'Three children around a low table, a girl with a blond ponytail, a boy with tight black curls and a boy with straight red hair, each tipping crayons out of a small paper cup into one big heap, their teacher in a green cardigan smiling behind them', step: 0 }],
+    },
+    sources: ['Aligned with Texas TEKS 1.5G (apply properties of operations to add and subtract two or three numbers) and 1.3C in part (compose 10 with two or more addends with and without concrete objects; this lesson uses drawings and numbers, and leaves out handling objects), 19 TAC §111.3, Adopted 2012, and Common Core 1.OA.B.3 (apply properties of operations as strategies to add and subtract) and 1.OA.A.2 (solve word problems that call for addition of three whole numbers whose sum is less than or equal to 20).'],
+    generators: ['qve7-which-ten', 'qve7-three-sum', 'qve7-same-three', 'qve7-three-ten', 'qve7-three-story', 'qve7-take-two'],
   },
   {
     id: 'number-sentences-and-stories',
-    order: 6,
+    order: 9,
     title: 'Number sentences and stories',
     tagline: 'From a story to a sentence and back',
     requires: ['the-equal-sign'],
@@ -35875,12 +35983,6 @@ const nearNumbers = (rng, right, lo, hi, n = 4) => {
 const TENS_WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const tensWord = (n) => TENS_WORD[Math.floor(n / 10)];
 Object.assign(GENERATORS, {
-  // Subtracting undoes adding: The equal sign asks it since pass QV, until add-to-subtract (EARMARKS E123) is built on it.
-  'g1-sub-undo': (rng) => {
-    const a = randInt(rng, 2, 10); const b = randInt(rng, 1, 10); const choices = nearNumbers(rng, a, 0, 20);
-    return { type: 'choice', story: null, prompt: `If ${a} + ${b} = ${a + b}, what is ${a + b} − ${b}?`, choices, answer: String(a),
-      explain: `Subtracting undoes adding. Taking the ${b} back off ${a + b} leaves the ${a} you started with, so ${a + b} − ${b} = ${a}.`, visual: null, explainVisual: null, whyNot: Object.fromEntries(choices.filter((c) => c !== String(a)).map((c) => [c, { name: c, why: `cannot be right. Put ${b} back with ${c}, and you get ${Number(c) + b}, not ${a + b}.` }])) };
-  },
   // Ten less (pass KT, TEKS 1.5C and Common Core 1.NBT.C.5 name both ten more and ten less).
   // A multiple of ten plus a one-digit number (pass KT, TEKS 1.3A): the ten plus the ones fills in the ones.
   // The same number made another way (pass KT, TEKS 1.2B, in more than one way): one ten traded for ten ones.
@@ -50601,8 +50703,9 @@ const qq5Sentence = (a, sign, b) => `${a} ${sign} ${b} = ${sign === '+' ? a + b 
 // The whole can come first too, as Every way to make a number writes it (7 = 5 + 2): "seven equals five plus two" (round one's S6).
 // Any run of numbers up to nineteen with signs between them is said, so a sum of three numbers (3 + 5 + 2) and a sentence with a sum on each
 // side are too: "three plus five plus two" (pass QQ, test fixer U1; grade 1's tens lesson handed the signs to the voice as printed).
-const QQ5_SIGNS = { '+': 'plus', '\u2212': 'minus', '=': 'equals' };
-export const qq5Aloud = (c) => { const t = String(c); if (!/^\d{1,2}(?: [+\u2212=] \d{1,2})+$/.test(t)) return c; const w = t.split(' ').map((x) => QQ5_SIGNS[x] || QQ5_NUM[Number(x)]); return w.every(Boolean) ? w.join(' ') : c; };
+// A question mark among them is said as a hidden number (pass QV, engineer E7; EARMARKS A52), as Making ten says it, since a voice says nothing for it.
+const QQ5_SIGNS = { '+': 'plus', '\u2212': 'minus', '=': 'equals', '?': 'a hidden number' };
+export const qq5Aloud = (c) => { const t = String(c); if (!/^(?:\d{1,2}|\?)(?: [+\u2212=] (?:\d{1,2}|\?))+$/.test(t)) return c; const w = t.split(' ').map((x) => QQ5_SIGNS[x] || QQ5_NUM[Number(x)]); return w.every(Boolean) ? w.join(' ') : c; };
 // Every pair of numbers a story of joining uses (a at first and b that come, six to ten in all) and every pair a story of taking away uses
 // (a at first, six to ten, and b that go), one to five coming or going: twenty-five of each.
 const QQ5_INS = (() => { const out = []; for (let t = 6; t <= 10; t += 1) for (let b = 1; b <= 5; b += 1) if (t - b >= 1) out.push([t - b, b]); return out; })();
@@ -59492,72 +59595,10 @@ Object.assign(GENERATORS, {
   },
 });
 
-// -----------------------------------------------------------------------------------------------------------------
-// Grade 1 equations and word problems (pass LB, earmark E7 part three (b)). In plain terms: the equal sign means the same as,
-// so a sum can sit on either side and a number can be missing from any place; a story becomes a number sentence and a number
-// sentence becomes a story; and the way you solved it (count on, make ten, a double) is said in words.
-// -----------------------------------------------------------------------------------------------------------------
+// The names and things grade 1's Number sentences and stories uses (pass LB). The equal sign's own banks stood here until pass QV, when engineer
+// E7's (the QVE7 block) took their place.
 const NAMES1 = ['Ben', 'Ada', 'Raj', 'Lily'];
 const THINGS1 = ['shells', 'grapes', 'stickers', 'marbles', 'crayons', 'blocks'];
-const bothWhy = (l, lv, r, rv) => `${l} is ${lv} and ${r} is ${rv}.`;
-Object.assign(GENERATORS, {
-  'eq1-true-false': (rng) => {
-    const a = randInt(rng, 1, 9); const b = randInt(rng, 1, 9); const sub = rng() < 0.3;
-    let left, lv; if (sub) { const big = a + randInt(rng, 2, 6); left = `${big} - ${a}`; lv = big - a; } else { left = `${a} + ${b}`; lv = a + b; }
-    const c = randInt(rng, 1, lv - 1); const trueSide = rng() < 0.5; const d = trueSide ? lv - c : Math.max(1, lv - c + pick(rng, [-2, -1, 1, 2]));
-    const right = `${c} + ${d}`; const rv = c + d; const isTrue = lv === rv; const eq = `${left} = ${right}`;
-    return { type: 'choice', story: null, prompt: `Is ${eq} true?`, choices: ['Yes', 'No'], answer: isTrue ? 'Yes' : 'No',
-      explain: bothWhy(left, lv, right, rv) + ' ' + (isTrue ? 'Both sides are the same, so the number sentence is true.' : lv + ' is not the same as ' + rv + ', so the number sentence is false.'), visual: { kind: 'letters', text: eq }, explainVisual: null };
-  },
-  'eq1-missing-four': (rng) => {
-    const a = randInt(rng, 1, 9); const b = randInt(rng, 1, 9); const total = a + b; const d = randInt(rng, 1, total - 1); const c = total - d;
-    const slot = randInt(rng, 0, 3); const parts = [a, b, c, d]; const x = parts[slot]; const show = parts.map((v, i) => (i === slot ? '?' : String(v)));
-    const eq = `${show[0]} + ${show[1]} = ${show[2]} + ${show[3]}`;
-    const why = slot < 2 ? `The right side is ${c} + ${d}, which is ${total}, so the left side must be ${total} too. ${parts[slot === 0 ? 1 : 0]} and ${x} make ${total}, so the missing number is ${x}.` : `The left side is ${a} + ${b}, which is ${total}, so the right side must be ${total} too. ${parts[slot === 2 ? 3 : 2]} and ${x} make ${total}, so the missing number is ${x}.`;
-    return { type: 'choice', story: null, prompt: `What number makes ${eq} true?`, choices: near1(rng, x, 0, 18, 3, 2), answer: String(x), explain: why, visual: { kind: 'letters', text: eq }, explainVisual: null };
-  },
-  'eq1-turn-around': (rng) => {
-    const a = randInt(rng, 2, 9); const b = randInt(rng, 2, 9);
-    if (rng() < 0.5) return { type: 'choice', story: null, prompt: `What number makes ${a} + ${b} = ${b} + ? true?`, choices: near1(rng, a, 1, 12, 3, 2), answer: String(a), explain: `Swap the two numbers you add and the sum stays the same. ${a} + ${b} and ${b} + ${a} are both ${a + b}, so the missing number is ${a}.`, visual: { kind: 'letters', text: `${a} + ${b} = ${b} + ?` }, explainVisual: null };
-    return { type: 'choice', story: `${a} + ${b} = ${a + b}.`, prompt: `What is ${b} + ${a}?`, choices: near1(rng, a + b, 2, 20, 3, 2), answer: String(a + b), explain: `${b} + ${a} is a turn-around fact of ${a} + ${b}. The sum stays the same, ${a + b}.`, visual: { kind: 'letters', text: `${b} + ${a} = ?` }, explainVisual: null };
-  },
-  'eq1-three': (rng) => {
-    const makeTen = rng() < 0.6; let a, b, c;
-    if (makeTen) { a = randInt(rng, 1, 9); b = 10 - a; c = randInt(rng, 1, 9); } else { a = randInt(rng, 1, 6); b = randInt(rng, 1, 6); c = randInt(rng, 1, 6); }
-    const order = shuffle(rng, [a, b, c]); const sum = a + b + c; const eq = `${order[0]} + ${order[1]} + ${order[2]}`;
-    const why = makeTen ? `Add in any order. ${a} + ${b} makes ten first, then 10 + ${c} is ${sum}.` : `Add in any order. ${order[0]} + ${order[1]} is ${order[0] + order[1]}, then ${order[0] + order[1]} + ${order[2]} is ${sum}.`;
-    return { type: 'choice', story: null, prompt: `${eq} = ?`, choices: near1(rng, sum, 3, 20, 3, 2), answer: String(sum), explain: why, visual: { kind: 'letters', text: eq }, explainVisual: null };
-  },
-  'eq1-first-two': (rng) => {
-    const a = randInt(rng, 1, 9); const b = 10 - a; const c = pick(rng, [1, 2, 3, 4, 5, 6, 7].filter((x) => x !== a && x !== b));
-    const order = shuffle(rng, [a, b, c]); const eq = `${order[0]} + ${order[1]} + ${order[2]}`; const right = `${a} + ${b}, to make ten`;
-    const others = [...new Set([`${a} + ${c}`, `${b} + ${c}`, `${c} + ${a}`])].filter((o) => o !== right).slice(0, 2);
-    return { type: 'choice', story: `You want to add ${eq}.`, prompt: 'Which two numbers should you add first?', choices: shuffle(rng, [right, ...others]), answer: right, explain: `${a} + ${b} makes ten, and ten plus ${c} is easy. ${eq} is ${a + b + c}.`, visual: { kind: 'letters', text: eq }, explainVisual: null };
-  },
-  'eq1-make-ten': (rng) => {
-    if (rng() < 0.5) { const a = randInt(rng, 1, 9); const right = `${a} + ${10 - a}`; const w1 = `${a} + ${10 - a - 1 > 0 ? 10 - a - 1 : 10 - a + 1}`; const w2 = `${a + 1 > 9 ? a - 1 : a + 1} + ${10 - a}`;
-      return { type: 'choice', story: null, prompt: 'Which makes ten?', choices: shuffle(rng, [right, w1, w2]), answer: right, explain: `${a} and ${10 - a} make ten. The others do not reach ten or go past it.`, visual: { kind: 'tenframe', filled: 10 }, explainVisual: null }; }
-    const a = randInt(rng, 1, 5); const b = randInt(rng, 1, 9 - a - 1); const c = 10 - a - b; const right = `${a} + ${b} + ${c}`; const w1 = `${a} + ${b} + ${c + 1}`; const w2 = `${a} + ${b} + ${Math.max(1, c - 1)}`;
-    return { type: 'choice', story: null, prompt: 'Which three numbers make ten?', choices: shuffle(rng, [right, w1, w2]), answer: right, explain: `${a} + ${b} is ${a + b}, and ${a + b} + ${c} is ten. Ten can be made from three numbers.`, visual: { kind: 'tenframe', filled: 10 }, explainVisual: null };
-  },
-  'eq1-meaning': (rng) => pick(rng, [
-    { type: 'choice', story: null, prompt: 'What does the equal sign mean?', choices: shuffle(rng, ['The same as', 'The answer comes next', 'Add one more']), answer: 'The same as', explain: 'The equal sign means the same as. Both sides of it have the same value, the way a level balance has the same weight on each side.', visual: { kind: 'pans', left: '4 + 3', right: '7' }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Can a number sentence have a sum on both sides of the equal sign?', choices: ['Yes', 'No'], answer: 'Yes', explain: 'Yes. 4 + 3 = 5 + 2 is true, because four plus three is seven and five plus two is seven. Both sides are the same.', visual: { kind: 'pans', left: '4 + 3', right: '5 + 2' }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'Is 7 = 4 + 3 a true number sentence?', choices: ['Yes', 'No'], answer: 'Yes', explain: 'Yes. Seven is the same as four plus three, whichever side the seven sits on.', visual: { kind: 'pans', left: '7', right: '4 + 3' }, explainVisual: null },
-    { type: 'choice', story: null, prompt: 'A number sentence is true when both sides are what?', choices: shuffle(rng, ['The same', 'Bigger', 'Written in order']), answer: 'The same', explain: 'Work out each side and ask if they are the same. The same means true, and not the same means false.', visual: null, explainVisual: null },
-  ]),
-  'eq1-balance': (rng) => {
-    const a = randInt(rng, 1, 9); const b = randInt(rng, 1, 9); const leftSide = rng() < 0.5;
-    return { type: 'choice', story: 'The balance is level, so both sides are the same.', prompt: leftSide ? `The left side is ${a} + ${b}. What number is on the right side?` : `The right side is ${a} + ${b}. What number is on the left side?`, choices: near1(rng, a + b, 2, 20, 3, 2), answer: String(a + b), explain: `${a} + ${b} is ${a + b}. A level balance has the same on both sides, so the other side is ${a + b}.`, visual: { kind: 'pans', left: leftSide ? `${a} + ${b}` : '?', right: leftSide ? '?' : `${a} + ${b}` }, explainVisual: null };
-  },
-  'eq1-which-true': (rng) => {
-    const a = randInt(rng, 1, 9); const b = randInt(rng, 1, 9); const s = a + b; const c = randInt(rng, 1, s - 1); const d = s - c;
-    const right = pick(rng, [`${a} + ${b} = ${c} + ${d}`, `${a} + ${b} = ${b} + ${a}`, `${s} = ${a} + ${b}`]);
-    const wrongs = [`${a} + ${b} = ${c} + ${d + 1}`, `${a} + ${b} = ${s + 1}`];
-    return { type: 'choice', story: null, prompt: 'Which number sentence is true?', choices: shuffle(rng, [right, ...wrongs]), answer: right, explain: `${right} is true, because both sides are ${s}. In the others, the two sides are not the same.`, visual: null, explainVisual: null };
-  },
-});
-
 // Number sentences and stories (pass LB). Stories use the course's question names and things, and every number is a digit in
 // the prompt so the picture and the words match.
 const plural1Of = (thing, n) => (n === 1 ? thing.replace(/s$/, '') : thing);
@@ -66741,6 +66782,10 @@ Object.assign(GENERATORS, {
 //   open.3.4          3 bundles and 4 loose sticks with one bundle come open: 2 bundles, its loose ten on the band, and the 4 below.
 //   mark.3.4          the sticks over the number, a line from each digit to what it counts. plus.3.4: a plus sign between the two groups.
 //   twins.6.7         two rows of dots, each dot joined to its twin. hops.9.3, hops.17.b3: 3 hops on from 9, or back from 17, over the numbers.
+//   tip.4p3.5p2       a balance (pass QV, engineer E7), its blocks and its sums, 4 + 3 and 5 + 2, level or with the side that has more down;
+//                     10m4 is ten blocks with four taken off (dashed), a q a bag that hides a number, and .held at the end two bricks under it.
+//   parts.9.4         a bar of 13 over its parts, 9 and 4; parts.8.q3 hides the 3 and parts.5.3.q the whole. cloth.7: 7 dots and a cloth over
+//                     more. trio.8.5.2: three rows of dots, green, gold and blue.
 //   blocks.1.1.2      a hundred square, 1 strip of ten and 2 single squares. digits.1.1.2: the same over its number, with the lines.
 const QVE1_WIDE = 364; const QVE1_LOOK = { tall: 44, row: 52, bundle: 47, loose: 11.4, looseX: 246 };
 const qve1Frame = (part, x, y) => { const dots = []; const ghosts = []; const crosses = []; let at = 0;
@@ -66750,7 +66795,7 @@ const qve1Frame = (part, x, y) => { const dots = []; const ghosts = []; const cr
   return { cells: qq4Frame(0, x, y).cells, dots, ghosts, crosses }; };
 export function qve1Scene(show) {
   const [look, ...parts] = String(show).split('.'); const nums = parts.map(Number);
-  const out = { w: QVE1_WIDE, h: QQ4_TALL, cells: [], dots: [], ghosts: [], crosses: [], bundles: [], loose: [], bands: [], squares: [], texts: [], lines: [], arcs: [] };
+  const out = { w: QVE1_WIDE, h: QQ4_TALL, cells: [], dots: [], ghosts: [], crosses: [], bundles: [], loose: [], bands: [], squares: [], texts: [], lines: [], arcs: [], blocks: [], plates: [] };
   const addFrame = (f) => { for (const k of ['cells', 'dots', 'ghosts', 'crosses']) out[k].push(...f[k]); };
   if (look === 'frames') { if (parts.length === 1) out.w = 170; parts.forEach((p, i) => addFrame(qve1Frame(p, i * QQ4_SIDE, 0))); }
   // twins.6.7 (pass QV, engineer E2): two rows of dots, one over the other, a line from each dot to its twin, so an extra dot has no line.
@@ -66762,6 +66807,7 @@ export function qve1Scene(show) {
   if (look === 'hops') { const start = nums[0]; const back = parts[1][0] === 'b'; const many = Number(parts[1].replace('b', '')); const step = back ? -1 : 1; const first = Math.min(start, start + step * many) - 1; const all = many + 3; const S = 40; const G = 48; const x0 = (QVE1_WIDE - all * G + (G - S)) / 2; out.h = 100;
     for (let i = 0; i < all; i++) { out.cells.push({ x: x0 + i * G, y: 56, s: S, start: first + i === start }); out.texts.push({ x: x0 + i * G + S / 2, y: 84, size: 22, text: String(first + i) }); }
     for (let k = 1; k <= many; k++) { const at = (n) => x0 + (n - first) * G + S / 2; const [from, to] = [at(start + step * (k - 1)), at(start + step * k)]; out.arcs.push({ x1: from + step * 5, x2: to - step * 5, y: 52, step }); out.texts.push({ x: (from + to) / 2, y: 18, size: 18, text: String(k) }); } }
+  qve7Look(look, parts, out);   // pass QV (engineer E7): a balance, a bar and its parts, a cloth over some dots, and three rows of dots
   if (look === 'versus') { out.h = QQ4_TALL * 2 + 34; parts.forEach((p, r) => p.split('-').forEach((n, i) => addFrame(qve1Frame(`g${n}`, i * QQ4_SIDE, r * (QQ4_TALL + 34)))));
     out.lines.push({ x1: 0, y1: QQ4_TALL + 17, x2: QVE1_WIDE, y2: QQ4_TALL + 17, soft: true }); }
   // Sticks: bundles on the left, five to a row, and loose ones on the right, ten to a row, in the same places whatever the numbers are.
@@ -66794,7 +66840,7 @@ export const qve1Count = (show) => { const [look, ...parts] = String(show).split
   return look === 'blocks' || look === 'digits' ? n[0] * 100 + n[1] * 10 + n[2] : null; };
 // A look in words, for a screen reader: a tile (bundle:sticks.3.4) or a picture.
 const qve1Many = (n, one, more = `${one}s`) => `${n === 0 ? 'no' : n} ${n === 1 ? one : more}`;
-export const qve1Label = (show) => { const [look, ...parts] = String(show).split('.'); const n = parts.map(Number);
+export const qve1Label = (show) => { const [look, ...parts] = String(show).split('.'); const n = parts.map(Number); const e7 = qve7Label(look, parts); if (e7) return e7;
   if (look === 'frames') { const each = parts.map((p) => qve1Count(`frames.${p}`)); const out = parts.map((p) => [...p.matchAll(/(\d+)x/g)].reduce((a, m) => a + Number(m[1]), 0));   // crossed out, so that 15 − 6 and 15 − 7 are told apart by ear
     return each.map((k, i) => `${k === 10 ? 'a full ten frame' : `a ten frame with ${qve1Many(k, 'dot')}`}${out[i] ? `, ${out[i] === k ? 'all' : out[i]} crossed out${i < each.length - 1 ? ',' : ''}` : ''}`).join(' and '); }
   if (look === 'versus') { const say = (p) => p.split('-').join(' and '); return `two groups in ten frames, ${say(parts[0])} dots on the top, ${say(parts[1])} dots on the bottom`; }
@@ -67037,6 +67083,179 @@ Object.assign(GENERATORS, {
     const wrong = shuffle(rng, [[p.o, 0], [p.o, near], [other, Math.max(1, p.b - other)]].map(([o, r]) => tile(o, r)).filter((t, i, l) => t !== tile(p.o, p.rest) && l.indexOf(t) === i)).slice(0, 2);
     return qve2Ask(rng, { prompt: `Which picture shows ${p.n} − ${p.b}?`, answer: tile(p.o, p.rest), others: wrong, about: [`away ${p.n} ${p.b}`], explain: `${oe1Num(p.o)} loose ${p.o === 1 ? 'one is' : 'ones are'} crossed out, and ${oe1Word(p.rest)} more from the ten. That is ${oe1Word(p.b)} gone.`,
       note: (c) => { const [, r, o] = /g(?:\d+)(?:g(\d+)x)?\.g(\d+)x$/.exec(c).map((v) => Number(v || 0)); return o !== p.o ? `starts with ${10 + o} dots, not ${p.n}.` : r === 0 ? `has only the loose ones crossed out. ${oe1Num(p.b)} have to go.` : `has ${oe1Word(o + r)} crossed out, and ${oe1Word(p.b)} have to go.`; } }); },
+});
+
+// ---- Pass QV (engineer E7): One fact, four ways, The equal sign, Find the hidden number, and Three numbers to add (grade 1; TEKS 1.3C, 1.5E, 1.5F
+// and 1.5G, Common Core 1.OA.A.2, 1.OA.B.3, 1.OA.B.4, 1.OA.D.7 and 1.OA.D.8). In plain terms: this block first works out where everything sits in
+// four more pictures of E1's kind bundle (qve1Scene calls qve7Look), a balance whose blocks are the sums on its two sides, a bar over its two
+// parts, dots beside a cloth that hides some, and three rows of dots; then it holds the four lessons' twenty-four banks, every answer and every
+// reason worked out by arithmetic. Names here start with QVE7 or qve7.
+const QVE7_KIDS = ['Priyanka', 'Jovan'];
+const QVE7_OPS = { p: '+', m: '−' };
+// One side of a balance from its name: 4p3 is 4 + 3, 10m4 is 10 − 4, 7 is one number, and a q is a hidden one. value is null while one hides.
+const qve7Side = (t) => { const m = /^(q|\d+)(?:([pm])(q|\d+))?$/.exec(t); const a = m[1] === 'q' ? null : Number(m[1]); const b = m[3] === undefined ? undefined : m[3] === 'q' ? null : Number(m[3]);
+  const value = a === null || b === null ? null : b === undefined ? a : m[2] === 'p' ? a + b : a - b; return { a, b, op: m[2], value, label: `${a ?? '?'}${m[2] ? ` ${QVE7_OPS[m[2]]} ${b ?? '?'}` : ''}` }; };
+// Where the parts of the four pictures sit. The side of a balance with more goes down; held, or while a number hides, it sits level.
+function qve7Look(look, parts, out) {
+  if (look === 'tip') { const S = 18; const held = parts[2] === 'held'; const two = parts.slice(0, 2).map(qve7Side); const lean = held || two.some((d) => d.value === null) ? 0 : Math.sign(two[0].value - two[1].value); out.h = 166;
+    const ys = [80 + lean * 18, 80 - lean * 18]; const pile = (n, cols, x, foot, tone, off = 0) => { for (let i = 0; i < n; i++) out.blocks.push({ x: x + (i % cols) * S, y: foot - (Math.floor(i / cols) + 1) * S, s: S - 1, tone, ghost: i >= n - off }); };
+    two.forEach((d, i) => { const cx = i ? 282 : 82; const foot = ys[i]; const bag = (x) => { out.plates.push({ x, y: foot - 44, w: 44, h: 44, kind: 'bag' }); out.texts.push({ x: x + 22, y: foot - 12, size: 30, text: '?' }); };
+      if (d.op === 'p') { if (d.a === null) bag(cx - 58); else pile(d.a, 3, cx - 62, foot, 'g'); if (d.b === null) bag(cx + 14); else pile(d.b, 3, cx + 8, foot, 'o'); }
+      else if (d.a === null) bag(cx - 22); else pile(d.a, 5, cx - 45, foot, 'g', d.op === 'm' ? d.b || 0 : 0);
+      out.plates.push({ x: cx - 70, y: foot, w: 140, h: 7, kind: 'plate' }); if (held) out.plates.push({ x: cx - 24, y: foot + 7, w: 48, h: 41, kind: 'brick' }); out.texts.push({ x: cx, y: 158, size: 28, text: d.label }); });
+    out.beam = { y1: ys[0] + 7, y2: ys[1] + 7, foot: 128 }; }
+  // A bar cut into as many boxes as the whole, and under it the same length cut in two. A hidden one is an empty dashed bar with a question mark.
+  if (look === 'parts') { const U = 18; const [a, b] = parts.slice(0, 2).map((p) => Number(p.replace('q', ''))); const x0 = (QVE1_WIDE - (a + b) * U) / 2; out.h = 122;
+    const bar = (n, x, y, tone, hides, up) => { if (hides) out.plates.push({ x: x + 1, y, w: n * U - 3, h: U + 8, kind: 'gone' }); else for (let i = 0; i < n; i++) out.blocks.push({ x: x + i * U, y: y + 4, s: U - 1, tone, ghost: false }); out.texts.push({ x: x + (n * U) / 2, y: hides ? y + 22 : up ? y - 4 : y + U + 26, size: 24, text: hides ? '?' : String(n) }); };
+    bar(a + b, x0, 28, 'b', parts[2] === 'q', true); bar(a, x0, 64, 'g', parts[0][0] === 'q'); bar(b, x0 + a * U, 64, 'o', parts[1][0] === 'q'); }
+  if (look === 'cloth') { const f = qve1Frame(`g${parts[0]}`, 0, 0); for (const k of ['cells', 'dots']) out[k].push(...f[k]); out.plates.push({ x: 204, y: 3, w: 150, h: 58, kind: 'cloth' }); out.texts.push({ x: 279, y: 44, size: 34, text: '?' }); }
+  if (look === 'trio') { const many = Math.max(...parts.map(Number)); const x0 = (QVE1_WIDE - (many - 1) * QQ4_STEP) / 2; out.h = 108; parts.forEach((n, r) => { for (let i = 0; i < Number(n); i++) out.dots.push({ x: x0 + i * QQ4_STEP, y: 14 + r * 40, r: QQ4_DOT, tone: 'gob'[r] }); }); }
+}
+// The four pictures in words, for a screen reader, the hidden numbers still hidden. A balance says which side is down.
+function qve7Label(look, parts) {
+  const word = (t) => t.replace('?', 'a hidden number');
+  if (look === 'tip') { const [l, r] = parts.slice(0, 2).map(qve7Side); const how = parts[2] === 'held' ? 'held still by two bricks' : l.value === null || r.value === null || l.value === r.value ? 'level' : `the ${(l.value > r.value ? l : r).label} side down`; return `a balance with ${word(l.label)} on one side and ${word(r.label)} on the other, ${how}`; }
+  if (look === 'parts') { const [a, b] = parts.map((p) => Number(p.replace('q', ''))); const say = (n, hides) => (hides ? 'a hidden number' : String(n)); return `a bar of ${say(a + b, parts[2] === 'q')} over its two parts, ${say(a, parts[0][0] === 'q')} and ${say(b, parts[1][0] === 'q')}`; }
+  if (look === 'cloth') return `a ten frame with ${parts[0]} dots, and a cloth beside it with more dots under it`;
+  return look === 'trio' ? `three rows of dots, ${parts[0]}, ${parts[1]} and ${parts[2]}` : null;
+}
+// One question of choices: note gives the reason for each wrong one, and who names it aloud (a number, That way, That answer).
+const qve7Ask = (rng, { others, answer, note, who = (c) => c, ...rest }) => qq4Ask(rng, { answer: String(answer), others: others.map(String), note: (c) => ({ name: who(c), why: note(/^\d+$/.test(c) ? Number(c) : c) }), ...rest });
+const qve7Eq = (text) => ({ kind: 'letters', text });
+const qve7Kid = (rng) => pick(rng, QVE7_KIDS);
+// Two different parts, two to nine, that go past ten together: a fact family of the first lesson. a, b and their whole, n.
+const qve7Family = (rng) => { for (;;) { const a = randInt(rng, 2, 9); const b = randInt(rng, 2, 9); if (a !== b && a + b > 10) return { a, b, n: a + b }; } };
+// Something worth v in signs: the number alone, a sum, or a taking away, as its name in a picture (t), its words (say) and how it is worked out.
+const qve7Worth = (rng, v, kinds = ['one', 'sum', 'less']) => { const kind = pick(rng, kinds.filter((k) => k !== 'sum' || v > 2)); if (kind === 'one') return qve7Thing(String(v)); if (kind === 'sum') { const a = randInt(rng, Math.max(1, v - 9), Math.min(9, v - 1)); return qve7Thing(`${a}p${v - a}`); } const off = randInt(rng, 1, Math.min(5, 15 - v)); return qve7Thing(`${v + off}m${off}`); };
+const qve7Thing = (t) => { const d = qve7Side(t); return { t, v: d.value, say: d.label, one: !d.op, a: d.a, b: d.b, op: d.op }; };
+const qve7Shows = (d) => (d.one ? `the other side is ${d.v}` : `${d.say} is ${d.v}`);
+// What two sides are worth, said the sum first: 4 + 3 is 7, and the other side is 8.
+const qve7Both = (l, r) => { const [x, y] = l.one ? [r, l] : [l, r]; return x.one ? `One side is ${x.v}, and the other side is ${y.v}` : `${x.say} is ${x.v}, and ${qve7Shows(y)}`; };
+// A number sentence, true or not: the sides are worth five to twelve, apart by one or two when it is not true, or it is the slip of writing the sum
+// right after the sign and going on (4 + 3 = 7 + 2). Every shape comes true and not true, so its look never tells.
+const qve7Sentence = (rng, truth) => { for (;;) { const v = randInt(rng, 5, 12); const shape = pick(rng, ['sums', 'sums', 'slip', 'swap', 'first', 'first', 'less', 'one']); const w = truth ? v : v + pick(rng, [-2, -1, 1, 2]); let l; let r;
+  if (shape === 'one') { if (rng() < 0.6) continue; l = qve7Thing(String(v)); r = qve7Thing(String(w)); } else if (shape === 'swap') { l = qve7Worth(rng, v, ['sum']); if (l.a === l.b || l.a + w - v < 1) continue; r = qve7Thing(`${l.b}p${l.a + w - v}`); }
+  else if (shape === 'slip') { l = qve7Worth(rng, v, ['sum']); const c = randInt(rng, 1, 3); r = truth ? qve7Thing(`${v - c}p${c}`) : qve7Thing(`${v}p${c}`); } else if (shape === 'sums') { l = qve7Worth(rng, v, ['sum']); r = qve7Worth(rng, w, ['sum']); }
+  else if (shape === 'first') { l = qve7Thing(String(v)); r = qve7Worth(rng, w, ['sum', 'less']); } else { l = qve7Worth(rng, v, ['less']); r = qve7Worth(rng, w, ['sum']); }
+  if (l.say !== r.say || shape === 'one') return { l, r, shape, text: `${l.say} = ${r.say}`, about: [`even ${v}`] }; } };
+// A sentence with one number hiding: its text, the words the voice says, what hides (x), and the sentence filled in with any number.
+const qve7Hide = (parts, at) => { const put = (w) => parts.map((p, i) => (i === at ? w : p)).join(' '); const words = parts.map((p, i) => (i === at ? 'a hidden number' : p === '+' ? 'plus' : p === '−' ? 'take away' : p === '=' ? 'equals' : String(p))).join(' ');
+  return { text: put('?'), fill: put, x: parts[at], said: `${words[0].toUpperCase()}${words.slice(1)}.` }; };
+const qve7Turn = (rng, l, r) => (rng() < 0.65 ? [...l, '=', r] : [r, '=', ...l]);   // the one number last, or at times first
+const qve7Hidden = 'What is the hidden number?';
+// Three numbers to add: a and b make ten (tens), or two are the same (twins), or neither, in a new order each time, to twenty at most.
+const qve7Trio = (rng, kind = 'ten') => { for (;;) { let abc; if (kind === 'ten') { const a = randInt(rng, 1, 4); abc = [a, 10 - a, randInt(rng, 1, 9)]; } else if (kind === 'twins') { const a = randInt(rng, 2, 6); abc = [a, a, randInt(rng, 1, 8)]; } else abc = [randInt(rng, 2, 7), randInt(rng, 2, 7), randInt(rng, 1, 6)];
+  const [a, b, c] = abc; const n = a + b + c; if (c === a || c === b || n > 20 || n < 6 || a + c === 10 || b + c === 10 || (kind === 'plain' && (a === b || a + b === 10))) continue; const order = shuffle(rng, abc); return { a, b, c, n, order, text: order.join(' + ') }; } };
+// The three numbers as dots: the ten made in one frame, or three rows. Each number keeps the color of its place in the sum.
+const qve7Joined = (p) => { const tone = (v) => 'gob'[p.order.indexOf(v)]; return p.a + p.b === 10 ? qve2Pic(`frames.${[p.a, p.b].map((v) => `${tone(v)}${v}`).join('')}.${tone(p.c)}${p.c}`) : qve2Pic(`trio.${p.order.join('.')}`); };
+const qve7Keys = (p) => [`trio ${[p.a, p.b, p.c].sort((x, y) => x - y).join(' ')}`];
+// Stories of three groups that join: what is counted, a little scene for each.
+const QVE7_TALES = [
+  (k, x, y, z) => [`${k} has ${x} red crayons, ${y} blue crayons and ${z} green crayons.`, 'How many crayons are there in all?'],
+  (k, x, y, z) => [`A bowl has ${x} apples, ${y} plums and ${z} pears in it.`, 'How many pieces of fruit are in the bowl?'],
+  (k, x, y, z) => [`${x} ducks, ${y} frogs and ${z} turtles are at the pond.`, 'How many animals are at the pond?'],
+  (k, x, y, z) => [`${k} draws ${x} stars, ${y} moons and ${z} suns.`, `How many shapes does ${k} draw?`],
+  (k, x, y, z) => [`${x} cars, ${y} trucks and ${z} buses go by.`, 'How many go by in all?'],
+  (k, x, y, z) => [`${k} finds ${x} leaves on Monday, ${y} on Tuesday and ${z} on Friday.`, `How many leaves does ${k} find?`],
+];
+Object.assign(GENERATORS, {
+  // One fact, four ways: which adding fact helps with 13 − 4? It ends at 13 and has a 4 in it. Beside it, 13 + 4, which has both numbers too, and a fact of 13 with no 4 or one that misses 13.
+  'qve7-helps': (rng) => { const { a, b, n } = qve7Family(rng); const fact = (x, y) => (rng() < 0.5 ? `${x} + ${y} = ${x + y}` : `${y} + ${x} = ${x + y}`); const c = pick(rng, oe1Range(2, 9).filter((x) => n - x >= 2 && n - x <= 9 && ![a, b].includes(x) && x !== n - x).concat(n - 10 > 0 ? [10] : [])); const near = a + pick(rng, a === 2 ? [1] : [-1, 1]);
+    const pool = [fact(c, n - c), fact(near, b)];
+    return qve7Ask(rng, { prompt: `Which adding fact helps you with ${n} − ${b}?`, answer: fact(a, b), others: [fact(n, b), pick(rng, pool)], about: [`fam ${Math.min(a, b)} ${n}`], explainVisual: qve2Pic(`parts.${a}.${b}`), explain: `${a} and ${b} make ${n}. Take the ${b} away from ${n}, and ${a} are left.`,
+      note: (t) => { const [x, y, s] = t.match(/\d+/g).map(Number); return s !== n ? ([x, y].includes(n) ? `goes past ${n}. In your fact, ${n} has to be the whole.` : `makes ${s}. Look for a fact that makes ${n}.`) : `makes ${n}, but there is no ${b} in it.`; } }); },
+  // One fact, four ways: 13 − 8 asked as adding, 8 and what number make 13? Slips: the whole, the number already there, one or two off.
+  'qve7-and-what': (rng) => { const n = randInt(rng, 10, 18); const b = randInt(rng, Math.max(3, n - 9), Math.min(9, n - 2)); const x = n - b;
+    return qve7Ask(rng, { story: `You want to find ${n} − ${b}. Ask it as adding.`, prompt: `${b} and what number make ${n}?`, answer: x, others: qve2Wrong(rng, x, [...shuffle(rng, [x - 1, b]), x - 2, x - 3], shuffle(rng, [n, x + 1, b, x + 2])), about: [`fam ${Math.min(b, x)} ${n}`], explainVisual: qve2Pic(`parts.${b}.${x}`), explain: `${b} and ${x} make ${n}, so ${n} − ${b} = ${x}.`,
+      note: (w) => (w === n ? 'is how many there are in all. You need the part that is missing.' : `is too ${w < x ? 'few' : 'many'}. ${b} and ${w} make ${b + w}, not ${n}.`) }); },
+  // One fact, four ways: three facts of the same three numbers, and one is not true, since it does not keep the whole as the whole. Which one?
+  'qve7-odd-one': (rng) => { const { a, b, n } = qve7Family(rng); const [lo, hi] = [Math.min(a, b), Math.max(a, b)]; const inn = [`${lo} + ${hi} = ${n}`, `${hi} + ${lo} = ${n}`, `${n} − ${lo} = ${hi}`, `${n} − ${hi} = ${lo}`]; const minus = `${hi} − ${lo} = ${n}`; const odd = pick(rng, [minus, minus, `${n} + ${lo} = ${hi}`, `${n} + ${hi} = ${lo}`, `${lo} + ${n} = ${hi}`, `${hi} + ${n} = ${lo}`]);
+    return qve7Ask(rng, { story: `${lo}, ${hi} and ${n} belong together in one family.`, prompt: 'Which one is not true?', answer: odd, others: shuffle(rng, inn).slice(0, 2), about: [`fam ${lo} ${n}`], explainVisual: qve2Pic(`parts.${lo}.${hi}`), explain: `${n} is the whole. ${odd === minus ? `${hi} − ${lo} is only ${hi - lo}, not ${n}.` : `When you add to ${n}, you get more than ${n}.`}`,
+      note: (t) => (/−/.test(t) ? `is true. Put the ${t.match(/\d+/g)[1]} back, and you have ${n} again.` : `is true. Put the two parts together, and you have ${n}.`) }); },
+  // One fact, four ways: counting up or counting back, whichever has fewer steps, and at times a double, where both have the same.
+  'qve7-fewer-steps': (rng) => { const r = rng(); const u = randInt(rng, 1, 4); const n = r < 0.75 ? randInt(rng, 11, 20) : 2 * randInt(rng, 3, 9); const b = r < 0.375 ? n - u : r < 0.75 ? u : n / 2; const up = n - b; const ways = [`Count up from ${b} to ${n}`, `Count back ${b} from ${n}`, 'Both take the same']; const right = up < b ? 0 : up > b ? 1 : 2; const steps = (k) => `${oe1Word(k)} ${k === 1 ? 'step' : 'steps'}`;
+    return qve7Ask(rng, { story: `You want to find ${n} − ${b}.`, prompt: 'Which way takes fewer steps?', answer: ways[right], others: ways.filter((w, i) => i !== right), about: [`steps ${n} ${b}`], explainVisual: qve2Pic(right === 0 ? `hops.${b}.${up}` : right === 1 ? `hops.${n}.b${b}` : `parts.${b}.${b}`), explain: `Counting up takes ${steps(up)}, and counting back takes ${steps(b)}. ${n} − ${b} = ${up}.`, who: (c) => (c === ways[2] ? 'That answer' : 'That way'),
+      note: (c) => (c === ways[2] ? 'needs as many steps up as back. Count the steps each way.' : `takes ${steps(c === ways[0] ? up : b)}. Count the steps the other way too.`) }); },
+  // One fact, four ways: dots under a cloth. Slips: the dots that show, all of them, one or two off.
+  'qve7-cloth': (rng) => { const s = randInt(rng, 3, 10); const x = randInt(rng, Math.max(2, 10 - s), 9); const n = s + x;
+    return qve7Ask(rng, { story: `There are ${n} dots in all. Some are under the cloth.`, prompt: 'How many dots are under the cloth?', visual: qve2Pic(`cloth.${s}`), answer: x, others: qve2Wrong(rng, x, [...shuffle(rng, [x - 1, s]), x - 2, x - 3], shuffle(rng, [n, x + 1, s, x + 2])), about: [`fam ${Math.min(s, x)} ${n}`], explainVisual: qve2Pic(`frames.g${s}.o${x}`), explain: `You can see ${s}. ${s} and ${x} make ${n}, so ${x} are hiding.`,
+      note: (w) => (w === s ? 'is how many you can see. Find how many are hiding.' : w === n ? 'is all of the dots. Some of them are not hiding.' : `is too ${w < x ? 'few' : 'many'}. ${s} and ${w} make ${s + w}, not ${n}.`) }); },
+  // One fact, four ways: a taking away checked by adding, right a third of the time, one too few a third, one too many a third.
+  'qve7-put-back': (rng) => { const { a, b, n } = qve7Family(rng); const off = randInt(rng, -1, 1); const c = a + off; const kid = qve7Kid(rng); const all = [`Yes, that makes ${n}`, `No, that makes ${n - 1}`, `No, that makes ${n + 1}`]; const answer = all[off === 0 ? 0 : off < 0 ? 1 : 2];
+    return qve7Ask(rng, { story: `${kid} says that ${n} − ${b} is ${c}.`, prompt: `Put the ${b} back with the ${c}. Is ${kid} right?`, answer, others: all.filter((t) => t !== answer), about: [`fam ${Math.min(a, b)} ${n}`], explainVisual: qve2Pic(c > b ? `frames.g${c}.o${b}` : `frames.o${c}.g${b}`), explain: off ? `${c} and ${b} make ${n + off}, not ${n}. So ${n} − ${b} is not ${c}.` : `${c} and ${b} make ${n}, so ${n} − ${b} = ${c} is right.`, who: () => 'That answer',
+      note: (t) => { const w = Number(t.match(/\d+/)[0]); return `is too ${w < n + off ? 'few' : 'many'}. Start at ${Math.max(b, c)} and count on ${oe1Word(Math.min(b, c))}.`; } }); },
+  // The equal sign: is it true? Half are. The shapes are the same either way (qve7Sentence).
+  'qve7-is-true': (rng) => { const truth = rng() < 0.5; const e = qve7Sentence(rng, truth); const same = e.l.say === e.r.say;
+    return qve7Ask(rng, { prompt: `Is ${e.text} true?`, answer: truth ? 'Yes' : 'No', others: [truth ? 'No' : 'Yes'], about: e.about, explainVisual: qve2Pic(`tip.${e.l.t}.${e.r.t}`), explain: same ? `Both sides are ${e.l.v}. A number is always the same as itself.` : `${qve7Both(e.l, e.r)}. ${truth ? 'Both sides are the same.' : 'They are not the same.'}`,
+      note: () => (truth ? (e.shape === 'swap' ? `would mean ${e.l.say} is not ${e.r.say}. Look, the same two numbers trade places.` : `would mean the sides are different. ${qve7Both(e.l, e.r)}.`) : `would mean the sides are the same. ${qve7Both(e.l, e.r)}.`) }); },
+  // The equal sign: which one of three is true?
+  'qve7-which-true': (rng) => { const right = qve7Sentence(rng, true); const wrong = []; while (wrong.length < 2) { const e = qve7Sentence(rng, false); if (wrong.every((w) => w.text !== e.text)) wrong.push(e); } const by = Object.fromEntries(wrong.map((e) => [e.text, e]));
+    return qve7Ask(rng, { prompt: 'Which one is true?', answer: right.text, others: wrong.map((e) => e.text), about: right.about, explainVisual: qve2Pic(`tip.${right.l.t}.${right.r.t}`), explain: right.l.say === right.r.say ? `Both sides are ${right.l.v}, so it is true.` : `${qve7Both(right.l, right.r)}. Both sides are the same.`, note: (t) => `says that ${by[t].l.v} is the same as ${by[t].r.v}. It is not.` }); },
+  // The equal sign: two bricks hold a balance still. Which side goes down when they come out? A third of the time, neither does.
+  'qve7-goes-down': (rng) => { for (;;) { const lean = randInt(rng, -1, 1); const v = randInt(rng, 5, 12); const w = v + lean * randInt(rng, 1, 3); const l = qve7Worth(rng, v, ['sum', 'sum', 'less', 'one']); const r = qve7Worth(rng, w, ['sum', 'less']); if (w < 4 || w > 13 || l.say === r.say) continue; const name = (d) => `The ${d.say} side`; const all = [name(l), name(r), 'It stays level']; const answer = all[lean < 0 ? 0 : lean > 0 ? 1 : 2];
+    return qve7Ask(rng, { story: 'Two bricks hold the balance still. Then they come out.', prompt: 'Which side goes down?', visual: qve2Pic(`tip.${l.t}.${r.t}.held`), answer, others: all.filter((t) => t !== answer), about: [`even ${v}`], explainVisual: qve2Pic(`tip.${l.t}.${r.t}`), explain: `${qve7Both(l, r)}. ${lean ? 'The side with more goes down.' : 'Both sides are the same, so it stays level.'}`, who: () => 'That answer',
+      note: (t) => (t === all[2] ? `needs both sides to be the same. ${qve7Both(l, r)}.` : `needs that side to have more. ${qve7Both(l, r)}.`) }); } },
+  // The equal sign: which one is the same as 6, or as 4 + 3? Slip: the one that has the number itself in it, 6 + 4.
+  'qve7-same-as': (rng) => { for (;;) { const v = randInt(rng, 5, 12); const x = qve7Worth(rng, v, ['one', 'sum']); const right = !x.one && rng() < 0.3 ? qve7Thing(`${x.b}p${x.a}`) : qve7Worth(rng, v, ['sum', 'less']); const c = randInt(rng, 1, 4); const seen = x.one ? qve7Thing(rng() < 0.5 && v - c > 0 ? `${v}m${c}` : `${v}p${c}`) : qve7Thing(`${x.a}p${x.b + pick(rng, x.b > 1 ? [-1, 1] : [1])}`); const near = qve7Worth(rng, v + pick(rng, [-2, -1, 1, 2]), ['sum', 'less']); const all = [x, right, seen, near]; if (new Set(all.map((d) => d.say)).size < 4) continue;
+    return qve7Ask(rng, { prompt: `Which one is the same as ${x.say}?`, answer: right.say, others: [seen.say, near.say], about: [`even ${v}`], explainVisual: qve2Pic(`tip.${x.t}.${right.t}`), explain: right.a === x.b && right.b === x.a ? `The same two numbers trade places. Both are ${v}.` : x.one ? `${right.say} is ${v}, so both sides are the same.` : `${x.say} is ${v}, and ${right.say} is ${v} too.`, note: (t) => { const d = [seen, near].find((k) => k.say === t); return `is ${d.v}${x.one ? `, not ${v}` : `, but ${x.say} is ${v}`}.`; } }); } },
+  // The equal sign: how can you make the balance level? Put some on the light side or take some off the heavy side, never both among the choices.
+  'qve7-make-level': (rng) => { const k = randInt(rng, 1, 3); const light = randInt(rng, 4, 9); const heavy = light + k; const put = rng() < 0.5; const say = (what, m, side) => `${what === 'put' ? `Put ${m} on` : `Take ${m} off`} the ${side} side`; const one = put ? light : heavy; const sum = qve7Worth(rng, put ? heavy : light, ['sum']); const flip = rng() < 0.5; const near = k === 1 ? 2 : k + pick(rng, [-1, 1]); const sides = (m) => (put ? [heavy, light + m] : [light, heavy - m]);
+    const answer = put ? say('put', k, 'light') : say('take', k, 'heavy'); const wrong = [say('put', k, 'heavy'), say('take', k, 'light'), put ? say('put', near, 'light') : say('take', near, 'heavy')]; const tip = (t) => qve2Pic(`tip.${flip ? `${t}.${sum.t}` : `${sum.t}.${t}`}`);
+    return qve7Ask(rng, { prompt: 'How can you make the balance level?', visual: tip(String(one)), answer, others: shuffle(rng, wrong).slice(0, 2), about: [`level ${light} ${heavy}`], explainVisual: tip(put ? `${light}p${k}` : `${heavy}m${k}`), explain: `One side has ${heavy}, and the other has ${light}. ${answer}, and both sides have ${put ? heavy : light}.`, who: () => 'That way',
+      note: (t) => (t === wrong[0] ? 'gives more blocks to the side that is down already.' : t === wrong[1] ? 'takes blocks from the side that has fewer already.' : `leaves ${sides(near)[0]} on one side and ${sides(near)[1]} on the other.`) }); },
+  // The equal sign: a child's number sentence is not true. Why? What the two sides are worth, and never a rule about where numbers go.
+  'qve7-why-not': (rng) => { for (;;) { const e = qve7Sentence(rng, false); if (e.l.one && e.r.one) continue; const [v, w] = [e.l.v, e.r.v]; const say = (x, y) => `One side is ${x} and the other is ${y}`; const rules = ['Only one number can come after the equal sign', 'The biggest number has to come last']; const rule = pick(rng, e.r.one ? [rules[1]] : rules); const near = pick(rng, [w - 1, w + 1].filter((x) => x !== v)); const v2 = pick(rng, [v - 1, v + 1].filter((x) => x !== w)); const kid = qve7Kid(rng);
+    return qve7Ask(rng, { story: `${kid} writes ${e.text}.`, prompt: 'Why is it not true?', answer: say(v, w), others: rng() < 0.6 ? [rule, say(v, near)] : [say(v, near), say(v2, w)], about: e.about, explainVisual: qve2Pic(`tip.${e.l.t}.${e.r.t}`), explain: `${qve7Both(e.l, e.r)}. The two sides are not the same.`, who: () => 'That answer',
+      note: (t) => (t === rules[0] ? 'is not a rule. 7 = 4 + 3 is true, and a sum comes last.' : t === rules[1] ? 'is not a rule. 7 = 4 + 3 is true, and its biggest number comes first.' : t === say(v, near) ? (e.r.one ? `has one side wrong. Look at the ${w} again.` : `has one side wrong. Work out ${e.r.say} again.`) : (e.l.one ? `has one side wrong. Look at the ${v} again.` : `has one side wrong. Work out ${e.l.say} again.`)) }); } },
+  // The hidden number: in an adding sentence, a part most of the time and the whole at times, on either side of the sign. Slip: adding the numbers you see.
+  'qve7-plus-hidden': (rng) => { const whole = rng() < 0.3; const x = randInt(rng, 2, 9); const b = randInt(rng, Math.max(3, 8 - x), 9); const n = x + b; const [l, r] = qve2Swap(rng, x, b); const parts = qve7Turn(rng, [l, '+', r], n); const at = whole ? parts.lastIndexOf(n) : parts.indexOf(x, parts[1] === '=' ? 2 : 0); const h = qve7Hide(parts, at); const y = whole ? n : x;
+    return qve7Ask(rng, { story: h.said, prompt: qve7Hidden, visual: qve7Eq(h.text), answer: y, others: qve2Wrong(rng, y, [...shuffle(rng, whole ? [n - 1, Math.abs(x - b)] : [x - 1, x - 2]), y - 2, y - 3], whole ? [n + 1, n + 2, n + 3] : shuffle(rng, [n + b, x + 1, n, x + 2])), about: [`hide ${Math.min(x, b)} ${n}`], explainVisual: qve2Pic(whole ? `parts.${l}.${r}` : l === x ? `parts.${x}.${b}` : `parts.${b}.${x}`), explain: `${h.fill(y)}. ${whole ? `Put the ${l} and the ${r} together to find it.` : `${b} and ${x} make ${n}.`}`,
+      note: (w) => (whole ? (w === Math.abs(x - b) ? 'takes one number away from the other. The plus sign puts them together.' : `is too ${w < n ? 'few' : 'many'}. Start at ${Math.max(x, b)} and count on ${oe1Word(Math.min(x, b))}.`) : w === n + b ? `adds the two numbers you see. The ${n} is the whole already.` : w === n ? 'is the whole. The hidden number is only one part of it.' : `does not fit. Put it in, and ${b} + ${w} is ${b + w}, not ${n}.`) }); },
+  // The hidden number: how many went away? Slips: how many are left, the two numbers put together, one or two off.
+  'qve7-away-hidden': (rng) => { const n = randInt(rng, 8, 18); const x = randInt(rng, Math.max(2, n - 11), Math.min(9, n - 2)); const left = n - x; const parts = qve7Turn(rng, [n, '−', x], left); const h = qve7Hide(parts, parts[1] === '=' ? 4 : 2);
+    return qve7Ask(rng, { story: h.said, prompt: qve7Hidden, visual: qve7Eq(h.text), answer: x, others: qve2Wrong(rng, x, [...shuffle(rng, [x - 1, left]), x - 2, x - 3], shuffle(rng, [n + left, x + 1, left, x + 2])), about: [`hide ${Math.min(x, left)} ${n}`], explainVisual: qve2Pic(`parts.${left}.${x}`), explain: `${h.fill(x)}. ${left} are left, and ${left} and ${x} make ${n}.`,
+      note: (w) => (w === left ? 'is how many are left. Find how many went away.' : w === n + left ? `adds the two numbers you see. You cannot take that many away from ${n}.` : `does not fit. Put it in, and ${n} − ${w} is ${n - w}, not ${left}.`) }); },
+  // The hidden number: how many were there at the start? Slips: taking away again, how many are left, one or two off.
+  'qve7-start-hidden': (rng) => { const b = randInt(rng, 2, 9); const left = randInt(rng, Math.max(2, 7 - b), 9); const x = b + left; const parts = qve7Turn(rng, [x, '−', b], left); const h = qve7Hide(parts, parts[1] === '=' ? 2 : 0);
+    return qve7Ask(rng, { story: h.said, prompt: qve7Hidden, visual: qve7Eq(h.text), answer: x, others: qve2Wrong(rng, x, [...shuffle(rng, [Math.abs(left - b), x - 1, left]), x - 2], [x + 1, x + 2, x + 3]), about: [`hide ${Math.min(b, left)} ${x}`], explainVisual: qve2Pic(`parts.${left}.${b}`), explain: `${h.fill(x)}. Put the ${b} back with the ${left}, and you have ${x}.`,
+      note: (w) => (w === left ? `is how many are left. There were more before ${b} went away.` : w === Math.abs(left - b) ? `is less than you need. Put the ${b} back with the ${left}.` : `does not fit. Put it in, and ${w} − ${b} is ${w - b}, not ${left}.`) }); },
+  // The hidden number: two numbers on each side, the hidden one in any of the four places. Slips: the sum taken for what comes next, everything added.
+  'qve7-both-sides': (rng) => { for (;;) { const v = randInt(rng, 5, 12); const known = qve7Worth(rng, v, ['sum', 'sum', 'less']); const d = randInt(rng, 1, Math.min(6, v - 1)); const minus = rng() < 0.2 && v + d <= 15; const x = minus ? v + d : v - d; const mine = minus ? [x, '−', d] : rng() < 0.5 ? [x, '+', d] : [d, '+', x]; const first = rng() < 0.5; const at = mine.indexOf(x); if (x === d || x === known.a || x === known.b) continue; const say = [known.a, QVE7_OPS[known.op], known.b]; const h = qve7Hide(first ? [...mine, '=', ...say] : [...say, '=', ...mine], first ? at : at + 4); const pic = minus ? `${x}m${d}` : `${mine[0]}p${mine[2]}`;
+    return qve7Ask(rng, { story: h.said, prompt: qve7Hidden, visual: qve7Eq(h.text), answer: x, others: qve2Wrong(rng, x, minus ? [v, x - 1, v - d, x - 2] : [x - 1, x - 2, x - 3], minus ? [x + 1, x + 2, x + 3] : shuffle(rng, [v, x + 1, v + d])), about: [`even ${v}`], explainVisual: qve2Pic(`tip.${first ? `${pic}.${known.t}` : `${known.t}.${pic}`}`), explain: `${known.say} is ${v}, so the other side has to be ${v} too. ${mine.join(' ')} is ${v}.`,
+      note: (w) => (w === v ? `is what ${known.say} makes. On the other side, the ${d} counts too.` : minus && w < d ? `is too small. You could not take ${d} away from it.` : `does not fit. Put it in, and that side is ${minus ? w - d : w + d}, not ${v}.`) }); } },
+  // The hidden number: in which one is it 4? Beside it, sentences where 4 is a number you can see, or that hide one more or one fewer.
+  'qve7-holds': (rng) => { for (;;) { const x = randInt(rng, 2, 9);
+    const line = (h, b, kind) => { const p = kind === 'plus' ? (rng() < 0.5 ? [h, '+', b, '=', h + b] : [b, '+', h, '=', h + b]) : kind === 'went' ? [h + b, '−', h, '=', b] : [h, '−', b, '=', h - b]; const at = kind === 'plus' ? (p[0] === h && !(p[2] === h) ? 0 : 2) : kind === 'went' ? 2 : 0; return { ...qve7Hide(p, at), h, sees: p.filter((q, i) => i !== at && typeof q === 'number') }; };
+    const any = (h) => { const kind = pick(rng, h > 3 ? ['plus', 'plus', 'went', 'start'] : ['plus', 'plus', 'went']); return line(h, kind === 'start' ? randInt(rng, 1, h - 1) : randInt(rng, 2, 9), kind); };
+    const other = pick(rng, oe1Range(2, 9).filter((k) => k !== x)); const three = [rng() < 0.25 ? line(x, x, pick(rng, ['plus', 'went'])) : any(x), line(other, x, pick(rng, ['plus', 'went'])), any(x + pick(rng, x > 2 ? [-1, 1] : [1]))]; if (new Set(three.map((t) => t.text)).size < 3) continue; const by = Object.fromEntries(three.map((t) => [t.text, t]));
+    return qve7Ask(rng, { prompt: `In which one is the hidden number ${x}?`, answer: three[0].text, others: [three[1].text, three[2].text], about: [`holds ${x}`], explain: `Put ${qve2An(x)} ${x} in, and ${three[0].fill(x)}. Both sides are the same.`, note: (t) => (by[t].sees.includes(x) && by[t].h !== x ? `has ${qve2An(x)} ${x} you can see. The one that hides is ${by[t].h}.` : `hides ${qve2An(by[t].h)} ${by[t].h}, because ${by[t].fill(by[t].h)}.`) }); } },
+  // The hidden number: which one tells you what it is? Putting back for a hidden start, half the time, and taking away for a hidden part.
+  'qve7-find-it': (rng) => { for (;;) { const a = randInt(rng, 2, 9); const b = randInt(rng, 2, 9); const n = a + b; if (n < 7 || a === b) continue; const kind = pick(rng, ['start', 'start', 'plus', 'went']); const h = kind === 'start' ? qve7Hide([n, '−', b, '=', a], 0) : kind === 'went' ? qve7Hide([n, '−', a, '=', b], 2) : rng() < 0.5 ? qve7Hide([a, '+', b, '=', n], 0) : qve7Hide([b, '+', a, '=', n], 2);
+    const up = kind === 'start'; if (up && a < b) continue; const right = up ? `${a} + ${b}` : `${n} − ${b}`; const turned = up ? `${a} − ${b}` : `${n} + ${b}`; const off = b + pick(rng, b > 2 && !up ? [-1, 1] : b + 1 === a ? [2] : [1]); const near = up ? `${a} + ${off}` : `${n} − ${off}`;
+    return qve7Ask(rng, { story: h.said, prompt: 'Which one tells you the hidden number?', visual: qve7Eq(h.text), answer: right, others: [turned, near], about: [`hide ${Math.min(a, b)} ${n}`], explainVisual: qve2Pic(up ? `parts.${a}.${b}` : `parts.${b}.${a}`), explain: up ? `Some went away. Put the ${b} back with the ${a}, and you have ${n}.` : `${n} is the whole. Take the ${b} away, and ${a} is the part that hides.`,
+      note: (t) => (t === near ? `has ${qve2An(off)} ${off} in it. Look at the numbers you can see.` : up ? `takes the ${b} away again. It has to go back.` : `makes a number bigger than ${n}, and ${n} is the whole.`) }); } },
+  // Three numbers: which two make ten? (The plan's M3: any two can go first, so the question asks for the ten.)
+  'qve7-which-ten': (rng) => { const p = qve7Trio(rng); const [x, y, z] = p.order; const pairs = [[x, y], [y, z], [x, z]]; const say = ([k, m]) => `${k} and ${m}`; const right = pairs.find(([k, m]) => k + m === 10);
+    return qve7Ask(rng, { story: `You want to add ${p.text}.`, prompt: 'Which two numbers make ten?', answer: say(right), others: pairs.filter((t) => t !== right).map(say), about: qve7Keys(p), explainVisual: qve7Joined(p), explain: `${say(right)} make ten. Then add ${p.c}, and that is ${p.n}.`, note: (t) => `make ${t.match(/\d+/g).map(Number).reduce((k, m) => k + m, 0)}, not ten.` }); },
+  // Three numbers: how many in all, with a ten most of the time, a double at times, and now and then neither. Slips: only two of them, one used twice.
+  'qve7-three-sum': (rng) => { const r = rng(); const p = qve7Trio(rng, r < 0.6 ? 'ten' : r < 0.8 ? 'twins' : 'plain'); const { a, b, c, n } = p; const two = a + b; const extra = pick(rng, [a, b]);
+    return qve7Ask(rng, { prompt: `What is ${p.text}?`, answer: n, others: qve2Wrong(rng, n, [...shuffle(rng, [two, n - 1]), n - 2], shuffle(rng, [n + extra, n + 1, n + 2])), about: qve7Keys(p), explainVisual: qve7Joined(p), explain: `${a} and ${b} make ${two}. Then add the ${c} that is left, and that is ${n}.`,
+      note: (w) => (w === two ? 'is only two of the numbers. One more has to be added.' : w === n + extra && w > n + 2 ? `is too many. It is as if the ${extra} was used twice.` : `is too ${w < n ? 'few' : 'many'}. Add two of the numbers, and then the last one.`) }); },
+  // Three numbers: which one is the same, with the ten made? Slips: a number of the ten added again, the other one added again, the last one off by one.
+  'qve7-same-three': (rng) => { const p = qve7Trio(rng); const { a, b, c, n } = p; const wrong = [...new Set([a, b, c === 1 ? 2 : c - 1, c + 1])].filter((k) => k !== c).map((k) => `10 + ${k}`); const used = shuffle(rng, [a, b].map((k) => `10 + ${k}`)); const others = [used[0], pick(rng, wrong.filter((t) => t !== used[0]))];
+    return qve7Ask(rng, { prompt: `Which one is the same as ${p.text}?`, answer: `10 + ${c}`, others, about: qve7Keys(p), explainVisual: qve7Joined(p), explain: `${a} and ${b} make the ten, so only the ${c} is left. That is ${n}.`, note: (t) => { const k = Number(t.split(' + ')[1]); return [a, b].includes(k) ? `adds the ${k} again. It is in the ten already.` : `is ten and ${k}. Which two numbers make the ten, and what is left?`; } }); },
+  // Three numbers: which three make ten? Slips: two that make ten with one more besides, and three that make nine, eleven or twelve.
+  'qve7-three-ten': (rng) => { const three = (n) => { for (;;) { const a = randInt(rng, 1, 7); const b = randInt(rng, 1, 7); const c = n - a - b; if (c >= 1 && c <= 7 && ![a + b, a + c, b + c].includes(10)) return [a, b, c]; } }; const right = three(10); const x = randInt(rng, 1, 9); const past = shuffle(rng, [x, 10 - x, randInt(rng, 1, 4)]); const near = three(10 + pick(rng, [-1, 1, 2])); const say = (t) => t.join(' + '); const all = [right, ...(rng() < 0.6 ? [past, near] : [near, three(10 + pick(rng, [-1, 1]))])]; if (new Set(all.map((t) => [...t].sort().join())).size < 3) return GENERATORS['qve7-three-ten'](rng); const s = [...right].sort((m, k) => m - k);
+    return qve7Ask(rng, { prompt: 'Which three numbers make ten?', answer: say(right), others: all.slice(1).map(say), about: [`three ${s.join(' ')}`], explainVisual: qve2Pic(`frames.g${right[0]}o${right[1]}b${right[2]}`), explain: `${right[0]} and ${right[1]} make ${right[0] + right[1]}, and ${right[2]} more make ten.`,
+      note: (t) => { const k = t.split(' + ').map(Number); const v = k[0] + k[1] + k[2]; const i = k.findIndex((m) => v - m === 10); return i >= 0 ? `goes past ten. Two of them make ten already, and the ${k[i]} is left over.` : `makes ${v}. That is too ${v < 10 ? 'few' : 'many'}.`; } }); },
+  // Three numbers: a story of three groups. Slips: only two of the groups, one or two off.
+  'qve7-three-story': (rng) => { const r = rng(); let p = qve7Trio(rng, r < 0.6 ? 'ten' : r < 0.8 ? 'twins' : 'plain'); while (Math.min(...p.order) < 2) p = qve7Trio(rng); const { a, b, c, n } = p; const [x, y, z] = p.order; const [story, prompt] = pick(rng, QVE7_TALES)(qve7Kid(rng), x, y, z); const heard2 = x + y;
+    return qve7Ask(rng, { story, prompt, visual: qve2Pic(`trio.${p.order.join('.')}`), answer: n, others: qve2Wrong(rng, n, [...shuffle(rng, [heard2, n - 1]), n - 2, n - 3], [n + 1, n + 2, n + 3]), about: qve7Keys(p), explainVisual: qve7Joined(p), explain: `Add in any order. ${a} and ${b} make ${a + b}, and ${c} more make ${n}.`,
+      note: (w) => (w === heard2 ? 'is only the first two groups. There is one more group to add.' : `is too ${w < n ? 'few' : 'many'}. Add two of the groups, and then the last group.`) }); },
+  // Three numbers: two taken away, in any order, one of them the loose ones, so that it lands on ten. Slips: only one taken, one put back, one or two off.
+  'qve7-take-two': (rng) => { for (;;) { const o = randInt(rng, 1, 8); const r = randInt(rng, 1, 8); if (o === r) continue; const n = 10 + o; const left = 10 - r; const [x, y] = qve2Swap(rng, o, r);
+    return qve7Ask(rng, { prompt: `What is ${n} − ${x} − ${y}?`, answer: left, others: qve2Wrong(rng, left, [left - 1, left - 2, left - 3], shuffle(rng, [10, n - r, left + 1])), about: [`two ${n} ${r}`], explainVisual: qve2Pic(`frames.g${10 - r}g${r}x.g${o}x`), explain: `Take the ${o} first, and land on ten. Then take ${r} more, and ${left} ${left === 1 ? 'is' : 'are'} left.`,
+      note: (w) => (w === 10 ? `is what is left when only the ${o} goes. The ${r} has to go too.` : w === n - r ? `is what is left when only the ${r} goes. The ${o} has to go too.` : `is too ${w < left ? 'few' : 'many'}. Take one number away, and then the other.`) }); } },
 });
 
 // ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes

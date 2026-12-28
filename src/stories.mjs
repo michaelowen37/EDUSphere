@@ -15794,7 +15794,7 @@ export const COURSE_GOALS = {
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
   'numbers-1': 'Reading, writing, counting and comparing numbers to one hundred twenty, and seeing the tens and ones inside them',
-  'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, and telling a story with a number sentence',
+  'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, what the equal sign means, finding a hidden number, and telling a story with a number sentence',
   'shapes-1': 'Flat and solid shapes, halves and fourths, measuring length, telling time, and reading tally charts and graphs',
   'reading-1': 'Reading whole words and whole sentences, and telling what happened',
   'science-1': 'Finding the patterns in the sky, in water and in what animals need',
@@ -16537,6 +16537,8 @@ export const COLOR_PAGES = {
   'find-out-and-show': ['D495', 'A pond with a duck and three ducklings on it, a frog on a lily pad, tall cattails, and a picnic blanket on the grass with an open sketch pad and two crayons, drawn as an outline to color'],
   'make-ten-to-add': ['D514', 'A child at a kitchen counter putting the last muffin into a full baking tin, more muffins on a plate beside it, a mixing bowl, a rolling pin, a cat on a stool and a window with curtains'],
   'doubles-and-near': ['D515', 'Twin children in matching raincoats and boots jumping in two puddles side by side, a smaller child running to join them, a dog with an umbrella, a fence, flowers and a house behind'],
+  'add-to-subtract': ['D528', 'A bear in a scarf lifting a blanket off a pile of toys on a rug, a ball, a toy train and a drum showing, a mouse peeking out from the other side, a lamp, a bookshelf and a round window behind'],
+  'the-missing-number': ['D529', 'A fox detective in a checked cap looking under an upside down flowerpot with a magnifying glass, more flowerpots on a garden shelf, a snail on the path, sunflowers and a fence behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

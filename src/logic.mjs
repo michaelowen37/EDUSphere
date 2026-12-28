@@ -1158,6 +1158,7 @@ export const COURSES = [
     title: 'Beat, high, low, loud, soft',
     audience: 'Grade 1',
     readAloud: true,
+    linear: false,   // each lesson opens after the ones it names in requires, by its idea: beat before speed, pitch before loudness (pass QW)
     modules: MUSIC1_MODULES(),
   },
   {
@@ -28807,97 +28808,157 @@ function GRADE2_CIVICS_MODULES() { return [
   },
 ]; }
 
-function MUSIC1_MODULES() { return [
+// ---- Beat, speed, high and loud (pass QW, engineer XR) ----
+// In plain terms: until this pass these lessons told a child about music and no music was heard. Now each line and each question holds a row of
+// dots that plays when it is tapped (the note player, qwrRead), and one lesson of two ideas is two. The rows are read with four rules a line
+// teaches before a question asks: across is time, higher is higher, a bigger dot is louder, and dots close together are a fast beat.
+function MUSIC1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows.join('+') }); return [
+  // The new idea: the beat goes on evenly while the rhythm dances on top, and it goes on in your head even when nobody plays it.
   {
     id: 'the-steady-beat',
     order: 1,
-    title: 'The steady beat',
-    tagline: 'The pulse under every song, fast or slow',
-    requires: [],
+    title: 'The beat goes on',
+    tagline: 'It keeps going, even when nobody plays it',
+    requires: ['beat-and-sound'],
+    requiresWhy: 'The beat goes on builds on kindergarten\'s Beat and sound, which shows a beat as even dots and a rhythm as long and short sounds. Here a child hears both at once and tells them apart.',
     lesson: {
-      // Full standard (pass KX): 19 TAC 117.106 (Music, Grade 1, Adopted 2013) read in full. The old plan cited (1)(A),
-      // which is really the five voices; the beat lives in (5)(B) (steady beat in excerpts from various periods and
-      // cultures), (6)(C) (beat versus rhythm, faster/slower) and (1)(C) (tempo words allegro and largo), all taught here. A
-      // spoken script where there was none: the beat as the even pulse, kept with hands and feet; rhythm as the pattern of
-      // long and short sounds on top; the beat staying even while words and tune change; tempo as the speed of the beat,
-      // with the musicians' words; and a beat in music from every time and place.
       prose: true,
-      paragraphs: ['Most songs have a steady pulse under them, even, like a clock, and that is the **beat**. A ticking clock keeps one, and so does your heart. You can keep the beat with your hands, clapping, or tap it on your knees, or march to it, left, right, left, right, one step on every pulse. The words of a song change and the tune goes up and down, but the beat stays even underneath. Find the beat and you can join in.', 'The beat is not the same as the **rhythm**. The beat is the steady pulse. The rhythm is the pattern of long and short sounds on top of it, the way the words fall. Clap your name, and some claps are quick and some are slow. That is a rhythm. Clap, clap, clap, clap, all even, and that is a steady beat. In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm, and the steady beat is the even pulse under it.', 'A beat can go fast or slow, and the speed of the beat is called the **tempo**. Musicians use two Italian words for it. **Allegro** means fast and lively, and **largo** means slow and wide. A song can speed up or slow down, and when it does, the tempo has changed. People all over the world make music with a beat, long ago and today, in a drum circle, an old waltz, a march and a song on the radio.'],
-      keyIdea: 'The beat is the even pulse under a song, and the rhythm is the pattern of long and short sounds on top. The speed of the beat is the tempo, allegro for fast and largo for slow.',
-      example: { kind: 'flow', steps: ['tick', 'tick', 'tick', 'tick'], caption: 'Four even beats, the way a clock ticks. That is the pulse a song is built on.' },
+      paragraphs: ['Most songs have a steady pulse under them, even, like a clock, and that is the **beat**. You can clap it, nod it, blink it or tap a toe. The drum in this lesson plays a row of dots, and each dot is one sound. When the dots are all the same space apart, the beat is steady.', 'The **rhythm** is the pattern of long and short sounds on top of the beat, the way the words of a song fall. In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm, and the steady beat is the even one underneath.', 'A beat goes on even when nobody plays it. If the drum leaves one out, keep counting in your head, and you will come in at the right time. People all over the world make music with a beat, long ago and today, and some old songs float with no steady beat at all.'],
+      keyIdea: 'The beat is the even pulse under a song, and the rhythm is the pattern of long and short sounds on top. The beat goes on even when nobody plays it.',
+      example: { ...c('duo.dm.4o4o4o4o.b.5o555o5o'), caption: 'The drum keeps the beat, and the bell plays the rhythm on top. Tap it and listen.',
+        another: ['Walk down the hall and sing at the same time. Your feet keep the beat, and your mouth has the rhythm.', { text: 'Clap one, two, three, then hush for four, then clap five. Did you come in on time?', visual: c('clip.dm.4o4o4ooo4o4o') }] },
+      pictures: [{ serial: 'P625', step: 15, alt: 'Four people of different ages sitting in a ring on the grass and playing hand drums together, a grandmother, a father and two children' }],
       script: [
-        { say: 'Put a hand on your heart. That steady thump is a beat, and a ticking clock keeps one too. Most songs have a steady pulse under them, even, like a clock, and that is the beat.', show: { kind: 'flow', steps: ['tick', 'tick', 'tick', 'tick'] } },
-        { say: 'You can keep the beat with your hands, clapping, or tap it on your knees, or march to it. Left, right, left, right, one step on every pulse. You can nod it or tap a toe too.', show: { kind: 'loop', steps: ['left', 'right', 'left', 'right'] } },
-        { say: 'The words of a song change and the tune goes up and down, but the beat stays even underneath the music. Hum a song with your mouth closed and tap the table. The tapping is the beat.', show: { kind: 'icon', name: 'music' } },
-        { say: 'The beat is not the same as the rhythm. The beat is the steady pulse. The rhythm is the pattern of long and short sounds on top of it, the way the words fall.', show: { kind: 'flow', steps: ['long', 'short', 'short', 'long'] } },
-        { say: 'Clap your name. Some claps are quick and some are slow. That is a rhythm. Now clap, clap, clap, clap, all even. That is a steady beat.', show: { kind: 'flow', steps: ['clap', 'clap', 'clap', 'clap'] } },
-        // Pass MY: the beats a reading lesson claps in a word are its rhythm here (round one's lesson check).
-        { say: 'In reading, we clap the beats in a word. Rabbit. Rab, bit. In music, those claps are the word\'s rhythm, and the steady beat is the even pulse under it.', show: null },
-        { say: 'A beat can go fast or slow, and the speed of the beat is called the tempo. Musicians use two Italian words for it. Allegro means fast and lively, and largo means slow and wide.', show: { kind: 'twoway', a: 'allegro', b: 'largo', top: 'fast', bottom: 'slow' } },
-        { say: 'A song can speed up or slow down. When it does, the tempo has changed, and your clapping has to change with it.', show: { kind: 'flow', steps: ['slow', 'faster', 'fast'] } },
-        { say: 'People all over the world make music with a beat, long ago and today. A drum circle, an old waltz, a march, and a song on the radio. Find the beat and you can join in.', show: { kind: 'icon', name: 'music' } },
+        { say: 'Here is a row of dots, and each dot is one sound. Tap the row, and listen to the drum.', show: c('clip.dm.4o4o4o4o4o4o') },
+        { say: 'Every sound waits just as long as the one before it, like the ticks of a clock. That is a steady beat, and most songs have that even pulse under them.', show: c('clip.ds.4o4o4o4o') },
+        { say: 'Ondine marches to it, one step on every beat. Left, right, left, right! You can clap a beat, nod it, blink it or tap a toe.', show: c('clip.dm.4o4o4o4o') },
+        { say: 'Tap this one. Is it a steady beat? No, because it leaves a beat out, and there is a hole where a dot should be.', show: c('clip.dm.4o4ooo4o4o4o') },
+        { say: 'This one squeezes in a quick extra sound. Two of its beats sit too close together, so Ondine would trip if she marched to it.', show: c('clip.bm.5o5o555o5o') },
+        { say: 'Here is a secret. When a beat is left out, the beat still goes on in your head. One, two, three, hush, five, six. Which beat is missing? Four!', show: c('clip.dm.4o4o4ooo4o4o') },
+        { say: 'Now two things play at once. The drum goes evenly underneath, and the bell plays the words of a song on top. Tap it, and listen for both.', show: c('duo.dm.4o4o4o4o.b.5o555o5o') },
+        { say: 'Which one keeps the steady beat? The drum, because its dots are all the same space apart. The bell plays the rhythm, the pattern of long and short sounds.', show: c('duo.dm.4o4o4o4o.b.555o555o') },
+        { say: 'Look before you choose, because it is not always the drum. Here the bell keeps the beat, and the drum has the rhythm.', show: c('duo.dm.4o444o4o.b.5o5o5o5o') },
+        { say: 'And who keeps the beat here? Both of them, because both rows are even. That happens in real songs too.', show: c('duo.dm.4o4o4o4o.b.5o5o5o5o') },
+        { say: 'Listen to 1, and then to 2. What changed? The rhythm on top, because the bell has a new pattern. The drum\'s beat went on just the same.', show: c('duo.dm.4o4o4o4o.b.5o555o5o', 'duo.dm.4o4o4o4o.b.555o555o') },
+        { say: 'Try these two. What changed now? The speed of the beat, because the dots in 2 are farther apart. And if 1 and 2 were just alike, then nothing changed.', show: c('duo.dm.4o4o4o4o.b.5o555o5o', 'duo.ds.4o4o4o4o.b.5o555o5o') },
+        { say: 'Barnabas claps the words of a song, some quick and some slow, and that is the rhythm. Then he marches and claps the words together. His feet keep the beat and his hands have the rhythm, so he has both at once!', show: c('duo.dm.4o4o4o4o.b.555o5o5o') },
+        { say: 'In reading, we clap the beats in a word. Rab, bit. In music, those claps are the word\'s rhythm, and the steady beat is the even one underneath.', show: { kind: 'studio', show: 'sound.ss' } },
+        { say: 'This one goes in threes, the way a waltz does. Strong, light, light, strong, light, light. The beat is still steady.', show: c('clip.dm.4o4o4o4o4o4o.511511') },
+        { say: 'People all over the world make music with a beat, long ago and today. Some old songs float with no steady beat at all, and that is music too.', show: { kind: 'icon', name: 'music' } },
+        { say: 'Now you try, with your grown-up. Your grown-up taps a steady beat on the table, and you clap the words of a song on top. Then your grown-up stops for two beats. Can you both keep it going in your heads?', show: c('duo.dm.4o4o4o4o.b.555o5o5o') },
       ],
     },
-    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(5)(B) (identify steady beat in short musical excerpts from various periods or times in history and diverse cultures), 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches beat against rhythm and faster against slower, and leaves out higher and lower, louder and softer, and simple patterns, and hearing them in a musical performance) and 117.106(b)(1)(C) in part (use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches the tempo words, and leaves out the dynamics words, which Loud and soft teaches), and the National Core Arts Standards MU:Re7.2.1a (with limited guidance, demonstrate and identify how specific music concepts (such as beat or pitch) are used in various styles of music for a purpose) and MU:Re8.1.1a (with limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent).'],
-    generators: ['mu1-beat', 'mu1-beat-or-rhythm', 'mu1-tempo', 'mu1-beat', 'mu1-tempo', 'mu1-beat-or-rhythm'],
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(5)(B) in part (identify steady beat in short musical excerpts from various periods or times in history and diverse cultures; this lesson teaches hearing and seeing a steady beat in short rows the app plays, and leaves out excerpts of recorded music from other times and cultures) and 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches beat against rhythm, heard and seen, and leaves out higher and lower, louder and softer, and faster and slower, which the next three lessons teach, simple patterns, and hearing them in a musical performance), and the National Core Arts Standards MU:Re7.2.1a in part (with limited guidance, demonstrate and identify how specific music concepts (such as beat or pitch) are used in various styles of music for a purpose; this lesson teaches how a beat is used in a march and under a song, and leaves out demonstrating it).', 'What a beat is, and that old church chant was sung without a regular one: Exploring the Arts, Introduction to Music, Louisiana pressbooks, read December 28, 2026. A waltz is dance music in threes: Wikipedia, Waltz (music), read December 28, 2026.'],
+    generators: ['qwr-steady-row', 'qwr-who-keeps', 'qwr-missing-beat', 'qwr-beat-change', 'qwr-beat-or-both'],
   },
+  // The new idea: tempo is how fast the beat goes, and it is not how loud.
+  {
+    id: 'fast-and-slow',
+    order: 2,
+    title: 'Allegro and largo',
+    tagline: 'Two words for how fast the beat goes',
+    requires: ['the-steady-beat'],
+    requiresWhy: 'Allegro and largo builds on The beat goes on, since how fast a beat goes can only be heard once the beat is found.',
+    lesson: {
+      prose: true,
+      paragraphs: ['How fast the beat goes is called the **tempo**. Musicians in many countries use Italian words for it. **Allegro** means fast, and **largo** means slow and broad. Some music is in the middle, and that is fine too.', 'You can see a tempo in a row of dots. Dots that sit close together are a fast beat, and dots that sit far apart are a slow one. If the dots move closer as they go, the music speeds up. If they spread out, it slows down.', 'Fast is not the same as loud. A drum can play allegro very softly, and it can play largo loudly. Fast is not better than slow either. The song needs what it needs.'],
+      keyIdea: 'Tempo is how fast the beat goes. Allegro is fast, and largo is slow.',
+      example: { ...c('clip.pf.5o5o5o5o5o5o5o5o', 'clip.ps.5o5o5o5o'), caption: 'Tap 1 for allegro, and tap 2 for largo. Only the wait between the notes is different.',
+        another: ['Brush your teeth allegro, and then largo. Which one gets into the corners?', { text: 'This row is soft, and it is still allegro.', visual: c('clip.df.4o4o4o4o4o4o4o4o.1') }] },
+      pictures: [{ serial: 'P626', step: 6, alt: 'A turtle plodding across the sand with one foot lifted, and far behind it a small mouse running home to its hole in a grassy bank' }],
+      script: [
+        { say: 'A steady beat can go fast, and it can go slow. Tap 1, and then tap 2. Which beat would you run to?', show: c('clip.df.4o4o4o4o4o4o4o4o', 'clip.ds.4o4o4o4o') },
+        { say: 'How fast the beat goes has a name. It is called the tempo. Look at the spaces, because dots that sit close together make a fast beat.', show: c('clip.df.4o4o4o4o4o4o4o4o') },
+        { say: 'Musicians in many countries use Italian words for tempo. Allegro means fast. Tap it, and make your fingers run along.', show: c('clip.pf.5o5o5o5o5o5o5o5o') },
+        { say: 'Largo means slow. The notes are far apart, like the steps of a giant.', show: c('clip.ps.5o5o5o5o') },
+        { say: 'Some music is in the middle, not allegro and not largo. Its beat goes like an easy walk.', show: c('clip.bm.5o5o5o5o5o5o') },
+        { say: 'Which one is allegro? The first row, because its dots are the closest together. Which one is largo? The last row, because its dots are the farthest apart. And the row in the middle is in the middle!', show: c('clip.bf.5o5o5o5o5o5o5o5o', 'clip.bm.5o5o5o5o5o5o', 'clip.bs.5o5o5o5o') },
+        { say: 'Put one foot down on every beat. A turtle plods across the sand to a largo beat, and a mouse runs home to an allegro one. Who else walks largo? A sleepy bear does!', show: c('clip.ds.4o4o4o4o', 'clip.df.4o4o4o4o4o4o4o4o') },
+        { say: 'Now watch out! Fast is not the same as loud. These dots are small, so this row is soft, and it is still allegro.', show: c('clip.df.4o4o4o4o4o4o4o4o.1') },
+        { say: 'These dots are big, so this row is loud. Its beat still goes slowly, so it is largo.', show: c('clip.ds.4o4o4o4o.5') },
+        { say: 'Fast is not better than slow. A song for a race wants allegro, and a song for rocking a baby wants largo. The song needs what it needs.', show: c('clip.pf.5o5o5o5o5o5o5o5o', 'clip.ps.5o5o5o5o') },
+        { say: 'What does the beat do here? It speeds up, because the dots come closer and closer. That is a change of tempo.', show: c('clip.du.4o4o4o4o4o4o4o') },
+        { say: 'And here it slows down, because the dots spread out. If the spaces never changed, the beat would stay the same.', show: c('clip.dw.4o4o4o4o4o4o4o') },
+        { say: 'Listen to 1, and then to 2. What changed? The tempo, because the dots moved closer together. They are still the same size.', show: c('clip.pm.5o5o5o5o', 'clip.pf.5o5o5o5o') },
+        { say: 'What changed this time? How loud it is, because the dots grew bigger. The tempo stayed right where it was. And if 1 and 2 were just alike, then nothing changed.', show: c('clip.pm.5o5o5o5o.1', 'clip.pm.5o5o5o5o.5') },
+        { say: 'If a page of music says allegro at the top, play it with a fast beat. If it says largo, play it with a slow beat. The word tells you how fast, and not how loud.', show: c('clip.bf.5o5o5o5o5o5o', 'clip.bs.5o5o5o5o') },
+        { say: 'Now you try, with your grown-up. One of you says allegro or largo, and the other one taps a beat to match. Can you tap allegro softly, and largo loudly?', show: c('clip.df.4o4o4o4o4o4o4o4o.1', 'clip.ds.4o4o4o4o.5') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(1)(C) in part (use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches the words tempo, allegro and largo, and leaves out dynamics, forte and piano, which Forte and piano teaches), 117.106(b)(3)(E) in part (perform music using tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches what allegro and largo ask a player to do, and leaves out performing, which its last line asks for with a grown-up, and dynamics) and 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches faster against slower, heard and seen, and leaves out the other pairs, simple patterns, and hearing them in a musical performance), and the National Core Arts Standards MU:Re8.1.1a in part (with limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent; this lesson teaches tempo, and leaves out demonstrating it).', 'Allegro as fast and largo as slow and broad, with their beats a minute: Lumen Learning, Music Appreciation, Tempo Markings and Changes, read December 28, 2026.'],
+    generators: ['qwr-which-tempo', 'qwr-tempo-change', 'qwr-who-walks', 'qwr-tempo-words', 'qwr-fast-or-loud'],
+  },
+  // The new idea: pitch is how high or low a sound is, and two things of one kind tell it by their size.
   {
     id: 'high-and-low',
-    order: 2,
-    title: 'High and low',
-    tagline: 'A bird and a cow',
-    requires: ['the-steady-beat'],
+    order: 3,
+    title: 'Which note is higher?',
+    tagline: 'A tune that climbs, a tune that sinks, and a very big drum',
+    requires: ['beat-and-sound'],
+    requiresWhy: 'Which note is higher? builds on kindergarten\'s Beat and sound, where a little bell sounds higher than a big one. Here a child hears notes and follows a whole tune up and down.',
     lesson: {
-      // Full standard (pass KX): the old plan cited (1)(B), which is really the instrument families; higher and lower live in
-      // (6)(C). A spoken script: high and low is pitch; a bird, a whistle and a squeak are high, thunder and a truck are low;
-      // bigger things usually sound lower; a child's voice is higher than a grown-up's; the piano's keys climb to the right;
-      // a tune goes up and down; the voice can slide from low to high.
       prose: true,
-      paragraphs: ['A bird sings high, and a cow moos low. A whistle and a squeak are high, and thunder and a truck engine are low. High and low in music is called **pitch**. Slide your voice from a growl to a squeak, and that slide is the pitch going from low to high, with every pitch in between. The roar of a lion is low, and the squeak of a mouse is high.', 'When two things are the same kind, the bigger one usually sounds lower. Put two bells side by side, and the bigger bell sounds lower and the little bell sounds higher. A grown-up is bigger than a child, so a grown-up\'s voice is usually lower, and a child\'s voice is higher.', 'On a piano, the keys go from low to high, from the left end to the right end. Walk your fingers to the right and the notes climb higher. Walk them to the left and the notes sink lower. A tune is a walk up and down between high and low. When the notes climb, the tune is going up, and when they sink, it is going down.'],
-      keyIdea: 'High and low is pitch. A bird is high and a cow is low, a big bell sounds lower than a little one, and on a piano the notes climb to the right.',
-      example: { kind: 'twoway', a: 'a bird', b: 'a cow', top: 'high', bottom: 'low', caption: 'Two animals, two pitches. The bird is high, and the cow is low.' },
+      paragraphs: ['How high or low a sound is, is called its **pitch**. A bird sings high, and a cow moos low. In these rows, a higher dot is a higher sound. High is not the same as loud, since a low note can be the loud one.', 'A tune is a walk up and down. When the notes climb, the tune goes up, and when they sink, it goes down. On a piano, the low notes are at the left end and the high notes are at the right end, so right is higher.', 'When two things are the same kind, the bigger one usually sounds lower. A big drum sounds lower than a little drum, and a big bell sounds lower than a little bell. A long metal bar sounds lower than a short one. It only works for things of the same kind.'],
+      keyIdea: 'High and low is pitch. A tune goes up and down, and when two things are the same kind, the bigger one usually sounds lower.',
+      example: { ...c('clip.bs.8', 'clip.bs.1'), caption: 'Tap 1, and then tap 2. The first bell note is high, and the second one is low.',
+        another: ['Hum the lowest note you can, and then climb to a high one. How many steps did you take?', { text: 'The big drum sounds the lowest, and the little one sounds the highest.', visual: c('size.drum.321') }] },
+      pictures: [{ serial: 'P627', step: 12, alt: 'A girl blowing a big silver whistle with puffed cheeks, and beside her a boy tapping a little red drum with his fingertips' }],
       script: [
-        { say: 'This is a bird. A bird sings high, tweet, tweet. A cow moos low, moo. High and low in music is called pitch.', show: { kind: 'icon', name: 'bird' } },
-        { say: 'A whistle and a squeak are high. Thunder and a truck engine are low. Listen for whether a sound is up high or down low.', show: { kind: 'twoway', a: 'a whistle', b: 'thunder', top: 'high', bottom: 'low' } },
-        { say: 'Slide your voice from a growl to a squeak. That slide is the pitch going from low to high, and you just made every pitch in between. The roar of a lion is low, and the squeak of a mouse is high.', show: { kind: 'flow', steps: ['low', 'middle', 'high'] } },
-        { say: 'Put two bells side by side. The bigger bell sounds lower, and the little bell sounds higher. Put two drums side by side, and the big drum sounds lower.', show: { kind: 'twoway', a: 'a little bell', b: 'a big bell', top: 'higher', bottom: 'lower' } },
-        { say: 'A grown-up is bigger than a child, so a grown-up\'s voice is usually lower, and a child\'s voice is higher.', show: { kind: 'twoway', a: 'a child', b: 'a grown-up', top: 'higher', bottom: 'lower' } },
-        { say: 'On a piano, the keys go from low to high, from the left end to the right end. Walk your fingers to the right and the notes climb higher. Walk them to the left and the notes sink lower.', show: { kind: 'stack', levels: ['high, the right end', 'middle', 'low, the left end'] } },
-        { say: 'A tune is a walk up and down between high and low. When the notes climb, the tune is going up. When they sink, it is going down.', show: { kind: 'flow', steps: ['up', 'up', 'down', 'down'] } },
-        { say: 'High and low is pitch. A bird is high and a cow is low, and on a piano the notes climb to the right.', show: { kind: 'icon', name: 'bird' } },
+        { say: 'Tap 1, and then tap 2. Both of them are bell notes. The first one is high, and the second one is low.', show: c('clip.bs.8', 'clip.bs.1') },
+        { say: 'High and low is called pitch. A bird sings high, and a cow moos low. In these rows, a dot that sits higher is a higher note.', show: c('clip.ps.1o8') },
+        { say: 'Three notes play here. Which note is the highest? The second note, because its dot sits at the top. Which note is the lowest? The first note.', show: c('clip.ps.1o8o4') },
+        { say: 'Watch out! High is not the same as loud. The last note is the loudest one here, and its big dot sits at the bottom, so it is low.', show: c('clip.ps.8o5o1.115') },
+        { say: 'A tune is a walk between high and low. When the notes climb, the tune goes up.', show: c('clip.pm.1o2o3o5o8') },
+        { say: 'When the notes sink, the tune goes down. Follow the dots with your finger while they play.', show: c('clip.pm.8o6o5o3o1') },
+        { say: 'Which way does tune 1 go? It goes up and then down, like a hill. And tune 2 goes down and then up, like a bowl.', show: c('clip.bm.1o3o6o3o1', 'clip.bm.8o5o2o5o8') },
+        { say: 'Here is a piano. The low notes are at the left end, and the high notes are at the right end. Tap it, and hear the star key and then the moon key.', show: c('keys.1s8m') },
+        { say: 'Which key plays the lowest note, the star, the heart or the moon? The heart, because it is the farthest to the left. The highest one is the star, the farthest to the right, and the moon is in between.', show: c('keys.7s2h4m') },
+        { say: 'Here are three drums of the same kind. The big drum sounds the lowest, the little drum sounds the highest, and the middle-size drum is in between. Tap them and listen.', show: c('size.drum.321') },
+        { say: 'Bells work the same way. The big bell sounds lower, and the little bell sounds higher.', show: c('size.bell.13') },
+        { say: 'So do metal bars. A long bar sounds lower, and a short bar sounds higher.', show: c('size.bar.123') },
+        { say: 'Be careful, though. Size only helps with things of the same kind. Barnabas has a little drum, and Ondine has a big whistle. Which one sounds higher? Size cannot tell you, so you have to listen!', show: { kind: 'studio', show: 'snd.drum+snd.whistle' } },
+        { say: 'Tune 2 is almost the same as tune 1. Which note changed? The last note, because its dot moved up. The first note and the middle note stayed where they were.', show: c('clip.pm.5o3o1', 'clip.pm.5o3o8') },
+        { say: 'Now you try, with your grown-up. Your grown-up hums a note, and you hum one that is higher. Then trade, and go lower!', show: c('clip.ps.3o6') },
       ],
     },
-    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches higher against lower, and leaves out beat and rhythm, louder and softer, faster and slower, and simple patterns, and hearing them in a musical performance) and the National Core Arts Standards MU:Re7.2.1a (with limited guidance, demonstrate and identify how specific music concepts (such as beat or pitch) are used in various styles of music for a purpose).'],
-    generators: ['mu1-high-low', 'mu1-pitch-more', 'mu1-high-low', 'mu1-pitch-more', 'mu1-high-low', 'mu1-pitch-more'],
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches higher against lower, heard and seen, and leaves out the other pairs, simple patterns, and hearing them in a musical performance) and the National Core Arts Standards MU:Re7.2.1a in part (with limited guidance, demonstrate and identify how specific music concepts (such as beat or pitch) are used in various styles of music for a purpose; this lesson teaches how pitch makes a tune go up and down, and leaves out demonstrating it and styles of music).', 'Larger things that shake make lower sounds: Oak National Academy, Musical instruments and pitch, read December 28, 2026. The larger the drum, the lower its pitch: Education.com, How Does the Size of a Vibrating Surface Affect Pitch?, read December 28, 2026. The lower the note, the bigger the bell: The Christian Science Monitor, December 26, 2001, read December 28, 2026. Longer bars sound lower: Department of Defense Education Activity, Music Appreciation, Mallet Instruments, read December 28, 2026. Lower keys on the left and higher keys on the right: Piano Basics, Baylor University, read December 28, 2026.'],
+    generators: ['qwr-highest-note', 'qwr-tune-way', 'qwr-which-key', 'qwr-big-sounds-low', 'qwr-note-changed'],
   },
+  // The new idea: dynamics is how loud, forte or piano, and changing it leaves the tune where it was.
   {
     id: 'loud-and-soft',
-    order: 3,
-    title: 'Loud and soft',
-    tagline: 'A lullaby and a parade, forte and piano',
+    order: 4,
+    title: 'Forte and piano',
+    tagline: 'Loud, soft, and a word with two jobs',
     requires: ['high-and-low'],
+    requiresWhy: 'Forte and piano builds on Which note is higher?, since a child tells how loud a tune is from how high it is.',
     lesson: {
-      // Full standard (pass KX): louder and softer live in (6)(C), and the words forte and piano in (1)(C). A spoken script:
-      // loud and soft is dynamics; a lullaby is soft to help a baby sleep and a parade drum is loud to reach the street, so
-      // loud and soft have jobs; musicians say forte for loud and piano for soft, and the piano got its name because it could
-      // play both; a song can grow louder or fade, which changes the loudness and not the tune.
       prose: true,
-      paragraphs: ['A lullaby is sung softly so a baby can drift off to sleep. A drum in a parade is loud so it can be heard down the street. Loud and soft in music is called **dynamics**, and loud and soft have jobs. Soft is for one sleepy listener close by, and loud is for a whole street at once.', 'Musicians use two Italian words for dynamics. **Forte** means loud, and **piano** means soft. The piano you play got its name that way, because it can play both soft and loud. On an older keyboard, the harpsichord, pressing hard or gently made hardly any difference. The full name was pianoforte.', 'A song can change as it goes. It can grow louder and louder toward the end, or fade to a whisper. Fading is the loudness getting softer, and growing louder is the loudness getting bigger. Both are changes in dynamics, not in pitch and not in tempo. Sing one line of a song softly, then sing the same line loudly. The tune is the same, and only the dynamics changed.'],
+      paragraphs: ['Loud and soft in music is called **dynamics**. Musicians use two Italian words for it. **Forte** means loud, and **piano** means soft. In these rows, a big dot is a loud note, and a small dot is a soft one.', 'A piano is an instrument with keys, too. On an older keyboard, the harpsichord, pressing hard or gently made hardly any difference. Then Bartolomeo Cristofori, in Italy, built one with little hammers that could play soft and loud, and it was named with both words, piano and forte.', 'A song can grow louder, and it can fade. It can stay the same all the way. When the dynamics change, the tune stays where it was, so loud is not the same as high.'],
       keyIdea: 'Loud and soft is dynamics. Forte means loud and piano means soft, and a song can grow louder or fade.',
-      example: { kind: 'twoway', a: 'a lullaby', b: 'a parade drum', top: 'soft', bottom: 'loud', caption: 'Two songs, two dynamics. Soft is for sleeping, and loud is for the street.' },
+      example: { ...c('clip.pm.3o5o8o5o.5', 'clip.pm.3o5o8o5o.1'), caption: 'Tap 1 for forte, and tap 2 for piano. The tune is the same.',
+        another: ['Say good night to somebody in a piano voice. Did you still say it clearly?', { text: 'This one starts piano and ends forte.', visual: c('clip.pm.5o5o5o5o5o5o.123345') }] },
+      pictures: [{ serial: 'P628', step: 12, alt: 'A baby asleep in a crib by a window, and through the window a marching band with one big drum going down the street' }],
       script: [
-        { say: 'A lullaby is sung softly so a baby can drift off to sleep. A drum in a parade is loud so it can be heard down the street. Loud and soft in music is called dynamics.', show: { kind: 'twoway', a: 'a lullaby', b: 'a parade drum', top: 'soft', bottom: 'loud' } },
-        { say: 'Loud and soft have jobs in music. Soft is for one sleepy listener close by. Loud is for a whole street at once.', show: { kind: 'icon', name: 'music' } },
-        { say: 'Musicians use two Italian words for dynamics. Forte means loud, and piano means soft.', show: { kind: 'twoway', a: 'forte', b: 'piano', top: 'loud', bottom: 'soft' } },
-        { say: 'The piano you play got its name that way. On an older keyboard, the harpsichord, pressing hard or gently made hardly any difference. The piano could play soft and loud, so its full name was pianoforte, soft loud.', show: { kind: 'flow', steps: ['piano', 'forte', 'pianoforte'] } },
-        { say: 'A song can change as it goes. It can grow louder and louder toward the end, or fade to a whisper.', show: { kind: 'flow', steps: ['soft', 'louder', 'loud'] } },
-        { say: 'Fading is the loudness getting softer, and growing louder is the loudness getting bigger. Both are changes in dynamics, not in pitch and not in tempo. The tune stays the same and only the dynamics change.', show: { kind: 'flow', steps: ['loud', 'softer', 'soft'] } },
-        { say: 'Sing one line of a song softly. Now sing the same line loudly. The tune is the same, and only the dynamics changed.', show: { kind: 'twoway', a: 'sing it softly', b: 'sing it loudly', top: 'soft', bottom: 'loud' } },
-        { say: 'Loud and soft is dynamics. Forte means loud and piano means soft, and a song can grow louder or fade.', show: { kind: 'twoway', a: 'forte', b: 'piano', top: 'loud', bottom: 'soft' } },
+        { say: 'Tap 1, and then tap 2. It is the same tune both times. The first one is loud, and the second one is soft.', show: c('clip.pm.3o5o8o5o.5', 'clip.pm.3o5o8o5o.1') },
+        { say: 'Loud and soft in music is called dynamics. In these rows, a big dot is a loud note, and a small dot is a soft note.', show: c('clip.pm.5o5o5o5o.5151') },
+        { say: 'Musicians have an Italian word for loud. It is forte. Forte is strong, but it should never hurt anybody\'s ears.', show: c('clip.dm.4o4o4o4o.5') },
+        { say: 'The Italian word for soft is piano. A piano note is quiet, and you can still hear it clearly.', show: c('clip.pm.5o5o5o5o.1') },
+        { say: 'Wait! Isn\'t a piano that big thing with keys? It is that too. One word has two jobs. Piano can mean the instrument with keys, and on a page of music it means play or sing softly.', show: c('keys.1s5h8m') },
+        { say: 'There is a reason. On an older keyboard, the harpsichord, pressing hard or gently made hardly any difference. The keys sounded about as loud each time.', show: c('clip.pm.1o3o5o8o.3') },
+        { say: 'Then Bartolomeo Cristofori, in Italy, built a new kind with little hammers inside. Now the same keys could play soft and loud, so it was named with both words, piano and forte.', show: c('keys.1s5h8m') },
+        { say: 'One part of this is forte. Which part? The middle, because its dots are the biggest. The start and the end are piano.', show: c('clip.pm.5o5o5o5o5o5o.115511') },
+        { say: 'Music can change as it goes. Number 1 grows louder. Number 2 fades, softer and softer.', show: c('clip.pm.5o5o5o5o5o5o.123345', 'clip.pm.5o5o5o5o5o5o.543321') },
+        { say: 'This one grows and then fades, like a train going by. And a song can stay the same all the way, too.', show: c('clip.dm.4o4o4o4o4o4o.135531', 'clip.dm.4o4o4o4o4o4o.3') },
+        { say: 'Be careful, because loud is not the same as high. What changed from 1 to 2? How high it is. The dots moved up, and they are still the same size.', show: c('clip.bm.1o3o2o1o', 'clip.bm.6o8o7o6o') },
+        { say: 'What changed here? How loud it is, because the dots grew bigger and stayed where they were. And if they had moved closer together, that would be how fast it is.', show: c('clip.pm.3o5o4o3o.1', 'clip.pm.3o5o4o3o.5') },
+        { say: 'How should the music go? A baby is asleep in the next room, so play piano. A band\'s big drum wants the whole street to hear, so it plays forte.', show: { kind: 'studio', show: 'snd.baby+snd.drum' } },
+        { say: 'What if a parade starts far away and marches right up to you? Then the music goes piano, and then forte.', show: c('clip.dm.4o4o4o4o4o4o.112345') },
+        { say: 'Now you try, with your grown-up. Sing one line of a song piano, and then sing it forte, just loud enough for the room. Did the tune change, or only the dynamics?', show: c('clip.pm.3o5o8o5o.1', 'clip.pm.3o5o8o5o.5') },
       ],
     },
-    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches louder against softer, and leaves out beat and rhythm, higher and lower, faster and slower, and simple patterns, and hearing them in a musical performance) and 117.106(b)(1)(C) in part (use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches the dynamics words, and leaves out the tempo words, which The steady beat teaches), and the National Core Arts Standards MU:Re8.1.1a (with limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent).'],
-    generators: ['mu1-loud-soft', 'mu1-dynamics-words', 'mu1-loud-soft', 'mu1-dynamics-words', 'mu1-loud-soft', 'mu1-dynamics-words'],
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(1)(C) in part (use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches the words dynamics, forte and piano, and leaves out tempo, allegro and largo, which Allegro and largo teaches), 117.106(b)(3)(E) in part (perform music using tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches what forte and piano ask a player to do, and leaves out performing, which its last line asks for with a grown-up, and tempo) and 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches louder against softer, heard and seen, and leaves out the other pairs, simple patterns, and hearing them in a musical performance), and the National Core Arts Standards MU:Re8.1.1a in part (with limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent; this lesson teaches dynamics, and leaves out demonstrating it).', 'The piano, its hammers, its name with both words, and the harpsichord that did not answer to a player\'s touch: The Metropolitan Museum of Art, The Piano: The Pianofortes of Bartolomeo Cristofori (1655 to 1731), read December 28, 2026. Forte as loud, piano as soft, and dynamics as how loud: Lumen Learning, Music Appreciation, Dynamics and Dynamics Changes, read December 28, 2026.'],
+    generators: ['qwr-forte-part', 'qwr-grow-or-fade', 'qwr-loud-or-high', 'qwr-how-loud', 'qwr-two-jobs'],
   },
 ]; }
 function MUSIC4_MODULES() { return [
@@ -32572,6 +32633,119 @@ function BIZK_MODULES() { return [
     generators: ['bzk-can-borrow', 'bzk-give-back', 'bzk-can-lend', 'bzk-who-makes', 'bzk-how-many-make'],
   },
 ]; }
+// ---- The banks of Beat, speed, high and loud (pass QW, engineer XR) ----
+// In plain terms: each question holds rows that play when they are tapped, and its answer and every reason after a wrong tap are worked out from
+// the row's own notes. Which answer is right is picked first, so no button is lucky. qwrC writes a clip's token; the notes are read by qwrLane.
+const qwrC = (v, t, notes, loud = '') => `clip.${v}${t}.${notes}${loud ? `.${loud}` : ''}`; const qwrT = (tok) => `studio:${tok}`;
+const qwrSee = (...rows) => ({ kind: 'studio', show: rows.join('+') }); const qwrEven = (n, k) => `${n}o`.repeat(k); const qwrV = (rng) => pick(rng, ['d', 'b', 'p']);
+const QWR_AT = { d: '4', b: '5', p: '5' };   // the height one instrument's plain beat is drawn at
+// The beat goes on. Which row is steady, which leaves a beat out, and which squeezes in an extra sound? The three rows are never alike two and two.
+function qwrSteadyRow(rng) { const v = qwrV(rng); const n = QWR_AT[v]; const beats = 6; const at = randInt(rng, 1, 4); let two = randInt(rng, 0, 4); if (two === at) two = (two + 2) % 5; const ask = pick(rng, ['steady', 'march', 'hole', 'hole', 'quick', 'quick', 'hole', 'quick', 'steady', 'march']);
+  const row = { steady: qwrC(v, 'm', qwrEven(n, beats)), hole: qwrC(v, 'm', Array.from({ length: beats }, (_, i) => (i === at ? 'oo' : `${n}o`)).join('')), quick: qwrC(v, 'm', Array.from({ length: beats }, (_, i) => (i === two ? `${n}${n}` : `${n}o`)).join('')) };
+  const want = ask === 'march' ? 'steady' : ask; const who = pick(rng, ['Ondine', 'Barnabas']); const why = { steady: { hole: 'has no hole. A dot comes every time.', quick: 'has the same wait before every dot, with nothing extra.' }, hole: { steady: 'has a hole in it, where a dot should be.', quick: 'has a hole in it, and nothing extra is squeezed in.' }, quick: { steady: 'has two dots that sit too close together.', hole: 'has an extra dot, and it does not have a hole.' } };
+  return qtsaAsk(rng, { story: ask === 'march' ? `${who} wants to march, one step on every beat, with no trip.` : null, prompt: { steady: 'Tap each row to hear it. Which one is a steady beat?', march: `Tap each row to hear it. Which one fits ${who === 'Ondine' ? 'her' : 'his'} march?`, hole: 'Tap each row to hear it. Which one leaves a beat out?', quick: 'Tap each row to hear it. Which one squeezes in an extra sound?' }[ask], answer: qwrT(row[want]), key: `qwr steady ${ask} ${v}`,
+    explain: { steady: 'Every dot waits just as long as the one before it, so the beat is steady.', hole: 'There is a hole where a dot should be, so one beat was left out.', quick: 'Two of the dots sit too close together, because an extra sound was squeezed in.' }[want], wrong: Object.keys(row).filter((k) => k !== want).map((k) => [qwrT(row[k]), 'That row', why[k][want]]) }); }
+// Two instruments play at once. One keeps the beat, or both of them do.
+const QWR_RHYTHMS = ['5o555o5o', '555o5o5o', '5o5o555o', '555o555o', '5ooo555o', '555o5ooo', '5o55555o', '55555o5o']; const QWR_CALLED = { d: 'The drum', b: 'The bell', p: 'The piano' };
+const qwrDuo = (t, a, rowA, b, rowB) => `duo.${a}${t}.${rowA.replace(/5/g, QWR_AT[a])}.${b}.${rowB.replace(/5/g, QWR_AT[b])}`;
+function qwrWhoKeeps(rng) { const [a, b] = pick(rng, [['d', 'b'], ['d', 'p'], ['b', 'p'], ['b', 'd'], ['p', 'd'], ['p', 'b']]); const right = pick(rng, ['a', 'b', 'both']); const t = right === 'both' ? pick(rng, ['s', 'm', 'f']) : pick(rng, ['s', 'm']); const E = qwrEven(5, 4); const r = pick(rng, QWR_RHYTHMS); const A = QWR_CALLED[a]; const B = QWR_CALLED[b];
+  const show = right === 'a' ? qwrDuo(t, a, E, b, r) : right === 'b' ? qwrDuo(t, a, r, b, E) : qwrDuo(t, a, E, b, E); const low = (x) => x.toLowerCase(); const off = right === 'a' ? B : A;
+  const wrong = right === 'both' ? [A, B].map((x) => [x, x, 'is even, but that is only one of the two rows. Check the other row too.']) : [[off, off, 'has long waits and short waits, so it plays a rhythm.'], ['Both of them', 'Both of them', 'cannot be right, because one row has long waits and short waits.']];
+  return qtsaAsk(rng, { story: `${A} and ${low(B)} play together. Tap to hear them.`, prompt: 'Who keeps the steady beat?', see: qwrSee(show), answer: right === 'both' ? 'Both of them' : right === 'a' ? A : B, key: `qwr keeps ${right === 'both' ? t : r} ${[a, b].sort().join('')}`, explain: right === 'both' ? 'Both rows are even, so both of them keep the beat.' : `${right === 'a' ? A : B} has the same wait every time, and ${low(off)} plays the rhythm.`, wrong }); }
+// One beat of six is quiet, and the beat goes on in your head. Which one was it?
+const QWR_COUNT = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+function qwrMissingBeat(rng) { const v = qwrV(rng); const at = randInt(rng, 1, 4); const t = pick(rng, ['m', 'f']); const n = QWR_AT[v]; const near = shuffle(rng, [1, 2, 3, 4].filter((x) => x !== at)).slice(0, 2); const who = pick(rng, ['Ondine', 'Barnabas']);
+  return qtsaAsk(rng, { story: `${who} counts six beats, and one of them is quiet. Tap to hear them.`, prompt: 'Count along. Which beat is missing?', see: qwrSee(qwrC(v, t, Array.from({ length: 6 }, (_, i) => (i === at ? 'oo' : `${n}o`)).join(''))), answer: QWR_COUNT[at], key: `qwr missing ${at} ${v}`, explain: `Beat ${QWR_COUNT[at].toLowerCase()} was quiet. The beat went on, and ${QWR_COUNT[at + 1].toLowerCase()} came in right on time.`,
+    wrong: near.map((x) => [QWR_COUNT[x], `Beat ${QWR_COUNT[x].toLowerCase()}`, x < at ? 'has a dot, so it was played. The quiet one comes later.' : 'has a dot, so it was played. Count the hole before it, too.']) }); }
+// First 1 and then 2. Did the rhythm change, or the beat's speed, or nothing at all?
+function qwrBeatChange(rng) { const right = pick(rng, ['rhythm', 'speed', 'none']); const [a, b] = pick(rng, [['d', 'b'], ['d', 'p'], ['b', 'd'], ['p', 'd']]); const [r1, r2] = shuffle(rng, [...QWR_RHYTHMS]); const [t1, t2] = right === 'speed' ? shuffle(rng, ['m', 's']) : (() => { const t = pick(rng, ['m', 's']); return [t, t]; })(); const E = qwrEven(5, 4); const one = qwrDuo(t1, a, E, b, r1); const two = qwrDuo(t2, a, E, b, right === 'rhythm' ? r2 : r1);
+  const A = { rhythm: 'The rhythm on top', speed: 'The speed of the beat', none: 'Nothing changed' }; const why = { rhythm: `did not change. ${QWR_CALLED[b]} plays the same pattern both times.`, speed: 'did not change. The even dots are just as far apart in 2.' }; const lead = { rhythm: 'The rhythm', speed: 'The speed of the beat' };
+  return qtsaAsk(rng, { story: 'Tap 1, and then tap 2.', prompt: 'What changed?', see: qwrSee(one, two), answer: A[right], key: `qwr change ${right} ${r1}`, explain: right === 'rhythm' ? `${QWR_CALLED[b]} has a new pattern in 2, and the beat goes on the same.` : right === 'speed' ? `The dots are ${t2 === 's' ? 'farther apart' : 'closer together'} in 2, so the whole beat got ${t2 === 's' ? 'slower' : 'faster'}.` : 'Every dot in 2 sits just where it sits in 1.',
+    wrong: Object.keys(A).filter((k) => k !== right).map((k) => (k === 'none' ? [A.none, 'Something', 'is different in 2. Look at the spaces between the dots.'] : [A[k], lead[k], why[k]])) }); }
+// What does a body keep, the beat, the rhythm of the words, or one with the feet and one with the hands?
+export const QWR_BODIES = [['beat', 'Ondine pats her knees. Pat, pat, pat, pat, just like a clock.'], ['beat', 'Barnabas marches down the hall. Left, right, left, right, every step the same.'], ['beat', 'Ondine rocks side to side, and every rock takes just as long.'], ['beat', 'Barnabas nods his head, and every nod waits as long as the last one.'], ['beat', 'Ondine rolls her wheelchair with one push, and then another, all the same space apart.'],
+  ['rhythm', 'Barnabas claps the words of a song. Quick, quick, slow.'], ['rhythm', 'Ondine taps a pencil once for every part of every word she sings.'], ['rhythm', 'Barnabas blinks a pattern. Long, short, short, long.'], ['rhythm', 'Ondine clicks her tongue to match the long and short notes of a tune.'], ['rhythm', 'Barnabas drums the way the words fall, some quick and some slow.'],
+  ['both', 'Ondine\'s feet go left, right, left, right, and her hands clap the words.'], ['both', 'Barnabas taps one toe like a clock while he claps quick, quick, slow.'], ['both', 'Ondine nods like a clock while she sings long and short notes.'], ['both', 'Barnabas pats his knee with one hand, always the same, and drums the words with the other.'], ['both', 'Ondine rocks side to side like a clock and hums the pattern of the words.']];
+function qwrBody(rng) { const right = pick(rng, ['beat', 'rhythm', 'both']); const r = pick(rng, QWR_BODIES.filter((x) => x[0] === right)); const who = /^Ondine/.test(r[1]) ? 'Ondine' : 'Barnabas'; const she = who === 'Ondine' ? 'she' : 'he'; const A = { beat: 'The beat', rhythm: 'The rhythm', both: 'Both at once' };
+  const why = { beat: { rhythm: 'waits the same every time, and this has long and short.', both: 'is only half of it. Something else is going on too.' }, rhythm: { beat: 'has long and short sounds, and these are all the same.', both: 'is only half of it. Something else is going on too.' }, both: { beat: `needs two patterns, and ${she} does only one thing, always the same.`, rhythm: `needs two patterns, and ${she} does only one thing, long and short.` } };
+  return qtsaAsk(rng, { story: r[1], prompt: `What is ${who} keeping?`, answer: A[right], key: `qwr body ${QWR_BODIES.indexOf(r)}`, explain: { beat: `Every one is the same, so ${she} keeps the beat.`, rhythm: `Some are long and some are short, so ${she} keeps the rhythm.`, both: `One part of ${who} keeps the beat, and another part has the rhythm.` }[right], wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], A[k], why[k][right]]) }); }
+
+// Allegro and largo. Three rows, one fast, one in the middle and one slow, each at a loudness of its own, so a loud row is never a sign.
+const QWR_LONG = { f: 8, m: 6, s: 4 };
+function qwrWhichTempo(rng) { const v = qwrV(rng); const n = QWR_AT[v]; const loud = shuffle(rng, ['1', '3', '5']); const ts = ['f', 'm', 's']; const row = Object.fromEntries(ts.map((t, i) => [t, qwrC(v, t, qwrEven(n, QWR_LONG[t]), loud[i])])); const L5 = Object.fromEntries(ts.map((t, i) => [t, loud[i]])); const want = pick(rng, ts);
+  const why = (t) => (want === 'm' ? (t === 'f' ? 'has its dots closest together, so that one is allegro.' : 'has its dots farthest apart, so that one is largo.') : t === 'm' ? `has a beat in the middle. Another row is ${want === 'f' ? 'faster' : 'slower'}.` : L5[t] === (want === 'f' ? '5' : '1') ? `is ${want === 'f' ? 'loud' : 'soft'}, but look at the spaces. Its dots sit ${want === 'f' ? 'far apart' : 'close together'}.` : `has its dots ${t === 's' ? 'far apart' : 'close together'}, so its beat is ${t === 's' ? 'slow' : 'fast'}.`);
+  return qtsaAsk(rng, { prompt: `Tap each row to hear it. Which one is ${want === 'f' ? 'allegro' : want === 's' ? 'largo' : 'in the middle, not allegro and not largo'}?`, answer: qwrT(row[want]), key: `qwr tempo ${want} ${v}`, explain: want === 'f' ? 'Its dots sit the closest together, so it has the fastest beat.' : want === 's' ? 'Its dots sit the farthest apart, so it has the slowest beat.' : 'Its beat is faster than largo and slower than allegro.', wrong: ts.filter((t) => t !== want).map((t) => [qwrT(row[t]), 'That row', why(t)]) }); }
+// One row: does its beat speed up, slow down or stay the same? It may be loud or soft, and a tune may climb while it does.
+const QWR_SEVEN = { flat: '5o5o5o5o5o5o5o', climb: '2o3o4o5o6o7o8o', sink: '8o7o6o5o4o3o2o' };
+function qwrTempoChange(rng) { const right = pick(rng, ['u', 'w', 'same']); const t = right === 'same' ? pick(rng, ['f', 'm', 's']) : right; const v = qwrV(rng); const way = v === 'd' ? 'flat' : pick(rng, ['flat', 'climb', 'sink']); const loud = pick(rng, ['1', '3', '5']); const notes = QWR_SEVEN[way].replace(/5/g, way === 'flat' ? QWR_AT[v] : '5').slice(0, { f: 14, m: 12, s: 8 }[t] || 14);
+  const A = { u: 'It speeds up', w: 'It slows down', same: 'It stays the same' }; const why = { u: 'would bring the dots closer and closer, from the start to the end.', w: 'would spread the dots out, wider and wider, from the start to the end.', same: 'would keep one space between all the dots, and these spaces change.' };
+  return qtsaAsk(rng, { story: 'Tap to hear it.', prompt: 'What does the beat do?', see: qwrSee(qwrC(v, t, notes, loud)), answer: A[right], key: `qwr speed ${right} ${v} ${right === 'same' ? t : way}`, explain: right === 'u' ? 'The dots come closer and closer, so the beat gets faster.' : right === 'w' ? 'The dots spread out, so the beat gets slower.' : 'The spaces never change, so the beat keeps one speed.', wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], { u: 'Speeding up', w: 'Slowing down', same: 'Staying the same' }[k], why[k]]) }); }
+// Somebody puts one foot down on every beat. Who could it be?
+export const QWR_WALKERS = { s: ['A turtle plodding across the sand', 'A sleepy bear going to bed', 'An old tortoise climbing a hill'], m: ['A friend out for an easy walk', 'A cow strolling to the barn', 'A dad walking to the mailbox'], f: ['A mouse running home', 'A puppy chasing a ball', 'A rabbit running to its hole'] };
+function qwrWalker(rng) { const t = pick(rng, ['s', 'm', 'f']); const v = qwrV(rng); const who = Object.fromEntries(['s', 'm', 'f'].map((k) => [k, pick(rng, QWR_WALKERS[k])])); const loud = pick(rng, ['1', '3', '5']); const rank = { s: 0, m: 1, f: 2 };
+  return qtsaAsk(rng, { story: 'Somebody puts one foot down on every beat. Tap to hear it.', prompt: 'Who fits this beat best?', see: qwrSee(qwrC(v, t, qwrEven(QWR_AT[v], QWR_LONG[t]), loud)), answer: who[t], key: `qwr walker ${who[t]}`, explain: t === 's' ? 'The beat is largo, with a long wait before every step.' : t === 'f' ? 'The beat is allegro, with one quick step right after another.' : 'The beat is in the middle, not allegro and not largo.',
+    wrong: Object.keys(who).filter((k) => k !== t).map((k) => [who[k], who[k], `would put a foot down ${rank[k] > rank[t] ? 'sooner' : 'later'} than this beat does.`]) }); }
+// The words, used: what a page asks for, or which word says it. Each wrong choice has its own reason.
+export const QWR_TEMPO_ROWS = [
+  ['The song page says allegro at the top.', 'How should Ondine play it?', 'With a fast beat', 'fast', ['With a slow beat', 'With a loud sound']], ['The song page says largo at the top.', 'How should Barnabas play it?', 'With a slow beat', 'slow', ['With a fast beat', 'With a soft sound']],
+  ['The teacher says, now walk to this one, largo.', 'How does the class walk?', 'With slow steps', 'slow', ['With quick steps', 'With loud steps']], ['The teacher says, now tiptoe to this one, allegro.', 'How does the class tiptoe?', 'With quick steps', 'fast', ['With slow steps', 'With loud steps']],
+  ['Barnabas makes up a song about a giant who takes long, slow steps.', 'Which word does he write at the top?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['Ondine makes up a song about a race.', 'Which word does she write at the top?', 'Allegro', 'fast', ['Largo', 'Tempo']], ['The band wants the beat to go slowly, like a big ship leaving.', 'Which word tells them how?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['The drummer wants a quick beat, and he wants it soft.', 'Which word tells how fast?', 'Allegro', 'fast', ['Largo', 'Tempo']],
+  ['Ondine asks, how fast does the beat of this song go?', 'Which word is she asking about?', 'Tempo', 'tempo', ['Allegro', 'Largo']], ['Barnabas needs one word for how fast a beat goes, whether it is fast or slow.', 'Which word is it?', 'Tempo', 'tempo', ['Allegro', 'Largo']], ['A song starts slowly, and then the beat runs away.', 'What changed?', 'The tempo', 'tempo', ['The words', 'How high it is']]];
+const QWR_TEMPO_WHY = { 'With a slow beat': 'is what largo asks for.', 'With a fast beat': 'is what allegro asks for.', 'With a loud sound': 'is about being loud, and this word is about speed.', 'With a soft sound': 'is about being soft, and this word is about speed.', 'With quick steps': 'is what allegro asks for.', 'With slow steps': 'is what largo asks for.', 'With loud steps': 'is about being loud, and this word is about speed.', 'The words': 'were not said to change. Listen for what runs.', 'How high it is': 'is pitch, and nothing here went up or down.' };
+const QWR_TEMPO_WORD = { Allegro: { slow: 'means fast, and this beat is slow.', tempo: 'means fast, and the question fits a slow beat too.' }, Largo: { fast: 'means slow, and this beat is fast.', tempo: 'means slow, and the question fits a fast beat too.' }, Tempo: { fast: 'means how fast the beat goes, so it does not say which way to play.', slow: 'means how fast the beat goes, so it does not say which way to play.' } };
+function qwrTempoWords(rng) { const r = QWR_TEMPO_ROWS[rowByAnswer(rng, { fast: 1, slow: 1, tempo: 0.8 }, QWR_TEMPO_ROWS.map((x, i) => [i, x[3]]), (x) => x[1])[0]]; return qtsaAsk(rng, { story: r[0], prompt: r[1], answer: r[2], key: `qwr words ${QWR_TEMPO_ROWS.indexOf(r)}`, explain: { fast: 'Allegro means fast.', slow: 'Largo means slow.', tempo: 'Tempo is how fast the beat goes, quick or slow.' }[r[3]], wrong: r[4].map((w) => [w, w, QWR_TEMPO_WHY[w] || QWR_TEMPO_WORD[w][r[3]]]) }); }
+// First 1 and then 2: the tempo, how loud, or nothing.
+function qwrFastOrLoud(rng) { const right = pick(rng, ['tempo', 'loud', 'none']); const v = qwrV(rng); const n = QWR_AT[v]; const [t1, t2] = right === 'tempo' ? shuffle(rng, shuffle(rng, ['f', 'm', 's']).slice(0, 2)) : (() => { const t = pick(rng, ['f', 'm', 's']); return [t, t]; })(); const [l1, l2] = right === 'loud' ? shuffle(rng, ['1', '5']) : (() => { const l = pick(rng, ['1', '3', '5']); return [l, l]; })(); const fast = { s: 0, m: 1, f: 2 };
+  const A = { tempo: 'The tempo', loud: 'How loud it is', none: 'Nothing changed' }; const why = { tempo: ['The tempo', 'did not change. The dots are just as far apart both times.'], loud: ['How loud it is', 'did not change. The dots are the same size both times.'], none: ['Something', right === 'tempo' ? 'is different in 2. Look at the spaces between the dots.' : 'is different in 2. Look at the size of the dots.'] };
+  return qtsaAsk(rng, { story: 'Tap 1, and then tap 2.', prompt: 'What changed?', see: qwrSee(qwrC(v, t1, qwrEven(n, 4), l1), qwrC(v, t2, qwrEven(n, 4), l2)), answer: A[right], key: `qwr fastloud ${right} ${v}`, explain: right === 'tempo' ? `The dots in 2 are ${fast[t2] > fast[t1] ? 'closer together, so its beat is faster' : 'farther apart, so its beat is slower'}.` : right === 'loud' ? `The dots in 2 are ${l2 > l1 ? 'bigger, so it is louder' : 'smaller, so it is softer'}, and the beat goes at the same speed.` : 'The dots in 2 are the same size and just as far apart.', wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], ...why[k]]) }); }
+
+// Which note is higher? Three notes in a row, and one of them may be the loud one, which is a sign of nothing.
+const QWR_THREES = [[1, 4, 8], [1, 3, 6], [2, 5, 8], [3, 5, 8], [1, 5, 7]]; const QWR_PLACE = ['The first note', 'The second note', 'The last note'];
+function qwrHighest(rng) { const s = pick(rng, QWR_THREES); const ask = pick(rng, ['highest', 'lowest']); const at = randInt(rng, 0, 2); const best = ask === 'highest' ? s[2] : s[0]; const rest = shuffle(rng, s.filter((x) => x !== best)); const notes = [0, 1, 2].map((i) => (i === at ? best : rest.pop())); const v = pick(rng, ['b', 'p']); const loudAt = randInt(rng, 0, 3); const loud = [0, 1, 2].map((i) => (i === loudAt ? '5' : '2')).join('');
+  return qtsaAsk(rng, { story: 'Three notes play. Tap to hear them.', prompt: `Which note is the ${ask}?`, see: qwrSee(qwrC(v, 's', notes.join('o'), loud)), answer: QWR_PLACE[at], key: `qwr note ${ask} ${notes.join('')}`, explain: `${QWR_PLACE[at]} has its dot ${ask === 'highest' ? 'above' : 'below'} the other two.`, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [QWR_PLACE[i], QWR_PLACE[i], i === loudAt ? `is the loudest one, and loud is not the same as ${ask === 'highest' ? 'high' : 'low'}.` : `has another dot ${ask === 'highest' ? 'above' : 'below'} it.`]) }); }
+// Which way does a whole tune go?
+export const QWR_TUNES = { up: ['1o2o3o4o5o', '1o3o5o6o8o', '2o3o5o7o8o', '1o2o4o6o7o'], down: ['5o4o3o2o1o', '8o6o5o3o1o', '8o7o5o3o2o', '7o6o4o2o1o'], hill: ['1o3o6o3o1o', '2o5o8o5o2o', '1o4o7o5o3o', '3o5o8o6o3o'], bowl: ['8o5o2o5o8o', '6o3o1o3o6o', '7o4o1o3o5o', '8o6o3o5o7o'] };
+function qwrTuneWay(rng) { const right = pick(rng, ['up', 'down', 'hill', 'bowl']); const tune = pick(rng, QWR_TUNES[right]); const v = pick(rng, ['b', 'p']); const A = { up: 'It goes up', down: 'It goes down', hill: 'It goes up and then down', bowl: 'It goes down and then up' }; const others = shuffle(rng, Object.keys(A).filter((k) => k !== right)).slice(0, 2);
+  const end = Number(tune[8]) > Number(tune[6]) ? 'climb' : 'sink'; const start = Number(tune[2]) > Number(tune[0]) ? 'climb' : 'sink'; const why = { up: start === 'sink' ? 'needs the dots to climb from the start, and these start by sinking.' : 'needs the dots to climb all the way, and these do not.', down: start === 'climb' ? 'needs the dots to sink from the start, and these start by climbing.' : 'needs the dots to sink all the way, and these do not.', hill: start === 'sink' ? 'needs the dots to climb first, and these start by sinking.' : 'needs the dots to sink at the end, and these never turn.', bowl: start === 'climb' ? 'needs the dots to sink first, and these start by climbing.' : 'needs the dots to climb at the end, and these never turn.' };
+  return qtsaAsk(rng, { story: 'Tap the tune, and follow the dots.', prompt: 'Which way does the tune go?', see: qwrSee(qwrC(v, 'm', tune)), answer: A[right], key: `qwr way ${tune}`, explain: { up: 'The dots climb from the start to the end.', down: 'The dots sink from the start to the end.', hill: 'The dots climb like the side of a hill, and then they sink.', bowl: `The dots sink, and then they ${end}, like a bowl.` }[right], wrong: others.map((k) => [A[k], { up: 'Going up', down: 'Going down', hill: 'Going up and then down', bowl: 'Going down and then up' }[k], why[k]]) }); }
+// A piano's keys, three of them marked. Left is low and right is high.
+const QWR_MARKED = { s: 'star', h: 'heart', m: 'moon' };
+function qwrWhichKey(rng) { const s = pick(rng, [[1, 4, 8], [2, 4, 7], [1, 3, 6], [3, 5, 8], [2, 5, 6], [1, 6, 8]]); const marks = shuffle(rng, ['s', 'h', 'm']); const want = pick(rng, [0, 1, 2]); const ask = ['lowest', 'middle', 'highest'][want]; const order = shuffle(rng, [0, 1, 2]);
+  const why = (i) => (want === 1 ? `is the farthest to the ${i === 0 ? 'left' : 'right'}, so it plays the ${i === 0 ? 'lowest' : 'highest'} note of the three.` : i === 1 ? 'is in between, so another key goes farther.' : `is the farthest to the ${i === 0 ? 'left' : 'right'}, and that end plays ${i === 0 ? 'low' : 'high'} notes.`);
+  return qtsaAsk(rng, { story: 'Tap the piano to hear the three keys.', prompt: want === 1 ? 'Which key plays the note in between?' : `Which key plays the ${ask} note?`, see: qwrSee(`keys.${order.map((i) => `${s[i]}${marks[i]}`).join('')}`), answer: `icon:${QWR_MARKED[marks[want]]}`, key: `qwr key ${ask} ${marks[want]}`, explain: want === 1 ? 'Its key sits between the other two, so its note does too.' : `Its key is the farthest to the ${want ? 'right' : 'left'}, where the ${want ? 'high' : 'low'} notes are.`, wrong: [0, 1, 2].filter((i) => i !== want).map((i) => [`icon:${QWR_MARKED[marks[i]]}`, `The ${QWR_MARKED[marks[i]]} key`, why(i)]) }); }
+// Three of one kind, side by side: a drum, a bell or a metal bar.
+const QWR_KIND = { drum: ['drums', ['The little drum', 'The middle-size drum', 'The big drum']], bell: ['bells', ['The little bell', 'The middle-size bell', 'The big bell']], bar: ['metal bars', ['The short bar', 'The middle-size bar', 'The long bar']] };
+function qwrBigLow(rng) { const t = pick(rng, ['drum', 'bell', 'bar']); const want = pick(rng, [0, 1, 2]); const order = shuffle(rng, [1, 2, 3]).join(''); const [many, N] = QWR_KIND[t]; const small = t === 'bar' ? 'short' : 'little'; const big = t === 'bar' ? 'long' : 'big';
+  const why = (i) => (want === 1 ? `is the ${i ? (t === 'bar' ? 'longest' : 'biggest') : (t === 'bar' ? 'shortest' : 'smallest')}, so it sounds the ${i ? 'lowest' : 'highest'} of the three.` : i === 1 ? 'is in the middle, so its sound is in the middle too.' : `sounds ${i ? 'low' : 'high'}, because it is so ${i ? big : small}.`);
+  return qtsaAsk(rng, { story: `These ${many} are all the same kind. Tap to hear them.`, prompt: ['Which one sounds the highest?', 'Which one sounds in between?', 'Which one sounds the lowest?'][want], see: qwrSee(`size.${t}.${order}`), answer: N[want], key: `qwr size ${t} ${want}`, explain: want === 1 ? 'Its size is in between, and so is its sound.' : want ? `When they are the same kind, the ${t === 'bar' ? 'longest' : 'biggest'} one sounds the lowest.` : `When they are the same kind, the ${t === 'bar' ? 'shortest' : 'smallest'} one sounds the highest.`, wrong: [0, 1, 2].filter((i) => i !== want).map((i) => [N[i], N[i], why(i)]) }); }
+// Two tunes of three notes, alike but for one. Which note moved?
+const QWR_NEAR = ['The first note', 'The middle note', 'The last note'];
+function qwrNoteChanged(rng) { const at = randInt(rng, 0, 2); const v = pick(rng, ['b', 'p']); const one = Array.from({ length: 3 }, () => randInt(rng, 2, 7)); const moves = [1, 2, 3, 4, 5, 6, 7, 8].filter((x) => Math.abs(x - one[at]) >= 3); const two = one.map((x, i) => (i === at ? pick(rng, moves) : x)); const up = two[at] > one[at];
+  return qtsaAsk(rng, { story: 'Tune 2 is almost the same as tune 1. Tap them both.', prompt: 'Which note changed?', see: qwrSee(qwrC(v, 'm', one.join('o')), qwrC(v, 'm', two.join('o'))), answer: QWR_NEAR[at], key: `qwr moved ${at} ${one.join('')}`, explain: `${QWR_NEAR[at]} moved ${up ? 'up, so it is higher' : 'down, so it is lower'} in 2.`, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [QWR_NEAR[i], QWR_NEAR[i], 'sits at the same height both times.']) }); }
+
+// Forte and piano. Six notes, a start, a middle and an end, and one part is unlike the rest.
+const QWR_SIX = ['5o5o5o5o5o5o', '1o2o3o4o5o6o', '6o5o4o3o2o1o', '3o5o3o5o3o5o', '5o6o5o4o3o4o']; const QWR_PART = ['The start', 'The middle', 'The end'];
+function qwrPartRow(rng) { const at = randInt(rng, 0, 2); const word = pick(rng, ['forte', 'piano']); const v = qwrV(rng); const tune = v === 'd' ? 0 : randInt(rng, 0, QWR_SIX.length - 1); const [on, off] = word === 'forte' ? ['5', '1'] : ['1', '5'];
+  return qtsaAsk(rng, { story: 'Tap to hear a start, a middle and an end.', prompt: `Which part is ${word}?`, see: qwrSee(qwrC(v, 'm', v === 'd' ? qwrEven(4, 6) : QWR_SIX[tune], [0, 1, 2].map((i) => (i === at ? on : off).repeat(2)).join(''))), answer: QWR_PART[at], key: `qwr part ${word} ${at} ${v}`, explain: word === 'forte' ? `${QWR_PART[at]} has the biggest dots, and forte means loud.` : `${QWR_PART[at]} has the smallest dots, and piano means soft.`, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [QWR_PART[i], QWR_PART[i], word === 'forte' ? 'has small dots, so it is soft there.' : 'has big dots, so it is loud there.']) }); }
+// What does the loudness do from start to end? The tune may climb or sink under it, which is a sign of nothing.
+const QWR_SWELL = { grow: '123345', fade: '543321', both: '135531', same: null };
+function qwrGrowFade(rng) { const right = pick(rng, ['grow', 'fade', 'both', 'same']); const v = qwrV(rng); const tune = v === 'd' ? qwrEven(4, 6) : pick(rng, QWR_SIX); const loud = QWR_SWELL[right] || pick(rng, ['1', '3', '5']); const A = { grow: 'It grows louder', fade: 'It fades', both: 'It grows and then fades', same: 'It stays the same' }; const others = shuffle(rng, Object.keys(A).filter((k) => k !== right)).slice(0, 2);
+  const why = { grow: right === 'both' ? 'is only the first part. Look at the dots at the end.' : right === 'fade' ? 'would end on the biggest dots, and these end small.' : 'would end on bigger dots than it started with.', fade: right === 'both' ? 'is only the last part. Look at the dots at the start.' : right === 'grow' ? 'would end on the smallest dots, and these end big.' : 'would end on smaller dots than it started with.', both: 'would have its biggest dots in the middle.', same: 'would have dots of one size, and these change.' };
+  return qtsaAsk(rng, { story: 'Tap to hear it.', prompt: 'What does the music do?', see: qwrSee(qwrC(v, 'm', tune, loud)), answer: A[right], key: `qwr swell ${right} ${v} ${right === 'same' ? loud : tune.slice(0, 3)}`, explain: { grow: 'The dots get bigger and bigger, so the music gets louder.', fade: 'The dots get smaller and smaller, so the music gets softer.', both: 'The dots get bigger, and then they get smaller again.', same: 'All the dots are one size, so it is just as loud at the end.' }[right], wrong: others.map((k) => [A[k], { grow: 'Growing louder', fade: 'Fading', both: 'Growing and then fading', same: 'Staying the same' }[k], why[k]]) }); }
+// First 1 and then 2: how loud, how high or how fast?
+const QWR_FOURS = ['1o3o2o1o', '3o2o1o2o', '1o2o3o3o', '3o1o1o3o', '2o3o1o2o']; const qwrLift = (s, k) => s.replace(/\d/g, (d) => String(Number(d) + k));
+function qwrLoudOrHigh(rng) { const right = pick(rng, ['loud', 'high', 'fast']); const v = pick(rng, ['b', 'p']); const base = pick(rng, QWR_FOURS); const flip = rng() < 0.5; const hold = pick(rng, ['1', '5']); const t = pick(rng, ['m', 'f']); const lift = randInt(rng, 0, 5); const rows = right === 'loud' ? [qwrC(v, t, qwrLift(base, lift), '1'), qwrC(v, t, qwrLift(base, lift), '5')] : right === 'high' ? [qwrC(v, t, base, hold), qwrC(v, t, qwrLift(base, 5), hold)] : [qwrC(v, 's', qwrLift(base, lift), hold), qwrC(v, 'f', qwrLift(base, lift), hold)]; if (flip) rows.reverse();
+  const A = { loud: 'How loud it is', high: 'How high it is', fast: 'How fast it is' }; const why = { loud: 'did not change. The dots are the same size both times.', high: 'did not change. The dots sit at the same height both times.', fast: 'did not change. The dots are just as far apart both times.' };
+  return qtsaAsk(rng, { story: 'Tap 1, and then tap 2.', prompt: 'What changed?', see: qwrSee(...rows), answer: A[right], key: `qwr loudhigh ${right} ${base}`, explain: right === 'loud' ? `The dots in 2 are ${flip ? 'smaller, so it is softer' : 'bigger, so it is louder'}, and the tune is the same.` : right === 'high' ? `The dots in 2 sit ${flip ? 'lower, so the whole tune is lower' : 'higher, so the whole tune is higher'}.` : `The dots in 2 are ${flip ? 'farther apart, so it is slower' : 'closer together, so it is faster'}.`, wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], A[k], why[k]]) }); }
+// How should the music go for this? A job for soft, a job for loud, and one that changes.
+export const QWR_JOBS = [['p', 'A baby is asleep in the next room.'], ['p', 'The song is about snow falling without a sound.'], ['p', 'In the play, a mouse tiptoes past a sleeping cat.'], ['p', 'Grandma is on the phone right beside the drum.'], ['p', 'The song is a secret, just for one friend sitting close by.'], ['f', 'The band wants the whole street to hear it.'], ['f', 'The song is about a clap of thunder.'], ['f', 'The drummer has to be heard at the back of a big gym.'], ['f', 'In the play, a giant lion roars.'], ['f', 'The song tells everybody that the king has come home.'],
+  ['c', 'A parade starts far away and marches right up to you.'], ['c', 'In the play, a sleeping lion wakes up and roars.'], ['c', 'A storm is far off, and then it is right over the house.'], ['c', 'The song starts as a secret, and it ends as a big cheer.'], ['c', 'A train is far down the track, and then it rushes past.']];
+function qwrJobs(rng) { const right = pick(rng, ['p', 'f', 'c']); const r = pick(rng, QWR_JOBS.filter((x) => x[0] === right)); const A = { p: 'Piano', f: 'Forte', c: 'Piano, and then forte' }; const why = { p: { f: 'means soft, and this wants a big, loud sound.', c: 'fits only the start, because this gets loud at the end.' }, f: { p: 'means loud, and this wants a quiet sound.', c: 'fits only the end, and it starts out quiet.' }, c: { p: 'gets loud at the end, and this wants a quiet sound all the way.', f: 'starts out soft, and this wants a loud sound all the way.' } };
+  return qtsaAsk(rng, { story: r[1], prompt: 'How should the music go?', answer: A[right], key: `qwr job ${QWR_JOBS.indexOf(r)}`, explain: { p: 'Piano means soft, and this is a quiet moment.', f: 'Forte means loud, and this wants a big sound.', c: 'It starts out soft and ends up loud.' }[right], wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], k === 'c' ? 'Piano, and then forte,' : A[k], why[k][right]]) }); }
+// Piano has two jobs, and forte has one. What does the word mean here?
+export const QWR_JOB_WORDS = [['i', 'piano', 'It takes three people to carry the piano up the stairs.'], ['i', 'piano', 'Barnabas dusts the piano on Saturday.'], ['i', 'piano', 'There is a cat asleep on top of the piano.'], ['i', 'piano', 'The piano has one leg that wobbles.'], ['i', 'piano', 'Ondine sits down at the piano with her aunt.'], ['s', 'piano', 'The word piano is written over the last line of the song.'], ['s', 'piano', 'The teacher puts a finger to her lips and says, piano, please.'], ['s', 'piano', 'This part is marked piano, because the bear in the song is asleep.'], ['s', 'piano', 'The singers start out strong, and then the leader whispers, now piano.'], ['s', 'piano', 'Ondine wrote piano beside the drum\'s part, so it would not cover up the flute.'], ['l', 'forte', 'The word forte is written over the first line of the song.'], ['l', 'forte', 'The teacher opens her arms wide and says, forte!'], ['l', 'forte', 'This part is marked forte, because the parade is here.'], ['l', 'forte', 'Barnabas wrote forte beside the drum\'s part, where the thunder comes in.'], ['l', 'forte', 'The singers start out quiet, and then the leader calls, now forte!']];
+function qwrTwoJobs(rng) { const right = pick(rng, ['i', 's', 'l']); const r = pick(rng, QWR_JOB_WORDS.filter((x) => x[0] === right)); const A = { i: 'An instrument with keys', s: 'Play or sing softly', l: 'Play or sing loudly' }; const why = { i: { s: 'is the word\'s other job. Here it tells people how to sound.', l: 'is a different word. This one tells people how to sound.' }, s: { i: 'is the word\'s other job. Here it is a thing you could touch.', l: 'is just the other way around for this word.' }, l: { i: 'would be another word. Here it is a thing you could touch.', s: 'would be another word. This one asks for a quiet sound.' } };
+  return qtsaAsk(rng, { story: r[2], prompt: `What does ${r[1]} mean here?`, answer: A[right], key: `qwr jobword ${QWR_JOB_WORDS.indexOf(r)}`, explain: { i: 'Here a piano is the instrument with keys.', s: 'Here piano is the music word, and it means softly.', l: 'Forte means loudly.' }[right], wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], A[k], why[k][right]]) }); }
 // ---- Business for kindergarten, rebuilt (pass QT, engineer BU): Earning money, What a stand needs, Save, spend and share, and Borrow, lend and
 // make. In plain terms: four lessons about one little juice stand, from the first idea to closing time, each with one new idea: a stand sells
 // what other people want; it pays the cost before it earns a coin; tomorrow's oranges come before tonight's fun; and we can borrow only what
@@ -33460,6 +33634,7 @@ const qtsaHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const qtsa
 const qtsaWeigh = (s) => [...s].reduce((n, c) => n + (c === 'B' || c === 'Q' ? 2 : 1), 0); // how heavy one side of a picture looks: a big shape is two small ones
 // One picture's token read into its parts, or null where nothing would be drawn.
 export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
+  if (/^(?:clip|duo|keys|size)$/.test(kind)) return qwrRead(kind, p);   // the note player's pictures (pass QW), which a child taps to hear
   if (qtsaHas(QTSA_LISTS, kind)) return p.length === 1 && qtsaHas(QTSA_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
   if (kind === 'kid') return p.length === 2 && qtsaHas(QTSA_KIDS, p[0]) && qtsaHas(QTSA_POSES, p[1]) ? { kind, who: p[0], pose: p[1] } : null;
   if (kind === 'look') return p.length === 3 && qtsaHas(QTSA_LOOKS, p[0]) && qtsaHas(QTSA_WEAVE, p[1]) && qtsaHas(QTSA_BADGE, p[2]) ? { kind, t: p[0], weave: p[1], badge: p[2] } : null;
@@ -33472,12 +33647,12 @@ export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
   if (kind === 'chips') return p.length === 3 && qtsaHas(QTSA_KIDS, p[0]) && /^[0-3]$/.test(p[1]) && /^(?:up|down)$/.test(p[2]) ? { kind, who: p[0], n: Number(p[1]), up: p[2] === 'up' } : null; // a child, the talking chips left, and a hand up or down (pass QV)
   if (kind === 'sound') return p.length === 1 && /^[ls]{2,5}$/.test(p[0]) ? { kind, row: p[0] } : null; // long and short sounds, as bars
   return null; };
-export const qtsaOf = (c) => { const m = /^studio:([a-zA-Z0-9.]+(?:\+[a-zA-Z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtsaRead) ? m[1] : null; };
+export const qtsaOf = (c) => { const m = /^studio:([a-zA-Z0-9.]+(?:\+[a-zA-Z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtsaRead) && qwrAlike(m[1].split('+')) ? m[1] : null; };
 export const qtsaLongShort = (row) => [...row].map((c) => (c === 'l' ? 'long' : 'short')).join(', '); // a rhythm's row of bars, read aloud
 const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle', v: 'star', h: 'heart' };
 const qtsaSide = (s) => (s === 'o' ? 'nothing' : /^[BQ]$/.test(s) ? `one big ${s === 'B' ? 'circle' : 'square'}` : `${QTSA_NUM[s.length]} small ${s[0] === 'b' ? 'circle' : 'square'}${s.length > 1 ? 's' : ''}`);
 // One picture said as the lessons say it (describeChoice, and a screen reader). The two sides of a picture and a row of bars are told as they look.
-export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
+export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (f.lanes) return qwrName(f); if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
   return { kid: () => `${QTSA_KIDS[f.who][0]}${QTSA_POSES[f.pose] ? ` ${QTSA_POSES[f.pose]}` : ''}`,
     look: () => { const w = [QTSA_WEAVE[f.weave], QTSA_BADGE[f.badge]].filter(Boolean).join(' and '); return `the ${QTSA_LOOKS[f.t]}${w ? ` with ${w}` : ''}`; },
     heap: () => { const [a, b, c] = [...f.row].map((x) => QTSA_SHAPES[x]); return `a ${a} on top, a ${b} in the middle and a ${c} at the bottom`; }, chips: () => `${QTSA_KIDS[f.who][0]} with ${f.n ? QTSA_NUM[f.n] : 'no'} chip${f.n === 1 ? '' : 's'} left and a hand ${f.up ? 'up' : 'down'}`,
@@ -33488,7 +33663,7 @@ export const qtsaSaid = (c) => { const tok = qtsaOf(c); if (!tok) return null; c
 export const qtsaTokens = (v) => { const s = v && typeof v.show === 'string' ? qtsaOf(`studio:${v.show}`) : null; return s ? s.split('+') : []; };
 // The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const QTSA_HEARD = { act: { sock: 'socks?', shoe: 'shoes?', open: 'door', go: 'walk', lid: 'paint', dip: 'brush', cup: 'cup', fill: 'water', set: 'table', peel: 'peel', bite: 'eat', crack: 'crack', cook: 'cook', paste: 'toothpaste', teeth: 'brush', dig: 'hole', seed: 'seed', climb: 'ladder', slide: 'slide', box: 'box', toy: 'toy' }, spot: { room: 'back of the room|at the back', hook: 'hook' }, mood: { bright: 'yellow', dark: 'gray' }, use: { mug: 'cup', plain: 'cup', card: 'card', quilt: 'quilt', wall: 'wall' }, mark: { rough: 'rough', smooth: 'smooth' }, snd: { littlebell: 'little bell', bigbell: 'big bell', ship: 'ship', baby: 'baby|lullaby' } };
-export const qtsaHeard = (tok) => { const f = qtsaRead(tok); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own];
+export const qtsaHeard = (tok) => { const f = qtsaRead(tok); if (f.lanes) return qwrHeard(f); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own];
   if (f.kind === 'kid') return [f.who === 'g' ? 'teacher|grown-up|hands' : QTSA_KIDS[f.who][0]];
   if (f.kind === 'line') return [f.t.replace(/\d$/, '')]; if (f.kind === 'path') return [/^open/.test(f.t) ? 'open|gap|does not close|not come back|still a line' : 'clos|shape']; if (f.kind === 'form') return [{ ball: 'ball', box: 'box', can: 'can', cone: 'cone' }[f.t] || f.t]; if (f.kind === 'edge') return [{ table: 'table', door: 'door', hill: 'hill', peaks: 'mountain', moon: 'moon' }[f.t] || f.t];
   if (f.kind === 'feel') return [{ wall: 'wall', glass: 'glass' }[f.t] || f.t]; if (f.kind === 'warm' || f.kind === 'cool') return [f.kind]; if (qtsaHas(QTSA_LISTS, f.kind)) return [f.t];
@@ -39651,72 +39826,27 @@ Object.assign(GENERATORS, {
     const [prompt, choices, answer, explain] = pick(rng, Q);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
-  // Music, grade 1 (pass KX, full standard): fixed questions in whole sentences with capitalized choices, every
-  // explanation with its reason, and new kinds for beat against rhythm, tempo, more pitch and the dynamics words.
-  'mu1-beat': (rng) => {
-    const Q = [['How can you show a steady beat?', ['Pat your knees evenly', 'Clap any time you like', 'Pat one time and stop'], 'Pat your knees evenly', 'A steady beat is even, pat, pat, pat, pat. You can clap it, nod it, march it or tap a toe.'],
-      ['Does the beat change when the words change?', ['No, it stays even', 'Yes, it stops', 'Yes, it gets higher'], 'No, it stays even', 'The words and the tune change, but the beat stays even underneath them.'],
-      ['What is the steady beat of a song?', ['The even pulse you can clap', 'The words', 'The loud part'], 'The even pulse you can clap', 'The beat is the steady pulse under a song, even, like a clock. You can clap it, tap it or march to it.'],
-      ['Which keeps a steady beat?', ['A ticking clock', 'A barking dog', 'A page turning'], 'A ticking clock', 'A clock ticks evenly, the same every time, and that evenness is what a beat is.'],
-      ['You march to a song. What are your feet keeping?', ['The beat', 'The words', 'The pitch'], 'The beat', 'Left, right, left, right, one step on every pulse. Your feet are keeping the beat.'],
-      ['Did people long ago make music with a beat too?', ['Yes', 'No'], 'Yes', 'People all over the world make music with a beat, long ago and today. An old waltz has one, and so does a song on the radio.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: choices[0] === 'Yes' ? choices : shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'mu1-beat-or-rhythm': (rng) => {
-    const Q = [['Clap, clap, clap, clap, all even. What is that?', ['A steady beat', 'A rhythm'], 'A steady beat', 'Even claps, the same every time, are a steady beat. A rhythm would have long and short claps.'],
-      ['You clap your name, some claps quick and some slow. What is that?', ['A rhythm', 'A steady beat'], 'A rhythm', 'A pattern of long and short claps is a rhythm, the way the words fall on top of the beat.'],
-      ['Which one is the rhythm?', ['The pattern of long and short sounds', 'The steady pulse underneath'], 'The pattern of long and short sounds', 'The rhythm is the pattern of long and short sounds on top. The steady pulse underneath is the beat.'],
-      ['Which one stays the same all through a song?', ['The beat', 'The words'], 'The beat', 'The beat stays even all through a song. The words change as the song goes on.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'mu1-tempo': (rng) => {
-    const Q = [['Musicians use an Italian word for a fast beat. Which one?', ['Allegro', 'Largo'], 'Allegro', 'Allegro means fast and lively. Largo means slow and wide.'],
-      ['What does largo mean?', ['Slow', 'Loud'], 'Slow', 'Largo means slow and wide. Loud is a different thing, called dynamics.'],
-      ['The beat of a song gets faster. What has changed?', ['The tempo', 'The pitch'], 'The tempo', 'The speed of the beat is the tempo, so a faster beat is a change in tempo. Pitch is high and low.'],
-      ['What is the tempo of a song?', ['How fast its beat goes', 'How high its notes go'], 'How fast its beat goes', 'The tempo is the speed of the beat, fast or slow. How high the notes go is pitch.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'mu1-high-low': (rng) => {
-    const Q = [['Which sound is high?', ['A whistle', 'Thunder', 'A truck engine'], 'A whistle', 'A whistle is high. Thunder and a truck engine are low.'],
-      ['Here are two drums, a big one and a little one. Which one sounds lower?', ['The big drum', 'The little drum'], 'The big drum', 'When two drums are the same kind, the bigger one usually sounds lower.'],
-      ['A bird sings and a cow moos. Which sound is higher?', ['The bird', 'The cow', 'They are the same'], 'The bird', 'A bird sings high and a cow moos low. High and low is called pitch.'],
-      ['Which is a low sound?', ['Thunder', 'A whistle', 'A squeak'], 'Thunder', 'Thunder rumbles low. A whistle and a squeak are high.'],
-      ['On a piano, where are the high notes?', ['To the right', 'To the left', 'In the middle only'], 'To the right', 'The keys go from low to high, from the left end to the right end. Walk your fingers right and the notes climb.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: /bird/.test(prompt) ? { kind: 'icon', name: 'bird' } : null, explainVisual: null };
-  },
-  'mu1-pitch-more': (rng) => {
-    const Q = [['High and low in music is called what?', ['Pitch', 'Dynamics'], 'Pitch', 'High and low is pitch. Loud and soft is dynamics.'],
-      ['Whose voice is usually higher?', ['A child\'s', 'A grown-up\'s'], 'A child\'s', 'A grown-up is bigger than a child, so a grown-up\'s voice is usually lower, and a child\'s voice is higher.'],
-      ['The notes of a tune climb higher and higher. Which way is the tune going?', ['Up', 'Down'], 'Up', 'When the notes climb, the tune is going up. When they sink, it is going down.'],
-      ['On a piano, where are the low notes?', ['To the left', 'To the right'], 'To the left', 'The keys go from low to high, from the left end to the right end, so the low notes are to the left.'],
-      ['Which is lower, a mouse\'s squeak or a lion\'s roar?', ['The roar', 'The squeak'], 'The roar', 'A lion is big and its roar is low. A mouse is small and its squeak is high.'],
-      ['Your voice slides from a growl to a squeak. What is going from low to high?', ['The pitch', 'The beat'], 'The pitch', 'That slide is pitch going from low to high. The beat is the steady pulse, not high or low.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'mu1-loud-soft': (rng) => {
-    const Q = [['Which is a soft sound?', ['A whisper', 'A fire truck', 'A cheering crowd'], 'A whisper', 'A whisper is soft. A fire truck and a cheering crowd are loud.'],
-      ['A song fades away at the end. What is fading?', ['The loudness', 'The pitch', 'The words'], 'The loudness', 'Fading is the loudness getting softer, which is a change in dynamics.'],
-      ['How should a lullaby be sung?', ['Softly', 'Loudly', 'As fast as it can go'], 'Softly', 'A lullaby is sung softly, so a baby can drift off to sleep.'],
-      ['Which is a loud sound?', ['A drum in a parade', 'A whisper', 'A cat purring'], 'A drum in a parade', 'A parade drum is loud on purpose, so it can be heard down the street.'],
-      ['A song gets louder and louder. What is that called?', ['Growing louder', 'Getting higher', 'Getting faster'], 'Growing louder', 'Growing louder is a change in dynamics, not in pitch and not in tempo.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
-  'mu1-dynamics-words': (rng) => {
-    const Q = [['What does forte mean?', ['Loud', 'Soft'], 'Loud', 'Forte means loud. Piano means soft.'],
-      ['What does piano mean, as a music word?', ['Soft', 'Loud'], 'Soft', 'Piano means soft. The instrument got its name because it could play both soft and loud, pianoforte.'],
-      ['Which word tells a singer to sing softly?', ['Piano', 'Forte'], 'Piano', 'Piano means soft, so a singer sings softly. Forte means loud.'],
-      ['Loud and soft in music is called what?', ['Dynamics', 'Pitch'], 'Dynamics', 'Loud and soft is dynamics. High and low is pitch.'],
-      ['Why is a lullaby soft?', ['To help a baby sleep', 'To be heard down the street'], 'To help a baby sleep', 'A lullaby is soft because it is for one sleepy listener close by. A parade drum is loud to reach a whole street.'],
-      ['Citlali sings a line softly, then sings the same line loudly. What changed?', ['How loud it is', 'How high it is'], 'How loud it is', 'The tune is the same both times. Only the dynamics changed, from soft to loud.']];
-    const [prompt, choices, answer, explain] = pick(rng, Q);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
-  },
+  // Music, grade 1 (pass QW, engineer XR): twenty banks, most of them heard, each made beside the note player's pictures (qwrSteadyRow and on).
+  'qwr-steady-row': (rng) => qwrSteadyRow(rng),
+  'qwr-who-keeps': (rng) => qwrWhoKeeps(rng),
+  'qwr-missing-beat': (rng) => qwrMissingBeat(rng),
+  'qwr-beat-change': (rng) => qwrBeatChange(rng),
+  'qwr-beat-or-both': (rng) => qwrBody(rng),
+  'qwr-which-tempo': (rng) => qwrWhichTempo(rng),
+  'qwr-tempo-change': (rng) => qwrTempoChange(rng),
+  'qwr-who-walks': (rng) => qwrWalker(rng),
+  'qwr-tempo-words': (rng) => qwrTempoWords(rng),
+  'qwr-fast-or-loud': (rng) => qwrFastOrLoud(rng),
+  'qwr-highest-note': (rng) => qwrHighest(rng),
+  'qwr-tune-way': (rng) => qwrTuneWay(rng),
+  'qwr-which-key': (rng) => qwrWhichKey(rng),
+  'qwr-big-sounds-low': (rng) => qwrBigLow(rng),
+  'qwr-note-changed': (rng) => qwrNoteChanged(rng),
+  'qwr-forte-part': (rng) => qwrPartRow(rng),
+  'qwr-grow-or-fade': (rng) => qwrGrowFade(rng),
+  'qwr-loud-or-high': (rng) => qwrLoudOrHigh(rng),
+  'qwr-how-loud': (rng) => qwrJobs(rng),
+  'qwr-two-jobs': (rng) => qwrTwoJobs(rng),
   // Music, grade 4: note lengths, the staff, tempo and dynamics words.
   'mu4-lengths': (rng) => {
     const Q = [['A quarter note lasts how many beats?', ['one', 'two', 'four'], 'one', 'A quarter note is one beat: four of them fill a measure of four.'], ['Which note lasts longest?', ['a whole note', 'a half note', 'an eighth note'], 'a whole note', 'Whole four beats, half two, quarter one, eighth a half.'],['A whole note lasts four beats. How long is a half note?', ['two beats', 'one beat', 'four beats'], 'two beats', 'Each note is half the one before: whole four, half two, quarter one.'],
@@ -79257,7 +79387,10 @@ export const soundClipSamples = (() => {
 })();
 // The same sound as a small WAV file (16-bit, one channel), which a page can play from memory (a blob: address).
 export function soundClipWav(sound, opts = {}) {
-  const x = soundClipSamples(sound, opts); if (!x) return null;
+  const x = soundClipSamples(sound, opts); return x ? wavBytes(x) : null;
+}
+// Any run of samples as that file; the note player's clips (below) use it too.
+export function wavBytes(x) {
   const n = x.length; const buf = new ArrayBuffer(44 + n * 2); const v = new DataView(buf);
   const tag = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
   tag(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); tag(8, 'WAVE'); tag(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
@@ -79265,6 +79398,83 @@ export function soundClipWav(sound, opts = {}) {
   for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, x[i])) * 32767), true);
   return new Uint8Array(buf);
 }
+// ---- The note player (pass QW, engineer XR) ----
+// In plain terms: a music lesson has to let the child hear music, so the app plays a drum, a bell and a piano from numbers, with no file and no
+// call to the network. Every sound is a picture as well, a row of dots: across is time, higher up is higher in pitch, and a bigger dot is louder,
+// so a child who cannot hear it can still answer. Nothing plays until the child taps the row. Four pictures, tokens of the kind studio:
+//   clip.<voice><speed>.<notes>[.<loud>]   one row.  clip.dm.4o4o4o4o is four even drum beats.
+//   duo.<voice><speed>.<notes>.<voice>.<notes>   two rows heard together.  duo.dm.4o4o4o4o.b.5o555o5o
+//   keys.<place><mark>...   a piano's keys with a star, a heart or a moon on some.  keys.1s5h8m
+//   size.<thing>.<sizes>   a little (1), a middle-size (2) or a big (3) drum, bell or bar, in the order drawn.  size.bell.312
+// voice: d drum, b bell, p piano. speed: s slow (largo), m between, f fast (allegro), u speeding up, w slowing down.
+// notes: one letter for every half beat, 1 (low) to 8 (high), the white keys C to C, or o for no new sound, so 4o is one whole beat.
+// loud: 1 (soft, piano) to 5 (loud, forte), one for all the notes or one for each; 3 when none is said.
+// A board of two or three clips joined by + shows them one under another, and each is tapped on its own.
+export const QWR_VOICES = { d: 'drum', b: 'bell', p: 'piano' };
+export const QWR_BEAT_MS = { s: 1200, m: 750, f: 460 };   // 50, 80 and 130 beats a minute: largo is given as 45 to 50, allegro as 109 to 132 (Lumen Learning, Tempo Markings, read December 28, 2026)
+export const QWR_CHANGE_MS = [1000, 800, 640, 510, 410, 330];   // the waits between the seven beats of a row that speeds up; read backward, it slows down
+export const QWR_LONGEST_MS = 4300;   // the last note starts by then, so every row is drawn to one scale of time
+export const QWR_LEVEL = [0, 0.075, 0.115, 0.18, 0.27, 0.4];   // how far each loudness swings; the loudest stays under the app's own speech sounds, which reach 0.46
+const QWR_HZ = [0, 261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25];   // C4 to C5, the piano's middle, A at 440
+export const qwrHz = (v, n) => (v === 'p' ? QWR_HZ[n] : v === 'b' ? QWR_HZ[n] * 2 : 110 * Math.pow(2, (n - 1) / 6));   // a bell rings an octave above; a drum goes from a big one's 110 to a little one's 247
+// When each note of a row starts, how long it lasts, how high it is and how loud; null for a row the player cannot play.
+export function qwrLane(v, t, notes, loud = '3') {
+  if (!Object.prototype.hasOwnProperty.call(QWR_VOICES, v) || !/^[smfuw]$/.test(t) || !/^[1-8][1-8o]{0,17}$/.test(notes || '')) return null;
+  const n = notes.replace(/o/g, '').length; if (!/^[1-5]+$/.test(loud) || ![1, n].includes(loud.length)) return null;
+  const change = t === 'u' ? QWR_CHANGE_MS : t === 'w' ? [...QWR_CHANGE_MS].reverse() : null; const wait = (i) => (change ? change[i] : QWR_BEAT_MS[t]);
+  const starts = [0]; for (let i = 0; i * 2 < notes.length; i++) starts.push(starts[i] + (wait(i) || change[change.length - 1]));
+  const out = [...notes].map((c, i) => ({ c, at: starts[Math.floor(i / 2)] + (i % 2 ? wait(Math.floor(i / 2)) / 2 : 0) })).filter((x) => x.c !== 'o').map((x, i) => ({ at: Math.round(x.at), note: Number(x.c), loud: Number(loud.length === 1 ? loud : loud[i]) }));
+  if (change && notes.length > 14) return null; if (out[out.length - 1].at > QWR_LONGEST_MS || out.some((x, i) => i && x.at - out[i - 1].at < 300)) return null;
+  return { v, t, notes: out.map((x, i) => ({ ...x, ms: Math.min(1200, i + 1 < out.length ? out[i + 1].at - x.at : 900) })) };
+}
+const QWR_MARKS = { s: 'star', h: 'heart', m: 'moon' }; const QWR_SIZES = ['', 'little', 'middle-size', 'big']; const QWR_THINGS = { drum: 'd', bell: 'b', bar: 'b' };
+function qwrRead(kind, p) {
+  if (kind === 'clip') { const l = (p.length === 2 || p.length === 3) && (p[0] || '').length === 2 ? qwrLane(p[0][0], p[0][1], p[1], p[2]) : null; return l && { kind, lanes: [l] }; }
+  if (kind === 'duo') { const ls = p.length === 4 && p[0].length === 2 ? [qwrLane(p[0][0], p[0][1], p[1]), qwrLane(p[2], p[0][1], p[3])] : [null]; return ls.every(Boolean) && p[0][0] !== p[2] ? { kind, lanes: ls } : null; }
+  if (kind === 'keys') { const at = p.length === 1 && /^(?:[1-8][shm]){1,3}$/.test(p[0]) ? p[0].match(/../g) : null; if (!at || new Set(at.map((x) => x[0])).size < at.length || new Set(at.map((x) => x[1])).size < at.length) return null; return { kind, at: at.map((x) => ({ key: Number(x[0]), mark: QWR_MARKS[x[1]] })), lanes: [qwrLane('p', 'm', at.map((x) => x[0]).join('o'))] }; }
+  if (p.length !== 2 || !Object.prototype.hasOwnProperty.call(QWR_THINGS, p[0]) || !/^[123]{1,3}$/.test(p[1]) || new Set(p[1]).size < p[1].length) return null;
+  return { kind: 'size', t: p[0], sizes: [...p[1]].map(Number), lanes: [qwrLane(QWR_THINGS[p[0]], 'm', [...p[1]].map((x) => ({ 1: 8, 2: 4, 3: 1 })[x]).join('o'))] };
+}
+// A board holds rows of notes alone, or none.
+function qwrAlike(toks) { const on = toks.filter((t) => /^(?:clip|duo|keys|size)\./.test(t)).length; return on === 0 || on === toks.length; }
+export const qwrIs = (show) => /^(?:clip|duo|keys|size)\./.test(String(show || ''));
+// A row said in words, for a screen reader: who plays, how the beat goes, how high and how loud.
+function qwrLaneName(l) {
+  const N = l.notes; const gaps = N.slice(1).map((x, i) => x.at - N[i].at); const hi = N.map((x) => x.note); const lo = N.map((x) => x.loud);
+  const rises = (a) => a.every((x, i) => !i || x >= a[i - 1]) && a[0] < a[a.length - 1]; const falls = (a) => rises([...a].reverse()); const one = (a) => new Set(a).size === 1;
+  const speed = l.t === 'u' ? 'speeding up' : l.t === 'w' ? 'slowing down' : `${gaps.length && !one(gaps) ? 'uneven' : 'even'}, ${{ s: 'slow', m: 'not fast and not slow', f: 'fast' }[l.t]}`;
+  const ranked = [...new Set(hi)].sort((a, b) => a - b); const pitch = one(hi) ? '' : N.length === 3 && ranked.length === 3 ? `, ${hi.map((x) => ['low', 'middle', 'high'][ranked.indexOf(x)]).join(', ')}` : rises(hi) ? ', going up' : falls(hi) ? ', going down' : ', up and down';
+  const loud = one(lo) ? { 1: ', soft', 5: ', loud' }[lo[0]] || '' : rises(lo) ? ', growing louder' : falls(lo) ? ', growing softer' : ', some loud and some soft';
+  return `${QWR_VOICES[l.v]} ${l.v === 'd' ? 'beats' : 'notes'}, ${speed}${pitch}${loud}`;
+}
+function qwrName(f) {
+  const and = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+  if (f.kind === 'keys') return `piano keys, ${and([...f.at].sort((a, b) => a.key - b.key).map((x) => `a ${x.mark}`))} from left to right`;
+  if (f.kind === 'size') return and(f.sizes.map((x) => `a ${QWR_SIZES[x]} ${f.t}`));
+  return f.lanes.map(qwrLaneName).join(', and with it ');
+}
+const qwrHeard = (f) => (f.kind === 'keys' ? ['keys?'] : f.kind === 'size' ? [`${f.t}s?`] : ['beats?|rhythm|notes?|tune|songs?|music|drums?|bell|piano']);
+// One note made from numbers. A piano string holds a note and its even steps above it, each fading sooner; a bell bar's upper rings stand at 2.76
+// and 5.4 times its note and are gone at once; a drum's skin has four wobbles that die away in a tenth of a second, and a tap at its start.
+const QWR_TONES = {};
+function qwrTone(v, note, loud) {
+  const key = `${v}${note}${loud}`; if (QWR_TONES[key]) return QWR_TONES[key];
+  const fs = SOUND_RATE; const n = Math.round((v === 'd' ? 0.45 : 1.2) * fs); const x = new Float64Array(n); const hz = qwrHz(v, note);
+  const parts = v === 'p' ? [1, 2, 3, 4, 5, 6].map((k) => [k, Math.pow(k, -1.5), 0.55 / (1 + 0.4 * (k - 1))]) : v === 'b' ? [[1, 1, 0.5], [2.756, 0.32, 0.12], [5.404, 0.14, 0.05]] : [[1, 1, 0.13], [1.594, 0.8, 0.1], [2.136, 0.6, 0.08], [2.653, 0.5, 0.06]];
+  let a = 11; const tap = () => { a = (a * 16807) % 2147483647; return a / 1073741823.5 - 1; };
+  for (const [k, amp, tau] of parts) for (let i = 0; i < n; i++) { const t = i / fs; x[i] += amp * Math.exp(-t / tau) * Math.sin(2 * Math.PI * hz * k * t); }
+  if (v === 'd') for (let i = 0; i < Math.round(0.02 * fs); i++) x[i] += 0.5 * tap() * Math.exp(-i / (0.005 * fs));
+  let top = 0; for (let i = 0; i < n; i++) { x[i] *= Math.min(1, i / (0.004 * fs)) * Math.min(1, (n - i) / (0.06 * fs)); top = Math.max(top, Math.abs(x[i])); }
+  const y = Float32Array.from(x, (s) => (s / top) * QWR_LEVEL[loud]); QWR_TONES[key] = y; return y;
+}
+// A whole row, or two at once, as samples: each note where it starts, let go gently as the next one in its row begins.
+export function qwrSamples(lanes) {
+  const fs = SOUND_RATE; const last = Math.max(...lanes.map((l) => l.notes[l.notes.length - 1].at)); const out = new Float32Array(Math.round((last / 1000 + 1.25) * fs));
+  for (const l of lanes) l.notes.forEach((x, i) => { const tone = qwrTone(l.v, x.note, x.loud); const from = Math.round((x.at / 1000) * fs); const next = l.notes[i + 1]; const cut = next ? Math.round(((next.at - x.at) / 1000) * fs) : tone.length; const go = Math.round(0.05 * fs);
+    for (let k = 0; k < tone.length && k < cut + go && from + k < out.length; k++) out[from + k] += tone[k] * (k > cut ? (cut + go - k) / go : 1); });
+  return out;
+}
+export function qwrLanes(tok) { const f = qtsaRead(tok); return f && f.lanes ? f.lanes : null; }
 // True when the reason a pre-reader would hear names something that tells the right answer from the choice just tapped and
 // that the question's own words (its setup line and prompt) have not said already. A letter is read by its capital, since the
 // little word a is no letter (the code and lesson checks' second reads: "A has slanted sides" was said while B's line was held).

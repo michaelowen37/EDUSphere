@@ -4705,9 +4705,9 @@ export const CURRICULUM = [
     // expectations no lesson teaches are earmark E11 in docs/EARMARKS.md.
     source: 'Texas Essential Knowledge and Skills, Fine Arts, Music, Grade 1 (19 TAC §117.106, Adopted 2013); National Core Arts Standards, Music (NCAS), shown in the Common Core column.',
     standards: [
-      { framework: 'TEKS', code: '117.106(b)(1)(C)', text: 'Use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano.', moduleIds: ['the-steady-beat', 'loud-and-soft'] },
+      { framework: 'TEKS', code: '117.106(b)(1)(C)', text: 'Use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano.', moduleIds: ['fast-and-slow', 'loud-and-soft'] },
       { framework: 'TEKS', code: '117.106(b)(5)(B)', text: 'Identify steady beat in short musical excerpts from various periods or times in history and diverse cultures.', moduleIds: ['the-steady-beat'] },
-      { framework: 'TEKS', code: '117.106(b)(6)(C)', text: 'Distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances.', moduleIds: ['the-steady-beat', 'high-and-low', 'loud-and-soft'] },
+      { framework: 'TEKS', code: '117.106(b)(6)(C)', text: 'Distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances.', moduleIds: ['the-steady-beat', 'fast-and-slow', 'high-and-low', 'loud-and-soft'] },
       // Every other expectation of 19 TAC §117.106, with no lesson yet, in TEA's own words (Plans listed whole, above the first plan).
       { framework: 'TEKS', code: '117.106(b)(1)(A)', text: 'Identify the known five voices and adult/children singing voices.', moduleIds: [] },
       { framework: 'TEKS', code: '117.106(b)(1)(B)', text: 'Identify visually and aurally the instrument families.', moduleIds: [] },
@@ -4718,7 +4718,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '117.106(b)(3)(B)', text: 'Sing songs or play classroom instruments from diverse cultures and styles, independently or in groups.', moduleIds: [] },
       { framework: 'TEKS', code: '117.106(b)(3)(C)', text: 'Move alone or with others to a varied repertoire of music using gross and fine locomotor and non-locomotor movement.', moduleIds: [] },
       { framework: 'TEKS', code: '117.106(b)(3)(D)', text: 'Perform simple part work, including beat versus rhythm, rhythmic ostinato, and vocal exploration.', moduleIds: [] },
-      { framework: 'TEKS', code: '117.106(b)(3)(E)', text: 'Perform music using tempo, including allegro/largo, and dynamics, including forte/piano.', moduleIds: [] },
+      { framework: 'TEKS', code: '117.106(b)(3)(E)', text: 'Perform music using tempo, including allegro/largo, and dynamics, including forte/piano.', moduleIds: ['fast-and-slow', 'loud-and-soft'] },
       { framework: 'TEKS', code: '117.106(b)(4)(A)', text: 'Create short, rhythmic patterns using known rhythms.', moduleIds: [] },
       { framework: 'TEKS', code: '117.106(b)(4)(B)', text: 'Create short, melodic patterns using known pitches.', moduleIds: [] },
       { framework: 'TEKS', code: '117.106(b)(4)(C)', text: 'Explore new musical ideas using singing voice and classroom instruments.', moduleIds: [] },
@@ -4728,7 +4728,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '117.106(b)(6)(B)', text: 'Recognize known rhythmic and melodic elements in simple aural examples using known terminology.', moduleIds: [] },
       { framework: 'TEKS', code: '117.106(b)(6)(D)', text: 'Respond verbally or through movement to short musical examples.', moduleIds: [] },
       { framework: 'CCSS', code: 'NCAS MU:Re7.2.1a', text: 'With limited guidance, demonstrate and identify how specific music concepts (such as beat or pitch) are used in various styles of music for a purpose.', moduleIds: ['the-steady-beat', 'high-and-low'] },
-      { framework: 'CCSS', code: 'NCAS MU:Re8.1.1a', text: 'With limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent.', moduleIds: ['the-steady-beat', 'loud-and-soft'] },
+      { framework: 'CCSS', code: 'NCAS MU:Re8.1.1a', text: 'With limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent.', moduleIds: ['fast-and-slow', 'loud-and-soft'] },
     ],
   },
   {

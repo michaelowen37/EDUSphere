@@ -17511,6 +17511,10 @@ export const COLOR_PAGES = {
   'who-tells-it': ['D547', 'A bear cub and a raccoon standing on two sides of a cake that has fallen on the kitchen floor, the cub with both paws on his cheeks, the raccoon jumping back on one foot, a stove, a table and a hanging lamp behind them, drawn as an outline to color'],
   'plays': ['D572', 'A small stage with a curtain pulled to both sides, a rabbit in a crown and a goat in a long cape acting on it, a cardboard castle and a big moon behind them, and three mice watching from the front row, drawn as an outline to color'],
   'poems': ['D573', 'A snake in a scarf sliding past a stone in the garden, rain falling on a row of puddles, three frogs singing on a log and a pair of boots by an open door, drawn as an outline to color'],
+  'read-with-a-question': ['D548', 'A soft chair beside a tall lamp, an open book with a ribbon in it on the seat, a small rug, a goldfish in a round bowl on a low table, and one round moon in the window, drawn as an outline to color'],
+  'see-it-in-your-mind': ['D549', 'A wide bowl heaped with popcorn, a lemon with one slice cut from it, a fuzzy cat asleep on a round rug, a kettle with steam rising from it and a window with rain running down it, drawn as an outline to color'],
+  'books-remind-me': ['D570', 'A small school with one big door and four windows, a round tree beside it, a dog looking out over a low gate, a bicycle leaning on the tree, and a banana on a bench, drawn as an outline to color'],
+  'nearly-the-same-words': ['D571', 'A cat peeking over the top of a big box, a bat with its wings open beside a round moon, a baseball bat and a ball on the grass, and three wide steps going up, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

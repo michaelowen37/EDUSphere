@@ -4192,16 +4192,16 @@ STORIES['sounds-in-a-row'] = {
     'Today the password was blimp, like the fat airship on Kiran\'s pajamas. Easy, said Kiran. Buh, lll, the igloo sound, puh. He knocked on the chair four times, and the blanket stayed shut.',
     'Wrong, said Devi from inside. So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.',
     'Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. Mmm, said Kiran. Mmm was hiding right before puh!',
-    'He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. That made five, so he knocked five times, and the blanket flew open.',
+    'He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. Five! said Kiran. He knocked five times, and the blanket flew open.',
     'Tomorrow I pick the password, said Kiran. He picked stump, and it was Devi who sat outside and knocked four times. Wrong, said Kiran happily.',
     'Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.',
   ],
   audio: [
     '[playfully] Devi built a fort out of two chairs and a blanket, and she made a rule. [in a firm, big-sister voice] Say the password, said Devi, and knock one time for every sound in it.',
-    '[calmly] Today the password was blimp, like the fat airship on Kiran\'s pajamas. [in a small, eager voice] Easy, said Kiran. Buh, lll, the igloo sound, puh. [knocking on wood] [calmly] He knocked on the chair four times, and the blanket stayed shut.',
+    '[calmly] Today the password was blimp, like the fat airship on Kiran\'s pajamas. [in a small, eager voice] Easy, said Kiran. Buh, lll, the igloo sound, puh. [calmly] He knocked on the chair four times, and the blanket stayed shut.',
     '[in a firm, big-sister voice] Wrong, said Devi from inside. [calmly] So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.',
     '[pause] [thoughtful] Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. [in a small, eager voice] Mmm, said Kiran. Mmm was hiding right before puh!',
-    '[calmly] He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. [delighted] That made five, so he knocked five times, and the blanket flew open.',
+    '[calmly] He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. [in a small, eager voice] Five! said Kiran. [delighted] He knocked five times, and the blanket flew open.',
     '[in a small, eager voice] Tomorrow I pick the password, said Kiran. [playfully] He picked stump, and it was Devi who sat outside and knocked four times. [in a small, eager voice] Wrong, said Kiran happily.',
     '[slowly, warmly] Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.',
   ],
@@ -4321,7 +4321,7 @@ STORIES['three-letter-teams'] = {
     'Dad left a list on the fridge with two jobs on it. Leandro wanted to read it by himself, so Dad went on fixing the sink.',
     'The first job had a hard word before the socks. Leandro said a sound for every letter, and it ended tuh, cuh, huh. That was no word.',
     'Wait, said Leandro. Those last three letters are a team, and they say just the chair sound. Match! He matched every sock.',
-    'The second job had a long word before the tub. It began with three letters in a row. Another team, thought Leandro, and he skipped them. Rub the tub, said Leandro.',
+    'The second job had a long word before the tub. It began with three letters in a row. Another team, thought Leandro, so he gave them just one sound. Rub the tub, said Leandro.',
     'So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. Dad looked in and asked if the tub felt better.',
     'Leandro ran back and looked hard at the long word. These three each keep a sound, said Leandro. Sss, cuh, rrr. Scrub! Out came the brush, and the tub got a real bath.',
     'Three letters side by side are not always a team. Say all three, or scrub turns into rub.',
@@ -4330,7 +4330,7 @@ STORIES['three-letter-teams'] = {
     '[cheerfully] Dad left a list on the fridge with two jobs on it. Leandro wanted to read it by himself, so Dad went on fixing the sink.',
     '[thoughtful] The first job had a hard word before the socks. Leandro said a sound for every letter, and it ended tuh, cuh, huh. That was no word.',
     '[in a husky, cheerful voice] Wait, said Leandro. Those last three letters are a team, and they say just the chair sound. Match! [calmly] He matched every sock.',
-    '[calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Leandro, and he skipped them. [in a husky, cheerful voice] Rub the tub, said Leandro.',
+    '[calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Leandro, so he gave them just one sound. [in a husky, cheerful voice] Rub the tub, said Leandro.',
     '[playfully] So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. [amused] Dad looked in and asked if the tub felt better.',
     '[pause] [curious] Leandro ran back and looked hard at the long word. [in a husky, cheerful voice] These three each keep a sound, said Leandro. Sss, cuh, rrr. Scrub! [calmly] Out came the brush, and the tub got a real bath.',
     '[slowly, warmly] Three letters side by side are not always a team. Say all three, or scrub turns into rub.',
@@ -4561,7 +4561,7 @@ STORIES['what-happened'] = {
     'Sam told the story of his kite. Dad got it down, it went up, it got stuck. His mom looked confused and asked what happened first.',
     'All of it was true, but it was in the wrong order, with the end at the start.',
     'Sam tried again. First, the kite went up, high in the wind. Then it caught in a tree and got stuck.',
-    'Last, Dad climbed up and got it down. Three little words, first, then, last, and now the day made sense.',
+    'Last, Dad reached up and got it down. Three little words, first, then, last, and now the day made sense.',
     'Mom nodded, because she could see it now. Up, stuck, down, in that order.',
     'Sam told the story again at dinner, in new words this time. What happened stayed the same, first, then, last, and everyone understood it.',
     'First, then and last put the parts in order. The words can change, but what happened has to stay the same.',
@@ -4607,7 +4607,7 @@ STORIES['one-or-more'] = {
     'Peaches, he read. One word, and it means more than one! Grandpa read it to the very end and set off.',
     'Later, Grandpa put a paper bag on the table. Suresh looked inside and counted. Two peaches! Two is more than one, said Grandpa. You never said how many.',
     'Suresh had pictured a heap, and Grandpa had pictured two. They ate one peach each.',
-    'The letter S at the end of a word can mean more than one. Read to the very end, because one small letter changes the picture in your mind.',
+    'The letter S at the end of a word can mean more than one. Read to the very end, because a small ending changes the picture in your mind.',
   ],
   audio: [
     '[cheerful] Grandpa was off to the market with his basket, and he had a game. [in a slow, teasing voice] Write me one word, said Grandpa, and I will bring back what it says. One word only!',
@@ -4617,7 +4617,7 @@ STORIES['one-or-more'] = {
     '[in a quick, proud voice] Peaches, he read. One word, and it means more than one! [calmly] Grandpa read it to the very end and set off.',
     '[curious] Later, Grandpa put a paper bag on the table. Suresh looked inside and counted. Two peaches! [in a slow, teasing voice] Two is more than one, said Grandpa. You never said how many.',
     '[warmly] Suresh had pictured a heap, and Grandpa had pictured two. They ate one peach each.',
-    '[slowly, warmly] The letter S at the end of a word can mean more than one. Read to the very end, because one small letter changes the picture in your mind.',
+    '[slowly, warmly] The letter S at the end of a word can mean more than one. Read to the very end, because a small ending changes the picture in your mind.',
   ],
 };
 // The board at the garden gate (now-or-done, pass QV, writer WD): The one story of mine that turns on a misread message: Kofi's sister reads the chalk board at the garden gate as planted, and he gives up his week of waiting; he goes to read the word himself, covers the ending, lifts his finger, and finds I, N and G, so there is still time to help. Its facts are the lesson's: E and D mean it is over, I, N and G mean it is still going on, and a finger over the ending leaves plant. No picture shows the board's face. Kofi is a one-off of this story.
@@ -4663,7 +4663,7 @@ STORIES['every-beat-has-a-vowel'] = {
   ],
   audio: [
     '[cheerful] Uncle had a drum game on the porch. He held up a word card, and Jacinta hit the drum once for every beat.',
-    '[proud] Her trick was to count the vowel letters. Rabbit had two, [a drum beating twice] so she hit the drum twice, boom, boom. Robot had two as well.',
+    '[proud] Her trick was to count the vowel letters. Rabbit had two, so she hit the drum twice, boom, boom. Robot had two as well.',
     '[curious] Then Uncle held up boat. Jacinta saw two vowel letters and hit the drum twice. [puzzled] She tried to say boat in two beats, and it sounded silly.',
     '[worried] Kite went wrong the same way, and her trick was broken.',
     '[pause] [thoughtful] She put the sticks down and said boat slowly, with a hand on her chin. Her mouth opened just one time.',
@@ -4756,9 +4756,9 @@ STORIES['quick-words-3'] = {
 // Four letters, three slots (spell-it-in-order, pass QV, writer WD): Meredith's rack for her fish's name card has three slots, and fish has four letters; leaving one out makes another word. She counts the sounds on her fingers, three, says that S and H make one sound and need one tile, and finds that tile at the bottom of the box. Its facts are the lesson's: fish has three sounds and four letters, the letters S and H share a tile, and ship takes three tiles too. No picture shows a tile's face. Meredith is a one-off of this story.
 STORIES['spell-it-in-order'] = {
   about: 'a girl with a three-slot rack, a four-letter fish, and the tile at the bottom of the box',
-  more: [{ serial: 'S5268', after: 1, alt: 'The girl with four tiles in a row on the table beside the rack with three slots' }, { serial: 'S5269', after: 3, alt: 'The girl holding up three fingers beside the fish bowl' }, { serial: 'S5270', after: 5, alt: 'The girl digging to the bottom of the box of tiles with both hands' }, { serial: 'S5271', after: 6, alt: 'The girl and her grandpa laughing beside the fish bowl, the rack with three tiles standing in front of it' }],
+  more: [{ serial: 'S5268', after: 1, alt: 'The girl with four tiles in a row on the table beside the rack with three slots' }, { serial: 'S5269', after: 3, alt: 'The girl holding up three fingers beside the fish tank' }, { serial: 'S5270', after: 5, alt: 'The girl digging to the bottom of the box of tiles with both hands' }, { serial: 'S5271', after: 6, alt: 'The girl and her grandpa laughing beside the fish tank, the rack with three tiles standing in front of it' }],
   title: 'Four letters, three slots', art: 'S5267', cast: [],
-  alt: 'A girl beside a fish bowl on a shelf, holding a small wooden rack with three slots, her grandpa holding a box of tiles',
+  alt: 'A girl beside a fish tank on a shelf, holding a small wooden rack with three slots, her grandpa holding a box of tiles',
   words: [
     'Meredith had a new fish, and its shelf needed a name card. Grandpa had made her a wooden rack with three slots, and a box of tiles to slide in.',
     'She picked out the letters for fish and laid them in a row. Four letters, and only three slots!',
@@ -4834,26 +4834,26 @@ STORIES['read-it-like-talk'] = {
 };
 // In the hand (fix-it-as-you-read, pass QV, writer WD): Indira reads a bedtime line to her little brother as the pup dug in the hand, and he hides his hands; she swaps in a word that makes sense, dirt, and sees that the page's word begins with another sound. One word failed for sense and one for its letters, so she goes sound by sound to sand and says that a word has to pass both tests; her brother asks for the hand one again. Its facts are the lesson's: stop when it makes no sense, a word that makes sense can still be wrong, and a word has to pass two tests. The book's page shows a pup at a beach, and no picture shows its line. Indira is a one-off of this story.
 STORIES['fix-it-as-you-read'] = {
-  about: 'a girl reading at bedtime, a pup that dug in the hand, and the two tests that found the right word',
+  about: 'a girl reading to her brother on the couch, a pup that dug in the hand, and the two tests that found the right word',
   more: [{ serial: 'S5283', after: 1, alt: 'The little brother hiding his hands under the blanket and giggling, the girl holding the book' }, { serial: 'S5284', after: 2, alt: 'The girl frowning at the page of the book, one eyebrow up' }, { serial: 'S5285', after: 3, alt: 'The girl with her finger under the line on the page, her brother leaning in to look' }, { serial: 'S5286', after: 5, alt: 'The little brother pointing at the pup on the page and laughing, the girl smiling and shaking her head' }],
   title: 'In the hand', art: 'S5282', cast: [],
-  alt: 'A girl and her little brother sitting up in bed with an open picture book, its page showing a pup on the sand',
+  alt: 'A girl and her little brother on a couch with an open picture book, its page showing a pup on the sand',
   words: [
-    'Indira was reading the bedtime book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.',
+    'Under one blanket on the couch, Indira read a picture book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.',
     'Indira read it fast. The pup dug in the hand, she read. In the hand? Ow! said Raghav, and he hid his own hands under the blanket.',
     'That made no sense, so Indira picked a word that did. The pup dug in the dirt, she read. But the word on the page began with sss, and dirt did not.',
     'One word made no sense, and one word did not fit the letters. Indira put her finger under the word and went slowly.',
     'Sss, the apple sound, nnn, duh, said Indira. Sand! The letters fit, and a pup can dig in sand. It has to pass both tests.',
-    'She read the whole line again, and it was right. Raghav looked at the pup for a while. Now read the hand one again, he said.',
+    'She read the whole line one more time, from the start to the period, and now it was right. Raghav took out both hands and pointed at the pup. Dig in the sand, he told it, not in me!',
     'A word has to pass two tests. Do the letters fit? Does it make sense?',
   ],
   audio: [
-    '[warmly] Indira was reading the bedtime book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.',
+    '[warmly] Under one blanket on the couch, Indira read a picture book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.',
     '[cheerful] Indira read it fast. [in a clear, steady voice] The pup dug in the hand, she read. [in a squeaky, giggly voice] In the hand? Ow! said Raghav, [calmly] and he hid his own hands under the blanket.',
     '[curious] That made no sense, so Indira picked a word that did. [in a clear, steady voice] The pup dug in the dirt, she read. [doubtful] But the word on the page began with sss, and dirt did not.',
     '[pause] [thoughtful] One word made no sense, and one word did not fit the letters. Indira put her finger under the word and went slowly.',
     '[in a clear, steady voice] Sss, the apple sound, nnn, duh, said Indira. Sand! The letters fit, and a pup can dig in sand. It has to pass both tests.',
-    '[warmly] She read the whole line again, and it was right. Raghav looked at the pup for a while. [in a squeaky, giggly voice] Now read the hand one again, he said.',
+    '[warmly] She read the whole line one more time, from the start to the period, and now it was right. [cheerful] Raghav took out both hands and pointed at the pup. [in a squeaky, giggly voice] Dig in the sand, he told it, not in me!',
     '[slowly, warmly] A word has to pass two tests. Do the letters fit? Does it make sense?',
   ],
 };
@@ -14768,7 +14768,7 @@ STORIES['see-it-in-your-mind'] = {
     'The lights went out at Grandma\'s house with a click. Haruto and his cousin Ulla sat on the sofa in the dark.',
     'The wind is howling at the window, whispered Ulla, and the stairs are creaking. She pulled the blanket up to her nose.',
     'There is nothing to be scared of, said Haruto. It did not help one bit, and Ulla only held on to his sleeve.',
-    'Then Haruto sniffed, and something smelled like butter. From the kitchen came a pop, pop, pop, where Grandma stood at the stove with her flashlight.',
+    'Then Haruto sniffed, and something smelled like butter. From the kitchen, where Grandma stood at the stove with her flashlight, came a pop, pop, pop.',
     'Listen, said Haruto. The wind is humming a soft song at the window. Rain is tapping on the roof, popcorn is popping, and we are under one big, warm blanket.',
     'But it is the same wind, said Ulla. Same wind, same window, said Haruto, and I only traded the words. Then the wind burped at the window, said Ulla. They were still laughing when Grandma came in with the bowl.',
     'Same wind, same window. A writer can pick words for your ears and your nose. Words can give you a feeling, too.',
@@ -14777,7 +14777,7 @@ STORIES['see-it-in-your-mind'] = {
     '[calmly] The lights went out at Grandma\'s house with a click. [softly] Haruto and his cousin Ulla sat on the sofa in the dark.',
     '[in a small, breathy voice] The wind is howling at the window, whispered Ulla, and the stairs are creaking. [calmly] She pulled the blanket up to her nose.',
     '[in a bright, steady voice] There is nothing to be scared of, said Haruto. [calmly] It did not help one bit, and Ulla only held on to his sleeve.',
-    '[curious] Then Haruto sniffed, and something smelled like butter. [calmly] From the kitchen came a pop, pop, pop, where Grandma stood at the stove with her flashlight.',
+    '[curious] Then Haruto sniffed, and something smelled like butter. [calmly] From the kitchen, where Grandma stood at the stove with her flashlight, came a pop, pop, pop.',
     '[pause] [in a bright, steady voice] Listen, said Haruto. The wind is humming a soft song at the window. Rain is tapping on the roof, popcorn is popping, and we are under one big, warm blanket.',
     '[in a small, breathy voice] But it is the same wind, said Ulla. [in a bright, steady voice] Same wind, same window, said Haruto, and I only traded the words. [in a small, breathy voice] Then the wind burped at the window, said Ulla. [delighted] They were still laughing when Grandma came in with the bowl.',
     '[slowly, warmly] Same wind, same window. A writer can pick words for your ears and your nose. Words can give you a feeling, too.',
@@ -14912,23 +14912,23 @@ STORIES['who-tells-it'] = {
 // Pass QV (writer WG): the last seven stories of grade 1's Stories and Books and the four of Talking and Listening.
 // The moon under the couch (plays, pass QV, writer WG): a boy and his little sister give a play about two bears at night, the paper moon falls and rolls under the couch, a cracker moon gets eaten, and he shows the night with a yawn, a tiptoe and a snore, and tells nobody. Oswald is a one-off of this story, and Nefeli is his sister.
 STORIES['plays'] = {
-  about: 'a play about two bears at night, a paper moon that fell off the lamp, and a boy who had to show the night with no moon at all',
-  more: [{ serial: 'S5343', after: 1, alt: 'A round paper moon rolling under a couch, the boy holding the blanket curtain open and staring after it' }, { serial: 'S5344', after: 2, alt: 'The little sister in bear ears eating a round cracker beside the lamp, the boy looking up at the bare lamp' }, { serial: 'S5345', after: 4, alt: 'The boy tiptoeing across the rug with one finger on his lips, his little sister lying on the rug with her eyes shut' }, { serial: 'S5346', after: 5, alt: 'Grandma holding up one foot, the paper moon stuck to the bottom of her slipper, the boy laughing' }],
+  about: 'a play about two bears at night, a paper moon that fell off the bookcase, and a boy who had to show the night with no moon at all',
+  more: [{ serial: 'S5343', after: 1, alt: 'A round paper moon rolling under a couch, the boy holding the blanket curtain open and staring after it' }, { serial: 'S5344', after: 2, alt: 'The little sister in bear ears eating a round cracker beside the low bookcase, the boy looking at its bare top' }, { serial: 'S5345', after: 4, alt: 'The boy tiptoeing across the rug with one finger on his lips, his little sister lying on the rug with her eyes shut' }, { serial: 'S5346', after: 5, alt: 'Grandma holding up one foot, the paper moon stuck to the bottom of her slipper, the boy laughing' }],
   title: 'The moon under the couch', art: 'S5342', cast: [],
-  alt: 'A boy and his little sister in paper bear ears beside a lamp with a paper moon taped to it, their grandma in a chair',
+  alt: 'A boy and his little sister in paper bear ears beside a low bookcase with a paper moon taped to it, their grandma in a chair',
   words: [
-    'Oswald and his little sister Nefeli had a play ready for Grandma. It was about two bears at night, so a paper moon was taped to the lamp.',
+    'Oswald and his little sister Nefeli had a play ready for Grandma. It was about two bears at night, so a paper moon was taped to the bookcase.',
     'Oswald pulled the blanket curtain open. Down came the moon! It rolled far under the couch, where no arm could reach it.',
-    'Now the stage looked like any sunny afternoon. Oswald stood a round cracker on the lamp for a new moon. It slid off, and Nefeli the bear ate it.',
+    'Now the stage looked like any sunny afternoon. Oswald stood a round cracker on the bookcase for a new moon. It rolled off, and Nefeli the bear ate it.',
     'Just tell Grandma it is night, whispered Nefeli. Oswald shook his head. He thought about what night was like at their house.',
     'I know, said Oswald. We can show it! He gave a huge yawn and rubbed his eyes. Next he tiptoed across the rug. Nefeli lay down and snored a bear\'s snore.',
     'Oh my, it is the middle of the night, said Grandma. Oswald grinned under his bear ears, because nobody had told her so. The moon turned up at bedtime, stuck to the bottom of Grandma\'s slipper.',
     'In a play, nobody tells you the story. So the actors show it, and now everybody can see it.',
   ],
   audio: [
-    '[cheerful] Oswald and his little sister Nefeli had a play ready for Grandma. [calmly] It was about two bears at night, so a paper moon was taped to the lamp.',
+    '[cheerful] Oswald and his little sister Nefeli had a play ready for Grandma. [calmly] It was about two bears at night, so a paper moon was taped to the bookcase.',
     '[calmly] Oswald pulled the blanket curtain open. [surprised] Down came the moon! It rolled far under the couch, where no arm could reach it.',
-    '[worried] Now the stage looked like any sunny afternoon. [curious] Oswald stood a round cracker on the lamp for a new moon. [amused] It slid off, and Nefeli the bear ate it.',
+    '[worried] Now the stage looked like any sunny afternoon. [curious] Oswald stood a round cracker on the bookcase for a new moon. [amused] It rolled off, and Nefeli the bear ate it.',
     '[in a tiny, growly voice] Just tell Grandma it is night, whispered Nefeli. [calmly] Oswald shook his head. [pause] [curious] He thought about what night was like at their house.',
     '[in a quick, bright voice] I know, said Oswald. We can show it! [calmly] He gave a huge yawn and rubbed his eyes. [softly] Next he tiptoed across the rug. Nefeli lay down and snored a bear\'s snore.',
     '[in a soft, crackly voice] Oh my, it is the middle of the night, said Grandma. [warmly] Oswald grinned under his bear ears, because nobody had told her so. [amused] The moon turned up at bedtime, stuck to the bottom of Grandma\'s slipper.',
@@ -14988,7 +14988,7 @@ STORIES['it-wants-you-to'] = {
 // A card for the green hat (what-its-mostly-about, pass QV, writer WG): a girl writes her big idea on a birthday card, Grandpa can fix anything, and has four true details for three lines; tiny letters fail, her sister says to keep the hat, the best one, and she asks which ones help show the big idea. The hat gets a card of its own. Folasade is a one-off of this story, and Olympia is her sister.
 STORIES['what-its-mostly-about'] = {
   about: 'a birthday card with room for three lines, four true things about Grandpa, and a green hat that did not fit the big idea',
-  more: [{ serial: 'S5358', after: 1, alt: 'A grandpa in a green hat kneeling beside a small bike with a wrench, the girl watching him fix it' }, { serial: 'S5359', after: 2, alt: 'The girl bent close over her card, her pencil running off its edge and onto the table' }, { serial: 'S5360', after: 3, alt: 'Her big sister pointing at the card, the girl looking up at the top of it' }, { serial: 'S5361', after: 5, alt: 'Grandpa holding a big card and a small card, tipping his green hat to the girl' }],
+  more: [{ serial: 'S5358', after: 1, alt: 'A grandpa in a green hat kneeling beside a small bike with a wrench, the girl watching him fix it' }, { serial: 'S5359', after: 2, alt: 'The girl bent close over her card, her crayon running off its edge and onto the table' }, { serial: 'S5360', after: 3, alt: 'Her big sister pointing at the card, the girl looking up at the top of it' }, { serial: 'S5361', after: 5, alt: 'Grandpa holding a big card and a small card, tipping his green hat to the girl' }],
   title: 'A card for the green hat', art: 'S5357', cast: [],
   alt: 'A girl at the kitchen table making a birthday card with a crayon',
   words: [
@@ -15047,7 +15047,7 @@ STORIES['in-order-or-all-about'] = {
     'Rigoberto pulled on the lid, and after that he shook the whole box. Something slid around inside. The lock did not care one bit.',
     'He sat down on the rug and read the note once more, slowly. One little word jumped out at him.',
     'After! said Rigoberto. I heard about the box first, but the boot came first. That little word was telling me when.',
-    'His rain boot stood by the door, and a small key lay down in its toe. The lock opened with a click, and inside the box was a red kite. Before you fly it, come and hug me, he read. So Rigoberto hugged Grandma first.',
+    'His rain boot stood by the door, and a small key lay down in its toe. The lock opened with a click, and inside were a red kite and one more note. Before you fly it, come and hug me, he read. So Rigoberto hugged Grandma first.',
     'Some little words are tricky. After and before tell you what came first, even when you hear it last.',
   ],
   audio: [
@@ -15056,7 +15056,7 @@ STORIES['in-order-or-all-about'] = {
     '[determined] Rigoberto pulled on the lid, and after that he shook the whole box. Something slid around inside. [sadly] The lock did not care one bit.',
     '[pause] [curious] He sat down on the rug and read the note once more, slowly. One little word jumped out at him.',
     '[in a quick, bouncy voice] After! said Rigoberto. I heard about the box first, but the boot came first. That little word was telling me when.',
-    '[calmly] His rain boot stood by the door, and a small key lay down in its toe. [delighted] The lock opened with a click, and inside the box was a red kite. [in a quick, bouncy voice] Before you fly it, come and hug me, he read. [warmly] So Rigoberto hugged Grandma first.',
+    '[calmly] His rain boot stood by the door, and a small key lay down in its toe. [delighted] The lock opened with a click, and inside were a red kite and one more note. [in a quick, bouncy voice] Before you fly it, come and hug me, he read. [warmly] So Rigoberto hugged Grandma first.',
     '[slowly, warmly] Some little words are tricky. After and before tell you what came first, even when you hear it last.',
   ],
 };
@@ -19887,7 +19887,7 @@ STORIES["read-the-word"].audio = ["[curious] There were three letters on the box
 STORIES["sh-ch-th"].audio = ["[ocean waves] Ana found a shell, pink and curly, and held it to her ear. Then she tried to read the word on the sign. S, h, e, l, l. [puzzled] Sss-huh. That was not shell.","[thoughtful] Two of the letters were working as a team, and she was reading them one by one. That was the problem.","S and H together say shh, said Mom, like when you want quiet. [a soft shush] Shh. Shell.","[playful] Ana looked around. C and H together say the sound at the start of chair. So she sat in the beach chair.","[playful] T and H together say the sound at the start of thumb, so she held up her thumb. Two letters, one sound.","[waves, warmly] Shell, chair, thumb. Ana found all three on the beach, and she said them along with the sea.","[slowly, warmly] Two letters can work as a team and make one sound. Say a team as one sound, never two."];
 STORIES["silent-e"].audio = ["Leo read cap, a hat, and put it on. Then he saw cape and read it cap-eh. [laughing] His sister laughed, because there was no eh.","[curious] The e at the end made no sound at all. So what was it for? Was it just sitting there?","[explaining] It was there to change the a. In cap, the a says aa, but in cape, the a says its name, ay. Cape.","[softly] The e was silent, and it worked by staying quiet. It reached back and changed the a.","[confident] Leo tried more. Kit became kite, and the i said its name. Cub became cube, and the u said its name. The quiet e did it every time.","[playful, swooping around a room] Leo put on the cape and flew around the room. Cape, not cap. He knew the difference now.","[slowly, warmly] A silent e at the end makes the vowel say its name. So look all the way to the end of a word before you say it."];
 STORIES["read-the-sentence"].audio = ["Rosa read the words one at a time. [flat, word by word] The. Dog. Is. Out. Four words, said like a list, and she did not know when to stop.","[thoughtful] A sentence is not a pile of words. It has a start and an end, and Rosa had to find both.","[gently] Start at the capital letter, said her teacher, the big T. Read across, and stop at the period, the little dot.","[smoothly] The dog is out. Rosa read from the capital to the period, and now it said one whole thing. [delighted] A dog was out!","[steady] On the next line, Rosa read from the capital to the period again. The big dog. [puzzled] But what about the dog, and what did he do? Nobody said! [thoughtful] So a big letter and a period were not enough.","[warm, excited] So Rosa read the whole page that way, asking each line if it was whole. One sentence ended with a question mark, and one ended with an exclamation point.","[slowly, warmly] A sentence says one whole thing. It starts with a capital letter, and it ends with a mark."];
-STORIES["what-happened"].audio = ["Sam told the story of his kite. [jumbled, hurried] Dad got it down, it went up, it got stuck. [puzzled] His mom looked confused and asked what happened first.","[thoughtful] All of it was true, but it was in the wrong order, with the end at the start.","[wind blowing] Sam tried again. First, the kite went up, high in the wind. Then it caught in a tree and got stuck.","[clear, in order] Last, Dad climbed up and got it down. Three little words, first, then, last, and now the day made sense.","[pleased] Mom nodded, because she could see it now. Up, stuck, down, in that order.","[warm] Sam told the story again at dinner, in new words this time. What happened stayed the same, first, then, last, and everyone understood it.","[slowly, warmly] First, then and last put the parts in order. The words can change, but what happened has to stay the same."];
+STORIES["what-happened"].audio = ["Sam told the story of his kite. [jumbled, hurried] Dad got it down, it went up, it got stuck. [puzzled] His mom looked confused and asked what happened first.","[thoughtful] All of it was true, but it was in the wrong order, with the end at the start.","[wind blowing] Sam tried again. First, the kite went up, high in the wind. Then it caught in a tree and got stuck.","[clear, in order] Last, Dad reached up and got it down. Three little words, first, then, last, and now the day made sense.","[pleased] Mom nodded, because she could see it now. Up, stuck, down, in that order.","[warm] Sam told the story again at dinner, in new words this time. What happened stayed the same, first, then, last, and everyone understood it.","[slowly, warmly] First, then and last put the parts in order. The words can change, but what happened has to stay the same."];
 STORIES["tracing-more-small-letters"].audio = ["[warm, playful] Mia traced an h, but she stopped the stick halfway. It came out short, and it looked like an n. [amused] Her teacher smiled.","[puzzled] Some small letters have a tall stick, some have bumps, and some zigzag. Mia did not know which was which.","[gently] An h has a tall stick, said her teacher, and it reaches up to the top line. [slowly, tracing] Mia traced it tall, then the bump, and there was a real h.","[slowly, tracing] An m has two bumps, up, over, up, over. Mia traced two round hills. A z zigzags, across, down, across.","[confident] Tall sticks, bumps and zigzags. Mia found more. A k had a tall stick, an r had one bump, and a w zigzagged too.","[proud] She traced a whole row, every letter its own way. Her teacher put a star on the page.","[slowly, warmly] Every letter sits on the bottom line. Some stay small, some reach up tall, and some hang below."];
 STORIES["trace-small-letters-3"].audio = ["[a little frustrated] Theo traced an i and forgot the dot. He traced a t and forgot the bar. Both looked like the letter l, so he had three l's in a row.","[gently] Each one starts the same way, said his teacher, with one line down, and then something else. The something else was the part he kept forgetting.","One line down, then a dot on top, makes an i. Theo traced it. [delighted] Dot! Not an l anymore.","One line down, then a bar across, makes a t. Theo traced it. [delighted] Bar! And one line down, then a kick out, makes a k.","[rhythmic] Start the same, finish your own way. Theo said it as he traced, line and dot, line and bar, line and kick.","[proud] He traced a whole row of i, t and k, with no more l's. Every letter had its own finish.","[slowly, warmly] Write the letters in the order you hear them, close together, all on one line."];
 STORIES["trace-small-letters-4"].audio = ["[frustrated] Nia traced a c, and it came out as a circle. She traced a v, and it came out round, like a u. All she drew was round.","[gently] Not every letter is round, said her teacher. Some have points, and some cross. Nia looked at the letters again.","A c is a curve, like a cup on its side, open on the right. Nia traced it and stopped. [pleased] Not a circle, but a c.","A v goes down to a point and back up, sharp at the bottom. Nia made the point. [crisp] Sharp!","[slowly, tracing] An x is two lines that cross, one slant and then the other slant over it. An x, with nothing round at all.","[proud] Curve, point, cross. Nia traced them in a row, c, v, x, each one different and each one right.","[slowly, warmly] Start with a big letter, leave a finger space after each word, and end with a mark."];

@@ -91277,7 +91277,7 @@ export const WONDER = [
     prompt: 'Your friend walks in and says, by bus! Nobody asked anything. Can there be an answer with no question?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'I said seven to ten people, and Mom kept count. Nine asked, seven what? Technically, my answer made the question come after.' },
+      { voice: 'A scientist says', says: 'Ten people heard me say seven, and Mom kept count. Nine asked, seven what? Technically, my answer made the question come after.' },
       { voice: 'An artist says', says: 'I painted a blue door with Dad, and I did not know why. It felt like an answer waiting for somebody to ask.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother said thank you at her window each dawn, and nobody had asked. I believe a thanks answers a gift.' },
       { voice: 'A skeptic says', says: 'Uncle used to shout, because! I had asked nothing. I think it was only a word until somebody asked why.' },

@@ -11476,7 +11476,10 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // A slide, a swing, a place in a school and what a child does there (pass PP, engineer PC5), by pp11Of.
     // A group past ten, a group over its number, a few groups, the numbers to twenty, or a teen over its tens (pass QQ, engineer KC4): the look is
     // one qq4Scene lays out, and one group draws as many dots as it says.
-    else if (q.visual && q.visual.kind === 'bundle') { const sc = L.qve1Scene(q.visual.show); const n = L.qve1Count(q.visual.show); const drawn = sc.dots.length + sc.bundles.length * 10 + sc.loose.length + sc.squares.length; if (!drawn || (n !== null && drawn !== n)) problems.push('tens and ones the screen cannot draw'); }   // pass QV
+    else if (q.visual && q.visual.kind === 'bundle') { const sc = L.qve1Scene(q.visual.show); const n = L.qve1Count(q.visual.show); const drawn = sc.dots.length + sc.bundles.length * 10 + sc.loose.length + sc.squares.length;
+      // A balance holds blocks, not dots (engineer E7): each side's block for every one of its numbers, 4p3 seven, and 8m1 eight with one dashed.
+      const [look, ...sides] = q.visual.show.split('.'); const blocks = look === 'tip' ? sides.filter((t) => t !== 'held').map((t) => t.split(/([pm])/)).reduce((k, [x, op, y]) => ({ all: k.all + +x + (op === 'p' ? +y : 0), gone: k.gone + (op === 'm' ? +y : 0) }), { all: 0, gone: 0 }) : null;
+      if (blocks ? sc.blocks.length !== blocks.all || sc.blocks.filter((k) => k.ghost).length !== blocks.gone : !drawn || (n !== null && drawn !== n)) problems.push('tens and ones the screen cannot draw'); }   // pass QV
     else if (q.visual && q.visual.kind === 'teens') { const sc = typeof q.visual.show === 'string' ? L.qq4Scene(q.visual.show) : null; const n = sc ? L.qq4Count(q.visual.show) : null; if (!sc || !(sc.dots.length || sc.texts.length) || (n !== null && sc.dots.length !== n)) problems.push('a group past ten the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'safely') { if (!(typeof q.visual.show === 'string' && L.pp11Of(`safely:${q.visual.show}`))) problems.push('a safety picture the screen cannot draw'); }
     // The ways to make a number, and the rows of a hundred chart (pass QQ, engineer KC6), by qq6Split and qq6Chart.

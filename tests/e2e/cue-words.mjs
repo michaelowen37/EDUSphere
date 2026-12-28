@@ -58,8 +58,9 @@ const STORY_WORDS = '[data-read-aloud-story]';
 // The stories read with the voice on (pass NF): lesson stories whose voice, read to its end at 320 by 568, leaves the cue showing, the
 // page having followed the voice down to the last paragraph (in both themes when this was written), read where the voice leaves it. Three
 // named of the 27 the scroll-cue engineer found so in one read of every story's end at 320 by 568 in the light theme (no word under the cue
-// on any), since reading every story to its end would add about four minutes a run (round one's screen read).
-const VOICE_END = ['more-or-fewer', 'sounds-in-a-word', 'earning-money-k'];
+// on any), since reading every story to its end would add about four minutes a run (round one's screen read). Since pass QU Safe online's
+// stands for Earning money's, whose story was written again and ends lower on the page, with no cue left under it.
+const VOICE_END = ['more-or-fewer', 'sounds-in-a-word', 'safe-online-k'];
 // Since round one's screen read (pass NF): the stories read while they read themselves, Bear hides and A card for Dad.
 const VOICED_ROOM = ['hear-it-in-a-word', 'look-and-write'];
 // The counts the code has, floors as the fold check's are (pass NE, read when this check was written): lines read in each pair (1102

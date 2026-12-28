@@ -496,7 +496,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const lessons = new Map();
   for (const p of CURRICULUM) { const fs = fileOf(p); if (!fs) continue; for (const r of p.standards) for (const id of r.moduleIds) { const k = `${p.grade} ${p.subject} ${id}`; if (!lessons.has(k)) lessons.set(k, { fs, id, rows: new Set() }); if (r.framework === 'TEKS') lessons.get(k).rows.add(r.code); } }
   const off = []; const misquoted = []; let quotes = 0;
-  for (const [k, { fs, id, rows }] of lessons) { const src = (L.MODULES.find((m) => m.id === id).sources || []).join(' '); const d = judge(src, fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`);
+  // A reading lesson's social studies codes, K.7C among them, are read against the social studies plan below, never as reading's own (pass QU).
+  for (const [k, { fs, id, rows }] of lessons) { const src = (L.MODULES.find((m) => m.id === id).sources || []).join(' ').replace(/(?<=Texas TEKS English Language Arts and Reading \(Adopted 2017\) [\s\S]*)Texas TEKS Social Studies \(Adopted 2026\)[\s\S]*?(?=, and Common Core|$)/, ''); const d = judge(src, fs[0], fs[1], rows); if (d.length) off.push(`${k}: ${d.join(', ')}`);
     for (const c of rows) { if (!new RegExp(`(?<![\\w.])${esc(c)}( in part)? \\(`).test(src)) continue; quotes += 1; const q = quotesOff(src, fs[0], [c]);
       if (q.length) misquoted.push(`${k}: ${q[0]}`); } }
   ok(`every lesson in a plan whose TEKS text is saved cites exactly its TEKS rows' codes of its own grade, and no code the TEKS lack (pass ON's fix round; ${lessons.size} lessons)`, off.length === 0 && lessons.size >= 230, off.slice(0, 6).join(' | '));
@@ -601,7 +602,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // whose codes have the same shape, so that clause is set aside; another subject's rows are held by the checks above. A quote that ends in
   // an abbreviation (Martin Luther King, Jr.) keeps its period.
   const CODE = /(?<![\w.(])(?:(?:K|[1-8])\.\d{1,2}[A-Z]?|(?:US|WH|WG|GOVT|ECON)\.\d{1,2}[A-Z]?|113\.\d{1,2}\([bcd]\)\(\d{1,2}\)\([A-Z]\))(?![\w(]|\.\w)/g;
-  const citing = (id, line, plans) => { const bad = []; const cited = []; const text = line.replace(/, with grade \d math [\s\S]*?(?=, and NCSS)/, '');
+  const citing = (id, line, plans) => { const bad = []; const cited = []; const text = line.replace(/, with grade \d math [\s\S]*?(?=, and NCSS)/, '').replace(/Texas TEKS English Language Arts and Reading \(Adopted 2017\)[\s\S]*?(?=Texas TEKS Social Studies \(Adopted 2026\))/, '');   // a reading lesson's own codes, K.7C among them, are read against the reading plan (pass QU)
     const quotes = (c) => { const w = bare(codesOnly.get(c)); return [w, `${w}.`]; };
     let from = 0; for (;;) { CODE.lastIndex = from; const m = CODE.exec(text); if (!m) break; const c = m[0]; const at = m.index + c.length; from = at; if (!codesOnly.has(c)) { bad.push(`${id}: ${c} is no saved code`); continue; } cited.push(c);
       const rest = text.slice(at); const whole = quotes(c).find((q) => rest.startsWith(` (${q})`)); const part = quotes(c).find((q) => rest.startsWith(` in part (${q}; this lesson teaches `));
@@ -789,8 +790,9 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const shortSide = (fw, young) => { const plans = CURRICULUM.filter((p) => /^PK/.test(p.grade) === young && p.standards.some((r) => r.framework === fw)); const c = L.addCounts(plans.map((p) => L.planForMap(p, fw).count)); return { n: plans.length, said: plans.filter((p) => L.planIsShort(p, fw)).length, waits: c.total - c.taught, short: c.short, words: L.taughtCountWords(c) }; };
   // A whole list is told by its not being said short and by its "of" words, never by how many of its standards still wait (pass OO, the fix
   // round: the clause asked for more than 20 waiting and then more than 10, and Head Start's pre-K list fell from 25 to 19 in one wave).
-  // The few that do wait are read by name: kindergarten's three rows entered whole in pass QQ (EARMARKS E19, E25 and E26), and two older ones.
-  const CCSS_WAITS = ['11 HS-PS3-3', '4 3.5.2', 'K K.G.A.1', 'K K.G.B.6', 'K K.OA.A.5']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
+  // The few that do wait are read by name: kindergarten's three rows entered whole in pass QQ (EARMARKS E19, E25 and E26), and two older ones; pass QV listed grade 1's two missing
+  // rows and took a lesson off a third it never taught (word problems of three numbers).
+  const CCSS_WAITS = ['1 1.NBT.C.4', '1 1.NBT.C.6', '1 1.OA.A.2', '11 HS-PS3-3', '4 3.5.2', 'K K.G.A.1', 'K K.G.B.6', 'K K.OA.A.5']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
   const ccss = shortSide('CCSS', false); const others = [shortSide('TEKS', false), shortSide('TEKS', true), shortSide('CCSS', true)];
   ok('a map that lists only the standards its lessons teach says how many have a lesson, never "of" a whole, and every list that is whole keeps its "of"', ccss.n > 20 && ccss.said === ccss.n && ccss.waits === waiting.length && JSON.stringify(waiting) === JSON.stringify(CCSS_WAITS) && ccss.short && /^\d+ standards have a lesson/.test(ccss.words) && others.every((x) => x.n > 0 && x.said === 0 && !x.short && /^\d+ of \d+ standards have a lesson/.test(x.words))
     && L.taughtCountWords({ total: 7, taught: 7, part: 0, short: true }) === '7 standards have a lesson' && L.taughtCountWords({ total: 1, taught: 1, part: 0, short: true }) === '1 standard has a lesson' && (ui.match(/SHORT_LIST_WORDS/g) || []).length === 1, JSON.stringify({ ccss, others, waiting }));
@@ -839,14 +841,15 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
 // verb, and every Texas claim from kindergarten to grade 12 that says such a standard whole stands on one of the lists here, read by a
 // person: the things the app does have a learner do. A claim in part names the doing it leaves out, or stands on the second list, where
 // the doing is taught and something else is left out. Both lists may only shrink, but for a new lesson read by a person: Eleven to twenty
-// (pass QQ) has the child count the set and answer with the last number, as Zero to five and Six to ten do, and leaves out the smaller sets. Planted: first-aid's rescue steps said whole again, a
+// (pass QQ) has the child count the set and answer with the last number, as Zero to five and Six to ten do, and leaves out the smaller sets; and Do it again (pass QS)
+// has the child choose and order two loops that walk a robot through a maze, the standard's own example of a sequence of code. Planted: first-aid's rescue steps said whole again, a
 // clause that hides the doing, and near misses that ask for no doing ("demonstrate an understanding", "draw conclusions").
 {
   const T = await import('../tools/teks-plans.mjs');
   const DONE_HERE = {
-    'writes each letter with a finger': ['1.6C drawing-shapes'],
     'writes the piece, in the app or on paper': ['4.12C opinion-paragraph', '4.12A narrative-paragraph', '8.11C evidence-paragraph', '8.11C full-essay', '5.12B informational-piece', '5.12C opinion-essay-5', '6.11C argument-with-evidence', '6.11B compare-and-contrast', '6.11A narrative-with-dialogue', 'E2.10C sourced-argument', 'E2.10B reflective-essay', 'E4.10B personal-essay', 'E4.10C letter-to-an-editor', '7.11B summary-and-response', '7.11B explanatory-essay', '7.11C argument-with-a-counterclaim', 'E1.10A narrative-with-a-turn', 'E3.10C synthesis-essay', 'E3.10C op-ed', 'E3.10E literary-argument'],
     'works it out and answers': ['1.3C the-equal-sign', '1.7B measuring-length', '3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
+    'makes it on the screen, loop by loop': ['126.1(c)(2) do-it-again'],
     'is asked to identify or describe, and the verb found is not the learner\'s': ['1.5A sun-moon-patterns', '117.208(c)(5)(B) judging-a-performance'],
   };
   const TAUGHT_DOING = ['K.2C count-to-5', 'K.2C count-to-10', 'K.2C eleven-to-twenty', '2.9G telling-time', '2.9G quarter-hours', '6.10A one-step-equations', '6.8B area-of-triangles', 'Chem.9A balancing-equations', '4.11B topic-sentences', '2.12A tell-a-story-2', '3.11B paragraph-shape', '3.12B explain-how', '3.12C give-a-reason', '5.12A personal-narrative-5', '113.3(b)(6)(C) then-and-now', '3.4F times-tables', '3.4K sharing-equally', '3.4K equal-groups'];

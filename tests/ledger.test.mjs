@@ -147,7 +147,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // students, a chart by student, a card's lines, bean children, family messages, a speech card's audience), each word's catch
   // planted beside it.
   const by = Object.fromEntries(all.map((r) => [r[0], r]));
-  const noOne = ['P111', 'P18', 'P85', 'S874', 'S1188', 'S1706', 'S1707', 'S3826', 'S2', 'S31', 'P11', 'P75', 'S484', 'S1373', 'S2358', 'S96', 'S168', 'S1427', 'S3107', 'S2015', 'S1430', 'CS540', 'P81', 'S3807', 'S570', 'S3175', 'S3556', 'S3241', 'S1715', 'S3362', 'CS389', 'CS518', 'CS375', 'P127', 'S3653', 'CS280',
+  const noOne = ['P111', 'P18', 'P85', 'S874', 'S1188', 'S1706', 'S1707', 'S3826', 'S2', 'S31', 'P366', 'P75', 'S484', 'S1373', 'S2358', 'S96', 'S168', 'S1427', 'S3107', 'S2015', 'S1430', 'CS540', 'P81', 'S3807', 'S570', 'S3175', 'S3556', 'S3241', 'S1715', 'S3362', 'CS389', 'CS518', 'CS375', 'P127', 'S3653', 'CS280',
     'S2877', 'S2973', 'S3115', 'S3209', 'S3273', 'S3588', 'CS494', 'S2423', 'S2562', 'S3137', 'S2462', 'S1991', 'S1992', 'S2768'];
   const someone = ['S273', 'S442', 'S1450', 'P59', 'S57', 'S804', 'S2402', 'S1500', 'S1695', 'S1605', 'S2903', 'S2545', 'S1773', 'P46', 'S958', 'S40', 'CS412', 'CS477', 'CS583', 'S1208', 'S1418',
     'S577', 'S2924', 'S2964', 'S2975', 'S3022', 'S3024', 'S3096', 'S3195', 'S3365', 'S3448', 'S3453', 'S3506', 'S3523', 'S3573', 'S3574', 'S3575', 'S3612',
@@ -407,10 +407,10 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   ok(`attached character sheets whose picture never writes the character out stay at or under ${UNWRITTEN_SHEET_LIMIT} and only fall (${unwrittenSheets.length} of ${attached} now, EARMARKS A22)`, attached >= 170 && unwrittenSheets.length <= UNWRITTEN_SHEET_LIMIT && !unwrittenSheets.includes('CS473:C8'), unwrittenSheets.slice(0, 6).join(','));
 }
 // A lesson picture's alt is its ledger scene word for word, the check note aside (pass MN, round one's picture check: P150's alt said
-// "a worried face" where its line, scene and prompt said scared, wide-open eyes, and a screen reader reads the alt). The 26 older
+// "a worried face" where its line, scene and prompt said scared, wide-open eyes, and a screen reader reads the alt). The 17 older
 // paintings whose alt says the same scene in more or fewer words wait by name for their courses' reviews, and the list only falls.
 {
-  const ALT_WAITING = ['P24', 'P25', 'P27', 'P28', 'P30', 'P31', 'P32', 'P33', 'P34', 'P35', 'P36', 'P37', 'P38', 'P39', 'P40', 'P41', 'P42', 'P48', 'P49', 'P50', 'P51', 'P53', 'P56', 'P66', 'P67', 'P70'];
+  const ALT_WAITING = ['P24', 'P25', 'P27', 'P28', 'P36', 'P37', 'P38', 'P39', 'P40', 'P41', 'P42', 'P48', 'P49', 'P56', 'P66', 'P67', 'P70'];
   const sceneOf = {}; for (const m of ledger.matchAll(/^\| (P\d+) \| [^|]+ \| ([^|]+) \|/gm)) sceneOf[m[1]] = m[2].trim().replace(/ \(check: [^)]*\)$/, '');
   const pics = MODULES.flatMap((m) => (m.lesson && m.lesson.pictures) || []);
   const differ = pics.filter((p) => sceneOf[p.serial] !== p.alt).map((p) => p.serial);
@@ -465,7 +465,11 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // CS666), 31 in all, from 5,281: the floor stands between the 5,298 pictures without the mastery stories' and the 5,322 with them.
   // 5,357 since pass QR's nine kindergarten Letters stories brought 45 more (S4812 to S4856, writer WL), from 5,312: the floor stands between
   // the 5,343 pictures without the mastery stories' and the 5,367 with them (worked out from those counts at the join; to be read at the run).
-  const ALT_FLOOR = 5417;
+  // 5,572 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more (S4917 to S5031 and S5037 to S5076, writers WR1, WR2 and
+  // WR3), from 5,417: the floor stands between the 5,558 pictures without the mastery stories' and the 5,582 with them.
+  // 5,584 since pass QU's two kindergarten long stories brought 12 more (CS667 to CS678, writer WR4), from 5,572: the floor stands between
+  // the 5,570 pictures without the mastery stories' and the 5,594 with them.
+  const ALT_FLOOR = 5584;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -509,7 +513,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 25 stories and 125 pictures in all, each a pre-K lesson's, from 1,754 (code read CR's F2).
   // 1,910 since pass QQ's kindergarten Counting: 25 short story pictures and 6 of its first long story, 31 more, from 1,879.
   // 2,015 since pass QR's 21 kindergarten short stories (S4812 to S4916), 105 more, from 1,910.
-  const NAME_FLOOR = 2015; const hits = []; let read = 0; let readMastery = 0;
+  // 2,170 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more, from 2,015; 2,215 are read, 2,167 without the mastery stories'.
+  // 2,182 since pass QU's two kindergarten long stories (CS667 to CS678, writer WR4) brought 12 more, from 2,170; 2,227 are read, 2,179 without the mastery stories'.
+  const NAME_FLOOR = 2182; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

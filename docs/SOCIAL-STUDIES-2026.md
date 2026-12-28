@@ -16,8 +16,8 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 
 | Lesson | Its grade, course | Nearest, and why it is not claimed |
 |---|---|---|
-| Families alike and different (families-and-traditions) | K, civics-k | The 2026 kindergarten standards dropped family customs |
-| Technology at home and school (tools-that-help) | K, civics-k | No kindergarten technology expectation in 2026 |
+| Families alike and different (families-and-traditions) | K, civics-k | The 2026 kindergarten standards dropped family customs. Since pass QT it teaches kind words for a family that does something in another way, so it cites 113.1(b)(6)(E) in part, the kind words alone (EARMARKS E76) |
+| Technology at home and school (tools-that-help) | K, civics-k | No kindergarten technology expectation in 2026. Since pass QT the child answers questions about the past from pictures of long-ago tools, so it cites 113.1(b)(6)(D) in part, answering from a picture (EARMARKS E77) |
 | Saving for a goal (saving-for-a-goal) | 2, civics-2 | 113.26(d)(9)(D) and ECON.17B are high school's; grade 2 math's 2.11B is the nearest and is math's |
 | People among people (people-among-people) | 9, psychology-9 | The 2026 psychology course lists no social psychology expectation the lesson teaches |
 
@@ -27,11 +27,11 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 
 | Lesson | Its grade, course | Codes are | 2026 grades and the codes it teaches |
 |---|---|---|---|
-| Rules and helpers (rules-and-helpers) | K, civics-k | own | **K:** K.10C, K.13A (part), K.13B (part) |
+| Rules at home, at school and in town (rules-and-helpers) | K, civics-k | own | **K:** K.10C |
 | Needs and wants (needs-and-wants) | K, civics-k | own | **K:** K.7B, K.7D |
 | Our flag and holidays (our-flag-and-holidays) | K, civics-k | own and others | **K:** K.9A (part); **1:** 1.5A, 1.6A (part), 1.15C |
-| Jobs people do (jobs-people-do) | K, civics-k | own and others | **K:** K.13A (part), K.13B (part); **1:** 1.14D (part), 1.14E (part) |
-| Voting in class (voting-in-class) | K, civics-k | own | **K:** K.9D (part) |
+| Helpers who serve (jobs-people-do) | K, civics-k | own and others | **K:** K.13A, K.13B; **1:** 1.14D, 1.14E |
+| We vote (voting-in-class) | K, civics-k | own | **K:** K.9D (part) |
 | Our two flags (our-two-flags) | K, civics-k | own | **K:** K.9A (part), K.12A (part) |
 | People who shaped Texas and America (people-who-shaped-us) | K, civics-k | own and others | **K:** K.3A (part), K.6C (part); **1:** 1.9A (part) |
 | The two pledges (our-pledges) | K, civics-k | own | **K:** K.9C (part), K.12B (part) |

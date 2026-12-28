@@ -21,7 +21,7 @@ const START_WAITS = []; const startWaited = [];   // kindergarten's jam is shown
 // until its course's review names it or shows what the line says. The list may only shrink. Since round two's lesson read it holds
 // the lone icon too, and the lines that open with an instruction word (Two steps' and Three steps' cups, spoons and chair on "Listen
 // to both steps", Colours' coat on "Look at your clothes.").
-const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'people-who-shaped-us:quarter', 'people-who-shaped-us:globe', 'land-water-and-weather:sun', 'land-water-and-weather:ocean', 'tools-that-help:fridge', 'tools-that-help:tablet', 'tools-that-help:ball', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball'];
+const PAIR_PICTURE_WAITS = ['two-steps:cup', 'two-steps:spoon', 'three-steps:cup', 'three-steps:spoon', 'three-steps:chair', 'colours:coat', 'listen-and-tap-pictures:cup', 'listen-and-tap-pictures:bird', 'listen-and-tap-pictures:flower', 'two-steps:tree', 'helpers-all-around:fire', 'helpers-all-around:doctor', 'helpers-all-around:whiteboard', 'helpers-all-around:plate', 'helpers-all-around:spoon', 'helpers-all-around:teddy', 'good-friend:block', 'good-friend:ball'];
 const pairPictureWaited = new Set();
 // Sign-in animals older lessons show and never name (EARMARKS A159, pass NX; they wait on A185): until pass NX the check of a picture's name read icons and
 // art alone, so each of these passed. Each waits by module and name, as A49's drawn things do above, until its course's review names it,
@@ -63,6 +63,10 @@ const FRIEND_OR_ANIMALS = /\b(?:friends?|animals)\b/;
 // The number words by value, zero to ten, for the parts below (pass OE, engineer E4).
 const OE4_WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const PICTURE_NAMES = {
+  jot: { every: true, unnamed: (h, said) => L.qucTokens(h).flatMap((t) => L.qucHeard(t)).filter((w) => !new RegExp(`\\b(?:${w})`, 'i').test(said)) },   // who, what they do, where, a child, or a thing and its two words (pass QU)
+  // Parts of a computer, steps, patterns, loops and a robot's paths (pass QS, engineer T1: Tell and show, First, next, then, last, and Do it
+  // again): a line names every picture it shows, by the word or two that tell it (qst1Heard).
+  coder: { every: true, unnamed: (h, said) => L.qst1Tokens(h).filter((t) => !L.qst1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst1Name(t)) },
   icon: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
   art: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
   pic: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) || FRIEND_OR_ANIMALS.test(said) ? [] : [`the ${h.name}`]) },   // by its name, or since pass NY as a friend or the animals
@@ -161,16 +165,56 @@ const PICTURE_NAMES = {
   needs: { every: true, unnamed: (h, said) => L.oo5Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo5Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo5Name(t)) },
   // Rock, soil, sand and water, wet and dry, and what each is good for (pass OO, engineer EB1): a line names every one its picture shows.
   earth: { every: true, unnamed: (h, said) => L.oo6Nouns(h).filter((t) => !new RegExp(`\\b(?:${L.oo6Heard(t)})\\b`, 'i').test(said)).map((t) => L.oo6Name(t)) },
+  // Helpers, portions, emergencies, belts, bubbles, places, tools and medicines (pass QS, engineer H3: kindergarten Health's seven lessons on
+  // staying safe and well): a line names every picture it shows, by the word that tells it (qsh3Heard).
+  guard: { every: true, unnamed: (h, said) => L.qsh3Tokens(h).filter((t) => !L.qsh3Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qsh3Name(t)) },
   // Places outdoors, things and bins (pass OO, engineer EB2: Care for the outdoors and Use it again): a line names every picture it shows, by
   // the word or two that tell it (oo7Heard: grass and paper, a nest taken, a can recycled); that what the line says of it is so, the rules
   // test's truth judge reads (oo7tLesson).
   care: { every: true, unnamed: (h, said) => L.oo7Tokens(h).filter((t) => !L.oo7Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.oo7Name(t)) },
+  // What a family buys, families and what they do, and tools of now and long ago (pass QT, engineer CB): a line names every picture it shows,
+  // by the word that tells it (qtcbHeard).
+  page: { every: true, unnamed: (h, said) => L.qubTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qubHeard(t)})`, 'i').test(said)).map((t) => `${t} (${L.qubHeard(t)})`) },   // a true book's page, its ring, or a kind of book (pass QU)
+  // A step of a job, a kind of page, a part of the plan, a way to show an answer or a place to look (pass QU, engineer F), by the word that tells it (qufHeard).
+  howto: { every: true, unnamed: (h, said) => L.qufTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qufHeard(t)})`, 'i').test(said)).map((t) => `${t} (${L.qufHeard(t)})`) },
+  hearth: { every: true, unnamed: (h, said) => L.qtcbTokens(h).filter((t) => !new RegExp(`\\b(?:${L.qtcbHeard(t)})`, 'i').test(said)).map((t) => L.qtcbName(t)) },
+  // Places, maps, the globe, houses and communities (pass QT, engineer CE: Over, under, near and far to Land, water and weather): a line
+  // names every picture it shows, by the word or two that tell it (qtceHeard).
+  atlas: { every: true, unnamed: (h, said) => L.qtceTokens(h).filter((t) => !L.qtceHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtceName(t)) },
+  // Choices, earning, saving and trading (pass QT, engineer EC: Needs, wants and choices to Trading and markets): a line names every picture
+  // it shows, by the word or two that tell it (qtecHeard).
+  money: { every: true, unnamed: (h, said) => L.qtecTokens(h).filter((t) => !L.qtecHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtecName(t)) },
+  // A little juice stand (pass QT, engineer BU: Earning money to Borrow, lend and make): a line names every picture it shows, by the word or two
+  // that tell it (qtbuHeard).
+  stall: { every: true, unnamed: (h, said) => L.qtbuTokens(h).filter((t) => !L.qtbuHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtbuName(t)) },
+  // Listening, steps, lines, pictures, beats and instruments (pass QT, engineer SA: Listening with my brain and body to Voices and
+  // instruments): a line names every picture it shows, by the word that tells it (qtsaHeard). The grown-up of a lesson's last line is the
+  // child's own, and is named there as your grown-up.
+  studio: { every: true, unnamed: (h, said) => L.qtsaTokens(h).filter((t) => !L.qtsaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtsaName(t)) },
+  // Rules, helpers who serve and votes (pass QT, engineer CA: Rules at home, at school and in town to We vote): a line names every picture it
+  // shows, by the word or two that tell it (qtcaHeard).
+  serve: { every: true, unnamed: (h, said) => L.qtcaTokens(h).filter((t) => !L.qtcaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtcaName(t)) },
+  // Animals, places by day and at night, and a tale's trouble, try and fix (pass QU, engineer A: kindergarten's story lessons): a line names every
+  // picture it shows, by the word or two that tell it (quaHeard).
+  tale: { every: true, unnamed: (h, said) => L.quaTokens(h).filter((t) => !L.quaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.quaTokName(t)) },
+  // Senses, shapes in the dark, faces, friends, reasons and shares (pass QT, engineer PS: My brain and my senses to Fair shares): a line names
+  // every picture it shows, by the word or two that tell it (qtpsHeard).
+  verse: { every: true, unnamed: (h, said) => L.qudTokens(h).filter((t) => !L.qudHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qudHeard(t).join(', ')})`) },   // a poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D)
+  draft: { every: true, unnamed: (h, said) => L.queTokens(h).filter((t) => !L.queHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.queName(t)) },
+  mind: { every: true, unnamed: (h, said) => L.qtpsTokens(h).filter((t) => !L.qtpsHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtpsName(t)) },
   // Pushes, shade, places to live, changed places and the weather (pass QR, engineer S4: Test a push to Get ready for the weather): a line
   // names every picture it shows, by the word or two that tell it (qrs4Heard).
   world: { every: true, unnamed: (h, said) => L.qrs4Tokens(h).filter((t) => !L.qrs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qrs4Name(t)) },
   // Plant parts, plant diaries and animal parts (pass QR, engineer S5: Find the parts of a plant to A plant's life, page by page): a line names
   // every picture it shows, by the words that tell it (qrs5Heard).
   bio: { every: true, unnamed: (h, said) => L.qrs5Tokens(h).filter((t) => !L.qrs5Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qrs5Name(t)) },
+  // A washing step, a brush on a tooth or a germ's way (pass QS, engineer H1: Washing hands, Brushing teeth and How germs travel): a line
+  // names every picture it shows, by the word or two that tell it (qsh1Heard).
+  clean: { every: true, unnamed: (h, said) => L.qsh1Tokens(h).filter((t) => !L.qsh1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qsh1Name(t)) },
+  // Safety, owners, data, keys and design (pass QS, engineer T2: Safe and kind online to Ask, plan, build): a line names every picture it
+  // shows, by the word or two that tell it (qst2Heard).
+  desk: { every: true, unnamed: (h, said) => L.qst2Tokens(h).filter((t) => !L.qst2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst2Name(t)) },
+  farm: { every: true, unnamed: (h, said) => L.qsa1Tokens(h).filter((t) => !L.qsa1Heard(t).every((w) => new RegExp(`\\b(?:${w})\\b`, 'i').test(said))).map((t) => L.qsa1Name(t)) },
   // Flags, a pledge, a quiet time and a class vote (pass OO, engineer EC4: Two flags and a promise and Our class votes): a line names every
   // picture it shows, by the word or two that tell it (op4Heard: a piece with stars, a hand and a heart, both things voted on); that what the
   // line says of it is so, the rules test's truth judge reads (op4tLesson).
@@ -195,6 +239,8 @@ const PICTURE_NAMES = {
   doit: { every: true, unnamed: (h, said) => L.pp8Tokens(h).filter((t) => !L.pp8Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp8Name(t)) },
   // A food, a body feeling something, moving or resting, a heart or a lunch (pass PP, engineer PC3: Food that helps me grow and Good food and moving
   // every day): a line names every picture it shows by its words (pp9Heard); that what the line says of it is so, the rules test reads (pp9tLesson).
+  // A night, a bedtime, somebody moving, a food or a plate (pass QS, engineer H2: Sleep, Moving every day and My plate), by qsh2Heard.
+  well: { every: true, unnamed: (h, said) => L.qsh2Tokens(h).filter((t) => !L.qsh2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qsh2Name(t)) },
   fuel: { every: true, unnamed: (h, said) => L.pp9Tokens(h).filter((t) => !L.pp9Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.pp9Name(t)) },
   // Stores, things bought and needed, steps of buying and people (pass OO, engineer EC2: At the store, What people need and Things we buy, help
   // we pay for): a line names every one its picture shows, each by its own word (op2Heard, op2Nouns), a step or a person by what it does and
@@ -1523,7 +1569,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const leftAsLetters = asLetters(lessonRows); const plantLetters = asLetters([{ ...byKey.get('first-sounds-5-0'), text: '[warm and gentle, drawing out key words] Sun and sock both start with sss.' }]);
   // A blended run's vowel: no vowel letter set off by commas is left in the words a run sends (round one's code check).
   const vowelLeft = (text) => /(^|,\s)[aeiou](?=[,.!?])/i.test(strip(text));
-  const RUNS = ['read-the-word-3-2', 'read-the-word-5-2', 'read-the-word-6-2', 'read-the-word-7-2', 'read-the-word-7-5', 'sh-ch-th-1-2', 'sh-ch-th-2-2', 'sh-ch-th-4-2', 'silent-e-1-2'];
+  const RUNS = [];   // grade 1's nine runs with a bare vowel letter until pass QV, which says each vowel by its word (the apple sound), as kindergarten does
   // Pass NC's runs of a word's sounds (Sss, oh, puh; tuh and eye), a long vowel said as a word of its own after a sound, which the ledger
   // sends as its sound with its goal and never as the word (a run whose oh is left as the word, planted, caught).
   // Since round one: Sounds in a word's game (two lines after its line 4) and Sound by sound's Kite. and Coat. before their runs.
@@ -1693,7 +1739,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const swapped = (key, from, to) => ({ ...byKey.get(key), text: byKey.get(key).text.split(from).join(to) });
   const breathPlants = [breathOff(swapped('sounds-in-a-word-3-1', oneForm('s'), twoForm('s')), breathAt['sounds-in-a-word-3-1'] || []).length > 0,
     breathOff(swapped('first-sounds-5-0', twoForm('s'), oneForm('s')), breathAt['first-sounds-5-0'] || []).length > 0,
-    breathOff(swapped('read-the-word-7-5', oneForm('s'), twoForm('s')), breathAt['read-the-word-7-5'] || []).length > 0,
+    breathOff(swapped('sound-by-sound-3-1', oneForm('s'), twoForm('s')), breathAt['sound-by-sound-3-1'] || []).length > 0,
     breathOff(swapped('very-first-sound-1-3', L.SOUND_RECORDINGS.f.howOne, L.SOUND_RECORDINGS.f.how), breathAt['very-first-sound-1-3'] || []).length > 0,
     breathOff(swapped('first-sounds-1-1', L.SOUND_RECORDINGS.s.how, L.SOUND_RECORDINGS.s.howOne), breathAt['first-sounds-1-1'] || []).length > 0];
   const STORY_ALL = ['story', 'story title', 'long story', 'long story title', 'next long story', 'next long story title'];
@@ -1711,7 +1757,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // code read found the floor at 14, under the count, and the story named by its first draft's title).
   // Since pass QR, which rebuilt kindergarten's letter sounds and sounding out lessons and made twelve of them one-breath lessons, the counts are 120
   // parts, 101 of one breath, 30 of two and 25 story rows; two breaths fell from 36 because the hisses they counted are one breath now.
-  const BREATH_FLOORS = { parts: 120, once: 101, twice: 30, storyRows: 25 };
+  // once fell from 101 in pass QV: grade 1's two hisses inside bare-vowel runs are sounds alone now, two breaths as the app plays them.
+  const BREATH_FLOORS = { parts: 120, once: 99, twice: 30, storyRows: 25 };
   const storyOnceRows = rows.filter((r) => STORY_ALL.includes(r.kind) && ONE.includes(r.source) && L.speechPieces(strip(r.text), { trial: true, once: true }).some((x) => x.sound && HISS.includes(x.sound))).map((r) => r.key);
   const storyPlants = [storyBreathOff({ ...byKey.get('S4087-1'), description: byKey.get('S4087-1').description.split(', once').join(', twice') }).length > 0,
     storyBreathOff({ ...byKey.get('S4079-5'), description: byKey.get('S4079-5').description.replace(' Shh, the sh of ship, held;', '') }).length > 0];

@@ -198,11 +198,12 @@ export const BY_DESIGN = {
   'p4-fit-enough': { habit: 'sameChoice', share: 0.634, why: 'each question offers one of the lesson\'s four tellings that say just what is wrong or what happened (my ear hurts, my knee hurts, I fell on the slide, and the two together) beside uh oh or it hurts, which do not, and choosing the telling is the lesson; a telling is never a wrong choice, so four answers read 62.5 by arithmetic' },
   // Pass NZ (the lead's task, from the four marks EARMARKS A181's readers judged by design): engineer A's judgment of each by the lesson
   // brief, three held here at the tool's defaults by bank id (seeds 1 to 2,000 alone and 1,500 rounds of each kind, the worst group;
-  // ck-good-choice's rounds are its first lesson's, kindergarten's Rules and helpers, 68.1 where pre-K 4's Taking turns reads 67.5), and
+  // ck-good-choice's rounds were its first lesson's, kindergarten's Rules and helpers, 68.1, until pass QT rebuilt that lesson without the
+  // bank; they are pre-K 4's Taking turns' now, 67.5, and the bound is lowered to fit), and
   // the fourth, pk3-magic-word, changed instead: its lesson says when each word is said, so every question now sets please against
   // thank you and no choice leans (50.9).
   'pk-turn-choice': { habit: 'sameChoice', share: 0.789, best: 'Take turns', why: 'each of its seven questions offers one of the lesson\'s two kind things to do when two friends want one thing (take turns, or share it) beside an unkind one, and neither is ever a wrong choice, since the lesson says either can be kind; Take turns answers four, so 78.6 by arithmetic' },
-  'ck-good-choice': { habit: 'sameChoice', share: 0.681, why: 'each of its three questions offers the lessons\' good choice for its moment (help pick up the crayons, listen, throw away the wrapper) beside one that is not; three rows, 66.7 by arithmetic' },
+  'ck-good-choice': { habit: 'sameChoice', share: 0.675, why: 'each of its three questions offers the lessons\' good choice for its moment (help pick up the crayons, listen, throw away the wrapper) beside one that is not; three rows, 66.7 by arithmetic' },
   'pk-while-waiting': { habit: 'sameChoice', share: 0.673, why: 'each question offers one of the lesson\'s three ways to wait for a turn (a slow breath, counting to ten, cheering for your friend) beside one that is not calm or kind; three answers, 66.7 by arithmetic' },
   // Pass OA's fix round (fix engineer FA, round one's lesson reads LF SC3 and LO SC14): four of the Self-Concept lessons' rule banks,
   // judged by the lesson brief once their mirrored rows were in, each at its worst group read at the tool's defaults (seeds 1 to 2,000

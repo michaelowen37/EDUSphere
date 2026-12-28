@@ -88,7 +88,8 @@ export function wordingFlags(q) {
   const capA = allText.match(/(?:^|[.?!] )A ([aeiou][a-z]+)/);
   if (capA && !/^(and|is|are|or|as|at|in|on|of|if|it|an|always|also|only|often|again|even|ever|usually|alone|above|after)\b|^(one|once|uni|use|usu|eu)/.test(capA[1])) flags.push(`article-A-${capA[1]}`);
   const anConsonant = allText.match(/\b[Aa]n ([b-df-hj-np-tv-z][a-z]*)/);
-  if (anConsonant && !/^(hour|honest|honor|heir|herb)/.test(anConsonant[1])) flags.push(`article-an-${anConsonant[1]}`);
+  // Since pass QV a letter named alone keeps its an: an s, an h (grade 1's Naming words, "it is just an s").
+  if (anConsonant && !/^(hour|honest|honor|heir|herb)|^[fhlmnrsx]$/.test(anConsonant[1])) flags.push(`article-an-${anConsonant[1]}`);
   if (/^[a-z]/.test(explain) && !/^[a-z](\s|$|[=+\-*/^(<>.,_])/.test(explain) && !/^(pH|mL|km|cm|mm|kg|mg|kW|e\.g|i\.e|log|ln|sin|cos|tan)\b/.test(explain)) flags.push('lowercase-start');
   const doubled = allText.match(/\b([a-z]{2,}) \1\b/i);
   if (doubled && !/^(that|had|hop|clap|tap|stomp|knock|beep|boo|bye|no|yes|ha|so|very|far|again|round|bang|buzz|na|quack|moo|woof|tick|tock|ding|dong|pop|drip|drop|chop|zig|zag|tweet|honk|choo|ho|la|go|run|jump|step|is|diddle)$/i.test(doubled[1])) flags.push(`doubled-${doubled[1].toLowerCase()}`);

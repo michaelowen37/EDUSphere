@@ -1584,7 +1584,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const leftAsLetters = asLetters(lessonRows); const plantLetters = asLetters([{ ...byKey.get('first-sounds-5-0'), text: '[warm and gentle, drawing out key words] Sun and sock both start with sss.' }]);
   // A blended run's vowel: no vowel letter set off by commas is left in the words a run sends (round one's code check).
   const vowelLeft = (text) => /(^|,\s)[aeiou](?=[,.!?])/i.test(strip(text));
-  const RUNS = ['open-vowels-6-2', 'open-vowels-8-1', 'open-vowels-14-2', 'oa-ow-igh-0-2', 'oa-ow-igh-3-2', 'oa-ow-igh-6-2', 'oa-ow-igh-8-1', 'oa-ow-igh-12-1'];   // pass QV (r2): grade 1's long vowels, where eye and oh are sent as sounds; The silent e's old run is gone
+  const RUNS = ['silent-e-2-2', 'open-vowels-6-2', 'open-vowels-8-1', 'open-vowels-14-2', 'ai-ay-ee-ea-1-1', 'ai-ay-ee-ea-3-2', 'ai-ay-ee-ea-6-1', 'ai-ay-ee-ea-8-1', 'ai-ay-ee-ea-13-1', 'oa-ow-igh-0-2', 'oa-ow-igh-3-2', 'oa-ow-igh-6-2', 'oa-ow-igh-8-1', 'oa-ow-igh-12-1'];   // pass QV (r2): grade 1's long vowels, where eye and oh are sent as sounds, and since joiner JV3 ay and ee; The silent e's old run is gone
   // Pass NC's runs of a word's sounds (Sss, oh, puh; tuh and eye), a long vowel said as a word of its own after a sound, which the ledger
   // sends as its sound with its goal and never as the word (a run whose oh is left as the word, planted, caught).
   // Since round one: Sounds in a word's game (two lines after its line 4) and Sound by sound's Kite. and Coat. before their runs.
@@ -1809,7 +1809,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const off = rows.filter((r) => unpaired(r.text) > 0).map((r) => r.key);
   const noteOff = (r) => !/tells Eleven what the sound should be/.test(r.description);
   const noNote = goalRows.filter(noteOff).map((r) => r.key);
-  const aGoalOff = (r) => L.SOUND_GOAL_TAGS.some((g) => r.text.includes(g + ' "/eɪ/"'));
+  // Since pass QV (joiner JV3) one goal may stand before it, the long vowel ay's own, in a run of a word's sounds (Rrr, ay, nnn).
+  const aGoalOff = (r) => L.SOUND_GOAL_TAGS.some((g) => g !== L.goalTag(L.VOWEL_WORDS.ay.goal) && r.text.includes(g + ' "/eɪ/"'));
   const letterA = rows.filter((r) => r.text.includes('"/eɪ/"')); const aWithGoal = letterA.filter(aGoalOff).map((r) => r.key);
   const goalWords = (g) => g.replace(/^\[|\]$/g, '');
   const FX_FORM = /^(?:a|an|the|two|three|some)\s[^,\]]*\b\w+ing\b/i;

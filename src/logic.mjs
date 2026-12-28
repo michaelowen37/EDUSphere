@@ -1794,7 +1794,7 @@ export const COURSES = [
   {
     id: 'writing-1',
     linear: false,
-    keywords: ['writing', 'sentences', 'grammar', 'nouns', 'verbs', 'adjectives'],
+    keywords: ['writing', 'sentences', 'grammar', 'nouns', 'verbs', 'adjectives', 'opinions', 'letters', 'thank-you notes', 'questions', 'finding out'],
     grade: '1',
     subject: 'Reading',
     title: 'Writing Sentences and Stories',
@@ -6866,6 +6866,165 @@ function GRADE1_WRITING_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.iv in part (adjectives, including articles; this lesson teaches choosing an adjective, and the articles a, an and the, and leaves out editing the child\'s own draft), and Common Core L.1.1.F in part (use frequently occurring adjectives; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the articles, and leaves out demonstratives, such as this and that, and the child using them).'],
     generators: ['qvw1-tell-which', 'qvw1-tell-find', 'qvw1-tell-an', 'qvw1-tell-same', 'qvw1-tell-about'],
+  },
+  // What I think (pass QV, engineer W4). Kindergarten said I liked it, because. The one new thing: a reason has to fit the very word you said (funny
+  // wants a funny part, sad a sad one), and an ending says what you think again in new words, without turning around.
+  {
+    id: 'what-i-think',
+    order: 4,
+    title: 'What I think',
+    tagline: 'Say what you think of a book, say why, and end it',
+    requires: ['read-the-sentence'],
+    requiresWhy: { 'read-the-sentence': 'You put whole sentences together, which Read the sentence teaches.' },
+    lesson: {
+      paragraphs: [
+        'You can look in a book and check a fact. What you think is yours, and a friend may think something else.',
+        'Give a reason that fits the very word you said. If you say a book is funny, tell the part that made you laugh. Then end by saying what you think again, in new words.',
+      ],
+      keyIdea: 'Name the book, say what you think, give a reason that fits, and say it again in new words.',
+      example: { kind: 'memo', show: 'part.book+part.think+part.why+part.end', caption: 'I read Goat Goes to Town. I think it is a funny book, because the goat wears a pot for a hat. So read it if you want to laugh!' },
+      pictures: [{ serial: 'P558', alt: 'A girl of about six with wavy auburn hair and fair skin in a mustard sweater sitting on a library rug, laughing at the open picture book in her lap, and a boy with short black hair and deep brown skin in a teal shirt leaning over to look', step: 0 }],
+      script: [
+        { say: 'You read a book, and then you say what you think of it. I think this is a funny book! That is called a comment.', show: { kind: 'memo', show: 'part.book+part.think' } },
+        { say: 'Somebody says, the goat wears a pot for a hat. Can we look in the book and check? Yes! Open the book, and there is the pot on his head. That is a fact.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Somebody says, the hat looks silly on the goat. Can we look in the book and check? No. The book shows the hat, and silly is what somebody thinks about it.', show: { kind: 'memo', show: 'part.think' } },
+        { say: 'So a fact stays the same, no matter who opens the book. What you think belongs to you, and a friend can think something else.', show: { kind: 'memo', show: 'part.book+part.think' } },
+        { say: 'Now tell why. I think Goat Goes to Town is a funny book. Which reason fits? Because the goat wears a pot for a hat. That is a part that can make you laugh.', show: { kind: 'memo', show: 'part.why' } },
+        { say: 'The goat gets lost in the dark, too. That really is in the book, but it is a reason to call it a scary book. And he misses his best friend, so somebody could call it a sad book. Your reason has to fit your word.', show: { kind: 'memo', show: 'part.why' } },
+        { say: 'It works for true books, too. This book can be helpful, because it tells just one step at a time. It can be beautiful, because the pictures shine with gold and blue. It can be quick, because it has only six pages.', show: { kind: 'icon', name: 'book' } },
+        { say: 'The page says, a crab walks sideways on its legs. Which comment fits this page? I like that a crab goes to the side. That one does, because it tells about something on the page.', show: { kind: 'bio', show: 'one.crab' } },
+        { say: 'What about this comment? I like that a crab can hop. That does not fit, because the page never said a crab can hop.', show: { kind: 'bio', show: 'one.crab' } },
+        { say: 'A good comment needs an ending. I think our class should get a fish. A fish is quiet while we work. So let\'s pick the pet that swims!', show: { kind: 'icon', name: 'fish' } },
+        { say: 'Which ending says it again? So let\'s pick the pet that swims. A fish swims, so that says fish again, in new words.', show: { kind: 'icon', name: 'fish' } },
+        { say: 'Now listen for a trick. I think our class should get a fish. So let\'s pick the pet with fur. Oh, no! A fish has no fur, so that ending turned around and picked some other pet.', show: { kind: 'icon', name: 'fish' } },
+        { say: 'Let\'s put the whole comment together. First comes the name of the book, and then what you think. After that comes the reason, and last of all comes the ending.', show: { kind: 'memo', show: 'part.book+part.think+part.why+part.end' } },
+        { say: 'Listen. I read Goat Goes to Town. I think it is a funny book. So read it if you want to laugh! What does it leave out? The reason. Look, the reason card is empty.', show: { kind: 'memo', show: 'part.book+part.think+part.gap+part.end' } },
+        { say: 'You can leave out some other part by mistake. With no name of the book, nobody can find it. With no ending, it just stops. And if you leave out what you think, all that is left is what happened.', show: { kind: 'memo', show: 'part.book+part.think+part.why+part.end' } },
+        { say: 'Your turn, with a grown-up. Think of a book you read, and get a pencil. Write its name and what you think of it, and then write because. End it in new words, and read it to somebody.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.7B in part (write brief comments on literary or informational texts; this lesson teaches the parts of a comment on both kinds of text by choosing them, and leaves out the child\'s own writing, which the last line hands to a grown-up) and 1.7E in part (interact with sources in meaningful ways such as illustrating or writing; this lesson has the child choose the comment that fits a page, and leaves out illustrating and the child\'s own writing), and Common Core W.1.1 in part (write opinion pieces in which they introduce the topic or name the book they are writing about, state an opinion, supply a reason for the opinion, and provide some sense of closure; this lesson teaches all four parts by choosing them, and leaves out the writing).'],
+    generators: ['qvw4-think-check', 'qvw4-think-reason', 'qvw4-think-page', 'qvw4-think-end', 'qvw4-think-part'],
+  },
+  // Thank-you letter (pass QV, engineer W4). The one new thing: each of a letter's five parts answers something its reader would have to ask (when, for
+  // whom, what about, is that all, from whom), so a part left out is a question left open. The letters are drawn whole, with their words printed.
+  {
+    id: 'thank-you-letter',
+    order: 5,
+    title: 'Thank-you letter',
+    tagline: 'Five parts, and each one has a job',
+    requires: ['read-the-sentence'],
+    requiresWhy: { 'read-the-sentence': 'You read a short line and look at how it is written, as Read the sentence does.' },
+    lesson: {
+      paragraphs: [
+        'A letter has five parts. They are the date, the greeting, the body, the closing and the name, and they come in that order.',
+        'Each part tells the reader something. Leave one out, and the reader has to ask you a question.',
+        'In a thank-you letter, the body says thank you, tells what it is for, and tells what you did with it.',
+      ],
+      keyIdea: 'A letter has a date, a greeting, a body, a closing and a name, and each part has a job.',
+      example: { kind: 'memo', show: 'let.kite.full', caption: 'Brigid says thank you for the kite, and she tells what the kite did.' },
+      pictures: [{ serial: 'P559', alt: 'An old man with a white beard and light brown skin in a gray cardigan standing by a garden gate, smiling down at an opened letter in his hands, a red kite flying far off over the hills behind him', step: 0 }],
+      script: [
+        { say: 'Grandpa gave Brigid a kite, and he lives far away. She wants to say thank you, so she writes him a letter. Here it is!', show: { kind: 'memo', show: 'let.kite.full' } },
+        { say: 'A letter has five parts, and each part has a job. Which part has the ring? The date does. It goes at the top, and it tells what day you wrote the letter.', show: { kind: 'memo', show: 'let.kite.date' } },
+        { say: 'Next comes the greeting. It says hello, and it tells who the letter is for.', show: { kind: 'memo', show: 'let.kite.greet' } },
+        { say: 'The body is the big part in the middle. It tells why you are writing. Brigid says thank you for the kite, and she tells how high it flew.', show: { kind: 'memo', show: 'let.kite.body' } },
+        { say: 'Then comes the closing, just a word or two to say goodbye. Some letters say Love, and some say Your friend.', show: { kind: 'memo', show: 'let.kite.close' } },
+        { say: 'And the name comes last. It tells who the letter is from, and your first name is enough.', show: { kind: 'memo', show: 'let.kite.name' } },
+        { say: 'Jed wrote to Mom. Mom reads it, and she asks, who is this from? Which part is missing? The name is, so Mom has to ask.', show: { kind: 'memo', show: 'let.soup.noname' } },
+        { say: 'Leave out the greeting, and somebody asks, is this letter for me? Leave out the date, and they ask, what day did you write this?', show: { kind: 'memo', show: 'let.soup.full' } },
+        { say: 'Leave out the closing, and they ask, is there any more to read? Now look, the body is gone from this one. What are you thanking me for?', show: { kind: 'memo', show: 'let.soup.nobody' } },
+        { say: 'Dagny is still writing to her coach. She has the date and the greeting. What comes next? The body! Then she needs a closing and a name.', show: { kind: 'memo', show: 'let.ball.two' } },
+        { say: 'Brigid writes to Grandpa. How does the letter start? It starts with Dear and the name of the one who will read it.', show: { kind: 'print', text: 'Dear Grandpa,' } },
+        { say: 'How does the letter end? It ends with Love and the name of the one who wrote it. So Dear goes with the reader, and Love goes with the writer.', show: { kind: 'print', text: 'Love, Brigid' } },
+        { say: 'Which date is written right? Look at May. The name of a month gets a capital. Then comes the day, then a comma, and then the year.', show: { kind: 'print', text: 'May 6, 2026' } },
+        { say: 'Why is there a comma? Look at the top line, where it is missing. The two numbers bump into each other! A comma keeps the day and the year apart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'May 6 2026' }, b: { kind: 'print', text: 'May 6, 2026' } } },
+        { say: 'Grandma gave Rolf a hat. Which words go in the letter? Thank you for the hat. My ears are warm now! That says thank you, names the gift, and tells what it did.', show: { kind: 'memo', show: 'let.hat.body' } },
+        { say: 'What if Rolf wrote this? A hat goes on your head. Hats can be big. That is true, and it never says thank you at all.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'Your turn, with a grown-up. Think of somebody who did something nice for you, and get a pencil. Write all five parts. Then let your grown-up help you send it.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.12C in part (dictate or compose correspondence such as thank you notes or letters; this lesson teaches the five parts of a thank-you letter and what its body says, by choosing them, and leaves out dictating or composing one, which the last line hands to a grown-up), and Common Core L.1.2.A in part (capitalize dates and names of people; this lesson teaches the capital of a month in a date, and leaves out the writing) and L.1.2.C in part (use commas in dates and to separate single words in a series; this lesson teaches the comma in a date, and leaves out words in a series and the writing).'],
+    generators: ['qvw4-note-ring', 'qvw4-note-gone', 'qvw4-note-next', 'qvw4-note-line', 'qvw4-note-date', 'qvw4-note-body'],
+  },
+  // Ask and look (pass QV, engineer W4). Kindergarten had a plan of four parts and two places to look. The one new thing: the question itself tells the
+  // best place to look, and it works the other way round, since what you have in your hand tells which question you can answer.
+  {
+    id: 'ask-and-look',
+    order: 6,
+    title: 'Ask and look',
+    tagline: 'Your question tells you where to look',
+    requires: ['read-the-sentence'],
+    requiresWhy: { 'read-the-sentence': 'You ask a whole question and read a line that may answer it, as Read the sentence does.' },
+    lesson: {
+      paragraphs: [
+        'Your question tells you where to look. Look with your own eyes when the answer is right here. Ask a person when it happened to that person. Read a true book when it is far away or long ago.',
+        'Then check. A page can be true, and still not answer what you asked. If it does not, try one more place.',
+      ],
+      keyIdea: 'Ask one question. Then look, ask or read, whichever fits that question best.',
+      example: { kind: 'memo', show: 'src.eyes+src.ask+src.book', caption: 'Look with your own eyes, ask somebody who was there, or read a true book.' },
+      pictures: [{ serial: 'P560', alt: 'A boy of about six with short curly brown hair and tan skin in a striped blue shirt crouching by a garden wall and looking at a snail through a magnifying glass, his aunt with a long black braid kneeling beside him', step: 1 }],
+      script: [
+        { say: 'You wonder about something, so you ask a question. Where is the best place to look? You can use your own eyes, ask somebody, or read a book, and your question tells you which.', show: { kind: 'memo', show: 'src.eyes+src.ask+src.book' } },
+        { say: 'How many windows does our classroom have? Look with your own eyes. The windows are right here, so you can count them.', show: { kind: 'memo', show: 'src.eyes' } },
+        { say: 'What was Grandma\'s first job? You cannot see that today, and no book in the library tells it. Ask somebody who was there. Ask Grandma!', show: { kind: 'memo', show: 'src.ask' } },
+        { say: 'How deep is the ocean? You cannot see the bottom, and nobody you know has been there. Read a true book about it.', show: { kind: 'memo', show: 'src.book' } },
+        { say: 'Here is the trick. If it is right here, look. If it happened to somebody you know, ask. If it is far away or long ago, read.', show: { kind: 'memo', show: 'src.eyes+src.ask+src.book' } },
+        { say: 'It works the other way, too. You have a cup of water and a crayon. Which question fits that best? Does a crayon float? Drop it in, and you will know. A crayon cannot tell you how far away the moon is.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'crayon' }] } },
+        { say: 'You want a book, because you ask, what does a baby frog look like? Which book should you pick? How Frogs Grow is best. What Frogs Eat is true, too, and it is about lunch.', show: { kind: 'howto', show: 'book.frog' } },
+        { say: 'Here is one more book about a frog. It is called The Frog Who Lost His Hat. Somebody made that story up, so it cannot tell you about real frogs.', show: { kind: 'howto', show: 'book.frog' } },
+        { say: 'Now check the page. You asked, how does a duck swim? The page says, it picks up food with its bill. Does this page answer it? No. That is true, and it is about food.', show: { kind: 'bio', show: 'one.duck' } },
+        { say: 'Turn the page. Its wide, flat feet push on the water. Does this page answer it? Yes! It never says the word swim, and it still tells you how a duck does it.', show: { kind: 'bio', show: 'one.duck' } },
+        { say: 'Some people know a lot about one thing. How do you make bread puff up? Who could best tell you? A baker, because a baker makes bread every day.', show: { kind: 'farm', show: 'made.bread' } },
+        { say: 'A vet takes care of animals, and a dentist takes care of teeth. A gardener grows plants, and a pilot flies a plane. A firefighter puts out fires, and a librarian helps you find a book. When you ask somebody, take a grown-up with you.', show: { kind: 'memo', show: 'src.ask' } },
+        { say: 'What should you do now? If you have no question yet, pick one question. If you have a question, choose a place to look.', show: { kind: 'howto', show: 'plan.ask+plan.look' } },
+        { say: 'Did you look, and it was not there? Do not make up an answer. Try one more place. Do that, too, when a book tells you one thing and a friend tells you another.', show: { kind: 'howto', show: 'plan.look' } },
+        { say: 'And when you find your answer, write down what you found. One short note is plenty.', show: { kind: 'howto', show: 'plan.note' } },
+        { say: 'Your turn, with a grown-up. Think of one question about something in this room. Will you look, ask, or read a book? Try it together, and see if you find out.', show: { kind: 'memo', show: 'src.eyes+src.ask+src.book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.13A in part (generate questions for formal and informal inquiry with adult assistance; this lesson has the child choose the question a source can answer, and leaves out making up a question, which the last line hands to a child and a grown-up), 1.13B in part (develop and follow a research plan with adult assistance; this lesson teaches what to do next at each step, and leaves out following a plan through) and 1.13C in part (identify and gather relevant sources and information to answer the questions with adult assistance; this lesson teaches choosing the source, the book, the person and the page that answer a question, and leaves out gathering from real ones), and Common Core W.1.8 in part (with guidance and support from adults, recall information from experiences or gather information from provided sources to answer a question; this lesson teaches which source and which page answer a question, and leaves out recalling the child\'s own experiences).'],
+    generators: ['qvw4-ask-best', 'qvw4-ask-fits', 'qvw4-ask-book', 'qvw4-ask-page', 'qvw4-ask-who', 'qvw4-ask-now'],
+  },
+  // Tell what you found (pass QV, engineer W4). Kindergarten matched a way of showing to what was found. The one new thing: close the book and say it in
+  // your own words, and then check that it is still true. The best way to tell it also depends on who is listening and where they are.
+  {
+    id: 'tell-what-you-found',
+    order: 7,
+    title: 'Tell what you found',
+    tagline: 'In your own words, and still true',
+    requires: ['ask-and-look'],
+    requiresWhy: { 'ask-and-look': 'You need an answer before you can tell it, and Ask and look teaches you to find one.' },
+    lesson: {
+      paragraphs: [
+        'Read the page, close the book, and say it the way you would tell a friend. Those are your own words. Then check that it is still true.',
+        'Think about who wants to know. Say it out loud, draw it and add labels, or type it with a grown-up and print a stack.',
+        'A book you make has a title, a picture and your name on its cover. When a friend shares, ask a question that is not answered yet.',
+      ],
+      keyIdea: 'Say it in your own words, keep it true, and share it in the way that fits.',
+      example: { kind: 'bio', show: 'one.frog', caption: 'The page says, a frog has to keep its skin wet. In your own words, it is not good for a frog to dry out.' },
+      pictures: [{ serial: 'P561', alt: 'A girl of about six with two long black braids and brown skin in a lilac dress standing on a rug and holding up a paper book she made, a frog painted on its cover, while three children sit on the rug and listen', step: 0 }],
+      script: [
+        { say: 'You looked, and you found something out! Now you can show it to somebody. First, you have to say it in your own words.', show: { kind: 'howto', show: 'plan.show' } },
+        { say: 'The page says, a frog has to keep its skin wet. Close the book. Now tell it to a friend. It is not good for a frog to dry out. Which one says it in your own words? That one does!', show: { kind: 'bio', show: 'one.frog' } },
+        { say: 'Which one is copied, word for word? A frog has to keep its skin wet. Those are the very words on the page, and somebody else wrote them.', show: { kind: 'bio', show: 'one.frog' } },
+        { say: 'Which one changed what the page said? A frog needs to stay nice and dry. Those words are new, but now it is not true.', show: { kind: 'bio', show: 'one.frog' } },
+        { say: 'So check two things. Are they my own words? Is it still true? When both are a yes, you are ready to write a note.', show: { kind: 'howto', show: 'plan.note' } },
+        { say: 'When you understand something, you can use it. A frog has to keep its skin wet. A friend asks, where is a good place to look for a frog? What could you say? By the pond!', show: { kind: 'howto', show: 'spot.pond' } },
+        { say: 'Now pick a way to tell it. Say it out loud when people cannot look at a page. If it is dark all around you at a campfire, they can still hear you.', show: { kind: 'memo', show: 'way.say' } },
+        { say: 'Draw it and add labels when you found out what something looks like. A label is a word that names one part.', show: { kind: 'memo', show: 'way.labels' } },
+        { say: 'Type it and print a stack when lots of people want one to keep. A grown-up can help you type it.', show: { kind: 'memo', show: 'way.print' } },
+        { say: 'What is the best way to tell it? Grandma is on the phone, and she wants to know right now. Say it out loud, because she can hear you, and she cannot see your page.', show: { kind: 'memo', show: 'way.say' } },
+        { say: 'You can make a real book, too. The cover needs a title, a picture and a name. The title tells what the book is about, and the name tells who made it.', show: { kind: 'memo', show: 'cov.kite.full' } },
+        { say: 'What is missing from this cover? There is a title, and there is a picture of a drum. The name is missing, so nobody can tell who made it.', show: { kind: 'memo', show: 'cov.drum.noname' } },
+        { say: 'The title is missing from the boat book, and the picture is missing from the hat book. Fix them, and they are ready to share.', show: { kind: 'memo', show: 'cov.boat.notitle+cov.hat.noart' } },
+        { say: 'When a friend shares, listen to all of it. Your friend says, a crab has eyes up on stalks. Which question should you ask next? What can a crab see from up there? That asks for something new.', show: { kind: 'bio', show: 'one.crab' } },
+        { say: 'Which question did your friend answer already? Where are a crab\'s eyes? You heard that one. And a question about a bear is for some other day.', show: { kind: 'bio', show: 'one.crab' } },
+        { say: 'Your turn, with a grown-up. Find one true thing in a book, and close the book. Say it in your own words, and then write it down or draw it. Now go show somebody!', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.11E in part (publish and share writing; this lesson teaches what a cover needs and how to choose a way to share, and leaves out publishing and sharing the child\'s own), 1.13D in part (demonstrate understanding of information gathered with adult assistance; this lesson has the child choose the same thing said in other words and use it to answer a friend, and leaves out the child\'s own telling) and 1.13E in part (use an appropriate mode of delivery, whether written, oral, or multimodal, to present results; this lesson teaches choosing among saying it, drawing it with labels, and printing it, and leaves out the presenting), and Common Core W.1.6 in part (with guidance and support from adults, use a variety of digital tools to produce and publish writing, including in collaboration with peers; this lesson teaches when typing and printing is the best way, and leaves out using the tools and working with peers) and W.1.7 in part (participate in shared research and writing projects; this lesson teaches telling what was found and asking a friend who shares, and leaves out a project with real partners).'],
+    generators: ['qvw4-tell-own', 'qvw4-tell-use', 'qvw4-tell-way', 'qvw4-tell-cover', 'qvw4-tell-ask'],
   },
 ]; }
 
@@ -72454,6 +72613,258 @@ Object.assign(GENERATORS, {
   },
 });
 
+// ---- Grade 1's opinion, letter and finding-out lessons (pass QV, engineer W4): What I think, Thank-you letter, Ask and look, and Tell what you found.
+// In plain terms: the first part names the pictures of these lessons (kind memo, drawn by QVW4Memo in src/ui.jsx). part.why is one card of a comment and part.gap
+// an empty one; src.eyes, src.ask and src.book are three places to look; way.say, way.labels and way.print three ways to tell; let.kite.date is Brigid's letter
+// with a ring around its date, let.kite.nodate the same letter with no date, and let.kite.two only its first two parts; cov.drum.noname is a cover with no
+// name on it. After it come each lesson's words, typed once, and its banks. Every answer and every reason for a wrong tap is worked out from those words.
+export const QVW4_CARDS = { part: { book: ['the card for the name of the book', 'book'], think: ['the card for what you think', 'think'], why: ['the card for your reason', 'reason|why|because'], end: ['the card for the ending', 'ending'], gap: ['an empty card', 'empty'] },
+  src: { eyes: ['looking with your own eyes', 'eyes|look'], ask: ['asking somebody', 'ask'], book: ['reading a book', 'book|read'] },
+  way: { say: ['saying it out loud', 'out loud'], labels: ['a drawing with labels', 'labels?'], print: ['a printer and a stack of pages', 'print'] } };
+export const QVW4_LETTERS = {
+  kite: { from: 'Brigid', to: 'Grandpa', date: 'May 6, 2026', body: ['Thank you for the kite.', 'It flew so high!'], bye: 'Love,', gift: 'kite' },
+  soup: { from: 'Jed', to: 'Mom', date: 'June 2, 2026', body: ['Thank you for the soup.', 'I ate it all up!'], bye: 'Love,', gift: 'soup' },
+  ball: { from: 'Dagny', to: 'Coach', date: 'April 9, 2026', body: ['Thank you for the ball.', 'I kick it every day!'], bye: 'Your friend,', gift: 'ball' },
+  hat: { from: 'Rolf', to: 'Grandma', date: 'July 5, 2026', body: ['Thank you for the hat.', 'My ears are warm now!'], bye: 'Love,', gift: 'hat' } };
+export const QVW4_PARTS = ['date', 'greet', 'body', 'close', 'name']; const QVW4_UPTO = { one: 1, two: 2, three: 3, four: 4 };
+export const QVW4_COVERS = { kite: 'Kites', drum: 'Drums', boat: 'Boats', hat: 'Hats', fish: 'Fish', moon: 'The Moon', tent: 'Tents', bus: 'Buses', shoe: 'Shoes' }; const QVW4_BARE = { notitle: 'title', noart: 'picture', noname: 'name' };
+const qvw4Has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+// A picture's name, read: what it is, and for a letter the parts it shows and the one in the ring.
+export const qvw4Read = (tok) => { const [k, a, b, more] = String(tok).split('.'); if (more !== undefined || !a) return null;
+  if (qvw4Has(QVW4_CARDS, k)) return b === undefined && qvw4Has(QVW4_CARDS[k], a) ? { kind: k, t: a } : null; if (!b) return null;
+  if (k === 'let' && qvw4Has(QVW4_LETTERS, a)) { const ring = QVW4_PARTS.includes(b) ? b : null; const gone = /^no/.test(b) && QVW4_PARTS.includes(b.slice(2)) ? b.slice(2) : null; const upto = qvw4Has(QVW4_UPTO, b) ? QVW4_UPTO[b] : null;
+    return ring || gone || upto || b === 'full' ? { kind: 'let', t: a, ring, gone, parts: QVW4_PARTS.filter((p, i) => p !== gone && (!upto || i < upto)) } : null; }
+  return k === 'cov' && qvw4Has(QVW4_COVERS, a) && (b === 'full' || qvw4Has(QVW4_BARE, b)) ? { kind: 'cov', t: a, gone: b === 'full' ? null : QVW4_BARE[b] } : null; };
+export const qvw4Of = (c) => { const m = /^memo:([a-z.]+(?:\+[a-z.]+){0,3})$/.exec(String(c)); return m && m[1].split('+').every(qvw4Read) ? m[1] : null; };
+export const qvw4Tokens = (v) => { const s = v && typeof v.show === 'string' ? qvw4Of(`memo:${v.show}`) : null; return s ? s.split('+') : []; };
+// What a picture is called; a letter with a ring, or a part gone, never says which part, since that is what a question asks.
+const qvw4TokSaid = (tok) => { const f = qvw4Read(tok); if (f.kind === 'let') { const l = QVW4_LETTERS[f.t]; return `a letter from ${l.from} to ${l.to}${f.ring ? ', with a ring around one part' : f.parts.length < 5 ? ', not finished yet' : ''}`; } return f.kind === 'cov' ? `the cover of a book about ${f.t === 'moon' ? 'the moon' : QVW4_COVERS[f.t].toLowerCase()}` : QVW4_CARDS[f.kind][f.t][0]; };
+export const qvw4Said = (c) => { const s = qvw4Of(c); if (!s) return null; const xs = s.split('+').map(qvw4TokSaid); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+// The word a lesson line has to say when it shows a picture.
+export const qvw4Heard = (tok) => { const f = qvw4Read(tok); return !f ? '' : f.kind === 'let' ? 'letters?|wrote|write|writing' : f.kind === 'cov' ? `${f.t}|cover` : QVW4_CARDS[f.kind][f.t][1]; };
+const qvw4Pic = (show, size) => ({ kind: 'memo', show, ...(size ? { size } : null) }); const qvw4Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const qvw4YesNo = (rng, o) => qucAsk(rng, { ...o, fixed: yesNo(rng), answer: o.yes ? 'Yes' : 'No', wrong: [[o.yes ? 'No' : 'Yes', o.yes ? 'No' : 'Yes', o.why]] });
+
+// What I think. A book, with a fact anybody can check in it and what somebody thinks, both about one thing, so the subject never tells which is which.
+export const QVW4_CHECK = [['the goat wears a pot for a hat', 'the hat looks silly on the goat'], ['the story ends at bedtime', 'the story ends too soon'], ['there is a boat on the last page', 'the boat is the best picture'], ['the book has twenty pages', 'the book has too many pages'],
+  ['the dragon\'s name is Pickle', 'Pickle is a good name for a dragon'], ['the bear sleeps all winter', 'the bear is lazy'], ['the first word is Splash', 'Splash is a fun way to start'], ['the cover is yellow', 'the cover is too bright'], ['it tells how to plant a bean', 'planting a bean sounds easy'],
+  ['the pig builds a house of bricks', 'the pig is the smartest one'], ['the two friends shake hands at the end', 'the end is sweet'], ['every page has one word on it', 'one word on a page is not enough']];
+// Books, each with three things to think of it and the part that fits each one: made-up stories, and true books.
+export const QVW4_BOOKS = [
+  { name: 'Goat Goes to Town', fits: { funny: 'the goat wears a pot for a hat', sad: 'the goat misses his best friend', scary: 'the goat gets lost in the dark' }, end: { funny: 'So read it if you want to laugh', sad: 'So keep a tissue close by', scary: 'So hold on to somebody when you read it' } },
+  { name: 'The Long Boat Ride', fits: { funny: 'a duck tries to drive the boat', sad: 'the captain says goodbye to his old boat', scary: 'a huge wave comes over the top' }, end: { funny: 'So get ready to giggle', sad: 'So I hugged my dad when it was over', scary: 'So do not read it right before bed' } },
+  { name: 'Bear Bakes a Cake', fits: { funny: 'the bear sits on the cake', sad: 'nobody comes to the party', scary: 'something growls under the table' }, end: { funny: 'So it is a good one for a giggle', sad: 'So my eyes got a little wet', scary: 'So leave the light on' } },
+  { name: 'The House on the Hill', fits: { funny: 'the stairs burp when you step on them', sad: 'the old house is all alone', scary: 'a door shuts all by itself at night' }, end: { funny: 'So I laughed all the way through', sad: 'So I want to give that house a hug', scary: 'So I read it with my eyes half shut' } },
+  { name: 'How to Grow a Bean', fits: { helpful: 'it tells just one step at a time', beautiful: 'the pictures shine with gold and blue', quick: 'it has only six pages' }, end: { helpful: 'So use it when you plant a garden', beautiful: 'So go slowly and look at every picture', quick: 'So you can read it before lunch' } },
+  { name: 'All About Owls', fits: { helpful: 'it shows you how to find an owl', beautiful: 'each feather is painted in soft colors', quick: 'you can finish it in five minutes' }, end: { helpful: 'So take it with you to the woods', beautiful: 'So I would hang its pictures on my wall', quick: 'So there is time to read it two times' } },
+  { name: 'Build a Fort', fits: { helpful: 'it lists everything you need', beautiful: 'the forts glow with little lights', quick: 'every page has just one line' }, end: { helpful: 'So keep it next to you when you build', beautiful: 'So I looked at it for a long time', quick: 'So it was over before I knew it' } }];
+// A page and the comment that fits it. Two pages stand together in each row, and each one's comment is a wrong answer for the other.
+export const QVW4_COMMENTS = [
+  [['a crab walks sideways on its legs', 'I like that a crab goes to the side', 'crab'], ['a frog jumps far with its long back legs', 'I like that a frog can go so far', 'frog']],
+  [['a rabbit has a burrow under the ground', 'I would like a home down in the dirt, too', 'rabbit'], ['a squirrel has a hole in a tree', 'I would like a home up high, too', 'squirrel']],
+  [['an elephant picks up a branch with its trunk', 'I wish I had a nose that could lift things', 'elephant'], ['a crab holds its food with two claws', 'I wish I had claws to hold my lunch', 'crab']],
+  [['a duck swims with its wide, flat feet', 'I wish my feet were that flat in the pool', 'duck'], ['a fish swims with its tail', 'I wish I had a tail to swim with', 'fish']],
+  [['a bear sleeps in a den', 'I think a den sounds like a cozy bed', 'bear'], ['a hen lays her eggs in a soft nest', 'I think a nest is a cozy place for an egg', 'hen']],
+  [['a sheep gets its wool cut once a year', 'I think a sheep must feel cool after that', 'sheep'], ['a cow makes milk', 'I think a cow must drink a lot of water', 'cow']],
+  [['a flower gives food to the bees', 'I love that a flower feeds somebody', 'flower'], ['a root drinks up water', 'I love that a plant can drink with no mouth', 'root']]];
+// Two sides of one question, each with its reason and an ending that says it again in other words.
+export const QVW4_SIDES = [
+  [['our class should get a fish', 'A fish is quiet while we work', 'So let\'s pick the pet that swims'], ['our class should get a hamster', 'A hamster is fun to watch', 'So let\'s pick the pet with fur']],
+  [['recess should come before lunch', 'We are full of wiggles by then', 'So let\'s play first, and then eat'], ['recess should come after lunch', 'The grass is dry by then', 'So let\'s eat first, and then play']],
+  [['winter is the best time of the year', 'You can build a snowman', 'So give me the cold, white days'], ['summer is the best time of the year', 'You can swim outside', 'So give me the hot, sunny days']],
+  [['story time should be in the morning', 'We are all wide awake', 'So let\'s read when we first get here'], ['story time should be last', 'It helps us calm down', 'So let\'s read right before we go home']],
+  [['we should walk to the park', 'It is only two blocks', 'So put on your shoes, and let\'s use our feet'], ['we should ride to the park', 'My little brother gets tired', 'So let\'s find a seat on the bus']],
+  [['soup is the best lunch', 'It makes you warm inside', 'So hand me a bowl and a spoon'], ['a sandwich is the best lunch', 'You can hold it in one hand', 'So hand me two slices of bread']],
+  [['we should make our map with clay', 'You can feel the hills', 'So let\'s roll it and pinch it'], ['we should make our map with paint', 'We can use lots of colors', 'So let\'s get out the brushes']],
+  [['a cat is the best pet', 'It sits on your lap', 'So I would pick the one that purrs'], ['a dog is the best pet', 'It runs with you', 'So I would pick the one that barks']]];
+const QVW4_PIECE = { name: ['The name of the book', 'Nobody can tell which book it is.'], think: ['What you think', 'It never says what you think of the book.'], why: ['The reason', 'It never tells why you think so.'], end: ['The ending', 'It just stops.'] };
+const qvw4Comment = (b, w, gone) => [['name', `I read ${b.name}`], ['think', gone === 'name' ? `I think this is a ${w} book` : `I think it is a ${w} book`], ['why', `In this book, ${b.fits[w]}`], ['end', b.end[w]]].filter(([k]) => k !== gone).map(([, s]) => `${s}.`).join(' ');
+Object.assign(GENERATORS, {
+  // A fact that anybody can find in the book, or what somebody thinks of it?
+  'qvw4-think-check': (rng) => {
+    const i = randInt(rng, 0, QVW4_CHECK.length - 1); const yes = rng() < 0.5; const s = QVW4_CHECK[i][yes ? 0 : 1];
+    return qvw4YesNo(rng, { story: `Somebody says, ${s}.`, prompt: 'Can we look in the book and check?', yes, key: `qvw4 check ${i}`, explain: yes ? 'Yes. Open the book, and everybody finds the same thing. It is a fact.' : 'No. That is what somebody thinks, and a friend may think something else.',
+      why: yes ? 'would mean it is only what somebody thinks. Could you find it on a page?' : 'would mean the book can settle it. Could two friends look and still not agree?' });
+  },
+  // Three parts of one book, and the word somebody said about it: which part is a reason for that word?
+  'qvw4-think-reason': (rng) => {
+    const b = pick(rng, QVW4_BOOKS); const w = pick(rng, Object.keys(b.fits));
+    return qucAsk(rng, { story: `I think ${b.name} is a ${w} book.`, prompt: 'Which reason fits?', heard: true, answer: `Because ${b.fits[w]}`, key: `qvw4 reason ${b.name}`, explain: `The reason has to fit the word ${w}, and that one does.`,
+      wrong: Object.keys(b.fits).filter((x) => x !== w).map((x) => [`Because ${b.fits[x]}`, 'That reason', `is a good one for a ${x} book. You called this one something else.`]) });
+  },
+  // A page heard, and a comment that comes from it. The comment for the page beside it in its row is always one of the wrong ones.
+  'qvw4-think-page': (rng) => {
+    const r = randInt(rng, 0, QVW4_COMMENTS.length - 1); const at = randInt(rng, 0, 1); const [page, right] = QVW4_COMMENTS[r][at]; const near = QVW4_COMMENTS[r][1 - at]; const me = QVW4_COMMENTS[r][at][2]; const far = pick(rng, QVW4_COMMENTS.filter((x, i) => i !== r).flat().filter((y) => y[2] !== me));
+    return qucAsk(rng, { story: `The page says, ${page}.`, prompt: 'Which comment fits this page?', heard: true, answer: right, key: `qvw4 page ${page}`, explain: 'That comment tells what somebody thinks about a thing on this page.',
+      wrong: [near, far].map((x) => [x[1], 'That comment', `fits a page that says ${x[0]}.`]) });
+  },
+  // What somebody thinks, and why: which ending says it again? The other side's ending turns it around, and a third one is about something else.
+  'qvw4-think-end': (rng) => {
+    const r = randInt(rng, 0, QVW4_SIDES.length - 1); const at = randInt(rng, 0, 1); const [say, why, end] = QVW4_SIDES[r][at]; const far = pick(rng, pick(rng, QVW4_SIDES.filter((x, i) => i !== r)));
+    return qucAsk(rng, { story: `I think ${say}. ${why}.`, prompt: 'Which ending says it again?', heard: true, answer: end, key: `qvw4 end ${r}`, explain: `It says that ${say}, in new words.`,
+      wrong: [[QVW4_SIDES[r][1 - at][2], 'That ending', 'turns around and says something you did not think.'], [far[2], 'That ending', 'is about something else. Listen to what you think again.']] });
+  },
+  // A comment with one of its four parts gone: which one?
+  'qvw4-think-part': (rng) => {
+    const b = pick(rng, QVW4_BOOKS); const w = pick(rng, Object.keys(b.fits)); const ks = Object.keys(QVW4_PIECE); const gone = pick(rng, ks); const heard = { name: `is there. You hear ${b.name}.`, think: `is there. You hear the word ${w}.`, why: 'is there. You hear what happens in the book.', end: 'is there. Listen to the last thing you hear.' }; if (/^(helpful|beautiful|quick)$/.test(w)) heard.why = 'is there. You hear what the book is like inside.';
+    return qucAsk(rng, { story: `Listen. ${qvw4Comment(b, w, gone)}`, listen: 'Listen to the comment.', prompt: 'What does it leave out?', heard: true, answer: QVW4_PIECE[gone][0], key: `qvw4 part ${b.name}`, explain: QVW4_PIECE[gone][1], wrong: qucSome(rng, ks.filter((k) => k !== gone), 2).map((k) => [QVW4_PIECE[k][0], QVW4_PIECE[k][0], heard[k]]) });
+  },
+});
+
+// Thank-you letter. Each part's name, what it does, and what a reader has to ask when it is not there.
+export const QVW4_JOBS = { date: ['The date', 'tells what day somebody wrote it.', 'What day did you write this?'], greet: ['The greeting', 'says hello, and tells who it is for.', 'Is this letter for me?'], body: ['The body', 'tells why somebody wrote it.', 'What are you thanking me for?'], close: ['The closing', 'says goodbye with a kind word or two.', 'Is there any more to read?'], name: ['The name', 'tells who wrote it.', 'Who is this from?'] };
+const QVW4_WRITERS = ['Brigid', 'Jed', 'Dagny', 'Rolf']; const QVW4_READERS = ['Grandpa', 'Grandma', 'Mom', 'Dad'];
+// A gift, what it did, and something true about it that never says thank you.
+export const QVW4_GIFTS = [['hat', 'My ears are warm now!', 'A hat goes on your head. Hats can be big.'], ['kite', 'It flew over the trees!', 'A kite has a tail. Kites need wind.'], ['drum', 'I play it every day!', 'A drum is round. Drums can be loud.'], ['book', 'I read it two times!', 'A book has pages. Books can be long.'], ['ball', 'I can kick it so far!', 'A ball can roll. Balls can be red.'], ['soup', 'I ate it all up!', 'Soup is hot. You eat it with a spoon.'], ['plant', 'It has a new leaf now!', 'A plant needs water. Plants can be tall.'], ['puzzle', 'It took me all day!', 'A puzzle has pieces. Puzzles can be hard.'], ['blanket', 'I sleep under it!', 'A blanket is flat. Blankets can be soft.'], ['bike', 'I rode it to the park!', 'A bike has two wheels. Bikes can go fast.']];
+export const QVW4_MONTHS = { January: 31, February: 28, March: 31, April: 30, May: 31, June: 30, July: 31, August: 31, September: 30, October: 31, November: 30, December: 31 };
+export const qvw4Slip = (m, d, y, how) => ({ none: `${m} ${d} ${y}`, early: `${m}, ${d} ${y}`, small: `${m.toLowerCase()} ${d}, ${y}`, right: `${m} ${d}, ${y}` }[how]);
+Object.assign(GENERATORS, {
+  // A letter with a ring around one part: what is that part called?
+  'qvw4-note-ring': (rng) => {
+    const k = pick(rng, Object.keys(QVW4_LETTERS)); const p = pick(rng, QVW4_PARTS);
+    return qucAsk(rng, { prompt: 'Which part has the ring?', heard: true, show: qvw4Pic(`let.${k}.${p}`), answer: QVW4_JOBS[p][0], key: `qvw4 ring ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]}`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `${QVW4_JOBS[x][1]} Find what is in the ring.`]) });
+  },
+  // A letter with a part left out, and what its reader has to ask.
+  'qvw4-note-gone': (rng) => {
+    const k = pick(rng, Object.keys(QVW4_LETTERS)); const p = pick(rng, QVW4_PARTS); const l = QVW4_LETTERS[k];
+    return qucAsk(rng, { story: `${l.to} reads this letter and asks, ${qvw4Low(QVW4_JOBS[p][2])}`, prompt: 'Which part is missing?', heard: true, show: qvw4Pic(`let.${k}.no${p}`), answer: QVW4_JOBS[p][0], key: `qvw4 gone ${p}`, explain: `${QVW4_JOBS[p][0]} ${QVW4_JOBS[p][1]} So ${l.to} would not have to ask.`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], `is there. It ${QVW4_JOBS[x][1]}`]) });
+  },
+  // A letter not finished yet: which part comes next?
+  'qvw4-note-next': (rng) => {
+    const k = pick(rng, Object.keys(QVW4_LETTERS)); const n = randInt(rng, 1, 4); const p = QVW4_PARTS[n]; const l = QVW4_LETTERS[k]; const word = ['one', 'two', 'three', 'four'][n - 1];
+    return qucAsk(rng, { story: `${l.from} is still writing this letter.`, prompt: 'What comes next?', heard: true, show: qvw4Pic(`let.${k}.${word}`), answer: QVW4_JOBS[p][0], key: `qvw4 next ${p}`, explain: `${QVW4_JOBS[p][0]} comes right after ${qvw4Low(QVW4_JOBS[QVW4_PARTS[n - 1]][0])}. It ${QVW4_JOBS[p][1]}`, wrong: qucSome(rng, QVW4_PARTS.filter((x) => x !== p), 2).map((x) => [QVW4_JOBS[x][0], QVW4_JOBS[x][0], QVW4_PARTS.indexOf(x) < n ? 'is there already. Look at the letter again.' : 'comes later. Something else goes before it.']) });
+  },
+  // How a letter starts and how it ends: Dear goes with the reader, and Love with the writer. The child reads the lines.
+  'qvw4-note-line': (rng) => {
+    const w = pick(rng, QVW4_WRITERS); const r = pick(rng, QVW4_READERS); const start = rng() < 0.5; const line = (d, n) => `print:${d ? 'Dear' : 'Love,'} ${n}${d ? ',' : ''}`; const why = { swap: start ? `is a hello to ${w}, who is the one writing.` : `would mean ${r} wrote the letter.`, other: start ? 'is how a letter ends.' : 'is how a letter starts.', both: start ? `ends a letter, and it says ${r} wrote it.` : `starts a letter, and it says hello to ${w}.` };
+    return qucAsk(rng, { story: `${w} writes to ${r}.`, prompt: start ? 'How does the letter start?' : 'How does the letter end?', answer: line(start, start ? r : w), key: `qvw4 line ${start} ${w} ${r}`, explain: start ? `It starts with Dear and the name of the one who will read it.` : `It ends with Love and the name of the one who wrote it.`,
+      wrong: [[line(start, start ? w : r), 'That line', why.swap], rng() < 0.5 ? [line(!start, start ? w : r), 'That line', why.other] : [line(!start, start ? r : w), 'That line', why.both]] });
+  },
+  // A date written three ways: the month starts big, and a comma stands between the day and the year.
+  'qvw4-note-date': (rng) => {
+    const m = pick(rng, Object.keys(QVW4_MONTHS)); const d = randInt(rng, 1, QVW4_MONTHS[m]); const y = randInt(rng, 2025, 2029); const why = { none: 'has no comma, so the two numbers bump into each other.', early: 'has its comma in the wrong spot. Which two numbers need to be kept apart?', small: 'starts the month with a small letter.' };
+    return qucAsk(rng, { prompt: 'Which date is written right?', answer: `print:${qvw4Slip(m, d, y, 'right')}`, key: `qvw4 date ${m}`, explain: 'The month starts with a capital, and a comma keeps the day and the year apart.', wrong: qucSome(rng, ['none', 'early', 'small'], 2).map((h) => [`print:${qvw4Slip(m, d, y, h)}`, 'That date', why[h]]) });
+  },
+  // A gift, and the words a thank-you letter needs: thank you, what for, and what it did.
+  'qvw4-note-body': (rng) => {
+    const [g, did, plain] = pick(rng, QVW4_GIFTS); const other = pick(rng, QVW4_GIFTS.filter((x) => x[0] !== g)); const w = pick(rng, QVW4_WRITERS); const r = pick(rng, QVW4_READERS); const say = (x) => `Thank you for the ${x[0]}. ${x[1]}`; const thing = g === 'soup' ? 'some soup' : `a ${g}`;
+    return qucAsk(rng, { story: `${r} gave ${w} ${thing}.`, prompt: 'Which words go in the letter?', heard: true, answer: say([g, did]), key: `qvw4 body ${g}`, explain: 'It says thank you, it names the gift, and it tells what happened after.', wrong: [[say(other), 'That one', `thanks ${r} for something else.`], [plain, 'That one', 'is true, and it never says thank you.']] });
+  },
+});
+
+// Ask and look. Questions by the best place to look: here now, somebody's own life, or far away and long ago.
+const QVW4_SOURCES = { eyes: 'Look with your own eyes', ask: 'Ask somebody who was there', book: 'Read a true book about it' };
+export const QVW4_WONDER = {
+  eyes: ['How many windows does our classroom have?', 'What color is the front door of our school?', 'Is our bean plant taller than a crayon?', 'Does our class fish come up when we feed it?', 'Which puddle on the playground is the biggest?', 'How many steps is it from your chair to the door?', 'What does our snail do when we give it a leaf?', 'Is there a bird in the tree right now?'],
+  ask: ['What was Grandma\'s first job?', 'What games did your dad play when he was six?', 'What was your teacher afraid of when she was little?', 'How did your mom meet her best friend?', 'What song did Grandpa sing to your mom at bedtime?', 'Where did your uncle learn to swim?', 'What did your aunt name her first cat?', 'Why did your neighbors move to this street?'],
+  book: ['How deep is the ocean?', 'What is inside a volcano?', 'How big was the biggest dinosaur?', 'How far away is the moon?', 'What do penguins do in a snowstorm?', 'What did people wear a thousand years ago?', 'How do whales sleep?', 'What do wild elephants eat?'] };
+const QVW4_NOSRC = { eyes: { ask: 'is over now. Your eyes cannot see back to then.', book: 'is too far away, or too long ago, to see for yourself.' }, ask: { eyes: 'is right here today, so nobody has to remember it.', book: 'is something nobody you know was there to see.' }, book: { eyes: 'is about this very place, and no book tells about today.', ask: 'is about one person you know, and no book tells it.' } };
+// What somebody has, and the one question it can answer.
+export const QVW4_HAVE = [['a long ruler and a bean plant', 'How tall is our plant today?'], ['a cup of water and a crayon', 'Does a crayon float?'], ['a big box of blocks', 'How high can we build before it falls?'], ['a window and a notebook', 'How many birds come by this morning?'], ['a clock with a second hand', 'How long can you stand on one foot?'], ['a warm, sunny spot and an ice cube', 'How fast does ice melt?'],
+  ['your grandpa on the phone', 'What was your very first pet?'], ['the baker next door', 'What time do you get up to bake?'], ['your big cousin beside you', 'Were you scared on your first day of school?'], ['the bus driver at the stop', 'Which street do you drive down first?'],
+  ['a true book about the moon', 'How far away is the moon?'], ['a true book about whales', 'How long is a blue whale?'], ['a true book about trains', 'How did a steam train work?'], ['a true book about dinosaurs', 'Did any dinosaurs have feathers?'], ['a true book about bees', 'How do bees make honey?']];
+// Five animals: three questions each, the true book that would answer each one, and a made-up story with the same animal in it.
+const QVW4_SHELF = { eat: (A) => `What ${A} Eat`, grow: (A) => `How ${A} Grow`, live: (A) => `Where ${A} Live` }; const QVW4_SHELF_ABOUT = { eat: 'their food', grow: 'how they get bigger', live: 'their homes' };
+export const QVW4_ANIMALS = { frog: ['Frogs', 'The Frog Who Lost His Hat', { eat: 'What does a frog have for lunch?', grow: 'What does a baby frog look like?', live: 'Would I find a frog in a pond or in a tree?' }], owl: ['Owls', 'The Owl Who Could Not Whistle', { eat: 'What is an owl hunting for at night?', grow: 'How big is a baby owl?', live: 'Does an owl build a nest or use a hole?' }],
+  bear: ['Bears', 'Bear Drives a Truck', { eat: 'Do bears like berries or fish?', grow: 'How old is a bear when it leaves its mother?', live: 'What is it like inside a bear\'s den?' }], rabbit: ['Rabbits', 'Rabbit Wins a Race', { eat: 'What does a rabbit do with a carrot top?', grow: 'When does a baby rabbit open its eyes?', live: 'How long is a rabbit\'s tunnel?' }], duck: ['Ducks', 'The Duck Who Wore Boots', { eat: 'Why does a duck tip upside down in the pond?', grow: 'When can a duckling fly?', live: 'Where does a duck make its nest?' }] };
+// A question, a page that answers it in other words, and a page that is true of the same thing and answers something else.
+export const QVW4_PAGES = [['duck', 'how does a duck swim', 'Its wide, flat feet push on the water', 'It picks up food with its bill', 'its food'], ['frog', 'how does a frog catch a bug', 'Out flips a long, sticky tongue, and the bug is gone', 'It has to keep its skin wet', 'its skin'], ['rabbit', 'where is a rabbit safe', 'It runs down into its burrow, and the fox cannot follow', 'It hops on its strong back legs', 'how it moves'],
+  ['owl', 'where are an owl\'s ears', 'You cannot see them, because feathers cover them up', 'It pushes the air down with its wings', 'how it flies'], ['crab', 'how does a crab hold its food', 'Two claws open and shut around it', 'It walks sideways on its legs', 'how it walks'], ['squirrel', 'what does a squirrel eat', 'It sits on a branch and cracks open a nut', 'It has a hole in a tree', 'its home'],
+  ['bear', 'where does a bear sleep', 'All curled up, it naps in its den', 'It needs a lot of space', 'how much room it needs'], ['hen', 'where does a hen lay her eggs', 'She sits down in her soft nest, and soon there are three', 'The farmer brings her food every day', 'her food'], ['sheep', 'where does wool come from', 'Once a year the farmer gives the sheep a haircut', 'The farm dog brings the sheep home', 'a farm dog'],
+  ['flower', 'why do bees go to flowers', 'There is food for them inside', 'A flower can be red, yellow or blue', 'its color'], ['root', 'how does a plant get a drink', 'Its roots soak up water from the soil', 'Its leaves catch the light', 'light'], ['elephant', 'how does an elephant lift a branch', 'Its trunk curls around and pulls up', 'It has a big, flat ear on each side', 'its ears']];
+// People who know a lot about one thing, and what to ask them.
+export const QVW4_PEOPLE = { 'A baker': ['How do you make bread puff up?', 'How do you get a cake out of the pan?'], 'A vet': ['Why does my puppy limp?', 'How do you give a cat its medicine?'], 'A dentist': ['Why is my tooth wiggly?', 'What makes a hole in a tooth?'], 'A firefighter': ['What is it like to slide down the pole?', 'How far can the hose spray?'], 'A librarian': ['Where are the books about space?', 'How many books can I take home?'], 'A gardener': ['When should we plant the seeds?', 'What makes the roses droop?'], 'A pilot': ['How do you land a plane?', 'What do clouds look like from above?'] };
+const QVW4_KNOWS = { 'A baker': 'bread and cake', 'A vet': 'sick animals', 'A dentist': 'teeth', 'A firefighter': 'fires', 'A librarian': 'books', 'A gardener': 'plants', 'A pilot': 'flying' };
+// What has happened so far, and what to do now.
+export const QVW4_NOW = { ask: ['Pick one question', 'You want to learn about owls, and that is all you know so far.', 'Your class says, let\'s find out about rain. Nobody has asked anything yet.', 'You open a big book about bears, and you do not know what you are looking for.', 'You like trains, and there are a hundred things you could learn.'],
+  look: ['Choose a place to look', 'You wrote, what do bees eat? You have not started yet.', 'Your question is, how tall is our tree? Now you are ready to go.', 'You want to know how Grandma learned to sew, and your question is all ready.', 'You have one good question about the moon, and you have not looked yet.'],
+  more: ['Try one more place', 'You read the whole page about ducks, and it did not tell you.', 'One book says a crab has ten legs, and your friend says it has six.', 'You asked your uncle, and he said, I do not know.', 'You looked out the window for a nest, and there was no nest there.'],
+  note: ['Write down what you found', 'There it is! The page tells just what you asked.', 'Grandpa told you all about his first pet, and that was your question.', 'You counted the birds, just like you planned. There were four.', 'Two books tell you the same answer.'] };
+Object.assign(GENERATORS, {
+  // A question, and the best place to look for its answer.
+  'qvw4-ask-best': (rng) => {
+    const s = pick(rng, Object.keys(QVW4_WONDER)); const q = pick(rng, QVW4_WONDER[s]);
+    return qucAsk(rng, { story: `You ask, ${qvw4Low(q)}`, prompt: 'Where is the best place to look?', heard: true, answer: QVW4_SOURCES[s], key: `qvw4 best ${q}`, explain: { eyes: 'It is right here, so you can see it for yourself.', ask: 'It happened to somebody you know, so that is the one to ask.', book: 'It is far away or long ago, so a true book can tell you.' }[s],
+      wrong: Object.keys(QVW4_SOURCES).filter((x) => x !== s).map((x) => [QVW4_SOURCES[x], { eyes: 'Looking', ask: 'Asking', book: 'A true book' }[x], `would not help here. This ${QVW4_NOSRC[x][s]}`]) });
+  },
+  // The other way round: what you have, and the question it can answer.
+  'qvw4-ask-fits': (rng) => {
+    const [have, q] = pick(rng, QVW4_HAVE); const off = qucSome(rng, QVW4_HAVE.filter((x) => x[0] !== have), 2);
+    return qucAsk(rng, { story: `You have ${have}.`, prompt: 'Which question fits that best?', heard: true, answer: q, key: `qvw4 fits ${have}`, explain: 'What you have is just what you need to find that out.', wrong: off.map(([h, x]) => [x, 'That question', `needs something else, like ${h.replace(/^your /, 'a ').replace('beside you', 'to ask')}.`]) });
+  },
+  // Which book? Two true books about one animal, and a made-up story or a true book about some other one.
+  'qvw4-ask-book': (rng) => {
+    const a = pick(rng, Object.keys(QVW4_ANIMALS)); const [A, tale, asks] = QVW4_ANIMALS[a]; const k = pick(rng, Object.keys(QVW4_SHELF)); const near = pick(rng, Object.keys(QVW4_SHELF).filter((x) => x !== k)); const b = pick(rng, Object.keys(QVW4_ANIMALS).filter((x) => x !== a)); const B = QVW4_ANIMALS[b][0];
+    return qucAsk(rng, { story: `You ask, ${qvw4Low(asks[k])}`, prompt: 'Which book should you pick?', heard: true, answer: QVW4_SHELF[k](A), key: `qvw4 book ${a}`, explain: `It is a true book about ${A.toLowerCase()} and ${QVW4_SHELF_ABOUT[k]}.`,
+      wrong: [[QVW4_SHELF[near](A), 'That book', `is true, but it tells about ${QVW4_SHELF_ABOUT[near]}.`], rng() < 0.5 ? [tale, 'That book', `is a story somebody made up. It cannot tell you about real ${A.toLowerCase()}.`] : [QVW4_SHELF[k](B), 'That book', `is about ${B.toLowerCase()}, and you asked about ${A.toLowerCase()}.`]] });
+  },
+  // A question and a page that is true: does it answer? A page that answers does it in other words, so matching words does not help.
+  'qvw4-ask-page': (rng) => {
+    const [who, q, yes1, no1, tells] = pick(rng, QVW4_PAGES); const yes = rng() < 0.5;
+    return qvw4YesNo(rng, { story: `You asked, ${q}? The page says, ${qvw4Low(yes ? yes1 : no1)}.`, prompt: 'Does this page answer it?', yes, key: `qvw4 pages ${who}`, explain: yes ? 'Yes. It uses other words, and it still tells what you asked.' : `No. It is true, and it tells about ${tells}. You asked something else.`,
+      why: yes ? 'would mean the page does not tell. Listen to the page again.' : `would mean the page tells what you asked. Listen again. It is about ${tells}.` });
+  },
+  // Who knows best?
+  'qvw4-ask-who': (rng) => {
+    const who = pick(rng, Object.keys(QVW4_PEOPLE)); const q = pick(rng, QVW4_PEOPLE[who]);
+    return qucAsk(rng, { story: `You ask, ${qvw4Low(q)}`, prompt: 'Who could best tell you?', heard: true, answer: who, key: `qvw4 who ${who}`, explain: `${who} knows a lot about ${QVW4_KNOWS[who]}. Go with a grown-up when you ask.`, wrong: qucSome(rng, Object.keys(QVW4_PEOPLE).filter((x) => x !== who), 2).map((x) => [x, x, `knows a lot about ${QVW4_KNOWS[x]}, and you asked about something else.`]) });
+  },
+  // What has happened so far: what should you do now?
+  'qvw4-ask-now': (rng) => {
+    const ks = Object.keys(QVW4_NOW); const k = pick(rng, ks); const i = randInt(rng, 1, 4); const off = qucSome(rng, ks.filter((x) => x !== k), 2); const why = (x) => (x === 'ask' ? 'is done already. You have a question.' : x === 'look' ? (k === 'ask' ? 'comes later. You need a question before that.' : 'is done already. You did look.') : x === 'more' ? (k === 'note' ? 'is for when you have no answer yet.' : 'comes later. You have not looked in a first place yet.') : 'comes later. You do not have an answer you are sure of.');
+    return qucAsk(rng, { story: QVW4_NOW[k][i], prompt: 'What should you do now?', heard: true, answer: QVW4_NOW[k][0], key: `qvw4 now ${k} ${i}`, explain: { ask: 'You need one question first, so you know what to look for.', look: 'You have your question, so go and look.', more: 'You are not sure yet, so look some more. Never make up an answer.', note: 'You found it! Write it down so you do not forget.' }[k], wrong: off.map((x) => [QVW4_NOW[x][0], { ask: 'Picking a question', look: 'Choosing a place', more: 'One more place', note: 'Writing it down' }[x], why(x)]) });
+  },
+});
+
+// Tell what you found. A page's own words, the same thing in other words, and other words that are not true to the page.
+export const QVW4_SAYS = [['rabbit', 'A rabbit hops on its strong back legs', 'The back legs do the work when a rabbit moves', 'The front legs do the work when a rabbit moves'], ['burrow', 'A rabbit has a burrow under the ground', 'You could find a rabbit\'s home down in the dirt', 'You could find a rabbit\'s home up in a tree'], ['owl', 'An owl has ears hidden under its feathers', 'You cannot see where an owl hears from', 'You can see an owl\'s ears from far away'], ['duck', 'A duck swims with its wide, flat feet', 'To go across a pond, a duck paddles with its feet', 'To go across a pond, a duck paddles with its bill'],
+  ['frog', 'A frog catches a bug with its sticky tongue', 'The bug sticks to a frog\'s tongue, and that is lunch', 'The bug sticks to a frog\'s foot, and that is lunch'], ['skin', 'A frog has to keep its skin wet', 'It is not good for a frog to dry out', 'It is not good for a frog to get wet'], ['crab', 'A crab walks sideways on its legs', 'When a crab goes for a walk, it goes to the side', 'When a crab goes for a walk, it hops'], ['elephant', 'An elephant picks up a branch with its trunk', 'That long nose can lift things off the ground', 'Those big ears can lift things off the ground'],
+  ['squirrel', 'A squirrel has a hole in a tree', 'Look up at the trunk to find where a squirrel lives', 'Look down in the grass to find where a squirrel lives'], ['bear', 'A bear sleeps in a den', 'When a bear is tired, it goes home to its den', 'When a bear is tired, it goes up to its nest'], ['hen', 'A hen lays her eggs in a soft nest', 'The eggs are safe, because the nest is not hard', 'The eggs are safe, because the hen has no nest'], ['sheep', 'The farmer cuts a sheep\'s wool once a year', 'A sheep gets just one haircut from summer to summer', 'A sheep gets a haircut every single day'],
+  ['flower', 'A flower gives food to the bees', 'Bees go to a flower when they are hungry', 'Bees bring lunch to a hungry flower'], ['root', 'The roots of a plant drink up water', 'A plant gets its water from down below', 'A plant gets its water from its flower'], ['leaf', 'A leaf is flat and thin, and it catches the light', 'The sun shines on a leaf, and a leaf is not thick', 'The sun shines on a leaf, and a leaf is very thick'], ['fruit', 'A fruit holds the seeds of a plant', 'Cut a fruit open, and there are the seeds', 'Cut a fruit open, and it has no seeds']];
+const QVW4_TOLD = { page: 'uses the very same words as the page.', own: 'is in new words, and it is still true.', off: 'is in new words, but it does not match the page.' }; const QVW4_TELLASK = { page: 'Which one is copied, word for word?', own: 'Which one says it in your own words?', off: 'Which one changed what the page said?' };
+// What was found, what a friend asks, and an answer that uses it.
+export const QVW4_USE = [['frog', 'A frog has to keep its skin wet', 'where is a good place to look for a frog', 'By the pond'], ['rabbit', 'A rabbit has a burrow under the ground', 'where did that rabbit go so fast', 'Down a hole'], ['owl', 'An owl has ears hidden under its feathers', 'why can\'t I see any ears on that owl', 'The feathers cover them'], ['duck', 'A duck swims with its wide, flat feet', 'how does a duck go so fast in the water', 'It pushes with its feet'], ['tongue', 'A frog catches a bug with its sticky tongue', 'how did that frog get a fly with no hands', 'Its tongue grabbed it'], ['crab', 'A crab walks sideways on its legs', 'if I stand in front of a crab, will it walk to me', 'No, it will go to the side'],
+  ['squirrel', 'A squirrel has a hole in a tree', 'who lives in the hole way up there', 'Maybe a squirrel does'], ['sheep', 'The farmer cuts a sheep\'s wool once a year', 'why does the fluffy sheep look so thin today', 'It got its haircut'], ['flower', 'A flower gives food to the bees', 'why are there bees on the flowers', 'They came to eat'], ['root', 'The roots of a plant drink up water', 'where should I pour the water', 'Down low, by the dirt'], ['fruit', 'A fruit holds the seeds of a plant', 'where can I get a seed to plant', 'Look inside an apple'], ['leaf', 'A leaf catches the light', 'why did you set the plant by the window', 'Its leaves need the sun'],
+  ['elephant', 'An elephant picks up a branch with its trunk', 'how does an elephant lift a branch with no hands', 'It uses its long nose'], ['bear', 'A bear sleeps in a den', 'where should the bear go in my drawing of nighttime', 'Put it in its den'], ['hen', 'A hen lays her eggs in a soft nest', 'where should I look for the eggs', 'Under the hen, in the straw'], ['hop', 'A rabbit hops on its strong back legs', 'why are a rabbit\'s back legs so big', 'They do all the hopping']];
+// Ways to tell it, and times when each is best.
+export const QVW4_WAYS = { say: ['Say it out loud', 'Grandma is on the phone, and she wants to know right now.', 'You are at a campfire, and it is too dark to see a page.', 'You found out how to say hello in Spanish, and friends want to hear it.', 'Dad is driving, so he has to keep his eyes on the road.', 'Grandpa cannot find his glasses, and nothing looks clear to him.', 'You learned an old song, and your class wants to know how it goes.'],
+  labels: ['Draw it and add labels', 'You found out where the root, the stem and the leaf are on a plant.', 'You found out what a rabbit\'s tunnels look like under the ground.', 'You found out where each part of a bike goes.', 'Your friend wants to know where a crab\'s eyes and claws are.', 'You found out where everything is on a farm, from the barn to the pond.', 'Your friend wants to know what each part of an elephant is called.'],
+  print: ['Type it and print a stack', 'Every child in your class wants one to take home.', 'You want to put one on the door of every room in the school.', 'Six cousins live in six towns, and each one wants one in the mail.', 'The library wants a lot of them to give away.', 'All of the families at the fair will want to take one.', 'Each table at the school lunch should have one to read.'] };
+const QVW4_WAYWHY = { say: { labels: 'is over as soon as you stop. This is something to look at.', print: 'is over as soon as you stop. They want one to keep.' }, labels: { say: 'is something to look at. Think about who wants to know, and where they are.', print: 'makes just one. How many people want one?' }, print: { say: 'takes a while, and then somebody has to read it. Could they, right now?', labels: 'is a lot of words to read. Words alone leave something out here.' } };
+// A friend's fact, a question that asks for more, and a question the friend answered already.
+export const QVW4_MORE = [['crab', 'a crab has eyes up on stalks', 'What can a crab see from up there?', 'Where are a crab\'s eyes?'], ['rabbit', 'a rabbit has a burrow under the ground', 'How deep is a rabbit\'s burrow?', 'Where is a rabbit\'s burrow?'], ['owl', 'an owl has ears hidden under its feathers', 'Can an owl hear a tiny mouse?', 'What hides an owl\'s ears?'], ['squirrel', 'a squirrel eats nuts', 'How does a squirrel open a hard nut?', 'What does a squirrel eat?'], ['bear', 'a bear sleeps in a den', 'How long does a bear sleep?', 'Where does a bear sleep?'], ['hen', 'a hen lays her eggs in a soft nest', 'How many eggs can a hen lay?', 'Where does a hen lay her eggs?'],
+  ['sheep', 'the farmer cuts a sheep\'s wool once a year', 'What do people make with a sheep\'s wool?', 'How many times a year is a sheep\'s wool cut?'], ['cow', 'a mother cow makes milk', 'How much milk does a cow make in a day?', 'What does a mother cow make?'], ['elephant', 'an elephant picks up a branch with its trunk', 'How big a branch can an elephant lift?', 'What does an elephant use to lift a branch?'], ['frog', 'a frog jumps far with its long back legs', 'How far can a frog go in one jump?', 'Which legs does a frog jump with?'], ['flower', 'a flower gives food to the bees', 'What do the bees do with a flower\'s food?', 'Who gets food from a flower?'], ['duck', 'a duck picks up food with its bill', 'What kinds of food does a duck like?', 'What does a duck pick up food with?']];
+Object.assign(GENERATORS, {
+  // The page, and three ways to say it: copied, in your own words, or changed. Each is asked for as often as the others.
+  'qvw4-tell-own': (rng) => {
+    const [t, ...three] = pick(rng, QVW4_SAYS); const ks = ['page', 'own', 'off']; const k = pick(rng, ks); const said = Object.fromEntries(ks.map((x, i) => [x, three[i]]));
+    return qucAsk(rng, { story: `The page says, ${qvw4Low(said.page)}.`, prompt: QVW4_TELLASK[k], heard: true, answer: said[k], key: `qvw4 own ${t}`, explain: { page: 'Every word is the same as on the page.', own: 'The words are new, and it is still true.', off: 'The words are new, and now it is not what the page said.' }[k], wrong: ks.filter((x) => x !== k).map((x) => [said[x], 'That one', QVW4_TOLD[x]]) });
+  },
+  // Use what you found to answer a friend.
+  'qvw4-tell-use': (rng) => {
+    const row = pick(rng, QVW4_USE); const [t, found, asks, say] = row; const off = qucSome(rng, QVW4_USE.filter((x) => x !== row && !QVW4_USE_NEAR.some((p) => p.includes(x[0]) && p.includes(t))), 2);
+    return qucAsk(rng, { story: `You found this out. ${found}. A friend asks, ${asks}?`, prompt: 'What could you say?', heard: true, answer: say, key: `qvw4 use ${t}`, explain: `You know that ${qvw4Low(found)}, so you can tell your friend.`, wrong: off.map((x) => [x[3], 'That one', `would help if you found out that ${qvw4Low(x[1])}.`]) });
+  },
+  // Who wants to know, and where are they? The best way to tell it.
+  'qvw4-tell-way': (rng) => {
+    const ks = Object.keys(QVW4_WAYS); const k = pick(rng, ks); const i = randInt(rng, 1, 6);
+    return qucAsk(rng, { story: QVW4_WAYS[k][i], prompt: 'What is the best way to tell it?', heard: true, answer: QVW4_WAYS[k][0], key: `qvw4 way ${k} ${i}`, explain: { say: 'They can hear you, and nobody needs to look at a page.', labels: 'A drawing shows how it looks, and labels name the parts.', print: 'Now there is one for everybody. A grown-up can help you type.' }[k], wrong: ks.filter((x) => x !== k).map((x) => [QVW4_WAYS[x][0], { say: 'Saying it', labels: 'One drawing', print: 'A page of typing' }[x], QVW4_WAYWHY[x][k]]) });
+  },
+  // A cover with one thing gone.
+  'qvw4-tell-cover': (rng) => {
+    const t = pick(rng, Object.keys(QVW4_COVERS)); const g = pick(rng, Object.keys(QVW4_BARE)); const say = { notitle: ['The title', 'tells what the book is about'], noart: ['The picture', 'shows what the book is about'], noname: ['The name', 'tells who made the book'] };
+    return qucAsk(rng, { prompt: 'What is missing from this cover?', heard: true, show: qvw4Pic(`cov.${t}.${g}`, 150), answer: say[g][0], key: `qvw4 cover ${t}`, explain: `${say[g][0]} ${say[g][1]}, and this cover has none.`, wrong: Object.keys(say).filter((x) => x !== g).map((x) => [say[x][0], say[x][0], `is there. It ${say[x][1]}.`]) });
+  },
+  // A friend shares: a question that asks for more, or the one the friend answered already.
+  'qvw4-tell-ask': (rng) => {
+    const row = pick(rng, QVW4_MORE); const [t, fact, more, told] = row; const next = rng() < 0.5; const far = pick(rng, QVW4_MORE.filter((x) => x !== row)); const other = far[rng() < 0.5 ? 2 : 3];
+    return qucAsk(rng, { story: `Your friend says, ${fact}.`, prompt: next ? 'Which question should you ask next?' : 'Which question did your friend answer already?', heard: true, answer: next ? more : told, key: `qvw4 more ${t}`, explain: next ? 'Your friend did not say that yet, and it goes with what you heard.' : `Your friend said that ${fact}.`,
+      wrong: [next ? [told, 'That question', 'has its answer already. Listen to your friend again.'] : [more, 'That question', 'asks for something your friend did not say.'], [other, 'That question', `is about ${qucA(far[0])}. Your friend told you about ${qucA(t)}.`]] });
+  },
+});
+// Two answers that could both be fair for one friend's question, so they never stand together.
+export const QVW4_USE_NEAR = [['frog', 'root'], ['rabbit', 'bear'], ['rabbit', 'squirrel'], ['rabbit', 'root'], ['squirrel', 'bear'], ['hen', 'fruit'], ['hen', 'bear'], ['hen', 'rabbit'], ['owl', 'hen'], ['duck', 'hop'], ['duck', 'crab'], ['crab', 'hop'], ['tongue', 'elephant'], ['tongue', 'duck'], ['tongue', 'hop'], ['leaf', 'root'], ['flower', 'fruit'], ['flower', 'root'], ['rabbit', 'crab'], ['fruit', 'root'], ['frog', 'hen'], ['frog', 'rabbit'], ['frog', 'bear'], ['duck', 'elephant'], ['flower', 'hen'], ['rabbit', 'hen'], ['fruit', 'rabbit'], ['fruit', 'bear'], ['frog', 'fruit'], ['root', 'hen'], ['root', 'bear']];
+
 // ---- Needs first, Families alike and different, and Technology at home and school (pass QT, engineer CB). In plain terms: three of
 // kindergarten's community lessons, each a step past the pre-K 4 lesson on the same idea. Every picture they show is a token of one kind,
 // hearth, read here (qtcbRead) and drawn by QTCBHearth in src/ui.jsx: buy.coat is the warm coat, paid.coat the coat with a check mark beside
@@ -73531,6 +73942,7 @@ export function describeChoice(choice, q = null) {
   const serveSaid = qtcaSaid(raw); if (serveSaid) return serveSaid;
   // The tales' animals, places and three pictures (pass QU, engineer A), said by quaSaid.
   const taleSaid = quaSaid(raw); if (taleSaid) return taleSaid;
+  const memoSaid = qvw4Said(raw); if (memoSaid) return memoSaid;   // Grade 1's opinions, letters and finding out (pass QV, engineer W4)
   const sagaSaid = qvs1Said(raw); if (sagaSaid) return sagaSaid;   // Grade 1's stories and books (pass QV, engineer S1)
   // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;

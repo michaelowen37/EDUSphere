@@ -17488,6 +17488,10 @@ export const COLOR_PAGES = {
   'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
+  'what-i-think': ['D556', 'A goat with a cooking pot on its head for a hat trotting down a road into a little town, a duck in an apron waving from a shop door, a cart of apples, a round lamp post and hills behind, drawn as an outline to color'],
+  'thank-you-letter': ['D557', 'A bear in a scarf putting an envelope into a big round mailbox by a garden fence, a kite with a long tail in the sky, a snail on a fence post, sunflowers and a path that leads to a cottage, drawn as an outline to color'],
+  'ask-and-look': ['D562', 'A fox in a checked cap looking at a snail on a leaf through a round magnifying glass, an owl reading a big open book on a branch above, a pond with lily pads and a frog beside them, drawn as an outline to color'],
+  'tell-what-you-found': ['D563', 'A rabbit standing on a tree stump and holding up a big homemade book with a crab on its cover, a duck, a mouse and a hedgehog sitting in the grass to listen, bunting between two trees and a basket of books, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

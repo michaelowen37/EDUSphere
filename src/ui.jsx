@@ -18239,7 +18239,7 @@ function TurnGame({ game, round, onScore = null, demo = false }) {
               </g>
             ))}
             {/* The way turns go (pass MR, round one's picture check): four short arrows on the circle of seats, one in each gap between
-                two friends, all turning clockwise, so the direction shows and no one arrow singles out a friend. Until pass MR one arrow
+                two friends, all turning one way (clockwise, but in grade 1's game either way, q.way, since pass QV), so the direction shows and no one arrow singles out a friend. Until pass MR one arrow
                 curved through the middle from beside Dee's seat to Ben's, and read as "Dee to Ben"; before pass MQ its head sat on Ben. */}
             {[[308, 322], [40, 54], [118, 132], [218, 232]].map(([a, b]) => { const pt = (d) => [100 + 62 * Math.cos((d * Math.PI) / 180), 100 + 62 * Math.sin((d * Math.PI) / 180)]; const [x1, y1] = pt(q.way === -1 ? b : a); const [x2, y2] = pt(q.way === -1 ? a : b);
               return <path key={a} data-turn-way="" d={`M${x1.toFixed(1)} ${y1.toFixed(1)} A62 62 0 0 ${q.way === -1 ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}`} fill="none" stroke={B.green} strokeWidth="2.4" strokeLinecap="round" markerEnd="url(#turn-arrow)" />; })}

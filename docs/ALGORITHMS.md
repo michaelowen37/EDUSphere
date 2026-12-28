@@ -99,13 +99,15 @@ little teaches). Two kinds of educator action can still lock one of the ten less
 **A course that became two (pass QV).** Grade 1's Numbers to 120 is two courses now, Numbers to 120 (`numbers-1`) and Adding and subtracting to 20
 (`adding-1`), and `COURSE_SPLITS` names the pair. What is assigned is still read from the record: a setting written before there were two, which assigns
 the first and says nothing of the second, is read as assigning both, and nothing is written into the record. A setting written since then that leaves the
-second out says so (`without`), so an educator can turn it off and it stays off. Finishing the first opens the second (`coursesToUnlock`). No higher
-grade's course in that subject opens until both are finished, and a course below them opens the first, never the second. Where an educator turned the
-second off, the higher grade does not wait for it.
+second out says so (`without`), so an educator can turn it off and it stays off. Finishing the first opens the second (`coursesToUnlock`). A child
+who finishes a course of that grade waits for both before the next grade's course in that subject opens, and a course below them opens the first, never
+the second. Where an educator turned the second off, the higher grade does not wait for it, and a child in a higher grade already waits for neither.
 
 **The next course (pass QV).** Finishing a course opens its next one, once. The courses of a subject stand in one line (`subjectPath`): grade by grade,
 and inside a grade in the order the screens list them, a second half right after its first. The next one is the first course after the finished one
-that belongs to the same grade and is not on yet, else the first course of the next grade up. If that one is on already, nothing opens. So a child who
+that belongs to the same grade and that the child did not have when the course was finished, else the first course of the next grade up. If that one is
+on already, nothing opens. A course finished by a quick check, or by an educator's mark, opens its next one at the next round, unless a higher grade's
+course in that subject is on by then. So a child who
 comes up through math gets Numbers to 120, then Adding and subtracting to 20, then Shapes, measuring and graphs, then grade 2. Until pass QV a
 finished course was looked at again after every later round, and each round opened one more course. Now passing a finished lesson again opens
 nothing, and a course an educator turned off is not opened again by a round that did not itself finish the course before it.

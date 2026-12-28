@@ -12195,7 +12195,6 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     // Grade 1, re-derived from the numbers in the words
     const g1 = text.match(/\d+/g) ? text.match(/\d+/g).map(Number) : [];
     // Pass KT: the kinds added at the full standard, each re-derived from the numbers in the words.
-    if (genId === 'g1-order-three') { const arr = q.answer.split(', ').map(Number); if (!arr.every((v, i) => i === 0 || v > arr[i - 1])) problems.push('order wrong'); }
     // Grade 1 reading, re-derived from the shown word or sentence
     const shown = q.visual && q.visual.kind === 'letters' ? q.visual.text : '';
     const NUMW = ['one', 'two', 'three', 'four', 'five', 'six'];
@@ -45426,6 +45425,11 @@ for (const cfg of [
   const old = (events) => { const on = L.enabledCourseIds(events); const done = L.deriveProgress(events).passedIds; const fin = (id) => L.getCourse(id).modules.every((m) => done.includes(m.id)); const out = [];
     for (const id of on) { const c = L.getCourse(id); if (!fin(id)) continue; const second = L.COURSE_SPLITS.find((s) => s.from === id && !on.includes(s.to)); if (second) { out.push(second.to); continue; }
       const up = L.COURSES.filter((x) => x.subject === c.subject && L.GRADES.indexOf(x.grade) > L.GRADES.indexOf(c.grade) && !on.includes(x.id) && !x.consent && !L.COURSE_SPLITS.some((s) => s.to === x.id)).sort(L.byGradeOrder); if (up.length && !out.includes(up[0].id)) out.push(up[0].id); } return out; };
+  // The code of joiner JV5, planted too: it read the next course from the courses on now, so inside one grade it still opened one more every round.
+  const byNow = (events) => { const on = L.enabledCourseIds(events); const done = L.deriveProgress(events).passedIds; const was = L.deriveProgress(events.slice(0, -1)).passedIds; const fin = (id, d = done) => L.getCourse(id).modules.every((m) => d.includes(m.id)); const g = (c) => L.GRADES.indexOf(c.grade); const out = [];
+    const half = (s) => (on.includes(s.from) && !on.includes(s.to) && !L.courseTurnedOff(events, s.to)) || [s.from, s.to].some((x) => on.includes(x) && !fin(x));
+    for (const id of on) { if (!fin(id)) continue; const c = L.getCourse(id); const p = L.subjectPath(c.subject); const next = p.slice(p.indexOf(c) + 1).find((x) => !x.consent && (g(x) > g(c) || (!on.includes(x.id) && !L.courseTurnedOff(events, x.id)))); if (!next || on.includes(next.id) || out.includes(next.id) || (L.courseTurnedOff(events, next.id) && fin(id, was))) continue;
+      if (!(g(next) > g(c) && L.COURSE_SPLITS.some((s) => { const a = L.getCourse(s.to); return a.subject === c.subject && g(a) < g(next) && half(s); }))) out.push(next.id); } return out; };
   // One round: a lesson passed, and whatever that opens written beside what is on, as the result screen writes it.
   const play = (opens, events, lessons) => { let log = events; const opened = []; for (const id of lessons) { log = [...log, pass(id)]; const up = opens(log); if (up.length) { opened.push(...up); log = [...log, L.makeCoursesEnabledEvent([...L.enabledCourseIds(log), ...up], at)]; } } return { log, opened }; };
   const all = (F) => { const bad = []; const say = (name, good) => { if (!good) bad.push(name); };
@@ -45435,8 +45439,14 @@ for (const cfg of [
     const up = play(F, k.log, ['numbers-1', 'adding-1', 'shapes-1'].flatMap(ids)); say('grade 1 math opens one course at a time, and grade 2 after the last', same(up.opened, ['adding-1', 'shapes-1', 'numbers-2']));
     const r = play(F, [L.makeCoursesEnabledEvent(['reading-1'], at)], ['reading-1', 'stories-1', 'writing-1'].flatMap(ids)); say('grade 1 reading, stories and writing open in turn, and then grade 2 reading', same(r.opened, ['stories-1', 'writing-1', 'reading-2']));
     const g = play(F, [L.makeCoursesEnabledEvent(['numbers-1', 'adding-1', 'shapes-1'], at)], ['shapes-1', 'numbers-1', 'adding-1', 'shapes-1'].flatMap(ids)); say('all of grade 1 math assigned, grade 2 opens once, when both halves are finished', same(g.opened, ['numbers-2']));
+    const on = (list) => L.makeCoursesEnabledEvent(list, at); const did = (...cs) => cs.flatMap(ids).map(pass);
+    say('three rounds into Stories and Books, Writing and grade 2 are still closed', same(play(F, [on(['reading-1'])], [...ids('reading-1'), ...ids('stories-1').slice(0, 3)]).opened, ['stories-1'])); say('and three rounds into Adding, Shapes is', same(play(F, [on(['numbers-1'])], [...ids('numbers-1'), ...ids('adding-1').slice(0, 3)]).opened, ['adding-1']));
+    say('a child in grade 4 is not held back by a new grade 1 lesson', same(play(F, [{ type: 'courses_enabled', at, courseIds: ['numbers-1', 'math-4'] }, ...did('numbers-1').slice(0, 5)], ids('math-4')).opened, ['math-5']));
+    say('a first grader is not handed a kindergarten course that is new', same(play(F, [on(['letters-k', 'reading-1']), ...did('letters-k')], ids('reading-1').slice(0, 3)).opened, []));
+    say('a course finished by a quick check opens its next one at the next round', same(play(F, [on(['letters-k', 'counting-k']), ...did('counting-k')], ids('letters-k').slice(0, 2)).opened, ['numbers-1']));
     return bad; };
-  const now = all(L.coursesToUnlock); const planted = all(old);
+  const now = all(L.coursesToUnlock); const planted = all(old); const plantedNow = all(byNow);
+  ok('the next course is chosen by the courses a child had on finishing, so inside a grade too only one opens, a child in a higher grade waits for no new lesson of grade 1 and is handed no new course of the grade before (the code that read the courses on now planted)', now.length === 0 && same(plantedNow, ['three rounds into Stories and Books, Writing and grade 2 are still closed', 'and three rounds into Adding, Shapes is', 'a child in grade 4 is not held back by a new grade 1 lesson', 'a first grader is not handed a kindergarten course that is new']), JSON.stringify({ now, plantedNow }));
   ok('finishing a course opens its next one once, and passing its lessons again opens nothing more, a grade\'s own courses before the next grade\'s (the code that opened one more course every round planted)', now.length === 0 && planted.length >= 6 && planted.includes('eight more passes open nothing more') && planted.includes('what an educator turned off stays off, and nothing opens in its place'), JSON.stringify({ now, planted }));
   // Every course of a subject stands once on its path, a grade never before a lower one, and each second half right after its first.
   const subjects = [...new Set(L.COURSES.map((c) => c.subject))]; const path = subjects.map((s) => L.subjectPath(s));

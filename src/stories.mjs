@@ -4046,6 +4046,110 @@ STORIES['ai-ay-ee-ea'] = {
     '[slowly, warmly] Both teams say the name of the letter A. So use A and I inside a word, and A and Y at the end.',
   ],
 };
+// The last line in the tent (pass QV, writer WC). Night is nnn, eye, tuh: five letters and three sounds, the letters I, G and H making one sound, the name of the letter I (the lesson's count).
+// Said letter by letter it is nnn, the igloo sound, guh, huh, tuh. The word night is said by nobody before Diego reads it. Cares: Uncle Rafa is on the porch beside the tent.
+STORIES['oa-ow-igh'] = {
+  about: 'three cousins in a tent with one flashlight, a last word of five letters, and three hands that made one light',
+  more: [{ serial: 'S5291', after: 1, alt: 'The boy reading the last line of a story out loud by the flashlight, his two cousins leaning in' }, { serial: 'S5292', after: 2, alt: 'The three cousins with their faces scrunched up, as if each had said one piece of a sneeze' }, { serial: 'S5293', after: 3, alt: 'Three hands wrapped around one flashlight' }, { serial: 'S5294', after: 5, alt: 'The tent dark and quiet in the yard, the uncle on the porch with one hand up to say good night' }],
+  title: 'The last line in the tent', art: 'S5290', cast: [],
+  alt: 'Three cousins lying on their tummies in a small tent in the yard, all holding one flashlight, their uncle on the porch close by',
+  words: [
+    'Three cousins lay in a tent in the yard, with Uncle Rafa on the porch. They had one flashlight, and all three wanted it, so all three held it.',
+    'Diego read the story aloud, and its last line had two words. The first was good. The second had five letters, and nobody knew it.',
+    'Let us each take a letter, said Diego. He said nnn and the igloo sound, Luz said guh, Paco said huh, and Diego said tuh. It sounded like a sneeze.',
+    'Diego looked at their three hands, wrapped around one flashlight. Three hands make one light, said Diego. What if these three letters make one sound?',
+    'The letter I comes first, so let us say its name, said Diego. All three said it together, like one voice. Nnn, eye, tuh. Night! The last line said good night.',
+    'Just then Uncle Rafa called those same two words from the porch. Good night, Diego called back. With a click, three thumbs pushed one button, and the light went out.',
+    'The letters I, G and H work together, and they make just one sound. Five letters, and only three sounds!',
+  ],
+  audio: [
+    '[softly] Three cousins lay in a tent in the yard, with Uncle Rafa on the porch. They had one flashlight, and all three wanted it, so all three held it.',
+    '[calmly] Diego read the story aloud, and its last line had two words. The first was good. [thoughtful] The second had five letters, and nobody knew it.',
+    '[in a quick, whispery voice] Let us each take a letter, said Diego. [calmly] He said nnn and the igloo sound, Luz said guh, Paco said huh, and Diego said tuh. It sounded like a sneeze.',
+    '[pause] [curious] Diego looked at their three hands, wrapped around one flashlight. [in a quick, whispery voice] Three hands make one light, said Diego. What if these three letters make one sound?',
+    '[in a quick, whispery voice] The letter I comes first, so let us say its name, said Diego. [calmly] All three said it together, like one voice. Nnn, eye, tuh. Night! [delighted] The last line said good night.',
+    '[warmly] Just then Uncle Rafa called those same two words from the porch. [in a quick, whispery voice] Good night, Diego called back. [flashlight clicking] [softly] With a click, three thumbs pushed one button, and the light went out.',
+    '[slowly, warmly] The letters I, G and H work together, and they make just one sound. Five letters, and only three sounds!',
+  ],
+};
+// The longest sound (pass QV, writer WC). The lesson: say ooh and your mouth stays still; say oy, and your mouth moves; ow, as if you bumped your toe, slides too. Held, an oy ends on a
+// long ee and an ow on an ooh, which is the slide. Cares: a game on the porch steps with her uncle; nothing else.
+STORIES['oi-ou'] = {
+  about: 'a porch game of holding one sound as long as you can, and the sound that slipped away like wet soap',
+  more: [{ serial: 'S5296', after: 1, alt: 'The girl holding a sound with her lips pushed out in a small round shape and her face turning pink, her uncle watching her mouth' }, { serial: 'S5297', after: 2, alt: 'The girl with her mouth stretched wide and her eyebrows up, her uncle holding up one finger for his point' }, { serial: 'S5298', after: 3, alt: 'The girl trying again with both hands on her cheeks' }, { serial: 'S5299', after: 5, alt: 'The uncle with his mouth gone small and round and his eyes wide, the girl taking the point with both arms up' }],
+  title: 'The longest sound', art: 'S5295', cast: [],
+  alt: 'A girl and her uncle sitting face to face on the porch steps, playing a game',
+  words: [
+    'On the porch, Uncle Malik and Aisha played the longest sound. One picked a sound, and the other had to hold it without changing it.',
+    'Aisha held mmm until her lips tickled. She held ooh until her face turned pink, and her mouth never moved. Now hold oy, said Uncle Malik.',
+    'Aisha took a huge breath and began. Her oy slid away and turned into a long ee. That is not oy anymore, said Uncle Malik. He took the point.',
+    'Aisha tried again with more air, and again with her hands on her cheeks. Each time the sound slipped away like a wet bar of soap.',
+    'So Aisha said it slowly and felt her own face. My mouth moved, said Aisha. Oy will not stay still, because it slides! Nobody can hold it.',
+    'Your turn, Uncle, said Aisha. Hold ow, as if you bumped your toe. His ow slid into an ooh before he could stop it. Aisha took the point, and soon the whole game.',
+    'Hold ooh, and your mouth stays still. Say oy or ow, and you can feel your mouth move. Some vowel sounds slide!',
+  ],
+  audio: [
+    '[playfully] On the porch, Uncle Malik and Aisha played the longest sound. One picked a sound, and the other had to hold it without changing it.',
+    '[calmly] Aisha held mmm until her lips tickled. She held ooh until her face turned pink, and her mouth never moved. [in a deep, teasing voice] Now hold oy, said Uncle Malik.',
+    '[calmly] Aisha took a huge breath and began. Her oy slid away and turned into a long ee. [in a deep, teasing voice] That is not oy anymore, said Uncle Malik. [calmly] He took the point.',
+    '[determined] Aisha tried again with more air, and again with her hands on her cheeks. Each time the sound slipped away like a wet bar of soap.',
+    '[pause] [curious] So Aisha said it slowly and felt her own face. [in a bright, bouncy voice] My mouth moved, said Aisha. Oy will not stay still, because it slides! Nobody can hold it.',
+    '[in a bright, bouncy voice] Your turn, Uncle, said Aisha. Hold ow, as if you bumped your toe. [delighted] His ow slid into an ooh before he could stop it. Aisha took the point, and soon the whole game.',
+    '[slowly, warmly] Hold ooh, and your mouth stays still. Say oy or ow, and you can feel your mouth move. Some vowel sounds slide!',
+  ],
+};
+// The joke nobody got (pass QV, writer WC). Broom has the vowel sound in moon and foot has the vowel sound in book (the lesson's words); the fix is the lesson's own, try one sound and then
+// the other, and keep the one that makes a word you know. The word broom is said by nobody before Elena reads it right. The joke turns on swept and slept.
+STORIES['oo-ew-aw'] = {
+  about: 'the best joke in a new joke book, told at supper to nobody\'s laughter, and the word with two O\'s that spoiled it',
+  more: [{ serial: 'S5301', after: 2, alt: 'Grandpa cupping one hand behind his ear with a puzzled face, Mom looking at him' }, { serial: 'S5302', after: 3, alt: 'The girl frowning at a word in her joke book with one finger on the page' }, { serial: 'S5303', after: 4, alt: 'Grandpa laughing and wiping his eyes with his napkin, Mom groaning with a hand on her forehead' }, { serial: 'S5304', after: 5, alt: 'The girl reading the next joke from her book without stopping, one finger in the air' }],
+  title: 'The joke nobody got', art: 'S5300', cast: [],
+  alt: 'A girl at the supper table holding up a small joke book, her grandpa putting down his fork and her mom her spoon',
+  words: [
+    'Elena had a new joke book, and she saved the best joke for supper. Grandpa put down his fork, and Mom put down her spoon.',
+    'The joke asked why something was late, and that something was a word with two O\'s. Elena gave them the short sound in book, and the word came out strange.',
+    'Why was the what late? asked Grandpa. Elena read it again, louder, with the very same sound. Mom looked at Grandpa, and nobody laughed at all.',
+    'Elena frowned at the word. Two O\'s can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Broom!',
+    'Why was the broom late? asked Elena. It overswept! Mom groaned, and Grandpa laughed until he wiped his eyes with his napkin.',
+    'The next joke had a foot in it, and the moon sound made it come out wrong. Elena did not even stop. She tried the sound in book, and the joke went on.',
+    'One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.',
+  ],
+  audio: [
+    '[cheerfully] Elena had a new joke book, and she saved the best joke for supper. Grandpa put down his fork, and Mom put down her spoon.',
+    '[calmly] The joke asked why something was late, and that something was a word with two O\'s. Elena gave them the short sound in book, and the word came out strange.',
+    '[in a slow, crackly voice] Why was the what late? asked Grandpa. [calmly] Elena read it again, louder, with the very same sound. Mom looked at Grandpa, and nobody laughed at all.',
+    '[pause] [thoughtful] Elena frowned at the word. [in a bright, giggly voice] Two O\'s can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Broom!',
+    '[in a bright, giggly voice] Why was the broom late? asked Elena. It overswept! [laughing] [calmly] Mom groaned, and Grandpa laughed until he wiped his eyes with his napkin.',
+    '[playfully] The next joke had a foot in it, and the moon sound made it come out wrong. Elena did not even stop. She tried the sound in book, and the joke went on.',
+    '[slowly, warmly] One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.',
+  ],
+};
+// The Great Ravi (pass QV, writer WC). Cat with the letter r after its vowel says cart, and the apple sound is gone; bid turns into bird and chip into chirp (the lesson's lines). The
+// new sound is written as the vowel sound in car, the lesson's name for it. Cares: a show in the living room; the cat and the cart are toys.
+STORIES['r-changes-it'] = {
+  about: 'a magic show with one trick, a cat that would not turn into a cart, and the letter that was the boss',
+  more: [{ serial: 'S5306', after: 1, alt: 'The boy holding up one card and sliding a smaller card into it, his grandma and his sister clapping on the couch' }, { serial: 'S5307', after: 2, alt: 'His sister giggling behind her hand, the boy staring at his card with his mouth open' }, { serial: 'S5308', after: 3, alt: 'The boy tapping the card with his wand and frowning' }, { serial: 'S5309', after: 5, alt: 'A toy cart rolling across the rug with a toy cat riding in it, the boy bowing and his grandma and his sister clapping' }],
+  title: 'The Great Ravi', art: 'S5305', cast: [],
+  alt: 'A boy in a paper top hat and a red cape bowing in front of a couch where his grandma and his big sister sit',
+  words: [
+    'The Great Ravi wore a paper top hat, and his show had one trick. He would turn a cat into a cart with one letter.',
+    'Grandma and his sister Anu clapped before he began. Ravi held up a card that said cat, and he slid the letter r in after the vowel.',
+    'Behold, said Ravi, and he read the word. Cuh, the apple sound, rrr, tuh. It came out bumpy, like a cat with a growl stuck in it. Anu giggled behind her hand.',
+    'Ravi tried it faster, and it was still no word. Tapping the card with his wand did not help.',
+    'Ravi said cart to himself and listened for the apple sound. It is gone, said Ravi. The letter r is the boss, and it changed the vowel! Cuh, the vowel sound in car, tuh. Cart!',
+    'Ravi turned a bid into a bird and a chip into a chirp. For his last trick, he rolled out a toy cart with his toy cat inside.',
+    'When the letter r stands right after a vowel, the letter r is the boss. The two letters make a new sound together.',
+  ],
+  audio: [
+    '[cheerfully] The Great Ravi wore a paper top hat, and his show had one trick. He would turn a cat into a cart with one letter.',
+    '[calmly] Grandma and his sister Anu clapped before he began. Ravi held up a card that said cat, and he slid the letter r in after the vowel.',
+    '[in a big, showy voice] Behold, said Ravi, and he read the word. Cuh, the apple sound, rrr, tuh. [calmly] It came out bumpy, like a cat with a growl stuck in it. Anu giggled behind her hand.',
+    '[calmly] Ravi tried it faster, and it was still no word. Tapping the card with his wand did not help.',
+    '[pause] [curious] Ravi said cart to himself and listened for the apple sound. [in a big, showy voice] It is gone, said Ravi. The letter r is the boss, and it changed the vowel! Cuh, the vowel sound in car, tuh. Cart!',
+    '[delighted] Ravi turned a bid into a bird and a chip into a chirp. For his last trick, he rolled out a toy cart with his toy cat inside.',
+    '[slowly, warmly] When the letter r stands right after a vowel, the letter r is the boss. The two letters make a new sound together.',
+  ],
+};
 STORIES['read-the-word'] = {
   about: 'three letters on a box, and the word that came out when they were pushed together',
   more: [{ serial: 'S336', after: 0, alt: 'The box with M A P on its side' }, { serial: 'S1640', after: 2, alt: 'Dad tapping the M, saying mmm' }, { serial: 'S1641', after: 3, alt: 'The finger sliding from M to A to P' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],

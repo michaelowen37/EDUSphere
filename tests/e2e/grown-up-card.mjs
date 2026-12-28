@@ -224,7 +224,10 @@ for (const theme of ['light', 'dark']) {
     // After Ready a hiding kind shows its picture and its question alone, with no setup line.
     // (The sign word kind prints its setup after Ready, since round one's code read in pass NH: its words name no letter and point at the sign.)
     if (card.hides && (!s.picture === !!q.visual || (s.setup === null ? null : flat(s.setup)) !== (want.story ? flat(want.story) : null))) faults.alone.push({ where, step: 'after Ready', picture: s.picture, setup: s.setup });
-    if (added.some((x) => !own.includes(x) && words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
+    // Since pass QV: a word of the question's own printed line that the answer does not say ("Tap what you hear." and the card's "This gift is for
+    // you.") is the question itself, and tells nothing; a word the answer says is still caught wherever it prints.
+    const line = words(q.printed || '').filter((x) => !words(q.answer).includes(x));
+    if (added.some((x) => !own.includes(x) && !line.includes(x) && words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
     if (card.sounds && (s.choices.some((c, i) => c.number !== String(i + 1) || c.face !== String(i + 1)) || s.choices.some((c) => card.sounds.includes(c.face)))) faults.numbers.push({ where, faces: s.choices.map((c) => c.face) });
     if (card.sounds && new Set(s.numberTops).size !== 1) faults.row.push({ where, tops: s.numberTops });
     if (s.focused !== `choice:${q.choices[0]}`) faults.focus.push({ where, step: 'after Ready', focused: s.focused });

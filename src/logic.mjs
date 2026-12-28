@@ -7408,8 +7408,8 @@ function SPEECH1_MODULES() { return [
         { say: 'Archibald wants to draw what you drew, and he cannot see your paper. All he has is your words. Will your words be enough?', show: { kind: 'studio', show: 'kid.c.think' } },
         { say: 'Draw a square. Draw a circle on top of the square. Draw a triangle under the square. Which picture do the steps make? This one!', show: { kind: 'studio', show: 'heap.cst' } },
         { say: 'Now trade two little words. Draw a circle under the square, and a triangle on top of it. Look, a new picture! Little words can move things.', show: { kind: 'studio', show: 'heap.cst+heap.tsc' } },
-        { say: 'Here are two hats, a red one and a blue one. Thandiwe says, put the red hat right there. What does Archibald still need to know? Where to put it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'hat' }] } },
-        { say: 'Then Thandiwe says, put the hat on the chair. Now he knows where to put it. Does he know which one to take? No! There are two.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
+        { say: 'Here are two hats, a red one and a blue one. Thandiwe says, put the red hat right there. What does Archibald still need to know? Where to put it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat~red' }, { kind: 'icon', name: 'hat' }] } },
+        { say: 'Then Thandiwe says, put the hat on the chair. Now he knows where to put it. Does he know which one to take? No! There are two.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat~red' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
         { say: 'Put the red hat on the chair, says Thandiwe. Which one, and where. Nothing is missing, so off goes Archibald!', show: { kind: 'studio', show: 'kid.h.talk+kid.c.stand' } },
         { say: 'Sometimes a step gets lost. Lisandro says, wet your hands, and rub on the soap. Then dry them with a towel. Oh, no! Now the towel is full of bubbles.', show: { kind: 'icon', name: 'soap' } },
         { say: 'Which step did Lisandro leave out? Wash off the soap. What went wrong tells you what was missing.', show: { kind: 'studio', show: 'kid.l.think' } },
@@ -7448,7 +7448,7 @@ function SPEECH1_MODULES() { return [
         { say: 'I would pick the museum, because it has a real dinosaur bone. That one is kind, and it gives a reason.', show: { kind: 'icon', name: 'dinosaur' } },
         { say: 'That is a silly trip, because sand is itchy. It has a reason, and it could hurt Florentina\'s feelings. I just do not agree. That one is kind, and gives no reason.', show: { kind: 'studio', show: 'kid.f.stand' } },
         { say: 'You can change your mind, too. I did not think of that, says Florentina. Those are six very smart words!', show: { kind: 'studio', show: 'kid.f.think' } },
-        { say: 'Here is a rule a class can agree on. Thandiwe, Ozias and Jedidiah each start with three chips. Each time you talk, one of your chips goes in the cup.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.2.down+chips.j.1.down' } },
+        { say: 'Here is a rule a class can agree on. Thandiwe, Ozias and Jedidiah each start with three chips. Each time you talk, one of your chips goes in the cup.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.3.down+chips.j.3.down' } },
         { say: 'Who should talk next? Look for a hand that is up. Thandiwe, Ozias and Jedidiah all have one up. Thandiwe has the most chips left, so she has talked the least. It is her turn!', show: { kind: 'studio', show: 'chips.h.3.up+chips.o.2.up+chips.j.1.up' } },
         { say: 'What if Thandiwe\'s hand is down? She has the most chips, and she may still be thinking. Then the next turn is for Ozias, because his hand is up.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.2.up' } },
         { say: 'While you talk, look at your friends, because they show you what will help. At the back of the room, they lean in to hear. Talk louder! They look puzzled. Slow down, and stop after each idea.', show: { kind: 'studio', show: 'spot.room' } },
@@ -7523,7 +7523,7 @@ function STORIES1_MODULES() { return [
         { say: 'Monique\'s kitten hid under the porch. That is the problem. A story has a problem, and near the end, somebody fixes it.', show: { kind: 'saga', show: 'at.kitten.hid' } },
         { say: 'But look at what comes in the middle! She called it in a big, loud voice, and it went farther back. What did that try do to the problem? It got bigger.', show: { kind: 'saga', show: 'at.kitten.back' } },
         { say: 'Was that try no good at all? It showed her something. What did she find out from that try? Loud sounds scare the kitten.', show: { kind: 'saga', show: 'at.kitten.back' } },
-        { say: 'What is a good next try? Be quiet and wait. That one uses what she found out. Call it even louder, and you do the same thing over again.', show: { kind: 'saga', show: 'at.kitten.half' } },
+        { say: 'What is a good next try? Be quiet and wait. That one uses what she found out. Call it even louder, and you do the same thing over again.', show: { kind: 'saga', show: 'at.kitten.back' } },
         { say: 'She sat very still, and it came halfway out. So sitting still helps! It is not fixed yet, but it is a little better, so the problem got smaller.', show: { kind: 'saga', show: 'at.kitten.half' } },
         { say: 'She put down a dish of fish, and the kitten came all the way out. Now it is fixed!', show: { kind: 'saga', show: 'at.kitten.out' } },
         { say: 'Let\'s make the problem a ball. The loud voice made it a bigger ball. When she sat still, it was a smaller ball. The star is where she fixed it.', show: { kind: 'saga', show: 'row.m.b.s' } },
@@ -7807,7 +7807,7 @@ function STORIES1_MODULES() { return [
         { say: 'The topic is what a story is about, in just a few words. For the coat, the topic is rushing. The lesson is an idea you can use, too. Slow down to get it right.', show: { kind: 'saga', show: 'at.coat.crooked' } },
         { say: 'Dominic started again, one button at a time. Is that the topic, the lesson, or what happened? It is what happened. It is only in this story.', show: { kind: 'saga', show: 'at.coat.crooked' } },
         { say: 'Now change it. This time, it is a red sweater with six buttons, and it all happens in the snow. Does it still teach us to slow down? Yes! Those are small things.', show: { kind: 'saga', show: 'at.coat.crooked' } },
-        { say: 'Change it again. This time, Dominic goes fast, and every button is right. Does it still teach us to slow down? No. What happens makes the lesson.', show: { kind: 'saga', show: 'at.coat.crooked' } },
+        { say: 'Change it again. This time, Dominic goes fast, and every button is right. Does it still teach us to slow down? No. What happens makes the lesson.', show: { kind: 'saga', show: 'at.coat.even' } },
         { say: 'Which story teaches the same thing? Ant put away food before the winter came. Monique packed an umbrella before the rain came. They both teach this. Get ready before you need it.', show: { kind: 'icon', name: 'ant' } },
         { say: 'Dog tried to get a second bone and lost his own. That is about wanting more, and it teaches this. Be happy with what you have.', show: { kind: 'icon', name: 'bone' } },
         { say: 'Raymond thought the loud dog was mean, and it was a sweet old dog. That is about meeting somebody new, and it teaches this. Get to know people first.', show: { kind: 'icon', name: 'dog' } },
@@ -7916,7 +7916,7 @@ function STORIES1_MODULES() { return [
         { say: 'Some words are for a character to say. Good morning, Cow! What do we do with these words? Say them. The actor says them out loud.', show: { kind: 'icon', name: 'cow' } },
         { say: 'Some words tell an actor what to do. The script says, Santino waves a hat. What do we do with these words? Do them. The actor waves, and nobody reads that part out loud.', show: { kind: 'yarn', show: 'script' } },
         { say: 'And some words tell what goes on the stage. A red barn and some hay. What do we do with these words? Put them on the stage. They are part of the setting.', show: { kind: 'yarn', show: 's.farm.day' } },
-        { say: 'Now, how do you say a line? The baby is asleep. Shanice says, Come here. How should she say it? In a whisper.', show: { kind: 'icon', name: 'baby' } },
+        { say: 'Now, how do you say a line? The baby is asleep. Shanice says, Come here. How should she say it? In a whisper.', show: { kind: 'icon', name: 'baby~asleep' } },
         { say: 'This time, the puppy is far across the field. Shanice says, Come here. How should she say it? In a big, loud voice! The words are the same, and what is going on is not.', show: { kind: 'icon', name: 'puppy' } },
         { say: 'Good actors can use a slow, sad voice, a sleepy voice, a shaky, scared voice, and even a laugh. Try it. Oh, no! My ice cream fell. Oh, no! A giant is on the stairs.', show: { kind: 'yarn', show: 'cast.2' } },
         { say: 'Snow is falling. A story says, Armando was cold. In a play, nobody tells us that. How can the actor show it? Rub both arms and say, Brrr! Now everybody can see it.', show: { kind: 'icon', name: 'snow' } },
@@ -7979,9 +7979,9 @@ function STORIES1_MODULES() { return [
       example: { kind: 'folio', show: 'sign.park', caption: 'Please walk around the grass. New seeds are growing there.', another: ['Find a sign near your home. Does it tell you why?', 'Think of a rule at school. What reason fits it?', 'When somebody says, you should, you can ask, why?'] },
       pictures: [{ serial: 'P527', step: 3, alt: 'A girl of about six with fair skin, freckles and short curly red hair in a green sweater, standing by a patch of bare soil with tiny green sprouts, holding a blank wooden sign on a stick and thinking' }],
       script: [
-        { say: 'Look at this bike wheel. Somebody wrote this. Please put your bike in the bike rack. What does the writer want from you? To do something! The word please is a clue.', show: { kind: 'icon', name: 'wheel' } },
-        { say: 'Writers want other things, too. Bikes are so much better than cars! This one wants you to think something. A bike has two wheels. That one helps you learn something true.', show: { kind: 'icon', name: 'wheel' } },
-        { say: 'And here is one more about a bike. The little bike rolled away on one wheel and joined the circus. That writer just wants you to enjoy a story.', show: { kind: 'icon', name: 'wheel' } },
+        { say: 'Look at this bike wheel. Somebody wrote this. Please put your bike in the bike rack. What does the writer want from you? To do something! The word please is a clue.', show: { kind: 'icon', name: 'wheel~bike' } },
+        { say: 'Writers want other things, too. Bikes are so much better than cars! This one wants you to think something. A bike has two wheels. That one helps you learn something true.', show: { kind: 'icon', name: 'bike~red' } },
+        { say: 'And here is one more about a bike. The little bike rolled away on one wheel and joined the circus. That writer just wants you to enjoy a story.', show: { kind: 'icon', name: 'wheel~bike' } },
         { say: 'Here is a sign at the park. Please walk around the grass. Would you do it? You might ask, why?', show: { kind: 'folio', show: 'sign.park' } },
         { say: 'Which reason fits? New seeds are growing there. Yes! Feet could squash them, so that tells you why the park asks.', show: { kind: 'folio', show: 'sign.park' } },
         { say: 'What about this? One of the swings is broken. It is true, but it does not tell why to walk around the grass. It is a reason for some other sign.', show: { kind: 'icon', name: 'swing' } },
@@ -7990,7 +7990,7 @@ function STORIES1_MODULES() { return [
         { say: 'Two writers can want two different things. The first writer says, our class should get a fish. The second writer says, our class should get a puppy.', show: { kind: 'icon', name: 'fish' } },
         { say: 'Now hear this. A puppy is soft to pet. Who does that help? The second writer!', show: { kind: 'icon', name: 'puppy' } },
         { say: 'And a fish is quiet all day. That helps the first writer. Both of them have a good reason, so you get to think about it and pick.', show: { kind: 'icon', name: 'fish' } },
-        { say: 'Our class has a green door. Who does that help? Neither one! It is true, and it is no reason for a fish or for a puppy.', show: { kind: 'icon', name: 'door' } },
+        { say: 'Our class has a green door. Who does that help? Neither one! It is true, and it is no reason for a fish or for a puppy.', show: { kind: 'icon', name: 'door~green' } },
         { say: 'Here is something funny about reasons. They can run out! A sign at the museum says, please do not lean on the wall. The paint is wet.', show: { kind: 'folio', show: 'sign.museum' } },
         { say: 'Now the paint is dry. Is the reason still true? No! So the museum can take the sign down.', show: { kind: 'folio', show: 'sign.museum' } },
         { say: 'What if there is a new lamp, and the paint is still wet? Is the reason still true? Yes. A lamp does not dry the wall.', show: { kind: 'icon', name: 'lamp' } },
@@ -21738,7 +21738,7 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Esteban counts his jumps, one hundred seventeen, one hundred eighteen, one hundred nineteen. What comes next? One hundred twenty!', show: { kind: 'hundred', rows: [12], marks: [117, 118, 119, 120] } },
         { say: 'Now count back. Each number is one less. One hundred four, one hundred three, one hundred two. What comes next, going back? One hundred one.', show: { kind: 'hundred', rows: [11], marks: [101, 102, 103, 104] } },
         { say: 'What comes right before one hundred ten? It ends in zero, so the number before it ends in nine. One hundred nine!', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
-        { say: 'Count back past one hundred. One hundred two, one hundred one, one hundred, ninety-nine, ninety-eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 99, 100, 101, 102] } },
+        { say: 'Count back past one hundred. One hundred two, one hundred one, one hundred, ninety-nine, and ninety-eight.', show: { kind: 'hundred', rows: [10, 11], marks: [98, 99, 100, 101, 102] } },
         { say: 'Esteban counts one hundred seven, one hundred eight, one hundred ten. Which number did he skip? He skipped one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [107, 108, 110] } },
         { say: 'This row lost its numbers, all but one hundred thirteen. Which number goes where the question mark is? Count on. One hundred fourteen, one hundred fifteen, one hundred sixteen!', show: { kind: 'hundred', rows: [12], only: [113], hide: 116 } },
         { say: 'Sometimes you count back to find it. One hundred eight, one hundred seven, one hundred six, one hundred five. The question mark is one hundred five.', show: { kind: 'hundred', rows: [11], only: [108], hide: 105 } },
@@ -22210,7 +22210,7 @@ function GRADE1_ADDING_MODULES() { return [
         { say: 'Taking away can sit on a side too. Is 7 = 8 − 1 true? Take one block off the 8, and 7 are left. Both sides are the same, so it is true.', show: { kind: 'bundle', show: 'tip.7.8m1' } },
         { say: 'What about 6 = 6? There is nothing to add and nothing to take away. It is still true, because 6 is the same as 6!', show: { kind: 'bundle', show: 'tip.6.6' } },
         { say: 'Which one is the same as 6, 10 − 4 or 6 + 4? It is 10 − 4. Do not pick 6 + 4 just because you see a 6. That is 10.', show: { kind: 'bundle', show: 'tip.6.10m4' } },
-        { say: 'Two bricks hold this balance still. Then they come out! Which side goes down? 6 + 2 is 8, and 5 + 4 is 9. So the 5 + 4 side goes down.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'tip.6p2.5p4.held' }, b: { kind: 'bundle', show: 'tip.6p2.5p4' } } },
+        { say: 'Two bricks hold this balance still. Then they come out! Which side goes down? 6 + 2 is 8, and 5 + 4 is 9. So the 5 + 4 side goes down.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'tip.6p2.5p4.held', scale: 0.9 }, b: { kind: 'bundle', show: 'tip.6p2.5p4', scale: 0.9 } } },
         { say: 'Jovan writes 5 + 2 = 7 + 1. Why is it not true? One side is 7 and the other is 8. Jovan wrote the 7 for 5 + 2, and then kept on going.', show: { kind: 'bundle', show: 'tip.5p2.7p1' } },
         { say: 'How can you make this balance level? One side has 7, and the other side has 5. You can put 2 on the light side, or take 2 off the heavy side.', show: { kind: 'bundle', show: 'tip.4p3.5' } },
         { say: 'Which one is true, 3 + 5 = 8 + 1 or 3 + 5 = 6 + 2? Check both sides each time. 3 + 5 is 8. 8 + 1 is 9, and 6 + 2 is 8. So 3 + 5 = 6 + 2 is true.', show: { kind: 'pair', stack: true, a: { kind: 'letters', text: '3 + 5 = 8 + 1' }, b: { kind: 'letters', text: '3 + 5 = 6 + 2' } } },
@@ -22904,7 +22904,7 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'How many children answered? One mark is one child, so count both rows. Six for the ball and four for the block is ten, so ten children answered.', show: { kind: 'chart', show: 't.ball6.block4' } },
         { say: 'Baraka asks each girl and boy one question. Do you pick the ball or the teddy bear? Here are the answers as they came in. Ball, teddy bear, ball, ball. It is hard to see how many picked each one.', show: { kind: 'chart', show: 'a.ball.teddy.ball.ball' } },
         { say: 'So he sorts them in a T-chart. Its lines make a big letter T, with one side for each answer. The ball side gets three marks, and the teddy bear side gets one.', show: { kind: 'chart', show: 'tt.ball3.teddy1' } },
-        { say: 'Which T-chart shows his answers? The first one, with three for the ball. The other one has the ball marks and the teddy bear marks turned around.', show: { kind: 'pair', a: { kind: 'chart', show: 'tt.ball3.teddy1', size: 130 }, b: { kind: 'chart', show: 'tt.ball1.teddy3', size: 130 } } },
+        { say: 'Which T-chart shows his answers? The first one, with three for the ball. The other one has the ball marks and the teddy bear marks turned around.', show: { kind: 'pair', a: { kind: 'chart', show: 'tt.ball3.teddy1', size: 164 }, b: { kind: 'chart', show: 'tt.ball1.teddy3', size: 164 } } },
         { say: 'Now check a chart. Seven children answered. Count the apple marks and the banana marks, and there are six. Six is fewer than seven. What happened? One answer was missed.', show: { kind: 'chart', show: 'tt.apple4.banana2' } },
         { say: 'Five children answered this time, and there are six marks, four for the apple and two for the banana. That is more marks than children. What happened? One child was counted two times. With just as many marks as children, every answer is there.', show: { kind: 'chart', show: 'tt.apple4.banana2' } },
         { say: 'Your turn. With a grown-up, make a T-chart on paper. Ask some people if they like apples or bananas more, and make one mark for each answer. Then count the people, and check your marks.', show: { kind: 'chart', show: 'tt.apple5.banana6' } },
@@ -22935,9 +22935,9 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'How many more children picked the ball than the block? The ball bar stops at the 6, and the block bar stops at the 4. The ball bar goes two steps past it, so two more.', show: { kind: 'chart', show: 'b.ball6.block4' } },
         { say: 'How many fewer children picked the banana than the apple? The banana bar stops at the 1, and the apple bar stops at the 4. That is three steps, so three fewer.', show: { kind: 'chart', show: 'b.apple4.banana1' } },
         { say: 'Bars can lie down too. Which fruit did the most children pick? The watermelon, because its bar is the longest. It stops at the 7. The apple bar stops at the 5, and the banana bar stops at the 2.', show: { kind: 'chart', show: 'bl.apple5.banana2.watermelon7' } },
-        { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 120 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 120 } } },
+        { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 150 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 150 } } },
         { say: 'How many children answered in all? Each child gave one answer, so put all the bars together. Start with the longest bar, and count on. Five for dogs, and three more for birds is eight, and two more for fish is ten.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
-        { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }] }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 104 } } },
+        { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }], short: true }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 134 } } },
         { say: 'Which question can this graph answer? How many children like dogs best? Yes. How many children picked the ball? No, this graph is about pets. How old are the dogs? No. The bars show only how many children gave each answer, not how old, how big or who.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
         { say: 'Your turn. With a grown-up, count the spoons and the cups on your table. Build two towers, with one block for each thing. Which tower is taller, and how many more blocks does it have?', show: { kind: 'chart', show: 'b.ball3.block5', size: 130 } },
       ],
@@ -23861,7 +23861,7 @@ function GRADE1_READING_MODULES() { return [
         { say: 'The duck can swim. The cat can nap. The frog can sing. A cup, a sock and a kite cannot do any of that!', show: { kind: 'jot', show: 'do.duck.swim+do.cat.sleep+do.frog.sing' } },
         { say: 'Some sentences tell you what to do. This one says, Tap the cat that is not on the log. Watch for the word not! It turns the whole thing around, so tap the cat in the box.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Tap the cat that is not on the log.' }, b: { kind: 'jot', show: 'at.cat.on.log+at.cat.in.box' } } },
         { say: 'Your turn. Read this, and see it in your mind.', show: { kind: 'print', text: 'The dog is next to the log.' } },
-        { say: 'Did you see a dog next to a log? Now say one whole sentence about your day to a grown-up. Who is it about, and what did they do?', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.dog.by.log' }, b: { kind: 'print', text: 'The dog is next to the log.' } } },
+        { say: 'Did you see a dog next to a log? Now say one whole sentence about your day to a grown-up. Who is it about, and what did they do?', show: { kind: 'pair', stack: true, a: { kind: 'jot', show: 'at.dog.by.log', size: 150 }, b: { kind: 'print', text: 'The dog is next to the log.' } } },
       ],
     },
     sources: ['Aligned with Texas TEKS 1.2B.i in part (decoding words in isolation and in context by applying common letter sound correspondences; this lesson teaches decoding words in context, in a sentence, and leaves out decoding them in isolation), and Common Core RF.1.1.a (recognize the distinguishing features of a sentence (e.g., first word, capitalization, ending punctuation)) and RF.1.4.a (read grade-level text with purpose and understanding).'],
@@ -62233,7 +62233,7 @@ export function qve9Draw(tok) {
 const QVE9_NAME = { cube: 'cube', box: 'rectangular prism', prism: 'triangular prism', cylinder: 'cylinder', cone: 'cone', sphere: 'sphere', cut: 'cube with one corner cut off' };
 const QVE9_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];   // thirteen is the most cubes that show in any box below
 const qve9Many = (n, one) => `${QVE9_NUM[n]} ${one}${n === 1 ? '' : one === 'rhombus' ? 'es' : 's'}`; const qve9AnyLook = (rng, s) => pick(rng, Object.keys(QVE9_SOLIDS[s])); const qve9C = (s) => `blox:${s}`; const qve9Hue = (rng) => pick(rng, Object.keys(QVE9_HUES));
-const qve9Ask = (rng, o) => { const q = qve3Ask(rng, { ...o, show: null }); return { ...q, visual: o.show ? { kind: 'blox', show: o.show } : null }; };
+const qve9Ask = (rng, o) => { const q = qve3Ask(rng, { ...o, show: null }); return { ...q, visual: o.show ? { kind: 'blox', show: o.show, ...(o.scale ? { scale: o.scale } : null) } : null }; };
 const qve9And = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 // The flat faces of a solid in words, from its own points: two triangle faces and three rectangle faces.
 const qve9FaceWords = (s, l) => { const { kinds, curved } = qve9Facts(s, l); const xs = QVE9_FACE.filter((k) => kinds[k]).map((k) => qve9Many(kinds[k], `${k} face`)); return `${xs.length ? qve9And(xs) : 'no flat faces'}${curved && xs.length ? ' and a curved side' : ''}`; };
@@ -62294,7 +62294,7 @@ Object.assign(GENERATORS, {
   // Clay that is painted, turned, stretched or cut: is it the same solid still?
   'qve9-clay': (rng) => {
     const s = pick(rng, QVE9_KINDS6); const fresh = rng() < 0.5; const isNew = (c) => QVE9_FRESH[s].includes(c); const usable = Object.keys(QVE9_CLAY).filter((c) => isNew(c) || ['paint', 'turn', 'big', 'small', 'taller'].includes(c)); const right = pick(rng, usable.filter((c) => isNew(c) === fresh)); const wrong = shuffle(rng, usable.filter((c) => isNew(c) !== fresh)).filter((c, i, a) => !(c === 'small' && a.includes('big'))).slice(0, 2); const T = (c) => QVE9_CLAY[c][0];
-    return qve9Ask(rng, { story: `This ${QVE9_NAME[s]} is made of clay.`, prompt: fresh ? 'Which change makes it a new solid?' : `Which change leaves it a ${QVE9_NAME[s]}?`, show: `o.${s}.${pick(rng, Object.keys(QVE9_SOLIDS[s]).filter((x) => !['small', 'lying', 'down'].includes(x)))}.${qve9Hue(rng)}`, answer: T(right), key: `qve9 clay ${s}`, wrong: wrong.map((c) => [T(c), 'That', qve9ClayWhy(s, c)]), explain: `${T(right)}. That ${qve9ClayWhy(s, right)}` });
+    return qve9Ask(rng, { story: `This ${QVE9_NAME[s]} is made of clay.`, prompt: fresh ? 'Which change makes it a new solid?' : `Which change leaves it a ${QVE9_NAME[s]}?`, show: `o.${s}.${pick(rng, Object.keys(QVE9_SOLIDS[s]).filter((x) => !['small', 'lying', 'down'].includes(x)))}.${qve9Hue(rng)}`, scale: 0.88, answer: T(right), key: `qve9 clay ${s}`, wrong: wrong.map((c) => [T(c), 'That', qve9ClayWhy(s, c)]), explain: `${T(right)}. That ${qve9ClayWhy(s, right)}` });
   },
   // A cube is a rectangular prism too, but most rectangular prisms are not cubes.
   'qve9-is': (rng) => {
@@ -62646,7 +62646,7 @@ export function qve10Scene(token) { const p = qve10Read(token); if (!p) return n
   if (p.kind === 'a') { const per = p.list.length > 5 ? 4 : p.list.length; return { ...p, w: per * 46 + 8, h: Math.ceil(p.list.length / per) * 46 + 8, items: p.list.map((icon, i) => ({ icon, x: 6 + (i % per) * 46, y: 6 + Math.floor(i / per) * 46 })) }; }
   if (p.kind === 't') return { ...p, w: 206, h: p.rows.length * 40 + 6, rows: p.rows.map((r, i) => ({ ...r, y: 4 + i * 40, marks: qve10Marks(r, 56, 11 + i * 40) })) };
   if (p.kind === 'tt') { const deep = Math.max(...p.rows.map((r) => (r.n > 5 ? 2 : 1))); return { ...p, w: 132, h: 48 + deep * 34, rows: p.rows.map((r, i) => { const x = i * 66 + 20; const first = Math.min(r.n, 5); return { ...r, x: i * 66 + 15, marks: [...qve10Marks({ ...r, n: first }, x, 48), ...qve10Marks({ ...r, n: r.n - first }, x, 82)] }; }) }; }
-  const top = Math.max(6, ...p.rows.map((r) => r.n)); const step = top > 6 ? 13 : 16; const long = top * step;
+  const top = Math.max(6, ...p.rows.map((r) => r.n)); const step = top > 6 ? 14 : 16; const long = top * step;
   if (p.kind === 'b') { const base = 8 + long; return { ...p, w: 26 + p.rows.length * 36 + 6, h: base + 36, top, step, base, left: 26, rows: p.rows.map((r, i) => ({ ...r, x: 26 + 8 + i * 36, long: r.n * step })) }; }
   const across = 22; return { ...p, w: 42 + top * across + 12, h: p.rows.length * 36 + 26, top, step: across, base: p.rows.length * 36 + 4, left: 42, rows: p.rows.map((r, i) => ({ ...r, y: 8 + i * 36, long: r.n * across })) }; }
 // A tile's token (chart:t.dog12), or null.
@@ -62805,10 +62805,11 @@ Object.assign(GENERATORS, {
 // Every question here is one some bar graph answers, or one that no graph of answers can, so the graph itself has to be read: what are its bars about?
   // About two in three offer three good questions, one on what this graph shows and one on each of the other two things children were asked (pass QV,
   // joiner JV4: until then only one of the three was a question for a graph at all, so a child who never looked was always right).
+  // Its bars lie down, as a line of the lesson shows (pass QV, the screen read): standing, the graph had to be so small over three long answers that its numbers could not be read.
   'qve10-can-answer': (rng) => { const { s, icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const good = (set) => { const i = pick(rng, QVE10_ICONS[set]); return rng() < 0.7 ? [`How many children ${qve10Say(i)}?`, i] : [QVE10_SETS[set].which, null]; };
     const [answer, icon] = good(s); const [x, y] = shuffle(rng, Object.keys(QVE10_ICONS).filter((o) => o !== s)); const off = (set) => { const [ask, i] = good(set); const it = i ? qve10Say(i).replace(/^(?:like|picked) | best$/g, '') : QVE10_ABOUT[set]; return [ask, { name: 'That one', why: `asks about ${it}, and no bar on this graph is for ${it}.` }]; };
     const never = pick(rng, Object.keys(QVE10_CANNOT[s])); const wrong = [off(x), rng() < 0.65 ? off(y) : [never, { name: 'That one', why: QVE10_CANNOT[s][never] }]];
-    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 108, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
+    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c).replace(/^b\./, 'bl.'), size: 135, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
 });
 
 // Very First Steps (pass LN): three sizes for Big and Little, the way the three bears' bowls come in three, and a color
@@ -63703,7 +63704,7 @@ export function qve6Scene(show) { const r = qve6Read(show); if (!r) return null;
     if (r.op === 'blank') out.blanks.push({ x1: 120, y1: 56, x2: 160, y2: 56 }); else sign(r.op, 140, 38, 1); return out; }
   const cols = r.nums.some((n) => n >= 100) ? ['hundreds', 'tens', 'ones'] : ['tens', 'ones']; const X = (c) => 44 + cols.indexOf(c) * 62; out.w = 26 + cols.length * 62; out.h = 50 + r.nums.length * 54;
   for (const c of cols) out.heads.push({ place: c, x: X(c), y: 24 });
-  r.nums.forEach((n, i) => { const d = String(n); [...d].forEach((t, k) => out.texts.push({ x: X(['hundreds', 'tens', 'ones'][3 - d.length + k]), y: 92 + i * 54, size: 48, text: t, place: ['hundreds', 'tens', 'ones'][3 - d.length + k], of: n })); });
+  r.nums.forEach((n, i) => { const d = String(n); [...d].forEach((t, k) => out.texts.push({ x: X(['hundreds', 'tens', 'ones'][3 - d.length + k]), y: 91 + i * 54, size: 44, text: t, place: ['hundreds', 'tens', 'ones'][3 - d.length + k], of: n })); });
   if (r.lit !== 'none') out.lit = { x: X(r.lit) - 27, y: 3, w: 54, h: out.h - 6, place: r.lit }; return out; }
 // An open number line on a tile (openline:94.124.98-98.105-120.120-105): where it starts and stops, then each dot with the number hung on it.
 export function qve6Line(choice) { const m = /^openline:(\d{1,3})\.(\d{1,3})((?:\.\d{1,3}-\d{1,3}){1,4})$/.exec(String(choice)); if (!m) return null; const [from, to] = [Number(m[1]), Number(m[2])];
@@ -68564,9 +68565,9 @@ Object.assign(GENERATORS, {
   'qvr5-word-missing': (rng) => { const w = pick(rng, QVR5_WORDS); const at = pick(rng, [0, 1, 2]); return qvr5Word({ story: `This should say ${w}.`, listen: 'Listen. One letter is missing.', prompt: `Trace the letter that is missing. ${QVR5_START}`, answer: w, at: [at], icon: w, key: `missing ${at} ${w}`, explain: `The missing letter is ${w[at]}. Now it says ${w}.` }); },
   // The letter that comes next. A wrong one is a letter of the word from another place, or one the word does not have.
   'qvr5-word-next': (rng) => { const w = pick(rng, QVR5_WORDS); const n = pick(rng, [1, 2]); const other = n === 1 ? pick(rng, 'aeiou'.replace(w[1], '')) : pick(rng, [...'bdgmnpst'].filter((c) => !w.includes(c)));
-    const place = n === 1 ? [w[2], `Small ${w[2]}`, `comes at the end of ${w}, and there is a sound before it.`] : [w[0], `Small ${w[0]}`, `is there already, at the start of ${w}.`];
+    const place = n === 1 ? [w[2], `Small ${w[2]}`, 'comes at the end of the word, and there is a sound before it.'] : [w[0], `Small ${w[0]}`, 'is there already, at the start of the word.'];   // the reason never prints the word, which would spell the answer
     return qvr5Ask(rng, { story: `Somebody is writing ${w}.`, listen: 'Listen, and look at the writing.', prompt: 'Which letter comes next?', show: { kind: 'pair', a: qvr5Pic(w), b: qvr5Lined(`upto${n}:${w}`) }, answer: w[n], key: `next ${n} ${w}`, explain: `Say ${w} slowly. Next comes ${w[n] === 'x' ? 'the sound at the end of six' : QVR5_SOUND[w[n]]}, so write ${w[n]}.`,
-      wrong: [place, [other, `Small ${other}`, `says ${QVR5_SOUND[other]}. Say ${w} slowly, and listen to its ${n === 1 ? 'middle' : 'end'}.`]] }); },
+      wrong: [place, [other, `Small ${other}`, `says ${QVR5_SOUND[other]}. Say the word slowly, and listen to its ${n === 1 ? 'middle' : 'end'}.`]] }); },
   'qvr5-word-name': (rng) => { const w = pick(rng, QVR5_NAMES); return qvr5Word({ story: `This is the name ${w}.`, listen: 'Listen to the name.', prompt: `Trace the big letter that starts it. ${QVR5_START}`, answer: w, at: [0], key: `name ${w}`, explain: `${w} is a name, so it starts with a big letter.` }); },
 
   'qvr5-sent-trace': (rng) => { const v = pick(rng, QVR5_I); return qvr5Word({ story: `This says, I ${v}.`, prompt: `Trace the sentence. ${QVR5_START}`, answer: `I ${v}.`, key: `sentence ${v}`, explain: 'You wrote a whole sentence, with a big letter, a finger space and a period!' }); },
@@ -71833,17 +71834,22 @@ export function qve1Scene(show) {
     return rows * L1.row - (L1.row - L1.tall); };
   if (['sticks', 'open', 'mark', 'plus'].includes(look)) { const [t, o] = nums; const opened = look === 'open';
     out.h = sticksAt(opened ? t - 1 : t, opened ? o + 10 : o, opened);
-    if (look === 'plus') out.texts.push({ x: 217, y: out.h / 2 + 14, size: 42, text: '+' });
-    if (look === 'mark') { const foot = out.h; out.h += 84; out.texts.push({ x: 160, y: foot + 72, size: 58, text: String(t) }, { x: 200, y: foot + 72, size: 58, text: String(o) });
-      out.lines.push({ x1: 152, y1: foot + 27, x2: Math.min(t, 5) * L1.bundle / 2, y2: foot + 5 });
-      if (o) out.lines.push({ x1: 206, y1: foot + 27, x2: L1.looseX + (Math.min(o, 10) * L1.loose) / 2, y2: foot + 5 }); } }
+    // The plus sign stands in a gap of its own (pass QV, the screen read): between five bundles and the loose sticks there was no room, and it
+    // was drawn on top of the fifth bundle in 50 + 4.
+    if (look === 'plus') { out.w = QVE1_WIDE + 32; out.loose.forEach((l) => { l.x += 32; }); out.texts.push({ x: 256, y: L1.tall / 2 + 12, size: 32, text: '+' }); }
+    if (look === 'mark') { const foot = out.h; out.h += 84; out.texts.push({ x: 156, y: foot + 72, size: 58, text: String(t) }, { x: 204, y: foot + 72, size: 58, text: String(o) });
+      // Each line ends just under its own sticks (pass QV, the screen read): with 62, two rows of bundles beside one row of loose sticks, both
+      // lines began in empty space. Past five bundles the line meets the full row, to the right of the short row under it.
+      const under = (rows) => (rows - 1) * L1.row + L1.tall + 5; const full = t > 5 && t < 9;
+      out.lines.push({ x1: 148, y1: foot + 27, x2: full ? Math.max(5 * L1.bundle / 2, (t - 5) * L1.bundle + 12) : Math.min(t, 5) * L1.bundle / 2, y2: under(full ? 1 : Math.ceil(t / 5)) });
+      if (o) out.lines.push({ x1: 210, y1: foot + 27, x2: L1.looseX + (Math.min(o, 10) * L1.loose) / 2, y2: under(Math.ceil(o / 10)) }); } }
   // Blocks: a square of one hundred, strips of ten standing beside it, and single squares two to a row, all of one size of little square.
   if (look === 'blocks' || look === 'digits') { const [h, t, o] = nums; const S = 11; const add = (x, y) => out.squares.push({ x, y, s: S }); out.w = 260; out.h = 110;
     for (let i = 0; i < 100 * h; i++) add((i % 10) * S, Math.floor(i / 10) * S);
     for (let k = 0; k < t; k++) for (let i = 0; i < 10; i++) add(140 + k * 20, i * S);
     for (let i = 0; i < o; i++) add(206 + (i % 2) * 20, 110 - S - Math.floor(i / 2) * 20);
-    if (look === 'digits') { out.h = 196; [h, t, o].forEach((d, i) => out.texts.push({ x: 92 + i * 40, y: 182, size: 58, text: String(d) }));
-      out.lines.push({ x1: 88, y1: 137, x2: 55, y2: 115 }); if (t) out.lines.push({ x1: 134, y1: 137, x2: 140 + (t * 20 - 9) / 2, y2: 115 }); if (o) out.lines.push({ x1: 178, y1: 137, x2: o > 1 ? 221 : 211, y2: 115 }); } }
+    if (look === 'digits') { out.h = 196; [h, t, o].forEach((d, i) => out.texts.push({ x: 84 + i * 48, y: 182, size: 58, text: String(d) }));
+      out.lines.push({ x1: 80, y1: 137, x2: 55, y2: 115 }); if (t) out.lines.push({ x1: 134, y1: 137, x2: 140 + (t * 20 - 9) / 2, y2: 115 }); if (o) out.lines.push({ x1: 184, y1: 137, x2: o > 1 ? 221 : 211, y2: 115 }); } }
   return out;
 }
 // The three numbers of two bars, the long one, the short one and the gap, the hidden one (q) worked out from the other two.
@@ -72195,7 +72201,7 @@ Object.assign(GENERATORS, {
   // One fact, four ways: counting up or counting back, whichever has fewer steps, and at times a double, where both have the same.
   'qve7-fewer-steps': (rng) => { const r = rng(); const u = randInt(rng, 1, 4); const n = r < 0.75 ? randInt(rng, 11, 20) : 2 * randInt(rng, 3, 9); const b = r < 0.375 ? n - u : r < 0.75 ? u : n / 2; const up = n - b; const ways = [`Count up from ${b} to ${n}`, `Count back ${b} from ${n}`, 'Both take the same']; const right = up < b ? 0 : up > b ? 1 : 2; const steps = (k) => `${oe1Word(k)} ${k === 1 ? 'step' : 'steps'}`;
     return qve7Ask(rng, { story: `You want to find ${n} − ${b}.`, prompt: 'Which way takes fewer steps?', answer: ways[right], others: ways.filter((w, i) => i !== right), about: [`steps ${n} ${b}`], explainVisual: qve2Pic(right === 0 ? `hops.${b}.${up}` : right === 1 ? `hops.${n}.b${b}` : `parts.${b}.${b}`), explain: `Counting up takes ${steps(up)}, and counting back takes ${steps(b)}. ${n} − ${b} = ${up}.`, who: (c) => (c === ways[2] ? 'That answer' : 'That way'),
-      note: (c) => (c === ways[2] ? 'needs as many steps up as back. Count the steps each way.' : `takes ${steps(c === ways[0] ? up : b)}. Count the steps the other way too.`) }); },
+      note: (c) => (c === ways[2] ? 'needs the two ways to match. They do not, and one is a lot longer.' : `takes ${steps(c === ways[0] ? up : b)}. Count the steps the other way too.`) }); },
   // One fact, four ways: dots under a cloth. Slips: the dots that show, all of them, one or two off.
   'qve7-cloth': (rng) => { const s = randInt(rng, 3, 10); const x = randInt(rng, Math.max(2, 10 - s), 9); const n = s + x;
     return qve7Ask(rng, { story: `There are ${n} dots in all. Some are under the cloth.`, prompt: 'How many dots are under the cloth?', visual: qve2Pic(`cloth.${s}`), answer: x, others: qve2Wrong(rng, x, [...shuffle(rng, [x - 1, s]), x - 2, x - 3], shuffle(rng, [n, x + 1, s, x + 2])), about: [`fam ${Math.min(s, x)} ${n}`], explainVisual: qve2Pic(`frames.g${s}.o${x}`), explain: `You can see ${s}. ${s} and ${x} make ${n}, so ${x} are hiding.`,
@@ -72214,7 +72220,7 @@ Object.assign(GENERATORS, {
   // The equal sign: two bricks hold a balance still. Which side goes down when they come out? A third of the time, neither does.
   'qve7-goes-down': (rng) => { for (;;) { const lean = randInt(rng, -1, 1); const v = randInt(rng, 5, 12); const w = v + lean * randInt(rng, 1, 3); const l = qve7Worth(rng, v, ['sum', 'sum', 'less', 'one']); const r = qve7Worth(rng, w, ['sum', 'less']); if (w < 4 || w > 13 || l.say === r.say) continue; const name = (d) => `The ${d.say} side`; const all = [name(l), name(r), 'It stays level']; const answer = all[lean < 0 ? 0 : lean > 0 ? 1 : 2];
     return qve7Ask(rng, { story: 'Two bricks hold the balance still. Then they come out.', prompt: 'Which side goes down?', visual: qve2Pic(`tip.${l.t}.${r.t}.held`), answer, others: all.filter((t) => t !== answer), about: [`even ${v}`], explainVisual: qve2Pic(`tip.${l.t}.${r.t}`), explain: `${qve7Both(l, r)}. ${lean ? 'The side with more goes down.' : 'Both sides are the same, so it stays level.'}`, who: () => 'That answer',
-      note: (t) => (t === all[2] ? `needs both sides to be the same. ${qve7Both(l, r)}.` : `needs that side to have more. ${qve7Both(l, r)}.`) }); } },
+      note: (t) => (t === all[2] ? 'needs the two sides to match. Look at the blocks on each one.' : 'needs that side to have more. Look at the blocks on each one.') }); } },   // no sum said (pass QV, the screen read): a sum names an answer still open, so six reasons in ten were held back
   // The equal sign: which one is the same as 6, or as 4 + 3? Slip: the one that has the number itself in it, 6 + 4.
   'qve7-same-as': (rng) => { for (;;) { const v = randInt(rng, 5, 12); const x = qve7Worth(rng, v, ['one', 'sum']); const right = !x.one && rng() < 0.3 ? qve7Thing(`${x.b}p${x.a}`) : qve7Worth(rng, v, ['sum', 'less']); const c = randInt(rng, 1, 4); const seen = x.one ? qve7Thing(rng() < 0.5 && v - c > 0 ? `${v}m${c}` : `${v}p${c}`) : qve7Thing(`${x.a}p${x.b + pick(rng, x.b > 1 ? [-1, 1] : [1])}`); const near = qve7Worth(rng, v + pick(rng, [-2, -1, 1, 2]), ['sum', 'less']); const all = [x, right, seen, near]; if (new Set(all.map((d) => d.say)).size < 4) continue;
     return qve7Ask(rng, { prompt: `Which one is the same as ${x.say}?`, answer: right.say, others: [seen.say, near.say], about: [`even ${v}`], explainVisual: qve2Pic(`tip.${x.t}.${right.t}`), explain: right.a === x.b && right.b === x.a ? `The same two numbers trade places. Both are ${v}.` : x.one ? `${right.say} is ${v}, so both sides are the same.` : `${x.say} is ${v}, and ${right.say} is ${v} too.`, note: (t) => { const d = [seen, near].find((k) => k.say === t); return `is ${d.v}${x.one ? `, not ${v}` : `, but ${x.say} is ${v}`}.`; } }); } },
@@ -72531,7 +72537,7 @@ Object.assign(GENERATORS, {
   'qve11-one-kind': (rng) => { const k = pick(rng, ['d', 'n', 'p']); const c = QVE11_COINS[k]; const n = k === 'p' ? pick(rng, [4, 6, 8, 10, 12]) : randInt(rng, 3, 9); const a = n * c.cents;
     const pool = [...(k === 'p' ? [[2 * n, 'counts two cents for every penny.']] : [[n, 'is how many coins there are, not how many cents.']]), [a + c.cents, `counts one ${c.one} too many.`], [a - c.cents, `leaves out one ${c.one}.`], [a + 2 * c.cents, `counts two ${c.many} too many.`], [a - 2 * c.cents, `leaves out two ${c.many}.`], [n * (k === 'n' ? 10 : 5), `counts each ${c.one} as ${qve11Cents(k === 'n' ? 10 : 5)}.`]];
     const run = k === 'p' ? Array.from({ length: n / 2 }, (_, i) => 2 * i + 2) : qve11Run(k.repeat(n));
-    return qve11Num(rng, a, pool, 3, { sign: '¢', story: `These are ${c.many}.`, prompt: 'How much are these coins worth?', visual: qve11Pic(k.repeat(n)), explainVisual: qve11Pic(`${k === 'p' ? 'twos' : 'count'}.${k.repeat(n)}`), about: qve11Key(k.repeat(n)),
+    return qve11Num(rng, a, pool, 3, { sign: '¢', story: `These are ${c.many}.`, prompt: 'How much are these coins worth?', visual: { ...qve11Pic(k.repeat(n)), scale: 0.88 }, explainVisual: qve11Pic(`${k === 'p' ? 'twos' : 'count'}.${k.repeat(n)}`), about: qve11Key(k.repeat(n)),
       explain: `Count ${c.many} by ${{ p: 'twos', n: 'fives', d: 'tens' }[k]}, ${run.join(', ')}. These coins are worth ${qve11Cents(a)}.` }); },
   // How much are mixed coins worth? They stand out of order, so the child finds the dimes first.
   'qve11-mixed': (rng) => { const g = qve11Hand(rng); const a = qve11Worth(g); const N = g.length; const kinds = [...new Set(g)];
@@ -72946,11 +72952,12 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   'book~moon-front': 'closed book with big words and a big picture of a moon', 'book~moon-back': 'closed book with a few small words and no picture',
   'book~moon-title': 'open book with a few big words, two names and no picture', 'book~moon-story': 'open book with a picture of a moon and lots of words',
   // What a word means' pictures (pass QR, engineer L6), each by what it shows, never by the new word a question asks about.
+  'wheel~bike': 'bicycle wheel with thin spokes', 'bike~red': 'red bicycle', 'door~green': 'green door',
   'door~gap': 'door with a small gap at its edge', 'door~shut': 'door with no gap', 'flower~droop': 'flower with its head hanging down', 'flower~tall': 'flower standing up tall',
   'bird~perch': 'bird up on a fence', 'bird~ground': 'bird down on the grass', 'cookie~nibble': 'cookie with tiny bites in its edge', 'cookie~bite': 'cookie with one huge bite in it',
   'dog~drenched': 'dog with water dripping off him', 'yarn~tangle': 'yarn all in knots', 'pumpkin~giant': 'pumpkin bigger than the dog beside it', 'pumpkin~little': 'pumpkin smaller than the dog beside it',
   'raft~river': 'flat boat made of logs', 'burrow~home': 'prairie dog in a hole under the ground', 'frame~tilt': 'picture frame hanging with one side lower', 'frame~level': 'picture frame hanging level',
-  'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
+  'hat~red': 'red hat', 'milk~carton': 'milk carton', 'cubby~name': 'cubby with Sam\'s name', 'door~open': 'shop\'s door', 'box~crayons': 'crayon box', 'note~love': 'note', 'note~dogs': 'note that says I like dogs',
   // Since round three's screen read (pass NR): That reminds me!'s line 2 draws three clouds in a day sky, and a screen reader says so.
   'cloud~three': 'three clouds in the sky',
   // Since pass OA's fix round: Owl's crayons are three crayons, the jar Cat opens is open, and the bubble beside the space bubble is a
@@ -74003,7 +74010,7 @@ export const QVT1_GROW = [
   { say: 'I can ride with no training wheels', echo: 'You do not need them', add: ['I fell six times when I learned to ride', 'Who ran along beside your bike?'] }, { say: 'We heard an owl last night', echo: 'You heard an owl at night', add: ['Owls wake up when it gets dark', 'Did it hoot two times?'] }];
 const QVT1_GROW_NEAR = [[0, 9], [0, 7], [1, 6], [5, 9]];   // two talks one line could be argued to fit
 function qvt1Grow(rng) { const i = randInt(rng, 0, QVT1_GROW.length - 1); const G = QVT1_GROW[i]; const j = randInt(rng, 0, 1); const k = pick(rng, QVT1_GROW.map((_, n) => n).filter((n) => n !== i && !QVT1_GROW_NEAR.some((p) => p.includes(n) && p.includes(i)))); const off = QVT1_GROW[k].add[randInt(rng, 0, 1)]; const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w);
-  return qtsaAsk(rng, { story: `${N} says, ${G.say.startsWith('I ') ? G.say : lowFirst(G.say)}.`, prompt: `Which one adds something new to what ${N} said?`, see: qvt1See(`kid.${w}.talk`), answer: G.add[j], key: `qvt1 grow ${i}`, explain: j ? `It asks for more about what ${N} said, so the talk can grow.` : `It is about what ${N} said, and it is new, so the talk grew.`,
+  return qtsaAsk(rng, { story: `${N} says, ${G.say.startsWith('I ') ? G.say : lowFirst(G.say)}.`, prompt: `Which one adds something new to what ${N} said?`, see: { ...qvt1See(`kid.${w}.talk`), size: 98 }, answer: G.add[j], key: `qvt1 grow ${i}`, explain: j ? `It asks for more about what ${N} said, so the talk can grow.` : `It is about what ${N} said, and it is new, so the talk grew.`,
     wrong: [[G.echo, 'That one', `only repeats what ${N} told us, so the talk stays the same size.`], [off, 'That one', `is new, and it is not about what ${N} said.`]] }); }
 // Whose idea is he adding to? Three ideas for one Friday, and a line that fits only one of them.
 export const QVT1_IDEAS = { picnic: ['have a picnic', 'We will need a big blanket to sit on', 'sitting on a blanket'], kites: ['fly kites', 'It has to be windy that day', 'wind'], paint: ['paint the wall', 'We cannot lean on it until it dries', 'waiting for it to dry'], bread: ['bake bread', 'I will help squish the dough', 'dough'], seeds: ['plant a garden', 'We will have to water it every day', 'watering'], show: ['put on a puppet show', 'I can hide behind the curtain', 'hiding behind a curtain'],
@@ -74533,10 +74540,10 @@ Object.assign(GENERATORS, {
 // The pictures of these lessons (kind saga, drawn by QVS1Saga in src/ui.jsx). row.m.b.s is a problem's row: a ball for the problem, one as big as it was
 // after each try, and a star for the fix. book.frog.story is a book's cover, and at.kitten.half one small scene. One or two stand side by side.
 export const QVS1_AT = {
-  'kitten.hid': ['a kitten under a porch', ['kitten', 'porch|hid']], 'kitten.back': ['a kitten far back in the dark under a porch', ['kitten|it', 'farther back|that try']], 'kitten.half': ['a kitten halfway out from under a porch', ['kitten|it', 'halfway|quiet']], 'kitten.out': ['a kitten eating fish from a dish', ['kitten', 'dish']],
+  'kitten.hid': ['a kitten under a porch', ['kitten', 'porch|hid']], 'kitten.back': ['a kitten far back in the dark under a porch', ['kitten|it', 'farther back|that try|next try']], 'kitten.half': ['a kitten halfway out from under a porch', ['kitten|it', 'halfway|quiet']], 'kitten.out': ['a kitten eating fish from a dish', ['kitten', 'dish']],
   'plant.down': ['a bean plant that fell over', ['plant', 'fell']], 'plant.up': ['a bean plant tied to a stick', ['plant', 'stick']], 'hat.stuck': ['a hat and a scarf stuck in a tree', ['hat', 'tree|scarf']], 'hat.down': ['a rake and a hat on the grass', ['hat', 'rake']],
   'bed.box': ['a box under a bed', ['box', 'bed|two reasons']], 'bed.bow': ['a box with a bow, and a card', ['bow', 'card']], 'boots.puddle': ['rain boots and a puddle', ['boots', 'puddles']], 'plates.five': ['five plates on a table', ['plates']],
-  'lion.net': ['a lion under a net and a mouse', ['lion', 'mouse']], 'tug.ship': ['a little tugboat pushing a giant ship', ['tugboat|ship']], 'coat.crooked': ['a coat buttoned the wrong way', ['button|coat']], 'glue.dry': ['a birdhouse and a bottle of glue', ['glue']], 'egg.soft': ['an egg on a folded towel', ['egg']], 'penguin.swim': ['a penguin swimming under the water', ['penguin']],
+  'lion.net': ['a lion under a net and a mouse', ['lion', 'mouse']], 'tug.ship': ['a little tugboat pushing a giant ship', ['tugboat|ship']], 'coat.crooked': ['a coat buttoned the wrong way', ['button|coat']], 'coat.even': ['a coat buttoned straight', ['every button is right']], 'glue.dry': ['a birdhouse and a bottle of glue', ['glue']], 'egg.soft': ['an egg on a folded towel', ['egg']], 'penguin.swim': ['a penguin swimming under the water', ['penguin']],
   'paint.whale': ['a blob of blue paint with an eye and a tail', ['paint', 'whale']],
   // Engineer S3's scenes (pass QV).
   'bee.flower': ['a bee beside a flower', ['bee', 'flower|petal|book']], 'bee.hive': ['a bee beside a hive', ['hive']], 'read.chair': ['a chair, a lamp and a book', ['chair', 'lamp']], 'read.mark': ['an open book with a ribbon in it', ['bookmark']], 'five.ways': ['an eye, an ear, a nose, a tongue and a hand', ['eyes|nose', 'ears|tongue', 'skin']], 'pop.corn': ['a big bowl of popcorn', ['popcorn']],
@@ -74941,12 +74948,13 @@ export const QVS4_PUTS = Object.keys(QVS4_PUT);
 const qvs4Two = (rng) => { const t = pick(rng, QVS4_PUTS); const P = QVS4_PUT[t]; const i = randInt(rng, 0, 1); const [b, sum, of, near] = P.two[i]; const [b2, sum2, of2] = P.two[1 - i]; return { t, P, b, sum, of, near, b2, sum2, of2, books: `The first book says, ${lowFirst(P.a)}. The second book says, ${lowFirst(b)}.` }; };
 const qvs4Shelf = (t) => `two.${QVS4_PUT[t].icon}.${QVS4_PUT[t].icon}`;
 function qvs4Now(rng) { const { t, P, b, sum, sum2, of2, books } = qvs4Two(rng); const again = rng() < 0.5 ? P.a : b;
-  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: books, prompt: 'Put them together. What new thing do you know?', answer: sum, explain: `Neither book said that by itself. You put the two together, and you worked it out.`, wrong: [[sum2, 'That', `may be true, but these two books say nothing about ${of2}.`], [again, 'That', 'is not new. One of the books said it already.']] }); }
+  // No drawing of the two books here (pass QV's screen read): the lines and three answers fill a short phone, and the drawing put Check answer under its fold.
+  return qvs4Ask(rng, { k: t, story: books, prompt: 'Put them together. What new thing do you know?', answer: sum, explain: `Neither book said that by itself. You put the two together, and you worked it out.`, wrong: [[sum2, 'That', `may be true, but these two books say nothing about ${of2}.`], [again, 'That', 'is not new. One of the books said it already.']] }); }
 function qvs4Need(rng) { const { t, P, b, sum, of, near, b2 } = qvs4Two(rng);
-  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: `The first book says, ${lowFirst(P.a)}. We read one more book, and then we knew this. ${sum}.`, prompt: 'What did the second book say?', answer: b, explain: `The first book did not tell about ${of}. The second one did, so we could put them together.`, wrong: [[b2, 'That', `would help us know about something else. We needed to hear about ${of}.`], [near, 'That', 'would not help. Put it with the first book, and you still do not know this.']] }); }
+  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), size: 50, story: `The first book says, ${lowFirst(P.a)}. We read one more book, and then we knew this. ${sum}.`, prompt: 'What did the second book say?', answer: b, explain: `The first book did not tell about ${of}. The second one did, so we could put them together.`, wrong: [[b2, 'That', `would help us know about something else. We needed to hear about ${of}.`], [near, 'That', 'would not help. Put it with the first book, and you still do not know this.']] }); }
 function qvs4Who(rng) { const { t, P, b, sum, books } = qvs4Two(rng); const w = randInt(rng, 0, 2); const names = ['The first book', 'The second book', 'We put them together']; const said = [P.a, b, sum][w];
   const why = ['said something else. Listen to the first book again.', 'said something else. Listen to the second book again.', 'would mean no book said it. But one of the books did say it.'];
-  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), story: `${books} Now hear this. ${said}.`, prompt: 'Where did that come from?', answer: names[w], explain: w === 2 ? 'Neither book said it. We needed both of them to work it out.' : `${names[w]} said so, in those very words.`, wrong: names.map((n, i) => [n, i === 2 ? 'That' : n, why[i]]).filter(([n]) => n !== names[w]) }); }
+  return qvs4Ask(rng, { k: t, show: qvs4Shelf(t), size: 62, story: `${books} Now hear this. ${said}.`, prompt: 'Where did that come from?', answer: names[w], explain: w === 2 ? 'Neither book said it. We needed both of them to work it out.' : `${names[w]} said so, in those very words.`, wrong: names.map((n, i) => [n, i === 2 ? 'That' : n, why[i]]).filter(([n]) => n !== names[w]) }); }
 // Two books can say different things and both be right, or say two things that cannot both be so. first, fits, clash, and so, which is true.
 export const QVS4_AGREE = [
   ['web', 'A spider has eight legs', 'A spider can make a web', 'A spider has six legs', 'a spider has eight legs'], ['bat', 'A bat has fur', 'A bat can fly', 'A bat has feathers', 'a bat has fur'], ['ice', 'Ice is frozen water', 'Ice can float', 'Ice is a kind of glass', 'ice is frozen water'], ['ocean', 'A whale has to breathe air', 'A whale lives in the ocean', 'A whale never needs air', 'a whale has to breathe air'],
@@ -74984,7 +74992,7 @@ export const QVS4_HEADS = {
   dog: ['Dogs', [['Good Food', 'how much to put in a dog\'s dish'], ['Dogs at Work', 'how a farm dog helps'], ['When They Are Sick', 'what an animal doctor does']]], tree: ['Trees', [['Who Lives There', 'if an owl can sleep in a tree'], ['Under the Ground', 'how long the roots are'], ['In the Fall', 'why the leaves turn red']]], boat: ['Boats', [['Long Ago', 'what the first boats were like'], ['How They Float', 'why a big ship does not sink'], ['Staying Safe', 'who needs a life vest']]], bread: ['Bread', [['How to Bake It', 'how hot the oven is'], ['Around the World', 'what bread is like in Mexico'], ['Where Flour Comes From', 'what wheat looks like']]],
 };
 function qvs4Head(rng) { const t = pick(rng, Object.keys(QVS4_HEADS)); const [title, rows] = QVS4_HEADS[t]; const w = randInt(rng, 0, 2);
-  return qvs4Ask(rng, { k: `head ${t}`, show: `head.${t}`, size: 170, story: `This page is about ${title.toLowerCase()}. You want to know ${rows[w][1]}.`, prompt: 'Which heading do you look under?', answer: rows[w][0], explain: `The heading ${rows[w][0]} tells you what that part is about, so your answer is under it.`, wrong: rows.filter((_, i) => i !== w).map(([h, q]) => [h, 'Under that heading,', `you could find out ${q}.`]) }); }
+  return qvs4Ask(rng, { k: `head ${t}`, show: `head.${t}`, size: 140, story: `This page is about ${title.toLowerCase()}. You want to know ${rows[w][1]}.`, prompt: 'Which heading do you look under?', answer: rows[w][0], explain: `The heading ${rows[w][0]} tells you what that part is about, so your answer is under it.`, wrong: rows.filter((_, i) => i !== w).map(([h, q]) => [h, 'Under that heading,', `you could find out ${q}.`]) }); }
 // Charts of three rows, a row of dots for each. The numbers are dealt fresh each time, and the answer is worked out from them.
 export const QVS4_CHART = { birds: ['the birds we saw', 'Did we see more', ['duck', 'robin', 'hen'], ['ducks', 'robins', 'hens']], fruit: ['the fruit we picked for lunch', 'Did more of us pick', ['apple', 'banana', 'peach'], ['apples', 'bananas', 'peaches']], music: ['what we want to play', 'Do more of us want', ['drum', 'guitar', 'bell'], ['drums', 'guitars', 'bells']], toys: ['the toys in our box', 'Do we have more', ['ball', 'kite', 'doll'], ['balls', 'kites', 'dolls']], pets: ['the pets at our homes', 'Do we have more', ['dog', 'fish', 'snake'], ['dogs', 'fish', 'snakes']] };
 function qvs4Chart(rng) { const t = pick(rng, Object.keys(QVS4_CHART)); const [of, ask, rows, many] = QVS4_CHART[t]; const n = shuffle(rng, [1, 2, 3, 4, 5, 6]).slice(0, 3); const [i, j] = shuffle(rng, [0, 1, 2]).slice(0, 2); const yes = n[i] > n[j]; const dots = (x) => `${NUMBER_NAMES[n[x]]} dot${n[x] === 1 ? '' : 's'}`;
@@ -96328,7 +96336,9 @@ export function studentSummary(events, moduleIds) {
 // This is a formatting pass, not a rewrite; the lessons themselves are being rewritten in
 // the drawn-out style course by course.
 // ---------------------------------------------------------------------
-const EQUATION_RE = /(\(?-?[\d.]+[a-z]?\)?(?:\s*[-+×÷*\/]\s*\(?-?[\d.]+[a-z]?\)?)*\s*=\s*\(?-?[\d.]+[a-z]?\)?(?:\s*[-+×÷*\/]\s*\(?-?[\d.]+[a-z]?\)?)*)/g;
+// The minus sign counts as an operator in both its forms, the typed hyphen and the printed − (pass QV, the screen read): only the hyphen was read, so
+// the line 14 − 3 = 11 was printed as 3 = 11, a wrong fact, in every explanation that wrote the printed sign. A hidden number's ? is a number here too.
+const EQUATION_RE = /(\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?(?:\s*[-−+×÷*\/]\s*\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?)*\s*=\s*\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?(?:\s*[-−+×÷*\/]\s*\(?[-−]?(?:[\d.]+[a-z]?|\?)\)?)*)/g;
 export function formatTeachingText(text) {
   const src = String(text || '');
   if (!src.trim() || src.includes('\n') || src.includes('[[') || src.includes('**')) return src;

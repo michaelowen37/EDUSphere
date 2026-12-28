@@ -395,7 +395,8 @@ for (const mod of L.MODULES) {
       // Since pass QQ (engineer KC5) a sign in a number sentence is said by its name (4 + 3 = 7, "four plus three equals seven"), and a number
       // up to ten as its word; + and = had no name here, and a + alone was read as a pattern, which threw.
       const MARK_SAID = { '.': 'period', '?': 'question mark', '!': 'exclamation point', '+': 'plus', '\u2212': 'minus', '=': 'equals', ...Object.fromEntries(OE4_WORD.map((w, i) => [String(i), w])) };
-      const fine = words.every((w) => said.includes(w.toLowerCase()) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
+      // Since pass QV (engineer E11) a number with the cent sign is said as its word and cents: 7¢, "seven cents".
+      const fine = words.every((w) => said.includes(w.toLowerCase()) || (/^\d+\u00a2$/.test(w) && said.includes(`${OE4_WORD[parseInt(w, 10)]} cent`)) || (Object.hasOwn(MARK_SAID, w) ? said.includes(MARK_SAID[w]) : w.length === 1 && new RegExp(`\\b${w.toLowerCase()}\\b`).test(said))) || said.replace(/[^a-z]/g, '').includes(words.join('').toLowerCase()) || spelled;
       // Since pass QR a turn that asks the child to read a word sound by sound (Your turn. Say the three sounds) never says it, and the next
       // line does (Did you say mop?), so its letters are held to the next line's words: a turn
       // whose next line asks after another word still fails.

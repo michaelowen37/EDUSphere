@@ -20724,7 +20724,7 @@ function GRADE1_MATH_MODULES() { return [
       paragraphs: ['A penny is worth 1 cent, a nickel 5, a dime 10 and a quarter 25. To write that a dime is worth ten cents, write the number and then the **cent sign**, 10¢. The sign says what the ten is counting.', 'Coins trade for one another. Five pennies are five cents, and so is one nickel. Two nickels are ten cents, and so is one dime. Two dimes and one nickel are twenty-five cents, and so is one quarter.', 'A trade is **fair** when both sides are worth the same number of cents. The number of coins does not matter, and the size of the coins does not matter. Count the cents.'],
       keyIdea: 'A trade is fair when both sides are worth the same number of cents. Count the cents, not the coins.',
       example: { kind: 'cents', show: 'ddn~q', caption: 'Two dimes and one nickel are twenty-five cents. One quarter is twenty-five cents too, so the trade is fair.' },
-      pictures: [{ serial: 'P518', alt: 'A girl with a long black braid and brown skin in a green striped shirt, at a kitchen table with her grandma, sliding two small silver coins across the table while her grandma holds out one coin', step: 7 }],
+      pictures: [{ serial: 'P518', alt: 'A girl with a long black braid and brown skin in a green striped shirt, at a kitchen table with her grandma, sliding two nickels across the table while her grandma holds out one dime', step: 7 }],
       script: [
         { say: 'You know these four coins. A penny is worth one cent, a nickel is worth five, a dime is worth ten, and a quarter is worth twenty-five.', show: { kind: 'cents', show: 'tag.pndq' } },
         { say: 'Turn a coin over, and its back can help you. Most nickels show a house with a round top. Most dimes show a torch.', show: { kind: 'cents', show: 'nd' } },
@@ -20759,7 +20759,7 @@ function GRADE1_MATH_MODULES() { return [
       paragraphs: ['When the coins are all one kind, count with one jump. Count dimes by tens and nickels by fives. Slide pennies two at a time, and count them by twos. Four dimes are forty cents, and six nickels are thirty cents.', 'When the coins are mixed up, put them in order first, dimes, then nickels, then pennies. Any order gives the same answer, but this one is the easiest to count.', 'Then change your jump when the coin changes. Two dimes, one nickel and two pennies are ten, twenty, twenty-five, twenty-six, twenty-seven. That is twenty-seven cents.'],
       keyIdea: 'Start with the dimes, then the nickels, then the pennies. When the coin changes, change your jump.',
       example: { kind: 'cents', show: 'count.ddnpp', caption: 'Ten, twenty, twenty-five, twenty-six, twenty-seven. These coins are worth twenty-seven cents.' },
-      pictures: [{ serial: 'P519', alt: 'A boy with curly light brown hair and tan skin in a yellow shirt, kneeling on a rug beside a tipped-over jar and lining up small silver and copper coins in a row', step: 5 }],
+      pictures: [{ serial: 'P519', alt: 'A boy with curly light brown hair and tan skin in a yellow shirt, kneeling on a rug beside a tipped-over jar and lining up three dimes, a nickel and two pennies in a row', step: 5 }],
       script: [
         { say: 'Anselmo has four dimes. A dime is worth ten cents, so count by tens. Ten, twenty, thirty, forty. How much are these coins worth? Forty cents!', show: { kind: 'cents', show: 'count.dddd' } },
         { say: 'These are nickels. A nickel is worth five cents, so count by fives. Five, ten, fifteen, twenty, twenty-five, thirty. Thirty cents!', show: { kind: 'cents', show: 'count.nnnnnn' } },
@@ -20775,8 +20775,8 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Anselmo says these coins are worth three cents. What went wrong? He counted the coins, not the cents. Ten, twenty, twenty-five. They are worth twenty-five cents.', show: { kind: 'cents', show: 'ddn' } },
         { say: 'Now he says they are worth thirty cents. What went wrong? He counted every coin as ten cents, and one of them is a nickel.', show: { kind: 'cents', show: 'ddn' } },
         { say: 'And if he says they are worth twenty cents? Then he left out one coin, the nickel. So touch each coin as you count.', show: { kind: 'cents', show: 'ddn' } },
-        { say: 'A sticker costs thirty cents. Does Anselmo have enough? Ten, twenty, twenty-five, thirty. Yes! He has just enough.', show: { kind: 'cents', show: 'count.ddnn' } },
-        { say: 'A pencil costs forty cents. Does Anselmo have enough? Ten, twenty, thirty, thirty-one, thirty-two. No! He needs more.', show: { kind: 'cents', show: 'count.dddpp' } },
+        { say: 'A sticker costs thirty cents. Does Anselmo have enough? Count his coins. Ten, twenty, twenty-five, thirty. Yes! He has just enough.', show: { kind: 'cents', show: 'count.ddnn' } },
+        { say: 'A pencil costs forty cents. Does Anselmo have enough? Count his coins. Ten, twenty, thirty, thirty-one, thirty-two. No! He needs more.', show: { kind: 'cents', show: 'count.dddpp' } },
         { say: 'Now you try, with your grown-up. Mix up some dimes, nickels and pennies. Put them in order, and count the cents out loud.', show: { kind: 'cents', show: 'pdnpd' } },
       ],
     },
@@ -26507,7 +26507,7 @@ function GRADE1_CIVICS_MODULES() { return [
         { say: 'A market is a place where people who sell and people who buy meet, such as a store, a farmers market or a shop online. Money comes from working. People earn money by working at their jobs, and then they spend it on what they need and want.', show: { kind: 'letters', text: 'market' } },
         { say: 'Mia pays the hat maker for a hat. Who has the money now? The hat maker! Who got a good? Mia did. So both of them got something.', show: { kind: 'icon', name: 'hat' } },
         { say: 'Now the hat maker pays the bus driver for a bus ride. The hat maker got a service, and the bus driver has the money now. The money keeps going round.', show: { kind: 'icon', name: 'bus' } },
-        { say: 'Some goods and services are things we need, such as food and a checkup at the doctor. Some are things we want, such as a toy. People in a community trade to get both.', show: { kind: 'icon', name: 'apple' } },
+        { say: 'Some goods and services are things we need, such as an apple to eat and a checkup at the doctor. Some are things we want, such as a toy. People in a community trade to get both.', show: { kind: 'icon', name: 'apple' } },
       ],
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.14C (explain how people in the community trade goods and services to meet needs and wants), K.7A (identify examples of goods and services) and K.1E (describe trading as giving something to get something in return), and NCSS Theme VII (Production, Distribution, and Consumption).'],
@@ -69163,7 +69163,7 @@ Object.assign(GENERATORS, {
       explain: `${qve11Say(one)} ${one.length === 1 ? 'is' : 'are'} worth ${qve11Cents(v)}, and so are ${qve11Say(group)}.`,
       note: (c) => { const w = qve11Worth(qve11Of(c)); return { name: 'This group', why: `is worth ${qve11Cents(w)}, and that is too ${w > v ? 'much' : 'little'}.` }; } }); },
   // Which one coin is worth the same as a group?
-  'qve11-which-coin': (rng) => { const k = pick(rng, ['n', 'd', 'd', 'q', 'q', 'q']); const group = pick(rng, QVE11_AS_COIN[k]); const v = qve11Worth(group);
+  'qve11-which-coin': (rng) => { const k = pick(rng, ['n', 'd', 'd', 'q', 'q']); const group = pick(rng, QVE11_AS_COIN[k]); const v = qve11Worth(group);
     return qve11Ask(rng, { prompt: `Which coin is worth the same as ${qve11Say(group)}?`, answer: qve11Tile(k), others: ['n', 'd', 'q'].filter((x) => x !== k).map(qve11Tile), sideBySide: true, visual: qve11Pic(group), about: qve11Key(group),
       explain: `${qve11Say(group)} are worth ${qve11Cents(v)}, and so is a ${QVE11_COINS[k].one}.`,
       note: (c) => { const x = QVE11_COINS[qve11Of(c)]; return { name: `A ${x.one}`, why: `is worth ${qve11Cents(x.cents)}, and these coins are worth ${x.cents > v ? 'less' : 'more'}.` }; } }); },
@@ -69184,7 +69184,7 @@ Object.assign(GENERATORS, {
     const pool = [[N, 'is how many coins there are, not how many cents.'], [10 * N, 'counts every coin as ten cents.'], [5 * N, 'counts every coin as five cents.'], ...kinds.flatMap((k) => [[a - QVE11_COINS[k].cents, `leaves out one ${QVE11_COINS[k].one}.`], [a + QVE11_COINS[k].cents, `counts one ${QVE11_COINS[k].one} too many.`]])];
     return qve11Num(rng, a, shuffle(rng, pool), 3, { sign: '¢', story: 'These coins are mixed up.', prompt: 'How much are they worth?', visual: qve11Pic(qve11Mixed(rng, g)), explainVisual: qve11Pic(`count.${g}`), about: qve11Key(g), explain: `Put them in order and count, ${qve11Run(g).join(', ')}. They are worth ${qve11Cents(a)}.` }); },
   // The jump changes when the coin changes: what comes next?
-  'qve11-next': (rng) => { const next = pick(rng, ['d', 'n', 'p']); let g = 'd'.repeat(randInt(rng, 2, next === 'd' ? 8 : 5)); if (next !== 'd') g += 'n'.repeat(randInt(rng, 0, 2)); if (next === 'p') g += 'p'.repeat(randInt(rng, 0, 1)); const t = qve11Worth(g); const run = qve11Run(g); const c = QVE11_COINS[next];
+  'qve11-next': (rng) => { const next = pick(rng, ['d', 'n', 'p']); let g = 'd'.repeat(randInt(rng, 1, 7)); if (next !== 'd') g += 'n'.repeat(randInt(rng, 0, 2)); if (next === 'p') g += 'p'.repeat(randInt(rng, 0, 1)); const t = qve11Worth(g); const run = qve11Run(g); const c = QVE11_COINS[next];
     return qve11Ask(rng, { story: `Anselmo counts ${run.join(', ')}. The next coin is a ${c.one}.`, prompt: 'What does he say next?', answer: String(t + c.cents), others: ['d', 'n', 'p'].filter((k) => k !== next).map((k) => String(t + QVE11_COINS[k].cents)), explainVisual: qve11Pic(`count.${g}${next}`), about: qve11Key(g + next),
       explain: `A ${c.one} is worth ${qve11Cents(c.cents)}, so jump ${c.cents}. After ${t} comes ${t + c.cents}.`,
       note: (x) => { const j = Number(x) - t; const w = Object.values(QVE11_COINS).find((o) => o.cents === j); return { name: x, why: `jumps ${j} from ${t}, and that is the jump for a ${w.one}.` }; } }); },
@@ -69207,12 +69207,14 @@ Object.assign(GENERATORS, {
   'qve11-enough': (rng) => { const thing = pick(rng, ['sticker', 'pencil', 'marble', 'paper star']); const yes = rng() < 0.5; let g = ''; let price = 0; while (price < 10 || price > 60 || price % 5) { g = qve11Hand(rng, 6); const v = qve11Worth(g); price = yes ? v - pick(rng, [0, 0, 1, 2, 3, 4, 5, 10]) : v + pick(rng, [1, 2, 3, 4, 5, 5, 10]); } const v = qve11Worth(g);
     return qve11Ask(rng, { story: `A ${thing} costs ${qve11Cents(price)}.`, prompt: 'Does Anselmo have enough?', answer: yes ? 'Yes' : 'No', others: [yes ? 'No' : 'Yes'], visual: qve11Pic(g), about: qve11Key(g), explain: `Count ${qve11Run(g).join(', ')}. ${yes ? (v === price ? `He has ${qve11Cents(v)}, just enough.` : `He has ${qve11Cents(v)}, and that is more than ${price}.`) : `He has ${qve11Cents(v)}, and that is less than ${price}.`}`,
       note: () => (yes ? { name: 'No', why: `would mean he has less than ${qve11Cents(price)}, and he has ${v}.` } : { name: 'Yes', why: `would mean he has ${qve11Cents(price)} or more, and he has just ${v}.` }) }); },
-  // Our community's Goods and services: when somebody buys, who has the money now, and who got the good or the service? (The coins left that lesson
-  // for the two above in this pass, and its room went to what each side of a trade gets.)
-  'qve11-who-has': (rng) => { const [buyer, seller, what, kind] = pick(rng, [['Mia', 'the hat maker', 'a hat', 'good'], ['Leo', 'the baker', 'a loaf of bread', 'good'], ['Sam', 'the farmer', 'a pumpkin', 'good'], ['Ana', 'the toy seller', 'a kite', 'good'], ['Dad', 'the barber', 'a haircut', 'service'], ['Grandma', 'the bus driver', 'a bus ride', 'service'], ['Mr. Lee', 'the window washer', 'clean windows', 'service']]);
-    const money = rng() < 0.5; const answer = money ? capFirst(seller) : buyer; const other = money ? buyer : capFirst(seller);
-    return qve11Ask(rng, { story: `${buyer} pays ${seller} for ${what}.`, prompt: money ? 'Who has the money now?' : `Who got a ${kind}?`, answer, others: [other], about: [`pays ${what}`], explain: `${buyer} gave the money and got ${what}. ${capFirst(seller)} ${kind === 'good' ? `gave ${what}` : 'did the work'} and got the money.`,
-      note: () => ({ name: other, why: money ? `gave the money, and got ${what} for it.` : `${kind === 'good' ? `gave ${what}` : 'did the work'}, and got the money for it.` }) }); },
+  // Our community's Goods and services: the money goes round, from one buyer to the next, so who has it now, and who got the good or the service?
+  // The same seller is second in one story and last in another, so the question alone tells nothing. (The coins left that lesson for the two
+  // above in this pass, and its room went to what each side of a trade gets.)
+  'qve11-who-has': (rng) => { const a = pick(rng, ['Mia', 'Leo', 'Sam', 'Ana']); const good = pick(rng, [['the hat maker', 'a hat'], ['the baker', 'some bread'], ['the farmer', 'a pumpkin'], ['the toy maker', 'a kite']]); const work = pick(rng, [['the barber', 'a haircut'], ['the bus driver', 'a bus ride'], ['the window washer', 'clean windows'], ['the doctor', 'a checkup']]);
+    const [[b, x], [c, y]] = rng() < 0.5 ? [good, work] : [work, good]; const kind = (w) => (w === good[1] ? 'good' : 'service'); const ask = pick(rng, ['money', 'good', 'service']); const got = ask === kind(x) ? a : b; const answer = capFirst(ask === 'money' ? c : got);
+    return qve11Ask(rng, { story: `${a} pays ${b} for ${x}. Then ${b} pays ${c} for ${y}.`, prompt: ask === 'money' ? 'Who has the money now?' : `Who got a ${ask}?`, answer, others: [a, b, c].map(capFirst).filter((w) => w !== answer), about: [`pays ${x} ${y}`],
+      explain: ask === 'money' ? `The money went from ${a} to ${b}, and then to ${c}.` : `${answer} got ${got === a ? x : y}, and that is a ${ask}. ${ask === 'good' ? 'You can touch it.' : 'It is work done for somebody.'}`,
+      note: (w) => ({ name: w, why: w === capFirst(c) ? 'was paid last, and has bought nothing yet.' : ask !== 'money' ? `got ${w === a ? x : y}, and that is a ${kind(w === a ? x : y)}.` : `had the money, and paid it for ${w === a ? x : y}.` }) }); },
 });
 
 // ---- Pass OE (engineer E2): the banks of pre-K 3's Quick look and pre-K 4's Quick look to six (PK3 and PK4 V.A.2, "instantly recognizes

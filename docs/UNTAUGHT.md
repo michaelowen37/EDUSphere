@@ -2,13 +2,10 @@
 
 Modules where a question can ask for a worded answer the lesson never says. Numbers, pictures and computed answers are not counted. Fix by teaching the fact in the lesson (or a story), or by narrowing the generator.
 
-Modules: 3 of 952.
+Modules: 0 of 952.
 
 | Grade | Subject | Module | Answers never said in the lesson |
 |---|---|---|---|
-| 1 | Speech | give-the-steps | push the button, rinse the brush, buckle your helmet |
-| 1 | Speech | add-to-the-talk | florentina's, jedidiah's, lisandro's, archibald's, ozias's, evangeline's |
-| 1 | Speech | meet-and-tell | what she likes, her name |
 
 ## Pictures and letters asked for by name and never said
 

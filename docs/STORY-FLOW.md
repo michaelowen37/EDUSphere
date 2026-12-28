@@ -26,7 +26,7 @@ Generated 2026-12-28. 137 of 1115 stories have at least one paragraph that reads
 
 | Grade | Kind | Story | Paragraph | Why | Sentence lengths |
 |---|---|---|---|---|---|
-| 1 | long | adding-1 | 9 of 12 | choppy | 5, 3, 5, 9, 11 |
+| 1 | long | adding-1 | 9 of 12 | choppy | 5, 3, 5, 8, 11, 15 |
 | 3 | long | art-3 | 3 of 8 | choppy | 6, 14, 3, 2, 3, 13, 3, 3 |
 | 3 | story | building-fractions | 2 of 6 | choppy | 5, 3, 2, 8, 17 |
 | 3 | story | character-and-setting | 2 of 6 | monotone | 7, 5, 7, 6, 11 |

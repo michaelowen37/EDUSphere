@@ -2009,7 +2009,7 @@ Reviewed to the full standard so far: 285 of 2030 items; first pass only (accura
 |  | `w-early-what-makes-a-coin-worth` | A dime is smaller than a nickel, but it is worth more. What do you think makes a coin worth something? |
 |  | `w-early-say-it-with-no-words` | A little sign can say is greater than, and it is not a word. Can you say something with no words at all? |
 |  | `w-early-can-everything-be-undone` | Take four away, and adding four puts them back. Can everything be undone? |
-|  | `w-early-why-so-many-twos` | You have two hands, two eyes and two feet. Why do you think so much of you comes in twos? |
+|  | `w-early-why-so-many-twos` | Most people have two hands, two eyes and two feet. Why do you think so much of us comes in twos? |
 |  | `w-early-shapes-found-or-made` | A honeycomb is full of hexagons, and nobody taught the bees. Did people make up shapes, or did they find them? |
 |  | `w-early-if-every-clock-stopped` | The long hand of a clock goes around every hour, even when nobody looks. If every clock stopped, would time stop too? |
 |  | `w-early-see-a-word-and-not-read-it` | Look at a word you know, and try hard not to read it. Can you see a word and not read it? |

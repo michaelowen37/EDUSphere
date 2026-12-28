@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35745 clips, 4,112,472 characters in all; the longest clip is 608 characters and the longest whole story 3,670, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35746 clips, 4,113,207 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31186 | 3,096,419 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31187 | 3,097,154 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 31439 | 3,128,119 |
+| Pre-K to grade 2 | 31440 | 3,128,854 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -106,7 +106,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 | story | 6956 |
 | lesson line | 26260 |
 | long story title | 116 |
-| long story | 989 |
+| long story | 990 |
 | next long story title | 4 |
 | next long story | 41 |
 | game welcome | 345 |
@@ -2494,7 +2494,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5112-1: [calmly] It was library day, and Morwenna had thirteen books to take back. [worried] She piled them up by the door, and there were only nine.
 - S5112-2: [uncertain] How many were still hiding in the house? [slowly] Morwenna started to count back nine steps from thirteen, and she got mixed up on the way down.
 - S5112-3: [pause] [curious] So she asked it another way. [in a low, thoughtful voice] Nine and what number make thirteen? she said. Ten, eleven, twelve, thirteen. Four books are hiding!
-- S5112-4: [eagerly] So Morwenna hunted in every single room of the house. One book was under her bed, one was behind the couch, and one was in the laundry basket.
+- S5112-4: [eagerly] So Morwenna went hunting through the house, one room at a time. One book was under her bed, one was behind the couch, and one was in the laundry basket.
 - S5112-5: [calmly] Morwenna put them on the pile and checked. [in a low, thoughtful voice] Nine and three make twelve, she said, not thirteen. One book is still out there.
 - S5112-6: [delighted] She found it in the kitchen, where Mom was reading it with her feet up. [in a warm, laughing voice] It is about dinosaurs, said Mom, and I am not done! [warmly] Morwenna waited two more pages, and then nine and four made thirteen.
 - S5112-7: [slowly, warmly] A whole and its two parts belong together. So when you take away, ask it as adding. Adding is a good way to check, too.
@@ -2543,10 +2543,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### The password (S5172, sounds-in-a-row)
 
 - S5172-1: [playfully] Devi built a fort out of two chairs and a blanket, and she made a rule. [in a firm, big-sister voice] Say the password, said Devi, and knock one time for every sound in it.
-- S5172-2: [calmly] Today the password was blimp, like the fat airship on Kiran's pajamas. [in a small, eager voice] Easy, said Kiran. Buh, lll, the igloo sound, puh. [knocking on wood] [calmly] He knocked on the chair four times, and the blanket stayed shut.
+- S5172-2: [calmly] Today the password was blimp, like the fat airship on Kiran's pajamas. [in a small, eager voice] Easy, said Kiran. Buh, lll, the igloo sound, puh. [calmly] He knocked on the chair four times, and the blanket stayed shut.
 - S5172-3: [in a firm, big-sister voice] Wrong, said Devi from inside. [calmly] So Kiran said it louder and faster. He knocked four times again, and the blanket did not move.
 - S5172-4: [pause] [thoughtful] Kiran sat down and said the word as slowly as a snail. His lips shut for a moment, right before puh. [in a small, eager voice] Mmm, said Kiran. Mmm was hiding right before puh!
-- S5172-5: [calmly] He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. [delighted] That made five, so he knocked five times, and the blanket flew open.
+- S5172-5: [calmly] He touched one finger for each sound. Buh, lll, the igloo sound, mmm, puh. [in a small, eager voice] Five! said Kiran. [delighted] He knocked five times, and the blanket flew open.
 - S5172-6: [in a small, eager voice] Tomorrow I pick the password, said Kiran. [playfully] He picked stump, and it was Devi who sat outside and knocked four times. [in a small, eager voice] Wrong, said Kiran happily.
 - S5172-7: [slowly, warmly] Sounds that stand side by side like to hide. So listen for every sound, and listen for its place.
 
@@ -2595,7 +2595,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5197-1: [cheerfully] Dad left a list on the fridge with two jobs on it. Leandro wanted to read it by himself, so Dad went on fixing the sink.
 - S5197-2: [thoughtful] The first job had a hard word before the socks. Leandro said a sound for every letter, and it ended tuh, cuh, huh. That was no word.
 - S5197-3: [in a husky, cheerful voice] Wait, said Leandro. Those last three letters are a team, and they say just the chair sound. Match! [calmly] He matched every sock.
-- S5197-4: [calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Leandro, and he skipped them. [in a husky, cheerful voice] Rub the tub, said Leandro.
+- S5197-4: [calmly] The second job had a long word before the tub. It began with three letters in a row. [thoughtful] Another team, thought Leandro, so he gave them just one sound. [in a husky, cheerful voice] Rub the tub, said Leandro.
 - S5197-5: [playfully] So he rubbed the tub, patting it kindly with a dry sock, the way you pat a puppy. [amused] Dad looked in and asked if the tub felt better.
 - S5197-6: [pause] [curious] Leandro ran back and looked hard at the long word. [in a husky, cheerful voice] These three each keep a sound, said Leandro. Sss, cuh, rrr. Scrub! [calmly] Out came the brush, and the tub got a real bath.
 - S5197-7: [slowly, warmly] Three letters side by side are not always a team. Say all three, or scrub turns into rub.
@@ -2705,7 +2705,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S347-1: Sam told the story of his kite. [jumbled, hurried] Dad got it down, it went up, it got stuck. [puzzled] His mom looked confused and asked what happened first.
 - S347-2: [thoughtful] All of it was true, but it was in the wrong order, with the end at the start.
 - S347-3: [wind blowing] Sam tried again. First, the kite went up, high in the wind. Then it caught in a tree and got stuck.
-- S347-4: [clear, in order] Last, Dad climbed up and got it down. Three little words, first, then, last, and now the day made sense.
+- S347-4: [clear, in order] Last, Dad reached up and got it down. Three little words, first, then, last, and now the day made sense.
 - S347-5: [pleased] Mom nodded, because she could see it now. Up, stuck, down, in that order.
 - S347-6: [warm] Sam told the story again at dinner, in new words this time. What happened stayed the same, first, then, last, and everyone understood it.
 - S347-7: [slowly, warmly] First, then and last put the parts in order. The words can change, but what happened has to stay the same.
@@ -2729,7 +2729,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5237-5: [in a quick, proud voice] Peaches, he read. One word, and it means more than one! [calmly] Grandpa read it to the very end and set off.
 - S5237-6: [curious] Later, Grandpa put a paper bag on the table. Suresh looked inside and counted. Two peaches! [in a slow, teasing voice] Two is more than one, said Grandpa. You never said how many.
 - S5237-7: [warmly] Suresh had pictured a heap, and Grandpa had pictured two. They ate one peach each.
-- S5237-8: [slowly, warmly] The letter S at the end of a word can mean more than one. Read to the very end, because one small letter changes the picture in your mind.
+- S5237-8: [slowly, warmly] The letter S at the end of a word can mean more than one. Read to the very end, because a small ending changes the picture in your mind.
 
 ### The board at the garden gate (S5242, now-or-done)
 
@@ -2744,7 +2744,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Boom for every beat (S5247, every-beat-has-a-vowel)
 
 - S5247-1: [cheerful] Uncle had a drum game on the porch. He held up a word card, and Jacinta hit the drum once for every beat.
-- S5247-2: [proud] Her trick was to count the vowel letters. Rabbit had two, [a drum beating twice] so she hit the drum twice, boom, boom. Robot had two as well.
+- S5247-2: [proud] Her trick was to count the vowel letters. Rabbit had two, so she hit the drum twice, boom, boom. Robot had two as well.
 - S5247-3: [curious] Then Uncle held up boat. Jacinta saw two vowel letters and hit the drum twice. [puzzled] She tried to say boat in two beats, and it sounded silly.
 - S5247-4: [worried] Kite went wrong the same way, and her trick was broken.
 - S5247-5: [pause] [thoughtful] She put the sticks down and said boat slowly, with a hand on her chin. Her mouth opened just one time.
@@ -2819,12 +2819,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### In the hand (S5282, fix-it-as-you-read)
 
-- S5282-1: [warmly] Indira was reading the bedtime book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.
+- S5282-1: [warmly] Under one blanket on the couch, Indira read a picture book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.
 - S5282-2: [cheerful] Indira read it fast. [in a clear, steady voice] The pup dug in the hand, she read. [in a squeaky, giggly voice] In the hand? Ow! said Raghav, [calmly] and he hid his own hands under the blanket.
 - S5282-3: [curious] That made no sense, so Indira picked a word that did. [in a clear, steady voice] The pup dug in the dirt, she read. [doubtful] But the word on the page began with sss, and dirt did not.
 - S5282-4: [pause] [thoughtful] One word made no sense, and one word did not fit the letters. Indira put her finger under the word and went slowly.
 - S5282-5: [in a clear, steady voice] Sss, the apple sound, nnn, duh, said Indira. Sand! The letters fit, and a pup can dig in sand. It has to pass both tests.
-- S5282-6: [warmly] She read the whole line again, and it was right. Raghav looked at the pup for a while. [in a squeaky, giggly voice] Now read the hand one again, he said.
+- S5282-6: [warmly] She read the whole line one more time, from the start to the period, and now it was right. [cheerful] Raghav took out both hands and pointed at the pup. [in a squeaky, giggly voice] Dig in the sand, he told it, not in me!
 - S5282-7: [slowly, warmly] A word has to pass two tests. Do the letters fit? Does it make sense?
 
 ### Tall sticks, bumps and zigzags (S350, tracing-more-small-letters)
@@ -4969,9 +4969,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5157-1: [warmly] At the yard sale next door, Carmen found a little blue bench. [curious] Would it fit under her bedroom window? The window was at home, and the bench was here.
 - S5157-2: [calmly] She held her arms as wide as the bench and walked home beside Mom, stiff as a scarecrow.
-- S5157-3: [calmly] On the stairs her nose itched, and Carmen scratched it. [dismayed] When she put them back up, she had no idea how wide they had been.
+- S5157-3: [calmly] On the stairs her nose itched, and Carmen scratched it. [dismayed] When she put her arms back up, she had no idea how wide they had been.
 - S5157-4: [pause] [thoughtful] Arms change. Carmen needed something that would stay the same all the way. In her pocket was a long piece of string.
-- S5157-5: [calmly] Back at the sale with Mom, she held the string along the bench, which stopped before its end. At home, the wall under her window went past the end of the string.
+- S5157-5: [calmly] Back at the sale with Mom, she held the string along the bench. The bench stopped first. At home, the wall under her window went past the end of the string.
 - S5157-6: [in a clear, busy voice] The bench is shorter than the string, said Carmen, and the string is shorter than the wall. So the bench is shorter than the wall!
 - S5157-7: [delighted] Mom carried the bench home, and it slid in under the window. The bench and the wall had never met before.
 - S5157-8: [slowly, warmly] Use the same string for both. Then you can tell which is longer, even when they never meet.
@@ -5071,7 +5071,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5307-1: [calmly] The lights went out at Grandma's house with a click. [softly] Haruto and his cousin Ulla sat on the sofa in the dark.
 - S5307-2: [in a small, breathy voice] The wind is howling at the window, whispered Ulla, and the stairs are creaking. [calmly] She pulled the blanket up to her nose.
 - S5307-3: [in a bright, steady voice] There is nothing to be scared of, said Haruto. [calmly] It did not help one bit, and Ulla only held on to his sleeve.
-- S5307-4: [curious] Then Haruto sniffed, and something smelled like butter. [calmly] From the kitchen came a pop, pop, pop, where Grandma stood at the stove with her flashlight.
+- S5307-4: [curious] Then Haruto sniffed, and something smelled like butter. [calmly] From the kitchen, where Grandma stood at the stove with her flashlight, came a pop, pop, pop.
 - S5307-5: [pause] [in a bright, steady voice] Listen, said Haruto. The wind is humming a soft song at the window. Rain is tapping on the roof, popcorn is popping, and we are under one big, warm blanket.
 - S5307-6: [in a small, breathy voice] But it is the same wind, said Ulla. [in a bright, steady voice] Same wind, same window, said Haruto, and I only traded the words. [in a small, breathy voice] Then the wind burped at the window, said Ulla. [delighted] They were still laughing when Grandma came in with the bowl.
 - S5307-7: [slowly, warmly] Same wind, same window. A writer can pick words for your ears and your nose. Words can give you a feeling, too.
@@ -5128,9 +5128,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The moon under the couch (S5342, plays)
 
-- S5342-1: [cheerful] Oswald and his little sister Nefeli had a play ready for Grandma. [calmly] It was about two bears at night, so a paper moon was taped to the lamp.
+- S5342-1: [cheerful] Oswald and his little sister Nefeli had a play ready for Grandma. [calmly] It was about two bears at night, so a paper moon was taped to the bookcase.
 - S5342-2: [calmly] Oswald pulled the blanket curtain open. [surprised] Down came the moon! It rolled far under the couch, where no arm could reach it.
-- S5342-3: [worried] Now the stage looked like any sunny afternoon. [curious] Oswald stood a round cracker on the lamp for a new moon. [amused] It slid off, and Nefeli the bear ate it.
+- S5342-3: [worried] Now the stage looked like any sunny afternoon. [curious] Oswald stood a round cracker on the bookcase for a new moon. [amused] It rolled off, and Nefeli the bear ate it.
 - S5342-4: [in a tiny, growly voice] Just tell Grandma it is night, whispered Nefeli. [calmly] Oswald shook his head. [pause] [curious] He thought about what night was like at their house.
 - S5342-5: [in a quick, bright voice] I know, said Oswald. We can show it! [calmly] He gave a huge yawn and rubbed his eyes. [softly] Next he tiptoed across the rug. Nefeli lay down and snored a bear's snore.
 - S5342-6: [in a soft, crackly voice] Oh my, it is the middle of the night, said Grandma. [warmly] Oswald grinned under his bear ears, because nobody had told her so. [amused] The moon turned up at bedtime, stuck to the bottom of Grandma's slipper.
@@ -5183,7 +5183,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5372-3: [determined] Rigoberto pulled on the lid, and after that he shook the whole box. Something slid around inside. [sadly] The lock did not care one bit.
 - S5372-4: [pause] [curious] He sat down on the rug and read the note once more, slowly. One little word jumped out at him.
 - S5372-5: [in a quick, bouncy voice] After! said Rigoberto. I heard about the box first, but the boot came first. That little word was telling me when.
-- S5372-6: [calmly] His rain boot stood by the door, and a small key lay down in its toe. [delighted] The lock opened with a click, and inside the box was a red kite. [in a quick, bouncy voice] Before you fly it, come and hug me, he read. [warmly] So Rigoberto hugged Grandma first.
+- S5372-6: [calmly] His rain boot stood by the door, and a small key lay down in its toe. [delighted] The lock opened with a click, and inside were a red kite and one more note. [in a quick, bouncy voice] Before you fly it, come and hug me, he read. [warmly] So Rigoberto hugged Grandma first.
 - S5372-7: [slowly, warmly] Some little words are tricky. After and before tell you what came first, even when you hear it last.
 
 ### A worm made of paper (S5377, two-books-one-topic)
@@ -5203,7 +5203,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5452-3: [in a calm, smiling voice] I was not done, said Mom from the doorway. [calmly] Tarun stopped and listened, all the way to the end this time. [in a calm, smiling voice] A guest is coming on Friday, for one week, and will stay in your room.
 - S5452-4: [pause] [curious] Tarun sorted it out on his fingers. [in a quick, husky voice] On Friday tells when, he said. A week tells how long, and my room tells where.
 - S5452-5: [in a quick, husky voice] But you never said who, so that part is still missing. Who is coming? [in a calm, smiling voice] Captain is, said Mom. Aunt Hildegard is going on a trip, and Captain is her goldfish.
-- S5452-6: [amused] Tarun looked at the checkers and laughed. [warmly] On Friday, he put the pillow away and moved a chair beside the fishbowl. He played both sides of the board, and Captain watched every move.
+- S5452-6: [amused] Tarun looked at the checkers and laughed. [warmly] On Friday, he put the pillow away and moved a chair beside the fish tank. He played both sides of the board, and Captain watched every move.
 - S5452-7: [slowly, warmly] First, listen all the way to the end. Then ask for the part that is still missing.
 
 ### Twice as sour (S5457, give-the-steps)
@@ -5303,7 +5303,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Behind the couch (S5427, teach-somebody)
 
 - S5427-1: [warmly] Dunstan was going to Grandma's, so he wrote his sister Opal a page, How to Feed the Fish. [calmly] He would not be there to help, so he hid behind the couch to test it.
-- S5427-2: [in a cool, sure voice] Open the jar, read Opal. Pour in the food. [calmly] She held the whole jar over the bowl, and there she stopped.
+- S5427-2: [in a cool, sure voice] Open the jar, read Opal. Pour in the food. [calmly] She held the whole jar over the fish tank, and there she stopped.
 - S5427-3: [in a cool, sure voice] How much food? asked Opal. [calmly] The empty room did not answer, and behind the couch Dunstan bit his sleeve to keep quiet.
 - S5427-4: [calmly] Opal shrugged and began to tip the jar. [in a loud, squeaky voice] Stop! yelled Dunstan, and he popped up like toast. Only a pinch!
 - S5427-5: [pause] [thoughtful] He looked at his page. [in a loud, squeaky voice] I know how much by heart, so I forgot to write it, said Dunstan. I will be at Grandma's, and the page has to say it all.

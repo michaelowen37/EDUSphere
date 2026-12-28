@@ -14540,7 +14540,7 @@ function OpenLinePic({ from = 0, to = 10, labels = [], dots = [], bare = false, 
       <line x1="6" y1="48" x2="294" y2="48" stroke="#2E2E2E" strokeWidth="2.5" />
       <path d="M6 48 L14 43 L14 53 Z" fill="#2E2E2E" /><path d="M294 48 L286 43 L286 53 Z" fill="#2E2E2E" />
       {ticks.map((v) => <line key={`t${v}`} x1={xAt(v)} y1={labels.includes(v) ? 40 : 43} x2={xAt(v)} y2={labels.includes(v) ? 56 : 53} stroke="#2E2E2E" strokeWidth={labels.includes(v) ? 2.5 : 1.5} />)}
-      {labels.map((v) => <text key={`l${v}`} x={xAt(v)} y={bare ? 77 : 74} textAnchor="middle" fontSize={bare ? 20 : 13} fontWeight={bare ? 700 : undefined} fontFamily={FONT} fill="#2E2E2E">{v}</text>)}
+      {labels.map((v) => <text key={`l${v}`} x={bare ? Math.max(2 + String(v).length * 7.4, Math.min(xAt(v), 298 - String(v).length * 7.4)) : xAt(v)} y={bare ? 77 : 74} textAnchor="middle" fontSize={bare ? 20 : 13} fontWeight={bare ? 700 : undefined} fontFamily={FONT} fill="#2E2E2E">{v}</text>)}
       {dots.map((d, i) => <circle key={`d${i}`} cx={xAt(d.at)} cy="48" r={bare ? 7 : 6} fill={B.green} stroke="#2E2E2E" strokeWidth="1.5" />)}
       {(() => {
         // Each dot's name sits above it in one row; the names of close dots spread apart (never past either end), each joined to

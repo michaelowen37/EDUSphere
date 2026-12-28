@@ -17488,6 +17488,10 @@ export const COLOR_PAGES = {
   'stacking-solids': ['D525', 'A puppy sitting beside a castle built of big toy blocks, with a row of cubes for its wall, two cylinders with cones on top for its towers, a triangular prism for the roof over its door, a hill and clouds behind'],
   'half-past': ['D526', 'A child walking on a round brick path around a big bed of flowers, half way around from a tall tree, with three butterflies, a watering can, a bench and hills behind'],
   'bar-graphs-1': ['D527', 'Children in a classroom stacking big blocks into three towers of different heights on a rug, with a shelf of toys, a window with a tree, a potted plant and a sleeping cat'],
+  'from-idea-to-plan': ['D528', 'A frog hopping out of an open tent, two sleeping bags and a lantern inside, a hat on the grass, pine trees and a moon behind, drawn as an outline to color'],
+  'say-more': ['D529', 'A wet dog shaking off water beside a round tub, drops flying everywhere, a towel over a chair and a cat hiding under it, drawn as an outline to color'],
+  'my-true-story': ['D530', 'A giant snowball wearing a tall hat beside a garden gate, a small sled, two mittens on the fence and a bird on the gate, drawn as an outline to color'],
+  'teach-somebody': ['D531', 'A paper crown with big jewels on a table, a roll of tape, five crayons and a sock puppet with two round eyes leaning on a jar, drawn as an outline to color'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

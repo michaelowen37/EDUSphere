@@ -6867,6 +6867,160 @@ function GRADE1_WRITING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.iv in part (adjectives, including articles; this lesson teaches choosing an adjective, and the articles a, an and the, and leaves out editing the child\'s own draft), and Common Core L.1.1.F in part (use frequently occurring adjectives; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the articles, and leaves out demonstratives, such as this and that, and the child using them).'],
     generators: ['qvw1-tell-which', 'qvw1-tell-find', 'qvw1-tell-an', 'qvw1-tell-same', 'qvw1-tell-about'],
   },
+  // From an idea to a plan (pass QV, engineer W3). Kindergarten drew three boxes for a story it was given. The one new thing: an idea has to be the
+  // right size, one time when something happened, and a plan can be a few words that bring the whole day back, with more than one thing in its middle.
+  {
+    id: 'from-idea-to-plan',
+    order: 4,
+    title: 'From an idea to a plan',
+    tagline: 'Find one small time, and plan it in a few words',
+    requires: ['read-the-sentence'],
+    requiresWhy: { 'read-the-sentence': 'A plan here is a few written words, so you read a line first, as Read the sentence teaches.' },
+    lesson: {
+      paragraphs: [
+        'Your whole summer is too big for one story. The day a frog hopped into your tent is just right, because it is one time and something happened.',
+        'A plan does not need whole sentences. Two words can bring a whole day back, if they are the right two.',
+      ],
+      keyIdea: 'Pick one small time when something happened. Then plan the beginning, the middle and the end in a few words.',
+      example: { kind: 'print', text: 'frog   tent', caption: 'Two words are a plan. They bring back the night a frog got in the tent.' },
+      pictures: [{ serial: 'P500', alt: 'A girl of about six with short curly black hair and dark brown skin in a teal sweater, kneeling on a grassy hill and holding a pencil over a small pad of paper, looking up at a red kite caught in the top of a tall tree', step: 10 }],
+      script: [
+        { say: 'Genevieve wants to write a true story, but she cannot think of one. So she starts a list. When you make a list, anything can go on it.', show: { kind: 'icon', name: 'list' } },
+        { say: 'Her list is times something got lost. Which idea goes on that list? My mitten was gone. I tied my own shoes at last goes on another list, because nothing got lost.', show: { kind: 'icon', name: 'list' } },
+        { say: 'Still stuck? Try a new list. Times I did something for the first time, times I helped somebody, or times the weather surprised us.', show: { kind: 'icon', name: 'list' } },
+        { say: 'Now she can pick one. Which idea is too big for one story? Everything I did last summer. That is really a hundred little stories, and nobody could tell them all.', show: { kind: 'print', text: 'last summer' } },
+        { say: 'Which idea has nothing that happens? Kites are fun. It tells what she thinks about a kite, and then it stops.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Which idea is just right for one story? The day my kite got stuck in a tree. It is just one time, and something happens.', show: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'icon', name: 'tree' } } },
+        { say: 'You have little stories like that, too. Think of a night in a tent, a goat at a farm, or a boat on a pond.', show: { kind: 'row', items: [{ kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'boat' }] } },
+        { say: 'Maybe yours has a cake on the floor, a lost key, or a shoe in the mud. It could have an umbrella in the wind, or a drum with a hole in it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'key' }, { kind: 'icon', name: 'shoe' }] } },
+        { say: 'It could be about a new puppy, a sled in the snow, the wrong bus, a hen on the roof, or the night every lamp went out.', show: { kind: 'row', items: [{ kind: 'icon', name: 'puppy' }, { kind: 'icon', name: 'sled' }, { kind: 'icon', name: 'hen' }] } },
+        { say: 'Now she makes a plan, and she does not need whole sentences yet. Which short note will help her remember it? Kite, tree. Those two words bring the whole day back.', show: { kind: 'print', text: 'kite   tree' } },
+        { say: 'Which short note could be about any day at all? Fun, day. She has had lots of fun days! And, the is no help either, because every story has those words.', show: { kind: 'print', text: 'fun   day' } },
+        { say: 'A plan has a beginning, a middle and an end. My kite got stuck in a tree. Where does that part go? The beginning, because it tells how it all started.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'The kite came down, and we cheered. That one is the end. It tells how it all turned out.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'What could go in the middle? I pulled the string, and the kite would not move. My aunt shook the branch, too. A middle can hold two things, or even three!', show: { kind: 'icon', name: 'kite' } },
+        { say: 'I put my kite away at home. That really happened, but the story was over by then, so it is not part of the middle.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Your turn, with a grown-up. Make a list of three little times that happened to you, and pick one. Then get a pencil, and write a word or two for the beginning, the middle and the end.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11A in part (plan a first draft by generating ideas for writing such as by drawing and brainstorming; this lesson teaches listing ideas, picking one and planning it in a few words, and leaves out drawing and the child\'s own list, which the last line hands to a grown-up) and 1.11B.i in part (develop drafts in oral, pictorial, or written form by organizing with structure; this lesson has the child choose what goes at the beginning, in the middle and at the end, and leaves out the draft itself), and with Common Core W.1.5 in part (this lesson teaches keeping to one topic before writing, and leaves out answering real friends).'],
+    generators: ['qvw3-plan-list', 'qvw3-plan-small', 'qvw3-plan-note', 'qvw3-plan-where', 'qvw3-plan-gap'],
+  },
+  // Say more (pass QV, engineer W3). Kindergarten answered where, when and who. The one new thing: each joining word makes a promise about what comes next
+  // (and one more thing, but a surprise, because a reason), and a detail earns its place when it shows something and belongs to this story.
+  {
+    id: 'say-more',
+    order: 5,
+    title: 'Say more',
+    tagline: 'Add what a reader wants, and join it with and, but or because',
+    requires: ['from-idea-to-plan'],
+    requiresWhy: { 'from-idea-to-plan': 'You go back and add to a story, and From an idea to a plan is where you start one.' },
+    lesson: {
+      paragraphs: [
+        'A reader is not there to ask you things, so you have to guess the question. If you write, I won a prize, everybody will want to know what for.',
+        'Three small words help you say more. Use and for one more thing, but for a surprise, and because when you want to tell why.',
+      ],
+      keyIdea: 'Add what a reader still wants to know. Use and for one more thing, but for a surprise, and because to tell why.',
+      example: { kind: 'print', text: 'I had my umbrella, but it never rained.', caption: 'But gets the reader ready for a surprise.' },
+      pictures: [{ serial: 'P501', alt: 'A happy brown dog with a white chest dripping wet beside a round tub, licking the chin of a boy of about six with straight black hair and light tan skin in a yellow raincoat, bubbles on his sleeves', step: 8 }],
+      script: [
+        { say: 'You wrote a story. Is it done? Maybe not yet! Pick up your pencil and read it again, and this time, make believe you are somebody else.', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'Alistair wrote, I won a prize. What would a reader still want to know? What did you win it for? He never told us, so he can add it.', show: { kind: 'print', text: 'I won a prize.' } },
+        { say: 'Did you win a prize? Which question did the story answer already? That one, because it is right there in his sentence.', show: { kind: 'print', text: 'I won a prize.' } },
+        { say: 'Now for three small words that join things. The word and adds one more thing. I have a red crayon and a blue one.', show: { kind: 'icon', name: 'crayon' } },
+        { say: 'The word but gets us ready for a surprise. I looked and looked for my hat, but I could not find it. Which word joins them best? And would just add it on, so but is best.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'The word because tells why. I put on my coat because it was cold outside.', show: { kind: 'icon', name: 'coat' } },
+        { say: 'Here is the start of one. I took my umbrella because. Which end fits? The sky was gray, because that is a reason.', show: { kind: 'icon', name: 'umbrella' } },
+        { say: 'What if the start is, I took my umbrella but? Now it needs a surprise. It never rained!', show: { kind: 'icon', name: 'umbrella' } },
+        { say: 'You can also show what you mean. The dog was happy. Which one helps a reader see it? The dog wagged her tail and licked my chin.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'The dog was very, very, very happy. That one is longer. Still, it shows nothing new, because we do not see the dog do a thing.', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Where should a new part go? Listen to my story. I made a kite. I ran up a hill. My dad ate a snack.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'I want to add, it had a long blue tail. Which sentence does the new part go with? I made a kite, because a hill does not have a tail.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'My story is about the day my kite got stuck in a tree. My cousin has a green kite, too. Which one does not help this story? That one. It is no part of what happened.', show: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'icon', name: 'tree' } } },
+        { say: 'My aunt shook the branch. Which one helps this story? That one does, because she did it on the very day the kite got stuck.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Your turn, with a grown-up. Tell a little story out loud, and let your grown-up ask you one question. Add your answer, and try to use the word because. A pencil can help you keep it.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11B.ii in part (develop drafts in oral, pictorial, or written form by developing an idea with specific and relevant details; this lesson teaches telling a detail that shows something and belongs, and leaves out the child\'s own draft) and 1.11C in part (revise drafts by adding details in pictures or words; this lesson has the child choose the words to add and where they go, and leaves out adding a picture and the child\'s own draft, which the last line hands to a grown-up), and with Common Core W.1.5 in part (this lesson teaches adding details that answer a reader, and leaves out real friends and their questions) and L.1.1.G in part (this lesson teaches and, but and because, and leaves out other joining words, such as or and so, and the child using them).'],
+    generators: ['qvw3-more-join', 'qvw3-more-end', 'qvw3-more-ask', 'qvw3-more-see', 'qvw3-more-where', 'qvw3-more-fit'],
+  },
+  // My true story (pass QV, engineer W3). Kindergarten told what happened and said how it felt. The one new thing: a writer can show a feeling and never
+  // name it, and can tell how much time went by where a child would only say then. Its last two lines can rhyme, which is the poetry in the standard.
+  {
+    id: 'my-true-story',
+    order: 6,
+    title: 'My true story',
+    tagline: 'Start it, show how it felt, and know when it is over',
+    requires: ['say-more'],
+    requiresWhy: { 'say-more': 'You choose lines that show things, as Say more does.' },
+    lesson: {
+      paragraphs: [
+        'A story about you says I, me and my. Start by telling when it was and who was there, so a reader can come along with you.',
+        'You do not have to write that you were scared. Write that your knees shook, and the reader will know.',
+      ],
+      keyIdea: 'Tell what happened to you in order, show how it felt by what you did, and stop when a reader knows how it turned out.',
+      example: { kind: 'print', text: 'My eyes got big, and I said, no way!', caption: 'Nobody wrote the word surprised, and you still know.' },
+      pictures: [{ serial: 'P502', alt: 'A girl of about six with long straight brown hair and light skin in a red striped shirt, sitting beside her grandfather, a man with white hair and glasses in a green cardigan, on a wide couch by a rainy window, one open book across both of their laps', step: 2 }],
+      script: [
+        { say: 'Genevieve found a snail, and she writes a true story about it. I found a snail. It is her own story, so she says I.', show: { kind: 'print', text: 'I found a snail.' } },
+        { say: 'Her friend tells you about it. What does the friend say? She found a snail. And if her dad writes a note to Genevieve, the note says, you found a snail.', show: { kind: 'print', text: 'She found a snail.' } },
+        { say: 'Which one could start the story? One rainy day, I sat down by Grandpa with a book. It tells when it was, and it tells who was there.', show: { kind: 'pair', a: { kind: 'icon', name: 'grandpa' }, b: { kind: 'icon', name: 'book' } } },
+        { say: 'Which one could come in the middle? Then I got to a word I did not know. Something went wrong with the book, and we want to know what she did.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Which one could end the story? Grandpa hugged me, and now I read to him every night. Now we know how it all turned out.', show: { kind: 'icon', name: 'grandpa' } },
+        { say: 'Then the phone rang. That is no good for an end! It starts something new, and now a reader wants to know who called.', show: { kind: 'icon', name: 'phone' } },
+        { say: 'An end has to fit its own story, too. The pizza came out crooked, and we ate every bite. That fits a story about pizza, and not one about a book.', show: { kind: 'icon', name: 'pizza' } },
+        { say: 'We say then a lot. I put bread in the toaster. Then the toast popped up. How much later was it? A minute later. That is a very short time.', show: { kind: 'icon', name: 'toast' } },
+        { say: 'I went to sleep. Then I saw snow outside my window. A whole night went by, so it was the next morning.', show: { kind: 'icon', name: 'snow' } },
+        { say: 'My puppy could sit in my lap. Then he was as big as me! It takes a long, long time to grow like that, so it was a year later.', show: { kind: 'icon', name: 'puppy' } },
+        { say: 'Here is a trick that writers love. I was scared. Which line shows it? I hid behind my dad, and my knees shook. You can tell, and I never had to say scared.', show: { kind: 'print', text: 'My knees shook.' } },
+        { say: 'I was tired. My eyes kept falling shut. I was sad. A tear ran down to my chin. And if I was mad, I stomped my foot and folded my arms.', show: { kind: 'print', text: 'tired   sad   mad' } },
+        { say: 'I was happy. I danced all around the kitchen. I was surprised. My mouth fell open, and I dropped my spoon.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'You can end with two lines that rhyme. My kite got caught up in a tree. My aunt reached up and set it free. Tree and free rhyme.', show: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'icon', name: 'tree' } } },
+        { say: 'My aunt reached up and set it loose. That makes sense, too. Which word makes it rhyme? Free does, because loose does not sound like tree at the end.', show: { kind: 'icon', name: 'tree' } },
+        { say: 'Your turn, with a grown-up. Tell one true thing that happened to you, and show how it felt. Then make up two lines that rhyme, and use a pencil to write them down together.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.12A in part (dictate or compose literary texts, including personal narratives and poetry; this lesson teaches how a personal narrative starts, moves on, shows a feeling and ends, and how two last lines rhyme, and leaves out other poems and the child\'s own story, which the last line hands to a grown-up), and with Common Core W.1.3 in part (this lesson teaches the order of events, words that tell how much time went by, details that show a feeling and an end, all by choosing, and leaves out the child\'s own writing).'],
+    generators: ['qvw3-mine-start', 'qvw3-mine-end', 'qvw3-mine-later', 'qvw3-mine-feel', 'qvw3-mine-who', 'qvw3-mine-rhyme'],
+  },
+  // Teach somebody how (pass QV, engineer W3). Kindergarten put steps in order, and traded two to see if the page still worked. The one new thing: the page
+  // has to work with nobody there to help, so it lists what you need, answers a reader's question before it is asked, and is tested by doing only what it says.
+  {
+    id: 'teach-somebody',
+    order: 7,
+    title: 'Teach somebody how',
+    tagline: 'A page that works even when you are not there',
+    requires: ['doing-words'],
+    requiresWhy: { 'doing-words': 'A step starts with a verb, which Doing words teaches.' },
+    lesson: {
+      paragraphs: [
+        'When you show somebody how, you can point and help. A page cannot do that, so it needs a list of what to get and every one of the steps.',
+        'How do you find the step you forgot? Do only what your page says, and nothing more. You will get stuck right where the hole is.',
+      ],
+      keyIdea: 'Give your page a title, a list of what you need, and every step in order. Then test it by doing only what it says.',
+      example: { kind: 'print', text: 'Fold the paper in half.', caption: 'A step starts with what to do.' },
+      pictures: [{ serial: 'P503', alt: 'A boy of about six with curly red hair and freckled fair skin in a blue shirt, sitting on a rug with a gray sock puppet with two round eyes on one hand, making it talk to his little sister, a girl of about three with curly red hair in a yellow dress who is laughing', step: 9 }],
+      script: [
+        { say: 'You know how to do things that other people do not. You can teach them with a page and a pencil. But you will not be there to help, so the page has to say it all.', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'First, it needs a title. Fold the paper into a long strip. Draw bright jewels on the strip with crayons. Which title fits this page? How to Make a Paper Crown.', show: { kind: 'icon', name: 'crayon' } },
+        { say: 'The Day I Made a Paper Crown is a fine title for a story. A page of steps needs one that starts with how to.', show: { kind: 'print', text: 'How to' } },
+        { say: 'Next comes a list of things you need. Read your steps, and look for everything they use. For a crown, that is paper, tape and crayons.', show: { kind: 'row', items: [{ kind: 'icon', name: 'tape' }, { kind: 'icon', name: 'crayon' }] } },
+        { say: 'Which one do you not need? A drum. No step uses it, so leave it off the list.', show: { kind: 'icon', name: 'drum' } },
+        { say: 'Now for the steps. Which line is a step? Fold the paper in half. It starts with a verb, and it tells somebody what to do.', show: { kind: 'print', text: 'Fold the paper in half.' } },
+        { say: 'I folded my paper in half. Which line tells what somebody did? That one does, so it belongs in a story.', show: { kind: 'print', text: 'I folded my paper in half.' } },
+        { say: 'Paper can fold. Which line is a fact about paper? That one. It is true any day at all, and it gives you nothing to do.', show: { kind: 'print', text: 'Paper can fold.' } },
+        { say: 'Time to test a page. Find an old sock. Draw two eyes on the sock with a marker. Open and close your hand to make it talk. But the sock is still on the table!', show: { kind: 'pair', a: { kind: 'icon', name: 'sock' }, b: { kind: 'icon', name: 'marker' } } },
+        { say: 'Which step is missing? Put your hand inside the sock. A step you know by heart is the easy one to forget, and doing just what the page says helps you find it.', show: { kind: 'icon', name: 'sock' } },
+        { say: 'Tell a friend about it. That is fine to do, but the sock can talk without it, so it is not the missing step.', show: { kind: 'icon', name: 'sock' } },
+        { say: 'A reader may still ask you something. Your page says, pour in the rice. A reader asks, how much rice? Pour in two spoons of rice. Which step answers the reader? That one.', show: { kind: 'icon', name: 'spoon' } },
+        { say: 'Pour the rice into the jar. That is a good step, too, and it tells where the rice goes. But this reader asked how much.', show: { kind: 'icon', name: 'jar' } },
+        { say: 'If your job uses scissors, or anything hot, write one more step before that one. Ask a grown-up to help.', show: { kind: 'icon', name: 'scissors' } },
+        { say: 'Your turn, with a grown-up. Pick something you know how to do, take a pencil, and write a title, a list and the steps together. Then your grown-up does only what the page says. Did it work?', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.12B in part (dictate or compose informational texts, including procedural texts; this lesson teaches how a procedural text is made, its title, what you need, its steps and what a reader still asks, and leaves out other informational texts and the child\'s own page, which the last line hands to a grown-up), and with Common Core W.1.2 in part (this lesson teaches naming the topic in a title and choosing what belongs on the page, and leaves out an ending and the child\'s own writing).'],
+    generators: ['qvw3-teach-need', 'qvw3-teach-gap', 'qvw3-teach-reader', 'qvw3-teach-line', 'qvw3-teach-title'],
+  },
 ]; }
 
 // Grade 1's Stories and Books (pass QV): the lessons of the course stories-1. The first four are engineer S1's, each fed by its own table of short
@@ -72451,6 +72605,270 @@ Object.assign(GENERATORS, {
   'qvw1-tell-about': (rng) => {
     const [a, x, b, y] = pick(rng, QVW1_PAIRS); const first = rng() < 0.5; const lineA = `The ${x} ${a} has a ${b}`; const lineB = `The ${a} has ${qucA(`${y} ${b}`)}`; const plain = `The ${a} has a ${b} now`; const [n, answer, other, adj, about] = first ? [a, lineA, lineB, y, b] : [b, lineB, lineA, x, a];
     return qucAsk(rng, { prompt: `Which line tells what the ${n} is like?`, heard: true, answer, key: `qvw1 about ${n} ${first ? x : y}`, explain: `${answer}. The word ${first ? x : y} is about the ${n}.`, wrong: [[other, 'That line', `has the word ${adj}, and that is about the ${about}.`], [plain, 'That line', 'has no adjective in it, only the word now.']] });
+  },
+});
+
+// ---- Planning, adding, telling and teaching (pass QV, engineer W3: From an idea to a plan, Say more, My true story, and Teach somebody how). In
+// plain terms: every question of the four lessons is made from the tables below, so its answer and its reasons cannot disagree with its words, and all
+// of it is heard. QVW3_DAYS holds fourteen little true stories, each about one time. idea is the story in one line; like, a thing to say about it where
+// nothing happens; note, the words that bring it back; at, how it began, two things in the middle, and how it turned out; after, what came when the
+// story was over; off, a true thing about the same subject that is no part of that day.
+export const QVW3_DAYS = {
+  kite: { idea: 'The day my kite got stuck in a tree', like: 'Kites are fun', note: 'Kite, tree', at: ['My kite got stuck in a tree.', 'I pulled the string, and the kite would not move.', 'My aunt shook the branch.', 'The kite came down, and we cheered.'], after: 'I put my kite away at home.', off: 'My cousin has a green kite, too.' },
+  key: { idea: 'The day we got locked out', like: 'Keys are small', note: 'No key', at: ['We got home, and my mom had no key.', 'We looked in every pocket and all over the car.', 'I looked under the mat by the door.', 'The key was in my lunch bag, and we got in.'], after: 'My mom made one more key the next week.', off: 'My mom has a blue key ring.' },
+  tent: { idea: 'The night a frog got in our tent', like: 'Tents are fun', note: 'Frog, tent', at: ['A frog hopped into our tent.', 'I tried to catch the frog in my hat.', 'The frog jumped right onto a pillow.', 'We opened the tent wide, and out hopped the frog.'], after: 'We ate pancakes the next morning.', off: 'Our tent is green on the inside.' },
+  cake: { idea: 'The day I dropped the cake', like: 'Cake is yummy', note: 'Cake, floor', at: ['I dropped the birthday cake on the floor.', 'We all stood there and looked at the mess.', 'Grandpa hunted in the kitchen for something else.', 'We put the candle on a stack of pancakes, and everybody sang.'], after: 'I went to bed very full.', off: 'My grandpa likes lemon cake best.' },
+  goat: { idea: 'The day a goat took my hat', like: 'Goats are funny', note: 'Goat, hat', at: ['A goat at the farm grabbed my hat.', 'I pulled one side, and the goat pulled the other.', 'The farmer held out some hay.', 'The goat let go, and I got my hat back.'], after: 'We drove home from the farm.', off: 'That farm has nine goats.' },
+  boat: { idea: 'The day my toy boat floated away', like: 'Boats are great', note: 'Boat, pond', at: ['My toy boat floated far out on the pond.', 'I blew on the water, and the boat went farther.', 'My uncle reached for it with a long stick.', 'The boat bumped into the grass, and we got it back.'], after: 'We put the boat in the car.', off: 'My uncle has a big boat, too.' },
+  puppy: { idea: 'The first night my puppy cried', like: 'Puppies are cute', note: 'Puppy, crying', at: ['It was bedtime, and my new puppy cried and cried.', 'I gave my puppy a soft blanket.', 'I sang to my puppy.', 'My puppy put his head on my shoe and fell asleep.'], after: 'My puppy ate a big breakfast in the morning.', off: 'My puppy has one white ear.' },
+  sled: { idea: 'The day our sled got stuck', like: 'Sleds are fast', note: 'Sled, stuck', at: ['Our sled got stuck in the snow.', 'We pushed the sled as hard as we could.', 'My brother dug with his mittens.', 'The sled slid free, and down the hill we went.'], after: 'We drank warm milk at home.', off: 'My friend has a red sled.' },
+  umbrella: { idea: 'The day the wind took my umbrella', like: 'Umbrellas are pretty', note: 'Umbrella, wind', at: ['The wind pulled my umbrella right out of my hands.', 'I ran after it, and it rolled away again.', 'A man at the bus stop tried to grab it.', 'My umbrella hit a fence and stopped, and I got it back.'], after: 'I hung my wet coat by the door.', off: 'My umbrella has yellow dots on it.' },
+  shoe: { idea: 'The day my shoe got stuck in the mud', like: 'New shoes are nice', note: 'Shoe, mud', at: ['My shoe got stuck in deep mud.', 'I pulled, and only my foot came out.', 'I hopped around on one foot.', 'My dad dug my shoe out, and I put it back on.'], after: 'We washed my shoe at home.', off: 'I can tie my shoes.' },
+  bus: { idea: 'The day I got on the wrong bus', like: 'Buses are loud', note: 'Wrong bus', at: ['I got on the wrong bus after school.', 'I told the driver, and she called my school.', 'I sat right behind the driver and waited.', 'My grandma met me at the bus stop with a big hug.'], after: 'I told my friend about it the next day.', off: 'My bus has a number on the side.' },
+  drum: { idea: 'The day my drum broke', like: 'Drums are loud', note: 'Drum, hole', at: ['My drum got a hole in it right before the show.', 'We put tape on the hole, and it still sounded bad.', 'My teacher looked for another drum.', 'I played on a big pot, and everybody clapped.'], after: 'I put the pot back in the kitchen.', off: 'My drum is red and gold.' },
+  hen: { idea: 'The day our hen got on the roof', like: 'Hens are funny', note: 'Hen, roof', at: ['Our hen flew up on the roof.', 'We called the hen, and she just looked at us.', 'My grandma put some corn on the grass.', 'The hen flapped down for the corn, and she was safe.'], after: 'We shut the gate that night.', off: 'Our hen has brown feathers.' },
+  lamp: { idea: 'The night the lights went out', like: 'The dark is spooky', note: 'Lights, dark', at: ['Every lamp in our house went out.', 'We felt around for the flashlight.', 'My big sister told us jokes in the dark.', 'The lights came back on, and we all cheered.'], after: 'I went to school the next day.', off: 'I have a blue lamp by my bed.' },
+};
+const QVW3_K = Object.keys(QVW3_DAYS); const QVW3_PART = ['Beginning', 'Middle', 'End'];
+export const QVW3_BIG = ['Everything I did last summer', 'My whole year in kindergarten', 'Every place I ever went', 'All the games I ever played', 'Everything that happened when I was five', 'My whole life so far'];
+// Lists that bring ideas, each with four small times that fit it and no other list here.
+export const QVW3_LISTS = [
+  ['times something got lost', ['My mitten was gone', 'We could not find the cat', 'My library book was nowhere', 'I had only one sock left']],
+  ['times I did something for the first time', ['I tied my own shoes at last', 'I rode a bike with no help', 'I put my whole face in the water', 'I read a page all by myself']],
+  ['times I helped somebody', ['I held the door for our neighbor', 'I showed a new boy where to sit', 'I set the table for my aunt', 'I carried a bag for Grandma']],
+  ['times the weather surprised us', ['It rained on our picnic', 'Snow covered the whole car', 'Fog hid the street', 'Thunder shook the windows']],
+];
+const qvw3Say = (s) => (/^(?:I\b|Grandpa)/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1)); const qvw3Icon = (k) => ({ kind: 'icon', name: k }); const qvw3Off = (rng, k) => QVW3_DAYS[pick(rng, QVW3_K.filter((x) => x !== k))];
+const qvw3That = (c, why) => [c, 'That one', why];
+// Three choices of which any can be the one asked for: the right one by its place, and the reasons for the other two.
+const qvw3Three = (all, i, why) => all.map((c, j) => [c, j]).filter(([, j]) => j !== i).map(([c, j]) => qvw3That(c, why[j]));
+Object.assign(GENERATORS, {
+  // A list, and three small times: which one goes on it? Each of the three belongs on some list, so only the list named can tell.
+  'qvw3-plan-list': (rng) => {
+    const [a, b, c] = shuffle(rng, QVW3_LISTS); const answer = pick(rng, a[1]);
+    return qucAsk(rng, { story: `My list is ${a[0]}.`, listen: 'Listen to what the list is for.', prompt: 'Which idea goes on that list?', heard: true, answer, key: `qvw3 list ${answer}`, explain: `${answer}. That is one of the ${a[0]}.`, wrong: [b, c].map((x) => qvw3That(pick(rng, x[1]), `goes on a list of ${x[0]}.`)) });
+  },
+  // One small time, a huge idea, and a thing to say where nothing happens: any of the three can be the one asked for.
+  'qvw3-plan-small': (rng) => {
+    const k = pick(rng, QVW3_K); const D = QVW3_DAYS[k]; const i = randInt(rng, 0, 2); const all = [D.idea, pick(rng, QVW3_BIG), D.like];
+    const why = [['', 'is many stories. Listen for just one time.', 'has nothing that happens in it.'], ['is only one time, so it fits in one story.', '', 'has nothing that happens, so there is no story in it yet.'], ['has something that happens. Listen for one with nothing.', 'has lots of things that happen.', '']][i];
+    return qucAsk(rng, { prompt: ['Which idea is just right for one story?', 'Which idea is too big for one story?', 'Which idea has nothing that happens?'][i], heard: true, answer: all[i], key: `qvw3 day ${k}`, wrong: qvw3Three(all, i, why), explain: ['It is one time, and something happens.', 'It holds lots and lots of little stories. Pick just one of them.', 'It tells what somebody thinks, and then it stops.'][i] });
+  },
+  // A plan in words: the words that bring this day back, beside another day's words, and words that could be about any day. Now and then those are asked for.
+  'qvw3-plan-note': (rng) => {
+    const k = pick(rng, QVW3_K); const D = QVW3_DAYS[k]; const o = qvw3Off(rng, k); const [any, why] = pick(rng, [['Fun, day', 'could be about any fun day at all.'], ['And, the', 'has words from every story there is.'], ['Then, we', 'has words from every story there is.'], ['Nice, good', 'could be about almost any day.']]);
+    if (rng() < 0.35) return qucAsk(rng, { prompt: 'Which short note could be about any day at all?', heard: true, answer: any, key: `qvw3 day ${k}`, explain: `${any}. That note brings nothing back, because it fits every day.`, wrong: [D, o].map((x) => qvw3That(x.note, 'brings back one special day.')) });
+    return qucAsk(rng, { story: `My story is about ${qvw3Say(D.idea)}.`, listen: 'Listen to what the story is about.', prompt: 'Which short note will help me remember it?', heard: true, answer: D.note, key: `qvw3 day ${k}`, explain: `${D.note}. Those words belong to this story, and they bring it all back.`, wrong: [qvw3That(o.note, 'would bring back another story.'), qvw3That(any, why)] });
+  },
+  // One part of a plan heard: how it began, something in the middle, or how it turned out.
+  'qvw3-plan-where': (rng) => {
+    const k = pick(rng, QVW3_K); const D = QVW3_DAYS[k]; const i = randInt(rng, 0, 2); const part = D.at[i === 0 ? 0 : i === 2 ? 3 : randInt(rng, 1, 2)];
+    const why = { Beginning: 'tells how it all started. Was this how it started?', Middle: i === 0 ? 'comes after the trouble starts. Had it started yet?' : 'comes while they are still trying. Were they still trying?', End: i === 1 ? 'tells how it turned out. Was it all done yet?' : 'tells how it turned out. This only gets it going.' };
+    return qucAsk(rng, { story: `My plan is about ${qvw3Say(D.idea)}. Here is one part. ${part}`, listen: 'Listen to one part of the plan.', prompt: 'Where does that part go?', heard: true, fixed: QVW3_PART, show: qvw3Icon(k), answer: QVW3_PART[i], key: `qvw3 day ${k}`,
+      explain: ['It tells how it all started, so it goes at the beginning.', 'It was not done yet, and things were still happening, so it goes in the middle.', 'It tells how it all turned out, so it goes at the end.'][i], wrong: QVW3_PART.filter((p) => p !== QVW3_PART[i]).map((p) => [p, `The ${p.toLowerCase()}`, why[p]]) });
+  },
+  // The beginning and the end heard, and what could go between: not what came when it was over, and not a part of another day.
+  'qvw3-plan-gap': (rng) => {
+    const k = pick(rng, QVW3_K); const D = QVW3_DAYS[k]; const o = qvw3Off(rng, k); const answer = D.at[randInt(rng, 1, 2)];
+    return qucAsk(rng, { story: `At the beginning, ${qvw3Say(D.at[0])} At the end, ${qvw3Say(D.at[3])}`, listen: 'Listen to the beginning and the end.', prompt: 'What could go in the middle?', heard: true, show: qvw3Icon(k), answer, key: `qvw3 day ${k}`, explain: `${answer} That could happen before it all turned out.`, wrong: [qvw3That(D.after, 'came when the story was over.'), qvw3That(o.at[randInt(rng, 1, 2)], 'is a part of another story.')] });
+  },
+});
+
+// Say more. The three joining words: and adds one more thing, but gets us ready for a surprise, and because tells why. Each row is the first part
+// and the next part.
+export const QVW3_JOIN = {
+  And: [['I have a red crayon', 'a blue one'], ['We packed a sandwich', 'an apple'], ['I put on one sock', 'one shoe'], ['We saw a cow', 'a little calf'], ['I drew a tree', 'a house'], ['My sister has a pen', 'a pencil'], ['We need a pot', 'a lid']],
+  But: [['I looked and looked for my hat', 'I could not find it'], ['The box was huge', 'there was only a tiny cup in it'], ['I ran as fast as I could', 'I still missed the bus'], ['The soup smelled good', 'it tasted awful'], ['I called my cat', 'she did not come'], ['The paint looked dry', 'it was still wet'], ['My brother is little', 'he can lift a big chair']],
+  Because: [['I put on my coat', 'it was cold outside'], ['We went home', 'it was getting dark'], ['I gave my dog a bath', 'he rolled in the mud'], ['I whispered', 'the baby was asleep'], ['We laughed', 'the puppy had a sock on his head'], ['I took a nap', 'I was very tired'], ['My shoes got wet', 'I stepped in a puddle']],
+};
+const QVW3_JOINS = ['And', 'But', 'Because'];
+const QVW3_JOIN_WHY = { And: { But: 'just adds one more thing, and here the next part is a surprise.', Because: 'just adds one more thing, and here the next part tells why.' }, But: { And: 'gets us ready for a surprise, and there is none here.', Because: 'gets us ready for a surprise, and here we get the reason.' }, Because: { And: 'tells why, and the next part is not a reason.', But: 'tells why, and the next part is not a reason.' } };
+// A start, the end that is its reason, the end that is a surprise, and one that only adds a thing.
+export const QVW3_ENDS = [
+  ['I wore my coat', 'snow was falling', 'I shivered all the way home', 'I wore my hat, too'], ['I went to bed early', 'I was very tired', 'I stayed awake for a long time', 'I said good night, too'], ['I watered the plant', 'plants need water', 'it fell over anyway', 'I watered the flowers, too'], ['I ran to the door', 'somebody rang the bell', 'nobody was there', 'I jumped over a toy, too'],
+  ['I drew a picture for my aunt', 'it was her birthday', 'I forgot to give it to her', 'I drew one for my uncle, too'], ['We took the bus', 'our car would not start', 'it went the wrong way', 'we took a train, too'], ['I put the milk away', 'warm milk goes bad', 'I still wanted more', 'I put the bread away, too'], ['I called my friend', 'I wanted to play', 'she was not home', 'I called my cousin, too'],
+  ['I took my umbrella', 'the sky was gray', 'it never rained', 'I took my boots, too'], ['We went to the park', 'it was a sunny day', 'the gate was locked', 'we went to the pond, too'], ['I built a tall tower', 'I had lots of blocks', 'my cat knocked it down', 'I built a bridge, too'], ['I practiced my song', 'the show was coming soon', 'the show was called off', 'I practiced my dance, too'],
+];
+// A draft, the question a reader still has, and a question the draft answered already.
+export const QVW3_ASKS = [
+  ['I won a prize.', 'What did you win it for?', 'Did you win a prize?'], ['I got lost.', 'Who found you?', 'Did you get lost?'], ['My tower fell.', 'What made it fall?', 'Did it fall?'], ['I made something for my mom.', 'What did you make?', 'Who was it for?'], ['I found something in my boot.', 'What was it?', 'Where did you find it?'],
+  ['My brother got a surprise.', 'What was the surprise?', 'Who got a surprise?'], ['I saw a very strange bird.', 'What did it look like?', 'What did you see?'], ['I fell off my bike at the park.', 'Did you get hurt?', 'Where did you fall?'], ['My dog ran off last night.', 'Did he come back?', 'When did he run off?'], ['I got a letter yesterday.', 'Who was it from?', 'When did you get it?'],
+  ['We ate something blue.', 'What did you eat?', 'What color was it?'], ['A noise scared me last night.', 'What made the noise?', 'When did you hear it?'], ['My uncle fixed something.', 'What did he fix?', 'Who fixed it?'], ['My friend gave me a box.', 'What was in it?', 'Who gave it to you?'],
+];
+const QVW3_FAR = ['Do you like soup?', 'What time is lunch?', 'Can you count to ten?', 'Do you have a pencil?', 'Is it hot today?'];
+// Who or what, what it was like, and two sentences that let a reader see it.
+export const QVW3_SEE = [
+  ['The dog', 'happy', 'The dog wagged her tail and licked my chin.', 'The dog ran in circles around my feet.'], ['The cat', 'funny', 'The cat fell asleep with her feet in the air.', 'The cat got her head stuck in a cup.'], ['The bus', 'loud', 'The bus squeaked and rattled up the hill.', 'The bus went honk right by my ear.'], ['The cake', 'big', 'The cake was as tall as my baby sister.', 'The cake did not fit through the door.'],
+  ['The room', 'messy', 'Socks and blocks covered the bed.', 'I stepped on a crayon and then on a spoon.'], ['The boat', 'old', 'The boat had a hole in its side.', 'Paint was falling off the boat.'], ['My brother', 'tired', 'My brother fell asleep with a spoon in his hand.', 'My brother yawned and rubbed his eyes.'], ['The night', 'cold', 'My teeth went click, click, click.', 'I could see my own breath.'],
+  ['The storm', 'bad', 'Rain ran down the street and over my boots.', 'The wind bent the trees and shook our door.'], ['The soup', 'hot', 'Steam rose from the soup and fogged my glasses.', 'I blew on the soup five times.'],
+];
+// A draft of three sentences, and a new part that tells about each.
+export const QVW3_PUT = [
+  [['I made a kite.', 'It had a long blue tail.'], ['I ran up a hill.', 'It was so steep that I huffed and puffed.'], ['My dad ate a snack.', 'He gave me the last bite.']], [['We rode in the car for a long time.', 'We sang and played I spy.'], ['A goat chewed my sleeve.', 'It had two little horns.'], ['I sat up on a tractor.', 'It had wheels as tall as me.']],
+  [['My sister lost a tooth.', 'She put it under her pillow.'], ['We made soup.', 'We put in beans and carrots.'], ['A bird sat by the window.', 'It sang three notes and flew off.']], [['I got new boots.', 'They are green and shiny.'], ['I jumped in a puddle.', 'It was as wide as our car.'], ['My grandpa called me in.', 'He had a warm towel for me.']],
+  [['We camped by a lake.', 'The water was as flat as glass.'], ['I saw a frog.', 'It puffed up its chin at me.'], ['My aunt sang for us.', 'She knew all the words.']], [['My class planted seeds.', 'We pushed them down into the dirt.'], ['A worm popped up.', 'It was long and pink and wiggly.'], ['Our teacher got a call.', 'She talked for only a minute.']],
+];
+Object.assign(GENERATORS, {
+  // Two parts heard, and the word that joins them best.
+  'qvw3-more-join': (rng) => {
+    const w = pick(rng, QVW3_JOINS); const [a, b] = pick(rng, QVW3_JOIN[w]);
+    return qucAsk(rng, { story: `Here is one part. ${a}. Here is the next part. ${qucCap(b)}.`, listen: 'Listen to the two parts.', prompt: 'Which word joins them best?', heard: true, fixed: QVW3_JOINS, answer: w, key: `qvw3 join ${a}`, explain: `${a} ${w.toLowerCase()} ${b}. ${{ And: 'It adds one more thing.', But: 'The next part is a surprise.', Because: 'The next part tells why.' }[w]}`,
+      wrong: QVW3_JOINS.filter((x) => x !== w).map((x) => [x, `The word ${x.toLowerCase()}`, QVW3_JOIN_WHY[x][w]]) });
+  },
+  // A start that stops at because or at but, and three ways to end it: a reason, a surprise, or only one more thing.
+  'qvw3-more-end': (rng) => {
+    const [start, reason, turn, more] = pick(rng, QVW3_ENDS); const why = rng() < 0.5; const word = why ? 'because' : 'but';
+    return qucAsk(rng, { story: `Here is the start. ${start} ${word}.`, listen: 'Listen to the last word of the start.', prompt: 'Which end fits?', heard: true, answer: qucCap(why ? reason : turn), key: `qvw3 end ${start}`, explain: `${start} ${word} ${why ? reason : turn}. ${why ? 'That tells why.' : 'That is a surprise.'}`,
+      wrong: [qvw3That(qucCap(why ? turn : reason), why ? 'is a surprise, and this start needs a reason.' : 'tells why, and this start needs a surprise.'), qvw3That(qucCap(more), 'only adds one more thing.')] });
+  },
+  // A short draft, and what a reader asks: the thing nobody told, or the thing the draft told already.
+  'qvw3-more-ask': (rng) => {
+    const [draft, open, told] = pick(rng, QVW3_ASKS); const left = rng() < 0.6;
+    return qucAsk(rng, { story: `My story says, ${draft}`, listen: 'Listen to the story.', prompt: left ? 'What would a reader still want to know?' : 'Which question did the story answer already?', heard: true, answer: left ? open : told, key: `qvw3 ask ${draft}`, explain: left ? 'Nobody told us that yet, so add it next.' : `Yes, it did. Listen again. ${draft}`,
+      wrong: [left ? qvw3That(told, 'has its answer in the story already.') : qvw3That(open, 'has no answer in the story yet.'), qvw3That(pick(rng, QVW3_FAR), 'has nothing to do with this story.')] });
+  },
+  // Which one lets a reader see it, and which one only gets longer?
+  'qvw3-more-see': (rng) => {
+    const [who, like, one, two] = pick(rng, QVW3_SEE); const flat = [`${who} was very, very, very ${like}.`, `${who} was ${like}, and I mean ${like}.`]; const see = rng() < 0.65; const o = { story: `I want to say more. ${who} was ${like}.`, listen: 'Listen to the sentence.', heard: true, key: `qvw3 see ${who}` };
+    if (see) return qucAsk(rng, { ...o, prompt: 'Which one helps a reader see it?', answer: pick(rng, [one, two]), explain: `Now a reader can see it, and you never had to say ${like}.`, wrong: flat.map((x) => qvw3That(x, 'is longer, and it shows nothing new.')) });
+    return qucAsk(rng, { ...o, prompt: 'Which one shows nothing new?', answer: pick(rng, flat), explain: `It only says ${like} again.`, wrong: [one, two].map((x) => qvw3That(x, 'gives a reader something to see.')) });
+  },
+  // A new part, and the sentence in the draft that it tells more about.
+  'qvw3-more-where': (rng) => {
+    const row = pick(rng, QVW3_PUT); const i = randInt(rng, 0, 2);
+    return qucAsk(rng, { story: `My story says, ${row.map(([s]) => s).join(' ')} I want to add this. ${row[i][1]}`, listen: 'Listen to the story, and then to the new part.', prompt: 'Which sentence does the new part go with?', heard: true, answer: row[i][0], key: `qvw3 put ${row[0][0]}`, explain: `${row[i][0]} ${row[i][1]} Now they stand side by side.`, wrong: row.filter((r, j) => j !== i).map(([s]) => qvw3That(s, 'is about something else, and the new part makes no sense there.')) });
+  },
+  // One day's story, and true things about the same subject: the one that is no part of that day, or the one that is.
+  'qvw3-more-fit': (rng) => {
+    const k = pick(rng, QVW3_K); const D = QVW3_DAYS[k]; const out = rng() < 0.55; const own = qucSome(rng, D.at, 2); const o = qvw3Off(rng, k);
+    return qucAsk(rng, { story: `My story is about ${qvw3Say(D.idea)}.`, listen: 'Listen to what the story is about.', prompt: out ? 'Which one does not help this story?' : 'Which one helps this story?', heard: true, answer: out ? D.off : own[0], key: `qvw3 day ${k}`, explain: out ? 'It can be true, and still it is no part of what happened, so leave it out.' : 'It is part of what happened, so keep it in.',
+      wrong: out ? own.map((x) => qvw3That(x, 'is part of what happened, so it helps.')) : [qvw3That(D.off, 'can be true, and still it is no part of what happened.'), qvw3That(pick(rng, o.at), 'is part of another story.')] });
+  },
+});
+
+// My true story. Eight stories told: how each starts, with when it was and who was there; what goes wrong; and two ways it can end.
+export const QVW3_TOLD = {
+  book: { about: 'the day I read to Grandpa', at: ['One rainy day, I sat down by Grandpa with a book.', 'Then I got to a word I did not know.'], ends: ['Grandpa hugged me, and now I read to him every night.', 'I got to the last page, and Grandpa said, read it again!'] },
+  pizza: { about: 'the night Dad and I made a pizza', at: ['Last night, my dad and I made a pizza.', 'Then the dough got stuck to my hands and my hair.'], ends: ['The pizza came out crooked, and we ate every bite.', 'It was the best pizza ever, and I made it.'] },
+  pool: { about: 'the day I went under the water', at: ['Last summer, my aunt took me to the pool.', 'Then some water went up my nose.'], ends: ['I swam all the way to my aunt, and I was so proud.', 'Now I love to put my face in the water.'] },
+  swing: { about: 'my first day at a new school', at: ['On my first day, I did not know anybody at school.', 'Then a girl asked me to push her on the swing.'], ends: ['Now I have a friend, and we swing every day.', 'I went home and told my mom, I made a friend!'] },
+  ball: { about: 'the day my cousin and I made a giant snowball', at: ['One cold day, my cousin and I made a snowball.', 'Then the snowball got too big for us to push.'], ends: ['We left it by the gate, and it lasted for a week.', 'We gave our giant snowball a hat and went in to get warm.'] },
+  flour: { about: 'the day I helped my uncle bake bread', at: ['Early one day, I went to help my uncle bake bread.', 'Then I dropped a big bag of flour.'], ends: ['We swept up the flour, and he still let me help.', 'The bread was warm, and I got the first slice.'] },
+  dog: { about: 'the dog next door', at: ['When I was five, a big dog moved in next door.', 'Then he barked at me, and I ran inside.'], ends: ['He is my good friend now, and I throw him his ball.', 'It turned out that he only wanted to play.'] },
+  guitar: { about: 'the day I played for my class', at: ['Last week, I played my guitar for my whole class.', 'Then my fingers got stuck, and I had to stop.'], ends: ['I tried again, and everybody clapped.', 'I took a big bow, and I was not scared anymore.'] },
+};
+const QVW3_T = Object.keys(QVW3_TOLD); const QVW3_NEW = ['Then the phone rang.', 'Then we heard a loud bang.', 'Then somebody knocked on the door.', 'Then I saw something in the grass.'];
+// How much later: two sentences joined by then, and which of three lengths of time went by.
+export const QVW3_LATER = {
+  'A minute later': [['I put bread in the toaster.', 'the toast popped up.'], ['I dropped my cup.', 'I wiped up the milk.'], ['I told a joke.', 'everybody laughed.'], ['I rang the bell.', 'my friend opened the door.'], ['I jumped in the pool.', 'my head popped back up.'], ['I threw the ball high.', 'I ran and picked it up.']],
+  'The next morning': [['I went to sleep.', 'I saw snow outside my window.'], ['We set up our tent as the sun went down.', 'the sun came up and woke us.'], ['I put my wet boots by the bed.', 'I got up, and they were dry.'], ['I said good night to the moon.', 'I ate breakfast.'], ['I shut my eyes in the dark.', 'the birds woke me up.'], ['I got my clothes ready at bedtime.', 'I put them on for school.']],
+  'A year later': [['My puppy could sit in my lap.', 'he was as big as me.'], ['We planted a tiny tree.', 'it was as tall as I was.'], ['I was in kindergarten.', 'I was in first grade.'], ['My baby brother could only crawl.', 'he ran all over the house.'], ['My shoes were way too big for me.', 'they were too small.'], ['I turned five.', 'I turned six.']],
+};
+const QVW3_TIMES = Object.keys(QVW3_LATER);
+const qvw3Later = (x, t) => (x === 'The next morning' ? (t === 'A minute later' ? 'means a whole night went by, and this happens right away.' : 'is only one night, and this takes much longer.') : x === 'A year later' ? 'is a long, long time, and this happens much sooner.' : 'is a very short time, and this takes much longer.');
+// A feeling, and three lines that show it by what somebody did. near: the feelings whose lines could be taken for it, never set beside it.
+export const QVW3_FEEL = {
+  scared: { near: ['surprised', 'sad', 'tired'], shows: ['I pulled the blanket over my head.', 'I hid behind my dad, and my knees shook.', 'My heart went thump, thump, and I could not move.'] }, mad: { near: ['sad'], shows: ['I stomped my foot and folded my arms.', 'I growled, and I threw my pillow down.', 'My face got hot, and I shut the door hard.'] },
+  sad: { near: ['scared', 'mad', 'tired'], shows: ['A tear ran down to my chin.', 'I put my head down, and I did not want to play.', 'My eyes filled up, and I could not talk.'] }, happy: { near: ['surprised'], shows: ['I danced all around the kitchen.', 'I clapped my hands and sang a little song.', 'I smiled so much that my cheeks hurt.'] },
+  tired: { near: ['sad', 'scared'], shows: ['I yawned, and my head dropped onto the table.', 'My eyes kept falling shut.', 'I put my head on my mom, and I started to snore.'] }, surprised: { near: ['scared', 'happy'], shows: ['My mouth fell open, and I dropped my spoon.', 'I blinked, and then I looked again.', 'My eyes got big, and I said, no way!'] },
+};
+// What somebody did, to be said by the one who did it, about them, and to them.
+export const QVW3_DID = ['found a snail', 'made a card for my aunt', 'fell off the swing', 'lost a mitten', 'built a fort', 'fed the ducks', 'spilled the milk'];
+const QVW3_WHO = [['Genevieve', 'She', 'Her'], ['Alistair', 'He', 'His']];
+// Two lines that end a story: the first line, the second with its last word left off, the word that rhymes, and two that only make sense.
+export const QVW3_RHYME = [
+  ['My kite got caught up in a tree', 'My aunt reached up and set it', 'free', 'loose', 'down'], ['I lost my hat out in the snow', 'It was the one that has a', 'bow', 'pin', 'flower'], ['We went to camp beside a lake', 'A frog was keeping me', 'awake', 'up', 'busy'], ['My puppy ran away from me', 'I found him hiding by a', 'tree', 'gate', 'bench'],
+  ['I made a pie with my big brother', 'I ate one slice and then', 'another', 'stopped', 'slept'], ['I saw a cat up on a wall', 'I held my breath. She did not', 'fall', 'jump', 'slip'], ['The wind blew hard. The wind blew cold', 'I gave my dad my hand to', 'hold', 'warm', 'squeeze'], ['I tried to ride my bike today', 'It shook a lot, and I rode', 'away', 'home', 'off'],
+  ['My tooth was loose. I gave a tug', 'It landed right down on the', 'rug', 'floor', 'bed'], ['We baked some bread when it was late', 'I put a big piece on my', 'plate', 'dish', 'lap'], ['I heard a noise late in the night', 'My sister came and brought a', 'light', 'lamp', 'drink'], ['I jumped right in a pool of mud', 'My boots came down and made a', 'thud', 'splash', 'mess'],
+  ['A goat ran off with my new hat', 'I looked around, and there he', 'sat', 'stood', 'was'], ['I helped my grandma sweep the floor', 'And then we heard a knock at the', 'door', 'gate', 'wall'], ['My drum was loud. The room was small', 'I went and played it in the', 'hall', 'yard', 'barn'], ['I planted one small seed in spring', 'I sat and heard the robins', 'sing', 'chirp', 'play'],
+];
+Object.assign(GENERATORS, {
+  // Three lines of one story: any of them can be the one asked for, the start, the middle or the end.
+  'qvw3-mine-start': (rng) => {
+    const k = pick(rng, QVW3_T); const T = QVW3_TOLD[k]; const all = [...T.at, pick(rng, T.ends)]; const i = randInt(rng, 0, 2);
+    const why = [['', 'starts with then, so something came before it.', 'tells how it all turned out.'], ['tells when it was and who was there, so it comes sooner.', '', 'tells how it all turned out.'], ['tells when it was and who was there, so it comes sooner.', 'leaves us wondering what happened next.', '']][i];
+    return qucAsk(rng, { story: `My story is about ${T.about}.`, listen: 'Listen to what the story is about.', prompt: ['Which one could start the story?', 'Which one could come in the middle?', 'Which one could end the story?'][i], heard: true, answer: all[i], key: `qvw3 told ${k}`, explain: ['It tells when it was and who was there, so a reader can come along.', 'Something goes wrong or something changes, and it is not over yet.', 'It tells how it all turned out.'][i], wrong: qvw3Three(all, i, why) });
+  },
+  // The start and the middle heard, and three last lines: this story's, another story's, and one that starts something new.
+  'qvw3-mine-end': (rng) => {
+    const k = pick(rng, QVW3_T); const T = QVW3_TOLD[k]; const o = QVW3_TOLD[pick(rng, QVW3_T.filter((x) => x !== k))];
+    return qucAsk(rng, { story: `Listen. ${T.at.join(' ')}`, listen: 'Listen to the start and the middle.', prompt: 'Which end fits this story?', heard: true, answer: pick(rng, T.ends), key: `qvw3 told ${k}`, explain: 'It tells how this story turned out, so a reader can stop there.', wrong: [qvw3That(pick(rng, o.ends), 'is the end of another story.'), qvw3That(pick(rng, QVW3_NEW), 'starts something new, and then it stops.')] });
+  },
+  // The word then, and better words than then: how much time went by?
+  'qvw3-mine-later': (rng) => {
+    const t = pick(rng, QVW3_TIMES); const [a, b] = pick(rng, QVW3_LATER[t]);
+    return qucAsk(rng, { story: `Listen. ${a} Then ${b}`, listen: 'Listen for how much time went by.', prompt: 'How much later was it?', heard: true, fixed: QVW3_TIMES, answer: t, key: `qvw3 later ${a}`, explain: `${a} ${t}, ${b}`, wrong: QVW3_TIMES.filter((x) => x !== t).map((x) => [x, x, qvw3Later(x, t)]) });
+  },
+  // A feeling named, and the line that shows it by what somebody did.
+  'qvw3-mine-feel': (rng) => {
+    const f = pick(rng, Object.keys(QVW3_FEEL)); const F = QVW3_FEEL[f]; const two = qucSome(rng, Object.keys(QVW3_FEEL).filter((x) => x !== f && !F.near.includes(x)), 2); const answer = pick(rng, F.shows);
+    return qucAsk(rng, { story: `I was ${f}.`, listen: 'Listen for the feeling.', prompt: 'Which line shows it?', heard: true, answer, key: `qvw3 feel ${answer}`, explain: `${answer} Nobody had to say ${f}.`, wrong: two.map((z) => qvw3That(pick(rng, QVW3_FEEL[z].shows), `shows somebody who is ${z}.`)) });
+  },
+  // One thing that happened, and who is telling it: the child, a friend about the child, or a grown-up in a note to the child.
+  'qvw3-mine-who': (rng) => {
+    const [n, she, her] = pick(rng, QVW3_WHO); const low = she.toLowerCase(); const d = pick(rng, QVW3_DID); const i = randInt(rng, 0, 2); const all = [`I ${d}.`, `${she} ${d.replace('my', her.toLowerCase())}.`, `You ${d.replace('my', 'your')}.`];
+    return qucAsk(rng, { story: [`${n} writes a true story about something ${low} did.`, `${n} did something. ${her} friend tells you about it.`, `${n} did something. ${her} dad writes a note to ${n}.`][i], listen: 'Listen for who is telling it.', prompt: [`Which line does ${n} write?`, `What does the friend say about ${n}?`, `What does the note to ${n} say?`][i], heard: true, answer: all[i], key: `qvw3 did ${d}`,
+      explain: [`It is ${n}'s own story, so it starts with I.`, `The friend is talking about ${n}, so it starts with ${low}.`, `The note talks to ${n}, so it starts with you.`][i], wrong: qvw3Three(all, i, [`is for ${n} to say.`, `is for somebody talking about ${n}.`, `is for somebody talking to ${n}.`]) });
+  },
+  // The last two lines: all three words make sense, and one of them rhymes.
+  'qvw3-mine-rhyme': (rng) => {
+    const [one, two, yes, ...no] = pick(rng, QVW3_RHYME); const w = one.split(' ').pop();
+    return qucAsk(rng, { story: `Finish my rhyme. ${one}. ${two}.`, listen: 'Listen to the end of the first line.', prompt: 'Which word makes it rhyme?', heard: true, answer: yes, key: `qvw3 rhyme ${w}`, explain: `${two} ${yes}. ${qucCap(w)} and ${yes} rhyme.`, wrong: no.map((x) => [x, `The word ${x}`, `makes sense, and it does not rhyme with ${w}.`]) });
+  },
+});
+
+// Teach somebody how. Nine jobs a child can do: what the page is called, what you need, its steps, two lines of somebody's story about it (did), and
+// gone, each step that can be left out with the later step nobody can do without it. No stove, no blade, nothing small to swallow.
+export const QVW3_JOBS = {
+  crown: { how: 'Make a Paper Crown', day: 'Made a Paper Crown', need: ['Paper', 'Tape', 'Crayons'], steps: ['Fold the paper into a long strip.', 'Draw bright jewels on the strip with crayons.', 'Wrap the strip around your head.', 'Tape the two ends together.'], did: ['I folded some paper into a long strip.', 'I taped it, and I wore it all day.'], gone: [[0, 1], [2, 3]] },
+  puppet: { how: 'Make a Sock Puppet', day: 'Made a Sock Puppet', need: ['A sock', 'A marker'], steps: ['Find an old sock.', 'Draw two eyes on the sock with a marker.', 'Put your hand inside the sock.', 'Open and close your hand to make it talk.'], did: ['I drew two eyes on an old sock.', 'It talked, and my sister laughed.'], gone: [[0, 1], [2, 3]] },
+  fort: { how: 'Build a Blanket Fort', day: 'Built a Blanket Fort', need: ['A blanket', 'Two chairs', 'A pillow'], steps: ['Set two chairs a little way apart.', 'Lay the blanket over both chairs.', 'Slide a pillow in under the blanket.', 'Crawl in and lie down.'], did: ['I put a blanket over two chairs.', 'My cat crawled in before I did.'], gone: [[0, 1], [1, 2]] },
+  rock: { how: 'Paint a Rock', day: 'Painted a Rock', need: ['A rock', 'Paint', 'A brush'], steps: ['Wash the mud off the rock.', 'Let the rock dry.', 'Dip your brush in the paint.', 'Paint a face on the rock.'], did: ['I washed the mud off a rock.', 'I painted a face on it, and it looked like Grandpa.'], gone: [[0, 1], [2, 3]] },
+  card: { how: 'Make a Card', day: 'Made a Card', need: ['Paper', 'Crayons', 'An envelope'], steps: ['Fold the paper in half.', 'Draw a picture on the front with crayons.', 'Write your name inside.', 'Slide the card into the envelope.'], did: ['I folded a paper and drew a sun on it.', 'My aunt put it up on her wall.'], gone: [[0, 1]] },
+  cat: { how: 'Feed a Cat', day: 'Fed the Cat', need: ['A bowl', 'Cat food'], steps: ['Wash the bowl.', 'Fill the bowl with cat food.', 'Set the bowl down on the floor.', 'Step back, and let the cat eat.'], did: ['I filled the bowl with cat food.', 'The cat ate it all and asked for more.'], gone: [[1, 3], [2, 3]] },
+  chain: { how: 'Make a Paper Chain', day: 'Made a Paper Chain', need: ['Strips of paper', 'Tape'], steps: ['Bend one strip of paper into a ring.', 'Tape the ring shut.', 'Slip a new strip through the ring.', 'Tape that one shut, too.'], did: ['I bent a strip of paper into a ring.', 'My chain went all the way around the room.'], gone: [[0, 1], [2, 3]] },
+  shaker: { how: 'Make a Shaker', day: 'Made a Shaker', need: ['A jar with a lid', 'Rice', 'Tape'], steps: ['Pour some rice into the jar.', 'Twist the lid on.', 'Put tape around the lid.', 'Shake the jar to a beat.'], did: ['I poured rice into a jar.', 'I shook it, and Grandma danced.'], gone: [[0, 3], [1, 2]] },
+  kite: { how: 'Fly a Kite', day: 'Flew a Kite', need: ['A kite', 'String'], steps: ['Tie the string to the kite.', 'Stand with your back to the wind.', 'Hold the kite up high.', 'Let go of the kite, and hold on to the string.'], did: ['I held my kite up high.', 'The wind took it, and up it went.'], gone: [[0, 3], [2, 3]] },
+};
+const QVW3_J = Object.keys(QVW3_JOBS); const QVW3_NOT = ['A ladder', 'A drum', 'An umbrella', 'A bell', 'A clock', 'A key', 'A ball', 'A map']; const QVW3_ANY = ['Tell a friend about it.', 'Sing a song while you work.', 'Take a little rest.', 'Say hello to somebody.'];
+// A step that says too little, and three ways to fix it, each with the reader's question it answers and what it tells.
+export const QVW3_READER = [
+  ['Draw on the card.', [['Where do I draw?', 'Draw on the front of the card.', 'where'], ['What do I draw?', 'Draw a big yellow sun on the card.', 'what to draw'], ['What do I draw with?', 'Draw on the card with a crayon.', 'what to use']]], ['Let the rock dry.', [['How long do I wait?', 'Let the rock dry until lunch.', 'how long'], ['Where do I put it?', 'Let the rock dry in the sun.', 'where'], ['What do I put it on?', 'Let the rock dry on an old towel.', 'what to put it on']]],
+  ['Pour in the rice.', [['How much rice?', 'Pour in two spoons of rice.', 'how much'], ['What do I pour it into?', 'Pour the rice into the jar.', 'where it goes'], ['How fast do I pour?', 'Pour in the rice very slowly.', 'how fast']]], ['Feed the cat.', [['How much food?', 'Feed the cat one cup of food.', 'how much'], ['When does the cat eat?', 'Feed the cat in the morning.', 'when'], ['What does the food go in?', 'Feed the cat from the blue bowl.', 'what to use']]],
+  ['Put on some tape.', [['How many pieces?', 'Put on three pieces of tape.', 'how many'], ['Where does it go?', 'Put tape where the two ends meet.', 'where'], ['What kind of tape?', 'Put on some wide, clear tape.', 'what kind']]], ['Hold up the kite.', [['How high?', 'Hold up the kite over your head.', 'how high'], ['For how long?', 'Hold up the kite until the wind pulls it.', 'how long'], ['Which way do I face?', 'Hold up the kite with your back to the wind.', 'which way']]],
+];
+// One thing, said three ways: a step, what somebody did, and a fact.
+export const QVW3_LINES = [
+  ['paper', 'Fold the paper in half.', 'I folded my paper in half.', 'Paper can fold.'], ['soap', 'Rub your hands with soap.', 'I rubbed my hands with soap.', 'Soap makes bubbles.'], ['blankets', 'Put a blanket over two chairs.', 'I put a blanket over two chairs.', 'Blankets can keep us warm.'], ['cats', 'Fill the bowl with cat food.', 'I filled the bowl with cat food.', 'Cats have whiskers.'],
+  ['wind', 'Hold the kite up in the wind.', 'I held my kite up in the wind.', 'Wind is moving air.'], ['rocks', 'Paint a face on the rock.', 'I painted a face on my rock.', 'Rocks can be smooth or rough.'], ['socks', 'Put your hand inside the sock.', 'I put my hand inside the sock.', 'Socks come in many sizes.'], ['rice', 'Pour the rice into the jar.', 'I poured the rice into a jar.', 'Rice is a food.'],
+];
+Object.assign(GENERATORS, {
+  // The whole page heard, and the list that goes at its top: a thing the steps use, or a thing they never use.
+  'qvw3-teach-need': (rng) => {
+    const k = pick(rng, QVW3_J); const J = QVW3_JOBS[k]; const yes = rng() < 0.6; const nots = qucSome(rng, QVW3_NOT, 2); const uses = qucSome(rng, J.need, 2); const answer = yes ? uses[0] : nots[0]; const low = answer.charAt(0).toLowerCase() + answer.slice(1);
+    return qucAsk(rng, { story: `How to ${J.how}. ${J.steps.join(' ')}`, listen: 'Listen to all the steps.', prompt: yes ? 'Which one goes on the list of things you need?' : 'Which one do you not need?', heard: true, answer, key: `qvw3 job ${k}`, explain: yes ? `A step uses ${low}, so it goes on the list.` : `No step uses ${low}, so leave it off the list.`,
+      wrong: yes ? nots.map((w) => [w, w, 'would only sit there. No step uses it.']) : uses.map((w) => [w, w, `${/s$|^Strips/.test(w) ? 'are' : 'is'} used in one of the steps. Listen for it.`]) });
+  },
+  // The page with one step gone, a step that a later one cannot do without.
+  'qvw3-teach-gap': (rng) => {
+    const k = pick(rng, QVW3_J); const J = QVW3_JOBS[k]; const [at, needs] = pick(rng, J.gone); const left = J.steps.filter((s, i) => i !== at);
+    return qucAsk(rng, { story: `How to ${J.how}. ${left.join(' ')}`, listen: 'Do just what the steps say, and nothing else.', prompt: 'Which step is missing?', heard: true, answer: J.steps[at], key: `qvw3 job ${k}`, explain: `${J.steps[at]} You need that before you can do this one. ${J.steps[needs]}`, wrong: [qvw3That(pick(rng, left), 'is on the page already.'), qvw3That(pick(rng, QVW3_ANY), 'is fine to do, but the job works without it.')] });
+  },
+  // A step that says too little, what one reader asks, and three better steps, each of which answers a different question.
+  'qvw3-teach-reader': (rng) => {
+    const [short, ways] = pick(rng, QVW3_READER); const i = randInt(rng, 0, 2);
+    return qucAsk(rng, { story: `Your page says, ${short} A reader asks, ${ways[i][0]}`, listen: 'Listen to what the reader asks.', prompt: 'Which step answers the reader?', heard: true, answer: ways[i][1], key: `qvw3 reader ${short}`, explain: `The reader wants to know ${ways[i][2]}, and this step tells it.`, wrong: ways.filter((w, j) => j !== i).map((w) => qvw3That(w[1], `tells ${w[2]}. The reader asked something else.`)) });
+  },
+  // The same thing said as a step, as a thing somebody did, and as a fact.
+  'qvw3-teach-line': (rng) => {
+    const [t, ...all] = pick(rng, QVW3_LINES); const i = randInt(rng, 0, 2);
+    return qucAsk(rng, { prompt: ['Which line is a step?', 'Which line tells what somebody did?', `Which line is a fact about ${t}?`][i], heard: true, answer: all[i], key: `qvw3 line ${t}`, explain: ['It starts with what to do, so it is a step.', 'It is about something that happened, so it is part of a story.', `It tells about ${t}, any day at all.`][i], wrong: qvw3Three(all, i, ['tells somebody what to do.', 'tells what somebody did already.', `tells a true thing about ${t}, and nothing to do.`]) });
+  },
+  // Two or three lines from a page, steps or a story, and the title that fits: the other two are the wrong kind of page, or the wrong job.
+  'qvw3-teach-title': (rng) => {
+    const k = pick(rng, QVW3_J); const J = QVW3_JOBS[k]; const steps = rng() < 0.6; const o = QVW3_JOBS[pick(rng, QVW3_J.filter((x) => x !== k))]; const how = `How to ${J.how}`; const day = `The Day I ${J.day}`;
+    return qucAsk(rng, { story: `Listen. ${(steps ? J.steps.slice(0, 3) : J.did).join(' ')}`, listen: 'Listen to the page.', prompt: 'Which title fits this page?', heard: true, answer: steps ? how : day, key: `qvw3 job ${k}`, explain: steps ? 'It tells you what to do, so the title starts with how to.' : 'It tells what somebody did one day, so it is a story.',
+      wrong: [steps ? qvw3That(day, 'is a title for a story, and this page tells you what to do.') : qvw3That(how, 'needs steps to follow, and this page tells what somebody did.'), qvw3That(steps ? `How to ${o.how}` : `The Day I ${o.day}`, 'is a title for another page.')] });
   },
 });
 

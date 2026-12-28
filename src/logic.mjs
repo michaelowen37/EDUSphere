@@ -22341,6 +22341,150 @@ function GRADE1_READING_MODULES() { return [
     generators: ['qvr6-r-read', 'qvr6-r-swap', 'qvr6-r-gap', 'qvr6-r-same', 'qvr6-r-line'],
   },
   {
+    id: 'two-words-in-one',
+    order: 12,
+    title: 'Two words in one',
+    tagline: 'Joined whole, or squeezed',
+    lesson: {
+      // New in pass QV (engineer r7; g1b.md's lesson 16): words made of two whole words, words that only look that way (carpet), and words squeezed together with an
+      // apostrophe. Pre-K joined such words by ear; here the child reads them. Won't is left out, since its first part is not will any more.
+      prose: true,
+      paragraphs: ['Some long words are two little words side by side, with no space between them. Cup and cake make cupcake. Find the first little word, read it, and then read the one that is left.', 'Some words only look that way. A car and a pet are hiding in carpet, but a carpet is not a car or a pet. Ask if both little words help tell what it is.', 'People also squeeze two words together. Can not turns into can\'t, and it is turns into it\'s. The tiny mark is an **apostrophe**, and it stands where letters were left out.'],
+      keyIdea: 'A long word can be two little words joined. An apostrophe shows where letters were left out.',
+      pictures: [{ serial: 'P526', alt: 'A girl of about six with a short black bob and light brown skin in a yellow raincoat, a blue backpack on her back, holding her uncle\'s hand on a wet path and pointing to a red mailbox', step: 17 }],
+      example: { kind: 'print', text: 'sun   set   sunset', caption: 'Sun and set are two words. Sunset is both of them in one.' },
+      script: [
+        { say: 'Here is a cup, and here is a cake. Put the two words side by side, with no space between them, and you get cupcake!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'cake' }] }, b: { kind: 'icon', name: 'cupcake' } } },
+        { say: 'You can read a long word this way. Find a little word you know at the start. Then read the one that is left.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'cup   cake' }, b: { kind: 'print', text: 'cupcake' } } },
+        { say: 'This is a pancake. It ends just like cupcake does, so read the start, too. Snowball starts just like snowman does, so read all the way to the end.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'pancake' }, { kind: 'icon', name: 'cupcake' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'snowball' }, { kind: 'icon', name: 'snowman' }] } } },
+        { say: 'Sunflower, sunset and raincoat are two words in one. The little words tell you a lot. A raincoat is a coat for the rain!', show: { kind: 'row', items: [{ kind: 'icon', name: 'sunflower' }, { kind: 'icon', name: 'sunset' }, { kind: 'icon', name: 'raincoat' }] } },
+        { say: 'Backpack, bathtub and sandbox work the same way. What is inside a sandbox? Sand!', show: { kind: 'row', items: [{ kind: 'icon', name: 'backpack' }, { kind: 'icon', name: 'bathtub' }, { kind: 'icon', name: 'sandbox' }] } },
+        { say: 'A beehive is a home for bees, and a mailbox is a box for mail.', show: { kind: 'row', items: [{ kind: 'icon', name: 'beehive' }, { kind: 'icon', name: 'mailbox' }] } },
+        { say: 'Tea goes from the teapot into a teacup. A flashlight gives you light, and a peanut has the word nut in its name.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'teapot' }, { kind: 'icon', name: 'teacup' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'flashlight' }, { kind: 'icon', name: 'peanut' }] } } },
+        { say: 'Read this word, and find its picture. Is it the teacup, the pancake or the cupcake? It is the teacup. Cup is at the end this time.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'teacup' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'teacup' }, { kind: 'icon', name: 'pancake' }, { kind: 'icon', name: 'cupcake' }] } } },
+        { say: 'Which two words make this picture\'s word? It is a sunset. The top line says sun and sit, and the bottom line says sun and set. The bottom line is right.', show: { kind: 'pair', a: { kind: 'icon', name: 'sunset' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'sun + sit' }, b: { kind: 'print', text: 'sun + set' } } } },
+        { say: 'Now be careful, because some words only look like two in one. This word says carpet. A car and a pet are hiding in it, but a carpet is not a car or a pet!', show: { kind: 'print', text: 'carpet' } },
+        { say: 'Which word is really two words in one? The first one says kitten, the next one says sunset, and the last one says robin. It is sunset, because that is when the sun sets.', show: { kind: 'print', text: 'kitten   sunset   robin' } },
+        { say: 'We can also squeeze two words together. Can not turns into can\'t. The tiny mark is an apostrophe, and it stands where letters were left out.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'can not' }, b: { kind: 'print', text: 'can\'t' } } },
+        { say: 'Do not turns into don\'t, is not turns into isn\'t, and did not turns into didn\'t. When a word ends with N, the mark and T, think of the word not.', show: { kind: 'print', text: 'don\'t   isn\'t   didn\'t' } },
+        { say: 'I am turns into I\'m, he is turns into he\'s, and we will turns into we\'ll. Two of the letter L after the mark stand for will.', show: { kind: 'print', text: 'I\'m   he\'s   we\'ll' } },
+        { say: 'Which two words does this word stand for? Is it the words it is, it not or is it? The first ones! They come in the same order, and one letter is gone.', show: { kind: 'print', text: 'it\'s' } },
+        { say: 'Which letter was left out? Put the long way beside the short way. Is not has the letter O, and isn\'t does not. The mark stands in its place.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'is not' }, b: { kind: 'print', text: 'isn\'t' } } },
+        { say: 'Which line says the same thing as the one on top? It says it isn\'t wet. The next line says it is wet, and the last line says it is not wet. The last one is the same.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'It isn\'t wet.' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'It is wet.' }, b: { kind: 'print', text: 'It is not wet.' } } } },
+        { say: 'Your turn, with a grown-up. Hunt for things whose names are two words in one, like a backpack, a raincoat or a mailbox. Then listen for don\'t and can\'t when people talk.', show: { kind: 'row', items: [{ kind: 'icon', name: 'backpack' }, { kind: 'icon', name: 'raincoat' }, { kind: 'icon', name: 'mailbox' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.iv (using knowledge of base words to decode common compound words and contractions).'],
+    generators: ['qvr7-two-read', 'qvr7-two-join', 'qvr7-two-real', 'qvr7-two-short', 'qvr7-two-left', 'qvr7-two-same'],
+  },
+  {
+    id: 'one-or-more',
+    order: 13,
+    title: 'More than one',
+    tagline: 'An S, or an E and an S',
+    lesson: {
+      // New in pass QV (engineer r7; g1b.md's lesson 17): the ending s, and es where s alone could not be heard, which is a beat of its own. The nouns that change
+      // inside (feet) are Naming words', in the writing course.
+      prose: true,
+      paragraphs: ['The letter S at the end of a word can mean more than one. One ship, three ships. Read all the way to the end, because one small letter changes the picture in your mind.', 'After a hiss, a shh or the chair sound, an S alone would get lost. So the ending is E and S, and it adds a beat. Fox has one beat, and foxes has two.', 'Cakes ends with E and S as well, but cake had its E all along. Only the S is new.'],
+      keyIdea: 'S at the end can mean more than one. After a hiss, a shh or the chair sound, the ending is E and S, and it is a beat of its own.',
+      pictures: [{ serial: 'P527', alt: 'Three small red foxes sitting in three plain cardboard boxes in a row on a grassy hill, one fox in each box, their ears and noses poking out', step: 15 }],
+      example: { kind: 'print', text: 'one fox   three foxes', caption: 'Fox ends with a hiss, so it takes E and S.' },
+      script: [
+        { say: 'Here is one ship, and here are three ships. The letter S at the end of a word can mean more than one.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ship' }, { kind: 'icon', name: 'ship~three' }] } },
+        { say: 'So read to the very end. The first word says net, and the other one says nets. One small letter changes the picture in your mind.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'net   nets' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'net' }, { kind: 'icon', name: 'net~three' }] } } },
+        { say: 'Beds, bugs and crabs take an S, and so do pins, goats and trees. Read the word you know, and then add the ending.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bed~three' }, { kind: 'icon', name: 'bug~three' }, { kind: 'icon', name: 'crab~three' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pin~three' }, { kind: 'icon', name: 'goat~three' }, { kind: 'icon', name: 'tree~three' }] } } },
+        { say: 'Listen to that S. In nets it says sss, and in beds it says zzz. You do not have to choose! Say the whole word, and your mouth picks the right one.', show: { kind: 'row', items: [{ kind: 'icon', name: 'net~three' }, { kind: 'icon', name: 'bed~three' }] } },
+        { say: 'Now try to put just an S after fox. Fox ends with a hiss already, so nobody would hear it. The ending grows to E and S, and the word is foxes.', show: { kind: 'row', items: [{ kind: 'pic', name: 'fox' }, { kind: 'icon', name: 'fox~three' }] } },
+        { say: 'This ending is a beat of its own. Dish has one beat, and dishes has two. Clap them and see!', show: { kind: 'row', items: [{ kind: 'icon', name: 'dish' }, { kind: 'icon', name: 'dish~three' }] } },
+        { say: 'Boxes, buses, dresses, brushes, benches and peaches need E and S, too. Each one ends with a hiss, a shh or the chair sound before the ending goes on.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'box~three' }, { kind: 'icon', name: 'bus~three' }, { kind: 'icon', name: 'dress~three' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'brush~three' }, { kind: 'icon', name: 'bench~three' }, { kind: 'icon', name: 'peach~three' }] } } },
+        { say: 'Which word needs E and S to mean more than one? The first one says bed, the next one says brush, and the last one says goat. It is brush, because it ends with shh.', show: { kind: 'print', text: 'bed   brush   goat' } },
+        { say: 'Which word goes with this picture? There are three clocks. You can hear an S after clock, so it needs no E. The last word is the right one.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'clock~three' }, b: { kind: 'print', text: 'clock   clockes   clocks' } } },
+        { say: 'Here is a sneaky one. Cakes ends with E and S, but cake had its E all along. Only the S is new. Plates and boats add just an S, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cake' }, { kind: 'icon', name: 'cake~three' }] } },
+        { say: 'This word means more than one. Which word means just one? Wishes turns back into wish, so E and S come off together. Cakes turns back into cake, and cake keeps its E.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'wishes   wish' }, b: { kind: 'print', text: 'cakes   cake' } } },
+        { say: 'How many beats does a word have, ending and all? Ships has one beat, since the S squeezes in. Boxes has two. Mailboxes has three!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'ships   boxes' }, b: { kind: 'print', text: 'mailboxes' } } },
+        { say: 'Read this word, and find its picture. Is it one snail, three snails or one net? The word ends with an S, so it is three snails.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'snails' }, b: { kind: 'row', items: [{ kind: 'pic', name: 'snail' }, { kind: 'icon', name: 'snail~three' }, { kind: 'icon', name: 'net' }] } } },
+        { say: 'An S can have another job. One dog runs, and two dogs run. On a doing word, the S goes with just one!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'One dog runs.' }, b: { kind: 'print', text: 'Two dogs run.' } } },
+        { say: 'Your turn. Read this silly line, and see it in your mind.', show: { kind: 'print', text: 'three foxes in three boxes' } },
+        { say: 'Did you see a fox in every box? With a grown-up, find things at home that you have more than one of. Say the word for one, and then the word for all of them.', show: { kind: 'row', items: [{ kind: 'icon', name: 'fox~three' }, { kind: 'icon', name: 'box~three' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.v in part (decoding words with inflectional endings, including -ed, -s, and -es; this lesson teaches -s and -es, and leaves out -ed) and 1.3C in part (identify the meaning of words with the affixes -s, -ed, and -ing; this lesson teaches -s, and leaves out -ed and -ing), and Common Core RF.1.3.f in part (read words with inflectional endings; this lesson teaches -s and -es), L.1.4.b in part (use frequently occurring affixes as a clue to the meaning of a word; this lesson teaches -s and -es) and L.1.4.c in part (identify frequently occurring root words (e.g., look) and their inflectional forms (e.g., looks, looked, looking); this lesson teaches the forms with -s and -es).'],
+    generators: ['qvr7-more-read', 'qvr7-more-which', 'qvr7-more-needs', 'qvr7-more-one', 'qvr7-more-beats'],
+  },
+  {
+    id: 'now-or-done',
+    order: 14,
+    title: 'Now or done',
+    tagline: 'The endings that tell when',
+    lesson: {
+      // New in pass QV (engineer r7; g1b.md's lesson 18): ing for what is still going on, ed for what is over, and the three sounds of ed. Doing words, in the writing
+      // course, asks when by ear; here the ending is read. A doubled letter (hopping) and a dropped e (baking) are read nowhere here and wait for grade 2.
+      prose: true,
+      paragraphs: ['An ending can tell you when. Painting means somebody is still doing it, and painted means it is over.', 'The ending E and D has three sounds. It says tuh in jumped and duh in played, and in wanted it is a new beat. It is a beat only after tuh or duh.', 'Sled ends with E and D, too, but take them off and no word is left. An ending comes off, and a word you know stays behind.'],
+      keyIdea: 'The ending I, N and G means it is still going on. The ending E and D means it is over.',
+      pictures: [{ serial: 'P528', alt: 'A boy of about six with short curly red hair and freckled fair skin in a green sweater, up on one foot in the middle of a hop on a living room rug, his grandma in a purple cardigan clapping beside him', step: 15 }],
+      example: { kind: 'print', text: 'paint   painting   painted', caption: 'Paint has no ending. Painting is going on, and painted is over.' },
+      script: [
+        { say: 'Look, the duck is painting a fence! The letters I, N and G are the ending, and they mean it is still going on.', show: { kind: 'jot', show: 'when.duck.paint.now' } },
+        { say: 'Now look again. The duck painted the fence. The letters E and D are the ending, and they mean it is over.', show: { kind: 'jot', show: 'when.duck.paint.done' } },
+        { say: 'The duck will paint the fence. That word has no ending at all, and nothing has happened yet.', show: { kind: 'jot', show: 'when.duck.paint.next' } },
+        { say: 'So one little ending tells you when. Read it, and you know if there is still time to help!', show: { kind: 'print', text: 'paint   painting   painted' } },
+        { say: 'Now for a surprise. E and D can say three different things. At the end of jumped, they say tuh, and jumped is still just one beat.', show: { kind: 'letters', text: 'jumped', highlight: 'ed' } },
+        { say: 'At the end of played, they say duh. Put a hand on your throat. It hums at the end of played, and at the end of jumped it is only air.', show: { kind: 'letters', text: 'played', highlight: 'ed' } },
+        { say: 'At the end of wanted, they are a whole new beat. Want already ends with tuh, so one more tuh would get lost.', show: { kind: 'letters', text: 'wanted', highlight: 'ed' } },
+        { say: 'It happens after duh, too. Land turns into landed, and need turns into needed. Two beats each!', show: { kind: 'print', text: 'landed   needed' } },
+        { say: 'Read this word. What does its ending say? Is it tuh, like jumped? Is it duh, like played? Is it a new beat, like wanted? The word says helped, and it ends like jumped.', show: { kind: 'print', text: 'helped' } },
+        { say: 'Which word has an ending on it? The first one says sled. Take E and D off, and no word is left. The next one says fished. Take them off, and there is fish!', show: { kind: 'print', text: 'sled   fished' } },
+        { say: 'King ends with I, N and G, but that is no ending. Fishing has one, because fish is still there when you take it off.', show: { kind: 'print', text: 'king   fishing' } },
+        { say: 'Take away the ending. Which word is left? This word says planted. Cover the ending with a finger, and you can read plant.', show: { kind: 'print', text: 'planted   plant' } },
+        { say: 'Which word finishes the line? Last week is over, so the word needs E and D. Last week we jumped.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Last week we ___.' }, b: { kind: 'print', text: 'jump   jumping   jumped' } } },
+        { say: 'After are, we want the ending for right now. We are jumping. After can or will, the word takes no ending. We can jump!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'We are jumping.' }, b: { kind: 'print', text: 'We can jump.' } } },
+        { say: 'Read the line, and find its picture. It says the frog is filling it. In the first picture, water is still running into the bucket, so that is the one.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The frog is filling it.' }, b: { kind: 'jot', show: 'when.frog.fill.now+when.frog.fill.done' } } },
+        { say: 'Your turn, with a grown-up. Hop on one foot, and say, I am hopping. Now stop. I hopped! Do three more things, and listen to the ending change each time.', show: { kind: 'print', text: 'hopping   hopped' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.v in part (decoding words with inflectional endings, including -ed, -s, and -es; this lesson teaches -ed, with -ing, and leaves out -s and -es) and 1.3C in part (identify the meaning of words with the affixes -s, -ed, and -ing; this lesson teaches -ed and -ing, and leaves out -s), and Common Core RF.1.3.f in part (read words with inflectional endings; this lesson teaches -ed and -ing), L.1.4.b in part (use frequently occurring affixes as a clue to the meaning of a word; this lesson teaches -ed and -ing) and L.1.4.c in part (identify frequently occurring root words (e.g., look) and their inflectional forms (e.g., looks, looked, looking); this lesson teaches the forms with -ed and -ing).'],
+    generators: ['qvr7-ed-when', 'qvr7-ed-sound', 'qvr7-ed-real', 'qvr7-ed-line', 'qvr7-ed-rest'],
+  },
+  {
+    id: 'every-beat-has-a-vowel',
+    order: 15,
+    title: 'Every beat has a vowel',
+    tagline: 'How to read a word with two beats',
+    lesson: {
+      // New in pass QV (engineer r7; g1b.md's lesson 19): a beat needs a vowel sound, so a reader finds the vowels first and then reads beat by beat. A team or a
+      // silent e is one sound, so letters are not counted. Where a word splits (rab, bit) is shown and never asked: grade 2 teaches it.
+      prose: true,
+      paragraphs: ['Every beat in a word has a vowel sound. Rabbit has two beats, and it has two vowel sounds, one for each.', 'To read a longer word, find the vowels first. Then read one beat, read the next one, and put them together. Bas, ket, basket.', 'Count sounds, not letters. Boat has two vowel letters and one beat, because the letters O and A are a team. Kite has one beat, because its e is silent.'],
+      keyIdea: 'Every beat has one vowel sound. Find the vowels, and read one beat at a time.',
+      pictures: [{ serial: 'P529', alt: 'A big round orange pumpkin on a hay bale in a garden with one large shiny blue button resting on top of it, a brown rabbit beside the bale looking up', step: 17 }],
+      example: { kind: 'print', text: 'rab   bit   rabbit', caption: 'Two vowel sounds, so rabbit has two beats.' },
+      script: [
+        { say: 'This is a rabbit. Say it, and clap the beats. Rabbit has two!', show: { kind: 'icon', name: 'rabbit' } },
+        { say: 'Every beat needs a vowel sound. Rabbit has the letter A in one beat and the letter I in the other. That is one for each beat!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'rabbit' }, b: { kind: 'print', text: 'rab   bit' } } },
+        { say: 'Could a beat do without one? Try the letters M and P, all alone. Your lips stay shut! A vowel is the sound that opens your mouth.', show: { kind: 'print', text: 'mp' } },
+        { say: 'Which of these can be a beat? The first one has no vowel, and neither does the last one. The one in the middle says nap, so it can.', show: { kind: 'print', text: 'str   nap   bl' } },
+        { say: 'Here is how to read a longer word. Find the vowels first. Then read one beat, and then the next one. Bas, ket. Basket!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'basket' }, b: { kind: 'print', text: 'bas   ket' } } },
+        { say: 'Nap, kin. Napkin! Mit, ten. Mitten! Put the beats together, and listen for a word you know.', show: { kind: 'row', items: [{ kind: 'icon', name: 'napkin' }, { kind: 'icon', name: 'mitten' }] } },
+        { say: 'A helmet, a magnet and a cactus have two beats each. Do you hear a vowel in both?', show: { kind: 'row', items: [{ kind: 'icon', name: 'helmet' }, { kind: 'icon', name: 'magnet' }, { kind: 'icon', name: 'cactus' }] } },
+        { say: 'Sometimes the last vowel is very quiet, like the one at the end of button. Read the beats, and then say the word the way you know it. Pumpkin has two beats, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'button' }, { kind: 'icon', name: 'pumpkin' }] } },
+        { say: 'A beat can end with its vowel. Ro, bot. Robot! Nothing shuts in the first letter O, so it says its name.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'robot' }, b: { kind: 'print', text: 'ro   bot' } } },
+        { say: 'Now watch out! Boat has two vowel letters, but the letters O and A are a team, and a team makes one sound. So boat has one beat.', show: { kind: 'pair', a: { kind: 'icon', name: 'boat' }, b: { kind: 'letters', text: 'boat', highlight: 'oa' } } },
+        { say: 'Kite has two vowel letters as well, but the e at the end is silent. One vowel sound, one beat. Count the sounds, not the letters.', show: { kind: 'pair', a: { kind: 'icon', name: 'kite' }, b: { kind: 'letters', text: 'kite', highlight: 'e' } } },
+        { say: 'How many beats does this word have? Read it slowly. Fan, tas, tic. Fantastic! It has three vowel sounds and three beats.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'fan   tas   tic' }, b: { kind: 'print', text: 'fantastic' } } },
+        { say: 'A long word can be just one beat. String has six letters, and only one of them is a vowel.', show: { kind: 'pair', a: { kind: 'icon', name: 'string' }, b: { kind: 'print', text: 'string' } } },
+        { say: 'Which beat is missing? This is a peanut, and nut is already there. The beat that is gone is the first one, and it says pea.', show: { kind: 'pair', a: { kind: 'icon', name: 'peanut' }, b: { kind: 'print', text: '___nut' } } },
+        { say: 'Read this word, and find its picture. In, sect. Is it the magnet, the insect or the mitten? It is the insect. That is another word for a bug.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'insect' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'magnet' }, { kind: 'icon', name: 'insect' }, { kind: 'icon', name: 'mitten' }] } } },
+        { say: 'Now read a line. A rabbit by a basket. A rabbit can be on a basket, too, so read every word.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a rabbit by a basket' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'rabbit~by-basket' }, { kind: 'icon', name: 'rabbit~on-basket' }] } } },
+        { say: 'Your turn. Read this silly line, one beat at a time.', show: { kind: 'print', text: 'a button on a pumpkin' } },
+        { say: 'Did you see a button on a pumpkin? With a grown-up, say the names of people you know, and clap the beats. Listen for a vowel sound in every clap.', show: { kind: 'icon', name: 'button~on-pumpkin' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches words of two beats whose syllables are closed, with one that is open and one with a vowel team, and leaves out the other kinds), and Common Core RF.1.3.d (use knowledge that every syllable must have a vowel sound to determine the number of syllables in a printed word) and RF.1.3.e (decode two-syllable words following basic patterns by breaking the words into syllables).'],
+    generators: ['qvr7-beat-read', 'qvr7-beat-can', 'qvr7-beat-count', 'qvr7-beat-gone', 'qvr7-beat-line'],
+  },
+  {
     id: 'read-the-sentence',
     order: 16,
     title: 'Read the sentence',
@@ -66097,6 +66241,152 @@ export function traceMatches(letter, paths, tolerance = 14, options = {}) {
   return !(options.direction && !def.dots && traceDirections(letter, paths, tolerance).backwardOnly.some(Boolean));
 }
 
+// ---------- Pass QV, engineer r7 (qvr7): grade 1's longer words, and the banks of Two words in one, More than one, Now or done, and Every beat has a
+// vowel ----------
+// In plain terms: each table below holds words typed once, and each bank makes its question, its answer and the reason a wrong tap is wrong out of them.
+// A word to read is printed and never said, as in engineer r1's banks, whose picture and print helpers these use.
+Object.assign(G1_WORDS, { joined: ['cupcake', 'pancake', 'snowman', 'sunset', 'raincoat', 'backpack', 'bathtub', 'sandbox', 'beehive', 'mailbox', 'teacup', 'flashlight', 'peanut'],
+  beats: ['rabbit', 'basket', 'mitten', 'napkin', 'button', 'pumpkin', 'robot', 'helmet', 'magnet', 'insect', 'cactus', 'peanut'] });
+const qvr7Say = (name, why) => ({ name, why });
+const qvr7That = 'That word';
+// One question of three printed or drawn choices. wrong holds each wrong choice with its reason, so no reason can go missing.
+function qvr7Ask(rng, { prompt, show = null, right, wrong, explain, after = null, about, pics = false, more = {} }) {
+  return { type: 'choice', story: null, prompt, choices: shuffle(rng, [right, ...wrong.map((x) => x[0])]), answer: right, ...(pics ? { sideBySide: true } : {}), aboutWords: about, explain, visual: show, explainVisual: after, whyNot: Object.fromEntries(wrong), alsoRight: [], ...more };
+}
+const qvr7Text = (text) => ({ kind: 'print', text });
+// Two of the three ways a picture can miss, so the picture that shares the most with the others is right no more often than a guess.
+const qvr7Miss = (rng, three) => { const skip = randInt(rng, 0, 2); return three.filter((_, i) => i !== skip); };
+
+// Two words in one. Each word that has a picture, by its two little words, and the pairs that are nearly right (one little word changed by a sound).
+export const QVR7_JOINED = { cupcake: ['cup', 'cake', 'cap', 'cane'], pancake: ['pan', 'cake', 'pin', 'cave'], snowman: ['snow', 'man', 'slow', 'men'], sunset: ['sun', 'set', 'sand', 'sit'], raincoat: ['rain', 'coat', 'ran', 'cot'], backpack: ['back', 'pack', 'bake', 'pick'], bathtub: ['bath', 'tub', 'bat', 'tube'], sandbox: ['sand', 'box', 'send', 'fox'],
+  beehive: ['bee', 'hive', 'bay', 'hid'], mailbox: ['mail', 'box', 'mill', 'fox'], teacup: ['tea', 'cup', 'ten', 'cap'], flashlight: ['flash', 'light', 'fish', 'lit'], peanut: ['pea', 'nut', 'pay', 'net'] };
+// Pictures that start with the same little word as one of those, so the end has to be read as well. They are only ever a wrong picture, never read.
+const QVR7_STARTS = { snowball: ['snow', 'ball'], sunflower: ['sun', 'flower'], teapot: ['tea', 'pot'] };
+// The pictures set beside each one: first those that share a little word with it, wherever some do.
+const QVR7_JOINED_NEAR = { cupcake: ['pancake', 'teacup', 'backpack'], pancake: ['cupcake', 'sandbox', 'peanut'], snowman: ['snowball', 'raincoat', 'mailbox'], sunset: ['sunflower', 'sandbox', 'bathtub'], raincoat: ['snowman', 'flashlight', 'backpack'], backpack: ['bathtub', 'raincoat', 'pancake'], bathtub: ['backpack', 'beehive', 'teacup'], sandbox: ['mailbox', 'sunset', 'peanut'], beehive: ['peanut', 'bathtub', 'teacup'], mailbox: ['sandbox', 'snowman', 'raincoat'], teacup: ['teapot', 'cupcake', 'peanut'], flashlight: ['sunset', 'mailbox', 'raincoat'], peanut: ['teacup', 'beehive', 'pancake'] };
+const qvr7JoinWhy = (o, w) => { const [a, b] = QVR7_JOINED[o] || QVR7_STARTS[o]; const [c, d] = QVR7_JOINED[w];
+  return qvr7Say(`The ${o}`, b === d ? `ends with ${b}, too, but it starts with ${a}. Read the start again.` : a === c ? `starts with ${a}, too, but it ends with ${b}. Read the end again.` : a === d || b === c ? `has ${a === d ? a : b} in the other place. Read the start and the end again.` : `is made of ${a} and ${b}. Read both little words again.`); };
+// Words that look like two words in one, and are not.
+// Those that are two words in one here are short ones, and a wrong one is at least as long where one can be, so length tells nothing.
+const QVR7_REAL2 = [...['sunset', 'teacup', 'cupcake', 'beehive', 'sandbox', 'mailbox', 'bathtub'].map((w) => QVR7_JOINED[w].slice(0, 2)), ['pig', 'pen'], ['cat', 'nap'], ['sun', 'hat'], ['bed', 'bug'], ['bed', 'time'], ['ant', 'hill']];
+const QVR7_TRICKS = [['pumpkin', 'pump', 'kin'], ['message', 'mess', 'age'], ['carpet', 'car', 'pet'], ['kitten', 'kit', 'ten'], ['button', 'but', 'ton'], ['robin', 'rob', 'in'], ['cabin', 'cab', 'in'], ['cotton', 'cot', 'ton']];
+// The long way, the short way, and two words that are not the long way, or the letters the short way leaves out.
+export const QVR7_SHORT = [['can not', "can't", ['can it', 'can I']], ['is not', "isn't", ['is it', 'it is']], ['do not', "don't", ['do it', 'did not']], ['did not', "didn't", ['did it', 'do not']], ['has not', "hasn't", ['has it', 'is not']], ['it is', "it's", ['is it', 'it not']], ['he is', "he's", ['is he', 'he will']], ['she is', "she's", ['is she', 'she will']],
+  ['I am', "I'm", ['am I', 'I will']], ['we will', "we'll", ['will we', 'we did']], ['he will', "he'll", ['will he', 'he is']], ['I will', "I'll", ['will I', 'I am']]];
+const qvr7ShortWhy = (o, long) => { const [a, b] = o.split(' '); const [c] = long.split(' ');
+  return qvr7Say('That pair', `${o === long.split(' ').reverse().join(' ') ? `says ${o}. Those are the right words, turned around.` : a !== c ? `starts with ${a}. Read the start of the short word again.` : `says ${o}. Look at what comes after ${a} in the short word.`}`); };
+// The letter or letters each short way leaves out, and letters that are still in it.
+const QVR7_GONE = { o: [["isn't", 'is not', ['s', 'n', 't']], ["don't", 'do not', ['d', 'n', 't']], ["didn't", 'did not', ['d', 'n', 't']], ["hasn't", 'has not', ['h', 's', 't']]], i: [["it's", 'it is', ['t', 's']], ["he's", 'he is', ['h', 's']], ["she's", 'she is', ['h', 's']]], a: [["I'm", 'I am', ['m']]], wi: [["we'll", 'we will', ['l', 'e']], ["he'll", 'he will', ['h', 'l']], ["she'll", 'she will', ['h', 'l']], ["I'll", 'I will', ['l']]] };
+const qvr7Letter = (g) => (g.length === 2 ? 'The letters W and I' : `The letter ${g.toUpperCase()}`);
+// A line with a short word, the line that says the same, and two that do not: one that turns it around, and one that asks.
+const QVR7_SAME = [["It isn't wet.", 'It is not wet.', 'It is wet.', 'Is it wet?'], ["He can't swim.", 'He can not swim.', 'He can swim.', 'Can he swim?'], ["I don't nap.", 'I do not nap.', 'I do nap.', 'Do I nap?'], ["She didn't trip.", 'She did not trip.', 'She did trip.', 'Did she trip?'], ["It's a snail.", 'It is a snail.', 'It is not a snail.', 'Is it a snail?'], ["I'm late.", 'I am late.', 'I am not late.', 'Am I late?'],
+  ["We'll win.", 'We will win.', 'We will not win.', 'Will we win?'], ["He's at the lake.", 'He is at the lake.', 'He is not at the lake.', 'Is he at the lake?'], ["She'll sing.", 'She will sing.', 'She will not sing.', 'Will she sing?'], ["The pig isn't big.", 'The pig is not big.', 'The pig is big.', 'Is the pig big?'], ["I can't see it.", 'I can not see it.', 'I can see it.', 'Can I see it?'], ["It didn't rain.", 'It did not rain.', 'It did rain.', 'Did it rain?']];
+
+// More than one. Each word with a picture, and its word for more than one: the ending is e and s after a hiss, a shh or the chair sound, and s after
+// anything else. qvr7Many works it out from the spelling, and QVR7_MANY holds it for the words that are drawn three at a time.
+export const qvr7Many = (w) => w + (/(?:s|x|z|sh|ch)$/.test(w) ? 'es' : 's');
+export const QVR7_MANY = Object.fromEntries(['bed', 'bug', 'net', 'pin', 'crab', 'goat', 'tree', 'boat', 'snail', 'clock', 'cake', 'plate', 'ship', 'box', 'fox', 'dish', 'brush', 'bench', 'dress', 'peach', 'bus'].map((w) => [w, qvr7Many(w)]));
+const qvr7Es = (w) => qvr7Many(w).length - w.length === 2;
+const QVR7_ES = Object.keys(QVR7_MANY).filter(qvr7Es); const QVR7_S = Object.keys(QVR7_MANY).filter((w) => !qvr7Es(w));
+const QVR7_MORE_NEAR = { bed: 'net', bug: 'bed', net: 'pin', pin: 'net', crab: 'clock', goat: 'boat', tree: 'crab', boat: 'goat', snail: 'ship', clock: 'crab', cake: 'plate', plate: 'cake', ship: 'dish', box: 'fox', fox: 'box', dish: 'ship', brush: 'dress', bench: 'brush', dress: 'brush', peach: 'bench', bus: 'bug' };
+const qvr7Tok = (w, many) => (many ? `icon:${w}~three` : qvr1Tok(w));
+const qvr7Hiss = (w) => (w.endsWith('sh') ? 'ends with shh' : w.endsWith('ch') ? 'ends with the chair sound' : 'ends with a hiss');
+const qvr7Last = (w) => (w.endsWith('ck') ? 'C and K' : w.slice(-1).toUpperCase());
+// Words to read with no picture of their own: they need e and s, or only s.
+const QVR7_NEED = { es: ['wish', 'lunch', 'inch', 'kiss', 'class', 'lash', 'fox', 'box', 'dish', 'brush', 'bench', 'dress'], s: ['hill', 'path', 'desk', 'king', 'gift', 'lamp', 'frog', 'mask', 'net', 'pin', 'crab', 'clock', 'snail', 'goat'] };
+const QVR7_ONE = { wishes: ['wish', 'wishe', 'wis'], dishes: ['dish', 'dishe', 'dis'], boxes: ['box', 'boxe', 'bo'], buses: ['bus', 'buse', 'bu'], dresses: ['dress', 'dresse', 'dres'], benches: ['bench', 'benche', 'ben'], lunches: ['lunch', 'lunche', 'lun'], cakes: ['cake', 'cak', 'ca'], plates: ['plate', 'plat', 'pla'], kites: ['kite', 'kit', 'ki'], globes: ['globe', 'glob', 'glo'], snakes: ['snake', 'snak', 'sna'], planes: ['plane', 'plan', 'pla'], bones: ['bone', 'bon', 'bo'] };
+const QVR7_BEATS_MORE = [['ships', 1, 's'], ['beds', 1, 's'], ['clocks', 1, 's'], ['plates', 1, 's'], ['trains', 1, 's'], ['stamps', 1, 's'], ['dishes', 2, 'es'], ['foxes', 2, 'es'], ['buses', 2, 'es'], ['brushes', 2, 'es'], ['cupcakes', 2, 'join'], ['bathtubs', 2, 'join'], ['raincoats', 2, 'join'], ['mailboxes', 3, 'es'], ['sandboxes', 3, 'es'], ['lunchboxes', 3, 'es']];
+const QVR7_COUNT = ['One beat', 'Two beats', 'Three beats'];
+// How many beats: one, two or three as often as each other, so no count is right more often than another.
+const qvr7Count = (rng, rows, prompt, why, explain) => { const n = randInt(rng, 1, 3); const [w, , how] = pick(rng, rows.filter((r) => r[1] === n));
+  return { ...qvr7Ask(rng, { prompt, show: qvr7Text(w), right: QVR7_COUNT[n - 1], about: [w], explain: explain(w, n, how), wrong: [1, 2, 3].filter((x) => x !== n).map((x) => [QVR7_COUNT[x - 1], qvr7Say(QVR7_COUNT[x - 1], why(w, x, n, how))]) }), choices: QVR7_COUNT.slice() }; };
+
+// Now or done. The three sounds of e and d, each with words that have it; a word is never one of the three that name the sounds.
+const QVR7_ED = { 'Tuh, like jumped': ['kicked', 'wished', 'packed', 'fished', 'locked', 'mixed', 'kissed', 'camped'], 'Duh, like played': ['filled', 'rained', 'yelled', 'spilled', 'mailed', 'cleaned', 'sailed', 'snowed'], 'A new beat, like wanted': ['planted', 'melted', 'painted', 'lifted', 'rested', 'hunted', 'waited', 'floated'] };
+const QVR7_REAL = [['mixed', 'mix'], ['fixed', 'fix'], ['asked', 'ask'], ['ended', 'end'], ['rained', 'rain'], ['kicked', 'kick'], ['going', 'go'], ['eating', 'eat'], ['mixing', 'mix'], ['asking', 'ask'], ['resting', 'rest'], ['playing', 'play']];
+const QVR7_FAKE = { ed: ['sled', 'shed', 'shred'], ing: ['swing', 'string', 'spring', 'thing', 'bring'] };
+const QVR7_ACTS = ['jump', 'play', 'rest', 'fish', 'camp', 'paint', 'yell', 'clean', 'help', 'sail'];
+const QVR7_FRAMES = [['Last week we ___.', 'ed'], ['Last night we ___.', 'ed'], ['We are ___ right now.', 'ing'], ['Yes, we are ___.', 'ing'], ['We can ___.', ''], ['We will ___ next.', '']];
+const qvr7EndWhy = (end, want, line) => (want === 'ed' ? (end ? `means it is still going on, and ${line.startsWith('Last week') ? 'last week' : 'last night'} is over.` : 'has no ending, and this line needs one that means it is over.') : want === 'ing' ? (end ? 'means it is over, and this line says it is going on.' : 'has no ending. After are, the word needs one for right now.') : `has an ending. After ${line.includes('can') ? 'can' : 'will'}, the word takes none.`);
+const QVR7_REST = { planted: ['plant', 'plan', 'pant'], rained: ['rain', 'ran', 'ray'], filling: ['fill', 'fell', 'fin'], camping: ['camp', 'cap', 'cape'], landed: ['land', 'lad', 'lane'], resting: ['rest', 'red', 'nest'], packed: ['pack', 'pick', 'back'], fishing: ['fish', 'fin', 'dish'], wished: ['wish', 'with', 'win'], jumping: ['jump', 'bump', 'jam'], locked: ['lock', 'log', 'lick'], needed: ['need', 'net', 'seed'], cleaning: ['clean', 'clam', 'can'], helped: ['help', 'hill', 'held'] };
+
+// Every beat has a vowel. The beats of each word with a picture, and beats near its first or its last one, where its vowel is easy to hear.
+export const QVR7_BEATS = { rabbit: ['rab', 'bit'], basket: ['bas', 'ket'], mitten: ['mit', 'ten'], napkin: ['nap', 'kin'], button: ['but', 'ton'], pumpkin: ['pump', 'kin'], robot: ['ro', 'bot'], helmet: ['hel', 'met'], magnet: ['mag', 'net'], insect: ['in', 'sect'], cactus: ['cac', 'tus'], peanut: ['pea', 'nut'] };
+const QVR7_BEAT_NEAR = { rabbit: ['basket', 'robot', 'napkin'], basket: ['helmet', 'button', 'magnet'], mitten: ['button', 'magnet', 'insect'], napkin: ['pumpkin', 'magnet', 'rabbit'], button: ['mitten', 'basket', 'rabbit'], pumpkin: ['napkin', 'peanut', 'button'], robot: ['rabbit', 'button', 'peanut'], helmet: ['magnet', 'basket', 'insect'], magnet: ['mitten', 'helmet', 'napkin'], insect: ['mitten', 'helmet', 'cactus'], cactus: ['basket', 'napkin', 'insect'], peanut: ['pumpkin', 'magnet', 'robot'] };
+const QVR7_GAPS = [['rabbit', 0, ['rib', 'rob', 'lab']], ['basket', 0, ['bus', 'bis', 'mas']], ['mitten', 0, ['mat', 'met', 'bit']], ['napkin', 0, ['nip', 'cap', 'nat']], ['button', 0, ['bat', 'bit', 'mut']], ['pumpkin', 0, ['pamp', 'bump', 'pomp']], ['robot', 0, ['rob', 'ree', 'bo']], ['helmet', 0, ['hill', 'hal', 'bel']], ['magnet', 0, ['mug', 'mig', 'nag']], ['insect', 0, ['on', 'un', 'it']], ['cactus', 0, ['cap', 'cut', 'tac']], ['peanut', 0, ['pay', 'pen', 'bee']], ['napkin', 1, ['ken', 'kid', 'pin']], ['magnet', 1, ['nut', 'nit', 'met']], ['robot', 1, ['bat', 'bit', 'pot']], ['peanut', 1, ['net', 'not', 'but']]];
+const QVR7_BEAT_COUNT = [['boat', 1, 'team'], ['train', 1, 'team'], ['light', 1, 'one'], ['tree', 1, 'team'], ['kite', 1, 'quiet'], ['cake', 1, 'quiet'], ['plate', 1, 'quiet'], ['stamp', 1, 'one'], ['truck', 1, 'one'], ['picnic', 2, ''], ['kitten', 2, ''], ['hotel', 2, ''], ['tennis', 2, ''], ['rabbit', 2, ''], ['napkin', 2, ''], ['robot', 2, ''], ['peanut', 2, ''], ['fantastic', 3, ''], ['volcano', 3, ''], ['tomato', 3, ''], ['Atlantic', 3, ''], ['badminton', 3, '']];
+const QVR7_CAN = ['rab', 'nap', 'kin', 'mit', 'met', 'up', 'in', 'bas', 'sub', 'ten', 'pic', 'mag']; const QVR7_CANNOT = ['bl', 'mp', 'nd', 'dr', 'ft', 'nk', 'gr', 'pl', 'str', 'spl', 'scr', 'thr', 'spr'];
+const qvr7BeatWhy = (o, w) => { const d = qvr2Apart(o, w); return qvr7Say('That beat', `says ${o}. ${!d ? `${g1Long(o) ? `Its vowel says ${g1Long(o)}` : `It has ${qvr2Vow(o)}`}, and we want ${qvr2Vow(w)}.` : d[2] === null ? `It ${d[0]} ${d[1]}, and the missing beat ${d[0] === 'has no' ? 'does' : 'does not'}.` : `It ${d[0]} ${d[1]}, and we want ${d[2]}.`}`); };
+QVR2_LINES['qvr7-beat-line'] = [['rabbit', 'mitten', 'magnet', 'napkin', 'button'], ['basket', 'helmet', 'pumpkin'], ['by', 'on']];
+
+Object.assign(GENERATORS, {
+  // A long word shown, and three pictures; one of them shares a little word with it wherever one can.
+  'qvr7-two-read': (rng) => { const w = pick(rng, Object.keys(QVR7_JOINED_NEAR)); const [a, b] = QVR7_JOINED[w];
+    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(w), right: qvr1Tok(w), wrong: qvr2Two(rng, QVR7_JOINED_NEAR[w]).map((o) => [qvr1Tok(o), qvr7JoinWhy(o, w)]), about: [w], pics: true, explain: `This word is ${a} and ${b}. It says ${w}.`, after: qvr1Card(w) }); },
+  // A picture, and three pairs of printed words: which two make its word?
+  'qvr7-two-join': (rng) => { const w = pick(rng, Object.keys(QVR7_JOINED)); const [a, b, a2, b2] = QVR7_JOINED[w]; const tok = (x, y) => `print:${x} + ${y}`; const why = (x, y) => qvr7Say('That pair', x !== a && y !== b ? `says ${x} and ${y}. Say the picture's word slowly, and read again.` : x !== a ? `starts with ${x}. Listen to the start of the picture's word.` : `ends with ${y}. Listen to the end of the picture's word.`);
+    return qvr7Ask(rng, { prompt: "Which two words make the picture's word?", show: qvr1Pic(w), right: tok(a, b), wrong: qvr7Miss(rng, [[a2, b], [a, b2], [a2, b2]]).map(([x, y]) => [tok(x, y), why(x, y)]), about: [w], explain: `${capFirst(a)} and ${b} make ${w}.`, after: qvr1Card(w) }); },
+  // One word that is two words in one, beside two that only look so.
+  'qvr7-two-real': (rng) => { const [a, b] = pick(rng, QVR7_REAL2); const w = a + b; const one = pick(rng, QVR7_TRICKS.filter((t) => t[0].length >= w.length)); const two = pick(rng, QVR7_TRICKS.filter((t) => t !== one));
+    return qvr7Ask(rng, { prompt: 'Which word is really two words in one?', right: `print:${w}`, wrong: [one, two].map(([o, x, y]) => [`print:${o}`, qvr7Say(qvr7That, `says ${o}. The words ${x} and ${y} do not tell what it is.`)]), about: [w], explain: `That word says ${w}. The words ${a} and ${b} both help tell what it is.`, after: qvr7Text(`${a}   ${b}   ${w}`) }); },
+  // A squeezed word, and three pairs of words: which pair does it stand for?
+  'qvr7-two-short': (rng) => { const [long, short, near] = pick(rng, QVR7_SHORT);
+    return qvr7Ask(rng, { prompt: 'Which two words does this word stand for?', show: qvr7Text(short), right: `print:${long}`, wrong: near.map((o) => [`print:${o}`, qvr7ShortWhy(o, long)]), about: [short], explain: `${capFirst(long)} turns into ${short}.`, after: qvr7Text(`${long}   ${short}`) }); },
+  // The long way beside the short way: what was left out? One wrong letter is still there, and the other is one that some other short word loses.
+  'qvr7-two-left': (rng) => { const gone = pick(rng, ['o', 'o', 'i', 'i', 'wi', 'wi', 'a']); const [short, long, kept] = pick(rng, QVR7_GONE[gone]); const other = pick(rng, ['o', 'i', 'a', 'wi'].filter((x) => x !== gone && !long.toLowerCase().includes(x))); const still = pick(rng, kept);
+    return qvr7Ask(rng, { prompt: 'What was left out to make the short word?', show: { kind: 'pair', stack: true, a: qvr7Text(long), b: qvr7Text(short) }, right: `print:${gone}`, wrong: [[`print:${still}`, qvr7Say(qvr7Letter(still), 'did not go. Find it in the short word.')], [`print:${other}`, qvr7Say(qvr7Letter(other), `${other.length === 2 ? 'are' : 'is'} not in the long way. Look there first.`)]], about: [short], explain: `${capFirst(long)} turns into ${short}. ${qvr7Letter(gone)} left, and the mark stands there.`, after: qvr7Text(`${long}   ${short}`) }); },
+  // A line with a short word in it, and the line that says the same.
+  'qvr7-two-same': (rng) => { const [top, same, turned, asks] = pick(rng, QVR7_SAME); const not = same.includes(' not ');
+    return qvr7Ask(rng, { prompt: 'Which line says the same thing?', show: qvr7Text(top), right: `print:${same}`, wrong: [[`print:${turned}`, qvr7Say('That line', not ? 'has no word for not, so it says the opposite.' : 'has the word not in it, so it says the opposite.')], [`print:${asks}`, qvr7Say('That line', 'asks something, and the line on top tells something.')]], about: [top], explain: 'Both lines say the same thing. The line on top squeezes two of its words together.', after: { kind: 'pair', stack: true, a: qvr7Text(top), b: qvr7Text(same) } }); },
+  // One thing or three: the word shown tells which, by its ending.
+  'qvr7-more-read': (rng) => { const w = pick(rng, rng() < 0.5 ? QVR7_ES : QVR7_S); const o = QVR7_MORE_NEAR[w]; const many = rng() < 0.5; const text = many ? QVR7_MANY[w] : w;
+    const miss = qvr7Miss(rng, [[w, !many], [o, many], [o, !many]]); const twice = miss.every(([x]) => x !== w);   // both wrong pictures of the other thing: its name would rule out both
+    const why = (x, n) => (x !== w ? qvr7Say('That picture', twice ? 'shows something else. Read the start of the word again.' : `shows ${n ? `three ${QVR7_MANY[x]}` : `one ${x}`}. Read the start of the word again.`) : qvr7Say('That picture', n ? 'shows more than one, and this word has no ending.' : 'shows just one, and this word has an ending.'));
+    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(text), right: qvr7Tok(w, many), wrong: miss.map(([x, n]) => [qvr7Tok(x, n), why(x, n)]), about: [w], pics: true, explain: many ? `This word says ${text}. It has an ending, so there is more than one.` : `This word says ${w}. It has no ending, so there is just one.`, after: { kind: 'pair', stack: true, a: many ? { kind: 'icon', name: `${w}~three` } : qvr1Pic(w), b: qvr7Text(text) } }); },
+  // A picture of one or of three, and the word with no ending, with s, and with e and s.
+  'qvr7-more-which': (rng) => { const es = rng() < 0.5; const w = pick(rng, es ? QVR7_ES : QVR7_S.filter((x) => !/e$/.test(x))); const many = rng() < 0.7; const [s, e] = [`${w}s`, `${w}es`]; const right = many ? QVR7_MANY[w] : w;
+    const why = (o) => (!many ? (o === QVR7_MANY[w] ? 'has an ending, and the picture shows just one.' : 'has an ending, and only one is in the picture. Read again.') : o === w ? 'has no ending, and the picture shows three.' : es ? `has only an S. This word ${qvr7Hiss(w)}, so nobody would hear it.` : `has an E too many. After ${qvr7Last(w)}, you can hear the S alone.`);
+    return qvr7Ask(rng, { prompt: 'Which word goes with the picture?', show: many ? { kind: 'icon', name: `${w}~three` } : qvr1Pic(w), right: `print:${right}`, wrong: [w, s, e].filter((x) => x !== right).map((o) => [`print:${o}`, qvr7Say(qvr7That, why(o))]), about: [w], explain: many ? `There are three ${right}. ${es ? 'The ending is E and S, and it is a new beat.' : 'The ending is just an S.'}` : `There is one ${w}, so the word has no ending.`, after: { kind: 'pair', a: many ? { kind: 'icon', name: `${w}~three` } : qvr1Pic(w), b: qvr7Text(right) } }); },
+  // Three words, all for one: which one needs e and s, or which one needs only s?
+  'qvr7-more-needs': (rng) => { const es = rng() < 0.5; const [mine, rest] = es ? [QVR7_NEED.es, QVR7_NEED.s] : [QVR7_NEED.s, QVR7_NEED.es]; const w = pick(rng, mine);
+    return qvr7Ask(rng, { prompt: es ? 'Which word needs E and S to mean more than one?' : 'Which word needs only an S to mean more than one?', right: `print:${w}`, wrong: shuffle(rng, rest).slice(0, 2).map((o) => [`print:${o}`, qvr7Say(qvr7That, es ? `says ${o}. Put an S on it, and you can hear it well.` : `says ${o}. It ${qvr7Hiss(o)}, so an S alone gets lost.`)]), about: [w, es ? 'es' : 's'], explain: `That word says ${w}, and more than one is ${qvr7Many(w)}.`, after: qvr7Text(`${w}   ${qvr7Many(w)}`) }); },
+  // A word for more than one, and three ways to cut its ending off.
+  'qvr7-more-one': (rng) => { const many = pick(rng, Object.keys(QVR7_ONE)); const [one, near, short] = QVR7_ONE[many]; const es = qvr7Es(one);
+    return qvr7Ask(rng, { prompt: 'This word means more than one. Which word means just one?', show: qvr7Text(many), right: `print:${one}`, wrong: [[`print:${near}`, qvr7Say(qvr7That, es ? 'still has an E from the ending. E and S come off together.' : 'lost its E, and the E is not part of the ending here.')], [`print:${short}`, qvr7Say(qvr7That, 'lost too much. Take off the ending, and nothing more.')]], about: [many], explain: `${capFirst(many)} turns back into ${one}. ${es ? 'E and S come off.' : 'Only the S comes off.'}`, after: qvr7Text(`${many}   ${one}`) }); },
+  // How many beats, ending and all: s joins a beat, and e and s make one.
+  'qvr7-more-beats': (rng) => qvr7Count(rng, QVR7_BEATS_MORE, 'Read the word. How many beats does it have, ending and all?', (w, x, n, how) => (x < n ? how === 'es' ? 'would be too few. This ending has a beat of its own.' : 'would be too few. This word is joined from little words, so clap each one.' : how === 'es' ? 'would be too many. Say it slowly, and clap each beat once.' : 'would be too many. This S squeezes in, and it adds no beat.'), (w, n, how) => `This word says ${w}. ${how === 'es' ? 'Its ending is a beat of its own.' : 'Its S adds no beat.'}`),
+  // A line shown, silent, and three pictures: before, during or after a job, by the ending alone.
+  'qvr7-ed-when': (rng) => { const who = ['frog', 'cat', 'dog', 'duck']; const w = pick(rng, who); const o = pick(rng, who.filter((x) => x !== w)); const job = pick(rng, ['paint', 'fill']); const t = pick(rng, ['next', 'now', 'done']); const t2 = t === 'now' ? pick(rng, ['next', 'done']) : 'now'; const line = { next: `The ${w} will ${job} it.`, now: `The ${w} is ${job}ing it.`, done: `The ${w} ${job}ed it.` }; const tok = (a, x) => `jot:when.${a}.${job}.${x}`;
+    const why = (a, x) => qvr7Say('That picture', a !== w ? `shows a ${a}. Read the second word again.` : { next: 'shows it before anything has started.', now: 'shows it still going on.', done: 'shows it all done.' }[x] + ' Read the end of the word again.');
+    const seen = (a, x) => (x === t2 && t === 'next' ? qvr7Say('That picture', 'shows it still going on. Read the word will again.') : why(a, x));
+    return qvr7Ask(rng, { prompt: 'Read the line. Tap its picture.', show: qvr7Text(line[t]), right: tok(w, t), wrong: qvr7Miss(rng, [[w, t2], [o, t], [o, t2]]).map(([a, x]) => [tok(a, x), a === w ? seen(a, x) : why(a, x)]), about: [w, job, t], pics: true, explain: `The line says ${line[t].charAt(0).toLowerCase()}${line[t].slice(1)} ${{ next: 'It has not started yet.', now: 'It is still going on.', done: 'It is over.' }[t]}`, after: { kind: 'pair', stack: true, a: { kind: 'jot', show: tok(w, t).slice(4) }, b: qvr7Text(line[t]) } }); },
+  // What the ending says: tuh, duh or a new beat, each told by its own example.
+  'qvr7-ed-sound': (rng) => { const kinds = Object.keys(QVR7_ED); const k = pick(rng, kinds); const w = pick(rng, QVR7_ED[k]); const base = w.slice(0, -2);
+    const why = (o) => qvr7Say(o.split(',')[0], o.startsWith('A new') ? `would be one more clap. Say ${base} and ${w}. Both are one beat.` : k.startsWith('A new') ? `would add no clap. Say ${base} and then ${w}, and clap both.` : o.startsWith('Tuh') ? `is only air. Put a hand on your throat, and say ${w}. The end hums.` : `hums. Put a hand on your throat, and say ${w}. The end is only air.`);
+    return { ...qvr7Ask(rng, { prompt: 'Read the word. What does its ending say?', show: qvr7Text(w), right: k, wrong: kinds.filter((x) => x !== k).map((o) => [o, why(o)]), about: [w], explain: `This word says ${w}. It ends the way ${k.split('like ')[1]} does.`, after: { kind: 'letters', text: w, highlight: 'ed' } }), choices: kinds }; },
+  // One word with an ending, beside two that only end in the same letters.
+  'qvr7-ed-real': (rng) => { const [w, base] = pick(rng, QVR7_REAL); const end = (o) => (o.endsWith('ed') ? 'E and D' : 'I, N and G');
+    return qvr7Ask(rng, { prompt: 'Which word has an ending on it?', right: `print:${w}`, wrong: [pick(rng, QVR7_FAKE.ed), pick(rng, QVR7_FAKE.ing)].map((o) => [`print:${o}`, qvr7Say(qvr7That, `says ${o}. Take ${end(o)} off, and no word is left.`)]), about: [w], explain: `That word says ${w}. Take off ${end(w)}, and ${base} is left.`, after: qvr7Text(`${base}   ${w}`) }); },
+  // A line with a gap, and one doing word with no ending, with i, n and g, and with e and d.
+  'qvr7-ed-line': (rng) => { const w = pick(rng, QVR7_ACTS); const [line, want] = pick(rng, QVR7_FRAMES); const full = line.replace('___', w + want);
+    return qvr7Ask(rng, { prompt: 'Read the line. Which word finishes it?', show: qvr7Text(line), right: `print:${w}${want}`, wrong: ['', 'ing', 'ed'].filter((x) => x !== want).map((x) => [`print:${w}${x}`, qvr7Say(qvr7That, qvr7EndWhy(x, want, line))]), about: [w, line], explain: `Now it says ${full.startsWith('Last') || full.startsWith('Yes') ? full.charAt(0).toLowerCase() + full.slice(1) : full.replace('We', 'we')}`, after: qvr7Text(full) }); },
+  // A word with its ending, and three short words: which one is left when the ending goes?
+  'qvr7-ed-rest': (rng) => { const w = pick(rng, Object.keys(QVR7_REST)); const [base, ...near] = QVR7_REST[w];
+    return qvr7Ask(rng, { prompt: 'Take away the ending. Which word is left?', show: qvr7Text(w), right: `print:${base}`, wrong: near.map((o) => [`print:${o}`, qvr7Say(qvr7That, `says ${o}. Cover only the ending with a finger, and read what is left.`)]), about: [w], explain: `${capFirst(w)} is ${base} with an ending on it.`, after: qvr7Text(`${w}   ${base}`) }); },
+  // A word of two beats, and three pictures.
+  'qvr7-beat-read': (rng) => { const w = pick(rng, Object.keys(QVR7_BEAT_NEAR)); const [a, b] = QVR7_BEATS[w];
+    return qvr7Ask(rng, { prompt: 'Read the word. Tap its picture.', show: qvr7Text(w), right: qvr1Tok(w), wrong: qvr2Two(rng, QVR7_BEAT_NEAR[w]).map((o) => { const [x, y] = QVR7_BEATS[o]; return [qvr1Tok(o), qvr7Say(`The ${o}`, x[0] !== a[0] ? `starts with ${g1Sound(x[0])}, and this word starts with ${g1Sound(a[0])}.` : `has ${y} for its last beat. Read the last beat of this word again.`)]; }), about: [w], pics: true, explain: `${capFirst(a)}, ${b}. This word says ${w}.`, after: qvr1Card(w) }); },
+  // Three little groups of letters: only one has a vowel, so only one can be a beat.
+  'qvr7-beat-can': (rng) => { const w = pick(rng, QVR7_CAN); const v = w.match(/[aeiou]/)[0].toUpperCase();
+    return qvr7Ask(rng, { prompt: 'Which of these can be a beat?', right: `print:${w}`, wrong: [2, 3].map((n) => pick(rng, QVR7_CANNOT.filter((x) => x.length === n))).map((o) => [`print:${o}`, qvr7Say(`The letters ${o.length === 3 ? `${o[0].toUpperCase()}, ${o[1].toUpperCase()} and ${o[2].toUpperCase()}` : `${o[0].toUpperCase()} and ${o[1].toUpperCase()}`}`, 'have no vowel with them, so nothing opens your mouth.')]), about: [w], explain: `It has the letter ${v}, and that is a vowel. It says ${w}.`, after: { kind: 'letters', text: w, highlight: w.match(/[aeiou]/)[0] } }); },
+  // How many beats: vowel sounds, not vowel letters.
+  'qvr7-beat-count': (rng) => qvr7Count(rng, QVR7_BEAT_COUNT, 'Read the word. How many beats does it have?', (w, x, n, how) => (x < n ? 'would be too few. Find every vowel, and say a beat for each one.' : n === 1 ? { team: 'would be too many. Its vowel letters are a team, and make one sound.', quiet: 'would be too many. The e at the end is silent, so it adds no beat.', one: 'would be too many. Only one letter here is a vowel.' }[how] : 'would be too many. Say it slowly, and count the vowel sounds.'), (w, n) => `This word says ${w}. It has ${['one vowel sound', 'two vowel sounds', 'three vowel sounds'][n - 1]}.`),
+  // A picture, and its word with one beat gone.
+  'qvr7-beat-gone': (rng) => { const [w, i, near] = pick(rng, QVR7_GAPS); const beat = QVR7_BEATS[w][i]; const rest = QVR7_BEATS[w][1 - i];
+    return qvr7Ask(rng, { prompt: 'Which beat is missing?', show: { kind: 'pair', a: qvr1Pic(w), b: qvr7Text(i ? `${rest}___` : `___${rest}`) }, right: `print:${beat}`, wrong: shuffle(rng, near).slice(0, 2).map((o) => [`print:${o}`, qvr7BeatWhy(o, beat)]), about: [w, String(i)], explain: `${capFirst(QVR7_BEATS[w][0])}, ${QVR7_BEATS[w][1]}. The missing beat says ${beat}.`, after: qvr1Card(w) }); },
+  'qvr7-beat-line': (rng) => qvr2LineRead(rng, ...QVR2_LINES['qvr7-beat-line']),
+});
+
 // -----------------------------------------------------------------------------------------------------------------
 // Q49, Mikey's answer in pass MN ("Q49 - Your recommendation ", Claude's (d)): every tracing pad shows one line's starting dot and
 // arrow at a time, in the order the lesson's demo draws them, and the next line's appear once a line is traced; in pre-K that
@@ -71078,6 +71368,8 @@ const QST1_LISTS = {
   set: { cloth: 'the tablecloth', plate: 'the plate', cup: 'the cup', spoon: 'the spoon' },
   thing: { brush: 'the toothbrush' },
 };
+// Three of one thing (pass QV, engineer r7: More than one), by the word for more than one, so a screen reader hears three dishes.
+for (const w of Object.keys(QVR7_MANY)) LOOK_NAMES[`${w}~three`] = `three ${QVR7_MANY[w]}`;
 // Each line's picture by its words, for a screen reader and for the name a tapped picture says.
 for (const [xs, ys] of Object.values(QVR1_LINES)) for (const x of xs) for (const y of ys) LOOK_NAMES[`${x}~on-${y}`] = `${x} on a ${y}`;
 for (const [xs, ys, ps] of [...Object.values(QVR2_LINES), ...Object.values(QVR6_LINES)]) for (const x of xs) for (const y of ys) for (const p of ps) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
@@ -91308,6 +91600,7 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
   'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'three-letter-teams', 'oi-ou', 'oo-ew-aw', 'r-changes-it',   // pass QV (engineer r2): the first long vowels
+  'one-or-more', 'now-or-done',   // pass QV (engineer r7): an ending's sound, sss, zzz, tuh or duh
   'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh',   // pass QV (engineer r1): grade 1's, a word's sounds said in a run
   'fix-it-as-you-read',   // pass QV (engineer r4): a line sounds a word out, and a reason names a sound
   'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss

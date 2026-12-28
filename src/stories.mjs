@@ -17496,6 +17496,10 @@ export const COLOR_PAGES = {
   'oi-ou': ['D539', 'A cow lying on a puffy cloud over a small house, an owl on the roof wearing a crown, a mouse sitting on a couch in the garden, and a round moon behind the cloud, drawn as an outline to color'],
   'oo-ew-aw': ['D560', 'A goose in tall boots sitting on a round stool reading a big book, a hawk on a hook on the wall behind, a broom leaning in the corner, and a crescent moon in the window, drawn as an outline to color'],
   'r-changes-it': ['D561', 'A horse in a long scarf sitting on the roof of a small car beside a barn, a bird on the barn, tall corn growing along the fence, and a big star on the barn door, drawn as an outline to color'],
+  'two-words-in-one': ['D540', 'A snowman in a raincoat beside a mailbox, a beehive in a leafy tree, and a backpack and a flashlight on a picnic blanket'],
+  'one-or-more': ['D541', 'Three foxes in three boxes on a hill, one goat beside two trees, and four crabs walking along a shore below'],
+  'now-or-done': ['D560', 'A duck painting a picket fence halfway along, a frog filling a bucket at a pump, and a cat resting on a finished stone wall'],
+  'every-beat-has-a-vowel': ['D561', 'A rabbit with a basket of mittens beside a big pumpkin, a robot in a helmet, and a cactus in a pot on a garden wall'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

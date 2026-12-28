@@ -6867,6 +6867,125 @@ function GRADE1_WRITING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.iv in part (adjectives, including articles; this lesson teaches choosing an adjective, and the articles a, an and the, and leaves out editing the child\'s own draft), and Common Core L.1.1.F in part (use frequently occurring adjectives; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the articles, and leaves out demonstratives, such as this and that, and the child using them).'],
     generators: ['qvw1-tell-which', 'qvw1-tell-find', 'qvw1-tell-an', 'qvw1-tell-same', 'qvw1-tell-about'],
   },
+  // When and where words (pass QV, engineer W2). Kindergarten said on, in, by, to and from, and W1's verbs told when by themselves. The one new
+  // thing: the order you hear is not always the order it happened, since before and after can turn it around, and yesterday, today and
+  // tomorrow name another day when you talk on another day.
+  {
+    id: 'when-and-where-words',
+    order: 4,
+    title: 'When and where words',
+    tagline: 'What you hear first may not have happened first',
+    requires: ['doing-words'],
+    requiresWhy: { 'doing-words': 'A verb has to fit its time word, and Doing words teaches how a verb tells when.' },
+    lesson: {
+      paragraphs: [
+        'Some words tell when, and some tell where. In the pond tells where, in the morning tells when, and both of them start with in.',
+        'Listen hard for before and after. We painted after lunch says painted first, but lunch came first.',
+      ],
+      keyIdea: 'The first thing you hear is not always the first thing that happened. Before and after tell you.',
+      example: { kind: 'jot', show: 'time.sing.before.ride+time.sing.during.ride+time.sing.after.ride', caption: 'We sang before the ride, during the ride, and after the ride.' },
+      pictures: [{ serial: 'P550', alt: 'A girl of about six with short curly black hair and dark brown skin in a teal raincoat, stepping over a puddle on a path beside her father, a tall man with a shaved head in a gray jacket holding a closed red umbrella', step: 2 }],
+      script: [
+        { say: 'The duck swims in the pond, and the duck swims in the morning. In the pond tells where. In the morning tells when. They both start with the same little word, in!', show: { kind: 'jot', show: 'do.duck.swim' } },
+        { say: 'Do the words tell when, where or who? After lunch tells when, and under the log tells where. With my sister tells who else was there, so that one is who.', show: { kind: 'jot', show: 'time.sing.after.lunch' } },
+        { say: 'Where words can change a whole trip. In one picture, the frog goes over the log. In the other one, the frog goes through the log, in one end and out the other!', show: { kind: 'jot', show: 'go.frog.over.log+go.frog.through.log' } },
+        { say: 'This dog goes around the log and never touches it. The cat goes toward the log. Toward means it is on its way there, and it is not there yet.', show: { kind: 'jot', show: 'go.dog.around.log+go.cat.toward.log' } },
+        { say: 'Now let us draw time as a line. It goes the way the arrow points. The bus is our bus ride, and the yellow card is our song. We sang before the ride, so the card comes first.', show: { kind: 'jot', show: 'time.sing.before.ride' } },
+        { say: 'We sang during the ride. During means while it was still going on, so the card stands right in the middle of the ride.', show: { kind: 'jot', show: 'time.sing.during.ride' } },
+        { say: 'We sang after the ride. After means the ride was all over, so now the card comes last. A game, some rain and a lunch can go on the line, too.', show: { kind: 'jot', show: 'time.sing.after.ride' } },
+        { say: 'Here is a trick. We painted after lunch. You heard painted first, but it did not happen first. Lunch did! The word after turned it around.', show: { kind: 'jot', show: 'time.paint.after.lunch' } },
+        { say: 'After lunch, we sang. Before lunch, we swam. Which one comes first? Do not go by what you heard. Swimming comes first, lunch is in the middle, and singing comes last.', show: { kind: 'jot', show: 'time.swim.before.lunch+time.sing.after.lunch' } },
+        { say: 'Some words tell when all by themselves. Tomorrow we will paint. Yesterday we swam. Today we are singing. Which one comes last? Painting, because tomorrow is not here yet.', show: { kind: 'jot', show: 'act.swim+act.sing+act.paint' } },
+        { say: 'Earlier, now and later work like that, too. Later we will sleep. Earlier we were digging. We are singing now. So digging comes first, singing is in the middle, and sleeping comes last.', show: { kind: 'jot', show: 'act.dig+act.sing+act.sleep' } },
+        { say: 'It is Tuesday, and the duck is talking. It says, I will swim tomorrow. Which day is the swim? Tomorrow is the very next day, so the swim is on Wednesday.', show: { kind: 'jot', show: 'days.tuesday' } },
+        { say: 'Now it is Thursday. The duck says, I swam yesterday. Yesterday is the day before, so that is Wednesday, too. It is the same swim! Only the day it talked changed.', show: { kind: 'jot', show: 'days.thursday' } },
+        { say: 'The verb and the time word have to agree. I swam yesterday fits, and I will swim tomorrow fits. But, I will swim yesterday, is mixed up, because yesterday is over.', show: { kind: 'jot', show: 'act.swim' } },
+        { say: 'Which line is mixed up? We are digging now is fine. We are digging yesterday is not. Now goes with are digging, and yesterday needs dug.', show: { kind: 'jot', show: 'act.dig' } },
+        { say: 'Your turn, with a grown-up. Think of one thing you did before lunch, and one thing you did after. Say the last one first, and use before or after. Can your grown-up tell which one came first?', show: { kind: 'jot', show: 'time.paint.before.lunch+time.swim.after.lunch' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.v in part (adverbs that convey time; this lesson teaches yesterday, today, tomorrow, earlier, now and later, and leaves out editing the child\'s own draft), 1.11D.vi in part (prepositions; this lesson teaches before, after and during, over, through, around and toward, and in, on, at, by, for, from, near, under and with inside its questions, and leaves out the others and editing the child\'s own draft) and 1.3D in part (identify and use words that name actions, directions, positions, sequences, categories, and locations; this lesson teaches words for directions, positions, sequences and locations, and leaves out categories, naming actions, which Doing words teaches, and the child using them), and Common Core L.1.1.I in part (use frequently occurring prepositions (e.g., during, beyond, toward); this lesson has the child choose what they mean, and leaves out beyond and the child using them).'],
+    generators: ['qvw2-when-tells', 'qvw2-when-line', 'qvw2-when-order', 'qvw2-when-day', 'qvw2-when-way', 'qvw2-when-mix'],
+  },
+  // Words for names (pass QV, engineer W2). Kindergarten said his, hers and theirs, and gave it to him, to her or to them. The one new thing: a
+  // pronoun works only when it fits just one of the people we named, and when it fits two, a careful speaker says the name again.
+  {
+    id: 'words-for-names',
+    order: 5,
+    title: 'Words for names',
+    tagline: 'She, him, them and mine only work if we know who',
+    requires: ['naming-words'],
+    requiresWhy: { 'naming-words': 'These words stand in for a noun, which Naming words teaches.' },
+    lesson: {
+      paragraphs: [
+        'A pronoun is a short word that stands in for a noun. She, he, it, they, me, them and mine are all pronouns.',
+        'A pronoun works only when we can tell who it means. Grandpa waved to my uncle, and he had a hat. Who had the hat? It could be either one, so say the name.',
+      ],
+      keyIdea: 'A pronoun stands in for a name, and it works only when it fits just one.',
+      example: { kind: 'icon', name: 'hat', caption: 'Grandma waved to my uncle. She had a hat. She fits only Grandma, so we know who had it.' },
+      pictures: [{ serial: 'P551', alt: 'A boy of about six with wavy light brown hair and tan skin in a maroon sweater waving from a porch step to two people at the gate, a grandfather with a white mustache and an uncle with a short black beard, both men in straw hats', step: 3 }],
+      script: [
+        { say: 'Grandma gave my brother a kite. Then he ran outside. Who ran? The word he stands for my brother. A short word that stands in for a noun is called a pronoun.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Listen again. Grandma gave my brother a kite. Then it got wet. What does the word it stand for? The kite! One woman or girl is she or her, one man or boy is he or him, and a thing is it.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'My aunt gave the boys a drum. Then they sang, and we clapped for them. They and them both stand for the boys, because there is more than one.', show: { kind: 'icon', name: 'drum' } },
+        { say: 'Grandma waved to my uncle. She had a big hat. Who had the big hat? The word she fits only Grandma, so we can tell.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'Now listen. Grandpa waved to my uncle. He had a big hat. Who had it this time? He fits Grandpa, and he fits my uncle. We cannot tell! So say the name again.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'Grandma hugs the boys. Which is the short way to say it? She hugs them. The one who does it is she, and the ones who get it are them.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Grandma hugs the boys.' }, b: { kind: 'print', text: 'She hugs them.' } } },
+        { say: 'Turn it around, and both of the pronouns change. The boys hug Grandma. They hug her! She turned into her, and them turned into they.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The boys hug Grandma.' }, b: { kind: 'print', text: 'They hug her.' } } },
+        { say: 'She, he, they, I and we do something. Her, him, them, me and us are for who gets it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'she he they I' }, b: { kind: 'print', text: 'her him them me' } } },
+        { say: 'Two people at one time can trick you. He and I ran home. Is that right? Try them one at a time. He ran home. I ran home. Each one sounds right, so the whole line is right.', show: { kind: 'print', text: 'He and I ran home.' } },
+        { say: 'Now try the other one. Him and me ran home. One at a time! Him ran home. Me ran home. Nobody talks like that, so it is not right.', show: { kind: 'print', text: 'He and I ran home.' } },
+        { say: 'Which line sounds right? The pie is for her and I, or, the pie is for her and me? Leave her out, and listen. The pie is for me. That is the one!', show: { kind: 'icon', name: 'pie' } },
+        { say: 'Somebody asks you, Is this hat yours? How do you say yes? Yes, it is mine. Yours turned into mine, because now you are the one who is talking.', show: { kind: 'icon', name: 'hat' } },
+        { say: 'Somebody asks, Can you see me? Say, yes, I can see you. Me turned into you! But if somebody asks, Is this drum theirs? you say, yes, it is theirs. That one stays the same.', show: { kind: 'icon', name: 'drum' } },
+        { say: 'Some pronouns do not name anyone. Everybody has a hat. That means all of them do, and nobody is left out.', show: { kind: 'jot', show: 'have.all.hat' } },
+        { say: 'Nobody has a hat means not even one of them. Somebody has a hat, but not everybody, means some do and some do not.', show: { kind: 'jot', show: 'have.none.hat+have.some.hat' } },
+        { say: 'Things have words like that, too. Everything is in the box. Nothing is in the box. Something is in the box, but not everything.', show: { kind: 'jot', show: 'put.all.ball+put.none.ball+put.some.ball' } },
+        { say: 'Your turn, with a grown-up. Tell about two people you know, and use she, he or they. Your grown-up stops you when nobody can tell who you mean. Then you say the name again!', show: { kind: 'icon', name: 'grandpa' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.vii in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches all three cases by choosing the word or the line that fits, and leaves out editing the child\'s own draft), and Common Core L.1.1.D in part (use personal, possessive, and indefinite pronouns (e.g., I, me, my; they, them, their, anyone, everything); this lesson teaches the three kinds, with everybody, somebody, nobody, everything, something and nothing for the last, and leaves out anyone and the child using them in a sentence of their own).'],
+    generators: ['qvw2-name-who', 'qvw2-name-tell', 'qvw2-name-short', 'qvw2-name-two', 'qvw2-name-yes', 'qvw2-name-all'],
+  },
+  // Fix the sentence (pass QV, engineer W2). Kindergarten checked four things one at a time, in a line with one mistake. The one new thing: one line
+  // can hide two or three mistakes, so a writer goes on looking after the first; and the end mark comes from the whole line, never its first word.
+  {
+    id: 'fix-the-sentence',
+    order: 6,
+    title: 'Fix the sentence',
+    tagline: 'Find one mistake, and then keep looking',
+    requires: ['doing-words', 'read-the-sentence'],
+    requiresWhy: { 'doing-words': 'A whole sentence needs its noun and its verb, and Doing words teaches the verb.', 'read-the-sentence': 'You read each line to its mark, as in Read the sentence.' },
+    lesson: {
+      paragraphs: [
+        'A writer checks four things. Is it whole? Does it start with a capital, with a capital I for me? Does it have the right end mark? Is every word spelled right?',
+        'One sentence can hide more than one mistake. When you fix one, read the line again from the start.',
+      ],
+      keyIdea: 'Check four things, whole, capitals, end mark and spelling, and keep looking after you find one.',
+      example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'can i ride the bik' }, b: { kind: 'print', text: 'Can I ride the bike?' }, caption: 'Four things were fixed, the first letter, the word I, the spelling of bike, and the end mark.' },
+      pictures: [{ serial: 'P552', alt: 'A girl of about six with long blond hair in one braid and fair skin in a blue checked shirt, holding a red pencil over a sheet of paper at a kitchen table, her grandmother with short white curls and pink glasses pointing to one spot on the paper', step: 14 }],
+      script: [
+        { say: 'Can I ride the bike? A writer checks four things. Is it whole? Are its capitals right? Is its end mark right? Is every word spelled right?', show: { kind: 'print', text: 'Can I ride the bike?' } },
+        { say: 'Start with the end mark. What is that? Somebody could answer it, so it asks, and it gets a question mark.', show: { kind: 'print', text: 'What is that?' } },
+        { say: 'Now try this one. What a big fish! It starts with what, too, but it does not ask anything. It has a strong feeling, so it gets an exclamation point.', voices: [['What a big fish!', 'happy']], show: { kind: 'print', text: 'What a big fish!' } },
+        { say: 'I know what it is. There is the word what again! But this line only tells, so it gets a period. Look at the whole line, not just at one word.', show: { kind: 'print', text: 'I know what it is.' } },
+        { say: 'How fast can you go? That one asks. How fast you go! That one has a strong feeling. Which mark goes at the end? Ask, could somebody answer it?', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'How fast can you go?' }, b: { kind: 'print', text: 'How fast you go!' } } },
+        { say: 'Next, is it whole? Sometimes two sentences run together. The sun is up. We can go. Which word ends the first sentence? Up does, so the first period goes after up.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The sun is up we can go.' }, b: { kind: 'print', text: 'The sun is up. We can go.' } } },
+        { say: 'What if you stop too soon? Then all you have is, the sun, and nobody knows what about it. What if you stop too late? Then the rest says, can go, and nobody knows who.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The sun.' }, b: { kind: 'print', text: 'Can go.' } } },
+        { say: 'Now the spelling. She said yes. Look at the top line. S, E, D sounds just like said, so your ears cannot help you. This is a word your eyes have to know.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'She sed yes.' }, b: { kind: 'print', text: 'She said yes.' } } },
+        { say: 'Some words look odd, and they are right. Said, was, have, they, what, you, are, do and who are all like that, so leave them alone.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'said was have they' }, b: { kind: 'print', text: 'what you are do who' } } },
+        { say: 'Other words need a letter you cannot hear. Look for the quiet E in bike, lake, cake and home. Hill, bell and miss have two letters alike at the end.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'bike lake cake home' }, b: { kind: 'print', text: 'hill bell miss' } } },
+        { say: 'Which word is spelled wrong? They ran up the hil. They looks odd, but it is right. Hill needs one more L at the end.', show: { kind: 'print', text: 'They ran up the hil.' } },
+        { say: 'How many things need fixing here? They should be, the fish is wet. The start is small, fish has lost a letter, and there is no end mark. That makes three!', show: { kind: 'print', text: 'the fis is wet' } },
+        { say: 'So when you find one mistake, do not stop. Fix it, go back to the start, and read the whole line again.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'The fis is wet' }, b: { kind: 'print', text: 'The fish is wet' } } },
+        { say: 'What did the writer fix here? Go across both lines, one word at a time. Everything is the same until you get to the word I.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Can i ride the bike?' }, b: { kind: 'print', text: 'Can I ride the bike?' } } },
+        { say: 'Which line is all fixed? The top line asks something, but it ends with a period. The bottom line has its capital, its question mark, and every letter. That one is done!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Is the king sad.' }, b: { kind: 'print', text: 'Is the king sad?' } } },
+        { say: 'Your turn, with a grown-up. Write one line that asks and one line with a strong feeling. Check all four things. Then your grown-up looks for anything still hiding.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.i in part (complete sentences with subject-verb agreement; this lesson teaches where one complete sentence ends and the next begins, and leaves out the agreement, which Doing words teaches, and editing the child\'s own draft), 1.11D.viii in part (capitalization for the beginning of sentences and the pronoun "I"; this lesson teaches both in a sentence already written, and leaves out editing the child\'s own draft), 1.11D.ix in part (punctuation marks at the end of declarative, exclamatory, and interrogative sentences; this lesson teaches all three, and leaves out editing the child\'s own draft) and 1.11D.x in part (correct spelling of words with grade-appropriate orthographic patterns and rules and high-frequency words with adult assistance; this lesson teaches finding the word that is spelled wrong, and leaves out the child spelling it and other patterns), and Common Core L.1.1.J in part (produce and expand complete simple and compound declarative, interrogative, imperative, and exclamatory sentences in response to prompts; this lesson teaches telling complete simple sentences that tell, ask or show a strong feeling, and leaves out compound sentences, sentences that tell somebody what to do, and the child making them), L.1.2.B in part (use end punctuation for sentences; this lesson has the child choose the mark, and leaves out the child\'s own writing) and L.1.2.D in part (use conventional spelling for words with common spelling patterns and for frequently occurring irregular words; this lesson has the child find the word that is not spelled that way, and leaves out the child writing it).'],
+    generators: ['qvw2-fix-mark', 'qvw2-fix-stop', 'qvw2-fix-spell', 'qvw2-fix-many', 'qvw2-fix-what', 'qvw2-fix-done'],
+  },
 ]; }
 
 // Grade 1's Stories and Books (pass QV): the lessons of the course stories-1. The first four are engineer S1's, each fed by its own table of short
@@ -72096,6 +72215,7 @@ export const qucRead = (tok) => { const p = String(tok).split('.'); const [k, a,
   if (k === 'kid' && n === 2) return ['tilda', 'emmet', 'both'].includes(a) ? { kind: 'kid', who: a } : null;
   if (k === 'mid' && n === 2) return qucIn(QUC_SHARE, a) ? { kind: 'mid', t: a } : null;
   if (k === 'many' || k === 'when') return qvw1Token(p);   // grade 1's writing lessons (pass QV)
+  if (QVW2_KINDS.includes(k)) return qvw2Token(p);   // and the next three of them (pass QV, engineer W2)
   return k === 'is' && n === 4 && qucIn(QUC_IS, a) && qucIn(QUC_SIZES, b) && qucIn(QUC_LOOKS, c) ? { kind: 'is', t: a, size: b, look: c } : null; };
 export const qucOf = (c) => { const m = /^jot:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qucRead) ? m[1] : null; };
 export const qucTokens = (v) => { const s = v && typeof v.show === 'string' ? qucOf(`jot:${v.show}`) : null; return s ? s.split('+') : []; };
@@ -72103,6 +72223,7 @@ const QUC_MANY = { box: 'boxes', bus: 'buses' }; const qucMany = (w) => QUC_MANY
 const QUC_ING = { hop: 'hopping', sleep: 'sleeping', dig: 'digging', swim: 'swimming', sing: 'singing', read: 'reading', paint: 'painting' };
 const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
   if (f.kind === 'many' || f.kind === 'when') return qvw1Said(f);
+  if (QVW2_KINDS.includes(f.kind)) return qvw2Said(f);
   if (f.kind === 'do') return f.n === 2 ? `two ${qucMany(f.who)} ${QUC_ING[f.act]}` : `one ${f.who} ${QUC_ING[f.act]}`;
   if (f.kind === 'still') return f.n === 2 ? `two ${qucMany(f.who)}` : `one ${f.who}`;
   if (f.kind === 'act') return `the card for ${QUC_ACTS[f.act]}`;
@@ -72111,7 +72232,7 @@ const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
   return f.kind === 'mid' ? `Tilda and Emmet with a ${f.t} between them` : `a ${f.size} ${f.look} ${f.t}`; };
 export const qucSaid = (c) => { const s = qucOf(c); if (!s) return null; const xs = s.split('+').map(qucTokSaid); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line has to say when it shows a picture.
-export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : f.kind === 'many' || f.kind === 'when' ? qvw1Heard(f) : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
+export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : f.kind === 'many' || f.kind === 'when' ? qvw1Heard(f) : QVW2_KINDS.includes(f.kind) ? qvw2Heard(f) : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
 
 // One question, dealt (pass QU, engineer C): a prompt, its answer, a reason for every wrong tap, and the one thing it asks about (key), so a round
 // asks each once. heard is for choices the voice says; listen is what is printed in place of a story that is only heard.
@@ -72451,6 +72572,193 @@ Object.assign(GENERATORS, {
   'qvw1-tell-about': (rng) => {
     const [a, x, b, y] = pick(rng, QVW1_PAIRS); const first = rng() < 0.5; const lineA = `The ${x} ${a} has a ${b}`; const lineB = `The ${a} has ${qucA(`${y} ${b}`)}`; const plain = `The ${a} has a ${b} now`; const [n, answer, other, adj, about] = first ? [a, lineA, lineB, y, b] : [b, lineB, lineA, x, a];
     return qucAsk(rng, { prompt: `Which line tells what the ${n} is like?`, heard: true, answer, key: `qvw1 about ${n} ${first ? x : y}`, explain: `${answer}. The word ${first ? x : y} is about the ${n}.`, wrong: [[other, 'That line', `has the word ${adj}, and that is about the ${about}.`], [plain, 'That line', 'has no adjective in it, only the word now.']] });
+  },
+});
+
+// ---- Grade 1's next three writing lessons (pass QV, engineer W2): When and where words, Words for names, and Fix the sentence. In plain terms: the first
+// part names five more kinds of picture for the jot kind above, drawn by QVW2 in src/ui.jsx: go.frog.over.log is an animal on its way past a
+// thing; time.sing.before.ride is a line for time with a card for what somebody did before, during or after something longer; days.tuesday is three days in
+// a row with the middle one talking; have.some.hat is three animals and how many of them have one; put.none.ball is a box and three things, and how many
+// are in it. After it come each lesson's words, typed once, and its banks. Every answer and every reason for a wrong tap is worked out from those words.
+export const QVW2_GO = { log: ['over', 'through', 'around', 'toward'], box: ['over', 'around', 'toward'] };
+export const QVW2_AT = ['before', 'during', 'after'];
+// Something that takes a while, what it is called, and the things somebody could really do before it, during it and after it.
+export const QVW2_EVENTS = { ride: ['the ride', ['sing', 'sleep']], game: ['the game', ['sing', 'sleep', 'paint']], rain: ['the rain', ['sing', 'sleep', 'paint', 'dig', 'swim']], lunch: ['lunch', ['sing', 'paint']] };
+export const QVW2_DID = { sing: ['sang', 'singing'], sleep: ['slept', 'sleeping'], paint: ['painted', 'painting'], dig: ['dug', 'digging'], swim: ['swam', 'swimming'] };
+export const QVW2_DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+export const QVW2_SHARE = ['all', 'some', 'none'];
+export const QVW2_HAVE = ['hat', 'ball', 'drum', 'book'];
+export const QVW2_PUT = ['ball', 'cup', 'sock', 'book'];
+export const qvw2Days = (d) => { const i = QVW2_DAYS.indexOf(d); return [QVW2_DAYS[(i + 6) % 7], d, QVW2_DAYS[(i + 1) % 7]].map(qucCap); };   // the day before, the day, and the day after
+const QVW2_KINDS = ['go', 'time', 'days', 'have', 'put'];
+function qvw2Token(p) { const [k, a, b, c] = p; const n = p.length;
+  if (k === 'go') return n === 4 && QUC_WHO.includes(a) && qvw1Has(QVW2_GO, c) && QVW2_GO[c].includes(b) ? { kind: 'go', who: a, rel: b, t: c } : null;
+  if (k === 'time') return n === 4 && qvw1Has(QVW2_DID, a) && QVW2_AT.includes(b) && qvw1Has(QVW2_EVENTS, c) ? { kind: 'time', act: a, at: b, t: c } : null;
+  if (k === 'days') return n === 2 && QVW2_DAYS.includes(a) ? { kind: 'days', day: a } : null;
+  if (k === 'have') return n === 3 && QVW2_SHARE.includes(a) && QVW2_HAVE.includes(b) ? { kind: 'have', n: a, t: b } : null;
+  return n === 3 && QVW2_SHARE.includes(a) && QVW2_PUT.includes(b) ? { kind: 'put', n: a, t: b } : null; }
+const qvw2Said = (f) => (f.kind === 'go' ? `the ${f.who} going ${f.rel} the ${f.t}` : f.kind === 'time' ? `a line for time, with ${QVW2_DID[f.act][1]} ${f.at} ${QVW2_EVENTS[f.t][0]}` : f.kind === 'days' ? `${qvw2Days(f.day).join(', ')}, with ${qucCap(f.day)} talking`
+  : f.kind === 'have' ? `three animals, ${{ all: `each with a ${f.t}`, some: `two with a ${f.t} and one without`, none: `none of them with a ${f.t}` }[f.n]}` : `three ${f.t}s, ${{ all: 'all of them in the box', some: 'two in the box and one outside', none: 'all of them outside the box' }[f.n]}`);
+const qvw2Heard = (f) => (f.kind === 'go' ? [f.who, f.rel, f.t] : f.kind === 'time' ? [f.t === 'ride' ? 'ride' : f.t, f.at] : f.kind === 'days' ? [qucCap(f.day)] : f.kind === 'have' ? [f.t] : ['box']);
+
+// When and where words. A sentence, the words in it that tell when, where or who, and what those words name. Six of the little words start two kinds.
+export const QVW2_TELLS = [['The duck swims in the pond', 'in', 'the pond', 1], ['The duck swims in the morning', 'in', 'the morning', 0], ['We play in the yard', 'in', 'the yard', 1], ['We nap in the winter', 'in', 'the winter', 0], ['We sat on the rug', 'on', 'the rug', 1], ['We sat down on Monday', 'on', 'Monday', 0], ['The bus stops at the gate', 'at', 'the gate', 1], ['The bus stops at night', 'at', 'night', 0],
+  ['The cat ran by the door', 'by', 'the door', 1], ['We must go by noon', 'by', 'noon', 0], ['The bus is from the farm', 'from', 'the farm', 1], ['This cup is from Grandma', 'from', 'Grandma', 2], ['I sing with my sister', 'with', 'my sister', 2], ['We ran with the twins', 'with', 'the twins', 2], ['The pie is for Grandpa', 'for', 'Grandpa', 2], ['This map is for my teacher', 'for', 'my teacher', 2], ['She read to the baby', 'to', 'the baby', 2], ['She went to the park', 'to', 'the park', 1],
+  ['The frog hid under the log', 'under', 'the log', 1], ['We ate after the game', 'after', 'the game', 0], ['He woke up before lunch', 'before', 'lunch', 0], ['It got wet during the storm', 'during', 'the storm', 0], ['We sang for the king', 'for', 'the king', 2], ['They live near the lake', 'near', 'the lake', 1]];
+const QVW2_ASKS = ['When', 'Where', 'Who']; const QVW2_IS = ['a time', 'a place', 'somebody'];
+// Somebody talking on one day about something the day before, that same day, or the day after.
+export const QVW2_TALK = [['duck', 'I swam', 'I am swimming', 'I will swim', 'swim'], ['frog', 'I sang', 'I am singing', 'I will sing', 'song'], ['cat', 'I napped', 'I am napping', 'I will nap', 'nap'], ['dog', 'I raced', 'I am racing', 'I will race', 'race']];
+const QVW2_WHEN = ['yesterday', 'today', 'tomorrow'];
+// A verb for what is over, what is happening and what is still to come, and the time words that go with each.
+export const QVW2_VERBS = [['swam', 'swimming', 'swim', 'in the pool'], ['dug', 'digging', 'dig', 'in the sand'], ['painted', 'painting', 'paint', 'the fence'], ['baked', 'baking', 'bake', 'a cake'], ['drew', 'drawing', 'draw', 'a map'], ['rode', 'riding', 'ride', 'the bus'], ['flew', 'flying', 'fly', 'our kite'], ['planted', 'planting', 'plant', 'the seeds']];
+export const QVW2_FITS = [['yesterday', 'earlier'], ['now', 'right now'], ['tomorrow', 'later']];
+const QVW2_CLASH = [[0, 'tomorrow'], [1, 'yesterday'], [2, 'yesterday'], [2, 'earlier']];
+const qvw2Verb = (v, i, t) => `${[`We ${v[0]}`, `We are ${v[1]}`, `We will ${v[2]}`][i]} ${v[3]} ${t}`; const QVW2_VERB_IS = ['is over', 'is happening this very minute', 'has not happened yet'];
+const qvw2Said1 = (v, i) => [v[0], `are ${v[1]}`, `will ${v[2]}`][i];
+Object.assign(GENERATORS, {
+  // A sentence heard: do the words named tell when, where or who? The same little word can start any of them.
+  'qvw2-when-tells': (rng) => {
+    const k = randInt(rng, 0, 2); const [s, w, obj] = pick(rng, QVW2_TELLS.filter((r) => r[3] === k));
+    return qucAsk(rng, { story: `Listen. ${s}.`, listen: 'Listen to the sentence.', prompt: `Do the words ${w} ${obj} tell when, where or who?`, heard: true, fixed: QVW2_ASKS, answer: QVW2_ASKS[k], key: `qvw2 tells ${w} ${obj}`, explain: `${qucCap(k ? obj : `${w} ${obj}`)} is ${QVW2_IS[k]}, so the words tell ${QVW2_ASKS[k].toLowerCase()}.`.replace('twins is', 'twins are'),
+      wrong: [0, 1, 2].filter((x) => x !== k).map((x) => [QVW2_ASKS[x], QVW2_ASKS[x], `needs ${QVW2_IS[x]}. ${/twins/.test(obj) ? 'Are' : 'Is'} ${obj} ${QVW2_IS[x]}?`]) });
+  },
+  // A sentence heard, and the same line for time three ways. After the game, we sang and We sang after the game are the same picture.
+  'qvw2-when-line': (rng) => {
+    const e = pick(rng, Object.keys(QVW2_EVENTS)); const [name, acts] = QVW2_EVENTS[e]; const a = pick(rng, acts); const at = pick(rng, QVW2_AT); const said = rng() < 0.5 ? `We ${QVW2_DID[a][0]} ${at} ${name}.` : `${qucCap(at)} ${name}, we ${QVW2_DID[a][0]}.`; const why = { before: `The card comes first, and then ${name}.`, during: `The card is in the middle, while ${name} was still going on.`, after: `First comes ${name}, and then the card.` };
+    return qucAsk(rng, { story: `Listen. ${said}`, listen: 'Listen to the sentence.', prompt: 'Which line shows when it happened?', answer: `jot:time.${a}.${at}.${e}`, key: `qvw2 line ${e} ${at}`, explain: `${said} ${why[at]}`, wrong: QVW2_AT.filter((x) => x !== at).map((x) => [`jot:time.${a}.${x}.${e}`, 'That line', { before: `has the card before ${name} starts.`, during: `has the card in the middle of ${name}.`, after: `has the card when ${name} is over.` }[x]]) });
+  },
+  // Three things that happened, told in a mixed-up order: which comes first, in the middle or last?
+  'qvw2-when-order': (rng) => {
+    const e = pick(rng, ['lunch', 'the game', 'the ride', 'the rain']); const ks = shuffle(rng, Object.keys(QVW2_DID)); const [a, b, c] = ks; const did = (k) => QVW2_DID[k][0]; const ing = (k) => qucCap(QVW2_DID[k][1]); const E = qucCap(e); const form = randInt(rng, 0, 4); const either = (k, w) => (rng() < 0.5 ? `We ${did(k)} ${w} ${e}.` : `${qucCap(w)} ${e}, we ${did(k)}.`);
+    const say = [() => shuffle(rng, [either(a, 'before'), either(c, 'after')]), () => [either(b, 'after'), `After we ${did(b)}, we ${did(c)}.`], () => [either(b, 'before'), `Before we ${did(b)}, we ${did(a)}.`], () => shuffle(rng, [`Yesterday we ${did(a)}.`, `Today we are ${QVW2_DID[b][1]}.`, `Tomorrow we will ${c}.`]), () => shuffle(rng, [`Earlier we were ${QVW2_DID[a][1]}.`, `We are ${QVW2_DID[b][1]} now.`, `Later we will ${c}.`])][form]();
+    const row = [[ing(a), E, ing(c)], [E, ing(b), ing(c)], [ing(a), ing(b), E], [ing(a), ing(b), ing(c)], [ing(a), ing(b), ing(c)]][form]; const at = randInt(rng, 0, 2); const low = (s) => s[0].toLowerCase() + s.slice(1);
+    const why = (x) => (at === 0 ? (x === 1 ? `comes before ${low(row[2])}, but something comes before it, too.` : `comes after ${low(row[1])}, so it is not the first one.`) : at === 2 ? (x === 1 ? `comes after ${low(row[0])}, but something comes after it, too.` : `comes before ${low(row[1])}, so it is not the last one.`) : x === 0 ? 'has nothing before it, so it is not in the middle.' : 'has nothing after it, so it is not in the middle.');
+    return qucAsk(rng, { story: `Listen. ${say.join(' ')}`, listen: 'Listen for the words that tell when.', prompt: ['Which one comes first?', 'Which one is in the middle?', 'Which one comes last?'][at], heard: true, answer: row[at], key: `qvw2 order ${form} ${at}`, explain: `${row[0]} comes first, then ${low(row[1])}, and then ${low(row[2])}.`, wrong: [0, 1, 2].filter((x) => x !== at).map((x) => [row[x], row[x], why(x)]) });
+  },
+  // Somebody says yesterday, today or tomorrow on a day we know: which day do they mean?
+  'qvw2-when-day': (rng) => {
+    const d = pick(rng, QVW2_DAYS); const days = qvw2Days(d); const i = randInt(rng, 0, 2); const r = pick(rng, QVW2_TALK); const why = [`is the day before ${days[1]}. Did the ${r[0]} say yesterday?`, `is the day the ${r[0]} is talking. Did it say today?`, `is the day after ${days[1]}. Did the ${r[0]} say tomorrow?`];
+    return qucAsk(rng, { story: `It is ${days[1]}. The ${r[0]} says, ${r[i + 1]} ${QVW2_WHEN[i]}.`, listen: `Listen to the ${r[0]}.`, prompt: `Which day is the ${r[4]}?`, heard: true, show: { ...qucJot(`days.${d}`), size: 170 }, answer: days[i], key: `qvw2 day ${d} ${i}`, explain: [`Yesterday is the day before ${days[1]}, so the ${r[4]} was on ${days[0]}.`, `Today is ${days[1]}, so the ${r[4]} is on ${days[1]}.`, `Tomorrow is the day after ${days[1]}, so the ${r[4]} is on ${days[2]}.`][i], wrong: [0, 1, 2].filter((x) => x !== i).map((x) => [days[x], days[x], why[x]]) });
+  },
+  // Over, through, around or toward: the same animal and the same thing, and only the way it goes changes.
+  'qvw2-when-way': (rng) => {
+    const t = rng() < 0.62 ? 'log' : 'box'; const w = pick(rng, QUC_WHO); const three = qucSome(rng, QVW2_GO[t], 3); const [r] = three; const said = `The ${w} goes ${r} the ${t}.`; const why = { over: `shows the ${w} up in the air, with the ${t} under it.`, through: `shows the ${w} going in one end and out the other.`, around: `shows the ${w} going past every side of the ${t}.`, toward: `shows the ${w} on its way, and not there yet.` };
+    return qucAsk(rng, { story: `Listen. ${said}`, listen: 'Listen for the little word.', prompt: 'Which picture goes with the sentence?', answer: `jot:go.${w}.${r}.${t}`, key: `qvw2 way ${r} ${t}`, explain: said, wrong: three.slice(1).map((x) => [`jot:go.${w}.${x}.${t}`, 'That picture', why[x]]) });
+  },
+  // Three lines with the same verb, and in one of them the verb and the time word do not agree.
+  'qvw2-when-mix': (rng) => {
+    const v = pick(rng, QVW2_VERBS); const [i, t] = pick(rng, QVW2_CLASH); const fine = qucSome(rng, [0, 1, 2], 2).map((x) => [x, pick(rng, QVW2_FITS[x])]); const said = (x) => qvw2Said1(v, x);
+    return qucAsk(rng, { prompt: 'Which line is mixed up?', heard: true, answer: qvw2Verb(v, i, t), key: `qvw2 mix ${v[2]} ${i}`, explain: `The words ${said(i)} mean it ${QVW2_VERB_IS[i]}, so ${t} does not fit.`.replace(/^The words (\w+) mean/, 'The word $1 means'), wrong: fine.map(([x, w]) => [qvw2Verb(v, x, w), 'That line', `is fine. It ${QVW2_VERB_IS[x]}, and ${w} says so, too.`]) });
+  },
+});
+
+// Words for names. The people a sentence can name, by which pronoun fits them, and that pronoun when they do something and when they get it.
+export const QVW2_FOLK = { she: ['Grandma', 'my aunt', 'the queen', 'my sister'], he: ['Grandpa', 'my uncle', 'the king', 'my brother'], they: ['the boys', 'the girls', 'the twins', 'my cousins'] };
+export const QVW2_GETS = { she: 'her', he: 'him', they: 'them', it: 'it' };
+export const QVW2_GIFTS = ['kite', 'drum', 'map', 'cup', 'ball', 'hat', 'bell', 'boat'];
+const QVW2_NEXT = { she: [['Then she laughed.', 0], ['We all waved to her.', 1]], he: [['Then he laughed.', 0], ['We all waved to him.', 1]], they: [['Then they laughed.', 0], ['We all waved to them.', 1]], it: [['Then it got wet.', 0], ['We looked for it later.', 1]] };
+export const QVW2_MET = ['waved to', 'sat by', 'ran to', 'sang to', 'went with'];
+export const QVW2_HAD = ['big hat', 'red coat', 'new bike', 'sore foot', 'blue bag', 'long scarf'];
+export const QVW2_DOES = [['hugs', 'hug'], ['helps', 'help'], ['sees', 'see'], ['hears', 'hear'], ['likes', 'like'], ['calls', 'call'], ['finds', 'find']];
+const qvw2Do = (who, v) => v[who === 'they' ? 1 : 0];
+// Two people at one time. The words who do it, and the words who get it, and lines that need the one or the other.
+export const QVW2_DUO = { does: [['he', 'I'], ['she', 'I']], gets: [['him', 'me'], ['her', 'me']] };
+export const QVW2_DUO_LINES = { does: ['{} ran home', '{} made a cake', '{} sat down', '{} can swim', '{} saw a frog', '{} sang a song', '{} lost a sock'], gets: ['The pie is for {}', 'Grandma waved to {}', 'Dad can see {}', 'The dog ran to {}', 'The rain fell on {}', 'My aunt sat by {}', 'Grandpa made soup for {}'] };
+const qvw2Fill = (line, w) => qucCap(line.replace('{}', w));
+// What somebody asks you, and how you say yes: whose it is, and who does what to whom.
+export const QVW2_OWN = { yours: 'mine', mine: 'yours', his: 'his', hers: 'hers', theirs: 'theirs' };
+const QVW2_OWNER = { yours: 'to the one who asked', mine: 'to you', his: 'to a boy or a man', hers: 'to a girl or a woman', theirs: 'to some other people' };
+const QVW2_ICONS = ['hat', 'kite', 'drum', 'cup', 'ball', 'sock', 'book', 'boat'];
+export const QVW2_CAN = ['see', 'hear', 'help', 'find', 'hug', 'call'];
+Object.assign(GENERATORS, {
+  // Two people and a thing, and a pronoun in the next sentence: which one of the three does it stand for?
+  'qvw2-name-who': (rng) => {
+    const [x, y] = qucSome(rng, ['she', 'he', 'they'], 2); const [A, B] = [pick(rng, QVW2_FOLK[x]), pick(rng, QVW2_FOLK[y])]; const g = pick(rng, QVW2_GIFTS); const all = [[x, qucCap(A)], [y, qucCap(B)], ['it', `The ${g}`]]; const [k, name] = pick(rng, all); const [next, gets] = pick(rng, QVW2_NEXT[k]); const word = (z) => (gets ? QVW2_GETS[z] : z);
+    return qucAsk(rng, { story: `Listen. ${qucCap(A)} gave ${B} a ${g}. ${next}`, listen: 'Listen to both sentences.', prompt: `What does the word ${word(k)} stand for?`, heard: true, answer: name, key: `qvw2 who ${word(k)}${gets} ${name}`, explain: `${name} is ${k === 'it' ? 'a thing' : k === 'they' ? 'more than one' : k === 'she' ? 'one girl or woman' : 'one boy or man'}, so we say ${word(k)}.`.replace(/(boys|girls|twins|cousins) is/, '$1 are'), wrong: all.filter(([z]) => z !== k).map(([z, n]) => [n, n, `would be ${word(z)}. Which one would be ${word(k)}?`]) });
+  },
+  // A pronoun that fits only one of two people, or both of them: then nobody can tell.
+  'qvw2-name-tell': (rng) => {
+    const two = rng() < 0.34; const k = pick(rng, ['she', 'he']); const o = k === 'she' ? 'he' : 'she'; const [A, C] = qucSome(rng, QVW2_FOLK[k], 2); const other = two ? C : pick(rng, QVW2_FOLK[o]); const [p, q] = shuffle(rng, [A, other]); const h = pick(rng, QVW2_HAD); const none = 'We cannot tell';
+    return qucAsk(rng, { story: `Listen. ${qucCap(p)} ${pick(rng, QVW2_MET)} ${q}. ${qucCap(k)} had a ${h}.`, listen: 'Listen to both sentences.', prompt: `Who had the ${h}?`, heard: true, fixed: [qucCap(p), qucCap(q), none], answer: two ? none : qucCap(A), key: `qvw2 tell ${two} ${A}`, explain: two ? `The word ${k} fits ${p}, and it fits ${q}, too. Say the name again.` : `The word ${k} fits only ${A}, so we can tell.`,
+      wrong: two ? [[qucCap(p), qucCap(p), `could be ${k}. But could the other one be ${k}, too?`], [qucCap(q), qucCap(q), `could be ${k}. But could the other one be ${k}, too?`]] : [[qucCap(other), qucCap(other), `would be ${o}. Did you hear ${o}, or ${k}?`], [none, 'We can tell', `this time. The word ${k} fits just one of them.`]] });
+  },
+  // A sentence with two names in it, and the short way to say it: who does it, and who gets it, each with its own word.
+  'qvw2-name-short': (rng) => {
+    const [x, y] = qucSome(rng, ['she', 'he', 'they'], 2); const [A, B] = [pick(rng, QVW2_FOLK[x]), pick(rng, QVW2_FOLK[y])]; const v = pick(rng, QVW2_DOES); const [vx, vy] = [qvw2Do(x, v), qvw2Do(y, v)]; const [gx, gy] = [QVW2_GETS[x], QVW2_GETS[y]];
+    const wrong = [[`${qucCap(y)} ${vy} ${gx}`, `says ${B} ${vy} ${A}. That turns it around.`], [`${qucCap(gx)} ${vx} ${gy}`, `starts with ${gx}. Would you say, ${gx} ${vx}?`], [`${qucCap(x)} ${vx} ${y}`, `ends with ${y}. Would you say, ${vx} ${y}?`]];
+    return qucAsk(rng, { story: `Listen. ${qucCap(A)} ${vx} ${B}.`, listen: 'Listen for who does it.', prompt: 'Which is the short way to say it?', heard: true, answer: `${qucCap(x)} ${vx} ${gy}`, key: `qvw2 short ${x} ${y} ${v[1]}`, explain: `${qucCap(A)} ${x === 'they' ? 'do' : 'does'} it, so say ${x}. For ${B}, say ${gy}.`, wrong: qucSome(rng, wrong, 2).map(([c, why]) => [c, 'That one', why]) });
+  },
+  // He and I, or him and me? Try each one alone, and listen.
+  'qvw2-name-two': (rng) => {
+    const f = pick(rng, ['does', 'gets']); const i = randInt(rng, 0, 1); const line = pick(rng, QVW2_DUO_LINES[f]); const say = ([a, b]) => qvw2Fill(line, `${a} and ${b}`); const [good, bad] = f === 'does' ? [QVW2_DUO.does[i], QVW2_DUO.gets[i]] : [QVW2_DUO.gets[i], QVW2_DUO.does[i]];
+    const wrong = [[bad, pick(rng, bad)], [[good[0], bad[1]], bad[1]], [[bad[0], good[1]], bad[0]]];
+    return qucAsk(rng, { prompt: 'Which line sounds right?', heard: true, answer: say(good), key: `qvw2 two ${line} ${i}`, explain: `Try one at a time. ${qvw2Fill(line, good[0])}. ${qvw2Fill(line, good[1])}. Each one sounds right.`, wrong: qucSome(rng, wrong, 2).map(([w, x]) => [say(w), 'That line', `needs a check. Say only, ${qvw2Fill(line, x)}. Does that sound right?`]) });
+  },
+  // Somebody asks you: how do you say yes? Yours turns into mine and me into you, and his, hers and theirs stay the same.
+  'qvw2-name-yes': (rng) => {
+    const you = 'Somebody asks you,'; const ask = { listen: 'Listen to the question.', prompt: 'How do you say yes?', heard: true };
+    if (rng() < 0.55) { const w = pick(rng, Object.keys(QVW2_OWN)); const t = pick(rng, QVW2_ICONS); const right = QVW2_OWN[w]; const rest = Object.keys(QVW2_OWN).filter((x) => x !== right); const two = right === w ? qucSome(rng, rest, 2) : [w, pick(rng, rest.filter((x) => x !== w))];
+      return qucAsk(rng, { ...ask, story: `${you} Is this ${t} ${w}?`, show: { kind: 'icon', name: t }, answer: `Yes, it is ${right}`, key: `qvw2 yes ${w}`, explain: right === w ? `You are not the one who has it, and neither is the one who asked. So ${w} stays the same.` : w === 'yours' ? 'They said yours, and they meant you. You are talking now, so you say mine.' : 'They said mine, and they meant themselves. You are talking now, so you say yours.', wrong: two.map((x) => [`Yes, it is ${x}`, 'That one', `says it belongs ${QVW2_OWNER[x]}. Is that what they asked?`]) }); }
+    const v = pick(rng, QVW2_CAN); const mine = rng() < 0.5; const [q, right, echo, turn] = mine ? [`Can you ${v} me?`, `Yes, I can ${v} you`, `Yes, I can ${v} me`, `Yes, you can ${v} me`] : [`Can I ${v} you?`, `Yes, you can ${v} me`, `Yes, you can ${v} you`, `Yes, I can ${v} you`];
+    return qucAsk(rng, { ...ask, story: `${you} ${q}`, answer: right, key: `qvw2 yes ${v} ${mine}`, explain: `When you answer, you turns into ${mine ? 'I' : 'me'}, and ${mine ? 'me turns into you' : 'I turns into you'}.`, wrong: [[echo, 'That one', `has just one person in it. There are two, you and the one who asked.`], [turn, 'That one', 'turns it around. Listen for who does it.']] });
+  },
+  // Everybody, somebody or nobody; everything, something or nothing: three pictures, and only how many of them changes.
+  'qvw2-name-all': (rng) => {
+    const have = rng() < 0.5; const t = pick(rng, have ? QVW2_HAVE : QVW2_PUT); const n = pick(rng, QVW2_SHARE); const said = have ? { all: `Everybody has a ${t}.`, some: `Somebody has a ${t}, but not everybody.`, none: `Nobody has a ${t}.` } : { all: 'Everything is in the box.', some: 'Something is in the box, but not everything.', none: 'Nothing is in the box.' };
+    const why = have ? { all: `shows all three of them with a ${t}.`, some: `shows two of them with a ${t} and one without.`, none: `shows all three of them without a ${t}.` } : { all: 'shows all three of them inside.', some: 'shows two of them inside and one outside.', none: 'shows all three of them outside.' };
+    return qucAsk(rng, { story: `Listen. ${said[n]}`, listen: 'Listen to the sentence.', prompt: 'Which picture goes with the sentence?', answer: `jot:${have ? 'have' : 'put'}.${n}.${t}`, key: `qvw2 all ${have} ${n}`, explain: said[n], wrong: QVW2_SHARE.filter((x) => x !== n).map((x) => [`jot:${have ? 'have' : 'put'}.${x}.${t}`, 'That picture', why[x]]) });
+  },
+});
+
+// Fix the sentence. Lines a first grader can read, each written right, with one word and the way it goes wrong. No slip here is a word of its own.
+export const QVW2_LINES = [['Is the king sad?', 'king', 'kig'], ['Can I ride the bike?', 'bike', 'bik'], ['Where is my ship?', 'ship', 'shp'], ['What did they see?', 'they', 'thay'], ['Can we go home?', 'home', 'hom'], ['Do you have a map?', 'have', 'hav'], ['When can I swim?', 'swim', 'swm'], ['Is the lake big?', 'lake', 'lak'], ['Did you miss the bus?', 'miss', 'mis'], ['How can I help?', 'help', 'hlp'],
+  ['The fish is wet.', 'fish', 'fis'], ['They ran up the hill.', 'hill', 'hil'], ['She said yes.', 'said', 'sed'], ['He was on the bus.', 'was', 'wuz'], ['My duck can swim.', 'duck', 'duk'], ['We have a big cake.', 'cake', 'cak'], ['He and I can skate.', 'skate', 'skat'], ['She and I rang the bell.', 'bell', 'bel'], ['You are in my bed.', 'are', 'ar'],
+  ['What a big splash!', 'splash', 'splas'], ['How fast you swim!', 'fast', 'fas'], ['What a big whale!', 'whale', 'whal'], ['How well they sing!', 'they', 'thay'], ['How tall you are!', 'are', 'ar']];
+export const QVW2_ODD = ['said', 'was', 'have', 'they', 'what', 'you', 'are', 'do', 'who'];
+// What can be wrong with a line, and the line with it wrong. An end mark is gone, or it is the wrong one; nobody could answer a line with a strong feeling.
+const QVW2_PARTS = { start: 'The first letter', i: 'The word I', mark: 'The end mark', spell: 'The spelling' };
+const qvw2Has = (l) => (/ I /.test(l[0]) ? ['start', 'i', 'mark', 'spell'] : ['start', 'mark', 'spell']);
+const qvw2Slip = (l, s, text = l[0], gone = true) => (s === 'start' ? text[0].toLowerCase() + text.slice(1) : s === 'i' ? text.replace(' I ', ' i ') : s === 'spell' ? text.replace(new RegExp(`\\b${l[1]}\\b`), l[2]) : `${text.slice(0, -1)}${gone ? '' : text.endsWith('?') ? '.' : '?'}`);
+const qvw2Slips = (l, ss, gone = true) => ss.reduce((t, s) => qvw2Slip(l, s, t, gone), l[0]);
+const qvw2Should = (l) => ({ story: `This should say, ${l[0]}`, listen: 'Listen, and look at the line.', unvoiced: 'For the grown-up: read the line below aloud the way it should sound.' });
+// Lines with no mark, three kinds that start alike: some ask, some have a strong feeling, and some only tell though what or how is in them.
+export const QVW2_ENDS = { '?': ['What is in the box', 'What do you see', 'How can we help', 'How big is it', 'Where is my hat', 'Who has the map', 'Can you hop', 'When do we go', 'What did she say', 'How do you do it', 'What time is it', 'How long is it'], '!': ['What a big fish', 'What a long day', 'What a fun game', 'What a good nap', 'How fast you go', 'How big it is', 'How well she sings', 'What a loud bang'], '.': ['I know what it is', 'We know how to help', 'I can see where it went', 'She knows who has it', 'We nap when it is hot', 'I can see how big it is', 'He said what he saw', 'We can show you how'] };
+const QVW2_MARK = { '?': ['a question mark', 'is for a line that asks. Could somebody answer this one?'], '.': ['a period', 'is for a line that tells. Could somebody answer this one?'], '!': ['an exclamation point', 'is for a strong feeling. Could somebody answer this one?'] };
+// Two sentences that ran together: the first, the second, a word that stops too soon, and a word that stops too late.
+export const QVW2_JOINED = [['The sun is up', 'We can go', 'sun', 'we'], ['My dog ran', 'He is fast', 'dog', 'he'], ['The cake is hot', 'It can sit', 'cake', 'it'], ['We sat in the sand', 'It was hot', 'the', 'it'], ['She has a fish', 'It is red', 'has', 'it'], ['The bus is late', 'We can sing', 'bus', 'we'], ['My hat is wet', 'It was in the rain', 'hat', 'it'], ['The frog can hop', 'It can swim', 'frog', 'it'], ['My mom is home', 'She can help', 'mom', 'she'],
+  ['The ship is big', 'It has a bell', 'ship', 'it'], ['The king is sad', 'He lost a ring', 'king', 'he'], ['The pan is hot', 'The cup is cold', 'pan', 'cup'], ['The hen sat', 'The duck swam', 'hen', 'duck'], ['The moon is up', 'Kids are in bed', 'moon', 'kids'], ['My bike is red', 'My sled is blue', 'bike', 'sled'], ['This bed is soft', 'That rock is hard', 'bed', 'rock']];
+const QVW2_COUNT = ['One', 'Two', 'Three'];
+Object.assign(GENERATORS, {
+  // A line heard and printed with no mark, and two marks: could somebody answer it? The first word never tells.
+  'qvw2-fix-mark': (rng) => {
+    const m = pick(rng, ['?', '?', '!', '.']); const other = m === '?' ? pick(rng, ['!', '.']) : '?'; const s = pick(rng, QVW2_ENDS[m]);
+    return qucAsk(rng, { story: `Listen. ${s}${m}`, listen: 'Listen, and look at the line.', unvoiced: 'For the grown-up: read the line below aloud, and ask, could somebody answer it?', prompt: 'Which mark goes at the end?', show: qucPrint(s), answer: `print:${m}`, key: `qvw2 mark ${s}`, explain: `${{ '?': 'Somebody could answer it, so it asks. It gets', '!': 'It does not ask. It shows a strong feeling, so it gets', '.': 'It does not ask. It tells something, so it gets' }[m]} ${QVW2_MARK[m][0]}.`, wrong: [[`print:${other}`, 'That mark', QVW2_MARK[other][1]]] });
+  },
+  // Two sentences run together, for the child to read: which word ends the first one?
+  'qvw2-fix-stop': (rng) => {
+    const [a, b, soon, late] = pick(rng, QVW2_JOINED); const last = a.split(' ').pop(); const A = a.split(' '); const cut = A.slice(0, A.indexOf(soon) + 1).join(' '); const B = b.split(' '); const rest = B.slice(B.findIndex((w) => w.toLowerCase() === late) + 1).join(' ');
+    return qucAsk(rng, { story: 'Two sentences ran together here. Read them slowly.', prompt: 'Which word ends the first sentence?', show: qucPrint(`${a} ${b[0].toLowerCase()}${b.slice(1)}.`), answer: `print:${last}`, key: `qvw2 stop ${a}`, explain: `${a}. ${b}. Now there are two whole sentences.`, wrong: [[`print:${soon}`, 'That word', `is too soon. ${cut} is not a whole sentence.`], [`print:${late}`, 'That word', `is too late. Then the rest says, ${rest}. Who or what?`]] });
+  },
+  // One line with a word spelled wrong, and three of its words. A word like was looks odd, and it is right.
+  'qvw2-fix-spell': (rng) => {
+    const l = pick(rng, QVW2_LINES); const words = l[0].slice(0, -1).split(' ').filter((w) => w !== l[1] && w.length > 1); const odd = words.filter((w) => QVW2_ODD.includes(w.toLowerCase())); const first = pick(rng, odd.length ? odd : words); const wrong = [first, pick(rng, words.filter((w) => w !== first))];
+    return qucAsk(rng, { ...qvw2Should(l), prompt: 'Which word is spelled wrong?', show: qucPrint(qvw2Slip(l, 'spell')), answer: `print:${l[2]}`, key: `qvw2 spell ${l[0]}`, explain: `It should be ${l[1]}. ${QVW2_ODD.includes(l[1]) ? 'Your eyes have to know that one.' : 'It needs every one of its letters.'}`, wrong: wrong.map((w) => [`print:${w}`, qucThat(w), QVW2_ODD.includes(w.toLowerCase()) ? 'looks odd, but it is right. Your eyes have to know it.' : 'has every letter it needs. Try the next one.']) });
+  },
+  // One line with one, two or three things wrong in it: how many?
+  'qvw2-fix-many': (rng) => {
+    const n = randInt(rng, 1, 3); const l = pick(rng, QVW2_LINES); const all = shuffle(rng, qvw2Has(l)); const bad = all.slice(0, n); const ok = all.slice(n); const look = { start: 'the first letter', i: 'the word I', mark: 'the very end', spell: 'the letters in each word' }; const seen = { start: 'The first letter is right.', i: 'The word I is right.', mark: 'The end mark is right.', spell: 'Every word is spelled right.' };
+    return qucAsk(rng, { ...qvw2Should(l), prompt: 'How many things need fixing?', heard: true, fixed: QVW2_COUNT, show: qucPrint(qvw2Slips(l, bad)), answer: QVW2_COUNT[n - 1], key: `qvw2 many ${l[0]}`, explain: `${QVW2_COUNT[n - 1]}. Look at ${['start', 'i', 'spell', 'mark'].filter((s) => bad.includes(s)).map((s) => look[s]).join(', and ')}.`,
+      wrong: QVW2_COUNT.filter((c, i) => i !== n - 1).map((c) => [c, c, QVW2_COUNT.indexOf(c) < n - 1 ? `is not enough. Did you check ${look[bad[QVW2_COUNT.indexOf(c)]]}?` : `is too many. ${seen[ok[0]] || 'Count again.'}`]) });
+  },
+  // The same line before and after one fix: what did the writer change?
+  'qvw2-fix-what': (rng) => {
+    const l = pick(rng, rng() < 0.4 ? QVW2_LINES.filter((x) => / I /.test(x[0])) : QVW2_LINES); const [s, x, y] = shuffle(rng, qvw2Has(l)); const gone = rng() < 0.5; const why = { start: 'is the same in both lines.', i: 'is a capital in both lines.', mark: 'is the same in both lines.', spell: 'is the same in both lines.' };
+    return qucAsk(rng, { story: 'The top line is before, and the bottom line is after.', prompt: 'What did the writer fix?', heard: true, show: { kind: 'pair', stack: true, a: qucPrint(qvw2Slips(l, [s], gone)), b: qucPrint(l[0]) }, answer: QVW2_PARTS[s], key: `qvw2 what ${s} ${l[0]}`, explain: { start: 'The first letter was small, and now it is a capital.', i: 'The word I was small, and now it is a capital.', mark: gone ? 'The end mark was gone, and now it is there.' : 'The end mark was the wrong one, and now it is right.', spell: `The word ${l[1]} was spelled wrong, and now it is right.` }[s], wrong: [x, y].map((z) => [QVW2_PARTS[z], QVW2_PARTS[z], `${why[z]} Look for what changed.`]) });
+  },
+  // One line three ways, two of them with something wrong: which is all fixed? A mark can be there and still be the wrong one.
+  'qvw2-fix-done': (rng) => {
+    const l = pick(rng, QVW2_LINES); const two = qucSome(rng, qvw2Has(l), 2); const gone = rng() < 0.4; const why = { start: 'starts with a small letter.', i: 'has a small letter for the word I.', mark: gone ? 'has no mark at the end.' : 'has a mark, but it is the wrong one.', spell: 'has a word that is spelled wrong.' };
+    return qucAsk(rng, { ...qvw2Should(l), listen: 'Look at each line.', unvoiced: 'For the grown-up: help your child look at each line below.', prompt: 'Which line is all fixed?', answer: `print:${l[0]}`, key: `qvw2 done ${l[0]}`, explain: 'It has its capitals, the right end mark, and every letter.', wrong: two.map((s) => [`print:${qvw2Slips(l, [s], gone)}`, 'That line', why[s]]) });
   },
 });
 

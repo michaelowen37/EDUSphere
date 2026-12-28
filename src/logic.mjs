@@ -91413,6 +91413,54 @@ export const WONDER = [
     closing: 'Is there an animal, a tree or a place that turned into the one you know? When did it happen?',
   },
   // End of pass QV (writer WE), Wonder questions.
+  // Pass QV (writer WF): two early Wonder questions for grade 1's Stories and Books, the first about a telling that goes wrong.
+  // who-tells-it and once-upon-a-time (stories-1); a try that goes wrong, and trying again.
+  {
+    id: 'w-early-mixed-up-the-middle',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['stories-1'],
+    answerMode: 'pick',
+    prompt: 'You are telling a story out loud, and you get the middle all mixed up. What could you do?',
+    options: ['Start again', 'Fix it and go on', 'Ask for help'],
+    simple: [
+      { voice: 'A scientist says', says: 'I told Dad the three bears and skipped a bowl. We counted on fingers. Technically, two bowls! Then I found the third.' },
+      { voice: 'An artist says', says: 'I lost my place telling Mom about a lost kite. I shut my eyes and saw its red tail. The picture led me back.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother mixed up a tale once and laughed. Now we hear it twice, she said. I believe a slip can be a gift.' },
+      { voice: 'A skeptic says', says: 'Grandpa mixed up his fishing story, and nobody minded. I think the teller minds most. I tried a mix-up on my uncle. He waited.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One night I told my dad the story of the three bears, and I got the middle mixed up. The girl tasted a bowl that was too hot, and then she ate the one that was just right. My dad looked puzzled, and so was I. Something was missing, but I could not tell what. So we counted the bowls on my fingers. Technically, I had told only two bowls in a tale that has three. Once I knew the number, the cold bowl came back to me. I went back to the bowls and told that part again. After that night, when I lost my way in a story, I counted what I had before I hunted.' },
+      { voice: 'An artist', says: 'I was telling my mom a story I had made up, about a kite that got away. Halfway through, I mixed it up and sent the kite home before it was even lost. My mom waited, and I felt my cheeks go warm. So I shut my eyes and looked for the pictures. There was the red tail, caught in a gray tree. There was the yellow field far below it. The pictures still stood in a row in my head, even though the words had tumbled. I opened my eyes and told the story again by walking from one picture to the next. After that, I told every story with the pictures first.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother told me a tale every night, and she knew them all by heart. One evening she got the middle of one mixed up. The lost lamb came home before the shepherd had even gone to look for it. I waited for her to be mad at herself. She only laughed, and she patted my hand. Now we get to hear it twice, she said, and she began again from the gate. The second telling was slower, and I heard things in it I had missed for years. I believe a slip can be a small gift, because it sends us back to look once more. I am still thankful for that mixed-up night.' },
+      { voice: 'A skeptic', says: 'My grandpa told the same fishing story every summer, and one year he got it mixed up. He caught the big fish before he had even put the boat in the water. I looked around the porch to see who would laugh at him. Nobody did, and my uncle only said, go on. Grandpa backed the story up and told it right. I think the teller minds a mix-up far more than the listeners do. I wanted to test that, so the next day I mixed up a story on purpose for my uncle. He only waited for me to fix it. That was one uncle on one day, so I hold the idea loosely.' },
+    ],
+    closing: 'Which story do you know best? What could help you find your way back if you mixed it up?',
+  },
+  // see-it-in-your-mind (stories-1).
+  {
+    id: 'w-early-what-brings-a-day-back',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['stories-1'],
+    answerMode: 'pick',
+    prompt: 'You want to remember a happy day. Which brings it back best, a smell, a sound or a picture?',
+    options: ['A smell', 'A sound', 'A picture'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad put five smells in jars, and I shut my eyes. Technically, four of the five took me to a place I knew.' },
+      { voice: 'An artist says', says: 'Mom kept my painting of the beach. It had the blue and the yellow. It had no wind, so I added wiggly lines.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother braided bread at her table. One winter at school, a bread smell took me straight there. I believe that is a blessing.' },
+      { voice: 'A skeptic says', says: 'Grandpa\'s shed smelled of paint. Next summer, one sniff made me glad! I think a smell brings the feeling. I got the day wrong.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'When I was small, I wanted to know which smells could take me somewhere. My dad helped me set up a test at the kitchen table. He put five things in five jars, and I shut my eyes. I sniffed each one and said the first place that came into my head. Soap took me to my bath, and cut grass took me to the park. Cinnamon took me to my aunt\'s kitchen, and a pencil took me to school. Technically, four of the five jars worked, and the fifth one only smelled like a jar. It was a small test with one boy and one nose. I asked my dad for ten jars the next week.' },
+      { voice: 'An artist', says: 'One summer, I painted a day at the beach, and my mom kept the painting on the wall. For a long time, I thought the whole day was in it. The water was the right blue, and the sand was the right yellow. Then one windy morning I looked at it and felt that something was missing. The real beach had pushed my hair into my eyes and hummed in my ears. My painting stood perfectly still. So I got my brush and added wiggly white lines for the wind. A picture keeps what my eyes saw that day. I have to work to slip the other parts in.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother braided her bread at the kitchen table, under the window, and I sat beside her and watched. The whole house filled with the smell of it while it baked. One winter I stayed a week with my aunt, and I missed that table. Then the cook at school baked bread, and the smell came down the hall. For one breath, I was beside my grandmother again, with flour on my sleeve. I could even feel her hand resting on my head. I believe a smell like that is a blessing, a small door left open on purpose. I said thank you right there, out loud, in the hall.' },
+      { voice: 'A skeptic', says: 'My grandpa had a shed that smelled of paint and cut wood. The next summer, I opened a can of paint at home with my dad, and that smell jumped out at me. All at once I felt glad, the way I did on the day he and I fixed my wagon. I was sure it had been a hot day. Then my uncle told me there had been snow on the shed roof. I think a smell is very good at bringing a feeling back. I am less sure it brings the facts along too. So I keep the glad feeling, and I check everything else with somebody who was there. I could be wrong about that as well.' },
+    ],
+    closing: 'Shut your eyes and think of a day you loved. What did it smell like, and what could you hear?',
+  },
+  // End of pass QV (writer WF), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -13393,6 +13393,300 @@ STORIES['find-out-and-show'] = {
   ],
 };
 // End of pass QU (writer WR3), stories.
+// Three hens in the beans (when-and-where-words, pass QV, writer WH): a grandpa says, let the hens out after you shut the garden gate; a boy does what he heard first, and three hens walk into the beans; he says the words again, finds that after turned them around, and gets the next one right at the pump. Kwame is a one-off of this story.
+STORIES['when-and-where-words'] = {
+  about: 'three hens, a garden gate left open, and one small word that turned a job around',
+  more: [{ serial: 'S5551', after: 1, alt: 'Three hens walking through an open garden gate toward rows of bean poles, the boy behind them with his mouth open' }, { serial: 'S5552', after: 2, alt: 'The boy flapping his arms and running after three hens around the bean poles' }, { serial: 'S5553', after: 4, alt: 'The grandpa picking two pears from a low branch, the boy beside him and the garden gate shut behind them' }, { serial: 'S5554', after: 5, alt: 'The boy scrubbing his hands under the pump, his grandpa holding a pear ready for him' }],
+  title: 'Three hens in the beans', art: 'S5550', cast: [],
+  alt: 'A boy at the little door of a hen house, his grandpa filling a water pail at a pump behind him',
+  words: [
+    'One morning, Kwame was helping Grandpa with the three hens. Let the hens out after you shut the garden gate, called Grandpa from the pump.',
+    'Kwame heard hens first, so he did the hens first. He opened their little door. All three hens hopped out and walked straight through the open gate, into the beans.',
+    'Kwame flapped his arms and ran after them, round and round the bean poles. Grandpa had to shake the corn can before they would trot home.',
+    'Kwame said Grandpa\'s words over again, slowly. The word after turned it around, said Kwame. You said the hens first, but the gate comes first!',
+    'Grandpa nodded, shut the gate himself, and picked two pears from the low branch. Eat your pear, said Grandpa, after you wash your hands.',
+    'Kwame heard pear first. But this time he did not go by what he heard. He ran to the pump, scrubbed both hands with soap, and took the biggest bite of his life.',
+    'Do not go by what you heard. A word like after can turn it all around.',
+  ],
+  audio: [
+    '[warmly] One morning, Kwame was helping Grandpa with the three hens. [in a deep, slow voice] Let the hens out after you shut the garden gate, called Grandpa from the pump.',
+    '[cheerful] Kwame heard hens first, so he did the hens first. [calmly] He opened their little door. [surprised] All three hens hopped out and walked straight through the open gate, into the beans.',
+    '[calmly] Kwame flapped his arms and ran after them, round and round the bean poles. [gently] Grandpa had to shake the corn can before they would trot home.',
+    '[pause] [curious] Kwame said Grandpa\'s words over again, slowly. [in a small, bright voice] The word after turned it around, said Kwame. You said the hens first, but the gate comes first!',
+    '[calmly] Grandpa nodded, shut the gate himself, and picked two pears from the low branch. [in a deep, slow voice] Eat your pear, said Grandpa, after you wash your hands.',
+    '[amused] Kwame heard pear first. [calmly] But this time he did not go by what he heard. [delighted] He ran to the pump, scrubbed both hands with soap, and took the biggest bite of his life.',
+    '[slowly, warmly] Do not go by what you heard. A word like after can turn it all around.',
+  ],
+};
+// Pie for the winner (words-for-names, pass QV, writer WH): two grandpas play checkers on the porch, and the first piece of pie is for the winner; a girl calls, he won, to a grandma who cannot see, and both grandpas hold out their plates; she sees that he fits them both and says the name, and at the end both have pie and she can say they. Hadley is a one-off of this story.
+STORIES['words-for-names'] = {
+  about: 'two grandpas at a checkerboard, one warm pie, and a short word that fit them both',
+  more: [{ serial: 'S5556', after: 2, alt: 'The two grandpas each holding out an empty plate and grinning, the girl between them' }, { serial: 'S5557', after: 3, alt: 'The girl pointing at one grandpa and calling toward the house wall, a kitchen window shut behind her' }, { serial: 'S5558', after: 4, alt: 'The girl looking from one grandpa to the other with a finger on her chin' }, { serial: 'S5559', after: 5, alt: 'The two grandpas each eating a piece of pie on the porch, the grandma and the girl laughing' }],
+  title: 'Pie for the winner', art: 'S5555', cast: [],
+  alt: 'Two grandpas playing checkers at a small table on a porch, a girl kneeling on a chair to watch',
+  words: [
+    'Hadley\'s two grandpas played checkers on the porch every Sunday. The first piece of pie goes to the winner, called Grandma from the kitchen.',
+    'Grandma could not see the porch, so Hadley was her eyes. He won! shouted Hadley at last.',
+    'Grandpa Joe held out his plate. She said he, and that is me, said Grandpa Joe. I am a he as well, said Grandpa Walt, and he held out his plate too.',
+    'He won, said Hadley again, louder, and she pointed at him. But a pointing finger cannot go through a kitchen wall. Who won? called Grandma.',
+    'Hadley looked from one grandpa to the other. He fits Grandpa Joe, and he fits Grandpa Walt, said Hadley. Nobody can tell who I mean, so I will say the name. Grandpa Walt won!',
+    'Grandma carried the first piece out to Grandpa Walt. Grandpa Joe looked so sad that she fetched a second. Now I can say they, said Hadley, because they both have pie!',
+    'A short word like he only works when we know who. If it fits two people, we cannot tell. So say the name again.',
+  ],
+  audio: [
+    '[warmly] Hadley\'s two grandpas played checkers on the porch every Sunday. [in a warm, round voice] The first piece of pie goes to the winner, called Grandma from the kitchen.',
+    '[calmly] Grandma could not see the porch, so Hadley was her eyes. [in a quick, bright voice] He won! shouted Hadley at last.',
+    '[amused] Grandpa Joe held out his plate. [in a creaky, teasing voice] She said he, and that is me, said Grandpa Joe. [in a low, rumbly voice] I am a he as well, said Grandpa Walt, and he held out his plate too.',
+    '[in a quick, bright voice] He won, said Hadley again, louder, and she pointed at him. [calmly] But a pointing finger cannot go through a kitchen wall. [in a warm, round voice] Who won? called Grandma.',
+    '[pause] [curious] Hadley looked from one grandpa to the other. [in a quick, bright voice] He fits Grandpa Joe, and he fits Grandpa Walt, said Hadley. Nobody can tell who I mean, so I will say the name. Grandpa Walt won!',
+    '[calmly] Grandma carried the first piece out to Grandpa Walt. Grandpa Joe looked so sad that she fetched a second. [in a quick, bright voice] Now I can say they, said Hadley, because they both have pie!',
+    '[slowly, warmly] A short word like he only works when we know who. If it fits two people, we cannot tell. So say the name again.',
+  ],
+};
+// The card on the handlebars (fix-the-sentence, pass QV, writer WH): a boy writes the card for his old bike at a yard sale, mends its capital and feels done; a neighbor reads bike with no quiet E, and the boy mends that and feels done again; then he goes back to the start, reads the whole line, finds no end mark, and the neighbor answers the question the card asks. The card has three mistakes, as the lesson's line has. Florentino is a one-off of this story.
+STORIES['fix-the-sentence'] = {
+  about: 'a bike too small for its rider, a card tied to the handlebars, and a boy who kept feeling finished',
+  more: [{ serial: 'S5561', after: 1, alt: 'The boy tying the card to the handlebars of the bike and smiling' }, { serial: 'S5562', after: 2, alt: 'A tall neighbor bending down to read the card on the handlebars, scratching his head, the boy watching' }, { serial: 'S5563', after: 4, alt: 'The boy holding a pen and the card in his two hands, reading it with a serious face' }, { serial: 'S5564', after: 6, alt: 'The neighbor with one hand on the seat of the bike, shaking hands with the boy' }],
+  title: 'The card on the handlebars', art: 'S5560', cast: [],
+  alt: 'A boy writing on a card beside a small red bike at a yard sale, his mom setting out a box behind him',
+  words: [
+    'Florentino\'s old bike was going in the yard sale. He wrote its card himself, and it was meant to say, Who wants a bike?',
+    'He checked the card and found a mistake right away. The first letter was small. He made it a capital, tied the card to the handlebars, and felt finished.',
+    'His neighbor Mr. Abara read just what was there, and bike came out rhyming with sick. I do not need one of those, said Mr. Abara.',
+    'Bike had lost its quiet E! Florentino squeezed the letter in and felt finished all over again.',
+    'This time he kept his pen. I keep finding one mistake and stopping, said Florentino. I will go back to the start and read the whole line.',
+    'The capital was right, and so was every word, but nothing stood at the end. It asks, said Florentino, and somebody could answer it. He drew a question mark.',
+    'Who wants a bike? read Mr. Abara. I do! My grandson is just the right size.',
+    'So when you find one mistake, do not stop. Fix it, go back to the start, and read the whole line again.',
+  ],
+  audio: [
+    '[warmly] Florentino\'s old bike was going in the yard sale. [calmly] He wrote its card himself, and it was meant to say, Who wants a bike?',
+    '[calmly] He checked the card and found a mistake right away. The first letter was small. [pleased] He made it a capital, tied the card to the handlebars, and felt finished.',
+    '[calmly] His neighbor Mr. Abara read just what was there, and bike came out rhyming with sick. [in a deep, friendly voice] I do not need one of those, said Mr. Abara.',
+    '[surprised] Bike had lost its quiet E! [calmly] Florentino squeezed the letter in and felt finished all over again.',
+    '[pause] [curious] This time he kept his pen. [in a soft, careful voice] I keep finding one mistake and stopping, said Florentino. I will go back to the start and read the whole line.',
+    '[calmly] The capital was right, and so was every word, but nothing stood at the end. [in a soft, careful voice] It asks, said Florentino, and somebody could answer it. [calmly] He drew a question mark.',
+    '[in a deep, friendly voice] Who wants a bike? read Mr. Abara. I do! My grandson is just the right size.',
+    '[slowly, warmly] So when you find one mistake, do not stop. Fix it, go back to the start, and read the whole line again.',
+  ],
+};
+// Two words in a pocket (from-idea-to-plan, pass QV, writer WH): a girl who says nothing happens to her tries a big idea, all of last winter, and writes one line; in the pocket of last year's coat she finds a plan of two words that she never wrote up, and one small day comes back; she plans its beginning, middle and end in a word or two, and leaves two words in this year's pocket. Leontyne is a one-off of this story.
+STORIES['from-idea-to-plan'] = {
+  about: 'a girl with nothing to write about, a coat that had grown too small, and a scrap of paper with two words on it',
+  more: [{ serial: 'S5566', after: 2, alt: 'The girl with her hand in the pocket of a small blue coat that her dad holds up' }, { serial: 'S5567', after: 3, alt: 'A sled bumping a mailbox on a snowy walk, a heap of snow sliding off the top onto a man\'s knit hat' }, { serial: 'S5568', after: 5, alt: 'The girl writing her plan at the low table, the small blue coat over the back of her chair' }, { serial: 'S5569', after: 6, alt: 'The girl tucking a small scrap of paper into the pocket of a new green coat on a hook' }],
+  title: 'Two words in a pocket', art: 'S5565', cast: [],
+  alt: 'A girl slumped at a low table with a pencil and a blank sheet of paper, her dad pulling coats out of a closet',
+  words: [
+    'Leontyne had to write a true story and could not think of one. Nothing ever happens to me, said Leontyne.',
+    'So she tried a big idea, all last winter. She wrote, It was cold. After that, a hundred things pushed at her pencil, and none came out.',
+    'Dad was sorting winter coats, and he held up her old blue one. In its pocket was a scrap in her own wobbly writing. Sled, mailbox.',
+    'The whole day came back! Her sled had slipped away down the walk without her and bumped the mailbox. All its snow had landed on Dad\'s hat.',
+    'I planned that story and never wrote it, said Leontyne. It is just one time, and something happens. It is the right size!',
+    'A plan did not need whole sentences yet. She wrote sled for the beginning, mailbox for the middle, and snowy hat for the end.',
+    'Then she wrote two more words on a scrap. Coat, pocket. She tucked it into this year\'s coat, for next winter.',
+    'Pick one small time. It is just one time, and something happens. A word or two can bring the whole day back.',
+  ],
+  audio: [
+    '[calmly] Leontyne had to write a true story and could not think of one. [in a small, husky voice] Nothing ever happens to me, said Leontyne.',
+    '[calmly] So she tried a big idea, all last winter. She wrote, It was cold. [sadly] After that, a hundred things pushed at her pencil, and none came out.',
+    '[warmly] Dad was sorting winter coats, and he held up her old blue one. [curious] In its pocket was a scrap in her own wobbly writing. Sled, mailbox.',
+    '[pause] [amazed] The whole day came back! Her sled had slipped away down the walk without her and bumped the mailbox. All its snow had landed on Dad\'s hat.',
+    '[in a small, husky voice] I planned that story and never wrote it, said Leontyne. It is just one time, and something happens. It is the right size!',
+    '[calmly] A plan did not need whole sentences yet. She wrote sled for the beginning, mailbox for the middle, and snowy hat for the end.',
+    '[amused] Then she wrote two more words on a scrap. Coat, pocket. [warmly] She tucked it into this year\'s coat, for next winter.',
+    '[slowly, warmly] Pick one small time. It is just one time, and something happens. A word or two can bring the whole day back.',
+  ],
+};
+// Otto wants soup (say-more, pass QV, writer WH): a girl reads a story of one line, I made soup, and her uncle calls it done; her little cousin asks for some, she makes the line longer with very, very good, and he fetches a spoon; she sees what her reader still wants to know and adds it with but and because, and the soup is mud. Jemima is a one-off of this story, and Otto is her cousin.
+STORIES['say-more'] = {
+  about: 'one line about soup, a little cousin with a spoon, and a bucket by the back steps',
+  more: [{ serial: 'S5571', after: 2, alt: 'The little cousin running out of the back door holding a big spoon up high' }, { serial: 'S5572', after: 3, alt: 'The girl looking from the spoon in her cousin\'s hand to the sheet of paper in her own' }, { serial: 'S5573', after: 5, alt: 'The little cousin peering into a bucket of brown mud with a leaf on top, the spoon in his hand' }, { serial: 'S5574', after: 6, alt: 'The little cousin stirring the bucket of mud with the big spoon, the girl kneeling beside him and the uncle waving from the door' }],
+  title: 'Otto wants soup', art: 'S5570', cast: [],
+  alt: 'A girl on the back steps reading from a sheet of paper to her uncle and her little cousin',
+  words: [
+    'Jemima wrote a story on the back steps, one line long. I made soup. She read it to Uncle and to her cousin Otto, who was three.',
+    'A fine story, and all done, said Uncle. Can I have some? asked Otto, who did not think it was done at all.',
+    'So Jemima wrote a longer one for him. I made very, very good soup. That told Otto nothing new, and he ran inside for a spoon.',
+    'Jemima looked at the spoon, and then at her line. Otto is my reader, said Jemima, and he still wants to know something. I never told him the surprise, or why.',
+    'She wrote it again with two small joining words. I made soup, read Jemima, but nobody can eat it, because it is made of mud.',
+    'Otto looked into the bucket by the steps, and brown soup looked back at him. Can I stir it? asked Otto.',
+    'He stirred until Uncle called them to wash up for lunch, which was real soup.',
+    'Add what a reader wants to know. The word but gets us ready for a surprise. The word because tells why.',
+  ],
+  audio: [
+    '[warmly] Jemima wrote a story on the back steps, one line long. I made soup. [calmly] She read it to Uncle and to her cousin Otto, who was three.',
+    '[in a slow, easy voice] A fine story, and all done, said Uncle. [in a tiny, loud voice] Can I have some? asked Otto, who did not think it was done at all.',
+    '[calmly] So Jemima wrote a longer one for him. I made very, very good soup. [amused] That told Otto nothing new, and he ran inside for a spoon.',
+    '[pause] [curious] Jemima looked at the spoon, and then at her line. [in a clear, quick voice] Otto is my reader, said Jemima, and he still wants to know something. I never told him the surprise, or why.',
+    '[calmly] She wrote it again with two small joining words. [in a clear, quick voice] I made soup, read Jemima, but nobody can eat it, because it is made of mud.',
+    '[calmly] Otto looked into the bucket by the steps, and brown soup looked back at him. [in a tiny, loud voice] Can I stir it? asked Otto.',
+    '[warmly] He stirred until Uncle called them to wash up for lunch, which was real soup.',
+    '[slowly, warmly] Add what a reader wants to know. The word but gets us ready for a surprise. The word because tells why.',
+  ],
+};
+// Feet in the hammock (my-true-story, pass QV, writer WH): a girl reads her true story to her big brother in a hammock, with the line I was scared, and his foot goes on swinging; she writes very, very scared, and it still swings; she thinks of what her body did, shows it and never says the word, and he pulls both feet up. Its end tells how it turned out. Catalina is a one-off of this story, and Mateo is her brother.
+STORIES['my-true-story'] = {
+  about: 'a big dog at a gate, a brother half asleep in a hammock, and a foot that stopped swinging',
+  more: [{ serial: 'S5576', after: 1, alt: 'The brother in the hammock with his eyes shut, one foot hanging down' }, { serial: 'S5577', after: 3, alt: 'The girl sitting in the grass and thinking about that morning at the gate, her pencil on her chin and the paper on her knees' }, { serial: 'S5578', after: 5, alt: 'The brother sitting up in the hammock with both feet pulled in and his eyes wide, the girl reading' }, { serial: 'S5579', after: 6, alt: 'The girl grinning over the top of her paper, her brother laughing in the hammock' }],
+  title: 'Feet in the hammock', art: 'S5575', cast: [],
+  alt: 'A girl standing beside a hammock and reading from a sheet of paper to her big brother, who lies in it with one foot hanging down',
+  words: [
+    'Catalina wrote a true story about the big dog at the corner gate. She read it to her brother Mateo, who lay in the hammock. A dog barked at me, read Catalina. I was scared.',
+    'Mm, said Mateo. His eyes were shut, and one foot hung down and swung.',
+    'Catalina made the word bigger. I was very, very scared, read Catalina. The foot kept on swinging.',
+    'She thought about that morning at the gate, and what her body had done. I will not tell him the word, said Catalina. I will show him.',
+    'She crossed out one line and wrote three. The dog barked like thunder, read Catalina. I jumped behind Mom and held her coat so tight that my fingers hurt. My knees shook.',
+    'The foot stopped. Mateo pulled both feet up into the hammock, and his eyes came open. Is that dog gone? asked Mateo.',
+    'Catalina grinned and read him the end. Then the dog wagged its tail, and Mom said it was only saying hello.',
+    'Here is a trick that writers love. Show what your body did, and you never have to say the word.',
+  ],
+  audio: [
+    '[warmly] Catalina wrote a true story about the big dog at the corner gate. [calmly] She read it to her brother Mateo, who lay in the hammock. [in a low, steady voice] A dog barked at me, read Catalina. I was scared.',
+    '[in a lazy, slow voice] Mm, said Mateo. [calmly] His eyes were shut, and one foot hung down and swung.',
+    '[calmly] Catalina made the word bigger. [in a low, steady voice] I was very, very scared, read Catalina. [calmly] The foot kept on swinging.',
+    '[pause] [curious] She thought about that morning at the gate, and what her body had done. [in a low, steady voice] I will not tell him the word, said Catalina. I will show him.',
+    '[calmly] She crossed out one line and wrote three. [in a low, steady voice] The dog barked like thunder, read Catalina. I jumped behind Mom and held her coat so tight that my fingers hurt. My knees shook.',
+    '[surprised] The foot stopped. Mateo pulled both feet up into the hammock, and his eyes came open. [in a lazy, slow voice] Is that dog gone? asked Mateo.',
+    '[warmly] Catalina grinned and read him the end. [in a low, steady voice] Then the dog wagged its tail, and Mom said it was only saying hello.',
+    '[slowly, warmly] Here is a trick that writers love. Show what your body did, and you never have to say the word.',
+  ],
+};
+// Behind the couch (teach-somebody, pass QV, writer WH): a boy going away for two nights writes his sister a page, How to Feed the Fish, and hides behind the couch to test it; at pour in the food she asks the empty room how much and tips the jar, and he pops up; he sees that he left out what he knew by heart, since he will not be there, writes one pinch, and the page works with him silent. The lesson's own example is the rice, how much. Dunstan is a one-off of this story, and Opal is his sister.
+STORIES['teach-somebody'] = {
+  about: 'a goldfish, a page of steps, and a boy who hid behind the couch to see whether the page could do his job',
+  more: [{ serial: 'S5581', after: 1, alt: 'The sister holding a jar of fish food over the goldfish bowl, looking at the page in her other hand' }, { serial: 'S5582', after: 2, alt: 'The boy crouched behind the couch biting his sleeve' }, { serial: 'S5583', after: 3, alt: 'The boy popping up from behind the couch with both arms in the air, his sister turning with the jar in her hand' }, { serial: 'S5584', after: 5, alt: 'The sister dropping one pinch of food into the goldfish bowl, the goldfish swimming up to it' }],
+  title: 'Behind the couch', art: 'S5580', cast: [],
+  alt: 'A boy peeking over the back of a couch, his sister holding a sheet of paper beside a goldfish bowl',
+  words: [
+    'Dunstan was going to Grandma\'s, so he wrote his sister Opal a page, How to Feed the Fish. He would not be there to help, so he hid behind the couch to test it.',
+    'Open the jar, read Opal. Pour in the food. She held the whole jar over the bowl, and there she stopped.',
+    'How much food? asked Opal. The empty room did not answer, and behind the couch Dunstan bit his sleeve to keep quiet.',
+    'Opal shrugged and began to tip the jar. Stop! yelled Dunstan, and he popped up like toast. Only a pinch!',
+    'He looked at his page. I know how much by heart, so I forgot to write it, said Dunstan. I will be at Grandma\'s, and the page has to say it all.',
+    'He changed the step. Pour in one pinch of food. Then he hid again and never made a sound.',
+    'It works, said Opal, and the fish got one pinch. You can come out now, because I can see your feet.',
+    'You will not be there to help, so the page has to say it all.',
+  ],
+  audio: [
+    '[warmly] Dunstan was going to Grandma\'s, so he wrote his sister Opal a page, How to Feed the Fish. [calmly] He would not be there to help, so he hid behind the couch to test it.',
+    '[in a cool, sure voice] Open the jar, read Opal. Pour in the food. [calmly] She held the whole jar over the bowl, and there she stopped.',
+    '[in a cool, sure voice] How much food? asked Opal. [calmly] The empty room did not answer, and behind the couch Dunstan bit his sleeve to keep quiet.',
+    '[calmly] Opal shrugged and began to tip the jar. [in a loud, squeaky voice] Stop! yelled Dunstan, and he popped up like toast. Only a pinch!',
+    '[pause] [thoughtful] He looked at his page. [in a loud, squeaky voice] I know how much by heart, so I forgot to write it, said Dunstan. I will be at Grandma\'s, and the page has to say it all.',
+    '[calmly] He changed the step. Pour in one pinch of food. Then he hid again and never made a sound.',
+    '[in a cool, sure voice] It works, said Opal, and the fish got one pinch. You can come out now, because I can see your feet.',
+    '[slowly, warmly] You will not be there to help, so the page has to say it all.',
+  ],
+};
+// While the dryer turned (what-i-think, pass QV, writer WH): at a laundromat a girl tells her cousin to borrow a made-up book, Bear Bakes a Cake, because it is funny, and gives a reason that fits sad, and the cousin puts it back; she finds the part that made her laugh, says the whole comment with its ending, and the cousin reads it and still calls it sad, with a reason that fits her own word. Khadija is a one-off of this story, and Wren is her cousin.
+STORIES['what-i-think'] = {
+  about: 'a shelf of books at the laundromat, a bear who baked a cake, and two cousins with two words for one book',
+  more: [{ serial: 'S5586', after: 2, alt: 'The cousin sliding the bear book back onto the shelf, the girl with her hands out' }, { serial: 'S5587', after: 3, alt: 'The girl frowning at the bear book in her hands, a finger on her lips' }, { serial: 'S5588', after: 5, alt: 'The cousin laughing at an open page that shows a bear sitting on a flat cake, a dryer turning behind her' }, { serial: 'S5589', after: 6, alt: 'The two cousins side by side on a bench with the bear book open across their laps' }],
+  title: 'While the dryer turned', art: 'S5585', cast: [],
+  alt: 'A girl holding out a picture book to her cousin beside a shelf of books at a laundromat, her mom loading a dryer behind them',
+  words: [
+    'The laundromat had a shelf of books, and Mom said there was time for one. Take Bear Bakes a Cake, said Khadija to her cousin Wren. I think it is a funny book!',
+    'Why is it funny? asked Wren. Because it rains on his cake, said Khadija, and the bear cries.',
+    'Wren slid the book back onto the shelf. That is a sad book, said Wren, and I do not want a sad one.',
+    'Khadija frowned. Crying is a reason for sad, said Khadija. My reason has to fit my word. So what made me laugh?',
+    'I think it is a funny book, said Khadija, because the bear sits on his own cake. So read it if you want to laugh!',
+    'Wren read it while the dryer hummed, and she laughed at the cake. Then she shut the book. I still think it is a sad book, said Wren, because he cries.',
+    'Khadija opened her mouth and shut it again over the open book. Wren\'s reason fit Wren\'s word.',
+    'Your reason has to fit your word. What you think belongs to you, and a friend can think something else.',
+  ],
+  audio: [
+    '[warmly] The laundromat had a shelf of books, and Mom said there was time for one. [in a quick, sunny voice] Take Bear Bakes a Cake, said Khadija to her cousin Wren. I think it is a funny book!',
+    '[in a slow, careful voice] Why is it funny? asked Wren. [in a quick, sunny voice] Because it rains on his cake, said Khadija, and the bear cries.',
+    '[calmly] Wren slid the book back onto the shelf. [in a slow, careful voice] That is a sad book, said Wren, and I do not want a sad one.',
+    '[pause] [curious] Khadija frowned. [in a quick, sunny voice] Crying is a reason for sad, said Khadija. My reason has to fit my word. So what made me laugh?',
+    '[in a quick, sunny voice] I think it is a funny book, said Khadija, because the bear sits on his own cake. So read it if you want to laugh!',
+    '[calmly] Wren read it while the dryer hummed, and she laughed at the cake. Then she shut the book. [in a slow, careful voice] I still think it is a sad book, said Wren, because he cries.',
+    '[amused] Khadija opened her mouth and shut it again over the open book. Wren\'s reason fit Wren\'s word.',
+    '[slowly, warmly] Your reason has to fit your word. What you think belongs to you, and a friend can think something else.',
+  ],
+};
+// Whoever you are (thank-you-letter, pass QV, writer WH): a girl slides a thank-you letter under the door of the neighbor who fixed her wagon; it comes back pinned to his gate with a line added, you are welcome, whoever you are; she is sure he knows her, then reads her letter part by part as he did, finds that she left out her name, and his answer has all five parts. No note is misread: a part is missing. Edwina is a one-off of this story.
+STORIES['thank-you-letter'] = {
+  about: 'a wagon with a mended wheel, a letter pinned to a gate, and a neighbor who did not know whom to thank back',
+  more: [{ serial: 'S5591', after: 1, alt: 'A sheet of paper pinned to a garden gate, the girl staring up at it with her mom beside her' }, { serial: 'S5592', after: 3, alt: 'The girl holding her letter in both hands and reading it with one finger on the paper' }, { serial: 'S5593', after: 5, alt: 'The girl and her mom walking down the street hand in hand, the girl holding an envelope' }, { serial: 'S5594', after: 6, alt: 'The girl on her front step opening an envelope, her red wagon beside her' }],
+  title: 'Whoever you are', art: 'S5590', cast: [],
+  alt: 'A girl sliding an envelope under a front door, her red wagon on the walk behind her',
+  words: [
+    'Mr. Bell had fixed the wheel on Edwina\'s wagon. She wrote him a thank-you letter and slid it under his door.',
+    'The next morning, her letter was pinned to Mr. Bell\'s gate for the whole street to see. He had added one line. You are welcome, whoever you are!',
+    'But he knows me, said Edwina, because he fixed my wagon! He fixed three wagons this week, said Mom.',
+    'So Edwina read her letter the way Mr. Bell had, one part at a time. The date sat at the top. Dear Mr. Bell said hello, and the middle said thank you for my wheel.',
+    'Next came Love, and after Love came nothing. The name tells who the letter is from, said Edwina, and I left it out. He had to ask!',
+    'She wrote Edwina under Love in her biggest letters, and Mom walked her back to his door.',
+    'On Saturday, a letter came for her, with all five parts. It ended, Your friend, Mr. Bell, the one who fixes wagons.',
+    'A letter has five parts, and each part has a job. Leave one out, and somebody has to ask.',
+  ],
+  audio: [
+    '[warmly] Mr. Bell had fixed the wheel on Edwina\'s wagon. She wrote him a thank-you letter and slid it under his door.',
+    '[surprised] The next morning, her letter was pinned to Mr. Bell\'s gate for the whole street to see. [amused] He had added one line. You are welcome, whoever you are!',
+    '[in a high, quick voice] But he knows me, said Edwina, because he fixed my wagon! [in a soft, even voice] He fixed three wagons this week, said Mom.',
+    '[pause] [curious] So Edwina read her letter the way Mr. Bell had, one part at a time. [calmly] The date sat at the top. Dear Mr. Bell said hello, and the middle said thank you for my wheel.',
+    '[calmly] Next came Love, and after Love came nothing. [in a high, quick voice] The name tells who the letter is from, said Edwina, and I left it out. He had to ask!',
+    '[calmly] She wrote Edwina under Love in her biggest letters, and Mom walked her back to his door.',
+    '[delighted] On Saturday, a letter came for her, with all five parts. [warmly] It ended, Your friend, Mr. Bell, the one who fixes wagons.',
+    '[slowly, warmly] A letter has five parts, and each part has a job. Leave one out, and somebody has to ask.',
+  ],
+};
+// The bottoms of Pepper's feet (ask-and-look, pass QV, writer WH): a boy wants to know what color the bottoms of his own cat's feet are; a big book of cats shows every color and not his cat, and his grandma on the phone never looked; he sees that the question is about one cat who is right here, waits without waking her, looks, and writes one short note. Gwilym is a one-off of this story, and Pepper is the cat.
+STORIES['ask-and-look'] = {
+  about: 'a gray cat asleep on a windowsill, a big book, a phone call, and a question about four feet',
+  more: [{ serial: 'S5596', after: 1, alt: 'The boy on the rug turning the pages of a very big book with cats on its cover' }, { serial: 'S5597', after: 2, alt: 'The dad holding a phone to the boy\'s ear, the gray cat still asleep on the windowsill behind them' }, { serial: 'S5598', after: 4, alt: 'The boy sitting very still on the floor under the windowsill, the cat yawning above him and the dad with a finger to his lips' }, { serial: 'S5599', after: 6, alt: 'The boy writing a short note on a small pad under the windowsill, the cat stretched out long above him' }],
+  title: 'The bottoms of Pepper\'s feet', art: 'S5595', cast: [],
+  alt: 'A boy with his chin on a windowsill looking at a gray cat asleep there with her feet tucked under her',
+  words: [
+    'Gwilym had a question that would not leave him alone. What color were the bottoms of Pepper\'s feet? Pepper was his gray cat, and she was asleep on the windowsill.',
+    'He lifted down the big book of cats. It showed pink feet, black feet and spotted feet, and not one cat in it was Pepper.',
+    'So Dad called Grandma, who knew everything. I never looked, dear, said Grandma, and I only know that she sits on my knitting.',
+    'Gwilym sat down under the windowsill. My question is about one cat, said Gwilym, and she is right here. I do not have to read or ask. I can look!',
+    'Dad said not to wake her. So Gwilym waited through one snore, two yawns and a long twitch of her tail.',
+    'At last Pepper stretched out all four feet. They were pink underneath, and one had a black spot shaped like a bean.',
+    'Gwilym wrote one short note. Pink, with one bean. Now Grandma can ask me, said Gwilym.',
+    'If it is right here, look. If it happened to somebody you know, ask. If it is far away or long ago, read.',
+  ],
+  audio: [
+    '[curious] Gwilym had a question that would not leave him alone. What color were the bottoms of Pepper\'s feet? [calmly] Pepper was his gray cat, and she was asleep on the windowsill.',
+    '[calmly] He lifted down the big book of cats. It showed pink feet, black feet and spotted feet, and not one cat in it was Pepper.',
+    '[calmly] So Dad called Grandma, who knew everything. [in a crackly, kind voice] I never looked, dear, said Grandma, and I only know that she sits on my knitting.',
+    '[pause] [thoughtful] Gwilym sat down under the windowsill. [in a soft, whispery voice] My question is about one cat, said Gwilym, and she is right here. I do not have to read or ask. I can look!',
+    '[calmly] Dad said not to wake her. So Gwilym waited through one snore, two yawns and a long twitch of her tail.',
+    '[delighted] At last Pepper stretched out all four feet. They were pink underneath, and one had a black spot shaped like a bean.',
+    '[calmly] Gwilym wrote one short note. Pink, with one bean. [in a soft, whispery voice] Now Grandma can ask me, said Gwilym.',
+    '[slowly, warmly] If it is right here, look. If it happened to somebody you know, ask. If it is far away or long ago, read.',
+  ],
+};
+// What the pond said (tell-what-you-found, pass QV, writer WH): at a campfire a girl has a line copied from her frog book, word for word, and it is too dark to read it; she says it in her own words and changes it, a frog needs to stay nice and dry; frogs croak from the pond below, and she checks her two things, finds it is not still true and says it again; her cousin uses it to know where to look. Every fact is the lesson's own. Lucienne is a one-off of this story, and Bram is her cousin.
+STORIES['tell-what-you-found'] = {
+  about: 'a campfire too dark to read by, a line copied from a frog book, and a croak from down the hill',
+  more: [{ serial: 'S5601', after: 1, alt: 'The girl holding her paper close to her nose in the dark, squinting' }, { serial: 'S5602', after: 2, alt: 'The dad poking the campfire with a long stick, the cousin nodding, the girl with one hand up as she speaks' }, { serial: 'S5603', after: 4, alt: 'The girl sitting up straight on her log with wide eyes, turning to look down the dark hill' }, { serial: 'S5604', after: 6, alt: 'The girl, her cousin and her dad crouching at the edge of a pond in the morning, two green frogs in the mud' }],
+  title: 'What the pond said', art: 'S5600', cast: [],
+  alt: 'A girl, her cousin and her dad sitting on logs around a small campfire at night, the girl holding a sheet of paper',
+  words: [
+    'At the campfire, everybody had to tell one true thing. Lucienne had copied hers from her frog book, word for word.',
+    'But it was dark all around Dad\'s fire, and she could not read her own page. She would have to say it out loud, in her own words.',
+    'A frog needs to stay nice and dry, said Lucienne. The words were new, and they were all hers. Her cousin Bram nodded.',
+    'Down the hill, something went croak, and then came a splash.',
+    'Lucienne sat up straight. Wait, said Lucienne. Those were my own words, but they are not still true. The frogs are down in the wet!',
+    'It is not good for a frog to dry out, said Lucienne. So where should we look for one? asked Bram. By the pond! said Lucienne.',
+    'In the morning, Dad walked them down to the pond. Two green frogs sat in the mud at the edge, wet and shining.',
+    'When you tell what you found, check two things. Are they my own words? Is it still true? When both are a yes, you are ready.',
+  ],
+  audio: [
+    '[warmly] At the campfire, everybody had to tell one true thing. [calmly] Lucienne had copied hers from her frog book, word for word.',
+    '[calmly] But it was dark all around Dad\'s fire, and she could not read her own page. She would have to say it out loud, in her own words.',
+    '[in a bright, clear voice] A frog needs to stay nice and dry, said Lucienne. [calmly] The words were new, and they were all hers. Her cousin Bram nodded.',
+    '[a frog croaking far away] [curious] Down the hill, something went croak, and then came a splash.',
+    '[pause] [surprised] Lucienne sat up straight. [in a bright, clear voice] Wait, said Lucienne. Those were my own words, but they are not still true. The frogs are down in the wet!',
+    '[in a bright, clear voice] It is not good for a frog to dry out, said Lucienne. [in a husky, eager voice] So where should we look for one? asked Bram. [in a bright, clear voice] By the pond! said Lucienne.',
+    '[warmly] In the morning, Dad walked them down to the pond. Two green frogs sat in the mud at the edge, wet and shining.',
+    '[slowly, warmly] When you tell what you found, check two things. Are they my own words? Is it still true? When both are a yes, you are ready.',
+  ],
+};
+// End of pass QV (writer WH), stories.
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.

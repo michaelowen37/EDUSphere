@@ -8787,6 +8787,7 @@ function QQ4Teens({ show = '', size = 320, tile = false }) {
 // square of one hundred with strips of ten and single squares, and a number under them with a line from each digit to what it counts. This part
 // only draws. An answer tile stands on its own light card in both themes, so every tile of a question shares one ground. The three dots
 // differ by their middles as well as their colors (plain, ringed, white in the middle), so nobody needs the color to tell them apart.
+// Since engineer E7 it draws a balance with blocks, a bar over its parts, a cloth over some dots and three rows of dots.
 // Since engineer E2 it draws two rows of twins too, and hops from box to box over the numbers, the starting box shaded with a darker edge.
 const QVE1UI = { card: '#FBF6E9', ink: '#2E2A24', wood: '#EBC58C', edge: '#7A5220', band: '#B4412E', square: '#BFDCCB', squareEdge: '#2F6B4F', gold: '#E3A72F', blue: '#3F73B5', cross: '#A93226', start: '#F5D98B' };
 function QVE1_Bundle({ show = '', size = 320, tile = false }) {
@@ -8797,6 +8798,12 @@ function QVE1_Bundle({ show = '', size = 320, tile = false }) {
       {tile && <rect x={-pad + 1.2} y={-pad + 1.2} width={W - 2.4} height={H - 2.4} rx="9" fill={U.card} stroke={U.ink} strokeWidth="2.4" />}
       {sc.cells.map((c, i) => <rect key={`c${i}`} x={c.x} y={c.y} width={c.s} height={c.s} rx="6" fill={c.start ? U.start : B.surface} stroke={c.start ? U.ink : PAPER_GRAY} strokeWidth="2.4" />)}
       {sc.arcs.map((a, i) => <path key={`a${i}`} d={`M${a.x1} ${a.y} Q${(a.x1 + a.x2) / 2} ${a.y - 44} ${a.x2} ${a.y} M${a.x2 - a.step * 10} ${a.y - 5} L${a.x2} ${a.y} L${a.x2 + a.step * 2} ${a.y - 11}`} fill="none" stroke={U.ink} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />)}
+      {/* Engineer E7's balance (a stand, a beam, two plates, bricks under them, blocks on them), bars, a bag and a cloth. A block taken off is dashed. */}
+      {sc.beam && <path d={`M182 ${sc.beam.top} L204 ${sc.beam.foot} L160 ${sc.beam.foot} Z M82 ${sc.beam.y1} L282 ${sc.beam.y2}`} fill="#B9B3A6" stroke={U.ink} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />}
+      {sc.beam && <path d={`M4 ${sc.beam.foot} L360 ${sc.beam.foot}`} stroke={PAPER_GRAY} strokeWidth="2.4" strokeLinecap="round" />}
+      {sc.plates.map((p, i) => (p.kind === 'cloth' ? <path key={`p${i}`} d={`M${p.x} ${p.y + 6} Q${p.x + p.w / 2} ${p.y - 6} ${p.x + p.w} ${p.y + 6} L${p.x + p.w - 3} ${p.y + p.h - 4} Q${p.x + p.w * 0.83} ${p.y + p.h + 4} ${p.x + p.w * 0.67} ${p.y + p.h - 4} T${p.x + p.w * 0.35} ${p.y + p.h - 4} T${p.x + 3} ${p.y + p.h - 4} Z`} fill="#E9C9BC" stroke={U.ink} strokeWidth="2.4" strokeLinejoin="round" />
+        : <rect key={`p${i}`} x={p.x} y={p.y} width={p.w} height={p.h} rx={p.kind === 'bag' ? 12 : p.kind === 'plate' ? 3 : 2} fill={p.kind === 'bag' ? '#E9C9BC' : p.kind === 'brick' ? '#C96A55' : p.kind === 'gone' ? 'none' : U.wood} stroke={U.ink} strokeWidth="2.2" strokeDasharray={p.kind === 'gone' ? '6 4' : undefined} />))}
+      {sc.blocks.map((b, i) => <rect key={`k${i}`} x={b.x + 1} y={b.y + 1} width={b.s - 2} height={b.s - 2} rx="2.5" fill={b.ghost ? 'none' : b.tone === 'b' ? '#BFD3EA' : fill[b.tone]} stroke={U.ink} strokeWidth="1.6" strokeDasharray={b.ghost ? '3 3' : undefined} data-bundle-block={b.ghost ? undefined : ''} />)}
       {sc.ghosts.map((d, i) => <circle key={`h${i}`} cx={d.x} cy={d.y} r={d.r - 1} fill="none" stroke={U.ink} strokeWidth="2" strokeDasharray="4 3" />)}
       {sc.dots.map((d, i) => <g key={`d${i}`}><circle cx={d.x} cy={d.y} r={d.r} fill={fill[d.tone]} stroke={d.tone === 'o' ? U.ink : 'none'} strokeWidth="2" data-bundle-dot="" />{d.tone === 'b' && <circle cx={d.x} cy={d.y} r="4" fill="#fff" />}</g>)}
       {sc.crosses.map((d, i) => <path key={`x${i}`} d={`M${d.x - 11} ${d.y - 11} L${d.x + 11} ${d.y + 11} M${d.x + 11} ${d.y - 11} L${d.x - 11} ${d.y + 11}`} stroke={U.ink} strokeWidth="3.4" strokeLinecap="round" />)}

@@ -16715,7 +16715,7 @@ export const COURSE_GOALS = {
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
   'numbers-1': 'Reading, writing, counting and comparing numbers to one hundred twenty, and seeing the tens and ones inside them',
-  'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, and telling a story with a number sentence',
+  'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, what the equal sign means, finding a hidden number, and telling a story with a number sentence',
   'shapes-1': 'Flat and solid shapes, halves and fourths, measuring length, telling time, and reading tally charts and graphs',
   'reading-1': 'Reading whole words and whole sentences, and telling what happened',
   'science-1': 'Finding the patterns in the sky, in water and in what animals need',
@@ -17482,6 +17482,9 @@ export const COLOR_PAGES = {
   'read-it-like-talk': ['D519', 'A girl on a striped rug reading a picture book aloud to a row of listeners, a teddy bear, a stuffed rabbit and a sleepy puppy, a lamp, a shelf with four books and a window with curtains behind them'],
   'fix-it-as-you-read': ['D520', 'A boy at a picnic table under a tree looking closely at an open book through a round magnifying glass, a duck in a small round tub of water beside the table, a hat with dots on the bench and two butterflies'],
   'greater-and-less-signs': ['D521', 'A scarecrow with both arms open wide toward a tall pile of pumpkins, one small pumpkin behind its back, a crow on the fence and a barn with a round window'],
+  'add-to-subtract': ['D522', 'A bear in a scarf lifting a blanket off a pile of toys on a rug, a ball, a toy train and a drum showing, a mouse peeking out from the other side, a lamp, a bookshelf and a round window behind'],
+  'the-missing-number': ['D523', 'A fox detective in a checked cap looking under an upside down flowerpot with a magnifying glass, more flowerpots on a garden shelf, a snail on the path, sunflowers and a fence behind'],
+  'three-numbers': ['D524', 'A mother hen sitting on a big round nest while three chicks of different sizes snuggle in under her wings, a barn, a wheelbarrow full of hay and tall sunflowers behind'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -62663,7 +62663,7 @@ export function qve10Scene(token) { const p = qve10Read(token); if (!p) return n
   if (p.kind === 'a') { const per = p.list.length > 5 ? 4 : p.list.length; return { ...p, w: per * 46 + 8, h: Math.ceil(p.list.length / per) * 46 + 8, items: p.list.map((icon, i) => ({ icon, x: 6 + (i % per) * 46, y: 6 + Math.floor(i / per) * 46 })) }; }
   if (p.kind === 't') return { ...p, w: 206, h: p.rows.length * 40 + 6, rows: p.rows.map((r, i) => ({ ...r, y: 4 + i * 40, marks: qve10Marks(r, 56, 11 + i * 40) })) };
   if (p.kind === 'tt') { const deep = Math.max(...p.rows.map((r) => (r.n > 5 ? 2 : 1))); return { ...p, w: 132, h: 48 + deep * 34, rows: p.rows.map((r, i) => { const x = i * 66 + 20; const first = Math.min(r.n, 5); return { ...r, x: i * 66 + 15, marks: [...qve10Marks({ ...r, n: first }, x, 48), ...qve10Marks({ ...r, n: r.n - first }, x, 82)] }; }) }; }
-  const top = Math.max(6, ...p.rows.map((r) => r.n)); const step = top > 6 ? 13 : 16; const long = top * step;
+  const top = Math.max(6, ...p.rows.map((r) => r.n)); const step = top > 6 ? 14 : 16; const long = top * step;
   if (p.kind === 'b') { const base = 8 + long; return { ...p, w: 26 + p.rows.length * 36 + 6, h: base + 36, top, step, base, left: 26, rows: p.rows.map((r, i) => ({ ...r, x: 26 + 8 + i * 36, long: r.n * step })) }; }
   const across = 22; return { ...p, w: 42 + top * across + 12, h: p.rows.length * 36 + 26, top, step: across, base: p.rows.length * 36 + 4, left: 42, rows: p.rows.map((r, i) => ({ ...r, y: 8 + i * 36, long: r.n * across })) }; }
 // A tile's token (chart:t.dog12), or null.
@@ -62825,7 +62825,7 @@ Object.assign(GENERATORS, {
   'qve10-can-answer': (rng) => { const { s, icons } = qve10Set(rng, 3); const c = qve10Counts(rng, 3, 8); const good = (set) => { const i = pick(rng, QVE10_ICONS[set]); return rng() < 0.7 ? [`How many children ${qve10Say(i)}?`, i] : [QVE10_SETS[set].which, null]; };
     const [answer, icon] = good(s); const [x, y] = shuffle(rng, Object.keys(QVE10_ICONS).filter((o) => o !== s)); const off = (set) => { const [ask, i] = good(set); const it = i ? qve10Say(i).replace(/^(?:like|picked) | best$/g, '') : QVE10_ABOUT[set]; return [ask, { name: 'That one', why: `asks about ${it}, and no bar on this graph is for ${it}.` }]; };
     const never = pick(rng, Object.keys(QVE10_CANNOT[s])); const wrong = [off(x), rng() < 0.65 ? off(y) : [never, { name: 'That one', why: QVE10_CANNOT[s][never] }]];
-    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 100, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
+    return qve10Ask(rng, { story: 'Each child told Iolana one answer.', prompt: 'Which question can this graph answer?', answer, show: qve10Bars(icons, c), size: 94, about: [`qve10 ${icon || icons[0]}`], wrong: Object.fromEntries(wrong), explain: `This graph is about ${QVE10_ABOUT[s]}. Its bars show how many children gave each answer, so they can tell you that.` }); },
 });
 
 // -----------------------------------------------------------------------------------------------------------------
@@ -63731,7 +63731,7 @@ export function qve6Scene(show) { const r = qve6Read(show); if (!r) return null;
     if (r.op === 'blank') out.blanks.push({ x1: 120, y1: 56, x2: 160, y2: 56 }); else sign(r.op, 140, 38, 1); return out; }
   const cols = r.nums.some((n) => n >= 100) ? ['hundreds', 'tens', 'ones'] : ['tens', 'ones']; const X = (c) => 44 + cols.indexOf(c) * 62; out.w = 26 + cols.length * 62; out.h = 50 + r.nums.length * 54;
   for (const c of cols) out.heads.push({ place: c, x: X(c), y: 24 });
-  r.nums.forEach((n, i) => { const d = String(n); [...d].forEach((t, k) => out.texts.push({ x: X(['hundreds', 'tens', 'ones'][3 - d.length + k]), y: 92 + i * 54, size: 48, text: t, place: ['hundreds', 'tens', 'ones'][3 - d.length + k], of: n })); });
+  r.nums.forEach((n, i) => { const d = String(n); [...d].forEach((t, k) => out.texts.push({ x: X(['hundreds', 'tens', 'ones'][3 - d.length + k]), y: 91 + i * 54, size: 44, text: t, place: ['hundreds', 'tens', 'ones'][3 - d.length + k], of: n })); });
   if (r.lit !== 'none') out.lit = { x: X(r.lit) - 27, y: 3, w: 54, h: out.h - 6, place: r.lit }; return out; }
 // An open number line on a tile (openline:94.124.98-98.105-120.120-105): where it starts and stops, then each dot with the number hung on it.
 export function qve6Line(choice) { const m = /^openline:(\d{1,3})\.(\d{1,3})((?:\.\d{1,3}-\d{1,3}){1,4})$/.exec(String(choice)); if (!m) return null; const [from, to] = [Number(m[1]), Number(m[2])];
@@ -71859,20 +71859,20 @@ export function qve1Scene(show) {
     out.h = sticksAt(opened ? t - 1 : t, opened ? o + 10 : o, opened);
     // The plus sign stands in a gap of its own (pass QV, the screen read): between five bundles and the loose sticks there was no room, and it
     // was drawn on top of the fifth bundle in 50 + 4.
-    if (look === 'plus') { out.w = QVE1_WIDE + 32; out.loose.forEach((l) => { l.x += 32; }); out.texts.push({ x: 256, y: L1.tall / 2 + 14, size: 42, text: '+' }); }
-    if (look === 'mark') { const foot = out.h; out.h += 84; out.texts.push({ x: 160, y: foot + 72, size: 58, text: String(t) }, { x: 200, y: foot + 72, size: 58, text: String(o) });
+    if (look === 'plus') { out.w = QVE1_WIDE + 32; out.loose.forEach((l) => { l.x += 32; }); out.texts.push({ x: 256, y: L1.tall / 2 + 12, size: 32, text: '+' }); }
+    if (look === 'mark') { const foot = out.h; out.h += 84; out.texts.push({ x: 156, y: foot + 72, size: 58, text: String(t) }, { x: 204, y: foot + 72, size: 58, text: String(o) });
       // Each line ends just under its own sticks (pass QV, the screen read): with 62, two rows of bundles beside one row of loose sticks, both
       // lines began in empty space. Past five bundles the line meets the full row, to the right of the short row under it.
       const under = (rows) => (rows - 1) * L1.row + L1.tall + 5; const full = t > 5 && t < 9;
-      out.lines.push({ x1: 152, y1: foot + 27, x2: full ? Math.max(5 * L1.bundle / 2, (t - 5) * L1.bundle + 12) : Math.min(t, 5) * L1.bundle / 2, y2: under(full ? 1 : Math.ceil(t / 5)) });
-      if (o) out.lines.push({ x1: 206, y1: foot + 27, x2: L1.looseX + (Math.min(o, 10) * L1.loose) / 2, y2: under(Math.ceil(o / 10)) }); } }
+      out.lines.push({ x1: 148, y1: foot + 27, x2: full ? Math.max(5 * L1.bundle / 2, (t - 5) * L1.bundle + 12) : Math.min(t, 5) * L1.bundle / 2, y2: under(full ? 1 : Math.ceil(t / 5)) });
+      if (o) out.lines.push({ x1: 210, y1: foot + 27, x2: L1.looseX + (Math.min(o, 10) * L1.loose) / 2, y2: under(Math.ceil(o / 10)) }); } }
   // Blocks: a square of one hundred, strips of ten standing beside it, and single squares two to a row, all of one size of little square.
   if (look === 'blocks' || look === 'digits') { const [h, t, o] = nums; const S = 11; const add = (x, y) => out.squares.push({ x, y, s: S }); out.w = 260; out.h = 110;
     for (let i = 0; i < 100 * h; i++) add((i % 10) * S, Math.floor(i / 10) * S);
     for (let k = 0; k < t; k++) for (let i = 0; i < 10; i++) add(140 + k * 20, i * S);
     for (let i = 0; i < o; i++) add(206 + (i % 2) * 20, 110 - S - Math.floor(i / 2) * 20);
-    if (look === 'digits') { out.h = 196; [h, t, o].forEach((d, i) => out.texts.push({ x: 92 + i * 40, y: 182, size: 58, text: String(d) }));
-      out.lines.push({ x1: 88, y1: 137, x2: 55, y2: 115 }); if (t) out.lines.push({ x1: 134, y1: 137, x2: 140 + (t * 20 - 9) / 2, y2: 115 }); if (o) out.lines.push({ x1: 178, y1: 137, x2: o > 1 ? 221 : 211, y2: 115 }); } }
+    if (look === 'digits') { out.h = 196; [h, t, o].forEach((d, i) => out.texts.push({ x: 84 + i * 48, y: 182, size: 58, text: String(d) }));
+      out.lines.push({ x1: 80, y1: 137, x2: 55, y2: 115 }); if (t) out.lines.push({ x1: 134, y1: 137, x2: 140 + (t * 20 - 9) / 2, y2: 115 }); if (o) out.lines.push({ x1: 184, y1: 137, x2: o > 1 ? 221 : 211, y2: 115 }); } }
   return out;
 }
 // The three numbers of two bars, the long one, the short one and the gap, the hidden one (q) worked out from the other two.

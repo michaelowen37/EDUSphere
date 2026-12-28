@@ -519,7 +519,7 @@ function QVR5Letter({ it, ink, w = 8 }) {
 // page with its number at the bottom. Its words are real words to read, taken from show by qvr9Read, and ring lays a gold band under one row, the row the
 // lesson is reading. Each page is white paper with a gray edge in both themes, as the app's other book pages are, so its ink is always dark.
 function QVR9Page({ show, ring = null }) {
-  const page = qvr9Read(show); if (!page) return null; const { kind, rows } = page; const ink = '#24291F'; const soft = '#5C6770'; const list = kind === 'contents' || kind === 'glossary'; const step = kind === 'glossary' ? 43 : 29;   // a meaning stands under its word, large enough to read on a phone
+  const page = qvr9Read(show); if (!page) return null; const { kind, rows } = page; const ink = '#24291F'; const soft = '#5C6770'; const list = kind === 'contents' || kind === 'glossary'; const step = kind === 'glossary' ? 46 : 29;   // a meaning stands under its word, large enough to read on a phone
   const H = list ? 48 + rows.length * step : kind === 'dictionary' ? 104 : 150; const X = kind === 'number' ? 90 : 4; const W = 300 - 2 * X;
   const word = (x, y, s, size, more = {}) => <text x={x} y={y} fontSize={size} fill={ink} fontFamily={FONT} {...more}>{s}</text>;
   // Words that spell nothing, as the app's other drawn pages have: gray lines, two or three to a row.
@@ -530,7 +530,7 @@ function QVR9Page({ show, ring = null }) {
       {list && <g>{word(150, 27, kind === 'contents' ? 'Contents' : 'Glossary', 18, { textAnchor: 'middle', fontWeight: 700 })}<path d="M18 36 H282" stroke="#9AA39E" strokeWidth="1.5" /></g>}
       {list && rows.map(([a, b], i) => { const y = 59 + i * step; return <g key={a}>{ring === i && <rect x="11" y={y - 19} width="278" height={step - 2} rx="5" fill="#FBE7A6" stroke="#94741A" strokeWidth="1.5" />}
         {word(20, y, a, kind === 'contents' ? 20 : 18, { fontWeight: kind === 'contents' ? 500 : 700 })}
-        {kind === 'contents' ? <g><path d="M108 55 H244" transform={`translate(0 ${y - 59})`} stroke={soft} strokeWidth="2" strokeDasharray="0.1 8" strokeLinecap="round" />{word(278, y, b, 20, { textAnchor: 'end', fontWeight: 600 })}</g> : word(34, y + 18, b, 16)}</g>; })}
+        {kind === 'contents' ? <g><path d="M108 55 H244" transform={`translate(0 ${y - 59})`} stroke={soft} strokeWidth="2" strokeDasharray="0.1 8" strokeLinecap="round" />{word(278, y, b, 20, { textAnchor: 'end', fontWeight: 600 })}</g> : word(34, y + 21, b, 16)}</g>; })}
       {kind === 'dictionary' && <g>{word(18, 31, rows[0][0], 22, { fontWeight: 700 })}{word(282, 31, rows[1][0], 22, { fontWeight: 700, textAnchor: 'end' })}<path d="M18 42 H282" stroke="#9AA39E" strokeWidth="1.5" />{bars([58, 73, 88], 20, 136)}{bars([58, 73, 88], 164, 280)}</g>}
       {kind === 'number' && <g><rect x="106" y="16" width="88" height="46" rx="3" fill="#CFEAF7" /><ellipse cx="146" cy="44" rx="17" ry="10" fill="#F2C14E" stroke="#94741A" strokeWidth="2" /><circle cx="131" cy="33" r="8" fill="#F2C14E" stroke="#94741A" strokeWidth="2" /><path d="M124 32 L115 35 L124 37 Z" fill="#E8833A" stroke="#9A4A14" strokeWidth="1.5" strokeLinejoin="round" />{bars([76, 90, 104], 108, 192)}{word(150, 136, rows[0][0], 22, { textAnchor: 'middle', fontWeight: 700 })}</g>}
     </svg>
@@ -3344,7 +3344,7 @@ function QVE10Chart({ show = '', size = 200, tile = false }) {
   if (s.kind === 't') return svg(<>{card}{s.rows.map((r) => <g key={r.icon}>{thing(r.icon, 8, r.y, 36)}{r.marks.map(mark)}</g>)}</>);
   if (s.kind === 'tt') return svg(<>{card}<path d={`M6 42 L126 42 M66 8 L66 ${s.h - 6}`} stroke={U.ink} strokeWidth="2.6" strokeLinecap="round" />{s.rows.map((r) => <g key={r.icon}>{thing(r.icon, r.x, 5, 34)}{r.marks.map(mark)}</g>)}</>);
   const steps = Array.from({ length: s.top + 1 }, (_, n) => n); const bar = (r, box) => (r.n ? <rect data-bar={r.icon} {...box} fill={U.bar} stroke={U.ink} strokeWidth="1.8" /> : null);
-  if (s.kind === 'b') return svg(<>{card}{steps.map((n) => <g key={n}><line data-guide="" x1={s.left} y1={s.base - n * s.step} x2={s.w - 4} y2={s.base - n * s.step} stroke={U.guide} strokeWidth="0.9" />{label(s.left - 6, s.base - n * s.step, String(n), 13, 'end')}</g>)}
+  if (s.kind === 'b') return svg(<>{card}{steps.map((n) => <g key={n}><line data-guide="" x1={s.left} y1={s.base - n * s.step} x2={s.w - 4} y2={s.base - n * s.step} stroke={U.guide} strokeWidth="0.9" />{label(s.left - 6, s.base - n * s.step, String(n), s.step < 16 ? 11.5 : 13, 'end')}</g>)}
     {s.rows.map((r) => <g key={r.icon}>{bar(r, { x: r.x, y: s.base - r.long, width: 24, height: r.long })}{thing(r.icon, r.x - 4, s.base + 2, 32)}</g>)}<path d={`M${s.left} 6 L${s.left} ${s.base} L${s.w - 4} ${s.base}`} fill="none" stroke={U.ink} strokeWidth="2" /></>);
   return svg(<>{card}{steps.map((n) => <g key={n}><line data-guide="" x1={s.left + n * s.step} y1="6" x2={s.left + n * s.step} y2={s.base} stroke={U.guide} strokeWidth="0.9" />{label(s.left + n * s.step, s.base + 11, String(n))}</g>)}
     {s.rows.map((r) => <g key={r.icon}>{bar(r, { x: s.left, y: r.y + 2, width: r.long, height: 24 })}{thing(r.icon, 5, r.y - 2, 32)}</g>)}<path d={`M${s.left} 6 L${s.left} ${s.base} L${s.w - 6} ${s.base}`} fill="none" stroke={U.ink} strokeWidth="2" /></>);

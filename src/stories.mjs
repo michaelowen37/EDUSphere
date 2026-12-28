@@ -3913,6 +3913,297 @@ STORIES['what-happened'] = {
     'First, then, last. Tell what happened in order.',
   ],
 };
+// Pass QV (writer WD), stories: the eleven lessons of the second half of Reading words and sentences.
+// What was in the truck (two-words-in-one, pass QV, writer WD): Fergus reads long words by the little words in them, reads the one word on a truck as a car and a pet, and waits with a bowl of water; a roll comes out, and he sees that the two words were only hiding in carpet. Its facts are the lesson's: a raincoat is a coat for the rain, a mailbox is a box for mail, and a carpet is not a car or a pet. No picture shows the truck's word. Fergus is a one-off of this story.
+STORIES['two-words-in-one'] = {
+  about: 'a boy who read a car and a pet on the side of a truck, and the long fat roll that came out',
+  more: [{ serial: 'S5331', after: 1, alt: 'The boy by the front door pointing up at a yellow raincoat on a hook' }, { serial: 'S5332', after: 2, alt: 'A big truck stopped in front of a house, the boy and his grandma looking out of the window' }, { serial: 'S5333', after: 3, alt: 'The driver at the open back door of the truck, one long fat roll lying inside' }, { serial: 'S5334', after: 5, alt: 'The boy parking a toy car in the middle of a new carpet, his grandma laughing' }],
+  title: 'What was in the truck', art: 'S5330', cast: [],
+  alt: 'A boy on a sofa with an open book on his knees and one finger on the page, his grandma knitting beside him',
+  words: [
+    'Fergus had a new trick for the long words in his book. He found a little word at the start, and then he read the rest.',
+    'It worked all morning. A raincoat was a coat for the rain, and a mailbox was a box for mail.',
+    'After lunch a truck stopped outside, with one long word on its side. Fergus read it in two parts. A car and a pet! he shouted to Grandma.',
+    'Fergus filled a bowl with water for the pet. The driver rolled up the back door of the truck. Inside lay one fat roll, as long as a bed.',
+    'Fergus watched the driver carry the roll indoors, and he said the long word again, all in one go.',
+    'Carpet, said Fergus. It is not a car, and it is not a pet! Those words are only hiding in it. Grandma unrolled the carpet, and Fergus parked his toy car on it. Now it has a car, he said.',
+    'Some words only look like two in one. A car and a pet are hiding in carpet, but a carpet is not a car or a pet!',
+  ],
+  audio: [
+    '[cheerful] Fergus had a new trick for the long words in his book. He found a little word at the start, and then he read the rest.',
+    '[calmly] It worked all morning. A raincoat was a coat for the rain, and a mailbox was a box for mail.',
+    '[curious] After lunch a truck stopped outside, with one long word on its side. Fergus read it in two parts. [in a loud, eager voice] A car and a pet! he shouted to Grandma.',
+    '[excited] Fergus filled a bowl with water for the pet. The driver rolled up the back door of the truck. Inside lay one fat roll, as long as a bed.',
+    '[pause] [puzzled] Fergus watched the driver carry the roll indoors, and he said the long word again, all in one go.',
+    '[in a loud, eager voice] Carpet, said Fergus. It is not a car, and it is not a pet! Those words are only hiding in it. [warmly] Grandma unrolled the carpet, and Fergus parked his toy car on it. [in a loud, eager voice] Now it has a car, he said.',
+    '[slowly, warmly] Some words only look like two in one. A car and a pet are hiding in carpet, but a carpet is not a car or a pet!',
+  ],
+};
+// One word only (one-or-more, pass QV, writer WD): Grandpa will bring from the market what one word says; Dhruv wants a heap of peaches, writes peach three times, and is handed the paper back; he finds the ending, E and S after the chair sound, and Grandpa comes home with two, which is more than one. Its facts are the lesson's: an ending can mean more than one, peaches takes E and S, and one small letter changes the picture in your mind. Dhruv is a one-off of this story.
+STORIES['one-or-more'] = {
+  about: 'a boy who could write only one word for the market, and the ending that asked for more than one peach',
+  more: [{ serial: 'S5336', after: 1, alt: 'The grandpa handing the slip of paper back to the boy and shaking his head with a smile' }, { serial: 'S5337', after: 2, alt: 'The boy chewing the end of his pencil, the slip of paper on the table in front of him' }, { serial: 'S5338', after: 5, alt: 'The boy looking into a paper bag on the table, two peaches inside it, his grandpa grinning' }, { serial: 'S5339', after: 6, alt: 'The boy and his grandpa at the table, each eating one peach' }],
+  title: 'One word only', art: 'S5335', cast: [],
+  alt: 'A grandpa with a market basket on his arm holding out a slip of paper and a pencil to a boy',
+  words: [
+    'Grandpa was off to the market with his basket, and he had a game. Write me one word, said Grandpa, and I will bring back what it says. One word only!',
+    'Dhruv wanted peaches, a whole heap of them. He wrote peach three times on the paper. That is three words, said Grandpa, and he handed it back.',
+    'Dhruv chewed the end of his pencil. How could one word ask for more than one peach?',
+    'Then he had it. He needed an ending! Peach ends with the chair sound, said Dhruv, so it takes E and S.',
+    'Peaches, he read. One word, and it means more than one! Grandpa read it to the very end and set off.',
+    'Later, Grandpa put a paper bag on the table. Dhruv looked inside and counted two peaches. Two is more than one, said Grandpa. You never said how many.',
+    'Dhruv had pictured a heap, and Grandpa had pictured two. They ate one peach each.',
+    'The letter S at the end of a word can mean more than one. Read to the very end, because one small letter changes the picture in your mind.',
+  ],
+  audio: [
+    '[cheerful] Grandpa was off to the market with his basket, and he had a game. [in a slow, teasing voice] Write me one word, said Grandpa, and I will bring back what it says. One word only!',
+    '[eager] Dhruv wanted peaches, a whole heap of them. He wrote peach three times on the paper. [in a slow, teasing voice] That is three words, said Grandpa, and he handed it back.',
+    '[pause] [thoughtful] Dhruv chewed the end of his pencil. How could one word ask for more than one peach?',
+    '[excited] Then he had it. He needed an ending! [in a quick, proud voice] Peach ends with the chair sound, said Dhruv, so it takes E and S.',
+    '[in a quick, proud voice] Peaches, he read. One word, and it means more than one! [calmly] Grandpa read it to the very end and set off.',
+    '[curious] Later, Grandpa put a paper bag on the table. Dhruv looked inside and counted two peaches. [in a slow, teasing voice] Two is more than one, said Grandpa. You never said how many.',
+    '[warmly] Dhruv had pictured a heap, and Grandpa had pictured two. They ate one peach each.',
+    '[slowly, warmly] The letter S at the end of a word can mean more than one. Read to the very end, because one small letter changes the picture in your mind.',
+  ],
+};
+// The board at the garden gate (now-or-done, pass QV, writer WD): The one story of mine that turns on a misread message: Kofi's sister reads the chalk board at the garden gate as planted, and he gives up his week of waiting; he goes to read the word himself, covers the ending, lifts his finger, and finds I, N and G, so there is still time to help. Its facts are the lesson's: E and D mean it is over, I, N and G mean it is still going on, and a finger over the ending leaves plant. No picture shows the board's face. Kofi is a one-off of this story.
+STORIES['now-or-done'] = {
+  about: 'a boy who was told the trees were planted, and the ending he found when he read the board himself',
+  more: [{ serial: 'S5341', after: 1, alt: 'The boy with his shoulders down, his sister beside him with her hands spread wide' }, { serial: 'S5342', after: 2, alt: 'The boy dropping a little spade into a bucket' }, { serial: 'S5343', after: 3, alt: 'The boy at the garden gate with one finger on the board, his grandpa beside him, seen from behind the board' }, { serial: 'S5344', after: 5, alt: 'The boy digging with his spade beside a row of small trees, his sister reading the board at the gate behind him' }],
+  title: 'The board at the garden gate', art: 'S5340', cast: [],
+  alt: 'A girl looking through a garden fence at a chalk board on the gate, seen from behind the board',
+  words: [
+    'The board at the garden gate had new chalk words every morning. Kofi\'s big sister Ayodele read it through the fence, and she came back with news.',
+    'Too late, said Ayodele. It says they planted the apple trees. Kofi\'s shoulders sank, because he had waited all week to dig.',
+    'If they planted them, it is over, said Kofi. He dropped his little spade back into the bucket.',
+    'Still, he wanted to see that word himself, so Grandpa walked him to the gate. Kofi covered the ending with one finger and read plant. Then he lifted the finger.',
+    'The ending was not E and D at all. It was I, N and G.',
+    'They are planting! said Kofi. That means it is still going on! He ran back for his spade, and the gardeners gave him a whole row to dig. Ayodele came too, and she read the board twice on her way in.',
+    'One little ending tells you when. Read it, and you know if there is still time to help!',
+  ],
+  audio: [
+    '[cheerful] The board at the garden gate had new chalk words every morning. Kofi\'s big sister Ayodele read it through the fence, and she came back with news.',
+    '[in a quick, sure voice] Too late, said Ayodele. It says they planted the apple trees. [sadly] Kofi\'s shoulders sank, because he had waited all week to dig.',
+    '[in a small, clear voice] If they planted them, it is over, said Kofi. [gently] He dropped his little spade back into the bucket.',
+    '[curious] Still, he wanted to see that word himself, so Grandpa walked him to the gate. Kofi covered the ending with one finger and read plant. Then he lifted the finger.',
+    '[pause] [surprised] The ending was not E and D at all. It was I, N and G.',
+    '[in a small, clear voice] They are planting! said Kofi. That means it is still going on! [delighted] He ran back for his spade, and the gardeners gave him a whole row to dig. Ayodele came too, and she read the board twice on her way in.',
+    '[slowly, warmly] One little ending tells you when. Read it, and you know if there is still time to help!',
+  ],
+};
+// Boom for every beat (every-beat-has-a-vowel, pass QV, writer WD): Jacinta hits a drum once for each beat of a word and counts vowel letters to know how many; boat and kite break her trick, until she says boat slowly, feels her mouth open once, and says that a team makes one sound. Its facts are the lesson's: rabbit and robot have two beats, boat and kite one, fantastic three, a vowel is the sound that opens your mouth, and you count the sounds, not the letters. No picture shows a card's face. Jacinta is a one-off of this story.
+STORIES['every-beat-has-a-vowel'] = {
+  about: 'a girl with a drum, a trick for counting beats that broke on boat, and the hand on her chin that mended it',
+  more: [{ serial: 'S5346', after: 1, alt: 'The girl hitting the drum with both sticks, grinning' }, { serial: 'S5347', after: 2, alt: 'The girl with one stick in the air over the drum, her head tilted and her mouth twisted' }, { serial: 'S5348', after: 4, alt: 'The girl with the sticks laid down beside the drum and one hand on her chin, her mouth open' }, { serial: 'S5349', after: 6, alt: 'The girl hitting the drum, her uncle laughing with one long card in his hand' }],
+  title: 'Boom for every beat', art: 'S5345', cast: [],
+  alt: 'A girl with two drumsticks behind a hand drum on a porch, her uncle holding up a card',
+  words: [
+    'Uncle had a drum game on the porch. He held up a word card, and Jacinta hit the drum once for every beat.',
+    'Her trick was to count the vowel letters. Rabbit had two, so she hit the drum twice, boom, boom. Robot had two as well.',
+    'Then Uncle held up boat. Jacinta saw two vowel letters and hit the drum twice. She tried to say boat in two beats, and it sounded silly.',
+    'Kite went wrong the same way, and her trick was broken.',
+    'She put the sticks down and said boat slowly, with a hand on her chin. Her mouth opened just one time.',
+    'The O and the A are a team, said Jacinta, and a team makes one sound. The E in kite is silent. I have to count the sounds, not the letters!',
+    'Uncle held up the longest card he had. Jacinta said its word slowly and hit the drum three times, boom, boom, boom. Fantastic, said Uncle, and that was just what the card said.',
+    'Every beat needs a vowel sound. A team makes one sound, so count the sounds, not the letters.',
+  ],
+  audio: [
+    '[cheerful] Uncle had a drum game on the porch. He held up a word card, and Jacinta hit the drum once for every beat.',
+    '[proud] Her trick was to count the vowel letters. Rabbit had two, [a drum beating twice] so she hit the drum twice, boom, boom. Robot had two as well.',
+    '[curious] Then Uncle held up boat. Jacinta saw two vowel letters and hit the drum twice. [puzzled] She tried to say boat in two beats, and it sounded silly.',
+    '[worried] Kite went wrong the same way, and her trick was broken.',
+    '[pause] [thoughtful] She put the sticks down and said boat slowly, with a hand on her chin. Her mouth opened just one time.',
+    '[in a high, sure voice] The O and the A are a team, said Jacinta, and a team makes one sound. The E in kite is silent. I have to count the sounds, not the letters!',
+    '[playful] Uncle held up the longest card he had. Jacinta said its word slowly and hit the drum three times, boom, boom, boom. [in a deep, jolly voice] Fantastic, said Uncle, [warmly] and that was just what the card said.',
+    '[slowly, warmly] Every beat needs a vowel sound. A team makes one sound, so count the sounds, not the letters.',
+  ],
+};
+// The card that promised cake (quick-words-1, pass QV, writer WD): Lachlan writes his sister a birthday card that means to say he likes her more than cake, with then in it; she reads what he wrote and asks where the cake is. He reads his own line letter by letter, finds the word, and says what each one does; Dad's cake makes both words true. Its facts are the lesson's: than puts two things side by side, then tells what comes next, and only one letter is different. Nobody misreads the card: it is read as written. Lachlan is a one-off of this story.
+STORIES['quick-words-1'] = {
+  about: 'a boy whose birthday card promised his sister cake, and the one letter he changed',
+  more: [{ serial: 'S5351', after: 1, alt: 'The sister holding the open card and looking around the breakfast table, the boy beside her' }, { serial: 'S5352', after: 2, alt: 'The boy frowning at the card in his hands' }, { serial: 'S5353', after: 5, alt: 'The sister hugging the boy hard, the card in her hand' }, { serial: 'S5354', after: 6, alt: 'Their dad carrying in a birthday cake, the sister clapping and the boy laughing' }],
+  title: 'The card that promised cake', art: 'S5350', cast: [],
+  alt: 'A boy holding a folded birthday card behind his back, his big sister yawning at the breakfast table',
+  words: [
+    'Lachlan made a birthday card for his big sister Bronwyn. Inside it he wrote the nicest thing he could think of.',
+    'Bronwyn read the card out loud at breakfast. I like you more, then cake, she read. Oh good, where is the cake?',
+    'Lachlan had not made a cake, and he could not think why she asked. He looked at his card, and every word looked right to him.',
+    'So he read his line again slowly, and he looked at every letter. One small word was not the word he wanted.',
+    'I wrote then, said Lachlan, and then tells what comes next. I wanted than! Than puts two things side by side, you and cake.',
+    'Only one letter was different. He rubbed out the E and wrote an A. More than cake, read Bronwyn from the card, and she hugged him hard.',
+    'Just then Dad came in with a birthday cake. More than cake, said Bronwyn, and then cake!',
+    'Than puts two things side by side, and then tells what comes next. Only one letter is different, so look at every one.',
+  ],
+  audio: [
+    '[warmly] Lachlan made a birthday card for his big sister Bronwyn. Inside it he wrote the nicest thing he could think of.',
+    '[cheerful] Bronwyn read the card out loud at breakfast. [in a bright, bouncy voice] I like you more, then cake, she read. Oh good, where is the cake?',
+    '[worried] Lachlan had not made a cake, and he could not think why she asked. He looked at his card, and every word looked right to him.',
+    '[pause] [carefully] So he read his line again slowly, and he looked at every letter. One small word was not the word he wanted.',
+    '[in a small, serious voice] I wrote then, said Lachlan, and then tells what comes next. I wanted than! Than puts two things side by side, you and cake.',
+    '[calmly] Only one letter was different. He rubbed out the E and wrote an A. [in a bright, bouncy voice] More than cake, read Bronwyn from the card, [warmly] and she hugged him hard.',
+    '[delighted] Just then Dad came in with a birthday cake. [in a bright, bouncy voice] More than cake, said Bronwyn, and then cake!',
+    '[slowly, warmly] Than puts two things side by side, and then tells what comes next. Only one letter is different, so look at every one.',
+  ],
+};
+// The book with the hearts (quick-words-2, pass QV, writer WD): Prudence writes her own book by the sounds of its words, and said comes out with the letter E; her favorite book has A and I there, and reading them the way rain sounds is wrong too. She goes letter by letter, finds that only the middle is different, and draws a heart under it, as the lesson's last line asks. Its facts are the lesson's: in said the letters A and I say the elephant sound, and that is the one part to learn by heart. The story never says a word is tricky or breaks a rule. Prudence is a one-off of this story.
+STORIES['quick-words-2'] = {
+  about: 'a girl who wrote a book about a pig and a hen, and the tiny hearts she drew under one word',
+  more: [{ serial: 'S5356', after: 2, alt: 'The girl looking from her own little book to a big open picture book beside it' }, { serial: 'S5357', after: 4, alt: 'The girl with her finger under a line in her little book, looking closely' }, { serial: 'S5358', after: 5, alt: 'The girl drawing a tiny red heart on a page of her book' }, { serial: 'S5359', after: 6, alt: 'The grandma reading the little book with one hand on her heart, the girl leaning on her arm' }],
+  title: 'The book with the hearts', art: 'S5355', cast: [],
+  alt: 'A girl at a kitchen table drawing a pig and a hen in a little paper book',
+  words: [
+    'Prudence was writing a book about a pig and a hen. She wrote every word by its sounds, and it was going well.',
+    'On page two, the pig had to say something. Prudence listened hard to the word said. She wrote three letters, with the letter E in the middle.',
+    'It did not look right. In her favorite book, the word had the letters A and I in the middle, just like rain.',
+    'So she tried saying it the way she said rain, and that sounded all wrong!',
+    'Prudence put her finger under one letter at a time. The start said sss, and the end said duh. Only the middle was different.',
+    'That is the one part I have to learn by heart, said Prudence. She drew a tiny heart under those two letters, and under every said in her book.',
+    'Grandma read all six pages that night. This is the most loving book about a pig that I ever read, said Grandma.',
+    'Some words have one part to learn by heart. In said, the letters A and I say the elephant sound. That is the part to learn!',
+  ],
+  audio: [
+    '[cheerful] Prudence was writing a book about a pig and a hen. She wrote every word by its sounds, and it was going well.',
+    '[curious] On page two, the pig had to say something. Prudence listened hard to the word said. She wrote three letters, with the letter E in the middle.',
+    '[puzzled] It did not look right. In her favorite book, the word had the letters A and I in the middle, just like rain.',
+    '[playful] So she tried saying it the way she said rain, and that sounded all wrong!',
+    '[pause] [thoughtful] Prudence put her finger under one letter at a time. The start said sss, and the end said duh. Only the middle was different.',
+    '[in a clear, busy voice] That is the one part I have to learn by heart, said Prudence. [calmly] She drew a tiny heart under those two letters, and under every said in her book.',
+    '[warmly] Grandma read all six pages that night. [in a soft, crinkly voice] This is the most loving book about a pig that I ever read, said Grandma.',
+    '[slowly, warmly] Some words have one part to learn by heart. In said, the letters A and I say the elephant sound. That is the part to learn!',
+  ],
+};
+// Three answers on the phone (quick-words-3, pass QV, writer WD): Thibault hears only his mom's half of a telephone call with Grandma, three answers and no question; he works each one backwards to its asking word and is at the door with his red backpack when she hangs up. Its facts are the lesson's: at six is a time, so somebody asked when; by bus tells the way, so how; the red one picks one, so which; and who asks for a person. Thibault is a one-off of this story.
+STORIES['quick-words-3'] = {
+  about: 'a boy who heard three answers on the phone and worked out what his grandma had asked',
+  more: [{ serial: 'S5361', after: 1, alt: 'The mom talking into the phone and smiling, the boy listening with one hand behind his ear' }, { serial: 'S5362', after: 2, alt: 'The boy flopped on his back on a rug with his arms out, his mom on the phone behind him' }, { serial: 'S5363', after: 3, alt: 'The boy sitting up on the rug with one hand on his head, thinking hard' }, { serial: 'S5364', after: 5, alt: 'The boy by the front door with a red backpack on, his mom staring with the phone in her hand' }],
+  title: 'Three answers on the phone', art: 'S5360', cast: [],
+  alt: 'A mom on the phone with one finger to her lips, a boy tugging her sleeve',
+  words: [
+    'Mom was on the phone with Grandma, and Thibault could hear only Mom\'s half. He tugged her sleeve to ask, and Mom put a finger to her lips.',
+    'At six, said Mom into the phone, and after a while, by bus. The last thing she said was, the red one.',
+    'Three answers and not one question! Thibault flopped down on the rug. How could he know what Grandma had asked?',
+    'He turned the first answer over in his head. At six is a time, whispered Thibault, so Grandma asked when.',
+    'By bus tells the way, so she asked how. The red one picks one out of a few, so Grandma must have asked which. Thibault knew of only one red thing that went on trips.',
+    'Mom put down the phone and found him by the door with his red backpack on. We go to Grandma\'s at six, by bus, said Thibault.',
+    'Who told you? asked Mom. You did, said Thibault.',
+    'The answer tells you what was asked. When asks for a time, which asks you to pick one, and how asks the way to do something.',
+  ],
+  audio: [
+    '[curious] Mom was on the phone with Grandma, and Thibault could hear only Mom\'s half. He tugged her sleeve to ask, and Mom put a finger to her lips.',
+    '[in a low, smiling voice] At six, said Mom into the phone, and after a while, by bus. [calmly] The last thing she said was, the red one.',
+    '[frustrated] Three answers and not one question! Thibault flopped down on the rug. How could he know what Grandma had asked?',
+    '[pause] [thoughtful] He turned the first answer over in his head. [in a quiet, careful voice] At six is a time, whispered Thibault, so Grandma asked when.',
+    '[in a quiet, careful voice] By bus tells the way, so she asked how. The red one picks one out of a few, so Grandma must have asked which. [excited] Thibault knew of only one red thing that went on trips.',
+    '[warmly] Mom put down the phone and found him by the door with his red backpack on. [in a quiet, careful voice] We go to Grandma\'s at six, by bus, said Thibault.',
+    '[in a low, smiling voice] Who told you? asked Mom. [in a quiet, careful voice] You did, said Thibault.',
+    '[slowly, warmly] The answer tells you what was asked. When asks for a time, which asks you to pick one, and how asks the way to do something.',
+  ],
+};
+// Four letters, three slots (spell-it-in-order, pass QV, writer WD): Meredith's rack for her fish's name card has three slots, and fish has four letters; leaving one out makes another word. She counts the sounds on her fingers, three, says that S and H make one sound and need one tile, and finds that tile at the bottom of the box. Its facts are the lesson's: fish has three sounds and four letters, the letters S and H share a tile, and ship takes three tiles too. No picture shows a tile's face. Meredith is a one-off of this story.
+STORIES['spell-it-in-order'] = {
+  about: 'a girl with a three-slot rack, a four-letter fish, and the tile at the bottom of the box',
+  more: [{ serial: 'S5366', after: 1, alt: 'The girl with four tiles in a row on the table beside the rack with three slots' }, { serial: 'S5367', after: 3, alt: 'The girl holding up three fingers beside the fish bowl' }, { serial: 'S5368', after: 5, alt: 'The girl digging to the bottom of the box of tiles with both hands' }, { serial: 'S5369', after: 6, alt: 'The girl and her grandpa laughing beside the fish bowl, the rack with three tiles standing in front of it' }],
+  title: 'Four letters, three slots', art: 'S5365', cast: [],
+  alt: 'A girl beside a fish bowl on a shelf, holding a small wooden rack with three slots, her grandpa holding a box of tiles',
+  words: [
+    'Meredith had a new fish, and its shelf needed a name card. Grandpa had made her a wooden rack with three slots, and a box of tiles to slide in.',
+    'She picked out the letters for fish and laid them in a row. Four letters, and only three slots!',
+    'So she left the H in the box. Now the word ended with a hiss, sss, and that was no fish at all.',
+    'Meredith said fish very slowly and put up a finger for each sound. Fff, the igloo sound, shh. Three fingers were up.',
+    'Three sounds and three slots, said Meredith. The S and the H make just one sound, so they need one tile!',
+    'She dug to the bottom of the box. There lay a tile with both letters on it, and fish fit the rack.',
+    'Ship, for her toy boat, took three tiles as well. Now do one that says Grandpa, said Grandpa. Count your sounds first, said Meredith. You need a bigger rack.',
+    'Say the word slowly, and give every sound its letters. Fish takes three tiles, one for each sound.',
+  ],
+  audio: [
+    '[cheerful] Meredith had a new fish, and its shelf needed a name card. Grandpa had made her a wooden rack with three slots, and a box of tiles to slide in.',
+    '[curious] She picked out the letters for fish and laid them in a row. [surprised] Four letters, and only three slots!',
+    '[calmly] So she left the H in the box. Now the word ended with a hiss, sss, and that was no fish at all.',
+    '[pause] [thoughtful] Meredith said fish very slowly and put up a finger for each sound. Fff, the igloo sound, shh. Three fingers were up.',
+    '[in a light, quick voice] Three sounds and three slots, said Meredith. The S and the H make just one sound, so they need one tile!',
+    '[delighted] She dug to the bottom of the box. There lay a tile with both letters on it, and fish fit the rack.',
+    '[playful] Ship, for her toy boat, took three tiles as well. [in a warm, gruff voice] Now do one that says Grandpa, said Grandpa. [in a light, quick voice] Count your sounds first, said Meredith. You need a bigger rack.',
+    '[slowly, warmly] Say the word slowly, and give every sound its letters. Fish takes three tiles, one for each sound.',
+  ],
+};
+// A sign for the egg (which-spelling, pass QV, writer WD): An egg is cracking, and Obadiah wants a sign that says it will hatch; he ends hatch the way bench and peach end, and it looks too short beside Grandma's sign for the pumpkin patch. He says the three words slowly, listens to what comes right before the chair sound, and squeezes in a T; the chick is out before the sign is up. Its facts are the lesson's: bench has nnn right before, peach's vowel says its name, and after a short vowel, as in patch and hatch, the chair sound takes T, C and H. Nobody touches the chick. No picture shows a sign's words. Obadiah is a one-off of this story.
+STORIES['which-spelling'] = {
+  about: 'a boy who made a sign for an egg about to hatch, and the letter he squeezed in a moment too late',
+  more: [{ serial: 'S5371', after: 1, alt: 'The boy kneeling on the porch and writing on a piece of card with a marker' }, { serial: 'S5372', after: 2, alt: 'The boy looking up at an old wooden sign leaning by the door, a pumpkin painted on it' }, { serial: 'S5373', after: 3, alt: 'The brown egg in the warm box with a wider crack, the boy turning his head to listen' }, { serial: 'S5374', after: 5, alt: 'The boy holding up his sign, a small wet chick beside a broken eggshell looking up at it, his grandma laughing' }],
+  title: 'A sign for the egg', art: 'S5370', cast: [],
+  alt: 'A boy leaning close to a warm box on a porch, one brown egg with a crack in it inside, his grandma beside him',
+  words: [
+    'In the warm box on Grandma\'s porch, one brown egg had been cracking since breakfast. Obadiah wanted to make a sign, fast, to say it would hatch.',
+    'He knew how to write the chair sound. Bench and peach both ended with the letters C and H. So he ended hatch on his card the same way.',
+    'It looked too short. Grandma\'s sign for the pumpkin patch leaned by the door, and patch ended with T, C and H. Why did patch get a T?',
+    'Tap, tap went the egg. Obadiah said the three words slowly, and he listened to what came right before the chair sound.',
+    'In bench it is nnn, said Obadiah, and in peach the vowel says its name. In patch it is the apple sound, a short vowel. Hatch has the apple sound too!',
+    'He squeezed in a T and held up the sign. A small wet chick was already looking at it. Too late, said Grandma. We will keep it for the next egg.',
+    'The secret is what comes right before it. After a short vowel, the chair sound takes three letters, T, C and H.',
+  ],
+  audio: [
+    '[hushed] In the warm box on Grandma\'s porch, one brown egg had been cracking since breakfast. [eager] Obadiah wanted to make a sign, fast, to say it would hatch.',
+    '[calmly] He knew how to write the chair sound. Bench and peach both ended with the letters C and H. So he ended hatch on his card the same way.',
+    '[puzzled] It looked too short. Grandma\'s sign for the pumpkin patch leaned by the door, and patch ended with T, C and H. Why did patch get a T?',
+    '[an eggshell tapping] Tap, tap went the egg. [pause] [thoughtful] Obadiah said the three words slowly, and he listened to what came right before the chair sound.',
+    '[in a low, steady voice] In bench it is nnn, said Obadiah, and in peach the vowel says its name. In patch it is the apple sound, a short vowel. Hatch has the apple sound too!',
+    '[excited] He squeezed in a T and held up the sign. A small wet chick was already looking at it. [in a dry, merry voice] Too late, said Grandma. We will keep it for the next egg.',
+    '[slowly, warmly] The secret is what comes right before it. After a short vowel, the chair sound takes three letters, T, C and H.',
+  ],
+};
+// The joke nobody got (read-it-like-talk, pass QV, writer WD): Giselle reads a joke at supper one word at a time, and nobody laughs; she reads it again as fast as she can, the words get lost, and her little cousin asks what a pupsit is. She says that she got every word right the first time and can now go back and read it like talking, and the joke lands. Its facts are the lesson's: one word at a time is fine at first, rushing loses words, and then you go back and read it like talking. Pupsit is the cousin's mishearing, said twice, and is no word. Giselle is a one-off of this story.
+STORIES['read-it-like-talk'] = {
+  about: 'a girl whose joke fell flat twice at supper, and the third way she read it',
+  more: [{ serial: 'S5376', after: 2, alt: 'The grandpa waiting at the table with his hands folded, the girl looking at him over her book' }, { serial: 'S5377', after: 3, alt: 'The girl with her nose in the book, her little cousin scratching his head' }, { serial: 'S5378', after: 4, alt: 'The girl looking down at the page of her book with one finger on her chin' }, { serial: 'S5379', after: 5, alt: 'The grandpa laughing with his glasses slid down his nose, the girl grinning with the book in her arms' }],
+  title: 'The joke nobody got', art: 'S5375', cast: [],
+  alt: 'A girl standing beside her chair at a supper table with an open book, her grandpa and her little cousin looking up at her',
+  words: [
+    'Giselle had a new joke book, and she stood up at supper to read from it. Grandpa and her little cousin Hamish put down their forks.',
+    'She read one word at a time, so that she got every word right. Why, did, the, pup, sit, on, the, clock? It, wanted, to, be, on, time.',
+    'Nobody at the table laughed. Grandpa waited politely for the rest of it.',
+    'So Giselle put her nose in the book and read it again, as fast as she could go. The words ran into each other, and half of them got lost. What is a pupsit? asked Hamish.',
+    'Giselle looked down at the page. I got every word right the first time, she said. Now I can go back and read it like talking.',
+    'Why did the pup sit on the clock? read Giselle. It wanted to be on time! Grandpa laughed until his glasses slid down his nose.',
+    'Now read the pupsit one again, said Hamish.',
+    'One word at a time is fine at first, because you have to get every word right. Then go back, and read it like talking.',
+  ],
+  audio: [
+    '[cheerful] Giselle had a new joke book, and she stood up at supper to read from it. Grandpa and her little cousin Hamish put down their forks.',
+    '[carefully] She read one word at a time, so that she got every word right. Why, did, the, pup, sit, on, the, clock? It, wanted, to, be, on, time.',
+    '[calmly] Nobody at the table laughed. Grandpa waited politely for the rest of it.',
+    '[quickly] So Giselle put her nose in the book and read it again, as fast as she could go. The words ran into each other, and half of them got lost. [in a tiny, puzzled voice] What is a pupsit? asked Hamish.',
+    '[pause] [thoughtful] Giselle looked down at the page. [in a clear, sunny voice] I got every word right the first time, she said. Now I can go back and read it like talking.',
+    '[in a clear, sunny voice] Why did the pup sit on the clock? read Giselle. It wanted to be on time! [delighted] Grandpa laughed until his glasses slid down his nose.',
+    '[in a tiny, puzzled voice] Now read the pupsit one again, said Hamish.',
+    '[slowly, warmly] One word at a time is fine at first, because you have to get every word right. Then go back, and read it like talking.',
+  ],
+};
+// In the hand (fix-it-as-you-read, pass QV, writer WD): Indira reads a bedtime line to her little brother as the pup dug in the hand, and he hides his hands; she swaps in a word that makes sense, dirt, and sees that the page's word begins with another sound. One word failed for sense and one for its letters, so she goes sound by sound to sand and says that a word has to pass both tests; her brother asks for the hand one again. Its facts are the lesson's: stop when it makes no sense, a word that makes sense can still be wrong, and a word has to pass two tests. The book's page shows a pup at a beach, and no picture shows its line. Indira is a one-off of this story.
+STORIES['fix-it-as-you-read'] = {
+  about: 'a girl reading at bedtime, a pup that dug in the hand, and the two tests that found the right word',
+  more: [{ serial: 'S5381', after: 1, alt: 'The little brother hiding his hands under the blanket and giggling, the girl holding the book' }, { serial: 'S5382', after: 2, alt: 'The girl frowning at the page of the book, one eyebrow up' }, { serial: 'S5383', after: 3, alt: 'The girl with her finger under the line on the page, her brother leaning in to look' }, { serial: 'S5384', after: 5, alt: 'The little brother pointing at the pup on the page and laughing, the girl smiling and shaking her head' }],
+  title: 'In the hand', art: 'S5380', cast: [],
+  alt: 'A girl and her little brother sitting up in bed with an open picture book, its page showing a pup on the sand',
+  words: [
+    'Indira was reading the bedtime book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.',
+    'Indira read it fast. The pup dug in the hand, she read. In the hand? Ow! said Raghav, and he hid his own hands under the blanket.',
+    'That made no sense, so Indira picked a word that did. The pup dug in the dirt, she read. But the word on the page began with sss, and dirt did not.',
+    'One word made no sense, and one word did not fit the letters. Indira put her finger under the word and went slowly.',
+    'Sss, the apple sound, nnn, duh, said Indira. Sand! The letters fit, and a pup can dig in sand. It has to pass both tests.',
+    'She read the whole line again, and it was right. Raghav looked at the pup for a while. Now read the hand one again, he said.',
+    'A word has to pass two tests. Do the letters fit? Does it make sense?',
+  ],
+  audio: [
+    '[warmly] Indira was reading the bedtime book to her little brother Raghav. One page had a pup at the beach, and under it stood one line of words.',
+    '[cheerful] Indira read it fast. [in a clear, steady voice] The pup dug in the hand, she read. [in a squeaky, giggly voice] In the hand? Ow! said Raghav, [calmly] and he hid his own hands under the blanket.',
+    '[curious] That made no sense, so Indira picked a word that did. [in a clear, steady voice] The pup dug in the dirt, she read. [doubtful] But the word on the page began with sss, and dirt did not.',
+    '[pause] [thoughtful] One word made no sense, and one word did not fit the letters. Indira put her finger under the word and went slowly.',
+    '[in a clear, steady voice] Sss, the apple sound, nnn, duh, said Indira. Sand! The letters fit, and a pup can dig in sand. It has to pass both tests.',
+    '[warmly] She read the whole line again, and it was right. Raghav looked at the pup for a while. [in a squeaky, giggly voice] Now read the hand one again, he said.',
+    '[slowly, warmly] A word has to pass two tests. Do the letters fit? Does it make sense?',
+  ],
+};
+// End of pass QV (writer WD), stories.
 STORIES['tracing-more-small-letters'] = {
   // Pass KU: the story was about a g, which this lesson does not trace (g has its own kindergarten lesson); it is now about
   // an h stopped halfway that looks like an n, the tall stick, bumps and zigzags the lesson teaches.

@@ -91,6 +91,7 @@ const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's f
   'making',   // since pass PP (engineer PA1): art materials, what each one made, and pictures made of many things (Paint, clay and crayons and Art from many things)
   'handy',   // since pass PP (engineer PC4): hands and what they do, the steps that keep us clean and the moments of a day (Clean and healthy, Strong little hands and Healthy every day)
   'safely',   // since pass PP (engineer PC5): the playground's slide and swing, the places of a school and what a child does in each (Playground rules and Safe all over school)
+  'compare',   // pass QV (engineer E6): two numbers and the sign between them, or numbers lined up by place
   'bundle',   // pass QV (engineer E1): ten frames, bundles of ten sticks with loose ones, and a hundred square with strips and single squares
   'teens',   // since pass QQ (engineer KC4): groups past ten in a ten frame, in rows and spread out, over their numbers, and the numbers to twenty (Eleven to twenty and To twenty and back)
   'fix',   // since pass OO (engineer EB4): Find a way to fix it's problems and things to try and Plan it, build it, test it's bridges, changes and steps

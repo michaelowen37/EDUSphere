@@ -204,7 +204,7 @@ const LONG_PAIRS = readAloud.flatMap((c) => c.modules).filter((m) => m.lesson).f
   const parts = L.sayAlongParts(sentencesOf(step.say)); const own = sentencesOf(step.say).filter((_, k) => !parts[k] || parts[k].role === 'say');
   const mm = /(\S+) (\S+)$/.exec((own[own.length - 1] || '').trim()); return mm && mm[1].length + mm[2].length + 1 > 18 ? { id: m.id, i } : null; }).filter(Boolean));
 const PAIR_SIZES = [[320, 800], [340, 800], [360, 800], [375, 800], [390, 800], [412, 800], [320, 568], [375, 667]];
-const LONE_KEPT = { 'open-number-lines 6': 'seventy-three.' };
+const LONE_KEPT = {};   // empty since pass QV (engineer E6): Open number lines' sixth line was rebuilt and ends on "need."
 const pairReads = [];
 const pin = ONLY.length === 0;   // the floors hold for a whole run only
 const homeOf = (g) => early.flatMap((c) => c.modules).find((m) => m.generators.includes(g));
@@ -921,7 +921,7 @@ ok(`with the voice on, a story whose voice ends with the cue showing has no word
 // Since pass NF (EARMARKS A103 (c)) the lines whose last two words are over 18 letters and spaces.
 const loneReads = pairReads.filter((x) => x.lone); const pairPlants = pairReads.filter((x) => x.planted !== undefined);
 const keptAlone = Object.entries(LONE_KEPT).map(([k, w]) => ({ k, reads: pairReads.filter((x) => x.key === k).length, alone: pairReads.filter((x) => x.key === k && x.lone === w).length }));
-ok(`a lesson line whose last two words are over 18 letters and spaces never ends on one word alone at 320, 340, 360, 375, 390 and 412 by 800 or at 320 by 568 and 375 by 667, in either theme, but Open number lines' sixth line, kept by name with its reason and alone at every size read, and no word runs past its line (EARMARKS A103 (c); ${LONG_PAIRS.length} lines, ${pairReads.length} reads, ${pairReads.filter((x) => x.held).length} with the pair held as one box; the box set back to running words, planted, caught: ${pairPlants.map((x) => `${x.theme} "${x.planted}" alone`).join(', ')})`,
+ok(`a lesson line whose last two words are over 18 letters and spaces never ends on one word alone at 320, 340, 360, 375, 390 and 412 by 800 or at 320 by 568 and 375 by 667, in either theme (Open number lines' sixth line, kept by name until pass QV rebuilt it, among them no more), and no word runs past its line (EARMARKS A103 (c); ${LONG_PAIRS.length} lines, ${pairReads.length} reads, ${pairReads.filter((x) => x.held).length} with the pair held as one box; the box set back to running words, planted, caught: ${pairPlants.map((x) => `${x.theme} "${x.planted}" alone`).join(', ')})`,
   (!pin && !pairReads.length) || ((!pin || (LONG_PAIRS.length >= FLOORS.longPairs && pairReads.length === LONG_PAIRS.length * PAIR_SIZES.length * 2)) && pairReads.every((x) => !x.lost && x.past.length === 0) && loneReads.every((x) => LONE_KEPT[x.key] === x.lone) && keptAlone.every((k) => k.reads > 0 && k.alone === k.reads)
     && pairPlants.length === 2 && pairPlants.every((x) => x.planted === 'fingers.' && !x.lone && x.back)), { lone: loneReads.filter((x) => LONE_KEPT[x.key] !== x.lone).slice(0, 6), past: pairReads.filter((x) => x.lost || x.past.length).slice(0, 6), kept: keptAlone, plants: pairPlants });
 ok('the room comes back whole when the plant is taken away: every block its room again, and the words under the cue as before the plant', all((r) => [...r.lineBack, ...r.back]).length === 0, all((r) => [...r.lineBack, ...r.back]).slice(0, 8));

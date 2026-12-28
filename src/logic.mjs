@@ -20540,7 +20540,7 @@ function GRADE1_MATH_MODULES() { return [
   },
   {
     // Counting on and back past one hundred (rebuilt in pass QV, engineer E5; TEKS 1.5A). Until then this lesson also skip counted, which Count the
-    // groups teaches now, and asked for greater and less numbers (1.2D), which Open number lines teaches. The new idea is one rule both ways: after
+    // groups teaches now, and asked for greater and less numbers (1.2D), which Which number is greater? teaches. The new idea is one rule both ways: after
     // a nine the ones go back to zero and a new ten comes, and counting back from a zero the ones go back to nine. The chart is kindergarten's
     // hundred, run on to 120 (qq6Chart).
     id: 'counting-to-120',
@@ -20650,64 +20650,115 @@ function GRADE1_MATH_MODULES() { return [
     generators: ['qve5-ten', 'qve5-under', 'qve5-from', 'qve5-add', 'qve5-take', 'qve5-tens-right'],
   },
   {
+    // Which of two or three numbers is greater (rebuilt in pass QV, engineer E6; TEKS 1.2E, 1.2F's place value half and 1.2D). The new idea: start at the
+    // biggest place, and stop at the first place that is not a tie; the ones only matter when every bigger place ties, past one hundred too. Until
+    // then this lesson stopped at 99 and taught the three signs as well, which have a lesson of their own now. A score kept with sticks shows why
+    // one more ten beats all the loose ones; the numbers are then lined up by place, the place that decides marked (kind compare, qve6Read).
     id: 'comparing-to-100',
     order: 8,
-    title: 'Bigger and smaller to 100',
-    tagline: 'Compare two numbers, and the signs',
+    title: 'Which number is greater?',
+    tagline: 'Start with the biggest place',
+    requires: ['tens-and-ones', 'writing-numbers'],
+    requiresWhy: 'Which number is greater? builds on Tens and ones, since a child must see the tens and the ones in a number to know which place to look at first.',
     lesson: {
-      // Full standard (pass KT): the tens decide first and the ones decide when the tens match; the words greater than, less
-      // than and equal to beside bigger and smaller (TEKS 1.2E, comparative language); the three signs, each said by which way
-      // it opens (1.2G and Common Core 1.NBT.B.3, which the old lesson showed and never taught); numbers in order from
-      // smallest to biggest and a number between two others (1.2F, ordering by place value). The number sign lines start
-      // with Look, so the voice never reads a sign aloud.
       prose: true,
-      paragraphs: ['To compare two numbers, look at the tens first. More tens means a bigger number. Fifty-two has five tens and thirty-eight has three tens, so fifty-two is bigger than thirty-eight. We also say fifty-two is **greater than** thirty-eight. When the tens match, the ones decide. Forty-seven and forty-three both have four tens, and seven is more than three, so forty-seven is greater than forty-three. The smaller number is the one with fewer tens, or fewer ones when the tens match. Forty-three is **less than** forty-seven.', 'Three signs show how two numbers compare. The greater than sign opens wide toward the bigger number, so 52 > 38 says fifty-two is greater than thirty-eight. The less than sign is the same sign the other way round, with its small point toward the smaller number, so 38 < 52 says thirty-eight is less than fifty-two. Two numbers that are the same use the **equal** sign, two short lines, so 40 = 40 says forty is equal to forty.', 'Numbers can be put in order from smallest to biggest the same way. Thirty-eight, forty-seven, fifty-two, because three tens comes before four tens, and four tens before five tens. A number can sit between two others. Forty-five is between forty and fifty, because it is bigger than forty and smaller than fifty.'],
-      keyIdea: 'Look at the tens first, and if the tens match, the ones decide. The greater than sign opens toward the bigger number.',
-      example: { kind: 'letters', text: '52 > 38', caption: 'Fifty-two is greater than thirty-eight. The sign opens wide toward the bigger number.' },
+      paragraphs: ['To compare two numbers, start with the biggest place. 52 has 5 tens and 38 has only 3, so 52 is **greater than** 38. The 8 ones do not help 38, because one more ten is worth more than all of them. When the tens are a tie, the ones place decides. 47 and 43 both have 4 tens, and 7 is more than 3, so 47 is greater than 43, and 43 is **less than** 47.', 'It works past one hundred too. 102 has a hundred and 98 does not, so 102 is greater than 98. 108 and 112 both have a hundred, so look at the tens next. 112 has 1 ten after its hundred and 108 has none, so 112 is greater.', 'You can put three numbers in order the same way. From least to greatest, 52, 38 and 47 go 38, 47, 52. The greatest number has the most tens, and the least number has the fewest.'],
+      keyIdea: 'Start with the biggest place, and stop at the first place that is not a tie. That place decides.',
+      example: { kind: 'compare', show: 'places.52.38.tens', caption: '52 has 5 tens, and 38 has only 3. The tens place decides, so 52 is greater than 38.' },
+      pictures: [{ serial: 'P488', alt: 'A boy with straight black hair and light tan skin in a red sweater tossing a beanbag toward a round basket on a lawn, a girl with a long blond braid and a purple T-shirt cheering beside him', step: 0 }],
       script: [
-        { say: 'To compare two numbers, look at the tens first. Here are 52 and 38. The number 52 has five tens, and 38 has three tens.', show: { kind: 'letters', text: '52 38' } },
-        { say: 'Five tens is more than three tens, so 52 is bigger than 38. We also say 52 is greater than 38.', show: { kind: 'pair', a: { kind: 'tens', count: 5 }, b: { kind: 'tens', count: 3 } } },
-        { say: 'When the tens match, the ones decide. 47 and 43 both have four tens, so look at the ones. Seven is more than three, so 47 is greater than 43.', show: { kind: 'pair', a: { kind: 'dots', count: 7 }, b: { kind: 'dots', count: 3 } } },
-        { say: 'The smaller number is the one with fewer tens, or fewer ones when the tens match. 43 is smaller than 47. We also say 43 is less than 47.', show: { kind: 'pair', a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 7 } } },
-        { say: 'Look at the sign between 52 and 38. This is the greater than sign. Its wide open side faces 52, the bigger number, and its small point faces 38, the smaller number.', show: { kind: 'letters', text: '52 > 38' } },
-        { say: 'Look at the sign between 38 and 52 now. The numbers swapped sides, so this is the less than sign. Its point faces 38, the smaller number, and its open side faces 52.', show: { kind: 'letters', text: '38 < 52' } },
-        { say: 'Look at the sign between 40 and 40. Two numbers that are the same use the equal sign, two short lines. 40 is equal to 40.', show: { kind: 'letters', text: '40 = 40' } },
-        { say: 'Numbers can be put in order from smallest to biggest the same way. 38, then 47, then 52. Three tens, then four tens, then five tens.', show: { kind: 'letters', text: '38 47 52' } },
-        { say: 'A number can sit between two others. 45 is between 40 and 50, because it is bigger than 40 and smaller than 50.', show: { kind: 'numberline', from: 40, to: 50, mark: 45 } },
+        { say: 'Takumi and Rowena toss beanbags, and they keep score with sticks. A bundle is ten points, and a loose stick is one point. This score is 23.', show: { kind: 'bundle', show: 'sticks.2.3' } },
+        { say: 'Takumi has 38 points, on the top. Rowena has 52, on the bottom. Which number is greater? Greater means more.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'sticks.3.8' }, b: { kind: 'bundle', show: 'sticks.5.2' } } },
+        { say: 'Look at the tens first. 52 has 5 tens, and 38 has only 3. So 52 is greater than 38.', show: { kind: 'compare', show: 'places.52.38.tens' } },
+        { say: 'But 38 has 8 loose ones, and 52 has just 2. Does that matter? No! One more bundle of ten is worth more than all 8 of those ones.', show: { kind: 'pair', stack: true, a: { kind: 'bundle', show: 'sticks.3.8' }, b: { kind: 'bundle', show: 'sticks.5.2' } } },
+        { say: 'What if the tens are a tie? 47 and 43 both have 4 tens, so the ones place decides. 7 is more than 3, so 47 is greater than 43.', show: { kind: 'compare', show: 'places.47.43.ones' } },
+        { say: 'You can say it the other way around too. 43 is less than 47. Less means not as many.', show: { kind: 'compare', show: 'places.43.47.ones' } },
+        { say: 'Here are 38, 52 and 47. Which number is the greatest? Find the most tens. 52 has 5 tens, so 52 is the greatest.', show: { kind: 'compare', show: 'places.38.52.47.tens' } },
+        { say: 'Which number is the least? Find the fewest tens. 38 has only 3 tens, and 47 and 52 have more, so 38 is the least.', show: { kind: 'compare', show: 'places.38.52.47.tens' } },
+        { say: 'Now go past one hundred. 102 has a hundred, and 98 does not. So 102 is greater than 98, even though 9 and 8 are big digits!', show: { kind: 'compare', show: 'places.102.98.hundreds' } },
+        { say: 'You want to compare 102 and 98. Which place decides? Start with the biggest place, and stop at the first one that is not a tie. Here the hundreds place decides.', show: { kind: 'compare', show: 'places.102.98.hundreds' } },
+        { say: 'Try 108 and 112. They both have a hundred, so that is a tie. 112 has 1 ten after its hundred, and 108 has none. The tens place decides, and 112 is greater.', show: { kind: 'compare', show: 'places.108.112.tens' } },
+        { say: 'Which number is less than 70? There are lots of them! 65 is less than 70, because it has fewer tens. But 71 is not less, because it has 7 tens and 1 more.', show: { kind: 'compare', show: 'places.70.65.71.none' } },
+        { say: 'Which list goes from least to greatest? The least number goes first, so it goes 38, 47, 52. From greatest to least, you turn it around, 52, 47, 38.', show: { kind: 'compare', show: 'places.38.47.52.tens' } },
+        { say: 'Takumi says 39 is greater than 41, because 9 is so big. Is that right? No! 41 has 4 tens, and 39 has only 3.', show: { kind: 'compare', show: 'places.39.41.tens' } },
+        { say: 'Takumi says 64 is greater than 61. Is that right? Yes! The tens are a tie, and 4 is more than 1.', show: { kind: 'compare', show: 'places.64.61.ones' } },
+        { say: 'Now you try with a grown-up. Each of you writes a secret number, up to 120. Turn them over together! Which number is greater, and which place decided?', show: { kind: 'compare', show: 'box.blank.box' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2E in part (use place value to compare whole numbers up to 120 using comparative language; this lesson teaches comparing numbers up to 99, and leaves out 100 to 120), 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches putting numbers up to 99 in order by place value, and leaves out open number lines and 100 to 120), 1.2G (represent the comparison of two numbers to 100 using the symbols >, <, or =) and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <).'],
-    generators: ['g1-bigger', 'g1-smaller', 'g1-between', 'ord-numbers-100', 'g1-more-less-same', 'g1-which-sign'],
+    sources: ['Aligned with Texas TEKS 1.2E (use place value to compare whole numbers up to 120 using comparative language), 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches order by place value, and leaves out open number lines, which Open number lines teaches) and 1.2D in part (generate a number that is greater than or less than a given whole number up to 120; this lesson has the child choose the number that is greater or less, and leaves out making one up, which its turn with a grown-up starts), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.B.3 in part (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <; this lesson leaves out the symbols, which Greater than and less than signs teaches).'],
+    generators: ['qve6-greatest', 'qve6-place', 'qve6-less', 'qve6-order', 'qve6-right'],
   },
   {
-    // Open number lines (pass LA, TEKS 1.2F).
-    id: 'open-number-lines',
+    // The signs > and < and = (new in pass QV, engineer E6; TEKS 1.2G). The new idea: the sign opens wide to the greater number, so when two numbers
+    // trade places the sign turns around, and both ways are true. Two dots by the wide end and one by the point show why, never a mouth that eats.
+    id: 'greater-and-less-signs',
     order: 9,
-    title: 'Open number lines',
-    tagline: 'Numbers in order along a line',
+    title: 'Greater than and less than signs',
+    tagline: 'The wide end opens to the greater number',
     requires: ['comparing-to-100'],
+    requiresWhy: 'Greater than and less than signs builds on Which number is greater?, since a child must know which number is greater before a sign can say so.',
     lesson: {
-      // Full standard from the start (pass LA, TEKS 1.2F open number lines; the place-value ordering is in Bigger and smaller to 100
-      // and is used again here): greater to the right and less to the left, an open line that shows only the numbers you need,
-      // counting the marks from a known number to find a dot, a number between two numbers, which of two is farther right,
-      // ordering three numbers by tens then ones, and counting on across a ten along the line.
       prose: true,
-      paragraphs: ['A **number line** is numbers in order along a line. Numbers get greater as you go to the right and less as you go to the left. An **open number line** is just a line, and you put on only the numbers you need. One might have forty at one end and fifty at the other, with nothing in between. Other number lines have a mark for every number. To find a number on one of those, start at a number you know and count the marks. Start at forty and count to the dot. Forty-one, forty-two, forty-three. The dot shows forty-three.', 'A number between two numbers sits between them on the line, so fifty-seven sits between fifty-six and fifty-eight. The number farther to the right is greater. Thirty-four sits to the left of forty-three, so thirty-four is less and forty-three is greater. To put numbers in order, look at the tens first. Thirty-seven has three tens, and seventy and seventy-three have seven tens, so thirty-seven comes first. Then look at the ones. Seventy has no ones and seventy-three has three, so seventy comes before seventy-three. On the number line the order is easy to see, thirty-seven, seventy, seventy-three, from left to right, least to greatest.', 'You can count on along the line and cross into the next ten. Start at ninety-seven and count on three. Ninety-eight, ninety-nine, one hundred.'],
-      keyIdea: 'On a number line, greater numbers are to the right and smaller numbers are to the left. Start at a number you know and count the marks to find any number.',
-      example: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 43 }], caption: 'A number line from forty to fifty, with a mark for every number. Count the marks from forty to the dot. Forty-one, forty-two, forty-three.' },
+      paragraphs: ['A sign can say which number is greater. In 52 > 38 the wide end opens toward 52, the greater number, and the small point is by 38. Read it from left to right, 52 **is greater than** 38.', 'When the numbers trade places, the sign turns around. 38 < 52 says 38 **is less than** 52. It is the same fact, said the other way around, so both are true. Two numbers that are the same use the **equal** sign, two lines that stay the same space apart, so 40 = 40 says 40 is equal to 40.', 'A sign can help you find a hidden number too. If 60 is less than the number in the box, the wide end opens toward the box, so the box needs a number greater than 60. 71 fits. 58 does not, and 60 does not, because 60 is equal to 60.'],
+      keyIdea: 'The wide end opens toward the greater number, and the small point is by the number that is less. Read it from left to right.',
+      example: { kind: 'compare', show: '52.gt.38.dots', caption: '52 is greater than 38. Two dots are by the wide end, one dot is by the point, and the wide end opens toward 52.' },
+      pictures: [{ serial: 'P489', alt: 'A boy with short curly red hair and light skin in a green shirt kneeling on a rug and laying two long yellow pencils in a sideways V, a stack of five blocks at its open side and one block at its point', step: 2 }],
       script: [
-        { say: 'A number line is numbers in order along a line. Numbers get greater as you go to the right and less as you go to the left.', show: { kind: 'openline', from: 0, to: 10, labels: [0, 5, 10], dots: [] } },
-        { say: 'An open number line is just a line. We put on only the numbers we need. Here are forty and fifty, one at each end, with nothing in between.', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [], bare: true } },
-        { say: 'This number line has a mark for every number. To find a number on it, start at a number you know and count the marks. Start at forty and count to the dot. Forty-one, forty-two, forty-three. The dot shows forty-three.', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 43 }] } },
-        { say: 'A number between two numbers sits between them on the line. Fifty-seven sits between fifty-six and fifty-eight.', show: { kind: 'openline', from: 50, to: 60, labels: [56, 57, 58], dots: [{ at: 57 }] } },
-        { say: 'The number farther to the right is greater. Thirty-four sits to the left of forty-three, so thirty-four is less and forty-three is greater.', show: { kind: 'openline', from: 30, to: 50, labels: [30, 40, 50], dots: [{ at: 34, name: '34' }, { at: 43, name: '43' }] } },
-        { say: 'To put numbers in order, look at the tens first. Thirty-seven has three tens, and seventy and seventy-three have seven tens, so thirty-seven comes first. Then look at the ones. Seventy has no ones and seventy-three has three, so seventy comes before seventy-three.', show: { kind: 'openline', from: 30, to: 80, labels: [30, 40, 50, 60, 70, 80], dots: [{ at: 37, name: '37' }, { at: 70, name: '70' }, { at: 73, name: '73' }] } },
-        { say: 'On the number line, the order is easy to see. Thirty-seven, seventy, seventy-three, from left to right, least to greatest.', show: { kind: 'openline', from: 30, to: 80, labels: [30, 40, 50, 60, 70, 80], dots: [{ at: 37, name: '37' }, { at: 70, name: '70' }, { at: 73, name: '73' }] } },
-        { say: 'You can count on along the line and cross into the next ten. Start at ninety-seven and count on three. Ninety-eight, ninety-nine, one hundred.', show: { kind: 'openline', from: 90, to: 110, labels: [90, 100, 110], dots: [{ at: 97, name: '97' }, { at: 100, name: '100' }] } },
+        { say: 'Roderick wants to write that 52 is greater than 38. That is a lot of words! There is a quicker way, with a sign.', show: { kind: 'compare', show: '52.blank.38' } },
+        { say: 'This sign means is greater than. Read it from left to right, just like words. 52 is greater than 38.', show: { kind: 'compare', show: '52.gt.38' } },
+        { say: 'Look at its shape. One end is wide open, and the other end is a small point. Two dots are by the wide end, and one dot is by the point. Two is more than one, so the wide end goes by the greater number.', show: { kind: 'compare', show: 'gt.dots' } },
+        { say: 'Which sign goes between 52 and 38? The one with its wide end open toward 52, because 52 is greater.', show: { kind: 'compare', show: '52.gt.38.dots' } },
+        { say: 'Now the numbers trade places, and 38 comes first. So the sign turns around too, and its wide end still opens toward 52.', show: { kind: 'compare', show: '38.lt.52.dots' } },
+        { say: 'This way around, the sign means is less than. Read it from left to right. 38 is less than 52.', show: { kind: 'compare', show: '38.lt.52' } },
+        { say: 'Look at both. The top one says 52 is greater than 38. The bottom one says the same thing, the other way around, 38 is less than 52. They are both true!', show: { kind: 'pair', stack: true, a: { kind: 'compare', show: '52.gt.38' }, b: { kind: 'compare', show: '38.lt.52' } } },
+        { say: 'What about 40 and 40? Neither number is greater, so no end is wide. The equal sign is two lines that stay the same space apart. 40 is equal to 40.', show: { kind: 'compare', show: '40.eq.40' } },
+        { say: 'Read this one from left to right. What does it say? 43 comes first, and the point is by 43. It says 43 is less than 47.', show: { kind: 'compare', show: '43.lt.47' } },
+        { say: 'Which one is true? The top one says 45 is greater than 49, but 45 has fewer ones. The bottom one says 64 is less than 71, and it is, because 64 has fewer tens. So the bottom one is true.', show: { kind: 'pair', stack: true, a: { kind: 'compare', show: '45.gt.49' }, b: { kind: 'compare', show: '64.lt.71' } } },
+        { say: 'A number is hiding in the box! Which number fits? The wide end opens toward the box, so it must be greater than 60. 71 fits, but 58 does not.', show: { kind: 'compare', show: '60.lt.box' } },
+        { say: 'Could 60 hide in that box? No, because 60 is not less than 60. They are the same, so they need the equal sign.', show: { kind: 'compare', show: '60.eq.60' } },
+        { say: 'Now the small point is by the box. So the number in the box must be less than 35. 29 fits, and so does 34.', show: { kind: 'compare', show: 'box.lt.35' } },
+        { say: 'Here is a slip to watch for. The sign is not an arrow! In the top one, Roderick points it at 24, so it says 19 is greater than 24. That is not true! In the bottom one, the wide end opens toward 24, and that is right.', show: { kind: 'pair', stack: true, a: { kind: 'compare', show: '19.gt.24' }, b: { kind: 'compare', show: '19.lt.24' } } },
+        { say: 'Now you try with a grown-up. Each of you writes a number, up to 100. Make the sign out of two pencils, and lay it between the numbers. Then trade places, and turn the sign around!', show: { kind: 'compare', show: 'box.blank.box' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS 1.2F in part (order whole numbers up to 120 using place value and open number lines; this lesson teaches putting three numbers up to 100 in order, and two numbers up to 120, on a number line, and leaves out putting three numbers past 100 in order) and 1.2D (generate a number that is greater than or less than a given whole number up to 120), and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <), which Bigger and smaller to 100 teaches with the symbols.'],
-    generators: ['ol1-dot', 'ol1-between', 'ol1-order', 'ol1-which-dot', 'ol1-right', 'ol1-farther-right', 'ol1-count-on', 'ol1-greater-of-two'],
+    sources: ['Aligned with Texas TEKS 1.2G (represent the comparison of two numbers to 100 using the symbols >, <, or =), 19 TAC §111.3, Adopted 2012, and Common Core 1.NBT.B.3 (compare two two-digit numbers based on meanings of the tens and ones digits, recording the results of comparisons with the symbols >, =, and <).'],
+    generators: ['qve6-sign', 'qve6-turned', 'qve6-read', 'qve6-true', 'qve6-fits'],
+  },
+  {
+    // Open number lines (pass LA; rebuilt in pass QV, engineer E6; TEKS 1.2F). An open line has no marks to count, so the old lesson's marks are gone.
+    // The new idea: a number's place on a bare line is a good guess by nearness, near this end, halfway, or near that end, and the same number sits
+    // in another place when the ends change. Every line is drawn bare (openline's bare), its dots at least a tenth of the line apart.
+    id: 'open-number-lines',
+    order: 10,
+    title: 'Open number lines',
+    tagline: 'Near one end, or halfway?',
+    requires: ['comparing-to-100'],
+    requiresWhy: 'Open number lines builds on Which number is greater?, since the greater number goes to the right, and a child must know which one that is.',
+    lesson: {
+      prose: true,
+      paragraphs: ['An **open number line** is just a line, and you put on only the numbers you need. Say 40 is at one end and 50 is at the other, with nothing in between. 45 is 5 steps from each end, so it goes halfway. 49 is just 1 step from 50, so it goes near 50, and 41 goes near 40.', 'Numbers get greater as you go to the right and less as you go to the left. To put 98, 105 and 120 on a line, find the least one first. 98 has no hundred, so it goes on the left, then 105, then 120.', 'A line can go from any number to any number. On a line from 40 to 50, the number 50 is at the end. On a line from 0 to 100, it is right in the middle.'],
+      keyIdea: 'Greater numbers go to the right. Ask how close a number is to each end, near this end, halfway, or near that end.',
+      example: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 41, name: '41' }, { at: 45, name: '45' }, { at: 49, name: '49' }], bare: true, caption: '41 goes near 40, 45 goes halfway, and 49 goes near 50.' },
+      pictures: [{ serial: 'P490', alt: 'A girl with straight dark hair cut at her chin and warm brown skin in a yellow raincoat clipping a blank white card near the end of a long string tied between two porch posts, another blank card already hanging at each end', step: 0 }],
+      script: [
+        { say: 'Minerva ties up a long string and hangs number cards on it. That is an open number line. It is just a line, and you put on only the numbers you need.', show: { kind: 'openline', from: 40, to: 50, labels: [], dots: [], bare: true } },
+        { say: 'First she hangs 40 at one end and 50 at the other. There is nothing in between, so there are no marks to count. You have to think!', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [], bare: true } },
+        { say: 'Where does 45 go? It is 5 steps from 40, and 5 steps from 50. That is halfway, so 45 goes right in the middle.', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 45, name: '45' }], bare: true } },
+        { say: 'Where does 49 go? It is far from 40, and just 1 step from 50. So 49 goes near 50.', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 49, name: '49' }], bare: true } },
+        { say: 'Which dot is 41? Dot A is near 40, dot B is in the middle, and dot C is near 50. 41 is just 1 step from 40, so dot A is 41.', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 41, name: 'A' }, { at: 45, name: 'B' }, { at: 49, name: 'C' }], bare: true } },
+        { say: 'About which number is at this dot? It is far from 40. It is near 50, but not on it. So it is about 48. A good guess is all you need.', show: { kind: 'openline', from: 40, to: 50, labels: [40, 50], dots: [{ at: 48 }], bare: true } },
+        { say: 'Numbers get greater as you go to the right, and less as you go to the left. 42 is to the left of 48, so 42 is less than 48.', show: { kind: 'openline', from: 40, to: 50, labels: [], dots: [{ at: 42, name: '42' }, { at: 48, name: '48' }], bare: true } },
+        { say: 'A line can go from any number to any number. This one goes from 0 to 100. Where does 50 go now? Not at the end this time. It goes right in the middle!', show: { kind: 'openline', from: 0, to: 100, labels: [0, 100], dots: [{ at: 50, name: '50' }], bare: true } },
+        { say: 'Put 105, 120 and 98 on a line. 98 has no hundred, so it is the least, and it goes on the left. 105 has no tens after its hundred, and 120 has 2. So 105 goes next, and 120 goes last.', show: { kind: 'openline', from: 94, to: 124, labels: [], dots: [{ at: 98, name: '98' }, { at: 105, name: '105' }, { at: 120, name: '120' }], bare: true } },
+        { say: 'Look at the spaces, too. From 98 to 105 is 7 steps. From 105 to 120 is 15 steps, so that space is wider.', show: { kind: 'openline', from: 94, to: 124, labels: [], dots: [{ at: 98, name: '98' }, { at: 105, name: '105' }, { at: 120, name: '120' }], bare: true } },
+        { say: 'Which line has 98, 105 and 120 in the right places? The top one puts 120 to the left of 105, but 120 is greater. The bottom one goes 98, 105, 120, so the bottom one is right.', show: { kind: 'pair', stack: true, a: { kind: 'openline', from: 94, to: 124, labels: [], dots: [{ at: 98, name: '98' }, { at: 105, name: '120' }, { at: 120, name: '105' }], bare: true }, b: { kind: 'openline', from: 94, to: 124, labels: [], dots: [{ at: 98, name: '98' }, { at: 105, name: '105' }, { at: 120, name: '120' }], bare: true } } },
+        { say: 'Which number goes between 105 and 112? It is greater than 105 and less than 112. 108 fits, and so does 110. But 103 is less than 105, so it goes to the left of both.', show: { kind: 'openline', from: 103, to: 114, labels: [], dots: [{ at: 105, name: '105' }, { at: 108, name: '?' }, { at: 112, name: '112' }], bare: true } },
+        { say: 'Here is a slip to watch for. Minerva wants to hang 52 in the middle of 50 and 60. But 52 is only 2 steps from 50, so it goes near 50. The number in the middle is 55.', show: { kind: 'openline', from: 50, to: 60, labels: [50, 60], dots: [{ at: 52, name: '52' }, { at: 55, name: '55' }], bare: true } },
+        { say: 'Now you try with a grown-up. Draw a long line, with 0 at one end and 20 at the other. Where does 10 go? Where does 19 go? Then make up a number that is less than 19, and put it on.', show: { kind: 'openline', from: 0, to: 20, labels: [0, 20], dots: [], bare: true } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2F (order whole numbers up to 120 using place value and open number lines) and 1.2D in part (generate a number that is greater than or less than a given whole number up to 120; this lesson has the child choose a number between two others, and leaves out making one up, which its turn with a grown-up asks for), 19 TAC §111.3, Adopted 2012.'],
+    generators: ['qve6-dot', 'qve6-about', 'qve6-lines', 'qve6-between', 'qve6-near'],
   },
   // Grade 1 equations and word problems (pass LB, earmark E7 part three (b)): the equal sign as the same as, with unknowns in
   // any of four terms, turn-around facts, three addends and ten made from two or three numbers (1.5E, 1.5F, 1.5G, 1.3C; Common
@@ -36681,9 +36732,6 @@ const nearNumbers = (rng, right, lo, hi, n = 4) => {
   while (out.length < n && guard++ < 60) { const c = Math.max(lo, Math.min(hi, right + pick(rng, [-10, -2, -1, 1, 2, 10]))); if (!out.includes(c)) out.push(c); }
   return shuffle(rng, out.map(String));
 };
-// The tens digit of a two-digit number as a word, for explanations that say why one number is bigger (pass KT).
-const TENS_WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
-const tensWord = (n) => TENS_WORD[Math.floor(n / 10)];
 Object.assign(GENERATORS, {
   // Subtracting undoes adding: The equal sign asks it since pass QV, until add-to-subtract (EARMARKS E123) is built on it.
   'g1-sub-undo': (rng) => {
@@ -36694,24 +36742,6 @@ Object.assign(GENERATORS, {
   // Ten less (pass KT, TEKS 1.5C and Common Core 1.NBT.C.5 name both ten more and ten less).
   // A multiple of ten plus a one-digit number (pass KT, TEKS 1.3A): the ten plus the ones fills in the ones.
   // The same number made another way (pass KT, TEKS 1.2B, in more than one way): one ten traded for ten ones.
-  'g1-bigger': (rng) => {
-    const a = randInt(rng, 10, 99); let b = randInt(rng, 10, 99); if (b === a) b = a === 99 ? 98 : a + 1;
-    const big = Math.max(a, b); const small = Math.min(a, b);
-    return { type: 'choice', story: null, prompt: 'Which number is bigger?', choices: shuffle(rng, [String(a), String(b)]), answer: String(big),
-      explain: Math.floor(a / 10) !== Math.floor(b / 10) ? `${big} has ${tensWord(big)} tens and ${small} has ${tensWord(small)}, so ${big} is bigger. More tens means a bigger number.` : `Both have ${tensWord(big)} tens, so the ones decide. ${big % 10} is more than ${small % 10}, so ${big} is bigger.`, visual: null, explainVisual: null };
-  },
-  'g1-smaller': (rng) => {
-    const a = randInt(rng, 10, 99); let b = randInt(rng, 10, 99); if (b === a) b = a === 99 ? 98 : a + 1;
-    const big = Math.max(a, b); const small = Math.min(a, b);
-    return { type: 'choice', story: null, prompt: 'Which number is smaller?', choices: shuffle(rng, [String(a), String(b)]), answer: String(small),
-      explain: Math.floor(a / 10) !== Math.floor(b / 10) ? `${small} has ${tensWord(small)} tens and ${big} has ${tensWord(big)}, so ${small} is smaller. Fewer tens means a smaller number.` : `Both have ${tensWord(big)} tens, so the ones decide. ${small % 10} is fewer than ${big % 10}, so ${small} is smaller.`, visual: null, explainVisual: null };
-  },
-  'g1-between': (rng) => {
-    const lo = randInt(rng, 10, 90); const hi = lo + randInt(rng, 4, 9); const mid = randInt(rng, lo + 1, hi - 1);
-    const out = mid + pick(rng, [-15, 15, hi - lo + 3]);
-    return { type: 'choice', story: null, prompt: `Which number is between ${lo} and ${hi}?`, choices: shuffle(rng, [...new Set([String(mid), String(Math.max(0, out)), String(hi + 1)])]), answer: String(mid),
-      explain: `${mid} is bigger than ${lo} and smaller than ${hi}, so it sits between them on the number line.`, visual: { kind: 'numberline', from: lo, to: hi, marks: [] }, explainVisual: null };
-  },
   'g1-order-three': (rng) => {
     const nums = []; let guard = 0;
     while (nums.length < 3 && guard++ < 40) { const n = randInt(rng, 10, 99); if (!nums.includes(n)) nums.push(n); }
@@ -36720,22 +36750,6 @@ Object.assign(GENERATORS, {
     const wrong1 = [...sorted].reverse().join(', '); const wrong2 = [sorted[1], sorted[0], sorted[2]].join(', ');
     return { type: 'choice', story: `${nums.join(', ')}.`, prompt: 'Which puts them in order, smallest first?', choices: shuffle(rng, [...new Set([right, wrong1, wrong2])]), answer: right,
       explain: `Smallest to biggest is ${right}, because fewer tens comes first, and when the tens match, fewer ones comes first.`, visual: null, explainVisual: null };
-  },
-  'g1-more-less-same': (rng) => {
-    const a = randInt(rng, 10, 99); const same = randInt(rng, 0, 2) === 0; const b = same ? a : Math.max(10, Math.min(99, a + pick(rng, [-20, -3, 3, 20])));
-    const answer = a > b ? 'Greater than' : a < b ? 'Less than' : 'Equal to';
-    const why = a === b ? `${a} and ${b} are the same number, so ${a} is equal to ${b}.` : Math.floor(a / 10) !== Math.floor(b / 10) ? `${a} has ${tensWord(a)} tens and ${b} has ${tensWord(b)}, so ${a} is ${answer.toLowerCase()} ${b}.` : `Both have ${tensWord(a)} tens, and ${a % 10} ones against ${b % 10} ones, so ${a} is ${answer.toLowerCase()} ${b}.`;
-    return { type: 'choice', story: `Compare ${a} with ${b}.`, prompt: `Is ${a} greater than, less than, or equal to ${b}?`, choices: ['Greater than', 'Less than', 'Equal to'], answer,
-      explain: why, visual: null, explainVisual: null };
-  },
-  // The sign between two numbers (pass KT, TEKS 1.2G and Common Core 1.NBT.B.3): the greater than sign opens toward the
-  // bigger number, the less than sign points at the smaller one, and the equal sign joins two numbers that are the same.
-  'g1-which-sign': (rng) => {
-    const a = randInt(rng, 10, 99); const same = randInt(rng, 0, 3) === 0; const b = same ? a : Math.max(10, Math.min(99, a + pick(rng, [-20, -4, -1, 1, 4, 20])));
-    const answer = a > b ? '>' : a < b ? '<' : '=';
-    const why = a === b ? `${a} and ${b} are the same number, so the equal sign goes between them.` : a > b ? `${a} is greater than ${b}, so the greater than sign goes between them, with its wide open side toward ${a}, the bigger number.` : `${a} is less than ${b}, so the less than sign goes between them, with its small point toward ${a}, the smaller number.`;
-    return { type: 'choice', story: `Here are ${a} and ${b}, with a space between them.`, prompt: `Which sign goes between ${a} and ${b}?`, choices: ['>', '<', '='], answer,
-      explain: why, visual: { kind: 'letters', text: `${a} __ ${b}` }, explainVisual: null };
   },
 });
 
@@ -42766,11 +42780,6 @@ function orderQuestion(rng, story, prompt, sequence, explain) {
   return { type: 'order', story, prompt, items, choices: items, answer: sequence.join(' | '), explain, visual: null, explainVisual: null };
 }
 Object.assign(GENERATORS, {
-  'ord-numbers-100': (rng) => {
-    const nums = []; while (nums.length < 4) { const n = randInt(rng, 10, 99); if (!nums.includes(n)) nums.push(n); }
-    const sorted = [...nums].sort((a, b) => a - b).map(String);
-    return orderQuestion(rng, null, 'Tap the numbers from smallest to biggest.', sorted, `Look at the tens first, then the ones. ${sorted.join(', ')}.`);
-  },
   'ord-life-cycle': (rng) => {
     const name = pick(rng, Object.keys(STAGES)); const stages = STAGES[name];
     return orderQuestion(rng, `The life cycle of a ${name}.`, 'Tap the stages in order, from first to last.', stages, `A ${name} goes ${stages.join(', then ')}.`);
@@ -60544,47 +60553,6 @@ Object.assign(GENERATORS, {
   // The choices are shuffled since pass MM: each list ran in order with its answer in the middle, every time.
 });
 
-// Open number lines (pass LA, TEKS 1.2F). A line from a ten to the next ten has a mark for every number.
-const tensBelow = (n) => Math.floor(n / 10) * 10;
-const orderWhy = (a, b, c) => { const [x, y, z] = [a, b, c].sort((p, q) => p - q); return `Look at the tens first, then the ones. ${x} is the least, then ${y}, and ${z} is the greatest. From left to right on the number line, ${x}, ${y}, ${z}.`; };
-Object.assign(GENERATORS, {
-  'ol1-dot': (rng) => {
-    const t = 10 * randInt(rng, 1, 11); const k = randInt(rng, 1, 9);
-    return { type: 'choice', story: null, prompt: `Start at ${t} and count the marks. Which number does the dot show?`, choices: near1(rng, t + k, t, t + 10, 3, 2), answer: String(t + k), explain: `Start at ${t} and count ${countWords(k)} ${k === 1 ? 'mark' : 'marks'} to the dot. The dot shows ${t + k}.`, visual: { kind: 'openline', from: t, to: t + 10, labels: [t, t + 10], dots: [{ at: t + k }] }, explainVisual: null };
-  },
-  'ol1-between': (rng) => {
-    const n = randInt(rng, 11, 119); const t = tensBelow(n - 1);
-    return { type: 'choice', story: null, prompt: `Which number is between ${n - 1} and ${n + 1} on the number line?`, choices: near1(rng, n, 1, 120, 3, 2), answer: String(n), explain: `${n} sits between ${n - 1} and ${n + 1}. It comes right after ${n - 1} and right before ${n + 1}.`, visual: { kind: 'openline', from: t, to: t + 10 >= n + 1 ? t + 10 : t + 20, labels: [n - 1, n + 1], dots: [{ at: n }] }, explainVisual: null };
-  },
-  'ol1-order': (rng) => {
-    const nums = []; while (nums.length < 3) { const v = randInt(rng, 10, 99); if (!nums.includes(v)) nums.push(v); }
-    const sorted = [...nums].sort((a, b) => a - b); const t = tensBelow(sorted[0]); const top = tensBelow(sorted[2]) + 10;
-    const list = (arr) => arr.join(', '); const wrong1 = list([sorted[2], sorted[1], sorted[0]]); const wrong2 = list([sorted[0], sorted[2], sorted[1]]);
-    return { type: 'choice', story: `The numbers are ${nums[0]}, ${nums[1]} and ${nums[2]}.`, prompt: 'Which list puts them in order from least to greatest?', choices: shuffle(rng, [list(sorted), wrong1, wrong2]), answer: list(sorted), explain: orderWhy(...nums), visual: { kind: 'openline', from: t, to: top, labels: Array.from({ length: (top - t) / 10 + 1 }, (_, i) => t + i * 10), dots: nums.map((v) => ({ at: v, name: String(v) })) }, explainVisual: null };
-  },
-  'ol1-which-dot': (rng) => {
-    const t = 10 * randInt(rng, 1, 11); const ks = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3).sort((a, b) => a - b); const names = ['A', 'B', 'C']; const i = randInt(rng, 0, 2);
-    return { type: 'choice', story: null, prompt: `Which dot shows ${t + ks[i]}?`, choices: names, answer: names[i], explain: `Dot ${names[i]} sits ${countWords(ks[i])} ${ks[i] === 1 ? 'mark' : 'marks'} after ${t}, so it shows ${t + ks[i]}.`, visual: { kind: 'openline', from: t, to: t + 10, labels: [t, t + 10], dots: ks.map((k, j) => ({ at: t + k, name: names[j] })) }, explainVisual: null };
-  },
-  'ol1-right': (rng) => (rng() < 0.5
-    ? { type: 'choice', story: null, prompt: 'On a number line, where are the greater numbers?', choices: shuffle(rng, ['To the right', 'To the left', 'In the middle']), answer: 'To the right', explain: 'Numbers get greater as you go to the right along a number line, and less as you go to the left.', visual: { kind: 'openline', from: 0, to: 10, labels: [0, 5, 10], dots: [] }, explainVisual: null }
-    : { type: 'choice', story: null, prompt: 'On a number line, where are the smaller numbers?', choices: shuffle(rng, ['To the right', 'To the left', 'In the middle']), answer: 'To the left', explain: 'Numbers get less as you go to the left along a number line, and greater as you go to the right.', visual: { kind: 'openline', from: 0, to: 10, labels: [0, 5, 10], dots: [] }, explainVisual: null }),
-  'ol1-farther-right': (rng) => {
-    const a = randInt(rng, 10, 109); let b = randInt(rng, 10, 109); if (b === a) b = a + 5; const lo = Math.min(a, b); const hi = Math.max(a, b); const t = tensBelow(lo); const top = tensBelow(hi) + 10;
-    return { type: 'choice', story: null, prompt: `Which number is farther to the right on the number line, ${a} or ${b}?`, choices: [String(a), String(b)], answer: String(hi), explain: `${hi} is farther to the right, so it is greater. ${lo} is to the left, so it is less.`, visual: { kind: 'openline', from: t, to: top, labels: Array.from({ length: (top - t) / 10 + 1 }, (_, i) => t + i * 10), dots: [{ at: a, name: String(a) }, { at: b, name: String(b) }] }, explainVisual: null };
-  },
-  'ol1-count-on': (rng) => {
-    const n = randInt(rng, 11, 115); const k = randInt(rng, 2, 4); const t = tensBelow(n); const top = tensBelow(n + k) + 10;
-    const steps = Array.from({ length: k }, (_, i) => n + i + 1).join(', ');
-    return { type: 'choice', story: null, prompt: `Start at ${n} and count on ${countWords(k)} along the number line. Where do you land?`, choices: near1(rng, n + k, 1, 120, 3, 2), answer: String(n + k), explain: `Start at ${n} and count on, ${steps}. You land on ${n + k}.${n % 10 + k > 9 ? ' You crossed into the next ten.' : ''}`, visual: { kind: 'openline', from: t, to: top, labels: Array.from({ length: (top - t) / 10 + 1 }, (_, i) => t + i * 10), dots: [{ at: n, name: String(n) }] }, explainVisual: null };
-  },
-  'ol1-greater-of-two': (rng) => {
-    const a = randInt(rng, 10, 118); const b = a + randInt(rng, 1, 30 > 120 - a ? 120 - a : 30); const t = tensBelow(a); const top = Math.min(120, tensBelow(b) + 10);
-    // The choices are shuffled since pass MM: the greater number was always the second button.
-    return { type: 'choice', story: `${a} is to the left of ${b} on the number line.`, prompt: 'Which number is greater?', choices: shuffle(rng, [String(a), String(b)]), answer: String(b), explain: `${b} is to the right of ${a}, and the number farther to the right is greater.`, visual: { kind: 'openline', from: t, to: top, labels: Array.from({ length: (top - t) / 10 + 1 }, (_, i) => t + i * 10), dots: [{ at: a, name: String(a) }, { at: b, name: String(b) }] }, explainVisual: null };
-  },
-});
-
 // -----------------------------------------------------------------------------------------------------------------
 // Grade 1 equations and word problems (pass LB, earmark E7 part three (b)). In plain terms: the equal sign means the same as,
 // so a sum can sit on either side and a number can be missing from any place; a story becomes a number sentence and a number
@@ -61574,6 +61542,148 @@ Object.assign(GENERATORS, {
       explain: `Ten ${way} than ${n} is ${a}${yes ? ', so Isadora is right' : `, not ${said}`}.`, visual: null, explainVisual: qve5On([n, a].sort((p, r) => p - r)),
       whyNot: yes ? { No: { name: 'No', why: `would mean ${said} is not ten ${way} than ${n}, and it is.` } } : { Yes: { name: 'Yes', why: `would mean ${said} is ten ${way} than ${n}, and it is not.` } }, alsoRight: [], aboutWords: qve5TenKey(n, a) };
   },
+});
+
+// Which number is greater, the signs, and open number lines (pass QV, engineer E6; TEKS 1.2D to 1.2G). In plain terms: these banks deal the
+// questions of the three lessons, and the two readers below say what their pictures hold, so the screen, the voice and the tests agree.
+// A picture of a comparison (kind compare, or a tile compare:), by its look:
+//   gt  lt  eq          the sign alone; gt.dots: two dots by its wide end and one by its point.
+//   52.gt.38            two numbers with a sign between them; blank for no sign yet, box for a hidden number, .dots for the dots again.
+//   places.52.38.tens   two or three numbers lined up, one place under another, with the place that decides marked (none marks nothing).
+const QVE6_SAYS = { gt: 'greater than', lt: 'less than', eq: 'equal to' };
+export function qve6Read(show) {
+  const t = String(show || ''); let m;
+  if ((m = /^(gt|lt|eq)(\.dots)?$/.exec(t))) return m[1] === 'eq' && m[2] ? null : { look: 'sign', op: m[1], dots: !!m[2] };
+  if ((m = /^(\d{1,3}|box)\.(gt|lt|eq|blank)\.(\d{1,3}|box)(\.dots)?$/.exec(t))) { const [a, b] = [m[1], m[3]].map((x) => (x === 'box' ? null : Number(x)));
+    if ([a, b].some((x) => x !== null && (x < 1 || x > 120)) || (m[4] && !['gt', 'lt'].includes(m[2])) || (a === null && b === null && m[2] !== 'blank')) return null; return { look: 'row', a, b, op: m[2], dots: !!m[4] }; }
+  if ((m = /^places((?:\.\d{2,3}){2,3})\.(hundreds|tens|ones|none)$/.exec(t))) { const nums = m[1].slice(1).split('.').map(Number); return nums.every((n) => n >= 10 && n <= 120) && !(m[2] === 'hundreds' && nums.every((n) => n < 100)) ? { look: 'places', nums, lit: m[2] } : null; }
+  return null; }
+// Where everything in that picture stands. A sign is its wide end's two tips and its point; the dots stand just outside them.
+export function qve6Scene(show) { const r = qve6Read(show); if (!r) return null; const out = { w: 280, h: 76, texts: [], boxes: [], signs: [], dots: [], lit: null, heads: [], blanks: [] };
+  const sign = (op, x, y, k) => { if (op === 'eq') { out.signs.push({ op, d: `M${x - 20 * k} ${y - 9 * k} L${x + 20 * k} ${y - 9 * k} M${x - 20 * k} ${y + 9 * k} L${x + 20 * k} ${y + 9 * k}` }); return; }
+    const s = op === 'gt' ? 1 : -1; out.signs.push({ op, wide: x - 20 * k * s, point: x + 20 * k * s, d: `M${x - 20 * k * s} ${y - 18 * k} L${x + 20 * k * s} ${y} L${x - 20 * k * s} ${y + 18 * k}` });
+    if (r.dots) { const far = 33 * k; for (const dy of [-11 * k, 11 * k]) out.dots.push({ x: x - far * s, y: y + dy, r: 5.5 * k }); out.dots.push({ x: x + far * s, y, r: 5.5 * k }); } };
+  if (r.look === 'sign') { out.w = r.dots ? 150 : 84; out.h = r.dots ? 88 : 70; sign(r.op, out.w / 2, out.h / 2, r.dots ? 1.7 : 1.25); return out; }
+  if (r.look === 'row') { for (const [n, x] of [[r.a, 52], [r.b, 228]]) if (n === null) out.boxes.push({ x: x - 31, y: 10, w: 62, h: 56 }); else out.texts.push({ x, y: 55, size: 48, text: String(n) });
+    if (r.op === 'blank') out.blanks.push({ x1: 120, y1: 56, x2: 160, y2: 56 }); else sign(r.op, 140, 38, 1); return out; }
+  const cols = r.nums.some((n) => n >= 100) ? ['hundreds', 'tens', 'ones'] : ['tens', 'ones']; const X = (c) => 44 + cols.indexOf(c) * 62; out.w = 26 + cols.length * 62; out.h = 50 + r.nums.length * 54;
+  for (const c of cols) out.heads.push({ place: c, x: X(c), y: 24 });
+  r.nums.forEach((n, i) => { const d = String(n); [...d].forEach((t, k) => out.texts.push({ x: X(['hundreds', 'tens', 'ones'][3 - d.length + k]), y: 92 + i * 54, size: 48, text: t, place: ['hundreds', 'tens', 'ones'][3 - d.length + k], of: n })); });
+  if (r.lit !== 'none') out.lit = { x: X(r.lit) - 27, y: 3, w: 54, h: out.h - 6, place: r.lit }; return out; }
+// An open number line on a tile (openline:94.124.98-98.105-120.120-105): where it starts and stops, then each dot with the number hung on it.
+export function qve6Line(choice) { const m = /^openline:(\d{1,3})\.(\d{1,3})((?:\.\d{1,3}-\d{1,3}){1,4})$/.exec(String(choice)); if (!m) return null; const [from, to] = [Number(m[1]), Number(m[2])];
+  const dots = m[3].slice(1).split('.').map((x) => { const [at, name] = x.split('-'); return { at: Number(at), name }; }); return from < to && dots.every((d) => d.at >= from && d.at <= to) ? { kind: 'openline', from, to, labels: [], dots, bare: true } : null; }
+// Either picture in words, for a screen reader and for More Info.
+export function qve6Said(choice) { const line = qve6Line(choice); if (line) return `a number line with ${line.dots.map((d) => d.name).join(', then ')}, from left to right`; const m = /^compare:(.+)$/.exec(String(choice)); const r = m && qve6Read(m[1]); if (!r) return null;
+  if (r.look === 'sign') return `the ${r.op === 'eq' ? 'equal' : QVE6_SAYS[r.op]} sign`; if (r.look === 'places') return `the numbers ${r.nums.join(' and ')}, lined up${r.lit === 'none' ? '' : ` with the ${r.lit} place marked`}`;
+  const n = (x) => (x === null ? 'a hidden number' : String(x)); return r.op === 'blank' ? `${n(r.a)} and ${n(r.b)}, with a space between them` : `${n(r.a)} is ${QVE6_SAYS[r.op]} ${n(r.b)}`; }
+// Helpers. A number's tens after its hundred and its ones; the place that decides two numbers; and a number's tens in words.
+const qve6Tens = (n) => Math.floor((n % 100) / 10); const qve6Ones = (n) => n % 10; const qve6Lead = (n) => Math.floor(n / 10);
+const qve6Place = (a, b) => ((a >= 100) !== (b >= 100) ? 'hundreds' : qve6Lead(a) !== qve6Lead(b) ? 'tens' : 'ones');
+const qve6Have = (n) => qve1Many(qve6Tens(n), 'ten');
+// Why x is greater or less than y, in words that hold for both: it has a hundred or it does not, more tens or fewer, more ones or fewer.
+const qve6Why = (x, y) => { const p = qve6Place(x, y); return p === 'hundreds' ? (x > y ? 'has a hundred' : 'does not have a hundred') : `has ${x > y ? 'more' : 'fewer'} ${p}`; };
+// Why a is greater than b, in a whole sentence.
+const qve6Full = (a, b) => { const p = qve6Place(a, b); if (p === 'hundreds') return `${a} has a hundred, and ${b} does not.`; const both = a >= 100 ? 'Both have a hundred' : '';
+  if (p === 'tens') return both ? `${both}, but ${a} has ${qve6Have(a)} after it, and ${b} has ${qve6Tens(b) ? `only ${qve6Tens(b)}` : 'none'}.` : `${a} has ${qve6Have(a)}, and ${b} has only ${qve6Tens(b)}.`;
+  return `The tens are a tie, but ${a} has ${qve1Many(qve6Ones(a), 'one')}, and ${b} has ${qve6Ones(b) ? `only ${qve6Ones(b)}` : 'none'}.`; };
+const qve6Lined = (nums, lit) => ({ kind: 'compare', show: `places.${nums.join('.')}.${lit}` });
+// Two numbers that differ, up to a top: one ten or more apart with the smaller one's ones the bigger (the trap), or the same tens, or one past a hundred.
+const qve6Two = (rng, top) => { const roll = rng();
+  if (roll < 0.3) { const t = randInt(rng, 2, top > 100 ? 11 : 9); const [x, y] = shuffle(rng, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 2); return [t * 10 + Math.max(x, y), t * 10 + Math.min(x, y)]; }
+  if (roll < 0.45) return [top > 100 ? randInt(rng, 100, 112) : 100, randInt(rng, 76, 99)];
+  for (;;) { const b = randInt(rng, 13, top - 8); const a = b + randInt(rng, 2, 38); if (a <= top && (a >= 100) === (b >= 100) && qve6Lead(a) > qve6Lead(b) && (qve6Ones(b) > qve6Ones(a) || rng() < 0.12)) return [a, b]; } };
+// Three numbers, least first. Tens that all differ, two that tie, or some past one hundred; most times the ones alone would put them wrong.
+const qve6Three = (rng) => { const roll = rng();
+  for (;;) { const n = [0, 1, 2].map(() => (roll < 0.35 ? randInt(rng, 100, 120) : randInt(rng, 21, 99))); if (roll < 0.35 && rng() < 0.75) n[0] = randInt(rng, 78, 99); if (roll < 0.35 && rng() < 0.4) n[1] = randInt(rng, 78, 99);
+    if (roll > 0.65) { n[1] = qve6Lead(n[0]) * 10 + randInt(rng, 0, 9); n[2] = Math.min(99, Math.max(21, n[0] + pick(rng, [-1, 1]) * randInt(rng, 9, 38))); }
+    n.sort((a, b) => a - b); if (new Set(n).size < 3) continue; const o = n.map(qve6Ones); if ((o[2] === Math.max(...o) || o[0] === Math.min(...o)) && rng() < 0.8) continue; return n; } };
+// Numbers for a box or for "less than 70": the right one, on the side asked for, and wrong ones, the number itself among them.
+const qve6Side = (rng, n, up, top) => { const o = qve6Ones(n); const all = Array.from({ length: top - 10 }, (_, i) => i + 11).filter((x) => Math.abs(x - n) <= 38); const on = (side, how) => all.filter((x) => (side ? x > n : x < n) && (how === 'tie' ? qve6Place(x, n) === 'ones' : qve6Place(x, n) !== 'ones' && (side ? qve6Ones(x) < o : qve6Ones(x) > o)));
+  const one = (side) => { const ways = shuffle(rng, ['tie', 'trap', 'trap']).map((h) => on(side, h)).filter((l) => l.length); return pick(rng, ways[0]); };
+  const right = one(up); const wrong = new Set(); if (rng() < 0.5) wrong.add(n); while (wrong.size < 2) wrong.add(one(!up)); return { right, wrong: [...wrong] }; };
+const qve6Yes = (rng, yes, no, why) => ({ choices: yesNo(rng), answer: yes ? 'Yes' : 'No', whyNot: yes ? { No: { name: 'No', why: no } } : { Yes: { name: 'Yes', why } }, alsoRight: [] });
+Object.assign(GENERATORS, {
+  // The greatest or the least of three. A child who looks at the ones first is mostly wrong; each reason says which place let the number down.
+  'qve6-greatest': (rng) => { const n = qve6Three(rng); const up = rng() < 0.5; const a = up ? n[2] : n[0]; const near = n[1]; const p = qve6Place(a, near); const word = up ? 'greatest' : 'least'; const m = up ? 'more' : 'fewer';
+    const note = (c) => { const w = Number(c); const q = qve6Place(w, a); return { name: c, why: q === 'hundreds' ? (up ? 'has no hundred, and another number here has one.' : 'has a hundred, and another number here has none.') : q === 'tens' ? (w >= 100 ? `has a hundred, but another number here has ${up ? 'more' : 'fewer'} tens after it.` : `has ${qve6Have(w)}, and another number here has ${m}.`) : `ties in the tens, but another number here has ${m} ones.` }; };
+    const why = p === 'hundreds' ? (up ? `${a} is the only one with a hundred` : `${a} is the only one with no hundred`) : p === 'tens' ? (a >= 100 ? `${a} has ${up ? 'a hundred and the most tens after it' : 'the fewest tens after its hundred'}` : `${a} has ${qve6Have(a)}, the ${up ? 'most' : 'fewest'} tens`) : `${a} and ${near} tie in the tens, but ${a} has ${m} ones`;
+    return qq4Ask(rng, { prompt: `Which number is the ${word}?`, answer: String(a), others: n.filter((x) => x !== a).map(String), about: [`cg ${a}`], explain: `${why}, so ${a} is the ${word}.`, explainVisual: qve6Lined(n, p), note }); },
+  // Which place decides? The hundreds, the tens or the ones, a third each: start with the biggest place and stop at the first that is not a tie.
+  'qve6-place': (rng) => { const p = pick(rng, ['hundreds', 'tens', 'ones']); let a; let b; do { [a, b] = qve6Two(rng, 120); } while (qve6Place(a, b) !== p); const two = shuffle(rng, [a, b]); const say = (x) => `The ${x} place`;
+    const note = (c) => ({ name: c, why: c === say('ones') ? 'cannot decide yet. Look at the bigger places first.' : c === say('hundreds') ? (b >= 100 ? 'is a tie, because both numbers have a hundred.' : 'cannot decide, because neither number has a hundred.') : p === 'hundreds' ? 'cannot decide yet. Only one of these numbers has a hundred.' : `is a tie, because both numbers have ${a >= 100 && !qve6Tens(a) ? 'a zero there' : a >= 100 ? `a ${qve6Tens(a)} there` : qve6Have(a)}.` });
+    return qq4Ask(rng, { story: `You want to compare ${two[0]} and ${two[1]}.`, prompt: 'Which place decides?', answer: say(p), others: ['hundreds', 'tens', 'ones'].filter((x) => x !== p).map(say), about: [`cp ${a} ${b}`], explain: `${qve6Full(a, b)} So the ${p} place decides, and ${a} is greater.`, explainVisual: qve6Lined(two, p), note }); },
+  // A number greater or less than another, one right among three (1.2D).
+  'qve6-less': (rng) => { const up = rng() < 0.5; const n = randInt(rng, 2, 11) * 10 + randInt(rng, 2, 7); const { right, wrong } = qve6Side(rng, n, up, 120); const word = up ? 'greater' : 'less';
+    const note = (c) => { const w = Number(c); return { name: c, why: w === n ? `is ${n} itself, and a number is never ${word} than itself.` : `${qve6Why(w, n)}${qve6Place(w, n) === 'ones' ? ', and the tens are a tie' : ''}, so it is ${up ? 'less' : 'greater'} than ${n}.` }; };
+    const [hi, lo] = up ? [right, n] : [n, right];
+    return qq4Ask(rng, { prompt: `Which number is ${word} than ${n}?`, answer: String(right), others: wrong.map(String), about: [`cl ${n}`], explain: `${qve6Full(hi, lo)} So ${right} is ${word} than ${n}.`, explainVisual: qve6Lined([n, right], qve6Place(n, right)), note }); },
+  // Three numbers in order, up or down. A wrong list runs the other way, goes by the ones, or has two numbers that should trade places.
+  'qve6-order': (rng) => { const n = qve6Three(rng); const up = rng() < 0.5; const right = up ? n : [...n].reverse(); const [x, y, z] = right; const key = (l) => l.join(', '); const ones = [...right].sort((p, q) => (up ? 1 : -1) * (qve6Ones(p) - qve6Ones(q)));
+    const pool = [...new Map([[z, y, x], ones, [y, x, z], [x, z, y], [y, z, x]].map((l) => [key(l), l])).values()].filter((l) => key(l) !== key(right)); const wrong = shuffle(rng, pool).slice(0, 2);
+    const note = (c) => { const l = c.split(', ').map(Number); if (key(l) === key([z, y, x])) return { name: c, why: `goes from ${up ? 'greatest to least' : 'least to greatest'}.` }; const k = (up ? l[0] > l[1] : l[0] < l[1]) ? 0 : 1; const [f, s] = [l[k], l[k + 1]]; return { name: c, why: `puts ${f} before ${s}, but ${s} ${qve6Why(s, f)}.` }; };
+    const said = shuffle(rng, n);
+    return qq4Ask(rng, { story: `The numbers are ${said[0]}, ${said[1]} and ${said[2]}.`, prompt: `Which list goes from ${up ? 'least to greatest' : 'greatest to least'}?`, answer: key(right), others: wrong.map(key), about: [`co ${key(n)}`], explain: `${n[0]} is the least, and ${n[2]} is the greatest. So the list goes ${key(right)}.`, explainVisual: qve6Lined(right, 'none'), note }); },
+  // Is he right? Half are. Which number comes first, and greater or less, are dealt evenly on both sides, so no word tells.
+  'qve6-right': (rng) => { const [hi, lo] = qve6Two(rng, 120); const [a, b] = rng() < 0.5 ? [hi, lo] : [lo, hi]; const more = rng() < 0.5; const yes = (a > b) === more; const word = more ? 'greater' : 'less';
+    return { type: 'choice', story: `Takumi says ${a} is ${word} than ${b}.`, prompt: 'Is that right?', ...qve6Yes(rng, yes, `would mean ${a} is not ${word} than ${b}, but ${a} ${qve6Why(a, b)}.`, `would mean ${a} is ${word} than ${b}, but ${a} ${qve6Why(a, b)}.`),
+      explain: `${qve6Full(hi, lo)} So ${a} is ${a > b ? 'greater' : 'less'} than ${b}${yes ? ', and Takumi is right' : `, not ${word}`}.`, visual: null, explainVisual: qve6Lined([a, b], qve6Place(a, b)), aboutWords: [`cp ${hi} ${lo}`] }; },
+  // Which sign goes between them? The three signs side by side, two numbers up to 100 with a space between them; the same number one time in four.
+  'qve6-sign': (rng) => { const [hi, lo] = qve6Two(rng, 100); const op = rng() < 0.25 ? 'eq' : rng() < 0.5 ? 'gt' : 'lt'; const [a, b] = op === 'eq' ? [lo, lo] : op === 'gt' ? [hi, lo] : [lo, hi];
+    const note = (c) => { const s = c.slice(8); return { name: 'This sign', why: s === 'eq' ? `means the two numbers are the same, but ${a} and ${b} are different.` : op === 'eq' ? 'has a wide end, but neither number is greater here.' : `opens toward ${lo}, and ${lo} is the number that is less.` }; };
+    return qq4Ask(rng, { prompt: `Which sign goes between ${a} and ${b}?`, visual: { kind: 'compare', show: `${a}.blank.${b}` }, answer: `compare:${op}`, others: ['gt', 'lt', 'eq'].filter((x) => x !== op).map((x) => `compare:${x}`), about: [`cs ${hi} ${lo}`], sideBySide: true,
+      explain: op === 'eq' ? `${a} and ${b} are the same number, so the equal sign goes between them.` : `${qve6Full(hi, lo)} So the wide end opens toward ${hi}.`, explainVisual: { kind: 'compare', show: `${a}.${op}.${b}` }, note }); },
+  // The same thing the other way around: the numbers trade places and the sign turns. The slips turn only one of the two.
+  'qve6-turned': (rng) => { const [hi, lo] = qve6Two(rng, 100); const gt = rng() < 0.5; const [a, b] = gt ? [hi, lo] : [lo, hi]; const [op, turned] = gt ? ['gt', 'lt'] : ['lt', 'gt']; const t = (x, o, y) => `compare:${x}.${o}.${y}`;
+    const note = (c) => ({ name: 'This one', why: c === t(b, op, a) ? `trades the numbers but not the sign. It says ${b} is ${QVE6_SAYS[op]} ${a}.` : `turns the sign but does not trade the numbers. It says ${a} is ${QVE6_SAYS[turned]} ${b}.` });
+    return qq4Ask(rng, { story: 'This one is true.', prompt: 'Which one says the same thing, the other way around?', visual: { kind: 'compare', show: `${a}.${op}.${b}` }, answer: t(b, turned, a), others: [t(b, op, a), t(a, turned, b)], about: [`cs ${hi} ${lo}`],
+      explain: `The numbers trade places, and the sign turns around. If ${a} is ${QVE6_SAYS[op]} ${b}, then ${b} is ${QVE6_SAYS[turned]} ${a}.`, note }); },
+  // Read it from left to right. The slips read the sign the wrong way, or start at the right.
+  'qve6-read': (rng) => { const [hi, lo] = qve6Two(rng, 100); const op = rng() < 0.2 ? 'eq' : rng() < 0.5 ? 'gt' : 'lt'; const [a, b] = op === 'eq' ? [lo, lo] : op === 'gt' ? [hi, lo] : [lo, hi]; const say = (x, o, y) => `${x} is ${QVE6_SAYS[o]} ${y}`; const turned = op === 'gt' ? 'lt' : 'gt';
+    const others = op === 'eq' ? [say(a, 'gt', b), say(a, 'lt', b)] : [say(a, turned, b), say(b, turned, a)];
+    const note = (c) => ({ name: `Saying ${c}`, why: op === 'eq' ? 'needs a sign with a wide end, and this one has none.' : c === say(b, turned, a) ? 'starts at the right, and we read from the left.' : 'needs the sign turned the other way around.' });
+    return qq4Ask(rng, { story: 'Read this one from left to right.', prompt: 'What does it say?', visual: { kind: 'compare', show: `${a}.${op}.${b}` }, answer: say(a, op, b), others, about: [`cs ${hi} ${lo}`],
+      explain: op === 'eq' ? `This is the equal sign, so it says ${say(a, op, b)}.` : `${a} comes first, and the ${op === 'gt' ? 'wide end' : 'small point'} is by ${a}. So it says ${say(a, op, b)}.`, note }); },
+  // Which one is true? Three pairs of numbers, each with a sign, and one of them true. Any sign can be the true one or a false one.
+  'qve6-true': (rng) => { const at = randInt(rng, 0, 2); const rows = []; let last = null;
+    while (rows.length < 3) { const [hi, lo] = qve6Two(rng, 100); const op = pick(rng, ['gt', 'lt', 'eq']); const good = rows.length === 0; const twin = (x) => qve6Ones(x) * 10 + qve6Tens(x);
+      let [a, b] = op === 'eq' ? (good ? [lo, lo] : shuffle(rng, rng() < 0.5 && twin(lo) > 10 && twin(lo) !== lo && lo < 100 ? [lo, twin(lo)] : [hi, lo])) : (op === 'gt') === good ? [hi, lo] : [lo, hi]; if (rows.some((r) => r.includes(a) || r.includes(b))) continue; rows.push([a, op, b]); if (good) last = [a, op, b]; }
+    const tile = ([a, o, b]) => `compare:${a}.${o}.${b}`; const says = ([a, o, b]) => `${a} is ${QVE6_SAYS[o]} ${b}`; const order = [rows[1], rows[2]]; order.splice(at, 0, rows[0]);
+    const note = (c) => { const r = qve6Read(c.slice(8)); return { name: 'This one', why: `says ${says([r.a, r.op, r.b])}, but ${r.a} ${qve6Why(r.a, r.b)}.` }; }; const [a, op, b] = last;
+    return { type: 'choice', story: null, prompt: 'Which one is true?', choices: order.map(tile), answer: tile(last), explain: op === 'eq' ? `It says ${says(last)}. They are the same number, so it is true.` : `It says ${says(last)}, and it is, because ${a} ${qve6Why(a, b)}.`, visual: null, explainVisual: null, whyNot: p3WhyNot(order.map(tile), tile(last), note), alsoRight: [], aboutWords: [`ct ${a} ${b}`] }; },
+  // Which number fits in the box? The box stands on either side of either sign. The number itself never fits.
+  'qve6-fits': (rng) => { const n = randInt(rng, 2, 9) * 10 + randInt(rng, 2, 7); const up = rng() < 0.5; const first = rng() < 0.5; const { right, wrong } = qve6Side(rng, n, up, 100); const op = up === first ? 'gt' : 'lt'; const show = (x) => (first ? `${x}.${op}.${n}` : `${n}.${op}.${x}`);
+    const note = (c) => ({ name: c, why: Number(c) === n ? `is the same as ${n}, and the same numbers need the equal sign.` : up ? `is less than ${n}, and the wide end opens toward the box.` : `is greater than ${n}, and the small point is by the box.` });
+    return qq4Ask(rng, { prompt: 'Which number fits in the box?', visual: { kind: 'compare', show: show('box') }, answer: String(right), others: wrong.map(String), about: [`cs ${Math.max(n, right)} ${Math.min(n, right)}`],
+      explain: `The ${up ? 'wide end opens toward' : 'small point is by'} the box, so it needs a number ${up ? 'greater' : 'less'} than ${n}. ${right} fits.`, explainVisual: { kind: 'compare', show: show(right) }, note }); },
+});
+// Open number lines. A line's two ends are ten, twenty or a hundred apart, and its three spots are near the start, halfway and near the end, so
+// a child judges how near a number is and never counts marks. The answer is each spot as often as the others.
+const qve6Ends = (rng) => { const span = pick(rng, [10, 10, 20, 20, 100]); const from = span === 100 ? 0 : span === 20 ? randInt(rng, 0, 10) * 10 : randInt(rng, 1, 11) * 10; const near = span === 10 ? pick(rng, [1, 2]) : span === 20 ? pick(rng, [2, 3]) : 10; const far = span === 10 ? pick(rng, [1, 2]) : span === 20 ? pick(rng, [2, 3]) : 10; return { from, to: from + span, spots: [from + near, from + span / 2, from + span - far] }; };
+const qve6Bare = (from, to, dots) => ({ kind: 'openline', from, to, labels: [from, to], dots, bare: true });
+Object.assign(GENERATORS, {
+  // Which dot is 49? Dots A, B and C stand near one end, in the middle and near the other end.
+  'qve6-dot': (rng) => { const { from, to, spots } = qve6Ends(rng); const i = randInt(rng, 0, 2); const n = spots[i]; const N = ['A', 'B', 'C'];
+    const fits = i === 0 ? `${n} is close to ${from}` : i === 1 ? `${n} is halfway to ${to}` : `${n} is close to ${to}`; const where = [`is near ${from}`, 'is in the middle', `is near ${to}`];
+    const note = (c) => ({ name: `Dot ${c}`, why: `${where[N.indexOf(c)]}, but ${fits}.` });
+    return qq4Ask(rng, { prompt: `Which dot is ${n}?`, visual: qve6Bare(from, to, spots.map((at, k) => ({ at, name: N[k] }))), answer: N[i], others: N.filter((x) => x !== N[i]), about: [`ol ${from} ${to}`], explain: `${n} is ${n - from} from ${from} and ${to - n} from ${to}. Dot ${N[i]} ${where[i]}, so dot ${N[i]} is ${n}.`, explainVisual: qve6Bare(from, to, [{ at: n, name: String(n) }]), note }); },
+  // About which number is at this dot? The wrong numbers belong at the other spots, or past an end.
+  'qve6-about': (rng) => { const { from, to, spots } = qve6Ends(rng); const i = randInt(rng, 0, 2); const n = spots[i]; const out = shuffle(rng, [from - randInt(rng, 2, 6), to + randInt(rng, 2, 6)].filter((x) => x > 0 && x <= 120))[0]; const wrong = shuffle(rng, [...spots.filter((x) => x !== n), ...(out ? [out] : [])]).slice(0, 2);
+    const note = (c) => { const w = Number(c); return { name: c, why: w > to ? `is greater than ${to}, so it goes past the ${to}.` : w < from ? `is less than ${from}, so it goes before the ${from}.` : w === spots[1] ? 'goes in the middle, and this dot is not in the middle.' : `goes near ${w === spots[0] ? from : to}, and this dot is not near ${w === spots[0] ? from : to}.` }; };
+    return qq4Ask(rng, { prompt: 'About which number is at this dot?', visual: qve6Bare(from, to, [{ at: n }]), answer: String(n), others: wrong.map(String), about: [`ol ${from} ${to}`], explain: `The dot is ${i === 1 ? `halfway between ${from} and ${to}` : `near ${i === 0 ? from : to}`}, so it is about ${n}.`, explainVisual: qve6Bare(from, to, [{ at: n, name: String(n) }]), note }); },
+  // Three numbers on a line, their dots spaced as far apart as the numbers are. The wrong lines hang the numbers on the wrong dots.
+  'qve6-lines': (rng) => { const wide = randInt(rng, 14, 44); const a = rng() < 0.6 ? randInt(rng, 82, 104) : randInt(rng, 21, 76); const c = Math.min(120, a + wide); const room = Math.ceil((c - a) * 0.28); const b = randInt(rng, a + room, c - room); const edge = Math.max(2, Math.round((c - a) * 0.15)); const [from, to] = [a - edge, c + edge]; const at = [a, b, c];
+    const tile = (l) => `openline:${from}.${to}.${l.map((n, k) => `${at[k]}-${n}`).join('.')}`; const wrong = shuffle(rng, [[a, c, b], [b, a, c], [b, c, a], [c, a, b], [c, b, a]]).slice(0, 2); const said = shuffle(rng, at);
+    const note = (x) => { const l = qve6Line(x).dots.map((d) => Number(d.name)); const k = l[0] > l[1] ? 0 : 1; return { name: 'This line', why: `puts ${l[k]} to the left of ${l[k + 1]}, but ${l[k]} is greater.` }; };
+    return qq4Ask(rng, { prompt: `Which line has ${said[0]}, ${said[1]} and ${said[2]} in the right places?`, answer: tile(at), others: wrong.map(tile), about: [`oo ${at.join(' ')}`], explain: `Greater numbers go to the right. ${a} is the least, then comes ${b}, and ${c} is the greatest.`, note }); },
+  // A number between two others. The wrong ones can both be less, both be greater, or one of each, so the middle number is no hint.
+  'qve6-between': (rng) => { const lo = rng() < 0.6 ? randInt(rng, 92, 106) : randInt(rng, 21, 88); const hi = lo + randInt(rng, 7, 12); const n = randInt(rng, lo + 2, hi - 2); const less = shuffle(rng, [lo - 1, lo - 2, lo - 3, lo - 10]); const more = shuffle(rng, [hi + 1, hi + 2, hi + 3, hi + 10].filter((x) => x <= 120)); const k = randInt(rng, more.length < 2 ? 1 : 0, 2); const wrong = [...less.slice(0, k), ...more.slice(0, 2 - k)]; if (wrong.length < 2) wrong.push(less[2]);
+    const note = (c) => ({ name: c, why: Number(c) < lo ? `is less than ${lo}, so it goes to the left of ${lo}.` : `is greater than ${hi}, so it goes to the right of ${hi}.` });
+    return qq4Ask(rng, { prompt: `Which number goes between ${lo} and ${hi}?`, visual: { kind: 'openline', from: lo - 2, to: hi + 2, labels: [], dots: [{ at: lo, name: String(lo) }, { at: n, name: '?' }, { at: hi, name: String(hi) }], bare: true }, answer: String(n), others: wrong.map(String), about: [`ob ${lo} ${hi}`], explain: `${n} is greater than ${lo} and less than ${hi}, so it goes between them.`, explainVisual: { kind: 'openline', from: lo - 2, to: hi + 2, labels: [], dots: [lo, n, hi].map((x) => ({ at: x, name: String(x) })), bare: true }, note }); },
+  // Where does 59 go? No picture: the child thinks how many steps the number is from each end.
+  'qve6-near': (rng) => { const { from, to, spots } = qve6Ends(rng); const i = randInt(rng, 0, 2); const n = spots[i]; const C = [`Near ${from}`, 'Right in the middle', `Near ${to}`]; const s = (k) => `${k} ${k === 1 ? 'step' : 'steps'}`;
+    const note = (c) => ({ name: c, why: `does not fit. ${n} is ${s(n - from)} from ${from} and ${to - n} from ${to}.` });
+    return qq4Ask(rng, { story: `Minerva's line goes from ${from} to ${to}.`, prompt: `Where does ${n} go?`, answer: C[i], others: C.filter((x) => x !== C[i]), about: [`ol ${from} ${to}`], explain: `${n} is ${s(n - from)} from ${from} and ${s(to - n)} from ${to}, so it goes ${i === 1 ? 'right in the middle' : `near ${i === 0 ? from : to}`}.`, explainVisual: qve6Bare(from, to, [{ at: n, name: String(n) }]), note }); },
 });
 
 // Longer and taller at pre-K 4 (Big and small and Which is bigger?), which two pre-K lessons still use word for word; kindergarten's own banks for
@@ -72720,6 +72830,7 @@ export function describeChoice(choice, q = null) {
   // Pass QV: a joined figure by the shape it makes and its pieces (grade 1's Joining shapes).
   const joinedOne = raw.startsWith('joined:') && JOINED.find((x) => x.figure === raw.slice(7)); if (joinedOne) return `${aOrAn(joinedOne.result)} ${joinedOne.result} made from ${joinedOne.pieces.charAt(0).toLowerCase()}${joinedOne.pieces.slice(1)}`;
   const bundleSaid = qve1Said(raw); if (bundleSaid) return bundleSaid;   // pass QV
+  const compareSaid = qve6Said(raw); if (compareSaid) return compareSaid;   // pass QV (engineer E6)
   // Pass QS (engineer H2): a night, a step, somebody moving, a food or a plate, in the lessons' own words.
   const wellSaid = qsh2Said(raw); if (wellSaid) return wellSaid;
   // An end mark by its name (pass NK, End marks, and grade 1's Read the sentence), since a screen reader may read a lone mark as nothing.
@@ -90301,7 +90412,7 @@ export function moduleStory(learnerName, events, moduleId, now = new Date().toIS
     // nothing is said of them when no lesson needs this one, when this one was passed or placed past before the move (which counts for
     // the gate as the move does), or when they were open without the move (an educator opened them by hand). Until round one every
     // lesson moved past heard "so the lessons that need it are open": of a lesson still locked behind a second one (90 such pairs in the
-    // courses: Writing numbers waits on Bigger and smaller to 100 after Teen numbers is moved past), and of lessons that do not exist.
+    // courses: Writing numbers waited on comparing-to-100 after Teen numbers was moved past), and of lessons that do not exist.
     const enabledNow = enabledCourseIds(events);
     const gateOf = (prog) => new Map(moduleStatuses(prog, enabledNow).map((x) => [x.id, x.status]));
     const needing = MODULES.filter((m) => enabledNow.includes(m.courseId) && gatingPrerequisites(m.id, enabledNow).includes(moduleId));

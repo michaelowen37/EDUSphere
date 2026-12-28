@@ -1805,7 +1805,7 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'RF.1.3.F', text: 'Read words with inflectional endings.', moduleIds: ['one-or-more', 'now-or-done'] },
       { framework: 'CCSS', code: 'L.1.4.B', text: 'Use frequently occurring affixes as a clue to the meaning of a word.', moduleIds: ['one-or-more', 'now-or-done'] },
       { framework: 'CCSS', code: 'L.1.4.C', text: 'Identify frequently occurring root words (e.g., look) and their inflectional forms (e.g., looks, looked, looking).', moduleIds: ['one-or-more', 'now-or-done'] },
-      { framework: 'CCSS', code: 'RF.1.3.G', text: 'Recognize and read grade-appropriate irregularly spelled words.', moduleIds: ['quick-words-1', 'quick-words-2', 'quick-words-3'] },
+      { framework: 'CCSS', code: 'RF.1.3.G', text: 'Recognize and read grade-appropriate irregularly spelled words.', moduleIds: ['quick-words-2', 'quick-words-3'] },
       { framework: 'CCSS', code: 'RF.1.4.A', text: 'Read grade-level text with purpose and understanding.', moduleIds: ['read-the-sentence'] },
       { framework: 'CCSS', code: 'RF.1.4.B', text: 'Read grade-level text orally with accuracy, appropriate rate, and expression on successive readings.', moduleIds: ['read-it-like-talk'] },
       { framework: 'CCSS', code: 'RF.1.4.C', text: 'Use context to confirm or self-correct word recognition and understanding, rereading as necessary.', moduleIds: ['fix-it-as-you-read'] },

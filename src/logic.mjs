@@ -1789,6 +1789,20 @@ export const COURSES = [
     readAloud: true,
     modules: WRITINGK_MODULES(),
   },
+  // Grade 1's talking and listening (pass QV): asking, telling steps, adding to a talk, and helping friends meet. Read aloud, and an elective as
+  // kindergarten's Speech is. An open course: each lesson opens after the ones it names in requires, by its idea.
+  {
+    id: 'speech-1',
+    linear: false,
+    grade: '1',
+    subject: 'Speech',
+    title: 'Talking and Listening',
+    audience: 'Grade 1',
+    readAloud: true,
+    elective: true,
+    keywords: ['speech', 'listening', 'asking questions', 'directions', 'talking together', 'introductions', 'feelings', 'elective'],
+    modules: SPEECH1_MODULES(),
+  },
   // Grade 1's writing (pass QV): the words a sentence is made of, then sentences, stories and letters of the child's own. Spoken, with the lines a
   // child reads printed. An open course: each lesson opens after the ones it names in requires, by its idea.
   {
@@ -2305,6 +2319,7 @@ export const GAMES = [
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
   { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color' },
+  { id: 'turn-speech-1', kind: 'turn', title: 'Which Way Around', turn: 'ways', young: true, minGrade: '1' },   // Talking and Listening (pass QV): the arrows turn around, so look before you tap
   { id: 'pairs-writing-1', kind: 'pairs', title: 'One or More', pairs: 3, pics: 'one-or-more', young: true, minGrade: '1' },   // Writing Sentences and Stories (pass QV): one foot and two feet are not a pair
   { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
@@ -3093,7 +3108,7 @@ export function gameItems(game, round, n = 3) {
     case 'filler': return from(fillerRounds(round), (q) => q.tokens.map((t) => t.text).join(' '));
     case 'room': return from(roomRounds(round), (q) => q.line);
     case 'ask': return from(askRounds(round), (q) => q.said);
-    case 'turn': return from(turnRounds(round));
+    case 'turn': return from(turnRounds(round, game.turn === 'ways'));
     case 'jar': return from(jarRounds(round), (q) => [q.sand, q.silt, q.clay]);
     case 'relation': return from(relationRounds(round), (q) => q.line);
     case 'sprout': return from(sproutRounds(round));
@@ -3176,6 +3191,7 @@ export const DEMO_ROUNDS = {
   'share-philosophy-k': 500,
   'sense-psychology-k': 507,
   'turn-speech-k': 500,
+  'turn-speech-1': 500,
   'spot-arts-k': 500,
   'pairs-first-steps': 500,
   'pairs-writing-k': 500,
@@ -4184,11 +4200,15 @@ export function askRounds(round) {
 // it reads them from here, which is why one rules test can prove every answer right.
 // -----------------------------------------------------------------------------------------------------------------
 export const TURN_FRIENDS = ['Ava', 'Ben', 'Cy', 'Dee'];
-export function turnRounds(round) {
+// In grade 1's game (ways true, pass QV) each turn has a way of its own: way 1 goes on around as before, and way -1 goes back the other way. Three of
+// the six go each way, in an order dealt by the round, so a child has to look at the arrows.
+export function turnRounds(round, ways = false) {
   let x = (round * 48271 + 11) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   const rounds = []; let last = -1;
   while (rounds.length < 6) { const holder = Math.floor(rnd() * TURN_FRIENDS.length); if (holder === last) continue; last = holder; rounds.push({ holder, answer: TURN_FRIENDS[(holder + 1) % TURN_FRIENDS.length] }); }
-  return rounds;
+  if (!ways) return rounds;
+  const way = [1, 1, 1, -1, -1, -1]; for (let j = way.length - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); [way[j], way[k]] = [way[k], way[j]]; }
+  return rounds.map((q, i) => ({ ...q, way: way[i], answer: TURN_FRIENDS[(q.holder + way[i] + TURN_FRIENDS.length) % TURN_FRIENDS.length] }));
 }
 // -----------------------------------------------------------------------------------------------------------------
 // Read the Jar (2026-09-30, pass GU, the agriculture game). In plain terms: shake soil in a jar of water and let it
@@ -6866,6 +6886,149 @@ function GRADE1_WRITING_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) 1.11D.iv in part (adjectives, including articles; this lesson teaches choosing an adjective, and the articles a, an and the, and leaves out editing the child\'s own draft), and Common Core L.1.1.F in part (use frequently occurring adjectives; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the articles, and leaves out demonstratives, such as this and that, and the child using them).'],
     generators: ['qvw1-tell-which', 'qvw1-tell-find', 'qvw1-tell-an', 'qvw1-tell-same', 'qvw1-tell-about'],
+  },
+]; }
+
+// Grade 1's Talking and Listening (pass QV, engineer T1): the four lessons of the course speech-1, each fed by its own tables (QVT1_ below). Kindergarten's
+// Speech (SPEECHK_MODULES) is the step below: it hears a thing whole and says it back; here a child finds what was not said, and gets it, gives it or adds
+// it. Everything is heard, and nothing has to be read.
+function SPEECH1_MODULES() { return [
+  {
+    id: 'ask-to-know-more',
+    order: 1,
+    title: 'Ask for the Missing Part',
+    tagline: 'Hear it to the end, then ask for what was left out',
+    requires: [],
+    lesson: {
+      // TEKS 1.1A. In plain terms: kindergarten asks to hear it again, or what a word means. The step is to sort what was heard into told and not told yet, so
+      // that a question gets something new; to pick a question whose yes and no mean different things; and to answer with enough.
+      paragraphs: ['Radhika says, we are going on a trip on Sunday, with my uncle. She told when, and she told who. She has not told where, or how they will get there. A good question asks for a part that is still missing.', 'Some questions get you nothing new. If you ask when, you hear Sunday all over again. If you ask, is it an animal, about a bird and a frog, you hear yes for both of them, and you still do not know which one it is.', 'It works the other way around, too. When somebody asks you, one small word like stuff leaves them guessing. Say a whole sentence that tells what they asked.'],
+      keyIdea: 'Listen to the end, sort out what was told, and ask for the part that is missing.',
+      example: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'frog' }], caption: 'Does it have wings? Yes means the bird, and no means the frog, so that question will tell us.', another: ['Think of the last news you heard. Did it tell where, when, who and how?', 'Before you ask, say what you know already. Then the question almost asks itself.', 'Play this with a grown-up. Think of one of two things, and let them ask one question.'] },
+      pictures: [{ serial: 'P562', step: 1, alt: 'A girl of about six with two black braids and brown skin in a green raincoat, standing at a kitchen door with her arms spread wide as she tells some news, while her grandfather at the table leans toward her with his chin on his hand' }],
+      script: [
+        { say: 'Radhika has news. We are going on a trip on Sunday, with my uncle! What do you want to ask her?', show: { kind: 'studio', show: 'kid.d.talk' } },
+        { say: 'Wait. First, listen all the way to the end. Ozias says, I will bring my drum. No, wait! My drum is broken, so I will bring my kite. My book has to stay home.', show: { kind: 'row', items: [{ kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'kite' }, { kind: 'icon', name: 'book' }] } },
+        { say: 'What will Ozias bring to school? The kite! If you stopped listening at the drum, you would get it wrong.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'Now go back to Radhika. Sort out what she told. On Sunday tells when. With my uncle tells who. That makes two parts.', show: { kind: 'fingers', count: 2 } },
+        { say: 'Did Radhika already tell when? Yes, she said on Sunday. Did she already tell where? No. That part is still missing.', show: { kind: 'studio', show: 'kid.d.stand' } },
+        { say: 'Which question asks for a part Radhika left out? Lisandro asks, where are you going? If he asks when, he gets Sunday all over again.', show: { kind: 'studio', show: 'kid.l.ask+kid.d.stand' } },
+        { say: 'News like hers has four parts. Where, when, who, and how they will get there. By bus, by train, or in a boat?', show: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'train' }, { kind: 'icon', name: 'boat' }] } },
+        { say: 'Here is a game. Evangeline is thinking of the bird or the frog, and you get just one question. What will you ask?', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'frog' }] } },
+        { say: 'Is it an animal? The bird is, and the frog is, too, so yes tells you nothing new. Does it have wheels? No and no! That is no help, either.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'frog' }] } },
+        { say: 'Which question will tell us which one it is? Does it have wings? Now yes means the bird, and no means the frog.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'frog' }] } },
+        { say: 'Try it with an apple and a hat. Can you eat it? Can you wear it? You need only one of those, and either one will do. About a drum, you could ask, do you play music on it?', show: { kind: 'row', items: [{ kind: 'icon', name: 'apple' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'drum' }] } },
+        { say: 'Now the question is for you. Florentina asks, what did you make in art? Jedidiah says, stuff. Hmm! Does Florentina know any more than she did?', show: { kind: 'studio', show: 'kid.f.ask+kid.j.talk' } },
+        { say: 'Which answer tells enough? I made a clay turtle with a long tail. Now Florentina can see it in her head.', show: { kind: 'studio', show: 'kid.f.think' } },
+        { say: 'A long answer can miss, too. We have art in the big room on Fridays, says Jedidiah. That is true, and it does not tell what he made.', show: { kind: 'studio', show: 'kid.j.talk' } },
+        { say: 'Now you try, with your grown-up. Your grown-up tells some news and leaves out one part on purpose. Can you ask for it?', show: { kind: 'studio', show: 'kid.g.talk' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.1A in part (listen actively, ask relevant questions to clarify information, and answer questions using multi-word responses; this lesson has the child listen to the end, choose the question that gets what was left out and choose the answer that tells enough, and leaves out hearing the child ask and answer), and with Common Core SL.1.1.C in part (ask questions to clear up any confusion about the topics and texts under discussion), SL.1.2 in part (ask and answer questions about key details in a text read aloud or information presented orally or through other media), SL.1.3 in part (ask and answer questions about what a speaker says in order to gather additional information or clarify something that is not understood) and SL.1.6 in part (produce complete sentences when appropriate to task and situation); in each of the four the child chooses the question or the answer, and hearing the child say it is left out.'],
+    generators: ['qvt1-ask-end', 'qvt1-ask-told', 'qvt1-ask-part', 'qvt1-ask-split', 'qvt1-ask-enough'],
+  },
+  {
+    id: 'give-the-steps',
+    order: 2,
+    title: 'Say It So I Can Do It',
+    tagline: 'Steps that work when your words are all they have',
+    requires: ['ask-to-know-more'],
+    lesson: {
+      // TEKS 1.1B. In plain terms: kindergarten follows three steps and says them back. The step is to be the one who gives them: say which thing and what
+      // place, find the step that got lost by what went wrong, know which steps can trade places, and say the same steps in other words.
+      paragraphs: ['Archibald cannot see what is in your head. He has only your words. Put the hat there will not work, because there could be anywhere. Put the red hat on the chair tells him which hat and what place.', 'When something goes wrong, it can show you the step you forgot. The towel is full of bubbles! So nobody said to wash off the soap.', 'Some steps can trade places, like getting your hat and getting your bag. Some have to stay in order. A card has to be written before it is shut inside the envelope.'],
+      keyIdea: 'Say which thing, say what place, and say every step, so that your words are enough.',
+      example: { kind: 'studio', show: 'heap.cst', caption: 'Draw a square. Draw a circle on top of the square. Draw a triangle under the square.', another: ['Stack three shapes, and tell a grown-up how to draw your stack. No peeking!', 'Tell somebody how to pour a glass of milk. Did you say to open it first?', 'Do two of your steps trade places? Try them both ways and see.'] },
+      pictures: [{ serial: 'P563', step: 14, alt: 'A boy of about six with short curly black hair and dark brown skin in an orange sweater, sitting back to back on a rug with his older sister, each with a sheet of paper and a crayon, the boy looking up as he tells her what to draw' }],
+      script: [
+        { say: 'Archibald wants to draw what you drew, and he cannot see your paper. All he has is your words. Will your words be enough?', show: { kind: 'studio', show: 'kid.c.think' } },
+        { say: 'Draw a square. Draw a circle on top of the square. Draw a triangle under the square. Which picture do the steps make? This one!', show: { kind: 'studio', show: 'heap.cst' } },
+        { say: 'Now trade two little words. Draw a circle under the square, and a triangle on top of it. Look, a new picture! Little words can move things.', show: { kind: 'studio', show: 'heap.cst+heap.tsc' } },
+        { say: 'Here are two hats, a red one and a blue one. Thandiwe says, put the red hat right there. What does Archibald still need to know? Where to put it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'studio', show: 'kid.h.talk' }] } },
+        { say: 'Then Thandiwe says, put the hat on the chair. Now he knows where to put it. Does he know which one to take? No! There are two.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'chair' }] } },
+        { say: 'Put the red hat on the chair, says Thandiwe. Which one, and where. Nothing is missing, so off goes Archibald!', show: { kind: 'studio', show: 'kid.h.talk+kid.c.stand' } },
+        { say: 'Sometimes a step gets lost. Lisandro says, wet your hands, and rub on the soap. Then dry them with a towel. Oh, no! Now the towel is full of bubbles.', show: { kind: 'icon', name: 'soap' } },
+        { say: 'Which step did Lisandro leave out? Wash off the soap. What went wrong tells you what was missing.', show: { kind: 'studio', show: 'kid.l.think' } },
+        { say: 'Do steps always have to stay in order? Get your hat, and get your bag. Try it the other way. It works! Those two steps can trade places.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'bag' }] } },
+        { say: 'Write the card, and put it in the envelope. Can those trade places? No. You cannot write on a card that is shut inside, so they have to stay in order.', show: { kind: 'row', items: [{ kind: 'icon', name: 'card' }, { kind: 'icon', name: 'envelope' }] } },
+        { say: 'Next, say the same steps in new words. Archibald says, first feed the dog, and then sweep with the broom. Thandiwe says, before you sweep, feed the dog.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'broom' }] } },
+        { say: 'Are the steps still in the same order? Yes, the dog is still fed first. What about, feed the dog after you sweep? No! Now the broom goes first.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'broom' }] } },
+        { say: 'What if Archibald gets mixed up? Saying it louder will not help. Say it a new way, or show him just one step.', show: { kind: 'studio', show: 'kid.h.talk+kid.c.think' } },
+        { say: 'Now you try, with your grown-up. Sit back to back. Draw three shapes in a stack, and tell your grown-up how to draw them, too. Do your papers match?', show: { kind: 'studio', show: 'heap.thc' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.1B in part (follow, restate, and give oral instructions that involve a short, related sequence of actions; this lesson has the child follow steps to a picture, tell whether steps were restated in the same order, and find what a direction left out, and leaves out hearing the child restate and give them), and with Common Core SL.1.3 in part (ask and answer questions about what a speaker says in order to gather additional information or clarify something that is not understood; this lesson has the child tell what is not clear yet in a direction, and leaves out hearing the child ask).'],
+    generators: ['qvt1-steps-make', 'qvt1-steps-clear', 'qvt1-steps-gone', 'qvt1-steps-trade', 'qvt1-steps-same'],
+  },
+  {
+    id: 'add-to-the-talk',
+    order: 3,
+    title: 'Make the Talk Grow',
+    tagline: 'Use what the last person said, and add something new',
+    requires: ['ask-to-know-more'],
+    lesson: {
+      // TEKS 1.1C and 1.1D. In plain terms: kindergarten stays on the topic and waits for a turn. The step is what a turn is for: it adds something new to
+      // one person's idea; it can disagree with the idea and be kind to the person; the listeners' faces and bodies tell a talker what to change; and a fair talk
+      // looks for whoever has talked the least.
+      paragraphs: ['Thandiwe says, I saw a snail on the wall. You could say, you saw a snail. That is kind, and it only says her words again. Ozias says, snails leave a shiny trail. Now the talk has something new in it, and it is still about her snail.', 'You do not have to agree with everybody. Say what you think, and say a reason. Florentina likes the beach, and Archibald likes the museum, because it has a real dinosaur bone. He did not say one word about Florentina.', 'A good talker looks at the people who are listening. If they lean in, talk louder. If they look puzzled, slow down. If somebody has been waiting a long time, let that person talk.'],
+      keyIdea: 'Pick up something the last person said, and add something new to it.',
+      example: { kind: 'studio', show: 'spot.hook', caption: 'One idea hooks on to the one before it, and the talk grows.', another: ['Pick one word your friend just said, and tell something new about it.', 'If you do not agree, start with, I think, and end with a reason.', 'Did somebody say hardly anything today? Ask what that person thinks.'] },
+      pictures: [{ serial: 'P564', step: 15, alt: 'A boy of about six with straight brown hair and light skin in a striped blue shirt and his grandmother with short gray hair, sitting across from each other at a table with two bowls of soup, the boy holding up his spoon as he makes his point and his grandmother laughing' }],
+      script: [
+        { say: 'Thandiwe says, I saw a snail on the wall! You saw a snail, says Jedidiah. That is kind, and it only says her words again.', show: { kind: 'studio', show: 'kid.h.talk+kid.j.talk' } },
+        { say: 'Which one adds something new to what Thandiwe said? Snails leave a shiny trail, says Ozias. He used her idea, and the talk grew.', show: { kind: 'studio', show: 'kid.o.talk' } },
+        { say: 'My shoes have lights, says Archibald. That is new, and it has no hook on her snail at all. Save it for later!', show: { kind: 'studio', show: 'spot.hook' } },
+        { say: 'Now lots of people talk, so listen for whose idea each one picks up. Let us have a picnic, says Evangeline. Let us fly kites, says Radhika.', show: { kind: 'studio', show: 'kid.v.talk+kid.d.talk' } },
+        { say: 'It has to be windy that day, says Lisandro. Whose idea is he adding to? Radhika\'s, because kites need wind, and a picnic does not.', show: { kind: 'row', items: [{ kind: 'icon', name: 'kite' }, { kind: 'icon', name: 'wind' }] } },
+        { say: 'Do you have to agree with everybody? No! The beach is the best trip, says Florentina. Archibald does not think so. What can he say?', show: { kind: 'studio', show: 'kid.f.talk+kid.c.think' } },
+        { say: 'I would pick the museum, because it has a real dinosaur bone. That one is kind, and it gives a reason.', show: { kind: 'icon', name: 'dinosaur' } },
+        { say: 'That is a silly trip, because sand is itchy. It has a reason, and it is not kind to Florentina. I just do not agree. That one is kind enough, and nobody knows why.', show: { kind: 'studio', show: 'kid.f.stand' } },
+        { say: 'You can change your mind, too. I did not think of that, says Florentina. Those are six very smart words!', show: { kind: 'studio', show: 'kid.f.think' } },
+        { say: 'Here is a rule a class can agree on. Everybody starts with three chips. Each time you talk, one of your chips goes in the cup.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.2.down+chips.j.1.down' } },
+        { say: 'Who should talk next? Look for a hand that is up. Thandiwe, Ozias and Jedidiah all have one up. Thandiwe has the most chips left, so she has talked the least. It is her turn!', show: { kind: 'studio', show: 'chips.h.3.up+chips.o.2.up+chips.j.1.up' } },
+        { say: 'What if Thandiwe\'s hand is down? She has the most chips, and she may still be thinking. Then the next turn is for Ozias, because his hand is up.', show: { kind: 'studio', show: 'chips.h.3.down+chips.o.2.up+chips.j.1.up' } },
+        { say: 'While you talk, look at your friends, because they show you what will help. They lean in with a hand behind one ear. Talk louder! They look puzzled. Slow down, and stop after each idea.', show: { kind: 'studio', show: 'spot.room' } },
+        { say: 'What if you have told all about your trip, and Evangeline has had her hand up the whole time? Let somebody else talk. You can listen for a while.', show: { kind: 'studio', show: 'kid.v.hand' } },
+        { say: 'Now you try, with your grown-up. Which soup is the best one? Say what you think, and say, because. Then listen, and see if you change your mind!', show: { kind: 'studio', show: 'kid.g.talk' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.1C in part (share information and ideas about the topic under discussion, speaking clearly at an appropriate pace and using the conventions of language; this lesson has the child choose what adds to the topic and what a listener needs, louder or slower, and leaves out hearing the child speak) and 1.1D in part (work collaboratively with others by following agreed-upon rules for discussion, including listening to others, speaking when recognized, and making appropriate contributions; this lesson has the child choose who talks next by the rule of its chips and what a good turn adds, and leaves out a talk with others), and with Common Core SL.1.1.A in part (follow agreed-upon rules for discussions, such as listening to others with care and speaking one at a time about the topics and texts under discussion) and SL.1.1.B in part (build on others\' talk in conversations by responding to the comments of others through multiple exchanges); in both the child chooses, and the talk itself is left out.'],
+    generators: ['qvt1-talk-add', 'qvt1-talk-whose', 'qvt1-talk-kind', 'qvt1-talk-signs', 'qvt1-talk-next'],
+  },
+  {
+    id: 'meet-and-tell',
+    order: 4,
+    title: 'You Two Should Meet!',
+    tagline: 'Help two friends meet, tell what happened, and say how you feel',
+    requires: ['add-to-the-talk'],
+    lesson: {
+      // TEKS 1.1E. In plain terms: kindergarten says its own name and asks for what it needs. The step is to look at it from the other person's side: what two
+      // people who have never met would both like to hear, what somebody who was not there needs told first, and a feeling's own name beside what would help.
+      paragraphs: ['Radhika and Ozias have never met. Lisandro knows them both. He says each name, and he says how he knows them. Then he tells them something they both like, so that they have something to talk about.', 'When you tell what happened, think of somebody who was not there. The dog ate the cake makes no sense until they know there was a cake. Start at the start.', 'Say the feeling by its own name, and say what would help. I feel nervous. Will you walk in with me? Then your friend knows how you feel, and knows what to do.'],
+      keyIdea: 'Think about what the other person does not know yet, and start with that.',
+      example: { kind: 'studio', show: 'kid.d.stand+kid.l.talk+kid.o.stand', caption: 'Radhika, this is Ozias. He is my cousin, and he likes trains, says Lisandro.', another: ['Introduce a grown-up to one of your toys. What do they both like?', 'Tell about your day to somebody who was not there. Start at the start.', 'Finish this. I feel nervous when. What would help?'] },
+      pictures: [{ serial: 'P565', step: 9, alt: 'A girl of about six with a short curly brown ponytail and olive skin in a purple sweater, standing at a table beside a tall lopsided cake with white frosting, pointing at the empty chair next to her as she tells her great-aunt what happened' }],
+      script: [
+        { say: 'Lisandro knows Radhika, and he knows Ozias. Those two have never met. Somebody should fix that!', show: { kind: 'studio', show: 'kid.d.stand+kid.l.stand+kid.o.stand' } },
+        { say: 'Lisandro says, Radhika, this is Ozias. He is my cousin, and he likes trains. That gives his name, how Lisandro knows him, and what he likes.', show: { kind: 'studio', show: 'kid.d.stand+kid.l.talk+kid.o.stand' } },
+        { say: 'What if Lisandro says, this is my cousin, and he likes trains? What does Radhika still not know? His name! She cannot call him, hey, you.', show: { kind: 'studio', show: 'kid.d.think' } },
+        { say: 'Now give them something to talk about. Radhika likes drums and frogs. Ozias likes frogs and trains. What do they both like? Frogs!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'frog' }, { kind: 'icon', name: 'train' }] } },
+        { say: 'You both like frogs, says Lisandro. And off they go! If he says trains, only one of them has something to say.', show: { kind: 'icon', name: 'frog' } },
+        { say: 'You can introduce yourself, too. Hi, I am Thandiwe. I just moved here, and I like kites. Your first name is plenty.', show: { kind: 'studio', show: 'kid.h.talk' } },
+        { say: 'What about somebody you do not know at the park? Then your grown-up does the talking, and you stay close.', show: { kind: 'studio', show: 'kid.g.talk' } },
+        { say: 'Jedidiah runs in. The dog ate it, and it fell! Evangeline was not there, so she cannot see it at all. What was it?', show: { kind: 'studio', show: 'kid.j.talk+kid.v.think' } },
+        { say: 'Here are the parts. The dog ate it up. We made a cake for Grandpa. The cake fell on the floor. Which part comes first? We made a cake for Grandpa.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'cake' }] } },
+        { say: 'It could not fall before it was made, so the fall comes in the middle. Which part comes last? The dog ate it up. Now Evangeline can see the whole thing.', show: { kind: 'studio', show: 'kid.v.think' } },
+        { say: 'Feelings have names of their own. Florentina\'s tummy flutters before she sings, so she is nervous. Archibald worked hard on his drawing, and he is proud.', show: { kind: 'studio', show: 'kid.f.sing+kid.c.show' } },
+        { say: 'Which word names the feeling now? Evangeline has nobody to play with, so she is lonely. Radhika waited all week for a picnic, and it rained. She is disappointed.', show: { kind: 'studio', show: 'kid.v.sad+kid.d.sad' } },
+        { say: 'Jedidiah has tied the same knot over and over, and it still will not stay. He tries and tries, so he is frustrated.', show: { kind: 'icon', name: 'rope' } },
+        { say: 'I feel nervous, says Florentina. What did she tell us? How she feels. Will you walk in with me? That tells what she needs.', show: { kind: 'studio', show: 'kid.f.talk' } },
+        { say: 'I feel nervous. Will you walk in with me? This time, Florentina told both of them, and now her friend knows just what to do.', show: { kind: 'studio', show: 'kid.f.talk+kid.h.stand' } },
+        { say: 'Now you try, with your grown-up. Introduce two of your toys to each other! Say both names, and find one thing they both like.', show: { kind: 'studio', show: 'kid.g.think' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.1E in part (develop social communication such as introducing himself/herself and others, relating experiences to a classmate, and expressing needs and feelings; this lesson has the child choose what an introduction left out and what two people share, put an experience in order for somebody who was not there, name a feeling and tell a feeling from a need, and leaves out hearing the child introduce, tell and ask), and with Common Core SL.1.4 in part (describe people, places, things, and events with relevant details, expressing ideas and feelings clearly; this lesson teaches telling an event in order and naming a feeling, and leaves out describing places and things and hearing the child describe).'],
+    generators: ['qvt1-meet-share', 'qvt1-meet-gave', 'qvt1-meet-order', 'qvt1-meet-feel', 'qvt1-meet-need'],
   },
 ]; }
 
@@ -31645,7 +31808,9 @@ function SPEECHK_MODULES() { return [
 // (qtsaRead) and drawn by QTSAStudio in src/ui.jsx: kid.b.down is Benicio looking down, look.cap.dots.star a cap with dots and a star, sound.ls
 // a long sound and a short one. A line may set up to three side by side (studio:kid.a.talk+kid.b.think). Every answer and every reason after a
 // wrong tap is worked out from the tables below, never written for one question.
-export const QTSA_KIDS = { b: ['Benicio', 'he', 'his', 'him'], a: ['Amparo', 'she', 'her', 'her'], r: ['Roshan', 'he', 'his', 'him'], x: ['Xiomara', 'she', 'her', 'her'], k: ['Kirsi', 'she', 'her', 'her'], u: ['Algernon', 'he', 'his', 'him'], m: ['Citlali', 'she', 'her', 'her'], t: ['Tevita', 'he', 'his', 'him'], e: ['Efrain', 'he', 'his', 'him'], g: ['the teacher', 'she', 'her', 'her'] };
+export const QTSA_KIDS = { b: ['Benicio', 'he', 'his', 'him'], a: ['Amparo', 'she', 'her', 'her'], r: ['Roshan', 'he', 'his', 'him'], x: ['Xiomara', 'she', 'her', 'her'], k: ['Kirsi', 'she', 'her', 'her'], u: ['Algernon', 'he', 'his', 'him'], m: ['Citlali', 'she', 'her', 'her'], t: ['Tevita', 'he', 'his', 'him'], e: ['Efrain', 'he', 'his', 'him'], g: ['the teacher', 'she', 'her', 'her'],
+  // Grade 1's Talking and Listening (pass QV): eight children of its own.
+  d: ['Radhika', 'she', 'her', 'her'], l: ['Lisandro', 'he', 'his', 'him'], o: ['Ozias', 'he', 'his', 'him'], v: ['Evangeline', 'she', 'her', 'her'], f: ['Florentina', 'she', 'her', 'her'], j: ['Jedidiah', 'he', 'his', 'him'], c: ['Archibald', 'he', 'his', 'him'], h: ['Thandiwe', 'she', 'her', 'her'] };
 const QTSA_POSES = { stand: '', turn: 'turning to look', down: 'looking down', soft: 'holding a soft bear', think: 'thinking', hand: 'with a hand up', ask: 'asking a question', talk: 'talking', show: 'holding up a drawing', stone: 'holding a stone', sad: 'feeling upset', call: 'calling', whisper: 'whispering', sing: 'singing', inner: 'with a quiet mouth and a voice inside', clap: 'clapping', sign: 'signing with both hands', jump: 'with a hand on the chest' };
 const QTSA_LISTS = {
   act: { sock: 'putting on the socks', shoe: 'putting on the shoes', open: 'opening the door', go: 'walking through the door', lid: 'opening the paint', dip: 'dipping the brush', cup: 'getting the cup', fill: 'filling the cup', set: 'putting the cup on the table', peel: 'peeling the banana', bite: 'eating the banana', crack: 'cracking the egg', cook: 'frying the egg', paste: 'putting on the toothpaste', teeth: 'brushing the teeth', dig: 'digging the hole', seed: 'dropping in the seed', climb: 'climbing the ladder', slide: 'going down the slide', box: 'opening the box', toy: 'taking out the toy' },
@@ -31678,16 +31843,19 @@ export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
   if (kind === 'piece') return p.length === 1 && /^(?:[BQ]|[bq]{1,3})$/.test(p[0]) ? { kind, s: p[0] } : null;
   if (kind === 'pict') return p.length === 2 && p.every((s) => qtsaHas(QTSA_SUBJECTS, s)) && p[0] !== p[1] ? { kind, big: p[0], small: p[1] } : null; // a framed picture: big in front, small far behind
   if (kind === 'beat') return p.length === 1 && /^[xo]{4,8}$/.test(p[0]) && /^x.*x$/.test(p[0]) ? { kind, row: p[0] } : null; // x a beat, o an empty place
+  if (kind === 'heap') return p.length === 1 && /^[cstvh]{3}$/.test(p[0]) && new Set(p[0]).size === 3 ? { kind, row: p[0] } : null; // three shapes in a stack, the top one first (pass QV)
+  if (kind === 'chips') return p.length === 3 && qtsaHas(QTSA_KIDS, p[0]) && /^[0-3]$/.test(p[1]) && /^(?:up|down)$/.test(p[2]) ? { kind, who: p[0], n: Number(p[1]), up: p[2] === 'up' } : null; // a child, the talking chips left, and a hand up or down (pass QV)
   if (kind === 'sound') return p.length === 1 && /^[ls]{2,5}$/.test(p[0]) ? { kind, row: p[0] } : null; // long and short sounds, as bars
   return null; };
 export const qtsaOf = (c) => { const m = /^studio:([a-zA-Z0-9.]+(?:\+[a-zA-Z0-9.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qtsaRead) ? m[1] : null; };
 export const qtsaLongShort = (row) => [...row].map((c) => (c === 'l' ? 'long' : 'short')).join(', '); // a rhythm's row of bars, read aloud
-const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle' };
+const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle', v: 'star', h: 'heart' };
 const qtsaSide = (s) => (s === 'o' ? 'nothing' : /^[BQ]$/.test(s) ? `one big ${s === 'B' ? 'circle' : 'square'}` : `${QTSA_NUM[s.length]} small ${s[0] === 'b' ? 'circle' : 'square'}${s.length > 1 ? 's' : ''}`);
 // One picture said as the lessons say it (describeChoice, and a screen reader). The two sides of a picture and a row of bars are told as they look.
 export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
   return { kid: () => `${QTSA_KIDS[f.who][0]}${QTSA_POSES[f.pose] ? ` ${QTSA_POSES[f.pose]}` : ''}`,
     look: () => { const w = [QTSA_WEAVE[f.weave], QTSA_BADGE[f.badge]].filter(Boolean).join(' and '); return `the ${QTSA_LOOKS[f.t]}${w ? ` with ${w}` : ''}`; },
+    heap: () => { const [a, b, c] = [...f.row].map((x) => QTSA_SHAPES[x]); return `a ${a} on top, a ${b} in the middle and a ${c} at the bottom`; }, chips: () => `${QTSA_KIDS[f.who][0]} with ${f.n ? QTSA_NUM[f.n] : 'no'} chip${f.n === 1 ? '' : 's'} left and a hand ${f.up ? 'up' : 'down'}`,
     pat: () => [...f.row].map((c) => QTSA_SHAPES[c]).join(', '), bal: () => `a picture with ${qtsaSide(f.l)} on one side and ${qtsaSide(f.r)} on the other`, piece: () => qtsaSide(f.s),
     pict: () => `a picture with a big ${QTSA_SUBJECTS[f.big]} in front and a small ${QTSA_SUBJECTS[f.small]} far away`,
     beat: () => { const gaps = new Set(f.row.split('x').slice(1, -1)); /* named by its spaces, all one size or not */ return gaps.size > 1 ? 'a row of dots with uneven spaces' : [...gaps][0] ? 'a row of even dots set far apart' : 'a row of even dots'; }, sound: () => qtsaLongShort(f.row) }[f.kind](); };
@@ -31699,7 +31867,7 @@ export const qtsaHeard = (tok) => { const f = qtsaRead(tok); const own = QTSA_HE
   if (f.kind === 'kid') return [f.who === 'g' ? 'teacher|grown-up|hands' : QTSA_KIDS[f.who][0]];
   if (f.kind === 'line') return [f.t.replace(/\d$/, '')]; if (f.kind === 'path') return [/^open/.test(f.t) ? 'open|gap|does not close|not come back|still a line' : 'clos|shape']; if (f.kind === 'form') return [{ ball: 'ball', box: 'box', can: 'can', cone: 'cone' }[f.t] || f.t]; if (f.kind === 'edge') return [{ table: 'table', door: 'door', hill: 'hill', peaks: 'mountain', moon: 'moon' }[f.t] || f.t];
   if (f.kind === 'feel') return [{ wall: 'wall', glass: 'glass' }[f.t] || f.t]; if (f.kind === 'warm' || f.kind === 'cool') return [f.kind]; if (qtsaHas(QTSA_LISTS, f.kind)) return [f.t];
-  return { look: () => [QTSA_LOOKS[f.t]], pat: () => [...new Set(f.row)].map((c) => QTSA_SHAPES[c]), bal: () => ['balance|side'], piece: () => [/[BQ]/.test(f.s) ? 'big' : 'small'], pict: () => [QTSA_SUBJECTS[f.big]], beat: () => ['beat|steady|silence|dots'], sound: () => ['rhythm|long|short|claps?'] }[f.kind](); };
+  return { look: () => [QTSA_LOOKS[f.t]], heap: () => [...f.row].map((c) => QTSA_SHAPES[c]), chips: () => [QTSA_KIDS[f.who][0], 'chips?'], pat: () => [...new Set(f.row)].map((c) => QTSA_SHAPES[c]), bal: () => ['balance|side'], piece: () => [/[BQ]/.test(f.s) ? 'big' : 'small'], pict: () => [QTSA_SUBJECTS[f.big]], beat: () => ['beat|steady|silence|dots'], sound: () => ['rhythm|long|short|claps?'] }[f.kind](); };
 
 // What the banks share: a token as a choice, some at random from a list, and one question made from its parts, its wrong choices each with the
 // name and the reason a child hears after tapping it. A yes or no's reason is for the one wrong word.
@@ -71293,6 +71461,193 @@ export function qua2Read(p) { const own = (o, k) => Object.prototype.hasOwnPrope
   if (p[0] === 'stage') return p.length === 3 && p[1] !== p[2] && own(QUA_TALES, p[1]) && own(QUA_TALES, p[2]) ? { kind: 'stage', a: p[1], b: p[2], name: `${quaName(p[1])} and ${quaName(p[2])} on a stage`, heard: ['play|stage|actors'] } : null;
   if (p[0] === 'bookof') return p.length === 2 && own(QUA_TALES, p[1]) ? { kind: 'bookof', k: p[1], name: `a storybook about ${quaName(p[1])}`, heard: ['story|book'] } : null; return p.length === 1 && p[0] === 'teller' ? { kind: 'teller', name: 'a storyteller with a book', heard: ['storyteller|teller|grandma'] } : null; }
 
+// ---- Grade 1's Talking and Listening (pass QV, engineer T1): the banks of the course speech-1. In plain terms: every answer and every reason after a
+// wrong tap is worked out from the tables below. The children are eight of the studio's drawn children (QTSA_KIDS, letters c d f h j l o v), and a
+// question is made by kindergarten Speech's own maker, qtsaAsk. A story is heard; no question asks for reading.
+export const QVT1_KIDS = ['d', 'l', 'o', 'v', 'f', 'j', 'c', 'h'];
+const qvt1Name = (w) => QTSA_KIDS[w][0]; const qvt1She = (w) => QTSA_KIDS[w][1]; const qvt1His = (w) => QTSA_KIDS[w][2]; const qvt1Low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+const qvt1See = (show) => ({ kind: 'studio', show, size: 118 });
+
+// Ask for the Missing Part. What will he bring? One thing broke, one stays home and one is coming, and the one that is coming is said first, in the
+// middle or last, so a child who stops listening early, or who keeps only the last thing said, goes wrong.
+export const QVT1_BRING = { drum: 'drum', kite: 'kite', camera: 'camera', bell: 'bell', guitar: 'guitar', doll: 'doll', book: 'book', truck: 'truck', umbrella: 'umbrella', flashlight: 'flashlight' };
+const QVT1_BREAKS = ['drum', 'kite', 'camera', 'bell', 'guitar', 'truck', 'umbrella', 'flashlight'];
+function qvt1End(rng) { const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w); const he = qvt1She(w); const b = pick(rng, QVT1_BREAKS); const [a, c] = qtsaSome(rng, Object.keys(QVT1_BRING).filter((x) => x !== b), 2); const T = QVT1_BRING;
+  const said = pick(rng, [`I will bring my ${T[b]}. No, wait! My ${T[b]} is broken, so I will bring my ${T[a]}. My ${T[c]} has to stay home.`, `I will bring my ${T[a]}. I wanted to bring my ${T[b]}, and it is broken. My ${T[c]} has to stay home.`, `My ${T[c]} has to stay home. I wanted to bring my ${T[b]}, and it is broken. So I will bring my ${T[a]}.`]);
+  return qtsaAsk(rng, { story: `${N} says, ${qvt1Low(said).replace(/^i /, 'I ')}`, prompt: `What will ${N} bring to school?`, answer: `icon:${a}`, key: `qvt1 bring ${b}`, explain: `${N} will bring the ${T[a]}. The ${T[b]} is broken, and the ${T[c]} stays home.`,
+    wrong: [[`icon:${b}`, `The ${T[b]}`, `is broken, so ${he} cannot bring it. Listen to the end.`], [`icon:${c}`, `The ${T[c]}`, `has to stay home. ${qtsaCap(he)} told us that, too.`]] }); }
+// News has four parts: where, when, who and how. The teller gives two of them, in either order, and leaves out two.
+export const QVT1_NEWS = {
+  where: { ask: 'Where are you going?', told: 'where', say: ['to the lake', 'to the zoo', 'to the farm', 'to the beach', 'to the fair'] },
+  when: { ask: 'When are you going?', told: 'when', say: ['on Sunday', 'after lunch', 'in the morning', 'next week', 'at three o\'clock'] },
+  who: { ask: 'Who is going with you?', told: 'who', say: ['with my uncle', 'with my cousins', 'with Grandma', 'with my class', 'with my big brother'] },
+  how: { ask: 'How will you get there?', told: 'how', say: ['by bus', 'by train', 'in a boat', 'on our bikes', 'in a red van'] } };
+const qvt1Trip = (rng) => { const w = pick(rng, QVT1_KIDS); const [p, q, r, s] = qtsaSome(rng, Object.keys(QVT1_NEWS), 4); const told = {}; for (const k of [p, q]) told[k] = pick(rng, QVT1_NEWS[k].say); const first = told.where ? ['where', p === 'where' ? q : p] : [p, q];
+  return { w, N: qvt1Name(w), he: qvt1She(w), told, both: [p, q], gone: [r, s], key: `${p} ${q}`.split(' ').sort().join(' '), news: `We are going ${told.where ? '' : 'on a trip '}${told[first[0]]} ${told[first[1]]}!` }; };
+// Did she already tell that part? The part asked about is one she told half the time, and any of the four.
+function qvt1Told(rng) { const t = qvt1Trip(rng); const yes = rng() < 0.5; const k = pick(rng, yes ? t.both : t.gone); const other = qtsaSome(rng, QVT1_KIDS.filter((x) => x !== t.w), 1)[0]; const part = `${qtsaCap(t.told[t.both[0]])}, and ${t.told[t.both[1]]}`;
+  return qtsaAsk(rng, { story: `${t.N} says, we are going${t.news.slice('We are going'.length)} ${qvt1Name(other)} wants to know ${k === 'who' ? 'who is going, too' : k === 'how' ? 'how they will get there' : k === 'where' ? 'where they are going' : 'when they are going'}.`, prompt: `Did ${t.N} already tell ${k}?`, see: qvt1See(`kid.${t.w}.talk`), yes, key: `qvt1 told ${k} ${t.key}`,
+    explain: yes ? `Yes. ${t.N} said, ${t.told[k]}, and that tells ${k}.` : `No. ${part} was all ${t.he} told, so ${k} is still missing.`, why: yes ? `would mean ${t.he} left that part out, and ${t.he} said, ${t.told[k]}.` : `would mean you heard that part. ${qtsaCap(t.he)} told ${t.both.join(' and ')}.` }); }
+// Which question asks for a part she left out? The two others get what she told already.
+function qvt1Part(rng) { const t = qvt1Trip(rng); const k = pick(rng, t.gone);
+  return qtsaAsk(rng, { story: `${t.N} says, we are going${t.news.slice('We are going'.length)}`, prompt: `Which question asks for a part ${t.N} left out?`, answer: QVT1_NEWS[k].ask, key: `qvt1 part ${k} ${t.key}`, explain: `${t.N} told ${t.both.join(' and ')}, and never told ${k}. So this question gets something new.`,
+    wrong: t.both.map((x) => [QVT1_NEWS[x].ask, 'That question', `gets something ${t.he} told already. ${qtsaCap(t.he)} said, ${t.told[x]}.`]) }); }
+// Which question will tell us which one it is? Each question here is true of some things and not of others, and a thing a child could argue about is on
+// neither list (a plane has wings, and it has wheels too, so it is not asked about wheels). The good question is a yes for one of the two alone.
+const QVT1_THINGS = { food: ['apple', 'banana', 'cake', 'pie'], ride: ['bus', 'truck', 'train'], fly: ['bird', 'butterfly'], land: ['dog', 'frog', 'fish'], wear: ['hat', 'sock', 'coat'], noise: ['drum', 'bell', 'guitar'] };
+export const QVT1_SPLITS = { 'Can you eat it?': [['food'], ['ride', 'wear', 'noise']], 'Does it have wheels?': [['ride'], ['food', 'fly', 'land', 'wear', 'noise']], 'Does it have wings?': [['fly'], ['food', 'land', 'wear', 'noise', 'ride']], 'Can you wear it?': [['wear'], ['food', 'ride', 'fly', 'land', 'noise']], 'Is it an animal?': [['fly', 'land'], ['food', 'ride', 'wear', 'noise']], 'Do you play music on it?': [['noise'], ['food', 'ride', 'fly', 'land', 'wear']] };
+const qvt1Sort = (t) => Object.keys(QVT1_THINGS).find((g) => QVT1_THINGS[g].includes(t)); const qvt1Is = (q, t) => (QVT1_SPLITS[q][0].includes(qvt1Sort(t)) ? true : QVT1_SPLITS[q][1].includes(qvt1Sort(t)) ? false : null);
+export const QVT1_PAIRS = Object.values(QVT1_THINGS).flat().flatMap((a, i, all) => all.slice(i + 1).map((b) => [a, b])).filter(([a, b]) => { const qs = Object.keys(QVT1_SPLITS); return qvt1Sort(a) !== qvt1Sort(b) && qs.some((q) => qvt1Is(q, a) !== null && qvt1Is(q, b) !== null && qvt1Is(q, a) !== qvt1Is(q, b)) && qs.filter((q) => qvt1Is(q, a) !== null && qvt1Is(q, a) === qvt1Is(q, b)).length >= 2; });
+function qvt1Split(rng) { const twins = rng() < 0.5; const [a, b] = qtsaSome(rng, pick(rng, QVT1_PAIRS.filter(([x, y]) => (twins ? Object.keys(QVT1_SPLITS).some((q) => qvt1Is(q, x) && qvt1Is(q, y)) : true))), 2); const qs = Object.keys(QVT1_SPLITS); const w = pick(rng, QVT1_KIDS); const an = (t) => `the ${t}`;
+  const good = pick(rng, qs.filter((q) => qvt1Is(q, a) !== null && qvt1Is(q, b) !== null && qvt1Is(q, a) !== qvt1Is(q, b))); const same = qs.filter((q) => qvt1Is(q, a) !== null && qvt1Is(q, a) === qvt1Is(q, b)); const both = same.filter((q) => qvt1Is(q, a)); const none = same.filter((q) => !qvt1Is(q, a)); const bad = both.length ? [pick(rng, both), pick(rng, none)] : qtsaSome(rng, none, 2);
+  const yes = qvt1Is(good, a) ? a : b;
+  return qtsaAsk(rng, { story: `${qvt1Name(w)} is thinking of ${an(a)} or ${an(b)}. You get one question.`, prompt: 'Which question will tell us which one it is?', see: { kind: 'row', items: [{ kind: 'icon', name: a }, { kind: 'icon', name: b }] }, answer: good, key: `qvt1 split ${[a, b].sort().join(' ')}`, explain: `Yes would mean the ${yes}, and no would mean the ${yes === a ? b : a}. Now we would know!`,
+    wrong: bad.map((q) => [q, 'That question', qvt1Is(q, a) ? `gets a yes for the ${a} and for the ${b}, so we still would not know.` : `gets a no for the ${a} and for the ${b}, so we still would not know.`]) }); }
+// Which answer tells enough? For each question: a whole answer, a little one that leaves us guessing, and a whole sentence about something near that does
+// not tell what was asked, with what was asked in a few words. The good answer is the longest one only some of the time.
+export const QVT1_ENOUGH = [
+  ['What did you make in art?', 'I made a clay turtle.', 'Stuff.', 'We have art in the big room on Fridays.', 'what was made'], ['What did you do at recess?', 'I raced my friend to the big tree.', 'Something fun.', 'Recess comes right after lunch.', 'what somebody did'],
+  ['What is your book about?', 'It is about a lost bear.', 'A thing.', 'I got my book from the library on Monday.', 'what is in the book'], ['How did you hurt your knee?', 'I tripped on a tree root.', 'Outside.', 'My knee has a green bandage with stars on it.', 'how it got hurt'],
+  ['What does your cat look like?', 'She is gray, and her paws are white.', 'Like a cat.', 'My cat sleeps on my bed.', 'how the cat looks'], ['Why are you wearing boots?', 'My shoes got wet this morning.', 'Because.', 'My boots used to be my sister\'s boots.', 'why the boots are on'],
+  ['What did you see at the pond?', 'I saw a duck with six babies.', 'Some things.', 'The pond is next to my aunt\'s house.', 'what was in the pond'], ['How do you play that game?', 'You roll the dice, and then you move.', 'It is easy.', 'My cousin gave me that game.', 'how to play'],
+  ['What was so funny?', 'The dog put on my hat.', 'Nothing.', 'I like to laugh with my friends at lunch.', 'what was funny'], ['What did you build?', 'I built a bridge for my toy cars.', 'A big one.', 'The blocks go back in the box.', 'what was built'],
+  ['Why did the class go outside?', 'We went out to look for bugs.', 'Just because.', 'It takes a long time to get all the coats on.', 'why they went'], ['What did your grandpa cook?', 'He cooked a big pot of rice and beans.', 'Food.', 'My grandpa has a blue kitchen.', 'what was cooked'],
+  ['What is your sister good at?', 'She can whistle any song.', 'Lots.', 'My sister is nine, and she has her own room.', 'what the sister does well'], ['How did you get so muddy?', 'I slid down the hill in the rain.', 'I just did.', 'My mom has to wash these pants.', 'how the mud got there'],
+  ['What happened to your tower?', 'My brother bumped the table, and it fell.', 'It broke.', 'My tower had red blocks and blue blocks and a flag.', 'what made it fall']];
+function qvt1Enough(rng) { const i = randInt(rng, 0, QVT1_ENOUGH.length - 1); const [ask, full, little, off, part] = QVT1_ENOUGH[i]; const w = pick(rng, QVT1_KIDS);
+  return qtsaAsk(rng, { story: `${qvt1Name(w)} asks, ${qvt1Low(ask)}`, prompt: 'Which answer tells enough?', see: qvt1See(`kid.${w}.ask`), answer: full, key: `qvt1 enough ${i}`, explain: `It tells ${part}, in a whole sentence. Now you can picture it.`, wrong: [[little, 'That answer', `leaves us guessing. We still want to know ${part}.`], [off, 'That answer', `is a whole sentence, and it does not tell ${part}.`]] }); }
+
+// Say It So I Can Do It. Which picture do the steps make? Three shapes in a stack, told from the middle, from the bottom up or from the top down.
+const QVT1_SHAPES = { c: 'circle', s: 'square', t: 'triangle', v: 'star', h: 'heart' };
+function qvt1Make(rng) { const [t, m, b] = qtsaSome(rng, Object.keys(QVT1_SHAPES), 3); const S = QVT1_SHAPES; const way = pick(rng, ['middle', 'up', 'down']); const row = t + m + b;
+  const steps = { middle: `Draw a ${S[m]}. Draw a ${S[t]} on top of the ${S[m]}. Draw a ${S[b]} under the ${S[m]}.`, up: `Draw a ${S[b]}. Draw a ${S[m]} on top of the ${S[b]}. Draw a ${S[t]} on top of the ${S[m]}.`, down: `Draw a ${S[t]}. Draw a ${S[m]} under the ${S[t]}. Draw a ${S[b]} under the ${S[m]}.` }[way];
+  const trap = { middle: m + t + b, up: b + m + t, down: b + m + t }[way]; const rest = [t + b + m, m + t + b, b + t + m, m + b + t, b + m + t].filter((x) => x !== trap); const wrong = [trap, pick(rng, rest)]; const spot = ['on top', 'in the middle', 'at the bottom'];
+  return qtsaAsk(rng, { story: steps, prompt: 'Which picture do the steps make?', answer: qtsaT(`heap.${row}`), key: `qvt1 make ${way} ${[t, m, b].sort().join('')}`, explain: `The ${S[t]} is on top, the ${S[m]} is in the middle, and the ${S[b]} is at the bottom.`,
+    wrong: wrong.map((x) => { const i = [0, 1, 2].find((n) => x[n] !== row[n]); return [qtsaT(`heap.${x}`), 'This picture', `has a ${S[x[i]]} ${spot[i]}, and the steps do not put it there.`]; }) }); }
+// What does he still need to know? Two things alike in two colors, and a direction that leaves out which one, or the place, or nothing at all.
+export const QVT1_PUT = { hat: 'hat', ball: 'ball', book: 'book', bag: 'bag', kite: 'kite', crayon: 'crayon', sock: 'sock', flag: 'flag' }; const QVT1_SPOTS = ['on the chair', 'under the bed', 'by the tree', 'in the box', 'on the bench', 'behind the door']; const QVT1_VAGUE = ['right there', 'over there', 'in that spot', 'where it goes'];
+const QVT1_CLEAR = { which: 'Which one to take', where: 'Where to put it', none: 'Nothing is missing' };
+function qvt1Clear(rng) { const t = pick(rng, Object.keys(QVT1_PUT)); const [c, d] = qtsaSome(rng, QTSA_HUES, 2); const [w, u] = qtsaSome(rng, QVT1_KIDS, 2); const k = pick(rng, ['which', 'where', 'none']); const T = QVT1_PUT[t]; const one = k === 'which' ? T : `${c} ${T}`; const spot = pick(rng, k === 'where' ? QVT1_VAGUE : QVT1_SPOTS); const N = qvt1Name(u); const he = qvt1She(u);
+  const why = { which: `is something ${N} knows. The words say the ${c} one.`, where: `is something ${N} knows. The words say, ${spot}.`, none: k === 'which' ? `would mean ${N} can start now, and there are two ${T}s.` : `would mean ${N} can start now, and ${spot} could be anywhere.` };
+  return qtsaAsk(rng, { story: `Here are a ${c} ${T} and a ${d} ${T}. ${qvt1Name(w)} says, put the ${one} ${spot}.`, prompt: `What does ${N} still need to know?`, answer: QVT1_CLEAR[k], key: `qvt1 clear ${k} ${t}`, explain: k === 'none' ? `The words say the ${c} one, and they say ${spot}. ${N} can do it.` : k === 'which' ? `There are two ${T}s, and the words do not say which color ${he} should take.` : `The words, ${spot}, do not name a place, so ${he} cannot tell.`,
+    wrong: Object.keys(QVT1_CLEAR).filter((x) => x !== k).map((x) => [QVT1_CLEAR[x], x === 'none' ? 'That one' : QVT1_CLEAR[x], why[x]]) }); }
+// Which step got left out? Two steps somebody gave, what went wrong, and the step that was missing. One wrong choice was said, and one belongs to
+// another job (a job far from this one, by its group), so neither being heard nor being new gives it away.
+export const QVT1_GONE = [
+  { g: 'soap', said: ['Wet your hands, and rub on the soap', 'Dry them with a towel'], bad: 'Now the towel is full of bubbles.', miss: 'Wash off the soap' }, { g: 'seed', said: ['Dig a little hole', 'Cover it up with dirt'], bad: 'Nothing ever grew, because there was only dirt in there.', miss: 'Drop in a seed' },
+  { g: 'mail', said: ['Write to Grandma', 'Drop it in the mailbox'], bad: 'It came right back, because nobody could tell who it was for.', miss: 'Put her name and address on it' }, { g: 'milk', said: ['Get out a cup', 'Drink it all up'], bad: 'There is nothing in there but air.', miss: 'Pour in the milk' },
+  { g: 'paint', said: ['Dip your brush in the red paint', 'Dip it in the yellow paint'], bad: 'Now the yellow paint has red streaks in it.', miss: 'Rinse the brush' }, { g: 'bike', said: ['Get on your bike', 'Ride down the path'], bad: 'There is nothing on his head to keep it safe.', miss: 'Buckle your helmet' },
+  { g: 'fish', said: ['Get out the fish food', 'Put the lid back on it'], bad: 'The fish are still hungry.', miss: 'Drop some in the water' }, { g: 'book', said: ['Pick out a library book', 'Put it in your bag'], bad: 'The librarian runs after us, because nobody knows we have it.', miss: 'Check it out at the desk' },
+  { g: 'sandwich', said: ['Get two pieces of bread', 'Press them together'], bad: 'All we can taste is bread.', miss: 'Put some cheese in the middle' }, { g: 'snow', said: ['Roll a great big ball of snow', 'Put on the hat'], bad: 'The hat is sitting on his belly.', miss: 'Make a small ball for the head' },
+  { g: 'tent', said: ['Spread the tent out on the grass', 'Crawl in with your pillow'], bad: 'It is as flat as a blanket in there.', miss: 'Put up the poles' }, { g: 'birds', said: ['Fill the bird feeder with seeds', 'Watch out the window'], bad: 'No birds come, because it is still on our kitchen table.', miss: 'Hang it in the tree' },
+  { g: 'lift', said: ['Walk into the elevator', 'Get off at our floor'], bad: 'We are just standing here, and it has not moved.', miss: 'Push the button' }, { g: 'star', said: ['Cut out a paper star', 'Stick it on the card'], bad: 'It keeps sliding right off.', miss: 'Put glue on the back' }];
+const QVT1_GONE_NEAR = [['soap', 'paint'], ['milk', 'sandwich'], ['bike', 'snow'], ['star', 'mail']];
+function qvt1Gone(rng) { const i = randInt(rng, 0, QVT1_GONE.length - 1); const G = QVT1_GONE[i]; const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w); const at = randInt(rng, 0, 1); const far = pick(rng, QVT1_GONE.filter((x) => x !== G && !QVT1_GONE_NEAR.some((p) => p.includes(x.g) && p.includes(G.g))));
+  return qtsaAsk(rng, { story: `${N} says, ${qvt1Low(G.said[0])}. Then ${qvt1Low(G.said[1])}. Oh, no! ${G.bad}`, prompt: `Which step did ${N} leave out?`, answer: G.miss, key: `qvt1 gone ${i}`, explain: `${G.miss}. It goes after the first step and before the last one.`, wrong: [[G.said[at], 'That step', `is one ${qvt1She(w)} did say. Listen for what went wrong.`], [far.miss, 'That step', 'is for some other job. It would not fix what went wrong here.']] }); }
+// Which two steps can trade places? Some pairs are free and some have to stay in order. Half of each kind say one doing word twice, so how a pair is
+// worded tells nothing.
+export const QVT1_FREE = ['Get your hat, and get your bag', 'Feed the cat, and make your bed', 'Set out the forks, and set out the plates', 'Draw a tree, and color in the sun', 'Hug Grandma, and hug Grandpa', 'Put away the blocks, and water the plant', 'Wipe the table, and wipe the chairs', 'Sharpen your pencil, and get some paper', 'Pick up the red sock, and pick up the blue sock', 'Zip up your coat, and find your gloves'];
+export const QVT1_FIXED = [['Write the card, and put it in the envelope', 'you cannot write on a card that is shut inside'], ['Get on the bus, and get off the bus', 'you have to be on it before you can get off'], ['Climb up the hill, and climb back down', 'you have to be up there before you can come down'], ['Open the box, and open the present inside it', 'the present is shut in the box'], ['Build a tower, and knock it down', 'it has to be there before it can fall'], ['Catch the ball, and throw it back', 'you have to have it before you can throw it'],
+  ['Pick up the phone, and put down the phone', 'you have to be holding it before you can put it down'], ['Unlock the gate, and walk in', 'nobody can walk through a locked gate'], ['Buy a ticket, and give it to the driver', 'you have to have one before you can give it'], ['Fold the paper hat, and put it on', 'it is only flat paper until you fold it']];
+function qvt1Trade(rng) { const free = rng() < 0.5; const frees = qtsaSome(rng, QVT1_FREE, free ? 1 : 2); const fixed = qtsaSome(rng, QVT1_FIXED, free ? 2 : 1); const it = (s) => s.split(', and ').map(qvt1Low);
+  return qtsaAsk(rng, free ? { prompt: 'Which two steps can trade places?', answer: frees[0], key: `qvt1 trade ${frees[0]}`, explain: `You can do either one first, and it all still gets done.`, wrong: fixed.map(([s, why]) => [s, 'Those two', `have to stay in order, because ${why}.`]) }
+    : { prompt: 'Which two steps have to stay in order?', answer: fixed[0][0], key: `qvt1 trade ${fixed[0][0]}`, explain: `They cannot trade places, because ${fixed[0][1]}.`, wrong: frees.map((s) => [s, 'Those two', `work both ways. Try it. First ${it(s)[1]}, and then ${it(s)[0]}.`]) }); }
+// Are the steps still in the same order? Two jobs that could go either way, said once with first and then, and once with before or after.
+export const QVT1_JOBS = { dog: ['feed the dog', 'the dog'], broom: ['sweep the floor', 'the sweeping'], plant: ['water the plant', 'the plant'], bed: ['make your bed', 'the bed'], bell: ['ring the bell', 'the bell'], book: ['find your book', 'the book'], drum: ['tap the drum', 'the drum'], block: ['stack the blocks', 'the blocks'], lamp: ['turn on the lamp', 'the lamp'] };
+function qvt1Same(rng) { const [a, b] = qtsaSome(rng, Object.keys(QVT1_JOBS), 2); const [w, u] = qtsaSome(rng, QVT1_KIDS, 2); const yes = rng() < 0.5; const [x, y] = yes ? [a, b] : [b, a]; const J = (k) => QVT1_JOBS[k][0]; const O = (k) => QVT1_JOBS[k][1];
+  const again = pick(rng, [`After you ${J(x)}, ${J(y)}`, `Before you ${J(y)}, ${J(x)}`, `${qtsaCap(J(y))} after you ${J(x)}`, `${qtsaCap(J(x))} before you ${J(y)}`]);
+  return qtsaAsk(rng, { story: `${qvt1Name(w)} says, first ${J(a)}, and then ${J(b)}. ${qvt1Name(u)} says it a new way. ${again}.`, prompt: 'Are the steps still in the same order?', see: { kind: 'row', items: qtsaSome(rng, [a, b], 2).map((n) => ({ kind: 'icon', name: n })) }, yes, key: `qvt1 same ${[a, b].sort().join(' ')}`, explain: yes ? `Yes. The words changed, and ${O(a)} still comes first.` : `No. ${qtsaCap(O(a))} came first, and now ${O(b)} comes first.`, why: `would mean ${yes ? 'they traded places' : 'nothing moved'}. In the new words, ${O(x)} comes first.` }); }
+
+// Make the Talk Grow. Which one adds something new? What somebody said, the same thing said over again, two ways to add to it, and two lines about
+// something else.
+export const QVT1_GROW = [
+  { say: 'I saw a snail on the wall', echo: 'You saw a snail on the wall', add: ['Snails leave a shiny trail', 'Was it going up or down?'] }, { say: 'My baby brother can clap now', echo: 'So he can clap now', add: ['Mine only claps for bananas', 'What does he clap for?'] },
+  { say: 'We made pizza last night', echo: 'You made a pizza', add: ['I put corn on mine', 'What did you put on top?'] }, { say: 'My tooth is loose', echo: 'Your tooth is loose', add: ['I lost one in an apple', 'Can you wiggle it with your tongue?'] },
+  { say: 'It snowed at my grandma\'s house', echo: 'It snowed there', add: ['I bet she had to dig out her car', 'Was there enough to make a snowman?'] }, { say: 'I am learning to swim', echo: 'You are learning how to swim', add: ['I can float on my back', 'Do you put your face in yet?'] },
+  { say: 'Our cat had kittens', echo: 'Your cat had some kittens', add: ['They cannot open their eyes at first', 'How many are there?'] }, { say: 'I planted a pumpkin seed', echo: 'So you planted a seed', add: ['It will need lots of room to grow', 'Did it come up yet?'] },
+  { say: 'My aunt drives a bus', echo: 'She drives a bus', add: ['She must know every street', 'Does she let you ride along?'] }, { say: 'We found a frog in our tub', echo: 'There was a frog in there', add: ['Maybe it came up for a bath', 'How did you get it back outside?'] },
+  { say: 'I can ride with no training wheels', echo: 'You do not need them', add: ['I fell six times before I got it', 'Who helped you learn?'] }, { say: 'We heard an owl last night', echo: 'You heard an owl at night', add: ['It was hunting, because they wake up when it gets dark', 'What did it sound like?'] }];
+export const QVT1_OFF = ['My shoes have lights', 'I had soup for lunch', 'Do you like my new hat?', 'My favorite color is green', 'We have a red car', 'Can I use the blue marker?', 'My birthday is in June', 'Is it time to go home?'];
+function qvt1Grow(rng) { const i = randInt(rng, 0, QVT1_GROW.length - 1); const G = QVT1_GROW[i]; const j = randInt(rng, 0, 1); const off = pick(rng, QVT1_OFF); const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w);
+  return qtsaAsk(rng, { story: `${N} says, ${G.say.startsWith('I ') ? G.say : qvt1Low(G.say)}.`, prompt: `Which one adds something new to what ${N} said?`, see: qvt1See(`kid.${w}.talk`), answer: G.add[j], key: `qvt1 grow ${i}`, explain: j ? `It asks for more about what ${N} said, so the talk can grow.` : `It is about what ${N} said, and it is new, so the talk grew.`,
+    wrong: [[G.echo, 'That one', `says what ${N} said over again, so the talk stays the same size.`], [off, 'That one', `is new, and it has nothing to do with what ${N} said.`]] }); }
+// Whose idea is he adding to? Three ideas for one Friday, and a line that fits only one of them.
+export const QVT1_IDEAS = { picnic: ['have a picnic', 'We will need a big blanket to sit on', 'sitting on a blanket'], kites: ['fly kites', 'It has to be windy that day', 'wind'], paint: ['paint the wall', 'We cannot lean on it until it dries', 'waiting for it to dry'], bread: ['bake bread', 'I will help squish the dough', 'dough'], seeds: ['plant a garden', 'We will have to water it every day', 'watering'], show: ['put on a puppet show', 'I can hide behind the curtain', 'hiding behind a curtain'],
+  train: ['ride the train', 'I hope we go through a tunnel', 'a tunnel'], race: ['have a race', 'Where will the finish line be?', 'a finish line'], fort: ['build a fort out of boxes', 'I will cut a window in the side', 'cutting a window'], mail: ['write letters to a ship captain', 'My dad has some stamps', 'stamps'], birds: ['look for birds', 'We will have to be very quiet, or they will all fly away', 'staying quiet'], wash: ['wash the school bus', 'It will take a lot of soap', 'soap'] };
+function qvt1Whose(rng) { const ks = qtsaSome(rng, Object.keys(QVT1_IDEAS), 3); const [a, b, c, u] = qtsaSome(rng, QVT1_KIDS, 4); const who = [a, b, c]; const at = randInt(rng, 0, 2); const I = QVT1_IDEAS; const N = qvt1Name;
+  const [line, clue] = [I[ks[at]][1], I[ks[at]][2]]; const said = /^I |^We'/.test(line) ? line : qvt1Low(line);
+  return qtsaAsk(rng, { story: `${N(a)} says, let us ${I[ks[0]][0]}. ${N(b)} says, let us ${I[ks[1]][0]}. ${N(c)} says, let us ${I[ks[2]][0]}. Then ${N(u)} says, ${said}${/[?]$/.test(said) ? '' : '.'}`, prompt: `Whose idea is ${N(u)} adding to?`, answer: `${N(who[at])}'s`, key: `qvt1 whose ${ks[at]}`, explain: `${N(who[at])} said, let us ${I[ks[at]][0]}, and ${N(u)} is talking about ${clue}. They fit.`,
+    wrong: [0, 1, 2].filter((n) => n !== at).map((n) => [`${N(who[n])}'s`, 'That idea', `was to ${I[ks[n]][0]}. That has nothing to do with ${clue}.`]) }); }
+// Which one is kind, and gives a reason? A friend says what is best. One answer is kind with no reason, one has a reason and is not kind.
+export const QVT1_AGREE = [
+  ['The beach is the best trip', 'I would pick the museum, because it has a real dinosaur bone', 'I just do not think so', 'That is a silly trip, because sand is itchy'], ['Dogs are the best pets', 'I think cats are, because they purr', 'I do not agree with that one', 'Only babies like dogs, because dogs lick them'], ['Winter is the best season', 'I like summer best. The days are so long', 'Winter is not my favorite one', 'That is wrong, because winter is cold'],
+  ['We should name the fish Bubbles', 'What about Stripe? It has one on its side', 'I like some other names better', 'That name is dumb, because it is for babies'], ['Tag is the best game', 'I would choose jump rope, because we can sing', 'Tag is not the one I would pick', 'You just say that because you are bad at jump rope'], ['Let us put the tent by the river', 'By the trees is better, since it is shady there', 'I would like another spot more', 'You always pick bad spots, and the river is loud'],
+  ['Purple is the best color for the door', 'I think yellow is, because you can see it from far away', 'I do not think it should be purple', 'Purple is ugly, because it is so dark'], ['The slide is the best part of the park', 'I like the swings more. I feel like a bird', 'It is not the best part for me', 'The slide is boring, so you must be, too'], ['We should read the bear book', 'Can we read the train book? We read bears on Monday', 'I would like some other book', 'Nobody likes bears, because they are so dull'],
+  ['Breakfast is the best meal', 'I think supper is, because we all eat together', 'I like some other meal more', 'That is a dumb pick, because eggs are gross'], ['Our robot should have wheels', 'I think legs are better. Then it can climb stairs', 'I do not want it to have wheels', 'Your robot is no good, because wheels get stuck'], ['Our show should be about pirates', 'What if it is about a queen? We have a crown already', 'Pirates are not what I want', 'Pirates are stupid, since they just yell'],
+  ['We should sing a loud song', 'A soft one might be better, since the baby is asleep', 'I would like some other song', 'You sing too loud, and it hurts my head']];
+function qvt1Agree(rng) { const i = randInt(rng, 0, QVT1_AGREE.length - 1); const [say, good, bare, mean] = QVT1_AGREE[i]; const [w, u] = qtsaSome(rng, QVT1_KIDS, 2); const N = qvt1Name(u); const he = qvt1She(u);
+  return qtsaAsk(rng, { story: `${qvt1Name(w)} says, ${qvt1Low(say)}. ${N} does not think so.`, prompt: `Which one is kind, and gives a reason?`, see: qvt1See(`kid.${w}.talk+kid.${u}.think`), answer: good, key: `qvt1 agree ${i}`, explain: `${N} says what ${he} thinks and why, and nobody's feelings get hurt.`, wrong: [[bare, 'That one', 'is kind enough, and it never says why.'], [mean, 'That one', `might hurt ${qvt1Name(w)}'s feelings, even though it says why.`]] }); }
+// What will help? What the listeners do tells the talker what to change: louder, slower with stops, or a turn for somebody else.
+const QVT1_HELP = { loud: 'Talk louder', slow: 'Slow down, and stop after each idea', turn: 'Let somebody else talk' };
+export const QVT1_SIGNS = { loud: ['Everybody leans in, and one friend puts a hand behind his ear.', 'The front row laughs at the joke, and the back row asks them what it was.', 'Two friends in the back get up and come closer.', 'The fan is humming, and people look at your mouth to work out the words.', 'Grandpa turns down the radio, and he still says, what was that, dear?'],
+  slow: ['You told six things in one breath, and your friends look puzzled.', 'Your friend is trying to write it down, and she is still on your first word.', 'They heard every sound, and they say, wait, go back, which part was first?', 'Your words bump together, and somebody asks, is that one word or two?', 'You raced to the end, and now they ask you to tell the middle again.'],
+  turn: ['You told all about your trip, and one friend has had her hand up the whole time.', 'You have told three stories, and nobody else has told one yet.', 'Your friend opens his mouth to say something, and shuts it again, four times.', 'You are telling the same part for the second time, and people look at the clock.', 'Everybody at the table has something to show, and only yours has been seen.'] };
+function qvt1Signs(rng) { const k = pick(rng, ['loud', 'slow', 'turn']); const i = randInt(rng, 0, 4); const why = { loud: 'would help if they could not hear you, and they can.', slow: 'would help if your words went by too fast, and they did not.', turn: 'would help if you had talked for a long time already, and here they want to hear you.' }; const name = { loud: 'Louder', slow: 'Slower', turn: 'A turn for somebody else' };
+  return qtsaAsk(rng, { story: `You are talking. ${QVT1_SIGNS[k][i]}`, prompt: 'What will help?', answer: QVT1_HELP[k], key: `qvt1 signs ${k} ${i}`, explain: { loud: 'They want to hear you, and the words are not getting to them.', slow: 'They can hear you. They just need time to think about each part.', turn: 'You have had a good long turn. Now you can listen.' }[k], wrong: Object.keys(QVT1_HELP).filter((x) => x !== k).map((x) => [QVT1_HELP[x], name[x], why[x]]) }); }
+// Who should talk next? Three children with talking chips. The next turn goes to a hand that is up, and among those to the one with the most chips left,
+// who has talked the least. Half the time the child with the most chips has a hand down, so chips alone do not tell, and a hand alone never does.
+function qvt1Next(rng) { const [a, b, c] = qtsaSome(rng, QVT1_KIDS, 3); const down = rng() < 0.5; const [n1, n2, n3] = down ? [3, 2, 1] : pick(rng, [[3, 2, 1], [3, 1, 0], [2, 1, 0], [3, 2, 0]]); const tok = (w, n, up) => qtsaT(`chips.${w}.${n}.${up ? 'up' : 'down'}`); const N = qvt1Name; const left = (n) => (n === 1 ? 'just one chip left' : n ? `${QTSA_NUM[n]} chips left` : 'no chips left');
+  const [win, nw] = down ? [b, n2] : [a, n1]; const gone = (n) => ['none', 'one time', 'two times', 'three times'][3 - n];
+  const wrong = down ? [[tok(a, n1, false), N(a), `has a hand down, so ${qvt1She(a)} is not asking to talk right now.`], [tok(c, n3, true), N(c), `has talked ${gone(n3)} already. Somebody else with a hand up has talked less.`]] : [[b, n2], [c, n3]].map(([w, n]) => [tok(w, n, true), N(w), `has talked ${gone(n)} already. Somebody else with a hand up has talked less.`]);
+  return qtsaAsk(rng, { story: 'Everybody started with three chips. You put one in the cup each time you talk.', prompt: 'Who should talk next?', answer: tok(win, nw, true), key: `qvt1 next ${win}`, explain: `${N(win)} has a hand up, and ${left(nw)}. Nobody else with a hand up has talked less.`, wrong }); }
+
+// You Two Should Meet! What do they both like? Two friends with two things each, one of them the same, said in any order.
+export const QVT1_LIKES = { drum: 'drums', frog: 'frogs', train: 'trains', kite: 'kites', dog: 'dogs', book: 'books', boat: 'boats', butterfly: 'butterflies', dinosaur: 'dinosaurs', guitar: 'guitars' };
+function qvt1Share(rng) { const [s, a, b] = qtsaSome(rng, Object.keys(QVT1_LIKES), 3); const [x, y, z] = qtsaSome(rng, QVT1_KIDS, 3); const L2 = QVT1_LIKES; const two = (k) => qtsaSome(rng, [s, k], 2).map((n) => L2[n]).join(' and '); const N = qvt1Name;
+  return qtsaAsk(rng, { story: `${N(x)} likes ${two(a)}. ${N(y)} likes ${two(b)}. They have never met, and ${N(z)} wants to give them something to talk about.`, prompt: 'What do they both like?', answer: `icon:${s}`, key: `qvt1 share ${s}`, explain: `${N(x)} likes ${L2[s]}, and ${N(y)} does, too. Now they have something to talk about.`,
+    wrong: [[`icon:${a}`, `${qtsaCap(L2[a])}`, `are something only ${N(x)} likes.`], [`icon:${b}`, `${qtsaCap(L2[b])}`, `are something only ${N(y)} likes.`]] }); }
+// What does she still not know? An introduction gives a name, how somebody knows him, and something he likes; one of the three is left out.
+const QVT1_KNOWN = ['cousin', 'neighbor', 'teammate', 'reading partner', 'bus buddy'];
+function qvt1Gave(rng) { const [w, x, y] = qtsaSome(rng, QVT1_KIDS, 3); const k = pick(rng, ['name', 'how', 'like']); const N = qvt1Name; const [he, his, him] = [qvt1She(y), qvt1His(y), QTSA_KIDS[y][3]]; const as = pick(rng, QVT1_KNOWN); const like = QVT1_LIKES[pick(rng, Object.keys(QVT1_LIKES))]; const He = qtsaCap(he);
+  const say = { name: [`this is my ${as}, and ${he} likes ${like}`, `meet somebody who likes ${like}! ${He} is my ${as}`], how: [`this is ${N(y)}, and ${he} likes ${like}`, `meet somebody who likes ${like}! This is ${N(y)}`], like: [`this is ${N(y)}, and ${he} is my ${as}`, `meet my ${as}! This is ${N(y)}`] }[k]; const T = { name: `${qtsaCap(his)} name`, how: `How ${N(w)} knows ${him}`, like: `What ${he} likes` };
+  const why = { name: `is something ${N(w)} told her. It is ${N(y)}.`, how: `is something ${N(w)} told her. ${He} is a ${as}.`, like: `is something ${N(w)} told her. ${qtsaCap(like)}!` };
+  return qtsaAsk(rng, { story: `${N(w)} says, ${N(x)}, ${pick(rng, say)}.`, prompt: `What does ${N(x)} still not know?`, see: qvt1See(`kid.${x}.stand+kid.${w}.talk+kid.${y}.stand`), answer: T[k], key: `qvt1 gave ${k} ${as}`, explain: { name: `${N(w)} never said a name, so ${N(x)} does not know what to call ${him}.`, how: `${N(w)} gave a name and something ${he} likes, and never said how they know each other.`, like: `${N(w)} gave a name and said ${he} is a ${as}. What ${he} likes is still missing.` }[k],
+    wrong: ['name', 'how', 'like'].filter((z) => z !== k).map((z) => [T[z], T[z], why[z].replace(/ told her\./, ` told ${QTSA_KIDS[x][3]}.`)]) }); }
+// Which part comes first, or last? Three parts of one happening, told out of order. Each later part says why it could not come sooner.
+export const QVT1_TOLD = [
+  ['We made a cake for Grandpa', 'The cake fell on the floor', 'The dog ate it all up', 'there was no cake to drop yet', 'the dog could not reach it until it fell'], ['I hid behind the couch', 'My sister looked all over for me', 'She found me, because I sneezed', 'nobody looks for you until you hide', 'she had to look before she could find anybody'],
+  ['We walked into the woods', 'We lost the path in there', 'A ranger showed us the way out', 'you cannot get lost before you go in', 'nobody has to help until you are lost'], ['The lights went out', 'Dad felt around for a flashlight', 'Now we could see his funny face', 'nobody needs one while the lights are on', 'it was dark until he found one'],
+  ['I threw my boomerang', 'It got stuck up in a tree', 'The wind shook it back down', 'it was in my hand until I threw it', 'it had to be stuck before it could come down'], ['My cousin told me a joke', 'I laughed with milk in my mouth', 'We had to wipe the whole table', 'there was nothing to laugh at yet', 'the table was clean until I laughed'],
+  ['Our boat got a hole in it', 'Water came in over our feet', 'We rowed back as fast as we could', 'the water had no way in yet', 'we were not in a hurry until our feet got wet'], ['I found a key in the grass', 'We tried it in every door', 'It opened the old shed', 'we had no key to try yet', 'we had to try the doors before one opened'],
+  ['We left some berries on the table', 'A bird flew in the window', 'There were blue footprints all over', 'the bird came to get those berries', 'the bird had to come in before it could step in them'], ['The bus broke down', 'We all got out and waited', 'A new bus came and took us home', 'nobody gets out while it is still going', 'we had to wait until it came'],
+  ['It snowed all night', 'We made a snowman as tall as Mom', 'The sun came out, and he melted', 'you need snow to make one', 'he had to be there before he could melt'], ['I lost my ticket', 'I looked in all my pockets', 'It was in my shoe the whole time', 'you do not look for a thing until it is lost', 'I found it only after I looked']];
+function qvt1Told2(rng) { const i = randInt(rng, 0, QVT1_TOLD.length - 1); const [a, b, c, wb, wc] = QVT1_TOLD[i]; const ask = pick(rng, ['first', 'last', 'middle']); const at = { first: 0, middle: 1, last: 2 }[ask]; const parts = [a, b, c]; const w = pick(rng, QVT1_KIDS); const mixed = pick(rng, [[1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0], [0, 2, 1]]).map((n) => parts[n]);
+  const why = ['has to come sooner. The other parts need it.', `has to wait, because ${wb}.`, `has to wait, because ${wc}.`]; const early = ask === 'last' ? 'comes sooner. Something else has to wait for it.' : null;
+  return qtsaAsk(rng, { story: `${qvt1Name(w)} tells it all mixed up. ${mixed.join('. ')}.`, prompt: { first: 'Which part comes first?', middle: 'Which part comes in the middle?', last: 'Which part comes last?' }[ask], answer: parts[at], key: `qvt1 order ${i}`, explain: { first: 'It has to be first, because everything else comes out of it.', middle: `${b} comes next, because the first part led to it.`, last: `It had to wait, because ${wc}.` }[ask],
+    wrong: [0, 1, 2].filter((n) => n !== at).map((n) => [parts[n], 'That part', n < 2 && early ? early : why[n]]) }); }
+// Which word names the feeling? Five feelings, each with its own cause, and four things that happened for each.
+export const QVT1_FEEL = {
+  nervous: ['is for before something hard or new', ['{N} sings for the whole school next, and {his} tummy flutters.', '{N} is about to jump off the high board, and {his} knees shake.', 'It is {N}\'s first day at a new school, and {his} hands are cold.', '{N} has to ask the principal something, and {he} says it over and over in {his} head.']],
+  lonely: ['is for wanting somebody to be with', ['{N} has a new ball and nobody to throw it to.', 'Everybody at the park came with a friend, and {N} swings all alone.', 'All of {N}\'s friends moved away, and the street is so quiet.', '{N} eats at a long table by {him}self, and {he} wishes somebody would sit down.']],
+  proud: ['is for doing something well', ['{N} worked on {his} bridge all week, and today it held up a brick.', '{N} fell off {his} bike ten times, and now {he} can ride to the corner.', '{N} read a whole book to {his} grandma, and {he} got every word.', '{N} told the truth when it was hard, and {he} stands up tall.']],
+  disappointed: ['is for when a good thing you hoped for does not come', ['{N} waited all week for the picnic, and then it rained.', '{N} ran to the ice cream truck, and it drove away.', '{N} opened the box {he} had hoped was a puppy, and it was a lamp.', 'The library was going to have {N}\'s favorite book today, and it does not.']],
+  frustrated: ['is for when you try and try, and it will not work', ['{N} has tied the same knot nine times, and it still comes undone.', '{N} pushes and pulls, and that last puzzle piece will not go in.', 'Every time {N} gets the card house up, it falls right down.', '{N} has rubbed and rubbed, and the marker will not come off the wall.']] };
+const QVT1_FEEL_NEAR = [['disappointed', 'frustrated'], ['disappointed', 'lonely']];
+function qvt1Feel(rng) { const F = Object.keys(QVT1_FEEL); const k = pick(rng, F); const i = randInt(rng, 0, 3); const w = pick(rng, QVT1_KIDS); const off = qtsaSome(rng, F.filter((x) => x !== k && !QVT1_FEEL_NEAR.some((p) => p.includes(x) && p.includes(k))), 2); const put = (s) => s.replace(/\{N\}/g, qvt1Name(w)).replace(/\{he\}/g, qvt1She(w)).replace(/\{him\}self/g, qvt1She(w) === 'she' ? 'herself' : 'himself').replace(/\{his\}/g, qvt1His(w));
+  return qtsaAsk(rng, { story: put(QVT1_FEEL[k][1][i]), prompt: 'Which word names the feeling?', see: qvt1See(`kid.${w}.stand`), answer: qtsaCap(k), key: `qvt1 feel ${k} ${i}`, explain: `${qtsaCap(k)} ${QVT1_FEEL[k][0]}.`, wrong: off.map((x) => [qtsaCap(x), qtsaCap(x), `${QVT1_FEEL[x][0]}. That is not what happened here.`]) }); }
+// What did she tell us? A feeling, something that would help, or both of them, in either order.
+export const QVT1_HELPS = [['I feel nervous', 'Will you walk in with me?'], ['I am lonely', 'Can I sit with you?'], ['I feel frustrated', 'Can you hold this end for me?'], ['I am worried', 'Can we call my mom?'], ['I am sad', 'May I have a hug, please?'], ['I feel mad', 'Please give me some time to calm down.'], ['I am scared', 'Can you leave the light on, please?'], ['I feel shy', 'Can you say my name first?'], ['I am so tired', 'May I lie down for a bit?'], ['I feel disappointed', 'Can we go some other day?'], ['I am excited', 'Can I tell you something, please?'], ['I am proud', 'Will you come look at my drawing?']];
+function qvt1Need(rng) { const i = randInt(rng, 0, QVT1_HELPS.length - 1); const [feel, need] = QVT1_HELPS[i]; const k = pick(rng, ['feel', 'need', 'both']); const w = pick(rng, QVT1_KIDS); const N = qvt1Name(w); const he = qvt1She(w); const T = { feel: `How ${he} feels`, need: `What ${he} needs`, both: 'Both of them' };
+  const said = k === 'feel' ? `${feel}.` : k === 'need' ? need : rng() < 0.5 ? `${feel}. ${need}` : `${need} ${feel}.`;
+  const why = k === 'feel' ? { need: `would be asking for something, and ${he} did not ask for a thing.`, both: `would mean ${he} asked for something, too. Listen again. Did ${he}?` } : k === 'need' ? { feel: `would be a word like happy, and ${he} did not say one.`, both: `would mean ${he} said a word like happy, too. Did ${he}?` } : { feel: `is there, and ${he} told us something more. Listen again.`, need: `is there, and ${he} told us something more. Listen again.` };
+  return qtsaAsk(rng, { story: `${N} says, ${said}`, prompt: `What did ${N} tell us?`, see: qvt1See(`kid.${w}.talk`), answer: T[k], key: `qvt1 need ${i}`, explain: k === 'both' ? `${N} named a feeling and said what would help. Now a friend knows just what to do.` : k === 'feel' ? `${N} named a feeling. Now we would like to know what could help.` : `${N} said what would help. We can only guess how ${he} feels.`, wrong: Object.keys(why).map((x) => [T[x], T[x], why[x]]) }); }
+Object.assign(GENERATORS, {
+  'qvt1-ask-end': (rng) => qvt1End(rng), 'qvt1-ask-told': (rng) => qvt1Told(rng), 'qvt1-ask-part': (rng) => qvt1Part(rng), 'qvt1-ask-split': (rng) => qvt1Split(rng), 'qvt1-ask-enough': (rng) => qvt1Enough(rng),
+  'qvt1-steps-make': (rng) => qvt1Make(rng), 'qvt1-steps-clear': (rng) => qvt1Clear(rng), 'qvt1-steps-gone': (rng) => qvt1Gone(rng), 'qvt1-steps-trade': (rng) => qvt1Trade(rng), 'qvt1-steps-same': (rng) => qvt1Same(rng),
+  'qvt1-talk-add': (rng) => qvt1Grow(rng), 'qvt1-talk-whose': (rng) => qvt1Whose(rng), 'qvt1-talk-kind': (rng) => qvt1Agree(rng), 'qvt1-talk-signs': (rng) => qvt1Signs(rng), 'qvt1-talk-next': (rng) => qvt1Next(rng),
+  'qvt1-meet-share': (rng) => qvt1Share(rng), 'qvt1-meet-gave': (rng) => qvt1Gave(rng), 'qvt1-meet-order': (rng) => qvt1Told2(rng), 'qvt1-meet-feel': (rng) => qvt1Feel(rng), 'qvt1-meet-need': (rng) => qvt1Need(rng),
+});
+
 // ---- Grade 1's short spoken stories (pass QV, engineer S1): the first four lessons of Stories and Books. In plain terms: four tables, each holding
 // little stories told in our own words, and every question, every answer and every reason after a wrong tap is made from its table, so no story and no
 // answer can disagree. The people are children with names no other lesson uses; kindergarten's animals and their twenty-four tales are the step below
@@ -91998,6 +92353,7 @@ export const COURSE_GAMES = {
   'philosophy-k': ['share-philosophy-k'],
   'psychology-k': ['sense-psychology-k'],
   'speech-k': ['turn-speech-k'],
+  'speech-1': ['turn-speech-1'],   // pass QV: the same circle, and the turns go either way
   'arts-k': ['spot-arts-k'],
   'econ-3': ['price-econ-3'],
   'philosophy-3': ['because-philosophy-3'],

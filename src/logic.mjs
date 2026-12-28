@@ -22050,8 +22050,44 @@ function GRADE1_READING_MODULES() { return [
     generators: ['qvr1-place-read', 'qvr1-place-room', 'qvr1-place-gap', 'qvr1-place-word', 'qvr1-place-line'],
   },
   {
-    id: 'silent-e',
+    id: 'three-letter-teams',
     order: 8,
+    title: 'Three letters together',
+    tagline: 'One sound, or three',
+    lesson: {
+      // New in pass QV (engineer r6; g1b.md's lesson 8): the trigraphs tch and dge, one sound each, beside blends of three letters (str, spl, scr), where every
+      // letter keeps its sound. The new idea is that seeing three letters is not enough: a child has to know whether they work as one. Every word has a short vowel.
+      prose: true,
+      paragraphs: ['A team can have three letters. The letters T, C and H together say just the chair sound, as in catch. The letters D, G and E together say juh, as in badge. Both teams wait for the end of a word, right after a short vowel.', 'Three letters side by side are not always a team. In string, splash and scrub, each of the first three letters keeps a sound of its own. Say all three.', 'Match has five letters and only three sounds. Split has five letters and five sounds.'],
+      keyIdea: 'The letters T, C and H say one sound together, and so do D, G and E. The first three letters of string, splash and scrub say three.',
+      pictures: [{ serial: 'P522', alt: 'A brown hen standing on top of a tall white fridge in a sunny kitchen, looking down with her head tipped to one side', step: 16 }],
+      example: { kind: 'letters', text: 'match split', caption: 'Match ends with three letters that say one sound. Split starts with three letters that say three sounds.' },
+      script: [
+        { say: 'A team can have three letters! The letters T, C and H work together, and they say just the chair sound. Cuh, the apple sound, the chair sound. Catch!', show: { kind: 'pair', a: { kind: 'icon', name: 'catch' }, b: { kind: 'letters', text: 'catch', highlight: 'tch' } } },
+        { say: 'Patch, hatch and switch end with that team, too. A chick can hatch out of an egg.', show: { kind: 'row', items: [{ kind: 'icon', name: 'patch' }, { kind: 'icon', name: 'hatch' }, { kind: 'icon', name: 'switch' }] } },
+        { say: 'These two socks match. Mmm, the apple sound, the chair sound. Match has five letters, and only three sounds!', show: { kind: 'pair', a: { kind: 'icon', name: 'match' }, b: { kind: 'letters', text: 'match', highlight: 'tch' } } },
+        { say: 'The letters D, G and E work together, too. They say juh. Buh, the apple sound, juh. Badge!', show: { kind: 'pair', a: { kind: 'icon', name: 'badge' }, b: { kind: 'letters', text: 'badge', highlight: 'dge' } } },
+        { say: 'Bridge, fridge and hedge end the same way. A hedge is a row of bushes that grows like a wall.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bridge' }, { kind: 'icon', name: 'fridge' }, { kind: 'icon', name: 'hedge' }] } },
+        { say: 'Both teams wait for the end of a word, right after a short vowel.', show: { kind: 'print', text: 'catch   badge' } },
+        { say: 'But three letters side by side are not always a team. In string, the letters S, T and R each keep a sound of their own. Sss, tuh, rrr. String!', show: { kind: 'pair', a: { kind: 'icon', name: 'string' }, b: { kind: 'letters', text: 'string', highlight: 'str' } } },
+        { say: 'Strong starts that way, too. Splash and split start with sss, puh, lll.', show: { kind: 'row', items: [{ kind: 'icon', name: 'strong' }, { kind: 'icon', name: 'splash' }, { kind: 'icon', name: 'split' }] } },
+        { say: 'Scrub starts with sss, cuh, rrr. Say all three, or scrub turns into rub.', show: { kind: 'pair', a: { kind: 'icon', name: 'scrub' }, b: { kind: 'letters', text: 'scrub', highlight: 'scr' } } },
+        { say: 'Read the word. How many sounds do its last three letters say? This word says fetch. The letters T, C and H say one sound.', show: { kind: 'letters', text: 'fetch', highlight: 'tch' } },
+        { say: 'How many sounds do the first three letters say here? This word says strip. Sss, tuh, rrr. They say three sounds, one for each letter.', show: { kind: 'letters', text: 'strip', highlight: 'str' } },
+        { say: 'Which three letters finish the word? This is a patch. It ends with the chair sound, so it is the letters T, C and H.', show: { kind: 'pair', a: { kind: 'icon', name: 'patch' }, b: { kind: 'print', text: 'pa__' } } },
+        { say: 'Which word goes with this picture? The first one says bring, and the next one says brick. The last one ends with juh, and it says bridge.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'bridge' }, b: { kind: 'print', text: 'bring   brick   bridge' } } },
+        { say: 'Read this word, and find its picture. Sss, puh, lll, the igloo sound, tuh. Is it the splash, the split or the switch? It is the split.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'split' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'splash' }, { kind: 'icon', name: 'split' }, { kind: 'icon', name: 'switch' }] } } },
+        { say: 'Now read a line. A frog on a bridge. A cat or a duck can stand on a bridge, too, so read every word.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a frog on a bridge' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'frog~on-bridge' }, { kind: 'icon', name: 'duck~on-bridge' }] } } },
+        { say: 'Your turn. Read this silly line, and see it in your mind.', show: { kind: 'print', text: 'a hen on a fridge' } },
+        { say: 'Did you see a hen on a fridge? With a grown-up, hunt in a book for words that end with T, C and H, or with D, G and E.', show: { kind: 'icon', name: 'hen~on-fridge' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches the trigraphs tch and dge and the blends of three letters str, spl and scr, and leaves out the digraphs and the other blends) and Common Core RF.1.3.b (decode regularly spelled one-syllable words).'],
+    generators: ['qvr6-three-read', 'qvr6-three-word', 'qvr6-three-count', 'qvr6-three-gap', 'qvr6-three-line'],
+  },
+  {
+    id: 'silent-e',
+    order: 9,
     title: 'The silent e',
     tagline: 'It makes the vowel say its name',
     lesson: {
@@ -22088,7 +22124,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'open-vowels',
-    order: 9,
+    order: 10,
     title: 'Nothing shuts it in',
     tagline: 'A vowel at the end says its name',
     lesson: {
@@ -22125,7 +22161,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'ai-ay-ee-ea',
-    order: 10,
+    order: 11,
     title: 'Two vowels, one name',
     tagline: 'Teams that say A and E',
     lesson: {
@@ -22162,7 +22198,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'oa-ow-igh',
-    order: 11,
+    order: 12,
     title: 'Teams that say O and I',
     tagline: 'Two letters, or three',
     lesson: {
@@ -22196,8 +22232,117 @@ function GRADE1_READING_MODULES() { return [
     generators: ['qvr2-oi-read', 'qvr2-oi-word', 'qvr2-oi-gap', 'qvr2-oi-sound', 'qvr2-oi-line'],
   },
   {
+    id: 'oi-ou',
+    order: 13,
+    title: 'Sounds that slide',
+    tagline: 'Your mouth moves as you say them',
+    lesson: {
+      // New in pass QV (engineer r6; g1b.md's lesson 13): the diphthongs. Two new ideas: a vowel sound can slide while it is said, and one team, the letters O and
+      // W, has two sounds, so a reader tries both and keeps the word he knows. A sound is named by a word it is heard in, the vowel sound in cow, never the cow sound.
+      prose: true,
+      paragraphs: ['Some vowel sounds slide. Say oy, and feel your mouth move from one shape to another. The letters O and I say that sound inside a word, as in coin, and the letters O and Y say it at the end, as in boy.', 'The letters O and U say another sliding sound, ow, as in house. The letters O and W can say it, too, as in cow. In snow, though, the letters O and W say the name of the letter O.', 'So how do you read a new word with O and W in it? Try both sounds, and keep the one that makes a word you know.'],
+      keyIdea: 'The letters O and I, or O and Y, say the vowel sound in boy. The letters O and U say the vowel sound in cow. The letters O and W have two sounds, so try both.',
+      pictures: [{ serial: 'P523', alt: 'A black and white cow lying on top of a big puffy white cloud in a clear blue sky, chewing happily, green hills far below', step: 16 }],
+      example: { kind: 'letters', text: 'coin house cow', caption: 'Coin has the vowel sound in boy. House and cow have the other sliding sound, ow.' },
+      script: [
+        { say: 'Say ooh, and hold it. Your mouth stays still. Now say oy. Did you feel your mouth move? Some vowel sounds slide!', show: { kind: 'letters', text: 'boy', highlight: 'oy' } },
+        { say: 'The letters O and Y say that sound at the end of a word. Buh, oy. Boy! Toy ends the same way. We call it the vowel sound in boy.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boy' }, { kind: 'icon', name: 'toy' }] } },
+        { say: 'Inside a word, the letters O and I say it. Cuh, oy, nnn. Coin!', show: { kind: 'pair', a: { kind: 'icon', name: 'coin' }, b: { kind: 'letters', text: 'coin', highlight: 'oi' } } },
+        { say: 'Point, boil and soil have that team, too. Water bubbles when it starts to boil, and soil is the dirt that plants grow in.', show: { kind: 'row', items: [{ kind: 'icon', name: 'point' }, { kind: 'icon', name: 'boil' }, { kind: 'icon', name: 'soil' }] } },
+        { say: 'Our words almost never end with the letter I. So use O and I inside a word, and O and Y at the end.', show: { kind: 'print', text: 'coin   boy' } },
+        { say: 'Now say ow, as if you bumped your toe. That one slides, too! The letters O and U say it in house. Huh, ow, sss. House!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'house' }, b: { kind: 'letters', text: 'house', highlight: 'ou' } } },
+        { say: 'Cloud, couch, mouth and mouse have that team, too.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cloud' }, { kind: 'icon', name: 'couch' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'mouth' }, { kind: 'icon', name: 'mouse' }] } } },
+        { say: 'The letters O and W can say it as well. Cuh, ow. Cow! Owl, crown and clown have the vowel sound in cow.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cow' }, { kind: 'pic', name: 'owl' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'crown' }, { kind: 'icon', name: 'clown' }] } } },
+        { say: 'But you met those two letters in snow and crow, and there they say the name of the letter O. One team, two sounds!', show: { kind: 'row', items: [{ kind: 'icon', name: 'snow' }, { kind: 'icon', name: 'crow' }] } },
+        { say: 'So how do you know? Try both, and keep the one that makes a word you know. Buh, rrr, oh, nnn? No. Buh, rrr, ow, nnn. Brown!', show: { kind: 'letters', text: 'brown', highlight: 'ow' } },
+        { say: 'Read the word. What do its O and W say? Try ow, then try oh. This word says slow, so they say oh, like snow.', show: { kind: 'letters', text: 'slow', highlight: 'ow' } },
+        { say: 'Which team finishes the word? This is a toy. We hear the vowel sound in boy, and the gap is at the end. It is the letters O and Y.', show: { kind: 'pair', a: { kind: 'icon', name: 'toy' }, b: { kind: 'print', text: 't__' } } },
+        { say: 'Which word goes with this picture? The first one says moth, and the next one says math. The last one has the letters O and U, and it says mouth.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'mouth' }, b: { kind: 'print', text: 'moth   math   mouth' } } },
+        { say: 'Read this word, and find its picture. Is it the crow, the crown or the cow? Cuh, rrr, ow, nnn. It is the crown.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'crown' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'crow' }, { kind: 'icon', name: 'crown' }, { kind: 'icon', name: 'cow' }] } } },
+        { say: 'Now read a line. A mouse on a couch. A mouse can sit by a couch, too, so read every word.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a mouse on a couch' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'mouse~on-couch' }, { kind: 'icon', name: 'mouse~by-couch' }] } } },
+        { say: 'Your turn. Read this silly line, and see it in your mind.', show: { kind: 'print', text: 'a cow on a cloud' } },
+        { say: 'Did you see a cow on a cloud? With a grown-up, hunt for the letters O and W in a book. Do they say ow or oh?', show: { kind: 'icon', name: 'cow~on-cloud' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches the diphthongs oi, oy, ou and ow, and leaves out the other vowel teams and the other kinds of syllable) and Common Core RF.1.3.b (decode regularly spelled one-syllable words).'],
+    generators: ['qvr6-oi-read', 'qvr6-oi-word', 'qvr6-oi-gap', 'qvr6-oi-ow', 'qvr6-oi-line'],
+  },
+  {
+    id: 'oo-ew-aw',
+    order: 14,
+    title: 'Moon and book',
+    tagline: 'Two O\'s, two sounds',
+    lesson: {
+      // New in pass QV (engineer r6; g1b.md's lesson 14): two of the letter O with two sounds, moon's and book's, and the teams ew and aw. The words with two
+      // sounds in American speech (roof, root, room) are asked nowhere, and no question sets aw beside a short o, since many families say cot and caught alike.
+      prose: true,
+      paragraphs: ['Two of the letter O can say ooh, as in moon. They can also say the short sound in book. The letters look just the same, so try both sounds, and keep the one that makes a word you know.', 'The letters E and W can say ooh, too, as in chew. They mostly stand at the end of a word.', 'The letters A and W say aw, as in saw. You find them at the end of claw and inside hawk.'],
+      keyIdea: 'Two of the letter O have two sounds, one in moon and one in book. The letters E and W say the sound in moon, and the letters A and W say the sound in saw.',
+      pictures: [{ serial: 'P524', alt: 'A brown hawk perched on the tip of a glowing yellow crescent moon in a deep blue night sky with a few stars', step: 16 }],
+      example: { kind: 'letters', text: 'moon book saw', caption: 'Moon and book have the same two letters in the middle, and two sounds. Saw has a sound of its own.' },
+      script: [
+        { say: 'Here are two of the letter O, side by side. In moon, they say ooh. Mmm, ooh, nnn. Moon!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moon' }, b: { kind: 'letters', text: 'moon', highlight: 'oo' } } },
+        { say: 'Push your lips out, and say ooh. Spoon, broom and goose have the vowel sound in moon, and so do boot and tooth.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'spoon' }, { kind: 'icon', name: 'broom' }, { kind: 'icon', name: 'goose' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'boot' }, { kind: 'icon', name: 'tooth' }] } } },
+        { say: 'Now say book. It has the very same two letters, but your lips do not push out, and the sound is short.', show: { kind: 'pair', a: { kind: 'icon', name: 'book' }, b: { kind: 'letters', text: 'book', highlight: 'oo' } } },
+        { say: 'Foot, hook and wood have the vowel sound in book, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'foot' }, { kind: 'icon', name: 'hook' }, { kind: 'icon', name: 'wood' }] } },
+        { say: 'One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.', show: { kind: 'print', text: 'moon   book' } },
+        { say: 'Read the word. What do its two O\'s say? Fff, ooh, duh. This word says food, so they say the sound in moon.', show: { kind: 'letters', text: 'food', highlight: 'oo' } },
+        { say: 'The letters E and W can say ooh as well. The chair sound, ooh. Chew! You mostly find them at the end of a word.', show: { kind: 'pair', a: { kind: 'icon', name: 'chew' }, b: { kind: 'letters', text: 'chew', highlight: 'ew' } } },
+        { say: 'Screw and stew end with that team. A screw holds things together, and a stew is a thick soup.', show: { kind: 'row', items: [{ kind: 'icon', name: 'screw' }, { kind: 'icon', name: 'stew' }] } },
+        { say: 'Now drop your chin, and say aw. The letters A and W say that. Sss, aw. Saw! It is the vowel sound in saw.', show: { kind: 'pair', a: { kind: 'icon', name: 'saw' }, b: { kind: 'letters', text: 'saw', highlight: 'aw' } } },
+        { say: 'Paw, claw and straw end with it. A crab can pinch with its claw!', show: { kind: 'row', items: [{ kind: 'icon', name: 'paw' }, { kind: 'icon', name: 'claw' }, { kind: 'icon', name: 'straw' }] } },
+        { say: 'Yawn and hawk have it inside. A hawk is a big bird that hunts. Huh, aw, cuh. Hawk!', show: { kind: 'row', items: [{ kind: 'icon', name: 'yawn' }, { kind: 'icon', name: 'hawk' }] } },
+        { say: 'Which team finishes the word? This is a claw. We hear the vowel sound in saw, so it is the letters A and W.', show: { kind: 'pair', a: { kind: 'icon', name: 'claw' }, b: { kind: 'print', text: 'cl__' } } },
+        { say: 'Which word goes with this picture? The first one says hawk, and the next one says hike. The last one has two of the letter O, and it says hook.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'hook' }, b: { kind: 'print', text: 'hawk   hike   hook' } } },
+        { say: 'Read this word, and find its picture. Is it the boot, the foot or the book? It starts with fff and ends with tuh. It is the foot.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'foot' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'boot' }, { kind: 'icon', name: 'foot' }, { kind: 'icon', name: 'book' }] } } },
+        { say: 'Now read a line. A goose on a stool. A goose can stand by a stool, too, so read every word.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a goose on a stool' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'goose~on-stool' }, { kind: 'icon', name: 'goose~by-stool' }] } } },
+        { say: 'Your turn. Read this line, and see it in your mind.', show: { kind: 'print', text: 'a hawk on a moon' } },
+        { say: 'Did you see a hawk on a moon? With a grown-up, hunt for two O\'s in a book. Say the word both ways, and keep the one you know.', show: { kind: 'icon', name: 'hawk~on-moon' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches the vowel teams oo, ew and aw, and leaves out the other teams, the diphthongs and the other kinds of syllable) and Common Core RF.1.3.b (decode regularly spelled one-syllable words).'],
+    generators: ['qvr6-oo-read', 'qvr6-oo-word', 'qvr6-oo-gap', 'qvr6-oo-two', 'qvr6-oo-line'],
+  },
+  {
+    id: 'r-changes-it',
+    order: 15,
+    title: 'The letter r changes a vowel',
+    tagline: 'Car, corn and bird',
+    lesson: {
+      // New in pass QV (engineer r6; g1b.md's lesson 15): r after a vowel. The new idea is that one letter changes the sound before it (cat, cart), and that three
+      // spellings share er's sound, so no question ever asks a child to choose among er, ir and ur: nothing heard tells them apart.
+      prose: true,
+      paragraphs: ['The letter r changes the vowel that stands right before it. Cat has the apple sound. Put the letter r after its vowel, and it turns into cart, with a new sound.', 'The letters A and R say the vowel sound in car. The letters O and R say or, as in corn.', 'The letters E and R, I and R, and U and R all say er, as in fern, bird and nurse. You cannot hear which one a word has, so you learn it by reading the word many times.'],
+      keyIdea: 'When the letter r stands right after a vowel, the two make a new sound together, as in car, corn and bird.',
+      pictures: [{ serial: 'P525', alt: 'A brown horse sitting carefully on the roof of a small red car parked on a country road, green fields around it', step: 17 }],
+      example: { kind: 'letters', text: 'cat cart', caption: 'Cat has the apple sound. Cart has the vowel sound in car.' },
+      script: [
+        { say: 'This is a cat. Put the letter r after its vowel, and the word says cart. The apple sound is gone!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'cart' }] }, b: { kind: 'print', text: 'cat   cart' } } },
+        { say: 'When the letter r stands right after a vowel, as it does in cart, the letter r is the boss. The two letters make a new sound together.', show: { kind: 'letters', text: 'cart', highlight: 'ar' } },
+        { say: 'The letters A and R say the vowel sound in car. Star, jar and card have it, too.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'car' }, { kind: 'icon', name: 'star' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'jar' }, { kind: 'icon', name: 'card' }] } } },
+        { say: 'So do barn, yarn, shark, scarf and arm.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'barn' }, { kind: 'icon', name: 'yarn' }, { kind: 'icon', name: 'shark' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'scarf' }, { kind: 'icon', name: 'arm' }] } } },
+        { say: 'The letters O and R say or. Cuh, or, nnn. Corn! It is the vowel sound in corn, and fork and horse have it, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'corn' }, { kind: 'icon', name: 'fork' }, { kind: 'icon', name: 'horse' }] } },
+        { say: 'Now look at bird. The letters I and R say er. Buh, er, duh. Bird!', show: { kind: 'pair', a: { kind: 'icon', name: 'bird' }, b: { kind: 'letters', text: 'bird', highlight: 'ir' } } },
+        { say: 'Girl, shirt and skirt have the vowel sound in bird.', show: { kind: 'row', items: [{ kind: 'icon', name: 'girl' }, { kind: 'icon', name: 'shirt' }, { kind: 'icon', name: 'skirt' }] } },
+        { say: 'Here is a surprise. Fern has E and R, and nurse and purse have U and R, but all of them say er, just like bird! A fern is a green plant.', show: { kind: 'row', items: [{ kind: 'icon', name: 'fern' }, { kind: 'icon', name: 'nurse' }, { kind: 'icon', name: 'purse' }] } },
+        { say: 'Your ears cannot tell which letters say er. Your eyes learn it, a word at a time.', show: { kind: 'print', text: 'fern   bird   nurse' } },
+        { say: 'Read the word. Which picture has the same vowel sound? Tuh, er, nnn. Turn! Is it the car, the corn or the bird? You hear er in bird, so it is the bird.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'turn' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'car' }, { kind: 'icon', name: 'corn' }, { kind: 'icon', name: 'bird' }] } } },
+        { say: 'Put the letter r after the vowel. Read the new word, and find its picture. Bid turns into bird.', show: { kind: 'pair', a: { kind: 'icon', name: 'bird' }, b: { kind: 'print', text: 'bid   bird' } } },
+        { say: 'Take away the letter r. Read what is left, and find its picture. Curb turns into cub, hurt turns into hut, and port turns into pot.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cub' }, { kind: 'icon', name: 'hut' }, { kind: 'icon', name: 'pot' }] } },
+        { say: 'Chirp turns into chip, and carp turns into cap. A carp is a big fish, and a cap is a hat.', show: { kind: 'row', items: [{ kind: 'icon', name: 'chip' }, { kind: 'icon', name: 'cap' }] } },
+        { say: 'Which team finishes the word? This is a barn. We hear the vowel sound in car, so it is the letters A and R.', show: { kind: 'pair', a: { kind: 'icon', name: 'barn' }, b: { kind: 'print', text: 'b__n' } } },
+        { say: 'Read this word, and find its picture. Is it the shirt, the shark or the scarf? It starts with shh, and it has the vowel sound in car. It is the shark.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'shark' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'shirt' }, { kind: 'icon', name: 'shark' }, { kind: 'icon', name: 'scarf' }] } } },
+        { say: 'Now read a line. A bird on a barn. A bird can sit by a barn, too, so read every word.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'a bird on a barn' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'bird~on-barn' }, { kind: 'icon', name: 'bird~by-barn' }] } } },
+        { say: 'Your turn. Read this silly line, and see it in your mind.', show: { kind: 'print', text: 'a horse on a car' } },
+        { say: 'Did you see a horse on a car? With a grown-up, hunt in a book for a vowel with an r after it. Does it sound like car, corn or bird?', show: { kind: 'icon', name: 'horse~on-car' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS 1.2B.iii in part (decoding words with closed syllables; open syllables; VCe syllables; vowel teams, including vowel digraphs and diphthongs; and r-controlled syllables; this lesson teaches r-controlled syllables, and leaves out the other kinds of syllable) and Common Core RF.1.3.b (decode regularly spelled one-syllable words).'],
+    generators: ['qvr6-r-read', 'qvr6-r-swap', 'qvr6-r-gap', 'qvr6-r-same', 'qvr6-r-line'],
+  },
+  {
     id: 'read-the-sentence',
-    order: 12,
+    order: 16,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -64667,22 +64812,30 @@ export const G1_WORDS = {
   ck: ['duck', 'sock', 'rock', 'lock', 'clock', 'truck', 'block', 'brick'], ng: ['ring', 'king', 'wing', 'swing', 'string'], wh: ['whisk'] };
 // The words whose t and h buzz, with the voice on (that), and not with air alone (thumb). A word with both would need its own row.
 export const G1_BUZZY = new Set(['this', 'that', 'them', 'then', 'than', 'thus', 'the']);
-const G1_TEAMS = { sh: 'shh', ch: 'the chair sound', th: 'the thumb sound', ck: 'cuh', ng: "sing's last sound", wh: 'wuh', ll: 'lll', ss: 'sss', ff: 'fff', zz: 'zzz' };
+const G1_TEAMS = { sh: 'shh', ch: 'the chair sound', th: 'the thumb sound', ck: 'cuh', ng: "sing's last sound", wh: 'wuh', ll: 'lll', ss: 'sss', ff: 'fff', zz: 'zzz', se: 'sss', tch: 'the chair sound', dge: 'juh' };
 const G1_LETTERS = { ...CONSONANT_SOUND, k: 'cuh', v: 'vvv', x: 'cuh-sss', y: 'yuh', z: 'zzz' };
 // A word's letters and teams in order: ship is sh, i, p.
 // A vowel that says its name is one part of its own (pass QV, engineer r2): a team (ai, igh), a vowel with a silent e after the next sound (cape is c,
 // a_e, p) and an open one, last in its word (go is g, o_; fly is f, l, y_). G1_LONG says whose name each one is. Words that break the rule (have, to)
-// are in G1_ODD and are cut letter by letter; a word whose team says another sound (cow, bread) is not for this table.
+// are in G1_ODD and are cut letter by letter; a word whose team says a sound neither list has (bread) is not for this table.
 const G1_LONG = { ai: 'A', ay: 'A', ee: 'E', ea: 'E', oa: 'O', ow: 'O', igh: 'I', a_e: 'A', e_e: 'E', i_e: 'I', o_e: 'O', u_e: 'U', e_: 'E', i_: 'I', o_: 'O', y_: 'I' };
 const G1_NAMES = { A: 'ay', E: 'ee', I: 'eye', O: 'oh', U: 'you' };
 const G1_ODD = new Set(['have', 'give', 'the', 'to', 'do', 'who', 'come', 'some', 'love', 'one', 'done', 'gone']);
-const G1_CUT = /igh|ai|ay|ee|ea|oa|ow|sh|ch|th|ck|ng|wh|ll|ss|ff|zz|[a-z]/g;
-export const g1Parts = (word) => { const w = String(word); const cut = (x) => x.match(G1_CUT) || [];
-  const m = G1_ODD.has(w) ? null : /^([^aeiou]*)([aeiou])([^aeiouwy]{1,2})e$/.exec(w) || /^([^aeiou]+)([eioy])()$/.exec(w);
+// Since engineer r6 (pass QV) the teams whose vowel says neither its name nor a short sound are cut too: oi, oy, ou, oo, ew, aw and a vowel with an r after
+// it. Two teams have two sounds, so a word is looked up: ow is cow's in G1_COW and snow's elsewhere, oo is book's in G1_FOOT and moon's elsewhere, and the
+// part is written ow~ or oo~ there. G1_HOME names each sound by a word it is heard in, with two more words for a question that already shows the first.
+// tch and dge are one sound each, and the se that ends house, goose or horse is one sss.
+const G1_COW = new Set(['cow', 'owl', 'crown', 'clown', 'down', 'brown', 'gown', 'frown', 'growl', 'plow', 'crowd', 'prowl', 'now', 'how', 'town', 'wow']);
+const G1_FOOT = new Set(['book', 'foot', 'hook', 'wood', 'good', 'took', 'cook', 'stood', 'hood', 'shook', 'brook', 'look', 'wool']);
+const G1_HOME = { oi: ['boy', 'joy', 'toy'], oy: ['boy', 'joy', 'toy'], ou: ['cow', 'now', 'how'], 'ow~': ['cow', 'now', 'how'], oo: ['moon', 'zoo', 'too'], ew: ['moon', 'zoo', 'too'], 'oo~': ['book', 'good', 'look'], aw: ['saw', 'jaw', 'law'], ar: ['car', 'far', 'jar'], or: ['corn', 'for', 'born'], er: ['bird', 'her', 'fur'], ir: ['bird', 'her', 'fur'], ur: ['bird', 'her', 'fur'] };
+const G1_SAID = { oi: 'oy', oy: 'oy', ou: 'ow', 'ow~': 'ow', oo: 'ooh', ew: 'ooh', 'oo~': 'the vowel sound in book', aw: 'aw', ar: 'the vowel sound in car', or: 'or', er: 'er', ir: 'er', ur: 'er' };
+const G1_CUT = /igh|tch|dge|ai|ay|ee|ea|oa|ow|oi|oy|ou|oo|ew|aw|ar|or|er|ir|ur|se$|sh|ch|th|ck|ng|wh|ll|ss|ff|zz|[a-z]/g;
+export const g1Parts = (word) => { const w = String(word); const cut = (x) => (x.match(G1_CUT) || []).map((p) => (p === 'ow' && G1_COW.has(w) ? 'ow~' : p === 'oo' && G1_FOOT.has(w) ? 'oo~' : p));
+  const m = G1_ODD.has(w) || /(?:dge|rse)$/.test(w) ? null : /^([^aeiou]*)([aeiou])([^aeiouwy]{1,2})e$/.exec(w) || /^([^aeiou]+)([eioy])()$/.exec(w);
   return m ? [...cut(m[1]), m[2] + (m[3] ? '_e' : '_'), ...cut(m[3])] : cut(w); };
 // The letter whose name a word's vowel says, or null where its vowel is short.
 export const g1Long = (w) => { const p = g1Parts(w).find((x) => G1_LONG[x]); return p ? G1_LONG[p] : null; };
-export const g1Sound = (part, w = '') => (G1_LONG[part] ? G1_NAMES[G1_LONG[part]] : part === 'th' && G1_BUZZY.has(w) ? 'the buzzy sound in that' : G1_TEAMS[part] || (VOWEL_ANCHOR[part] ? `the ${VOWEL_ANCHOR[part]} sound` : G1_LETTERS[part]));
+export const g1Sound = (part, w = '') => (G1_LONG[part] ? G1_NAMES[G1_LONG[part]] : G1_SAID[part] ? G1_SAID[part] : part === 'th' && G1_BUZZY.has(w) ? 'the buzzy sound in that' : G1_TEAMS[part] || (VOWEL_ANCHOR[part] ? `the ${VOWEL_ANCHOR[part]} sound` : G1_LETTERS[part]));
 export const g1Sounds = (w) => g1Parts(w).map((p) => g1Sound(p, w));
 export const g1Run = (w) => g1Sounds(w).join(', ');
 const g1Vowel = (w) => g1Parts(w).find((p) => VOWEL_ANCHOR[p]);
@@ -64696,7 +64849,7 @@ export function g1Apart(o, w) {
   const lost = b.find((x) => !a.includes(x)); if (lost) return { verb: 'has no', mine: lost, want: lost };
   return { verb: 'has', mine: a.find((x) => !b.includes(x)), want: null };
 }
-const QVR1_ANIMALS = new Set(['cat', 'fox', 'frog', 'whale', 'bee', 'snail']);   // the ones drawn as sign-in animals; every other word is an icon
+const QVR1_ANIMALS = new Set(['cat', 'fox', 'frog', 'whale', 'bee', 'snail', 'owl']);   // the ones drawn as sign-in animals; every other word is an icon
 const qvr1Pic = (w) => ({ kind: QVR1_ANIMALS.has(w) ? 'pic' : 'icon', name: w === 'hill' ? 'hill~plain' : w });
 const qvr1Tok = (w) => { const v = qvr1Pic(w); return `${v.kind}:${v.name}`; };
 const qvr1Print = (w) => `print:${w}`;
@@ -65182,6 +65335,132 @@ Object.assign(GENERATORS, {
     return qvr4Ask(rng, { story: `Listen. ${qvr4Tale(x)}`, prompt: `Which part tells you that ${what}?`, answer, key: `qvr4 tale ${x.who} ${x.at}`, explain: `${answer}. That is how we know that ${what}.`, wrong: wrong.map((s) => [s, 'That part', 'is in the story, but it tells us something else.']) });
   },
 });
+
+// ---------- Pass QV, engineer r6 (qvr6): the last vowel sounds of grade 1 and the teams of three letters, and the banks of Three letters together, Sounds
+// that slide, Moon and book, and The letter r changes a vowel ----------
+// In plain terms: these banks stand on r1's table of words and r2's makers. A word is cut into its letters and teams by g1Parts, so each sound, and the
+// reason a wrong tap is wrong, is worked out from the spelling. A vowel sound with no name of its own (cow's, car's) is named by a word it is heard in,
+// and that word is changed for another wherever the first is on the screen, so a reason never names the answer.
+Object.assign(G1_WORDS, {
+  tch: ['catch', 'patch', 'hatch', 'match', 'switch'], dge: ['bridge', 'badge', 'fridge', 'hedge'], three: ['string', 'strong', 'splash', 'split', 'scrub'],
+  oi: ['coin', 'point', 'boil', 'soil'], oy: ['boy', 'toy'], ou: ['house', 'mouse', 'cloud', 'couch', 'mouth'], 'ow~': ['cow', 'owl', 'crown', 'clown'],
+  oo: ['moon', 'spoon', 'broom', 'boot', 'tooth', 'goose'], 'oo~': ['book', 'foot', 'hook', 'wood'], ew: ['chew', 'screw', 'stew'], aw: ['saw', 'paw', 'claw', 'straw', 'yawn', 'hawk'],
+  ar: ['car', 'star', 'jar', 'card', 'barn', 'cart', 'shark', 'scarf', 'arm', 'yarn'], or: ['corn', 'fork', 'horse'], er: ['fern'], ir: ['bird', 'shirt', 'girl', 'skirt'], ur: ['nurse', 'purse'] });
+// The word a vowel sound is named by, never one that is on the screen (seen), and the sound said whole.
+const qvr6Home = (part, seen = []) => G1_HOME[part].find((x) => !seen.includes(x)) || G1_HOME[part][0];
+const qvr6Part = (w) => g1Parts(w).find((p) => G1_HOME[p]);
+const qvr6Vow = (w, seen = []) => (qvr6Part(w) ? `the vowel sound in ${qvr6Home(qvr6Part(w), seen)}` : qvr2Vow(w));
+// A word said sound by sound; the words car and book, which name their own sounds, borrow another word there.
+const qvr6Run = (w) => g1Parts(w).map((p) => (G1_SAID[p] && G1_SAID[p].startsWith('the ') ? `the vowel sound in ${qvr6Home(p, [w])}` : g1Sound(p, w))).join(', ');
+// What sets two words of one vowel sound apart, as r2's qvr2Apart has it; a word that ends with its vowel sound (car) has it named by a word not on the screen.
+const qvr6Apart = (o, w, seen) => qvr2Apart(o, w).map((s) => { const m = /^the vowel sound in ([a-z]+)$/.exec(s || ''); return m ? qvr6Vow(m[1], seen) : s; });
+const QVR6_ACTS = new Set(['point', 'boil', 'chew', 'yawn', 'catch', 'hatch', 'match', 'split', 'splash', 'scrub', 'strong', ...QVR2_ACTS]);   // a picture of what one does, so its reason does not begin The boil
+// Why a tapped picture, or a tapped printed word, is not the one: its vowel first, and where the vowels are one, its first sound, its last, and a sound one has
+// and the other has not.
+const qvr6PicWhy = (o, w, seen, what = 'this word') => { const act = QVR6_ACTS.has(o); const name = act ? 'That picture' : `The ${o}`; const say = act ? `is for ${o}. It ` : ''; const want = g1Long(w) ? `the vowel in ${what} says ${g1Long(w)}` : `${what} has ${qvr6Vow(w, seen)}`;
+  if (qvr6Vow(o) !== qvr6Vow(w)) return { name, why: act ? `is for ${o}, and ${want}.` : `has ${g1Long(o) ? `a vowel that says ${g1Long(o)}` : qvr6Vow(o, seen)}, and ${want}.` };
+  const d = qvr6Apart(o, w, seen); return { name, why: d[0] === 'has no' ? `${say}has no ${d[1]}, and ${what} does.` : d[2] === null ? `${say}has ${d[1]} in it, and ${what} does not.` : `${say}${d[0]} ${d[1]}, and ${what} ${d[0]} ${d[2]}.` }; };
+const qvr6WordWhy = (o, w, seen) => { const own = (x) => (qvr6Part(x) ? `${qvr6Home(qvr6Part(x), seen)}'s` : null); const want = own(w) ? `we want ${own(w)}` : g1Long(w) ? `we want a vowel that says ${g1Long(w)}` : `we want ${qvr2Vow(w)}`;
+  if (qvr6Vow(o) !== qvr6Vow(w)) return { name: 'That word', why: `says ${o}. ${own(o) ? `Its vowel sound is ${own(o)}` : g1Long(o) ? `Its vowel says ${g1Long(o)}` : `It has ${qvr2Vow(o)}`}, and ${!own(o) && own(w) ? `we want ${qvr6Vow(w, seen)}` : want}.` };
+  const d = qvr6Apart(o, w, seen); return { name: 'That word', why: `says ${o}. ${d[0] === 'has no' ? `It has no ${d[1]}, and the picture's word does.` : d[2] === null ? `It has ${d[1]}, and the picture's word does not.` : `It ${d[0]} ${d[1]}, and we want ${d[2]}.`}` }; };
+// Read the word, silent, and tap its picture; and a picture, with the printed word that goes with it. The nearest wrong one comes seven times in ten.
+function qvr6Read(rng, near) {
+  const w = pick(rng, Object.keys(near)); const three = [w, ...qvr2Two(rng, near[w])];
+  return { type: 'choice', story: null, prompt: 'Read the word. Tap its picture.', choices: shuffle(rng, three).map(qvr1Tok), answer: qvr1Tok(w), sideBySide: true, aboutWords: [w],
+    explain: `${capFirst(qvr6Run(w))}. This word says ${w}.`, visual: { kind: 'print', text: w }, explainVisual: qvr1Card(w), whyNot: qvr1Whys(three.slice(1), qvr1Tok, (o) => qvr6PicWhy(o, w, three)), alsoRight: [] };
+}
+function qvr6Which(rng, near) {
+  const w = pick(rng, Object.keys(near)); const wrong = shuffle(rng, near[w]).slice(0, 2);
+  return { type: 'choice', story: null, prompt: 'Which word goes with the picture?', choices: shuffle(rng, [w, ...wrong]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+    explain: `${capFirst(qvr6Run(w))}. That word says ${w}.`, visual: qvr1Pic(w), explainVisual: qvr1Card(w), whyNot: qvr1Whys(wrong, qvr1Print, (o) => qvr6WordWhy(o, w, [w, ...wrong])), alsoRight: [] };
+}
+// A picture's word with its vowel team missing. rows: the teams of one sound as [team, its words, the pairs of teams offered against it]. Each sound comes as
+// often as another, and two teams with one sound are never both offered but where the place tells them apart (oi inside a word, oy at its end).
+const QVR6_TWO_SOUNDS = { ow: ['cow', 'snow'], oo: ['moon', 'book'] };
+function qvr6Gap(rng, rows) {
+  const [team, words, others] = pick(rng, pick(rng, rows)); const w = pick(rng, words); const wrong = pick(rng, others); const last = w.endsWith(team); const home = qvr6Home(qvr6Part(w), [w]);
+  const why = (o) => ({ name: `The letters ${qvr2Letters(o)}`, why: QVR6_TWO_SOUNDS[o] ? `can say the sounds in ${QVR6_TWO_SOUNDS[o].join(' and ')}, and this word has ${home}'s.` : G1_LONG[o] ? `say ${G1_LONG[o]}, and this word has ${home}'s vowel sound.` : G1_SAID[o] === G1_SAID[qvr6Part(w)] ? (last ? 'can say that, but they almost never end a word.' : 'can say that, but they mostly wait for the end of a word.') : `say the vowel sound in ${qvr6Home(o, [w])}, and this word has ${home}'s.` });
+  const spelled = (o) => (/^(?:oo|ee)$/.test(o) ? { name: `Two of the letter ${o[0].toUpperCase()}`, why: why(o).why } : why(o));
+  return { type: 'choice', story: null, prompt: "Which team finishes the picture's word?", choices: shuffle(rng, [team, ...wrong]).map(qvr1Print), answer: qvr1Print(team), aboutWords: [w],
+    explain: `${capFirst(w)} has the vowel sound in ${home}, and its team is ${last ? 'at the end of' : 'inside'} the word. It is ${team === 'oo' ? 'two of the letter O' : `the letters ${qvr2Letters(team)}`}.`, visual: { kind: 'pair', a: qvr1Pic(w), b: { kind: 'print', text: w.replace(team, '__') } }, explainVisual: qvr1Card(w), whyNot: qvr1Whys(wrong, qvr1Print, spelled), alsoRight: [] };
+}
+// One team with two sounds: a word shown and never said, and the two sounds. A word that is a real word both ways (town and tone) is asked nowhere.
+const qvr6Either = (rng, team, prompt, a, b, wordsA, wordsB, hum) => { const isA = rng() < 0.5; const w = pick(rng, isA ? wordsA : wordsB); const [yes, no] = isA ? [a, b] : [b, a];
+  return { type: 'choice', story: null, prompt, choices: shuffle(rng, [a, b]), answer: yes, aboutWords: [w], explain: `This word says ${w}. ${hum(yes)}`, visual: { kind: 'letters', text: w, highlight: team }, explainVisual: null,
+    whyNot: { [no]: { name: 'That sound', why: 'would not make a word you know. Say the word both ways, and listen.' } }, alsoRight: [] }; };
+// Three letters: the reading of each, by its place and its sounds.
+const QVR6_THREE = { tch: 'end', dge: 'end', str: 'start', spl: 'start', scr: 'start' };
+const qvr6Each = (team) => (QVR6_THREE[team] === 'end' ? g1Sound(team) : team.split('').map((c) => g1Sound(c)).join(', '));
+
+const QVR6_LINES = { 'qvr6-three-line': [['cat', 'hen', 'duck', 'frog', 'badge'], ['bridge', 'fridge', 'hedge'], ['on'], {}], 'qvr6-oi-line': [['boy', 'mouse', 'cow', 'toy', 'crown'], ['couch', 'house', 'cloud'], ['on', 'by'], { boy: 'toy', toy: 'boy', cow: 'crown' }], 'qvr6-oo-line': [['goose', 'hawk', 'spoon', 'boot', 'hook'], ['stool', 'book', 'moon'], ['on', 'by'], { hook: 'hawk', hawk: 'hook' }], 'qvr6-r-line': [['bird', 'girl', 'horse', 'shark', 'purse'], ['barn', 'cart', 'car'], ['on', 'by'], { purse: 'horse' }] };
+// Three letters together: the picture words with pictures and printed words near them.
+const QVR6_THREE_READ = { catch: ['match', 'hatch', 'patch'], patch: ['match', 'catch', 'badge'], hatch: ['catch', 'hedge', 'match'], match: ['catch', 'patch', 'badge'], switch: ['split', 'splash', 'hatch'], bridge: ['badge', 'fridge', 'scrub'], badge: ['bridge', 'patch', 'hedge'], fridge: ['bridge', 'hedge', 'badge'], hedge: ['hatch', 'badge', 'bridge'], string: ['strong', 'split', 'scrub'], strong: ['string', 'splash', 'split'], splash: ['split', 'strong', 'switch'], split: ['splash', 'string', 'switch'], scrub: ['string', 'splash', 'strong'] };
+const QVR6_THREE_NEAR = { catch: ['cash', 'clutch', 'hatch'], patch: ['path', 'pitch', 'pinch'], hatch: ['hash', 'hitch', 'hunch'], match: ['mash', 'math', 'munch'], switch: ['swish', 'stitch', 'swift'], bridge: ['bring', 'ridge', 'brunch'], badge: ['batch', 'bag', 'budge'], fridge: ['frog', 'ridge', 'fresh'], hedge: ['edge', 'help', 'hutch'], string: ['sting', 'strong', 'stretch'], strong: ['string', 'song', 'stretch'], splash: ['slash', 'flash', 'splotch'], split: ['slit', 'splint', 'splash'], scrub: ['scrap', 'rub', 'script'] };
+const QVR6_THREE_COUNT = { tch: ['fetch', 'ditch', 'latch', 'pitch', 'itch', 'catch', 'hatch'], dge: ['edge', 'fudge', 'lodge', 'ridge', 'judge', 'badge'], str: ['strip', 'strap', 'strum', 'string'], spl: ['splint', 'splat', 'splash', 'split'], scr: ['scrap', 'script', 'scrub', 'scruff'] };
+const QVR6_THREE_GAPS = { tch: [['catch', 'patch', 'hatch', 'match', 'switch'], [['dge', 'str'], ['dge', 'scr'], ['dge', 'spl']]], dge: [['bridge', 'badge', 'fridge', 'hedge'], [['tch', 'str'], ['tch', 'scr'], ['tch', 'spl']]], str: [['string', 'strong'], [['spl', 'tch'], ['scr', 'dge']]], spl: [['splash', 'split'], [['str', 'dge'], ['scr', 'tch']]], scr: [['scrub'], [['str', 'tch'], ['spl', 'dge']]] };
+// Sounds that slide.
+const QVR6_OI_READ = { coin: ['cow', 'point', 'soil'], point: ['mouth', 'coin', 'soil'], boil: ['boy', 'soil', 'owl'], soil: ['boil', 'snow', 'house'], boy: ['boil', 'toy', 'cow'], toy: ['boy', 'coin', 'cow'], house: ['mouse', 'mouth', 'owl'], mouse: ['mouth', 'house', 'couch'], cloud: ['clown', 'couch', 'crown'], couch: ['cloud', 'coin', 'mouth'], mouth: ['mouse', 'couch', 'house'], cow: ['crow', 'couch', 'toy'], owl: ['boil', 'cow', 'mouth'], crown: ['crow', 'clown', 'cloud'], clown: ['cloud', 'crown', 'snow'], snow: ['soil', 'crow', 'cow'], crow: ['crown', 'cow', 'snow'] };
+const QVR6_OI_NEAR = { coin: ['cone', 'can', 'cane'], point: ['paint', 'pant', 'pond'], boil: ['bell', 'bail', 'boat'], soil: ['sail', 'sell', 'seal'], boy: ['bay', 'by', 'box'], toy: ['tray', 'try', 'toad'], house: ['hose', 'hiss', 'hound'], mouse: ['moss', 'mouth', 'mess'], cloud: ['clod', 'clown', 'clay'], couch: ['coach', 'cash', 'coat'], mouth: ['moth', 'math', 'mouse'], cow: ['crow', 'cot', 'coat'], owl: ['oil', 'ill', 'out'], crown: ['crow', 'clown', 'croak'], clown: ['clan', 'clean', 'crown'], snow: ['snap', 'now', 'snag'], crow: ['cow', 'crown', 'cry'] };
+// The house row stands twice, since O and W has two rows and would be the right team twice as often.
+const QVR6_OU_ROW = ['ou', ['house', 'mouse', 'cloud', 'couch', 'mouth'], [['oi', 'oa'], ['oi', 'ai']]];
+const QVR6_OI_GAPS = [[['oi', ['coin', 'point', 'boil', 'soil'], [['oy', 'ow'], ['oy', 'ou'], ['ow', 'ai']]], ['oy', ['boy', 'toy'], [['oi', 'ow'], ['oi', 'ou'], ['oi', 'ay']]]], [QVR6_OU_ROW, QVR6_OU_ROW, ['ow', ['cow'], [['oy', 'ou'], ['oy', 'ay']]], ['ow', ['crown', 'clown'], [['oi', 'ai'], ['oi', 'oa']]]]];
+// Words with o and w that are a word one way only: town (tone), now (no), how (hoe) and drown (drone) are left out.
+const [QVR6_OW, QVR6_OH] = [['down', 'brown', 'gown', 'frown', 'growl', 'plow', 'crowd', 'crown', 'prowl'], ['slow', 'grow', 'low', 'show', 'own', 'blow', 'glow', 'flow', 'throw', 'grown']];
+// Moon and book. Roof, root and room (two sounds in American speech), pool (pull) and look (Luke) are asked nowhere.
+const QVR6_OO_READ = { moon: ['spoon', 'broom', 'book'], spoon: ['stew', 'moon', 'screw'], broom: ['book', 'boot', 'moon'], boot: ['book', 'foot', 'broom'], tooth: ['boot', 'foot', 'goose'], goose: ['moon', 'book', 'tooth'], book: ['boot', 'hook', 'broom'], foot: ['boot', 'book', 'tooth'], hook: ['hawk', 'book', 'foot'], wood: ['hook', 'foot', 'yawn'], chew: ['claw', 'screw', 'moon'], screw: ['straw', 'stew', 'spoon'], stew: ['straw', 'screw', 'saw'], saw: ['stew', 'paw', 'straw'], paw: ['saw', 'claw', 'hook'], claw: ['paw', 'chew', 'straw'], straw: ['stew', 'saw', 'screw'], yawn: ['moon', 'spoon', 'paw'], hawk: ['hook', 'yawn', 'book'] };
+const QVR6_OO_NEAR = { moon: ['man', 'moan', 'mean'], spoon: ['spin', 'span', 'soon'], broom: ['brim', 'boom', 'bring'], boot: ['boat', 'bat', 'foot'], tooth: ['teeth', 'toad', 'tight'], goose: ['geese', 'gas', 'goat'], book: ['back', 'beak', 'hook'], foot: ['feet', 'fat', 'boot'], hook: ['hawk', 'hike', 'hood'], wood: ['weed', 'wide', 'hood'], chew: ['chin', 'cheek', 'grew'], screw: ['scream', 'crew', 'scrub'], stew: ['stay', 'step', 'blew'], saw: ['say', 'sea', 'paw'], paw: ['pay', 'pea', 'saw'], claw: ['clay', 'clap', 'draw'], straw: ['stray', 'strap', 'stream'], yawn: ['yam', 'lawn', 'dawn'], hawk: ['hook', 'hike', 'hack'] };
+const QVR6_OO_GAPS = [[['oo', ['moon', 'spoon', 'broom', 'boot', 'tooth', 'goose', 'book', 'foot', 'hook', 'wood'], [['aw', 'oa'], ['aw', 'ay'], ['aw', 'ee']]]], [['ew', ['chew', 'screw', 'stew'], [['aw', 'oy'], ['aw', 'ay']]]], [['aw', ['saw', 'paw', 'claw', 'straw', 'yawn', 'hawk'], [['ew', 'oo'], ['ew', 'oo'], ['ew', 'oy'], ['oo', 'ay']]]]];
+const [QVR6_MOON, QVR6_BOOK] = [['zoo', 'cool', 'soon', 'food', 'noon', 'boot', 'hoot', 'tool', 'tooth', 'loop', 'spoon'], ['good', 'took', 'cook', 'stood', 'hood', 'foot', 'shook', 'hook', 'wood', 'brook']];
+// The letter r changes a vowel. A gap never offers two of er, ir and ur, and shirt, cart and fork are asked no gap.
+const QVR6_R_READ = { car: ['cart', 'star', 'corn'], star: ['car', 'scarf', 'skirt'], jar: ['car', 'yarn', 'star'], card: ['cart', 'car', 'corn'], barn: ['bird', 'yarn', 'corn'], cart: ['card', 'skirt', 'corn'], shark: ['shirt', 'scarf', 'fork'], scarf: ['skirt', 'star', 'shark'], arm: ['yarn', 'car', 'barn'], yarn: ['barn', 'jar', 'arm'], corn: ['cart', 'horse', 'barn'], fork: ['fern', 'corn', 'shark'], horse: ['nurse', 'fork', 'purse'], bird: ['barn', 'card', 'girl'], shirt: ['shark', 'skirt', 'cart'], girl: ['bird', 'purse', 'horse'], skirt: ['scarf', 'shirt', 'cart'], nurse: ['purse', 'horse', 'bird'], purse: ['nurse', 'horse', 'shirt'], fern: ['fork', 'corn', 'barn'] };
+const QVR6_R_SWAP = [['cat', 'cart', ['cat', 'card', 'corn']], ['ban', 'barn', ['bird', 'yarn', 'corn']], ['bid', 'bird', ['barn', 'card', 'girl']], ['skit', 'skirt', ['shirt', 'scarf', 'cart']], ['am', 'arm', ['yarn', 'car', 'jar']], ['cart', 'cat', ['cart', 'cap', 'hut']], ['curb', 'cub', ['cap', 'hut', 'cat']], ['hurt', 'hut', ['cat', 'cub', 'pot']], ['port', 'pot', ['hut', 'cat', 'chip']], ['chirp', 'chip', ['cap', 'cub', 'pot']], ['carp', 'cap', ['cat', 'cub', 'chip']]];
+const QVR6_R_GAPS = [[['ar', ['car', 'star', 'jar', 'card', 'barn', 'shark', 'scarf', 'yarn'], [['or', 'ir'], ['or', 'ur'], ['or', 'er']]]], [['or', ['corn', 'horse'], [['ar', 'ir'], ['ar', 'ur'], ['ar', 'er']]]], [['ir', ['bird', 'girl', 'skirt'], [['ar', 'or']]], ['ur', ['nurse', 'purse'], [['ar', 'or']]], ['er', ['fern'], [['ar', 'or']]]]];
+const QVR6_R_SAME = [[['car', 'jar', 'star'], ['dark', 'park', 'farm', 'hard', 'start', 'sharp', 'art', 'yard', 'far', 'mark']], [['corn', 'fork', 'horse'], ['for', 'short', 'sort', 'north', 'born', 'storm', 'porch', 'sport', 'torch']], [['bird', 'girl', 'nurse'], ['her', 'first', 'turn', 'hurt', 'burn', 'term', 'third', 'stir', 'curb', 'fur']]];
+Object.assign(GENERATORS, {
+  'qvr6-three-read': (rng) => qvr6Read(rng, QVR6_THREE_READ),
+  'qvr6-three-word': (rng) => qvr6Which(rng, QVR6_THREE_NEAR),
+  // One sound or three: the word is shown and never said, and only its sound tells whether its three letters work as one.
+  'qvr6-three-count': (rng) => {
+    const one = rng() < 0.5; const team = pick(rng, one ? ['tch', 'dge'] : ['str', 'spl', 'scr']); const w = pick(rng, QVR6_THREE_COUNT[team]); const L = qvr2Letters(team); const [ONE, THREE] = ['One sound', 'Three sounds'];
+    return { type: 'choice', story: null, prompt: `Read the word. How many sounds do its ${one ? 'last' : 'first'} three letters say?`, choices: shuffle(rng, [ONE, THREE]), answer: one ? ONE : THREE, aboutWords: [w],
+      explain: one ? `This word says ${w}. The letters ${L} work together, and they say just ${g1Sound(team)}.` : `This word says ${w}. You hear all three, one for each letter. ${capFirst(qvr6Each(team))}.`, visual: { kind: 'letters', text: w, highlight: team }, explainVisual: null,
+      whyNot: one ? { [THREE]: { name: 'Three sounds', why: `would mean ${L} each say their own sound here. Read it again.` } } : { [ONE]: { name: 'One sound', why: `would mean ${L} work as one team. Say the word slowly, and count.` } }, alsoRight: [] };
+  },
+  'qvr6-three-gap': (rng) => {
+    const team = pick(rng, rng() < 0.5 ? ['tch', 'dge'] : ['str', 'spl', 'scr']); const [words, others] = QVR6_THREE_GAPS[team]; const w = pick(rng, words); const wrong = pick(rng, others); const place = QVR6_THREE[team];
+    return { type: 'choice', story: null, prompt: "Which three letters finish the picture's word?", choices: shuffle(rng, [team, ...wrong]).map(qvr1Print), answer: qvr1Print(team), aboutWords: [w],
+      explain: `${capFirst(w)} ${place}s with ${qvr6Each(team)}, so it is the letters ${qvr2Letters(team)}.`, visual: { kind: 'pair', a: qvr1Pic(w), b: { kind: 'print', text: w.replace(team, '__') } }, explainVisual: qvr1Card(w),
+      whyNot: qvr1Whys(wrong, qvr1Print, (o) => ({ name: `The letters ${qvr2Letters(o)}`, why: QVR6_THREE[o] === place ? `say ${qvr6Each(o)}, and this word ${place}s with ${qvr6Each(team)}.` : `${QVR6_THREE[o]} a word, and this gap is at the ${place}.` })), alsoRight: [] };
+  },
+  'qvr6-three-line': (rng) => qvr2LineRead(rng, ...QVR6_LINES['qvr6-three-line']),
+  'qvr6-oi-read': (rng) => qvr6Read(rng, QVR6_OI_READ),
+  'qvr6-oi-word': (rng) => qvr6Which(rng, QVR6_OI_NEAR),
+  'qvr6-oi-gap': (rng) => qvr6Gap(rng, QVR6_OI_GAPS),
+  'qvr6-oi-ow': (rng) => qvr6Either(rng, 'ow', 'Read the word. What do its O and W say?', 'Ow, like cow', 'Oh, like snow', QVR6_OW, QVR6_OH, (yes) => (yes.startsWith('Ow') ? 'Its O and W say ow, as they do in cow.' : 'Its O and W say oh, as they do in snow.')),
+  'qvr6-oi-line': (rng) => qvr2LineRead(rng, ...QVR6_LINES['qvr6-oi-line']),
+  'qvr6-oo-read': (rng) => qvr6Read(rng, QVR6_OO_READ),
+  'qvr6-oo-word': (rng) => qvr6Which(rng, QVR6_OO_NEAR),
+  'qvr6-oo-gap': (rng) => qvr6Gap(rng, QVR6_OO_GAPS),
+  'qvr6-oo-two': (rng) => qvr6Either(rng, 'oo', "Read the word. What do its two O's say?", 'The sound in moon', 'The sound in book', QVR6_MOON, QVR6_BOOK, (yes) => `Its two O's say ${yes.replace('The', 'the')}.`),
+  'qvr6-oo-line': (rng) => qvr2LineRead(rng, ...QVR6_LINES['qvr6-oo-line']),
+  'qvr6-r-read': (rng) => qvr6Read(rng, QVR6_R_READ),
+  // An r put in after the vowel, or taken away: read what it makes, and tap the picture.
+  'qvr6-r-swap': (rng) => {
+    const add = rng() < 0.5; const [from, w, near] = pick(rng, QVR6_R_SWAP.filter(([a, b]) => add === b.length > a.length)); const three = [w, ...qvr2Two(rng, near)]; const what = add ? 'the new word' : 'what is left';
+    return { type: 'choice', story: null, prompt: add ? 'Put the letter r after the vowel. Read the new word, and find its picture.' : 'Take away the letter r. Read what is left, and find its picture.', choices: shuffle(rng, three).map(qvr1Tok), answer: qvr1Tok(w), sideBySide: true, aboutWords: [w],
+      explain: `${capFirst(from)} ${add ? 'with the letter r after its vowel' : 'with no letter r'} says ${w}. ${capFirst(qvr6Run(w))}.`, visual: { kind: 'print', text: from }, explainVisual: { kind: 'pair', a: { kind: 'print', text: `${from}   ${w}` }, b: qvr1Pic(w) },
+      whyNot: qvr1Whys(three.slice(1), qvr1Tok, (o) => qvr6PicWhy(o, w, [...three, from], what)), alsoRight: [] };
+  },
+  'qvr6-r-gap': (rng) => qvr6Gap(rng, QVR6_R_GAPS),
+  // A word shown, and the picture whose name has its vowel sound: car's, corn's or bird's, however er is spelled.
+  'qvr6-r-same': (rng) => {
+    const i = Math.floor(rng() * 3); const w = pick(rng, QVR6_R_SAME[i][1]); const pics = QVR6_R_SAME.map(([ps]) => pick(rng, ps)); const right = pics[i]; const seen = [...pics, w];
+    return { type: 'choice', story: null, prompt: 'Read the word. Which picture has the same vowel sound?', choices: shuffle(rng, pics).map(qvr1Tok), answer: qvr1Tok(right), sideBySide: true, aboutWords: [w],
+      explain: `${capFirst(qvr6Run(w))}. This word says ${w}, and ${right} has the same vowel sound.`, visual: { kind: 'print', text: w }, explainVisual: qvr1Card(right), whyNot: qvr1Whys(pics.filter((p) => p !== right), qvr1Tok, (o) => qvr6PicWhy(o, w, seen)), alsoRight: [] };
+  },
+  'qvr6-r-line': (rng) => qvr2LineRead(rng, ...QVR6_LINES['qvr6-r-line']),
+});
+
 
 // Four sounds in a word (pass QR). Each picture word with two printed words near it: the word with a letter lost, wherever that makes a plain
 // word, and one with four letters too, so neither the longest word nor the shortest is always right.
@@ -70801,7 +71080,7 @@ const QST1_LISTS = {
 };
 // Each line's picture by its words, for a screen reader and for the name a tapped picture says.
 for (const [xs, ys] of Object.values(QVR1_LINES)) for (const x of xs) for (const y of ys) LOOK_NAMES[`${x}~on-${y}`] = `${x} on a ${y}`;
-for (const [xs, ys, ps] of Object.values(QVR2_LINES)) for (const x of xs) for (const y of ys) for (const p of ps) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
+for (const [xs, ys, ps] of [...Object.values(QVR2_LINES), ...Object.values(QVR6_LINES)]) for (const x of xs) for (const y of ys) for (const p of ps) LOOK_NAMES[`${x}~${p}-${y}`] = `${x} ${p} a ${y}`;
 // The four jobs, each a list of steps that stand in one order only, since each step needs the one before it.
 export const QST1_JOBS = { sandwich: ['bread', 'jam', 'shut', 'bite'], card: ['draw', 'tuck', 'seal', 'mail'], snowman: ['base', 'belly', 'head', 'cap'], picture: ['open', 'dip', 'paint', 'hang'] };
 // The pieces of a pattern, three shapes in three colors or a robot's three moves; and the moves a loop can repeat.
@@ -74274,7 +74553,11 @@ export const goalTag = (goal) => '[' + goal + ']';
 // exclamation (Oh, look!). Claude's design, recorded in RULES-AUDIT section 4.
 export const VOWEL_WORDS = { oh: { ipa: '/oʊ/', short: 'the long o of boat, said like the word oh', goal: 'saying just the middle sound of boat, a long, round oh' }, eye: { ipa: '/aɪ/', short: 'the long i of kite, said like the word eye', goal: 'saying just the middle sound of kite, a long eye that glides' }, ooh: { ipa: '/uː/', short: 'the long oo of moon, said like the word ooh', goal: 'saying just the middle sound of moon, a long, round ooh' },
   // Since pass QV (grade 1's long vowels: Rrr, ay, nnn), the two that were left as words, so a recording could say ay as eye.
-  ay: { ipa: '/eɪ/', short: 'the long a of cake, said like the name of the letter A', goal: 'saying just the middle sound of cake, a long, gliding ay' }, ee: { ipa: '/iː/', short: 'the long e of feet, said like the name of the letter E', goal: 'saying just the middle sound of feet, a long, smiling ee' } };
+  ay: { ipa: '/eɪ/', short: 'the long a of cake, said like the name of the letter A', goal: 'saying just the middle sound of cake, a long, gliding ay' }, ee: { ipa: '/iː/', short: 'the long e of feet, said like the name of the letter E', goal: 'saying just the middle sound of feet, a long, smiling ee' },
+  // Since pass QV (engineer r6: Huh, ow, sss), the four grade 1's last vowel lessons say in a run, so a recording never says ow as the oh of snow. The or of corn
+  // stays the word it is, since a line's own or (sss, or fff) would be read as it.
+  ow: { ipa: '/aʊ/', short: 'the ow of cow, said like the word ow', goal: 'saying just the last sound of cow, an ow that glides' }, oy: { ipa: '/ɔɪ/', short: 'the oy of boy, said oy', goal: 'saying just the last sound of boy, an oy that glides' },
+  aw: { ipa: '/ɔː/', short: 'the aw of saw, said aw', goal: 'saying just the last sound of saw, a long, open aw' }, er: { ipa: '/ɝ/', short: 'the er of her, said er', goal: 'saying just the last sound of her, a held er' } };
 // A run of a word's sounds (pass NC): a long vowel word set off by a comma or an and right after one of the app's sounds or the voice's
 // shh (Sss, oh, puh; shh and ooh), so the sentence says a word's sounds one by one. Hissed sounds there are one breath (onceInRun).
 export function namesWordSounds(sentence) {
@@ -91024,7 +91307,7 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   'beginning-sounds', 'ending-sounds',   // pass QR (L3): each asks about one sound, so one sound sounds like one
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
-  'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh',   // pass QV (engineer r2): the first long vowels
+  'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'three-letter-teams', 'oi-ou', 'oo-ew-aw', 'r-changes-it',   // pass QV (engineer r2): the first long vowels
   'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh',   // pass QV (engineer r1): grade 1's, a word's sounds said in a run
   'fix-it-as-you-read',   // pass QV (engineer r4): a line sounds a word out, and a reason names a sound
   'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss

@@ -1592,7 +1592,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   const leftAsLetters = asLetters(lessonRows); const plantLetters = asLetters([{ ...byKey.get('first-sounds-5-0'), text: '[warm and gentle, drawing out key words] Sun and sock both start with sss.' }]);
   // A blended run's vowel: no vowel letter set off by commas is left in the words a run sends (round one's code check).
   const vowelLeft = (text) => /(^|,\s)[aeiou](?=[,.!?])/i.test(strip(text));
-  const RUNS = ['silent-e-2-2', 'open-vowels-6-2', 'open-vowels-8-1', 'open-vowels-14-2', 'ai-ay-ee-ea-1-1', 'ai-ay-ee-ea-3-2', 'ai-ay-ee-ea-6-1', 'ai-ay-ee-ea-8-1', 'ai-ay-ee-ea-13-1', 'oa-ow-igh-0-2', 'oa-ow-igh-3-2', 'oa-ow-igh-6-2', 'oa-ow-igh-8-1', 'oa-ow-igh-12-1'];   // pass QV (r2): grade 1's long vowels, where eye and oh are sent as sounds, and since joiner JV3 ay and ee; The silent e's old run is gone
+  const RUNS = ['silent-e-2-2', 'open-vowels-6-2', 'open-vowels-8-1', 'open-vowels-14-2', 'ai-ay-ee-ea-1-1', 'ai-ay-ee-ea-3-2', 'ai-ay-ee-ea-6-1', 'ai-ay-ee-ea-8-1', 'ai-ay-ee-ea-13-1', 'oa-ow-igh-0-2', 'oa-ow-igh-3-2', 'oa-ow-igh-6-2', 'oa-ow-igh-8-1', 'oa-ow-igh-12-1', 'oi-ou-1-1', 'oi-ou-2-1', 'oi-ou-7-1', 'oi-ou-9-2', 'oi-ou-9-4', 'oi-ou-13-2', 'oo-ew-aw-0-2', 'oo-ew-aw-5-2', 'oo-ew-aw-8-2', 'r-changes-it-5-2', 'r-changes-it-9-2'];   // pass QV (r2): grade 1's long vowels, where eye and oh are sent as sounds, and since joiner JV3 ay and ee; The silent e's old run is gone
   // Pass NC's runs of a word's sounds (Sss, oh, puh; tuh and eye), a long vowel said as a word of its own after a sound, which the ledger
   // sends as its sound with its goal and never as the word (a run whose oh is left as the word, planted, caught).
   // Since round one: Sounds in a word's game (two lines after its line 4) and Sound by sound's Kite. and Coat. before their runs.
@@ -1600,7 +1600,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // Pass QR's runs (the first tests; engineer L9's Wait for the last sound), a word said sound by sound to its last one, each read here in the
   // ledger: every consonant and every long vowel goes as its own sound with its goal, and none as a letter or a word.
   const QR_RUNS = ['0-1', '1-1', '2-1', '2-2', '3-1', '3-2', '4-1', '4-3', '5-1', '6-1', '6-5', '7-1', '8-2', '9-0', '9-1', '11-0', '11-2', '12-0', '12-2', '13-0', '14-2', '15-1'].map((k) => `wait-for-the-last-sound-${k}`);
-  const vowelWordLeft = (text) => /(?:^|[\s,])(?:oh|eye|ooh|ay|ee)(?=[,.!?\s])/i.test(strip(text));
+  const vowelWordLeft = (text) => /(?:^|[\s,])(?:oh|eye|ooh|ay|ee|ow|oy|aw|er)(?=[,.!?\s])/i.test(strip(text));
   const wordSmall = (text, word) => !text.includes(word.toUpperCase()); const plantSmall = wordSmall('[warm and gentle, drawing out key words] Our word is red.', 'red');
   let missed = 0; const runKeys = []; const runVowels = []; let games = 0; const small = []; const stressBad = []; let stressed = 0; const sentencesOf = (t) => String(t || '').split(L.SENTENCE_BREAK).filter(Boolean);
   // A line's stress list: each word or phrase is said in the line, and the line's clips carry it in capitals.
@@ -1743,7 +1743,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'fix-it-as-you-read', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'three-letter-teams', 'oi-ou', 'oo-ew-aw', 'r-changes-it', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'fix-it-as-you-read', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
     // Since pass QV (engineer R3) grade 1's three lessons by ear.
     'sounds-in-a-row', 'change-one-sound', 'same-end-same-start'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);
@@ -1860,8 +1860,8 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     // Since pass NI (pre-K 4's V, Q and Y): the app's vvv, and the voice's yuh and kwuh.
     v: 'first sound of van', yuh: 'first sound of yes', kwuh: 'first two sounds of queen',
     // Since round one's code check (pass NC) the long vowels a run says as words, by the test's own words and their own IPA.
-    oh: 'middle sound of boat', eye: 'middle sound of kite', ooh: 'middle sound of moon', ay: 'middle sound of cake', ee: 'middle sound of feet' };
-  const VOWEL_IPA = { oh: '/oʊ/', eye: '/aɪ/', ooh: '/uː/', ay: '/eɪ/', ee: '/iː/' };
+    oh: 'middle sound of boat', ow: 'last sound of cow', oy: 'last sound of boy', aw: 'last sound of saw', er: 'last sound of her', eye: 'middle sound of kite', ooh: 'middle sound of moon', ay: 'middle sound of cake', ee: 'middle sound of feet' };
+  const VOWEL_IPA = { oh: '/oʊ/', eye: '/aɪ/', ooh: '/uː/', ay: '/eɪ/', ee: '/iː/', ow: '/aʊ/', oy: '/ɔɪ/', aw: '/ɔː/', er: '/ɝ/' };
   const ownOff = (recs, voices, vowels = L.VOWEL_WORDS) => { const out = [];
     for (const [name, v] of Object.entries(vowels)) if (!GOAL_OWN[name] || !String(v.goal).includes(GOAL_OWN[name]) || v.ipa !== VOWEL_IPA[name]) out.push(name);
     if (Object.keys(vowels).sort().join() !== Object.keys(VOWEL_IPA).sort().join()) out.push('the vowel words changed');

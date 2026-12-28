@@ -91097,6 +91097,77 @@ export const WONDER = [
     closing: 'Look in a mirror with a grown-up. What do you have two of, and what do you have one of?',
   },
   // End of pass QV (writer WA), Wonder questions.
+  // Pass QV (writer WB): three early Wonder questions, two for grade 1's Shapes, measuring and graphs and one for Reading words and sentences.
+  // flat-shapes-1 and the shapes lessons (shapes-1).
+  {
+    id: 'w-early-shapes-found-or-made',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['shapes-1'],
+    answerMode: 'pick',
+    prompt: 'A honeycomb is full of hexagons, and nobody taught the bees. Did people make up shapes, or did they find them?',
+    options: ['Made them up', 'Found them', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad showed me an old empty honeycomb. I counted six sides on every cell. Technically, the bees got there before we did.' },
+      { voice: 'An artist says', says: 'I drew round things before I knew the word circle. Mom said the moon was round first. I only gave it a line.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother sewed six-sided patches into a quilt and gave thanks for patterns. I believe shapes were a gift, waiting to be found.' },
+      { voice: 'A skeptic says', says: 'Grandpa said to find one perfect circle. The plate had a chip, and the lid a dent. I think perfect ones live in heads.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'A beekeeper down our road gave my dad a piece of old honeycomb, and he brought it home for me. No bees were left in it, so I could hold it up to the window. I counted the sides of one little cell, and there were six. Then I counted another, and another after that. I counted twenty cells that afternoon, and every single one had six sides. Nobody had shown those bees a picture of a hexagon. Technically, we gave the shape its name, and the bees had been building it long before. I wrote the number six in my notebook twenty times.' },
+      { voice: 'An artist', says: 'When I was small, I drew round things all day, long before I knew the word circle. I drew the sun, my soup bowl and the wheels of our wagon. One evening my mom and I sat on the step and looked at the full moon. She said that the moon had been round since before there were any people to draw it. That made my crayon feel very small and very lucky. I had not made the roundness at all. I had only caught a little of it on my paper. After that, I looked for shapes the way some children look for shells.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother sewed a quilt from six-sided patches, and she let me hand her the pieces. Each patch fit against its neighbors with no gap at all. I asked her who had first thought of such a clever shape. She laughed and walked me out to the dry mud by the creek, with my hand in hers. It had cracked into patches with straight sides, a little like her quilt. She said she had only borrowed the idea, and she gave thanks for it right there. I believe the shapes were a gift laid in the world for us, waiting to be found. My grandmother thought so too.' },
+      { voice: 'A skeptic', says: 'My grandpa once dared me to find one perfect circle in our house. I brought him a dinner plate, and he showed me the chip on its rim. Next I brought a jar lid, and it had a dent. Even the wheel of my wagon had a flat place where it met the ground. I think the perfect circle may live only inside our heads. If so, people made it up after all. But my grandpa said the plate was trying to be something. I did not know what it was trying to be, or who had shown it how.' },
+    ],
+    closing: 'Hunt for one shape with a grown-up today. Did somebody make it, or was it already there?',
+  },
+  // hours-and-half-hours and half-past (shapes-1).
+  {
+    id: 'w-early-if-every-clock-stopped',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['shapes-1'],
+    answerMode: 'pick',
+    prompt: 'The long hand of a clock goes around every hour, even when nobody looks. If every clock stopped, would time stop too?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Our kitchen clock stopped once. Dad and I marked the fence shadow with chalk, and it kept moving. Technically, the clock only counts.' },
+      { voice: 'An artist says', says: 'I painted beside Mom all afternoon and never looked up. Supper came as a surprise. For me, time stopped, and the clock did not.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother kept no clock in her garden. At sundown she gave thanks. I believe each day is given whole, counted or not.' },
+      { voice: 'A skeptic says', says: 'Uncle had two watches that did not agree. Which one was right? I think a clock is a promise people make, not time itself.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One morning the clock in our kitchen stopped, and I wanted to know if time had stopped with it. My dad gave me a piece of chalk, and we went out to the yard. I drew a line where the shadow of the fence post ended. We came back after lunch, and the shadow had moved a long way from my line. My stomach had kept time too, because I was hungry at noon. Technically, the clock had only been counting, the way I counted my steps. The steps went on when I lost count. We put in a new battery, and the counting began again.' },
+      { voice: 'An artist', says: 'I once spent a whole afternoon painting a blue horse at the kitchen table, with my mom sewing beside me. I did not look up one time. The light on the table went from white to gold, and I never saw it change. Then my mom said that supper was ready. I was amazed, for it felt as if I had sat down only a minute before. The clock on the wall had gone around three times without me. It seemed to me that there were two kinds of time. One kind lived in the clock, and the other kind lived in whatever I loved to do.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept no clock in her garden, and she did not seem to miss one. She knew the hour by her flowers, for some of them opened in the morning and some in the late afternoon. When the sun went down, she stood up from her weeding and took my hand. Then she gave thanks for the day, the whole of it, as if somebody had handed it to her that morning. I asked her how long a day was without a clock. She said that it was as long as a gift. I believe each day is given to us whole, whether anybody counts it or not.' },
+      { voice: 'A skeptic', says: 'My uncle wore a watch on his wrist and kept another one in his pocket, and the two never agreed. One said noon when the other said five minutes past. I asked him which watch was right. He said that neither one was, and that the clock at the train station was the boss of them both. Then I asked who was the boss of the station clock, and he did not know. I think a clock may be a kind of promise that people make to each other, so that we all come to supper together. I was not sure what time itself was. Nobody I asked could tell me.' },
+    ],
+    closing: 'With a grown-up, sit still for one minute without a clock. Did it feel long or short?',
+  },
+  // the quick words lessons and read-it-like-talk (reading-1).
+  {
+    id: 'w-early-see-a-word-and-not-read-it',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['reading-1'],
+    answerMode: 'pick',
+    prompt: 'Look at a word you know, and try hard not to read it. Can you see a word and not read it?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I tried ten times on the cereal box, and Dad kept score. I read it every time. Technically, my eyes beat me.' },
+      { voice: 'An artist says', says: 'I squinted at Mom\'s list until the letters blurred. For one blink the word was sticks and curls. Then it said milk.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother learned to read when she was grown. She called it an open door. I believe that gift never shuts again.' },
+      { voice: 'A skeptic says', says: 'Grandpa showed me a word in letters I did not know. I could not read it! I think only known words read themselves.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'At breakfast I made a test out of the cereal box, and my dad kept the score on a napkin. The box had the word oats on it in big letters. I shut my eyes, opened them, and tried my hardest not to read the word. I read it anyway, before I could even begin to stop myself. We ran the test ten times, and the score was ten for the word and zero for me. Technically, my eyes had finished the job before I gave the order. Then my dad turned the box upside down. That slowed the word a little, though it still won.' },
+      { voice: 'An artist', says: 'My mom used to leave her grocery list on the table, and I liked to look at her loopy writing. One day I squinted at it until all the letters went soft and fuzzy. For about one blink, the top word was not a word at all. It was a row of little sticks and curls, like a fence with a vine on it. I held my breath to keep it that way. Then my eyes let go, and the fence said milk again. I tried to see that fence again many times that summer. It only ever lasted for a blink, and it was lovely every time.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother did not learn to read until she was a grown woman with children of her own. She told me that the signs in her town had been like closed doors all those years. Then a neighbor taught her, one evening at a time, at the kitchen table. One morning she walked to the market, and every door stood open at once. She could not have shut them again. She gave thanks for that walk every time she told me about it. I believe reading is a gift that stays given. When she taught me my letters, she held my hand and smiled.' },
+      { voice: 'A skeptic', says: 'My grandpa had a small box of letters from a cousin who lived across the sea. The writing in them was made of shapes that I had never seen before. He put one page in front of me and asked me to try not to read it. That was the easiest thing I had ever done. I could look at it all day and read nothing at all. So I think a word only reads itself after you have learned it. But I did wonder about the words that I half knew. My grandpa laughed and said that I would have to test those one at a time.' },
+    ],
+    closing: 'With a grown-up, find a word you know on a box or a sign. Can you look at it and not read it?',
+  },
+  // End of pass QV (writer WB), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

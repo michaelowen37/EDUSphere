@@ -3063,7 +3063,7 @@ STORIES['our-flag-and-holidays'] = {
     'But nobody on the hill was loud. A family stood by one stone and held hands, and Sam\'s voice got small.',
     'Why is it so quiet? he asked. It is Memorial Day, said his aunt. Today people remember the ones who died serving our country.',
     'In November the flags came out again, and this time a band marched down the street. Sam held his aunt\'s hand on the curb and thought hard.',
-    'It is not the same day, he said. A flag does not tell me the day. I have to ask what the day is for!',
+    'It is not the same day, he said. A flag does not tell me the day, so I have to ask what the day is for!',
     'This one is Veterans Day, said his aunt, for thanking people who served. A man in a cap with a star walked by, slowly.',
     'Thank you for your service! called Sam. The man smiled and waved back.',
     'Some days are holidays, days to remember something together.',
@@ -3074,7 +3074,7 @@ STORIES['our-flag-and-holidays'] = {
     '[quietly] But nobody on the hill was loud. A family stood by one stone and held hands, and Sam\'s voice got small.',
     '[in a small, eager voice, whispering] Why is it so quiet? he asked. [in a low, kind voice] It is Memorial Day, said his aunt. Today people remember the ones who died serving our country.',
     '[a band playing a march] In November the flags came out again, and this time a band marched down the street. [calmly] Sam held his aunt\'s hand on the curb and thought hard.',
-    '[pause] [in a small, eager voice, surprised] It is not the same day, he said. A flag does not tell me the day. I have to ask what the day is for!',
+    '[pause] [in a small, eager voice, surprised] It is not the same day, he said. A flag does not tell me the day, so I have to ask what the day is for!',
     '[in a low, kind voice, warmly] This one is Veterans Day, said his aunt, for thanking people who served. [calmly] A man in a cap with a star walked by, slowly.',
     '[in a small, eager voice, brightly] Thank you for your service! called Sam. [delighted] The man smiled and waved back.',
     '[slowly, warmly] Some days are holidays, days to remember something together.',
@@ -3093,7 +3093,7 @@ STORIES['jobs-people-do'] = {
   words: [
     'Lena found an old photograph in a drawer. A young man in a white sailor hat stood on a big gray ship.',
     'Who is that? she asked her grandpa. That is me, he said, and he laughed. I was in the Navy long ago, and that ship was my home.',
-    'Lena ran to tell her dad. Grandpa works on a Navy ship! she said. He is a military member!',
+    'Lena ran to tell her dad. Grandpa works on a Navy ship, she said, so he is a military member!',
     'Then she stopped and looked out the window. Grandpa was in the garden in his straw hat, watering the beans, and there was no ship anywhere.',
     'Lena went out to him. You are not on a ship now, she said. You served before, and you are done. So you are a veteran!',
     'That is the word, said Grandpa. I served long ago, and other people serve now.',
@@ -3103,7 +3103,7 @@ STORIES['jobs-people-do'] = {
   audio: [
     '[curious] Lena found an old photograph in a drawer. A young man in a white sailor hat stood on a big gray ship.',
     '[in a small, quick voice, curious] Who is that? she asked her grandpa. [in a slow, gravelly voice, amused] That is me, he said, and he laughed. I was in the Navy long ago, and that ship was my home.',
-    '[calmly] Lena ran to tell her dad. [in a small, quick voice, excited] Grandpa works on a Navy ship! she said. He is a military member!',
+    '[calmly] Lena ran to tell her dad. [in a small, quick voice, excited] Grandpa works on a Navy ship, she said, so he is a military member!',
     '[pause] [calmly] Then she stopped and looked out the window. Grandpa was in the garden in his straw hat, watering the beans, and there was no ship anywhere.',
     '[calmly] Lena went out to him. [in a small, quick voice, thoughtful] You are not on a ship now, she said. You served before, and you are done. So you are a veteran!',
     '[in a slow, gravelly voice, warmly] That is the word, said Grandpa. I served long ago, and other people serve now.',
@@ -12627,7 +12627,7 @@ STORIES['a-plant-diary'] = {
     'Chandra kept a diary of her pumpkin patch, and she drew a new page each time something changed. So far she had three. Seed, seedling and plant!',
     'One morning a new seedling stood between the pumpkins. Nobody had planted it. It is in the pumpkin patch, said Chandra, so it must be a late pumpkin.',
     'She started a second diary, just for the little one. Days went by, and it grew. Its leaves had many little points, and a pumpkin leaf was wide and round.',
-    'Maybe it is only a small pumpkin plant, said Mom. Soon it opened yellow flowers, and so had the pumpkins.',
+    'Maybe it is only a small pumpkin plant, said Mom. Soon it opened yellow flowers, and so did the pumpkins.',
     'Chandra laid the two diaries side by side. A young plant is always small, she said, so size cannot tell me. But these leaves are a different kind. This is no pumpkin!',
     'She kept drawing. The flowers fell, and little green balls grew in their place. One day they turned red. Tomatoes! A tomato seed had landed there, and Mom guessed that a bird had dropped it.',
     'A seed grows into the kind of plant it came from, no matter where it lands.',
@@ -12636,7 +12636,7 @@ STORIES['a-plant-diary'] = {
     '[warmly] Chandra kept a diary of her pumpkin patch, and she drew a new page each time something changed. [proud] So far she had three. Seed, seedling and plant!',
     '[curious] One morning a new seedling stood between the pumpkins. Nobody had planted it. [in a small, bright voice] It is in the pumpkin patch, said Chandra, so it must be a late pumpkin.',
     '[calmly] She started a second diary, just for the little one. Days went by, and it grew. [puzzled] Its leaves had many little points, and a pumpkin leaf was wide and round.',
-    '[in a soft, easy voice] Maybe it is only a small pumpkin plant, said Mom. [calmly] Soon it opened yellow flowers, and so had the pumpkins.',
+    '[in a soft, easy voice] Maybe it is only a small pumpkin plant, said Mom. [calmly] Soon it opened yellow flowers, and so did the pumpkins.',
     '[pause] [thoughtful] Chandra laid the two diaries side by side. [in a small, bright voice] A young plant is always small, she said, so size cannot tell me. But these leaves are a different kind. This is no pumpkin!',
     '[excited] She kept drawing. The flowers fell, and little green balls grew in their place. One day they turned red. [delighted] Tomatoes! A tomato seed had landed there, and Mom guessed that a bird had dropped it.',
     '[slowly, warmly] A seed grows into the kind of plant it came from, no matter where it lands.',
@@ -12710,7 +12710,7 @@ STORIES['george-washington'] = {
     'Mortimer looked at the general\'s face for a long time. Then he looked at the quarter Grandma had set on the table for the copy machine.',
     'It is the same face! he said. The boy with the rules did grow up. Next he was a general, and last he was the president!',
     'Grandma put the quarter back in her pocket. Mortimer hummed all the way home, out on the sidewalk, where it bothered no one.',
-    'He was a boy who worked hard. First he was a general, and then he helped the states join into one country, and he was their president.',
+    'George Washington was a boy who worked hard. First he was a general, and then he helped the states join into one country, and he was their president.',
   ],
   audio: [
     '[playfully] Mortimer hummed all day long. He hummed at breakfast, and he hummed at the library, right beside his grandma.',
@@ -12720,7 +12720,7 @@ STORIES['george-washington'] = {
     '[pause] [curious] Mortimer looked at the general\'s face for a long time. Then he looked at the quarter Grandma had set on the table for the copy machine.',
     '[in a small, husky voice, surprised] It is the same face! he said. The boy with the rules did grow up. Next he was a general, and last he was the president!',
     '[warmly] Grandma put the quarter back in her pocket. Mortimer hummed all the way home, out on the sidewalk, where it bothered no one.',
-    '[slowly, warmly] He was a boy who worked hard. First he was a general, and then he helped the states join into one country, and he was their president.',
+    '[slowly, warmly] George Washington was a boy who worked hard. First he was a general, and then he helped the states join into one country, and he was their president.',
   ],
 };
 // Columbus crosses the ocean's story (pass QT, writer WR2), told from the beach as much as from the ships. Khadija swings in a
@@ -12770,7 +12770,7 @@ STORIES['find-texas-on-the-globe'] = {
     'Grandpa set a globe on the table and said nothing. Garrett spun it slowly and looked for the biggest piece of land, to find Texas.',
     'Garrett tried the wide one first. That is Africa, said Grandpa, a whole continent. So he tried the next big one. That is North America, said Grandpa, the continent where we live.',
     'Then where is Texas? asked Garrett. He looked near the bottom of our country, right by the water. He put one fingertip down, and Texas was gone under it.',
-    'It is just one piece! he said. Texas is one piece of North America, and a continent is much bigger than that.',
+    'It is just one piece! he said. Look how much more there is, all around it!',
     'It is still a long drive, said Grandpa. Garrett kept his fingertip on Texas a little longer, and he yawned.',
     'Texas is just one piece of North America. A continent is much bigger than that.',
   ],
@@ -12780,7 +12780,7 @@ STORIES['find-texas-on-the-globe'] = {
     '[calmly] Grandpa set a globe on the table and said nothing. Garrett spun it slowly and looked for the biggest piece of land, to find Texas.',
     '[curious] Garrett tried the wide one first. [in a dry, twinkly voice] That is Africa, said Grandpa, a whole continent. [calmly] So he tried the next big one. [in a dry, twinkly voice] That is North America, said Grandpa, the continent where we live.',
     '[in a small, loud voice, puzzled] Then where is Texas? asked Garrett. [calmly] He looked near the bottom of our country, right by the water. [pause] He put one fingertip down, and Texas was gone under it.',
-    '[in a small, loud voice, surprised] It is just one piece! he said. Texas is one piece of North America, and a continent is much bigger than that.',
+    '[in a small, loud voice, surprised] It is just one piece! he said. Look how much more there is, all around it!',
     '[in a dry, twinkly voice, amused] It is still a long drive, said Grandpa. [warmly] Garrett kept his fingertip on Texas a little longer, and he yawned.',
     '[slowly, warmly] Texas is just one piece of North America. A continent is much bigger than that.',
   ],
@@ -12802,7 +12802,7 @@ STORIES['community-city-state-country'] = {
     'In the yard behind the building stood one old bench with a broken seat, and nobody ever sat on it.',
     'On Saturday, Hyacinth and Mom carried out sandpaper and a can of blue paint. Hyacinth sanded, and Mom mended the seat. A door opened, and then another.',
     'A man brought a brush. Two sisters brought a rag and a pail, and a grandpa brought lemonade for everyone. By noon the bench was blue, and Hyacinth knew four new names.',
-    'Now it is a community! she said. Living in one place was not enough. A community is people who live and work together!',
+    'Now it is a community! she said. Living in one place was not enough. We had to work together, too!',
     'That night she said where she lived, from small to big. I live in the city of San Antonio, in the state of Texas, in the United States.',
     'A community is a group of people who live and work together.',
   ],
@@ -12812,7 +12812,7 @@ STORIES['community-city-state-country'] = {
     '[calmly] In the yard behind the building stood one old bench with a broken seat, and nobody ever sat on it.',
     '[sandpaper scratching on wood] On Saturday, Hyacinth and Mom carried out sandpaper and a can of blue paint. Hyacinth sanded, and Mom mended the seat. [pause] [curious] A door opened, and then another.',
     '[warmly] A man brought a brush. Two sisters brought a rag and a pail, and a grandpa brought lemonade for everyone. By noon the bench was blue, and Hyacinth knew four new names.',
-    '[in a small, careful voice, delighted] Now it is a community! she said. Living in one place was not enough. A community is people who live and work together!',
+    '[in a small, careful voice, delighted] Now it is a community! she said. Living in one place was not enough. We had to work together, too!',
     '[calmly] That night she said where she lived, from small to big. [in a small, careful voice, proudly] I live in the city of San Antonio, in the state of Texas, in the United States.',
     '[slowly, warmly] A community is a group of people who live and work together.',
   ],
@@ -12835,7 +12835,7 @@ STORIES['lines-shapes-and-colors'] = {
     'Her finger slid off the end. There is a gap! she said. My line went for a walk and never came home.',
     'She set her crayon on the end and drew the line back to its start. Now the line closes, she said, so it makes a shape!',
     'Her brother tried again and again. The sheep bumped along the inside of the line, and it stayed in the yard.',
-    'A line has to close to make a shape. The line closes, and it makes a shape.',
+    'Leave a gap, and the sheep walks right out. The line closes, and it makes a shape.',
   ],
   audio: [
     '[a crayon scratching on paper] Ingeborg drew a yard for the toy sheep. Her crayon took a long, curved walk around the big paper and stopped.',
@@ -12845,7 +12845,7 @@ STORIES['lines-shapes-and-colors'] = {
     '[pause] [surprised] Her finger slid off the end. [in a small, firm voice, surprised] There is a gap! she said. My line went for a walk and never came home.',
     '[calmly] She set her crayon on the end and drew the line back to its start. [in a small, firm voice, proudly] Now the line closes, she said, so it makes a shape!',
     '[delighted] Her brother tried again and again. The sheep bumped along the inside of the line, and it stayed in the yard.',
-    '[slowly, warmly] A line has to close to make a shape. The line closes, and it makes a shape.',
+    '[slowly, warmly] Leave a gap, and the sheep walks right out. The line closes, and it makes a shape.',
   ],
 };
 // End of pass QR (writer WL2), stories.
@@ -12929,7 +12929,7 @@ STORIES['find-the-proof'] = {
 // A page for Nehal (a-true-book, pass QU, writer WR3): a girl draws a true page about her bicycle, with three words at the bottom, and her little cousin cannot find the bell; bigger words do not help, and she finds what a label needs. Folasade is a one-off of this story, and Nehal is her cousin.
 STORIES['a-true-book'] = {
   about: 'a true page about a bicycle, three words at the bottom of it, and a little cousin who could not tell which word went with which part',
-  more: [{ serial: 'S4983', after: 1, alt: 'The girl holding her page up for her little cousin, three small scribbles along the bottom of it' }, { serial: 'S4984', after: 2, alt: 'The little cousin with one finger on the seat of the drawn bicycle' }, { serial: 'S4985', after: 4, alt: 'The girl looking at the bell on her real bicycle, her page in her hand' }, { serial: 'S4986', after: 5, alt: 'The cousin following a line with his finger up to the bell in the drawing, the girl smiling beside him' }],
+  more: [{ serial: 'S4983', after: 1, alt: 'The girl holding her page up for her little cousin, three small scribbles along the bottom of it' }, { serial: 'S4984', after: 2, alt: 'The little cousin with one finger on the seat of the drawn bicycle' }, { serial: 'S4985', after: 4, alt: 'The girl looking at her page, one finger on the scribbles at the bottom and one on the bell in her drawing' }, { serial: 'S4986', after: 5, alt: 'The cousin following a line with his finger up to the bell in the drawing, the girl smiling beside him' }],
   title: 'A page for Nehal', art: 'S4982', cast: [],
   alt: 'A girl on a garage floor drawing a big bicycle on a sheet of paper, her real bicycle standing beside her',
   words: [
@@ -12960,7 +12960,7 @@ STORIES['why-they-wrote-it'] = {
   words: [
     'Winthrop\'s baby sister napped by the open front window. Out on the stoop, two big kids bounced a ball, thump, thump, thump.',
     'So Winthrop made a sign, and Dad helped him with the letters. It said, Please be quiet. Winthrop taped it to the rail of the stoop, where nobody could miss it.',
-    'The big kids read the sign and shrugged, and the ball went thump again. Winthrop made the same words bigger, and nothing changed.',
+    'The big kids read the sign and shrugged, and the ball went thump again. Winthrop moved his sign closer to the ball, and nothing changed.',
     'He sat on the top step and read his sign the way a big kid would. Please be quiet, but why? My sign never tells them why, said Winthrop.',
     'One more line, Dad! he said. Together they wrote, My baby sister is sleeping by this window. Winthrop drew her under the words.',
     'The big kids read it. They looked up at the window, and then they whispered. They took the ball to the far end of the yard. One of them tiptoed back past the stoop and gave Winthrop a thumbs up.',
@@ -12969,7 +12969,7 @@ STORIES['why-they-wrote-it'] = {
   audio: [
     '[warmly] Winthrop\'s baby sister napped by the open front window. [calmly] Out on the stoop, two big kids bounced a ball, thump, thump, thump.',
     '[calmly] So Winthrop made a sign, and Dad helped him with the letters. It said, Please be quiet. Winthrop taped it to the rail of the stoop, where nobody could miss it.',
-    '[sadly] The big kids read the sign and shrugged, and the ball went thump again. [calmly] Winthrop made the same words bigger, and nothing changed.',
+    '[sadly] The big kids read the sign and shrugged, and the ball went thump again. [calmly] Winthrop moved his sign closer to the ball, and nothing changed.',
     '[pause] [curious] He sat on the top step and read his sign the way a big kid would. Please be quiet, but why? [in a soft, sure voice] My sign never tells them why, said Winthrop.',
     '[in a soft, sure voice] One more line, Dad! he said. [calmly] Together they wrote, My baby sister is sleeping by this window. [warmly] Winthrop drew her under the words.',
     '[gently] The big kids read it. They looked up at the window, and then they whispered. They took the ball to the far end of the yard. [delighted] One of them tiptoed back past the stoop and gave Winthrop a thumbs up.',
@@ -13349,7 +13349,7 @@ STORIES['teach-the-steps'] = {
   words: [
     'In Grandpa\'s kitchen, Eleni was the teacher today. Tell me the steps for a cheese sandwich, said Grandpa, and I will do just what you say.',
     'Put the cheese on the bread, said Eleni. Grandpa set a slice of cheese on top of the bread bag, which was still tied shut.',
-    'No! Put the cheese on the bread, said Eleni, louder. Grandpa patted the cheese down on the bag and waited.',
+    'No! Put the cheese on the bread, said Eleni, and she threw up her hands. Grandpa patted the cheese down on the bag and waited.',
     'Eleni looked at the bag for a long moment. The bread was still inside it. Her step could not work, because nothing had got the bread ready.',
     'I left out the steps that come before, she said. First, open the bag, and next, take out two slices. Then put the cheese on one, and last, put the other slice on top.',
     'Grandpa did every step in order, and this time it worked just fine. A very good sandwich, said Grandpa. He cut it from corner to corner, and they shared it.',
@@ -13358,7 +13358,7 @@ STORIES['teach-the-steps'] = {
   audio: [
     '[warmly] In Grandpa\'s kitchen, Eleni was the teacher today. [in a merry, rumbling voice] Tell me the steps for a cheese sandwich, said Grandpa, and I will do just what you say.',
     '[in a crisp, bossy voice] Put the cheese on the bread, said Eleni. [calmly] Grandpa set a slice of cheese on top of the bread bag, which was still tied shut.',
-    '[in a crisp, bossy voice] No! Put the cheese on the bread, said Eleni, louder. [calmly] Grandpa patted the cheese down on the bag and waited.',
+    '[in a crisp, bossy voice] No! Put the cheese on the bread, said Eleni, and she threw up her hands. [calmly] Grandpa patted the cheese down on the bag and waited.',
     '[pause] [curious] Eleni looked at the bag for a long moment. The bread was still inside it. Her step could not work, because nothing had got the bread ready.',
     '[in a crisp, bossy voice] I left out the steps that come before, she said. First, open the bag, and next, take out two slices. Then put the cheese on one, and last, put the other slice on top.',
     '[delighted] Grandpa did every step in order, and this time it worked just fine. [in a merry, rumbling voice] A very good sandwich, said Grandpa. [warmly] He cut it from corner to corner, and they shared it.',
@@ -15908,10 +15908,10 @@ STORIES['seed-to-plant-k'] = {
   words: [
     'Edwina loved to help on her aunt\'s farm, and watering was the best job of all. So she filled the can and watered every single row.',
     'Her aunt stopped her at the beans. Look down first, she said. The soil there was dark and wet already, and the beans did not need a drink.',
-    'But a job was a job! How could Edwina know which one to do? Walk along the row and look, said her aunt. The row will show you.',
+    'But a job was a job! How could Edwina know what each row needed? Walk along the row and look, said her aunt. The row will show you.',
     'So Edwina walked along the corn and looked. The soil was dry and cracked. This row needs water, she said, and she poured.',
     'The carrots had weeds all around them, so she and her aunt pulled the weeds out. Then she came to the lettuce. Something had left bites in the leaves, and little footprints too.',
-    'A rabbit! said Edwina. This row needs no water at all, because it needs a fence! Her aunt laughed, and they put one up together before supper.',
+    'A rabbit! said Edwina. This row does not need water at all. It needs a fence! Her aunt laughed, and they put one up together before supper.',
     'A farmer walks along the row and looks. Which job does this row need?',
   ],
 };
@@ -16130,7 +16130,7 @@ STORIES['earning-money-k'] = {
     'Neighbors walked by, and they smiled at the dinosaurs. Nobody stopped, and nobody bought one.',
     'I will draw bigger teeth, said Nia. She drew the biggest teeth she could, and still nobody bought a thing.',
     'Nia watched the next neighbor closely. He was fanning his face with his hat, and the woman behind him fanned hers with a letter.',
-    'They do not want what I like, said Nia. They want something for a hot day! I should have asked them first.',
+    'They do not want what I like, said Nia. They want something for a hot day, and I should have asked them first!',
     'So she asked every neighbor who passed. What would you buy today? Four of them said a fan, and one said a dinosaur.',
     'Nia folded her paper into fans, with a dinosaur on each one. By noon there was a line, and the stand had earned twelve coins.',
     'A stand earns money only when somebody buys. So ask your neighbors what they want.',
@@ -16140,7 +16140,7 @@ STORIES['earning-money-k'] = {
     '[calmly] Neighbors walked by, and they smiled at the dinosaurs. Nobody stopped, and nobody bought one.',
     '[in a small, sunny voice, sure of herself] I will draw bigger teeth, said Nia. [calmly] She drew the biggest teeth she could, and still nobody bought a thing.',
     '[curious] Nia watched the next neighbor closely. He was fanning his face with his hat, and the woman behind him fanned hers with a letter.',
-    '[pause] [in a small, sunny voice, surprised] They do not want what I like, said Nia. They want something for a hot day! I should have asked them first.',
+    '[pause] [in a small, sunny voice, surprised] They do not want what I like, said Nia. They want something for a hot day, and I should have asked them first!',
     '[calmly] So she asked every neighbor who passed. [in a small, sunny voice, brightly] What would you buy today? [calmly] Four of them said a fan, and one said a dinosaur.',
     '[paper folding] Nia folded her paper into fans, with a dinosaur on each one. [delighted] By noon there was a line, and the stand had earned twelve coins.',
     '[slowly, warmly] A stand earns money only when somebody buys. So ask your neighbors what they want.',
@@ -16191,7 +16191,7 @@ STORIES['save-spend-share-k'] = {
   words: [
     'When the fan stand closed, Maya had nine coins. She and her mom walked to the shop, and Maya spent every one on stickers.',
     'The next Saturday, Maya set up the stand. There was no paper and no tape, and there were no coins to buy any.',
-    'A neighbor stopped and looked at the bare table. Maya held up a sticker, but nobody can fan a hot face with a sticker.',
+    'A neighbor stopped and looked at the bare table. Maya held up a sticker, but nobody could fan a hot face with a sticker.',
     'Her friend Nia brought the last of the old paper, and by noon the stand had nine coins again. This time Maya set out three jars before she did anything else.',
     'Tomorrow comes first, she said. Four coins went in the stand jar, for paper and tape.',
     'Three coins went in her own jar for fun. The last two went in the helping jar, for the dogs at the animal shelter.',
@@ -16201,7 +16201,7 @@ STORIES['save-spend-share-k'] = {
   audio: [
     '[cheerfully] When the fan stand closed, Maya had nine coins. She and her mom walked to the shop, and Maya spent every one on stickers.',
     '[calmly] The next Saturday, Maya set up the stand. There was no paper and no tape, and there were no coins to buy any.',
-    '[sighs] A neighbor stopped and looked at the bare table. Maya held up a sticker, but nobody can fan a hot face with a sticker.',
+    '[sighs] A neighbor stopped and looked at the bare table. Maya held up a sticker, but nobody could fan a hot face with a sticker.',
     '[calmly] Her friend Nia brought the last of the old paper, and by noon the stand had nine coins again. [pause] This time Maya set out three jars before she did anything else.',
     '[in a small, low voice, firmly] Tomorrow comes first, she said. [coins dropping into a jar] Four coins went in the stand jar, for paper and tape.',
     '[calmly] Three coins went in her own jar for fun. The last two went in the helping jar, for the dogs at the animal shelter.',
@@ -17669,7 +17669,7 @@ STORIES["earning-income"].audio = ["[hopeful] Kofi wanted a kite, and kites cost
 STORIES["spending-and-saving"].audio = ["[longing] Amara wanted a red scooter. It cost more coins than she had ever seen in one place. So her mother gave her a jar and a plan.", "Every week Amara earned three coins for setting the table. [coins dropping into a jar] Two coins went in the jar, and one coin was hers to spend.", "The jar filled slowly. [slowly, counting] Two, then four, then six, then eight. Amara taped a picture of the scooter on the front, and the picture got closer every week.", "One day she took three coins out to buy a birthday card for her friend. [thoughtful] The jar went down, and then it went up again.", "By the end of the summer the jar was full. Amara spent it on the scooter. [a scooter rolling, joyful] She buckled on her helmet and rode it up and down the sidewalk until the sun went down.", "[slowly, warmly] Spending means using money now. Saving means keeping money for later."];
 STORIES["trading-and-markets"].audio = ["[classroom buzz] On Friday the class had a trading day. Diego brought stickers, Lena brought seashells, and Sam brought tiny toy cars.", "A trade is a swap, Miss Ray said. You give something to get something in return. [pleased] Diego gave Lena two stickers and got one striped seashell.", "Then Sam wanted a sticker, but Diego did not want a car. [stuck] They had nothing to swap. [explaining] That is why people use money, Miss Ray said. Everyone takes money.", "[a shop bell] After lunch the class went to the school store. A store is a market, said Miss Ray, a place where people buy and sell. A pencil cost two coins, and a jump rope cost four. Diego had three coins in his pocket.", "He could buy the pencil and have one coin left, but he could not buy the jump rope yet. Not enough coins means save more, or choose something else. [content] Diego chose the pencil and kept saving.", "[slowly, warmly] A trade is a swap. A market is any place where people buy and sell. The price is the coins it takes."];
 STORIES["plants-we-eat-k"].audio = ["[birds in a garden] Rosa helped her grandpa pick lunch from the garden. [a carrot popping out of the soil] First she pulled a carrot out of the dirt. It was orange and long, because a carrot is a root that grows under the ground.", "[leaves rustling] Next they picked lettuce. Grandpa said lettuce is leaves. Rosa tore off the big green leaves and left the small ones to grow.", "[curious] The broccoli looked like a tiny green tree. Grandpa showed her the bumps on top. Each bump was a flower bud that had not opened yet.", "Rosa picked a red tomato, and Grandpa cut it in half. [amazed] Inside were lots of little seeds. A tomato is a fruit, he said, and each seed could grow a new tomato plant.", "They made a big salad with a root, leaves, flower buds and a fruit. Rosa ate every bit of it. [happy] Then she asked Grandpa for one more root, please, an orange one.", "[slowly, warmly] A plant has roots, a stem, leaves, flower buds, fruits and seeds, and we eat every one of those parts."];
-STORIES["seed-to-plant-k"].audio = ["[warmly] Edwina loved to help on her aunt's farm, and watering was the best job of all. [proud] So she filled the can and watered every single row.", "[gently] Her aunt stopped her at the beans. [in a low, kind voice] Look down first, she said. [calmly] The soil there was dark and wet already, and the beans did not need a drink.", "[puzzled] But a job was a job! How could Edwina know which one to do? [in a low, kind voice] Walk along the row and look, said her aunt. The row will show you.", "[pause] [curious] So Edwina walked along the corn and looked. The soil was dry and cracked. [in a small, bright voice] This row needs water, she said, and she poured.", "[calmly] The carrots had weeds all around them, so she and her aunt pulled the weeds out. Then she came to the lettuce. [surprised] Something had left bites in the leaves, and little footprints too.", "[in a small, bright voice] A rabbit! said Edwina. This row needs no water at all, because it needs a fence! [delighted] Her aunt laughed, and they put one up together before supper.", "[slowly, warmly] A farmer walks along the row and looks. Which job does this row need?"];
+STORIES["seed-to-plant-k"].audio = ["[warmly] Edwina loved to help on her aunt's farm, and watering was the best job of all. [proud] So she filled the can and watered every single row.", "[gently] Her aunt stopped her at the beans. [in a low, kind voice] Look down first, she said. [calmly] The soil there was dark and wet already, and the beans did not need a drink.", "[puzzled] But a job was a job! How could Edwina know what each row needed? [in a low, kind voice] Walk along the row and look, said her aunt. The row will show you.", "[pause] [curious] So Edwina walked along the corn and looked. The soil was dry and cracked. [in a small, bright voice] This row needs water, she said, and she poured.", "[calmly] The carrots had weeds all around them, so she and her aunt pulled the weeds out. Then she came to the lettuce. [surprised] Something had left bites in the leaves, and little footprints too.", "[in a small, bright voice] A rabbit! said Edwina. This row does not need water at all. It needs a fence! [delighted] Her aunt laughed, and they put one up together before supper.", "[slowly, warmly] A farmer walks along the row and looks. Which job does this row need?"];
 STORIES["farm-animals-k"].audio = ["[a sheep bleating] Maya wore her red wool mittens to the farm with the big red barn. Grandpa walked beside her. [curious] By the gate stood a sheep, and its wool was as thick as a cloud.", "[in a small, bright voice] My mittens started with you, Maya told the sheep. [thoughtful] The sheep gave wool, the hen gave eggs, and the cow gave milk. What did anybody give them?", "[calmly] Maya had an apple slice in her pocket, and she held it out. [in a calm, friendly voice] Wait, said the farmer. Snacks stay put away near the animals, and we always ask first.", "[sadly] Maya put the apple away. She had only wanted to give something back. [pause] [curious] Then she saw the empty water trough, and the dirty straw in the pen.", "[in a small, bright voice] May I help you give them those? she asked. [warmly] So the farmer filled the trough while Maya held the hose, and together they spread clean straw.", "[gently] Then Maya asked to touch the sheep, and the farmer said yes. The wool was soft and deep. [water running] After that Maya washed her hands with soap and water right away.", "[slowly, warmly] Each one gives something, and the farmer gives care back every single day."];
 STORIES["a-day-on-the-farm-k"].audio = ["[a rooster crowing at dawn] Sam's mom was a farmer, and her day started before the sun came up. One morning Sam got up with her, because he wanted to know where the milk went. First she fed the cows and filled their water.", "[thoughtful] Then she looked at the sky. Rain today, she said, so the corn will get a drink, and I will not need the hose.", "[a truck rumbling up] At noon, a big truck came for the milk. It goes to a dairy, said Mom, and then to the store. Sam watched until the truck was gone.", "[a quiet evening, crickets] In the evening, Sam saw a deer at the edge of the woods. Nobody feeds the deer, his mom said. It finds its own food, but our cows count on us.", "At the store that week, Sam found milk from his mom's farm. [proud] He pointed at the carton and grinned, because he knew just where it had come from.", "[slowly, warmly] A farmer's day starts early, because farm animals count on people. The weather picks the rest of the jobs."];
 // Money and me and Looking and listening (kindergarten), pass JM: audio tags for their eight stories.

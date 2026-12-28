@@ -82475,13 +82475,13 @@ export const WONDER = [
       { voice: 'A scientist says', says: 'Mom marked my height on the door each birthday. Technically I grew every day, but I never once felt it happen.' },
       { voice: 'An artist says', says: 'I drew myself grown up for Dad. One year I was a pilot, and the next a baker. The picture kept changing!' },
       { voice: 'A grandparent of faith says', says: 'Grandmother gave thanks for me each night. I believe a child is a seed, and nobody has seen the tree yet.' },
-      { voice: 'A skeptic says', says: 'Grandpa said I would be a ball player. I became a cook! I think nobody could tell, not even Grandpa.' },
+      { voice: 'A skeptic says', says: 'Grandpa said I would be a ball player. I became a builder! I think nobody could tell, not even Grandpa.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'Every birthday my mom stood me against the kitchen door. She laid a book flat on my head and drew a pencil line. I always asked how much I had grown that year. One year it was two inches, and I measured it with her ruler. Technically I had grown a little every single day. But I had never once felt it happen. I could only see it by looking back at the old lines. So I thought a boy could not feel what he was turning into. He would have to wait and look back, the way I did at the door.' },
       { voice: 'An artist', says: 'When I was small I drew a picture of myself grown up. I showed it to my dad at the kitchen table. That year I drew a pilot with a long red scarf. The next year I drew a baker with flour on her nose. The year after that I was a deep sea diver. My dad kept every picture in a blue folder. He said that each one looked just like me. I liked how big and bright the grown-up me always was. The picture kept changing, and it never felt wrong. Every one of them felt true on the day I drew it.' },
       { voice: 'A grandparent of faith', says: 'My grandmother tucked me in when I stayed at her house. Each night she gave thanks out loud for the day. Then she gave thanks for me, which made me giggle. I asked her what I would be when I grew up. She said that she did not know, and that it was a good thing. I believe a child is like a seed in the ground. Nobody has seen the tree yet, not even the seed. My grandmother said her job was only to water me. She did it with soup, with stories and with her thanks. I still feel thankful for all of that watering.' },
-      { voice: 'A skeptic', says: 'My grandpa watched me throw a ball in the yard. He told everyone that I would be a ball player one day. I believed him, because he was my grandpa. Then I found out how much I liked to cook with him. We made pancakes every Saturday, and mine got better and better. When I grew up I became a cook, and I never played ball. I think nobody could tell what I would be, not even Grandpa. A guess about a child is still only a guess. But I hold that loosely, since some children do seem to know. My grandpa ate my pancakes and laughed about his guess.' },
+      { voice: 'A skeptic', says: 'My grandpa watched me throw a ball in the yard. He told everyone that I would be a ball player one day. I believed him, because he was my grandpa. Then I found out how much I liked to fix things with him. We mended his old fence every Saturday, and my nails went in straighter and straighter. When I grew up I became a builder, and I never did play ball for a team. I think nobody could tell what I would be, not even Grandpa. A guess about a child is still only a guess. But I hold that loosely, since some children do seem to know. My grandpa leaned on a wall that I had built, and he laughed about his guess.' },
     ],
     closing: 'What do you like to do now that you might still like when you are grown?',
   },
@@ -82554,7 +82554,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad and I picked up trash by the creek and filled three bags. Then four neighbors came, and we filled twelve!' },
       { voice: 'An artist says', says: 'My aunt and I painted one fence, side by side. Just two of us, and it felt like a whole small town.' },
-      { voice: 'A grandparent of faith says', says: 'Grandmother and I shared bread, just us two. She gave thanks for the company. I believe two can be plenty.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother and I shared bread, just us two. She was thankful for the company. I believe two can be plenty.' },
       { voice: 'A skeptic says', says: 'Uncle and I had a club of two. When he got sick, there was no club. I think two is a bit thin.' },
     ],
     perspectives: [
@@ -82582,7 +82582,7 @@ export const WONDER = [
       { voice: 'A scientist says', says: 'Dad gave me his magnifying glass for my comic book. Technically, the green grass was tiny blue and yellow dots!' },
       { voice: 'An artist says', says: 'Mom let me stir blue into yellow. When the green came, it felt like a new friend had walked in.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother made soup from carrots and onions. It tasted like neither. I believe some things become more together.' },
-      { voice: 'A skeptic says', says: 'Grandpa and I tried to get the blue back out of green paint. We could not! I think that makes it new.' },
+      { voice: 'A skeptic says', says: 'Grandpa helped me try to get the blue back out of green paint. We could not! I think that makes it new.' },
     ],
     perspectives: [
       { voice: 'A scientist', says: 'I had a comic book with a bright green field in it. My dad let me look at it through his magnifying glass. Up close, the green was not green at all. It was made of tiny blue dots and tiny yellow dots. Technically, both colors were still there on the page. My eyes had mixed them when I looked from far away. I moved the glass up and down to watch it happen. The dots turned to green, and then back to dots. So I could not say that the blue and yellow were gone. They were only too small for me to see.' },
@@ -82730,7 +82730,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'My grandmother had seven grandchildren, and her stairs were old and loud. She sat in her chair at the top with her eyes on her knitting. Before any of us reached the door, she called out the right name. She never once got it wrong, even with my cousin who walked just like me. I asked her how she did it without looking. She said that she had listened to each of us since we could crawl. I believe love learns the sound of a person. She said a blessing for each name as she called it, before she had seen a single face.' },
       { voice: 'A skeptic', says: 'One night at my grandpa\'s house, something went tap, tap, tap on the wall. I told him that it was a woodpecker, and I was very sure. He asked whether woodpeckers worked at night. I did not know, but I held on to my guess. So we put on our coats and took the big flashlight around the side of the house together. It was a loose shutter, knocking in the wind. I think a sound gave me a good place to start and a poor place to stop. I might have guessed right on another night. That night, my ears needed my eyes.' },
     ],
-    closing: 'Listen for a sound you cannot see. Make a guess, then look with a grown-up.',
+    closing: 'Listen for a sound you cannot see. What do you think made it? Go and look with a grown-up.',
   },
   // rhyme-and-beat (stories-k).
   {
@@ -82845,7 +82845,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'When I stayed with my grandmother, she told my day back to me at bedtime. She began with breakfast and went on to the last yawn. She gave thanks for each part as she went, even for the scraped knee. In her telling, I had been brave at the gate and gentle with the hens. I had not known that I was either of those things. I believe she saw me better than I saw myself, at least at that age. But she always stopped at the end and asked what she had missed. There was always something, and she gave thanks for that too.' },
       { voice: 'A skeptic', says: 'My uncle loved to tell the story of the day I slipped into the creek beside him. In his story I stood up laughing, with a leaf on my head. But I remembered that day too, and I remembered crying. We had both been there, and we could not both be right. I asked my mom, and she said that I had done both, one after the other. I think each of us had kept the part that mattered to us. That made me wonder how much to trust any one teller, even me. I held on to my version, but not so tightly after that.' },
     ],
-    closing: 'Tell a grown-up one thing about your day. Then ask what they saw.',
+    closing: 'Tell a grown-up one thing about your day. What did they see that you missed?',
   },
   // before-during-after-k (stories-k).
   {
@@ -82980,7 +82980,7 @@ export const WONDER = [
     perspectives: [
       { voice: 'A scientist', says: 'My mom read me a book about an old dog, and it made me cry. The next night, she held up that book and a funny one about a pig. I picked the sad one, and I surprised us both. We kept track after that, with a mark for each night. I chose the sad book four nights in a row. Technically, something that I disliked would not have been picked four times. So I must have liked it, even with the tears. On the fifth night, I picked the pig. My mom said that even a scientist needs a rest.' },
       { voice: 'An artist', says: 'My dad played a slow song on his guitar one rainy evening. It was about someone who was far from home. My chest ached while I listened, but it was a good kind of ache. I could tell that the sad feeling had a color, a deep and quiet blue. I would not want every room in my house to be that blue. Still, it was beautiful, and I did not want him to stop. A sad story felt like that color to me. I could sit inside it for a while, and then come out for supper. I asked him to play it once more.' },
-      { voice: 'A grandparent of faith', says: 'My grandmother told me about her little brother, who had moved across the sea when they were young. She never saw him again, and the story made us both cry. I asked her why she told it, if it hurt. She said that the story was the place where she could still visit him. I believe her tears were a way of saying thank you for him. A person only cries like that over something good. She dried her eyes and said a blessing for him, wherever he was. I asked for that story again, and I held her hand through it.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother told me about her little brother, who had gone off to live in the mountains when they were young. She never saw him again, and the story made us both cry. I asked her why she told it, if it hurt. She said that the story was the place where she could still visit him. I believe her tears were a way of saying thank you for him. A person only cries like that over something good. She dried her eyes and said a blessing for him, wherever he was. I asked for that story again, and I held her hand through it.' },
       { voice: 'A skeptic', says: 'I told my grandpa that I liked a sad story about a lost kite. He asked me a hard question about that. Did I like the story, or did I like being hugged when it was over? I thought about the hug, and it was true that I liked it very much. I think it was some of both, and I could not pull the two apart. So he read me the story again from across the room, with no hug at the end. I still liked it, though a little less than before. That told me something, but I was not sure what.' },
     ],
     closing: 'Is there a sad story or song that you like? Ask a grown-up about theirs.',
@@ -83029,7 +83029,7 @@ export const WONDER = [
       { voice: 'A grandparent of faith', says: 'My grandmother asked me the same question every night that I slept at her house. She asked what I was thankful for that day. Some nights I had an answer ready, and some nights I had to hunt for one. Once all I could find was a warm sock. She said that a warm sock was a fine thing to be thankful for. I believe a good question is a gift that you can open again and again. I did not need a new one each night. I wished that somebody would always ask me hers, so I began to ask it of myself.' },
       { voice: 'A skeptic', says: 'My grandpa once asked me what question I wished that people would ask me. I opened my mouth, and nothing came out. I had been sure that I had one, and I could not find it. He waited, and I tried a few. None of them felt like the one that I had been waiting for. I think I did not want any one question in particular. I wanted somebody to lean in and wait for my answer, the way he was doing right then. That was only my best guess. If there was one perfect question for me, I had not heard it yet.' },
     ],
-    closing: 'Ask a grown-up what question they wish someone would ask them.',
+    closing: 'Ask a grown-up this one. What question do you wish somebody would ask you?',
   },
   // teach-the-steps (writing-k).
   {

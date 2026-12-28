@@ -7002,6 +7002,44 @@ function STORIES1_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.8A in part (discuss topics and determine theme using text evidence with adult assistance; this lesson has the child tell the topic from the theme, choose the theme two stories share and the part that shows it, and leaves out hearing the child discuss them), and with Common Core RL.1.2 in part (retell stories, including key details, and demonstrate understanding of their central message or lesson; this lesson teaches the lesson of a story, and leaves out retelling). The Lion and the Mouse, The Ant and the Grasshopper and The Dog and Its Reflection are fables of Aesop, told here in our own words; the other stories are ours.'],
     generators: ['qvs1-teach-both', 'qvs1-teach-same', 'qvs1-teach-topic', 'qvs1-teach-still', 'qvs1-teach-like'],
   },
+  {
+    id: 'parts-that-help-you-find',
+    order: 5,
+    title: 'Go Right to It',
+    tagline: 'The contents page, the glossary and a dictionary',
+    requires: ['ck-ng-wh'],
+    requiresWhy: 'Go Right to It builds on Ck, ng and wh, since its lists and dictionary pages have words to read with short vowels, blends and teams such as ck, ng and sh.',
+    lesson: {
+      // New in pass QV (engineer r9; g1b.md's stories-1, 16). TEKS 1.2D, 1.2E and 1.3A. Kindergarten has the covers and the title page, and a dictionary by its
+      // first letter. The new idea: a book has parts made for finding, so nobody has to turn every page. A number on the contents page says where a part
+      // starts, so it also says which part a page in between belongs to; and when lots of words share a first letter, the second one puts them in order.
+      paragraphs: ['A book about real things has parts that help you find what you want. The **contents page** is near the front. It lists the parts of the book and the page where each one starts.', 'The **glossary** is near the back of some books. It is a short list of words from the book, in ABC order, and it tells what each one means.', 'A dictionary is a whole book of words in ABC order. When words start with the same letter, look at the second letter. The top of a page often shows the first word and the last word on that page.'],
+      keyIdea: 'You do not have to turn every page. Use the contents page to find a part, and a glossary or a dictionary to find a word.',
+      pictures: [{ serial: 'P536', alt: 'A boy of about seven with curly red hair and fair freckled skin in a green striped shirt, sitting on a rug and running one finger along a row of a big open book, a gray cat curled up asleep beside him', step: 16 }],
+      example: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14', caption: 'The part about crabs starts on page 7.' },
+      script: [
+        { say: 'You have a big book about animals, and you want the part about ducks. Do you have to turn every page? No! Some parts of a book are made for finding things.', show: { kind: 'icon', name: 'book~duck-front' } },
+        { say: 'Near the front is the contents page. It lists the parts of the book, and beside each part is a number. That number is the page where the part starts.', show: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14' } },
+        { say: 'We want to read about ducks. Which page do we turn to? Find the word on the list, and slide your finger across. Page 11!', show: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14', ring: 2 } },
+        { say: 'Then look for that number on the pages. Lots of books have it at the bottom. Here is page 11, so this is the place.', show: { kind: 'finder', show: 'number|11' } },
+        { say: 'Here is a puzzle. The book is open at page 9, and there is no 9 on the list. Which part are we in? Crabs starts on page 7, and ducks does not start until page 11. So page 9 is still about crabs!', show: { kind: 'finder', show: 'contents|Frogs=4|Crabs=7|Ducks=11|Nests=14', ring: 1 } },
+        { say: 'Near the back, some books have a glossary. It is a short list of words from the book, in ABC order, and it tells what each word means.', show: { kind: 'finder', show: "glossary|cub=a young bear or lion|den=a wild animal's home|gill=the part a fish breathes with" } },
+        { say: 'What does the word den mean? Find it on the page, and read across. It says, a wild animal\'s home.', show: { kind: 'finder', show: "glossary|cub=a young bear or lion|den=a wild animal's home|gill=the part a fish breathes with", ring: 1 } },
+        { say: 'Now we want to find out who wrote the book. Which part of the book do we open? Not the contents page, and not the glossary. The title page has the names of the people who made the book.', show: { kind: 'icon', name: 'book~duck-title' } },
+        { say: 'A dictionary is a whole book of words in ABC order. The first letter gets you close. But lots of words start with the letter B! What do you do then?', show: { kind: 'print', text: 'bus   bat   bed' } },
+        { say: 'Look at the second letter. These have U, A and E. A comes first, then E, and then U. So in ABC order it goes bat, bed, bus.', show: { kind: 'print', text: 'bat   bed   bus' } },
+        { say: 'Three of these words start with the letter F. Tap those three in ABC order. The second letters are A, I and R, so it goes fan, fish, frog. Duck belongs on another page.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'frog   duck' }, b: { kind: 'print', text: 'fan   fish' } } },
+        { say: 'Lots of dictionaries give you one more clue. The top of a page shows its first word and its last word. This page starts with chin and ends with crab.', show: { kind: 'finder', show: 'dictionary|chin|crab' } },
+        { say: 'Which word is on this page, too, cat, cot or cut? Chin has H second, and crab has R. A is too soon, and U is too late. O comes between H and R, so it is cot!', show: { kind: 'pair', stack: true, a: { kind: 'finder', show: 'dictionary|chin|crab' }, b: { kind: 'print', text: 'cat   cot   cut' } } },
+        { say: 'A dictionary on a tablet has no pages to turn. Ask a grown-up first. Then type the first letters of your word, and tap it on the list.', show: { kind: 'icon', name: 'tablet' } },
+        { say: 'Your turn. You want to know what the word fang means, and the book has a contents page and a glossary. Which one do you open?', show: { kind: 'icon', name: 'book~duck-story' }, voices: [['Which one do you open?', 'ask', 'turn']] },
+        { say: 'Did you say the glossary? Good! It tells you what words mean. A fang is a long, sharp tooth.', show: { kind: 'finder', show: "glossary|den=a wild animal's home|fang=a long, sharp tooth|gill=the part a fish breathes with", ring: 1 } },
+        { say: 'Now find a real book about animals with a grown-up. Does it have a contents page? Pick one part, and go right to it. Then look up a new word together in a dictionary.', show: { kind: 'icon', name: 'book~duck-front' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.2D in part (demonstrate print awareness by identifying the information that different parts of a book provide; this lesson teaches the contents page, page numbers, the glossary and the title page, and leaves out a real book in the child\'s hands, which the app cannot see), 1.2E in part (alphabetize a series of words to the first or second letter and use a dictionary to find words; this lesson has the child put words in order and choose the word that is on a page, and leaves out using a real dictionary) and 1.3A in part (use a resource such as a picture dictionary or digital resource to find words; this lesson teaches it on drawn pages and tells how a digital dictionary works, and leaves out using a real one), and Common Core RI.1.5 in part (know and use various text features (e.g., headings, tables of contents, glossaries, electronic menus, icons) to locate key facts or information in a text; this lesson teaches tables of contents and glossaries, and leaves out headings, electronic menus and icons).'],
+    generators: ['qvr9-pf-page', 'qvr9-pf-in', 'qvr9-pf-where', 'qvr9-pf-mean', 'qvr9-pf-abc', 'qvr9-pf-on'],
+  },
 ]; }
 
 // Kindergarten's Say It, Draw It, Write It (pass QU): the lessons of the course writing-k, each in its engineer's own block.
@@ -21758,8 +21796,82 @@ function GRADE1_READING_MODULES() { return [
     generators: ['qvr2-oi-read', 'qvr2-oi-word', 'qvr2-oi-gap', 'qvr2-oi-sound', 'qvr2-oi-line'],
   },
   {
-    id: 'read-the-sentence',
+    id: 'spell-it-in-order',
     order: 12,
+    title: 'Spell every sound',
+    tagline: 'A tile for each sound, in order',
+    lesson: {
+      // New in pass QV (engineer r9; g1b.md's lesson 23). Kindergarten's Spell a word gives every sound one letter. The step here: a sound can need a team, so a
+      // word has as many tiles as it has sounds, whatever its letters come to (fish, four letters and three tiles), and a letter in the middle of a pair is the
+      // one a writer skips. The child builds a word from tiles, chooses its spelling, counts its tiles by ear, finds a skipped letter, and checks a word somebody wrote.
+      prose: true,
+      paragraphs: ['Spelling turns sounds into letters. Say the word slowly, count its sounds, and give each sound one tile. Some tiles hold one letter, and some hold a **team**. Fish has four letters, but it has three sounds, so it takes three tiles, f, i and the letters S and H together.', 'Keep the tiles in order. When two sounds stand close together, as in stamp, it is easy to skip one, so listen for every sound.', 'Then check the word. Touch each tile, and say its sound. If a sound has no letter, put one in. If two letters traded places, trade them back.'],
+      keyIdea: 'Say the word slowly, and give every sound one tile, in order. Two letters that make one sound share a tile.',
+      pictures: [{ serial: 'P534', alt: 'A girl of about six with a short black bob and light brown skin in a yellow sweater, sitting on a small wooden bench at a low table and holding a green pencil over a big blank sheet of white paper', step: 13 }],
+      example: { kind: 'letters', text: 'f   i   sh', caption: 'Fish has three sounds, so it takes three tiles.' },
+      script: [
+        { say: 'Fish has three sounds. Fff, the igloo sound, shh. But count its letters, and there are four! How can that be?', show: { kind: 'pair', a: { kind: 'icon', name: 'fish' }, b: { kind: 'letters', text: 'fish' } } },
+        { say: 'The letters S and H are a team, and they make just one sound. So put them on one tile. Fish takes three tiles, one for each sound.', show: { kind: 'letters', text: 'f   i   sh' } },
+        { say: 'That is the plan for any word. Say it slowly, and give every sound one tile.', show: { kind: 'icon', name: 'pencil' } },
+        { say: 'Listen to this word. Ring. How many tiles do we need to spell it? Rrr, the igloo sound, sing\'s last sound. We need three.', show: { kind: 'pair', a: { kind: 'icon', name: 'ring' }, b: { kind: 'letters', text: 'r   i   ng' } } },
+        { say: 'Truck needs four. Tuh, rrr, the umbrella sound, cuh. The letters C and K share the last tile.', show: { kind: 'pair', a: { kind: 'icon', name: 'truck' }, b: { kind: 'letters', text: 't   r   u   ck' } } },
+        { say: 'And stamp needs five! Sss, tuh, the apple sound, mmm, puh. There is no team in it, so every tile has one letter.', show: { kind: 'pair', a: { kind: 'icon', name: 'stamp' }, b: { kind: 'letters', text: 's   t   a   m   p' } } },
+        { say: 'Let\'s tap the tiles in order to spell ship. Which one goes first? You hear shh, so it is the letters S and H. Then the igloo sound, and then puh. The other team is left over.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'ship' }, b: { kind: 'print', text: 'p   ch   i   sh' } } },
+        { say: 'Which one spells moth? The first one has the thumb sound too soon. The next one has shh, and moth does not. The last one has every sound in order, so that is the one.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'moth' }, b: { kind: 'print', text: 'mtho   mosh   moth' } } },
+        { say: 'Some letters are easy to skip, because they stand close to another one. This should say lamp. Which letter did the writer skip? Lll, the apple sound, mmm, puh. It is the letter M.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'lamp' }, b: { kind: 'print', text: 'la_p' } } },
+        { say: 'This should say crab. Which letter did the writer skip? Cuh, rrr, the apple sound, buh. It is the letter R, right after the C.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'crab' }, b: { kind: 'print', text: 'c_ab' } } },
+        { say: 'Good writers check. This should say nest. What should the writer fix? Read it, one sound at a time. There is no tuh at the end, so put in a missing letter.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'nest' }, b: { kind: 'print', text: 'nes' } } },
+        { say: 'This should say milk. Mmm, the igloo sound, cuh. That is too soon for cuh! Every letter is here, but the writer has to trade two letters back.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'milk' }, b: { kind: 'print', text: 'mikl' } } },
+        { say: 'And this should say flag. Fff, lll, the apple sound, guh. What should the writer fix? Nothing. It is right!', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'flag' }, b: { kind: 'print', text: 'flag' } } },
+        { say: 'Your turn. Get some paper and a pencil. Say bench slowly, and draw a box for each sound. Then put the letters in the boxes.', show: { kind: 'row', items: [{ kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'bench' }] }, voices: [['Say bench slowly, and draw a box for each sound.', 'tell', 'turn']] },
+        { say: 'Did you draw four boxes? Buh, the elephant sound, nnn, the chair sound. The letters C and H share the last one.', show: { kind: 'pair', a: { kind: 'icon', name: 'bench' }, b: { kind: 'letters', text: 'b   e   n   ch' } } },
+        { say: 'Play with a grown-up. They say a short word, like sock or drum. You draw the boxes, fill them in, and read the word back.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'drum' }] } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.2C.i and 1.2C.ii in part (demonstrate and apply spelling knowledge by: (i) spelling words with closed syllables, open syllables, VCe syllables, vowel teams, and r-controlled syllables; (ii) spelling words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches closed syllables, blends and digraphs with tiles to choose, and leaves out the other kinds of syllable, trigraphs and the child\'s own writing, which the app cannot see) and Common Core L.1.2.e in part (spell untaught words phonetically, drawing on phonemic awareness and spelling conventions; this lesson teaches it with tiles to choose, and leaves out the child\'s own writing).'],
+    generators: ['qvr9-sp-build', 'qvr9-sp-which', 'qvr9-sp-tiles', 'qvr9-sp-skip', 'qvr9-sp-fix'],
+  },
+  {
+    id: 'which-spelling',
+    order: 13,
+    title: 'One sound, two spellings',
+    tagline: 'What comes right before it?',
+    lesson: {
+      // New in pass QV (engineer r9; g1b.md's lesson 24). Kindergarten chose c or k by the next letter. The new idea looks the other way: what stands right before a
+      // word's last sound tells how to write it. After a short vowel it takes more letters (duck, patch, bell, cliff), and after any other sound it takes fewer
+      // (milk, bench, nail, leaf). A vowel team is told by its place (coin, boy). The words that break the rule are said on a line, and no bank asks them.
+      prose: true,
+      paragraphs: ['Nail and bell end with the same sound, but nail has one letter L and bell has two. Look at what stands right before that last sound. In bell it is a **short vowel**, and after a short vowel we almost always write more letters.', 'So duck, patch, bell and cliff have extra letters at the end, and milk, bench, nail and leaf do not.', 'Vowel teams go by place. Inside a word we write the letters A and I, or O and I, as in rain and coin. At the end we write the letters A and Y, or O and Y, as in tray and boy. A few words, such as much, rich, bus and yes, do not follow the rule, so learn those by heart.'],
+      keyIdea: 'Listen for what comes right before the last sound. After a short vowel, it almost always takes more letters.',
+      pictures: [{ serial: 'P535', alt: 'A small yellow chick stepping out of a cracked white egg in a nest of straw, a brown hen beside the nest looking down at it', step: 16 }],
+      example: { kind: 'letters', text: 'bell nail', caption: 'Bell has a short vowel before its last sound, so it has two of the letter L. Nail does not.' },
+      script: [
+        { say: 'Bell and nail both end with lll. But bell has two of the letter L, and nail has just one. Why?', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bell' }, { kind: 'icon', name: 'nail' }] }, b: { kind: 'print', text: 'bell   nail' } } },
+        { say: 'The secret is what comes right before the lll. In bell, it is a short vowel, the elephant sound. After a short vowel, we write two.', show: { kind: 'letters', text: 'bell', highlight: 'll' } },
+        { say: 'In nail, the vowel says its name, so one is enough. Seal, tail and snail end with just one letter L, too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'seal' }, { kind: 'icon', name: 'tail' }, { kind: 'pic', name: 'snail' }] } },
+        { say: 'Now listen for the short vowel in hill, doll, well and shell. Each one ends with two.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'hill~plain' }, { kind: 'icon', name: 'doll' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'well' }, { kind: 'icon', name: 'shell' }] } } },
+        { say: 'Fff does it, too. Cliff and cuff have a short vowel, so they end with two of the letter F. A cuff is the end of a sleeve. Leaf and loaf need just one.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'cliff' }, { kind: 'icon', name: 'cuff' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'leaf' }, { kind: 'icon', name: 'loaf' }] } } },
+        { say: 'What about cuh? Right after a short vowel, at the end, we write the letters C and K. Duck, sock, lock and clock all do it.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'duck' }, { kind: 'icon', name: 'sock' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'lock' }, { kind: 'icon', name: 'clock' }] } } },
+        { say: 'But in milk, lll comes right before the cuh. That is not a vowel, so the letter K stands alone. Mask, desk and whisk have sss there, so they are the same.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'milk' }, { kind: 'icon', name: 'mask' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'desk' }, { kind: 'icon', name: 'whisk' }] } } },
+        { say: 'The chair sound takes three letters after a short vowel, T, C and H. You see them in patch and hatch. When eggs hatch, the chicks come out!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'patch' }, { kind: 'icon', name: 'hatch' }] }, b: { kind: 'print', text: 'patch   hatch' } } },
+        { say: 'In bench, nnn comes right before it, and in peach the vowel says its name. So both of them end with just the letters C and H.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bench' }, { kind: 'icon', name: 'peach' }] } },
+        { say: 'Listen to this word. Back. How do we write its last sound? Look right before the gap. A short vowel is there, so we write the letters C and K.', show: { kind: 'print', text: 'ba__' } },
+        { say: 'Which one ends with two of the letter L? Tail, doll, seal. Say each one slowly. Only doll has a short vowel right before the lll.', show: { kind: 'row', items: [{ kind: 'icon', name: 'tail' }, { kind: 'icon', name: 'doll' }, { kind: 'icon', name: 'seal' }] } },
+        { say: 'For a vowel team, look at its place. The sound inside coin is spelled with the letters O and I inside a word, and with O and Y at the end, as in boy.', show: { kind: 'print', text: 'coin   boy' } },
+        { say: 'Listen to this word. Oil. Which team goes in the gap? It is not at the end, so we write the letters O and I. Toy has it at the end, so we write O and Y.', show: { kind: 'print', text: '__l   t__' } },
+        { say: 'Which one is spelled right? This is rain, and its team is inside the word. So it is the one with the letters A and I.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'rain' }, b: { kind: 'print', text: 'rayn   rain   roin' } } },
+        { say: 'Now tap the tiles in order to spell lock. Two of these tiles can say cuh. After a short vowel we want the letters C and K, so the letter K is left over.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'lock' }, b: { kind: 'print', text: 'k   o   ck   l' } } },
+        { say: 'A few words break the rule. Much, rich, bus and yes have a short vowel, and they get no extra letters. Learn those by heart.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'much rich' }, b: { kind: 'print', text: 'bus yes' } } },
+        { say: 'Your turn, with a grown-up. Say hatch slowly, and write it on paper. What comes right before the chair sound?', show: { kind: 'row', items: [{ kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'paper~blank' }] }, voices: [['Say hatch slowly, and write it on paper.', 'tell', 'turn']] },
+        { say: 'Did you write T, C and H at the end? The apple sound comes right before it, and that is a short vowel. Now try desk and hill.', show: { kind: 'pair', a: { kind: 'icon', name: 'hatch' }, b: { kind: 'print', text: 'hatch' } } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017) 1.2C.iii in part (demonstrate and apply spelling knowledge by: (iii) spelling words using sound-spelling patterns; this lesson teaches the last sounds cuh, lll and fff and the chair sound by what comes before them, and the teams ai, ay, oi and oy by their place, with letters to choose, and leaves out the other patterns and the child\'s own writing, which the app cannot see) and Common Core L.1.2.d in part (use conventional spelling for words with common spelling patterns and for frequently occurring irregular words; this lesson teaches those patterns and leaves out the others, and the irregular words but for the four it names).'],
+    generators: ['qvr9-ws-end', 'qvr9-ws-place', 'qvr9-ws-sort', 'qvr9-ws-which', 'qvr9-ws-build'],
+  },
+  {
+    id: 'read-the-sentence',
+    order: 14,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -21788,7 +21900,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 13,
+    order: 15,
     title: 'What happened?',
     tagline: 'Who, where, and what happened first',
     lesson: {
@@ -21817,7 +21929,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 14,
+    order: 16,
     title: 'Tall, small and hanging',
     tagline: 'Where each letter sits on the lines',
     needsTouch: true,
@@ -21855,7 +21967,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 15,
+    order: 17,
     title: 'Write a word',
     tagline: 'Close together, all on one line',
     requires: ['tracing-more-small-letters'],
@@ -21891,7 +22003,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 16,
+    order: 18,
     title: 'Write a sentence',
     tagline: 'A big letter, finger spaces and an end mark',
     requires: ['trace-small-letters-3'],
@@ -21928,7 +22040,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 17,
+    order: 19,
     title: 'Write your answer',
     tagline: 'The question lends you its words',
     requires: ['trace-small-letters-4'],
@@ -64308,6 +64420,172 @@ Object.assign(GENERATORS, {
   'qvr2-oi-line': (rng) => qvr2LineRead(rng, ...QVR2_LINES['qvr2-oi-line']),
 });
 
+// ---------- Pass QV, engineer r9 (qvr9): the banks of Spell every sound, One sound, two spellings, and Parts that help you find ----------
+// In plain terms: spelling runs reading backward, so these banks stand on engineer r1's table of words. g1Parts cuts a word into its letters and teams,
+// and each part is a tile, so ship is three tiles, sh, i, p. The word is always heard and shown in a picture or left to the ear, a wrong spelling is made
+// from the right one by one slip (a tile left out, two tiles that trade places, a tile that says another sound), and the reason is read back from that slip.
+// g1Parts does not cut oi and oy (engineer r6's lesson), so qvr9Parts does it here, for these banks alone.
+const qvr9Parts = (w) => { const m = /^([^aeiou]*)(oi|oy)([^aeiou]*)$/.exec(w); return m ? [...g1Parts(m[1]), m[2], ...g1Parts(m[3])].filter(Boolean) : g1Parts(w); };
+const qvr9Say = (p) => (p === 'oi' || p === 'oy' ? 'the sound inside coin' : p === 'tch' ? 'the chair sound' : g1Sound(p));
+const qvr9Run = (w) => qvr9Parts(w).map(qvr9Say).join(', ');
+const qvr9Pair = (w, text, letters = false) => ({ kind: 'pair', a: qvr1Pic(w), b: { kind: letters ? 'letters' : 'print', text } });
+// The letters of a team as a voice says them, and as Two vowels, one name prints them: the letters S and H; the letters T, C and H.
+const qvr9Letters = (p) => { const l = p.toUpperCase().split(''); return l.length === 1 ? `the letter ${l[0]}` : l.length === 2 && l[0] === l[1] ? `two of the letter ${l[0]}` : `the letters ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`; };
+// Every slip of a word: [the tiles written, what went wrong, the sound it is about, the sound we want]. A tile that says another sound comes from
+// QVR9_NEAR alone, the sounds a child mixes up. A slip that makes a word nobody should meet here is left out (QVR9_NEVER).
+const QVR9_NEAR = { sh: 'ch', ch: 'sh', th: 'sh', m: 'n', n: 'm', ck: 'ng', ng: 'ck' };
+const QVR9_NEVER = new Set(['cock', 'fag', 'crap', 'cok', 'dung', 'dick', 'tit', 'slag', 'git', 'cum', 'prick', 'hung', 'pric']);
+function qvr9Slips(w) {
+  const p = qvr9Parts(w); const out = [];
+  for (let i = 0; i + 1 < p.length; i += 1) out.push([[...p.slice(0, i), p[i + 1], p[i], ...p.slice(i + 2)], 'soon', qvr9Say(p[i + 1])]);
+  p.forEach((x, i) => { if (!VOWEL_ANCHOR[x]) out.push([p.filter((_, k) => k !== i), 'gone', qvr9Say(x)]); if (QVR9_NEAR[x]) out.push([p.map((y, k) => (k === i ? QVR9_NEAR[x] : y)), 'other', qvr9Say(QVR9_NEAR[x]), qvr9Say(x)]); });
+  return out.map(([t, how, a, b]) => ({ text: t.join(''), how, a, b })).filter((s) => s.text !== w && !QVR9_NEVER.has(s.text));
+}
+const qvr9SlipWhy = (s, w) => { const say = (x) => (s.how === 'soon' ? `has ${s.a} too soon. In ${x}, that sound comes later.` : s.how === 'gone' ? `leaves out ${s.a}. Say ${x} slowly, and listen for it.` : `has ${s.a}, and ${x} has ${s.b} there.`); return { name: 'That one', why: say(w), printedWhy: say('the word') }; };
+
+// Spell every sound. The words with a picture, and for each the tile that is left over when it is built.
+const QVR9_BUILD = { ship: 'ch', shop: 'ch', shell: 'ch', fish: 'ch', dish: 'th', brush: 'ch', chin: 'sh', chip: 'sh', chest: 'sh', bench: 'sh', bath: 'sh', moth: 'sh', path: 'ch', cloth: 'sh', duck: 'ch', sock: 'sh', rock: 'ng', lock: 'ng', truck: 'ch', brick: 'ng', ring: 'ck', king: 'ck', wing: 'ck', swing: 'ck', string: 'ck', stamp: 'n', stump: 'n', plant: 'm', blimp: 'n', crab: 't', flag: 'r', drum: 'n', nest: 'sh', lamp: 'n' };
+// Words by how many tiles they take. In each group some have a team, so counting letters is not the same as counting sounds.
+const QVR9_COUNTED = { 3: ['ring', 'fish', 'duck', 'bath', 'chin', 'king', 'ship', 'sun', 'pig', 'web', 'lock', 'shell'], 4: ['brush', 'truck', 'bench', 'swing', 'cloth', 'chest', 'frog', 'drum', 'flag', 'milk', 'nest', 'lamp'], 5: ['stamp', 'stump', 'plant', 'blimp', 'string', 'twist', 'crust', 'blend', 'crisp', 'shrimp', 'splash', 'scrub'] };
+// Words with one letter easy to skip, since it stands close beside another consonant: the word, and that letter.
+const QVR9_SKIP = [['stamp', 'm'], ['stump', 'm'], ['lamp', 'm'], ['blimp', 'm'], ['blimp', 'l'], ['plant', 'l'], ['plant', 'n'], ['bench', 'n'], ['tent', 'n'], ['hand', 'n'], ['nest', 's'], ['mask', 's'], ['vest', 's'], ['chest', 's'], ['gift', 'f'], ['raft', 'f'], ['milk', 'l'], ['belt', 'l'], ['flag', 'l'], ['plug', 'l'], ['cloth', 'l'], ['clock', 'l'], ['crab', 'r'], ['drum', 'r'], ['frog', 'r'], ['brush', 'r'], ['truck', 'r'], ['brick', 'r'], ['crib', 'r'], ['grass', 'r'], ['dress', 'r'], ['string', 'r'], ['stamp', 't'], ['stump', 't'], ['string', 't']];
+const QVR9_SKIP_SHARES = { m: 14, n: 15, s: 14, f: 12, l: 16, r: 17, t: 12 };
+// What to fix in a word somebody wrote. Each kind is a third of the questions.
+const QVR9_FIX = { gone: 'Put in a missing letter', soon: 'Trade two letters back', none: 'Nothing. It is right' };
+const QVR9_FIXED = ['lamp', 'frog', 'milk', 'crab', 'drum', 'flag', 'stamp', 'plant', 'nest', 'mask', 'vest', 'gift', 'belt', 'crib', 'tent', 'hand', 'stump', 'raft'];
+
+// A word's tiles to tap in order, with the ones left over among them. The question says the word, and its picture shows it.
+function qvr9Order(rng, w, left) {
+  const steps = qvr9Parts(w).map(qvr1Print); let items = shuffle(rng, [...steps, ...left.map(qvr1Print)]);
+  for (let k = 0; k < 24 && items.filter((x) => steps.includes(x)).join() === steps.join(); k += 1) items = shuffle(rng, items);
+  return { type: 'order', pick: steps.length, story: `This is ${qvr9An(w)}.`, printedStory: 'Listen to the word.', prompt: `Tap the tiles in order to spell ${w}. One is left over.`, printed: 'Tap the tiles in order to spell it. One is left over.', items, choices: items, answer: steps.join(' | '), aboutWords: [w],
+    explain: `${capFirst(qvr9Run(w))}. That spells ${w}.`, visual: qvr1Pic(w), explainVisual: qvr9Pair(w, w) };
+}
+// Rain, milk, hay and grass are not one of a thing.
+const qvr9An = (w) => (['rain', 'milk', 'hay', 'grass'].includes(w) ? w : `a ${w}`);
+Object.assign(GENERATORS, {
+  'qvr9-sp-build': (rng) => { const w = pick(rng, Object.keys(QVR9_BUILD)); return qvr9Order(rng, w, [QVR9_BUILD[w]]); },
+  // Three spellings of a word: the right one, and two slips of two kinds.
+  'qvr9-sp-which': (rng) => { const w = pick(rng, Object.keys(QVR9_BUILD)); const slips = shuffle(rng, qvr9Slips(w)); const one = slips.find((s) => s.how === 'other') && rng() < 0.7 ? slips.find((s) => s.how === 'other') : slips[0]; const two = slips.find((s) => s.how !== one.how && s.text !== one.text); const wrong = [one, two];
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Look at the picture.', prompt: 'Which one spells it?', printed: 'Which one spells it?', choices: shuffle(rng, [w, ...wrong.map((s) => s.text)]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+      explain: `${capFirst(qvr9Run(w))}. That one spells ${w}.`, visual: qvr1Pic(w), explainVisual: qvr9Pair(w, w), whyNot: Object.fromEntries(wrong.map((s) => [qvr1Print(s.text), qvr9SlipWhy(s, w)])), alsoRight: [] }; },
+  // By ear alone: one tile for a sound, so a team counts once.
+  'qvr9-sp-tiles': (rng) => { const n = pick(rng, [3, 4, 5]); const w = pick(rng, QVR9_COUNTED[n]); const parts = qvr9Parts(w); const team = parts.find((p) => p.length === 2); const choices = ['3', '4', '5'];
+    const why = (c) => { const say = (a) => (Number(c) < n ? `is too few. Say ${a} slowly, and put up a finger for each sound.` : Number(c) === w.length && team ? `counts every letter. ${capFirst(qvr9Letters(team))} share one tile.` : `is too many. Say ${a} slowly, and put up a finger for each sound.`); return { name: capFirst(NUMBER_NAMES[Number(c)]), why: say(w), printedWhy: say('the word') }; };
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Listen to this word.', prompt: 'How many tiles do we need to spell it?', printed: 'How many tiles do we need to spell it?', choices, answer: String(n), aboutWords: [w],
+      explain: `${capFirst(qvr9Run(w))}. That is ${NUMBER_NAMES[n]} sounds, so we need ${NUMBER_NAMES[n]} tiles.`, visual: null, explainVisual: { kind: 'letters', text: parts.join('   ') }, whyNot: Object.fromEntries(choices.filter((c) => c !== String(n)).map((c) => [c, why(c)])), alsoRight: [] }; },
+  // A word with one letter left out: that letter, one that is written already, and one the word has no sound for.
+  'qvr9-sp-skip': (rng) => { const [w, x] = rowByAnswer(rng, QVR9_SKIP_SHARES, QVR9_SKIP, (r) => r[1]); const singles = qvr9Parts(w).filter((p) => p.length === 1 && !VOWEL_ANCHOR[p]); const back = singles.filter((c) => qr5Clear(c, x)); const none = 'bdfglmnprst'.split('').filter((c) => !w.includes(c) && qr5Clear(c, x));
+    const wrong = back.length ? [pick(rng, back)] : []; while (wrong.length < 2) { const c = pick(rng, none); if (!wrong.includes(c)) wrong.push(c); }
+    const why = (o) => { const say = (a) => (w.includes(o) ? `says ${g1Sound(o)}, and that one is written already.` : `says ${g1Sound(o)}, and ${a} does not have that sound.`); return { name: qvr9Cap(o), why: say(w), printedWhy: say('the word') }; };
+    return { type: 'choice', story: `This should say ${w}.`, printedStory: 'A letter is missing from this word.', prompt: 'Which letter did the writer skip?', printed: 'Which letter did the writer skip?', choices: shuffle(rng, [x, ...wrong]), answer: x, aboutWords: [w],
+      explain: `${capFirst(qvr9Run(w))}. The writer skipped ${g1Sound(x)}, and that is ${qvr9Letters(x)}.`, visual: qvr9Pair(w, w.replace(x, '_')), explainVisual: qvr9Pair(w, w), whyNot: Object.fromEntries(wrong.map((o) => [o, why(o)])), alsoRight: [] }; },
+  // Somebody wrote the word: a letter is gone, two letters traded places, or it is right.
+  'qvr9-sp-fix': (rng) => { const how = pick(rng, ['gone', 'soon', 'none']); const w = pick(rng, QVR9_FIXED); const shown = how === 'none' ? w : pick(rng, qvr9Slips(w).filter((s) => s.how === how)).text;
+    const why = { gone: (a) => `will not help. Every sound in ${a} has its letter here.`, soon: (a) => (how === 'none' ? `would break it. The sounds of ${a} are in order here.` : 'will not help. The letters that are here stand in order.'), none: (a) => `does not work. Read it one sound at a time, and it does not say ${a}.` }; const name = { gone: 'A new letter', soon: 'Trading letters', none: 'Doing nothing' };
+    const wrong = Object.keys(QVR9_FIX).filter((k) => k !== how);
+    return { type: 'choice', story: `This should say ${w}.`, printedStory: 'Look at the picture, and read what the writer wrote.', prompt: 'What should the writer fix?', printed: 'What should the writer fix?', choices: shuffle(rng, Object.values(QVR9_FIX)), answer: QVR9_FIX[how], aboutWords: [w],
+      explain: how === 'none' ? `${capFirst(qvr9Run(w))}. Every sound is here, in order.` : how === 'gone' ? `${capFirst(qvr9Run(w))}. One of those sounds has no letter here.` : `${capFirst(qvr9Run(w))}. Two of those letters stand in the wrong order here.`, visual: qvr9Pair(w, shown), explainVisual: qvr9Pair(w, w), whyNot: Object.fromEntries(wrong.map((k) => [QVR9_FIX[k], { name: name[k], why: why[k](w), printedWhy: why[k]('the word') }])), alsoRight: [] }; },
+});
+
+// One sound, two spellings. Each family of last sounds: the spelling after a short vowel (long), the one after any other sound (short), and the words
+// of each. A word that breaks the rule (much, rich, bus, yes) is on the lesson's line and in no bank.
+export const QVR9_ENDS = {
+  ck: { long: 'ck', short: 'k', say: 'cuh', L: ['duck', 'sock', 'lock', 'clock', 'back', 'neck', 'kick', 'snack'], S: ['milk', 'mask', 'desk', 'whisk', 'silk', 'ask', 'week', 'soak'] },
+  tch: { long: 'tch', short: 'ch', say: 'the chair sound', L: ['patch', 'hatch', 'catch', 'match', 'itch', 'fetch', 'pitch', 'ditch'], S: ['bench', 'peach', 'lunch', 'beach', 'teach', 'coach', 'inch', 'punch'] },
+  ll: { long: 'll', short: 'l', say: 'lll', L: ['bell', 'hill', 'doll', 'well', 'shell', 'pill', 'tell', 'spill'], S: ['nail', 'tail', 'seal', 'snail', 'mail', 'sail', 'goal', 'feel'] },
+  ff: { long: 'ff', short: 'f', say: 'fff', L: ['cliff', 'cuff', 'puff', 'off', 'stuff', 'sniff'], S: ['leaf', 'loaf', 'beef', 'shelf', 'elf', 'golf'] } };
+const QVR9_PICS = { ck: [['duck', 'sock', 'lock', 'clock'], ['milk', 'mask', 'desk', 'whisk']], tch: [['patch', 'hatch'], ['bench', 'peach']], ll: [['bell', 'hill', 'doll', 'well', 'shell'], ['nail', 'tail', 'seal', 'snail']], ff: [['cliff', 'cuff'], ['leaf', 'loaf']] };
+// What stands right before a word's last sound, said as a child hears it: a short vowel, a vowel that says its name, or another consonant.
+const qvr9Before = (w) => { const p = g1Parts(w.replace(/tch$/, 'ch')); const b = p[p.length - 2]; return VOWEL_ANCHOR[b] ? 'a short vowel' : G1_LONG[b] ? `the name of the letter ${G1_LONG[b]}` : g1Sound(b); };
+const qvr9Fam = (w) => { const f = Object.keys(QVR9_ENDS).find((k) => [...QVR9_ENDS[k].L, ...QVR9_ENDS[k].S].includes(w)); const e = QVR9_ENDS[f]; const long = e.L.includes(w); return { f, e, long, end: long ? e.long : e.short, other: long ? e.short : e.long }; };
+const qvr9Cap = (p) => capFirst(qvr9Letters(p));
+const qvr9EndWhy = (p, w, k) => { const { e, long, other } = qvr9Fam(w); const say = (x) => (p === other ? (long ? `is too short. In ${x}, this sound comes right after a short vowel.` : `has too many letters. In ${x}, no short vowel comes right before this sound.`) : `ends with ${k}, and ${x} ends with ${e.say}.`); return { name: 'That one', why: say(w), printedWhy: say('the word') }; };
+// The two places of a team with one sound: ai and oi inside a word, ay and oy at its end.
+const QVR9_PLACE = { ai: ['paint', 'chain', 'mail', 'sail', 'wait', 'brain'], ay: ['play', 'day', 'way', 'say', 'stay', 'may'], oi: ['coin', 'soil', 'boil', 'point', 'join', 'foil'], oy: ['boy', 'toy', 'joy', 'soy'] };
+const QVR9_TWIN = { ai: 'ay', ay: 'ai', oi: 'oy', oy: 'oi' }; const QVR9_OTHER = { ai: ['oi', 'oy'], ay: ['oy', 'oi'], oi: ['ai', 'ay'], oy: ['ay', 'ai'] };
+const qvr9TeamSay = (t) => (/^o/.test(t) ? 'the sound inside coin' : 'the name of the letter A');
+const qvr9PlaceWhy = (o, t, w) => { const end = QVR9_ENDTEAM.has(t); const say = (x) => (o === QVR9_TWIN[t] ? (end ? 'can say that sound, but they almost never end a word.' : 'can say that sound, but they wait for the end of a word.') : `say ${qvr9TeamSay(o)}, and ${x} does not have that.`); return { name: qvr9Cap(o), why: say(w), printedWhy: say('the word') }; };
+const QVR9_ENDTEAM = new Set(['ay', 'oy']);
+// Three spellings of a word: the right one; the same sound spelled the other way; and one that ends with, or has, another sound.
+const QVR9_WRITE = ['duck', 'sock', 'clock', 'milk', 'mask', 'desk', 'patch', 'hatch', 'bench', 'peach', 'bell', 'hill', 'doll', 'nail', 'tail', 'seal', 'cliff', 'leaf', 'loaf', 'rain', 'train', 'tray', 'hay'];
+const QVR9_THIRD = { ck: ['tch', 'll'], k: ['ch', 't'], tch: ['ck', 'ff'], ch: ['k', 'f'], ll: ['ss', 'ff'], l: ['k', 'ch'], ff: ['ll', 'ck'], f: ['ch', 'k'] };
+const qvr9EndSay = (p) => (p === 'ck' || p === 'k' ? 'cuh' : p === 'tch' || p === 'ch' ? 'the chair sound' : { l: 'lll', f: 'fff', s: 'sss', t: 'tuh' }[p[0]]);
+// Two tiles say the same sound, and only one fits: the word, and the tile that is left over.
+const QVR9_TILES = ['duck', 'sock', 'clock', 'milk', 'mask', 'desk', 'bell', 'hill', 'doll', 'shell', 'nail', 'tail', 'seal', 'leaf', 'loaf', 'bench', 'peach', 'rain', 'train', 'tray', 'hay'];
+const qvr9Left = (w) => { const p = g1Parts(w); const t = p.find((x) => QVR9_TWIN[x]); if (/^(?:rain|train|tray|hay)$/.test(w)) return QVR9_TWIN[t]; return qvr9Fam(w).other; };
+Object.assign(GENERATORS, {
+  // The last sound of a word heard, its letters gone.
+  'qvr9-ws-end': (rng) => { const f = pick(rng, Object.keys(QVR9_ENDS)); const e = QVR9_ENDS[f]; const w = pick(rng, rng() < 0.5 ? e.L : e.S); const { end, other } = qvr9Fam(w); const third = pick(rng, QVR9_THIRD[end]); const wrong = [other, third];
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: 'How do we write its last sound?', printed: 'How do we write its last sound?', choices: shuffle(rng, [end, ...wrong]).map(qvr1Print), answer: qvr1Print(end), aboutWords: [w],
+      explain: `${capFirst(w)} ends with ${e.say}. Right before it comes ${qvr9Before(w)}, so we write ${qvr9Letters(end)}.`, visual: { kind: 'print', text: `${w.slice(0, -end.length)}__` }, explainVisual: { kind: 'print', text: w }, whyNot: Object.fromEntries(wrong.map((p) => [qvr1Print(p), qvr9EndWhy(p, w, qvr9EndSay(p))])), alsoRight: [] }; },
+  // A team inside a word or at its end.
+  'qvr9-ws-place': (rng) => { const t = pick(rng, Object.keys(QVR9_PLACE)); const w = pick(rng, QVR9_PLACE[t]); const wrong = [QVR9_TWIN[t], pick(rng, QVR9_OTHER[t])]; const end = QVR9_ENDTEAM.has(t);
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Listen to the word.', prompt: 'Which team goes in the gap?', printed: 'Which team goes in the gap?', choices: shuffle(rng, [t, ...wrong]).map(qvr1Print), answer: qvr1Print(t), aboutWords: [w],
+      explain: `${capFirst(w)} has ${qvr9TeamSay(t)}, ${end ? 'and it is at the end' : 'and it is inside the word'}, so we write ${qvr9Letters(t)}.`, visual: { kind: 'print', text: w.replace(t, '__') }, explainVisual: { kind: 'print', text: w }, whyNot: Object.fromEntries(wrong.map((o) => [qvr1Print(o), qvr9PlaceWhy(o, t, w)])), alsoRight: [] }; },
+  // Three pictures named, two of one spelling and one of the other: the ear finds what stands right before the last sound.
+  'qvr9-ws-sort': (rng) => { const f = pick(rng, ['ck', 'ck', 'tch', 'll', 'll', 'ff']); const long = rng() < 0.5; const [L, S] = QVR9_PICS[f]; const w = pick(rng, long ? L : S); const wrong = shuffle(rng, long ? S : L).slice(0, 2); const shown = shuffle(rng, [w, ...wrong]); const p = long ? QVR9_ENDS[f].long : QVR9_ENDS[f].short;
+    const ask = { ck: 'the letters C and K', k: 'just the letter K', tch: 'the letters T, C and H', ch: 'just the letters C and H', ll: 'two of the letter L', l: 'just one letter L', ff: 'two of the letter F', f: 'just one letter F' }[p];
+    return { type: 'choice', story: `Listen to these three. ${ncNames(shown)}`, printedStory: 'Listen to the names of these three.', prompt: `Which one ends with ${ask}?`, choices: shown.map(qvr1Tok), answer: qvr1Tok(w), aboutWords: [w], sideBySide: true,
+      explain: `In ${w}, ${qvr9Before(w)} comes right before the last sound, so it ends with ${ask}.`, visual: null, explainVisual: qvr1Card(w), whyNot: Object.fromEntries(wrong.map((o) => [qvr1Tok(o), { name: `The ${o}`, why: long ? `has ${qvr9Before(o)} right before its last sound, not a short vowel.` : 'has a short vowel right before its last sound, so it needs more letters.' }])), alsoRight: [] }; },
+  'qvr9-ws-which': (rng) => { const w = pick(rng, QVR9_WRITE); const place = /^(?:rain|train|tray|hay)$/.test(w); const t = place ? g1Parts(w).find((x) => QVR9_TWIN[x]) : qvr9Fam(w).end; const twin = place ? QVR9_TWIN[t] : qvr9Fam(w).other; const third = pick(rng, place ? QVR9_OTHER[t] : QVR9_THIRD[t]); const put = (p) => (place ? w.replace(t, p) : w.slice(0, -t.length) + p); const wrong = [twin, third];
+    const why = (p) => { const e = place ? qvr9PlaceWhy(p, t, w) : qvr9EndWhy(p, w, qvr9EndSay(p)); return place ? { ...e, name: `In that one, ${e.name[0].toLowerCase()}${e.name.slice(1)}` } : e; };
+    return { type: 'choice', story: `Listen to this word. ${capFirst(w)}.`, printedStory: 'Look at the picture.', prompt: 'Which one is spelled right?', printed: 'Which one is spelled right?', choices: shuffle(rng, [w, ...wrong.map(put)]).map(qvr1Print), answer: qvr1Print(w), aboutWords: [w],
+      explain: place ? `${capFirst(w)} has its team ${QVR9_ENDTEAM.has(t) ? 'at the end' : 'inside the word'}, so we write ${qvr9Letters(t)}.` : `Right before its last sound, ${w} has ${qvr9Before(w)}, so we write ${qvr9Letters(t)}.`, visual: qvr1Pic(w), explainVisual: qvr9Pair(w, w), whyNot: Object.fromEntries(wrong.map((p) => [qvr1Print(put(p)), why(p)])), alsoRight: [] }; },
+  'qvr9-ws-build': (rng) => { const w = pick(rng, QVR9_TILES); const q = qvr9Order(rng, w, [qvr9Left(w)]); return { ...q, story: `This is ${qvr9An(w)}. Two of these tiles can say the same sound.`, printedStory: 'Listen to the word. Two of these tiles can say the same sound.', prompt: `Tap the tiles in order to spell ${w}.`, printed: 'Tap the tiles in order to spell it.' }; },
+});
+
+// Parts that help you find. A page to read, drawn by QVR9Page in ui.jsx from its own words (kind finder): the contents page of a book, its rows a part and
+// the page it starts on; a glossary, its rows a word and what it means; the top of a dictionary page, its first word and its last; one page with its number.
+const QVR9_CHAPTERS = ['Frogs', 'Ducks', 'Crabs', 'Fish', 'Bugs', 'Moths', 'Hens', 'Pigs', 'Dogs', 'Cats', 'Cubs', 'Nests', 'Shells', 'Webs', 'Eggs', 'Ants'];
+// The glossary's words by the book they are in, each with a meaning a child can read or hear (read against Merriam-Webster's sense of the word).
+export const QVR9_MEANS = { animals: { cub: 'a young bear or lion', den: "a wild animal's home", fang: 'a long, sharp tooth', gill: 'the part a fish breathes with', flock: 'a group of birds', hatch: 'to come out of an egg' }, ships: { deck: 'the floor of a ship', hull: 'the main body of a ship', mast: 'a tall pole that holds a sail', raft: 'a flat boat', dock: 'a place to tie up a boat', cabin: 'a small room on a ship' }, plants: { bud: 'a flower that is not open yet', husk: 'the dry cover on corn', moss: 'a soft, low green plant', stem: 'the part that holds a flower up', twig: 'a very small branch', cob: 'the middle of an ear of corn' } };
+const qvr9Finder = (kind, rows, ring = null) => ({ kind: 'finder', show: [kind, ...rows.map((r) => (Array.isArray(r) ? r.join('=') : r))].join('|'), ...(ring === null ? {} : { ring }) });
+// What a finder's show says, read back for the screen and the tests: { kind, rows } or null where it is none.
+export function qvr9Read(show) { const [kind, ...rest] = String(show || '').split('|'); const rows = rest.map((r) => r.split('=')); const two = rows.length >= 2 && rows.length <= 5 && rows.every((r) => r.length === 2 && r[0] && r[1]);
+  return kind === 'contents' && two && rows.every((r, i) => /^\d+$/.test(r[1]) && (!i || Number(r[1]) > Number(rows[i - 1][1]))) ? { kind, rows } : kind === 'glossary' && two && rows.every((r, i) => !i || r[0] > rows[i - 1][0]) ? { kind, rows } : kind === 'dictionary' && rows.length === 2 && rows[0][0] < rows[1][0] ? { kind, rows } : kind === 'number' && rows.length === 1 && /^\d+$/.test(rows[0][0]) ? { kind, rows } : null; }
+// A page's words for a screen reader.
+export const qvr9PageSaid = (show) => { const r = qvr9Read(show); return !r ? 'a page' : r.kind === 'contents' ? `the contents page: ${r.rows.map((x) => `${x[0]}, page ${x[1]}`).join('; ')}` : r.kind === 'glossary' ? `the glossary: ${r.rows.map((x) => `${x[0]}, ${x[1]}`).join('; ')}` : r.kind === 'dictionary' ? `a dictionary page that starts with ${r.rows[0][0]} and ends with ${r.rows[1][0]}` : `a page with the number ${r.rows[0][0]} at the bottom`; };
+// A made up book of four parts: the first starts on page 3 to 6, and each runs for two to six pages.
+const qvr9Book = (rng) => { let at = randInt(rng, 3, 6); return shuffle(rng, QVR9_CHAPTERS).slice(0, 4).map((c, i) => { if (i) at += randInt(rng, 3, 6); return [c, String(at)]; }); };
+// What a reader wants, and the part of the book that has it.
+const QVR9_PARTS = { contents: 'The contents page', glossary: 'The glossary', title: 'The title page' };
+const QVR9_WANTS = [['find out what page the part about frogs starts on', 'contents'], ['see if this book has a part about crabs', 'contents'], ['find the page where the part about nests starts', 'contents'], ['see a list of all the parts in the book', 'contents'], ['go right to the part about ducks', 'contents'],
+  ['find out what the word den means', 'glossary'], ['find out what the word hull means', 'glossary'], ['see what a word like husk means in this book', 'glossary'], ['find out what the word gill means', 'glossary'], ['learn what a new word in the book means', 'glossary'],
+  ['find out who wrote the book', 'title'], ['find out who made the pictures', 'title'], ['see the names of the people who made the book', 'title'], ["learn the author's name", 'title'], ["learn the illustrator's name", 'title']];
+const QVR9_HAS = { contents: 'lists the parts and their pages', glossary: 'tells what words in the book mean', title: 'names the book and the people who made it' };
+const QVR9_NEEDS = { contents: 'where a part is', glossary: 'what a word means', title: 'who made it' };
+// The dictionary's words: under one first letter, each with a second letter of its own, in ABC order.
+export const QVR9_ABC = { b: ['bat', 'bed', 'big', 'box', 'bus'], c: ['cat', 'chin', 'clap', 'cot', 'crab', 'cut'], d: ['dad', 'desk', 'dig', 'dog', 'drum', 'dust'], f: ['fan', 'fed', 'fish', 'flag', 'fox', 'frog', 'fun'], h: ['hat', 'hen', 'hill', 'hop', 'hut'], l: ['lap', 'leg', 'lid', 'lock', 'luck'], m: ['map', 'men', 'milk', 'mop', 'mud'], p: ['pan', 'pen', 'pig', 'plug', 'pot', 'pup'], r: ['rat', 'red', 'ring', 'rock', 'rug'], s: ['sad', 'shell', 'sick', 'sled', 'snap', 'sock', 'spot', 'stamp', 'sun', 'swim'], t: ['tag', 'ten', 'thin', 'tin', 'top', 'truck', 'tub'] };
+const qvr9Second = (ws) => ws.map((w) => w[1].toUpperCase()); const qvr9AndList = (xs) => `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+Object.assign(GENERATORS, {
+  'qvr9-pf-page': (rng) => { const rows = qvr9Book(rng); const i = randInt(rng, 0, 3); const three = shuffle(rng, [i, ...shuffle(rng, [0, 1, 2, 3].filter((k) => k !== i)).slice(0, 2)]); const low = (k) => rows[k][0].toLowerCase();
+    return { type: 'choice', story: `We want to read about ${low(i)}.`, prompt: 'Which page do we turn to?', choices: three.map((k) => `Page ${rows[k][1]}`), answer: `Page ${rows[i][1]}`, aboutWords: [`page ${low(i)}`],
+      explain: `Beside ${low(i)} on the list is the number ${rows[i][1]}, so we turn to page ${rows[i][1]}.`, visual: qvr9Finder('contents', rows), explainVisual: qvr9Finder('contents', rows, i), whyNot: Object.fromEntries(three.filter((k) => k !== i).map((k) => [`Page ${rows[k][1]}`, { name: `Page ${rows[k][1]}`, why: `is where the part about ${low(k)} starts. Slide your finger across from the word you want.` }])), alsoRight: [] }; },
+  // The book is open past where a part starts: which part is it still in? The page asked is never the first page of a part, so it is not on the list.
+  'qvr9-pf-in': (rng) => { const rows = qvr9Book(rng); const i = randInt(rng, 0, 3); const n = randInt(rng, Number(rows[i][1]) + 1, i < 3 ? Number(rows[i + 1][1]) - 1 : Number(rows[3][1]) + 4); const wrong = shuffle(rng, [0, 1, 2, 3].filter((k) => k !== i)).slice(0, 2); const low = (k) => rows[k][0].toLowerCase();
+    const why = (k) => (k > i ? { name: `The part about ${low(k)}`, why: `starts on page ${rows[k][1]}, and we are not there yet.` } : { name: `The part about ${low(k)}`, why: `was over before page ${rows[k + 1][1]}, where the next part starts.` });
+    return { type: 'choice', story: `The book is open at page ${n}.`, prompt: 'Which part are we in?', choices: shuffle(rng, [i, ...wrong]).map((k) => rows[k][0]), answer: rows[i][0], aboutWords: [`in ${low(i)}`],
+      explain: `The part about ${low(i)} starts on page ${rows[i][1]}, and ${i < 3 ? `the next part does not start until page ${rows[i + 1][1]}` : 'it is the last part on the list'}.`, visual: qvr9Finder('contents', rows), explainVisual: qvr9Finder('contents', rows, i), whyNot: Object.fromEntries(wrong.map((k) => [rows[k][0], why(k)])), alsoRight: [] }; },
+  'qvr9-pf-where': (rng) => { const k = pick(rng, Object.keys(QVR9_PARTS)); const [want] = pick(rng, QVR9_WANTS.filter((r) => r[1] === k)); const wrong = Object.keys(QVR9_PARTS).filter((x) => x !== k);
+    return { type: 'choice', story: `We want to ${want}.`, prompt: 'Which part of the book do we open?', choices: shuffle(rng, Object.values(QVR9_PARTS)), answer: QVR9_PARTS[k], aboutWords: [want],
+      explain: `${QVR9_PARTS[k]} ${QVR9_HAS[k]}.`, visual: null, explainVisual: k === 'title' ? { kind: 'icon', name: 'book~kite-title' } : k === 'contents' ? qvr9Finder('contents', [['Frogs', '4'], ['Crabs', '7'], ['Ducks', '11'], ['Nests', '14']]) : qvr9Finder('glossary', [['cub', QVR9_MEANS.animals.cub], ['den', QVR9_MEANS.animals.den], ['gill', QVR9_MEANS.animals.gill]]),
+      whyNot: Object.fromEntries(wrong.map((x) => [QVR9_PARTS[x], { name: QVR9_PARTS[x], why: `${QVR9_HAS[x]}, and we want ${QVR9_NEEDS[k]}.` }])), alsoRight: [] }; },
+  // A glossary of three words, and what one of them means on this page.
+  'qvr9-pf-mean': (rng) => { const book = QVR9_MEANS[pick(rng, Object.keys(QVR9_MEANS))]; const three = shuffle(rng, Object.keys(book)).slice(0, 3).sort(); const i = randInt(rng, 0, 2); const w = three[i]; const wrong = three.filter((x) => x !== w); const rows = three.map((x) => [x, book[x]]);
+    return { type: 'choice', story: 'Here is a glossary.', prompt: `What does the word ${w} mean?`, choices: shuffle(rng, three).map((x) => capFirst(book[x])), answer: capFirst(book[w]), aboutWords: [w],
+      explain: `Find ${w} on the page, and read across. It says, ${book[w]}.`, visual: qvr9Finder('glossary', rows), explainVisual: qvr9Finder('glossary', rows, i), whyNot: Object.fromEntries(wrong.map((x) => [capFirst(book[x]), { name: 'That meaning', why: `belongs to another word on the page. Find ${w}, and read what stands beside it.` }])), alsoRight: [] }; },
+  // Three words with the same first letter, in order by the second, and one word that starts another way and stays out.
+  'qvr9-pf-abc': (rng) => { const l = pick(rng, Object.keys(QVR9_ABC)); const three = shuffle(rng, QVR9_ABC[l]).slice(0, 3).sort(); const out = pick(rng, QVR9_ABC[pick(rng, Object.keys(QVR9_ABC).filter((x) => x !== l))]); const steps = three.map(qvr1Print); let items = shuffle(rng, [...steps, qvr1Print(out)]); for (let k = 0; k < 24 && items.filter((x) => steps.includes(x)).join() === steps.join(); k += 1) items = shuffle(rng, items);
+    return { type: 'order', pick: 3, story: `Three of these words start with the letter ${l.toUpperCase()}.`, prompt: 'Tap those three in ABC order.', items, choices: items, answer: steps.join(' | '), aboutWords: [`order ${l}`],
+      explain: `Look at the second letters, ${qvr9AndList(qvr9Second(three))}. So it goes ${three.join(', ')}.`, visual: null, explainVisual: { kind: 'print', text: three.join('   ') } }; },
+  // A dictionary page's first word and last word, and the one of three that is on it.
+  'qvr9-pf-on': (rng) => { const l = pick(rng, Object.keys(QVR9_ABC)); const ws = QVR9_ABC[l]; let a; let b; let out = []; while (out.length < 2) { a = randInt(rng, 0, ws.length - 3); b = randInt(rng, a + 2, ws.length - 1); out = ws.filter((_, k) => k < a || k > b); } const x = pick(rng, ws.slice(a + 1, b)); const wrong = shuffle(rng, out).slice(0, 2);
+    return { type: 'choice', story: 'The top of this dictionary page shows its first word and its last word.', prompt: 'Which word is on this page, too?', choices: shuffle(rng, [x, ...wrong]).map(qvr1Print), answer: qvr1Print(x), aboutWords: [`on ${ws[a]} ${ws[b]}`],
+      explain: `Look at the second letters, ${qvr9AndList(qvr9Second([ws[a], x, ws[b]]))}. That is ABC order, so ${x} goes between them.`, visual: qvr9Finder('dictionary', [ws[a], ws[b]]), explainVisual: { kind: 'print', text: `${ws[a]}   ${x}   ${ws[b]}` },
+      whyNot: Object.fromEntries(wrong.map((o) => { const early = ws.indexOf(o) < a; return [qvr1Print(o), { name: 'That word', why: `has the letter ${o[1].toUpperCase()} second, and that comes ${early ? 'before' : 'after'} the ${(early ? ws[a] : ws[b])[1].toUpperCase()} in ${early ? ws[a] : ws[b]}.` }]; })), alsoRight: [] }; },
+});
+
 // Four sounds in a word (pass QR). Each picture word with two printed words near it: the word with a letter lost, wherever that makes a plain
 // word, and one with four letters too, so neither the longest word nor the shortest is always right.
 const QR5_FOUR = { frog: ['fog', 'flag'], clip: ['lip', 'clap'], drop: ['dot', 'drip'], flag: ['bag', 'flat'], drum: ['dug', 'drop'], crab: ['cab', 'crib'], sled: ['led', 'slid'], twig: ['wig', 'twin'],
@@ -72575,6 +72853,7 @@ export function describeChoice(choice, q = null) {
   const jotSaid = qucSaid(raw); if (jotSaid) return jotSaid;
   // Writing on lines (pass QV, engineer R5): the words and how they stand, said by qvr5Said.
   const linedSaid = qvr5Said(raw); if (linedSaid) return linedSaid;
+  if (/^finder:/.test(raw)) return qvr9PageSaid(raw.slice(7));   // a contents page, a glossary, a dictionary page (pass QV, engineer r9)
   // A poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D), said by qudSaid.
   const verseSaid = qudSaid(raw); if (verseSaid) return verseSaid;
   // Grade 1's shapes, line drawings, cuts and shares (pass QV, engineer E3), said by qve3Said: a shape by its sides, never by its name.
@@ -89644,6 +89923,7 @@ export const ONE_BREATH_LESSONS = ['sounds-in-a-word', 'very-first-sound', 'soun
   // Since pass QR (engineer L5): kindergarten's sounding out lessons, where a word's sounds are said in a run and each is one sound.
   'sounding-out', 'four-sound-words', 'change-a-letter',
   'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh',   // pass QV (engineer r2): the first long vowels
+  'spell-it-in-order', 'which-spelling',   // pass QV (engineer r9): spelling by sounds
   'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh',   // pass QV (engineer r1): grade 1's, a word's sounds said in a run
   'words-by-sight', 'spell-a-word',   // pass QR (engineer L8): their lines say zzz, vvv and sss
   'little-word-at-the-end', 'wait-for-the-last-sound',   // pass QR (engineer L9): a word's sounds said in a run

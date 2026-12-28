@@ -298,7 +298,7 @@ const PICTURE_NAMES = {
 // Every other kind a lesson line shows, with its reason: none is a drawn thing a word names. A pair and a row are on neither list, since
 // they only hold other pictures, which the judge walks into.
 const PICTURES_NOT_NAMED = Object.fromEntries([
-  ['writing to read, never a thing a word names: letters and a trace are read for what the line says by their own checks below, at the top of a line only; a printed word is read for a name by no check here, since a reading lesson must not speak it', ['letters', 'print', 'trace', 'lined']],   // lined since pass QV (engineer R5): a word on writing lines, whose drawing the rules test's block on grade 1's handwriting measures
+  ['writing to read, never a thing a word names: letters and a trace are read for what the line says by their own checks below, at the top of a line only; a printed word is read for a name by no check here, since a reading lesson must not speak it', ['letters', 'print', 'trace', 'lined', 'finder']],   // lined since pass QV (engineer R5): a word on writing lines, whose drawing the rules test's block on grade 1's handwriting measures
   ['a row of shapes or colors in a pattern: the size trap and the counted row in the loop below read it, for size and count, never for a name', ['pattern']],
   ['a diagram or a symbol, a count, a time, an order, a length, a place or a sign, which a line describes in its own words: no check of this file or of the rules test reads one for a name (a blind spot, named here)', ['flow', 'tenframe', 'teens', 'bundle', 'tens', 'openline', 'joined', 'shares', 'clock', 'digital', 'bars', 'bar', 'bargraph', 'map', 'picto', 'twoway', 'pans', 'dice', 'domino', 'tally', 'sign', 'sets', 'daynight', 'numberline', 'compass', 'growthbars', 'loop', 'stack', 'flag']],
   // Pass QQ (engineer KC6): the lists of ways to make a number and dots beside a cloth, and the hundred chart; the rules test's qq6t block reads each line against them.
@@ -1735,7 +1735,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     'letter-sounds', 'letter-sounds-more', 'letter-sounds-last',
     // Since pass QR the by-ear lessons and the sounding out lessons (L3, L5), Words we know by sight and Spell a word (L8) and the two that put a word together by ear (L9), as the rules
     // test's list has them.
-    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
+    'beginning-sounds', 'ending-sounds', 'sounding-out', 'four-sound-words', 'change-a-letter', 'silent-e', 'open-vowels', 'ai-ay-ee-ea', 'oa-ow-igh', 'spell-it-in-order', 'which-spelling', 'read-the-word', 'blends-both-ends', 'sh-ch-th', 'ck-ng-wh', 'words-by-sight', 'spell-a-word', 'little-word-at-the-end', 'wait-for-the-last-sound',
     // Since pass QV (engineer R3) grade 1's three lessons by ear.
     'sounds-in-a-row', 'change-one-sound', 'same-end-same-start'];
   const HISS = Object.keys(L.SOUND_RECORDINGS).filter((n) => L.SOUND_RECORDINGS[n].one);

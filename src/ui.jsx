@@ -9672,11 +9672,9 @@ const qxbuiMap = (sw, more) => { const S = QTCE_LAND.near; return <><rect width=
 const qxbuiStar = (x, y, sw) => <path key={`s${x}`} data-qxb="star" d={op4uiStar(x, y, 9)} fill={QTCDUI.red} {...op4uiSt(sw * 1.3)} />;
 // A line someone went along, d its path and the arrow's tip at x, y, turned by a.
 const qxbuiWay = (d, x, y, a, sw) => <g data-qxb="way"><path d={d} fill="none" stroke={OH1_INK} strokeWidth={4 + 2 * sw} strokeLinecap="round" strokeLinejoin="round" /><path d={`M8 0 L-7 -8.6 L-7 8.6 Z`} transform={`translate(${x} ${y}) rotate(${a})`} fill={QTCDUI.white} {...op4uiSt(sw * 1.3)} /><path d={d} fill="none" stroke={QTCDUI.white} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></g>;
-const QXBUI_WEST = 'M70.2 46.5 L57 58 Q48 50 39.2 46 L29.4 42.3 L22.2 49.8 L27 64 L36 77';
 const QXBUI_WAY = {
   coast: (sw) => qxbuiMap(sw, qxbuiStar(70.2, 46.5, sw)), city: (sw) => qxbuiMap(sw, qxbuiStar(49.9, 84.5, sw)), start: (sw) => qxbuiMap(sw, qxbuiStar(33, 76, sw)), grass: (sw) => qxbuiMap(sw, qxbuiStar(46.7, 26, sw)), far: (sw) => qxbuiMap(sw, qxbuiStar(54, 11, sw)), woods: (sw) => qxbuiMap(sw, qxbuiStar(70, 38.9, sw)), mexico: (sw) => qxbuiMap(sw, qxbuiStar(48.6, 59, sw)),
-  west: (sw) => qxbuiMap(sw, qxbuiWay('M70.2 46.5 L57 57 Q48 50 39.2 46 L27 43', 24, 42.4, 193, sw)),
-  whole: (sw) => qxbuiMap(sw, <>{qxbuiWay(QXBUI_WEST, 40, 80, 38, sw)}{qxbuiStar(70.2, 46.5, sw)}</>),
+  west: (sw) => qxbuiMap(sw, qxbuiWay('M70.2 46.5 Q60 53 50 48 Q40 43 27 43', 24, 43, 180, sw)),
   gold: (sw) => qxbuiMap(sw, qxbuiWay('M33 76 L23 50 L24.2 22 L33 21 L46.7 26 L52.6 18', 54, 12, -76, sw)),
   north: (sw) => qxbuiMap(sw, qxbuiWay('M48.6 62 Q56 48 64 42.6', 68.4, 40, -30, sw)),
 };
@@ -9730,7 +9728,7 @@ const QXBUI_QUEST = {
   leave: (sw) => <>{qwmuiSky(62, QWMUI.dry, sw)}<g transform="translate(46 8) scale(0.56)">{qxbuiTown(sw / 0.56)}</g>{qtcduiWho('a', 16, 94, 0.72, { skin: QWMUI.skin, top: QTCDUI.white, legs: QTCDUI.brown, hair: QWMUI.black, mouth: 'calm', l: [-18, -26] }, sw)}{qtcduiWho('b', 37, 94, 0.72, { skin: QWMUI.skin, top: QTCDUI.red, legs: QTCDUI.brownDark, hair: QWMUI.black, tail: true, mouth: 'calm', l: [-14, -34], r: [12, -34] }, sw)}<circle cx="37" cy="68" r="8" fill={QTCDUI.buff} {...op4uiSt(sw)} />{qtcduiWho('c', 57, 94, 0.46, { skin: QWMUI.skin, top: QTCDUI.gold, legs: QTCDUI.brown, hair: QWMUI.black, mouth: 'calm' }, sw)}</>,
   grass: (sw) => <>{qwmuiSky(66, QTCDUI.grass, sw)}{qxbuiGrassHouse(28, 84, 0.92, sw)}{qxbuiGrassHouse(74, 78, 0.78, sw)}{[56, 66, 76, 86, 96].map((x) => qwmuiCorn(x, 98, 0.62, sw))}</>,
   zuni: (sw) => <>{qwmuiSky(58, QWMUI.dry, sw)}<path d="M52 58 L58 36 L92 36 L98 58 Z" fill={QXBUI.adobe} {...op4uiSt(sw)} /><path d="M4 72 L4 46 L36 46 L36 72 Z" fill="#E3BB90" {...op4uiSt(sw)} /><path d="M9 53 L17 53 L17 61 L9 61 Z M23 54 L31 54 L31 72 L23 72 Z" fill={QTCDUI.skyLine} {...op4uiSt(sw * 0.8)} />{qtcduiWho('a', 30, 97, 0.88, { skin: QWMUI.skin, top: QTCDUI.teal, legs: QTCDUI.coat, hair: QWMUI.black, tail: true }, sw)}{qtcduiWho('b', 76, 97, 0.9, { skin: QWMUI.skin, top: QTCDUI.plum, legs: QTCDUI.dark, hair: QWMUI.black }, sw)}{qtcduiWho('c', 53, 97, 0.56, { skin: QWMUI.skin, top: QTCDUI.orange, legs: QTCDUI.green, hair: QWMUI.black }, sw)}</>,
-  turn: (sw) => <>{qwmuiPlains(sw, 50)}{qxbuiRider('a', 50, 92, 1.1, sw, null, true)}</>,
+  turn: (sw) => <>{qwmuiPlains(sw, 50)}{qxbuiRider('a', 50, 92, 1, sw, null, true)}</>,
   water: (sw) => <><path d="M26 18 L74 18 L68 90 L32 90 Z" fill={QTCDUI.white} {...op4uiSt(sw * 1.3)} /><path d="M29 36 Q40 30 50 36 T72.4 36 L68 90 L32 90 Z" fill="#7FB9E0" {...op4uiSt(sw)} /></>,
 };
 const QXBUI_WOODS = {

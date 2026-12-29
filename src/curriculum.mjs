@@ -1364,6 +1364,9 @@ export const CURRICULUM = [
     // no lesson teaches are earmark E9 in docs/EARMARKS.md.
     source: 'Texas Essential Knowledge and Skills, Science, Grade 1 (19 TAC §112.3, Adopted 2021; the 2021 grade 1 standard has no Sun and Moon expectation); Next Generation Science Standards, Grade 1',
     standards: [
+      // Two practices are listed though the plan leaves the others out, since a lesson of their own teaches them (pass QW).
+      { framework: 'TEKS', code: '1.4A', text: 'Explain how science or an innovation can help others.', moduleIds: ['people-who-do-science'] },
+      { framework: 'TEKS', code: '1.4B', text: 'Identify scientists and engineers such as Katherine Johnson, Sally Ride, and Ernest Just and explore what different scientists and engineers do.', moduleIds: ['people-who-do-science'] },
       { framework: 'TEKS', code: '1.5A', text: 'Identify and use patterns to describe phenomena or design solutions.', moduleIds: ['sun-moon-patterns'] },
       { framework: 'TEKS', code: '1.5D', text: 'Examine the parts of a whole to define or model a system.', moduleIds: ['parts-make-a-whole'] },
       { framework: 'TEKS', code: '1.6B', text: 'Explain and predict changes in materials caused by heating and cooling.', moduleIds: ['water-changes'] },
@@ -1379,11 +1382,11 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '1.7A', text: 'Explain how pushes and pulls can start, stop, or change the speed or direction of an object\'s motion.', moduleIds: ['speed-up-slow-down-turn'] },
       { framework: 'TEKS', code: '1.7B', text: 'Plan and conduct a descriptive investigation that predicts how pushes and pulls can start, stop, or change the speed or direction of an object\'s motion.', moduleIds: ['say-it-then-test-it'] },
       { framework: 'CCSS', code: 'NGSS 1-PS4-4', text: 'Use tools and materials to design and build a device that uses light or sound to solve the problem of communicating over a distance.', moduleIds: ['messages-far-away'] },
-      { framework: 'TEKS', code: '1.9', text: 'Describe and predict the patterns of seasons of the year such as order of occurrence and changes in nature.', moduleIds: [] },
+      { framework: 'TEKS', code: '1.9', text: 'Describe and predict the patterns of seasons of the year such as order of occurrence and changes in nature.', moduleIds: ['the-four-seasons'] },
       { framework: 'TEKS', code: '1.10A', text: 'Investigate and document the properties of particle size, shape, texture, and color and the components of different types of soils such as topsoil, clay, and sand.', moduleIds: ['a-closer-look-at-soil'] },
       { framework: 'TEKS', code: '1.10B', text: 'Investigate and describe how water can move rock and soil particles from one place to another.', moduleIds: ['water-moves-the-land'] },
       { framework: 'TEKS', code: '1.10C', text: 'Compare the properties of puddles, ponds, streams, rivers, lakes, and oceans, including color, clarity, size, shape, and whether it is freshwater or saltwater.', moduleIds: ['puddle-to-ocean'] },
-      { framework: 'TEKS', code: '1.10D', text: 'Describe and record observable characteristics of weather, including hot or cold, clear or cloudy, calm or windy, and rainy or icy, and explain the impact of weather on daily choices.', moduleIds: [] },
+      { framework: 'TEKS', code: '1.10D', text: 'Describe and record observable characteristics of weather, including hot or cold, clear or cloudy, calm or windy, and rainy or icy, and explain the impact of weather on daily choices.', moduleIds: ['weather-and-my-day'] },
       { framework: 'TEKS', code: '1.11A', text: 'Identify and describe how plants, animals, and humans use rocks, soil, and water.', moduleIds: [] },
       { framework: 'TEKS', code: '1.11B', text: 'Explain why water conservation is important.', moduleIds: [] },
       { framework: 'TEKS', code: '1.11C', text: 'Describe ways to conserve water such as turning off the faucet when brushing teeth and protect natural sources of water such as keeping trash out of bodies of water.', moduleIds: [] },
@@ -1392,7 +1395,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '1.13B', text: 'Record observations of and describe basic life cycles of animals, including a bird, a mammal, and a fish.', moduleIds: ['how-animals-grow'] },
       { framework: 'TEKS', code: '1.13C', text: 'Compare ways that young animals resemble their parents.', moduleIds: ['like-their-parents'] },
       { framework: 'CCSS', code: 'NGSS 1-ESS1-1', text: 'Use observations of the sun, moon, and stars to describe patterns that can be predicted.', moduleIds: ['sun-moon-patterns', 'day-and-night'] },
-      { framework: 'CCSS', code: 'NGSS 1-ESS1-2', text: 'Make observations at different times of year to relate the amount of daylight to the time of year.', moduleIds: ['sun-moon-patterns'] },
+      { framework: 'CCSS', code: 'NGSS 1-ESS1-2', text: 'Make observations at different times of year to relate the amount of daylight to the time of year.', moduleIds: ['the-four-seasons'] },
       { framework: 'CCSS', code: 'NGSS 2-PS1-4', text: 'Construct an argument with evidence that some changes caused by heating or cooling can be reversed and some cannot.', moduleIds: ['water-changes', 'can-it-change-back'] },
       { framework: 'CCSS', code: 'NGSS 1-LS1-1', text: 'Use materials to design a solution to a human problem by mimicking how plants and/or animals use their external parts to help them survive, grow, and meet their needs.', moduleIds: ['animal-needs'] },
       { framework: 'CCSS', code: 'NGSS 1-LS1-2', text: 'Read texts and use media to determine patterns in behavior of parents and offspring that help offspring survive.', moduleIds: ['how-parents-help'] },

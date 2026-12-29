@@ -46832,6 +46832,55 @@ for (const cfg of [
 })(); }
 // END qwzt
 
+// ---- Two meanings, undo and redo, zero and five, the same number, higher and lower (pass QX, engineer YF; block qxft) ----
+// In plain terms: every answer of the 25 banks is worked out again from the question's own words and picture, with tables of this block's own, and each
+// check is tried on a planted fault that must fail it.
+{ await (async () => {
+  const LESSONS = ['one-word-two-meanings', 'undo-and-redo', 'zero-and-five', 'same-number-to-ten', 'higher-lower-same'];
+  const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']; const t = (s) => `twin:${s}`;
+  // The words that tell the first meaning of each word, and the words that tell the second.
+  const CLUE = { duck: [/pond|feathers/, /branch/], bat: [/cave|upside/, /swing|wood/], fly: [/apple|buzz/, /Birds|clouds/], ring: [/gold|fits/, /bell/], park: [/slide|grass/, /truck/], bark: [/rough|covers/, /dog/], watch: [/time|arm/, /fish/], wave: [/splashed|wet/, /Grandma|friend/], light: [/Turn on|bright/, /feather|puff/], nail: [/hammer|boards/, /painted|long/] };
+  const sense = (w, s) => { const hit = [0, 1].filter((i) => CLUE[w][i].test(s)); return hit.length === 1 ? 'ab'[hit[0]] : null; };
+  const OPP = 'push pull|open shut|laugh cry|stand sit|stop go|full empty|wet dry|clean dirty|loud quiet|hard soft|happy sad'.split('|').map((x) => x.split(' '));
+  const THING = { tied: 'shoe', zipped: 'jacket', locked: 'lock', wrapped: 'gift', packed: 'bag', folded: 'blanket', loaded: 'wagon' };
+  const LAST = [[/pulled the lace/, 'untied'], [/zipper back down/, 'unzipped'], [/turned the key/, 'unlocked'], [/paper off/, 'unwrapped'], [/took everything out/, 'unpacked'], [/spread it out/, 'unfolded'], [/boxes off/, 'unloaded'], [/tied my shoe again/, 'retied'], [/packed it again/, 'repacked'], [/folded it again/, 'refolded'], [/loaded the wagon again/, 'reloaded'], [/filled it again/, 'refilled'], [/built it again/, 'rebuilt'], [/read it again/, 'reread'], [/painted it again/, 'repainted'], [/heated it again/, 'reheated']];
+  const ENDS = [[/eggs/, 'careful'], [/paintbrush/, 'careless'], [/kite is red/, 'colorful'], [/see right through/, 'colorless'], [/sets the table/, 'helpful'], [/puppy/, 'playful'], [/wishes/, 'hopeful'], [/hug/, 'thankful'], [/sky is blue/, 'cloudless'], [/plate/, 'spotless'], [/gums/, 'toothless'], [/bandage/, 'painless'], [/spit out/, 'seedless']];
+  const TRUE_THEN = ['unlocked|Can you open the gate', 'unzipped|Is my jacket open', 'unwrapped|Can I see', 'unfolded|spread out', 'untied|lace loose', 'unpacked|clothes out', 'refilled|something in', 'rebuilt|two times', 'reread|before', 'repainted|new paint', 'reloaded|boxes on'];
+  const lone = (rows, s) => { const hit = rows.filter(([re]) => re.test(s)); return hit.length === 1 ? hit[0][1] : null; }; const yn = (b) => (b ? 'Yes' : 'No');
+  const judge = (g, q) => { const p = q.prompt; const s = q.story || ''; const v = q.visual && q.visual.show ? q.visual.show.split('.') : []; let m;
+    if (g === 'qxf-two-which') { m = /what (\w+) means/.exec(p); return t(`word.${m[1]}.${sense(m[1], s)}`); }
+    if (g === 'qxf-two-same') { m = /Does (\w+) mean/.exec(p); const two = s.replace('Listen. ', '').split(/(?<=[.!]) /); return yn(sense(m[1], two[0]) === sense(m[1], two[1])); }
+    if (g === 'qxf-two-both') return v[1];
+    if (g === 'qxf-two-says') { const hit = q.choices.filter((c) => new RegExp(`\\b${v[1]}\\b`, 'i').test(c) || (v[1] === 'light' && /puff/.test(c))).filter((c) => sense(v[1], c) === v[2]); return hit.length === 1 ? hit[0] : null; }
+    if (g === 'qxf-two-other') return t(`word.${v[1]}.${v[2] === 'a' ? 'b' : 'a'}`);
+    if (g === 'qxf-un-now') { m = /Then I (un)?(\w+) it/.exec(s); return t(`state.${THING[m[2]]}.${m[1] ? 'off' : 'on'}`); }
+    if (g === 'qxf-un-word') return lone(LAST, s); if (g === 'qxf-un-ends') return lone(ENDS, s);
+    if (g === 'qxf-un-then') return yn(TRUE_THEN.some((x) => { const [w, a] = x.split('|'); return new RegExp(w).test(s) && p.includes(a); }));
+    if (g === 'qxf-opposite') { m = /opposite of (\w+)/.exec(p); return OPP.find((x) => x.includes(m[1])).find((w) => w !== m[1]); }
+    if (g === 'qxf-num-plate') return v[2]; if (g === 'qxf-num-which') return q.choices.find((c) => c.endsWith(`.${q.visual.text}`));
+    if (g === 'qxf-num-find') { m = /Which (\w+) has the number (\w+)/.exec(p); return t(`sign.${m[1]}.${NUM.indexOf(m[2])}`); }
+    if (g === 'qxf-num-yesno') return yn(NUM.indexOf(/say (\w+)/.exec(p)[1]) === Number(v[2])); if (g === 'qxf-num-same') return t(`sign.${/Which (\w+)/.exec(p)[1]}.${v[2]}`);
+    if (/match-(?:more|fewer)$/.test(g)) { const [a, b] = [Number(v[2]), Number(v[3])]; const mate = { cup: 'spoon', dog: 'bone', bird: 'nest', pot: 'lid', plate: 'apple' }[v[1]]; return a === b ? t('even') : `icon:${(a > b) === /more/.test(p) ? v[1] : mate}`; }
+    if (g === 'qxf-match-spread') return yn(v[2] === v[3]); if (g === 'qxf-match-fix') return q.choices.find((c) => c.endsWith(`.${Number(v[2]) - Number(v[3])}`));
+    if (g === 'qxf-match-hear') { m = /Every (\w+) has one (\w+), and (no )?/.exec(s); if (m) return m[3] ? t('even') : `icon:${m[2]}`; m = /has no|have no/.test(s) && q.choices.find((c) => c.startsWith('icon:') && !s.startsWith(`Listen. Every ${c.slice(5)} `)); return m; }
+    if (g === 'qxf-air-than') { m = /is (higher|lower) than the (\w+)/.exec(p); const at = Object.fromEntries(v.slice(1).map((x) => [x.slice(0, -1), Number(x.slice(-1))])); return `icon:${Object.keys(at).find((k) => (m[1] === 'higher' ? at[k] > at[m[2]] : at[k] < at[m[2]]))}`; }
+    if (g === 'qxf-air-move') return q.choices.find((c) => { const d = Number(c.slice(-1)) - 2; return /higher/.test(p) ? d > 0 : /lower/.test(p) ? d < 0 : d === 0; });
+    if (g === 'qxf-tall-same') { const hit = q.choices.filter((c) => { const x = c.split('.'); return (x[2] === x[3]) !== /not the same/.test(p); }); return hit.length === 1 ? hit[0] : null; }
+    if (g === 'qxf-tall-match') return t(q.visual.show); if (g === 'qxf-tall-box') return yn(v[2] === v[3]); return undefined; };
+  const deals = Object.fromEntries(LESSONS.flatMap((id) => L.getModule(id).generators).map((g) => [g, Array.from({ length: 300 }, (_, i) => L.generateQuestion(g, i + 1))]));
+  const off = (over = {}) => Object.entries({ ...deals, ...over }).flatMap(([g, qs]) => qs.filter((q) => judge(g, q) !== q.answer || !q.choices.includes(q.answer) || new Set(q.choices).size !== q.choices.length).slice(0, 1).map((q) => `${g}: ${q.story || ''} ${q.prompt} => ${q.answer}`));
+  const plants = Object.keys(deals).filter((g) => { const q = deals[g][0]; return off({ [g]: [{ ...q, answer: q.choices.find((c) => c !== q.answer) }] }).length !== 1; });
+  ok('qxft: every answer of the five lessons\' 25 banks is worked out again from its own words and picture, and a wrong answer planted in each bank is caught (pass QX)', off().length === 0 && plants.length === 0 && Object.keys(deals).length === 25, [...off(), ...plants].join(' | '));
+  // Every wrong choice has a reason of 18 words or fewer that never says the answer of a heard question, and every picture can be drawn and named.
+  const whyBad = (qs) => qs.filter((q) => q.choices.some((c) => { if (c === q.answer) return false; const w = q.whyNot[c]; return !w || w.why.split(/\s+/).length > 18 || /undefined|null|NaN/.test(w.name + w.why) || (q.heardChoices && new RegExp(`\\b${q.answer}\\b`, 'i').test(w.why)); }) || [q.answer, ...q.choices, ...(q.visual && q.visual.kind === 'twin' ? [t(q.visual.show)] : [])].some((c) => /^twin:/.test(c) && !L.qxfSaid(c)));
+  const all = Object.values(deals).flat(); const one = deals['qxf-un-ends'][0]; const wrong = one.choices.find((c) => c !== one.answer);
+  ok('qxft: every wrong tap has its own short reason, and every picture has a name in words; a missing reason, a long one and a picture nobody drew each fail (pass QX)', whyBad(all).length === 0 && whyBad([{ ...one, whyNot: {} }]).length === 1 && whyBad([{ ...one, whyNot: { ...one.whyNot, [wrong]: { name: 'x', why: 'word '.repeat(19).trim() } } }]).length === 1 && whyBad([{ ...deals['qxf-two-other'][0], visual: { kind: 'twin', show: 'word.duck.c' } }]).length === 1, whyBad(all).slice(0, 3).map((q) => `${q.genId} ${q.answer} ${JSON.stringify(q.whyNot)}`).join(' | '));
+  // Taught before asked: every word a heard bank answers with is said on a line of its own lesson.
+  const heard = (id) => L.getModule(id).lesson.script.map((l) => l.say).join(' ').toLowerCase(); const unsaid = (id, banks, text = heard(id)) => [...new Set(banks.flatMap((g) => deals[g].map((q) => q.answer)))].filter((w) => !new RegExp(`\\b${w}\\b`).test(text));
+  const said = [...unsaid('one-word-two-meanings', ['qxf-two-both']), ...unsaid('undo-and-redo', ['qxf-un-word', 'qxf-un-ends', 'qxf-opposite'])];
+  ok('qxft: every word the two kindergarten lessons ask for is said in the lesson first, and a lesson without its line on less fails (pass QX)', said.length === 0 && unsaid('undo-and-redo', ['qxf-un-ends'], heard('undo-and-redo').replace(/toothless/g, '')).join() === 'toothless', said.join(', '));
+})(); }
+
 // ---- Reading and making music, grade 1 (pass QW, engineer XS; block qwst) ----
 // In plain terms: this block reads each row of signs, notes and parts by itself, with tables typed here and never the lessons' own, and works out every
 // answer again. It also listens with numbers: a row of signs must sound when its signs say, a tune at the pitch its lines show, and a part that comes

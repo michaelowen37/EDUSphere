@@ -6380,7 +6380,7 @@ function LETTER_MODULES() { return [
         { say: 'I zipped my jacket, and then I unzipped it. Which picture shows it now? This one, with the zipper open!', show: { kind: 'twin', show: 'state.jacket.off' } },
         { say: 'My bow came loose, so I tied my shoe again. I retied it. Re says again.', show: { kind: 'twin', show: 'state.shoe.on' } },
         { say: 'My cup was empty, so I filled it again. I refilled it! Is there something in my cup? Yes, because refilled means filled again.', show: { kind: 'twin', show: 'state.cup.empty+state.cup.full' } },
-        { say: 'My tower fell down, so I rebuilt it. That means I built it again. You can reread a book, repaint a fence and reheat your soup.', show: { kind: 'twin', show: 'state.tower.down+state.tower.up' } },
+        { say: 'My tower fell down, so I rebuilt it. That means I built it again. If you reread a book, you read it again. A repainted fence has new paint, and reheated soup is hot again.', show: { kind: 'twin', show: 'state.tower.down+state.tower.up' } },
         { say: 'I unlocked the lock, so it is open. I unwrapped the gift, so the paper is off.', show: { kind: 'twin', show: 'state.lock.off+state.gift.off' } },
         { say: 'First my bag was packed. I took everything out, so I unpacked it. Then I put it all back. Which one word tells what happened last? Repacked!', show: { kind: 'twin', show: 'state.bag.off+state.bag.on' } },
         { say: 'I unfolded the blanket, so it is spread out. Then I refolded it, and it was small and neat again.', show: { kind: 'twin', show: 'state.blanket.off+state.blanket.on' } },
@@ -19466,7 +19466,7 @@ function PREK_MODULES() { return [
         { say: 'Can we count to check? Yes! Seven cups, and nine spoons. Nine is more than seven.', show: { kind: 'twin', show: 'match.cup.7.9' } },
         { say: 'Look at the pots and the lids. The lids are spread out, so that row looks longer. Is it the same number? Count each row. Eight pots and eight lids. Yes!', show: { kind: 'twin', show: 'match.pot.8.8.v' } },
         { say: 'Every bird needs its own nest. One bird has no nest, so we need one more nest. Then it will be the same number.', show: { kind: 'twin', show: 'match.bird.8.7' } },
-        { say: 'Listen, and make a picture in your mind. Every butterfly has one flower, and three flowers are left over. Are there more butterflies or more flowers? More flowers!', show: { kind: 'twin', show: 'match.butterfly.6.9' } },
+        { say: 'Listen, and make a picture in your mind. Every plate has one apple, and three apples are left over. Are there more plates or more apples? More apples!', show: { kind: 'twin', show: 'match.plate.6.9' } },
         { say: 'Now you try, with a grown-up right beside you. Put out some cups, and give each cup one spoon. Is it the same number?', show: null },
         { say: 'Match them one to one. When nothing is left over, it is the same number.', show: { kind: 'twin', show: 'even' } },
       ],
@@ -81142,7 +81142,7 @@ Object.assign(GENERATORS, {
 });
 
 // The same number, for a child of four: two rows matched one to one, up to ten in each, with no numerals.
-const QXF_MATCH = { cup: ['cups', 'spoon', 'spoons'], dog: ['dogs', 'bone', 'bones'], bird: ['birds', 'nest', 'nests'], pot: ['pots', 'lid', 'lids'], butterfly: ['butterflies', 'flower', 'flowers'] };
+const QXF_MATCH = { cup: ['cups', 'spoon', 'spoons'], dog: ['dogs', 'bone', 'bones'], bird: ['birds', 'nest', 'nests'], pot: ['pots', 'lid', 'lids'], plate: ['plates', 'apple', 'apples'] };
 const QXF_EVEN = qxfT('even'); const qxfLeft = (n, one, many) => (n === 1 ? `one ${one} has` : `${qxfN(n)} ${many} have`);
 // Two counts from six to ten that differ by up to three, or are the same.
 const qxfTwoCounts = (rng, same) => { const m = randInt(rng, 6, 10); if (same) return [m, m]; return [m, pick(rng, [-3, -2, -1, 1, 2, 3].map((d) => m + d).filter((n) => n >= 6 && n <= 10))]; };

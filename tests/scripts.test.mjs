@@ -69,7 +69,8 @@ const PICTURE_NAMES = {
   // Parts of a computer, steps, patterns, loops and a robot's paths (pass QS, engineer T1: Tell and show, First, next, then, last, and Do it
   // again): a line names every picture it shows, by the word or two that tell it (qst1Heard).
   coder: { every: true, unnamed: (h, said) => L.qst1Tokens(h).filter((t) => !L.qst1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst1Name(t)) },
-  icon: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
+  // Grade 1's hoops, balances, parts, changes and tools (pass QW, engineer XA) are heard by the words that tell each one (qwaHeard), not by the first half of a name.
+  icon: { every: true, unnamed: (h, said) => { const heard = L.qwaHeard(h.name); return (heard ? new RegExp(`\\b(?:${heard})`, 'i').test(said) : said.includes(nameBase(h.name))) ? [] : [`the ${h.name}`]; } },
   art: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
   pic: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) || FRIEND_OR_ANIMALS.test(said) ? [] : [`the ${h.name}`]) },   // by its name, or since pass NY as a friend or the animals
   face: { every: true, unnamed: (h, said) => (new RegExp(`\\b${h.feeling}\\b`).test(said) ? [] : [`a ${h.feeling} face`]) },
@@ -448,7 +449,7 @@ const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance
     if (v.kind === 'letters') { const words = v.text.split(' ').filter((w) => !/^[?=+−]$/.test(w)); const singles = words.every((w) => w.length === 1); fine = singles ? words.some((w) => /^[a-z0-9]$/i.test(w) && new RegExp(`\\b${w.toLowerCase()}\\b`).test(text)) : words.every((w) => text.includes(w.toLowerCase())); }   // a sign like + or = is never a word to find (pass LB)
     else if (v.kind === 'shape' || v.kind === 'solid') fine = text.includes(v.name) || (v.kind === 'solid' && text.includes(THING[v.name]));
     else if (v.kind === 'swatch') fine = text.includes(v.colour);
-    else if (v.kind === 'icon') fine = text.includes(String(v.name).split('~')[0]);
+    else if (v.kind === 'icon') fine = L.qwaHeard(v.name) ? new RegExp(`\\b(?:${L.qwaHeard(v.name)})`, 'i').test(text) : text.includes(String(v.name).split('~')[0]);
     else if (v.kind === 'dots') fine = text.includes(NUMBER_BY_VALUE[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
     else if (v.kind === 'tens') fine = text.includes(String(v.count * 10)) || /how many|count|tens/.test(text);
     else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more|how many dots/.test(text) || text.includes(String(v.filled));

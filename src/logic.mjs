@@ -6355,7 +6355,7 @@ function LETTER_MODULES() { return [
         { say: 'Listen to two sentences. I hear a dog bark. The bark on this tree is rough. Does bark mean the same thing both times? No! First it is a sound, and then it is the outside of a tree.', show: { kind: 'twin', show: 'word.bark.a+word.bark.b' } },
         { say: 'Listen again. The duck swims on the pond. The duck has soft feathers. Does duck mean the same thing both times? Yes! Both times, it is the bird.', show: { kind: 'twin', show: 'word.duck.a' } },
         { say: 'Which sentence goes with this picture? Wave to Grandma, or a wave splashed on the sand? Wave to Grandma! She is moving her hand to say hello.', show: { kind: 'twin', show: 'word.wave.b' } },
-        { say: 'Your turn, with a grown-up. Pick a word like ring, fly or bat. Say one sentence for each meaning, and see if your grown-up can tell which is which.', show: { kind: 'twin', show: 'word.bat.a+word.bat.b' } },
+        { say: 'Your turn, with a grown-up. Pick a word like bat. Say one sentence about a bat with wings, and one about a bat that hits a ball. Then try ring or fly.', show: { kind: 'twin', show: 'word.bat.a+word.bat.b' } },
       ],
     },
     sources: ['Aligned with Common Core L.K.4.A (identify new meanings for familiar words and apply them accurately, e.g., knowing duck is a bird and learning the verb to duck). What each word means was read against Merriam-Webster\'s dictionary.'],
@@ -6374,7 +6374,7 @@ function LETTER_MODULES() { return [
       paragraphs: ['A little part at the front can change a word. Un turns some words around. If you tie your shoe and then untie it, the bow is gone.', 'Re says again. If your cup is empty and you refill it, you fill it again.', 'A little part can go at the end, too. Ful can say full of something, and less can say without it. A careful walker takes lots of care, and a cloudless sky has no clouds.', 'Opposites can be whole new words, like push and pull, or wet and dry.'],
       keyIdea: 'Un can turn a word around, and re can say again.',
       example: { kind: 'twin', show: 'state.shoe.on+state.shoe.off', caption: 'Tied, and then untied.' },
-      pictures: [{ serial: 'P664', alt: 'A girl with curly brown hair and light brown skin in a green sweater kneeling on a rug and tying the lace of her red sneaker into a bow', step: 2 }],
+      pictures: [{ serial: 'P664', alt: 'A girl with curly brown hair and light brown skin in a green sweater kneeling on a rug and tying the lace of her red shoe into a bow', step: 2 }],
       script: [
         { say: 'My shoe is tied. I pull the lace, and the bow comes open. Now my shoe is untied! Un turned the word around.', show: { kind: 'twin', show: 'state.shoe.on+state.shoe.off' } },
         { say: 'I zipped my jacket, and then I unzipped it. Which picture shows it now? This one, with the zipper open!', show: { kind: 'twin', show: 'state.jacket.off' } },
@@ -6385,7 +6385,7 @@ function LETTER_MODULES() { return [
         { say: 'First my bag was packed. I took everything out, so I unpacked it. Then I put it all back. Which one word tells what happened last? Repacked!', show: { kind: 'twin', show: 'state.bag.off+state.bag.on' } },
         { say: 'I unfolded the blanket, so it is spread out. Then I refolded it, and it was small and neat again.', show: { kind: 'twin', show: 'state.blanket.off+state.blanket.on' } },
         { say: 'We unloaded the wagon, so the boxes are off. Then we reloaded it, and the boxes are on again.', show: { kind: 'twin', show: 'state.wagon.off+state.wagon.on' } },
-        { say: 'Does un turn every word around? No! You have an uncle, but nobody has a cle. Try the word without un, and ask if it makes sense.', show: { kind: 'twin', show: 'state.jacket.on+state.jacket.off' } },
+        { say: 'Does un turn every word around? No! You have an uncle, but nobody has a cle. Now try unzipped. Take away un, and you have zipped, like this jacket. That works!', show: { kind: 'twin', show: 'state.jacket.on+state.jacket.off' } },
         { say: 'Little parts can go at the end. Ful can say full of. A colorful kite has lots of colors. Playful, hopeful and thankful are full of play, hope and thanks.', show: { kind: 'icon', name: 'kite' } },
         { say: 'A helpful friend gives lots of help. If you are careful, you take lots of care, like when you carry an egg.', show: { kind: 'icon', name: 'nest' } },
         { say: 'Less says without. A cloudless sky has no clouds, and clean glass is colorless. A spotless plate has no spots, and careless means without care.', show: { kind: 'twin', show: 'plate.cracker.0' } },
@@ -12106,12 +12106,12 @@ function PREK3_MODULES() { return [
         { say: 'Munch, munch, munch! The crackers are all gone. The plate is empty, so there are zero crackers. Zero means none.', show: { kind: 'twin', show: 'plate.cracker.0' } },
         { say: 'This is how we write zero. 0 is round, like an egg.', show: { kind: 'letters', text: '0' } },
         { say: 'How many apples are on the plate? One, two, three. Three apples!', show: { kind: 'twin', show: 'plate.apple.3' } },
-        { say: 'Here are all the numbers in order. Zero, one, two, three, four, five.', show: { kind: 'letters', text: '0 1 2 3 4 5' } },
-        { say: 'Numbers can be on things. Which bus has the number five? This bus!', show: { kind: 'twin', show: 'sign.bus.5' } },
-        { say: 'Does this shirt say zero? Yes! It is round, like an egg.', show: { kind: 'twin', show: 'sign.shirt.0' } },
-        { say: 'Does this door say four? No! This door says two.', show: { kind: 'twin', show: 'sign.door.2' } },
-        { say: 'This kite says four, and this bus says four too. They have the same number.', show: { kind: 'twin', show: 'sign.kite.4+sign.bus.4' } },
-        { say: 'Look at this number. It is one. Which plate has that many strawberries? The plate with one strawberry!', show: { kind: 'pair', a: { kind: 'letters', text: '1' }, b: { kind: 'twin', show: 'plate.berry.1' } } },
+        { say: 'Here are the numbers in order, from none at all up to five. Zero, one, two, three, four, five.', show: { kind: 'letters', text: '0 1 2 3 4 5' } },
+        { say: 'You can find numbers on lots of things, even on a bus. Which bus has the number five? This bus, right under its windows!', show: { kind: 'twin', show: 'sign.bus.5' } },
+        { say: 'Does this shirt say zero? Yes, because that number is round like an egg.', show: { kind: 'twin', show: 'sign.shirt.0' } },
+        { say: 'Does this door say four? No, this door says two, and two has a curvy neck like a swan.', show: { kind: 'twin', show: 'sign.door.2' } },
+        { say: 'This kite says four, and this bus says four too, so they have the same number.', show: { kind: 'twin', show: 'sign.kite.4+sign.bus.4' } },
+        { say: 'Look at this number, which is one. Which plate has that many strawberries? The plate with one strawberry, all by itself!', show: { kind: 'pair', a: { kind: 'letters', text: '1' }, b: { kind: 'twin', show: 'plate.berry.1' } } },
         { say: 'Now you try, with a grown-up right beside you. Find a number on a door, a shirt or a book, and say its name.', show: null },
         { say: '0 says none, and 5 says five. Now you can spot them both!', show: { kind: 'letters', text: '0 5' } },
       ],
@@ -19460,12 +19460,12 @@ function PREK_MODULES() { return [
       script: [
         { say: 'Snack time for the dogs! Give every dog one bone. Follow each line from a dog to its bone.', show: { kind: 'twin', show: 'match.dog.6.6' } },
         { say: 'Every dog has a bone, and no bones are left over. So the dogs and the bones are the same number.', show: { kind: 'twin', show: 'match.dog.6.6' } },
-        { say: 'This little picture means the same number. Every dot has a partner.', show: { kind: 'twin', show: 'even' } },
+        { say: 'This little picture means the same number, because every blue dot has a yellow partner.', show: { kind: 'twin', show: 'even' } },
         { say: 'Now match the cups and the spoons. Two spoons have no cup. They are left over, so there are more spoons.', show: { kind: 'twin', show: 'match.cup.7.9' } },
         { say: 'Which are there fewer of? The cups! Fewer means not as many, and the spoons have some left over.', show: { kind: 'twin', show: 'match.cup.7.9' } },
-        { say: 'Can we count to check? Yes! Seven cups, and nine spoons. Nine is more than seven.', show: { kind: 'twin', show: 'match.cup.7.9' } },
-        { say: 'Look at the pots and the lids. The lids are spread out, so that row looks longer. Is it the same number? Count each row. Eight pots and eight lids. Yes!', show: { kind: 'twin', show: 'match.pot.8.8.v' } },
-        { say: 'Every bird needs its own nest. One bird has no nest, so we need one more nest. Then it will be the same number.', show: { kind: 'twin', show: 'match.bird.8.7' } },
+        { say: 'Can we count to check? There are seven cups and nine spoons, and nine is more than seven.', show: { kind: 'twin', show: 'match.cup.7.9' } },
+        { say: 'Look at the pots and the lids. The lids are spread out, so that row looks longer. Is it the same number? Yes, because when we count each row, there are eight pots and eight lids.', show: { kind: 'twin', show: 'match.pot.8.8.v' } },
+        { say: 'Every bird needs its own nest. One bird has no nest yet, so we need one more nest to make the same number.', show: { kind: 'twin', show: 'match.bird.8.7' } },
         { say: 'Listen, and make a picture in your mind. Every plate has one apple, and three apples are left over. Are there more plates or more apples? More apples!', show: { kind: 'twin', show: 'match.plate.6.9' } },
         { say: 'Now you try, with a grown-up right beside you. Put out some cups, and give each cup one spoon. Is it the same number?', show: null },
         { say: 'Match them one to one. When nothing is left over, it is the same number.', show: { kind: 'twin', show: 'even' } },
@@ -19490,18 +19490,18 @@ function PREK_MODULES() { return [
       example: { kind: 'twin', show: 'air.kite3.bird1', caption: 'The kite is higher, and the bird is lower.' },
       pictures: [{ serial: 'P665', alt: 'A girl with straight black hair and light skin in a yellow raincoat and a boy with short curly black hair and dark brown skin in a blue sweater on a wide green hill, each holding the string of a kite, a red kite high in the sky and a purple kite much lower', step: 1 }],
       script: [
-        { say: 'Look up! The kite is higher, and the bird is lower. Lower means closer to the ground.', show: { kind: 'twin', show: 'air.kite3.bird1' } },
-        { say: 'Two kites can fly on one windy day. One can be higher, and one can be lower.', show: null },
+        { say: 'Look up! The kite is higher, and the bird is lower, which means it is closer to the ground.', show: { kind: 'twin', show: 'air.kite3.bird1' } },
+        { say: 'When you and a friend both fly kites on a windy day, one kite can be higher and one can be lower.', show: null },
         { say: 'Which one is higher than the bird? The plane! Which one is lower than the bird? The butterfly!', show: { kind: 'twin', show: 'air.plane3.bird2.butterfly1' } },
         { say: 'The kite is in the middle of the sky. Then the wind stops, and the kite comes down. Now it is lower.', show: { kind: 'twin', show: 'air.kite2+air.kite1' } },
         { say: 'Whoosh! The wind blows, and the kite goes up. Now it is higher.', show: { kind: 'twin', show: 'air.kite1+air.kite3' } },
         { say: 'These two towers start on the ground, and their tops line up. They are the same height.', show: { kind: 'twin', show: 'tall.tower.2.2' } },
         { say: 'Which two are not the same height? These two flowers! One top is higher, and one is lower.', show: { kind: 'twin', show: 'tall.flower.3.1' } },
-        { say: 'Here is one ladder. Which ladder is the same height? This one! Their tops reach the same place.', show: { kind: 'twin', show: 'one.ladder.2+one.ladder.2' } },
+        { say: 'Here is one ladder, standing on the ground. Which ladder is the same height? This one, because their tops reach the same place!', show: { kind: 'twin', show: 'one.ladder.2+one.ladder.2' } },
         { say: 'Uh-oh, one tower is up on a box! Is it taller? No. The box makes it higher, but the towers are still the same height.', show: { kind: 'twin', show: 'tall.tower.2.2.b' } },
         { say: 'These two candles start on the ground. Are they the same height? Yes! Their tops line up.', show: { kind: 'twin', show: 'tall.candle.2.2' } },
         { say: 'Now you try, with a grown-up right beside you. Hold your hand up high. Now hold it lower. Then put it at the same height as your grown-up\'s knee.', show: null },
-        { say: 'Higher, lower, or the same height. Look at the tops, and look at the ground!', show: { kind: 'twin', show: 'tall.tower.3.1' } },
+        { say: 'Higher, lower, or the same height. Look at both towers, from the ground up to the top!', show: { kind: 'twin', show: 'tall.tower.3.1' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.1 (recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.), in part, since the lesson compares heights with higher, lower and same, while longer, shorter and taller, and lengths, are taught in Bigger and smaller, and the child\'s own use of the words in talk is a grown-up\'s to hear (EARMARKS E222).'],
@@ -81128,7 +81128,7 @@ Object.assign(GENERATORS, {
       wrong: [[String(m), capFirst(qxfN(m)), n === 0 ? 'is too many, because the plate is empty.' : m === 0 ? `means none, and there ${qxfIsAre(n)} ${n === 1 ? 'one' : 'some'} on the plate.` : m > n ? 'is too many. Touch each one as you count.' : 'is not enough. Touch each one as you count.']] }); },
   // A number shown and never said, and the plate that has that many.
   'qxf-num-which': (rng) => { const f = pick(rng, Object.keys(QXF_FOOD)); const n = qxfNum(rng); const m = qxfNot(rng, n);
-    return qxfAsk(rng, { k: `which ${n}`, prompt: `Look at the number. Which plate has that many ${QXF_FOOD[f][1]}?`, answer: qxfT(`plate.${f}.${n}`), visual: { kind: 'letters', text: String(n) }, explain: n === 0 ? `This number is zero. Zero means none, so it goes with the empty plate.` : `This number is ${qxfN(n)}. That plate has ${qxfHow(n, f)}.`,
+    return qxfAsk(rng, { k: `which ${n}`, prompt: `Look at this number. Which plate has that many ${QXF_FOOD[f][1]}?`, answer: qxfT(`plate.${f}.${n}`), visual: { kind: 'letters', text: String(n) }, explain: n === 0 ? `This number is zero. Zero means none, so it goes with the empty plate.` : `This number is ${qxfN(n)}. That plate has ${qxfHow(n, f)}.`,
       wrong: [[qxfT(`plate.${f}.${m}`), `A plate with ${qxfHow(m, f)}`, `has ${m > n ? 'more' : 'fewer'} than the number says.`]] }); },
   // A number heard, and the thing that wears it.
   'qxf-num-find': (rng) => { const t = pick(rng, Object.keys(QXF_SIGN)); const n = qxfNum(rng); const m = qxfNot(rng, n);
@@ -81204,7 +81204,7 @@ export const qxfSaid = (c) => { const tok = qxfOf(c); return tok ? tok.split('+'
 export const qxfTokens = (v) => { const s = v && typeof v.show === 'string' ? qxfOf(`twin:${v.show}`) : null; return s ? s.split('+') : []; };
 // The words a lesson line names a picture by (the scripts test).
 export const qxfHeard = (tok) => { const f = qxfRead(tok); if (f.k === 'word') return QXF_TWO[f.x][f.y][3]; if (f.k === 'state') return QXF_UN[f.x] ? [f.x, f.y === 'on' ? `${QXF_UN[f.x].did}|${QXF_UN[f.x].re}|again` : QXF_UN[f.x].un] : QXF_MORE[`${f.x}.${f.y}`][1]; if (f.k === 'plate') return [f.n ? `${qxfN(f.n)}|count` : 'empty|zero|none|no']; if (f.k === 'sign') return [f.x, qxfN(f.n)];
-  if (f.k === 'even') return ['same number']; if (f.k === 'few') return [f.x]; if (f.k === 'match') return [QXF_MATCH[f.x][0], QXF_MATCH[f.x][2]]; if (f.k === 'air') return f.at.map(([t]) => t); return [f.x]; };
+  if (f.k === 'even') return ['same number']; if (f.k === 'few') return [f.x]; if (f.k === 'match') return [f.x, f.b]; if (f.k === 'air') return f.at.map(([t]) => t); return [f.x]; };
 
 // ---- Grade 1's old tales, tellers, plays and poems (pass QV, engineer S2): the lessons once-upon-a-time, who-tells-it, plays and poems of Stories and
 // Books. In plain terms: seven tables, and every question, answer and reason after a wrong tap is made from its table, so none can disagree with it. The

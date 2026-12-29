@@ -28704,7 +28704,121 @@ function GRADE1_CIVICS_MODULES() { return [
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.14C (explain how people in the community trade goods and services to meet needs and wants), K.7A (identify examples of goods and services) and K.1E (describe trading as giving something to get something in return), and NCSS Theme VII (Production, Distribution, and Consumption).'],
     generators: ['c1-good-or-service', 'qve11-who-has', 'c1-money-from', 'c1-exchange', 'c1-market'],
   },
-
+  {
+    // Three lessons of group H (pass QW, engineer XH). The first one: a thing from back then shows one true piece of the past, and a book made later tells about it.
+    // Facts read December 28, 2026: a primary source was made at the time it tells of, and a secondary one by somebody who was not there (Library of
+    // Congress, What makes a primary source a primary source?); a stove, a water bucket and all ages in one room (National Park Service, The School, Big
+    // South Fork, and School in Everett, whose bucket had a dipper); wagons to town (The Henry Ford); a washboard and a tub (Edison Tech Center).
+    id: 'how-we-know-long-ago',
+    order: 4,
+    title: 'Made then, or told later?',
+    tagline: 'Clues from long ago, and what each one can tell',
+    requires: ['tools-that-help'],
+    lesson: {
+      pictures: [{ serial: 'P576', alt: 'A girl of about six with two brown braids and light brown skin holding one old brown boot and looking at the hole in its sole, her grandpa beside her with an open box', step: 10 }],
+      paragraphs: ['A **source** is a clue about the past. A **primary source** was made back then, by somebody who was there. An old photograph, a letter and a worn boot can all be primary sources.', 'A **secondary source** was made later, by somebody who looked back. A schoolbook or a storybook can tell about long ago. It is not telling a lie. It was only made later.', 'Look at a source and say what it shows. Then say what that tells you about the people. A hole in a boot shows that somebody walked a lot.', 'One source cannot answer everything. A photograph makes no sound, and a boot has no words. Pick the source that fits your question, and say what you saw that gave you the answer.'],
+      script: [
+        { say: 'Nahla\'s grandpa takes a box down from the closet, and it is full of old things. They were used by his own grandmother, a long time ago!', show: { kind: 'civic', show: 'old.box' } },
+        { say: 'How can we know about a time before we were born? We look for clues. A clue about the past is called a source, such as a letter or a boot.', show: { kind: 'civic', show: 'old.letter+old.boot' } },
+        { say: 'Some sources were made back then, by somebody who was there. That is a primary source. Great-Grandma wrote this letter when she was a girl, so it was made back then.', show: { kind: 'civic', show: 'old.letter' } },
+        { say: 'Other sources were made later, by somebody who looked back. That is a secondary source. A storybook about long ago is one, and so is a schoolbook. This book is not telling a lie. It was only made later.', show: { kind: 'civic', show: 'old.book' } },
+        { say: 'Be careful, because looking old is not the same as being old! Somebody sews a boot for a play this year, and it looks old. Was it made back then, or made later? Made later.', show: { kind: 'civic', show: 'old.newboot' } },
+        { say: 'This is a drawing of an old photograph. What does it show? A horse pulls a wagon down a dirt street, and the store has a wooden porch. So some people came to town in a wagon.', show: { kind: 'civic', show: 'photo.street' } },
+        { say: 'Here is a drawing of another old photograph, inside a school. Big children and small children share one room. A stove keeps them warm, and the drinking water is in a bucket.', show: { kind: 'civic', show: 'photo.school' } },
+        { say: 'Nahla says, that school had no pipes for water in the room. How does she know? I can see a bucket for the water. Say what you think, and then say what you saw.', show: { kind: 'civic', show: 'photo.school' } },
+        { say: 'Which question can this photograph not answer? What did the teacher say that day? A photograph makes no sound, so it cannot tell us.', show: { kind: 'civic', show: 'photo.school' } },
+        { say: 'This drawing of an old photograph shows a farm. A woman scrubs clothes in a tub, shirts dry on a line, and a boy carries wood. It tells us that washing was done by hand, and that children helped.', show: { kind: 'civic', show: 'photo.farm' } },
+        { say: 'Clue time! Turn this old boot over, and there is a hole in the bottom. What does the hole tell us? Somebody walked a lot.', show: { kind: 'civic', show: 'old.boot' } },
+        { say: 'A patch on a coat tells us that somebody mended it. A quilt made of little pieces tells us that a family saved old cloth and used it again.', show: { kind: 'civic', show: 'old.coat+old.quilt' } },
+        { say: 'This toy horse has its paint rubbed off on top. Somebody played with it a lot. This candle is very short, so somebody burned it for light.', show: { kind: 'civic', show: 'old.toy+old.stub' } },
+        { say: 'Children wrote on a slate at school, and wiped it clean. They carried lunch from home in a tin pail like this one.', show: { kind: 'civic', show: 'old.slate+old.pail' } },
+        { say: 'Which one can answer your question? How big was Great-Grandma\'s foot? Ask the boot! What happened to her lost cow? The letter tells about the cow, so read the letter.', show: { kind: 'civic', show: 'old.boot+old.letter' } },
+        { say: 'How did the street look? The photograph of the street can show you. Do you want a whole story, from start to end? The storybook tells one.', show: { kind: 'civic', show: 'photo.street+old.book' } },
+        { say: 'So a thing from back then can show you one true piece, and a book made later can tell about all the pieces. Ask two questions. Who made it, and when?', show: { kind: 'civic', show: 'old.photo+old.book' } },
+        { say: 'Your turn, with a grown-up. Find something at home that is older than you. Say one whole sentence about what it tells you, and point to the part that told you.', show: { kind: 'civic', show: 'old.box' } },
+      ],
+      keyIdea: 'A thing made back then shows you a piece of the past. A book made later tells about it. Say what you saw, and what it tells you.',
+      example: { kind: 'civic', show: 'old.boot+old.book', caption: 'The boot was worn back then. The storybook was made later.', another: ['Think of a birthday party. A photograph from that day was made back then. When you tell a friend about the party next year, you tell it later. Both can be true.', { text: 'A hole, a patch, a short candle. Each one is a clue about what somebody did.', visual: { kind: 'civic', show: 'old.boot+old.coat+old.stub' } }] },
+    },
+    sources: ['Aligned with TEKS Social Studies (Adopted 2026) 113.2(b)(6)(A) (distinguish between a primary source, such as a photograph, artifact, or document and a secondary source such as a textbook or storybook, and explain what the source can tell us about people or events in the past), 113.2(b)(6)(D) in part (describe what a photograph, artifact, map, or image shows, and explain what it reveals about the people or place it represents; this lesson teaches it with photographs and artifacts, and leaves out maps) and 113.2(b)(6)(E) in part (answer a question about the past by identifying information from a source and explaining in a complete sentence how that information supports the answer; this lesson teaches choosing the source and what in it supports the answer, and leaves out the child saying the sentence, which its last line starts with a grown-up).'],
+    generators: ['qwh-then-later', 'qwh-photo', 'qwh-clue', 'qwh-which-source', 'qwh-how-know'],
+  },
+  {
+    // The second: a timeline goes from longest ago, at the left, to newest, at the right, and shows what changed. Facts read December 28, 2026: candles, then
+    // oil and kerosene lamps, then electric light (Connecticut History, An Evolution of Fluid Burning Lamps; London lamps, Library and Archives
+    // Canada); wall phones with a crank and an operator, dial phones, cell phones (History.com, phone history); washboard and tub, then a tub with a
+    // crank, then electric washers (Edison Tech Center). No year is asked.
+    id: 'before-and-after',
+    order: 5,
+    title: 'First, next, then, last, on a line',
+    tagline: 'What came before, what came after, and what changed',
+    requires: ['how-we-know-long-ago', 'first-next-then-last'],
+    lesson: {
+      pictures: [{ serial: 'P577', alt: 'A boy of about six with short black hair and brown skin on his knees by a long strip of paper on the floor with drawings of a candle, an oil lamp and an electric lamp on it, laying a drawing of a fire at its left end', step: 13 }],
+      paragraphs: ['A **timeline** is a line that shows when things happened. The one from longest ago is at the left end, and the newest one is at the right end.', 'The words first, next, then and last tell the order. Before means closer to the left end of the line. After means closer to the right end.', 'A timeline can show how life has changed. People had light from a fire, then a candle, then an oil lamp, then an electric lamp. The tool changed, and people needed light all along.', 'An old way does not always stop. People still light candles and write letters today. The line tells when each one came, not when it ended.'],
+      script: [
+        { say: 'Oriol drew his birthday cake four times, one year after another. First he was one, next he was two, then he was three, and last he was four. Count the candles!', show: { kind: 'civic', show: 'line.one.two.three.four.words' } },
+        { say: 'This is a timeline. It shows when things happened, in order. Start at the left end, where the ring is. The left end has what happened longest ago, his cake with one candle.', show: { kind: 'civic', show: 'line.one.two.three.four.at1' } },
+        { say: 'Now slide your finger along the arrow, all the way to the right end. The newest one is there, his cake with four candles. Some families keep birthdays and some do not, and everybody grows older.', show: { kind: 'civic', show: 'line.one.two.three.four.at4' } },
+        { say: 'A timeline can show long ago, too. People needed light at night. First they sat by a fire, next they lit a candle, then an oil lamp, and last an electric lamp.', show: { kind: 'civic', show: 'line.fire.candle.oil.lamp.words' } },
+        { say: 'What came right after the candle? Find the candle, and go one step along the arrow. The oil lamp, with the ring around it!', show: { kind: 'civic', show: 'line.candle.oil.at2' } },
+        { say: 'Did the candle come before the oil lamp, or after it? Before! It is closer to the left end. The electric lamp came after them both.', show: { kind: 'civic', show: 'line.candle.oil.lamp' } },
+        { say: 'Oh no, one picture fell off! Which picture goes in the gap? It came after the fire and before the oil lamp, so it is the candle.', show: { kind: 'civic', show: 'line.fire.gap.oil' } },
+        { say: 'People found new ways to send words far away. First a letter, next a phone with a crank, then a phone with a dial, and last a cell phone.', show: { kind: 'civic', show: 'line.note.crank.dial.cell.words' } },
+        { say: 'Turn the crank, and it called a worker at the phone company. The worker joined your phone to the one you wanted, and then you could talk.', show: { kind: 'civic', show: 'then.crank' } },
+        { say: 'Look at the phone line again, from the letter to the cell phone. What changed? The tool people used. What stayed the same? People wanted to share words with someone far away.', show: { kind: 'civic', show: 'line.note.cell' } },
+        { say: 'Washing changed too. First people scrubbed in a tub, next they had a washer with a crank, and last a washer that runs by itself. The work got easier. What stayed the same? Clothes got dirty, over and over!', show: { kind: 'civic', show: 'line.tub.wringer.washer.words' } },
+        { say: 'How did people ride to town? First in a wagon with a horse, next in an early car, and last in a car of today. The rides got faster.', show: { kind: 'civic', show: 'line.wagon.oldcar.car.words' } },
+        { say: 'One place can change as well. First this was an empty field, next there was one small house, then a street of houses, and last a block of tall buildings. Not every town grows this way.', show: { kind: 'civic', show: 'line.field.house.street.tall.words' } },
+        { say: 'Where would this go? Oriol has one more picture, a fire. It came before everything on this line, before the candle, the oil lamp and the electric lamp. It goes at the left end.', show: { kind: 'civic', show: 'line.candle.oil.lamp' } },
+        { say: 'Something that came after everything goes at the right end. Something that came after the letter and before the cell phone goes between the two.', show: { kind: 'civic', show: 'line.note.cell' } },
+        { say: 'Here is a surprise. An old way does not always stop! People still light a candle and write a letter. The line tells when each one came, not when it ended.', show: { kind: 'civic', show: 'then.candle+then.note' } },
+        { say: 'Start at the left, and follow the arrow. The left end is longest ago, and here it is the fire. The candle, the oil lamp and the electric lamp all came after it.', show: { kind: 'civic', show: 'line.fire.candle.oil.lamp.at1' } },
+        { say: 'Your turn, with a grown-up. Draw a line, and put four things you did today on it, first, next, then and last. Which one goes at the left end?', show: { kind: 'civic', show: 'line.gap.gap.gap.gap.words' } },
+      ],
+      keyIdea: 'A timeline goes from longest ago, at the left, to newest, at the right. It shows what came before, what came after and what changed.',
+      example: { kind: 'civic', show: 'line.candle.oil.lamp', caption: 'First a candle, next an oil lamp, and last an electric lamp.', another: ['Think of your own day. Waking up is at the left end of the line, and going to bed is at the right end. Lunch is in between.', { text: 'People sent words with a letter, a phone with a crank, a phone with a dial and a cell phone. The tool changed. The wish to share words did not.', visual: { kind: 'civic', show: 'line.note.crank.dial.cell' } }] },
+    },
+    sources: ['Aligned with TEKS Social Studies (Adopted 2026) 113.2(b)(6)(C) (use sequential terms, including first, next, then, and last, and before and after to place events on a timeline and describe one way life has changed over time).'],
+    generators: ['qwh-line-read', 'qwh-line-gap', 'qwh-line-before', 'qwh-line-change', 'qwh-line-put'],
+  },
+  {
+    // The third: two people can look at one thing and each tell the truth. Kindergarten's My turn, your turn takes turns and says an idea back; this one asks what the
+    // other person sees, finds the part both agree on, and picks the way to settle it. Being hurt is never a thing to disagree about: tell a grown-up.
+    id: 'when-we-disagree',
+    order: 6,
+    title: 'I see it another way',
+    tagline: 'Think differently, and still be kind',
+    requires: ['my-turn-your-turn', 'because-k'],
+    lesson: {
+      pictures: [{ serial: 'P578', alt: 'Two children of about six at a small table, a boy with curly red hair and pale freckled skin and a girl with a long black ponytail and tan skin, looking at two sides of one painted box between them, a sun on his side and a fish on hers', step: 1 }],
+      paragraphs: ['To **disagree** is to think something else. Two people can look at one box, see two pictures, and both be right, because each one sees a different side.', 'So ask before you say no. What do you see from there? Then listen to what the person really says, and not to more than that.', 'When you still disagree, say it kindly and give a reason. I see it another way, because. You do not have to pretend that you agree.', 'Then find the part you both agree on. If you can check, go and look. If you both want one thing, take turns. If somebody is hurt or touched in a way they do not like, that is not a thing to disagree about. Tell a grown-up you trust.'],
+      script: [
+        { say: 'Quillan and Wendeline sit by a painted box. I see a sun, says Quillan. No, it is a fish, says Wendeline. Who is right?', show: { kind: 'civic', show: 'side.sun.fish' } },
+        { say: 'Both of them! The sun is on Quillan\'s side of the box, and the fish is on Wendeline\'s side. Each one tells what is there to see.', show: { kind: 'civic', show: 'side.sun.fish' } },
+        { say: 'Now they turn the box. Quillan sees a tree. What does Wendeline see? Look at her side, not his. She sees a star.', show: { kind: 'civic', show: 'side.tree.star' } },
+        { say: 'Quillan says, I see a boat, but there is a tree on his side. Wendeline says, I see a star, and there it is. This time only Wendeline is right. If he had said tree and she had said boat, then only Quillan would be right.', show: { kind: 'civic', show: 'side.tree.star' } },
+        { say: 'So ask before you say no. What do you see from there? That question can turn a fight into a talk.', show: { kind: 'civic', show: 'chat.ask' } },
+        { say: 'Next, listen to the words. Wendeline says, I like the swings, but they are wet today. What did she really say? The swings are wet today. She never said she does not like them!', show: { kind: 'civic', show: 'chat.swing' } },
+        { say: 'Listen for the reason, too. I want to stop, because my leg hurts. His leg hurts, so he is not mad at you. I do not want soup now, because I just ate. She just ate, so she may like soup very much.', show: { kind: 'civic', show: 'chat.two' } },
+        { say: 'You can listen well and still disagree. To disagree is to think something else, and two friends can do that and stay friends.', show: { kind: 'civic', show: 'chat.two' } },
+        { say: 'Quillan wants to paint the fort blue. Which words disagree kindly? I see it another way. Green would hide it in the grass. Those words are kind, and they give a reason.', show: { kind: 'civic', show: 'chat.fort' } },
+        { say: 'That is a silly idea. Would those words help? No. They can stop the talk, because then Quillan may not want to share an idea again.', show: { kind: 'civic', show: 'chat.stop' } },
+        { say: 'You do not have to pretend, either. If you want green, do not say that blue is the best. Say what you think, and say it kindly.', show: { kind: 'civic', show: 'chat.fort' } },
+        { say: 'Look for the part you both agree on. Quillan wants a cat, because it is soft. Wendeline wants a rabbit, because it is soft. What do they both want? A soft pet! An apple and a peach are different, too, and both are something sweet.', show: { kind: 'civic', show: 'chat.pets' } },
+        { say: 'How can you settle it? Is the gate open or shut? You do not need to argue about that. Go and look!', show: { kind: 'civic', show: 'chat.gate' } },
+        { say: 'They both want the red paint, and there is just one jar. Going to look will not help here. Take turns!', show: { kind: 'civic', show: 'chat.paint' } },
+        { say: 'Somebody pushes you, or touches you in a way you do not like. That is not a thing to disagree about. Tell a grown-up you trust, right away.', show: { kind: 'civic', show: 'chat.tell' } },
+        { say: 'A whole town is full of people who see things another way. They share ideas, they listen, and they work it out. That is how so many people can live in one place.', show: { kind: 'civic', show: 'chat.town' } },
+        { say: 'Ask what the other person sees. Listen to what they really say. Then say what you think, kindly, with a reason.', show: { kind: 'civic', show: 'chat.two' } },
+        { say: 'Your turn, with a grown-up. Sit across from each other, and put a cereal box in the middle. Take turns telling what you see. What is on your side that is not on theirs?', show: { kind: 'civic', show: 'chat.cereal' } },
+      ],
+      keyIdea: 'Two people can see one thing in two ways. Ask, listen, and say what you think kindly, with a reason.',
+      example: { kind: 'civic', show: 'side.sun.fish', caption: 'One box, two sides. Each child tells what is there to see.', another: ['Try it at the window. One person looks out the front, and one looks out the back. They tell about one home, and they tell two different things.', { text: 'Find the part you agree on first. A cat and a rabbit are different, and both are soft.', visual: { kind: 'civic', show: 'chat.pets' } }] },
+    },
+    sources: ['Aligned with TEKS Social Studies (Adopted 2026) 113.2(b)(6)(F) in part (practice civil discourse by listening respectfully to the perspectives of others, taking turns during discussion, and expressing disagreement using respectful language, recognizing that democratic communities depend on people who can share ideas and work through differences; this lesson teaches the listening, the kind words and why a town needs them, and leaves out practicing them with other people, which its last line starts with a grown-up).'],
+    generators: ['qwh-side', 'qwh-both-right', 'qwh-heard', 'qwh-settle', 'qwh-kindly', 'qwh-same'],
+  },
   {
     id: 'signs-around-town',
     order: 7,
@@ -57789,7 +57903,7 @@ const OP4_SCENES = {
 // A vote's token read: its two things, both of one group, and how many votes each got, or null for one no class of ten could have.
 const op4Vote = (t) => { const m = /^([a-z]+)([2-7])\.([a-z]+)([2-7])$/.exec(String(t)); if (!m || !op4Is(OP4_THING, m[1]) || !op4Is(OP4_THING, m[3]) || m[1] === m[3]) return null; const rows = [[m[1], Number(m[2])], [m[3], Number(m[4])]]; const group = Object.keys(OP4_GROUPS).find((g) => OP4_GROUPS[g].includes(m[1]));
   return OP4_GROUPS[group].includes(m[3]) && rows[0][1] !== rows[1][1] && rows[0][1] + rows[1][1] <= 10 ? { group, rows } : null; };
-const op4One = (t) => { if (op4Is(OP4_SCENES, t)) return { w: 100, ...OP4_SCENES[t] }; const v = op4Vote(t); if (!v) return null;
+const op4One = (t) => { if (op4Is(OP4_SCENES, t)) return { w: 100, ...OP4_SCENES[t] }; const line = qwhLineCell(t); if (line) return line; const v = op4Vote(t); if (!v) return null;
   return { w: 130, h: 78, back: 'plain', pieces: v.rows.flatMap(([of, n], r) => [{ what: 'thing', of, at: [20, 21 + 36 * r], s: 0.36 }, ...Array.from({ length: n }, (_, i) => ({ what: 'dot', of, at: [46 + 12 * i, 21 + 36 * r] }))]) }; };
 // A token laid out, one box or up to three side by side, or null for one the screen does not draw.
 export const op4Scene = (token) => { const parts = String(token).split('+'); const cells = parts.map(op4One); if (parts.length > 3 || cells.some((c) => !c)) return null; let x = 0; const out = cells.map((c, i) => { const cell = { ...c, token: parts[i], x }; x += c.w; return cell; }); return { w: x, h: Math.max(...cells.map((c) => c.h)), cells: out }; };
@@ -57801,12 +57915,12 @@ const OP4_NAMED = { us: 'the United States flag', tx: 'the Texas flag', frog: 't
   'hand.heart': 'her hand over her heart', 'hand.lips': 'a finger on her lips', 'hand.up': 'her hand up high', fair: 'three friends with one vote each',
   ...Object.fromEntries([1, 2, 3].flatMap((i) => [[`two${i}`, 'one friend with two votes'], [`none${i}`, 'one friend with no vote']])), ...Object.fromEntries(Object.entries(OP4_THING).map(([k, n]) => [k, `the ${n}`])) };
 const OP4_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
-export const op4Name = (t) => { if (op4Is(OP4_NAMED, t)) return OP4_NAMED[t]; const v = op4Vote(t); return v ? v.rows.map(([k, n]) => `${OP4_NUM[n]} votes for the ${OP4_THING[k]}`).join(' and ') : undefined; };
+export const op4Name = (t) => { if (op4Is(OP4_NAMED, t)) return OP4_NAMED[t]; const v = op4Vote(t); return qwhLine(t) ? qwhLineName(t) : v ? v.rows.map(([k, n]) => `${OP4_NUM[n]} votes for the ${OP4_THING[k]}`).join(' and ') : undefined; };
 export const op4Said = (c) => { const tok = op4Of(c); if (!tok) return null; const xs = tok.split('+').map(op4Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line names a picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const OP4_HEARD = { frog: ['frog'], 'frog.pole': ['frog'], 'bit.stars': ['piece', 'stars'], 'bit.stripes': ['piece', 'stripes'], 'bit.star': ['piece', 'star'], 'bit.frog': ['piece', 'frog'], 'say.us': ['pledge', 'flag'], 'say.tx': ['pledge', 'Texas flag'], quiet: ['quiet time'], sing: ['sing'], 'face.flag': ['facing the flag'], 'face.door': ['facing the door'], 'stand.up': ['standing up'], 'stand.sit': ['sitting down'],
   'hand.heart': ['hand', 'heart'], 'hand.lips': ['finger', 'lips'], 'hand.up': ['hand', 'up'], fair: ['one vote'], two1: ['two votes'], two2: ['two votes'], two3: ['two votes'], none1: ['no vote'], none2: ['no vote'], none3: ['no vote'] };
-export const op4Heard = (t) => { const v = op4Vote(t); return v ? v.rows.map(([k]) => OP4_THING[k]) : op4Is(OP4_HEARD, t) ? OP4_HEARD[t] : [op4Name(t).replace(/^the /, '')]; };
+export const op4Heard = (t) => { const v = op4Vote(t); return qwhLine(t) ? qwhLineHeard(t) : v ? v.rows.map(([k]) => OP4_THING[k]) : op4Is(OP4_HEARD, t) ? OP4_HEARD[t] : [op4Name(t).replace(/^the /, '')]; };
 export const op4Tokens = (v) => { const s = v && typeof v.show === 'string' ? op4Of(`civic:${v.show}`) : null; return s ? s.split('+') : []; };
 
 // The banks. Every reason after a wrong tap says what the tapped one shows or is for, in the lesson's own words, and never names the
@@ -58159,6 +58273,218 @@ Object.assign(GENERATORS, {
   'qwl-sym-stands': (rng) => qwlStands(rng), 'qwl-sym-just': (rng) => qwlJust(rng), 'qwl-sym-clues': (rng) => qwlClues(rng), 'qwl-sym-facts': (rng) => qwlFacts(rng), 'qwl-sym-pick': (rng) => qwlPick(rng),
   'qwl-song-picture': (rng) => qwlSongPicture(rng), 'qwl-song-mean': (rng) => qwlSongMean(rng), 'qwl-song-next': (rng) => qwlSongNext(rng), 'qwl-song-fit': (rng) => qwlSongFit(rng), 'qwl-song-bates': (rng) => qwlBates(rng), 'qwl-song-write': (rng) => qwlWrite(rng),
   'qwl-lone-mean': (rng) => qwlLoneMean(rng), 'qwl-lone-part': (rng) => qwlLonePart(rng), 'qwl-lone-story': (rng) => qwlLoneStory(rng), 'qwl-lone-which': (rng) => qwlLoneWhich(rng), 'qwl-lone-song': (rng) => qwlLoneSong(rng),
+});
+
+// ---- The picture timeline, and grade 1's three lessons on how we know, when it was and how we talk (pass QW, engineer XH, group H).
+// THE PICTURE TIMELINE, for every story lesson: a civic picture named line.a.b.c.d, two to four cards on a line, the one from longest ago at the left, with
+// an arrow to the right and no year anywhere. A card is a key of QWH_CARDS, and gap leaves an empty place. At the end you may add at1 to at4 (a gold
+// ring around that card) and words (First, Next, Then and Last printed under the cards; three cards say First, Next, Last). To give your story a
+// line: draw each of its moments as a civic scene of your own, 100 by 100, and add one row a moment here, key: [its scene, its name, the words a spoken line must say].
+export const QWH_CARDS = {
+  one: ['cake.1', 'a cake with one candle', ['birthday|cake']], two: ['cake.2', 'a cake with two candles', ['birthday|cake']], three: ['cake.3', 'a cake with three candles', ['birthday|cake']], four: ['cake.4', 'a cake with four candles', ['birthday|cake']],
+  fire: ['then.fire', 'a fire', ['fire']], candle: ['then.candle', 'a candle', ['candle']], oil: ['then.oil', 'an oil lamp', ['oil lamp']], lamp: ['then.lamp', 'an electric lamp', ['electric lamp']],
+  note: ['then.note', 'a letter', ['letter']], crank: ['then.crank', 'a phone with a crank', ['crank|phone']], dial: ['then.dial', 'a phone with a dial', ['dial|phone']], cell: ['then.cell', 'a cell phone', ['phone']],
+  tub: ['then.tub', 'a washtub', ['tub']], wringer: ['then.wringer', 'a washer with a crank', ['crank']], washer: ['then.washer', 'a washer that runs by itself', ['washer']],
+  wagon: ['then.wagon', 'a horse and wagon', ['wagon']], oldcar: ['then.oldcar', 'an early car', ['early car']], car: ['then.car', 'a car of today', ['car of today']],
+  field: ['town.field', 'an empty field', ['field']], house: ['town.house', 'one small house', ['house']], street: ['town.street', 'a street of houses', ['street']], tall: ['town.tall', 'a block of tall buildings', ['tall']],
+};
+// A timeline's token read: its cards in order, which one wears the ring, and if the words are printed; null for one that cannot be drawn.
+export const qwhLine = (t) => { const p = String(t).split('.'); if (p[0] !== 'line') return null; const cards = p.slice(1); let at = 0; let words = false; if (cards.at(-1) === 'words') { words = true; cards.pop(); } if (/^at[1-4]$/.test(cards.at(-1) || '')) at = Number(cards.pop()[2]);
+  return cards.length >= 2 && cards.length <= 4 && at <= cards.length && cards.every((c) => c === 'gap' || op4Is(QWH_CARDS, c)) ? { cards, at, words } : null; };
+const qwhLineCell = (t) => { const l = qwhLine(t); return l ? { w: 300, h: l.words ? 112 : 98, back: 'plain', pieces: [{ what: 'scene', draw: 'qwhLine', cards: l.cards, words: l.words, ring: l.at }] } : null; };
+const qwhLineName = (t) => { const l = qwhLine(t); return l ? `a timeline, from the left: ${l.cards.map((c) => (c === 'gap' ? 'an empty place' : QWH_CARDS[c][1])).join(', then ')}${l.at ? `, with a ring around number ${l.at}` : ''}` : undefined; };
+const qwhLineHeard = (t) => { const l = qwhLine(t); return l ? [...new Set(l.cards.filter((c) => c !== 'gap').flatMap((c) => QWH_CARDS[c][2]))] : null; };
+
+// The pictures by themselves: what each is called for a child who listens, and the words a line must say beside it.
+const QWH_FACES = { sun: 'sun', fish: 'fish', star: 'star', tree: 'tree', boat: 'boat' };
+const QWH_WORDS = { ...Object.fromEntries(Object.values(QWH_CARDS).map(([t, n, h]) => [t, [n, h]])),
+  'old.box': ['a box of old things', ['box|old']], 'old.letter': ['the old letter', ['letter']], 'old.boot': ['the worn boot', ['boot']], 'old.newboot': ['a boot made for a play', ['boot']], 'old.book': ['the storybook', ['book|storybook']], 'old.photo': ['an old photograph', ['photograph|back then']], 'old.coat': ['a coat with a patch on the arm', ['coat']], 'old.quilt': ['a quilt made of little pieces', ['quilt']], 'old.toy': ['a toy horse with its paint rubbed off on top', ['horse']], 'old.stub': ['a short candle', ['candle']], 'old.slate': ['a slate', ['slate']], 'old.pail': ['a tin lunch pail', ['pail']],
+  'photo.street': ['a drawing of an old photograph of a street, with a horse and wagon by a store', ['photograph']], 'photo.school': ['a drawing of an old photograph of a school, with a stove and a bucket', ['photograph|school']], 'photo.farm': ['a drawing of an old photograph of a farm, with a tub and a line of shirts', ['photograph']],
+  ...Object.fromEntries(Object.keys(QWH_FACES).flatMap((a) => Object.keys(QWH_FACES).filter((b) => b !== a).map((b) => [`side.${a}.${b}`, [`Quillan and Wendeline by a box, with a ${a} on his side and a ${b} on hers`, [a, b]]]))),
+  'chat.ask': ['a boy asking a girl a question', ['ask']], 'chat.swing': ['a girl talking about a wet swing', ['swing']], 'chat.two': ['two friends talking', ['friend|say|listen']], 'chat.fort': ['two children by a fort made of a box', ['fort|blue|green']], 'chat.stop': ['a boy turning away from a girl', ['stop']], 'chat.pets': ['a cat and a rabbit', ['cat', 'rabbit']], 'chat.gate': ['a garden gate', ['gate']], 'chat.paint': ['two children and one jar of red paint', ['paint']], 'chat.tell': ['a child telling a grown-up', ['grown-up']], 'chat.town': ['many people talking in a town', ['town']], 'chat.cereal': ['a child and a grown-up with a box between them', ['box']],
+};
+const QWH_DRAWN = (t) => { const [g, k] = t.split('.'); return qtcdScene({ cake: 'qwhCake', then: 'qwhThen', town: 'qwhTown', old: 'qwhOld', photo: 'qwhPhoto', side: 'qwhSide', chat: 'qwhChat' }[g], { of: k, on: t.split('.')[2] }, g === 'side' ? 80 : 100); };
+Object.assign(OP4_SCENES, Object.fromEntries(Object.keys(QWH_WORDS).map((t) => [t, QWH_DRAWN(t)]))); Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QWH_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QWH_WORDS).map(([k, [, h]]) => [k, h])));
+
+// One question: o.wrong lists each wrong choice, why it is wrong here, and the words that name it when it is a picture. The key is what the question is about, so
+// a round asks about one thing once while it can.
+const qwhAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.sorted || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qwh ${o.k}`], explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show, ...(o.size ? { size: o.size } : null) } : null, explainVisual: null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name ? qwhCap(name) : c, why }])), alsoRight: [] });
+const qwhCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const qwhEven = (rng, rows, of = (r) => r.a) => { const a = pick(rng, [...new Set(rows.map(of))]); return pick(rng, rows.filter((r) => of(r) === a)); };
+
+// Made back then, or made later? Each thing is told of twice, once made by somebody who was there and once by somebody who looked back.
+const QWH_THEN = [
+  ['notebook', 'A teacher wrote in her notebook every day about her one-room school. Her family still has it.', 'A writer reads an old notebook. Then she writes a new book about a one-room school.'],
+  ['boot', 'Great-Grandpa wore this boot to school. Today it is in a museum.', 'A theater sews a boot for a play about long ago. It looks very old.'],
+  ['letter', 'A girl rode west in a wagon. That night she wrote a letter about it.', 'A man never rode in a wagon. He makes up a story about a girl who did.'],
+  ['train', 'The first train came to town, and somebody took a photograph of it that day.', 'An artist draws how the first train may have looked. She was born long after it came.'],
+  ['quilt', 'Great-Grandma sewed a quilt for her new baby. That baby is Grandma now.', 'A class glues paper squares together to show how an old quilt looked.'],
+  ['horse', 'A father carved a toy horse for his little boy. The boy grew up, and he is a great-grandpa now.', 'A store sells new toy horses. They are painted to look like old ones.'],
+  ['farm', 'A farmer built a barn long ago, and he drew a map of his farm that week.', 'A map maker visits an old farm that is empty now. She draws where the barn used to be.'],
+  ['flood', 'A big flood came long ago. The next morning a newspaper told about it.', 'A schoolbook has a page about a big flood from long ago.'],
+  ['soup', 'When Great-Grandma was young, she wrote down how she made her soup.', 'A cook wonders what people ate long ago. He writes a book about it.'],
+  ['voice', 'A man fought a big fire long ago. That week a machine saved his voice as he told about it.', 'An actor plays a man who fought a big fire long ago. We hear him in a movie.'],
+];
+function qwhThenLater(rng) { const [k, then, later] = pick(rng, QWH_THEN); const was = rng() < 0.5; const T = 'Made back then'; const L = 'Made later'; return qwhAsk(rng, { story: was ? then : later, prompt: 'Was it made back then, or made later?', sorted: [T, L], answer: was ? T : L, k: `made ${k}`,
+  explain: was ? 'Made back then. Somebody who was there made it.' : 'Made later. Somebody looked back at long ago and made it.', wrong: [was ? [L, 'means somebody looked back many years after. Listen for who was there.'] : [T, 'means somebody who was there made it. Listen again for when that was.']] }); }
+
+// What does this old photograph show, and what can it not tell? Every wrong choice is nowhere in the picture, or is plain to see in it.
+const QWH_PHOTO = [
+  { p: 'street', q: 'How could people ride to this store?', a: 'In a wagon', w: [['In a bus', 'is not it. No bus is in the picture.'], ['On a train', 'is not it. There are no tracks in the picture.']], e: 'In a wagon. A horse is pulling one down the street.' },
+  { p: 'street', q: 'What is the street made of?', a: 'Dirt', w: [['Snow', 'would be white and deep. Look at the ground.'], ['Water', 'would need a boat. Look at what the horse stands on.']], e: 'Dirt. The wheels left lines in it.' },
+  { p: 'street', q: 'What animal helped people carry things?', a: 'A horse', w: [['A camel', 'has a hump, and this animal has none.'], ['An elephant', 'has a trunk, and this animal has none.']], e: 'A horse. It pulls the wagon.' },
+  { p: 'street', q: 'What is the porch of the store made of?', a: 'Wood', w: [['Glass', 'is clear, and you cannot see through this porch.'], ['Snow', 'would melt in the sun. Look at the long boards.']], e: 'Wood. You can see the boards.' },
+  { p: 'street', q: 'Which question can this photograph not answer?', a: 'What is the horse\'s name?', w: [['Is there a store?', 'You can see the answer, right behind the wagon.'], ['Is there a wagon?', 'You can see the answer, right behind the horse.']], e: 'What is the horse\'s name? A photograph cannot say a name.' },
+  { p: 'school', q: 'What kept this room warm?', a: 'A stove', w: [['A campfire', 'burns outside, and this is inside a room.'], ['A blanket', 'is not in the picture. Look for something with a pipe.']], e: 'A stove. Its pipe takes the smoke outside.' },
+  { p: 'school', q: 'Where is the drinking water?', a: 'In a bucket', w: [['In a bottle', 'is not it. There is no bottle in the room.'], ['In a sink', 'is not it. There is no sink in the room.']], e: 'In a bucket. A long spoon hangs on it for dipping.' },
+  { p: 'school', q: 'Who shares this room?', a: 'Big and small children', w: [['Only babies', 'is not so. Look at how tall some of them are.'], ['Only grown-ups', 'is not so. Look at the desks.']], e: 'Big and small children. They all learned in one room.' },
+  { p: 'school', q: 'Which question can this photograph not answer?', a: 'What song did they sing?', w: [['Was there a stove?', 'You can see the answer, beside the wall.'], ['Was there a bucket?', 'You can see the answer, on the bench.']], e: 'What song did they sing? A photograph makes no sound.' },
+  { p: 'farm', q: 'How did this woman wash clothes?', a: 'By hand in a tub', w: [['With a machine', 'is not it. Look at what her hands are doing.'], ['In the rain', 'is not it. No rain is falling here.']], e: 'By hand in a tub. She scrubs each one.' },
+  { p: 'farm', q: 'How did the shirts get dry?', a: 'On a line', w: [['On a stove', 'is not it. There is no stove outside.'], ['On a horse', 'is not it. There is no horse here.']], e: 'On a line. The air dried them.' },
+  { p: 'farm', q: 'What work is the boy doing?', a: 'Carrying wood', w: [['Reading a book', 'is not it. Look at what his arms hold.'], ['Milking a cow', 'is not it. There is no cow here.']], e: 'Carrying wood. Children helped with the work.' },
+  { p: 'farm', q: 'Which question can this photograph not answer?', a: 'What did the boy say?', w: [['Did they hang up shirts?', 'You can see the answer, up on the line.'], ['Did the boy help?', 'You can see the answer, in the boy\'s arms.']], e: 'What did the boy say? A photograph makes no sound.' },
+];
+function qwhPhoto(rng) { const r = qwhEven(rng, QWH_PHOTO, (x) => x.p); return qwhAsk(rng, { prompt: r.q, show: `photo.${r.p}`, answer: r.a, wrong: r.w, k: `photo ${r.p}`, explain: r.e }); }
+
+// What does the old thing tell us about the person who used it, and what can it not tell?
+const QWH_CLUES = [
+  { k: 'boot', q: 'What does the hole in this boot tell us?', a: 'Somebody walked a lot', w: [['Nobody ever wore it outside', 'is not so. Walking makes a hole like that.'], ['It is brand new', 'is not so. New boots have no hole.']], e: 'Somebody walked a lot. Walking wore the bottom away.' },
+  { k: 'coat', q: 'What does the patch on this coat tell us?', a: 'Somebody mended it', w: [['Nobody wanted it anymore', 'is not so. People sew a patch on something they want to keep.'], ['It was never torn', 'is not so. A patch covers a torn place.']], e: 'Somebody mended it. Then the coat could be worn again.' },
+  { k: 'quilt', q: 'What do the little pieces in this quilt tell us?', a: 'The family saved old cloth', w: [['It was cut from one big cloth', 'is not so. Look at how the pieces do not match.'], ['It is made of paper', 'is not so. A quilt has to be soft and warm.']], e: 'The family saved old cloth. They used each little piece again.' },
+  { k: 'toy', q: 'What does the rubbed-off paint tell us?', a: 'Somebody played with it a lot', w: [['It sat in a box for many years', 'is not so. A box rubs off no paint.'], ['Somebody painted it today', 'is not so. New paint would cover all of it.']], e: 'Somebody played with it a lot. Little hands rubbed the paint away.' },
+  { k: 'stub', q: 'What does this short candle tell us?', a: 'Somebody burned it for light', w: [['Nobody has ever lit this candle', 'is not so. A candle that is never lit stays tall.'], ['Somebody ate it', 'is not so. A candle is not food.']], e: 'Somebody burned it for light. A candle gets shorter as it burns.' },
+  { k: 'slate', q: 'What did a child do with this at school?', a: 'Wrote on it and wiped it clean', w: [['Wore it on a cold day', 'is not so. It is flat and hard.'], ['Drank water from it', 'is not so. It cannot hold water.']], e: 'Wrote on it and wiped it clean. Then it was ready to use again.' },
+  { k: 'pail', q: 'What did a child do with this tin pail?', a: 'Carried lunch from home', w: [['Rang it for a school bell', 'is not so. It has a lid, and it holds things.'], ['Wrote on it', 'is not so. Children wrote on a slate.']], e: 'Carried lunch from home. The pail was a lunch box.' },
+  { k: 'boot', q: 'What can this boot not tell us?', a: 'What song somebody liked', w: [['How big a foot was', 'is something you can measure on the boot.'], ['If somebody wore it a lot', 'is something the hole tells us.']], e: 'What song somebody liked. A boot has no words and no sound.' },
+  { k: 'coat', q: 'What can this coat not tell us?', a: 'What somebody ate that day', w: [['If it was ever mended', 'is something the patch tells us.'], ['How long both of its arms are', 'is something you can measure on the coat.']], e: 'What somebody ate that day. You would need another clue for that.' },
+  { k: 'toy', q: 'What can this toy horse not tell us?', a: 'What its owner called it', w: [['What color it was painted', 'is something you can still see on its legs.'], ['If somebody played with it', 'is something the rubbed paint tells us.']], e: 'What its owner called it. A toy cannot say its name.' },
+  { k: 'quilt', q: 'What can this quilt not tell us?', a: 'What story they told at bedtime', w: [['What colors the cloth was', 'is something you can see on the quilt.'], ['If it was made of many pieces', 'is something you can see on the quilt.']], e: 'What story they told at bedtime. A quilt has no words.' },
+];
+function qwhClue(rng) { const r = qwhEven(rng, QWH_CLUES, (x) => x.k); return qwhAsk(rng, { prompt: r.q, show: `old.${r.k}`, answer: r.a, wrong: r.w, k: `clue ${r.k}`, explain: r.e }); }
+
+// Which source can answer this question? Four sources, and each question is one that only one of the three on the screen can answer.
+const QWH_SOURCES = { photo: ['photo.street', 'the photograph of the street', 'shows a street, and it has no words and nothing to measure.'], letter: ['old.letter', 'the letter about the lost cow', 'has words about one lost cow, and that is all.'], boot: ['old.boot', 'the worn boot', 'can tell about a foot and about walking, and that is all.'], book: ['old.book', 'the storybook', 'was made later, and it does not have that in it.'] };
+const QWH_NEEDS = [
+  { a: 'photo', q: 'How did the street look back then?', no: 'book', e: 'It shows the street as it was that day.' }, { a: 'photo', q: 'Was there a porch on the store back then?', no: 'book', e: 'You can see the porch in it.' }, { a: 'photo', q: 'What pulled the wagon down the street that day?', no: 'book', e: 'You can see the horse in it.' }, { a: 'photo', q: 'Was the street made of dirt back then?', no: 'book', e: 'You can see the ground in it.' },
+  { a: 'letter', q: 'What happened to Great-Grandma\'s lost cow?', e: 'She wrote about the cow herself.' }, { a: 'letter', q: 'What words did Great-Grandma write when she was a girl?', e: 'Her own words are in it.' }, { a: 'letter', q: 'How did Great-Grandma feel when her cow was gone?', e: 'She could write down how she felt.' }, { a: 'letter', q: 'Who helped Great-Grandma look for her cow?', e: 'It tells about the day the cow was lost.' },
+  { a: 'boot', q: 'How big was Great-Grandma\'s foot?', e: 'You can measure it.' }, { a: 'boot', q: 'Did Great-Grandma\'s shoes wear out from walking?', e: 'The hole in the bottom tells you.' }, { a: 'boot', q: 'What did it feel like to lace up a shoe back then?', e: 'You can hold it and try the laces.' },
+  { a: 'book', q: 'Which one was made later, by somebody who looked back?', e: 'Somebody wrote it long after those days.' }, { a: 'book', q: 'Which one tells a whole story about long ago, from start to end?', e: 'It has many pages, and it tells the whole story.' }, { a: 'book', q: 'Which one was never there, back then?', e: 'It was made after those days were over.' },
+];
+function qwhWhich(rng) { const r = qwhEven(rng, QWH_NEEDS); const T = (k) => `civic:${QWH_SOURCES[k][0]}`; const own = r.a === 'book'; const two = shuffle(rng, Object.keys(QWH_SOURCES).filter((k) => k !== r.a && k !== r.no)).slice(0, 2); const early = { photo: 'was taken back then, on that very day.', letter: 'was written back then, and it is about one cow.', boot: 'was worn back then, and it has no words.' };
+  return qwhAsk(rng, { story: own ? null : 'Pick a source for this question.', prompt: r.q, answer: T(r.a), k: `source ${r.a}`, explain: `${qwhCap(QWH_SOURCES[r.a][1])}. ${r.e}`, wrong: two.map((k) => [T(k), own ? early[k] : QWH_SOURCES[k][2], QWH_SOURCES[k][1]]) }); }
+
+// How does she know? A claim about the past and three things you can see: only one of them is about the claim, though every one is really there.
+const QWH_KNOW = [
+  { p: 'school', c: 'The room was warm in winter.', a: 'I can see a stove', w: ['bucket', 'teacher'] }, { p: 'school', c: 'There was no sink in the room.', a: 'I can see a water bucket', w: ['desks', 'stove'] }, { p: 'school', c: 'Children of many ages learned together.', a: 'I can see big and small children', w: ['stove', 'bucket'] }, { p: 'school', c: 'Somebody was there to teach them.', a: 'I can see a teacher', w: ['stove', 'bucket'] },
+  { p: 'street', c: 'People there used horses for their work.', a: 'I can see a horse and wagon', w: ['porch', 'dirt'] }, { p: 'street', c: 'People there could buy things.', a: 'I can see a store', w: ['dirt', 'dog'] }, { p: 'street', c: 'The street got muddy when it rained.', a: 'I can see a dirt street', w: ['porch', 'dog'] },
+  { p: 'farm', c: 'Washing clothes was hard work.', a: 'I can see her scrub in a tub', w: ['hens', 'house'] }, { p: 'farm', c: 'Children helped at home.', a: 'I can see a boy with wood', w: ['shirts', 'hens'] }, { p: 'farm', c: 'The family kept birds.', a: 'I can see hens', w: ['shirts', 'house'] }, { p: 'farm', c: 'The sun and the wind dried their clothes.', a: 'I can see shirts on a line', w: ['hens', 'house'] },
+];
+const QWH_SEEN = { stove: ['I can see a stove', 'is about keeping warm.'], bucket: ['I can see a water bucket', 'is about water to drink.'], teacher: ['I can see a teacher', 'is about who taught them.'], desks: ['I can see desks', 'is about where the children sit.'], porch: ['I can see a porch', 'is about how the store is built.'], dirt: ['I can see a dirt street', 'is about the ground.'], dog: ['I can see a dog', 'is about a pet.'], hens: ['I can see hens', 'is about their birds.'], house: ['I can see a house', 'is about where they live.'], shirts: ['I can see shirts on a line', 'is about how clothes got dry.'] };
+function qwhKnow(rng) { const r = qwhEven(rng, QWH_KNOW, (x) => x.p); return qwhAsk(rng, { story: `Nahla says, ${r.c.charAt(0).toLowerCase()}${r.c.slice(1)}`, prompt: 'How does she know?', show: `photo.${r.p}`, answer: r.a, k: `photo ${r.p}`, explain: `${r.a}. That is the part of the photograph that tells her.`, wrong: r.w.map((k) => [QWH_SEEN[k][0], `${QWH_SEEN[k][1].replace(/\.$/, '')}, not about this.`]) }); }
+
+// The lines the second lesson is about, each in its true order, and what changed and what stayed the same along it.
+const QWH_SETS = {
+  light: { on: ['fire', 'candle', 'oil', 'lamp'], changed: 'What people used for light', same: 'People needed light at night', not: ['The night went away', 'is not so. It still gets dark every night.'], off: ['People stopped needing light', 'is not so. We still turn on a light at night.'], say: 'The fire, the candle and both lamps did one job.' },
+  talk: { on: ['note', 'crank', 'dial', 'cell'], changed: 'How people sent words far away', same: 'People wanted to share words', not: ['Friends all moved next door', 'is not so. Many friends still live far away.'], off: ['People stopped talking', 'is not so. People talk on the newest one every day.'], say: 'The letter and all the phones did one job.' },
+  cake: { on: ['one', 'two', 'three', 'four'], changed: 'How old Oriol was', same: 'He had a cake each time', not: ['Oriol became a baby again', 'is not so. Everybody grows older, never younger.'], off: ['He had fewer candles each time', 'is not so. Count them from the left end.'], say: 'One more candle was on the cake each year.' },
+  town: { on: ['field', 'house', 'street', 'tall'], changed: 'How many people could live there', same: 'It was one place all along', not: ['The town went back to a field', 'is not so. Look at what is at the right end.'], off: ['The houses got smaller', 'is not so. Look at how high the last ones are.'], say: 'More homes were built on the same land.' },
+  wash: { on: ['tub', 'wringer', 'washer'], changed: 'How people washed clothes', same: 'Clothes got dirty', not: ['Clothes stopped getting dirty', 'is not so. We still wash them.'], off: ['The washing got harder', 'is not so. The newest one runs by itself.'], say: 'The tub and both washers did one job.' },
+  ride: { on: ['wagon', 'oldcar', 'car'], changed: 'How people rode to town', same: 'People wanted to get to town', not: ['People stopped going to town', 'is not so. Many people go there every day.'], off: ['The rides got slower', 'is not so. A car of today is faster than a horse.'], say: 'The wagon and both cars did one job.' },
+};
+const qwhName = (c) => QWH_CARDS[c][1]; const qwhThe = (c) => qwhName(c).replace(/^an? /, 'the ').replace(/^one /, 'the '); const qwhTile = (c) => `civic:${QWH_CARDS[c][0]}`; const qwhOn = (cs) => `line.${cs.join('.')}`;
+// Read the line: what is first, last, right after or right before.
+function qwhRead(rng) { const k = pick(rng, Object.keys(QWH_SETS)); const on = QWH_SETS[k].on; const how = pick(rng, ['first', 'last', 'after', 'after', 'before', 'before']); const n = on.length; const i = how === 'first' ? 0 : how === 'last' ? n - 1 : how === 'after' ? 1 + Math.floor(rng() * (n - 1)) : Math.floor(rng() * (n - 1)); const a = on[i]; const by = how === 'after' ? on[i - 1] : how === 'before' ? on[i + 1] : null;
+  const others = on.filter((c) => c !== a); const near = by ? [by, ...shuffle(rng, others.filter((c) => c !== by))] : shuffle(rng, others); const q = how === 'first' ? 'What came first?' : how === 'last' ? 'What came last?' : `What came right ${how} ${qwhThe(by)}?`;
+  const why = (c) => { const j = on.indexOf(c); if (c === by) return 'is the one the question starts from. Go one step from it.'; if (how === 'first') return 'has something to its left, so it did not come first.'; if (how === 'last') return 'has something to its right, so it did not come last.'; const from = on.indexOf(by); return how === 'after' ? (j < from ? `came before ${qwhThe(by)}, not after.` : `is more than one step after ${qwhThe(by)}.`) : j > from ? `came after ${qwhThe(by)}, not before.` : `is more than one step before ${qwhThe(by)}.`; };
+  return qwhAsk(rng, { prompt: q, show: qwhOn(on), answer: qwhTile(a), k: `line ${k}`, explain: `${qwhCap(qwhName(a))}. ${how === 'first' ? 'It is at the left end, the one from longest ago.' : how === 'last' ? 'It is at the right end, the newest one on this line.' : `It is one step to the ${how === 'after' ? 'right' : 'left'}.`}`, wrong: near.slice(0, 2).map((c) => [qwhTile(c), why(c), qwhName(c)]) }); }
+// Fill the gap: the picture that is missing, one that belongs further along or further back, and one that is on the line already.
+const QWH_GAPS = Object.entries(QWH_SETS).filter(([, s]) => s.on.length === 4).flatMap(([k, { on: [a, b, c, d] }]) => [[k, ['gap', b, c], a, d, 'late', b], [k, [a, 'gap', c], b, d, 'late', a], [k, [b, 'gap', d], c, a, 'early', d], [k, [b, c, 'gap'], d, a, 'early', c]]);
+function qwhGap(rng) { const [k, on, a, x, when, seen] = pick(rng, QWH_GAPS); const i = on.indexOf('gap'); const next = on[when === 'late' ? i + 1 : i - 1];
+  return qwhAsk(rng, { prompt: 'Which picture goes in the gap?', show: qwhOn(on), answer: qwhTile(a), k: `line ${k}`, explain: `${qwhCap(qwhName(a))}. It came ${i > 0 ? `after ${qwhThe(on[i - 1])}` : ''}${i > 0 && i < 2 ? ' and ' : ''}${i < 2 ? `before ${qwhThe(on[i + 1])}` : ''}.`, wrong: [[qwhTile(x), `came ${when === 'late' ? 'after' : 'before'} ${qwhThe(next)}, so it does not fit there.`, qwhName(x)], [qwhTile(seen), 'is on the line already.', qwhName(seen)]] }); }
+// Before, or after? Two of the line's pictures by name, either one asked about.
+function qwhBefore(rng) { const k = pick(rng, Object.keys(QWH_SETS)); const on = QWH_SETS[k].on; const [i, j] = shuffle(rng, on.map((_, n) => n)).slice(0, 2); const yes = i < j; const B = 'Before'; const A = 'After'; const [x, y] = [qwhThe(on[i]), qwhThe(on[j])];
+  return qwhAsk(rng, { prompt: `Did ${x} come before ${y}, or after it?`, show: qwhOn(on), sorted: [B, A], answer: yes ? B : A, k: `line ${k}`, explain: `${yes ? B : A}. ${qwhCap(x)} is closer to the ${yes ? 'left' : 'right'} end of the line.`, wrong: [yes ? [A, `would put ${x} closer to the right end.`] : [B, `would put ${x} closer to the left end.`]] }); }
+// What changed along the line, and what stayed the same all along it.
+function qwhChange(rng) { const k = pick(rng, Object.keys(QWH_SETS)); const s = QWH_SETS[k]; const ch = rng() < 0.5; const ends = rng() < 0.5; const on = ends ? [s.on[0], s.on.at(-1)] : s.on;
+  return qwhAsk(rng, { prompt: ch ? 'What changed along this line?' : 'What stayed the same along this line?', show: qwhOn(on), answer: ch ? s.changed : s.same, k: `line ${k}`, explain: `${ch ? s.changed : s.same}. ${s.say}`, wrong: [ch ? [s.same, 'is true at both ends, so it did not change.'] : [s.changed, 'is different at the two ends of the line.'], pick(rng, [s.not, s.off])] }); }
+// Where does one more picture go? At the left end, between two, or at the right end, from what the story says came before and after.
+const QWH_PLACES = ['At the left end', 'Between the two', 'At the right end'];
+const QWH_PUTS = Object.entries(QWH_SETS).flatMap(([k, { on }]) => on.flatMap((c, i) => { const rest = on.filter((x) => x !== c); const pairs = rest.flatMap((x, a) => rest.slice(a + 1).map((y) => [x, y])); return pairs.map(([x, y]) => { const [p, q] = [on.indexOf(x), on.indexOf(y)]; return { k, c, x, y, a: i < p ? 0 : i > q ? 2 : 1 }; }); }));
+function qwhPut(rng) { const r = qwhEven(rng, QWH_PUTS); const [x, y] = [qwhThe(r.x), qwhThe(r.y)]; const told = r.a === 0 ? `It came before ${x}.` : r.a === 2 ? `It came after ${y}.` : `It came after ${x} and before ${y}.`; const P = QWH_PLACES;
+  const why = (i) => (i === 0 ? `is for what came before ${x}.` : i === 2 ? `is for what came after ${y}.` : 'is for what came after the left one and before the right one.');
+  return qwhAsk(rng, { story: `Oriol has one more picture, ${qwhName(r.c)}. ${told}`, prompt: 'Where does it go on this line?', show: qwhOn([r.x, r.y]), sorted: [...P], answer: P[r.a], k: `line ${r.k}`, explain: `${P[r.a]}. ${told}`, wrong: [0, 1, 2].filter((i) => i !== r.a).map((i) => [P[i], why(i)]) }); }
+
+// One box, two sides. What does the other child see, and who is telling what is there?
+const QWH_FACE = Object.keys(QWH_FACES);
+function qwhSide(rng) { const [l, r, x] = shuffle(rng, QWH_FACE).slice(0, 3); const his = rng() < 0.5; const [who, a, o, other] = his ? ['Quillan', l, r, 'Wendeline'] : ['Wendeline', r, l, 'Quillan'];
+  return qwhAsk(rng, { prompt: `What does ${who} see on the box?`, show: `side.${l}.${r}`, size: 160, answer: `icon:${a}`, k: `box ${a}`, explain: `A ${a}. It is on ${who}'s side of the box.`, wrong: [[`icon:${o}`, `is on ${other}'s side of the box.`, `the ${o}`], [`icon:${x}`, 'is not on this box.', `the ${x}`]] }); }
+function qwhBoth(rng) { const [l, r, x] = shuffle(rng, QWH_FACE).slice(0, 3); const w = pick(rng, ['both', 'he', 'she']); const slip = rng() < 0.5; const hs = w === 'she' ? (slip ? r : x) : l; const ss = w === 'he' ? (slip ? l : x) : r; const B = 'Both of them'; const H = 'Only Quillan'; const S = 'Only Wendeline'; const A = { both: B, he: H, she: S }[w];
+  const why = { [B]: 'would need each picture to be on the side of the child who named it.', [H]: w === 'both' ? 'leaves out Wendeline. Look at her side, too.' : `is not so. He said ${hs}, and that is not on his side.`, [S]: w === 'both' ? 'leaves out Quillan. Look at his side, too.' : `is not so. She said ${ss}, and that is not on her side.` };
+  return qwhAsk(rng, { story: `Quillan says, I see a ${hs}. Wendeline says, I see a ${ss}.`, prompt: 'Who tells what is on their side of the box?', show: `side.${l}.${r}`, sorted: [B, H, S], answer: A, k: `box ${l} ${r}`, explain: `${A}. ${w === 'both' ? `The ${l} is on his side, and the ${r} is on her side.` : `The ${w === 'he' ? `${l} is on his` : `${r} is on her`} side of the box.`}`, wrong: [B, H, S].filter((c) => c !== A).map((c) => [c, why[c]]) }); }
+
+// What did she really say? One choice says it back, one says more than she said, and one says something else.
+const QWH_HEARD = [
+  { k: 'swing', s: 'Wendeline says, I like the swings, but they are wet today.', a: 'The swings are wet today', w: [['Swings are no fun', 'is more than she said. She likes them.'], ['The slide is wet today', 'is about a slide, and she never named one.']] },
+  { k: 'song', s: 'Quillan says, that song is good, but it is very long.', a: 'The song is very long', w: [['The song is bad', 'is not what he said. He called it good.'], ['The song is too loud', 'is about how loud it is, and he never said that.']] },
+  { k: 'soup', s: 'Wendeline says, I do not want soup now, because I just ate.', a: 'She just ate', w: [['She never eats soup', 'is more than she said. She only told about now.'], ['The soup is cold', 'is about how the soup feels, and she never said that.']] },
+  { k: 'chess', s: 'Quillan says, I can play after I feed the fish.', a: 'He will play after he feeds the fish', w: [['He does not want to play', 'is not what he said. Listen for the word after.'], ['He will play before he feeds the fish', 'mixes up the order. Listen for the word after.']] },
+  { k: 'fort', s: 'Wendeline says, some of the blocks are too heavy for me.', a: 'Some blocks are too heavy for her', w: [['All the blocks are too heavy', 'is more than she said. Listen for the word some.'], ['She wants to go home', 'is something she never said.']] },
+  { k: 'dog', s: 'Quillan says, I like your dog, and I am scared when he jumps.', a: 'He is scared when the dog jumps', w: [['He does not like the dog', 'is not what he said. He said the opposite.'], ['The dog is asleep', 'cannot be it. This dog is jumping.']] },
+  { k: 'bus', s: 'Wendeline says, let us sit in front, because I feel sick in back.', a: 'She feels sick in back', w: [['She does not like the bus', 'is more than she said. She only told about one part.'], ['She wants to sit alone', 'is not what she said. She said let us.']] },
+  { k: 'book', s: 'Quillan says, I read that book two times, so I want a new one.', a: 'He read that book two times', w: [['He does not like to read', 'cannot be it. He is asking for a book.'], ['He never read that book', 'is the opposite of what he said.']] },
+  { k: 'kite', s: 'Wendeline says, the kite can go up when there is more wind.', a: 'The kite needs more wind', w: [['The kite is broken', 'is something she never said.'], ['It is too windy for the kite', 'is the opposite of what she said.']] },
+  { k: 'tag', s: 'Quillan says, I want to stop, because my leg hurts.', a: 'His leg hurts', w: [['He is mad at you', 'is something he never said. Listen for his reason.'], ['He wants to run some more', 'is the opposite of what he said.']] },
+];
+function qwhHeard(rng) { const r = pick(rng, QWH_HEARD); const she = r.s.startsWith('Wendeline'); return qwhAsk(rng, { story: r.s, prompt: `What did ${she ? 'she' : 'he'} really say?`, answer: r.a, k: `heard ${r.k}`, explain: `${r.a}. That is what ${she ? 'she' : 'he'} said, and no more.`, wrong: r.w }); }
+
+// How can they settle it? Something you can check, one thing two people want, or somebody who is hurt.
+const QWH_WAYS = ['Go and look', 'Take turns', 'Tell a grown-up'];
+const QWH_SETTLE = [
+  { a: 0, k: 'gate', s: 'Quillan says the gate is open. Wendeline says it is shut.' }, { a: 0, k: 'eggs', s: 'Wendeline says there are six crayons in the box. Quillan says there are five.' }, { a: 0, k: 'rain', s: 'Quillan says it is raining. Wendeline says the rain has stopped.' }, { a: 0, k: 'cat', s: 'Wendeline says the cat is asleep on the bed. Quillan says it is awake.' }, { a: 0, k: 'jar', s: 'Quillan says the cookie jar is empty. Wendeline says one cookie is left.' },
+  { a: 1, k: 'paint', s: 'There is one jar of red paint. Quillan and Wendeline both want it.' }, { a: 1, k: 'swing', s: 'There is one swing. Two friends want to swing.' }, { a: 1, k: 'game', s: 'Quillan wants to play tag, and Wendeline wants to play ball. They have time for both.' }, { a: 1, k: 'seat', s: 'Both of them want the seat by the window. The ride there is long, and so is the ride back.' }, { a: 1, k: 'drum', s: 'The class has one big drum. Two children want to play it.' },
+  { a: 2, k: 'push', s: 'A child keeps pushing Wendeline, and it hurts.' }, { a: 2, k: 'touch', s: 'Somebody touches Quillan in a way he does not like. He said stop.' }, { a: 2, k: 'bite', s: 'A little boy bites Quillan on the arm.' }, { a: 2, k: 'scare', s: 'An older child scares Wendeline every day on the way to class.' }, { a: 2, k: 'rock', s: 'Somebody throws rocks at the children by the fence.' },
+];
+function qwhSettle(rng) { const r = qwhEven(rng, QWH_SETTLE); const W = QWH_WAYS;
+  const say = { 0: ['', 'is for one thing two people want. This is a thing you can check.', 'is for when somebody is hurt or scared. You can check this one.'], 1: ['would not help. Both of them can see it already.', '', 'is for when somebody is hurt or scared. These two can share it.'], 2: ['will not make it stop. Somebody is hurt or scared.', 'is for sharing. Being hurt is not a thing to share.', ''] }[r.a];
+  const e = ['You can check, so nobody has to argue.', 'Each one gets a time with it.', 'A grown-up you trust can help make it stop.'][r.a];
+  return qwhAsk(rng, { story: r.s, prompt: 'What can they do?', sorted: [...W], answer: W[r.a], k: `settle ${r.k}`, explain: `${W[r.a]}. ${e}`, wrong: [0, 1, 2].filter((i) => i !== r.a).map((i) => [W[i], say[i]]) }); }
+
+// Which words disagree kindly? One choice disagrees with a reason, one can stop the talk, and one only pretends to agree.
+const QWH_KIND = [
+  { k: 'fort', s: 'Quillan says, let us paint the fort blue. Wendeline would pick green.', a: 'Green would hide it in the grass', rude: 'What a silly color', nod: 'Blue is the best color of all' },
+  { k: 'lunch', s: 'Wendeline wants to eat outside. Quillan is cold.', a: 'It is warmer for me inside', rude: 'You always pick wrong', nod: 'Outside is just right for me' },
+  { k: 'team', s: 'Quillan names the team the Bees. Wendeline would pick the Owls.', a: 'I would pick the Owls, since we are quiet', rude: 'Nobody wants your name for our team', nod: 'The Bees is my favorite name in the whole world' },
+  { k: 'pet', s: 'Wendeline says a class pet should be a dog. Quillan thinks of the noise.', a: 'I think a fish is better, because it is quiet', rude: 'That is a bad idea, and you know it is', nod: 'A dog is the pet I want the most' },
+  { k: 'book', s: 'Quillan says the book was funny. Wendeline thought it was sad.', a: 'I felt sad when the bird flew away', rude: 'You did not even listen to the book', nod: 'Yes, I laughed the whole time, too' },
+  { k: 'path', s: 'Wendeline wants to take the long path. Quillan is tired.', a: 'The short path is better for my tired legs', rude: 'Stop picking the path, you are too slow', nod: 'I love the long path the most right now' },
+  { k: 'clay', s: 'Quillan says to make a clay whale. Wendeline would make a nest.', a: 'We could make a nest and put eggs in it', rude: 'I will not work with you if you make that', nod: 'Yes, a whale is what I wanted to make' },
+  { k: 'light', s: 'Wendeline wants the lights off. Quillan is drawing.', a: 'I need some light to see my drawing', rude: 'Go away and leave the lights alone', nod: 'The dark is just fine for my drawing' },
+  { k: 'game', s: 'Quillan says the game is too easy. Wendeline likes it.', a: 'I like it, because I can win sometimes', rude: 'Then go and play all by yourself', nod: 'Yes, it is much too easy for me' },
+  { k: 'soup', s: 'Wendeline says the soup needs salt. Quillan thinks it has enough.', a: 'It tastes salty enough to me', rude: 'You do not know about soup', nod: 'Yes, it needs a lot of salt' },
+];
+function qwhKind(rng) { const r = pick(rng, QWH_KIND); const she = /Wendeline (?:would|thought|likes)/.test(r.s); const who = she ? 'Wendeline' : 'Quillan'; return qwhAsk(rng, { story: r.s, prompt: `${who} sees it another way. Which words disagree kindly?`, answer: r.a, k: `kindly ${r.k}`, explain: `${r.a}. Those words are kind, and they tell what ${who} thinks.`,
+  wrong: [[r.rude, 'can hurt, and it can stop the talk.'], [r.nod, `is only pretending. ${who} does not think that.`]] }); }
+
+// What do they both want? Two different wishes with one part the same; the other choices belong to only one of them.
+const QWH_SAME = [
+  { k: 'pet', s: 'Quillan wants a cat, because it is soft and it purrs. Wendeline wants a rabbit, because it is soft and it hops.', a: 'A soft pet', q: 'A pet that purrs', w: 'A pet that hops' },
+  { k: 'park', s: 'Quillan wants to go outside and run on the grass. Wendeline wants to go outside and dig in the garden.', a: 'To go outside', q: 'To run on the grass', w: 'To dig in the garden' },
+  { k: 'snack', s: 'Quillan wants a crunchy, sweet apple. Wendeline wants a soft, sweet peach.', a: 'Something sweet', q: 'Something crunchy', w: 'Something soft' },
+  { k: 'song', s: 'Quillan wants a fast song about trains. Wendeline wants a slow song about trains.', a: 'A song about trains', q: 'A song that goes fast', w: 'A song that goes slow' },
+  { k: 'story', s: 'Quillan wants a funny book about a bear. Wendeline wants a true book about a bear.', a: 'A book about a bear', q: 'A book that is funny', w: 'A book that is true' },
+  { k: 'game', s: 'Quillan wants to play a ball game with everybody. Wendeline wants to play a word game with everybody.', a: 'A game with everybody', q: 'A game with a ball', w: 'A game with words' },
+  { k: 'fort', s: 'Quillan wants a tall fort with a door. Wendeline wants a wide fort with a door.', a: 'A fort with a door', q: 'A fort that is tall', w: 'A fort that is wide' },
+  { k: 'hat', s: 'Quillan wants to make a red paper hat. Wendeline wants to make a yellow paper crown.', a: 'To make something from paper', q: 'To make something red', w: 'To make something yellow' },
+  { k: 'card', s: 'Quillan wants to thank the cook with a card. Wendeline wants to thank the cook with a song.', a: 'To thank the cook', q: 'To make the cook a card', w: 'To sing the cook a song' },
+  { k: 'trip', s: 'Quillan wants to see fish at the pond. Wendeline wants to see ducks at the pond.', a: 'To go to the pond', q: 'To look at some fish', w: 'To look at some ducks' },
+];
+function qwhSame(rng) { const r = pick(rng, QWH_SAME); return qwhAsk(rng, { story: r.s, prompt: 'What do they both want?', answer: r.a, k: `same ${r.k}`, explain: `${r.a}. Start the talk with the part they both agree on.`, wrong: [[r.q, 'is something only Quillan told about.'], [r.w, 'is something only Wendeline told about.']] }); }
+
+Object.assign(GENERATORS, {
+  'qwh-then-later': (rng) => qwhThenLater(rng), 'qwh-photo': (rng) => qwhPhoto(rng), 'qwh-clue': (rng) => qwhClue(rng), 'qwh-which-source': (rng) => qwhWhich(rng), 'qwh-how-know': (rng) => qwhKnow(rng),
+  'qwh-line-read': (rng) => qwhRead(rng), 'qwh-line-gap': (rng) => qwhGap(rng), 'qwh-line-before': (rng) => qwhBefore(rng), 'qwh-line-change': (rng) => qwhChange(rng), 'qwh-line-put': (rng) => qwhPut(rng),
+  'qwh-side': (rng) => qwhSide(rng), 'qwh-both-right': (rng) => qwhBoth(rng), 'qwh-heard': (rng) => qwhHeard(rng), 'qwh-settle': (rng) => qwhSettle(rng), 'qwh-kindly': (rng) => qwhKind(rng), 'qwh-same': (rng) => qwhSame(rng),
 });
 
 // ---- Our two flags and what they stand for.

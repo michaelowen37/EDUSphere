@@ -1401,8 +1401,8 @@ Reviewed to the full standard so far: 285 of 2151 items; first pass only (accura
 |  | House (`dots-house`) | dots | numbers-1 |
 |  | Big Maze (`maze-big`) | maze | music-1 |
 |  | Long Ago Pairs (`pairs-history-k`) | pairs | history-k |
-|  | Healthy Pairs (`pairs-health-1`) | pairs | health-1 |
 |  | Walk It Again (`walk-tech-1`) | walk | tech-1 |
+|  | Healthy Pairs (`pairs-health-1`) | pairs | health-1 |
 |  | Spot the Design (`spot-arts-1`) | spot | arts-1 |
 |  | Symbol Pairs (`pairs-history-1`) | pairs | history-1 |
 |  | Story Place Puzzle (`jigsaw-stories-k`) | jigsaw | stories-k |

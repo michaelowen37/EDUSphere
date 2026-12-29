@@ -2364,6 +2364,7 @@ export const GAMES = [
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
+  { id: 'pairs-history-k', kind: 'pairs', title: 'Long Ago Pairs', pairs: 3, pics: 'longago', young: true, minGrade: 'K' },   // Stories from long ago (pass QX, engineer YA): a pot and the same pot black from the fire are not a pair
   { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1' },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
   { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
@@ -3242,6 +3243,7 @@ export const DEMO_ROUNDS = {
   'buckets-writing-1': 504,
   'order-stories-1': 504,
   'pairs-writing-k': 500,
+  'pairs-history-k': 500,
   'pairs-history-1': 500,
   'path-circles': 500,
   'dots-house': 500,
@@ -3696,6 +3698,12 @@ export const PAIR_PICS = {
   symbols: {
     pics: ['civic:sym.bell', 'civic:sym.statue', 'civic:sym.eagle', 'civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:song.grain', 'civic:song.mountains', 'civic:song.sea', 'civic:song.skies'],
     almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx'], ['civic:song.grain', 'civic:song.sea']],
+  },
+  // Long Ago Pairs (pass QX, engineer YA), the game of Stories from long ago: pictures its lessons' lines draw. Two of every board are easy to mix up: a longhouse and
+  // a house of clay, a pot and the same pot black from the fire, or a hide and a shoe made of hide.
+  longago: {
+    pics: ['civic:first.long', 'civic:first.daub', 'civic:plains.tipi', 'civic:first.pot', 'civic:first.soot', 'civic:first.point', 'civic:plains.hide', 'civic:first.shoe', 'civic:mis.corn', 'civic:tale.owl', 'civic:tale.beetle', 'civic:tale.coyote'],
+    almost: [['civic:first.long', 'civic:first.daub'], ['civic:first.pot', 'civic:first.soot'], ['civic:plains.hide', 'civic:first.shoe']],
   },
 };
 export function pairPicsBoard(set, round, pairs = 3) {
@@ -29346,7 +29354,7 @@ function KINDER_CIVICS_MODULES() { return [
 function HISTORYK_MODULES() {
   const HISTORYK_ORDER = ['homes-from-the-land', 'hunted-and-traded', 'stories-first-peoples-tell', 'columbus-crosses-the-ocean', 'a-shipwreck-in-texas', 'looking-for-gold', 'the-pilgrims-sail', 'help-in-a-new-place', 'rules-written-down', 'george-washington',
     'look-at-his-portrait', 'betsy-ross-and-the-flag', 'songs-we-stand-for', 'a-priest-on-the-road', 'people-who-shaped-us', 'they-saw-a-need', 'a-wagon-that-cooks', 'she-flew', 'women-who-served'];
-  const GROUPS = [HISTORYK_FIRST_MODULES];
+  const GROUPS = [HISTORYK_FIRST_MODULES, HISTORYK_PEOPLES_MODULES];
   const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HISTORYK_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HISTORYK_ORDER`);
   return built.sort((a, b) => HISTORYK_ORDER.indexOf(a.id) - HISTORYK_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
 }
@@ -29465,6 +29473,120 @@ function HISTORYK_FIRST_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.11B in part (retell the story about Tejano leader José Antonio Navarro that describes how he welcomed settlers to present day San Antonio, Texas; this lesson teaches the story, and leaves out hearing the child retell it), K.11C in part (retell the story about Sam Houston that describes his leadership role in Texas independence from Mexico, including his role as a general; this lesson teaches the story, and leaves out hearing the child retell it) and 1.9A in part (retell the story of Stephen F. Austin as the "Father of Texas," including how he helped people settle and build communities in Texas; this lesson teaches how he helped about three hundred families settle, build farms and towns, and why he is called the Father of Texas, and leaves out hearing the child retell it), and NCSS Theme II (Time, Continuity, and Change).'],
     generators: ['ck-tex-who', 'ck-tex-work', 'ck-tex-when', 'ck-tex-facts', 'ck-tex-yesno'],
+  },
+]; }
+
+// Group A (pass QX, engineer YA): A home from what is near, A pot for a hide and Three very old stories. In plain terms: how the Haudenosaunee (many people call them the Iroquois), the
+// Cherokee and the Comanche made homes and tools from what their land gave them, what they traded, and one old story each people still tells. Each people is told of by its own name, what
+// it did long ago is in the past, and each lesson says that its people are here today. The pages each fact was read on are in engineer YA's notes.
+function HISTORYK_PEOPLES_MODULES() { return [
+  {
+    id: 'homes-from-the-land',
+    title: 'A home from what is near',
+    tagline: 'Three peoples, three lands and three kinds of homes',
+    requires: ['maps-and-globes', 'land-water-and-weather'],
+    lesson: {
+      // New in pass QX (19 TAC 113.1, K.1C and K.1D's words). The one new idea: people built homes from what their land gave them. Grade 1's Moving with the bison tells why the Comanche
+      // moved, so that is one line here and no question. The Northeast, the Southeast and the Great Plains are told by where they lie on the map, for a child who cannot read a label.
+      paragraphs: ['Long ago, people made their homes from what was near. The **Haudenosaunee** people, whom many people call the **Iroquois**, lived in the forests of the Northeast. They built **longhouses** of poles and tree bark, and many families lived in one.',
+        'The **Cherokee** people lived in the woodlands of the Southeast. They wove walls of sticks and cane and covered them with clay. That is called **wattle and daub**. The **Comanche** people lived on the Great Plains. Their home was a **tipi**, a tall tent of poles with a cover of bison hide.',
+        'All three peoples are here today. Most of them live in houses and apartments, like anyone else.'],
+      keyIdea: 'Long ago, people built homes from what their land gave them: tree bark, clay and sticks, or bison hide.',
+      example: { kind: 'civic', show: 'first.long+first.daub+plains.tipi', caption: 'A longhouse, a house of clay and sticks, and a tipi.' },
+      pictures: [{ serial: 'P638', alt: 'A long house with a round roof, covered in sheets of tree bark, at the edge of a green forest', step: 3 }, { serial: 'P639', alt: 'Two hands pressing wet brown clay onto a wall of woven sticks', step: 6 }],
+      script: [
+        { say: 'Adair is building a tiny house for his toy frog. He looks around the yard. What is near? Sticks, mud and leaves! So that is what he uses.', show: { kind: 'civic', show: 'first.yard' } },
+        { say: 'Long ago there were no big stores for wood and nails. People built homes from what was near, too. Let\'s meet three peoples, on three kinds of land.', show: { kind: 'civic', show: 'first.all' } },
+        { say: 'Here is our country on a map. The gold part is up high, near the ocean. These are the Northeast forests, and the Haudenosaunee people lived here. Many people call them the Iroquois.', show: { kind: 'civic', show: 'first.ne' } },
+        { say: 'What is near in a big forest? Trees! The Haudenosaunee built longhouses of wooden poles, covered with tree bark. Their name means people who build a house!', show: { kind: 'civic', show: 'first.long+first.bark' } },
+        { say: 'Why was it so long? Many families lived in it together. Down the middle there was a row of fires, and holes in the roof let the smoke out.', show: { kind: 'civic', show: 'first.inside' } },
+        { say: 'Now look lower on the map. This gold part is near the ocean too, but it is down low. These are the Southeastern woodlands, and the Cherokee people lived here.', show: { kind: 'civic', show: 'first.se' } },
+        { say: 'What is near? Thin sticks, tall cane and wet clay! The Cherokee wove the sticks into a wall, and then they pushed clay all over it. That is called wattle and daub.', show: { kind: 'civic', show: 'first.weave+first.daub' } },
+        { say: 'Say it with me: wattle and daub. The wattle is the woven sticks. The daub is the clay. When clay dries it gets hard, and it keeps the wind out.', show: { kind: 'civic', show: 'first.weave' } },
+        { say: 'Now look at the middle of the map. This gold part is far from the ocean. It is the Great Plains, wide, flat land with grass, and the Comanche people lived here.', show: { kind: 'civic', show: 'first.gp' } },
+        { say: 'What is near on the plains? Not many trees, but lots of bison! So the Comanche made tipis. A tipi is a tall tent, with long poles and a cover made of bison hide. Hide is an animal\'s skin.', show: { kind: 'civic', show: 'plains.tipi+plains.hide' } },
+        { say: 'The Comanche moved from place to place. A tipi can come down, travel along and go up again. Can a longhouse do that? No, it stays where it is.', show: { kind: 'civic', show: 'plains.camp' } },
+        { say: 'Whose home is this? Its walls are woven sticks with clay on them. It is a Cherokee home.', show: { kind: 'civic', show: 'first.daub' } },
+        { say: 'What could you use for a wall? Look around you. If the trees have big sheets of bark, use bark. If there is clay by the river, use clay and sticks. If there are bison and no trees, use hide.', show: { kind: 'civic', show: 'first.bark+first.weave+plains.hide' } },
+        { say: 'Which map shows the Great Plains? The one with gold in the middle. The Northeast is up high, and the Southeast is down low.', show: { kind: 'civic', show: 'first.ne+first.se+first.gp' } },
+        { say: 'The Haudenosaunee, the Cherokee and the Comanche are here today. Most of them live in houses and apartments, like anyone else, and they remember the homes of long ago.', show: { kind: 'civic', show: 'plains.now' } },
+        { say: 'Your turn, with a grown-up. Go outside and see what is near. What could you use to build a tiny house for a toy? Ask your grown-up what is safe to pick up.', show: { kind: 'civic', show: 'first.yard' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.1C (identify, using pictures, that the Iroquois lived in longhouses, the Comanche lived in tipis, and the Cherokee lived in wattle-and-daub houses), K.1D (identify on a map that the Iroquois lived in the Northeast forests, the Cherokee in the Southeastern woodlands, and the Comanche in the Great Plains) and 113.1(b)(9)(E) in part (identify geographic patterns and relationships across time and place; this lesson teaches how three lands of long ago shaped three kinds of homes, and leaves out patterns across other times and places), and NCSS Theme III (People, Places, and Environments). The longhouse is as the Haudenosaunee Confederacy and the National Museum of the American Indian\'s Haudenosaunee Guide for Educators tell it, the Cherokee house as a historical marker on Cherokee houses describes it, and the tipi as in the Oklahoma Historical Society\'s encyclopedia.'],
+    generators: ['qxa-home-whose', 'qxa-home-near', 'qxa-home-map', 'qxa-home-made', 'qxa-home-why'],
+  },
+  {
+    id: 'hunted-and-traded',
+    title: 'A pot for a hide',
+    tagline: 'What people made, grew and hunted, and what they traded',
+    requires: ['homes-from-the-land'],
+    lesson: {
+      // New in pass QX (K.1B and K.1F's words). The one new idea: a thing people made long ago can tell how they lived, and what they had plenty of they could trade. Texas names pottery,
+      // arrowheads and hides as things all three peoples traded; no line says that these three traded with each other. An arrowhead lies flat in a hand. The hunt is said and never drawn.
+      paragraphs: ['The **Comanche** people hunted **bison** for food. Many people call bison buffalo. The meat was food, and the hide was a warm cover.',
+        'The **Haudenosaunee** and the **Cherokee** made pots of clay for cooking. People chipped hard stone into **arrowheads**, small sharp points for the tips of arrows. A thing that people made long ago, and that we can still look at, is called an **artifact**.',
+        'People **traded**. To trade is to give something and get something in return. If you had plenty of hides and no pot, you could give a hide and get a pot.'],
+      keyIdea: 'People long ago made, grew and hunted what they needed, and they traded what they had plenty of.',
+      example: { kind: 'civic', show: 'first.pot+plains.hide', caption: 'Give a pot, and get a hide.' },
+      pictures: [{ serial: 'P640', alt: 'An open hand holding a small, flat, three-sided piece of gray stone with chipped edges', step: 4 }],
+      script: [
+        { say: 'Azalea finds an old cup in the ground behind her house. It has a tiny blue flower on it. Who drank from it? A thing from long ago can tell you about people you never met!', show: { kind: 'civic', show: 'first.cup' } },
+        { say: 'A thing that people made long ago, and that we can still look at, is called an artifact. Here are three artifacts: a pot, an arrowhead and a hide.', show: { kind: 'civic', show: 'first.pot+first.point+plains.hide' } },
+        { say: 'Which animal did the Comanche people hunt for food? Bison! Many people call them buffalo. Bison are very big, with shaggy hair.', show: { kind: 'civic', show: 'plains.herd' } },
+        { say: 'The Comanche ate the meat, and they used the hide too. The hide is the skin. It was thick and warm, so it made a good bed on a cold night.', show: { kind: 'civic', show: 'plains.meat+plains.hide' } },
+        { say: 'Here is an arrowhead, flat in a hand. Somebody chipped a hard stone until it was thin and sharp. It went on the tip of an arrow, for hunting. If you ever find one, look, and do not touch the edge.', show: { kind: 'civic', show: 'first.point' } },
+        { say: 'This is a pot. The Haudenosaunee and the Cherokee made pots from clay. Wet clay is soft, so hands can shape it. Then the fire makes it hard.', show: { kind: 'civic', show: 'first.pot' } },
+        { say: 'The Haudenosaunee people grew corn, beans and squash. A pot of corn over the fire was a good supper.', show: { kind: 'civic', show: 'mis.corn+first.pot' } },
+        { say: 'So how did people get what they needed? They hunted some things, like bison. They grew some things, like corn. And they made some things by hand, like a pot.', show: { kind: 'civic', show: 'plains.herd+mis.corn+first.pot' } },
+        { say: 'What if you have ten hides and no pot? Trade! To trade is to give something and get something in return. Give a hide, get a pot.', show: { kind: 'civic', show: 'first.swap' } },
+        { say: 'Dahlia\'s family has lots of pots, but the nights are cold. What can they give? A pot. What do they want to get? A warm hide.', show: { kind: 'civic', show: 'first.pot+plains.hide' } },
+        { say: 'Now be a detective! This pot is black on the bottom. What does that tell you? It sat over a fire, so somebody cooked in it.', show: { kind: 'civic', show: 'first.soot' } },
+        { say: 'This little shoe is made of deer hide, and it is as small as your hand. Who wore it? A small child! Tiny holes in a hide mean that somebody sewed it.', show: { kind: 'civic', show: 'first.shoe' } },
+        { say: 'Here is a stone point, but this kind of stone comes from far away. How did it get here? Maybe somebody traded for it. And bison bones by an old fire tell us that people ate bison there.', show: { kind: 'civic', show: 'first.point+plains.bone' } },
+        { say: 'People still make these things. Today, Cherokee and Haudenosaunee artists shape beautiful pots from clay, as their families did long ago.', show: { kind: 'civic', show: 'first.artist' } },
+        { say: 'Your turn, with a grown-up. Find the oldest thing in your home. Who made it, who used it, and what does it tell you about them?', show: { kind: 'civic', show: 'first.cup' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.1B (identify the bison (buffalo) in pictures as food hunted by the Comanche), K.1F (identify artifacts, including arrowheads, pottery, and animal hides, traded by the Iroquois, Comanche, and Cherokee), K.1E (describe trading as giving something to get something in return), 113.1(b)(6)(A) in part (use primary and secondary sources, including stories, artifacts, and documents to learn about people, events, and places in the past; this lesson teaches learning from artifacts, and leaves out stories and documents), 113.1(b)(10)(B) in part (recognize the role of goods and services and the roles of producers and consumers in the study of historic events; this lesson teaches goods that people made, used and traded, and leaves out services and the words producer and consumer) and 113.1(b)(10)(C) in part (identify basic economic patterns and relationships using historical examples; this lesson teaches trading what you have plenty of for what you need, and leaves out other patterns), and NCSS Theme VII (Production, Distribution, and Consumption). What the Comanche hunted and traded is as the Oklahoma Historical Society tells it, and the clay pots and the garden are as the National Museum of the American Indian\'s Haudenosaunee Guide for Educators and Western Carolina University\'s Cherokee Traditions do.'],
+    generators: ['qxa-trade-how', 'qxa-trade-find', 'qxa-trade-make', 'qxa-trade-swap', 'qxa-trade-tells'],
+  },
+  {
+    id: 'stories-first-peoples-tell',
+    title: 'Three very old stories',
+    tagline: 'An owl, a beetle and a coyote, told aloud for a very long time',
+    requires: ['homes-from-the-land'],
+    lesson: {
+      // New in pass QX (K.1A, in part). The one new idea: a people keeps its own stories, told aloud, that say how things came to be. Texas names Wise Owl, Ye-Ho-Waah and Clever Coyote, and
+      // no page by those names was found. So each people's story here is one whose telling was opened, retold in our own words: the maker and the owl (a Mohawk telling), the water beetle
+      // and the buzzard (Mooney, 1900) and Coyote and the penned bison (St. Clair and Lowie, 1909). The angry shake in the owl's story is left out. They are never called pretend.
+      paragraphs: ['The **Haudenosaunee** tell of an owl who would not stop looking while the Maker made the animals. So the owl got big eyes, and he is awake at night.',
+        'The **Cherokee** tell of a time when everything was water. A little water beetle dived down and brought up mud, and the mud grew into the land. A great buzzard flew low over the soft land, and his wings made the valleys and the mountains.',
+        'The **Comanche** tell of clever **Coyote**. All the bison were shut in a pen, and Coyote found a way to let them out. For a grown-up: each people has many stories, and tells them in more than one way. These are short retellings of three that were written down.'],
+      keyIdea: 'Every people has its own old stories, told aloud from grown-ups to children, that tell how things came to be.',
+      example: { kind: 'civic', show: 'tale.owl+tale.beetle+tale.coyote', caption: 'An owl, a water beetle and a coyote.' },
+      pictures: [{ serial: 'P641', alt: 'A grandmother telling a story to four children by a fire inside a longhouse, snow outside the open door', step: 1 }, { serial: 'P642', alt: 'A small black beetle swimming down through deep blue water', step: 7 }],
+      script: [
+        { say: 'Matteo\'s grandpa tells the same story every winter, about a goat on a roof. His own grandpa told it to him! Some stories are much, much older than that.', show: { kind: 'civic', show: 'tale.tell' } },
+        { say: 'Long ago, the Haudenosaunee people told stories in winter, when everybody stayed inside. The old told the young, and the young remembered. They still tell them today.', show: { kind: 'civic', show: 'tale.fire' } },
+        { say: 'Here is a Haudenosaunee story. The Maker was making all the animals. First he made the rabbit, and Rabbit asked for long ears.', show: { kind: 'civic', show: 'tale.rabbit' } },
+        { say: 'Next, Owl sat close by and would not stop looking. Do not look, said the Maker. But Owl looked, and looked, and looked!', show: { kind: 'civic', show: 'tale.peek' } },
+        { say: 'So last of all, Owl got big round eyes and big ears for listening. And the Maker had Owl stay awake at night, because the Maker did his work by day.', show: { kind: 'civic', show: 'tale.owl' } },
+        { say: 'What does the story tell? How the owl got big eyes. And it tells children something too: listen when somebody asks you to stop.', show: { kind: 'civic', show: 'tale.owl' } },
+        { say: 'Now a Cherokee story. At first there was water everywhere, with no land at all. The animals lived up in the sky, and it was crowded up there!', show: { kind: 'civic', show: 'tale.water' } },
+        { say: 'What was under the water? A little water beetle went to find out. Next, she dived down, down, down and came up with some soft mud.', show: { kind: 'civic', show: 'tale.beetle' } },
+        { say: 'The mud grew and grew, and it became the land. Last, a great buzzard flew low while the land was still soft. His wings went down and made a valley. His wings went up and made a mountain!', show: { kind: 'civic', show: 'tale.wings' } },
+        { say: 'What does that story tell? How the land came to be. The Cherokee people lived where there are many mountains, so their story tells about mountains.', show: { kind: 'civic', show: 'tale.wings' } },
+        { say: 'Here is a Comanche story. First, an old woman and a boy kept all the bison shut in a pen. The people had none, and they were hungry.', show: { kind: 'civic', show: 'tale.pen' } },
+        { say: 'Clever Coyote had a plan. Next, he sent a little animal for the boy to find. The boy loved it, and he took it home as a pet, right beside the pen.', show: { kind: 'civic', show: 'tale.pet' } },
+        { say: 'Early in the morning, the little animal howled. Aroo! Last, the bison jumped with fright, broke the gate and ran out, all over the plains.', show: { kind: 'civic', show: 'tale.free' } },
+        { say: 'What does this story tell? How the bison came to the plains. And whose story is it? The Comanche people\'s.', show: { kind: 'civic', show: 'tale.free+tale.coyote' } },
+        { say: 'Let\'s put one in order. First there was water everywhere. Next the beetle dived. Last came the mountains. Which picture goes in the gap? The beetle!', show: { kind: 'civic', show: 'line.qxwater.gap.qxwings' } },
+        { say: 'Your turn, with a grown-up. Ask for a story that somebody told them when they were small. Then tell it back. What came first, next and last?', show: { kind: 'civic', show: 'tale.tell' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.1A in part (retell, in ways that maintain meaning, American Indian origin stories, including Wise Owl from the Iroquois, Ye-Ho-Waah from the Cherokee, and Clever Coyote from the Comanche; this lesson teaches an Iroquois story of the owl, a Cherokee story of how the land came to be and a Comanche story of Coyote, and leaves out the Cherokee story by the name Ye-Ho-Waah and hearing the child retell them) and 113.1(b)(6)(C) in part (use the sequential terms first, next, then, and last to retell events from stories and describe the change over time; this lesson teaches first, next and last in three stories, and leaves out the word then and change over time), and NCSS Theme I (Culture). The owl is as a Mohawk telling in the University of Southern California\'s folklore archives has it, the beetle and the buzzard as James Mooney wrote them down for the Smithsonian, 1900, and Coyote as St. Clair and Lowie\'s Shoshone and Comanche Tales, 1909, has him.'],
+    generators: ['qxa-tale-whose', 'qxa-tale-order', 'qxa-tale-gap', 'qxa-tale-tells', 'qxa-tale-who'],
   },
 ]; }
 
@@ -62915,6 +63037,150 @@ Object.assign(GENERATORS, {
   'qwm-leg-order': (rng) => qwmOrder(rng, 'leg'), 'qwm-leg-fact': (rng) => qwmFact(rng), 'qwm-leg-missing': (rng) => qwmMissing(rng), 'qwm-leg-why': (rng) => qwmFacts(rng, QWM_LEG_WHY), 'qwm-leg-symbol': (rng) => qwmSymbol(rng),
   'qwm-mis-part': (rng) => qwmFixed(rng, QWM_PART, QWM_PART_ROWS, 'Which part of the mission helps?'), 'qwm-mis-from': (rng) => qwmFixed(rng, QWM_FROM, QWM_FROM_ROWS, 'Where did it come from first?', true), 'qwm-mis-mixed': (rng) => qwmFixed(rng, QWM_MIXED, QWM_MIXED_ROWS, 'What mixed here, food, clothing or languages?', true), 'qwm-mis-then': (rng) => qwmThen(rng), 'qwm-mis-camp': (rng) => qwmCamp(rng), 'qwm-mis-facts': (rng) => qwmFacts(rng, QWM_MIS_FACTS),
   'qwm-ala-order': (rng) => qwmOrder(rng, 'ala'), 'qwm-ala-job': (rng) => qwmFixed(rng, QWM_JOB, QWM_JOB_ROWS, 'What was this place then?', true), 'qwm-ala-name': (rng) => qwmName(rng), 'qwm-ala-why': (rng) => qwmFixed(rng, QWM_WHY, QWM_WHY_ROWS, 'How did the place get its name?', true), 'qwm-ala-facts': (rng) => qwmFacts(rng, QWM_ALA_FACTS),
+});
+
+// ---- Kindergarten's Stories from long ago, group A (pass QX, engineer YA): scenes, then the banks of A home from what is near, A pot for a hide and Three very old stories.
+// More scenes of kind civic, drawn by QXAUI_DRAW in src/ui.jsx. Each row is a scene's name for a child who listens, and the words its line must say with it. first.ne, first.se
+// and first.gp are one map of our country with one land in gold, its outline QTCE_LAND.near's.
+const QXA_WORDS = {
+  'first.yard': ['a tiny house of sticks and leaves beside a toy frog', ['frog|tiny house']], 'first.all': ['a map of our country with a longhouse, a house of clay and a tipi on it', ['three peoples']],
+  'first.ne': ['a map with the Northeast in gold, up high near the ocean', ['Northeast']], 'first.se': ['a map with the Southeast in gold, down low near the ocean', ['Southeast']], 'first.gp': ['a map with the Great Plains in gold, in the middle', ['Great Plains']],
+  'first.long': ['a longhouse', ['longhouse']], 'first.daub': ['a house with clay walls', ['wattle and daub|Cherokee']], 'first.inside': ['the inside of a longhouse, with a row of fires', ['fires']], 'first.bark': ['a sheet of tree bark', ['bark']], 'first.weave': ['a wall of woven sticks, half covered with clay', ['sticks|wattle']],
+  'first.pot': ['a clay pot', ['pots?']], 'first.point': ['a stone arrowhead in an open hand', ['arrowhead|stone point']], 'first.cup': ['an old cup with a blue flower', ['cup|oldest']], 'first.swap': ['one person giving a hide and one giving a pot', ['trade']], 'first.soot': ['a clay pot, black on the bottom', ['black']], 'first.shoe': ['a very small shoe made of hide', ['shoe']], 'first.artist': ['an artist of today shaping a clay pot', ['artists']],
+  'tale.tell': ['a grandfather telling a boy a story', ['story']], 'tale.fire': ['a grown-up and children by a fire inside a longhouse', ['told']], 'tale.rabbit': ['a rabbit with long ears', ['rabbit']], 'tale.peek': ['an owl with small eyes, looking and looking', ['looking']], 'tale.owl': ['an owl with big round eyes, at night', ['big round eyes|big eyes|owl']],
+  'tale.water': ['water everywhere, and a crowd of birds in the sky', ['water']], 'tale.beetle': ['a little beetle diving down to the mud', ['beetle']], 'tale.wings': ['a great buzzard flying low over mountains', ['wings|mountains']], 'tale.pen': ['bison shut in a pen', ['pen']], 'tale.pet': ['a boy with a little animal', ['pet']], 'tale.free': ['bison running out of a broken gate', ['bison']], 'tale.coyote': ['a coyote', ['Comanche|Coyote']],
+};
+Object.assign(OP4_SCENES, Object.fromEntries(Object.keys(QXA_WORDS).map((t) => { const [g, of] = t.split('.'); return [t, qtcdScene(g === 'first' ? 'qxaFirst' : 'qxaTale', { of })]; })));
+Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QXA_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QXA_WORDS).map(([k, [, h]]) => [k, h])));
+// The three old stories as cards for the picture timeline, three moments each.
+Object.assign(QWH_CARDS, { qxrabbit: ['tale.rabbit', 'the rabbit', ['rabbit']], qxpeek: ['tale.peek', 'the owl looking and looking', ['looking']], qxowl: ['tale.owl', 'the owl with big eyes', ['big eyes|owl']], qxwater: ['tale.water', 'the water everywhere', ['water']], qxbeetle: ['tale.beetle', 'the beetle diving down', ['beetle']], qxwings: ['tale.wings', 'the buzzard and the mountains', ['mountains|wings']], qxpen: ['tale.pen', 'the bison in the pen', ['pen']], qxpet: ['tale.pet', 'the boy with a pet', ['pet']], qxfree: ['tale.free', 'the bison running free', ['bison']] });
+// In plain terms: a row holds a question, its one right answer and choices that are false for that very row, each with its reason. A row names what it is about (k), and a round asks about
+// a thing once while it can. Where a bank's choices are always the same few, the answer is picked first and then a row that has it, so no answer comes up more than the next.
+const qxaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qxa ${o.k}`], explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show } : null, explainVisual: null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
+const qxaRow = (rng, rows) => { const a = pick(rng, [...new Set(rows.map((r) => r.a))]); return pick(rng, rows.filter((r) => r.a === a)); };
+const qxaCap = (s) => s[0].toUpperCase() + s.slice(1);
+// The three homes: the picture, its name, who built it, what it is made of, where, and what is seen on it after a wrong tap.
+export const QXA_HOMES = {
+  long: { tile: 'civic:first.long', name: 'The longhouse', who: 'the Haudenosaunee people', land: 'ne', place: 'the Northeast forests', see: 'is made of poles and tree bark.' },
+  daub: { tile: 'civic:first.daub', name: 'The house of clay', who: 'the Cherokee people', land: 'se', place: 'the Southeastern woodlands', see: 'has clay and woven sticks for walls.' },
+  tipi: { tile: 'civic:plains.tipi', name: 'The tipi', who: 'the Comanche people', land: 'gp', place: 'the Great Plains', see: 'is a tent of poles and bison hide.' },
+};
+const QXA_WHOSE = [
+  { a: 'long', k: 'long', s: 'The Haudenosaunee people built it long ago.' }, { a: 'long', k: 'long', s: 'It is covered with tree bark, from end to end.' }, { a: 'long', k: 'fires', s: 'Many families live in it together. Down the middle is a row of fires.' }, { a: 'long', k: 'long', s: 'It stands in a big forest, and it is as long as a line of buses.', why: { daub: 'is short, and this home is very long.', tipi: 'is tall and narrow, and this home is very long.' } },
+  { a: 'daub', k: 'daub', s: 'The Cherokee people built it long ago.' }, { a: 'daub', k: 'clay', s: 'Hands pushed wet clay all over its walls.' }, { a: 'daub', k: 'daub', s: 'Under the clay, its walls are woven like a basket.' }, { a: 'daub', k: 'daub', s: 'It is called wattle and daub.' },
+  { a: 'tipi', k: 'tipi', s: 'The Comanche people built it long ago.' }, { a: 'tipi', k: 'hide', s: 'Its cover is made of bison hide.' }, { a: 'tipi', k: 'move', s: 'The family takes it down, and it comes along to a new place.', why: { long: 'is too big to take along. It stays where it is.', daub: 'has hard clay walls, so it stays where it is.' } }, { a: 'tipi', k: 'tipi', s: 'It is a tall tent on wide, flat land.' },
+];
+function qxaWhose(rng) { const r = qxaRow(rng, QXA_WHOSE); return qxaAsk(rng, { story: r.s, prompt: 'Which home is it?', answer: QXA_HOMES[r.a].tile, k: r.k, explain: `${QXA_HOMES[r.a].name}. It ${QXA_HOMES[r.a].see}`, wrong: Object.keys(QXA_HOMES).filter((x) => x !== r.a).map((x) => [QXA_HOMES[x].tile, r.why ? r.why[x] : QXA_HOMES[x].see, QXA_HOMES[x].name]) }); }
+// What is near, so what could the walls be? Each story names one thing to build with and rules the others out.
+const QXA_WALLS = { bark: ['civic:first.bark', 'Tree bark', 'comes from big trees, and this story has none to use.'], weave: ['civic:first.weave', 'Clay and sticks', 'needs clay, and there is no clay in this story.'], hide: ['civic:plains.hide', 'A bison hide', 'comes from a bison, and there are no bison in this story.'] };
+const QXA_NEAR = [
+  { a: 'bark', k: 'near bark', s: 'You are in a deep forest. The big trees have wide, strong bark.' }, { a: 'bark', k: 'near bark', s: 'Tall trees are all around. A sheet of bark is as big as a door!' }, { a: 'bark', k: 'near bark', s: 'It snows a lot in this forest. Bark comes off the big trees in long, flat sheets.' }, { a: 'bark', k: 'near bark', s: 'There is no mud here, and no big animals. There are trees and more trees, with thick bark.' },
+  { a: 'weave', k: 'near clay', s: 'You are by a river. The bank is wet clay, and thin sticks grow beside it.' }, { a: 'weave', k: 'near clay', s: 'The mud here is sticky, and it dries hard. Tall, thin cane grows by the water.' }, { a: 'weave', k: 'near clay', s: 'You can bend these thin sticks over and under. Your shoes are covered with clay!' }, { a: 'weave', k: 'near clay', s: 'The trees here are small, and their sticks are thin. Down by the creek there is soft clay.' },
+  { a: 'hide', k: 'near hide', s: 'You are on flat land with grass and no trees. A herd of bison walks by.' }, { a: 'hide', k: 'near hide', s: 'There is no wood for walls and no wet clay. There are many, many bison.' }, { a: 'hide', k: 'near hide', s: 'The grass goes on and on. Your family hunts bison here, and you move often.' }, { a: 'hide', k: 'near hide', s: 'The wind blows over dry, open land. All you can see is grass and bison.' },
+];
+function qxaNear(rng) { const r = qxaRow(rng, QXA_NEAR); return qxaAsk(rng, { story: r.s, prompt: 'What could you use for the walls of a home?', answer: QXA_WALLS[r.a][0], k: r.k, explain: `${QXA_WALLS[r.a][1]}. People built with what was near.`, wrong: Object.keys(QXA_WALLS).filter((x) => x !== r.a).map((x) => [QXA_WALLS[x][0], QXA_WALLS[x][2], QXA_WALLS[x][1]]) }); }
+// Where on the map? By the people, by the land's name, by the home and by where it lies.
+const QXA_LANDS = { ne: ['This map', 'has gold up high, near the ocean. That is the Northeast.'], se: ['This map', 'has gold down low, near the ocean. That is the Southeast.'], gp: ['This map', 'has gold in the middle, far from the ocean. That is the plains.'] };
+const QXA_MAPS = Object.entries(QXA_HOMES).flatMap(([h, o]) => [{ a: o.land, k: `map ${h}`, q: `Where did ${o.who} live long ago?` }, { a: o.land, k: `map ${h}`, q: `Which map shows ${o.place}?` }, { a: o.land, k: `map ${h}`, q: `Which map shows where people built ${{ long: 'longhouses', daub: 'homes of clay and sticks', tipi: 'tipis' }[h]}?` }, { a: o.land, k: `map ${h}`, q: { long: 'Which map shows land up high, near the ocean?', daub: 'Which map shows land down low, near the ocean?', tipi: 'Which map shows land far from the ocean, where bison ate the grass?' }[h] }]);
+function qxaMap(rng) { const r = qxaRow(rng, QXA_MAPS); const h = Object.values(QXA_HOMES).find((x) => x.land === r.a); return qxaAsk(rng, { prompt: r.q, answer: `civic:first.${r.a}`, k: r.k, explain: `${qxaCap(h.place)} are ${{ ne: 'up high, near the ocean', se: 'down low, near the ocean', gp: 'in the middle, far from the ocean' }[r.a]}. ${qxaCap(h.who)} lived there.`, wrong: Object.keys(QXA_LANDS).filter((x) => x !== r.a).map((x) => [`civic:first.${x}`, QXA_LANDS[x][1], QXA_LANDS[x][0]]) }); }
+// What is this part made of? The home is drawn, a wrong choice is never a thing that part has, and every wrong choice is the right one of another row.
+const QXA_PARTS = { bark: ['Tree bark', 'covers the outside of a longhouse.'], fires: ['A row of fires', 'goes down the middle of a longhouse.'], clay: ['Clay', 'goes on the outside of a Cherokee home.'], sticks: ['Woven sticks', 'are inside the walls of a Cherokee home.'], hide: ['Bison hide', 'is the cover of a tipi.'], poles: ['Wooden poles', 'are long and thin, and they hold a home up.'] };
+const QXA_MADE = [
+  { a: 'bark', k: 'long', show: 'first.long', q: 'What covers this longhouse?', no: ['clay', 'hide'], e: 'The forest had plenty of trees.' }, { a: 'bark', k: 'long', show: 'first.long', q: 'What is this roof made of?', no: ['sticks', 'hide'], e: 'It comes off big trees in sheets.' },
+  { a: 'fires', k: 'fires', show: 'first.inside', q: 'What is down the middle of a longhouse?', no: ['clay', 'hide'], e: 'The families cooked there and kept warm.' }, { a: 'fires', k: 'fires', show: 'first.inside', q: 'What made the smoke that went out of the roof?', no: ['sticks', 'clay'], e: 'The smoke went up and out through the holes.' },
+  { a: 'clay', k: 'daub', show: 'first.daub', q: 'What is on the outside of these walls?', no: ['bark', 'hide'], e: 'It dried hard, and it kept the wind out.' }, { a: 'clay', k: 'daub', show: 'first.weave', q: 'What did hands push onto this wall?', no: ['bark', 'hide'], e: 'It was wet and soft, and then it dried.' },
+  { a: 'sticks', k: 'daub', show: 'first.weave', q: 'What is under the clay?', no: ['hide', 'bark'], e: 'They hold the clay up, over and under, like a basket.' }, { a: 'sticks', k: 'daub', show: 'first.daub', q: 'One spot has no clay on it. What can you see there?', no: ['bark', 'fires'], e: 'They are called the wattle.' },
+  { a: 'hide', k: 'tipi', show: 'plains.tipi', q: 'What is the cover of this home made of?', no: ['bark', 'clay'], e: 'Many bison lived on the plains.' }, { a: 'hide', k: 'tipi', show: 'plains.tipi', q: 'Which part of this home came from an animal?', no: ['poles', 'clay'], e: 'It is the skin of a bison.' },
+  { a: 'poles', k: 'tipi', show: 'plains.tipi', q: 'What holds this tent up?', no: ['fires', 'clay'], e: 'They lean together, and they stick out at the top.' }, { a: 'poles', k: 'long', show: 'first.long', q: 'What is under the bark, holding this house up?', no: ['hide', 'clay'], e: 'People bent them over to make the round roof.' },
+];
+function qxaMade(rng) { const r = qxaRow(rng, QXA_MADE); return qxaAsk(rng, { prompt: r.q, show: r.show, answer: QXA_PARTS[r.a][0], k: r.k, explain: `${QXA_PARTS[r.a][0]}. ${r.e}`, wrong: r.no.map((x) => [QXA_PARTS[x][0], x === 'poles' ? 'are wood, and wood comes from a tree.' : QXA_PARTS[x][1]]) }); }
+const qxaFacts = (rng, rows) => { const k = pick(rng, [...new Set(rows.map((r) => r.k))]); const r = pick(rng, rows.filter((x) => x.k === k)); return qxaAsk(rng, { story: r.s, prompt: r.q, show: r.show, answer: r.a, wrong: r.w, k: r.k, explain: r.e }); };
+// Why, and where then and now. Every wrong choice is the right one of another row, and it is false for this one.
+const QXA_WHY = [
+  { k: 'move', q: 'Why was a tipi a good home for the Comanche people?', a: 'It could move with them', w: [['Many families lived in it', 'is why a longhouse was so long.'], ['To let the smoke out', 'is why a longhouse had holes in its roof.']], e: 'It could move with them. A tipi comes down, and it goes up again.' },
+  { k: 'fires', q: 'Why was a longhouse so long?', a: 'Many families lived in it', w: [['It could move with them', 'is not so. A longhouse stays where it is.'], ['To let the smoke out', 'is what the holes in the roof were for.']], e: 'Many families lived in it. Each one had its own place.' },
+  { k: 'smoke', q: 'Why did a longhouse have holes in its roof?', a: 'To let the smoke out', w: [['It could move with them', 'is about a tipi. A longhouse stays where it is.'], ['There were not many trees', 'is not so. A longhouse stood in a big forest.']], e: 'To let the smoke out. There was a row of fires inside.' },
+  { k: 'near bark', q: 'Why did the Haudenosaunee people build with tree bark?', a: 'It was near', w: [['There were not many trees', 'is not so. They lived in a big forest.'], ['It could move with them', 'is about a tipi. A longhouse stays where it is.']], e: 'It was near. Big trees were all around.' },
+  { k: 'near clay', q: 'Why did the Cherokee people build with clay?', a: 'It was near', w: [['There were not many trees', 'is not so. They lived in the woodlands.'], ['It could move with them', 'is about a tipi. A clay wall stays where it is.']], e: 'It was near. They could dig it up.' },
+  { k: 'near trees', q: 'Why did the Comanche people not build with tree bark?', a: 'There were not many trees', w: [['It was near', 'is not so. Think about what grows on the plains.'], ['Many families lived in it', 'is about a longhouse.']], e: 'There were not many trees. The plains are wide, flat land with grass.' },
+  ...[['long', 'Haudenosaunee', 'In longhouses', 'In tipis', 'were Comanche homes on the plains.', 'Many families shared one.'], ['tipi', 'Comanche', 'In tipis', 'In longhouses', 'were Haudenosaunee homes in the forest.', 'A tipi could move with them.'], ['daub', 'Cherokee', 'In homes of clay and sticks', 'In tipis', 'were Comanche homes on the plains.', 'The clay kept the wind out.']].flatMap(([k, who, was, other, why, e]) => [
+    { k: `${k} then`, q: `Where did the ${who} people live long ago?`, a: was, w: [[other, why], ['In houses and apartments', 'is about today, not long ago.']], e: `${was}. ${e}` }, { k: `${k} now`, q: `Where do most ${who} people live today?`, a: 'In houses and apartments', w: [[was, 'is about long ago, not today.'], [other, 'is about long ago, and another people.']], e: 'In houses and apartments, like anyone else. They are here today.' }]),
+];
+// ---- A pot for a hide. How did they get it: hunted, grown or made?
+const QXA_HOW = { hunted: ['By hunting', 'is for wild animals.'], grown: ['By planting seeds', 'is for plants that people grow.'], made: ['By making it', 'is for things that start as clay, stone or hide.'] };
+const QXA_GOT = [
+  { a: 'hunted', k: 'bison', s: 'The Comanche people ate bison meat.', show: 'plains.meat', e: 'By hunting. Bison were wild animals on the plains.' }, { a: 'hunted', k: 'deer', s: 'The Haudenosaunee people ate deer meat.', e: 'By hunting. Deer were wild animals in the forest.' }, { a: 'hunted', k: 'bison', s: 'There is bison for supper in the tipi tonight.', e: 'By hunting. Bison were wild animals on the plains.' },
+  { a: 'grown', k: 'corn', s: 'The Haudenosaunee people ate corn.', show: 'mis.corn', e: 'By planting seeds. Corn is a plant, and it starts as a seed.' }, { a: 'grown', k: 'beans', s: 'There were beans in the soup.', e: 'By planting seeds. Beans come from plants in a garden.' }, { a: 'grown', k: 'squash', s: 'The family put squash away for winter.', e: 'By planting seeds. Squash comes from a plant in a garden.' },
+  { a: 'made', k: 'pot', s: 'The Cherokee people cooked in a clay pot.', show: 'first.pot', e: 'By making it. They shaped it from soft clay.' }, { a: 'made', k: 'point', s: 'The arrow had a sharp stone point.', show: 'first.point', e: 'By making it. They chipped it from hard stone.' }, { a: 'made', k: 'shoe', s: 'The baby lost one soft shoe of deer hide.', show: 'first.shoe', e: 'By making it. Somebody sewed the hide.' },
+];
+function qxaHow(rng) { const r = qxaRow(rng, QXA_GOT); return qxaAsk(rng, { story: r.s, prompt: `How did they get the ${{ bison: 'meat', deer: 'meat', corn: 'corn', beans: 'beans', squash: 'squash', pot: 'pot', point: 'stone point', shoe: 'shoe' }[r.k]}?`, show: r.show, answer: QXA_HOW[r.a][0], k: r.k, explain: r.e, wrong: Object.keys(QXA_HOW).filter((x) => x !== r.a).map((x) => [QXA_HOW[x][0], QXA_HOW[x][1]]) }); }
+// Which one is it? Five things these lines draw, told by what they are, what they do or who used them.
+const QXA_THINGS = { herd: ['civic:plains.herd', 'The bison', 'are big, shaggy animals that eat grass.'], corn: ['civic:mis.corn', 'The corn', 'is a plant that people grew and ate.'], pot: ['civic:first.pot', 'The pot', 'is made of clay, and it is for cooking.'], point: ['civic:first.point', 'The arrowhead', 'is a small, sharp piece of stone.'], hide: ['civic:plains.hide', 'The hide', 'is an animal\'s skin.'] };
+const QXA_FIND = [
+  { a: 'herd', k: 'bison', s: 'The Comanche people hunted it for food.', e: 'The bison. Its meat fed the Comanche people.' }, { a: 'herd', k: 'bison', s: 'Many people call it a buffalo.', e: 'The bison. Buffalo is another name for it.' }, { a: 'herd', k: 'bison', s: 'It is alive. It eats grass on the plains.', e: 'The bison. It walks along and eats the grass.' },
+  { a: 'corn', k: 'corn', s: 'It starts as a seed in the ground.', e: 'The corn. It grows tall in a field.' }, { a: 'corn', k: 'corn', s: 'The Haudenosaunee people grew it, along with beans and squash.', e: 'The corn. It was in many good suppers.' }, { a: 'corn', k: 'corn', s: 'It is yellow. You can eat it, and it grew in a field.', e: 'The corn. It is food from a plant.' },
+  { a: 'pot', k: 'pot', s: 'It was soft clay, and the fire made it hard.', e: 'The pot. Hands shaped it, and then it went in the fire.' }, { a: 'pot', k: 'pot', s: 'You could cook soup in it.', e: 'The pot. It could sit over a fire.' }, { a: 'pot', k: 'pot', s: 'It is round, and it can hold water.', e: 'The pot. It is open at the top.' },
+  { a: 'point', k: 'point', s: 'Somebody chipped it until it was thin and sharp.', e: 'The arrowhead. It was made from hard stone.' }, { a: 'point', k: 'point', s: 'It went on the tip of an arrow.', e: 'The arrowhead. People made it for hunting.' }, { a: 'point', k: 'point', s: 'It is made of stone, and it fits in your hand.', e: 'The arrowhead. It is small and flat.' },
+  { a: 'hide', k: 'hide', s: 'It made a warm bed on a cold night.', e: 'The hide. It is thick and soft.' }, { a: 'hide', k: 'hide', s: 'It came from an animal, and it covered a tipi.', e: 'The hide. It kept the wind and rain out.' }, { a: 'hide', k: 'hide', s: 'It is flat and soft, and you can roll it up.', e: 'The hide. A family could take it along.' },
+];
+function qxaFind(rng) { const r = qxaRow(rng, QXA_FIND); const no = { herd: ['hide'], hide: ['herd'] }[r.a] || []; return qxaAsk(rng, { story: r.s, prompt: 'Which picture shows it?', answer: QXA_THINGS[r.a][0], k: r.k, explain: r.e, wrong: shuffle(rng, Object.keys(QXA_THINGS).filter((x) => x !== r.a && !no.includes(x))).slice(0, 2).map((x) => [QXA_THINGS[x][0], QXA_THINGS[x][2], QXA_THINGS[x][1]]) }); }
+// What could you make from it? The thing it starts as, and the thing it becomes.
+const QXA_STUFF = { pot: ['civic:first.pot', 'A pot', 'is made from clay.'], point: ['civic:first.point', 'An arrowhead', 'is made from hard stone.'], shoe: ['civic:first.shoe', 'A soft shoe', 'is made from an animal\'s skin.'] };
+const QXA_MAKE = [
+  { a: 'pot', k: 'pot', s: 'You dig up some wet, soft clay by the river.' }, { a: 'pot', k: 'pot', s: 'You roll the clay into a long snake, and you wind it around and around.' }, { a: 'pot', k: 'pot', s: 'You have a lump of clay and a hot fire.' },
+  { a: 'point', k: 'point', s: 'You find a hard gray stone. It chips into sharp, thin pieces.' }, { a: 'point', k: 'point', s: 'You have a piece of stone, and you chip away at its edges.' }, { a: 'point', k: 'point', s: 'You want something hard and sharp. Here is a good stone for it.' },
+  { a: 'shoe', k: 'shoe', s: 'You have a soft deer hide, a needle and some thread.' }, { a: 'shoe', k: 'shoe', s: 'You cut a piece of hide, and you sew the sides together.' }, { a: 'shoe', k: 'shoe', s: 'Your little brother\'s feet are cold, and you have some soft hide.' },
+];
+function qxaMake(rng) { const r = qxaRow(rng, QXA_MAKE); return qxaAsk(rng, { story: r.s, prompt: 'What could you make from it?', answer: QXA_STUFF[r.a][0], k: r.k, explain: `${QXA_STUFF[r.a][1]}. It ${QXA_STUFF[r.a][2]}`, wrong: Object.keys(QXA_STUFF).filter((x) => x !== r.a).map((x) => [QXA_STUFF[x][0], `${QXA_STUFF[x][2].slice(0, -1)}, and you have none of that here.`, QXA_STUFF[x][1]]) }); }
+// A trade: what a family has plenty of, what it needs, and which one it gives or gets. The two things and the one that is in neither are the three choices.
+const QXA_GOODS = { pot: ['civic:first.pot', 'pots', 'has nothing to cook in', 'A pot', 'one'], corn: ['civic:mis.corn', 'corn', 'has no corn to eat', 'Some corn', 'some'], hide: ['civic:plains.hide', 'hides', 'is cold at night, with no warm covers', 'A hide', 'one'], point: ['civic:first.point', 'arrowheads', 'has no points for its arrows', 'An arrowhead', 'one'] };
+function qxaSwap(rng) { const [have, need, other] = shuffle(rng, Object.keys(QXA_GOODS)); const give = rng() < 0.5; const G = QXA_GOODS; const a = give ? have : need; const b = give ? need : have;
+  return qxaAsk(rng, { story: `One family has lots of ${G[have][1]}. It ${G[need][2]}. So the family makes a trade.`, prompt: give ? 'What can the family give?' : 'What does the family want to get?', answer: G[a][0], k: `swap ${have} ${need}`, explain: give ? `${G[a][3]}. The family has plenty, so it can give ${G[a][4]} away.` : `${G[a][3]}. That is what the family needs.`,
+    wrong: [[G[b][0], give ? 'is what the family needs. It has none to give.' : 'is what the family has already. It has plenty.', G[b][3]], [G[other][0], 'is not in this story. Listen again to what they have and need.', G[other][3]]] }); }
+// Be a detective: what does the old thing tell? Each answer is a wrong choice of other rows, where it is false.
+const QXA_TELLS = {
+  soot: ['A pot is black on the bottom.', 'It sat over a fire', 'does not fit. A fire leaves black marks.'], small: ['A shoe is as small as your hand.', 'A little child wore it', 'does not fit. That is told by how small a thing is.'], holes: ['A hide has a row of tiny holes along its edge.', 'Somebody sewed it', 'does not fit. A needle leaves tiny holes.'], far: ['A point is made of stone from far away.', 'Maybe somebody traded for it', 'does not fit. That is told by where a thing came from.'],
+  bones: ['There are bison bones beside an old fire.', 'People ate bison here', 'does not fit. Meat and bones would tell you that.'], thumb: ['There is a thumb mark in the side of a clay pot.', 'Somebody shaped it with a hand', 'does not fit. A hand leaves its marks in soft clay.'], seeds: ['There are old corn seeds inside a pot.', 'People kept food in it', 'does not fit. Food left inside would tell you that.'], chips: ['Many tiny chips of stone lie in one spot.', 'Somebody made arrowheads here', 'does not fit. Small bits of stone would tell you that.'],
+};
+const QXA_TELLS_CLASH = { soot: ['thumb', 'seeds', 'far'], small: ['holes', 'far'], holes: ['small', 'far'], far: ['chips'], bones: ['soot', 'chips', 'seeds'], thumb: ['soot', 'far', 'seeds'], seeds: ['soot', 'thumb', 'far'], chips: ['far'] };   // each could be true of that thing too
+function qxaTells(rng) { const a = pick(rng, Object.keys(QXA_TELLS)); return qxaAsk(rng, { story: QXA_TELLS[a][0], prompt: 'What does it tell you?', answer: QXA_TELLS[a][1], k: `tells ${a}`, explain: `${QXA_TELLS[a][1]}. ${{ soot: 'Fire leaves black marks.', small: 'It would not fit a grown-up.', holes: 'A needle went in and out.', far: 'It came from another place, so it may have come in a trade.', bones: 'They cooked the meat, and the bones were left.', thumb: 'The clay was soft, and the mark stayed.', seeds: 'Corn is food, and somebody put it there.', chips: 'Chipping a stone leaves little bits.' }[a]}`,
+  wrong: shuffle(rng, Object.keys(QXA_TELLS).filter((x) => x !== a && !QXA_TELLS_CLASH[a].includes(x))).slice(0, 2).map((x) => [QXA_TELLS[x][1], QXA_TELLS[x][2]]) }); }
+// ---- Three very old stories. Whose story, in what order, what it tells and why a thing in it happened.
+export const QXA_TALES = {
+  owl: { who: 'The Haudenosaunee people', tells: 'How the owl got big eyes', on: ['qxrabbit', 'qxpeek', 'qxowl'], about: 'has an owl in it.', tellsNo: 'is the story with the Maker in it.' },
+  land: { who: 'The Cherokee people', tells: 'How the land came to be', on: ['qxwater', 'qxbeetle', 'qxwings'], about: 'has a water beetle in it.', tellsNo: 'is the story with the water beetle in it.' },
+  bison: { who: 'The Comanche people', tells: 'How the bison came to the plains', on: ['qxpen', 'qxpet', 'qxfree'], about: 'has Coyote in it.', tellsNo: 'is the story with Coyote in it.' },
+};
+const QXA_WHO_TELLS = [
+  ['owl', 'The Maker makes the rabbit and gives it long ears.'], ['owl', 'Owl sits close by and will not stop looking.'], ['owl', 'Owl has to stay awake at night.'], ['owl', 'The Maker works by day, and Owl gets big ears for listening.'],
+  ['land', 'The animals live up in the sky, and it is crowded.'], ['land', 'A little beetle dives down, down, down.'], ['land', 'Soft mud grows and grows.'], ['land', 'A great buzzard flies low, and his wings make a valley.'],
+  ['bison', 'Clever Coyote has a plan.'], ['bison', 'A boy finds a little animal, and he wants to keep it.'], ['bison', 'An old woman keeps every bison shut in a pen.'], ['bison', 'A little animal howls, and the gate breaks.'],
+];
+function qxaTaleWhose(rng) { const t = pick(rng, Object.keys(QXA_TALES)); const s = pick(rng, QXA_WHO_TELLS.filter((r) => r[0] === t))[1]; return qxaAsk(rng, { story: s, prompt: 'Who tells this story?', answer: QXA_TALES[t].who, k: `whose ${t}`, explain: `${QXA_TALES[t].who}. ${{ owl: 'It is their story of the Maker and the owl.', land: 'It is their story of the beetle, the mud and the mountains.', bison: 'It is their story of Coyote and the bison.' }[t]}`, wrong: Object.keys(QXA_TALES).filter((x) => x !== t).map((x) => [QXA_TALES[x].who, `tell another old story. Theirs ${QXA_TALES[x].about}`]) }); }
+const qxaCard = (c) => `civic:${QWH_CARDS[c][0]}`; const qxaCardName = (c) => qxaCap(QWH_CARDS[c][1]);
+function qxaTaleOrder(rng) { const t = pick(rng, Object.keys(QXA_TALES)); const on = QXA_TALES[t].on; const i = Math.floor(rng() * 3); const when = ['first', 'next, in the middle', 'last']; return qxaAsk(rng, { story: `Think of the story that ${{ owl: 'the Haudenosaunee people tell about the owl', land: 'the Cherokee people tell about the land', bison: 'the Comanche people tell about the bison' }[t]}.`, prompt: ['What happened first?', 'What happened next, in the middle?', 'What happened last?'][i], answer: qxaCard(on[i]), k: `order ${t}`, explain: `${qxaCardName(on[i])}. That came ${when[i]}.`, wrong: on.filter((c) => c !== on[i]).map((c) => [qxaCard(c), `came ${when[on.indexOf(c)]}.`, qxaCardName(c)]) }); }
+function qxaTaleGap(rng) { const t = pick(rng, Object.keys(QXA_TALES)); const on = QXA_TALES[t].on; const i = Math.floor(rng() * 3); const seen = pick(rng, on.filter((_, j) => j !== i)); const x = pick(rng, Object.keys(QXA_TALES).filter((y) => y !== t)); const away = QXA_TALES[x].on[i];
+  return qxaAsk(rng, { prompt: 'Which picture goes in the gap?', show: `line.${on.map((c, j) => (j === i ? 'gap' : c)).join('.')}`, answer: qxaCard(on[i]), k: `gap ${t}`, explain: `${qxaCardName(on[i])}. Now the story is whole.`, wrong: [[qxaCard(seen), 'is on the line already.', qxaCardName(seen)], [qxaCard(away), 'is from another story.', qxaCardName(away)]] }); }
+const QXA_RETOLD = [
+  ['owl', 'He was asked to stop, and he kept on looking. So his eyes grew big and round.'], ['owl', 'The Maker gave each animal something, and one animal could not wait to see.'], ['owl', 'This one tells why a bird of the night looks and listens so well.'],
+  ['land', 'There was water everywhere. A small swimmer brought up some mud.'], ['land', 'Big wings went down and up over soft, wet ground.'], ['land', 'This one tells where the valleys and the mountains came from.'],
+  ['bison', 'The people were hungry. Then a clever plan opened a gate.'], ['bison', 'A pet howled early in the morning, and big feet began to run.'], ['bison', 'This one tells why so many big, shaggy animals live on the grass.'],
+];
+function qxaTaleTells(rng) { const t = pick(rng, Object.keys(QXA_TALES)); const s = pick(rng, QXA_RETOLD.filter((r) => r[0] === t))[1]; return qxaAsk(rng, { story: s, prompt: 'What does this old story tell?', answer: QXA_TALES[t].tells, k: `tells ${t}`, explain: `${QXA_TALES[t].tells}. ${QXA_TALES[t].who} tell it.`, wrong: Object.keys(QXA_TALES).filter((x) => x !== t).map((x) => [QXA_TALES[x].tells, QXA_TALES[x].tellsNo]) }); }
+// Who did it? Four animals of the three stories, each told by what it did.
+const QXA_WHO = { owl: ['civic:tale.owl', 'The owl', 'kept looking while the Maker worked.'], beetle: ['civic:tale.beetle', 'The beetle', 'dived down and found the mud.'], buzzard: ['civic:tale.wings', 'The buzzard', 'flew low over the soft land.'], coyote: ['civic:tale.coyote', 'Coyote', 'made a plan about the bison.'] };
+const QXA_DID = [
+  { a: 'owl', q: 'Who would not stop looking?', e: 'He was asked to stop, and he looked anyway.' }, { a: 'owl', q: 'Who has to stay awake at night?', e: 'The Maker did his work by day.' }, { a: 'owl', q: 'Who got big ears for listening?', e: 'He had not listened to the Maker.' }, { a: 'owl', q: 'Who sat close by while the rabbit got long ears?', e: 'He wanted to see everything.' },
+  { a: 'beetle', q: 'Who found the soft mud?', e: 'She brought some up, and it became the land.' }, { a: 'beetle', q: 'Who dived down under the water?', e: 'She wanted to see what was there.' }, { a: 'beetle', q: 'Who was very little, and helped to make the land?', e: 'She was small, and she did a big job.' }, { a: 'beetle', q: 'Who went to find out what was under all that water?', e: 'She dived down, down, down.' },
+  { a: 'buzzard', q: 'Whose wings made a valley?', e: 'His wings went down on the soft land.' }, { a: 'buzzard', q: 'Who made the mountains?', e: 'His wings went up, and so did the land.' }, { a: 'buzzard', q: 'Who flew over the land while it was still soft?', e: 'He flew low, on great big wings.' }, { a: 'buzzard', q: 'Who has great big wings in the Cherokee story?', e: 'He flew low over the soft land.' },
+  { a: 'coyote', q: 'Who had a clever plan?', e: 'He wanted the people to have food.' }, { a: 'coyote', q: 'Who sent a little animal for the boy to find?', e: 'It was all part of his plan.' }, { a: 'coyote', q: 'Who found a way to let the bison out?', e: 'He knew that a loud howl would scare them.' }, { a: 'coyote', q: 'Who helped the hungry people?', e: 'Now there were bison all over the plains.' },
+];
+function qxaTaleWho(rng) { const r = qxaRow(rng, QXA_DID); return qxaAsk(rng, { prompt: r.q, answer: QXA_WHO[r.a][0], k: `who ${r.a}`, explain: `${QXA_WHO[r.a][1]}. ${r.e}`, wrong: shuffle(rng, Object.keys(QXA_WHO).filter((x) => x !== r.a)).slice(0, 2).map((x) => [QXA_WHO[x][0], QXA_WHO[x][2], QXA_WHO[x][1]]) }); }
+Object.assign(GENERATORS, {
+  'qxa-home-whose': (rng) => qxaWhose(rng), 'qxa-home-near': (rng) => qxaNear(rng), 'qxa-home-map': (rng) => qxaMap(rng), 'qxa-home-made': (rng) => qxaMade(rng), 'qxa-home-why': (rng) => qxaFacts(rng, QXA_WHY),
+  'qxa-trade-how': (rng) => qxaHow(rng), 'qxa-trade-find': (rng) => qxaFind(rng), 'qxa-trade-make': (rng) => qxaMake(rng), 'qxa-trade-swap': (rng) => qxaSwap(rng), 'qxa-trade-tells': (rng) => qxaTells(rng),
+  'qxa-tale-whose': (rng) => qxaTaleWhose(rng), 'qxa-tale-order': (rng) => qxaTaleOrder(rng), 'qxa-tale-gap': (rng) => qxaTaleGap(rng), 'qxa-tale-tells': (rng) => qxaTaleTells(rng), 'qxa-tale-who': (rng) => qxaTaleWho(rng),
 });
 
 // Grade 1's people who came to a new land (pass QW, engineer XJ; Stories of Texas and America, group J). More scenes of the same kind (civic), drawn by QWJUI in src/ui.jsx:
@@ -103733,6 +103999,7 @@ export const COURSE_GAMES = {
   'science-k': ['catch-circles'],
   'science-1': ['balance-ten'],
   'civics-k': ['sort-size'],
+  'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
   'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
   'civics-2': ['jump-differences'],

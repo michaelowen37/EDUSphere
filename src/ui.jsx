@@ -12765,6 +12765,17 @@ function StepBadge({ n, pal = C }) {
 // faint one for a picture beside it with none, the frame and its padding the same width either way, so every picture keeps its size.
 // Its padding is practice's tile's (round two's code check: at 4 a badge reached the book's corner on a 320-pixel phone).
 const stepTile = (numbered) => ({ border: numbered ? `3px solid ${B.gold}` : `2px solid ${B.line}`, padding: numbered ? 8 : 9, borderRadius: 12, boxSizing: 'border-box' });
+// A little book's page (pass QX, engineer YG), kind leaf. In plain terms: the words a child reads alone, big, under one small drawing or none, on a page with
+// a fold down its left side and its number at the foot, and a speaker of its own. Nothing says the words until the child taps that speaker, so a child can
+// try first and get help after. A long page (grade 1's) is set smaller and from the left, as a book is, and a poem keeps its lines.
+function QXGLeaf({ visual, short = 1 }) {
+  const rows = String(visual.text || '').split('\n'); const long = !!visual.long;
+  return <div data-leaf="" style={{ position: 'relative', maxWidth: long ? 420 : 340, margin: '0 auto', padding: long ? '10px 12px 6px 20px' : '10px 14px 8px 22px', background: B.surface, border: `1.5px solid ${B.green}`, borderRadius: '4px 12px 12px 4px', boxShadow: `inset 9px 0 0 ${B.greenSoft || B.line}` }}>
+    {visual.art && <div data-leaf-art=""><PictureInner visual={visual.art} k={0.62 * short} /></div>}
+    <div data-leaf-words="">{rows.map((t, i) => (long ? <p key={i} style={{ margin: 0, fontFamily: FONT, fontWeight: 600, fontSize: 18, lineHeight: 1.45, color: B.ink, textAlign: 'left', wordSpacing: '0.12em' }}>{t}</p> : <PrintWords key={i} text={t} size={rows.length > 1 ? 24 : 28} />))}</div>
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 10, minHeight: 6 }}><SpeakButton mini paper text={rows.join(' ').replace(/_+/g, 'blank')} label="Hear this page" />{visual.page ? <span style={{ position: 'absolute', right: 14, bottom: 8, fontSize: 14, color: B.muted, fontFamily: FONT }}>{visual.page}</span> : null}</div>
+  </div>;
+}
 function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, lesson = false }) {
   const printGroup = React.useContext(PrintFitContext);   // a group of prints fitted together that this picture is inside (pass NF, A102)
   if (!visual) return null;
@@ -13172,6 +13183,7 @@ function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, 
   // pair's halves, a question and a phone (k under 1.4) keep their sizes.
   const lessonGrows = lesson && k >= 1.4;
   // Since pass NF (EARMARKS A101) a print in a lesson's pair grows the same way (grow, set by the pair).
+  if (visual.kind === 'leaf') return <div key={animKey} style={{ padding: '4px 0' }}><QXGLeaf visual={visual} short={k < 1 ? k : 1} /></div>;   // a little book's page (pass QX)
   if (visual.kind === 'print') return <div key={animKey} className={animate ? 'edu-rise' : undefined} style={{ padding: '6px 0', display: 'flex', justifyContent: 'center' }}><PrintWords text={visual.text} size={visual.grow || lessonGrows ? Math.round(28 * k) : 28} paper /></div>;
   if (visual.kind === 'letters') {
     // Letters sit on paper, so they take the light palette's ink (B) in both themes (pass MA): the dark theme's green is mint,
@@ -13739,7 +13751,7 @@ let onSpoke = null;
 // voices (pass MV): sentences of the text said in a manner, as speak() takes them.
 // follow (pass NP): the read-along on the words this button reads, told each sentence the voice begins (speak's onPlace) and null once the
 // reading ends or this button stops it, so no word stays faint after a stop.
-function SpeakButton({ text, label, full = false, corner = false, mini = false, cue = 0, pause = undefined, voices = null, follow = null }) {
+function SpeakButton({ text, label, full = false, corner = false, mini = false, paper = false, cue = 0, pause = undefined, voices = null, follow = null }) {
   // Tapping while it reads stops it; the button watches the voice so the label follows what is happening. cue (pass MP): its owner
   // started the reading itself (a game's speaker pressed during the welcome reads once the welcome has gone), so it shows reading.
   const [reading, setReading] = useState(false);
@@ -13756,8 +13768,8 @@ function SpeakButton({ text, label, full = false, corner = false, mini = false, 
   if (mini) {
     return (
       <button type="button" onClick={press} aria-label={shownLabel} title={shownLabel} className="edu-press"
-        style={{ width: 44, height: 44, borderRadius: 999, border: C.mode === 'dark' ? 'none' : `3px solid ${C.gold}`, background: C.mode === 'dark' ? 'transparent' : (reading ? C.gold : C.goldSoft), cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill={C.ink} /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke={C.ink} strokeWidth="1.8" strokeLinecap="round" /></svg>
+        style={{ width: 44, height: 44, borderRadius: 999, border: paper ? `2px solid ${B.green}` : C.mode === 'dark' ? 'none' : `3px solid ${C.gold}`, background: paper ? (reading ? B.goldSoft : B.surface) : C.mode === 'dark' ? 'transparent' : (reading ? C.gold : C.goldSoft), cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill={paper ? B.green : C.ink} /><path d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke={paper ? B.green : C.ink} strokeWidth="1.8" strokeLinecap="round" /></svg>
       </button>
     );
   }

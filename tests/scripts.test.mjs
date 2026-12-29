@@ -203,6 +203,7 @@ const PICTURE_NAMES = {
   folio: { every: true, unnamed: (h, said) => L.qvs4Tokens(h).filter((t) => !L.qvs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // grade 1's true pages and signs (pass QV, engineer S4): a sign by its place, a page part by its name
   memo: { every: true, unnamed: (h, said) => L.qvw4Tokens(h).filter((t) => !new RegExp(`\\b(?:${L.qvw4Heard(t)})\\b`, 'i').test(said)) },   // grade 1's comments, letters and finding out (pass QV, engineer W4): a card by its part, a place to look, a way to tell, a letter, a cover by its subject
   saga: { every: true, unnamed: (h, said) => L.qvs1Tokens(h).filter((t) => !L.qvs1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // grade 1's stories and books (pass QV, engineer S1): a row by its ball and star, a cover by its topic, a scene by its things
+  leaf: { every: true, unnamed: () => [] },   // a little book's page (pass QX): its words are the child's to read, so no line says them; qxgt in the rules test holds that
   tale: { every: true, unnamed: (h, said) => L.quaTokens(h).filter((t) => !L.quaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.quaTokName(t)) },
   // Senses, shapes in the dark, faces, friends, reasons and shares (pass QT, engineer PS: My brain and my senses to Fair shares): a line names
   // every picture it shows, by the word or two that tell it (qtpsHeard).

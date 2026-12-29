@@ -38213,7 +38213,7 @@ const QWD_NAMES = { 'sand~lens': 'hand lens over grains, some round and some wit
 // ever called wrong. A row names what it is about (k), so a round asks about one thing once while it can. The answer is dealt first and then a row that
 // has it, so no one answer carries a bank.
 const qwcAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, ...(/^(?:icon|skylab):/.test(o.answer) ? { sideBySide: true } : {}), aboutWords: [`qwc ${o.k}`], visual: o.look ? { kind: 'icon', name: o.look, size: o.size || 120 } : o.row ? { kind: 'row', items: o.row.map((name) => ({ kind: 'icon', name })) } : null, explainVisual: null, explain: o.explain,
-  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || (/^(?:is not so|cannot tell|is true of|comes later|has not happened|was longer ago)/.test(why) ? 'That' : c), why }])), alsoRight: [] });
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || (/^(?:is not so|cannot tell|is true of|comes later|has not happened|was longer ago)/.test(why) ? 'That' : /\?$/.test(c) ? 'That question' : c), why }])), alsoRight: [] });
 const qwcDeal = (rng, rows) => { const a = pick(rng, [...new Set(rows.map((r) => r.a))]); return pick(rng, rows.filter((r) => r.a === a)); };
 const qwcTwo = (rng, list) => shuffle(rng, list).slice(0, 2);
 // A bank whose rows are written whole: story (s), question (q), answer (a), wrong choices with reasons (w), what is said after (e) and a picture (look).
@@ -38328,10 +38328,10 @@ const qwcTreeNext = (rng) => { const now = pick(rng, QWC_YEAR); const how = pick
 const QWC_YEAR_YES = [
   ['Does fall come after summer every year?', 'Yes', 'Yes. The order of the seasons never changes.', 'The seasons keep one order, year after year.', ['qwc yn order']],
   ['Will spring come back next year?', 'Yes', 'Yes. The year goes around, and spring comes again.', 'The year goes around like a wheel.', ['qwc yn back']],
-  ['Can a tree with no leaves be alive?', 'Yes', 'Yes. A bare tree in winter has buds on its twigs, ready for spring.', 'Think of the little bumps on the twigs in winter.', ['qwc yn alive']],
+  ['Can the bare trees of winter still be alive?', 'Yes', 'Yes. A bare tree in winter has buds on its twigs, ready for spring.', 'Think of the little bumps on the twigs in winter.', ['qwc yn alive']],
   ['Is it dark sooner on a winter evening than on a summer evening?', 'Yes', 'Yes. Winter days are short, so dark comes early.', 'Think of the window at suppertime in winter.', ['qwc yn dark']],
-  ['Can a tree stay green through the winter?', 'Yes', 'Yes. A pine keeps its green needles all year.', 'Think of the pine.', ['qwc yn pine']],
-  ['Can a winter go by with no snow in some places?', 'Yes', 'Yes. In some places it hardly ever snows.', 'Think of the south end of Texas.', ['qwc yn snow']],
+  ['Do some trees stay green all winter?', 'Yes', 'Yes. A pine keeps its green needles all year.', 'Think of the pine.', ['qwc yn pine']],
+  ['Can a winter go by with no snow at all?', 'Yes', 'Yes. In some places it hardly ever snows.', 'Think of the south end of Texas.', ['qwc yn snow']],
   ['Do all trees drop their leaves in fall?', 'No', 'No. A pine keeps its green needles.', 'Think of the pine, which is green in winter.', ['qwc yn pine']],
   ['Does it snow in every place in winter?', 'No', 'No. In many places it does, and in some it hardly ever does.', 'Some places are too warm for that.', ['qwc yn snow']],
   ['Can summer come right after fall?', 'No', 'No. Winter and spring have to come first.', 'Say the seasons in order, and listen for what is next.', ['qwc yn order']],

@@ -43062,7 +43062,7 @@ const qvs4tFault = (g, q) => { const words = [q.story || '', q.prompt, ...q.choi
   const shared = (R) => R.some((q, j) => R.slice(0, j).some((b) => (q.aboutWords || []).some((k) => (b.aboutWords || []).includes(k)))); const tells = (R) => R.some((q, j) => /-near-mean$|^qve2-double$/.test(q.genId) && R.slice(0, j).some((b) => { const w = /^What does (\w+) mean\?/.exec(q.prompt); return w ? new RegExp(`^(?:Yes|No)\\. ${w[1]} means`, 'i').test(b.explain) : new RegExp(`that ${Number(q.answer) / 2} \\+ ${Number(q.answer) / 2} = `).test(b.story || ''); }));
   const l6 = []; for (const m of mods) for (let s = 1; s <= 25; s++) { const R = L.buildAttempt(m.id, s, []).core; if (shared(R)) l6.push(`${m.id} ${s} asks twice`); if (tells(R)) l6.push(`${m.id} ${s} tells`); }
   const a6 = D['qvs3-near-mean'][0]; const w6 = /^What does (\w+) mean/.exec(a6.prompt)[1]; const p6 = shared([a6, a6]) && tells([{ genId: 'qvs3-near-fit', prompt: 'x', explain: `Yes. ${w6} means something.` }, a6]) && tells([{ genId: 'qve2-next-door', prompt: 'x', explain: '', story: `You know that ${Number(D['qve2-double'][0].answer) / 2} + ${Number(D['qve2-double'][0].answer) / 2} = ${D['qve2-double'][0].answer}.` }, D['qve2-double'][0]]);
-  ok(`gf3t: no first round of grade 1's courses asks one thing twice or tells what it asks later (pass QV; ${mods.length} lessons, 25 rounds each; a card twice and two that tell, planted)`, mods.length === 195 && l6.length === 0 && p6, say(l6));
+  ok(`gf3t: no first round of grade 1's courses asks one thing twice or tells what it asks later (pass QV; ${mods.length} lessons, 25 rounds each; a card twice and two that tell, planted)`, mods.length === 203 && l6.length === 0 && p6, say(l6));
 })(); }
 // END gf3t
 // Grade 1's pushes, tests, sounds and signals (pass QW, engineer XB; qwbt): What a push can do, Say it, then test it, Sounds that shake and A message far
@@ -45345,7 +45345,7 @@ const qxitFault = (q) => { for (const t of [...(q.visual ? [`studio:${q.visual.s
   // Every picture of somebody being paid draws three coins, so a line beside one that names a number of coins says three.
   const paysWrong = (lines) => lines.filter(({ say, show }) => show && show.kind === 'money' && /(?:^|\+)paid\./.test(show.show || '') && [...say.matchAll(/pays \w+ (\w+) coins?/g)].some((m) => NUM[m[1]] !== 3)).map((x) => x.say);
   const lines = mods.flatMap((m) => m.lesson.script || []);
-  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 40434344 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
+  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 53 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
     && paysWrong([{ say: 'Isidro washes his aunt\'s car with her, and she pays him two coins.', show: { kind: 'money', show: 'paid.wash' } }]).length === 1, paysWrong(lines).join(' | '));
   // Three things a child listened for stand in one row, so none of them waits under the fold.
   const heard = ['spk-hear-detail', 'spk-which-step', 'spk-left-out', 'spk-on-topic']; const stacked = (qs) => qs.filter((q) => q.choices.length === 3 && q.choices.every((c) => /^(?:icon|swatch):/.test(c)) && !q.sideBySide).length;

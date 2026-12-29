@@ -98257,6 +98257,76 @@ export const WONDER = [
     closing: 'Who sings to you, or hums when you are near? How do you think that person feels while singing?',
   },
   // End of pass QW (writer WQ3), Wonder questions.
+  // the-midnight-ride (history-1).
+  {
+    id: 'w-early-somebody-told-it-first',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['history-1'],
+    answerMode: 'pick',
+    prompt: 'You ran fast to tell some big news. Somebody else got there first and told it. Was your run for nothing?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My sister beat me to Dad with the kitten news. Technically, he heard it twice, and I counted two smiles.' },
+      { voice: 'An artist says', says: 'I ran to tell Mom about the rainbow, and my brother had told her. I still felt the wind on my face.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother thanked me for news she already knew. I believe the running was a gift too, and she saw it.' },
+      { voice: 'A skeptic says', says: 'Grandpa said two people with one message are better than one. I think he was right, since my cousin stopped for every dog.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'Our cat had her kittens under the porch one spring morning. My sister and I both saw them, and we both ran for the back door. She was older and faster, and she told Dad before I got there. I stood in the hall and felt my news go flat. Then Dad asked each of us how many kittens there were. My sister said three, and I said four. We all went out to count them together, and there were four. Technically, the first message had a mistake in it, and the second one caught it. After that day, I did not mind being the second one to tell.' },
+      { voice: 'An artist', says: 'One afternoon a rainbow stood right over the feed store in our town. I ran the whole way home to tell my mom about it. My brother had come in a minute before me, and she already knew. I felt my face go hot, and I nearly cried. Then my mom asked me what the running had been like. I told her about the wet grass shining and the wind on my face. I told her that the rainbow had seemed to run beside me. My brother had brought her the news, and I had brought her the picture. She said that she was glad to have them both.' },
+      { voice: 'A grandparent of faith', says: 'When I was small, a neighbor\'s cow got out and wandered into my grandmother\'s corn. I ran across the whole yard to tell her about it. When I got to the porch, my cousin was already there, and the news was told. I felt foolish and out of breath. My grandmother sat me down and gave me a cup of cold water. She thanked me just as warmly as she had thanked him. She said she was blessed to have two children who would run for her. I believe that she saw the love in the running. I have been thankful for that cup of water ever since.' },
+      { voice: 'A skeptic', says: 'My grandpa kept bees, and one day a swarm settled in a neighbor\'s plum tree. He sent my cousin and me to tell the neighbor, each by a different path. I thought that was silly, because one of us would surely be wasted. My cousin got there first, and I came puffing up behind him. I told my grandpa that my run had been for nothing. He asked what would have happened if my cousin had stopped to pet a dog. I had to admit that my cousin stopped for every dog. I think a second runner only looks wasted afterward. I am still not sure, but I keep running anyway.' },
+    ],
+    closing: 'Think of a time you were second with some news. What did you still get to tell?',
+  },
+  // a-mission-becomes-the-alamo (history-1).
+  {
+    id: 'w-early-a-name-you-did-not-pick',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['history-1'],
+    answerMode: 'pick',
+    prompt: 'People start calling you by a nickname. You did not pick it. How does that feel?',
+    options: ['I like it', 'I do not like it', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My uncle called me Bean for a whole summer. I counted, and nine people used it. Technically, nobody had asked me first.' },
+      { voice: 'An artist says', says: 'Mom called me Sparrow because I hopped everywhere. The name felt light and brown and quick, and it fit like a mitten.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother gave each of us a pet name at the supper table. I believe a name given with love is a blessing.' },
+      { voice: 'A skeptic says', says: 'Grandpa\'s friends called me Shorty, and I did not like it. I think you may say so. They stopped when I asked.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'The summer I was six, my uncle started calling me Bean. I was thin and I grew fast, and he thought it was funny. I decided to count how far the name went. By July my aunt used it, and so did both cousins and the mailman. By August I had counted nine people. Technically, a nickname spreads without anybody deciding on it. Nobody had held a meeting, and nobody had asked me. I found that I liked the name and did not like being skipped. So I told my uncle that Bean was fine with me. After that it felt like mine, because I had said yes to it.' },
+      { voice: 'An artist', says: 'When I was little, I hopped everywhere, even down the hall to bed. My mom began to call me Sparrow. I had not picked it, and at first I only blinked at her. Then I tried the name on, the way you try on a coat. It felt light and brown and quick, and that was how I felt inside. Some names are too big, and they hang off you. Some are scratchy, and you want them off at once. This one fit me like a warm mitten. I drew a small bird in the corner of all my pictures that year. I still draw one now and then.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had eleven grandchildren, and she gave every one of us a pet name. Mine was Button, and I never knew the reason. She said the names at the supper table, one by one, like a roll call of blessings. I did not choose Button, and I would not have chosen it. But nobody else in the whole world called me that. When she said it, I knew just whose child I was. I believe that a name given with love is a kind of gift. You do not get to pick a gift, and you can still be thankful for it. I would give a great deal to hear her say Button again.' },
+      { voice: 'A skeptic', says: 'My grandpa had friends who played dominoes on his porch every Saturday. They called me Shorty, and they laughed each time they said it. I did not like it, and I did not know if I was allowed to say so. I asked my grandpa, and he said that I should test it. So the next Saturday I said, please call me by my name. I thought they might laugh harder. They did not laugh, and one of them said he was sorry. I think a nickname is only a good one when its owner agrees. I could be wrong, but it has held up every time I have checked.' },
+    ],
+    closing: 'Do you have a nickname? Ask a grown-up who gave it to you, and tell them how it feels.',
+  },
+  // stephen-f-austin (history-1).
+  {
+    id: 'w-early-is-it-okay-to-ask-again',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['history-1'],
+    answerMode: 'pick',
+    prompt: 'You asked for something, and the answer was no. Is it okay to ask one more time?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I asked Mom for a turtle the same way five times. Technically, I had only tested one idea, and it failed.' },
+      { voice: 'An artist says', says: 'I asked Dad to paint my room yellow, and he said no. So I painted him a picture of it first.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother said to ask once more, kindly, and then let it rest. I believe a gentle no can be a blessing.' },
+      { voice: 'A skeptic says', says: 'Uncle said no means no, and sometimes he was right. I think asking again is fair when you bring something new.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'When I was seven, I wanted a pet turtle more than anything. I asked my mom, and she said no. I asked again the next day in the very same words, and she said no again. I did that five days in a row. Technically, I was running the same test five times and hoping for a new result. On the sixth day I changed the test. I wrote down what a turtle eats, how big its tank must be, and who would clean it. My mom read the whole page. She still said no to the turtle, but she said yes to a fish. I learned more from that page than from the five asks.' },
+      { voice: 'An artist', says: 'I once asked my dad if we could paint my room yellow. He said no, because he could only see the work in it. I could see the room in my head, as bright as the inside of a lemon. So I did not ask again with words. I painted a picture of my room with yellow walls and the morning sun coming in. I left it on his chair. He looked at it for a long time that evening. He had said no to a chore, and now he was looking at a morning. We painted the room in the spring. I think he needed to see what I saw.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a rule about asking, and she taught it to all of us. You may ask once more, kindly, and then you let it rest. I asked her for a second slice of her peach pie one Sunday, and she said no. I waited, and I asked once more with my best manners. She said no again, and she smiled when she said it. The rest of the pie was for a neighbor who was sick. I believe that some answers are no because of a kindness we cannot see yet. I was thankful when I carried that pie down the lane with her. It weighed more than I thought it would.' },
+      { voice: 'A skeptic', says: 'My uncle liked to say that no means no, and that asking twice is only nagging. I was not sure he was right about that. Sometimes he said no before I had even finished my sentence. So I tried something to find out. The next time, I waited a day, and I came back with one new reason. He listened, because the reason was new to him. Sometimes he changed his mind, and sometimes he did not. I think asking again is fair when you bring something that was not there before. Asking louder never worked on him at all. I hold that idea loosely, but I still use it.' },
+    ],
+    closing: 'Think of a time somebody said no to you. What new thing could you bring, if you asked again?',
+  },
+  // End of pass QW (writer WQ4), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -137655,7 +137655,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-29 02:02 AM CST';
+const BUILD_STAMP = '2026-12-29 12:12 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -142618,7 +142618,7 @@ function QVE4Measure({ show = '', size = 300 }) {
     const ink = QVE4UI.ink;
     const line = (x) => react_1.default.createElement("path", { d: `M${x} 3 L${x} ${s.h - 3}`, stroke: ink, strokeWidth: "2.4", strokeLinecap: "round" });
     const svg = (kids) => react_1.default.createElement("svg", { viewBox: `-2 -2 ${s.w + 4} ${s.h + 4}`, width: size, height: Math.round((size * (s.h + 4)) / (s.w + 4)), role: "img", "aria-label": describeChoice(`measure:${show}`), "data-measure": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } }, kids);
-    const card = react_1.default.createElement("rect", { x: "0", y: "0", width: s.w, height: s.h, rx: "8", fill: QVE4UI.card, stroke: ink, strokeWidth: "2.4" });
+    const card = react_1.default.createElement("rect", { x: "0", y: "0", width: s.w, height: s.h, rx: "8", fill: QVE4UI.card, stroke: ink, strokeWidth: Math.max(2.4, (2.1 * s.w) / size) });
     if (s.kind === 'w')
         return svg(s.rooms.map((r, i) => react_1.default.createElement("g", { key: i, "data-room": r.name },
             react_1.default.createElement("clipPath", { id: `${clip}${i}` },
@@ -164974,7 +164974,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
     const litAt = (i) => (lit && lit.i === i ? lit.s : null);
     const worded = [insight.answer, ...insight.wrong.map((w) => w.choice)].some((c) => typeof face(c) === 'string' && String(c).length > 3 && !Object.prototype.hasOwnProperty.call(VOICE_SOUNDS, String(c)));
     const drawn = (c) => typeof face(c) !== 'string' || !worded;
-    const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance):|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
+    const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
     const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
     (0, react_1.useEffect)(() => {
         const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -179033,7 +179033,7 @@ function EduSphereScreens() {
                                 react_1.default.createElement(Picture, { visual: q.explainVisual, note: record.preview ? undefined : false })))),
                         !readAloud && insight && insight.any && react_1.default.createElement("p", { style: { margin: '8px 0 0', textAlign: 'center' } },
                             react_1.default.createElement("button", { type: "button", "data-more-info-link": "", onClick: () => setMoreInfo(true), style: { ...linkBtn, fontSize: 14 } }, "More Info")))),
-                    moreInfo && insight && insight.any && react_1.default.createElement(MoreInfoSheet, { insight: insight, face: (c) => choiceFace(c, /^print:/.test(String(c)) ? 1 : 0.6, true), visual: q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null), young: readAloud, onClose: () => setMoreInfo(false) })),
+                    moreInfo && insight && insight.any && react_1.default.createElement(MoreInfoSheet, { insight: insight, face: (c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true), visual: q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null), young: readAloud, onClose: () => setMoreInfo(false) })),
                 react_1.default.createElement("div", { "data-practice-next": "", style: { scrollMarginBottom: 56 } }, checked && !wasCorrect && readAloud
                     ? react_1.default.createElement(Btn, { full: true, halo: true, onClick: tryAgain }, "Try again")
                     : checked

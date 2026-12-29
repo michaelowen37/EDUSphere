@@ -3313,7 +3313,7 @@ function QVE4Measure({ show = '', size = 300 }) {
   const s = qve4Scene(show); const clip = `qve4clip${useId().replace(/:/g, "")}`; if (!s) return null; const ink = QVE4UI.ink;
   const line = (x) => <path d={`M${x} 3 L${x} ${s.h - 3}`} stroke={ink} strokeWidth="2.4" strokeLinecap="round" />;
   const svg = (kids) => <svg viewBox={`-2 -2 ${s.w + 4} ${s.h + 4}`} width={size} height={Math.round((size * (s.h + 4)) / (s.w + 4))} role="img" aria-label={describeChoice(`measure:${show}`)} data-measure={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>{kids}</svg>;
-  const card = <rect x="0" y="0" width={s.w} height={s.h} rx="8" fill={QVE4UI.card} stroke={ink} strokeWidth="2.4" />;
+  const card = <rect x="0" y="0" width={s.w} height={s.h} rx="8" fill={QVE4UI.card} stroke={ink} strokeWidth={Math.max(2.4, (2.1 * s.w) / size)} />;   // at least two pixels at any size, as the comparing cards' (More Info draws it small)
   if (s.kind === 'w') return svg(s.rooms.map((r, i) => <g key={i} data-room={r.name}><clipPath id={`${clip}${i}`}><rect x="1" y={r.y + 1} width={s.w - 2} height="60" rx="7" /></clipPath><g clipPath={`url(#${clip}${i})`}><rect x="0" y={r.y} width={s.w} height="62" fill={QVE4UI.wall[r.name === 'shelf' || r.name === 'bed' || r.name === 'rug' ? 0 : 1]} /><rect x="0" y={r.y + 49} width={s.w} height="13" fill={QVE4UI.floor[i]} />{qve4Big(r.name, r.x, r.y + 18, r.long, r.y + 54)}</g>
     {r.string ? <g data-string=""><path d={`M${r.x} ${r.y + 9} L${r.x + r.string} ${r.y + 9}`} stroke={QVE4UI.string} strokeWidth="4" strokeLinecap="butt" /><path d={`M${r.x} ${r.y + 4} L${r.x} ${r.y + 14} M${r.x + r.string} ${r.y + 4} L${r.x + r.string} ${r.y + 14}`} stroke={QVE4UI.string} strokeWidth="3" strokeLinecap="round" /></g> : null}<rect x="0" y={r.y} width={s.w} height="62" rx="8" fill="none" stroke={ink} strokeWidth="2.4" /></g>));
   if (s.kind === 'r') return svg(<>{card}<rect x={s.ruler.x} y={s.ruler.y} width={s.ruler.long} height={s.ruler.high} rx="2" fill={QVE4UI.wood} stroke={ink} strokeWidth="1.8" />{s.lines.map((l) => <g key={l.n}><path d={`M${l.x} ${s.ruler.y} L${l.x} ${s.ruler.y + 13}`} stroke={ink} strokeWidth="2" /><text x={l.x} y={s.ruler.y + 27} textAnchor="middle" fontFamily={FONT} fontSize="14" fontWeight="700" fill={ink}>{l.n}</text></g>)}
@@ -12383,7 +12383,11 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // Since pass PP (engineer PC3) a lunch, a heart or somebody moving, resting or feeling something (fuel:) does too, drawn at 140, so each food on a
   // tray and each beat can be seen; a food or a thing alone (fuel:rice) keeps the small box.
   // Since pass QS (engineer T1) a row of steps, a pattern or a row of moves (coder:steps.bread.jam.shut) does too.
-  const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance):|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
+  // Since pass QV (its last paper read) grade 1's wide pictures do too: sticks and frames of ten (bundle:), two numbers and a sign (compare:), a
+  // thing over its units or on a ruler (measure:), a number line (openline:), a tally row (chart:t.) and three coins or more (cents:). In the
+  // 64-pixel box they drew 52 pixels wide and 12 tall, too small to count or read.
+  // So do two things in one picture (icon:duck~on-fridge) and a written line of a few words (lined:), which drew 38 and 54 pixels wide there.
+  const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -24643,7 +24647,7 @@ function EduSphereScreens() {
           )}
           {/* A print answer at its own size in More Info (pass NI's round one screen read: Write your name's tries, the comparison its question is
             about, drew at 13 pixels under the question's own name at 28; FitText still fits the row). */}
-          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^print:/.test(String(c)) ? 1 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
+          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
         </div>
         {/* A pre-reader who got it wrong tries again. Nobody moves on from a wrong answer. The row is a scroll cue's target (pass
             MH, the alignment read): a pre-reader's reason after a wrong tap can push Try again below a short phone's screen, where a

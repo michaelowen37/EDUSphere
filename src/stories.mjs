@@ -21422,6 +21422,8 @@ export const COLOR_PAGES = {
   'ask-count-and-search': ['D671', 'A child and a grandmother at a kitchen table looking at a tablet together, with a paper chart and two crayons beside it, a window with a bird on the sill, a fruit bowl and a potted plant'],
   'kind-when-you-type': ['D672', 'A child sitting in a beanbag chair typing on a tablet with a big smile, a dog resting its chin on the chair, a heart shaped cushion, a shelf of books with blank covers and stars on the wallpaper'],
   'make-it-and-save-it': ['D673', 'Two children at a desk making a page about a pet fish on a tablet, a round fish bowl with one fish beside them, a camera, a jar of pencils, a plant and a paper boat'],
+  'choose-and-place': ['D653', 'A child at a big table making a picture from cut paper, one large circle, one large square and one large triangle on the sheet, with a cat asleep on a chair and a window full of clouds'],
+  'move-to-the-beat': ['D654', 'Four children moving to music in a yard, one marching, one clapping, one in a wheelchair rolling along and one swaying, while a grown-up plays a big drum, with flags on a string between two trees'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

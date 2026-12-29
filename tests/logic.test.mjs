@@ -47329,6 +47329,23 @@ for (const cfg of [
 })(); }
 // END qwqt
 
+// What a picture shows is what its line says (pass QW, the screen read SCX1; qwsx1): a tank whose lid is off shows it off, no marks stand on the floor
+// before the ball has rolled, a chair in the words stands in the picture, the drum beside the big whistle is the little one, the flute that is metal is
+// silver, and the crossed hoops stand large enough to see what is in them. Each check is given its old fault and must catch it.
+{ await (async () => {
+  const UI = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const shown = (v) => JSON.stringify(v || null);
+  const faults = (id, say, show) => [[/\blid (?:comes|is taken) off|takes the lid off/.test(say) && /eco[.]glass(?:dry|drops)/.test(show), 'lid'], [id === 'say-it-then-test-it' && /Does a taller ramp|Which plan answers/.test(say) && /test~ramp"/.test(show), 'marks'], [id === 'say-it-then-test-it' && /\bchair\b/.test(say) && !/chair/.test(show), 'chair'], [/has a little drum/.test(say) && /size[.]drum[.]1"/.test(show), 'drum']].filter(([bad]) => bad).map(([, n]) => n);
+  const lines = ['science-1', 'music-1'].flatMap((c) => L.COURSES.find((x) => x.id === c).modules.flatMap((m) => m.lesson.script.map((l) => [m.id, l.say, shown(l.show)])));
+  const asks = L.COURSES.find((x) => x.id === 'science-1').modules.flatMap((m) => m.generators.flatMap((g) => Array.from({ length: 40 }, (_, i) => { const q = L.generateQuestion(g, i + 1); return [m.id, `${q.story || ''} ${q.prompt}`, shown(q.visual)]; })));
+  const bad = [...lines, ...asks].map(([id, s, v]) => [id, faults(id, s, v)]).filter(([, f]) => f.length);
+  const planted = [faults('inside-a-terrarium', 'What if the lid comes off for many days?', shown({ kind: 'bio', show: 'eco.glassdry+eco.snailshut' })), faults('say-it-then-test-it', 'Does a taller ramp send a ball farther?', shown({ kind: 'icon', name: 'test~ramp' })), faults('say-it-then-test-it', 'The block stopped before the chair.', shown({ kind: 'icon', name: 'guess~block-short' })), faults('high-and-low', 'Barnabas has a little drum', shown({ kind: 'studio', show: 'size.drum.1' }))].map((f) => f.join());
+  ok(`qwsx1: a picture shows what its line or question says of a lid, a ramp's marks, a chair and a little drum (${lines.length} lines, ${asks.length} questions; the four old pictures are caught)`, !bad.length && lines.length > 500 && asks.length > 4000 && planted.join(' ') === 'lid marks chair drum', bad.slice(0, 4).map(String).join(' | ') || planted.join(' '));
+  const drawn = (ui) => [/if \(t === 'flute'\) return <g transform[^\n]*#D5DCE2/.test(ui) && !/\['guitar', 'flute', 'drum'\]/.test(ui), /\/\^\(\?:pile\|hoops\)~\/[.]test\(v[.]name\)/.test(ui), /  nolid: \(sw\)/.test(ui) && /  lidoff: \(sw\)/.test(ui), /const wide = [^\n]*QWR_TILE[.]test/.test(ui)].map(Number).join('');
+  const old = UI.replace("['guitar', 'drum'].includes(t)", "['guitar', 'flute', 'drum'].includes(t)").replace('/^(?:pile|hoops)~/', '/^pile~/').replace('  nolid: (sw)', '  gone: (sw)').replace(' || QWR_TILE.test(String(c)) ||', ' ||');
+  ok('qwsx1: the instruments\' flute is silver, hoops stand at a card\'s size beside the thing to sort, the tank without its lid is drawn, and a row of notes is as wide as More Info\'s sheet (each old way is caught)', drawn(UI) === '1111' && drawn(old) === '0000', `${drawn(UI)} ${drawn(old)}`);
+})(); }
+// END qwsx1
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

@@ -18663,7 +18663,8 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   // 7. The four children's names, in these lessons and their two painting rows alone.
   const S = await import('../src/stories.mjs'); const art = readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8');
   const NAMES = ['Chester', 'Sakura', 'Chioma', 'Spencer'];
-  const elsewhere = (text) => NAMES.filter((n) => new RegExp(`\\b${n}\\b`).test(text));
+  // Since pass QW a song's own title (Sakura, Sakura, in What is this song for?) is no child's name.
+  const elsewhere = (text) => NAMES.filter((n) => new RegExp(`\\b${n}\\b`).test(text.replace(/\bSakura, Sakura\b/g, '')));
   const otherLessons = L.MODULES.filter((m) => !MODS.includes(m.id)).map((m) => JSON.stringify([m.lesson, m.title, m.tagline])).join('\n');
   const otherBanks = Object.keys(L.GENERATORS).filter((g) => !BANKS.includes(g) && /^p[34]-/.test(g)).map((g) => JSON.stringify(L.generateQuestion(g, 1))).join('\n');
   const artOthers = art.split('\n').filter((l) => !/^\| (?:P238|P239) \|/.test(l)).join('\n');
@@ -21142,7 +21143,8 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   ok('a skipped certificate is remembered and pending ones are the rest', L.certificatesPending(L.findStudent(r, 'S-9'), ['K', '1']).join() === '1');
 })(); }
 { await (async () => { // Taught before asked: a ratchet on tools/untaught.mjs. History is clean; the rest may only shrink.
-  const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
+  // Since pass QW a number written as a word (six more votes) is a number, as 6 is; the same list stands in tools/untaught.mjs.
+  const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']);
   // A picture is never a recall answer: since pass OF (engineer E1) the pieces of a shape too (sticks:made-square-long), and since pass OH
   // (engineer E1) a picture of where a thing is (where:cat-under-table), and since pass OI (engineer E1) a row of pieces in a pattern
   // (row:red.blue.red.blue), and since pass OJ (engineer E1) a container drawn full, empty or part full (fill:cup-full, hold:glass-spill),

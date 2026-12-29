@@ -45308,7 +45308,7 @@ const qxitFault = (q) => { for (const t of [...(q.visual ? [`studio:${q.visual.s
   // Every picture of somebody being paid draws three coins, so a line beside one that names a number of coins says three.
   const paysWrong = (lines) => lines.filter(({ say, show }) => show && show.kind === 'money' && /(?:^|\+)paid\./.test(show.show || '') && [...say.matchAll(/pays \w+ (\w+) coins?/g)].some((m) => NUM[m[1]] !== 3)).map((x) => x.say);
   const lines = mods.flatMap((m) => m.lesson.script || []);
-  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 41 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
+  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 44 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
     && paysWrong([{ say: 'Isidro washes his aunt\'s car with her, and she pays him two coins.', show: { kind: 'money', show: 'paid.wash' } }]).length === 1, paysWrong(lines).join(' | '));
   // Three things a child listened for stand in one row, so none of them waits under the fold.
   const heard = ['spk-hear-detail', 'spk-which-step', 'spk-left-out', 'spk-on-topic']; const stacked = (qs) => qs.filter((q) => q.choices.length === 3 && q.choices.every((c) => /^(?:icon|swatch):/.test(c)) && !q.sideBySide).length;

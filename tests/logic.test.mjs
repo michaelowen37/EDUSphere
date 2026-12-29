@@ -46845,7 +46845,7 @@ for (const cfg of [
   const THING = { tied: 'shoe', zipped: 'jacket', locked: 'lock', wrapped: 'gift', packed: 'bag', folded: 'blanket', loaded: 'wagon' };
   const LAST = [[/pulled the lace/, 'untied'], [/zipper back down/, 'unzipped'], [/turned the key/, 'unlocked'], [/paper off/, 'unwrapped'], [/took everything out/, 'unpacked'], [/spread it out/, 'unfolded'], [/boxes off/, 'unloaded'], [/tied my shoe again/, 'retied'], [/packed it again/, 'repacked'], [/folded it again/, 'refolded'], [/loaded the wagon again/, 'reloaded'], [/filled it again/, 'refilled'], [/built it again/, 'rebuilt'], [/read it again/, 'reread'], [/painted it again/, 'repainted'], [/heated it again/, 'reheated']];
   const ENDS = [[/eggs/, 'careful'], [/paintbrush/, 'careless'], [/kite is red/, 'colorful'], [/see right through/, 'colorless'], [/sets the table/, 'helpful'], [/puppy/, 'playful'], [/wishes/, 'hopeful'], [/hug/, 'thankful'], [/sky is blue/, 'cloudless'], [/plate/, 'spotless'], [/gums/, 'toothless'], [/bandage/, 'painless'], [/spit out/, 'seedless']];
-  const TRUE_THEN = ['unlocked|Can you open the gate', 'unzipped|Is my jacket open', 'unwrapped|Can I see', 'unfolded|spread out', 'untied|lace loose', 'unpacked|clothes out', 'refilled|something in', 'rebuilt|two times', 'reread|before', 'repainted|new paint', 'reloaded|boxes on'];
+  const TRUE_THEN = { 'Is my jacket open?': /unzipped/, 'Can you open the gate with no key?': /unlocked/, 'Can I see what the gift is?': /unwrapped/, 'Is the blanket spread out?': /unfolded/, 'Is my lace in a bow?': /retied/, 'Are my clothes in the bag?': /repacked/, 'Are the boxes on the wagon?': /reloaded/, 'Is there something in my cup?': /refilled my cup\.$/, 'Is my tower standing up?': /rebuilt it\.$/, 'Is my soup hot?': /reheated it\.$/ };
   const lone = (rows, s) => { const hit = rows.filter(([re]) => re.test(s)); return hit.length === 1 ? hit[0][1] : null; }; const yn = (b) => (b ? 'Yes' : 'No');
   const judge = (g, q) => { const p = q.prompt; const s = q.story || ''; const v = q.visual && q.visual.show ? q.visual.show.split('.') : []; let m;
     if (g === 'qxf-two-which') { m = /what (\w+) means/.exec(p); return t(`word.${m[1]}.${sense(m[1], s)}`); }
@@ -46855,7 +46855,7 @@ for (const cfg of [
     if (g === 'qxf-two-other') return t(`word.${v[1]}.${v[2] === 'a' ? 'b' : 'a'}`);
     if (g === 'qxf-un-now') { m = /Then I (un)?(\w+) it/.exec(s); return t(`state.${THING[m[2]]}.${m[1] ? 'off' : 'on'}`); }
     if (g === 'qxf-un-word') return lone(LAST, s); if (g === 'qxf-un-ends') return lone(ENDS, s);
-    if (g === 'qxf-un-then') return yn(TRUE_THEN.some((x) => { const [w, a] = x.split('|'); return new RegExp(w).test(s) && p.includes(a); }));
+    if (g === 'qxf-un-then') return TRUE_THEN[p] ? yn(TRUE_THEN[p].test(s)) : null;
     if (g === 'qxf-opposite') { m = /opposite of (\w+)/.exec(p); return OPP.find((x) => x.includes(m[1])).find((w) => w !== m[1]); }
     if (g === 'qxf-num-plate') return v[2]; if (g === 'qxf-num-which') return q.choices.find((c) => c.endsWith(`.${v[2]}`));
     if (g === 'qxf-num-find') { m = /Which (\w+) has the number (\w+)/.exec(p); return t(`sign.${m[1]}.${NUM.indexOf(m[2])}`); }

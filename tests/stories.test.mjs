@@ -543,6 +543,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'a-and-b apple': 'a whole apple from the fruit bowl, held up high by a three-year-old to say its name, never bitten, Grandma with him (the story, S1405) and drawn whole on the grass beside a ball and a teddy bear (D41); the AAP lists raw fruit chunks, such as apple pieces (pass OD)',
     'lesson:a-and-b apple': 'the word apple, said for its first letter, A; no apple is eaten (pass OD)',
     'a-e-and-i apple': 'a whole red apple a four-year-old carries in both hands into a pillow igloo for its first sound, never bitten, Grandpa beside her (the story, S4146, S4147, D303); three rows say no apple is in view (pass OD)',
+    'lesson:zero-and-five apple': 'whole apples on a plate, drawn to be counted; nobody eats one (pass QX)',
+    'lesson:same-number-to-ten apple': 'whole apples matched one to one with other things, drawn; nobody eats one (pass QX)',
     'lesson:a-e-and-i apple': 'the word apple, said for its first sound; no apple is eaten (pass OD)',
     'tell-it-again apple': 'a fox in the story Mom reads eats an apple, no child, and the coloring page shows only its core on the grass beside the fox (D317) (pass OD)',
     'lesson:tell-it-again apple': 'a fox in a told story eats an apple, the first thing it does; no child eats one (pass OD)',
@@ -615,6 +617,9 @@ for (const [, cs, id] of LONG_ENTRIES) {
   const CHILD = /\b(child|children|boy|girl|kids?|baby|toddler)\b/i;
   const ADULT = /\b(grown-ups?|woman|man|teacher|mom|mother|dad|father|grandpa|grandma|grandmother|grandfather|parent|lifeguard|adult|aunt|uncle|coach|librarian|crossing guard|police officer)\b/i;
   const HEIGHT_READ = {
+    D647: 'four small pictures of what the lesson\'s words mean, the duck alone on the pond, the truck parked on its own and the child by a tree, away from both (pass QX)',
+    P663: 'a child ducking under a low branch on flat ground, both feet down; the duck walks behind on the grass, with no water near (pass QX)',
+    P683: 'two children on a flat grassy field, a wheelchair rolling slowly, no road and no water (pass QX)',
     S161: 'a road printed on a play mat, a toy on the playroom floor',
     S3859: 'a beach ball, a toy, on the playroom floor',
     S1462: 'climbing onto a swing seat a friend holds still, at no height',

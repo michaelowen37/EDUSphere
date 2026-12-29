@@ -21682,6 +21682,10 @@ export const COLOR_PAGES = {
   // Kindergarten social studies (pass QT, engineer CD): George Washington and Columbus have lessons of their own, each with its page.
   'homes-from-the-land': ['D637', 'A longhouse covered with sheets of tree bark at the edge of a forest, with three children playing in front, a dog, a stack of firewood and tall trees behind'],
   'hunted-and-traded': ['D638', 'Two families trading outside, one holding out a clay pot and one holding a rolled hide, with baskets of corn, squash and beans on the ground and trees behind'],
+  // Lost in Texas, The gold that was not there and A mission in the woods, their pages (pass QX, engineer YB).
+  'a-shipwreck-in-texas': ['D639', 'A small wooden sailboat on wavy water near a beach, two people on the sand holding up a tray of fish, shells and a crab in front, and seabirds in the sky'],
+  'looking-for-gold': ['D640', 'A town of stone houses with flat roofs, one on top of another, with ladders between them, a big shaggy bison and tall grass in front, and mountains behind'],
+  'a-priest-on-the-road': ['D685', 'A small wooden church with a cross on its roof and a tall round grass house side by side in a pine forest, a corn field in front, a rabbit and two birds'],
   'george-washington': ['D470', 'General George Washington in a long coat and a three-cornered hat, sitting on a big horse in a snowy camp, two pointed tents and a small campfire behind him, bare trees and a rail fence with snow on it, drawn as an outline to color'],
   'columbus-crosses-the-ocean': ['D471', 'Three wooden sailing ships with big square sails crossing a wavy ocean, a small island with palm trees far ahead, seabirds over the ships, two fish jumping and a big sun with striped clouds, drawn as an outline to color'],
   // Coloring pages of the two new History lessons (pass QT, engineer CE): the globe with a letter and an airplane, and a corner of a town. No people.

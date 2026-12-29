@@ -285,7 +285,9 @@ step "13y/13 every drawing on an answer tile, at its edge, in the dark theme" /t
 # paper boxes and the paper's palette, about eight and a half minutes alone, so its limit was about twice that. Pass OE's check.sh run
 # took 799 of its 1,030 seconds (its NOTE; the pass's new kinds, parts, spots, things, fingers and ways, read too), so its limit is
 # 1,600, about twice that.
-step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 7800 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
+# Pass QV's last run alone took 6,914 seconds of 7,800 beside one other browser, with grade 1's new questions to read, so its limit is 14,000,
+# about twice.
+step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 14000 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
 # No word of a pre-K lesson line, its say-along strip or a practice round's feedback lies under the scroll cue on a short phone (pass NE,
 # EARMARKS A63, the screen read): every read-aloud pre-K lesson line at 320 by 568 and 375 by 667 in both themes, and every pre-K bank
 # after a first wrong tap and the right one, each of its six seeds in one of the four in turn, with the fix undone in the page caught on
@@ -297,7 +299,8 @@ step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/e
 # pass's eight lessons and forty banks read too), so its limit is 1,570, about twice that.
 # Since pass NH the cue's words keep their whole log in /tmp/edu_cue_words.log, as the click-through does, since check.sh's first run of
 # that pass ended 48 passed, 1 failed here, with the failing check's own line lost to tail, and the step run alone passed all 49.
-step "13m/13 no word under the scroll cue on a short phone, in both themes" /tmp/edu_cuewords.txt && { run "the cue's words" 2400 node tests/e2e/cue-words.mjs > /tmp/edu_cue_words.log 2>&1; tail -1 /tmp/edu_cue_words.log | tee /tmp/edu_cuewords.txt; grep -q " 0 failed" /tmp/edu_cuewords.txt || failed; }
+# Pass QV's run of December 29, 2026 took 1,963 of its 2,400 seconds beside two other lanes, so its limit is 4,000, about twice.
+step "13m/13 no word under the scroll cue on a short phone, in both themes" /tmp/edu_cuewords.txt && { run "the cue's words" 4000 node tests/e2e/cue-words.mjs > /tmp/edu_cue_words.log 2>&1; tail -1 /tmp/edu_cue_words.log | tee /tmp/edu_cuewords.txt; grep -q " 0 failed" /tmp/edu_cuewords.txt || failed; }
 # The grown-up's card on a device with no voice (Q91, Mikey's answer in pass NG: "Q91 - A"): the 24 letters banks show a card with the
 # words to say until Ready, the words and the answers never on the screen together, in both themes, and at 320 by 568 (323 seconds alone
 # after pass NG's round two, so its limit was 660). Since the third read it walks a phone held sideways too and sweeps the which-sound

@@ -30722,7 +30722,7 @@ function HEALTH1_FEELINGS_MODULES() { const c = (show) => ({ kind: 'civic', show
       pictures: [{ serial: 'P685', alt: 'A boy with a jump rope on a playground, one foot on the rope, smiling a little with one hand on his heart', step: 1 }],
       script: [
         { say: 'Mehmet is learning to jump rope. Oops, he trips! He says to himself, I am so bad at this. Would he say that to a friend? No!', show: c('lf.trip') },
-        { say: 'What would he say to a friend who trips? This is hard, and you can try again. So he says those kind words to himself, too.', show: c('lf.friend') },
+        { say: 'What would he say to a friend who trips? This is hard, and you can try again. So he puts a hand on his heart, and he says those kind words to himself, too.', show: c('lf.friend') },
         { say: 'Kind words are true words. He does not say, I am the best in the world. He says, I got two jumps today.', show: c('lf.friend') },
         { say: 'Words are not the only way. Rest when you are tired, drink when you are thirsty, and ask for help. All of those are kind to yourself.', show: c('lf.rest') },
         { say: 'Everybody has things that are easy now and things that are still hard. Drawing is easy for Mehmet. The jump rope is a place to grow.', show: c('lf.draw+lf.trip') },
@@ -30739,7 +30739,7 @@ function HEALTH1_FEELINGS_MODULES() { const c = (show) => ({ kind: 'civic', show
         { say: 'Your turn, with a grown-up. Pick one goal for your health, together. What small step could you do today? Then say one kind thing to yourself about it.', show: c('lf.chart') },
       ],
     },
-    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.4A in part (discuss ways to be kind to self and how to identify areas for growth; this lesson teaches both, and leaves out the child\'s own discussing, which a grown-up hears and the app cannot) and 1.4B in part (explain the importance of goal setting and task completion; this lesson teaches it, and leaves out the child\'s own explaining), and Physical Education, Grade 1 (Adopted 2020), 116.13(b)(9)(A) in part (develop a health-related goal with teacher guidance; this lesson shows a boy and his grandfather making one, and leaves out the child\'s own, which its last line starts with a grown-up). Talking to yourself kindly is as Sesame Workshop tells of it, the word yet as Seattle Children\'s Hospital does, and small steps toward a goal as the University of Wisconsin-Madison Extension does.'],
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.4A in part (discuss ways to be kind to self and how to identify areas for growth; this lesson teaches both, and leaves out the child\'s own discussing, which a grown-up hears and the app cannot) and 1.4B in part (explain the importance of goal setting and task completion; this lesson teaches it, and leaves out the child\'s own explaining), and Physical Education, Grade 1 (Adopted 2020), 116.13(b)(9)(A) in part (develop a health-related goal with teacher guidance; this lesson shows a boy and his grandfather making one, and leaves out the child\'s making a goal of their own, which its last line starts with a grown-up). Talking to yourself kindly is as Sesame Workshop tells of it, the word yet as Seattle Children\'s Hospital does, and small steps toward a goal as the University of Wisconsin-Madison Extension does.'],
     generators: ['qxl-kind-words', 'qxl-kind-step', 'qxl-kind-grow', 'qxl-kind-left', 'qxl-kind-why'],
   },
   {
@@ -30760,7 +30760,7 @@ function HEALTH1_FEELINGS_MODULES() { const c = (show) => ({ kind: 'civic', show
       example: { ...c('lf.stage+lf.bed'), caption: 'Butterflies before a show, and a sad day after a loss. Both are stress.' },
       pictures: [{ serial: 'P686', alt: 'A girl in a paper crown at the edge of a small school stage, one hand on her belly, smiling a little, with the curtain open beside her', step: 0 }],
       script: [
-        { say: 'It is almost time for the show! Demetra\'s heart beats fast, and her stomach feels fluttery, as if butterflies were in there. That is stress.', show: c('lf.wings+lf.stage') },
+        { say: 'It is almost time for the show! Demetra waits at the edge of the stage. Her heart beats fast, and her stomach feels fluttery, as if butterflies were in there. That is stress.', show: c('lf.wings+lf.stage') },
         { say: 'Stress is your body getting ready for something big or new. It wakes you up and helps you do your best.', show: c('lf.wings') },
         { say: 'Demetra walks onto the stage and says her line. Everybody claps! The butterflies are gone, and she feels proud. That was good stress.', show: c('lf.stage') },
         { say: 'What else could bring good stress? A race, a first ride down a big slide, or a birthday party. It is about something you want to do, and it ends soon.', show: c('lf.race+lf.slide+lf.cake') },

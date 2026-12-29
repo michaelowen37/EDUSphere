@@ -21412,7 +21412,7 @@ export const COLOR_PAGES = {
   'what-food-gives-you': ['D658', 'A girl at a picnic table with an open lunch box, a carrot, an orange, a bowl of beans and a cup of milk in front of her, a cat under the bench and a tree with apples behind her'],
   'how-much-how-sweet': ['D659', 'A girl and her dad in a kitchen reading the back of a jar together, a bowl of apples, a tennis ball, a deck of cards face down and a plate on the table, and a cat on a chair'],
   'warm-up-cool-down': ['D660', 'Children getting ready for a race in a park, one boy marching in place, one girl rolling her wheelchair, one child stretching, with a water bottle on the grass, a tree and a small dog watching'],
-  'when-feelings-get-loud': ['D661', 'A girl marching across a living room rug with her arms swinging, a tall tower of blocks beside her, a radio on a shelf, a cat asleep on a cushion, and a big plant by the window'],
+  'when-feelings-get-loud': ['D661', 'A girl marching across a living room rug with her knees high, a tall tower of blocks beside her, a radio on a shelf, a cat asleep on a cushion, and a big plant by the window'],
   'kind-to-myself': ['D662', 'A boy jumping rope on a playground, a chart with stars taped to the fence behind him, his grandpa clapping on a bench, a small dog, and birds in a big tree'],
   'happy-stress-hard-stress': ['D663', 'A girl in a paper crown on a small school stage, a long curtain at each side, a painted tree and a painted moon behind her, and three children clapping on a rug in front'],
   'learning-another-way': ['D664', 'Two boys in a yard listening to a bird on a branch, one with headphones around his neck and one hand to his ear, a puzzle on a blanket beside them, flowers and a fence behind them'],

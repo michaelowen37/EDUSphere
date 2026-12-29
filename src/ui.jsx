@@ -11619,7 +11619,7 @@ const qtsaKid = (who, pose, e) => { const K = QTSAUI_KIDS[who]; const body = K.b
     inner: () => <g>{face(qtsaMouth('flat'))}{qtsaCloud(e, <g key="i"><path d="M66 23 Q70 14 74 22 Q78 30 82 21 Q85 14 88 20" fill="none" {...qtsaSt(OH1_INK, 3)} /></g>)}</g>,
     clap: () => <g>{op2uiArm('M24 80 Q28 72 44 72', body, e, 46, 72)}{op2uiArm('M76 80 Q72 72 56 72', body, e, 55, 72)}<path d="M50 58 L50 52 M40 61 L36 56 M60 61 L64 56" {...qtsaSt(e, 3)} /></g>,
     jump: () => <g>{op2uiArm('M78 84 Q74 72 54 74', body, e, 50, 74)}<path d="M37 68 Q32 74 37 80 M63 62 Q69 66 67 72" fill="none" {...qtsaSt(e, 3)} /></g>,
-    ears: () => <g>{op2uiArm('M22 84 Q6 66 25 45', body, e, 30, 38, 7.5)}{op2uiArm('M78 84 Q94 66 75 45', body, e, 70, 38, 7.5)}</g>,
+    ears: () => <g>{op2uiArm('M22 84 Q6 64 25 41', body, e, 30, 34, 7.5)}{op2uiArm('M78 84 Q94 64 75 41', body, e, 70, 34, 7.5)}</g>,
     leap: () => <g>{op2uiArm('M24 76 Q8 56 14 24', body, e, 14, 18)}{op2uiArm('M76 76 Q92 56 86 24', body, e, 86, 18)}</g>,
     sign: () => <g>{op2uiArm('M24 82 Q12 72 22 60', body, e, 25, 56, 8)}{op2uiArm('M76 82 Q88 72 78 60', body, e, 75, 56, 8)}<path d="M13 50 Q9 56 12 62 M87 50 Q91 56 88 62" fill="none" {...qtsaSt(e, 3)} />{[[25, 56, -1], [75, 56, 1]].map(([a, b, s]) => <path key={a} d={`M${a - s * 2} ${b - 7} L${a - s * 4} ${b - 15} M${a + s * 3} ${b - 7} L${a + s * 4} ${b - 15}`} {...qtsaSt(e, 6)} />)}{[[25, 56, -1], [75, 56, 1]].map(([a, b, s]) => <path key={`y${a}`} d={`M${a - s * 2} ${b - 6} L${a - s * 4} ${b - 14} M${a + s * 3} ${b - 6} L${a + s * 4} ${b - 14}`} {...qtsaSt(OE3_HAND_YELLOW, 3)} />)}</g> }[pose];
   return <g>{man}{own ? own() : null}</g>; };

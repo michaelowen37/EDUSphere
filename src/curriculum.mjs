@@ -1365,16 +1365,17 @@ export const CURRICULUM = [
     source: 'Texas Essential Knowledge and Skills, Science, Grade 1 (19 TAC §112.3, Adopted 2021; the 2021 grade 1 standard has no Sun and Moon expectation); Next Generation Science Standards, Grade 1',
     standards: [
       { framework: 'TEKS', code: '1.5A', text: 'Identify and use patterns to describe phenomena or design solutions.', moduleIds: ['sun-moon-patterns'] },
+      { framework: 'TEKS', code: '1.5D', text: 'Examine the parts of a whole to define or model a system.', moduleIds: ['parts-make-a-whole'] },
       { framework: 'TEKS', code: '1.6B', text: 'Explain and predict changes in materials caused by heating and cooling.', moduleIds: ['water-changes'] },
-      { framework: 'TEKS', code: '1.8A', text: 'Investigate and describe applications of heat in everyday life such as cooking food or using a clothes dryer.', moduleIds: ['water-changes'] },
-      { framework: 'TEKS', code: '1.8B', text: 'Describe how some changes caused by heat may be reversed such as melting butter and other changes cannot be reversed such as cooking an egg or baking a cake.', moduleIds: ['water-changes'] },
+      { framework: 'TEKS', code: '1.8A', text: 'Investigate and describe applications of heat in everyday life such as cooking food or using a clothes dryer.', moduleIds: ['can-it-change-back'] },
+      { framework: 'TEKS', code: '1.8B', text: 'Describe how some changes caused by heat may be reversed such as melting butter and other changes cannot be reversed such as cooking an egg or baking a cake.', moduleIds: ['can-it-change-back'] },
       { framework: 'TEKS', code: '1.12A', text: 'Classify living and nonliving things based upon whether they have basic needs and produce young.', moduleIds: ['animal-needs'] },
       { framework: 'TEKS', code: '1.13A', text: 'Identify the external structures of different animals and compare how those structures help different animals live, move, and meet basic needs for survival.', moduleIds: ['animal-needs'] },
       // Every other expectation of 19 TAC §112.3, with no lesson yet, in TEA's own words (Plans listed whole, above the first plan). Left
       // out: scientific and engineering practices, statements (1) to (4), and recurring themes and concepts, statement (5): 22 expectations
       // the section's own headings name as practices, met through the lessons and not listed as rows.
-      { framework: 'TEKS', code: '1.6A', text: 'Classify objects by observable physical properties, including, shape, color, and texture, and attributes such as larger and smaller and heavier and lighter.', moduleIds: [] },
-      { framework: 'TEKS', code: '1.6C', text: 'Demonstrate and explain that a whole object is a system made of organized parts such as a toy that can be taken apart and put back together.', moduleIds: [] },
+      { framework: 'TEKS', code: '1.6A', text: 'Classify objects by observable physical properties, including, shape, color, and texture, and attributes such as larger and smaller and heavier and lighter.', moduleIds: ['two-ways-to-sort'] },
+      { framework: 'TEKS', code: '1.6C', text: 'Demonstrate and explain that a whole object is a system made of organized parts such as a toy that can be taken apart and put back together.', moduleIds: ['parts-make-a-whole'] },
       { framework: 'TEKS', code: '1.7A', text: 'Explain how pushes and pulls can start, stop, or change the speed or direction of an object\'s motion.', moduleIds: [] },
       { framework: 'TEKS', code: '1.7B', text: 'Plan and conduct a descriptive investigation that predicts how pushes and pulls can start, stop, or change the speed or direction of an object\'s motion.', moduleIds: [] },
       { framework: 'TEKS', code: '1.9', text: 'Describe and predict the patterns of seasons of the year such as order of occurrence and changes in nature.', moduleIds: [] },
@@ -1391,7 +1392,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '1.13C', text: 'Compare ways that young animals resemble their parents.', moduleIds: ['like-their-parents'] },
       { framework: 'CCSS', code: 'NGSS 1-ESS1-1', text: 'Use observations of the sun, moon, and stars to describe patterns that can be predicted.', moduleIds: ['sun-moon-patterns', 'day-and-night'] },
       { framework: 'CCSS', code: 'NGSS 1-ESS1-2', text: 'Make observations at different times of year to relate the amount of daylight to the time of year.', moduleIds: ['sun-moon-patterns'] },
-      { framework: 'CCSS', code: 'NGSS 2-PS1-4', text: 'Construct an argument with evidence that some changes caused by heating or cooling can be reversed and some cannot.', moduleIds: ['water-changes'] },
+      { framework: 'CCSS', code: 'NGSS 2-PS1-4', text: 'Construct an argument with evidence that some changes caused by heating or cooling can be reversed and some cannot.', moduleIds: ['water-changes', 'can-it-change-back'] },
       { framework: 'CCSS', code: 'NGSS 1-LS1-1', text: 'Use materials to design a solution to a human problem by mimicking how plants and/or animals use their external parts to help them survive, grow, and meet their needs.', moduleIds: ['animal-needs'] },
       { framework: 'CCSS', code: 'NGSS 1-LS1-2', text: 'Read texts and use media to determine patterns in behavior of parents and offspring that help offspring survive.', moduleIds: ['how-parents-help'] },
       { framework: 'CCSS', code: 'NGSS 1-LS3-1', text: 'Make observations to construct an evidence-based account that young plants and animals are like, but not exactly like, their parents.', moduleIds: ['like-their-parents'] },

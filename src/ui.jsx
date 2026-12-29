@@ -999,9 +999,9 @@ function SavedWorkNote({ text, onDone }) {
 
 // Kindergarten science's piles, rocks, trays, uses and magnets hold more than one small thing each, so on an answer tile they are drawn a little
 // larger than a lone icon, still inside three tiles in a row on a small phone (pass QR, engineer S3; QRS3_ROOMY names them by their looks).
-const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
+const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|(?:hoops|scale|part|heat|tool)~[a-z-]+$|(?:truck|wagon|umbrella|backpack|tricycle)~(?:whole|mixed|heap|(?:heap)?no[a-z]+)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
 // The looks of theirs that are a whole tray, pile or card, with a frame of their own.
-const QRS3_CARD_LOOK = /^(?:pile~|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing$|pole~fish$|crane~scrap$|cupboard~shut$)/;
+const QRS3_CARD_LOOK = /^(?:pile~|(?:hoops|scale|part|heat|tool)~[a-z-]+$|(?:truck|wagon|umbrella|backpack|tricycle)~(?:whole|mixed|heap|(?:heap)?no[a-z]+)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing$|pole~fish$|crane~scrap$|cupboard~shut$)/;
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
   if (tile && look && QRS3_ROOMY.test(name)) size = Math.round(size * 1.28);
@@ -2540,6 +2540,120 @@ function QRS3Bar({ x, y, w = 40, h = 20, ends = 'red-blue', r = 0 }) {
 }
 const QRS3_CARD = (dk) => <rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />;
 const QRS3_ARROW = (d, tip) => <g fill="none" stroke="#1F7A4D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /><path d={tip} /></g>;
+// Grade 1's sorting, parts and heat (pass QW, engineer XA). In plain terms: two hoops that cross, with something red (or blue, or yellow) in one and a shape
+// in the other; a balance with a thing on each side; a toy truck, a wagon, an umbrella, a backpack and a tricycle, each drawn from a table of its own
+// parts, so one part can be left out, or all of them put in a heap or in the wrong places; what heat and cold do, before and after; and machines at work.
+// Each stands on paper that is light in both themes, so one set of colors serves, and nothing is told by color alone.
+const QWAUI = { ink: '#3B3A36', st: { stroke: '#3B3A36', strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' }, line: { fill: 'none', stroke: '#3B3A36', strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' }, red: '#D9594C', blue: '#5C95D6', yellow: '#F2C14E', green: '#62A35C', wood: '#C9935A', steel: '#B9C3C9', dark: '#4A5259', white: '#FFFFFF', water: '#8CC8EE', ice: '#DDF1FB', brown: '#7A4A2B', orange: '#F0913A' };
+const qwauiAt = (kids, [x, y, r = 0, k = 1], key) => <g key={key} transform={`translate(${x} ${y}) rotate(${r}) scale(${k})`}>{kids}</g>;
+// The two hoops: each holds one thing already, its middle is empty, and a drawn label over each says what it is for.
+function QWAHoops({ kind, dk, uid }) {
+  const [c, s] = kind.split('-'); const [left, right] = QWA_HOOPS[kind]; const [fill, edge] = QRS3_INKS[c];
+  return <g>{QRS3_CARD(dk)}<circle cx="36" cy="60" r="29" fill="none" stroke={QWAUI.ink} strokeWidth="4.6" /><circle cx="36" cy="60" r="29" fill="none" stroke={fill} strokeWidth="2.2" /><circle cx="64" cy="60" r="29" fill="none" stroke={QWAUI.ink} strokeWidth="4.6" /><circle cx="64" cy="60" r="29" fill="none" stroke="#FFFFFF" strokeWidth="2.2" />
+    <path d="M9 9 Q20 5 33 9 L33 23 Q20 27 9 23 Z" fill={fill} stroke={edge} strokeWidth="2.4" strokeLinejoin="round" /><g transform="translate(69 6) scale(0.2)"><path d={QRS3_SHAPES[{ round: 'ball', star: 'star', square: 'square' }[s]]} fill="#FFFFFF" stroke={QWAUI.ink} strokeWidth="11" strokeLinejoin="round" /></g>
+    <g transform="translate(11 49) scale(0.22)"><QRS3Thing look={left} dk={false} uid={`${uid}l`} /></g><g transform="translate(67 49) scale(0.22)"><QRS3Thing look={right} dk={false} uid={`${uid}r`} /></g></g>;
+}
+// What stands on the balance, each drawn at its own size, its bottom at 0.
+const QWAUI_LOAD = {
+  beachball: () => <g><circle cx="0" cy="-19" r="19" fill="#FFFFFF" {...QWAUI.st} /><path d="M0 -38 Q-16 -24 -10 -3 Q-1 -20 0 -38 Z" fill={QWAUI.red} {...QWAUI.st} strokeWidth="1.8" /><path d="M0 -38 Q14 -28 19 -19 Q18 -8 10 -3 Q8 -22 0 -38 Z" fill={QWAUI.blue} {...QWAUI.st} strokeWidth="1.8" /></g>,
+  rock: () => <path d="M-9 0 L-11 -6 L-5 -12 L4 -12 L11 -6 L9 0 Z" fill="#9AA19C" {...QWAUI.st} />, brick: () => <g><rect x="-11" y="-10" width="22" height="10" fill="#C4614C" {...QWAUI.st} /></g>,
+  box: () => <g><path d="M-18 -28 L-24 -35 M18 -28 L24 -35" {...QWAUI.line} /><rect x="-18" y="-28" width="36" height="28" fill="#D9A766" {...QWAUI.st} /><path d="M-15 -24 H15" {...QWAUI.line} strokeWidth="2" /></g>,
+  paperbag: () => <path d="M-14 0 L-15 -32 L-10 -28 L-5 -32 L0 -28 L5 -32 L10 -28 L15 -32 L14 0 Z" fill="#CFA873" {...QWAUI.st} />, apple: () => <g><path d="M0 -14 Q-12 -19 -11 -7 Q-9 1 0 0 Q9 1 11 -7 Q12 -19 0 -14 Z" fill={QWAUI.red} {...QWAUI.st} /><path d="M0 -14 Q1 -19 4 -20" {...QWAUI.line} strokeWidth="2.4" /></g>,
+  melon: () => <g><ellipse cx="0" cy="-15" rx="23" ry="15" fill="#4F9A4B" {...QWAUI.st} /><path d="M-12 -27 Q-17 -15 -12 -3 M0 -30 V0 M12 -27 Q17 -15 12 -3" fill="none" stroke="#1F5A2A" strokeWidth="3" /></g>, leaf: () => <g><path d="M-10 -1 Q-6 -12 10 -9 Q6 1 -10 -1 Z" fill="#7DB56E" {...QWAUI.st} strokeWidth="2" /></g>,
+  pumpkin: () => <g><path d="M-2 -28 Q-2 -34 4 -35" {...QWAUI.line} strokeWidth="4" /><ellipse cx="0" cy="-14" rx="21" ry="14" fill={QWAUI.orange} {...QWAUI.st} /><ellipse cx="0" cy="-14" rx="9" ry="14" fill="none" stroke="#A85418" strokeWidth="2.2" /></g>, log: () => <g><rect x="-22" y="-19" width="40" height="19" fill="#9A6B40" {...QWAUI.st} /><ellipse cx="18" cy="-9.5" rx="5" ry="9.5" fill="#E3BE8A" {...QWAUI.st} /><path d="M-16 -13 H8 M-12 -6 H10" fill="none" stroke="#5E3D1C" strokeWidth="2" /></g>,
+  sock: () => <path d="M-3 -17 H5 V-7 L11 -4 Q12 0 8 0 H-1 Q-4 -1 -3 -5 Z" fill={QWAUI.blue} {...QWAUI.st} strokeWidth="2.2" />, metalcup: () => <g><path d="M-11 -24 H11 L9 0 H-9 Z" fill={QWAUI.steel} {...QWAUI.st} /><path d="M-6 -20 L-5 -4 M1 -20 V-4" stroke="#FFFFFF" strokeWidth="3" /></g>, papercup: () => <g><path d="M-11 -24 H11 L9 0 H-9 Z" fill="#FFFFFF" {...QWAUI.st} /><path d="M-10.4 -16 H10.4 L9.8 -8 H-9.8 Z" fill="#7FB8E0" /></g>,
+  clothball: () => <g><circle cx="0" cy="-13" r="13" fill={QWAUI.yellow} {...QWAUI.st} /><circle cx="0" cy="-13" r="9" fill="none" stroke="#7A5E12" strokeWidth="2" strokeDasharray="4 3" /></g>, woodball: () => <g><circle cx="0" cy="-13" r="13" fill="#DDAE72" {...QWAUI.st} /><path d="M-11 -18 Q0 -22 11 -18 M-12 -12 Q0 -16 12 -12 M-10 -6 Q0 -10 10 -6" fill="none" stroke="#6E4420" strokeWidth="2" /></g>,
+  pinecone: () => <g><ellipse cx="0" cy="-10" rx="8" ry="10" fill="#9A6B40" {...QWAUI.st} /><path d="M-6 -13 L0 -9 L6 -13 M-7 -7 L0 -3 L7 -7" fill="none" stroke="#5E3D1C" strokeWidth="2" /></g>, smallbook: () => <g><rect x="-11" y="-7" width="22" height="7" fill="#7E5FA8" {...QWAUI.st} /><path d="M-8 -3.5 H11" stroke="#FFFFFF" strokeWidth="2.4" /></g>,
+  redball: () => <circle cx="0" cy="-12" r="12" fill={QWAUI.red} {...QWAUI.st} />, blueball: () => <circle cx="0" cy="-12" r="12" fill={QWAUI.blue} {...QWAUI.st} />, spoon: () => <g><path d="M-12 -3 H4" {...QWAUI.line} strokeWidth="6" /><path d="M-12 -3 H4" fill="none" stroke={QWAUI.steel} strokeWidth="2.6" strokeLinecap="round" /><ellipse cx="9" cy="-4" rx="7" ry="4" fill={QWAUI.steel} {...QWAUI.st} strokeWidth="2" /></g>, hat: () => <path d="M0 -27 L21 0 H-21 Z" fill={QWAUI.yellow} {...QWAUI.st} />,
+};
+// The balance: a beam on a post. The side that is down holds the heavier thing; level means they weigh the same.
+function QWAScale({ kind, dk }) {
+  const [l, r] = kind.split('-'); const down = QWA_SCALES[kind][2]; const d = down === 'level' ? 0 : down === 'left' ? 11 : -11; const pan = (x, y, what) => <g><path d={`M${x} ${y - 6} V${y}`} {...QWAUI.line} strokeWidth="4" /><path d={`M${x - 20} ${y - 6} H${x + 20} L${x + 15} ${y + 1} H${x - 15} Z`} fill={QWAUI.steel} {...QWAUI.st} />{qwauiAt(QWAUI_LOAD[what](), [x, y - 6, 0, 0.88])}</g>;
+  return <g>{QRS3_CARD(dk)}<path d="M50 62 L62 92 H38 Z" fill={QWAUI.wood} {...QWAUI.st} /><path d={`M26 ${62 + d} L74 ${62 - d}`} {...QWAUI.line} strokeWidth="6.6" /><path d={`M26 ${62 + d} L74 ${62 - d}`} fill="none" stroke={QWAUI.yellow} strokeWidth="3" />{pan(27, 58 + d, l)}{pan(73, 58 - d, r)}<circle cx="50" cy="62" r="4.4" fill="#FFFFFF" {...QWAUI.st} /></g>;
+}
+// The parts. one: the part drawn around 0, 0. Then where it stands when the thing is whole (at), in a heap (heap) and in the wrong places (mixed), and by itself on a tile
+// (alone), each as x, y, turn and size, once for each of its kind.
+const qwauiWheel = <g><circle r="12" fill={QWAUI.dark} {...QWAUI.st} /><circle r="5" fill={QWAUI.steel} {...QWAUI.st} strokeWidth="2" /></g>;
+const QWAUI_PARTS = {
+  truck: { back: <path d="M12 64 H88" {...QWAUI.line} strokeWidth="5" />, parts: {
+    axles: { one: <g><path d="M-22 0 H22" {...QWAUI.line} strokeWidth="7" /><path d="M-22 0 H22" fill="none" stroke={QWAUI.steel} strokeWidth="3" strokeLinecap="round" /></g>, seat: <circle r="4.6" fill={QWAUI.steel} {...QWAUI.st} />, at: [[28, 71], [74, 71]], heap: [[72, 64, 12, 0.86], [70, 85, -8, 0.86]], mixed: [[28, 71], [74, 71]], alone: [[50, 38, -8, 1.6], [50, 64, -8, 1.6]] },
+    bed: { one: <g><path d="M-24 -14 H24 V14 H-24 Z" fill={QWAUI.yellow} {...QWAUI.st} /><path d="M-24 -6 H24 M-10 -6 V14 M8 -6 V14" {...QWAUI.line} strokeWidth="1.8" /></g>, at: [[33, 49]], heap: [[30, 28, -18]], mixed: [[33, 49, 180]], alone: [[50, 50, 0, 1.7]] },
+    cab: { one: <g><path d="M-14 18 V-18 H4 L14 -2 V18 Z" fill={QWAUI.blue} {...QWAUI.st} /><path d="M-7 -11 H2 L9 -1 H-7 Z" fill="#EAF6FC" {...QWAUI.st} strokeWidth="2" /></g>, at: [[74, 45]], heap: [[74, 30, 24]], mixed: [[74, 45, 180]], alone: [[50, 50, 0, 1.8]] },
+    wheels: { one: qwauiWheel, at: [[28, 72], [74, 72]], heap: [[20, 74], [46, 80]], mixed: [[28, 23], [74, 15, 0, 0.9]], alone: [[29, 50, 0, 1.6], [71, 50, 0, 1.6]] } } },
+  wagon: { back: <path d="M28 66 H82" {...QWAUI.line} strokeWidth="5" />, parts: {
+    handle: { one: <g><path d="M0 24 V-22 M-8 -22 H8" {...QWAUI.line} strokeWidth="6.4" /><path d="M0 24 V-22 M-8 -22 H8" fill="none" stroke={QWAUI.wood} strokeWidth="2.6" strokeLinecap="round" /></g>, at: [[22, 44, -22]], heap: [[78, 60, 24]], mixed: [[56, 86, 90]], alone: [[50, 50, 0, 1.6]] },
+    box: { one: <g><path d="M-30 -12 H30 L27 12 H-27 Z" fill={QWAUI.red} {...QWAUI.st} /><path d="M-30 -5 H29" {...QWAUI.line} strokeWidth="1.8" /></g>, at: [[56, 52]], heap: [[42, 26, 10]], mixed: [[56, 52, 180]], alone: [[50, 50, 0, 1.4]] },
+    wheels: { one: qwauiWheel, at: [[38, 74], [74, 74]], heap: [[22, 70], [46, 78]], mixed: [[38, 28], [74, 28]], alone: [[29, 50, 0, 1.6], [71, 50, 0, 1.6]] } } },
+  umbrella: { back: null, parts: {
+    cloth: { one: <path d="M-40 16 Q-36 -22 0 -24 Q36 -22 40 16 Q30 8 20 16 Q10 8 0 16 Q-10 8 -20 16 Q-30 8 -40 16 Z" fill={QWAUI.blue} {...QWAUI.st} />, limp: <path d="M-3 -26 L3 -26 Q18 4 14 26 L6 18 L0 28 L-7 18 L-14 26 Q-18 4 -3 -26 Z" fill={QWAUI.blue} {...QWAUI.st} />, at: [[50, 34]], heap: [[28, 34, 14, 1.0]], mixed: [[50, 76, 0, 0.72]], alone: [[50, 54, 0, 1.05]] },
+    handle: { one: <g><path d="M0 -36 V26 Q0 36 9 36 Q17 36 17 27" {...QWAUI.line} strokeWidth="7" /><path d="M0 -36 V26 Q0 36 9 36 Q17 36 17 27" fill="none" stroke={QWAUI.wood} strokeWidth="3" strokeLinecap="round" /></g>, at: [[50, 54]], heap: [[52, 74, 84, 0.8]], mixed: [[50, 54]], alone: [[45, 50, 0, 1.12]] },
+    ribs: { one: <g><path d="M0 -24 L-37 13 M0 -24 L-19 14 M0 -24 V14 M0 -24 L19 14 M0 -24 L37 13" {...QWAUI.line} strokeWidth="3.4" />{[-37, -19, 0, 19, 37].map((x) => <circle key={x} cx={x} cy="14" r="3" fill="#FFFFFF" {...QWAUI.st} strokeWidth="2" />)}</g>, at: [[50, 34]], heap: [[70, 34, 24, 0.66]], mixed: [[50, 34]], alone: [[50, 54, 0, 1.05]] } } },
+  backpack: { back: null, parts: {
+    straps: { one: <g><path d="M0 -26 Q18 0 0 26" {...QWAUI.line} strokeWidth="11" /><path d="M0 -26 Q18 0 0 26" fill="none" stroke={QWAUI.orange} strokeWidth="6" strokeLinecap="round" /></g>, at: [[78, 52], [22, 52, 180]], heap: [[27, 80, 76, 0.7], [70, 80, 100, 0.7]], mixed: [[36, 14, -90, 0.7], [64, 14, -90, 0.7]], alone: [[30, 50, 0, 1.3], [66, 50, 0, 1.3]] },
+    bag: { one: <g><path d="M-26 32 V-14 Q-26 -34 0 -34 Q26 -34 26 -14 V32 Z" fill={QWAUI.green} {...QWAUI.st} /></g>, at: [[50, 54]], heap: [[32, 38, -10, 0.86]], mixed: [[50, 58, 0, 0.92]], alone: [[50, 50, 0, 1.2]] },
+    pocket: { one: <g><rect x="-17" y="-10" width="34" height="20" rx="4" fill="#A9D79E" {...QWAUI.st} /><path d="M-17 -3 H17" {...QWAUI.line} strokeWidth="2" /></g>, at: [[50, 72]], heap: [[74, 26, 14]], mixed: [[50, 40, 180, 0.86]], alone: [[50, 50, 0, 1.9]] },
+    zipper: { one: <g><path d="M-20 4 Q0 -10 20 4" {...QWAUI.line} strokeWidth="6.4" /><path d="M-20 4 Q0 -10 20 4" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeDasharray="2.4 2.4" /><path d="M17 4 L20 14" {...QWAUI.line} strokeWidth="4.4" /></g>, at: [[50, 42]], heap: [[71, 55, -16, 0.94]], mixed: [[50, 82, 180, 0.9]], alone: [[50, 48, 0, 1.9]] } } },
+  tricycle: { back: null, parts: {
+    frame: { one: <path d="M22 18 L13 -24 M16 -8 Q-4 0 -26 24 M-6 4 L-10 -6" {...QWAUI.line} strokeWidth="6" />, at: [[50, 50]], heap: [[52, 54, 0, 0.62]], mixed: [[50, 50]], alone: [[50, 50, 0, 1.5]] },
+    wheels: { one: qwauiWheel, at: [[72, 70, 0, 1.36], [24, 76, 0, 1]], heap: [[22, 72, 0, 1.2], [50, 82, 0, 0.9]], mixed: [[72, 70, 0, 1.36], [24, 76, 0, 1]], alone: [[34, 48, 0, 2], [78, 60, 0, 1.4]] },
+    pedals: { one: <g><path d="M-9 -9 L9 9" {...QWAUI.line} strokeWidth="4.4" /><rect x="-17" y="-13" width="14" height="6" rx="2" fill={QWAUI.yellow} {...QWAUI.st} strokeWidth="2" /><rect x="3" y="7" width="14" height="6" rx="2" fill={QWAUI.yellow} {...QWAUI.st} strokeWidth="2" /></g>, at: [[72, 70]], heap: [[80, 72, 20]], mixed: [[40, 42]], alone: [[50, 50, 0, 2.3]] },
+    bars: { one: <g><path d="M-16 6 Q-14 -6 0 -5 Q14 -6 16 6" {...QWAUI.line} strokeWidth="5" /><path d="M-16 7 V1 M16 7 V1" fill="none" stroke={QWAUI.red} strokeWidth="6.4" strokeLinecap="round" /></g>, at: [[63, 24]], heap: [[30, 26, -14]], mixed: [[24, 58, 180, 0.9]], alone: [[50, 48, 0, 2.2]] },
+    seat: { one: <path d="M-15 -4 Q-4 -7 15 -3 Q12 5 0 5 Q-14 6 -15 -4 Z" fill={QWAUI.red} {...QWAUI.st} />, at: [[40, 42]], heap: [[70, 34, 16, 1.2]], mixed: [[62, 22]], alone: [[50, 50, 0, 2.3]] } } },
+};
+// A whole thing in one of its states: whole, nowheels (one part left out), heap (all its parts, loose), heapnowheels, or mixed (all there, in the wrong places).
+function QWAToy({ toy, state, dk }) {
+  const T = QWAUI_PARTS[toy]; const gone = /no([a-z]+)$/.exec(state); const how = /^heap/.test(state) ? 'heap' : state === 'mixed' ? 'mixed' : 'at'; const left = Object.keys(T.parts).filter((p) => !gone || p !== gone[1]);
+  const art = (p) => (toy === 'umbrella' && p === 'cloth' && (how === 'heap' || (gone && gone[1] === 'ribs')) ? T.parts[p].limp : how !== 'heap' && T.parts[p].seat ? T.parts[p].seat : T.parts[p].one);
+  return <g>{QRS3_CARD(dk)}{how === 'heap' ? null : T.back}{left.flatMap((p) => T.parts[p][how].map((at, i) => qwauiAt(art(p), at, `${p}${i}`)))}{state === 'nozipper' ? <path d="M30 40 Q50 20 70 40 Q50 48 30 40 Z" fill="#2E4A2A" {...QWAUI.st} /> : null}</g>;
+}
+const QWAPart = ({ toy, part, dk }) => <g>{QRS3_CARD(dk)}{QWAUI_PARTS[toy].parts[part].alone.map((at, i) => qwauiAt(QWAUI_PARTS[toy].parts[part].one, at, i))}</g>;
+// What heat and cold do, before and after. Each one is a small still life on a table.
+const qwauiDrop = (x, y, k = 1) => <path key={`${x}.${y}`} d="M0 -7 Q6 1 5 4 Q3 8 0 8 Q-3 8 -5 4 Q-6 1 0 -7 Z" transform={`translate(${x} ${y}) scale(${k})`} fill="#6FB6E8" stroke="#2A5488" strokeWidth={1.8 / k} strokeLinejoin="round" />;
+const QWAUI_TABLE = <path d="M4 80 H96 V88 Q96 96 88 96 H12 Q4 96 4 88 Z" fill="#E7CFA6" />;
+const qwauiDish = (inside) => <g>{QWAUI_TABLE}<ellipse cx="50" cy="64" rx="42" ry="20" fill="#FFFFFF" {...QWAUI.st} /><ellipse cx="50" cy="61" rx="33" ry="14" fill="#E3EDF6" stroke="#5C95D6" strokeWidth="2.4" />{inside}</g>;
+const qwauiPan = (inside) => <g>{QWAUI_TABLE}<path d="M74 60 L91 48" {...QWAUI.line} strokeWidth="10" /><path d="M74 60 L91 48" fill="none" stroke={QWAUI.wood} strokeWidth="5" strokeLinecap="round" /><path d="M8 58 Q8 82 43 82 Q78 82 78 58 Z" fill="#5D676E" {...QWAUI.st} /><ellipse cx="43" cy="58" rx="35" ry="15" fill="#8D989F" {...QWAUI.st} />{inside}</g>;
+const qwauiTray = (cell) => <g>{QWAUI_TABLE}<path d="M8 36 H92 L86 84 H14 Z" fill="#7E8FD0" {...QWAUI.st} />{[0, 1].flatMap((r) => [0, 1, 2].map((c) => <g key={`${r}${c}`} transform={`translate(${17 + c * 23} ${41 + r * 21})`}>{cell}</g>))}</g>;
+const qwauiGround = (puddle) => <g><rect x="4" y="4" width="92" height="46" rx="9" fill="#DCEFF9" /><circle cx="78" cy="20" r="9" fill="#F6C945" stroke="#8A6A1F" strokeWidth="2.2" /><path d="M4 44 H96 V88 Q96 96 88 96 H12 Q4 96 4 88 Z" fill="#C9C6BC" /><path d="M4 46 H96 M34 46 L24 96 M70 46 L80 96" stroke="#8F8B80" strokeWidth="2" fill="none" />{puddle}</g>;
+const qwauiBowl = (fill, above) => <g>{QWAUI_TABLE}{above}<path d="M12 46 Q14 82 50 82 Q86 82 88 46 Z" fill="#E98F7B" {...QWAUI.st} /><ellipse cx="50" cy="46" rx="38" ry="12" fill={fill} {...QWAUI.st} /></g>;
+const qwauiGlass = (wet) => <g>{QWAUI_TABLE}<path d="M30 18 H70 L66 82 H34 Z" fill="#EAF6FC" {...QWAUI.st} /><path d="M31.4 34 H68.6 L66 82 H34 Z" fill={QWAUI.water} /><g fill="#FFFFFF" stroke="#2A5488" strokeWidth="2"><rect x="36" y="30" width="12" height="12" rx="2" transform="rotate(-8 42 36)" /><rect x="52" y="34" width="12" height="12" rx="2" transform="rotate(12 58 40)" /></g><path d="M30 18 H70 L66 82 H34 Z" {...QWAUI.line} />{wet ? [[26, 44], [24, 62, 1.1], [29, 76, 0.8], [74, 40, 0.9], [76, 58, 1.1], [72, 74], [40, 60, 0.8], [57, 66, 0.8]].map(([x, y, k]) => qwauiDrop(x, y, k)) : null}</g>;
+const qwauiTowel = (wet) => <g><rect x="4" y="4" width="92" height="92" rx="9" fill="#E8F4E2" /><path d="M4 22 H96" {...QWAUI.line} strokeWidth="3.4" /><path d="M24 20 H76 V72 Q62 66 50 72 Q38 78 24 72 Z" fill={wet ? '#4F7FB8' : '#A9CDEE'} {...QWAUI.st} /><path d="M24 58 Q38 64 50 58 Q62 52 76 58" fill="none" stroke="#FFFFFF" strokeWidth="4" /><rect x="30" y="13" width="6" height="14" rx="2" fill={QWAUI.wood} {...QWAUI.st} strokeWidth="2" /><rect x="64" y="13" width="6" height="14" rx="2" fill={QWAUI.wood} {...QWAUI.st} strokeWidth="2" />{wet ? [[30, 84], [46, 88], [62, 82], [72, 90]].map(([x, y]) => qwauiDrop(x, y)) : null}</g>;
+const qwauiSlice = (c, crust, specks) => <g>{QWAUI_TABLE}<ellipse cx="50" cy="82" rx="40" ry="9" fill="#FFFFFF" {...QWAUI.st} /><path d="M26 78 V42 Q16 34 22 24 Q30 14 50 14 Q70 14 78 24 Q84 34 74 42 V78 Z" fill={c} stroke={crust} strokeWidth="6" strokeLinejoin="round" /><path d="M23 81 V44 Q12 34 19 22 Q29 11 50 11 Q71 11 81 22 Q88 34 77 44 V81 Z" {...QWAUI.line} />{specks ? <path d="M36 34 L64 62 M50 28 L68 46 M34 50 L52 70" stroke="#7A4218" strokeWidth="3.4" strokeLinecap="round" /> : null}</g>;
+const qwauiPop = (warm) => <g>{QWAUI_TABLE}<ellipse cx="50" cy="83" rx="40" ry="10" fill="#FFFFFF" {...QWAUI.st} />{warm ? <path d="M24 82 Q28 76 40 78 Q54 74 66 78 Q80 78 76 85 Q58 90 40 88 Q22 88 24 82 Z" fill={QWAUI.orange} {...QWAUI.st} strokeWidth="2" /> : null}<rect x="46" y="60" width="8" height="24" rx="3" fill="#E3BE8A" {...QWAUI.st} />{warm ? <path d="M36 62 V34 Q38 24 50 26 Q62 24 64 36 V58 Q62 70 58 60 Q52 74 48 62 Q40 72 36 62 Z" fill={QWAUI.orange} {...QWAUI.st} /> : <g><path d="M32 62 V26 Q32 10 50 10 Q68 10 68 26 V62 Z" fill={QWAUI.orange} {...QWAUI.st} /><path d="M42 24 V52 M58 24 V52" stroke="#FFD9AE" strokeWidth="4.6" strokeLinecap="round" /></g>}</g>;
+const QWAUI_HEAT = {
+  butterhard: () => qwauiDish(<g><path d="M30 46 L42 38 H72 L62 46 Z" fill="#FFF0A6" {...QWAUI.st} /><path d="M30 46 H62 V64 H30 Z" fill="#FBDD63" {...QWAUI.st} /><path d="M62 46 L72 38 V55 L62 64 Z" fill="#E9BF3C" {...QWAUI.st} /></g>), butterhalf: () => qwauiDish(<g><path d="M22 62 Q26 52 40 54 Q58 48 74 56 Q82 64 66 70 Q46 76 30 70 Q20 68 22 62 Z" fill="#FFE68A" {...QWAUI.st} strokeWidth="2" /><path d="M38 52 Q40 44 50 45 Q62 44 62 53 V60 Q50 66 38 60 Z" fill="#FBDD63" {...QWAUI.st} /></g>), buttermelt: () => qwauiDish(<g><path d="M20 62 Q24 50 42 53 Q60 47 76 55 Q84 64 68 71 Q46 77 28 71 Q18 68 20 62 Z" fill="#FFE68A" {...QWAUI.st} strokeWidth="2" /><path d="M34 60 Q42 56 50 59 M56 64 Q62 61 68 63" stroke="#FFFFFF" strokeWidth="3" fill="none" strokeLinecap="round" /></g>),
+  chochard: () => qwauiDish(<g><rect x="26" y="40" width="48" height="26" fill={QWAUI.brown} {...QWAUI.st} /><path d="M42 40 V66 M58 40 V66 M26 53 H74" stroke="#4A2A15" strokeWidth="2.4" /><path d="M30 44 H38 M46 44 H54 M62 44 H70" stroke="#B9825C" strokeWidth="2.4" /></g>), chocmelt: () => qwauiDish(<g><path d="M20 62 Q22 50 40 54 Q58 47 76 55 Q86 64 68 71 Q46 77 28 71 Q17 68 20 62 Z" fill={QWAUI.brown} {...QWAUI.st} strokeWidth="2" /><path d="M32 60 Q42 55 52 59 M58 64 Q64 61 70 63" stroke="#B9825C" strokeWidth="3" fill="none" strokeLinecap="round" /></g>),
+  panice: () => qwauiPan(<g><path d="M30 46 L40 38 H60 L52 46 Z" fill="#FFFFFF" stroke="#2A5488" strokeWidth="2.4" strokeLinejoin="round" /><rect x="30" y="46" width="22" height="16" fill={QWAUI.ice} stroke="#2A5488" strokeWidth="2.4" /><path d="M52 46 L60 38 V54 L52 62 Z" fill="#BFE0F5" stroke="#2A5488" strokeWidth="2.4" strokeLinejoin="round" /></g>), panwater: () => qwauiPan(<g><ellipse cx="43" cy="59" rx="24" ry="9" fill={QWAUI.water} stroke="#2A5488" strokeWidth="2.4" /><path d="M30 57 Q36 54 42 57 M46 61 Q52 58 58 60" stroke="#FFFFFF" strokeWidth="2.6" fill="none" strokeLinecap="round" /></g>), pandry: () => qwauiPan(<path d="M22 54 Q32 48 44 49" stroke="#C9D3D8" strokeWidth="3" fill="none" strokeLinecap="round" />),
+  pophard: () => qwauiPop(false), popmelt: () => qwauiPop(true), juice: () => <g>{QWAUI_TABLE}<rect x="46" y="8" width="8" height="40" rx="3" fill="#E3BE8A" {...QWAUI.st} /><path d="M26 28 H74 L69 84 H31 Z" fill="#F7FBFD" {...QWAUI.st} /><path d="M27.6 42 Q50 36 72.4 42 L69 84 H31 Z" fill={QWAUI.orange} {...QWAUI.st} strokeWidth="2" /></g>,
+  traywater: () => qwauiTray(<g><rect width="19" height="16" rx="3" fill={QWAUI.water} stroke="#2A5488" strokeWidth="2" /><path d="M4 9 Q7 6 10 9 T16 9" stroke="#FFFFFF" strokeWidth="2" fill="none" strokeLinecap="round" /></g>), trayhalf: () => qwauiTray(<g><rect width="19" height="16" rx="3" fill={QWAUI.water} stroke="#2A5488" strokeWidth="2" /><path d="M1 1 H18 V9 L13 7.4 L8.6 10 L1 8 Z" fill="#FFFFFF" stroke="#2A5488" strokeWidth="1.6" strokeLinejoin="round" /></g>), trayice: () => qwauiTray(<g><rect x="-0.5" y="-3" width="20" height="19" rx="3" fill="#F4FBFF" stroke="#2A5488" strokeWidth="2.2" /><path d="M4 11 L12 2 M10 12 L16 5" stroke="#9FD0EE" strokeWidth="2.6" strokeLinecap="round" /></g>),
+  puddlebig: () => qwauiGround(<path d="M10 72 Q14 58 34 61 Q54 54 76 60 Q94 66 86 78 Q66 90 38 86 Q10 86 10 72 Z" fill={QWAUI.water} stroke="#2A5488" strokeWidth="2.6" />), puddlesmall: () => qwauiGround(<path d="M36 73 Q40 66 50 68 Q62 66 64 73 Q60 80 49 79 Q38 80 36 73 Z" fill={QWAUI.water} stroke="#2A5488" strokeWidth="2.6" />), puddlegone: () => qwauiGround(null),
+  towelwet: () => qwauiTowel(true), toweldry: () => qwauiTowel(false), glassdry: () => qwauiGlass(false), glassdrops: () => qwauiGlass(true),
+  potcloud: () => <g><rect x="4" y="80" width="92" height="16" rx="6" fill="#C3CBD0" /><path d="M14 58 H4 M86 58 H96" {...QWAUI.line} strokeWidth="6" /><path d="M16 50 H84 V74 Q84 82 74 82 H26 Q16 82 16 74 Z" fill={QWAUI.red} {...QWAUI.st} /><ellipse cx="50" cy="50" rx="34" ry="7" fill={QWAUI.water} {...QWAUI.st} /><path d="M32 34 Q22 32 26 23 Q28 15 38 17 Q44 7 54 12 Q66 7 69 18 Q79 20 76 29 Q72 36 62 33 Q54 39 46 34 Q38 38 32 34 Z" fill="#FFFFFF" stroke="#7A868C" strokeWidth="2.4" strokeLinejoin="round" />{QRS3_DOTS([[36, 25], [44, 20], [52, 26], [60, 20], [68, 26], [46, 30], [60, 29]], 1.5, '#5C95D6')}</g>,
+  lid: () => <g>{QWAUI_TABLE}<path d="M10 66 Q12 26 50 26 Q88 26 90 66 Z" fill="#E6F3FA" {...QWAUI.st} /><path d="M8 66 H92" {...QWAUI.line} strokeWidth="5" /><rect x="42" y="13" width="16" height="13" rx="4" fill={QWAUI.dark} {...QWAUI.st} />{[[26, 52], [40, 44, 1.1], [54, 54], [66, 42, 0.9], [76, 55, 1.1], [34, 62, 0.8]].map(([x, y, k]) => qwauiDrop(x, y, k))}{qwauiDrop(50, 77)}</g>,
+  window: () => <g><rect x="8" y="8" width="84" height="84" fill="#BFD9E8" {...QWAUI.st} strokeWidth="5" /><path d="M14 70 Q32 58 50 70 T86 68 V86 H14 Z" fill="#FFFFFF" /><path d="M50 10 V90 M10 50 H90" stroke={QWAUI.ink} strokeWidth="5" /><ellipse cx="29" cy="30" rx="15" ry="13" fill="#F1F4F5" stroke="#6F7A80" strokeWidth="2" strokeDasharray="3 3" />{QRS3_DOTS([[22, 26], [30, 22], [36, 30], [26, 34], [33, 38], [20, 33]], 1.5, '#5C95D6')}</g>,
+  mirror: () => <g><rect x="4" y="4" width="92" height="92" rx="9" fill="#D7ECD9" /><rect x="22" y="10" width="56" height="76" rx="26" fill="#DDEAF0" {...QWAUI.st} strokeWidth="5" />{[[38, 28], [54, 24, 0.9], [64, 40], [36, 48, 0.9], [50, 44, 1.1], [62, 62, 0.9], [42, 66], [54, 74, 0.8]].map(([x, y, k]) => qwauiDrop(x, y, k))}</g>,
+  bowllow: () => <g>{QWAUI_TABLE}<path d="M14 30 H86 Q84 82 50 82 Q16 82 14 30 Z" fill="#F4FAFD" {...QWAUI.st} /><path d="M22 60 H78 Q70 80 50 80 Q30 80 22 60 Z" fill={QWAUI.water} stroke="#2A5488" strokeWidth="2.2" /><path d="M16 42 H84" stroke="#8FB7CF" strokeWidth="2.4" strokeDasharray="5 5" /></g>,
+  eggraw: () => qwauiBowl('#F4F1DF', <g />), eggcooked: () => qwauiDish(<g><path d="M22 60 Q22 48 38 50 Q50 42 62 50 Q80 50 78 62 Q74 72 56 70 Q40 76 30 70 Q20 68 22 60 Z" fill="#FFFFFF" {...QWAUI.st} /><ellipse cx="50" cy="58" rx="12" ry="8" fill="#F6B93B" {...QWAUI.st} strokeWidth="2" /></g>),
+  batter: () => qwauiBowl('#F1D9A3', <path d="M66 46 L84 10" {...QWAUI.line} strokeWidth="6" />), cake: () => <g>{QWAUI_TABLE}<ellipse cx="50" cy="82" rx="42" ry="9" fill="#FFFFFF" {...QWAUI.st} /><path d="M18 44 V74 Q18 82 50 82 Q82 82 82 74 V44 Z" fill="#E0A458" {...QWAUI.st} /><ellipse cx="50" cy="44" rx="32" ry="10" fill="#B9772F" {...QWAUI.st} />{QRS3_DOTS([[28, 62], [40, 70], [54, 64], [66, 72], [74, 60]], 1.8, '#9A5F22')}</g>,
+  bread: () => qwauiSlice('#FFF6E0', '#D9A25E', false), toast: () => qwauiSlice('#C67F3C', '#8A4E1F', true),
+  kernels: () => qwauiBowl('#F8F2E0', null), popcorn: () => <g>{QWAUI_TABLE}<path d="M14 50 Q16 82 50 82 Q84 82 86 50 Z" fill="#E98F7B" {...QWAUI.st} />{[[24, 44], [38, 48], [52, 46], [66, 48], [77, 44], [32, 32], [46, 32], [60, 31], [71, 34], [40, 20], [55, 19]].map(([x, y]) => <path key={`${x}${y}`} d="M-7 3 Q-10 -4 -4 -5 Q-2 -10 3 -7 Q9 -8 8 -1 Q10 5 4 5 Q0 9 -7 3 Z" transform={`translate(${x} ${y}) rotate(${x * 7})`} fill="#FFF9E6" stroke="#8A6A1F" strokeWidth="2" strokeLinejoin="round" />)}</g>,
+  dough: () => <g>{QWAUI_TABLE}<path d="M8 66 H92 L86 84 H14 Z" fill={QWAUI.steel} {...QWAUI.st} />{[[28, 60], [52, 60], [74, 60]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r="11" fill="#F1DDB0" {...QWAUI.st} />{QRS3_DOTS([[x - 4, y - 3], [x + 4, y + 1], [x - 1, y + 5]], 1.9, '#5E3D1C')}</g>)}</g>, cookie: () => qwauiDish(<g><ellipse cx="50" cy="54" rx="26" ry="15" fill="#C98A46" {...QWAUI.st} /><path d="M36 50 Q44 44 52 47" stroke="#E9BC80" strokeWidth="3" fill="none" strokeLinecap="round" />{QRS3_DOTS([[38, 57], [48, 52], [60, 50], [64, 58], [52, 61]], 2.8, '#4A2A15')}</g>),
+  pancakewet: () => qwauiPan(<g><path d="M20 60 Q22 50 36 52 Q50 48 62 54 Q70 60 60 66 Q44 71 28 67 Q18 66 20 60 Z" fill="#FBEBC2" {...QWAUI.st} strokeWidth="2" /><path d="M56 12 Q60 30 52 52" stroke="#C9A85E" strokeWidth="8" fill="none" strokeLinecap="round" /><path d="M56 12 Q60 30 52 52" stroke="#FBEBC2" strokeWidth="4.6" fill="none" strokeLinecap="round" /></g>), pancake: () => qwauiDish(<g>{[62, 54, 46].map((y) => <ellipse key={y} cx="50" cy={y} rx="27" ry="10" fill={y === 46 ? '#B9772F' : '#E3A552'} {...QWAUI.st} />)}</g>),
+};
+// Machines and tools: the first six use heat, and the last four do not.
+const QWAUI_TOOL = {
+  dryer: () => <g><rect x="14" y="8" width="72" height="84" rx="6" fill="#FFFFFF" {...QWAUI.st} /><path d="M14 24 H86" {...QWAUI.line} /><circle cx="26" cy="16" r="3.4" fill={QWAUI.red} {...QWAUI.st} strokeWidth="2" /><circle cx="50" cy="58" r="26" fill={QWAUI.steel} {...QWAUI.st} /><circle cx="50" cy="58" r="19" fill="#4A5259" {...QWAUI.st} /><path d="M36 60 Q42 50 50 56 Q58 48 64 58 Q62 70 50 68 Q40 74 36 60 Z" fill={QWAUI.blue} {...QWAUI.st} strokeWidth="2" /><path d="M46 64 Q54 58 60 66 Q54 74 46 64 Z" fill={QWAUI.yellow} {...QWAUI.st} strokeWidth="2" /></g>,
+  oven: () => <g><rect x="12" y="8" width="76" height="84" rx="5" fill={QWAUI.steel} {...QWAUI.st} />{[24, 38, 62, 76].map((x) => <circle key={x} cx={x} cy="18" r="4" fill={QWAUI.dark} />)}<path d="M20 32 H80" {...QWAUI.line} strokeWidth="5" /><rect x="20" y="42" width="60" height="38" rx="3" fill="#FFD58A" {...QWAUI.st} /><path d="M34 72 V60 Q50 52 66 60 V72 Z" fill="#B9772F" {...QWAUI.st} /><path d="M24 76 H76" stroke="#D9473B" strokeWidth="3.4" /></g>,
+  toaster: () => <g>{QWAUI_TABLE}<path d="M30 40 V22 Q30 14 40 14 H60 Q70 14 70 22 V40 Z" fill="#C67F3C" {...QWAUI.st} /><path d="M14 82 V48 Q14 36 26 36 H74 Q86 36 86 48 V82 Z" fill={QWAUI.red} {...QWAUI.st} /><path d="M28 38 H72" stroke="#2E2A26" strokeWidth="5" strokeLinecap="round" /><path d="M86 52 H93 V60" {...QWAUI.line} strokeWidth="4" /><path d="M24 50 H60" stroke="#F3B4AA" strokeWidth="4" strokeLinecap="round" /></g>,
+  iron: () => <g>{QWAUI_TABLE}<path d="M10 76 Q18 48 52 46 H84 V76 Z" fill={QWAUI.blue} {...QWAUI.st} /><path d="M8 76 H88 V84 H8 Z" fill={QWAUI.steel} {...QWAUI.st} /><path d="M38 48 Q38 24 60 24 H78 Q86 24 84 46" {...QWAUI.line} strokeWidth="9" /><path d="M38 48 Q38 24 60 24 H78 Q86 24 84 46" fill="none" stroke="#DDE8F4" strokeWidth="4.6" strokeLinecap="round" /></g>,
+  pot: () => <g><rect x="8" y="70" width="84" height="24" rx="4" fill="#FFFFFF" {...QWAUI.st} /><circle cx="26" cy="83" r="4" fill={QWAUI.dark} /><circle cx="74" cy="83" r="4" fill={QWAUI.dark} /><path d="M30 68 H70" stroke="#D9473B" strokeWidth="5" strokeLinecap="round" /><path d="M18 40 H8 M82 40 H92" {...QWAUI.line} strokeWidth="6" /><path d="M18 30 H82 V56 Q82 64 72 64 H28 Q18 64 18 56 Z" fill="#7F99AB" {...QWAUI.st} /><ellipse cx="50" cy="30" rx="32" ry="8" fill={QWAUI.orange} {...QWAUI.st} />{QRS3_DOTS([[36, 30], [50, 33], [62, 29]], 3, '#5FA655')}<path d="M64 28 L76 6" {...QWAUI.line} strokeWidth="5" /></g>,
+  heater: () => <g><rect x="12" y="44" width="76" height="40" rx="6" fill="#FFFFFF" {...QWAUI.st} />{[24, 37, 50, 63, 76].map((x) => <path key={x} d={`M${x} 52 V76`} stroke="#D9473B" strokeWidth="6" strokeLinecap="round" />)}<path d="M22 84 V92 M78 84 V92" {...QWAUI.line} strokeWidth="5" /><path d="M30 34 q-6 -7 0 -13 t0 -13 M50 34 q-6 -7 0 -13 t0 -13 M70 34 q-6 -7 0 -13 t0 -13" fill="none" stroke="#C9573E" strokeWidth="4" strokeLinecap="round" /></g>,
+  fridge: () => <g><rect x="22" y="5" width="56" height="90" rx="6" fill="#DCE8F0" {...QWAUI.st} /><path d="M22 36 H78" {...QWAUI.line} /><path d="M32 16 V28 M32 44 V62" {...QWAUI.line} strokeWidth="5" /><path d="M58 13 V29 M51 17 L65 25 M65 17 L51 25" stroke="#2A5488" strokeWidth="2.6" strokeLinecap="round" /></g>,
+  fan: () => <g><path d="M50 62 V86" {...QWAUI.line} strokeWidth="8" /><path d="M28 90 H72" {...QWAUI.line} strokeWidth="8" /><circle cx="50" cy="38" r="31" fill="#F4FAFD" {...QWAUI.st} strokeWidth="4" />{[0, 120, 240].map((r) => <path key={r} d="M0 0 Q-13 -12 -4 -25 Q12 -22 0 0 Z" transform={`translate(50 38) rotate(${r})`} fill={QWAUI.green} {...QWAUI.st} strokeWidth="2.2" />)}<circle cx="50" cy="38" r="5" fill={QWAUI.yellow} {...QWAUI.st} strokeWidth="2" /></g>,
+  broom: () => <g><path d="M74 6 L46 56" {...QWAUI.line} strokeWidth="8" /><path d="M74 6 L46 56" fill="none" stroke={QWAUI.wood} strokeWidth="4" strokeLinecap="round" /><path d="M36 50 L58 62 Q56 80 40 94 L10 78 Q26 68 36 50 Z" fill="#E9C46A" {...QWAUI.st} /><path d="M40 62 L24 82 M48 66 L34 88" {...QWAUI.line} strokeWidth="2" /></g>,
+  scissors: () => <g><path d="M34 62 L74 8 L62 46 L42 68 Z" fill={QWAUI.steel} {...QWAUI.st} /><path d="M66 62 L26 8 L38 46 L58 68 Z" fill={QWAUI.steel} {...QWAUI.st} /><circle cx="50" cy="52" r="3.6" fill={QWAUI.dark} /><circle cx="32" cy="76" r="13" fill="none" stroke={QWAUI.ink} strokeWidth="9" /><circle cx="32" cy="76" r="13" fill="none" stroke={QWAUI.red} strokeWidth="4.6" /><circle cx="68" cy="76" r="13" fill="none" stroke={QWAUI.ink} strokeWidth="9" /><circle cx="68" cy="76" r="13" fill="none" stroke={QWAUI.red} strokeWidth="4.6" /></g>,
+};
+const QWAHeat = ({ kind, dk }) => <g>{QRS3_CARD(dk)}{QWAUI_HEAT[kind]()}{kind === 'eggraw' ? <circle cx="52" cy="46" r="8" fill="#F6B93B" {...QWAUI.st} strokeWidth="2" /> : kind === 'kernels' ? <g fill="#F2B92E" stroke="#8A6A1F" strokeWidth="1.6">{[[24, 46], [32, 42], [32, 51], [41, 46], [48, 52], [50, 40], [58, 46], [66, 51], [68, 41], [76, 46]].map(([x, y]) => <path key={`${x}.${y}`} d={`M${x} ${y - 4} Q${x + 5} ${y} ${x + 3} ${y + 3} H${x - 3} Q${x - 5} ${y} ${x} ${y - 4} Z`} />)}</g> : null}<rect x="2" y="2" width="96" height="96" rx="12" fill="none" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" /></g>;
+const QWATool = ({ kind, dk }) => <g>{QRS3_CARD(dk)}<g transform="translate(5 5) scale(0.9)">{QWAUI_TOOL[kind]()}</g></g>;
 // Grade 1's soil, moving water and bodies of water (pass QW, engineer XD). In plain terms: a hand lens over one kind of soil (sand's grains, clay with
 // no grain to see, topsoil's mix, a gold ring around one bit of it); what wet soil does in two hands; a jar; a hill of dirt before, in and after the
 // rain; a stream at work; a pond you can or cannot see into; and the six bodies of water, all in one manner. Each stands on paper that is light
@@ -2641,6 +2755,141 @@ const QRS3_JOB_ART = {
 };
 const QRS3Job = ({ kind, dk }) => <g>{QRS3_CARD(dk)}{QRS3_JOB_ART[kind]}</g>;
 const ICON_LOOKS = {
+  // Grade 1's sorting, parts and heat (pass QW, engineer XA), each drawn from its own words by the drawings above.
+  'hoops~red-round': ({ dk, uid }) => <QWAHoops kind="red-round" dk={dk} uid={uid} />,
+  'hoops~blue-round': ({ dk, uid }) => <QWAHoops kind="blue-round" dk={dk} uid={uid} />,
+  'hoops~yellow-round': ({ dk, uid }) => <QWAHoops kind="yellow-round" dk={dk} uid={uid} />,
+  'hoops~red-star': ({ dk, uid }) => <QWAHoops kind="red-star" dk={dk} uid={uid} />,
+  'hoops~blue-star': ({ dk, uid }) => <QWAHoops kind="blue-star" dk={dk} uid={uid} />,
+  'hoops~yellow-star': ({ dk, uid }) => <QWAHoops kind="yellow-star" dk={dk} uid={uid} />,
+  'hoops~red-square': ({ dk, uid }) => <QWAHoops kind="red-square" dk={dk} uid={uid} />,
+  'hoops~blue-square': ({ dk, uid }) => <QWAHoops kind="blue-square" dk={dk} uid={uid} />,
+  'scale~beachball-rock': ({ dk }) => <QWAScale kind="beachball-rock" dk={dk} />,
+  'scale~brick-box': ({ dk }) => <QWAScale kind="brick-box" dk={dk} />,
+  'scale~paperbag-apple': ({ dk }) => <QWAScale kind="paperbag-apple" dk={dk} />,
+  'scale~melon-apple': ({ dk }) => <QWAScale kind="melon-apple" dk={dk} />,
+  'scale~leaf-pumpkin': ({ dk }) => <QWAScale kind="leaf-pumpkin" dk={dk} />,
+  'scale~log-sock': ({ dk }) => <QWAScale kind="log-sock" dk={dk} />,
+  'scale~metalcup-papercup': ({ dk }) => <QWAScale kind="metalcup-papercup" dk={dk} />,
+  'scale~clothball-woodball': ({ dk }) => <QWAScale kind="clothball-woodball" dk={dk} />,
+  'scale~paperbag-pinecone': ({ dk }) => <QWAScale kind="paperbag-pinecone" dk={dk} />,
+  'scale~smallbook-box': ({ dk }) => <QWAScale kind="smallbook-box" dk={dk} />,
+  'scale~redball-blueball': ({ dk }) => <QWAScale kind="redball-blueball" dk={dk} />,
+  'scale~spoon-hat': ({ dk }) => <QWAScale kind="spoon-hat" dk={dk} />,
+  'truck~whole': ({ dk }) => <QWAToy toy="truck" state="whole" dk={dk} />,
+  'truck~heap': ({ dk }) => <QWAToy toy="truck" state="heap" dk={dk} />,
+  'truck~mixed': ({ dk }) => <QWAToy toy="truck" state="mixed" dk={dk} />,
+  'truck~nobed': ({ dk }) => <QWAToy toy="truck" state="nobed" dk={dk} />,
+  'truck~nocab': ({ dk }) => <QWAToy toy="truck" state="nocab" dk={dk} />,
+  'truck~nowheels': ({ dk }) => <QWAToy toy="truck" state="nowheels" dk={dk} />,
+  'truck~heapnobed': ({ dk }) => <QWAToy toy="truck" state="heapnobed" dk={dk} />,
+  'truck~heapnocab': ({ dk }) => <QWAToy toy="truck" state="heapnocab" dk={dk} />,
+  'truck~heapnowheels': ({ dk }) => <QWAToy toy="truck" state="heapnowheels" dk={dk} />,
+  'part~truck-axles': ({ dk }) => <QWAPart toy="truck" part="axles" dk={dk} />,
+  'part~truck-bed': ({ dk }) => <QWAPart toy="truck" part="bed" dk={dk} />,
+  'part~truck-cab': ({ dk }) => <QWAPart toy="truck" part="cab" dk={dk} />,
+  'part~truck-wheels': ({ dk }) => <QWAPart toy="truck" part="wheels" dk={dk} />,
+  'wagon~whole': ({ dk }) => <QWAToy toy="wagon" state="whole" dk={dk} />,
+  'wagon~heap': ({ dk }) => <QWAToy toy="wagon" state="heap" dk={dk} />,
+  'wagon~mixed': ({ dk }) => <QWAToy toy="wagon" state="mixed" dk={dk} />,
+  'wagon~nohandle': ({ dk }) => <QWAToy toy="wagon" state="nohandle" dk={dk} />,
+  'wagon~nobox': ({ dk }) => <QWAToy toy="wagon" state="nobox" dk={dk} />,
+  'wagon~nowheels': ({ dk }) => <QWAToy toy="wagon" state="nowheels" dk={dk} />,
+  'wagon~heapnohandle': ({ dk }) => <QWAToy toy="wagon" state="heapnohandle" dk={dk} />,
+  'wagon~heapnobox': ({ dk }) => <QWAToy toy="wagon" state="heapnobox" dk={dk} />,
+  'wagon~heapnowheels': ({ dk }) => <QWAToy toy="wagon" state="heapnowheels" dk={dk} />,
+  'part~wagon-handle': ({ dk }) => <QWAPart toy="wagon" part="handle" dk={dk} />,
+  'part~wagon-box': ({ dk }) => <QWAPart toy="wagon" part="box" dk={dk} />,
+  'part~wagon-wheels': ({ dk }) => <QWAPart toy="wagon" part="wheels" dk={dk} />,
+  'umbrella~whole': ({ dk }) => <QWAToy toy="umbrella" state="whole" dk={dk} />,
+  'umbrella~heap': ({ dk }) => <QWAToy toy="umbrella" state="heap" dk={dk} />,
+  'umbrella~mixed': ({ dk }) => <QWAToy toy="umbrella" state="mixed" dk={dk} />,
+  'umbrella~nocloth': ({ dk }) => <QWAToy toy="umbrella" state="nocloth" dk={dk} />,
+  'umbrella~nohandle': ({ dk }) => <QWAToy toy="umbrella" state="nohandle" dk={dk} />,
+  'umbrella~noribs': ({ dk }) => <QWAToy toy="umbrella" state="noribs" dk={dk} />,
+  'umbrella~heapnocloth': ({ dk }) => <QWAToy toy="umbrella" state="heapnocloth" dk={dk} />,
+  'umbrella~heapnohandle': ({ dk }) => <QWAToy toy="umbrella" state="heapnohandle" dk={dk} />,
+  'umbrella~heapnoribs': ({ dk }) => <QWAToy toy="umbrella" state="heapnoribs" dk={dk} />,
+  'part~umbrella-cloth': ({ dk }) => <QWAPart toy="umbrella" part="cloth" dk={dk} />,
+  'part~umbrella-handle': ({ dk }) => <QWAPart toy="umbrella" part="handle" dk={dk} />,
+  'part~umbrella-ribs': ({ dk }) => <QWAPart toy="umbrella" part="ribs" dk={dk} />,
+  'backpack~whole': ({ dk }) => <QWAToy toy="backpack" state="whole" dk={dk} />,
+  'backpack~heap': ({ dk }) => <QWAToy toy="backpack" state="heap" dk={dk} />,
+  'backpack~mixed': ({ dk }) => <QWAToy toy="backpack" state="mixed" dk={dk} />,
+  'backpack~nostraps': ({ dk }) => <QWAToy toy="backpack" state="nostraps" dk={dk} />,
+  'backpack~nopocket': ({ dk }) => <QWAToy toy="backpack" state="nopocket" dk={dk} />,
+  'backpack~nozipper': ({ dk }) => <QWAToy toy="backpack" state="nozipper" dk={dk} />,
+  'backpack~heapnostraps': ({ dk }) => <QWAToy toy="backpack" state="heapnostraps" dk={dk} />,
+  'backpack~heapnopocket': ({ dk }) => <QWAToy toy="backpack" state="heapnopocket" dk={dk} />,
+  'backpack~heapnozipper': ({ dk }) => <QWAToy toy="backpack" state="heapnozipper" dk={dk} />,
+  'part~backpack-straps': ({ dk }) => <QWAPart toy="backpack" part="straps" dk={dk} />,
+  'part~backpack-bag': ({ dk }) => <QWAPart toy="backpack" part="bag" dk={dk} />,
+  'part~backpack-pocket': ({ dk }) => <QWAPart toy="backpack" part="pocket" dk={dk} />,
+  'part~backpack-zipper': ({ dk }) => <QWAPart toy="backpack" part="zipper" dk={dk} />,
+  'tricycle~whole': ({ dk }) => <QWAToy toy="tricycle" state="whole" dk={dk} />,
+  'tricycle~heap': ({ dk }) => <QWAToy toy="tricycle" state="heap" dk={dk} />,
+  'tricycle~mixed': ({ dk }) => <QWAToy toy="tricycle" state="mixed" dk={dk} />,
+  'tricycle~nowheels': ({ dk }) => <QWAToy toy="tricycle" state="nowheels" dk={dk} />,
+  'tricycle~nopedals': ({ dk }) => <QWAToy toy="tricycle" state="nopedals" dk={dk} />,
+  'tricycle~nobars': ({ dk }) => <QWAToy toy="tricycle" state="nobars" dk={dk} />,
+  'tricycle~noseat': ({ dk }) => <QWAToy toy="tricycle" state="noseat" dk={dk} />,
+  'tricycle~heapnowheels': ({ dk }) => <QWAToy toy="tricycle" state="heapnowheels" dk={dk} />,
+  'tricycle~heapnopedals': ({ dk }) => <QWAToy toy="tricycle" state="heapnopedals" dk={dk} />,
+  'tricycle~heapnobars': ({ dk }) => <QWAToy toy="tricycle" state="heapnobars" dk={dk} />,
+  'tricycle~heapnoseat': ({ dk }) => <QWAToy toy="tricycle" state="heapnoseat" dk={dk} />,
+  'part~tricycle-frame': ({ dk }) => <QWAPart toy="tricycle" part="frame" dk={dk} />,
+  'part~tricycle-wheels': ({ dk }) => <QWAPart toy="tricycle" part="wheels" dk={dk} />,
+  'part~tricycle-pedals': ({ dk }) => <QWAPart toy="tricycle" part="pedals" dk={dk} />,
+  'part~tricycle-bars': ({ dk }) => <QWAPart toy="tricycle" part="bars" dk={dk} />,
+  'part~tricycle-seat': ({ dk }) => <QWAPart toy="tricycle" part="seat" dk={dk} />,
+  'heat~butterhard': ({ dk }) => <QWAHeat kind="butterhard" dk={dk} />,
+  'heat~butterhalf': ({ dk }) => <QWAHeat kind="butterhalf" dk={dk} />,
+  'heat~buttermelt': ({ dk }) => <QWAHeat kind="buttermelt" dk={dk} />,
+  'heat~chochard': ({ dk }) => <QWAHeat kind="chochard" dk={dk} />,
+  'heat~chocmelt': ({ dk }) => <QWAHeat kind="chocmelt" dk={dk} />,
+  'heat~panice': ({ dk }) => <QWAHeat kind="panice" dk={dk} />,
+  'heat~panwater': ({ dk }) => <QWAHeat kind="panwater" dk={dk} />,
+  'heat~pandry': ({ dk }) => <QWAHeat kind="pandry" dk={dk} />,
+  'heat~pophard': ({ dk }) => <QWAHeat kind="pophard" dk={dk} />,
+  'heat~popmelt': ({ dk }) => <QWAHeat kind="popmelt" dk={dk} />,
+  'heat~juice': ({ dk }) => <QWAHeat kind="juice" dk={dk} />,
+  'heat~traywater': ({ dk }) => <QWAHeat kind="traywater" dk={dk} />,
+  'heat~trayhalf': ({ dk }) => <QWAHeat kind="trayhalf" dk={dk} />,
+  'heat~trayice': ({ dk }) => <QWAHeat kind="trayice" dk={dk} />,
+  'heat~puddlebig': ({ dk }) => <QWAHeat kind="puddlebig" dk={dk} />,
+  'heat~puddlesmall': ({ dk }) => <QWAHeat kind="puddlesmall" dk={dk} />,
+  'heat~puddlegone': ({ dk }) => <QWAHeat kind="puddlegone" dk={dk} />,
+  'heat~towelwet': ({ dk }) => <QWAHeat kind="towelwet" dk={dk} />,
+  'heat~toweldry': ({ dk }) => <QWAHeat kind="toweldry" dk={dk} />,
+  'heat~glassdry': ({ dk }) => <QWAHeat kind="glassdry" dk={dk} />,
+  'heat~glassdrops': ({ dk }) => <QWAHeat kind="glassdrops" dk={dk} />,
+  'heat~potcloud': ({ dk }) => <QWAHeat kind="potcloud" dk={dk} />,
+  'heat~lid': ({ dk }) => <QWAHeat kind="lid" dk={dk} />,
+  'heat~window': ({ dk }) => <QWAHeat kind="window" dk={dk} />,
+  'heat~mirror': ({ dk }) => <QWAHeat kind="mirror" dk={dk} />,
+  'heat~bowllow': ({ dk }) => <QWAHeat kind="bowllow" dk={dk} />,
+  'heat~eggraw': ({ dk }) => <QWAHeat kind="eggraw" dk={dk} />,
+  'heat~eggcooked': ({ dk }) => <QWAHeat kind="eggcooked" dk={dk} />,
+  'heat~batter': ({ dk }) => <QWAHeat kind="batter" dk={dk} />,
+  'heat~cake': ({ dk }) => <QWAHeat kind="cake" dk={dk} />,
+  'heat~bread': ({ dk }) => <QWAHeat kind="bread" dk={dk} />,
+  'heat~toast': ({ dk }) => <QWAHeat kind="toast" dk={dk} />,
+  'heat~kernels': ({ dk }) => <QWAHeat kind="kernels" dk={dk} />,
+  'heat~popcorn': ({ dk }) => <QWAHeat kind="popcorn" dk={dk} />,
+  'heat~dough': ({ dk }) => <QWAHeat kind="dough" dk={dk} />,
+  'heat~cookie': ({ dk }) => <QWAHeat kind="cookie" dk={dk} />,
+  'heat~pancakewet': ({ dk }) => <QWAHeat kind="pancakewet" dk={dk} />,
+  'heat~pancake': ({ dk }) => <QWAHeat kind="pancake" dk={dk} />,
+  'tool~dryer': ({ dk }) => <QWATool kind="dryer" dk={dk} />,
+  'tool~oven': ({ dk }) => <QWATool kind="oven" dk={dk} />,
+  'tool~toaster': ({ dk }) => <QWATool kind="toaster" dk={dk} />,
+  'tool~iron': ({ dk }) => <QWATool kind="iron" dk={dk} />,
+  'tool~pot': ({ dk }) => <QWATool kind="pot" dk={dk} />,
+  'tool~heater': ({ dk }) => <QWATool kind="heater" dk={dk} />,
+  'tool~fridge': ({ dk }) => <QWATool kind="fridge" dk={dk} />,
+  'tool~fan': ({ dk }) => <QWATool kind="fan" dk={dk} />,
+  'tool~broom': ({ dk }) => <QWATool kind="broom" dk={dk} />,
+  'tool~scissors': ({ dk }) => <QWATool kind="scissors" dk={dk} />,
   // The app's hat in red with a blue band (pass QV, the screen read): Say It So I Can Do It says a red hat and a blue one, and both were drawn blue.
   'hat~red': ({ dk }) => <g><ellipse cx="50" cy="66" rx="40" ry="10" fill={dk ? '#D2654C' : '#B8452E'} stroke="#5E1D12" strokeWidth="3" /><path d="M28 64V40a22 14 0 0 1 44 0v24" fill={dk ? '#DC7A63' : '#CE5A42'} stroke="#5E1D12" strokeWidth="3" /><rect x="29.5" y="53" width="41" height="8" fill="#3F5F9E" /></g>,
   // What a word means' pictures (pass QR, engineer L6). The other halves of three pairs are the app's own yarn, boat, nest and dog.

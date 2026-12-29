@@ -2,7 +2,7 @@
 
 Written by tools/games-plan.mjs from the app's own lists; run it again after any change to the games. Every course has its own game, or two, chosen to suit its subject and grade; finishing the course unlocks them. Inside a grade the same kind is avoided wherever today's kinds allow. A course that no game suits yet has a quick fire of its own lessons, and so does a history course whose only game is a map still waiting for its painting.
 
-Starters, open from the first day: Star (for the youngest) and Pong (from grade 2 up). A course's own game opens on the first day only when the course owns another game on the student's list, so finishing any course brings a new game, except Listen and Point, whose Step on the Circles is Mikey's day-one exception (pass MC). Kinds of game: 61. Quick fires still standing in for a game: 8. Kinds repeated inside a grade: 11. Courses holding two games of one kind: none. The rules test holds both numbers as ceilings, so each new kind must bring them down.
+Starters, open from the first day: Star (for the youngest) and Pong (from grade 2 up). A course's own game opens on the first day only when the course owns another game on the student's list, so finishing any course brings a new game, except Listen and Point, whose Step on the Circles is Mikey's day-one exception (pass MC). Kinds of game: 61. Quick fires still standing in for a game: 8. Kinds repeated inside a grade: 12. Courses holding two games of one kind: none. The rules test holds both numbers as ceilings, so each new kind must bring them down.
 
 ## New kinds, in order
 
@@ -46,6 +46,7 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 | 1 | Stories and Books | How a Story Goes (order) |
 | 1 | Sky, water and living things | Balance the Scale (balance) |
 | 1 | Our community | Step on the Goods (path) |
+| 1 | Stories of Texas and America | Symbol Pairs (pairs) |
 | 1 | Beat, high, low, loud, soft | Big Maze (maze) |
 | 1 | Talking and Listening | Which Way Around (turn) |
 | 1 | Writing Sentences and Stories | Naming or Doing (buckets) |

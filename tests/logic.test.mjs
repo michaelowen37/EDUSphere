@@ -22313,7 +22313,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const tools = ['story-flow', 'cast-ages', 'question-review'].every((t) => readFileSync(new URL(`../tools/${t}.mjs`, import.meta.url), 'utf8').includes('(?<!\\b(?:Mr|Mrs|Ms|Dr|Jr)\\.)(?<!\\b[A-Z][a-z]+[ \\u00A0][A-Z]\\.)(?<!\\b[A-Z]\\. [A-Z]\\.)(?!(?<=(?:^|[\\s("“])[A-Z]\\.)\\s+[A-Z]\\.(?:\\s|$))'));
     // Every place the rule joins two pieces at an initial lies inside a name on this reviewed list, so a capital and a period that end a
     // real sentence ("Big A. Small a.") never join two sentences unnoticed (round four's code read); add a name only once it is read.
-    const NAMES = ['Stephen F. Austin', 'John B. Watson', 'Edward T. Hall', 'B. F. Skinner', 'William B. Travis', 'William P. Hobby', 'H. L. Hunt', 'Hector P. Garcia', 'William B. Travis' /* the last two read in pass QW, grade 1's history lessons */];
+    const NAMES = ['Stephen F. Austin', 'John B. Watson', 'Edward T. Hall', 'B. F. Skinner', 'William B. Travis', 'William P. Hobby', 'H. L. Hunt', 'Hector P. Garcia' /* the last four read in pass QW, grade 1's history lessons */];
     const G = new RegExp(L.SENTENCE_BREAK.source, 'g'); const strays = []; let joins = 0;
     for (const t of [...texts, ...INITIAL_EXPLAINS]) { const real = new Set([...t.matchAll(G)].map((m) => m.index));
       const inName = (i) => NAMES.some((n) => { for (let at = t.indexOf(n); at >= 0; at = t.indexOf(n, at + 1)) if (at < i && i < at + n.length) return true; return false; });

@@ -6324,6 +6324,80 @@ function LETTER_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3C in part (identify and use words that name actions; directions; positions; sequences; categories such as colors, shapes, and textures; and locations; this lesson has the child tell what each kind of word names, follow directions, find things by their position, put a story in order and choose the word that finishes a sentence, and leaves out hearing the child use the words in talk of their own) and Common Core L.K.5.A in part (sort common objects into categories (e.g., shapes, foods) to gain a sense of the concepts the categories represent; this lesson sorts words by what they name, and leaves out sorting the objects themselves).'],
     generators: ['qr9-job-which', 'qr9-job-belong', 'qr9-job-where', 'qr9-job-move', 'qr9-job-when', 'qr9-job-finish'],
   },
+  // One word, two meanings (pass QX, engineer YF; Common Core L.K.4.A). In plain terms: What a word means taught a new word by clues. The new idea is
+  // that a word a child already knows can mean two things, and the rest of the sentence tells which. Ten words, each with two pictures (QXF_TWO).
+  {
+    id: 'one-word-two-meanings',
+    order: 36,
+    title: 'Duck! Says the Duck',
+    tagline: 'One word, two meanings',
+    requires: ['word-meanings'],
+    requiresWhy: 'One word can mean two things, and you find out which by listening to the words around it, the clue What a word means teaches.',
+    lesson: {
+      paragraphs: ['One word can mean two things. A duck is a bird that says quack. To duck is to bend down low.', 'How do you know which one it is? The rest of the sentence tells you. The duck swims on the pond, so that duck is the bird. Duck, so the branch does not touch your hair! That one means bend down.', 'A bat can fly, or it can hit a ball. A ring goes on a finger, and a bell can ring. When a sentence sounds silly, try the other meaning.'],
+      keyIdea: 'One word can mean two things, and the rest of the sentence tells you which.',
+      example: { kind: 'twin', show: 'word.duck.a+word.duck.b', caption: 'A duck is a bird, and to duck is to bend down low.' },
+      pictures: [{ serial: 'P663', alt: 'A boy with short black hair and brown skin in an orange t-shirt bending low to walk under a leafy branch, while a white duck behind him strolls along standing tall', step: 1 }],
+      script: [
+        { say: 'You know the word duck. A duck is a bird that says quack. This duck swims on the pond.', show: { kind: 'twin', show: 'word.duck.a' } },
+        { say: 'Duck, so the branch does not touch your hair! That is not the bird. Here, duck means to bend down low.', show: { kind: 'twin', show: 'word.duck.b' } },
+        { say: 'One word can mean two things! So listen to the rest of the sentence. Branch is a clue, and pond is a clue. They tell you which duck it is.', show: { kind: 'twin', show: 'word.duck.a+word.duck.b' } },
+        { say: 'The bat flew out of its cave. Which bat is it? The animal with wings! A baseball bat has no wings, and it does not live in a cave.', show: { kind: 'twin', show: 'word.bat.a' } },
+        { say: 'I swing my bat at the ball. Now bat means a stick for hitting a ball.', show: { kind: 'twin', show: 'word.bat.b' } },
+        { say: 'A fly is a tiny bug with wings, and this fly landed on an apple. Birds fly over the trees, so to fly is to move through the air.', show: { kind: 'twin', show: 'word.fly.a+word.fly.b' } },
+        { say: 'Look at both pictures. Which one word goes with both? Ring! A ring is a little circle you wear on a finger, and a bell can ring.', show: { kind: 'twin', show: 'word.ring.a+word.ring.b' } },
+        { say: 'We play at the park, and Dad will park the truck. A park is a place to play outside. To park is to stop a truck and leave it in its spot.', show: { kind: 'twin', show: 'word.park.a+word.park.b' } },
+        { say: 'Bark is the outside of a tree. Bark is also the sound a dog makes. A tree has bark, but it never barks!', show: { kind: 'twin', show: 'word.bark.a+word.bark.b' } },
+        { say: 'My watch is a little clock on my arm. To watch the fish is to look at it for a while.', show: { kind: 'twin', show: 'word.watch.a+word.watch.b' } },
+        { say: 'A wave is water that rolls up onto the sand. When you move your hand to say hello, you wave.', show: { kind: 'twin', show: 'word.wave.a+word.wave.b' } },
+        { say: 'Turn on the light, please. That light is a lamp that shines. A feather is light, too, but now light means not heavy.', show: { kind: 'twin', show: 'word.light.a+word.light.b' } },
+        { say: 'The hammer hits the nail, and that nail holds wood together. I painted my nail pink. That nail is at the end of a finger.', show: { kind: 'twin', show: 'word.nail.a+word.nail.b' } },
+        { say: 'Listen to two sentences. I hear a dog bark. The bark on this tree is rough. Does bark mean the same thing both times? No! First it is a sound, and then it is the outside of a tree.', show: { kind: 'twin', show: 'word.bark.a+word.bark.b' } },
+        { say: 'Listen again. The duck swims on the pond. The duck has soft feathers. Does duck mean the same thing both times? Yes! Both times, it is the bird.', show: { kind: 'twin', show: 'word.duck.a' } },
+        { say: 'Which sentence goes with this picture? Wave to Grandma, or a wave splashed on the sand? Wave to Grandma! She is moving her hand to say hello.', show: { kind: 'twin', show: 'word.wave.b' } },
+        { say: 'Your turn, with a grown-up. Pick a word like ring, fly or bat. Say one sentence for each meaning, and see if your grown-up can tell which is which.', show: { kind: 'twin', show: 'word.bat.a+word.bat.b' } },
+      ],
+    },
+    sources: ['Aligned with Common Core L.K.4.A (identify new meanings for familiar words and apply them accurately, e.g., knowing duck is a bird and learning the verb to duck). What each word means was read against Merriam-Webster\'s dictionary.'],
+    generators: ['qxf-two-which', 'qxf-two-same', 'qxf-two-both', 'qxf-two-says', 'qxf-two-other'],
+  },
+  // Undo it, do it again (pass QX, engineer YF; Common Core L.K.4.B in part and L.K.5.B). In plain terms: a little part at the front of a word, un or re,
+  // turns the word around or says again; ful and less at the end say full of and without; and an opposite is a whole other word. All by ear, with pictures.
+  {
+    id: 'undo-and-redo',
+    order: 37,
+    title: 'Tie It, Untie It, Tie It Again',
+    tagline: 'Little parts that change a word',
+    requires: ['one-word-two-meanings'],
+    requiresWhy: 'It goes on from one word with two meanings to one word that a little part changes.',
+    lesson: {
+      paragraphs: ['A little part at the front can change a word. Un turns some words around. If you tie your shoe and then untie it, the bow is gone.', 'Re says again. If your cup is empty and you refill it, you fill it again.', 'A little part can go at the end, too. Ful can say full of something, and less can say without it. A careful walker takes lots of care, and a cloudless sky has no clouds.', 'Opposites can be whole new words, like push and pull, or wet and dry.'],
+      keyIdea: 'Un can turn a word around, and re can say again.',
+      example: { kind: 'twin', show: 'state.shoe.on+state.shoe.off', caption: 'Tied, and then untied.' },
+      pictures: [{ serial: 'P664', alt: 'A girl with curly brown hair and light brown skin in a green sweater kneeling on a rug and tying the lace of her red sneaker into a bow', step: 2 }],
+      script: [
+        { say: 'My shoe is tied. I pull the lace, and the bow comes open. Now my shoe is untied! Un turned the word around.', show: { kind: 'twin', show: 'state.shoe.on+state.shoe.off' } },
+        { say: 'I zipped my jacket, and then I unzipped it. Which picture shows it now? This one, with the zipper open!', show: { kind: 'twin', show: 'state.jacket.off' } },
+        { say: 'My bow came loose, so I tied my shoe again. I retied it. Re says again.', show: { kind: 'twin', show: 'state.shoe.on' } },
+        { say: 'My cup was empty, so I filled it again. I refilled it! Is there something in my cup? Yes, because refilled means filled again.', show: { kind: 'twin', show: 'state.cup.empty+state.cup.full' } },
+        { say: 'My tower fell down, so I rebuilt it. That means I built it again. You can reread a book, repaint a fence and reheat your soup.', show: { kind: 'twin', show: 'state.tower.down+state.tower.up' } },
+        { say: 'I unlocked the lock, so it is open. I unwrapped the gift, so the paper is off.', show: { kind: 'twin', show: 'state.lock.off+state.gift.off' } },
+        { say: 'First my bag was packed. I took everything out, so I unpacked it. Then I put it all back. Which one word tells what happened last? Repacked!', show: { kind: 'twin', show: 'state.bag.off+state.bag.on' } },
+        { say: 'I unfolded the blanket, so it is spread out. Then I refolded it, and it was small and neat again.', show: { kind: 'twin', show: 'state.blanket.off+state.blanket.on' } },
+        { say: 'We unloaded the wagon, so the boxes are off. Then we reloaded it, and the boxes are on again.', show: { kind: 'twin', show: 'state.wagon.off+state.wagon.on' } },
+        { say: 'Does un turn every word around? No! You have an uncle, but nobody has a cle. Try the word without un, and ask if it makes sense.', show: { kind: 'twin', show: 'state.jacket.on+state.jacket.off' } },
+        { say: 'Little parts can go at the end. Ful can say full of. A colorful kite has lots of colors. Playful, hopeful and thankful are full of play, hope and thanks.', show: { kind: 'icon', name: 'kite' } },
+        { say: 'A helpful friend gives lots of help. If you are careful, you take lots of care, like when you carry an egg.', show: { kind: 'icon', name: 'nest' } },
+        { say: 'Less says without. A cloudless sky has no clouds, and clean glass is colorless. A spotless plate has no spots, and careless means without care.', show: { kind: 'twin', show: 'plate.cracker.0' } },
+        { say: 'A new baby is toothless, and a seedless orange has no seeds. If it does not hurt, it is painless. The puppy runs and brings you a ball, so is it playful or cloudless? Playful!', show: { kind: 'icon', name: 'dog' } },
+        { say: 'Some opposites are whole new words. What is the opposite of push? Pull! Open and shut are opposites, and so are stop and go, stand and sit, and laugh and cry.', show: { kind: 'pair', a: { kind: 'icon', name: 'door~gap' }, b: { kind: 'icon', name: 'door~shut' } } },
+        { say: 'Full and empty are opposites. So are wet and dry, clean and dirty, loud and quiet, hard and soft, and happy and sad.', show: { kind: 'twin', show: 'state.cup.full+state.cup.empty' } },
+        { say: 'Your turn, with a grown-up. Tie something, untie it, and retie it. Say each word as you do it.', show: { kind: 'twin', show: 'state.shoe.on+state.shoe.off' } },
+      ],
+    },
+    sources: ['Aligned with Common Core L.K.5.B (demonstrate understanding of frequently occurring verbs and adjectives by relating them to their opposites (antonyms)) and L.K.4.B in part (use the most frequently occurring inflections and affixes (e.g., -ed, -s, re-, un-, pre-, -ful, -less) as a clue to the meaning of an unknown word; this lesson teaches un-, re-, -ful and -less, and leaves out pre-, -ed and -s). The words with re- were read against Merriam-Webster\'s dictionary.'],
+    generators: ['qxf-un-now', 'qxf-un-word', 'qxf-un-then', 'qxf-un-ends', 'qxf-opposite'],
+  },
 ]; }
 
 // Kindergarten's Stories and True Books (pass QU): the lessons of the course stories-k, each in its engineer's own block.
@@ -12010,6 +12084,40 @@ function PREK3_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.6 (represents quantities up to 5 by creating or showing sets using objects, fingers, or drawings.), in part, since the lesson shows sets of one to five three ways, blocks, fingers held up and dots drawn, each counted one at a time, and creates a set by putting out one block at a time and counting, stopping at the number said, and asks the child which hand, which blocks and which dots show a number heard, which hand shows the same number as the child\'s own fingers held up, in a turn of the child\'s own, which hand, blocks or dots show the same number as a group shown, which of two groups does not show a number, whether a group shows a number, and whether a child making a group of blocks should stop now, showing and creating each asked and answered in all three ways, while the child\'s own showing with fingers and making of a set with things or a drawing, for a grown-up to see, are the child\'s own (EARMARKS E12), V.A.3 (counts up to 5 objects with one-to-one correspondence) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set), since every group is counted one thing at a time and the last number said tells how many, and Head Start ELOF Goals P-MATH 3 (understands the relationship between numbers and quantities), whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality").", and P-MATH 5 (associates a quantity with written numerals up to 5 and begins to write numbers), whose 36 to 48 month progression reads "Begins to understand that a written numeral represents a quantity and may draw objects or use informal symbols to represent numbers.", in part, since the lesson teaches drawing dots, informal symbols, to represent numbers, while a written numeral representing a quantity waits (EARMARKS E12).'],
     generators: ['p3-show-hand', 'p3-show-things', 'p3-show-same', 'p3-show-not', 'p3-show-yesno'],
+  },
+  // Zero and five (pass QX, engineer YF; PK3 V.A.5 of the 2027 recommendations). In plain terms: One and two shows 1 and 2, and the dots of Three dots
+  // wear 1 to 4 without ever asking a number by name. This lesson has a child of three know each number from 0 to 5 by sight, with zero, which says
+  // none, as its new idea. Two choices a screen, and every number is said, shown with that many things, and found on a bus, a shirt, a door and a kite.
+  {
+    id: 'zero-and-five',
+    skill: 'Counting',
+    order: 71,
+    requires: ['one-and-two', 'more-or-fewer'],
+    requiresWhy: { 'one-and-two': 'Zero and five goes on from the numbers 1 and 2, which One and two shows.', 'more-or-fewer': 'It counts groups up to five, which More and fewer teaches.' },
+    title: 'Zero and Five',
+    tagline: 'Numbers you can spot',
+    lesson: {
+      paragraphs: ['A number can tell how many. 5 says five, and 0 says none at all.', 'An empty plate has zero crackers. Put crackers on the plate one at a time, and count, one, two, three, four, five.', 'Numbers are all around us, on buses, doors and shirts. Look for them together, and say their names.'],
+      keyIdea: '0 says none, and 5 says five.',
+      example: { kind: 'twin', show: 'plate.cracker.0+plate.cracker.5', caption: 'Zero crackers, and five crackers.' },
+      script: [
+        { say: 'Look, five crackers! Count them with me, one, two, three, four, five.', show: { kind: 'twin', show: 'plate.cracker.5' } },
+        { say: 'This is how we write five. 5 has a flat hat and a round tummy.', show: { kind: 'letters', text: '5' } },
+        { say: 'Munch, munch, munch! The crackers are all gone. The plate is empty, so there are zero crackers. Zero means none.', show: { kind: 'twin', show: 'plate.cracker.0' } },
+        { say: 'This is how we write zero. 0 is round, like an egg.', show: { kind: 'letters', text: '0' } },
+        { say: 'How many apples are on the plate? One, two, three. Three apples!', show: { kind: 'twin', show: 'plate.apple.3' } },
+        { say: 'Here are all the numbers in order. Zero, one, two, three, four, five.', show: { kind: 'letters', text: '0 1 2 3 4 5' } },
+        { say: 'Numbers can be on things. Which bus has the number five? This bus!', show: { kind: 'twin', show: 'sign.bus.5' } },
+        { say: 'Does this shirt say zero? Yes! It is round, like an egg.', show: { kind: 'twin', show: 'sign.shirt.0' } },
+        { say: 'Does this door say four? No! This door says two.', show: { kind: 'twin', show: 'sign.door.2' } },
+        { say: 'This kite says four, and this bus says four too. They have the same number.', show: { kind: 'twin', show: 'sign.kite.4+sign.bus.4' } },
+        { say: 'Look at this number. It is one. Which plate has that many strawberries? The plate with one strawberry!', show: { kind: 'pair', a: { kind: 'letters', text: '1' }, b: { kind: 'twin', show: 'plate.berry.1' } } },
+        { say: 'Now you try, with a grown-up right beside you. Find a number on a door, a shirt or a book, and say its name.', show: null },
+        { say: '0 says none, and 5 says five. Now you can spot them both!', show: { kind: 'letters', text: '0 5' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.5 (recognizes numerals 0-5.), since the lesson says and shows each number from 0 to 5 and asks the child to find each one when it is named, to tell whether a number shown is the one named, to match it to the same number on another thing, and to match it to that many things, with none for 0, so it is taught whole.'],
+    generators: ['qxf-num-plate', 'qxf-num-which', 'qxf-num-find', 'qxf-num-yesno', 'qxf-num-same'],
   },
 ]; }
 
@@ -19333,6 +19441,71 @@ function PREK_MODULES() { return [
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IX.C.1 (demonstrates safe behaviors by following school-wide and classroom rules.), in part, since the lesson teaches the rules of the hall, the bus line, the lunch room and a fire drill, each with its reason, and how to work out a new place\'s rule, the stairs, a parking lot, a wet floor and the gym, by asking what could go wrong there, and asks the child which way is safe and which needs a reminder, what could go wrong, what comes next in a fire drill, which rule fits a new place, and yes or no about running and a big voice in two places, each told by a tap, with a turn of the child\'s own to find a new place\'s rule and follow it with a grown-up, while the classroom\'s rules are Remember the rules\', and the child\'s own following of the rules, which the app cannot see, waits (EARMARKS E13), and Head Start ELOF Goal P-PMP 6 (demonstrates knowledge of personal safety practices and routines), whose 48 to 60 month progression reads "Exhibits increasing independence in following basic personal safety practices and routines. Follows adult guidance around more complex practices.", in part, since the lesson teaches basic safety practices with their reasons and a fire drill\'s steps with a teacher, while the independence in following them, which is the child\'s own, waits (EARMARKS E13).'],
     generators: ['p4-allover-way', 'p4-allover-wrong', 'p4-allover-drill', 'p4-allover-new', 'p4-allover-yesno'],
+  },
+  // The same number (pass QX, engineer YF; PK4 V.A.8's rest, of the 2027 recommendations). In plain terms: More and fewer compares groups up to five by
+  // counting. This lesson matches two rows of up to ten one to one: nothing left over is the same number, and the row with some left over has more. No
+  // numeral is shown, since kindergarten's Match and count goes on to those. A picture of two matched rows (even) stands for the same number.
+  {
+    id: 'same-number-to-ten',
+    skill: 'Counting',
+    order: 82,
+    requires: ['more-and-fewer-5', 'show-ten'],
+    requiresWhy: { 'more-and-fewer-5': 'The same number goes on from More and fewer, which lines two groups up one with one.', 'show-ten': 'Its rows have up to ten things, which Show it to ten counts.' },
+    title: 'The Same Number',
+    tagline: 'Match them one to one',
+    lesson: {
+      paragraphs: ['Two groups can be matched, one to one. Give every dog one bone. If no dog and no bone is left over, it is the same number.', 'If some bones are left over, there are more bones, and there are fewer dogs.', 'A row can be spread out and look longer. Match it or count it, and you will know.'],
+      keyIdea: 'Match them one to one. When nothing is left over, it is the same number.',
+      example: { kind: 'twin', show: 'match.dog.6.6', caption: 'Every dog has one bone, so it is the same number.' },
+      script: [
+        { say: 'Snack time for the dogs! Give every dog one bone. Follow each line from a dog to its bone.', show: { kind: 'twin', show: 'match.dog.6.6' } },
+        { say: 'Every dog has a bone, and no bones are left over. So the dogs and the bones are the same number.', show: { kind: 'twin', show: 'match.dog.6.6' } },
+        { say: 'This little picture means the same number. Every dot has a partner.', show: { kind: 'twin', show: 'even' } },
+        { say: 'Now match the cups and the spoons. Two spoons have no cup. They are left over, so there are more spoons.', show: { kind: 'twin', show: 'match.cup.7.9' } },
+        { say: 'Which are there fewer of? The cups! Fewer means not as many, and the spoons have some left over.', show: { kind: 'twin', show: 'match.cup.7.9' } },
+        { say: 'Can we count to check? Yes! Seven cups, and nine spoons. Nine is more than seven.', show: { kind: 'twin', show: 'match.cup.7.9' } },
+        { say: 'Look at the pots and the lids. The lids are spread out, so that row looks longer. Is it the same number? Count each row. Eight pots and eight lids. Yes!', show: { kind: 'twin', show: 'match.pot.8.8.v' } },
+        { say: 'Every bird needs its own nest. One bird has no nest, so we need one more nest. Then it will be the same number.', show: { kind: 'twin', show: 'match.bird.8.7' } },
+        { say: 'Listen, and make a picture in your mind. Every butterfly has one flower, and three flowers are left over. Are there more butterflies or more flowers? More flowers!', show: { kind: 'twin', show: 'match.butterfly.6.9' } },
+        { say: 'Now you try, with a grown-up right beside you. Put out some cups, and give each cup one spoon. Is it the same number?', show: null },
+        { say: 'Match them one to one. When nothing is left over, it is the same number.', show: { kind: 'twin', show: 'even' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.8 (compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of)), in part, since the lesson compares sets of six to ten with more, fewer and the same number, by matching them one to one and by counting, while the child\'s own use of the words in talk is a grown-up\'s to hear (EARMARKS E221).'],
+    generators: ['qxf-match-more', 'qxf-match-fewer', 'qxf-match-spread', 'qxf-match-fix', 'qxf-match-hear'],
+  },
+  // Higher, lower or the same height (pass QX, engineer YF; PK4 V.C.1's rest, of the 2027 recommendations). In plain terms: Bigger and smaller teaches
+  // longer, shorter, taller and higher. The new ideas are lower and the same height, and that a thing up on a box is higher without being taller.
+  {
+    id: 'higher-lower-same',
+    skill: 'Sizes',
+    order: 83,
+    requires: ['bigger-and-smaller'],
+    requiresWhy: 'Higher, lower or the same height goes on from Bigger and smaller, which teaches taller, shorter and higher.',
+    title: 'Higher, Lower or the Same Height',
+    tagline: 'Look at the tops',
+    lesson: {
+      paragraphs: ['Higher means closer to the top of the sky. Lower means closer to the ground.', 'Two towers that start on the ground can have tops that line up. Then they are the same height.', 'A tower on a box is higher up, but the box did not make the tower taller. Look at each one from its bottom to its top.'],
+      keyIdea: 'Lower means closer to the ground. When two tops line up, and both start on the ground, they are the same height.',
+      example: { kind: 'twin', show: 'air.kite3.bird1', caption: 'The kite is higher, and the bird is lower.' },
+      pictures: [{ serial: 'P665', alt: 'A girl with straight black hair and light skin in a yellow raincoat and a boy with short curly black hair and dark brown skin in a blue sweater on a wide green hill, each holding the string of a kite, a red kite high in the sky and a purple kite much lower', step: 1 }],
+      script: [
+        { say: 'Look up! The kite is higher, and the bird is lower. Lower means closer to the ground.', show: { kind: 'twin', show: 'air.kite3.bird1' } },
+        { say: 'Two kites can fly on one windy day. One can be higher, and one can be lower.', show: null },
+        { say: 'Which one is higher than the bird? The plane! Which one is lower than the bird? The butterfly!', show: { kind: 'twin', show: 'air.plane3.bird2.butterfly1' } },
+        { say: 'The kite is in the middle of the sky. Then the wind stops, and the kite comes down. Now it is lower.', show: { kind: 'twin', show: 'air.kite2+air.kite1' } },
+        { say: 'Whoosh! The wind blows, and the kite goes up. Now it is higher.', show: { kind: 'twin', show: 'air.kite1+air.kite3' } },
+        { say: 'These two towers start on the ground, and their tops line up. They are the same height.', show: { kind: 'twin', show: 'tall.tower.2.2' } },
+        { say: 'Which two are not the same height? These two flowers! One top is higher, and one is lower.', show: { kind: 'twin', show: 'tall.flower.3.1' } },
+        { say: 'Here is one ladder. Which ladder is the same height? This one! Their tops reach the same place.', show: { kind: 'twin', show: 'one.ladder.2+one.ladder.2' } },
+        { say: 'Uh-oh, one tower is up on a box! Is it taller? No. The box makes it higher, but the towers are still the same height.', show: { kind: 'twin', show: 'tall.tower.2.2.b' } },
+        { say: 'These two candles start on the ground. Are they the same height? Yes! Their tops line up.', show: { kind: 'twin', show: 'tall.candle.2.2' } },
+        { say: 'Now you try, with a grown-up right beside you. Hold your hand up high. Now hold it lower. Then put it at the same height as your grown-up\'s knee.', show: null },
+        { say: 'Higher, lower, or the same height. Look at the tops, and look at the ground!', show: { kind: 'twin', show: 'tall.tower.3.1' } },
+      ],
+    },
+    sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.C.1 (recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.), in part, since the lesson compares heights with higher, lower and same, while longer, shorter and taller, and lengths, are taught in Bigger and smaller, and the child\'s own use of the words in talk is a grown-up\'s to hear (EARMARKS E222).'],
+    generators: ['qxf-air-than', 'qxf-air-move', 'qxf-tall-same', 'qxf-tall-match', 'qxf-tall-box'],
   },
   // Count to thirty (pass OE, engineer E1, PK4 V.A.1 in part with Head Start's P-MATH 1; the lead's outline, engineer E1's words). In
   // plain terms: the numbers keep going past ten in the same order every time. Eleven and twelve have names of their own; the teen numbers
@@ -80846,6 +81019,193 @@ export const qvs1Tokens = (v) => { const s = v && typeof v.show === 'string' ? q
 // The word or two a lesson line names a picture by (the scripts test).
 export const qvs1Heard = (tok) => { const f = qvs1Read(tok); return f.kind === 'at' ? QVS1_AT[f.at][1] : f.kind === 'row' ? ['ball', 'star'] : [{ frog: 'frog', moon: 'moon', truck: 'truck', bread: 'bread|loaf|loaves', dog: 'dog', boat: 'boat' }[f.b]]; };
 
+// ---- Group F's five lessons (pass QX, engineer YF): One word, two meanings and Undo it, do it again (Letters), Zero and five (Very First Steps), and
+// The same number and Higher, lower or the same height (First Steps). In plain terms: a few tables hold every word, picture and count, and every
+// question, answer and reason after a wrong tap is worked out from them, so none can disagree with another.
+// A word with two meanings: for each, what its picture shows, what the word means there, two sentences that say it and the words a line names it by.
+const QXF_TWO = {
+  duck: { a: ['a duck on a pond', 'a bird that says quack', ['The duck swims on the pond.', 'The duck has soft feathers.'], ['duck']], b: ['a child bending down under a low branch', 'to bend down low', ['Duck, so the branch does not touch your hair!', 'I have to duck to get under the low branch.'], ['duck', 'branch|bend']] },
+  bat: { a: ['a bat with its wings out at night', 'an animal with wings', ['The bat flew out of its cave.', 'A bat can hang upside down.'], ['bat', 'cave|wings']], b: ['a baseball bat and a ball on the grass', 'a stick for hitting a ball', ['I swing my bat at the ball.', 'My bat is made of wood.'], ['bat', 'ball']] },
+  fly: { a: ['a fly on an apple', 'a tiny bug with wings', ['A fly landed on my apple.', 'The fly says buzz.'], ['fly', 'apple|bug']], b: ['a bird flying over the trees', 'to move through the air', ['Birds fly over the trees.', 'I wish I could fly up to the clouds.'], ['fly', 'bird|trees']] },
+  ring: { a: ['a ring on a finger', 'a little circle you wear on a finger', ['She wears a gold ring.', 'The ring fits on my finger.'], ['ring', 'finger']], b: ['a bell ringing', 'to make a sound like a bell', ['I hear the bell ring.', 'Ring the bell, and somebody will come to the door.'], ['ring', 'bell']] },
+  park: { a: ['a park with a slide and a tree', 'a place to play outside', ['We go down the slide at the park.', 'The park has grass and trees.'], ['park', 'slide|play']], b: ['a truck stopped between two white lines', 'to stop a truck and leave it in its spot', ['Dad will park the truck here.', 'It is hard to park a big truck.'], ['park', 'truck']] },
+  bark: { a: ['the bark on a tree', 'the outside of a tree', ['The bark on this tree is rough.', 'Bark covers the tree like a coat.'], ['bark', 'tree']], b: ['a dog barking', 'to make the sound a dog makes', ['My dog likes to bark.', 'I hear a dog bark next door.'], ['bark', 'dog']] },
+  watch: { a: ['a watch with a strap', 'a little clock you wear on your arm', ['My watch tells me the time.', 'She put her watch on her arm.'], ['watch', 'clock|arm']], b: ['a child looking at a fish in a bowl', 'to look at something for a while', ['I like to watch the fish swim.', 'Come and watch the fish with me.'], ['watch', 'fish']] },
+  wave: { a: ['a wave rolling onto the sand', 'water that rolls up and over', ['A wave splashed on the sand.', 'The big wave got my feet wet.'], ['wave', 'sand|water']], b: ['a child waving a hand', 'to move your hand to say hello', ['Wave to Grandma!', 'I wave when I see my friend.'], ['wave', 'hand|hello']] },
+  light: { a: ['a lamp shining', 'something that shines so we can see', ['Turn on the light, please.', 'The light is too bright for my eyes.'], ['light', 'lamp|shines']], b: ['a feather over an open hand', 'not heavy', ['A feather is light.', 'It is so light that a puff of air moves it.'], ['light', 'feather']] },
+  nail: { a: ['a hammer and a nail in a board', 'a thin piece of metal that holds wood together', ['The hammer hits the nail.', 'A nail holds the boards together.'], ['nail', 'hammer|wood']], b: ['a finger with a pink nail', 'the hard part at the end of a finger', ['I painted my nail pink.', 'My nail grew too long.'], ['nail', 'finger|pink']] },
+};
+const qxfWords = Object.keys(QXF_TWO); const qxfT = (t) => `twin:${t}`; const qxfOther = (s) => (s === 'a' ? 'b' : 'a'); const qxfPic = (w, s) => qxfT(`word.${w}.${s}`);
+// Two other words, each with one of its meanings, for the pictures and sentences that do not fit.
+const qxfOff = (rng, w, n) => shuffle(rng, qxfWords.filter((x) => x !== w)).slice(0, n).map((x) => [x, pick(rng, ['a', 'b'])]);
+const qxfAsk = (rng, { k, story = null, prompt, answer, wrong, explain, visual = null, more = [], ...rest }) => ({ type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...wrong.map((w) => w[0])]), answer, aboutWords: [].concat(k), explain, visual, explainVisual: null,
+  whyNot: Object.fromEntries(wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: more, ...rest });
+const qxfYes = (rng, { k, story = null, prompt, yes, explain, why, visual = null }) => ({ type: 'choice', story, prompt, choices: yesNo(rng), answer: yes ? 'Yes' : 'No', aboutWords: [].concat(k), explain, visual, explainVisual: null, whyNot: yes ? { No: { name: 'No', why } } : { Yes: { name: 'Yes', why } }, alsoRight: [] });
+const qxfTwin = (t) => ({ kind: 'twin', show: t });
+// Undo it, do it again: a thing whose picture shows it done and undone, with its words, how it was undone, and how it was done again (null when the
+// again word is not one a dictionary lists, so it is never asked).
+const QXF_UN = {
+  shoe: { on: 'a tied shoe', off: 'an untied shoe', did: 'tied', un: 'untied', re: 'retied', undo: 'My shoe was tied. I pulled the lace, and the bow came open.', again: 'My bow came loose, so I tied my shoe again.', open: 'the bow is open', shut: 'the bow is tied' },
+  jacket: { on: 'a zipped jacket', off: 'an unzipped jacket', did: 'zipped', un: 'unzipped', re: null, undo: 'My jacket was zipped. I pulled the zipper back down.', open: 'the zipper is open', shut: 'the zipper is closed' },
+  lock: { on: 'a locked lock', off: 'an unlocked lock', did: 'locked', un: 'unlocked', re: null, undo: 'The gate was locked. I turned the key, and the lock came open.', open: 'the lock is open', shut: 'the lock is closed' },
+  gift: { on: 'a wrapped gift', off: 'an unwrapped gift', did: 'wrapped', un: 'unwrapped', re: null, undo: 'The gift was wrapped. I took all the paper off.', open: 'the paper is off', shut: 'the paper is on' },
+  bag: { on: 'a packed bag', off: 'an unpacked bag', did: 'packed', un: 'unpacked', re: 'repacked', undo: 'My bag was packed. I took everything out.', again: 'Everything fell out of my bag, so I packed it again.', open: 'the clothes are out', shut: 'the clothes are in the bag' },
+  blanket: { on: 'a folded blanket', off: 'an unfolded blanket', did: 'folded', un: 'unfolded', re: 'refolded', undo: 'The blanket was folded. I spread it out flat.', again: 'The blanket got messy, so I folded it again.', open: 'the blanket is spread out', shut: 'the blanket is folded up' },
+  wagon: { on: 'a loaded wagon', off: 'an unloaded wagon', did: 'loaded', un: 'unloaded', re: 'reloaded', undo: 'The wagon was loaded. I took all the boxes off.', again: 'The boxes fell off, so I loaded the wagon again.', open: 'the boxes are off', shut: 'the boxes are on' },
+};
+// Words that only say again: the story, and what was done.
+const QXF_RE = { refilled: ['My cup was empty, so I filled it again.', 'filled'], rebuilt: ['My tower fell down, so I built it again.', 'built'], reread: ['I liked the book, so I read it again.', 'read'], repainted: ['The paint came off the fence, so I painted it again.', 'painted'], reheated: ['My soup got cold, so Mom heated it again.', 'heated'] };
+const QXF_BACK = { ...Object.fromEntries(Object.values(QXF_UN).map((u) => [u.un, `it is not ${u.did} now`])), ...Object.fromEntries(Object.values(QXF_UN).filter((u) => u.re).map((u) => [u.re, `${u.did} again`])), ...Object.fromEntries(Object.entries(QXF_RE).map(([w, [, d]]) => [w, `${d} again`])) };
+// A word with un or re in a sentence, and what is true then. Of the words with un, half answer Yes, and of the words with re, half answer Yes.
+const QXF_THEN = [
+  ['The gate is unlocked.', 'Can you open the gate?', true, 'Unlocked means it is not locked now, so the gate can open.'], ['My jacket is unzipped.', 'Is my jacket open?', true, 'Unzipped means the zipper is open, so the jacket is open too.'],
+  ['I unwrapped my gift.', 'Can I see what the gift is?', true, 'Unwrapped means the paper is off, so I can see the gift.'], ['The blanket is unfolded.', 'Is the blanket spread out?', true, 'Unfolded means it is not folded now, so it is spread out.'],
+  ['My shoe is untied.', 'Is the lace loose?', true, 'Untied means the bow is open, so the lace is loose.'], ['I unpacked my bag.', 'Are my clothes out of the bag?', true, 'Unpacked means I took the things out of the bag.'],
+  ['I unpacked my bag.', 'Is my bag full of clothes?', false, 'Unpacked means I took everything out, so the bag is not full.'], ['My shoe is untied.', 'Is the lace in a bow?', false, 'Untied means the bow came open, so there is no bow.'],
+  ['I unwrapped my gift.', 'Is there paper all around the gift?', false, 'Unwrapped means I took the paper off.'], ['The blanket is unfolded.', 'Is the blanket in a neat little square?', false, 'Unfolded means it is spread out, not folded up small.'],
+  ['The wagon is unloaded.', 'Are the boxes on the wagon?', false, 'Unloaded means the boxes were taken off.'], ['The gate is unlocked.', 'Do you need a key to open the gate?', false, 'Unlocked means the lock is open, so you do not need a key.'],
+  ['I refilled my cup.', 'Is there something in my cup?', true, 'Refilled means I filled it again, so there is something in it.'], ['I rebuilt my tower.', 'Did I build my tower two times?', true, 'Rebuilt means I built it again, so I built it two times.'],
+  ['I reread the book.', 'Did I read the book before?', true, 'Reread means I read it again, so I had read it before.'], ['I repainted the fence.', 'Is there new paint on the fence?', true, 'Repainted means I painted it again, so the paint is new.'], ['I reloaded the wagon.', 'Are the boxes on the wagon?', true, 'Reloaded means I put the boxes on again.'],
+  ['I refilled my cup.', 'Is my cup empty?', false, 'Refilled means I filled it again, so it is not empty.'], ['I rebuilt my tower.', 'Is my tower in pieces?', false, 'Rebuilt means I built it again, so it is not in pieces.'],
+  ['I reread the book.', 'Was that my first time to read it?', false, 'Reread means I read it again, so it was not the first time.'], ['I retied my shoe.', 'Is the lace loose?', false, 'Retied means I tied it again, so the lace is not loose.'], ['I reheated my soup.', 'Is my soup cold?', false, 'Reheated means it was heated again, so it is not cold.'],
+];
+// Words that end in ful or less: what each means, a story it fits, and two words that do not fit that story.
+const QXF_END = {
+  careful: ['with lots of care', 'I carry the eggs slowly, so not one will break. I am being...', ['careless', 'toothless']], careless: ['without care', 'He swings the wet paintbrush and does not look. He is being...', ['careful', 'seedless']],
+  colorful: ['with lots of colors', 'My kite is red, blue, green and yellow. My kite is...', ['colorless', 'helpful']], colorless: ['with no color', 'This glass has no red, no blue and no green, and you see right through it. The glass is...', ['colorful', 'playful']],
+  helpful: ['giving lots of help', 'She sets the table, and then she feeds the cat. She is being...', ['colorless', 'cloudless']], playful: ['full of play', 'The puppy runs, rolls over and brings you a ball. The puppy is being...', ['cloudless', 'painless']],
+  hopeful: ['full of hope', 'She looks out the window and wishes for snow. She is feeling...', ['seedless', 'spotless']], thankful: ['full of thanks', 'Grandpa fixed his bike, so he gives Grandpa a big hug. He is feeling...', ['painless', 'colorless']],
+  cloudless: ['with no clouds', 'The sky is blue all over, with nothing gray or white in it. The sky is...', ['careful', 'toothless']], spotless: ['with no spots', 'I washed my plate, and now it is clean all over. My plate is...', ['playful', 'careless']],
+  toothless: ['with no teeth', 'The new baby smiles, and you see only pink gums. The baby is...', ['careful', 'colorful']], painless: ['with no pain', 'The bandage came off, and it did not hurt one bit. It was...', ['hopeful', 'toothless']], seedless: ['with no seeds', 'I ate the whole orange, and there was nothing to spit out. The orange was...', ['thankful', 'cloudless']],
+};
+// Opposites: things we do, and words for what something is like. A word that could also be another word's opposite is never offered beside it.
+const QXF_OPP = { do: [['push', 'pull'], ['open', 'shut'], ['laugh', 'cry'], ['stand', 'sit'], ['stop', 'go']], like: [['full', 'empty'], ['wet', 'dry'], ['clean', 'dirty'], ['loud', 'quiet'], ['hard', 'soft'], ['happy', 'sad']] };
+const QXF_MATE = Object.fromEntries(Object.values(QXF_OPP).flat().flatMap(([a, b]) => [[a, b], [b, a]])); const QXF_NEAR = { loud: ['soft', 'hard'], quiet: ['hard', 'soft'], hard: ['loud', 'quiet'], soft: ['loud', 'quiet'], stop: ['stand', 'sit'], go: ['stand', 'sit'], stand: ['stop', 'go'], sit: ['stop', 'go'] };
+Object.assign(GENERATORS, {
+  // A sentence, and the picture of what the word means in it.
+  'qxf-two-which': (rng) => { const w = pick(rng, qxfWords); const s = pick(rng, ['a', 'b']); const me = QXF_TWO[w][s]; const no = QXF_TWO[w][qxfOther(s)]; const [[x, y]] = qxfOff(rng, w, 1);
+    return qxfAsk(rng, { k: `two ${w}`, story: `Listen. ${pick(rng, me[2])}`, prompt: `Which picture shows what ${w} means here?`, answer: qxfPic(w, s), explain: `Here, ${w} means ${me[1]}.`, wrong: [[qxfPic(w, qxfOther(s)), capFirst(no[0]), `shows the other meaning of ${w}. Listen to the rest of the sentence.`], [qxfPic(x, y), capFirst(QXF_TWO[x][y][0]), `goes with the word ${x}, not ${w}.`]] }); },
+  // The word twice, in two sentences: the same meaning both times, or not.
+  'qxf-two-same': (rng) => { const w = pick(rng, qxfWords); const yes = rng() < 0.5; const s = pick(rng, ['a', 'b']); const A = QXF_TWO[w][s]; const B = QXF_TWO[w][yes ? s : qxfOther(s)]; const one = pick(rng, [0, 1]);
+    return qxfYes(rng, { k: `two ${w}`, story: `Listen. ${A[2][one]} ${B[2][yes ? 1 - one : pick(rng, [0, 1])]}`, prompt: `Does ${w} mean the same thing both times?`, yes, explain: yes ? `Yes. Both times, ${w} means ${A[1]}.` : `No. First, ${w} means ${A[1]}. Then it means ${B[1]}.`, why: yes ? 'would mean it changed. Picture each sentence, and you see the same thing both times.' : `would mean there is one meaning, but the two sentences tell about two things.` }); },
+  // Two pictures, and the one word that goes with both.
+  'qxf-two-both': (rng) => { const w = pick(rng, qxfWords); const s = pick(rng, ['a', 'b']); const off = qxfOff(rng, w, 2);
+    return qxfAsk(rng, { k: `two ${w}`, prompt: 'Which one word goes with both pictures?', printed: 'Tap to hear each word. Which one word goes with both pictures?', heardChoices: true, answer: w, visual: qxfTwin(`word.${w}.${s}+word.${w}.${qxfOther(s)}`), explain: `${capFirst(w)} goes with both. It can mean ${QXF_TWO[w].a[1]}, or ${QXF_TWO[w].b[1]}.`,
+      wrong: off.map(([x]) => [x, capFirst(x), 'does not go with both pictures. Say the word for each picture, and listen for one that matches.']) }); },
+  // One picture, and the sentence that goes with it.
+  'qxf-two-says': (rng) => { const w = pick(rng, qxfWords); const s = pick(rng, ['a', 'b']); const o = qxfOther(s); const [[x, y]] = qxfOff(rng, w, 1); const n = pick(rng, [0, 1]); const no = QXF_TWO[w][o][2][n]; const far = QXF_TWO[x][y][2][n];
+    return qxfAsk(rng, { k: `two ${w}`, prompt: 'Which sentence goes with this picture?', answer: QXF_TWO[w][s][2][n], visual: qxfTwin(`word.${w}.${s}`), explain: `The picture shows ${QXF_TWO[w][s][0]}. Here, ${w} means ${QXF_TWO[w][s][1]}.`, wrong: [[no, 'That sentence', `uses the other meaning of ${w}. Look at the picture again.`], [far, 'That sentence', `tells about ${QXF_TWO[x][y][0]}, and the picture does not show that.`]] }); },
+  // One meaning in a picture, and the picture of the word's other meaning.
+  'qxf-two-other': (rng) => { const w = pick(rng, qxfWords); const s = pick(rng, ['a', 'b']); const o = qxfOther(s); const off = qxfOff(rng, w, 2);
+    return qxfAsk(rng, { k: `two ${w}`, story: `This picture shows one thing ${w} can mean.`, prompt: `Which picture shows another thing ${w} can mean?`, answer: qxfPic(w, o), visual: qxfTwin(`word.${w}.${s}`), explain: `${capFirst(w)} can mean ${QXF_TWO[w][s][1]}, and it can mean ${QXF_TWO[w][o][1]}.`, wrong: off.map(([x, y]) => [qxfPic(x, y), capFirst(QXF_TWO[x][y][0]), `goes with the word ${x}, not ${w}.`]) }); },
+  // Something done, undone, and maybe done again: how it looks at the end.
+  'qxf-un-now': (rng) => { const k = pick(rng, Object.keys(QXF_UN)); const u = QXF_UN[k]; const back = rng() < 0.5; const [x] = shuffle(rng, Object.keys(QXF_UN).filter((y) => y !== k)); const v = QXF_UN[x]; const now = back ? 'on' : 'off'; const y = back ? 'off' : 'on';
+    return qxfAsk(rng, { k: `un ${k}`, story: back ? `Listen. I ${u.un} it. Then I ${u.did} it again.` : `Listen. I ${u.did} it. Then I ${u.un} it.`, prompt: 'Which picture shows it now?', answer: qxfT(`state.${k}.${now}`), explain: back ? `I ${u.did} it again, so now ${u.shut}.` : `${capFirst(u.un)} means it is not ${u.did} now, so ${u.open}.`,
+      wrong: [[qxfT(`state.${k}.${y}`), capFirst(u[y]), back ? `shows it before I ${u.did} it again.` : `shows it before I ${u.un} it.`], [qxfT(`state.${x}.${now}`), capFirst(v[now]), `goes with the word ${back ? v.did : v.un}, and you heard ${back ? u.did : u.un}.`]] }); },
+  // What somebody did, and the one word with un or re that says it.
+  'qxf-un-word': (rng) => { const un = rng() < 0.5; const all = Object.keys(QXF_BACK); const uns = Object.values(QXF_UN); const row = un ? pick(rng, uns) : null; const again = [...uns.filter((u) => u.re).map((u) => [u.re, u.again, u.un]), ...Object.entries(QXF_RE).map(([w, [st]]) => [w, st, null])];
+    const [right, story, twin] = un ? [row.un, row.undo, row.re] : pick(rng, again); const base = QXF_BACK[right].replace(/^it is not | now$| again$/g, ''); const rest = shuffle(rng, all.filter((w) => w !== right && w !== twin && !QXF_BACK[w].includes(base))); const one = twin || rest.find((w) => /^un/.test(w) === !un); const two = rest.find((w) => w !== one && /^un/.test(w) === un);
+    return qxfAsk(rng, { k: `un ${right}`, story: `Listen. ${story}`, prompt: 'Which one word tells what happened last?', printed: 'Tap to hear each word. Which one word tells what happened last?', heardChoices: true, answer: right, explain: un ? `${capFirst(right)} means ${QXF_BACK[right]}. Un turned the word around.` : `${capFirst(right)} means ${QXF_BACK[right]}. Re says again.`, wrong: [one, two].map((w) => [w, capFirst(w), `means ${QXF_BACK[w]}, and that is not what happened.`]) }); },
+  // A word with un or re in a sentence, and whether something is true then.
+  'qxf-un-then': (rng) => { const un = rng() < 0.5; const yes = rng() < 0.5; const [say, ask, , why] = pick(rng, QXF_THEN.filter((r) => r[2] === yes && /\bun[a-z]+/.test(r[0]) === un)); const w = /\b(?:un|re)[a-z]+/.exec(say)[0];
+    return qxfYes(rng, { k: `un ${w}`, story: `Listen. ${say}`, prompt: ask, yes, explain: `${yes ? 'Yes' : 'No'}. ${why}`, why: `does not fit. ${why}` }); },
+  // A story with its last word left off, and the word with ful or less that fits.
+  'qxf-un-ends': (rng) => { const w = pick(rng, Object.keys(QXF_END)); const [mean, story, off] = QXF_END[w];
+    return qxfAsk(rng, { k: `end ${w}`, story: `Listen. ${story}`, prompt: 'Which word fits at the end?', printed: 'Tap to hear each word. Which word fits at the end?', heardChoices: true, answer: w, explain: `${capFirst(w)} means ${mean}.`, wrong: off.map((x) => [x, capFirst(x), `means ${QXF_END[x][0]}, and that does not fit this story.`]) }); },
+  // A word, and its opposite.
+  'qxf-opposite': (rng) => { const k = pick(rng, Object.keys(QXF_OPP)); const w = pick(rng, QXF_OPP[k].flat()); const a = QXF_MATE[w]; const off = shuffle(rng, QXF_OPP[k].filter((p) => !p.includes(w)).map((p) => pick(rng, p)).filter((x) => !(QXF_NEAR[w] || []).includes(x))).slice(0, 2);
+    return qxfAsk(rng, { k: `opp ${[w, a].sort()[0]}`, prompt: `What is the opposite of ${w}?`, printed: 'Tap to hear each word. Which word is the opposite of the word you hear?', heardChoices: true, answer: a, explain: `${capFirst(w)} and ${a} are opposites, as different as can be.`, wrong: off.map((x) => [x, capFirst(x), `is the opposite of ${QXF_MATE[x]}, not ${w}.`]) }); },
+});
+
+// Zero and five, for a child of three. What sits on a plate, and what can wear a number.
+const QXF_FOOD = { cracker: ['cracker', 'crackers'], apple: ['apple', 'apples'], berry: ['strawberry', 'strawberries'] }; const QXF_SIGN = { bus: 'bus', shirt: 'shirt', door: 'door', kite: 'kite' };
+const qxfNum = (rng) => pick(rng, [0, 0, 1, 2, 3, 4, 5, 5]); const qxfNot = (rng, n) => pick(rng, [0, 1, 2, 3, 4, 5].filter((m) => m !== n)); const qxfN = (n) => NUMBER_NAMES[n]; const qxfHow = (n, f) => (n === 0 ? `no ${QXF_FOOD[f][1]}` : `${qxfN(n)} ${QXF_FOOD[f][n === 1 ? 0 : 1]}`); const qxfRun = (n) => NUMBER_NAMES.slice(1, n + 1).join(', ');
+const qxfIsAre = (n) => (n === 1 ? 'is' : 'are');
+Object.assign(GENERATORS, {
+  // A plate with some food or none, and the number that tells how many.
+  'qxf-num-plate': (rng) => { const f = pick(rng, Object.keys(QXF_FOOD)); const n = qxfNum(rng); const m = qxfNot(rng, n);
+    return qxfAsk(rng, { k: `plate ${n}`, prompt: `How many ${QXF_FOOD[f][1]} are on the plate?`, answer: String(n), visual: qxfTwin(`plate.${f}.${n}`), explain: n === 0 ? `There are no ${QXF_FOOD[f][1]} on the plate. 0 says none.` : `Count them, ${qxfRun(n)}. This is how we write ${qxfN(n)}.`,
+      wrong: [[String(m), capFirst(qxfN(m)), n === 0 ? 'is too many, because the plate is empty.' : m === 0 ? `means none, and there ${qxfIsAre(n)} ${n === 1 ? 'one' : 'some'} on the plate.` : m > n ? 'is too many. Touch each one as you count.' : 'is not enough. Touch each one as you count.']] }); },
+  // A number shown and never said, and the plate that has that many.
+  'qxf-num-which': (rng) => { const f = pick(rng, Object.keys(QXF_FOOD)); const n = qxfNum(rng); const m = qxfNot(rng, n);
+    return qxfAsk(rng, { k: `which ${n}`, prompt: `Look at the number. Which plate has that many ${QXF_FOOD[f][1]}?`, answer: qxfT(`plate.${f}.${n}`), visual: { kind: 'letters', text: String(n) }, explain: n === 0 ? `This number is zero. Zero means none, so it goes with the empty plate.` : `This number is ${qxfN(n)}. That plate has ${qxfHow(n, f)}.`,
+      wrong: [[qxfT(`plate.${f}.${m}`), `A plate with ${qxfHow(m, f)}`, `has ${m > n ? 'more' : 'fewer'} than the number says.`]] }); },
+  // A number heard, and the thing that wears it.
+  'qxf-num-find': (rng) => { const t = pick(rng, Object.keys(QXF_SIGN)); const n = qxfNum(rng); const m = qxfNot(rng, n);
+    return qxfAsk(rng, { k: `find ${n}`, prompt: `Which ${t} has the number ${qxfN(n)}?`, answer: qxfT(`sign.${t}.${n}`), explain: n === 0 ? `This ${t} has zero, round like an egg.` : `This ${t} has ${qxfN(n)}.`, wrong: [[qxfT(`sign.${t}.${m}`), `The ${t} with ${qxfN(m)}`, `has another number. You are looking for ${qxfN(n)}.`]] }); },
+  // Does this number say what the voice says?
+  'qxf-num-yesno': (rng) => { const t = pick(rng, Object.keys(QXF_SIGN)); const n = qxfNum(rng); const yes = rng() < 0.5; const m = yes ? n : qxfNot(rng, n);
+    return qxfYes(rng, { k: `say ${n}`, prompt: `Does this ${t} say ${qxfN(m)}?`, yes, visual: qxfTwin(`sign.${t}.${n}`), explain: yes ? `Yes. This ${t} says ${qxfN(n)}.` : `No. This ${t} says ${qxfN(n)}, not ${qxfN(m)}.`, why: yes ? `would mean the ${t} says some other number, but it says ${qxfN(n)}.` : `would mean the ${t} says ${qxfN(m)}, but it says ${qxfN(n)}.` }); },
+  // One thing's number, and another thing with the same number.
+  'qxf-num-same': (rng) => { const [t, o] = shuffle(rng, Object.keys(QXF_SIGN)).slice(0, 2); const n = qxfNum(rng); const m = qxfNot(rng, n);
+    return qxfAsk(rng, { k: `same ${n}`, prompt: `Look at the number on this ${t}. Which ${o} has the same number?`, answer: qxfT(`sign.${o}.${n}`), visual: qxfTwin(`sign.${t}.${n}`), explain: `The ${t} says ${qxfN(n)}, and this ${o} says ${qxfN(n)} too.`, wrong: [[qxfT(`sign.${o}.${m}`), `The ${o} with ${qxfN(m)}`, `does not match the number on the ${t}.`]] }); },
+});
+
+// The same number, for a child of four: two rows matched one to one, up to ten in each, with no numerals.
+const QXF_MATCH = { cup: ['cups', 'spoon', 'spoons'], dog: ['dogs', 'bone', 'bones'], bird: ['birds', 'nest', 'nests'], pot: ['pots', 'lid', 'lids'], butterfly: ['butterflies', 'flower', 'flowers'] };
+const QXF_EVEN = qxfT('even'); const qxfLeft = (n, one, many) => (n === 1 ? `one ${one} has` : `${qxfN(n)} ${many} have`);
+// Two counts from six to ten that differ by up to three, or are the same.
+const qxfTwoCounts = (rng, same) => { const m = randInt(rng, 6, 10); if (same) return [m, m]; return [m, pick(rng, [-3, -2, -1, 1, 2, 3].map((d) => m + d).filter((n) => n >= 6 && n <= 10))]; };
+const qxfCompare = (rng, more) => { const a = pick(rng, Object.keys(QXF_MATCH)); const [as, b, bs] = QXF_MATCH[a]; const [m, n] = qxfTwoCounts(rng, rng() < 1 / 3); const same = m === n; const big = m > n ? [a, as] : [b, bs]; const small = m > n ? [b, bs] : [a, as]; const hit = more ? big : small; const d = Math.abs(m - n);
+  const lone = `${qxfN(d)} ${d === 1 ? big[0] : big[1]} ${d === 1 ? 'has' : 'have'} no partner`;
+  const wrong = same ? [[`icon:${a}`, `The ${as}`, `each have a partner, and no ${bs} are left over.`], [`icon:${b}`, `The ${bs}`, `each have a partner, and no ${as} are left over.`]] : [[`icon:${more ? small[0] : big[0]}`, `The ${more ? small[1] : big[1]}`, more ? `all have a partner. Look for the ones left over.` : `have some left over, so there are more of them.`], [QXF_EVEN, 'The same number', 'would mean every one has a partner. Look for one with no partner.']];
+  return qxfAsk(rng, { k: `match ${a}`, story: `Follow the lines from the ${as} to the ${bs}.`, prompt: `Which are there ${more ? 'more' : 'fewer'} of, or is it the same number?`, answer: same ? QXF_EVEN : `icon:${hit[0]}`, visual: qxfTwin(`match.${a}.${m}.${n}`), explain: same ? `Every ${a} has a partner, and nothing is left over. It is the same number.` : `${capFirst(lone)}, so there are ${more ? `more ${big[1]}` : `fewer ${small[1]}`}.`, wrong }); };
+Object.assign(GENERATORS, {
+  'qxf-match-more': (rng) => qxfCompare(rng, true), 'qxf-match-fewer': (rng) => qxfCompare(rng, false),
+  // Two rows, one spread out, with no lines: the same number or not.
+  'qxf-match-spread': (rng) => { const yes = rng() < 0.5; const a = pick(rng, Object.keys(QXF_MATCH)); const [as, b, bs] = QXF_MATCH[a]; const [m, n] = qxfTwoCounts(rng, yes); const wide = pick(rng, ['w', 'v']);
+    return qxfYes(rng, { k: `spread ${a}`, story: `Match each ${a} with one ${b}.`, prompt: `Is there the same number of ${as} and ${bs}?`, yes, visual: qxfTwin(`match.${a}.${m}.${n}.${wide}`), explain: yes ? `Yes. Count them. There are ${qxfN(m)} ${as} and ${qxfN(n)} ${bs}. One row is only spread out.` : `No. Count them. There are ${qxfN(m)} ${as} and ${qxfN(n)} ${bs}.`, why: yes ? 'would mean some are left over, but every one has a partner.' : 'would mean every one has a partner, but some are left over.' }); },
+  // A row with some left over, and how many partners they need.
+  'qxf-match-fix': (rng) => { const a = pick(rng, Object.keys(QXF_MATCH)); const [as, b, bs] = QXF_MATCH[a]; const d = randInt(rng, 1, 3); const m = randInt(rng, 6 + (d > 2 ? 1 : 0), 10); const pic = (k) => qxfT(`few.${b}.${k}`); const say = (k) => `${qxfN(k)} ${k === 1 ? b : bs}`;
+    return qxfAsk(rng, { k: `fix ${a} ${d}`, story: `Every ${a} needs its own ${b}.`, prompt: `Which ${bs} do we need, so there is the same number?`, answer: pic(d), visual: qxfTwin(`match.${a}.${m}.${m - d}`), explain: `${capFirst(qxfLeft(d, a, as))} no ${b}, so we need ${say(d)} more.`, wrong: [1, 2, 3].filter((k) => k !== d).map((k) => [pic(k), capFirst(say(k)), k > d ? `${k === 1 ? 'is' : 'are'} too many. Some ${bs} would be left over.` : `${k === 1 ? 'is' : 'are'} not enough. Some ${as} would have no ${b}.`]) }); },
+  // Heard, with no picture: who has a partner, and who is left over.
+  'qxf-match-hear': (rng) => { const a = pick(rng, Object.keys(QXF_MATCH)); const [as, b, bs] = QXF_MATCH[a]; const way = pick(rng, ['same', 'a', 'b']); const d = randInt(rng, 1, 3); const ic = [`icon:${a}`, `icon:${b}`, QXF_EVEN]; const at = { a: 0, b: 1, same: 2 }[way]; const names = [`The ${as}`, `The ${bs}`, 'The same number'];
+    const story = way === 'same' ? `Every ${a} has one ${b}, and no ${bs} are left over.` : way === 'b' ? `Every ${a} has one ${b}, and ${d === 1 ? `one ${b} is` : `${qxfN(d)} ${bs} are`} left over.` : `Every ${b} is used, and ${qxfLeft(d, a, as)} no ${b}.`;
+    const why = (i) => (i === 2 ? 'would mean nothing is left over, and something is.' : way === 'same' ? `each have a partner, and nothing is left over.` : `all have a partner. Listen for the ones left over.`);
+    return qxfAsk(rng, { k: `hear ${a}`, story: `Listen. ${story}`, prompt: 'Which are there more of, or is it the same number?', answer: ic[at], explain: way === 'same' ? 'Nothing is left over, so it is the same number.' : `Some ${way === 'a' ? as : bs} have no partner, so there are more ${way === 'a' ? as : bs}.`, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [ic[i], names[i], why(i)]) }); },
+});
+
+// Higher, lower or the same height, for a child of four: things in the air at three heights, and things that stand on the ground.
+const QXF_AIR = ['kite', 'bird', 'butterfly', 'plane']; const QXF_TALL = { tower: 'towers', flower: 'flowers', candle: 'candles', ladder: 'ladders' }; const qxfAir = (list) => `air.${list.map(([t, h]) => `${t}${h}`).join('.')}`;
+const QXF_SPOT = ['near the ground', 'in the middle', 'way up high'];
+Object.assign(GENERATORS, {
+  // Three things in the air: which one is higher or lower than the one in the middle.
+  'qxf-air-than': (rng) => { const [x, y, z] = shuffle(rng, QXF_AIR); const up = rng() < 0.5; const right = up ? z : x; const wrong = up ? x : z; const word = up ? 'higher' : 'lower'; const put = shuffle(rng, [[x, 1], [y, 2], [z, 3]]);
+    return qxfAsk(rng, { k: `air ${y}`, prompt: `Which one is ${word} than the ${y}?`, answer: `icon:${right}`, visual: qxfTwin(qxfAir(put)), explain: `The ${right} is ${word} than the ${y}. It is ${up ? 'closer to the top of the sky' : 'closer to the ground'}.`, wrong: [[`icon:${wrong}`, `The ${wrong}`, `is ${up ? 'lower' : 'higher'} than the ${y}. It is closer to the ${up ? 'ground' : 'top of the sky'}.`], [`icon:${y}`, `The ${y}`, `is the one we start from. Look for one ${word} than it.`]] }); },
+  // One thing in the air that moves: the picture of it higher, lower or at the same height.
+  'qxf-air-move': (rng) => { const t = pick(rng, QXF_AIR); const h = pick(rng, [1, 2, 3]); const where = { 1: 'lower', 2: 'at the same height', 3: 'higher' }; const pic = (k) => qxfT(`air.${t}${k}`);
+    return qxfAsk(rng, { k: `move ${t}`, story: `Look how high this ${t} is.`, prompt: h === 2 ? `Which picture shows a ${t} at the same height?` : `Which picture shows the ${t} ${where[h]}?`, answer: pic(h), visual: qxfTwin(`air.${t}2`), explain: h === 2 ? 'This one is at the same height, not higher and not lower.' : `This one is ${where[h]}, ${h === 1 ? 'closer to the ground' : 'farther from the ground'}.`, wrong: [1, 2, 3].filter((k) => k !== h).map((k) => [pic(k), `The ${t} ${QXF_SPOT[k - 1]}`, k === 2 ? 'is at the same height. It did not move up or down.' : `is ${where[k]} than it was.`]) }); },
+  // Three pairs, and the pair whose tops reach the same height, or the pair whose tops do not.
+  'qxf-tall-same': (rng) => { const t = pick(rng, Object.keys(QXF_TALL)); const same = rng() < 0.5; const pic = ([a, b]) => qxfT(`tall.${t}.${a}.${b}`); const off = shuffle(rng, [[1, 2], [2, 3], [1, 3], [2, 1], [3, 2], [3, 1]]); const even = shuffle(rng, [[1, 1], [2, 2], [3, 3]]); const ts = QXF_TALL[t];
+    return qxfAsk(rng, { k: `tall ${t}`, prompt: `Which two ${ts} are ${same ? '' : 'not '}the same height?`, answer: pic(same ? even[0] : off[0]), explain: same ? `These two ${ts} start on the ground, and their tops line up. They are the same height.` : `One of these ${ts} has a higher top, and one has a lower top. They are not the same height.`,
+      wrong: (same ? off : even).slice(0, 2).map((r) => [pic(r), 'Those two', same ? 'are not the same height. One top is higher, and one is lower.' : 'are the same height. Their tops line up.']) }); },
+  // One thing that stands, and another of the same height.
+  'qxf-tall-match': (rng) => { const t = pick(rng, Object.keys(QXF_TALL)); const h = randInt(rng, 1, 3); const pic = (k) => qxfT(`one.${t}.${k}`);
+    return qxfAsk(rng, { k: `mate ${t}`, story: `Look at this ${t}.`, prompt: `Which ${t} is the same height?`, answer: pic(h), visual: qxfTwin(`one.${t}.${h}`), explain: `Their tops reach the same place, so they are the same height.`, wrong: [1, 2, 3].filter((k) => k !== h).map((k) => [pic(k), `That ${t}`, k > h ? 'is taller. Its top reaches higher.' : 'is shorter. Its top is lower.']) }); },
+  // Two things, one of them maybe up on a box: the same height or not.
+  'qxf-tall-box': (rng) => { const yes = rng() < 0.5; const t = pick(rng, Object.keys(QXF_TALL)); const h = randInt(rng, 1, yes ? 3 : 2); const box = yes ? rng() < 0.67 : rng() < 0.5; const show = yes ? `tall.${t}.${h}.${h}${box ? '.b' : ''}` : box ? `tall.${t}.${h + 1}.${h}.b` : `tall.${t}.${h}.${h + 1}`;
+    return qxfYes(rng, { k: `box ${t}`, prompt: `Are the two ${QXF_TALL[t]} the same height?`, yes, visual: qxfTwin(show), explain: yes ? (box ? `Yes. One is up on a box, so its top is higher. The ${QXF_TALL[t]} are still the same height.` : `Yes. They both start on the ground, and their tops line up.`) : box ? `No. Take away the box, and one top would be lower.` : 'No. They both start on the ground, and one top is higher.', why: yes ? (box ? 'would mean one is taller, but it only stands on a box.' : 'would mean one top is higher, but the tops line up.') : box ? 'would mean they match. Look at each one from its bottom to its top.' : 'would mean the tops line up, but one is higher.' }); },
+});
+// The pictures of these lessons (kind twin, drawn by QXFTwin in src/ui.jsx): word.duck.a, state.shoe.off, plate.apple.5, sign.bus.0, even, few.bone.2,
+// match.dog.8.6 (its last letter, w or v, spreads one row and takes the lines away), air.kite2, one.tower.3 and tall.tower.2.2.b (the second on a box).
+const QXF_MORE = { 'cup.full': ['a full cup', ['cup', 'filled|full']], 'cup.empty': ['an empty cup', ['cup|empty']], 'tower.up': ['a tower of blocks', ['tower']], 'tower.down': ['blocks that fell down', ['fell|tower']] };
+export const qxfRead = (tok) => { const p = String(tok).split('.'); const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const [k, x, y] = p; const n = (v, lo, hi) => /^\d+$/.test(String(v)) && Number(v) >= lo && Number(v) <= hi;
+  if (k === 'even') return p.length === 1 ? { k } : null; if (k === 'word') return p.length === 3 && own(QXF_TWO, x) && /^[ab]$/.test(y) ? { k, x, y } : null; if (k === 'state') return p.length === 3 && ((own(QXF_UN, x) && /^(?:on|off)$/.test(y)) || own(QXF_MORE, `${x}.${y}`)) ? { k, x, y } : null;
+  if (k === 'plate') return p.length === 3 && own(QXF_FOOD, x) && n(y, 0, 5) ? { k, x, n: Number(y) } : null; if (k === 'sign') return p.length === 3 && own(QXF_SIGN, x) && n(y, 0, 5) ? { k, x, n: Number(y) } : null;
+  if (k === 'few') return p.length === 3 && Object.values(QXF_MATCH).some((r) => r[1] === x) && n(y, 1, 3) ? { k, x, n: Number(y) } : null; if (k === 'match') return (p.length === 4 || (p.length === 5 && /^[wv]$/.test(p[4]))) && own(QXF_MATCH, x) && n(y, 3, 10) && n(p[3], 3, 10) ? { k, x, b: QXF_MATCH[x][1], m: Number(y), n: Number(p[3]), w: p[4] || null } : null;
+  if (k === 'air') { const at = p.slice(1).map((t) => /^([a-z]+)([123])$/.exec(t)); return at.length > 0 && at.length < 4 && at.every((t) => t && QXF_AIR.includes(t[1])) ? { k, at: at.map((t) => [t[1], Number(t[2])]) } : null; }
+  if (k === 'one') return p.length === 3 && own(QXF_TALL, x) && n(y, 1, 3) ? { k, x, hs: [Number(y)], box: false } : null; if (k === 'tall') return (p.length === 4 || (p.length === 5 && p[4] === 'b')) && own(QXF_TALL, x) && n(y, 1, 3) && n(p[3], 1, 3) ? { k, x, hs: [Number(y), Number(p[3])], box: p.length === 5 } : null; return null; };
+export const qxfOf = (c) => { const m = /^twin:([a-z0-9.]+(?:\+[a-z0-9.]+)?)$/.exec(String(c)); return m && m[1].split('+').every(qxfRead) ? m[1] : null; };
+const qxfName = (tok) => { const f = qxfRead(tok); const size = { 1: 'short', 2: 'middle-sized', 3: 'tall' };
+  if (f.k === 'even') return 'the same number'; if (f.k === 'word') return QXF_TWO[f.x][f.y][0]; if (f.k === 'state') return QXF_UN[f.x] ? QXF_UN[f.x][f.y] : QXF_MORE[`${f.x}.${f.y}`][0]; if (f.k === 'plate') return f.n ? `a plate with ${qxfHow(f.n, f.x)}` : 'an empty plate'; if (f.k === 'sign') return `a ${f.x} with the number ${qxfN(f.n)}`;
+  if (f.k === 'few') { const r = Object.values(QXF_MATCH).find((v) => v[1] === f.x); return `${qxfN(f.n)} ${f.n === 1 ? r[1] : r[2]}`; } if (f.k === 'match') return `a row of ${QXF_MATCH[f.x][0]} over a row of ${QXF_MATCH[f.x][2]}`; if (f.k === 'air') return f.at.map(([t, h]) => `a ${t} ${QXF_SPOT[h - 1]}`).join(', ');
+  if (f.k === 'one') return `a ${size[f.hs[0]]} ${f.x}`; return `two ${QXF_TALL[f.x]}, a ${size[f.hs[0]]} one and a ${size[f.hs[1]]} one${f.box ? ' on a box' : ''}`; };
+export const qxfSaid = (c) => { const tok = qxfOf(c); return tok ? tok.split('+').map(qxfName).join(' and ') : null; };
+export const qxfTokens = (v) => { const s = v && typeof v.show === 'string' ? qxfOf(`twin:${v.show}`) : null; return s ? s.split('+') : []; };
+// The words a lesson line names a picture by (the scripts test).
+export const qxfHeard = (tok) => { const f = qxfRead(tok); if (f.k === 'word') return QXF_TWO[f.x][f.y][3]; if (f.k === 'state') return QXF_UN[f.x] ? [f.x, f.y === 'on' ? `${QXF_UN[f.x].did}|${QXF_UN[f.x].re}|again` : QXF_UN[f.x].un] : QXF_MORE[`${f.x}.${f.y}`][1]; if (f.k === 'plate') return [f.n ? `${qxfN(f.n)}|count` : 'empty|zero|none|no']; if (f.k === 'sign') return [f.x, qxfN(f.n)];
+  if (f.k === 'even') return ['same number']; if (f.k === 'few') return [f.x]; if (f.k === 'match') return [QXF_MATCH[f.x][0], QXF_MATCH[f.x][2]]; if (f.k === 'air') return f.at.map(([t]) => t); return [f.x]; };
+
 // ---- Grade 1's old tales, tellers, plays and poems (pass QV, engineer S2): the lessons once-upon-a-time, who-tells-it, plays and poems of Stories and
 // Books. In plain terms: seven tables, and every question, answer and reason after a wrong tap is made from its table, so none can disagree with it. The
 // children are engineer S1's twenty. Nobody is eaten, and every tale is told in our own words.
@@ -84218,6 +84578,7 @@ export function describeChoice(choice, q = null) {
   const yarnSaid = qvs2Said(raw); if (yarnSaid) return yarnSaid;   // Old tales, tellers, plays and poems (pass QV, engineer S2)
   const folioSaid = qvs4Said(raw); if (folioSaid) return folioSaid;   // Grade 1's true pages, signs and groups (pass QV, engineer S4)
   const memoSaid = qvw4Said(raw); if (memoSaid) return memoSaid;   // Grade 1's opinions, letters and finding out (pass QV, engineer W4)
+  const twinSaid = qxfSaid(raw); if (twinSaid) return twinSaid;   // A word's two meanings, a thing undone, numbers on things and matched rows (pass QX, group F)
   const sagaSaid = qvs1Said(raw); if (sagaSaid) return sagaSaid;   // Grade 1's stories and books (pass QV, engineer S1)
   // The money pictures (pass QT, engineer EC): a thing and its price, a jar of coins, a worker, a gift or a market, said by its name.
   const moneySaid = qtecSaid(raw); if (moneySaid) return moneySaid;

@@ -85,6 +85,7 @@ const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's f
   'yarn',   // since pass QV (engineer S2): old tales, stages, two tellers and a poem's lines, each in its own frame
   'folio',   // since pass QV (engineer S4): signs, pages, books and rings, each in its own frame
   'memo',   // since pass QV (engineer W4): comment cards, letters, places to look and book covers, each in its own frame
+  'twin',   // since pass QX (engineer YF): a word's two meanings, a thing undone, plates, signs, things in the air and things that stand
   'saga',   // since pass QV (engineer S1): Stories and Books' rows of balls, book covers and small scenes, each in its own frame
   'tale',   // since pass QU (engineer A): Stories and True Books' animals, places and tales, each in its own frame
   'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint

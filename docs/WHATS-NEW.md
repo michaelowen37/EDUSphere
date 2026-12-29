@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 29, 2026 (first grade science, history and music made new)
+
+- First grade science, history and music are new, so all of first grade is new now. There are seventy-three lessons in these three subjects, and there used to be eleven. Children guess how far a ball will roll and then test it. They follow a chick from egg to hen, read a rhythm, and tell which note is higher.
+- There is a new history course for you to look at, called Stories of Texas and America. It goes from a dry desert in 1598 to the bus in Montgomery and the day Ruby walked into school. The hard parts are told gently, and they are told true. A lesson says what was wrong in one quiet line, and there is a note for the grown-up who wants to say more. You may want to read the lessons on the Civil War and Juneteenth first.
+- The music lessons play real notes when a child taps a row, so please turn the sound up a little. Try Which note is higher? on your own device before you use it with a group.
+- If a child was already in one of these courses, nothing they earned is gone. The lesson on the bell, the statue and the eagle moved to the new history course, and its stars moved with it. Every lesson has its own short story, and each course ends with a longer one.
+
 ## December 29, 2026 (first grade math, reading and writing made new)
 
 - First grade math, reading and writing are new from beginning to end. There are one hundred seven lessons now, and there used to be twenty-eight. Children bundle sticks into tens, count coins, read a ruler and split a sandwich into fair shares. They blend sounds, spell words, and find out what an old tale teaches. When a child taps a wrong answer, the voice nearly always says why that one does not fit.

@@ -29618,7 +29618,7 @@ function HISTORY1_MODULES() {
   const HISTORY1_ORDER = ['onates-thanksgiving', 'pilgrims-cross-the-ocean', 'the-plymouth-thanksgiving', 'pilgrims-make-rules', 'the-boston-tea-party', 'the-midnight-ride', 'jefferson-writes-it-down', 'independence-hall', 'symbols-of-our-country', 'america-the-beautiful',
     'the-comanche', 'the-bluebonnet-legend', 'life-at-a-mission', 'a-mission-becomes-the-alamo', 'stephen-f-austin', 'texas-says-it-is-free', 'travis-at-the-alamo', 'the-lone-star', 'a-country-divided', 'lincolns-life', 'juneteenth', 'deep-in-the-ground', 'the-gusher-at-spindletop', 'builders-of-the-oil-years',
     'brave-on-the-bus', 'dr-kings-story', 'ruby-goes-to-school', 'dr-hector-garcia', 'two-memorials'];
-  const GROUPS = [HISTORY1_SYMBOLS_MODULES, HISTORY1_EARLY_TEXAS_MODULES, HISTORY1_TEXAS_MODULES, HISTORY1_FREEDOM_MODULES];
+  const GROUPS = [HISTORY1_LIBERTY_MODULES, HISTORY1_SYMBOLS_MODULES, HISTORY1_EARLY_TEXAS_MODULES, HISTORY1_TEXAS_MODULES, HISTORY1_FREEDOM_MODULES];
   const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HISTORY1_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HISTORY1_ORDER`);
   return built.sort((a, b) => HISTORY1_ORDER.indexOf(a.id) - HISTORY1_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
 }
@@ -29631,7 +29631,8 @@ function HISTORY1_FREEDOM_MODULES() { return [
     id: 'a-country-divided',
     title: 'A country in two',
     tagline: 'What our country split over, and how it became one again',
-    requires: ['when-we-disagree'],
+    requires: ['when-we-disagree', 'jefferson-writes-it-down'],
+    requiresWhy: 'A country in two builds on I see it another way, for what two people may see two ways, and on Free from a king, since the words on liberty came first and did not yet hold for everyone.',
     lesson: {
       // New in pass QW. The one new idea: one country can split in two over a great wrong, and it can become one country again. It leans on I see it another way
       // (when-we-disagree): two people may see one thing two ways, and taking away a person's freedom is not that kind of thing. The states that left are drawn from today's borders.
@@ -30104,7 +30105,8 @@ function HISTORY1_TEXAS_MODULES() { return [
     id: 'texas-says-it-is-free',
     title: 'A paper with reasons',
     tagline: 'March 2, 1836, when Texas said it was free',
-    requires: ['stephen-f-austin', 'our-flag-and-holidays'],
+    requires: ['stephen-f-austin', 'our-flag-and-holidays', 'jefferson-writes-it-down'],
+    requiresWhy: 'A paper with reasons builds on He kept trying, since Austin was jailed for asking, on Days we remember, for July 4, and on Free from a king, where a child first meets a declaration.',
     lesson: {
       // New in pass QW. The one new idea is what a declaration is: it says what you want and why. The quarrel was with Mexico's government of 1836 and never with its people, and the second line
       // says so before anything else is told. The paper's own list has about thirteen reasons, and four a child can weigh are told: schools, a fair trial, a say in the rules, and jail for asking.
@@ -30174,6 +30176,165 @@ function HISTORY1_TEXAS_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.9C in part (retell the story of William B. Travis, including his role as a commander at the Alamo, who showed courage and leadership during Texas\'s fight for independence; this lesson teaches the whole story, in order, and leaves out hearing the child retell it) and 113.2(b)(6)(B) (identify the cause and effect in a historical event or story), and NCSS Theme X (Civic Ideals and Practices). The letter and its trip are as the Texas State Library, which keeps it, tells of them, Travis\'s life is as the Handbook of Texas tells it, and his ring is as Texas Co-op Power magazine tells of it.'],
     generators: ['qwn-trav-forgot', 'qwn-trav-because', 'qwn-trav-line', 'qwn-trav-brave', 'qwn-trav-facts'],
+  },
+]; }
+
+// Group K (pass QW, engineer XK): Tea in the harbor, Three riders in the night, Free from a king and Read it out loud!, how our country began, told Gentle and true (Mikey's
+// answer to Q167): what was wrong is named in one quiet line, nobody is shown hurt, and no weapon is named or drawn (Q163). The pages each fact was read on are in engineer XK's notes.
+function HISTORY1_LIBERTY_MODULES() { return [
+  {
+    id: 'the-boston-tea-party',
+    title: 'Tea in the harbor',
+    tagline: 'Why people in Boston threw tea into the water',
+    requires: ['before-and-after', 'find-texas-on-the-globe'],
+    requiresWhy: 'Tea in the harbor builds on First, next, then, last, on a line, since its story is put in order on a line, and on Find Texas on the globe, where a child learned what a continent is.',
+    lesson: {
+      // New in pass QW. The one new idea is having a say: the tax was unfair because nobody in the colonies got to vote on it, not because the tea cost more, since this tea cost less. That
+      // some of the men dressed as Native people is told to nobody here, and the lesson says plainly that breaking things is not how we fix a problem today.
+      paragraphs: ['Long ago, thirteen **colonies** stood along the ocean in North America, and a king in England ruled them. The leaders in England put a **tax** on tea. A tax is money that people pay to the government. This tea cost less than other tea, but the **colonists** were angry anyway, because they had **no say**. Nobody in the colonies got to vote on the tax.',
+        'On the night of **December 16, 1773**, people in **Boston** went onto three ships and threw more than three hundred chests of tea into the harbor. We call it the **Boston Tea Party**. The leaders in England closed the harbor, and the other colonies sent help.',
+        'For the grown-up: this story is about a rule made without the people who had to follow it. It is also about breaking things, so the lesson says what we do today instead: we talk, we vote, and we ask for a change. If your child asks whether it was right, you can say that people disagreed about it then, too.'],
+      keyIdea: 'The colonists had no say in the tax on tea. So they threw the tea into Boston Harbor.',
+      example: { kind: 'civic', show: 'line.bships.bthrow.bclosed', caption: 'The beginning, the middle and the end.' },
+      pictures: [{ serial: 'P587', alt: 'Three wooden ships with tall masts at a long wooden dock, with big wooden chests on their decks', step: 8 }],
+      script: [
+        { say: 'One night, people in Boston turned a whole harbor into cold, salty tea! Nobody was going to drink it. So why did they do it?', show: { kind: 'civic', show: 'tea.throw' } },
+        { say: 'Long ago, there were thirteen colonies in North America. That is our continent! The people who lived there were called colonists. A king far away in England ruled them.', show: { kind: 'atlas', show: 'ocean.na.england.names' } },
+        { say: 'Here is Boston, a city in Massachusetts. It has a harbor. A harbor is a safe place where ships can stop.', show: { kind: 'atlas', show: 'east.mass.boston.names' } },
+        { say: 'Many colonists liked to drink tea. It came from far away on ships, in big wooden chests.', show: { kind: 'civic', show: 'tea.chest' } },
+        { say: 'Then the leaders in England put a tax on the tea. A tax is money that people pay to the government.', show: { kind: 'civic', show: 'tea.tax' } },
+        { say: 'Did this tea cost too much? No! This tea cost less than other tea, even with the tax. So why were the colonists angry?', show: { kind: 'civic', show: 'tea.tax' } },
+        { say: 'They had no say! The leaders far away voted for the tax. The colonists had to pay it, but nobody asked them. They said that was not fair.', show: { kind: 'civic', show: 'tea.far' } },
+        { say: 'Listen. The big kids vote on a new rule for the slide. The little kids have to follow it too, but nobody asks them. Who had no say? The little kids!', show: { kind: 'civic', show: 'tea.room' } },
+        { say: 'Now for the story! In the beginning, three ships came to Boston, full of tea. People said, take it back! But the king\'s governor would not let the ships leave.', show: { kind: 'civic', show: 'tea.ships' } },
+        { say: 'So about five thousand people came to a big meeting. What should they do about the tea?', show: { kind: 'civic', show: 'tea.meet' } },
+        { say: 'Here is the middle. On the night of December 16, 1773, some of them went onto the ships. They opened more than three hundred chests. They threw all that tea into the harbor!', show: { kind: 'civic', show: 'tea.throw' } },
+        { say: 'They tried not to break anything else. One lock broke by accident, and they planned to get a new one.', show: { kind: 'civic', show: 'tea.lock' } },
+        { say: 'And here is the end. The leaders in England were angry. They closed the harbor, so most ships could not come in or go out. Then the other colonies sent help to Boston.', show: { kind: 'civic', show: 'tea.closed+tea.help' } },
+        { say: 'One thing makes the next thing happen. A tax with no say was the cause. What happened because of it? The tea went into the harbor.', show: { kind: 'civic', show: 'tea.far+tea.throw' } },
+        { say: 'Put it in order. In the beginning, the ships came. In the middle, people threw the tea. In the end, the harbor was closed.', show: { kind: 'civic', show: 'line.bships.bthrow.bclosed' } },
+        { say: 'We call that night the Boston Tea Party. Was it a real party? No! There was no cake, and nobody poured a cup.', show: { kind: 'icon', name: 'cup' } },
+        { say: 'Today, we do not break things to fix a problem. We talk about it. We vote. We ask the leaders to change the rule.', show: { kind: 'civic', show: 'tea.vote' } },
+        { say: 'Your turn, with a grown-up. Tell the story of the tea, with a beginning, a middle and an end. When do you like to have a say?', show: { kind: 'civic', show: 'line.bships.bthrow.bclosed' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.4A in part (locate on a map North America; Boston, Massachusetts; and Philadelphia, Pennsylvania; this lesson teaches North America and Boston, Massachusetts, and leaves out Philadelphia, Pennsylvania), 1.4B in part (retell the story of the Boston Tea Party, including that colonists threw tea into the harbor to protest unfair taxes, using the sequential terms beginning, middle, and end; this lesson teaches the whole story in those three parts, and leaves out hearing the child retell it) and 113.2(b)(6)(B) (identify the cause and effect in a historical event or story), and NCSS Theme X (Civic Ideals and Practices). The night, the ships, the chests and the lock are as the National Park Service tells of them, the closed harbor is as the Massachusetts Historical Society tells of it, and the help from the other colonies is as ushistory.org tells of it.'],
+    generators: ['qwk-tea-part', 'qwk-tea-line', 'qwk-tea-say', 'qwk-tea-why', 'qwk-tea-map'],
+  },
+  {
+    id: 'the-midnight-ride',
+    title: 'Three riders in the night',
+    tagline: 'How Revere, Dawes and Prescott alerted the towns',
+    requires: ['the-boston-tea-party'],
+    requiresWhy: 'Three riders in the night builds on Tea in the harbor, since the king sent his army to Boston after the night of the tea.',
+    lesson: {
+      // New in pass QW. The one new idea is that a message sent two ways can still get through when one way is stopped: three riders and not one. The story ends at the warning. The war that
+      // began the next morning is told to the grown-up here, and to the child in one quiet line of the next lesson.
+      paragraphs: ['On the night of **April 18, 1775**, people in Boston found out that the king\'s army was about to march to two towns, **Lexington** and **Concord**. Somebody had to **alert** the people there. To alert people is to tell them quickly that something is coming.',
+        '**Paul Revere** crossed the river in a boat and then rode a horse. **William Dawes** took the same message by land. After Lexington a young doctor, **Samuel Prescott**, joined them. Soldiers stopped the riders on the road, and only Prescott got all the way to Concord.',
+        'For the grown-up: a long war began the next morning, and this lesson stops at the warning. Revere and Dawes were also sent to warn two leaders, John Hancock and Samuel Adams, who were staying in Lexington. A famous poem tells only of Revere. The words that people often give him, the British are coming, are from a later telling.'],
+      keyIdea: 'Paul Revere, William Dawes and Samuel Prescott alerted people that the king\'s army was coming. It took three riders, not one.',
+      example: { kind: 'civic', show: 'ride.three', caption: 'Three riders, and one message.' },
+      pictures: [{ serial: 'P588', alt: 'A tall white church tower at night with two small lanterns shining in its top window, a wide dark river below it', step: 4 }, { serial: 'P589', alt: 'A man in a long coat and a three-cornered hat, seen from behind, riding a brown horse on a dirt road under a full moon', step: 5 }],
+      script: [
+        { say: 'It is the middle of the night, and everybody is asleep. Knock, knock, knock! Who is at the door, and why now?', show: { kind: 'civic', show: 'ride.knock' } },
+        { say: 'After the night of the tea, the king sent soldiers to Boston. They were the British army. The colonists called them the regulars.', show: { kind: 'civic', show: 'ride.army' } },
+        { say: 'On April 18, 1775, some colonists found out a secret. That night, the army was going to march out of Boston, to the towns of Lexington and Concord.', show: { kind: 'civic', show: 'ride.way' } },
+        { say: 'Somebody had to alert the people there. To alert people is to tell them fast that something is coming. Knock, knock! A candle shines in the window. Now they know!', show: { kind: 'civic', show: 'ride.window' } },
+        { say: 'First, there was a signal. Paul Revere asked a friend to hold up two lanterns in a church tower. Then people across the river could see the two lights.', show: { kind: 'civic', show: 'ride.tower' } },
+        { say: 'Paul Revere made things out of silver. That night, two friends rowed him across the river in the dark. Then he got a horse, and off he went!', show: { kind: 'civic', show: 'ride.row' } },
+        { say: 'William Dawes made leather. He took the same message, but he went another way, by land. Why send two riders? If one is stopped, the other can still get there!', show: { kind: 'civic', show: 'ride.two' } },
+        { say: 'What did Paul Revere say? The regulars are coming out! Today, many people think he said, the British are coming. That came later, when somebody told the story again.', show: { kind: 'civic', show: 'ride.knock' } },
+        { say: 'Both riders got to Lexington. After that, a third rider joined them. He was a young doctor named Samuel Prescott. Three riders went on toward Concord together.', show: { kind: 'civic', show: 'ride.three' } },
+        { say: 'Uh-oh! Soldiers stopped them on the dark road. William Dawes got away, but he lost his horse. The soldiers asked Paul Revere lots of questions, and later they let him go.', show: { kind: 'civic', show: 'ride.stop' } },
+        { say: 'Samuel Prescott knew the land. His horse jumped right over a stone wall! He got all the way to Concord, and he told the people there.', show: { kind: 'civic', show: 'ride.wall' } },
+        { say: 'So who got all the way to Concord? Samuel Prescott! And other riders took the news to more and more towns.', show: { kind: 'civic', show: 'ride.pass' } },
+        { say: 'Listen. Seraphina and Bartholomew take the same note to the office. Seraphina goes by the stairs, and Bartholomew goes by the yard. The stairs are closed! Who can still bring it? Bartholomew!', show: { kind: 'civic', show: 'ride.kids' } },
+        { say: 'A good alert tells what is coming, and it tells it now. Stop! The floor is wet! That is a good alert. I will tell you tomorrow? That is too late!', show: { kind: 'civic', show: 'ride.wet' } },
+        { say: 'Put it in order. First, the two lanterns. Next, the boat on the river. Then, the three riders. Last, the jump over the wall.', show: { kind: 'civic', show: 'line.rlights.rrow.rthree.rwall' } },
+        { say: 'Your turn, with a grown-up. Knock on the table three times, and tell the story. Which of the three riders are you? What do you say at the door?', show: { kind: 'civic', show: 'ride.three' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.4C (describe the role that Paul Revere, William Dawes, and Samuel Prescott played in alerting the colonists that the British army was coming), and NCSS Theme V (Individuals, Groups, and Institutions). The ride is as the Paul Revere House in Boston tells of it, Samuel Prescott\'s part and the riders who came after are as the American Battlefield Trust tells of them, and William Dawes\'s work and the stone wall are as History.com tells of them.'],
+    generators: ['qwk-ride-who', 'qwk-ride-line', 'qwk-ride-alert', 'qwk-ride-two', 'qwk-ride-facts'],
+  },
+  {
+    id: 'jefferson-writes-it-down',
+    title: 'Free from a king',
+    tagline: 'What Thomas Jefferson wrote, and what liberty means in it',
+    requires: ['the-midnight-ride'],
+    requiresWhy: 'Free from a king builds on Three riders in the night, since the war with the king\'s army came next, and on the tax with no say in Tea in the harbor.',
+    lesson: {
+      // New in pass QW. The one new idea is what liberty means in the Declaration: being free from a king who rules you, and not doing anything you like. The famous words are said as Texas
+      // prints them. That Jefferson held people in slavery is told to the grown-up; the child hears one quiet line that not everyone was free, and that it was wrong.
+      paragraphs: ['King George ruled the thirteen colonies from England. The people there could not vote for him, and they could not vote him out. So leaders from the colonies met in **Philadelphia**, and **Thomas Jefferson** wrote down why they wanted to be free. His paper is the **Declaration of Independence**.',
+        'In that paper, **liberty** means being free from a king who rules you. Its famous words are **Life, Liberty, and the Pursuit of Happiness**. On **July 4, 1776**, the leaders said yes to it. But not everyone was free yet. Many people were still held in slavery, and that was wrong.',
+        'For the grown-up: Thomas Jefferson called slavery a terrible crime, and he held more than six hundred people in slavery in his lifetime. He freed only ten. The same man wrote about liberty and kept it from others. Your child may see how strange and wrong that is. A short, true answer is enough: he knew it was wrong, and he did it anyway.'],
+      keyIdea: 'Thomas Jefferson wrote the Declaration of Independence. In it, liberty means being free from a king who rules you.',
+      example: { kind: 'civic', show: 'jeff.free', caption: 'No king rules them now. They rule themselves.' },
+      pictures: [{ serial: 'P590', alt: 'A tall man with red hair tied back, seen from behind, writing with a feather pen on a small wooden desk by a window', step: 3 }],
+      script: [
+        { say: 'Think of a king with a crown. Nobody voted for him, and nobody can vote him out. What can people do if his rules are not fair?', show: { kind: 'civic', show: 'jeff.crown' } },
+        { say: 'King George ruled the thirteen colonies from far away in England. By now, there was a war with the king\'s army. It was a sad, hard time.', show: { kind: 'civic', show: 'jeff.king' } },
+        { say: 'So leaders from the colonies met in a city called Philadelphia. They said, let us be free! And let us write down why.', show: { kind: 'civic', show: 'jeff.meet' } },
+        { say: 'They asked five men to get it done. One of the five did the writing. His name was Thomas Jefferson.', show: { kind: 'civic', show: 'jeff.write' } },
+        { say: 'He wrote it on a little wooden desk that he had planned himself. It was small enough to carry! It had a drawer for paper.', show: { kind: 'civic', show: 'jeff.desk' } },
+        { say: 'What did he write? The Declaration of Independence. To declare something is to say it so everybody knows. Independence means nobody else rules you.', show: { kind: 'civic', show: 'jeff.paper' } },
+        { say: 'The paper tells why they wanted to be free. The king took taxes from them with no say! He stopped their ships from trading, too.', show: { kind: 'civic', show: 'jeff.king' } },
+        { say: 'He wrote it in less than three weeks. Then the other leaders read it, and they changed a lot of his words. Even a great writer gets changes!', show: { kind: 'civic', show: 'jeff.mark' } },
+        { say: 'One big word in the paper is liberty. Here, liberty means being free from a king who rules you.', show: { kind: 'civic', show: 'jeff.free' } },
+        { say: 'Does liberty mean you can do anything you want? No! There are still rules. But now the people vote, so they have a say in the rules.', show: { kind: 'civic', show: 'tea.vote' } },
+        { say: 'Who rules here? One man wears a crown, and nobody gets to choose. A king rules them. And here? The people vote for a leader. They rule themselves!', show: { kind: 'civic', show: 'jeff.crown+tea.vote' } },
+        { say: 'Here are the famous words. Life, Liberty, and the Pursuit of Happiness. Say them with me! Life, Liberty, and the Pursuit of Happiness.', show: { kind: 'civic', show: 'jeff.life+jeff.lib+jeff.joy' } },
+        { say: 'Life is being alive. Liberty is being free. Pursuit means trying to get something. So the Pursuit of Happiness is trying to find what makes you happy.', show: { kind: 'civic', show: 'jeff.life+jeff.lib+jeff.joy' } },
+        { say: 'Which words fit best? Clothilde tries painting, and drums, and soccer, to find out what she loves. The Pursuit of Happiness!', show: { kind: 'civic', show: 'jeff.joy' } },
+        { say: 'On July 4, 1776, the leaders said yes to the paper. That night, a printer made copies, so people could read it.', show: { kind: 'civic', show: 'jeff.yes+jeff.print' } },
+        { say: 'But not everyone was free yet. Many people were still held in slavery, and that was wrong. You can ask a grown-up you trust about it.', show: { kind: 'civic', show: 'jeff.paper' } },
+        { say: 'Put it in order. First, the king took taxes. Next, the leaders met. Then, Thomas Jefferson wrote the paper. Last, they said yes.', show: { kind: 'civic', show: 'line.jtax.jmeet.jwrite.jyes' } },
+        { say: 'Your turn, with a grown-up. Say the famous words three times, first soft, then loud, then proud. Life, Liberty, and the Pursuit of Happiness!', show: { kind: 'civic', show: 'jeff.life+jeff.lib+jeff.joy' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.4D (identify Thomas Jefferson as the writer of the Declaration of Independence, a document which sought freedom from being ruled by a king), 1.4E (describe the term liberty as used in the Declaration of Independence as freedom from being ruled by a king) and 1.4F in part (recite the phrase "Life, Liberty, and the Pursuit of Happiness" as an important phrase in American history; this lesson teaches the phrase and what its words mean, and leaves out hearing the child recite it), and NCSS Theme X (Civic Ideals and Practices). The writing of the paper, its reasons and the printer are as the National Archives tells of them, and his desk, and the people he held in slavery, are as Monticello, his home, tells of them.'],
+    generators: ['qwk-jeff-rule', 'qwk-jeff-words', 'qwk-jeff-want', 'qwk-jeff-line', 'qwk-jeff-facts'],
+  },
+  {
+    id: 'independence-hall',
+    title: 'Read it out loud!',
+    tagline: 'Independence Hall, and the day people heard the news',
+    requires: ['jefferson-writes-it-down', 'our-flag-and-holidays'],
+    requiresWhy: 'Read it out loud! builds on Free from a king, since it tells what happened to the paper Thomas Jefferson wrote, and on Days we remember, where July 4 is our country\'s birthday.',
+    lesson: {
+      // New in pass QW. The one new idea is that a paper changes nothing until people hear it, so there were three days and not one: agreed on July 4, read out loud on July 8, signed by most
+      // on August 2. Nothing here says it was signed on July 4, or that the Liberty Bell rang that week, since the Park Service has no sign that it did.
+      paragraphs: ['**Independence Hall** is a brick building with a white tower in **Philadelphia, Pennsylvania**. Long ago it was called the State House. On **July 4, 1776**, leaders from the colonies met there and said yes to the Declaration of Independence.',
+        'On July 8, bells called the people to the yard beside it, and John Nixon read the whole paper out loud. It was the first time it was read to the public. Most of the leaders signed it later, on August 2, in the same room. The **Liberty Bell** once hung in the tower. The hall and the bell are both symbols of liberty.',
+        'For the grown-up: many people think everybody signed on July 4. That was the day the words were agreed. If you watch fireworks together, a grown-up lights them and children stay far back. Some children and some dogs do not like the noise, and it is fine to stay inside.'],
+      keyIdea: 'In Independence Hall, leaders said yes to the Declaration of Independence. Then it was read out loud, so people could hear it.',
+      example: { kind: 'civic', show: 'indy.hall', caption: 'Independence Hall, in Philadelphia.' },
+      pictures: [{ serial: 'P591', alt: 'Independence Hall today, a long building of red bricks with a white tower, green grass in front and families walking up to it', step: 2 }, { serial: 'P592', alt: 'A man in a long coat standing on a wooden platform in a green yard, reading from a big paper to a crowd of people of long ago', step: 6 }],
+      script: [
+        { say: 'This building has red bricks and a white tower. Something happened inside it that changed our country. What was it?', show: { kind: 'civic', show: 'indy.hall' } },
+        { say: 'It is in Philadelphia, a city in Pennsylvania. Up here is Boston, where the tea went into the harbor. Philadelphia is far to the south of it.', show: { kind: 'atlas', show: 'east.penn.philadelphia.boston.names' } },
+        { say: 'Long ago, it was called the State House, because the leaders of Pennsylvania worked there. Now its name is Independence Hall.', show: { kind: 'civic', show: 'indy.hall' } },
+        { say: 'On July 4, 1776, leaders from the colonies met in this building. They said yes to the Declaration of Independence, the paper that Thomas Jefferson wrote.', show: { kind: 'civic', show: 'jeff.yes' } },
+        { say: 'But most people did not know about it yet! So that same night, a printer made about two hundred copies. Copies can go to many towns.', show: { kind: 'civic', show: 'jeff.print' } },
+        { say: 'Then, on July 8, the bells of the city rang. Ding, dong! They called the people to the yard beside the hall.', show: { kind: 'civic', show: 'indy.bells' } },
+        { say: 'A man named John Nixon read the whole paper out loud. It was the first time that everybody could come and hear it.', show: { kind: 'civic', show: 'indy.read' } },
+        { say: 'Why read it out loud? Some people could not read. And there were not enough copies for everybody! But when you read it out loud, a whole crowd can hear it at once.', show: { kind: 'civic', show: 'indy.read' } },
+        { say: 'Did they all sign the paper on July 4? No! Most of the leaders signed it weeks later, on August 2, in the same room.', show: { kind: 'civic', show: 'indy.sign' } },
+        { say: 'Put it in order. First, they said yes. Next, the printer made copies. Then, it was read out loud. Last, they signed it.', show: { kind: 'civic', show: 'line.jyes.jprint.hread.hsign' } },
+        { say: 'Long ago, a big metal bell hung in the tower. It called people to come and hear the news. It has a long crack now. We call it the Liberty Bell, and you can still see it in Philadelphia.', show: { kind: 'civic', show: 'sym.bell' } },
+        { say: 'Which one is it? It has a long crack. The bell! It has rooms and a door. The hall! It is in Philadelphia. Both of them!', show: { kind: 'civic', show: 'indy.hall+sym.bell' } },
+        { say: 'The hall and the bell are both symbols of liberty. A symbol is something you can see that stands for something else. Liberty means being free.', show: { kind: 'civic', show: 'indy.hall+sym.bell' } },
+        { say: 'Why do people visit the hall today? They want to see the place where it happened.', show: { kind: 'civic', show: 'indy.visit' } },
+        { say: 'July 4 is our country\'s birthday. Many people go to parades and watch fireworks. A grown-up lights them, and we stay far back. Too loud? It is fine to go inside.', show: { kind: 'civic', show: 'day.july' } },
+        { say: 'How can people get the news? Far away? Make copies! All over the yard? Ring a bell! Here with you, but they cannot read it? Read it out loud!', show: { kind: 'civic', show: 'jeff.print+indy.bells+indy.read' } },
+        { say: 'Which place is it? People threw tea into the harbor. That is Boston! Samuel Prescott told the people the army was coming. That is Concord! The Declaration was read out loud. That is Philadelphia!', show: { kind: 'civic', show: 'tea.throw+ride.wall+indy.read' } },
+        { say: 'Your turn, with a grown-up. Stand up tall and read something out loud, or say, Life, Liberty, and the Pursuit of Happiness! Then ask, could you hear me?', show: { kind: 'civic', show: 'indy.read' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.4A in part (locate on a map North America; Boston, Massachusetts; and Philadelphia, Pennsylvania; this lesson teaches Boston, Massachusetts and Philadelphia, Pennsylvania, and leaves out North America), 1.5D (identify historical symbols of liberty in Philadelphia, Pennsylvania, including the Liberty Bell and Independence Hall), 1.5E (explain the historical significance of Independence Hall, including the signing and first public reading of the Declaration of Independence) and 1.6A (identify July 4, 1776, as the date of American Independence and describe how people today celebrate July 4th, including attending parades and watching fireworks displays), and NCSS Theme X (Civic Ideals and Practices). The hall, its room, the bell and the first reading are as the National Park Service tells of them, and the printer is as the National Archives tells of him.'],
+    generators: ['qwk-hall-which', 'qwk-hall-line', 'qwk-hall-loud', 'qwk-hall-place', 'qwk-hall-facts'],
   },
 ]; }
 
@@ -61376,6 +61537,197 @@ Object.assign(GENERATORS, {
   'qwn-aus-line': (rng) => qwnLine(rng, 'aus'), 'qwn-aus-fix': (rng) => qwnFix(rng), 'qwn-aus-like': (rng) => qwnLike(rng), 'qwn-aus-land': (rng) => qwnLand(rng), 'qwn-aus-why': (rng) => qwnFact(rng, QWN_AUS_WHY),
   'qwn-free-tell': (rng) => qwnTell(rng), 'qwn-free-reason': (rng) => qwnReason(rng), 'qwn-free-day': (rng) => qwnDay(rng), 'qwn-free-line': (rng) => qwnLine(rng, 'free'), 'qwn-free-facts': (rng) => qwnFact(rng, QWN_FREE_FACTS),
   'qwn-trav-forgot': (rng) => qwnForgot(rng), 'qwn-trav-because': (rng) => qwnFact(rng, QWN_BECAUSE), 'qwn-trav-line': (rng) => qwnLine(rng, 'trav'), 'qwn-trav-brave': (rng) => qwnBrave(rng), 'qwn-trav-facts': (rng) => qwnFact(rng, QWN_TRAV_FACTS),
+});
+
+// ---- Stories of Texas and America, group K (pass QW, engineer XK): the pictures and the banks of Tea in the harbor, Three riders in the night, Free from a king and Read it out loud!
+// In plain terms: each story has five moments, drawn once, that stand on the picture timeline (QWH_CARDS) and are asked about by the same line questions as How Texas began (qwnLine).
+// The other banks hold a child's own judgment: who had no say, which words alert people, who can still bring the news, who rules, what liberty is, and how news reaches people.
+const QWK_MOMENTS = {
+  bships: ['tea.ships', 'three ships at a dock', ['ships'], 'the ships coming to Boston'], bmeet: ['tea.meet', 'a big crowd at a meeting', ['meeting'], 'the big meeting'], bthrow: ['tea.throw', 'people throwing tea from a ship into the harbor', ['tea'], 'throwing the tea in'], bclosed: ['tea.closed', 'a ship that cannot come into the harbor', ['harbor'], 'closing the harbor'], bhelp: ['tea.help', 'a cart full of food sacks', ['help'], 'sending help to Boston'],
+  rlights: ['ride.tower', 'two lanterns in a church tower', ['lanterns'], 'the two lanterns'], rrow: ['ride.row', 'a small boat on a dark river', ['rowed|boat'], 'the boat on the river'], rthree: ['ride.three', 'three riders at night', ['three'], 'the three riders together'], rstop: ['ride.stop', 'soldiers with a lantern stopping a rider', ['soldiers|stopped'], 'the soldiers stopping them'], rwall: ['ride.wall', 'a horse and rider jumping over a stone wall', ['wall|Prescott'], 'the jump over the wall'],
+  jtax: ['jeff.king', 'a king taking coins', ['king'], 'the king taking taxes'], jmeet: ['jeff.meet', 'leaders sitting around a table', ['leaders'], 'the leaders meeting'], jwrite: ['jeff.write', 'Thomas Jefferson writing with a feather pen', ['Jefferson'], 'Jefferson writing the paper'], jyes: ['jeff.yes', 'leaders with their hands up to say yes', ['yes'], 'the leaders saying yes'], jprint: ['jeff.print', 'a printer making copies on a press', ['printer|copies'], 'the printer making copies'],
+  hbells: ['indy.bells', 'a big bell ringing in a tower', ['bells?'], 'the bells calling people'], hread: ['indy.read', 'a man reading a paper out loud to a crowd', ['read'], 'the reading out loud'], hsign: ['indy.sign', 'a hand signing the paper', ['sign|signed'], 'the signing in August'],
+};
+Object.assign(QWH_CARDS, Object.fromEntries(Object.entries(QWK_MOMENTS).map(([k, [t, n, h]]) => [k, [t, n, h]])));
+Object.assign(QWN_MOMENTS, QWK_MOMENTS); Object.assign(QWN_STORIES, { tea: ['bships', 'bmeet', 'bthrow', 'bclosed', 'bhelp'], ride: ['rlights', 'rrow', 'rthree', 'rstop', 'rwall'], jeff: ['jtax', 'jmeet', 'jwrite', 'jyes', 'jprint'], hall: ['jyes', 'jprint', 'hbells', 'hread', 'hsign'] });
+export const QWK_WORDS = { ...Object.fromEntries(Object.values(QWK_MOMENTS).map(([t, n, h]) => [t, [n, h]])),
+  'tea.chest': ['an open wooden chest full of tea', ['tea']], 'tea.tax': ['a colonist paying coins for a paper with a crown on it', ['tax']], 'tea.far': ['leaders with their hands up on one side of the ocean, and a colonist alone on the other side', ['say']], 'tea.room': ['two big kids with their hands up, and two little kids behind a line', ['kids']], 'tea.lock': ['a broken lock', ['lock']], 'tea.vote': ['people with their hands up, voting', ['vote']],
+  'ride.knock': ['a man knocking on a door at night', ['knock|regulars']], 'ride.army': ['soldiers in red coats, standing in a row', ['army|soldiers']], 'ride.way': ['a little map from Boston to Lexington and Concord', ['Lexington']], 'ride.window': ['a candle in a dark window', ['candle']], 'ride.two': ['two riders on two roads', ['two riders']], 'ride.pass': ['a rider, and lights in many windows', ['news']], 'ride.kids': ['two children with a note, one by closed stairs and one in a yard', ['note']], 'ride.wet': ['a girl holding out her hands beside a puddle on the floor', ['wet']],
+  'jeff.crown': ['a gold crown', ['king|crown']], 'jeff.desk': ['a small writing desk with a drawer', ['desk']], 'jeff.paper': ['a big paper with many lines of writing', ['paper|declaration|free']], 'jeff.mark': ['a paper with words crossed out', ['changed']], 'jeff.free': ['a crown left behind a line, and people with their arms up', ['liberty']], 'jeff.life': ['a green plant in the sun', ['life']], 'jeff.lib': ['a bird flying out of an open cage', ['liberty']], 'jeff.joy': ['a girl running after a butterfly', ['happiness']],
+  'indy.hall': ['a long brick building with a white tower', ['hall|building|house']], 'indy.visit': ['a family of today in front of Independence Hall', ['visit']] };
+const QWK_DRAWN = (t) => { const [g, k] = t.split('.'); return qtcdScene({ tea: 'qwkTea', ride: 'qwkRide', jeff: 'qwkJeff', indy: 'qwkIndy' }[g], { of: k }); };
+Object.assign(OP4_SCENES, Object.fromEntries(Object.keys(QWK_WORDS).map((t) => [t, QWK_DRAWN(t)]))); Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QWK_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QWK_WORDS).map(([k, [, h]]) => [k, h])));
+
+// One question of these lessons, made by the same maker as How Texas began's: r.q is the question, r.a the answer, r.w each wrong choice with its reason (and That, where the choice is a
+// whole sentence), r.e what is said after the right tap, r.k what it is about, and r.map a map to look at.
+const qwkAsk = (rng, r) => ({ ...qwnAsk(rng, { story: r.s, prompt: r.q, answer: r.a, k: r.k, explain: r.e, wrong: r.w, sorted: r.sorted }), aboutWords: [`qwk ${r.k}`], ...(r.map ? { visual: { kind: 'atlas', show: r.map } } : null) });
+const qwkFact = (rng, rows) => qwkAsk(rng, pick(rng, rows));
+// A bank whose three answers are the same three every time: each answer's own words, and why it is wrong when it is.
+const qwkOf = (rng, rows, q, all, o = {}) => { const r = qwnRow(rng, rows); return qwkAsk(rng, { k: `${o.k} ${o.each ? rows.indexOf(r) : r.a}`, s: r.s, q: r.q || q, map: r.map, a: all[r.a][0], e: r.e || `${all[r.a][0]}. ${all[r.a][2]}`, w: Object.keys(all).filter((k) => k !== r.a).map((k) => [all[k][0], o.why ? o.why(r, k) : all[k][1], all[k][3] || o.name]), sorted: o.sorted ? Object.values(all).map((x) => x[0]) : undefined }); };
+
+// ---- Tea in the harbor. Which part of the story is it? Five of each part.
+const QWK_PARTS = { b: ['The beginning', 'is when the ships came, still full of tea.', 'The ships were in the harbor, and the tea was still in its chests.'], m: ['The middle', 'is the night when people were on the ships.', 'That was the night of the tea.'], e: ['The end', 'is what came later, when the harbor was closed.', 'That came after the night of the tea.'] };
+const QWK_PART_ROWS = [
+  { a: 'b', s: 'Three ships with tea come to Boston.' }, { a: 'b', s: 'People say, take that tea back to England!' }, { a: 'b', s: 'The governor will not let the ships leave.' }, { a: 'b', s: 'All of the tea is still dry, and nobody has opened a chest.' }, { a: 'b', s: 'The ships wait at the dock with their chests shut.' },
+  { a: 'm', s: 'People go onto the ships at night.' }, { a: 'm', s: 'They open one chest after another.' }, { a: 'm', s: 'Splash! The tea goes into the water.' }, { a: 'm', s: 'A lock breaks by accident.' }, { a: 'm', s: 'The people work fast, and the harbor fills up with tea.' },
+  { a: 'e', s: 'The leaders in England hear about it, and they are angry.' }, { a: 'e', s: 'Now most ships cannot come in or go out.' }, { a: 'e', s: 'The other colonies send help to Boston.' }, { a: 'e', s: 'The tea is long gone, and Boston needs help.' }, { a: 'e', s: 'The harbor is quiet now, because the leaders closed it.' },
+];
+// Who had no say? Somebody votes or is asked, and somebody has to follow the rule all the same. The one left out is named first, in the middle or last, as often.
+const QWK_ASKED = 'was asked, and that is a way to have a say.'; const QWK_VOTED = 'voted, so they had a say.'; const QWK_PICKED = 'helped to pick, so they had a say.';
+const QWK_SAY = [
+  { a: 'The first graders', s: 'The teachers and the second graders vote on a rule for the swings. The first graders have to follow it too, and nobody asks them.', w: [['The teachers', QWK_VOTED], ['The second graders', QWK_VOTED]] },
+  { a: 'The bus riders', s: 'Nobody asks the bus riders about the new bus stop. The mayor and the bus drivers pick the place.', w: [['The mayor', 'helped to pick the place, and that is a say.'], ['The bus drivers', QWK_PICKED]] },
+  { a: 'Her brother', s: 'Dad asks Seraphina which movie they should all see, and they pick one. Her brother has to see it too. Nobody asked him.', w: [['Seraphina', QWK_ASKED], ['Dad', 'helped to pick the movie, and that is a say.']] },
+  { a: 'The cooks', s: 'The cooks have to make a new soup now. The parents and the teachers voted for it when the cooks were not there.', w: [['The parents', QWK_VOTED], ['The teachers', QWK_VOTED]] },
+  { a: 'Bartholomew', s: 'Bartholomew is sick at home. The coach and the players vote for orange shirts, and he has to wear one too.', w: [['The coach', 'voted, and that is a way to have a say.'], ['The players', QWK_VOTED]] },
+  { a: 'The people by the lake', s: 'The mayor and the shop owners make a rule for boats. The people by the lake have to follow it, but they were never asked.', w: [['The mayor', 'helped to make the rule, and that is a say.'], ['The shop owners', 'helped to make the rule, so they had a say.']] },
+  { a: 'The singers', s: 'The drummers vote for a new rule, no songs before lunch. The singers hear about it the next day. The dancers voted for it, too.', w: [['The drummers', QWK_VOTED], ['The dancers', QWK_VOTED]] },
+  { a: 'The dog walkers', s: 'The gardeners vote for a rule, no dogs on the hill. No dog walker was at the meeting. The runners were there, and they voted too.', w: [['The gardeners', QWK_VOTED], ['The runners', QWK_VOTED]] },
+  { a: 'Room 4', s: 'Room 2 votes about the lunch tables. So does Room 3. Now Room 4 has to clean them every day, and Room 4 was on a trip!', w: [['Room 2', 'voted, and that is a way to have a say.'], ['Room 3', 'voted, and that is a way to have a say.']] },
+  { a: 'The little cousins', s: 'The twins ask Grandma, and the three of them pick a game. The little cousins have to play it, and nobody asked them.', w: [['The twins', QWK_PICKED], ['Grandma', QWK_ASKED]] },
+  { a: 'The night helpers', s: 'Nobody told the night helpers about the vote. The day helpers and the nurses voted, and now everybody has to wear green.', w: [['The day helpers', QWK_VOTED], ['The nurses', QWK_VOTED]] },
+  { a: 'The bakers', s: 'The farmers pick a day for the market, and the bakers have to come that day. The bakers were not asked, but the flower sellers were.', w: [['The farmers', QWK_PICKED], ['The flower sellers', 'were asked, and that is a way to have a say.']] },
+].map((r, i) => ({ ...r, k: `say ${i}`, q: 'Who had no say in it?', e: `${r.a}. That is like the colonists and the tax on tea.` }));
+const QWK_TEA_WHY = [
+  { k: 'angry', q: 'Why were the colonists angry about the tax?', a: 'They had no say in it', w: [['This tea cost too much', 'is not so. It cost less than other tea.', 'That'], ['They did not like tea', 'is not so. Many colonists liked to drink tea.', 'That']], e: 'They had no say in it. Nobody in the colonies got to vote on the tax.' },
+  { k: 'came', q: 'How did the tea get to Boston?', a: 'On three ships', w: [['In a line of wagons', 'could not cross an ocean.', 'Wagons'], ['In one little boat', 'could not hold more than three hundred big chests.', 'One little boat']], e: 'On three ships. They crossed the ocean with the tea.' },
+  { k: 'tax', q: 'What is a tax?', a: 'Money people pay to the government', w: [['A big wooden box to put the tea in', 'is a chest.', 'That'], ['A safe place where a ship can stop', 'is a harbor.', 'That']], e: 'Money people pay to the government. A government uses it to pay for things.' },
+  { k: 'leave', q: 'People said, take the tea back! Why did the ships stay?', a: 'The governor said no', w: [['The ships had no sails', 'is not so. They had crossed the whole ocean.', 'That'], ['The harbor was closed', 'came later, after the night of the tea.', 'That']], e: 'The governor said no. He would not let the ships leave with the tea.' },
+  { k: 'closed', q: 'What happened because people threw the tea in?', a: 'The harbor was closed', w: [['The ships came to Boston', 'happened first, so the tea in the water did not cause it.', 'That'], ['The big meeting began', 'happened before the tea went in.', 'That']], e: 'The harbor was closed. The leaders in England were angry about the tea.' },
+  { k: 'help', q: 'Why did the other colonies send help to Boston?', a: 'Its harbor was closed', w: [['It had a big party', 'is not so. It was not a real party.', 'That'], ['It had too much tea', 'is not so. The tea was in the water.', 'That']], e: 'Its harbor was closed. Most ships could not bring things in.' },
+  { k: 'harbor', q: 'What is a harbor?', a: 'A safe place for ships to stop', w: [['A house where a king lives', 'is not it. A harbor is full of water.'], ['A meeting with lots of people', 'is not it. A harbor is full of water.']], e: 'A safe place for ships to stop. Boston has one.' },
+  { k: 'lock', q: 'One lock broke by accident. What did the people plan to do?', a: 'Get a new one', w: [['Throw it at the ship', 'is not it. They tried not to break other things.'], ['Hide it and say nothing', 'is not it. They wanted to make it right.']], e: 'Get a new one. They were only there for the tea.' },
+  { k: 'party', q: 'Boston Tea Party is a funny name. Why?', a: 'It was not a real party', w: [['It was not in Boston', 'is not so. It was in Boston Harbor.', 'That'], ['There was no tea at all', 'is not so. There were more than three hundred chests.', 'That']], e: 'It was not a real party. There was no cake, and nobody poured a cup.' },
+  { k: 'today', q: 'A rule is not fair. What do people do about it today?', a: 'They talk, and they vote', w: [['They break things until it stops', 'does not fix it, and somebody could get hurt.', 'That'], ['They keep quiet and never tell anybody', 'does not help. Nobody would know it is not fair.', 'That']], e: 'They talk, and they vote. They can ask the leaders to change the rule.' },
+];
+// Find it on a map: the continent, the king's country, and the city with the harbor, four questions each, every answer a map.
+const QWK_MAPS = { na: ['atlas:ocean.na', ''], england: ['atlas:ocean.england', ''], boston: ['atlas:east.boston', ''] };
+const QWK_MAP_ROWS = [
+  ['na', 'Which map shows North America in gold?'], ['na', 'Which gold part is the continent where we live?'], ['na', 'The thirteen colonies were on this continent. Which map shows it in gold?'], ['na', 'The three ships were sailing to this continent. Which gold part is it?'],
+  ['england', 'Which map shows England in gold?'], ['england', 'The king lived here. Which gold part is it?'], ['england', 'The leaders who made the tax were here. Which map shows it in gold?'], ['england', 'People said, take the tea back! Which gold part should it go back to?'],
+  ['boston', 'Which map has its dot on Boston?'], ['boston', 'The tea went into the harbor here. Which dot is it?'], ['boston', 'Which dot is on the city in Massachusetts?'], ['boston', 'The three ships stopped in this city. Which dot is it?'],
+];
+const QWK_MAP_WRONG = { na: [['atlas:ocean.eu', 'has Europe in gold, on the other side of the ocean.', 'That map'], ['atlas:ocean.england', 'has only England in gold, across the ocean.', 'That map']], england: [['atlas:ocean.na', 'has our own continent in gold.', 'That map'], ['atlas:ocean.spain', 'has Spain in gold. England is farther north.', 'That map']], boston: [['atlas:east.philadelphia', 'has its dot too far south.', 'That map'], ['atlas:east.jamestown', 'has its dot much too far south.', 'That map']] };
+const qwkMap = (rng) => { const [a, q] = pick(rng, QWK_MAP_ROWS); return qwkAsk(rng, { k: `map ${a}`, q, a: QWK_MAPS[a][0], w: QWK_MAP_WRONG[a], e: { na: 'North America. It is the big piece of land on our side of the ocean.', england: 'England. It is across the Atlantic Ocean from the colonies.', boston: 'Boston. It is by the water, up north in Massachusetts.' }[a] }); };
+
+// ---- Three riders in the night. Which rider is it?
+const QWK_RIDERS = { revere: ['Paul Revere', 'made things out of silver, and he crossed the river in a boat.', 'He crossed the river in a boat, and then he rode.'], dawes: ['William Dawes', 'made leather, and he went by land. Later he lost his horse.', 'He took the message by land.'], prescott: ['Samuel Prescott', 'was the young doctor who joined them after Lexington.', 'He was the doctor who got all the way to Concord.'] };
+const QWK_WHO = [
+  { a: 'revere', s: 'He made things out of silver.' }, { a: 'revere', s: 'Two friends rowed him across the river.' }, { a: 'revere', s: 'He asked a friend to hold up two lanterns.' }, { a: 'revere', s: 'The soldiers asked him lots of questions, and later they let him go.' },
+  { a: 'dawes', s: 'He made leather.' }, { a: 'dawes', s: 'He took the message by land, and not over the river.' }, { a: 'dawes', s: 'He got away from the soldiers, but he lost his horse.' }, { a: 'dawes', s: 'He left Boston by land, with the same message as another rider.' },
+  { a: 'prescott', s: 'He was a young doctor.' }, { a: 'prescott', s: 'He was the third rider, and he joined the other two.' }, { a: 'prescott', s: 'His horse jumped over a stone wall.' }, { a: 'prescott', s: 'He got all the way to Concord.' },
+];
+// Which words alert people? A good alert tells what is coming, and tells it now. One wrong choice is true and says nothing of the trouble, and the other is too late.
+const QWK_NOT_IT = 'is nice to know, but it does not tell what is coming.'; const QWK_LATE = 'is too late. They need to know right now.';
+const QWK_ALERTS = [
+  { s: 'There is juice all over the floor, and children are running in.', a: 'Stop! The floor is wet!', w: ['Apple juice is my favorite!', 'I will tell them after lunch.'] }, { s: 'Dark clouds are coming to the picnic.', a: 'Here comes the rain!', w: ['Look at this pretty blanket!', 'Next week I can tell them.'] },
+  { s: 'A ball is rolling fast at the baby\'s blocks.', a: 'Watch out for that ball!', w: ['Those blocks are red and blue!', 'We can say it tomorrow.'] }, { s: 'There is a bee nest by the gate, and the class is walking to it.', a: 'Stay back from the bees!', w: ['Bees can make yummy honey!', 'I will say so on Monday.'] },
+  { s: 'Dad puts a hot pan on the table, and his friend reaches for it.', a: 'Careful, that is hot!', w: ['I love noodles with cheese!', 'I will tell him when we are done.'] }, { s: 'The train doors are closing, and Grandpa is still outside.', a: 'Grandpa! The doors!', w: ['This train is so shiny!', 'I will call him tonight.'] },
+  { s: 'The gate is open, and the puppy is running to it.', a: 'The puppy is getting out!', w: ['Puppies have such soft ears!', 'Let us talk about it at dinner.'] }, { s: 'There is ice on the school steps.', a: 'Walk slowly! It is icy!', w: ['I made a big snowman!', 'I will tell them next week.'] },
+  { s: 'The bench has wet paint on it, and a man is about to sit.', a: 'Wait, that paint is wet!', w: ['Green is a very good color!', 'I will tell him when he gets up.'] }, { s: 'A little boy walks right behind a moving swing.', a: 'Look out for the swing!', w: ['This park has two slides!', 'I can tell him on the way home.'] },
+].map((r, i) => ({ k: `alert ${i}`, s: r.s, q: 'Which words alert people?', a: r.a, w: [[r.w[0], QWK_NOT_IT, 'That'], [r.w[1], QWK_LATE, 'That']], e: 'That tells what is coming, and it tells it now.' }));
+// Two friends, two ways: one way is closed, or neither is, and the child works out who can still bring the message.
+const QWK_WAYS = [
+  ['a note to the office', ['the stairs', 'The stairs are closed.'], ['the yard', 'The yard gate is locked.'], 'The gym door is locked.'], ['a message to the cook', ['the long hall', 'The long hall is full of boxes, and nobody can get by.'], ['the back door', 'The back door is locked.'], 'The front gate is locked.'],
+  ['the news to the soccer team', ['the bridge', 'The bridge is closed today.'], ['the path by the pond', 'The path by the pond is under water.'], 'The road to the store is closed.'], ['a card to the library', ['the ramp', 'The ramp is closed.'], ['the big steps', 'The big steps are closed.'], 'The parking lot is closed.'],
+  ['a message to the band', ['the side street', 'The side street is closed.'], ['the park', 'The park is closed today.'], 'The candy shop is closed.'],
+];
+const QWK_KIDS = ['Seraphina', 'Bartholomew', 'Clothilde'];
+const qwkTwo = (rng) => { const [what, one, two, other] = pick(rng, QWK_WAYS); const [A, B] = shuffle(rng, QWK_KIDS); const at = randInt(rng, 0, 2); const both = 'Both of them'; const shut = [one, two, [null, other]][at]; const a = [B, A, both][at]; const lost = [A, B][at]; const way = at < 2 ? shut[0] : '';
+  return qwkAsk(rng, { k: `two ${at}`, s: `${A} and ${B} both take ${what}. ${A} goes by ${one[0]}. ${B} goes by ${two[0]}. Then they hear the news. ${shut[1]}`, q: 'Who can still bring it?', a,
+    e: at < 2 ? `${a}. One way was closed, but the message still gets there.` : 'Both of them. That place is not on the way for either one.', w: at < 2 ? [[lost, `went by ${way}, and that way is closed.`], [both, 'is one too many. One of the two ways is closed.']] : [[A, 'can bring it, but so can somebody else.'], [B, 'can bring it, but so can somebody else.']] }); };
+const QWK_RIDE_FACTS = [
+  { k: 'alert', q: 'What does it mean to alert people?', a: 'To tell them fast that something is coming', w: [['To sing them a slow song so they can sleep', 'is the opposite. The riders woke people up.', 'That'], ['To write them a long letter for next week', 'is too slow. An alert is for right now.', 'That']], e: 'To tell them fast that something is coming. A smoke alarm is an alert, too.' },
+  { k: 'regulars', q: 'Who were the regulars?', a: 'The king\'s soldiers', w: [['The three riders', 'were telling people that the regulars were coming.'], ['The people of Concord', 'were the ones who had to be told.']], e: 'The king\'s soldiers. That is what the colonists called the British army.' },
+  { k: 'why two', q: 'Why did they send two riders from Boston, and not just one?', a: 'One of them might be stopped', w: [['One of them might feel lonely', 'is not why. They did not even ride together at first.', 'That'], ['One of them did not know the message', 'is not so. They both had the same message.', 'That']], e: 'One of them might be stopped. Then the other could still get there.' },
+  { k: 'night', q: 'Why did the riders go in the middle of the night?', a: 'The army was coming that night', w: [['Their horses liked the dark', 'is not why. Think about what was coming.', 'That'], ['They wanted to look at the moon', 'is not why. They were in a hurry.', 'That']], e: 'The army was coming that night. In the morning it would be too late.' },
+  { k: 'lanterns', q: 'What were the two lanterns in the church tower for?', a: 'They were a signal', w: [['They were for reading', 'is not it. They were too high up for that.', 'That'], ['They were for a party', 'is not it. People across the river had to see them.', 'That']], e: 'They were a signal. People across the river could see them.' },
+  { k: 'phones', q: 'Why did somebody have to ride to the towns?', a: 'There were no phones', w: [['The towns were asleep forever', 'is not so. One knock on the door woke people up.', 'That'], ['The horses needed a walk', 'is not why. The riders had a message to bring.', 'That']], e: 'There were no phones. News went only as fast as a person could go.' },
+  { k: 'words', q: 'What did Paul Revere say that night?', a: 'The regulars are coming out!', w: [['The British are coming!', 'came later, when somebody told the story again.', 'That'], ['The ships are full of tea!', 'is from the story before this one.', 'That']], e: 'The regulars are coming out! He meant the king\'s soldiers.' },
+  { k: 'dawes', q: 'Soldiers stopped the riders. What happened to William Dawes?', a: 'He lost his horse', w: [['He got to Concord', 'is what the doctor did.', 'That'], ['He got in a boat', 'is not so. He went by land.', 'That']], e: 'He lost his horse. But he got away.' },
+  { k: 'towns', q: 'Which two towns was the army going to?', a: 'Lexington and Concord', w: [['Boston and Philadelphia', 'is not it. The army was in Boston already.'], ['Houston and San Antonio', 'is not it. They are far away, in Texas.']], e: 'Lexington and Concord. They are not far from Boston.' },
+  { k: 'more', q: 'What did the other riders do with the news?', a: 'They told more towns', w: [['They went back to bed', 'is not so. There were more people to tell.', 'That'], ['They told the king', 'is not so. The king was far away in England.', 'That']], e: 'They told more towns. One person tells two, and two people tell four!' },
+];
+
+// ---- Free from a king. Who rules here? Seven rows of each, and no word tells: a crown, a king and a vote are in rows of both kinds.
+const QWK_RULERS = { king: ['A king rules them', 'is not so. The people there get to choose.', 'The people there do not get to choose.', 'That'], self: ['They rule themselves', 'is not so. The people there do not get to choose.', 'The people there get to choose.', 'That'] };
+const QWK_RULE = [
+  { a: 'king', s: 'People here ask for a vote. One man says, no, I decide.' }, { a: 'king', s: 'His father had the crown, and now he has it. Nobody picked him.' }, { a: 'king', s: 'He is not fair, but nobody can vote him out.' }, { a: 'king', s: 'He makes every law by himself, and the people have to follow it.' }, { a: 'king', s: 'They have to pay his tax, and he never asked them.' }, { a: 'king', s: 'He lives across the sea. He still makes all their rules.' }, { a: 'king', s: 'They want a new leader, but he says, I will rule until I am old.' },
+  { a: 'self', s: 'The people picked a woman to lead them. Next time, they can pick somebody else.' }, { a: 'self', s: 'They did not like a law, so they voted, and the law changed.' }, { a: 'self', s: 'Long ago, there was a king here. Now each person gets one vote.' }, { a: 'self', s: 'The leader was not fair, so the people chose a new one.' }, { a: 'self', s: 'Everybody talks about the new rule, and then everybody votes on it.' }, { a: 'self', s: 'A man wears a crown in the town play. The real leader was voted in.' }, { a: 'self', s: 'They all said yes to the tax, because they wanted a new bridge.' },
+];
+// The famous words: which of the three fits a story best, and which one is missing.
+const QWK_FAMOUS = { life: ['Life', 'is about being alive.', 'It is about being alive.'], lib: ['Liberty', 'is about being free.', 'It is about being free, with no king who rules you.'], joy: ['The Pursuit of Happiness', 'is about trying to find what makes you happy.', 'It is about trying to find what makes you happy.'] };
+const QWK_MISSING = { q: 'Say the famous words. Which words are missing?' }; const QWK_ALL3 = 'Life, Liberty, and the Pursuit of Happiness.';
+const QWK_WORD_ROWS = [
+  { a: 'life', s: 'A doctor helps a very sick boy get well.' }, { a: 'life', s: 'A lifeguard pulls a swimmer out of deep water.' }, { a: 'life', s: 'A firefighter carries a baby out of a house full of smoke.' }, { a: 'life', s: 'Something is missing. Hmm, Liberty, and the Pursuit of Happiness.', ...QWK_MISSING, e: `Life. ${QWK_ALL3}` },
+  { a: 'lib', s: 'No king rules the people anymore.' }, { a: 'lib', s: 'People were ruled from far away. Now they choose their own leaders.' }, { a: 'lib', s: 'A whole country says, nobody else rules us now!' }, { a: 'lib', s: 'Something is missing. Life, hmm, and the Pursuit of Happiness.', ...QWK_MISSING, e: `Liberty. ${QWK_ALL3}` },
+  { a: 'joy', s: 'Bartholomew tries drums, then painting, then chess, to find out what he loves.' }, { a: 'joy', s: 'A woman always dreamed of a farm. She moves to the country to start one.' }, { a: 'joy', s: 'A man leaves his old job, and he opens the flower shop he always wanted.' }, { a: 'joy', s: 'Something is missing. Life, Liberty, and, hmm.', ...QWK_MISSING, e: QWK_ALL3 },
+];
+// Who wants liberty, the way the paper means it? One wish is to be free from a king, one still has a king, and one is about something else, and each is asked for as often.
+const QWK_WISH = [['We want to choose our own leaders.', 'We want no king to rule us.', 'We want to vote on our own laws.', 'We want to rule ourselves.', 'We want to vote, and have no king.', 'We want to be free from the king.', 'We want to pick who leads us.', 'We want to make our own rules.'],
+  ['We want a richer king to rule us.', 'We want a king who lives closer.', 'We want the next king to rule us.', 'We want a king with a new crown.', 'We want his son to be our king.', 'We want one man to make all the rules.'],
+  ['We want to stay up all night.', 'We want to eat cake for dinner.', 'We want to see the king\'s big house.', 'We want to skip our chores.', 'We want a day at the beach.', 'We want to play with a crown.', 'We want to jump on the bed.', 'We want our tea to be hot.']];
+const QWK_WISH_ASK = ['Which people want liberty, the way the paper means it?', 'Which people still want a king to rule them?', 'Which wish is not about who rules?']; const QWK_WISH_IS = ['is a wish to be free from a king.', 'still has one man who rules them all.', 'is about something fun, and not about who rules.'];
+const qwkWant = (rng) => { const ask = randInt(rng, 0, 2); const deal = QWK_WISH.map((l) => pick(rng, l)); const is = (i) => (i === 2 && /tea|house/.test(deal[2]) ? 'is about something else, and not about who rules.' : QWK_WISH_IS[i]);
+  return qwkAsk(rng, { k: `want ${ask}`, q: QWK_WISH_ASK[ask], a: deal[ask], w: [0, 1, 2].filter((i) => i !== ask).map((i) => [deal[i], is(i), 'That']), e: `${deal[ask]} That ${is(ask)}` }); };
+const QWK_JEFF_FACTS = [
+  { k: 'who', q: 'Who wrote the Declaration of Independence?', a: 'Thomas Jefferson', w: [['Paul Revere', 'rode at night to alert people.'], ['King George', 'ruled the colonies, and they wanted to be free from him.']], e: 'Thomas Jefferson. Then the other leaders changed some of his words.' },
+  { k: 'indep', q: 'What does independence mean?', a: 'Nobody else rules you', w: [['Everybody wears a crown', 'is not it. It is about not having a king.', 'That'], ['You live all by yourself', 'is not it. It is about who rules, not about who is near.', 'That']], e: 'Nobody else rules you. The colonies wanted that.' },
+  { k: 'liberty', q: 'What does liberty mean in the paper?', a: 'Being free from a king', w: [['Doing anything you like', 'is not it. There are still rules.', 'That'], ['Being the next king', 'is not it. The people wanted no king at all.', 'That']], e: 'Being free from a king. Then the people can have a say.' },
+  { k: 'why', q: 'Why did the leaders want to be free from the king?', a: 'He took taxes with no say', w: [['He was too kind to them', 'is not why. They said that he was not fair.', 'That'], ['He gave them too much tea', 'is not why. Think about who got to vote.', 'That']], e: 'He took taxes with no say. He stopped their ships from trading, too.' },
+  { k: 'down', q: 'Why did the leaders write their reasons down?', a: 'So everybody could know why', w: [['So nobody could find out', 'is the opposite. To declare is to tell everybody.', 'That'], ['So the king would send tea', 'is not why. They did not ask for tea.', 'That']], e: 'So everybody could know why. That is what a declaration is for.' },
+  { k: 'desk', q: 'Where did Thomas Jefferson write the Declaration?', a: 'On a small desk he had planned', w: [['On the deck of a big ship', 'is not it. The ships are in the story of the tea.'], ['On the back of a horse', 'is not it. The horses are in the story of the riders.']], e: 'On a small desk he had planned. It was small enough to carry!' },
+  { k: 'changed', q: 'What did the other leaders do with Thomas Jefferson\'s words?', a: 'They changed a lot of them', w: [['They threw them in the harbor', 'is what happened to the tea.', 'That'], ['They kept every one of them', 'is not so. Even a great writer gets changes.', 'That']], e: 'They changed a lot of them. Then they said yes.' },
+  { k: 'day', q: 'On which day did the leaders say yes to the paper?', a: 'July 4', w: [['April 18', 'is the night of the three riders.'], ['December 16', 'is the night of the tea.']], e: 'July 4. That is why it is our country\'s birthday.' },
+  { k: 'print', q: 'What did a printer do on the night of July 4, 1776?', a: 'He made copies of it', w: [['He made it all up', 'is not so. Thomas Jefferson had written it already.', 'That'], ['He made a new crown', 'is not so. They did not want a king.', 'That']], e: 'He made copies of it. Then more people could read it.' },
+  { k: 'not yet', q: 'Who was still not free after July 4, 1776?', a: 'People held in slavery', w: [['The king of England', 'was free. He was the one who ruled.'], ['The leaders who said yes', 'were free. They got to choose.']], e: 'People held in slavery. That was wrong, and it took a very long time to end it.' },
+];
+
+// ---- Read it out loud! The hall, the bell, or both of them, five clues each.
+const QWK_WHICH = { hall: ['The hall', '', 'It is the brick building with the white tower.'], bell: ['The bell', '', 'It is the metal bell with the long crack.'], both: ['Both of them', '', 'That is true of the hall and of the bell.'] };
+const QWK_WHICH_ROWS = [
+  { a: 'hall', s: 'It is made of red bricks.' }, { a: 'hall', s: 'It has rooms, and people can walk inside.' }, { a: 'hall', s: 'Long ago, it was called the State House.' }, { a: 'hall', s: 'Leaders signed a famous paper in one of its rooms.' }, { a: 'hall', s: 'It has a white tower on top.' },
+  { a: 'bell', s: 'It has a long crack.' }, { a: 'bell', s: 'It is made of metal.' }, { a: 'bell', s: 'Long ago, it hung up high in the tower.' }, { a: 'bell', s: 'Ding, dong! It called people to come and hear the news.' }, { a: 'bell', s: 'It has Liberty in its name.' },
+  { a: 'both', s: 'You can see it in Philadelphia.' }, { a: 'both', s: 'It is a symbol of liberty.' }, { a: 'both', s: 'It is from long, long ago.' }, { a: 'both', s: 'People come to visit it today.' }, { a: 'both', s: 'You can see it, and it stands for being free.' },
+];
+const qwkWhichWhy = (r, k) => (k === 'both' ? 'is one too many. Only one of them fits.' : r.a === 'both' ? 'fits, but so does the other one.' : k === 'bell' ? 'is one piece of metal, with no bricks and no rooms.' : 'is a brick building, and not something that rings.');
+// How can people get the news? Four rows of each, and each reason is about the people in the story.
+const QWK_NEWS = { read: ['Read it out loud', '', 'Then people who are close by can hear the words.', 'Reading it out loud'], copy: ['Make copies', '', 'Then every place can have the words and keep them.', 'Making copies'], bell: ['Ring a bell', '', 'A bell is loud, so people who are spread out can hear it and come.', 'Ringing a bell'] };
+const QWK_NEWS_WHY = { read: { copy: 'does not help. They would still not be able to read it.', bell: 'calls people to come, but these people are here already.' }, copy: { read: 'is over in a minute, and only people close by can hear it.', bell: 'calls people, but it does not tell them the words.' }, bell: { read: 'is not loud enough. They are too far apart to hear you.', copy: 'takes a long time, and they should come right now.' } };
+const QWK_NEWS_ROWS = [
+  { a: 'read', s: 'Grandpa is right beside you with a birthday card. He lost his glasses, so he cannot see the words.' }, { a: 'read', s: 'The little children stand by a sign. They want to know what it says, but they cannot read yet.' }, { a: 'read', s: 'Clothilde\'s baby cousin sits on the couch with a letter. He is much too young to read it.' }, { a: 'read', s: 'The class sits around a storybook that is too hard for them.' },
+  { a: 'copy', s: 'Families in ten towns all want the same soup recipe.' }, { a: 'copy', s: 'Every child wants to take the words of the song home.' }, { a: 'copy', s: 'Twenty schools need the same list of rules to put on the wall.' }, { a: 'copy', s: 'Each player wants the list of games for the door at home.' },
+  { a: 'bell', s: 'Children are playing all over the big yard, and it is time to come in.' }, { a: 'bell', s: 'The farmers are out in the fields, and lunch is ready right now.' }, { a: 'bell', s: 'Campers are all over the hill. They should come back to camp.' }, { a: 'bell', s: 'The whole town should come out to the square right away.' },
+];
+// Which place is it? The three places of the four stories, and two maps with a dot.
+const QWK_PLACES = { boston: ['Boston', 'is where people threw the tea into the harbor.', 'It is the city with the harbor, in Massachusetts.'], concord: ['Concord', 'is the town at the end of Samuel Prescott\'s ride.', 'It is the town at the end of the ride.'], phila: ['Philadelphia', 'is where Independence Hall is.', 'It is the city with Independence Hall, in Pennsylvania.'] };
+const QWK_PLACE_ROWS = [
+  { a: 'boston', s: 'Three ships came here, full of tea.' }, { a: 'boston', s: 'The leaders in England closed the harbor here.' }, { a: 'boston', s: 'Paul Revere left this city in a little boat at night.' }, { a: 'boston', s: 'About five thousand people came to a meeting about tea here.' },
+  { a: 'concord', s: 'Samuel Prescott told the people here that the army was coming.' }, { a: 'concord', s: 'Only one of the three riders got all the way here.' }, { a: 'concord', s: 'The three riders were on their way here when soldiers stopped them.' }, { a: 'concord', s: 'A horse jumped a stone wall, and the news got here.' },
+  { a: 'phila', s: 'You can see the Liberty Bell here.' }, { a: 'phila', s: 'John Nixon read the Declaration out loud here.' }, { a: 'phila', s: 'The leaders said yes to the Declaration here.' }, { a: 'phila', s: 'Bells called the people to the yard beside the State House here.' },
+];
+const QWK_DOTS = { boston: ['east.boston', [['Philadelphia', 'is farther south on this map.'], ['Washington, D.C.', 'is a lot farther south on this map.']]], phila: ['east.philadelphia', [['Boston', 'is farther north on this map.'], ['Washington, D.C.', 'is a little farther south on this map.']]] };
+const qwkPlace = (rng) => { if (rng() < 0.2) { const a = pick(rng, Object.keys(QWK_DOTS)); return qwkAsk(rng, { k: `dot ${a}`, q: 'Look at the map. Which city has the dot?', map: QWK_DOTS[a][0], a: QWK_PLACES[a][0], w: QWK_DOTS[a][1], e: `${QWK_PLACES[a][0]}. ${QWK_PLACES[a][2]}` }); }
+  return qwkOf(rng, QWK_PLACE_ROWS, 'Which place is it?', QWK_PLACES, { k: 'place', each: true }); };
+const QWK_HALL_FACTS = [
+  { k: 'loud', q: 'Why did they read the Declaration out loud?', a: 'So a crowd could hear it at once', w: [['So that nobody would know about it', 'is the opposite. They wanted people to know.', 'That'], ['Because there were no copies yet', 'is not so. A printer had made about two hundred.', 'That']], e: 'So a crowd could hear it at once. Some people could not read it themselves.' },
+  { k: 'nixon', q: 'Who read the Declaration out loud in the yard?', a: 'John Nixon', w: [['King George', 'was far away, and the paper was about being free from him.'], ['Samuel Prescott', 'was the rider who got to Concord.']], e: 'John Nixon. He read the whole paper to the crowd.' },
+  { k: 'yard', q: 'Where was the Declaration first read out loud to a crowd?', a: 'In the yard beside the hall', w: [['On a ship in the harbor', 'is where the tea was.', 'That'], ['At a door in the night', 'is where Paul Revere told people the news.', 'That']], e: 'In the yard beside the hall. There was room for a crowd.' },
+  { k: 'signed', q: 'When did most of the leaders sign the paper?', a: 'Weeks after July 4', w: [['On July 4', 'is when they said yes to the words. They signed it later.', 'That'], ['Before it was written', 'cannot be. First there has to be a paper to sign.', 'That']], e: 'Weeks after July 4. They signed it on August 2.' },
+  { k: 'bells', q: 'Why did the bells ring on July 8?', a: 'To call people to the yard', w: [['To tell people to go to sleep', 'is not why. There was something to hear!', 'That'], ['To say the king was coming', 'is not why. The king was far away in England.', 'That']], e: 'To call people to the yard. Then they could hear the Declaration.' },
+  { k: 'name', q: 'What was Independence Hall called long ago?', a: 'The State House', w: [['The White House', 'is in Washington, D.C. The president lives there.'], ['The Tea House', 'is not it. The tea was in Boston.']], e: 'The State House. The leaders of Pennsylvania worked there.' },
+  { k: 'stands', q: 'What does Independence Hall stand for?', a: 'Liberty', w: [['Bricks', 'are what it is made of, not what it stands for.'], ['Tea', 'belongs to the story of Boston.']], e: 'Liberty. It is a symbol, like the bell.' },
+  { k: 'visit', q: 'Why do people visit Independence Hall today?', a: 'To see where it happened', w: [['To vote for a new king', 'is not why. We have no king.', 'That'], ['To hear the big bell ring', 'is not why. That bell has a long crack now.', 'That']], e: 'To see where it happened. The room is still there.' },
+  { k: 'keep', q: 'How do many people keep July 4?', a: 'With fireworks and parades', w: [['With tea in the harbor', 'was just one night, long ago.', 'That'], ['With a ride at midnight', 'was just one night, long ago.', 'That']], e: 'With fireworks and parades. It is our country\'s birthday.' },
+  { k: 'birthday', q: 'Why is July 4 our country\'s birthday?', a: 'Leaders said we were free', w: [['Everybody signed the paper', 'is not so. Most of them signed it weeks later.', 'That'], ['The paper was read out loud', 'is not so. That was four days later.', 'That']], e: 'Leaders said we were free. That was on July 4, 1776.' },
+  { k: 'noise', q: 'The fireworks are too loud for Bartholomew. What can he do?', a: 'Go inside, where it is quiet', w: [['Go up close to look at them', 'is not safe. We stay far back.', 'That'], ['Light the next one by himself', 'is not safe. Only a grown-up lights them.', 'That']], e: 'Go inside, where it is quiet. Some dogs like that better, too!' },
+];
+
+Object.assign(GENERATORS, {
+  'qwk-tea-part': (rng) => qwkOf(rng, QWK_PART_ROWS, 'Which part of the story is this?', QWK_PARTS, { k: 'part', sorted: true }), 'qwk-tea-line': (rng) => qwnLine(rng, 'tea'), 'qwk-tea-say': (rng) => qwkFact(rng, QWK_SAY), 'qwk-tea-why': (rng) => qwkFact(rng, QWK_TEA_WHY), 'qwk-tea-map': (rng) => qwkMap(rng),
+  'qwk-ride-who': (rng) => qwkOf(rng, QWK_WHO, 'Which rider is it?', QWK_RIDERS, { k: 'who' }), 'qwk-ride-line': (rng) => qwnLine(rng, 'ride'), 'qwk-ride-alert': (rng) => qwkFact(rng, QWK_ALERTS), 'qwk-ride-two': (rng) => qwkTwo(rng), 'qwk-ride-facts': (rng) => qwkFact(rng, QWK_RIDE_FACTS),
+  'qwk-jeff-rule': (rng) => qwkOf(rng, QWK_RULE, 'Who rules here?', QWK_RULERS, { k: 'rule' }), 'qwk-jeff-words': (rng) => qwkOf(rng, QWK_WORD_ROWS, 'Which words fit best?', QWK_FAMOUS, { k: 'words' }), 'qwk-jeff-want': (rng) => qwkWant(rng), 'qwk-jeff-line': (rng) => qwnLine(rng, 'jeff'), 'qwk-jeff-facts': (rng) => qwkFact(rng, QWK_JEFF_FACTS),
+  'qwk-hall-which': (rng) => qwkOf(rng, QWK_WHICH_ROWS, 'Which one is it?', QWK_WHICH, { k: 'which', why: qwkWhichWhy }), 'qwk-hall-line': (rng) => qwnLine(rng, 'hall'), 'qwk-hall-loud': (rng) => qwkOf(rng, QWK_NEWS_ROWS, 'What will help the most?', QWK_NEWS, { k: 'news', why: (r, k) => QWK_NEWS_WHY[r.a][k] }), 'qwk-hall-place': (rng) => qwkPlace(rng), 'qwk-hall-facts': (rng) => qwkFact(rng, QWK_HALL_FACTS),
 });
 
 // ---- Stories of Texas and America, group O (pass QW, engineer XO): the banks of A country in two, From a log cabin, The day the news came and Two places that remember.

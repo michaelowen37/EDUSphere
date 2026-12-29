@@ -19704,6 +19704,7 @@ export const COLOR_PAGES = {
   'give-the-steps': ['D572', 'Two children back to back on a patterned rug, each drawing on a big sheet of paper, with a jar of crayons between them, a basket of blocks, a sleeping cat and a round window'],
   'add-to-the-talk': ['D573', 'Four children on a round rug passing a big ball of yarn from one to the next, the yarn making a zigzag between their hands, with a potted plant, a shelf of toys and a window with clouds'],
   'meet-and-tell': ['D574', 'Three children by a gate, the one in the middle holding out a hand toward each of the other two, a dog with a spotted ear beside them, with sunflowers, a picket fence and a kite high in the sky'],
+  'texas-on-the-map': ['D587', 'A wide map of Texas on a schoolroom table with a long river winding along its edge, a big compass rose of four arms in the corner, small drawings of cactus and bushes in the far west and of waves by the coast, and two children leaning over it with crayons in their hands, their teacher beside them'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

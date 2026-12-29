@@ -26868,7 +26868,7 @@ function EduSphereScreens() {
           )}
           {/* A print answer at its own size in More Info (pass NI's round one screen read: Write your name's tries, the comparison its question is
             about, drew at 13 pixels under the question's own name at 28; FitText still fits the row). */}
-          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
+          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
         </div>
         {/* A pre-reader who got it wrong tries again. Nobody moves on from a wrong answer. The row is a scroll cue's target (pass
             MH, the alignment read): a pre-reader's reason after a wrong tap can push Try again below a short phone's screen, where a

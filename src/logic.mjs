@@ -531,6 +531,10 @@ function WRITING_MODULES(grade) {
   }));
 }
 
+// A course whose lessons are written in several groups hands them over in the order a child meets them, by each lesson's own order number (pass QW), so every list
+// that walks a course's lessons reads them the same way.
+function inTheirOrder(modules) { return [...modules].sort((a, b) => a.order - b.order); }
+
 export const COURSES = [
   {
     id: 'fractions-intro',
@@ -1122,7 +1126,7 @@ export const COURSES = [
     audience: 'Grade 1',
     readAloud: true,
     linear: false,   // a lesson waits only for what its own requires names (pass QW)
-    modules: [...GRADE1_SCIENCE_MODULES(), ...GRADE1_PUSH_MODULES(), ...GRADE1_LAND_MODULES(), ...GRADE1_TOGETHER_MODULES()],
+    modules: inTheirOrder([...GRADE1_SCIENCE_MODULES(), ...GRADE1_PUSH_MODULES(), ...GRADE1_LAND_MODULES(), ...GRADE1_TOGETHER_MODULES()]),
   },
   {
     id: 'civics-k',
@@ -1142,7 +1146,7 @@ export const COURSES = [
     audience: 'Grade 1',
     readAloud: true,
     linear: false,   // each lesson opens after the ones it names in requires, by its idea: maps before Texas, voting in class before leaders (pass QW)
-    modules: GRADE1_CIVICS_MODULES(),
+    modules: inTheirOrder(GRADE1_CIVICS_MODULES()),
   },
   {
     id: 'history-1',
@@ -29967,7 +29971,8 @@ function HISTORY1_FREEDOM_MODULES() { return [
     id: 'lincolns-life',
     title: 'From a log cabin',
     tagline: 'Abraham Lincoln\'s life on a line, one step at a time',
-    requires: ['a-country-divided', 'before-and-after'],
+    requires: ['a-country-divided', 'before-and-after', 'leaders-near-and-far'],
+    requiresWhy: 'From a log cabin builds on A country in two, for the war he led the country through, on First, next, then, last, on a line, for his life in order, and on Leaders near and far, for what a president does.',
     lesson: {
       // New in pass QW. The one new idea: a big life is made of small steps you can put on a line. He learned "by littles", as the National Park Service quotes it. He had no beard until he
       // had been elected, so the beard is a true clue to when a picture is from. The tale of a speech written on an envelope is not told. How he died is not told to the child.
@@ -30761,7 +30766,8 @@ function HISTORY1_TEXAS_MODULES() { return [
     id: 'travis-at-the-alamo',
     title: 'A letter for help',
     tagline: 'William B. Travis asked, and people came',
-    requires: ['texas-says-it-is-free'],
+    requires: ['texas-says-it-is-free', 'a-mission-becomes-the-alamo'],
+    requiresWhy: 'A letter for help builds on A paper with reasons, since the letter was written in the days when Texas was asking to be free, and on It had another name, for what the Alamo was before.',
     lesson: {
       // New in pass QW. The one new idea is that asking for help takes courage, and that a message for help tells where, what is wrong and what you need. The letter's own words are quoted three
       // short pieces only. Nothing about a weapon (Mikey's answer to Q163), and how anybody died is not told (Q167): the battle is one quiet line. The line in the sand is a legend, so it is left out.

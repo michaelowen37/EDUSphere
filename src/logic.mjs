@@ -1122,7 +1122,7 @@ export const COURSES = [
     id: 'science-1',
     grade: '1',
     subject: 'Science',
-    title: 'Sky, water and living things',
+    title: 'How things move, change and grow',
     audience: 'Grade 1',
     readAloud: true,
     linear: false,   // a lesson waits only for what its own requires names (pass QW)
@@ -29643,7 +29643,7 @@ function GRADE1_CIVICS_MODULES() { return [
     tagline: 'What came before, what came after, and what changed',
     requires: ['how-we-know-long-ago', 'first-next-then-last'],
     lesson: {
-      pictures: [{ serial: 'P577', alt: 'A boy of about six with short black hair and brown skin on his knees by a long strip of paper on the floor with drawings of a candle, an oil lamp and an electric lamp on it, laying a drawing of a fire at its left end', step: 13 }],
+      pictures: [{ serial: 'P577', alt: 'A boy of about six with short black hair and brown skin on his knees by a long strip of paper on the floor with drawings of a candle, a glass oil lamp and an electric lamp on it, laying a drawing of a fire at its left end', step: 13 }],
       paragraphs: ['A **timeline** is a line that shows when things happened. The one from longest ago is at the left end, and the newest one is at the right end.', 'The words first, next, then and last tell the order. Before means closer to the left end of the line. After means closer to the right end.', 'A timeline can show how life has changed. People had light from a fire, then a candle, then a glass oil lamp, then an electric lamp. The tool changed, and people needed light all along. Small oil lamps of stone or clay are older than any candle. The lamp on this line has a tall glass top, and it came later.', 'An old way does not always stop. People still light candles and write letters today. The line tells when each one came, not when it ended.'],
       script: [
         { say: 'Oriol drew his birthday cake four times, one year after another. First he was one, next he was two, then he was three, and last he was four. Count the candles!', show: { kind: 'civic', show: 'line.one.two.three.four.words' } },
@@ -98162,7 +98162,7 @@ export const WONDER = [
     closing: 'In a safe place, stand far from a grown-up and call softly. How many steps closer before your grown-up hears you?',
   },
   // End of pass QW (writer WQ1), Wonder questions.
-  // Pass QW (writer WQ2): two questions for the early years, one for Sky, water and living things (missing the moment a chick hatches) and one for Our community (finding out that a friend was right).
+  // Pass QW (writer WQ2): two questions for the early years, one for How things move, change and grow (missing the moment a chick hatches) and one for Our community (finding out that a friend was right).
   {
     id: 'w-early-missed-the-hatching',
     theme: 'failure',

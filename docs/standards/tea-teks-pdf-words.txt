@@ -1,4 +1,4 @@
-# Every distinct word of the knowledge and skills of the TEKS sections saved in docs/standards/tea-teks-*.txt, as the Texas Education Agency's chapter PDFs print them (tools/teks-pdf-check.mjs --write; read 2026-12-22; the words of §§115.13 and 116.13 added 2026-12-29 by the same reading). One word a line, lower case, its leading and trailing marks taken off. tests/coverage.test.mjs fails on any word of a saved line that is not here.
+# Every distinct word of the knowledge and skills of the TEKS sections saved in docs/standards/tea-teks-*.txt, as the Texas Education Agency's chapter PDFs print them (tools/teks-pdf-check.mjs --write; read 2026-12-22; the words of §§115.13, 116.13, 117.105 and 126.2 added 2026-12-29 by the same reading). One word a line, lower case, its leading and trailing marks taken off. tests/coverage.test.mjs fails on any word of a saved line that is not here.
 0
 1
 1,000
@@ -885,6 +885,7 @@ bell
 belle
 belong
 belonging
+belongings
 below
 belt
 belts
@@ -3215,6 +3216,7 @@ glasses
 glassware
 global
 globalization
+globally
 globe
 globes
 glorious
@@ -3550,6 +3552,7 @@ hugging
 hull
 human
 human-environment
+human-made
 human-use
 humanistic
 humanity
@@ -3867,6 +3870,7 @@ introductory
 intuitively
 invasion
 invasions
+invent
 invention
 inventor
 inverse
@@ -4320,6 +4324,7 @@ louisiana
 love
 low-risk
 lower
+lower-case
 lower-cost
 lowercase
 loyalists
@@ -5087,6 +5092,7 @@ ordain
 order
 ordered
 ordering
+orderly
 orders
 ordinance
 oregon
@@ -6234,6 +6240,7 @@ reversed
 review
 revise
 revised
+revision
 revitalize
 revolution
 revolution's
@@ -6331,6 +6338,7 @@ rough
 round
 route
 routes
+routines
 row
 rows
 royal
@@ -6463,6 +6471,7 @@ scriptures
 scs
 sculpting
 sculpture
+sculptures
 sculptures/modeled
 sds
 sea
@@ -7646,6 +7655,7 @@ up
 update
 uphold
 upon
+upper
 uppercase
 upward
 ural

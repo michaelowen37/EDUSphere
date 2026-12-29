@@ -335,13 +335,14 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'tea-teks-math-grade-6-precalculus-2012.txt': 'f00d95c015ca37103b3237cf4051771e95bebc979fb369b18dceeb042400bf13',
     'tea-teks-math-k-5-7-8-2012.txt': '73edbf4eda028368cfd1b162551b2ef64d622ded872515df8dd5670b905499a5',
     'tea-teks-music-grade-4-2013.txt': '610751186682e781d3cae23676558622db3bf1ce88bd8e28d72e7f8d604ac66a',
-    'tea-teks-pdf-words.txt': 'e714746b6aafbd04ad102abdeaa8b46fbf819e1a1cdbb068659fcacdf21a8ea2',
+    'tea-teks-pdf-words.txt': 'c35b42e221901449fdb14510f15b85dba8b746cf4ab92e94e343b7bfd0285178',
     'tea-teks-physical-education-grade-1-2020.txt': '05d424a03e4d3f1e0290991dc71286def3560e4b1d4ce7ea71bf68f77f0a0de0',
     'tea-teks-science-high-school.txt': 'cea0cbba0ed6900c93f8dac3d1e0a818ebcfcd8daefcae11070b6f0fdf1eb56b',
     'tea-teks-science-k-8-2021.txt': '7bf3a4898ea139a269ab014388b7984334a04459a4560dac9304f66d971e936e',
     'tea-teks-social-studies-high-school-2026.txt': '4a84dba01dafde8a66dace8cb410178f24ac4ac601fe4777105f7d882f136f27',
     'tea-teks-social-studies-k-8-2026.txt': '29917ae14195730b4675dc5582602ba926134a6da4ccdf049ef3e8b3a1e6ccad',
     'tea-teks-technology-applications-grades-3-7-2022.txt': 'e2d540d49301f453f72c868039f6e2303a96f4cb9806ef532dce158aa2d96897',
+    'tea-teks-technology-grade-1-2022.txt': '71c88c52430adc3f20e767b71ada07dfff3fc66d8bbd815bfdc215e4c560d7ab',   // pass QX, engineer YN: read from TEA's ch126a.pdf, December 29, 2026
     'tea-teks-technology-kindergarten-2022.txt': '987a3929e24808e4ef727f4de423d189ac4a6c96cdd7d37311de46887d06f71d',
   };
   const drift = [...SAVED_TEKS(), WORDS_FILE].filter((f) => HELD[f] !== createHash('sha256').update(readFileSync(at(f))).digest('hex'));
@@ -645,7 +646,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // (§110.58, Communication Applications, prints no edition in its title: 2011 is the year TEA last amended it, never an "Adopted 2011".)
   const NEWEST = new Map([...year(2017, 110, [2, 3, 4, 5, 6, 7, 22, 23, 24, 36, 37, 38, 39]), ...year(2011, 110, [58]), ...year(2012, 111, [2, 3, 4, 5, 6, 7, 26, 27, 28, 39, 40, 41, 42]),
     ...year(2021, 112, [2, 3, 4, 5, 6, 7, 26, 27, 28, 49]), ...year(2020, 112, [42, 43, 45]), ...year(2026, 113, [1, 2, 3, 4, 5, 6, 21, 22, 23, 24, 25, 26, 27, 28, 32]), ...year(2022, 113, [31]),
-    ...year(2020, 115, [12, 13, 15, 16, 26, 38]), ...year(2020, 116, [13]), ...year(2013, 117, [102, 103, 106, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
+    ...year(2020, 115, [12, 13, 15, 16, 26, 38]), ...year(2020, 116, [13]), ...year(2013, 117, [102, 103, 106, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 2, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
   // The sections the plans cited before, and what stands in their place, so the failure says where to look.
   const MOVED = { 113.11: 113.1, 113.12: 113.2, 113.13: 113.3, 113.14: 113.4, 113.15: 113.5, 113.16: 113.6, 113.18: 113.21, 113.19: 113.22, '113.20': 113.23, 113.41: 113.24, 113.42: 113.27, 113.43: 113.28, 113.44: 113.25, 113.45: 113.32, 113.49: 113.26, 127.788: 127.672 };
   const SUBJECT_YEAR = { Math: '2012', Reading: '2017', Writing: '2017', Science: '2021' };
@@ -665,7 +666,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     return bad; };
   const econ = 'EARMARKS A2'; const health = 'EARMARKS A4'; const cs = 'read when the course is reviewed (the 2026 standards came out July 14, 2026)'; const ccrs = 'read when the course is reviewed (revised July 26, 2018)';
   const WAITING = { '3 Economics': econ, '6 Economics': econ, '9 Economics': econ, '12 History': econ, 'C Economics': econ, '3 Business': econ, '6 Business': econ, '9 Business': econ, 'C Business': econ,
-    '4 Health': health, '6 Health': health, '9 Health': health, 'K Technology': cs, '3 Technology': cs, '5 Technology': cs, '6 Technology': cs, '7 Technology': cs, '9 Technology': cs, 'C Technology': cs, 'C Math': ccrs, 'C Reading': ccrs };
+    '4 Health': health, '6 Health': health, '9 Health': health, 'K Technology': cs, '1 Technology': cs, '3 Technology': cs, '5 Technology': cs, '6 Technology': cs, '7 Technology': cs, '9 Technology': cs, 'C Technology': cs, 'C Math': ccrs, 'C Reading': ccrs };
   const nm = (p) => `${p.grade} ${p.subject}`; const faults = CURRICULUM.map((p) => [nm(p), editionFaults(p)]).filter(([, b]) => b.length);
   // A waiting plan is let off its national framework only: a Texas edition is never behind.
   const national = (b) => /^it does not name /.test(b);
@@ -851,7 +852,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const DONE_HERE = {
     'writes the piece, in the app or on paper': ['4.12C opinion-paragraph', '4.12A narrative-paragraph', '8.11C evidence-paragraph', '8.11C full-essay', '5.12B informational-piece', '5.12C opinion-essay-5', '6.11C argument-with-evidence', '6.11B compare-and-contrast', '6.11A narrative-with-dialogue', 'E2.10C sourced-argument', 'E2.10B reflective-essay', 'E4.10B personal-essay', 'E4.10C letter-to-an-editor', '7.11B summary-and-response', '7.11B explanatory-essay', '7.11C argument-with-a-counterclaim', 'E1.10A narrative-with-a-turn', 'E3.10C synthesis-essay', 'E3.10C op-ed', 'E3.10E literary-argument'],
     'works it out and answers': ['3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
-    'makes it on the screen, loop by loop': ['126.1(c)(2) do-it-again'],
+    'makes it on the screen, loop by loop': ['126.1(c)(2) do-it-again', '126.2(c)(1)(C) steps-that-come-back', '126.2(c)(2) steps-that-come-back'],
     'is asked to identify or describe, and the verb found is not the learner\'s': ['117.208(c)(5)(B) judging-a-performance'],
   };
   const TAUGHT_DOING = ['K.2C count-to-5', 'K.2C count-to-10', 'K.2C eleven-to-twenty', '2.9G telling-time', '2.9G quarter-hours', '6.10A one-step-equations', '6.8B area-of-triangles', 'Chem.9A balancing-equations', '4.11B topic-sentences', '2.12A tell-a-story-2', '3.11B paragraph-shape', '3.12B explain-how', '3.12C give-a-reason', '5.12A personal-narrative-5', '113.3(b)(6)(C) then-and-now', '3.4F times-tables', '3.4K sharing-equally', '3.4K equal-groups'];

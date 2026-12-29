@@ -256,7 +256,7 @@ const errors = []; const read = {}; const plants = Object.fromEntries(THEMES.map
 // R) painted the theme's resting tile's own color, as a PNG: the bar's two cases (round one's code check).
 // The ruled-out tile's plant in each theme: a grey that reads on the page's four tiles, and a shade for the fourth on which it does not (in the dark
 // theme the old ruled-out tile, 3.07 to 1 on the page's and 2.97 on it; in the light one a tile a little darker than the page's).
-const RULED = { dark: { grey: '#868686', old: '#2C4238' }, light: { grey: '#8A8A8A', old: '#DFE1DC' } };
+const RULED = { dark: { grey: '#868686', old: '#2C4238' }, light: { grey: '#828282', old: '#DFE1DC' } };
 const SQUARE_INK = { dark: '#FFFFFF', light: '#1F3A30' }; const KEY_FILL = { dark: null, light: '#3A2A10' };
 const SQUARE_MELT = { low: 70, high: 34 };
 const square = (page, melt, tile, ink) => page.evaluate(([m, t, c]) => { const cv = document.createElement('canvas'); cv.width = 240; cv.height = 240; const cx = cv.getContext('2d'); cx.fillStyle = c; cx.fillRect(20, 20, 200, 200); cx.fillStyle = t; cx.fillRect(20, 20, m, 14); return cv.toDataURL('image/png').split(',')[1]; }, [melt, tile, ink]);

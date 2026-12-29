@@ -1195,6 +1195,19 @@ export const COURSES = [
     modules: MUSIC1_MODULES(),
   },
   {
+    id: 'arts-1',
+    // Grade 1's art (pass QX, engineer YJ), from 19 TAC 117.105. Kindergarten's art and music share a course; in grade 1 music has its own, so this one is art alone.
+    grade: '1',
+    subject: 'Art',
+    title: 'Making art on purpose',
+    audience: 'Grade 1',
+    readAloud: true,
+    elective: true,
+    linear: false,   // each lesson opens after the ones it names in requires, by its idea: find it, order it, see who makes it, hang it up
+    keywords: ['art', 'design', 'patterns', 'museum', 'materials', 'emphasis', 'elective'],
+    modules: ARTS1_MODULES(),
+  },
+  {
     id: 'music-4',
     grade: '4',
     subject: 'Music',
@@ -2392,6 +2405,7 @@ export const GAMES = [
   { id: 'pairs-health-1', kind: 'pairs', title: 'Healthy Pairs', pairs: 4, pics: 'healthy', young: true, minGrade: '1' },   // My body, my feelings, my choices (pass QX, engineer YK): a golf ball and a tennis ball are not a pair
   // Grade 1's loop (pass QX): the child writes three steps at most, and the robot does them again as many times as the board says.
   { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1' },
+  { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1' },   // Making art on purpose (pass QX, engineer YJ): find the big one, the small one and the one with a color of its own
   { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1' },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
   { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
@@ -3155,7 +3169,7 @@ export function gameItems(game, round, n = 3) {
     case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
     case 'walk': return deckRun(ROBOT_DECKS[game.walk], 'walk');
     case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
-    case 'spot': return game.spot === 'letters' ? null : deckRun(SPOT_SCENES, 'spot');
+    case 'spot': return game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
     case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
     case 'pairs': { if (!game.deck || !PAIR_DECKS[game.deck]) return null; const cards = pairCards(game, round); const keys = []; for (const c of cards) if (!keys.includes(c.key)) keys.push(c.key); return keys.slice(0, n).map((k) => key(cards.filter((c) => c.key === k).map((c) => c.text).sort())); }
     case 'mix': return from(mixOrder(MIX_DECKS[game.deck], round));
@@ -3278,6 +3292,7 @@ export const DEMO_ROUNDS = {
   'pairs-history-k': 500,
   'pairs-health-1': 500,
   'pairs-history-1': 500,
+  'spot-arts-1': 500,
   'path-circles': 500,
   'dots-house': 500,
   'maze-big': 500,
@@ -3979,7 +3994,19 @@ export const SPOT_SCENES = [
   { parts: [['triangle', 'purple', 22, 28, 13], ['straight', 'green', 50, 26, 14], ['circle', 'orange', 78, 28, 12], ['zigzag', 'red', 30, 74, 12], ['square', 'yellow', 72, 72, 12]], asks: [{ say: 'Tap the triangle', kind: 'triangle' }, { say: 'Tap the straight line', kind: 'straight' }, { say: 'Tap the orange shape', color: 'orange' }] },
   { parts: [['square', 'green', 24, 26, 12], ['curve', 'blue', 72, 26, 13], ['circle', 'yellow', 50, 52, 12], ['straight', 'red', 26, 76, 14], ['triangle', 'orange', 74, 76, 13]], asks: [{ say: 'Tap the red line', color: 'red' }, { say: 'Tap the circle', kind: 'circle' }, { say: 'Tap the curved line', kind: 'curve' }] },
 ];
-export function spotMatches(part, ask) { return (!ask.kind || part[0] === ask.kind) && (!ask.color || part[1] === ask.color); }
+// Grade 1's pictures (pass QX, engineer YJ): two pieces of one kind, a big and a small, and one piece with a color of its own, as Lines on a leaf teaches.
+export const SPOT_DESIGNS = [
+  { parts: [['circle', 'blue', 26, 30, 22], ['circle', 'blue', 74, 26, 11], ['square', 'blue', 26, 76, 11], ['triangle', 'red', 74, 74, 13], ['zigzag', 'blue', 52, 50, 12]], asks: [{ say: 'Tap the big circle', kind: 'circle', size: 'big' }, { say: 'Tap the one with a color of its own', color: 'red' }, { say: 'Tap the zigzag line', kind: 'zigzag' }] },
+  { parts: [['square', 'green', 26, 28, 22], ['square', 'green', 74, 26, 11], ['triangle', 'yellow', 26, 76, 11], ['triangle', 'green', 74, 74, 22], ['curve', 'green', 50, 52, 12]], asks: [{ say: 'Tap the small square', kind: 'square', size: 'small' }, { say: 'Tap the one with a color of its own', color: 'yellow' }, { say: 'Tap the big triangle', kind: 'triangle', size: 'big' }] },
+  { parts: [['triangle', 'purple', 26, 26, 11], ['triangle', 'purple', 74, 28, 22], ['circle', 'purple', 26, 74, 22], ['square', 'orange', 74, 76, 11], ['straight', 'purple', 50, 52, 12]], asks: [{ say: 'Tap the small triangle', kind: 'triangle', size: 'small' }, { say: 'Tap the straight line', kind: 'straight' }, { say: 'Tap the one with a color of its own', color: 'orange' }] },
+  { parts: [['circle', 'red', 26, 26, 11], ['circle', 'red', 74, 28, 22], ['square', 'red', 26, 74, 22], ['zigzag', 'red', 50, 52, 12], ['curve', 'blue', 74, 76, 13]], asks: [{ say: 'Tap the one with a color of its own', color: 'blue' }, { say: 'Tap the small circle', kind: 'circle', size: 'small' }, { say: 'Tap the big square', kind: 'square', size: 'big' }] },
+  { parts: [['square', 'orange', 26, 26, 11], ['square', 'orange', 74, 28, 22], ['circle', 'green', 26, 76, 11], ['triangle', 'orange', 74, 76, 13], ['curve', 'orange', 40, 52, 12]], asks: [{ say: 'Tap the curved line', kind: 'curve' }, { say: 'Tap the big square', kind: 'square', size: 'big' }, { say: 'Tap the one with a color of its own', color: 'green' }] },
+  { parts: [['triangle', 'blue', 26, 28, 22], ['triangle', 'blue', 74, 26, 11], ['circle', 'blue', 74, 74, 22], ['square', 'yellow', 26, 76, 11], ['straight', 'blue', 50, 52, 12]], asks: [{ say: 'Tap the big circle', kind: 'circle', size: 'big' }, { say: 'Tap the small triangle', kind: 'triangle', size: 'small' }, { say: 'Tap the one with a color of its own', color: 'yellow' }] },
+  { parts: [['circle', 'yellow', 26, 26, 11], ['circle', 'yellow', 74, 28, 22], ['triangle', 'yellow', 26, 74, 22], ['square', 'purple', 74, 76, 11], ['zigzag', 'yellow', 50, 52, 12]], asks: [{ say: 'Tap the zigzag line', kind: 'zigzag' }, { say: 'Tap the one with a color of its own', color: 'purple' }, { say: 'Tap the small circle', kind: 'circle', size: 'small' }] },
+  { parts: [['square', 'red', 26, 28, 22], ['square', 'red', 74, 26, 11], ['circle', 'red', 74, 74, 22], ['triangle', 'green', 26, 76, 11], ['straight', 'red', 50, 52, 12]], asks: [{ say: 'Tap the one with a color of its own', color: 'green' }, { say: 'Tap the big square', kind: 'square', size: 'big' }, { say: 'Tap the straight line', kind: 'straight' }] },
+];
+export const spotScenes = (game) => (game && game.spot === 'design' ? SPOT_DESIGNS : SPOT_SCENES);
+export function spotMatches(part, ask) { return (!ask.kind || part[0] === ask.kind) && (!ask.color || part[1] === ask.color) && (!ask.size || (part[4] >= 16 ? 'big' : 'small') === ask.size); }
 // A Spot It piece in words (its aria label and its praise share them), and the praise a right piece is given (pass MS, Mikey's answer to
 // Q75, "Q75 - B": the game says it to its end, then a beat, before the next ask, as Grow the Plant does): "Yes, the blue square."
 export const SPOT_PIECE_WORDS = { circle: 'circle', square: 'square', triangle: 'triangle', zigzag: 'zigzag line', curve: 'curved line', straight: 'straight line' };
@@ -31470,6 +31497,160 @@ function GRADE2_CIVICS_MODULES() { return [
 // In plain terms: until this pass these lessons told a child about music and no music was heard. Now each line and each question holds a row of
 // dots that plays when it is tapped (the note player, qwrRead), and one lesson of two ideas is two. The rows are read with four rules a line
 // teaches before a question asks: across is time, higher is higher, a bigger dot is louder, and dots close together are a fast beat.
+// ---- Grade 1's art, the course Making Art on Purpose (pass QX, group J, engineer YJ), 19 TAC §117.105 ----
+// In plain terms: four lessons, each one step past kindergarten's. Kindergarten names a line, a color and a pattern. Here a child finds them on a
+// leaf and on a sock, puts tiles in order by a rule, learns that people everywhere have made art and what it is for, and reads what a wall of
+// pictures shares. Every picture is a token of the kind studio that qxjRead (beside the banks) reads and qxjCell in src/ui.jsx draws.
+function ARTS1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows.join('+') }); return [
+  // The new idea: the things art is made of are all around you, in what nature made and in what people made.
+  {
+    id: 'look-and-find',
+    order: 1,
+    title: 'Lines on a leaf',
+    tagline: 'Art is hiding in plain sight',
+    requires: ['colors-patterns-and-balance'],
+    requiresWhy: 'Lines on a leaf builds on kindergarten\'s Colors, patterns and balance, which names a pattern and shows what balance is. Here a child finds them in things nature made and things people made.',
+    lesson: {
+      prose: true,
+      paragraphs: ['Art is made of lines, shapes, colors and textures, and all of them are outside your door. The thin lines on a leaf branch out from the middle. A snail\'s shell goes around and around in a **spiral**. Honeybees build a comb of six-sided shapes that fit together with no gaps.', 'People use the same patterns in the things they make. A coiled rug has a spiral, floor tiles can have six sides, and one road can branch into many. Two leaves can be alike in one way and different in another, so look at the color, the size and the edge one at a time.', 'Sometimes one thing stands out, because its color, its size or its shape is not like the others. Artists call that **emphasis**. And when both sides look just as heavy, a thing is balanced. A butterfly\'s two sides match, so it balances with no trouble at all.'],
+      keyIdea: 'Lines, shapes, colors and patterns are in things nature made and in things people made. One thing stands out when its color, size or shape is not like the others.',
+      example: { ...c('wild.shell', 'wild.rug'), caption: 'The snail\'s shell is a spiral, and so is the coiled rug. Nature made one, and people made the other.',
+        another: ['Look at the bottom of your shoes. Whoever made them put a pattern there, and you leave it behind you in the mud!', { text: 'Red among green stands out. What would stand out among red?', visual: c('pop.leaf.c3') }] },
+      pictures: [{ serial: 'P674', step: 11, alt: 'Three zebras standing side by side in dry yellow grass, each one with black and white stripes of its own' }, { serial: 'P675', step: 0, alt: 'A girl of six lying on her back under a big tree, holding one green leaf up to the light and looking at the thin lines in it' }],
+      script: [
+        { say: 'Jemima lies under a tree and holds one leaf up to the light. Thin lines branch out from its middle, like roads on a map. Art is made of lines, and here they are on a leaf!', show: c('wild.leaf') },
+        { say: 'This tree has no leaves, so you can see its branches. They are lines that branch too, one line splitting into more.', show: c('wild.tree') },
+        { say: 'Look at the snail\'s shell. The line starts in the middle and goes around and around. That is a spiral, and most snail shells have one.', show: c('wild.shell') },
+        { say: 'This bee has stripes, one band of color and then another. This watermelon has stripes too.', show: c('wild.bee', 'wild.melon') },
+        { say: 'This ladybug has dots, small round spots. Honeybees build a comb out of wax, and it is made of six-sided shapes that fit together with no gaps.', show: c('wild.ladybug', 'wild.comb') },
+        { say: 'Nature made all of those. Now look at things people made. This sock has stripes, and this cup and this umbrella have dots.', show: c('wild.sock', 'wild.cup', 'wild.umbrella') },
+        { say: 'Somebody coiled a rope into a rug, around and around, so it is a spiral. This cinnamon roll is a spiral too, and it smells better.', show: c('wild.rug', 'wild.roll') },
+        { say: 'These floor tiles are six-sided shapes with no gaps. And here one road splits into more roads, so its lines branch.', show: c('wild.tiles', 'wild.roads') },
+        { say: 'Look at the shell again. Which thing that people made has the same pattern? The rug, because it goes around and around too.', show: c('wild.shell', 'wild.rug') },
+        { say: 'Here are two leaves. What is different about them? The color is the same, and so is the size. The edge is different! One is smooth, and one has points like a saw.', show: c('two.gbs.gbz') },
+        { say: 'What is the same about these two leaves? They are not one color, and they are not one size. The edge is the same, because both have a smooth edge.', show: c('two.gbs.yss') },
+        { say: 'Things of one kind can look alike and still be different. Every zebra has stripes, and no two zebras have the very same stripes.', show: { kind: 'icon', name: 'zebra' } },
+        { say: 'One of these leaves stands out. What makes it stand out? Its color, because it is red and all the others are green. When one part catches your eye, artists call that emphasis.', show: c('pop.leaf.c3') },
+        { say: 'Here it is the size, because one star is big and the others are small. And here it is the shape, because one square sits with all those circles.', show: c('pop.star.s2', 'pop.circle.h5') },
+        { say: 'A butterfly opens its wings, and the two sides match. They have the same color and the same marks, so both sides look just as heavy, and it is balanced.', show: c('fly.od') },
+        { say: 'This butterfly has only one wing on the paper. It is blue with rings. Which wing goes on the other side to match? The blue wing with rings.', show: c('half.br', 'wing.br') },
+        { say: 'You know that a picture can balance even when its sides do not match. Two small circles can balance one big one. A butterfly does it the matching way.', show: c('bal.B.bb') },
+        { say: 'Now you try, with your grown-up. Look out a window or go outside, and find a line, a shape and a pattern. Who made each one, nature or people?', show: c('kid.g.think') },
+      ],
+    },
+    sources: ['Aligned with TEKS Fine Arts 117.105(b)(1)(A) in part (identify similarities, differences, and variations among subjects in the environment using the senses; this lesson teaches telling what is the same and what is different by looking at pictures of things, and leaves out doing it with real things and with the other senses) and 117.105(b)(1)(B) in part (identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including emphasis, repetition/pattern, and balance, in nature and human-made environments; this lesson teaches line, shape, color, emphasis, pattern and balance in things nature made and things people made, and leaves out texture and form, which kindergarten\'s Lines, shapes and forms teaches), and the National Core Arts Standards, VA:Re7.1.1a in part (select and describe works of art that illustrate daily life experiences of one\'s self and others; this lesson teaches finding what art is made of in everyday things, and leaves out choosing and describing works of art).'],
+    generators: ['a1-pattern-in', 'a1-made-like-it', 'a1-stands-out', 'a1-two-leaves', 'a1-other-wing'],
+  },
+  // The new idea: a design is put in order by somebody, for a reason, so you can say its rule out loud.
+  {
+    id: 'make-a-design',
+    order: 2,
+    title: 'On purpose',
+    tagline: 'A rule, a plan, and the right tool',
+    requires: ['look-and-find'],
+    lesson: {
+      prose: true,
+      paragraphs: ['A **design** is something put in order by somebody, for a reason. A border is a good place to start. One leaf up, one leaf down, again and again, and the edge of your paper looks finished.', 'Every border has a rule, and you can say it out loud. When a tile is missing, say the rule and stop at the empty place. When something looks wrong, say the rule tile by tile until it trips. A whole picture can follow a plan too, one big shape, one kind of line and one texture.', 'Then pick your tool on purpose. A stamp prints one shape the very same way each time. Clay can be pinched and squeezed into something you can hold. A pencil makes thin lines, a wide brush covers a lot of paper, and cut cardboard and tape can stand up tall.'],
+      keyIdea: 'A design is put in order on purpose. Say its rule out loud, and you can find what is missing, what is wrong and what comes next.',
+      example: { ...c('band.aabaab'), caption: 'Two leaves up, then one leaf down. Say it out loud, and you can hear the rule.',
+        another: ['Set the table in a pattern. Fork, spoon, fork, spoon. Then ask somebody to say your rule!', { text: 'Want one thing to stand out in your design? Give it a color of its own.', visual: c('pop.star.c5') }] },
+      pictures: [{ serial: 'P676', step: 10, alt: 'A boy of six pressing a leaf-shaped sponge stamp onto a long strip of white paper, with a row of matching green leaves already printed on it' }],
+      script: [
+        { say: 'Lazlo has a long strip of paper and a plan. He puts one leaf up, then one leaf down, and he does it again and again. He made a border!', show: c('band.ababab') },
+        { say: 'Lazlo made a design. A design is something put in order by somebody, for a reason. It did not just fall that way.', show: c('kid.q.show') },
+        { say: 'Every border has a rule, and you can say it out loud. Here is a new one. Two leaves up, then one leaf down.', show: c('band.aabaab') },
+        { say: 'What is the rule of this border? One big star, then two small stars. Say it with me, big, small, small, big, small, small.', show: c('band.cddcdd') },
+        { say: 'One tile is missing here. Say the rule out loud, and stop at the empty place. Two suns, then one moon. Two suns, then a hole. The moon goes there!', show: c('band.eefeex') },
+        { say: 'Uh-oh. One tile breaks the rule, and the rule is one square, then one circle. Which tile is it? Square, circle, square, square. Stop! It is tile 4.', show: c('slip.ghgggh') },
+        { say: 'A whole picture can have a plan too. Jemima wants a big triangle, a zigzag line and lots of dots. She checks one thing at a time. The triangle, the zigzag and the dots are all here!', show: c('plan.tzd') },
+        { say: 'Does this picture follow her plan? It has the triangle and the dots. The line is wavy, though, and she wanted a zigzag, so it does not.', show: c('plan.twd') },
+        { say: 'Lazlo plans a big square, a straight line and short little lines like rain. Nobody has ever made that very picture. You can mix shapes, lines and textures too, and see what you get.', show: c('plan.ssr') },
+        { say: 'You can plan what stands out. Jemima wants people to see one star first, so she gives it a color of its own.', show: c('pop.star.c5') },
+        { say: 'Now pick a tool on purpose. A stamp prints one shape the very same way each time. It is good when you want lots of things that match.', show: c('tool.stamp') },
+        { say: 'Clay is soft. You can pinch it, roll it and squeeze it into something you can hold, like a bowl or a bear.', show: c('tool.clay') },
+        { say: 'A pencil makes thin lines, just right for whiskers. A wide brush covers a lot of paper fast, just right for a big sky.', show: c('tool.pencil', 'tool.brush') },
+        { say: 'Cardboard is flat and stiff. A grown-up helps you cut it, you tape the pieces, and it stands up tall like a tower.', show: c('tool.card') },
+        { say: 'Which tool would you use for ten leaves that are all just alike? The stamp, because it prints the same shape every time. Draw ten with a pencil, and each one comes out a little different.', show: c('tool.stamp', 'tool.pencil') },
+        { say: 'Now you try, with your grown-up. Make a border with two kinds of things, like spoons and forks. Can your grown-up say your rule?', show: c('kid.g.think') },
+      ],
+    },
+    sources: ['Aligned with TEKS Fine Arts 117.105(b)(2)(A) in part (invent images that combine a variety of lines, shapes, colors, textures, and forms; this lesson teaches planning a picture from a shape, a line and a texture and checking it against the plan, and leaves out making the image, color and form), 117.105(b)(2)(B) in part (place components in orderly arrangements to create designs; this lesson teaches the rule of a border, the tile that is missing and the tile that is wrong, and leaves out placing real pieces by hand) and 117.105(b)(2)(C) in part (increase manipulative skills necessary for using a variety of materials to produce drawings, paintings, prints, constructions, and sculptures, including modeled forms; this lesson teaches which tool suits a drawing, a painting, a print, a construction and a modeled form, and leaves out the skill of the hands), and the National Core Arts Standards, VA:Cr2.1.1a in part (explore uses of materials and tools to create works of art or design; this lesson teaches what five tools are good for, and leaves out trying them).'],
+    generators: ['a1-border-rule', 'a1-missing-tile', 'a1-broken-rule', 'a1-follow-the-plan', 'a1-right-tool'],
+  },
+  // The new idea: people in every place and for a very long time have made art, and a lot of it has a job.
+  {
+    id: 'art-everywhere',
+    order: 3,
+    title: 'Everybody makes art',
+    tagline: 'On a cave, on a bed, on a wall',
+    requires: ['look-and-find', 'what-a-picture-says'],
+    requiresWhy: 'Everybody makes art builds on kindergarten\'s What a picture says, which finds art on a cup, a quilt and a wall. Here a child learns who made such things, long ago and now, and what they are for.',
+    lesson: {
+      prose: true,
+      paragraphs: ['People all over the world make art, and they have for a very long time. Thousands of years ago, in a cave in South America, people put their hands on the rock and put color all around them. The hands are still there.', 'A lot of art has a job. A quilt covers somebody in bed. A clay jar holds water. A mural, a painting as big as a wall, tells a town about its people. One idea, like a fish, can be made of clay, thread, paint or stone.', 'Other subjects help too. Counting the triangles in a quilt is math. Boiling plants to make yellow for wool is science. Painting people who helped your town long ago is history.'],
+      keyIdea: 'People everywhere make art, long ago and today. It can be made of many materials, and a lot of it has a job to do.',
+      example: { ...c('made.fish.clay', 'made.fish.thread', 'made.fish.paint'), caption: 'One idea, a fish, and three materials. This one is clay, this one is thread and this one is paint.',
+        another: ['Look on your kitchen shelf. Did somebody put a pattern on a bowl or a cup? That is art with a job.', { text: 'A coiled basket starts as a tiny circle of grass. Row by row, it gets wide enough to carry things.', visual: c('craft.basket') }] },
+      pictures: [{ serial: 'P677', step: 0, alt: 'A cave wall covered with the outlines of many hands in red, brown and white' }, { serial: 'P678', step: 3, alt: 'A woman and a girl of six sitting on a porch, sewing long dry grass into a round basket together' }],
+      script: [
+        { say: 'Look at these hands. People made them on the wall of a cave in South America, thousands of years ago. They put a hand on the rock and put color all around it.', show: c('craft.cave') },
+        { say: 'People all over the world make art, and they have for a very long time. They make things like this jar, this basket and this quilt.', show: c('craft.jar', 'craft.basket', 'craft.quilt') },
+        { say: 'Long ago, Pueblo potters rolled clay into long ropes, coiled the ropes up into a jar, and rubbed it smooth. They painted black lines with brushes made from the yucca plant. Pueblo potters make beautiful jars today, too.', show: c('craft.jar') },
+        { say: 'Gullah families, who are African American, coil grass and sew it into baskets. One basket maker started when she was only five, at her great-grandmother\'s side.', show: c('craft.basket') },
+        { say: 'Diné weavers, also called Navajo, have worked with the wool of their sheep for a very long time. A weaver spins the wool into yarn and weaves a rug on a loom.', show: c('craft.rug') },
+        { say: 'More than a hundred years ago, a woman named Elizabeth Salter Smith cut scraps of old cloth into squares and triangles. She sewed them together by hand and made a quilt.', show: c('craft.quilt') },
+        { say: 'A mural is a painting as big as a wall. One town in North Carolina has a new one that shows people who helped the town, and anybody walking by can see it.', show: c('craft.mural') },
+        { say: 'A lot of art has a job. What is a quilt for? To cover somebody in bed. A jar is to hold water, and a mural is to tell about a town.', show: c('craft.quilt', 'craft.jar', 'craft.mural') },
+        { say: 'A basket is to carry things, and a rug is to cover the floor. A necklace is to wear, and a puppet is to act out a story.', show: c('craft.necklace', 'craft.puppet') },
+        { say: 'One idea can be made of many things. All three of these show a fish. One is clay, one is thread and one is paint. A thing that art is made of is called its material.', show: c('made.fish.clay', 'made.fish.thread', 'made.fish.paint') },
+        { say: 'Here are two birds. How can you tell what each one is made of? Clay is thick, with dents from fingers. Thread leaves little stitches on cloth.', show: c('made.bird.clay', 'made.bird.thread') },
+        { say: 'Paint shows the stripes that a brush leaves. This sun is cut into stone, so it is gray, and little chips are gone from the edge.', show: c('made.sun.paint', 'made.sun.stone') },
+        { say: 'Here is a flower made of thread. Which one shows the same idea in another material? The clay flower. The thread bird is the same material, but it is a new idea.', show: c('made.flower.thread', 'made.flower.clay', 'made.bird.thread') },
+        { say: 'Art gets help from other subjects. When you count the triangles in a quilt or measure a wall, that is math. When you boil plants to see what color they make for wool, that is science, finding out how things work.', show: c('craft.quilt', 'craft.rug') },
+        { say: 'And when you find out who helped your town long ago, so you can paint them on a wall, that is history.', show: c('craft.mural') },
+        { say: 'Now you try, with your grown-up. Find one thing near you that somebody made pretty and that has a job. What is it made of, and what is it for?', show: c('kid.g.think') },
+      ],
+    },
+    sources: ['Aligned with TEKS Fine Arts 117.105(b)(3)(A) (identify simple ideas expressed in artworks through different media), 117.105(b)(3)(B) (demonstrate an understanding that art is created globally by all people throughout time), 117.105(b)(3)(C) in part (discuss the use of art in everyday life; this lesson teaches what seven kinds of art are for, and leaves out the child\'s own talk about it) and 117.105(b)(3)(D) (relate visual art concepts to other disciplines), and the National Core Arts Standards, VA:Re7.2.1a (compare images that represent the same subject) and VA:Cn11.1.1a (understand that people from different places and times have made art for a variety of reasons). Facts read in December 2026 from UNESCO (Cueva de las Manos, Argentina), the National Park Service (pottery of the ancestral Pueblo; the plants of Hubbell Trading Post), the Smithsonian (a Gullah fanner basket by Lynette Youson; Kevin Aspaas, a Diné weaver; a quilt by Elizabeth Salter Smith; the mural of Yanceyville, North Carolina).'],
+    generators: ['a1-same-idea', 'a1-made-of', 'a1-what-for', 'a1-who-made-it', 'a1-who-helps'],
+  },
+  // The new idea: pictures put together can share one idea, and an artist can say what each one tells.
+  {
+    id: 'my-art-show',
+    order: 4,
+    title: 'A wall of pictures',
+    tagline: 'Pick them, hang them, and say why',
+    requires: ['art-everywhere'],
+    lesson: {
+      prose: true,
+      paragraphs: ['One picture has an idea. Put a few together, and the whole wall can have one. A cloud, an umbrella and a puddle all belong to a rainy day. To find the idea, look for the one that fits every picture, not just two of them.', 'An artist can tell you three things about a picture. What it shows. How it was made. Why it was made that way. You can say all three about your own.', 'A **museum** keeps art for a long time, and people come to look. An **art show**, or exhibition, hangs for a while and then comes down. A **portfolio** is a folder where you keep your own art. Look back through it, and you will see what you have learned.'],
+      keyIdea: 'Pictures put together can share one idea. Say what yours shows, how you made it and why, and keep them, so you can see what you have learned.',
+      example: { ...c('wall.rain1.rain2.rain3'), caption: 'A cloud, an umbrella and a puddle. The idea they share is a rainy day.',
+        another: ['Pick three things from your toy box that share an idea. Can your grown-up guess it?', { text: 'Keep a drawing from today and make the same thing again next month. What is new?', visual: c('grow.fish.a', 'grow.fish.page') }] },
+      pictures: [{ serial: 'P679', step: 13, alt: 'A girl of six and her grandfather in front of a wall at home where five of her drawings hang on a string with clothespins' }],
+      script: [
+        { say: 'Lazlo hangs three pictures on one wall, a cloud, an umbrella and a puddle. What idea do they share? A rainy day!', show: c('wall.rain1.rain2.rain3') },
+        { say: 'Here are an owl, a moon and a lamp. Is the idea animals? No, because a moon is not an animal. Find the idea that fits all three. It is nighttime.', show: c('wall.night2.night1.night3') },
+        { say: 'This wall is about the sea. It has a fish, a sailboat and a whale. Which picture belongs here too? The shell, because you find shells by the sea.', show: c('wall.sea1.sea2.sea4', 'thing.sea3') },
+        { say: 'A wall can be about a garden, with a flower, a carrot and a watering can. Or it can be about winter, with a snowflake, a mitten and a snowman.', show: c('wall.yard1.yard2.yard3', 'wall.snow1.snow2.snow3') },
+        { say: 'Jemima made a picture, and she can tell you three things about it. First, what it shows. This is my dog in the tall grass, she says.', show: c('kid.p.show') },
+        { say: 'Next, how she made it. I mixed yellow and blue, and I used a wide brush, says Jemima. Those words tell what her hands did.', show: c('tool.brush') },
+        { say: 'Last, why she made it that way. I made him very big because he is my favorite, says Jemima. The word because is a clue, since it brings the reason.', show: c('kid.p.talk') },
+        { say: 'Where does art go? A museum is a building that keeps art for a long time and takes care of it, and people come to look.', show: c('place.museum') },
+        { say: 'An art show hangs up for a while, and then it comes down. A big word for it is exhibition. Your school hall could have one!', show: c('place.show') },
+        { say: 'A portfolio is a folder where you keep your own art. You can add to it, look back through it, and pick the ones to show.', show: c('place.folder') },
+        { say: 'Lazlo looks back in his portfolio. He made both of these houses, this one first and this one later. What is new in the later one? More colors!', show: c('grow.house.a', 'grow.house.colors') },
+        { say: 'Here are two of his fish. The later fish has scales, a fin and a big smile that the first one did not. More details! Details are the small parts.', show: c('grow.fish.a', 'grow.fish.parts') },
+        { say: 'And here are two trees. The first one is tiny. The later one goes from the top of the page to the bottom, so he used more of the page.', show: c('grow.tree.a', 'grow.tree.page') },
+        { say: 'Lazlo picks what to hang on the wall. No picture has to be the best one. Pick the ones that share an idea, or the ones that show something you learned.', show: c('kid.q.show') },
+        { say: 'Now you try, with your grown-up. Pick two of your pictures to hang side by side. Say what each one shows, how you made it, and why they go together.', show: c('kid.g.think') },
+      ],
+    },
+    sources: ['Aligned with TEKS Fine Arts 117.105(b)(4)(A) in part (explain ideas about personal artworks; this lesson teaches the three things an artist can tell, what a picture shows, how it was made and why, and leaves out the child explaining an artwork of their own), 117.105(b)(4)(B) in part (identify ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; this lesson teaches finding the one idea a group of pictures shares, and leaves out original artworks by artists and peers, since its pictures are drawn by the app) and 117.105(b)(4)(C) in part (compile collections of artwork such as physical artwork, electronic images, sketchbooks, or portfolios for the purposes of self-evaluations or exhibitions; this lesson teaches what a portfolio is, which picture belongs to a show and what a later picture has that an earlier one did not, and leaves out gathering the child\'s own work), and the National Core Arts Standards, VA:Pr6.1.1a in part (identify the roles and responsibilities of people who work in and visit museums and other art venues; this lesson teaches what a museum, an art show and a portfolio are, and leaves out the people who work there).'],
+    generators: ['a1-shared-idea', 'a1-belongs-on-wall', 'a1-artist-says', 'a1-where-art-goes', 'a1-what-is-new'],
+  },
+]; }
+
 function MUSIC1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows.join('+') }); return [
   // The new idea: the beat goes on evenly while the rhythm dances on top, and it goes on in your head even when nobody plays it.
   {
@@ -36989,7 +37170,9 @@ export const QTSA_KIDS = { b: ['Benicio', 'he', 'his', 'him'], a: ['Amparo', 'sh
   // Grade 1's Talking and Listening (pass QV): eight children of its own.
   d: ['Radhika', 'she', 'her', 'her'], l: ['Lisandro', 'he', 'his', 'him'], o: ['Ozias', 'he', 'his', 'him'], v: ['Evangeline', 'she', 'her', 'her'], f: ['Florentina', 'she', 'her', 'her'], j: ['Jedidiah', 'he', 'his', 'him'], c: ['Archibald', 'he', 'his', 'him'], h: ['Thandiwe', 'she', 'her', 'her'],
   // Grade 1's music lessons (pass QW): the two children those lessons tell about.
-  n: ['Ondine', 'she', 'her', 'her'], w: ['Barnabas', 'he', 'his', 'him'] };
+  n: ['Ondine', 'she', 'her', 'her'], w: ['Barnabas', 'he', 'his', 'him'],
+  // Grade 1's art lessons (pass QX): the two children those lessons tell about.
+  p: ['Jemima', 'she', 'her', 'her'], q: ['Lazlo', 'he', 'his', 'him'] };
 const QTSA_POSES = { stand: '', turn: 'turning to look', down: 'looking down', soft: 'holding a soft bear', think: 'thinking', hand: 'with a hand up', ask: 'asking a question', talk: 'talking', show: 'holding up a drawing', stone: 'holding a stone', sad: 'feeling upset', call: 'calling', whisper: 'whispering', sing: 'singing', inner: 'with a quiet mouth and a voice inside', clap: 'clapping', sign: 'signing with both hands', jump: 'with a hand on the chest', ears: 'with both hands over the ears', leap: 'jumping with both arms up' };
 const QTSA_LISTS = {
   act: { sock: 'putting on the socks', shoe: 'putting on the shoes', open: 'opening the door', go: 'walking through the door', lid: 'opening the paint', dip: 'dipping the brush', cup: 'getting the cup', fill: 'filling the cup', set: 'putting the cup on the table', peel: 'peeling the banana', bite: 'eating the banana', crack: 'cracking the egg', cook: 'frying the egg', paste: 'putting on the toothpaste', teeth: 'brushing the teeth', dig: 'digging the hole', seed: 'dropping in the seed', climb: 'climbing the ladder', slide: 'going down the slide', box: 'opening the box', toy: 'taking out the toy' },
@@ -37015,6 +37198,7 @@ const qtsaWeigh = (s) => [...s].reduce((n, c) => n + (c === 'B' || c === 'Q' ? 2
 // One picture's token read into its parts, or null where nothing would be drawn.
 export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
   if (kind === 'glyph') return p.length === 1 && qtsaHas(QWS_SIGNS, p[0]) ? { kind, t: p[0] } : null;   // one written sign, large (pass QW, engineer XS)
+  if (QXJ_KINDS.includes(kind)) return qxjRead(kind, p);   // grade 1's art (pass QX)
   if (/^(?:clip|duo|keys|size|sign|tune|song)$/.test(kind)) return qwrRead(kind, p);   // the note player's pictures (pass QW), which a child taps to hear
   if (qtsaHas(QTSA_LISTS, kind)) return p.length === 1 && qtsaHas(QTSA_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
   if (kind === 'kid') return p.length === 2 && qtsaHas(QTSA_KIDS, p[0]) && qtsaHas(QTSA_POSES, p[1]) ? { kind, who: p[0], pose: p[1] } : null;
@@ -37033,7 +37217,7 @@ export const qtsaLongShort = (row) => [...row].map((c) => (c === 'l' ? 'long' : 
 const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle', v: 'star', h: 'heart' };
 const qtsaSide = (s) => (s === 'o' ? 'nothing' : /^[BQ]$/.test(s) ? `one big ${s === 'B' ? 'circle' : 'square'}` : `${QTSA_NUM[s.length]} small ${s[0] === 'b' ? 'circle' : 'square'}${s.length > 1 ? 's' : ''}`);
 // One picture said as the lessons say it (describeChoice, and a screen reader). The two sides of a picture and a row of bars are told as they look.
-export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (f.lanes) return qwrName(f); if (f.kind === 'glyph') return QWS_SIGNS[f.t]; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
+export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (f.lanes) return qwrName(f); if (f.qxj) return qxjName(f); if (f.kind === 'glyph') return QWS_SIGNS[f.t]; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
   return { kid: () => `${QTSA_KIDS[f.who][0]}${QTSA_POSES[f.pose] ? ` ${QTSA_POSES[f.pose]}` : ''}`,
     look: () => { const w = [QTSA_WEAVE[f.weave], QTSA_BADGE[f.badge]].filter(Boolean).join(' and '); return `the ${QTSA_LOOKS[f.t]}${w ? ` with ${w}` : ''}`; },
     heap: () => { const [a, b, c] = [...f.row].map((x) => QTSA_SHAPES[x]); return `a ${a} on top, a ${b} in the middle and a ${c} at the bottom`; }, chips: () => `${QTSA_KIDS[f.who][0]} with ${f.n ? QTSA_NUM[f.n] : 'no'} chip${f.n === 1 ? '' : 's'} left and a hand ${f.up ? 'up' : 'down'}`,
@@ -37044,7 +37228,7 @@ export const qtsaSaid = (c) => { const tok = qtsaOf(c); if (!tok) return null; c
 export const qtsaTokens = (v) => { const s = v && typeof v.show === 'string' ? qtsaOf(`studio:${v.show}`) : null; return s ? s.split('+') : []; };
 // The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const QTSA_HEARD = { act: { sock: 'socks?', shoe: 'shoes?', open: 'door', go: 'walk', lid: 'paint', dip: 'brush', cup: 'cup', fill: 'water', set: 'table', peel: 'peel', bite: 'eat', crack: 'crack', cook: 'cook', paste: 'toothpaste', teeth: 'brush', dig: 'hole', seed: 'seed', climb: 'ladder', slide: 'slide', box: 'box', toy: 'toy' }, spot: { room: 'back of the room|at the back', hook: 'hook' }, mood: { bright: 'yellow', dark: 'gray' }, use: { mug: 'cup', plain: 'cup', card: 'card', quilt: 'quilt', wall: 'wall' }, mark: { rough: 'rough', smooth: 'smooth' }, snd: { littlebell: 'little bell', bigbell: 'big bell', ship: 'ship', baby: 'baby|lullaby' } };
-export const qtsaHeard = (tok) => { const f = qtsaRead(tok); if (f.lanes) return qwrHeard(f); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own]; if (f.kind === 'glyph') return [{ q: 'quarter note', e: 'eighth notes', r: 'quarter rest' }[f.t]];
+export const qtsaHeard = (tok) => { const f = qtsaRead(tok); if (f.lanes) return qwrHeard(f); if (f.qxj) return qxjHeard(f); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own]; if (f.kind === 'glyph') return [{ q: 'quarter note', e: 'eighth notes', r: 'quarter rest' }[f.t]];
   if (f.kind === 'kid') return [f.who === 'g' ? 'teacher|grown-up|hands' : QTSA_KIDS[f.who][0]];
   if (f.kind === 'line') return [f.t.replace(/\d$/, '')]; if (f.kind === 'path') return [/^open/.test(f.t) ? 'open|gap|does not close|not come back|still a line' : 'clos|shape']; if (f.kind === 'form') return [{ ball: 'ball', box: 'box', can: 'can', cone: 'cone' }[f.t] || f.t]; if (f.kind === 'edge') return [{ table: 'table', door: 'door', hill: 'hill', peaks: 'mountain', moon: 'moon' }[f.t] || f.t];
   if (f.kind === 'feel') return [{ wall: 'wall', glass: 'glass' }[f.t] || f.t]; if (f.kind === 'warm' || f.kind === 'cool') return [f.kind]; if (qtsaHas(QTSA_LISTS, f.kind)) return [f.t];
@@ -37056,6 +37240,151 @@ const qtsaT = (t) => `studio:${t}`; const qtsaSome = (rng, xs, n) => shuffle(rng
 const qtsaAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.yes === undefined ? shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]) : yesNo(rng), answer: o.yes === undefined ? o.answer : o.yes ? 'Yes' : 'No', aboutWords: [o.key],
   explain: o.explain, ...(o.yes === undefined && [o.answer, ...o.wrong.map(([c]) => c)].every((c) => /^(?:icon|swatch):/.test(c)) ? { sideBySide: true } : null), visual: o.see || (o.show ? { kind: 'studio', show: o.show } : null), explainVisual: null,
   whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
+
+// ---- Making Art on Purpose, grade 1's art (pass QX, group J, engineer YJ): its pictures and its banks ----
+// In plain terms: every picture is a token of the kind studio, so every list that knows studio knows these. wild.shell is a snail's shell; two.gbs.yss
+// is two leaves, each a color, a size and an edge; pop.leaf.c3 is six leaves whose third has a color of its own; band.aabaab is a border of six tiles;
+// plan.tzd is a picture with a big triangle, a zigzag line and dots; made.fish.clay is a fish made of clay; wall.rain1.rain2.rain3 is three pictures
+// on one wall; grow.fish.page is a later picture of a fish that fills the page. qxjRead reads them, qxjName says them, and qxjCell in ui.jsx draws them.
+// What repeats in each thing, and whether nature or people made it.
+export const QXJ_WILD = { leaf: ['the lines on a leaf', 'branch', 'n'], tree: ['a bare tree', 'branch', 'n'], shell: ['a snail\'s shell', 'spiral', 'n'], bee: ['a bee', 'stripes', 'n'], melon: ['a watermelon', 'stripes', 'n'], ladybug: ['a ladybug', 'dots', 'n'], comb: ['a honeycomb', 'six', 'n'], river: ['a river that splits into small streams', 'branch', 'n'], egg: ['a speckled egg', 'dots', 'n'], crawler: ['a striped caterpillar', 'stripes', 'n'],
+  rug: ['a coiled rug', 'spiral', 'p'], roll: ['a cinnamon roll', 'spiral', 'p'], sock: ['a striped sock', 'stripes', 'p'], cup: ['a cup with dots', 'dots', 'p'], umbrella: ['an umbrella with dots', 'dots', 'p'], tiles: ['a floor of six-sided tiles', 'six', 'p'], roads: ['a road that splits into more roads', 'branch', 'p'] };
+const QXJ_PATTERN = { branch: 'Lines that branch', spiral: 'A spiral', stripes: 'Stripes', dots: 'Dots', six: 'Six-sided shapes' };
+const QXJ_HUE = { g: 'green', y: 'yellow', r: 'red' }; const QXJ_SIZE = { b: 'big', s: 'small' }; const QXJ_EDGE = { s: 'a smooth edge', z: 'an edge with points' };
+const QXJ_POP = { leaf: ['leaves', 'leaf'], star: ['stars', 'star'], circle: ['circles', 'circle'], square: ['squares', 'square'] }; const QXJ_POPS = { c: 'Its color', s: 'Its size', h: 'Its shape' };
+const QXJ_WINGS = { o: 'orange', b: 'blue', p: 'purple', y: 'yellow' }; const QXJ_MARKS = { d: 'dots', r: 'rings', s: 'stripes', h: 'hearts' };
+// A border's tiles, one letter each, in pairs that go together; x is an empty place.
+export const QXJ_TILES = { a: ['leaf up', 'leaves up'], b: ['leaf down', 'leaves down'], c: ['big star', 'big stars'], d: ['small star', 'small stars'], e: ['sun', 'suns'], f: ['moon', 'moons'], g: ['square', 'squares'], h: ['circle', 'circles'] };
+const QXJ_PAIRS = ['ab', 'cd', 'ef', 'gh']; const QXJ_RULES = { one: 'ABABAB', two: 'AABAAB', tail: 'ABBABB' };
+const QXJ_BIG = { c: 'circle', s: 'square', t: 'triangle' }; const QXJ_LINE = { z: 'zigzag', w: 'wavy', s: 'straight' }; const QXJ_FILL = { d: 'lots of dots', r: 'short lines like rain', c: 'criss-cross lines' };
+export const QXJ_TOOLS = { stamp: 'a stamp', clay: 'clay', pencil: 'a pencil', brush: 'a wide brush and paint', card: 'cardboard and tape' };
+const QXJ_IDEAS = { fish: 'fish', bird: 'bird', sun: 'sun', flower: 'flower' }; const QXJ_STUFF = { clay: 'Clay', thread: 'Thread', paint: 'Paint', stone: 'Stone' };
+export const QXJ_CRAFT = { cave: 'hands on a cave wall', jar: 'a clay jar with black lines', basket: 'a basket of coiled grass', rug: 'a woven rug', quilt: 'a quilt', mural: 'a mural on a wall', necklace: 'a necklace of beads', puppet: 'a puppet' };
+// What hangs on a wall: each picture and the one idea it goes with.
+export const QXJ_THINGS = { rain1: 'a cloud with rain', rain2: 'an open umbrella', rain3: 'a puddle', rain4: 'rain boots', night1: 'a moon', night2: 'an owl', night3: 'a lamp', night4: 'a bed', sea1: 'a fish', sea2: 'a sailboat', sea3: 'a shell', sea4: 'a whale', yard1: 'a flower', yard2: 'a carrot', yard3: 'a watering can', yard4: 'a worm', snow1: 'a snowflake', snow2: 'a mitten', snow3: 'a snowman', snow4: 'a sled' };
+const QXJ_THEMES = { rain: 'A rainy day', night: 'Nighttime', sea: 'The sea', yard: 'A garden', snow: 'Winter' };
+export const QXJ_PLACES = { museum: 'a museum', show: 'an art show', folder: 'a portfolio' };
+const QXJ_LOOKS = { a: '', colors: 'with more colors', parts: 'with more details', page: 'that fills the page' }; const QXJ_GROWS = { house: 'house', fish: 'fish', tree: 'tree', cat: 'cat' };
+const QXJ_KINDS = ['wild', 'two', 'pop', 'half', 'wing', 'fly', 'band', 'slip', 'tile', 'plan', 'tool', 'made', 'craft', 'wall', 'thing', 'place', 'grow'];
+// One token read into its parts, or null where nothing would be drawn.
+export const qxjRead = (kind, p) => { const has = qtsaHas; const s = p[0] || ''; const one = p.length === 1; const ok = (f) => ({ kind, qxj: true, ...f });
+  if (kind === 'wild') return one && has(QXJ_WILD, s) ? ok({ t: s }) : null; if (kind === 'tool') return one && has(QXJ_TOOLS, s) ? ok({ t: s }) : null; if (kind === 'craft') return one && has(QXJ_CRAFT, s) ? ok({ t: s }) : null;
+  if (kind === 'thing') return one && has(QXJ_THINGS, s) ? ok({ t: s }) : null; if (kind === 'place') return one && has(QXJ_PLACES, s) ? ok({ t: s }) : null; if (kind === 'tile') return one && has(QXJ_TILES, s) ? ok({ t: s }) : null;
+  if (kind === 'two') return p.length === 2 && p.every((x) => /^[gyr][bs][sz]$/.test(x)) ? ok({ l: p[0], r: p[1] }) : null;
+  if (kind === 'pop') return p.length === 2 && has(QXJ_POP, s) && /^[csh][1-6]$/.test(p[1]) ? ok({ t: s, how: p[1][0], at: Number(p[1][1]) }) : null;
+  if (kind === 'half' || kind === 'wing' || kind === 'fly') return one && /^[obpy][drsh]$/.test(s) ? ok({ hue: s[0], mark: s[1] }) : null;
+  if (kind === 'band' || kind === 'slip') return one && /^[a-hx]{6}$/.test(s) && (s.match(/x/g) || []).length < 2 ? ok({ row: s }) : null;
+  if (kind === 'plan') return one && /^[cst][zws][drc]$/.test(s) ? ok({ big: s[0], line: s[1], fill: s[2] }) : null;
+  if (kind === 'made') return p.length === 2 && has(QXJ_IDEAS, s) && has(QXJ_STUFF, p[1]) ? ok({ t: s, stuff: p[1] }) : null;
+  if (kind === 'wall') return p.length === 3 && p.every((x) => has(QXJ_THINGS, x)) && new Set(p).size === 3 ? ok({ three: p }) : null;
+  if (kind === 'grow') return p.length === 2 && has(QXJ_GROWS, s) && has(QXJ_LOOKS, p[1]) ? ok({ t: s, look: p[1] }) : null;
+  return null; };
+const qxjLeaf = (s) => `a ${QXJ_SIZE[s[1]]} ${QXJ_HUE[s[0]]} leaf with ${QXJ_EDGE[s[2]]}`; const qxjList = (xs) => `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+// One picture said in words, for a screen reader and for a choice read aloud.
+export const qxjName = (f) => ({ wild: () => QXJ_WILD[f.t][0], tool: () => QXJ_TOOLS[f.t], craft: () => QXJ_CRAFT[f.t], thing: () => QXJ_THINGS[f.t], place: () => QXJ_PLACES[f.t], tile: () => `a ${QXJ_TILES[f.t][0]}`, two: () => `${qxjLeaf(f.l)} and ${qxjLeaf(f.r)}`,
+  pop: () => { const many = QXJ_POP[f.t][0]; return f.how === 'c' ? `five green ${many} and one red one` : f.how === 's' ? `five small ${many} and one big one` : `five ${many} and one ${f.t === 'square' ? 'circle' : 'square'}`; },
+  half: () => `half a butterfly, its wing ${QXJ_WINGS[f.hue]} with ${QXJ_MARKS[f.mark]}`, wing: () => `a wing that is ${QXJ_WINGS[f.hue]} with ${QXJ_MARKS[f.mark]}`, fly: () => `a butterfly, both wings ${QXJ_WINGS[f.hue]} with ${QXJ_MARKS[f.mark]}`,
+  band: () => `a border, ${[...f.row].map((c) => (c === 'x' ? 'an empty place' : QXJ_TILES[c][0])).join(', ')}`, slip: () => `six tiles, ${[...f.row].map((c, i) => `${i + 1} ${c === 'x' ? 'empty' : QXJ_TILES[c][0]}`).join(', ')}`,
+  plan: () => `a picture with a big ${QXJ_BIG[f.big]}, a ${QXJ_LINE[f.line]} line and ${QXJ_FILL[f.fill]}`, made: () => `a ${QXJ_IDEAS[f.t]} made of ${QXJ_STUFF[f.stuff].toLowerCase()}`, wall: () => qxjList(f.three.map((x) => QXJ_THINGS[x])),
+  grow: () => `a drawing of a ${QXJ_GROWS[f.t]}${QXJ_LOOKS[f.look] ? ` ${QXJ_LOOKS[f.look]}` : ''}` }[f.kind]());
+// The words a lesson's line names each picture by, for the scripts test.
+const QXJ_HEARD = { leaf: 'leaf', tree: 'tree|branches', shell: 'shell', melon: 'watermelon', comb: 'comb', roads: 'road', tiles: 'tiles', crawler: 'caterpillar', card: 'cardboard', brush: 'brush', cave: 'cave', show: 'art show', folder: 'portfolio' };
+export const qxjHeard = (f) => ({ wild: () => [QXJ_HEARD[f.t] || f.t], tool: () => [QXJ_HEARD[f.t] || f.t], craft: () => [f.t === 'rug' ? 'rug|wool' : f.t === 'mural' ? 'mural|on a wall' : QXJ_HEARD[f.t] || f.t], thing: () => [QXJ_THINGS[f.t].split(' ').pop()], place: () => [QXJ_HEARD[f.t] || f.t], tile: () => [QXJ_TILES[f.t][0].split(' ')[0]],
+  two: () => ['leaves'], pop: () => [QXJ_POP[f.t].join('|')], half: () => ['butterfly'], wing: () => ['wing'], fly: () => ['butterfly'], band: () => ['border|rule'], slip: () => ['tile'], plan: () => ['picture', QXJ_BIG[f.big], QXJ_LINE[f.line]], made: () => [QXJ_IDEAS[f.t], f.stuff], wall: () => f.three.map((x) => QXJ_THINGS[x].replace(/^a cloud with rain$/, 'cloud').split(' ').pop()), grow: () => [f.t === 'tree' ? 'trees?' : f.t] }[f.kind]());
+
+const qxjWord = (rng, answer, wrongs, o) => qtsaAsk(rng, { ...o, answer, wrong: wrongs.map(([c, why]) => [c, c, why]) });
+const qxjTile = (rng, answer, wrongs, o) => qtsaAsk(rng, { ...o, answer: qtsaT(answer), wrong: wrongs.map(([t, why]) => [qtsaT(t), qtsaCap(qtsaName(t)), why]) });
+const qxjSee = (show, size) => ({ kind: 'studio', show, ...(size ? { size } : null) });
+
+// Lines on a leaf. What repeats in this picture, whoever made it.
+const QXJ_NOT = { branch: 'Lines that branch split into more lines. Nothing here splits.', spiral: 'A spiral starts in the middle and goes around and around.', stripes: 'Stripes are bands of color, one after another.', dots: 'Dots are small round spots.', six: 'Six-sided shapes fit together with no gaps, like tiles.' };
+function qxjPatternIn(rng) { const t = pick(rng, Object.keys(QXJ_WILD)); const [name, p] = QXJ_WILD[t]; const off = qtsaSome(rng, Object.keys(QXJ_PATTERN).filter((x) => x !== p), 2);
+  return qxjWord(rng, QXJ_PATTERN[p], off.map((x) => [QXJ_PATTERN[x], QXJ_NOT[x]]), { prompt: 'What pattern do you see in this picture?', see: qxjSee(`wild.${t}`, 150), key: `qxj pattern ${t}`, explain: `This is ${name}. ${QXJ_NOT[p].replace(' Nothing here splits.', '')}` }); }
+// The same pattern in a thing that nature made and a thing that people made.
+function qxjMadeLikeIt(rng) { const from = pick(rng, Object.keys(QXJ_WILD).filter((t) => QXJ_WILD[t][2] === 'n')); const p = QXJ_WILD[from][1]; const people = shuffle(rng, Object.keys(QXJ_WILD).filter((t) => QXJ_WILD[t][2] === 'p')); const right = people.find((t) => QXJ_WILD[t][1] === p);
+  const off = people.filter((t) => QXJ_WILD[t][1] !== p).filter((t, i, a) => a.findIndex((x) => QXJ_WILD[x][1] === QXJ_WILD[t][1]) === i).slice(0, 2); const has = { branch: 'lines that branch', spiral: 'a spiral', stripes: 'stripes', dots: 'dots', six: 'six-sided shapes' };
+  return qxjTile(rng, `wild.${right}`, off.map((t) => [`wild.${t}`, `This one has ${has[QXJ_WILD[t][1]]}. Look at the first picture again, and see what repeats there.`]), { story: 'Nature made this.', prompt: 'Which thing that people made has the same pattern?', see: qxjSee(`wild.${from}`, 120), key: `qxj like ${from} ${right}`, explain: `${qtsaCap(QXJ_WILD[from][0])} and ${QXJ_WILD[right][0]} both have ${has[p]}.` }); }
+// Emphasis: one of six is not like the rest, by its color, its size or its shape alone.
+function qxjStandsOut(rng) { const t = pick(rng, Object.keys(QXJ_POP)); const how = pick(rng, ['c', 's', 'h']); const at = randInt(rng, 1, 6); const [many] = QXJ_POP[t]; const other = t === 'square' ? 'circle' : 'square';
+  const why = { c: 'All six are the same color here.', s: how === 'h' ? 'All six are about the same size here.' : 'All six are the same size here.', h: 'All six are the same shape here.' }; const is = { c: `One is red, and the other ${many} are green.`, s: `One is big, and the other ${many} are small.`, h: `One is a ${other}, and the others are ${many}.` };
+  return qxjWord(rng, QXJ_POPS[how], ['c', 's', 'h'].filter((x) => x !== how).map((x) => [QXJ_POPS[x], why[x]]), { story: 'One of these stands out.', prompt: 'What makes it stand out?', see: qxjSee(`pop.${t}.${how}${at}`, 170), key: `qxj pop ${t} ${how} ${at}`, explain: `${is[how]} Artists call that emphasis.` }); }
+// Two leaves that differ in one way, or are alike in one way.
+function qxjTwoLeaves(rng) { const same = rng() < 0.5; const way = pick(rng, [0, 1, 2]); const L = [pick(rng, ['g', 'y', 'r']), pick(rng, ['b', 's']), pick(rng, ['s', 'z'])]; const flip = [pick(rng, ['g', 'y', 'r'].filter((x) => x !== L[0])), L[1] === 'b' ? 's' : 'b', L[2] === 's' ? 'z' : 's'];
+  const R = L.map((x, i) => ((i === way) !== same ? flip[i] : x)); const names = ['The color', 'The size', 'The edge']; const tell = (i, a, b) => [`One is ${QXJ_HUE[a]} and one is ${QXJ_HUE[b]}.`, 'One is big and one is small.', 'One has a smooth edge and one has points.'][i]; const both = (i, a) => [`Both leaves are ${QXJ_HUE[a]}.`, `Both leaves are ${QXJ_SIZE[a]}.`, `Both leaves have ${QXJ_EDGE[a]}.`][i];
+  return qxjWord(rng, names[way], [0, 1, 2].filter((i) => i !== way).map((i) => [names[i], same ? tell(i, L[i], R[i]) : both(i, L[i])]), { prompt: same ? 'What is the same about these two leaves?' : 'What is different about these two leaves?', see: qxjSee(`two.${L.join('')}.${R.join('')}`, 230), key: `qxj two ${same} ${L.join('')} ${R.join('')}`, explain: same ? both(way, L[way]) : tell(way, L[way], R[way]) }); }
+// A butterfly's other wing: one wrong wing has the color alone, the other the marks alone.
+function qxjOtherWing(rng) { const [h, h2] = qtsaSome(rng, Object.keys(QXJ_WINGS), 2); const [m, m2] = qtsaSome(rng, Object.keys(QXJ_MARKS), 2);
+  return qxjTile(rng, `wing.${h}${m}`, [[`wing.${h}${m2}`, 'The color matches, and the marks do not. Look at what is painted on the first wing.'], [`wing.${h2}${m}`, 'The marks match, and the color does not. Both have to match.']], { prompt: 'Which wing goes on the other side to match?', see: qxjSee(`half.${h}${m}`, 130), key: `qxj wing ${h}${m}`, explain: 'Both wings have the same color and the same marks, so the two sides are balanced.' }); }
+
+// On purpose. A border's rule in words, all three rules made of the same two tiles.
+const qxjRow = (pair, rule) => [...QXJ_RULES[rule]].map((c) => pair[c === 'A' ? 0 : 1]).join(''); const qxjSay = (pair, rule) => { const [a, b] = [...pair].map((c) => QXJ_TILES[c]); return { one: `One ${a[0]}, then one ${b[0]}`, two: `Two ${a[1]}, then one ${b[0]}`, tail: `One ${a[0]}, then two ${b[1]}` }[rule]; };
+function qxjBorderRule(rng) { const base = pick(rng, QXJ_PAIRS); const pair = rng() < 0.5 ? base : [...base].reverse().join(''); const rule = pick(rng, Object.keys(QXJ_RULES));
+  return qxjWord(rng, qxjSay(pair, rule), Object.keys(QXJ_RULES).filter((r) => r !== rule).map((r) => [qxjSay(pair, r), 'Point to the tiles one at a time, and count how many come before the next kind.']), { prompt: 'What is the rule of this border?', see: qxjSee(`band.${qxjRow(pair, rule)}`), key: `qxj rule ${pair} ${rule}`, explain: `${qxjSay(pair, rule)}, and then it starts again.` }); }
+// The tile that is missing. The third choice is a tile of another border.
+function qxjMissing(rng) { const base = pick(rng, QXJ_PAIRS); const pair = rng() < 0.5 ? base : [...base].reverse().join(''); const rule = pick(rng, Object.keys(QXJ_RULES)); const row = qxjRow(pair, rule); const want = pick(rng, [...pair]); const at = pick(rng, [...row].map((c, i) => (c === want && i > 1 ? i : -1)).filter((i) => i > 0));
+  const other = [...pair].find((c) => c !== want); const far = pick(rng, [...QXJ_PAIRS.filter((x) => x !== base).join('')]);
+  return qxjTile(rng, `tile.${want}`, [[`tile.${other}`, 'Say the rule out loud from the start, and stop at the empty place.'], [`tile.${far}`, 'No tile like this is in the border, so the rule never says it.']], { story: 'One tile is missing.', prompt: 'Which tile goes in the empty place?', see: qxjSee(`band.${row.slice(0, at)}x${row.slice(at + 1)}`), key: `qxj gap ${row} ${at}`, explain: `The rule is ${qxjSay(pair, rule).toLowerCase()}.` }); }
+// The one tile that breaks the rule. The rule is said, so exactly one tile is wrong.
+function qxjBroken(rng) { const base = pick(rng, QXJ_PAIRS); const pair = rng() < 0.5 ? base : [...base].reverse().join(''); const rule = pick(rng, Object.keys(QXJ_RULES)); const row = qxjRow(pair, rule); const at = randInt(rng, 1, 5); const bad = [...pair].find((c) => c !== row[at]); const off = qtsaSome(rng, [1, 2, 3, 4, 5].filter((i) => i !== at), 2);
+  return qxjWord(rng, `Tile ${at + 1}`, off.map((i) => [`Tile ${i + 1}`, `The rule says a ${QXJ_TILES[row[i]][0]} goes there, and that is what you see.`]), { story: `The rule is ${qxjSay(pair, rule).toLowerCase()}.`, prompt: 'Which tile breaks the rule?', see: qxjSee(`slip.${row.slice(0, at)}${bad}${row.slice(at + 1)}`), key: `qxj slip ${row} ${at}`, explain: `The rule says a ${QXJ_TILES[row[at]][0]} goes there, and this tile is a ${QXJ_TILES[bad][0]}.` }); }
+// A plan heard, and the one picture that followed all three parts of it.
+function qxjPlan(rng) { const p = [pick(rng, Object.keys(QXJ_BIG)), pick(rng, Object.keys(QXJ_LINE)), pick(rng, Object.keys(QXJ_FILL))]; const sets = [QXJ_BIG, QXJ_LINE, QXJ_FILL]; const why = ['The big shape is not the one in the plan.', 'The line is not the one in the plan.', 'The big shape and the line are right. Look at the little marks.'];
+  const off = qtsaSome(rng, [0, 1, 2], 2).map((i) => { const q = [...p]; q[i] = pick(rng, Object.keys(sets[i]).filter((x) => x !== p[i])); return [`plan.${q.join('')}`, why[i]]; });
+  return qxjTile(rng, `plan.${p.join('')}`, off, { story: `Jemima's plan is a big ${QXJ_BIG[p[0]]}, a ${QXJ_LINE[p[1]]} line and ${QXJ_FILL[p[2]]}.`, prompt: 'Which picture follows her plan?', key: `qxj plan ${p.join('')}`, explain: 'Check the shape, then the line, then the little marks. All three have to match.' }); }
+// The right tool for a job, and what each other tool would do with it.
+export const QXJ_JOBS = [['stamp', 'Lazlo wants the very same flower on every one of his cards.'], ['stamp', 'Jemima wants a row of ten hearts that all look just alike.'], ['stamp', 'Lazlo wants to print the same star again and again.'], ['clay', 'Jemima wants to pinch and squeeze a small bowl into shape.'], ['clay', 'Lazlo wants to roll a round, solid bear between his hands.'], ['clay', 'Jemima wants to press her thumb in and leave a dent.'],
+  ['pencil', 'Lazlo wants thin whiskers on a tiny mouse.'], ['pencil', 'Jemima wants to draw one long, thin hair.'], ['pencil', 'Lazlo wants to draw the thin threads of a spider web.'], ['brush', 'Jemima wants to fill a huge paper with blue sky.'], ['brush', 'Lazlo wants to color a whole wall orange.'], ['brush', 'Jemima wants a wide, wet stripe of green.'],
+  ['card', 'Lazlo wants to cut flat pieces and build a tall tower.'], ['card', 'Jemima wants to fold flat, stiff walls for a castle.'], ['card', 'Lazlo wants to cut out flat wings and stick them on a rocket.']];
+const QXJ_DOES = { stamp: 'A stamp prints one small shape, the same way each time.', clay: 'Clay is soft and thick, for pinching and squeezing.', pencil: 'A pencil makes thin lines on paper.', brush: 'A wide brush covers a lot of space with wet paint.', card: 'Cardboard is flat and stiff, for cutting, folding and taping.' };
+function qxjTool(rng) { const [t, story] = pick(rng, QXJ_JOBS); const off = qtsaSome(rng, Object.keys(QXJ_TOOLS).filter((x) => x !== t), 2); return qxjTile(rng, `tool.${t}`, off.map((x) => [`tool.${x}`, QXJ_DOES[x]]), { story, prompt: `Which tool should ${story.split(' ')[0]} use?`, key: `qxj tool ${story}`, explain: QXJ_DOES[t] }); }
+
+// Everybody makes art. The same idea in another material: one wrong tile keeps the material, the other keeps neither.
+function qxjSameIdea(rng) { const [t, t2, t3] = qtsaSome(rng, Object.keys(QXJ_IDEAS), 3); const [m, m2, m3] = qtsaSome(rng, Object.keys(QXJ_STUFF), 3);
+  return qxjTile(rng, `made.${t}.${m2}`, [[`made.${t2}.${m}`, `This is ${QXJ_STUFF[m].toLowerCase()} again, and its idea is a ${t2}. The idea has to stay the same.`], [`made.${t3}.${rng() < 0.5 ? m2 : m3}`, `Its idea is a ${t3}. Look at what the first one shows.`]], { prompt: 'Which one shows the same idea in another material?', see: qxjSee(`made.${t}.${m}`, 120), key: `qxj idea ${t} ${m} ${m2}`, explain: `Both show a ${t}. One is ${QXJ_STUFF[m].toLowerCase()}, and one is ${QXJ_STUFF[m2].toLowerCase()}.` }); }
+const QXJ_TELLS = { clay: 'Clay is thick, with dents from fingers.', thread: 'Thread leaves little stitches on cloth.', paint: 'Paint shows the stripes a brush leaves.', stone: 'Stone is gray, with little chips gone from the edge.' };
+function qxjMadeOf(rng) { const t = pick(rng, Object.keys(QXJ_IDEAS)); const m = pick(rng, Object.keys(QXJ_STUFF)); const off = qtsaSome(rng, Object.keys(QXJ_STUFF).filter((x) => x !== m), 2); return qxjWord(rng, QXJ_STUFF[m], off.map((x) => [QXJ_STUFF[x], QXJ_TELLS[x]]), { prompt: `What is this ${t} made of?`, see: qxjSee(`made.${t}.${m}`, 150), key: `qxj stuff ${t} ${m}`, explain: QXJ_TELLS[m] }); }
+// What art is for, asked from the thing and from the job.
+export const QXJ_FOR = { quilt: 'To cover somebody in bed', jar: 'To hold water', basket: 'To carry things', rug: 'To cover the floor', mural: 'To tell about a town', necklace: 'To wear', puppet: 'To act out a story' };
+const QXJ_DOING = { quilt: 'covers somebody in bed', jar: 'holds water', basket: 'carries things', rug: 'covers the floor', mural: 'tells about a town', necklace: 'is for wearing', puppet: 'acts out a story' };
+const QXJ_FOR_CLASH = { quilt: ['rug'], rug: ['quilt'], jar: ['basket'], basket: ['jar'], mural: ['puppet'], puppet: ['mural'], necklace: [] };
+function qxjWhatFor(rng) { const t = pick(rng, Object.keys(QXJ_FOR)); const back = rng() < 0.5; const off = shuffle(rng, Object.keys(QXJ_FOR).filter((x) => x !== t && !QXJ_FOR_CLASH[t].includes(x))).filter((x, i, a) => !a.slice(0, i).some((y) => QXJ_FOR_CLASH[x].includes(y))).slice(0, 2); const say = (x) => QXJ_CRAFT[x].replace(/ (?:of|with|on) .*$/, '').replace(/^a clay/, 'a'); const job = `${qtsaCap(say(t))} ${QXJ_DOING[t]}. Art can have a job.`;
+  return back ? qxjTile(rng, `craft.${t}`, off.map((x) => [`craft.${x}`, `${qtsaCap(say(x))} ${QXJ_DOING[x]}.`]), { prompt: `Which art ${QXJ_DOING[t]}?`, key: `qxj job ${t}`, explain: job })
+    : qxjWord(rng, QXJ_FOR[t], off.map((x) => [QXJ_FOR[x], `That is what ${say(x)} is for.`]), { prompt: `What is ${say(t)} for?`, see: qxjSee(`craft.${t}`, 150), key: `qxj for ${t}`, explain: job }); }
+// Who made it: a clue the lesson told, true of one of the three things and false of the other two.
+export const QXJ_CLUES = [['cave', 'People made this in South America, thousands of years ago.'], ['cave', 'They put color all around their own hands.'], ['jar', 'Pueblo potters coiled long ropes of clay to make this.'], ['jar', 'The black lines were painted with a brush made from the yucca plant.'], ['basket', 'Gullah families coil grass and sew it to make this.'], ['basket', 'One maker started at five, at her great-grandmother\'s side.'],
+  ['rug', 'A Diné weaver spins wool into yarn to make this.'], ['rug', 'Somebody weaves this on a loom.'], ['quilt', 'Elizabeth Salter Smith made one like this from scraps of old cloth.'], ['quilt', 'Somebody sewed squares and triangles together to make this.'], ['mural', 'One town in North Carolina has a new one of these.'], ['mural', 'It is a painting as big as a wall.']];
+const QXJ_FROM = { cave: 'These hands are color on a cave wall.', jar: 'This jar is made of clay.', basket: 'This basket is made of coiled grass.', rug: 'This rug is woven from wool.', quilt: 'This quilt is made of pieces of cloth.', mural: 'This mural is paint on the outside of a building.' };
+function qxjWhoMade(rng) { const [t, story] = pick(rng, QXJ_CLUES); const off = qtsaSome(rng, Object.keys(QXJ_FROM).filter((x) => x !== t && !(t === 'mural' && x === 'cave') && !(t === 'cave' && x === 'mural')), 2); return qxjTile(rng, `craft.${t}`, off.map((x) => [`craft.${x}`, `${QXJ_FROM[x]} That is not what the clue says.`]), { story, prompt: 'Which art is it?', key: `qxj clue ${story}`, explain: QXJ_FROM[t] }); }
+// Which subject is helping the artist.
+export const QXJ_SUBJECT = [['Math', 'Lazlo counts the triangles in his quilt.'], ['Math', 'Jemima measures the wall before she paints it.'], ['Math', 'Lazlo counts how many beads his necklace needs.'], ['Math', 'Jemima cuts a square into two equal parts.'], ['Science', 'Jemima boils plants with her grandma to see what color comes out.'], ['Science', 'Lazlo tests which glue dries hard and which stays soft.'], ['Science', 'Jemima watches wet clay to see how the sun changes it.'], ['Science', 'Lazlo looks at a real leaf up close to see how it is built.'],
+  ['History', 'Jemima finds out who helped her town long ago, so she can paint them.'], ['History', 'Lazlo asks what people wore a hundred years ago, so he can draw it.'], ['History', 'Jemima learns how a jar was made long ago.'], ['History', 'Lazlo reads about the first school in his town for his mural.']];
+const QXJ_AIDS = { Math: 'Math is counting, measuring and shapes.', Science: 'Science is testing and watching to find out how things work.', History: 'History is finding out about people and times long ago.' };
+function qxjHelper(rng) { const [t, story] = pick(rng, QXJ_SUBJECT); return qxjWord(rng, t, Object.keys(QXJ_AIDS).filter((x) => x !== t).map((x) => [x, QXJ_AIDS[x]]), { story, prompt: 'Which subject is helping the art?', key: `qxj helps ${story}`, explain: QXJ_AIDS[t] }); }
+
+// A wall of pictures. The idea three pictures share, and the fourth that belongs.
+const qxjThree = (rng, th) => qtsaSome(rng, [1, 2, 3, 4], 4).map((n) => `${th}${n}`);
+function qxjShared(rng) { const th = pick(rng, Object.keys(QXJ_THEMES)); const three = qxjThree(rng, th).slice(0, 3); const off = qtsaSome(rng, Object.keys(QXJ_THEMES).filter((x) => x !== th && !/^(?:rain (?:yard|snow)|(?:yard|snow) rain)$/.test(`${th} ${x}`)), 2);   // rain falls on gardens and in winter too, so it is never offered against them
+  return qxjWord(rng, QXJ_THEMES[th], off.map((x) => [QXJ_THEMES[x], 'Try that idea on each picture. It has to fit all three.']), { prompt: 'What idea do these pictures share?', see: qxjSee(`wall.${three.join('.')}`), key: `qxj share ${[...three].sort().join(' ')}`, explain: `${qtsaCap(qxjList(three.map((x) => QXJ_THINGS[x])))} all fit that idea.` }); }
+function qxjBelongs(rng) { const th = pick(rng, Object.keys(QXJ_THEMES)); const four = qxjThree(rng, th); const off = qtsaSome(rng, Object.keys(QXJ_THEMES).filter((x) => x !== th), 2).map((x) => { const no = QXJ_FITS_TWO.filter(([, t2]) => t2 === th).map(([t]) => t); return pick(rng, [1, 2, 3, 4].map((n) => `${x}${n}`).filter((t) => !no.includes(t))); });
+  return qxjTile(rng, `thing.${four[3]}`, off.map((t) => [`thing.${t}`, `Say what the wall is about, and then ask if ${QXJ_THINGS[t]} fits.`]), { story: 'These three share an idea.', prompt: 'Which picture belongs on this wall too?', see: qxjSee(`wall.${four.slice(0, 3).join('.')}`), key: `qxj wall ${four[3]} ${four.slice(0, 3).sort().join(' ')}`, explain: `The idea is ${QXJ_THEMES[th].toLowerCase()}, and ${QXJ_THINGS[four[3]]} fits it.` }); }
+// A thing that could hang on a second wall as well, so it is never offered there as wrong: a worm comes up in the rain, a flower and a can need water.
+export const QXJ_FITS_TWO = [['yard4', 'rain'], ['yard1', 'rain'], ['yard3', 'rain'], ['rain4', 'yard'], ['rain1', 'yard'], ['rain3', 'yard'], ['rain4', 'snow'], ['rain1', 'sea'], ['rain3', 'sea'], ['sea1', 'rain'], ['night1', 'sea'], ['night1', 'snow'], ['night2', 'yard'], ['night2', 'snow'], ['night1', 'yard']];
+// What did the artist tell? What the picture shows, how it was made, or why.
+export const QXJ_TOLD = { shows: 'What it shows', how: 'How it was made', why: 'Why it was made that way' };
+export const QXJ_SAYS = [['shows', 'This is my dog in the tall grass'], ['shows', 'This is our bus on a snowy road'], ['shows', 'These are two whales under a boat'], ['shows', 'This is my aunt at her loom'], ['shows', 'This is a mouse asleep in a shoe'], ['how', 'I mixed yellow and blue, and I used a wide brush'], ['how', 'I tore the paper first, and then I glued it down'], ['how', 'I pressed a stamp in ink ten times'], ['how', 'I rolled the clay flat, and I cut it with string'], ['how', 'I drew it with a pencil, and I painted over it'],
+  ['why', 'I made him very big because he is my favorite'], ['why', 'I used gray because I felt sad that day'], ['why', 'I left the middle empty because I wanted it to feel quiet'], ['why', 'I put her in red because I want you to see her first'], ['why', 'I made it for my grandpa because he misses the sea']];
+const QXJ_TOLD_WHY = { shows: 'Those words would name what is in the picture.', how: 'Those words would tell what hands and tools did.', why: 'Those words would give the reason, often after because.' };
+function qxjTold(rng) { const [t, say] = pick(rng, QXJ_SAYS); const who = pick(rng, ['Jemima', 'Lazlo']); const right = { shows: 'The words name what is in the picture.', how: 'The words tell what hands and tools did.', why: 'The words give the reason.' };
+  return qxjWord(rng, QXJ_TOLD[t], Object.keys(QXJ_TOLD).filter((x) => x !== t).map((x) => [QXJ_TOLD[x], QXJ_TOLD_WHY[x]]), { story: `${say}, says ${who}.`, prompt: `What did ${who} tell about the picture?`, key: `qxj told ${say}`, explain: right[t] }); }
+// A museum, an art show or a portfolio, by what happens there.
+export const QXJ_WHERE = [['museum', 'It is a building that keeps art for a long time.'], ['museum', 'People who work there take care of very old art.'], ['museum', 'Lazlo goes there to see a jar that is hundreds of years old, and next year it will still be there.'], ['museum', 'The whole building is for keeping art safe and letting people look.'], ['show', 'Pictures hang there for a while, and then they come down.'], ['show', 'A big word for it is exhibition.'], ['show', 'The class hangs its pictures in the hall for one week.'], ['show', 'On Friday everybody comes to look, and on Monday the walls are empty again.'],
+  ['folder', 'Jemima keeps her own drawings in it.'], ['folder', 'You can carry it under your arm and look back through your art.'], ['folder', 'It is a folder of one person\'s art.'], ['folder', 'Lazlo opens it to pick which of his pictures to hang up.']];
+const QXJ_PLACE_IS = { museum: 'A museum is a building that keeps art for a long time.', show: 'An art show hangs for a while and then comes down.', folder: 'A portfolio is a folder where you keep your own art.' };
+function qxjWhere(rng) { const [t, story] = pick(rng, QXJ_WHERE); return qxjTile(rng, `place.${t}`, Object.keys(QXJ_PLACES).filter((x) => x !== t).map((x) => [`place.${x}`, QXJ_PLACE_IS[x]]), { story, prompt: 'What is it?', key: `qxj place ${story}`, explain: QXJ_PLACE_IS[t] }); }
+// Two pictures by one child: what the later one has that the first did not.
+export const QXJ_NEW = { colors: 'More colors', parts: 'More details', page: 'More of the page is used' };
+function qxjNew(rng) { const t = pick(rng, Object.keys(QXJ_GROWS)); const w = pick(rng, Object.keys(QXJ_NEW)); const why = { colors: 'Both drawings use just one color.', parts: 'Both drawings have the same parts.', page: 'Both drawings are the same size on the page.' }; const is = { colors: `The first ${t} has one color, and the later one has many.`, parts: `The later ${t} has small parts that the first one did not.`, page: `The first ${t} is tiny, and the later one fills the page.` };
+  return qxjWord(rng, QXJ_NEW[w], Object.keys(QXJ_NEW).filter((x) => x !== w).map((x) => [QXJ_NEW[x], why[x]]), { story: `Lazlo drew this ${t} first and this one later.`, prompt: 'What is new in the later one?', see: qxjSee(`grow.${t}.a+grow.${t}.${w}`, 250), key: `qxj new ${t} ${w}`, explain: is[w] }); }
 
 // Listening with my brain and body. What did he leave, where, and what color is it? Two children in one tale, each with a thing and a
 // place, so the first thing said, the last thing said and the picture alone are each right only sometimes. A color is said only when the question
@@ -46126,6 +46455,27 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [...choices]), answer, explain, visual: null, explainVisual: null };
   },
   // Art and music for kindergarten (pass QT, engineer SA): twenty-five banks, five a lesson, each worked out beside the lessons (the qtsa block).
+  // Grade 1's art (pass QX, engineer YJ): twenty banks, five a lesson, worked out beside the pictures' own reader, qxjRead.
+  'a1-pattern-in': (rng) => qxjPatternIn(rng),
+  'a1-made-like-it': (rng) => qxjMadeLikeIt(rng),
+  'a1-stands-out': (rng) => qxjStandsOut(rng),
+  'a1-two-leaves': (rng) => qxjTwoLeaves(rng),
+  'a1-other-wing': (rng) => qxjOtherWing(rng),
+  'a1-border-rule': (rng) => qxjBorderRule(rng),
+  'a1-missing-tile': (rng) => qxjMissing(rng),
+  'a1-broken-rule': (rng) => qxjBroken(rng),
+  'a1-follow-the-plan': (rng) => qxjPlan(rng),
+  'a1-right-tool': (rng) => qxjTool(rng),
+  'a1-same-idea': (rng) => qxjSameIdea(rng),
+  'a1-made-of': (rng) => qxjMadeOf(rng),
+  'a1-what-for': (rng) => qxjWhatFor(rng),
+  'a1-who-made-it': (rng) => qxjWhoMade(rng),
+  'a1-who-helps': (rng) => qxjHelper(rng),
+  'a1-shared-idea': (rng) => qxjShared(rng),
+  'a1-belongs-on-wall': (rng) => qxjBelongs(rng),
+  'a1-artist-says': (rng) => qxjTold(rng),
+  'a1-where-art-goes': (rng) => qxjWhere(rng),
+  'a1-what-is-new': (rng) => qxjNew(rng),
   'ak-tap-line': (rng) => qtsaTapLine(rng),
   'ak-line-in-thing': (rng) => qtsaEdge(rng),
   'ak-shape-or-form': (rng) => qtsaForm(rng),
@@ -104778,6 +105128,7 @@ export const COURSE_GAMES = {
   'civics-k': ['sort-size'],
   'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
+  'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
   'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
   'civics-2': ['jump-differences'],
   'music-1': ['maze-big'],

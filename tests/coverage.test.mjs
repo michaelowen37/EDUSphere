@@ -327,7 +327,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'tea-teks-economics-2022.txt': '6d13ee8005af623db3e852515411effd61b7076570d472ac0c05086c0c773627',
     'tea-teks-elar-english-i-iv-2017.txt': '3a041694cfa5ad293d5eac82d0ab8b49df1488b595b1b2dbd29515c765f9ab9f',
     'tea-teks-elar-k-8-2017.txt': '0356404288dedc4c26d1a9f9f09b2596cbd881f138580b8434fced192cd3a259',
-    'tea-teks-fine-arts-2013.txt': '95e05d4c45c6c196e780ccc413c6d3f67d19495abbd9bcb794c369ecbdc93268',
+    'tea-teks-fine-arts-2013.txt': '659099f6058887230bb702d49331967464a1145cd65e96fc53b5eab88275cf10',
     'tea-teks-health-grade-1-2020.txt': 'ff18a147ee67f86fca3ec9240a138a5bae0574ee1034287cc1d38bbb5b60ca3a',
     'tea-teks-health-grade-4-2020.txt': '49c5675853e824afdad8a4712a1e8fe0c53d660860c52f0ccbfd230b87b1e8df',
     'tea-teks-health-k-3-6-health-i-2020.txt': '012c2489c4ba0f7881aba08a220063b36e6f8d606c767bc052fc58dd79859cdb',
@@ -646,7 +646,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // (§110.58, Communication Applications, prints no edition in its title: 2011 is the year TEA last amended it, never an "Adopted 2011".)
   const NEWEST = new Map([...year(2017, 110, [2, 3, 4, 5, 6, 7, 22, 23, 24, 36, 37, 38, 39]), ...year(2011, 110, [58]), ...year(2012, 111, [2, 3, 4, 5, 6, 7, 26, 27, 28, 39, 40, 41, 42]),
     ...year(2021, 112, [2, 3, 4, 5, 6, 7, 26, 27, 28, 49]), ...year(2020, 112, [42, 43, 45]), ...year(2026, 113, [1, 2, 3, 4, 5, 6, 21, 22, 23, 24, 25, 26, 27, 28, 32]), ...year(2022, 113, [31]),
-    ...year(2020, 115, [12, 13, 15, 16, 26, 38]), ...year(2020, 116, [13]), ...year(2013, 117, [102, 103, 106, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 2, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
+    ...year(2020, 115, [12, 13, 15, 16, 26, 38]), ...year(2020, 116, [13]), ...year(2013, 117, [102, 103, 105, 106, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 2, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
   // The sections the plans cited before, and what stands in their place, so the failure says where to look.
   const MOVED = { 113.11: 113.1, 113.12: 113.2, 113.13: 113.3, 113.14: 113.4, 113.15: 113.5, 113.16: 113.6, 113.18: 113.21, 113.19: 113.22, '113.20': 113.23, 113.41: 113.24, 113.42: 113.27, 113.43: 113.28, 113.44: 113.25, 113.45: 113.32, 113.49: 113.26, 127.788: 127.672 };
   const SUBJECT_YEAR = { Math: '2012', Reading: '2017', Writing: '2017', Science: '2021' };

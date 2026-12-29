@@ -4713,6 +4713,30 @@ export const CURRICULUM = [
     ],
   },
   {
+    // Grade 1's art (pass QX, engineer YJ), listed whole from docs/standards.
+    grade: '1', subject: 'Art', status: 'ready',
+    source: 'Texas Essential Knowledge and Skills, Fine Arts, Art, Grade 1 (19 TAC §117.105, Adopted 2013); National Core Arts Standards (2014), the national framework, shown in the Common Core column.',
+    standards: [
+      { framework: 'TEKS', code: '117.105(b)(1)(A)', text: 'Identify similarities, differences, and variations among subjects in the environment using the senses.', moduleIds: ['look-and-find'] },
+      { framework: 'TEKS', code: '117.105(b)(1)(B)', text: 'Identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including emphasis, repetition/pattern, and balance, in nature and human-made environments.', moduleIds: ['look-and-find'] },
+      { framework: 'TEKS', code: '117.105(b)(2)(A)', text: 'Invent images that combine a variety of lines, shapes, colors, textures, and forms.', moduleIds: ['make-a-design'] },
+      { framework: 'TEKS', code: '117.105(b)(2)(B)', text: 'Place components in orderly arrangements to create designs.', moduleIds: ['make-a-design'] },
+      { framework: 'TEKS', code: '117.105(b)(2)(C)', text: 'Increase manipulative skills necessary for using a variety of materials to produce drawings, paintings, prints, constructions, and sculptures, including modeled forms.', moduleIds: ['make-a-design'] },
+      { framework: 'TEKS', code: '117.105(b)(3)(A)', text: 'Identify simple ideas expressed in artworks through different media.', moduleIds: ['art-everywhere'] },
+      { framework: 'TEKS', code: '117.105(b)(3)(B)', text: 'Demonstrate an understanding that art is created globally by all people throughout time.', moduleIds: ['art-everywhere'] },
+      { framework: 'TEKS', code: '117.105(b)(3)(C)', text: 'Discuss the use of art in everyday life.', moduleIds: ['art-everywhere'] },
+      { framework: 'TEKS', code: '117.105(b)(3)(D)', text: 'Relate visual art concepts to other disciplines.', moduleIds: ['art-everywhere'] },
+      { framework: 'TEKS', code: '117.105(b)(4)(A)', text: 'Explain ideas about personal artworks.', moduleIds: ['my-art-show'] },
+      { framework: 'TEKS', code: '117.105(b)(4)(B)', text: 'Identify ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers.', moduleIds: ['my-art-show'] },
+      { framework: 'TEKS', code: '117.105(b)(4)(C)', text: 'Compile collections of artwork such as physical artwork, electronic images, sketchbooks, or portfolios for the purposes of self-evaluations or exhibitions.', moduleIds: ['my-art-show'] },
+      { framework: 'CCSS', code: 'NCAS VA:Re7.1.1a', text: 'Select and describe works of art that illustrate daily life experiences of one\'s self and others.', moduleIds: ['look-and-find'] },
+      { framework: 'CCSS', code: 'NCAS VA:Cr2.1.1a', text: 'Explore uses of materials and tools to create works of art or design.', moduleIds: ['make-a-design'] },
+      { framework: 'CCSS', code: 'NCAS VA:Re7.2.1a', text: 'Compare images that represent the same subject.', moduleIds: ['art-everywhere'] },
+      { framework: 'CCSS', code: 'NCAS VA:Cn11.1.1a', text: 'Understand that people from different places and times have made art for a variety of reasons.', moduleIds: ['art-everywhere'] },
+      { framework: 'CCSS', code: 'NCAS VA:Pr6.1.1a', text: 'Identify the roles and responsibilities of people who work in and visit museums and other art venues.', moduleIds: ['my-art-show'] },
+    ],
+  },
+  {
     grade: '1', subject: 'Music', status: 'planned',
     // The map prints the source, so how it was read stays here (pass MS, round one's screen check): read in full in pass KX; the
     // expectations no lesson teaches are earmark E11 in docs/EARMARKS.md.

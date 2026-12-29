@@ -21680,6 +21680,9 @@ export const COLOR_PAGES = {
   // Moving every day's coloring page (pass QS, engineer H2): things to move with. No people.
   'moving-every-day': ['D469', 'A big striped ball, a jump rope with two handles in a loop on the grass, a small bicycle with a bell and a helmet hanging on it, and a climbing frame with five bars beside a tree'],
   // Kindergarten social studies (pass QT, engineer CD): George Washington and Columbus have lessons of their own, each with its page.
+  // Four people who made a way (pass QX, engineer YE): the kitchen on wheels, and Bessie Coleman's plane.
+  'a-wagon-that-cooks': ['D645', 'A covered wagon on the open plain with a box of drawers on the back, a cook with an apron stirring a big pot over a small fire, two cattle grazing and round hills behind'],
+  'she-flew': ['D646', 'A small plane with two wings, one above the other, flying a loop over a field, a pilot in a cap waving from the open seat, puffy clouds, two birds and a row of trees below'],
   'homes-from-the-land': ['D637', 'A longhouse covered with sheets of tree bark at the edge of a forest, with three children playing in front, a dog, a stack of firewood and tall trees behind'],
   // Coloring pages of the three lessons on the Pilgrims (pass QX, engineer YC). No people.
   'the-pilgrims-sail': ['D641', 'A small wooden ship with three masts and big square sails on rolling waves, two seagulls above it, a big fish in the water in front and puffy clouds in the sky'],

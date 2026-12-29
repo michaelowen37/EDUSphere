@@ -563,7 +563,7 @@ const nestedRowProblems = (line) => { const show = line.show; const said = Strin
     if (!show.stack) out.push('a row in a side-by-side pair');
     const items = Array.isArray(h.items) ? h.items : [];
     if (!(items.length >= 2 && items.length <= 3 && items.every((x) => x && ['pic', 'shape', 'icon', 'item'].includes(x.kind)))) out.push('a row the screen cannot draw whole');   // a shape item since pass NK
-    for (const x of items) if (x && (x.kind === 'icon' ? !said.includes(String(x.name).split('~')[0]) : x.kind === 'pic' && PICTURE_NAMES.pic.unnamed(x, said).length > 0)) out.push(`a ${x.name} it never names`); }
+    for (const x of items) if (x && (x.kind === 'icon' ? PICTURE_NAMES.icon.unnamed(x, said).length > 0 : x.kind === 'pic' && PICTURE_NAMES.pic.unnamed(x, said).length > 0)) out.push(`a ${x.name} it never names`); }
   return out; };
 { const real = []; let rows = 0;
   for (const mod of L.MODULES) { const ex = mod.lesson && mod.lesson.example; const lines = [...((mod.lesson && mod.lesson.script) || []), ...(ex ? [{ say: ex.caption || '', show: ex }] : [])];

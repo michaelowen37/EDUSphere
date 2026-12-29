@@ -4,6 +4,16 @@ Mikey, pass NC (2026-11-08): "I also want you to continuously improve over time.
 
 Once a week, as the passes go, a pass researches what is new in Claude's documentation and engineering posts, testing and verification techniques, agent workflows, mathematics and quantum algorithms where a practical takeaway exists, and learning science for the app's own scheduling and mastery rules. Each sweep is an entry below, newest first, headed by its date and its pass: what it found, each with the page it read, and what the pass tried or changed because of it, or why nothing. The docs sync test fails a DECISIONS entry dated more than seven days after the newest sweep (RULES-AUDIT section 9).
 
+## 2026-12-29 (pass QW, the fortnightly flow review)
+
+Run by an Opus 5.6 agent (FLW), since Mikey's model split of December 24 gives Opus every read but one accuracy read a pass. It read passes QS to QW's reports, the token counts of pass QV, check.sh's times and the join scripts on /tmp/g1/w3, and ran no test. Its report stands whole in the project's files (pass-g1/reports/flw.md); the review before it is pass OI's, December 15.
+
+What it found: a second right answer is the must that keeps coming back; pass QV's accuracy reads cost about 111,000 tokens a must and its second lesson reads about 68,000; the screen read is the cheapest a fault; joining took about a tenth of that pass's 17,414,172 tokens; and two browser steps, the tile edges and the drawn pictures' words, had outgrown their limits.
+
+Its ten changes, and what became of each: every choice against every row before the accuracy read (tools/two-answers.mjs), a reader's look at the habits a guesser uses, the two long steps cut in parts by theme, the rules test's groups run apart, and one join tool in the tree with its own test (tools/join-branches.mjs) are built in pass QW; the other four that need a rule or a tool wait as EARMARKS L76 to L79; and the tenth, a pre-K fold check only when pre-K changes, is not taken, since src/ui.jsx draws every grade and the whole run is Mikey's answer to Q158.
+
+What it would keep: the Fable accuracy read, the second read by fresh eyes, the cold sample, the rules read before the build, the screen read in both themes, and fixers who search for a fault's siblings. The next is due about January 12, 2027.
+
 ## 2026-12-23 (pass ON, the weekly research sweep)
 
 The weekly research sweep, on Fable 5.2 (agent RS, its second run: the first run's entry was lost with only a seven-point summary kept, and every source that summary named was found and read again here), window December 15 to 23, 2026, with pass ON's own question beside it (how three- to five-year-olds learn about pushes and pulls, weather and the seasons). How each page was read is said in its row: Anthropic's pages were downloaded as their own Markdown text (curl, the page's .md address) and read as text, not through a summary, unless the row says otherwise; "the fetch tool" means a small model's summary with short quotes, to be read again on the page before a record pins a figure. The agent's shell read Claude Code 2.1.356, its effort variable unset. The learning rows are older than the window, there because the pass's lessons ask for them; each is a reason for a design choice, never proof that a lesson works.

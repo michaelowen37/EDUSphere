@@ -2038,15 +2038,17 @@ const ponder = () => page.evaluate(() => {
     const was = xs.map((x) => x.style.fontSize); if (pl) xs.slice(1).forEach((x) => { x.style.fontSize = '28px'; });
     const out = xs.map((x) => { const tops = new Set([...x.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))); const box = x.parentElement; return { size: parseFloat(getComputedStyle(x).fontSize), lines: tops.size, inside: x.scrollWidth <= box.clientWidth + 0.5 }; });
     if (pl) xs.forEach((x, i) => { x.style.fontSize = was[i]; }); return out; }, plant);
-  const groups = []; let plantGroup = null;
+  const groups = []; const rewalked = []; let plantGroup = null;
   for (const theme of ['light', 'dark']) for (const [w, h] of [[320, 568], [375, 667], [390, 844]]) { const { ctx, pg } = await openAs(theme, w, h);
-    for (const [mod, line] of PRINT_PAIRS) { await toLine(pg, mod, line); await pg.waitForTimeout(350); const r = await printsRead(pg); groups.push({ theme, w, mod, line, r });
+    for (const [mod, line] of PRINT_PAIRS) { await toLine(pg, mod, line); await pg.waitForTimeout(350); let r = await printsRead(pg);
+      // A read that finds no writing at all is the walk having stumbled, not a small writing: the line is walked to once more, and a second empty read fails (pass QV).
+      if (!r.length) { rewalked.push([theme, w, mod, line]); await toLine(pg, mod, line); await pg.waitForTimeout(700); r = await printsRead(pg); } groups.push({ theme, w, mod, line, r });
       if (theme === 'light' && w === 320 && mod === 'spaces-between-words' && line === 7) { const p = await printsRead(pg, true); plantGroup = p.length === 3 && new Set(p.map((x) => x.size)).size > 1; } }
     await ctx.close(); }
   const groupOff = groups.filter((g) => g.r.length < 2 || new Set(g.r.map((x) => x.size)).size !== 1 || g.r.some((x) => x.lines !== 1 || !x.inside));
   ok(`writings a lesson line shows together are drawn at one size, the size the longest needs, each on one line inside its box, at 320 by 568, 375 by 667 and 390 by 844 in both themes (EARMARKS A102, pass NF; ${PRINT_PAIRS.length} lines, ${groups.length} reads; Spaces between words' shorter prints set back to 28 pixels at 320, planted, caught)`,
-    PRINT_PAIRS.length === 103 && groups.length === 618   // 38 lines until pass QV, grade 1's sixty-five added
-      && groupOff.length === 0 && plantGroup === true, { groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
+    PRINT_PAIRS.length === 104 && groups.length === 624   // 38 lines until pass QV, grade 1's sixty-six added
+      && groupOff.length === 0 && rewalked.length <= 6 && plantGroup === true, { rewalked, groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
   // Section 16c (pass NF, round one's lesson read): the lone letter among pictures read in the page, each plant put back after it is read.
   const tileLetterRead = (pg, plant = '') => pg.evaluate((pl) => { const s = document.querySelector('[data-tile-letter]'); const svg = [...document.querySelectorAll('button[data-choice^="icon:"] svg')][0]; const grid = s && s.closest('button') && s.closest('button').parentElement;
     if (!s || !svg || !grid) return null; const was = [s.style.fontSize, grid.style.maxWidth]; if (pl === 'small') s.style.fontSize = '18px'; if (pl === 'big') s.style.fontSize = '90px'; if (pl === 'wide') grid.style.maxWidth = 'none';

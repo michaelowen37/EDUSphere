@@ -7,7 +7,7 @@ QV: grade 1 math, reading, writing and speaking, 107 lessons
 - The accuracy read of all 107 lessons (Fable): 14 faults that had to be mended and 49 smaller ones, all mended. Then the code, source, screen, rules and story reads, a second read of every lesson after the mends, and a cold sample of fourteen lessons.
 - The rules are read before anything is built, and Opus reads them (Mikey, December 28). In this pass that read came after the lessons were built.
 - Q167 is answered: grade 1 tells history's hard parts "Gentle and true" (Mikey, December 28). It is about the next pass.
-- Tests: check.sh: CHECK_SH_QV.
+- Tests: check.sh: 45 of 53 steps passed in the whole run of December 29; the other eight were mended and each run again whole: seven passed, and the question screens failed one check, whose stale count and stumbling walk were mended and which then passed alone.
 
 Passes: QV
 

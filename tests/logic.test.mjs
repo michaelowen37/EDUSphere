@@ -43106,7 +43106,7 @@ const qvs4tFault = (g, q) => { const words = [q.story || '', q.prompt, ...q.choi
   // For the banks told in words: the first pattern that fits a question names what its right choice has to say.
   const KEY = {
     's1-predict-sun': [[/next day starts|looks east|woke up today|Where did it start/, 'time.morning'], [/climbing\. Where will|eats lunch|at lunch\?|half over/, 'time.midday'], [/day ends|looks west|Soon it will be night|tonight\?/, 'time.evening']],
-    'qwc-sky-soon': [[/leaving|after supper, and it is not there/, 'Next winter'], [/summer evenings/, 'Next summer'], [/moon/, 'In about a month'], [/sun|dark/, 'In about a day']],
+    'qwc-sky-soon': [[/Hunter/, 'Next winter'], [/summer evenings/, 'Next summer'], [/moon/, 'In about a month'], [/sun|dark/, 'In about a day']],
     's1-look-sun': [[/look thin tonight/, /little of its bright side/], [/What changed/, /How much of its bright side/], [/is shrinking/, /bright on the left/], [/is growing/, /bright on the right/], [/look right at the sun/, /hurt our eyes/], [/safe for him/, /spot on the floor/], [/seem to move/, /Earth is turning/], [/come up tomorrow/, /up in the east/]],
     's1-daylight': [[/spring\.|summer is on|In May/, /longer$/], [/It is fall|winter is on|In October/, /shorter$/], [/longest days|eight at night|outside after supper/, 'Summer'], [/longest nights|see stars|window~dark/, 'Winter']],
     'qwc-tree-now': [[/tree~(\w+)|tree in (\w+)\?|zz/, null], [/Buds on|first little leaves/, 'Spring'], [/full of big|warmest/, 'Summer'], [/yellow, orange|rakes up/, 'Fall'], [/shut tight|coldest/, 'Winter']],

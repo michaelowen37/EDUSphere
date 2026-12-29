@@ -98105,6 +98105,55 @@ export const WONDER = [
     closing: 'Who did something small for you this week? Tell them thank you, and watch their face.',
   },
   // End of pass QV (writer WH), Wonder questions.
+  // Pass QW (writer WQ3): two early Wonder questions for grade 1's music (music-1), the first about a try that is lost, the second
+  // about a feeling.
+  // read-a-rhythm and make-a-rhythm (music-1); a tune made up and lost, and what to do about it.
+  {
+    id: 'w-early-forgot-my-tune',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['music-1'],
+    answerMode: 'pick',
+    prompt: 'You made up a tune, and the next morning you cannot remember it. What could you do?',
+    options: ['Hum until it comes', 'Make a new one', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I drew my lost tune as dots, up and down. Technically, five of its seven notes came back that way.' },
+      { voice: 'An artist says', says: 'My tune was gone, so Mom let me paint how it felt. Bouncy yellow came out, and a new tune came too.' },
+      { voice: 'A grandparent of faith says', says: 'I sang my tune to my grandmother, and she kept it for me. I believe a song shared is a song kept.' },
+      { voice: 'A skeptic says', says: 'My lost tune came back while Grandpa and I washed dishes. I think it was the same one, but I could not check.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One evening I made up a tune on the back step, and I was proud of it. The next morning it was gone from my head. My dad sat down beside me with a sheet of paper. He asked me what I still knew about it. I knew that it started low and jumped up, so we drew a low dot and a high dot. I hummed from those two dots, and more of it came. We drew a dot for every note we found. Technically, we got back five notes of the seven. The last two were new, and I liked them fine. After that, I drew my tunes as dots on the same day I made them.' },
+      { voice: 'An artist', says: 'I made up a tune in the bath once, and by breakfast I had lost it. It felt like a small hole in my morning. My mom gave me my paints and said to paint how the tune had felt. I could not remember one note, but I remembered the feeling. It had been bouncy and bright, like a yellow ball going down the stairs. So I painted yellow loops across the whole page. While I painted, I started to hum, and a tune came out. It was not my old tune. It was a new one with the same bounce in it. I hung the painting by my bed, and I hummed to it every night that week.' },
+      { voice: 'A grandparent of faith', says: 'When I was small, I made up a little tune while I shelled peas with my grandmother. I sang it to her three times, because she asked me to. The next day I could not find it anywhere in my head. I felt that I had lost something that was mine. My grandmother went on stirring her pot, and soon she began to hum. It was my tune, every note of it. She had kept it for me without saying a word. I believe that a song we share is held by more than one heart. I gave thanks that night for my grandmother and for her good ears. I still hum that tune when I shell peas.' },
+      { voice: 'A skeptic', says: 'I made up a tune once while my grandpa and I walked to the store. By the next morning I could not hum it. I was mad at myself through breakfast. My grandpa said to leave it alone and help him wash the dishes. Halfway through the plates, a tune came into my head. I shouted that it was back. My grandpa asked how I knew that it was the same one. I had to say that I did not know. Nobody had kept the old tune, so there was nothing to check it against. I think it was mine, or very close to it. I hummed it to my grandpa twice, so that two of us had it.' },
+    ],
+    closing: 'Is there a song or a tune that you never want to forget? Who could help you keep it?',
+  },
+  // fast-and-slow and songs-people-share (music-1); a slow, soft song, and how the one who sings it feels.
+  {
+    id: 'w-early-does-a-lullaby-calm-the-singer',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['music-1'],
+    answerMode: 'pick',
+    prompt: 'A lullaby is slow and soft, and it helps a baby feel calm. Does it help the one who sings it, too?',
+    options: ['Yes, it does', 'Only the baby', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I hummed to my baby cousin while Dad kept count. Technically, I yawned on the fourth time, and she slept on the sixth.' },
+      { voice: 'An artist says', says: 'I sang my doll a slow song while Mom folded shirts. My shoulders came down, and the whole room felt soft and blue.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother sang to me in a storm, and her own hands stopped shaking. I believe a blessing warms the giver too.' },
+      { voice: 'A skeptic says', says: 'Mad at Grandpa, I tried a lullaby, and it came out fast and bumpy. I think I had to slow down first.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My baby cousin stayed with us one summer, and she would not nap. My dad let me try humming to her, and he said he would keep count. I hummed one slow tune over and over beside her crib. Dad made a mark on a paper each time I got to the end. On the fourth time through, I yawned a great big yawn. On the sixth time, my cousin was asleep. Technically, the song worked on me two times sooner than it worked on her. We tried it again on the next three days. I yawned first on every one of them. My dad said that I should hum myself to sleep, and sometimes I did.' },
+      { voice: 'An artist', says: 'I had a cloth doll, and one evening I sang her to sleep while my mom folded shirts beside me. I started out wiggly, because I did not want to go to bed myself. I sang slowly, since that is how a lullaby goes. After a while, I felt my shoulders come down from my ears. My hands went heavy and warm in my lap. The room seemed to change color, from a busy orange to a soft blue. I had only wanted my doll to feel sleepy. It turned out that the song did not know which of us it was for. My mom carried both of us to bed that night.' },
+      { voice: 'A grandparent of faith', says: 'One night a storm shook the windows of my grandmother\'s house, and I hid under the quilt. My grandmother sat on the edge of my bed and sang a slow old song. I saw that her hands were shaking a little, for she did not like thunder either. She kept on singing, and I held one of her hands. Before the song was over, her hand had gone still in mine. I asked her about it in the morning. She said that she could not sing me a blessing without hearing it herself. I believe that comfort is a gift that warms the hands that carry it. I have been thankful for that storm ever since.' },
+      { voice: 'A skeptic', says: 'My uncle said that a lullaby calms down anybody who sings one. I was not so sure, so I tried it out on a bad day. I was mad at my grandpa, because he had made me come in from the yard. I sat on the stairs and sang a lullaby as hard as I could. It came out fast and bumpy, like a marching song. My grandpa laughed, and after a minute so did I. I tried it once more, and I let it go slowly this time. That one did feel a little better. I think the song can help, but I had to slow myself down first. Maybe the slowing down was the real help.' },
+    ],
+    closing: 'Who sings to you, or hums when you are near? How do you think that person feels while singing?',
+  },
+  // End of pass QW (writer WQ3), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

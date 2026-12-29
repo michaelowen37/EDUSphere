@@ -21430,6 +21430,8 @@ export const COLOR_PAGES = {
   'make-it-and-save-it': ['D673', 'Two children at a desk making a page about a pet fish on a tablet, a round fish bowl with one fish beside them, a camera, a jar of pencils, a plant and a paper boat'],
   'choose-and-place': ['D653', 'A child at a big table making a picture from cut paper, one large circle, one large square and one large triangle on the sheet, with a cat asleep on a chair and a window full of clouds'],
   'move-to-the-beat': ['D654', 'Four children moving to music in a yard, one marching, one clapping, one in a wheelchair rolling along and one swaying, while a grown-up plays a big drum, with flags on a string between two trees'],
+  'one-word-two-meanings': ['D647', 'A duck on a pond beside a child bending under a low branch, a dog barking by a big tree, a bell on a door and a truck parked on the road'],
+  'undo-and-redo': ['D648', 'A child on a rug tying a sneaker, a wrapped gift with a bow, a folded blanket, a tower of blocks and a wagon full of boxes'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

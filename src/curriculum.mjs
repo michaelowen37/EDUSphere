@@ -464,7 +464,7 @@ const PREK_TAUGHT = [
       // (dots drawn to represent a number), read word for word in docs/standards/tea-pk3-2027-recommended.txt and elof-preschool-math-sci-se.txt.
       { framework: 'TEKS', code: 'PK3.V.A.6', text: 'Child represents quantities up to 5 by creating or showing sets using objects, fingers, or drawings.', moduleIds: ['show-how-many'] },
       { framework: 'CCSS', code: 'ELOF.P-MATH.5', text: 'Associates a quantity with written numerals up to 5 and begins to write numbers.', moduleIds: ['show-how-many'] },
-      { framework: 'TEKS', code: 'PK3.V.A.5', text: 'Child recognizes numerals 0-5.', moduleIds: ['one-and-two', 'three-dots'] },
+      { framework: 'TEKS', code: 'PK3.V.A.5', text: 'Child recognizes numerals 0-5.', moduleIds: ['one-and-two', 'three-dots', 'zero-and-five'] },
       { framework: 'TEKS', code: 'PK3.V.A.8', text: 'Child compares two sets of up to 5 objects in each set using comparative language (e.g., more than, less than, same number of).', moduleIds: ['more-or-fewer'] },
       // Pass OE (engineer E4): composing and decomposing sets up to five, taught whole in Put together, take apart.
       { framework: 'TEKS', code: 'PK3.V.A.7', text: 'Child explores composing and decomposing sets of objects up to 5 with support.', moduleIds: ['put-together'] },
@@ -864,7 +864,7 @@ const PREK_TAUGHT = [
       // six to ten are counted one thing at a time (V.A.3 and V.A.4 to ten), with Head Start's P-MATH 3 in part at 48 to 60 months.
       { framework: 'TEKS', code: 'PK4.V.A.6', text: 'Child represents quantities up to 10 by creating or showing sets using objects, fingers, or drawings.', moduleIds: ['show-ten'] },
       { framework: 'TEKS', code: 'PK4.V.A.5', text: 'Child names numerals 0-10.', moduleIds: ['count-to-3', 'connect-the-dots'] },
-      { framework: 'TEKS', code: 'PK4.V.A.8', text: 'Child compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of).', moduleIds: ['count-to-3', 'more-and-fewer-5'] },
+      { framework: 'TEKS', code: 'PK4.V.A.8', text: 'Child compares two sets of up to 10 objects in each set using comparative language (e.g., greater/more than, less/fewer than, equal to/same number of).', moduleIds: ['count-to-3', 'more-and-fewer-5', 'same-number-to-ten'] },
       // Pass OE (engineer E4): sets up to ten composed and decomposed in at least two ways, in Ways to make a number, in part since pass OE's
       // fix round (the child's own use of objects is the child's own, RULES-AUDIT section 5's row on an outcome's two halves).
       { framework: 'TEKS', code: 'PK4.V.A.7', text: 'Child uses objects to represent how sets up to 10 can be composed and decomposed in at least two different compositions.', moduleIds: ['ways-to-make'] },
@@ -885,7 +885,7 @@ const PREK_TAUGHT = [
       // taught as in front of, in part (the child's own use of the words in talk is the child's own), and join the P-MATH 10 row below.
       { framework: 'TEKS', code: 'PK4.V.B.4', text: 'Child uses positional words including first, last, above, below, front, behind, next to, and between.', moduleIds: ['above-below-between', 'first-and-last'] },
       { framework: 'TEKS', code: 'PK4.V.B.2', text: 'Child recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones.', moduleIds: ['match-the-solids'] },
-      { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller'] },
+      { framework: 'TEKS', code: 'PK4.V.C.1', text: 'Child recognizes and compares the attributes of heights or lengths of people or objects using language including longer, shorter, taller, higher, lower or same.', moduleIds: ['bigger-and-smaller', 'higher-lower-same'] },
       // Pass OJ (engineer E1): Which holds more?, full, empty, holds more, holds less and the same amount found by pouring one container into
       // another, the taller one not always holding more, in part (the child's own hands-on pouring with water or sand, with a grown-up near,
       // and the child's own use of the words in talk are the child's own), and joins the P-MATH 8 row below.
@@ -1610,6 +1610,10 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'L.K.2.D', text: 'Spell simple words phonetically, drawing on knowledge of sound-letter relationships.', moduleIds: ['spell-a-word', 'check-my-sentence'] },
       { framework: 'CCSS', code: 'RF.1.2.B', text: 'Orally produce single-syllable words by blending sounds (phonemes), including consonant blends.', moduleIds: ['wait-for-the-last-sound'] },   // Common Core asks for blending sounds in grade 1; Texas asks for it in kindergarten (K.2A.viii)
       { framework: 'CCSS', code: 'L.K.5.A', text: 'Sort common objects into categories (e.g., shapes, foods) to gain a sense of the concepts the categories represent.', moduleIds: ['words-with-a-job'] },
+      // Pass QX (engineer YF): a word a child knows with a second meaning, the little parts un, re, ful and less, and opposites.
+      { framework: 'CCSS', code: 'L.K.4.A', text: 'Identify new meanings for familiar words and apply them accurately (e.g., knowing duck is a bird and learning the verb to duck).', moduleIds: ['one-word-two-meanings'] },
+      { framework: 'CCSS', code: 'L.K.4.B', text: 'Use the most frequently occurring inflections and affixes (e.g., -ed, -s, re-, un-, pre-, -ful, -less) as a clue to the meaning of an unknown word.', moduleIds: ['undo-and-redo'] },
+      { framework: 'CCSS', code: 'L.K.5.B', text: 'Demonstrate understanding of frequently occurring verbs and adjectives by relating them to their opposites (antonyms).', moduleIds: ['undo-and-redo'] },
       { framework: 'CCSS', code: 'RF.K.1.A', text: 'Follow words from left to right, top to bottom, and page by page.', moduleIds: ['which-way-we-read'] },
       { framework: 'CCSS', code: 'RF.K.1.C', text: 'Understand that words are separated by spaces in print.', moduleIds: ['which-way-we-read'] },
       { framework: 'CCSS', code: 'RI.K.1', text: 'With prompting and support, ask and answer questions about key details in a text.', moduleIds: ['a-true-book'] },

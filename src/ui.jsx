@@ -18951,7 +18951,7 @@ function SearchGame({ game, round, onScore = null, demo = false }) {
 // a round, and the clock counts up. The lesson's idea is the rule of the game: every picture is made of lines, shapes and
 // colors, and you can find each one. Drawn with B on the paper board.
 function SpotGame({ game, round, onScore = null, demo = false }) {
-  const scenes = SPOT_SCENES;
+  const scenes = spotScenes(game);
   const [k, setK] = useState(0); const [a, setA] = useState(0); const [found, setFound] = useState([]); const [nudge, setNudge] = useState(null); const [ticks, setTicks] = useState(0); const [done, setDone] = useState(false);
   // The praise while a right piece holds (Q75 (b), pass MS): said to its end, then a beat, never less than 2.2 seconds from the tap,
   // and only then the next ask (afterSaid), where the next ask had come the moment the piece was tapped; taps wait meanwhile.

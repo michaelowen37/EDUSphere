@@ -2364,7 +2364,7 @@ export const GAMES = [
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
-  { id: 'pairs-arts-1', kind: 'pairs', title: 'Pattern Pairs', pairs: 4, pics: 'art-finds', young: true, minGrade: '1' },   // Making art on purpose (pass QX, engineer YJ): a snail's shell and a coiled rug share a spiral, and they are not a pair
+  { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1' },   // Making art on purpose (pass QX, engineer YJ): find the big one, the small one and the one with a color of its own
   { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1' },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
   { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
@@ -3123,7 +3123,7 @@ export function gameItems(game, round, n = 3) {
     case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
     case 'walk': return deckRun(ROBOT_DECKS.walk, 'walk');
     case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
-    case 'spot': return game.spot === 'letters' ? null : deckRun(SPOT_SCENES, 'spot');
+    case 'spot': return game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
     case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
     case 'pairs': { if (!game.deck || !PAIR_DECKS[game.deck]) return null; const cards = pairCards(game, round); const keys = []; for (const c of cards) if (!keys.includes(c.key)) keys.push(c.key); return keys.slice(0, n).map((k) => key(cards.filter((c) => c.key === k).map((c) => c.text).sort())); }
     case 'mix': return from(mixOrder(MIX_DECKS[game.deck], round));
@@ -3244,7 +3244,7 @@ export const DEMO_ROUNDS = {
   'order-stories-1': 504,
   'pairs-writing-k': 500,
   'pairs-history-1': 500,
-  'pairs-arts-1': 500,
+  'spot-arts-1': 500,
   'path-circles': 500,
   'dots-house': 500,
   'maze-big': 500,
@@ -3695,10 +3695,6 @@ export const PAIR_PICS = {
   },
   // Symbol Pairs (pass QW, engineer XL), the game of Stories of Texas and America: pictures its lessons' lines draw. Each board holds two that are easy to
   // mix up: two flags with one star, two flags of red, white and blue, or two big views of the land.
-  'art-finds': {   // Pattern Pairs (pass QX), the game of Making art on purpose: things its first lesson shows, and every board holds two that share a pattern
-    pics: ['studio:wild.leaf', 'studio:wild.shell', 'studio:wild.bee', 'studio:wild.ladybug', 'studio:wild.comb', 'studio:wild.rug', 'studio:wild.roll', 'studio:wild.sock', 'studio:wild.cup', 'studio:wild.tiles', 'studio:wild.umbrella', 'studio:wild.melon'],
-    almost: [['studio:wild.shell', 'studio:wild.rug'], ['studio:wild.rug', 'studio:wild.roll'], ['studio:wild.comb', 'studio:wild.tiles'], ['studio:wild.cup', 'studio:wild.umbrella']],
-  },
   symbols: {
     pics: ['civic:sym.bell', 'civic:sym.statue', 'civic:sym.eagle', 'civic:one.tx', 'civic:one.us', 'civic:one.cl', 'civic:song.grain', 'civic:song.mountains', 'civic:song.sea', 'civic:song.skies'],
     almost: [['civic:one.tx', 'civic:one.cl'], ['civic:one.us', 'civic:one.tx'], ['civic:song.grain', 'civic:song.sea']],
@@ -3937,7 +3933,15 @@ export const SPOT_SCENES = [
   { parts: [['triangle', 'purple', 22, 28, 13], ['straight', 'green', 50, 26, 14], ['circle', 'orange', 78, 28, 12], ['zigzag', 'red', 30, 74, 12], ['square', 'yellow', 72, 72, 12]], asks: [{ say: 'Tap the triangle', kind: 'triangle' }, { say: 'Tap the straight line', kind: 'straight' }, { say: 'Tap the orange shape', color: 'orange' }] },
   { parts: [['square', 'green', 24, 26, 12], ['curve', 'blue', 72, 26, 13], ['circle', 'yellow', 50, 52, 12], ['straight', 'red', 26, 76, 14], ['triangle', 'orange', 74, 76, 13]], asks: [{ say: 'Tap the red line', color: 'red' }, { say: 'Tap the circle', kind: 'circle' }, { say: 'Tap the curved line', kind: 'curve' }] },
 ];
-export function spotMatches(part, ask) { return (!ask.kind || part[0] === ask.kind) && (!ask.color || part[1] === ask.color); }
+// Grade 1's pictures (pass QX, engineer YJ): two pieces of one kind, a big and a small, and one piece with a color of its own, as Lines on a leaf teaches.
+export const SPOT_DESIGNS = [
+  { parts: [['circle', 'blue', 26, 30, 22], ['circle', 'blue', 74, 26, 11], ['square', 'blue', 26, 76, 11], ['triangle', 'red', 74, 74, 13], ['zigzag', 'blue', 52, 50, 12]], asks: [{ say: 'Tap the big circle', kind: 'circle', size: 'big' }, { say: 'Tap the one with a color of its own', color: 'red' }, { say: 'Tap the zigzag line', kind: 'zigzag' }] },
+  { parts: [['square', 'green', 26, 28, 22], ['square', 'green', 74, 26, 11], ['triangle', 'yellow', 26, 76, 11], ['triangle', 'green', 74, 74, 22], ['curve', 'green', 50, 52, 12]], asks: [{ say: 'Tap the small square', kind: 'square', size: 'small' }, { say: 'Tap the one with a color of its own', color: 'yellow' }, { say: 'Tap the big triangle', kind: 'triangle', size: 'big' }] },
+  { parts: [['triangle', 'purple', 26, 26, 11], ['triangle', 'purple', 74, 28, 22], ['circle', 'purple', 26, 74, 22], ['square', 'orange', 74, 76, 11], ['straight', 'purple', 50, 52, 12]], asks: [{ say: 'Tap the small triangle', kind: 'triangle', size: 'small' }, { say: 'Tap the straight line', kind: 'straight' }, { say: 'Tap the one with a color of its own', color: 'orange' }] },
+  { parts: [['circle', 'red', 26, 26, 11], ['circle', 'red', 74, 28, 22], ['square', 'red', 26, 74, 22], ['zigzag', 'red', 50, 52, 12], ['curve', 'blue', 74, 76, 13]], asks: [{ say: 'Tap the one with a color of its own', color: 'blue' }, { say: 'Tap the small circle', kind: 'circle', size: 'small' }, { say: 'Tap the big square', kind: 'square', size: 'big' }] },
+];
+export const spotScenes = (game) => (game && game.spot === 'design' ? SPOT_DESIGNS : SPOT_SCENES);
+export function spotMatches(part, ask) { return (!ask.kind || part[0] === ask.kind) && (!ask.color || part[1] === ask.color) && (!ask.size || (part[4] >= 16 ? 'big' : 'small') === ask.size); }
 // A Spot It piece in words (its aria label and its praise share them), and the praise a right piece is given (pass MS, Mikey's answer to
 // Q75, "Q75 - B": the game says it to its end, then a beat, before the next ask, as Grow the Plant does): "Yes, the blue square."
 export const SPOT_PIECE_WORDS = { circle: 'circle', square: 'square', triangle: 'triangle', zigzag: 'zigzag line', curve: 'curved line', straight: 'straight line' };
@@ -36761,7 +36765,7 @@ export const QXJ_JOBS = [['stamp', 'Lazlo wants the very same flower on every on
   ['pencil', 'Lazlo wants thin whiskers on a tiny mouse.'], ['pencil', 'Jemima wants to draw one long, thin hair.'], ['pencil', 'Lazlo wants to draw the thin threads of a spider web.'], ['brush', 'Jemima wants to fill a huge paper with blue sky.'], ['brush', 'Lazlo wants to color a whole wall orange.'], ['brush', 'Jemima wants a wide, wet stripe of green.'],
   ['card', 'Lazlo wants to cut flat pieces and build a tall tower.'], ['card', 'Jemima wants to fold flat, stiff walls for a castle.'], ['card', 'Lazlo wants to cut out flat wings and stick them on a rocket.']];
 const QXJ_DOES = { stamp: 'A stamp prints one small shape, the same way each time.', clay: 'Clay is soft and thick, for pinching and squeezing.', pencil: 'A pencil makes thin lines on paper.', brush: 'A wide brush covers a lot of space with wet paint.', card: 'Cardboard is flat and stiff, for cutting, folding and taping.' };
-function qxjTool(rng) { const [t, story] = pick(rng, QXJ_JOBS); const off = qtsaSome(rng, Object.keys(QXJ_TOOLS).filter((x) => x !== t), 2); return qxjTile(rng, `tool.${t}`, off.map((x) => [`tool.${x}`, QXJ_DOES[x]]), { story, prompt: 'What is the right tool for that?', key: `qxj tool ${story}`, explain: QXJ_DOES[t] }); }
+function qxjTool(rng) { const [t, story] = pick(rng, QXJ_JOBS); const off = qtsaSome(rng, Object.keys(QXJ_TOOLS).filter((x) => x !== t), 2); return qxjTile(rng, `tool.${t}`, off.map((x) => [`tool.${x}`, QXJ_DOES[x]]), { story, prompt: `Which tool should ${story.split(' ')[0]} use?`, key: `qxj tool ${story}`, explain: QXJ_DOES[t] }); }
 
 // Everybody makes art. The same idea in another material: one wrong tile keeps the material, the other keeps neither.
 function qxjSameIdea(rng) { const [t, t2, t3] = qtsaSome(rng, Object.keys(QXJ_IDEAS), 3); const [m, m2, m3] = qtsaSome(rng, Object.keys(QXJ_STUFF), 3);
@@ -104051,7 +104055,7 @@ export const COURSE_GAMES = {
   'science-1': ['balance-ten'],
   'civics-k': ['sort-size'],
   'civics-1': ['path-goods'],
-  'arts-1': ['pairs-arts-1'],   // pass QX: things that share a pattern, so a child has to look twice
+  'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
   'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
   'civics-2': ['jump-differences'],
   'music-1': ['maze-big'],

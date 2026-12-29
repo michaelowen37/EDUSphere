@@ -3289,14 +3289,14 @@ export const DEMO_ROUNDS = {
   'buckets-writing-1': 504,
   'order-stories-1': 504,
   'pairs-writing-k': 500,
-  'pairs-history-k': 500,
-  'pairs-health-1': 500,
-  'pairs-history-1': 500,
-  'spot-arts-1': 500,
   'path-circles': 500,
   'dots-house': 500,
   'maze-big': 500,
+  'pairs-history-k': 500,
   'walk-tech-1': 500,
+  'pairs-health-1': 500,
+  'spot-arts-1': 500,
+  'pairs-history-1': 500,
   'jigsaw-stories-k': 500,
   'dots-star': 500,
   'jump-sums': 500,
@@ -32143,7 +32143,7 @@ function MUSIC1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows
         { say: 'And who keeps the beat here? Both of them, because both rows are even. That happens in real songs too.', show: c('duo.dm.4o4o4o4o.b.5o5o5o5o') },
         { say: 'Listen to 1, and then to 2. What changed? The rhythm on top, because the bell has a new pattern. The drum\'s beat went on just the same.', show: c('duo.dm.4o4o4o4o.b.5o555o5o', 'duo.dm.4o4o4o4o.b.555o555o') },
         { say: 'Try these two. What changed now? The speed of the beat, because the dots in 2 are farther apart. And if 1 and 2 were just alike, then nothing changed.', show: c('duo.dm.4o4o4o4o.b.5o555o5o', 'duo.ds.4o4o4o4o.b.5o555o5o') },
-        { say: 'Barnabas claps the words of a song, some quick and some slow, and that is the rhythm. Then he marches and claps the words together. His feet keep the beat and his hands have the rhythm, so he has both at once!', show: c('duo.dm.4o4o4o4o.b.555o5o5o') },
+        { say: 'Barnabas claps the words of a song, some quick and some slow, and that is the rhythm. Then he marches and claps the words together. His feet keep the beat and his hands have the rhythm, so he has both at once! Maybe you did that in kindergarten, too.', show: c('duo.dm.4o4o4o4o.b.555o5o5o') },
         { say: 'In reading, we clap the beats in a word. Rab, bit. In music, those claps are the word\'s rhythm, and the steady beat is the even one underneath.', show: { kind: 'studio', show: 'sound.ss' } },
         { say: 'This drum plays in threes, the way a waltz goes. Here it is one loud and two soft, and then one loud and two soft again. The beat is still steady.', show: c('clip.dm.4o4o4o4o4o4o.511511') },
         { say: 'People all over the world make music with a beat, long ago and today. Some old songs float with no steady beat at all, and that is music too.', show: { kind: 'icon', name: 'music' } },
@@ -33539,12 +33539,12 @@ function TECH1_MODULES() { const d = (show) => ({ kind: 'desk', show }); return 
         { say: 'Kalina asks a big question today. What happens to a town when a new tool comes? She looks at the lanterns before, and she looks at the electric lights after.', show: d('town.farmold+town.farmnew') },
         { say: 'Long ago, many farms in the Texas Hill Country had no electric wires. At night, families lit a lantern to see.', show: d('town.farmold') },
         { say: 'Then the wires came, and people had electric lights. Which picture shows the farm after the wires came? This one.', show: d('town.farmnew') },
-        { say: 'What changed? They turn on a light, and they hear a radio. Neither one could work until the wires came.', show: d('aid.wires') },
-        { say: 'What stayed the same? By lantern or by electric light, they take care of cows, and they eat supper together. In a store, people buy food as they did before. A new tool never changes everything.', show: d('town.farmold+town.farmnew') },
+        { say: 'What changed? They turn on lights, and a radio plays. Neither one could work until the wires came.', show: d('aid.wires') },
+        { say: 'What stayed the same? By lantern or by electric light, they take care of cows, and a family eats supper. In a store, people buy food as they did before. A new tool never changes everything.', show: d('town.farmold+town.farmnew') },
         { say: 'Stores changed too. A worker once typed every price, one by one. People still buy food, and bags get carried home.', show: d('town.shopold') },
-        { say: 'Now a machine reads the price. The worker types less, because the scanner goes beep and the price comes up.', show: d('town.shopnew') },
+        { say: 'Now a machine reads prices. The worker types less, because the scanner goes beep and the price comes up.', show: d('town.shopnew') },
         { say: 'Kalina reads about two deaf friends of long ago. A plain phone sends a voice, and they could not hear it. To share news, one had to go and knock on the door.', show: d('town.deafold') },
-        { say: 'Then came phones that type. She types to a friend far away, and a light flashes for a call. They like to be together, and they have news to share, just as before.', show: d('town.deafnew') },
+        { say: 'Then came phones that type. She types to friends far away, and a light flashes for a call. They like being together, and a friend has news to share, just as before.', show: d('town.deafnew') },
         { say: 'So the plain phone changed one town a lot, and it did little for these two friends, who needed one that types. The right tool for you may not be the right tool for me.', show: d('aid.typer') },
         { say: 'Who does this help the most? A street light beeps when it is time to cross. It helps someone who cannot see, because it uses sound.', show: d('aid.beep') },
         { say: 'A bus puts down a ramp. That helps someone who uses a wheelchair the most, because wheels cannot climb steps.', show: d('aid.ramp') },
@@ -65898,8 +65898,9 @@ const qxkAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.
 const qxkFact = (rows) => (rng) => { const r = pick(rng, rows); return qxkAsk(rng, { story: r.s, prompt: r.q, answer: r.a, wrong: r.w, k: r.k, explain: r.e, visual: r.show ? { kind: 'civic', show: `hth.${r.show}` } : null }); };
 // The same few answers for every row, each as likely as the next: sides holds each answer and what it is about, for the reason after a wrong tap. A row that tells what a
 // row of another bank tells carries that row's name in its fourth place, so one round deals only one of the two.
+// A name that ends in one letter (Vitamin A) is given a few words after it, or a voice would read the full stop after it as an initial's.
 const qxkSort = (sides, prompt, rows, k, n = 2) => (rng) => { const side = pick(rng, Object.keys(sides)); const at = pick(rng, rows.map((_, i) => i).filter((i) => rows[i][0] === side)); const [, story, after, same] = rows[at]; const others = shuffle(rng, Object.keys(sides).filter((x) => x !== side)).slice(0, n);
-  return qxkAsk(rng, { story, prompt, sorted: Object.keys(sides).filter((x) => x === side || others.includes(x)).map((x) => sides[x][0]), answer: sides[side][0], k: same || `${k} ${at}`, explain: `${sides[side][0]}. ${after}`, wrong: others.map((x) => [sides[x][0], sides[x][1]]) }); };
+  return qxkAsk(rng, { story, prompt, sorted: Object.keys(sides).filter((x) => x === side || others.includes(x)).map((x) => sides[x][0]), answer: sides[side][0], k: same || `${k} ${at}`, explain: `${sides[side][0]}${/ [A-Z]$/.test(sides[side][0]) ? ' is the helper here' : ''}. ${after}`, wrong: others.map((x) => [sides[x][0], sides[x][1]]) }); };
 
 // ---- Where biting bugs wait. Each place belongs to one bug: a tick to dry land, a mosquito's eggs to still water, a louse to what touches hair.
 const QXK_WAIT = {
@@ -86172,9 +86173,9 @@ function qxnMake(rng) { const [k, J] = qxnJob(rng); const n = randInt(rng, 2, 5)
 
 // A town before and after. Three groups of people and the new thing that came to each, by the pages named in engineer YN's notes.
 export const QXN_TOWNS = {
-  farm: { old: 'farmold', now: 'farmnew', before: ['Which picture shows the farm before the wires came?', 'Which picture shows how the farm got light at first?'], after: ['Which picture shows the farm after the wires came?', 'Which picture shows how the farm gets light now?'], oldWhy: 'has lanterns, so the wires are not there yet.', nowWhy: 'has electric lights, so the wires are there.', changed: ['They turn on a light', 'They hear a radio'], same: ['They take care of cows', 'They eat supper together'], came: 'Electric wires came to the farm.' },
-  shop: { old: 'shopold', now: 'shopnew', before: ['Which picture shows the store before the scanner came?', 'Which picture shows how a worker did prices at first?'], after: ['Which picture shows the store after the scanner came?', 'Which picture shows how a worker does prices now?'], oldWhy: 'shows a price typed by hand, so no scanner is there yet.', nowWhy: 'shows a scanner reading a price.', changed: ['A machine reads the price', 'The worker types less'], same: ['People buy food', 'Bags get carried home'], came: 'A scanner came to the store.' },
-  deaf: { old: 'deafold', now: 'deafnew', before: ['Which picture shows the deaf friends before the typing phone?', 'Which picture shows how the deaf friends met at first?'], after: ['Which picture shows the deaf friends after the typing phone?', 'Which picture shows a deaf girl calling a friend?'], oldWhy: 'shows a long trip to a friend\'s door, with no call.', nowWhy: 'shows words typed over a phone line.', changed: ['She types to a friend far away', 'A light flashes for a call'], same: ['They like to be together', 'They have news to share'], came: 'Phones that type came to two deaf friends.' },
+  farm: { old: 'farmold', now: 'farmnew', before: ['Which picture shows the farm before the wires came?', 'Which picture shows how the farm got light at first?'], after: ['Which picture shows the farm after the wires came?', 'Which picture shows how the farm gets light now?'], oldWhy: 'has lanterns, so the wires are not there yet.', nowWhy: 'has electric lights, so the wires are there.', changed: ['They turn on lights', 'A radio plays'], same: ['They take care of cows', 'A family eats supper'], came: 'Electric wires came to the farm.' },
+  shop: { old: 'shopold', now: 'shopnew', before: ['Which picture shows the store before the scanner came?', 'Which picture shows how a worker did prices at first?'], after: ['Which picture shows the store after the scanner came?', 'Which picture shows how a worker does prices now?'], oldWhy: 'shows a price typed by hand, so no scanner is there yet.', nowWhy: 'shows a scanner reading a price.', changed: ['A machine reads prices', 'The worker types less'], same: ['People buy food', 'Bags get carried home'], came: 'A scanner came to the store.' },
+  deaf: { old: 'deafold', now: 'deafnew', before: ['Which picture shows the deaf friends before the typing phone?', 'Which picture shows how the deaf friends met at first?'], after: ['Which picture shows the deaf friends after the typing phone?', 'Which picture shows a deaf girl calling a friend?'], oldWhy: 'shows a long trip to a friend\'s door, with no call.', nowWhy: 'shows words typed over a phone line.', changed: ['She types to friends far away', 'A light flashes for a call'], same: ['They like being together', 'A friend has news to share'], came: 'Phones that type came to two deaf friends.' },
 };
 function qxnBefore(rng) { const k = pick(rng, Object.keys(QXN_TOWNS)); const T = QXN_TOWNS[k]; const old = rng() < 0.5; const other = QXN_TOWNS[pick(rng, Object.keys(QXN_TOWNS).filter((x) => x !== k))]; const t = (x) => qst2T(`town.${x}`); const far = rng() < 0.5; const o = far ? [other.old, other.oldWhy] : [other.now, other.nowWhy]; const mine = old ? [T.now, T.nowWhy] : [T.old, T.oldWhy];
   return qst2Ask(rng, { prompt: pick(rng, old ? T.before : T.after), answer: t(old ? T.old : T.now), about: `qxn town ${k}`, explain: `This picture ${old ? T.oldWhy : T.nowWhy}`, wrong: [[t(mine[0]), 'That picture', mine[1]], [t(o[0]), 'That picture', o[1]]] }); }

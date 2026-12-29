@@ -475,7 +475,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // the 5,570 pictures without the mastery stories' and the 5,594 with them.
   // 6,021 since pass QV's grade 1: 79 new short stories brought 395 pictures (S5077 to S5471) and seven long stories 42 (CS679 to CS720), 437 in
   // all, from 5,584 (writers WA to WH): the floor stands between the 6,007 pictures without the mastery stories' and the 6,031 with them.
-  const ALT_FLOOR = 6021;
+  const ALT_FLOOR = 6341;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -522,7 +522,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 2,170 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more, from 2,015; 2,215 are read, 2,167 without the mastery stories'.
   // 2,182 since pass QU's two kindergarten long stories (CS667 to CS678, writer WR4) brought 12 more, from 2,170; 2,227 are read, 2,179 without the mastery stories'.
   // 2,619 since pass QV's grade 1 brought 437 more (79 short stories and seven long ones), from 2,182; 2,664 are read, 2,616 without the mastery stories'.
-  const NAME_FLOOR = 2619; const hits = []; let read = 0; let readMastery = 0;
+  const NAME_FLOOR = 2950; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

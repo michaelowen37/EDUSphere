@@ -1,6 +1,6 @@
 New chats: read docs/NEW-CHAT.md first, then docs/RULES-AUDIT.md's sections 9 to 11 whole and the latest docs/DECISIONS.md entry, as NEW-CHAT says (Mikey's answer to Q120, pass NS; from pass NH a pass packet stood in their place); each agent is given a packet of its own task's rows of docs/RULES-AUDIT.md and docs/EARMARKS.md (node tools/pass-packet.mjs --task) and its brief in docs/INDEPENDENT-CHECKS.md, each read whole; since Mikey's answer to Q119 (pass NR) the three are read whole once a week, in the tools pass, and in a lesson pass the ripple read reads the rows restating its changes, the alignment and final reads the records it changed and those rows (Claude's reading).
 
-Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Fable through pass PP, on Opus since, by the model map below) reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.
+Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Opus, at his word of December 28, 2026) reads those sections whole at each pass's start, before any engineer, and returns the rows that bind the pass, which the lead reads.
 
 # EduSphere
 

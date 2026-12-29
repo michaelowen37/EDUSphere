@@ -64,9 +64,9 @@ const L = await import('../../src/logic.mjs');
 let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passed++; console.log('PASS - ' + name); } else { failed++; console.log('FAIL - ' + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); } };
 // Every kind the paper draws as a drawing: the kinds an answer tile draws too (tile-edges' KINDS, its print aside), and the paper's own
 // drawings of the same sort: a group of faces, a row of shapes, a ten-frame, a domino and a letter, a line or dots drawing themselves.
-const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
+const KINDS = ['finder', 'lined', 'jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
   'coder',   // since pass QS (engineer T1): Tell and show's, First, next, then, last's and Do it again's parts, steps, patterns, loops and paths
-  'icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'domino', 'shares', 'joined', 'dots', 'tens', 'array', 'tenframe', 'bars', 'clock', 'digital', 'pattern', 'trace',
+  'icon', 'pic', 'face', 'faces', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'domino', 'shares', 'dots', 'tens', 'array', 'tenframe', 'bars', 'clock', 'digital', 'pattern', 'trace',
   'parts', 'spots', 'things', 'fingers', 'ways',   // since pass OE: Put together's parts, Quick look's placed spots, Show how many's blocks, hands and three ways
   'sticks',   // since pass OF (engineer E1): Make a shape's and Build a shape's sticks, loops of yarn and ring of play dough
   'where',   // since pass OH (engineer E1): In, on and under's, Above, below, next to and between's and First, last, in front and behind's places
@@ -91,12 +91,17 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'making',   // since pass PP (engineer PA1): art materials, what each one made, and pictures made of many things (Paint, clay and crayons and Art from many things)
   'handy',   // since pass PP (engineer PC4): hands and what they do, the steps that keep us clean and the moments of a day (Clean and healthy, Strong little hands and Healthy every day)
   'safely',   // since pass PP (engineer PC5): the playground's slide and swing, the places of a school and what a child does in each (Playground rules and Safe all over school)
+  'compare',   // pass QV (engineer E6): two numbers and the sign between them, or numbers lined up by place
+  'cents',   // pass QV (engineer E11): coins in groups, counted, or traded (What a coin is worth and Count the coins)
+  'bundle',   // pass QV (engineer E1): ten frames, bundles of ten sticks with loose ones, and a hundred square with strips and single squares
   'teens',   // since pass QQ (engineer KC4): groups past ten in a ten frame, in rows and spread out, over their numbers, and the numbers to twenty (Eleven to twenty and To twenty and back)
   'fix',   // since pass OO (engineer EB4): Find a way to fix it's problems and things to try and Plan it, build it, test it's bridges, changes and steps
   'friendart', 'learntool',   // since pass PP (engineer PA3): Look at our friends' art's and Ask about the art's pictures, hands and friends, and Tools that help us learn's tools
   'folk',   // since pass OO (engineer EC1): People I know's people, Things my family does' food, music, clothes and days and How families celebrate's families and things
   'split',   // since pass QQ (engineer KC6): Every way to make a number's lists of ways, their empty row, and the dots beside a cloth
   'skylab',   // since pass QR (engineer S1): Light and shadows', Day and night's and Kinds of weather's things, walls, times of day, Earth, charts and wind
+  'measure',   // since pass QV (engineer E4): a thing over units, on a ruler, in order, or in two rooms with a string
+  'chart',   // since pass QV (engineer E10): a clock, tally marks, a T-chart or a bar graph
   'lay', 'sorted',   // since pass QQ (engineer KC8): Longer and taller's ribbons and towers, and Sorting's shapes in their trays
   'serve',   // since pass QT (engineer CA): Rules at home, at school and in town's to We vote's rules, helpers, workers, votes and ages
   'howto',   // since pass QU (engineer F): a step of a job, a kind of page, a part of the plan for finding out, a way to show an answer, a book or a place to look
@@ -104,8 +109,14 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'hearth',   // since pass QT (engineer CB): Needs first's, Families alike and different's and Technology's things, families, traditions and tools
   'atlas',   // since pass QT (engineer CE): Over, under, near and far's to Land, water and weather's places, maps, globes and houses
   'money',   // since pass QT (engineer EC): Needs, wants and choices' to Trading and markets' coins, jars, banks, stores and workers
+  'yarn',   // since pass QV (engineer S2): old tales, stages, two tellers and a poem's lines, each in its own frame
+  'folio',   // since pass QV (engineer S4): signs, pages, books and rings, each in its own frame
+  'memo',   // since pass QV (engineer W4): comment cards, letters, places to look and book covers, each in its own frame
+  'saga',   // since pass QV (engineer S1): Stories and Books' rows of balls, book covers and small scenes, each in its own frame
   'tale',   // since pass QU (engineer A): Stories and True Books' animals, places and tales, each in its own frame
   'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint
+  'geo',   // since pass QV (engineer E3): grade 1's shapes, line drawings, endings, cuts and shares
+  'blox',   // since pass QV (engineer E9): grade 1's solids, joined shapes and piles of cubes
   'draft',   // since pass QU (engineer E): Plan My Story's and Say a Little More's drawings, each in its own frame
   'mind',   // since pass QT (engineer PS): My brain and my senses to Fair shares' senses, dark shapes, faces, plans, friends, reasons and shares
   'studio',   // since pass QT (engineer SA): kindergarten Speech's and Art's children, steps, lines, pictures, beats and instruments
@@ -117,7 +128,8 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'move'];   // since pass ON (engineer E1): Push and pull's and Start, stop and turn's things, hands, feet, arrows and walls
 // The diagrams, charts, maps and number lines (pass NF, EARMARKS A98; until then left out by name): read as a group of their own, as a
 // drawing is read, except that a diagram's guides are hidden for the shot (GUIDED, below).
-const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'joined', 'measure', 'tally', 'bargraph', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray',
+const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'picto', 'daynight', 'flow', 'sign', 'flag', 'map', 'compass', 'growthbars', 'loop', 'twoway', 'stack', 'bar', 'plot', 'groups', 'tri', 'para', 'percentgrid', 'angles', 'cell', 'alleles', 'periodic', 'beaker', 'lightray',
+  'bunch',   // since pass QV (engineer E5): Count the groups' pairs, hands, starfish, boxes and bundles
   'hundred'];   // since pass QQ (engineer KC6): Count to one hundred's rows of a hundred chart
 // Left out, each by name (above): writing and the holders.
 const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row'];
@@ -129,7 +141,7 @@ const BAR = 0.95;
 // A diagram's guides (pass NF): the faint lines a bar graph and a point's grid draw to lead the eye, marked data-guide in src/ui.jsx and
 // hidden for the shot, since they are drawn faint on purpose and are no edge a child must find. A guide must look like one (a bare line,
 // no fill, no wider than GUIDE_WIDEST of its picture's units) and sit in a kind GUIDED names, so a part a child must find cannot hide as one.
-const GUIDED = ['bargraph', 'plot']; const GUIDE_WIDEST = 1;
+const GUIDED = ['chart', 'plot']; const GUIDE_WIDEST = 1;
 const guideLook = (g) => g.tag === 'line' && (g.fill === null || g.fill === 'none') && Number(g.width) > 0 && Number(g.width) <= GUIDE_WIDEST;
 // The paper's palette (pass NF): a clock, a ten-frame and a fraction bar on the paper draw in the light palette, B, as every drawing there
 // does, so none wears a color the dark theme's own palette names and the light one does not (THEMES in src/ui.jsx, read from the source).
@@ -192,7 +204,9 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // kinds (move and weather are new) and 1,240 drawings in 734 of More Info's sheets; the rest as they were.
 // Since pass ON's round one (fix engineer FL, its run alone on its copy, December 23, 2026) 3,400 drawings and 733 of More Info's sheets
 // (734), since the round's changed questions in the four science lessons open one box fewer, with every kind still read; the rest as they were.
-const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 31, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
+// Since pass QV (the screen read, its run on the merged grade 1): 27 kinds of diagram, from 31. Grade 1's old sets, pans, tally marks, bar graph and joined
+// shapes left the app, and things measured are read as drawings; the charts, solids and shapes that took their place are drawings too.
+const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 27, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
@@ -230,7 +244,8 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // More Info's boxes (pass NF, EARMARKS A98): every drawing a choice draws there (the kinds a tile draws, writing aside), at the first choice
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
-const BOX_KINDS = ['serve', 'hearth', 'page', 'jot', 'howto', 'atlas', 'money', 'stall', 'mind', 'tale', 'verse', 'draft', 'studio', 'world', 'bio', 'guard', 'clean', 'well', 'coder', 'desk', 'farm', 'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'joined', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'tool', 'seen', 'tryit', 'life', 'needs', 'nature', 'earth', 'care', 'civic', 'music', 'dance', 'active', 'doit', 'fuel', 'craft', 'fix', 'folk', 'shop', 'stage', 'place', 'making', 'made', 'friendart', 'learntool', 'handy', 'safely', 'teens', 'lay', 'sorted', 'skylab', 'tray', 'tenframe'];   // tray and tenframe since pass QQ (the code read's P7: things in an egg tray, and dots on a ten frame, offered by Zero to five and Six to ten); teens since pass QQ (engineer KC4: a group past ten offered);   // making since pass PP (engineer PA1: an art material, what it made, or a thing glued or laid down offered);   // made since pass PP (engineer PA2: a line, a part, an artwork or a way to make it offered); dance since pass PP (engineer PB2: a music, a person moving or a thing that moves like it offered); stage since pass PP (engineer PB3: a thing in a game, a worker, a part of a story, a part acted out or a page offered); doit since pass PP (engineer PC2: a move, what happened or a row of moves offered); fuel since pass PP (engineer PC3: a food, a body, a heart or a lunch offered); handy since pass PP (engineer PC4: a hand and what it does, a step that keeps us clean or a moment of the day offered);   // folk since pass OO (engineer EC1: a person, a picture of two people or a family's thing offered); civic since pass OO (engineer EC4: a flag, Kerensa, a thing to vote on or three friends' votes offered); earth since pass OO (engineer EB1: a tub, a tipped pail or a use offered);  care since pass OO (engineer EB2: a place outdoors, a thing, a bin or a thing used again offered); craft since pass OO (engineer EB3: a thing to build with, a tool or a thing built offered); fix since pass OO (engineer EB4: a problem, a thing to try, a bridge, a change or a step offered); seen since pass OO (engineer EA2: a thing seen closely);  tryit since pass OO (engineer EA3: a try, a thing in the tub or one alone offered); life since pass OO (engineer EA4: a living thing at a step of its life offered as a tile); needs since pass OO (engineer EA5: pets, plants, needs, shelters and rows of needs); move since pass ON (engineer E1: a thing pushed, pulled, rolling or still offered); weather since pass ON (engineer E2: a day's weather, a season or a thing offered); sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
+const BOX_KINDS = ['bundle', 'compare', 'openline', 'chart',   // grade 1's numbers, sums, lines and graphs (pass QV, the screen read)
+  'finder', 'lined', 'cents', 'memo', 'serve', 'hearth', 'page', 'jot', 'howto', 'atlas', 'money', 'stall', 'mind', 'yarn', 'saga', 'folio', 'tale', 'verse', 'geo', 'blox', 'draft', 'studio', 'world', 'bio', 'guard', 'clean', 'well', 'coder', 'desk', 'farm', 'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'tool', 'seen', 'tryit', 'life', 'needs', 'nature', 'earth', 'care', 'civic', 'music', 'dance', 'active', 'doit', 'fuel', 'craft', 'fix', 'folk', 'shop', 'stage', 'place', 'making', 'made', 'friendart', 'learntool', 'handy', 'safely', 'teens', 'lay', 'measure', 'sorted', 'skylab', 'tray', 'tenframe'];   // tray and tenframe since pass QQ (the code read's P7: things in an egg tray, and dots on a ten frame, offered by Zero to five and Six to ten); teens since pass QQ (engineer KC4: a group past ten offered);   // making since pass PP (engineer PA1: an art material, what it made, or a thing glued or laid down offered);   // made since pass PP (engineer PA2: a line, a part, an artwork or a way to make it offered); dance since pass PP (engineer PB2: a music, a person moving or a thing that moves like it offered); stage since pass PP (engineer PB3: a thing in a game, a worker, a part of a story, a part acted out or a page offered); doit since pass PP (engineer PC2: a move, what happened or a row of moves offered); fuel since pass PP (engineer PC3: a food, a body, a heart or a lunch offered); handy since pass PP (engineer PC4: a hand and what it does, a step that keeps us clean or a moment of the day offered);   // folk since pass OO (engineer EC1: a person, a picture of two people or a family's thing offered); civic since pass OO (engineer EC4: a flag, Kerensa, a thing to vote on or three friends' votes offered); earth since pass OO (engineer EB1: a tub, a tipped pail or a use offered);  care since pass OO (engineer EB2: a place outdoors, a thing, a bin or a thing used again offered); craft since pass OO (engineer EB3: a thing to build with, a tool or a thing built offered); fix since pass OO (engineer EB4: a problem, a thing to try, a bridge, a change or a step offered); seen since pass OO (engineer EA2: a thing seen closely);  tryit since pass OO (engineer EA3: a try, a thing in the tub or one alone offered); life since pass OO (engineer EA4: a living thing at a step of its life offered as a tile); needs since pass OO (engineer EA5: pets, plants, needs, shelters and rows of needs); move since pass ON (engineer E1: a thing pushed, pulled, rolling or still offered); weather since pass ON (engineer E2: a day's weather, a season or a thing offered); sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
 for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
@@ -420,7 +435,7 @@ const readPaper = async (scope, visual, where) => {
         if (sc && sc.type === 'shelf' && wherePlant.across === null) { const c = sc.bottom.findIndex((x, i) => x !== 'x' && i > 0); if (c > 0) wherePlant.across = await movedFaults(sc.bottom[c], c === 1 ? 'translate(33 0)' : 'translate(-33 0)'); }
         if (sc && sc.type === 'tree' && sc.pos === 'behind' && wherePlant.beside === null) wherePlant.beside = await movedFaults(sc.thing, 'translate(45 0)'); } }
       // A diagram's guides, each held to a guide's look and to a kind GUIDED names (pass NF).
-      if (diagram) for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
+      if (diagram || v.kind === 'chart') for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
       // The paper's palette (pass NF): a clock, a ten-frame or a fraction bar wears no color of the dark theme's own.
       if (PALETTE_KINDS.includes(v.kind)) { paletteRead += 1; const own = (await colorsIn(page, d.i)).filter((c) => DARK_OWN.includes(c)); if (own.length) darkOwn.push(`${where}: ${nameOf(v)} wears ${own.join(', ')}`); }
       // The diagrams' plant (pass NF), once, on the day-and-night picture, which reads: its deeper gold (the sun's edge and its rays) turned
@@ -429,7 +444,7 @@ const readPaper = async (scope, visual, where) => {
       // The guides' plants (pass NF), once, on the first bar graph, which reads: read with its guides shown, it falls short, so the guides
       // are what the rule leaves out; a bar marked a guide, caught by the guide's look; and a guide line 1.2 units wide, caught (each put
       // back after its reading).
-      if (guidesShown === null && v.kind === 'bargraph' && r && r.shares[0] >= BAR) {
+      if (guidesShown === null && v.kind === 'chart' && /^b\./.test(v.show) && r && r.shares[0] >= BAR) {
         const gs = await shoot(page, d.i, null, false, true); const rg = gs ? await readEdge(page, gs, [paper]) : null; guidesShown = rg ? rg.shares[0] : -1;
         const marked = await page.evaluate((n) => { const f = document.querySelector(`[data-edge-i="${n}"]`); const bar = f && [...f.querySelectorAll('rect')].find((x) => x.getAttribute('fill') && x.getAttribute('fill') !== 'none' && !x.closest('svg svg')); if (!bar) return false; bar.setAttribute('data-guide', ''); bar.setAttribute('data-guide-plant', ''); return true; }, d.i);
         plantGuideBar = marked ? (await guidesIn(page, d.i)).filter((g) => !guideLook(g)).length : -1;
@@ -448,7 +463,7 @@ const readPaper = async (scope, visual, where) => {
       // The plants, once, on the first digital clock that reads: its every color turned the paper's own, caught; its dark outline turned
       // the paper's color, the dark body just inside reading, passed; that outline at seven units wide, caught; and every paper turned the
       // dark theme's card color in the page, read as that color from the page, and the clock read against it, caught.
-      if (plantTurned === null && v.kind === 'digital' && r && r.shares[0] >= BAR) {
+      if (plantTurned === null && v.kind === 'chart' && /^d\./.test(v.show) && r && r.shares[0] >= BAR) {
         const p = await shoot(page, d.i, { all: paper }); const rp = p ? await readEdge(page, p, [paper]) : null; plantTurned = !!rp && rp.shares[0] < BAR;
         const m = await shoot(page, d.i, { strokes: paper }); const rm = m ? await readEdge(page, m, [paper]) : null; nearMelted = !!rm && rm.shares[0] >= BAR;
         const w = await shoot(page, d.i, { strokes: paper, width: 7 }); const rw = w ? await readEdge(page, w, [paper]) : null; plantWide = !!rw && rw.shares[0] < BAR;
@@ -515,7 +530,7 @@ for (const [qk, list] of boxAsks) {
     for (const [lab, d] of subs) { const b64 = await shoot(page, d.i, null, true); const r = b64 ? await readEdge(page, b64, [bg]) : null; const k = subs.size === 1 ? x.key : `${x.key} › ${lab}`;
       boxes[k] = r ? { share: r.shares[0], where: `${gen} seed ${seed}` } : null; if (!r) boxMissing.push(`${gen} seed ${seed}: ${k} was not shot`);
       // More Info's plant, once, on the first group of dots, which reads: its rim taken away, as it drew before pass NF, caught.
-      if (plantRim === null && /^dots:/.test(x.key) && r && r.shares[0] >= BAR) { const p = await shoot(page, d.i, { strokes: 'none' }, true); const rp = p ? await readEdge(page, p, [bg]) : null; plantRim = rp ? rp.shares[0] : -1; } }
+      if ((plantRim === null || plantRim >= BAR) && /^dots:/.test(x.key) && r && r.shares[0] >= BAR) { const p = await shoot(page, d.i, { strokes: 'none' }, true); const rp = p ? await readEdge(page, p, [bg]) : null; plantRim = rp ? rp.shares[0] : -1; } }
   }
 }
 // The bar's two cases: a square about 92 percent of whose edge reads, caught, and one about 96 percent, passed.

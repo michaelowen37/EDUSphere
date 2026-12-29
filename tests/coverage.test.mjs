@@ -509,7 +509,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     judge('Aligned with Texas TEKS Phys.5F (design, construct, and calculate) and NGSS HS-PS3-5.', 'HSS', 'Phys.', new Set(['Phys.6E'])),
     judge('Aligned with Texas TEKS 1.4 (use appropriate fluency) and 1.6I (monitor comprehension), and Common Core RF.1.1.a.', 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']))];
   near.push(judge('Aligned with TEKS Technology Applications 126.17(b)(9)(A) (practice safe, ethical, and positive online behaviors) and CSTA K-12 CS Standards 2-IC-21.', 'TECH', '126.17(', new Set()));
-  const now = judge((L.MODULES.find((m) => m.id === 'read-the-sentence').sources || []).join(' '), 'ELAR', '1.', new Set(['1.2B.i', '1.4', '1.6I']));
+  const now = judge((L.MODULES.find((m) => m.id === 'read-the-sentence').sources || []).join(' '), 'ELAR', '1.', new Set(['1.2B.i']));
   ok('the citation check catches a code the TEKS lack (7.9D.i), a code with no row (Phys.5F), a row the line leaves out (1.2B.i) and a subsection (b) code (fair-examples\' 126.17(b)(9)(A)), each as it stood, and passes read-the-sentence\'s line now', near.every((d) => d.length >= 1) && now.length === 0, JSON.stringify(near));
   // The quote check's near misses: sequence-and-cause's and theme's quotes as they stood (words Texas does not print, and the mirror's
   // joined word), each caught; the quote as it reads now, passed.
@@ -791,8 +791,8 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // A whole list is told by its not being said short and by its "of" words, never by how many of its standards still wait (pass OO, the fix
   // round: the clause asked for more than 20 waiting and then more than 10, and Head Start's pre-K list fell from 25 to 19 in one wave).
   // The few that do wait are read by name: kindergarten's three rows entered whole in pass QQ (EARMARKS E19, E25 and E26), and two older ones; pass QV listed grade 1's two missing
-  // rows and took a lesson off a third it never taught (word problems of three numbers).
-  const CCSS_WAITS = ['1 1.NBT.C.4', '1 1.NBT.C.6', '1 1.OA.A.2', '11 HS-PS3-3', '4 3.5.2', 'K K.G.A.1', 'K K.G.B.6', 'K K.OA.A.5']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
+  // rows and took a lesson off a third it never taught (word problems of three numbers), which Three numbers to add has taught since the same pass (engineer E7).
+  const CCSS_WAITS = ['1 RI.1.10', '1 RL.1.10', '1 RL.1.7', '11 HS-PS3-3', '4 3.5.2', 'K K.G.A.1', 'K K.G.B.6', 'K K.OA.A.5']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
   const ccss = shortSide('CCSS', false); const others = [shortSide('TEKS', false), shortSide('TEKS', true), shortSide('CCSS', true)];
   ok('a map that lists only the standards its lessons teach says how many have a lesson, never "of" a whole, and every list that is whole keeps its "of"', ccss.n > 20 && ccss.said === ccss.n && ccss.waits === waiting.length && JSON.stringify(waiting) === JSON.stringify(CCSS_WAITS) && ccss.short && /^\d+ standards have a lesson/.test(ccss.words) && others.every((x) => x.n > 0 && x.said === 0 && !x.short && /^\d+ of \d+ standards have a lesson/.test(x.words))
     && L.taughtCountWords({ total: 7, taught: 7, part: 0, short: true }) === '7 standards have a lesson' && L.taughtCountWords({ total: 1, taught: 1, part: 0, short: true }) === '1 standard has a lesson' && (ui.match(/SHORT_LIST_WORDS/g) || []).length === 1, JSON.stringify({ ccss, others, waiting }));
@@ -848,7 +848,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const T = await import('../tools/teks-plans.mjs');
   const DONE_HERE = {
     'writes the piece, in the app or on paper': ['4.12C opinion-paragraph', '4.12A narrative-paragraph', '8.11C evidence-paragraph', '8.11C full-essay', '5.12B informational-piece', '5.12C opinion-essay-5', '6.11C argument-with-evidence', '6.11B compare-and-contrast', '6.11A narrative-with-dialogue', 'E2.10C sourced-argument', 'E2.10B reflective-essay', 'E4.10B personal-essay', 'E4.10C letter-to-an-editor', '7.11B summary-and-response', '7.11B explanatory-essay', '7.11C argument-with-a-counterclaim', 'E1.10A narrative-with-a-turn', 'E3.10C synthesis-essay', 'E3.10C op-ed', 'E3.10E literary-argument'],
-    'works it out and answers': ['1.3C the-equal-sign', '1.7B measuring-length', '3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
+    'works it out and answers': ['3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
     'makes it on the screen, loop by loop': ['126.1(c)(2) do-it-again'],
     'is asked to identify or describe, and the verb found is not the learner\'s': ['1.5A sun-moon-patterns', '117.208(c)(5)(B) judging-a-performance'],
   };
@@ -868,6 +868,29 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   ok('that check catches the first aid standard said whole again and a clause that hides the doing, and passes standards that ask for none', !!aid && plantWhole.whole.includes(`${code} first-aid-and-safety-9`) && plantHides.hides.includes(`${code} first-aid-and-safety-9`)
     && ['Recite the Texas Pledge.', 'Identify and demonstrate basic first aid.', 'With adult assistance, share a thing.', 'Compare sounds in musical performances.'].every(T.asksDoing) && !['Demonstrate an understanding of trade.', 'Draw conclusions from a graph.', 'Explain how people perform a rite.', 'Describe the design of a play.', 'Communicate an understanding of data.'].some(T.asksDoing)
     && T.namesDoing('w; this lesson teaches the words, and leaves out reciting them') && !T.namesDoing('w; this lesson teaches reciting, and leaves out the rest'), JSON.stringify([code, plantWhole.whole.length, plantHides.hides.length]));
+}
+// Grade 1's Common Core lines, held to the plan (pass QV, the source read: five lessons' lines had changed the standard's words, four quoted none, and
+// the plan's row of one code did not name a lesson that cites it). In each lesson of the seven courses pass QV built, every Common Core code opens a
+// bracket, its words before "; this lesson" are the plan row's own words (an opening of them where the line says in part), and that row names the
+// lesson; and a row that names one of these lessons is cited by it. Plants: the read's own three finds, put back.
+{
+  const G1 = ['numbers-1', 'adding-1', 'shapes-1', 'reading-1', 'stories-1', 'writing-1', 'speech-1']; const mods = G1.flatMap((c) => L.getCourse(c).modules);
+  const flat = (t) => t.toLowerCase().replace(/\s+/g, ' ').replace(/[ .;]+$/, ''); const CODE = /(?<![\w.])((?:RF|RL|RI|L|W|SL)\.1\.\d+(?:\.[A-Z])?|1\.(?:NBT|OA|G|MD)\.[A-D]\.\d+(?:\.[A-Z])?)(?![\w])( in part)?( \()?/gi;
+  const rowsOf = CURRICULUM.flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS').map((r) => [r.code.toUpperCase(), r]));
+  const inside = (s, i) => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === '(') d += 1; if (s[j] === ')' && --d === 0) return s.slice(i + 1, j); } return s.slice(i + 1); };
+  // A line in part may leave words out, and one quoted whole only its examples and later sentences (For example, and the cases told one by one); neither may bring in a word or turn two around.
+  const words = (x) => x.toLowerCase().match(/[a-z0-9]+/g) || []; const inOrder = (said, row, whole) => { const a = words(said); const b = words(row); if (whole) return row.replace(/, e\.g\., .*/, '').split(/\.(?= [A-Z])/).some((x, k, all) => words(all.slice(0, k + 1).join('. ')).join(' ') === a.join(' ')); let i = 0; for (const w of b) if (w === a[i]) i += 1; return a.length > 3 && i === a.length; };
+  let read = 0; const faults = (id, line, rows = rowsOf) => { const out = []; const cited = []; for (const m of line.matchAll(CODE)) { const code = m[1].toUpperCase(); cited.push(code); read += 1; const mine = rows.filter(([c]) => c === code).map(([, r]) => r);
+    const parent = !mine.length && rows.some(([c]) => c === code.replace(/\.[A-Z]$/, '')); if (!mine.length && !parent) { out.push(`${id} cites ${code}, which has no row`); continue; }
+    if (!m[3]) { out.push(`${id} quotes no words of ${code}`); continue; } if (parent) continue;
+    const said = flat(inside(line, m.index + m[0].length - 1).split(/; (?=this lesson)/)[0]); if (!mine.some((r) => inOrder(said, r.text, !m[2]))) out.push(`${id} changes the words of ${code}: ${said.slice(0, 80)}`);
+    if (!mine.some((r) => r.moduleIds.includes(id))) out.push(`the plan's row ${code} does not name ${id}`); }
+    for (const [c, r] of rows) if (r.moduleIds.includes(id) && /^(?:1\.|[A-Z]+\.1\.)/.test(c) && !cited.includes(c)) out.push(`the plan's row ${c} names ${id}, whose line does not cite it`); return out; };
+  const lineOf = (id) => (L.getModule(id).sources || []).join(' '); const found = mods.flatMap((m) => faults(m.id, lineOf(m.id)));
+  const talk = lineOf('add-to-the-talk').replace('(e.g., listening to others with care, speaking one', 'such as listening to others with care and speaking one'); const story = lineOf('my-true-story').replace(/W\.1\.3 in part \(.*?; this lesson/, 'W.1.3 in part (this lesson');
+  const short = rowsOf.map(([c, r]) => [c, c === 'L.1.2.D' ? { ...r, moduleIds: ['fix-the-sentence'] } : r]);
+  const plants = [faults('add-to-the-talk', talk), faults('my-true-story', story), faults('which-spelling', lineOf('which-spelling'), short)];
+  ok(`every Common Core code a grade 1 lesson cites is quoted in the standard's own words and stands on a plan row that names the lesson (${read} citations of ${mods.length} lessons)`, found.length === 0 && read >= 120 && plants.every((p) => p.length === 1), found.slice(0, 12).join(' | ') || JSON.stringify(plants));
 }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

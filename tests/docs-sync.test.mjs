@@ -2678,8 +2678,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     "| **What pass OJ learned (Claude's, from the build, the reads and the report-file trial):**"];   // the learned row since the final read's M4
   const ANSWER = '- Q156. Answered in pass OJ (Mikey: "Yes to the Fable read"';
   // The line as pass PP left it, at Mikey's words of December 24 on models (a reader of its own, on Fable through pass PP and on Opus since); its
-  // words until then are in docs/CLAUDE-HISTORY.md, held by pass QQ's block at the end of this file.
-  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Fable through pass PP, on Opus since, by the model map below) reads those sections whole at each pass's start and returns the rows that bind the pass, which the lead reads.";
+  // words until then are in docs/CLAUDE-HISTORY.md, held by pass QQ's block at the end of this file. Pass QV changed it at his word of December 28,
+  // 2026 (Opus, and before any engineer); its pass QR words are in docs/CLAUDE-HISTORY.md's pass QV block.
+  const MANUAL_LINE = "Since Mikey's answer to Q156 (pass OJ) a reader of its own (on Opus, at his word of December 28, 2026) reads those sections whole at each pass's start, before any engineer, and returns the rows that bind the pass, which the lead reads.";
   const RULES_OPEN = '- Rules audit (2026-10-06, pass LD, Mikey): ';
   const DIGESTS = { [qName]: '22517652', [mName]: '27520174', [kName]: 'ab2a8981', [iName]: 'e4ed4c2f', [cName]: '17adce4d' };
   const inside = (h, name) => { const a = h.indexOf(`<!-- ${name}: begin -->\n`); const b = h.indexOf(`\n<!-- ${name}: end -->`); return a < 0 || b < a ? '' : h.slice(a + `<!-- ${name}: begin -->\n`.length, b); };
@@ -3274,5 +3275,24 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const plants = [judge(audit, flip(BLOCKS[0][0])) === 'digest 0', judge(audit, flip(BLOCKS[1][0])) === 'digest 1', judge(audit.replace(NOTE, ''), hist) === 'rows',
     LINES.every((l) => judge(audit.replace(l, () => `${l.slice(0, 7)} Open (`), hist) === l.slice(2, 6))];
   ok("docs/RULES-AUDIT-HISTORY.md keeps Q164, Q165 and Q166 as they were asked, each answered in one line in section 11, and the two rows on grade 1's bare vowels as pass QR left them, each changed and carrying its note once (each digest broken, a note taken out and each answer turned back to Open, planted, caught)", judge(audit, hist) === '' && plants.every(Boolean), JSON.stringify([judge(audit, hist), plants])); }
+// Pass QV's records: the lines and rows made stale by grade 1's rebuild, their pass QU words in the history by a digest, each live line changed, the
+// five that are rows or lines of their own carrying the note once, and the Q85 row naming them; CLAUDE.md's line on the read at a pass's start as pass QR
+// left it, in docs/CLAUDE-HISTORY.md by its digest; the pass's new rows, each once; and Q167 as it was asked, by its digest, answered in one line in section 11. Every fault is planted.
+{ const { createHash } = await import('node:crypto'); const at = (f) => readFileSync(new URL('../' + f, import.meta.url), 'utf8'); const hist = at('docs/RULES-AUDIT-HISTORY.md'); const audit = at('docs/RULES-AUDIT.md'); const manual = at('docs/CLAUDE-HISTORY.md');
+  const ROWS = 'RULES-AUDIT rows as pass QU left them, before pass QV corrected them under Q85, word for word'; const LINE = 'CLAUDE.md line as pass QR left it, before pass QV changed it, word for word';
+  const NOTE = "Corrected in place in pass QV, under Mikey's answer to Q85, its pass QU words in docs/RULES-AUDIT-HISTORY.md's pass QV block for Q85."; const NAMED = "Corrected in pass QV, under Mikey's answer to Q85, their pass QU words in";
+  const ASKED = "RULES-AUDIT section 11's answered questions in pass QV, word for word"; const Q167 = '- Q167. Answered in pass QV (Mikey: option A on its card, "Gentle and true", ';
+  const NEW = ["| **Grade 1's math, reading, writing and speaking, whole since pass QV", '| **What pass QV learned', '| **Finishing a course opens its next one once (pass QV', '| **A course that became two stays whole for a child who had it (pass QV', '| **The rules are read before anything is built, and Opus reads them'];
+  const inside = (h, n) => { const o = `<!-- ${n}: begin -->\n`; const i = h.indexOf(o); const j = h.indexOf(`\n<!-- ${n}: end -->`); return i < 0 || j < i ? '' : h.slice(i + o.length, j); };
+  const dig = (x) => createHash('sha256').update(x, 'utf8').digest('hex').slice(0, 8);
+  const judge = (a, h, m) => { const faults = []; const live = a.split('\n'); if (dig(inside(h, ROWS)) !== '414787d3') faults.push('digest'); if (dig(inside(m, LINE)) !== '13785857') faults.push('manual');
+    if (dig(inside(h, ASKED)) !== '2cc25259') faults.push('asked'); if (live.filter((l) => l.startsWith(Q167) && / Its rule lives in /.test(l)).length !== 1 || a.includes('\n- Q167. Open')) faults.push('Q167');
+    if (inside(hist, ROWS).split('\n').some((r) => live.includes(r))) faults.push('unchanged'); if (live.filter((l) => l.split(NOTE).length === 2).length !== 5 || a.split(NOTE).length !== 6) faults.push('note'); if (!a.includes(NAMED)) faults.push('named');
+    for (const r of NEW) if (live.filter((l) => l.startsWith(r)).length !== 1) faults.push(`row ${r.slice(4, 30)}`); return faults.join(); };
+  const old = inside(hist, ROWS); const back = old.split('\n')[2];
+  const plants = [judge(audit, hist.replace(old, () => 'x' + old), manual) === 'digest', judge(audit, hist, manual.replace(inside(manual, LINE), (x) => 'x' + x)) === 'manual', judge(audit + '\n' + back, hist, manual) === 'unchanged',
+    judge(audit, hist.replace(inside(hist, ASKED), (x) => 'x' + x), manual) === 'asked', judge(audit.replace(Q167, () => '- Q167. Open ('), hist, manual) === 'Q167',
+    judge(audit.replace(NOTE, ''), hist, manual) === 'note', judge(audit.replace(NAMED, ''), hist, manual) === 'named', NEW.every((r) => judge(audit.split('\n').filter((l) => !l.startsWith(r)).join('\n'), hist, manual).includes(`row ${r.slice(4, 30)}`))];
+  ok(`docs/RULES-AUDIT-HISTORY.md keeps the ${old.split('\n').length} lines pass QV corrected as pass QU left them, five carrying their note once and the Q85 row naming all; docs/CLAUDE-HISTORY.md keeps CLAUDE.md's line on the start read; and the pass's ${NEW.length} new rows stand once each; and Q167 is kept as it was asked and answered in one line (a digest broken in each, an old line put back, Q167 turned back to Open, a note and the name taken out and each row taken out, planted, caught)`, judge(audit, hist, manual) === '' && plants.every(Boolean), JSON.stringify([judge(audit, hist, manual), plants])); }
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

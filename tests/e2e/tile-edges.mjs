@@ -32,9 +32,9 @@ let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passe
 // Every kind of answer a tile draws as a drawing (choiceFace in ui.jsx): until round one's code check the counted groups, the clocks, the
 // writing and the looks of dots were left out as "read by their own checks", and none was; with them read, dots on a dark tile, bars on a
 // light one and digital clocks on a dark one fell short.
-const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
+const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
   'coder',   // since pass QS (engineer T1): Tell and show's, First, next, then, last's and Do it again's parts, steps, patterns, loops and paths
-  'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'joined', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'print',
+  'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'print',
   'parts', 'fingers', 'things',   // since pass OE: the two parts, the hands and the blocks on an answer tile
   'sticks',   // since pass OF (engineer E1): the pieces of a shape, a group of sticks or a shape of sticks, on an answer tile
   'where',   // since pass OH (engineer E1): a thing alone, a thing at a place, a shelf of toys, an animal by a tree, on an answer tile
@@ -59,12 +59,17 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'making',   // since pass PP (engineer PA1): an art material, what it made, or a thing glued or laid down, on an answer tile
   'handy',   // since pass PP (engineer PC4): a hand and what it does, a step that keeps us clean or a moment of the day, on an answer tile
   'safely',   // since pass PP (engineer PC5): a slide, a swing, a place in a school or what a child does there, on an answer tile
+  'compare', 'openline',   // pass QV (engineer E6): a sign, two numbers and the sign between them, or an open number line
+  'cents',   // pass QV (engineer E11): a coin or a group of coins, on an answer tile
+  'bundle',   // pass QV (engineer E1): ten frames, bundles of ten sticks with loose ones, and a hundred square with strips and single squares
   'teens',   // since pass QQ (engineer KC4): a group past ten, a full ten frame and its loose ones, on an answer tile
   'fix',   // since pass OO (engineer EB4): a problem, a thing to try, a bridge, a change or a step, on an answer tile
   'friendart', 'learntool',   // since pass PP (engineer PA3): a friend's art, a hand or a friend by it, and a tool or a thing people did not make, on an answer tile
   'folk',   // since pass OO (engineer EC1): a person, a picture of two people, or a family's food, music, clothes or day, on an answer tile
   'tray', 'tenframe',   // since pass QQ (engineer KC1): a tray of dots, or an empty one, and a ten frame, on an answer tile
   'skylab',   // since pass QR (engineer S1): a thing and its light, a wall, a time of day, a weather chart or picture, or a thing the wind moves, on an answer tile
+  'measure',   // since pass QV (engineer E4): a thing over units, on a ruler or in order, on an answer tile
+  'chart',   // since pass QV (engineer E10): a clock, tally marks, a T-chart or a bar graph
   'lay', 'sorted',   // since pass QQ (engineer KC8): two ribbons, two towers, or shapes sorted into trays, on an answer tile
   'serve',   // since pass QT (engineer CA): Rules at home, at school and in town's to We vote's rules, helpers, workers, votes and ages
   'howto',   // since pass QU (engineer F): a step of a job, a kind of page, a part of the plan for finding out, a way to show an answer, a book or a place to look
@@ -72,8 +77,14 @@ const KINDS = ['jot',   // since pass QU (engineer C): kindergarten's first writ
   'hearth',   // since pass QT (engineer CB): Needs first's, Families alike and different's and Technology's things, families, traditions and tools
   'atlas',   // since pass QT (engineer CE): Over, under, near and far's to Land, water and weather's places, maps, globes and houses
   'money',   // since pass QT (engineer EC): Needs, wants and choices' to Trading and markets' coins, jars, banks, stores and workers
+  'yarn',   // since pass QV (engineer S2): old tales, stages, two tellers and a poem's lines, each in its own frame
+  'folio',   // since pass QV (engineer S4): signs, pages, books and rings, each in its own frame
+  'memo',   // since pass QV (engineer W4): comment cards, letters, places to look and book covers, each in its own frame
+  'saga',   // since pass QV (engineer S1): Stories and Books' rows of balls, book covers and small scenes, each in its own frame
   'tale',   // since pass QU (engineer A): Stories and True Books' animals, places and tales, each in its own frame
   'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint
+  'geo',   // since pass QV (engineer E3): grade 1's shapes, line drawings, endings, cuts and shares
+  'blox',   // since pass QV (engineer E9): grade 1's solids, joined shapes and piles of cubes
   'draft',   // since pass QU (engineer E): Plan My Story's and Say a Little More's drawings, each in its own frame
   'mind',   // since pass QT (engineer PS): My brain and my senses to Fair shares' senses, dark shapes, faces, plans, friends, reasons and shares
   'studio',   // since pass QT (engineer SA): kindergarten Speech's and Art's children, steps, lines, pictures, beats and instruments
@@ -182,7 +193,7 @@ const readEdge = (page, b64, tiles) => page.evaluate(async ([png, tl]) => {
 // The drawing on its tile, every background up its ancestors made clear (put back after the shot), shot alone at twice the size.
 const shoot = async (page, token, plant = null) => {
   const handle = await page.evaluateHandle(([tok, pl]) => { const b = [...document.querySelectorAll('button[data-choice]')].find((e) => e.getAttribute('data-choice') === tok); if (!b || !b.firstElementChild) return null; const f = b.firstElementChild;
-    window.__edgeWas = []; for (let e = f; e; e = e.parentElement) { window.__edgeWas.push([e, e.getAttribute('style')]); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('box-shadow', 'none', 'important'); }
+    window.__edgeWas = []; for (let e = f; e; e = e.parentElement) { window.__edgeWas.push([e, e.getAttribute('style')]); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('box-shadow', 'none', 'important'); if (e !== f) e.style.setProperty('border-color', 'transparent', 'important'); }   // the tile's border too (pass QV, the screen read): a wide scene reaches it, and its pale line was read as the drawing's edge; the drawing's own border stays, since an empty tray is nothing else
     window.__edgeWas.push([document.documentElement, document.documentElement.getAttribute('style')]); document.documentElement.style.setProperty('background', 'transparent', 'important');
     // A plant: every color of the drawing turned the tile's own ({ all: color }), or only its outlines ({ strokes: color }).
     if (pl) { window.__edgePlant = [...f.querySelectorAll('*')].map((n) => [n, n.getAttribute('fill'), n.getAttribute('stroke'), n.getAttribute('stroke-width')]); for (const n of f.querySelectorAll('*')) { if (pl.all && n.getAttribute('fill') && n.getAttribute('fill') !== 'none') n.setAttribute('fill', pl.all); const st = pl.all || pl.strokes; if (n.getAttribute('stroke') && n.getAttribute('stroke') !== 'none') { n.setAttribute('stroke', st); if (pl.width) n.setAttribute('stroke-width', String(pl.width)); } } }

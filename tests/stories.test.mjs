@@ -385,8 +385,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
   ok(`no early-years story names a child with a letter's name (Bea, Dee, Jay, Kay, Elle, Vee, Zee; ${early.length} read)`, early.length >= 200 && named.length === 0, named.join(', ')); }
 // Short runs across a paragraph break (pass MK, the story check): the flow rules read inside a paragraph, so three short sentences
 // could still run across a break. crossBreakRuns (tools/story-flow.mjs) finds them with the flow tool's own rules; pre-K 3 has
-// none, and the early years' 15 may only fall (node tools/story-flow-audit.mjs lists them). 14 since pass ML (First Steps' read).
-{ const { crossBreakRuns } = await import('../tools/story-flow.mjs'); const RUNS_LIMIT = 12; const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']);
+// none, and the early years' 15 may only fall (node tools/story-flow-audit.mjs lists them). 14 since pass ML (First Steps' read), 10 since pass QV's join.
+{ const { crossBreakRuns } = await import('../tools/story-flow.mjs'); const RUNS_LIMIT = 10; const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']);
   const gradeOf = (id) => { const c = L.COURSES.find((x) => x.id === id || x.modules.some((m) => m.id === id)); return c ? c.grade : null; };
   const all = [...Object.entries(STORIES).map(([id, s]) => [id, s]), ...Object.entries(COURSE_STORIES).map(([id, s]) => [id, s, `course:${id}`]), ...Object.entries(MASTERY_STORIES).map(([id, s]) => [id, s, `mastery:${id}`])];
   const runs = []; for (const [id, s, label] of all) { const g = gradeOf(id); if (EARLY.has(g)) for (const r of crossBreakRuns(s.words)) runs.push([g, `${label || id} ${r.map((i) => i + 1).join('-')}`]); }
@@ -394,8 +394,8 @@ for (const [, cs, id] of LONG_ENTRIES) {
   ok(`short runs across a paragraph break: pre-K 3 has none, and the early years' ${runs.length} stay at ${RUNS_LIMIT} or fewer`, pk3.length === 0 && runs.length <= RUNS_LIMIT, [...pk3, ...runs].slice(0, 6).map(([g, x]) => `${g} ${x}`).join('; ')); }
 // Even stretches and Then after Then across a paragraph break (pass ML, the story check's second read): the brief reads all three
 // flow rules across a break, and crossBreakEven (tools/story-flow.mjs) is the tool for the other two. A course reviewed at the
-// refined standard joins REVIEWED_FLOW and holds none; the rest of the early years stay under EVEN_LIMIT, which only falls.
-{ const { crossBreakEven, sentencesOf } = await import('../tools/story-flow.mjs'); const EVEN_LIMIT = 65; const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']);
+// refined standard joins REVIEWED_FLOW and holds none; the rest of the early years stay under EVEN_LIMIT, which only falls (53 since pass QV's join, from 65).
+{ const { crossBreakEven, sentencesOf } = await import('../tools/story-flow.mjs'); const EVEN_LIMIT = 53; const EARLY = new Set(['PK3', 'PK4', 'K', '1', '2']);
   const REVIEWED_FLOW = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk']);
   const courseOf = (id) => L.COURSES.find((x) => x.id === id || x.modules.some((m) => m.id === id));
   const all = [...Object.entries(STORIES).map(([id, s]) => [id, s]), ...Object.entries(COURSE_STORIES).map(([id, s]) => [id, s, `course:${id}`]), ...Object.entries(MASTERY_STORIES).map(([id, s]) => [id, s, `mastery:${id}`])];
@@ -460,7 +460,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
     'yellow-and-green': 'the lesson\'s banana and grass and "easy to see ... because the colors are different", said as "like" and "tell apart"',
   };
   // tell-and-show (kindergarten technology) joined in round two, when a sentence of two words stopped counting as an echo.
-  const MORAL_WAITING = ['teen-numbers', 'subtracting-to-20', 'writing-numbers', 'quick-looks', 'counting-to-120', 'number-sentences-and-stories', 'solid-shapes-1', 'measuring-length', 'tallies-and-graphs', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'hard-or-soft', 'magnets', 'habitats'];
+  const MORAL_WAITING = ['quick-looks', 'signs-around-town', 'then-and-now', 'producers-and-consumers', 'maps-of-our-town', 'saving-for-a-goal', 'first-then-do', 'hard-or-soft', 'magnets', 'habitats'];
   const REVIEWED = new Set(['very-first-steps-pk3', 'listen-and-point-pk3', 'first-steps-pk', 'first-sounds-pk', 'counting-k']);
   const missed = []; let read = 0;
   for (const c of L.COURSES) { if (!c.readAloud) continue;

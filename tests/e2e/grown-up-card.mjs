@@ -65,7 +65,7 @@
 // picture hidden until Ready and its buttons numbered after it, as the which-sound kinds' are; its card holds the question, so 26 still
 // ask. Since then every heard card's line after its list is read too, worked out here from the question: each button's sound again where
 // the question shows a letter, each button's answer again where it shows a picture with print.
-// Since pass QR kindergarten's rebuilt Letters lessons join, 109 banks in all: seventeen picture cards (ten until then; the picture that
+// Since pass QR kindergarten's rebuilt Letters lessons join, 109 banks then and 112 since pass QV: seventeen picture cards (ten until then; the picture that
 // ends with a letter's sound, the two words two letters leave over, and the four sounding out kinds whose answers are pictures) and 44
 // hiding kinds whose card asks the grown-up to read the question after Ready (26 until then; the eighteen are Letter sounds' picture, the two
 // words left over, the vowel's yes or no, the ten sounding out kinds, and Spell a word's and the sight words' four with a part missing).
@@ -224,7 +224,10 @@ for (const theme of ['light', 'dark']) {
     // After Ready a hiding kind shows its picture and its question alone, with no setup line.
     // (The sign word kind prints its setup after Ready, since round one's code read in pass NH: its words name no letter and point at the sign.)
     if (card.hides && (!s.picture === !!q.visual || (s.setup === null ? null : flat(s.setup)) !== (want.story ? flat(want.story) : null))) faults.alone.push({ where, step: 'after Ready', picture: s.picture, setup: s.setup });
-    if (added.some((x) => !own.includes(x) && words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
+    // Since pass QV: a word of the question's own printed line that the answer does not say ("Tap what you hear." and the card's "This gift is for
+    // you.") is the question itself, and tells nothing; a word the answer says is still caught wherever it prints.
+    const line = words(q.printed || '').filter((x) => !words(q.answer).includes(x));
+    if (added.some((x) => !own.includes(x) && !line.includes(x) && words(s.beside).includes(x))) faults.after.push({ where, beside: flat(s.beside), added });
     if (card.sounds && (s.choices.some((c, i) => c.number !== String(i + 1) || c.face !== String(i + 1)) || s.choices.some((c) => card.sounds.includes(c.face)))) faults.numbers.push({ where, faces: s.choices.map((c) => c.face) });
     if (card.sounds && new Set(s.numberTops).size !== 1) faults.row.push({ where, tops: s.numberTops });
     if (s.focused !== `choice:${q.choices[0]}`) faults.focus.push({ where, step: 'after Ready', focused: s.focused });
@@ -250,9 +253,9 @@ for (const theme of ['light', 'dark']) {
     { const want2 = ellsIn(s.feedback); const got = s.ells.map((e) => e.t); if (want2.length) ellReasons += 1; if (JSON.stringify(got) !== JSON.stringify(want2) || s.ells.some((e) => !e.serif)) faults.ells.push({ where, step: 'reason', want: want2, got: s.ells }); }
     if (s.card) faults.together.push({ where, step: 'after a wrong tap' });
   }
-  // 109 banks since pass QR, the forty-one of kindergarten's rebuilt Letters lessons added; 68 since pass OD, Draw and write about a story's p4-daws-letter added (its pin after Ready below was raised then and this one
+  // 115 banks since pass QV, two of grade 1's handwriting banks, its three quick words banks and one of its spelling banks added; 109 since pass QR, the forty-one of kindergarten's rebuilt Letters lessons added; 68 since pass OD, Draw and write about a story's p4-daws-letter added (its pin after Ready below was raised then and this one
   // missed, so the browser run on the pass's frozen copy failed here, in both themes, with no fault in the banks).
-  ok(`${theme}: before Ready each of the ${banks.length} banks shows the grown-up's card with its words and no answers or Check answer, at seeds 1 and 2 (Q91 (a); Q96 (a); Q98 (a); since pass NS, Q122 (a), Print tells us something's what this print tells us)`, faults.before.length === 0 && banks.length === 109, faults.before.slice(0, 3));
+  ok(`${theme}: before Ready each of the ${banks.length} banks shows the grown-up's card with its words and no answers or Check answer, at seeds 1 and 2 (Q91 (a); Q96 (a); Q98 (a); since pass NS, Q122 (a), Print tells us something's what this print tells us)`, faults.before.length === 0 && banks.length === 115, faults.before.slice(0, 3));
   ok(`${theme}: in the kinds whose picture or letter hides (${hidden} questions), the card stands alone before Ready and with the words again, and after Ready the picture and the question show with no setup line but the four kinds' own (Q97 (a); Q98 (a))`, faults.alone.length === 0 && hidden === 2 * L.GROWN_UP_CARD_HIDES.size && hidden === 2 * 50, faults.alone.slice(0, 3));
   ok(`${theme}: Ready shows the answers under the same print, with Show the words again, and no word the card added prints beside them`, faults.after.length === 0, faults.after.slice(0, 3));
   ok(`${theme}: a which-sound card lists its sounds in the buttons' order, and since pass NS the print card its answers, and their buttons show their numbers, never a sound or an answer`, faults.numbers.length === 0, faults.numbers.slice(0, 3));
@@ -302,7 +305,7 @@ for (const theme of ['light', 'dark']) {
   await page.close();
 }
 // Check answer above the fold after Ready (pass NI's round one screen read): on a 375 by 667 phone, in both themes, as a child the educator
-// added sees the question (no Walkthrough Mode tab), every one of the banks on the list (44 in pass NI, 58 in pass NK, 66 in pass NL, 67 in pass NS, 68 since pass OD, with Draw and write about a story's letter, 109 since pass QR, with kindergarten's Letters lessons) at seeds 1 to 6 is shown with no voice, Ready is tapped, and
+// added sees the question (no Walkthrough Mode tab), every one of the banks on the list (44 in pass NI, 58 in pass NK, 66 in pass NL, 67 in pass NS, 68 since pass OD, with Draw and write about a story's letter, 109 since pass QR, with kindergarten's Letters lessons, 112 since pass QV, with grade 1's quick words) at seeds 1 to 6 is shown with no voice, Ready is tapped, and
 // Check answer must end above the fold, its bottom read with the test page's own margin taken off (the fold check reads the same with a
 // voice). Near miss: Show the words again put back between the answers and Check answer, where round one had it, on Write it by its
 // sounds' word kind at seed 2, caught.
@@ -341,7 +344,7 @@ for (const theme of ['light', 'dark']) {
     }
   }
   ok(`${theme}: after Ready, Check answer ends above a 375 by 667 phone's fold on all ${banks.length} banks at seeds 1 to 6, read as a child sees them (${read} questions, the lowest ending at ${highest}; Show the words again at the foot of the question's card, where round one had it, planted on the word kind, caught at ${planted})`,
-    child && read === 6 * banks.length && banks.length === 109 && under.length === 0 && planted !== null && planted > 667, { child, under: under.slice(0, 4), planted });
+    child && read === 6 * banks.length && banks.length === 115 && under.length === 0 && planted !== null && planted > 667, { child, under: under.slice(0, 4), planted });
   await page.close();
 }
 // A 320 by 568 phone (since round one's reads, pass NG): wherever Ready sits below the fold the scroll cue shows and a tap on it brings

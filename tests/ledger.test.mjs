@@ -177,9 +177,13 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   ok(`hands and skin are said where a person is drawn and nowhere else (clock hands, animal faces, solid faces, a class garden, a grown-up's shoe; since pass NY the person reader's rows and ${CATCHES.length} catches of its words)`, wrong.length === 0 && hasPerson('a crossing guard waving') && !hasPerson('the long hand on the 3') && !hasPerson('A clock with hands pointing to 3') && !hasPerson('a round clock with a plain white face, its only marks two black hands') && !hasPerson("a grown-up's big shoe") && hasPerson("a little boy's toes")
     && !hasPerson('A row of jars on a windowsill, wonder-filled and vibrant, stylized, curious, curious and patient') && !hasPerson('A progress bar on a laptop, wonder-filled and vibrant, stylized, curious, patient and hopeful') && hasPerson('a young patient on a clinic bed') && hasPerson('a patient and a chart on a clinic bed') && catchesMissed.length === 0, [...wrong, ...catchesMissed].join(','));
   // A picture EARMARKS A6 lists asks for drawn writing its bans forbid, so its row waits to be re-planned.
+  // The floor fell from 150 to 145 in pass QV (writer WY): grade 1's four handwriting stories were told anew around people and things,
+  // what is written turned away or under a hand, so their eighteen rows were re-planned and left the list (163 before, 145 now).
+  // It fell again, to 141, in round four (writer WZ): Past one hundred's story has cans and boxes in its pictures, each sign's blank back
+  // toward us, so its four rows left the list (145 before, 141 now).
   const replan = replanSerials(earmarks); const csv = readFileSync('docs/LEONARDO-PROMPTS.csv', 'utf8').trim(); const want = csvText(ledger, earmarks);
   const waiting = want.split('\n').filter((l) => l.endsWith(',"Re-plan first (A6)"')).length;
-  ok('every Needed picture EARMARKS A6 lists waits as Re-plan first (A6) in the spreadsheet', replan.size >= 150 && waiting === all.filter((r) => replan.has(r[0]) && r[5] === 'Needed').length && waiting > 0, `${replan.size} listed, ${waiting} waiting`);
+  ok('every Needed picture EARMARKS A6 lists waits as Re-plan first (A6) in the spreadsheet', replan.size >= 141 && waiting === all.filter((r) => replan.has(r[0]) && r[5] === 'Needed').length && waiting > 0, `${replan.size} listed, ${waiting} waiting`);
   // Pass MM (round two's picture check): a course reviewed at the refined standard plans every picture around things (the
   // picture brief, item 3), so no picture of its own may still wait under A6. First Sounds and Letters' eleven were planned
   // around things in its round one while the A6 list still named them, and the spreadsheet told Mikey to re-plan eleven
@@ -469,7 +473,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // WR3), from 5,417: the floor stands between the 5,558 pictures without the mastery stories' and the 5,582 with them.
   // 5,584 since pass QU's two kindergarten long stories brought 12 more (CS667 to CS678, writer WR4), from 5,572: the floor stands between
   // the 5,570 pictures without the mastery stories' and the 5,594 with them.
-  const ALT_FLOOR = 5584;
+  // 6,021 since pass QV's grade 1: 79 new short stories brought 395 pictures (S5077 to S5471) and seven long stories 42 (CS679 to CS720), 437 in
+  // all, from 5,584 (writers WA to WH): the floor stands between the 6,007 pictures without the mastery stories' and the 6,031 with them.
+  const ALT_FLOOR = 6021;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -515,7 +521,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 2,015 since pass QR's 21 kindergarten short stories (S4812 to S4916), 105 more, from 1,910.
   // 2,170 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more, from 2,015; 2,215 are read, 2,167 without the mastery stories'.
   // 2,182 since pass QU's two kindergarten long stories (CS667 to CS678, writer WR4) brought 12 more, from 2,170; 2,227 are read, 2,179 without the mastery stories'.
-  const NAME_FLOOR = 2182; const hits = []; let read = 0; let readMastery = 0;
+  // 2,619 since pass QV's grade 1 brought 437 more (79 short stories and seven long ones), from 2,182; 2,664 are read, 2,616 without the mastery stories'.
+  const NAME_FLOOR = 2619; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

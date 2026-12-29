@@ -149,7 +149,8 @@ export function chooseKept(read, sel) {
 // The whole test dealt into n groups (the header's paragraph): the check parts, and the declarations that run checks of their own, each in one
 // group. Parts that share what one of them fills are joined first; then the heaviest set goes to the lightest group, in turn.
 export function groupsOf(read, n, weigh = (p) => p.text.length) {
-  const items = read.parts.filter((p) => p.checks && (p.role === 'part' || p.role === 'declaration')); const setup = read.parts.filter((p) => p.role === 'import' || p.role === 'summary' || (p.role === 'part' && !p.checks));
+  // The function every check calls, ok, counts checks but is none of its own, so it is in every group.
+  const items = read.parts.filter((p) => p.checks && (p.role === 'part' || (p.role === 'declaration' && !(p.names || []).includes("ok")))); const setup = read.parts.filter((p) => p.role === 'import' || p.role === 'summary' || (p.role === 'part' && !p.checks));
   const byName = new Map(); for (const d of read.parts) if (d.role === 'declaration') for (const x of d.names) byName.set(x, [...(byName.get(x) || []), d]);
   const closure = (first) => { const kept = new Set(first); const todo = [...first]; while (todo.length) { const p = todo.pop(); for (const x of p.uses) for (const d of byName.get(x) || []) if (!kept.has(d)) { kept.add(d); todo.push(d); } } return kept; };
   const up = new Map(items.map((p) => [p, p])); const root = (p) => { while (up.get(p) !== p) p = up.get(p); return p; }; const join = (a, b) => up.set(root(a), root(b));

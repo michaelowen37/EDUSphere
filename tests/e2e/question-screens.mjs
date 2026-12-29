@@ -11,7 +11,7 @@
 import { createRequire } from 'node:module'; import { execSync } from 'node:child_process';
 const G = execSync('npm root -g').toString().trim(); const { chromium } = createRequire(import.meta.url)(`${G}/playwright`);
 const L = await import('../../src/logic.mjs');
-import { partsOf, clockOf, toLessonLine, lessonLine } from './steady.mjs';
+import { partsOf, clockOf, toLessonLine, lessonLine, drawn } from './steady.mjs';
 // Its parts since pass QW, each a step of its own in check.sh (--part <name>; with no argument the test runs whole). In plain terms: this test took over
 // an hour and a half, and all of it ran alone after the lanes, though two of its sections alone hold real time to a limit.
 //   - clock: those two, a letter page closed in the rest between two sentences and the say-along's pauses. It runs with nothing beside it.
@@ -2061,7 +2061,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   ok('a walk to a lesson line stands on the line it was sent to though a tap is lost, and says it tapped again (pass QW; a tap swallowed, planted: the walk that only counts its taps stands on line 3 of 4, caught)', goodWalk === 4 && lostSaid.length === 1 && shortWalk === 3, { goodWalk, lostSaid, shortWalk });
   const groupOff = groups.filter((g) => g.r.length < 2 || new Set(g.r.map((x) => x.size)).size !== 1 || g.r.some((x) => x.lines !== 1 || !x.inside));
   ok(`writings a lesson line shows together are drawn at one size, the size the longest needs, each on one line inside its box, at 320 by 568, 375 by 667 and 390 by 844 in both themes (EARMARKS A102, pass NF; ${PRINT_PAIRS.length} lines, ${groups.length} reads; Spaces between words' shorter prints set back to 28 pixels at 320, planted, caught)`,
-    PRINT_PAIRS.length === 103 && groups.length === 618   // 38 lines until pass QV, grade 1's sixty-five added
+    PRINT_PAIRS.length === 104 && groups.length === 624   // 38 lines until pass QV, grade 1's sixty-six added (103 until pass QW counted them again)
       && groupOff.length === 0 && plantGroup === true, { groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
   // Section 16c (pass NF, round one's lesson read): the lone letter among pictures read in the page, each plant put back after it is read.
   const tileLetterRead = (pg, plant = '') => pg.evaluate((pl) => { const s = document.querySelector('[data-tile-letter]'); const svg = [...document.querySelectorAll('button[data-choice^="icon:"] svg')][0]; const grid = s && s.closest('button') && s.closest('button').parentElement;
@@ -2087,10 +2087,12 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
     if (pl) for (const x of xs) { const box = x.parentElement; x.style.whiteSpace = 'nowrap'; let f = 22; x.style.fontSize = `${f}px`; while (f > 12 && x.scrollWidth > box.clientWidth + 0.5) { f -= 0.5; x.style.fontSize = `${f}px`; } }
     const out = xs.map((x) => { const tops = new Set([...x.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))); return { size: parseFloat(getComputedStyle(x).fontSize), lines: tops.size, inside: x.scrollWidth <= x.parentElement.clientWidth + 0.5 }; });
     if (pl) xs.forEach((x, i) => { x.style.fontSize = was[i][0]; x.style.whiteSpace = was[i][1]; }); return out; }, plant);
+  // Until pass QW each screen stood a fixed 400 milliseconds first, most of this section's 830 seconds; drawn (steady.mjs) waits until the page
+  // stands still, and 138 of these screens read the same after it as after the 400 more.
   const choiceGroups = []; let plantChoices = null;
   for (const theme of ['light', 'dark']) { const { ctx, pg, isScreen } = await openAs(theme, 320, 568);
     for (const g of PRINT_BANKS) for (let seed = 1; seed <= 8; seed += 1) { if ((L.generateQuestion(g, seed).choices || []).filter((c) => String(c).startsWith('print:')).length < 2) continue;
-      await pg.evaluate(([gen, s]) => window.__eduTest.showQuestion(gen, s), [g, seed]); await isScreen('practice'); await pg.waitForTimeout(400); const r = await choicePrints(pg); choiceGroups.push({ theme, g, seed, r });
+      await pg.evaluate(([gen, s]) => window.__eduTest.showQuestion(gen, s), [g, seed]); await isScreen('practice'); await drawn(pg); const r = await choicePrints(pg); choiceGroups.push({ theme, g, seed, r });
       if (theme === 'light' && g === 'p4-space-which' && seed === 2) { const p = await choicePrints(pg, true); plantChoices = p.length >= 2 && new Set(p.map((x) => x.size)).size > 1; } }
     await ctx.close(); }
   const choiceOff = choiceGroups.filter((x) => x.r.length < 2 || new Set(x.r.map((y) => y.size)).size !== 1 || x.r.some((y) => y.lines !== 1 || !y.inside));

@@ -54,7 +54,9 @@ export async function toLessonLine(pg, mod, n, say = console.log) {
   const moved = (was, ms) => until((w) => { const at = [...document.querySelectorAll('[data-lesson-dots] > span')].findIndex((s) => s.hasAttribute('data-lit')); return at + 1 !== w; }, was, ms);
   let now = await lessonLine(pg);
   if (!now || now.mod !== mod || now.line > n) { await pg.evaluate((m) => window.__eduTest.openModule(m), mod);
-    await onceMore(`the lesson ${mod}`, () => pg.waitForFunction((m) => window.__eduTest.screen === 'lesson' && window.__eduTest.moduleId === m && document.querySelector('[data-lesson-dots] > span[data-lit]') === document.querySelector('[data-lesson-dots] > span'), mod, { timeout: 15000 }), say); await drawn(pg); now = await lessonLine(pg); }
+    await onceMore(`the lesson ${mod}`, () => pg.waitForFunction((m) => window.__eduTest.screen === 'lesson' && window.__eduTest.moduleId === m && document.querySelector('[data-lesson-dots] > span[data-lit]') === document.querySelector('[data-lesson-dots] > span'), mod, { timeout: 15000 }), say);
+    // A new screen asks for its top again until its settle window ends (pass JM's rule), and a tap inside it can miss.
+    await until(() => !window.__eduSettleUntil || Date.now() >= window.__eduSettleUntil, null, 5000); await drawn(pg); now = await lessonLine(pg); }
   for (let lost = 0; now.line !== n;) {
     await pg.locator(`[data-lesson-nav] button[aria-label="${now.line < n ? 'Next' : 'Go back'}"]`).first().click({ force: true });
     if (!(await moved(now.line, 2000))) { lost += 1; say(`NOTE - a tap was lost on ${mod}'s line ${now.line}, on the way to line ${n}, and is made again`); if (lost > 5) throw new Error(`${mod} will not go to line ${n}: it stands on line ${now.line} after ${lost} lost taps`); }

@@ -20519,6 +20519,7 @@ export const COURSE_GOALS = {
   'writing-k': 'Saying a whole thought, drawing it, and putting the first words and sentences on a page',
   'science-k': 'Looking closely at the sky, the weather, every living thing, and the rocks, magnets and light around us',
   'civics-k': 'Learning what it means to be part of a class, a town, a state and a country, and finding your way around them',
+  'history-k': 'Meeting people of long ago, the first peoples of this land and the ones who came after, and seeing how they lived and what they did',
   'health-k': 'Building the small daily habits that keep a body well, and knowing who to ask and what to do when something goes wrong',
   'numbers-1': 'Reading, writing, counting and comparing numbers to one hundred twenty, and seeing the tens and ones inside them',
   'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, what the equal sign means, finding a hidden number, and telling a story with a number sentence',

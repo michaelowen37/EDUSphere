@@ -1135,8 +1135,21 @@ export const COURSES = [
     title: 'Me and my community',
     audience: 'Kindergarten',
     readAloud: true,
-    linear: false,   // each lesson opens after the ones it names in requires, by its idea: the globe before Columbus, voting before elected leaders (pass QT)
-    modules: KINDER_CIVICS_MODULES(),
+    linear: false,   // each lesson opens after the ones it names in requires, by its idea: the maps before the globe, voting before elected leaders (pass QT)
+    modules: inTheirOrder(KINDER_CIVICS_MODULES()),
+  },
+  {
+    id: 'history-k',
+    // Kindergarten's second history course (pass QX, engineer YA): the people and the days of long ago that 19 TAC 113.1, Adopted 2026, asks for. civics-k keeps
+    // the child's own class, town, maps and flags. An open course: each lesson opens after the ones it names in requires. Its order is one list, HISTORYK_ORDER's.
+    linear: false,
+    keywords: ['history', 'long ago', 'first peoples', 'American Indians', 'Texas', 'America', 'stories'],
+    grade: 'K',
+    subject: 'History',
+    title: 'Stories from long ago',
+    audience: 'Kindergarten',
+    readAloud: true,
+    modules: HISTORYK_MODULES(),
   },
   {
     id: 'civics-1',
@@ -29019,45 +29032,6 @@ function KINDER_CIVICS_MODULES() { return [
     generators: ['ck-flag-stands', 'ck-flag-every', 'ck-flag-many', 'ck-flag-story', 'ck-flag-yesno'],
   },
   {
-    id: 'people-who-shaped-us',
-    order: 9,
-    title: 'Three people who shaped Texas',
-    tagline: 'Austin, Navarro and Houston',
-    requires: ['george-washington'],
-    lesson: {
-      // Rebuilt in pass QT (engineer CD; the third part of reader KRD's split of People who shaped Texas and America, whose Washington and Columbus
-      // have lessons of their own now). Three Texans, each by what he did, and what Texas was, in order, on three maps. Austin stays beside Navarro
-      // and Houston, since grade 1 has no lesson of its own on him yet (KRD's note; EARMARKS E80). Facts: the Texas Historical Commission's Casa
-      // Navarro pages and the Texas State Library's Giants of Texas History.
-      paragraphs: ['Long ago, Texas was part of Mexico. Stephen F. Austin brought about three hundred families to Texas, and they built farms and towns. People call him the Father of Texas.',
-        'José Antonio Navarro was born in San Antonio and welcomed new settlers. He was a leader of the Tejanos, Texans with Mexican and Spanish roots. In 1836 he signed the paper that said Texas was its own country, and he spoke up so that Tejanos could vote and own land like everyone else.',
-        'Sam Houston was the general of the Texas army. His army won in 1836, and Texas was free from Mexico. The people chose him to be president of their new country. Almost ten years later, Texas became one of our fifty states.'],
-      keyIdea: 'Austin brought families, Navarro welcomed settlers and spoke up for Tejanos, and Houston led the army. Texas was part of Mexico, then its own country, then a state.',
-      example: { kind: 'civic', show: 'tex.mexico+tex.own+tex.state', caption: 'Part of Mexico, then its own country, then a state.' },
-      pictures: [{ serial: 'P45', step: 2, alt: 'Stephen F. Austin beside a log cabin and a field, settlers arriving in wagons' }, { serial: 'P48', step: 7, alt: 'José Antonio Navarro at a desk with a quill and papers, the paper that made Texas its own country' }, { serial: 'P398', step: 15, alt: 'A small boy with a flat top of black hair and medium brown skin in a red and white striped shirt, standing on a street corner and pointing up at a blank green street sign on a post, his mother with long wavy black hair and medium brown skin in a denim dress standing right beside him and holding his other hand' }],
-      script: [
-        { say: 'Severin sees names on a map of Texas. Austin! Houston! Those cities have the names of real people. What did they do?', show: { kind: 'civic', show: 'map.tx' } },
-        { say: 'Long ago, Texas was part of Mexico. See, Texas and Mexico are one color on this map.', show: { kind: 'civic', show: 'tex.mexico' } },
-        { say: 'Stephen F. Austin helped about three hundred families settle in Texas. A settler is someone who moves to a new place to live.', show: { kind: 'civic', show: 'tex.cabin' } },
-        { say: 'What did the families build in Texas? Farms and towns. Why is Austin called the Father of Texas? He helped families settle here. Our capital city has his name.', show: { kind: 'civic', show: 'tex.cabin' } },
-        { say: 'José Antonio Navarro was born in San Antonio. What did Navarro do when new settlers came? He welcomed them.', show: { kind: 'civic', show: 'tex.door' } },
-        { say: 'Navarro was a leader of the Tejanos. Who are Tejanos? Texans with Mexican and Spanish roots. He welcomed others, and he spoke up for his own people too.', show: { kind: 'civic', show: 'tex.door' } },
-        { say: 'Then leaders signed a paper. What did the paper Navarro signed say? Texas is its own country!', show: { kind: 'civic', show: 'tex.paper' } },
-        { say: 'Navarro helped write the rules for Texas on paper too. What did he want Tejanos to be able to do? Vote and own land, like everyone else.', show: { kind: 'civic', show: 'tex.paper' } },
-        { say: 'Sam Houston was a general. What did he lead? The Texas army. In 1836 his army won, and Texas was free from Mexico.', show: { kind: 'civic', show: 'tex.general' } },
-        { say: 'Now Texas was its own country, with a color of its own on the map. The people chose General Houston to be its president.', show: { kind: 'civic', show: 'tex.own' } },
-        { say: 'Almost ten years later, Texas joined the United States. Now Texas is one of our fifty states.', show: { kind: 'civic', show: 'tex.state' } },
-        { say: 'Put the maps in order. Which map shows Texas first in this story? Texas as part of Mexico. Next, Texas is its own country. Last, Texas is a state.', show: { kind: 'civic', show: 'tex.mexico+tex.own+tex.state' } },
-        { say: 'Who is he? He brought families to Texas. Stephen F. Austin! He was a Tejano, and he signed the paper. José Antonio Navarro! He led the army that won. Sam Houston!', show: { kind: 'civic', show: 'tex.cabin+tex.paper+tex.general' } },
-        { say: 'Which picture goes with Sam Houston? The general on his horse! Which one goes with Stephen F. Austin? The family by their cabin.', show: { kind: 'civic', show: 'tex.cabin+tex.general' } },
-        { say: 'Is a leader welcoming people here? Yes, look at the open door. Is a general riding here? Yes, on his brown horse.', show: { kind: 'civic', show: 'tex.door+tex.general' } },
-        { say: 'Now you try, with your grown-up. Read the names on streets, schools and towns near you. Pick one, and find out who that person was.', show: null },
-      ],
-    },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.11B in part (retell the story about Tejano leader José Antonio Navarro that describes how he welcomed settlers to present day San Antonio, Texas; this lesson teaches the story, and leaves out hearing the child retell it), K.11C in part (retell the story about Sam Houston that describes his leadership role in Texas independence from Mexico, including his role as a general; this lesson teaches the story, and leaves out hearing the child retell it) and 1.9A in part (retell the story of Stephen F. Austin as the "Father of Texas," including how he helped people settle and build communities in Texas; this lesson teaches how he helped about three hundred families settle, build farms and towns, and why he is called the Father of Texas, and leaves out hearing the child retell it), and NCSS Theme II (Time, Continuity, and Change).'],
-    generators: ['ck-tex-who', 'ck-tex-work', 'ck-tex-when', 'ck-tex-facts', 'ck-tex-yesno'],
-  },
-  {
     id: 'our-pledges',
     order: 6,
     title: 'The two pledges',
@@ -29102,7 +29076,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'near-far-left-right',
-    order: 10,
+    order: 8,
     title: 'Over, under, near and far',
     tagline: 'Words that tell where a thing is',
     lesson: {
@@ -29136,7 +29110,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'maps-and-globes',
-    order: 11,
+    order: 9,
     title: 'Maps and globes',
     tagline: 'A map has a key, and a globe is a model of the whole Earth',
     requires: ['near-far-left-right'],
@@ -29172,7 +29146,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'find-texas-on-the-globe',
-    order: 12,
+    order: 10,
     title: 'Find Texas on the globe',
     tagline: 'Continents, the ocean between them, and the piece where we live',
     requires: ['maps-and-globes'],
@@ -29207,7 +29181,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'community-city-state-country',
-    order: 14,
+    order: 11,
     title: 'My community, city, state and country',
     tagline: 'Each place is inside a bigger one',
     requires: ['find-texas-on-the-globe'],
@@ -29242,7 +29216,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'land-water-and-weather',
-    order: 15,
+    order: 12,
     title: 'Land, water and weather where we live',
     tagline: 'Look at the land and the weather, and you can tell how people live there',
     requires: ['maps-and-globes'],
@@ -29280,7 +29254,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'families-and-traditions',
-    order: 16,
+    order: 13,
     title: 'Families alike and different',
     tagline: 'What families do again and again, and kind words for a new way',
     requires: [],
@@ -29322,7 +29296,7 @@ function KINDER_CIVICS_MODULES() { return [
   },
   {
     id: 'tools-that-help',
-    order: 17,
+    order: 14,
     title: 'Technology at home and school',
     tagline: 'The job stays the same, and the tool changes',
     requires: [],
@@ -29364,9 +29338,60 @@ function KINDER_CIVICS_MODULES() { return [
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 113.1(b)(6)(D) in part (answer a question about first, the past by pointing to or describing information from a story, image, or artifact shared in class; this lesson teaches answering questions about how people did a job long ago by tapping a picture, and leaves out describing it and artifacts shared in class) and 113.1(b)(6)(C) in part (use the sequential terms first, next, then, and last to retell events from stories and describe the change over time; this lesson teaches how the tool for a job changed over time, and leaves out the sequential terms, retelling and the child\'s own describing), and NCSS Theme VIII (Science, Technology, and Society). No other expectation of the Texas TEKS for Social Studies (Adopted 2026) for kindergarten matches this lesson.'],
     generators: ['ck-tech-job', 'ck-tech-then', 'ck-tech-longer', 'ck-tech-power', 'ck-tech-screen'],
   },
+]; }
+
+// Kindergarten's Stories from long ago (pass QX, engineer YA). Each group of lessons is a function of its own, listed in GROUPS below, and HISTORYK_ORDER gives
+// every lesson its place, in Texas's own order (19 TAC 113.1, K.1 to K.14) but for what a lesson leans on, so nobody writes an order number by hand. The next
+// group adds its function's name to GROUPS and nothing else here. A lesson whose id is not in the list stops the app.
+function HISTORYK_MODULES() {
+  const HISTORYK_ORDER = ['homes-from-the-land', 'hunted-and-traded', 'stories-first-peoples-tell', 'columbus-crosses-the-ocean', 'a-shipwreck-in-texas', 'looking-for-gold', 'the-pilgrims-sail', 'help-in-a-new-place', 'rules-written-down', 'george-washington',
+    'look-at-his-portrait', 'betsy-ross-and-the-flag', 'songs-we-stand-for', 'a-priest-on-the-road', 'people-who-shaped-us', 'they-saw-a-need', 'a-wagon-that-cooks', 'she-flew', 'women-who-served'];
+  const GROUPS = [HISTORYK_FIRST_MODULES];
+  const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HISTORYK_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HISTORYK_ORDER`);
+  return built.sort((a, b) => HISTORYK_ORDER.indexOf(a.id) - HISTORYK_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
+}
+
+// The three lessons that began this course. They were civics-k's until pass QX and kept their ids, so whatever a child earned on them stays (COURSE_SPLITS).
+function HISTORYK_FIRST_MODULES() { return [
+  {
+    id: 'columbus-crosses-the-ocean',
+    title: 'Columbus crosses the ocean',
+    tagline: 'Three ships, one wide ocean, and people already there',
+    requires: ['find-texas-on-the-globe'],
+    lesson: {
+      // New in pass QT (engineer CD; the second part of reader KRD's split; 19 TAC 113.1, K.3A). It asks for Maps and globes first, since its story is
+      // told on a map. The step past the old lesson's one line: the trip in order, the way there and the way back on a map, and the Taíno, who
+      // lived on the islands already and whose word hammock we still say. P47, from the older lesson, stands on the ocean's line; its three ships
+      // are the count the words say.
+      paragraphs: ['Christopher Columbus was a sailor. In 1492 he sailed west from Spain with three ships, the Niña, the Pinta and the Santa María. He wanted to reach Asia, and he did not know the Americas were in the way.',
+        'The ships crossed the Atlantic Ocean, with only water on every side for more than a month. Then they reached an island in the Americas.',
+        'The islands were not empty. The Taíno people lived there, with their own homes, farms and words. We still use one of their words, hammock. After Columbus, people from Europe came to the Americas too, and for the people already there it was often very hard.'],
+      keyIdea: 'In 1492 Columbus sailed west from Spain, across the Atlantic Ocean, and reached the Americas. People already lived there.',
+      example: { kind: 'civic', show: 'sea.go', caption: 'West from Spain, across the Atlantic Ocean, to the Americas.' },
+      pictures: [{ serial: 'P47', step: 6, alt: 'Christopher Columbus\'s three wooden sailing ships on the ocean, land in sight' }, { serial: 'P397', step: 14, alt: 'A small girl with a high puff of black hair and dark brown skin in a teal dress, resting one finger on a big round globe on a low table, her mother with short twists and dark brown skin in a white blouse kneeling right beside her and looking at the same spot' }],
+      script: [
+        { say: 'Rosamund spins a globe. So much of it is blue, and the blue is water! Once, three ships crossed one of those oceans.', show: { kind: 'icon', name: 'globe' } },
+        { say: 'This map shows the Atlantic Ocean. North America and South America together are called the Americas. What is the water between Europe and the Americas? The Atlantic Ocean!', show: { kind: 'civic', show: 'sea.map' } },
+        { say: 'Christopher Columbus was a sailor. In 1492 his trip began in Spain. Where is the star on this map? On Spain, the orange land in Europe.', show: { kind: 'civic', show: 'sea.spain' } },
+        { say: 'Where did Columbus think he was going? To Asia. Other ships went down along Africa to get there. He wanted a new way.', show: { kind: 'civic', show: 'sea.south' } },
+        { say: 'Columbus sailed west. On this map, west is to the left. The arrow goes from Spain, across the ocean, to the Americas.', show: { kind: 'civic', show: 'sea.go' } },
+        { say: 'First, three ships left Spain. They were the Niña, the Pinta and the Santa María. There was no engine, just wind in the sails.', show: { kind: 'civic', show: 'sea.leave' } },
+        { say: 'Next, they sailed across the Atlantic Ocean. How long did it take? More than a month, with water all around!', show: { kind: 'civic', show: 'sea.sail' } },
+        { say: 'Last, they reached an island in the Americas. Columbus thought it was near Asia. It was not.', show: { kind: 'civic', show: 'sea.reach' } },
+        { say: 'Were the islands empty? No! The Taíno people already lived there. They had homes, farms and words of their own.', show: { kind: 'civic', show: 'sea.isle' } },
+        { say: 'We still use a word from the people who lived there, in these homes. A bed that hangs up and swings is a hammock!', show: { kind: 'civic', show: 'sea.isle' } },
+        { say: 'Later, more people from Europe came. What was it often like for the Taíno people on the islands? It was very hard, and many lost their homes. We tell that part of the story too.', show: { kind: 'civic', show: 'sea.isle' } },
+        { say: 'Put the trip in order. Which picture shows what happened first? The ships leaving Spain. What came next? The wide ocean. And last? The island.', show: { kind: 'civic', show: 'sea.leave+sea.sail+sea.reach' } },
+        { say: 'Which map shows how Columbus sailed to the Americas? The arrow that goes west. Which map shows the ships going home? The arrow that ends in Spain. And one arrow goes down along Africa, a way he did not go.', show: { kind: 'civic', show: 'sea.go+sea.home+sea.south' } },
+        { say: 'Is the star on Spain? Yes, on the first map. Next it is on the Atlantic Ocean, and then on the Americas. That is his whole trip.', show: { kind: 'civic', show: 'sea.spain+sea.ocean+sea.land' } },
+        { say: 'Now you try, with your grown-up. Find the Atlantic Ocean on a map or a globe. Move your finger the way the ships went, and tell what happened first, next and last.', show: null },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.3A in part (retell, using pictures, a globe, and a map, the story of Christopher Columbus, who sailed from Spain across the Atlantic Ocean and landed in the Americas in 1492; this lesson teaches the whole story with pictures and maps, and leaves out hearing the child retell it) and K.2C in part (locate, on a globe and a map, Europe, the Atlantic Ocean, North America, and Texas; this lesson teaches Europe and the Atlantic Ocean on a map, and leaves out North America, Texas and finding them on a globe), and NCSS Theme II (Time, Continuity, and Change).'],
+    generators: ['ck-sea-order', 'ck-sea-way', 'ck-sea-where', 'ck-sea-facts', 'ck-sea-yesno'],
+  },
   {
     id: 'george-washington',
-    order: 8,
     title: 'George Washington',
     tagline: 'A boy, a general, and the first president',
     requires: ['our-two-flags'],
@@ -29404,42 +29429,42 @@ function KINDER_CIVICS_MODULES() { return [
     generators: ['ck-gw-when', 'ck-gw-story', 'ck-gw-where', 'ck-gw-why', 'ck-gw-rules'],
   },
   {
-    id: 'columbus-crosses-the-ocean',
-    order: 13,
-    title: 'Columbus crosses the ocean',
-    tagline: 'Three ships, one wide ocean, and people already there',
-    requires: ['find-texas-on-the-globe'],
+    id: 'people-who-shaped-us',
+    title: 'Three people who shaped Texas',
+    tagline: 'Austin, Navarro and Houston',
+    requires: ['george-washington'],
     lesson: {
-      // New in pass QT (engineer CD; the second part of reader KRD's split; 19 TAC 113.1, K.3A). It asks for Maps and globes first, since its story is
-      // told on a map. The step past the old lesson's one line: the trip in order, the way there and the way back on a map, and the Taíno, who
-      // lived on the islands already and whose word hammock we still say. P47, from the older lesson, stands on the ocean's line; its three ships
-      // are the count the words say.
-      paragraphs: ['Christopher Columbus was a sailor. In 1492 he sailed west from Spain with three ships, the Niña, the Pinta and the Santa María. He wanted to reach Asia, and he did not know the Americas were in the way.',
-        'The ships crossed the Atlantic Ocean, with only water on every side for more than a month. Then they reached an island in the Americas.',
-        'The islands were not empty. The Taíno people lived there, with their own homes, farms and words. We still use one of their words, hammock. After Columbus, people from Europe came to the Americas too, and for the people already there it was often very hard.'],
-      keyIdea: 'In 1492 Columbus sailed west from Spain, across the Atlantic Ocean, and reached the Americas. People already lived there.',
-      example: { kind: 'civic', show: 'sea.go', caption: 'West from Spain, across the Atlantic Ocean, to the Americas.' },
-      pictures: [{ serial: 'P47', step: 6, alt: 'Christopher Columbus\'s three wooden sailing ships on the ocean, land in sight' }, { serial: 'P397', step: 14, alt: 'A small girl with a high puff of black hair and dark brown skin in a teal dress, resting one finger on a big round globe on a low table, her mother with short twists and dark brown skin in a white blouse kneeling right beside her and looking at the same spot' }],
+      // Rebuilt in pass QT (engineer CD; the third part of reader KRD's split of People who shaped Texas and America, whose Washington and Columbus
+      // have lessons of their own now). Three Texans, each by what he did, and what Texas was, in order, on three maps. Austin stays beside Navarro
+      // and Houston, since grade 1 has no lesson of its own on him yet (KRD's note; EARMARKS E80). Facts: the Texas Historical Commission's Casa
+      // Navarro pages and the Texas State Library's Giants of Texas History.
+      paragraphs: ['Long ago, Texas was part of Mexico. Stephen F. Austin brought about three hundred families to Texas, and they built farms and towns. People call him the Father of Texas.',
+        'José Antonio Navarro was born in San Antonio and welcomed new settlers. He was a leader of the Tejanos, Texans with Mexican and Spanish roots. In 1836 he signed the paper that said Texas was its own country, and he spoke up so that Tejanos could vote and own land like everyone else.',
+        'Sam Houston was the general of the Texas army. His army won in 1836, and Texas was free from Mexico. The people chose him to be president of their new country. Almost ten years later, Texas became one of our fifty states.'],
+      keyIdea: 'Austin brought families, Navarro welcomed settlers and spoke up for Tejanos, and Houston led the army. Texas was part of Mexico, then its own country, then a state.',
+      example: { kind: 'civic', show: 'tex.mexico+tex.own+tex.state', caption: 'Part of Mexico, then its own country, then a state.' },
+      pictures: [{ serial: 'P45', step: 2, alt: 'Stephen F. Austin beside a log cabin and a field, settlers arriving in wagons' }, { serial: 'P48', step: 7, alt: 'José Antonio Navarro at a desk with a quill and papers, the paper that made Texas its own country' }, { serial: 'P398', step: 15, alt: 'A small boy with a flat top of black hair and medium brown skin in a red and white striped shirt, standing on a street corner and pointing up at a blank green street sign on a post, his mother with long wavy black hair and medium brown skin in a denim dress standing right beside him and holding his other hand' }],
       script: [
-        { say: 'Rosamund spins a globe. So much of it is blue, and the blue is water! Once, three ships crossed one of those oceans.', show: { kind: 'icon', name: 'globe' } },
-        { say: 'This map shows the Atlantic Ocean. North America and South America together are called the Americas. What is the water between Europe and the Americas? The Atlantic Ocean!', show: { kind: 'civic', show: 'sea.map' } },
-        { say: 'Christopher Columbus was a sailor. In 1492 his trip began in Spain. Where is the star on this map? On Spain, the orange land in Europe.', show: { kind: 'civic', show: 'sea.spain' } },
-        { say: 'Where did Columbus think he was going? To Asia. Other ships went down along Africa to get there. He wanted a new way.', show: { kind: 'civic', show: 'sea.south' } },
-        { say: 'Columbus sailed west. On this map, west is to the left. The arrow goes from Spain, across the ocean, to the Americas.', show: { kind: 'civic', show: 'sea.go' } },
-        { say: 'First, three ships left Spain. They were the Niña, the Pinta and the Santa María. There was no engine, just wind in the sails.', show: { kind: 'civic', show: 'sea.leave' } },
-        { say: 'Next, they sailed across the Atlantic Ocean. How long did it take? More than a month, with water all around!', show: { kind: 'civic', show: 'sea.sail' } },
-        { say: 'Last, they reached an island in the Americas. Columbus thought it was near Asia. It was not.', show: { kind: 'civic', show: 'sea.reach' } },
-        { say: 'Were the islands empty? No! The Taíno people already lived there. They had homes, farms and words of their own.', show: { kind: 'civic', show: 'sea.isle' } },
-        { say: 'We still use a word from the people who lived there, in these homes. A bed that hangs up and swings is a hammock!', show: { kind: 'civic', show: 'sea.isle' } },
-        { say: 'Later, more people from Europe came. What was it often like for the Taíno people on the islands? It was very hard, and many lost their homes. We tell that part of the story too.', show: { kind: 'civic', show: 'sea.isle' } },
-        { say: 'Put the trip in order. Which picture shows what happened first? The ships leaving Spain. What came next? The wide ocean. And last? The island.', show: { kind: 'civic', show: 'sea.leave+sea.sail+sea.reach' } },
-        { say: 'Which map shows how Columbus sailed to the Americas? The arrow that goes west. Which map shows the ships going home? The arrow that ends in Spain. And one arrow goes down along Africa, a way he did not go.', show: { kind: 'civic', show: 'sea.go+sea.home+sea.south' } },
-        { say: 'Is the star on Spain? Yes, on the first map. Next it is on the Atlantic Ocean, and then on the Americas. That is his whole trip.', show: { kind: 'civic', show: 'sea.spain+sea.ocean+sea.land' } },
-        { say: 'Now you try, with your grown-up. Find the Atlantic Ocean on a map or a globe. Move your finger the way the ships went, and tell what happened first, next and last.', show: null },
+        { say: 'Severin sees names on a map of Texas. Austin! Houston! Those cities have the names of real people. What did they do?', show: { kind: 'civic', show: 'map.tx' } },
+        { say: 'Long ago, Texas was part of Mexico. See, Texas and Mexico are one color on this map.', show: { kind: 'civic', show: 'tex.mexico' } },
+        { say: 'Stephen F. Austin helped about three hundred families settle in Texas. A settler is someone who moves to a new place to live.', show: { kind: 'civic', show: 'tex.cabin' } },
+        { say: 'What did the families build in Texas? Farms and towns. Why is Austin called the Father of Texas? He helped families settle here. Our capital city has his name.', show: { kind: 'civic', show: 'tex.cabin' } },
+        { say: 'José Antonio Navarro was born in San Antonio. What did Navarro do when new settlers came? He welcomed them.', show: { kind: 'civic', show: 'tex.door' } },
+        { say: 'Navarro was a leader of the Tejanos. Who are Tejanos? Texans with Mexican and Spanish roots. He welcomed others, and he spoke up for his own people too.', show: { kind: 'civic', show: 'tex.door' } },
+        { say: 'Then leaders signed a paper. What did the paper Navarro signed say? Texas is its own country!', show: { kind: 'civic', show: 'tex.paper' } },
+        { say: 'Navarro helped write the rules for Texas on paper too. What did he want Tejanos to be able to do? Vote and own land, like everyone else.', show: { kind: 'civic', show: 'tex.paper' } },
+        { say: 'Sam Houston was a general. What did he lead? The Texas army. In 1836 his army won, and Texas was free from Mexico.', show: { kind: 'civic', show: 'tex.general' } },
+        { say: 'Now Texas was its own country, with a color of its own on the map. The people chose General Houston to be its president.', show: { kind: 'civic', show: 'tex.own' } },
+        { say: 'Almost ten years later, Texas joined the United States. Now Texas is one of our fifty states.', show: { kind: 'civic', show: 'tex.state' } },
+        { say: 'Put the maps in order. Which map shows Texas first in this story? Texas as part of Mexico. Next, Texas is its own country. Last, Texas is a state.', show: { kind: 'civic', show: 'tex.mexico+tex.own+tex.state' } },
+        { say: 'Who is he? He brought families to Texas. Stephen F. Austin! He was a Tejano, and he signed the paper. José Antonio Navarro! He led the army that won. Sam Houston!', show: { kind: 'civic', show: 'tex.cabin+tex.paper+tex.general' } },
+        { say: 'Which picture goes with Sam Houston? The general on his horse! Which one goes with Stephen F. Austin? The family by their cabin.', show: { kind: 'civic', show: 'tex.cabin+tex.general' } },
+        { say: 'Is a leader welcoming people here? Yes, look at the open door. Is a general riding here? Yes, on his brown horse.', show: { kind: 'civic', show: 'tex.door+tex.general' } },
+        { say: 'Now you try, with your grown-up. Read the names on streets, schools and towns near you. Pick one, and find out who that person was.', show: null },
       ],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.3A in part (retell, using pictures, a globe, and a map, the story of Christopher Columbus, who sailed from Spain across the Atlantic Ocean and landed in the Americas in 1492; this lesson teaches the whole story with pictures and maps, and leaves out hearing the child retell it) and K.2C in part (locate, on a globe and a map, Europe, the Atlantic Ocean, North America, and Texas; this lesson teaches Europe and the Atlantic Ocean on a map, and leaves out North America, Texas and finding them on a globe), and NCSS Theme II (Time, Continuity, and Change).'],
-    generators: ['ck-sea-order', 'ck-sea-way', 'ck-sea-where', 'ck-sea-facts', 'ck-sea-yesno'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.11B in part (retell the story about Tejano leader José Antonio Navarro that describes how he welcomed settlers to present day San Antonio, Texas; this lesson teaches the story, and leaves out hearing the child retell it), K.11C in part (retell the story about Sam Houston that describes his leadership role in Texas independence from Mexico, including his role as a general; this lesson teaches the story, and leaves out hearing the child retell it) and 1.9A in part (retell the story of Stephen F. Austin as the "Father of Texas," including how he helped people settle and build communities in Texas; this lesson teaches how he helped about three hundred families settle, build farms and towns, and why he is called the Father of Texas, and leaves out hearing the child retell it), and NCSS Theme II (Time, Continuity, and Change).'],
+    generators: ['ck-tex-who', 'ck-tex-work', 'ck-tex-when', 'ck-tex-facts', 'ck-tex-yesno'],
   },
 ]; }
 
@@ -96917,7 +96942,7 @@ export const WONDER = [
     id: 'w-early-did-the-boy-know',
     theme: 'world',
     stage: 'early',
-    courseIds: ['civics-k'],
+    courseIds: ['history-k'],
     answerMode: 'pick',
     prompt: 'George Washington was a boy before he was a president. Do you think the boy knew what he would be?',
     options: ['Maybe a little', 'No, not yet', 'Not sure'],
@@ -96943,7 +96968,7 @@ export const WONDER = [
     id: 'w-early-ships-on-the-sea',
     theme: 'world',
     stage: 'early',
-    courseIds: ['civics-k'],
+    courseIds: ['history-k'],
     answerMode: 'pick',
     prompt: 'A child lives on an island. One morning, three big ships are out on the sea. What do you think the child wonders?',
     options: ['Who is on them?', 'Will they be kind?', 'Not sure'],
@@ -102103,7 +102128,7 @@ export function makeCoursesEnabledEvent(courseIds, at) {
 // Courses that began inside another one (pass QV, joiner JV4, at the lead's word). Adding and subtracting to 20 was four lessons of Numbers to 120
 // until pass QV. A student assigned Numbers to 120 before then was assigned those lessons too, so they stay in view: the record is read as holding
 // both courses, and nothing is written into it. A course split later adds its row here, and the rules test holds what each kind of student sees.
-export const COURSE_SPLITS = [{ from: 'numbers-1', to: 'adding-1' }, { from: 'civics-1', to: 'history-1' }];   // civics-1 gave its symbols lesson to history-1 in pass QW
+export const COURSE_SPLITS = [{ from: 'numbers-1', to: 'adding-1' }, { from: 'civics-1', to: 'history-1' }, { from: 'civics-k', to: 'history-k' }];   // civics-1 gave its symbols lesson to history-1 in pass QW, and civics-k gave Columbus, Washington and the Texas leaders to history-k in pass QX
 // The courses one setting assigns: the ones it names, and beside each that has since become two, its other half, unless the setting says without.
 function coursesOfSetting(e) {
   return e.courseIds.filter((id) => getCourse(id)).flatMap((id) => [id, ...COURSE_SPLITS.filter((s) => s.from === id && !e.courseIds.includes(s.to) && !(e.without || []).includes(s.to)).map((s) => s.to)]);

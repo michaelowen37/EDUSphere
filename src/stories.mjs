@@ -10581,6 +10581,67 @@ STORIES['count-to-thirty'] = {
     '[slowly, warmly] The numbers keep going, in the same order every time. After nineteen comes twenty, and after twenty-nine comes thirty.',
   ],
 };
+// A hat for every snowman (same-number-to-ten, pass QX, writer WY1): the spread-out row looks like more than the little stack in
+// his aunt's arms, as the lesson's pots and lids do; there are no more hats to fetch, and matching one to one shows that nothing is
+// left over.
+STORIES['same-number-to-ten'] = {
+  about: 'a long row of little snowmen, a little stack of hats, and a boy who was sure that somebody would get a cold head',
+  more: [{ serial: 'S5896', after: 1, alt: 'The aunt holding a little stack of wool hats in her arms, the boy looking from the stack to the long row' }, { serial: 'S5897', after: 3, alt: 'The boy at the kitchen door with a shaking lip, his aunt kneeling beside him with the hats' }, { serial: 'S5898', after: 5, alt: 'The boy putting the last hat onto the last snowman of the row' }, { serial: 'S5899', after: 7, alt: 'Five snowmen in warm hats along the path, the boy pulling his own hat down over his ears' }],
+  title: 'A hat for every snowman', art: 'S5895', cast: [],
+  alt: 'A boy and his aunt beside a long row of five little snowmen along a path',
+  words: [
+    'Camden and his aunt built little snowmen in a long row beside the path. Every one of them needed a hat.',
+    'His aunt brought out the hats, in a little stack in her arms. Camden looked at the long row, and he looked at the little stack.',
+    'There are more snowmen than hats, said Camden. Somebody will get a cold head!',
+    'Off he ran to the kitchen door to get more. These are all the hats we have, said his aunt. His lip began to shake.',
+    'Camden looked at the snowmen and at the hats once more. I can match them one to one, he said, and see who is left out.',
+    'Camden gave the first snowman a hat, and the next one, all down the row. The last hat went onto the last snowman. Nothing was left over!',
+    'It is the same number! said Camden. The row only looked like more, since it was spread out.',
+    'Five snowmen stood along the path in five warm hats. Camden pulled his own hat down and went in with his aunt for soup.',
+    'Match them one to one. When nothing is left over, it is the same number.',
+  ],
+  audio: [
+    '[cheerful] Camden and his aunt built little snowmen in a long row beside the path. [playful] Every one of them needed a hat.',
+    '[calmly] His aunt brought out the hats, in a little stack in her arms. Camden looked at the long row, and he looked at the little stack.',
+    '[in a small, soft voice, sadly] There are more snowmen than hats, said Camden. Somebody will get a cold head!',
+    '[calmly] Off he ran to the kitchen door to get more. [in a bright, brisk voice] These are all the hats we have, said his aunt. [gently] His lip began to shake.',
+    '[pause] [thoughtful] Camden looked at the snowmen and at the hats once more. [in a small, soft voice, slowly] I can match them one to one, he said, and see who is left out.',
+    '[calmly] Camden gave the first snowman a hat, and the next one, all down the row. [surprised] The last hat went onto the last snowman. Nothing was left over!',
+    '[in a small, soft voice, delighted] It is the same number! said Camden. The row only looked like more, since it was spread out.',
+    '[playful] Five snowmen stood along the path in five warm hats. Camden pulled his own hat down and went in with his aunt for soup.',
+    '[slowly, warmly] Match them one to one. When nothing is left over, it is the same number.',
+  ],
+};
+// The growing race (higher-lower-same, pass QX, writer WY1): her tulip's top is lower and no drink of water changes it; she looks
+// from the top down to the bottom and finds Grandpa's pot up on the step. On the same step the tops line up: higher, and no taller.
+STORIES['higher-lower-same'] = {
+  about: 'a red tulip and a yellow tulip in a growing race, a top that was higher one morning, and where its pot was standing',
+  more: [{ serial: 'S5901', after: 1, alt: 'The top of the yellow tulip higher than the top of the red tulip, the girl looking up at them' }, { serial: 'S5902', after: 2, alt: 'The girl giving her red tulip a drink of water from a small watering can' }, { serial: 'S5903', after: 3, alt: 'The yellow tulip\'s pot up on the porch step and the red tulip\'s pot down on the path, the girl pointing' }, { serial: 'S5904', after: 5, alt: 'The two tulip pots side by side on the step, their tops lined up, the girl and her grandpa looking' }],
+  title: 'The growing race', art: 'S5900', cast: [],
+  alt: 'A girl and her grandpa on a porch, each holding a pot with a tulip, one red and one yellow',
+  words: [
+    'Constance and Grandpa each had a tulip in a pot. Hers was red and his was yellow, and they were having a growing race.',
+    'One morning Constance ran out to look. The top of the yellow tulip was higher than the top of hers. Her tulip was lower!',
+    'Grow, please grow! said Constance. She gave her tulip a drink of water and waited. She waited some more, and nothing changed.',
+    'Constance looked from the top of the yellow tulip down to the bottom. Its pot stood up on the porch step, and her own pot stood down on the path.',
+    'Yours is up on a step, Grandpa! said Constance. They have to start on the same ground.',
+    'Grandpa helped her lift the red tulip up onto the step, right beside his. Now the two tops lined up.',
+    'They are the same height! said Constance. The step made yours higher, but it did not make it taller.',
+    'Constance hopped up onto the step herself. Now you are higher too, said Grandpa, and just as tall as ever.',
+    'Higher, lower, or the same height. Look at both of them, from the ground up to the top!',
+  ],
+  audio: [
+    '[warmly] Constance and Grandpa each had a tulip in a pot. Hers was red and his was yellow, and they were having a growing race.',
+    '[calmly] One morning Constance ran out to look. [puzzled] The top of the yellow tulip was higher than the top of hers. Her tulip was lower!',
+    '[in a light, piping voice, eager] Grow, please grow! said Constance. [calmly] She gave her tulip a drink of water and waited. She waited some more, and nothing changed.',
+    '[pause] [curious] Constance looked from the top of the yellow tulip down to the bottom. Its pot stood up on the porch step, and her own pot stood down on the path.',
+    '[in a light, piping voice, surprised] Yours is up on a step, Grandpa! said Constance. They have to start on the same ground.',
+    '[calmly] Grandpa helped her lift the red tulip up onto the step, right beside his. [delighted] Now the two tops lined up.',
+    '[in a light, piping voice, proudly] They are the same height! said Constance. The step made yours higher, but it did not make it taller.',
+    '[playful] Constance hopped up onto the step herself. [in a slow, rumbly voice, warmly] Now you are higher too, said Grandpa, and just as tall as ever.',
+    '[slowly, warmly] Higher, lower, or the same height. Look at both of them, from the ground up to the top!',
+  ],
+};
 // Why the flakes melt before the count (pass OE's fix round, round one's story read, S7): a snowflake lasts long enough to look at on
 // a cold sleeve, so the story's mitten is warm from her pocket, and Mom says so. That warmth melts a flake is UCAR's, in its Catching
 // Snowflakes activity: "Keep your hands at the paper's edges so avoid melting or crushing the snowflakes."
@@ -10672,6 +10733,36 @@ STORIES['show-how-many'] = {
     '[warmly] After breakfast, he showed three with a drawing. [calmly] He drew three round pancakes on a card, and Grandma kept it for tomorrow.',
     '[proudly] The next morning, Grandma looked at the card and made just three.',
     '[slowly, warmly] We can show a number with fingers, things or drawings. Each way shows how many.',
+  ],
+};
+// How many bubbles now? (zero-and-five, pass QX, writer WY1): she can count five bubbles, and when they have popped she has no
+// number to say, since one is too many; her wand's empty ring, round like an egg, gives her zero.
+STORIES['zero-and-five'] = {
+  about: 'five bubbles over the porch, a pop for each, and a bubble wand whose round ring had nothing in it',
+  more: [{ serial: 'S5891', after: 2, alt: 'One round, shiny bubble sitting on the girl\'s sleeve' }, { serial: 'S5892', after: 3, alt: 'The girl looking up and all around the porch, her grandma watching' }, { serial: 'S5893', after: 5, alt: 'The girl holding up her bubble wand and looking through its round ring' }, { serial: 'S5894', after: 7, alt: 'The grandma holding out the jar, the girl blowing five more bubbles' }],
+  title: 'How many bubbles now?', art: 'S5890', cast: [],
+  alt: 'A small girl blowing five bubbles from a bubble wand on a porch, her grandma clapping',
+  words: [
+    'Aubrey dipped her bubble wand and blew. Five bubbles floated up over the porch, and Grandma clapped.',
+    'Count them with me, said Grandma. One, two, three, four, five! said Aubrey.',
+    'Pop, pop, pop, pop! One bubble was left, and it sat on her sleeve, round and shiny. Pop!',
+    'How many bubbles now? asked Grandma. Aubrey looked up and down and all around, and she even looked under the porch chair.',
+    'One, said Aubrey, and she stopped. One was too many, for there was no bubble to point at. She tried two, and that was worse.',
+    'Aubrey looked at the wand in her hand. Its ring was round like an egg, with nothing inside it. She poked one finger right through.',
+    'Zero! said Aubrey. Zero means none, so there are zero bubbles on the porch!',
+    'Grandma laughed and held out the jar. Aubrey dipped the wand and blew five more. Then she waited, with a big grin, for zero to come back.',
+    'Zero means none. This is how we write zero. 0 is round, like an egg.',
+  ],
+  audio: [
+    '[cheerful] Aubrey dipped her bubble wand and blew. [delighted] Five bubbles floated up over the porch, and Grandma clapped.',
+    '[in a soft, smiling voice] Count them with me, said Grandma. [in a tiny, bright voice, slowly] One, two, three, four, five! said Aubrey.',
+    '[bubbles popping softly] Pop, pop, pop, pop! [calmly] One bubble was left, and it sat on her sleeve, round and shiny. Pop!',
+    '[in a soft, smiling voice] How many bubbles now? asked Grandma. [calmly] Aubrey looked up and down and all around, and she even looked under the porch chair.',
+    '[in a tiny, bright voice, puzzled] One, said Aubrey, and she stopped. [calmly] One was too many, for there was no bubble to point at. She tried two, and that was worse.',
+    '[pause] [curious] Aubrey looked at the wand in her hand. Its ring was round like an egg, with nothing inside it. She poked one finger right through.',
+    '[in a tiny, bright voice, excited] Zero! said Aubrey. Zero means none, so there are zero bubbles on the porch!',
+    '[warmly] Grandma laughed and held out the jar. [cheerful] Aubrey dipped the wand and blew five more. Then she waited, with a big grin, for zero to come back.',
+    '[slowly, warmly] Zero means none. This is how we write zero. 0 is round, like an egg.',
   ],
 };
 STORIES['show-ten'] = {
@@ -13780,6 +13871,118 @@ STORIES['heavier-and-holds-more'] = {
     '[slowly, warmly] Taller does not always hold more. Pouring tells which holds more.',
   ],
 };
+// By the circle! (shapes-in-the-room, pass QX, writer WY1): a hiding game whose clue, by the circle, fits a clock, a rug and a
+// mirror; saying it louder does not help, and the hider finds that place words say which one he means.
+STORIES['shapes-in-the-room'] = {
+  about: 'a toy dinosaur hidden by the circle, a cousin who ran to the wrong circle twice, and the words that said which one',
+  more: [{ serial: 'S5841', after: 1, alt: 'The cousin lifting the edge of a round rug, a round clock on the wall above the bed' }, { serial: 'S5842', after: 3, alt: 'The boy looking around his room at a round clock, a round rug and a round mirror' }, { serial: 'S5843', after: 5, alt: 'The toy dinosaur on a little shelf below the round mirror, next to the door, the cousin reaching for it' }, { serial: 'S5844', after: 6, alt: 'The boy covering his eyes while his cousin hides the toy dinosaur' }],
+  title: 'By the circle!', art: 'S5840', cast: [],
+  alt: 'A boy holding a toy dinosaur behind his back, his cousin covering her eyes',
+  words: [
+    'Dexter hid his toy dinosaur for his cousin Ayana to find. It is by the circle! he said.',
+    'Ayana ran to the round clock above the bed, and no dinosaur was there. She looked all around the round rug. No dinosaur!',
+    'Which circle? asked Ayana. The circle, said Dexter, and he said it again, a little louder. That did not help at all.',
+    'Dexter looked slowly around his room. A clock, a rug and a mirror were all circles. His clue fit every one of them!',
+    'I have to say which one I mean, said Dexter. It is below the circle that is next to the door!',
+    'Ayana looked at the door. The round mirror hung next to it, and a little shelf sat below the mirror. There stood the dinosaur, with a big green grin.',
+    'After that, Ayana got a turn to hide the dinosaur, and Dexter covered his eyes. It is by the square! she said. Which square? asked Dexter.',
+    'Place words say which one you mean. Above means higher up, and below means lower down.',
+  ],
+  audio: [
+    '[playful] Dexter hid his toy dinosaur for his cousin Ayana to find. [in a small, bouncy voice, proudly] It is by the circle! he said.',
+    '[lively] Ayana ran to the round clock above the bed, and no dinosaur was there. She looked all around the round rug. No dinosaur!',
+    '[in a light, quick voice, puzzled] Which circle? asked Ayana. [in a small, bouncy voice] The circle, said Dexter, and he said it again, a little louder. [calmly] That did not help at all.',
+    '[pause] [thoughtful] Dexter looked slowly around his room. A clock, a rug and a mirror were all circles. His clue fit every one of them!',
+    '[in a small, bouncy voice, excited] I have to say which one I mean, said Dexter. It is below the circle that is next to the door!',
+    '[cheerful] Ayana looked at the door. The round mirror hung next to it, and a little shelf sat below the mirror. [delighted] There stood the dinosaur, with a big green grin.',
+    '[playful] After that, Ayana got a turn to hide the dinosaur, and Dexter covered his eyes. [in a light, quick voice] It is by the square! she said. [in a small, bouncy voice] Which square? asked Dexter.',
+    '[slowly, warmly] Place words say which one you mean. Above means higher up, and below means lower down.',
+  ],
+};
+// Grandpa's wet socks (shapes-make-shapes, pass QX, writer WY1): a square blanket too short for Grandpa; a second square on top
+// makes the same square, and slid side to side, full side along full side, the two make a long rectangle that fits him.
+STORIES['shapes-make-shapes'] = {
+  about: 'a grandpa too long for a square picnic blanket, a second blanket that did no good on top, and where it went instead',
+  more: [{ serial: 'S5846', after: 1, alt: 'The girl pulling a second square blanket out of the picnic basket' }, { serial: 'S5847', after: 2, alt: 'Two square blankets in a stack under the grandpa, his feet still sticking out' }, { serial: 'S5848', after: 4, alt: 'The girl sliding one square blanket down beside the other, side to side, the grandpa holding his feet up' }, { serial: 'S5849', after: 6, alt: 'A dog lying across the grandpa\'s feet on the long rectangle of two blankets, the girl laughing' }],
+  title: 'Grandpa\'s wet socks', art: 'S5845', cast: [],
+  alt: 'A grandpa lying on a square picnic blanket, his feet sticking out in the grass, a girl beside him',
+  words: [
+    'After the picnic, Grandpa lay down for a nap on the square blanket. His head fit, and his tummy fit, but his feet stuck out in the wet grass.',
+    'My socks are getting wet, said Grandpa. Amalia ran to the basket and pulled out the other square blanket.',
+    'Amalia spread it right on top of the first one. Now Grandpa lay on two blankets, and his feet stuck out as much as ever in the grass. Two squares in a stack had made the same old square.',
+    'Amalia looked at the side of the blanket, down by his knees. It was just as long as a side of the other blanket.',
+    'Lift your feet, Grandpa! said Amalia. She slid the top blanket down, until one whole side lay along a whole side of the other. Nothing stuck out.',
+    'Two squares make a long rectangle, she said. Grandpa put his feet down, and they were dry. He fit from his hat to his heels.',
+    'Then the family dog lay down on the long rectangle too, right across his feet.',
+    'Shapes can join to make a new shape. Two squares, side to side, make a long rectangle.',
+  ],
+  audio: [
+    '[warmly] After the picnic, Grandpa lay down for a nap on the square blanket. [playful] His head fit, and his tummy fit, but his feet stuck out in the wet grass.',
+    '[in a deep, sleepy voice] My socks are getting wet, said Grandpa. [calmly] Amalia ran to the basket and pulled out the other square blanket.',
+    '[cheerful] Amalia spread it right on top of the first one. [puzzled] Now Grandpa lay on two blankets, and his feet stuck out as much as ever in the grass. Two squares in a stack had made the same old square.',
+    '[pause] [thoughtful] Amalia looked at the side of the blanket, down by his knees. It was just as long as a side of the other blanket.',
+    '[in a small, sunny voice, excited] Lift your feet, Grandpa! said Amalia. [calmly] She slid the top blanket down, until one whole side lay along a whole side of the other. Nothing stuck out.',
+    '[in a small, sunny voice, proudly] Two squares make a long rectangle, she said. [warmly] Grandpa put his feet down, and they were dry. He fit from his hat to his heels.',
+    '[playful] Then the family dog lay down on the long rectangle too, right across his feet.',
+    '[slowly, warmly] Shapes can join to make a new shape. Two squares, side to side, make a long rectangle.',
+  ],
+};
+// A mitten has one thumb (quick-to-5, pass QX, writer WY1): no clock and no hurry, as the lesson asks: his fingers are inside his
+// mittens, so he cannot count on them, and the fact he said a minute ago, two and three make five, tells him that three are left.
+STORIES['quick-to-5'] = {
+  about: 'five pine cones in a basket, a squirrel that took two, and a boy whose counting fingers were all inside his mittens',
+  more: [{ serial: 'S5851', after: 1, alt: 'A squirrel on a bench beside the basket, running off with a pine cone' }, { serial: 'S5852', after: 3, alt: 'The boy holding up two hands in thick mittens, only the thumbs showing' }, { serial: 'S5853', after: 5, alt: 'The grandma holding out the basket with three pine cones in it, the boy smiling' }, { serial: 'S5854', after: 6, alt: 'The squirrel on the fence nibbling a pine cone, the boy pointing up at it' }],
+  title: 'A mitten has one thumb', art: 'S5850', cast: [],
+  alt: 'A boy and his grandma finding pine cones in a snowy yard, a basket between them',
+  words: [
+    'Bao and Grandma were hunting for pine cones in the snowy yard. Bao found two, and Grandma found three. Two and three make five, said Bao.',
+    'Grandma set the basket on the bench, and they went to look for more. A squirrel hopped up beside it. It ran off with a pine cone, and it came back for one more!',
+    'Grandma held the basket behind her back. No peeking, she said. How many are left?',
+    'Bao held up his hands to count on his fingers. But his fingers were all inside his mittens, and a mitten shows only a thumb. One, he said. One again.',
+    'Bao let his hands drop and thought about what he knew. Two and three make five, he said. So if I take the two away, three are left!',
+    'Grandma brought the basket around, and there lay three pine cones. Bao had not counted a single one.',
+    'The squirrel watched from the fence, nibbling. Five minus three is two, Bao told it. You owe us two!',
+    'One fact can help you with another. Two and three make five.',
+  ],
+  audio: [
+    '[cheerful] Bao and Grandma were hunting for pine cones in the snowy yard. Bao found two, and Grandma found three. [in a small, husky voice, proudly] Two and three make five, said Bao.',
+    '[calmly] Grandma set the basket on the bench, and they went to look for more. [surprised] A squirrel hopped up beside it. It ran off with a pine cone, and it came back for one more!',
+    '[playful] Grandma held the basket behind her back. [in a soft, merry voice] No peeking, she said. How many are left?',
+    '[calmly] Bao held up his hands to count on his fingers. But his fingers were all inside his mittens, and a mitten shows only a thumb. [in a small, husky voice, puzzled] One, he said. One again.',
+    '[pause] [thoughtful] Bao let his hands drop and thought about what he knew. [in a small, husky voice, slowly] Two and three make five, he said. So if I take the two away, three are left!',
+    '[warmly] Grandma brought the basket around, and there lay three pine cones. [proudly] Bao had not counted a single one.',
+    '[playful] The squirrel watched from the fence, nibbling. [in a small, husky voice, cheerful] Five minus three is two, Bao told it. You owe us two!',
+    '[slowly, warmly] One fact can help you with another. Two and three make five.',
+  ],
+};
+// Not older than Dad (trace-11-to-20, pass QX, writer WY1): she paints what her ears hear first, and her brother reads forty-one;
+// last year's thirteen, one ten and three more, shows her that fourteen is one ten and four more, so the 1 for the ten goes first.
+STORIES['trace-11-to-20'] = {
+  about: 'a birthday sign for a brother of fourteen, a number that came out much too old, and last year\'s sign inside his door',
+  more: [{ serial: 'S5856', after: 1, alt: 'The girl with her eyes shut, one hand behind her ear, a wet brush in the other' }, { serial: 'S5857', after: 2, alt: 'The big brother laughing at the sign, which the girl holds up with its back to us' }, { serial: 'S5858', after: 4, alt: 'The girl looking for a long time at last year\'s sign, which hangs inside her brother\'s open door' }, { serial: 'S5859', after: 6, alt: 'The girl with the paper turned over, painting again, her brother watching with a smile' }],
+  title: 'Not older than Dad', art: 'S5855', cast: [],
+  alt: 'A girl painting a paper sign on the floor outside her big brother\'s door',
+  words: [
+    'Chiara\'s big brother Teodor was turning fourteen, and Chiara was painting the sign for his door.',
+    'Fourteen, she said to herself. She heard the four first. So she dipped her brush and painted a 4, and then a 1.',
+    'Teodor looked at the sign and laughed. That says forty-one! he said. I am not older than Dad!',
+    'Chiara said the number again, and the four still came first. Her ears were no help at all.',
+    'Last year\'s sign still hung inside his door, and it said thirteen. Chiara looked at it for a long time, and she saw a 1 first, and then a 3.',
+    'Thirteen is one ten and three more, said Chiara. Fourteen is one ten and four more! The 1 is for the ten, so it goes first.',
+    'Chiara turned the paper over and painted a 1, and then a 4. Next year you can paint me a fifteen, said Teodor. With a 1 first! said Chiara.',
+    'Now listen to fourteen. You hear the four first, but the 1 for the ten goes first.',
+  ],
+  audio: [
+    '[cheerful] Chiara\'s big brother Teodor was turning fourteen, and Chiara was painting the sign for his door.',
+    '[in a small, firm voice, slowly] Fourteen, she said to herself. [calmly] She heard the four first. So she dipped her brush and painted a 4, and then a 1.',
+    '[playful] Teodor looked at the sign and laughed. [in an easy, older voice] That says forty-one! he said. I am not older than Dad!',
+    '[puzzled] Chiara said the number again, and the four still came first. Her ears were no help at all.',
+    '[pause] [curious] Last year\'s sign still hung inside his door, and it said thirteen. Chiara looked at it for a long time, and she saw a 1 first, and then a 3.',
+    '[in a small, firm voice, excited] Thirteen is one ten and three more, said Chiara. Fourteen is one ten and four more! The 1 is for the ten, so it goes first.',
+    '[calmly] Chiara turned the paper over and painted a 1, and then a 4. [in an easy, older voice, warmly] Next year you can paint me a fifteen, said Teodor. [in a small, firm voice] With a 1 first! said Chiara.',
+    '[slowly, warmly] Now listen to fourteen. You hear the four first, but the 1 for the ten goes first.',
+  ],
+};
 // The letter that turned around (big-and-small-more, pass QR, writer WL): a cup and a shoe stay themselves when they turn around, and a red paper b does not: it turns into d, and the
 // tall line tells which. Phineas is a one-off of this story.
 STORIES['big-and-small-more'] = {
@@ -14190,6 +14393,62 @@ STORIES['words-with-a-job'] = {
     '[slowly, warmly] Every word has a job. Some words tell what comes when, like first, next and last.',
   ],
 };
+// Bring me something light (one-word-two-meanings, pass QX, writer WY1): she hears the word light and brings a lantern, and then a
+// lamp; saying the whole sentence over, she finds the clue in its other words, top of the pile, and at night the clue is read.
+STORIES['one-word-two-meanings'] = {
+  about: 'a car packed for camping, an aunt who asked for something light, and a girl who came back with a lantern',
+  more: [{ serial: 'S5876', after: 2, alt: 'The girl carrying a big camping lantern in both arms' }, { serial: 'S5877', after: 3, alt: 'The pile of bags leaning over with the lantern on top, the aunt holding it up with one hand' }, { serial: 'S5878', after: 5, alt: 'The girl running back to the car with her pillow' }, { serial: 'S5879', after: 6, alt: 'The girl and her aunt in a tent at night, the girl switching on the lantern beside an open book' }],
+  title: 'Bring me something light', art: 'S5875', cast: [],
+  alt: 'A girl and her aunt packing a car, a tall pile of bags in the back',
+  words: [
+    'Aziza and her aunt were packing the car for a camping trip. The bags made a tall pile in the back.',
+    'Aziza, bring me something light for the top of the pile, said her aunt.',
+    'Aziza heard the word light, and off she ran. She came back with the big camping lantern, which took both arms to carry.',
+    'Her aunt set it on top, and the whole pile leaned over. Not that kind, said her aunt. So Aziza brought the lamp from beside her bed, and that was worse.',
+    'Aziza stopped and said the whole sentence over in her head. Something light for the top of the pile.',
+    'Top is a clue! said Aziza. Nothing heavy can go up there, so you mean light like a feather! She ran inside and came back with her pillow.',
+    'That night in the tent, her aunt opened a book. I need a light to read by, she said. Aziza held up the pillow in one hand and the big lantern in the other. Read is a clue, she said, and she switched the lantern on.',
+    'One word can mean two things! So listen to the rest of the sentence.',
+  ],
+  audio: [
+    '[cheerful] Aziza and her aunt were packing the car for a camping trip. The bags made a tall pile in the back.',
+    '[in a warm, low voice] Aziza, bring me something light for the top of the pile, said her aunt.',
+    '[calmly] Aziza heard the word light, and off she ran. [proudly] She came back with the big camping lantern, which took both arms to carry.',
+    '[surprised] Her aunt set it on top, and the whole pile leaned over. [in a warm, low voice, gently] Not that kind, said her aunt. [calmly] So Aziza brought the lamp from beside her bed, and that was worse.',
+    '[pause] [thoughtful] Aziza stopped and said the whole sentence over in her head. Something light for the top of the pile.',
+    '[in a small, breathy voice, excited] Top is a clue! said Aziza. Nothing heavy can go up there, so you mean light like a feather! [calmly] She ran inside and came back with her pillow.',
+    '[warmly] That night in the tent, her aunt opened a book. [in a warm, low voice] I need a light to read by, she said. [playful] Aziza held up the pillow in one hand and the big lantern in the other. [in a small, breathy voice] Read is a clue, she said, and she switched the lantern on.',
+    '[slowly, warmly] One word can mean two things! So listen to the rest of the sentence.',
+  ],
+};
+// Do not un anything (undo-and-redo, pass QX, writer WY1): un undoes his shoes, his jacket, his bag and Mom's folded towels;
+// un-unfold is no word, and the tower he rebuilt gives him re, which says again.
+STORIES['undo-and-redo'] = {
+  about: 'a boy with a new word part, a basket of towels that were folded until he found them, and the part that put things back',
+  more: [{ serial: 'S5881', after: 1, alt: 'The boy with his jacket open, his bag upside down and its things all over the floor' }, { serial: 'S5882', after: 2, alt: 'The boy among spread-out towels beside an empty basket' }, { serial: 'S5883', after: 3, alt: 'The mom in the doorway with her eyebrows up, the boy pointing at the towels' }, { serial: 'S5884', after: 5, alt: 'The boy and his mom folding the towels back into the basket' }],
+  title: 'Do not un anything', art: 'S5880', cast: [],
+  alt: 'A boy sitting on the floor and pulling the lace of his shoe, the bow coming open',
+  words: [
+    'Alfonso pulled the lace of his shoe, and the bow came open. Untied! He had a new favorite word part. It was un, and it turned a word around.',
+    'Next he unzipped his jacket, and he unpacked his whole bag onto the floor.',
+    'In the hall he found a basket of folded towels. He unfolded one, and one more, until every towel lay spread out flat.',
+    'Mom stood in the doorway with her eyebrows up. Un-unfold! said Alfonso to the towels. I do not think that is a word, said Mom.',
+    'Alfonso needed a part that said again. He thought of his block tower, which had fallen down, and how he had rebuilt it.',
+    'Re! said Alfonso. Re says again! So he refolded the towels, with Mom on the big ones. He repacked his bag and retied his shoes. Well, Mom retied one.',
+    'At bedtime, Mom folded his blanket over him, and Alfonso reached for it with a grin. Do not un anything, said Mom, until morning.',
+    'Un turned the word around. Re says again.',
+  ],
+  audio: [
+    '[playful] Alfonso pulled the lace of his shoe, and the bow came open. Untied! He had a new favorite word part. It was un, and it turned a word around.',
+    '[lively] Next he unzipped his jacket, and he unpacked his whole bag onto the floor.',
+    '[calmly] In the hall he found a basket of folded towels. [cheerful] He unfolded one, and one more, until every towel lay spread out flat.',
+    '[calmly] Mom stood in the doorway with her eyebrows up. [in a small, cheeky voice] Un-unfold! said Alfonso to the towels. [in a calm, amused voice] I do not think that is a word, said Mom.',
+    '[pause] [thoughtful] Alfonso needed a part that said again. He thought of his block tower, which had fallen down, and how he had rebuilt it.',
+    '[in a small, cheeky voice, excited] Re! said Alfonso. Re says again! [calmly] So he refolded the towels, with Mom on the big ones. He repacked his bag and retied his shoes. [playful] Well, Mom retied one.',
+    '[warmly] At bedtime, Mom folded his blanket over him, and Alfonso reached for it with a grin. [in a calm, amused voice] Do not un anything, said Mom, until morning.',
+    '[slowly, warmly] Un turned the word around. Re says again.',
+  ],
+};
 // Too soft, too hard (test-a-push, pass QR, writer WL2): a boy rolls a ball to his friend too gently and then too hard; where it stopped each time tells them how hard the next push should be, and a move to the rug would have changed two things at once. Bertram and Kalinda are one-offs of this story.
 STORIES['test-a-push'] = {
   about: 'a ball that stopped halfway, a ball that shot past, and the push in between',
@@ -14504,6 +14763,92 @@ STORIES['columbus-crosses-the-ocean'] = {
     '[slowly, warmly] The Taíno people already lived there. They had homes, farms and words of their own.',
   ],
 };
+// Just like Renzo's (homes-from-the-land, pass QX, writer WY1): a child of today, as Mikey asked of history's stories: she wants
+// her cousin's den of pine branches, her towels blow down, and she builds from what her own yard has, as the Haudenosaunee did with
+// bark.
+STORIES['homes-from-the-land'] = {
+  about: 'a den of pine branches at a cousin\'s house, a yard with no pine tree in it, and the big dry leaves that lay under the palms',
+  more: [{ serial: 'S5821', after: 2, alt: 'The girl with a towel on her head, more towels fallen beside the fence, her dad picking one up' }, { serial: 'S5822', after: 3, alt: 'The girl sitting on the sand, holding up a long brown palm leaf' }, { serial: 'S5823', after: 5, alt: 'The girl and her dad leaning big palm leaves against the fence to make a den' }, { serial: 'S5824', after: 6, alt: 'The cousin crawling into the den of palm leaves, the girl smiling beside it' }],
+  title: 'Just like Renzo\'s', art: 'S5820', cast: [],
+  alt: 'A girl and her cousin sitting inside a den made of green pine branches',
+  words: [
+    'At her cousin Renzo\'s house, Blanca had played in a den of pine branches. It was green and thick, and it smelled like a forest.',
+    'Back home, Blanca wanted one just like it. She walked all around the yard with Dad and found a fence, some sand and two palm trees.',
+    'So Blanca hung Dad\'s beach towels over the fence for walls. Whoosh! The wind pulled every towel down, and one landed on her head.',
+    'Blanca sat down hard on something dry and crackly. It was a palm leaf, brown and stiff and as long as Dad. A whole pile lay under the trees.',
+    'The Haudenosaunee had no beach towels, said Blanca. They covered their longhouses with tree bark, since it was near. What is near here? Palm leaves!',
+    'Dad helped her lean the big leaves against the fence, one by one. Soon she had a den that the wind could not take, and it smelled like the beach.',
+    'When Renzo came to visit, he crawled right into the den. I want one just like it! he said.',
+    'Long ago there were no big stores for wood and nails. People built homes from what was near, too.',
+  ],
+  audio: [
+    '[warmly] At her cousin Renzo\'s house, Blanca had played in a den of pine branches. It was green and thick, and it smelled like a forest.',
+    '[calmly] Back home, Blanca wanted one just like it. [curious] She walked all around the yard with Dad and found a fence, some sand and two palm trees.',
+    '[cheerful] So Blanca hung Dad\'s beach towels over the fence for walls. [a gust of wind] Whoosh! The wind pulled every towel down, and one landed on her head.',
+    '[calmly] Blanca sat down hard on something dry and crackly. [surprised] It was a palm leaf, brown and stiff and as long as Dad. A whole pile lay under the trees.',
+    '[pause] [in a small, quick voice, thoughtful] The Haudenosaunee had no beach towels, said Blanca. They covered their longhouses with tree bark, since it was near. [in a small, quick voice, excited] What is near here? Palm leaves!',
+    '[warmly] Dad helped her lean the big leaves against the fence, one by one. [proudly] Soon she had a den that the wind could not take, and it smelled like the beach.',
+    '[cheerful] When Renzo came to visit, he crawled right into the den. [in a husky little voice, delighted] I want one just like it! he said.',
+    '[slowly, warmly] Long ago there were no big stores for wood and nails. People built homes from what was near, too.',
+  ],
+};
+// Too much squash (hunted-and-traded, pass QX, writer WY1): a child of today: nobody wants his squash, however many he holds up,
+// until he asks what the neighbor needs; one squash becomes beans and the beans become corn, two trades in the lesson's own words.
+STORIES['hunted-and-traded'] = {
+  about: 'ten fat squash, a neighbor with tall corn who wanted none of them, and the question that turned one squash into supper',
+  more: [{ serial: 'S5826', after: 1, alt: 'The boy holding up a squash to a neighbor who stands beside tall corn' }, { serial: 'S5827', after: 3, alt: 'The boy sitting beside three squash on the ground, thinking, the neighbor waiting' }, { serial: 'S5828', after: 5, alt: 'The boy giving a squash to a woman who holds out a bag of green beans, his grandpa beside him' }, { serial: 'S5829', after: 6, alt: 'The boy eating an ear of corn at the supper table beside his grandpa' }],
+  title: 'Too much squash', art: 'S5825', cast: [],
+  alt: 'A boy and his grandpa beside a garden bed full of fat squash',
+  words: [
+    'Arturo and Grandpa had grown ten fat squash in their garden bed. They had eaten squash soup all week, and Arturo wanted corn.',
+    'Next door, Mr. Tanaka grew corn as tall as a door. Arturo held up a squash. Will you trade for a squash? he asked.',
+    'No, thank you, said Mr. Tanaka, for I have squash of my own. So Arturo held up two squash, and after that he held up three. Mr. Tanaka only laughed.',
+    'Arturo put the squash down and thought. What do you need? he asked.',
+    'Beans, said Mr. Tanaka, because the rabbits ate every one of mine. But Arturo had no beans at all.',
+    'Across the path, Mrs. Benita was picking green beans, and she had no squash at all. Grandpa walked Arturo over. Arturo gave her a squash and got a bag of beans. Then Mr. Tanaka got the beans, and Arturo carried home four ears of corn!',
+    'That night, Arturo ate his corn down to the cob. Nine squash still sat in the garden, ready for nine more trades.',
+    'What if you have ten squash and no corn? Trade! To trade is to give something and get something in return.',
+  ],
+  audio: [
+    '[cheerful] Arturo and Grandpa had grown ten fat squash in their garden bed. [playful] They had eaten squash soup all week, and Arturo wanted corn.',
+    '[calmly] Next door, Mr. Tanaka grew corn as tall as a door. Arturo held up a squash. [in a small, eager voice] Will you trade for a squash? he asked.',
+    '[in a slow, friendly voice] No, thank you, said Mr. Tanaka, for I have squash of my own. [calmly] So Arturo held up two squash, and after that he held up three. Mr. Tanaka only laughed.',
+    '[pause] [thoughtful] Arturo put the squash down and thought. [in a small, eager voice, curious] What do you need? he asked.',
+    '[in a slow, friendly voice] Beans, said Mr. Tanaka, because the rabbits ate every one of mine. [calmly] But Arturo had no beans at all.',
+    '[curious] Across the path, Mrs. Benita was picking green beans, and she had no squash at all. [excited] Grandpa walked Arturo over. Arturo gave her a squash and got a bag of beans. Then Mr. Tanaka got the beans, and Arturo carried home four ears of corn!',
+    '[warmly] That night, Arturo ate his corn down to the cob. [playful] Nine squash still sat in the garden, ready for nine more trades.',
+    '[slowly, warmly] What if you have ten squash and no corn? Trade! To trade is to give something and get something in return.',
+  ],
+};
+// Where did the land come from? (stories-first-peoples-tell, pass QX, writer WY1): a child of today tells her brother the Cherokee
+// story she heard at school and loses its middle; no book has it, since it was told to her aloud, and telling it aloud again brings
+// the beetle back. The old told the young: here the old one is six.
+STORIES['stories-first-peoples-tell'] = {
+  about: 'a very old story told at bedtime with its middle gone, three books that did not have it, and a hand that dived under the blanket',
+  more: [{ serial: 'S5831', after: 1, alt: 'A great buzzard flying low over soft brown land, mountains rising under its wings' }, { serial: 'S5832', after: 3, alt: 'The girl looking through three books from the shelf, her brother watching from the bed' }, { serial: 'S5833', after: 5, alt: 'A little water beetle swimming up through blue water with a bit of soft mud' }, { serial: 'S5834', after: 6, alt: 'The little brother sitting up in bed and telling the story to his toy rabbit, the girl smiling' }],
+  title: 'Where did the land come from?', art: 'S5830', cast: [],
+  alt: 'A girl sitting on a bed at bedtime, telling a story to her little brother',
+  words: [
+    'At bedtime, Camille had a story for her little brother Asher. It was a very old Cherokee story, and her teacher had told it that day.',
+    'First there was water everywhere, said Camille, with no land at all. Last, a great buzzard flew low, and his wings made the mountains. The end!',
+    'But where did the land come from? asked Asher. Camille opened her mouth, and nothing came out. The middle of the story was gone.',
+    'Camille looked in three books from the shelf, and it was in none of them. Nobody had read her this story. Her teacher had told it out loud.',
+    'So Camille told it out loud again, slowly, from the start. First there was water everywhere. Next. Her hand dived down under the blanket, all by itself.',
+    'The beetle! said Camille. Next, a little water beetle dived down, down, down and came up with some soft mud. The mud grew and grew, and it became the land!',
+    'Asher told the whole story to his toy rabbit, two times. He did not skip the beetle once.',
+    'Some stories are very, very old. The old told the young, and the young remembered.',
+  ],
+  audio: [
+    '[warmly] At bedtime, Camille had a story for her little brother Asher. It was a very old Cherokee story, and her teacher had told it that day.',
+    '[in a small, clear voice, proudly] First there was water everywhere, said Camille, with no land at all. Last, a great buzzard flew low, and his wings made the mountains. The end!',
+    '[in a tiny, sleepy voice, puzzled] But where did the land come from? asked Asher. [calmly] Camille opened her mouth, and nothing came out. The middle of the story was gone.',
+    '[curious] Camille looked in three books from the shelf, and it was in none of them. Nobody had read her this story. Her teacher had told it out loud.',
+    '[pause] [thoughtful] So Camille told it out loud again, slowly, from the start. [in a small, clear voice, slowly] First there was water everywhere. Next. [calmly] Her hand dived down under the blanket, all by itself.',
+    '[in a small, clear voice, delighted] The beetle! said Camille. Next, a little water beetle dived down, down, down and came up with some soft mud. The mud grew and grew, and it became the land!',
+    '[warmly] Asher told the whole story to his toy rabbit, two times. [playful] He did not skip the beetle once.',
+    '[slowly, warmly] Some stories are very, very old. The old told the young, and the young remembered.',
+  ],
+};
 // Find Texas on the globe's story (pass QT, writer WR2). Garrett drove all day and was still in Texas, so he is sure Texas is the
 // biggest place there is. He looks for it on a globe by looking for the biggest piece, and finds Africa and then North America,
 // whole continents; then he looks near the bottom of our country, right by the water, and one fingertip covers it. He says the find
@@ -14596,6 +14941,92 @@ STORIES['lines-shapes-and-colors'] = {
     '[calmly] She set her crayon on the end and drew the line back to its start. [in a small, firm voice, proudly] Now the line closes, she said, so it makes a shape!',
     '[delighted] Her brother tried again and again. The sheep bumped along the inside of the line, and it stayed in the yard.',
     '[slowly, warmly] Leave a gap, and the sheep walks right out. The line closes, and it makes a shape.',
+  ],
+};
+// Do it again, Pepito! (choose-and-place, pass QX, writer WY1): the cat knocks her fish apart before it is glued, and pushing the
+// tail back fails twice; then she looks again and the same two pieces are an ice cream cone, and then a head in a party hat.
+STORIES['choose-and-place'] = {
+  about: 'a paper fish with no glue on it yet, a cat who jumped up on the table, and what the fish turned into',
+  more: [{ serial: 'S5861', after: 2, alt: 'A cat\'s paws landing on the table, the paper triangle sliding away from the circle' }, { serial: 'S5862', after: 3, alt: 'The girl pushing the triangle back while the cat\'s tail sweeps across the paper' }, { serial: 'S5863', after: 4, alt: 'The triangle under the circle with its point down, the girl looking at it with wide eyes' }, { serial: 'S5864', after: 6, alt: 'The cat yawning on the table while the girl moves the triangle herself' }],
+  title: 'Do it again, Pepito!', art: 'S5860', cast: [],
+  alt: 'A girl at a table with an orange paper circle and a triangle beside it, laid out as a fish',
+  words: [
+    'Cleo cut a circle and a triangle out of orange paper. She put the triangle at the side of the circle, for a tail. It was a fish!',
+    'Nothing was glued down yet. She went to find the glue, and her cat Pepito jumped up on the table.',
+    'Thump went his paws. The triangle slid away, and the fish had no tail at all.',
+    'Cleo wanted to cry. She pushed the triangle back to the side, and his tail swept it away again.',
+    'This time the triangle stopped under the circle, with its point down. Cleo looked again. An ice cream cone! she said.',
+    'Cleo moved the triangle to the top, and now it was a head in a party hat. It was the same two pieces, and a brand new picture every time!',
+    'Do it again, Pepito! said Cleo. Pepito only yawned, so Cleo moved the triangle herself.',
+    'There is no wrong place for a piece of paper. Move it, look again, and stop when you like it.',
+  ],
+  audio: [
+    '[cheerful] Cleo cut a circle and a triangle out of orange paper. She put the triangle at the side of the circle, for a tail. It was a fish!',
+    '[calmly] Nothing was glued down yet. She went to find the glue, and her cat Pepito jumped up on the table.',
+    '[a soft thump] Thump went his paws. [surprised] The triangle slid away, and the fish had no tail at all.',
+    '[gently] Cleo wanted to cry. She pushed the triangle back to the side, and his tail swept it away again.',
+    '[pause] [curious] This time the triangle stopped under the circle, with its point down. Cleo looked again. [in a small, bright voice, surprised] An ice cream cone! she said.',
+    '[delighted] Cleo moved the triangle to the top, and now it was a head in a party hat. It was the same two pieces, and a brand new picture every time!',
+    '[in a small, bright voice, playful] Do it again, Pepito! said Cleo. [calmly] Pepito only yawned, so Cleo moved the triangle herself.',
+    '[slowly, warmly] There is no wrong place for a piece of paper. Move it, look again, and stop when you like it.',
+  ],
+};
+// Monsters in the car wash (my-art-tells, pass QX, writer WY1): her brother calls her dark page wrong; she starts to copy his
+// rainbow and cannot, and says what the lesson says: she was there, and her picture shows how it felt. He asks about it, the kind
+// way.
+STORIES['my-art-tells'] = {
+  about: 'one ride through the car wash, a brother who drew rainbows of soap, and a sister who drew what she saw from her side',
+  more: [{ serial: 'S5866', after: 1, alt: 'The brother holding a picture of a smiling car under rainbows of soap, the girl holding a dark picture of big blue monsters' }, { serial: 'S5867', after: 3, alt: 'The girl holding a yellow crayon over her dark picture, her hand still' }, { serial: 'S5868', after: 5, alt: 'The brother leaning in to look at the monsters in the girl\'s picture' }, { serial: 'S5869', after: 6, alt: 'The mom hanging both pictures on a door, the two children watching' }],
+  title: 'Monsters in the car wash', art: 'S5865', cast: [],
+  alt: 'A mom driving a car into a car wash, a girl and her brother in the back seat',
+  words: [
+    'Mom drove the car through the car wash, and Deepa and her brother Ashwin rode in the back. At home, each of them made a picture of it.',
+    'Ashwin drew a smiling car under rainbows of soap. Deepa drew a dark page with huge blue monsters, and their long arms slapped the windows.',
+    'That is wrong, said Ashwin. There were no monsters, only brushes. Deepa looked at her page, and her face felt hot.',
+    'Deepa picked up a yellow crayon to put in a rainbow, like his. But her hand would not start, because a rainbow was not how it had been for her.',
+    'I was there too, said Deepa. The brushes looked like monsters to me, and it was dark and loud. My picture shows how it felt.',
+    'Ashwin looked at the monsters for a long while before he spoke again. Tell me about yours, he said. Which one was the scariest?',
+    'The one on your side, said Deepa. Mom hung both pictures on the door, one car wash seen two ways.',
+    'A picture is about the one who made it. It was one car wash, seen two ways, and both of them are right.',
+  ],
+  audio: [
+    '[cheerful] Mom drove the car through the car wash, and Deepa and her brother Ashwin rode in the back. At home, each of them made a picture of it.',
+    '[calmly] Ashwin drew a smiling car under rainbows of soap. Deepa drew a dark page with huge blue monsters, and their long arms slapped the windows.',
+    '[in a quick, loud voice] That is wrong, said Ashwin. There were no monsters, only brushes. [gently] Deepa looked at her page, and her face felt hot.',
+    '[calmly] Deepa picked up a yellow crayon to put in a rainbow, like his. [thoughtful] But her hand would not start, because a rainbow was not how it had been for her.',
+    '[pause] [in a small, steady voice] I was there too, said Deepa. The brushes looked like monsters to me, and it was dark and loud. My picture shows how it felt.',
+    '[calmly] Ashwin looked at the monsters for a long while before he spoke again. [in a quick, loud voice, curious] Tell me about yours, he said. Which one was the scariest?',
+    '[in a small, steady voice, playful] The one on your side, said Deepa. [warmly] Mom hung both pictures on the door, one car wash seen two ways.',
+    '[slowly, warmly] A picture is about the one who made it. It was one car wash, seen two ways, and both of them are right.',
+  ],
+};
+// Bump on the word little (move-to-the-beat, pass QX, writer WY1): the marchers' feet follow the words and they bump into each
+// other; singing slower changes nothing; lying in the grass she hears that the drum did not change, so feet step the beat and hands
+// clap the words.
+STORIES['move-to-the-beat'] = {
+  about: 'a parade around the yard, a song whose busy word made six feet go quick-quick, and a drum that never did',
+  more: [{ serial: 'S5871', after: 1, alt: 'The three children bumped together in a row, the last cousin\'s nose in the back of the one in front' }, { serial: 'S5872', after: 2, alt: 'The three children sitting in a heap on the grass, laughing' }, { serial: 'S5873', after: 3, alt: 'The girl lying in the grass with her eyes shut, listening to the big drum' }, { serial: 'S5874', after: 5, alt: 'The three children marching in a row and clapping their hands, the grandpa drumming' }],
+  title: 'Bump on the word little', art: 'S5870', cast: [],
+  alt: 'A girl leading her two cousins in a parade around the yard, their grandpa beating a big drum',
+  words: [
+    'Candela led a parade around the yard. Her cousins Lucho and Inka marched behind her, and Grandpa beat his big drum. Boom, boom, boom, boom.',
+    'Hop, hop, little frog! they sang. On the word little, Candela\'s feet went quick-quick. Lucho bumped into her back, and Inka bumped into Lucho.',
+    'Sing it slower, said Lucho. So they sang it as slow as a snail. On the word little, six feet went quick-quick, and down they all sat in a heap.',
+    'Candela lay in the grass and listened. Boom, boom, boom, boom. The big drum had not gone quick-quick at all.',
+    'The words got busy, said Candela, but the beat did not! My feet can step with the drum, and my hands can clap the words.',
+    'So they stepped on every boom and clapped the song. Hop, hop, little frog! Six hands went quick-quick on little, and six feet marched on. Nobody bumped.',
+    'They paraded twice around the yard and once around Grandpa, who never missed a beat.',
+    'Feet can step the beat while hands clap the words. The words changed, and the beat did not.',
+  ],
+  audio: [
+    '[lively] Candela led a parade around the yard. Her cousins Lucho and Inka marched behind her, and Grandpa beat his big drum. [a big drum beating slowly] Boom, boom, boom, boom.',
+    '[cheerful] Hop, hop, little frog! they sang. [surprised] On the word little, Candela\'s feet went quick-quick. Lucho bumped into her back, and Inka bumped into Lucho.',
+    '[in a high, giggly voice] Sing it slower, said Lucho. [calmly] So they sang it as slow as a snail. On the word little, six feet went quick-quick, and down they all sat in a heap.',
+    '[pause] [thoughtful] Candela lay in the grass and listened. Boom, boom, boom, boom. The big drum had not gone quick-quick at all.',
+    '[in a small, strong voice, excited] The words got busy, said Candela, but the beat did not! My feet can step with the drum, and my hands can clap the words.',
+    '[lively] So they stepped on every boom and clapped the song. Hop, hop, little frog! [delighted] Six hands went quick-quick on little, and six feet marched on. Nobody bumped.',
+    '[playful] They paraded twice around the yard and once around Grandpa, who never missed a beat.',
+    '[slowly, warmly] Feet can step the beat while hands clap the words. The words changed, and the beat did not.',
   ],
 };
 // End of pass QR (writer WL2), stories.

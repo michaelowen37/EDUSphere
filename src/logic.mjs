@@ -98127,7 +98127,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad and I took an old flashlight apart. I laid the parts in a row, first to last. Going backward put it together.' },
       { voice: 'An artist says', says: 'My music box became a sad little heap. Mom helped me draw every part. The spring looked like a tiny silver staircase.' },
-      { voice: 'A grandparent of faith says', says: 'I opened up Grandmother\'s old clock, and she did not scold. She was thankful for curious hands. I believe wondering is a gift.' },
+      { voice: 'A grandparent of faith says', says: 'I opened up Grandmother\'s old clock, and she did not scold. She blessed my curious hands. I believe wondering is a gift.' },
       { voice: 'A skeptic says', says: 'Grandpa said a thing is not broken just because it is in parts. I think he was right about my wagon.' },
     ],
     perspectives: [

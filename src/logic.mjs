@@ -62178,7 +62178,7 @@ const QVE9_TILES = { triangle: QVE9_FIGS.hextri6[1][0][1], corner: [[0, 0], [2, 
 // same size, l its pieces apart, r two pieces apart with the sides that meet in red (.0 to .3 turns the whole picture).
 const QVE9_HUES = { g: 'green', b: 'blue', r: 'red', y: 'yellow' }; const QVE9_FACE = ['triangle', 'square', 'rectangle', 'circle'];
 export function qve9Read(tok) {
-  const p = String(tok).split('.'); const last = p.length > 1 && hasOwnName(QVE9_HUES, p.at(-1)) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
+  const p = String(tok).split('.'); const last = p.length > 1 && hasOwnName(QVE9_HUES, p[p.length - 1]) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
   if (k === 'o' || k === 'x' || k === 'v') return n === 3 && qve9Has2(a, b) ? { ...t, solid: a, look: b } : null;
   if (k === 'f') return qve9Has2(a, b) && a !== 'sphere' && (n === 3 || (n === 4 && (qve9Facts(a, b).kinds[c] || 0) > 0)) ? { ...t, solid: a, look: b, gone: c || null } : null;
   if (k === 'p') return (n === 2 || (n === 3 && /^[0-3]$/.test(b))) && hasOwnName(QVE9_TILES, a || '') ? { ...t, piece: a, turn: Number(b || 0) } : null;
@@ -62194,7 +62194,7 @@ export const qve9Tokens = (v) => { const s = v && typeof v.show === 'string' ? q
 
 // The drawing: every token as a list of plain strokes in a box 100 wide and tall (at the corners' places, a fill by its shade 0 to 3, a dash for
 // what is behind), so the screen only paints and the rules test reads the very picture a child sees.
-const qve9Hull = (ps) => { const s = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = (xs) => xs.reduce((h, p) => { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 1e-9) h.pop(); h.push(p); return h; }, []); return [...half(s).slice(0, -1), ...half([...s].reverse()).slice(0, -1)]; };
+const qve9Hull = (ps) => { const s = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = (xs) => xs.reduce((h, p) => { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0]) <= 1e-9) h.pop(); h.push(p); return h; }, []); return [...half(s).slice(0, -1), ...half([...s].reverse()).slice(0, -1)]; };
 const qve9Shade = (n) => (n[2] > 0.7 ? 0 : n[1] >= Math.abs(n[0]) ? 1 : 2);
 const qve9Block = (m, through = false, dots = false) => { const P = (q) => q.map(qve9Flat); const hull = qve9Hull(P(m.pts)); const up = m.faces.filter(qve9Seen); const out = [{ pts: hull, fill: m.curved ? 1 : 2 }, ...up.map((f) => ({ pts: P(f.q), fill: qve9Shade(f.n) }))];
   if (through && !m.curved) { const shown = new Set(up.flatMap((f) => f.ids.map((a, i) => [a, f.ids[(i + 1) % f.ids.length]].sort((x, y) => x - y).join()))); const all = new Set(m.faces.flatMap((f) => f.ids.map((a, i) => [a, f.ids[(i + 1) % f.ids.length]].sort((x, y) => x - y).join()))); [...all].filter((e) => !shown.has(e)).forEach((e) => out.push({ pts: P(e.split(',').map((i) => m.pts[i])), open: true, dash: true })); }
@@ -62234,7 +62234,7 @@ const QVE9_NAME = { cube: 'cube', box: 'rectangular prism', prism: 'triangular p
 const QVE9_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];   // thirteen is the most cubes that show in any box below
 const qve9Many = (n, one) => `${QVE9_NUM[n]} ${one}${n === 1 ? '' : one === 'rhombus' ? 'es' : 's'}`; const qve9AnyLook = (rng, s) => pick(rng, Object.keys(QVE9_SOLIDS[s])); const qve9C = (s) => `blox:${s}`; const qve9Hue = (rng) => pick(rng, Object.keys(QVE9_HUES));
 const qve9Ask = (rng, o) => { const q = qve3Ask(rng, { ...o, show: null }); return { ...q, visual: o.show ? { kind: 'blox', show: o.show, ...(o.scale ? { scale: o.scale } : null) } : null }; };
-const qve9And = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const qve9And = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 // The flat faces of a solid in words, from its own points: two triangle faces and three rectangle faces.
 const qve9FaceWords = (s, l) => { const { kinds, curved } = qve9Facts(s, l); const xs = QVE9_FACE.filter((k) => kinds[k]).map((k) => qve9Many(kinds[k], `${k} face`)); return `${xs.length ? qve9And(xs) : 'no flat faces'}${curved && xs.length ? ' and a curved side' : ''}`; };
 // What a picture is called for a child who hears the screen: a solid by its faces, never by the name a question asks for.
@@ -74963,7 +74963,7 @@ export const QVS4_THINGS = Object.keys(QVS4_BIG);
 const qvs4Idea = (rng) => { const t = pick(rng, QVS4_THINGS); const i = randInt(rng, 0, 1); const T = QVS4_BIG[t]; const say = (x) => ({ idea: x[0], title: x[1], small: x[2], det: x[3] }); return { t, T, me: say(T.two[i]), no: say(T.two[1 - i]) }; };
 // One wrong detail holds up the page's other idea, and one is about another thing, so the two wrong tiles never stand together against the right one.
 function qvs4Hold(rng) { const { t, me, no } = qvs4Idea(rng); const o = pick(rng, QVS4_THINGS.filter((x) => QVS4_BIG[x].wide !== QVS4_BIG[t].wide)); const O = QVS4_BIG[o];
-  return qvs4Ask(rng, { k: t, show: `hold.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail holds it up?', answer: pick(rng, me.det), explain: `That detail helps show the big idea. ${me.idea}.`, wrong: [[pick(rng, no.det), 'That', `is true, but it holds up this. ${no.idea}.`], [pick(rng, O.two[randInt(rng, 0, 1)].at(-1)), 'That', `is about ${O.say}, so it does not help here.`]] }); }
+  return qvs4Ask(rng, { k: t, show: `hold.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail holds it up?', answer: pick(rng, me.det), explain: `That detail helps show the big idea. ${me.idea}.`, wrong: [[pick(rng, no.det), 'That', `is true, but it holds up this. ${no.idea}.`], [pick(rng, O.two[randInt(rng, 0, 1)].slice(-1)[0]), 'That', `is about ${O.say}, so it does not help here.`]] }); }
 function qvs4Loose(rng) { const { t, me, no } = qvs4Idea(rng); const two = shuffle(rng, me.det).slice(0, 2); const odd = pick(rng, no.det);
   return qvs4Ask(rng, { k: t, show: `loose.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail does not hold it up?', answer: odd, explain: `That is true, but it does not help show this. ${me.idea}.`, wrong: two.map((d) => [d, 'That', 'does help show the big idea. Look for the one that does not.']) }); }
 function qvs4Main(rng) { const { t, T, me, no } = qvs4Idea(rng); const det = shuffle(rng, me.det);
@@ -91301,7 +91301,7 @@ export const WONDER = [
     prompt: 'You read your book out loud to a dog. The dog does not know the words. Is the dog still listening?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'I read to our dog with Dad. A lively voice kept her six pages. A flat voice kept her one. Technically, she heard the voice.' },
+      { voice: 'A scientist says', says: 'I read to our dog. A lively voice kept her six pages. A flat voice kept her one. Technically, she heard the voice.' },
       { voice: 'An artist says', says: 'I read to my baby cousin on Mom\'s lap. The words went past him, and the room went soft and slow anyway.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother read to her old aunt, who could hardly hear. I believe being read to is company, and company is a blessing.' },
       { voice: 'A skeptic says', says: 'Grandpa said the dog only wanted a biscuit. I think he was half right. The reading was good practice for me.' },

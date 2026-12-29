@@ -577,7 +577,7 @@ for (const theme of ['light', 'dark']) {
         const key = `${m.id} line ${x.i + 1}`;
         if (x.lost) { r.lost.push(key); continue; }
         if (preK) r.lines += 1; else r.restLines += 1; if (!x.cue) continue;
-        if (preK) r.cueLines += 1; else r.restCue += 1; if (!firstCue && preK) firstCue = { id: m.id, i: x.i };
+        if (preK) r.cueLines += 1; else { r.restCue += 1; if (zeroOr(0, FLOORS.cueLines.rest[combo.key])) console.log(`  (the cue shows on ${key} at ${combo.key}, where none may)`); } if (!firstCue && preK) firstCue = { id: m.id, i: x.i };
         if (x.words.length) r.lineWords.push(`${key}: ${x.words.join(' ')}`);
         for (const o of x.over || []) overRooms.push(`${combo.key} ${key}: ${o}`);
         if (x.planted.length) (preK ? r.linePlanted : r.restPlanted).push(`${key}: ${x.planted.join(' ')}`);

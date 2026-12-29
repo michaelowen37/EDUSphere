@@ -258,7 +258,7 @@ Each quote is word for word from docs/DECISIONS.md, at most 20 words, with the l
 - NM (line 5875, round one's stories and Wonder read): the pass's two listening stories told one plot a year apart, a grown-up's tale on a couch and the part the child missed.
 - NM (line 5877, round two's read): the ask bank's four prompts, one to an answer, made a word not asked lately right 50 percent of the time in later rounds, where chance is 25.
 
-### C10 a wrong choice a child could fairly call right (17 passes; MV, MW, MX, MY, NA, NB, NC, NE, NF, NK and NM since the review)
+### C10 a wrong choice a child could fairly call right, a second right answer (19 passes; MV, MW, MX, MY, NA, NB, NC, NE, NF, NK, NM, QV and QW since the review)
 - MB (line 3134): ""Tap the one we cut into slices to eat" could offer the fish or the bird"
 - MD (line 3267): "the laugh question fair to a child who plays Ring Around the Rosie"
 - ME (line 3314): "the wall icon (a grid of gray stones) offered beside the rock icon (one gray stone)"
@@ -282,6 +282,10 @@ Each quote is word for word from docs/DECISIONS.md, at most 20 words, with the l
 - NF (line 5395, round one): "the duck stood beside the bird, a kind of it, in p4-wbs-end on 7 of 400 seeds"
 - NK (line 5732, round two's lesson and code read): "p4-mark-means scores "It tells" wrong for a sentence that tells"
 - NM (line 5874, round one's lesson and code read): "Which word can start your question?" marked What wrong, though what can start a question about a time or a place.
+- QV (its accuracy and later reads): "Yes, we are rested." beside resting; ring in a row that rhymes with king; Both can swim, of a seal and a zebra; But beside Because after a bath and the mud.
+- QW (round one's accuracy read, GX1 to GX5): the desert's clues true of El Paso; "It stays about where it is" true of a leaf on the ocean; "Clap now" beside "Clap along with the beat"; "People liked to keep it secret", true by the lesson's own line.
+- QW (BKX, the tables of tools/two-answers.mjs, December 29, 2026): Wait beside Stop for a stop sign; an oven beside the toaster for brown toast; clouds beside puddles for a rainy day; two more riders, a truck and a marshal in stories that fit two people.
+- What finds it (Claude's design from the flow review of December 29, 2026): tools/two-answers.mjs prints each bank as its questions against every choice each is ever offered with, and no key; the reader marks each choice that could be true, and a question with two marks is looked at. The self-test shows five of six past cases; the sixth stood in a bank of 4,492 questions, which only a rule in the code can hold.
 
 ### C11 asked or heard before the spoken script says it (20 passes; MW, MX, MY, MZ, NA, NB, NC, ND, NE, NI, NK and NM since the review)
 - MB (line 3125): "it never said "listen to the word, then find its picture", its key idea's second half"

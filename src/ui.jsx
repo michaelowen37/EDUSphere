@@ -999,9 +999,9 @@ function SavedWorkNote({ text, onDone }) {
 
 // Kindergarten science's piles, rocks, trays, uses and magnets hold more than one small thing each, so on an answer tile they are drawn a little
 // larger than a lone icon, still inside three tiles in a row on a small phone (pass QR, engineer S3; QRS3_ROOMY names them by their looks).
-const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|(?:hoops|scale|part|heat|tool)~[a-z-]+$|(?:truck|wagon|umbrella|backpack|tricycle)~(?:whole|mixed|heap|(?:heap)?no[a-z]+)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
+const QRS3_ROOMY = /^(?:pile~|ball~(?:start|stop|faster|slower|turn|grass|wall|alone)$|(?:wagon|test|guess|flash)~[a-z-]+$|drum~|band~|bell~(?:ringing|held)$|(?:flute|lighthouse|whistle|flashlight|crossing)~[a-z]+$|tower~bell$|wall~(?:light|sound)$|field~far$|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|(?:hoops|scale|part|heat|tool)~[a-z-]+$|(?:truck|wagon|umbrella|backpack|tricycle)~(?:whole|mixed|heap|(?:heap)?no[a-z]+)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
 // The looks of theirs that are a whole tray, pile or card, with a frame of their own.
-const QRS3_CARD_LOOK = /^(?:pile~|(?:hoops|scale|part|heat|tool)~[a-z-]+$|(?:truck|wagon|umbrella|backpack|tricycle)~(?:whole|mixed|heap|(?:heap)?no[a-z]+)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing$|pole~fish$|crane~scrap$|cupboard~shut$)/;
+const QRS3_CARD_LOOK = /^(?:pile~|ball~(?:start|stop|faster|slower|turn|grass|wall|alone)$|(?:wagon|test|guess|flash)~[a-z-]+$|drum~|band~|bell~(?:ringing|held)$|(?:flute|lighthouse|whistle|flashlight|crossing)~[a-z]+$|tower~bell$|wall~(?:light|sound)$|field~far$|(?:hoops|scale|part|heat|tool)~[a-z-]+$|(?:truck|wagon|umbrella|backpack|tricycle)~(?:whole|mixed|heap|(?:heap)?no[a-z]+)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing$|pole~fish$|crane~scrap$|cupboard~shut$)/;
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
   if (tile && look && QRS3_ROOMY.test(name)) size = Math.round(size * 1.28);
@@ -2654,6 +2654,75 @@ const QWAUI_TOOL = {
 };
 const QWAHeat = ({ kind, dk }) => <g>{QRS3_CARD(dk)}{QWAUI_HEAT[kind]()}{kind === 'eggraw' ? <circle cx="52" cy="46" r="8" fill="#F6B93B" {...QWAUI.st} strokeWidth="2" /> : kind === 'kernels' ? <g fill="#F2B92E" stroke="#8A6A1F" strokeWidth="1.6">{[[24, 46], [32, 42], [32, 51], [41, 46], [48, 52], [50, 40], [58, 46], [66, 51], [68, 41], [76, 46]].map(([x, y]) => <path key={`${x}.${y}`} d={`M${x} ${y - 4} Q${x + 5} ${y} ${x + 3} ${y + 3} H${x - 3} Q${x - 5} ${y} ${x} ${y - 4} Z`} />)}</g> : null}<rect x="2" y="2" width="96" height="96" rx="12" fill="none" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" /></g>;
 const QWATool = ({ kind, dk }) => <g>{QRS3_CARD(dk)}<g transform="translate(5 5) scale(0.9)">{QWAUI_TOOL[kind]()}</g></g>;
+// Grade 1's pushes, tests, sounds and signals (pass QW, engineer XB). In plain terms: what a push does to a ball, told by dots that show where the ball
+// was at each clap (far apart is fast), with a hand and a green arrow for the push; a wagon that is pushed, pulled or left alone; marks of tape that show
+// where a thing stopped, beside a flag for the guess; things that shake and things that are still; and ways to send a message with light or with sound.
+// Each stands on paper that is light in both themes, so one set of colors serves, and nothing is told by color alone.
+const QWB_INK = '#33424A'; const QWB_LN = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+const qwbHand = (x, y, turn = 0, arrow = 15) => <g transform={`translate(${x} ${y}) ${turn === 180 ? 'scale(-1 1)' : `rotate(${turn})`}`}><rect x="-20" y="-7" width="9" height="14" rx="2" fill="#3F7CB8" stroke="#1E3F66" strokeWidth="2.2" /><path d="M-11 -6 H-4 Q-3 -13 3 -11 Q5 -9 3 -6 Q11 -6 11 0 Q11 7 3 7 H-11 Z" fill="#C98E62" stroke="#4A2E1A" strokeWidth="2.2" strokeLinejoin="round" />{arrow ? <g stroke="#1F7A4D" strokeWidth="4.4" {...QWB_LN}><path d={`M15 0 H${15 + arrow}`} /><path d={`M${9 + arrow} -6 L${16 + arrow} 0 L${9 + arrow} 6`} /></g> : null}</g>;
+const qwbBall = (x, y, fill = '#D9473B') => <g><circle cx={x} cy={y} r="7.4" fill={fill} stroke="#5E1D16" strokeWidth="2.6" /><path d={`M${x - 3.6} ${y - 2.4} q2 -2.8 5 -2.2`} stroke="#FFFFFF" strokeWidth="2" {...QWB_LN} /></g>;
+const qwbGhost = (x, y) => <circle cx={x} cy={y} r="7.2" fill="none" stroke="#7E241B" strokeWidth="2.2" strokeDasharray="3.4 3" />;
+const qwbDots = (list, y) => <g fill="#4F5A60">{list.map((p, i) => <circle key={i} cx={Array.isArray(p) ? p[0] : p} cy={Array.isArray(p) ? p[1] : y} r="2.7" />)}</g>;
+const QWB_FLOOR = <rect x="4" y="4" width="92" height="92" fill="#F1E4CC" />;
+const qwbWagon = (x) => <g transform={`translate(${x} 0)`}><path d="M4 48 H44 V64 H4 Z" fill="#D9473B" stroke="#5E1D16" strokeWidth="2.8" strokeLinejoin="round" /><circle cx="13" cy="70" r="6.6" fill="#33424A" /><circle cx="13" cy="70" r="2.4" fill="#F4F7F8" /><circle cx="35" cy="70" r="6.6" fill="#33424A" /><circle cx="35" cy="70" r="2.4" fill="#F4F7F8" /></g>;
+const QWB_GROUND = <g><rect x="4" y="4" width="92" height="73" fill="#E3F1F8" /><rect x="4" y="77" width="92" height="19" fill="#C9B48E" /><path d="M4 77 H96" stroke="#6E5A34" strokeWidth="2.2" /></g>;
+// One strip of floor: the red line where every try starts, and three marks of tape, one a try. The flag is the guess.
+const qwbMark = (x, y) => <path key={`${x}.${y}`} d={`M${x - 3.4} ${y - 3.8} L${x + 3.4} ${y + 3.8} M${x + 3.4} ${y - 3.8} L${x - 3.4} ${y + 3.8}`} stroke="#1E3F66" strokeWidth="2.8" {...QWB_LN} />;
+const qwbLane = (y, list, fill = '#E7CFA0', extra = null) => <g><rect x="30" y={y - 12} width="65" height="24" fill={fill} stroke="#6E5A34" strokeWidth="1.8" />{extra}<path d={`M34 ${y - 12} V${y + 12}`} stroke="#B3261E" strokeWidth="3.4" />{list.map((x) => qwbMark(x, y))}</g>;
+const QWB_FAR = [72, 80, 88]; const QWB_NEAR = [42, 50, 58]; const qwbSmall = (what, x, y, s) => <g transform={`translate(${x} ${y}) scale(${s})`}>{what}</g>;
+const qwbTruck = (star) => <g><path d="M-12 -7 H4 V6 H-12 Z" fill="#3F7CB8" stroke="#1E3F66" strokeWidth="2" /><path d="M4 -3 H10 L13 1 V6 H4 Z" fill="#F0C24B" stroke="#1E3F66" strokeWidth="2" strokeLinejoin="round" /><circle cx="-7" cy="7" r="3.4" fill="#33424A" /><circle cx="7" cy="7" r="3.4" fill="#33424A" />{star ? <path d="M-4 -6 L-2.6 -2.6 L1 -2.4 L-1.8 0 L-0.8 3.6 L-4 1.6 L-7.2 3.6 L-6.2 0 L-9 -2.4 L-5.4 -2.6 Z" fill="#FFE27A" stroke="#4A3B10" strokeWidth="1" /> : null}</g>;
+const qwbRamp = (y, tall) => <path d={`M7 ${y + 12} V${y + 12 - (tall ? 26 : 9)} L29 ${y + 12} Z`} fill="#B98A4E" stroke="#4A3B2C" strokeWidth="2.4" strokeLinejoin="round" />;
+const QWB_THING = { ball: (x, y) => qwbBall(x, y), truck: (x, y) => qwbSmall(qwbTruck(false), x, y, 1), can: (x, y) => <g><rect x={x - 6} y={y - 9} width="12" height="18" rx="2" fill="#C3CBD0" stroke="#33424A" strokeWidth="2.2" /><rect x={x - 6} y={y - 4} width="12" height="8" fill="#4F9A4B" stroke="#33424A" strokeWidth="1.6" /></g>, block: (x, y) => <rect x={x - 7.5} y={y - 7.5} width="15" height="15" rx="1.6" fill="#F0C24B" stroke="#4A3B10" strokeWidth="2.6" /> };
+const QWB_MARKS = { near: [64, [56, 64, 72]], past: [44, [70, 78, 86]], short: [86, [38, 46, 54]], spread: [64, [38, 63, 87]] };
+const qwbGuess = (what, how) => { const [flag, list] = QWB_MARKS[how]; return <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" /><rect x="5" y="58" width="90" height="28" fill="#E7CFA0" stroke="#6E5A34" strokeWidth="1.8" /><path d="M27 58 V86" stroke="#B3261E" strokeWidth="3.6" />{QWB_THING[what](15, 71)}{list.map((x) => qwbMark(x, 72))}<path d={`M${flag} 58 V20`} stroke="#33424A" strokeWidth="2.8" {...QWB_LN} /><path d={`M${flag} 20 L${flag > 70 ? flag - 20 : flag + 20} 28 L${flag} 36 Z`} fill="#4F9A4B" stroke="#1F4A20" strokeWidth="2.2" strokeLinejoin="round" /></g>; };
+// Things that sound. Shaking is a blur: the same edge drawn three times, side by side, as a string looks when it moves too fast to see.
+const qwbGrain = ([x, y], i) => <ellipse key={i} cx={x} cy={y} rx="3.4" ry="1.9" transform={`rotate(${i * 41} ${x} ${y})`} fill="#FFFFFF" stroke="#33424A" strokeWidth="1.4" />;
+const QWB_RICE = { still: [[34, 45], [43, 49], [51, 44], [60, 48], [67, 45]], soft: [[33, 34], [42, 31], [51, 34], [60, 30], [68, 35]], loud: [[28, 20], [39, 11], [50, 19], [61, 10], [72, 21]] };
+const qwbDrum = (how, x = 0, s = 1) => <g transform={`translate(${x} ${(1 - s) * 90}) scale(${s})`}><path d="M20 48 V80 Q50 94 80 80 V48" fill="#C9573E" stroke="#5E1D16" strokeWidth="2.8" strokeLinejoin="round" /><path d="M20 58 L32 86 L44 61 L56 89 L68 60 L80 82" stroke="#F4DFA8" strokeWidth="2.6" {...QWB_LN} /><ellipse cx="50" cy="47" rx="30" ry="9.5" fill="#F7EBCB" stroke="#5E1D16" strokeWidth="2.8" />{how === 'still' ? null : (how === 'loud' ? [-8, 8] : [-4, 4]).map((d) => <path key={d} d={`M22 47 Q50 ${47 + d * 2} 78 47`} stroke="#8A5A1C" strokeWidth="2.2" {...QWB_LN} />)}{QWB_RICE[how].map(qwbGrain)}</g>;
+const qwbStick = (x, y, turn) => <g transform={`translate(${x} ${y}) rotate(${turn})`}><path d="M0 0 H26" stroke="#6E4A26" strokeWidth="5" {...QWB_LN} /><circle cx="0" cy="0" r="4.6" fill="#E7CFA0" stroke="#4A2E1A" strokeWidth="2" /></g>;
+const qwbBand = (d) => <g><rect x="8" y="58" width="84" height="22" rx="4" fill="#B98A4E" stroke="#4A3B2C" strokeWidth="2.8" /><rect x="14" y="30" width="7" height="30" fill="#7D5A30" stroke="#4A3B2C" strokeWidth="2.2" /><rect x="79" y="30" width="7" height="30" fill="#7D5A30" stroke="#4A3B2C" strokeWidth="2.2" />{(d ? [-d, 0, d] : [0]).map((v) => <path key={v} d={`M17 36 Q50 ${36 + v * 2} 83 36`} stroke="#B3261E" strokeWidth={d ? 2.6 : 4} {...QWB_LN} />)}</g>;
+const QWB_BELL = 'M50 18 Q34 20 32 44 Q31 58 22 68 H78 Q69 58 68 44 Q66 20 50 18 Z'; const qwbBell = (rings) => <g>{rings ? <g stroke="#7A5A10" strokeWidth="2" {...QWB_LN}><path d={QWB_BELL} transform="translate(-6 0) rotate(-5 50 18)" /><path d={QWB_BELL} transform="translate(6 0) rotate(5 50 18)" /></g> : null}<path d="M50 18 V8" stroke="#6E4A26" strokeWidth="7" {...QWB_LN} /><circle cx="50" cy="72" r="5.6" fill="#7A5A10" /><path d={QWB_BELL} fill="#F0C24B" stroke="#5E4410" strokeWidth="2.8" strokeLinejoin="round" /></g>;
+const qwbArcs = (x, y, flip = 1, list = [10, 18, 26]) => <g stroke="#1E3F66" strokeWidth="3" {...QWB_LN}>{list.map((r) => <path key={r} d={`M${x + flip * r * 0.7} ${y - r * 0.7} A${r} ${r} 0 0 ${flip > 0 ? 1 : 0} ${x + flip * r * 0.7} ${y + r * 0.7}`} />)}</g>;
+const QWB_NIGHT = <g><rect x="4" y="4" width="92" height="92" fill="#23344F" />{[[14, 16], [84, 12], [52, 10], [70, 26]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="1.5" fill="#F4F7F8" />)}</g>;
+const qwbTorch = (x, y) => <g transform={`translate(${x} ${y})`}><rect x="-12" y="-5" width="16" height="10" rx="2" fill="#C9573E" stroke="#F4F7F8" strokeWidth="1.8" /><path d="M4 -5 L12 -9 V9 L4 5 Z" fill="#C3CBD0" stroke="#F4F7F8" strokeWidth="1.8" strokeLinejoin="round" /></g>;
+const qwbKid = (x, y, coat) => <g><path d={`M${x - 7} ${y + 26} L${x - 5} ${y + 9} Q${x} ${y + 5} ${x + 5} ${y + 9} L${x + 7} ${y + 26} Z`} fill={coat} stroke="#1D2A33" strokeWidth="1.8" strokeLinejoin="round" /><circle cx={x} cy={y} r="6.6" fill="#B97A4E" stroke="#1D2A33" strokeWidth="1.8" /><path d={`M${x - 6.6} ${y} Q${x - 6} ${y - 9} ${x} ${y - 8} Q${x + 6} ${y - 9} ${x + 6.6} ${y} Q${x} ${y - 5} ${x - 6.6} ${y} Z`} fill="#2B1D14" /></g>;
+const qwbBricks = <g><rect x="44" y="30" width="14" height="58" fill="#B4512F" stroke="#4E1F10" strokeWidth="2.2" /><path d="M44 41 H58 M44 52 H58 M44 63 H58 M44 75 H58 M51 30 V41 M51 52 V63 M51 75 V88" stroke="#F3D5C4" strokeWidth="1.8" {...QWB_LN} /></g>;
+const qwbFlashes = (n) => <g>{QWB_NIGHT}{qwbTorch(20, 80)}{Array.from({ length: n }, (_, i) => { const x = [[50], [34, 66], [24, 50, 76]][n - 1][i]; return <g key={i}><path d={Array.from({ length: 16 }, (__, j) => { const r = j % 2 ? 6 : 12; const a = (j * Math.PI) / 8; return `${j ? 'L' : 'M'}${(x + r * Math.cos(a)).toFixed(1)} ${(46 + r * Math.sin(a)).toFixed(1)}`; }).join(' ') + ' Z'} fill="#FFE27A" stroke="#FFFFFF" strokeWidth="1.4" strokeLinejoin="round" /></g>; })}</g>;
+const QWB_SCENES = {
+  'ball~start': () => <g>{QWB_FLOOR}{qwbHand(23, 56, 0, 6)}{qwbGhost(56, 56)}{qwbDots([68, 77], 56)}{qwbBall(87, 56)}</g>,
+  'ball~stop': () => <g>{QWB_FLOOR}{qwbDots([11, 22, 33], 56)}{qwbBall(46, 56)}{qwbHand(80, 56, 180, 9)}</g>,
+  'ball~faster': () => <g>{QWB_FLOOR}{qwbDots([10, 17, 24, 31], 68)}{qwbGhost(41, 68)}{qwbDots([57, 73], 68)}{qwbBall(88, 68)}{qwbHand(30, 38, 0, 16)}</g>,
+  'ball~slower': () => <g>{QWB_FLOOR}{qwbDots([12, 28], 68)}{qwbGhost(44, 68)}{qwbDots([55, 62, 69], 68)}{qwbBall(79, 68)}{qwbHand(62, 38, 180, 16)}</g>,
+  'ball~turn': () => <g>{QWB_FLOOR}{qwbDots([10, 21, 32], 48)}{qwbGhost(44, 48)}{qwbDots([[54, 39], [63, 31], [72, 23]])}{qwbBall(82, 14.5)}{qwbHand(44, 86, -90, 6)}</g>,
+  'ball~grass': () => <g><rect x="4" y="4" width="92" height="92" fill="#F1E4CC" /><rect x="34" y="4" width="62" height="92" fill="#A8CF8A" />{[[44, 34], [58, 26], [74, 36], [86, 24], [42, 88], [58, 84], [74, 90], [88, 82], [88, 62]].map(([x, y]) => <path key={`${x}${y}`} d={`M${x - 4} ${y} l-2 -8 M${x} ${y} v-10 M${x + 4} ${y} l2 -8`} stroke="#2F5A2A" strokeWidth="2.2" {...QWB_LN} />)}{qwbDots([10, 26, 40, 51, 59], 58)}{qwbBall(70, 58)}</g>,
+  'ball~wall': () => <g>{QWB_FLOOR}<rect x="72" y="4" width="24" height="92" fill="#B4512F" stroke="#4E1F10" strokeWidth="2.4" /><path d="M72 24 H96 M72 44 H96 M72 64 H96 M72 82 H96 M84 4 V24 M84 44 V64 M84 82 V96" stroke="#F3D5C4" strokeWidth="2" {...QWB_LN} />{qwbDots([12, 27, 42], 56)}{qwbBall(62, 56)}</g>,
+  'ball~alone': () => <g>{QWB_FLOOR}{qwbBall(50, 56)}</g>,
+  'wagon~pushed': () => <g>{QWB_GROUND}{qwbWagon(48)}{qwbHand(24, 56, 0, 7)}</g>, 'wagon~pulled': () => <g>{QWB_GROUND}{qwbWagon(4)}<path d="M48 56 L62 44" stroke="#33424A" strokeWidth="3" {...QWB_LN} />{qwbHand(70, 40, 180, 0)}<g stroke="#1F7A4D" strokeWidth="4.4" {...QWB_LN}><path d="M62 24 H84" /><path d="M78 18 L85 24 L78 30" /></g></g>,
+  'wagon~stopped': () => <g>{QWB_GROUND}{qwbWagon(4)}{qwbHand(80, 56, 180, 9)}</g>, 'wagon~held': () => <g><rect x="4" y="4" width="92" height="92" fill="#E3F1F8" /><path d="M4 52 L96 88 V96 H4 Z" fill="#A8CF8A" stroke="#2F5A2A" strokeWidth="2.2" /><g transform="translate(47 -2) rotate(21.4)"><path d="M4 52 L-14 40" stroke="#33424A" strokeWidth="3" {...QWB_LN} />{qwbWagon(0)}</g>{qwbHand(21, 35, 0, 0)}<g stroke="#1F7A4D" strokeWidth="4.4" {...QWB_LN}><path d="M36 18 H14" /><path d="M20 12 L13 18 L20 24" /></g></g>, 'wagon~alone': () => <g>{QWB_GROUND}{qwbWagon(26)}</g>,
+  'test~ramp': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" />{qwbRamp(30, false)}{qwbRamp(74, true)}{qwbLane(30, QWB_NEAR)}{qwbLane(74, QWB_FAR)}</g>,
+  'test~rug': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" />{qwbBall(17, 30)}{qwbBall(17, 74)}{qwbLane(30, QWB_FAR)}{qwbLane(74, QWB_NEAR, '#A9C6EA', <path d="M42 62 V86 M54 62 V86 M66 62 V86 M78 62 V86 M90 62 V86" stroke="#F4F7F8" strokeWidth="4" />)}</g>,
+  'test~push': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" />{qwbSmall(qwbHand(0, 0, 0, 0), 17, 26, 0.62)}<path d="M13 38 H20 M17 35 L20 38 L17 41" stroke="#1F7A4D" strokeWidth="2.4" {...QWB_LN} />{qwbSmall(qwbHand(0, 0, 0, 0), 17, 68, 0.62)}<path d="M7 83 H25 M19 77 L25.5 83 L19 89" stroke="#1F7A4D" strokeWidth="5" {...QWB_LN} />{qwbLane(30, QWB_NEAR)}{qwbLane(74, QWB_FAR)}</g>,
+  'test~color': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" />{qwbBall(17, 30)}<g>{qwbBall(17, 74, '#3F7CB8')}<path d="M10 74 H24" stroke="#FFFFFF" strokeWidth="2.6" /></g>{qwbLane(30, [57, 65, 73])}{qwbLane(74, [58, 65, 74])}</g>,
+  'test~star': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" />{qwbSmall(qwbTruck(false), 16, 29, 0.86)}{qwbSmall(qwbTruck(true), 16, 73, 0.86)}{qwbLane(30, [58, 67, 74])}{qwbLane(74, [57, 66, 74])}</g>,
+  'test~turn': () => <g><rect x="4" y="4" width="92" height="92" fill="#F1E4CC" /><rect x="60" y="10" width="32" height="24" rx="3" fill="#A9C6EA" stroke="#1E3F66" strokeWidth="2.4" /><rect x="66" y="58" width="26" height="28" rx="3" fill="#F0C24B" stroke="#5E4410" strokeWidth="2.4" /><path d="M66 65 H92 M66 72 H92 M66 79 H92" stroke="#5E4410" strokeWidth="1.8" />{qwbDots([10, 20, 30], 62)}{qwbGhost(41, 62)}{qwbDots([[50, 52], [58, 42]])}{[[68, 28], [76, 17], [84, 27]].map(([x, y]) => qwbMark(x, y))}{qwbHand(41, 95, -90, 0)}<g stroke="#1F7A4D" strokeWidth="4" {...QWB_LN}><path d="M28 90 V76" /><path d="M23 81 L28 75 L33 81" /></g></g>,
+  ...Object.fromEntries(['ball', 'truck', 'can', 'block'].flatMap((w) => ['near', 'past', 'short'].map((h) => [`guess~${w}-${h}`, () => qwbGuess(w, h)]))), 'guess~ball-spread': () => qwbGuess('ball', 'spread'), 'guess~flag': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" /><rect x="5" y="58" width="90" height="28" fill="#E7CFA0" stroke="#6E5A34" strokeWidth="1.8" /><path d="M27 58 V86" stroke="#B3261E" strokeWidth="3.6" />{qwbBall(15, 71)}<path d="M64 58 V20" stroke="#33424A" strokeWidth="2.8" /><path d="M64 20 L84 28 L64 36 Z" fill="#4F9A4B" stroke="#1F4A20" strokeWidth="2.2" /></g>,
+  'drum~still': () => <g>{qwbDrum('still')}</g>, 'drum~soft': () => <g>{qwbDrum('soft')}</g>, 'drum~loud': () => <g>{qwbDrum('loud')}</g>,
+  'band~still': () => qwbBand(0), 'band~soft': () => qwbBand(6), 'band~loud': () => qwbBand(16),
+  'bell~ringing': () => qwbBell(true), 'bell~held': () => <g>{qwbBell(false)}{qwbHand(72, 50, 180, 0)}</g>,
+  'flute~air': () => <g><rect x="4" y="4" width="92" height="92" fill="#E3F1F8" /><rect x="6" y="38" width="88" height="24" rx="6" fill="#F4F7F8" stroke="#33424A" strokeWidth="3" /><path d="M14 50 q5 -11 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke="#2F66A8" strokeWidth="3.4" {...QWB_LN} />{[20, 48, 60, 72, 84].map((x) => <ellipse key={x} cx={x} cy="38" rx="4" ry="2.6" fill="#33424A" />)}<path d="M20 12 V28 M14 22 L20 29 L26 22" stroke="#1F7A4D" strokeWidth="4" {...QWB_LN} /></g>,
+  'drum~two': () => <g>{qwbDrum('soft', -7, 0.56)}{qwbStick(20, 56, -70)}{qwbArcs(36, 66, 1, [8, 14, 20])}{qwbDrum('soft', 48, 0.5)}</g>,
+  'lighthouse~night': () => <g>{QWB_NIGHT}<path d="M4 78 H96 V96 H4 Z" fill="#2F66A8" /><path d="M8 84 Q20 66 40 80 L40 96 H8 Z" fill="#6B7A72" stroke="#F4F7F8" strokeWidth="1.6" /><path d="M18 78 L21 38 H31 L34 78 Z" fill="#F4F7F8" stroke="#1D2A33" strokeWidth="2" /><path d="M19.4 62 H32.8 L32 52 H20.2 Z" fill="#D9473B" /><path d="M33 30 L94 16 V48 Z" fill="#FFE27A" opacity="0.9" /><rect x="20" y="26" width="12" height="12" fill="#FFE27A" stroke="#F4F7F8" strokeWidth="1.8" /><path d="M18 26 L26 17 L34 26 Z" fill="#D9473B" stroke="#F4F7F8" strokeWidth="1.6" /><path d="M66 78 H88 L84 86 H70 Z" fill="#C9573E" stroke="#F4F7F8" strokeWidth="1.8" /><path d="M77 78 V62 L86 74 H77" fill="#F4F7F8" stroke="#F4F7F8" strokeWidth="1.6" /></g>,
+  'tower~bell': () => <g><rect x="4" y="4" width="92" height="92" fill="#DDEFF8" /><rect x="4" y="80" width="92" height="16" fill="#A8CF8A" /><path d="M34 88 V34 H66 V88 Z" fill="#D9C6A0" stroke="#4A3B2C" strokeWidth="2.6" /><path d="M28 34 L50 10 L72 34 Z" fill="#B4512F" stroke="#4E1F10" strokeWidth="2.6" strokeLinejoin="round" /><path d="M41 62 V46 Q50 36 59 46 V62 Z" fill="#33424A" /><path d="M50 43 Q44 45 44 53 L42 57 H58 L56 53 Q56 45 50 43 Z" fill="#F0C24B" stroke="#FFF6DC" strokeWidth="1.4" /><path d="M45 88 V74 H55 V88" fill="#7D5A30" stroke="#4A3B2C" strokeWidth="2" />{qwbArcs(64, 50, 1, [10, 18, 26])}{qwbArcs(36, 50, -1, [10, 18, 26])}</g>,
+  'whistle~loud': () => <g><rect x="4" y="4" width="92" height="92" fill="#F7F1E3" /><circle cx="38" cy="58" r="18" fill="#D9473B" stroke="#5E1D16" strokeWidth="2.8" /><path d="M36 40 H70 V54 H54" fill="#D9473B" stroke="#5E1D16" strokeWidth="2.8" strokeLinejoin="round" /><path d="M44 40 H54 V47 H44 Z" fill="#33424A" /><circle cx="38" cy="59" r="6.4" fill="#F4DFA8" stroke="#5E1D16" strokeWidth="2" /><g transform="rotate(-90 50 34)">{qwbArcs(50, 34, 1, [8, 16, 24])}</g></g>,
+  'flashlight~night': () => <g>{QWB_NIGHT}<path d="M46 50 L94 26 V74 Z" fill="#FFE27A" /><g transform="translate(-6 0)"><rect x="14" y="42" width="28" height="16" rx="3" fill="#C9573E" stroke="#F4F7F8" strokeWidth="2.2" /><path d="M42 42 L54 34 V66 L42 58 Z" fill="#C3CBD0" stroke="#F4F7F8" strokeWidth="2.2" strokeLinejoin="round" /><rect x="24" y="39" width="8" height="4" fill="#F4F7F8" /></g></g>,
+  'crossing~train': () => <g><rect x="4" y="4" width="92" height="92" fill="#DDEFF8" /><rect x="4" y="84" width="92" height="12" fill="#8E9690" /><path d="M50 88 V20" stroke="#33424A" strokeWidth="5" /><path d="M42 20 Q42 8 50 8 Q58 8 58 20 L61 24 H39 Z" fill="#F0C24B" stroke="#5E4410" strokeWidth="2.2" />{qwbArcs(60, 17, 1, [8, 15])}{qwbArcs(40, 17, -1, [8, 15])}<path d="M28 52 H72" stroke="#33424A" strokeWidth="5" /><circle cx="28" cy="52" r="10" fill="#E5382B" stroke="#33424A" strokeWidth="3.4" /><circle cx="72" cy="52" r="10" fill="#7E241B" stroke="#33424A" strokeWidth="3.4" /><path d="M28 36 V32 M16 44 L12 41 M16 60 L12 63 M28 68 V72 M40 62 L43 64" stroke="#B3261E" strokeWidth="2.8" {...QWB_LN} /></g>,
+  'wall~light': () => <g>{QWB_NIGHT}<rect x="4" y="88" width="92" height="8" fill="#3E5B3A" />{qwbKid(15, 60, '#E5B94A')}<path d="M34 72 L44 60 V84 Z" fill="#FFE27A" />{qwbTorch(28, 72)}{qwbBricks}{qwbKid(80, 60, '#5FB0A0')}</g>,
+  'wall~sound': () => <g>{QWB_NIGHT}<rect x="4" y="88" width="92" height="8" fill="#3E5B3A" />{qwbKid(15, 60, '#E5B94A')}{qwbBricks}{qwbKid(80, 60, '#5FB0A0')}<rect x="23" y="59" width="9" height="5" rx="2" fill="#D9473B" stroke="#F4F7F8" strokeWidth="1.4" /><g stroke="#A9D4F5" strokeWidth="3" {...QWB_LN}><path d="M34 52 Q50 8 70 50" /><path d="M36 42 Q50 -4 72 40" /><path d="M64 45 L70.6 51 L73 42" /></g></g>,
+  'field~far': () => <g><rect x="4" y="4" width="92" height="92" fill="#DDEFF8" /><path d="M4 56 Q50 44 96 56 V96 H4 Z" fill="#A8CF8A" /><path d="M20 78 H80" stroke="#6E5A34" strokeWidth="2.4" strokeDasharray="5 5" />{qwbKid(13, 60, '#E5B94A')}{qwbKid(87, 60, '#5FB0A0')}</g>,
+  'flash~once': () => qwbFlashes(1), 'flash~twice': () => qwbFlashes(2), 'flash~thrice': () => qwbFlashes(3),
+};
+// The card they all stand on, clipped to its round corners.
+function QWBScene({ name, dk }) { const id = `qwbcard${name.replace(/[^a-z]/g, '')}`; return <g>{QRS3_CARD(dk)}<clipPath id={id}><rect x="4.5" y="4.5" width="91" height="91" rx="9.5" /></clipPath><g clipPath={`url(#${id})`}>{QWB_SCENES[name]()}</g><rect x="4" y="4" width="92" height="92" rx="10" fill="none" stroke={dk ? '#C9D3CE' : '#5F6B67'} strokeWidth="2.4" /></g>; }
 // Grade 1's soil, moving water and bodies of water (pass QW, engineer XD). In plain terms: a hand lens over one kind of soil (sand's grains, clay with
 // no grain to see, topsoil's mix, a gold ring around one bit of it); what wet soil does in two hands; a jar; a hill of dirt before, in and after the
 // rain; a stream at work; a pond you can or cannot see into; and the six bodies of water, all in one manner. Each stands on paper that is light
@@ -3012,6 +3081,60 @@ const ICON_LOOKS = {
   'water~hose': ({ dk }) => <QRS3Use kind="hose" dk={dk} />,
   'water~boat': ({ dk }) => <QRS3Use kind="boat" dk={dk} />,
   // Grade 1's soil, moving water and bodies of water (pass QW, engineer XD), drawn by QWDLens and QWDScene, above.
+  'ball~start': ({ dk }) => <QWBScene name="ball~start" dk={dk} />,
+  'ball~stop': ({ dk }) => <QWBScene name="ball~stop" dk={dk} />,
+  'ball~faster': ({ dk }) => <QWBScene name="ball~faster" dk={dk} />,
+  'ball~slower': ({ dk }) => <QWBScene name="ball~slower" dk={dk} />,
+  'ball~turn': ({ dk }) => <QWBScene name="ball~turn" dk={dk} />,
+  'ball~grass': ({ dk }) => <QWBScene name="ball~grass" dk={dk} />,
+  'ball~wall': ({ dk }) => <QWBScene name="ball~wall" dk={dk} />,
+  'ball~alone': ({ dk }) => <QWBScene name="ball~alone" dk={dk} />,
+  'wagon~pushed': ({ dk }) => <QWBScene name="wagon~pushed" dk={dk} />,
+  'wagon~pulled': ({ dk }) => <QWBScene name="wagon~pulled" dk={dk} />,
+  'wagon~stopped': ({ dk }) => <QWBScene name="wagon~stopped" dk={dk} />,
+  'wagon~alone': ({ dk }) => <QWBScene name="wagon~alone" dk={dk} />,
+  'test~ramp': ({ dk }) => <QWBScene name="test~ramp" dk={dk} />,
+  'test~rug': ({ dk }) => <QWBScene name="test~rug" dk={dk} />,
+  'test~push': ({ dk }) => <QWBScene name="test~push" dk={dk} />,
+  'test~color': ({ dk }) => <QWBScene name="test~color" dk={dk} />,
+  'test~star': ({ dk }) => <QWBScene name="test~star" dk={dk} />,
+  'test~turn': ({ dk }) => <QWBScene name="test~turn" dk={dk} />,
+  'guess~ball-spread': ({ dk }) => <QWBScene name="guess~ball-spread" dk={dk} />,
+  'guess~flag': ({ dk }) => <QWBScene name="guess~flag" dk={dk} />,
+  'drum~still': ({ dk }) => <QWBScene name="drum~still" dk={dk} />,
+  'drum~soft': ({ dk }) => <QWBScene name="drum~soft" dk={dk} />,
+  'drum~loud': ({ dk }) => <QWBScene name="drum~loud" dk={dk} />,
+  'band~still': ({ dk }) => <QWBScene name="band~still" dk={dk} />,
+  'band~soft': ({ dk }) => <QWBScene name="band~soft" dk={dk} />,
+  'band~loud': ({ dk }) => <QWBScene name="band~loud" dk={dk} />,
+  'bell~ringing': ({ dk }) => <QWBScene name="bell~ringing" dk={dk} />,
+  'bell~held': ({ dk }) => <QWBScene name="bell~held" dk={dk} />,
+  'flute~air': ({ dk }) => <QWBScene name="flute~air" dk={dk} />,
+  'drum~two': ({ dk }) => <QWBScene name="drum~two" dk={dk} />,
+  'lighthouse~night': ({ dk }) => <QWBScene name="lighthouse~night" dk={dk} />,
+  'tower~bell': ({ dk }) => <QWBScene name="tower~bell" dk={dk} />,
+  'whistle~loud': ({ dk }) => <QWBScene name="whistle~loud" dk={dk} />,
+  'flashlight~night': ({ dk }) => <QWBScene name="flashlight~night" dk={dk} />,
+  'crossing~train': ({ dk }) => <QWBScene name="crossing~train" dk={dk} />,
+  'wall~light': ({ dk }) => <QWBScene name="wall~light" dk={dk} />,
+  'wall~sound': ({ dk }) => <QWBScene name="wall~sound" dk={dk} />,
+  'field~far': ({ dk }) => <QWBScene name="field~far" dk={dk} />,
+  'flash~once': ({ dk }) => <QWBScene name="flash~once" dk={dk} />,
+  'flash~twice': ({ dk }) => <QWBScene name="flash~twice" dk={dk} />,
+  'flash~thrice': ({ dk }) => <QWBScene name="flash~thrice" dk={dk} />,
+  'guess~ball-near': ({ dk }) => <QWBScene name="guess~ball-near" dk={dk} />,
+  'guess~ball-past': ({ dk }) => <QWBScene name="guess~ball-past" dk={dk} />,
+  'guess~ball-short': ({ dk }) => <QWBScene name="guess~ball-short" dk={dk} />,
+  'guess~truck-near': ({ dk }) => <QWBScene name="guess~truck-near" dk={dk} />,
+  'guess~truck-past': ({ dk }) => <QWBScene name="guess~truck-past" dk={dk} />,
+  'guess~truck-short': ({ dk }) => <QWBScene name="guess~truck-short" dk={dk} />,
+  'guess~can-near': ({ dk }) => <QWBScene name="guess~can-near" dk={dk} />,
+  'guess~can-past': ({ dk }) => <QWBScene name="guess~can-past" dk={dk} />,
+  'guess~can-short': ({ dk }) => <QWBScene name="guess~can-short" dk={dk} />,
+  'guess~block-near': ({ dk }) => <QWBScene name="guess~block-near" dk={dk} />,
+  'guess~block-past': ({ dk }) => <QWBScene name="guess~block-past" dk={dk} />,
+  'guess~block-short': ({ dk }) => <QWBScene name="guess~block-short" dk={dk} />,
+  'wagon~held': ({ dk }) => <QWBScene name="wagon~held" dk={dk} />,
   'sand~lens': ({ dk }) => <QWDLens kind="sand" dk={dk} />,
   'grains~sharp': ({ dk }) => <QWDLens kind="sharp" dk={dk} />,
   'grains~round': ({ dk }) => <QWDLens kind="round" dk={dk} />,

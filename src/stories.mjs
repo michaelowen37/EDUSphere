@@ -21251,6 +21251,9 @@ export const COLOR_PAGES = {
   // Kindergarten social studies (pass QT, engineer CD): George Washington and Columbus have lessons of their own, each with its page.
   'homes-from-the-land': ['D637', 'A longhouse covered with sheets of tree bark at the edge of a forest, with three children playing in front, a dog, a stack of firewood and tall trees behind'],
   'hunted-and-traded': ['D638', 'Two families trading outside, one holding out a clay pot and one holding a rolled hide, with baskets of corn, squash and beans on the ground and trees behind'],
+  'look-at-his-portrait': ['D643', 'A painter at an easel painting a man with his hair tied back in a ribbon who sits still on a chair, with a curtain, a window and a sleeping cat'],
+  'betsy-ross-and-the-flag': ['D644', 'A woman in a round cap sewing a striped flag at a big table, with paper stars, a basket of cloth and a window with a ship far away'],
+  'songs-we-stand-for': ['D687', 'A child with a hand over the heart looking up at a flag on a tall pole, with a second child in a wheelchair beside, a drum on the grass and birds above'],
   'george-washington': ['D470', 'General George Washington in a long coat and a three-cornered hat, sitting on a big horse in a snowy camp, two pointed tents and a small campfire behind him, bare trees and a rail fence with snow on it, drawn as an outline to color'],
   'columbus-crosses-the-ocean': ['D471', 'Three wooden sailing ships with big square sails crossing a wavy ocean, a small island with palm trees far ahead, seabirds over the ships, two fish jumping and a big sun with striped clouds, drawn as an outline to color'],
   // Coloring pages of the two new History lessons (pass QT, engineer CE): the globe with a letter and an airplane, and a corner of a town. No people.

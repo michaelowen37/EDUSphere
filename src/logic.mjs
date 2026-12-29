@@ -30490,7 +30490,8 @@ function HEALTH1_MODULES() {
   const HEALTH1_ORDER = ['bugs-that-bite', 'what-food-gives-you', 'how-much-how-sweet', 'warm-up-cool-down',
     'when-feelings-get-loud', 'kind-to-myself', 'happy-stress-hard-stress', 'learning-another-way',
     'teasing-or-bullying', 'stay-back-and-tell', 'which-medicine', 'is-it-an-ad'];
-  const GROUPS = [HEALTH1_BODY_MODULES];
+  const GROUPS = [HEALTH1_BODY_MODULES,
+    HEALTH1_SAFETY_MODULES];
   const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HEALTH1_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HEALTH1_ORDER`);
   return built.sort((a, b) => HEALTH1_ORDER.indexOf(a.id) - HEALTH1_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
 }
@@ -30654,6 +30655,168 @@ function HEALTH1_BODY_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS for Physical Education, Grade 1 (19 TAC §116.13, Adopted 2020), 116.13(b)(8)(A) (identify the immediate effect of physical activity on the heart and lungs), 116.13(b)(8)(B) in part (explain the importance of warm-ups and cool-downs for physical activity; this lesson teaches why, and leaves out the child\'s own explaining, which a grown-up hears and the app cannot), 116.13(b)(10)(B) (identify different hydration options, including water, that enhance physical activity), 116.13(b)(11)(A) (identify proper clothing, footwear, and safety equipment for a variety of physical activities) and 116.13(b)(11)(B) in part (identify and describe safety precautions, including pedestrian, water, sun, and cycling safety with teacher guidance; this lesson teaches the precautions, and leaves out the child\'s own describing, which a grown-up hears and the app cannot), and the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.4 in part (Describe health-promoting behaviors; this lesson teaches a slow start, a slow end and moving safely, and leaves out the child\'s own describing). The heart, the lungs and a slow start and end are as the National Heart, Lung, and Blood Institute and MedlinePlus tell of them.'],
     generators: ['qxk-warm-heart', 'qxk-warm-part', 'qxk-warm-gear', 'qxk-warm-drink', 'qxk-warm-safe'],
+  },
+]; }
+
+// Group M (pass QX, engineer YM): Joke, tease or bully?, Look again, stay back, tell, Which medicine is it? and Is it an ad?. In plain terms: how to tell a joke from
+// bullying and what bullying does to everybody, how to see that a place has turned unsafe and who to go to, the two kinds of medicine and what poison can look like, and
+// how to tell an ad from health information. No weapon is named in a word a child hears (Mikey's answer to Q163), and nobody's family is blamed for a drink or a smoke.
+function HEALTH1_SAFETY_MODULES() { const h = (show) => ({ kind: 'civic', show: show.split('+').map((t) => `hsm.${t}`).join('+') }); const g = (show) => ({ kind: 'guard', show }); return [
+  {
+    id: 'teasing-or-bullying',
+    title: 'Joke, tease or bully?',
+    tagline: 'Look at both faces, and you can tell a joke from bullying',
+    requires: ['about-bullying'],
+    requiresWhy: 'Joke, tease or bully? builds on kindergarten\'s When someone keeps being mean, which says what bullying is and what a child who sees it can do. Here a child learns to tell it from a joke, and what it does to everybody.',
+    lesson: {
+      // New in pass QX. The one new idea: look at both faces. A joke is fun for both; a joke that hurt is mended with a stop and a sorry; bullying goes on after it hurts.
+      // Kindergarten asks whether a thing is bullying or an accident, and kind-when-you-type asks about words on a screen; neither asks about a joke said face to face.
+      paragraphs: ['When two friends **play around**, both of them have fun, and the game stops when one of them says stop. So look at both faces.',
+        'Sometimes a joke hurts, even if nobody meant it to. If your joke hurt, stop and say sorry. If a joke hurt you, say so.',
+        '**Bullying** is being mean on purpose, again and again. It can make a child feel sick, scared or alone. It is bad for the kid who bullies, too, and for the kids who see it.',
+        'For a grown-up: a child who says that somebody was only joking may be asking whether it is allowed to hurt. Ask how both children felt, and whether it has happened before. The kid who bullies is a child who can change, so the lesson never calls anybody a bad kid.'],
+      keyIdea: 'A joke is fun for both people. If it hurts, stop and say sorry. If it is mean on purpose, again and again, it is bullying, so tell a grown-up.',
+      example: { ...h('laugh+sad+hat'), caption: 'Playing around, a joke that hurt, and bullying. Look at the faces.' },
+      pictures: [{ serial: 'P688', alt: 'A boy peeking out from behind a tree and a girl laughing with both hands on her tummy', step: 0 }],
+      script: [
+        { say: 'Uriel jumps out from behind a tree and says, boo! Demetra laughs so hard that she has to sit down. They are playing around.', show: h('laugh') },
+        { say: 'How can you tell? Look at both faces to see if it is fun for both. When two friends play tag, both are having fun, and the game stops when one says stop.', show: h('tag') },
+        { say: 'Friends can tease, too. Demetra says, you run like a turtle. Uriel laughs and says, you run like a snail! The joke goes both ways, so they keep playing.', show: h('laugh') },
+        { say: 'Then Uriel jokes about her new haircut. Look at both faces now. One is laughing, and one is sad. What do we call this? It is a joke that hurt.', show: h('sad') },
+        { say: 'What should Uriel do now? He should stop and say sorry. He meant to be funny, but it hurt her, and he can make it right.', show: h('sorry') },
+        { say: 'What if somebody\'s joke hurts you? Say that it hurt. You can say, I did not like that joke, so please stop. A friend may not have known.', show: h('stop') },
+        { say: 'Bullying is not a joke. A kid holds Uriel\'s hat too high to reach, and he did it last week, too. He sees that Uriel is sad, and he keeps on. That is being mean on purpose, again and again.', show: h('hat') },
+        { say: 'Some kids say, I was only joking! But a joke is fun for both people. If it hurts and it keeps going, it is not a joke.', show: h('sad') },
+        { say: 'Who does bullying hurt? It hurts the kid who is bullied. He may get tummy aches or sleep badly, and he may not want to go to school.', show: h('ache') },
+        { say: 'It is bad for the kid who bullies, too. He may get into more fights and more trouble, and other kids may not ask him to play. A grown-up can help him learn a better way.', show: h('alone') },
+        { say: 'A kid who sees it may feel scared, too. She may wonder if she is next. So bullying can hurt a whole class.', show: h('watch') },
+        { say: 'What could a good friend do? Make room in the game for a child who has nobody to play with, so nobody is left alone.', show: h('room') },
+        { say: 'What if a mean picture or a mean story comes to you? Do not pass it on. It stops with you, so it does not hurt her again.', show: h('note') },
+        { say: 'Is somebody scared to walk to the bus alone? Walk beside her. A mean kid may leave her alone when a friend is there.', show: h('side') },
+        { say: 'And we tell a grown-up about bullying, so a grown-up can make it stop. If it goes on, tell another one.', show: g('by.tell') },
+        { say: 'Your turn, with a grown-up. Tell about a joke that made both of you laugh. Then practice the words, I did not like that joke, so please stop.', show: h('laugh') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.13A in part (describe consequences for both the victim and the bully and the impact of bullying on the victim; this lesson teaches them, and leaves out the child\'s own describing, which a grown-up hears and the app cannot), 1.13B in part (discuss ways of discouraging bullying; this lesson teaches four ways, and leaves out the child\'s own discussing) and 1.13C in part (explain the differences between teasing, joking, and playing around and bullying; this lesson teaches the differences, and leaves out the child\'s own explaining), and with the National Health Education Standards, third edition (SHAPE America, 2024), 8.2.2 in part (Identify a variety of ways to support others in making health-promoting choices; this lesson teaches how a friend helps to stop bullying, and leaves out the other choices). What bullying is, and what it does to the child who is bullied, the child who bullies and the child who sees it, are as StopBullying.gov tells of them. How teasing and bullying differ is as the University of Maine Cooperative Extension tells it.'],
+    generators: ['qxm-tease-which', 'qxm-tease-now', 'qxm-tease-who', 'qxm-tease-friend', 'qxm-tease-why'],
+  },
+  {
+    id: 'stay-back-and-tell',
+    title: 'Look again, stay back, tell',
+    tagline: 'A safe place can change, so look at it again',
+    requires: ['safe-play-and-my-address', 'emergencies-and-helmets'],
+    requiresWhy: 'Look again, stay back, tell builds on kindergarten\'s Safe places, sharp things and my address, and on Emergencies, 911 and helmets, where a child learns the safe places to play and when to call 911. Here a safe place changes, and the child chooses who to go to.',
+    lesson: {
+      // New in pass QX. The one new idea: the same place can be safe on one day and not on the next, so look for what changed, stay back, keep your hands off, and tell.
+      // Kindergarten sorts places that are always safe or never safe, and teaches the 911 call; none of its questions is asked again here.
+      paragraphs: ['A safe place can change. After a storm, a playground can be full of water, a wire can lie on the ground, or broken glass can hide in the grass. Look again each time.',
+        'If something there could hurt somebody, keep your hands off it, move away and tell a grown-up. Do all three.',
+        'A screen can feel unsafe, too. If a game asks where you live, or if a scary picture pops up, stop and show a grown-up.',
+        'For a grown-up: choose one phone number and practice it in three parts until your child can say it without help. If a child finds anything that could hurt somebody, or hears someone talk of hurting others or themselves, the child\'s whole job is to get away and tell you. Thank your child for telling. A power line on the ground can be live, so stay at least 35 feet back and call 911.'],
+      keyIdea: 'A safe place can change. Look again. If something could hurt somebody, keep your hands off, move away and tell a grown-up.',
+      example: { ...h('dry+flood'), caption: 'It is the same playground, before the rain and after it.' },
+      pictures: [{ serial: 'P689', alt: 'A boy and his aunt standing far back on dry grass, looking at a playground that is full of brown water', step: 1 }],
+      script: [
+        { say: 'Gulliver loves this playground. Today it is dry and clean, and his aunt sits on the bench. It is a safe place to play.', show: h('dry') },
+        { say: 'Then it rains all night, and in the morning the playground is full of water. Is it safe to play in today? No! A place can change, so look again each time.', show: h('flood') },
+        { say: 'Why does Gulliver stay back? The water can hide things, like a hole or a sharp stick. It can be deeper than it looks, too.', show: h('flood') },
+        { say: 'The wind blew a wire down across the path. A wire on the ground can shock you, even if you do not touch it. So he stays farther away than a school bus is long.', show: h('wire') },
+        { say: 'This field was clean last week. Now there is broken glass in the grass. Glass can cut, so he does not pick it up, not even to help.', show: h('field+glass') },
+        { say: 'Smoke comes out of this house. Smoke is bad to breathe, so Gulliver stays outside and far away, and he tells.', show: h('smoke') },
+        { say: 'Where should Gulliver stay back? In any place where something could hurt him, like deep water, a wire or glass. That place is unsafe today.', show: h('flood+wire+glass') },
+        { say: 'What if he finds a thing that could hurt somebody? He does three things. He keeps his hands off it, he moves away, and he tells a grown-up.', show: h('back') },
+        { say: 'He keeps his hands off, and he moves away. Then he goes home and says nothing. What did Gulliver forget? To tell a grown-up. The next child could get hurt.', show: h('tell') },
+        { say: 'What if somebody says, I want to hurt a person, or, I want to hurt myself? Tell a grown-up right away. That is never a secret to keep.', show: h('tell') },
+        { say: 'A screen can feel unsafe, too. A game may ask where you live, or a scary picture may pop up. Stop, and show a grown-up. You are not in trouble.', show: h('screen') },
+        { say: 'But if a game only asks you to pick a color for your car, nothing is wrong. Then you can keep going.', show: h('game') },
+        { say: 'So who does Gulliver go to? When a grown-up is beside him, he goes to that grown-up first.', show: h('tell') },
+        { say: 'He is outside a house that is on fire, and no grown-up is near. Then he calls 911. He calls 911 if somebody will not wake up, too.', show: g('em.fire+do.call') },
+        { say: 'Is he lost, or does the school need to call home? Then he says Mom\'s phone number. He knows it by heart.', show: h('phone') },
+        { say: 'How did he learn it? He sings it like a song. First come three numbers, then three more, and then four. He tells it to a helper, and never to somebody in a game.', show: h('sing') },
+        { say: 'Your turn, with a grown-up. Learn one phone number together, and sing it three times. Then tell what you would both do if you saw a wire on the ground.', show: h('sing') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.9A in part (discuss and demonstrate strategies to keep self and others safe by staying away from dangerous situations and reporting to a parent or another trusted adult or contacting 911; this lesson teaches the strategies, and leaves out discussing and demonstrating them), 1.10C in part (recall parents\'/caregivers\' phone numbers as part of a personal safety plan; this lesson teaches why to know a number, a way to learn it and who may hear it, and leaves out saying one\'s own, which the app never asks for), 1.11A in part (describe the difference between safe and unsafe environments; this lesson teaches the difference, and leaves out the child\'s own describing), 1.11B in part (identify ways to avoid weapons and harming oneself or others by staying away from dangerous situations and reporting to a parent or another trusted adult; this lesson teaches what to do about any thing that could hurt somebody and about words of hurting, and leaves out naming weapons) and 1.12 in part (demonstrate how to get help from a teacher, parent, or other trusted adult when made to feel bullied, uncomfortable, or unsafe in a digital or online environment; this lesson teaches stopping and showing a grown-up, and leaves out demonstrating it), and with the National Health Education Standards, third edition (SHAPE America, 2024), 3.2.2 in part (Demonstrate when and how to seek help from others at home, at school, or in the community; this lesson teaches when and how, and leaves out demonstrating it). Floodwater follows the Centers for Disease Control and Prevention, a wire on the ground follows the Electrical Safety Foundation International, and learning a phone number follows the National Center for Missing and Exploited Children.'],
+    generators: ['qxm-safe-look', 'qxm-safe-why', 'qxm-safe-who', 'qxm-safe-forgot', 'qxm-safe-screen'],
+  },
+  {
+    id: 'which-medicine',
+    title: 'Which medicine is it?',
+    tagline: 'Two kinds of medicine, and the things that are poison',
+    requires: ['medicines-and-harmful-things', 'emergencies-and-helmets'],
+    requiresWhy: 'Which medicine is it? builds on kindergarten\'s Medicine, and things that are not for kids, which says who gives a child medicine and what is not for kids, and on Emergencies, 911 and helmets. Here a child learns the two kinds of medicine, what poison can look like, and which call a grown-up makes.',
+    lesson: {
+      // New in pass QX. The one new idea: medicine comes in two kinds, one that a doctor picks for one person and one from a store shelf, and a thing that is no medicine at
+      // all can hurt by its fumes. Kindergarten asks whose medicine it is; here the label, the fumes and the two calls are new. No brand is named and no loose pill is drawn.
+      paragraphs: ['A **prescription** is medicine that a doctor picks for one person. **Over the counter** medicine comes from a store shelf, and it needs no doctor\'s note. A grown-up gives you both kinds.',
+        'Cleaner, laundry soap, paint and gas are poison if you swallow them. Some of them make **fumes**, and breathing fumes on purpose can hurt the brain and the heart, even one time.',
+        'Poison can make a person sleepy or sick, or you may see nothing at all. Tell a grown-up fast. The grown-up calls Poison Help, or 911 if the person will not wake up or cannot breathe well.',
+        'For a grown-up: Poison Help is 1-800-222-1222. Call it before you see any signs, and do not make a person throw up unless you are told to. Keep every cleaner in the bottle it came in, never in a cup or a food jar. If somebody at home drinks too much or uses drugs, a doctor or a school counselor can help the whole family.'],
+      keyIdea: 'A doctor picks a prescription for one person. Over the counter medicine comes from a store shelf. If somebody swallows or breathes in a harmful thing, tell a grown-up fast.',
+      example: { ...h('rx+otc'), caption: 'One has a person\'s name on its label. One came from a store shelf.' },
+      pictures: [{ serial: 'P690', alt: 'A boy and his mom at a pharmacy counter, a pharmacist handing them a small paper bag', step: 1 }],
+      script: [
+        { say: 'Arvid has an earache. The doctor looks in his ear, and she picks a medicine just for him. Medicine that a doctor picks for one person is called a prescription.', show: h('rx') },
+        { say: 'The doctor sends a note to a pharmacist, who fills the bottle. The label has Arvid\'s own name on it, so nobody else takes it.', show: h('chemist') },
+        { say: 'Here is another kind of medicine. Mom takes a cream for his itchy bite from a store shelf, and she needs no doctor\'s note. That kind is called over the counter.', show: h('otc') },
+        { say: 'Which kind of medicine has a label that tells how much? A prescription does, and over the counter medicine does, so the answer is both kinds. A grown-up gives you both, and too much of either one can hurt you.', show: h('rx+otc') },
+        { say: 'Some things at home are not medicine and not food. Cleaner, laundry soap and spray paint are poison if you swallow them, and so is gas for a lawn mower.', show: h('cleaner+soap+paint') },
+        { say: 'Which one could hurt you if you breathe it in? Spray paint, gas, cleaner and glue make fumes, and fumes get into the air. Breathing fumes on purpose can hurt the brain and the heart, even one time.', show: h('paint+gas') },
+        { say: 'Which one is fine to smell up close? A flower is, and so are bread, soup and an orange.', show: h('flower+soup') },
+        { say: 'What about a cup with no label? It may look like juice, and it may not be juice. Ask before you taste it.', show: h('cup') },
+        { say: 'Alcohol is in drinks like beer and wine, and they are for grown-ups only. Too much alcohol slows the brain, so a person can fall down, and that person should not drive.', show: g('thing.beer+thing.wine') },
+        { say: 'What does this tell about? It is made with tobacco leaves. That is a cigarette. It burns, and its smoke is bad for everybody in the room.', show: g('thing.cig') },
+        { say: 'A vape has a battery, and it makes a cloud with no fire. Some vapes look like a pen or a toy. The cloud can hurt the lungs.', show: g('thing.vape') },
+        { say: 'What can poison look like? A person may feel sleepy or throw up, or have sore, red lips. Or you may see nothing at all! So do not wait. Tell a grown-up fast.', show: h('sick') },
+        { say: 'What should the grown-up do? If the person is awake and breathing, call Poison Help. If it stings on the skin, call them, too.', show: g('med.call') },
+        { say: 'If somebody will not wake up, cannot breathe well or starts to shake, call 911. Too much of a drug can do that, too.', show: g('em.sleep+em.breath+do.call') },
+        { say: 'Is it only spilled juice, or mud on your hands? Then no call is needed.', show: h('mud') },
+        { say: 'An older kid says, sniff this marker, it is funny! What does Arvid do first? He says no and walks away, and then he tells.', show: h('no') },
+        { say: 'What if somebody he loves drinks too much? Arvid talks to a grown-up he trusts. It is not his fault, and there is help for that person, too.', show: h('trust') },
+        { say: 'Your turn, with a grown-up. Find a medicine label together, and keep the lid on. Where does it tell how much? Then practice your strong no.', show: h('label') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.14A (identify the difference between over-the-counter and prescription drugs), 1.14B in part (identify and describe the harmful effects of alcohol, tobacco, other drugs, and dangerous substances such as inhalants, vaping products, and household products on physical health; this lesson teaches the effects, and leaves out the child\'s own describing), 1.15 in part (describe what poisoning or overdose could look like and identify how to respond, including who to contact for help; this lesson teaches both, and leaves out the child\'s own describing), 1.16 (identify how to get help from a parent or another trusted adult related to alcohol, tobacco, and drug abuse) and 1.17 in part (identify unsafe situations and practice strategies to avoid risky behaviors related to alcohol, tobacco, and other drugs; this lesson teaches the situations and the strategies, and leaves out practicing them), and with the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.3 in part (Identify ways to prevent or reduce risks for illnesses and injuries; this lesson teaches keeping away from poison and fumes, and leaves out the other illnesses and injuries) and 4.2.3 in part (Demonstrate communication skills and strategies to use if uncomfortable, unsafe, or harmed; this lesson teaches the words, and leaves out demonstrating them). The two kinds of medicine are as the U.S. Food and Drug Administration tells of them. Poison follows Poison Help and MedlinePlus, fumes follow the National Institute on Drug Abuse, and the signs of too much of a drug follow the Centers for Disease Control and Prevention.'],
+    generators: ['qxm-med-kind', 'qxm-med-smell', 'qxm-med-call', 'qxm-med-what', 'qxm-med-first'],
+  },
+  {
+    id: 'is-it-an-ad',
+    title: 'Is it an ad?',
+    tagline: 'Some messages sell, and some help you stay well',
+    requires: ['my-plate', 'moving-every-day'],
+    requiresWhy: 'Is it an ad? builds on kindergarten\'s My plate and Moving every day, which say what food and moving do for a body. Here a child learns that messages all around can change what people eat and how much they move.',
+    lesson: {
+      // New in pass QX. The one new idea: ask who made a message and what it wants you to do, and you can tell an ad from health information. No lesson below grade 6 told
+      // what a food ad is. An ad is never called a lie or a bad thing, no brand is named, and an ad can sell a carrot, which is the trap.
+      paragraphs: ['An **ad** is a message from somebody who wants you to buy something. **Health information** is a message that teaches you how to stay well.',
+        'You see and hear both kinds on TV, on signs, on boxes, in games and on posters. They can change what you want to eat and how much you want to move.',
+        'Ask three questions. Who made it? What does it want me to do? Is it true?',
+        'For a grown-up: many children under eight do not know yet that an ad is trying to change their minds. Watch one ad together and ask the three questions out loud. Nothing here asks what your family buys, and an ad is not called a lie, since some of what it says can be true.'],
+      keyIdea: 'An ad wants you to buy something. Health information teaches you how to stay well. Ask who made it, what it wants you to do, and if it is true.',
+      example: { ...h('board+poster'), caption: 'The big sign sells a drink. The poster shows how to wash your hands.' },
+      pictures: [{ serial: 'P691', alt: 'A girl and her dad in a store aisle, turning a cereal box with a cartoon bear around to read its back', step: 14 }],
+      script: [
+        { say: 'On TV, a funny bear dances with a box of cereal. Xenia laughs. What is this message? It wants her to buy the cereal, so it is an ad.', show: h('tv') },
+        { say: 'An ad is a message from somebody who wants you to buy something. You can see one on TV, on a big sign or in a game.', show: h('tv+board+pop') },
+        { say: 'Some messages teach you how to stay well. That is health information. A poster shows how to wash your hands, and a nurse has a chart of good foods.', show: h('poster+nurse') },
+        { say: 'Which one wants you to buy something? The big sign does. Which one teaches you about your health? The poster does.', show: h('board+poster') },
+        { say: 'And a book about a dragon? It sells nothing, and it does not teach you how to stay well. It is just a story, made for fun.', show: h('book') },
+        { say: 'Here is a tricky one. A sign at the store says, carrots cost less today! Carrots are good for you, but the sign wants you to buy them. So it is an ad, too.', show: h('carrot') },
+        { say: 'What does an ad use to get you to look? Sometimes it uses a fun character, like the bear on this box.', show: h('bear') },
+        { say: 'Sometimes it uses a free toy, right inside the box. Sometimes it uses a catchy song, and the song stays in your head all day.', show: h('toy+radio') },
+        { say: 'And sometimes it uses a big promise, like, this drink makes you the fastest kid in town! No drink can do that.', show: h('promise') },
+        { say: 'What might a message make Xenia want to do? After an ad for soda, she may want to drink something sweet, even if she is not thirsty.', show: h('want') },
+        { say: 'After the nurse shows her chart, Xenia may want to try a fruit or a vegetable.', show: h('nurse') },
+        { say: 'A video says, stand up and dance! Now she wants to move her body. But an ad for a new show may make her want to sit for longer.', show: h('dance+sit') },
+        { say: 'So Xenia asks herself three questions. Who made it? What does it want me to do? Is it true?', show: h('ask') },
+        { say: 'She tries them on the bear. Who made it? The cereal company did. What does it want me to do? It wants her to ask Dad for that cereal.', show: h('bear') },
+        { say: 'Is it true that the cereal is full of fruit? Xenia and Dad turn the box around, and they read the label.', show: h('store') },
+        { say: 'Some things in an ad are true, and some are not. When you know that it is an ad, you and your grown-up can choose for yourselves.', show: h('store') },
+        { say: 'Your turn, with a grown-up. Look for an ad today, on a box, on a sign or on a screen. Then ask your three questions about it.', show: h('ask') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.7 (identify examples of health information provided by various media and how the examples affect nutritional habits and physical activity). The questions to ask about an ad, the places where ads are and the ways they catch your eye are as the Federal Trade Commission teaches them, and how food ads change what children ask for is as the American Psychological Association tells of the research.'],
+    generators: ['qxm-ad-what', 'qxm-ad-pick', 'qxm-ad-trick', 'qxm-ad-want', 'qxm-ad-ask'],
   },
 ]; }
 
@@ -63957,6 +64120,22 @@ const QXK_WORDS = {
 };
 const QXK_TOKENS = Object.entries(QXK_WORDS).map(([k, [n, h]]) => [`hth.${k}`, k, n, h]);
 Object.assign(OP4_SCENES, Object.fromEntries(QXK_TOKENS.map(([t, k]) => [t, qtcdScene('hthScene', { of: k })]))); Object.assign(OP4_NAMED, Object.fromEntries(QXK_TOKENS.map(([t, , n]) => [t, n]))); Object.assign(OP4_HEARD, Object.fromEntries(QXK_TOKENS.map(([t, , , h]) => [t, h])));
+// ---- Grade 1's Health, group M (pass QX, engineer YM): the pictures of Joke, tease or bully?, Look again, stay back, tell, Which medicine is it? and Is it an ad?.
+// In plain terms: each word below is one little scene, 100 by 100, drawn in ui.jsx (QXMUI_DRAW), with what the voice calls it and a word that a line must say when it
+// shows it. They are civic pictures, civic:hsm.x. No scene shows a weapon, a wound or a loose pill, and no sign, box or label carries a letter to read.
+const QXM_WORDS = {
+  laugh: ['a boy and a girl laughing', ['laugh']], tag: ['two friends playing tag', ['tag']], sad: ['one child laughing and one child sad', ['joke']], sorry: ['a boy saying sorry to a sad girl', ['sorry']], stop: ['a girl with her hand up', ['stop']],
+  hat: ['a big kid holding a hat too high to reach', ['hat']], ache: ['a boy holding his tummy', ['tummy']], alone: ['a boy alone while others play', ['play']], watch: ['a girl who watches and looks scared', ['scared']], room: ['three friends with room for one more', ['room']], note: ['a boy who puts a picture away', ['picture']], side: ['two friends walking side by side', ['beside']],
+  dry: ['the dry playground', ['dry']], flood: ['the playground full of water', ['water']], path: ['the clear path', ['path']], wire: ['the path with a wire on it', ['wire']], field: ['the clean field', ['clean']], glass: ['the field with broken glass', ['glass']], house: ['the quiet house', ['house']], smoke: ['the house with smoke', ['smoke']],
+  back: ['a boy who stands back from a thing on the ground', ['hands off']], tell: ['a boy telling his aunt', ['tell|grown-up']], screen: ['a tablet with a worrying message', ['screen']], game: ['a car game on a tablet', ['game']], phone: ['a boy on the phone', ['phone']], sing: ['a boy singing a number', ['sing']],
+  rx: ['a medicine bottle with a name label', ['prescription']], otc: ['a box of medicine on a store shelf', ['over the counter']], chemist: ['a pharmacist at a counter', ['pharmacist']], cleaner: ['the cleaner', ['cleaner']], soap: ['the laundry soap', ['laundry soap']], paint: ['the spray paint', ['spray paint']], gas: ['the can of gas', ['gas']], glue: ['the strong glue', ['glue']],
+  flower: ['the flower', ['flower']], soup: ['the soup', ['soup']], cup: ['a cup with no label', ['cup']], sick: ['a girl who feels sick', ['sleepy']], mud: ['a girl with mud on her hands', ['mud']], no: ['a boy saying no to an older kid', ['no']], trust: ['a boy talking to his teacher', ['trusts']], label: ['a boy and his mom with a medicine label', ['label']],
+  tv: ['the cereal on TV', ['TV']], board: ['the big sign with a soda', ['big sign']], pop: ['the candy inside the game', ['game']], carrot: ['the carrots with a price', ['carrots']], poster: ['the hand washing poster', ['poster']], nurse: ['the nurse with her chart', ['nurse']], trail: ['the sign on the trail', ['trail']], teeth: ['the tooth brushing poster', ['brush']],
+  book: ['a story book with a dragon', ['book']], bear: ['a cereal box with a bear on it', ['bear']], toy: ['a box with a toy in it', ['toy']], radio: ['a radio playing a song', ['song']], promise: ['a drink with a gold star', ['drink']], want: ['a girl thinking of a soda', ['soda']], dance: ['a girl dancing', ['dance']], sit: ['a girl sitting with a show', ['sit']], ask: ['a girl thinking of a question', ['question']], store: ['a girl and her dad with a cereal box', ['label|box|grown-up']],
+};
+const QXM_TOKENS = Object.entries(QXM_WORDS).map(([k, [n, h]]) => [`hsm.${k}`, k, n, h]);
+Object.assign(OP4_SCENES, Object.fromEntries(QXM_TOKENS.map(([t, k]) => [t, qtcdScene('hsmScene', { of: k })]))); Object.assign(OP4_NAMED, Object.fromEntries(QXM_TOKENS.map(([t, , n]) => [t, n]))); Object.assign(OP4_HEARD, Object.fromEntries(QXM_TOKENS.map(([t, , , h]) => [t, h])));
+
 
 // One question: o.wrong lists each wrong choice, why it is wrong here, and the words that name it when it is a picture. The key is what the question is about, so
 // a round asks about one thing once while it can.
@@ -66062,6 +66241,171 @@ Object.assign(GENERATORS, {
   'qxk-food-job': qxkSort(QXK_HELP_SIDES, 'Which helper is best known for that job?', QXK_JOB, 'job'), 'qxk-food-pick': (rng) => qxkPickFood(rng), 'qxk-food-say': (rng) => qxkSayPart(rng), 'qxk-food-group': (rng) => qxkGroup(rng), 'qxk-food-energy': (rng) => qxkEnergy(rng),
   'qxk-sweet-size': (rng) => qxkSize(rng), 'qxk-sweet-right': (rng) => qxkRight(rng), 'qxk-sweet-word': (rng) => qxkWord(rng), 'qxk-sweet-where': (rng) => qxkFrom(rng), 'qxk-sweet-jars': (rng) => qxkJars(rng),
   'qxk-warm-heart': qxkSort(QXK_HEART, 'What is the heart doing now?', QXK_HEART_ROWS, 'heart'), 'qxk-warm-part': qxkSort(QXK_PART, 'Which part of moving is this?', QXK_PART_ROWS, 'part'), 'qxk-warm-gear': (rng) => qxkGear(rng), 'qxk-warm-drink': (rng) => qxkDrink(rng), 'qxk-warm-safe': qxkFact(QXK_SAFE),
+});
+
+// ---- Grade 1's Health, group M (pass QX, engineer YM): the banks of Joke, tease or bully?, Look again, stay back, tell, Which medicine is it? and Is it an ad?.
+// In plain terms: almost every bank is one short list of answers and a table of small scenes, each scene true of one answer alone. A wrong choice is always the right
+// answer of some other scene, and its reason says which kind of scene that is. A call for help is never called wrong: its reason says what is different here.
+const qxmAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.sorted || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qxm ${o.k}`], explain: o.explain, visual: null, explainVisual: null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name ? qwhCap(name) : c, why }])), alsoRight: [] });
+// sides: each answer and what it is about, for the reason after a wrong tap. A row holds its side, its scene, what is said after, and the sides that would fit it too (not),
+// which are never dealt beside it. With no prompt the row's own words are the question.
+const qxmSort = (sides, prompt, rows, k, n = 2) => (rng) => { const side = pick(rng, Object.keys(sides)); const at = pick(rng, rows.map((_, i) => i).filter((i) => rows[i][0] === side)); const [, says, after, not = []] = rows[at]; const others = shuffle(rng, Object.keys(sides).filter((x) => x !== side && !not.includes(x))).slice(0, n);
+  return qxmAsk(rng, { story: prompt ? says : null, prompt: prompt || says, answer: sides[side][0], k: `${k} ${at}`, explain: after, wrong: others.map((x) => sides[x]), ...(prompt && Object.keys(sides).length === n + 1 ? { sorted: Object.keys(sides).filter((x) => x === side || others.includes(x)).map((x) => sides[x][0]) } : null) }); };
+// Two groups of pictures, and a question that asks for one of the first group or one of the second; the two wrong pictures come from the other group.
+const qxmTiles = (a, b, k) => (rng) => { const [mine, theirs] = rng() < 0.5 ? [a, b] : [b, a]; const t = pick(rng, Object.keys(mine.of)); const c = (x) => (x.includes(':') ? x : `civic:hsm.${x}`);
+  return qxmAsk(rng, { prompt: pick(rng, mine.ask), answer: c(t), k: `${k} ${t}`, explain: mine.of[t][1], wrong: shuffle(rng, Object.keys(theirs.of)).slice(0, 2).map((x) => [c(x), theirs.of[x][2] || theirs.why, theirs.of[x][0]]) }); };
+
+// ---- Joke, tease or bully?
+const QXM_TEASE = { p: ['Playing around', 'is when both of them are having fun.'], j: ['A joke that hurt', 'is when somebody meant to be funny, and it made somebody sad.'], b: ['Bullying', 'is being mean on purpose, again and again.'] };
+const QXM_TEASE_ROWS = [
+  ['p', 'Uriel chases Demetra in a game of tag, and both of them giggle.', 'Playing around. Both faces are happy.'], ['p', 'Demetra says, you eat like a dinosaur! Uriel roars and says, so do you!', 'Playing around. The joke goes both ways, and they both like it.'],
+  ['p', 'Two friends make silly faces at each other until their sides hurt from laughing.', 'Playing around. It is fun for both.'], ['p', 'Two cousins have a pillow fight. One says stop, and both of them stop.', 'Playing around. It stops as soon as one of them says stop.'],
+  ['p', 'Uriel puts a paper crown on his friend, and his friend bows like a king.', 'Playing around. His friend likes the joke, too.'],
+  ['j', 'Uriel laughs at a friend\'s drawing to be funny. She looks down, and he says sorry.', 'A joke that hurt. He saw her face, and he stopped.'], ['j', 'Demetra calls her friend little mouse to be funny. Her friend starts to cry, so Demetra stops.', 'A joke that hurt. She did not know that it would.'],
+  ['j', 'A boy hides Uriel\'s shoe to be funny. Uriel gets upset, so the boy gives it right back.', 'A joke that hurt. He gave it back, and he can say sorry.'], ['j', 'Demetra copies the way a boy talks, just to be funny. He says that it hurts, and she never does it again.', 'A joke that hurt. She listened, and she stopped.'],
+  ['j', 'Uriel jokes that his friend is slow. His friend goes quiet, and Uriel says, I am sorry.', 'A joke that hurt. He can make it right.'],
+  ['b', 'Every day a big kid hides Uriel\'s lunch, and he laughs when Uriel is sad.', 'Bullying. It is on purpose, and it happens every day.'], ['b', 'A girl sings a mean song about Demetra all week. Demetra says stop, and the girl sings louder.', 'Bullying. She knows that it hurts, and she keeps on.'],
+  ['b', 'Each time they line up, the same kid steps on Uriel\'s heels on purpose.', 'Bullying. It is on purpose, again and again.'], ['b', 'Kids laugh at Demetra\'s coat again today. They see her cry, and they laugh more.', 'Bullying. They see that it hurts, and they do not stop.'],
+  ['b', 'A boy tells everybody not to sit with Uriel, today and every other day.', 'Bullying. He means to hurt, and he does it again and again.'],
+];
+const QXM_NOW = { s: ['Stop and say sorry', 'is for a joke that hurt somebody else.'], k: ['Keep playing', 'is for when both of them are having fun.'], h: ['Say that it hurt', 'is for when somebody\'s joke hurt him.'] };
+const QXM_NOW_ROWS = [
+  ['s', 'Uriel jokes about Demetra\'s new glasses, and her eyes fill with tears.', 'He stops and says sorry, since his joke hurt her.'], ['s', 'Uriel jokes about a friend\'s singing. The friend stops singing and looks at the floor.', 'He stops and says sorry. He can see that it hurt.'],
+  ['s', 'Uriel tickles his cousin to be funny. His cousin says, I do not like that.', 'He stops and says sorry. It was not fun for both.'], ['s', 'Uriel calls a friend Banana Boy, and his friend says, please do not call me that.', 'He stops and says sorry, and he uses the real name.'],
+  ['k', 'Uriel and Demetra tell knock-knock jokes, and both of them laugh.', 'They keep playing. It is fun for both.'], ['k', 'Uriel growls like a bear. Demetra growls back, and she asks him to do it again.', 'They keep playing. She likes it, and she asked for more.'],
+  ['k', 'Uriel and his cousin splash each other with a hose, and both of them cheer.', 'They keep playing. It is fun for both.'], ['k', 'A friend calls Uriel Captain Socks. Uriel loves it, and he salutes.', 'They keep playing. Uriel likes the name.'],
+  ['h', 'A friend jokes about Uriel\'s ears, and Uriel\'s face feels hot and sad.', 'He says that it hurt, so his friend knows.'], ['h', 'Demetra jokes that Uriel cannot spell. He does not laugh at all.', 'He says that it hurt, and she can stop.'],
+  ['h', 'His cousin jokes about Uriel\'s old shoes, and Uriel wants to hide his feet.', 'He says that it hurt. His cousin may not have known.'], ['h', 'A friend tells the class a joke about how Uriel dances. Uriel feels small.', 'He says that it hurt, so his friend can make it right.'],
+];
+const QXM_HURT = { v: ['The kid who is bullied', 'is the one somebody is mean to.'], b: ['The kid who bullies', 'is the one who is being mean.'], w: ['The kid who sees it', 'is the one who watches it happen to somebody else.'] };
+const QXM_HURT_ROWS = [
+  ['v', 'Kids are mean to him every day, and his tummy aches before school.', 'It is the kid who is bullied. Being scared can make a tummy ache.'], ['v', 'A girl says mean things to her all week, and she cannot sleep well.', 'It is the kid who is bullied. She lies awake and worries.'],
+  ['v', 'Somebody laughs at him at lunch each day, and now he does not want to go to school.', 'It is the kid who is bullied. School does not feel safe to him.'], ['v', 'They leave her out on purpose, and she feels all alone.', 'It is the kid who is bullied. She needs a friend and a grown-up.'],
+  ['b', 'He is mean to other kids, and he gets into more and more fights.', 'It is the kid who bullies. Being mean brings him trouble, too.'], ['b', 'She trips a boy on purpose every day, and now she sits in the principal\'s office.', 'It is the kid who bullies. She is in trouble for it.'],
+  ['b', 'He takes other kids\' things, and now nobody asks him to play.', 'It is the kid who bullies. Other kids stay away from him.'], ['b', 'She calls a girl names, and a grown-up is helping her learn a better way.', 'It is the kid who bullies. She can change, with help.'],
+  ['w', 'Nobody was mean to him. But he saw it, and he wonders if he is next.', 'It is the kid who sees it. It can scare him, too.'], ['w', 'She was only standing near, and now she feels bad that she said nothing.', 'It is the kid who sees it. She can still tell a grown-up.'],
+  ['w', 'He watched a big kid push his friend, and now he is scared at recess.', 'It is the kid who sees it. Bullying can hurt a whole class.'], ['w', 'She hears kids say mean things to a boy on the bus, and it makes her sad.', 'It is the kid who sees it. She can be his friend.'],
+];
+const QXM_PAL = { r: ['Make room in the game', 'is for a child who has nobody to play with.'], n: ['Do not pass it on', 'is for a mean picture or a mean story.'], s: ['Walk beside her', 'is for a girl who is scared to go somewhere alone.'] };
+const QXM_PAL_ROWS = [
+  ['r', 'A new girl stands by the fence and watches the kickball game.', 'They make room in the game, and she can kick next.'], ['r', 'Four kids play a board game. A girl asks if she can play, too.', 'They make room in the game, so nobody is left alone.'],
+  ['r', 'A girl plays by herself in the sand every recess, and she looks lonely.', 'They make room in the game, and they ask her to come.'], ['r', 'Some kids always say, you cannot play, to the same girl.', 'They make room in the game, since everybody has a place.'],
+  ['n', 'A mean drawing of a girl comes down the row of desks to Uriel.', 'He does not pass it on. It stops with him.'], ['n', 'Somebody whispers a mean story about a girl and says, tell the next kid!', 'He does not pass it on. It stops with him.'],
+  ['n', 'A kid shows Uriel an unkind picture of a girl and says, show everybody.', 'He does not pass it on, so fewer kids will see it.'], ['n', 'A note says something mean about a girl in class. It lands on Uriel\'s desk.', 'He does not pass it on. He can give it to the teacher.'],
+  ['s', 'A girl is scared to go to the bus, since a kid is mean to her there.', 'He walks beside her, so she is not alone.'], ['s', 'Kids bother a girl in the hall on her way to lunch each day.', 'He walks beside her. It is harder to bully two friends.'],
+  ['s', 'A big kid waits by the gate, and a girl does not want to walk by him alone.', 'He walks beside her, and they tell a teacher, too.'], ['s', 'A girl asks, will you come with me? A mean kid is on the stairs.', 'He walks beside her, and she feels braver.'],
+];
+const QXM_BWHY = { f: ['To see if it is fun for both', 'is why we look at both faces.'], r: ['To make it right', 'is why we say sorry when a joke hurts.'], n: ['So it does not hurt her again', 'is why we do not pass on a mean picture.'], g: ['So a grown-up can make it stop', 'is why we tell about bullying.'], l: ['So nobody is left alone', 'is why we make room in a game.'] };
+const QXM_BWHY_ROWS = [
+  ['f', 'Why does Uriel look at his friend\'s face after a joke?', 'A happy face says that the joke is fun. A sad face says, stop.'], ['f', 'Uriel is laughing hard. Why does he look at Demetra, too?', 'A joke is only fun when both of them like it.'],
+  ['r', 'Uriel did not mean to hurt his friend. Why does he still say sorry?', 'It hurt all the same, and he can make it right.', ['n']], ['r', 'Demetra\'s joke made a boy sad. Why does she say sorry?', 'She can make it right, and then they can play again.', ['n']],
+  ['n', 'A mean picture of a girl comes to Uriel. Why does he not show it to a friend?', 'Each time somebody new sees it, it can hurt her again.'], ['n', 'Demetra hears a mean story about her friend. Why does she keep it to herself?', 'A mean story hurts more each time that somebody tells it.', ['g']],
+  ['g', 'The same kid trips Uriel every day. Why does Demetra tell the teacher?', 'A grown-up can do things that kids cannot.', ['r', 'n']], ['g', 'Demetra told one grown-up, and the bullying goes on. Why does she tell another?', 'She keeps telling until a grown-up makes it stop.', ['r', 'n']],
+  ['l', 'The game has four kids. Why do they make room for one more?', 'Now everybody has somebody to play with.'], ['l', 'A boy eats lunch by himself every day. Why does Uriel sit with him?', 'It feels good to have a friend at the table.'],
+];
+
+// ---- Look again, stay back, tell. The same four places, safe one day and not the next.
+const QXM_SAFE = { ask: ['Which place looks safe today?', 'Which place has nothing that could hurt him today?'], why: 'is not safe today. Look at what is there.', of: { dry: ['the dry playground', 'It is dry and clean, and nothing there could hurt him.'], path: ['the clear path', 'Nothing lies across this path.'], field: ['the clean field', 'The grass is clean, and there is no glass in it.'], house: ['the quiet house', 'There is no smoke here.'] } };
+const QXM_UNSAFE = { ask: ['Where should Gulliver stay back?', 'Which place could hurt somebody today?'], why: 'has nothing that could hurt him. Look for something that is new.', of: { flood: ['the playground full of water', 'Brown water can hide a hole, and it can be deep.', 'is not safe today. Look at the water.'], wire: ['the path with a wire on it', 'A wire can shock you, even if you do not touch it.', 'is not safe today. Look at the wire on the ground.'], glass: ['the field with broken glass', 'Broken glass can cut.', 'is not safe today. Look down in the grass.'], smoke: ['the house with smoke', 'Smoke is bad to breathe, and there may be a fire.', 'is not safe today. Look at the smoke.'] } };
+const QXM_SWHY = { f: ['The water can hide things', 'is about a place full of brown water.'], w: ['It can shock you from far away', 'is about a wire on the ground.'], g: ['It can cut you', 'is about broken glass or a sharp thing.'], s: ['It is bad to breathe', 'is about smoke.'] };
+const QXM_SWHY_ROWS = [
+  ['f', 'The low end of the park is full of brown water.', 'He cannot see the hole under it.', ['g']], ['f', 'The street looks like a river after the storm.', 'He cannot see what is under it, or how deep it is.', ['g']], ['f', 'Rain filled the ditch, and he cannot see the bottom.', 'It may be deep, and he cannot tell.', ['g']],
+  ['w', 'The wind blew a wire down from its pole.', 'It can shock him even if he does not touch it.'], ['w', 'A long black wire lies across the sidewalk after the storm.', 'He stays farther away than a school bus is long.'], ['w', 'A tree fell on a wire, and the wire hangs down to the grass.', 'Its power can go through the tree and the ground.'],
+  ['g', 'A bottle broke beside the swings.', 'Glass can cut, so a grown-up picks it up.'], ['g', 'A window broke, and the pieces are on the step.', 'The pieces are sharp, so a grown-up cleans them up.'], ['g', 'Somebody dropped a jar on the path, and it broke.', 'He does not pick up the pieces, not even to help.'],
+  ['s', 'Gray smoke comes out of a trash can.', 'He moves away to clean air, and he tells.'], ['s', 'He smells smoke in the hall, and it stings his eyes.', 'He gets out to clean air, and then he tells.'], ['s', 'Smoke comes from the window of an empty house.', 'He stays far away, where the air is clean.'],
+];
+const QXM_WHO = { a: ['The grown-up beside him', 'is the first one to go to, but nobody is beside him here.'], c: ['A 911 helper', 'is for a fire, or for somebody who is badly hurt.'], m: ['Mom, by her phone number', 'is for when a helper needs to call home.'] };
+const QXM_WHO_ROWS = [
+  ['a', 'He sees broken glass by the slide, and his aunt is right there.', 'His aunt is close, so he tells her first.'], ['a', 'A scary picture pops up on the tablet, and Grandpa sits next to him.', 'Grandpa is close, so he shows him the screen.'], ['a', 'He finds a sharp tool in the sand, and his teacher is near.', 'His teacher is close, so he tells her and keeps his hands off.'], ['a', 'A kid at recess says, I want to hurt somebody. A teacher stands near.', 'That is never a secret to keep, so he tells the teacher now.'],
+  ['c', 'A house is on fire. He is outside, and no grown-up is near.', 'It is a fire, so he calls 911 from outside.'], ['c', 'Grandpa will not wake up, and nobody else is at home.', 'Grandpa needs help right away, so he calls 911.'], ['c', 'A man fell and cannot get up, and no other grown-up is near.', 'The man is badly hurt, so he calls 911.'], ['c', 'A wire lies on the street and sparks. No grown-up is near.', 'It could hurt somebody, so he calls 911 from far away.'],
+  ['m', 'He is lost at the fair. A worker asks, who can I call for you?', 'He says her number, so the worker can call her.'], ['m', 'He feels sick at school. The nurse says, let\'s call home.', 'The nurse can call her, since he knows the number.'], ['m', 'The party ends early. His friend\'s dad asks, who will pick you up?', 'He says her number, so she can come and get him.'], ['m', 'The bus is late, and the school office wants to tell his family.', 'The office can call her, since he knows the number.'],
+];
+// A lost child, a sick child and a child at a party have a helper beside them already, so the grown-up beside him is never dealt there, nor in a row where he is told to phone.
+const QXM_WHO_WHY = { a: { c: 'is for a fire, or for somebody who is badly hurt.', m: 'can come later. Somebody close can help him sooner.' }, c: { a: 'is good to go to first, but nobody is beside him here.', m: 'may be far away, and this cannot wait.' }, m: { a: 'is here already, and that person needs to reach home.', c: 'is for a fire, or for somebody who is badly hurt.' } };
+function qxmWho(rng) { const side = pick(rng, Object.keys(QXM_WHO)); const at = pick(rng, QXM_WHO_ROWS.map((_, i) => i).filter((i) => QXM_WHO_ROWS[i][0] === side)); const [, story, after] = QXM_WHO_ROWS[at];
+  return qxmAsk(rng, { story, prompt: 'Who should Gulliver go to?', answer: QXM_WHO[side][0], k: `who ${at}`, explain: after, sorted: Object.values(QXM_WHO).map(([t]) => t), wrong: Object.keys(QXM_WHO).filter((x) => x !== side).map((x) => [QXM_WHO[x][0], QXM_WHO_WHY[side][x]]) }); }
+const QXM_FORGOT = { h: ['To keep his hands off', 'is something he did. Listen again.'], m: ['To move away', 'is something he did. Listen again.'], t: ['To tell a grown-up', 'is something he did. Listen again.'] };
+const QXM_FORGOT_ROWS = [
+  ['h', 'He sees broken glass. He tells his aunt, and he steps away. Then he comes back and picks up a piece.', 'Glass can cut, so his hands stay off it.'], ['h', 'He finds a sharp tool. He carries it to his teacher, tells her, and goes off to play.', 'It could cut him while he carries it. The teacher can come to it.'],
+  ['h', 'He finds a can in the woods. He pokes it, steps back, and then tells his dad.', 'He does not know what is in it, so he does not poke it.'], ['h', 'He sees something shiny under a bush. He tells Mom, turns it over, and then moves away.', 'It could hurt him, so Mom looks at it, and he does not touch it.'],
+  ['m', 'He sees a wire on the ground. He does not touch it, and he tells a neighbor. But he stands right beside it.', 'A wire can shock him from there, so he goes far away.'], ['m', 'He sees smoke in a shed. He touches nothing, and he shouts for Grandpa. But he stays by the door.', 'Smoke is bad to breathe, so he goes far away.'],
+  ['m', 'He sees a deep hole full of water. He touches nothing, and he calls his aunt. But he stays at the edge.', 'He could slip in, so he steps back.'], ['m', 'He finds a sharp thing on the path. He leaves it there, and he calls Dad. But he sits down next to it.', 'He could bump it, so he goes away from it.'],
+  ['t', 'He sees glass by the slide. He does not touch it, he goes home, and he says nothing.', 'The next child may step on it, so he tells.'], ['t', 'He sees a wire on the ground. He runs far away, and he keeps it a secret.', 'Somebody has to fix it, so he tells.'],
+  ['t', 'He finds a thing that could hurt somebody. He leaves it alone, walks off, and tells nobody.', 'It is still there, so he tells.'], ['t', 'He finds a taped box that smells odd. He leaves it shut, goes far from it, and says nothing all day.', 'Nobody knows what is in it, so he tells.'],
+];
+const QXM_SCREEN = { ok: ['Keep going', 'would be fine if nothing felt wrong, but something is wrong here.'], stop: ['Stop, and show a grown-up', 'is never a bad idea, but nothing is wrong here.'] };
+const QXM_SCREEN_ROWS = [
+  ['ok', 'The game asks him to pick a color for his car.', 'A color tells nobody who he is.'], ['ok', 'The puzzle was hard, and he lost. It says, try again.', 'Losing a game is not a danger.'], ['ok', 'A video shows him how to fold a paper boat.', 'Nothing here is scary or private.'], ['ok', 'He is drawing a green fish on the tablet.', 'He is only drawing.'], ['ok', 'His teacher\'s reading app asks him to turn the page.', 'His teacher picked this app, and nothing is wrong.'], ['ok', 'The game plays a funny song when he wins.', 'A funny song is only fun.'],
+  ['stop', 'Somebody in the game asks, where do you live?', 'That is private, and a grown-up needs to know that somebody asked.'], ['stop', 'A scary picture pops up, and he feels sick.', 'He is not in trouble. A grown-up can close it.'], ['stop', 'Somebody types, do not tell your mom about me.', 'A safe person does not ask that. He tells right away.'], ['stop', 'A kid in the game writes something mean to him again.', 'A grown-up can help to make it stop.'], ['stop', 'A stranger in the game asks for a photo of him.', 'He sends nothing, and he shows a grown-up.'], ['stop', 'A box says, type your phone number to win a prize.', 'His number is private, so he types nothing.'],
+];
+
+// ---- Which medicine is it?
+const QXM_KIND = { rx: ['A prescription', 'is medicine that a doctor picks for one person.'], otc: ['Over the counter', 'is medicine from a store shelf, with no doctor\'s note.'], both: ['Both kinds', 'would mean that it is true of all medicine, and this is true of one kind.'] };
+const QXM_KIND_ROWS = [
+  ['rx', 'The doctor listens to Arvid\'s chest, and she picks a medicine for him.', 'A prescription. A doctor picked it for one person.'], ['rx', 'The label has Grandma\'s own name on it.', 'A prescription. It is for one person, and the label tells who.'], ['rx', 'The pharmacist reads the doctor\'s note, and then fills the bottle.', 'A prescription. It starts with a doctor\'s note.'], ['rx', 'Mom cannot buy it until a doctor says that Arvid needs it.', 'A prescription. A doctor has to say yes first.'],
+  ['otc', 'Dad takes it off the store shelf, next to the bandages.', 'Over the counter. It was right there on the shelf.'], ['otc', 'Mom buys a cream for an itchy bite, and no doctor wrote a note.', 'Over the counter. No doctor\'s note was needed.'], ['otc', 'It is in the cart with the bread and the soap, and Dad pays for it all.', 'Over the counter. A grown-up can just buy it.'], ['otc', 'Grandpa buys cough drops at the grocery store without asking a doctor.', 'Over the counter. It needs no doctor\'s note.'],
+  ['both', 'A label tells how much to take.', 'Both kinds. Every medicine has a label to follow.'], ['both', 'It goes back up high, where little kids cannot reach it.', 'Both kinds. All medicine is kept up high.'], ['both', 'A grown-up gives it to a child.', 'Both kinds. A child never takes medicine alone.'], ['both', 'Too much of it can hurt a body.', 'Both kinds. More medicine is not better medicine.'],
+];
+const QXM_KIND_WHY = { rx: 'is the kind a doctor picks. This is true of the other kind, too.', otc: 'is the kind on a store shelf. This is true of the other kind, too.' };
+function qxmKind(rng) { const q = qxmSort(QXM_KIND, 'Which kind of medicine is it?', QXM_KIND_ROWS, 'kind')(rng); if (q.answer !== QXM_KIND.both[0]) return q;
+  return { ...q, whyNot: Object.fromEntries(['rx', 'otc'].map((x) => [QXM_KIND[x][0], { name: QXM_KIND[x][0], why: QXM_KIND_WHY[x] }])) }; }
+const QXM_FUME = { ask: ['Which one could hurt you if you breathe it in?', 'Which one makes fumes?'], why: 'makes fumes that can hurt you.', of: { cleaner: ['the cleaner', 'Cleaner makes fumes, so nobody sniffs it.'], paint: ['the spray paint', 'Spray paint makes fumes, so nobody sniffs it.'], gas: ['the can of gas', 'Gas makes fumes, even when the can is only open.'], glue: ['the strong glue', 'Strong glue makes fumes, so nobody sniffs it.'] } };
+const QXM_FINE = { ask: ['Which one is fine to smell up close?', 'Which one has no harmful fumes?'], why: 'has a smell, and nothing harmful is in it.', of: { flower: ['the flower', 'A flower smells good, and it makes no harmful fumes.'], 'well:bread': ['the bread', 'Bread smells good, and it makes no harmful fumes.'], soup: ['the soup', 'Soup smells good, and it makes no harmful fumes.'], 'well:orange': ['the orange', 'An orange smells good, and it makes no harmful fumes.'] } };
+const QXM_CALL = { c: ['Call 911', 'is for somebody who will not wake up, cannot breathe well or shakes.'], p: ['Call Poison Help', 'is for poison, when the person is awake and breathing well.'], n: ['No call is needed', 'is for when nothing harmful got in or on anybody.'] };
+const QXM_CALL_ROWS = [
+  ['p', 'His little sister swallowed some of Grandma\'s pills. She is awake, and she talks.', 'Grandma calls Poison Help right away. She does not wait for signs.'], ['p', 'A boy drank some dish soap. He is awake, and his tummy feels funny.', 'They call Poison Help, and Poison Help tells them what to do.'], ['p', 'Cleaner got on a girl\'s hand, and it stings.', 'They rinse it with water, and they call Poison Help.'], ['p', 'Arvid got the same medicine two times by mistake. He feels fine.', 'Mom calls Poison Help, since too much can hurt before you feel it.'],
+  ['c', 'A man took too much of a drug, and he will not wake up.', 'He needs a helper right now, so they call 911.'], ['c', 'A girl swallowed cleaner, and now she cannot breathe well.', 'She needs a helper right now, so they call 911.'], ['c', 'A boy breathed in fumes, and his whole body shakes.', 'He needs a helper right now, so they call 911.'], ['c', 'A woman drank something from under the sink. She fell down, and she does not answer.', 'She needs a helper right now, so they call 911.'],
+  ['n', 'Arvid spilled apple juice on his shirt.', 'Juice is not poison. He can just wash up.'], ['n', 'His sister has mud on her hands from the garden.', 'She can wash her hands with soap and water.'], ['n', 'Arvid ate a banana that was a little brown.', 'A brown banana is still food.'], ['n', 'His sister drank a cup of water from the kitchen, and she wants more.', 'Water is good for her.'],
+];
+const QXM_WHAT = { a: ['Alcohol', 'is in drinks like beer and wine.'], t: ['A cigarette', 'is made with tobacco leaves, and it burns.'], v: ['A vape', 'has a battery, and it makes a cloud.'], f: ['Fumes', 'come from paint, glue, cleaner or gas.'] };
+const QXM_WHAT_ROWS = [
+  ['a', 'It is in beer, and too much of it slows the brain.', 'Alcohol. That is why a person may fall down.'], ['a', 'A man drank a lot of it, so his friend takes the car keys.', 'Alcohol. A person who drank too much should not drive.'], ['a', 'It is in wine, and it is for grown-ups only.', 'Alcohol. Even a little is not for a child.'],
+  ['t', 'It is made with tobacco leaves, and somebody lights it.', 'A cigarette. Its smoke hurts the lungs.'], ['t', 'It burns down to ash, and its smoke fills the room.', 'A cigarette. The smoke is bad for everybody there.'], ['t', 'Somebody lights it with a match, and then he coughs from the smoke.', 'A cigarette. It burns, and smoke goes into the lungs.'],
+  ['v', 'It has a battery, and it makes a cloud with no fire.', 'A vape. The cloud can hurt the lungs.'], ['v', 'It looks like a pen, but you cannot write with it. It makes a cloud.', 'A vape. Some are made to look like a pen or a toy.'], ['v', 'Somebody plugs it in to charge it, and a sweet cloud comes out of it.', 'A vape. It can smell sweet and still hurt the lungs.'],
+  ['f', 'They come off an open can of paint, and you cannot see them.', 'Fumes. So a grown-up opens a window to let in clean air.'], ['f', 'They come from strong glue, and breathing them on purpose can hurt the brain.', 'Fumes. They can hurt the brain and the heart, even one time.'], ['f', 'They come out of a can of gas for a lawn mower.', 'Fumes. So a grown-up keeps the lid on tight.'],
+];
+const QXM_FIRST = { n: ['Say no and walk away', 'is for when somebody offers him a harmful thing.'], h: ['Keep his hands off it', 'is for a thing that he finds.'], t: ['Talk to a grown-up he trusts', 'is good to do next. Think of what comes first.'] };
+const QXM_FIRST_ROWS = [
+  ['n', 'An older kid holds out a marker and says, sniff this, it is funny!', 'He says no and walks away. Then he tells.'], ['n', 'At a party, somebody hands Arvid a cup of beer and says, take a sip.', 'He says no and walks away. Then he tells.'], ['n', 'A cousin holds out a vape and says, everybody tries it.', 'He says no and walks away. It is not true that everybody does.'], ['n', 'A kid holds out her own pills and says, these will help your head.', 'He says no and walks away. Her medicine was not picked for him.'],
+  ['h', 'There is a bottle with no label in the grass.', 'He keeps his hands off it, and he tells a grown-up.'], ['h', 'A little box of pills lies open on a bench.', 'He keeps his hands off it, and he tells a grown-up.'], ['h', 'Somebody left a can of spray paint in the park.', 'He keeps his hands off it, and he tells a grown-up.'], ['h', 'A vape lies on the floor of the bus.', 'He keeps his hands off it, and he tells the driver.'],
+  ['t', 'Somebody he loves drinks too much, and Arvid worries at night.', 'He talks to a grown-up he trusts. It is not his fault.'], ['t', 'Arvid is sad, because his uncle cannot stop smoking.', 'He talks to a grown-up he trusts. There is help for his uncle, too.'], ['t', 'Arvid wonders if somebody at home takes too much medicine.', 'He talks to a grown-up he trusts, and he does not worry alone.'], ['t', 'A friend says that he drank beer last night, and Arvid worries about him.', 'He talks to a grown-up he trusts, so his friend gets help.'],
+];
+
+// ---- Is it an ad?
+const QXM_AD = { a: ['An ad', 'wants you to buy something.'], h: ['Health information', 'teaches you how to stay well.'], s: ['Just a story', 'is made for fun, and it sells nothing.'] };
+const QXM_AD_ROWS = [
+  ['a', 'A puppet on TV sings, get your crunchy chips today!', 'It is an ad. It wants you to buy the chips.'], ['a', 'A sign by the road shows a cold soda and says, buy one now!', 'It is an ad. It wants you to buy the soda.'], ['a', 'A sign at the store says, apples cost less this week!', 'It is an ad, even though apples are good for you.'], ['a', 'Xenia\'s game stops, and a box says, ask your dad to buy more coins.', 'It is an ad. It wants her dad to pay.'], ['a', 'A singer on the radio says, come and buy the fastest shoes in town!', 'It is an ad. It wants you to buy the shoes.'],
+  ['h', 'A poster by the sink shows how to wash your hands in five steps.', 'It is health information. It helps you keep germs away.'], ['h', 'The school nurse says, a body your age needs a lot of sleep.', 'It is health information, and the nurse sells nothing.'], ['h', 'A sign on the trail says, a walk is good for your heart.', 'It is health information. It helps you stay well.'], ['h', 'A video from the library shows how to brush the back teeth.', 'It is health information. It teaches you to care for your teeth.'], ['h', 'A page from the doctor tells which foods help bones grow strong.', 'It is health information. It teaches, and it sells nothing.'],
+  ['s', 'A book tells about a dragon who loves to bake.', 'It is just a story, and it is made for fun.'], ['s', 'Dad tells a tale about a mouse who lost his hat.', 'It is just a story. Dad is not selling hats.'], ['s', 'In a cartoon, two ducks sail to the moon in a bathtub.', 'It is just a story. You cannot buy that trip!'], ['s', 'Grandma reads about a bear who could not fall asleep.', 'It is just a story, though it has a bear in it.'], ['s', 'At story time, a puppet frog looks for his lost shoe.', 'It is just a story, and nobody wants you to buy a shoe.'],
+];
+const QXM_SELL = { ask: ['Which one wants you to buy something?', 'Which one is an ad?'], why: 'wants you to buy what it shows.', of: { tv: ['the cereal on TV', 'The bear on TV wants you to buy the cereal.'], board: ['the big sign with a soda', 'The big sign wants you to buy the soda.'], pop: ['the candy inside the game', 'It is an ad inside a game, and it wants you to buy the candy.'], carrot: ['the carrots with a price', 'The price tag tells you that somebody is selling the carrots.'] } };
+const QXM_TEACH = { ask: ['Which one teaches you about your health?', 'Which one is health information?'], why: 'teaches how to stay well, and it sells nothing.', of: { poster: ['the hand washing poster', 'It teaches you how to wash your hands.'], nurse: ['the nurse with her chart', 'The nurse teaches you about good foods.'], trail: ['the sign on the trail', 'It teaches you that a walk is good for your heart.'], teeth: ['the tooth brushing poster', 'It teaches you how to brush your teeth.'] } };
+const QXM_TRICK = { c: ['A fun character', 'is a bear, a puppet or somebody else who is fun to watch.'], t: ['A free toy', 'is something extra to play with.'], s: ['A catchy song', 'is music that stays in your head.'], p: ['A big promise', 'says that you will be the best or the fastest.'] };
+const QXM_TRICK_ROWS = [
+  ['c', 'A tiger in sunglasses waves from the box of crackers.', 'A fun character. Kids like the tiger, so they look at the box.'], ['c', 'A dancing carrot is on the bag, and it winks at you.', 'A fun character. An ad can use one for a good food, too.'], ['c', 'A silly robot holds up the drink and tells a joke.', 'A fun character. The robot is there so you will look.'],
+  ['t', 'The box says, there is a little car inside for you!', 'A free toy. Some kids want the car more than the food.'], ['t', 'Buy the meal, and you get a puzzle, too.', 'A free toy. The puzzle is there to help sell the meal.'], ['t', 'Each bag has a sticker or a paper hat inside.', 'A free toy. It makes kids ask for the bag.'],
+  ['s', 'Yum, yum, yum, goes the tune, and now Xenia hums it all day.', 'A catchy song. She thinks of the food each time that she hums.'], ['s', 'Drums play, and voices sing the name of the drink again and again.', 'A catchy song. It helps you remember the name.'], ['s', 'Dad starts to whistle the music from the cookie ad.', 'A catchy song. It stays in your head.'],
+  ['p', 'Eat this bar, and you will win every race!', 'A big promise. No bar can do that.'], ['p', 'One sip, and you will be the strongest kid in the world!', 'A big promise. No sip can do that.'], ['p', 'With these shoes, you will jump as high as a house!', 'A big promise. No shoes can do that.'],
+];
+const QXM_WANT = { s: ['Have something sweet', 'is what an ad for candy or soda may do.'], v: ['Try a fruit or a vegetable', 'is what a message about those foods may do.'], m: ['Move her body', 'is what a message about walking or dancing may do.'], r: ['Sit for longer', 'is what an ad for a show or a new game may do.'] };
+const QXM_WANT_ROWS = [
+  ['s', 'An ad shows a tall, cold soda with bubbles.', 'She may want a soda, even if she is not thirsty.'], ['s', 'A cartoon fox on TV hands out gummy candy.', 'She may ask for candy, just because she saw it.'], ['s', 'A big sign shows a cookie with chocolate all over it.', 'She may want a cookie, even if she just ate.'],
+  ['v', 'The lunch room has a poster of a purple plum, and it says, taste me!', 'She may try a plum for the first time.'], ['v', 'The nurse shows a chart of crunchy foods, like peppers and carrots.', 'She may want to crunch on a pepper.'], ['v', 'A video shows how to make a face out of peas and corn.', 'She may eat her peas with a smile.'],
+  ['m', 'A sign by the stairs says, climb me, I am good for your heart!', 'She may take the stairs.'], ['m', 'A song on the radio says, stand up and shake your arms!', 'She may stand up and dance.'], ['m', 'A poster shows kids on a trail, and it says, take a walk today.', 'She may ask Dad to go for a walk.'],
+  ['r', 'An ad says, do not miss the new show! Watch all ten parts today!', 'She may sit and watch for a long time.'], ['r', 'Her game says, stay and play one more round for a gold star.', 'She may stay in her chair to play one more.'], ['r', 'An ad says, get the new racing game, with hours of play in your chair!', 'She may want to sit and play for hours.'],
+];
+const QXM_THINK = { w: ['Who made it?', 'asks about the people who sent the message.'], d: ['What does it want me to do?', 'asks what the message is for.'], t: ['Is it true?', 'asks if you should believe what it says.'] };
+const QXM_THINK_ROWS = [
+  ['w', 'Xenia looks on the box for the name of the company.', 'The name tells who sent the message.'], ['w', 'She asks, did a nurse write this, or did a candy company?', 'It helps to know who sent the message.'], ['w', 'The sign has a store\'s name at the bottom, and Xenia points to it.', 'The store sent this message.'], ['w', 'After the video, Dad says, that came from our library.', 'Now they know who sent the message.'],
+  ['d', 'She says, this sign is trying to get me to ask for a soda.', 'She sees what the message is for.'], ['d', 'She says, I think the poster is there so I will wash my hands.', 'She sees what the message is for.'], ['d', 'She says, the bear is here so we will buy his cereal.', 'She sees what the message is for.'], ['d', 'She says, this box in my game hopes that I will spend money.', 'She sees what the message is for.'],
+  ['t', 'An ad says that a drink makes you fly. She laughs, and she asks Dad.', 'She does not believe everything that an ad says.'], ['t', 'The box says, full of fruit! She turns it around to check the label.', 'The label can tell her what is in it.'], ['t', 'An ad says, all kids love this! She thinks, but I tried it, and I did not.', 'She thinks for herself.'], ['t', 'The ad says that these shoes make you faster. She asks her coach.', 'Her coach knows more about running than the ad does.'],
+];
+Object.assign(GENERATORS, {
+  'qxm-tease-which': qxmSort(QXM_TEASE, 'What do we call this?', QXM_TEASE_ROWS, 'tease'), 'qxm-tease-now': qxmSort(QXM_NOW, 'What should Uriel do now?', QXM_NOW_ROWS, 'now'), 'qxm-tease-who': qxmSort(QXM_HURT, 'Who does this tell about?', QXM_HURT_ROWS, 'hurt'), 'qxm-tease-friend': qxmSort(QXM_PAL, 'What could a good friend do?', QXM_PAL_ROWS, 'pal'), 'qxm-tease-why': qxmSort(QXM_BWHY, null, QXM_BWHY_ROWS, 'bwhy'),
+  'qxm-safe-look': qxmTiles(QXM_SAFE, QXM_UNSAFE, 'place'), 'qxm-safe-why': qxmSort(QXM_SWHY, 'Why does Gulliver stay back?', QXM_SWHY_ROWS, 'swhy'), 'qxm-safe-who': (rng) => qxmWho(rng), 'qxm-safe-forgot': qxmSort(QXM_FORGOT, 'What did Gulliver forget?', QXM_FORGOT_ROWS, 'forgot'), 'qxm-safe-screen': qxmSort(QXM_SCREEN, 'What should Gulliver do?', QXM_SCREEN_ROWS, 'screen', 1),
+  'qxm-med-kind': (rng) => qxmKind(rng), 'qxm-med-smell': qxmTiles(QXM_FUME, QXM_FINE, 'fume'), 'qxm-med-call': qxmSort(QXM_CALL, 'What should the grown-up do?', QXM_CALL_ROWS, 'call'), 'qxm-med-what': qxmSort(QXM_WHAT, 'What does this tell about?', QXM_WHAT_ROWS, 'what'), 'qxm-med-first': qxmSort(QXM_FIRST, 'What does Arvid do first?', QXM_FIRST_ROWS, 'first'),
+  'qxm-ad-what': qxmSort(QXM_AD, 'What is this message?', QXM_AD_ROWS, 'ad'), 'qxm-ad-pick': qxmTiles(QXM_SELL, QXM_TEACH, 'ad pick'), 'qxm-ad-trick': qxmSort(QXM_TRICK, 'What does this ad use to get you to look?', QXM_TRICK_ROWS, 'trick'), 'qxm-ad-want': qxmSort(QXM_WANT, 'What might this make Xenia want to do?', QXM_WANT_ROWS, 'want'), 'qxm-ad-ask': qxmSort(QXM_THINK, 'Which question is Xenia asking?', QXM_THINK_ROWS, 'think'),
 });
 
 // ---- Our two flags and what they stand for.

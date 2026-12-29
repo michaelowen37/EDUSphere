@@ -2274,7 +2274,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S332-1: [cheerfully] Lena and her little brother Benji packed cans for the food drive, ten to a box. They filled ten boxes, with seven cans left over. [in a clear, eager voice] One hundred seven! said Lena.
 - S332-2: [calmly] Lena wrote a sign, a 1 for the hundred and a 7 for the loose cans. [in a small, teasing voice] Seventeen! said Benji. We have way more than that.
-- S332-3: [calmly] So Lena wrote what she heard, a 100 and then a 7. That made four digits. [in a small, teasing voice] That is not a number, said Benji. That is a train.
+- S332-3: [calmly] So Lena wrote what she heard, a 100 and then a 7. That made four digits. [in a small, teasing voice] That is way too long, said Benji. That is a train.
 - S332-4: [pause] [curious] Lena stopped looking at the sign and looked at the pile. [in a clear, eager voice] One hundred, she said, [calmly] patting the ten full boxes. No other box was full, so there were no tens. Then came seven loose cans.
 - S332-5: [in a clear, eager voice] No tens! said Lena. The tens place is empty, so the 7 keeps sliding into it. A zero can hold that place. [proud] She wrote a 1, a 0 and a 7.
 - S332-6: [warmly] In came Mom with five more cans! Benji filled one more box and had two cans left over. Lena wrote a 1, a 1 and a 2. [in a small, teasing voice] Still way more than seventeen, said Benji.

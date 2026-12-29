@@ -3626,7 +3626,7 @@ STORIES['writing-numbers'] = {
   words: [
     'Lena and her little brother Benji packed cans for the food drive, ten to a box. They filled ten boxes, with seven cans left over. One hundred seven! said Lena.',
     'Lena wrote a sign, a 1 for the hundred and a 7 for the loose cans. Seventeen! said Benji. We have way more than that.',
-    'So Lena wrote what she heard, a 100 and then a 7. That made four digits. That is not a number, said Benji. That is a train.',
+    'So Lena wrote what she heard, a 100 and then a 7. That made four digits. That is way too long, said Benji. That is a train.',
     'Lena stopped looking at the sign and looked at the pile. One hundred, she said, patting the ten full boxes. No other box was full, so there were no tens. Then came seven loose cans.',
     'No tens! said Lena. The tens place is empty, so the 7 keeps sliding into it. A zero can hold that place. She wrote a 1, a 0 and a 7.',
     'In came Mom with five more cans! Benji filled one more box and had two cans left over. Lena wrote a 1, a 1 and a 2. Still way more than seventeen, said Benji.',
@@ -3635,7 +3635,7 @@ STORIES['writing-numbers'] = {
   audio: [
     '[cheerfully] Lena and her little brother Benji packed cans for the food drive, ten to a box. They filled ten boxes, with seven cans left over. [in a clear, eager voice] One hundred seven! said Lena.',
     '[calmly] Lena wrote a sign, a 1 for the hundred and a 7 for the loose cans. [in a small, teasing voice] Seventeen! said Benji. We have way more than that.',
-    '[calmly] So Lena wrote what she heard, a 100 and then a 7. That made four digits. [in a small, teasing voice] That is not a number, said Benji. That is a train.',
+    '[calmly] So Lena wrote what she heard, a 100 and then a 7. That made four digits. [in a small, teasing voice] That is way too long, said Benji. That is a train.',
     '[pause] [curious] Lena stopped looking at the sign and looked at the pile. [in a clear, eager voice] One hundred, she said, [calmly] patting the ten full boxes. No other box was full, so there were no tens. Then came seven loose cans.',
     '[in a clear, eager voice] No tens! said Lena. The tens place is empty, so the 7 keeps sliding into it. A zero can hold that place. [proud] She wrote a 1, a 0 and a 7.',
     '[warmly] In came Mom with five more cans! Benji filled one more box and had two cans left over. Lena wrote a 1, a 1 and a 2. [in a small, teasing voice] Still way more than seventeen, said Benji.',

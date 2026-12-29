@@ -2658,7 +2658,7 @@ const QWATool = ({ kind, dk }) => <g>{QRS3_CARD(dk)}<g transform="translate(5 5)
 // was at each clap (far apart is fast), with a hand and a green arrow for the push; a wagon that is pushed, pulled or left alone; marks of tape that show
 // where a thing stopped, beside a flag for the guess; things that shake and things that are still; and ways to send a message with light or with sound.
 // Each stands on paper that is light in both themes, so one set of colors serves, and nothing is told by color alone.
-const QWB_INK = '#33424A'; const QWB_LN = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+const QWB_LN = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
 const qwbHand = (x, y, turn = 0, arrow = 15) => <g transform={`translate(${x} ${y}) ${turn === 180 ? 'scale(-1 1)' : `rotate(${turn})`}`}><rect x="-20" y="-7" width="9" height="14" rx="2" fill="#3F7CB8" stroke="#1E3F66" strokeWidth="2.2" /><path d="M-11 -6 H-4 Q-3 -13 3 -11 Q5 -9 3 -6 Q11 -6 11 0 Q11 7 3 7 H-11 Z" fill="#C98E62" stroke="#4A2E1A" strokeWidth="2.2" strokeLinejoin="round" />{arrow ? <g stroke="#1F7A4D" strokeWidth="4.4" {...QWB_LN}><path d={`M15 0 H${15 + arrow}`} /><path d={`M${9 + arrow} -6 L${16 + arrow} 0 L${9 + arrow} 6`} /></g> : null}</g>;
 const qwbBall = (x, y, fill = '#D9473B') => <g><circle cx={x} cy={y} r="7.4" fill={fill} stroke="#5E1D16" strokeWidth="2.6" /><path d={`M${x - 3.6} ${y - 2.4} q2 -2.8 5 -2.2`} stroke="#FFFFFF" strokeWidth="2" {...QWB_LN} /></g>;
 const qwbGhost = (x, y) => <circle cx={x} cy={y} r="7.2" fill="none" stroke="#7E241B" strokeWidth="2.2" strokeDasharray="3.4 3" />;
@@ -11763,18 +11763,26 @@ const qtsaCell = (tok, e, id, alone = true) => { const f = qtsaRead(tok); if (!f
 // In plain terms: a row of dots that plays when it is tapped (its token read by qwrRead in logic.mjs, its sound made by qwrSamples there). On a
 // card each row is a button of its own; as an answer the whole answer tile is the button, and a tap plays it and picks it. A dot is ringed while it
 // sounds. A tap stops the voice first, and the voice's next words stop a row, so the two never talk over each other.
-const clipBus = new Set(); const clipUrls = {};
+// When the last row on the page that shows the sounding clip is taken away, the clip stops, so nothing plays on over the next question or the next screen
+// (pass QW's code read: only the voice's own next words stopped it, and a device with no voice has none). A sound is kept as a file of up to half a
+// million bytes, so only the last CLIPS_KEPT are held.
+const clipBus = new Set(); const clipUrls = new Map(); const CLIPS_KEPT = 24; let clipNow = null;
+function clipLeft() { if (clipNow && clipNow.token === soundToken && ![...clipBus].some((f) => f.row === clipNow.tok)) stopSound(); }
+function clipUrl(tok, lanes) {
+  const url = clipUrls.get(tok) || URL.createObjectURL(new Blob([wavBytes(qwrSamples(lanes))], { type: 'audio/wav' })); clipUrls.delete(tok); clipUrls.set(tok, url);
+  if (clipUrls.size > CLIPS_KEPT) { const [oldest, gone] = clipUrls.entries().next().value; clipUrls.delete(oldest); URL.revokeObjectURL(gone); }
+  return url;
+}
 function playClip(tok) {
-  const lanes = qwrLanes(tok); if (!lanes) return; hushSpeech(); const token = ++soundToken; const tell = (t) => clipBus.forEach((f) => f(tok, t));
+  const lanes = qwrLanes(tok); if (!lanes) return; hushSpeech(); const token = ++soundToken; clipNow = { tok, token }; const tell = (t) => clipBus.forEach((f) => f(tok, t));
   try { (window.__eduClips = window.__eduClips || []).push(tok); } catch (e) { /* only a test reads it */ }
   const ends = Math.max(...lanes.map((l) => l.notes[l.notes.length - 1].at)) + 900; const from = Date.now(); let heard = false; let a = null;
   const stop = () => { clearInterval(tick); tell(-1); if (token === soundToken) { soundPlaying = false; } };
   // The dots follow the sound's own clock once it plays, and the plain clock where a browser will not play it, so the row still shows its beat.
   const tick = setInterval(() => { if (token !== soundToken) { stop(); return; } const t = heard && a ? a.currentTime * 1000 : Date.now() - from; if (t > ends || Date.now() - from > ends + 2500) stop(); else tell(t); }, 40);
   try {
-    if (!(tok in clipUrls)) clipUrls[tok] = URL.createObjectURL(new Blob([wavBytes(qwrSamples(lanes))], { type: 'audio/wav' }));
-    a = soundPlayer(); if (!a) return; soundPlaying = true; a.onended = () => { if (token === soundToken) stop(); }; a.onerror = () => { heard = false; };
-    a.src = clipUrls[tok]; const p = a.play(); if (p && p.then) p.then(() => { heard = true; }, () => { heard = false; }); else heard = true;
+    a = soundPlayer(); if (!a) return; const url = clipUrl(tok, lanes); soundPlaying = true; a.onended = () => { if (token === soundToken) stop(); }; a.onerror = () => { heard = false; };
+    a.src = url; const p = a.play(); if (p && p.then) p.then(() => { heard = true; }, () => { heard = false; }); else heard = true;
   } catch (e) { heard = false; }
 }
 const QWRUI = { d: OP2UI.red, b: '#F2C230', p: OP2UI.blue, g: '#7DC383' }; const QWRUI_R = [0, 3.4, 4.7, 6.2, 7.7, 9.2];
@@ -11801,7 +11809,7 @@ const qwsuiBody = (f, lit) => { const N = f.lanes[0].notes; const on = N.findInd
   const w = Math.min(44, 208 / f.row.length); const k = Math.min(1, w / 38); const bars = f.groups.slice(0, -1).map((g, i) => f.groups.slice(0, i + 1).join('').length); const beat = on >= 0 ? Math.floor(N[on].at / f.beat + 0.01) : -1;
   return <g>{[...f.row].map((c, i) => { const x = 84 + w * (i + 0.5); return <g key={i} data-qws-beat={i + 1}>{qwsuiSign(c, x, 25, k)}<path d={`M${x - w / 2 + 3} 48 L${x + w / 2 - 3} 48`} stroke={i === beat ? OP2UI.redDark : OH1_INK} strokeWidth={i === beat ? 5 : 2.6} strokeLinecap="round" /></g>; })}{bars.map((b) => <path key={b} d={`M${84 + w * b} 5 L${84 + w * b} 44`} stroke={OH1_INK} strokeWidth="1.8" />)}</g>; };
 function QWRRow({ tok, label = null }) {
-  const [t, setT] = useState(-1); useEffect(() => { const on = (who, at) => setT(who === tok ? at : -1); clipBus.add(on); return () => { clipBus.delete(on); }; }, [tok]);
+  const [t, setT] = useState(-1); useEffect(() => { const on = (who, at) => setT(who === tok ? at : -1); on.row = tok; clipBus.add(on); return () => { clipBus.delete(on); setTimeout(clipLeft, 0); }; }, [tok]);
   const f = qtsaRead(tok); if (!f || !f.lanes) return null; const plain = f.kind === 'clip' || f.kind === 'duo'; const lane = f.kind === 'duo' ? 40 : 60; const written = /^(?:sign|tune|song)$/.test(f.kind); const H = written ? (f.letters || f.names ? 77 : f.kind === 'tune' ? 62 : 54) : plain ? lane * f.lanes.length : 100;
   const lit = (x) => t >= x.at && t < x.at + Math.min(x.ms, 700); const which = f.lanes[0].notes.findIndex(lit); const X = (at) => 92 + at * 0.0437;
   return <svg viewBox={`0 0 300 ${H}`} width="100%" data-qwr={tok} role="img" aria-label={`${label ? `Number ${label}, ` : ''}${qtsaName(tok)}`} style={{ display: 'block', maxWidth: 420, margin: '0 auto', height: 'auto' }}>

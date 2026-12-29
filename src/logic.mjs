@@ -35313,7 +35313,7 @@ function qwrTwoJobs(rng) { const right = pick(rng, ['i', 's', 'l']); const r = p
 // In plain terms: every answer is worked out from the row's own signs, notes or parts, and so is every reason after a wrong tap. The answer is
 // picked first, so no button is lucky. Three rows to choose from are made as a chain, each one change away from the next, and the right one stands
 // anywhere in the chain, so the row most like the others tells nothing.
-const QWS_ORD = ['first', 'second', 'third', 'fourth']; const QWS_BEAT = ['one', 'two', 'three', 'four', 'five']; const qwsCap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const qwsHow = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n];
+const QWS_ORD = ['first', 'second', 'third', 'fourth']; const QWS_BEAT = ['one', 'two', 'three', 'four', 'five']; const qwsHow = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n];
 const qwsHeads = (row) => [...row].reduce((n, c) => n + (c === 'e' ? 2 : c === 'q' ? 1 : 0), 0); const qwsSet = (s, i, c) => s.slice(0, i) + c + s.slice(i + 1); const QWS_WHO = [['Ondine', 'she'], ['Barnabas', 'he']];
 const qwsSign = (row, v = 'd') => `studio:sign.${v}m.${row}`; const qwsTune = (row, v = 'p') => `studio:tune.${v}m.${row}`; const qwsShow = (tok) => ({ kind: 'studio', show: tok.replace(/^studio:/, '') });
 // Three rows, one change apart, and which of them is right. free says whether a sign may stand at a place.
@@ -35342,7 +35342,7 @@ function qwsWhichBeat(rng) { const ask = pick(rng, ['r', 'e', 'q']); const at = 
 function qwsBeatsSounds(rng) { const ask = pick(rng, ['beats', 'sounds']); let row; let n; do { row = Array.from({ length: randInt(rng, 3, 5) }, () => pick(rng, ['q', 'e', 'r'])).join(''); n = qwsHeads(row); } while (row[0] === 'r' || n === row.length || n < 2 || n > 7); const [right, trap] = ask === 'beats' ? [row.length, n] : [n, row.length];
   const third = pick(rng, [right - 1, right + 1, trap - 1, trap + 1].filter((x) => x !== right && x !== trap && x > 0)); const look = ask === 'beats' ? 'Count the lines under the row, one at a time.' : 'Count the round heads, one at a time.';
   return qtsaAsk(rng, { prompt: ask === 'beats' ? 'How many beats are in this row?' : 'How many sounds are in this row?', see: qwsShow(qwsSign(row)), answer: String(right), key: `qws count ${ask} ${row}`, explain: ask === 'beats' ? `There are ${qwsHow(right)} lines, and each line is one beat.` : `There are ${qwsHow(right)} round heads, and each head is one sound.`,
-    wrong: [[String(trap), qwsCap(qwsHow(trap)), ask === 'beats' ? 'is how many sounds there are. Beats are the lines.' : 'is how many beats there are. Sounds are the round heads.'], [String(third), qwsCap(qwsHow(third)), `is too ${third > right ? 'many' : 'few'}. ${look}`]] }); }
+    wrong: [[String(trap), capFirst(qwsHow(trap)), ask === 'beats' ? 'is how many sounds there are. Beats are the lines.' : 'is how many beats there are. Sounds are the round heads.'], [String(third), capFirst(qwsHow(third)), `is too ${third > right ? 'many' : 'few'}. ${look}`]] }); }
 // The sign says what hands do.
 function qwsHandsDo(rng) { const want = pick(rng, ['q', 'e', 'r']); const at = randInt(rng, want === 'r' ? 1 : 0, 3); let row; do row = Array.from({ length: 4 }, (_, i) => (i === at ? want : pick(rng, ['q', 'e', 'r']))).join(''); while (row[0] === 'r' || new Set(row).size < 3); const A = { q: 'Clap one time', e: 'Clap two quick times', r: 'Stay still' }; const [who, he] = pick(rng, QWS_WHO); const b = QWS_BEAT[at];
   const why = { q: { e: `is not enough for the notes on beat ${b}.`, r: `needs a note, and beat ${b} has none.` }, e: { q: `are too many for the note on beat ${b}.`, r: `need notes, and beat ${b} has none.` }, r: { q: `is for a rest, and beat ${b} has a note.`, e: `is for a rest, and beat ${b} has notes.` } }; const lead = { q: 'One clap', e: 'Quick claps', r: 'Staying still' };
@@ -35354,7 +35354,7 @@ function qwsFillBeat(rng) { const want = pick(rng, ['q', 'e', 'r']); const at = 
 // Which card makes it four beats? A card of two quick notes is one beat, though it has two heads.
 const QWS_CARDS = { 1: ['q', 'e', 'e'], 2: ['qq', 'qe', 'eq', 'qr', 'ee', 'er'], 3: ['qqq', 'qqr', 'qrq', 'eqr', 'qer', 'erq', 'eqq', 'qqe'] };
 function qwsMakeFour(rng) { const need = pick(rng, [1, 2, 3]); const start = pick(rng, [...new Set(QWS_CARDS[4 - need])]); const card = (k) => qwsSign(pick(rng, QWS_CARDS[k])); const [who] = pick(rng, QWS_WHO); const have = 4 - need;
-  return qtsaAsk(rng, { story: `${who} has ${need === 3 ? 'one beat' : `${qwsHow(have)} beats`} so far.`, prompt: 'Which card makes it four beats?', see: qwsShow(qwsSign(start)), answer: card(need), key: `qws four ${start}`, explain: `${qwsCap(qwsHow(have))} and ${qwsHow(need)} make four.`, wrong: [1, 2, 3].filter((k) => k !== need).map((k) => [card(k), 'That card', `is ${qwsHow(k)} beat${k === 1 ? '' : 's'} long, so that would make ${qwsHow(have + k)} in all.`]) }); }
+  return qtsaAsk(rng, { story: `${who} has ${need === 3 ? 'one beat' : `${qwsHow(have)} beats`} so far.`, prompt: 'Which card makes it four beats?', see: qwsShow(qwsSign(start)), answer: card(need), key: `qws four ${start}`, explain: `${capFirst(qwsHow(have))} and ${qwsHow(need)} make four.`, wrong: [1, 2, 3].filter((k) => k !== need).map((k) => [card(k), 'That card', `is ${qwsHow(k)} beat${k === 1 ? '' : 's'} long, so that would make ${qwsHow(have + k)} in all.`]) }); }
 // Which card, played over and over from the start, makes the whole row of six beats?
 const QWS_LOOPS = ['qe', 'eq', 'qr', 'er', 'qqe', 'qee', 'eqq', 'eeq', 'qqr', 'eqr', 'qer', 'qrq', 'eer', 'erq', 'qeq', 'eqe']; const qwsSix = (p) => p.repeat(6 / p.length);
 function qwsOverAndOver(rng) { const n = pick(rng, [2, 3]); const loop = pick(rng, QWS_LOOPS.filter((x) => x.length === n)); const row = qwsSix(loop); const off = shuffle(rng, [loop.slice(0, 2), row.slice(0, 3), row.slice(1, 3), row.slice(1, 4), ...QWS_LOOPS.filter((x) => x.length === loop.length && [...x].sort().join('') === [...loop].sort().join(''))].filter((x, i, xs) => xs.indexOf(x) === i && x[0] !== 'r' && new Set(x).size > 1 && qwsSix(x) !== row)); const wrong = off.slice(0, 2); while (wrong.length < 2) { const x = pick(rng, QWS_LOOPS); if (!wrong.includes(x) && qwsSix(x) !== row) wrong.push(x); }
@@ -35382,7 +35382,7 @@ function qwsNextNote(rng) { const want = pick(rng, ['s', 'm', 'l']); const n = p
 // Names alone, with no picture: which way does the last step go?
 function qwsLastStep(rng) { const right = pick(rng, ['up', 'down', 'stay']); const go = (a, b) => (QWS_HIGH[b] > QWS_HIGH[a] ? 'up' : QWS_HIGH[b] < QWS_HIGH[a] ? 'down' : 'stay'); const r = qwsRow(rng, 3, (x) => go(x[1], x[2]) === right && new Set(x).size > 1); const [who] = pick(rng, QWS_WHO); const [a, b] = [QWS_NOTES[r[1]][0], QWS_NOTES[r[2]][0]]; const A = { up: 'It goes up', down: 'It goes down', stay: 'It stays' };
   const why = { up: right === 'stay' ? 'needs a last note that is higher, and this one is the same.' : `needs a last note that is higher, and ${b} is not higher than ${a}.`, down: right === 'stay' ? 'needs a last note that is lower, and this one is the same.' : `needs a last note that is lower, and ${b} is not lower than ${a}.`, stay: `needs the same note twice, and ${a} and ${b} are two different notes.` };
-  return qtsaAsk(rng, { story: `${who} sings ${qwsSung(r)}.`, prompt: 'What does the last step do?', answer: A[right], key: `qws step ${r}`, explain: right === 'stay' ? `${qwsCap(a)} comes two times in a row, so the tune stays where it is.` : `${qwsCap(b)} is ${right === 'up' ? 'higher' : 'lower'} than ${a}.`, wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], { up: 'Going up', down: 'Going down', stay: 'Staying' }[k], why[k]]) }); }
+  return qtsaAsk(rng, { story: `${who} sings ${qwsSung(r)}.`, prompt: 'What does the last step do?', answer: A[right], key: `qws step ${r}`, explain: right === 'stay' ? `${capFirst(a)} comes two times in a row, so the tune stays where it is.` : `${capFirst(b)} is ${right === 'up' ? 'higher' : 'lower'} than ${a}.`, wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], { up: 'Going up', down: 'Going down', stay: 'Staying' }[k], why[k]]) }); }
 // A tune made to fit a plan. More than one could, and here only one does.
 export const QWS_TUNE_PLANS = [['wants to end on the highest of the three notes', (r) => r[3] === 'l', () => 'ends on a note that is not the highest of the three.'], ['wants to start on the lowest of the three notes', (r) => r[0] === 'm', () => 'starts on a note that is not the lowest of the three.'], ['wants to start and end on the same note', (r) => r[0] === r[3], () => 'starts on one note and ends on another.'], ['wants to use all three notes', (r) => new Set(r).size === 3, () => 'uses only two of the three notes.'], ['wants to use only so and mi', (r) => !r.includes('l'), () => 'has a note above the top line, and so and mi do not go there.']];
 function qwsTunePlan(rng) { const k = randInt(rng, 0, QWS_TUNE_PLANS.length - 1); const [words, fits, miss] = QWS_TUNE_PLANS[k]; const free = (r) => new Set(r).size > 1; const [who] = pick(rng, QWS_WHO); const right = qwsRow(rng, 4, (r) => free(r) && fits(r)); const one = qwsRow(rng, 4, (r) => free(r) && !fits(r)); const two = qwsRow(rng, 4, (r) => free(r) && !fits(r) && r !== one);
@@ -40392,7 +40392,6 @@ const QWD_MORE = [
   ['rain', 'Matias has a bare hill of dirt.', ['A hard rain all night', 'A sprinkle for one minute', 'A day with no rain']], ['hose', 'Matias and his dad water a bare spot in the garden.', ['A hose turned all the way up', 'A hose that only drips', 'A hose that is off']],
   ['stream', 'Matias looks at bits of sand on the ground.', ['A fast stream', 'A slow little stream', 'A dry path']], ['pail', 'Matias has a pile of sand on a slope.', ['A whole pail of water at once', 'One spoonful of water', 'An empty pail']],
 ];
-const QWD_MORE_WHY = [['has the most water, so it moves the most.', 'has lots of water, and water moves soil.'], ['moves only a little soil. Look for more water.', 'moves a little, because there is some water.'], ['has no water at all, so it moves nothing.', 'has no water, so it cannot move even a little.']];
 const qwdRainMore = (rng) => { const [name, s, list] = pick(rng, QWD_MORE); const at = randInt(rng, 0, 2); const q = ['Which one moves the most soil?', 'Which one moves some soil, but only a little?', 'Which one moves no soil at all?'][at]; const why = (i) => (at === 0 ? [null, 'has only a little water, so it moves only a little.', 'has no water to move anything.'][i] : at === 1 ? ['has so much water that it moves a lot.', null, 'has no water to move anything.'][i] : ['has lots of water, and water moves soil.', 'still has some water, and water moves soil.', null][i]);
   return qwdAsk(rng, { story: s, prompt: name === 'stream' || name === 'pail' ? q.replace('soil', 'sand') : q, answer: list[at], k: `more ${name}`, explain: `${list[at]}. ${['More water, and faster water, can carry more.', 'There is only a little water, so only a little moves.', 'With no water, nothing gets carried away.'][at]}`, wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [list[i], name === 'stream' || name === 'pail' ? why(i).replace('soil', 'sand') : why(i)]) }); };
 // Small bits ride, and big ones stay or drop first. The answer is dealt first, so the mud is not right half the time.
@@ -40876,7 +40875,7 @@ const QWC_YEAR_YES = [
 // A day's picture, told in two words. Each picture has a sky, a flag and a red line, or a wet or frozen ground and a flag.
 const QWC_WX = { t: ['hot', 'cold'], sky: ['clear', 'cloudy'], wind: ['calm', 'windy'], wet: ['rainy', 'icy'] }; const qwcFlip = (key, v) => QWC_WX[key].find((x) => x !== v);
 const QWC_WX_SEEN = { hot: 'The red line is high.', cold: 'The red line is low.', clear: 'The sky is blue, with no clouds.', cloudy: 'Clouds cover the sky.', calm: 'The flag hangs straight down.', windy: 'The flag is flying.', rainy: 'Drops are falling from the clouds.', icy: 'The water has frozen hard.' };
-const qwcDayName = (d) => `day~${d.wet ? `${d.wet}${d.wind}` : `${d.t}${d.sky}${d.wind}`}`; const qwcCap = (s) => s.charAt(0).toUpperCase() + s.slice(1); const qwcPair = (d, [a, b]) => `${qwcCap(d[a])} and ${d[b]}`;
+const qwcDayName = (d) => `day~${d.wet ? `${d.wet}${d.wind}` : `${d.t}${d.sky}${d.wind}`}`; const qwcPair = (d, [a, b]) => `${capFirst(d[a])} and ${d[b]}`;
 const qwcDayOf = (rng) => { const wind = pick(rng, QWC_WX.wind); return rng() < 0.25 ? { wet: pick(rng, QWC_WX.wet), wind } : { t: pick(rng, QWC_WX.t), sky: pick(rng, QWC_WX.sky), wind }; };
 // Two wrong pairs out of three: the first word turned around, the second, or both, so the pair most like the others is no help.
 const qwcWrongDays = (rng, d, [a, b]) => qwcTwo(rng, [[a], [b], [a, b]]).map((keys) => ({ keys, d: { ...d, ...Object.fromEntries(keys.map((x) => [x, qwcFlip(x, d[x])])) } }));
@@ -60415,7 +60414,6 @@ const QWF_WHO = [
 const QWF_WHO_WHY = { 'worm.burrow': 'digs a hole, but it comes up to eat grass.' };
 function qwfEarthWho(rng) { const r = pick(rng, QWF_WHO); return qwfAsk(rng, { k: `use ${r.a}`, prompt: r.q, a: qwfT(r.a), say: r.say, wrong: qwfSome(rng, r.no).map((t) => [qwfT(t), QWF_WHO_WHY[`${r.a}.${t}`] || QWF_USE_WHY[t], qwfCall(t)]) }); }
 // Rock, soil or water? A use told in words, and the three.
-const QWF_THREE_WHY = { rock: 'is hard, and nobody can dig in it or drink it.', soil: 'is made of loose little bits.', water: 'is wet, and it runs away.' };
 const QWF_WHAT = [
   ['rock', 'lizard', 'A lizard finds something flat, hard and warm to lie on.'], ['rock', 'otter', 'A sea otter needs something hard to bang a clam on.'], ['rock', 'stonenest', 'A penguin picks up small, hard bits and makes a pile for its egg.'], ['rock', 'wall', 'Fenton\'s uncle stacks up something heavy to build a wall.'],
   ['soil', 'worm', 'An earthworm makes a tunnel through it, under the grass.'], ['soil', 'burrow', 'A rabbit digs in it with its feet, and it flies out in little bits.'], ['soil', 'bean', 'A bean plant pushes its roots down in it and stands up tall.'], ['soil', 'garden', 'Fenton makes a hole in it with one finger and drops in a seed.'],
@@ -62177,7 +62175,7 @@ export const QWH_CARDS = {
   field: ['town.field', 'an empty field', ['field']], house: ['town.house', 'one small house', ['house']], street: ['town.street', 'a street of houses', ['street']], tall: ['town.tall', 'a block of tall buildings', ['tall']],
 };
 // A timeline's token read: its cards in order, which one wears the ring, and if the words are printed; null for one that cannot be drawn.
-export const qwhLine = (t) => { const p = String(t).split('.'); if (p[0] !== 'line') return null; const cards = p.slice(1); let at = 0; let words = false; if (cards.at(-1) === 'words') { words = true; cards.pop(); } if (/^at[1-4]$/.test(cards.at(-1) || '')) at = Number(cards.pop()[2]);
+export const qwhLine = (t) => { const p = String(t).split('.'); if (p[0] !== 'line') return null; const cards = p.slice(1); let at = 0; let words = false; if (cards[cards.length - 1] === 'words') { words = true; cards.pop(); } if (/^at[1-4]$/.test(cards[cards.length - 1] || '')) at = Number(cards.pop()[2]);
   return cards.length >= 2 && cards.length <= 4 && at <= cards.length && cards.every((c) => c === 'gap' || op4Is(QWH_CARDS, c)) ? { cards, at, words } : null; };
 const qwhLineCell = (t) => { const l = qwhLine(t); return l ? { w: 300, h: l.words ? 112 : 98, back: 'plain', pieces: [{ what: 'scene', draw: 'qwhLine', cards: l.cards, words: l.words, ring: l.at }] } : null; };
 const qwhLineName = (t) => { const l = qwhLine(t); return l ? `a timeline, from the left: ${l.cards.map((c) => (c === 'gap' ? 'an empty place' : QWH_CARDS[c][1])).join(', then ')}${l.at ? `, with a ring around number ${l.at}` : ''}` : undefined; };
@@ -62355,7 +62353,7 @@ function qwhGap(rng) { const [k, on, a, x, when, seen] = pick(rng, QWH_GAPS); co
 function qwhBefore(rng) { const k = pick(rng, Object.keys(QWH_SETS)); const on = QWH_SETS[k].on; const [i, j] = shuffle(rng, on.map((_, n) => n)).slice(0, 2); const yes = i < j; const B = 'Before'; const A = 'After'; const [x, y] = [qwhThe(on[i]), qwhThe(on[j])];
   return qwhAsk(rng, { prompt: `Did ${x} come before ${y}, or after it?`, show: qwhOn(on), sorted: [B, A], answer: yes ? B : A, k: `line ${k}`, explain: `${yes ? B : A}. ${qwhCap(x)} is closer to the ${yes ? 'left' : 'right'} end of the line.`, wrong: [yes ? [A, `would put ${x} closer to the right end.`] : [B, `would put ${x} closer to the left end.`]] }); }
 // What changed along the line, and what stayed the same all along it.
-function qwhChange(rng) { const k = pick(rng, Object.keys(QWH_SETS)); const s = QWH_SETS[k]; const ch = rng() < 0.5; const ends = rng() < 0.5; const on = ends ? [s.on[0], s.on.at(-1)] : s.on;
+function qwhChange(rng) { const k = pick(rng, Object.keys(QWH_SETS)); const s = QWH_SETS[k]; const ch = rng() < 0.5; const ends = rng() < 0.5; const on = ends ? [s.on[0], s.on[s.on.length - 1]] : s.on;
   return qwhAsk(rng, { prompt: ch ? 'What changed along this line?' : 'What stayed the same along this line?', show: qwhOn(on), answer: ch ? s.changed : s.same, k: `line ${k}`, explain: `${ch ? s.changed : s.same}. ${s.say}`, wrong: [ch ? [s.same, 'is true at both ends, so it did not change.'] : [s.changed, 'is different at the two ends of the line.'], pick(rng, [s.not, s.off])] }); }
 // Where does one more picture go? At the left end, between two, or at the right end, from what the story says came before and after.
 const QWH_PLACES = ['At the left end', 'Between the two', 'At the right end'];
@@ -68372,7 +68370,7 @@ const QVE9_TILES = { triangle: QVE9_FIGS.hextri6[1][0][1], corner: [[0, 0], [2, 
 // same size, l its pieces apart, r two pieces apart with the sides that meet in red (.0 to .3 turns the whole picture).
 const QVE9_HUES = { g: 'green', b: 'blue', r: 'red', y: 'yellow' }; const QVE9_FACE = ['triangle', 'square', 'rectangle', 'circle'];
 export function qve9Read(tok) {
-  const p = String(tok).split('.'); const last = p.length > 1 && hasOwnName(QVE9_HUES, p.at(-1)) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
+  const p = String(tok).split('.'); const last = p.length > 1 && hasOwnName(QVE9_HUES, p[p.length - 1]) ? p.pop() : 'g'; const [k, a, b, c] = p; const n = p.length; const t = { k, hue: last };
   if (k === 'o' || k === 'x' || k === 'v') return n === 3 && qve9Has2(a, b) ? { ...t, solid: a, look: b } : null;
   if (k === 'f') return qve9Has2(a, b) && a !== 'sphere' && (n === 3 || (n === 4 && (qve9Facts(a, b).kinds[c] || 0) > 0)) ? { ...t, solid: a, look: b, gone: c || null } : null;
   if (k === 'p') return (n === 2 || (n === 3 && /^[0-3]$/.test(b))) && hasOwnName(QVE9_TILES, a || '') ? { ...t, piece: a, turn: Number(b || 0) } : null;
@@ -68388,7 +68386,7 @@ export const qve9Tokens = (v) => { const s = v && typeof v.show === 'string' ? q
 
 // The drawing: every token as a list of plain strokes in a box 100 wide and tall (at the corners' places, a fill by its shade 0 to 3, a dash for
 // what is behind), so the screen only paints and the rules test reads the very picture a child sees.
-const qve9Hull = (ps) => { const s = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = (xs) => xs.reduce((h, p) => { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 1e-9) h.pop(); h.push(p); return h; }, []); return [...half(s).slice(0, -1), ...half([...s].reverse()).slice(0, -1)]; };
+const qve9Hull = (ps) => { const s = [...ps].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const half = (xs) => xs.reduce((h, p) => { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (p[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (p[0] - h[h.length - 2][0]) <= 1e-9) h.pop(); h.push(p); return h; }, []); return [...half(s).slice(0, -1), ...half([...s].reverse()).slice(0, -1)]; };
 const qve9Shade = (n) => (n[2] > 0.7 ? 0 : n[1] >= Math.abs(n[0]) ? 1 : 2);
 const qve9Block = (m, through = false, dots = false) => { const P = (q) => q.map(qve9Flat); const hull = qve9Hull(P(m.pts)); const up = m.faces.filter(qve9Seen); const out = [{ pts: hull, fill: m.curved ? 1 : 2 }, ...up.map((f) => ({ pts: P(f.q), fill: qve9Shade(f.n) }))];
   if (through && !m.curved) { const shown = new Set(up.flatMap((f) => f.ids.map((a, i) => [a, f.ids[(i + 1) % f.ids.length]].sort((x, y) => x - y).join()))); const all = new Set(m.faces.flatMap((f) => f.ids.map((a, i) => [a, f.ids[(i + 1) % f.ids.length]].sort((x, y) => x - y).join()))); [...all].filter((e) => !shown.has(e)).forEach((e) => out.push({ pts: P(e.split(',').map((i) => m.pts[i])), open: true, dash: true })); }
@@ -68428,7 +68426,7 @@ const QVE9_NAME = { cube: 'cube', box: 'rectangular prism', prism: 'triangular p
 const QVE9_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];   // thirteen is the most cubes that show in any box below
 const qve9Many = (n, one) => `${QVE9_NUM[n]} ${one}${n === 1 ? '' : one === 'rhombus' ? 'es' : 's'}`; const qve9AnyLook = (rng, s) => pick(rng, Object.keys(QVE9_SOLIDS[s])); const qve9C = (s) => `blox:${s}`; const qve9Hue = (rng) => pick(rng, Object.keys(QVE9_HUES));
 const qve9Ask = (rng, o) => { const q = qve3Ask(rng, { ...o, show: null }); return { ...q, visual: o.show ? { kind: 'blox', show: o.show, ...(o.scale ? { scale: o.scale } : null) } : null }; };
-const qve9And = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const qve9And = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 // The flat faces of a solid in words, from its own points: two triangle faces and three rectangle faces.
 const qve9FaceWords = (s, l) => { const { kinds, curved } = qve9Facts(s, l); const xs = QVE9_FACE.filter((k) => kinds[k]).map((k) => qve9Many(kinds[k], `${k} face`)); return `${xs.length ? qve9And(xs) : 'no flat faces'}${curved && xs.length ? ' and a curved side' : ''}`; };
 // What a picture is called for a child who hears the screen: a solid by its faces, never by the name a question asks for.
@@ -81157,7 +81155,7 @@ export const QVS4_THINGS = Object.keys(QVS4_BIG);
 const qvs4Idea = (rng) => { const t = pick(rng, QVS4_THINGS); const i = randInt(rng, 0, 1); const T = QVS4_BIG[t]; const say = (x) => ({ idea: x[0], title: x[1], small: x[2], det: x[3] }); return { t, T, me: say(T.two[i]), no: say(T.two[1 - i]) }; };
 // One wrong detail holds up the page's other idea, and one is about another thing, so the two wrong tiles never stand together against the right one.
 function qvs4Hold(rng) { const { t, me, no } = qvs4Idea(rng); const o = pick(rng, QVS4_THINGS.filter((x) => QVS4_BIG[x].wide !== QVS4_BIG[t].wide)); const O = QVS4_BIG[o];
-  return qvs4Ask(rng, { k: t, show: `hold.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail holds it up?', answer: pick(rng, me.det), explain: `That detail helps show the big idea. ${me.idea}.`, wrong: [[pick(rng, no.det), 'That', `is true, but it holds up this. ${no.idea}.`], [pick(rng, O.two[randInt(rng, 0, 1)].at(-1)), 'That', `is about ${O.say}, so it does not help here.`]] }); }
+  return qvs4Ask(rng, { k: t, show: `hold.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail holds it up?', answer: pick(rng, me.det), explain: `That detail helps show the big idea. ${me.idea}.`, wrong: [[pick(rng, no.det), 'That', `is true, but it holds up this. ${no.idea}.`], [pick(rng, O.two[randInt(rng, 0, 1)].slice(-1)[0]), 'That', `is about ${O.say}, so it does not help here.`]] }); }
 function qvs4Loose(rng) { const { t, me, no } = qvs4Idea(rng); const two = shuffle(rng, me.det).slice(0, 2); const odd = pick(rng, no.det);
   return qvs4Ask(rng, { k: t, show: `loose.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail does not hold it up?', answer: odd, explain: `That is true, but it does not help show this. ${me.idea}.`, wrong: two.map((d) => [d, 'That', 'does help show the big idea. Look for the one that does not.']) }); }
 function qvs4Main(rng) { const { t, T, me, no } = qvs4Idea(rng); const det = shuffle(rng, me.det);
@@ -85675,15 +85673,17 @@ function qwsName(f) {
 // A board holds rows of notes alone, or none.
 function qwrAlike(toks) { const on = toks.filter((t) => /^(?:clip|duo|keys|size|sign|tune|song)\./.test(t)).length; return on === 0 || on === toks.length; }
 export const qwrIs = (show) => /^(?:clip|duo|keys|size|sign|tune|song)\./.test(String(show || ''));
-// A row said in words, for a screen reader: who plays, how the beat goes, how high and how loud.
+// A row said in words, for a screen reader: who plays, how the beat goes, how high and how loud. Two rows a child must choose between are never said
+// alike (pass QW's code read: a row with a hole and a row with a squeezed note were both uneven, and a low voice and a high one were both up and down).
 function qwrLaneName(l) {
   const N = l.notes; const gaps = N.slice(1).map((x, i) => x.at - N[i].at); const hi = N.map((x) => x.note); const lo = N.map((x) => x.loud);
   const rises = (a) => a.every((x, i) => !i || x >= a[i - 1]) && a[0] < a[a.length - 1]; const falls = (a) => rises([...a].reverse()); const one = (a) => new Set(a).size === 1;
   if (l.v === 'g') return `a sound that slides ${hi.slice(1).map((x, i) => (x > hi[i] ? 'up' : 'down')).join(', then ')}`;
-  const speed = l.t === 'u' ? 'speeding up' : l.t === 'w' ? 'slowing down' : `${gaps.length && !one(gaps) ? 'uneven' : 'even'}, ${{ s: 'slow', m: 'not fast and not slow', f: 'fast' }[l.t]}`;
+  const speed = l.t === 'u' ? 'speeding up' : l.t === 'w' ? 'slowing down' : `${!gaps.length || one(gaps) ? 'even' : gaps.every((g) => g >= QWR_BEAT_MS[l.t]) ? 'uneven, with a hole' : gaps.every((g) => g <= QWR_BEAT_MS[l.t]) ? 'uneven, with some close together' : 'uneven'}, ${{ s: 'slow', m: 'not fast and not slow', f: 'fast' }[l.t]}`;
   const ranked = [...new Set(hi)].sort((a, b) => a - b); const pitch = one(hi) ? '' : N.length === 3 && ranked.length === 3 ? `, ${hi.map((x) => ['low', 'middle', 'high'][ranked.indexOf(x)]).join(', ')}` : rises(hi) ? ', going up' : falls(hi) ? ', going down' : ', up and down';
   const loud = one(lo) ? { 1: ', soft', 5: ', loud' }[lo[0]] || '' : rises(lo) ? ', growing louder' : falls(lo) ? ', growing softer' : ', some loud and some soft';
-  return `${QWR_VOICES[l.v]} ${l.v === 'd' ? 'beats' : 'notes'}, ${speed}${pitch}${loud}`;
+  const place = l.v === 'd' ? '' : hi.every((n) => n <= 3) ? 'low ' : hi.every((n) => n >= 6) ? 'high ' : '';
+  return `${place}${QWR_VOICES[l.v]} ${l.v === 'd' ? 'beats' : 'notes'}, ${speed}${pitch}${loud}`;
 }
 function qwrName(f) {
   const and = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);

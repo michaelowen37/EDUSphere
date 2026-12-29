@@ -46764,6 +46764,30 @@ for (const cfg of [
   ok('qwrt: a row plays only when it is tapped, and never over the voice (pass QW; a player that does not hush the voice, and a second caller, planted)', wired(ui) && !wired(ui.replace('hushSpeech(); const token = ++soundToken;', 'const token = ++soundToken;')) && !wired(`${ui}\nplayClip('x')`));
 })(); }
 // END qwrt
+// ---- What pass QW's code read found in grade 1's science, social studies and music (block qwzt) ----
+// In plain terms: a child who listens to the names of the choices must be able to tell them apart; a row of notes must stop when its row leaves the
+// page, in a browser with no voice too, and must not fill a phone's memory; and the app's files call nothing newer than the oldest browsers it runs in
+// know (tests/e2e/too-old.mjs reads the built page for the same, near the end of check.sh; twice in two passes a new lesson had one, so this one is quick).
+{ await (async () => {
+  const banks = ['science-1', 'civics-1', 'history-1', 'music-1'].flatMap((c) => L.getCourse(c).modules).flatMap((m) => m.generators); const N = 60;
+  const alike = (name) => [...new Set(banks)].filter((g) => { for (let i = 1; i <= N; i++) { const c = L.generateQuestion(g, i).choices || []; if (new Set(c.map(name)).size !== c.length) return true; } return false; }); const a1 = alike(L.describeChoice);
+  const bare = alike((c) => L.describeChoice(c).replace(/, with (?:a hole|some close together)|^(?:low|high) /g, ''));
+  ok('qwzt: no two choices of one question are called the same by a screen reader (pass QW; rows named without their hole or their height, planted)', banks.length > 300 && a1.length === 0 && ['qwr-steady-row', 'qwt-story-voice'].every((g) => bare.includes(g)), a1.join());
+  // The player itself, run with a clock and a sound box of the test's own.
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const cut = ui.slice(ui.indexOf('const clipBus = '), ui.indexOf('const QWRUI = ')); const vm = await import('node:vm');
+  const run = (code) => { const made = []; const gone = []; const later = []; const box = { src: '', plays: 0, pauses: 0, currentTime: 0, play() { this.plays += 1; return null; }, pause() { this.pauses += 1; } };
+    const ctx = vm.createContext({ window: {}, Date, Math, Set, Map, Blob: class {}, URL: { createObjectURL: () => { made.push(`u${made.length}`); return made[made.length - 1]; }, revokeObjectURL: (u) => gone.push(u) }, setInterval: () => 1, clearInterval: () => {}, setTimeout: (f) => later.push(f), qwrLanes: L.qwrLanes, qwrSamples: () => [0], wavBytes: () => [0], box });
+    vm.runInContext(`let soundToken = 0; let soundPlaying = false; const soundPlayer = () => box; function stopSound() { soundToken += 1; soundPlaying = false; box.pause(); } function hushSpeech() { stopSound(); }\n${code}\nglobalThis.t = { row: (tok) => { const on = () => {}; on.row = tok; clipBus.add(on); return () => { clipBus.delete(on); clipLeft(); }; }, play: playClip, voice: () => { soundToken += 1; soundPlaying = true; }, on: () => soundPlaying };`, ctx);
+    const t = ctx.t; const A = 'clip.dm.4o4o'; const bad = []; const leave = t.row(A); t.play(A); if (!t.on()) bad.push('a tap plays nothing'); leave(); if (t.on()) bad.push('it plays on after its row is gone');
+    const one = t.row(A); const two = t.row(A); t.play(A); one(); if (!t.on()) bad.push('it stops while its row still stands'); t.voice(); two(); if (!t.on()) bad.push('a row that leaves stops a newer sound');
+    const toks = ['d', 'b', 'p'].flatMap((v) => [1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => ['s', 'm', 'f'].map((sp) => `clip.${v}${sp}.${n}o${n}o`))); for (const k of toks) { t.play(k); if (gone.includes(box.src)) bad.push('it plays a sound thrown away'); } if (made.length - gone.length > 24) bad.push(`it keeps ${made.length - gone.length} sounds`); return [...new Set(bad)]; };
+  const now = run(cut); const noStop = run(cut.replace(/function clipLeft\(\) \{[^\n]*/, 'function clipLeft() {}')); const deaf = run(cut.replace('clipNow.token === soundToken && ', '')); const hoard = run(cut.replace('clipUrls.size > CLIPS_KEPT', 'false'));
+  ok('qwzt: a row of notes stops when its row leaves the page and only then, never stops a newer sound, and at most two dozen sounds are kept (pass QW; no stop, a stop deaf to what is playing, and every sound kept, planted)', now.length === 0 && noStop.join() === 'it plays on after its row is gone' && deaf.join() === 'a row that leaves stops a newer sound' && hoard.length === 1 && /^it keeps/.test(hoard[0]) && /clipBus\.delete\(on\); setTimeout\(clipLeft, 0\);/.test(ui), JSON.stringify({ now, noStop, deaf, hoard }));
+  const NEW = /\.at\(\s*-|\bObject\.hasOwn\(|\.replaceAll\(|\bstructuredClone\(|\.findLast(?:Index)?\(|\.to(?:Sorted|Reversed|Spliced)\(|\bObject\.groupBy\(/; const newer = (text) => text.split('\n').flatMap((l, i) => (NEW.test(l) && !/^\s*\/\//.test(l) ? [i + 1] : []));
+  const files = ['logic.mjs', 'ui.jsx', 'stories.mjs', 'curriculum.mjs'].flatMap((f) => newer(readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8')).map((n) => `${f} ${n}`));
+  ok('qwzt: nothing in the app\'s files is newer than Chrome 80, Firefox 78 and Safari 16.4 know, by its name (pass QW; a list\'s last thing taken with at, and Object.hasOwn, planted)', files.length === 0 && newer('const x = xs.at(-1);\nObject.hasOwn(a, b);\nxs[xs.length - 1];\nl.at(0)').join() === '1,2', files.join());
+})(); }
+// END qwzt
 
 // ---- Reading and making music, grade 1 (pass QW, engineer XS; block qwst) ----
 // In plain terms: this block reads each row of signs, notes and parts by itself, with tables typed here and never the lessons' own, and works out every

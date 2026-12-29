@@ -401,7 +401,7 @@ for (const mod of L.MODULES) {
     // open such a line are INSTRUCTION, above, one rule for this skip and the judge's (since pass NX).
     if (INSTRUCTION.test(line.say.trim())) continue;
     if (show.kind === 'letters') {
-      const words = show.text.split(' ').filter(Boolean);
+      const words = show.text.split(/[ \u00a0]+/).filter(Boolean);   // a no-break space keeps two numbers apart (pass QX), so it parts words too
       const spelled = words.every((w) => w.length > 1 && /^[a-z]+$/.test(w)) && words.join('').length >= 3 && new Set(words.map((w) => w.length)).size === 1 && words.length >= 2 && !words.some((w) => said.includes(w));
       // a word shown must be said; a single letter shown must be said as a letter; split syllables must appear joined
       // Since pass NK an end mark shown is said by its name (End marks' "a question mark" over ?), and no mark is read as a pattern.
@@ -450,7 +450,7 @@ const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance
   const text = `${q.story || ''} ${q.prompt}`.toLowerCase();
   let fine = deictic.test(text);
   if (!fine) {
-    if (v.kind === 'letters') { const words = v.text.split(' ').filter((w) => !/^[?=+−]$/.test(w)); const singles = words.every((w) => w.length === 1); fine = singles ? words.some((w) => /^[a-z0-9]$/i.test(w) && new RegExp(`\\b${w.toLowerCase()}\\b`).test(text)) : words.every((w) => text.includes(w.toLowerCase())); }   // a sign like + or = is never a word to find (pass LB)
+    if (v.kind === 'letters') { const words = v.text.split(/[ \u00a0]+/).filter((w) => !/^[?=+−]$/.test(w)); const singles = words.every((w) => w.length === 1); fine = singles ? words.some((w) => /^[a-z0-9]$/i.test(w) && new RegExp(`\\b${w.toLowerCase()}\\b`).test(text)) : words.every((w) => text.includes(w.toLowerCase())); }   // a sign like + or = is never a word to find (pass LB)
     else if (v.kind === 'shape' || v.kind === 'solid') fine = text.includes(v.name) || (v.kind === 'solid' && text.includes(THING[v.name]));
     else if (v.kind === 'swatch') fine = text.includes(v.colour);
     else if (v.kind === 'icon') fine = L.qwaHeard(v.name) ? new RegExp(`\\b(?:${L.qwaHeard(v.name)})`, 'i').test(text) : text.includes(String(v.name).split('~')[0]);

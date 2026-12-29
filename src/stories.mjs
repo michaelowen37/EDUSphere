@@ -5087,17 +5087,17 @@ STORIES['signs-around-town'] = {
 };
 STORIES['symbols-of-our-country'] = {
   about: 'a bell with a crack, a green statue with a torch, and what they stand for',
-  more: [{ serial: 'S384', after: 0, alt: 'The Liberty Bell with its crack' }, { serial: 'S385', after: 2, alt: 'The Statue of Liberty holding her torch' }, { serial: 'S1689', after: 4, alt: 'The flag waving' }, { serial: 'S1690', after: 5, alt: 'The boy drawing all four on one page' }],
+  more: [{ serial: 'S384', after: 0, alt: 'The Liberty Bell with its crack' }, { serial: 'S385', after: 2, alt: 'The Statue of Liberty holding her torch' }, { serial: 'S1689', after: 4, alt: 'A bald eagle with white feathers on its head, on our country\'s seal' }, { serial: 'S1690', after: 5, alt: 'The boy drawing all three on one page, the bell, the statue and the eagle' }],
   title: 'The bell and the torch', art: 'S383', cast: [],
-  alt: 'A small boy looking at four pictures on a classroom wall: a cracked bell, a green statue, an old mission and a flag',
+  alt: 'A small boy looking at three pictures on a classroom wall: a cracked bell, a green statue and an eagle',
   words: [
     'Leo saw a picture of a bell with a big crack in it. Why keep a broken bell? His teacher said it was famous.',
     'Famous for what? A crack is a crack, and Leo did not get it.',
     'The Liberty Bell has the word Liberty on it, and liberty means freedom. A crack grew in it long ago, and they kept the bell anyway.',
-    'The Statue of Liberty holds up a torch to welcome people. She stands in the harbor, green and tall.',
-    'The Alamo is an old mission in Texas where Texans fought, and people remember what happened there. And the flag stands for the whole country.',
-    'Each one stands for something bigger than itself. Leo drew all four, the bell, the torch, the mission and the flag.',
-    'The bell, the statue, the Alamo and the flag stand for us.',
+    'The Statue of Liberty holds up a torch. She stands in the harbor, green and tall, and she stands for freedom too.',
+    'The bald eagle is our national bird, and it is on our country\'s seal. It stands for our country, strong and free.',
+    'Each one stands for something bigger than itself. Leo drew all three, the bell, the statue and the eagle.',
+    'The bell, the statue and the eagle are all symbols of freedom and independence.',
   ],
 };
 // Grade 2, in the fewest words that still make a story.
@@ -15540,6 +15540,331 @@ STORIES['tell-what-you-found'] = {
   ],
 };
 // End of pass QV (writer WH), stories.
+// Shoes off in the fort (the-boston-tea-party, pass QW, writer WQ4): three big cousins vote on a rule for their blanket fort, shoes off; the youngest loves bare feet and still sits outside with her shoes on, until she finds that she minds not the rule but that nobody asked her; they vote again with four hands, and the same rule wins. Rocio is a one-off of this story.
+STORIES['the-boston-tea-party'] = {
+  about: 'a blanket fort, a rule about shoes, and a girl who liked the rule and still would not come in',
+  more: [{ serial: 'S5691', after: 1, alt: 'The girl sitting on the floor outside the fort with both shoes on and her arms crossed' }, { serial: 'S5692', after: 2, alt: 'The cousin poking his head out between two blankets and holding out a big pillow' }, { serial: 'S5693', after: 4, alt: 'The girl looking down at her own two shoes, one finger on her chin' }, { serial: 'S5694', after: 6, alt: 'Four hands up in front of the fort, the small girl with bare feet and her two shoes beside her' }],
+  title: 'Shoes off in the fort', art: 'S5690', cast: [],
+  alt: 'A blanket fort in a front room, three big cousins inside it and a small girl standing in front',
+  words: [
+    'Rocio\'s three big cousins built a blanket fort in Abuela\'s front room. Then they voted on a rule. Shoes off in the fort! called her cousin Nacho.',
+    'Rocio loved bare feet, and she took her shoes off everywhere, even at the dentist. But today she sat outside the fort with both shoes on and her arms crossed.',
+    'Nacho poked his head out. But you like this rule, said Nacho, and we saved you the best pillow!',
+    'It was a very good pillow. Rocio still felt as prickly as a cactus, and she could not say why.',
+    'She looked down at her shoes for a long time. I do like the rule, said Rocio. But you three voted, and nobody asked me. I had no say!',
+    'The cousins looked at each other. Then we will vote again, said Nacho, with everybody this time.',
+    'Four hands went up for shoes off. Rocio\'s shoes came off first, and she got the best pillow after all.',
+    'Long ago, the colonists had to pay a tax, but nobody asked them. They said that was not fair. Today, we talk about it, and we vote.',
+  ],
+  audio: [
+    '[cheerful] Rocio\'s three big cousins built a blanket fort in Abuela\'s front room. Then they voted on a rule. [in a loud, sure voice] Shoes off in the fort! called her cousin Nacho.',
+    '[amused] Rocio loved bare feet, and she took her shoes off everywhere, even at the dentist. [calmly] But today she sat outside the fort with both shoes on and her arms crossed.',
+    '[calmly] Nacho poked his head out. [in a loud, sure voice] But you like this rule, said Nacho, and we saved you the best pillow!',
+    '[gently] It was a very good pillow. Rocio still felt as prickly as a cactus, and she could not say why.',
+    '[pause] [thoughtful] She looked down at her shoes for a long time. [in a small, firm voice] I do like the rule, said Rocio. But you three voted, and nobody asked me. I had no say!',
+    '[calmly] The cousins looked at each other. [in a loud, sure voice] Then we will vote again, said Nacho, with everybody this time.',
+    '[delighted] Four hands went up for shoes off. Rocio\'s shoes came off first, and she got the best pillow after all.',
+    '[slowly, warmly] Long ago, the colonists had to pay a tax, but nobody asked them. They said that was not fair. Today, we talk about it, and we vote.',
+  ],
+};
+// Nobody wanted Samuel Prescott (the-midnight-ride, pass QW, writer WQ4): a class acts out the midnight ride on broom horses; a boy is given Samuel Prescott, the rider nobody knows, and asks whether the play needs him; the two famous riders are stopped as the play says, and he finds that if he stops too the message stops, so he jumps the paper stones and knocks. Nobody speaks a real person's words. Seamus is a one-off of this story.
+STORIES['the-midnight-ride'] = {
+  about: 'a class play, three broom horses, and the rider nobody had heard of',
+  more: [{ serial: 'S5696', after: 1, alt: 'The teacher smiling and handing the boy a broom horse' }, { serial: 'S5697', after: 2, alt: 'Two children on broom horses stopping in front of two children who hold up their hands' }, { serial: 'S5698', after: 4, alt: 'The boy alone on his broom horse in the middle of the gym, looking all around him' }, { serial: 'S5699', after: 5, alt: 'The boy knocking on the gym door, children beside it holding up paper candles' }],
+  title: 'Nobody wanted Samuel Prescott', art: 'S5695', cast: [],
+  alt: 'A boy in a gym holding a paper hat with three corners and looking glum, while other children gallop on broom horses behind him',
+  words: [
+    'Seamus\'s class was acting out the midnight ride in the gym. Everybody wanted to be Paul Revere. Seamus got Samuel Prescott, and he had never heard of him.',
+    'Nobody knows this rider, Seamus told his teacher, Ms. Okafor. Does the play need him? Ms. Okafor only smiled and handed him a broom horse.',
+    'The play began. Paul Revere and William Dawes galloped off on their brooms. Then two soldiers stepped out and held up their hands.',
+    'Paul Revere had to stop. William Dawes got away, but his broom horse slid away under the bleachers.',
+    'Seamus looked around the gym. Nobody else was riding! If I stop too, said Seamus, the message stops right here!',
+    'So he galloped as fast as a broom can go. He jumped the paper stones and knocked three times on the gym door. All of Concord lit its paper candles.',
+    'Who got the message there? asked Ms. Okafor, and the whole class pointed at Seamus. So that is why they sent more than one, said Seamus.',
+    'Why send two riders? If one is stopped, the other can still get there!',
+  ],
+  audio: [
+    '[cheerful] Seamus\'s class was acting out the midnight ride in the gym. Everybody wanted to be Paul Revere. [glum] Seamus got Samuel Prescott, and he had never heard of him.',
+    '[in a husky little voice] Nobody knows this rider, Seamus told his teacher, Ms. Okafor. Does the play need him? [calmly] Ms. Okafor only smiled and handed him a broom horse.',
+    '[excited] The play began. Paul Revere and William Dawes galloped off on their brooms. [surprised] Then two soldiers stepped out and held up their hands.',
+    '[calmly] Paul Revere had to stop. William Dawes got away, but his broom horse slid away under the bleachers.',
+    '[pause] [curious] Seamus looked around the gym. Nobody else was riding! [in a husky little voice] If I stop too, said Seamus, the message stops right here!',
+    '[excited] So he galloped as fast as a broom can go. He jumped the paper stones and knocked three times on the gym door. [three knocks on a door] [delighted] All of Concord lit its paper candles.',
+    '[in a kind, clear voice] Who got the message there? asked Ms. Okafor, and the whole class pointed at Seamus. [in a husky little voice] So that is why they sent more than one, said Seamus.',
+    '[slowly, warmly] Why send two riders? If one is stopped, the other can still get there!',
+  ],
+};
+// Waiting on the porch (jefferson-writes-it-down, pass QW, writer WQ4): a boy of today hears the famous words on the Fourth of July and thinks they promise him happiness, so he waits for it on the porch step with an empty plate; none comes; he says the words again and finds pursuit, which means trying to get something, and goes to look. Nothing is said of or by Jefferson. Balthazar is a one-off of this story.
+STORIES['jefferson-writes-it-down'] = {
+  about: 'the famous words, an empty plate on a porch step, and one word that a boy had skipped',
+  more: [{ serial: 'S5701', after: 1, alt: 'The boy sitting on the porch step with an empty plate on his knees, looking down the walk' }, { serial: 'S5702', after: 2, alt: 'A beetle walking past the boy on the step, his chin on his fist and the plate still empty' }, { serial: 'S5703', after: 4, alt: 'The boy tangled up in a jump rope, a dog walking out of the room behind him' }, { serial: 'S5704', after: 5, alt: 'The boy and his aunt digging potatoes in the garden, dirt up to his elbows' }],
+  title: 'Waiting on the porch', art: 'S5700', cast: [],
+  alt: 'An aunt reading out loud from a big sheet of paper on a porch, a boy listening with his chin in his hands',
+  words: [
+    'On the Fourth of July, Aunt Vera read the famous words out loud. Life, Liberty, and the Pursuit of Happiness! Balthazar liked the last part best.',
+    'It says I get happiness, said Balthazar. So he sat on the porch step with an empty plate and waited for some.',
+    'A beetle walked by. The mail came, and it was only a bill for Aunt Vera. No happiness came.',
+    'Balthazar said the famous words again, slowly. It does not say I get it, said Balthazar. It says pursuit! Pursuit means trying to get something, so I have to go and look.',
+    'So he tried the harmonica, and the dog left the room. Jumping rope was worse. He got tangled like a fly in a web.',
+    'Then Aunt Vera handed him a trowel, and they dug potatoes together. Balthazar dug until supper with dirt up to both elbows, humming the whole time.',
+    'He washed up and held out his plate at last. I found mine, said Balthazar. It was under the dirt!',
+    'Pursuit means trying to get something. So the Pursuit of Happiness is trying to find what makes you happy.',
+  ],
+  audio: [
+    '[warmly] On the Fourth of July, Aunt Vera read the famous words out loud. [in a rich, ringing voice] Life, Liberty, and the Pursuit of Happiness! [calmly] Balthazar liked the last part best.',
+    '[in a slow, happy voice] It says I get happiness, said Balthazar. [amused] So he sat on the porch step with an empty plate and waited for some.',
+    '[calmly] A beetle walked by. The mail came, and it was only a bill for Aunt Vera. [glum] No happiness came.',
+    '[pause] [thoughtful] Balthazar said the famous words again, slowly. [in a slow, happy voice] It does not say I get it, said Balthazar. It says pursuit! Pursuit means trying to get something, so I have to go and look.',
+    '[amused] So he tried the harmonica, and the dog left the room. Jumping rope was worse. He got tangled like a fly in a web.',
+    '[gently] Then Aunt Vera handed him a trowel, and they dug potatoes together. [delighted] Balthazar dug until supper with dirt up to both elbows, humming the whole time.',
+    '[warmly] He washed up and held out his plate at last. [in a slow, happy voice] I found mine, said Balthazar. It was under the dirt!',
+    '[slowly, warmly] Pursuit means trying to get something. So the Pursuit of Happiness is trying to find what makes you happy.',
+  ],
+};
+// Pepita's news (independence-hall, pass QW, writer WQ4): a hen lays her first egg, and a girl has big news that nobody hears: telling the family one at a time takes all day, and a paper on the kitchen door reaches nobody who cannot read it; she finds the old supper bell, calls everybody to one place and reads her paper out loud. Salma is a one-off of this story.
+STORIES['independence-hall'] = {
+  about: 'one small brown egg, a paper on the kitchen door, and news that nobody had heard yet',
+  more: [{ serial: 'S5706', after: 1, alt: 'The girl at the kitchen table writing on a paper with a fat crayon' }, { serial: 'S5707', after: 3, alt: 'A paper stuck on the kitchen door, two small boys running past it and a grandpa patting his pockets' }, { serial: 'S5708', after: 4, alt: 'The girl looking up at an old supper bell by the back steps' }, { serial: 'S5709', after: 5, alt: 'The girl holding up her paper and reading out loud to her family in the yard' }],
+  title: 'Pepita\'s news', art: 'S5705', cast: [],
+  alt: 'A girl and her dad looking at one small brown egg in a nest in the hen house, a brown hen beside it',
+  words: [
+    'Salma and her dad found one small brown egg in the hen house. It was Pepita\'s first egg ever. Big news!',
+    'Salma washed her hands and wrote the news on a paper. Then she ran to tell the family, one at a time.',
+    'Her uncle was on the telephone. Her little brothers were under the porch being lions, and Grandpa was asleep in his chair. One at a time would take all day.',
+    'So she stuck the paper on the kitchen door. The lions could not read yet, and Grandpa could not find his glasses. Nobody said a word.',
+    'Then Salma saw the old supper bell by the back steps. I need everybody in one place, said Salma, and I need my own voice!',
+    'Clang, clang! The whole family came running. Salma held up her paper and read it out loud. Pepita laid her first egg!',
+    'Everybody cheered at once, and Grandpa was the loudest. He had not needed his glasses.',
+    'Why read it out loud? Some people could not read. But when you read it out loud, a whole crowd can hear it at once.',
+  ],
+  audio: [
+    '[excited] Salma and her dad found one small brown egg in the hen house. It was Pepita\'s first egg ever. Big news!',
+    '[calmly] Salma washed her hands and wrote the news on a paper. Then she ran to tell the family, one at a time.',
+    '[amused] Her uncle was on the telephone. Her little brothers were under the porch being lions, and Grandpa was asleep in his chair. [glum] One at a time would take all day.',
+    '[calmly] So she stuck the paper on the kitchen door. The lions could not read yet, and Grandpa could not find his glasses. Nobody said a word.',
+    '[pause] [curious] Then Salma saw the old supper bell by the back steps. [in a quick, bright voice] I need everybody in one place, said Salma, and I need my own voice!',
+    '[a bell clanging] [excited] Clang, clang! The whole family came running. [proud] Salma held up her paper and read it out loud. Pepita laid her first egg!',
+    '[delighted] Everybody cheered at once, and Grandpa was the loudest. [warmly] He had not needed his glasses.',
+    '[slowly, warmly] Why read it out loud? Some people could not read. But when you read it out loud, a whole crowd can hear it at once.',
+  ],
+};
+// A line for Grandma's song (america-the-beautiful, pass QW, writer WQ4): a family makes a birthday song, a line each about home; a girl thinks a parking lot and a water tower are nothing to sing about and borrows the famous song's mountains, and her brother asks where they are; at the window she sees the tower turn pink and six blackbirds on a wire, and writes what she sees. Tara is a one-off of this story.
+STORIES['america-the-beautiful'] = {
+  about: 'a birthday song, a borrowed line about mountains, and what was outside the window all along',
+  more: [{ serial: 'S5711', after: 2, alt: 'Her brother looking out the window with one hand over his eyes, the girl holding her paper' }, { serial: 'S5712', after: 3, alt: 'A tall water tower turned pink by the setting sun, above a parking lot' }, { serial: 'S5713', after: 4, alt: 'Six blackbirds sitting along a wire, the girl pointing at them from the window' }, { serial: 'S5714', after: 6, alt: 'The family singing around a birthday cake, the grandma clapping and the girl beside her' }],
+  title: 'A line for Grandma\'s song', art: 'S5710', cast: [],
+  alt: 'A girl at a table with an empty sheet of paper, her aunt beside her with a guitar, making a song',
+  words: [
+    'Tara\'s aunt was making a song for Grandma\'s birthday. Everybody in the family had to bring one line about home. Tara had nothing.',
+    'The famous song has mountains and shining seas, said Tara. We have a parking lot and a water tower.',
+    'So she borrowed a line and wrote, purple mountains by our door. Her brother Wes looked out the window. Where? asked Wes.',
+    'Tara went to the window to show him, and there were no mountains at all. But the sun was going down, and the old water tower had turned as pink as a peach.',
+    'Six blackbirds sat along the wire like notes of music. I do not have to borrow, said Tara. I can look at my own place and say what I see!',
+    'She crossed out the mountains. Under them she wrote, pink tower, birds on the wire.',
+    'At the party, the whole family sang her line. Grandma asked to hear it again, and then one more time after that.',
+    'You can do what Katharine did! Look at a place, and say what you see.',
+  ],
+  audio: [
+    '[warmly] Tara\'s aunt was making a song for Grandma\'s birthday. Everybody in the family had to bring one line about home. [glum] Tara had nothing.',
+    '[in a soft, serious voice] The famous song has mountains and shining seas, said Tara. We have a parking lot and a water tower.',
+    '[calmly] So she borrowed a line and wrote, purple mountains by our door. Her brother Wes looked out the window. [in a teasing voice] Where? asked Wes.',
+    '[calmly] Tara went to the window to show him, and there were no mountains at all. [surprised] But the sun was going down, and the old water tower had turned as pink as a peach.',
+    '[pause] [curious] Six blackbirds sat along the wire like notes of music. [in a soft, serious voice] I do not have to borrow, said Tara. I can look at my own place and say what I see!',
+    '[calmly] She crossed out the mountains. Under them she wrote, pink tower, birds on the wire.',
+    '[delighted] At the party, the whole family sang her line. Grandma asked to hear it again, and then one more time after that.',
+    '[slowly, warmly] You can do what Katharine did! Look at a place, and say what you see.',
+  ],
+};
+// Hungry again (the-comanche, pass QW, writer WQ4): a boy builds a block camp beside his toy bison on a green rug; his little sister keeps walking the herd away to new grass, and a block house will not travel; he thinks of his lesson, that the Comanche moved when the bison moved, and makes the lesson's own little tipi of paper and three straws, a home that comes along. Roland is a one-off of this story.
+STORIES['the-comanche'] = {
+  about: 'a herd of toy bison that would not stay put, a house of blocks, and a home that could come along',
+  more: [{ serial: 'S5716', after: 1, alt: 'His little sister walking away with the toy bison in her arms, the boy looking after her' }, { serial: 'S5717', after: 2, alt: 'The block house falling off a tray in the hall, blocks all over the floor' }, { serial: 'S5718', after: 5, alt: 'The boy holding a little tipi made of paper and three straws' }, { serial: 'S5719', after: 6, alt: 'The little tipi standing under the table beside the toy bison, the boy and his sister on the floor' }],
+  title: 'Hungry again', art: 'S5715', cast: [],
+  alt: 'A boy building a tall house of wooden blocks on a green rug, four toy bison beside it',
+  words: [
+    'Roland set his toy bison on the green rug to eat the grass. Beside them he built a camp of wooden blocks, with one tall house.',
+    'The bison ate all the grass, said his little sister June. They are going to the kitchen! And she walked the whole herd away.',
+    'Roland wanted his camp near its herd. So he lifted the block house on a tray, and it fell to pieces in the hall.',
+    'He built it again by the kitchen door. Hungry again, said June, and off went the bison to the porch.',
+    'Roland looked at his pile of blocks and thought about his lesson. The Comanche moved when the bison moved, said Roland. I need a home that can come along!',
+    'He made a tipi out of paper and three straws. Then he rolled up the cover, picked up the poles, and walked to the porch.',
+    'Hungry again, said June, and she marched the herd under the table. Roland got there first, with his home under one arm.',
+    'So when the bison moved, the Comanche moved too! How can a home come along? Make it a tipi!',
+  ],
+  audio: [
+    '[cheerful] Roland set his toy bison on the green rug to eat the grass. Beside them he built a camp of wooden blocks, with one tall house.',
+    '[in a tiny, bossy voice] The bison ate all the grass, said his little sister June. They are going to the kitchen! [amused] And she walked the whole herd away.',
+    '[calmly] Roland wanted his camp near its herd. So he lifted the block house on a tray, and it fell to pieces in the hall.',
+    '[glum] He built it again by the kitchen door. [in a tiny, bossy voice] Hungry again, said June, and off went the bison to the porch.',
+    '[pause] [thoughtful] Roland looked at his pile of blocks and thought about his lesson. [in a quick, eager voice] The Comanche moved when the bison moved, said Roland. I need a home that can come along!',
+    '[calmly] He made a tipi out of paper and three straws. Then he rolled up the cover, picked up the poles, and walked to the porch.',
+    '[in a tiny, bossy voice] Hungry again, said June, and she marched the herd under the table. [delighted] Roland got there first, with his home under one arm.',
+    '[slowly, warmly] So when the bison moved, the Comanche moved too! How can a home come along? Make it a tipi!',
+  ],
+};
+// The dinosaur in the flower bed (the-bluebonnet-legend, pass QW, writer WQ4): a girl tells her little brother the legend at bedtime, and in the morning he is burying his blue dinosaur so that blue flowers will come; she says that is not how flowers grow, and he asks whether her story was a fib; she finds the lesson's two kinds, a legend nobody can check and a fact we can, and they plant seeds. Anselma is a one-off of this story.
+STORIES['the-bluebonnet-legend'] = {
+  about: 'a bedtime legend, a blue dinosaur buried up to its nose, and a packet of seeds',
+  more: [{ serial: 'S5721', after: 1, alt: 'The little brother with a spoon in the flower bed, a blue toy dinosaur buried up to its nose' }, { serial: 'S5722', after: 3, alt: 'The little brother with a shaking chin, the girl holding the muddy dinosaur' }, { serial: 'S5723', after: 5, alt: 'The girl, her brother and their grandma planting seeds in the flower bed, the blue dinosaur standing beside them' }, { serial: 'S5724', after: 6, alt: 'The flower bed full of bluebonnets in spring, the blue dinosaur in the middle and the brother pointing at it' }],
+  title: 'The dinosaur in the flower bed', art: 'S5720', cast: [],
+  alt: 'A girl sitting on a bed and telling a story with her hands, her little brother listening under his blanket',
+  words: [
+    'At bedtime, Anselma told her brother Tito the legend of the bluebonnet. He loved the doll with blue feathers best.',
+    'The next morning, she found Tito in the yard with a spoon. He was burying his blue dinosaur in the flower bed, up to its nose.',
+    'I am giving it up, said Tito, so blue flowers will come. Flowers do not grow that way, said Anselma. She dug it out.',
+    'Tito\'s chin began to shake. But you told me so, said Tito, and now you say it was a fib!',
+    'Anselma sat down in the dirt. It is no fib, said Anselma slowly. It is a legend, and nobody can check a legend. But here is a fact that we can check!',
+    'Grandma brought out a packet of bluebonnet seeds, and the three of them planted every one. The blue dinosaur stood guard.',
+    'In spring, the flower bed turned blue from end to end. My dinosaur did a good job, said Tito, and nobody argued.',
+    'The legend says so, and nobody can check it. Here is a fact we can check. A bluebonnet grows from a seed.',
+  ],
+  audio: [
+    '[warmly] At bedtime, Anselma told her brother Tito the legend of the bluebonnet. He loved the doll with blue feathers best.',
+    '[surprised] The next morning, she found Tito in the yard with a spoon. He was burying his blue dinosaur in the flower bed, up to its nose.',
+    '[in a small, sure voice] I am giving it up, said Tito, so blue flowers will come. [in a firm, kind voice] Flowers do not grow that way, said Anselma. [calmly] She dug it out.',
+    '[sadly] Tito\'s chin began to shake. [in a small, sure voice] But you told me so, said Tito, and now you say it was a fib!',
+    '[pause] [thoughtful] Anselma sat down in the dirt. [in a firm, kind voice] It is no fib, said Anselma slowly. It is a legend, and nobody can check a legend. But here is a fact that we can check!',
+    '[calmly] Grandma brought out a packet of bluebonnet seeds, and the three of them planted every one. The blue dinosaur stood guard.',
+    '[delighted] In spring, the flower bed turned blue from end to end. [in a small, sure voice] My dinosaur did a good job, said Tito, and nobody argued.',
+    '[slowly, warmly] The legend says so, and nobody can check it. Here is a fact we can check. A bluebonnet grows from a seed.',
+  ],
+};
+// A side for the taco (life-at-a-mission, pass QW, writer WQ4): a girl of today sorts her supper into two sides of her plate, food that grew in the Americas first and food that came on ships from Spain; her taco is corn and beef and will not take a side, and pulling it apart only makes a mess; she finds that it is from both, a blend. Rhea is a one-off of this story.
+STORIES['life-at-a-mission'] = {
+  about: 'a supper sorted into two sides of a plate, and a taco that would not pick one',
+  more: [{ serial: 'S5726', after: 1, alt: 'The plate with corn, beans and squash on its left side and bread on its right, the grandpa pointing' }, { serial: 'S5727', after: 3, alt: 'The girl pulling a taco apart, beef sliding down her wrist and the tortilla torn' }, { serial: 'S5728', after: 4, alt: 'The girl holding the torn taco over the middle of her plate' }, { serial: 'S5729', after: 6, alt: 'The plate with a big heap of food in its middle, the girl and her grandpa smiling over it' }],
+  title: 'A side for the taco', art: 'S5725', cast: [],
+  alt: 'A girl at the supper table drawing a line down the middle of her plate with her fork',
+  words: [
+    'At supper, Rhea made up a sorting game. Food from the Americas went left. Food that came on ships from Spain went on the right of her plate.',
+    'Corn, beans and squash grew here first, said Grandpa Joe, so they went left. Wheat and cows came on the ships, and the bread went right.',
+    'Then Rhea picked up her taco. The tortilla was corn, so that part had to go left. The meat inside was beef, so it went right.',
+    'She tried to pull the two apart, and beef slid down her wrist. The tortilla tore. The taco did not want a side.',
+    'Rhea held the torn taco over the very middle of her plate. It does not go on a side, said Rhea. It is from both. It is a blend!',
+    'Grandpa Joe laughed so hard that he put down his fork.',
+    'Rhea made a new spot in the middle for blends. By the end of supper, it was the fullest part of the plate.',
+    'Corn and beef in one pot make a blended stew, from both! When two ways mix like that, it is called blending.',
+  ],
+  audio: [
+    '[cheerful] At supper, Rhea made up a sorting game. Food from the Americas went left. Food that came on ships from Spain went on the right of her plate.',
+    '[in a slow, deep voice] Corn, beans and squash grew here first, said Grandpa Joe, so they went left. Wheat and cows came on the ships, and the bread went right.',
+    '[curious] Then Rhea picked up her taco. The tortilla was corn, so that part had to go left. The meat inside was beef, so it went right.',
+    '[amused] She tried to pull the two apart, and beef slid down her wrist. The tortilla tore. The taco did not want a side.',
+    '[pause] [thoughtful] Rhea held the torn taco over the very middle of her plate. [in a clear, quick voice] It does not go on a side, said Rhea. It is from both. It is a blend!',
+    '[warmly] Grandpa Joe laughed so hard that he put down his fork.',
+    '[delighted] Rhea made a new spot in the middle for blends. By the end of supper, it was the fullest part of the plate.',
+    '[slowly, warmly] Corn and beef in one pot make a blended stew, from both! When two ways mix like that, it is called blending.',
+  ],
+};
+// Grandpa's depot (a-mission-becomes-the-alamo, pass QW, writer WQ4): a grandpa says they are going to the depot, and walks a girl who loves trains to the town library; nobody will tell her where the depot is; she finds a small window with brass bars, a long bench, a clock as big as a wagon wheel and two old rails in the grass: the place had another job first, and its old name stayed. Apolline is a one-off of this story.
+STORIES['a-mission-becomes-the-alamo'] = {
+  about: 'a trip to the depot that ended at the library, and the clues a girl found there',
+  more: [{ serial: 'S5731', after: 1, alt: 'The girl standing among library shelves with her hands on her hips, her grandpa smiling' }, { serial: 'S5732', after: 3, alt: 'A small window with brass bars in a wooden wall, a long bench under a big round clock' }, { serial: 'S5733', after: 4, alt: 'The girl at a back window pointing out at two old rails in the grass' }, { serial: 'S5734', after: 6, alt: 'The girl pushing a book through the brass bars of the small window, her grandpa watching' }],
+  title: 'Grandpa\'s depot', art: 'S5730', cast: [],
+  alt: 'A girl and her grandpa walking down a street hand in hand, a toy train under her arm',
+  words: [
+    'On Saturday, Grandpa said they were going down to the depot. Apolline knew that a depot was a train station, and she loved trains.',
+    'But Grandpa walked her straight to the town library, and there were no trains anywhere. This is not a depot, said Apolline. It is the library!',
+    'Grandpa only winked. So Apolline asked the woman at the desk where the depot was. The woman winked too and went on stamping books.',
+    'Apolline looked around for herself. The books came back through a small window with brass bars. One long bench ran down the wall, and the clock was as big as a wagon wheel.',
+    'Outside the back window, two old rails lay shining in the grass. Trains stopped here once! said Apolline. It was a depot first, and the name stayed on.',
+    'Grandpa nodded. He had bought his first ticket at that little window when he was seven.',
+    'Apolline pushed her books through the brass bars, one by one. She pretended that each one was a ticket to somewhere far away.',
+    'One place can have many jobs. A name can tell a story.',
+  ],
+  audio: [
+    '[cheerful] On Saturday, Grandpa said they were going down to the depot. Apolline knew that a depot was a train station, and she loved trains.',
+    '[puzzled] But Grandpa walked her straight to the town library, and there were no trains anywhere. [in a high, quick voice] This is not a depot, said Apolline. It is the library!',
+    '[calmly] Grandpa only winked. So Apolline asked the woman at the desk where the depot was. [amused] The woman winked too and went on stamping books.',
+    '[curious] Apolline looked around for herself. The books came back through a small window with brass bars. One long bench ran down the wall, and the clock was as big as a wagon wheel.',
+    '[pause] [surprised] Outside the back window, two old rails lay shining in the grass. [in a high, quick voice] Trains stopped here once! said Apolline. It was a depot first, and the name stayed on.',
+    '[warmly] Grandpa nodded. He had bought his first ticket at that little window when he was seven.',
+    '[delighted] Apolline pushed her books through the brass bars, one by one. She pretended that each one was a ticket to somewhere far away.',
+    '[slowly, warmly] One place can have many jobs. A name can tell a story.',
+  ],
+};
+// Three cookies (stephen-f-austin, pass QW, writer WQ4): a girl new on the street asks a neighbor who speaks Spanish for her ball, and gets a cookie; she asks again louder and slower, and gets two; she finds that a harder push is not another way, learns two words from her dad, and asks a third time in the neighbor's own words. Svea is a one-off of this story.
+STORIES['stephen-f-austin'] = {
+  about: 'a red ball under a gate, a neighbor who answered with cookies, and a third way to ask',
+  more: [{ serial: 'S5736', after: 1, alt: 'The neighbor smiling and handing a cookie over the gate to the girl' }, { serial: 'S5737', after: 2, alt: 'The girl pointing at the ball with both hands, the neighbor holding out two cookies' }, { serial: 'S5738', after: 4, alt: 'The girl in bed at night saying words to her pillow, her dad at the door' }, { serial: 'S5739', after: 5, alt: 'The neighbor clapping her hands at the open gate, the girl smiling up at her' }],
+  title: 'Three cookies', art: 'S5735', cast: [],
+  alt: 'A red ball lying beside rose bushes behind a garden gate, a girl looking at it through the bars',
+  words: [
+    'Svea was new on the street. On Monday her red ball rolled under Mrs. Luna\'s gate and stopped beside the roses.',
+    'May I please get my ball? asked Svea. Mrs. Luna smiled, answered in Spanish, and handed Svea a cookie over the gate.',
+    'A cookie was nice, but it was not a ball. So Svea asked again, louder and slower, pointing with both hands. This time she got two cookies.',
+    'Svea ate them on the front step and thought it over. Louder is not working, said Svea to herself. She hears me fine. I need her words, not mine!',
+    'That night, her dad taught her to say ball and please in Spanish. Svea said them to her pillow until she fell asleep.',
+    'On Tuesday, she asked a third time, in Mrs. Luna\'s own words. Mrs. Luna clapped. Then she opened the gate wide.',
+    'Svea got her ball back at last. She got a third cookie too, and this one came with a hug.',
+    'Stephen F. Austin had to ask the leaders of Mexico. The leaders spoke Spanish. So what did he do? He learned Spanish!',
+  ],
+  audio: [
+    '[cheerful] Svea was new on the street. On Monday her red ball rolled under Mrs. Luna\'s gate and stopped beside the roses.',
+    '[in a clear, careful voice] May I please get my ball? asked Svea. [warmly] Mrs. Luna smiled, answered in Spanish, and handed Svea a cookie over the gate.',
+    '[amused] A cookie was nice, but it was not a ball. So Svea asked again, louder and slower, pointing with both hands. This time she got two cookies.',
+    '[pause] [thoughtful] Svea ate them on the front step and thought it over. [in a clear, careful voice] Louder is not working, said Svea to herself. She hears me fine. I need her words, not mine!',
+    '[calmly] That night, her dad taught her to say ball and please in Spanish. Svea said them to her pillow until she fell asleep.',
+    '[proud] On Tuesday, she asked a third time, in Mrs. Luna\'s own words. [delighted] Mrs. Luna clapped. Then she opened the gate wide.',
+    '[warmly] Svea got her ball back at last. She got a third cookie too, and this one came with a hug.',
+    '[slowly, warmly] Stephen F. Austin had to ask the leaders of Mexico. The leaders spoke Spanish. So what did he do? He learned Spanish!',
+  ],
+};
+// Front door only (texas-says-it-is-free, pass QW, writer WQ4): a bird nests in the wreath on the back door, and only one girl has seen it; her sign says front door only and her brother asks, says who; a second sign with her name on it gets, you are not the boss; she finds that her sign says what she wants and never why, and adds the reason. Bernadette is a one-off of this story.
+STORIES['texas-says-it-is-free'] = {
+  about: 'a nest in a wreath, a back door that kept banging, and a sign that was missing one line',
+  more: [{ serial: 'S5741', after: 1, alt: 'The girl taping a sign beside the back door, the bird flying up from the wreath' }, { serial: 'S5742', after: 2, alt: 'Her brother pushing through the back door, the dad behind him walking backward with bags of groceries' }, { serial: 'S5743', after: 4, alt: 'The girl sitting on the step with her chin in her hands, watching the bird fly back to its nest' }, { serial: 'S5744', after: 6, alt: 'The brother tiptoeing around the corner of the house, the bird sitting safe in the wreath on the back door' }],
+  title: 'Front door only', art: 'S5740', cast: [],
+  alt: 'A girl looking up at a small brown bird in a nest in the wreath on the back door',
+  words: [
+    'A little brown bird built a nest in the wreath on the back door. Only Bernadette had seen it.',
+    'Every time the door banged, the bird flew off in a fright. So Bernadette taped up a sign. Front door only, it said.',
+    'Says who? asked her brother Max, and he banged right through. Dad thought it was a game and came in backward with the groceries.',
+    'So she made a second sign. Front door only, it said, and I mean it, signed Bernadette. You are not the boss, said Max. Bang!',
+    'Bernadette watched the little bird flutter back to its nest. They do not know what I know, said Bernadette. My sign says what I want, and it never says why!',
+    'She wrote one more line. Because a bird has a nest in the wreath.',
+    'After that, nobody touched the back door for three whole weeks. Max walked the long way around, and Dad even whispered when he passed it.',
+    'A good declaration says what you want, and it says why. If you say why, other people can understand you.',
+  ],
+  audio: [
+    '[cheerful] A little brown bird built a nest in the wreath on the back door. Only Bernadette had seen it.',
+    '[calmly] Every time the door banged, the bird flew off in a fright. So Bernadette taped up a sign. Front door only, it said.',
+    '[in a loud, lazy voice] Says who? asked her brother Max, and he banged right through. [calmly] Dad thought it was a game and came in backward with the groceries.',
+    '[amused] So she made a second sign. Front door only, it said, and I mean it, signed Bernadette. [in a loud, lazy voice] You are not the boss, said Max. [a door banging] Bang!',
+    '[pause] [thoughtful] Bernadette watched the little bird flutter back to its nest. [in a quiet, steady voice] They do not know what I know, said Bernadette. My sign says what I want, and it never says why!',
+    '[calmly] She wrote one more line. Because a bird has a nest in the wreath.',
+    '[delighted] After that, nobody touched the back door for three whole weeks. Max walked the long way around, and Dad even whispered when he passed it.',
+    '[slowly, warmly] A good declaration says what you want, and it says why. If you say why, other people can understand you.',
+  ],
+};
+// Stuck in the sweater (travis-at-the-alamo, pass QW, writer WQ4): a girl who does everything by herself gets stuck inside her sweater, arms straight up; wiggling harder only tightens it, and asking feels like giving up; she finds that asking is not giving up, and calls where she is, what is wrong and what she needs; the next day her brother sends the same kind of message from the porch. Safiya is a one-off of this story.
+STORIES['travis-at-the-alamo'] = {
+  about: 'a girl who never asked for help, a sweater that would not let go, and a message with three parts',
+  more: [{ serial: 'S5746', after: 1, alt: 'The girl with her head inside a dark blue sweater and both arms stuck straight up' }, { serial: 'S5747', after: 2, alt: 'The girl in the stuck sweater bumping into a laundry basket' }, { serial: 'S5748', after: 5, alt: 'Her big brother pulling the sweater up, the girl\'s head popping out with her braids standing up' }, { serial: 'S5749', after: 6, alt: 'The big brother sitting on the porch with one foot stuck in a boot, the girl running toward him' }],
+  title: 'Stuck in the sweater', art: 'S5745', cast: [],
+  alt: 'A girl tying her own shoe on her bedroom floor, her tongue between her teeth',
+  words: [
+    'Safiya did everything by herself. She tied her own shoes and never asked for help.',
+    'One cold morning, she pulled on the sweater Grandma had knitted. Her head went in. It would not come out, and her arms stuck straight up like two chimneys.',
+    'She wiggled, and she hopped, and she bumped right into the laundry basket. The sweater held on. Asking for help felt like giving up.',
+    'Safiya stood still inside the dark blue wool. Asking is not giving up, said Safiya, and I know just what to tell them!',
+    'I am upstairs in my room! called Safiya. I am stuck in my sweater, and I need somebody to pull!',
+    'Her big brother Idris ran up the stairs. He pulled once, and out popped Safiya, with braids like a dandelion.',
+    'The next day, a shout came from outside. I am on the back porch! called Idris. My foot is stuck in my boot, and I need a pull! Safiya came running.',
+    'A good message for help tells where you are, what is wrong and what you need. Asking for help is not giving up. It can be very brave.',
+  ],
+  audio: [
+    '[proudly] Safiya did everything by herself. She tied her own shoes and never asked for help.',
+    '[amused] One cold morning, she pulled on the sweater Grandma had knitted. Her head went in. It would not come out, and her arms stuck straight up like two chimneys.',
+    '[calmly] She wiggled, and she hopped, and she bumped right into the laundry basket. The sweater held on. [glum] Asking for help felt like giving up.',
+    '[pause] [thoughtful] Safiya stood still inside the dark blue wool. [in a small, muffled voice] Asking is not giving up, said Safiya, and I know just what to tell them!',
+    '[in a small, muffled voice] I am upstairs in my room! called Safiya. I am stuck in my sweater, and I need somebody to pull!',
+    '[footsteps running up stairs] [calmly] Her big brother Idris ran up the stairs. He pulled once, and out popped Safiya, with braids like a dandelion.',
+    '[delighted] The next day, a shout came from outside. [in a loud, cheerful voice] I am on the back porch! called Idris. My foot is stuck in my boot, and I need a pull! [warmly] Safiya came running.',
+    '[slowly, warmly] A good message for help tells where you are, what is wrong and what you need. Asking for help is not giving up. It can be very brave.',
+  ],
+};
+// End of pass QW (writer WQ4), stories.
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -20014,7 +20339,7 @@ STORIES["leaders-near-and-far"].audio = ["[curious] Kai heard about a mayor, a g
 STORIES["goods-and-services"].audio = ["[a busy street] Mia bought a hat and got a haircut on the same street. Both cost money and both came from a shop. Only one of them went home in a bag.", "[puzzled] The haircut was not a thing she could hold, so what had she paid for?", "The hat was a good, a thing you can buy, put on, take off and keep. [a bag rustling] Goods go in bags.", "The haircut was a service, work someone did for her. [scissors snipping] Snip, snip. She could not put it in a bag, but she had it.", "[warm] Both were paid for with money, and money comes from work. Mom worked at the bakery, and that paid for the hat and the haircut.", "[pleased] Mia looked down the street. The toy shop sold goods and the car wash sold a service. She could tell them apart now.", "[slowly, warmly] Goods are things. Services are work done for you."];
 STORIES["maps-of-my-world"].audio = ["[puzzled] Sam had a map of his yard, and it said north at the top. He turned it every way, and he still could not tell which way was which.", "[patient] The map needed one true direction to start from, and Dad said to wait for the sun.", "[morning birds] The sun rose over the fence, so that way was east. Sam faced the sun and turned the map until its east side pointed at the fence.", "[slowly, turning] Now north was on his left, where the tree stood. South was on his right, by the door. West was behind him. Four directions, like a cross laid over the yard.", "[proud] Sam drew the cross on the map, north, south, east and west. Now he would never have to wait for the sun again.", "He walked the yard, north to the tree, east to the fence and south to the door. Then west, back toward the house. [satisfied] The map matched the world.", "[slowly, warmly] North, south, east, west. The sun rises in the east."];
 STORIES["signs-around-town"].audio = ["[cars braking at a stop sign] Rosa watched a red sign with eight sides, and every car that came to it stopped. Nobody told the drivers to. [curious] How did they all know?", "[explaining] The sign told them, all of them at once, and that is what signs do.", "[steady] A stop sign says stop, in red, with eight sides. A green sign says the street's name, like Oak Street, that way.", "[careful] A yellow sign says to slow down, because something is ahead. This one had children on it, so a school was ahead.", "[confident] Rosa read the signs all the way home, stop, Oak Street and school. She knew what each one meant.", "Then she made a sign for her room, red with eight sides, and it said stop. Her brother stopped at the door. [triumphant, giggling] It worked.", "[slowly, warmly] Signs tell everyone the same thing at once."];
-STORIES["symbols-of-our-country"].audio = ["[curious] Leo saw a picture of a bell with a big crack in it. Why keep a broken bell? His teacher said it was famous.", "[puzzled] Famous for what? A crack is a crack, and Leo did not get it.", "[gently] The Liberty Bell has the word Liberty on it, and liberty means freedom. A crack grew in it long ago, and they kept the bell anyway.", "[harbor waves, gulls] The Statue of Liberty holds up a torch to welcome people. She stands in the harbor, green and tall.", "[respectful] The Alamo is an old mission in Texas where Texans fought, and people remember what happened there. And the flag stands for the whole country.", "[proud] Each one stands for something bigger than itself. Leo drew all four, the bell, the torch, the mission and the flag.", "[slowly, warmly] The bell, the statue, the Alamo and the flag stand for us."];
+STORIES["symbols-of-our-country"].audio = ["[curious] Leo saw a picture of a bell with a big crack in it. Why keep a broken bell? His teacher said it was famous.", "[puzzled] Famous for what? A crack is a crack, and Leo did not get it.", "[gently] The Liberty Bell has the word Liberty on it, and liberty means freedom. A crack grew in it long ago, and they kept the bell anyway.", "[harbor waves, gulls] The Statue of Liberty holds up a torch. She stands in the harbor, green and tall, and she stands for freedom too.", "[respectful] The bald eagle is our national bird, and it is on our country's seal. It stands for our country, strong and free.", "[proud] Each one stands for something bigger than itself. Leo drew all three, the bell, the statue and the eagle.", "[slowly, warmly] The bell, the statue and the eagle are all symbols of freedom and independence."];
 STORIES["sort-by-looks"].audio = ["[playful] Theo's toy box was a jumble. Blocks, a red ball, a teddy bear and three socks were all mixed up. [warmly] Dad said, Let's sort it out.", "Theo made a red pile and a blue pile. The red ball and the red sock went together, and the blue block with the blue sock. [pleased] Sorting by color was easy.", "Then Dad held up a brown block and the brown teddy bear. [curious] Where do these two go? he asked. [puzzled] Theo frowned. The same color, but they did not feel the same at all.", "[a wooden knock] He squeezed the block. It was hard, and it was made of wood. He squeezed the bear. [softly] It was soft, and it was made of cloth.", "[bright] So Theo sorted a new way. Hard things went in the box, and soft things went on the shelf. Now the bear and the block were apart, and both fit.", "[laughing] Dad laughed. The same toys, two ways to sort them, he said. Theo liked that. Tomorrow he might sort by shape, with the round ball all by itself.", "[slowly, warmly] Look at a thing and touch it. Its shape, color, feel and material tell you where it goes."];
 STORIES["magnets-k"].audio = ["[a jar clattering to the floor] Nora bumped the table, and the jar fell off. Paper clips went all over the rug, under the chair and under the couch. [sighs] Picking them up one by one would take all day.", "Grandpa came in with a red horseshoe magnet. [kindly] Try this, he said, but a magnet never goes in your mouth.", "Nora held the magnet near the rug. [small metal clicks] Click, click, click. [amazed] The paper clips jumped up and stuck to it before it even touched them.", "Three buttons were on the rug too, but they did not jump. [puzzled] Why not? asked Nora. A magnet pulls iron and steel, said Grandpa. A paper clip is made of steel, and these buttons are not.", "Then Grandpa gave her a second magnet. Nora put the two ends together, and snap, they pulled tight. [surprised] She turned one around, and now they pushed apart. She could feel the push in her hands.", "The jar went back on the shelf, full again. The magnet went on the fridge, holding up Nora's drawing. [warmly] The fridge door is steel too, said Grandpa, and a magnet pulls right through the paper.", "[slowly, warmly] A magnet pulls things made of iron or steel. Magnets can pull, and they can push."];
 STORIES["light-and-shadows"].audio = ["[softly] Omar woke up in the night. It was so dark that he could not see his own hand. Then a little light came in from the hall.", "Now he could see shapes, but no colors. His red rug looked gray. [a little scared] And on the wall was a big dark shape with two long arms.", "Omar pulled the blanket up. [calling out] Mom! he called. [a light switch clicking on] Mom came in and turned on the lamp. [relieved] The room was bright, and the rug was red again.", "The dark shape was still there, but now Omar could see what made it. It was his coat on its hook. The hall light had hit the coat, and the coat had blocked it. The dark shape was its shadow.", "Mom held her hand up in front of the lamp. A hand shadow sat on the wall. [playful] She bent two fingers, and the hand turned into a bunny with tall ears. [laughing] Omar laughed and made a dog.", "[quietly] Then Mom turned off both lights, and the shadows went too. No light, no shadows, and no colors either. [sleepy] Omar closed his eyes and slept.", "[slowly, warmly] You see things only when there is light. Where something blocks the light, there is a shadow."];

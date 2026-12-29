@@ -12,7 +12,7 @@ const text = (m) => { const ex = m.lesson.example || {}; return [...m.lesson.par
 // Since pass PP (engineer PB1) a thing that makes music or a row of claps, taps, shakes and a wait (music:drum, music:row.ccwc) is one too. Since pass PP (engineer PB2) a music, or
 // somebody moving to it (dance:fast.drum), is one too.
 // Since pass PP (engineer PC2) a person in a move, a move of a job, what happened or a row of moves (doit:mom.up, doit:row.throw.123) is one too.
-const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all']);
+const STOP = new Set(['yes', 'no', 'true', 'false', 'same', 'different', 'more', 'fewer', 'less', 'bigger', 'smaller', 'both', 'neither', 'none', 'all', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']);   // since pass QW a number written as a word (six more votes) is a number, as 6 is
 // Since pass PP (engineer PC3) a food, a body or a lunch (fuel:rice) is a picture too.
 // Since pass PP (engineer PC4) a hand and what it does, a step that keeps us clean or a moment of the day (handy:pinch) is a picture too.
 // Since pass PP (engineer PC5) a slide, a swing, a place in a school or what a child does there (safely:busy) is a picture too.

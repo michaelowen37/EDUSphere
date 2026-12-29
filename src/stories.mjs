@@ -21412,7 +21412,7 @@ export const COLOR_PAGES = {
   'what-food-gives-you': ['D658', 'A girl at a picnic table with an open lunch box, a carrot, an orange, a bowl of beans and a cup of milk in front of her, a cat under the bench and a tree with apples behind her'],
   'how-much-how-sweet': ['D659', 'A girl and her dad in a kitchen reading the back of a jar together, a bowl of apples, a tennis ball, a deck of cards face down and a plate on the table, and a cat on a chair'],
   'warm-up-cool-down': ['D660', 'Children getting ready for a race in a park, one boy marching in place, one girl rolling her wheelchair, one child stretching, with a water bottle on the grass, a tree and a small dog watching'],
-  'teasing-or-bullying': ['D665', 'A boy and a girl telling jokes on a park bench, both laughing, a squirrel with an acorn beside them, a big leafy tree, a slide, flower beds and a kite in the sky'],
+  'teasing-or-bullying': ['D665', 'A boy and a girl telling jokes on a park bench, both laughing, a squirrel with an acorn beside them, a big leafy tree, a picnic basket, flower beds and a kite in the sky'],
   'stay-back-and-tell': ['D666', 'A boy and his aunt in rain boots standing on a dry hill and looking down at a playground with a big pond of rain water around the slide, clouds, a rainbow, birds on a fence and wet trees'],
   'which-medicine': ['D667', 'A pharmacist behind a counter handing a small paper bag to a mom with a boy beside her, shelves of boxes and jars, a plant on the counter and a cat looking in at the window'],
   'is-it-an-ad': ['D668', 'A girl and her dad in a store aisle looking at the back of a cereal box together, a smiling bear on another box, shelves of jars and boxes, and a cart with carrots, apples and bread'],

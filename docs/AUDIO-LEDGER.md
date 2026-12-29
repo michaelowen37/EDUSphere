@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35774 clips, 4,117,713 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35774 clips, 4,117,746 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31215 | 3,101,660 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31215 | 3,101,693 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 31468 | 3,133,360 |
+| Pre-K to grade 2 | 31468 | 3,133,393 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -2319,7 +2319,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3809-3: [a small tile clicking into place] Theo tried one triangle in the gap. It filled half, with a slanted edge across the middle. [worried] The floor could not have a hole.
 - S3809-4: His grandpa looked over the top of his newspaper. [warmly] What have you got left? he asked. [glum] Only more triangles, said Theo.
 - S3809-5: [pause] [curious] So Theo picked up a second triangle and turned it until the two long sides touched. [a tile clicking into place] The pieces met along a seam, and the gap was gone. [delighted] Two triangles made a square!
-- S3809-6: There was one more gap, a long rectangle. Theo joined two squares side by side, and it fit. [playful] Then he made a hexagon from six triangles, just for fun.
+- S3809-6: There was one more gap, a long rectangle. Theo made two more squares from triangles and set them side by side, and they fit. [playful] Then he made a hexagon from six triangles, just for fun.
 - S3809-7: [slowly, warmly] Join shapes to make new shapes. The same shape can be made more than one way.
 
 ### The Unfair Sandwich (S3814, halves-and-fourths)

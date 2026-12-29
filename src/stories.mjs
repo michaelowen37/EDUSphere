@@ -19117,6 +19117,7 @@ export const COLOR_PAGES = {
   'before-and-after': ['D590', 'A long string stretched between two trees with four pictures pinned on it in a row, a candle, an oil lamp, a wagon and a car, and a dog and two birds looking up'],
   'when-we-disagree': ['D588', 'Two children sitting on a park bench on two sides of a big stone snail, one pointing at its shell and one pointing at its head, with pigeons, flowers and a tree full of apples around them'],
   'goods-and-services': ['D133', 'A town sidewalk with a hat shop window full of hats and a barber shop with a striped pole, a barber cutting a boy\'s hair inside, shoppers walking by'],
+  'farmers-ranchers-shoppers': ['D591', 'A farm with rows of corn on one side and a cow and two sheep behind a fence on the other, a small truck on the road between them and a store with a round window at the end of the road'],
   'maps-of-my-world': ['D134', 'A backyard map seen from above showing the house roof, a patio table, a sandbox, garden rows, a tree, a swing set and a doghouse, with a plain four-point compass rose in the corner'],
   'signs-around-town': ['D135', 'A town corner with an eight-sided stop sign, a car stopped in front of it, a crossing guard helping children across, a traffic light, a school and trees'],
   'symbols-of-our-country': ['D136', 'The Liberty Bell with its crack on one side and the Statue of Liberty holding up her torch on the other, a bald eagle flying above, trees and clouds'],

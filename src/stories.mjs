@@ -19682,6 +19682,9 @@ export const COLOR_PAGES = {
   'give-the-steps': ['D572', 'Two children back to back on a patterned rug, each drawing on a big sheet of paper, with a jar of crayons between them, a basket of blocks, a sleeping cat and a round window'],
   'add-to-the-talk': ['D573', 'Four children on a round rug passing a big ball of yarn from one to the next, the yarn making a zigzag between their hands, with a potted plant, a shelf of toys and a window with clouds'],
   'meet-and-tell': ['D574', 'Three children by a gate, the one in the middle holding out a hand toward each of the other two, a dog with a spotted ear beside them, with sunflowers, a picket fence and a kite high in the sky'],
+  'how-animals-grow': ['D583', 'A hen beside a straw nest with three eggs, a chick with a bit of shell on its head, and a barn door open on a sunny yard'],
+  'like-their-parents': ['D584', 'A zebra and her foal standing side by side in tall grass, both with bold stripes, a wide tree and two birds behind them'],
+  'how-parents-help': ['D615', 'A mother duck leading four ducklings along a pond, with lily pads, reeds, a frog on a log and a nest high in a tree'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

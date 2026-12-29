@@ -46995,8 +46995,9 @@ for (const cfg of [
   const off = Object.keys(NEVER).flatMap((id) => { const all = said(id); return NEVER[id].flatMap(([re]) => all.filter((t) => re.test(t)).map((t) => `${id}: ${t}`)); }); const deaf = Object.values(NEVER).flat().filter(([re, t]) => !re.test(t));
   ok('GFX1: ten lessons say nothing the readers found loose or untrue (each old line planted)', off.length === 0 && deaf.length === 0, say([...off, ...deaf.map(([re]) => `deaf ${re}`)]));
   const wheels = (n) => /two wheels/.test(n); ok('GFX1: no side view of wheels is counted, since a tricycle has three (two wheels, planted)', ['truck', 'wagon', 'tricycle'].every((t) => L.LOOK_NAMES[`part~${t}-wheels`] && !wheels(L.LOOK_NAMES[`part~${t}-wheels`])) && wheels('two wheels'));
-  const size = L.getModule('high-and-low').lesson.script.find((l) => /little drum, and Ondine/.test(l.say)); const both = (l) => { const t = JSON.stringify(l.show); return /size\.drum\.1/.test(t) && /snd\.whistle/.test(t); };
-  ok('GFX1: the little drum of high-and-low is drawn little, beside a whistle (the big drum planted)', both(size) && !both({ show: { kind: 'studio', show: 'snd.drum+snd.whistle' } }) && [size.show.a, size.show.b].every((x) => L.qtsaOf(`studio:${x.show}`)));
+  const size = L.getModule('high-and-low').lesson.script.find((l) => /little drum, and Ondine/.test(l.say)); // The screen read draws it with its own size beside the whistle's, so little is read from the two sizes (pass QW, the cold sample).
+  const both = (l) => { const { a, b } = l.show; return Boolean(a && b) && a.show === 'snd.drum' && b.show === 'snd.whistle' && a.size * 2 < b.size; };
+  ok('GFX1: the little drum of high-and-low is drawn little, beside a whistle (the big drum planted)', both(size) && !both({ show: { kind: 'studio', show: 'snd.drum+snd.whistle' } }) && !both({ show: { ...size.show, a: { ...size.show.a, size: size.show.b.size } } }) && [size.show.a, size.show.b].every((x) => L.qtsaOf(`studio:${x.show}`)));
 })(); }
 // What a fresh reader found in the same lessons (pass QW, RDX1). In plain terms: a choice's own grammar must not point at the answer, a thing must have the body its
 // riddle gives it, and a line must not say more than is so. Each old wording is planted beside its check.

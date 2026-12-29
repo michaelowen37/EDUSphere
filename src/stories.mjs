@@ -18886,7 +18886,7 @@ export const COURSE_GOALS = {
   'adding-1': 'Adding and subtracting to twenty by counting on, making ten and using facts you know, what the equal sign means, finding a hidden number, and telling a story with a number sentence',
   'shapes-1': 'Flat and solid shapes, halves and fourths, measuring length, telling time, and reading tally charts and graphs',
   'reading-1': 'Reading whole words and whole sentences, and telling what happened',
-  'science-1': 'Finding out what things are made of, how pushes and sounds work, and the patterns in the sky, the weather, soil, water and animals',
+  'science-1': 'Finding out what things are made of, how pushes and sounds work, the patterns in the sky, the weather, soil, water and animals, and how living things need each other',
   'civics-1': 'Knowing the leaders, the signs and the maps of a community, and how people trade',
   'history-1': 'Knowing the stories of Texas and America, what our symbols stand for, and what the Texas flag and a song about our land say',
   'music-1': 'Hearing the beat and the rhythm, fast and slow, high and low, and loud and soft',
@@ -19755,6 +19755,10 @@ export const COLOR_PAGES = {
   'how-animals-grow': ['D583', 'A hen beside a straw nest with three eggs, a chick with a bit of shell on its head, and a barn door open on a sunny yard'],
   'like-their-parents': ['D584', 'A zebra and her foal standing side by side in tall grass, both with bold stripes, a wide tree and two birds behind them'],
   'how-parents-help': ['D616', 'A mother duck leading four ducklings along a pond, with lily pads, reeds, a frog on a log and a nest high in a tree'],
+  'who-uses-the-earth': ['D585', 'A sea otter floating on its back in the waves with a flat rock on its belly and a clam in its paws, sea plants floating around it, a bird above and rocks along the shore'],
+  'save-the-water': ['D586', 'A pond with two ducks, reeds and lily pads, a grassy bank with a picnic blanket and basket, and a trash can with its lid shut beside the path'],
+  'inside-a-terrarium': ['D639', 'A glass tank with a lid on a table by a window, with ferns, soft moss, a big rock and a snail on a leaf inside it, and drops of water on the glass'],
+  'who-eats-what': ['D640', 'A bluebird on a fence post looking out over tall grass and wild flowers, a grasshopper on a long blade of grass, and a big smiling sun above the hills'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -1122,7 +1122,7 @@ export const COURSES = [
     audience: 'Grade 1',
     readAloud: true,
     linear: false,   // a lesson waits only for what its own requires names (pass QW)
-    modules: [...GRADE1_SCIENCE_MODULES(), ...GRADE1_PUSH_MODULES(), ...GRADE1_LAND_MODULES()],
+    modules: [...GRADE1_SCIENCE_MODULES(), ...GRADE1_PUSH_MODULES(), ...GRADE1_LAND_MODULES(), ...GRADE1_TOGETHER_MODULES()],
   },
   {
     id: 'civics-k',
@@ -15091,6 +15091,181 @@ function GRADE1_LAND_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS (19 TAC §112.3, Adopted 2021) 1.10C (compare the properties of puddles, ponds, streams, rivers, lakes, and oceans, including color, clarity, size, shape, and whether it is freshwater or saltwater).'],
     generators: ['qwd-water-which', 'qwd-water-size', 'qwd-water-salt', 'qwd-water-look', 'qwd-water-leaf'],
+  },
+]; }
+
+// Grade 1's living and not living, together (pass QW, engineer XF; Texas 1.11A to 1.11C, 1.12B and 1.12C). In plain terms: four lessons on how living things use
+// what is not alive, and each other. Kindergarten asked what an animal needs and what rocks, soil and water are; these ask who shares them, why fresh water is
+// worth saving, what a little world in glass needs, and who eats what. Every picture is a box of kind bio (QWF_ART and QWFUI). Nothing dies and nothing is caught in
+// any line or picture: an animal goes hungry and looks for another food. The banks are the qwf- generators further down.
+function GRADE1_TOGETHER_MODULES() { return [
+  {
+    id: 'who-uses-the-earth',
+    order: 20,
+    title: 'Who else uses it?',
+    tagline: 'One rock, one puddle, and so many ways to use them',
+    requires: ['rocks-soil-and-water', 'a-closer-look-at-soil'],
+    requiresWhy: 'Who else uses it? builds on Using rocks, soil and water, which showed how people use all three, and on Look closely at soil, which showed that plants and animals live in it.',
+    lesson: {
+      prose: true,
+      // The one new idea: plants, animals and people use the very same rocks, soil and water, each in its own way. Pages: the National Park Service and the Florida
+      // Museum on lizards and warm rocks; the University of Texas on sea otters and their tools; Africa Check on Adelie penguins' stone nests; the Cornell Lab on
+      // the barn swallow's mud nest; National Geographic on elephants and mud; NatureWorks on the leopard frog's eggs in still water.
+      paragraphs: ['People build with rocks, plant in soil and drink water. We are not the only ones who need them! Plants and animals use the same rocks, the same soil and the same water, each in its own way.',
+        'A lizard lies on a rock to get warm. A sea otter uses a rock to crack open its food. Some penguins make a nest of small stones, and a little plant can hold on in a crack with its roots.',
+        'A bean plant holds on to the soil with its roots. A rabbit digs a safe hole. A swallow makes a nest from mud, and an elephant uses mud to keep the sun off its skin. People shape clay into pots and bake it into bricks.',
+        'Every living thing needs water. We drink it, and so do deer. Frogs lay their eggs in it, and water lilies grow in it. So when you find a nest or a stone, leave it there. Somebody may be using it.'],
+      keyIdea: 'Plants, animals and people all use rocks, soil and water, each in its own way.',
+      example: { kind: 'bio', show: 'eco.lizard+eco.otter', caption: 'A lizard uses a rock to get warm. A sea otter uses a rock to crack open its food.' },
+      script: [
+        { say: 'Rock, soil and water! People use all three, every day. But who else uses them? Fenton looks around, and he finds somebody everywhere.', show: { kind: 'bio', show: 'eco.rock+eco.soil+eco.water' } },
+        { say: 'What does this lizard use the rock for? To get warm! The sun heats a dark rock fast, and the lizard lies down on top.', show: { kind: 'bio', show: 'eco.lizard' } },
+        { say: 'A sea otter uses a rock too. What for? To crack open its food. Bang, bang, bang! The rock is its hammer.', show: { kind: 'bio', show: 'eco.otter' } },
+        { say: 'This penguin uses small stones to make a nest. When the snow melts, the stones hold the egg up out of the wet.', show: { kind: 'bio', show: 'eco.stonenest' } },
+        { say: 'Can a plant use a rock? Look at this little plant. It grows in a crack in the rock, and it uses the crack to hold on with its roots.', show: { kind: 'bio', show: 'eco.crackplant' } },
+        { say: 'And people stack up big, heavy rocks to build a wall. That makes five ways to use a rock, and we have only just started!', show: { kind: 'bio', show: 'eco.stonewall' } },
+        { say: 'Now look at the soil. An earthworm lives down there and eats bits of old leaves. A bean plant uses the soil to hold on with its roots, and to drink.', show: { kind: 'bio', show: 'zoo.worm+part.bean.root' } },
+        { say: 'A rabbit digs in the soil with its feet. What is it making? A safe hole! When a rabbit is scared, it runs home and hides.', show: { kind: 'bio', show: 'eco.burrow' } },
+        { say: 'Mud is soil mixed with water. This swallow carries mud in its beak, one bit at a time, to make a nest. It takes many, many trips.', show: { kind: 'bio', show: 'eco.swallow' } },
+        { say: 'An elephant likes mud as well, but not for a nest. It uses the mud to keep the sun off its skin.', show: { kind: 'bio', show: 'eco.mudbath' } },
+        { say: 'Clay is a sticky kind of soil. People shape it to make a pot. They also bake clay into hard bricks, and they build a house.', show: { kind: 'bio', show: 'eco.pot+eco.brickhouse' } },
+        { say: 'Next comes water. A deer walks to the pond to get a drink, and Fenton fills his cup to get a drink. Every living thing needs water.', show: { kind: 'bio', show: 'eco.deerdrink+eco.cup' } },
+        { say: 'In spring, a frog uses the pond to lay its eggs in. The water lily grows there too. Its leaves float on top, and its roots are down in the mud.', show: { kind: 'bio', show: 'eco.frogeggs+eco.lily' } },
+        { say: 'Who is it, a plant, an animal or a person? A plant stays put and uses its roots. An animal, like the rabbit, uses its own body. A person uses tools and makes a pot.', show: { kind: 'bio', show: 'eco.crackplant+eco.burrow+eco.pot' } },
+        { say: 'Which ones use the Earth for the same job? The swallow makes a home from mud, the penguin makes one from stones, and people make a house from bricks. All three are homes!', show: { kind: 'bio', show: 'eco.swallow+eco.stonenest+eco.brickhouse' } },
+        { say: 'Listen. It is hard, and you can bang on it. That is a rock. It is loose, and you can dig in it. That is soil. It is wet, and leaves float on it. That is water.', show: { kind: 'bio', show: 'eco.rock+eco.soil+eco.water' } },
+        { say: 'So look at a nest, but do not touch it, and put back any stone you pick up. A lizard or a bug may need it.', show: { kind: 'bio', show: 'eco.lizard' } },
+        { say: 'Now you try, with your grown-up. Go outside and find some rock, some soil or some water. Who uses it? Look for a plant, look for an animal, and then look for something people made.', show: { kind: 'bio', show: 'eco.rock+eco.soil+eco.water' } },
+      ],
+      pictures: [{ serial: 'P569', step: 9, alt: 'A big gray elephant at the edge of a brown water hole, throwing wet mud over its back with its trunk under a hot, bright sun, with dry yellow grass and one wide flat tree far behind it' }],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC §112.3, Adopted 2021) 1.11A (identify and describe how plants, animals, and humans use rocks, soil, and water).'],
+    generators: ['qwf-earth-for', 'qwf-earth-who', 'qwf-earth-what', 'qwf-earth-kind', 'qwf-earth-else'],
+  },
+  {
+    id: 'save-the-water',
+    order: 21,
+    title: 'Use a little, keep it clean',
+    tagline: 'The Earth is covered with water, so why save it?',
+    requires: ['puddle-to-ocean'],
+    requiresWhy: 'Use a little, keep it clean builds on From a puddle to the ocean, which told salt water from fresh, since only fresh water is good to drink.',
+    lesson: {
+      prose: true,
+      // The one new idea: nearly all of the Earth's water is salty, only about three drops in a hundred are fresh, and we all share those. Never that water is
+      // running out, and never less drinking or washing. Pages: the USGS on where the Earth's water is (about 96.5 percent in the ocean, and of the fresh
+      // water about 68 percent ice and 30 percent under the ground); the EPA's WaterSense on taps, leaks, brooms, full loads and tubs; the EPA's lesson on
+      // trash, storm drains, gloves and pets; NOAA on trash and sea animals.
+      paragraphs: ['Most of the Earth is covered with water. Nearly all of it is in the ocean, and it is too salty to drink. If all the water were one hundred drops, only about three would be fresh. Most of that is ice, or it is under the ground.',
+        'Plants, animals and people share the fresh water. Rain keeps bringing more, so it is not all gone. But workers have to clean it before it comes to our taps, and that is a lot of work. So we do not waste it.',
+        'Turn the tap off while you brush. Tell a grown-up when a tap drips. Sweep with a broom, and leave the hose alone. Never save water by drinking less or by washing your hands less. Your body needs both.',
+        'We keep water clean too. Rain and wind carry trash into ponds and streams. Put your trash in a trash can, and tell a grown-up about anything sharp.'],
+      keyIdea: 'There is only a little fresh water, and we all share it. Use a little, and keep it clean.',
+      example: { kind: 'bio', show: 'eco.tapon+eco.tapoff', caption: 'One tap is running for nobody. One tap is off while she brushes.' },
+      script: [
+        { say: 'From far away, the Earth looks blue. Most of it is covered with water! So why does anyone need to save water? Thandeka wants to know.', show: { kind: 'bio', show: 'eco.globe' } },
+        { say: 'Pretend that all the water on Earth is just one hundred drops. About ninety-seven of the drops are salty. Only three are fresh water. Can you find them? They have rings.', show: { kind: 'bio', show: 'eco.drops' } },
+        { say: 'Why can we not just drink the ocean? It is too salty. Salt water makes people thirstier, and it can make them sick. So the drops we need are the fresh ones.', show: { kind: 'bio', show: 'eco.drops' } },
+        { say: 'Now look at the three fresh drops up close. Two of them are ice, far away where it is very cold. Most of the last one is under the ground. Only a tiny speck is in rivers and lakes!', show: { kind: 'bio', show: 'eco.three' } },
+        { say: 'Plants, animals and people all need that fresh water, and it can come from the very same river. There is only a little, and we all share it. Rain keeps bringing more, but we use some every day.', show: { kind: 'bio', show: 'eco.sharewater' } },
+        { say: 'River water is not ready to drink. What do workers do to it first? They clean it. Then it goes through pipes to your cup. That is a lot of work, so we do not waste it.', show: { kind: 'bio', show: 'eco.cup' } },
+        { say: 'Which tap saves water? This one runs, and nobody is using it. That one is off. Turn the tap off while you brush your teeth, and turn it off while you rub soap on your hands.', show: { kind: 'bio', show: 'eco.tapon+eco.tapoff' } },
+        { say: 'Do we save water by drinking less? No! Keep on drinking when you are thirsty, and wash your hands well. Fill your cup as often as you need.', show: { kind: 'bio', show: 'eco.cup' } },
+        { say: 'Drip, drip, drip. A dripping tap wastes water all day long, so tell a grown-up who can fix it. And this tub is running over! Turn the water off when there is enough.', show: { kind: 'bio', show: 'eco.drip+eco.tubover' } },
+        { say: 'There are leaves on the sidewalk. A hose uses lots of water. Sweep them with a broom, and you use none!', show: { kind: 'bio', show: 'eco.hosewalk+eco.broom' } },
+        { say: 'Is your bike muddy? Use a bucket and a sponge. Wash all your carrots in one bowl. Is the washing machine nearly empty? Wait until it is full.', show: { kind: 'bio', show: 'eco.bucket+eco.carrotbowl' } },
+        { say: 'This sprinkler is on in the rain, and that wastes water. Let the rain water the garden! A barrel can catch rain for a dry day. And is there water left in your cup? Give it to a plant.', show: { kind: 'bio', show: 'eco.sprinkler+eco.barrel' } },
+        { say: 'The other job is to keep water clean. Here is trash beside a pond, and a hard rain falls. What will we see next? The trash is in the pond! Rain washed it down. Wind can blow it in, too.', show: { kind: 'bio', show: 'eco.trashbank+eco.trashpond' } },
+        { say: 'In the street, rain carries trash down a storm drain. In many towns, a pipe takes it to a stream or a lake. So keep your wrapper until you find a trash can.', show: { kind: 'bio', show: 'eco.drain' } },
+        { say: 'Trash can hurt a duck or a fish that eats it. So after a picnic, put it in the trash can. Is the can full? Take the trash home. On a boat, put it in a bag. And when the dog makes a mess, a grown-up picks it up in a bag.', show: { kind: 'bio', show: 'eco.binpond' } },
+        { say: 'Do you see litter by the water? Pick it up with a grown-up, and wear gloves. Is it sharp, or is it in the water? Do not touch it. Tell a grown-up, or ask a grown-up to catch it.', show: { kind: 'bio', show: 'eco.trashbank' } },
+        { say: 'Your turn, with a grown-up. Walk around your home and listen to every tap. Does one of them drip? Then pick one way to save water today, and show somebody how.', show: { kind: 'bio', show: 'eco.drip' } },
+      ],
+      pictures: [{ serial: 'P570', step: 4, alt: 'A clean, wide river winding through a green valley on a bright morning, with two deer drinking at its edge, tall trees along the bank, and the roofs of a small town far away' }],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC §112.3, Adopted 2021) 1.11B (explain why water conservation is important) and 1.11C (describe ways to conserve water such as turning off the faucet when brushing teeth and protect natural sources of water such as keeping trash out of bodies of water).'],
+    generators: ['qwf-save-which', 'qwf-save-look', 'qwf-save-why', 'qwf-keep-clean', 'qwf-trash-next'],
+  },
+  {
+    id: 'inside-a-terrarium',
+    order: 22,
+    title: 'A little world in glass',
+    tagline: 'Who lives in here, and what do they need?',
+    requires: ['animal-needs', 'what-plants-need'],
+    requiresWhy: 'A little world in glass builds on Parts that help, which sorted living things from things that are not, and on What a plant needs, since a plant and an animal share one tank here.',
+    lesson: {
+      prose: true,
+      // The one new idea: living things need things that are not alive, and it does not go the other way, since a rock needs nothing. Pages: Penn State Extension
+      // on a closed terrarium (water on the glass rolls back to the soil); the Utah Division of Wildlife Resources on snails (plants, damp dark places, resting when
+      // it is dry); the MSD Veterinary Manual on fish tanks. A terrarium is a grown-up's project, no wild animal goes in it, and a bowl is no home for a fish.
+      paragraphs: ['A terrarium is a little garden inside a glass tank. Some things in it are living, such as a fern, some moss and a snail. Some things are not living, such as rocks, soil, water and air.',
+        'The living things need the things that are not living. The fern holds on to the soil and makes its food with light. The snail hides under the rock, where it is dark and damp. The rock needs nothing at all.',
+        'Water goes around and around in there. It leaves the soil and the leaves and goes into the air. When it touches the cool glass, it turns back into drops, and the drops roll down into the soil.',
+        'An aquarium is a glass tank full of water. The fish gets air from the water and hides in a pot, and the water plant holds on to the gravel. Fish need a big tank, never a little bowl, and wild animals stay outside where they live.'],
+      keyIdea: 'Living things need things that are not alive, such as water, light, air and soil.',
+      example: { kind: 'bio', show: 'eco.snailrock+eco.fern', caption: 'The snail hides under the rock. The fern makes its food with light.' },
+      script: [
+        { say: 'Oswaldo\'s class has a little world in a glass tank. It is a terrarium, and that means a garden behind glass. What do you think lives in there?', show: { kind: 'bio', show: 'eco.terra' } },
+        { say: 'A fern, some moss and a snail live in there. All three are living. They need water, and they grow. Moss is a tiny plant, as soft as a rug.', show: { kind: 'bio', show: 'eco.fern+eco.moss+eco.snail' } },
+        { say: 'The rock, the soil and the water are not living. Tiny living things can hide in soil, but the bits of soil are not alive. And a rock needs nothing at all.', show: { kind: 'bio', show: 'eco.rock+eco.soil+eco.water' } },
+        { say: 'What does the snail use the rock for? To hide under! It is dark and damp there. A snail must not dry out, and the damp soil keeps its body wet.', show: { kind: 'bio', show: 'eco.snailrock' } },
+        { say: 'What does the fern use the soil for? To hold on and to get water. Its roots do both jobs. Moss has only tiny threads, but it needs water too.', show: { kind: 'bio', show: 'eco.fern+eco.soil' } },
+        { say: 'Sunlight comes in the window. Is light alive? No, it is not living. But the fern uses the light to make food, so it needs it every day.', show: { kind: 'bio', show: 'eco.lamp+eco.fern' } },
+        { say: 'Look, there are little drops on the glass! Nobody poured water there. Where did they come from? From the soil and the leaves. Water went up into the air, and the cool glass turned it back into drops.', show: { kind: 'bio', show: 'eco.glassdrops' } },
+        { say: 'The drops get big and heavy. Where do they go? Down into the soil, and the fern\'s roots drink them again. It is like rain! The lid is on, so the water stays inside.', show: { kind: 'bio', show: 'eco.glassdrops' } },
+        { say: 'What if the lid comes off for many days? The soil gets dry, and it dries out more each day. The snail pulls into its shell and waits for water.', show: { kind: 'bio', show: 'eco.glassdry+eco.snailshut' } },
+        { say: 'What if it is dark for many weeks? Who is in trouble first? The fern, because it makes its food with light. The snail eats leaves, so its trouble comes later, when the leaves are gone.', show: { kind: 'bio', show: 'eco.dark' } },
+        { say: 'This is an aquarium, a tank full of water. A fish, a water plant and a pond snail live here. They are all living.', show: { kind: 'bio', show: 'eco.fish+eco.waterplant+eco.pondsnail' } },
+        { say: 'The gravel is only tiny rocks, and somebody made the clay pot. The bubbles go up and up, but they are only air. None of them is living, even the ones that move.', show: { kind: 'bio', show: 'eco.gravel+eco.tankpot+eco.bubbles' } },
+        { say: 'A fish swims in the water, and it needs air as well. There is air mixed into the water, and the fish takes it in with its gills. The bubbles help to put more air in.', show: { kind: 'bio', show: 'eco.fish+eco.bubbles' } },
+        { say: 'The water plant uses the gravel to hold on with its roots. This fish uses the clay pot to hide in. Peekaboo!', show: { kind: 'bio', show: 'eco.waterplant+eco.hidefish' } },
+        { say: 'Here is the big idea. The snail needs the rock, but the rock does not need the snail. Living things need things that are not alive, and it never goes the other way.', show: { kind: 'bio', show: 'eco.snailrock' } },
+        { say: 'A fish needs a big tank, never a little bowl, and a person must feed it. Wild animals stay outside, where they live. So a tank like this is a job to do with a grown-up.', show: { kind: 'bio', show: 'eco.aqua' } },
+        { say: 'Now you try, with your grown-up. Find a plant in a pot, or a fish tank. Point to one thing that is living. What does it need that is not alive? Draw the two of them side by side.', show: { kind: 'bio', show: 'eco.aqua' } },
+      ],
+      pictures: [{ serial: 'P571', step: 0, alt: 'A large glass tank with a clear lid on a low wooden shelf beside a bright window, planted with small green ferns and soft moss around a flat gray rock, with little drops of water on the inside of the glass' }],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC §112.3, Adopted 2021) 1.12B in part (describe and record examples of interactions and dependence between living and nonliving components in terrariums or aquariums; this lesson teaches the child to describe them, and leaves out keeping a record of them, which its last line asks for once, as a drawing with a grown-up).'],
+    generators: ['qwf-tank-live', 'qwf-tank-for', 'qwf-tank-drops', 'qwf-tank-gone', 'qwf-tank-need'],
+  },
+  {
+    id: 'who-eats-what',
+    order: 23,
+    title: 'A chain that starts with the sun',
+    tagline: 'Why does a bird need grass it never eats?',
+    requires: ['inside-a-terrarium'],
+    requiresWhy: 'A chain that starts with the sun builds on A little world in glass, where a plant made its food with light and a snail ate the plant, the first two links of a chain.',
+    lesson: {
+      prose: true,
+      // The one new idea: an animal can need a plant it never eats, because its food eats it, and every chain here goes back to a plant and the sun. The arrow
+      // points to the one who eats. Pages: National Geographic on food chains and producers; the Cornell Lab on the Eastern bluebird; NatureWorks on the
+      // leopard frog; Birdfact on the barred owl. No animal is shown being caught, and nobody is lost, only hungry.
+      paragraphs: ['A food chain shows who eats what. It starts with the sun, because plants use sunlight to make their own food. Then an animal eats the plant, and another animal eats that animal.',
+        'We draw an arrow from the food to the one who eats it. Grass, then an arrow, then a grasshopper. That says the grasshopper eats the grass.',
+        'A bluebird eats grasshoppers, and it never eats grass. Does it need the grass? Yes, because its food eats the grass. If the grass is gone, the grasshoppers go hungry first, and the bluebird goes hungry later.',
+        'Most animals eat more than one thing, so one animal can be in many chains. Go back along any of these chains, and you come to a plant and then to the sun.'],
+      keyIdea: 'A food chain goes from the sun to a plant and then to animals. Each arrow points to the one who eats.',
+      example: { kind: 'bio', show: 'eco.sun+to+eco.grass+to+eco.hopper', caption: 'Grass makes its food with sunlight. The grasshopper eats the grass.' },
+      script: [
+        { say: 'Halina sees a grasshopper in the grass, and up on the fence sits a bluebird. Who eats what? She is about to make a food chain. What is a food chain? It shows who eats what!', show: { kind: 'bio', show: 'eco.grass+eco.hopper+eco.bluebird' } },
+        { say: 'The chain starts with the sun. Grass is a plant, and it does not eat anything. It makes its own food, with sunlight.', show: { kind: 'bio', show: 'eco.sun+to+eco.grass' } },
+        { say: 'The grasshopper eats the grass. See the arrow? The arrow points to the one who eats. The food goes to the grasshopper.', show: { kind: 'bio', show: 'eco.grass+to+eco.hopper' } },
+        { say: 'And the bluebird eats the grasshopper, so the next arrow goes to the bluebird. The grass comes right after the sun, the grasshopper is in the middle, and the bluebird comes last.', show: { kind: 'bio', show: 'eco.grass+to+eco.hopper+to+eco.bluebird' } },
+        { say: 'Here is a puzzle. The bluebird never takes a bite of grass. Does it need the grass? Yes! Its food eats the grass. No grass, no grasshoppers, and no lunch for the bluebird.', show: { kind: 'bio', show: 'eco.grass+to+eco.hopper+to+eco.bluebird' } },
+        { say: 'A frog eats grasshoppers too, and other bugs. This arrow goes to the frog. So one grasshopper can be in two food chains.', show: { kind: 'bio', show: 'eco.hopper+to+one.frog' } },
+        { say: 'Down in the pond, a pond snail eats the water plant, and a duck eats the snail. The arrows go to the pond snail, and then to the duck. The plant got its food from sunlight, right through the water.', show: { kind: 'bio', show: 'eco.waterplant+to+eco.pondsnail+to+one.duck' } },
+        { say: 'In the woods, an oak tree makes acorns. A mouse eats the acorns, and an owl eats the mouse. The arrows go to the mouse, and then to the owl. The owl never eats acorns, but the tree feeds the mouse, so the owl needs the tree.', show: { kind: 'bio', show: 'eco.acorns+to+eco.mouse+to+one.owl' } },
+        { say: 'A caterpillar eats the leaf of an oak tree, so the arrow goes to the caterpillar. Who eats the caterpillar? The bluebird again! Caterpillars and grasshoppers are both on its menu.', show: { kind: 'bio', show: 'eco.oakleaf+to+eco.caterpillar+to+eco.bluebird' } },
+        { say: 'Which way should the arrow point here? Find the one who eats. It is the grasshopper, so the arrow points to the grasshopper. If it pointed to the grass, the grass would be eating the grasshopper!', show: { kind: 'bio', show: 'eco.hopper+link+eco.grass' } },
+        { say: 'One page is missing from this food chain. Who eats acorns, and who does the owl eat? The mouse! It fits on both sides.', show: { kind: 'bio', show: 'eco.acorns+to+gap+to+one.owl' } },
+        { say: 'Now pretend that all the grass is gone. Who goes hungry first? The grasshopper, because grass is its food. The bluebird goes hungry later, when it cannot find a grasshopper.', show: { kind: 'bio', show: 'eco.grass+to+eco.hopper+to+eco.bluebird' } },
+        { say: 'Most animals eat more than one thing. A bluebird eats berries, and a duck eats plants. A mouse eats seeds. So when one food is gone, they look for another.', show: { kind: 'bio', show: 'eco.bluebird+one.duck+eco.mouse' } },
+        { say: 'Start at the end of any of our chains and go back. You come to grass, a leaf, some acorns or a water plant. Go back one more, and there is the sun!', show: { kind: 'bio', show: 'eco.grass+eco.oakleaf+eco.acorns+eco.waterplant+eco.sun' } },
+        { say: 'Your turn, with a grown-up. Draw the sun, some grass, a grasshopper and a bluebird, or make up a chain of your own. Now put in the arrows. Does each one point to the one who eats?', show: { kind: 'bio', show: 'eco.sun+to+eco.grass+to+eco.hopper+to+eco.bluebird' } },
+      ],
+      pictures: [{ serial: 'P572', step: 3, alt: 'A small bluebird with a bright blue back, a rusty orange chest and a white belly sitting on an old wooden fence post, looking down over tall green grass in early morning sun, with a green grasshopper on a long blade of grass in front' }],
+    },
+    sources: ['Aligned with Texas TEKS (19 TAC §112.3, Adopted 2021) 1.12C in part (identify and illustrate how living organisms depend on each other through food chains; this lesson teaches the child to read, order and mend a food chain, and leaves out the child\'s own drawing of one, which its last line asks for with a grown-up).'],
+    generators: ['qwf-chain-order', 'qwf-chain-eats', 'qwf-chain-missing', 'qwf-chain-gone', 'qwf-chain-arrow', 'qwf-chain-why'],
   },
 ]; }
 
@@ -59263,23 +59438,45 @@ export const QWE_ART = {
   mother: ['the mother dog with puppies growing inside her', ['mother', 'puppies|begins?']], newborn: ['the new puppy with its eyes shut', ['puppy']], puppy: ['the playful puppy', ['puppy|young animal']],
   zebra: ['the zebra', ['zebra']], foal: ['the foal', ['foal']], swan: ['the swan', ['swan']], cygnet: ['the cygnet', ['cygnets?|gray']], deer: ['the grown deer', ['deer|mother|parents']], fawn: ['the fawn', ['fawn']], fuzzy: ['the penguin chick', ['penguin chick']], litter: ['two puppies born together, one brown and one black and white', ['puppies', 'litter']],
   nest: ['little birds in a nest with open beaks, and a parent with food', ['nest|young one', 'birds|calls?|calling']], mew: ['a kitten all alone', ['kitten']], carry: ['a mother cat carrying a kitten', ['cat', 'kitten']], line: ['ducklings following their mother', ['ducklings']], hide: ['a fawn lying still in the grass', ['fawn', 'grass']], brood: ['chicks tucked in under a hen', ['chick|warm', 'hen']], pengegg: ['a father penguin with an egg on his feet', ['penguin|egg']], guard: ['a swan guarding its cygnets', ['swan|guard']] };
+// Living and not living, together (pass QW, engineer XF): 62 more boxes of kind bio, eco.rock and the rest, each with its name for a screen reader,
+// the words a line must say when it shows the box, and, where the first is long, what a tapped picture is called back as. Their drawings are QWFUI in
+// src/ui.jsx.
+export const QWF_ART = {
+  rock: ['a rock', ['rocks?']], soil: ['some soil', ['soil'], 'the soil'], water: ['some water', ['water'], 'the water'],
+  lizard: ['a lizard lying on a warm rock', ['lizard'], 'the lizard'], otter: ['a sea otter on its back, hitting a clam on a rock', ['otter'], 'the sea otter'], stonenest: ['a penguin on a nest of small stones', ['penguin'], 'the penguin'], crackplant: ['a little plant growing in a crack in a rock', ['plant'], 'the plant in the rock'],
+  swallow: ['a swallow at its nest of mud', ['swallow'], 'the swallow'], mudbath: ['an elephant throwing mud on its back', ['elephant'], 'the elephant'], deerdrink: ['a deer drinking at a pond', ['deer'], 'the deer'], lily: ['a water lily on a pond', ['water lily'], 'the water lily'], frogeggs: ['a frog beside its eggs in the water', ['frog'], 'the frog'], burrow: ['a rabbit down in its hole', ['rabbit'], 'the rabbit'],
+  pot: ['a person\'s hands shaping a clay pot', ['pot'], 'the person'], stonewall: ['a wall of big rocks', ['wall'], 'the wall'], brickhouse: ['a brick house', ['house|bricks'], 'the brick house'], cup: ['a cup of water', ['cup'], 'the cup of water'],
+  globe: ['the Earth, mostly blue', ['Earth']], drops: ['one hundred drops of water, three of them with rings around them', ['drops']], three: ['three drops, two of them frozen in ice', ['three', 'ice']],
+  tapon: ['a tap running while somebody brushes', ['tap'], 'this tap'], tapoff: ['a tap turned off while somebody brushes', ['tap'], 'this tap'], drip: ['a dripping tap', ['drip|dripping'], 'the dripping tap'], hosewalk: ['a hose washing leaves off a sidewalk', ['hose'], 'the hose'], broom: ['a broom sweeping leaves', ['broom'], 'the broom'],
+  sprinkler: ['a sprinkler running in the rain', ['sprinkler'], 'the sprinkler'], tubover: ['a bathtub so full that it runs over', ['tub|bathtub'], 'the bathtub'], bucket: ['a bucket and a sponge', ['bucket'], 'the bucket'], barrel: ['a barrel catching rain from a roof', ['barrel'], 'the rain barrel'], carrotbowl: ['carrots in a bowl of water', ['carrots'], 'the bowl'],
+  sharewater: ['a tree, a fish and a cup, all with water', ['plants', 'animals', 'people']], trashbank: ['trash on the bank of a pond', ['trash|litter'], 'this picture'], trashpond: ['trash floating in a pond', ['trash', 'pond|water'], 'this picture'], binpond: ['a clean pond with a duck, and the trash in a can', ['trash can'], 'this picture'], drain: ['rain carrying trash along a street to a storm drain', ['storm drain'], 'this picture'],
+  terra: ['a terrarium, a garden in a glass tank', ['terrarium']], aqua: ['an aquarium with a fish, a plant and a snail', ['aquarium|tank']], fern: ['a fern', ['fern']], snail: ['a snail', ['snail']], moss: ['some moss', ['moss'], 'the moss'], fish: ['a small fish', ['fish'], 'the fish'], waterplant: ['a water plant', ['water plant|plants?']], gravel: ['some gravel', ['gravel'], 'the gravel'],
+  tankpot: ['a clay pot in the fish tank', ['clay pot'], 'the clay pot'], hidefish: ['a fish peeking out of a clay pot', ['fish', 'pot'], 'the fish'], bubbles: ['bubbles going up in the water', ['bubbles'], 'the bubbles'], lamp: ['sunlight coming in a window', ['sunlight|light'], 'the sunlight'], snailrock: ['a snail under a rock', ['snail', 'rock'], 'the snail'],
+  glassdry: ['a terrarium with clear glass', ['glass|lid']], glassdrops: ['a terrarium with little drops on the glass', ['drops']], dark: ['a terrarium in the dark', ['dark|light']], snailshut: ['a snail pulled into its shell', ['snail', 'shell'], 'the snail'],
+  sun: ['the sun', ['sun|sunlight']], grass: ['the grass', ['grass']], hopper: ['the grasshopper', ['grasshoppers?']], bluebird: ['the bluebird', ['bluebird']], acorns: ['the acorns', ['acorns']], oak: ['an oak tree', ['oak'], 'the oak tree'], mouse: ['the mouse', ['mouse']], oakleaf: ['the oak leaf', ['leaf|leaves']], caterpillar: ['the caterpillar', ['caterpillar']], pondsnail: ['the pond snail', ['pond snail']] };
+// Two things may stand between two boxes: to is an arrow that points at the next one (a food chain's arrow, which points to the one who eats), and link is a
+// plain line with a question mark, for a question about the arrow.
+const QWF_BETWEEN = { to: 'an arrow', link: 'a line' };
 // What a token says, as plain facts, or null for one the screen does not draw.
-export const qrs5Read = (tok) => { const [kind, t, x, ...rest] = String(tok).split('.'); if (rest.length) return null; if (kind === 'gap') return t === undefined ? { kind } : null; if (kind === 'zoo') return x === undefined && hasOwnName(QWE_ART, t) ? { kind, t } : null;
+export const qrs5Read = (tok) => { const [kind, t, x, ...rest] = String(tok).split('.'); if (rest.length) return null; if (kind === 'gap' || hasOwnName(QWF_BETWEEN, kind)) return t === undefined ? { kind } : null; if (kind === 'eco') return x === undefined && hasOwnName(QWF_ART, t || '') ? { kind, t } : null; if (kind === 'zoo') return x === undefined && hasOwnName(QWE_ART, t) ? { kind, t } : null;
   const one = { whole: QRS5_PLANTS, cut: QRS5_CUT, young: QRS5_KIN, old: QRS5_KIN, one: QRS5_BODY }[kind]; if (one) return x === undefined && t && hasOwnName(one, t) ? { kind, t } : null;
   if (kind === 'part') return hasOwnName(QRS5_PLANTS, t || '') && QRS5_PLANTS[t][1].includes(x) ? { kind, t, x } : null;
   if (kind === 'at') return QRS5_DIARY.includes(t) && QRS5_STEPS.includes(x) ? { kind, t, x } : null;
   if (kind === 'ring') return hasOwnName(QRS5_BODY, t || '') && x && hasOwnName(QRS5_BODY[t], x) ? { kind, t, x } : null; return null; };
-// A choice or a picture's token when every box of it is one the screen draws, one to five boxes, or null.
-export const qrs5Of = (c) => { const m = /^bio:([a-z.]+(?:\+[a-z.]+){0,4})$/.exec(String(c)); return m && m[1].split('+').every(qrs5Read) ? m[1] : null; };
+// Whether a token stands between two boxes (an arrow or a line) and is not a box itself (pass QW, engineer XF).
+export const qwfBetween = (tok) => hasOwnName(QWF_BETWEEN, tok);
+// A choice or a picture's token when every box of it is one the screen draws, one to five boxes, or null. With an arrow in it, it is a chain of two to four
+// boxes with exactly one arrow or line between each two, and one box alone is never a chain.
+export const qrs5Of = (c) => { const m = /^bio:([a-z.]+(?:\+[a-z.]+){0,6})$/.exec(String(c)); if (!m) return null; const xs = m[1].split('+'); if (!xs.every(qrs5Read)) return null; if (!xs.some(qwfBetween)) return xs.length < 6 ? m[1] : null; return xs.length % 2 === 1 && xs.length > 2 && xs.every((x, i) => qwfBetween(x) === (i % 2 === 1)) ? m[1] : null; };
 // One box said as the lessons say it (describeChoice, and a screen reader).
 const QRS5_PART = { root: 'the roots', stem: 'the stem', leaf: 'the leaves', flower: 'the flower', fruit: 'the fruit' };
 export const qrs5Name = (tok) => { const f = qrs5Read(tok); if (!f) return null; const { kind, t, x } = f;
-  if (kind === 'gap') return 'an empty page'; if (kind === 'zoo') return QWE_ART[t][0]; if (kind === 'cut') return QRS5_CUT[t]; if (kind === 'one') return `the ${t}`; if (kind === 'ring') return `the ${t} with a ring around its ${QRS5_BODY[t][x][3]}`;
+  if (kind === 'gap') return 'an empty page'; if (hasOwnName(QWF_BETWEEN, kind)) return QWF_BETWEEN[kind]; if (kind === 'eco') return QWF_ART[t][0]; if (kind === 'zoo') return QWE_ART[t][0]; if (kind === 'cut') return QRS5_CUT[t]; if (kind === 'one') return `the ${t}`; if (kind === 'ring') return `the ${t} with a ring around its ${QRS5_BODY[t][x][3]}`;
   if (kind === 'young') return `a young ${QRS5_KIN[t][0]}`; if (kind === 'old') return `a grown ${QRS5_KIN[t][0]}`; if (kind === 'whole') return `the whole ${QRS5_PLANTS[t][0]}`; if (kind === 'part') return `the ${QRS5_PLANTS[t][0]} with ${QRS5_PART[x]} in color`;
   return { seed: `a ${t} seed in the soil`, seedling: `a ${t} seedling`, plant: `a ${t} plant with leaves`, flower: `a ${t} plant with flowers`, fruit: `a ${t} plant with fruit` }[x]; };
-export const qrs5Said = (c) => { const tok = qrs5Of(c); if (!tok) return null; const xs = tok.split('+').map(qrs5Name); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
+export const qrs5Said = (c) => { const tok = qrs5Of(c); if (!tok) return null; const xs = tok.split('+').map(qrs5Name); if (tok.split('+').some(qwfBetween)) return xs.join(', ').replace(/an arrow, /g, 'an arrow to ').replace(/a line, /g, 'a line to '); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line names a box by (the scripts test's rule that a line names every picture it shows), one pattern a word.
-export const qrs5Heard = (tok) => { const { kind, t, x } = qrs5Read(tok); if (kind === 'gap') return ['missing']; if (kind === 'zoo') return QWE_ART[t][1]; if (kind === 'one') return [t]; if (kind === 'ring') return [t, { eye: 'eyes?', ear: 'ears?', wing: 'wings?', claw: 'claws?', hand: 'hands?', legs: 'legs' }[x] || x]; if (kind === 'cut') return [`${t}s?`, 'seeds?'];
+export const qrs5Heard = (tok) => { const { kind, t, x } = qrs5Read(tok); if (kind === 'gap') return ['missing']; if (hasOwnName(QWF_BETWEEN, kind)) return []; if (kind === 'eco') return QWF_ART[t][1]; if (kind === 'zoo') return QWE_ART[t][1]; if (kind === 'one') return [t]; if (kind === 'ring') return [t, { eye: 'eyes?', ear: 'ears?', wing: 'wings?', claw: 'claws?', hand: 'hands?', legs: 'legs' }[x] || x]; if (kind === 'cut') return [`${t}s?`, 'seeds?'];
   if (kind === 'young') return ['young', t]; if (kind === 'old') return [t]; if (kind === 'whole') return [t]; if (kind === 'part') return [t, { root: 'roots?', stem: 'stem', leaf: 'leaves|leaf', flower: 'flowers?', fruit: 'fruit' }[x]]; return [{ flower: 'flowers?', plant: 'plant|leaves' }[x] || x]; };
 export const qrs5Tokens = (v) => { const s = v && typeof v.show === 'string' ? qrs5Of(`bio:${v.show}`) : null; return s ? s.split('+') : []; };
 
@@ -59600,6 +59797,255 @@ Object.assign(GENERATORS, {
   'qwe-parent': (rng) => qweParent(rng), 'qwe-alike': (rng) => qwePair(rng, true), 'qwe-differ': (rng) => qwePair(rng, false), 'qwe-not-yet': (rng) => qweNotYet(rng), 'qwe-could-be': (rng) => qweCouldBe(rng),
   'qwe-telling': (rng) => qweTelling(rng), 'qwe-then': (rng) => qweThen(rng), 'qwe-helps': (rng) => qweHelps(rng), 'qwe-which-shows': (rng) => qweShows(rng), 'qwe-young-does': (rng) => qweYoung(rng),
 });
+
+// ==== pass QW, engineer XF: the banks of Who else uses it?, Use a little, keep it clean, A little world in glass and A chain that starts with the sun ====
+// In plain terms: a row is one question with its one right answer and only choices that are false for that very row, each with its own reason, so nothing
+// true is ever called wrong. A row names what it is about (its first word), and a round asks about one thing once while it can (aboutWords).
+const qwfT = (t) => `bio:${QWF_TILE[t] || `eco.${t}`}`;
+// Drawings the older lessons made, met here again by the name this group's rows use.
+const QWF_TILE = { worm: 'zoo.worm', bean: 'part.bean.root', owl: 'one.owl', duck: 'one.duck', frog: 'one.frog' };
+const qwfBig = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+// What a tapped picture is called back as: the lizard, and not all that its picture shows.
+const QWF_CALL = { worm: 'The earthworm', bean: 'The bean plant', owl: 'The owl', duck: 'The duck', frog: 'The frog' };
+const qwfCall = (t) => QWF_CALL[t] || qwfBig(QWF_ART[t][2] || QWF_ART[t][0]);
+// A picture over three worded answers is drawn smaller (size), so the button to check the answer still shows on a phone 667 tall.
+const qwfAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: shuffle(rng, [o.a, ...o.wrong.map(([c]) => c)]), answer: o.a, aboutWords: [].concat(o.k).map((k) => `qwf ${k}`), explain: o.say,
+  visual: o.show ? { kind: 'bio', show: o.show, ...(o.size ? { size: o.size } : {}) } : null, explainVisual: null, whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
+const qwfSome = (rng, xs, n = 2) => shuffle(rng, xs).slice(0, n);
+// The answer first, each as likely as the next, and then a row that has it, so no one answer carries a bank.
+const qwfRow = (rng, rows) => { const a = pick(rng, [...new Set(rows.map((r) => r.a))]); return pick(rng, rows.filter((r) => r.a === a)); };
+const qwfPics = (o) => Object.entries(o).map(([t, why]) => [qwfT(t), why, qwfCall(t)]);
+
+// ---- Who else uses it? ----
+// What does it use it for? One picture, and three jobs, two of them other pictures' jobs.
+const QWF_JOBS = { warm: ['To get warm', 'is what a lizard does on a rock.'], crack: ['To crack open its food', 'is what a sea otter does with a rock.'], nest: ['To make a nest', 'is what some birds do with mud or stones.'], hold: ['To hold on with its roots', 'is what a plant does. This one has no roots.'], sunblock: ['To keep the sun off its skin', 'is what an elephant does with mud.'], drink: ['To get a drink', 'is what we do with water.'], hide: ['To make a safe hole', 'is what a rabbit does in the ground.'], pot: ['To make a pot', 'is what people do with clay.'], eggs: ['To lay its eggs in', 'is what a frog does in water.'] };
+const QWF_FOR = [
+  ['lizard', 'What does this lizard use the rock for?', 'warm', ['crack', 'nest'], 'To get warm. The sun heats the rock, and the lizard lies on top.'],
+  ['otter', 'What does this sea otter use the rock for?', 'crack', ['warm', 'nest'], 'To crack open its food. It bangs the clam on the rock.'],
+  ['stonenest', 'What does this penguin use the stones for?', 'nest', ['crack', 'pot'], 'To make a nest. The stones hold the egg up out of the wet.'],
+  ['crackplant', 'What does this little plant use the crack in the rock for?', 'hold', ['nest', 'crack'], 'To hold on with its roots. They go deep down in the crack.'],
+  ['swallow', 'What does this swallow use the mud for?', 'nest', ['sunblock', 'pot'], 'To make a nest. It carries the mud in its beak, one bit at a time.'],
+  ['mudbath', 'What does this elephant use the mud for?', 'sunblock', ['nest', 'pot'], 'To keep the sun off its skin. Mud keeps bugs off, too.'],
+  ['bean', 'What does this bean plant use the soil for?', 'hold', ['sunblock', 'hide'], 'To hold on with its roots. The roots drink water from the soil, too.'],
+  ['burrow', 'What does this rabbit use the soil for?', 'hide', ['pot', 'sunblock'], 'To make a safe hole. It dug the hole with its feet.'],
+  ['deerdrink', 'What does this deer use the pond for?', 'drink', ['hide', 'crack'], 'To get a drink. Every animal needs water.'],
+  ['frogeggs', 'What does this frog use the pond for in spring?', 'eggs', ['nest', 'hide'], 'To lay its eggs in. The eggs stay wet in the water.'],
+  ['pot', 'What does this person use the clay for?', 'pot', ['sunblock', 'warm'], 'To make a pot. Clay is a sticky kind of soil.'],
+];
+const QWF_FOR_WHY = { 'crackplant.nest': 'is what some birds do. A plant builds nothing.', 'crackplant.crack': 'is what a sea otter does. A plant has no hands.', 'bean.sunblock': 'is what an elephant does. A bean plant needs the sun.', 'bean.hide': 'is what a rabbit does. A plant cannot dig.', 'pot.warm': 'is what a lizard does on a hot rock.', 'frogeggs.nest': 'is what some birds do. This frog builds nothing.' };
+function qwfEarthFor(rng) { const [pic, prompt, job, no, say] = qwfRow(rng, QWF_FOR.map((r) => Object.assign([...r], { a: r[2] }))); return qwfAsk(rng, { k: `use ${pic}`, prompt, show: qwfT(pic).slice(4), size: 160, a: QWF_JOBS[job][0], say, wrong: no.map((x) => [QWF_JOBS[x][0], QWF_FOR_WHY[`${pic}.${x}`] || QWF_JOBS[x][1]]) }); }
+// Who uses it this way? A use said in words, and three pictures.
+const QWF_USE_WHY = { lizard: 'lies on a warm rock.', otter: 'bangs its food on a rock.', stonenest: 'makes a nest from small stones.', crackplant: 'has its roots down in a crack.', swallow: 'makes a nest from mud.', mudbath: 'puts mud on its skin.', bean: 'holds on to the soil with its roots.', burrow: 'digs a hole in the ground.', deerdrink: 'is drinking from the pond.', lily: 'grows in a pond.', worm: 'stays down in the soil.', pot: 'is shaping clay.', stonewall: 'is made from big rocks.' };
+const QWF_WHO = [
+  { a: 'lizard', q: 'Who uses a rock to get warm?', no: ['otter', 'stonenest', 'crackplant'], say: 'The lizard. A dark rock in the sun gets warm fast.' },
+  { a: 'otter', q: 'Who uses a rock like a hammer?', no: ['lizard', 'stonenest', 'crackplant'], say: 'The sea otter. Bang, bang, and the clam cracks open.' },
+  { a: 'stonenest', q: 'Who makes a nest from stones?', no: ['lizard', 'swallow', 'otter'], say: 'The penguin. It piles up small stones.' },
+  { a: 'swallow', q: 'Who makes a nest from mud?', no: ['stonenest', 'mudbath', 'pot'], say: 'The swallow. It carries mud in its beak.' },
+  { a: 'mudbath', q: 'Who wears mud to keep the sun off?', no: ['swallow', 'worm', 'burrow'], say: 'The elephant. The mud covers its skin.' },
+  { a: 'worm', q: 'Who lives in the soil and eats bits of old leaves there?', no: ['lizard', 'swallow', 'burrow'], say: 'The earthworm. The soil is its home.' },
+  { a: 'burrow', q: 'Who digs a hole in the soil to be safe?', no: ['swallow', 'bean', 'deerdrink'], say: 'The rabbit. It hides down in its hole.' },
+  { a: 'crackplant', q: 'Which plant holds on to a rock?', no: ['bean', 'lily'], say: 'This little plant. Its roots go down in a crack in the rock.' },
+  { a: 'lily', q: 'Which plant floats its leaves on the water?', no: ['bean', 'crackplant'], say: 'The water lily. Its roots are down in the mud.' },
+  { a: 'pot', q: 'Who shapes clay into something to use?', no: ['swallow', 'mudbath', 'burrow'], say: 'The person. Clay is a sticky kind of soil.' },
+];
+const QWF_WHO_WHY = { 'worm.burrow': 'digs a hole, but it comes up to eat grass.' };
+function qwfEarthWho(rng) { const r = pick(rng, QWF_WHO); return qwfAsk(rng, { k: `use ${r.a}`, prompt: r.q, a: qwfT(r.a), say: r.say, wrong: qwfSome(rng, r.no).map((t) => [qwfT(t), QWF_WHO_WHY[`${r.a}.${t}`] || QWF_USE_WHY[t], qwfCall(t)]) }); }
+// Rock, soil or water? A use told in words, and the three.
+const QWF_THREE_WHY = { rock: 'is hard, and nobody can dig in it or drink it.', soil: 'is made of loose little bits.', water: 'is wet, and it runs away.' };
+const QWF_WHAT = [
+  ['rock', 'lizard', 'A lizard finds something flat, hard and warm to lie on.'], ['rock', 'otter', 'A sea otter needs something hard to bang a clam on.'], ['rock', 'stonenest', 'A penguin picks up small, hard bits and makes a pile for its egg.'], ['rock', 'wall', 'Fenton\'s uncle stacks up something heavy to build a wall.'],
+  ['soil', 'worm', 'An earthworm makes a tunnel through it, under the grass.'], ['soil', 'burrow', 'A rabbit digs in it with its feet, and it flies out in little bits.'], ['soil', 'bean', 'A bean plant pushes its roots down in it and stands up tall.'], ['soil', 'garden', 'Fenton makes a hole in it with one finger and drops in a seed.'],
+  ['water', 'deerdrink', 'A thirsty deer puts its head down at the pond.'], ['water', 'lily', 'A lily pad floats on top of it.'], ['water', 'frogeggs', 'A frog lays its eggs in it, and they stay wet.'], ['water', 'cup', 'Fenton is thirsty after he runs, and he fills his cup.'],
+];
+const QWF_WHAT_WHY = { 'rock.soil': 'is soft and loose, and this must be hard.', 'rock.water': 'runs away. This must be hard.', 'soil.rock': 'is too hard to push through.', 'soil.water': 'runs away, and no hole stays in it.', 'water.rock': 'is hard. This must be wet.', 'water.soil': 'is made of loose little bits. This must be wet.' };
+function qwfEarthWhat(rng) { const [a, k, story] = qwfRow(rng, QWF_WHAT.map((r) => Object.assign([...r], { a: r[0] }))); return qwfAsk(rng, { k: `use ${k}`, story, prompt: 'Is it rock, soil or water?', a: qwfT(a), say: { rock: 'Rock. It is hard, and it stays put.', soil: 'Soil. It is made of loose little bits, so it is easy to push and dig.', water: 'Water. Living things drink it, float on it and swim in it.' }[a], wrong: ['rock', 'soil', 'water'].filter((x) => x !== a).map((x) => [qwfT(x), QWF_WHAT_WHY[`${a}.${x}`], qwfBig(x)]) }); }
+// A plant, an animal or a person? What was done, and who could have done it.
+const QWF_KINDS = { 'A plant': 'stays in one place and has roots.', 'An animal': 'moves around, and it does not use tools or ovens like ours.', 'A person': 'can plan it, and use tools and an oven.' };
+const QWF_KIND = [
+  ['A plant', 'bean', 'It drinks water from the soil with its roots.'], ['A plant', 'crackplant', 'Its roots grow down into a crack in a rock.'], ['A plant', 'lily', 'Its roots are in the mud, and its leaves float on the pond.'], ['A plant', 'tree', 'It holds on to the soil so well that the wind cannot blow it over.'], ['A plant', 'sprout', 'It pushes up out of the soil and opens two green leaves.'],
+  ['An animal', 'swallow', 'It flies to the riverbank and carries mud away in its beak.'], ['An animal', 'burrow', 'It digs a hole in the soil with its paws and hops inside.'], ['An animal', 'worm', 'It wiggles through the soil and eats bits of old leaves.'], ['An animal', 'mudbath', 'It picks up mud with its trunk and throws it on its back.'], ['An animal', 'lizard', 'It crawls up on a warm rock and lies there on its belly.'],
+  ['A person', 'pot', 'Somebody shapes clay into a bowl and bakes it in a hot oven.'], ['A person', 'wall', 'Somebody measures a wall and builds it from big rocks.'], ['A person', 'hose', 'Somebody waters the garden with a watering can.'], ['A person', 'road', 'Somebody drives a truck full of small rocks and makes a road.'], ['A person', 'shovel', 'Somebody digs a garden with a shovel and plants the seeds in a row.'],
+];
+const QWF_KIND_WHY = { 'A plant.An animal': 'has a mouth or feet, and this one has roots or leaves.', 'A plant.A person': 'has no roots and no leaves.', 'An animal.A plant': 'stays in one place. It cannot do this.', 'An animal.A person': 'does not do it that way. Listen to how it moves.', 'A person.A plant': 'stays in one place. It has no hands.', 'A person.An animal': 'does not make things with tools the way we do.' };
+function qwfEarthKind(rng) { const a = pick(rng, Object.keys(QWF_KINDS)); const [, k, story] = pick(rng, QWF_KIND.filter((r) => r[0] === a)); return qwfAsk(rng, { k: `use ${k}`, story, prompt: 'Who is it, a plant, an animal or a person?', a, say: { 'A plant': 'A plant. Plants use rocks, soil and water with their roots and their leaves.', 'An animal': 'An animal. It uses what the Earth gives it, with its own body.', 'A person': 'A person. People use rocks, soil and water with tools and plans.' }[a], wrong: Object.keys(QWF_KINDS).filter((x) => x !== a).map((x) => [x, QWF_KIND_WHY[`${a}.${x}`]]) }); }
+// Who else does that? One picture with its use said, and three, one of which uses the Earth for the same job.
+const QWF_SAME = { home: ['Each one is a home made from the Earth.', ['swallow', 'stonenest', 'brickhouse']], hold: ['Both hold on with their roots.', ['bean', 'crackplant']], drink: ['The pond and the cup both hold a drink of water.', ['deerdrink', 'cup']], safe: ['Both live down in the soil.', ['worm', 'burrow']] };
+const QWF_SAME_SAY = { swallow: 'This swallow builds its nest from mud.', stonenest: 'This penguin builds its nest from stones.', brickhouse: 'People built this house from bricks, and the bricks are baked clay.', bean: 'This bean plant holds on to the soil with its roots.', crackplant: 'This plant holds on to a rock with its roots.', deerdrink: 'This deer is thirsty, and it uses the pond.', cup: 'Fenton is thirsty, and he fills a cup.', worm: 'This earthworm lives under the grass, down in the soil.', burrow: 'This rabbit lives under the grass, down in the soil.' };
+const QWF_SAME_NO = { home: ['lizard', 'otter', 'deerdrink', 'cup', 'crackplant'], hold: ['lizard', 'swallow', 'otter', 'mudbath'], drink: ['lizard', 'pot', 'stonenest', 'mudbath'], safe: ['otter', 'lizard', 'cup', 'deerdrink'] };
+const QWF_SAME_WHY = { lizard: 'is getting warm.', otter: 'is cracking open its food.', deerdrink: 'is getting a drink.', cup: 'is for getting a drink.', crackplant: 'is holding on with its roots.', swallow: 'is making a nest.', mudbath: 'is keeping the sun off its skin.', pot: 'is shaping clay.', stonenest: 'is on its nest of stones.' };
+function qwfEarthElse(rng) { const j = pick(rng, Object.keys(QWF_SAME)); const [show, a] = qwfSome(rng, QWF_SAME[j][1]); return qwfAsk(rng, { k: [`use ${show}`, `use ${a}`], story: QWF_SAME_SAY[show], prompt: 'Which one uses the Earth for the same job?', show: qwfT(show).slice(4), size: 160, a: qwfT(a), say: `${qwfCall(a)}. ${QWF_SAME[j][0]}`, wrong: qwfSome(rng, QWF_SAME_NO[j]).map((t) => [qwfT(t), QWF_SAME_WHY[t], qwfCall(t)]) }); }
+
+// ---- Use a little, keep it clean ----
+// What saves water here? A thing a family does, and three ways, none of them drinking less or washing less.
+const QWF_SAVE = [
+  ['brush', 'Thandeka is brushing her teeth. The tap is running.', 'Turn the tap off while she brushes', [['Turn the tap on harder', 'uses even more water.'], ['Stop brushing her teeth', 'is no good. Teeth need brushing every day.']], 'Turn the tap off while she brushes. She can turn it on again to rinse.'],
+  ['soap', 'Thandeka rubs soap on her hands and counts to twenty. The tap is running.', 'Turn the tap off while she rubs', [['Skip the soap', 'is no good. Soap washes germs away.'], ['Leave the tap on until bedtime', 'lets water run down the drain all day.']], 'Turn the tap off while she rubs. Then she turns it on and rinses well.'],
+  ['walk', 'There are leaves all over the front steps.', 'Sweep them with a broom', [['Wash them off with the hose', 'takes lots of water for a few leaves.'], ['Pour buckets of water on them', 'takes lots of water for a few leaves.']], 'Sweep them with a broom. A broom needs no water at all.'],
+  ['drip', 'Drip, drip, drip. The kitchen tap never stops.', 'Tell a grown-up who can fix it', [['Put a cup under it and forget it', 'does not stop the drip. The cup soon spills over.'], ['Close the kitchen door', 'hides the sound, and the water still runs away.']], 'Tell a grown-up who can fix it. Little drips add up to a lot of water.'],
+  ['bike', 'Thandeka\'s bike is muddy, and she wants to wash it.', 'Use a bucket and a sponge', [['Leave the hose running all the time', 'lets water run away while she scrubs.'], ['Wash it again when it is clean', 'wastes water. It is clean already.']], 'Use a bucket and a sponge. One bucket is enough for a bike.'],
+  ['rain', 'It rained all morning, and the garden is wet.', 'Let the rain water it', [['Turn on the sprinkler too', 'puts water on a garden that is wet already.'], ['Fill the garden with the hose', 'puts water on a garden that is wet already.']], 'Let the rain water it. The soil is wet, so the plants have all they need.'],
+  ['cup', 'There is water left in Thandeka\'s cup, and she is not thirsty now.', 'Give it to a plant', [['Pour it down the drain', 'wastes it, and something could still use it.'], ['Pour it out and fill it again', 'uses twice as much water.']], 'Give it to a plant. Then the water does one more job.'],
+  ['bath', 'The bathtub is filling up. There is plenty of water in it now.', 'Turn the water off', [['Fill it to the very top', 'uses much more than a bath needs, and it can spill.'], ['Go and play while it fills', 'is no good. A grown-up stays with a bath.']], 'Turn the water off. A little water in the tub washes you just as well.'],
+  ['wash', 'Two of Thandeka\'s socks are dirty. The washing machine is nearly empty.', 'Wait until it is full', [['Wash just the two socks', 'uses a lot of water for two small socks.'], ['Wash each sock by itself', 'uses the most water of all.']], 'Wait until it is full. One big load takes less water than many small ones.'],
+];
+function qwfSaveWhich(rng) { const [k, story, a, wrong, say] = pick(rng, QWF_SAVE); return qwfAsk(rng, { k: `save ${k}`, story, prompt: 'What is a good way to save water?', a, wrong, say }); }
+// Which one saves water, and which one wastes it? Three pictures. Five save and five waste.
+const QWF_SAVERS = { tapoff: ['brush', 'is off, so no water runs away.', 'The tap is off. No water runs away while she brushes.'], broom: ['walk', 'needs no water at all.', 'The broom. It needs no water at all.'], bucket: ['bike', 'uses one bucket of water, and no more.', 'The bucket. One bucket is enough for a bike.'], barrel: ['barrel', 'catches rain to use later.', 'The barrel. It catches rain, and the garden can drink it later.'], carrotbowl: ['bowl', 'washes the carrots in one bowl of water.', 'The bowl. All the carrots get clean in the same water.'] };
+const QWF_WASTERS = { tapon: ['brush', 'is running, and nobody is using the water.', 'The tap is on, and the water runs down the drain.'], hosewalk: ['walk', 'uses lots of water, and a broom would do.', 'The hose. A broom could clean the sidewalk with no water.'], drip: ['drip', 'loses a drop, and another, all day long.', 'The dripping tap. It drips all day and all night.'], sprinkler: ['rain', 'is on in the rain, when the grass is wet already.', 'The sprinkler. It is raining, so the grass is wet already.'], tubover: ['bath', 'is too full, and the water spills out.', 'The bathtub. It is so full that the water runs over.'] };
+function qwfSaveLook(rng) { const save = rng() < 0.5; const [mine, theirs] = save ? [QWF_SAVERS, QWF_WASTERS] : [QWF_WASTERS, QWF_SAVERS]; const a = pick(rng, Object.keys(mine)); const no = qwfSome(rng, Object.keys(theirs).filter((x) => theirs[x][0] !== mine[a][0]), 1); const no2 = Object.keys(theirs).filter((x) => x !== no[0] && theirs[x][0] !== mine[a][0]); const two = [no[0], pick(rng, no2)];
+  return qwfAsk(rng, { k: `save ${mine[a][0]}`, prompt: save ? 'Which one saves water?' : 'Which one wastes water?', a: qwfT(a), say: mine[a][2], wrong: two.map((t) => [qwfT(t), theirs[t][1], qwfCall(t)]) }); }
+// Why do we save it? The reasons the lesson gave, asked one at a time.
+const QWF_WHY = [
+  ['salty', 'drops', 'Here is all the Earth\'s water as one hundred drops. What are most of them?', 'Salty', [['Fresh', 'is what the three drops in the rings are.'], ['Frozen', 'is only a few drops. The ocean is not ice.']], 'Salty. About ninety-seven of the hundred drops are salt water.'],
+  ['few', 'drops', 'The drops in the rings are fresh water. How many are there?', 'Three', [['One hundred', 'is all the drops together.'], ['Ninety-seven', 'is how many are salty.']], 'Three. Only a few drops out of a hundred are fresh.'],
+  ['ice', 'three', 'Here are the three fresh drops. What are two of them?', 'Ice', [['Rain', 'falls and runs away. This water is hard and frozen.'], ['Salt water', 'is not here. All three of these are fresh.']], 'Ice. Most of the Earth\'s fresh water is frozen in very cold places.'],
+  ['ocean', null, 'The ocean is full of water. Why can we not just drink that?', 'It is too salty', [['It is too blue', 'is only how it looks. Color does not stop us.'], ['It is too cold', 'is not the reason. We drink cold water all the time.']], 'It is too salty. Salt water makes people thirstier, and it can make them sick.'],
+  ['share', null, 'Who needs the fresh water in a river?', 'Plants, animals and people', [['Only people', 'leaves out the fish, the deer and the trees.'], ['Only fish', 'leaves out the deer, the trees and us.']], 'Plants, animals and people. When we use less, more is left for all of them.'],
+  ['little', null, 'Why is it good to save fresh water?', 'There is only a little, and we all share it', [['There is none left on Earth', 'is not so. Rain keeps bringing more.'], ['Water is bad for us', 'is not so. People need it every day.']], 'There is only a little, and we all share it. That is why we do not waste it.'],
+  ['never', null, 'We save water in lots of ways. What do we never cut back on?', 'Drinking when we are thirsty', [['Hosing the sidewalk', 'can stop. A broom works too.'], ['Letting the tap run', 'can stop, and nobody minds.']], 'Drinking when we are thirsty. Drink all the water you need, and wash your hands well too.'],
+  ['clean', null, 'River water is on its way to our taps. What do workers do to it first?', 'They clean it', [['They add salt', 'would make it bad to drink.'], ['They paint it blue', 'is silly. Nobody drinks paint.']], 'They clean it. That is a lot of work, so we do not waste it.'],
+];
+function qwfSaveWhy(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_WHY); return qwfAsk(rng, { k: `why ${k}`, prompt, show: show ? `eco.${show}` : null, size: 160, a, wrong, say }); }
+// What keeps the pond clean? Something somebody has in a hand beside the water, and what to do with it.
+const QWF_CLEAN = [
+  ['picnic', 'The picnic by the pond is over. There are cups and bags on the grass.', 'Put them in the trash can', [['Leave them for the ducks', 'could hurt a duck that eats one.'], ['Hide them in the tall grass', 'does not help. Rain and wind can still move them.']], 'Put them in the trash can. Then the rain cannot wash them into the water.'],
+  ['full', 'The trash can by the pond is full to the top.', 'Take the trash home', [['Pile it up beside the can', 'lets the wind blow it into the pond.'], ['Drop it in the water', 'makes the pond dirty right away.']], 'Take the trash home. A full can spills, and the wind does the rest.'],
+  ['glass', 'Thandeka sees a broken bottle in the sand by the lake.', 'Tell a grown-up', [['Pick it up herself', 'could cut her hand.'], ['Kick it into the lake', 'puts sharp glass where people and fish swim.']], 'Tell a grown-up. A grown-up can pick up sharp things safely.'],
+  ['bag', 'A plastic bag is blowing toward the stream. Thandeka\'s dad is right there.', 'Ask Dad to catch it', [['Let it blow away', 'lets it end up in the water.'], ['Run into the stream after it', 'is not safe. Moving water is strong.']], 'Ask Dad to catch it. A bag in a stream can float all the way to the ocean.'],
+  ['dog', 'The dog leaves a mess on the grass by the pond.', 'Dad picks it up in a bag', [['Leave it for the rain', 'lets the rain carry it into the pond.'], ['Push it into the pond', 'puts germs in the water.']], 'Dad picks it up in a bag. It has germs in it, and they should not get in the water.'],
+  ['street', 'Thandeka has a candy wrapper, and she is walking home along the street.', 'Keep it until she finds a trash can', [['Drop it down the storm drain', 'sends it through a pipe to a stream or a lake.'], ['Drop it in the street', 'lets the rain carry it to the storm drain.']], 'Keep it until she finds a trash can. A pocket is a good place for a wrapper.'],
+  ['gloves', 'Thandeka sees an old cup on the grass by the pond. Her grown-up has gloves.', 'Pick it up with a grown-up', [['Wait for the rain to take it', 'lets it end up in the pond.'], ['Push it into the water', 'makes the pond dirty right away.']], 'Pick it up with a grown-up. With gloves on, their hands stay clean too.'],
+  ['boat', 'Lunch is over in a little boat on the lake. There are wrappers all around.', 'Put them in a bag', [['Drop them over the side', 'makes the lake dirty right away.'], ['Set them on the edge', 'lets the wind blow them into the lake.']], 'Put them in a bag. The bag goes home with the family.'],
+];
+function qwfKeepClean(rng) { const [k, story, a, wrong, say] = pick(rng, QWF_CLEAN); return qwfAsk(rng, { k: `clean ${k}`, story, prompt: 'What keeps the water clean?', a, wrong, say }); }
+// What happens next? A cause by the water, and three pictures.
+const QWF_AFTER = [
+  { a: 'trashpond', k: 'bank', s: 'There is trash on the bank of the pond. Now a hard rain falls.', no: { trashbank: 'shows the trash still up on the grass, and hard rain washes it down.', binpond: 'shows the trash in the can, and nobody picked it up.' }, say: 'The trash is in the pond. The rain washed it down the bank.' },
+  { a: 'trashpond', k: 'wind', s: 'Cups and bags lie on the grass by the pond. A strong wind blows them toward the water.', no: { trashbank: 'shows the trash where it was, and the wind is moving it.', drain: 'shows a street, and this is a pond.' }, say: 'The trash is in the pond. Wind can carry trash, just as rain can.' },
+  { a: 'binpond', k: 'bank', s: 'There is trash on the bank of the pond. A family puts all of it in the can before it rains.', no: { trashpond: 'shows trash in the water, and the family put it all in the can.', trashbank: 'shows trash on the grass, and the family picked it all up.' }, say: 'The pond is clean, and the duck has a good place to swim.' },
+  { a: 'drain', k: 'street', s: 'Somebody drops a cup and a bag in the street. Then it rains and rains.', no: { binpond: 'shows trash in a can, and nobody put this trash in one.', trashbank: 'shows trash by a pond, and this trash is in the street.' }, say: 'The rain carries the trash to the storm drain. From there a pipe can take it to a stream.' },
+  { a: 'trashpond', k: 'street', s: 'Rain washes a cup, a can and a bag down the storm drain. The pipe goes to a pond.', no: { drain: 'came before. Now the trash is down in the pipe.', binpond: 'shows trash in a can, and this trash went down a pipe.' }, say: 'The trash is in the pond. So a cup dropped far away can still end up here.' },
+  { a: 'tubover', k: 'bath', s: 'The bathtub is full, and nobody turns the water off.', no: { tapoff: 'is off, and the water in the tub is still running.', drip: 'loses one drop at a time, and this water is running fast.' }, say: 'The water runs over the side. It is time to call a grown-up and turn it off.' },
+  { a: 'barrel', k: 'barrel', s: 'A big barrel stands under the roof\'s pipe. Now it rains.', no: { sprinkler: 'shows water going onto wet grass.', broom: 'is for leaves, and it does not catch rain.' }, say: 'The barrel fills up with rain. It can water the garden on a dry day.' },
+  { a: 'broom', k: 'walk', s: 'The sidewalk has leaves on it, and Thandeka\'s brother wants to use no water.', no: { hosewalk: 'uses lots of water.', sprinkler: 'uses lots of water, and it does not move leaves.' }, say: 'He gets the broom. The leaves are gone, and no water is.' },
+];
+function qwfTrashNext(rng) { const r = qwfRow(rng, QWF_AFTER); return qwfAsk(rng, { k: `next ${r.k}`, story: r.s, prompt: 'What will we see next?', a: qwfT(r.a), say: r.say, wrong: qwfPics(r.no) }); }
+
+// ---- A little world in glass ----
+// Living, or not? Three things from the two glass worlds, and only one of them is the kind asked for.
+const QWF_ALIVE = { fern: ['It needs water and light, and new ferns can grow from it.', 'is living. It needs water and light, and it grows.'], snail: ['It eats leaves, and snails lay eggs.', 'is living. It eats, and it grows.'], moss: ['It is a tiny plant. It needs water and light.', 'is living. It is a plant, and it needs water and light.'], fish: ['It eats and grows, and fish can have young.', 'is living. It eats, and it grows.'], waterplant: ['It needs light, and it grows new leaves.', 'is living. It needs light, and it grows.'], pondsnail: ['It eats water plants, and snails lay eggs.', 'is living. It eats, and it grows.'] };
+const QWF_STILL = { rock: ['It needs nothing, and it never grows.', 'is not living. It needs no food and no water.'], water: ['It moves, but it needs nothing, and it never has young.', 'is not living. It moves, but it needs nothing.'], gravel: ['It is lots of tiny rocks. They need nothing.', 'is not living. It is lots of tiny rocks.'], bubbles: ['They move up and up, but they are only air.', 'are not living. They are only air.'], lamp: ['Sunlight helps living things, but it needs nothing itself.', 'is not living. It needs no food and no water.'], tankpot: ['Somebody made it from clay. It needs nothing.', 'is not living. Somebody made it from clay.'] };
+function qwfTankLive(rng) { const live = rng() < 0.5; const [mine, theirs] = live ? [QWF_ALIVE, QWF_STILL] : [QWF_STILL, QWF_ALIVE]; const a = pick(rng, Object.keys(mine)); return qwfAsk(rng, { k: `tank ${a}`, prompt: live ? 'Which one is living?' : 'Which one is not living?', a: qwfT(a), say: `${qwfCall(a)}. ${mine[a][0]}`, wrong: qwfSome(rng, Object.keys(theirs)).map((t) => [qwfT(t), theirs[t][1], qwfCall(t)]) }); }
+// What does it use that for? A living thing, and a thing that is not alive.
+const QWF_USES = [
+  ['snailrock', 'What does this snail use the rock for?', 'To hide under', [['To eat', 'is not it. Snails eat leaves, and this is hard rock.'], ['To play catch', 'is not it. A snail has no hands.']], 'To hide under. It is dark and damp there, so the snail stays wet.', 'snailrock'],
+  ['fern', 'What does this fern use the soil for?', 'To hold on and to get water', [['To hide under', 'is not it. A fern needs to be up in the light.'], ['To swim in', 'is not it. A fern does not swim.']], 'To hold on and to get water. Its roots do both jobs.', 'soil'],
+  ['fern', 'The fern\'s leaves open toward the window. What do they use the light for?', 'To make food', [['To see', 'is not it. A fern has no eyes.'], ['To dry off', 'is not it. A fern likes to stay damp.']], 'To make food. Plants make their own food with light.', 'light'],
+  ['waterplant', 'What does this water plant use the gravel for?', 'To hold on with its roots', [['To eat', 'is not it. A plant makes its own food with light.'], ['To breathe', 'is not it. Gravel is only tiny rocks.']], 'To hold on with its roots. That way it does not float away.', 'gravel'],
+  ['hidefish', 'What does this fish use the clay pot for?', 'To hide in', [['To drink from', 'is not it. The water is all around the fish.'], ['To make food in', 'is not it. A fish does not cook.']], 'To hide in. Many fish like to have a place of their own.', 'tankpot'],
+  ['fish', 'A fish gets two things from water. One is a place to swim. What is the other?', 'Air', [['Light', 'comes from the window or a lamp.'], ['A nest', 'is not something water gives.']], 'Air. There is air mixed into the water, and the fish takes it in with its gills.', 'fishwater'],
+  ['bubbles', 'A pump blows bubbles into the fish\'s tank. What do they help to put in the water?', 'Air', [['Food', 'comes from a grown-up\'s hand.'], ['Salt', 'is not in the bubbles, and this fish needs fresh water.']], 'Air. The bubbles stir the water, and more air gets into it.', 'bubbles'],
+  ['snail', 'The soil in here is damp. What does that do for the snail?', 'It keeps its body wet', [['It gives it a tan', 'is silly. A snail hides from the sun.'], ['It makes its shell soft', 'is not so. The shell stays hard.']], 'It keeps its body wet. A snail must not dry out.', 'damp'],
+  ['moss', 'Moss has no roots like a tree. What does it still need from the damp soil and the air?', 'Water', [['Fish', 'is not something a plant needs.'], ['Shoes', 'is silly. Moss has no feet.']], 'Water. Every plant needs water, even a tiny one.', 'moss'],
+];
+function qwfTankFor(rng) { const [show, prompt, a, wrong, say, k] = qwfRow(rng, QWF_USES.map((r) => Object.assign([...r], { a: r[2] }))); return qwfAsk(rng, { k: `uses ${k}`, prompt, show: `eco.${show}`, size: 140, a, wrong, say }); }
+// Where did the drops come from, and where do they go? The water's trip around the terrarium.
+const QWF_DROPS = [
+  ['from', 'glassdrops', 'Nobody poured any water on this glass. Where did the drops come from?', 'From the soil and the leaves', [['From a hole in the glass', 'is not it. The glass has no hole.'], ['From the rock', 'is not it. A rock has no water to give.']], 'From the soil and the leaves. Their water went into the air, and the cool glass turned it back into drops.'],
+  ['go', 'glassdrops', 'The drops on the glass get big and heavy. Where do they go?', 'Down into the soil', [['Out through the lid', 'is not it. The lid is shut.'], ['Up to the clouds', 'is too far. The lid keeps them in.']], 'Down into the soil. The fern can drink them again.'],
+  ['again', 'glassdrops', 'The drops roll down into the soil. Who can use that water again?', 'The fern\'s roots', [['The glass', 'needs no water. It is not living.'], ['The lid', 'needs no water. It is not living.']], 'The fern\'s roots. The same water goes around and around.'],
+  ['like', 'glassdrops', 'Water goes up into the air and comes back down as drops. What is that like?', 'Rain', [['Thunder', 'is a loud sound, and this is quiet.'], ['A shadow', 'is dark and dry.']], 'Rain. It is like a tiny rainy day inside the glass.'],
+  ['open', 'glassdry', 'Somebody takes the lid off for many days. What happens to the soil?', 'It dries out', [['It turns to ice', 'needs a freezer. The room is warm.'], ['It gets wetter', 'needs more water, and nobody poured any.']], 'It dries out. With no lid, the water goes off into the air of the room.'],
+  ['less', 'glassdrops', 'The lid stays on. Why does this fern need so little watering?', 'The water stays inside', [['The fern hates water', 'is not so. Every plant needs water.'], ['The rock makes water', 'is not so. A rock makes nothing.']], 'The water stays inside. It goes up, and it comes back down.'],
+  ['see', 'glassdry', 'The glass is clear here. What will you see on it when water from the air turns back into drops?', 'Little drops', [['Little leaves', 'grow on plants, not on glass.'], ['Little rocks', 'do not come out of the air.']], 'Little drops. Water in the air is hard to see, until the glass turns it back into drops.'],
+];
+function qwfTankDrops(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_DROPS); return qwfAsk(rng, { k: `drops ${k}`, prompt, show: `eco.${show}`, size: 140, a, wrong, say }); }
+// Something is gone from the tank. Who is in trouble first?
+const QWF_GONE = [
+  { a: 'fern', k: 'dark', s: 'The terrarium is in a dark closet for many weeks. There is no light at all.', no: { snail: 'eats leaves, so its trouble comes later.', rock: 'needs no light. It needs nothing at all.' }, say: 'The fern. It makes its food with light. When its leaves are gone, the snail is hungry too.' },
+  { a: 'waterplant', k: 'dark', s: 'Nobody opens the curtains or turns on a lamp by the fish tank for many weeks.', no: { fish: 'gets its food from a person, not from the light.', gravel: 'needs no light. It is only tiny rocks.' }, say: 'The water plant. It makes its food with light.' },
+  { a: 'snail', k: 'leaves', s: 'All the leaves in the terrarium are gone. There is water, and there is light.', no: { rock: 'eats nothing, so it does not miss them.', lamp: 'eats nothing. It is not living.' }, say: 'The snail. Leaves are its food.' },
+  { a: 'fish', k: 'pump', s: 'The pump stops, and there is less and less air in the water.', no: { gravel: 'needs no air. It is not living.', tankpot: 'needs no air. It is not living.' }, say: 'The fish. It takes in air from the water with its gills. A grown-up fixes the pump fast.' },
+  { a: 'snail', k: 'rock', s: 'Somebody takes away the rock, and the sun shines right in.', no: { fern: 'holds on to the soil, so it does not need the rock.', soil: 'is not living. It misses nothing.' }, say: 'The snail. The rock was its dark, damp place to hide.' },
+  { a: 'waterplant', k: 'gravel', s: 'Somebody takes all the gravel out of the fish tank.', no: { fish: 'swims, so it does not hold on to the gravel.', bubbles: 'are only air. They miss nothing.' }, say: 'The water plant. Its roots held on to the gravel, and now it floats around.' },
+  { a: 'fern', k: 'soil', s: 'Somebody takes all the soil out of the terrarium.', no: { rock: 'needs no soil. It needs nothing at all.', lamp: 'needs no soil. It is not living.' }, say: 'The fern. Its roots need soil to hold on to, and that is where its water is.' },
+  { a: 'fish', k: 'food', s: 'Everyone goes on a trip, and nobody feeds the pet in the tank.', no: { waterplant: 'makes its own food with light.', gravel: 'eats nothing. It is not living.' }, say: 'The fish. A pet needs a person to feed it, so somebody must stop by every day.' },
+];
+function qwfTankGone(rng) { const r = qwfRow(rng, QWF_GONE); return qwfAsk(rng, { k: `gone ${r.k}`, story: r.s, prompt: 'Who is in trouble first?', a: qwfT(r.a), say: r.say, wrong: qwfPics(r.no) }); }
+// Which of these three is not alive, and is still needed? One wrong choice is living, and the other is no help.
+const QWF_NEEDS = [
+  { a: 'water', k: 'fishwater', q: 'Which one is not living, and the fish needs it?', no: { waterplant: 'is living. We want something that is not alive.', soil: 'is not living, but this fish does not need any.' }, say: 'Water. It is not living, and a fish cannot live without it.' },
+  { a: 'lamp', k: 'light', q: 'Which one is not living, and the fern needs it to make food?', no: { snail: 'is living, and it would eat the fern.', tankpot: 'is not living, but it does not help a fern make food.' }, say: 'The sunlight. It is not living, and the fern makes its food with it.' },
+  { a: 'soil', k: 'soil', q: 'Which one is not living, and the fern holds on to it?', no: { moss: 'is living. It is a tiny plant.', bubbles: 'are not living, but nothing can hold on to them.' }, say: 'Soil. It is not living, and the fern\'s roots hold on to it.' },
+  { a: 'rock', k: 'snailrock', q: 'Which one is not living, and the snail hides under it?', no: { fish: 'is living, and it lives in water.', bubbles: 'are not living, but nothing can hide under them.' }, say: 'The rock. It is not living, and it makes a dark, damp place for the snail.' },
+  { a: 'gravel', k: 'gravel', q: 'Which one is not living, and it holds the water plant down?', no: { fish: 'is living, and it swims away.', bubbles: 'are not living, and they float up.' }, say: 'The gravel. It is not living, and the plant\'s roots hold on to it.' },
+  { a: 'bubbles', k: 'bubbles', q: 'Which ones are not living, and they help put air in the water?', no: { pondsnail: 'is living. We want something that is not alive.', gravel: 'is not living, but tiny rocks put no air in the water.' }, say: 'The bubbles. They are not living, and they help the fish get air.' },
+  { a: 'tankpot', k: 'tankpot', q: 'Which one is not living, and the fish can hide inside it?', no: { waterplant: 'is living. We want something that is not alive.', lamp: 'is not living, but nobody can hide inside sunlight.' }, say: 'The clay pot. It is not living, and it makes a good place to hide.' },
+  { a: 'water', k: 'fernwater', q: 'Which one is not living, and both the fern and the fish need it?', no: { snail: 'is living. We want something that is not alive.', gravel: 'is not living, but the fern does not need it.' }, say: 'Water. The fern drinks it, and the fish swims and breathes in it.' },
+];
+function qwfTankNeed(rng) { const r = qwfRow(rng, QWF_NEEDS); return qwfAsk(rng, { k: `uses ${r.k}`, prompt: r.q, a: qwfT(r.a), say: r.say, wrong: qwfPics(r.no) }); }
+
+// ---- A chain that starts with the sun ----
+// Four chains, each a plant, an animal that eats it and an animal that eats that one. The sun stands before every plant.
+export const QWF_CHAINS = { field: ['grass', 'hopper', 'bluebird'], tree: ['oakleaf', 'caterpillar', 'bluebird'], wood: ['acorns', 'mouse', 'owl'], pond: ['waterplant', 'pondsnail', 'duck'], marsh: ['grass', 'hopper', 'frog'] };
+const QWF_IN = { grass: 'the grass', hopper: 'the grasshopper', bluebird: 'the bluebird', oakleaf: 'the oak leaf', caterpillar: 'the caterpillar', acorns: 'the acorns', mouse: 'the mouse', owl: 'the owl', waterplant: 'the water plant', pondsnail: 'the pond snail', duck: 'the duck', frog: 'the frog', sun: 'the sun' };
+const QWF_PLANTS = ['grass', 'oakleaf', 'acorns', 'waterplant']; const qwfMany = (t) => t === 'acorns';
+const qwfChain = (xs) => xs.map((t) => (t === 'gap' ? 'gap' : (QWF_TILE[t] || `eco.${t}`))).join('+to+');
+// Who is first, in the middle and last? One chain, its three shuffled as tiles.
+const QWF_AT = ['Which one comes right after the sun?', 'Which one comes in the middle?', 'Which one comes last?'];
+function qwfChainOrder(rng) { const c = pick(rng, Object.keys(QWF_CHAINS)); const xs = QWF_CHAINS[c]; const at = randInt(rng, 0, 2); const a = xs[at]; const N = QWF_IN; const role = (t) => { const i = xs.indexOf(t); return i === 0 ? qwfMany(t) ? 'come from a plant, so they go right after the sun.' : 'makes its own food with sunlight, so it goes right after the sun.' : i === 1 ? 'eats a plant, so it is in the middle.' : 'eats an animal, so it comes last.'; };
+  return qwfAsk(rng, { k: [`chain ${xs[0]} ${xs[1]}`, `chain ${xs[1]} ${xs[2]}`], story: 'Put these three in a food chain. The sun is already there.', prompt: QWF_AT[at], a: qwfT(a), say: [`${qwfBig(N[a])}. A plant makes its own food with sunlight, so it stands next to the sun.`, `${qwfBig(N[a])}. It eats ${N[xs[0]]}, and ${N[xs[2]]} eats it.`, `${qwfBig(N[a])}. It eats ${N[xs[1]]}.`][at], wrong: xs.filter((t) => t !== a).map((t) => [qwfT(t), role(t), qwfBig(N[t])]) }); }
+// Who eats it, and what does it eat? Only what these pages say each one eats; a wrong tile is one that never eats it, never one that might.
+const QWF_EATEN = [
+  ['grass', 'hopper', ['owl', 'bluebird', 'frog']], ['waterplant', 'pondsnail', ['owl', 'bluebird']], ['acorns', 'mouse', ['owl', 'frog', 'pondsnail']], ['oakleaf', 'caterpillar', ['owl', 'frog']],
+  ['hopper', 'bluebird', ['caterpillar', 'pondsnail']], ['caterpillar', 'bluebird', ['hopper', 'pondsnail']], ['mouse', 'owl', ['hopper', 'caterpillar', 'duck']], ['pondsnail', 'duck', ['hopper', 'caterpillar']], ['hopper', 'frog', ['caterpillar', 'pondsnail']],
+];
+const QWF_FOOD = [
+  ['hopper', 'grass', ['owl', 'mouse', 'bluebird']], ['bluebird', 'hopper', ['grass', 'owl']], ['frog', 'hopper', ['grass', 'owl']], ['mouse', 'acorns', ['owl', 'duck', 'frog']], ['owl', 'mouse', ['grass', 'waterplant', 'oakleaf']], ['pondsnail', 'waterplant', ['duck', 'hopper']], ['duck', 'pondsnail', ['owl', 'mouse']], ['caterpillar', 'oakleaf', ['bluebird', 'owl']],
+];
+const QWF_EAT_SAY = { hopper: 'eats grass and other plants.', bluebird: 'eats bugs, and berries too.', frog: 'eats bugs and other small animals.', mouse: 'eats acorns and seeds.', owl: 'eats mice and other small animals.', pondsnail: 'eats plants in the water.', duck: 'eats snails and water plants.', caterpillar: 'eats leaves.' };
+const QWF_DIET = { hopper: 'plants', bluebird: 'bugs and berries', frog: 'bugs and small animals', mouse: 'seeds and nuts', owl: 'small animals', pondsnail: 'what grows in the pond', duck: 'small things in the pond', caterpillar: 'plants' };
+function qwfChainEats(rng) { if (rng() < 0.5) { const [f, a, no] = qwfRow(rng, QWF_EATEN.map((r) => Object.assign([...r], { a: r[1] }))); return qwfAsk(rng, { k: `chain ${f} ${a}`, prompt: `Who eats ${QWF_IN[f]}?`, a: qwfT(a), say: `${qwfBig(QWF_IN[a])} ${QWF_EAT_SAY[a]}`, wrong: qwfSome(rng, no).map((t) => [qwfT(t), QWF_EAT_SAY[t], qwfBig(QWF_IN[t])]) }); }
+  const [who, a, no] = pick(rng, QWF_FOOD); return qwfAsk(rng, { k: `chain ${a} ${who}`, prompt: `What does ${QWF_IN[who]} eat?`, a: qwfT(a), say: `${qwfBig(QWF_IN[a])}. ${qwfBig(QWF_IN[who])} ${QWF_EAT_SAY[who]}`, wrong: qwfSome(rng, no).map((t) => [qwfT(t), `${qwfMany(t) ? 'are' : 'is'} not food for ${QWF_IN[who]}. ${qwfBig(QWF_IN[who])} eats ${QWF_DIET[who]}.`, qwfBig(QWF_IN[t])]) }); }
+// What is missing from the chain? The chain as a picture with one page empty.
+function qwfChainMissing(rng) { const c = pick(rng, Object.keys(QWF_CHAINS)); const xs = QWF_CHAINS[c]; const at = randInt(rng, 0, 2); const full = ['sun', ...xs]; const a = xs[at]; const show = at === 0 ? full.slice(0, 3) : full.slice(1); const pic = qwfChain(show.map((t) => (t === a ? 'gap' : t))); const eats = (who, food) => [...QWF_EATEN.map(([f, w]) => [w, f]), ...QWF_MAY].some(([w, f]) => w === who && f === food);
+  const fits = (t) => (at === 0 ? QWF_PLANTS.includes(t) && eats(xs[1], t) : at === 1 ? eats(t, xs[0]) && eats(xs[2], t) : eats(t, xs[1])); const others = [...new Set(Object.values(QWF_CHAINS).flat())].filter((t) => t !== a && !xs.includes(t) && !fits(t)); const near = others.filter((t) => QWF_PLANTS.includes(t) === (at === 0)); const far = others.filter((t) => QWF_PLANTS.includes(t) !== (at === 0)); const N = QWF_IN; const does = at === 0 ? '' : at === 1 ? `eat ${N[xs[0]]}` : `eat ${N[xs[1]]}`;
+  const why = (t) => (at === 0 ? (QWF_PLANTS.includes(t) ? `${qwfMany(t) ? 'are' : 'is'} not what ${N[xs[1]]} eats here.` : 'cannot make food from sunlight. Only a plant can stand here.') : QWF_PLANTS.includes(t) ? `${qwfMany(t) ? 'eat' : 'eats'} nothing. We need an animal here.` : at === 1 && eats(t, xs[0]) ? `is not food for ${N[xs[2]]}.` : `does not ${does}.`);
+  return qwfAsk(rng, { k: at === 2 ? `chain ${xs[1]} ${xs[2]}` : `chain ${xs[0]} ${xs[1]}`, prompt: 'Which one is missing from this food chain?', show: pic, a: qwfT(a), say: at === 0 ? `${qwfBig(N[a])}. It takes in the sunlight, and ${N[xs[1]]} eats it.`.replace('The acorns. It takes in the sunlight', 'The acorns. The oak tree makes them with sunlight').replace('and the mouse eats it', 'and the mouse eats them') : at === 1 ? `${qwfBig(N[a])}. It eats ${N[xs[0]]}, and ${N[xs[2]]} eats it.` : `${qwfBig(N[a])}. It eats ${N[xs[1]]}.`, wrong: [...qwfSome(rng, near, 1), ...shuffle(rng, far)].slice(0, 2).map((t) => [qwfT(t), why(t), qwfBig(N[t])]) }); }
+// Pairs that may well be so, though no line of this lesson says them (a mouse eats bugs, an owl may eat a frog): never offered as wrong.
+export const QWF_MAY = [['mouse', 'grass'], ['mouse', 'oakleaf'], ['mouse', 'hopper'], ['mouse', 'caterpillar'], ['mouse', 'pondsnail'], ['duck', 'grass'], ['duck', 'waterplant'], ['duck', 'acorns'], ['duck', 'hopper'], ['duck', 'caterpillar'], ['duck', 'frog'], ['owl', 'frog'], ['owl', 'hopper'], ['owl', 'caterpillar'], ['owl', 'bluebird'], ['owl', 'duck'], ['frog', 'caterpillar'], ['frog', 'pondsnail'], ['frog', 'mouse'], ['owl', 'pondsnail'], ['hopper', 'oakleaf'], ['caterpillar', 'grass'], ['caterpillar', 'acorns'], ['pondsnail', 'grass'], ['pondsnail', 'oakleaf'], ['bluebird', 'pondsnail'], ['hopper', 'waterplant'], ['caterpillar', 'waterplant'], ['bluebird', 'mouse'], ['hopper', 'acorns']];
+// One link is gone. Who goes hungry first?
+const QWF_LOST = [
+  { a: 'hopper', c: 'field', s: 'All the grass in the field is gone.', no: { bluebird: 'goes hungry later. It never eats grass.', owl: 'eats mice, not grass.' }, say: 'The grasshopper. Grass is its food.' },
+  { a: 'bluebird', c: 'field', s: 'The grass is fine, but all the grasshoppers are gone.', no: { grass: 'eats nothing. It makes its own food with sunlight.', caterpillar: 'eats leaves, not grasshoppers.' }, say: 'The bluebird. It must look for berries and other bugs now.' },
+  { a: 'caterpillar', c: 'tree', s: 'All the oak leaves have come down, and the branch is bare.', no: { bluebird: 'goes hungry later. It never eats leaves.', owl: 'eats mice, not leaves.' }, say: 'The caterpillar. Leaves are its food.' },
+  { a: 'mouse', c: 'wood', s: 'This fall there are no acorns under the oak tree.', no: { owl: 'goes hungry later. It never eats acorns.', frog: 'eats bugs, not acorns.' }, say: 'The mouse. It must look for other seeds now.' },
+  { a: 'owl', c: 'wood', s: 'There are plenty of acorns, but the mice have all moved away.', no: { acorns: 'eat nothing. They come from a tree.', caterpillar: 'eats leaves, not mice.' }, say: 'The owl. Mice are its food.' },
+  { a: 'pondsnail', c: 'pond', s: 'The plants in the pond are all gone.', no: { bluebird: 'eats bugs and berries, not water plants.', owl: 'eats mice, not water plants.' }, say: 'The pond snail. Plants in the water are its food.' },
+  { a: 'frog', c: 'marsh', s: 'The grass is tall and green, but there is not one grasshopper or other bug in it.', no: { grass: 'eats nothing. It makes its own food with sunlight.', pondsnail: 'eats plants in the water, not bugs.' }, say: 'The frog. Bugs are its food.' },
+];
+function qwfChainGone(rng) { const r = qwfRow(rng, QWF_LOST); return qwfAsk(rng, { k: [`gone ${r.c} ${r.a}`, `chain ${r.a}`], story: r.s, prompt: 'Who goes hungry first?', a: qwfT(r.a), say: r.say, wrong: qwfPics(r.no) }); }
+// Which way does the arrow point? Two pages with a plain line between them, either one on the left.
+const QWF_LINKS = [['grass', 'hopper'], ['hopper', 'bluebird'], ['caterpillar', 'bluebird'], ['oakleaf', 'caterpillar'], ['acorns', 'mouse'], ['mouse', 'owl'], ['waterplant', 'pondsnail'], ['pondsnail', 'duck'], ['hopper', 'frog']];
+function qwfChainArrow(rng) { const [f, w] = pick(rng, QWF_LINKS); const left = rng() < 0.5; const tok = (t) => QWF_TILE[t] || `eco.${t}`; const N = QWF_IN; return qwfAsk(rng, { k: `chain ${f} ${w}`, prompt: 'Which way should the arrow point?', show: `${tok(left ? f : w)}+link+${tok(left ? w : f)}`, a: `To ${N[w]}`, say: `To ${N[w]}. The arrow points to the one who eats.`, wrong: [[`To ${N[f]}`, 'points at the food. We want the one who eats.'], ['Both ways', 'would say that each one eats the other.']] }); }
+// Why? The chain read from its far end back to the sun.
+const QWF_CHAIN_WHY = [
+  ['needs', 'eco.grass+to+eco.hopper+to+eco.bluebird', 'The bluebird never takes a bite of grass. Why does it need the grass?', 'Its food eats the grass', [['It likes to look at a green yard', 'is not it. This is about lunch.'], ['It drinks the grass', 'is not it. Birds drink water.']], 'Its food eats the grass. With no grass there are no grasshoppers for the bird.'],
+  ['sun', 'eco.sun+to+eco.grass+to+eco.hopper', 'Why does the chain start with the sun?', 'Plants make food with its light', [['The sun eats the grass', 'is not so. The sun eats nothing.'], ['The sun is the biggest and the brightest', 'is so, but a chain is not about size.']], 'Plants make food with its light. No light, no plants, and no food for anyone.'],
+  ['owl', 'eco.acorns+to+eco.mouse+to+one.owl', 'The owl never eats acorns. Why does it need the oak tree?', 'The tree feeds the mouse', [['The tree feeds the owl acorns', 'is not so. Owls do not eat acorns.'], ['The owl eats the bark', 'is not so. Owls eat small animals.']], 'The tree feeds the mouse. Then the mouse feeds the owl.'],
+  ['arrow', 'eco.grass+to+eco.hopper', 'What does this arrow tell us?', 'The food goes to the grasshopper', [['The grass eats the grasshopper', 'would need the arrow to point the other way.'], ['The grasshopper hops away fast that way', 'is not it. The arrow is not about hopping.']], 'The food goes to the grasshopper. The arrow points to the one who eats.'],
+  ['own', 'eco.sun+to+eco.oakleaf+to+eco.caterpillar', 'Which one in this chain makes its own food?', 'The leaf', [['The caterpillar', 'cannot make food. It has to eat.'], ['The sun', 'gives light. It does not make food for itself.']], 'The leaf. Leaves make food with sunlight, air and water.'],
+  ['back', 'eco.waterplant+to+eco.pondsnail+to+one.duck', 'The duck ate the snail, and the snail ate the plant. Where did the plant get its food?', 'It made its own, with sunlight', [['It ate a smaller plant down below it', 'is not so. A water plant does not eat.'], ['The duck fed it', 'is not so. Go back along the arrows.']], 'It made its own, with sunlight. Every one of our chains goes back to the sun.'],
+  ['two', 'eco.grass+to+eco.hopper+to+one.frog', 'A bluebird and a frog live by the same field. What can they both eat?', 'Grasshoppers', [['Grass', 'is what the grasshopper eats.'], ['Sunlight', 'is what plants use to make food.']], 'Grasshoppers. One animal can be in more than one food chain.'],
+];
+function qwfChainWhy(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_CHAIN_WHY); return qwfAsk(rng, { k: `reason ${k}`, prompt, show, a, wrong, say }); }
+Object.assign(GENERATORS, {
+  'qwf-earth-for': (rng) => qwfEarthFor(rng), 'qwf-earth-who': (rng) => qwfEarthWho(rng), 'qwf-earth-what': (rng) => qwfEarthWhat(rng), 'qwf-earth-kind': (rng) => qwfEarthKind(rng), 'qwf-earth-else': (rng) => qwfEarthElse(rng),
+  'qwf-save-which': (rng) => qwfSaveWhich(rng), 'qwf-save-look': (rng) => qwfSaveLook(rng), 'qwf-save-why': (rng) => qwfSaveWhy(rng), 'qwf-keep-clean': (rng) => qwfKeepClean(rng), 'qwf-trash-next': (rng) => qwfTrashNext(rng),
+  'qwf-tank-live': (rng) => qwfTankLive(rng), 'qwf-tank-for': (rng) => qwfTankFor(rng), 'qwf-tank-drops': (rng) => qwfTankDrops(rng), 'qwf-tank-gone': (rng) => qwfTankGone(rng), 'qwf-tank-need': (rng) => qwfTankNeed(rng),
+  'qwf-chain-order': (rng) => qwfChainOrder(rng), 'qwf-chain-eats': (rng) => qwfChainEats(rng), 'qwf-chain-missing': (rng) => qwfChainMissing(rng), 'qwf-chain-gone': (rng) => qwfChainGone(rng), 'qwf-chain-arrow': (rng) => qwfChainArrow(rng), 'qwf-chain-why': (rng) => qwfChainWhy(rng),
+});
+// ==== end of pass QW, engineer XF ====
 
 // ---- On the farm, rebuilt (pass QS, engineer A1): Plants we eat, From seed to harvest, Farm animals and A day on the farm. In plain terms:
 // Science now teaches a plant's parts, a plant's needs and an animal's body, so these four ask what Science does not: which part of a plant

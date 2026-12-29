@@ -21396,6 +21396,8 @@ export const COLOR_PAGES = {
   'ruby-goes-to-school': ['D625', 'Two children waving hello to each other in front of a brick school with wide steps and an open door, one with a big hair bow and one with a backpack, flower beds, a bicycle and a big sun'],
   'dr-hector-garcia': ['D626', 'A doctor\'s desk with a big leather bag, a stethoscope, a tall pile of envelopes, a potted cactus and a jar of cotton balls, a window behind it with sailboats on a bay'],
   'two-memorials': ['D627', 'The wide front of the Lincoln Memorial with its tall columns and many steps, two children and a grandfather walking up, a pond with ducks in front, trees on both sides and clouds above'],
+  'look-and-find': ['D655', 'A garden with a big snail on a leaf, a butterfly with matching wings, a ladybug on a stem and a honeycomb hanging from a branch'],
+  'art-everywhere': ['D656', 'A table with a quilt over it, a clay jar with zigzag lines, a round coiled basket and a string of beads, in front of a window'],
   'fast-and-slow': ['D628', 'A turtle plodding along a sandy path with one foot lifted, a small mouse running ahead of it toward a hole in a grassy bank, two drums by the path, one big and one little, with rocks, flowers and clouds'],
   'read-a-rhythm': ['D629', 'A girl and a boy clapping on a striped rug, a drum between them, a sleeping cat curled up beside the drum, a shelf of toys and a window with curtains behind them'],
   'make-a-rhythm': ['D630', 'A child on a front step tapping an upside down bucket like a drum, four flower pots in a row on the step, a dog wagging its tail, a garden gate and a tree'],

@@ -1,4 +1,4 @@
-# Every distinct word of the knowledge and skills of the TEKS sections saved in docs/standards/tea-teks-*.txt, as the Texas Education Agency's chapter PDFs print them (tools/teks-pdf-check.mjs --write; read 2026-12-22). One word a line, lower case, its leading and trailing marks taken off. tests/coverage.test.mjs fails on any word of a saved line that is not here.
+# Every distinct word of the knowledge and skills of the TEKS sections saved in docs/standards/tea-teks-*.txt, as the Texas Education Agency's chapter PDFs print them (tools/teks-pdf-check.mjs --write; read 2026-12-29). One word a line, lower case, its leading and trailing marks taken off. tests/coverage.test.mjs fails on any word of a saved line that is not here.
 0
 1
 1,000
@@ -3180,6 +3180,7 @@ glasses
 glassware
 global
 globalization
+globally
 globe
 globes
 glorious
@@ -3513,6 +3514,7 @@ hugging
 hull
 human
 human-environment
+human-made
 human-use
 humanistic
 humanity
@@ -3826,6 +3828,7 @@ introductory
 intuitively
 invasion
 invasions
+invent
 invention
 inventor
 inverse
@@ -5032,6 +5035,7 @@ ordain
 order
 ordered
 ordering
+orderly
 orders
 ordinance
 oregon
@@ -6392,6 +6396,7 @@ scriptures
 scs
 sculpting
 sculpture
+sculptures
 sculptures/modeled
 sds
 sea

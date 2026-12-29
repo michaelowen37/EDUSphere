@@ -1,0 +1,37 @@
+# Source: Texas Essential Knowledge and Skills for Technology Applications, Grade 1 (19 TAC §126.2)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch126a.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2022 (its title); in classrooms from 2024-2025
+# Read: 2026-12-29
+# Notes: (1) How it was read: by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation kept; a knowledge and skills statement is a heading line, and one with no letters is also a code line under its number alone. (3) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of the section's knowledge and skills in some line here; no mirror was read. (4) The knowledge and skills are subsection (c).
+# Section: 19 Tex. Admin. Code § 126.2 - Technology Applications, Grade 1, Adopted 2022 (The provisions of this §126.2 adopted to be effective August 7, 2022, 47 TexReg 4518)
+## § 126.2 - Technology Applications, Grade 1, Adopted 2022
+## 126.2(c)(1) Computational thinking--foundations. The student explores the core concepts of computational thinking, a set of problem-solving processes that involve decomposition, pattern recognition, abstraction, and algorithms. The student is expected to:
+126.2(c)(1)(A)	identify and discuss a problem or task and break down (decompose) the solution into sequential steps;
+126.2(c)(1)(B)	identify the simple patterns found in the solutions to everyday problems or tasks; and
+126.2(c)(1)(C)	create a simple algorithm (step-by-step instructions) for an everyday task.
+## 126.2(c)(2) Computational thinking--applications. The student, with guidance from an educator, applies the fundamentals of computer science. The student is expected to create a sequence of code that solves a simple problem with or without technology.
+126.2(c)(2)	create a sequence of code that solves a simple problem with or without technology.
+## 126.2(c)(3) Creativity and innovation--innovative design process. The student takes an active role in learning by using a design process to solve authentic problems for a local or global audience, using a variety of technologies. The student is expected to:
+126.2(c)(3)(A)	practice personal skills and behaviors, including following directions and mental agility, needed to implement a design process successfully; and
+126.2(c)(3)(B)	use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance.
+## 126.2(c)(4) Creativity and innovation--emerging technologies. The student understands that technology is dynamic and impacts different communities. The student is expected to identify examples of how technology has impacted different communities.
+126.2(c)(4)	identify examples of how technology has impacted different communities.
+## 126.2(c)(5) Data literacy, management, and representation--collect data. The student defines data and explains how data can be found and collected. The student is expected to:
+126.2(c)(5)(A)	explore and collect many types of data such as preferences or daily routines of people, events, or objects; and
+126.2(c)(5)(B)	conduct a basic search using provided keywords and digital sources with adult assistance.
+## 126.2(c)(6) Digital citizenship--social interactions. The student identifies appropriate ways to communicate in various digital environments. The student is expected to describe and demonstrate respectful behavior within a digital environment.
+126.2(c)(6)	describe and demonstrate respectful behavior within a digital environment.
+## 126.2(c)(7) Digital citizenship--ethics and laws. The student recognizes and practices responsible, legal, and ethical behavior while using digital tools and resources. The student is expected to:
+126.2(c)(7)(A)	explain and demonstrate the importance of acceptable use of digital resources and devices as outlined in local policies or acceptable use policy (AUP); and
+126.2(c)(7)(B)	communicate an understanding that all digital content has owners and explain the importance of respecting others' belongings as they apply to digital content and information.
+## 126.2(c)(8) Digital citizenship--privacy, safety, and security. The student practices safe, legal, and ethical digital behaviors to become a socially responsible digital citizen. The student is expected to:
+126.2(c)(8)(A)	identify ways to keep a user account safe, including not sharing login information and logging off accounts and devices;
+126.2(c)(8)(B)	identify and discuss what information is safe to share online such as hobbies and likes and dislikes and what information is unsafe such as identifying information; and
+126.2(c)(8)(C)	discuss and define cyberbullying with teacher support and guidance.
+## 126.2(c)(9) Practical technology concepts--skills and tools. The student demonstrates knowledge and appropriate use of technology systems, concepts, and operations. The student is expected to:
+126.2(c)(9)(A)	select and use a variety of applications, devices, and online learning environments to create an original product;
+126.2(c)(9)(B)	describe basic computer hardware, including a variety of input and output devices, and software using accurate terminology;
+126.2(c)(9)(C)	perform software application functions such as file management, collaboration, and the creation and revision of digital artifacts using a variety of developmentally appropriate digital tools and resources;
+126.2(c)(9)(D)	practice ergonomically correct keyboarding techniques and developmentally appropriate hand and body positions; and
+126.2(c)(9)(E)	identify, locate, and practice using keys on the keyboard, including upper- and lower-case letters, numbers, and special keys such as space bar, shift, and backspace.

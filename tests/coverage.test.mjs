@@ -334,12 +334,13 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'tea-teks-math-grade-6-precalculus-2012.txt': 'f00d95c015ca37103b3237cf4051771e95bebc979fb369b18dceeb042400bf13',
     'tea-teks-math-k-5-7-8-2012.txt': '73edbf4eda028368cfd1b162551b2ef64d622ded872515df8dd5670b905499a5',
     'tea-teks-music-grade-4-2013.txt': '610751186682e781d3cae23676558622db3bf1ce88bd8e28d72e7f8d604ac66a',
-    'tea-teks-pdf-words.txt': '72a1bdfd773f92db38934f7458b64f76254c22f301dc2adb339203a06a85d94e',
+    'tea-teks-pdf-words.txt': '20c3e824d76b41047ea20f615942adde8762d585a3d29d0388dd9a1df8800770',
     'tea-teks-science-high-school.txt': 'cea0cbba0ed6900c93f8dac3d1e0a818ebcfcd8daefcae11070b6f0fdf1eb56b',
     'tea-teks-science-k-8-2021.txt': '7bf3a4898ea139a269ab014388b7984334a04459a4560dac9304f66d971e936e',
     'tea-teks-social-studies-high-school-2026.txt': '4a84dba01dafde8a66dace8cb410178f24ac4ac601fe4777105f7d882f136f27',
     'tea-teks-social-studies-k-8-2026.txt': '29917ae14195730b4675dc5582602ba926134a6da4ccdf049ef3e8b3a1e6ccad',
     'tea-teks-technology-applications-grades-3-7-2022.txt': 'e2d540d49301f453f72c868039f6e2303a96f4cb9806ef532dce158aa2d96897',
+    'tea-teks-technology-grade-1-2022.txt': '71c88c52430adc3f20e767b71ada07dfff3fc66d8bbd815bfdc215e4c560d7ab',   // pass QX, engineer YN: read from TEA's ch126a.pdf, December 29, 2026
     'tea-teks-technology-kindergarten-2022.txt': '987a3929e24808e4ef727f4de423d189ac4a6c96cdd7d37311de46887d06f71d',
   };
   const drift = [...SAVED_TEKS(), WORDS_FILE].filter((f) => HELD[f] !== createHash('sha256').update(readFileSync(at(f))).digest('hex'));

@@ -880,6 +880,7 @@ bell
 belle
 belong
 belonging
+belongings
 below
 belt
 belts
@@ -4269,6 +4270,7 @@ louisiana
 love
 low-risk
 lower
+lower-case
 lower-cost
 lowercase
 loyalists
@@ -6166,6 +6168,7 @@ reversed
 review
 revise
 revised
+revision
 revitalize
 revolution
 revolution's
@@ -6262,6 +6265,7 @@ rough
 round
 route
 routes
+routines
 row
 rows
 royal
@@ -7549,6 +7553,7 @@ up
 update
 uphold
 upon
+upper
 uppercase
 ural
 urban

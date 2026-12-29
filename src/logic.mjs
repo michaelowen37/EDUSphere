@@ -28843,7 +28843,7 @@ function MUSIC1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows
         { say: 'Try these two. What changed now? The speed of the beat, because the dots in 2 are farther apart. And if 1 and 2 were just alike, then nothing changed.', show: c('duo.dm.4o4o4o4o.b.5o555o5o', 'duo.ds.4o4o4o4o.b.5o555o5o') },
         { say: 'Barnabas claps the words of a song, some quick and some slow, and that is the rhythm. Then he marches and claps the words together. His feet keep the beat and his hands have the rhythm, so he has both at once!', show: c('duo.dm.4o4o4o4o.b.555o5o5o') },
         { say: 'In reading, we clap the beats in a word. Rab, bit. In music, those claps are the word\'s rhythm, and the steady beat is the even one underneath.', show: { kind: 'studio', show: 'sound.ss' } },
-        { say: 'This one goes in threes, the way a waltz does. Strong, light, light, strong, light, light. The beat is still steady.', show: c('clip.dm.4o4o4o4o4o4o.511511') },
+        { say: 'This drum plays in threes, the way a waltz goes. Here it is one loud and two soft, and then one loud and two soft again. The beat is still steady.', show: c('clip.dm.4o4o4o4o4o4o.511511') },
         { say: 'People all over the world make music with a beat, long ago and today. Some old songs float with no steady beat at all, and that is music too.', show: { kind: 'icon', name: 'music' } },
         { say: 'Now you try, with your grown-up. Your grown-up taps a steady beat on the table, and you clap the words of a song on top. Then your grown-up stops for two beats. Can you both keep it going in your heads?', show: c('duo.dm.4o4o4o4o.b.555o5o5o') },
       ],

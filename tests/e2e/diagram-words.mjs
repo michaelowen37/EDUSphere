@@ -138,9 +138,12 @@ const walk = (o, where, depth = 0) => { if (!o || typeof o !== 'object' || depth
 for (const c of U.COURSES) for (const m of c.modules || []) walk(m.lesson, m.id);
 walk(U.STORIES, 'stories');
 const lessonPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+// Drawn one by one, every picture gives its clips and shades the same names, and a page of them would cut each by the first one's clip: a pair's
+// second picture then hid its white words' green sign or red band (pass QW, SCX2). So each cell's names are its own, as they are in the app.
+const ownIds = (html, k) => html.replace(/\bid="([^"]+)"/g, (_, x) => `id="${x}-${k}"`).replace(/url\(#([^)]+)\)/g, (_, x) => `url(#${x}-${k})`).replace(/href="#([^"]+)"/g, (_, x) => `href="#${x}-${k}"`);
 for (const theme of ['light', 'dark']) {
   Object.assign(U.C, U.THEMES[theme]);   // the live palette, the way the theme switch sets it
-  const cells = found.map((f, i) => `<div class="cell" data-pic="${f.where} (${f.props.kind} ${i})">${renderToStaticMarkup(drawOne(f.props))}</div>`).join('');
+  const cells = found.map((f, i) => `<div class="cell" data-pic="${f.where} (${f.props.kind} ${i})">${ownIds(renderToStaticMarkup(drawOne(f.props)), `l${i}`)}</div>`).join('');
   await lessonPage.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>body { margin: 0; padding: 12px 16px; background: ${U.THEMES[theme].paperBoard}; } .cell { width: 358px; margin: 0 0 12px; }</style></head><body>${cells}</body></html>`);
   const lessonBad = await read(lessonPage, '.cell svg');
   ok(`every word in a lesson's diagram, in the ${theme} theme, is inside its picture, clear of the other words and of the lines, and plain to see (${found.length} pictures of ${new Set(found.map((f) => f.props.kind)).size} kinds read)`, found.length >= 500 && lessonBad.length === 0, lessonBad.slice(0, 8));
@@ -183,7 +186,7 @@ for (const theme of ['light', 'dark']) {
   // The dark theme's paper under a picture, as Picture lays it (paperBoard, rounded, 4 by 10 pixels in, the light palette's
   // ink); the light theme draws a picture straight on the card.
   const paper = theme === 'dark' ? `background: ${T.paperBoard}; border-radius: 12px; padding: 4px 10px; color: ${U.THEMES.light.ink};` : '';
-  const draw = (list) => list.map((f) => `<div class="cell" data-pic="${f.where} (${f.props.kind})"><div style="${paper}">${renderToStaticMarkup(drawOne(f.props))}</div></div>`).join('');
+  const draw = (list) => list.map((f, i) => `<div class="cell" data-pic="${f.where} (${f.props.kind})"><div style="${paper}">${ownIds(renderToStaticMarkup(drawOne(f.props)), `q${i}`)}</div></div>`).join('');
   const bad = []; let wide = 0; const wordySmall = []; let cells = draw(qPictures.slice(0, PAGE));
   for (let i = 0; i < qPictures.length; i += PAGE) {
     await lessonPage.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>body { margin: 0; padding: 12px 16px; background: ${T.surface}; } .cell { width: 358px; margin: 0 0 12px; }</style></head><body>${cells}</body></html>`);

@@ -47346,6 +47346,26 @@ for (const cfg of [
 })(); }
 // END qwsx1
 
+// The screen read of civics-1 and history-1 (pass QW, SCX2; qwsx2): six pictures that showed another thing than their words said, each old drawing
+// planted. A parade of soldiers stood for Juneteenth's, bluebonnets stood in the storm that hit the mission, a peaked top was called flat, the oil
+// lay in bunches like berries, and an old photograph had bright yellow faces and a boy with white wood that read as paper.
+{ await (async () => {
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const shown = (id, re) => { const l = L.getModule(id).lesson.script.find((x) => re.test(x.say)); return (l && l.show && l.show.show) || ''; };
+  const parade = (t) => t === 'news.parade'; const storm = (t) => t === 'alamo.storm';
+  ok('qwsx2: Juneteenth\'s parade has a drum and no soldiers, and the storm hits the hut (the two old pictures planted)', parade(shown('juneteenth', /have a parade/)) && storm(shown('a-mission-becomes-the-alamo', /big storm/)) && !parade('honor.parade') && !storm('leg.rain'));
+  const flat = (d) => { const top = [...d.matchAll(/L(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g)].map((m) => +m[2]).filter((y) => y < 60); return top.length > 3 && Math.max(...top) - Math.min(...top) <= 1; };
+  const roof = (ui.match(/data-qwm=\{curved \? 'curved' : 'flat'\}><path d=\{curved \? '[^']*' : '([^']*)'/) || [])[1] || '';
+  ok('qwsx2: the church whose top the line calls flat is drawn flat (the old peaked top planted)', flat(roof) && !flat('M14 88 L14 44 L22 40 L34 41 L46 37 L62 39 L76 36 L86 42 L86 88 Z'), roof);
+  // The holes in the rock: the nearest two stand clear of each other (a dot is 5 wide) in every bed the drawings use.
+  const near = (stepX, stepY, w, h) => { const n = Math.round((w * h) / 62); const at = Array.from({ length: n }, (_, i) => [stepX(i, n) * w, ((0.5 + i * stepY) % 1) * h]); let m = 1e9; at.forEach((a, i) => at.slice(i + 1).forEach((c) => { m = Math.min(m, Math.hypot(a[0] - c[0], a[1] - c[1])); })); return m; };
+  const beds = [...ui.matchAll(/qwpuiHoles\(sw, (?:true|false), (\d+), (\d+)(?:, (\d+), (\d+))?\)/g)].map((m) => [(+m[4] || 90) - (+m[3] || 10), m[2] - m[1]]); const even = ui.includes('cx={(x0 + ((i + 0.5) / n) * (x1 - x0)).toFixed(1)} cy={(y0 + ((0.5 + i * 0.618) % 1) * (y1 - y0)).toFixed(1)}');
+  const low = beds.map(([w, h]) => near((i, n) => (i + 0.5) / n, 0.618, w, h)); ok('qwsx2: oil and gas lie in even holes, never in bunches (the old steps planted)', even && beds.length >= 4 && low.every((x) => x > 4.9) && beds.some(([w, h]) => near((i) => (0.5 + i * 0.7549) % 1, 0.5698, w, h) < 4.9), `${beds.length} beds, nearest ${low.map((x) => x.toFixed(1)).join(', ')}`);
+  const brown = (t) => /skin: QWHUI\.sepiaSkin/.test(t) && !/stroke=\{QWHUI\.edge\} strokeWidth="2\.4"/.test(t); const part = ui.slice(ui.indexOf('const qwhuiBrown'), ui.indexOf('const QWHUI_ROOM'));
+  ok('qwsx2: an old photograph is brown ink all through, its faces and its wood too (the yellow faces and the white wood planted)', part.length > 500 && brown(part) && !brown(part.replace('skin: QWHUI.sepiaSkin, ', '')) && !brown(`${part}stroke={QWHUI.edge} strokeWidth="2.4"`));
+})(); }
+// END qwsx2
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

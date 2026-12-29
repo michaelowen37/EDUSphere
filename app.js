@@ -35747,7 +35747,7 @@ function GRADE1_SHAPES_MODULES() {
                     { say: 'Bars can lie down too. Which fruit did the most children pick? The watermelon, because its bar is the longest. It stops at the 7. The apple bar stops at the 5, and the banana bar stops at the 2.', show: { kind: 'chart', show: 'bl.apple5.banana2.watermelon7' } },
                     { say: 'One more child likes fish best. Which number does the fish bar go to now? It stopped at the 2, and one more child is one more step. Now it goes to the 3.', show: { kind: 'pair', a: { kind: 'chart', show: 'b.dog5.fish2', size: 150 }, b: { kind: 'chart', show: 'b.dog5.fish3', size: 150 } } },
                     { say: 'How many children answered in all? Each child gave one answer, so put all the bars together. Start with the longest bar, and count on. Five for dogs, and three more for birds is eight, and two more for fish is ten.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
-                    { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }], short: true }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 134 } } },
+                    { say: 'A picture graph has one picture for each child, and a bar graph has one step. The dog row and the dog bar both say five.', show: { kind: 'pair', stack: true, a: { kind: 'picto', rows: [{ icon: 'dog', count: 5 }, { icon: 'fish', count: 2 }, { icon: 'bird', count: 3 }], short: true }, b: { kind: 'chart', show: 'b.dog5.fish2.bird3', size: 122 } } },
                     { say: 'Which question can this graph answer? How many children like dogs best? Yes. How many children picked the ball? No, this graph is about pets. How old are the dogs? No. The bars show only how many children gave each answer, not how old, how big or who.', show: { kind: 'chart', show: 'b.dog5.fish2.bird3' } },
                     { say: 'Your turn. With a grown-up, count the spoons and the cups on your table. Build two towers, with one block for each thing. Which tower is taller, and how many more blocks does it have?', show: { kind: 'chart', show: 'b.ball3.block5', size: 130 } },
                 ],
@@ -137655,7 +137655,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-28 10:56 PM CST';
+const BUILD_STAMP = '2026-12-29 02:02 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -158091,6 +158091,7 @@ function QVE6Compare({ show = '', size = 240, tile = false }) {
     const W = s.w + pad * 2;
     const H = s.h + pad * 2;
     const ink = tile ? U.ink : B.ink;
+    const edge = Math.max(2.4, (2.1 * W) / size);
     const head = (h) => (h.place === 'hundreds' ? react_1.default.createElement("g", { key: h.place },
         react_1.default.createElement("rect", { x: h.x - 14, y: h.y - 14, width: "28", height: "28", fill: U.square, stroke: U.ink, strokeWidth: "1.8" }),
         [1, 2, 3, 4].map((i) => react_1.default.createElement("path", { key: i, d: `M${h.x - 14 + i * 5.6} ${h.y - 14} v28 M${h.x - 14} ${h.y - 14 + i * 5.6} h28`, stroke: U.ink, strokeWidth: "0.7" })))
@@ -158099,7 +158100,7 @@ function QVE6Compare({ show = '', size = 240, tile = false }) {
             react_1.default.createElement("rect", { x: h.x - 14, y: h.y - 4, width: "28", height: "8", rx: "3", fill: U.band, stroke: U.ink, strokeWidth: "1" }))
             : react_1.default.createElement("rect", { key: h.place, x: h.x - 3, y: h.y - 15, width: "6.5", height: "30", rx: "2.6", fill: U.wood, stroke: U.ink, strokeWidth: "1.6" }));
     return (react_1.default.createElement("svg", { viewBox: `${-pad} ${-pad} ${W} ${H}`, width: size, height: Math.round((size * H) / W), role: "img", "aria-label": qve6Said(`compare:${show}`), "data-compare": show, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } },
-        tile && react_1.default.createElement("rect", { x: -pad + 1.2, y: -pad + 1.2, width: W - 2.4, height: H - 2.4, rx: "9", fill: U.card, stroke: U.ink, strokeWidth: "2.4" }),
+        tile && react_1.default.createElement("rect", { x: -pad + edge / 2, y: -pad + edge / 2, width: W - edge, height: H - edge, rx: "9", fill: U.card, stroke: U.ink, strokeWidth: edge }),
         s.lit && react_1.default.createElement("rect", { x: s.lit.x, y: s.lit.y, width: s.lit.w, height: s.lit.h, rx: "10", fill: U.gold, stroke: U.ink, strokeWidth: "2.2" }),
         s.heads.map(head),
         s.boxes.map((b, i) => react_1.default.createElement("rect", { key: `b${i}`, x: b.x, y: b.y, width: b.w, height: b.h, rx: "8", fill: "none", stroke: ink, strokeWidth: "3", strokeDasharray: "8 5" })),

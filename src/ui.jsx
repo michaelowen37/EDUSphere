@@ -9103,12 +9103,13 @@ function QVE1_Bundle({ show = '', size = 320, tile = false }) {
 const QVE6UI = { card: '#FBF6E9', ink: '#2E2A24', gold: '#F6D98A', wood: '#E9BF78', band: '#C24A3A', square: '#BFD8EE', green: '#2F6B4F' };
 function QVE6Compare({ show = '', size = 240, tile = false }) {
   const s = qve6Scene(show); if (!s) return null; const U = QVE6UI; const pad = tile ? 8 : 3; const W = s.w + pad * 2; const H = s.h + pad * 2; const ink = tile ? U.ink : B.ink;
+  const edge = Math.max(2.4, (2.1 * W) / size);   // the card's edge is about two pixels at any size: in More Info's paper box, drawn at 170, the old 2.4 came out thin and read faint (pass QV, check.sh's run)
   const head = (h) => (h.place === 'hundreds' ? <g key={h.place}><rect x={h.x - 14} y={h.y - 14} width="28" height="28" fill={U.square} stroke={U.ink} strokeWidth="1.8" />{[1, 2, 3, 4].map((i) => <path key={i} d={`M${h.x - 14 + i * 5.6} ${h.y - 14} v28 M${h.x - 14} ${h.y - 14 + i * 5.6} h28`} stroke={U.ink} strokeWidth="0.7" />)}</g>
     : h.place === 'tens' ? <g key={h.place}>{[-3, -2, -1, 0, 1, 2].map((i) => <rect key={i} x={h.x + i * 4} y={h.y - 15 + (Math.abs(i) % 2)} width="4" height="30" rx="1.4" fill={U.wood} stroke={U.ink} strokeWidth="1" />)}<rect x={h.x - 14} y={h.y - 4} width="28" height="8" rx="3" fill={U.band} stroke={U.ink} strokeWidth="1" /></g>
       : <rect key={h.place} x={h.x - 3} y={h.y - 15} width="6.5" height="30" rx="2.6" fill={U.wood} stroke={U.ink} strokeWidth="1.6" />);
   return (
     <svg viewBox={`${-pad} ${-pad} ${W} ${H}`} width={size} height={Math.round((size * H) / W)} role="img" aria-label={qve6Said(`compare:${show}`)} data-compare={show} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
-      {tile && <rect x={-pad + 1.2} y={-pad + 1.2} width={W - 2.4} height={H - 2.4} rx="9" fill={U.card} stroke={U.ink} strokeWidth="2.4" />}
+      {tile && <rect x={-pad + edge / 2} y={-pad + edge / 2} width={W - edge} height={H - edge} rx="9" fill={U.card} stroke={U.ink} strokeWidth={edge} />}
       {s.lit && <rect x={s.lit.x} y={s.lit.y} width={s.lit.w} height={s.lit.h} rx="10" fill={U.gold} stroke={U.ink} strokeWidth="2.2" />}
       {s.heads.map(head)}
       {s.boxes.map((b, i) => <rect key={`b${i}`} x={b.x} y={b.y} width={b.w} height={b.h} rx="8" fill="none" stroke={ink} strokeWidth="3" strokeDasharray="8 5" />)}

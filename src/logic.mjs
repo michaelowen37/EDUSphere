@@ -29546,7 +29546,7 @@ function GRADE1_CIVICS_MODULES() { return [
         { say: 'The White House is in Washington, D.C., the capital of our country. The dot shows where it is, far away from Texas.', show: { kind: 'atlas', show: 'east.dc' } },
         { say: 'The gold part is the United States. The president signs laws for all fifty states, and speaks for our country when leaders from other countries come to visit.', show: { kind: 'atlas', show: 'gold.near.us' } },
         { say: 'How does somebody get these jobs? Nobody is born a mayor, a governor or a president. Being tall does not get you the job, and neither does winning a race. Grown-ups vote!', show: { kind: 'serve', show: 'vote.booth' } },
-        { say: 'First people vote. Next the votes are counted by the rules. Then the winner gets the job for a few years, and after that, people vote again.', show: { kind: 'serve', show: 'vote.box' } },
+        { say: 'First people vote. Next all votes are counted by the rules. Then the winner gets the job for a few years, and after that, people vote again.', show: { kind: 'serve', show: 'vote.box' } },
         { say: 'The mayor of Austin makes a plan for the parks. Which map shows the place it is for? The first one, with the dot on Austin. A law for all of Texas is for the second one, and a law for the whole United States is for the third.', show: { kind: 'atlas', show: 'dot.austin+gold.near.tx+gold.near.us' } },
         { say: 'Mayor for a city, like Austin. Governor for a state, like Texas. President for our whole country, the United States. The place gets bigger each time.', show: { kind: 'atlas', show: 'dot.austin+gold.near.tx+gold.near.us' } },
         { say: 'Now you try, with your grown-up. Who is the mayor of your city or a city near you? Find out one thing the leaders at city hall are working on now.', show: { kind: 'atlas', show: 'seat.hall' } },
@@ -62893,7 +62893,7 @@ const qwjFacts = (rng, rows, name) => { const r = qwjEven(rng, rows, (x) => x.k)
 // Water at last. What is somebody most thankful for? It is the one thing the story says they went without.
 const QWJ_THANKS = {
   water: { c: 'Something to drink', say: 'They were thirsty, and now they are not.', why: 'is for a person who is thirsty, and nobody in this story is.' }, food: { c: 'Something to eat', say: 'They were hungry, and now they are not.', why: 'is for a person who is hungry, and nobody in this story is.' },
-  roof: { c: 'A dry, warm place', say: 'They were wet or cold, and now they are not.', why: 'is for a person who is wet or cold, and nobody in this story is.' }, friend: { c: 'Somebody to be with', say: 'They were alone, and now they are not.', why: 'is for somebody who was alone, and nobody in this story was.' },
+  roof: { c: 'A dry, warm place', say: 'They were wet or cold, and now they are not.', why: 'is for a person who is wet or cold, and nobody here is.' }, friend: { c: 'Somebody to be with', say: 'They were alone, and now they are not.', why: 'is for somebody who was alone, and nobody in this story was.' },
 };
 const QWJ_THANKS_ROWS = [
   { a: 'water', s: 'Oralia and her dad hike all morning, and their bottles are empty. At noon, they see a park fountain.' }, { a: 'water', s: 'The pipes at home broke, and nobody could get a cupful all day. Now the faucet works again.' }, { a: 'water', s: 'Two cousins play ball for an hour in the hot sun, and their mouths are dry. Then Grandpa brings a big jug.' }, { a: 'water', s: 'A truck stops on a long, dry road. The family sips the last drop. An hour later, they come to a well.' },
@@ -64024,11 +64024,13 @@ const QWQ_NEXT = [
   { k: 'next boy', s: 'A boy tells him, I want to be a doctor too.', a: 'He tells the boy to study', w: [['He says that only rich boys can', 'is not true, and he would not say it.'], ['He tells the boy to wait for luck', 'is not how he did it. He worked hard.']], e: 'He tells the boy to study. He said that education is our freedom.' },
 ];
 
+// A bank whose rows share one question: every row is given it, so the question is written once.
+const qwqAll = (rows, q) => qwqFact(rows.map((r) => ({ q, ...r })));
 Object.assign(GENERATORS, {
   'qwq-bus-facts': qwqFact(QWQ_BUS), 'qwq-bus-who': qwqTwo(['Claudette Colvin', 'Rosa Parks'], 'Who is it?', QWQ_BUS_WHO, 'bus who'), 'qwq-bus-rule': qwqTwo(['A fair rule', 'An unfair rule'], 'Is that a fair rule or an unfair rule?', QWQ_RULE, 'rule'), 'qwq-bus-why': qwqFact(QWQ_BUS_WHY), 'qwq-bus-order': qwoOrder(QWQ_BUS_EVENTS, 'bus'),
-  'qwq-king-facts': qwqFact(QWQ_KING), 'qwq-king-line': qwoGap(QWQ_KING_LINE, QWQ_KING_SAY, 'king'), 'qwq-king-inside': qwqTwo(['Her character', 'How she looks'], 'What does that tell about?', QWQ_INSIDE, 'birdie'), 'qwq-king-peace': qwqFact(QWQ_PEACE.map((r) => ({ q: 'What could help, with no fighting?', ...r }))), 'qwq-king-why': qwqFact(QWQ_KING_WHY),
-  'qwq-ruby-facts': qwqFact(QWQ_RUBY), 'qwq-ruby-who': qwqWho(QWQ_RUBY_PEOPLE, 'Who is it?', QWQ_RUBY_CLUES, 'ruby who'), 'qwq-ruby-brave': qwqFact(QWQ_BRAVE.map((r) => ({ q: 'Which one is brave, the way Ruby was?', ...r }))), 'qwq-ruby-hello': qwqFact(QWQ_HELLO.map((r) => ({ q: 'What could you do to help?', ...r }))), 'qwq-ruby-order': qwoOrder(QWQ_RUBY_EVENTS, 'ruby'),
-  'qwq-hec-facts': qwqFact(QWQ_HEC), 'qwq-hec-line': qwoGap(QWQ_HEC_LINE, QWQ_HEC_SAY, 'hec'), 'qwq-hec-many': qwqTwo(['It helps one person', 'It works for everyone'], 'Does that help one person, or does it work for everyone?', QWQ_MANY, 'many'), 'qwq-hec-who': qwqWho(QWQ_WHO, 'Who is it?', QWQ_WHO_CLUES, 'hec who'), 'qwq-hec-next': qwqFact(QWQ_NEXT.map((r) => ({ q: 'What fits Dr. Garcia best?', ...r }))),
+  'qwq-king-facts': qwqFact(QWQ_KING), 'qwq-king-line': qwoGap(QWQ_KING_LINE, QWQ_KING_SAY, 'king'), 'qwq-king-inside': qwqTwo(['Her character', 'How she looks'], 'What does that tell about?', QWQ_INSIDE, 'birdie'), 'qwq-king-peace': qwqAll(QWQ_PEACE, 'What could help, with no fighting?'), 'qwq-king-why': qwqFact(QWQ_KING_WHY),
+  'qwq-ruby-facts': qwqFact(QWQ_RUBY), 'qwq-ruby-who': qwqWho(QWQ_RUBY_PEOPLE, 'Who is it?', QWQ_RUBY_CLUES, 'ruby who'), 'qwq-ruby-brave': qwqAll(QWQ_BRAVE, 'Which one is brave, the way Ruby was?'), 'qwq-ruby-hello': qwqAll(QWQ_HELLO, 'What could you do to help?'), 'qwq-ruby-order': qwoOrder(QWQ_RUBY_EVENTS, 'ruby'),
+  'qwq-hec-facts': qwqFact(QWQ_HEC), 'qwq-hec-line': qwoGap(QWQ_HEC_LINE, QWQ_HEC_SAY, 'hec'), 'qwq-hec-many': qwqTwo(['It helps one person', 'It works for everyone'], 'Does that help one person, or does it work for everyone?', QWQ_MANY, 'many'), 'qwq-hec-who': qwqWho(QWQ_WHO, 'Who is it?', QWQ_WHO_CLUES, 'hec who'), 'qwq-hec-next': qwqAll(QWQ_NEXT, 'What fits Dr. Garcia best?'),
 });
 
 // ---- Our two flags and what they stand for.

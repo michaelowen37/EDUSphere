@@ -1359,12 +1359,12 @@ export const CURRICULUM = [
     ],
   },
   {
-    grade: '1', subject: 'Science', status: 'planned',
-    // The map prints the source, so how it was read stays here (pass MS, round one's screen check): read in full in pass KV; the codes
-    // no lesson teaches are earmark E9 in docs/EARMARKS.md.
+    grade: '1', subject: 'Science', status: 'ready',
+    // The map prints the source, so how it was read stays here (pass MS, round one's screen check): read in full in pass KV. Every row has
+    // a lesson since pass QW; what a lesson leaves out of its code is in its Source line and in earmarks E171 to E182 (docs/EARMARKS.md).
     source: 'Texas Essential Knowledge and Skills, Science, Grade 1 (19 TAC §112.3, Adopted 2021; the 2021 grade 1 standard has no Sun and Moon expectation); Next Generation Science Standards, Grade 1',
     standards: [
-      // Two practices are listed though the plan leaves the others out, since a lesson of their own teaches them (pass QW).
+      // 1.4A, 1.4B and 1.5D are practices and themes, listed though the plan leaves the others out, since a lesson teaches each (pass QW).
       { framework: 'TEKS', code: '1.4A', text: 'Explain how science or an innovation can help others.', moduleIds: ['people-who-do-science'] },
       { framework: 'TEKS', code: '1.4B', text: 'Identify scientists and engineers such as Katherine Johnson, Sally Ride, and Ernest Just and explore what different scientists and engineers do.', moduleIds: ['people-who-do-science'] },
       { framework: 'TEKS', code: '1.5A', text: 'Identify and use patterns to describe phenomena or design solutions.', moduleIds: ['sun-moon-patterns'] },
@@ -1374,9 +1374,9 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '1.8B', text: 'Describe how some changes caused by heat may be reversed such as melting butter and other changes cannot be reversed such as cooking an egg or baking a cake.', moduleIds: ['can-it-change-back'] },
       { framework: 'TEKS', code: '1.12A', text: 'Classify living and nonliving things based upon whether they have basic needs and produce young.', moduleIds: ['animal-needs'] },
       { framework: 'TEKS', code: '1.13A', text: 'Identify the external structures of different animals and compare how those structures help different animals live, move, and meet basic needs for survival.', moduleIds: ['animal-needs'] },
-      // Every other expectation of 19 TAC §112.3, with no lesson yet, in TEA's own words (Plans listed whole, above the first plan). Left
-      // out: scientific and engineering practices, statements (1) to (4), and recurring themes and concepts, statement (5): 22 expectations
-      // the section's own headings name as practices, met through the lessons and not listed as rows.
+      // Every other expectation of 19 TAC §112.3, in TEA's own words (Plans listed whole, above the first plan), each taught since pass QW. Left
+      // out: scientific and engineering practices, statements (1) to (4), and recurring themes and concepts, statement (5), but the three above:
+      // expectations the section's own headings name as practices, met through the lessons and not listed as rows.
       { framework: 'TEKS', code: '1.6A', text: 'Classify objects by observable physical properties, including, shape, color, and texture, and attributes such as larger and smaller and heavier and lighter.', moduleIds: ['two-ways-to-sort'] },
       { framework: 'TEKS', code: '1.6C', text: 'Demonstrate and explain that a whole object is a system made of organized parts such as a toy that can be taken apart and put back together.', moduleIds: ['parts-make-a-whole'] },
       { framework: 'TEKS', code: '1.7A', text: 'Explain how pushes and pulls can start, stop, or change the speed or direction of an object\'s motion.', moduleIds: ['speed-up-slow-down-turn'] },
@@ -4522,7 +4522,7 @@ export const CURRICULUM = [
     ],
   },
   {
-    grade: '1', subject: 'History', status: 'planned',
+    grade: '1', subject: 'History', status: 'ready',
     // Listed whole from the newest edition, as kindergarten's History plan explains.
     source: 'Texas Essential Knowledge and Skills, Social Studies, Grade 1 (19 TAC §113.2, Adopted 2026, in Texas classrooms from the 2030-2031 school year), every expectation of its knowledge and skills, and the social studies skills its introduction lists; National Council for the Social Studies, National Curriculum Standards themes',
     standards: [
@@ -4718,7 +4718,8 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '117.106(b)(1)(C)', text: 'Use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano.', moduleIds: ['fast-and-slow', 'loud-and-soft'] },
       { framework: 'TEKS', code: '117.106(b)(5)(B)', text: 'Identify steady beat in short musical excerpts from various periods or times in history and diverse cultures.', moduleIds: ['the-steady-beat'] },
       { framework: 'TEKS', code: '117.106(b)(6)(C)', text: 'Distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances.', moduleIds: ['the-steady-beat', 'fast-and-slow', 'high-and-low', 'loud-and-soft', 'same-part-new-part'] },
-      // Every other expectation of 19 TAC §117.106, with no lesson yet, in TEA's own words (Plans listed whole, above the first plan).
+      // Every other expectation of 19 TAC §117.106, in TEA's own words (Plans listed whole, above the first plan). Since pass QW each has a lesson
+      // but (3)(A), singing or playing alone and with others, which the app cannot hear (earmark E209), so the plan stays planned.
       { framework: 'TEKS', code: '117.106(b)(1)(A)', text: 'Identify the known five voices and adult/children singing voices.', moduleIds: ['voices-young-and-grown'] },
       { framework: 'TEKS', code: '117.106(b)(1)(B)', text: 'Identify visually and aurally the instrument families.', moduleIds: ['instrument-families'] },
       { framework: 'TEKS', code: '117.106(b)(1)(D)', text: 'Identify and label repetition and contrast in simple songs such as ab, aaba, or abac patterns.', moduleIds: ['same-part-new-part'] },

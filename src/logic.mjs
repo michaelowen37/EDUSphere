@@ -29618,7 +29618,7 @@ function HISTORY1_MODULES() {
   const HISTORY1_ORDER = ['onates-thanksgiving', 'pilgrims-cross-the-ocean', 'the-plymouth-thanksgiving', 'pilgrims-make-rules', 'the-boston-tea-party', 'the-midnight-ride', 'jefferson-writes-it-down', 'independence-hall', 'symbols-of-our-country', 'america-the-beautiful',
     'the-comanche', 'the-bluebonnet-legend', 'life-at-a-mission', 'a-mission-becomes-the-alamo', 'stephen-f-austin', 'texas-says-it-is-free', 'travis-at-the-alamo', 'the-lone-star', 'a-country-divided', 'lincolns-life', 'juneteenth', 'deep-in-the-ground', 'the-gusher-at-spindletop', 'builders-of-the-oil-years',
     'brave-on-the-bus', 'dr-kings-story', 'ruby-goes-to-school', 'dr-hector-garcia', 'two-memorials'];
-  const GROUPS = [HISTORY1_ARRIVAL_MODULES, HISTORY1_LIBERTY_MODULES, HISTORY1_SYMBOLS_MODULES, HISTORY1_EARLY_TEXAS_MODULES, HISTORY1_TEXAS_MODULES, HISTORY1_FREEDOM_MODULES, HISTORY1_OIL_MODULES];
+  const GROUPS = [HISTORY1_ARRIVAL_MODULES, HISTORY1_LIBERTY_MODULES, HISTORY1_SYMBOLS_MODULES, HISTORY1_EARLY_TEXAS_MODULES, HISTORY1_TEXAS_MODULES, HISTORY1_FREEDOM_MODULES, HISTORY1_OIL_MODULES, HISTORY1_FAIRNESS_MODULES];
   const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HISTORY1_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HISTORY1_ORDER`);
   return built.sort((a, b) => HISTORY1_ORDER.indexOf(a.id) - HISTORY1_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
 }
@@ -29869,9 +29869,10 @@ function HISTORY1_FREEDOM_MODULES() { return [
     id: 'two-memorials',
     title: 'Two places that remember',
     tagline: 'One city, two memorials, and a speech on the steps',
-    requires: ['lincolns-life'],
+    requires: ['lincolns-life', 'dr-kings-story'],
     lesson: {
-      // New in pass QW; it stands last in the course and also waits for dr-kings-story, which group Q builds. The one new idea: a memorial is a place people make so that a person is not
+      // New in pass QW; it stands last in the course. It waits for From a log cabin and for A dream said out loud, since a child should know who Abraham Lincoln and Dr. King were, and what
+      // the speech was, before meeting the places that honor them. The one new idea: a memorial is a place people make so that a person is not
       // forgotten, and what happens there later becomes part of its story. Dr. King's speech is under copyright, so only its name is said. The two pages on Lincoln's statue give
       // 19 feet for the statue and 30 with its base, so the lesson says about as tall as three grown-ups.
       paragraphs: ['A **memorial** is a place or a thing that helps people remember somebody. The **Lincoln Memorial** and the **Martin Luther King, Jr. Memorial** both stand in **Washington, D.C.**, our country\'s capital. It is a city, and it is not the state of Washington.',
@@ -29903,6 +29904,169 @@ function HISTORY1_FREEDOM_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.11D (locate Washington, D.C., on a map and identify the Lincoln Memorial in a picture), 1.11E (explain that the Lincoln Memorial in Washington, D.C., is a landmark that honors Abraham Lincoln and has inspired many important speeches, including "I Have a Dream" by Martin Luther King, Jr.), 1.15D (identify the Martin Luther King, Jr. Memorial in Washington, D.C., in pictures) and 1.15E (explain that the Martin Luther King, Jr. Memorial in Washington, D.C., is a place that honors Martin Luther King, Jr. and his work for equality), and NCSS Theme III (People, Places, and Environments). Both memorials are as the National Park Service tells of them, and the penny is as the United States Mint tells of it.'],
     generators: ['qwo-mem-which', 'qwo-mem-facts', 'qwo-mem-map', 'qwo-mem-steps', 'qwo-mem-fit'],
+  },
+]; }
+
+// Group Q (pass QW, engineer XQ): They kept their seats, A dream said out loud, Ruby walks in and A doctor who spoke up. Mikey's answer to Q167 (Gentle and true)
+// binds every line: what was wrong is said once, quietly; how Dr. King died is left out, and that he died is one plain line; nobody is shown hurt; a child who asks
+// more goes to a grown-up they trust. Dr. King's speech is under copyright, so the lessons use its name and the words Texas's standard prints. The pages are in XQ's notes.
+function HISTORY1_FAIRNESS_MODULES() { return [
+  {
+    id: 'brave-on-the-bus',
+    title: 'They kept their seats',
+    tagline: 'One unfair law, two people who said no, and a city that walked',
+    requires: ['rules-and-helpers', 'before-and-after'],
+    lesson: {
+      // New in pass QW. The one new idea: a law can be unfair, and it can be changed when one person's no becomes many people's. It leans on Rules at home, at school and in
+      // town (every rule has a reason), so a child also learns to tell an unfair law from a bus driver's safety rule. No bad name is said, and Rosa Parks is never called tired.
+      paragraphs: ['In 1955 the city of Montgomery, Alabama, had a law about its buses. White people had the front seats, and Black people had to sit behind them. When the front was full, a driver could make Black riders give up their seats. Keeping people apart by the color of their skin is called **segregation**, and it was wrong.',
+        '**Claudette Colvin** was fifteen. On March 2, 1955, she would not give up her seat. **Rosa Parks**, who sewed clothes in a department store, would not give up hers on December 1 of the same year. The police took each of them away, because the law then was unfair.',
+        'For 381 days, most Black people in Montgomery did not ride the buses. That was a **boycott**. Claudette and three other people went to court, and the judges said that the bus law was wrong. In December 1956, people could sit in any seat.',
+        'For a grown-up: some children will worry about the police here. You can say that police officers are there to help, and that the law they were told to keep in that city was a bad one. A child should still follow the safety rules on a bus. If a rule seems unfair, the thing to do is tell a grown-up they trust.'],
+      keyIdea: 'A law can be unfair. Claudette Colvin and Rosa Parks kept their seats, many people joined them, and the law was changed.',
+      example: { kind: 'civic', show: 'line.fclaud.frosa.fwalk.fany.words', caption: 'Two people said no. Then a whole city did.' },
+      pictures: [{ serial: 'P618', alt: 'A green and cream city bus of the 1950s at a curb, its seats empty, and many people, Black women and men in coats and hats, who walked past it to work', step: 9 }],
+      script: [
+        { say: 'Look, an empty seat on a bus! Who may sit in it? Today, anybody may. But there was a time when a law in some places said no.', show: { kind: 'civic', show: 'fair.seat' } },
+        { say: 'This bus is in Montgomery, a city in Alabama. The year is 1955. The law there said that Black people and white people had to sit apart.', show: { kind: 'civic', show: 'fair.bus' } },
+        { say: 'Keeping people apart because of the color of their skin is called segregation. White people had the front seats. When those were full, a driver could make Black people give up their seats. That was wrong.', show: { kind: 'civic', show: 'fair.apart' } },
+        { say: 'Claudette Colvin was fifteen. One day in March, after school, she rode the bus with three friends, and the driver told them to give up their seats. Her friends got up. What did Claudette do? She stayed in her seat.', show: { kind: 'civic', show: 'fair.claud' } },
+        { say: 'At school Claudette had learned about brave Black women from long ago. She said it was her right to sit there. A right is something nobody should take away from you.', show: { kind: 'civic', show: 'fair.claud' } },
+        { say: 'The police took her away, because the law then was unfair. Police officers help people. But the law they were told to keep in that city was a bad one.', show: { kind: 'civic', show: 'fair.seat' } },
+        { say: 'Nine months later, in December, Rosa Parks rode a bus in the same city. She was a grown-up who sewed clothes in a big store. The driver told her row to stand. She stayed in her seat too, and the police took her away.', show: { kind: 'civic', show: 'fair.rosa' } },
+        { say: 'So who came first? Claudette Colvin did, and then Rosa Parks. Many people have heard only of Rosa Parks. Now you know them both!', show: { kind: 'civic', show: 'fair.claud+fair.rosa' } },
+        { say: 'When you show people that something is unfair, that is a protest. How did Claudette and Rosa protest? They kept their seats.', show: { kind: 'civic', show: 'fair.claud+fair.rosa' } },
+        { say: 'Then thousands of people joined in. For more than a year they stayed off the buses. They walked, and they shared cars. Some people walked eight miles in a day!', show: { kind: 'civic', show: 'fair.walk' } },
+        { say: 'There is a word for that. When many people stop using something until it is fair, it is a boycott. Why did the boycott help? Empty buses make no money, and everybody could see how many people wanted a fair law.', show: { kind: 'civic', show: 'fair.bus' } },
+        { say: 'Claudette and three other people went to court. A court is where judges listen and decide about laws. What did the judges say? The bus law was wrong.', show: { kind: 'civic', show: 'fair.court' } },
+        { say: 'So the law was changed. In December of 1956, people of every color could sit in any seat on the bus.', show: { kind: 'civic', show: 'fair.any' } },
+        { say: 'Now think of a school bus. Sit down while the bus is moving. Is that rule unfair? No! It is the same for every child, and it keeps you safe, so we follow it.', show: { kind: 'civic', show: 'fair.belt' } },
+        { say: 'Here is how you can tell. Ask, is this rule the same for everyone, or does it keep some people out because of how they look? A rule like that is unfair, and you can tell a grown-up you trust.', show: { kind: 'civic', show: 'fair.belt+fair.apart' } },
+        { say: 'Let\'s put it in order. First, Claudette kept her seat. Next, Rosa Parks kept hers. Then people walked. What came last? The law was changed, and anyone could sit in any seat.', show: { kind: 'civic', show: 'line.fclaud.frosa.fwalk.fany.words' } },
+        { say: 'Your turn, with a grown-up. Tell what two people did on a bus, and what happened after. If any of it makes you sad, or you want to ask more, tell a grown-up you trust.', show: { kind: 'civic', show: 'fair.any' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.16A (describe Claudette Colvin and Rosa Parks as women who refused to give up their seats on a segregated bus to protest unfair laws) and 113.2(b)(6)(B) in part (identify the cause and effect in a historical event or story; this lesson teaches both in the story of the Montgomery buses, and leaves out a story the child has not heard before), and NCSS Theme VI (Power, Authority, and Governance). Claudette Colvin is as the National Women\'s History Museum tells of her, Rosa Parks and her row are as the National Archives tells of them, and the boycott is as the National Park Service and Stanford University\'s King Institute tell of it.'],
+    generators: ['qwq-bus-facts', 'qwq-bus-who', 'qwq-bus-rule', 'qwq-bus-why', 'qwq-bus-order'],
+  },
+  {
+    id: 'dr-kings-story',
+    title: 'A dream said out loud',
+    tagline: 'How Dr. King worked in peace, and what he hoped for',
+    requires: ['brave-on-the-bus', 'our-flag-and-holidays'],
+    lesson: {
+      // New in pass QW. The one new idea: how you act tells who you are, and the color of your skin does not; Dr. King worked for that in peace, with words and marches. It leans on
+      // They kept their seats (he led that boycott) and on Days we remember (the holiday). His speech is protected, so only its name and the words Texas prints in 1.15B are here, never as a
+      // recitation. How he died is not told, here or in the paragraph for a grown-up beyond saying that the lesson leaves it out. Beside day.king, the older picture of a march, nothing shows his face large.
+      paragraphs: ['**Martin Luther King, Jr.** was born on January 15, 1929, in Atlanta, Georgia. Until he was six he had a white friend he played with. Then the two boys went to separate schools, and the friend\'s father said they could not play together any more.',
+        'He became a **pastor**, a person who leads a church, and he was a pastor in Montgomery when Rosa Parks kept her seat. People chose him to lead the bus boycott. He taught people to be **peaceful**: no fighting back, and no hating.',
+        'On August 28, 1963, more than two hundred thousand people came to the March on Washington, and Dr. King gave the speech known as "I Have a Dream". In 1964 the **Civil Rights Act** said that public places had to be open to people of every color. That December he received the Nobel Peace Prize. We keep Martin Luther King, Jr. Day in January.',
+        'For a grown-up: this lesson says that Dr. King died, and it does not say how. If your child asks, answer truly, simply and in your own words. The speech belongs to Dr. King\'s family and is not printed here. You can find it at a library and listen together. He was called Dr. because he had earned a doctorate, the highest degree a university gives.'],
+      keyIdea: 'Dr. King was a pastor who worked in peace, with words and marches, so that everyone would be treated fairly.',
+      example: { kind: 'civic', show: 'line.fboys.fchurch.fspeech.flaw.words', caption: 'A boy, a pastor, a dream, and a new law.' },
+      pictures: [{ serial: 'P619', alt: 'Two boys of about five, one Black and one white, playing with a red ball on a sidewalk in front of a small store long ago', step: 1 }, { serial: 'P620', alt: 'A wide street full of people of many skin colors in summer clothes of the 1960s, walking side by side with linked arms, calm and hopeful', step: 6 }],
+      script: [
+        { say: 'You can have a dream when you sleep. But there is another kind of dream, a big hope for how things could be. This is the story of a man who said his dream out loud.', show: { kind: 'civic', show: 'fair.dream' } },
+        { say: 'Martin Luther King, Jr. was born in 1929 in Atlanta, a city in Georgia. He had a good friend, and they played together day after day. Martin was Black, and his friend was white.', show: { kind: 'civic', show: 'fair.boys' } },
+        { say: 'When they were six, they had to go to separate schools. A law kept Black children and white children apart. Then his friend\'s father said the boys could not play together any more. Was that fair? No, it was not.', show: { kind: 'civic', show: 'fair.schools' } },
+        { say: 'Martin grew up and became a pastor. What does a pastor do? A pastor leads a church, and helps and teaches the people there.', show: { kind: 'civic', show: 'fair.church' } },
+        { say: 'He was a pastor in Montgomery when Rosa Parks kept her seat on the bus. People chose Dr. King to lead them. They walked for more than a year, and the bus law was changed!', show: { kind: 'civic', show: 'fair.walk' } },
+        { say: 'Dr. King worked in peace. To be peaceful means no fighting. He told people not to fight back, and not even to hate the people who were unfair to them. That is hard to do!', show: { kind: 'civic', show: 'fair.march' } },
+        { say: 'So how did he work? With words and with marches. He gave speeches, and he wrote books. A march is when many people walk together to say that something must change.', show: { kind: 'civic', show: 'fair.march' } },
+        { say: 'In August of 1963, more than two hundred thousand people came to Washington, D.C. They came by bus, by train, by car and by plane, and the day was calm and peaceful.', show: { kind: 'civic', show: 'fair.march' } },
+        { say: 'On the steps of the Lincoln Memorial, Dr. King gave a speech to that huge crowd. The speech is called I Have a Dream.', show: { kind: 'civic', show: 'mem.steps' } },
+        { say: 'What was his dream? He told the crowd that people should be treated fairly. He wanted people to be judged by the content of their character, and not by the color of their skin.', show: { kind: 'civic', show: 'mem.steps' } },
+        { say: 'What does that mean? Your character is how you act. Are you kind? Do you tell the truth? The content of your character is what is inside you, and nobody can see it by looking at your skin.', show: { kind: 'civic', show: 'fair.share' } },
+        { say: 'Try it. Birdie shares her umbrella when it rains. That tells about her character. Birdie has curly hair. That tells only how she looks.', show: { kind: 'civic', show: 'fair.share' } },
+        { say: 'The next year, our country made a new law. It said that places like stores, parks and schools must be open to people of every color. Dr. King was there when the president signed it.', show: { kind: 'civic', show: 'free.law' } },
+        { say: 'Later that same year, Dr. King was given a famous prize for his work in peace. It is called the Nobel Peace Prize.', show: { kind: 'civic', show: 'fair.prize' } },
+        { say: 'Dr. King died when he was still young. Many people went on with his work. They still march, and they still ask for what is fair.', show: { kind: 'civic', show: 'day.king' } },
+        { say: 'Every January we keep Martin Luther King Jr. Day. What does it honor? His life and his work. Some people march, and some people do a kind job for a neighbor.', show: { kind: 'civic', show: 'day.king' } },
+        { say: 'Let\'s put his story in order. First, he was a boy with a good friend. Next, he became a pastor. Then he told his dream in a speech. Last came the new law.', show: { kind: 'civic', show: 'line.fboys.fchurch.fspeech.flaw.words' } },
+        { say: 'Your turn, with a grown-up. What is your dream for how people treat each other? Say it out loud. If you have a sad question about Dr. King, ask a grown-up you trust.', show: { kind: 'civic', show: 'fair.dream' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.15A in part (retell stories of Martin Luther King, Jr. using sequential terms, including his life as a pastor and civil rights leader, explaining that he worked peacefully for liberty and equality for all Americans; this lesson teaches his story in order and how he worked in peace, and leaves out hearing the child retell it), 1.15B (identify "I Have a Dream" as a speech by Martin Luther King, Jr. that expressed his dream for people to be treated fairly, "judged by the content of their character and not by the color of their skin"), 1.15C (identify Martin Luther King, Jr. Day as a holiday that honors the life and work of Martin Luther King, Jr.) and 113.2(b)(6)(C) in part (use sequential terms, including first, next, then, and last, and before and after to place events on a timeline and describe one way life has changed over time; this lesson teaches how to put one person\'s story in order, and leaves out hearing the child tell how life has changed), and NCSS Theme X (Civic Ideals and Practices). His life is as Stanford University\'s King Institute tells of it, and the march and the law of 1964 are as the National Park Service tells of them.'],
+    generators: ['qwq-king-facts', 'qwq-king-line', 'qwq-king-inside', 'qwq-king-peace', 'qwq-king-why'],
+  },
+  {
+    id: 'ruby-goes-to-school',
+    title: 'Ruby walks in',
+    tagline: 'A six-year-old, a school door, and a whole year of courage',
+    requires: ['brave-on-the-bus'],
+    lesson: {
+      // New in pass QW. The one new idea: being brave is doing what is right when it is hard, day after day, and a dare is not that; and one friendly hello is what a new child needs. The
+      // people who yelled get one line, are not drawn and are not quoted. Ruby Bridges is living, so only what a page says is here, and nothing says what she feels today. Three other children
+      // went to another school in the same city, so nobody is called the first; the paragraph for a grown-up tells of them.
+      paragraphs: ['Long after slavery ended, many schools were still **segregated**: white children went to one school, and Black children to another. Judges said that this had to stop. In November 1960, **Ruby Bridges**, who was six, went to William Frantz Elementary School in New Orleans, Louisiana. Only white children had gone there.',
+        'Her mother and four **marshals** went with her. Many parents took their children out of the school. Ruby\'s teacher, Barbara Henry, came from Boston and taught her all year long, the only child in the class. Ruby did not miss a day.',
+        'The next year there were other children in her class. When she grew up, Ruby Bridges wrote books and visited schools to talk with children.',
+        'For a grown-up: three other children went to another New Orleans school that had been for white children only, and they had each other. Ruby had no other child with her. The lesson says in one line that some grown-ups yelled. If your child asks what they said, you can say that the words were unkind and untrue, and that you do not need to repeat them.'],
+      keyIdea: 'Ruby Bridges was six when she walked into a school that had kept Black children out. She was brave, and children could learn together.',
+      example: { kind: 'civic', show: 'fair.door+fair.ruby', caption: 'The door was shut to Black children. Ruby walked in.' },
+      pictures: [{ serial: 'P621', alt: 'A Black girl of six with a white bow in her hair, holding a school bag, standing at the foot of the steps of a big brick school', step: 2 }, { serial: 'P622', alt: 'A classroom with one Black girl and her white teacher side by side at a small desk, reading one book, with rows of empty desks behind them', step: 7 }],
+      script: [
+        { say: 'Here is a school in New Orleans, a city in Louisiana. For years and years, only white children could go in. Black children had to go to other schools.', show: { kind: 'civic', show: 'fair.door' } },
+        { say: 'Then judges said that keeping children apart was wrong. This school had to open its door to Black children too.', show: { kind: 'civic', show: 'fair.court' } },
+        { say: 'Ruby Bridges was six years old and in first grade. How old are you? In November of 1960, she went to that school for the very first time.', show: { kind: 'civic', show: 'fair.ruby' } },
+        { say: 'Who walked with her? Her mother did, and so did four marshals. A marshal works for our country and makes sure that what the judges say is done. Their job was to keep Ruby safe.', show: { kind: 'civic', show: 'fair.guard' } },
+        { say: 'Some grown-ups yelled, and they were wrong. Ruby walked in.', show: { kind: 'civic', show: 'fair.ruby' } },
+        { say: 'Was Ruby brave? Yes! To be brave is to do what is right, even when it is hard. Can you feel scared and still be brave? Yes, you can.', show: { kind: 'civic', show: 'fair.ruby' } },
+        { say: 'Is it brave to jump off a high wall because somebody dared you? No, that is only a dare. Nobody needs it, and you could fall.', show: { kind: 'civic', show: 'fair.wall' } },
+        { say: 'Many parents took their children out of the school. So Ruby was the only child in her class, all year long. Her teacher was Mrs. Henry, who came from Boston.', show: { kind: 'civic', show: 'fair.desk' } },
+        { say: 'Mrs. Henry was white and Ruby was Black. They worked together, and when it was time to play, they played together inside. Mrs. Henry taught Ruby the whole year through.', show: { kind: 'civic', show: 'fair.desk' } },
+        { say: 'Ruby could hear other children somewhere in the school, but she could not see them. What did she want? She wanted a friend to play with.', show: { kind: 'civic', show: 'fair.hear' } },
+        { say: 'Did Ruby stay home when it was hard? No. She went to school every day, and she did not miss one.', show: { kind: 'civic', show: 'fair.ruby' } },
+        { say: 'What changed the next year? Ruby had other children in her class. Black children and white children could learn together.', show: { kind: 'civic', show: 'fair.class' } },
+        { say: 'Ruby Bridges grew up. She wrote books, and she visited many schools to talk with children. She hoped that children would give each other a chance.', show: { kind: 'civic', show: 'fair.tell' } },
+        { say: 'What can you do when a new child comes to your class? Say hello and tell your name. Show where things are. Ask, do you want to play with us?', show: { kind: 'civic', show: 'fair.hello' } },
+        { say: 'What if some children leave somebody out because of how they look? That is not fair. You can go and sit with that child, and you can tell a grown-up you trust.', show: { kind: 'civic', show: 'fair.hello' } },
+        { say: 'Let\'s put it in order. First, the door was shut to Black children. Next, judges said to open it. Then Ruby walked in. Last, children learned together in one class.', show: { kind: 'civic', show: 'line.fdoor.fcourt.fruby.fclass.words' } },
+        { say: 'Your turn, with a grown-up. Pretend that one of you is new here. How will you say hello? If you have a sad question about Ruby\'s story, ask a grown-up you trust.', show: { kind: 'civic', show: 'fair.hello' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.16C (describe Ruby Bridges as a young African American student who bravely walked into an all-white school so that black and white children could learn together), and NCSS Theme IV (Individual Development and Identity). Ruby Bridges\'s story is as the National Women\'s History Museum tells of it, with the four marshals, the voices she heard and her visits to schools as National Public Radio had them from her.'],
+    generators: ['qwq-ruby-facts', 'qwq-ruby-who', 'qwq-ruby-brave', 'qwq-ruby-hello', 'qwq-ruby-order'],
+  },
+  {
+    id: 'dr-hector-garcia',
+    title: 'A doctor who spoke up',
+    tagline: 'One patient at a time, and then everyone at once',
+    requires: ['dr-kings-story', 'texas-on-the-map'],
+    lesson: {
+      // New in pass QW. The one new idea: some troubles are one person's, and one helper can mend them; some are many people's, and those need many people asking together. He was a
+      // doctor of medicine, and Dr. King was not, so one line says what each did. His birth in Mexico is told with his parents, both teachers. The war is named and nothing in it is shown.
+      paragraphs: ['**Hector P. Garcia** was born in Mexico in 1914. His mother and father were both teachers, and the family came to Texas when he was small. He became a doctor, and so did five of his brothers and sisters.',
+        'He served in the United States Army in World War II, first as an officer and then as a doctor. In 1946 he opened an office in Corpus Christi, Texas, and he saw people whether or not they could pay.',
+        'Many **Hispanic** soldiers came home and did not get the care and other help that our country owed its **veterans**. Some hospitals kept Hispanic patients in rooms apart. In March 1948 Dr. Garcia called a meeting at a school, about 700 veterans came, and they formed the **American GI Forum**.',
+        'The group worked in peace, with meetings, letters and votes, for care, for good schools and for equal rights. Dr. Garcia said, "Education is our freedom, and freedom is everybody\'s business." In 1984 he was given the Presidential Medal of Freedom.',
+        'For a grown-up: people use several words for themselves, such as Hispanic, Latino, Mexican American and Tejano. If your family has a word it likes best, tell your child which one, and why.'],
+      keyIdea: 'Dr. Hector P. Garcia was a Texas doctor. He got many people to work together, in peace, so that Hispanic Americans and veterans were treated fairly.',
+      example: { kind: 'civic', show: 'fair.care+fair.meet', caption: 'One patient at a time, and then many people together.' },
+      pictures: [{ serial: 'P623', alt: 'A doctor with dark hair, in a white coat, listening to the heartbeat of an older man on a bench in a small sunny office', step: 4 }, { serial: 'P624', alt: 'A school hall in the 1940s full of Hispanic men and women in chairs, many with a hand up, and a man in a suit speaking at the front', step: 8 }],
+      script: [
+        { say: 'One person is sick, so a doctor helps that person. But what if hundreds of people have the same trouble, all at once? A doctor in Texas found a way.', show: { kind: 'civic', show: 'fair.bag' } },
+        { say: 'Hector P. Garcia was born in Mexico in 1914. His mother and father were both teachers. When he was little, his family moved to Texas.', show: { kind: 'civic', show: 'fair.book' } },
+        { say: 'He studied hard, and he became a doctor. So did five of his brothers and sisters. Think how many bandages were in that family!', show: { kind: 'civic', show: 'fair.bag' } },
+        { say: 'There was a big war far away, and he served in our army. For part of that time he was a doctor for the soldiers. A person who served in the military is a veteran, so Dr. Garcia was a veteran.', show: { kind: 'civic', show: 'fair.tent' } },
+        { say: 'After the war he opened an office in Corpus Christi, a city by the sea in Texas. What did he do when people had no money to pay? He took care of them anyway.', show: { kind: 'civic', show: 'fair.care' } },
+        { say: 'Here is Corpus Christi on the map. Many of his patients were Hispanic. Hispanic people have families that came, long ago or not so long ago, from places where people speak Spanish, like Mexico.', show: { kind: 'atlas', show: 'tex.corpus.names' } },
+        { say: 'Our country had made a promise to all its veterans. It owed them care when they came home. But many Hispanic veterans did not get what they were owed. That was not fair.', show: { kind: 'civic', show: 'fair.wait' } },
+        { say: 'In some hospitals, Hispanic people had to stay in rooms apart from everyone else. Do you remember the word for that? Segregation! Dr. Garcia said that it had to stop.', show: { kind: 'civic', show: 'fair.beds' } },
+        { say: 'This trouble was too big for one doctor. So in 1948 he asked veterans to come to a meeting at a school. How many came? About seven hundred!', show: { kind: 'civic', show: 'fair.meet' } },
+        { say: 'They made a group, the American GI Forum. A soldier may be called a GI, and a forum is a place where people meet to talk things over.', show: { kind: 'civic', show: 'fair.meet' } },
+        { say: 'How did the group work? In peace. They held meetings, they wrote letters to leaders, and they told people to vote.', show: { kind: 'civic', show: 'fair.mail' } },
+        { say: 'Why was a group better than one person? A leader may lose one letter. It is hard to lose hundreds of letters!', show: { kind: 'civic', show: 'fair.mail' } },
+        { say: 'The group helped veterans get care. It also worked for schools where all children could learn together. Dr. Garcia said that education is our freedom. Education is all the learning you do.', show: { kind: 'civic', show: 'fair.class' } },
+        { say: 'In 1984 the president gave him a medal, the Presidential Medal of Freedom. It is one of the greatest honors in our country.', show: { kind: 'civic', show: 'fair.medal' } },
+        { say: 'Dr. King was a pastor, and Dr. Garcia took care of sick people. How were they alike? Both worked in peace so that people would be treated fairly.', show: { kind: 'civic', show: 'fair.church+fair.care' } },
+        { say: 'Let\'s put it in order. First, Hector was a boy who read. Next, he took care of people in his office. Then he called a big meeting. Last, he got a medal.', show: { kind: 'civic', show: 'line.fread.fcare.fmeet.fmedal.words' } },
+        { say: 'Which helps just one person, and which works for everyone? A bandage on one knee helps one person. A letter that asks for a safe place to cross the street works for everyone.', show: { kind: 'civic', show: 'fair.care+fair.mail' } },
+        { say: 'Your turn, with a grown-up. What could be better where you live? Think who could change it, and make a letter together. A picture can be a letter too.', show: { kind: 'civic', show: 'fair.mail' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.16B (describe Dr. Hector P. Garcia as a leader in Texas who worked peacefully for equal rights for Hispanic Americans and veterans in Texas), and NCSS Theme X (Civic Ideals and Practices). His life is as the Handbook of Texas and Texas A&M University-Corpus Christi tell of it, the meeting is as the Texas Historical Commission\'s marker tells of it, and his words on education are as the University of Texas Medical Branch quotes them.'],
+    generators: ['qwq-hec-facts', 'qwq-hec-line', 'qwq-hec-many', 'qwq-hec-who', 'qwq-hec-next'],
   },
 ]; }
 
@@ -61063,6 +61227,24 @@ Object.assign(QWH_CARDS, {
   hmule: ['build.mule', 'a young man with a mule', ['mules?']], hcotton: ['build.cotton', 'a cotton farm', ['cotton']], hflood: ['build.flood', 'a flood', ['flood']], hlearn: ['build.learn', 'a man looking at a map', ['learned']], hwell: ['build.well', 'a man looking at a well', ['well']], hpipe: ['build.pipe', 'a pipe for oil', ['pipe']],
 });
 
+// Grade 1's They kept their seats, A dream said out loud, Ruby walks in and A doctor who spoke up (pass QW, engineer XQ, group Q). More scenes of the same kind
+// (civic), drawn by QWQUI_DRAW in src/ui.jsx. Nobody is hurt or yelled at in a drawing, no police officer is drawn, and the marshals' hands are empty.
+const QWQ_WORDS = {
+  'fair.seat': ['an empty seat on a bus', ['seat|took her away']], 'fair.bus': ['an empty city bus', ['bus']], 'fair.apart': ['a bus with a rope between the front seats and the back seats', ['apart|unfair']], 'fair.claud': ['a girl sitting on a bus with her school books', ['Claudette']], 'fair.rosa': ['a woman with glasses and a hat sitting on a bus', ['Rosa Parks|Rosa']],
+  'fair.walk': ['people walking on a street', ['walked']], 'fair.court': ['a judge at a high desk', ['[Jj]udges']], 'fair.any': ['people of every color sitting side by side on a bus', ['any seat|on a bus']], 'fair.belt': ['a child buckled into a bus seat', ['keeps you safe|same for everyone']],
+  'fair.dream': ['a child thinking of a heart', ['dream']], 'fair.boys': ['two boys with a ball', ['played|friend']], 'fair.schools': ['two schools with a fence between them', ['separate schools']], 'fair.church': ['a church with a pastor at the door', ['pastor']], 'fair.march': ['people walking with their arms linked', ['peace|march|thousand']], 'fair.share': ['a girl with curly hair sharing her umbrella', ['character']], 'fair.prize': ['a gold prize with a dove on it', ['[Pp]rize']],
+  'fair.door': ['a school with its door shut', ['school']], 'fair.ruby': ['a girl with a white bow at an open school door', ['Ruby']], 'fair.guard': ['a girl, her mother and four marshals walking', ['marshals']], 'fair.wall': ['a high brick wall', ['high wall']], 'fair.desk': ['a teacher and one girl at a desk', ['Mrs\\. Henry']], 'fair.hear': ['a girl listening at a wall', ['hear']], 'fair.class': ['children learning together at one table', ['together']], 'fair.tell': ['a woman showing a book to children', ['books']], 'fair.hello': ['two children waving to each other', ['hello|sit with']],
+  'fair.bag': ['a doctor\'s bag', ['doctor']], 'fair.tent': ['a doctor\'s tent for soldiers', ['soldiers']], 'fair.book': ['a boy reading with his mother and father', ['mother and father']], 'fair.care': ['a doctor taking care of a man', ['took care|takes care|bandage']], 'fair.wait': ['people waiting on a long bench', ['did not get']], 'fair.beds': ['two hospital rooms with a wall between them', ['rooms apart']], 'fair.meet': ['a hall full of people with their hands up', ['meeting|forum']], 'fair.mail': ['a big pile of letters', ['letter']], 'fair.medal': ['a white star medal on a blue ribbon', ['medal']],
+};
+Object.assign(OP4_SCENES, Object.fromEntries(Object.keys(QWQ_WORDS).map((t) => [t, qtcdScene('qwqScene', { of: t })]))); Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QWQ_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QWQ_WORDS).map(([k, [, h]]) => [k, h])));
+// Their cards on the picture timeline (engineer XH's), each with the words a line must say beside it.
+Object.assign(QWH_CARDS, {
+  fclaud: ['fair.claud', 'a girl with school books on a bus', ['Claudette']], frosa: ['fair.rosa', 'a woman with a hat on a bus', ['Rosa Parks']], fwalk: ['fair.walk', 'people walking', ['walked']], fany: ['fair.any', 'people side by side on a bus', ['any seat']],
+  fboys: ['fair.boys', 'two boys with a ball', ['friend']], fchurch: ['fair.church', 'a pastor at a church', ['pastor']], fspeech: ['mem.steps', 'a speech on some steps', ['speech']], flaw: ['free.law', 'a law with a gold seal', ['law']], fprize: ['fair.prize', 'a gold prize with a dove', ['prize']],
+  fdoor: ['fair.door', 'a school with its door shut', ['door']], fcourt: ['fair.court', 'a judge at a high desk', ['judges']], fruby: ['fair.ruby', 'a girl at an open school door', ['Ruby']], fclass: ['fair.class', 'children learning together', ['together']],
+  fread: ['fair.book', 'a boy reading with his parents', ['read']], farmy: ['fair.tent', 'a doctor\'s tent for soldiers', ['soldiers']], fcare: ['fair.care', 'a doctor taking care of a man', ['took care']], fmeet: ['fair.meet', 'a hall full of people', ['meeting']], fmail: ['fair.mail', 'a pile of letters', ['letters']], fmedal: ['fair.medal', 'a medal on a ribbon', ['medal']],
+});
+
 // One question: o.wrong lists each wrong choice, why it is wrong here, and the words that name it when it is a picture. The key is what the question is about, so
 // a round asks about one thing once while it can.
 const qwhAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.sorted || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qwh ${o.k}`], explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show, ...(o.size ? { size: o.size } : null) } : null, explainVisual: null,
@@ -62634,6 +62816,203 @@ Object.assign(GENERATORS, {
   'qwp-deep-level': (rng) => qwpLevel(rng), 'qwp-deep-rock': qwpFact(QWP_ROCK), 'qwp-deep-trip': (rng) => qwpTrip(rng), 'qwp-deep-use': (rng) => qwpUse(rng), 'qwp-deep-made': (rng) => qwpMade(rng), 'qwp-deep-why': qwpFact(QWP_DEEP_WHY),
   'qwp-gush-who': (rng) => qwpWho(rng), 'qwp-gush-line': qwoGap(QWP_DAYS, QWP_DAYS_SAY, 'gush'), 'qwp-gush-brought': qwpSort(QWP_BROUGHT, QWP_BROUGHT_ROWS, 'What did the oil bring here?', 'brought'), 'qwp-gush-wild': (rng) => qwpWild(rng), 'qwp-gush-why': qwpFact(QWP_GUSH_WHY), 'qwp-gush-facts': qwpFact(QWP_GUSH_FACTS),
   'qwp-build-who': (rng) => qwpMen(rng), 'qwp-build-word': qwpSort(QWP_WORD, QWP_WORD_ROWS, 'Which word fits this person?', 'word'), 'qwp-build-chance': (rng) => qwpChance(rng), 'qwp-build-help': qwpSort(QWP_HELP, QWP_HELP_ROWS, 'What would help?', 'help'), 'qwp-build-line': qwoGap(QWP_HUNT, QWP_HUNT_SAY, 'hunt'), 'qwp-build-facts': qwpFact(QWP_BUILD_FACTS),
+});
+
+// ---- Stories of Texas and America, group Q (pass QW, engineer XQ): the banks of They kept their seats, A dream said out loud, Ruby walks in and A doctor who spoke up.
+// In plain terms: as in group O's banks just above, a row holds a question, its one right answer and choices that are false for that very row, each with its own
+// reason, and k names what the row is about. Nobody's hurt is asked about, no bad name is said, and no question asks how unfairness felt.
+const qwqAsk = (rng, o) => ({ ...qwhAsk(rng, o), aboutWords: [`qwq ${o.k}`] });
+const qwqFact = (rows) => (rng) => { const r = qwhEven(rng, rows); return qwqAsk(rng, { story: r.s, prompt: r.q, answer: r.a, wrong: r.w, k: r.k, explain: r.e }); };
+// Two sides, each as likely as the other: a row holds its side (0 or 1), what is told, what is said after the answer, and why the other side is wrong here.
+const qwqTwo = (sides, prompt, rows, k) => (rng) => { const side = rng() < 0.5 ? 0 : 1; const at = pick(rng, rows.map((_, i) => i).filter((i) => rows[i][0] === side)); const [, story, after, why] = rows[at]; return qwqAsk(rng, { story, prompt, sorted: sides, answer: sides[side], k: `${k} ${at}`, explain: `${sides[side]}. ${after}`, wrong: [[sides[1 - side], why]] }); };
+// Who is it? Every person is the answer of as many clues as the next, and each clue is true of one of them only.
+const qwqWho = (who, prompt, rows, k) => (rng) => { const a = pick(rng, Object.keys(who)); const at = pick(rng, rows.map((_, i) => i).filter((i) => rows[i][0] === a)); return qwqAsk(rng, { story: rows[at][1], prompt, answer: who[a][0], k: `${k} ${at}`, explain: `${who[a][0]}. ${who[a][2]}`, wrong: Object.keys(who).filter((x) => x !== a).map((x) => [who[x][0], who[x][1]]) }); };
+
+// They kept their seats: what the words mean, and who, where and how long.
+const QWQ_BUS = [
+  { k: 'seg', q: 'What is segregation?', a: 'Keeping people apart by skin color', w: [['Sharing a bench with somebody you just met', 'brings people together, and segregation does not.'], ['Riding a bus to school', 'is only a trip. It is good for everyone.']], e: 'Keeping people apart by the color of their skin. It was wrong.' },
+  { k: 'where', q: 'Where did Claudette and Rosa Parks ride the bus?', a: 'Montgomery, Alabama', w: [['Austin, Texas', 'is our state\'s capital, and this story is from another state.'], ['Washington, D.C.', 'is our country\'s capital, and this story is from another city.']], e: 'Montgomery, a city in Alabama.' },
+  { k: 'bus who 0', q: 'How old was Claudette when she kept her seat?', a: 'Fifteen', w: [['Six', 'is as old as some first graders. Claudette was much older.'], ['Fifty', 'is a grown-up. Claudette was still at school.']], e: 'Fifteen. She was on her way from school.' },
+  { k: 'protest', q: 'What is a protest?', a: 'Showing that something is unfair', w: [['Winning a prize for something you made', 'is for doing a thing well. This is about a trouble.'], ['Riding to the last stop', 'is only a long trip on a bus.']], e: 'Showing people that something is unfair. Claudette and Rosa did it by keeping their seats.' },
+  { k: 'boycott', q: 'What is a boycott?', a: 'Many people stop using something', w: [['One rich person buys a whole bus', 'is only shopping, and it is a lot of money!'], ['Everyone rides at the same time', 'would fill the buses. People wanted them empty.']], e: 'Many people stop using something until it is fair.' },
+  { k: 'right', q: 'Claudette said it was her right to sit there. What is a right?', a: 'Something nobody should take away', w: [['A seat by the window', 'is only a place to sit.'], ['A present that you have to give back', 'would not really be yours.']], e: 'Something nobody should take away from you.' },
+  { k: 'court', q: 'Claudette and three other people went to court. What is this court for?', a: 'Judges decide about laws there', w: [['People play ball there with a hoop', 'is another kind of court.'], ['Buses get washed there', 'is a job for a garage.']], e: 'Judges listen there, and they decide about laws.' },
+  { k: 'walk', q: 'How long did people stay off the buses?', a: 'More than a year', w: [['One afternoon', 'is far too short. It took much longer to change that law.'], ['One hundred years', 'is far too long. Many riders came back when it was over.']], e: 'More than a year. That is a lot of walking!' },
+  { k: 'bus who 7', q: 'What was Rosa Parks\'s work?', a: 'She sewed clothes', w: [['She drove a city bus', 'is not it. She was a rider on the bus.'], ['She was a judge', 'is not it. The judges come later in the story.']], e: 'She sewed clothes in a big store.' },
+  { k: 'bus who 3', q: 'What had Claudette learned about at school?', a: 'Brave Black women', w: [['How to drive a bus', 'is not it. She was a rider, not a driver.'], ['How to be a judge', 'is not it. She met the judges later.']], e: 'Brave Black women from long ago. She thought of them on the bus.' },
+];
+// Claudette or Rosa? Six clues each.
+const QWQ_BUS_WHO = [
+  [0, 'She was fifteen years old.', 'She was still at school.', 'was a grown-up by then.'], [0, 'She was riding home from school with three friends.', 'Her friends got up, and she stayed.', 'worked in a store. She was not at school.'],
+  [0, 'She kept her seat first, in March.', 'The other one kept hers nine months later.', 'kept her seat too, but nine months later.'], [0, 'She thought of brave Black women she had learned about at school.', 'She had learned about them that same winter.', 'had finished school long before.'],
+  [0, 'She and three other people asked the judges about the bus law.', 'The judges said that the law was wrong.', 'kept her seat, but she was not one of those four people.'], [0, 'Three friends got up when the driver told them to. She did not.', 'She said that it was her right to sit there.', 'was not riding with three friends.'],
+  [1, 'She was a grown-up with a job.', 'She sewed clothes in a big store.', 'was fifteen, and she was still at school.'], [1, 'She sewed clothes in a big store.', 'She kept her seat on a day in December.', 'had books with her that day, and no sewing job.'],
+  [1, 'She kept her seat in December.', 'Claudette had kept hers in March.', 'kept her seat too, but it was March.'], [1, 'She was the second one to keep her seat.', 'She was not the first, and she was just as brave.', 'did it nine months before.'],
+  [1, 'A few days after she kept her seat, the boycott began.', 'Thousands of people stayed off the buses.', 'kept her seat many months before the boycott.'], [1, 'She is the one more people have heard of.', 'Now you know about both of them.', 'is less known, and that is why we tell about her too.'],
+];
+// A fair rule or an unfair one? The word everyone, and the word only, stand on both sides, so a child has to listen to what the rule does.
+const QWQ_RULE = [
+  [0, 'Everyone sits down while the bus is moving.', 'It is the same for every rider, and it keeps people safe.', 'would keep somebody out. This one is the same for all.'], [0, 'Only grown-ups may use the hot stove.', 'It keeps children safe, whatever they look like.', 'would be about how you look. This one is about a hot stove.'],
+  [0, 'Children may not run beside the pool.', 'It is for every child, since the floor is wet.', 'would be for some children only. This one is for all.'], [0, 'Each child gets one turn, and then the next child goes.', 'Every child gets the same.', 'would give somebody less. Here each child gets the same.'],
+  [0, 'Only one child at a time goes down the slide.', 'It is for every child, and nobody gets bumped.', 'would leave somebody out. Here every child gets to slide.'], [0, 'All of us wash our hands before lunch.', 'Germs can be on anybody\'s hands.', 'would be about how you look. Germs do not care about that!'],
+  [0, 'Children hold a grown-up\'s hand to cross the street.', 'It is for every child, and it keeps them safe.', 'would be for some children only. This one is for all.'],
+  [1, 'Only children with light skin may use the swings.', 'It keeps children out because of their skin.', 'would let every child have a turn on the swings.'], [1, 'Everyone may swim, except the children with brown skin.', 'It keeps children out because of their skin.', 'would let every child swim.'],
+  [1, 'Children who speak Spanish at home may not play here.', 'It keeps children out because of how their families talk.', 'would let every child play, in any language.'], [1, 'Only boys may use the big blocks.', 'Girls can build too.', 'would let every child build.'],
+  [1, 'All of us get a snack, except the children who wear glasses.', 'It leaves children out because of how they look.', 'would give every child a snack.'], [1, 'Children with curly hair must sit at the back.', 'Hair has nothing to do with where you sit.', 'would treat every kind of hair the same.'],
+  [1, 'Children with brown skin must use another door.', 'It keeps children apart because of their skin.', 'would let every child in by the same door.'],
+];
+// Why did it happen, and what came of it?
+const QWQ_BUS_WHY = [
+  { k: 'right', s: 'The driver told Claudette to give up her seat, and she stayed.', q: 'Why did she stay?', a: 'She knew it was her right', w: [['She did not hear what he said', 'is not it. She heard him, and she answered.'], ['She was fast asleep', 'is not it. She was wide awake.']], e: 'She knew it was her right to sit there.' },
+  { k: 'law then', s: 'The police took Rosa Parks away.', q: 'Why did that happen?', a: 'The law then was unfair', w: [['She took another woman\'s bag', 'is not it. She took nothing from anybody.'], ['She was on the wrong bus', 'is not it. The trouble was about her seat.']], e: 'The law then was unfair. She had done nothing wrong.' },
+  { k: 'walk', s: 'For more than a year, people stayed off the buses.', q: 'How did they get to work?', a: 'They walked and shared cars', w: [['They flew in airplanes', 'is not it. They only went across town.'], ['They stopped going to work', 'is not it. They still had jobs to do.']], e: 'They walked, and they shared cars.' },
+  { k: 'boycott', s: 'Day after day, the buses were almost empty.', q: 'What happened to the bus company?', a: 'It lost money', w: [['It got rich', 'is not it. A company needs riders who pay.'], ['It got more riders', 'is not it. The seats were empty.']], e: 'It lost money, since so few people paid to ride.' },
+  { k: 'many', s: 'One person stays off the bus. Then thousands of people stay off the bus.', q: 'Why does it help when so many do it?', a: 'Everybody can see how many care', w: [['The buses need a rest', 'is not it. A bus is a machine.'], ['One person is not able to walk far', 'is not it. One can walk, but few would notice.']], e: 'Everybody can see how many people care.' },
+  { k: 'court', s: 'Claudette and three other people went to court.', q: 'What happened because of it?', a: 'Judges said the law was wrong', w: [['Judges said the law was fair', 'is not it. Then nothing would have changed.'], ['Judges gave them a bus', 'is not it. Judges decide about laws.']], e: 'The judges said that the bus law was wrong.' },
+  { k: 'any', s: 'In December of 1956, the bus law was changed.', q: 'What could people do then?', a: 'Sit in any seat', w: [['Ride for free', 'is not it. They still paid to ride.'], ['Drive the bus', 'is not it. The driver did that.']], e: 'Sit in any seat, whatever the color of their skin.' },
+  { k: 'safe', s: 'The driver of a school bus tells every child to sit down.', q: 'Why do we follow that rule?', a: 'It keeps everyone safe', w: [['It leaves some children out', 'is not it. The rule is the same for every child.'], ['It makes the bus go faster', 'is not it. The engine does that.']], e: 'It keeps everyone safe, and it is the same for every child.' },
+];
+const QWQ_BUS_EVENTS = ['Claudette kept her seat', 'Rosa Parks kept her seat', 'People stopped riding the buses', 'Judges said the bus law was wrong', 'Anyone could sit in any seat'];
+
+// ---- A dream said out loud: the words, the places and the day.
+const QWQ_KING = [
+  { k: 'pastor', q: 'What does a pastor do?', a: 'Leads a church', w: [['Drives a train', 'is work for an engineer.'], ['Decides about laws', 'is work for a judge.']], e: 'A pastor leads a church, and helps and teaches the people there.' },
+  { k: 'peaceful', q: 'What does peaceful mean?', a: 'With no fighting', w: [['With no talking', 'is not it. Dr. King talked a great deal!'], ['With no friends', 'is not it. Dr. King worked with thousands of people.']], e: 'With no fighting. Dr. King told people not to fight back.' },
+  { k: 'march', q: 'What was Dr. King\'s big march for?', a: 'To say that something must change', w: [['To see who can walk the fastest', 'is a race. In a march, people stay together.'], ['To look for a lost dog', 'is a kind thing to do, but it is a search.']], e: 'To say that something must change. People walk together to say it.' },
+  { k: 'speech', q: 'What is I Have a Dream?', a: 'A speech by Dr. King', w: [['A song for bedtime', 'is not it. He said it in the daytime, to a huge crowd.'], ['A story about a king', 'is not it. King was his last name.']], e: 'A speech by Dr. King. He told his hope to the whole country.' },
+  { k: 'steps', q: 'Where did Dr. King stand to give his great speech?', a: 'On the steps of a memorial', w: [['On a bus in Montgomery', 'is where Rosa Parks kept her seat.'], ['On a boat in the sea', 'is not in his story.']], e: 'On the steps of the Lincoln Memorial, in Washington, D.C.' },
+  { k: 'inside', q: 'Dr. King wanted people to be judged by the content of their character. What does that mean?', a: 'By how they act', w: [['By how they look', 'is just what he did not want.'], ['By how fast they run', 'tells about legs. It does not tell if somebody is kind.']], e: 'By how they act, like being kind and telling the truth.' },
+  { k: 'inside', q: 'What tells about your character?', a: 'What you do', w: [['What color your eyes are', 'is only how you look.'], ['What size your shoes are', 'is only how big your feet are.']], e: 'What you do. Being kind and telling the truth are parts of character.' },
+  { k: 'day', q: 'What does Martin Luther King Jr. Day honor?', a: 'His life and his work', w: [['Our country\'s birthday', 'is in July.'], ['The first day of winter', 'is not a day for a person.']], e: 'His life and his work. We keep it in January.' },
+  { k: 'born', q: 'Where was Martin Luther King, Jr. born?', a: 'Atlanta, Georgia', w: [['Montgomery, Alabama', 'is where he was a pastor later on.'], ['Washington, D.C.', 'is where he gave his great speech.']], e: 'Atlanta, a city in Georgia.' },
+  { k: 'prize', q: 'What was Dr. King\'s famous prize for?', a: 'His work in peace', w: [['Winning a race', 'would get a runner a prize.'], ['Growing a big pumpkin', 'could win at a fair, but not this prize.']], e: 'His work in peace. It is called the Nobel Peace Prize.' },
+  { k: 'hope', q: 'What kind of dream did Dr. King tell about?', a: 'A big hope', w: [['A dream he had in bed', 'is the other kind of dream.'], ['A made-up game', 'is not it. He wanted it to come true.']], e: 'A big hope for how people could be treated.' },
+];
+const QWQ_KING_LINE = ['fboys', 'fchurch', 'fwalk', 'fspeech', 'flaw', 'fprize'];
+const QWQ_KING_SAY = { fboys: 'He played with his friend as a boy', fchurch: 'He became a pastor', fwalk: 'He led the people who stayed off the buses and walked', fspeech: 'He told his dream in a speech', flaw: 'Our country made a new law', fprize: 'He was given the peace prize' };
+// Does it tell about her character, or only how she looks?
+const QWQ_INSIDE = [
+  [0, 'Birdie tells the truth about the cup she broke.', 'Telling the truth is something she does.', 'would be about hair or skin or clothes. This is something she did.'], [0, 'Birdie has two apples, and she shares one.', 'Sharing is something she does.', 'would not tell you that she shares.'],
+  [0, 'Birdie says sorry when she bumps into somebody.', 'Saying sorry is something she does.', 'is what you see in a photograph. You cannot see her say sorry there.'], [0, 'Birdie helps her brother with his shoes.', 'Helping is something she does.', 'would not tell you that she helps.'],
+  [0, 'Birdie has a cat, and she never forgets to feed it.', 'Taking care of a cat is something she does.', 'would be about Birdie\'s face or clothes. This is about how she treats a cat.'], [0, 'Birdie gives back a crayon that is not hers.', 'Giving it back is something she does.', 'would not tell you that she is honest.'],
+  [0, 'Birdie has the best spot on the rug, and she makes room for a new girl.', 'Making room is something she does.', 'would not tell you that she makes room.'],
+  [1, 'Birdie has brown skin.', 'You still do not know if she is kind.', 'is how she acts, and skin does not act.'], [1, 'Birdie\'s hair is long and curly.', 'You still do not know if she tells the truth.', 'is how she acts, and hair does not tell you that.'],
+  [1, 'Birdie has a gap between her two front teeth, and it shows when she smiles.', 'You still do not know if she shares.', 'is how she acts. Teeth cannot tell you that.'], [1, 'Birdie wears round glasses with green frames.', 'You still do not know if she helps.', 'is how she acts. Glasses only help her see.'],
+  [1, 'Birdie is taller than all the other girls in her row.', 'You still do not know if she is fair.', 'is how she acts, and being tall is not an act.'], [1, 'Birdie has freckles on her nose, and more of them in the summer.', 'You still do not know if she is kind.', 'is how she acts, and freckles are just there.'],
+  [1, 'Birdie\'s coat is yellow, and her boots are yellow too.', 'You still do not know if she keeps a promise.', 'is what is inside her, and a coat is outside.'],
+];
+// A trouble, and three things to do: one that helps with no fighting, one that is a fight, and one that helps nobody.
+const QWQ_PEACE = [
+  { k: 'peace swing', s: 'A big boy keeps every swing for himself, day after day.', a: 'Ask a grown-up to help', w: [['Push him off the swing', 'is fighting, and somebody could fall.'], ['Say nothing, and go home sad', 'changes nothing. He could do it again tomorrow.']], e: 'Ask a grown-up to help you all share. That is strong, and it is peaceful.' },
+  { k: 'peace ramp', s: 'A girl in a wheelchair cannot get into the park. There are only steps.', a: 'Write a letter to the mayor', w: [['Kick the steps', 'would only make your foot sore.'], ['Tell her that she can play at home', 'leaves her out, and the steps stay.']], e: 'Write a letter to the mayor. Words can change a park.' },
+  { k: 'peace skin', s: 'Two children say that a boy cannot play because of his skin.', a: 'Say it is unfair', w: [['Throw a ball at them', 'is fighting, even with a ball.'], ['Call them a mean name', 'is a way to fight with words.']], e: 'Say it is unfair, and get a grown-up you trust.' },
+  { k: 'peace cars', s: 'Cars go much too fast past the school.', a: 'Walk on the sidewalk with signs', w: [['Throw things at the cars that go by', 'could make a car crash.'], ['Stand in the road', 'is not safe. Never go into a road to stop a car.']], e: 'Walk together on the sidewalk with signs. Drivers and leaders will read them.' },
+  { k: 'peace word', s: 'Somebody says a mean thing to Birdie.', a: 'Say it was unkind, and walk away', w: [['Say something that is even meaner', 'keeps the fight going.'], ['Trip him when he goes by', 'is fighting, and he could fall.']], e: 'Say it was unkind, and walk away. Then tell a grown-up if it goes on.' },
+  { k: 'peace books', s: 'The town wants to close the library.', a: 'Tell the leaders why it matters', w: [['Rip a book so they notice', 'spoils the very thing you want to save.'], ['Yell at the man who works there', 'is unkind, and it was not his idea.']], e: 'Tell the leaders why it matters. A speech can be short!' },
+  { k: 'peace line', s: 'The same child has to be last in line every day.', a: 'Ask the teacher for turns', w: [['Shove to the front', 'is fighting, and then somebody else is last.'], ['Hide so that there is no line', 'helps nobody get a fair turn.']], e: 'Ask the teacher for turns, so that each day somebody new is last.' },
+  { k: 'peace water', s: 'The water in a town is brown, and nobody fixes it.', a: 'March to the town hall together', w: [['Break the windows of the town hall', 'is fighting, and the water would still be brown.'], ['Wait, and tell nobody about it', 'changes nothing. The leaders may not even know.']], e: 'March to the town hall together, and say what must change.' },
+];
+const QWQ_KING_WHY = [
+  { k: 'schools', s: 'When Martin and his friend were six, they went to separate schools.', q: 'Why did they not go to the same one?', a: 'A law kept children apart by color', w: [['They had a big fight about a ball', 'is not it. They had been good friends.'], ['One of them hated books', 'is not it. The boys did not get to choose.']], e: 'A law kept Black children and white children apart. That was wrong.' },
+  { k: 'leader', s: 'In Montgomery, people stayed off the buses. They needed a leader.', q: 'What did they do?', a: 'They chose Dr. King', w: [['They asked the bus driver to lead', 'is not it. The driver kept the unfair law.'], ['They gave up', 'is not it. They walked for more than a year.']], e: 'They chose Dr. King, a pastor in the city.' },
+  { k: 'crowd', s: 'More than two hundred thousand people came to Washington, D.C., in 1963.', q: 'What did they want?', a: 'Fair treatment for everyone', w: [['A ride on a train', 'is how some of them got there.'], ['A day in the snow', 'is not it. It was August!']], e: 'Fair treatment for everyone. They asked for it in peace.' },
+  { k: 'newlaw', s: 'The year after the big march, our country made a new law.', q: 'What did the law say?', a: 'Schools and stores must be open to all', w: [['Every store must close', 'is not it. Then nobody could shop.'], ['Only pastors may give speeches', 'is not it. Anybody may give a speech.']], e: 'Places like schools, parks and stores must be open to people of every color.' },
+  { k: 'after', s: 'Dr. King died when he was still young.', q: 'What happened to his work?', a: 'Other people went on with it', w: [['Everybody forgot about it', 'is not it. We keep a day for it each year.'], ['It was all finished', 'is not it. There was still work to do.']], e: 'Other people went on with it, and they still do.' },
+  { k: 'day', s: 'One day in January, Birdie\'s family cleans up a neighbor\'s yard.', q: 'Why might they do it then?', a: 'To honor Dr. King', w: [['To win a race', 'is not it. Nobody is racing.'], ['To give thanks at a big meal', 'is what many families do in November.']], e: 'To honor Dr. King. Doing a kind job is one way to keep his day.' },
+  { k: 'inside', s: 'Somebody looks at your skin and thinks, now I know what you are like.', q: 'What is wrong with thinking so?', a: 'Skin does not show how you act', w: [['You forgot to tell them your name', 'is not it. A name would not fix it.'], ['Everybody has the same skin', 'is not it. Skin comes in many colors.']], e: 'Skin does not show how you act. You have to get to know somebody.' },
+  { k: 'peaceful', s: 'People were unfair to Dr. King, and he did not fight them.', q: 'What did he use to change things?', a: 'Words and marches', w: [['Tricks and secrets', 'is not it. He said what he wanted out loud.'], ['Money and gold', 'is not it. It was not for sale.']], e: 'Words and marches. That was how he worked in peace.' },
+];
+
+// ---- Ruby walks in.
+const QWQ_RUBY = [
+  { k: 'ruby who 0', q: 'How old was Ruby when she walked into the school?', a: 'Six', w: [['Fifteen', 'is how old Claudette Colvin was on the bus.'], ['Thirty', 'is a grown-up. Ruby was in first grade.']], e: 'Six. She was in first grade.' },
+  { k: 'rwhere', q: 'Where was Ruby\'s school?', a: 'New Orleans', w: [['Montgomery', 'is where Rosa Parks rode the bus.'], ['Boston', 'is where her teacher came from.']], e: 'New Orleans, a city in Louisiana.' },
+  { k: 'rshut', q: 'What was wrong at this school before Ruby came?', a: 'It kept Black children out', w: [['It had no teachers', 'is not it. The school had teachers.'], ['It was only for grown-ups', 'is not it. White children went there.']], e: 'It kept Black children out, and that was unfair.' },
+  { k: 'ruby who 8', q: 'What did the marshals make sure of?', a: 'That the judges\' words were done', w: [['That the lunch was good and hot', 'is a job for a cook.'], ['That the math was right', 'is a job for a teacher.']], e: 'That what the judges said was done, and that Ruby was safe.' },
+  { k: 'brave', q: 'What does it mean to be brave?', a: 'To do what is right when it is hard', w: [['To do anything your friends dare you to', 'can be unsafe, and it does no good.'], ['To never, ever feel scared', 'is not it. You can feel scared and still be brave.']], e: 'To do what is right, even when it is hard.' },
+  { k: 'ruby who 1', q: 'Who else was in Ruby\'s class that first year?', a: 'No other children', w: [['Ten other children', 'is too many. Think of the empty desks.'], ['Her three best friends', 'is not it. She was still looking for a friend.']], e: 'No other children. Mrs. Henry taught only Ruby.' },
+  { k: 'ruby who 3', q: 'Ruby could hear other children, but not see them. What did she want?', a: 'A friend to play with', w: [['A louder bell', 'is not it. She was listening for children.'], ['A longer winter', 'is not in her story.']], e: 'A friend to play with, somebody her own age.' },
+  { k: 'rmiss', q: 'How many days of school did Ruby miss that year?', a: 'Not one', w: [['Ten', 'is not it. She kept going when it was hard.'], ['All of them', 'is not it. She was there, day after day.']], e: 'Not one. She went every day.' },
+  { k: 'ruby who 2', q: 'What did Ruby do when she grew up?', a: 'She talked with children in schools', w: [['She kept her story a secret for good', 'is not it. She wrote books about it.'], ['She became the president', 'is not it. That is another person\'s story.']], e: 'She visited schools to talk with children, and she wrote books.' },
+  { k: 'rjudge', q: 'What did judges say about keeping children apart at school?', a: 'It was wrong', w: [['It was a good idea', 'is not it. Then the door would have stayed shut.'], ['It was only a game', 'is not it. It was a real trouble.']], e: 'It was wrong. The school had to open its door.' },
+];
+const QWQ_RUBY_PEOPLE = { ruby: ['Ruby', 'was the child in this story.', 'She was six, and she was brave.'], henry: ['Mrs. Henry', 'was the teacher.', 'She was Ruby\'s teacher all year.'], guard: ['A marshal', 'was there only to keep a child safe on the way in.', 'Four of them walked with Ruby.'] };
+const QWQ_RUBY_CLUES = [
+  ['ruby', 'This person was six years old, and in first grade.'], ['ruby', 'This person learned in a room with no other children.'], ['ruby', 'This person grew up, wrote books and talked with children in schools.'], ['ruby', 'This person could hear other children, but could not see them.'],
+  ['henry', 'This person came from the city of Boston.'], ['henry', 'This person taught only one child, all year long.'], ['henry', 'This person was a grown-up who played inside with the one child in the room.'], ['henry', 'This person was a grown-up, and worked with one little girl day after day.'],
+  ['guard', 'This person\'s work was to see that what the judges said was done.'], ['guard', 'This person was not family, and walked with a little girl to school.'], ['guard', 'This person worked for our country, and not for the school.'], ['guard', 'This person had one job that day, to keep a child safe on the way in.'],
+];
+// Brave like Ruby: something right that is hard, beside a dare and beside something most people find easy.
+const QWQ_BRAVE = [
+  { k: 'brave window', a: 'Telling the truth about a broken cup', w: [['Jumping off a wall on a dare', 'is only a dare, and you could fall.'], ['Eating a slice of warm bread with jam', 'is not hard for most people.']], e: 'Telling the truth is right, and it can be very hard.' },
+  { k: 'brave lunch', a: 'Sitting with a child who is left out', w: [['Running into a road to get a lost ball', 'is not safe. A ball is not worth it.'], ['Putting on a warm hat', 'is not hard for most people.']], e: 'Sitting with that child is right, even if your friends sit somewhere else.' },
+  { k: 'brave joke', a: 'Saying that a mean joke is not fair', w: [['Petting a dog you do not know', 'is not safe. Ask the owner first.'], ['Laughing at a very funny story', 'is not hard for most people.']], e: 'Saying so is right, and it is hard when others are laughing.' },
+  { k: 'brave ask', a: 'Asking for help in front of the class', w: [['Climbing on top of the swings', 'is not safe, and it helps nobody.'], ['Listening to a song that you love a lot', 'is not hard for most people.']], e: 'Asking for help is a good thing to do, and it can be hard.' },
+  { k: 'brave again', a: 'Trying again after a bad day', w: [['Swimming with no grown-up near', 'is never safe, at any pool.'], ['Taking a long nap on a soft bed', 'is not hard for most people.']], e: 'Trying again is hard. Ruby went back every day.' },
+  { k: 'brave sorry', a: 'Being the first to say sorry', w: [['Eating a berry you found outside', 'is not safe. Some berries make you sick.'], ['Sitting on a soft rug', 'is not hard for most people.']], e: 'Saying sorry first is right, and it can be hard.' },
+  { k: 'brave tell', a: 'Telling a grown-up about a bully', w: [['Riding a bike with no helmet', 'is not safe, even for a short ride.'], ['Turning a page in a book', 'is not hard for most people.']], e: 'Telling a grown-up helps everyone, and it can be hard.' },
+  { k: 'brave new', a: 'Saying hello to somebody new', w: [['Touching a hot pan on a dare', 'is only a dare, and it would burn you.'], ['Picking up a spoon at breakfast', 'is not hard for most people.']], e: 'Saying hello first can be hard, and somebody may be glad you did.' },
+];
+// A new child in class: what would help?
+const QWQ_HELLO = [
+  { k: 'hello coat', s: 'A new child is holding a coat and looking all around.', a: 'Show where the coats go', w: [['Laugh and point at the coat', 'is unkind, and the coat still has no place.'], ['Wait to see what happens', 'does not help. The child is still looking.']], e: 'Show where the coats go. It takes one minute.' },
+  { k: 'hello lunch', s: 'A new child sits all alone at lunch.', a: 'Go and sit there too', w: [['Move farther away', 'would make it even lonelier.'], ['Tell the others to look', 'would make the child feel stared at.']], e: 'Go and sit there too. Now nobody is alone.' },
+  { k: 'hello fence', s: 'A new child stands by the fence and watches your game.', a: 'Ask, do you want to play?', w: [['Play much louder', 'does not let the child in.'], ['Pretend you did not see', 'leaves the child by the fence.']], e: 'Ask, do you want to play? That is what Ruby wished for.' },
+  { k: 'hello name', s: 'A new child does not know anybody\'s name.', a: 'Say hello and tell your name', w: [['Make up a silly name', 'is a trick, and it would not help.'], ['Ask why the child came here', 'sounds as if you do not want the child to stay.']], e: 'Say hello and tell your name. Now the child knows one person.' },
+  { k: 'hello words', s: 'A new child speaks a language you do not know.', a: 'Smile, and use your hands', w: [['Say that nobody can talk to you', 'is unkind, and there are many ways to talk.'], ['Talk only to your old friends', 'leaves the new child out.']], e: 'Smile, and use your hands to show things. A smile needs no words.' },
+  { k: 'hello skin', s: 'Some children tell a new child, you do not look like us, so you cannot play.', a: 'Say it is not fair', w: [['Laugh along with them', 'would hurt the new child even more.'], ['Go off and play by yourself', 'leaves the child there with nobody to help.']], e: 'Say it is not fair, and tell a grown-up you trust.' },
+  { k: 'hello way', s: 'A new child cannot find the bathroom.', a: 'Walk there together', w: [['Point at the wrong door', 'is a mean trick. The child needs help now.'], ['Say that you are busy', 'leaves the child lost.']], e: 'Walk there together. You were new once too.' },
+  { k: 'hello two', s: 'The teacher says to find a partner, and the new child has none.', a: 'Ask the child to be your partner', w: [['Run to hide behind a friend', 'leaves the child without anybody.'], ['Say that someone else will do it', 'may not come true. Then the child is still alone.']], e: 'Ask the child to be your partner. You may both be glad.' },
+];
+const QWQ_RUBY_EVENTS = ['The door was shut to Black children', 'Judges said to open the school', 'Ruby walked into the school', 'Mrs. Henry taught only Ruby', 'Ruby had children in her class', 'Ruby grew up and wrote books'];
+
+// ---- A doctor who spoke up.
+const QWQ_HEC = [
+  { k: 'hec who 0', q: 'Where was Dr. Garcia born?', a: 'Mexico', w: [['France', 'is far away across the sea.'], ['Alaska', 'is a cold state, far to the north.']], e: 'Mexico. His family moved to Texas when he was little.' },
+  { k: 'vet', q: 'Dr. Garcia was a veteran. What is a veteran?', a: 'Someone who served in the military', w: [['A doctor for animals', 'is called a vet, and that sounds close.'], ['A person who is very old', 'is not it. A young person can be one too.']], e: 'Someone who served in the military.' },
+  { k: 'hisp', q: 'Many Hispanic families came from places like Mexico. What do people speak there?', a: 'Spanish', w: [['French', 'is what people speak in France.'], ['Nothing at all', 'is not it. People talk everywhere!']], e: 'Spanish. Many Hispanic families speak Spanish, English or both.' },
+  { k: 'hec who 1', q: 'What kind of work did Dr. Garcia do?', a: 'He took care of sick people', w: [['He led a church', 'is what Dr. King did.'], ['He sewed clothes in a store', 'is what Rosa Parks did.']], e: 'He took care of sick people. He was a doctor.' },
+  { k: 'hec who 3', q: 'Where did Dr. Garcia open his office?', a: 'Corpus Christi, Texas', w: [['Atlanta, Georgia', 'is where Dr. King was born.'], ['New Orleans, Louisiana', 'is where Ruby went to school.']], e: 'Corpus Christi, a city by the sea in Texas.' },
+  { k: 'pay', q: 'What did Dr. Garcia do when people had no money to pay?', a: 'He took care of them anyway', w: [['He told them to go home', 'is not it. He did not turn them away.'], ['He made them clean his office', 'is not it. He asked for nothing like that.']], e: 'He took care of them anyway.' },
+  { k: 'owed', q: 'What had our country promised its veterans?', a: 'Care when they came home', w: [['A big boat', 'is not it. Veterans needed doctors, and not a boat.'], ['A crown made of gold', 'is for a king, and our country has none.']], e: 'Care when they came home. It was owed to every veteran.' },
+  { k: 'forum', q: 'What is a forum?', a: 'A place to meet and talk', w: [['A kind of bandage', 'is for a sore knee.'], ['A paper with a medal on it', 'is not it. The medal comes later in the story.']], e: 'A place where people meet to talk things over.' },
+  { k: 'parents', q: 'What did his mother and father do?', a: 'They were teachers', w: [['They were pastors', 'is not it. Dr. King was a pastor.'], ['They were judges', 'is not it. No judge is in this story.']], e: 'They were both teachers.' },
+  { k: 'seven', q: 'How many people came to his first big meeting?', a: 'About seven hundred', w: [['About seven', 'would fit at one table. This meeting filled a hall.'], ['About seven million', 'is far too many for a school.']], e: 'About seven hundred. That is a very full school!' },
+];
+const QWQ_HEC_LINE = ['fread', 'farmy', 'fcare', 'fmeet', 'fmail', 'fmedal'];
+const QWQ_HEC_SAY = { fread: 'He was a boy who read with his family', farmy: 'He was a doctor for the soldiers', fcare: 'He took care of people in Corpus Christi', fmeet: 'He called a big meeting', fmail: 'The group wrote letters to leaders', fmedal: 'The president gave him a medal' };
+// One person's trouble, or many people's?
+const QWQ_MANY = [
+  [0, 'You put a bandage on your friend\'s knee.', 'One knee feels better.', 'would change something for the whole town. This is for one friend.'], [0, 'You help Grandpa find his glasses.', 'Now Grandpa can see.', 'would help people you have never met. This helps Grandpa.'],
+  [0, 'You carry a bag up the steps for a neighbor.', 'One neighbor gets a rest.', 'would make it easy for all the neighbors. This is one bag.'], [0, 'A doctor looks into a girl\'s sore ear.', 'One girl gets care.', 'would be about every sick child. This is about one ear.'],
+  [0, 'You read a book to your little sister.', 'One little girl hears a story.', 'would bring books to the whole town. This is for one sister.'], [0, 'You lend your mittens to a boy with cold hands.', 'One boy is warm.', 'would keep all the children warm. This is for one boy.'],
+  [1, 'You ask the mayor to fix the light at the corner.', 'All the people who cross there will be safe.', 'would be for you or a friend alone. Many people cross there.'], [1, 'Your class writes letters so that the park will get a ramp.', 'Anybody who needs a ramp can use it.', 'would be for one child. Many people use a park.'],
+  [1, 'People meet to ask for a bus that stops at the hospital.', 'Anybody in town can ride it.', 'would be one ride for one friend. A bus is for the town.'], [1, 'Veterans ask for the care that all veterans are owed.', 'Thousands of veterans can get it.', 'would be one visit to one doctor. This is for thousands.'],
+  [1, 'A town votes for clean water in all the schools.', 'All the children can drink it.', 'would be one cup for one child. This is for all the schools.'], [1, 'You ask the principal for more books in the library.', 'The whole school can read them.', 'would be one book for one friend. A library is for the school.'],
+];
+const QWQ_WHO = { garcia: ['Dr. Garcia', 'was a doctor in Texas who worked for veterans.', 'He was a doctor, a veteran and a leader.'], king: ['Dr. King', 'was a pastor who gave a famous speech.', 'He was a pastor and a leader.'], rosa: ['Rosa Parks', 'kept a seat on a bus in Montgomery.', 'She said no to an unfair law.'] };
+const QWQ_WHO_CLUES = [
+  ['garcia', 'This person was born in Mexico and grew up in Texas.'], ['garcia', 'This person took care of sick people, even when they could not pay.'], ['garcia', 'This person was a veteran, and helped other veterans.'], ['garcia', 'This person had an office in Corpus Christi and called a big meeting there.'],
+  ['king', 'This person led a church.'], ['king', 'This person stood on the steps of the Lincoln Memorial to talk to a huge crowd.'], ['king', 'Our country keeps a day for this person in January.'], ['king', 'This person was given the Nobel Peace Prize.'],
+  ['rosa', 'This person sewed clothes in a big store.'], ['rosa', 'A driver told this person\'s row to stand, and this person did not.'], ['rosa', 'This person stayed in a seat nine months after Claudette Colvin did.'], ['rosa', 'This person was on a bus one day in December, and said no.'],
+];
+// What fits him best? One choice helps in peace, and the others give up, fight or leave somebody out.
+const QWQ_NEXT = [
+  { k: 'next cough', s: 'A man has a bad cough. He has no money.', a: 'He listens to the man\'s chest', w: [['He tells him to come back rich', 'is not like him. He helped people who could not pay.'], ['He gives him a bill and shuts the door', 'is not how he worked. Care came first.']], e: 'He listens to the man\'s chest. He took care of people who could not pay.' },
+  { k: 'next room', s: 'A veteran is told, there is no room for you at this hospital.', a: 'He writes to our leaders', w: [['He says that it does not matter', 'is not like him. He cared about every veteran.'], ['He breaks down the hospital door', 'is fighting, and he worked in peace.']], e: 'He writes to our leaders, so that it can change.' },
+  { k: 'next many', s: 'Hundreds of people tell him about the same trouble.', a: 'He calls a meeting', w: [['He helps one and stops there', 'leaves hundreds of people with the trouble.'], ['He tells them to keep it quiet', 'is not like him. He wanted leaders to hear.']], e: 'He calls a meeting. Many people together are hard to miss.' },
+  { k: 'next school', s: 'A school puts Hispanic children in a room apart from the others.', a: 'He says that it must stop', w: [['He tells the children to stay home', 'would leave them with no school at all.'], ['He asks for a smaller room', 'would still keep the children apart.']], e: 'He says that it must stop, so that all the children can learn together.' },
+  { k: 'next answer', s: 'He sends a letter to a leader, and no answer comes.', a: 'He asks more people to write', w: [['He never writes a letter again', 'is giving up, and he did not do that.'], ['He writes a mean letter', 'is a way to fight with words.']], e: 'He asks more people to write. A big pile of letters is hard to lose.' },
+  { k: 'next angry', s: 'Some people in the group are angry. They want to fight.', a: 'He asks them to work in peace', w: [['He starts the fight himself', 'is not like him. His group used meetings and letters.'], ['He goes home and locks the door', 'leaves the trouble just as it was.']], e: 'He asks them to work in peace, with meetings and letters.' },
+  { k: 'next vote', s: 'Soon the town will choose its leaders.', a: 'He tells people to vote', w: [['He picks the leaders all alone', 'is not how it works. Everybody\'s choice counts.'], ['He tells people it is no use', 'is not like him. He thought that people could change things.']], e: 'He tells people to vote. That is how people choose their leaders.' },
+  { k: 'next boy', s: 'A boy tells him, I want to be a doctor too.', a: 'He tells the boy to study', w: [['He says that only rich boys can', 'is not true, and he would not say it.'], ['He tells the boy to wait for luck', 'is not how he did it. He worked hard.']], e: 'He tells the boy to study. He said that education is our freedom.' },
+];
+
+Object.assign(GENERATORS, {
+  'qwq-bus-facts': qwqFact(QWQ_BUS), 'qwq-bus-who': qwqTwo(['Claudette Colvin', 'Rosa Parks'], 'Who is it?', QWQ_BUS_WHO, 'bus who'), 'qwq-bus-rule': qwqTwo(['A fair rule', 'An unfair rule'], 'Is that a fair rule or an unfair rule?', QWQ_RULE, 'rule'), 'qwq-bus-why': qwqFact(QWQ_BUS_WHY), 'qwq-bus-order': qwoOrder(QWQ_BUS_EVENTS, 'bus'),
+  'qwq-king-facts': qwqFact(QWQ_KING), 'qwq-king-line': qwoGap(QWQ_KING_LINE, QWQ_KING_SAY, 'king'), 'qwq-king-inside': qwqTwo(['Her character', 'How she looks'], 'What does that tell about?', QWQ_INSIDE, 'birdie'), 'qwq-king-peace': qwqFact(QWQ_PEACE.map((r) => ({ q: 'What could help, with no fighting?', ...r }))), 'qwq-king-why': qwqFact(QWQ_KING_WHY),
+  'qwq-ruby-facts': qwqFact(QWQ_RUBY), 'qwq-ruby-who': qwqWho(QWQ_RUBY_PEOPLE, 'Who is it?', QWQ_RUBY_CLUES, 'ruby who'), 'qwq-ruby-brave': qwqFact(QWQ_BRAVE.map((r) => ({ q: 'Which one is brave, the way Ruby was?', ...r }))), 'qwq-ruby-hello': qwqFact(QWQ_HELLO.map((r) => ({ q: 'What could you do to help?', ...r }))), 'qwq-ruby-order': qwoOrder(QWQ_RUBY_EVENTS, 'ruby'),
+  'qwq-hec-facts': qwqFact(QWQ_HEC), 'qwq-hec-line': qwoGap(QWQ_HEC_LINE, QWQ_HEC_SAY, 'hec'), 'qwq-hec-many': qwqTwo(['It helps one person', 'It works for everyone'], 'Does that help one person, or does it work for everyone?', QWQ_MANY, 'many'), 'qwq-hec-who': qwqWho(QWQ_WHO, 'Who is it?', QWQ_WHO_CLUES, 'hec who'), 'qwq-hec-next': qwqFact(QWQ_NEXT.map((r) => ({ q: 'What fits Dr. Garcia best?', ...r }))),
 });
 
 // ---- Our two flags and what they stand for.

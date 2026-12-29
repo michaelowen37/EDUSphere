@@ -1,0 +1,67 @@
+# Source: Texas Essential Knowledge and Skills for Health Education, Grade 1 (19 TAC §115.13)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch115a.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2020 (the section's title), in effect August 1, 2022
+# Read: 2026-12-29
+# Notes: (1) How it was read: the section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Held to the same PDF by tools/teks-pdf-check.mjs, which found every line word for word at its own code and no stretch of the section in no line; no second printing (the Cornell mirror) was read. 
+# Section: 19 Tex. Admin. Code § 115.13 - Health Education, Grade 1, Adopted 2020
+## § 115.13 - Health Education, Grade 1, Adopted 2020
+## 1.1 Physical health and hygiene--body systems. The student examines the structure, function, and relationships of body systems and their relevance to personal health. The student is expected to demonstrate use of the five senses.
+1.1	demonstrate use of the five senses.
+## 1.2 Physical health and hygiene--personal health and hygiene. The student understands health literacy, preventative health behaviors, and how to access and evaluate health care information to make informed decisions. The student is expected to:
+1.2A	identify types of health care professionals and describe the services they provide such as medical checkups, dental exams, and vision and hearing screenings;
+1.2B	describe personal hygiene and health habits that enhance individual health such as personal hygiene, oral hygiene, and getting enough sleep;
+1.2C	describe ways in which germs are transmitted, methods of preventing the spread of germs, and the importance of immunization; and
+1.2D	describe where head lice and biting insects that may cause illness, including ticks and mosquitos, are commonly encountered and how to avoid them.
+## 1.3 Mental health and wellness--social and emotional health. The student identifies and applies strategies to develop socio-emotional health, self-regulation, and healthy relationships. The student is expected to:
+1.3A	identify their own feelings and emotions;
+1.3B	discuss and explain how emotions can interrupt thinking and the self-management process;
+1.3C	describe and practice calming and self-management strategies;
+1.3D	describe ways in which peers and families can work together to build healthy relationships;
+1.3E	describe ways to build and maintain friendships;
+1.3F	identify ways to respectfully communicate verbally and nonverbally;
+1.3G	identify feelings and emotions expressed by others; and
+1.3H	identify and practice ways to solve conflicts with friends and peers.
+## 1.4 Mental health and wellness--developing a healthy self-concept. The student develops the capacity for self-assessment and evaluation, goal setting, and decision making in order to develop a healthy self-concept. The student is expected to:
+1.4A	discuss ways to be kind to self and how to identify areas for growth; and
+1.4B	explain the importance of goal setting and task completion.
+## 1.5 Mental health and wellness--identifying and managing mental health and wellness concerns. The student develops and uses appropriate skills to identify and manage conditions related to mental health and wellness. The student is expected to:
+1.5A	discuss and demonstrate how to treat peers with different learning needs with dignity and respect;
+1.5B	identify situations that can create positive stress and positive emotions; and
+1.5C	discuss the signs and symptoms associated with negative stress such as loss or grief.
+## 1.6 Healthy eating and physical activity--food and beverage daily recommendations. The student identifies and explains healthy eating strategies for enhancing and maintaining personal health throughout the lifespan. The student is expected to:
+1.6A	explain that fruits, proteins, vegetables, and dairy provide essential vitamins and minerals;
+1.6B	identify recommended portion sizes by comparing portions to familiar objects such as a golf ball for a cookie or a frisbee for a dinner plate;
+1.6C	identify the food groups and classify examples of foods into each group; and
+1.6D	identify ingredients that make foods and drinks unhealthy such as added sugar and other sweeteners.
+## 1.7 Healthy eating and physical activity--nutrition and physical activity literacy. The student obtains, processes, and understands basic physical activity and nutrition information needed to make health-promoting decisions. The student is expected to identify examples of health information provided by various media and how the examples affect nutritional habits and physical activity.
+1.7	identify examples of health information provided by various media and how the examples affect nutritional habits and physical activity.
+## 1.8 Healthy eating and physical activity--risk and protective factors. The student identifies and explains risk and protective factors related to healthy eating and physical activity. The student is expected to:
+1.8A	identify common food allergies and explain the importance of respecting others who have allergies; and
+1.8B	describe habits that improve individual health such as getting enough sleep, eating nutritious foods, and exercising.
+## 1.9 Injury and violence prevention and safety--safety skills and unintentional injury. The student identifies and demonstrates safety and first aid knowledge to prevent and treat injuries. The student is expected to:
+1.9A	discuss and demonstrate strategies to keep self and others safe by staying away from dangerous situations and reporting to a parent or another trusted adult or contacting 911; and
+1.9B	identify the purpose and demonstrate proper use of protective equipment such as seat belts, booster seats, and bicycle helmets.
+## 1.10 Injury and violence prevention and safety--healthy relationships and conflict-resolution skills. The student differentiates between healthy and unhealthy relationships and demonstrates effective strategies to address conflict. The student is expected to:
+1.10A	practice refusal skills to protect personal space and avoid unsafe situations;
+1.10B	identify appropriate personal boundaries, privacy, and space; and
+1.10C	recall parents'/caregivers' phone numbers as part of a personal safety plan.
+## 1.11 Injury and violence prevention and safety--healthy home, school, and community climate. The student understands that individual actions and awareness can impact safety, community, and environment. The student is expected to:
+1.11A	describe the difference between safe and unsafe environments; and
+1.11B	identify ways to avoid weapons and harming oneself or others by staying away from dangerous situations and reporting to a parent or another trusted adult.
+## 1.12 Injury and violence prevention and safety--digital citizenship and media. The student understands how to be a safe and responsible citizen in digital and online environments. The student is expected to demonstrate how to get help from a teacher, parent, or other trusted adult when made to feel bullied, uncomfortable, or unsafe in a digital or online environment.
+1.12	demonstrate how to get help from a teacher, parent, or other trusted adult when made to feel bullied, uncomfortable, or unsafe in a digital or online environment.
+## 1.13 Injury and violence prevention and safety--interpersonal violence. The student understands the impact of interpersonal violence and the importance of seeking guidance and help to maintain personal safety. The student is expected to:
+1.13A	describe consequences for both the victim and the bully and the impact of bullying on the victim;
+1.13B	discuss ways of discouraging bullying;
+1.13C	explain the differences between teasing, joking, and playing around and bullying; and
+1.13D	identify how to get help from a parent or another trusted adult when made to feel uncomfortable or unsafe by another person.
+## 1.14 Alcohol, tobacco, and other drugs--use, misuse, and physiological effects. The student understands the difference between the use and misuse of different substances and how the use and misuse of substances impacts health. The student is expected to:
+1.14A	identify the difference between over-the-counter and prescription drugs; and
+1.14B	identify and describe the harmful effects of alcohol, tobacco, other drugs, and dangerous substances such as inhalants, vaping products, and household products on physical health.
+## 1.15 Alcohol, tobacco, and other drugs--treatment. The student understands how to seek emergency help for self and others in poisoning and overdose situations. The student is expected to describe what poisoning or overdose could look like and identify how to respond, including who to contact for help.
+1.15	describe what poisoning or overdose could look like and identify how to respond, including who to contact for help.
+## 1.16 Alcohol, tobacco, and other drugs--risk and protective factors. The student understands how various factors can influence decisions regarding substance use and the resources available for help. The student is expected to identify how to get help from a parent or another trusted adult related to alcohol, tobacco, and drug abuse.
+1.16	identify how to get help from a parent or another trusted adult related to alcohol, tobacco, and drug abuse.
+## 1.17 Alcohol, tobacco, and other drugs--prevention. The student demonstrates refusal skills to avoid substance use and misuse. The student is expected to identify unsafe situations and practice strategies to avoid risky behaviors related to alcohol, tobacco, and other drugs.
+1.17	identify unsafe situations and practice strategies to avoid risky behaviors related to alcohol, tobacco, and other drugs.

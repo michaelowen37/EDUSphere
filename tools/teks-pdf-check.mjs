@@ -68,7 +68,8 @@ const WHOLE = new Set(['tea-teks-elar-k-8-2017.txt', 'tea-teks-science-k-8-2021.
   // Read in pass ON's second half, when every kindergarten to grade 12 plan but social studies was listed whole.
   'tea-teks-math-k-5-7-8-2012.txt', 'tea-teks-math-algebra-geometry-2012.txt', 'tea-teks-health-k-3-6-health-i-2020.txt', 'tea-teks-fine-arts-2013.txt',
   'tea-teks-technology-kindergarten-2022.txt', 'tea-teks-career-courses.txt', 'tea-teks-communication-applications.txt',
-  'tea-teks-social-studies-k-8-2026.txt', 'tea-teks-social-studies-high-school-2026.txt', 'tea-teks-economics-2022.txt']);
+  'tea-teks-social-studies-k-8-2026.txt', 'tea-teks-social-studies-high-school-2026.txt', 'tea-teks-economics-2022.txt',
+  'tea-teks-health-grade-1-2020.txt', 'tea-teks-physical-education-grade-1-2020.txt']);
 // A saved line of the 2026 social studies introductions' skills, 113.1(b)(8)(A) or a paragraph heading 113.24(c)(5): its section's
 // introduction is subsection (b) for kindergarten to grade 8 and (c) for high school, where the knowledge and skills are (d).
 export const introSkill = (code) => /^113\.(?:[1-6]|2[1-3])\(b\)|^113\.(?:2[4-8]|32)\(c\)/.test(code);

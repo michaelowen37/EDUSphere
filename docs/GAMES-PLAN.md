@@ -44,7 +44,7 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 | 1 | Shapes, measuring and graphs | Catch the Hexagons (catch) |
 | 1 | Reading words and sentences | Big Puzzle (jigsaw) |
 | 1 | Stories and Books | How a Story Goes (order) |
-| 1 | Sky, water and living things | Balance the Scale (balance) |
+| 1 | How things move, change and grow | Balance the Scale (balance) |
 | 1 | Our community | Step on the Goods (path) |
 | 1 | Stories of Texas and America | Symbol Pairs (pairs) |
 | 1 | Beat, high, low, loud, soft | Big Maze (maze) |

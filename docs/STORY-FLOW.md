@@ -195,7 +195,7 @@ Generated 2026-12-29. 136 of 1181 stories have at least one paragraph that reads
 
 ## Short runs across a paragraph break, early years
 
-7 runs of three or more sentences of six words or fewer cross a paragraph break (the moral left out, a one-word beat skipped). Smooth one by joining a short sentence to its neighbor.
+6 runs of three or more sentences of six words or fewer cross a paragraph break (the moral left out, a one-word beat skipped). Smooth one by joining a short sentence to its neighbor.
 
 | Grade | Kind | Story | Paragraphs |
 |---|---|---|---|
@@ -204,7 +204,6 @@ Generated 2026-12-29. 136 of 1181 stories have at least one paragraph that reads
 | K | story | my-space-and-my-no | 1 and 2 of 7 |
 | K | story | my-space-and-my-no | 2 and 3 of 7 |
 | K | story | remember-it | 1 and 2 of 7 |
-| 1 | story | symbols-of-our-country | 1 and 2 of 7 |
 | 1 | story | water-changes | 1 and 2 of 7 |
 
 ## Even stretches and Then after Then across a paragraph break, early years

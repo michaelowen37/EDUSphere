@@ -98114,6 +98114,54 @@ export const WONDER = [
     closing: 'Who did something small for you this week? Tell them thank you, and watch their face.',
   },
   // End of pass QV (writer WH), Wonder questions.
+  // Pass QW (writer WQ1): two early Wonder questions for grade 1's science (science-1), one of failure and one of feelings.
+  // parts-make-a-whole (science-1).
+  {
+    id: 'w-early-took-it-apart',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['science-1'],
+    answerMode: 'pick',
+    prompt: 'You took your toy apart to see what was inside. Now it will not go back together. What now?',
+    options: ['Ask for help', 'Try again slowly', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I took an old flashlight apart. I laid the parts in a row, first to last. Going backward put it together.' },
+      { voice: 'An artist says', says: 'My music box became a sad little heap. Mom helped me draw every part. The spring looked like a tiny silver staircase.' },
+      { voice: 'A grandparent of faith says', says: 'I opened up Grandmother\'s old clock, and she did not scold. She gave thanks for curious hands. I believe wondering is a gift.' },
+      { voice: 'A skeptic says', says: 'Grandpa said a thing is not broken just because it is in parts. I think he was right about my wagon.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'When I was six, my dad let me take apart an old flashlight that no longer worked. He gave me a tray and one rule. Every part had to go on the tray in the order it came off. The cap came first, then a spring, then two fat batteries and a tiny bulb. I counted six parts in my row, with the empty case at the end. To put it back, I started at the far end of the row and went backward. Technically, nothing had been lost at all. It was still one flashlight, only spread out along a tray. Dad put in new batteries, and it lit up my whole hand.' },
+      { voice: 'An artist', says: 'I once took my little music box apart, because I wanted to see where the song lived. Soon it was a heap of parts on the rug, and the song was gone. I felt so sad that I could hardly look at the pile. My mom sat down beside me with paper and pencils. She said that we could draw each part before we tried anything else. The spring looked like a tiny silver staircase, and the drum had little bumps like goosebumps. By the time I had drawn them all, I knew where each one belonged. My sad heap had turned into a picture, and then into a music box again.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept an old wind-up clock on her shelf, and one rainy day I opened its back. Out came a wheel, and then another, and I could not make them fit again. I carried the parts to her in my skirt, and I was ready to cry. She did not scold me at all. She gave thanks out loud for a granddaughter with curious hands. Then we walked the clock to the repair shop together, and I watched the clockmaker set each wheel in its place. I believe that wondering how things work is a gift. My grandmother only asked me to bring my questions to her first next time.' },
+      { voice: 'A skeptic', says: 'I pulled the wheels off my wagon once, just to see how they stayed on. Then I could not get them back, and I told my grandpa I had broken it. He looked at the pile and shook his head. He said a thing is not broken just because it is in parts. I did not believe him, so he handed me one wheel and waited. It took us most of the afternoon, and I put two wheels on wrong before I got them right. I think he was right about the wagon. I also think I knew that wagon far better afterward than I ever had before.' },
+    ],
+    closing: 'Look at a pen or a flashlight with a grown-up. What parts can you name, and what does each one do?',
+  },
+  // messages-far-away (science-1).
+  {
+    id: 'w-early-my-friend-did-not-hear',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['science-1'],
+    answerMode: 'pick',
+    prompt: 'You call to your friend far across the field. Your friend does not turn around. How does that feel?',
+    options: ['A little sad', 'I would try another way', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad stood still while I walked away and called. After forty steps he could not hear me. Technically, my voice had not reached him.' },
+      { voice: 'An artist says', says: 'I felt like a drawing nobody had colored in. Then Mom handed me her red scarf. I waved it, and my friend waved back.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother rang a little bell to call us home. I was always glad to be called. I believe somebody is always listening.' },
+      { voice: 'A skeptic says', says: 'I thought Grandpa was not listening to me. He just could not hear well on that side. I think I guessed too fast.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One evening I called to my dad across the park, and he did not look up. I was sure that he had heard me and did not care. So the next day we made a test of it. Dad stood by the gate, and I walked away from him and called his name every ten steps. He raised his hand each time he heard me. At forty steps his hand stayed down. Technically, my voice had grown too soft to reach him by then. It was not about caring at all. After that I knew how close I had to be, and I felt much better.' },
+      { voice: 'An artist', says: 'When I was small, I called to my friend across a wide field, and she kept on walking. I felt like a drawing that nobody had colored in. Everything in me went pale and thin. My mom saw my face, and she untied the red scarf from her neck. She said that a voice can get lost, but red is hard to miss. I waved that scarf over my head in big slow loops. My friend turned around and waved both arms back at me. I can still see how small she looked and how wide her wave was. The color came back into me all at once.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept a little brass bell by her kitchen door. When supper was ready, she rang it, and we heard it from the far end of the orchard. I loved that sound, because it meant somebody wanted me home. One day I called and called to my cousin, and he never turned around. I came in sad, and my grandmother held my hand and listened to the whole story. She said a prayer of thanks for ears, and for the people who lend them. I believe somebody is always listening, even when a friend is too far away to hear. She let me ring the bell that night.' },
+      { voice: 'A skeptic', says: 'My grandpa and I used to fix things in his shed. Some days I would tell him a long story, and he would not say one word back. I decided that he was not listening to me, and I stopped talking. Then my uncle told me that Grandpa could not hear well on his left side. I think I had guessed too fast. So I tested it, and I sat on his right side the next day. He laughed at my whole story and asked for another. Now when somebody does not answer, I try moving closer before I make up my mind about them.' },
+    ],
+    closing: 'In a safe place, stand far from a grown-up and call softly. How many steps closer before your grown-up hears you?',
+  },
+  // End of pass QW (writer WQ1), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -15540,6 +15540,332 @@ STORIES['tell-what-you-found'] = {
   ],
 };
 // End of pass QV (writer WH), stories.
+// Pass QW (writer WQ1): twelve stories for the first twelve lessons of grade 1's science that had none.
+// Round! said Tavi (two-ways-to-sort, pass QW, writer WQ1): red toys on one blanket and round toys on the other; a red ball belongs on both, and a little brother keeps carrying it over; the girl says it is both at once and crosses the blankets' corners. Moral in the lesson's lines 1 and 3.
+STORIES['two-ways-to-sort'] = {
+  about: 'a red ball that went on the red blanket and on the round blanket, six times across the grass, until a girl gave it a place that was both',
+  more: [{ serial: 'S5473', after: 1, alt: 'A girl setting a red block on the striped blanket, a round yellow plate lying on the green blanket' }, { serial: 'S5474', after: 2, alt: 'A small boy carrying a red ball in both arms toward the green blanket, his big sister watching with her hands on her hips' }, { serial: 'S5475', after: 4, alt: 'A girl holding a red ball in both hands and frowning at it, one blanket on each side of her' }, { serial: 'S5476', after: 6, alt: 'A red ball on the spot where a corner of the green blanket lies over a corner of the striped one, a small boy sitting beside it' }],
+  title: 'Round! said Tavi', art: 'S5472', cast: [],
+  alt: 'A woman spreading a green blanket on the grass beside a striped blanket, a girl and a small boy waiting with a box of toys',
+  words: [
+    'Aunt Rosa spread two blankets on the grass. Red toys went on the striped one, and round toys went on the green one.',
+    'Adelina set a red block on the stripes and a round yellow plate on the green. This job was easy. Then she picked up the red ball.',
+    'It was red, so she put it on the stripes. Her little brother Tavi carried it to the green blanket. Round! said Tavi.',
+    'Adelina carried it back, and Tavi carried it over again. The ball crossed the grass six times.',
+    'We need two red balls, said Adelina. But there was only the one. It sat in her hands, looking red and looking round.',
+    'Wait, she said, it is not red or round. It is both at once! So it needs a place that is both.',
+    'She pulled a corner of the green blanket over a corner of the striped one. Tavi set the ball where they crossed and sat down to guard it.',
+    'A thing can be red and round at the same time. It is both at once! So it goes in the middle, where the two groups cross.',
+  ],
+  audio: [
+    '[warmly] Aunt Rosa spread two blankets on the grass. Red toys went on the striped one, and round toys went on the green one.',
+    '[calmly] Adelina set a red block on the stripes and a round yellow plate on the green. [pleased] This job was easy. [curious] Then she picked up the red ball.',
+    '[calmly] It was red, so she put it on the stripes. Her little brother Tavi carried it to the green blanket. [in a tiny, stubborn voice] Round! said Tavi.',
+    '[amused] Adelina carried it back, and Tavi carried it over again. The ball crossed the grass six times.',
+    '[in a clear, busy voice] We need two red balls, said Adelina. [calmly] But there was only the one. It sat in her hands, looking red and looking round.',
+    '[pause] [in a clear, busy voice] Wait, she said, it is not red or round. It is both at once! So it needs a place that is both.',
+    '[delighted] She pulled a corner of the green blanket over a corner of the striped one. Tavi set the ball where they crossed and sat down to guard it.',
+    '[slowly, warmly] A thing can be red and round at the same time. It is both at once! So it goes in the middle, where the two groups cross.',
+  ],
+};
+// The wagon with ears (parts-make-a-whole, pass QW, writer WQ1): every part is there and none is left over, but the boy had the wheels put high on the sides, so the wagon scrapes along on its belly; he finds that no part is missing and the wheels are in the wrong place. Grandpa does the fastening. Moral in the lesson's lines 3, 11 and 16.
+STORIES['parts-make-a-whole'] = {
+  about: 'a wagon that came home in parts, a boy who told his grandpa where every part went, and four wheels that hung in the air',
+  more: [{ serial: 'S5478', after: 1, alt: 'A boy pointing like a boss while his grandpa holds a wrench and hides a smile' }, { serial: 'S5479', after: 3, alt: 'A boy pulling the handle of a green wagon whose four wheels sit high on its sides' }, { serial: 'S5480', after: 5, alt: 'A boy bending to look at a wheel that hangs in the air on the side of the wagon, his grandpa watching' }, { serial: 'S5481', after: 6, alt: 'A boy pulling the green wagon along the porch on its four wheels, a cat riding in it' }],
+  title: 'The wagon with ears', art: 'S5477', cast: [],
+  alt: 'A boy and his grandpa looking into a big open box of green wagon parts on a porch',
+  words: [
+    'Aldo\'s wagon came home from the paint shop in a big box. It was shiny and green, and it was all in parts.',
+    'I know where everything goes, said Aldo. You hold the wrench, Grandpa, and I will be the boss.',
+    'So Aldo pointed, and Grandpa fastened each part where he was told. The wheels went high up on the sides, because they looked fancy there.',
+    'Aldo counted. One box, four wheels and one handle were there, and no part was left over. He took the handle and pulled.',
+    'Nothing rolled. The wagon scraped along on its belly, and its four wheels hung in the air like ears.',
+    'Aldo walked all around it. No part is missing, he said, but the wheels are in the wrong place! They cannot roll up there, because wheels roll on the ground.',
+    'Grandpa moved the wheels down, under the wagon. Aldo pulled once more to test it. This time it rolled, and the cat took the first ride.',
+    'Each part has a job. In the wrong place, a part cannot do its job. So put every part in its place, and then test it.',
+  ],
+  audio: [
+    '[warmly] Aldo\'s wagon came home from the paint shop in a big box. It was shiny and green, and it was all in parts.',
+    '[in a sure, bouncy voice] I know where everything goes, said Aldo. You hold the wrench, Grandpa, and I will be the boss.',
+    '[calmly] So Aldo pointed, and Grandpa fastened each part where he was told. The wheels went high up on the sides, because they looked fancy there.',
+    '[pleased] Aldo counted. One box, four wheels and one handle were there, and no part was left over. [calmly] He took the handle and pulled.',
+    '[surprised] Nothing rolled. The wagon scraped along on its belly, and its four wheels hung in the air like ears.',
+    '[pause] [curious] Aldo walked all around it. [in a sure, bouncy voice] No part is missing, he said, but the wheels are in the wrong place! They cannot roll up there, because wheels roll on the ground.',
+    '[cheerful] Grandpa moved the wheels down, under the wagon. Aldo pulled once more to test it. This time it rolled, and the cat took the first ride.',
+    '[slowly, warmly] Each part has a job. In the wrong place, a part cannot do its job. So put every part in its place, and then test it.',
+  ],
+};
+// How to un-toast toast (can-it-change-back, pass QW, writer WQ1): the fridge made soft butter hard again that morning, so a boy chills his toast to turn it back into bread; cold toast is still brown. Dad works the toaster. Moral in the lesson's lines 6 and 8.
+STORIES['can-it-change-back'] = {
+  about: 'the last slice of bread, toasted by mistake, and a boy who put it in the fridge to turn it back into bread',
+  more: [{ serial: 'S5483', after: 2, alt: 'A boy sliding a plate with one slice of toast into an open fridge' }, { serial: 'S5484', after: 3, alt: 'A boy poking a slice of brown toast on a plate in the open fridge with one finger' }, { serial: 'S5485', after: 5, alt: 'A boy holding a slice of brown toast in one hand next to a dish of hard butter in the other' }, { serial: 'S5486', after: 6, alt: 'A boy taking a big bite of a toast sandwich at the kitchen table, his dad holding a butter knife and smiling' }],
+  title: 'How to un-toast toast', art: 'S5482', cast: [],
+  alt: 'A boy in pajamas looking at one slice of brown toast in a toaster, his dad beside it with an empty bread bag',
+  words: [
+    'Amias wanted soft bread for his sandwich. But Dad had popped the last slice into the toaster, and out it came, brown and crisp.',
+    'Amias was not worried. That morning the butter had gone soft in the sun, and the fridge had made it hard again.',
+    'So he slid the toast into the fridge on a plate. If cold could undo the butter, cold could undo the toast.',
+    'He waited through one song on the radio, and then he poked the toast. It was cold, and it was still brown.',
+    'Maybe it needs longer, said Amias, and he waited through two more songs. The toast was colder now, and just as brown.',
+    'Amias held the toast next to the butter. The fridge changed the butter back, he said, but it only made the toast cold. Toast is changed for good!',
+    'So I will change my plan, said Amias. Dad spread the butter, and Amias ate a cold toast sandwich. It crunched.',
+    'Make it cold, and look. Butter gets hard again, so its change can be undone. Cold toast is still brown, so bread that was toasted is changed for good.',
+  ],
+  audio: [
+    '[warmly] Amias wanted soft bread for his sandwich. But Dad had popped the last slice into the toaster, and out it came, brown and crisp.',
+    '[calmly] Amias was not worried. That morning the butter had gone soft in the sun, and the fridge had made it hard again.',
+    '[pleased] So he slid the toast into the fridge on a plate. If cold could undo the butter, cold could undo the toast.',
+    '[calmly] He waited through one song on the radio, and then he poked the toast. [surprised] It was cold, and it was still brown.',
+    '[in a small, serious voice] Maybe it needs longer, said Amias, and he waited through two more songs. [calmly] The toast was colder now, and just as brown.',
+    '[pause] [curious] Amias held the toast next to the butter. [in a small, serious voice] The fridge changed the butter back, he said, but it only made the toast cold. Toast is changed for good!',
+    '[in a small, serious voice] So I will change my plan, said Amias. [cheerful] Dad spread the butter, and Amias ate a cold toast sandwich. It crunched.',
+    '[slowly, warmly] Make it cold, and look. Butter gets hard again, so its change can be undone. Cold toast is still brown, so bread that was toasted is changed for good.',
+  ],
+};
+// The ball and the tomatoes (speed-up-slow-down-turn, pass QW, writer WQ1): a girl cannot stop a giant ball with her hands in front of it, nor by pushing against it; a quick push from the side turns it past her grandpa's tomatoes. Grandpa stands by the plants each time. Moral in the lesson's line 9.
+STORIES['speed-up-slow-down-turn'] = {
+  about: 'a giant blue ball that rolled down the yard toward the tomato plants, too big for a small girl to stop, and the push she tried the third time',
+  more: [{ serial: 'S5488', after: 2, alt: 'A giant blue ball squeezing past a small girl who holds out both hands, a grandpa ready beside the tomatoes' }, { serial: 'S5489', after: 3, alt: 'A small girl pushing with both hands against a giant blue ball that keeps rolling down the grass' }, { serial: 'S5490', after: 5, alt: 'A small girl standing beside the ball and pushing it from the side, the ball turning away' }, { serial: 'S5491', after: 6, alt: 'A giant blue ball resting in a soft hedge, a small girl with both arms up and a grandpa clapping his garden gloves beside the tomatoes' }],
+  title: 'The ball and the tomatoes', art: 'S5487', cast: [],
+  alt: 'A boy at the top of a grassy slope with a giant blue ball, a small girl waiting halfway down and a grandpa by tomato plants at the bottom',
+  words: [
+    'Grandpa\'s yard sloped down to his tomato plants. At the top, Aurora\'s big brother Ramon let go of the giant blue ball.',
+    'Stop it, Aurora! called Ramon. The ball came rolling down the grass, faster and faster. It was nearly as tall as she was.',
+    'Aurora held out both hands. The ball squeezed past her and rolled on, and Grandpa caught it one step from the tomatoes.',
+    'Ramon rolled it again. This time Aurora pushed hard against it. The ball slowed down a little, and still it rolled on by.',
+    'I cannot stop it, said Aurora. It is too big. She had pushed from the front two times. What about the side?',
+    'On the third roll she stood beside its path. She gave the ball one quick push from the side, and it turned!',
+    'It rolled off a new way, past the tomatoes and into the soft hedge. I did not stop it, said Aurora. I turned it! Grandpa clapped his muddy gloves.',
+    'A push against a ball slows it down or stops it. What about a push from the side? From the side, it turns the ball.',
+  ],
+  audio: [
+    '[warmly] Grandpa\'s yard sloped down to his tomato plants. At the top, Aurora\'s big brother Ramon let go of the giant blue ball.',
+    '[in a loud, laughing voice] Stop it, Aurora! called Ramon. [calmly] The ball came rolling down the grass, faster and faster. It was nearly as tall as she was.',
+    '[calmly] Aurora held out both hands. [amused] The ball squeezed past her and rolled on, and Grandpa caught it one step from the tomatoes.',
+    '[calmly] Ramon rolled it again. This time Aurora pushed hard against it. The ball slowed down a little, and still it rolled on by.',
+    '[pause] [in a small, puffing voice] I cannot stop it, said Aurora. It is too big. [curious] She had pushed from the front two times. What about the side?',
+    '[calmly] On the third roll she stood beside its path. She gave the ball one quick push from the side, and it turned!',
+    '[delighted] It rolled off a new way, past the tomatoes and into the soft hedge. [in a small, puffing voice] I did not stop it, said Aurora. I turned it! [warmly] Grandpa clapped his muddy gloves.',
+    '[slowly, warmly] A push against a ball slows it down or stops it. What about a push from the side? From the side, it turns the ball.',
+  ],
+};
+// The sock that told a fib (say-it-then-test-it, pass QW, writer WQ1): each child lays down a sock for a guess; three tape marks land far from the girl's; she slides her sock to the marks, and it does not feel right, so she carries it back and says what she found out. Moral in the lesson's lines 9 and 10.
+STORIES['say-it-then-test-it'] = {
+  about: 'a truck that rolled far past a girl\'s guess, the sock she slid over while nobody looked, and why she carried it back',
+  more: [{ serial: 'S5493', after: 1, alt: 'A girl laying a striped sock on the floor by a chair, her brother laying a green sock by the door' }, { serial: 'S5494', after: 2, alt: 'A toy truck stopped by the door beside three pieces of tape and a green sock, a striped sock far behind by the chair' }, { serial: 'S5495', after: 3, alt: 'A girl alone, sliding her striped sock across the floor toward three pieces of tape' }, { serial: 'S5496', after: 6, alt: 'A toy truck knocking down a stack of paper cups by the door, a girl and her brother cheering, a striped sock on the floor by the chair' }],
+  title: 'The sock that told a fib', art: 'S5492', cast: [],
+  alt: 'A girl and her brother kneeling by a ramp made of a big book on a pillow, a toy truck at the top and a stack of paper cups beside them',
+  words: [
+    'Azul and her brother Ilan were building a bowling game with paper cups. But where would the toy truck stop after the ramp?',
+    'Each of them laid down a sock for a guess. Ilan put his by the door. A truck is heavy, said Azul, so it will stop soon. Her sock went by the chair.',
+    'They rolled the truck three times, and Ilan taped each stop. All three marks were far past the chair, beside his sock.',
+    'Ilan ran to get the cups. Azul\'s face felt hot, and she slid her sock along until it lay by the marks.',
+    'Now her guess looked right, but it did not feel right. The sock lay there, telling a fib.',
+    'Azul carried it back to the chair. I guessed wrong, she told Ilan, and look what I found out! This truck goes farther than I thought.',
+    'So the cups go by the marks, said Ilan, and the truck knocked down every one. Azul\'s sock watched from the chair.',
+    'A guess stays where you put it, and the marks stay. The marks show what really happened. A wrong guess is not bad.',
+  ],
+  audio: [
+    '[warmly] Azul and her brother Ilan were building a bowling game with paper cups. But where would the toy truck stop after the ramp?',
+    '[calmly] Each of them laid down a sock for a guess. Ilan put his by the door. [in a quick, sure voice] A truck is heavy, said Azul, so it will stop soon. [calmly] Her sock went by the chair.',
+    '[calmly] They rolled the truck three times, and Ilan taped each stop. All three marks were far past the chair, beside his sock.',
+    '[gently] Ilan ran to get the cups. Azul\'s face felt hot, and she slid her sock along until it lay by the marks.',
+    '[pause] [softly] Now her guess looked right, but it did not feel right. The sock lay there, telling a fib.',
+    '[calmly] Azul carried it back to the chair. [in a quick, sure voice] I guessed wrong, she told Ilan, and look what I found out! This truck goes farther than I thought.',
+    '[in a slow, friendly voice] So the cups go by the marks, said Ilan, and the truck knocked down every one. [cheerful] Azul\'s sock watched from the chair.',
+    '[slowly, warmly] A guess stays where you put it, and the marks stay. The marks show what really happened. A wrong guess is not bad.',
+  ],
+};
+// Good night, bee (sound-shakes, pass QW, writer WQ1): a kitchen buzzes whenever the washing machine spins; the boy hunts a bee, then says that every sound comes from something shaking and feels for the shake; his finger on a pot lid stops it. The shelf is a low one. Moral in the lesson's lines 3 and 8.
+STORIES['sound-shakes'] = {
+  about: 'a buzz in a grandma\'s kitchen, a hunt for a bee that was never there, and a boy who went looking for a shake',
+  more: [{ serial: 'S5498', after: 1, alt: 'A boy looking behind a curtain beside a wide open window, his grandma bending to look under the table' }, { serial: 'S5499', after: 4, alt: 'A boy with one hand flat on a cupboard door and his eyes shut tight, a jar of wooden spoons on the counter' }, { serial: 'S5500', after: 5, alt: 'A boy pressing one finger on the lid of a big soup pot on a low shelf, his grandma watching' }, { serial: 'S5501', after: 6, alt: 'A grandma tucking a folded dish towel under the lid of the soup pot, a boy shutting the kitchen window' }],
+  title: 'Good night, bee', art: 'S5497', cast: [],
+  alt: 'A boy at a kitchen table holding his spoon still in the air and listening, his grandma turning her head to listen too',
+  words: [
+    'Something in Grandma\'s kitchen was buzzing. Bzzz, it went, and then it stopped, and Baltazar put down his spoon to listen.',
+    'It is a bee, he said. He and Grandma looked behind the curtain and under the table. They opened the window, so the bee could fly home.',
+    'No bee flew out. Bzzz, went the kitchen again, just as the washing machine began to spin.',
+    'Baltazar stood very still. Every sound comes from something shaking, he said. So I will not look for a bee. I will look for a shake!',
+    'He laid his hand on the cupboard door, and the buzz went on. He touched the jar of wooden spoons, and still it buzzed.',
+    'Then he saw the lid of the soup pot on the low shelf, and it was trembling. He pressed one finger on it, and the kitchen went quiet. He lifted his finger. Bzzz!',
+    'Grandma tucked a dish towel under the lid, and nothing buzzed at all. Good night, bee, said Baltazar, and he shut the window.',
+    'Every sound comes from something shaking. Find what is shaking and stop it, and the sound stops too.',
+  ],
+  audio: [
+    '[curious] Something in Grandma\'s kitchen was buzzing. [a low buzzing] Bzzz, it went, and then it stopped, and Baltazar put down his spoon to listen.',
+    '[in a husky, careful voice] It is a bee, he said. [calmly] He and Grandma looked behind the curtain and under the table. They opened the window, so the bee could fly home.',
+    '[calmly] No bee flew out. Bzzz, went the kitchen again, just as the washing machine began to spin.',
+    '[pause] [calmly] Baltazar stood very still. [in a husky, careful voice] Every sound comes from something shaking, he said. So I will not look for a bee. I will look for a shake!',
+    '[calmly] He laid his hand on the cupboard door, and the buzz went on. He touched the jar of wooden spoons, and still it buzzed.',
+    '[curious] Then he saw the lid of the soup pot on the low shelf, and it was trembling. He pressed one finger on it, and the kitchen went quiet. [surprised] He lifted his finger. [a low buzzing] Bzzz!',
+    '[warmly] Grandma tucked a dish towel under the lid, and nothing buzzed at all. [in a husky, careful voice] Good night, bee, said Baltazar, and he shut the window.',
+    '[slowly, warmly] Every sound comes from something shaking. Find what is shaking and stop it, and the sound stops too.',
+  ],
+};
+// Two flashes for good night (messages-far-away, pass QW, writer WQ1): each cousin has a code in her own head, so one flash is come here to one and hello to the other, and two flashes send him indoors; the girl finds that a flash means nothing until both know the code. Grandma is on the porch throughout, and each flashlight points at the ground or the steps. Moral in the lesson's line 15.
+STORIES['messages-far-away'] = {
+  about: 'two cousins at two ends of a yard, two flashlights, and two codes that nobody had told anybody',
+  more: [{ serial: 'S5503', after: 1, alt: 'A girl in a tent pointing her flashlight at the porch steps, one beam of light crossing the dark yard' }, { serial: 'S5504', after: 3, alt: 'A boy going inside at the porch door with his flashlight, a grandma on the porch, a girl far off by her tent with her arms out' }, { serial: 'S5505', after: 4, alt: 'A girl standing in the yard at the foot of the porch steps with her hands on her hips, a sleepy boy looking out of the door' }, { serial: 'S5506', after: 6, alt: 'Two cousins running across the yard toward a porch whose light shines bright, a grandma at the door' }],
+  title: 'Two flashes for good night', art: 'S5502', cast: [],
+  alt: 'A girl sitting in the door of a small tent at the far end of a yard at dusk, a boy and a grandma small on a porch far away',
+  words: [
+    'At dusk, Beatriz sat in the tent at the end of Grandma\'s yard. Her cousin Rui sat on the porch with Grandma, too far away to hear.',
+    'Beatriz pointed her flashlight at the porch steps and flashed one time. To her, one flash meant come here.',
+    'Rui flashed one time back, and stayed where he was. To Rui, one flash meant hello.',
+    'So Beatriz flashed two times for hurry up, and Rui flashed two times and went inside. To him, two flashes meant good night.',
+    'Beatriz marched across the yard to ask why he had gone in. You said good night, said Rui.',
+    'Then Beatriz laughed. We each had a code, she said, but not the same one. A flash means nothing until we both know it!',
+    'So they agreed on one code. One flash was come here, two were wait, and three were time to eat. That night the porch light blinked three times, and both cousins ran.',
+    'A flash means nothing until both of you know the code. So a good plan is to agree first, try it close by, and then try it across the field.',
+  ],
+  audio: [
+    '[warmly] At dusk, Beatriz sat in the tent at the end of Grandma\'s yard. Her cousin Rui sat on the porch with Grandma, too far away to hear.',
+    '[calmly] Beatriz pointed her flashlight at the porch steps and flashed one time. [pleased] To her, one flash meant come here.',
+    '[calmly] Rui flashed one time back, and stayed where he was. [amused] To Rui, one flash meant hello.',
+    '[calmly] So Beatriz flashed two times for hurry up, and Rui flashed two times and went inside. [amused] To him, two flashes meant good night.',
+    '[calmly] Beatriz marched across the yard to ask why he had gone in. [in a slow, sleepy voice] You said good night, said Rui.',
+    '[pause] [amused] Then Beatriz laughed. [in a high, huffy voice] We each had a code, she said, but not the same one. A flash means nothing until we both know it!',
+    '[cheerful] So they agreed on one code. One flash was come here, two were wait, and three were time to eat. [warmly] That night the porch light blinked three times, and both cousins ran.',
+    '[slowly, warmly] A flash means nothing until both of you know the code. So a good plan is to agree first, try it close by, and then try it across the field.',
+  ],
+};
+// Poor tree (the-four-seasons, pass QW, writer WQ1): a family moves in winter, and the boy takes the bare tree for dead; he visits it every week and sees its bumps turn green and split open, so he finds by watching that they were buds; next winter he tells his little sister not to worry. Moral in the lesson's lines 2 and 7.
+STORIES['the-four-seasons'] = {
+  about: 'a tree with not one leaf, a boy who was sure it was dead, and the little bumps he watched until the days grew warm',
+  more: [{ serial: 'S5508', after: 1, alt: 'A boy tying an old striped scarf around the trunk of the bare tree, a cup on the ground beside him' }, { serial: 'S5509', after: 3, alt: 'A boy on the front step, stopped and staring at a twig whose bumps have fat green tips' }, { serial: 'S5510', after: 4, alt: 'A boy on his tiptoes looking closely at a bump that has split open around a tiny folded leaf' }, { serial: 'S5511', after: 6, alt: 'A boy pointing up at a twig to show his little sister, orange leaves on the ground around the tree' }],
+  title: 'Poor tree', art: 'S5507', cast: [],
+  alt: 'A boy looking up at a bare tree beside the front door of a yellow house, his dad carrying a box indoors',
+  words: [
+    'Benno\'s family moved into the yellow house in winter. A tree stood by the front door, and it had not one leaf.',
+    'Poor tree, said Benno. It is dead. He gave it a drink from his cup and tied his scarf around its trunk.',
+    'He visited it every week. Its twigs had little bumps, and Benno thought its leaves had broken off there.',
+    'The days grew warmer. One morning Benno stopped on the step. The bumps had turned fat and green at their tips.',
+    'He visited every day after that. One by one the bumps split open, and out of each came a tiny folded leaf.',
+    'Dad, they were buds, shouted Benno, and the leaves were inside all winter! My tree was not dead. It was only bare, because it was winter!',
+    'In fall the tree turned orange and let go of its leaves. Poor tree, said his little sister Pia. Do not worry, said Benno. Look at the bumps.',
+    'A bare tree in winter is not dead. See the little bumps on its twigs? In spring, its buds will open, and the year goes around, like a wheel.',
+  ],
+  audio: [
+    '[warmly] Benno\'s family moved into the yellow house in winter. A tree stood by the front door, and it had not one leaf.',
+    '[in a soft, worried voice] Poor tree, said Benno. It is dead. [gently] He gave it a drink from his cup and tied his scarf around its trunk.',
+    '[calmly] He visited it every week. Its twigs had little bumps, and Benno thought its leaves had broken off there.',
+    '[calmly] The days grew warmer. One morning Benno stopped on the step. [curious] The bumps had turned fat and green at their tips.',
+    '[pause] [calmly] He visited every day after that. One by one the bumps split open, and out of each came a tiny folded leaf.',
+    '[in a soft, worried voice] Dad, they were buds, shouted Benno, and the leaves were inside all winter! My tree was not dead. It was only bare, because it was winter!',
+    '[calmly] In fall the tree turned orange and let go of its leaves. [in a tiny, sad voice] Poor tree, said his little sister Pia. [in a soft, worried voice] Do not worry, said Benno. Look at the bumps.',
+    '[slowly, warmly] A bare tree in winter is not dead. See the little bumps on its twigs? In spring, its buds will open, and the year goes around, like a wheel.',
+  ],
+};
+// The plate that flew (weather-and-my-day, pass QW, writer WQ1): a girl plans a picnic by the sun alone; her plates and a napkin fly off, and she sees the flag flying straight out; the plan changes to a bench out of the wind and a kite in the field with Grandpa. They pick up every plate. Moral in the lesson's lines 1 and 7.
+STORIES['weather-and-my-day'] = {
+  about: 'sun on a pillow, a picnic packed in a hurry, and paper plates that sailed away like birds',
+  more: [{ serial: 'S5513', after: 1, alt: 'A girl and her grandpa walking across a field with a picnic basket, a stack of paper plates under her arm' }, { serial: 'S5514', after: 2, alt: 'A paper plate sailing away over the grass toward a bush, a girl on her knees reaching after it' }, { serial: 'S5515', after: 4, alt: 'A girl pointing up at a flag that flies straight out from a tall pole beside a library' }, { serial: 'S5516', after: 6, alt: 'A girl and her grandpa flying a red kite high over the field' }],
+  title: 'The plate that flew', art: 'S5512', cast: [],
+  alt: 'A girl sitting up in bed with sunshine on her pillow and both arms in the air',
+  words: [
+    'Brisa woke up, and the sun was shining right on her pillow. A picnic day! She did not look out the window once.',
+    'She packed sandwiches, paper plates and napkins. Grandpa carried the basket, and they walked to the field beside the library.',
+    'Brisa set the first plate on the grass. It lifted off, sailed away like a bird and landed in a bush.',
+    'She laid a napkin on her knee, and it flew up and stuck to Grandpa\'s beard. Something was wrong with this sunny day.',
+    'Then Brisa saw the flag on the library\'s pole, flying straight out and snapping.',
+    'The sun only told me one thing, said Brisa. The sky is clear, but the flag says windy. I picked by the sun alone, Grandpa!',
+    'So they picked up the plates and ate on a bench by the library wall. Then they went home for the kite, and the same wind carried it high.',
+    'One word is not enough! Look at the sky, and look at the flag too. A day can be clear and windy, so never pick by the sun alone.',
+  ],
+  audio: [
+    '[cheerful] Brisa woke up, and the sun was shining right on her pillow. A picnic day! She did not look out the window once.',
+    '[calmly] She packed sandwiches, paper plates and napkins. Grandpa carried the basket, and they walked to the field beside the library.',
+    '[calmly] Brisa set the first plate on the grass. [surprised] It lifted off, sailed away like a bird and landed in a bush.',
+    '[amused] She laid a napkin on her knee, and it flew up and stuck to Grandpa\'s beard. Something was wrong with this sunny day.',
+    '[pause] [curious] Then Brisa saw the flag on the library\'s pole, flying straight out and snapping.',
+    '[in a bright, breathless voice] The sun only told me one thing, said Brisa. The sky is clear, but the flag says windy. I picked by the sun alone, Grandpa!',
+    '[cheerful] So they picked up the plates and ate on a bench by the library wall. [delighted] Then they went home for the kite, and the same wind carried it high.',
+    '[slowly, warmly] One word is not enough! Look at the sky, and look at the flag too. A day can be clear and windy, so never pick by the sun alone.',
+  ],
+};
+// Hooray, it fell! (people-who-do-science, pass QW, writer WQ1): a fan knocks down a boy's tower; he builds it again and plans to skip the test, until he sees the trees waving where the party will be, and asks for the fan, since an engineer builds something and then tests it. His aunt works the fan. Moral in the lesson's lines 2 and 15.
+STORIES['people-who-do-science'] = {
+  about: 'a tower of paper cups for the block party, an aunt with a fan, and a boy who came to cheer each time his tower fell down',
+  more: [{ serial: 'S5518', after: 1, alt: 'An aunt setting a fan on a table across from the tower of cups, a boy nodding' }, { serial: 'S5519', after: 2, alt: 'A tower of paper cups falling over in front of a fan, cups flying across the rug, a boy with his mouth open' }, { serial: 'S5520', after: 4, alt: 'A boy at a window looking out at trees that bend in the wind' }, { serial: 'S5521', after: 6, alt: 'A tower of paper cups standing firm in front of a turning fan, a boy jumping with both fists up' }],
+  title: 'Hooray, it fell!', art: 'S5517', cast: [],
+  alt: 'A boy standing proudly beside a tall tower of paper cups with a little flag on top',
+  words: [
+    'Bjorn built a tower of paper cups to hold the flag at the block party. He was proud of it.',
+    'Let us test it, said Aunt Signe, and she set a fan on the table. Bjorn was not worried.',
+    'She turned on the fan. The tower leaned, wobbled and fell all over the rug.',
+    'Bjorn\'s chin shook. He built the tower again, just the same, and he had a new plan. If nobody tests it, said Bjorn, it will not fall. No fan this time!',
+    'Then he looked out the window at the street, where the party would be. The trees were waving. The wind out there had no switch.',
+    'Turn the fan back on, said Bjorn. I want it to fall in here, where I can fix it. An engineer builds something, and then tests it!',
+    'The tower fell three more times. Each time Bjorn shouted hooray and built it another way. The fifth tower stood up to the fan, and to the wind in the street.',
+    'An engineer builds something, and then tests it. They ask, they test, and when a guess is wrong, they try again.',
+  ],
+  audio: [
+    '[warmly] Bjorn built a tower of paper cups to hold the flag at the block party. He was proud of it.',
+    '[in a calm, kind voice] Let us test it, said Aunt Signe, and she set a fan on the table. [calmly] Bjorn was not worried.',
+    '[calmly] She turned on the fan. The tower leaned, wobbled and fell all over the rug.',
+    '[gently] Bjorn\'s chin shook. He built the tower again, just the same, and he had a new plan. [in a small, firm voice] If nobody tests it, said Bjorn, it will not fall. No fan this time!',
+    '[pause] [calmly] Then he looked out the window at the street, where the party would be. The trees were waving. The wind out there had no switch.',
+    '[in a small, firm voice] Turn the fan back on, said Bjorn. I want it to fall in here, where I can fix it. An engineer builds something, and then tests it!',
+    '[amused] The tower fell three more times. Each time Bjorn shouted hooray and built it another way. [delighted] The fifth tower stood up to the fan, and to the wind in the street.',
+    '[slowly, warmly] An engineer builds something, and then tests it. They ask, they test, and when a guess is wrong, they try again.',
+  ],
+};
+// Red means clay (a-closer-look-at-soil, pass QW, writer WQ1): her auntie's clay was red, so a girl fills her pail with red soil, which feels gritty and falls apart; the gray mud on her boots is smooth and sticky and rolls into a long rope. She washes her hands. Moral in the lesson's lines 12 and 13.
+STORIES['a-closer-look-at-soil'] = {
+  about: 'a girl who wanted clay for a little bowl, a pail of red soil that would not roll, and the gray mud she kept scraping off her boots',
+  more: [{ serial: 'S5523', after: 1, alt: 'A girl carrying a pail full of red soil past a garden tap, gray mud on her boots' }, { serial: 'S5524', after: 2, alt: 'A girl at a garden table with red soil falling apart between her hands' }, { serial: 'S5525', after: 4, alt: 'A girl looking at a lump of gray mud that sticks to her fingers, one boot off in her other hand' }, { serial: 'S5526', after: 5, alt: 'A girl holding up a long gray rope of clay in both hands with a wide smile' }],
+  title: 'Red means clay', art: 'S5522', cast: [],
+  alt: 'A girl in rubber boots walking through a garden with an empty pail, looking all around',
+  words: [
+    'Blessing wanted clay to roll into a rope and coil into a bowl. Auntie\'s clay had been red, so Blessing took her pail and looked for red.',
+    'She filled the pail with red soil by the back fence. Red means clay, she sang. On the way back, gray mud by the garden tap stuck to her boots.',
+    'At the garden table she wet a handful and rolled it between her hands. It felt gritty, like sugar, and the rope fell apart.',
+    'More water did not help. A bit of old leaf stuck to her thumb.',
+    'Blessing scraped the gray mud off one boot to throw it away, and it would not go. It held on to her fingers, smooth and sticky.',
+    'She rolled it, just to see, and it made a long rope. So this is the clay, said Blessing. It is gray, and the red fooled me!',
+    'She made her bowl from the mud off her own boots. Then she washed her hands.',
+    'Color can fool you! Clay can be red, and clay can be gray. So look at its bits, and feel it.',
+  ],
+  audio: [
+    '[warmly] Blessing wanted clay to roll into a rope and coil into a bowl. Auntie\'s clay had been red, so Blessing took her pail and looked for red.',
+    '[calmly] She filled the pail with red soil by the back fence. [in a light, singing voice] Red means clay, she sang. [amused] On the way back, gray mud by the garden tap stuck to her boots.',
+    '[calmly] At the garden table she wet a handful and rolled it between her hands. It felt gritty, like sugar, and the rope fell apart.',
+    '[calmly] More water did not help. A bit of old leaf stuck to her thumb.',
+    '[pause] [curious] Blessing scraped the gray mud off one boot to throw it away, and it would not go. It held on to her fingers, smooth and sticky.',
+    '[calmly] She rolled it, just to see, and it made a long rope. [in a light, singing voice] So this is the clay, said Blessing. It is gray, and the red fooled me!',
+    '[cheerful] She made her bowl from the mud off her own boots. Then she washed her hands.',
+    '[slowly, warmly] Color can fool you! Clay can be red, and clay can be gray. So look at its bits, and feel it.',
+  ],
+};
+// Who muddied the path? (water-moves-the-land, pass QW, writer WQ1): a girl sweeps the path and blames her brother and the dog; after a night of rain with nobody about, she finds thin tracks running down from the bare flower bed and says the water picked up the soil, carried it and set it down. Grandma says roots hold the soil. Moral in the lesson's lines 4 and 5.
+STORIES['water-moves-the-land'] = {
+  about: 'a path that was muddy again every morning, a brother and a dog with clean feet, and thin little tracks that ran down from a bare flower bed',
+  more: [{ serial: 'S5528', after: 1, alt: 'A girl looking hard at her brother, who points at a pair of clean boots beside the door' }, { serial: 'S5529', after: 2, alt: 'A girl bending to look at the clean paws of a small dog that wags its tail' }, { serial: 'S5530', after: 4, alt: 'A girl crouching by thin tracks in the mud that run down a slope from a bare flower bed to the path' }, { serial: 'S5531', after: 6, alt: 'A girl and her grandma planting flowers in the bare bed on the slope, a brother and a small dog beside a clean path' }],
+  title: 'Who muddied the path?', art: 'S5527', cast: [],
+  alt: 'A girl with a broom frowning at a stone path covered with brown mud',
+  words: [
+    'Sweeping the garden path was Bruna\'s job. She swept it clean on Monday, and on Tuesday morning it was covered with mud again.',
+    'Bruna looked hard at her brother Caio. But his boots were clean, and they had stood by the door all night.',
+    'Next she looked at Pepper the dog, and Pepper wagged. His paws were clean too.',
+    'Bruna swept the path again. That night it rained hard, and in the morning the mud was back. Nobody had walked there at all.',
+    'She bent down low. Thin little tracks ran through the mud. They came down the slope from Grandma\'s new flower bed, where the ground was bare.',
+    'Nobody walked it here, said Bruna. The rain did it! The water picked up the soil, carried it downhill and set it down on my path.',
+    'Bruna said sorry to Caio, and to Pepper too. Roots hold the soil, said Grandma. So they planted flowers all over the bare bed.',
+    'Water runs downhill, and it carries the loose bits along with it. Picked up, carried, set down in a new place!',
+  ],
+  audio: [
+    '[warmly] Sweeping the garden path was Bruna\'s job. She swept it clean on Monday, and on Tuesday morning it was covered with mud again.',
+    '[calmly] Bruna looked hard at her brother Caio. But his boots were clean, and they had stood by the door all night.',
+    '[amused] Next she looked at Pepper the dog, and Pepper wagged. His paws were clean too.',
+    '[calmly] Bruna swept the path again. That night it rained hard, and in the morning the mud was back. Nobody had walked there at all.',
+    '[pause] [curious] She bent down low. Thin little tracks ran through the mud. They came down the slope from Grandma\'s new flower bed, where the ground was bare.',
+    '[in a quick, bright voice] Nobody walked it here, said Bruna. The rain did it! The water picked up the soil, carried it downhill and set it down on my path.',
+    '[warmly] Bruna said sorry to Caio, and to Pepper too. [in a low, easy voice] Roots hold the soil, said Grandma. [cheerful] So they planted flowers all over the bare bed.',
+    '[slowly, warmly] Water runs downhill, and it carries the loose bits along with it. Picked up, carried, set down in a new place!',
+  ],
+};
+// End of pass QW (writer WQ1), stories.
 // Course stories: one longer story for a whole course. Since pass MH it unlocks, and the celebration launches it, the first
 // time every lesson in the course is passed (Mikey: "I saw an arrow and not an unlocked long story"); until then it waited for
 // every lesson's star, a second pass on another day, and the first finish ended on an arrow.
@@ -15685,6 +16011,13 @@ export const COURSE_STORIES = {
   // people Chloe does not know; I feel nervous, will you walk over with me; a name, how she knows him and what he likes; frogs).
   // Mike is at his grandpa's house on Friday, as his Wonder voices tell it. No age is stated. Nikolai is a one-off of this story.
   'speech-1': { title: 'A star for the yellow house', about: 'news about a new family, a welcome sign planned over the phone, a ball or cookies, a boy on the steps of the yellow house, and two friends who both like frogs', art: 'CS715', alt: 'A woman in a red coat sitting on the front steps of a house beside a small girl, a small boy already halfway to the gate', cast: ['Chloe', 'Mike', 'Georgette'], words: ['On Monday, Georgette sat down on Mike\'s front steps with news. A new family is moving in on Friday, she began. Mike was halfway to the gate before she could go on.', 'Wait, Mike, said Chloe. She is not done! So Mike came back and listened all the way to the end. They are moving into the yellow house, said Georgette, and they have a boy your age.', 'Chloe sorted it out on her fingers. Friday tells when, she said, and the yellow house tells where. But one part is still missing, so what is his name? Nikolai, said Georgette.', 'On Tuesday it rained, so they planned a welcome sign over the phone. Mike had a board, yellow paint, a red star and a gold star. Paint a house, said Chloe, and put the star right there.', 'Which star? asked Mike. And where is there? Chloe laughed and left nothing out this time. Paint a yellow house, and put the gold star on top of its roof.', 'Soon Mike called back. The gold star had slid down the wet paint to the door. What went wrong tells us what was missing, said Chloe. I never said to let the paint dry first!', 'On Wednesday they sat on the steps and talked about a present for Nikolai. Let us bring him a ball, said Mike. A ball is good, said Chloe, because two can play with it on the very first day. But I would pick cookies, because moving makes people hungry. I did not think of that, said Mike. Let us bring both!', 'On Friday a truck came, and Mike was at his grandpa\'s house. A boy sat on the steps of the yellow house with his dad. Chloe did not know them yet, so she stayed close and let Georgette do the talking.', 'Good morning, and welcome, said Georgette. This is my friend Chloe. The boy showed Chloe a map of his old street and a green frog made of clay.', 'On Saturday morning, Chloe had the cookies and a fluttery tummy. I feel nervous, she told Mike. Will you walk over with me? Mike picked up the ball and the sign, and they went together.', 'Nikolai, this is Mike, said Chloe. He is my friend, and he likes balls and frogs. Mike, this is Nikolai. He is our new neighbor, and he likes maps and frogs. You both like frogs!', 'And off they went, hopping like frogs across the grass. The gold star shone on top of the yellow roof. I feel proud, said Chloe, and she ate a cookie.', 'Listen all the way to the end, and ask for the missing part. Say which one, and where. Add something new, and help two friends meet.'], more: [{ serial: 'CS716', after: 2, alt: 'A small girl on the front steps counting on her fingers, the woman in the red coat and a small boy listening' }, { serial: 'CS717', after: 5, alt: 'A small boy with a phone at his ear, looking at a board where a gold star has slid down the wet yellow paint to the door of a painted house' }, { serial: 'CS718', after: 6, alt: 'A small girl and a small boy on the front steps, the boy hugging a ball and the girl holding up one finger as she adds something' }, { serial: 'CS719', after: 8, alt: 'A boy on the steps of a yellow house showing a small girl a green frog made of clay, his dad and the woman in the red coat behind them' }, { serial: 'CS720', after: 11, alt: 'Two small boys hopping like frogs across the grass, a small girl with a cookie beside a sign with a gold star on top of a painted yellow roof' }], audio: ['[calmly] On Monday, Georgette sat down on Mike\'s front steps with news. [in a warm, low voice] A new family is moving in on Friday, she began. [calmly] Mike was halfway to the gate before she could go on.', '[in a bright, quick voice] Wait, Mike, said Chloe. She is not done! [calmly] So Mike came back and listened all the way to the end. [in a warm, low voice] They are moving into the yellow house, said Georgette, and they have a boy your age.', '[calmly] Chloe sorted it out on her fingers. [in a bright, quick voice] Friday tells when, she said, and the yellow house tells where. But one part is still missing, so what is his name? [in a warm, low voice] Nikolai, said Georgette.', '[calmly] On Tuesday it rained, so they planned a welcome sign over the phone. Mike had a board, yellow paint, a red star and a gold star. [in a bright, quick voice] Paint a house, said Chloe, and put the star right there.', '[in a husky little voice] Which star? asked Mike. And where is there? [calmly] Chloe laughed and left nothing out this time. [in a bright, quick voice] Paint a yellow house, and put the gold star on top of its roof.', '[calmly] Soon Mike called back. The gold star had slid down the wet paint to the door. [pause] [in a bright, quick voice] What went wrong tells us what was missing, said Chloe. I never said to let the paint dry first!', '[calmly] On Wednesday they sat on the steps and talked about a present for Nikolai. [in a husky little voice] Let us bring him a ball, said Mike. [in a bright, quick voice] A ball is good, said Chloe, because two can play with it on the very first day. But I would pick cookies, because moving makes people hungry. [in a husky little voice] I did not think of that, said Mike. Let us bring both!', '[calmly] On Friday a truck came, and Mike was at his grandpa\'s house. A boy sat on the steps of the yellow house with his dad. [softly] Chloe did not know them yet, so she stayed close and let Georgette do the talking.', '[in a warm, low voice] Good morning, and welcome, said Georgette. This is my friend Chloe. [calmly] The boy showed Chloe a map of his old street and a green frog made of clay.', '[calmly] On Saturday morning, Chloe had the cookies and a fluttery tummy. [in a bright, quick voice] I feel nervous, she told Mike. Will you walk over with me? [calmly] Mike picked up the ball and the sign, and they went together.', '[in a bright, quick voice] Nikolai, this is Mike, said Chloe. He is my friend, and he likes balls and frogs. Mike, this is Nikolai. He is our new neighbor, and he likes maps and frogs. You both like frogs!', '[delighted] And off they went, hopping like frogs across the grass. [warmly] The gold star shone on top of the yellow roof. [in a bright, quick voice] I feel proud, said Chloe, and she ate a cookie.', '[slowly, warmly] Listen all the way to the end, and ask for the missing part. Say which one, and where. Add something new, and help two friends meet.'] },
+  // Pass QW (writer WQ1): the first long story of grade 1's science (science-1), seven of its lessons in their order through one
+  // week on Georgette's hill: One thing, many ways to sort it (the same pots by color and by what they are made of), Parts that
+  // work together (a wagon with no handle can still be pushed, and a pull tests it), What a push can do (a pull back slows it),
+  // Say it, then test it (the stick stays and the stones stay), A message far away (two bangs meant two things until they agreed),
+  // Pick for the weather (clear, windy and cold, and a hat that stays on) and Where did the hill go? (the rain carried the bed's
+  // soil to the path, and roots hold soil). No age is stated. Georgette stands by the gate whenever the wagon rolls alone.
+  'science-1': { title: 'The wagon on Georgette\'s hill', about: 'pots sorted two ways, a wagon with no handle, a guess that stayed put, two bangs on a pot, a flag on a sunny day, and soil that the rain carried down the hill', art: 'CS721', alt: 'A woman in a red coat at the door of a garden shed with three children, trays of seedlings on a bench beside them', cast: ['Chloe', 'Mike', 'Frederick', 'Georgette'], words: ['On Monday, Georgette had a job for three helpers. Her seedlings had to ride down the garden path to the new bed.', 'Georgette asked for the clay pots. Chloe had lined up every pot by color. Now she sorted the same pots into clay and plastic. The pots did not change, said Chloe. My way of sorting did.', 'Mike found the wagon, and its handle was gone. I cannot pull it, he said, but I can push it from behind. Then he spied the handle under a bench, and Georgette fastened it on.', 'On Tuesday the empty wagon rolled down the path too fast, and Mike pulled back to slow it. Where would it stop if nobody held on? asked Chloe.', 'Say your guess before we test it, said Frederick, and he pushed a stick into the ground. I think it will stop here. They let the wagon roll three times, with Georgette on watch by the gate. Chloe marked each stop with a stone.', 'All three stones lay far past the stick, and Mike reached out to move it. No, said Frederick, the stick stays, and the stones stay. I guessed wrong, and look what I found out!', 'On Wednesday, Mike filled the wagon at the hilltop, and Chloe dug holes at the bottom. He was too far away to hear. So she banged a pot two times to tell him to wait.', 'To Mike, two bangs meant come now. Down he came with twelve seedlings, and there were only three holes. We never agreed on a code, said Chloe, so let us agree first! They tried it close by, and then from the hilltop.', 'On Thursday the sun shone. Mike ran out in his t-shirt and right back in. The sky is clear, he said, but the flag is flying, and the air is cold! He went out again in a warm hat that stayed on.', 'That night it rained hard. By morning a heap of soil lay across the path below the new bed. The bed had a dip in it.', 'Who moved our soil? asked Mike. Frederick found thin tracks running from the bed to the path. The rain did, he said. Water runs downhill, and it carried the loose bits along with it.', 'The grassy part of the hill kept its soil, said Chloe. Roots hold the soil, said Georgette. So they wheeled the soil back up and planted every seedling.', 'You asked, and you tested, said Georgette. I am thankful for you all. Then everybody washed their hands, and Mike washed the wagon too.', 'One thing can be sorted in many ways. Say your guess, test it, and trust the marks. Agree on a code first. When the soil is gone, look downhill.'], more: [{ serial: 'CS722', after: 1, alt: 'A girl kneeling by two groups of pots, clay pots of many colors in one and plastic pots of many colors in the other' }, { serial: 'CS723', after: 2, alt: 'A boy pulling an old wagon along the garden path by its handle, the woman in the red coat walking beside him' }, { serial: 'CS724', after: 5, alt: 'Three stones in a row on the path far past a stick in the ground, one boy reaching for the stick and another boy holding up a hand' }, { serial: 'CS725', after: 7, alt: 'A boy arriving with a wagon full of seedlings beside a girl who holds a pot and a spoon, three small holes in the ground' }, { serial: 'CS726', after: 10, alt: 'A boy kneeling by thin tracks in the mud that run from a garden bed down to a heap of soil on the path, two children looking on' }], audio: ['[calmly] On Monday, Georgette had a job for three helpers. Her seedlings had to ride down the garden path to the new bed.', '[calmly] Georgette asked for the clay pots. Chloe had lined up every pot by color. Now she sorted the same pots into clay and plastic. [in a bright, quick voice] The pots did not change, said Chloe. My way of sorting did.', '[calmly] Mike found the wagon, and its handle was gone. [in a husky little voice] I cannot pull it, he said, but I can push it from behind. [calmly] Then he spied the handle under a bench, and Georgette fastened it on.', '[calmly] On Tuesday the empty wagon rolled down the path too fast, and Mike pulled back to slow it. [in a bright, quick voice] Where would it stop if nobody held on? asked Chloe.', '[in a soft, careful voice] Say your guess before we test it, said Frederick, and he pushed a stick into the ground. I think it will stop here. [calmly] They let the wagon roll three times, with Georgette on watch by the gate. Chloe marked each stop with a stone.', '[calmly] All three stones lay far past the stick, and Mike reached out to move it. [pause] [in a soft, careful voice] No, said Frederick, the stick stays, and the stones stay. I guessed wrong, and look what I found out!', '[calmly] On Wednesday, Mike filled the wagon at the hilltop, and Chloe dug holes at the bottom. He was too far away to hear. So she banged a pot two times to tell him to wait.', '[amused] To Mike, two bangs meant come now. Down he came with twelve seedlings, and there were only three holes. [in a bright, quick voice] We never agreed on a code, said Chloe, so let us agree first! [calmly] They tried it close by, and then from the hilltop.', '[calmly] On Thursday the sun shone. Mike ran out in his t-shirt and right back in. [in a husky little voice] The sky is clear, he said, but the flag is flying, and the air is cold! [calmly] He went out again in a warm hat that stayed on.', '[softly] That night it rained hard. [calmly] By morning a heap of soil lay across the path below the new bed. The bed had a dip in it.', '[in a husky little voice] Who moved our soil? asked Mike. [calmly] Frederick found thin tracks running from the bed to the path. [in a soft, careful voice] The rain did, he said. Water runs downhill, and it carried the loose bits along with it.', '[in a bright, quick voice] The grassy part of the hill kept its soil, said Chloe. [in a warm, low voice] Roots hold the soil, said Georgette. [calmly] So they wheeled the soil back up and planted every seedling.', '[in a warm, low voice] You asked, and you tested, said Georgette. I am thankful for you all. [amused] Then everybody washed their hands, and Mike washed the wagon too.', '[slowly, warmly] One thing can be sorted in many ways. Say your guess, test it, and trust the marks. Agree on a code first. When the soil is gone, look downhill.'] },
 };
 export function courseStoryFor(courseId) { return COURSE_STORIES[courseId] || null; }
 // Second long stories (pass MH, Mikey: "I think we need long stories for both the first full completion of a lesson (before

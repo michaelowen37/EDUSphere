@@ -999,9 +999,9 @@ function SavedWorkNote({ text, onDone }) {
 
 // Kindergarten science's piles, rocks, trays, uses and magnets hold more than one small thing each, so on an answer tile they are drawn a little
 // larger than a lone icon, still inside three tiles in a row on a small phone (pass QR, engineer S3; QRS3_ROOMY names them by their looks).
-const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
+const QRS3_ROOMY = /^(?:pile~|rock~(?:big|little)-|magnets?~|(?:cup|spoon|hat|boat|star|ball|plate|square|box|sock)~(?:(?:red|blue|yellow)-)?(?:wood|metal|glass|paper|cloth)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|fridge~drawing|pole~fish|crane~scrap|cupboard~shut|ring~float)/;
 // The looks of theirs that are a whole tray, pile or card, with a frame of their own.
-const QRS3_CARD_LOOK = /^(?:pile~|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing$|pole~fish$|crane~scrap$|cupboard~shut$)/;
+const QRS3_CARD_LOOK = /^(?:pile~|(?:sand|clay|topsoil)~(?:red)?lens$|grains~(?:sharp|round)$|ring~(?:leaf|root|grain|worm)$|sand~crumbs$|rope~handful$|soil~[a-z]+jar$|jar~(?:clear|mixed|settled|floating)$|hill~(?:whole|taller|rain|running|washed|grassy|sprinkle)$|(?:puddle|stream|lake|ocean|river|pond)~(?:water|rocks|slows|brown|seen|muddy|greenish)$|[a-z]+~(?:tray|use|away)$|water~(?:drink|wash|cook|hose|boat)$|fridge~drawing$|pole~fish$|crane~scrap$|cupboard~shut$)/;
 function IconPic({ name, size = 90, tile = false, grow = null }) {
   const [base, look] = String(name).split('#')[0].split('~');
   if (tile && look && QRS3_ROOMY.test(name)) size = Math.round(size * 1.28);
@@ -2540,6 +2540,79 @@ function QRS3Bar({ x, y, w = 40, h = 20, ends = 'red-blue', r = 0 }) {
 }
 const QRS3_CARD = (dk) => <rect x="2" y="2" width="96" height="96" rx="12" fill="#FFFDF5" stroke={dk ? '#C9D3CE' : '#6F7A76'} strokeWidth="3" />;
 const QRS3_ARROW = (d, tip) => <g fill="none" stroke="#1F7A4D" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d={d} /><path d={tip} /></g>;
+// Grade 1's soil, moving water and bodies of water (pass QW, engineer XD). In plain terms: a hand lens over one kind of soil (sand's grains, clay with
+// no grain to see, topsoil's mix, a gold ring around one bit of it); what wet soil does in two hands; a jar; a hill of dirt before, in and after the
+// rain; a stream at work; a pond you can or cannot see into; and the six bodies of water, all in one manner. Each stands on paper that is light
+// in both themes, so one set of colors serves, and nothing is told by color alone.
+const QWD_INK = '#4A3B2C'; const QWD_BLUE = { fill: '#7DB9E6', stroke: '#2A5488', strokeWidth: 2.6, strokeLinejoin: 'round' }; const QWD_DIRT = { fill: '#8A5E38', stroke: '#3E2613', strokeWidth: 2.8, strokeLinejoin: 'round' };
+const QWD_LINE = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' };
+// Grains: each a place and a turn, so a lens never holds a pattern. Sharp ones have corners, round ones have none.
+const QWD_SPOTS = [[20, 34], [32, 22], [45, 17], [58, 23], [69, 34], [27, 45], [40, 33], [53, 38], [66, 48], [21, 57], [35, 57], [48, 52], [60, 62], [32, 69], [46, 67], [12, 45], [74, 46], [56, 73]];
+const QWD_TINTS = ['#E3BE74', '#F7EBCB', '#C99A5B', '#BFC3BD', '#EFD59B', '#A9825A'];
+const qwdGrain = (kind) => ([x, y], i) => { const r = 5.6 + (i % 3) * 0.8; const fill = QWD_TINTS[(i * 5) % 6]; const st = { fill, stroke: '#5E4A26', strokeWidth: 1.7, strokeLinejoin: 'round' };
+  if (kind === 'round' || (kind === 'both' && i % 2)) return <ellipse key={i} data-qwd="round" cx={x} cy={y} rx={r} ry={r * 0.86} transform={`rotate(${i * 37} ${x} ${y})`} {...st} />;
+  return <path key={i} data-qwd="sharp" d={i % 2 ? `M${-r} ${r * 0.8} L${-r * 0.2} ${-r * 1.1} L${r * 1.1} ${r * 0.7} Z` : `M${-r} ${-r * 0.5} L${r * 0.6} ${-r} L${r} ${r * 0.6} L${-r * 0.4} ${r} Z`} transform={`translate(${x} ${y}) rotate(${i * 47})`} {...st} />; };
+// Topsoil: dark crumbs, a bit of old leaf, a root, some grains of sand and a worm. A ring goes around the one a question is about.
+const QWD_RINGS = { leaf: [30, 28, 15], root: [60, 28, 15], grain: [29, 61, 9.5], worm: [57, 60, 15.5] };
+const qwdTopsoil = (base, ring) => <g><rect x="0" y="0" width="100" height="100" fill={base} />{[[16, 40], [44, 42], [46, 14], [72, 46], [40, 74], [18, 52], [44, 56], [70, 70], [52, 45], [35, 47]].map(([x, y], i) => <path key={i} d={`M${x - 5} ${y + 2} L${x - 2} ${y - 5} L${x + 5} ${y - 2} L${x + 3} ${y + 4} Z`} fill={i % 2 ? '#2E1C10' : '#A87B4F'} stroke="#2E1C10" strokeWidth="1.2" />)}
+  <path d="M20 33 Q24 18 41 20 Q42 34 28 38 L25 34 Z" fill="#D9A441" stroke="#2E1C10" strokeWidth="1.6" strokeLinejoin="round" /><path d="M23 36 L40 21 M29 30 L30 22 M33 27 L38 29" stroke="#6B4A12" strokeWidth="1.4" {...QWD_LINE} />
+  <path d="M54 14 Q62 22 58 30 Q56 36 62 42 M60 24 L69 26 M58 31 L50 35 M59 36 L67 38" stroke="#2E1C10" strokeWidth="4.6" {...QWD_LINE} /><path d="M54 14 Q62 22 58 30 Q56 36 62 42 M60 24 L69 26 M58 31 L50 35 M59 36 L67 38" stroke="#FFF6DC" strokeWidth="2.4" {...QWD_LINE} />
+  {[[29, 61], [38, 65], [22, 46], [48, 27]].map(([x, y]) => <path key={x} d={`M${x - 4} ${y + 2} L${x - 1} ${y - 4} L${x + 4} ${y - 1} L${x + 2} ${y + 4} Z`} fill="#F3D48A" stroke="#2E1C10" strokeWidth="1.3" />)}
+  <path d="M46 64 Q50 54 56 60 T68 56" stroke="#2E1C10" strokeWidth="8" {...QWD_LINE} /><path d="M46 64 Q50 54 56 60 T68 56" stroke="#F0A59C" strokeWidth="5.4" {...QWD_LINE} /><path d="M50.4 56.8 L51.8 60.4 M56 57.4 L55 62 M61 57.6 L62 61.4" stroke="#A9574D" strokeWidth="1.3" {...QWD_LINE} />
+  {ring && QWD_RINGS[ring] ? <g data-qwd-ring={ring}><circle cx={QWD_RINGS[ring][0]} cy={QWD_RINGS[ring][1]} r={QWD_RINGS[ring][2]} fill="none" stroke="#1D1208" strokeWidth="6.4" /><circle cx={QWD_RINGS[ring][0]} cy={QWD_RINGS[ring][1]} r={QWD_RINGS[ring][2]} fill="none" stroke="#FFE27A" strokeWidth="3.4" /></g> : null}</g>;
+const qwdClay = (fill, line, shine) => <g><rect x="0" y="0" width="100" height="100" fill={fill} /><path d="M8 58 Q28 44 48 54 T84 46" stroke={line} strokeWidth="2.6" {...QWD_LINE} /><path d="M20 30 Q34 20 50 24" stroke={shine} strokeWidth="5" {...QWD_LINE} /></g>;
+const QWD_LENS = {
+  sand: () => <g><rect width="100" height="100" fill="#7D6124" />{QWD_SPOTS.map(qwdGrain('both'))}</g>, sharp: () => <g><rect width="100" height="100" fill="#7D6124" />{QWD_SPOTS.map(qwdGrain('sharp'))}</g>, round: () => <g><rect width="100" height="100" fill="#7D6124" />{QWD_SPOTS.map(qwdGrain('round'))}</g>,
+  clay: () => qwdClay('#B4B2AA', '#8B8980', '#D9D7CF'), redclay: () => qwdClay('#C4714A', '#9C5230', '#E39B78'), topsoil: () => qwdTopsoil('#5C3B22'), redtopsoil: () => qwdTopsoil('#7E3F26'),
+  leaf: () => qwdTopsoil('#5C3B22', 'leaf'), root: () => qwdTopsoil('#5C3B22', 'root'), grain: () => qwdTopsoil('#5C3B22', 'grain'), worm: () => qwdTopsoil('#5C3B22', 'worm'),
+};
+// The lens: a round glass with a dark rim and a handle, so what is in it is always the same size.
+function QWDLens({ kind, dk }) {
+  const edge = dk ? '#E3E9EC' : '#33424A';
+  return <g><path d="M70 70 L90 90" stroke={edge} strokeWidth="13" strokeLinecap="round" /><path d="M71 71 L89 89" stroke="#A9743F" strokeWidth="7.4" strokeLinecap="round" /><clipPath id={`qwdlens${kind}`}><circle cx="44" cy="44" r="38" /></clipPath><g clipPath={`url(#qwdlens${kind})`}>{QWD_LENS[kind]()}</g><circle cx="44" cy="44" r="39" fill="none" stroke={edge} strokeWidth="5.4" /><path d="M16 36 Q20 22 32 15" stroke="#FFFFFF" strokeWidth="3.4" opacity="0.75" {...QWD_LINE} /></g>;
+}
+const qwdJarShape = 'M26 22 H74 Q82 26 82 36 V82 Q82 90 74 90 H26 Q18 90 18 82 V36 Q18 26 26 22 Z'; const qwdJar = (kind, inside) => <g><clipPath id={`qwdjar${kind}`}><path d={qwdJarShape} /></clipPath><rect x="28" y="9" width="44" height="12" rx="3" fill="#C99A5B" stroke={QWD_INK} strokeWidth="2.6" /><g clipPath={`url(#qwdjar${kind})`}><rect x="10" y="20" width="80" height="74" fill="#F4FAFD" />{inside}</g><path d={qwdJarShape} fill="none" stroke="#3F5C68" strokeWidth="3.4" strokeLinejoin="round" /><path d="M27 40 V70" stroke="#FFFFFF" strokeWidth="4" {...QWD_LINE} /></g>;
+const qwdSoilIn = (fill, bit) => <g><path d="M10 40 Q30 34 50 40 T90 38 V96 H10 Z" fill={fill} stroke={QWD_INK} strokeWidth="2.4" />{QRS3_DOTS([[30, 52], [46, 60], [62, 50], [72, 66], [34, 72], [54, 78], [68, 82]], 2.6, bit)}</g>;
+const QWD_WATER_IN = <rect x="10" y="32" width="80" height="64" fill="#BFE0F5" stroke="#2A5488" strokeWidth="2.4" />;
+// A hill of dirt on a lawn. top is how high it stands, wide how far it spreads at the foot.
+const qwdHill = (top, wide) => <path d={`M${50 - wide} 80 Q${50 - wide * 0.55} 76 ${50 - 17} ${top + 14} Q50 ${top - 8} ${50 + 17} ${top + 14} Q${50 + wide * 0.55} 76 ${50 + wide} 80 Z`} {...QWD_DIRT} />;
+const qwdClods = (list) => QRS3_DOTS(list, 2.2, '#C79A68'); const QWD_LAWN = <g><rect x="5" y="5" width="90" height="90" fill="#DDEFF8" /><rect x="5" y="76" width="90" height="19" fill="#A8CF8A" /></g>;
+const qwdCloud = (fill) => <path d="M24 24 Q14 24 16 16 Q20 9 29 13 Q35 5 45 10 Q54 4 62 11 Q74 7 78 16 Q80 24 70 24 Z" fill={fill} stroke="#4F5A60" strokeWidth="2.4" strokeLinejoin="round" />;
+const QWD_RUN = <g><path d="M46 46 Q38 56 34 64 T18 82" stroke="#2A5488" strokeWidth="7" {...QWD_LINE} /><path d="M46 46 Q38 56 34 64 T18 82" stroke="#9FD0EE" strokeWidth="3.8" {...QWD_LINE} /><path d="M55 46 Q62 56 66 64 T83 82" stroke="#2A5488" strokeWidth="7" {...QWD_LINE} /><path d="M55 46 Q62 56 66 64 T83 82" stroke="#9FD0EE" strokeWidth="3.8" {...QWD_LINE} />{QRS3_DOTS([[40, 55], [33, 66], [25, 76], [60, 54], [67, 66], [76, 77]], 2.3, '#3E2613')}</g>;
+const QWD_SCENES = {
+  // A long rope of clay on a board, and what a roll of wet sand turns into.
+  rope: () => <g><rect x="8" y="24" width="84" height="56" rx="6" fill="#E9D3AE" stroke={QWD_INK} strokeWidth="2.6" /><path d="M18 44 Q32 32 46 46 T72 46 Q84 42 82 54 Q80 66 60 64 T26 66" stroke="#4E4B45" strokeWidth="13" {...QWD_LINE} /><path d="M18 44 Q32 32 46 46 T72 46 Q84 42 82 54 Q80 66 60 64 T26 66" stroke="#B4B2AA" strokeWidth="8.4" {...QWD_LINE} /></g>,
+  crumbs: () => <g><rect x="8" y="24" width="84" height="56" rx="6" fill="#C9E0D2" stroke={QWD_INK} strokeWidth="2.6" /><g fill="#E3BE74" stroke="#5E4A26" strokeWidth="2.2" strokeLinejoin="round"><path d="M16 48 L24 42 L34 45 L33 55 L22 57 Z" /><path d="M40 44 L50 41 L56 48 L49 55 L41 52 Z" /><path d="M63 46 L74 43 L82 50 L75 57 L65 55 Z" /><path d="M28 64 L37 61 L42 68 L34 73 Z" /><path d="M54 64 L64 62 L68 70 L58 73 Z" /></g>{QRS3_DOTS([[37, 58], [60, 58], [20, 66], [48, 70], [75, 66], [47, 61], [84, 62], [26, 37], [60, 36]], 1.9, '#8F6F2B')}</g>,
+  redsoil: () => qwdJar('red', qwdSoilIn('#B4512F', '#E39B78')), yellowsoil: () => qwdJar('yellow', qwdSoilIn('#D9A93F', '#8A6A1F')), darksoil: () => qwdJar('dark', qwdSoilIn('#3E2A1C', '#A87B4F')),
+  clear: () => qwdJar('clear', QWD_WATER_IN), mixed: () => qwdJar('mixed', <g><rect x="10" y="32" width="80" height="64" fill="#A97B4C" stroke="#3E2613" strokeWidth="2.4" />{QRS3_DOTS([[30, 42], [46, 48], [62, 40], [72, 54], [34, 60], [54, 64], [68, 74], [28, 78], [46, 80], [60, 52]], 2.4, '#4E2F16')}</g>),
+  settled: () => qwdJar('settled', <g>{QWD_WATER_IN}<path d="M10 74 Q30 70 50 74 T90 73 V96 H10 Z" fill="#6B4527" stroke="#3E2613" strokeWidth="2.4" />{QRS3_DOTS([[30, 82], [48, 80], [66, 84]], 2.2, '#C79A68')}</g>),
+  floating: () => qwdJar('floating', <g>{QWD_WATER_IN}<path d="M10 32 H90 V50 Q70 54 50 50 T10 51 Z" fill="#6B4527" stroke="#3E2613" strokeWidth="2.4" />{QRS3_DOTS([[30, 41], [48, 43], [66, 40]], 2.2, '#C79A68')}</g>),
+  whole: () => <g>{QWD_LAWN}{qwdHill(38, 32)}{qwdClods([[44, 52], [56, 60], [40, 68], [62, 72], [50, 44]])}</g>, taller: () => <g>{QWD_LAWN}{qwdHill(16, 34)}{qwdClods([[48, 26], [54, 40], [44, 50], [58, 58], [40, 68], [62, 72]])}</g>,
+  rain: () => <g>{QWD_LAWN}{qwdHill(42, 32)}{qwdClods([[44, 56], [56, 62], [40, 70], [62, 72]])}{qwdCloud('#9AA6AE')}<path d="M24 30 L20 40 M36 30 L32 40 M48 29 L45 37 M60 30 L56 40 M72 30 L68 40 M20 48 L16 58 M80 46 L76 56 M86 62 L82 72 M12 64 L9 72" stroke="#2F66A8" strokeWidth="3" {...QWD_LINE} /></g>,
+  running: () => <g>{QWD_LAWN}{qwdHill(38, 34)}{QWD_RUN}<path d="M20 20 L17 28 M36 14 L33 22 M52 18 L49 26 M68 14 L65 22 M84 20 L81 28" stroke="#2F66A8" strokeWidth="2.6" {...QWD_LINE} /></g>,
+  washed: () => <g>{QWD_LAWN}<path d="M7 88 Q10 78 26 77 Q36 74 40 64 Q50 56 60 64 Q64 74 74 77 Q90 78 93 88 Q50 95 7 88 Z" {...QWD_DIRT} /><path d="M44 66 Q40 76 30 82 M56 66 Q60 76 70 82" stroke="#3E2613" strokeWidth="2" {...QWD_LINE} />{qwdClods([[20, 84], [36, 86], [52, 84], [66, 87], [80, 84], [50, 70]])}</g>,
+  grassy: () => <g>{QWD_LAWN}<path d="M18 80 Q32 76 34 56 Q50 28 66 56 Q68 76 82 80 Z" fill="#6FA84F" stroke="#2F5A2A" strokeWidth="2.8" strokeLinejoin="round" /><path d="M42 50 l-3 -9 M46 50 l0 -10 M50 50 l3 -9 M34 66 l-3 -9 M38 66 l0 -10 M42 66 l3 -9 M56 60 l-3 -9 M60 60 l0 -10 M64 60 l3 -9 M50 76 l-3 -9 M54 76 l0 -10 M58 76 l3 -9" stroke="#2F5A2A" strokeWidth="2.2" {...QWD_LINE} /></g>,
+  sprinkle: () => <g>{QWD_LAWN}{qwdHill(42, 32)}{qwdClods([[44, 56], [56, 62], [40, 70], [62, 72]])}{qwdCloud('#F4F7F8')}<path d="M32 30 L31 34 M50 30 L49 34 M68 30 L67 34 M22 48 L21 52 M80 50 L79 54" stroke="#2F66A8" strokeWidth="2.6" {...QWD_LINE} /></g>,
+  // A stream seen from the side: a big rock that stays, pebbles on the bottom and bits of mud riding along.
+  rocks: () => <g><rect x="5" y="5" width="90" height="90" fill="#EAF4E2" /><path d="M5 36 Q16 31 27 36 T49 36 T71 36 T95 35 V82 H5 Z" {...QWD_BLUE} /><path d="M5 80 Q30 76 50 80 T95 79 V95 H5 Z" fill="#C9A26E" stroke={QWD_INK} strokeWidth="2.4" /><path d="M20 80 L24 44 L40 26 L55 34 L62 56 L58 81 Z" fill="#A9B0AC" stroke="#3E4642" strokeWidth="2.8" strokeLinejoin="round" /><path d="M34 42 L42 48 L38 60" stroke="#6B746F" strokeWidth="2" {...QWD_LINE} />{[[69, 77], [79, 76], [88, 77]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="5" ry="3.8" fill="#8E9690" stroke="#3E4642" strokeWidth="1.8" />)}{QRS3_DOTS([[66, 48], [72, 56], [78, 46], [84, 55], [89, 46], [70, 64], [82, 66], [12, 50], [16, 62]], 1.9, '#5E3A1C')}<path d="M62 20 H86 M79 14 L86 20 L79 26" stroke="#1F5A8C" strokeWidth="4" {...QWD_LINE} /></g>,
+  // Fast water down a slope, then slow water on the flat: the big bits drop first, and the tiny ones ride farthest.
+  slows: () => <g><rect x="5" y="5" width="90" height="90" fill="#EAF4E2" /><path d="M5 26 L30 58 Q34 62 42 62 H95 V74 H38 Q28 73 22 66 L5 45 Z" {...QWD_BLUE} /><path d="M5 45 L22 66 Q28 73 38 74 H95 V95 H5 Z" fill="#C9A26E" stroke={QWD_INK} strokeWidth="2.4" strokeLinejoin="round" />{[[36, 71], [45, 71.4], [40.5, 65.6]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="5" ry="3.9" fill="#8E9690" stroke="#3E4642" strokeWidth="1.8" />)}<g fill="#F3D48A" stroke="#5E4A26" strokeWidth="1.2">{[[55, 72], [60, 71.6], [65, 72], [57.5, 68.4], [62.5, 68.4]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2.5" />)}</g>{QRS3_DOTS([[74, 72.4], [78, 71.6], [82, 72.6], [86, 71.8], [90, 72.4], [76, 69], [84, 69], [92, 69]], 1.5, '#3E2613')}<path d="M18 26 L31 43 M31 34 L31 43 L22 42" stroke="#1F5A8C" strokeWidth="3.6" {...QWD_LINE} /></g>,
+  brown: () => <g><rect x="5" y="5" width="90" height="90" fill="#A8CF8A" /><path d="M40 5 Q30 20 46 32 Q64 44 40 58 Q18 72 24 95 H72 Q64 78 80 64 Q96 46 76 30 Q62 20 66 5 Z" fill="#A97B4C" stroke="#4E2F16" strokeWidth="2.8" strokeLinejoin="round" /><path d="M52 16 q5 -4 9 0 M56 38 q6 -5 11 0 M50 58 q6 -5 11 0 M38 78 q6 -5 11 0" stroke="#F3DDBB" strokeWidth="2.6" {...QWD_LINE} />{[[18, 24], [86, 82], [14, 50]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="7" fill="#4F9A4B" stroke="#2F5A2A" strokeWidth="2.2" />)}</g>,
+  // One pond three ways: the pebbles and the fish at the bottom show, or they do not.
+  seen: () => qwdPond({ ...QWD_BLUE, fill: '#CFEAF7' }, <g>{[[32, 62], [42, 67], [54, 65], [66, 63], [48, 58]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="4.6" ry="3.2" fill="#A9B0AC" stroke="#4E5652" strokeWidth="1.6" />)}<path d="M40 48 Q50 40 60 48 Q50 56 40 48 Z M60 48 L67 43 L67 53 Z" fill="#EE8A3A" stroke="#7A3A10" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="46" cy="47" r="1.3" fill="#24291F" /></g>),
+  muddy: () => qwdPond({ fill: '#A97B4C', stroke: '#4E2F16', strokeWidth: 2.8 }, <path d="M30 50 q6 -5 12 0 M54 58 q6 -5 12 0 M42 66 q5 -4 10 0" stroke="#EBCFA6" strokeWidth="2.4" {...QWD_LINE} />),
+  greenish: () => qwdPond({ fill: '#7FA83C', stroke: '#33551A', strokeWidth: 2.8 }, <g>{QRS3_DOTS([[30, 52], [38, 46], [48, 50], [58, 45], [68, 52], [34, 60], [44, 58], [54, 62], [64, 60], [48, 68], [26, 58], [74, 58]], 2.1, '#33551A')}</g>),
+  // The six bodies of water. What stands beside each tells its size: boots, a frog, a child's stepping stones, a boat, a far shore, a ship.
+  puddle: () => <g><rect x="5" y="5" width="90" height="90" fill="#D5D9D2" /><path d="M5 38 H95 M50 5 V38 M28 38 V95 M74 38 V95" stroke="#8E9690" strokeWidth="2.2" {...QWD_LINE} /><path d="M18 74 Q20 60 38 62 Q56 58 62 68 Q70 80 50 84 Q26 88 18 74 Z" {...QWD_BLUE} /><path d="M32 72 q6 -4 12 0" stroke="#FFFFFF" strokeWidth="2.6" {...QWD_LINE} /><g fill="#F2C14E" stroke="#6B4A12" strokeWidth="2.4" strokeLinejoin="round"><path d="M56 20 H68 V44 Q68 50 62 50 H50 Q46 44 56 40 Z" /><path d="M74 20 H86 V44 Q86 50 80 50 H68 Q64 44 74 40 Z" /></g></g>,
+  pond: () => qwdPond(QWD_BLUE, <g><ellipse cx="38" cy="60" rx="8" ry="4.4" fill="#6FA84F" stroke="#2F5A2A" strokeWidth="1.8" /><ellipse cx="40" cy="55" rx="4.6" ry="3.8" fill="#8CCB5E" stroke="#2F5A2A" strokeWidth="1.8" /><circle cx="37.6" cy="51.4" r="1.7" fill="#24291F" /><circle cx="42.6" cy="51.4" r="1.7" fill="#24291F" /><path d="M56 52 q6 -4 12 0 M50 66 q6 -4 12 0" stroke="#FFFFFF" strokeWidth="2.6" {...QWD_LINE} /></g>),
+  stream: () => <g><rect x="5" y="5" width="90" height="90" fill="#A8CF8A" /><path d="M56 5 Q36 20 52 34 Q70 48 44 60 Q26 70 34 95" stroke="#2A5488" strokeWidth="15" fill="none" /><path d="M56 5 Q36 20 52 34 Q70 48 44 60 Q26 70 34 95" stroke="#7DB9E6" strokeWidth="10" fill="none" />{[[45, 24], [57, 44], [37, 68]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="5.4" ry="4" fill="#C5CAC2" stroke="#3E4642" strokeWidth="1.8" />)}{[[20, 22], [80, 26], [76, 74], [16, 58]].map(([x, y]) => <path key={x} d={`M${x} ${y} l-4 -9 M${x + 2} ${y} l0 -11 M${x + 4} ${y} l4 -9`} stroke="#2F5A2A" strokeWidth="2.4" {...QWD_LINE} />)}</g>,
+  river: () => <g><rect x="5" y="5" width="90" height="90" fill="#A8CF8A" /><rect x="5" y="5" width="90" height="17" fill="#DDEFF8" /><path d="M5 22 Q20 8 38 20 Q58 6 95 22 Z" fill="#6FA84F" stroke="#2F5A2A" strokeWidth="2.2" /><path d="M46 21 Q40 32 56 40 Q74 48 46 58 Q14 70 8 95 H84 Q80 78 88 66 Q98 46 72 36 Q58 30 60 21 Z" {...QWD_BLUE} /><path d="M34 74 H62 L56 84 H40 Z" fill="#D9473B" stroke="#5E2416" strokeWidth="2" strokeLinejoin="round" /><path d="M48 74 V56 L60 71 H48" fill="#FFFFFF" stroke={QWD_INK} strokeWidth="2" strokeLinejoin="round" /><path d="M60 47 q5 -4 10 0 M68 62 q5 -4 10 0 M18 86 q5 -4 10 0 M66 88 q5 -4 10 0" stroke="#FFFFFF" strokeWidth="2.6" {...QWD_LINE} /></g>,
+  lake: () => <g><rect x="5" y="5" width="90" height="90" fill="#A8CF8A" /><rect x="5" y="5" width="90" height="18" fill="#DDEFF8" /><path d="M5 26 L14 14 L22 24 L32 10 L44 24 L56 13 L68 24 L80 11 L95 26 Z" fill="#4F9A4B" stroke="#2F5A2A" strokeWidth="2.2" strokeLinejoin="round" /><path d="M10 48 Q12 28 48 30 Q88 28 91 48 Q92 80 58 86 Q14 88 10 48 Z" {...QWD_BLUE} /><path d="M62 52 H76 L72 57 H66 Z" fill="#D9473B" stroke="#5E2416" strokeWidth="1.6" strokeLinejoin="round" /><path d="M68 52 V41 L75 50 H68" fill="#FFFFFF" stroke={QWD_INK} strokeWidth="1.6" strokeLinejoin="round" /><path d="M24 48 q5 -4 10 0 M40 64 q5 -4 10 0 M26 70 q5 -4 10 0 M62 72 q5 -4 10 0 M42 42 q5 -4 10 0" stroke="#FFFFFF" strokeWidth="2.6" {...QWD_LINE} /></g>,
+  ocean: () => <g><rect x="5" y="5" width="90" height="30" fill="#DDEFF8" /><rect x="5" y="32" width="90" height="50" fill="#4F97D0" /><path d="M5 32 H95" stroke="#1F4A78" strokeWidth="2.6" /><path d="M66 31 H80 L77 26 H70 Z" fill="#D9473B" stroke="#5E2416" strokeWidth="1.4" strokeLinejoin="round" /><path d="M5 50 Q12 40 20 48 Q18 42 24 42 Q34 44 38 52 Q46 42 54 50 Q52 44 58 44 Q68 46 72 54 Q80 44 95 50 V66 H5 Z" fill="#7DB9E6" stroke="#1F4A78" strokeWidth="2.4" strokeLinejoin="round" /><path d="M5 70 Q14 60 24 70 T46 70 T68 70 T95 69 V95 H5 Z" fill="#FFFFFF" stroke="#1F4A78" strokeWidth="2.4" /><path d="M5 78 Q20 72 38 79 T70 78 T95 78 V95 H5 Z" fill="#EBCB85" stroke="#7D6124" strokeWidth="2.4" /></g>,
+};
+// A pond with grass around it and reeds at its edge.
+function qwdPond(water, inside) { return <g><rect x="5" y="5" width="90" height="90" fill="#A8CF8A" /><path d="M16 56 Q14 36 46 36 Q82 34 85 54 Q86 76 52 78 Q18 78 16 56 Z" {...water} />{inside}<path d="M78 42 V18 M84 46 V24 M72 38 V24" stroke="#2F5A2A" strokeWidth="2.6" {...QWD_LINE} /><path d="M78 18 V26 M84 24 V31" stroke="#6B4527" strokeWidth="5" {...QWD_LINE} /></g>; }
+function QWDScene({ kind, dk }) { return <g>{QRS3_CARD(dk)}<clipPath id={`qwdcard${kind}`}><rect x="4.5" y="4.5" width="91" height="91" rx="9.5" /></clipPath><g clipPath={`url(#qwdcard${kind})`}>{QWD_SCENES[kind]()}</g><rect x="4" y="4" width="92" height="92" rx="10" fill="none" stroke={dk ? '#C9D3CE' : '#5F6B67'} strokeWidth="2.4" /></g>; }
 // A screw, a soup can and a sheet of foil, crumpled at its edge, each as big as the clip and the nail beside it.
 const qrs3Can = (dk) => <g><path d="M24 18 V82 Q50 94 76 82 V18" fill="#C3CBD0" stroke={dk ? '#E3E9EC' : '#4F5A60'} strokeWidth="3" /><path d="M24 30 Q50 42 76 30 V70 Q50 82 24 70 Z" fill="#D9473B" stroke={dk ? '#F6B3A5' : '#7E241B'} strokeWidth="2.6" /><ellipse cx="50" cy="18" rx="26" ry="8" fill="#E3E9EC" stroke={dk ? '#8A979E' : '#4F5A60'} strokeWidth="3" /><path d="M36 56 Q38 66 50 67 Q62 66 64 56 Z" fill="#FFFFFF" stroke="#7E241B" strokeWidth="2" /><path d="M45 52 Q42 47 46 43 M54 52 Q51 47 55 43" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" /></g>;
 const QRS3_SCREW = (edge) => <g fill="#C3CBD0" stroke={edge} strokeWidth="3" strokeLinejoin="round"><path d="M32 12 H68 L58 28 H42 Z" /><path d="M43 28 H57 L55 74 L50 90 L45 74 Z" /><path d="M39 40 L61 34 M39 52 L61 46 M40 64 L60 58 M42 76 L58 70" fill="none" strokeWidth="4" strokeLinecap="round" /><path d="M44 12 V18 H56 V12" fill="#4F5A60" stroke="none" /></g>;
@@ -2689,6 +2762,46 @@ const ICON_LOOKS = {
   'water~cook': ({ dk }) => <QRS3Use kind="cook" dk={dk} />,
   'water~hose': ({ dk }) => <QRS3Use kind="hose" dk={dk} />,
   'water~boat': ({ dk }) => <QRS3Use kind="boat" dk={dk} />,
+  // Grade 1's soil, moving water and bodies of water (pass QW, engineer XD), drawn by QWDLens and QWDScene, above.
+  'sand~lens': ({ dk }) => <QWDLens kind="sand" dk={dk} />,
+  'grains~sharp': ({ dk }) => <QWDLens kind="sharp" dk={dk} />,
+  'grains~round': ({ dk }) => <QWDLens kind="round" dk={dk} />,
+  'clay~lens': ({ dk }) => <QWDLens kind="clay" dk={dk} />,
+  'clay~redlens': ({ dk }) => <QWDLens kind="redclay" dk={dk} />,
+  'topsoil~lens': ({ dk }) => <QWDLens kind="topsoil" dk={dk} />,
+  'topsoil~redlens': ({ dk }) => <QWDLens kind="redtopsoil" dk={dk} />,
+  'ring~leaf': ({ dk }) => <QWDLens kind="leaf" dk={dk} />,
+  'ring~root': ({ dk }) => <QWDLens kind="root" dk={dk} />,
+  'ring~grain': ({ dk }) => <QWDLens kind="grain" dk={dk} />,
+  'ring~worm': ({ dk }) => <QWDLens kind="worm" dk={dk} />,
+  'rope~handful': ({ dk }) => <QWDScene kind="rope" dk={dk} />,
+  'sand~crumbs': ({ dk }) => <QWDScene kind="crumbs" dk={dk} />,
+  'soil~redjar': ({ dk }) => <QWDScene kind="redsoil" dk={dk} />,
+  'soil~yellowjar': ({ dk }) => <QWDScene kind="yellowsoil" dk={dk} />,
+  'soil~darkjar': ({ dk }) => <QWDScene kind="darksoil" dk={dk} />,
+  'jar~clear': ({ dk }) => <QWDScene kind="clear" dk={dk} />,
+  'jar~mixed': ({ dk }) => <QWDScene kind="mixed" dk={dk} />,
+  'jar~settled': ({ dk }) => <QWDScene kind="settled" dk={dk} />,
+  'jar~floating': ({ dk }) => <QWDScene kind="floating" dk={dk} />,
+  'hill~whole': ({ dk }) => <QWDScene kind="whole" dk={dk} />,
+  'hill~taller': ({ dk }) => <QWDScene kind="taller" dk={dk} />,
+  'hill~rain': ({ dk }) => <QWDScene kind="rain" dk={dk} />,
+  'hill~running': ({ dk }) => <QWDScene kind="running" dk={dk} />,
+  'hill~washed': ({ dk }) => <QWDScene kind="washed" dk={dk} />,
+  'hill~grassy': ({ dk }) => <QWDScene kind="grassy" dk={dk} />,
+  'hill~sprinkle': ({ dk }) => <QWDScene kind="sprinkle" dk={dk} />,
+  'stream~rocks': ({ dk }) => <QWDScene kind="rocks" dk={dk} />,
+  'stream~slows': ({ dk }) => <QWDScene kind="slows" dk={dk} />,
+  'river~brown': ({ dk }) => <QWDScene kind="brown" dk={dk} />,
+  'pond~seen': ({ dk }) => <QWDScene kind="seen" dk={dk} />,
+  'pond~muddy': ({ dk }) => <QWDScene kind="muddy" dk={dk} />,
+  'pond~greenish': ({ dk }) => <QWDScene kind="greenish" dk={dk} />,
+  'puddle~water': ({ dk }) => <QWDScene kind="puddle" dk={dk} />,
+  'pond~water': ({ dk }) => <QWDScene kind="pond" dk={dk} />,
+  'stream~water': ({ dk }) => <QWDScene kind="stream" dk={dk} />,
+  'river~water': ({ dk }) => <QWDScene kind="river" dk={dk} />,
+  'lake~water': ({ dk }) => <QWDScene kind="lake" dk={dk} />,
+  'ocean~water': ({ dk }) => <QWDScene kind="ocean" dk={dk} />,
   // Looking at rocks' rocks and piles (pass QR, engineer S3), drawn from their own words by QRS3Rock and QRS3RockPile, above.
   'rock~big-round-gray-smooth': ({ dk }) => <QRS3Rock look="big-round-gray-smooth" dk={dk} />,
   'rock~big-round-brown-smooth': ({ dk }) => <QRS3Rock look="big-round-brown-smooth" dk={dk} />,

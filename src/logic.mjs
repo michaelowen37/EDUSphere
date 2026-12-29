@@ -30755,7 +30755,7 @@ function HEALTH1_FEELINGS_MODULES() { const c = (show) => ({ kind: 'civic', show
       paragraphs: ['**Stress** is your body getting ready for something big or new. Good stress comes before something you want to do, like a show or a race. Your heart beats fast, your stomach feels fluttery, and it ends soon.',
         'Hard stress comes from something sad, scary or too big, and it can stay a long time. The sadness of losing somebody you love is called **grief**. It can come and go, and you can laugh and play and still miss somebody.',
         'Hard stress can show in your body and in what you do. Your head or your stomach may hurt, or you may not sleep or eat well. You may cry over small things. It is not your fault, and a grown-up can help.',
-        'For a grown-up: say the plain word, died, and let a child ask. Keep meals and bedtime the same. If big changes in sleep, eating or play go on, or a child talks of being hurt or of hurting, call the child\'s doctor right away.'],
+        'For a grown-up: say the plain word, died, and let a child ask. Keep meals and bedtime the same. If big changes in sleep, eating or play go on, call the child\'s doctor. If a child ever talks about being hurt, or about hurting himself or herself, get help right away.'],
       keyIdea: 'Good stress comes before something you want to do, and it ends soon. Hard stress hurts and stays, so tell a grown-up you trust.',
       example: { ...c('lf.stage+lf.bed'), caption: 'Butterflies before a show, and a sad day after a loss. Both are stress.' },
       pictures: [{ serial: 'P686', alt: 'A girl in a paper crown at the edge of a small school stage, one hand on her belly, smiling a little, with the curtain open beside her', step: 0 }],

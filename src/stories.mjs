@@ -21681,6 +21681,10 @@ export const COLOR_PAGES = {
   'moving-every-day': ['D469', 'A big striped ball, a jump rope with two handles in a loop on the grass, a small bicycle with a bell and a helmet hanging on it, and a climbing frame with five bars beside a tree'],
   // Kindergarten social studies (pass QT, engineer CD): George Washington and Columbus have lessons of their own, each with its page.
   'homes-from-the-land': ['D637', 'A longhouse covered with sheets of tree bark at the edge of a forest, with three children playing in front, a dog, a stack of firewood and tall trees behind'],
+  // Coloring pages of the three lessons on the Pilgrims (pass QX, engineer YC). No people.
+  'the-pilgrims-sail': ['D641', 'A small wooden ship with three masts and big square sails on rolling waves, two seagulls above it, a big fish in the water in front and puffy clouds in the sky'],
+  'help-in-a-new-place': ['D642', 'A field of tall corn with bean vines climbing the stalks and round squash on the ground, a big basket full of corn in front, a round bark home and pine trees behind'],
+  'rules-written-down': ['D686', 'A sheet of paper with four thick marks on it lying on a table, a feather pen in an inkwell, a board game with two round pieces and two dice beside it, and a window with curtains behind'],
   'hunted-and-traded': ['D638', 'Two families trading outside, one holding out a clay pot and one holding a rolled hide, with baskets of corn, squash and beans on the ground and trees behind'],
   // Lost in Texas, The gold that was not there and A mission in the woods, their pages (pass QX, engineer YB).
   'a-shipwreck-in-texas': ['D639', 'A small wooden sailboat on wavy water near a beach, two people on the sand holding up a tray of fish, shells and a crab in front, and seabirds in the sky'],

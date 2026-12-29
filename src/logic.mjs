@@ -29904,7 +29904,8 @@ function HISTORYK_MODULES() {
   const HISTORYK_ORDER = ['homes-from-the-land', 'hunted-and-traded', 'stories-first-peoples-tell', 'columbus-crosses-the-ocean', 'a-shipwreck-in-texas', 'looking-for-gold', 'the-pilgrims-sail', 'help-in-a-new-place', 'rules-written-down', 'george-washington',
     'look-at-his-portrait', 'betsy-ross-and-the-flag', 'songs-we-stand-for', 'a-priest-on-the-road', 'people-who-shaped-us', 'they-saw-a-need', 'a-wagon-that-cooks', 'she-flew', 'women-who-served'];
   const GROUPS = [HISTORYK_FIRST_MODULES, HISTORYK_PEOPLES_MODULES,
-    HISTORYK_TEXAS_MODULES];
+    HISTORYK_TEXAS_MODULES,
+    HISTORYK_PILGRIMS_MODULES];
   const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HISTORYK_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HISTORYK_ORDER`);
   return built.sort((a, b) => HISTORYK_ORDER.indexOf(a.id) - HISTORYK_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
 }
@@ -30256,6 +30257,122 @@ function HISTORYK_TEXAS_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.11A in part (retell the story about Father Damián Massanet, who came to Texas to help people build missions and teach Christianity to American Indians; this lesson teaches the story, and leaves out hearing the child retell it), 113.1(b)(6)(C) in part (use the sequential terms first, next, then, and last to retell events from stories and describe the change over time; this lesson teaches first and next, and what stands in the same place now, and leaves out then, last and hearing the child retell it) and 113.1(b)(9)(A) in part (identify and use cardinal directions in the study of historic events; this lesson teaches north on one map, and leaves out south, east and west), and NCSS Theme I (Culture). The mission is as the National Park Service, Texas Parks and Wildlife and Humanities Texas tell it, and the Caddo people\'s houses, fields and religion as Texas Beyond History does.'],
     generators: ['qxb-mission-who', 'qxb-mission-order', 'qxb-mission-map', 'qxb-mission-place', 'qxb-mission-why'],
+  },
+]; }
+
+// Group C (pass QX, engineer YC): A ship called the Mayflower, Squanto shows them how and A promise on paper. In plain terms: kindergarten tells the story of the Pilgrims, how one
+// Wampanoag man taught them and another made peace, and why people write rules down. Grade 1 (pass QW) asks why and what changed: the king's church, the hard winter, the wetu, help
+// that lasts and who makes the rules stay there. The pages each fact was read on are in engineer YC's notes.
+function HISTORYK_PILGRIMS_MODULES() { return [
+  {
+    id: 'the-pilgrims-sail',
+    title: 'A ship called the Mayflower',
+    tagline: 'One full ship, one wide ocean and a new home',
+    requires: ['columbus-crosses-the-ocean'],
+    lesson: {
+      // New in pass QX (19 TAC 113.1, K.4A, K.4B and K.4D's words). The one new idea: they crossed an ocean so they could worship in their own way. The king's law, jail, Holland and
+      // Plymouth Rock are grade 1's. Set beside Columbus's trip, which the child has met, so the two are never one story.
+      paragraphs: ['Long ago, a wooden ship called the **Mayflower** sailed from **England**. About one hundred people were on it, and we call them the **Pilgrims**. They were Christians, and they wanted to **worship** in their own way. To worship is to pray and sing to God.',
+        'The Pilgrims hoped to share their faith, to choose their own leaders, and to build a town together. They sailed west across the **Atlantic Ocean** for more than two months, and they reached **Massachusetts**.',
+        'The **Wampanoag** people already lived there. It had been their home for thousands of years.'],
+      keyIdea: 'The Pilgrims sailed from England to Massachusetts on the Mayflower, so they could worship in their own way.',
+      example: { kind: 'atlas', show: 'ocean.england.mass.go.names', caption: 'West, from England to Massachusetts.' },
+      pictures: [{ serial: 'P648', alt: 'A small wooden ship with three masts and big white sails on a wide blue ocean', step: 1 }, { serial: 'P649', alt: 'A mother, a father and two children in plain clothes of long ago, standing close together to pray and worship', step: 3 }],
+      script: [
+        { say: 'Orson floats a toy boat in a tub. He puts one little person on it, and then ten more. Now the boat is very full! Once, a real ship was very full, too.', show: { kind: 'civic', show: 'mayf.tub' } },
+        { say: 'The Mayflower was a ship made of wood. It had no engine. What pushed the ship along? The wind, in its big sails.', show: { kind: 'civic', show: 'pil.ship' } },
+        { say: 'Who sailed on it? About one hundred people. We call them the Pilgrims. They came from England, and the red ring on this map is around England.', show: { kind: 'civic', show: 'mayf.eng' } },
+        { say: 'Why did they leave their homes? They were Christians, and they wanted to worship in their own way. To worship is to pray and sing to God. In England, they were not allowed to do it their way.', show: { kind: 'civic', show: 'pil.pray' } },
+        { say: 'To worship in their own way was one hope. They had more! They hoped to share their faith, to choose their own leaders with a vote, and to build a town together.', show: { kind: 'civic', show: 'pil.pray+rul.vote+mayf.build' } },
+        { say: 'So they got on the ship, and friends waved goodbye. At least two dogs came along, a very big one and a little one!', show: { kind: 'civic', show: 'mayf.dogs' } },
+        { say: 'Follow the arrow. The ship left England and went west. West is to the left on this map. It crossed the Atlantic Ocean and came to Massachusetts.', show: { kind: 'atlas', show: 'ocean.england.mass.go.names' } },
+        { say: 'How long did it take? More than two months! What was all around the ship? Water, water and more water. That is the Atlantic Ocean, and the red ring is in the middle of it.', show: { kind: 'civic', show: 'mayf.sea' } },
+        { say: 'Then somebody saw land. The Pilgrims had reached Massachusetts! Now the red ring is around Massachusetts, on the other side of the ocean.', show: { kind: 'civic', show: 'mayf.mass' } },
+        { say: 'Did anybody live there already? Yes, the Wampanoag people did, in round homes with bark on the outside. It had been their home for thousands of years. The Pilgrims were the new ones.', show: { kind: 'civic', show: 'ply.wetu' } },
+        { say: 'Now the Pilgrims built homes, and everybody had a job. This was not a visit. They came to stay.', show: { kind: 'civic', show: 'mayf.build' } },
+        { say: 'Put the story in order. First, the ship left England. Next, it crossed the ocean. Then it came near the land. Last, they built new homes.', show: { kind: 'civic', show: 'line.qxcleave.qxcsea.qxcland.qxcbuild.words' } },
+        { say: 'Christopher Columbus crossed the same ocean, long before. He had three ships, and they left Spain. He wanted to reach Asia, and in the end he went home again.', show: { kind: 'civic', show: 'sea.leave' } },
+        { say: 'The Pilgrims had one ship, and they began in England. What is true of both of them? They went west across the ocean, with wind in the sails, and they came to a place where people already lived.', show: { kind: 'civic', show: 'sea.sail+pil.ship' } },
+        { say: 'Look at the thin lines on this globe. Some go up and down, and some go around. Where two lines cross, that is one exact place. Lines like these help sailors say just where they are.', show: { kind: 'atlas', show: 'lines.globe' } },
+        { say: 'Your turn, with a grown-up. Tell the story of the Mayflower. Who sailed, and why? Where did they go? If you could bring just one thing on that ship, what would it be?', show: { kind: 'civic', show: 'pil.ship' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.4A in part (retell, using pictures and a map, the story of the Pilgrims who sailed on a wooden ship called the Mayflower across the ocean; this lesson teaches the whole story with pictures and a map, and leaves out hearing the child retell it), K.4B (explain that the Pilgrims were people from England who came to America seeking religious freedom to practice and share their Christian faith, make choices about their government, and work together to build a community) and K.4D (locate on a map England and Massachusetts), and with its social studies skills 113.1(b)(9)(A) in part (identify and use cardinal directions in the study of historic events; this lesson teaches west, the way both ships of the story went, and leaves out north, south and east) and 113.1(b)(9)(C) in part (use latitude and longitude to describe absolute location in the study of historic events; this lesson teaches that where two lines on a globe cross is one exact place, and leaves out the words latitude and longitude and their numbers), and NCSS Theme III (People, Places, and Environments). The ship, its hundred people and its sixty-six days are as Plimoth Patuxet Museums tells of them, and the two dogs as the American Kennel Club does.'],
+    generators: ['qxc-sail-where', 'qxc-sail-order', 'qxc-sail-hope', 'qxc-sail-whose', 'qxc-sail-facts'],
+  },
+  {
+    id: 'help-in-a-new-place',
+    title: 'Squanto shows them how',
+    tagline: 'One neighbor taught, one made peace, and they ate together',
+    requires: ['the-pilgrims-sail'],
+    lesson: {
+      // New in pass QX (K.5A to K.5C's words). The one new idea: there is more than one way to help a new neighbor, to show how, to make peace and to share food. What the first winter
+      // cost, the great sickness, Squanto's years away and the land the Wampanoag lost are left to grade 1 and later. Grade 1 says Tisquantum and adds Squanto; both names are here.
+      paragraphs: ['The Pilgrims were new, and they did not know how to grow food in their new place. A Wampanoag man named **Tisquantum** led the way. Many books call him **Squanto**. He spoke English, and he showed them how to plant corn with fish in the soil.',
+        '**Massasoit** was the leader of the Wampanoag people. He and the Pilgrims made **peace**. To make peace is to stop fighting, or to promise not to fight.',
+        'In the fall, the Pilgrims picked their corn and gave thanks to God. Massasoit came with about ninety men, and his men brought five deer. The Pilgrims and their Wampanoag neighbors ate together for three days.'],
+      keyIdea: 'Squanto showed the Pilgrims how to plant, Massasoit made peace, and they all shared a meal.',
+      example: { kind: 'civic', show: 'line.qxcpeace.qxcplant.qxcmeal.words', caption: 'First peace, next the planting, last the meal.' },
+      pictures: [{ serial: 'P650', alt: 'A Wampanoag man kneeling by a small hill of soil and showing two Pilgrims how to plant corn', step: 3 }, { serial: 'P651', alt: 'A Wampanoag leader and a Pilgrim man standing on the grass and holding hands in peace', step: 7 }],
+      script: [
+        { say: 'Kamaria is new on her street. She does not know where the park is. A neighbor says, come with me, I will show you! There is a slide, too.', show: { kind: 'civic', show: 'help.park' } },
+        { say: 'The Pilgrims were new, too. They had built a house or two, but they did not know how to grow food here. In the winter it was cold and very hard, and they needed help.', show: { kind: 'civic', show: 'ply.house' } },
+        { say: 'In the spring, a Wampanoag man came to help. His name was Tisquantum, and many books call him Squanto. He spoke English, so they could talk. He led the way!', show: { kind: 'civic', show: 'ply.talk' } },
+        { say: 'Squanto showed them how to plant corn. First, dig a hole. Next, put in some fish.', show: { kind: 'civic', show: 'help.hole+help.fish' } },
+        { say: 'Then put in the corn seeds. Last, cover it all up with soil. Did they forget anything? No! The hole, the fish, the seeds and the cover are all there.', show: { kind: 'civic', show: 'help.seeds+help.cover' } },
+        { say: 'Why put fish in the soil? The fish fed the soil, and the soil fed the corn. If you forget the fish, the corn here may not grow well.', show: { kind: 'civic', show: 'ply.corn' } },
+        { say: 'Massasoit was the leader of the Wampanoag people. That spring, he and the Pilgrims made a promise of peace.', show: { kind: 'civic', show: 'ply.peace' } },
+        { say: 'What is peace? To make peace is to stop fighting, or to promise not to fight. They talked, and both sides made a promise. The peace lasted for many years.', show: { kind: 'civic', show: 'ply.peace' } },
+        { say: 'All summer the corn grew. In the fall, the Pilgrims picked it. It was a good harvest, with plenty of food!', show: { kind: 'civic', show: 'ply.harvest' } },
+        { say: 'The Pilgrims gave thanks to God for the food. To give thanks is to say that you are glad for something good.', show: { kind: 'civic', show: 'pil.pray' } },
+        { say: 'Massasoit came with about ninety men, and his men brought five deer. The Pilgrims and their Wampanoag neighbors shared a big meal. To share is to let others have some, too.', show: { kind: 'civic', show: 'ply.feast', size: 180 } },
+        { say: 'Tell it in order. First, they made peace. Next, they planted corn. Then they picked the corn. Last, they ate together.', show: { kind: 'civic', show: 'line.qxcpeace.qxcplant.qxcpick.qxcmeal.words' } },
+        { say: 'Who could talk with them, and showed them how to plant corn? Squanto. Which leader made a promise of peace? Massasoit. And who was new here, and gave thanks to God? The Pilgrims.', show: { kind: 'civic', show: 'ply.talk+ply.peace+pil.pray' } },
+        { say: 'So here are three kinds of help. Showing how is what Squanto did. Making peace, with a promise, is what Massasoit did. And sharing food is what they all did, at the big meal.', show: { kind: 'civic', show: 'help.park+ply.peace+ply.feast' } },
+        { say: 'Two boys both pull on one red ball. They stop. They talk, and then each one gets a turn. Which kind of help is it? Making peace!', show: { kind: 'civic', show: 'help.ball' } },
+        { say: 'The Wampanoag people are still here today. Many of them live near the same sea, and they still plant corn.', show: { kind: 'civic', show: 'ply.today' } },
+        { say: 'Your turn, with a grown-up. Tell the story, first, next and last. Then think of somebody who is new where you are. What could you show them?', show: { kind: 'civic', show: 'help.park' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.5A (describe Squanto as a Wampanoag Indian leader who helped the Pilgrims learn to grow food and survive in a new place), K.5B (describe Massasoit as a Wampanoag Indian who worked with the Pilgrims to make peace and share food during the Plymouth Thanksgiving story) and K.5C in part (retell the story of the Plymouth Thanksgiving between the Pilgrims who gave thanks to God and their Wampanoag neighbors; this lesson teaches the story in order, and leaves out hearing the child retell it), and with its social studies skill 113.1(b)(6)(C) in part (use the sequential terms first, next, then, and last to retell events from stories and describe the change over time; this lesson teaches the four words with the story, and leaves out change over time), and NCSS Theme I (Culture). The planting is as William Bradford wrote of it, on Plimoth Patuxet Museums\' page, the meal as Edward Winslow wrote of it in 1621, and the long peace as Bradford and National Geographic tell of it.'],
+    generators: ['qxc-help-who', 'qxc-help-order', 'qxc-help-kind', 'qxc-help-forgot', 'qxc-help-facts'],
+  },
+  {
+    id: 'rules-written-down',
+    title: 'A promise on paper',
+    tagline: 'Why people write their rules down',
+    requires: ['help-in-a-new-place', 'rules-and-helpers'],
+    lesson: {
+      // New in pass QX (K.4C and K.10D's words). The one new idea: when rules are written down, everybody can look at the same ones. The Mayflower Compact is a small brown page and the
+      // Constitution a big pale one with large first words, so the two never blur, and no question asks a year. Who may vote and who makes the rules are grade 1's We choose our own rules.
+      paragraphs: ['When a rule is only said, people can remember it in two ways. When it is written down, everybody can look at the same words again.',
+        'Before the Pilgrims left their ship, they wrote a promise on paper, the **Mayflower Compact**. It was an **agreement**, a promise people make together. They promised to work together, to choose leaders, and to follow rules that were good for everybody. They were Christians, and they made the promise in front of God and each other.',
+        'Many years later, leaders wrote the **Constitution**. It is the most important rule book in our country. Everybody has to follow it, even the president, and it protects our **freedoms**.',
+        'For the grown-up: the freedoms here are in the First Amendment, which was added to the Constitution soon after it was written. It also protects a free press, and asking the government to fix a wrong.'],
+      keyIdea: 'A written rule can be looked at again. The Constitution is the most important rule book in our country, and it protects our freedoms.',
+      example: { kind: 'civic', show: 'doc.compact+doc.cons', caption: 'A promise for one new town, and the rule book for a whole country.' },
+      pictures: [{ serial: 'P652', alt: 'The Constitution, a big, old, pale page of handwriting in a glass case, and a family looking at it', step: 10 }],
+      script: [
+        { say: 'Obinna says, the rule is two turns each. His friend says, no, it is three! Who is right? They only said it, so there is nothing to look at.', show: { kind: 'civic', show: 'doc.argue' } },
+        { say: 'So they write their rule down. Two marks for you, and two marks for me. Now they can both look at the paper. The next day, it still says the same thing!', show: { kind: 'civic', show: 'doc.game' } },
+        { say: 'A rule can be said out loud. The teacher calls, walk, please! Then the words are gone. A rule can be written down, too. This sign by a pool says to walk, and tomorrow it will still be there.', show: { kind: 'civic', show: 'doc.say+doc.sign' } },
+        { say: 'The Pilgrims wrote something down, too. They were still on a ship, the Mayflower! It was a promise called the Mayflower Compact.', show: { kind: 'civic', show: 'doc.compact' } },
+        { say: 'The Mayflower Compact was an agreement. An agreement is a promise that people make together. They would all live in one new town, so they needed one, and the men signed it.', show: { kind: 'civic', show: 'rul.sign' } },
+        { say: 'The promise had three parts. Work together. Choose leaders. Follow the rules, since the rules are good for everybody. When six men lift one wall, which part is it? Work together!', show: { kind: 'civic', show: 'mayf.build+rul.vote+rul.fence' } },
+        { say: 'The Pilgrims were Christians. So they made their promise in front of God and each other. The first words on the paper were, in the name of God.', show: { kind: 'civic', show: 'pil.pray' } },
+        { say: 'That first paper is lost now. So how do we know what it said? Somebody copied the words into a book. That is one more good thing about writing!', show: { kind: 'civic', show: 'rul.paper' } },
+        { say: 'Many years later, our whole country needed rules. So leaders wrote the Constitution. It is the most important rule book in our country. Its first words are, We the People.', show: { kind: 'civic', show: 'doc.cons' } },
+        { say: 'Who has to follow the Constitution? Everybody in our country, even the president!', show: { kind: 'civic', show: 'gw.president' } },
+        { say: 'You can go and see the real one. It is in Washington, D.C., in a glass case, and people come to look at it.', show: { kind: 'civic', show: 'doc.case' } },
+        { say: 'The Constitution protects our freedoms. A freedom is something you may do. A rule is something you must do.', show: { kind: 'civic', show: 'doc.cons' } },
+        { say: 'Here are three freedoms. You are free to say what you think. You are free to pray in your own way, or not to pray. And you are free to meet with other people.', show: { kind: 'civic', show: 'doc.speak+doc.pray+doc.meet' } },
+        { say: 'Can you do anything at all, then? No! You may say, I do not think that is fair. You may not push.', show: { kind: 'civic', show: 'doc.speak' } },
+        { say: 'Which paper is which? The small brown one was for one new town. The big pale one is for our whole country. And the one with four marks is for two friends and their game.', show: { kind: 'civic', show: 'doc.compact+doc.cons+doc.game' } },
+        { say: 'Your turn, with a grown-up. Pick a game you both like, and draw one of its rules on paper. Where will you put it, so everybody can look at it?', show: { kind: 'civic', show: 'doc.game' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) K.4C (explain that the Mayflower Compact was an agreement based on Christian values to work together, to choose leaders, and to follow rules for the good of the community) and K.10D (identify the Constitution as the most important rule book in our country, protecting freedoms for Americans), and with its social studies skill 113.1(b)(6)(A) in part (use primary and secondary sources, including stories, artifacts, and documents to learn about people, events, and places in the past; this lesson teaches what two documents of long ago say, and leaves out stories and artifacts), and NCSS Theme VI (Power, Authority, and Governance). The Mayflower Compact\'s words are as Pilgrim Hall Museum and the Library of Congress print them, and the Constitution\'s are as the National Archives, which keeps it, does.'],
+    generators: ['qxc-rule-paper', 'qxc-rule-said', 'qxc-rule-free', 'qxc-rule-part', 'qxc-rule-facts'],
   },
 ]; }
 
@@ -64947,6 +65064,161 @@ Object.assign(GENERATORS, {
   'qxb-wreck-order': (rng) => qxbOrder(rng, 'wreck'), 'qxb-wreck-map': (rng) => qxbFixed(rng, QXB_WRECK_MAP, QXB_WRECK_MAPS, 'wreck map'), 'qxb-wreck-help': (rng) => qxbFixed(rng, QXB_HELP, QXB_HELPS, 'wreck help', 'Which one could help him?'), 'qxb-wreck-who': (rng) => qxbFixed(rng, QXB_WHO, QXB_WHOS, 'wreck who'), 'qxb-wreck-why': (rng) => qxbFixed(rng, QXB_WHY, QXB_WHYS, 'wreck why'),
   'qxb-gold-order': (rng) => qxbOrder(rng, 'gold'), 'qxb-gold-map': (rng) => qxbFixed(rng, QXB_GOLD_MAP, QXB_GOLD_MAPS, 'gold map'), 'qxb-gold-heard': (rng) => qxbFixed(rng, QXB_HEARD, QXB_HEARDS, 'gold heard', 'What is true about it?'), 'qxb-gold-seen': (rng) => qxbFixed(rng, QXB_SEEN, QXB_SEENS, 'gold seen', 'Which picture shows it?'), 'qxb-gold-why': (rng) => qxbFixed(rng, QXB_GOLDWHY, QXB_GOLDWHYS, 'gold why'),
   'qxb-mission-who': (rng) => qxbFixed(rng, QXB_BOTH, QXB_BOTHS, 'mission who'), 'qxb-mission-order': (rng) => qxbOrder(rng, 'mission'), 'qxb-mission-map': (rng) => qxbFixed(rng, QXB_ROAD, QXB_ROADS, 'mission map'), 'qxb-mission-place': (rng) => qxbFixed(rng, QXB_PLACE, QXB_PLACES, 'mission place', 'Which picture shows it?'), 'qxb-mission-why': (rng) => qxbFixed(rng, QXB_MISSWHY, QXB_MISSWHYS, 'mission why'),
+});
+
+// ---- Kindergarten's Stories from long ago, group C (pass QX, engineer YC): scenes, then the banks of A ship called the Mayflower, Squanto shows them how and A promise on paper.
+// More scenes of kind civic, drawn by QXCUI in src/ui.jsx (mayf, the trip; help, a new place; doc, papers and freedoms). Each row is a scene's name for a child who listens, and
+// the words its line must say with it. mayf.eng, mayf.sea and mayf.mass are one map of the Atlantic Ocean, its land qwgRead's, with one red ring that moves.
+const QXC_WORDS = {
+  'mayf.tub': ['a boy with a toy boat in a tub, very full of toy people', ['boat|ship']], 'mayf.dogs': ['a very big dog and a little dog on a ship', ['dogs']], 'mayf.build': ['people putting up a wooden house together', ['build|built|homes|work together|together']],
+  'mayf.eng': ['a map with a red ring around England', ['England']], 'mayf.sea': ['a map with a red ring in the middle of the ocean', ['Atlantic Ocean']], 'mayf.mass': ['a map with a red ring around Massachusetts', ['Massachusetts']],
+  'help.park': ['a grown-up showing a girl the way to a slide', ['show|new']], 'help.ball': ['two boys and one red ball', ['ball']], 'help.hole': ['a hole in the soil', ['hole']], 'help.fish': ['two fish', ['fish']], 'help.seeds': ['yellow corn seeds', ['seeds']], 'help.cover': ['a hill of soil with nothing showing', ['cover']],
+  'doc.argue': ['two children who do not agree about their game', ['rule|right']], 'doc.game': ['a paper with two red marks and two blue marks', ['marks|paper|rules']], 'doc.say': ['a teacher calling out to a child', ['said|calls']], 'doc.sign': ['a sign on a post with a person walking', ['sign']],
+  'doc.compact': ['a small brown paper, the Mayflower Compact', ['Mayflower Compact|small brown']], 'doc.cons': ['a big pale paper with large first words, the Constitution', ['Constitution|big pale']], 'doc.case': ['the Constitution in a glass case, and two people looking', ['glass case']],
+  'doc.speak': ['a woman saying what she thinks', ['say|think']], 'doc.pray': ['a family praying at home', ['pray']], 'doc.meet': ['many people coming together in a park', ['meet']],
+};
+Object.assign(OP4_SCENES, Object.fromEntries(Object.keys(QXC_WORDS).map((t) => { const [g, of] = t.split('.'); return [t, qtcdScene('qxcScene', { g, of })]; })));
+Object.assign(OP4_NAMED, Object.fromEntries(Object.entries(QXC_WORDS).map(([k, [n]]) => [k, n]))); Object.assign(OP4_HEARD, Object.fromEntries(Object.entries(QXC_WORDS).map(([k, [, h]]) => [k, h])));
+// Two stories as cards for the picture timeline, four moments each.
+Object.assign(QWH_CARDS, { qxcleave: ['pil.leave', 'the ship leaving England', ['left|leave']], qxcsea: ['pil.ship', 'the ship on the ocean', ['ocean']], qxcland: ['pil.land', 'the ship near the land', ['land']], qxcbuild: ['mayf.build', 'building new homes', ['homes']], qxcpeace: ['ply.peace', 'making peace', ['peace']], qxcplant: ['ply.corn', 'planting the corn', ['plant']], qxcpick: ['ply.harvest', 'picking the corn', ['picked']], qxcmeal: ['ply.feast', 'the meal together', ['ate|meal']] });
+// In plain terms: a row holds a question, its one right answer and choices that are false for that very row, each with its reason. A row names what it is about (k), and a round asks about
+// a thing once while it can. The answer is picked first and then a row that has it, so no answer comes up more than the next.
+const qxcAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qxc ${o.k}`], explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show } : null, explainVisual: null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
+const qxcEven = (rng, rows) => { const a = pick(rng, [...new Set(rows.map((r) => r.a))]); return pick(rng, rows.filter((r) => r.a === a)); };
+// One bank whose three or four answers are always the same. S holds each answer's button (c), its name after a tap (name), what the grown-up voice says when it is right (say) and what it
+// is when it is wrong (why). A row holds its answer (a), its story or question (s, q), and a reason of its own (no) where the common one would not be true of it.
+const qxcSet = (rng, S, rows, prompt, o = {}) => { const r = qxcEven(rng, rows); const others = Object.keys(S).filter((x) => x !== r.a && !(r.out || []).includes(x)); return qxcAsk(rng, { story: r.s || null, prompt: r.q || prompt, show: r.show, answer: S[r.a].c, k: `${o.k || ''} ${r.k || r.a}`.trim(), explain: r.e || `${S[r.a].name}. ${S[r.a].say}`, wrong: (others.length > 2 ? shuffle(rng, others).slice(0, 2) : others).map((x) => [S[x].c, (r.no && r.no[x]) || S[x].why, S[x].name]) }); };
+// ---- A ship called the Mayflower. Which red ring shows the place? One map, three places for the ring.
+const QXC_RING = {
+  eng: { c: 'civic:mayf.eng', name: 'This ring', say: '', why: 'is around England, on the right side of the ocean.' }, sea: { c: 'civic:mayf.sea', name: 'This ring', say: '', why: 'is in the middle of the ocean. There is only water.' }, mass: { c: 'civic:mayf.mass', name: 'This ring', say: '', why: 'is around Massachusetts, on the left side of the ocean.' },
+};
+const QXC_RING_ROWS = [
+  { a: 'eng', k: 'eng a', q: 'Which red ring is around England?', e: 'England is on the right side of the ocean on this map.' }, { a: 'eng', k: 'eng b', s: 'The Pilgrims get on the ship, and friends wave goodbye.', e: 'They are leaving England, on the right side of the ocean.' }, { a: 'eng', k: 'eng c', s: 'This is where the trip began.', e: 'It began in England, on the right side of the ocean.' }, { a: 'eng', k: 'eng d', s: 'The Pilgrims lived here before they had a ship.', e: 'They came from England, on the right side of the ocean.' },
+  { a: 'sea', k: 'sea a', q: 'Which red ring is in the Atlantic Ocean?', e: 'The Atlantic Ocean is the blue water between the lands.' }, { a: 'sea', k: 'sea b', s: 'The Pilgrims look all around, and all they can see is water.', e: 'They are in the middle of the Atlantic Ocean.' }, { a: 'sea', k: 'sea c', s: 'The ship left a month ago, and there is no land yet.', e: 'It is still on the Atlantic Ocean.' }, { a: 'sea', k: 'sea d', s: 'The ship is halfway there.', e: 'Halfway is out on the Atlantic Ocean.' },
+  { a: 'mass', k: 'mass a', q: 'Which red ring is around Massachusetts?', e: 'Massachusetts is on the left side of the ocean on this map.' }, { a: 'mass', k: 'mass b', s: 'The Wampanoag people already live here.', e: 'Their home was in Massachusetts, on the left side of the ocean.' }, { a: 'mass', k: 'mass c', s: 'The trip is over, and the Pilgrims build new homes.', e: 'They built them in Massachusetts, on the left side of the ocean.' }, { a: 'mass', k: 'mass d', s: 'The Pilgrims see the land they sailed so far to reach.', e: 'It is Massachusetts, on the left side of the ocean.' },
+];
+// A story of four moments: which came first, last, right before or right after, and which picture is missing from the line. On the line, one wrong card is there already, and the
+// other never comes right beside the gap, so it can't be a second right answer. T gives a story's cards in order, its name and the words for each moment.
+const QXC_TOLD = {
+  sail: { name: 'the Mayflower', cards: ['qxcleave', 'qxcsea', 'qxcland', 'qxcbuild'], did: ['the ship left England', 'the ship crossed the ocean', 'the ship came near the land', 'they built new homes'] },
+  meal: { name: 'the big meal', cards: ['qxcpeace', 'qxcplant', 'qxcpick', 'qxcmeal'], did: ['they made peace', 'they planted corn', 'they picked the corn', 'they ate together'] },
+};
+const qxcTile = (c) => `civic:${QWH_CARDS[c][0]}`; const qxcCap = (s) => s[0].toUpperCase() + s.slice(1);
+function qxcTold(rng, which) { const T = QXC_TOLD[which]; const i = Math.floor(rng() * 4); const C = T.cards; const name = (j) => qxcCap(QWH_CARDS[C[j]][1]);
+  if (rng() < 0.5) { const way = i === 0 ? 'first' : i === 3 ? 'last' : rng() < 0.5 ? 'after' : 'before'; const prompt = { first: 'What happened first?', last: 'What happened last?', after: `What happened right after ${T.did[i - 1]}?`, before: `What happened right before ${T.did[i + 1]}?` }[way];
+    const off = shuffle(rng, [0, 1, 2, 3].filter((j) => j !== i && !(way === 'after' && j === i - 1) && !(way === 'before' && j === i + 1))).slice(0, 2);
+    const why = (j) => (way === 'first' ? 'came later in the story.' : way === 'last' ? 'came before the end.' : way === 'after' ? (j < i ? 'came before that.' : 'came later. Something else happened first.') : j > i ? 'came after that.' : 'came before, but something else happened in between.');
+    return qxcAsk(rng, { story: `Think about the story of ${T.name}.`, prompt, answer: qxcTile(C[i]), k: `${which} ${i} told`, explain: `${name(i)}. ${qxcCap(T.did[i])}${i < 3 ? `, and then ${T.did[i + 1]}` : ', and that was the last thing'}.`, wrong: off.map((j) => [qxcTile(C[j]), why(j), name(j)]) }); }
+  const from = i < 2 ? 0 : 1; const line = [from, from + 1, from + 2]; const out = [0, 1, 2, 3].find((j) => !line.includes(j)); const seen = pick(rng, line.filter((j) => j !== i));
+  return qxcAsk(rng, { prompt: 'Which picture goes in the gap?', show: `line.${line.map((j) => (j === i ? 'gap' : C[j])).join('.')}`, answer: qxcTile(C[i]), k: `${which} ${i} gap`, explain: `${name(i)}. Now the story is in order.`, wrong: [[qxcTile(C[seen]), 'is on the line already. Look at the pictures next to the gap.', name(seen)], [qxcTile(C[out]), out > i ? 'came later, after everything on this line.' : 'came before everything on this line.', name(out)]] }); }
+// What does this Pilgrim hope for? Three hopes, each a picture of its line.
+const QXC_HOPE = {
+  pray: { c: 'civic:pil.pray', name: 'To worship in their own way', say: 'To worship is to pray and sing to God.', why: 'is about praying and singing to God.' }, lead: { c: 'civic:rul.vote', name: 'To choose their own leaders', say: 'They wanted to pick who leads.', why: 'is about picking who leads.' }, build: { c: 'civic:mayf.build', name: 'To build a town together', say: 'Everybody had a job to do.', why: 'is about making homes with many hands.' },
+};
+const QXC_HOPE_ROWS = [
+  { a: 'pray', k: 'hope pray a', s: 'A mother says, now we can sing our songs to God.' }, { a: 'pray', k: 'hope pray b', s: 'A boy says, at home I could not go to our own church.' }, { a: 'pray', k: 'hope pray c', s: 'A man says, over there, my family can talk to God the way we believe is right.' }, { a: 'pray', k: 'hope pray d', s: 'A girl says, nobody will tell us which church to go to.' },
+  { a: 'lead', k: 'hope lead a', s: 'A man says, we will pick the person who is in charge.' }, { a: 'lead', k: 'hope lead b', s: 'A man says, at home nobody asks me who should lead. Over there, we will choose.' }, { a: 'lead', k: 'hope lead c', s: 'A man says, hands up for John! We want him to lead us.' }, { a: 'lead', k: 'hope lead d', s: 'A father says, who should speak for all of us? We will choose.' },
+  { a: 'build', k: 'hope build a', s: 'A mother says, you cut the wood, and I will hold it up.' }, { a: 'build', k: 'hope build b', s: 'A girl says, soon we will have a street with houses on both sides.' }, { a: 'build', k: 'hope build c', s: 'A father says, one of us can\'t do it alone. All of us can!' }, { a: 'build', k: 'hope build d', s: 'A boy says, first we will put up our walls, and then we will help with yours.' },
+];
+// Whose trip was it? Columbus, whom the child has met, the Pilgrims, or both of them.
+const QXC_WHOSE = {
+  col: { c: 'Christopher Columbus', name: 'Christopher Columbus', say: 'His trip came first, long before the Mayflower.', why: 'left Spain with three ships, and this is another trip.' }, pil: { c: 'The Pilgrims', name: 'The Pilgrims', say: 'They sailed from England on the Mayflower.', why: 'left England on one ship, and they came to stay.' }, both: { c: 'Both of them', name: 'Both of them', say: 'Two trips, and this is true of each one.', why: 'is too many. This is true of just one trip.' },
+};
+const qxcBothNo = { col: 'is right, but there is one more. It is true of the Mayflower, too.', pil: 'is right, but there is one more. It is true of Columbus, too.' };
+const QXC_WHOSE_ROWS = [
+  { a: 'col', k: 'whose col a', s: 'There were three ships.' }, { a: 'col', k: 'whose col b', s: 'The trip began in Spain.' }, { a: 'col', k: 'whose col c', s: 'The plan was to reach Asia.' }, { a: 'col', k: 'whose col d', s: 'After a visit, it was time to sail home to Spain.' },
+  { a: 'pil', k: 'whose pil a', s: 'There was one ship, and it was called the Mayflower.' }, { a: 'pil', k: 'whose pil b', s: 'The trip began in England.' }, { a: 'pil', k: 'whose pil c', s: 'Mothers, fathers and children came along to stay for good.' }, { a: 'pil', k: 'whose pil d', s: 'They wanted to worship in their own way, so they left home.' },
+  { a: 'both', k: 'whose both a', s: 'The trip went west, across the Atlantic Ocean.', no: qxcBothNo }, { a: 'both', k: 'whose both b', s: 'There was no engine, just wind in the sails.', no: qxcBothNo }, { a: 'both', k: 'whose both c', s: 'People already lived in the place at the end of the trip.', no: qxcBothNo }, { a: 'both', k: 'whose both d', s: 'Every day for more than a month, there was water all around.', no: qxcBothNo },
+];
+// Facts in threes: each three questions share the same three choices, and one picture or none, so every choice is the right one of
+// a question beside it and the picture alone tells nothing.
+const qxcTrio = (rng, trios) => { const t = pick(rng, trios); const i = Math.floor(rng() * 3); const [k, q, a, e, , show] = t[i]; return qxcAsk(rng, { prompt: q, show, answer: a, k, explain: `${a.replace(/\.$/, '')}. ${e}`, wrong: t.filter((_, j) => j !== i).map((r) => [r[2], r[4]]) }); };
+const QXC_SAIL_FACTS = [
+  [['made', 'What was the Mayflower made of?', 'Wood', 'People cut it from big trees.', 'is what the ship was made of.', 'pil.ship'], ['push', 'What pushed the Mayflower along?', 'Wind', 'It filled the big sails.', 'is what pushed the sails.', 'pil.ship'], ['around', 'What was all around the ship for two months?', 'Water', 'It was the Atlantic Ocean.', 'is what the ship sailed on.', 'pil.ship']],
+  [['who sailed', 'Who sailed on the Mayflower?', 'The Pilgrims', 'They came from England.', 'came on the Mayflower.'], ['who there', 'Who already lived in Massachusetts?', 'The Wampanoag people', 'It had been their home for thousands of years.', 'lived in Massachusetts already.'], ['who before', 'Who crossed this ocean long before the Mayflower?', 'Christopher Columbus', 'He had three ships.', 'crossed the ocean with three ships, long before.']],
+  [['many ships', 'How many ships did the Pilgrims have?', 'One', 'It was the Mayflower, and it was very full.', 'is how many ships there were.', 'pil.ship'], ['many months', 'How many months was the Mayflower on the ocean?', 'More than two', 'That is a long time to be on one ship!', 'is how many months the trip took.', 'pil.ship'], ['many people', 'How many people were on the Mayflower?', 'About one hundred', 'Children came, too.', 'is how many people were on the ship.', 'pil.ship']],
+  [['name ship', 'What was the ship called?', 'The Mayflower', 'It had big white sails.', 'is the name of the ship.'], ['name sea', 'What is the ocean they crossed called?', 'The Atlantic Ocean', 'It lies between England and Massachusetts.', 'is the name of the water.'], ['name place', 'What is the place they came to called?', 'Massachusetts', 'The Pilgrims made their new home there.', 'is the name of the new place.']],
+];
+// ---- Squanto shows them how. Who is it? No question says he or they, since that would tell.
+const QXC_WHO = {
+  squ: { c: 'Squanto', name: 'Squanto', say: 'Many books call him that. His name was Tisquantum.', why: 'was the one who showed how to plant corn.' }, mas: { c: 'Massasoit', name: 'Massasoit', say: 'He was the leader of the Wampanoag people.', why: 'was the leader who made peace.' }, pil: { c: 'The Pilgrims', name: 'The Pilgrims', say: 'They had just come from England.', why: 'were the new ones, from England.' },
+};
+const QXC_WHO_ROWS = [
+  { a: 'squ', k: 'who squ a', q: 'Who knew to put fish in the soil?' }, { a: 'squ', k: 'who squ b', q: 'Who is also called Tisquantum?', e: 'Squanto. He was a Wampanoag man who led the way.' }, { a: 'squ', k: 'who squ c', q: 'Who came in spring to teach about corn?' }, { a: 'squ', k: 'who squ d', q: 'Which Wampanoag man spoke English and taught planting?' },
+  { a: 'mas', k: 'who mas a', q: 'Who was the leader of the Wampanoag people?', e: 'Massasoit. He made peace with the Pilgrims.' }, { a: 'mas', k: 'who mas b', q: 'Who came to the meal with about ninety men?' }, { a: 'mas', k: 'who mas c', q: 'Which leader made a promise of peace with the Pilgrims?' }, { a: 'mas', k: 'who mas d', q: 'Whose men brought five deer?' },
+  { a: 'pil', k: 'who pil a', q: 'Who was new here?', no: { squ: 'had always known this land.', mas: 'had always known this land.' } }, { a: 'pil', k: 'who pil b', q: 'Who gave thanks to God for the corn?' }, { a: 'pil', k: 'who pil c', q: 'Who learned how to plant corn here?' }, { a: 'pil', k: 'who pil d', q: 'Who had come across the ocean on the Mayflower?' },
+];
+// Which kind of help is it? The three ways of the story, in children's own days.
+const QXC_KIND = {
+  show: { c: 'Showing how', name: 'Showing how', say: 'That is what Squanto did.', why: 'is when you teach somebody to do it.' }, peace: { c: 'Making peace', name: 'Making peace', say: 'That is what Massasoit and the Pilgrims did.', why: 'is when people stop fighting, and nobody is mad here.' }, share: { c: 'Sharing food', name: 'Sharing food', say: 'That is what they all did at the big meal.', why: 'is when you let others eat some of yours.' },
+};
+const QXC_KIND_ROWS = [
+  { a: 'show', k: 'kind show a', s: 'A big girl helps her brother zip his coat. Watch me, she says, and then you try.' }, { a: 'show', k: 'kind show b', s: 'Grandpa folds a paper boat very slowly, so the boy can copy him.' }, { a: 'show', k: 'kind show c', s: 'A new girl can\'t find the art room. A friend walks there with her, so she will know the way.' }, { a: 'show', k: 'kind show d', s: 'A mother puts her hands over the boy\'s hands, and they stir the cake batter.' }, { a: 'show', k: 'kind show e', s: 'A man teaches a girl how to hold a baby chick.' },
+  { a: 'peace', k: 'kind peace a', s: 'Two girls both want the swing, and they yell. Then they talk, and each one gets a turn.' }, { a: 'peace', k: 'kind peace b', s: 'Two brothers were mad all morning. Now each one says sorry.' }, { a: 'peace', k: 'kind peace c', s: 'Two teams argue about the ball. They stop, and they shake hands.' }, { a: 'peace', k: 'kind peace d', s: 'Two neighbors were angry about a fence. They talk, and they promise to be kind.' }, { a: 'peace', k: 'kind peace e', s: 'A boy knocks down his friend\'s blocks. They are both upset, so they sit down and talk until they are friends again.' },
+  { a: 'share', k: 'kind share a', s: 'A boy has no snack today. His friend gives him half of her orange.' }, { a: 'share', k: 'kind share b', s: 'A farmer has too many apples, so he puts a full basket at each door.' }, { a: 'share', k: 'kind share c', s: 'Everybody on the street brings a dish to one long table.' }, { a: 'share', k: 'kind share d', s: 'A girl cuts her birthday cake, and there is a piece for each friend.' }, { a: 'share', k: 'kind share e', s: 'A family makes a big pot of beans, and some goes next door.' },
+].map((r) => (r.a === 'peace' ? { ...r, no: { show: 'is when you teach somebody, and these two had to stop being mad.' } } : r));
+// What did they forget? Planting corn Squanto's way has four parts, and each story leaves one out.
+const QXC_PLANT = {
+  hole: { c: 'civic:help.hole', name: 'The hole', say: 'First, dig a hole.', why: 'is there. They dug it.' }, fish: { c: 'civic:help.fish', name: 'The fish', say: 'Fish feed the soil, and the soil feeds the corn.', why: 'are there. They put them in.' }, seeds: { c: 'civic:help.seeds', name: 'The seeds', say: 'Corn grows from seeds.', why: 'are there. They put them in.' }, cover: { c: 'civic:help.cover', name: 'Covering it up', say: 'The soil goes on top of the seeds.', why: 'is done. The soil is on top.' },
+};
+const QXC_PLANT_ROWS = [
+  { a: 'hole', k: 'plant hole a', s: 'They lay two fish and some seeds on the flat grass. Then they put soil on top.' }, { a: 'hole', k: 'plant hole b', s: 'Nobody has a shovel. So the seeds and the fish sit on the hard ground, with a little soil on them.' }, { a: 'hole', k: 'plant hole c', s: 'The fish and the seeds are under a little pile of soil. Below them, the ground is flat and hard.' },
+  { a: 'fish', k: 'plant fish a', s: 'They dig, drop in the seeds, and cover them up.' }, { a: 'fish', k: 'plant fish b', s: 'The seeds are in the hole, and there is soil on top. The poor soil has nothing to feed it.' }, { a: 'fish', k: 'plant fish c', s: 'They dig a hole and plant the seeds under the soil. The bucket of fish is still full.' },
+  { a: 'seeds', k: 'plant seeds a', s: 'They dig, put in two fish, and cover them up.' }, { a: 'seeds', k: 'plant seeds b', s: 'There are fish in the hole, and there is soil on top. All summer, no corn comes up at all!' }, { a: 'seeds', k: 'plant seeds c', s: 'They dig a hole and bury the fish. The bag of corn is still by the door.' },
+  { a: 'cover', k: 'plant cover a', s: 'They dig, and they put in the fish and the seeds. Then they go home, and hungry birds come by.' }, { a: 'cover', k: 'plant cover b', s: 'The fish and the seeds are in the hole. You can still see them.' }, { a: 'cover', k: 'plant cover c', s: 'They dig a hole and put in the fish and the seeds. The pile of soil is still beside it.' },
+].map((r) => ({ ...r, s: `It is time to plant corn. ${r.s}` }));
+const QXC_HELP_FACTS = [
+  [['word peace', 'What is it to make peace?', 'To promise not to fight', 'Massasoit and the Pilgrims did that.', 'is what we do when we make peace.', 'ply.peace'], ['word thanks', 'What is it to give thanks?', 'To say you are glad for something', 'The Pilgrims gave thanks to God.', 'is what we do when we give thanks.', 'pil.pray'], ['word share', 'What is it to share?', 'To let others have some', 'They all ate from one big table.', 'is what we do when we share.', 'ply.feast']],
+  [['when plant', 'When did Squanto show them how to plant?', 'In the spring', 'The corn had all summer to grow.', 'is when they planted the seeds.', 'ply.corn'], ['when meal', 'When did they pick the corn and eat together?', 'In the fall', 'The corn was tall by then.', 'is when they picked the corn.', 'ply.harvest'], ['when cold', 'When was it cold and very hard?', 'In the winter', 'Spring came next, and so did help.', 'is the cold time of the year.', 'ply.winter']],
+  [['what soil', 'What went into the soil with the seeds?', 'Fish', 'They feed the soil.', 'went into the soil with the seeds.', undefined], ['what men', 'What did the Wampanoag men bring to the meal?', 'Deer', 'They brought five.', 'came to the meal with the Wampanoag men.', undefined], ['what picked', 'What did the Pilgrims pick in the fall?', 'Corn', 'Squanto had shown them how to grow it.', 'grew all summer in the field.', undefined]],
+  [['to whom', 'Whom did the Pilgrims thank for the food?', 'God', 'They prayed, and they were glad.', 'is who they prayed to.', 'pil.pray'], ['whose land', 'Which people lived here first?', 'The Wampanoag people', 'They are still here today.', 'were here before the ship came.', 'ply.wetu'], ['who homes', 'Which people had just built a house here?', 'The Pilgrims', 'They were new, and they came to stay.', 'came on the Mayflower and built new homes.', 'ply.house']],
+];
+// ---- A promise on paper. Which paper is it? Small and brown, big and pale, or two friends' own.
+const QXC_PAPER = {
+  comp: { c: 'civic:doc.compact', name: 'The Mayflower Compact', say: 'The Pilgrims wrote it on their ship.', why: 'was a promise for one new town.' }, cons: { c: 'civic:doc.cons', name: 'The Constitution', say: 'It is the most important rule book in our country.', why: 'is the rule book for our whole country.' }, game: { c: 'civic:doc.game', name: 'The game rule', say: 'Two friends wrote it down.', why: 'is for two friends and their game.' },
+};
+const QXC_PAPER_ROWS = [
+  { a: 'comp', k: 'paper comp a', s: 'The Pilgrims wrote it before they left their ship.' }, { a: 'comp', k: 'paper comp b', s: 'It is a promise to work together in one new town.' }, { a: 'comp', k: 'paper comp c', s: 'Its first words are, in the name of God.' }, { a: 'comp', k: 'paper comp d', s: 'The first paper is lost, but somebody copied the words.' },
+  { a: 'cons', k: 'paper cons a', s: 'It is the most important rule book in our country.' }, { a: 'cons', k: 'paper cons b', s: 'Even the president has to follow it.' }, { a: 'cons', k: 'paper cons c', s: 'Its first words are, We the People.' }, { a: 'cons', k: 'paper cons d', s: 'It is in a glass case in Washington, D.C.' }, { a: 'cons', k: 'paper cons e', s: 'It protects your freedoms, and mine.' },
+  { a: 'game', k: 'paper game a', s: 'It says, two turns for you and two turns for me.' }, { a: 'game', k: 'paper game b', s: 'Obinna and his friend made it.' }, { a: 'game', k: 'paper game c', s: 'You look at it only when you play.' }, { a: 'game', k: 'paper game d', s: 'It has marks on it, and no words.' },
+];
+// Is the rule only said, or is it written down? Half and half, and the word says stands on both sides.
+const QXC_SAID = {
+  said: { c: 'Said out loud', name: 'Said out loud', say: 'When the words are gone, there is nothing to look at.', why: 'is not it. This rule is there to look at.' }, note: { c: 'Written down', name: 'Written down', say: 'You can go back and look at it again.', why: 'is not it. There is no paper here, and no sign.' },
+};
+const QXC_SAID_ROWS = [
+  { a: 'said', k: 'said a', s: 'Grandma says, shoes off at the door, please.' }, { a: 'said', k: 'said b', s: 'The coach calls, no hands on the ball!' }, { a: 'said', k: 'said c', s: 'A boy whispers the rule to his friend.' }, { a: 'said', k: 'said d', s: 'The bus driver says, sit down.' }, { a: 'said', k: 'said e', s: 'Dad tells everybody, lights out at eight.' }, { a: 'said', k: 'said f', s: 'A girl tells her brother the rule, and soon he forgets it.' }, { a: 'said', k: 'said g', s: 'The librarian puts a finger to her lips and says, quiet, please.' },
+  { a: 'note', k: 'note a', s: 'A note on the door says, shoes off.' }, { a: 'note', k: 'note b', s: 'The rule is on a card in the game box.' }, { a: 'note', k: 'note c', s: 'By the pool, a sign says, walk.' }, { a: 'note', k: 'note d', s: 'A poster in the library says, quiet.' }, { a: 'note', k: 'note e', s: 'The class rules are on the wall, with a picture for each one.' }, { a: 'note', k: 'note f', s: 'Nobody can remember the rule, so they all go and read it.' }, { a: 'note', k: 'note g', s: 'A girl draws the rule on paper for her little brother.' },
+];
+// Which freedom is it? One person speaking up, a family praying or not, or many people coming together.
+const QXC_FREE = {
+  speak: { c: 'civic:doc.speak', name: 'To say what you think', say: 'You are free to do that, in kind words.', why: 'is about telling others your own idea.' }, pray: { c: 'civic:doc.pray', name: 'To pray in your own way', say: 'Each family chooses for itself.', why: 'is about praying, or not praying.' }, meet: { c: 'civic:doc.meet', name: 'To meet with other people', say: 'People are free to come together.', why: 'is about many people who come together.' },
+};
+const QXC_FREE_ROWS = [
+  { a: 'speak', k: 'free speak a', s: 'A woman writes to the mayor. Her letter says, our street needs a light.' }, { a: 'speak', k: 'free speak b', s: 'A girl says, I think that rule is not fair, and here is why.' }, { a: 'speak', k: 'free speak c', s: 'A man tells the news what he thinks about the new road.' }, { a: 'speak', k: 'free speak d', s: 'A boy does not like the president\'s idea. He is free to say so.' },
+  { a: 'pray', k: 'free pray a', s: 'A family bows their heads at home before supper.' }, { a: 'pray', k: 'free pray b', s: 'A family lights two candles on Friday night, and they sing to God.' }, { a: 'pray', k: 'free pray c', s: 'A man kneels down on a small rug at home, five times a day.' }, { a: 'pray', k: 'free pray d', s: 'One family believes in God, and the family next door does not. Both are free to choose.' },
+  { a: 'meet', k: 'free meet a', s: 'All the neighbors come to the park on the same night.' }, { a: 'meet', k: 'free meet b', s: 'People who love birds start a club. Anybody can come.' }, { a: 'meet', k: 'free meet c', s: 'A hundred people walk down the street together.' }, { a: 'meet', k: 'free meet d', s: 'Everybody who has a garden gets together on Saturday.' },
+];
+// Which part of the Pilgrims' promise is it? Three parts, in days made up for the question.
+const QXC_PART = {
+  work: { c: 'Work together', name: 'Work together', say: 'Many hands make it go.', why: 'is when many people help with one job.' }, lead: { c: 'Choose leaders', name: 'Choose leaders', say: 'They picked who leads.', why: 'is when people pick somebody to be in charge.' }, rule: { c: 'Follow the rules', name: 'Follow the rules', say: 'It was good for everybody.', why: 'is when you do what everybody said yes to.' },
+};
+const QXC_PART_ROWS = [
+  { a: 'work', k: 'part work a', s: 'Six men lift one heavy wall, all at the same time.' }, { a: 'work', k: 'part work b', s: 'One family cooks for all the people who are cutting wood.' }, { a: 'work', k: 'part work c', s: 'There is no rule about it. The neighbors just come and help fix the roof.' }, { a: 'work', k: 'part work d', s: 'One man digs, one man plants, and a boy brings the water.' },
+  { a: 'lead', k: 'part lead a', s: 'They ask, who will be in charge? They pick John Carver.' }, { a: 'lead', k: 'part lead b', s: 'A year is over. They pick somebody for the next one.' }, { a: 'lead', k: 'part lead c', s: 'Each man says a name. The name they hear most is William.' }, { a: 'lead', k: 'part lead d', s: 'Who will make sure that people keep the rules? They choose one man to do it.' },
+  { a: 'rule', k: 'part rule a', s: 'They all said yes to one thing, shut the gate at night. It is late, and a boy goes back to shut it.' }, { a: 'rule', k: 'part rule b', s: 'A man finds a saw that is not his. The rule says to give it back, so he does.' }, { a: 'rule', k: 'part rule c', s: 'They all said yes to quiet after the bell. It rings, and everybody stops talking.' }, { a: 'rule', k: 'part rule d', s: 'A girl wants more bread. The rule is one piece each, so she waits.' },
+];
+const QXC_RULE_FACTS = [
+  [['word agree', 'What is an agreement?', 'A promise people make together', 'Everybody says yes to it.', 'is what an agreement is.', 'rul.sign'], ['word free', 'What is a freedom?', 'Something you may do', 'You may say what you think.', 'is what a freedom is.', 'doc.speak'], ['word rule', 'What is a rule?', 'Something you must do', 'At a red light, cars must stop.', 'is what a rule is.', undefined]],
+  [['who all', 'Who has to follow the Constitution?', 'Everybody in our country', 'That means the president, too.', 'has to follow the Constitution.', 'doc.cons'], ['who ship', 'Who made a promise on the Mayflower?', 'The Pilgrims', 'They wrote it down on the ship.', 'wrote the Mayflower Compact.', 'doc.compact'], ['who game', 'Who made the rule about two turns each?', 'Obinna and his friend', 'Now they can both look at it.', 'wrote a rule for their game.', 'doc.game']],
+  [['where cons', 'Where is the real Constitution?', 'In Washington, D.C.', 'It is in a glass case there.', 'is where the Constitution is.', 'doc.case'], ['where comp', 'Where did the Pilgrims write their promise?', 'On a ship', 'It was the Mayflower.', 'is where the Pilgrims wrote.', 'doc.compact'], ['where sign', 'Where do you see a sign that says to walk?', 'By a pool', 'The floor there can be wet.', 'is where that sign is.', undefined]],
+  [['for town', 'Who was the Mayflower Compact for?', 'One new town', 'All the Pilgrims would live there.', 'had the Mayflower Compact.', 'doc.compact'], ['for country', 'Who is the Constitution for?', 'Our whole country', 'So it is the most important rule book we have.', 'has the Constitution.', 'doc.cons'], ['for two', 'Who was the paper with four marks for?', 'Two friends', 'They made it for their game.', 'have the paper with the marks.', 'doc.game']],
+];
+Object.assign(GENERATORS, {
+  'qxc-sail-where': (rng) => qxcSet(rng, QXC_RING, QXC_RING_ROWS, 'Which red ring shows that place?'), 'qxc-sail-order': (rng) => qxcTold(rng, 'sail'), 'qxc-sail-hope': (rng) => qxcSet(rng, QXC_HOPE, QXC_HOPE_ROWS, 'Which hope is it?'), 'qxc-sail-whose': (rng) => qxcSet(rng, QXC_WHOSE, QXC_WHOSE_ROWS, 'Whose trip was it?'), 'qxc-sail-facts': (rng) => qxcTrio(rng, QXC_SAIL_FACTS),
+  'qxc-help-who': (rng) => qxcSet(rng, QXC_WHO, QXC_WHO_ROWS, 'Who is it?'), 'qxc-help-order': (rng) => qxcTold(rng, 'meal'), 'qxc-help-kind': (rng) => qxcSet(rng, QXC_KIND, QXC_KIND_ROWS, 'Which kind of help is it?'), 'qxc-help-forgot': (rng) => qxcSet(rng, QXC_PLANT, QXC_PLANT_ROWS, 'What did they forget?'), 'qxc-help-facts': (rng) => qxcTrio(rng, QXC_HELP_FACTS),
+  'qxc-rule-paper': (rng) => qxcSet(rng, QXC_PAPER, QXC_PAPER_ROWS, 'Which paper is it?'), 'qxc-rule-said': (rng) => qxcSet(rng, QXC_SAID, QXC_SAID_ROWS, 'Is the rule said out loud, or is it written down?'), 'qxc-rule-free': (rng) => qxcSet(rng, QXC_FREE, QXC_FREE_ROWS, 'Which freedom is it?'), 'qxc-rule-part': (rng) => qxcSet(rng, QXC_PART, QXC_PART_ROWS, 'Which part of the promise is it?'), 'qxc-rule-facts': (rng) => qxcTrio(rng, QXC_RULE_FACTS),
 });
 
 // Grade 1's people who came to a new land (pass QW, engineer XJ; Stories of Texas and America, group J). More scenes of the same kind (civic), drawn by QWJUI in src/ui.jsx:

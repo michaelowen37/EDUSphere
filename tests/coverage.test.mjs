@@ -855,6 +855,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'works it out and answers': ['3.3D building-fractions', '7.11A two-step-equations', '8.6B volume-of-cylinders', 'G.3A transformations', 'A.12D sequences', 'P.2B composite-functions', '127.672(d)(4)(B) counting-in-binary', '126.18(c)(5)(A) binary'],
     'makes it on the screen, loop by loop': ['126.1(c)(2) do-it-again', '126.2(c)(1)(C) steps-that-come-back', '126.2(c)(2) steps-that-come-back'],
     'is asked to identify or describe, and the verb found is not the learner\'s': ['117.208(c)(5)(B) judging-a-performance'],
+    'is asked to explain or describe, and practicing, sharing or following is what the Pilgrims and Massasoit did': ['K.4B the-pilgrims-sail', 'K.5B help-in-a-new-place'],
   };
   const TAUGHT_DOING = ['K.2C count-to-5', 'K.2C count-to-10', 'K.2C eleven-to-twenty', '2.9G telling-time', '2.9G quarter-hours', '6.10A one-step-equations', '6.8B area-of-triangles', 'Chem.9A balancing-equations', '4.11B topic-sentences', '2.12A tell-a-story-2', '3.11B paragraph-shape', '3.12B explain-how', '3.12C give-a-reason', '5.12A personal-narrative-5', '113.3(b)(6)(C) then-and-now', '3.4F times-tables', '3.4K sharing-equally', '3.4K equal-groups'];
   const lineOf = (id) => (L.getModule(id).sources || []).join(' '); const kept = Object.values(DONE_HERE).flat();

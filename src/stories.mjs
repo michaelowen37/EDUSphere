@@ -5210,28 +5210,28 @@ STORIES['inside-a-terrarium'] = {
     '[slowly, warmly] The drops get big and heavy, and they go down into the soil. It is like rain! The lid is on, so the water stays inside.',
   ],
 };
-// A lawn for the bluebird (who-eats-what, pass QW, writer WQ2): Clemens has the messy field mowed as a present for his bluebird, and the bird leaves; he sees that no grasshopper jumps in the short grass and works out the chain himself. Its facts are the lesson's: the grasshopper eats the grass, the bluebird eats the grasshopper and never the grass, and with no grass there are no grasshoppers and no lunch for the bluebird. Grandpa works the mower.
+// A rug for the bluebird (who-eats-what, pass QW, writer WQ2; told anew by WR in round four, since a bluebird hunts well over short grass and mowing would not send it away): Clemens and Grandpa cover the messy grass with an old bedsheet as a present for his bluebird, and the bird stays away; he lifts a corner, sees flat yellow grass and no grasshopper, and works out the chain himself. Its facts are the lesson's: the grasshopper eats the grass, the bluebird eats the grasshopper and never the grass, and with no grass there are no grasshoppers and no lunch for the bluebird.
 STORIES['who-eats-what'] = {
-  about: 'a boy who had the tall grass mowed as a present for a bluebird, and the bluebird that left',
-  more: [{ serial: 'S5576', after: 1, alt: 'A grandpa pushing a mower across the field of tall grass by the fence, the boy pointing' }, { serial: 'S5577', after: 2, alt: 'The boy putting a pile of cut grass on top of a fence post, the fence empty' }, { serial: 'S5578', after: 3, alt: 'The boy standing in the short grass and looking down at his shoes' }, { serial: 'S5579', after: 5, alt: 'The bluebird back on the fence above tall grass, a green grasshopper on a blade of grass, the boy and his grandpa smiling' }],
-  title: 'A lawn for the bluebird', art: 'S5575', cast: [],
+  about: 'a boy who covered the messy grass as a present for a bluebird, and the bluebird that stayed away',
+  more: [{ serial: 'S5576', after: 1, alt: 'A boy and his grandpa spreading a big blue bedsheet over the tall grass by the fence' }, { serial: 'S5577', after: 2, alt: 'The boy putting a pile of grass on top of a fence post, the fence empty, the blue sheet on the ground below' }, { serial: 'S5578', after: 3, alt: 'The boy lifting a corner of the blue sheet and looking at the flat yellow grass under it' }, { serial: 'S5579', after: 5, alt: 'The bluebird back on the fence above tall grass, a green grasshopper on a blade of grass, the boy and his grandpa smiling' }],
+  title: 'A rug for the bluebird', art: 'S5575', cast: [],
   alt: 'A bluebird on a wooden fence above tall grass, a boy watching it from a porch step',
   words: [
     'A bluebird sat on the fence behind Grandpa\'s house every morning, and Clemens loved it. He wanted to give it something nice.',
-    'The field under the fence was full of tall, messy grass. So Clemens asked Grandpa to mow it short and neat, like a lawn fit for a bird.',
-    'The next morning the fence was empty, and the morning after that. Clemens put a pile of cut grass on a post, and nobody came for it.',
-    'Clemens walked out into the short grass and looked down. Not one grasshopper jumped away from his shoes, and last week the field had been full of them.',
-    'The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, I mowed away its lunch!',
-    'So the mower stayed in the shed, and the grass grew tall and messy again. The grasshoppers came back first. One morning there was a flash of blue on the fence.',
+    'The grass under the fence was tall and messy. So Clemens and Grandpa spread an old blue bedsheet over it, with a stone on each corner. Now the yard looked as smooth as a rug.',
+    'All that week the fence stayed empty. Clemens pulled some grass by the gate and put a pile of it on a post, and nobody came for it.',
+    'Clemens lifted a corner of the sheet and looked under it. The grass lay flat and yellow. Not one grasshopper jumped away, and last week that grass had been hopping with them.',
+    'The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, we covered up its lunch!',
+    'So they rolled up the sheet, and the grass grew tall and messy again. The grasshoppers came back first. One morning there was a flash of blue on the fence.',
     'The bluebird never takes a bite of grass, but it needs the grass. No grass, no grasshoppers, and no lunch for the bluebird.',
   ],
   audio: [
     '[warmly] A bluebird sat on the fence behind Grandpa\'s house every morning, and Clemens loved it. He wanted to give it something nice.',
-    '[cheerful] The field under the fence was full of tall, messy grass. So Clemens asked Grandpa to mow it short and neat, like a lawn fit for a bird.',
-    '[sadly] The next morning the fence was empty, and the morning after that. Clemens put a pile of cut grass on a post, and nobody came for it.',
-    '[pause] [thoughtful] Clemens walked out into the short grass and looked down. Not one grasshopper jumped away from his shoes, and last week the field had been full of them.',
-    '[in a slow, careful voice] The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, I mowed away its lunch!',
-    '[calmly] So the mower stayed in the shed, and the grass grew tall and messy again. The grasshoppers came back first. [delighted] One morning there was a flash of blue on the fence.',
+    '[cheerful] The grass under the fence was tall and messy. So Clemens and Grandpa spread an old blue bedsheet over it, with a stone on each corner. Now the yard looked as smooth as a rug.',
+    '[sadly] All that week the fence stayed empty. Clemens pulled some grass by the gate and put a pile of it on a post, and nobody came for it.',
+    '[pause] [thoughtful] Clemens lifted a corner of the sheet and looked under it. The grass lay flat and yellow. Not one grasshopper jumped away, and last week that grass had been hopping with them.',
+    '[in a slow, careful voice] The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, we covered up its lunch!',
+    '[calmly] So they rolled up the sheet, and the grass grew tall and messy again. The grasshoppers came back first. [delighted] One morning there was a flash of blue on the fence.',
     '[slowly, warmly] The bluebird never takes a bite of grass, but it needs the grass. No grass, no grasshoppers, and no lunch for the bluebird.',
   ],
 };
@@ -16611,10 +16611,10 @@ STORIES['water-moves-the-land'] = {
   ],
 };
 // End of pass QW (writer WQ1), stories.
-// Shoes off in the fort (the-boston-tea-party, pass QW, writer WQ4): three big cousins vote on a rule for their blanket fort, shoes off; the youngest loves bare feet and still sits outside with her shoes on, until she finds that she minds not the rule but that nobody asked her; they vote again with four hands, and the same rule wins. Rocio is a one-off of this story.
+// Shoes off in the fort (the-boston-tea-party, pass QW, writer WQ4): three big cousins vote on a rule for their blanket fort, shoes off; the youngest loves bare feet and still sits outside with her shoes on, until she finds that she minds not the rule but that nobody asked her; her cousin says they should have asked, and the next question goes to her first (round four, writer WR: it ended on a second vote, as its neighbor The door full of rules ends on rules made again by everybody). Rocio is a one-off of this story.
 STORIES['the-boston-tea-party'] = {
   about: 'a blanket fort, a rule about shoes, and a girl who liked the rule and still would not come in',
-  more: [{ serial: 'S5691', after: 1, alt: 'The girl sitting on the floor outside the fort with both shoes on and her arms crossed' }, { serial: 'S5692', after: 2, alt: 'The cousin poking his head out between two blankets and holding out a big pillow' }, { serial: 'S5693', after: 4, alt: 'The girl looking down at her own two shoes, one finger on her chin' }, { serial: 'S5694', after: 6, alt: 'Four hands up in front of the fort, the small girl with bare feet and her two shoes beside her' }],
+  more: [{ serial: 'S5691', after: 1, alt: 'The girl sitting on the floor outside the fort with both shoes on and her arms crossed' }, { serial: 'S5692', after: 2, alt: 'The cousin poking his head out between two blankets and holding out a big pillow' }, { serial: 'S5693', after: 4, alt: 'The girl looking down at her own two shoes, one finger on her chin' }, { serial: 'S5694', after: 6, alt: 'The small girl with bare feet on the best pillow in the fort, her three big cousins all looking at her' }],
   title: 'Shoes off in the fort', art: 'S5690', cast: [],
   alt: 'A blanket fort in a front room, three big cousins inside it and a small girl standing in front',
   words: [
@@ -16623,8 +16623,8 @@ STORIES['the-boston-tea-party'] = {
     'Nacho poked his head out. But you like this rule, said Nacho, and we saved you the best pillow!',
     'It was a very good pillow. Rocio still felt as prickly as a cactus, and she could not say why.',
     'She looked down at her shoes for a long time. I do like the rule, said Rocio. But you three voted, and nobody asked me. I had no say!',
-    'The cousins looked at each other. Then we will vote again, said Nacho, with everybody this time.',
-    'Four hands went up for shoes off. Rocio\'s shoes came off first, and she got the best pillow after all.',
+    'The cousins looked at each other. We should have asked you, said Nacho. Next time, you get your say first.',
+    'Rocio\'s shoes were off before he finished, and she sank into the best pillow. Next time came very soon. Are snacks allowed in here? asked Nacho, and the big cousins all turned to Rocio.',
     'Long ago, the colonists had to pay a tax, but nobody asked them. They said that was not fair. Today, we talk about it, and we vote.',
   ],
   audio: [
@@ -16633,8 +16633,8 @@ STORIES['the-boston-tea-party'] = {
     '[calmly] Nacho poked his head out. [in a loud, sure voice] But you like this rule, said Nacho, and we saved you the best pillow!',
     '[gently] It was a very good pillow. Rocio still felt as prickly as a cactus, and she could not say why.',
     '[pause] [thoughtful] She looked down at her shoes for a long time. [in a small, firm voice] I do like the rule, said Rocio. But you three voted, and nobody asked me. I had no say!',
-    '[calmly] The cousins looked at each other. [in a loud, sure voice] Then we will vote again, said Nacho, with everybody this time.',
-    '[delighted] Four hands went up for shoes off. Rocio\'s shoes came off first, and she got the best pillow after all.',
+    '[calmly] The cousins looked at each other. [in a loud, sure voice] We should have asked you, said Nacho. Next time, you get your say first.',
+    '[delighted] Rocio\'s shoes were off before he finished, and she sank into the best pillow. [amused] Next time came very soon. [in a loud, sure voice] Are snacks allowed in here? asked Nacho, [amused] and the big cousins all turned to Rocio.',
     '[slowly, warmly] Long ago, the colonists had to pay a tax, but nobody asked them. They said that was not fair. Today, we talk about it, and we vote.',
   ],
 };

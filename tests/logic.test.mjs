@@ -47407,6 +47407,67 @@ for (const cfg of [
   ok('bkx: the line about goats shows goats (bare grass, as it stood, planted)', com.some((l) => /\bgoats\b/.test(l.say)) && goats(com) && !goats(com.map((l) => (/\bgoats\b/.test(l.say) ? { ...l, show: { kind: 'civic', show: 'plains.land' } } : l))));
 })(); }
 
+{ await (async () => {
+  // qxnt: grade 1 technology (pass QX, group N, tech-1). Each judge below works from tables written here, never from the app's own, and
+  // each is shown to catch a planted mistake. deal(g) is 300 seeds of one bank; every(g, judge) names the seeds a judge refuses.
+  const deal = (g) => Array.from({ length: 300 }, (_, i) => L.generateQuestion(g, i + 1));
+  const every = (g, judge) => deal(g).map((q, i) => (judge(q) ? null : `${g} ${i + 1}: ${q.story} ${q.prompt} ${q.answer}`)).filter(Boolean);
+  const C = L.getCourse('tech-1'); const ids = ['steps-that-come-back', 'a-town-before-and-after', 'ask-count-and-search', 'kind-when-you-type', 'make-it-and-save-it'];
+  const HELD = { 'steps-that-come-back': '126.2(c)(2)', 'a-town-before-and-after': '126.2(c)(4)', 'ask-count-and-search': '126.2(c)(5)(B)', 'kind-when-you-type': '126.2(c)(8)(C)', 'make-it-and-save-it': '126.2(c)(9)(C)', 'safe-online-k': '126.2(c)(8)(A)', 'tell-and-show': '126.2(c)(9)(B)', 'keys-and-saving': '126.2(c)(9)(D)', 'ask-plan-build': '126.2(c)(3)(B)' };
+  const cites = (id, code) => L.getModule(id).sources.join(' ').includes(code);
+  ok('qxnt: grade 1 technology has its five lessons, each with five kinds of question, and every lesson its plan names cites its code', C.grade === '1' && C.subject === 'Technology' && C.modules.map((m) => m.id).join() === ids.join() && C.modules.every((m) => m.generators.length === 5) && Object.entries(HELD).every(([id, c]) => cites(id, c)) && !cites('keys-and-saving', '126.2(c)(4)'));
+  // The jobs, worked by hand: the part that comes back, the step before it and the step after it. A row is read letter by letter.
+  const JOB = { pcs: ['l', 'b'], hew: ['g', 'k'], vm: ['r', 'x'] }; const letters = (t) => String(t).split('.')[1]; const shown = (q) => (q.visual || {}).show || '';
+  const rowOf = (q) => letters(shown(q)); const bodyOf = (row) => Object.keys(JOB).find((b) => row.includes(b + b)); const count = (row, x) => row.split(x).length - 1;
+  const partOk = (q) => letters(q.answer) === bodyOf(rowOf(q)) && q.choices.filter((c) => c !== q.answer).every((c) => letters(c) !== bodyOf(rowOf(q)));
+  const onceOk = (q) => count(rowOf(q), letters(q.answer)) === 1 && q.choices.filter((c) => c !== q.answer).every((c) => count(rowOf(q), letters(c)) > 1);
+  const bad1 = [...every('qxn-steps-part', partOk), ...every('qxn-steps-once', onceOk)]; const P1 = deal('qxn-steps-part')[0]; const O1 = deal('qxn-steps-once')[0];
+  ok('qxnt: the steps that come back are the ones a row repeats, and the step done one time is there one time (a wrong choice taken for the answer caught in each)', bad1.length === 0 && !partOk({ ...P1, answer: P1.choices.find((c) => c !== P1.answer) }) && !onceOk({ ...O1, answer: O1.choices.find((c) => c !== O1.answer) }), bad1.slice(0, 3).join(' | '));
+  // The robot is walked here one square at a time from the steps and the times its own story says; a thing's square is the one the picture gives it.
+  const WORD = { two: 2, three: 3, four: 4, five: 5, six: 6 }; const MOVE = { up: [0, 1], down: [0, -1], right: [1, 0] };
+  const stops = (story) => { const m = story.match(/^The loop says (\w+), (\w+), and it goes (\w+) times\.$/); let [x, y] = [0, 0]; for (let i = 0; i < WORD[m[3]]; i++) for (const s of [m[1], m[2]]) { x += MOVE[s][0]; y += MOVE[s][1]; } return [x, Math.abs(y)]; };
+  const walkOk = (q) => { const [, dirs, n, a, b, c] = shown(q).split('.'); const at = { [a]: Number(n), [b]: n - 1, [c]: Number(n) + 1 }; const [x, y] = stops(q.story); const say = { u: 'up', d: 'down', i: 'right' }; return x === y && at[q.answer.split('.')[1]] === x && x + 1 <= 4 && q.story.includes(`${say[dirs[0]]}, ${say[dirs[1]]},`); };
+  const bad2 = every('qxn-steps-walk', walkOk); const W1 = deal('qxn-steps-walk')[0];
+  ok('qxnt: the robot stops on the thing its loop reaches, walked square by square (a loop one time longer caught)', bad2.length === 0 && !walkOk({ ...W1, story: W1.story.replace(/two|three/, (w) => (w === 'two' ? 'three' : 'two')) }), bad2.slice(0, 3).join(' | '));
+  // How many times the loop must go is read from the story's own number, and set beside the dots its card shows.
+  const need = (q) => WORD[(q.story.toLowerCase().match(/\b(two|three|four|five|six)\b/) || [])[1]]; const DO = { 'Do it one more time': 1, 'Do it one time fewer': -1, 'Nothing, it is right': 0 };
+  const fixOk = (q) => Number(shown(q).split('.')[2]) + DO[q.answer] === need(q);
+  const orderOk = (q) => { const [a, l, z] = q.answer.split(',').map((x) => x.trim()); const [, body, n] = l.split('.'); const [first, last] = JOB[body] || []; return letters(a) === first && letters(z) === last && Number(n) === need(q); };
+  const bad3 = [...every('qxn-steps-fix', fixOk), ...every('qxn-steps-make', orderOk)]; const F1 = deal('qxn-steps-fix').find((q) => DO[q.answer] === 0);
+  ok('qxnt: a loop is mended to the number its story needs, and a built row starts, loops and ends as its job does (a right loop called short caught)', bad3.length === 0 && !fixOk({ ...F1, answer: 'Do it one more time' }), bad3.slice(0, 3).join(' | '));
+  // A town: which picture is the old day and which the new, what each new thing is for, and who each helps.
+  const OLD = ['farmold', 'shopold', 'deafold']; const before = (q) => /before|at first|met at/.test(q.prompt);
+  const townOk = (q) => OLD.includes(q.answer.split('.')[1]) === before(q) && { farm: /farm/, shop: /store|worker/, deaf: /deaf/ }[q.answer.split('.')[1].replace(/old|new/, '')].test(q.prompt);
+  const FOR = [[/lantern|radio/, 'wires'], [/price/, 'scan'], [/deaf/, 'typer'], [/cannot see/, 'beep'], [/wheelchair/, 'ramp'], [/wait|miss it/, 'clock']]; const needOk = (q) => FOR.filter(([re]) => re.test(q.story)).map(([, a]) => `desk:aid.${a}`).join() === q.answer;
+  const SENSE = [[/beeps|out loud|calls out|buzzes/, /see$/], [/shows the words|flashes|typed words|blinks/, /hear$/], [/ramp|door\.|lift|swing/, /wheelchair$/]]; const mostOk = (q) => SENSE.filter(([re]) => re.test(q.story)).length === 1 && SENSE.find(([re]) => re.test(q.story))[1].test(q.answer);
+  const bad4 = [...every('qxn-town-before', townOk), ...every('qxn-town-need', needOk), ...every('qxn-town-most', mostOk)]; const T1 = deal('qxn-town-before')[0]; const N1 = deal('qxn-town-need')[0];
+  ok('qxnt: before and after, the thing that helps and the person it helps are the ones a table written here gives (a picture from the other day and another thing caught)', bad4.length === 0 && !townOk({ ...T1, answer: T1.answer.replace(/old|new/, (w) => (w === 'old' ? 'new' : 'old')) }) && !needOk({ ...N1, answer: N1.choices.find((c) => c !== N1.answer) }), bad4.slice(0, 3).join(' | '));
+  // A search has the animal and the thing asked, both from the story; a chart's question is one its rows can answer when it names only favorites.
+  const askOk = (q) => { const [, n, v] = q.story.match(/do (\w+) (\w+)\?$/); return { 'Which words should he type?': `${n} ${v}`, 'Which word tells the search the animal?': n, 'Which word tells what he wants to know?': v }[q.prompt] === q.answer || (/leave out/.test(q.prompt) && /^(What|Where) do$/.test(q.answer)); };
+  const chartOk = (q) => { const rows = q.visual.rows.map((r) => r.icon); const can = (t) => /^(How many children like|Do more children like)/.test(t) && rows.some((r) => t.includes(r.replace('teddy', 'teddy'))); return /not answer/.test(q.prompt) ? !can(q.answer) && q.choices.filter((c) => c !== q.answer).every(can) : can(q.answer) && q.choices.filter((c) => c !== q.answer).every((c) => !can(c)); };
+  const MEANS = { mouse: { seeds: 'animal', click: 'computer' }, crane: { flies: 'bird', steel: 'building' }, trunk: { sprays: 'elephant', bags: 'car' }, nail: { hand: 'finger', boards: 'hammer' }, seal: { swims: 'ocean', letter: 'envelope' }, horn: { head: 'goat', music: 'band' } };
+  const addOk = (q) => { const w = q.story.match(/^He types (\w+),/)[1]; const k = Object.keys(MEANS[w]).find((x) => q.story.includes(x)); return MEANS[w][k] === q.answer; };
+  const bad5 = [...every('qxn-find-words', askOk), ...every('qxn-find-chart', chartOk), ...every('qxn-find-add', addOk)]; const A1 = deal('qxn-find-add')[0]; const H1 = deal('qxn-find-chart')[0];
+  ok('qxnt: search words, a chart\'s question and the word that tells two meanings apart are what a table written here gives (the other meaning and an unanswerable question caught)', bad5.length === 0 && !addOk({ ...A1, answer: A1.choices.find((c) => c !== A1.answer) }) && !chartOk({ ...H1, answer: H1.choices.find((c) => c !== H1.answer) }), bad5.slice(0, 3).join(' | '));
+  // One key mends the typed line: the key is pressed here on what she typed, and the line must come out as the story says it.
+  const said = (q) => q.story.match(/^She wants it to say, (.*)\. Look at/)[1]; const press = { shift: (t) => [t.charAt(0).toUpperCase() + t.slice(1)], space: (t) => [...t].map((_, i) => t.slice(0, i) + ' ' + t.slice(i)), back: (t) => [t.slice(0, -1)], 5: (t) => t.split(' ').map((_, i, a) => [...a.slice(0, i), '5', ...a.slice(i)].join(' ')) };
+  const mends = (q, c) => press[c.split('.')[1]](q.visual.text).some((t) => /^[A-Z]/.test(t) && t.replace('5', 'five').toLowerCase() === said(q).toLowerCase()); const keyOk = (q) => q.choices.every((c) => mends(q, c) === (c === q.answer));
+  const bad6 = every('qxn-make-key', keyOk); const K1 = deal('qxn-make-key')[0];
+  ok('qxnt: the key asked for mends the line and no other key on the screen does (another key caught)', bad6.length === 0 && !keyOk({ ...K1, answer: K1.choices.find((c) => c !== K1.answer) }), bad6.slice(0, 3).join(' | '));
+  // Kind when you type: cyberbullying is mean and comes again, a hurt is told to a grown-up, and no reason ever tells a child to write back to it.
+  const AGAIN = /every day|day after day|Each time|over and over/; const cyberOk = (q) => (q.answer === 'Cyberbullying') === AGAIN.test(q.story); const HURT = /mean things|mean picture|tell nobody/; const doOk = (q) => (q.answer === 'Show a grown-up') === HURT.test(q.story);
+  const bad7 = [...every('qxn-type-cyber', cyberOk), ...every('qxn-type-do', doOk)]; const Y1 = deal('qxn-type-do').find((q) => HURT.test(q.story));
+  ok('qxnt: cyberbullying is mean words that keep coming, and mean words go to a grown-up (writing back caught)', bad7.length === 0 && !doOk({ ...Y1, answer: 'Send a kind message' }), bad7.slice(0, 3).join(' | '));
+  // Every reason after a wrong tap in the course's 25 banks is 18 words or fewer with its name, and never says the answer's own words.
+  const long = []; for (const g of C.modules.flatMap((m) => m.generators)) for (const q of deal(g).slice(0, 120)) for (const [c, e] of Object.entries(q.whyNot || {})) { const t = `${e.name} ${e.why}`; if (t.split(/\s+/).length > 18 || /undefined|null/.test(t) || (!/^(desk:|Yes|No)/.test(q.answer) && !/^\S+$/.test(q.answer) && t.toLowerCase().includes(q.answer.toLowerCase()))) long.push(`${g}: ${c}: ${t}`); }
+  ok('qxnt: every reason after a wrong tap in grade 1 technology is short, whole and never says the answer', long.length === 0, [...new Set(long)].slice(0, 3).join(' | '));
+  // Walk It Again: a board's star is reached by a loop of two or three steps, never by one step done over, and the loop the demonstration taps gets there. The robot is walked here.
+  const go = (b, p) => { let [x, y] = b.start; for (let t = 0; t < b.times; t++) for (const s of p) { x += { U: 0, D: 0, L: -1, R: 1 }[s]; y += { U: -1, D: 1, L: 0, R: 0 }[s]; if (x < 0 || y < 0 || x > 4 || y > 4 || b.rocks.some(([a, c]) => a === x && c === y)) return false; } return x === b.goal[0] && y === b.goal[1]; };
+  const boardOk = (b) => !['U', 'D', 'L', 'R'].some((s) => go(b, [s])) && L.loopWay(b).length >= 2 && L.loopWay(b).length <= 3 && go(b, L.loopWay(b)) && b.times >= 2 && b.times <= 4;
+  const G = L.GAMES.find((g) => g.id === 'walk-tech-1');
+  ok('qxnt: every board of Walk It Again needs a loop of two or three steps, and the course opens it (a star straight ahead caught)', L.ROBOT_DECKS.again.length >= 8 && L.ROBOT_DECKS.again.every(boardOk) && !boardOk({ start: [0, 0], goal: [4, 0], rocks: [], times: 4 }) && G.young === true && G.minGrade === '1' && L.COURSE_GAMES['tech-1'].includes('walk-tech-1'), L.ROBOT_DECKS.again.map((b) => L.loopWay(b).join('')).join());
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

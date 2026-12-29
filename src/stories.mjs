@@ -21405,6 +21405,11 @@ export const COLOR_PAGES = {
   'instrument-families': ['D634', 'A music room with a trumpet, a trombone, a flute, a clarinet, a saxophone, a guitar, a violin, a harp and a drum on shelves and stands, and one child looking up at them, with a window and a rug full of patterns'],
   'songs-people-share': ['D635', 'Two children holding up their hands to make an arch and three friends walking under it in a line, beside a cherry tree full of blossoms, with a rope, a ball and a picnic blanket on the grass'],
   'listen-and-answer': ['D636', 'Children moving to music in a classroom, one stamping, one swaying with arms out and one in a wheelchair waving both arms, while a teacher plays a guitar on a chair, with paper stars hanging from the ceiling'],
+  'steps-that-come-back': ['D669', 'Two children at a long table packing six paper gift bags in a row, one putting a toy car in a bag and one tying a ribbon, with a bowl of toy cars, a roll of ribbon, balloons and a cat asleep under the table'],
+  'a-town-before-and-after': ['D670', 'A small farm in the evening with a barn, a farmhouse with a light bulb glowing over its porch, a tall wooden pole with wires, a horse at a fence, a windmill, sunflowers and a moon'],
+  'ask-count-and-search': ['D671', 'A child and a grandmother at a kitchen table looking at a tablet together, with a paper chart and two crayons beside it, a window with a bird on the sill, a fruit bowl and a potted plant'],
+  'kind-when-you-type': ['D672', 'A child sitting in a beanbag chair typing on a tablet with a big smile, a dog resting its chin on the chair, a heart shaped cushion, a shelf of books with blank covers and stars on the wallpaper'],
+  'make-it-and-save-it': ['D673', 'Two children at a desk making a page about a pet fish on a tablet, a round fish bowl with one fish beside them, a camera, a jar of pencils, a plant and a paper boat'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

@@ -2346,6 +2346,8 @@ export const GAMES = [
   { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true },
   { id: 'maze-small', kind: 'maze', title: 'Maze', cells: 6 },
   { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K' },
+  // Grade 1's loop (pass QX): the child writes three steps at most, and the robot does them again as many times as the board says.
+  { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1' },
   { id: 'pay-econ-k', kind: 'pay', title: 'Pay the Price', pay: 'coins', young: true, minGrade: 'K' },
   { id: 'share-philosophy-k', kind: 'share', title: 'Share the Cookies', share: 'plates', young: true, minGrade: 'K' },   // philosophy K to 2 (pass GL): equal shares is the rule
   { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K' },   // psychology K to 2 (pass GP): each thing belongs to one sense
@@ -2719,12 +2721,17 @@ const INTROS = {
     { say: 'Press the gold dot and drag it along the open paths, toward the star.', act: 'drag' },
     { say: 'The walls stop the dot, so look for a way through.', act: 'look' },
   ],
-  walk: (g) => [
+  walk: (g) => (g.walk === 'again' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! This game helps you write a loop, a few steps that a robot does again and again.`, act: 'look' },
+    { say: 'Look how many times the robot will do your steps. Tap the arrows to give it one loop, three steps at most.', act: 'taps', times: 3 },
+    { say: 'Then tap Go, and watch the robot do your loop again and again, all the way to the star.', act: 'tap', same: true },
+    { say: 'If it bumps or misses the star, tap a step to take it back, and try again.', act: 'look' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you give a robot steps to follow, the way a computer follows a program.`, act: 'look' },
     { say: 'Tap the arrows to give the robot its steps, one at a time.', act: 'taps', times: 8 },
     { say: 'Then tap Go, and watch the robot walk to the star.', act: 'tap', same: true },
     { say: 'If it bumps into a rock or the edge, tap a step to take it back, with every step after it, and try again.', act: 'look' },
-  ],
+  ]),
   pay: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you count out coins to pay just the right amount.`, act: 'look' },
     { say: 'Each thing shows its price in dots. A small coin fills one dot, and a big coin fills five. Tap coins into the tray until every dot is filled.', act: 'taps', times: 5 },
@@ -3118,7 +3125,7 @@ export function gameItems(game, round, n = 3) {
     case 'debug': return deckRun(ROBOT_DECKS[game.deck], 'debug');
     case 'build': return deckRun(BUILD_DECKS[game.deck], 'build');
     case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
-    case 'walk': return deckRun(ROBOT_DECKS.walk, 'walk');
+    case 'walk': return deckRun(ROBOT_DECKS[game.walk], 'walk');
     case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
     case 'spot': return game.spot === 'letters' ? null : deckRun(SPOT_SCENES, 'spot');
     case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
@@ -4625,6 +4632,14 @@ export function mythfactRounds(round) {
   const deal = [...mix(MYTHFACT_CARDS.filter((c) => c[1] === 'fact')).slice(0, 3), ...mix(MYTHFACT_CARDS.filter((c) => c[1] === 'myth')).slice(0, 3)];
   return mix(deal).map(([text, answer, why]) => ({ text, answer, why }));
 }
+// The steps of a loop laid out in full: the child's steps, done again as many times as the board says. A
+// board with no `times` is done once. loopWay finds the shortest loop that reaches a board's star, for the demonstration to tap.
+export function loopSteps(board, prog) { return Array.from({ length: board.times || 1 }, () => prog).flat(); }
+export function loopWay(board) {
+  let list = [[]];
+  for (let n = 1; n <= 3; n++) { list = list.flatMap((p) => ['U', 'R', 'D', 'L'].map((c) => [...p, c])); const hit = list.find((p) => { const r = runRobot(board, loopSteps(board, p), false); return !r.crash && r.home; }); if (hit) return hit; }
+  return [];
+}
 export const ROBOT_DECKS = {
   arrows: [
     { start: [1,1], goal: [0,4], rocks: [[2,1],[0,2],[2,2]], program: 'DDLU' },
@@ -4647,6 +4662,18 @@ export const ROBOT_DECKS = {
     { start: [0,2], goal: [0,0], rocks: [[0,1]] },
     { start: [4,4], goal: [2,3], rocks: [[3,4],[2,4]] },
     { start: [2,0], goal: [2,3], rocks: [[2,1],[1,2]] },
+  ],
+  // Walk It Again (pass QX, grade 1): each star is reached by a loop of two or three steps done `times` times, and by no single step
+  // done over and over; the rocks close the other orders of the same steps, so which step comes first matters too.
+  again: [
+    { start: [0,4], goal: [4,0], rocks: [[0,3]], times: 4 },
+    { start: [0,0], goal: [4,2], rocks: [[1,1]], times: 2 },
+    { start: [4,4], goal: [1,1], rocks: [[4,3]], times: 3 },
+    { start: [2,4], goal: [0,0], rocks: [[1,3]], times: 2 },
+    { start: [4,0], goal: [2,4], rocks: [[4,2],[3,0]], times: 2 },
+    { start: [0,0], goal: [3,3], rocks: [[1,0]], times: 3 },
+    { start: [4,3], goal: [0,1], rocks: [[2,3],[4,2]], times: 2 },
+    { start: [1,4], goal: [4,1], rocks: [[1,3]], times: 3 },
   ],
   turns: [
     { start: [2,3,0], goal: [4,1], rocks: [[1,2],[2,4],[4,0]], program: 'FRFFLL' },
@@ -32201,7 +32228,7 @@ function TECHK_MODULES() { return [
           { text: 'A touch screen can do both jobs. The tap goes in, and the picture comes out.', visual: { kind: 'coder', show: 'act.tap+act.show' } },
           'For any part, ask one question. Does something go in, or does something come out?'] },
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(8)(B) (identify basic computer hardware, including a variety of input and output devices, and software using accurate terminology) and CSTA K-12 CS Standards 1A-CS-02 in part (use appropriate terminology in identifying and describing the function of common physical components of computing systems (hardware); this lesson teaches the names of eight parts and what each one does, and leaves out the child describing them in words of their own).'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.2(c)(9)(B) in part (describe basic computer hardware, including a variety of input and output devices, and software using accurate terminology; this lesson teaches the names of eight parts and what each one does, and leaves out the child describing them), 126.1(c)(8)(B) (identify basic computer hardware, including a variety of input and output devices, and software using accurate terminology) and CSTA K-12 CS Standards 1A-CS-02 in part (use appropriate terminology in identifying and describing the function of common physical components of computing systems (hardware); this lesson teaches the names of eight parts and what each one does, and leaves out the child describing them in words of their own).'],
     generators: ['tk-part-kind', 'tk-part-which', 'tk-part-touch', 'tk-part-check', 'tk-part-ware'],
   },
   {
@@ -32320,7 +32347,7 @@ function TECHK_MODULES() { return [
       ],
       pictures: [{ serial: 'P380', step: 1, alt: 'A girl of about five with chin-length straight brown hair and light olive skin in a lavender sweater, standing beside a green couch and holding a dark tablet up to her grandfather, the grown-up who takes care of her, who sits on the couch right in front of her and leans down to look, a man with short gray hair and light olive skin in a rust-orange cardigan' }, { serial: 'P381', step: 14, alt: 'A boy of about five with short black hair and warm brown skin in a teal t-shirt, standing in a kitchen right in front of his mother and looking up at her with a worried face, his mother kneeling to his height with one hand on his shoulder and listening, a woman with long black hair and warm brown skin in a cream sweater, a tablet lying face down on the table behind him' }],
     },
-    sources: ['Aligned with Texas TEKS Health Education K.11 (identify situations when one should get help from a teacher, parent, or other trusted adult when made to feel bullied, uncomfortable, or unsafe in a digital or online environment), Technology Applications 126.1(c)(7)(A) in part (identify ways to keep a user account safe, including not sharing login information and logging off accounts and devices; this lesson teaches keeping a password secret and logging off an account, and leaves out logging off a device), 126.1(c)(7)(B) in part (identify and discuss what information is safe to share online such as hobbies and likes and dislikes and what information is unsafe such as identifying information; this lesson teaches what is safe to share and what is not, and leaves out the child\'s own discussing) and 126.1(c)(5) in part (identify and demonstrate responsible behavior within a digital environment; this lesson teaches asking first, keeping a password secret, logging off, being kind and telling a grown-up, and leaves out demonstrating it online), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-IC-18 in part (keep login information private, and log off of devices appropriately; this lesson teaches both, and leaves out logging off a device), 1A-NI-04 in part (explain what passwords are and why we use them, and use strong passwords to protect devices and information from unauthorized access; this lesson teaches what a password is and why it is kept secret, and leaves out using strong passwords) and 1A-IC-17 in part (work respectfully and responsibly with others online; this lesson teaches being kind to the person on the other side, and leaves out working with others online). The safety rules follow the National Center for Missing and Exploited Children\'s NetSmartz rules for young children.'],
+    sources: ['Aligned with Texas TEKS Health Education K.11 (identify situations when one should get help from a teacher, parent, or other trusted adult when made to feel bullied, uncomfortable, or unsafe in a digital or online environment), Technology Applications 126.2(c)(8)(A) in part (identify ways to keep a user account safe, including not sharing login information and logging off accounts and devices; this lesson teaches keeping a password secret and logging off an account, and leaves out logging off a device), 126.2(c)(8)(B) in part (identify and discuss what information is safe to share online such as hobbies and likes and dislikes and what information is unsafe such as identifying information; this lesson teaches what is safe to share and what is not, and leaves out the child\'s own discussing), 126.1(c)(7)(A) in part (identify ways to keep a user account safe, including not sharing login information and logging off accounts and devices; this lesson teaches keeping a password secret and logging off an account, and leaves out logging off a device), 126.1(c)(7)(B) in part (identify and discuss what information is safe to share online such as hobbies and likes and dislikes and what information is unsafe such as identifying information; this lesson teaches what is safe to share and what is not, and leaves out the child\'s own discussing) and 126.1(c)(5) in part (identify and demonstrate responsible behavior within a digital environment; this lesson teaches asking first, keeping a password secret, logging off, being kind and telling a grown-up, and leaves out demonstrating it online), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-IC-18 in part (keep login information private, and log off of devices appropriately; this lesson teaches both, and leaves out logging off a device), 1A-NI-04 in part (explain what passwords are and why we use them, and use strong passwords to protect devices and information from unauthorized access; this lesson teaches what a password is and why it is kept secret, and leaves out using strong passwords) and 1A-IC-17 in part (work respectfully and responsibly with others online; this lesson teaches being kind to the person on the other side, and leaves out working with others online). The safety rules follow the National Center for Missing and Exploited Children\'s NetSmartz rules for young children.'],
     generators: ['tk-private', 'tk-password', 'tk-safe-do', 'tk-safe-steps', 'tk-safe-yesno'],
   },
   {
@@ -32428,7 +32455,7 @@ function TECHK_MODULES() { return [
       ],
       pictures: [{ serial: 'P75', step: 1, alt: 'A keyboard seen from above with the space bar, backspace and enter keys standing out' }, { serial: 'P76', step: 9, alt: 'A child sitting up tall at a desk, feet flat, wrists straight, the screen an arm away' }],
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(8)(A) in part (use a variety of applications, devices, and online learning environments to engage with content; this lesson teaches what an app is and how one is opened, and leaves out using a variety of applications, devices and online places to learn), 126.1(c)(8)(C) in part (perform software application functions such as opening an application and modifying, printing, and saving digital artifacts using a variety of developmentally appropriate digital tools and resources; this lesson teaches what opening, modifying, saving and printing are, and when each is used, and leaves out performing them), 126.1(c)(8)(D) in part (practice ergonomically correct keyboarding techniques and developmentally appropriate hand and body positions; this lesson teaches sitting tall, feet flat, wrists straight, keys pressed lightly and eyes rested, and leaves out practicing them at a keyboard) and 126.1(c)(8)(E) in part (identify, locate, and practice using keys on the keyboard, including letters, numbers, and special keys such as space bar and backspace; this lesson teaches the letter and number keys, the space bar, backspace, enter and shift, where each one sits and what it does, and leaves out practicing using them on a keyboard), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-CS-01 in part (select and operate appropriate software to perform a variety of tasks, and recognize that users have different needs and preferences for the technology they use; this lesson teaches opening an app and choosing whether to change, save or print, and leaves out selecting and operating software, and that users have different needs and preferences). The advice on sitting and on resting your eyes follows the American Academy of Pediatrics\' healthychildren.org.'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.2(c)(9)(D) in part (practice ergonomically correct keyboarding techniques and developmentally appropriate hand and body positions; this lesson teaches how to sit and how to press the keys, and leaves out the practice at a real keyboard), 126.1(c)(8)(A) in part (use a variety of applications, devices, and online learning environments to engage with content; this lesson teaches what an app is and how one is opened, and leaves out using a variety of applications, devices and online places to learn), 126.1(c)(8)(C) in part (perform software application functions such as opening an application and modifying, printing, and saving digital artifacts using a variety of developmentally appropriate digital tools and resources; this lesson teaches what opening, modifying, saving and printing are, and when each is used, and leaves out performing them), 126.1(c)(8)(D) in part (practice ergonomically correct keyboarding techniques and developmentally appropriate hand and body positions; this lesson teaches sitting tall, feet flat, wrists straight, keys pressed lightly and eyes rested, and leaves out practicing them at a keyboard) and 126.1(c)(8)(E) in part (identify, locate, and practice using keys on the keyboard, including letters, numbers, and special keys such as space bar and backspace; this lesson teaches the letter and number keys, the space bar, backspace, enter and shift, where each one sits and what it does, and leaves out practicing using them on a keyboard), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-CS-01 in part (select and operate appropriate software to perform a variety of tasks, and recognize that users have different needs and preferences for the technology they use; this lesson teaches opening an app and choosing whether to change, save or print, and leaves out selecting and operating software, and that users have different needs and preferences). The advice on sitting and on resting your eyes follows the American Academy of Pediatrics\' healthychildren.org.'],
     generators: ['tk-keys', 'tk-key-lit', 'tk-open-save', 'tk-sit-tall', 'tk-keys-yesno'],
   },
   {
@@ -32465,7 +32492,7 @@ function TECHK_MODULES() { return [
       ],
       pictures: [{ serial: 'P77', step: 2, alt: 'Children around a table calling out ideas while a teacher writes them on a chart, a water bowl in the middle' }, { serial: 'P78', step: 5, alt: 'A story board of four boxes drawn in crayon, a bowl, a box, tape and a hamster drinking' }],
     },
-    sources: ['Aligned with Texas TEKS Technology Applications 126.1(c)(3)(A) in part (practice personal skills, including following directions, needed to successfully implement design processes; this lesson teaches listening to all the steps, doing them in order and asking when you are not sure, and has the child follow directions for a tower of blocks, and leaves out practicing the other personal skills a design needs) and 126.1(c)(3)(B) in part (use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance; this lesson teaches the design process, ask, brainstorm, draw the plan, build, test and improve, on a bowl that tips, and leaves out using it on a problem of one\'s own), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-AP-12 in part (develop plans that describe a program\'s sequence of events, goals, and expected outcomes; this lesson teaches a plan drawn in boxes for a thing to build, and leaves out planning a program) and 1A-AP-14 in part (debug (identify and fix) errors in an algorithm or program that includes sequences and simple loops; this lesson teaches finding what went wrong in a test and changing it, and leaves out errors in an algorithm or a program).'],
+    sources: ['Aligned with Texas TEKS Technology Applications 126.2(c)(3)(A) in part (practice personal skills and behaviors, including following directions and mental agility, needed to implement a design process successfully; this lesson teaches following directions, and leaves out mental agility, which grade 1\'s Make it and save it teaches), 126.2(c)(3)(B) in part (use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance; this lesson teaches the design process on a bowl that tips, and leaves out using it on a problem of one\'s own), 126.1(c)(3)(A) in part (practice personal skills, including following directions, needed to successfully implement design processes; this lesson teaches listening to all the steps, doing them in order and asking when you are not sure, and has the child follow directions for a tower of blocks, and leaves out practicing the other personal skills a design needs) and 126.1(c)(3)(B) in part (use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance; this lesson teaches the design process, ask, brainstorm, draw the plan, build, test and improve, on a bowl that tips, and leaves out using it on a problem of one\'s own), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-AP-12 in part (develop plans that describe a program\'s sequence of events, goals, and expected outcomes; this lesson teaches a plan drawn in boxes for a thing to build, and leaves out planning a program) and 1A-AP-14 in part (debug (identify and fix) errors in an algorithm or program that includes sequences and simple loops; this lesson teaches finding what went wrong in a test and changing it, and leaves out errors in an algorithm or a program).'],
     generators: ['tk-design', 'tk-fix-plan', 'tk-idea-or-test', 'tk-directions', 'tk-design-yesno'],
   },
 ]; }
@@ -83922,7 +83949,7 @@ function qxnFile(rng) { const r = pick(rng, QXN_FILES); const form = pick(rng, [
   const foils = qst2Some(rng, QXN_FILES.filter((x) => x !== r), form === 'name' ? 1 : 2); const wrong = foils.map((x) => [x[0], 'That name', `is for ${x[1]}.`]); if (form === 'name') wrong.push([pick(rng, QXN_BAD), 'That name', 'does not tell what is inside, so it would be hard to find.']);
   return qst2Ask(rng, { story: form === 'name' ? `She made ${r[1]}, and she wants to save it.` : `She looks in her folder for ${r[1]}.`, prompt: form === 'name' ? 'Which name is best?' : 'Which one should she open?', show: 'file.folder', answer: r[0], about: `qxn file ${r[0]}`, explain: 'The name tells what is inside.', wrong }); }
 // One line typed with one mistake, made fresh: a small first letter, two words stuck together, one letter too many, or a number left out.
-const QXN_LINES = ['The fish is wet', 'We fed the fish', 'His fin is red', 'The tank is full', 'Fish can not run']; const QXN_COUNT = ['We have 5 fish', 'He is 5 days old', 'I fed 5 fish'];
+const QXN_LINES = ['The fish is wet', 'We fed the fish', 'His fin is red', 'The tank is big', 'Fish do not run']; const QXN_COUNT = ['We have 5 fish', 'He is 5 days old', 'I fed 5 fish'];
 const QXN_KEY_GOOD = { shift: 'The first letter is small. Hold shift, and it will be big.', space: 'Two words are stuck together. The space bar pulls them apart.', back: 'One letter is there two times. Backspace takes one away.', 5: 'The number is missing. A number key puts it in.' }; const QXN_KEY_BAD = { shift: 'makes a big letter, and her big letter is right.', space: 'makes a space, and her words are apart.', back: 'takes a letter away, and she has no extra letter.', 5: 'makes a number, and this line needs no number.' };
 export function qxnTyped(rng) { const k = pick(rng, ['shift', 'space', 'back', '5']); const want = pick(rng, k === '5' ? QXN_COUNT : QXN_LINES); const ws = want.split(' '); const i = randInt(rng, 0, ws.length - 2);
   const got = k === 'shift' ? want.charAt(0).toLowerCase() + want.slice(1) : k === 'space' ? [...ws.slice(0, i), ws[i] + ws[i + 1], ...ws.slice(i + 2)].join(' ') : k === 'back' ? want + want.slice(-1) : want.replace('5 ', ''); return { k, want, got }; }
@@ -104055,6 +104082,7 @@ export const COURSE_GAMES = {
   'music-4': ['pairs-music'],
   'health-k': ['dots-rocket'],
   'tech-k': ['walk-tech-k'],
+  'tech-1': ['walk-tech-1'],   // pass QX: the course's first lesson as a game, a loop of two or three steps
   'econ-k': ['pay-econ-k'],
   'philosophy-k': ['share-philosophy-k'],
   'psychology-k': ['sense-psychology-k'],

@@ -18513,13 +18513,15 @@ function BalanceGame({ game, round, onScore = null, demo = false }) {
 // changed; every robot home in the round is the score. The lesson's idea is the rule of the game: the robot does exactly
 // the steps it is told, in order, and nothing more. Drawn with B on the paper board, like every game.
 function WalkGame({ game, round, onScore = null, demo = false }) {
-  const deck = ROBOT_DECKS.walk || [];
+  const deck = ROBOT_DECKS[game.walk] || [];
   const cmds = ['U', 'L', 'D', 'R']; const glyph = { U: '↑', R: '→', D: '↓', L: '←' }; const word = { U: 'up', R: 'right', D: 'down', L: 'left' };
   const [k, setK] = useState(0); const [prog, setProg] = useState([]); const [shown, setShown] = useState(-1); const [ticks, setTicks] = useState(0); const [done, setDone] = useState(false);
   const p = deck.length ? deck[dealIndex('walk', round, k, deck.length)] : null;   // dealt by logic's one rule (pass MP)
   useEffect(() => { setK(0); setDone(false); setTicks(0); }, [round]);
   useEffect(() => { setProg([]); setShown(-1); }, [p]);
-  const res = useMemo(() => (p ? runRobot(p, prog, false) : null), [p, prog]);
+  // Walk It Again (pass QX, grade 1): the board says how many times the robot does the child's steps, and three steps are the most.
+  const times = (p && p.times) || 1;
+  const res = useMemo(() => (p ? runRobot(p, loopSteps(p, prog), false) : null), [p, prog]);
   const total = res ? res.steps.length : 0;
   const finished = shown >= 0 && shown >= total;
   const home = finished && res && !res.crash && res.home;
@@ -18527,7 +18529,7 @@ function WalkGame({ game, round, onScore = null, demo = false }) {
   useEffect(() => { if (done && onScore) onScore(ticks, 'low'); }, [done]);   // every robot home: a lower time is a new best
   useEffect(() => { if (shown < 0 || shown >= total) return undefined; const t = setTimeout(() => setShown((n) => n + 1), 420); return () => clearTimeout(t); }, [shown, total]);
   if (!p || !res) return null;
-  const sets = Math.min(4, deck.length); const running = shown >= 0 && shown < total; const MAX = 8;
+  const sets = Math.min(4, deck.length); const running = shown >= 0 && shown < total; const MAX = times > 1 ? 3 : 8;
   // Adding or removing a step forgets the last run, so the robot goes back to its start until Go is tapped again.
   const add = (c) => { if (running || home || prog.length >= MAX) return; setProg([...prog, c]); setShown(-1); };
   const back = (i) => { if (running || home) return; setProg(prog.slice(0, i)); setShown(-1); };
@@ -18537,11 +18539,12 @@ function WalkGame({ game, round, onScore = null, demo = false }) {
   const cell = 44; const pad = 6; const px = (v) => pad + v * cell + cell / 2;
   const said = home ? 'Home! The robot reached the star.'
     : finished && res.crash ? (res.crash === 'rock' ? 'Bump! A rock. Tap the last arrow to take it back.' : 'Bump! The edge. Tap the last arrow to take it back.')
-    : finished ? 'Not there yet. Add another step.'
-    : running ? `Step ${Math.max(1, shown)} of ${prog.length}`
+    : finished ? (times > 1 ? 'Not at the star. Change a step and try again.' : 'Not there yet. Add another step.')
+    : running ? (times > 1 ? `Time ${Math.floor((Math.max(1, shown) - 1) / prog.length) + 1} of ${times}` : `Step ${Math.max(1, shown)} of ${prog.length}`)
+    : times > 1 && !prog.length ? 'Tap the arrows to write one loop.'
     : prog.length ? 'Tap Go to watch the robot walk.' : 'Tap an arrow to give the robot its first step.';
   // A demonstration gives the robot the shortest way to the star around the rocks (pass MP), one arrow at a time, then taps Go.
-  const demoWay = (() => { if (!demo || !p || home) return null; const rock = (x, y) => p.rocks.some(([a, b]) => a === x && b === y); const key = (x, y) => `${x},${y}`; const prev = { [key(p.start[0], p.start[1])]: null }; const queue = [[p.start[0], p.start[1]]];
+  const demoWay = (() => { if (!demo || !p || home) return null; if (times > 1) return loopWay(p); const rock = (x, y) => p.rocks.some(([a, b]) => a === x && b === y); const key = (x, y) => `${x},${y}`; const prev = { [key(p.start[0], p.start[1])]: null }; const queue = [[p.start[0], p.start[1]]];
     while (queue.length) { const [x, y] = queue.shift(); if (x === p.goal[0] && y === p.goal[1]) break; for (const [c, dx, dy] of [['U', 0, -1], ['R', 1, 0], ['D', 0, 1], ['L', -1, 0]]) { const nx = x + dx; const ny = y + dy; if (nx < 0 || ny < 0 || nx > 4 || ny > 4 || rock(nx, ny) || key(nx, ny) in prev) continue; prev[key(nx, ny)] = [x, y, c]; queue.push([nx, ny]); } }
     const way = []; for (let at = prev[key(p.goal[0], p.goal[1])]; at; at = prev[key(at[0], at[1])]) way.unshift(at[2]); return way; })();
   const demoNext = demoWay && prog.length < demoWay.length && prog.every((c, i) => c === demoWay[i]) ? demoWay[prog.length] : null;
@@ -18564,8 +18567,9 @@ function WalkGame({ game, round, onScore = null, demo = false }) {
           </svg>
           <p style={{ margin: '8px 0 8px', fontSize: 15, color: B.ink, minHeight: 22 }}>{said}</p>
           {/* The steps so far, in order; a tap takes a step back with everything after it. */}
+          {times > 1 && <p data-walk-times={times} style={{ margin: '0 0 6px', fontSize: 16, fontWeight: 700, color: B.ink }}>The robot does your steps {times} times.</p>}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', marginBottom: 10, minHeight: 50 }}>
-            {prog.map((c, i) => { const now = running && i === shown - 1; return (
+            {prog.map((c, i) => { const now = running && shown > 0 && i === (shown - 1) % prog.length; return (
               <button key={i} type="button" onClick={() => back(i)} aria-label={`Step ${i + 1}: ${word[c]}, tap to take it back`} className="edu-press" style={{ fontFamily: FONT, minWidth: 44, padding: '4px 8px', borderRadius: 10, border: `2px solid ${now ? B.green : B.line}`, background: now ? B.greenSoft : '#fff', color: B.ink, cursor: running || home ? 'default' : 'pointer', display: 'inline-flex', flexDirection: 'column', alignItems: 'center' }}>
                 <span style={{ fontSize: 11, color: B.muted }}>{i + 1}</span><span style={{ fontSize: 22, fontWeight: 700 }}>{glyph[c]}</span>
               </button>); })}
@@ -20852,6 +20856,7 @@ function gameInstructionsAll(game) {
   if (game.kind === 'pattern') return 'A row of pieces repeats in a form, AB, ABA or abac, and then cuts off. Tap the piece that comes next from the three below; the right one fills the row and a wrong one gets a red-brown edge. Five rounds, and the clock counts up.';
   if (game.kind === 'shape') return 'Six bars of loudness sit over a line of markings from the score: piano, crescendo, forte, decrescendo. Tap the arrows to raise or lower each bar until the line follows the markings, soft bars low, loud bars high, a crescendo climbing and a decrescendo falling, then check it. Four lines, and the clock counts up.';
   if (game.kind === 'chord') return 'Twelve keys from C to B and a chord named above them. Tap the three keys that make it: a major triad climbs four half steps and then three, a minor triad three and then four. A key that belongs lights up; one that does not gets a red-brown edge. Five chords, and the clock counts up.';
+  if (game.kind === 'walk' && game.walk === 'again') return 'The robot does your steps again and again, as many times as the board says. Tap the arrows to write one loop, three steps at most, then tap Go. If it bumps or misses the star, tap a step to take it back, and try again. Four robots, and the clock counts up.';
   if (game.kind === 'walk') return 'Tap the arrows to give the robot its steps, one at a time, then tap Go and watch it follow them to the star. A bump into a rock or the edge stops it; tap a step to take it back, with every step after it, and try again. Four robots, and the clock counts up.';
   if (game.kind === 'evidence') return 'Read the short passage and the question above it. Tap the one sentence that answers the question: that sentence is your evidence. The reason shows under the passage, and the clock rests while you read it. Four passages, and the clock counts up.';
   if (game.kind === 'ptable') return 'A question names an element by its name, its number of protons, its place (group and period) or its family. Tap it on the table. Groups run down the columns and periods across the rows, and the small number on each element is its atomic number, the number of protons. Eight questions, and the clock rests while each answer shows.';

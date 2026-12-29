@@ -46,10 +46,17 @@
 //   node tools/rules-block.mjs --lines 4419-4480                      keep the check parts that touch those lines
 //   node tools/rules-block.mjs --part 61 --part 62                    keep parts by their --list number (also --part 61,62)
 //   node tools/rules-block.mjs --section 11b                          keep every check part under a "// ---- 11b." section heading
+//   node tools/rules-block.mjs --groups 3                             the whole test in three groups, side by side (below); --group 2/3 runs one
 //   node tools/rules-block.mjs --selftest                             prove the tool works (light, no browser, never the whole test)
 // A pattern matches a part's whole text, its leading comment included: a bank id (p3-next-guess), a module id (what-happens-next), a
 // constant's name (NP_C4_WHICH) or words from the comment ("scored blind"). A pattern of the form re:<expression> is a regular
 // expression. Patterns, --lines, --part and --section add to one another. A run that keeps no check part stops with exit code 2.
+// The whole test in groups (pass QW, engineer TLA, the flow review's third item; Claude's design). In plain terms: the test takes over an hour whole and
+// keeps one core busy, so the join of a pass's branches was read by people before the test had read it. --groups N deals every check part to
+// one of N groups, runs the groups side by side and adds their counts up. A part that reads what another part fills goes in that part's group, so
+// no group prints a NOTE; and before anything runs the groups are counted against the test: every check part in one group and in no other, or
+// nothing runs. The groups are evened out by --times <the log of an earlier --groups run>, else by the length of their text. Its last line is
+// the whole test's own: the same count of checks. About 1.1 GB for each group, so run it while no reader is working (give it --max-old-space-size).
 // What it prints: a line saying how many parts and declarations the copy keeps, any NOTE lines, then the copy's own "N passed, M failed"
 // line and every FAIL line it printed, and "exit code N (seconds)". Its own exit code is the copy's (0 pass, 1 a failure), or 2 for a
 // bad request, or 3 when the copy passed but a NOTE was printed (see below). --selftest prints PASS or FAIL lines and a "N passed, M failed" line of its own.
@@ -139,6 +146,28 @@ export function chooseKept(read, sel) {
   return { kept, selected, notes };
 }
 
+// The whole test dealt into n groups (the header's paragraph): the check parts, and the declarations that run checks of their own, each in one
+// group. Parts that share what one of them fills are joined first; then the heaviest set goes to the lightest group, in turn.
+export function groupsOf(read, n, weigh = (p) => p.text.length) {
+  // The function every check calls, ok, counts checks but is none of its own, so it is in every group.
+  const items = read.parts.filter((p) => p.checks && (p.role === 'part' || (p.role === 'declaration' && !(p.names || []).includes("ok")))); const setup = read.parts.filter((p) => p.role === 'import' || p.role === 'summary' || (p.role === 'part' && !p.checks));
+  const byName = new Map(); for (const d of read.parts) if (d.role === 'declaration') for (const x of d.names) byName.set(x, [...(byName.get(x) || []), d]);
+  const closure = (first) => { const kept = new Set(first); const todo = [...first]; while (todo.length) { const p = todo.pop(); for (const x of p.uses) for (const d of byName.get(x) || []) if (!kept.has(d)) { kept.add(d); todo.push(d); } } return kept; };
+  const up = new Map(items.map((p) => [p, p])); const root = (p) => { while (up.get(p) !== p) p = up.get(p); return p; }; const join = (a, b) => up.set(root(a), root(b));
+  const writers = new Map(); for (const p of items) if (p.role === 'part') for (const x of p.writes) if (byName.has(x)) writers.set(x, [...(writers.get(x) || []), p]);
+  const reads = (kept) => new Set([...kept].flatMap((k) => [...k.uses]));
+  for (const p of items) { const kept = closure([p]); for (const d of kept) if (d !== p && up.has(d)) join(p, d); for (const x of reads(kept)) for (const w of writers.get(x) || []) if (w !== p) join(p, w); }
+  // What a setup part reads and a check part fills would be read empty in every other group, so the parts that fill it go together.
+  const shared = [...reads(closure(setup))].flatMap((x) => writers.get(x) || []); for (const p of shared) join(p, shared[0]);
+  const sets = new Map(); for (const p of items) { const k = root(p); if (!sets.has(k)) sets.set(k, []); sets.get(k).push(p); }
+  const groups = Array.from({ length: n }, () => ({ parts: [], weight: 0 }));
+  for (const set of [...sets.values()].map((parts) => ({ parts, weight: parts.reduce((a, p) => a + weigh(p), 0) })).sort((a, b) => b.weight - a.weight)) { const g = groups.reduce((a, b) => (b.weight < a.weight ? b : a)); g.parts.push(...set.parts); g.weight += set.weight; }
+  // Every item in one group and in no other: what is wrong, in words, or nothing.
+  const dealt = groups.flatMap((g) => g.parts); const faults = []; if (new Set(dealt).size !== dealt.length) faults.push('a part is in two groups'); if (items.some((p) => !dealt.includes(p))) faults.push('a part is in no group');
+  for (const g of groups) { g.kept = closure([...setup, ...g.parts]); const stray = items.filter((p) => g.kept.has(p) && !g.parts.includes(p)); if (stray.length) faults.push(`lines ${stray.map((p) => p.first).join(', ')} run in a second group too`); }
+  return { groups, items, faults };
+}
+
 // Builds the copy's text: kept statements on their own lines, dropped ones as blank lines; relative imports and import.meta.url made absolute.
 export function buildCopy(read, kept, realFile) {
   const url = pathToFileURL(realFile).href; const dir = url.slice(0, url.lastIndexOf('/') + 1);
@@ -183,20 +212,38 @@ export function runCopy(text) {
 
 // Reads the command line into a selection (patterns, line ranges, part numbers, section ids).
 function parseArgs(argv) {
-  const sel = { patterns: [], lines: [], parts: [], sections: [] }; let file = 'tests/logic.test.mjs'; let list = false; let selftest = false; let allowNote = false; let bad = null;
+  const sel = { patterns: [], lines: [], parts: [], sections: [] }; let file = 'tests/logic.test.mjs'; let list = false; let selftest = false; let allowNote = false; let bad = null; let groups = 0; let group = 0; let times = '';
   for (let i = 0; i < argv.length; i++) { const a = argv[i];
     if (a === '--list') list = true; else if (a === '--allow-note') allowNote = true; else if (a === '--selftest') selftest = true; else if (a === '--file') file = argv[++i];
     else if (a === '--lines') { const m = /^(\d+)-(\d+)$/.exec(argv[++i] || ''); if (m) sel.lines.push([+m[1], +m[2]]); else bad = '--lines wants A-B'; }
     else if (a === '--part') { for (const x of String(argv[++i] || '').split(',')) { if (/^\d+$/.test(x)) sel.parts.push(+x); else bad = '--part wants numbers'; } }
+    else if (a === '--groups' && /^[2-9]$/.test(argv[i + 1] || '')) groups = +argv[++i]; else if (a === '--group' && /^[1-9]\/[2-9]$/.test(argv[i + 1] || '')) { [group, groups] = argv[++i].split('/').map(Number); if (group > groups) bad = '--group wants K/N'; } else if (a === '--times') times = argv[++i] || '';
     else if (a === '--section') sel.sections.push(String(argv[++i] || '')); else if (a.startsWith('--')) bad = 'unknown flag ' + a; else sel.patterns.push(a); }
-  return { sel, file, list, selftest, allowNote, bad };
+  return { sel, file, list, selftest, allowNote, bad, groups, group, times };
+}
+
+// The whole test in groups: one line for each group as it ends, every FAIL line, then the counts added up as the test's own summary line. Each group's
+// line names its parts by their numbers, so a later run given this log (--times) shares each group's seconds out among its parts.
+async function runGroups(real, n, only, times) {
+  const read = readParts(readFileSync(real, 'utf8')); const id = (p) => (p.number ? String(p.number) : `line${p.first}`); const known = new Map();
+  if (times) for (const m of readFileSync(times, 'utf8').matchAll(/^group \d+ of \d+: .* in ([\d.]+) seconds: parts (.+)$/gm)) { const ids = m[2].split(' '); const own = read.parts.filter((p) => ids.includes(id(p))); const all = own.reduce((a, p) => a + p.text.length, 0) || 1; for (const p of own) known.set(p, (Number(m[1]) * p.text.length) / all); }
+  const mean = known.size ? [...known].reduce((a, [p, s]) => a + s / p.text.length, 0) / known.size : 1;
+  const { groups, items, faults } = groupsOf(read, n, (p) => known.get(p) ?? p.text.length * mean);
+  if (faults.length) { console.log(`the groups do not add up to the test, so nothing runs: ${faults.join('; ')}`); return 2; }
+  console.log(`rules-block: ${items.length} check parts dealt into ${n} groups (${groups.map((g) => g.parts.length).join(', ')}), every one in one group${only ? `; group ${only} runs` : ', all at once'}`);
+  let pass = 0; let fail = 0; let stopped = 0;
+  await Promise.all(groups.map(async (g, k) => { if (only && only !== k + 1) return; const r = await runCopy(buildCopy(read, g.kept, real)); const c = /^(\d+) passed, (\d+) failed$/.exec(r.summary || ''); if (c) { pass += +c[1]; fail += +c[2]; } else stopped += 1;
+    for (const f of r.fails) console.log(f); if (!c) console.log(`group ${k + 1} stopped early, exit code ${r.code}: ${r.err.split('\n').slice(-8).join(' | ')}`);
+    console.log(`group ${k + 1} of ${n}: ${r.summary || 'no summary'} in ${r.seconds} seconds: parts ${g.parts.map(id).join(' ')}`); }));
+  console.log(`${pass} passed, ${fail + stopped} failed`); return fail || stopped ? 1 : 0;
 }
 
 // The command: list, or keep and run.
 async function main(argv) {
-  const { sel, file, list, selftest, allowNote, bad } = parseArgs(argv);
+  const { sel, file, list, selftest, allowNote, bad, groups, group, times } = parseArgs(argv);
   if (selftest) return selfTest();
   const real = resolve(ROOT, file);
+  if (!bad && groups) return runGroups(real, groups, group, times);
   if (bad || (!list && !sel.patterns.length && !sel.lines.length && !sel.parts.length && !sel.sections.length)) { console.log((bad ? bad + '\n' : '') + 'usage: node tools/rules-block.mjs --list | <pattern ...> | --lines A-B | --part N | --section ID [--allow-note] | --selftest'); return 2; }
   const read = readParts(readFileSync(real, 'utf8'));
   if (list) { console.log(listParts(read).join('\n')); const n = read.parts.filter((p) => p.role === 'part').length; console.log(`${n} parts (${read.parts.filter((p) => p.kind === 'block').length} blocks, ${read.parts.filter((p) => p.kind === 'loop').length} loops, ${read.parts.filter((p) => p.kind === 'check').length} lone checks, ${read.parts.filter((p) => p.kind === 'setup').length} setup parts always kept), ${read.parts.filter((p) => p.role === 'declaration').length} declarations`); return 0; }
@@ -253,6 +300,18 @@ async function selfTest() {
   const plainNow = plainBlocks(read); const plantRead = readParts(src + "\n{ const planted = [1]; ok('a planted plain block', planted.length === 1); }\n");
   ok(`every top-level block of the rules test runs in an async function of its own (${read.parts.filter((x) => x.kind === 'block').length} blocks, ${plainNow.length} plain${plainNow.length ? ': lines ' + plainNow.slice(0, 5).join(', ') : ''}), and a plain block planted is named`,
     read.parts.some((x) => x.kind === 'block') && plainNow.length === 0 && plainBlocks(plantRead).length === 1, { plainNow });
+  // 3a2. The whole test in groups (pass QW). The real test's parts are dealt into three, each once, and no group reads a table a part of another
+  // group fills. A made test of six parts, two of which fill and read one table, gives the whole's own count in two groups; and a tool that leaves
+  // a part out of its deal, planted, runs nothing.
+  const deal = groupsOf(read, 3); const share = deal.groups.map((g) => g.parts.length); const numbers = (g) => g.parts.filter((x) => x.role === 'part').map((x) => x.number); const cross = deal.groups.map((g) => chooseKept(read, { parts: numbers(g) }).notes.length);
+  const checkParts = read.parts.filter((x) => x.role === 'part' && x.checks).length;
+  ok(`the whole rules test in three groups: every one of its ${checkParts} check parts in one group and no other (${share.join(', ')}, with ${deal.items.length - checkParts} declarations that check), and no group reads what another fills`, deal.faults.length === 0 && new Set(deal.groups.flatMap(numbers)).size === checkParts && share.reduce((a, b) => a + b, 0) === deal.items.length && share.every((x) => x > 0) && cross.every((x) => x === 0), { faults: deal.faults, share, cross });
+  { const at2 = mkdtempSync(join(tmpdir(), 'rules-groups-')); const six = join(at2, 'six.test.mjs'); const me = fileURLToPath(import.meta.url);
+    writeFileSync(six, ["let pass = 0, fail = 0;", "const ok = (l, c) => { console.log((c ? 'PASS' : 'FAIL') + ' - ' + l); c ? pass++ : fail++; };", 'const TABLE = {};', "{ ok('one', true); }", "{ TABLE.a = 1; ok('the filler', true); }", "{ ok('three', true); }", "{ ok('the reader', TABLE.a === 1); }", "{ ok('five', true); }", "for (const x of [1, 2]) ok('six ' + x, true);", 'console.log(`\\n${pass} passed, ${fail} failed`);', 'process.exitCode = fail ? 1 : 0;', ''].join('\n'));
+    const run = (tool) => spawnSync(process.execPath, [tool, '--file', six, '--groups', '2'], { encoding: 'utf8', cwd: ROOT }); const whole = spawnSync(process.execPath, [six], { encoding: 'utf8' }).stdout.trim().split('\n').pop(); const two = run(me);
+    const deal2 = groupsOf(readParts(readFileSync(six, 'utf8')), 2); const beside = deal2.groups.some((g) => ['the filler', 'the reader'].every((w) => g.parts.some((x) => x.text.includes(w))));
+    const bad = join(at2, 'rules-block.mjs'); writeFileSync(bad, readFileSync(me, 'utf8').replace('g.parts.push(...set.parts);', 'g.parts.push(...set.parts.slice(1));')); const left = run(bad); rmSync(at2, { recursive: true, force: true });
+    ok('a made test in two groups gives its own whole count, the part that reads a table beside the part that fills it, and a deal with parts left out runs nothing', whole === '7 passed, 0 failed' && two.status === 0 && two.stdout.trim().split('\n').pop() === whole && beside && left.status === 2 && /a part is in no group/.test(left.stdout) && !/passed/.test(left.stdout), { whole, two: two.stdout.slice(-400), beside, left: [left.status, left.stdout.slice(-300), left.stderr.slice(-200)] }); }
   // 3b. A kept check that reads a table a dropped part fills with Object.assign: a NOTE names it, the run exits 3 though the copy passes,
   // --allow-note keeps the copy's 0, and naming the filler too leaves no NOTE. A made test in the temporary folder stands for the table.
   const dir = mkdtempSync(join(tmpdir(), 'rules-block-self-')); const made = join(dir, 'made.test.mjs');

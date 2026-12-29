@@ -14295,7 +14295,7 @@ function K_SCIENCE_MODULES() { return [
 function GRADE1_SCIENCE_MODULES() { return [
   {
     id: 'sun-moon-patterns',
-    order: 1,
+    order: 9,
     title: 'Patterns in the sky',
     tagline: 'The sun comes back every day',
     requires: ['day-and-night'],
@@ -14329,7 +14329,7 @@ function GRADE1_SCIENCE_MODULES() { return [
   },
   {
     id: 'water-changes',
-    order: 2,
+    order: 3,
     title: 'Water changes',
     tagline: 'Ice, water, steam, and what heat can and cannot undo',
     requires: ['hot-and-cold'],
@@ -14367,7 +14367,7 @@ function GRADE1_SCIENCE_MODULES() { return [
   // be for flying alone, since a penguin swims with its wings. Every question is made from the qwe tables beside the banks.
   {
     id: 'animal-needs',
-    order: 3,
+    order: 16,
     title: 'Parts that help',
     tagline: 'One job, and many different parts to do it',
     requires: ['what-is-that-part-for', 'living-or-not'],
@@ -14408,7 +14408,7 @@ function GRADE1_SCIENCE_MODULES() { return [
   // all: some fish have live young, and a few mammals lay eggs. No birth is drawn, and no line says an animal dies.
   {
     id: 'how-animals-grow',
-    order: 4,
+    order: 17,
     title: 'Egg, chick, hen',
     tagline: 'How a bird, a fish and a dog begin and grow up',
     requires: ['a-plant-diary', 'animal-needs'],
@@ -14448,7 +14448,7 @@ function GRADE1_SCIENCE_MODULES() { return [
   // made in many ways (Mikey, Q164), and no young one is called ugly.
   {
     id: 'like-their-parents',
-    order: 5,
+    order: 18,
     title: 'Alike, but not the same',
     tagline: 'What a young animal shares with its parent, and what is still to come',
     requires: ['how-animals-grow'],
@@ -14487,7 +14487,7 @@ function GRADE1_SCIENCE_MODULES() { return [
   // penguin who is far off is finding food and comes back, and no line says that a parent who is not there does not care.
   {
     id: 'how-parents-help',
-    order: 6,
+    order: 19,
     title: 'Hungry! says the chick',
     tagline: 'Young animals call and follow, and their parents answer',
     requires: ['like-their-parents'],
@@ -14529,7 +14529,7 @@ function GRADE1_SCIENCE_MODULES() { return [
 function GRADE1_LAND_MODULES() { return [
   {
     id: 'a-closer-look-at-soil',
-    order: 4,
+    order: 13,
     title: 'Look closely at soil',
     tagline: 'Sand, clay and topsoil, bit by bit',
     requires: ['kinds-of-rocks', 'rocks-soil-and-water'],
@@ -14568,7 +14568,7 @@ function GRADE1_LAND_MODULES() { return [
   },
   {
     id: 'water-moves-the-land',
-    order: 5,
+    order: 14,
     title: 'Where did the hill go?',
     tagline: 'Water picks up soil and sets it down in a new place',
     requires: ['a-closer-look-at-soil'],
@@ -14608,7 +14608,7 @@ function GRADE1_LAND_MODULES() { return [
   },
   {
     id: 'puddle-to-ocean',
-    order: 6,
+    order: 15,
     title: 'From a puddle to the ocean',
     tagline: 'Big or small, still or running, fresh or salty',
     requires: ['land-water-and-weather'],

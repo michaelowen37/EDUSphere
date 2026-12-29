@@ -2605,7 +2605,7 @@ const QWB_SCENES = {
   'wall~light': () => <g>{QWB_NIGHT}<rect x="4" y="88" width="92" height="8" fill="#3E5B3A" />{qwbKid(15, 60, '#E5B94A')}<path d="M34 72 L44 60 V84 Z" fill="#FFE27A" />{qwbTorch(28, 72)}{qwbBricks}{qwbKid(80, 60, '#5FB0A0')}</g>,
   'wall~sound': () => <g>{QWB_NIGHT}<rect x="4" y="88" width="92" height="8" fill="#3E5B3A" />{qwbKid(15, 60, '#E5B94A')}{qwbBricks}{qwbKid(80, 60, '#5FB0A0')}<rect x="23" y="59" width="9" height="5" rx="2" fill="#D9473B" stroke="#F4F7F8" strokeWidth="1.4" /><g stroke="#A9D4F5" strokeWidth="3" {...QWB_LN}><path d="M34 52 Q50 8 70 50" /><path d="M36 42 Q50 -4 72 40" /><path d="M64 45 L70.6 51 L73 42" /></g></g>,
   'field~far': () => <g><rect x="4" y="4" width="92" height="92" fill="#DDEFF8" /><path d="M4 56 Q50 44 96 56 V96 H4 Z" fill="#A8CF8A" /><path d="M20 78 H80" stroke="#6E5A34" strokeWidth="2.4" strokeDasharray="5 5" />{qwbKid(13, 60, '#E5B94A')}{qwbKid(87, 60, '#5FB0A0')}</g>,
-  'flash~one': () => qwbFlashes(1), 'flash~two': () => qwbFlashes(2), 'flash~three': () => qwbFlashes(3),
+  'flash~once': () => qwbFlashes(1), 'flash~twice': () => qwbFlashes(2), 'flash~thrice': () => qwbFlashes(3),
 };
 // The card they all stand on, clipped to its round corners.
 function QWBScene({ name, dk }) { const id = `qwbcard${name.replace(/[^a-z]/g, '')}`; return <g>{QRS3_CARD(dk)}<clipPath id={id}><rect x="4.5" y="4.5" width="91" height="91" rx="9.5" /></clipPath><g clipPath={`url(#${id})`}>{QWB_SCENES[name]()}</g><rect x="4" y="4" width="92" height="92" rx="10" fill="none" stroke={dk ? '#C9D3CE' : '#5F6B67'} strokeWidth="2.4" /></g>; }
@@ -2870,9 +2870,9 @@ const ICON_LOOKS = {
   'wall~light': ({ dk }) => <QWBScene name="wall~light" dk={dk} />,
   'wall~sound': ({ dk }) => <QWBScene name="wall~sound" dk={dk} />,
   'field~far': ({ dk }) => <QWBScene name="field~far" dk={dk} />,
-  'flash~one': ({ dk }) => <QWBScene name="flash~one" dk={dk} />,
-  'flash~two': ({ dk }) => <QWBScene name="flash~two" dk={dk} />,
-  'flash~three': ({ dk }) => <QWBScene name="flash~three" dk={dk} />,
+  'flash~once': ({ dk }) => <QWBScene name="flash~once" dk={dk} />,
+  'flash~twice': ({ dk }) => <QWBScene name="flash~twice" dk={dk} />,
+  'flash~thrice': ({ dk }) => <QWBScene name="flash~thrice" dk={dk} />,
   'guess~ball-near': ({ dk }) => <QWBScene name="guess~ball-near" dk={dk} />,
   'guess~ball-past': ({ dk }) => <QWBScene name="guess~ball-past" dk={dk} />,
   'guess~ball-short': ({ dk }) => <QWBScene name="guess~ball-short" dk={dk} />,

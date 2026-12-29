@@ -15166,7 +15166,7 @@ function GRADE1_TOGETHER_MODULES() { return [
         { say: 'Pretend that all the water on Earth is just one hundred drops. About ninety-seven of the drops are salty. Only three are fresh water. Can you find them? They have rings.', show: { kind: 'bio', show: 'eco.drops' } },
         { say: 'Why can we not just drink the ocean? It is too salty. Salt water makes people thirstier, and it can make them sick. So the drops we need are the fresh ones.', show: { kind: 'bio', show: 'eco.drops' } },
         { say: 'Now look at the three fresh drops up close. Two of them are ice, far away where it is very cold. Most of the last one is under the ground. Only a tiny speck is in rivers and lakes!', show: { kind: 'bio', show: 'eco.three' } },
-        { say: 'Plants, animals and people all need that fresh water. There is only a little, and we all share it. Rain keeps bringing more, but we use some every day.', show: { kind: 'bio', show: 'eco.sharewater' } },
+        { say: 'Plants, animals and people all need that fresh water, and it can come from the very same river. There is only a little, and we all share it. Rain keeps bringing more, but we use some every day.', show: { kind: 'bio', show: 'eco.sharewater' } },
         { say: 'River water is not ready to drink. What do workers do to it first? They clean it. Then it goes through pipes to your cup. That is a lot of work, so we do not waste it.', show: { kind: 'bio', show: 'eco.cup' } },
         { say: 'Which tap saves water? This one runs, and nobody is using it. That one is off. Turn the tap off while you brush your teeth, and turn it off while you rub soap on your hands.', show: { kind: 'bio', show: 'eco.tapon+eco.tapoff' } },
         { say: 'Do we save water by drinking less? No! Keep on drinking when you are thirsty, and wash your hands well. Fill your cup as often as you need.', show: { kind: 'bio', show: 'eco.cup' } },
@@ -59204,8 +59204,9 @@ const qwfBig = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 // What a tapped picture is called back as: the lizard, and not all that its picture shows.
 const QWF_CALL = { worm: 'The earthworm', bean: 'The bean plant', owl: 'The owl', duck: 'The duck', frog: 'The frog' };
 const qwfCall = (t) => QWF_CALL[t] || qwfBig(QWF_ART[t][2] || QWF_ART[t][0]);
+// A picture over three worded answers is drawn smaller (size), so the button to check the answer still shows on a phone 667 tall.
 const qwfAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: shuffle(rng, [o.a, ...o.wrong.map(([c]) => c)]), answer: o.a, aboutWords: [].concat(o.k).map((k) => `qwf ${k}`), explain: o.say,
-  visual: o.show ? { kind: 'bio', show: o.show } : null, explainVisual: null, whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
+  visual: o.show ? { kind: 'bio', show: o.show, ...(o.size ? { size: o.size } : {}) } : null, explainVisual: null, whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
 const qwfSome = (rng, xs, n = 2) => shuffle(rng, xs).slice(0, n);
 // The answer first, each as likely as the next, and then a row that has it, so no one answer carries a bank.
 const qwfRow = (rng, rows) => { const a = pick(rng, [...new Set(rows.map((r) => r.a))]); return pick(rng, rows.filter((r) => r.a === a)); };
@@ -59228,7 +59229,7 @@ const QWF_FOR = [
   ['pot', 'What does this person use the clay for?', 'pot', ['sunblock', 'warm'], 'To make a pot. Clay is a sticky kind of soil.'],
 ];
 const QWF_FOR_WHY = { 'crackplant.nest': 'is what some birds do. A plant builds nothing.', 'crackplant.crack': 'is what a sea otter does. A plant has no hands.', 'bean.sunblock': 'is what an elephant does. A bean plant needs the sun.', 'bean.hide': 'is what a rabbit does. A plant cannot dig.', 'pot.warm': 'is what a lizard does on a hot rock.', 'frogeggs.nest': 'is what some birds do. This frog builds nothing.' };
-function qwfEarthFor(rng) { const [pic, prompt, job, no, say] = qwfRow(rng, QWF_FOR.map((r) => Object.assign([...r], { a: r[2] }))); return qwfAsk(rng, { k: `use ${pic}`, prompt, show: qwfT(pic).slice(4), a: QWF_JOBS[job][0], say, wrong: no.map((x) => [QWF_JOBS[x][0], QWF_FOR_WHY[`${pic}.${x}`] || QWF_JOBS[x][1]]) }); }
+function qwfEarthFor(rng) { const [pic, prompt, job, no, say] = qwfRow(rng, QWF_FOR.map((r) => Object.assign([...r], { a: r[2] }))); return qwfAsk(rng, { k: `use ${pic}`, prompt, show: qwfT(pic).slice(4), size: 160, a: QWF_JOBS[job][0], say, wrong: no.map((x) => [QWF_JOBS[x][0], QWF_FOR_WHY[`${pic}.${x}`] || QWF_JOBS[x][1]]) }); }
 // Who uses it this way? A use said in words, and three pictures.
 const QWF_USE_WHY = { lizard: 'lies on a warm rock.', otter: 'bangs its food on a rock.', stonenest: 'makes a nest from small stones.', crackplant: 'has its roots down in a crack.', swallow: 'makes a nest from mud.', mudbath: 'puts mud on its skin.', bean: 'holds on to the soil with its roots.', burrow: 'digs a hole in the ground.', deerdrink: 'is drinking from the pond.', lily: 'grows in a pond.', worm: 'stays down in the soil.', pot: 'is shaping clay.', stonewall: 'is made from big rocks.' };
 const QWF_WHO = [
@@ -59268,7 +59269,7 @@ const QWF_SAME = { home: ['Each one is a home made from the Earth.', ['swallow',
 const QWF_SAME_SAY = { swallow: 'This swallow builds its nest from mud.', stonenest: 'This penguin builds its nest from stones.', brickhouse: 'People built this house from bricks, and the bricks are baked clay.', bean: 'This bean plant holds on to the soil with its roots.', crackplant: 'This plant holds on to a rock with its roots.', deerdrink: 'This deer is thirsty, and it uses the pond.', cup: 'Fenton is thirsty, and he fills a cup.', worm: 'This earthworm lives under the grass, down in the soil.', burrow: 'This rabbit lives under the grass, down in the soil.' };
 const QWF_SAME_NO = { home: ['lizard', 'otter', 'deerdrink', 'cup', 'crackplant'], hold: ['lizard', 'swallow', 'otter', 'mudbath'], drink: ['lizard', 'pot', 'stonenest', 'mudbath'], safe: ['otter', 'lizard', 'cup', 'deerdrink'] };
 const QWF_SAME_WHY = { lizard: 'is getting warm.', otter: 'is cracking open its food.', deerdrink: 'is getting a drink.', cup: 'is for getting a drink.', crackplant: 'is holding on with its roots.', swallow: 'is making a nest.', mudbath: 'is keeping the sun off its skin.', pot: 'is shaping clay.', stonenest: 'is on its nest of stones.' };
-function qwfEarthElse(rng) { const j = pick(rng, Object.keys(QWF_SAME)); const [show, a] = qwfSome(rng, QWF_SAME[j][1]); return qwfAsk(rng, { k: [`use ${show}`, `use ${a}`], story: QWF_SAME_SAY[show], prompt: 'Which one uses the Earth for the same job?', show: qwfT(show).slice(4), a: qwfT(a), say: `${qwfCall(a)}. ${QWF_SAME[j][0]}`, wrong: qwfSome(rng, QWF_SAME_NO[j]).map((t) => [qwfT(t), QWF_SAME_WHY[t], qwfCall(t)]) }); }
+function qwfEarthElse(rng) { const j = pick(rng, Object.keys(QWF_SAME)); const [show, a] = qwfSome(rng, QWF_SAME[j][1]); return qwfAsk(rng, { k: [`use ${show}`, `use ${a}`], story: QWF_SAME_SAY[show], prompt: 'Which one uses the Earth for the same job?', show: qwfT(show).slice(4), size: 160, a: qwfT(a), say: `${qwfCall(a)}. ${QWF_SAME[j][0]}`, wrong: qwfSome(rng, QWF_SAME_NO[j]).map((t) => [qwfT(t), QWF_SAME_WHY[t], qwfCall(t)]) }); }
 
 // ---- Use a little, keep it clean ----
 // What saves water here? A thing a family does, and three ways, none of them drinking less or washing less.
@@ -59300,7 +59301,7 @@ const QWF_WHY = [
   ['never', null, 'We save water in lots of ways. What do we never cut back on?', 'Drinking when we are thirsty', [['Hosing the sidewalk', 'can stop. A broom works too.'], ['Letting the tap run', 'can stop, and nobody minds.']], 'Drinking when we are thirsty. Drink all the water you need, and wash your hands well too.'],
   ['clean', null, 'River water is on its way to our taps. What do workers do to it first?', 'They clean it', [['They add salt', 'would make it bad to drink.'], ['They paint it blue', 'is silly. Nobody drinks paint.']], 'They clean it. That is a lot of work, so we do not waste it.'],
 ];
-function qwfSaveWhy(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_WHY); return qwfAsk(rng, { k: `why ${k}`, prompt, show: show ? `eco.${show}` : null, a, wrong, say }); }
+function qwfSaveWhy(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_WHY); return qwfAsk(rng, { k: `why ${k}`, prompt, show: show ? `eco.${show}` : null, size: 160, a, wrong, say }); }
 // What keeps the pond clean? Something somebody has in a hand beside the water, and what to do with it.
 const QWF_CLEAN = [
   ['picnic', 'The picnic by the pond is over. There are cups and bags on the grass.', 'Put them in the trash can', [['Leave them for the ducks', 'could hurt a duck that eats one.'], ['Hide them in the tall grass', 'does not help. Rain and wind can still move them.']], 'Put them in the trash can. Then the rain cannot wash them into the water.'],
@@ -59343,7 +59344,7 @@ const QWF_USES = [
   ['snail', 'The soil in here is damp. What does that do for the snail?', 'It keeps its body wet', [['It gives it a tan', 'is silly. A snail hides from the sun.'], ['It makes its shell soft', 'is not so. The shell stays hard.']], 'It keeps its body wet. A snail must not dry out.', 'damp'],
   ['moss', 'Moss has no roots like a tree. What does it still need from the damp soil and the air?', 'Water', [['Fish', 'is not something a plant needs.'], ['Shoes', 'is silly. Moss has no feet.']], 'Water. Every plant needs water, even a tiny one.', 'moss'],
 ];
-function qwfTankFor(rng) { const [show, prompt, a, wrong, say, k] = qwfRow(rng, QWF_USES.map((r) => Object.assign([...r], { a: r[2] }))); return qwfAsk(rng, { k: `uses ${k}`, prompt, show: `eco.${show}`, a, wrong, say }); }
+function qwfTankFor(rng) { const [show, prompt, a, wrong, say, k] = qwfRow(rng, QWF_USES.map((r) => Object.assign([...r], { a: r[2] }))); return qwfAsk(rng, { k: `uses ${k}`, prompt, show: `eco.${show}`, size: 140, a, wrong, say }); }
 // Where did the drops come from, and where do they go? The water's trip around the terrarium.
 const QWF_DROPS = [
   ['from', 'glassdrops', 'Nobody poured any water on this glass. Where did the drops come from?', 'From the soil and the leaves', [['From a hole in the glass', 'is not it. The glass has no hole.'], ['From the rock', 'is not it. A rock has no water to give.']], 'From the soil and the leaves. Their water went into the air, and the cool glass turned it back into drops.'],
@@ -59354,7 +59355,7 @@ const QWF_DROPS = [
   ['less', 'glassdrops', 'The lid stays on. Why does this fern need so little watering?', 'The water stays inside', [['The fern hates water', 'is not so. Every plant needs water.'], ['The rock makes water', 'is not so. A rock makes nothing.']], 'The water stays inside. It goes up, and it comes back down.'],
   ['see', 'glassdry', 'The glass is clear here. What will you see on it when water from the air turns back into drops?', 'Little drops', [['Little leaves', 'grow on plants, not on glass.'], ['Little rocks', 'do not come out of the air.']], 'Little drops. Water in the air is hard to see, until the glass turns it back into drops.'],
 ];
-function qwfTankDrops(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_DROPS); return qwfAsk(rng, { k: `drops ${k}`, prompt, show: `eco.${show}`, a, wrong, say }); }
+function qwfTankDrops(rng) { const [k, show, prompt, a, wrong, say] = pick(rng, QWF_DROPS); return qwfAsk(rng, { k: `drops ${k}`, prompt, show: `eco.${show}`, size: 140, a, wrong, say }); }
 // Something is gone from the tank. Who is in trouble first?
 const QWF_GONE = [
   { a: 'fern', k: 'dark', s: 'The terrarium is in a dark closet for many weeks. There is no light at all.', no: { snail: 'eats leaves, so its trouble comes later.', rock: 'needs no light. It needs nothing at all.' }, say: 'The fern. It makes its food with light. When its leaves are gone, the snail is hungry too.' },

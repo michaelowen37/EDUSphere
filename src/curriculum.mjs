@@ -5049,7 +5049,21 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '116.13(b)(10)(B)', text: 'Identify different hydration options, including water, that enhance physical activity.', moduleIds: ['warm-up-cool-down'] },
       { framework: 'TEKS', code: '116.13(b)(11)(A)', text: 'Identify proper clothing, footwear, and safety equipment for a variety of physical activities.', moduleIds: ['warm-up-cool-down'] },
       { framework: 'TEKS', code: '116.13(b)(11)(B)', text: 'Identify and describe safety precautions, including pedestrian, water, sun, and cycling safety with teacher guidance.', moduleIds: ['warm-up-cool-down'] },
-      // The rest of the section, listed so the map never reads as whole when it is not. They ask a body to move, which no screen can see, so they wait (E232).
+      // A goal for being healthy is a thing a child can think through on a screen, so it waits here for this course's next lessons. The rest of the section stands in a plan of
+      // its own, grade 1's Physical Education, below.
+      { framework: 'TEKS', code: '116.13(b)(9)(A)', text: 'Develop a health-related goal with teacher guidance.', moduleIds: [] },
+      // The third edition's own numbers and words, for the lessons of this course; each lesson's sources line says what part it teaches.
+      { framework: 'CCSS', code: 'NHES 1.2.3', text: 'Identify ways to prevent or reduce risks for illnesses and injuries.', moduleIds: ['bugs-that-bite'] },
+      { framework: 'CCSS', code: 'NHES 1.2.4', text: 'Describe health-promoting behaviors.', moduleIds: ['warm-up-cool-down'] },
+      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Identify practices and behaviors that support health and well-being of self and others.', moduleIds: ['what-food-gives-you', 'how-much-how-sweet'] },
+    ],
+  },
+  {
+    // Pass QX (joiner JQ). The part of 116.13 that asks a body to move, or a grown-up to watch it move, planned and not built: no screen can see it, so it belongs to a
+    // school's gym (EARMARKS E232). It stood in the Health plan until this pass's join, where it would have kept that plan from ever reading as finished.
+    grade: '1', subject: 'Physical Education', status: 'planned',
+    source: 'Texas Essential Knowledge and Skills, Physical Education, Grade 1 (§116.13, Adopted 2020). The codes of knowing stand in grade 1 Health; these are the codes of moving, which a school teaches in its own gym. The National Physical Education Standards (SHAPE America, 2024) are shown in the Common Core column.',
+    standards: [
       { framework: 'TEKS', code: '116.13(b)(1)(A)', text: 'Practice proper foot patterns and maintain balance while hopping, galloping, running, sliding, and skipping.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(1)(B)', text: 'Practice correct technique while jumping in place, forward and backward, side to side, and quarter turns while maintaining balance.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(1)(C)', text: 'Demonstrate visual tracking and tracing, simple balancing, cross lateralization, and sequencing of three skills.', moduleIds: [] },
@@ -5074,7 +5088,6 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '116.13(b)(6)(C)', text: 'Demonstrate safe practices by using equipment appropriately and respecting personal space with teacher guidance.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(7)', text: 'Identify outdoor recreation and health and fitness activities in school and the community.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(8)(C)', text: 'Demonstrate exercises that promote health-related fitness.', moduleIds: [] },
-      { framework: 'TEKS', code: '116.13(b)(9)(A)', text: 'Develop a health-related goal with teacher guidance.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(9)(B)', text: 'Explain how to measure improvement in physical skills with or without a measuring tool.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(12)(A)', text: 'Describe how personal actions may have positive or negative consequences.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(12)(B)', text: 'Demonstrate respect for differences and similarities in the abilities of self and others.', moduleIds: [] },
@@ -5085,10 +5098,11 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: '116.13(b)(15)', text: 'Listen respectfully and respond appropriately to corrective feedback with teacher guidance.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(16)(A)', text: 'Participate in moderate to vigorous physical activity on a regular basis.', moduleIds: [] },
       { framework: 'TEKS', code: '116.13(b)(16)(B)', text: 'Describe physical activity for personal enjoyment with teacher guidance.', moduleIds: [] },
-      // The third edition's own numbers and words, for the lessons of this course; each lesson's sources line says what part it teaches.
-      { framework: 'CCSS', code: 'NHES 1.2.3', text: 'Identify ways to prevent or reduce risks for illnesses and injuries.', moduleIds: ['bugs-that-bite'] },
-      { framework: 'CCSS', code: 'NHES 1.2.4', text: 'Describe health-promoting behaviors.', moduleIds: ['warm-up-cool-down'] },
-      { framework: 'CCSS', code: 'NHES 7.2.1', text: 'Identify practices and behaviors that support health and well-being of self and others.', moduleIds: ['what-food-gives-you', 'how-much-how-sweet'] },
+      // SHAPE America's four standards, each statement word for word from its own page (opened December 29, 2026).
+      { framework: 'CCSS', code: 'SHAPE PE 1', text: 'Develops a variety of motor skills.', moduleIds: [] },
+      { framework: 'CCSS', code: 'SHAPE PE 2', text: 'Applies knowledge related to movement and fitness concepts.', moduleIds: [] },
+      { framework: 'CCSS', code: 'SHAPE PE 3', text: 'Develops social skills through movement.', moduleIds: [] },
+      { framework: 'CCSS', code: 'SHAPE PE 4', text: 'Develops personal skills, identifies personal benefits of movement, and chooses to engage in physical activity.', moduleIds: [] },
     ],
   },
   {

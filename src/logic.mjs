@@ -1235,7 +1235,8 @@ export const COURSES = [
     title: 'My body, my feelings, my choices',
     audience: 'Grade 1',
     readAloud: true,
-    keywords: ['health', 'body', 'food', 'vitamins', 'ticks', 'lice', 'exercise', 'safety'],
+    keywords: ['health', 'body', 'food', 'vitamins', 'ticks', 'lice', 'exercise', 'safety',
+      'feelings', 'calm', 'goals', 'stress', 'grief', 'respect'],
     modules: HEALTH1_MODULES(),
   },
   {
@@ -31002,7 +31003,9 @@ function HEALTH1_MODULES() {
   const HEALTH1_ORDER = ['bugs-that-bite', 'what-food-gives-you', 'how-much-how-sweet', 'warm-up-cool-down',
     'when-feelings-get-loud', 'kind-to-myself', 'happy-stress-hard-stress', 'learning-another-way',
     'teasing-or-bullying', 'stay-back-and-tell', 'which-medicine', 'is-it-an-ad'];
-  const GROUPS = [HEALTH1_BODY_MODULES];
+  const GROUPS = [HEALTH1_BODY_MODULES,
+    HEALTH1_FEELINGS_MODULES,   // group L, engineer YL
+  ];
   const built = GROUPS.flatMap((g) => g()); const lost = built.find((m) => !HEALTH1_ORDER.includes(m.id)); if (lost) throw new Error(`${lost.id} has no place in HEALTH1_ORDER`);
   return built.sort((a, b) => HEALTH1_ORDER.indexOf(a.id) - HEALTH1_ORDER.indexOf(b.id)).map((m, i) => ({ ...m, order: i + 1 }));
 }
@@ -31166,6 +31169,169 @@ function HEALTH1_BODY_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS for Physical Education, Grade 1 (19 TAC §116.13, Adopted 2020), 116.13(b)(8)(A) (identify the immediate effect of physical activity on the heart and lungs), 116.13(b)(8)(B) in part (explain the importance of warm-ups and cool-downs for physical activity; this lesson teaches why, and leaves out the child\'s own explaining, which a grown-up hears and the app cannot), 116.13(b)(10)(B) (identify different hydration options, including water, that enhance physical activity), 116.13(b)(11)(A) (identify proper clothing, footwear, and safety equipment for a variety of physical activities) and 116.13(b)(11)(B) in part (identify and describe safety precautions, including pedestrian, water, sun, and cycling safety with teacher guidance; this lesson teaches the precautions, and leaves out the child\'s own describing, which a grown-up hears and the app cannot), and the National Health Education Standards, third edition (SHAPE America, 2024), 1.2.4 in part (Describe health-promoting behaviors; this lesson teaches a slow start, a slow end and moving safely, and leaves out the child\'s own describing). The heart, the lungs and a slow start and end are as the National Heart, Lung, and Blood Institute and MedlinePlus tell of them.'],
     generators: ['qxk-warm-heart', 'qxk-warm-part', 'qxk-warm-gear', 'qxk-warm-drink', 'qxk-warm-safe'],
+  },
+]; }
+
+// Group L (pass QX, engineer YL): When a feeling gets loud, Be a friend to yourself, Good stress, hard stress and More than one way to learn. In plain terms: how a very big
+// feeling covers up thinking and how to turn it down, kind words and small steps, the stress that helps and the stress that hurts, and how friends who learn in different
+// ways treat each other. No feeling is called bad, no child is asked whether something sad has happened, and a call for help is never a wrong choice. The pages behind
+// each fact are in engineer YL's notes.
+function HEALTH1_FEELINGS_MODULES() { const c = (show) => ({ kind: 'civic', show }); return [
+  {
+    id: 'when-feelings-get-loud',
+    title: 'When a feeling gets loud',
+    tagline: 'A loud feeling covers up your thinking, so turn it down first',
+    requires: ['my-feelings'],
+    requiresWhy: 'When a feeling gets loud builds on kindergarten\'s My feelings, where a child names a feeling, breathes and then decides. Here a child learns why that order works, what a loud feeling does to thinking, and how to pick a way to calm down that fits the place.',
+    lesson: {
+      // New in pass QX. The one new idea: a loud feeling covers up thinking the way a loud radio covers up a voice, so turn it down first and think after. Kindergarten names
+      // six feelings and one plan; nothing here asks for a feeling's name. A happy feeling is loud here too, so no child hears that only anger is a problem.
+      paragraphs: ['A very big feeling can cover up your thinking, the way a loud radio covers up a voice. You may stop listening, forget a thing you know, or act too fast. Even a happy feeling can get that **loud**.',
+        'The feeling is not bad, and you do not have to make it go away. You turn it down a little at a time. Breathe out long and slow, move your body, find a quiet place, or ask for a hug.',
+        'Pick the way that fits the place. When your hands are soft and you can hear people again, make a plan and try it. If one way does not help, try another. If a loud feeling stays and stays, tell a grown-up you trust.',
+        'For a grown-up: a child in the middle of a storm often cannot answer a question or follow advice. Stay close and wait, and talk about it once the child is calm. Practice the slow breath on a good day, so it is there on a hard one.'],
+      keyIdea: 'A loud feeling covers up your thinking. Turn it down first, in a way that fits the place, and then make a plan.',
+      example: { ...c('lf.high+lf.breathe+lf.low'), caption: 'The feeling is loud. A long, slow breath out turns it down.' },
+      pictures: [{ serial: 'P684', alt: 'A girl on a rug beside a fallen tower of blocks, blowing out a long, slow breath with one hand on her belly', step: 7 }],
+      script: [
+        { say: 'Xenia built a tall tower, and her brother knocked it down. She is so mad! That feeling is loud, like a radio turned all the way up.', show: c('lf.mad+lf.high') },
+        { say: 'When a radio is that loud, can you hear a friend talk? Not very well. When a feeling is that loud, it covers up your own thinking.', show: c('lf.high') },
+        { say: 'So what can a loud feeling do? First, it can stop you from listening. Dad says, I can help you. Xenia does not hear one word.', show: c('lf.ears') },
+        { say: 'Next, it can make you forget. Xenia knows how to build that tower, but now she cannot think which block goes first.', show: c('lf.forget') },
+        { say: 'And it can make you act too fast. Xenia throws a block, and right away she wishes she had not. A block could hurt somebody.', show: c('lf.fast') },
+        { say: 'Can a happy feeling be loud, too? Yes! On her birthday, Xenia was so excited that she ran out in the rain with no shoes on.', show: c('lf.party') },
+        { say: 'A loud feeling is not a bad feeling, and you do not have to make it go away. You just turn it down, a little at a time.', show: c('lf.low') },
+        { say: 'How? Take a breath in, and then breathe out long and slow, like you are cooling a spoon of soup. A slow breath out helps your heart slow down.', show: c('lf.breathe') },
+        { say: 'Or move your body. Xenia marches, stretches and dances. Moving helps to let the extra energy out.', show: c('lf.move') },
+        { say: 'Or find a quiet corner. Xenia sits in a soft spot and draws, all by herself.', show: c('lf.corner') },
+        { say: 'Or ask for a hug, if you want somebody close. And if you are not ready to talk, you can say, I need a minute.', show: c('lf.hug') },
+        { say: 'Which way fits best? It depends on where you are. You cannot march on a bus, but you can breathe there. At recess, go ahead and move!', show: c('lf.breathe+lf.move') },
+        { say: 'Is the feeling still loud? Look for clues. Now Xenia\'s hands are soft, her breath is slow, and she can hear Dad again. The feeling is quieter.', show: c('lf.high+lf.low') },
+        { say: 'What should she do next? Now she can think of a plan. She will build with the big blocks at the bottom, and ask her brother to help.', show: c('lf.plan') },
+        { say: 'The last step is to try the plan. Calm down, think of a plan, and then try it. Up goes the tower!', show: c('lf.plan') },
+        { say: 'If one way to calm down does not help, try another. And if a loud feeling stays and stays, tell a grown-up you trust.', show: c('lf.tell') },
+        { say: 'Your turn, with a grown-up. March in place until you both puff, and then breathe out long and slow. Tell which way to calm down you like best at home, and which one would fit at school.', show: c('lf.move+lf.breathe') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.3B in part (discuss and explain how emotions can interrupt thinking and the self-management process; this lesson teaches how, and leaves out the child\'s own discussing and explaining, which a grown-up hears and the app cannot) and 1.3C in part (describe and practice calming and self-management strategies; this lesson teaches four ways to calm down and when each one fits, and leaves out practicing them, which its last line starts with a grown-up), and with the National Health Education Standards, third edition (SHAPE America, 2024), 7.2.1 in part (Identify practices and behaviors that support health and well-being of self and others; this lesson teaches calming down, and leaves out the well-being of others). How a strong feeling can push thinking aside, and how a slow breath out and moving help, are as the American Academy of Pediatrics tells of them.'],
+    generators: ['qxl-loud-does', 'qxl-loud-fits', 'qxl-loud-next', 'qxl-loud-dial', 'qxl-loud-true'],
+  },
+  {
+    id: 'kind-to-myself',
+    title: 'Be a friend to yourself',
+    tagline: 'Kind words, one place to grow, small steps, and a job that gets done',
+    requires: ['remember-it'],
+    requiresWhy: 'Be a friend to yourself builds on kindergarten\'s Remember it, which tells what a goal is. Here a child talks kindly to himself, finds one place to grow, and gets to the goal by small steps.',
+    lesson: {
+      // New in pass QX. The one new idea: talk to yourself the way you talk to a friend, then pick one thing to grow and finish it by small steps. Kindergarten says what a goal
+      // is and picks one for health; here a goal gets a first step, a rainy day and an end. Kind words are true words, so nobody is told that he is the best at anything.
+      paragraphs: ['When something is hard, talk to yourself the way you would talk to a friend. **Kind words** are true words. Say, this is hard, and I can try again.',
+        'Everybody has things that are easy now and things that are still hard. A hard thing is a place to grow. The word **yet** tells you so. I cannot do it yet means that you are still learning.',
+        'Pick one goal and a first step so small that you can do it today. If the plan does not work, change the plan and keep the goal. Then finish, because a job does its work only when it is done.',
+        'For a grown-up: pick a health goal together, small and easy to see, like a walk after supper three days a week. Praise the trying and the coming back. No child here is asked to name a weakness, and no goal is about how a body looks.'],
+      keyIdea: 'Talk to yourself like a friend. Pick one place to grow, take small steps, and finish what you start.',
+      example: { ...c('lf.trip+lf.friend+lf.jump'), caption: 'He trips, he says kind words to himself, and he tries again.' },
+      pictures: [{ serial: 'P685', alt: 'A boy with a jump rope on a playground, one foot on the rope, smiling a little with one hand on his heart', step: 1 }],
+      script: [
+        { say: 'Mehmet is learning to jump rope. Oops, he trips! He says to himself, I am so bad at this. Would he say that to a friend? No!', show: c('lf.trip') },
+        { say: 'What would he say to a friend who trips? This is hard, and you can try again. So he puts a hand on his heart, and he says those kind words to himself, too.', show: c('lf.friend') },
+        { say: 'Kind words are true words. He does not say, I am the best in the world. He says, I got two jumps today.', show: c('lf.friend') },
+        { say: 'Words are not the only way. Rest when you are tired, drink when you are thirsty, and ask for help. All of those are kind to yourself.', show: c('lf.rest') },
+        { say: 'Everybody has things that are easy now and things that are still hard. Drawing is easy for Mehmet. The jump rope is a place to grow.', show: c('lf.draw+lf.trip') },
+        { say: 'How do you find a place to grow? Listen for the word yet. I cannot do it yet. That means you are still learning.', show: c('lf.trip') },
+        { say: 'Now Mehmet makes a goal. I will jump five times in a row. That is far away, so what is his first small step? Swing the rope over his head. He can do that today!', show: c('lf.steps') },
+        { say: 'His next step is to jump over it one time. And the last step is five jumps in a row. Small steps take him all the way there.', show: c('lf.steps') },
+        { say: 'Each time he does a step, he puts a star on his chart. Now he can see how far he has come.', show: c('lf.chart') },
+        { say: 'A goal can be for your health. Mehmet picks one with Grandpa. We will take a walk after supper, three days a week.', show: c('lf.stroll') },
+        { say: 'On walking day it rains. Is the goal over? No! They change the plan and keep the goal. They dance in the kitchen.', show: c('lf.rain') },
+        { say: 'It is easy to stop in the middle of a job. But a job does its work when it is finished. Look, a puzzle needs its last piece, too.', show: c('lf.puzzle') },
+        { say: 'Mehmet feeds the cat. He has to fill the food bowl, fill the water bowl, and put the bag away. He did the food and the bag. What is left to do? The water! Now the cat can drink.', show: c('lf.cat') },
+        { say: 'Not every job gets done in one day. He puts a marker in his book, and tomorrow he comes back to his place. That is not giving up.', show: c('lf.book') },
+        { say: 'And one day he does it. Five jumps! Mehmet is proud. Kind words helped him try again, and small steps got him there.', show: c('lf.jump') },
+        { say: 'Your turn, with a grown-up. Pick one goal for your health, together. What small step could you do today? Then say one kind thing to yourself about it.', show: c('lf.chart') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.4A in part (discuss ways to be kind to self and how to identify areas for growth; this lesson teaches both, and leaves out the child\'s own discussing, which a grown-up hears and the app cannot) and 1.4B in part (explain the importance of goal setting and task completion; this lesson teaches it, and leaves out the child\'s own explaining), and Physical Education, Grade 1 (Adopted 2020), 116.13(b)(9)(A) in part (develop a health-related goal with teacher guidance; this lesson shows a boy and his grandfather making one, and leaves out the child\'s making a goal of their own, which its last line starts with a grown-up). Talking to yourself kindly is as Sesame Workshop tells of it, the word yet as Seattle Children\'s Hospital does, and small steps toward a goal as the University of Wisconsin-Madison Extension does.'],
+    generators: ['qxl-kind-words', 'qxl-kind-step', 'qxl-kind-grow', 'qxl-kind-left', 'qxl-kind-why'],
+  },
+  {
+    id: 'happy-stress-hard-stress',
+    title: 'Good stress, hard stress',
+    tagline: 'Butterflies before a show, a heavy day after a loss, and who can help',
+    requires: ['when-feelings-get-loud'],
+    requiresWhy: 'Good stress, hard stress builds on When a feeling gets loud, which teaches a child to notice a feeling in the body and turn it down. Here some of those signs come before a happy thing, and some come from a loss and need a grown-up.',
+    lesson: {
+      // New in pass QX. The one new idea: stress is the body getting ready, and it can come before something good and end soon, or come from something sad and stay. The loss is
+      // an old cat's, told in plain words once, since a child is confused by went away or went to sleep. No question asks about a child's own loss, and a stomachache may
+      // just be a stomachache, so the lesson sends every one of them to a grown-up.
+      paragraphs: ['**Stress** is your body getting ready for something big or new. Good stress comes before something you want to do, like a show or a race. Your heart beats fast, your stomach feels fluttery, and it ends soon.',
+        'Hard stress comes from something sad, scary or too big, and it can stay a long time. The sadness of losing somebody you love is called **grief**. It can come and go, and you can laugh and play and still miss somebody.',
+        'Hard stress can show in your body and in what you do. Your head or your stomach may hurt, or you may not sleep or eat well. You may cry over small things. It is not your fault, and a grown-up can help.',
+        'For a grown-up: say the plain word, died, and let a child ask. Keep meals and bedtime the same. If big changes in sleep, eating or play go on, call the child\'s doctor. If a child ever talks about being hurt, or about hurting himself or herself, get help right away.'],
+      keyIdea: 'Good stress comes before something you want to do, and it ends soon. Hard stress hurts and stays, so tell a grown-up you trust.',
+      example: { ...c('lf.stage+lf.bed'), caption: 'Butterflies before a show, and a sad day after a loss. Both are stress.' },
+      pictures: [{ serial: 'P686', alt: 'A girl in a paper crown at the edge of a small school stage, one hand on her belly, smiling a little, with the curtain open beside her', step: 0 }],
+      script: [
+        { say: 'It is almost time for the show! Demetra waits at the edge of the stage. Her heart beats fast, and her stomach feels fluttery, as if butterflies were in there. That is stress.', show: c('lf.wings+lf.stage') },
+        { say: 'Stress is your body getting ready for something big or new. It wakes you up and helps you do your best.', show: c('lf.wings') },
+        { say: 'Demetra walks onto the stage and says her line. Everybody claps! The butterflies are gone, and she feels proud. That was good stress.', show: c('lf.stage') },
+        { say: 'What else could bring good stress? A race, a first ride down a big slide, or a birthday party. It is about something you want to do, and it ends soon.', show: c('lf.race+lf.slide+lf.cake') },
+        { say: 'You can be nervous and excited at the same time. Take a slow breath, and think of the first thing you will do.', show: c('lf.race') },
+        { say: 'Hard stress is different. It comes from something sad, or scary, or much too big, and it can stay a long time.', show: c('lf.bed') },
+        { say: 'Demetra\'s old cat, Button, died. That means his body stopped working, and he cannot come back. She loved him, and she misses him.', show: c('lf.bed') },
+        { say: 'That is a loss. The sadness of losing somebody you love has a name, too. It is called grief.', show: c('lf.bed') },
+        { say: 'A loss can be other things. A best friend moves away and waves from the car. A bear that you love gets left behind.', show: c('lf.van+lf.bear') },
+        { say: 'Hard stress can show in your body. Her stomach hurts, or her head does. Some nights she cannot sleep, and some days she does not want to eat.', show: c('lf.tummy+lf.night') },
+        { say: 'It can show in what she does, too. Small things make her cry, or she holds Mom\'s hand and will not let go.', show: c('lf.cling') },
+        { say: 'Grief can come and go. Demetra cries, and later she plays and laughs. That is okay! She still misses Button, and she did not forget him.', show: c('lf.play') },
+        { say: 'Demetra wonders, did I make it happen? No. A loss like this is nobody\'s fault, and nothing she did or thought made it happen.', show: c('lf.told') },
+        { say: 'What could help? Look at a picture of him, and tell a story about him. And keep the things that stay the same, like the same bedtime story as always.', show: c('lf.photo+lf.story') },
+        { say: 'If a friend is sad, you do not have to fix it. Sit with your friend, and listen.', show: c('lf.sit') },
+        { say: 'Which kind is it? If it hurts, or if it stays, tell a grown-up. Do not keep it a secret. If you are sick and not sad, the grown-up can help with that, too.', show: c('lf.told') },
+        { say: 'Your turn, with a grown-up. Tell about a time you had butterflies, and what happened after. And if you miss somebody, you can tell about that, too.', show: c('lf.wings') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.5B (identify situations that can create positive stress and positive emotions) and 1.5C in part (discuss the signs and symptoms associated with negative stress such as loss or grief; this lesson teaches the signs, and leaves out the child\'s own discussing, which a grown-up hears and the app cannot). The signs of stress in a child are as MedlinePlus lists them, good stress as the Center on the Developing Child at Harvard University tells of it, and grief as the American Academy of Pediatrics and Sesame Workshop do.'],
+    generators: ['qxl-stress-kind', 'qxl-stress-sign', 'qxl-stress-from', 'qxl-stress-help', 'qxl-stress-true'],
+  },
+  {
+    id: 'learning-another-way',
+    title: 'More than one way to learn',
+    tagline: 'Ask, wait, listen, and let a friend do it his own way',
+    requires: ['making-friends'],
+    requiresWhy: 'More than one way to learn builds on kindergarten\'s Making friends, where a child waits for a friend who needs time and finds out what helps. Here a child asks before helping, shows respect with words and with no words, and sees how families work on it together.',
+    lesson: {
+      // New in pass QX. The one new idea: people learn in different ways, and you show respect by asking first and letting a friend do it his way. Kindergarten waits and finds
+      // out what helps; here help can be too much help. Uriel is never named by a condition, he is good at things, and he looks away when he listens, which is fine.
+      paragraphs: ['People learn in different ways. One child hears a book, and another needs more time. That does not tell you how smart anybody is. A **tool**, like headphones or a timer, helps a person show what he knows.',
+        'Ask before you help. If your friend says no, thank you, let him do it. If he says yes, help the way he asks. Talk to him, and not to the grown-up who sits beside him.',
+        'You can show **respect** with words, like take your time. You can show it with no words, with a nod or a smile. Laughing, pointing and rolling your eyes are not kind.',
+        'For a grown-up: families can help a friendship grow. Ask the other family what their child likes and what is hard for him, pick a quiet place or a short visit, and let each person do one part. Your child can speak for himself, and so can his friend.'],
+      keyIdea: 'People learn in different ways. Ask first, wait, and help the way your friend asks. Respect can be said, and it can be shown.',
+      example: { ...c('lf.phones+lf.ask'), caption: 'He hears the book, and his friend asks before he helps.' },
+      pictures: [{ serial: 'P687', alt: 'Two boys at one school table, one with headphones and an open book, the other turned toward him and waiting with his hands on the table', step: 0 }],
+      script: [
+        { say: 'Isko reads a story with his eyes. Uriel puts on headphones and hears the same story. Who knows the story now? Both of them do!', show: c('lf.phones') },
+        { say: 'People learn in different ways. One friend needs more time, and one needs to hear the words. That does not tell you how smart anybody is.', show: c('lf.phones+lf.timer') },
+        { say: 'A tool helps you show what you know. Big print helps when small print is hard to see. Letter keys help when a pencil hurts your hand. A picture plan shows what comes next.', show: c('lf.big+lf.keys+lf.strip') },
+        { say: 'Is it fair that Uriel gets more time? Yes. A short friend gets a stool, and that is fair, too. Each one gets what helps.', show: c('lf.timer+lf.stool') },
+        { say: 'Uriel writes slowly, and his pencil is moving. What should Isko do? Wait for him. If he grabs the pencil, it is not Uriel\'s work any more.', show: c('lf.wait') },
+        { say: 'Now Uriel is stuck. He looks all around. Isko asks first, do you want help? He finds out what Uriel needs, because Uriel may want to do it himself.', show: c('lf.ask') },
+        { say: 'What if Uriel says, no, thank you? Then Isko says okay and lets him do it. What if he says, yes, read this word to me? Then Isko helps the way he asked.', show: c('lf.nope') },
+        { say: 'A helper sits beside Uriel. Isko has a question for Uriel. Who does he talk to? To Uriel! Uriel can answer for himself.', show: c('lf.helper') },
+        { say: 'You can show respect and be kind, with words. Take your time. I like how you did that. Can you tell me more?', show: c('lf.wait') },
+        { say: 'You can show it with no words, too. Nod, smile, turn toward your friend, or make room on the rug.', show: c('lf.nod') },
+        { say: 'Some things are not kind, even with no words. Do not roll your eyes, point, laugh, or turn your back when a friend talks.', show: c('lf.back') },
+        { say: 'Uriel looks away when he listens, and that is okay. People listen in different ways. If you are not sure, ask.', show: c('lf.nod') },
+        { say: 'Friends do not have to do this alone. Families can help a friendship grow. Isko\'s mom calls Uriel\'s dad and asks, what does Uriel like to do?', show: c('lf.phone') },
+        { say: 'He likes puzzles, and loud sounds bother him. So Isko finds a puzzle, and his sister turns the music down. Each one does a part, and Uriel has a good visit.', show: c('lf.visit') },
+        { say: 'What could hurt a friendship? A mean joke, or a party that leaves one friend out. If friends have a fight, the dads can help them talk about it.', show: c('lf.phone') },
+        { say: 'Then they go outside, and Uriel closes his eyes. That is a wren, he says. That is a blue jay! He knows each bird by its song, and now he teaches Isko.', show: c('lf.bird') },
+        { say: 'Your turn, with a grown-up. Take turns showing respect with no words at all. Can you each guess what the other one means? Then say, do you want help? Say it the kindest way you can.', show: c('lf.nod+lf.ask') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS for Health Education, Grade 1 (19 TAC §115.13, Adopted 2020), 1.5A in part (discuss and demonstrate how to treat peers with different learning needs with dignity and respect; this lesson teaches how, and leaves out discussing and demonstrating it, which happen with other people), 1.3D in part (describe ways in which peers and families can work together to build healthy relationships; this lesson teaches ways, and leaves out the child\'s own describing) and 1.3F (identify ways to respectfully communicate verbally and nonverbally), and with the National Health Education Standards, third edition (SHAPE America, 2024), 4.2.5 in part (Demonstrate ways to show kindness and compassion; this lesson teaches the ways, and leaves out demonstrating them). That learning in another way does not tell how smart a person is, and the tools that help, are as the National Institute of Child Health and Human Development tells of them, and asking before you help, waiting for a person to finish and talking to the person himself are as New York State\'s guide on disability etiquette does.'],
+    generators: ['qxl-way-do', 'qxl-way-tool', 'qxl-way-show', 'qxl-way-team', 'qxl-way-why'],
   },
 ]; }
 
@@ -64475,6 +64641,23 @@ const QXK_WORDS = {
 };
 const QXK_TOKENS = Object.entries(QXK_WORDS).map(([k, [n, h]]) => [`hth.${k}`, k, n, h]);
 Object.assign(OP4_SCENES, Object.fromEntries(QXK_TOKENS.map(([t, k]) => [t, qtcdScene('hthScene', { of: k })]))); Object.assign(OP4_NAMED, Object.fromEntries(QXK_TOKENS.map(([t, , n]) => [t, n]))); Object.assign(OP4_HEARD, Object.fromEntries(QXK_TOKENS.map(([t, , , h]) => [t, h])));
+// ---- Grade 1's Health, group L (pass QX, engineer YL): the pictures of When a feeling gets loud, Be a friend to yourself, Good stress, hard stress and More than one way
+// to learn. In plain terms: each word is one little scene, drawn in ui.jsx (QXLUI_DRAW), with what the voice calls it and a word its line must say. A radio stands for a
+// feeling: many waves for a loud one, one small wave for a quiet one.
+const QXL_WORDS = {
+  mad: ['a girl who is mad beside a fallen tower', ['mad']], high: ['a radio turned way up', ['radio|loud']], low: ['a radio turned down low', ['turn|quieter']], ears: ['a girl who does not hear her dad', ['hear']], forget: ['a girl who cannot think which block goes first', ['forget']], fast: ['a girl throwing a block', ['block']],
+  party: ['a girl running out in the rain with no shoes', ['rain']], breathe: ['breathing out slowly', ['breath']], move: ['marching and dancing', ['march|move']], corner: ['drawing in a quiet corner', ['corner']], hug: ['a hug', ['hug']], plan: ['a girl and her brother with a new tower', ['build|tower']], tell: ['a girl telling her dad', ['tell']],
+  trip: ['a boy who tripped on his jump rope', ['rope|yet|trip']], friend: ['a boy with one hand on his heart', ['kind']], rest: ['a boy resting in bed with a cup of water beside him', ['rest']], draw: ['a boy drawing a bird', ['drawing']], steps: ['three steps, and a star at the top', ['step']], chart: ['a chart with four stars', ['chart|goal']],
+  stroll: ['a boy and his grandpa on a walk', ['walk']], rain: ['a boy and his grandpa dancing in the kitchen on a rainy day', ['dance']], puzzle: ['a puzzle with one piece left', ['puzzle']], cat: ['a cat with a full food bowl and an empty water bowl', ['cat']], book: ['a book with a marker in it', ['marker']], jump: ['a boy jumping rope', ['jump']],
+  wings: ['a girl with butterflies on her belly', ['butterflies|stress']], stage: ['a girl on a stage', ['show|stage']], race: ['children at the start of a race', ['race|nervous']], slide: ['a girl at the top of a slide', ['slide']], cake: ['a birthday cake', ['birthday']], bed: ['a cat bed with no cat in it', ['cat|sad']],
+  van: ['a friend waving from a car as it drives away', ['car']], bear: ['a bear left behind on a bench', ['bear']], tummy: ['a girl whose stomach hurts', ['stomach']], night: ['a girl who cannot sleep', ['sleep']], cling: ['a girl holding her mom\'s hand', ['hand']], play: ['a girl playing with a ball', ['plays']],
+  told: ['a girl telling her mom', ['tell|nobody\'s fault']], photo: ['a picture of a cat in a frame', ['picture']], story: ['a bedtime story', ['bedtime story']], sit: ['two friends sitting side by side', ['sit']],
+  phones: ['a boy with a book and headphones', ['hear']], timer: ['a clock with more time', ['more time']], big: ['big print under a magnifying glass', ['big print']], keys: ['letter keys to press', ['keys']], strip: ['a picture plan of the day', ['picture plan']], stool: ['a girl standing on a low stool', ['stool']],
+  wait: ['a boy waiting while his friend writes', ['wait|take your time']], ask: ['a boy asking his friend, do you want help', ['help']], nope: ['a boy shaking his head, no, thank you', ['no, thank you']], helper: ['a boy talking to his friend, with a helper beside them', ['helper']], nod: ['a boy nodding and smiling at his friend', ['nod|listens|no words']], back: ['a boy turning his back on his friend', ['back']],
+  phone: ['a mom and a dad talking on the phone', ['mom|dads']], visit: ['two friends with a puzzle', ['puzzle']], bird: ['two friends listening to a bird', ['bird']],
+};
+const QXL_TOKENS = Object.entries(QXL_WORDS).map(([k, [n, h]]) => [`lf.${k}`, k, n, h]);
+Object.assign(OP4_SCENES, Object.fromEntries(QXL_TOKENS.map(([t, k]) => [t, qtcdScene('qxlScene', { of: k })]))); Object.assign(OP4_NAMED, Object.fromEntries(QXL_TOKENS.map(([t, , n]) => [t, n]))); Object.assign(OP4_HEARD, Object.fromEntries(QXL_TOKENS.map(([t, , , h]) => [t, h])));
 
 // One question: o.wrong lists each wrong choice, why it is wrong here, and the words that name it when it is a picture. The key is what the question is about, so
 // a round asks about one thing once while it can.
@@ -67072,6 +67255,171 @@ Object.assign(GENERATORS, {
   'qxk-food-job': qxkSort(QXK_HELP_SIDES, 'Which helper is best known for that job?', QXK_JOB, 'job'), 'qxk-food-pick': (rng) => qxkPickFood(rng), 'qxk-food-say': (rng) => qxkSayPart(rng), 'qxk-food-group': (rng) => qxkGroup(rng), 'qxk-food-energy': (rng) => qxkEnergy(rng),
   'qxk-sweet-size': (rng) => qxkSize(rng), 'qxk-sweet-right': (rng) => qxkRight(rng), 'qxk-sweet-word': (rng) => qxkWord(rng), 'qxk-sweet-where': (rng) => qxkFrom(rng), 'qxk-sweet-jars': (rng) => qxkJars(rng),
   'qxk-warm-heart': qxkSort(QXK_HEART, 'What is the heart doing now?', QXK_HEART_ROWS, 'heart'), 'qxk-warm-part': qxkSort(QXK_PART, 'Which part of moving is this?', QXK_PART_ROWS, 'part'), 'qxk-warm-gear': (rng) => qxkGear(rng), 'qxk-warm-drink': (rng) => qxkDrink(rng), 'qxk-warm-safe': qxkFact(QXK_SAFE),
+});
+
+// ---- Grade 1's Health, group L (pass QX, engineer YL): the banks of the four lessons on feelings, kind words, stress and learning in different ways.
+// In plain terms: every choice a bank offers is the right one in some other question of it, so no tile can be skipped by habit, and each wrong tap has its own reason. No
+// question asks what has happened to the child who plays, and telling a grown-up is never a wrong choice.
+const qxlAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.sorted || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qxl ${o.k}`], explain: o.explain, visual: null, explainVisual: null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name ? qwhCap(name) : c, why }])), alsoRight: [] });
+const qxlOf = (rng, rows, side) => { const at = pick(rng, rows.map((_, i) => i).filter((i) => rows[i][0] === side)); return [rows[at], at]; };
+// The same few answers for every row, each as likely as the next: a side is its words, why it is wrong elsewhere, and (only where two sides could both fit) which sides may stand against it.
+const qxlSort = (sides, prompt, rows, k, n = 2) => (rng) => { const side = pick(rng, Object.keys(sides)); const [[, story, after], at] = qxlOf(rng, rows, side); const others = shuffle(rng, sides[side][2] || Object.keys(sides).filter((x) => x !== side)).slice(0, n);
+  return qxlAsk(rng, { story, prompt, sorted: Object.keys(sides).filter((x) => x === side || others.includes(x)).map((x) => sides[x][0]), answer: sides[side][0], k: `${k} ${at}`, explain: `${sides[side][0]}. ${after}`, wrong: others.map((x) => [sides[x][0], sides[x][1]]) }); };
+// The same, answered by a picture: a side is its token, what a voice calls it and why it is wrong elsewhere.
+const qxlTile = (sides, prompts, rows, k, n = 2) => (rng) => { const side = pick(rng, Object.keys(sides)); const [[, story, after], at] = qxlOf(rng, rows, side); const others = shuffle(rng, Object.keys(sides).filter((x) => x !== side)).slice(0, n);
+  return qxlAsk(rng, { story, prompt: prompts, answer: `civic:lf.${side}`, k: `${k} ${at}`, explain: after, wrong: others.map((x) => [`civic:lf.${x}`, sides[x][1], sides[x][0]]) }); };
+// Two lists that can never both be right: yes is asked for by the first question and no by the second, so one right choice stands among two of the other list. Each line
+// is its words and what is said about them.
+const qxlTwo = (yes, no, asks, k) => (rng) => { const up = rng() < 0.5; const [mine, theirs] = up ? [yes, no] : [no, yes]; const at = randInt(rng, 0, mine.rows.length - 1); const [a, after] = mine.rows[at];
+  return qxlAsk(rng, { prompt: asks[up ? 0 : 1], answer: a, k: `${k} ${up ? 'y' : 'n'}${at}`, explain: `${a}. ${after}`, wrong: shuffle(rng, theirs.rows).slice(0, 2).map(([c, w]) => [c, `${theirs.why} ${w}`]) }); };
+// Why? and what helps?: each row's answer is offered to other rows only where it is false there (its fifth place names those rows), and the reason says what it does answer.
+const qxlSwap = (rows, k) => (rng) => { const r = pick(rng, rows); return qxlAsk(rng, { story: r.s, prompt: r.q, answer: r.a, k: `${k} ${r.k}`, explain: `${r.a}. ${r.e}`, wrong: shuffle(rng, r.no).slice(0, 2).map((x) => { const o = rows.find((y) => y.k === x); return [o.a, `${o.is}, and this is something else.`]; }) }); };
+
+// ---- When a feeling gets loud: what it did, which way to calm down fits, what comes next, and how loud it is now.
+const QXL_DOES = { ears: ['It stopped her listening', 'is for words that went right past her.'], memory: ['It made her forget', 'is for a thing she knew that slipped away.'], fast: ['It made her act too fast', 'is for something she did before she could think.'] };
+const QXL_DOES_ROWS = [
+  ['ears', 'Xenia is so mad that she does not hear Dad call her name.', 'Her name went right past her.'], ['ears', 'The teacher says, line up by the door. Xenia is so excited that she never hears it.', 'The teacher\'s words went right past her.'], ['ears', 'Grandma says where the scarf is. Xenia is so upset that she does not hear one word.', 'Grandma\'s words went right past her.'],
+  ['ears', 'Her brother says, I am sorry. Xenia is so angry that she does not hear him.', 'His sorry went right past her.'], ['ears', 'The coach tells how to play. Xenia is so scared of the big ball that she hears none of it.', 'The coach\'s words went right past her.'],
+  ['memory', 'Xenia knows her address. Now she is so scared that it will not come into her head.', 'It will come back when she is calm.'], ['memory', 'Xenia can tie a bow. Now she is so mad that she cannot think what comes after the first loop.', 'It will come back when she is calm.'], ['memory', 'Xenia knows the whole song. On the day of the show she is so nervous that the words are gone.', 'They will come back when she is calm.'],
+  ['memory', 'Xenia put her mitten in a safe place. Now she is so upset that she cannot think where.', 'It will come back when she is calm.'], ['memory', 'Xenia knows her friend\'s name. She is so excited to see him that the name is gone!', 'It will come back when she is calm.'],
+  ['fast', 'Xenia is so mad that she rips up her drawing. A minute later she wants it back.', 'She did it before she could think.'], ['fast', 'Xenia is so angry that she shouts a mean word. Right away she wishes she had not.', 'She said it before she could think.'], ['fast', 'Xenia is so happy that she jumps up, and she knocks over her milk.', 'She jumped before she could think.'],
+  ['fast', 'Xenia is so excited that she opens the gift. Then she sees that it is for her brother.', 'She opened it before she could think.'], ['fast', 'Xenia is so upset that she kicks the wall. Now her toe hurts.', 'She kicked before she could think.'],
+];
+const QXL_FITS = { breathe: ['Breathing out slowly', 'can help, too. But listen again for what fits right here.'], move: ['Marching and dancing', 'can help, too. But listen again for what fits right here.'], corner: ['Drawing in a quiet corner', 'can help, too. But listen again for what fits right here.'], hug: ['A hug', 'can help, too. But listen again for what fits right here.'] };
+const QXL_FITS_ROWS = [
+  ['breathe', 'Xenia is on the bus with her seat belt on, and both hands are full. She sits by herself.', 'She can breathe out slowly right in her seat.'], ['breathe', 'Xenia says, I will calm down with nothing but air.', 'A slow breath out needs only air.'], ['breathe', 'It is quiet time, and Xenia has to sit still in her chair. She wants a way that nobody will notice.', 'Nobody will notice a slow breath out.'], ['breathe', 'Nobody is near Xenia. Her arms are full of books, and she has to stand still.', 'She can breathe out slowly right where she stands.'],
+  ['move', 'It is recess, and Xenia\'s legs want to go, go, go.', 'Recess is a good time to move that energy out.'], ['move', 'Xenia says, this mad feeling wants to stomp and jump!', 'She can move that energy out.'], ['move', 'Music is on in the gym, and Xenia feels jumpy all over.', 'She can move that energy out to the music.'],
+  ['corner', 'The room is full of people. Xenia says, I want to be by myself for a while.', 'A quiet corner is a good place to be by herself.'], ['corner', 'Xenia says, too many people are talking to me. I want to sit down with my crayons.', 'She can draw where nobody talks to her.'], ['corner', 'Her cousins are loud today. Xenia wants a soft spot with no noise.', 'It is quiet there.'],
+  ['hug', 'Xenia says, I do not want to be alone. I want somebody close to me.', 'Somebody she loves can hold her close.'], ['hug', 'Grandma opens her arms, and Xenia wants to feel safe and warm.', 'Grandma can hold her close.'], ['hug', 'Xenia is sad, and she asks Dad, can you hold me?', 'Dad can hold her close.'],
+];
+const QXL_NEXT = { calm: ['Calm down', 'is the first step, for when the feeling is loud.'], plan: ['Think of a plan', 'is for when she can think and has no plan yet.'], act: ['Try the plan', 'is for when she knows what she wants to try.'] };
+const QXL_NEXT_ROWS = [
+  ['calm', 'Xenia is shouting, and her hands are tight.', 'The feeling is loud, so she turns it down first.'], ['calm', 'Xenia stomps her feet, and she cannot hear a word that Dad says.', 'The feeling is loud, so she turns it down first.'], ['calm', 'Her face is hot, and she wants to throw a block.', 'The feeling is loud, so she turns it down first.'], ['calm', 'Xenia took one slow breath. Her heart still pounds, and she cannot think.', 'The feeling is still loud, so she turns it down some more.'], ['calm', 'Xenia is so excited that she runs in circles, and she does not hear Grandpa.', 'A happy feeling can be loud, too.'],
+  ['plan', 'Xenia\'s hands are soft again. The tower is still down, and she has no idea what to do about it.', 'She is calm, so now she can think.'], ['plan', 'Her breath is slow. She wants a turn on the swing, and she does not know how to get one.', 'She is calm, so now she can think.'], ['plan', 'Xenia took a walk, and she feels quiet inside. Her book is still lost, and she has no idea where to look.', 'She is calm, so now she can think.'], ['plan', 'Xenia can hear Dad again. There is paint on her picture, and she wonders what she could do.', 'She is calm, so now she can think.'], ['plan', 'Xenia is calm now. She and her brother both want the red truck, and they need an idea.', 'She is calm, so now she can think.'],
+  ['act', 'Xenia is calm, and she has an idea. She will ask for the next turn on the swing.', 'She is calm and has a plan. Now she can do it.'], ['act', 'Xenia can think now. She will build with the big blocks at the bottom.', 'She is calm and has a plan. Now she can do it.'], ['act', 'Her hands are soft, and she knows who to ask. Dad will help her look for the book.', 'She is calm and has a plan. Now she can do it.'], ['act', 'Xenia feels quiet inside. She will turn the paint spot into a flower.', 'She is calm and has a plan. Now she can do it.'], ['act', 'Her breath is slow. She and her brother will take turns with the red truck.', 'She is calm and has a plan. Now she can do it.'],
+];
+const QXL_DIAL = { high: ['The radio turned way up', 'is for a loud feeling. Listen to her body and her words again.'], low: ['The radio turned down low', 'is for a quiet feeling. Listen to her body and her words again.'] };
+const QXL_DIAL_ROWS = [
+  ['high', 'Xenia\'s hands are tight, and her heart pounds.', 'Tight hands and a pounding heart are clues that the feeling is loud.'], ['high', 'Dad says her name three times, and Xenia does not hear him.', 'She cannot hear, so the feeling is loud.'], ['high', 'Xenia plays this game every day. Now she cannot think what comes next.', 'She cannot think, so the feeling is loud.'], ['high', 'Xenia wants to kick the chair.', 'She wants to act too fast, so the feeling is loud.'], ['high', 'Every word comes out of Xenia as a shout.', 'A shout is a clue that the feeling is loud.'], ['high', 'Xenia is so happy that she cannot sit or stop talking.', 'A happy feeling can be loud, too.'],
+  ['low', 'Xenia\'s hands are soft, and her breath is slow.', 'Soft hands and a slow breath are clues that the feeling is quiet.'], ['low', 'Dad asks a question, and Xenia hears it and answers.', 'She can hear again, so the feeling is quieter.'], ['low', 'Xenia still feels a little sad, and she can think of what to do.', 'She can think, so the feeling is quieter.'], ['low', 'Xenia knows again which block goes first.', 'She can think, so the feeling is quieter.'], ['low', 'Xenia says in a soft voice, I felt mad.', 'A soft voice is a clue that the feeling is quieter.'], ['low', 'Xenia waits for her turn, and it feels okay.', 'She can wait, so the feeling is quiet.'],
+];
+const QXL_TRUE = ['Which one is true about loud feelings?', 'Which one is not true about loud feelings?'];
+const QXL_LOUD_YES = { why: 'is true.', rows: [['A slow breath out helps your heart slow down', 'Try it now!'], ['You can be too excited to listen', 'Think of a party.'], ['Every feeling is okay to have', 'You just turn a loud one down.'], ['Moving can help you calm down', 'It lets extra energy out.'], ['Thinking is easier when a feeling is quiet', 'So calm down first.'], ['If one way does not help, you can try another', 'There are many ways.'], ['You can say, I need a minute', 'Then you talk when you are ready.']] };
+const QXL_LOUD_NO = { why: 'is not true.', rows: [['You must make every feeling go away', 'You only turn it down.'], ['Only mad feelings can be loud', 'A happy one can be, too.'], ['You think best when you are very, very mad', 'A loud feeling covers up thinking.'], ['Everybody calms down in the same way', 'People pick different ways.'], ['You have to calm down all alone', 'A grown-up can help.'], ['A loud feeling means that you are bad', 'Everybody has loud feelings.'], ['You should make your plan while you shout', 'The plan comes after.']] };
+
+// ---- Be a friend to yourself: what he says to himself, the steps of a goal in order, what is easy and what is a place to grow, what is left of a job, and why.
+const QXL_SELF = [
+  ['Mehmet trips on the jump rope.', ['This is hard, and I can try again', 'I got two jumps today'], ['I am so bad at this', 'I always mess up']], ['Mehmet spells a word wrong.', ['I know most of the letters', 'I can look at it again'], ['I am not smart', 'I can never do anything right']],
+  ['Mehmet spills the paint.', ['It was an accident, and I can wipe it up', 'I can ask for a sponge'], ['I ruin it every time', 'I should never paint again']], ['Mehmet loses the game.', ['I had fun, and I can play again', 'I learned a new move'], ['I am the worst player in the world', 'Nobody will want me on a team']],
+  ['Mehmet reads slowly.', ['I can take my time', 'I read one more page than last week'], ['I am too slow for books', 'I will never read well']], ['Mehmet draws a horse, and it looks like a dog.', ['It is a very good dog', 'My next horse can have longer legs'], ['All of my drawings are ugly', 'I should throw my crayons away']],
+  ['Mehmet is too tired to finish his puzzle.', ['I can rest now and come back tomorrow', 'I found ten pieces today'], ['I will never finish one', 'I always give up']], ['Mehmet forgets one word of the song.', ['I know all of the other words', 'I can ask what comes next'], ['I wreck every song', 'My head is no good']],
+];
+function qxlSelf(rng) { const at = randInt(rng, 0, QXL_SELF.length - 1); const [story, kind, mean] = QXL_SELF[at]; const up = rng() < 0.5; const a = pick(rng, up ? kind : mean);
+  return qxlAsk(rng, { story, prompt: up ? 'Which words are kind?' : 'Which words are not kind?', answer: a, k: `self ${at}`, explain: up ? `${a}. Those words are true, and they help him go on.` : `${a}. He would not say that to a friend.`, wrong: (up ? shuffle(rng, mean) : shuffle(rng, kind)).map((c) => [c, up ? 'would hurt a friend, so it can hurt him, too.' : 'is kind. He could tell a friend that.']) }); }
+// A goal and its three steps, always in this order: the middle one cannot come before the first, or the last before the middle.
+const QXL_GOALS = [
+  ['to jump rope five times in a row', ['Swing the rope over his head', 'Jump over the rope one time', 'Jump five times in a row']], ['to read a book out loud to his little sister', ['Pick out a book for her', 'Practice the words in that book', 'Read it out loud to her']], ['to make a card for Grandma', ['Fold the paper in half', 'Write a note inside the card', 'Give the card to Grandma']],
+  ['to grow his own beans', ['Put a seed in the dirt', 'Water the little plant', 'Pick the beans and eat them']], ['to sing a new song', ['Learn the first line', 'Learn the rest of the lines', 'Sing the whole song to Mom']], ['to make soup with Dad', ['Wash the carrots in the sink', 'Help Dad put the carrots in the pot', 'Eat the soup with Dad']],
+  ['to clean out his desk', ['Take everything out of the desk', 'Wipe the empty desk', 'Put his things back in']], ['to walk with Grandpa all the way to the pond this month', ['Walk to the corner and back', 'Walk half of the way', 'Walk all the way to the pond']],
+];
+function qxlStep(rng) { const at = randInt(rng, 0, QXL_GOALS.length - 1); const [goal, steps] = QXL_GOALS[at]; const i = randInt(rng, 0, 2); const w = (j) => (i === 0 ? 'comes later. Something small has to happen before that.' : i === 2 ? 'comes earlier. After that, the goal is not done yet.' : j === 0 ? 'is done already. Listen to what he did.' : 'comes last. There is one step before that.');
+  return qxlAsk(rng, { story: `Mehmet's goal is ${goal}.${i === 1 ? ` He did the first step, ${steps[0].charAt(0).toLowerCase()}${steps[0].slice(1)}.` : ''}`, prompt: ['Which step comes first?', 'What is his next step?', 'Which step comes last?'][i], answer: steps[i], k: `goal ${at}`, explain: `${steps[i]}. ${['That one is small, and he can start with it.', 'One small step at a time.', 'Then his goal is done!'][i]}`, wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [steps[j], w(j)]) }); }
+const QXL_GROW = { easy: ['Easy for him now', 'is for a thing he can do well already.'], grow: ['A place to grow', 'is for a thing that he is still learning.'] };
+const QXL_GROW_ROWS = [
+  ['easy', 'Mehmet ties his shoes every morning, all by himself.', 'He can do it already.'], ['easy', 'Mehmet draws birds, and he does not need any help.', 'He can do it already.'], ['easy', 'Mehmet counts to one hundred, and he gets it right every time.', 'He can do it already.'], ['easy', 'Mehmet used to need help with his zipper. Now he zips it up alone.', 'He learned it, and now he can do it.'], ['easy', 'Mehmet can sing the whole song with his eyes closed.', 'He can do it already.'], ['easy', 'Mehmet feeds the cat every day, and he never needs help.', 'He can do it already.'],
+  ['grow', 'Mehmet says, I cannot whistle yet.', 'Yet means that he is still learning.'], ['grow', 'Mehmet still mixes up two letters when he writes.', 'He is still learning them.'], ['grow', 'Mehmet can float in the pool with Dad, but he cannot swim yet.', 'Yet means that he is still learning.'], ['grow', 'It is hard for Mehmet to wait for his turn. He is working on it.', 'He is still learning to wait.'], ['grow', 'Mehmet puts on his helmet, and he can ride his bike if Mom holds on to it.', 'He is still learning to ride alone.'], ['grow', 'Mehmet reads the first page, and then he gets stuck on the long words.', 'He is still learning the long words.'],
+];
+// A job in three parts, two of them done: any part can be the one that is left.
+const QXL_JOBS = [
+  ['To feed the cat', ['fill the food bowl', 'fill the water bowl', 'put the bag away'], ['filled the food bowl', 'filled the water bowl', 'put the bag away'], 'the cat has all it needs'], ['To set the table', ['put out the plates', 'put out the cups', 'put out the spoons'], ['put out the plates', 'put out the cups', 'put out the spoons'], 'everybody can eat'],
+  ['To get ready for the snow', ['zip his coat', 'pull on his hat', 'put on his mittens'], ['zipped his coat', 'pulled on his hat', 'put on his mittens'], 'he is warm all over'], ['To clean up the paint', ['close the jars', 'wash the brushes', 'wipe the table'], ['closed the jars', 'washed the brushes', 'wiped the table'], 'the paint is ready for next time'],
+  ['To clean up his room', ['pick up the blocks', 'pick up the cars', 'pick up the books'], ['picked up the blocks', 'picked up the cars', 'picked up the books'], 'nobody will trip'], ['To pack his backpack', ['put in his lunch', 'put in his folder', 'put in his water bottle'], ['put in his lunch', 'put in his folder', 'put in his water bottle'], 'he is ready for school'],
+  ['To make the bed', ['pull up the sheet', 'spread out the blanket', 'put the pillow on top'], ['pulled up the sheet', 'spread out the blanket', 'put the pillow on top'], 'the bed is ready for tonight'],
+];
+function qxlLeft(rng) { const at = randInt(rng, 0, QXL_JOBS.length - 1); const [job, parts, done, so] = QXL_JOBS[at]; const i = randInt(rng, 0, 2); const [a, b] = [0, 1, 2].filter((j) => j !== i);
+  return qxlAsk(rng, { story: `${job}, Mehmet has to ${parts[0]}, ${parts[1]} and ${parts[2]}. He ${done[a]}, and he ${done[b]}.`, prompt: 'What is left to do?', answer: qwhCap(parts[i]), k: `job ${at}`, explain: `${qwhCap(parts[i])}. Then the job is finished, and ${so}.`, wrong: [a, b].map((j) => [qwhCap(parts[j]), 'is done already. Listen again to what he did.']) }); }
+const QXL_SELF_WHY = [
+  { k: 'small', q: 'Mehmet has a big goal. Why does he start with a small step?', a: 'He can do it today', e: 'A small step gets him started.', is: 'is about a step that is small', no: ['cat', 'rain', 'mark'] },
+  { k: 'chart', q: 'Why does Mehmet put a star on his chart for each step?', a: 'He can see how far he has come', e: 'The stars show each step he did.', is: 'is about his chart', no: ['cat', 'rain', 'rest'] },
+  { k: 'cat', q: 'Why does Mehmet finish feeding the cat?', a: 'She needs food and water', e: 'Half of the job is not enough for her.', is: 'is about the cat', no: ['rain', 'mark', 'yet', 'chart'] },
+  { k: 'kind', q: 'Why does Mehmet say kind words to himself?', a: 'They help him try again', e: 'Kind words help him go on.', is: 'is about kind words', no: ['cat', 'chart', 'mark', 'rain'] },
+  { k: 'yet', q: 'Why does Mehmet say, I cannot do it yet?', a: 'He is still learning it', e: 'The word yet says that he can get there.', is: 'is about the word yet', no: ['cat', 'chart', 'mark', 'rest'] },
+  { k: 'rain', q: 'It rains on walking day. Why do Mehmet and Grandpa dance in the kitchen?', a: 'They change the plan and keep the goal', e: 'A rainy day does not end a goal.', is: 'is about the rainy day', no: ['cat', 'mark', 'chart'] },
+  { k: 'mark', q: 'It is time for bed. Why does Mehmet put a marker in his book?', a: 'He can come back to his place', e: 'Tomorrow he reads on from there.', is: 'is about his book', no: ['cat', 'rain', 'yet', 'kind'] },
+  { k: 'rest', q: 'Why does Mehmet rest when he is tired?', a: 'It is kind to his body', e: 'Rest is one way to be kind to yourself.', is: 'is about his rest', no: ['cat', 'chart', 'mark', 'yet'] },
+  { k: 'ask', q: 'The word is too long to read alone. Why does Mehmet ask Mom?', a: 'She can help him with it', e: 'Asking for help is kind to yourself, too.', is: 'is about asking Mom', no: ['cat', 'rain', 'chart', 'rest'] },
+];
+
+// ---- Good stress, hard stress: which kind it is, how it can show, where it comes from, what could help, and what is true.
+const QXL_KIND = { good: ['Good stress', 'comes before something you want to do, and it ends soon.'], hard: ['Hard stress', 'comes from something sad, scary or too big, and it can stay.'] };
+const QXL_KIND_ROWS = [
+  ['good', 'Demetra cannot wait for her first day on the team. Her stomach flutters all the way there.', 'She wants to go, and the flutter will end soon.'], ['good', 'The race is about to start. Demetra\'s heart beats fast, and she grins.', 'She wants to run, and it ends soon.'], ['good', 'Demetra\'s knees wobble. Then she sings her song, and she feels proud.', 'She wanted to sing, and now it is over.'], ['good', 'Her new baby brother comes home today, and Demetra hops from foot to foot.', 'She is excited to meet him.'],
+  ['good', 'Demetra shows her project to the class. Her hands shake a little, and then everybody claps.', 'It helped her do her best, and it ended soon.'], ['good', 'Demetra looks down the big slide and takes a breath. Down she goes, and she wants to go again!', 'She wanted to do it, and it ended soon.'], ['good', 'Everybody hides in the dark to surprise Grandpa. Demetra\'s heart goes thump, thump.', 'It is about something fun, and it ends soon.'],
+  ['hard', 'Her best friend moved away last month. Demetra\'s stomach still hurts at recess.', 'It comes from a loss, and it stays.'], ['hard', 'Demetra misses her old cat, and she has not felt like eating for days.', 'It comes from a loss, and it stays.'], ['hard', 'Mom has been in the hospital for a week, and Demetra cannot sleep.', 'It is scary, and it stays.'], ['hard', 'A kid is mean to Demetra every day. Every morning her head hurts.', 'It hurts, and it stays. A grown-up needs to know.'],
+  ['hard', 'Demetra had to leave her old school, and she cries at night.', 'It comes from a loss, and it stays.'], ['hard', 'Grandpa is very sick, and Demetra worries about him day after day.', 'It is scary, and it stays.'], ['hard', 'A storm broke Demetra\'s house. For weeks she jumps at every loud sound.', 'It was scary, and it stays.'],
+];
+const QXL_SIGN_YES = { why: 'can be a sign.', rows: [['Her stomach hurts for days', 'Hard stress can show there.'], ['She cannot fall asleep', 'Hard stress can show at night.'], ['Her head hurts day after day', 'Hard stress can show there.'], ['She does not want to eat', 'Hard stress can show at supper.'], ['Small things make her cry', 'It can change what she does.'], ['She does not want to play with anybody', 'It can change what she does.'], ['She will not let go of Mom\'s hand', 'It can change what she does.']] };
+const QXL_SIGN_NO = { why: 'is not one.', rows: [['She sleeps all night long', 'She rests well.'], ['She eats all of her supper', 'She is hungry, as always.'], ['She plays tag with her friends', 'She wants to play.'], ['She paints a picture for fun', 'She likes to paint.'], ['She hums a song on the way to school', 'She feels fine.'], ['She helps Dad water the plants', 'It is a day like any other.'], ['She tells her brother a joke', 'She wants to laugh with him.']] };
+const QXL_FROM_GOOD = [['stage', 'the girl on a stage'], ['race', 'the start of a race'], ['slide', 'the girl at the top of a slide'], ['cake', 'the birthday cake']]; const QXL_FROM_LOSS = [['bed', 'the empty cat bed'], ['van', 'the friend who moves away'], ['bear', 'the bear left behind']];
+const QXL_FROM_SAY = { stage: 'A show can give you butterflies, and then you feel proud.', race: 'A race can make your heart beat fast, and it ends soon.', slide: 'A first big slide can give you butterflies, and it ends soon.', cake: 'A party can make you nervous and excited at the same time.', bed: 'The cat is gone, and somebody misses him.', van: 'A friend is moving away, and that hurts.', bear: 'Somebody lost a bear that they love.' };
+function qxlFrom(rng) { const good = rng() < 0.5; const [mine, theirs] = good ? [QXL_FROM_GOOD, QXL_FROM_LOSS] : [QXL_FROM_LOSS, QXL_FROM_GOOD]; const [t] = pick(rng, mine);
+  return qxlAsk(rng, { prompt: pick(rng, good ? ['Which one could bring good stress?', 'Which one could give you happy butterflies?'] : ['Which one shows a loss?', 'Which one could make somebody feel grief?']), answer: `civic:lf.${t}`, k: `from ${t}`, explain: QXL_FROM_SAY[t], wrong: shuffle(rng, theirs).slice(0, 2).map(([x, name]) => [`civic:lf.${x}`, good ? 'shows a loss. Look for something fun that ends soon.' : 'is about something fun. Look for something that somebody misses.', name]) }); }
+const QXL_HELP = [
+  { k: 'cat', s: 'Demetra misses her old cat, Button.', q: 'What could help?', a: 'Tell a story about him', e: 'It helps to remember somebody you love.', is: 'helps when you miss a pet', no: ['phone', 'line', 'sit'] },
+  { k: 'phone', s: 'Demetra\'s best friend moved away, and Demetra misses her voice.', q: 'What could help?', a: 'Ask Mom to call the friend', e: 'She can hear her friend\'s voice again.', is: 'helps when a friend is far away', no: ['cat', 'line', 'sit'] },
+  { k: 'line', s: 'It is almost Demetra\'s turn in the show, and she has butterflies.', q: 'What could help?', a: 'Breathe slowly and think of her first line', e: 'Then she is ready to start.', is: 'helps before a show', no: ['cat', 'sit', 'same'] },
+  { k: 'fault', s: 'Demetra thinks, did I make Button get sick?', q: 'What could Mom tell her?', a: 'It was nobody\'s fault', e: 'Nothing she did or thought made it happen.', is: 'is about whose fault a loss is', no: ['line', 'phone'] },
+  { k: 'same', s: 'The family has a new home, and at bedtime all of it feels strange.', q: 'What could help?', a: 'Read the same bedtime story as always', e: 'It helps when some things stay the same.', is: 'helps at bedtime', no: ['line', 'sit', 'cat'] },
+  { k: 'okay', s: 'Demetra laughed at recess. Then she thinks, did I forget Button?', q: 'What could Mom tell her?', a: 'You can play and still miss somebody', e: 'Grief can come and go.', is: 'is about playing on a sad day', no: ['line', 'phone'] },
+  { k: 'sit', s: 'Zenon\'s dog ran away, and Zenon is crying. Demetra is his friend.', q: 'What could Demetra do?', a: 'Sit with him and listen', e: 'She does not have to fix it.', is: 'helps when a friend is sad', no: ['line', 'same', 'phone'] },
+  { k: 'tell', s: 'Demetra\'s stomach has hurt every day this week, and she does not know why.', q: 'What should she do?', a: 'Tell a grown-up she trusts', e: 'The grown-up can find out how to help.', is: 'is always a good idea', no: ['line', 'sit', 'same'] },
+];
+const QXL_TRUTH = ['Which one is true?', 'Which one is not true?'];
+const QXL_STRESS_YES = { why: 'is true.', rows: [['Stress is your body getting ready', 'Something big is coming.'], ['Good stress ends soon', 'Think of a race.'], ['Grief is the sadness after a loss', 'It has a name.'], ['Grief can come and go', 'You can cry, and later play.'], ['A grown-up can help with hard stress', 'You are not alone.'], ['You can be nervous and excited together', 'Think of a show.'], ['A friend who moves away is a loss, too', 'You miss that friend.']] };
+const QXL_STRESS_NO = { why: 'is not true.', rows: [['A loss happens because you were bad', 'It is nobody\'s fault.'], ['It is wrong to cry', 'It is okay to cry.'], ['If you laugh, you forgot who you miss', 'You can laugh and miss somebody.'], ['All stress is bad', 'Some stress helps you.'], ['You should keep hard stress a secret', 'Tell a grown-up.'], ['Hard stress never shows in your body', 'A stomach can hurt.'], ['Only a person can be missed', 'You can miss a pet, too.']] };
+
+// ---- More than one way to learn: what to do now, which tool helps, how respect shows, what helps a friendship grow, and why.
+const QXL_DO = { ask: ['Ask him what he needs', 'is for a friend who looks stuck and has said nothing yet.', ['wait', 'stop', 'way']], wait: ['Wait for him', 'is for a friend who is busy with his own work or words.', ['ask', 'way']], stop: ['Say okay, and let him do it', 'is for a friend who said no, thank you.', ['ask', 'way']], way: ['Help the way he asked', 'is for a friend who told you just how.', ['wait', 'stop', 'ask']] };
+const QXL_DO_ROWS = [
+  ['ask', 'Uriel turns his puzzle piece around ten times. Then he puts it down and looks all around.', 'He looks stuck, so ask before you help.'], ['ask', 'Uriel\'s headphones make no sound. He pushes every button, and he frowns.', 'He looks stuck, so ask before you help.'], ['ask', 'All of Uriel\'s cards fall on the floor. He looks up at Isko.', 'He may want help, so ask first.'], ['ask', 'Uriel reaches for a book on a high shelf, and he cannot get it.', 'He looks stuck, so ask before you help.'],
+  ['wait', 'Uriel tells a story, and he stops to find the next word.', 'The word is on its way.'], ['wait', 'Uriel writes slowly, and his pencil is moving the whole time.', 'He is doing his own work.'], ['wait', 'Isko asks a question, and Uriel is thinking about his answer.', 'A good answer can take time.'], ['wait', 'Uriel says, I am almost done. He puts in the last pieces one at a time.', 'He is doing his own work.'],
+  ['stop', 'Isko asks, do you want help? Uriel says, no, thank you.', 'He said no, so he does it himself.'], ['stop', 'Isko holds out his hand to help. Uriel shakes his head, and he goes on alone.', 'He said no with his head, so he does it himself.'], ['stop', 'Isko reaches for the glue. Uriel says, I want to do that part myself.', 'He said what he wants, so he does it himself.'], ['stop', 'Isko starts to help with the zipper. Uriel says, stop, I know how!', 'He said no, so he does it himself.'],
+  ['way', 'Uriel says, yes, please. Can you read this word to me?', 'He asked for one word, so read him one word.'], ['way', 'Uriel says, can you hold the paper still while I cut?', 'He wants to do the cutting himself.'], ['way', 'Uriel says, show me the first part, and I will do the rest.', 'Show him the first part, and then stop.'], ['way', 'Uriel says, can you talk a little softer, please?', 'He told Isko just what helps.'],
+];
+const QXL_TOOL = { phones: ['A book with headphones', 'helps somebody who learns best by hearing the words.'], strip: ['A picture plan of the day', 'helps somebody who wants to see what comes next.'], big: ['Big print', 'helps somebody who cannot see small print well.'], timer: ['A clock with more time', 'helps somebody who needs longer to finish.'], keys: ['Letter keys', 'help somebody whose hand hurts with a pencil.'] };
+const QXL_TOOL_ROWS = [
+  ['phones', 'Uriel mixes up the letters on the page. When he hears the story, he knows it all.', 'He can hear the story and know it as well as anybody.'], ['phones', 'Uriel wants to know the story, and his ears learn faster than his eyes.', 'His ears can do the work.'], ['phones', 'Uriel says, please read it out loud to me. But his teacher is busy.', 'The headphones read it to him.'],
+  ['strip', 'Uriel worries when he does not know what comes after lunch.', 'Now he can see what comes next.'], ['strip', 'Uriel keeps asking, what are we doing next?', 'Now he can see what comes next.'], ['strip', 'A new day at camp is easier for Uriel when he can see every part of it in order.', 'Now he can see each part.'],
+  ['big', 'The words in this book are too small for Zenon to see.', 'Now he can see each word.'], ['big', 'Zenon holds the page right up to his nose to see the letters.', 'Now he can see the letters from his chair.'], ['big', 'Zenon can read the sign on the wall, but not the tiny words on the page.', 'Now the words on the page are large, too.'],
+  ['timer', 'Everybody else is done. Zenon knows how to do the rest, and he is only halfway.', 'Now he can finish it.'], ['timer', 'Zenon thinks for a long while, and then he gets it right.', 'Now he does not have to hurry.'], ['timer', 'Zenon says, please do not stop yet. I am still working.', 'Now he can finish it.'],
+  ['keys', 'Zenon knows just what to write, but holding a pencil hurts his hand.', 'He can press the letters, and his hand will not hurt.'], ['keys', 'Uriel\'s pencil letters come out so shaky that nobody can read them.', 'Now everybody can read what he has to say.'], ['keys', 'Zenon says, I want to write my story without a pencil.', 'He can press the letters.'],
+];
+const QXL_SHOW = { say: ['Kind, with words', 'is for something kind that he says.'], show: ['Kind, with no words', 'is for something kind that he does without talking.'], not: ['Not kind', 'is for something that could hurt his friend.'] };
+const QXL_SHOW_ROWS = [
+  ['say', 'Isko says, I like how you did that.', 'He says something kind.'], ['say', 'Isko asks, can you tell me more?', 'He asks because he cares.'], ['say', 'Isko says, take your time.', 'Those words give his friend time.'], ['say', 'Isko says, thank you for waiting for me.', 'He says something kind.'], ['say', 'Isko says, good morning, Uriel. Come and sit with us.', 'He says something kind.'],
+  ['show', 'Isko nods while Uriel talks.', 'A nod can say, I hear you.'], ['show', 'Isko turns toward Uriel and smiles.', 'A smile can say, I am glad you are here.'], ['show', 'Uriel finishes his work. Isko looks over and gives him a thumbs up.', 'A thumb can say, good job.'], ['show', 'Isko moves over on the rug to make room, and he pats the spot.', 'That can say, come and sit here.'], ['show', 'Isko holds the door open until Uriel gets there.', 'That can say, I will wait for you.'],
+  ['not', 'Isko rolls his eyes when Uriel reads.', 'Eyes can hurt somebody with no words at all.'], ['not', 'Uriel is talking, and Isko turns his back.', 'That can say, I do not care.'], ['not', 'Isko points at the headphones and laughs.', 'Laughing at a tool can hurt.'], ['not', 'Isko says, hurry up, you are so slow.', 'Those words can hurt.'], ['not', 'Isko whispers a joke about Uriel to another kid.', 'A joke about somebody can hurt.'],
+];
+const QXL_TEAM_YES = { why: 'helps it grow.', rows: [['The two families eat at the park together', 'They get to know one another.'], ['Mom asks Uriel\'s dad what Uriel likes', 'Then they can plan a good visit.'], ['His sister turns the music down for Uriel', 'She does her part.'], ['The dads help the boys talk about a fight', 'Grown-ups can help mend it.'], ['Grandma saves a chair for Uriel', 'Now he knows he is wanted.'], ['The friends pick a game that everybody can play', 'Everybody gets a turn.'], ['Both families pick a day for the next visit', 'Now they have a plan.']] };
+const QXL_TEAM_NO = { why: 'could hurt it.', rows: [['The friends laugh at the way Uriel talks', 'He may stop talking.'], ['Everybody is asked to the party but Uriel', 'He is left out.'], ['A cousin tells a mean joke about Uriel', 'A joke can hurt.'], ['The friends change the rules so Uriel loses', 'That is not fair.'], ['Nobody tells Uriel that the game has moved', 'He is left alone.'], ['Isko promises to call, and he never does', 'A friend counts on a promise.'], ['A friend hides Uriel\'s headphones', 'He needs that tool.']] };
+const QXL_WAY_WHY = [
+  { k: 'ask', q: 'Why does Isko ask before he helps?', a: 'Uriel may want to do it himself', e: 'It is his work, so he gets to say.', is: 'is about asking first', no: ['toy', 'loud', 'bird', 'plan'] },
+  { k: 'wait', q: 'Uriel stops in the middle of a sentence. Why does Isko wait?', a: 'It can take time to find a word', e: 'Uriel will say it when he is ready.', is: 'is about waiting for words', no: ['toy', 'loud', 'bird', 'plan'] },
+  { k: 'fair', q: 'Why is it fair that Uriel gets more time?', a: 'Each one gets what helps', e: 'A short friend gets a stool, and that is fair, too.', is: 'is about what is fair', no: ['toy', 'bird', 'plan'] },
+  { k: 'toy', q: 'Why does nobody play with Uriel\'s headphones?', a: 'They are his tool, not a toy', e: 'He needs them to hear the story.', is: 'is about the headphones', no: ['wait', 'bird', 'plan'] },
+  { k: 'self', q: 'A helper sits with Uriel. Why does Isko ask Uriel, and not the helper?', a: 'Uriel can answer for himself', e: 'Talk to your friend, and he will tell you.', is: 'is about who gives the answer', no: ['toy', 'loud', 'plan'] },
+  { k: 'loud', q: 'Uriel comes to visit. Why does Isko\'s sister turn the music down?', a: 'Loud sounds bother Uriel', e: 'Now he can have a good visit.', is: 'is about the music', no: ['toy', 'bird', 'wait', 'self'] },
+  { k: 'plan', q: 'Why does Isko\'s mom call Uriel\'s dad?', a: 'The families can plan the visit together', e: 'He knows what Uriel likes, and she can get ready.', is: 'is about the two families', no: ['toy', 'bird', 'wait', 'fair'] },
+  { k: 'bird', q: 'Why does Isko ask Uriel about a bird song?', a: 'Uriel knows a lot about birds', e: 'Everybody has something to teach.', is: 'is about the birds', no: ['toy', 'loud', 'plan'] },
+];
+// Shuffled, since a side that stands against only two others would sit in the middle whenever it is right.
+const qxlDo = qxlSort(QXL_DO, 'What should Isko do?', QXL_DO_ROWS, 'do');
+Object.assign(GENERATORS, {
+  'qxl-loud-does': qxlSort(QXL_DOES, 'What did the loud feeling do?', QXL_DOES_ROWS, 'does'), 'qxl-loud-fits': qxlTile(QXL_FITS, 'Which way to calm down fits best?', QXL_FITS_ROWS, 'fits'), 'qxl-loud-next': qxlSort(QXL_NEXT, 'What should Xenia do next?', QXL_NEXT_ROWS, 'next'), 'qxl-loud-dial': qxlTile(QXL_DIAL, 'How loud is the feeling now?', QXL_DIAL_ROWS, 'dial', 1), 'qxl-loud-true': qxlTwo(QXL_LOUD_YES, QXL_LOUD_NO, QXL_TRUE, 'loud'),
+  'qxl-kind-words': (rng) => qxlSelf(rng), 'qxl-kind-step': (rng) => qxlStep(rng), 'qxl-kind-grow': qxlSort(QXL_GROW, 'What is this for Mehmet?', QXL_GROW_ROWS, 'grow', 1), 'qxl-kind-left': (rng) => qxlLeft(rng), 'qxl-kind-why': qxlSwap(QXL_SELF_WHY, 'why'),
+  'qxl-stress-kind': qxlSort(QXL_KIND, 'Which kind of stress is it?', QXL_KIND_ROWS, 'kind', 1), 'qxl-stress-sign': qxlTwo(QXL_SIGN_YES, QXL_SIGN_NO, ['Which one could be a sign of hard stress?', 'Which one is not a sign of hard stress?'], 'sign'), 'qxl-stress-from': (rng) => qxlFrom(rng), 'qxl-stress-help': qxlSwap(QXL_HELP, 'help'), 'qxl-stress-true': qxlTwo(QXL_STRESS_YES, QXL_STRESS_NO, QXL_TRUTH, 'truth'),
+  'qxl-way-do': (rng) => { const q = qxlDo(rng); return { ...q, choices: shuffle(rng, q.choices) }; }, 'qxl-way-tool': qxlTile(QXL_TOOL, 'Which tool could help?', QXL_TOOL_ROWS, 'tool'), 'qxl-way-show': qxlSort(QXL_SHOW, 'Is it kind, and does he use words?', QXL_SHOW_ROWS, 'show'), 'qxl-way-team': qxlTwo(QXL_TEAM_YES, QXL_TEAM_NO, ['Which one helps a friendship grow?', 'Which one could hurt a friendship?'], 'team'), 'qxl-way-why': qxlSwap(QXL_WAY_WHY, 'way'),
 });
 
 // ---- Our two flags and what they stand for.

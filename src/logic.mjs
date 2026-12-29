@@ -33452,7 +33452,7 @@ function ARTSK_MODULES() { return [
         { say: 'How was this made? By drawing. A crayon leaves thin, dry lines. The other one was made by painting, and a wet brush leaves wide strokes.', show: { kind: 'studio', show: 'how.draw1+how.paint1' } },
         { say: 'Ink a stamp, press it down, and lift it. Do it again, and you get the same star every time. That is how you make it by printing.', show: { kind: 'studio', show: 'how.print1' } },
         { say: 'With clay, you squeeze and pinch it into shape, and it is thick enough to hold. By building, you join boxes until they stand up. How can Kirsi make a castle as tall as she is? By building!', show: { kind: 'studio', show: 'how.clay1+how.build2' } },
-        { say: 'There is no wrong place for a piece. Kirsi moves it, looks again, and stops when she likes it.', show: { kind: 'studio', show: 'kid.k.think' } },
+        { say: 'There is no wrong place for a piece of paper. Kirsi moves it, looks again, and stops when she likes it.', show: { kind: 'studio', show: 'kid.k.think' } },
         { say: 'Now you try, with your grown-up. Lay three things on a sheet of paper. Move one, look again, and move it one more time. Which way do you like?', show: { kind: 'studio', show: 'kid.g.think' } },
       ],
     },

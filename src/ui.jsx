@@ -12771,14 +12771,14 @@ const stepTile = (numbered) => ({ border: numbered ? `3px solid ${B.gold}` : `2p
 function QXGLeaf({ visual, short = 1 }) {
   const rows = String(visual.text || '').split('\n'); const long = !!visual.long; const art = visual.art; const several = rows.length > 1;
   const speaker = <SpeakButton mini paper text={rows.join(' ').replace(/_+/g, 'blank')} label="Hear this page" />;   // drawn only where the device can speak
-  return <div data-leaf="" style={{ position: 'relative', maxWidth: long ? 420 : 340, margin: '0 auto', padding: long ? '8px 10px 8px 20px' : '10px 12px 10px 20px', background: B.surface, border: `1.5px solid ${B.green}`, borderRadius: '4px 12px 12px 4px', boxShadow: `inset 9px 0 0 ${B.greenSoft}` }}>
+  return <div data-leaf="" style={{ position: 'relative', maxWidth: long ? 420 : 340, margin: '0 auto', padding: long ? '8px 10px 8px 20px' : `10px 12px ${visual.page ? 24 : 10}px 20px`, background: B.surface, border: `1.5px solid ${B.green}`, borderRadius: '4px 12px 12px 4px', boxShadow: `inset 9px 0 0 ${B.greenSoft}` }}>
     {long ? <div style={{ float: 'right', margin: '0 0 4px 8px' }}>{speaker}</div> : art ? <div style={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}>{speaker}</div> : null}
     {art && <div data-leaf-art=""><PictureInner visual={art} k={(several ? 0.45 : 0.62) * short} /></div>}
     <div style={long || art ? undefined : { display: 'flex', alignItems: 'center', gap: 8 }}>
-      <div data-leaf-words="" style={{ flex: '1 1 0', minWidth: 0 }}>{rows.map((t, i) => (long ? <p key={i} style={{ margin: 0, fontFamily: FONT, fontWeight: 600, fontSize: 17, lineHeight: 1.42, color: B.ink, textAlign: 'left', wordSpacing: '0.12em' }}>{t}</p> : <PrintWords key={i} text={t} size={several ? 22 : 28} />))}</div>
+      <div data-leaf-words="" style={{ flex: '1 1 0', minWidth: 0 }}><PrintGroupIf on={several && !long}>{rows.map((t, i) => (long ? <p key={i} style={{ margin: 0, fontFamily: FONT, fontWeight: 600, fontSize: 17, lineHeight: 1.42, color: B.ink, textAlign: 'left', wordSpacing: '0.12em' }}>{t}</p> : <PrintWords key={i} text={t} size={several ? 22 : 28} />))}</PrintGroupIf></div>
       {long || art ? null : speaker}
     </div>
-    {visual.page ? <span style={{ position: 'absolute', right: 14, bottom: 6, fontSize: 14, color: B.muted, fontFamily: FONT }}>{visual.page}</span> : null}
+    {visual.page ? <span style={{ position: 'absolute', right: 14, bottom: 4, fontSize: 14, color: B.muted, fontFamily: FONT }}>{visual.page}</span> : null}
   </div>;
 }
 function PictureInner({ visual, animate = false, animKey = 0, nudge = 0, k = 1, lesson = false }) {

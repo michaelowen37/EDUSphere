@@ -22392,7 +22392,7 @@ function COUNTING_MODULES() { return [
         { say: 'Twenty is two tens and no more, so it starts with a 2. Write a 2, and then a 0. That is 20.', show: { kind: 'trace', text: '20' } },
         { say: 'Which one is seventeen, written the right way? This one, with the 1 first. Turned around, it says seventy-one.', show: { kind: 'pair', a: { kind: 'letters', text: '17' }, b: { kind: 'letters', text: '71' } } },
         { say: 'Do not write a ten and then a seven. That has three digits, and seventeen has just two.', show: { kind: 'pair', a: { kind: 'letters', text: '17' }, b: { kind: 'letters', text: '107' } } },
-        { say: 'These numbers are in order, 13, then a question mark, then 15. Which number goes where the question mark is? Fourteen comes after thirteen, so write 14.', show: { kind: 'letters', text: '13  ?  15' } },
+        { say: 'These numbers are in order, 13, then a question mark, then 15. Which number goes where the question mark is? Fourteen comes after thirteen, so write 14.', show: { kind: 'letters', text: '13\u00a0\u00a0?\u00a0\u00a015' } },
         { say: 'Now you try, with a grown-up. Your grown-up says a number from ten to twenty, and you write it with your finger in the air. Say what each digit is for.', show: { kind: 'trace', text: '12' } },
       ],
     },
@@ -80407,7 +80407,7 @@ Object.assign(GENERATORS, {
       note: (c) => { const x = c.slice(6); return { name: 'This one', why: x.length > 2 ? 'has three digits. Two are enough, one for the tens and one for the ones.' : x === turned ? 'has the digits turned around. The one for the ten goes first.' : `says ${oe1Word(Number(x))}. Listen again.` }; } }); },
   // The number that is missing between its two neighbors.
   'qxhd-gap': (rng) => { const n = randInt(rng, 11, 19); const o = n - 10; const w = shuffle(rng, [n - 2, n + 2, ...(o > 1 ? [Number(`${o}1`)] : [])].filter((x) => x > 9)).slice(0, 2);
-    return qq4Ask(rng, { story: 'These numbers are in order.', prompt: 'Which number goes in the gap?', visual: { kind: 'letters', text: `${n - 1}  ?  ${n + 1}` }, answer: `print:${n}`, others: w.map((x) => `print:${x}`), about: qq4Key(n), sideBySide: true, explain: `${oe1Num(n)} comes after ${oe1Word(n - 1)} and before ${oe1Word(n + 1)}. ${qxhHow(n)}`,
+    return qq4Ask(rng, { story: 'These numbers are in order.', prompt: 'Which number goes in the gap?', visual: { kind: 'letters', text: `${n - 1}\u00a0\u00a0?\u00a0\u00a0${n + 1}` }, answer: `print:${n}`, others: w.map((x) => `print:${x}`), about: qq4Key(n), sideBySide: true, explain: `${oe1Num(n)} comes after ${oe1Word(n - 1)} and before ${oe1Word(n + 1)}. ${qxhHow(n)}`,
       note: (c) => { const x = Number(c.slice(6)); return { name: 'This one', why: o > 1 && x === Number(`${o}1`) ? 'has the digits turned around. The one for the ten goes first.' : x < n ? 'comes too soon. It is before both of these numbers.' : 'comes too late. It is after both of these numbers.' }; } }); },
 });
 

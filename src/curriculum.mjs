@@ -4812,7 +4812,7 @@ export const CURRICULUM = [
     ],
   },
   {
-    grade: 'K', subject: 'Art', status: 'planned',
+    grade: 'K', subject: 'Art', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Fine Arts, Art, Kindergarten (§117.102, Adopted 2013) and Music, Kindergarten (§117.103, Adopted 2013), the looking and listening course for the K to 2 band; National Core Arts Standards (2014), the national framework, shown in the Common Core column.',
     standards: [
       { framework: 'TEKS', code: '117.102(b)(1)(A)', text: 'Gather information from subjects in the environment using the senses.', moduleIds: ['lines-shapes-and-colors'] },

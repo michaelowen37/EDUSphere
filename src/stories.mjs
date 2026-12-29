@@ -19088,7 +19088,7 @@ export const COLOR_PAGES = {
   'animal-needs': ['D131', 'A puppy in a sunny laundry room with a food bowl, a water dish and a soft striped bed, a chew toy, a child kneeling to pet it and a window with a tree outside'],
   'a-closer-look-at-soil': ['D581', 'A child kneeling at a low garden bed with a grandpa beside her, a big hand lens over a heap of soil on a tray, a worm, a leaf and roots in the soil, and flowers and a shovel behind them'],
   'puddle-to-ocean': ['D582', 'A stream running down a hill into a wide river with a sailboat, the river running past trees to the ocean, a pond with a frog and reeds beside it, and clouds above'],
-  'water-moves-the-land': ['D583', 'A tall heap of dirt in a yard in the rain with little streams running down its sides, a wheelbarrow and a shovel beside it, a grassy hill behind, and a child and his dad under one big umbrella'],
+  'water-moves-the-land': ['D615', 'A tall heap of dirt in a yard in the rain with little streams running down its sides, a wheelbarrow and a shovel beside it, a grassy hill behind, and a child and his dad under one big umbrella'],
   'leaders-near-and-far': ['D132', 'A town hall, a bigger state capitol with a dome and the White House side by side along a tree-lined street, with lampposts, people walking and clouds'],
   'goods-and-services': ['D133', 'A town sidewalk with a hat shop window full of hats and a barber shop with a striped pole, a barber cutting a boy\'s hair inside, shoppers walking by'],
   'maps-of-my-world': ['D134', 'A backyard map seen from above showing the house roof, a patio table, a sandbox, garden rows, a tree, a swing set and a doghouse, with a plain four-point compass rose in the corner'],

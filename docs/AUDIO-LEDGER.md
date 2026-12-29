@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35775 clips, 4,117,075 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-28 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 35774 clips, 4,117,713 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 542 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31216 | 3,101,022 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 31215 | 3,101,660 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 31469 | 3,132,722 |
+| Pre-K to grade 2 | 31468 | 3,133,360 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -103,7 +103,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 | Kind | Clips |
 |---|---|
 | story title | 995 |
-| story | 6956 |
+| story | 6955 |
 | lesson line | 26289 |
 | long story title | 116 |
 | long story | 990 |
@@ -2236,7 +2236,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S320-2: [crayons clattering onto a floor] So he tipped them out onto the rug, three in one pile and nine in another. Blue ones, green ones, and a red one with no paper.
 - S320-3: [slowly] He began with the first pile. Three, and then four, five, six. There were nine to count on, and that was slow.
 - S320-4: [pause] [curious] Then Leo looked at the other pile. Why not start with the nine? he asked his sister. [counting on, brisk] Nine, and then ten, eleven, twelve.
-- S320-5: [delighted] Twelve! It was the same answer, in three counts instead of nine. Leo put them all in the jar.
+- S320-5: [delighted] Twelve! It was the same answer, in three counts instead of nine. Leo put them all in the crayon jar.
 - S320-6: [blocks clacking] He tried it with blocks, two and fifteen. Fifteen, then sixteen, seventeen. It worked every time.
 - S320-7: [slowly, warmly] Start with the bigger number, wherever it is. Then count on.
 
@@ -2263,22 +2263,22 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Two jars of buttons (S329, comparing-to-100)
 
 - S329-1: [buttons rattling in jars] Grandma had two big jars of buttons, and Rosa wanted the one with more for her sewing. [curious] The jars looked the same size, and both were nearly full.
-- S329-2: [thoughtful] She did not want to count a hundred buttons one by one, so there had to be a faster way.
-- S329-3: [pleased] So Rosa made stacks of ten. The first jar had six stacks and two loose. Sixty-two.
+- S329-2: [thoughtful] Rosa did not want to count a hundred buttons one by one, so there had to be a faster way.
+- S329-3: [pleased] So she made stacks of ten. The first jar had six stacks and two loose. Sixty-two.
 - S329-4: The second jar had four stacks and eight loose, forty-eight. [in a warm, teasing voice] Eight loose ones is more than two, said Grandma, so which jar wins?
 - S329-5: [pause] [sure] The first one, said Rosa. Six tens is more than four tens, so the ones do not even matter. Sixty-two is greater than forty-eight!
 - S329-6: [pleased] Rosa took that jar and sewed six buttons on her coat. That left fifty-six, which was still more than forty-eight.
 - S329-7: [slowly, warmly] Look at the tens first. If the tens match, the ones decide.
 
-### The five (S332, writing-numbers)
+### Way more than seventeen (S332, writing-numbers)
 
-- S332-1: Lena wrote a five, and it looked like an S. She wrote it again and got an S with a hat. [teasing] Her brother said it was a snake.
-- S332-2: [frustrated] A five has a place to start. Lena kept starting in the wrong spot, in the middle or at the bottom.
-- S332-3: Her teacher drew a dot at the top. [gently] Start here, she said. Down a little way, then around the belly. The hat goes on last.
-- S332-4: Lena tried it, [slowly, tracing] down, around the belly, and then the flat hat across the top. [delighted] It was a five and not a snake, and it stood up straight on the page!
-- S332-5: [thoughtful] Every number had its own dot. A two started at the top and curved. A seven started at the top and went across, then down.
-- S332-6: Lena wrote a row of fives and then a row of sevens, all from their dots. [proud] No snakes.
-- S332-7: [slowly, warmly] Every number starts at its dot. Follow the arrow.
+- S332-1: [cheerfully] Lena and her little brother Benji packed cans for the food drive, ten to a box. They filled ten boxes, with seven cans left over. [in a clear, eager voice] One hundred seven! said Lena.
+- S332-2: [calmly] Lena wrote a sign, a 1 for the hundred and a 7 for the loose cans. [in a small, teasing voice] Seventeen! said Benji. We have way more than that.
+- S332-3: [calmly] So Lena wrote what she heard, a 100 and then a 7. That made four digits. [in a small, teasing voice] That is not a number, said Benji. That is a train.
+- S332-4: [pause] [curious] Lena stopped looking at the sign and looked at the pile. [in a clear, eager voice] One hundred, she said, [calmly] patting the ten full boxes. No other box was full, so there were no tens. Then came seven loose cans.
+- S332-5: [in a clear, eager voice] No tens! said Lena. The tens place is empty, so the 7 keeps sliding into it. A zero can hold that place. [proud] She wrote a 1, a 0 and a 7.
+- S332-6: [warmly] In came Mom with five more cans! Benji filled one more box and had two cans left over. Lena wrote a 1, a 1 and a 2. [in a small, teasing voice] Still way more than seventeen, said Benji.
+- S332-7: [slowly, warmly] Each one has its own place. When the tens place is empty, a 0 holds it.
 
 ### The Tall, Thin Triangle (S3794, flat-shapes-1)
 
@@ -2318,7 +2318,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3809-2: He reached for a square tile. [puzzled] The box was empty. All that was left were triangles, little ones with one long side.
 - S3809-3: [a small tile clicking into place] Theo tried one triangle in the gap. It filled half, with a slanted edge across the middle. [worried] The floor could not have a hole.
 - S3809-4: His grandpa looked over the top of his newspaper. [warmly] What have you got left? he asked. [glum] Only more triangles, said Theo.
-- S3809-5: [pause] [curious] So he picked up a second triangle and turned it until the two long sides touched. [a tile clicking into place] The pieces met along a seam, and the gap was gone. [delighted] Two triangles made a square!
+- S3809-5: [pause] [curious] So Theo picked up a second triangle and turned it until the two long sides touched. [a tile clicking into place] The pieces met along a seam, and the gap was gone. [delighted] Two triangles made a square!
 - S3809-6: There was one more gap, a long rectangle. Theo joined two squares side by side, and it fit. [playful] Then he made a hexagon from six triangles, just for fun.
 - S3809-7: [slowly, warmly] Join shapes to make new shapes. The same shape can be made more than one way.
 
@@ -2328,7 +2328,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3814-2: [indignant] That is not half, said Kai. You cut it into two pieces, but my piece is not the same as yours.
 - S3814-3: Nia looked at the two pieces. [sighs] He was right. Two pieces are only halves when they are the same size.
 - S3814-4: [a knife cutting through bread] Mom helped her cut a new sandwich right down the middle. [doubtful] How can we check? asked Kai. [pleased] Nia laid one piece on top of the other, like a folded napkin, and the edges matched. So each piece was one half.
-- S3814-5: Then Dad came in hungry, and so did Grandma. Mom was not hungry, so that made four. [cheerful] She helped Nia cut each half across the middle, and now there were four pieces the same size, four fourths.
+- S3814-5: Then Dad came in hungry, and so did Grandma. Mom was full, so four people had to share. [cheerful] She helped Nia cut each half across the middle, and now there were four pieces the same size, four fourths.
 - S3814-6: [thoughtful] A fourth was smaller than a half, because the same sandwich was shared by more people. [warmly] Nobody minded, because every piece was fair.
 - S3814-7: [slowly, warmly] Halves have to be the same size. How can you check? Fold it!
 
@@ -2339,7 +2339,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3819-3: Then she measured the gap with cubes, because the cube box was closer. Eight cubes reached across it.
 - S3819-4: [confident] Six is smaller than eight, so the shelf would fit. Ruby was sure. [wood bumping against a wall] She carried it over and pushed it into the gap.
 - S3819-5: [surprised] It did not fit. It stuck out past the dresser. Ruby stared at the shelf and then at her two numbers.
-- S3819-6: Dad knelt down beside her and set one paper clip next to one cube. [surprised] The clip is longer! said Ruby. [slowly] So fewer clips fit, and I measured the shelf and the gap with different units.
+- S3819-6: Dad knelt down beside her and set one paper clip next to one cube. [surprised] The clip is longer! said Ruby. [slowly] So fewer clips fit. I measured the shelf and the gap with different units!
 - S3819-7: Ruby measured the shelf again, this time with cubes. [slowly] Nine. Nine is more than eight, so the shelf was longer than the gap.
 - S3819-8: [slowly, warmly] The shorter the unit, the more of them fit. Measure both things with the same unit, and then the numbers can be compared.
 
@@ -2377,14 +2377,13 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Caps, Juice and a Cat (S3839, counting-to-120)
 
-- S3839-1: Maya was counting the bottle caps in the big jar for a school project. [bottle caps clinking] She laid them in a long line and counted. [slowly] One, two, three, all the way up.
-- S3839-2: At thirty-two her little brother asked for juice. [frustrated] When she looked back, she had lost her place. So she started again. One, two, three.
-- S3839-3: At forty-five the phone rang, and she started again from one. At fifty-eight the cat jumped up onto the table. [sighs] Maya put her head in her hands.
-- S3839-4: Dad came in. [kindly] What was the last cap you counted? he asked. [tired] Fifty-eight, said Maya, and she put her finger on it. [pause] [curious] Then she sat up straight.
-- S3839-5: [delighted] I do not have to start from one, said Maya. I can start where I stopped! [slowly] Fifty-nine, sixty, and on she went, all the way to sixty-four.
-- S3839-6: Then she checked. She pushed the caps into piles of ten and counted the piles. [slowly] Ten, twenty, thirty, forty, fifty, sixty, and four more. [pleased] Sixty-four caps.
-- S3839-7: [pleased] Maya wrote sixty-four on the paper and put the lid on the jar before the cat came back.
-- S3839-8: [slowly, warmly] Start where you stopped, and count in jumps when things come in groups.
+- S3839-1: [cheerfully] Maya laid the bottle caps from the big jar in a long line on the kitchen table. [bottle caps clinking] Then she counted. [excited] She had never counted past one hundred before.
+- S3839-2: [calmly] At ninety-nine her little brother asked for juice. Maya kept one finger on her cap the whole time Dad poured. [in a bright, careful voice] One hundred, she said, one hundred one, [calmly] and on she went.
+- S3839-3: [phone ringing] At one hundred nine the phone rang, and Maya stopped. [puzzled] What came after one hundred nine? [in a bright, careful voice] Two hundred, she said. [doubtful] That sounded too big for one little cap.
+- S3839-4: [pause] [curious] The cat jumped onto a chair and stared at the start of the line. Maya looked there too. [in a bright, careful voice] One, two, three, she counted, up to nine. [surprised] After nine came ten.
+- S3839-5: [in a bright, careful voice] It is the same little count! said Maya. After nine comes ten, so after one hundred nine comes one hundred ten. [delighted] On she went, up to one hundred fourteen.
+- S3839-6: [playfully] Then out came a paw, and the cat batted one cap off the table. [in a bright, careful voice] One less, said Maya, [amused] and she counted back. One hundred thirteen on the table, and one on the floor.
+- S3839-7: [slowly, warmly] After one hundred, the little count starts again. After nine comes ten, and after one hundred nine comes one hundred ten.
 
 ### Standing on Forty-five (S3844, open-number-lines)
 
@@ -2644,10 +2643,10 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5222-1: [cheerfully] Dad had hidden a prize in the house, and a card on the rug told where to look. Elena read it out to her little cousin Lalo.
 - S5222-2: [in a bright, giggly voice] Look in the, read Elena, [calmly] and then came a word with two O's. She gave them the short sound in book, and the word came out strange.
-- S5222-3: [in a small, squeaky voice] Look in the what? asked Lalo. [calmly] Elena read it again, louder, with the very same sound. [amused] Lalo looked under the rug anyway, and all he found was one sock.
+- S5222-3: [in a small, squeaky voice] Look in the what? asked Lalo. [calmly] Elena read it again, louder, with the same sound. [amused] Lalo looked under the rug anyway, and all he found was one sock.
 - S5222-4: [pause] [thoughtful] Elena frowned at the word on the card. [in a bright, giggly voice] Two O's can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Boot!
 - S5222-5: [excited] They raced to the back door. Deep in the toe of Dad's biggest boot, Lalo found the next card.
-- S5222-6: [playfully] This card had a hook in it, and the moon sound made it come out wrong. Elena did not even stop. [delighted] She tried the sound in book, and there on the coat hook hung a new jump rope.
+- S5222-6: [playfully] The word on this one had two O's as well, and the moon sound did not work. Elena did not even stop. She tried the sound in book. [in a bright, giggly voice] Hook! said Elena, [delighted] and there on the coat hook hung a new jump rope.
 - S5222-7: [slowly, warmly] One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.
 
 ### The Great Ravi (S5227, r-changes-it)
@@ -2673,7 +2672,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### Shell, chair, thumb (S338, sh-ch-th)
 
 - S338-1: [ocean waves] On the beach with Mom, Ana found a shell, pink and curly, and held it to her ear. Then she tried to read the word on the sign. S, h, e, l, l. [puzzled] Sss-huh. That was not shell.
-- S338-2: [determined] She read the whole sign again, louder than before, and it still sounded nothing like a shell. One letter at a time was not helping.
+- S338-2: [determined] Ana read the whole sign again, louder than before, and it still sounded nothing like a shell. One letter at a time was not helping.
 - S338-3: [softly] Then she held the shell to her ear again. Shh, it said, the way Mom does when she wants quiet. [pause] [delighted] S and H! said Ana. Those two letters are a team, and together they say shh. Shell!
 - S338-4: [playful] Ana looked around. C and H together say the sound at the start of chair. So she sat in the beach chair.
 - S338-5: [playful] T and H together say the sound at the start of thumb, so she held up her thumb. Two letters, one sound.
@@ -2684,7 +2683,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S341-1: Leo read cap, a hat, and put it on. Then he saw cape and read it cap-eh. [laughing] His sister laughed, because there was no eh.
 - S341-2: [curious] The e at the end made no sound at all. So what was it for? Was it just sitting there?
-- S341-3: [slowly] Leo said the two words, one after the other. [delighted] It is there to change the a! he said. In cap, the a says the apple sound, but in cape, the a says its name. Cape!
+- S341-3: [slowly] Leo said the two words, one after the other. Cap, cape. [delighted] It is there to change the a! he said. In cap, the a says the apple sound, but in cape, the a says its name. Cape!
 - S341-4: [softly] The e was silent, and it worked by staying quiet. It reached back and changed the a.
 - S341-5: [confident] Leo tried more. Kit became kite, and the i said its name. Cub became cube, and the u said its name. The quiet e did it every time.
 - S341-6: [playful, swooping around a room] Leo put on the cape and flew around the room. Cape, not cap. He knew the difference now.
@@ -2831,7 +2830,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S350-1: [cheerfully] Dad loved hot dip more than anything. So Mia made a card for his bowl, on writing paper with lines. She wrote hot, and she stood the card by the bowl.
 - S350-2: [calmly] Dad read the card and pushed the bowl away. [in a deep, slow voice] It says not, said Dad. Not for me, I suppose. [puzzled] Mia looked at the card, and she saw it too.
-- S350-3: [calmly] So she wrote it again, and this time she pressed hard and made it dark. [amused] Now the card said not even louder.
+- S350-3: [calmly] So she wrote it again, and this time she pressed hard and made it dark. [amused] Now it said the same thing, louder.
 - S350-4: [pause] [curious] Mia looked at the lines on her paper. Her first letter stopped at the dashed line in the middle. [in a soft, careful voice] Small h is tall, said Mia. It has to reach the top line, or it looks like a small n.
 - S350-5: [warmly] She wrote it one more time, and up went the stick, all the way to the top line. [in a deep, slow voice] Hot! read Dad, [delighted] and he pulled the bowl right back.
 - S350-6: [playfully] The other bowl got a card too, and it said dip. Mia made the d tall, kept the i small, and let the tail of the p hang below the bottom line.
@@ -2851,19 +2850,19 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S356-1: [cheerfully] Nia drew her dog, Waffle, hopping over a stick. Under the picture she wrote what it showed, my dog can hop, and she held it up for her big brother Anton.
 - S356-2: [in a big, teasing voice] What a long name your dog has! said Anton. [amused] He read all four words in one breath, like one long word, and bowed to the dog.
-- S356-3: [in a clear, bossy voice] That is not his name! said Nia. [calmly] She wrote it again on new paper, slowly and neatly, and the words still held on to each other like a train.
+- S356-3: [in a clear, bossy voice] That is not his name! said Nia. [calmly] She told him what it said, nice and slowly. [amused] But Anton only pointed at the paper, where the words held on to each other like a train.
 - S356-4: [pause] [curious] Nia looked hard at the place where one word ended and the next began. [in a clear, bossy voice] They are touching, said Nia. A space goes between two words.
-- S356-5: [gently] So after each word she put one finger down on the paper and started the next word on the other side of it. She gave the first word a big letter, and she tapped one small dot at the end.
+- S356-5: [gently] So she got new paper, and after each word she put one finger down. She started the next word on the other side of it. She gave the first word a big letter, and she tapped one small dot at the end.
 - S356-6: [in a big, teasing voice] My dog can hop, read Anton, one word at a time. Can he really? [delighted] Waffle hopped right over Anton's foot.
 - S356-7: [slowly, warmly] Start with a big letter, leave a finger space after each word, and end with a mark.
 
 ### In my bed (S359, trace-small-letters-5)
 
 - S359-1: [warmly] Grandpa had mailed Eli a gray rock with a white stripe, and today a letter came. [curious] Where is the rock I sent you? Grandpa wrote.
-- S359-2: [cheerfully] Eli took a card and wrote his answer, in my bed. Three words were quick to write, so he left the card on the table and went for a stamp.
+- S359-2: [cheerfully] Eli took a card, and three words were quick to write. In my bed, said the card. He left it on the table and went for a stamp.
 - S359-3: [calmly] Mom found the card first and read it. [in a warm, low voice] In my bed? What is in his bed? asked Mom. [worried] She hurried down the hall, sure it was a frog, and found a rock under the blanket.
 - S359-4: [pause] [thoughtful] Eli laughed, and then he stopped. [in a husky, careful voice] You never saw the question, said Eli, and Grandpa might forget what he asked. My card has to make sense by itself.
-- S359-5: [in a husky, careful voice] The question in the letter can lend me its words, said Eli. [calmly] From the question he took the rock and is, and he turned them around to start. Then he added what he knew.
+- S359-5: [in a husky, careful voice] The question can lend me its words, said Eli. It asks, where is the rock, so I will turn that around. The rock is! [calmly] He wrote that first, and then he added what he knew.
 - S359-6: [in a warm, low voice] The rock is in my bed, read Mom from the new card. [warmly] Now anybody could understand it. [playfully] Eli stuck on the stamp, and Mom let the rock keep its blanket.
 - S359-7: [slowly, warmly] Turn the words of the question around to start your answer, and then add what you know.
 

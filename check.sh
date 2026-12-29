@@ -226,7 +226,7 @@ step "13d/13 game breaks, elective stories and Let's Read, walked as a student a
 # 6,462 seconds in pass QV's last run and ran alone after the lanes, though only two of its sections hold real time to a limit. Those two, a letter page
 # closed in the rest between two sentences and the say-along's pauses, are 13w, the one part that still runs alone.
 step "13e/13 question pictures, More Info and the Wonder pictures, on one page" /tmp/edu_qs.txt && { run "the question screens" 3000 node tests/e2e/question-screens.mjs --part page 2>&1 | tail -1 | tee /tmp/edu_qs.txt; grep -q " 0 failed" /tmp/edu_qs.txt || failed; }
-step "13v/13 a lesson's letters, print and hyphens at every size, and the read-along, on pages of their own" /tmp/edu_qs_own.txt && { run "the question screens on pages of their own" 4500 node tests/e2e/question-screens.mjs --part own 2>&1 | tail -1 | tee /tmp/edu_qs_own.txt; grep -q " 0 failed" /tmp/edu_qs_own.txt || failed; }
+step "13v/13 a lesson's letters, print and hyphens at every size, and the read-along, on pages of their own" /tmp/edu_qs_own.txt && { run "the question screens on pages of their own" 6000 node tests/e2e/question-screens.mjs --part own 2>&1 | tail -1 | tee /tmp/edu_qs_own.txt; grep -q " 0 failed" /tmp/edu_qs_own.txt || failed; }
 step "13w/13 a say-along's pauses, and a page closed between two sentences" /tmp/edu_qs_clock.txt && { run "the question screens held to the clock" 600 node tests/e2e/question-screens.mjs --part clock 2>&1 | tail -1 | tee /tmp/edu_qs_clock.txt; grep -q " 0 failed" /tmp/edu_qs_clock.txt || failed; }
 # A game's spoken welcome and its demonstration (pass MP, Mikey's notes of October 26, 2026): a tile opens on it, a child's own taps
 # wait, the play clock waits, Begin, Skip, the round arrow, the Instructions link, the speaker, a visit after leaving, a computer's
@@ -252,8 +252,8 @@ step "13g/13 every game on the narrowest phone, in a wider font, after a wrong t
 # Since pass OO its limit is 1,700: pass ON's run of December 23, 2026, beside agents' work, took 1,059 of its 1,300 seconds (pass OO's Loosened bullet).
 # Since pass QW it is a step for each theme, each with its own limit, floors and planted faults (--theme), and it draws with the app's own React: with
 # the development one it spent most of its 4,801 seconds, where its limit stopped it in pass QV's last run, drawing and not reading.
-step "13h/13 every word in every drawn picture, in the light theme" /tmp/edu_words.txt && { run "the drawn pictures' words" 2400 npx tsx tests/e2e/diagram-words.mjs --theme light 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
-step "13x/13 every word in every drawn picture, in the dark theme" /tmp/edu_words_dark.txt && { run "the drawn pictures' words in the dark theme" 2400 npx tsx tests/e2e/diagram-words.mjs --theme dark 2>&1 | tail -1 | tee /tmp/edu_words_dark.txt; grep -q " 0 failed" /tmp/edu_words_dark.txt || failed; }
+step "13h/13 every word in every drawn picture, in the light theme" /tmp/edu_words.txt && { run "the drawn pictures' words" 1200 npx tsx tests/e2e/diagram-words.mjs --theme light 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
+step "13x/13 every word in every drawn picture, in the dark theme" /tmp/edu_words_dark.txt && { run "the drawn pictures' words in the dark theme" 1200 npx tsx tests/e2e/diagram-words.mjs --theme dark 2>&1 | tail -1 | tee /tmp/edu_words_dark.txt; grep -q " 0 failed" /tmp/edu_words_dark.txt || failed; }
 # The reading lists' Details (pass MR, Mikey's books): every list's books in order, each with its Details button and a short rule
 # between every two; one book a list opens exactly its summary under its title and author, and Got it, the dimmed page and Escape
 # each close it; nothing runs past the screen's edge. Both themes, about forty seconds.

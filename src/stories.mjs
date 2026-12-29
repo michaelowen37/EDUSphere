@@ -21398,6 +21398,8 @@ export const COLOR_PAGES = {
   'two-memorials': ['D627', 'The wide front of the Lincoln Memorial with its tall columns and many steps, two children and a grandfather walking up, a pond with ducks in front, trees on both sides and clouds above'],
   'look-and-find': ['D655', 'A garden with a big snail on a leaf, a butterfly with matching wings, a ladybug on a stem and a honeycomb hanging from a branch'],
   'art-everywhere': ['D656', 'A table with a quilt over it, a clay jar with zigzag lines, a round coiled basket and a string of beads, in front of a window'],
+  'make-a-design': ['D674', 'A long table with a paper border of leaves, some up and some down, a stamp beside it, a ball of clay, a wide brush in a jar and a tall cardboard tower'],
+  'my-art-show': ['D675', 'A school hall wall with six framed pictures on a string, a fish, a sun, a tree, a house, a cat and a flower, and a bench with a big art folder on it'],
   'fast-and-slow': ['D628', 'A turtle plodding along a sandy path with one foot lifted, a small mouse running ahead of it toward a hole in a grassy bank, two drums by the path, one big and one little, with rocks, flowers and clouds'],
   'read-a-rhythm': ['D629', 'A girl and a boy clapping on a striped rug, a drum between them, a sleeping cat curled up beside the drum, a shelf of toys and a window with curtains behind them'],
   'make-a-rhythm': ['D630', 'A child on a front step tapping an upside down bucket like a drum, four flower pots in a row on the step, a dog wagging its tail, a garden gate and a tree'],

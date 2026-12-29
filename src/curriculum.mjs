@@ -4714,7 +4714,7 @@ export const CURRICULUM = [
   },
   {
     // Grade 1's art (pass QX, engineer YJ), listed whole from docs/standards.
-    grade: '1', subject: 'Art', status: 'planned',
+    grade: '1', subject: 'Art', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Fine Arts, Art, Grade 1 (19 TAC §117.105, Adopted 2013); National Core Arts Standards (2014), the national framework, shown in the Common Core column.',
     standards: [
       { framework: 'TEKS', code: '117.105(b)(1)(A)', text: 'Identify similarities, differences, and variations among subjects in the environment using the senses.', moduleIds: ['look-and-find'] },

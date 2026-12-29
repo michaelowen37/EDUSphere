@@ -57981,7 +57981,7 @@ Object.assign(OP4_SCENES, Object.fromEntries(Object.keys(QWH_WORDS).map((t) => [
 // One question: o.wrong lists each wrong choice, why it is wrong here, and the words that name it when it is a picture. The key is what the question is about, so
 // a round asks about one thing once while it can.
 const qwhAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, choices: o.sorted || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qwh ${o.k}`], explain: o.explain, visual: o.show ? { kind: 'civic', show: o.show, ...(o.size ? { size: o.size } : null) } : null, explainVisual: null,
-  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name || c, why }])), alsoRight: [] });
+  whyNot: Object.fromEntries(o.wrong.map(([c, why, name]) => [c, { name: name ? qwhCap(name) : c, why }])), alsoRight: [] });
 const qwhCap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const qwhEven = (rng, rows, of = (r) => r.a) => { const a = pick(rng, [...new Set(rows.map(of))]); return pick(rng, rows.filter((r) => of(r) === a)); };
 
@@ -58036,7 +58036,7 @@ const QWH_CLUES = [
 function qwhClue(rng) { const r = qwhEven(rng, QWH_CLUES, (x) => x.k); return qwhAsk(rng, { prompt: r.q, show: `old.${r.k}`, answer: r.a, wrong: r.w, k: `clue ${r.k}`, explain: r.e }); }
 
 // Which source can answer this question? Four sources, and each question is one that only one of the three on the screen can answer.
-const QWH_SOURCES = { photo: ['photo.street', 'the photograph of the street', 'shows a street, and it has no words and nothing to measure.'], letter: ['old.letter', 'the letter about the lost cow', 'has words about one lost cow, and that is all.'], boot: ['old.boot', 'the worn boot', 'can tell about a foot and about walking, and that is all.'], book: ['old.book', 'the storybook made later', 'was made later, and it does not have that in it.'] };
+const QWH_SOURCES = { photo: ['photo.street', 'the photograph of the street', 'shows a street, and it has no words and nothing to measure.'], letter: ['old.letter', 'the letter about the lost cow', 'has words about one lost cow, and that is all.'], boot: ['old.boot', 'the worn boot', 'can tell about a foot and about walking, and that is all.'], book: ['old.book', 'the storybook', 'was made later, and it does not have that in it.'] };
 const QWH_NEEDS = [
   { a: 'photo', q: 'How did the street look back then?', no: 'book', e: 'It shows the street as it was that day.' }, { a: 'photo', q: 'Was there a porch on the store back then?', no: 'book', e: 'You can see the porch in it.' }, { a: 'photo', q: 'What pulled the wagon down the street that day?', no: 'book', e: 'You can see the horse in it.' }, { a: 'photo', q: 'Was the street made of dirt back then?', no: 'book', e: 'You can see the ground in it.' },
   { a: 'letter', q: 'What happened to Great-Grandma\'s lost cow?', e: 'She wrote about the cow herself.' }, { a: 'letter', q: 'What words did Great-Grandma write when she was a girl?', e: 'Her own words are in it.' }, { a: 'letter', q: 'How did Great-Grandma feel when her cow was gone?', e: 'She could write down how she felt.' }, { a: 'letter', q: 'Who helped Great-Grandma look for her cow?', e: 'It tells about the day the cow was lost.' },

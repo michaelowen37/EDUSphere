@@ -19142,7 +19142,7 @@ export const COLOR_PAGES = {
   'juneteenth': ['D633', 'A family picnic under a big tree with a cake, a bowl of strawberries and slices of watermelon on a checked tablecloth, two children beating small drums, balloons tied to the table and a sun behind the hills'],
   'two-memorials': ['D634', 'The wide front of the Lincoln Memorial with its tall columns and many steps, two children and a grandfather walking up, a pond with ducks in front, trees on both sides and clouds above'],
   'brave-on-the-bus': ['D607', 'An old city bus with rounded corners waiting at a curb, a row of shops with striped awnings behind it, a woman in a long coat and a man in a hat walking by with lunch pails, a dog on a leash and a leafy tree'],
-  'dr-kings-story': ['D608', 'Six children walking side by side with linked arms down a wide path in a park, a heart on a big round sign held above them, trees, birds, a pond and clouds'],
+  'dr-kings-story': ['D608', 'Six children walking side by side with linked arms down a wide path in a park, a heart on a big round sign held above them, trees, birds, flower beds and clouds'],
   'ruby-goes-to-school': ['D637', 'Two children waving hello to each other in front of a brick school with wide steps and an open door, one with a big hair bow and one with a backpack, flower beds, a bicycle and a big sun'],
   'dr-hector-garcia': ['D638', 'A doctor\'s desk with a big leather bag, a stethoscope, a tall pile of envelopes, a potted cactus and a jar of cotton balls, a window behind it with sailboats on a bay'],
   'the-steady-beat': ['D137', 'A music room where a child taps a steady beat on a drum, a teacher claps along, a wall clock with a plain face ticks, a piano and a striped rug'],

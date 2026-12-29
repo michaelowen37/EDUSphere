@@ -45204,7 +45204,7 @@ const qtsatForm = (p) => p.toLowerCase().replace(/\b(?:benicio|amparo|roshan|xio
   // Every picture of somebody being paid draws three coins, so a line beside one that names a number of coins says three.
   const paysWrong = (lines) => lines.filter(({ say, show }) => show && show.kind === 'money' && /(?:^|\+)paid\./.test(show.show || '') && [...say.matchAll(/pays \w+ (\w+) coins?/g)].some((m) => NUM[m[1]] !== 3)).map((x) => x.say);
   const lines = mods.flatMap((m) => m.lesson.script || []);
-  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 34 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
+  ok('SQ2: a line beside a picture of pay says the three coins the picture draws, and Isidro\'s two coins beside three are caught', mods.length === 37 && /const qtecuiPay = \(e\) => <g data-pay="3">/.test(ui) && paysWrong(lines).length === 0 && lines.some((x) => /pays him three coins/.test(x.say))
     && paysWrong([{ say: 'Isidro washes his aunt\'s car with her, and she pays him two coins.', show: { kind: 'money', show: 'paid.wash' } }]).length === 1, paysWrong(lines).join(' | '));
   // Three things a child listened for stand in one row, so none of them waits under the fold.
   const heard = ['spk-hear-detail', 'spk-which-step', 'spk-left-out', 'spk-on-topic']; const stacked = (qs) => qs.filter((q) => q.choices.length === 3 && q.choices.every((c) => /^(?:icon|swatch):/.test(c)) && !q.sideBySide).length;
@@ -46138,7 +46138,7 @@ for (const cfg of [
   const said = (q) => `${q.story || ''} ${q.prompt} [${q.visual ? q.visual.show : ''}]`; const [NE, SE, GP] = ['ne', 'se', 'gp'].map((x) => `civic:first.${x}`); const T = (x) => `civic:tale.${x}`;
   const KEY = {
     'qxa-home-whose': [[/Haudenosaunee|tree bark|families|buses/, 'civic:first.long'], [/Cherokee|clay|wattle/, 'civic:first.daub'], [/Comanche|bison|takes it down|tent/, 'civic:plains.tipi']],
-    'qxa-home-near': [[/bison/, 'civic:plains.hide'], [/clay|mud here is sticky/, 'civic:first.weave'], [/bark/, 'civic:first.bark']],
+    'qxa-home-near': [[/bison/i, 'civic:plains.hide'], [/clay|mud here is sticky/i, 'civic:first.weave'], [/bark/i, 'civic:first.bark']],
     'qxa-home-map': [[/Haudenosaunee|Northeast|longhouses|up high/, NE], [/Cherokee|Southeastern|clay and sticks|down low/, SE], [/Comanche|Plains|tipis|bison ate/, GP]],
     'qxa-home-made': [[/covers this longhouse|this roof/, 'Tree bark'], [/down the middle|made the smoke/, 'A row of fires'], [/outside of these walls|hands push/, 'Clay'], [/under the clay|no clay on it/, 'Woven sticks'], [/cover of this home|from an animal/, 'Bison hide'], [/holds this tent|under the bark/, 'Wooden poles']],
     'qxa-home-why': [[/today/, 'In houses and apartments'], [/Haudenosaunee people live long/, 'In longhouses'], [/Comanche people live long/, 'In tipis'], [/Cherokee people live long/, 'In homes of clay and sticks'], [/good home/, 'It could move with them'], [/so long/, 'Many families lived in it'], [/holes/, 'To let the smoke out'], [/not build/, 'There were not many trees'], [/build with/, 'It was near']],

@@ -5085,6 +5085,106 @@ STORIES['signs-around-town'] = {
     'Signs tell everyone the same thing at once.',
   ],
 };
+STORIES['onates-thanksgiving'] = {
+  // Pass QW (writer WQ3): a child of today, as Mikey asked of history's stories: a day with the water off, and what she went without tells her what she is thankful for.
+  about: 'a girl with nothing to be thankful for at breakfast, a truck in the street, and a faucet that coughed',
+  more: [{ serial: 'S5666', after: 1, alt: 'The mom setting two full jugs of water on the kitchen counter, a work truck outside the window' }, { serial: 'S5667', after: 2, alt: 'The girl holding her blue painted hands under a dry kitchen faucet' }, { serial: 'S5668', after: 4, alt: 'Water running from the kitchen faucet, the girl cheering with both arms up and her mom hurrying in' }, { serial: 'S5669', after: 5, alt: 'The girl setting a full pitcher of water in the middle of the supper table, full glasses all around it' }],
+  title: 'A plain day', art: 'S5665', cast: [],
+  alt: 'A girl at a breakfast table with her chin on her hand, shrugging, her mom across from her with a cup',
+  words: [
+    'At breakfast, Mom asked everybody for one thing they were thankful for. I cannot think of anything, said Inez. Today is just a plain day.',
+    'After breakfast, a truck came to fix a pipe under the street. The water in the house went off. It will be back by supper, said Mom, and we have two full jugs.',
+    'Inez painted all morning and went to wash her hands. Nothing came out of the faucet, not one drop. Her fingers stayed blue all day.',
+    'Inez tried to think about something else. All afternoon, though, she kept walking to the sink and turning the handle.',
+    'At supper time, the faucet coughed twice and ran. Inez cheered so loudly that Mom came running.',
+    'I know my one thing now, said Inez. It is water! I went without it all day, and that is how I found out. She filled every glass and set the pitcher in the middle of the table, like a cake.',
+    'What people went without tells you what they are thankful for, like something to drink or something to eat.',
+  ],
+  audio: [
+    '[warmly] At breakfast, Mom asked everybody for one thing they were thankful for. [in a small, breezy voice] I cannot think of anything, said Inez. Today is just a plain day.',
+    '[calmly] After breakfast, a truck came to fix a pipe under the street. The water in the house went off. [in a low, calm voice] It will be back by supper, said Mom, and we have two full jugs.',
+    '[calmly] Inez painted all morning and went to wash her hands. Nothing came out of the faucet, not one drop. [amused] Her fingers stayed blue all day.',
+    '[calmly] Inez tried to think about something else. All afternoon, though, she kept walking to the sink and turning the handle.',
+    '[a faucet sputtering, then water running] At supper time, the faucet coughed twice and ran. [delighted] Inez cheered so loudly that Mom came running.',
+    '[pause] [in a small, breezy voice] I know my one thing now, said Inez. It is water! I went without it all day, and that is how I found out. [warmly] She filled every glass and set the pitcher in the middle of the table, like a cake.',
+    '[slowly, warmly] What people went without tells you what they are thankful for, like something to drink or something to eat.',
+  ],
+};
+STORIES['pilgrims-cross-the-ocean'] = {
+  // Pass QW (writer WQ3): a child of today whose family is moving: her answer comes out wrong until she sees two kinds of reasons, one to leave and one to hope.
+  about: 'a family moving on Saturday, a friend on a box who asked why, and an answer that kept coming out wrong',
+  more: [{ serial: 'S5671', after: 1, alt: 'The friend on the box looking around the room with a frown, the girl with her hands out' }, { serial: 'S5672', after: 3, alt: 'The girl lying on the floor and drawing with crayons on sheets of paper, her friend watching from the box' }, { serial: 'S5673', after: 4, alt: 'The girl kneeling with her pictures in two piles on the floor, one hand on each pile' }, { serial: 'S5674', after: 5, alt: 'The friend drawing himself in a yard with a watering can, the girl leaning in to watch' }],
+  title: 'Why are you moving?', art: 'S5670', cast: [],
+  alt: 'A girl standing among packing boxes in her room, her friend sitting on one box and looking up at her',
+  words: [
+    'Kamala\'s family was moving on Saturday, to a house across the city. Her friend Wim sat on a box and asked why.',
+    'Because our home is too small, said Kamala. Grandma sleeps on the couch. Wim looked around the room where they always played. So you do not like it here, said Wim.',
+    'I love it here, said Kamala. She tried again and said that the stairs hurt Grandma\'s knees. That sounded even worse.',
+    'So Kamala got paper and drew. She drew the couch and the stairs. Then she drew a yard for a garden, and her cousins on the new street.',
+    'Kamala slid her four pictures into two piles. These two are why we are leaving, said Kamala, and these two are what we hope for there. I kept telling you only half!',
+    'Wim looked hard at the garden picture. Can I hope for something too? asked Wim. He drew himself in that yard with a watering can.',
+    'People who move often have two kinds of reasons. Something hard at home is a reason to leave. Something good far away is a hope for the new place.',
+  ],
+  audio: [
+    '[calmly] Kamala\'s family was moving on Saturday, to a house across the city. Her friend Wim sat on a box and asked why.',
+    '[in a soft, careful voice] Because our home is too small, said Kamala. Grandma sleeps on the couch. [calmly] Wim looked around the room where they always played. [in a gruff little voice] So you do not like it here, said Wim.',
+    '[in a soft, careful voice] I love it here, said Kamala. [calmly] She tried again and said that the stairs hurt Grandma\'s knees. That sounded even worse.',
+    '[thoughtful] So Kamala got paper and drew. She drew the couch and the stairs. Then she drew a yard for a garden, and her cousins on the new street.',
+    '[pause] [calmly] Kamala slid her four pictures into two piles. [in a soft, careful voice] These two are why we are leaving, said Kamala, and these two are what we hope for there. I kept telling you only half!',
+    '[warmly] Wim looked hard at the garden picture. [in a gruff little voice] Can I hope for something too? asked Wim. [calmly] He drew himself in that yard with a watering can.',
+    '[slowly, warmly] People who move often have two kinds of reasons. Something hard at home is a reason to leave. Something good far away is a hope for the new place.',
+  ],
+};
+STORIES['the-plymouth-thanksgiving'] = {
+  // Pass QW (writer WQ3): children of today at a swing: a push is help for now, and showing how is help that lasts, and it is passed on next door.
+  about: 'a little brother on a swing, a chalk rabbit with one ear, and a push that never lasted',
+  more: [{ serial: 'S5676', after: 1, alt: 'The girl back at her chalk rabbit, which has one ear, while the swing behind her slows down, Grandpa on the porch' }, { serial: 'S5677', after: 2, alt: 'The girl giving the swing a strong push while Grandpa watches from a porch chair' }, { serial: 'S5678', after: 4, alt: 'The girl and her little brother on two swings side by side, the girl leaning back with her legs kicked out, Grandpa watching from the porch' }, { serial: 'S5679', after: 5, alt: 'The small boy standing beside a swing and showing a smaller girl how to kick her legs out, Grandpa watching from the porch' }],
+  title: 'Push me again', art: 'S5675', cast: [],
+  alt: 'A small boy sitting on a still swing and calling out, his big sister drawing with chalk on the path, Grandpa on the porch',
+  words: [
+    'Kaia\'s little brother, Kimo, loved the swing in Grandpa\'s yard. He could not make it go by himself. Push me, Kaia! called Kimo.',
+    'Kaia pushed him and went back to her chalk drawing. Push me again! called Kimo, as soon as the swing slowed down. Her rabbit had only one ear.',
+    'I will give you a good strong push, said Kaia, so that it lasts. Grandpa watched from the porch, and the push lasted until the rabbit had two ears.',
+    'Kaia put down her chalk. My pushes only help for now, said Kaia. I will show you how, and that help will last.',
+    'So she sat down on the other swing beside him and showed him how. Lean back and kick your legs out, said Kaia, and now tuck them under and lean in. Kimo wobbled, tried again and went a little higher.',
+    'By supper, he was swinging by himself. The next day, Kaia found him teaching the small girl from next door to kick her legs out.',
+    'A push is help for now, and it is kind. Show somebody how to do it, and your help will last, too.',
+  ],
+  audio: [
+    '[cheerfully] Kaia\'s little brother, Kimo, loved the swing in Grandpa\'s yard. He could not make it go by himself. [in a high, squeaky voice] Push me, Kaia! called Kimo.',
+    '[calmly] Kaia pushed him and went back to her chalk drawing. [in a high, squeaky voice] Push me again! called Kimo, as soon as the swing slowed down. [calmly] Her rabbit had only one ear.',
+    '[in a sure, steady voice] I will give you a good strong push, said Kaia, so that it lasts. [calmly] Grandpa watched from the porch, and the push lasted until the rabbit had two ears.',
+    '[thoughtful] Kaia put down her chalk. [pause] [in a sure, steady voice] My pushes only help for now, said Kaia. I will show you how, and that help will last.',
+    '[calmly] So she sat down on the other swing beside him and showed him how. [in a sure, steady voice] Lean back and kick your legs out, said Kaia, and now tuck them under and lean in. [warmly] Kimo wobbled, tried again and went a little higher.',
+    '[delighted] By supper, he was swinging by himself. The next day, Kaia found him teaching the small girl from next door to kick her legs out.',
+    '[slowly, warmly] A push is help for now, and it is kind. Show somebody how to do it, and your help will last, too.',
+  ],
+};
+STORIES['pilgrims-make-rules'] = {
+  // Pass QW (writer WQ3): children of today in one room: rules one cousin drew alone are forgotten, and the rules all three said yes to are kept.
+  about: 'three cousins in one room at Grandma\'s house, a door covered in rules, and a basket of shoes',
+  more: [{ serial: 'S5681', after: 1, alt: 'The boy standing on the window bed with one finger up, his two cousins whispering together behind their hands' }, { serial: 'S5682', after: 2, alt: 'A bedroom door covered in sheets of paper, the boy taping up one more with his tongue out' }, { serial: 'S5683', after: 3, alt: 'A small girl tossing her shoe into a basket that already holds the other shoes, the boy watching with his head on one side' }, { serial: 'S5684', after: 5, alt: 'Three cousins on the floor around one sheet of paper, the small girl drawing on it with a crayon' }],
+  title: 'The door full of rules', art: 'S5680', cast: [],
+  alt: 'A boy in pajamas taping a sheet of paper to a bedroom door, two smaller cousins watching from their beds',
+  words: [
+    'Three cousins shared one room at Grandma\'s house for a week. Ludo was the oldest, so he drew the rules himself and taped them to the door.',
+    'Lights out when I say so, said Ludo. No talking while I read, and the window bed is mine. By the next night, nobody was keeping even one.',
+    'Ludo drew more rules, with bigger pictures. His cousins said that they forgot. Soon the door was full, and the room was louder than ever.',
+    'But every night, the shoes all landed in the basket. Little Tibby had made up that rule herself. You keep that one because you made it, said Ludo slowly.',
+    'Ludo took every paper off the door. The three of them sat on the floor and talked. Quiet after the last story, said Tibby, and all three said yes.',
+    'They made three rules that way. Everybody signed the new paper, and Tibby signed with a drawing of a shoe. On the last night, the room was quiet before Grandma came upstairs.',
+    'The people who live by the rules make the rules. In an agreement, everybody says yes to the same promise.',
+  ],
+  audio: [
+    '[calmly] Three cousins shared one room at Grandma\'s house for a week. Ludo was the oldest, so he drew the rules himself and taped them to the door.',
+    '[in a big, bossy voice] Lights out when I say so, said Ludo. No talking while I read, and the window bed is mine. [amused] By the next night, nobody was keeping even one.',
+    '[calmly] Ludo drew more rules, with bigger pictures. His cousins said that they forgot. Soon the door was full, and the room was louder than ever.',
+    '[thoughtful] But every night, the shoes all landed in the basket. Little Tibby had made up that rule herself. [pause] [in a big, bossy voice] You keep that one because you made it, said Ludo slowly.',
+    '[calmly] Ludo took every paper off the door. The three of them sat on the floor and talked. [in a tiny, proud voice] Quiet after the last story, said Tibby, and all three said yes.',
+    '[warmly] They made three rules that way. Everybody signed the new paper, and Tibby signed with a drawing of a shoe. [cheerfully] On the last night, the room was quiet before Grandma came upstairs.',
+    '[slowly, warmly] The people who live by the rules make the rules. In an agreement, everybody says yes to the same promise.',
+  ],
+};
 STORIES['symbols-of-our-country'] = {
   about: 'a bell with a crack, a green statue with a torch, and what they stand for',
   more: [{ serial: 'S384', after: 0, alt: 'The Liberty Bell with its crack' }, { serial: 'S385', after: 2, alt: 'The Statue of Liberty holding her torch' }, { serial: 'S1689', after: 4, alt: 'The flag waving' }, { serial: 'S1690', after: 5, alt: 'The boy drawing all four on one page' }],
@@ -15685,6 +15785,12 @@ export const COURSE_STORIES = {
   // people Chloe does not know; I feel nervous, will you walk over with me; a name, how she knows him and what he likes; frogs).
   // Mike is at his grandpa's house on Friday, as his Wonder voices tell it. No age is stated. Nikolai is a one-off of this story.
   'speech-1': { title: 'A star for the yellow house', about: 'news about a new family, a welcome sign planned over the phone, a ball or cookies, a boy on the steps of the yellow house, and two friends who both like frogs', art: 'CS715', alt: 'A woman in a red coat sitting on the front steps of a house beside a small girl, a small boy already halfway to the gate', cast: ['Chloe', 'Mike', 'Georgette'], words: ['On Monday, Georgette sat down on Mike\'s front steps with news. A new family is moving in on Friday, she began. Mike was halfway to the gate before she could go on.', 'Wait, Mike, said Chloe. She is not done! So Mike came back and listened all the way to the end. They are moving into the yellow house, said Georgette, and they have a boy your age.', 'Chloe sorted it out on her fingers. Friday tells when, she said, and the yellow house tells where. But one part is still missing, so what is his name? Nikolai, said Georgette.', 'On Tuesday it rained, so they planned a welcome sign over the phone. Mike had a board, yellow paint, a red star and a gold star. Paint a house, said Chloe, and put the star right there.', 'Which star? asked Mike. And where is there? Chloe laughed and left nothing out this time. Paint a yellow house, and put the gold star on top of its roof.', 'Soon Mike called back. The gold star had slid down the wet paint to the door. What went wrong tells us what was missing, said Chloe. I never said to let the paint dry first!', 'On Wednesday they sat on the steps and talked about a present for Nikolai. Let us bring him a ball, said Mike. A ball is good, said Chloe, because two can play with it on the very first day. But I would pick cookies, because moving makes people hungry. I did not think of that, said Mike. Let us bring both!', 'On Friday a truck came, and Mike was at his grandpa\'s house. A boy sat on the steps of the yellow house with his dad. Chloe did not know them yet, so she stayed close and let Georgette do the talking.', 'Good morning, and welcome, said Georgette. This is my friend Chloe. The boy showed Chloe a map of his old street and a green frog made of clay.', 'On Saturday morning, Chloe had the cookies and a fluttery tummy. I feel nervous, she told Mike. Will you walk over with me? Mike picked up the ball and the sign, and they went together.', 'Nikolai, this is Mike, said Chloe. He is my friend, and he likes balls and frogs. Mike, this is Nikolai. He is our new neighbor, and he likes maps and frogs. You both like frogs!', 'And off they went, hopping like frogs across the grass. The gold star shone on top of the yellow roof. I feel proud, said Chloe, and she ate a cookie.', 'Listen all the way to the end, and ask for the missing part. Say which one, and where. Add something new, and help two friends meet.'], more: [{ serial: 'CS716', after: 2, alt: 'A small girl on the front steps counting on her fingers, the woman in the red coat and a small boy listening' }, { serial: 'CS717', after: 5, alt: 'A small boy with a phone at his ear, looking at a board where a gold star has slid down the wet yellow paint to the door of a painted house' }, { serial: 'CS718', after: 6, alt: 'A small girl and a small boy on the front steps, the boy hugging a ball and the girl holding up one finger as she adds something' }, { serial: 'CS719', after: 8, alt: 'A boy on the steps of a yellow house showing a small girl a green frog made of clay, his dad and the woman in the red coat behind them' }, { serial: 'CS720', after: 11, alt: 'Two small boys hopping like frogs across the grass, a small girl with a cookie beside a sign with a gold star on top of a painted yellow roof' }], audio: ['[calmly] On Monday, Georgette sat down on Mike\'s front steps with news. [in a warm, low voice] A new family is moving in on Friday, she began. [calmly] Mike was halfway to the gate before she could go on.', '[in a bright, quick voice] Wait, Mike, said Chloe. She is not done! [calmly] So Mike came back and listened all the way to the end. [in a warm, low voice] They are moving into the yellow house, said Georgette, and they have a boy your age.', '[calmly] Chloe sorted it out on her fingers. [in a bright, quick voice] Friday tells when, she said, and the yellow house tells where. But one part is still missing, so what is his name? [in a warm, low voice] Nikolai, said Georgette.', '[calmly] On Tuesday it rained, so they planned a welcome sign over the phone. Mike had a board, yellow paint, a red star and a gold star. [in a bright, quick voice] Paint a house, said Chloe, and put the star right there.', '[in a husky little voice] Which star? asked Mike. And where is there? [calmly] Chloe laughed and left nothing out this time. [in a bright, quick voice] Paint a yellow house, and put the gold star on top of its roof.', '[calmly] Soon Mike called back. The gold star had slid down the wet paint to the door. [pause] [in a bright, quick voice] What went wrong tells us what was missing, said Chloe. I never said to let the paint dry first!', '[calmly] On Wednesday they sat on the steps and talked about a present for Nikolai. [in a husky little voice] Let us bring him a ball, said Mike. [in a bright, quick voice] A ball is good, said Chloe, because two can play with it on the very first day. But I would pick cookies, because moving makes people hungry. [in a husky little voice] I did not think of that, said Mike. Let us bring both!', '[calmly] On Friday a truck came, and Mike was at his grandpa\'s house. A boy sat on the steps of the yellow house with his dad. [softly] Chloe did not know them yet, so she stayed close and let Georgette do the talking.', '[in a warm, low voice] Good morning, and welcome, said Georgette. This is my friend Chloe. [calmly] The boy showed Chloe a map of his old street and a green frog made of clay.', '[calmly] On Saturday morning, Chloe had the cookies and a fluttery tummy. [in a bright, quick voice] I feel nervous, she told Mike. Will you walk over with me? [calmly] Mike picked up the ball and the sign, and they went together.', '[in a bright, quick voice] Nikolai, this is Mike, said Chloe. He is my friend, and he likes balls and frogs. Mike, this is Nikolai. He is our new neighbor, and he likes maps and frogs. You both like frogs!', '[delighted] And off they went, hopping like frogs across the grass. [warmly] The gold star shone on top of the yellow roof. [in a bright, quick voice] I feel proud, said Chloe, and she ate a cookie.', '[slowly, warmly] Listen all the way to the end, and ask for the missing part. Say which one, and where. Add something new, and help two friends meet.'] },
+  // Pass QW (writer WQ3): the first long story of Beat, high, low, loud, soft (music-1), its twelve lessons in their order through one
+  // afternoon: a band in Mike's garage makes a song for Georgette's bus. The beat kept even, a speed like an easy walk, a low bucket and
+  // a high pot, piano growing to forte, a rhythm read from three signs with its rest kept quiet, the pattern played over and over, so,
+  // mi and la, A, B and A again, a grown voice that is usually lower, a bottle that plays like a woodwind and a paper tube buzzed like
+  // brass, a song for welcoming, and Georgette, who tells the players what she heard. No age is stated.
+  'music-1': { title: 'One goose in the band', about: 'a band in a garage with a pot, a bottle and a bucket, a song made for the four o\'clock bus, and a paper trumpet that honked', art: 'CS741', alt: 'Three small children in a garage with a pot, a bottle and a big bucket, a grandpa mending a chair behind them', cast: ['Mike', 'Chloe', 'Frederick', 'Georgette'], words: ['Georgette had been away for a week, and her bus came home at four. Let us meet her with a song, said Mike to Chloe and Frederick. They made a band in his garage, where his grandpa was mending a chair.', 'Chloe had a pot and a spoon, Frederick had an empty bottle, and Mike had a big bucket. They all began at once. Mike drummed faster and faster, until nobody knew where to come in.', 'The beat has to stay even, like a clock, said Frederick. Then let it be allegro, said Mike. Not for Georgette, said Chloe. She never runs, so her song should go like an easy walk.', 'So Chloe tapped it out. Mike\'s big bucket went boom, low, and her little pot went ting, high. Start piano, said Chloe, and grow to forte when she steps off the bus.', 'Next Chloe drew a rhythm with three signs, so that nobody would forget it. One, quick quick, one, and a rest. Mike clapped right on the rest.', 'The squiggle means no sound, said Frederick. So my hands stay still, said Mike, and the beat goes on in my head. He played the pattern over and over on his bucket, an ostinato under the song.', 'Now they needed a tune. Frederick sang her name on two notes, high and then lower. That is so, mi, said Frederick. One more note makes an ending, so, la, mi.', 'That is our first part, said Chloe, so it is A. They made a new part about the bus and called it B. And then A again, said Chloe, so the song goes out and comes home!', 'They sang it through. A low voice joined in from the corner, and it was Mike\'s grandpa. His voice is lower than ours, said Mike, because he is grown. Usually, said Frederick, but not always.', 'Frederick blew across the top of his bottle, and it sang like a woodwind. Mike buzzed his lips into a paper tube, the way a trumpet player does. It honked like a goose, and he kept it anyway.', 'At four, they stood at the bus stop with Mike\'s grandpa, and the door opened. The welcome song began softly, and it grew louder as Georgette came down the steps.', 'I will tell you what I heard, said Georgette. It started soft and grew loud, and your first part came back at the end. One goose came along, too! She asked for it again and sang the first part too. She knew it already.', 'Keep the beat even, and let the song have the speed it needs. Read the rhythm, play it over and over, and let the first part come home. Then tell the player what you heard.'], more: [{ serial: 'CS742', after: 1, alt: 'A small boy drumming wildly on a bucket while a girl with a pot and a boy with a bottle look lost' }, { serial: 'CS743', after: 4, alt: 'A girl holding up a sheet of paper with a row of drawn signs while a small boy claps his hands' }, { serial: 'CS744', after: 7, alt: 'Three small children singing their song together in a garage, the girl sweeping one arm out to one side' }, { serial: 'CS745', after: 9, alt: 'A small boy buzzing his lips into a rolled paper tube, another boy blowing across the top of a bottle' }, { serial: 'CS746', after: 11, alt: 'A woman in a red coat singing the song again with three small children at a bus stop, her bag at her feet and a grandpa behind them' }], audio: ['[calmly] Georgette had been away for a week, and her bus came home at four. [in a husky little voice] Let us meet her with a song, said Mike to Chloe and Frederick. [calmly] They made a band in his garage, where his grandpa was mending a chair.', '[calmly] Chloe had a pot and a spoon, Frederick had an empty bottle, and Mike had a big bucket. [lively] They all began at once. Mike drummed faster and faster, until nobody knew where to come in.', '[in a soft, careful voice] The beat has to stay even, like a clock, said Frederick. [in a husky little voice] Then let it be allegro, said Mike. [in a bright, quick voice] Not for Georgette, said Chloe. She never runs, so her song should go like an easy walk.', '[calmly] So Chloe tapped it out. Mike\'s big bucket went boom, low, and her little pot went ting, high. [in a bright, quick voice] Start piano, said Chloe, and grow to forte when she steps off the bus.', '[calmly] Next Chloe drew a rhythm with three signs, so that nobody would forget it. One, quick quick, one, and a rest. [amused] Mike clapped right on the rest.', '[in a soft, careful voice] The squiggle means no sound, said Frederick. [in a husky little voice] So my hands stay still, said Mike, and the beat goes on in my head. [calmly] He played the pattern over and over on his bucket, an ostinato under the song.', '[calmly] Now they needed a tune. Frederick sang her name on two notes, high and then lower. [in a soft, careful voice] That is so, mi, said Frederick. One more note makes an ending, so, la, mi.', '[in a bright, quick voice] That is our first part, said Chloe, so it is A. [calmly] They made a new part about the bus and called it B. [pause] [in a bright, quick voice] And then A again, said Chloe, so the song goes out and comes home!', '[calmly] They sang it through. A low voice joined in from the corner, and it was Mike\'s grandpa. [in a husky little voice] His voice is lower than ours, said Mike, because he is grown. [in a soft, careful voice] Usually, said Frederick, but not always.', '[calmly] Frederick blew across the top of his bottle, and it sang like a woodwind. [amused] Mike buzzed his lips into a paper tube, the way a trumpet player does. It honked like a goose, and he kept it anyway.', '[calmly] At four, they stood at the bus stop with Mike\'s grandpa, and the door opened. [warmly] The welcome song began softly, and it grew louder as Georgette came down the steps.', '[in a warm, low voice] I will tell you what I heard, said Georgette. It started soft and grew loud, and your first part came back at the end. One goose came along, too! [delighted] She asked for it again and sang the first part too. She knew it already.', '[slowly, warmly] Keep the beat even, and let the song have the speed it needs. Read the rhythm, play it over and over, and let the first part come home. Then tell the player what you heard.'] },
 };
 export function courseStoryFor(courseId) { return COURSE_STORIES[courseId] || null; }
 // Second long stories (pass MH, Mikey: "I think we need long stories for both the first full completion of a lesson (before
@@ -16006,6 +16112,231 @@ STORIES['loud-and-soft'] = {
     'A song can grow louder or fade away, and that is called dynamics. Loud, soft, and all the steps between.',
     'Ana sang to her doll, soft as a whisper. Then she marched with a pot lid, loud as a drum. Both were right.',
     'Loud and soft is dynamics. A song can grow louder or fade.',
+  ],
+};
+STORIES['fast-and-slow'] = {
+  // Pass QW (writer WQ3): a race song hummed to a baby, softer and still too fast, until its beat slows: fast is not loud, and the song needs what it needs.
+  about: 'a baby who would not sleep, a race song hummed softly, and two little feet that kept on running',
+  more: [{ serial: 'S5616', after: 1, alt: 'The boy humming with his fists pumping like a runner while the baby kicks both feet in the air' }, { serial: 'S5617', after: 2, alt: 'The boy bending low and humming softly with one finger at his lips, the baby still kicking fast, Mom watching from the rocking chair' }, { serial: 'S5618', after: 3, alt: 'The boy watching the baby\'s little feet closely, his chin in his hands, Mom in the rocking chair beside them' }, { serial: 'S5619', after: 5, alt: 'The baby asleep on the blanket with her feet still, the boy humming beside her and Mom yawning in the rocking chair' }],
+  title: 'The race song at bedtime', art: 'S5615', cast: [],
+  alt: 'A mom rocking a wide-awake baby in her arms while a boy holds up one hand to ask for a turn',
+  words: [
+    'The baby would not sleep. Mom rocked her and rocked her, and her eyes stayed as round as two moons. Let me try, said Omari.',
+    'Omari hummed the best song he knew, the fast one from the big race at school. The baby kicked both feet, as if she were running it herself.',
+    'It must be too loud, said Omari. So he hummed the race song again, as softly as he could. The baby kicked just as fast.',
+    'Omari watched her little feet go quick, quick, quick, right on his beat. Soft is not slow, said Omari. My song is still allegro, so her feet want to run!',
+    'So he kept the same tune and let its beat go like the steps of a turtle. This one is largo, whispered Omari, and he hummed on.',
+    'The little feet slowed down. One kick came, and after a long wait, half a kick. The baby yawned, and her eyes closed. Hum it for me next, whispered Mom.',
+    'A song for a race wants allegro, and a song for rocking a baby wants largo. The song needs what it needs.',
+  ],
+  audio: [
+    '[gently] The baby would not sleep. Mom rocked her and rocked her, and her eyes stayed as round as two moons. [in a quick, sunny voice] Let me try, said Omari.',
+    '[cheerfully] Omari hummed the best song he knew, the fast one from the big race at school. [surprised] The baby kicked both feet, as if she were running it herself.',
+    '[in a quick, sunny voice] It must be too loud, said Omari. [softly] So he hummed the race song again, as softly as he could. The baby kicked just as fast.',
+    '[thoughtful] Omari watched her little feet go quick, quick, quick, right on his beat. [pause] [in a quick, sunny voice] Soft is not slow, said Omari. My song is still allegro, so her feet want to run!',
+    '[calmly] So he kept the same tune and let its beat go like the steps of a turtle. [in a quick, sunny voice] This one is largo, whispered Omari, and he hummed on.',
+    '[softly] The little feet slowed down. One kick came, and after a long wait, half a kick. The baby yawned, and her eyes closed. [in a low, kind voice] Hum it for me next, whispered Mom.',
+    '[slowly, warmly] A song for a race wants allegro, and a song for rocking a baby wants largo. The song needs what it needs.',
+  ],
+};
+STORIES['read-a-rhythm'] = {
+  // Pass QW (writer WQ3): a family knock drawn with no sign for its quiet beat, so the brother knocks it wrong; the squiggle, a quarter rest, mends the card.
+  about: 'a broken doorbell, a family knock drawn on a card, and a brother left out on the step',
+  more: [{ serial: 'S5621', after: 1, alt: 'Grandma in her chair shaking her head at the front door, the girl looking up from the table' }, { serial: 'S5622', after: 2, alt: 'The big brother on the front step holding a card in one hand and knocking on the door with the other' }, { serial: 'S5623', after: 3, alt: 'The girl knocking on the table with one hand lifted and waiting in the air' }, { serial: 'S5624', after: 5, alt: 'Grandma holding the front door open with a bow, the big brother on the step and the girl clapping' }],
+  title: 'Not our knock', art: 'S5620', cast: [],
+  alt: 'A girl at a table drawing marks on a card with a crayon, her grandma in an armchair behind her',
+  words: [
+    'The doorbell was broken, so Neela made up a family knock. Knock, quick quick, hush, knock. She drew it on a card for her big brother, Sunil, with a mark for every sound.',
+    'After school, somebody knocked. Knock, quick quick, knock. That is not our knock, called Grandma, and she stayed in her chair.',
+    'It is only me, called Sunil. I knocked just what the card says! He knocked it again, harder, and it was still wrong.',
+    'Neela knocked the real one softly on the table. Knock, quick quick, and her hand waited in the air for one beat. My hand waits there, said Neela, and I never drew the wait!',
+    'Neela let Sunil in and took back the card. This squiggle means no sound for one beat, said Neela, and she drew it in.',
+    'Sunil went back out and tried again. Knock, quick quick, hush, knock. Now that is our knock, said Grandma, and she opened the door with a bow.',
+    'A quarter rest means no sound for one beat. Your hands stay still, and the beat goes on in your head.',
+  ],
+  audio: [
+    '[cheerfully] The doorbell was broken, so Neela made up a family knock. Knock, quick quick, hush, knock. [calmly] She drew it on a card for her big brother, Sunil, with a mark for every sound.',
+    '[knocking on a wooden door] After school, somebody knocked. Knock, quick quick, knock. [in a warm, crackly voice] That is not our knock, called Grandma, and she stayed in her chair.',
+    '[in a deep, grumpy voice] It is only me, called Sunil. I knocked just what the card says! [calmly] He knocked it again, harder, and it was still wrong.',
+    '[thoughtful] Neela knocked the real one softly on the table. Knock, quick quick, and her hand waited in the air for one beat. [pause] [in a clear, quick voice] My hand waits there, said Neela, and I never drew the wait!',
+    '[calmly] Neela let Sunil in and took back the card. [in a clear, quick voice] This squiggle means no sound for one beat, said Neela, and she drew it in.',
+    '[cheerfully] Sunil went back out and tried again. Knock, quick quick, hush, knock. [in a warm, crackly voice] Now that is our knock, said Grandma, and she opened the door with a bow.',
+    '[slowly, warmly] A quarter rest means no sound for one beat. Your hands stay still, and the beat goes on in your head.',
+  ],
+};
+STORIES['make-a-rhythm'] = {
+  // Pass QW (writer WQ3): a drummer who plays something new on every line loses his shy singer; one short pattern played over and over, an ostinato, holds her up.
+  about: 'a shy cousin with a song to sing, a box for a drum, and a drummer who was too fancy to follow',
+  more: [{ serial: 'S5626', after: 1, alt: 'The boy drumming wildly on the box with both spoons flying, the small girl singing beside him' }, { serial: 'S5627', after: 2, alt: 'The small girl stopped in the middle of her song with one hand over her mouth, the boy still drumming' }, { serial: 'S5628', after: 3, alt: 'The boy sitting with the two spoons set down on the box, thinking' }, { serial: 'S5629', after: 5, alt: 'The small girl singing with her arms out while the boy taps the box and Grandpa taps his plate with a fork' }],
+  title: 'A box and two spoons', art: 'S5625', cast: [],
+  alt: 'A boy carrying a big box and two wooden spoons toward a shy small girl in a living room',
+  words: [
+    'Cousin Josette was going to sing for Grandpa after supper, and she was shy. Marcel found a big box and two wooden spoons to be her drum.',
+    'Josette began to sing in a small voice. Marcel played something new on every line, a rumble, a gallop and a great big crash.',
+    'Josette stopped in the middle, because she could not tell where the song was. I will make it fancier, said Marcel. That only made her stop sooner.',
+    'Marcel set the spoons down. Every time he changed the drum, Josette had to stop and listen for it. You need a drum that you know already, said Marcel.',
+    'So he picked one short pattern. Tap, quick quick, tap, and a rest. I will play this over and over, said Marcel, and it will never change.',
+    'Josette sang her whole song on top of that little pattern and never stopped once. By the last line, Grandpa was tapping it too, with his fork on his plate.',
+    'Take a short pattern and play it over and over. That is called an ostinato, and it can go along under a song.',
+  ],
+  audio: [
+    '[warmly] Cousin Josette was going to sing for Grandpa after supper, and she was shy. [cheerfully] Marcel found a big box and two wooden spoons to be her drum.',
+    '[softly] Josette began to sing in a small voice. [lively] Marcel played something new on every line, a rumble, a gallop and a great big crash.',
+    '[gently] Josette stopped in the middle, because she could not tell where the song was. [in a husky, eager voice] I will make it fancier, said Marcel. [calmly] That only made her stop sooner.',
+    '[thoughtful] Marcel set the spoons down. Every time he changed the drum, Josette had to stop and listen for it. [pause] [in a husky, eager voice] You need a drum that you know already, said Marcel.',
+    '[calmly] So he picked one short pattern. Tap, quick quick, tap, and a rest. [in a husky, eager voice] I will play this over and over, said Marcel, and it will never change.',
+    '[warmly] Josette sang her whole song on top of that little pattern and never stopped once. [amused] By the last line, Grandpa was tapping it too, with his fork on his plate.',
+    '[slowly, warmly] Take a short pattern and play it over and over. That is called an ostinato, and it can go along under a song.',
+  ],
+};
+STORIES['three-note-tunes'] = {
+  // Pass QW (writer WQ3): a dog who comes to Dad's two notes, so and mi, and to nobody's shout; a third note, la, makes a call of the girl's own.
+  about: 'a dog at the far end of a long yard, a shout she would not hear, and a call she took for somebody else\'s',
+  more: [{ serial: 'S5631', after: 1, alt: 'The girl shouting the name with both hands around her mouth, the dog far off lifting one ear' }, { serial: 'S5632', after: 2, alt: 'A small bird flying up out of the bush while the dog goes on sniffing and the girl stands with her arms dropped' }, { serial: 'S5633', after: 4, alt: 'The dog racing past the girl toward the laughing dad' }, { serial: 'S5634', after: 5, alt: 'The dog, who has stopped between the two of them, coming up to the kneeling girl, the dad standing behind' }],
+  title: 'Whose call is that?', art: 'S5630', cast: [],
+  alt: 'A dog with her nose in a bush at the far end of a long yard, a dad calling with one hand by his mouth and a girl beside him',
+  words: [
+    'Domino the dog was at the far end of Grandma\'s long yard, nose deep in a bush. Dad called her name in his singing way, and she came at a run.',
+    'My turn, said Kalani. She waited until Domino had wandered off again and shouted the name, all on one note. Domino lifted one ear and went on sniffing.',
+    'Kalani shouted louder. A bird flew out of the bush, and Domino did not even turn around.',
+    'So Kalani listened hard while Dad called again. His call started high and went lower. Your call is a tune, said Kalani. It goes so, mi!',
+    'Kalani sang the name just that way, so, mi. Domino came racing up the yard and ran straight past her to Dad. She thinks that tune is mine, said Dad, and he laughed.',
+    'I need a tune of my own, said Kalani, so I will put la in the middle. So, la, mi! Domino stopped between the two of them, looked at each one, and trotted over to Kalani.',
+    'So, mi and la. Three notes are plenty for a tune!',
+  ],
+  audio: [
+    '[cheerfully] Domino the dog was at the far end of Grandma\'s long yard, nose deep in a bush. Dad called her name in his singing way, and she came at a run.',
+    '[in a bright, bold voice] My turn, said Kalani. [calmly] She waited until Domino had wandered off again and shouted the name, all on one note. Domino lifted one ear and went on sniffing.',
+    '[loudly] Kalani shouted louder. [amused] A bird flew out of the bush, and Domino did not even turn around.',
+    '[thoughtful] So Kalani listened hard while Dad called again. His call started high and went lower. [pause] [in a bright, bold voice] Your call is a tune, said Kalani. It goes so, mi!',
+    '[calmly] Kalani sang the name just that way, so, mi. Domino came racing up the yard and ran straight past her to Dad. [in a deep, easy voice] She thinks that tune is mine, said Dad, and he laughed.',
+    '[in a bright, bold voice] I need a tune of my own, said Kalani, so I will put la in the middle. So, la, mi! [delighted] Domino stopped between the two of them, looked at each one, and trotted over to Kalani.',
+    '[slowly, warmly] So, mi and la. Three notes are plenty for a tune!',
+  ],
+};
+STORIES['same-part-new-part'] = {
+  // Pass QW (writer WQ3): a song with a new part at every tree, which Grandma cannot join until the first part comes back: out, and home again.
+  about: 'a walk home from the bus stop, a song with a new part at every tree, and a grandma who wanted to sing too',
+  more: [{ serial: 'S5636', after: 1, alt: 'The girl pointing at a snail on a wall while her grandma, hand in hand with her, opens her mouth to sing' }, { serial: 'S5637', after: 2, alt: 'The girl singing with one arm out toward a yellow truck parked by a fence, her grandma humming with a small shrug' }, { serial: 'S5638', after: 3, alt: 'At a street corner, the grandma singing out loud with her head back while the girl stares up at her in surprise' }, { serial: 'S5639', after: 5, alt: 'The girl and her grandma singing together on the sidewalk while a man watering roses sings along over his fence' }],
+  title: 'The song nobody could catch', art: 'S5635', cast: [],
+  alt: 'A girl singing as she walks along a sidewalk hand in hand with her grandma, trees along the street',
+  words: [
+    'Luna made up a walking song on the way home from the bus stop. She held Grandma\'s hand and sang a new part at every tree.',
+    'Let me sing too, said Grandma. She tried the mailbox part, but Luna was already singing about a snail.',
+    'I will give you more parts, said Luna. She sang about a puddle, a fence and a yellow truck. Grandma hummed and gave up.',
+    'At the corner, Luna ran out of new things. So she sang her first part again, the one about her shoes. Grandma sang every word of it, right on the beat.',
+    'You could sing that one because it came back, said Luna, and you knew it already!',
+    'So Luna made a plan for the last block. She sang the shoe part, a new part about a cat, and the shoe part again. My song went out, and it came home, said Luna. Grandma sang along both times, and so did a man watering his roses.',
+    'Why does a song come back to a part? You know it already, so you can sing along. And a new part is a surprise!',
+  ],
+  audio: [
+    '[cheerfully] Luna made up a walking song on the way home from the bus stop. She held Grandma\'s hand and sang a new part at every tree.',
+    '[in a warm, slow voice] Let me sing too, said Grandma. [calmly] She tried the mailbox part, but Luna was already singing about a snail.',
+    '[in a high, lively voice] I will give you more parts, said Luna. [amused] She sang about a puddle, a fence and a yellow truck. Grandma hummed and gave up.',
+    '[calmly] At the corner, Luna ran out of new things. So she sang her first part again, the one about her shoes. [surprised] Grandma sang every word of it, right on the beat.',
+    '[pause] [in a high, lively voice] You could sing that one because it came back, said Luna, and you knew it already!',
+    '[cheerfully] So Luna made a plan for the last block. She sang the shoe part, a new part about a cat, and the shoe part again. [in a high, lively voice] My song went out, and it came home, said Luna. [warmly] Grandma sang along both times, and so did a man watering his roses.',
+    '[slowly, warmly] Why does a song come back to a part? You know it already, so you can sing along. And a new part is a surprise!',
+  ],
+};
+STORIES['voices-young-and-grown'] = {
+  // Pass QW (writer WQ3): a high voice on the phone taken for a child and a low one that is: what a voice tells you is the clue, never how high it is.
+  about: 'a call to Grandma\'s house, a high voice that would not say its name, and a low voice that came on next',
+  more: [{ serial: 'S5641', after: 1, alt: 'The boy making his guess with one finger in the air and a sure smile, the phone at his ear' }, { serial: 'S5642', after: 2, alt: 'The boy listening to the phone with his eyes shut and a sure nod, his dad hiding a smile behind one hand' }, { serial: 'S5643', after: 3, alt: 'The boy sitting up straight with his eyes wide as the voice on the phone talks about work' }, { serial: 'S5644', after: 5, alt: 'The boy holding the phone with both hands and thinking of what to ask the voice, his dad leaning in to listen too' }],
+  title: 'Guess who is on the phone', art: 'S5640', cast: [],
+  alt: 'A boy on a couch holding a phone to his ear, his dad sitting beside him',
+  words: [
+    'Odell called Grandma\'s house, with Dad beside him on the couch. Somebody said hello in a high, light voice.',
+    'I know who you are, said Odell. A high voice is a child, so you are my cousin Chayo! The voice laughed and told him to guess again.',
+    'Odell asked the voice to sing, and it sang a bit of a song, way up high. Now I am sure that you are Chayo, said Odell. The voice said that he was wrong again.',
+    'Next the voice said that it had just driven home from work, and that its feet hurt. Chayo cannot drive, said Odell. A grown-up can have a high voice too. You are Aunt Senna!',
+    'Odell was right at last. Soon a new voice came on the phone, low and rumbly.',
+    'Odell did not guess this time. He asked what the voice had done that day. It said that its first tooth had fallen out at lunch. That is a real clue, said Odell. Hello, Chayo!',
+    'You can\'t be sure, because a grown-up can sing high too. Listen to what the voice tells you.',
+  ],
+  audio: [
+    '[cheerfully] Odell called Grandma\'s house, with Dad beside him on the couch. Somebody said hello in a high, light voice.',
+    '[in a slow, sure voice] I know who you are, said Odell. A high voice is a child, so you are my cousin Chayo! [amused] The voice laughed and told him to guess again.',
+    '[calmly] Odell asked the voice to sing, and it sang a bit of a song, way up high. [in a slow, sure voice] Now I am sure that you are Chayo, said Odell. [calmly] The voice said that he was wrong again.',
+    '[calmly] Next the voice said that it had just driven home from work, and that its feet hurt. [pause] [in a slow, sure voice] Chayo cannot drive, said Odell. A grown-up can have a high voice too. You are Aunt Senna!',
+    '[warmly] Odell was right at last. Soon a new voice came on the phone, low and rumbly.',
+    '[thoughtful] Odell did not guess this time. He asked what the voice had done that day. It said that its first tooth had fallen out at lunch. [in a slow, sure voice] That is a real clue, said Odell. [delighted] Hello, Chayo!',
+    '[slowly, warmly] You can\'t be sure, because a grown-up can sing high too. Listen to what the voice tells you.',
+  ],
+};
+STORIES['instrument-families'] = {
+  // Pass QW (writer WQ3): a music room sorted by what is shiny, until a girl watches her uncle's mouth: the family is how the sound is made.
+  about: 'an uncle\'s messy music room, a shelf for everything shiny, and a girl who watched his mouth',
+  more: [{ serial: 'S5646', after: 1, alt: 'The girl pointing at a black clarinet that sits by itself on the shelf below' }, { serial: 'S5647', after: 2, alt: 'The uncle holding a silver flute to his lips while the girl watches his mouth closely' }, { serial: 'S5648', after: 3, alt: 'The uncle holding up a saxophone and touching its mouthpiece with one finger, the girl looking at it' }, { serial: 'S5649', after: 5, alt: 'The girl blowing across the top of a water bottle beside a shelf with a flute, a saxophone and a clarinet' }],
+  title: 'The shiny shelf', art: 'S5645', cast: [],
+  alt: 'A girl setting a trumpet on a shelf beside a flute and a saxophone, her uncle watching from a stool',
+  words: [
+    'Uncle Tavo played in a band, and his music room was a mess. Lilia sorted it. She put the trumpet, the flute and the saxophone on one shelf, because all three were shiny metal.',
+    'The clarinet was black wood. It sat alone on the shelf below. Metal goes with metal, said Lilia, and wood goes with wood.',
+    'Uncle Tavo picked up the trumpet, pressed his lips together and made them buzz. Next he lifted the flute, and Lilia watched his mouth closely.',
+    'There was no buzz at all. He only blew across a little hole. The saxophone has a reed that shakes, said Uncle Tavo, the same as my clarinet.',
+    'So the flute is no sister of the trumpet, said Lilia. It is not what they are made of. It is how the sound is made!',
+    'Lilia moved the flute and the saxophone down beside the clarinet. Then she blew across the top of her water bottle, and it went hoo. The bottle went on that shelf too.',
+    'The family comes from how the sound is made, and not from what the thing is made of.',
+  ],
+  audio: [
+    '[cheerfully] Uncle Tavo played in a band, and his music room was a mess. Lilia sorted it. [proudly] She put the trumpet, the flute and the saxophone on one shelf, because all three were shiny metal.',
+    '[calmly] The clarinet was black wood. It sat alone on the shelf below. [in a small, firm voice] Metal goes with metal, said Lilia, and wood goes with wood.',
+    '[calmly] Uncle Tavo picked up the trumpet, pressed his lips together and made them buzz. [softly] Next he lifted the flute, and Lilia watched his mouth closely.',
+    '[surprised] There was no buzz at all. He only blew across a little hole. [in a deep, friendly voice] The saxophone has a reed that shakes, said Uncle Tavo, the same as my clarinet.',
+    '[pause] [in a small, firm voice] So the flute is no sister of the trumpet, said Lilia. It is not what they are made of. It is how the sound is made!',
+    '[cheerfully] Lilia moved the flute and the saxophone down beside the clarinet. Then she blew across the top of her water bottle, and it went hoo. [amused] The bottle went on that shelf too.',
+    '[slowly, warmly] The family comes from how the sound is made, and not from what the thing is made of.',
+  ],
+};
+STORIES['songs-people-share'] = {
+  // Pass QW (writer WQ3): four people pull a tarp of leaves at four different times; a pulling song puts every pull on one beat, as the sailors' songs did.
+  about: 'a heap of leaves on a blue tarp, four people who pulled, and a cat who came to watch',
+  more: [{ serial: 'S5651', after: 1, alt: 'Four people each pulling a corner of the blue tarp, each leaning a different way' }, { serial: 'S5652', after: 2, alt: 'A gray cat sitting on top of the leaves while the dad tugs hard at his corner of the tarp' }, { serial: 'S5653', after: 3, alt: 'The girl with her hands empty, looking at her grandma, who hums as she holds her rake' }, { serial: 'S5654', after: 5, alt: 'Four people pulling the tarp all together across the grass, the gray cat riding on top of the leaves' }],
+  title: 'The tarp that only wiggled', art: 'S5650', cast: [],
+  alt: 'A family with rakes beside a big heap of leaves on a blue tarp in a yard',
+  words: [
+    'The whole family raked leaves onto a big blue tarp. Now the heap had to go to the gate, and it was as heavy as a sleeping cow.',
+    'Dad took one corner and Grandma another, and Manuela and her brother Memo took the last two. Each of them pulled at a different time, so the tarp only wiggled.',
+    'Pull harder, said Dad. They all pulled harder, each in a different moment, and the tarp wiggled harder. The cat climbed up on the leaves to watch.',
+    'Manuela let go and looked at Grandma, who had hummed all morning. Her rake had kept time with her song. We need a pulling song, said Manuela, so we all pull at the same time!',
+    'Manuela made one up on the spot. Leaves to the gate, hey! sang Manuela. Leaves to the gate, hey!',
+    'Everybody leaned back and pulled hard on every hey. The tarp slid over the grass like a sled, with the cat riding on top like a queen. Sing that again next week, said Dad.',
+    'Some songs are for work. One sings, and everybody pulls at the same time.',
+  ],
+  audio: [
+    '[cheerfully] The whole family raked leaves onto a big blue tarp. [calmly] Now the heap had to go to the gate, and it was as heavy as a sleeping cow.',
+    '[calmly] Dad took one corner and Grandma another, and Manuela and her brother Memo took the last two. Each of them pulled at a different time, so the tarp only wiggled.',
+    '[in a deep, cheerful voice] Pull harder, said Dad. [amused] They all pulled harder, each in a different moment, and the tarp wiggled harder. The cat climbed up on the leaves to watch.',
+    '[thoughtful] Manuela let go and looked at Grandma, who had hummed all morning. Her rake had kept time with her song. [pause] [in a clear, strong voice] We need a pulling song, said Manuela, so we all pull at the same time!',
+    '[calmly] Manuela made one up on the spot. [in a clear, strong voice] Leaves to the gate, hey! sang Manuela. Leaves to the gate, hey!',
+    '[delighted] Everybody leaned back and pulled hard on every hey. The tarp slid over the grass like a sled, with the cat riding on top like a queen. [in a deep, cheerful voice] Sing that again next week, said Dad.',
+    '[slowly, warmly] Some songs are for work. One sings, and everybody pulls at the same time.',
+  ],
+};
+STORIES['listen-and-answer'] = {
+  // Pass QW (writer WQ3): It was nice, said once before the cello had played a note; then a brother shuts his eyes and tells his sister what the music did.
+  about: 'a big sister with a cello and a concert on Friday, a tower of blocks, and a word said once too often',
+  more: [{ serial: 'S5656', after: 1, alt: 'The boy putting a red block on top of his tower without looking up, his sister waiting with her bow' }, { serial: 'S5657', after: 2, alt: 'The sister with her bow lifted above the cello strings and her eyebrows up, the boy still busy with his blocks' }, { serial: 'S5658', after: 3, alt: 'The boy sitting on the rug with his eyes shut and his hands in his lap while his sister plays the cello' }, { serial: 'S5659', after: 5, alt: 'The sister playing the end softer with a smile, the boy kneeling close and holding up one finger' }],
+  title: 'It was nice', art: 'S5655', cast: [],
+  alt: 'A girl playing a cello in a living room while her little brother builds a tower of blocks on the rug',
+  words: [
+    'Nasser\'s big sister, Salma, had a cello and a concert on Friday. She played her piece while Nasser built a tower of blocks. How was that? asked Salma.',
+    'It was nice, said Nasser, and he put a red block on top. Salma played it again in a new way and asked again. Nasser said that it was nice.',
+    'Salma lifted her bow, and before she played one note, Nasser said it a third time. I have not even started, said Salma. Nice is kind, but it tells me nothing!',
+    'Nasser\'s ears went hot. He left his blocks, sat on the rug and shut his eyes. This time he let the music in.',
+    'It got louder at the end, said Nasser. It got slower too, like somebody walking up a hill.',
+    'Salma stared at him. I wanted the end to be softer, said Salma. She played it once more, and Nasser said that this time it got softer. Now she knew what to fix.',
+    'After the song, you can tell the player what you heard. It was nice is kind. Now the player knows that you really listened.',
+  ],
+  audio: [
+    '[calmly] Nasser\'s big sister, Salma, had a cello and a concert on Friday. She played her piece while Nasser built a tower of blocks. [in a quick, light voice] How was that? asked Salma.',
+    '[in a soft, slow voice] It was nice, said Nasser, and he put a red block on top. [calmly] Salma played it again in a new way and asked again. Nasser said that it was nice.',
+    '[amused] Salma lifted her bow, and before she played one note, Nasser said it a third time. [in a quick, light voice] I have not even started, said Salma. Nice is kind, but it tells me nothing!',
+    '[calmly] Nasser\'s ears went hot. He left his blocks, sat on the rug and shut his eyes. [softly] This time he let the music in.',
+    '[pause] [in a soft, slow voice] It got louder at the end, said Nasser. It got slower too, like somebody walking up a hill.',
+    '[surprised] Salma stared at him. [in a quick, light voice] I wanted the end to be softer, said Salma. [warmly] She played it once more, and Nasser said that this time it got softer. Now she knew what to fix.',
+    '[slowly, warmly] After the song, you can tell the player what you heard. It was nice is kind. Now the player knows that you really listened.',
   ],
 };
 STORIES['note-lengths'] = {

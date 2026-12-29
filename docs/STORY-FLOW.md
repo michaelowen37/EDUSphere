@@ -208,7 +208,7 @@ Generated 2026-12-29. 136 of 1181 stories have at least one paragraph that reads
 
 ## Even stretches and Then after Then across a paragraph break, early years
 
-49 cross a paragraph break: four sentences in a row of four words or more within three words of one length (monotone), or a Then right after a Then. Smooth one by lengthening or shortening one sentence of the four, or by joining two.
+50 cross a paragraph break: four sentences in a row of four words or more within three words of one length (monotone), or a Then right after a Then. Smooth one by lengthening or shortening one sentence of the four, or by joining two.
 
 | Grade | Kind | Story | Rule | Paragraphs |
 |---|---|---|---|---|
@@ -248,6 +248,7 @@ Generated 2026-12-29. 136 of 1181 stories have at least one paragraph that reads
 | K | story | which-way-we-read | monotone | 5 and 6 of 7 |
 | 1 | story | joining-shapes | monotone | 3 and 4 of 7 |
 | 1 | story | loud-and-soft | monotone | 2 and 3 and 4 and 5 of 7 |
+| 1 | story | puddle-to-ocean | monotone | 2 and 3 of 7 |
 | 1 | story | quick-looks | monotone | 5 and 6 of 8 |
 | 1 | story | signs-around-town | monotone | 3 and 4 and 5 of 7 |
 | 1 | story | silent-e | monotone | 1 and 2 of 7 |

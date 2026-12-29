@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 40557 clips, 4,566,289 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 608 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 40559 clips, 4,566,801 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 608 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 35998 | 3,550,236 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 36000 | 3,550,748 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 36251 | 3,581,936 |
+| Pre-K to grade 2 | 36253 | 3,582,448 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 1057 |
 | story | 7417 |
-| lesson line | 30489 |
+| lesson line | 30491 |
 | long story title | 120 |
 | long story | 1044 |
 | next long story title | 4 |
@@ -2900,7 +2900,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5540-1: [cheerful] Coralie made a boat out of one brown leaf. It was going to sail all the way to the ocean.
 - S5540-2: [calmly] After the rain, Dad watched her set it on the biggest puddle on the sidewalk. [amused] The leaf sat there. She blew, and it turned in a slow circle.
-- S5540-3: [calmly] So Dad walked her to the pond in the park. She held his hand and set the leaf on the water. [disappointed] It sat still on the quiet water.
+- S5540-3: [calmly] So Dad walked her to the pond in the park. She held his hand and set the leaf down. [disappointed] It sat still on the quiet water.
 - S5540-4: [pause] [thoughtful] Coralie looked across the pond. [in a small, bright voice] It has land all the way around it, she said. I need water that runs along!
 - S5540-5: [excited] Behind the park a thin stream ran downhill. Dad held her hand, and Coralie let the leaf go. Off it rode with the water, around a stone and away.
 - S5540-6: [in a small, bright voice] Where is it going? asked Coralie. [in a deep, easy voice] Streams run together and make a river, said Dad, and many rivers run to the ocean. [warmly] Coralie waved until the leaf was gone.
@@ -2966,14 +2966,14 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5570-6: [in a slow, kind voice] So who watered it? asked her teacher, Mr. Abara. [in a high, quick voice] The lid did, said Celestine. [amused] The plant on the windowsill had no lid, so it got the cup of water.
 - S5570-7: [slowly, warmly] The drops get big and heavy, and they go down into the soil. It is like rain! The lid is on, so the water stays inside.
 
-### A lawn for the bluebird (S5575, who-eats-what)
+### A rug for the bluebird (S5575, who-eats-what)
 
 - S5575-1: [warmly] A bluebird sat on the fence behind Grandpa's house every morning, and Clemens loved it. He wanted to give it something nice.
-- S5575-2: [cheerful] The field under the fence was full of tall, messy grass. So Clemens asked Grandpa to mow it short and neat, like a lawn fit for a bird.
-- S5575-3: [sadly] The next morning the fence was empty, and the morning after that. Clemens put a pile of cut grass on a post, and nobody came for it.
-- S5575-4: [pause] [thoughtful] Clemens walked out into the short grass and looked down. Not one grasshopper jumped away from his shoes, and last week the field had been full of them.
-- S5575-5: [in a slow, careful voice] The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, I mowed away its lunch!
-- S5575-6: [calmly] So the mower stayed in the shed, and the grass grew tall and messy again. The grasshoppers came back first. [delighted] One morning there was a flash of blue on the fence.
+- S5575-2: [cheerful] The grass under the fence was tall and messy. So Clemens and Grandpa spread an old blue bedsheet over it, with a stone on each corner. Now the yard looked as smooth as a rug.
+- S5575-3: [sadly] All that week the fence stayed empty. Clemens pulled some grass by the gate and put a pile of it on a post, and nobody came for it.
+- S5575-4: [pause] [thoughtful] Clemens lifted a corner of the sheet and looked under it. The grass lay flat and yellow. Not one grasshopper jumped away, and last week that grass had been hopping with them.
+- S5575-5: [in a slow, careful voice] The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, we covered up its lunch!
+- S5575-6: [calmly] So they rolled up the sheet, and the grass grew tall and messy again. The grasshoppers came back first. [delighted] One morning there was a flash of blue on the fence.
 - S5575-7: [slowly, warmly] The bluebird never takes a bite of grass, but it needs the grass. No grass, no grasshoppers, and no lunch for the bluebird.
 
 ### Near and far (S371, leaders-near-and-far)
@@ -3043,7 +3043,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5595-3: [calmly] Gianna pinned up the bike first, because she liked it best. Her brother Enzo laughed. [in a loud, teasing voice] You rode a bike before you were a baby? he asked.
 - S5595-4: [pause] [thoughtful] Gianna laid all four drawings on the floor, and she looked hard at each one.
 - S5595-5: [in a soft, busy voice] A baby comes before everything, said Gianna, so the baby goes at the left end. I could not ride before I could walk, so the first step comes next.
-- S5595-6: [calmly] Two drawings were left. On the bike she had a big smile with every tooth in it. Gianna touched the gap in her teeth with her tongue. [in a soft, busy voice] I still have the gap, she said, so it is the newest, and it goes at the right end!
+- S5595-6: [calmly] Two drawings were left. On the bike she had a big smile with every tooth in it. Gianna touched the gap in her teeth with her tongue. [in a soft, busy voice] I still have the gap, said Gianna, so it is the newest, and it goes at the right end!
 - S5595-7: [slowly, warmly] A timeline shows when things happened, in order. The left end has what happened longest ago, and the newest one is at the right end.
 
 ### He does too! (S5600, when-we-disagree)
@@ -5655,7 +5655,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5472-3: [calmly] It was red, so she put it on the stripes. Her little brother Tavi carried it to the green blanket. [in a tiny, stubborn voice] Round! said Tavi.
 - S5472-4: [amused] Adelina carried it back, and Tavi carried it over again. The ball crossed the grass six times.
 - S5472-5: [in a clear, busy voice] We need two red balls, said Adelina. [calmly] But there was only the one. It sat in her hands, looking red and looking round.
-- S5472-6: [pause] [in a clear, busy voice] Wait, she said, why choose red or round? It is both at once! So it needs a place that is both.
+- S5472-6: [pause] [in a clear, busy voice] Wait, said Adelina, why choose red or round? It is both at once! So it needs a place that is both.
 - S5472-7: [delighted] She pulled a corner of the green blanket over a corner of the striped one. Tavi set the ball where they crossed and sat down to guard it.
 - S5472-8: [slowly, warmly] A thing can be red and round at the same time. It is both at once! So it goes in the middle, where the two groups cross.
 
@@ -5787,8 +5787,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5690-3: [calmly] Nacho poked his head out. [in a loud, sure voice] But you like this rule, said Nacho, and we saved you the best pillow!
 - S5690-4: [gently] It was a very good pillow. Rocio still felt as prickly as a cactus, and she could not say why.
 - S5690-5: [pause] [thoughtful] She looked down at her shoes for a long time. [in a small, firm voice] I do like the rule, said Rocio. But you three voted, and nobody asked me. I had no say!
-- S5690-6: [calmly] The cousins looked at each other. [in a loud, sure voice] Then we will vote again, said Nacho, with everybody this time.
-- S5690-7: [delighted] Four hands went up for shoes off. Rocio's shoes came off first, and she got the best pillow after all.
+- S5690-6: [calmly] The cousins looked at each other. [in a loud, sure voice] We should have asked, said Nacho, and next time you go first.
+- S5690-7: [delighted] Rocio's shoes were off before he finished, and she got the best pillow. [amused] Next time came soon. [in a loud, sure voice] Snacks in the fort? asked Nacho, [amused] and three heads turned to Rocio.
 - S5690-8: [slowly, warmly] Long ago, the colonists had to pay a tax, but nobody asked them. They said that was not fair. Today, we talk about it, and we vote.
 
 ### Nobody wanted Samuel Prescott (S5695, the-midnight-ride)
@@ -5885,7 +5885,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5735-2: [in a clear, careful voice] May I please get my ball? asked Svea. [warmly] Mrs. Robles smiled at them both, answered in Spanish, and handed Svea a cookie over the gate.
 - S5735-3: [amused] A cookie was nice, but it was not a ball. So Svea asked again, louder and slower, pointing with both hands. This time she got two cookies.
 - S5735-4: [pause] [thoughtful] Svea ate them beside Dad and thought it over. [in a clear, careful voice] Louder is not working, said Svea to herself. She hears me fine. I need her words, not mine!
-- S5735-5: [calmly] That night, she and Dad looked up ball and please in Spanish. Svea said them to her pillow until she fell asleep.
+- S5735-5: [calmly] That night, she and Dad found the Spanish words for ball and please. Svea said them to her pillow until she fell asleep.
 - S5735-6: [proud] On Tuesday, with Dad beside her, she asked a third time, in Mrs. Robles's own words. [delighted] Mrs. Robles clapped. Then she opened the gate wide.
 - S5735-7: [warmly] Svea got her ball back at last. She got a third cookie too, and this one came with a hug.
 - S5735-8: [slowly, warmly] Stephen F. Austin had to ask the leaders of Mexico. The leaders spoke Spanish. So what did he do? He learned Spanish!

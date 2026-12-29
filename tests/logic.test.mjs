@@ -46291,7 +46291,7 @@ for (const cfg of [
   const KEY = {
     'qxb-wreck-map': [[/coast of Texas|broken|gave him food|pick up shells/, W('coast')], [/he walked|to the west|going across|long line/, W('west')], [/Mexico|end of his|big city/, W('city')]],
     'qxb-wreck-help': [[/trade|hide|bag/, Z('shell')], [/cold|shiver/, Z('flame')], [/eaten|belly|hungry|supper/, Z('food')]],
-    'qxb-wreck-who': [[/three ships|ships named|Taíno|Asia/, 'Christopher Columbus'], [/home was|gave fish|made a fire|lived in Texas first/, 'The Karankawa people'], [/walked all|boat was broken|wrote a book|was lost/, 'Cabeza de Vaca']],
+    'qxb-wreck-who': [[/three ships|Santa María|Taíno|Asia/, 'Christopher Columbus'], [/home was|gave fish|made a fire|lived in Texas first/, 'The Karankawa people'], [/walked all|boat was broken|wrote a book|was lost/, 'Cabeza de Vaca']],
     'qxb-wreck-why': [[/bring him food|make a fire/, 'He was hungry and cold'], [/shells/, 'They had none of their own'], [/sail back|on foot/, 'His boat was gone'], [/story today|still read/, 'He wrote it in a book'], [/stay by|keep walking/, 'He wanted to go home']],
     'qxb-gold-map': [[/set out|in Mexico|before he saw|bring the people/, W('start')], [/bison|star in Texas|like the sea|middle of his/, W('grass')], [/grass\?|farthest north|turn around|gold last/, W('far')]],
     'qxb-gold-heard': [[/made of gold|plates|sold gold|more gold/, 'He only heard about it'], [/horses|hundreds|behind his people|very own/, 'He brought it along'], [/bison|stone|grass|flat/, 'It was there when he came']],

@@ -21405,6 +21405,8 @@ export const COLOR_PAGES = {
   'instrument-families': ['D634', 'A music room with a trumpet, a trombone, a flute, a clarinet, a saxophone, a guitar, a violin, a harp and a drum on shelves and stands, and one child looking up at them, with a window and a rug full of patterns'],
   'songs-people-share': ['D635', 'Two children holding up their hands to make an arch and three friends walking under it in a line, beside a cherry tree full of blossoms, with a rope, a ball and a picnic blanket on the grass'],
   'listen-and-answer': ['D636', 'Children moving to music in a classroom, one stamping, one swaying with arms out and one in a wheelchair waving both arms, while a teacher plays a guitar on a chair, with paper stars hanging from the ceiling'],
+  'choose-and-place': ['D653', 'A child at a big table making a picture from cut paper, one large circle, one large square and one large triangle on the sheet, with a cat asleep on a chair and a window full of clouds'],
+  'move-to-the-beat': ['D654', 'Four children moving to music in a yard, one marching, one clapping, one in a wheelchair rolling along and one swaying, while a grown-up plays a big drum, with flags on a string between two trees'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

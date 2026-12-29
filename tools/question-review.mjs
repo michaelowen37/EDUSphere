@@ -92,7 +92,7 @@ export function wordingFlags(q) {
   if (anConsonant && !/^(hour|honest|honor|heir|herb)|^[fhlmnrsx]$/.test(anConsonant[1])) flags.push(`article-an-${anConsonant[1]}`);
   if (/^[a-z]/.test(explain) && !/^[a-z](\s|$|[=+\-*/^(<>.,_])/.test(explain) && !/^(pH|mL|km|cm|mm|kg|mg|kW|e\.g|i\.e|log|ln|sin|cos|tan)\b/.test(explain)) flags.push('lowercase-start');
   const doubled = allText.match(/\b([a-z]{2,}) \1\b/i);
-  if (doubled && !/^(that|had|hop|clap|tap|stomp|knock|beep|boo|bye|no|yes|ha|so|very|far|again|round|bang|buzz|na|quack|moo|woof|tick|tock|ding|dong|pop|drip|drop|chop|zig|zag|tweet|honk|choo|ho|la|go|run|jump|step|is|diddle)$/i.test(doubled[1])) flags.push(`doubled-${doubled[1].toLowerCase()}`);
+  if (doubled && !/^(that|had|hop|clap|tap|stomp|knock|beep|boo|bye|no|yes|ha|so|very|far|again|round|bang|buzz|na|quack|moo|woof|tick|tock|ding|dong|pop|drip|drop|chop|zig|zag|tweet|honk|choo|ho|la|go|run|jump|step|is|diddle|quick)$/i.test(doubled[1])) flags.push(`doubled-${doubled[1].toLowerCase()}`);
   if (q.type === 'choice') {
     const choices = q.choices || [];
     if (choices.filter((c) => c === q.answer).length !== 1) flags.push('answer-not-once');

@@ -21250,6 +21250,10 @@ export const COLOR_PAGES = {
   'moving-every-day': ['D469', 'A big striped ball, a jump rope with two handles in a loop on the grass, a small bicycle with a bell and a helmet hanging on it, and a climbing frame with five bars beside a tree'],
   // Kindergarten social studies (pass QT, engineer CD): George Washington and Columbus have lessons of their own, each with its page.
   'homes-from-the-land': ['D637', 'A longhouse covered with sheets of tree bark at the edge of a forest, with three children playing in front, a dog, a stack of firewood and tall trees behind'],
+  // Coloring pages of the three lessons on the Pilgrims (pass QX, engineer YC). No people.
+  'the-pilgrims-sail': ['D641', 'A small wooden ship with three masts and big square sails on rolling waves, two seagulls above it, a big fish in the water in front and puffy clouds in the sky'],
+  'help-in-a-new-place': ['D642', 'A field of tall corn with bean vines climbing the stalks and round squash on the ground, a big basket full of corn in front, a round bark home and pine trees behind'],
+  'rules-written-down': ['D686', 'A sheet of paper with four thick marks on it lying on a table, a feather pen in an inkwell, a board game with two round pieces and two dice beside it, and a window with curtains behind'],
   'hunted-and-traded': ['D638', 'Two families trading outside, one holding out a clay pot and one holding a rolled hide, with baskets of corn, squash and beans on the ground and trees behind'],
   'george-washington': ['D470', 'General George Washington in a long coat and a three-cornered hat, sitting on a big horse in a snowy camp, two pointed tents and a small campfire behind him, bare trees and a rail fence with snow on it, drawn as an outline to color'],
   'columbus-crosses-the-ocean': ['D471', 'Three wooden sailing ships with big square sails crossing a wavy ocean, a small island with palm trees far ahead, seabirds over the ships, two fish jumping and a big sun with striped clouds, drawn as an outline to color'],

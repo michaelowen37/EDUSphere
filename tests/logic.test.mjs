@@ -11481,6 +11481,7 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
     else if (q.visual && q.visual.kind === 'tale') { if (!(typeof q.visual.show === 'string' && L.quaOf(`tale:${q.visual.show}`))) problems.push('a tale picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'verse') { if (!(typeof q.visual.show === 'string' && L.qudOfVerse(`verse:${q.visual.show}`))) problems.push('a poem\'s beats or a painted picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'blox') { if (!(typeof q.visual.show === 'string' && L.qve9Of(`blox:${q.visual.show}`))) problems.push('a solid or a joined shape the screen cannot draw'); }
+    else if (q.visual && q.visual.kind === 'room') { if (!L.qxhRoom(q.visual.show)) problems.push('a room the screen cannot draw'); }   // pass QX
     else if (q.visual && q.visual.kind === 'geo') { if (!(typeof q.visual.show === 'string' && L.qve3Of(`geo:${q.visual.show}`))) problems.push('a shape or a share the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'draft') { if (!(typeof q.visual.show === 'string' && L.queOf(`draft:${q.visual.show}`))) problems.push('a draft picture the screen cannot draw'); }
     else if (q.visual && q.visual.kind === 'mind') { if (!(typeof q.visual.show === 'string' && L.qtpsOf(`mind:${q.visual.show}`))) problems.push('a mind picture the screen cannot draw'); }

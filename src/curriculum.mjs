@@ -1452,7 +1452,7 @@ export const CURRICULUM = [
     source: 'Texas Essential Knowledge and Skills, Kindergarten Mathematics (TEKS §111.2, Adopted 2012); Common Core Kindergarten Mathematics',
     standards: [
       { framework: 'TEKS', code: 'K.2A', text: 'Count forward and backward to at least 20 with and without objects.', moduleIds: ['count-to-5', 'count-to-10', 'one-more-one-less', 'eleven-to-twenty', 'to-twenty-and-back'] },
-      { framework: 'TEKS', code: 'K.2B', text: 'Read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers', 'eleven-to-twenty'] },
+      { framework: 'TEKS', code: 'K.2B', text: 'Read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers', 'eleven-to-twenty', 'trace-11-to-20'] },
       { framework: 'TEKS', code: 'K.2C', text: 'Count a set of objects up to at least 20 and demonstrate that the last number said tells the number of objects in the set regardless of their arrangement or order.', moduleIds: ['count-to-5', 'count-to-10', 'eleven-to-twenty'] },
       { framework: 'TEKS', code: 'K.2D', text: 'Recognize instantly the quantity of a small group of objects in organized and random arrangements.', moduleIds: ['count-to-5'] },
       { framework: 'TEKS', code: 'K.2E', text: 'Generate a set using concrete and pictorial models that represents a number that is more than, less than, and equal to a given number up to 20.', moduleIds: ['comparing-numbers'] },
@@ -1478,7 +1478,7 @@ export const CURRICULUM = [
       { framework: 'TEKS', code: 'K.8C', text: 'Draw conclusions from real-object and picture graphs.', moduleIds: ['picture-graphs-k'] },
       { framework: 'CCSS', code: 'K.CC.A.1', text: 'Count to 100 by ones and by tens.', moduleIds: ['counting-by-tens', 'count-to-100'] },
       { framework: 'CCSS', code: 'K.CC.A.2', text: 'Count forward beginning from a given number within the known sequence.', moduleIds: ['one-more-one-less', 'to-twenty-and-back', 'count-to-100'] },
-      { framework: 'CCSS', code: 'K.CC.A.3', text: 'Write numbers from 0 to 20 and represent a number of objects with a written numeral.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers', 'eleven-to-twenty'] },
+      { framework: 'CCSS', code: 'K.CC.A.3', text: 'Write numbers from 0 to 20 and represent a number of objects with a written numeral.', moduleIds: ['count-to-5', 'count-to-10', 'tracing-numbers', 'eleven-to-twenty', 'trace-11-to-20'] },
       { framework: 'CCSS', code: 'K.CC.B.4', text: 'Understand the relationship between numbers and quantities; connect counting to cardinality.', moduleIds: ['count-to-5', 'count-to-10', 'to-twenty-and-back'] },
       { framework: 'CCSS', code: 'K.CC.B.5', text: 'Count to answer how many questions about as many as 20 things.', moduleIds: ['count-to-5', 'count-to-10', 'eleven-to-twenty'] },
       { framework: 'CCSS', code: 'K.CC.C.6', text: 'Identify whether the number of objects in one group is greater than, less than, or equal to another group.', moduleIds: ['comparing-numbers', 'more-and-fewer-10', 'to-twenty-and-back'] },
@@ -1487,20 +1487,20 @@ export const CURRICULUM = [
       { framework: 'CCSS', code: 'K.OA.A.2', text: 'Solve addition and subtraction word problems, and add and subtract within 10.', moduleIds: ['joining-and-taking-away'] },
       { framework: 'CCSS', code: 'K.OA.A.3', text: 'Decompose numbers less than or equal to 10 into pairs in more than one way.', moduleIds: ['making-ten', 'ways-to-make-k'] },
       { framework: 'CCSS', code: 'K.OA.A.4', text: 'For any number from 1 to 9, find the number that makes 10 when added to the given number.', moduleIds: ['making-ten'] },
-      { framework: 'CCSS', code: 'K.OA.A.5', text: 'Fluently add and subtract within 5.', moduleIds: [] },   // no lesson asks for the facts within five without counting (pass QQ, EARMARKS E19)
+      { framework: 'CCSS', code: 'K.OA.A.5', text: 'Fluently add and subtract within 5.', moduleIds: ['quick-to-5'] },
       { framework: 'CCSS', code: 'K.NBT.A.1', text: 'Compose and decompose numbers from 11 to 19 into ten ones and some further ones.', moduleIds: ['eleven-to-twenty'] },
       { framework: 'CCSS', code: 'K.MD.A.1', text: 'Describe measurable attributes of objects, such as length or weight.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
       { framework: 'CCSS', code: 'K.MD.A.2', text: 'Directly compare two objects with a measurable attribute in common.', moduleIds: ['longer-and-heavier', 'heavier-and-holds-more'] },
       { framework: 'CCSS', code: 'K.MD.B.3', text: 'Classify objects into given categories; count the numbers of objects in each category and sort by count.', moduleIds: ['sorting'] },
       { framework: 'CCSS', code: '1.MD.C.4', text: 'Organize, represent, and interpret data with up to three categories; ask and answer questions about the total number of data points, how many in each category, and how many more or less are in one category than in another.', moduleIds: ['picture-graphs-k'] },   // Common Core places graphs in grade 1 (pass KL)
       // Pass QQ's fix round (fixer FQ3, RQ3's C22): three rows the plan had left out. K.G.B.5 is Tracing shapes' in part (tracing a shape on its line;
-      // building shapes from components and drawing with no line to follow wait, EARMARKS E24). K.G.A.1 and K.G.B.6 have no lesson yet (E25, E26).
-      { framework: 'CCSS', code: 'K.G.A.1', text: 'Describe objects in the environment using names of shapes, and describe the relative positions of these objects using terms such as above, below, beside, in front of, behind, and next to.', moduleIds: [] },
+      // building shapes from components and drawing with no line to follow wait, EARMARKS E24). K.G.A.1 and K.G.B.6 have theirs since pass QX.
+      { framework: 'CCSS', code: 'K.G.A.1', text: 'Describe objects in the environment using names of shapes, and describe the relative positions of these objects using terms such as above, below, beside, in front of, behind, and next to.', moduleIds: ['shapes-in-the-room'] },
       { framework: 'CCSS', code: 'K.G.A.2', text: 'Correctly name shapes regardless of their orientations or overall size.', moduleIds: ['shapes', 'tracing-shapes'] },
       { framework: 'CCSS', code: 'K.G.A.3', text: 'Identify shapes as two-dimensional or three-dimensional.', moduleIds: ['solids'] },
       { framework: 'CCSS', code: 'K.G.B.4', text: 'Analyze and compare two- and three-dimensional shapes, describing their similarities and differences.', moduleIds: ['shapes', 'solids'] },
       { framework: 'CCSS', code: 'K.G.B.5', text: 'Model shapes in the world by building shapes from components (e.g., sticks and clay balls) and drawing shapes.', moduleIds: ['tracing-shapes'] },
-      { framework: 'CCSS', code: 'K.G.B.6', text: 'Compose simple shapes to form larger shapes.', moduleIds: [] },
+      { framework: 'CCSS', code: 'K.G.B.6', text: 'Compose simple shapes to form larger shapes.', moduleIds: ['shapes-make-shapes'] },
     ],
   },
   {

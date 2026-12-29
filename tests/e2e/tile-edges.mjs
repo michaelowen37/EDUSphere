@@ -90,6 +90,7 @@ const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's f
   'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint
   'geo',   // since pass QV (engineer E3): grade 1's shapes, line drawings, endings, cuts and shares
   'blox',   // since pass QV (engineer E9): grade 1's solids, joined shapes and piles of cubes
+  'room',   // since pass QX (engineer YH): kindergarten's room, its shapes and where they are
   'draft',   // since pass QU (engineer E): Plan My Story's and Say a Little More's drawings, each in its own frame
   'mind',   // since pass QT (engineer PS): My brain and my senses to Fair shares' senses, dark shapes, faces, plans, friends, reasons and shares
   'studio',   // since pass QT (engineer SA): kindergarten Speech's and Art's children, steps, lines, pictures, beats and instruments

@@ -21808,7 +21808,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'joining-and-taking-away',
-    order: 9,
+    order: 10,
     title: 'Joining and taking away',
     tagline: 'Putting together, taking apart',
     requires: ['one-more-one-less'],
@@ -21944,8 +21944,47 @@ function COUNTING_MODULES() { return [
   // with a full ten is bigger than one without, though nine looks big beside the two of twelve. Rocco's cardboard rocket gives the counting
   // back its reason. Rocco, a name no lesson or story had, is in the painting, P321, on the first line.
   {
-    id: 'to-twenty-and-back',
+    // Pass QX (engineer YH; TEKS K.2B and Common Core K.CC.A.3, EARMARKS E22). In plain terms: a number past nine is written with two digits, the one for
+    // the ten first and the ones next to it. Each number from 10 to 20 is drawn by the pad as its two digits side by side (traceDigits, which grade 1's
+    // Past one hundred uses too), each digit just as Tracing numbers draws it. The slips it works on are the two digits turned around, and writing what
+    // the ear hears, a ten and then a four. Every number its questions ask is traced on a line, as Tracing numbers does.
+    id: 'trace-11-to-20',
     order: 8,
+    title: 'Write 11 to 20',
+    tagline: 'Two digits, one number',
+    requires: ['tracing-numbers', 'eleven-to-twenty'],
+    requiresWhy: 'Write 11 to 20 puts two digits side by side, so it builds on Tracing numbers, where each digit is drawn, and on Eleven to twenty, where each of these numbers is a ten and some more.',
+    needsTouch: true,
+    lesson: {
+      paragraphs: ['A digit is one written mark, like 1 or 4. The numbers from zero to nine need just one digit. From ten on, a number needs two.', 'The first digit is for the ten, and the next digit is for the ones. Fourteen is one ten and four more, so write a 1 and then a 4.', 'Turn the digits around and you have another number. The 1 comes first in every number from ten to nineteen. Twenty is two tens, so it starts with a 2.', 'Start each digit at its own dot, and go from left to right.'],
+      keyIdea: 'Write the digit for the ten first, and then the digit for the ones.',
+      example: { kind: 'trace', text: '14', caption: 'A 1 for the ten, and then a 4. That is 14.' },
+      script: [
+        { say: 'You can write zero to nine, and each one is one digit. Bigger numbers need two digits, side by side. The first one is for the ten.', show: { kind: 'letters', text: '14' } },
+        { say: 'Ten is one ten and no more. Write a 1, and then a 0. That is 10.', show: { kind: 'trace', text: '10' } },
+        { say: 'Eleven is one ten and one more. Write a 1, and then another 1. That is 11.', show: { kind: 'trace', text: '11' } },
+        { say: 'Twelve is one ten and two more. Write a 1, and then a 2. That is 12.', show: { kind: 'trace', text: '12' } },
+        { say: 'Thirteen is one ten and three more. Write a 1, and then a 3. That is 13.', show: { kind: 'trace', text: '13' } },
+        { say: 'Now listen to fourteen. You hear the four first, but the 1 for the ten goes first. That is 14.', show: { kind: 'trace', text: '14' } },
+        { say: 'Fifteen is one ten and five more. Write a 1, and then a 5. That is 15.', show: { kind: 'trace', text: '15' } },
+        { say: 'Here are ten dots and six more. That is sixteen. Which digit comes first? The 1, for the ten. Which digit comes next? The 6.', show: { kind: 'teens', show: 'frame.16' } },
+        { say: 'Write a 1, and then a 6. That is 16.', show: { kind: 'trace', text: '16' } },
+        { say: 'Seventeen is one ten and seven more. Write a 1, and then a 7. That is 17.', show: { kind: 'trace', text: '17' } },
+        { say: 'Eighteen is one ten and eight more. Write a 1, and then an 8. That is 18.', show: { kind: 'trace', text: '18' } },
+        { say: 'Nineteen is one ten and nine more. Write a 1, and then a 9. That is 19.', show: { kind: 'trace', text: '19' } },
+        { say: 'Twenty is two tens and no more, so it starts with a 2. Write a 2, and then a 0. That is 20.', show: { kind: 'trace', text: '20' } },
+        { say: 'Which one is seventeen, written the right way? This one, with the 1 first. Turned around, it says seventy-one.', show: { kind: 'pair', a: { kind: 'letters', text: '17' }, b: { kind: 'letters', text: '71' } } },
+        { say: 'Do not write a ten and then a seven. That has three digits, and seventeen has just two.', show: { kind: 'pair', a: { kind: 'letters', text: '17' }, b: { kind: 'letters', text: '107' } } },
+        { say: 'One number is missing here. Which number goes in the gap? After thirteen comes fourteen, so write 14.', show: { kind: 'letters', text: '13  ?  15' } },
+        { say: 'Now you try, with a grown-up. Your grown-up says a number from ten to twenty, and you write it with your finger in the air. Say what each digit is for.', show: { kind: 'trace', text: '12' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS K.2B in part (read, write, and represent whole numbers from 0 to at least 20 with and without objects or pictures; this lesson teaches writing each number from 10 to 20 on its lines, reading them, and matching the number to a group of dots, and leaves out the numbers from 0 to 9, which Tracing numbers teaches, and writing them with no line to follow) and Common Core K.CC.A.3 in part (write numbers from 0 to 20 and represent a number of objects with a written numeral; this lesson teaches 10 to 20, and leaves out 0 to 9, which Tracing numbers teaches).'],
+    generators: ['qxhd-trace', 'qxhd-group', 'qxhd-next', 'qxhd-right', 'qxhd-gap'],
+  },
+  {
+    id: 'to-twenty-and-back',
+    order: 9,
     title: 'To twenty and back',
     tagline: 'Count back, one more, one less, and which is bigger',
     // Only Eleven to twenty is named, though One more, one less comes before it too: every lesson of this course opens after the one before,
@@ -21985,7 +22024,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'shapes',
-    order: 14,
+    order: 16,
     title: 'Shapes',
     tagline: 'Circle, triangle, square, rectangle',
     requires: ['count-to-5'],
@@ -22027,7 +22066,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'tracing-shapes',
-    order: 15,
+    order: 17,
     title: 'Tracing shapes',
     tagline: 'Around and around',
     requires: ['shapes'],
@@ -22061,7 +22100,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'counting-by-tens',
-    order: 12,
+    order: 14,
     title: 'Counting by tens',
     tagline: 'Ten, twenty, thirty',
     requires: ['count-to-10'],
@@ -22095,7 +22134,7 @@ function COUNTING_MODULES() { return [
     // Counting to one hundred by ones, and by tens from any number, on a hundred chart (pass QQ, engineer KC6; TEKS K.5). The chart is the
     // drawing kind hundred, worked out by qq6Chart, which shows only the rows a line needs so its numbers stay big on a phone.
     id: 'count-to-100',
-    order: 13,
+    order: 15,
     title: 'Count to one hundred',
     tagline: 'Start at any number and keep going',
     requires: ['counting-by-tens', 'eleven-to-twenty'],
@@ -22129,8 +22168,83 @@ function COUNTING_MODULES() { return [
     generators: ['kh-turn', 'kh-on', 'kh-empty', 'kh-skip', 'kh-tens', 'kh-right'],
   },
   {
+    // Pass QX (engineer YH; Common Core K.G.A.1, EARMARKS E25). In plain terms: the shapes a child can name are in the things around them, and a place
+    // word says which one is meant. The place words are pre-K's (above, below, next to, in front of, behind), used here of shapes and not of toys, with
+    // beside as a second name for next to, and then two place words at once, when one is not enough. The room is a drawing of its own (kind room,
+    // qxhRoom below), three things on the wall, one over each thing on the floor, and solid shapes in front of or behind the furniture.
+    id: 'shapes-in-the-room',
+    order: 19,
+    title: 'Find the shapes, say where',
+    tagline: 'Above the bed, behind the toy box',
+    requires: ['shapes', 'solids'],
+    requiresWhy: 'Find the shapes, say where looks for flat shapes and solid shapes in a room, so it builds on Shapes and on Solid shapes, which teach their names.',
+    lesson: {
+      paragraphs: ['Shapes are in the things around you. A clock can be a circle, a window can be a square, and a ball is a sphere. Look at a thing, and find the shape in it.', 'Place words say which one you mean. Above is higher up, over a thing, and below is lower down, under it. Next to and beside both mean side by side, with nothing in between.', 'In front of means on our side of a thing, closer to us, so we see all of it. Behind means on the far side, so part of it is hidden.', 'Sometimes one place word fits two things. Say one more, and only one thing fits.'],
+      keyIdea: 'Name the shape, and then say where it is, so everybody knows which one you mean.',
+      example: { kind: 'room', show: 'clock-window-flag.bed-table-chest.x', caption: 'The circle is above the bed, and it is next to the square.' },
+      pictures: [{ serial: 'P669', alt: 'A girl with short straight black hair and light tan skin in a red sweater standing beside her bed and pointing up at a round clock on the wall, a square window beside the clock, her father with short black hair kneeling beside her and looking where she points', step: 0 }],
+      script: [
+        { say: 'Shapes are hiding in the things around you. This clock on the wall is a circle, and this window is a square.', show: { kind: 'room', show: 'clock-window-x.bed-table-x.x' } },
+        { say: 'This picture is a long rectangle. This party flag is a triangle, and its point hangs down.', show: { kind: 'room', show: 'x-frame-flag.x-table-chest.x' } },
+        { say: 'Place words say which one you mean. Above means higher up, over a thing. What shape is the thing above the bed? A circle!', show: { kind: 'room', show: 'clock-window-flag.bed-table-chest.x' } },
+        { say: 'Below means lower down, under a thing. What is below the triangle? The toy box!', show: { kind: 'room', show: 'clock-window-flag.bed-table-chest.x' } },
+        { say: 'Next to means side by side, with nothing in between. Which shape is next to the circle? The square! The triangle is too far away.', show: { kind: 'room', show: 'clock-window-flag.bed-table-chest.x' } },
+        { say: 'Beside means the same as next to. Which shape is beside the triangle? The long rectangle!', show: { kind: 'room', show: 'x-frame-flag.table-bed-chest.x' } },
+        { say: 'Where is the square? You can say it is above the bed. You can also say it is next to the triangle. Both are true!', show: { kind: 'room', show: 'window-flag-clock.bed-chest-table.x' } },
+        { say: 'Solid shapes are in the room too. The ball is a sphere, and the block is a cube.', show: { kind: 'room', show: 'x-x-x.bed-table-chest.ball1f-block3f' } },
+        { say: 'The drum is a cylinder, and the party hat is shaped like a cone.', show: { kind: 'room', show: 'x-x-x.chest-table-bed.drum1f-hat3f' } },
+        { say: 'Where is the sphere? In front of the bed! That means on our side of it, closer to us, so we see all of the ball.', show: { kind: 'room', show: 'x-x-x.bed-table-chest.ball1f' } },
+        { say: 'Now where is the sphere? Behind the bed! The bed is closer to us, so it hides part of the ball.', show: { kind: 'room', show: 'x-x-x.bed-table-chest.ball1b' } },
+        { say: 'Which solid shape is behind the toy box? The cylinder! The cube is in front of the toy box, and we see all of it.', show: { kind: 'room', show: 'x-x-x.table-chest-bed.drum2b-block2f' } },
+        { say: 'Which picture has the circle above the table? The top one. In the bottom one, the circle is above the bed.', show: { kind: 'pair', stack: true, a: { kind: 'room', show: 'clock-flag.table-bed.x' }, b: { kind: 'room', show: 'flag-clock.table-bed.x' } } },
+        { say: 'Which picture has the cube behind the toy box? The top one, where part of the cube is hidden. In the bottom one, the cube is next to the toy box.', show: { kind: 'pair', stack: true, a: { kind: 'room', show: 'x-x.chest-x.block1b' }, b: { kind: 'room', show: 'x-x.chest-x.block1n' } } },
+        { say: 'Here are two chairs. I am above a chair. Which shape am I? You cannot tell yet, because the circle and the square are both above a chair!', show: { kind: 'room', show: 'clock-window-flag.chair-chair-table.x' } },
+        { say: 'So I will tell you more. I am above a chair, and I am next to the square. Which shape am I? The circle!', show: { kind: 'room', show: 'clock-window-flag.chair-chair-table.x' } },
+        { say: 'Now you try, with a grown-up. Find a circle near you. Say what it is above, or what it is next to, and see if your grown-up can find it.', show: { kind: 'room', show: 'clock-window-frame.table-chair-bed.ball3f' } },
+      ],
+    },
+    sources: ['Aligned with Common Core K.G.A.1 in part (describe objects in the environment using names of shapes, and describe the relative positions of these objects using terms such as above, below, beside, in front of, behind, and next to; this lesson teaches finding a shape in a thing, all six place words and two of them at once, and leaves out the child describing them out loud in words of their own, which the app cannot hear). Texas asks for the shape names in Shapes and Solid shapes and has no kindergarten math expectation for the place words.'],
+    generators: ['qxha-what', 'qxha-below', 'qxha-where', 'qxha-next', 'qxha-depth', 'qxha-two', 'qxha-room'],
+  },
+  {
+    // Pass QX (engineer YH; Common Core K.G.B.6, EARMARKS E26). In plain terms: two shapes pushed together make another shape, when a full side touches a
+    // full side. Its drawings are grade 1's (kind blox, qve9Read), with three pictures of its own: two pieces ready to slide (g), joined (j), and joined
+    // with one of them slid out of line (h). Grade 1's Joining shapes keeps the hexagon, the trapezoid, the word seam, and one shape made many ways.
+    id: 'shapes-make-shapes',
+    order: 20,
+    title: 'Two make a new one',
+    tagline: 'Slide them till full sides touch',
+    requires: ['shapes'],
+    requiresWhy: 'Two make a new one joins squares, triangles and long rectangles, so it builds on Shapes, which tells them apart by their sides and corners.',
+    lesson: {
+      paragraphs: ['Shapes can join to make a new shape. Slide two squares together, and you have a long rectangle.', 'It works when full sides touch. That means one whole side lies along another whole side, and nothing sticks out.', 'Two triangles with square corners can make a long rectangle, or a square. Two rectangles can make a square, and so can four small squares.', 'Turn a piece and join it another way, and the new shape can change. The same two triangles can make a square or a bigger triangle.'],
+      keyIdea: 'Join two shapes so that full sides touch, and you get a new shape.',
+      example: { kind: 'blox', show: 'g.rectsq2.0+s.rectsq2', caption: 'Two squares slide together and make a long rectangle.' },
+      pictures: [{ serial: 'P670', alt: 'A boy with curly red hair and freckled fair skin in a blue striped shirt kneeling on a rug and sliding two big yellow wooden triangles together into a square, his grandmother with short gray hair and glasses sitting on the rug across from him', step: 5 }],
+      script: [
+        { say: 'Shapes can join to make a new shape. Here are two squares. Slide the two pieces together, side to side.', show: { kind: 'blox', show: 'g.rectsq2.0' } },
+        { say: 'What shape do they make? A long rectangle! It has two long sides and two short sides.', show: { kind: 'blox', show: 'j.rectsq2.0' } },
+        { say: 'Do their full sides touch? Yes! One whole side lies along the other whole side, and nothing sticks out.', show: { kind: 'blox', show: 'j.rectsq2.0' } },
+        { say: 'Do full sides touch here? No! One square slid out of line, so part of it sticks out. This is not a rectangle.', show: { kind: 'blox', show: 'h.rectsq2.0' } },
+        { say: 'Here are two triangles. Slide them together along their longest sides. What shape do they make? A long rectangle!', show: { kind: 'blox', show: 'g.recttri2.0+s.recttri2' } },
+        { say: 'These two triangles are not so long. They make a square.', show: { kind: 'blox', show: 'g.sqtri2.0+s.sqtri2' } },
+        { say: 'Now turn one of them, and join them another way. The same two triangles make a bigger triangle!', show: { kind: 'blox', show: 'g.cornertri2.0+s.cornertri2' } },
+        { say: 'Two rectangles can make a square. Slide them together, long side to long side.', show: { kind: 'blox', show: 'g.sqrect2.0+s.sqrect2' } },
+        { say: 'Two round pieces, each with one straight side, make a circle. The straight sides go together.', show: { kind: 'blox', show: 'g.circhalf2.0+s.circhalf2' } },
+        { say: 'You can join more than two. How many pieces make this shape? Count them, one, two, three. Three squares make this rectangle.', show: { kind: 'blox', show: 's.rectsq3' } },
+        { say: 'How many pieces make this square? One, two, three, four. Four little squares make one big square!', show: { kind: 'blox', show: 's.sqsq4' } },
+        { say: 'Four triangles can make a bigger triangle, and four triangles can make a square too.', show: { kind: 'blox', show: 's.bigtri4+s.sqtri4' } },
+        { say: 'Here is a whole circle. Which pieces can make it? Not squares, because their sides are straight. The two round pieces can!', show: { kind: 'blox', show: 'w.circhalf2+l.circhalf2' } },
+        { say: 'This shape is made of a square and two triangles. Which piece is not in it, a square, a triangle or a circle? The circle!', show: { kind: 'blox', show: 's.rectsqtri+l.rectsqtri+p.circle' } },
+        { say: 'Now you try, with a grown-up. Put two square blocks side by side, so that full sides touch. What shape do you see? Then add one more.', show: { kind: 'blox', show: 'g.rectsq2.0' } },
+      ],
+    },
+    sources: ['Aligned with Common Core K.G.B.6 in part (compose simple shapes to form larger shapes. For example, "Can you join these two triangles with full sides touching to make a rectangle?"; this lesson teaches which shape two pieces make, which pieces can make a shape and what full sides touching means, and leaves out joining the pieces by hand, which is done with blocks and a grown-up). Texas asks it in grade 1 (1.6F).'],
+    generators: ['qxhb-join', 'qxhb-made', 'qxhb-left', 'qxhb-touch', 'qxhb-many'],
+  },
+  {
     id: 'longer-and-heavier',
-    order: 17,
+    order: 21,
     title: 'Longer and taller',
     tagline: 'Length, height, and a fair start',
     requires: ['comparing-numbers'],
@@ -22168,7 +22282,7 @@ function COUNTING_MODULES() { return [
     // short tub), and which way of finding out fits which question. The things, their weights and what each container holds are the pre-K
     // lessons' own (OK1_THINGS and OJ1_POTS), so no weight or amount is written here.
     id: 'heavier-and-holds-more',
-    order: 18,
+    order: 22,
     title: 'Heavier and holds more',
     tagline: 'Weight, and how much a thing holds',
     requires: ['longer-and-heavier'],
@@ -22202,7 +22316,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'sorting',
-    order: 19,
+    order: 23,
     title: 'Sorting',
     tagline: 'Same things, new rule, new groups',
     requires: ['shapes'],
@@ -22233,7 +22347,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'solids',
-    order: 16,
+    order: 18,
     title: 'Solid shapes',
     tagline: 'Ball, block, can, cone',
     requires: ['shapes'],
@@ -22270,8 +22384,44 @@ function COUNTING_MODULES() { return [
     generators: ['kd-name-solid', 'kd-tap-solid', 'kd-real-thing', 'kd-flat-or-solid', 'kd-rolls', 'kd-flat-face', 'kd-riddle'],
   },
   {
+    // Pass QX (engineer YH; Common Core K.OA.A.5, EARMARKS E19). In plain terms: some sums are so small that a child can just know them. Nothing here is
+    // timed and nothing hurries a child. The quick look hides its dots again so that counting one by one gives way to seeing two small groups, and the
+    // rest gives four helps: turn it around, one more or one less, zero, and one fact that tells another. A child who is not sure counts, and is told so.
+    id: 'quick-to-5',
+    order: 11,
+    title: 'Know it without counting',
+    tagline: 'Small sums that stay with you',
+    requires: ['joining-and-taking-away'],
+    requiresWhy: 'Know it without counting asks for small sums a child has already worked out by counting in Joining and taking away.',
+    lesson: {
+      paragraphs: ['You can always count to find out how many. Some small sums you can also just know, the way you know your own name.', 'See two little groups. Two and one make three, two and two make four, and three and two make five. Turn them around and it is the same number.', 'Plus one is the next number you say, and minus one is the number just before. Plus zero or minus zero changes nothing.', 'One fact helps you with another. Two and three make five, so five minus two is three, and five minus three is two.', 'If you are not sure, count. There is no clock and no hurry. Each time a sum comes back, it gets easier to remember.'],
+      keyIdea: 'Small sums can stay in your head. If you are not sure yet, you can still count.',
+      example: { kind: 'parts', a: 2, b: 2, caption: 'Two and two make four.' },
+      script: [
+        { say: 'You can count to find out how many. But some small sums you can just know, the way you know your own name!', show: { kind: 'parts', a: 2, b: 1 } },
+        { say: 'Look at two green dots and one yellow dot. See the two, and see the one. Two and one make three.', show: { kind: 'parts', a: 2, b: 1 } },
+        { say: 'Now the dots hide under a cover. Tap the eye, and take a quick look.', show: { kind: 'glance', show: { kind: 'parts', a: 2, b: 2 } } },
+        { say: 'How many dots in all? You saw two and two, so there are four!', show: { kind: 'parts', a: 2, b: 2 } },
+        { say: 'Turn it around, and it is the same number. Three and one make four, and one and three make four too.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 1 }, b: { kind: 'parts', a: 1, b: 3 } } },
+        { say: 'Plus one is the next number you say. What is four plus one? Five!', show: { kind: 'letters', text: '4 + 1 = 5' } },
+        { say: 'Minus one is the number just before. What is four minus one? Three!', show: { kind: 'letters', text: '4 − 1 = 3' } },
+        { say: 'Zero changes nothing. What is three plus zero? Three, because no more came.', show: { kind: 'letters', text: '3 + 0 = 3' } },
+        { say: 'And what is three minus zero? Still three, because none went away.', show: { kind: 'letters', text: '3 − 0 = 3' } },
+        { say: 'A whole hand has five fingers. This hand has three fingers up. How many more fingers make five? Two!', show: { kind: 'fingers', count: 3 } },
+        { say: 'Here is one dot. How many more make three? Two, because one and two make three.', show: { kind: 'dots', count: 1 } },
+        { say: 'One fact can help you with another. Two and three make five.', show: { kind: 'parts', a: 2, b: 3 } },
+        { say: 'So what is five minus two? Take the two away, and three are left. What is five minus three? Two!', show: { kind: 'parts', a: 2, b: 3 } },
+        { say: 'Which one makes five, two and two, or four and one? Four and one! Two and two make four.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 2, b: 2 }, b: { kind: 'parts', a: 4, b: 1 } } },
+        { say: 'Not sure yet? That is fine. Use your fingers and count. There is no clock and no hurry, and each time a sum comes back, it gets easier.', show: { kind: 'fingers', count: 4 } },
+        { say: 'Now you try, with a grown-up. Your grown-up shows some fingers on each hand, not more than five in all. Say how many, and then trade.', show: { kind: 'fingers', count: 2 } },
+      ],
+    },
+    sources: ['Aligned with Common Core K.OA.A.5 in part (fluently add and subtract within 5; this lesson teaches knowing the sums and differences within 5 without counting one by one, by a quick look, turning a sum around, one more and one less, zero, and one fact that tells another, and leaves out measuring how quickly a child answers, since nothing in it is timed).'],
+    generators: ['qxhc-look', 'qxhc-more', 'qxhc-plus', 'qxhc-minus', 'qxhc-family', 'qxhc-which'],
+  },
+  {
     id: 'making-ten',
-    order: 10,
+    order: 12,
     title: 'Making ten',
     tagline: 'Pairs that make ten',
     requires: ['joining-and-taking-away'],
@@ -22316,7 +22466,7 @@ function COUNTING_MODULES() { return [
     // eight, since pre-K 4's Ways to make a number opens on six; it says with both colors wherever it says every way, since all green or all
     // yellow makes the number too; and the turn with a grown-up is its last line.
     id: 'ways-to-make-k',
-    order: 11,
+    order: 13,
     title: 'Every way to make a number',
     tagline: 'Turn one dot over, and find the next way',
     requires: ['making-ten'],
@@ -22389,7 +22539,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'coins-k',
-    order: 21,
+    order: 25,
     title: 'Pennies, nickels, dimes and quarters',
     tagline: 'The four coins, by name',
     requires: ['count-to-10'],
@@ -22429,7 +22579,7 @@ function COUNTING_MODULES() { return [
   },
   {
     id: 'picture-graphs-k',
-    order: 20,
+    order: 24,
     title: 'Picture graphs',
     tagline: 'Show what you counted, then see which has more',
     requires: ['sorting'],
@@ -68433,7 +68583,7 @@ export function qve9Read(tok) {
   if (!qve9Fig(a)) return null; const ps = QVE9_FIGS[a][1];
   if (k === 's' || k === 'w' || k === 'q' || k === 'l') return n === 2 ? { ...t, fig: a } : null;
   if (k === 'm') return n === 3 && /^\d$/.test(b) && Number(b) < ps.length ? { ...t, fig: a, gap: Number(b) } : null;
-  return k === 'r' && n === 3 && /^[0-3]$/.test(b) && qve9Shared(a) ? { ...t, fig: a, turn: Number(b) } : null;
+  return /^[rgjh]$/.test(k) && n === 3 && /^[0-3]$/.test(b || '') && qve9Shared(a) ? { ...t, fig: a, turn: Number(b) } : null;   // g, j and h are kindergarten's (pass QX): ready to slide, joined, and joined out of line
 }
 export const qve9Of = (c) => { const m = /^blox:([a-z0-9.]+(?:\+[a-z0-9.]+){0,2})$/.exec(String(c).split('#')[0]); return m && m[1].split('+').every((t) => qve9Read(t)) ? m[1] : null; };
 export const qve9Tokens = (v) => { const s = v && typeof v.show === 'string' ? qve9Of(`blox:${v.show}`) : null; return s ? s.split('+') : []; };
@@ -68471,8 +68621,8 @@ export function qve9Draw(tok) {
   if (k === 'm') return [...ps.map(([, q], i) => ({ pts: q.map(place), fill: i % 3 })).filter((_, i) => i !== f.gap), { pts: ps[f.gap][1].map(place), gap: true, dash: true }];
   if (k === 'q') return qve9Fit([{ pts: ps[0][1], fill: 1 }], 0, s);
   if (k === 'l') return qve9Rows(ps.map(([, q], i) => ({ pts: q, fill: i % 3 })));
-  const red = qve9Shared(f.fig); const mids = ps.map(([, q]) => qve9Mean(q)); const len = Math.hypot(red[1][0] - red[0][0], red[1][1] - red[0][1]); let n = [(red[1][1] - red[0][1]) / len, (red[0][0] - red[1][0]) / len]; if (n[0] * (mids[1][0] - mids[0][0]) + n[1] * (mids[1][1] - mids[0][1]) < 0) n = n.map((v) => -v); const by = (x1 - x0) * 0.13;
-  return qve9Fit(ps.flatMap(([, q], i) => { const go = ([x, y]) => [x + (i ? 1 : -1) * by * n[0], y + (i ? 1 : -1) * by * n[1]]; return [{ pts: qve9Turn(q.map(go), f.turn), fill: i }, { pts: qve9Turn(red.map(go), f.turn), open: true, red: true }]; }), 88);
+  const red = qve9Shared(f.fig); const mids = ps.map(([, q]) => qve9Mean(q)); const len = Math.hypot(red[1][0] - red[0][0], red[1][1] - red[0][1]); let n = [(red[1][1] - red[0][1]) / len, (red[0][0] - red[1][0]) / len]; if (n[0] * (mids[1][0] - mids[0][0]) + n[1] * (mids[1][1] - mids[0][1]) < 0) n = n.map((v) => -v); const by = k === 'j' || k === 'h' ? 0 : (x1 - x0) * 0.13; const slip = k === 'h' ? [(red[1][0] - red[0][0]) * 0.45, (red[1][1] - red[0][1]) * 0.45] : [0, 0];
+  return qve9Fit(ps.flatMap(([, q], i) => { const go = ([x, y]) => [x + (i ? 1 : -1) * by * n[0] + (i ? slip[0] : 0), y + (i ? 1 : -1) * by * n[1] + (i ? slip[1] : 0)]; return [{ pts: qve9Turn(q.map(go), f.turn), fill: i }, ...(k === 'r' ? [{ pts: qve9Turn(red.map(go), f.turn), open: true, red: true }] : [])]; }), 88);
 }
 
 // What these lessons call things, and one question in the one form every bank below makes: wrong is a list of [choice, its short name, why it is not the answer].
@@ -68490,6 +68640,7 @@ const QVE9_ORDER = ['cube', 'rectangular prism', 'triangular prism', 'cylinder',
 const qve9Listed = (list) => qve9And(Object.entries(qve9Count([...list].sort((a, b) => QVE9_ORDER.indexOf(a) - QVE9_ORDER.indexOf(b)))).map(([k, n]) => (n === 1 ? `a ${k}` : qve9Many(n, k)))); const qve9Pieces = (f) => qve9Listed(QVE9_FIGS[f][1].map(([k]) => k)); const qve9Blocks = (b) => qve9Listed(QVE9_BUILDS[b].blocks().map(([n]) => n));
 const QVE9_PIECE = { triangle: 'triangle', corner: 'triangle', square: 'square', rectangle: 'rectangle', rhombus: 'rhombus', trapezoid: 'trapezoid', half: 'half circle', quarter: 'quarter circle', circle: 'circle' };
 const qve9Tell = (tok) => { const f = qve9Read(tok); if (!f) return null; const { k } = f; const hue = f.hue === 'g' ? '' : ` in ${QVE9_HUES[f.hue]}`; const solid = f.solid && (f.solid === 'cut' ? 'a cube with one corner cut off' : `a ${f.solid === 'sphere' ? 'round solid' : 'solid'} with ${qve9FaceWords(f.solid, f.look)}`);
+  if (/^[gjh]$/.test(k)) return `${qve9Pieces(f.fig)}, ${k === 'g' ? 'ready to slide together' : k === 'j' ? 'joined, with nothing sticking out' : 'joined, with a part sticking out'}${hue}`;   // pass QX
   if (k === 'o') return `${solid}${QVE9_STANDS[f.look] || ''}${hue}`; if (k === 'x' || k === 'v') return `a see-through solid, its back edges dotted${k === 'v' ? ', a dot on each vertex' : ''}${QVE9_STANDS[f.look] || ''}${hue}`;
   if (k === 'f') { const m = { ...qve9Facts(f.solid, f.look).kinds }; if (f.gone) m[f.gone] -= 1; const xs = QVE9_FACE.filter((x) => m[x]).map((x) => qve9Many(m[x], x)); return `faces laid out, ${qve9And(xs)}${f.gone ? ', and one empty spot' : ''}`; }
   if (k === 'p') return `a ${QVE9_PIECE[f.piece]}${hue}`; if (k === 'b') return `a solid made of ${qve9Blocks(f.build)}`; if (k === 'a') return `${qve9Blocks(f.build)}, apart`;
@@ -74028,7 +74179,7 @@ const traceDigits = (n) => { let x = 18; const strokes = []; const curve = [];
   for (const d of String(n)) { const def = TRACE_LETTERS[d]; const xs = def.strokes.flat().map((p) => p[0]); const left = Math.min(...xs);
     def.strokes.forEach((st, i) => { strokes.push(st.map(([px, py]) => [+(px - left + x).toFixed(1), py])); curve.push((def.curve && def.curve[i]) || null); }); x += Math.max(...xs) - left + 28; }
   return { strokes, curve, wide: Math.round(x - 10) }; };
-for (const n of ['48', '107', '112', '120']) TRACE_LETTERS[n] = traceDigits(n);
+for (const n of ['48', '107', '112', '120', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20']) TRACE_LETTERS[n] = traceDigits(n);   // ten to twenty for kindergarten's Write 11 to 20 (pass QX)
 const TRACE_ANY = Object.keys(TRACE_LETTERS).filter((k) => k.length === 1 && /[A-Z]/.test(k));
 const TRACE_MORE = ['K', 'M', 'W', 'X', 'Y', 'Z'];   // M since pass QR: only two of its lesson's five slots could trace it, so a round could miss it
 // Tracing families (pass JV): each kindergarten tracing lesson traces every letter its questions ask, one family at a time.
@@ -78264,6 +78415,159 @@ const qve1PastWrong = (rng, n, many, heard = false) => { const rest = n - 100; c
   const others = qve1Wrong(rng, n, heard ? pick(rng, [[long, bare], [long, turned], [bare, turned], [turned, near]]) : rng() < 0.5 ? [long, turned, near] : [long, bare, turned, near], [near, n + 10], many);
   const note = (c) => { const w = Number(c); return w === long ? 'has too many digits. Three are enough, one for each place.' : w === bare && w < 100 ? (t ? 'has no hundred in it.' : 'left out the zero that holds the tens place, so it is not past one hundred.') : w === turned ? `is ${qve1TensOnes(w)}. The tens and the ones got turned around.` : `is ${qve1TensOnes(w)}. Look at each place again.`; };
   return { others, note }; };
+
+// ---- Pass QX (engineer YH): kindergarten's Find the shapes, say where, Two make a new one, Know it without counting and Write 11 to 20 (Common Core
+// K.G.A.1, K.G.B.6, K.OA.A.5 and K.CC.A.3, TEKS K.2B). In plain terms: twenty-three banks, each answer and each reason worked out from the room, the
+// pieces or the numbers of the question. Names here start with QXH or qxh.
+//
+// The room (kind room; a tile is room:...). clock-window-flag.bed-table-chest.ball1f-drum3b is the wall, the floor and the solid shapes. The wall and the
+// floor have two or three places, x for an empty one, and each thing on the wall hangs right over its place on the floor. A solid shape names its place and
+// how it stands there: f in front of the furniture, b behind it (only the bed and the toy box can hide a thing), n next to it on the right.
+const QXH_WALL = { clock: 'circle', window: 'square', frame: 'rectangle', flag: 'triangle' };
+const QXH_FLOOR = { bed: 'bed', table: 'table', chest: 'toy box', chair: 'chair' };
+const QXH_SOLID = { ball: 'sphere', block: 'cube', drum: 'cylinder', hat: 'cone' };
+const QXH_HIDES = ['bed', 'chest'];
+const qxhShape = (w) => (QXH_WALL[w] === 'rectangle' ? 'long rectangle' : QXH_WALL[w]);
+export function qxhRoom(tok) {
+  const p = String(tok == null ? '' : tok).split('.'); if (p.length !== 3) return null;
+  const wall = p[0].split('-'); const floor = p[1].split('-'); if (wall.length !== floor.length || wall.length < 2 || wall.length > 3) return null;
+  if (!wall.every((w) => w === 'x' || hasOwnName(QXH_WALL, w)) || !floor.every((w) => w === 'x' || hasOwnName(QXH_FLOOR, w))) return null;
+  const solids = p[2] === 'x' ? [] : p[2].split('-').map((t) => { const m = /^(ball|block|drum|hat)([1-3])([fbn])$/.exec(t); return m && { what: m[1], col: Number(m[2]) - 1, at: m[3] }; });
+  if (!solids.every((o) => o && o.col < floor.length && floor[o.col] !== 'x' && (o.at !== 'b' || QXH_HIDES.includes(floor[o.col])) && (o.at !== 'n' || floor[o.col + 1] === 'x'))) return null;
+  return { wall, floor, solids };
+}
+const QXH_AT = { f: 'in front of', b: 'behind', n: 'next to' };
+// A room in words, for a child who hears the screen: every shape and what it is over, and every solid shape and where it stands.
+const qxhSaid = (choice) => { const m = /^room:([a-z0-9.-]+)$/.exec(String(choice)); const r = m && qxhRoom(m[1]); if (!r) return null;
+  const up = r.wall.map((w, i) => (w === 'x' ? null : `a ${qxhShape(w)}${r.floor[i] === 'x' ? '' : ` above the ${QXH_FLOOR[r.floor[i]]}`}`)).filter(Boolean); const down = r.solids.map((o) => `a ${QXH_SOLID[o.what]} ${QXH_AT[o.at]} the ${QXH_FLOOR[r.floor[o.col]]}`);
+  const bare = r.floor.filter((f, i) => f !== 'x' && r.wall[i] === 'x' && !r.solids.some((o) => o.col === i)).map((f) => `a ${QXH_FLOOR[f]}`); return `a room with ${[...up, ...down, ...bare].join(', ')}`; };
+const qxhPic = (wall, floor, solids = []) => `${wall.join('-')}.${floor.join('-')}.${solids.length ? solids.join('-') : 'x'}`;
+const qxhSee = (show) => ({ kind: 'room', show });
+const qxhTile = (w) => `shape:${QXH_WALL[w]}`; const qxhBack = (c) => Object.keys(QXH_WALL).find((w) => qxhTile(w) === c); const qxhThe = (w) => `The ${qxhShape(w)}`;
+const qxhSolidTile = (o) => `solid:${QXH_SOLID[o]}`; const qxhSolidBack = (c) => Object.keys(QXH_SOLID).find((o) => qxhSolidTile(o) === c);
+const qxhLay = (rng) => ({ wall: shuffle(rng, Object.keys(QXH_WALL)).slice(0, 3), floor: shuffle(rng, ['bed', 'table', 'chest']) });
+const qxhF = (f) => `the ${QXH_FLOOR[f]}`;
+Object.assign(GENERATORS, {
+  // What shape is the thing over one piece of furniture? The other two shapes hang over the other two.
+  'qxha-what': (rng) => { const { wall, floor } = qxhLay(rng); const i = randInt(rng, 0, 2);
+    return qq4Ask(rng, { prompt: `What shape is the thing above ${qxhF(floor[i])}?`, visual: qxhSee(qxhPic(wall, floor)), answer: qxhTile(wall[i]), others: wall.filter((w, j) => j !== i).map(qxhTile), about: [`room ${wall[i]}`], explain: `${qxhThe(wall[i])}. It is higher up, right over ${qxhF(floor[i])}.`,
+      note: (c) => { const w = qxhBack(c); return { name: qxhThe(w), why: `is above ${qxhF(floor[wall.indexOf(w)])}. Find ${qxhF(floor[i])} first, and then look up.` }; } }); },
+  // What is right under one of the shapes?
+  'qxha-below': (rng) => { const { wall, floor } = qxhLay(rng); const i = randInt(rng, 0, 2); const T = (f) => capFirst(qxhF(f));
+    return qq4Ask(rng, { prompt: `What is below the ${qxhShape(wall[i])}?`, visual: qxhSee(qxhPic(wall, floor)), answer: T(floor[i]), others: floor.filter((f, j) => j !== i).map(T), about: [`room ${wall[i]}`], explain: `${T(floor[i])}. It is lower down, right under the ${qxhShape(wall[i])}.`,
+      note: (c) => ({ name: c, why: `is below the ${qxhShape(wall[floor.findIndex((f) => T(f) === c)])}. Find the ${qxhShape(wall[i])} first, and then look down.` }) }); },
+  // Where is it? A shape on the wall by what it hangs over or beside, or a solid shape in front of or behind the furniture.
+  'qxha-where': (rng) => { const { wall, floor } = qxhLay(rng);
+    if (rng() < 0.5) { const o = pick(rng, Object.keys(QXH_SOLID)); const i = floor.indexOf(pick(rng, QXH_HIDES)); const other = floor.indexOf(QXH_HIDES.find((f) => f !== floor[i])); const at = pick(rng, ['f', 'b']); const flip = at === 'f' ? 'b' : 'f'; const T = (a, f) => `${capFirst(QXH_AT[a])} ${qxhF(f)}`; const right = T(at, floor[i]);
+      return qq4Ask(rng, { prompt: `Where is the ${QXH_SOLID[o]}?`, visual: qxhSee(qxhPic(['x', 'x', 'x'], floor, [`${o}${i + 1}${at}`])), answer: right, others: [T(flip, floor[i]), T(pick(rng, ['f', 'b']), floor[other])], about: [`room ${o}`], explain: `${right}. ${at === 'f' ? 'It is on our side, so we see all of it.' : 'It is on the far side, so part of it is hidden.'}`,
+        note: (c) => ({ name: c, why: c.endsWith(qxhF(floor[i])) ? (at === 'f' ? 'would hide part of it, and nothing is hidden here.' : 'would show all of it, and part is hidden here.') : `is an empty place here. Look for the ${QXH_SOLID[o]} again.` }) }); }
+    const side = rng() < 0.5; const i = side ? pick(rng, [0, 2]) : randInt(rng, 0, 2); const U = (f) => `Above ${qxhF(f)}`; const N = (w) => `Next to the ${qxhShape(w)}`; const far = 2 - i; const right = side ? N(wall[1]) : U(floor[i]);
+    const wrongUp = floor.filter((f, j) => j !== i).map(U); const others = side ? [N(wall[far]), pick(rng, wrongUp)] : i === 1 ? wrongUp : [pick(rng, wrongUp), N(wall[far])];
+    return qq4Ask(rng, { prompt: `Where is the ${qxhShape(wall[i])}?`, visual: qxhSee(qxhPic(wall, floor)), answer: right, others, about: [`room ${wall[i]}`], explain: `${right}. ${side ? 'They are side by side, with nothing in between.' : 'It is higher up, right over it.'}`, spare: () => 'is not where it hangs. Find it on the wall first.',
+      note: (c) => ({ name: c, why: c.startsWith('Next') ? `is not right. Another shape is between them.` : `is where the ${qxhShape(wall[floor.findIndex((f) => U(f) === c)])} is.` }) }); },
+  // Which shape is next to (or beside) another? Half the time all three hang there, and half the time one end is empty, so the middle is not always right.
+  'qxha-next': (rng) => { const { wall, floor } = qxhLay(rng); const all = rng() < 0.4; const word = pick(rng, ['next to', 'beside']); const gone = all ? -1 : pick(rng, [0, 2]); const seen = wall.map((w, j) => (j === gone ? 'x' : w)); const ref = all ? pick(rng, [0, 2]) : pick(rng, [1, 1, 2 - gone]); const right = ref === 1 ? 2 - gone : 1;
+    const spare = Object.keys(QXH_WALL).filter((w) => !seen.includes(w)); const others = all ? [wall[2 - ref], spare[0]] : spare;
+    return qq4Ask(rng, { prompt: `Which shape is ${word} the ${qxhShape(wall[ref])}?`, visual: qxhSee(qxhPic(seen, floor)), answer: qxhTile(wall[right]), others: others.map(qxhTile), about: [`room ${wall[ref]}`], explain: `${qxhThe(wall[right])}. It is side by side with the ${qxhShape(wall[ref])}.`,
+      note: (c) => { const w = qxhBack(c); return { name: qxhThe(w), why: seen.includes(w) ? `is too far away. Another shape is between it and the ${qxhShape(wall[ref])}.` : 'is not in this room. Look at the wall again.' }; } }); },
+  // Which solid shape is behind it, or in front of it? One stands on each side of the same bed or toy box, and one more by another thing.
+  'qxha-depth': (rng) => { const { floor } = qxhLay(rng); const f = pick(rng, QXH_HIDES); const i = floor.indexOf(f); const j = pick(rng, [0, 1, 2].filter((x) => x !== i)); const [a, b, c3] = shuffle(rng, Object.keys(QXH_SOLID)); const back = rng() < 0.5; const right = back ? b : a;
+    return qq4Ask(rng, { prompt: `Which solid shape is ${back ? 'behind' : 'in front of'} ${qxhF(f)}?`, visual: qxhSee(qxhPic(['x', 'x', 'x'], floor, [`${b}${i + 1}b`, `${a}${i + 1}f`, `${c3}${j + 1}f`])), answer: qxhSolidTile(right), others: [back ? a : b, c3].map(qxhSolidTile), about: [`room ${right}`],
+      explain: `The ${QXH_SOLID[right]}. ${back ? `Part of it is hidden, so ${qxhF(f)} is closer to us.` : 'It is closer to us, so we see all of it.'}`,
+      note: (c) => { const o = qxhSolidBack(c); return { name: `The ${QXH_SOLID[o]}`, why: o === c3 ? `is in front of ${qxhF(floor[j])}. Find ${qxhF(f)} first.` : back ? `is in front of ${qxhF(f)}, and we see all of it.` : `is behind ${qxhF(f)}, and part of it is hidden.` }; } }); },
+  // Two place words at once: two shapes are above a chair and two are next to the middle shape, and only one is both.
+  'qxha-two': (rng) => { const { wall } = qxhLay(rng); const [twin, one] = shuffle(rng, Object.keys(QXH_FLOOR)); const end = pick(rng, [0, 2]); const floor = [0, 1, 2].map((j) => (j === 2 - end ? one : twin)); const a = `a ${QXH_FLOOR[twin]}`; const mid = qxhShape(wall[1]);
+    return qq4Ask(rng, { story: rng() < 0.5 ? `I am above ${a}, and I am next to the ${mid}.` : `I am next to the ${mid}, and I am above ${a}.`, prompt: 'Which shape am I?', visual: qxhSee(qxhPic(wall, floor)), answer: qxhTile(wall[end]), others: [wall[1], wall[2 - end]].map(qxhTile), about: [`room ${wall[end]}`], explain: `${qxhThe(wall[end])}. It is above ${a}, and it is next to the ${mid} too.`,
+      note: (c) => { const w = qxhBack(c); return { name: qxhThe(w), why: w === wall[1] ? `is above ${a}, but a shape is not next to itself.` : `is next to the ${mid}, but it is not above ${a}.` }; } }); },
+  // The same things, moved: which picture has the shape where the words say? Each small room can be turned the other way around, so a side tells nothing.
+  'qxha-room': (rng) => { const turn = ([w, f]) => (rng() < 0.5 ? [w, f] : [[...w].reverse(), [...f].reverse()]); const tile = (t) => `room:${t}`;
+    if (rng() < 0.5) { const o = pick(rng, Object.keys(QXH_SOLID)); const f = pick(rng, QXH_HIDES); const at = pick(rng, ['f', 'b', 'n']); const T = (k) => tile(qxhPic(['x', 'x'], [f, 'x'], [`${o}1${k}`]));
+      return qq4Ask(rng, { prompt: `Which picture has the ${QXH_SOLID[o]} ${QXH_AT[at]} ${qxhF(f)}?`, answer: T(at), others: ['f', 'b', 'n'].filter((k) => k !== at).map(T), about: [`room ${o}`], explain: at === 'f' ? 'It is on our side, closer to us, so we see all of it.' : at === 'b' ? `It is on the far side, and ${qxhF(f)} hides part of it.` : `The two are side by side, and nothing is hidden.`,
+        note: (c) => { const k = c.slice(-1); return { name: 'This picture', why: `has the ${QXH_SOLID[o]} ${QXH_AT[k]} ${qxhF(f)}.` }; } }); }
+    const [s, t, u] = shuffle(rng, Object.keys(QXH_WALL)); const [F, G] = shuffle(rng, ['bed', 'table', 'chest']); const T = (w) => tile(qxhPic(...turn([w, [F, G]]))); const right = T([s, t]);
+    return qq4Ask(rng, { prompt: `Which picture has the ${qxhShape(s)} above ${qxhF(F)}?`, answer: right, others: [T([t, s]), T([u, s])], about: [`room ${s}`], explain: `Here the ${qxhShape(s)} is right over ${qxhF(F)}.`, note: () => ({ name: 'This picture', why: `has the ${qxhShape(s)} above ${qxhF(G)}.` }) }); },
+});
+
+// Two make a new one. The figures are grade 1's own (QVE9_FIGS), so every piece is true to size; these lists say which ones kindergarten joins.
+const QXH_JOINS = { square: ['sqtri2', 'sqrect2'], rectangle: ['rectsq2', 'recttri2', 'rectrectsq'], triangle: ['cornertri2'], circle: ['circhalf2'] };
+const QXH_LOOK = { square: 'has four sides all the same length', rectangle: 'has two long sides and two short sides', triangle: 'has just three sides', circle: 'is round, with no corners' };
+// The pieces that can never make a shape, tried by hand on each: straight pieces make no circle, round ones no straight shape, and two or three squares in a
+// row or in a bend make no square and no triangle. Two rectangles are never set beside a long rectangle, since end to end they make a longer one.
+const QXH_MAKES = { square: { right: ['sqtri2', 'sqrect2', 'sqsq4', 'sqtri4'], wrong: ['rectsq2', 'rectsq3', 'circhalf2'] }, rectangle: { right: ['rectsq2', 'rectsq3'], wrong: ['sqtri2', 'circhalf2', 'circquarter4'] }, triangle: { right: ['cornertri2', 'bigtri4'], wrong: ['rectsq2', 'sqrect2', 'circhalf2', 'sqsq4'] }, circle: { right: ['circhalf2', 'circquarter4'], wrong: ['sqtri2', 'rectsq2', 'sqrect2', 'bigtri4'] } };
+const QXH_LEFT = { rectsqtri: ['circle', 'rectangle', 'half'], rectrectsq: ['circle', 'corner', 'half'], sqrectsq: ['circle', 'corner', 'half'], circhalfq2: ['square', 'corner', 'rectangle', 'square'] };
+const QXH_IN = { rectsqtri: ['square', 'corner'], rectrectsq: ['rectangle', 'square'], sqrectsq: ['rectangle', 'square'], circhalfq2: ['half', 'quarter'] };
+const QXH_MANY = { 2: ['rectsq2', 'sqtri2', 'sqrect2', 'recttri2', 'cornertri2', 'circhalf2'], 3: ['rectsq3', 'rectsqtri', 'sqrectsq'], 4: ['sqsq4', 'sqtri4', 'bigtri4', 'circquarter4'] };
+const qxhPieces = (f) => { const [k] = QVE9_FIGS[f][1][0]; return /circle/.test(k) ? 'round pieces' : qve9Many(2, k).slice(4); };
+Object.assign(GENERATORS, {
+  // Two pieces ready to slide: what shape do they make? One shape of the four is asked as often as another.
+  'qxhb-join': (rng) => { const made = pick(rng, Object.keys(QXH_JOINS)); const f = pick(rng, QXH_JOINS[made]); const h = qve9Hue(rng); const tile = (m, x = QXH_JOINS[m][0]) => qve9C(`w.${x}.${h}`); const w = shuffle(rng, Object.keys(QXH_JOINS).filter((m) => m !== made)).slice(0, 2);
+    return qve9Ask(rng, { story: 'Slide the two pieces together, side to side.', prompt: 'What shape do they make?', show: `g.${f}.${randInt(rng, 0, 3)}.${h}`, answer: tile(made, f), key: `qxh join ${f}`, wrong: w.map((m) => [tile(m), `The ${m === 'rectangle' ? 'long rectangle' : m}`, `${QXH_LOOK[m]}. These two pieces do not make that.`]), explain: `They make this one. It ${QXH_LOOK[made]}.` }); },
+  // A whole shape with no lines inside: which pieces can make it?
+  'qxhb-made': (rng) => { const m = pick(rng, Object.keys(QXH_MAKES)); const f = pick(rng, QXH_MAKES[m].right); const h = qve9Hue(rng); const tile = (x) => qve9C(`l.${x}.${h}`); const w = shuffle(rng, QXH_MAKES[m].wrong).filter((x, i, a) => a.findIndex((y) => /^circ/.test(y) === /^circ/.test(x) && qxhPieces(y) === qxhPieces(x)) === i).slice(0, 2);
+    const why = (x) => (/^circ/.test(x) ? `have curved sides, and this shape has none.` : m === 'circle' ? 'have only straight sides, and a circle is round.' : m === 'square' ? 'make a longer shape, and this one is the same length every way.' : `make another shape, whichever way you join them.`);
+    return qve9Ask(rng, { story: 'Here is a whole shape.', prompt: 'Which pieces can make it?', show: `w.${f}.${h}`, answer: tile(f), key: `qxh made ${f}`, wrong: w.map((x) => [tile(x), 'These pieces', why(x)]), explain: `These pieces join with full sides touching, and they make the whole shape.` }); },
+  // One piece that is not in the shape.
+  'qxhb-left': (rng) => { const f = pick(rng, Object.keys(QXH_LEFT)); const odd = pick(rng, QXH_LEFT[f]); const h = qve9Hue(rng); const tile = (k) => qve9C(`p.${k}.${randInt(rng, 0, 3)}.${h}`); const N = { corner: 'The triangle', square: 'The square', rectangle: 'The long rectangle', circle: 'The circle', half: 'This piece', quarter: 'This piece' };
+    return qve9Ask(rng, { story: 'Look at the lines inside this shape.', prompt: 'Which piece is not in it?', show: `s.${f}.${h}`, answer: tile(odd), key: `qxh left ${f} ${odd}`, wrong: QXH_IN[f].map((k) => [tile(k), N[k], 'is in there. Look between the lines, and turn it in your mind.']), explain: `${N[odd]} is not in it. The other two are.` }); },
+  // Do full sides touch? Half the time one piece has slid out of line.
+  'qxhb-touch': (rng) => { const f = pick(rng, ['rectsq2', 'sqrect2', 'recttri2', 'sqtri2', 'rectrectsq']); const yes = rng() < 0.5;
+    return qve9Ask(rng, { story: 'Two pieces are joined.', prompt: 'Do their full sides touch?', show: `${yes ? 'j' : 'h'}.${f}.${randInt(rng, 0, 3)}.${qve9Hue(rng)}`, yes, key: `qxh touch ${f}`, why: yes ? 'would mean a part sticks out, and here the ends line up.' : 'would mean the ends line up, and here a part sticks out.', explain: yes ? 'Yes. One whole side lies along the other, and nothing sticks out.' : 'No. One piece slid out of line, so part of it sticks out.' }); },
+  // Count the pieces inside.
+  'qxhb-many': (rng) => { const n = pick(rng, [2, 3, 4]); const f = pick(rng, QXH_MANY[n]);
+    return qve9Ask(rng, { prompt: 'How many pieces make this shape?', show: `s.${f}.${qve9Hue(rng)}`, answer: String(n), key: `qxh many ${f}`, wrong: [2, 3, 4].filter((v) => v !== n).map((v) => [String(v), capFirst(QVE9_NUM[v]), v < n ? 'is too few. Touch each piece once as you count.' : 'is too many. Touch each piece just once.']), explain: `${capFirst(QVE9_NUM[n])}. Count them, ${oe1Range(1, n).map(oe1Word).join(', ')}.` }); },
+});
+
+// Know it without counting. Every pair of small groups that make five or fewer.
+const QXH_PAIRS = oe1Range(1, 4).flatMap((a) => oe1Range(1, 5 - a).map((b) => [a, b]));
+const qxhFact = (a, b) => [`five ${Math.min(a, b)} and ${Math.max(a, b)}`];
+const qxhNum = (n) => (n === 0 ? 'zero' : oe1Word(n)); const qxhCap = (n) => capFirst(qxhNum(n));
+const QXH_CHECK = () => 'is not it. Try it with your fingers.';
+Object.assign(GENERATORS, {
+  // Two little groups under a cover: how many in all?
+  'qxhc-look': (rng) => { const [a, b] = pick(rng, QXH_PAIRS); const n = a + b;
+    return qq4Ask(rng, { story: 'Tap the eye and take a quick look.', prompt: 'How many dots in all?', visual: { kind: 'glance', show: { kind: 'parts', a, b } }, answer: String(n), others: qq4Near(rng, n, 1, 6).map(String), about: qxhFact(a, b), explain: `${qxhCap(n)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, spare: QXH_CHECK,
+      note: (c) => { const w = Number(c); return { name: qxhCap(w), why: w === a || w === b ? `is only one color. There were green dots and yellow dots.` : w < n ? 'is too few. Look at both colors again.' : 'is too many. Look at both colors again.' }; } }); },
+  // How many more? Fingers of one hand, or dots on the way to two, three, four or five.
+  'qxhc-more': (rng) => { const hand = rng() < 0.4; const [a, b] = hand ? pick(rng, QXH_PAIRS.filter(([x, y]) => x + y === 5)) : pick(rng, QXH_PAIRS); const n = a + b;
+    return qq4Ask(rng, { story: hand ? `This hand has ${qxhNum(a)} ${a === 1 ? 'finger' : 'fingers'} up.` : `Here ${a === 1 ? 'is' : 'are'} ${qxhNum(a)} ${kDotNoun(a)}.`, prompt: hand ? 'How many more fingers make five?' : `How many more make ${qxhNum(n)}?`, visual: hand ? { kind: 'fingers', count: a } : { kind: 'dots', count: a }, answer: String(b), others: qq4Near(rng, b, 0, 5).map(String), about: qxhFact(a, b),
+      explain: `${qxhCap(b)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, spare: QXH_CHECK, note: (c) => { const w = Number(c); return { name: qxhCap(w), why: w === n ? 'is how many you want in all.' : w === a ? 'is how many are there already.' : w === 0 ? 'would add none, and it is not enough yet.' : `more would make ${qxhNum(a + w)}.` }; } }); },
+  // Plus and minus within five, heard and shown, with no picture until the answer.
+  'qxhc-plus': (rng) => { const [a, b] = rng() < 0.75 ? pick(rng, QXH_PAIRS) : shuffle(rng, [0, randInt(rng, 1, 5)]); const n = a + b;
+    return qq4Ask(rng, { prompt: `What is ${qxhNum(a)} plus ${qxhNum(b)}?`, visual: { kind: 'letters', text: `${a} + ${b} = ?` }, answer: String(n), others: qq4Near(rng, n, 0, 6).map(String), about: qxhFact(a, b), explain: a && b ? `${qxhCap(n)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.` : `${qxhCap(n)}. Zero adds none, so the number stays the same.`, spare: QXH_CHECK,
+      note: (c) => { const w = Number(c); const most = Math.max(a, b); return { name: qxhCap(w), why: !a || !b ? `would mean the number changed, and zero changes nothing.` : w <= most ? `is not more than ${qxhNum(most)}, and plus makes more.` : `is ${qxhNum(most)} and ${qxhNum(w - most)}, not ${qxhNum(most)} and ${qxhNum(Math.min(a, b))}.` }; } }); },
+  'qxhc-minus': (rng) => { const r = rng(); const all = randInt(rng, 1, 5); const [n, b] = r < 0.76 ? pick(rng, QXH_PAIRS) : r < 0.88 ? [0, all] : [all, 0]; const a = n + b;
+    return qq4Ask(rng, { prompt: `What is ${qxhNum(a)} minus ${qxhNum(b)}?`, visual: { kind: 'letters', text: `${a} − ${b} = ?` }, answer: String(n), others: qq4Near(rng, n, 0, 6).map(String), about: qxhFact(n, b), explain: b === 0 ? `${qxhCap(n)}. None went away, so the number stays the same.` : n === 0 ? `Zero. All ${a === 1 ? 'of it' : `${qxhNum(a)} of them`} went away, so none are left.` : `${qxhCap(n)}. ${qxhCap(n)} and ${qxhNum(b)} make ${qxhNum(a)}, so take ${qxhNum(b)} away and ${qxhNum(n)} ${n === 1 ? 'is' : 'are'} left.`, spare: QXH_CHECK,
+      note: (c) => { const w = Number(c); return { name: qxhCap(w), why: b === 0 ? 'would mean the number changed, and zero changes nothing.' : w === a ? 'is where you start. Some went away.' : w > a ? 'is more than you start with, and minus makes fewer.' : w === b ? 'is how many went away, not how many are left.' : `is ${qxhNum(a)} minus ${qxhNum(a - w)}, not ${qxhNum(a)} minus ${qxhNum(b)}.` }; } }); },
+  // One fact tells another: two parts make a number, so take one part away and the other is left.
+  'qxhc-family': (rng) => { const [a, b] = pick(rng, QXH_PAIRS); const n = a + b; const slips = shuffle(rng, [a, n, b + 1, b - 1, b + 2].filter((w, i, xs) => w !== b && w >= 0 && w < 6 && xs.indexOf(w) === i));
+    return qq4Ask(rng, { story: `${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, prompt: `So what is ${qxhNum(n)} minus ${qxhNum(a)}?`, answer: String(b), others: slips.slice(0, 2).map(String), about: qxhFact(a, b), explainVisual: { kind: 'parts', a, b }, explain: `${qxhCap(b)}. Take the ${qxhNum(a)} away, and ${qxhNum(b)} ${b === 1 ? 'is' : 'are'} left.`, spare: QXH_CHECK,
+      note: (c) => { const w = Number(c); return { name: qxhCap(w), why: w === n ? 'is all of them. One part went away.' : w === a ? 'is the part that went away.' : 'is not one of the two parts. Listen to the first sentence again.' }; } }); },
+  // Which two make the number? A wrong pair keeps one number of the right one, so both numbers have to be heard.
+  'qxhc-which': (rng) => { const [a, b] = pick(rng, QXH_PAIRS.filter(([x, y]) => x + y > 2)); const n = a + b; const T = ([x, y]) => `${x} and ${y}`; const flip = (p) => (rng() < 0.5 ? p : [p[1], p[0]]); const w = shuffle(rng, [[a, b + 1], [a, b - 1], [a + 1, b], [a - 1, b], [a + 1, b + 1]].filter(([x, y]) => x > 0 && y > 0 && x + y < 7)).slice(0, 2).map(flip);
+    return qq4Ask(rng, { prompt: `Which two numbers make ${qxhNum(n)}?`, answer: T([a, b]), others: [...new Set(w.map(T))], about: qxhFact(a, b), explainVisual: { kind: 'parts', a, b }, explain: `${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, note: (c) => { const [x, y] = c.split(' and ').map(Number); return { name: `${qxhCap(x)} and ${qxhNum(y)}`, why: `make ${qxhNum(x + y)}.` }; }, spare: () => 'are not the two. Put them together on your fingers.' }); },
+});
+
+// Write 11 to 20: ten to twenty, each traced as two digits side by side (TRACE_LETTERS, traceDigits).
+const QXH_WRITE = oe1Range(10, 20);
+const qxhHow = (n) => (n === 20 ? 'Twenty is two tens, so write a 2, and then a 0.' : n === 10 ? 'Ten is one ten and no more, so write a 1, and then a 0.' : n === 11 ? 'Eleven is one ten and one more, so write a 1, and then another 1.' : `${oe1Num(n)} is one ten and ${oe1Word(n - 10)} more, so write a 1, and then ${n === 18 ? 'an' : 'a'} ${n - 10}.`);
+const qxhTrace = (n, more) => ({ type: 'trace', traceKind: 'number', story: null, prompt: `Trace the number ${n}. Start at the dot.`, choices: [], answer: String(n), explain: `That is ${n}. ${qxhHow(n)}`, visual: { kind: 'letters', text: String(n) }, explainVisual: null, aboutWords: qq4Key(n), ...more });
+Object.assign(GENERATORS, {
+  'qxhd-trace': (rng) => qxhTrace(pick(rng, QXH_WRITE)),
+  // A group of dots, and its number to write.
+  'qxhd-group': (rng) => { const n = pick(rng, QXH_WRITE); return qxhTrace(n, { story: n === 10 ? 'Here is one full ten.' : n === 20 ? 'Here are two full tens.' : `Here is a full ten and ${oe1Word(n - 10)} more.`, visual: { kind: 'teens', show: `frame.${n}` } }); },
+  // Which digit comes next? The first digit is written already.
+  'qxhd-next': (rng) => { const n = pick(rng, QXH_WRITE); const d = n % 10; const first = n === 20 ? 2 : 1; const w = shuffle(rng, oe1Range(0, 9).filter((x) => x !== d && (Math.abs(x - d) < 3 || x === first))).slice(0, 2);
+    return qq4Ask(rng, { story: `You are writing ${oe1Word(n)}. You wrote the ${first} for the ${first === 2 ? 'two tens' : 'ten'}.`, prompt: 'Which digit comes next?', visual: { kind: 'letters', text: `${first} ?` }, answer: `print:${d}`, others: w.map((x) => `print:${x}`), about: qq4Key(n), sideBySide: true, explain: qxhHow(n),
+      note: (c) => { const x = Number(c.slice(6)); return { name: 'This one', why: `would write ${first}${x}, and that is ${oe1Word(first * 10 + x)}.` }; } }); },
+  // Which one is written the right way? Beside it, the digits turned around, and what the ear might write, a ten and then a four.
+  'qxhd-right': (rng) => { const n = pick(rng, QXH_WRITE); const o = n % 10; const turned = o < 2 ? null : `${o}1`; const long = n === 20 ? '210' : `10${n === 10 ? '0' : o}`; const near = String(n === 20 ? 12 : n === 10 ? 20 : n === 19 ? 18 : n + 1); const others = n === 20 ? ['12', '200'] : [turned || near, rng() < 0.6 ? long : near].filter((x, i, a) => a.indexOf(x) === i); const pair = others.length < 2 ? [...others, long] : others;
+    return qq4Ask(rng, { prompt: `Which one is ${oe1Word(n)}, written the right way?`, printed: 'Which one is written the right way?', answer: `print:${n}`, others: pair.map((x) => `print:${x}`), about: qq4Key(n), sideBySide: true, explain: qxhHow(n),
+      note: (c) => { const x = c.slice(6); return { name: 'This one', why: x.length > 2 ? 'has three digits. Two are enough, one for the tens and one for the ones.' : x === turned ? 'has the digits turned around. The one for the ten goes first.' : `says ${oe1Word(Number(x))}. Listen again.` }; } }); },
+  // The number that is missing between its two neighbors.
+  'qxhd-gap': (rng) => { const n = randInt(rng, 11, 19); const o = n - 10; const w = shuffle(rng, [n - 2, n + 2, ...(o > 1 ? [Number(`${o}1`)] : [])].filter((x) => x > 9)).slice(0, 2);
+    return qq4Ask(rng, { story: 'These numbers are in order.', prompt: 'Which number goes in the gap?', visual: { kind: 'letters', text: `${n - 1}  ?  ${n + 1}` }, answer: `print:${n}`, others: w.map((x) => `print:${x}`), about: qq4Key(n), sideBySide: true, explain: `${oe1Num(n)} comes after ${oe1Word(n - 1)} and before ${oe1Word(n + 1)}. ${qxhHow(n)}`,
+      note: (c) => { const x = Number(c.slice(6)); return { name: 'This one', why: o > 1 && x === Number(`${o}1`) ? 'has the digits turned around. The one for the ten goes first.' : x < n ? 'comes too soon. It is before both of these numbers.' : 'comes too late. It is after both of these numbers.' }; } }); },
+});
 
 // ---- Pass QV (engineer E2): Count on to add, Make ten to add, Doubles and next door, and Take away through ten (grade 1; TEKS 1.3D, Common Core
 // 1.OA.B.3, 1.OA.C.5 and 1.OA.C.6). In plain terms: twenty banks on getting past ten without counting every one, each answer and each reason
@@ -84134,6 +84438,7 @@ export function describeChoice(choice, q = null) {
   // Pass QQ: a group past ten by its parts, a full ten frame and 4 more, never by its number, which is what the question asks.
   const teensSaid = qq4Said(raw); if (teensSaid) return teensSaid;
   // Pass QV: a joined figure by the shape it makes and its pieces (grade 1's Joining shapes).
+  const roomSaid = qxhSaid(raw); if (roomSaid) return roomSaid;   // pass QX: a room, its shapes and where they are
   const bundleSaid = qve1Said(raw); if (bundleSaid) return bundleSaid;   // pass QV
   const compareSaid = qve6Said(raw); if (compareSaid) return compareSaid;   // pass QV (engineer E6)
   // Pass QV (engineer E11): a group of coins by its coins, and 10¢ as ten cents, said in words so no voice has to know the sign.

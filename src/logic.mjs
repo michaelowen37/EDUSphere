@@ -19732,7 +19732,7 @@ function PREK_MODULES() { return [
       paragraphs: ['Higher means closer to the top of the sky. Lower means closer to the ground.', 'Two towers that start on the ground can have tops that line up. Then they are the same height.', 'A tower on a box is higher up, but the box did not make the tower taller. Look at each one from its bottom to its top.'],
       keyIdea: 'Lower means closer to the ground. When two tops line up, and both start on the ground, they are the same height.',
       example: { kind: 'twin', show: 'air.kite3.bird1', caption: 'The kite is higher, and the bird is lower.' },
-      pictures: [{ serial: 'P665', alt: 'A girl with straight black hair and light skin in a yellow raincoat and a boy with short curly black hair and dark brown skin in a blue sweater on a wide green hill, each holding the string of a kite, a red kite high in the sky and a purple kite much lower', step: 1 }],
+      pictures: [{ serial: 'P665', alt: 'A girl with straight black hair and light skin in a yellow raincoat and a boy with black hair in a low ponytail and dark brown skin in a blue sweater on a wide green hill, each holding the string of a kite, a red kite high in the sky and a purple kite much lower', step: 1 }],
       script: [
         { say: 'Look up! The kite is higher, and the bird is lower, which means it is closer to the ground.', show: { kind: 'twin', show: 'air.kite3.bird1' } },
         { say: 'When you and a friend both fly kites on a windy day, one kite can be higher and one can be lower.', show: null },
@@ -32050,7 +32050,7 @@ function ARTS1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows.
       keyIdea: 'People everywhere make art, long ago and today. It can be made of many materials, and a lot of it has a job to do.',
       example: { ...c('made.fish.clay', 'made.fish.thread', 'made.fish.paint'), caption: 'One idea, a fish, and three materials. This one is clay, this one is thread and this one is paint.',
         another: ['Look on your kitchen shelf. Did somebody put a pattern on a bowl or a cup? That is art with a job.', { text: 'A coiled basket starts as a tiny circle of grass. Row by row, it gets wide enough to carry things.', visual: c('craft.basket') }] },
-      pictures: [{ serial: 'P677', step: 0, alt: 'A cave wall covered with the outlines of many hands in red, brown and white' }, { serial: 'P678', step: 3, alt: 'A woman and a girl of six sitting on a porch, sewing long dry grass into a round basket together' }],
+      pictures: [{ serial: 'P677', step: 0, alt: 'A cave wall covered with many handprint outlines in red, brown and white' }, { serial: 'P678', step: 3, alt: 'A woman and a girl of six sitting on a porch, sewing long dry grass into a round basket together' }],
       script: [
         { say: 'Look at these hands. People made them on the wall of a cave in South America, thousands of years ago. They put a hand on the rock and put color all around it.', show: c('craft.cave') },
         { say: 'People all over the world make art, and they have for a very long time. They make things like this jar, this basket and this quilt.', show: c('craft.jar', 'craft.basket', 'craft.quilt') },

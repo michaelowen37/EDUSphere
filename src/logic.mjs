@@ -2346,8 +2346,6 @@ export const GAMES = [
   { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true },
   { id: 'maze-small', kind: 'maze', title: 'Maze', cells: 6 },
   { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K' },
-  // Grade 1's loop (pass QX): the child writes three steps at most, and the robot does them again as many times as the board says.
-  { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1' },
   { id: 'pay-econ-k', kind: 'pay', title: 'Pay the Price', pay: 'coins', young: true, minGrade: 'K' },
   { id: 'share-philosophy-k', kind: 'share', title: 'Share the Cookies', share: 'plates', young: true, minGrade: 'K' },   // philosophy K to 2 (pass GL): equal shares is the rule
   { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K' },   // psychology K to 2 (pass GP): each thing belongs to one sense
@@ -2364,6 +2362,8 @@ export const GAMES = [
   { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
+  // Grade 1's loop (pass QX): the child writes three steps at most, and the robot does them again as many times as the board says.
+  { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1' },
   { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1' },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
   { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
@@ -3234,7 +3234,6 @@ export const DEMO_ROUNDS = {
   'catch-circles': 500,
   'maze-small': 500,
   'walk-tech-k': 500,
-  'walk-tech-1': 500,
   'pay-econ-k': 501,
   'share-philosophy-k': 500,
   'sense-psychology-k': 507,
@@ -3251,6 +3250,7 @@ export const DEMO_ROUNDS = {
   'path-circles': 500,
   'dots-house': 500,
   'maze-big': 500,
+  'walk-tech-1': 500,
   'pairs-history-1': 500,
   'jigsaw-stories-k': 500,
   'dots-star': 500,
@@ -32596,9 +32596,9 @@ function TECH1_MODULES() { const d = (show) => ({ kind: 'desk', show }); return 
         { say: 'Which part can he leave out? What do. Those two words are in lots of questions, so they do not help a search much.', show: { kind: 'print', text: 'frogs eat' } },
         { say: 'Now try, where do owls sleep? Which word tells the search the animal? Owls. Which word tells what he wants to know? Sleep.', show: { kind: 'print', text: 'owls sleep' } },
         { say: 'He types mouse, and two kinds come back, the animal and the one you click. Which word should he add? He wants the one that eats seeds, so he adds the word animal. For the one you click, add computer.', show: d('look.mixed') },
-        { say: 'Bat has two kinds of page. If he types bat ball, he gets the game, and bat cave brings the animal. Nail works that way too. Add hammer for the one that holds boards, or finger for the one on your hand.', show: d('look.mixed') },
-        { say: 'Lots of words mean two things. A seal swims in the ocean, and a seal closes an envelope. A crane is a bird, and a crane lifts steel for a building. A goat has a horn, and so does a band.', show: d('look.mixed') },
-        { say: 'An elephant has a trunk, and so does a car. When a word means two things, one more word tells the search which one you want.', show: d('look.mixed') },
+        { say: 'Bat has two kinds of page. If he types bat ball, he gets the game, and bat cave brings the animal. Nail works that way too. Add hammer for the one that holds boards, or finger for the one on your hand.', show: d('look.split') },
+        { say: 'Lots of words mean two things. A seal swims in the ocean, and a seal closes an envelope. A crane is a bird, and a crane lifts steel for a building. A goat has a horn, and so does a band.', show: d('look.split') },
+        { say: 'An elephant has a trunk, and so does a car. When a word means two things, one more word tells the search which one you want.', show: d('look.split') },
         { say: 'What should he do now? He typed froog, and nothing came back. Fix the spelling! If too many pages come back, add one more word.', show: d('look.none') },
         { say: 'He finds an answer on one page, and he wants to be sure. Check one more page. When two good pages agree, that is better than one.', show: d('look.two') },
         { say: 'If a page asks for your name, or it feels wrong, close it and tell a grown-up. You did nothing wrong, and nobody will be mad.', show: d('act.tell') },
@@ -83839,13 +83839,13 @@ Object.assign(QST2_LISTS, {
   aid: { wires: 'electric wires', scan: 'a scanner', typer: 'a phone that types', beep: 'a street light that beeps', ramp: 'a bus with a ramp', words: 'a screen that shows the words', clock: 'a sign that says when the bus comes' },
   thing: { ball: 'the ball', star: 'the star', flower: 'the flower' },
   type: { face: 'two children talking face to face', flat: 'words alone on a screen', think: 'a boy stopping to think before he sends', hurt: 'a girl reading a message, looking sad' },
-  look: { mixed: 'a search with two kinds of picture', none: 'a search that found nothing', two: 'two pages side by side', kinds: 'a clipboard with marks' },
+  look: { mixed: 'a search with two kinds of picture', split: 'a search with two kinds of page', none: 'a search that found nothing', two: 'two pages side by side', kinds: 'a clipboard with marks' },
   tool: { camera: 'the camera', paint: 'the drawing app', write: 'the writing app', voice: 'the voice recorder' },
   fish: { many: 'three hands feeding one fish', page: 'a page with a box to check each day' },
   file: { folder: 'a folder with papers in it', mess: 'three files with no good names', tiny: 'a page with tiny words', big: 'a page with big words', pair: 'two children working on one page' },
 });
 const QXN_WORDS = { 'town.farmold': ['lantern'], 'town.farmnew': ['electric|lights?'], 'town.shopold': ['typ|price'], 'town.shopnew': ['scanner'], 'town.deafold': ['knock'], 'town.deafnew': ['typ'], 'aid.wires': ['wires'], 'aid.scan': ['scanner'], 'aid.typer': ['typ'], 'aid.beep': ['beep'], 'aid.ramp': ['ramp'], 'aid.words': ['words'], 'aid.clock': ['bus'],
-  'thing.ball': ['ball'], 'thing.star': ['star'], 'thing.flower': ['flower'], 'type.face': ['face'], 'type.flat': ['words|message|screen'], 'type.think': ['stop|read it'], 'type.hurt': ['sad|hurt|mean'], 'look.mixed': ['two|both'], 'look.none': ['nothing'], 'look.two': ['page'], 'look.kinds': ['marks?|data'],
+  'thing.ball': ['ball'], 'thing.star': ['star'], 'thing.flower': ['flower'], 'type.face': ['face'], 'type.flat': ['words|message|screen'], 'type.think': ['stop|read it'], 'type.hurt': ['sad|hurt|mean'], 'look.mixed': ['two|both'], 'look.split': ['two'], 'look.none': ['nothing'], 'look.two': ['page'], 'look.kinds': ['marks?|data'],
   'tool.camera': ['camera'], 'tool.paint': ['draw'], 'tool.write': ['writing'], 'tool.voice': ['recorder'], 'fish.many': ['fed|feeds?'], 'fish.page': ['page'], 'file.folder': ['folder'], 'file.mess': ['names?'], 'file.tiny': ['tiny|small'], 'file.big': ['bigger'], 'file.pair': ['together|both'] };
 // A box this block adds, as plain facts, null for one written wrong, or undefined for a kind that is not its own.
 function qxnRead(kind, t) {
@@ -83925,7 +83925,7 @@ function qxnWords(rng) { const n = pick(rng, QXN_ANIMALS); const v = pick(rng, O
   return qst2Ask(rng, { story, prompt: P[form][0], answer: P[form][1], about: `qxn words ${n}`, explain: { animal: 'That word names the animal, so it goes in the search.', want: 'That word tells what he wants to find out.', drop: 'Those words are in lots of questions, so a search does not need them.' }[form], wrong: Object.keys(why).filter((x) => x !== P[form][1]).map((x) => [x, 'That', why[x][form]]) }); }
 export const QXN_ADD = { mouse: { animal: 'the one that eats seeds', computer: 'the one you click' }, crane: { bird: 'the one that flies', building: 'the one that lifts steel' }, trunk: { elephant: 'the one that sprays water', car: 'the one that holds bags' }, nail: { finger: 'the one on your hand', hammer: 'the one that holds boards' }, seal: { ocean: 'the one that swims', envelope: 'the one that closes a letter' }, horn: { goat: 'the one on an animal\'s head', band: 'the one you blow to make music' } };
 function qxnAdd(rng) { const w = pick(rng, Object.keys(QXN_ADD)); const [a, b] = shuffle(rng, Object.keys(QXN_ADD[w])); const other = pick(rng, Object.keys(QXN_ADD).filter((x) => x !== w)); const no = ['animal', w === 'horn' ? 'car' : '', w === 'nail' ? 'building' : '']; const c = pick(rng, Object.keys(QXN_ADD[other]).filter((x) => !no.includes(x)));   // a horn is on a car too, a nail is in a building, and a mouse, a seal and a crane are each an animal
-  return qst2Ask(rng, { story: `He types ${w}, and two kinds come back. He wants ${QXN_ADD[w][a]}.`, prompt: 'Which word should he add?', show: 'look.mixed', answer: a, about: `qxn add ${w}`, explain: `Now the search knows which ${w} he means.`, wrong: [[b, 'That word', `would bring back ${QXN_ADD[w][b]}.`], [c, 'That word', `goes with a different thing, not with ${w}.`]] }); }
+  return qst2Ask(rng, { story: `He types ${w}, and two kinds come back. He wants ${QXN_ADD[w][a]}.`, prompt: 'Which word should he add?', show: 'look.split', answer: a, about: `qxn add ${w}`, explain: `Now the search knows which ${w} he means.`, wrong: [[b, 'That word', `would bring back ${QXN_ADD[w][b]}.`], [c, 'That word', `goes with a different thing, not with ${w}.`]] }); }
 export const QXN_NOW = { 'Add one more word': ['helps when too much comes back, and that is not the trouble.', 'One more word tells the search what he means.', ['He types ball, and he gets every kind of ball there is. He wants the biggest one.', 'He types dog, and a thousand pages come back. He wants to know about puppies.', 'He types fish, and he gets fish for supper. He wants fish that glow.']], 'Fix the spelling': ['is for wrong letters, and he typed it right.', 'A search needs the right letters, so check each one.', ['He types froog, and nothing comes back.', 'He types whael, and nothing about whales comes back.', 'He types penguinz, and the search finds nothing.']], 'Close it and tell a grown-up': ['is for a page that asks for private things or feels wrong.', 'A page that asks for private things is no place to be. Close it and tell.', ['A page about frogs asks him to type his full name.', 'A box pops up, and it says he won a prize. It wants his address.', 'He taps a page, and the picture on it scares him.']], 'Check one more page': ['is for an answer you have, and he has no answer yet.', 'Two pages that agree are better than one.', ['One page says owls eat mice. He wants to be sure.', 'He finds an answer on just one page. It might be wrong.', 'One page says a whale can sing. Is that so?']] };
 function qxnNow(rng) { const a = pick(rng, Object.keys(QXN_NOW)); const s = pick(rng, QXN_NOW[a][2]); const foils = qst2Some(rng, Object.keys(QXN_NOW).filter((x) => x !== a), 2);
   return qst2Ask(rng, { story: s, prompt: 'What should he do now?', answer: a, about: `qxn now ${s}`, explain: QXN_NOW[a][1], wrong: foils.map((x) => [x, 'That', x === 'Fix the spelling' && a !== 'Fix the spelling' ? QXN_NOW[x][0] : x === 'Check one more page' && a === 'Close it and tell a grown-up' ? 'can wait. Something on this page is not right.' : x === 'Add one more word' && a === 'Fix the spelling' ? 'will not help while the first word has a mistake.' : QXN_NOW[x][0]]) }); }

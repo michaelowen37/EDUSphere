@@ -6512,7 +6512,7 @@ const PREK_DERIVE = {
       // under its title balanced with its last two words held (22 of the 93 early lines ended on one word alone at 320), and a story
       // paragraph's lone letters kept with the word before them (keepLoneLetters, as a lesson line keeps them).
       yoyoString: ['<path d="M50 14 L50 34"', '<path d="M50 14 L50 58"'],
-      moreInfoPrint: ['face={(c) => choiceFace(c, /^print:/.test(String(c)) ? 1 : 0.6, true)}', 'face={(c) => choiceFace(c, 0.6, true)}'],
+      moreInfoPrint: ['face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)}', 'face={(c) => choiceFace(c, 0.6, true)}'],
       closingTitle: ["letterSpacing: '0.01em', textWrap: 'balance', color: C.mode === 'dark' ? '#E9C46A' : C.green }}>{String(title).replace(/ (\\S+)$/, '\\u00A0$1')}</p>", "letterSpacing: '0.01em', color: C.mode === 'dark' ? '#E9C46A' : C.green }}>{title}</p>"],
       ponderLine: ["<p data-ponder-line=\"\" style={{ fontSize: big ? 20 : 16, lineHeight: 1.5, margin: 0, textWrap: 'balance' }}>{wholeHyphens(String(text).replace(/ (\\S+)$/, '\\u00A0$1'))}</p>", '<p style={{ fontSize: big ? 20 : 16, lineHeight: 1.5, margin: 0 }}>{wholeHyphens(text)}</p>'],
       storyLone: ['<RichText text={keepLoneLetters(t)} size={17} lineGap={12}', '<RichText text={t} size={17} lineGap={12}'],
@@ -46581,6 +46581,18 @@ for (const cfg of [
   ok(`a round of each is five questions and a triple dose fifteen, none asked twice (${IDS.map((id) => `${id} ${twice[id]}`).join(', ')} of 120 rounds ask of one thing twice)`, again.length === 0 && IDS.every((id) => twice[id] <= 6), `${again.slice(0, 3).join('; ')} ${JSON.stringify(twice)}`);
 })(); }
 
+// More Info draws a wide picture across its sheet, never in the small box beside its reason (pass QV's last paper read): in that box a row of
+// ten frames, two numbers and a sign, a pencil over its units, a number line, a tally row and a row of coins drew 52 pixels wide and about 12
+// tall, too small to count. The list is read from the screen's own code; the list as it stood before is the plant.
+{ await (async () => {
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const line = (/const wide = \(c\) => (\/\^\(look.*?\/)\.test\(String\(c\)\)/.exec(ui) || [])[1] || '';
+  const read = (t) => new RegExp(t.slice(1, -1)); const now = line ? read(line) : null;
+  const was = line ? read(line.replace('|bundle|compare|measure|openline', '').replace('|^chart:t\\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-', '')) : null;
+  const WIDE = ['bundle:frames.24', 'bundle:sticks.3.4', 'compare:62.gt.90', 'measure:u.pencil12.p4', 'openline:0.10', 'chart:t.banana3', 'cents:ddd', 'cents:qqppp', 'lined:ok:Thesun is hot.', 'icon:duck~on-fridge', 'icon:boot~by-moon', 'icon:duck~into-box']; const SMALL = ['cents:q', 'cents:dd', 'chart:c.3', 'icon:cat', 'icon:dog~sit', 'lined:ok:dog'];
+  const missed = (re) => WIDE.filter((c) => !re.test(c)); 
+  ok('More Info draws the wide pictures of numbers, coins, measuring, two things and written lines across its sheet, and a small thing in its small box (pass QV; the list before it, planted, misses all twelve)', !!now && missed(now).length === 0 && SMALL.every((c) => !now.test(c)) && missed(was).length === WIDE.length, { missed: now && missed(now), small: now && SMALL.filter((c) => now.test(c)), was: was && missed(was) });
+})(); }
 // The cold read of grade 1's lessons (pass QV, reader COLD). Which page could be in it? answers with a page about the title's own thing (Fold a Paper Boat had the
 // foil boat's page, and Captain Duck a page with no duck); a how-to book is never offered a fact its steps could say; no wrong word names two kinds of thing (a camper is
 // a person and a van); how a bell rings is not asked, since a moving picture shows it as well as a sound; no rhyme ends on bow, which a voice can say two ways; no question

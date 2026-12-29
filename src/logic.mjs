@@ -101074,6 +101074,171 @@ export const WONDER = [
     closing: 'Is there a true story you want to ask about? Pick a grown-up you trust, and ask.',
   },
   // End of pass QW (writer WQ5), Wonder questions.
+  // Pass QX (writer WY1): seven early Wonder questions, two for kindergarten's Stories from long ago (history-k), one each for
+  // grade 1's new courses (arts-1, health-1, tech-1), one for kindergarten's Looking and listening (arts-k) and one for its Counting,
+  // each about a try that went wrong or about a feeling.
+  // hunted-and-traded (history-k), its artifacts; a thing from long ago, and the person nobody can name.
+  {
+    id: 'w-early-who-used-it-first',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['history-k'],
+    answerMode: 'pick',
+    prompt: 'You find an old spoon in the dirt. You will never know who used it. How does that feel?',
+    options: ['Curious', 'A little sad', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I washed an old spoon from the bean bed. Technically, I counted four scratches and one worn edge.' },
+      { voice: 'An artist says', says: 'I found an old key under Mom\'s roses. I drew a green door for it, and I felt less sad.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother wore a thimble from somebody long forgotten. I believe a thank you can travel farther than a name.' },
+      { voice: 'A skeptic says', says: 'Grandpa said our horseshoe came from a farm horse. I think that was a good guess, and still a guess.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I were digging a bed for beans when my trowel hit something hard. It was an old spoon, dark and bent. I wanted to know who had eaten with it, and nobody could tell me. That felt strange, like a door with no room behind it. My dad said that the spoon might still tell us a little. We washed it and looked at it under his lamp. Technically, I counted four scratches and one worn edge. The worn edge meant that somebody had used it for a long time. I never learned a name. I did learn that somebody had liked that spoon, and that felt like enough.' },
+      { voice: 'An artist', says: 'I found an old iron key in my mom\'s garden, under the roses. It was heavy and rough, and it fit no door in our house. I felt a little sad that I would never see its door. My mom said that I could not know the door, but that I could wonder about it. So I got my crayons and drew one. I made it green, with a round window and a brass knob. I drew a small girl reaching up to the lock. My mom hung the key on a nail beside my drawing. The real door stayed a secret, and my green door kept the key company.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a silver thimble that was older than she was. It had come to her from somebody whose name nobody remembered. I asked her whether that made her sad. She said that it made her careful. Each time she slipped it on, she thought of the hands that had worn it before hers. She said a small thank you to them, though she could not say their names. I believe a thank you can travel farther than a name can. When she let me try the thimble on, I whispered a thank you too. It was much too big for my finger, and I felt very small and very glad.' },
+      { voice: 'A skeptic', says: 'My grandpa and I found a horseshoe in the dirt behind his shed. He said that it had come from a big farm horse, long before the houses were built. I asked him how he knew. He scratched his head and said that he did not know, not for certain. It was a guess, though it was a good one. I thought about that for the rest of the day. I think it is fine to guess about old things, as long as you say that you are guessing. We hung the horseshoe on the shed door. Grandpa called it the farm horse\'s shoe, and I called it the maybe horse\'s shoe.' },
+    ],
+    closing: 'What is the oldest thing in your home? What would you ask the person who had it first?',
+  },
+  // hunted-and-traded (history-k); a trade made, and the thing given missed afterward.
+  {
+    id: 'w-early-miss-what-i-traded',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['history-k'],
+    answerMode: 'pick',
+    prompt: 'You traded your toy truck for a friend\'s ball. That night, you miss your truck. What could you do?',
+    options: ['Ask to trade back', 'Keep the ball', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I traded my magnet for a whistle, and Dad gave me paper for marks. Technically, the whistle won eleven to four.' },
+      { voice: 'An artist says', says: 'I traded away my red scarf. All week I sat by Mom, drawing it, because it was my small fire.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother walked me back to return a ribbon for her carved bird. I believe the giver made it dear.' },
+      { voice: 'A skeptic says', says: 'A trade is a trade, said my uncle. Asking was still fine, I think, and Grandpa came along with me.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I once traded my best magnet for a tin whistle that a boy down the street had. By supper, I missed the magnet, and I was sure that I had made a bad trade. My dad said that we could find out, and he gave me a sheet of paper. For one week, I made a mark each time I wished for the magnet. I made another mark each time I played the whistle. Technically, the whistle won by eleven marks to four. I had only missed the magnet at bedtime, when it was too late to whistle. So I kept the whistle. Missing a thing felt big, but it was not the whole count.' },
+      { voice: 'An artist', says: 'When I was small, I traded my red wool scarf to my cousin for her green one. The green one was pretty, like moss on a wall. But all that week, I kept drawing my red scarf. I drew it on a snowman, on a cat and on the moon. My mom looked at the drawings and asked what the red one had that the green one did not. I said that it looked like a little fire around my neck. She said that missing a thing can show you what you love about it. I kept the green scarf after all. I kept my drawings too, so the red one stayed with me.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother gave me a little wooden bird that she had carved herself. I traded it at school for a shiny hair ribbon. That night I could not sleep, and I told her what I had done. I thought that she would be cross with me. She only said that a fair trade should leave two glad hearts. Mine was only half glad, so in the morning she walked with me to my friend\'s house. My friend was happy to have her ribbon back. I believe some things are dear because of the hands that gave them. I thanked my grandmother, and I kept that bird on my windowsill from then on.' },
+      { voice: 'A skeptic', says: 'My uncle said that a trade is a trade, and that you cannot go back on it. I was not so sure about that. I had traded my toy truck for a ball, and I missed the truck badly. My grandpa said that we could go and ask, and he walked over with me. I told my friend that I missed my truck. I told him that he could say no, and I meant it. He thought about it for a long time. I think my uncle\'s rule is good for some trades. But asking kindly did no harm, and I was ready to keep the ball.' },
+    ],
+    closing: 'Is there something you once gave away or traded? What do you remember about it now?',
+  },
+  // on-purpose and a-wall-of-pictures (arts-1); a picture given, and hung the wrong way up.
+  {
+    id: 'w-early-hung-upside-down',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['arts-1'],
+    answerMode: 'pick',
+    prompt: 'You made a picture for someone you love. They hung it upside down! How does that feel?',
+    options: ['A little sad', 'Kind of funny', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad hung my rocket nose down, which made me sad. Technically, three of five visitors saw a fish in it.' },
+      { voice: 'An artist says', says: 'Mom pinned my red flowers with their heads down. They looked like rain, so we left them for a day.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother hung my house picture roof down and touched it at every prayer. Her love, I believe, was right side up.' },
+      { voice: 'A skeptic says', says: 'Grandpa taped my truck up with its wheels in the air. I told him kindly, and I think that pleased him.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I drew a rocket for my dad, and he hung it over his desk. He hung it with the nose pointing down, which made me feel a bit sad. I did not say a word about it at first. I wanted to know what other people saw. So I asked five visitors what the picture showed. Technically, three said a fish, one said a carrot, and one said a rocket. That told me something useful about my drawing. It needed fire at the bottom and a window near the top. I added both, and I told my dad which way was up. After that, everybody saw a rocket.' },
+      { voice: 'An artist', says: 'I painted tall red flowers for my mom when I was small. She pinned the painting to the kitchen wall while she was busy with supper. When I came in, the flowers were hanging with their heads down. My tummy felt funny for a moment, the way it does on a swing. Then I looked at it for longer. The stems looked like rain, and the red heads looked like puddles catching the light. My mom saw my face and reached up to turn it. I asked her to wait one more day. I wanted to keep looking at my rain. That picture held two pictures, and I had only planned one of them.' },
+      { voice: 'A grandparent of faith', says: 'I made my grandmother a picture of her house, with smoke coming out of the chimney. She hung it by her chair with the roof at the bottom. I saw it there every Sunday, and I never told her. She would touch the frame each time she sat down to pray. One day she said that my picture was the first thing she gave thanks for each morning. I felt warm all the way down to my shoes. I believe she saw the giving more than the drawing. Her love was the right way up, even when the house was not. I never minded how that picture hung.' },
+      { voice: 'A skeptic', says: 'I drew a truck for my grandpa, and he taped it up over his workbench. He taped it upside down, with the wheels in the air. I stood there and wondered what to do. My big brother said that I should keep quiet, so nobody would feel bad. I was not so sure that he was right. So I just said it, as kindly as I could. Grandpa squinted, and then he laughed and turned it around. He thanked me for telling him. I think most people would rather know a thing like that. I would have wanted to know, if I had hung his picture wrong.' },
+    ],
+    closing: 'Turn one of your pictures upside down with a grown-up. What do you see in it now?',
+  },
+  // start-slow-end-slow (health-1); a run begun too fast, and what to do with the next one.
+  {
+    id: 'w-early-ran-too-fast-at-the-start',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['health-1'],
+    answerMode: 'pick',
+    prompt: 'You ran as fast as you could at the very start. Soon you were too tired to go on. What now?',
+    options: ['Rest, then go on', 'Start slower next time', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad counted my laps around the yard. Technically, a fast start gave me two laps, and an easy start gave six.' },
+      { voice: 'An artist says', says: 'I ran until the trees were green stripes, and my legs quit. Mom walked me back past a blue feather.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother climbed the church hill at her own pace. I believe each slow step was her way of giving thanks.' },
+      { voice: 'A skeptic says', says: 'Grandpa said slow and steady wins. I think it wins the long runs, since my brother beat me to the mailbox.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I wanted to run around our yard more times than anybody ever had. My dad sat on the step with a pencil to count the laps. On the first day, I ran as fast as I could from the start. I was done after two laps, and my legs felt like noodles. On the second day, my dad said to start at an easy jog. That felt much too slow to me, but I tried it. I ran six laps that day, and I even sped up at the end. Technically, the easy start gave me three times as many laps. We wrote both numbers on the fence post in chalk.' },
+      { voice: 'An artist', says: 'There was a long lane behind our house, with trees on both sides. One morning I ran down it as fast as I could go. The trees turned into green stripes, and the wind was loud in my ears. Halfway along, my legs stopped, and I sat down in the grass. I felt cross with myself for a little while. My mom caught up, and we walked the rest of the lane together. Going slowly, I saw a blue feather, a snail and a leaf shaped like a heart. On the way out, everything had been stripes. On the way back, everything was a picture. I was glad of both.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother lived a long walk from the church, up a hill and down again. When I was small, I always ran ahead of her. I was puffing and sitting on a stone before we were halfway there. She would come along at her own pace and hold out her hand. She told me that a long road is a gift to be opened slowly. She said a small thank you at the top of the hill, every single Sunday. I believe she was thankful for her breath and for her two good feet. When I learned to walk at her pace, I got there with breath left to sing.' },
+      { voice: 'A skeptic', says: 'My grandpa liked to say that slow and steady wins the race. I was not sure that it was always true. So I tried it out against my big brother. We ran to the far fence and back, and I started slowly. I caught him on the way back, just as Grandpa had said. Then we ran a short race, only as far as the mailbox. I started slowly again, and my brother won by a mile. I think the saying works for long runs and not for short ones. After that, I asked how far we were going before I picked my start.' },
+    ],
+    closing: 'What is something long that you do, like a walk or a big job? How do you like to start it?',
+  },
+  // kind-when-you-type (tech-1); a joke in writing that was read as anger.
+  {
+    id: 'w-early-my-joke-looked-mad',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['tech-1'],
+    answerMode: 'pick',
+    prompt: 'You typed a little joke to your friend. Your friend thought you were mad. What could you do?',
+    options: ['Say it was a joke', 'Go and talk', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'My note to Dad said, Come here now. Technically, he came running, and I had only found a ladybug.' },
+      { voice: 'An artist says', says: 'My joke note made Mom look hurt. I added a grinning sun, and then the same words made her laugh.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother ended every letter with a blessing. I believe kind last words shine back over all the others.' },
+      { voice: 'A skeptic says', says: 'My uncle said to write a second note. I think Grandpa knew better, and I went to say it with my face.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'I found a ladybug with no spots on our porch rail, and I wanted my dad to see it. I could write a few words by then, so I left a note on his desk. It said, Come here now. My dad came running with a worried face, and I felt terrible. He had read my note in a scared voice inside his head. So we tried something at supper. I read the same three words out loud, with a smile. Technically, everybody at the table smiled back at me. The words were the same, and only my face had been missing. After that, I added one more line to my notes.' },
+      { voice: 'An artist', says: 'I wrote my mom a note once, when I was just learning my letters. It said that she forgot my snack. I meant it as a joke, because the snack was sitting right there on the table. My mom read it and looked hurt, and my stomach dropped. On paper, my joke had no wink in it. So I took the note back and drew a round sun with a big grin. I drew the snack beside it, with little legs, running away. My mom laughed out loud that time. The words had not changed at all. I learned that a picture can carry the smile that writing leaves behind.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother wrote long letters to her sister, and she let me add a line at the bottom. Once I wrote that my cousin was a goose. I thought that it was very funny. My cousin read it and cried, and a sad note came back to us. My grandmother did not scold me. She showed me how she ended every letter, with a blessing and her love. She said that the last words are the ones a reader carries away. I believe kind words at the end shine back over all the rest. We wrote to my cousin together that evening, and I asked her to forgive my joke.' },
+      { voice: 'A skeptic', says: 'I wrote a joke on a scrap of paper and slid it under my friend\'s door. He thought that I was being mean, and he would not come out to play. My uncle said to write a second note and explain. I was not sure that more paper would help. My grandpa said to go over and say it with my face. I tried Grandpa\'s way first. My friend saw me grinning, and he laughed before I had finished the joke. I think some things need a face and a voice. A second note might have worked too, but I never had to find out.' },
+    ],
+    closing: 'Think of a kind thing to tell someone far away. How could you make sure it sounds kind?',
+  },
+  // my-art-tells (arts-k); a picture kept from when its maker was smaller.
+  {
+    id: 'w-early-my-old-picture-looks-funny',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['arts-k'],
+    answerMode: 'pick',
+    prompt: 'You find a picture that you made when you were smaller. It looks funny to you now. How does that feel?',
+    options: ['Glad that I grew', 'A little shy', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad laid my dog drawings in a row on the rug. Technically, the first dog had seven legs, and I laughed.' },
+      { voice: 'An artist says', says: 'Mom kept my wild blue scribble of the sea. My cheeks went warm, and then I saw how brave it was.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother kept my crooked paper star in her Bible. I believe the small me was dear to her.' },
+      { voice: 'A skeptic says', says: 'Grandpa said old pictures show how you have changed. I think mine showed trucks, and more trucks.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad kept a folder of my drawings in his desk, with a date on each one. One rainy day he let me lay them out in a row across the rug. The first drawing of our dog had seven legs and no ears. I laughed so hard that I got the hiccups. The next dog had five legs, and the one after that had four. Technically, I could see my own learning in a line on the floor. No single drawing showed it. It took the whole row of them to tell me. I asked my dad to keep the funny ones too, so that the row would stay true.' },
+      { voice: 'An artist', says: 'My mom saved a painting that I had made before I started school. It was the sea, and it was mostly one wild blue scribble. I found it in a drawer one day, and my cheeks went warm. It looked like a mess to me at first. Then I looked longer, the way I looked at any picture. The blue was brave, and the lines went right off the edge of the paper. I tried to paint the sea that way again, and I could not do it. My hand had learned to be careful. That little painting knew something that I had forgotten. My mom and I pinned it up over my paints.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept a paper star that I had cut for her when I was very small. It was crooked, and one point was much too long. She kept it between the pages of her Bible. One Sunday I found it there, and I felt shy about it. I asked her why she had kept such a funny star. She said that it was a picture of me on the day I made it, as true as any portrait. I believe she gave thanks for each size that I had been. I held that star and gave thanks too. I was glad that somebody had kept the small me safe.' },
+      { voice: 'A skeptic', says: 'My grandpa said that an old picture shows you how much you have changed. That sounded right, and I wanted to check. I got out a shoebox of my old drawings and looked at every one. The wheels had become rounder, and the roads had become straighter. But every single picture in the box was a truck. I had drawn trucks when I was small, and I was drawing trucks that very week. I think my hands had changed a lot, and what I loved had not changed at all. Grandpa looked through the whole box with me. He said that both of those were worth knowing.' },
+    ],
+    closing: 'Is there an old picture of yours at home? What would you tell the small child who made it?',
+  },
+  // shapes-in-the-room (counting-k); a clue that was true and still sent a friend to the wrong place.
+  {
+    id: 'w-early-looked-in-the-wrong-place',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['counting-k'],
+    answerMode: 'pick',
+    prompt: 'You say, it is by the door. Your friend looks by the wrong door. Whose mistake was it?',
+    options: ['Mine', 'My friend\'s', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I told Dad his keys were by the box, on moving day. Technically, my clue fit all nine boxes.' },
+      { voice: 'An artist says', says: 'I told Mom my drawing was under the blue thing, and she looked up at the sky. We found eleven blue things.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother asked for the good bowl, and I brought the wrong one. I believe my running pleased her anyway.' },
+      { voice: 'A skeptic says', says: 'My uncle said a clear clue never fails. I think mine failed, since my left was Grandpa\'s right.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad lost his keys on the day that we moved to a new house. I had seen them, so I told him that they were by the box. He looked beside one box, and then another, and then he sighed. There were nine boxes in that room. Technically, my clue was true, and it fit every one of them. So we made a game of it at supper. I gave clues, and my dad counted how many things each clue fit. By the box fit nine things. On top of the box with the lamp fit only one. I learned to keep adding words until just one thing was left.' },
+      { voice: 'An artist', says: 'I hid a drawing for my mom to find, and I told her that it was under the blue thing. I meant my blue bucket by the back step. My mom walked out into the yard and looked up at the sky. Then she looked under my blue coat on its hook. She was not wrong, since both of those were blue things. I had never thought of the sky as a blue thing over my head. We walked around the yard and found eleven blue things before we got to the bucket. The mix-up turned into the best part of the game. I liked the long way around.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother was baking, and she asked me to bring her the good bowl. I ran to the shelf and brought the big yellow one. She had meant the small brown one, which had been her mother\'s. I felt silly standing there with the wrong bowl. She laughed kindly and said that the mistake belonged to both of us, or to nobody. She had not said which bowl, and I had not asked. Then she thanked me for running so fast to help. I believe a mix-up between two people who love each other is a very small thing. We used both bowls that day, and the bread was good.' },
+      { voice: 'A skeptic', says: 'My uncle liked to say that a clear clue never fails. I was not sure about never. One day I told my grandpa that his hat was to the left of the door. I said it clearly, and I was sure of my clue. Grandpa was facing me, so my left was his right. He looked on the wrong side, and he found only the broom. My clue was clear, and it still failed. I think a clue has two ends, one for the teller and one for the listener. After that, I asked where the other person was standing. Grandpa found his hat, and we joked about the broom for weeks.' },
+    ],
+    closing: 'Hide something with a grown-up, and give one clue. How many places does your clue fit?',
+  },
+  // End of pass QX (writer WY1), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

@@ -23637,7 +23637,7 @@ const moreRightProblems = (L) => { const r = {};
     // words as written, so every story paragraph, a lesson's, a course's long story's and its next one's, is cut into as many sentences
     // held as raw. The middle initial's guard takes the no-break space the hold puts before an initial ("Stephen F." held); with the
     // guard back to a plain space alone, planted, the six paragraphs that name Stephen F. Austin are cut after "F." on the page, caught
-    // (four lesson stories': people-who-shaped-us 4, spanish-and-mexican-texas 4, spain-and-mexico-in-texas 5 and revolution-and-republic 5;
+    // (since pass QW a seventh, stephen-f-austin 8, whose moral names him; four lesson stories' before it: people-who-shaped-us 4, spanish-and-mexican-texas 4, spain-and-mexico-in-texas 5 and revolution-and-republic 5;
     // and history-4's and history-7's long stories, paragraph 3 of each).
     { const ST = await import('../src/stories.mjs');
       const paras = [ST.STORIES, ST.COURSE_STORIES, ST.MASTERY_STORIES].flatMap((set) => Object.entries(set || {}).flatMap(([id, st]) => [].concat((st && st.words) || []).map((p, i) => [id + ' ' + (i + 1), String(p)])));
@@ -23645,7 +23645,7 @@ const moreRightProblems = (L) => { const r = {};
       const OLD_BREAK = new RegExp(L.SENTENCE_BREAK.source.replace('[A-Z][a-z]+[ \\u00A0][A-Z]', '[A-Z][a-z]+ [A-Z]'));
       const apart = (re) => (keepReal ? paras.filter(([, p]) => cuts(re, keepReal(p)) !== cuts(re, p)).map(([k]) => k) : ['no keepLoneLetters']);
       const now = apart(L.SENTENCE_BREAK); const old = OLD_BREAK.source !== L.SENTENCE_BREAK.source ? apart(OLD_BREAK) : [];
-      ok(`every story paragraph is cut into as many sentences on the page, its lone letters held, as the voice cuts it as written (pass NI's third read; ${paras.length} paragraphs read; the middle initial's guard with a plain space alone, planted, cuts ${old.length} apart)`, paras.length >= 5000 && now.length === 0 && old.length === 6, JSON.stringify({ now: now.slice(0, 4), old })); }
+      ok(`every story paragraph is cut into as many sentences on the page, its lone letters held, as the voice cuts it as written (pass NI's third read; ${paras.length} paragraphs read; the middle initial's guard with a plain space alone, planted, cuts ${old.length} apart)`, paras.length >= 5000 && now.length === 0 && old.length === 7, JSON.stringify({ now: now.slice(0, 4), old })); }
   }
   ok('the duck\'s and the bee\'s outline reads 3 to 1 or better on white, every name picture\'s tint and the dark theme\'s paper and tiles, on the duck\'s body and head and the bee\'s body and wings, and Q56\'s yellow edge or no outline would not pass (pass MQ, Q62)', grounds.length === 9 && lowFor(gild).length === 0 && worn.duckBodyHead === 2 && worn.beeBody === 1 && worn.beeWings === 2 && nearMisses.every(Boolean), JSON.stringify({ gild, low: lowFor(gild), worn, nearMisses }));
 })(); }

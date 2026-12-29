@@ -3649,7 +3649,7 @@ STORIES['flat-shapes-1'] = {
 };
 STORIES['drawing-shapes'] = {
   // Pass KY: stopping at every corner, the way the tracing pad draws the hexagon (TRACE_LETTERS shape-hexagon).
-  about: 'a hexagon drawn in one fast swoop that came out with a gap, until Milo stopped at every corner',
+  about: 'a hexagon drawn in one fast swoop that came out with a gap in it',
   more: [{ serial: 'S3800', after: 1, alt: 'A wobbly hexagon on paper with sides of different lengths and a gap where the line stopped early' }, { serial: 'S3801', after: 3, alt: 'An older girl guiding a boy, his finger stopped on the dot at a corner of a hexagon' }, { serial: 'S3802', after: 4, alt: 'A neat hexagon with six straight sides, the pencil back at the starting dot' }, { serial: 'S3803', after: 5, alt: 'A rhombus and a rectangle drawn neatly beside the hexagon, a dot at every corner' }],
   title: 'The Hexagon With a Gap', art: 'S3799', cast: [],
   alt: 'A small boy at a kitchen table drawing fast with a fat crayon, a circle and a square beside a lopsided hexagon',
@@ -3665,7 +3665,7 @@ STORIES['drawing-shapes'] = {
 };
 STORIES['solid-shapes-1'] = {
   // Pass KY: a tower stands on flat faces; a sphere has none, so it rolls, which is what the solids lesson says.
-  about: 'a tower built on a ball that fell every time, the flat faces that held it up, and a block with more faces than Omar could see',
+  about: 'a tower built on a ball that fell every time, and a block with more faces than Omar could see',
   more: [{ serial: 'S3805', after: 1, alt: 'A ball rolling away under a kitchen table, a can and a cereal box tipped over on the floor' }, { serial: 'S3806', after: 2, alt: 'Dad holding up the ball with one hand, the boy looking up at it' }, { serial: 'S3807', after: 4, alt: 'A tower standing tall, a cereal box lying flat, a can on one end and a block on top' }, { serial: 'S3808', after: 5, alt: 'The ball resting in a fruit bowl beside the standing tower' }],
   title: 'The Tower That Fell', art: 'S3804', cast: [],
   alt: 'A small boy in a kitchen reaching for a wobbling tower of a ball, a soup can and a cereal box as it starts to topple',
@@ -4450,19 +4450,19 @@ STORIES['oo-ew-aw'] = {
   words: [
     'Dad had hidden a prize in the house, and a card on the rug told where to look. Elena read it out to her little cousin Lalo.',
     'Look in the, read Elena, and then came a word with two O\'s. She gave them the short sound in book, and the word came out strange.',
-    'Look in the what? asked Lalo. Elena read it again, louder, with the very same sound. Lalo looked under the rug anyway, and all he found was one sock.',
+    'Look in the what? asked Lalo. Elena read it again, louder, with the same sound. Lalo looked under the rug anyway, and all he found was one sock.',
     'Elena frowned at the word on the card. Two O\'s can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Boot!',
     'They raced to the back door. Deep in the toe of Dad\'s biggest boot, Lalo found the next card.',
-    'This card had a hook in it, and the moon sound made it come out wrong. Elena did not even stop. She tried the sound in book, and there on the coat hook hung a new jump rope.',
+    'The word on this one had two O\'s as well, and the moon sound did not work. Elena did not even stop. She tried the sound in book. Hook! said Elena, and there on the coat hook hung a new jump rope.',
     'One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.',
   ],
   audio: [
     '[cheerfully] Dad had hidden a prize in the house, and a card on the rug told where to look. Elena read it out to her little cousin Lalo.',
     '[in a bright, giggly voice] Look in the, read Elena, [calmly] and then came a word with two O\'s. She gave them the short sound in book, and the word came out strange.',
-    '[in a small, squeaky voice] Look in the what? asked Lalo. [calmly] Elena read it again, louder, with the very same sound. [amused] Lalo looked under the rug anyway, and all he found was one sock.',
+    '[in a small, squeaky voice] Look in the what? asked Lalo. [calmly] Elena read it again, louder, with the same sound. [amused] Lalo looked under the rug anyway, and all he found was one sock.',
     '[pause] [thoughtful] Elena frowned at the word on the card. [in a bright, giggly voice] Two O\'s can say two sounds, said Elena. I tried the sound in book, so now I will try the sound in moon. Boot!',
     '[excited] They raced to the back door. Deep in the toe of Dad\'s biggest boot, Lalo found the next card.',
-    '[playfully] This card had a hook in it, and the moon sound made it come out wrong. Elena did not even stop. [delighted] She tried the sound in book, and there on the coat hook hung a new jump rope.',
+    '[playfully] The word on this one had two O\'s as well, and the moon sound did not work. Elena did not even stop. She tried the sound in book. [in a bright, giggly voice] Hook! said Elena, [delighted] and there on the coat hook hung a new jump rope.',
     '[slowly, warmly] One team, two sounds! Try the sound in moon, then try the sound in book. Keep the one that makes a word you know.',
   ],
 };
@@ -4523,7 +4523,7 @@ STORIES['sh-ch-th'] = {
   ],
 };
 STORIES['silent-e'] = {
-  about: 'a cap that became a cape when one letter joined and said nothing',
+  about: 'a cap, a cape, and one letter that said nothing at all',
   more: [{ serial: 'S342', after: 0, alt: 'The word cap on a tag, a baseball cap' }, { serial: 'S1646', after: 2, alt: 'An e sliding onto the end of cap' }, { serial: 'S1647', after: 3, alt: 'A shy little letter e staying silent with a finger to its lips, reaching back to change the letter beside it' }, { serial: 'S1648', after: 5, alt: 'The boy in the cape, flying around the room' }],
   title: 'The quiet e', art: 'S341', cast: [],
   alt: 'A small boy holding a cap in one hand and a superhero cape in the other',
@@ -4867,7 +4867,7 @@ STORIES['tracing-more-small-letters'] = {
   words: [
     'Dad loved hot dip more than anything. So Mia made a card for his bowl, on writing paper with lines. She wrote hot, and she stood the card by the bowl.',
     'Dad read the card and pushed the bowl away. It says not, said Dad. Not for me, I suppose. Mia looked at the card, and she saw it too.',
-    'So she wrote it again, and this time she pressed hard and made it dark. Now the card said not even louder.',
+    'So she wrote it again, and this time she pressed hard and made it dark. Now it said the same thing, louder.',
     'Mia looked at the lines on her paper. Her first letter stopped at the dashed line in the middle. Small h is tall, said Mia. It has to reach the top line, or it looks like a small n.',
     'She wrote it one more time, and up went the stick, all the way to the top line. Hot! read Dad, and he pulled the bowl right back.',
     'The other bowl got a card too, and it said dip. Mia made the d tall, kept the i small, and let the tail of the p hang below the bottom line.',
@@ -4876,7 +4876,7 @@ STORIES['tracing-more-small-letters'] = {
   audio: [
     '[cheerfully] Dad loved hot dip more than anything. So Mia made a card for his bowl, on writing paper with lines. She wrote hot, and she stood the card by the bowl.',
     '[calmly] Dad read the card and pushed the bowl away. [in a deep, slow voice] It says not, said Dad. Not for me, I suppose. [puzzled] Mia looked at the card, and she saw it too.',
-    '[calmly] So she wrote it again, and this time she pressed hard and made it dark. [amused] Now the card said not even louder.',
+    '[calmly] So she wrote it again, and this time she pressed hard and made it dark. [amused] Now it said the same thing, louder.',
     '[pause] [curious] Mia looked at the lines on her paper. Her first letter stopped at the dashed line in the middle. [in a soft, careful voice] Small h is tall, said Mia. It has to reach the top line, or it looks like a small n.',
     '[warmly] She wrote it one more time, and up went the stick, all the way to the top line. [in a deep, slow voice] Hot! read Dad, [delighted] and he pulled the bowl right back.',
     '[playfully] The other bowl got a card too, and it said dip. Mia made the d tall, kept the i small, and let the tail of the p hang below the bottom line.',
@@ -4886,7 +4886,7 @@ STORIES['tracing-more-small-letters'] = {
 // One white shoe (pass QV, writer WY, at the story read's word: a story of this lesson, Write a word). Letters as big as a square of the walk are too far apart to be a word, the lesson's own line (is it one word, or three?); the boy sees it and writes them close, in the order he hears them, along one crack. Mud is said by its sounds, never by its letters' names. Theo is kept from the older story.
 STORIES['trace-small-letters-3'] = {
   about: 'a patch of mud on the front walk, a warning in chalk as big as could be, and a grandma in new white shoes',
-  more: [{ serial: 'S354', after: 1, alt: 'The boy drawing with chalk, his arm stretched wide across one square of the walk' }, { serial: 'S1658', after: 2, alt: 'Grandma with one white shoe in the mud and one clean, her hands in the air, the boy with a hand over his mouth' }, { serial: 'S1659', after: 4, alt: 'The boy kneeling by the gate and writing small with his chalk along a crack in the walk' }, { serial: 'S1660', after: 5, alt: 'Grandma clapping on the step in her socks, Dad walking around the mud on the grass' }],
+  more: [{ serial: 'S354', after: 1, alt: 'The boy drawing with chalk, his arm stretched wide across one square of the walk' }, { serial: 'S1658', after: 2, alt: 'Grandma with one white shoe in the mud and one clean, her hands in the air, the boy with a hand over his mouth' }, { serial: 'S1659', after: 4, alt: 'The boy kneeling by the shut gate and writing small with his chalk along a crack in the walk, Grandma on the step behind him with her shoes off' }, { serial: 'S1660', after: 5, alt: 'Grandma clapping on the step in her socks, Dad walking around the mud on the grass' }],
   title: 'One white shoe', art: 'S353', cast: [],
   alt: 'A boy with a fat piece of chalk kneeling on a front walk beside a patch of mud',
   words: [
@@ -4908,27 +4908,27 @@ STORIES['trace-small-letters-3'] = {
     '[slowly, warmly] Write the letters in the order you hear them, close together, all on one line.',
   ],
 };
-// The dog with the long name (pass QV, writer WY, at the story read's word: a story of this lesson, Write a sentence). Words that touch look like one long word, the lesson's own line; writing it neatly mends nothing; the girl sees that they touch and puts a finger down after each word. Nia is kept from the older story; Anton, her big brother, and Waffle, the dog, are one-offs of this story.
+// The dog with the long name (pass QV, writer WY, at the story read's word: a story of this lesson, Write a sentence). Words that touch look like one long word, the lesson's own line; telling her brother what it says mends nothing, since the paper still says it his way (reader STC: no second try at the same thing, since Mia's story two lessons before has one); the girl sees that they touch and puts a finger down after each word. Nia is kept from the older story; Anton, her big brother, and Waffle, the dog, are one-offs of this story.
 STORIES['trace-small-letters-4'] = {
   about: 'a drawing of a dog, four words written under it, and a big brother who took them all for the dog\'s name',
-  more: [{ serial: 'S357', after: 1, alt: 'The big brother bowing low to a small dog, the girl with her hands on her hips' }, { serial: 'S1661', after: 2, alt: 'The girl writing slowly on new paper at a low table, the dog asleep under it' }, { serial: 'S1662', after: 4, alt: 'The girl with one finger pressed down on her paper, the dog resting its chin on the table to watch' }, { serial: 'S1663', after: 5, alt: 'A small dog hopping over the big brother\'s foot, the girl laughing' }],
+  more: [{ serial: 'S357', after: 1, alt: 'The big brother bowing low to a small dog, the girl with her hands on her hips' }, { serial: 'S1661', after: 2, alt: 'The girl reading out loud with her chin up, the big brother pointing at her paper, the dog asleep beside them' }, { serial: 'S1662', after: 4, alt: 'The girl with one finger pressed down on her paper, the dog resting its chin on the table to watch' }, { serial: 'S1663', after: 5, alt: 'A small dog hopping over the big brother\'s foot, the girl laughing' }],
   title: 'The dog with the long name', art: 'S356', cast: [],
   alt: 'A girl holding up a sheet of paper to her big brother, a small dog sitting beside her',
   words: [
     'Nia drew her dog, Waffle, hopping over a stick. Under the picture she wrote what it showed, my dog can hop, and she held it up for her big brother Anton.',
     'What a long name your dog has! said Anton. He read all four words in one breath, like one long word, and bowed to the dog.',
-    'That is not his name! said Nia. She wrote it again on new paper, slowly and neatly, and the words still held on to each other like a train.',
+    'That is not his name! said Nia. She told him what it said, nice and slowly. But Anton only pointed at the paper, where the words held on to each other like a train.',
     'Nia looked hard at the place where one word ended and the next began. They are touching, said Nia. A space goes between two words.',
-    'So after each word she put one finger down on the paper and started the next word on the other side of it. She gave the first word a big letter, and she tapped one small dot at the end.',
+    'So she got new paper, and after each word she put one finger down. She started the next word on the other side of it. She gave the first word a big letter, and she tapped one small dot at the end.',
     'My dog can hop, read Anton, one word at a time. Can he really? Waffle hopped right over Anton\'s foot.',
     'Start with a big letter, leave a finger space after each word, and end with a mark.',
   ],
   audio: [
     '[cheerfully] Nia drew her dog, Waffle, hopping over a stick. Under the picture she wrote what it showed, my dog can hop, and she held it up for her big brother Anton.',
     '[in a big, teasing voice] What a long name your dog has! said Anton. [amused] He read all four words in one breath, like one long word, and bowed to the dog.',
-    '[in a clear, bossy voice] That is not his name! said Nia. [calmly] She wrote it again on new paper, slowly and neatly, and the words still held on to each other like a train.',
+    '[in a clear, bossy voice] That is not his name! said Nia. [calmly] She told him what it said, nice and slowly. [amused] But Anton only pointed at the paper, where the words held on to each other like a train.',
     '[pause] [curious] Nia looked hard at the place where one word ended and the next began. [in a clear, bossy voice] They are touching, said Nia. A space goes between two words.',
-    '[gently] So after each word she put one finger down on the paper and started the next word on the other side of it. She gave the first word a big letter, and she tapped one small dot at the end.',
+    '[gently] So she got new paper, and after each word she put one finger down. She started the next word on the other side of it. She gave the first word a big letter, and she tapped one small dot at the end.',
     '[in a big, teasing voice] My dog can hop, read Anton, one word at a time. Can he really? [delighted] Waffle hopped right over Anton\'s foot.',
     '[slowly, warmly] Start with a big letter, leave a finger space after each word, and end with a mark.',
   ],
@@ -4936,24 +4936,24 @@ STORIES['trace-small-letters-4'] = {
 // In my bed (pass QV, writer WY, at the story read's word: a story of this lesson, Write your answer). An answer of three words is quick to write, and somebody who never saw the question cannot understand it (the lesson's own line); the boy sees it, lets the question lend him its words, turns them around and adds what he knows. Eli is kept from the older story.
 STORIES['trace-small-letters-5'] = {
   about: 'a gray rock that came in the mail, a card with three words on it, and a mom who ran down the hall to look',
-  more: [{ serial: 'S360', after: 1, alt: 'The boy writing on a small card at the table, the rock beside his hand' }, { serial: 'S1664', after: 2, alt: 'Mom lifting a blanket and finding a gray rock with a white stripe on the pillow' }, { serial: 'S1665', after: 4, alt: 'The boy with one finger on the letter and his pencil over a new card' }, { serial: 'S1666', after: 5, alt: 'The boy pressing a stamp onto a card, Mom beside him holding the rock wrapped in a small blanket' }],
+  more: [{ serial: 'S360', after: 1, alt: 'The boy writing on a small card at the table, the rock beside his hand' }, { serial: 'S1664', after: 2, alt: 'Mom lifting a blanket and finding a gray rock with a white stripe on the pillow' }, { serial: 'S1665', after: 4, alt: 'The boy with one finger on the question in the letter and his pencil over a new card' }, { serial: 'S1666', after: 5, alt: 'The boy pressing a stamp onto a card, Mom beside him holding the rock wrapped in a small blanket' }],
   title: 'In my bed', art: 'S359', cast: [],
   alt: 'A boy at a table holding a gray rock with a white stripe, a letter and its envelope beside him',
   words: [
     'Grandpa had mailed Eli a gray rock with a white stripe, and today a letter came. Where is the rock I sent you? Grandpa wrote.',
-    'Eli took a card and wrote his answer, in my bed. Three words were quick to write, so he left the card on the table and went for a stamp.',
+    'Eli took a card, and three words were quick to write. In my bed, said the card. He left it on the table and went for a stamp.',
     'Mom found the card first and read it. In my bed? What is in his bed? asked Mom. She hurried down the hall, sure it was a frog, and found a rock under the blanket.',
     'Eli laughed, and then he stopped. You never saw the question, said Eli, and Grandpa might forget what he asked. My card has to make sense by itself.',
-    'The question in the letter can lend me its words, said Eli. From the question he took the rock and is, and he turned them around to start. Then he added what he knew.',
+    'The question can lend me its words, said Eli. It asks, where is the rock, so I will turn that around. The rock is! He wrote that first, and then he added what he knew.',
     'The rock is in my bed, read Mom from the new card. Now anybody could understand it. Eli stuck on the stamp, and Mom let the rock keep its blanket.',
     'Turn the words of the question around to start your answer, and then add what you know.',
   ],
   audio: [
     '[warmly] Grandpa had mailed Eli a gray rock with a white stripe, and today a letter came. [curious] Where is the rock I sent you? Grandpa wrote.',
-    '[cheerfully] Eli took a card and wrote his answer, in my bed. Three words were quick to write, so he left the card on the table and went for a stamp.',
+    '[cheerfully] Eli took a card, and three words were quick to write. In my bed, said the card. He left it on the table and went for a stamp.',
     '[calmly] Mom found the card first and read it. [in a warm, low voice] In my bed? What is in his bed? asked Mom. [worried] She hurried down the hall, sure it was a frog, and found a rock under the blanket.',
     '[pause] [thoughtful] Eli laughed, and then he stopped. [in a husky, careful voice] You never saw the question, said Eli, and Grandpa might forget what he asked. My card has to make sense by itself.',
-    '[in a husky, careful voice] The question in the letter can lend me its words, said Eli. [calmly] From the question he took the rock and is, and he turned them around to start. Then he added what he knew.',
+    '[in a husky, careful voice] The question can lend me its words, said Eli. It asks, where is the rock, so I will turn that around. The rock is! [calmly] He wrote that first, and then he added what he knew.',
     '[in a warm, low voice] The rock is in my bed, read Mom from the new card. [warmly] Now anybody could understand it. [playfully] Eli stuck on the stamp, and Mom let the rock keep its blanket.',
     '[slowly, warmly] Turn the words of the question around to start your answer, and then add what you know.',
   ],

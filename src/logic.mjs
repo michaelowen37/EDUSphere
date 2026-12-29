@@ -91301,7 +91301,7 @@ export const WONDER = [
     prompt: 'You read your book out loud to a dog. The dog does not know the words. Is the dog still listening?',
     options: ['Yes', 'No', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'With Dad, I read to our dog. My lively voice kept her six pages, my flat voice one. Technically, she heard the voice.' },
+      { voice: 'A scientist says', says: 'I read to our dog with Dad. A lively voice kept her six pages. A flat voice kept her one. Technically, she heard the voice.' },
       { voice: 'An artist says', says: 'I read to my baby cousin on Mom\'s lap. The words went past him, and the room went soft and slow anyway.' },
       { voice: 'A grandparent of faith says', says: 'Grandmother read to her old aunt, who could hardly hear. I believe being read to is company, and company is a blessing.' },
       { voice: 'A skeptic says', says: 'Grandpa said the dog only wanted a biscuit. I think he was half right. The reading was good practice for me.' },

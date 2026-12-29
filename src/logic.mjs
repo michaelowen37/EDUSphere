@@ -30450,6 +30450,155 @@ function MUSIC1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows
     sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(1)(C) in part (use basic music terminology in describing changes in tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches the words dynamics, forte and piano, and leaves out tempo, allegro and largo, which Allegro and largo teaches), 117.106(b)(3)(E) in part (perform music using tempo, including allegro/largo, and dynamics, including forte/piano; this lesson teaches what forte and piano ask a player to do, and leaves out performing, which its last line asks for with a grown-up, and tempo) and 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches louder against softer, heard and seen, and leaves out the other pairs, simple patterns, and hearing them in a musical performance), and the National Core Arts Standards MU:Re8.1.1a in part (with limited guidance, demonstrate and identify expressive qualities (such as dynamics and tempo) that reflect creators\'/performers\' expressive intent; this lesson teaches dynamics, and leaves out demonstrating it).', 'The piano, its hammers, its name with both words, and the harpsichord that did not answer to a player\'s touch: The Metropolitan Museum of Art, The Piano: The Pianofortes of Bartolomeo Cristofori (1655 to 1731), read December 28, 2026. Forte as loud, piano as soft, and dynamics as how loud: Lumen Learning, Music Appreciation, Dynamics and Dynamics Changes, read December 28, 2026.'],
     generators: ['qwr-forte-part', 'qwr-grow-or-fade', 'qwr-loud-or-high', 'qwr-how-loud', 'qwr-two-jobs'],
   },
+  // ---- Reading and making music (pass QW, engineer XS) ----
+  // In plain terms: the four lessons before these show a sound as dots. These show it as musicians write it, so a child can read a rhythm, build
+  // one, read a tune of three notes, and follow a whole song by its parts. Each row still plays on a tap.
+  // The new idea: a note can fill a beat, two quick notes can share one, and a rest is a quiet beat.
+  {
+    id: 'read-a-rhythm',
+    order: 5,
+    title: 'One beat, two quick, and a rest',
+    tagline: 'Three signs, and you can read a rhythm',
+    requires: ['the-steady-beat'],
+    requiresWhy: 'One beat, two quick, and a rest builds on The beat goes on, since a sign says what happens on one beat, and a rest is a beat nobody plays.',
+    lesson: {
+      prose: true,
+      paragraphs: ['A rhythm can be written down, so that somebody far away can clap it. In these songs a **quarter note** is one sound that fills one beat. It has a round head and a straight stem. Two **eighth notes**, joined by a beam across the top, are two quick sounds that share one beat.', 'A **quarter rest** is a beat with no sound. The beat goes on in your head, and the next sound comes in on time. A rest is not the end of the song.', 'Count the lines under a row to know how many beats it has. Count the note heads to know how many sounds it has. The two numbers can be different, since two quick notes fit in one beat, and a rest has no sound at all.'],
+      keyIdea: 'A quarter note fills one beat. Two eighth notes share one beat. A quarter rest is one quiet beat.',
+      example: { ...c('sign.dm.qeqr'), caption: 'Clap, quick quick, clap, hush. Four beats, and four sounds.',
+        another: ['Say pie for a quarter note, and apple for two eighth notes. Now read this out loud: pie, apple, pie.', { text: 'Three beats, and five sounds. Which beats have two sounds in them?', visual: c('sign.dm.eeq') }] },
+      pictures: [{ serial: 'P629', step: 15, alt: 'A girl and her grandfather sitting at a kitchen table and clapping together, with a sheet of paper and three crayons between them' }],
+      script: [
+        { say: 'Ondine made up a clapping rhythm, and she wants to send it to a friend. How do you put a clap on paper? With signs! Tap the row to hear hers.', show: c('sign.dm.qqeq') },
+        { say: 'This is a quarter note. It has a round head and a straight stem. In our songs it means one sound, and that one sound fills one beat.', show: c('glyph.q') },
+        { say: 'Here are four quarter notes. Each beat has a line under it, so there are four beats. Clap one time on every beat.', show: c('sign.dm.qqqq') },
+        { say: 'These are two eighth notes. A beam joins them across the top. They are two quick sounds, and they share one beat.', show: c('glyph.e') },
+        { say: 'Clap this rhythm. One, quick quick, one, quick quick. Look at beat two. It has two sounds, and it is still just one beat.', show: c('sign.dm.qeqe') },
+        { say: 'And this squiggle is a quarter rest. It means no sound for one beat. Your hands stay still, and the beat goes on in your head.', show: c('glyph.r') },
+        { say: 'Which beat is quiet here? Follow the lines with your finger. One, two, hush, four. Beat three is quiet, because a rest sits over the third line.', show: c('sign.dm.qqrq') },
+        { say: 'What do your hands do on beat one? They clap two quick times, because two eighth notes are there. On beat two they clap one time. On beat four they stay still.', show: c('sign.dm.eqqr') },
+        { say: 'Now count! How many beats are in this row? Count the lines. Three. How many sounds are in it? Count the round heads. Five!', show: c('sign.dm.eeq') },
+        { say: 'It can go the other way, too. This row has four beats and only three sounds, because a rest has no sound.', show: c('sign.dm.qrqq') },
+        { say: 'A rest is not the end of the song. The next note comes in right on time, one beat later.', show: c('sign.dm.eqrq') },
+        { say: 'Can you find the signs for something you hear? Tap 1, and listen. One, quick quick, one, one. Now look at 2. Its eighth notes sit on beat two, so it matches.', show: c('clip.dm.4o444o4o', 'sign.dm.qeqq') },
+        { say: 'Barnabas hits his drum once, for a whole beat. Which sign fits? A quarter note. If he goes tap tap inside one beat, he needs two eighth notes. If the drum is quiet for one beat, he needs a quarter rest.', show: c('glyph.q', 'glyph.e', 'glyph.r') },
+        { say: 'Some songs count a different note as the beat, and you will meet them later. In our songs it is always the quarter note.', show: c('sign.bm.qqqq') },
+        { say: 'Here is Ondine\'s rhythm again. A minute ago it was a row of squiggles, and now you can read it. One, one, quick quick, one!', show: c('sign.dm.qqeq') },
+        { say: 'Now you try, with your grown-up. One of you claps four beats, and the other one draws them with the three signs. Then trade papers and clap what you see!', show: c('sign.dm.qeqr') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(2)(A) in part (read, write, and reproduce rhythmic patterns, including quarter note/paired eighth notes and quarter; this lesson teaches reading the quarter note, paired eighth notes and the quarter rest, and leaves out writing and reproducing a pattern, which its last line asks for with a grown-up) and 117.106(b)(6)(B) in part (recognize known rhythmic and melodic elements in simple aural examples using known terminology; this lesson teaches hearing the three rhythm signs in short rows the app plays, and leaves out melodic elements, which So, mi and la teaches).', 'Two eighth notes are beamed together when they combine to form one beat, a quarter rest is one beat of silence, and other notes can be the beat: Steps to Music Theory, Texas A&M University-Corpus Christi, Simple Meters, read December 29, 2026.'],
+    generators: ['qws-which-sign', 'qws-heard-row', 'qws-which-beat', 'qws-beats-or-sounds', 'qws-hands-do'],
+  },
+  // The new idea: you can build a rhythm to fit a plan, and a short one played over and over is an ostinato.
+  {
+    id: 'make-a-rhythm',
+    order: 6,
+    title: 'Fill the empty beat',
+    tagline: 'Build a rhythm, and play it again and again',
+    requires: ['read-a-rhythm'],
+    requiresWhy: 'Fill the empty beat builds on One beat, two quick, and a rest, since a child builds with the three signs that lesson teaches.',
+    lesson: {
+      prose: true,
+      paragraphs: ['To make a rhythm, decide how many beats you want, and put one sign on each beat. A quarter note, two eighth notes or a quarter rest can go on any beat, so there are many good answers. If you have a plan, such as five sounds in all, count as you build.', 'Count beats by their lines and not by the note heads. Two eighth notes have two heads, and they still fill only one beat.', 'A short pattern that plays over and over is called an **ostinato**. It can go along under a whole song. The ostinato stays the same each time, so if one time is different, you can hear it.'],
+      keyIdea: 'Put one sign on each beat to build a rhythm. A short pattern that plays over and over is an ostinato.',
+      example: { ...c('sign.dm.qe.qe.qe'), caption: 'One, quick quick. One, quick quick. One, quick quick. That is an ostinato.',
+        another: ['Pat your knees, pat, pat, clap, and keep it going while somebody sings. That is an ostinato too.', { text: 'This plan was four beats, with a rest at the end.', visual: c('sign.dm.qqer') }] },
+      pictures: [{ serial: 'P630', step: 9, alt: 'A boy playing a bucket turned upside down with his hands on a front step while a girl beside him sings, and a neighbor listens from the gate' }],
+      script: [
+        { say: 'Barnabas is building a rhythm with four beats. Three beats have a sign, and one beat is empty. What could go there?', show: c('sign.dm.qqxe') },
+        { say: 'Any of the three signs could! He could use a quarter note, two eighth notes or a quarter rest. Tap each one. They are all good rhythms.', show: c('sign.dm.qqqe', 'sign.dm.qqee', 'sign.dm.qqre') },
+        { say: 'Sometimes you have a plan. Barnabas wants five sounds in all, and he has four so far. Which sign fills the empty beat? A quarter note, because he needs just one more sound.', show: c('sign.dm.qqxe') },
+        { say: 'If he wanted six sounds in all, he would need two more, so he would pick two eighth notes. If he wanted only four, he would pick the rest.', show: c('sign.dm.qqee', 'sign.dm.qqre') },
+        { say: 'Now Ondine has only two beats, and she wants four. Which card makes it four beats? She needs a card that is two beats long, like 2.', show: c('sign.dm.qe', 'sign.dm.qr') },
+        { say: 'Watch out for this card. It has two heads, but the two eighth notes share one beat. Count the lines and not the heads! This card is one beat long.', show: c('sign.dm.e') },
+        { say: 'Here is some fun. Take a short pattern and play it over and over. That is called an ostinato. Say it with me, ostinato! The tall lines show where it starts again.', show: c('sign.dm.qe.qe.qe') },
+        { say: 'Which card makes this row, if you play it over and over? Start at the beginning. One, quick quick, and then the same again. So it is card 2, a quarter note and two eighth notes.', show: c('sign.dm.qeqeqe', 'sign.dm.qe') },
+        { say: 'An ostinato can go along under a song. Here the drum plays its pattern over and over, and the bell plays on top.', show: c('duo.dm.4o444o44.b.5o5o555o') },
+        { say: 'Is an ostinato the same as the beat? The beat is even, with one sound every time. An ostinato can have long sounds, quick sounds and rests of its own. The beat goes along under it.', show: c('sign.dm.qqqq', 'sign.dm.eqeq') },
+        { say: 'Uh oh. The drum plays its pattern four times, and one time it slips. Which time? The third time! The other times go quick quick, one.', show: c('sign.dm.eq.eq.qq.eq') },
+        { say: 'Can you build one to fit a plan? Ondine wants four beats, and she wants the last beat quiet. This rhythm fits. It has four beats, and it ends with a rest.', show: c('sign.dm.qqer') },
+        { say: 'These two do not fit. The first one ends with a sound, and the second one has only three beats. A plan can have two parts, so check them both.', show: c('sign.dm.qrqe', 'sign.dm.qer') },
+        { say: 'More than one rhythm can fit the very same plan. All of these have four beats and a quiet ending. The one you like best is up to you!', show: c('sign.dm.qqer', 'sign.dm.eqqr', 'sign.dm.eeqr') },
+        { say: 'Now you try, with your grown-up. Draw four boxes, put a sign in each one, and clap your rhythm. Then clap it over and over while your grown-up sings on top. Did it stay the same every time?', show: c('sign.dm.xxxq') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(4)(A) in part (create short, rhythmic patterns using known rhythms; this lesson teaches building a pattern with the quarter note, two eighth notes and the quarter rest to fit a plan, and leaves out making up one with no plan given, which its last line asks for with a grown-up) and 117.106(b)(3)(D) in part (perform simple part work, including beat versus rhythm, rhythmic ostinato, and vocal exploration; this lesson teaches what a rhythmic ostinato is and how it differs from the beat, and leaves out performing it, which its last line asks for with a grown-up, and vocal exploration).', 'An ostinato as a short phrase repeated continuously: BBC Music Magazine, What is an ostinato in music?, read December 29, 2026.'],
+    generators: ['qws-fill-beat', 'qws-make-four', 'qws-over-and-over', 'qws-slip', 'qws-fits-plan'],
+  },
+  // The new idea: three notes can make a tune, and where a note sits on the lines tells how high it is.
+  {
+    id: 'three-note-tunes',
+    order: 7,
+    title: 'So, mi and la',
+    tagline: 'Three notes, and a place for each one',
+    requires: ['high-and-low', 'read-a-rhythm'],
+    requiresWhy: 'So, mi and la builds on Which note is higher?, since a tune is read by how high each note sits, and on One beat, two quick, and a rest, where a note first has a head and a stem.',
+    lesson: {
+      prose: true,
+      paragraphs: ['Singers have names for notes. Three of them are **so**, **mi** and **la**. Mi is the lowest of the three, so is in the middle, and la is the highest. With just these three you can make a lot of tunes.', 'To write a tune, put each note head where it belongs on the lines. In these tunes mi sits on the bottom line, so sits on the top line, and la sits just above the top line. A head that sits higher is a higher note.', 'Follow the heads to see where the tune goes. From so to la is a small step up, and from la to mi is a big step down. If the same note comes twice, the tune stays where it is.'],
+      keyIdea: 'Mi is low, so is in the middle, and la is high. The higher a note sits on the lines, the higher it sounds.',
+      example: { ...c('tune.pm.sml.n'), caption: 'So, mi, la. The last head sits the highest, and it sounds the highest.',
+        another: ['Hold your hand at your belt for mi, at your chest for so, and at your chin for la. Now sing with your hand!', { text: 'This tune uses only two notes. Which one is missing?', visual: c('tune.pm.smsm') }] },
+      pictures: [{ serial: 'P631', step: 3, alt: 'Three small birds, one on the lower of two wires, one on the upper wire, and one fluttering just above the upper wire, in front of an evening sky' }],
+      script: [
+        { say: 'Barnabas calls Ondine to come and play. Ondine! His voice starts high and then goes lower. That is a tune, and it has only two notes. Tap it.', show: c('tune.ps.sm') },
+        { say: 'Singers have names for notes. The first note here is so. The lower one is mi, and it sounds just like the word me. So, mi!', show: c('tune.ps.sm.n') },
+        { say: 'These two lines are for writing a tune. A head that sits higher is a higher note. So sits on the top line, and mi sits on the bottom line.', show: c('tune.pm.smsm') },
+        { say: 'Here comes one more note, and its name is la. La is the highest of the three. It sits just above the top line, like a bird that is about to land on a wire.', show: c('tune.ps.sl.n') },
+        { say: 'From low to high, they go mi, so, la. Follow the heads up with your finger while they play.', show: c('tune.ps.msl.n') },
+        { say: 'What is the last note of this tune called? See where it sits. It is on the bottom line, so it is mi. The first note is so, and the second note is la.', show: c('tune.pm.slm') },
+        { say: 'Dots and heads can tell the same tune. Tap 1, and then tap 2. In the middle, high, and then low. So, la, mi! They match.', show: c('clip.pm.5o6o3o', 'tune.pm.slm') },
+        { say: 'Listen closely, because so and la are neighbors. Tune 1 goes up a small step to la. Tune 2 stays on so. Can you hear the difference?', show: c('tune.pm.ssl', 'tune.pm.sss') },
+        { say: 'Ondine sings so, mi, la. Does the last step go up, go down or stay? From mi to la it goes up, because la is higher than mi.', show: c('tune.pm.sml.n') },
+        { say: 'From la to so, or from so to mi, the tune goes down. If she sings so and then so again, it stays where it is.', show: c('tune.pm.lsm.n') },
+        { say: 'What comes next? So, mi, so, mi, so, and then mi! The tune does the same thing over and over, so look back and see what came after so the first time.', show: c('tune.pm.smsmsx') },
+        { say: 'This pattern has three notes. So, la, mi, so, la, and then what? Look back to the start. After so and la came mi, so mi comes next.', show: c('tune.pm.slmslx') },
+        { say: 'You can make a tune to fit a plan. Ondine wants to use all three notes and end on the highest one. This tune fits, because it has so, mi and la, and it ends on la.', show: c('tune.pm.smsl') },
+        { say: 'Barnabas wants his tune to start and end on the same note. Tune 1 fits, because it starts on mi and ends on mi. Tune 2 starts on mi and ends on so, so it does not.', show: c('tune.pm.mslm', 'tune.pm.mlms') },
+        { say: 'There are other notes to meet later, below mi and above la. Three are plenty for a tune!', show: c('tune.bm.slsm') },
+        { say: 'Now you try, with your grown-up. Sing so, mi and la in any order you like, and draw where each note sits on two lines. Can your grown-up sing it back from your paper?', show: c('tune.pm.smls') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(2)(B) in part (read, write, and reproduce melodic patterns, including three tones from the pentatonic scale; this lesson teaches reading patterns of so, mi and la, three tones of the pentatonic scale, on two lines, and leaves out writing and reproducing them, which its last line asks for with a grown-up), 117.106(b)(4)(B) in part (create short, melodic patterns using known pitches; this lesson teaches choosing a pattern of so, mi and la that fits a plan, and leaves out making up one of your own, which its last line asks for with a grown-up) and 117.106(b)(6)(B) in part (recognize known rhythmic and melodic elements in simple aural examples using known terminology; this lesson teaches hearing so, mi and la in short tunes the app plays, and leaves out rhythmic elements, which One beat, two quick, and a rest teaches).', 'When so is on a line, mi is on the line below it: Los Angeles Unified School District, elementary music guide, grade 1, module 2, read December 29, 2026. So, mi and la are in the pentatonic scale, do, re, mi, so, la: Musical U, Discovering Pentatonic with Solfa, read December 29, 2026.'],
+    generators: ['qws-note-name', 'qws-heard-tune', 'qws-next-note', 'qws-last-step', 'qws-tune-plan'],
+  },
+  // The new idea: a song can come back to a part or go on to a new one, and letters show which.
+  {
+    id: 'same-part-new-part',
+    order: 8,
+    title: 'A, B and A again',
+    tagline: 'A song can go out and come home',
+    requires: ['high-and-low'],
+    requiresWhy: 'A, B and A again builds on Which note is higher?, since a child tells one part from another by where its tune climbs and sinks.',
+    lesson: {
+      prose: true,
+      paragraphs: ['A song is made of parts. When a part comes back, you hear the same tune again, and when the song goes somewhere new, you hear a new tune.', 'Musicians use letters to show it. The first part is always **A**. If the next part is the same tune, it is A again, and if it is new, it is **B**. One more new part would be **C**. So a song that goes out and comes home is A, B, A.', 'The letters do not say how a tune goes. They say when it comes back. A part that comes back softer is still the same part, because the tune is the same.'],
+      keyIdea: 'The first part of a song is A. The same tune again is A again, and a new tune gets a new letter.',
+      example: { ...c('song.p.121.ABA'), caption: 'A, B, A. The song goes out, and then it comes home.',
+        another: ['Hop, hop, hop, then spin, then hop, hop, hop. What letters would you give your dance?', { text: 'A, B, A, C. The first part comes back once, and then something new comes.', visual: c('song.b.3431.ABAC') }] },
+      pictures: [{ serial: 'P632', step: 12, alt: 'A girl marching out of her front door along a garden path and around an apple tree, and her footprints in the grass leading back to the same door' }],
+      script: [
+        { say: 'Ondine sings a little tune, and then she sings one more. Tap it. Is the second part new, or is it the same? It is the same tune again.', show: c('song.p.11') },
+        { say: 'Songs are made of parts. Each box is one part, and the dots inside it are its tune. This song has two parts, and the second one is new, because its dots go another way.', show: c('song.p.12') },
+        { say: 'Musicians name the parts with letters. The first part of a song is always called A.', show: c('song.p.1.A') },
+        { say: 'If the next part is the same tune, it is A again. If it is a new tune, it gets the next letter, B. Tap 1 for A, A. Tap 2 for A, B.', show: c('song.p.11.AA', 'song.p.12.AB') },
+        { say: 'What happens here? A, then B, and then the first tune comes back. So it is A again. The song went out, and it came home!', show: c('song.p.121.ABA') },
+        { say: 'This song has four parts, and all of them are the same but one. Where is the new part? It is the third part. The letters go A, A, B, A.', show: c('song.b.3343.AABA') },
+        { say: 'What letter comes last here? The last part is not the first tune, and it is not the second tune. It is new, so it gets the next letter, C.', show: c('song.p.1216.ABAx') },
+        { say: 'Which letters fit this song? Listen to one part at a time. The first tune, a new one, the first one again, and the new one again. A, B, A, B.', show: c('song.b.6262') },
+        { say: 'Here is a trick! Row 2 is softer than row 1. Is it a new part? No, because its dots go up and down in the same places. A part can come back softly and still be the same part.', show: c('clip.pf.1o3o5o7o.5', 'clip.pf.1o3o5o7o.1') },
+        { say: 'Now both rows are just as loud, and row 2 is a new part. It starts the same, but then its dots go another way. Listen all the way to the end.', show: c('clip.pf.1o3o5o7o', 'clip.pf.1o3o2o1o') },
+        { say: 'These two songs have different tunes, and both of them go A, B, B. The letters do not say how a tune goes. They only say when it comes back.', show: c('song.p.122.ABB', 'song.b.433.ABB') },
+        { say: 'Why does a song come back to a part? You know it already, so you can sing along. And a new part is a surprise!', show: c('song.p.1121.AABA') },
+        { say: 'You can plan a song with letters. Barnabas wants to come home to his first part at the end. A, B, A does that. A, B, C never comes home, because every part is new.', show: c('song.p.121.ABA', 'song.p.123.ABC') },
+        { say: 'Ondine wants to sing her first part two times in a row, and then something new. That is A, A, B.', show: c('song.b.334.AAB') },
+        { say: 'Now you try, with your grown-up. Make up a clapping part, and call it A. Your grown-up makes up another one, and that is B. Now play A, B, A together. Did A come back the same?', show: c('song.p.121.ABA') },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS Fine Arts, Music, Grade 1, 117.106(b)(1)(D) (identify and label repetition and contrast in simple songs such as ab, aaba, or abac patterns) and 117.106(b)(6)(C) in part (distinguish same/different between beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances; this lesson teaches simple patterns, the same part and a different part, and leaves out the other pairs, which the course\'s first four lessons teach, and hearing them in a musical performance).', 'The first section is A, a section just like it is A too, and one unlike it is B, and then C: Catherine Schmidt-Jones, Understanding Basic Music Theory, Form, read December 29, 2026.'],
+    generators: ['qws-same-part', 'qws-letters-fit', 'qws-last-letter', 'qws-new-part', 'qws-which-song', 'qws-plan-a-song'],
+  },
 ]; }
 function MUSIC4_MODULES() { return [
   {
@@ -34236,6 +34385,109 @@ function qwrJobs(rng) { const right = pick(rng, ['p', 'f', 'c']); const r = pick
 export const QWR_JOB_WORDS = [['i', 'piano', 'It takes three people to carry the piano up the stairs.'], ['i', 'piano', 'Barnabas dusts the piano on Saturday.'], ['i', 'piano', 'There is a cat asleep on top of the piano.'], ['i', 'piano', 'The piano has one leg that wobbles.'], ['i', 'piano', 'Ondine sits down at the piano with her aunt.'], ['s', 'piano', 'The word piano is written over the last line of the song.'], ['s', 'piano', 'The teacher puts a finger to her lips and says, piano, please.'], ['s', 'piano', 'This part is marked piano, because the bear in the song is asleep.'], ['s', 'piano', 'The singers start out strong, and then the leader whispers, now piano.'], ['s', 'piano', 'Ondine wrote piano beside the drum\'s part, so it would not cover up the flute.'], ['l', 'forte', 'The word forte is written over the first line of the song.'], ['l', 'forte', 'The teacher opens her arms wide and says, forte!'], ['l', 'forte', 'This part is marked forte, because the parade is here.'], ['l', 'forte', 'Barnabas wrote forte beside the drum\'s part, where the thunder comes in.'], ['l', 'forte', 'The singers start out quiet, and then the leader calls, now forte!']];
 function qwrTwoJobs(rng) { const right = pick(rng, ['i', 's', 'l']); const r = pick(rng, QWR_JOB_WORDS.filter((x) => x[0] === right)); const A = { i: 'An instrument with keys', s: 'Play or sing softly', l: 'Play or sing loudly' }; const why = { i: { s: 'is the word\'s other job. Here it tells people how to sound.', l: 'is a different word. This one tells people how to sound.' }, s: { i: 'is the word\'s other job. Here it is a thing you could touch.', l: 'is just the other way around for this word.' }, l: { i: 'would be another word. Here it is a thing you could touch.', s: 'would be another word. This one asks for a quiet sound.' } };
   return qtsaAsk(rng, { story: r[2], prompt: `What does ${r[1]} mean here?`, answer: A[right], key: `qwr jobword ${QWR_JOB_WORDS.indexOf(r)}`, explain: { i: 'Here a piano is the instrument with keys.', s: 'Here piano is the music word, and it means softly.', l: 'Forte means loudly.' }[right], wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], A[k], why[k][right]]) }); }
+// ---- The banks of Reading and making music (pass QW, engineer XS) ----
+// In plain terms: every answer is worked out from the row's own signs, notes or parts, and so is every reason after a wrong tap. The answer is
+// picked first, so no button is lucky. Three rows to choose from are made as a chain, each one change away from the next, and the right one stands
+// anywhere in the chain, so the row most like the others tells nothing.
+const QWS_ORD = ['first', 'second', 'third', 'fourth']; const QWS_BEAT = ['one', 'two', 'three', 'four', 'five']; const qwsCap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const qwsHow = (n) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n];
+const qwsHeads = (row) => [...row].reduce((n, c) => n + (c === 'e' ? 2 : c === 'q' ? 1 : 0), 0); const qwsSet = (s, i, c) => s.slice(0, i) + c + s.slice(i + 1); const QWS_WHO = [['Ondine', 'she'], ['Barnabas', 'he']];
+const qwsSign = (row, v = 'd') => `studio:sign.${v}m.${row}`; const qwsTune = (row, v = 'p') => `studio:tune.${v}m.${row}`; const qwsShow = (tok) => ({ kind: 'studio', show: tok.replace(/^studio:/, '') });
+// Three rows, one change apart, and which of them is right. free says whether a sign may stand at a place.
+function qwsChain(rng, first, signs, free) { const step = (row, not) => { for (;;) { const i = randInt(rng, 0, row.length - 1); const c = pick(rng, signs); const next = qwsSet(row, i, c); if (c !== row[i] && free(next) && !not.includes(next)) return next; } }; const b = step(first, [first]); const c = step(b, [first, b]); return shuffle(rng, [first, b, c]); }
+
+// One beat, two quick, and a rest. What happens on one beat, and the sign for it.
+export const QWS_SIGN_ROWS = [['q', 'Which one is a quarter note?'], ['e', 'Which one is two eighth notes?'], ['r', 'Which one is a quarter rest?'],
+  ['q', 'Barnabas hits his drum one time, and that fills the whole beat.'], ['q', 'Ondine claps one time on the beat.'], ['q', 'The bell rings once, and the sound fills one beat.'], ['q', 'Barnabas sings the word sun on one beat.'], ['q', 'Ondine takes one step on the beat.'],
+  ['e', 'Ondine claps two quick times inside one beat.'], ['e', 'The drum goes tap tap, and both taps fit in one beat.'], ['e', 'Barnabas sings the word rabbit, both parts on one beat.'], ['e', 'The bell rings twice, quick quick, and only one beat goes by.'], ['e', 'Ondine wants two sounds to share one beat.'],
+  ['r', 'The drum is quiet for one beat, and then it plays again.'], ['r', 'Ondine holds her hands still for one beat.'], ['r', 'Nobody sings on this beat, and the beat goes on.'], ['r', 'Barnabas wants one beat with no sound.'], ['r', 'The bell waits for one beat, and then it rings.']];
+function qwsWhichSign(rng) { const want = pick(rng, ['q', 'e', 'r']); const r = pick(rng, QWS_SIGN_ROWS.filter((x) => x[0] === want)); const named = /^Which/.test(r[1]);
+  const why = named ? { q: { e: 'has one head and no beam, so it is one note.', r: 'has a head and a stem, so it is a note.' }, e: { q: 'has two heads and a beam, so it is two notes.', r: 'has heads and stems, so it is notes.' }, r: { q: 'has no head and no stem, so it is not a note.', e: 'has no heads and no beam, so it is not notes.' } }
+    : { q: { e: 'is only one sound, and this beat has two.', r: 'has a sound, and this beat is quiet.' }, e: { q: 'is two quick sounds, and this beat has just one.', r: 'has two sounds, and this beat is quiet.' }, r: { q: 'has no sound, and this beat has one.', e: 'has no sound, and this beat has two.' } };
+  return qtsaAsk(rng, { story: named ? null : r[1], prompt: named ? r[1] : 'Which sign fits this beat?', answer: `studio:glyph.${want}`, key: `qws sign ${QWS_SIGN_ROWS.indexOf(r)}`, explain: { q: 'A quarter note is one sound that fills one beat.', e: 'Two eighth notes are two quick sounds that share one beat.', r: 'A quarter rest is one beat with no sound.' }[want], wrong: ['q', 'e', 'r'].filter((k) => k !== want).map((k) => [`studio:glyph.${k}`, 'That sign', why[k][want]]) }); }
+// Heard as dots, found as signs. The first beat and the last always have a sound, since a quiet end cannot be heard.
+const QWS_ON = { q: 'one sound', e: 'two quick sounds', r: 'no sound' };
+function qwsHeardRow(rng) { const free = (row) => row[0] !== 'r' && row[3] !== 'r' && new Set(row).size > 1; let first; do first = Array.from({ length: 4 }, () => pick(rng, ['q', 'e', 'r', 'q', 'e'])).join(''); while (!free(first)); const [right, ...off] = qwsChain(rng, first, ['q', 'e', 'r'], free); const v = qwrV(rng); const n = QWR_AT[v];
+  const dots = [...right].map((c) => ({ q: `${n}o`, e: `${n}${n}`, r: 'oo' })[c]).join('');
+  return qtsaAsk(rng, { story: 'Tap to hear it, and count four beats.', prompt: 'Which signs did you hear?', see: qwrSee(qwrC(v, 'm', dots)), answer: qwsSign(right), key: `qws heard ${right}`, explain: `The sounds go ${[...right].map((c) => ({ q: 'one', e: 'quick quick', r: 'hush' })[c]).join(', ')}, and so do the signs.`,
+    wrong: off.map((row) => { const i = [...row].findIndex((c, k) => c !== right[k]); return [qwsSign(row), 'That row', `has ${QWS_ON[row[i]]} on beat ${QWS_BEAT[i]}, and you heard ${right[i] === 'r' ? 'none' : right[i] === 'q' ? 'one' : 'two'} there.`]; }) }); }
+// Which beat is the quiet one, or the one with two quick sounds?
+function qwsWhichBeat(rng) { const ask = pick(rng, ['r', 'e', 'q']); const at = randInt(rng, ask === 'r' ? 1 : 0, 3); const others = ['q', 'e', 'r'].filter((c) => c !== ask); let row; do row = Array.from({ length: 4 }, (_, i) => (i === at ? ask : pick(rng, others))).join(''); while (row[0] === 'r' || !qwsHeads(row));
+  const near = shuffle(rng, [0, 1, 2, 3].filter((i) => i !== at)).slice(0, 2); const has = { q: 'has a note with no beam', e: 'has quick notes with a beam', r: 'has a rest, so nobody plays there' };
+  return qtsaAsk(rng, { story: 'Follow the lines, one beat at a time.', prompt: { r: 'Which beat is quiet?', e: 'Which beat has two quick sounds?', q: 'Which beat has just one sound?' }[ask], see: qwsShow(qwsSign(row)), answer: `Beat ${QWS_BEAT[at]}`, key: `qws beat ${ask} ${row}`, explain: { r: 'A quarter rest is there, and it has no sound.', e: 'Two eighth notes are there, and they share the beat.', q: 'A quarter note is there, and it is one sound.' }[ask], wrong: near.map((i) => [`Beat ${QWS_BEAT[i]}`, `Beat ${QWS_BEAT[i]}`, `${has[row[i]]}. Look at the sign over that line.`]) }); }
+// Beats are counted by the lines, and sounds by the round heads. The other count is always one of the tiles.
+function qwsBeatsSounds(rng) { const ask = pick(rng, ['beats', 'sounds']); let row; let n; do { row = Array.from({ length: randInt(rng, 3, 5) }, () => pick(rng, ['q', 'e', 'r'])).join(''); n = qwsHeads(row); } while (row[0] === 'r' || n === row.length || n < 2 || n > 7); const [right, trap] = ask === 'beats' ? [row.length, n] : [n, row.length];
+  const third = pick(rng, [right - 1, right + 1, trap - 1, trap + 1].filter((x) => x !== right && x !== trap && x > 0)); const look = ask === 'beats' ? 'Count the lines under the row, one at a time.' : 'Count the round heads, one at a time.';
+  return qtsaAsk(rng, { prompt: ask === 'beats' ? 'How many beats are in this row?' : 'How many sounds are in this row?', see: qwsShow(qwsSign(row)), answer: String(right), key: `qws count ${ask} ${row}`, explain: ask === 'beats' ? `There are ${qwsHow(right)} lines, and each line is one beat.` : `There are ${qwsHow(right)} round heads, and each head is one sound.`,
+    wrong: [[String(trap), qwsCap(qwsHow(trap)), ask === 'beats' ? 'is how many sounds there are. Beats are the lines.' : 'is how many beats there are. Sounds are the round heads.'], [String(third), qwsCap(qwsHow(third)), `is too ${third > right ? 'many' : 'few'}. ${look}`]] }); }
+// The sign says what hands do.
+function qwsHandsDo(rng) { const want = pick(rng, ['q', 'e', 'r']); const at = randInt(rng, want === 'r' ? 1 : 0, 3); let row; do row = Array.from({ length: 4 }, (_, i) => (i === at ? want : pick(rng, ['q', 'e', 'r']))).join(''); while (row[0] === 'r' || new Set(row).size < 3); const A = { q: 'Clap one time', e: 'Clap two quick times', r: 'Stay still' }; const [who, he] = pick(rng, QWS_WHO); const b = QWS_BEAT[at];
+  const why = { q: { e: `is not enough for the notes on beat ${b}.`, r: `needs a note, and beat ${b} has none.` }, e: { q: `are too many for the note on beat ${b}.`, r: `need notes, and beat ${b} has none.` }, r: { q: `is for a rest, and beat ${b} has a note.`, e: `is for a rest, and beat ${b} has notes.` } }; const lead = { q: 'One clap', e: 'Quick claps', r: 'Staying still' };
+  return qtsaAsk(rng, { story: `${who} claps this row.`, prompt: `What does ${he} do on beat ${b}?`, see: qwsShow(qwsSign(row)), answer: A[want], key: `qws hands ${at} ${row}`, explain: { q: 'A quarter note is one sound.', e: 'Two eighth notes are two quick sounds.', r: 'A quarter rest has no sound.' }[want], wrong: Object.keys(A).filter((k) => k !== want).map((k) => [A[k], lead[k], why[k][want]]) }); }
+
+// Fill the empty beat. A plan gives how many sounds in all, so one sign fits.
+function qwsFillBeat(rng) { const want = pick(rng, ['q', 'e', 'r']); const at = randInt(rng, 1, 3); let row; do row = Array.from({ length: 4 }, (_, i) => (i === at ? 'x' : pick(rng, ['q', 'e', 'r']))).join(''); while (row[0] === 'r' || qwsHeads(row) < 2); const n = qwsHeads(row); const size = { q: 1, e: 2, r: 0 }; const total = n + size[want]; const [who, he] = pick(rng, QWS_WHO);
+  return qtsaAsk(rng, { story: `${who} wants ${qwsHow(total)} sounds in all.`, prompt: 'Which sign fills the empty beat?', see: qwsShow(qwsSign(row)), answer: `studio:glyph.${want}`, key: `qws fill ${row} ${want}`, explain: `The row has ${qwsHow(n)} sounds so far, and ${want === 'r' ? 'a rest adds none' : `this sign makes ${qwsHow(total)}`}.`, wrong: ['q', 'e', 'r'].filter((k) => k !== want).map((k) => [`studio:glyph.${k}`, 'That sign', `makes ${qwsHow(n + size[k])} sounds in all, and ${he} wants ${qwsHow(total)}.`]) }); }
+// Which card makes it four beats? A card of two quick notes is one beat, though it has two heads.
+const QWS_CARDS = { 1: ['q', 'e', 'e'], 2: ['qq', 'qe', 'eq', 'qr', 'ee', 'er'], 3: ['qqq', 'qqr', 'qrq', 'eqr', 'qer', 'erq', 'eqq', 'qqe'] };
+function qwsMakeFour(rng) { const need = pick(rng, [1, 2, 3]); const start = pick(rng, [...new Set(QWS_CARDS[4 - need])]); const card = (k) => qwsSign(pick(rng, QWS_CARDS[k])); const [who] = pick(rng, QWS_WHO); const have = 4 - need;
+  return qtsaAsk(rng, { story: `${who} has ${need === 3 ? 'one beat' : `${qwsHow(have)} beats`} so far.`, prompt: 'Which card makes it four beats?', see: qwsShow(qwsSign(start)), answer: card(need), key: `qws four ${start}`, explain: `${qwsCap(qwsHow(have))} and ${qwsHow(need)} make four.`, wrong: [1, 2, 3].filter((k) => k !== need).map((k) => [card(k), 'That card', `is ${qwsHow(k)} beat${k === 1 ? '' : 's'} long, so that would make ${qwsHow(have + k)} in all.`]) }); }
+// Which card, played over and over from the start, makes the whole row of six beats?
+const QWS_LOOPS = ['qe', 'eq', 'qr', 'er', 'qqe', 'qee', 'eqq', 'eeq', 'qqr', 'eqr', 'qer', 'qrq', 'eer', 'erq', 'qeq', 'eqe']; const qwsSix = (p) => p.repeat(6 / p.length);
+function qwsOverAndOver(rng) { const n = pick(rng, [2, 3]); const loop = pick(rng, QWS_LOOPS.filter((x) => x.length === n)); const row = qwsSix(loop); const off = shuffle(rng, [loop.slice(0, 2), row.slice(0, 3), row.slice(1, 3), row.slice(1, 4), ...QWS_LOOPS.filter((x) => x.length === loop.length && [...x].sort().join('') === [...loop].sort().join(''))].filter((x, i, xs) => xs.indexOf(x) === i && x[0] !== 'r' && new Set(x).size > 1 && qwsSix(x) !== row)); const wrong = off.slice(0, 2); while (wrong.length < 2) { const x = pick(rng, QWS_LOOPS); if (!wrong.includes(x) && qwsSix(x) !== row) wrong.push(x); }
+  return qtsaAsk(rng, { story: 'This row is one card, played over and over.', prompt: 'Which card is it?', see: qwsShow(qwsSign(row)), answer: qwsSign(loop), key: `qws loop ${loop}`, explain: `Play that card ${loop.length === 2 ? 'three' : 'two'} times, and you get the whole row.`, wrong: wrong.map((x) => { const six = qwsSix(x); const i = [...six].findIndex((c, k) => c !== row[k]); return [qwsSign(x), 'That card', `over and over would put ${QWS_ON[six[i]]} on beat ${['one', 'two', 'three', 'four', 'five', 'six'][i]}, and this row has ${row[i] === 'r' ? 'none' : row[i] === 'q' ? 'one' : 'two'} there.`]; }) }); }
+// An ostinato stays the same. One of its four times is not like the others.
+const QWS_TIMES = ['The first time', 'The second time', 'The third time', 'The last time']; const QWS_TWO = ['qe', 'eq', 'qr', 'er', 'qq', 'ee'];
+function qwsSlip(rng) { const at = randInt(rng, 0, 3); const [p, slip] = shuffle(rng, QWS_TWO).slice(0, 2); const row = [0, 1, 2, 3].map((i) => (i === at ? slip : p)).join('.'); const near = shuffle(rng, [0, 1, 2, 3].filter((i) => i !== at)).slice(0, 2); const say = (x) => [...x].map((c) => ({ q: 'one', e: 'quick quick', r: 'hush' })[c]).join(', ');
+  return qtsaAsk(rng, { story: 'The drum plays its pattern four times, and one time it slips.', prompt: 'Which time does it slip?', see: { kind: 'studio', show: `sign.dm.${row}` }, answer: QWS_TIMES[at], key: `qws slip ${at} ${p}`, explain: `The pattern goes ${say(p)}, and that time it goes ${say(slip)}.`, wrong: near.map((i) => [QWS_TIMES[i], QWS_TIMES[i], 'goes just like two of the others, so that is the pattern.']) }); }
+// A plan has two parts, four beats and one thing more. Each wrong row misses just one of them.
+export const QWS_PLANS = [['a quiet last beat', (r) => r[3] === 'r', 'has a sound on its last beat.', (r) => r[r.length - 1] === 'r'], ['two quick sounds on beat one', (r) => r[0] === 'e', 'has just one sound on beat one.'], ['one quiet beat', (r) => (r.match(/r/g) || []).length === 1, (r) => (r.includes('r') ? 'has more than one quiet beat.' : 'has no quiet beat.')], ['five sounds in all', (r) => qwsHeads(r) === 5, (r) => `has ${qwsHow(qwsHeads(r))} sounds in all.`], ['a sound on every beat', (r) => !r.includes('r'), 'has a quiet beat in it.']];
+function qwsFitsPlan(rng) { const k = randInt(rng, 0, QWS_PLANS.length - 1); const [words, fits, miss, alike] = QWS_PLANS[k]; const make = (n, ok) => { for (;;) { const r = Array.from({ length: n }, () => pick(rng, ['q', 'e', 'r', 'q'])).join(''); if (r[0] !== 'r' && qwsHeads(r) > 1 && ok(r)) return r; } }; const [who, he] = pick(rng, QWS_WHO); const right = make(4, fits); const off = [make(4, (r) => !fits(r))]; const kind = pick(rng, ['short', 'long', 'four']);
+  off.push(kind === 'four' ? make(4, (r) => !fits(r) && r !== off[0]) : make(kind === 'short' ? 3 : 5, alike || fits)); const why = (r) => (r.length !== 4 ? `has ${qwsHow(r.length)} beats, and ${he} wants four.` : typeof miss === 'string' ? miss : miss(r));
+  return qtsaAsk(rng, { story: `${who} wants four beats, and ${words}.`, prompt: 'Which rhythm fits the plan?', answer: qwsSign(right), key: `qws plan ${k} ${right}`, explain: `It has four beats, and it has ${words}. Other rhythms could fit that plan, too.`, wrong: off.map((r) => [qwsSign(r), 'That rhythm', why(r)]) }); }
+
+// So, mi and la. A note is named by where it sits.
+const QWS_SITS = { s: ['So', 'sits on the top line', 'on the top line'], m: ['Mi', 'sits on the bottom line', 'on the bottom line'], l: ['La', 'sits just above the top line', 'just above the top line'] }; const QWS_HIGH = { m: 0, s: 1, l: 2 }; const qwsRow = (rng, n, ok = () => true) => { for (;;) { const r = Array.from({ length: n }, () => pick(rng, ['s', 'm', 'l'])).join(''); if (ok(r)) return r; } }; const qwsSung = (r) => [...r].map((c) => QWS_NOTES[c][0]).join(', ');
+function qwsNoteName(rng) { const want = pick(rng, ['s', 'm', 'l']); const at = randInt(rng, 0, 2); const row = qwsRow(rng, 3, (r) => r[at] === want && new Set(r).size > 1); const v = pick(rng, ['p', 'b']); const where = ['first', 'second', 'last'][at];
+  return qtsaAsk(rng, { story: 'Tap to hear this tune.', prompt: `What is the ${where} note called?`, see: qwsShow(qwsTune(row, v)), answer: QWS_SITS[want][0], key: `qws name ${at} ${row}`, explain: `It ${QWS_SITS[want][1]}, and that is where ${QWS_NOTES[want][0]} goes.`, wrong: ['s', 'm', 'l'].filter((k) => k !== want).map((k) => [QWS_SITS[k][0], QWS_SITS[k][0], `${QWS_SITS[k][1]}, and the ${where} note is ${QWS_HIGH[want] > QWS_HIGH[k] ? 'higher' : 'lower'} than that.`]) }); }
+// Heard as dots, found on the lines.
+function qwsHeardTune(rng) { const free = (r) => new Set(r).size > 1; const [right, ...off] = qwsChain(rng, qwsRow(rng, 4, free), ['s', 'm', 'l'], free); const v = pick(rng, ['p', 'b']);
+  return qtsaAsk(rng, { story: 'Tap to hear a tune.', prompt: 'Which one did you hear?', see: qwrSee(qwrC(v, 'm', [...right].map((c) => `${QWS_NOTES[c][1]}o`).join(''))), answer: qwsTune(right, v), key: `qws tune ${right}`, explain: `The tune goes ${qwsSung(right)}.`, wrong: off.map((r) => { const i = [...r].findIndex((c, k) => c !== right[k]); return [qwsTune(r, v), 'That tune', `goes too ${QWS_HIGH[r[i]] > QWS_HIGH[right[i]] ? 'high' : 'low'} on its ${QWS_ORD[i]} note.`]; }) }); }
+// A tune that does one thing over and over, with its last note left out.
+function qwsNextNote(rng) { const want = pick(rng, ['s', 'm', 'l']); const n = pick(rng, [2, 3]); const p = qwsRow(rng, n, (r) => r[n - 1] === want && new Set(r).size > 1); const row = p.repeat(6 / n);
+  return qtsaAsk(rng, { story: `This tune does the same ${n === 2 ? 'two' : 'three'} notes over and over.`, prompt: 'What note comes next?', see: qwsShow(qwsTune(`${row.slice(0, 5)}x`)), answer: QWS_SITS[want][0], key: `qws next ${p}`, explain: `The tune goes ${qwsSung(p)}, and then it starts again.`, wrong: ['s', 'm', 'l'].filter((k) => k !== want).map((k) => [QWS_SITS[k][0], QWS_SITS[k][0], 'did not come next the first time around. Look back to the start.']) }); }
+// Names alone, with no picture: which way does the last step go?
+function qwsLastStep(rng) { const right = pick(rng, ['up', 'down', 'stay']); const go = (a, b) => (QWS_HIGH[b] > QWS_HIGH[a] ? 'up' : QWS_HIGH[b] < QWS_HIGH[a] ? 'down' : 'stay'); const r = qwsRow(rng, 3, (x) => go(x[1], x[2]) === right && new Set(x).size > 1); const [who] = pick(rng, QWS_WHO); const [a, b] = [QWS_NOTES[r[1]][0], QWS_NOTES[r[2]][0]]; const A = { up: 'It goes up', down: 'It goes down', stay: 'It stays' };
+  const why = { up: right === 'stay' ? 'needs a last note that is higher, and this one is the same.' : `needs a last note that is higher, and ${b} is not higher than ${a}.`, down: right === 'stay' ? 'needs a last note that is lower, and this one is the same.' : `needs a last note that is lower, and ${b} is not lower than ${a}.`, stay: `needs the same note twice, and ${a} and ${b} are two different notes.` };
+  return qtsaAsk(rng, { story: `${who} sings ${qwsSung(r)}.`, prompt: 'What does the last step do?', answer: A[right], key: `qws step ${r}`, explain: right === 'stay' ? `${qwsCap(a)} comes two times in a row, so the tune stays where it is.` : `${qwsCap(b)} is ${right === 'up' ? 'higher' : 'lower'} than ${a}.`, wrong: Object.keys(A).filter((k) => k !== right).map((k) => [A[k], { up: 'Going up', down: 'Going down', stay: 'Staying' }[k], why[k]]) }); }
+// A tune made to fit a plan. More than one could, and here only one does.
+export const QWS_TUNE_PLANS = [['wants to end on the highest of the three notes', (r) => r[3] === 'l', () => 'ends on a note that is not the highest of the three.'], ['wants to start on the lowest of the three notes', (r) => r[0] === 'm', () => 'starts on a note that is not the lowest of the three.'], ['wants to start and end on the same note', (r) => r[0] === r[3], () => 'starts on one note and ends on another.'], ['wants to use all three notes', (r) => new Set(r).size === 3, () => 'uses only two of the three notes.'], ['wants to use only so and mi', (r) => !r.includes('l'), () => 'has a note above the top line, and so and mi do not go there.']];
+function qwsTunePlan(rng) { const k = randInt(rng, 0, QWS_TUNE_PLANS.length - 1); const [words, fits, miss] = QWS_TUNE_PLANS[k]; const free = (r) => new Set(r).size > 1; const [who] = pick(rng, QWS_WHO); const right = qwsRow(rng, 4, (r) => free(r) && fits(r)); const one = qwsRow(rng, 4, (r) => free(r) && !fits(r)); const two = qwsRow(rng, 4, (r) => free(r) && !fits(r) && r !== one);
+  return qtsaAsk(rng, { story: `${who} makes up a tune, and ${who === 'Ondine' ? 'she' : 'he'} ${words}.`, prompt: 'Which tune fits?', answer: qwsTune(right), key: `qws tuneplan ${k} ${right}`, explain: `It goes ${qwsSung(right)}. Other tunes could fit that plan, too.`, wrong: [one, two].map((r) => [qwsTune(r), 'That tune', miss(r)]) }); }
+
+// A, B and A again. A song's letters are worked out from its parts: the first is A, and each new tune takes the next letter.
+export const QWS_FORMS = { 3: ['ABA', 'AAB', 'ABB', 'ABC'], 4: ['AABA', 'ABAC', 'ABAB', 'AABB', 'ABBA', 'ABAA', 'AABC', 'ABCA'] }; const qwsLetters = (f) => [...f].join(', '); const qwsPlace = (i, n) => (i === n - 1 ? 'last' : QWS_ORD[i]);
+const qwsParts = (rng, f) => { const t = shuffle(rng, Object.keys(QWS_PARTS)); return [...f].map((c) => t['ABC'.indexOf(c)]).join(''); };
+// Why one form is not another, at the first part where they part ways: a new letter where an old tune came back, an old letter where a new tune
+// came, or the wrong old one.
+const qwsFormWhy = (said, real, plan) => { const i = [...said].findIndex((c, k) => c !== real[k]); const old = (f) => f.slice(0, i).includes(f[i]); const at = qwsPlace(i, real.length);
+  if (!old(said)) return plan ? `makes the ${at} part a new one, and an old one comes back there.` : `calls the ${at} part new, but you heard that tune before.`; if (!old(real)) return plan ? `brings an old part back in the ${at} place, and a new one goes there.` : `says the ${at} part is an old tune, but it is new.`; return plan ? `brings the wrong part back in the ${at} place.` : `mixes up which tune comes back in the ${at} part.`; };
+// One row on top and three to try. The right one may be softer or louder than it, which is a sign of nothing.
+function qwsSamePart(rng) { const at = pick(rng, Object.keys(QWS_PARTS)); const tune = rng() < 0.5 ? QWS_PARTS[at] : [1, 2, 3, 4].map(() => randInt(rng, 1, 8)).join(''); const change = (not) => { for (;;) { const i = randInt(rng, 1, 3); const j = randInt(rng, 1, 3); const t = [...tune]; for (const k of [i, j]) t[k] = String(randInt(rng, 1, 8)); const far = t.some((c, k) => Math.abs(Number(c) - Number(tune[k])) >= 3); if (far && !not.includes(t.join(''))) return t.join(''); } }; const one = change([tune]); const two = change([tune, one]); const v = pick(rng, ['b', 'p']); const loud = pick(rng, ['1', '3', '5']); const mix = shuffle(rng, ['1', '3', '5']);
+  const row = (t, l) => qwrC(v, 'f', [...t].join('o') + 'o', l); return qtsaAsk(rng, { story: 'Tap the first row, and then tap the others.', prompt: 'Which row is the same part again?', see: qwrSee(row(tune, loud)), answer: qwrT(row(tune, mix[0])), key: `qws same ${tune}`, explain: mix[0] === loud ? 'All of its dots sit in the same places.' : `It is ${mix[0] > loud ? 'louder' : 'softer'}, and its dots still sit in the same places.`,
+    wrong: [one, two].map((t, i) => { const k = [...t].findIndex((c, n) => c !== tune[n]); return [qwrT(row(t, mix[i + 1])), 'That row', `goes ${t[k] > tune[k] ? 'higher' : 'lower'} on its ${QWS_ORD[k]} note, so it is a new part.`]; }) }); }
+// Listen to a whole song, and find its letters.
+function qwsLettersFit(rng) { const forms = QWS_FORMS[pick(rng, [3, 4, 4])]; const [real, ...off] = shuffle(rng, forms).slice(0, 3); const v = pick(rng, ['b', 'p']); return qtsaAsk(rng, { story: 'Listen to the song, one part at a time.', prompt: 'Which letters fit it?', see: { kind: 'studio', show: `song.${v}.${qwsParts(rng, real)}` }, answer: qwsLetters(real), key: `qws fit ${real}`, explain: `The first tune is A, and the song goes ${qwsLetters(real)}.`, wrong: off.map((f) => [qwsLetters(f), 'That one', qwsFormWhy(f, real, false)]) }); }
+// Three letters are given, and the last is for the child.
+function qwsLastLetter(rng) { const want = pick(rng, ['A', 'B', 'C']); const start = pick(rng, ['AAB', 'ABA', 'ABB']); const f = start + want; const v = pick(rng, ['b', 'p']); const parts = qwsParts(rng, f); const why = { A: 'is for the first tune, and the last part goes another way.', B: `is for the tune in the ${QWS_ORD[start.indexOf('B')]} part, and the last part goes another way.`, C: 'is for a tune you have not heard yet, and you have heard this one before.' };
+  return qtsaAsk(rng, { story: 'Listen to the song, one part at a time.', prompt: 'What letter does the last part get?', see: { kind: 'studio', show: `song.${v}.${parts}.${start}x` }, answer: want, key: `qws last ${start} ${want} ${parts}`, explain: { A: 'The first tune comes back at the end, so it is A again.', B: 'The tune called B comes back at the end, so it is B again.', C: 'The last tune is new, so it gets the next letter.' }[want], wrong: ['A', 'B', 'C'].filter((k) => k !== want).map((k) => [k, `The letter ${k}`, why[k]]) }); }
+// Three parts are one tune, and one is not.
+function qwsNewPart(rng) { const at = randInt(rng, 1, 3); const [a, b] = shuffle(rng, Object.keys(QWS_PARTS)).slice(0, 2); const v = pick(rng, ['b', 'p']); const A = ['', 'The second part', 'The third part', 'The last part']; return qtsaAsk(rng, { story: 'This song has four parts, and all of them are the same but one.', prompt: 'Where is the new part?', see: { kind: 'studio', show: `song.${v}.${[0, 1, 2, 3].map((i) => (i === at ? b : a)).join('')}` }, answer: A[at], key: `qws new ${at} ${a}${b}`, explain: 'Its tune goes another way, and the other three are the first tune again.', wrong: [1, 2, 3].filter((i) => i !== at).map((i) => [A[i], A[i], 'has the same tune as the first part, so it is not new.']) }); }
+// The letters are given, and the child finds the song. All three songs are made of the same tunes.
+function qwsWhichSong(rng) { const forms = QWS_FORMS[pick(rng, [3, 4, 4])]; const [real, ...off] = shuffle(rng, forms).slice(0, 3); const v = pick(rng, ['b', 'p']); const t = shuffle(rng, Object.keys(QWS_PARTS)); const song = (f) => `studio:song.${v}.${[...f].map((c) => t['ABC'.indexOf(c)]).join('')}`; return qtsaAsk(rng, { prompt: `Tap each song. Which one goes ${qwsLetters(real)}?`, answer: song(real), key: `qws song ${real}`, explain: `Its parts go ${qwsLetters(real)}.`, wrong: off.map((f) => [song(f), 'That song', `goes ${qwsLetters(f)}.`]) }); }
+// A song told in words. Which letters would its maker write?
+export const QWS_SONG_PLANS = [['ABA', 'Ondine sings about a frog. Then she sings about the rain. Then the frog part comes back.'], ['ABA', 'Barnabas wants three parts, and he wants to come home to his first one at the end.'], ['ABA', 'The band marches, and then it waltzes, and then the march comes back.'], ['AAB', 'Ondine sings her first part two times in a row, and then something new.'], ['AAB', 'Barnabas drums the thunder part, the thunder part again, and then a quiet part.'], ['AAB', 'The choir sings the train part twice, and then a part about the station.'], ['ABB', 'Ondine sings one part. Then she sings a new one, and she likes it so much that she sings it again.'], ['ABB', 'The song starts with the sun. Then comes the moon part, and the moon part once more.'], ['ABB', 'Barnabas plays a slow part, and then a jumpy part two times.'], ['ABC', 'Ondine wants three parts, and nothing in her song ever comes back.'], ['ABC', 'The song is a trip. First the boat part, then the bus part, then the bike part.'], ['ABC', 'Barnabas plays a cat part, then a dog part, and then a mouse part.'],
+  ['ABAC', 'First comes the frog part, then the rain part, then the frog part again, and then a snow part.'], ['ABAB', 'Two parts take turns. Boat, train, boat, train.'], ['AABA', 'Ondine sings the sun part twice. Then comes the moon part, and then the sun part once more.'], ['AABB', 'The boat part comes twice, and then the bus part comes twice.'], ['ABBA', 'The home part comes first. Then comes the road part, the road part again, and the home part.']];
+function qwsPlanSong(rng) { const n = pick(rng, [3, 3, 4]); const real = pick(rng, n === 3 ? QWS_FORMS[3] : ['ABAC', 'ABAB', 'AABA', 'AABB', 'ABBA']); const r = pick(rng, QWS_SONG_PLANS.filter((x) => x[0] === real)); const off = shuffle(rng, (n === 3 ? QWS_FORMS[3] : ['ABAC', 'ABAB', 'AABA', 'AABB', 'ABBA']).filter((f) => f !== real)).slice(0, 2); return qtsaAsk(rng, { story: r[1], prompt: 'Which letters show that song?', answer: qwsLetters(real), key: `qws plansong ${QWS_SONG_PLANS.indexOf(r)}`, explain: { ABA: 'The first part comes back at the end.', AAB: 'The first part comes twice, and then there is a new one.', ABB: 'The new part comes twice.', ABC: 'Every part is new, so each one gets a new letter.', ABAC: 'The first part comes back once, and then there is one more new part.', ABAB: 'The two parts take turns.', AABA: 'The first part comes twice, goes away, and comes back.', AABB: 'Each part comes twice.', ABBA: 'The song goes out, stays out, and comes home.' }[real], wrong: off.map((f) => [qwsLetters(f), 'That one', qwsFormWhy(f, real, true)]) }); }
 // ---- Business for kindergarten, rebuilt (pass QT, engineer BU): Earning money, What a stand needs, Save, spend and share, and Borrow, lend and
 // make. In plain terms: four lessons about one little juice stand, from the first idea to closing time, each with one new idea: a stand sells
 // what other people want; it pays the cost before it earns a coin; tomorrow's oranges come before tonight's fun; and we can borrow only what
@@ -35124,7 +35376,8 @@ const qtsaHas = (o, k) => Object.prototype.hasOwnProperty.call(o, k); const qtsa
 const qtsaWeigh = (s) => [...s].reduce((n, c) => n + (c === 'B' || c === 'Q' ? 2 : 1), 0); // how heavy one side of a picture looks: a big shape is two small ones
 // One picture's token read into its parts, or null where nothing would be drawn.
 export const qtsaRead = (tok) => { const [kind, ...p] = String(tok).split('.');
-  if (/^(?:clip|duo|keys|size)$/.test(kind)) return qwrRead(kind, p);   // the note player's pictures (pass QW), which a child taps to hear
+  if (kind === 'glyph') return p.length === 1 && qtsaHas(QWS_SIGNS, p[0]) ? { kind, t: p[0] } : null;   // one written sign, large (pass QW, engineer XS)
+  if (/^(?:clip|duo|keys|size|sign|tune|song)$/.test(kind)) return qwrRead(kind, p);   // the note player's pictures (pass QW), which a child taps to hear
   if (qtsaHas(QTSA_LISTS, kind)) return p.length === 1 && qtsaHas(QTSA_LISTS[kind], p[0]) ? { kind, t: p[0] } : null;
   if (kind === 'kid') return p.length === 2 && qtsaHas(QTSA_KIDS, p[0]) && qtsaHas(QTSA_POSES, p[1]) ? { kind, who: p[0], pose: p[1] } : null;
   if (kind === 'look') return p.length === 3 && qtsaHas(QTSA_LOOKS, p[0]) && qtsaHas(QTSA_WEAVE, p[1]) && qtsaHas(QTSA_BADGE, p[2]) ? { kind, t: p[0], weave: p[1], badge: p[2] } : null;
@@ -35142,7 +35395,7 @@ export const qtsaLongShort = (row) => [...row].map((c) => (c === 'l' ? 'long' : 
 const QTSA_SHAPES = { c: 'circle', s: 'square', t: 'triangle', v: 'star', h: 'heart' };
 const qtsaSide = (s) => (s === 'o' ? 'nothing' : /^[BQ]$/.test(s) ? `one big ${s === 'B' ? 'circle' : 'square'}` : `${QTSA_NUM[s.length]} small ${s[0] === 'b' ? 'circle' : 'square'}${s.length > 1 ? 's' : ''}`);
 // One picture said as the lessons say it (describeChoice, and a screen reader). The two sides of a picture and a row of bars are told as they look.
-export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (f.lanes) return qwrName(f); if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
+export const qtsaName = (tok) => { const f = qtsaRead(tok); if (!f) return null; if (f.lanes) return qwrName(f); if (f.kind === 'glyph') return QWS_SIGNS[f.t]; if (qtsaHas(QTSA_LISTS, f.kind)) return QTSA_LISTS[f.kind][f.t];
   return { kid: () => `${QTSA_KIDS[f.who][0]}${QTSA_POSES[f.pose] ? ` ${QTSA_POSES[f.pose]}` : ''}`,
     look: () => { const w = [QTSA_WEAVE[f.weave], QTSA_BADGE[f.badge]].filter(Boolean).join(' and '); return `the ${QTSA_LOOKS[f.t]}${w ? ` with ${w}` : ''}`; },
     heap: () => { const [a, b, c] = [...f.row].map((x) => QTSA_SHAPES[x]); return `a ${a} on top, a ${b} in the middle and a ${c} at the bottom`; }, chips: () => `${QTSA_KIDS[f.who][0]} with ${f.n ? QTSA_NUM[f.n] : 'no'} chip${f.n === 1 ? '' : 's'} left and a hand ${f.up ? 'up' : 'down'}`,
@@ -35153,7 +35406,7 @@ export const qtsaSaid = (c) => { const tok = qtsaOf(c); if (!tok) return null; c
 export const qtsaTokens = (v) => { const s = v && typeof v.show === 'string' ? qtsaOf(`studio:${v.show}`) : null; return s ? s.split('+') : []; };
 // The words a lesson line names each picture by (the scripts test's rule that a line names every picture it shows), one pattern a word.
 const QTSA_HEARD = { act: { sock: 'socks?', shoe: 'shoes?', open: 'door', go: 'walk', lid: 'paint', dip: 'brush', cup: 'cup', fill: 'water', set: 'table', peel: 'peel', bite: 'eat', crack: 'crack', cook: 'cook', paste: 'toothpaste', teeth: 'brush', dig: 'hole', seed: 'seed', climb: 'ladder', slide: 'slide', box: 'box', toy: 'toy' }, spot: { room: 'back of the room|at the back', hook: 'hook' }, mood: { bright: 'yellow', dark: 'gray' }, use: { mug: 'cup', plain: 'cup', card: 'card', quilt: 'quilt', wall: 'wall' }, mark: { rough: 'rough', smooth: 'smooth' }, snd: { littlebell: 'little bell', bigbell: 'big bell', ship: 'ship', baby: 'baby|lullaby' } };
-export const qtsaHeard = (tok) => { const f = qtsaRead(tok); if (f.lanes) return qwrHeard(f); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own];
+export const qtsaHeard = (tok) => { const f = qtsaRead(tok); if (f.lanes) return qwrHeard(f); const own = QTSA_HEARD[f.kind] && QTSA_HEARD[f.kind][f.t]; if (own) return [own]; if (f.kind === 'glyph') return [{ q: 'quarter note', e: 'eighth notes', r: 'quarter rest' }[f.t]];
   if (f.kind === 'kid') return [f.who === 'g' ? 'teacher|grown-up|hands' : QTSA_KIDS[f.who][0]];
   if (f.kind === 'line') return [f.t.replace(/\d$/, '')]; if (f.kind === 'path') return [/^open/.test(f.t) ? 'open|gap|does not close|not come back|still a line' : 'clos|shape']; if (f.kind === 'form') return [{ ball: 'ball', box: 'box', can: 'can', cone: 'cone' }[f.t] || f.t]; if (f.kind === 'edge') return [{ table: 'table', door: 'door', hill: 'hill', peaks: 'mountain', moon: 'moon' }[f.t] || f.t];
   if (f.kind === 'feel') return [{ wall: 'wall', glass: 'glass' }[f.t] || f.t]; if (f.kind === 'warm' || f.kind === 'cool') return [f.kind]; if (qtsaHas(QTSA_LISTS, f.kind)) return [f.t];
@@ -42071,6 +42324,28 @@ Object.assign(GENERATORS, {
   'qwr-loud-or-high': (rng) => qwrLoudOrHigh(rng),
   'qwr-how-loud': (rng) => qwrJobs(rng),
   'qwr-two-jobs': (rng) => qwrTwoJobs(rng),
+  // Reading and making music, grade 1 (pass QW, engineer XS): twenty-one banks, each made beside the written signs, notes and parts (qwsWhichSign and on).
+  'qws-which-sign': (rng) => qwsWhichSign(rng),
+  'qws-heard-row': (rng) => qwsHeardRow(rng),
+  'qws-which-beat': (rng) => qwsWhichBeat(rng),
+  'qws-beats-or-sounds': (rng) => qwsBeatsSounds(rng),
+  'qws-hands-do': (rng) => qwsHandsDo(rng),
+  'qws-fill-beat': (rng) => qwsFillBeat(rng),
+  'qws-make-four': (rng) => qwsMakeFour(rng),
+  'qws-over-and-over': (rng) => qwsOverAndOver(rng),
+  'qws-slip': (rng) => qwsSlip(rng),
+  'qws-fits-plan': (rng) => qwsFitsPlan(rng),
+  'qws-note-name': (rng) => qwsNoteName(rng),
+  'qws-heard-tune': (rng) => qwsHeardTune(rng),
+  'qws-next-note': (rng) => qwsNextNote(rng),
+  'qws-last-step': (rng) => qwsLastStep(rng),
+  'qws-tune-plan': (rng) => qwsTunePlan(rng),
+  'qws-same-part': (rng) => qwsSamePart(rng),
+  'qws-letters-fit': (rng) => qwsLettersFit(rng),
+  'qws-last-letter': (rng) => qwsLastLetter(rng),
+  'qws-new-part': (rng) => qwsNewPart(rng),
+  'qws-which-song': (rng) => qwsWhichSong(rng),
+  'qws-plan-a-song': (rng) => qwsPlanSong(rng),
   // Music, grade 4: note lengths, the staff, tempo and dynamics words.
   'mu4-lengths': (rng) => {
     const Q = [['A quarter note lasts how many beats?', ['one', 'two', 'four'], 'one', 'A quarter note is one beat: four of them fill a measure of four.'], ['Which note lasts longest?', ['a whole note', 'a half note', 'an eighth note'], 'a whole note', 'Whole four beats, half two, quarter one, eighth a half.'],['A whole note lasts four beats. How long is a half note?', ['two beats', 'one beat', 'four beats'], 'two beats', 'Each note is half the one before: whole four, half two, quarter one.'],
@@ -83183,15 +83458,48 @@ export function qwrLane(v, t, notes, loud = '3') {
 }
 const QWR_MARKS = { s: 'star', h: 'heart', m: 'moon' }; const QWR_SIZES = ['', 'little', 'middle-size', 'big']; const QWR_THINGS = { drum: 'd', bell: 'b', bar: 'b' };
 function qwrRead(kind, p) {
+  if (/^(?:sign|tune|song)$/.test(kind)) return qwsRead(kind, p);
   if (kind === 'clip') { const l = (p.length === 2 || p.length === 3) && (p[0] || '').length === 2 ? qwrLane(p[0][0], p[0][1], p[1], p[2]) : null; return l && { kind, lanes: [l] }; }
   if (kind === 'duo') { const ls = p.length === 4 && p[0].length === 2 ? [qwrLane(p[0][0], p[0][1], p[1]), qwrLane(p[2], p[0][1], p[3])] : [null]; return ls.every(Boolean) && p[0][0] !== p[2] ? { kind, lanes: ls } : null; }
   if (kind === 'keys') { const at = p.length === 1 && /^(?:[1-8][shm]){1,3}$/.test(p[0]) ? p[0].match(/../g) : null; if (!at || new Set(at.map((x) => x[0])).size < at.length || new Set(at.map((x) => x[1])).size < at.length) return null; return { kind, at: at.map((x) => ({ key: Number(x[0]), mark: QWR_MARKS[x[1]] })), lanes: [qwrLane('p', 'm', at.map((x) => x[0]).join('o'))] }; }
   if (p.length !== 2 || !Object.prototype.hasOwnProperty.call(QWR_THINGS, p[0]) || !/^[123]{1,3}$/.test(p[1]) || new Set(p[1]).size < p[1].length) return null;
   return { kind: 'size', t: p[0], sizes: [...p[1]].map(Number), lanes: [qwrLane(QWR_THINGS[p[0]], 'm', [...p[1]].map((x) => ({ 1: 8, 2: 4, 3: 1 })[x]).join('o'))] };
 }
+// ---- Written music for the note player (pass QW, engineer XS) ----
+// In plain terms: the rows above show a sound as dots. These three show the same sounds the way music is written down, and play on a tap too:
+//   sign.<voice><speed>.<beats>[.<beats>...]   one sign a beat: q a quarter note, e two eighth notes joined, r a quarter rest, x an empty beat to
+//     fill. A dot between two groups draws a bar line, so sign.dm.qe.qe.qe is one short pattern played three times. Up to eight beats.
+//   tune.<voice><speed>.<notes>[.n]   notes on two lines, the staff's two lowest: m (mi) on the bottom line, s (so) on the top line, l (la) just
+//     above it, x a note to find; .n writes each name under its note. In these songs so is G, mi is E and la is A, as in the key of C.
+//   song.<voice>.<parts>[.<letters>]   a song of one to four parts, each a short tune from QWS_PARTS by its number, with a letter under each if
+//     they are given, x for a letter to find. song.p.1121.AABA
+// And glyph.q, glyph.e and glyph.r are one sign alone, large, for a card or an answer; they make no sound.
+export const QWS_SIGNS = { q: 'a quarter note', e: 'two eighth notes', r: 'a quarter rest' };
+export const QWS_NOTES = { s: ['so', 5], m: ['mi', 3], l: ['la', 6] };
+export const QWS_PARTS = { 1: '1357', 2: '8642', 3: '2772', 4: '7227', 5: '4444', 6: '3838' };   // up, down, a hill, a bowl, flat, a zigzag
+export const QWS_PART_MS = 400;   // a song's beat, a little quicker than allegro, so that four parts fit in eight seconds; a part is four beats and a breath
+const QWS_HEARD = { sign: 'notes?|rests?|beats?|rhythm|signs?|pattern|ostinato|sounds?', tune: 'so|mi|la|notes?|tune', song: 'songs?|parts?|letters?|tune' };
+const QWS_WAY = { 1: 'a tune going up', 2: 'a tune going down', 3: 'a tune that climbs and sinks', 4: 'a tune that sinks and climbs', 5: 'a tune on one note', 6: 'a tune that jumps up and down' };
+// Notes given as [when, how high], made into the lane the player plays; at least 300 thousandths of a second apart, or it is no row.
+function qwsLane(v, t, xs) { if (!xs.length || xs.some((x, i) => i && x[0] - xs[i - 1][0] < 300)) return null; return { v, t, notes: xs.map(([at, note], i) => ({ at, note, loud: 3, ms: Math.min(1200, i + 1 < xs.length ? xs[i + 1][0] - at : 900) })) }; }
+function qwsRead(kind, p) {
+  if (kind === 'song') { const [v, row, letters] = p; if (p.length < 2 || p.length > 3 || !/^[bp]$/.test(v) || !/^[1-6]{1,4}$/.test(row) || (p.length === 3 && (!/^[A-Dx]+$/.test(letters) || letters.length !== row.length))) return null;
+    return { kind, row, letters: letters || null, lanes: [qwsLane(v, 'song', [...row].flatMap((d, i) => [...QWS_PARTS[d]].map((n, k) => [(i * 5 + k) * QWS_PART_MS, Number(n)])))] }; }
+  const [head, ...rest] = p; if (!/^[dbp][smf]$/.test(head || '')) return null; const v = head[0]; const beat = QWR_BEAT_MS[head[1]];
+  if (kind === 'tune') { if (v === 'd' || rest.length < 1 || rest.length > 2 || !/^[smlx]{1,6}$/.test(rest[0]) || (rest.length === 2 && rest[1] !== 'n')) return null;
+    const lane = qwsLane(v, head[1], [...rest[0]].flatMap((c, i) => (c === 'x' ? [] : [[i * beat, QWS_NOTES[c][1]]]))); return lane && { kind, beat, row: rest[0], names: rest.length === 2, lanes: [lane] }; }
+  const row = rest.join(''); if (!rest.length || rest.some((g) => !/^[qerx]{1,8}$/.test(g)) || row.length * beat > 6000) return null; const n = v === 'd' ? 4 : 5;
+  const lane = qwsLane(v, head[1], [...row].flatMap((c, i) => (c === 'q' ? [[i * beat, n]] : c === 'e' ? [[i * beat, n], [(i + 0.5) * beat, n]] : []))); return lane && { kind, beat, row, groups: rest, lanes: [lane] };
+}
+// A written row said in words, for a screen reader: every sign or note in its order, or how each part of a song goes.
+function qwsName(f) {
+  if (f.kind === 'sign') return f.groups.map((g) => [...g].map((c) => QWS_SIGNS[c] || 'an empty beat').join(', ')).join(', a bar line, ');
+  if (f.kind === 'tune') return `on two lines, ${[...f.row].map((c) => (c === 'x' ? 'a note to find' : QWS_NOTES[c][0])).join(', ')}`;
+  return `a song, ${[...f.row].map((d, i) => `${QWS_WAY[d]}${f.letters ? (f.letters[i] === 'x' ? ' with no letter yet' : ` marked ${f.letters[i]}`) : ''}`).join(', then ')}`;
+}
 // A board holds rows of notes alone, or none.
-function qwrAlike(toks) { const on = toks.filter((t) => /^(?:clip|duo|keys|size)\./.test(t)).length; return on === 0 || on === toks.length; }
-export const qwrIs = (show) => /^(?:clip|duo|keys|size)\./.test(String(show || ''));
+function qwrAlike(toks) { const on = toks.filter((t) => /^(?:clip|duo|keys|size|sign|tune|song)\./.test(t)).length; return on === 0 || on === toks.length; }
+export const qwrIs = (show) => /^(?:clip|duo|keys|size|sign|tune|song)\./.test(String(show || ''));
 // A row said in words, for a screen reader: who plays, how the beat goes, how high and how loud.
 function qwrLaneName(l) {
   const N = l.notes; const gaps = N.slice(1).map((x, i) => x.at - N[i].at); const hi = N.map((x) => x.note); const lo = N.map((x) => x.loud);
@@ -83204,10 +83512,11 @@ function qwrLaneName(l) {
 function qwrName(f) {
   const and = (xs) => (xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
   if (f.kind === 'keys') return `piano keys, ${and([...f.at].sort((a, b) => a.key - b.key).map((x) => `a ${x.mark}`))} from left to right`;
+  if (/^(?:sign|tune|song)$/.test(f.kind)) return qwsName(f);
   if (f.kind === 'size') return and(f.sizes.map((x) => `a ${f.t === 'bar' ? ['', 'short', 'middle-size', 'long'][x] : QWR_SIZES[x]} ${f.t}`));
   return f.lanes.map(qwrLaneName).join(', and with it ');
 }
-const qwrHeard = (f) => (f.kind === 'keys' ? ['keys?'] : f.kind === 'size' ? [`${f.t}s?`] : ['beats?|rhythm|notes?|tune|songs?|music|drums?|bell|piano']);
+const qwrHeard = (f) => (qtsaHas(QWS_HEARD, f.kind) ? [QWS_HEARD[f.kind]] : f.kind === 'keys' ? ['keys?'] : f.kind === 'size' ? [`${f.t}s?`] : ['beats?|rhythm|notes?|tune|songs?|music|drums?|bell|piano']);
 // One note made from numbers. A piano string holds a note and its even steps above it, each fading sooner; a bell bar's upper rings stand at 2.76
 // and 5.4 times its note and are gone at once; a drum's skin has four wobbles that die away in a tenth of a second, and a tap at its start.
 const QWR_TONES = {};

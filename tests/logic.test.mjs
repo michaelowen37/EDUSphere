@@ -46559,7 +46559,7 @@ for (const cfg of [
   const kinds = lines.filter((l) => /[.](?=.)/.test(l.show) && !L.qtsaOf(`studio:${l.show}`)).map((l) => `${l.id} ${l.i}`); ok('qwrt: every line\'s row can be played', kinds.length === 0 && lines.length === 63, `${kinds.join(' ')} ${lines.length}`);
   // 6. The screen: a tap plays the row, in a card and in an answer, the voice stops first, and a newer sound or word ends it.
   const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const fn = (s) => s.slice(s.indexOf('function playClip('), s.indexOf('const QWRUI = '));
-  const wired = (s) => /hushSpeech\(\); const token = \+\+soundToken;/.test(fn(s)) && /if \(token !== soundToken\) \{ stop\(\); return; \}/.test(fn(s)) && /onClick=\{\(\) => \{ if \(\/\^studio:clip\\\.\/\.test\(c\)\) playClip\(c\.slice\(7\)\);/.test(s) && /onClick=\{\(e\) => \{ e\.stopPropagation\(\); playClip\(tok\); \}\}/.test(s) && (s.match(/playClip\(/g) || []).length === 3;
+  const wired = (s) => /hushSpeech\(\); const token = \+\+soundToken;/.test(fn(s)) && /if \(token !== soundToken\) \{ stop\(\); return; \}/.test(fn(s)) && /onClick=\{\(\) => \{ if \(QWR_TILE\.test\(c\)\) playClip\(c\.slice\(7\)\);/.test(s) && s.includes('const QWR_TILE = /^studio:(?:clip|sign|tune|song)\\./;') && /onClick=\{\(e\) => \{ e\.stopPropagation\(\); playClip\(tok\); \}\}/.test(s) && (s.match(/playClip\(/g) || []).length === 3;
   ok('qwrt: a row plays only when it is tapped, and never over the voice (pass QW; a player that does not hush the voice, and a second caller, planted)', wired(ui) && !wired(ui.replace('hushSpeech(); const token = ++soundToken;', 'const token = ++soundToken;')) && !wired(`${ui}\nplayClip('x')`));
 })(); }
 // END qwrt

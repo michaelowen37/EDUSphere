@@ -45926,7 +45926,7 @@ for (const cfg of [
   const KEY = {
     'qwm-com-next': [[/walk away|farther away|ran to it|plains are empty/, 'Follow the herd'], [/rolled up|come off the horse|lie on the ground|baby is cold/, 'Put up the tipi'], [/close by|chewing|herd stays|lie down in the grass/, 'Stay in this camp']],
     'qwm-com-horse': [[/leave|leaves some|must be short|nothing to ride|all on foot|morning to night|carries him|dogs pull all/, 'Before'], [/heaviest|easy to pull|sits up high|riders keep up|nobody is tired|holds on tight|nothing to pull anymore/, 'After']],
-    'qwm-com-nomad': [[/drive home|years and years|they are home again|back into the house|own house|sleeps in his house/, 'No'], [/many times a year|round tent goes|home rides|pack up and go again|on a sled|ten places/, 'Yes']],
+    'qwm-com-nomad': [[/drives home|years and years|heads home|back into the house|front door|sleeps in his house/, 'No'], [/many times a year|round tent goes|carries their house|move on again|on a sled|ten places/, 'Yes']],
     'qwm-com-bison': [[/hungry|eat\b|Supper/, 'civic:plains.meat'], [/sharp point|hard/, 'civic:plains.bone'], [/cover|bends|cold/, 'civic:plains.hide']],
     'qwm-com-land': [[/waves|boats|blue water/, 'civic:plains.shore'], [/cut logs|shady|trunks|nuts/, 'civic:plains.forest'], [/herd|rider|grass|hardly any wood/, 'civic:plains.land']],
     'qwm-com-facts': [[/two long poles/, 'They held the load'], [/not fair/, 'They had to leave their land'], [/move so often/, 'The bison moved'], [/nomadic mean/, 'Moving from place to place'], [/a tipi/, 'A tall tent of poles and hide'], [/the plains\?/, 'Wide, flat land with grass'], [/call bison/, 'Buffalo'], [/people now/, 'They live and work today']],

@@ -34,14 +34,15 @@ import { stepsOfScript, stepNamed, statusOf, keptNotes, parseTimes } from './che
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-// The browser steps that run alone, after the lanes, each by its test file, with the reason: each reads a real clock and fails when a
+// The browser steps that run alone, after the lanes, each by its test file (and its part, where one part of a test alone holds real time to a
+// limit: since pass QW the question screens' other two parts run in the lanes), with the reason: each reads a real clock and fails when a
 // thing comes too late, so a neighbor that slows the page could fail a passing step. The other browser steps read a clock only to say a
 // thing did not come too early, or allow many seconds for it.
 export const ALONE = {
   'tests/e2e/click-through.mjs': "a hold still up 1.6 seconds after a tap, a chip's timing (failed beside another pass's agents in pass OJ) and no task of a second or more",
   'tests/e2e/drag.mjs': "a wrong step's wobble, read frame by frame for one second",
   'tests/e2e/play-and-read.mjs': "a clock bar's first 2.2 seconds, at least 40 frames of them, and play clocks that run while it reads",
-  'tests/e2e/question-screens.mjs': "a say-along's pauses, each within 450 ms of its length, and a page closed in the rest between two sentences",
+  'tests/e2e/question-screens.mjs --part clock': "a say-along's pauses, each within 450 ms of its length, and a page closed in the rest between two sentences",
   'tests/e2e/quick-look.mjs': "a cover that lifts for two seconds and is back before four",
 };
 
@@ -271,9 +272,11 @@ async function selftest() {
   ok(`every one of check.sh's ${steps.length} steps has one place: the rules test beside ${plan.head.length} in order, ${plan.lanes.length} in lanes and ${plan.alone.length} alone, each step the list names among them`, all.length === steps.length && new Set(all.map((s) => s.name)).size === steps.length && plan.beside.length === 1 && plan.alone.length === Object.keys(ALONE).length && steps.every((s) => s.body.startsWith('step "') && /\}$/.test(s.body)), { all: all.length, steps: steps.length });
   // The names each step's text and its test file give to files outside a folder of the step's own: under /tmp, or in tests/e2e/out/.
   const written = (list, src) => { const by = new Map(); for (const s of list) { const files = [...s.body.matchAll(/\b((?:tests|tools)\/[\w/.-]+\.mjs)\b/g)].map((m) => m[1]).filter((f) => !f.endsWith('make-page.mjs')); const code = [s.body, ...files.map(src)].join('\n').split('\n').filter((l) => !/^\s*(?:\/\/|#)/.test(l)).join('\n');
-    for (const n of new Set([...code.matchAll(/(\/tmp\/[\w.-]+|\bout\/[\w-]+(?:\.\w+)?|\.listen\([1-9]\d*)/g)].map((m) => m[1]))) by.set(n, [...(by.get(n) || []), s.name]); } return [...by].filter(([, who]) => who.length > 1).map(([n, who]) => `${n}: ${who.join(' and ')}`); };
+    for (const n of new Set([...code.matchAll(/(\/tmp\/[\w.-]+|\.\/[\w-]+\.\w+', outDir|\bout\/[\w-]+(?:\.\w+)?|\.listen\([1-9]\d*)/g)].map((m) => m[1]))) by.set(n, [...(by.get(n) || []), s.name]); } return [...by].filter(([, who]) => who.length > 1).map(([n, who]) => `${n}: ${who.join(' and ')}`); };
   const src = (f) => readFileSync(join(ROOT, f), 'utf8'); const besides = [...plan.beside, ...plan.lanes, ...plan.alone]; const shared = written(besides, src); const planted = written(besides, (f) => (f === 'tests/e2e/game-intro.mjs' ? src(f).replace('./out/page-phone-intro.html', './out/page-phone.html') : src(f)));
-  ok('no two of the steps that run in lanes or beside them write a file of one name under /tmp or in tests/e2e/out, or listen on one fixed port (the welcomes and the layout sweep once shared page-phone.html: put back, planted, caught)', shared.length === 0 && planted.length === 1 && planted[0].startsWith('out/page-phone.html'), { shared, planted });
+  // Since pass QW two parts of one test run side by side too, so a file it writes carries its part's name.
+  const partPlant = written(besides, (f) => (f === 'tests/e2e/diagram-words.mjs' ? src(f).replace("`./diagram-pictures-${THEMES.join('-')}.jsx`, outDir", "'./diagram-pictures.jsx', outDir") : src(f)));
+  ok('no two of the steps that run in lanes or beside them write a file of one name under /tmp or in tests/e2e/out, or listen on one fixed port (the welcomes and the layout sweep once shared page-phone.html: put back, planted, caught; and the two themes of the drawn pictures\' words one copy of the built file, planted, caught)', shared.length === 0 && planted.length === 1 && planted[0].startsWith('out/page-phone.html') && partPlant.length === 1 && partPlant[0].startsWith('./diagram-pictures.jsx'), { shared, planted, partPlant });
   console.log(`${pass} passed, ${fail} failed`); process.exitCode = fail ? 1 : 0;
 }
 

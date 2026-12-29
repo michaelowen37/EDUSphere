@@ -12093,7 +12093,7 @@ function PREK3_MODULES() { return [
     skill: 'Counting',
     order: 71,
     requires: ['one-and-two', 'more-or-fewer'],
-    requiresWhy: { 'one-and-two': 'Zero and five goes on from the numbers 1 and 2, which One and two shows.', 'more-or-fewer': 'It counts groups up to five, which More and fewer teaches.' },
+    requiresWhy: 'Zero and Five goes on from the numbers 1 and 2, which One and two shows, and it counts groups up to five, which More and fewer teaches.',
     title: 'Zero and Five',
     tagline: 'Numbers you can spot',
     lesson: {
@@ -12111,7 +12111,7 @@ function PREK3_MODULES() { return [
         { say: 'Does this shirt say zero? Yes, because that number is round like an egg.', show: { kind: 'twin', show: 'sign.shirt.0' } },
         { say: 'Does this door say four? No, this door says two, and two has a curvy neck like a swan.', show: { kind: 'twin', show: 'sign.door.2' } },
         { say: 'This kite says four, and this bus says four too, so they have the same number.', show: { kind: 'twin', show: 'sign.kite.4+sign.bus.4' } },
-        { say: 'Look at this number, which is one. Which plate has that many strawberries? The plate with one strawberry, all by itself!', show: { kind: 'pair', a: { kind: 'letters', text: '1' }, b: { kind: 'twin', show: 'plate.berry.1' } } },
+        { say: 'Look at the number on this door, which is one. Which plate has that many strawberries? The plate with one strawberry, all by itself!', show: { kind: 'twin', show: 'sign.door.1+plate.berry.1' } },
         { say: 'Now you try, with a grown-up right beside you. Find a number on a door, a shirt or a book, and say its name.', show: null },
         { say: '0 says none, and 5 says five. Now you can spot them both!', show: { kind: 'letters', text: '0 5' } },
       ],
@@ -19450,7 +19450,7 @@ function PREK_MODULES() { return [
     skill: 'Counting',
     order: 82,
     requires: ['more-and-fewer-5', 'show-ten'],
-    requiresWhy: { 'more-and-fewer-5': 'The same number goes on from More and fewer, which lines two groups up one with one.', 'show-ten': 'Its rows have up to ten things, which Show it to ten counts.' },
+    requiresWhy: 'The Same Number goes on from More and fewer, which lines two groups up one with one, and its rows have up to ten things, which Show it to ten counts.',
     title: 'The Same Number',
     tagline: 'Match them one to one',
     lesson: {
@@ -81127,8 +81127,8 @@ Object.assign(GENERATORS, {
     return qxfAsk(rng, { k: `plate ${n}`, prompt: `How many ${QXF_FOOD[f][1]} are on the plate?`, answer: String(n), visual: qxfTwin(`plate.${f}.${n}`), explain: n === 0 ? `There are no ${QXF_FOOD[f][1]} on the plate. 0 says none.` : `Count them, ${qxfRun(n)}. This is how we write ${qxfN(n)}.`,
       wrong: [[String(m), capFirst(qxfN(m)), n === 0 ? 'is too many, because the plate is empty.' : m === 0 ? `means none, and there ${qxfIsAre(n)} ${n === 1 ? 'one' : 'some'} on the plate.` : m > n ? 'is too many. Touch each one as you count.' : 'is not enough. Touch each one as you count.']] }); },
   // A number shown and never said, and the plate that has that many.
-  'qxf-num-which': (rng) => { const f = pick(rng, Object.keys(QXF_FOOD)); const n = qxfNum(rng); const m = qxfNot(rng, n);
-    return qxfAsk(rng, { k: `which ${n}`, prompt: `Look at this number. Which plate has that many ${QXF_FOOD[f][1]}?`, answer: qxfT(`plate.${f}.${n}`), visual: { kind: 'letters', text: String(n) }, explain: n === 0 ? `This number is zero. Zero means none, so it goes with the empty plate.` : `This number is ${qxfN(n)}. That plate has ${qxfHow(n, f)}.`,
+  'qxf-num-which': (rng) => { const f = pick(rng, Object.keys(QXF_FOOD)); const n = qxfNum(rng); const m = qxfNot(rng, n); const t = pick(rng, Object.keys(QXF_SIGN));
+    return qxfAsk(rng, { k: `which ${n}`, prompt: `Look at the number on this ${t}. Which plate has that many ${QXF_FOOD[f][1]}?`, answer: qxfT(`plate.${f}.${n}`), visual: qxfTwin(`sign.${t}.${n}`), explain: n === 0 ? `This number is zero. Zero means none, so it goes with the empty plate.` : `This number is ${qxfN(n)}. That plate has ${qxfHow(n, f)}.`,
       wrong: [[qxfT(`plate.${f}.${m}`), `A plate with ${qxfHow(m, f)}`, `has ${m > n ? 'more' : 'fewer'} than the number says.`]] }); },
   // A number heard, and the thing that wears it.
   'qxf-num-find': (rng) => { const t = pick(rng, Object.keys(QXF_SIGN)); const n = qxfNum(rng); const m = qxfNot(rng, n);

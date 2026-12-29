@@ -5276,7 +5276,7 @@ export const CURRICULUM = [
   // Grade 1 technology (pass QX, group N): the grade's own chapter, §126.2, row by row. Five lessons are new, in tech-1; six codes whose words
   // are kindergarten's, or nearly so, are taught by kindergarten's own lessons, which cite both grades' codes.
   {
-    grade: '1', subject: 'Technology', status: 'planned',
+    grade: '1', subject: 'Technology', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Technology Applications, Grade 1 (§126.2, Adopted 2022, in force from 2024-2025); CSTA K-12 Computer Science Standards, 2017 edition, Level 1A (grades K to 2), the national framework, shown in the Common Core column.',
     standards: [
       { framework: 'TEKS', code: '126.2(c)(1)(A)', text: 'Identify and discuss a problem or task and break down (decompose) the solution into sequential steps.', moduleIds: ['steps-that-come-back'] },

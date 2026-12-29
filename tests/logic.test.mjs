@@ -47418,7 +47418,7 @@ for (const cfg of [
   ok('qxnt: grade 1 technology has its five lessons, each with five kinds of question, and every lesson its plan names cites its code', C.grade === '1' && C.subject === 'Technology' && C.modules.map((m) => m.id).join() === ids.join() && C.modules.every((m) => m.generators.length === 5) && Object.entries(HELD).every(([id, c]) => cites(id, c)) && !cites('keys-and-saving', '126.2(c)(4)'));
   // The jobs, worked by hand: the part that comes back, the step before it and the step after it. A row is read letter by letter.
   const JOB = { pcs: ['l', 'b'], hew: ['g', 'k'], vm: ['r', 'x'] }; const letters = (t) => String(t).split('.')[1]; const shown = (q) => (q.visual || {}).show || '';
-  const rowOf = (q) => letters(shown(q)); const bodyOf = (row) => Object.keys(JOB).find((b) => row.includes(b + b)); const count = (row, x) => row.split(x).length - 1;
+  const rowOf = (q) => letters(shown(q)); const bodyOf = (row) => (row.match(/^.?(.{2,3}?)\1+.?$/) || [])[1]; const count = (row, x) => row.split(x).length - 1;
   const partOk = (q) => letters(q.answer) === bodyOf(rowOf(q)) && q.choices.filter((c) => c !== q.answer).every((c) => letters(c) !== bodyOf(rowOf(q)));
   const onceOk = (q) => count(rowOf(q), letters(q.answer)) === 1 && q.choices.filter((c) => c !== q.answer).every((c) => count(rowOf(q), letters(c)) > 1);
   const bad1 = [...every('qxn-steps-part', partOk), ...every('qxn-steps-once', onceOk)]; const P1 = deal('qxn-steps-part')[0]; const O1 = deal('qxn-steps-once')[0];
@@ -47432,7 +47432,7 @@ for (const cfg of [
   // How many times the loop must go is read from the story's own number, and set beside the dots its card shows.
   const need = (q) => WORD[(q.story.toLowerCase().match(/\b(two|three|four|five|six)\b/) || [])[1]]; const DO = { 'Do it one more time': 1, 'Do it one time fewer': -1, 'Nothing, it is right': 0 };
   const fixOk = (q) => Number(shown(q).split('.')[2]) + DO[q.answer] === need(q);
-  const orderOk = (q) => { const [a, l, z] = q.answer.split(',').map((x) => x.trim()); const [, body, n] = l.split('.'); const [first, last] = JOB[body] || []; return letters(a) === first && letters(z) === last && Number(n) === need(q); };
+  const orderOk = (q) => { const [a, l, z] = q.answer.split(' | '); const [, body, n] = l.split('.'); const [first, last] = JOB[body] || []; return letters(a) === first && letters(z) === last && Number(n) === need(q); };
   const bad3 = [...every('qxn-steps-fix', fixOk), ...every('qxn-steps-make', orderOk)]; const F1 = deal('qxn-steps-fix').find((q) => DO[q.answer] === 0);
   ok('qxnt: a loop is mended to the number its story needs, and a built row starts, loops and ends as its job does (a right loop called short caught)', bad3.length === 0 && !fixOk({ ...F1, answer: 'Do it one more time' }), bad3.slice(0, 3).join(' | '));
   // A town: which picture is the old day and which the new, what each new thing is for, and who each helps.

@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 40559 clips, 4,566,801 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 608 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 42140 clips, 4,694,789 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 608 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 36000 | 3,550,748 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 37581 | 3,678,736 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 36253 | 3,582,448 |
+| Pre-K to grade 2 | 37834 | 3,710,436 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -104,12 +104,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 1057 |
 | story | 7417 |
-| lesson line | 30491 |
+| lesson line | 32065 |
 | long story title | 120 |
 | long story | 1044 |
 | next long story title | 4 |
 | next long story | 41 |
-| game welcome | 346 |
+| game welcome | 353 |
 | game welcome (keyboard) | 8 |
 | speech sound | 29 |
 | sound effect | 2 |

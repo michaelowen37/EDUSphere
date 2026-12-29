@@ -6280,7 +6280,7 @@ function LETTER_MODULES() { return [
   // the child taps the speaker on the page. The pictures never tell what the words tell, so the words are what is read. The app cannot hear the reading.
   {
     id: 'my-first-book',
-    order: 36,
+    order: 38,
     title: 'I Can Read This',
     tagline: 'Your very first book',
     requires: ['words-by-sight', 'which-way-we-read'],
@@ -6315,7 +6315,7 @@ function LETTER_MODULES() { return [
   },
   {
     id: 'my-second-book',
-    order: 37,
+    order: 39,
     title: 'The Hen and the Bug',
     tagline: 'A book where something goes wrong',
     requires: ['my-first-book', 'trouble-and-fix-k'],

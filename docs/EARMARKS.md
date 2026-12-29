@@ -679,7 +679,7 @@ A6, by course and module (First Sounds and Letters' eleven were planned around t
 - Kindergarten, civics-k: S3679, S3681 (people-who-shaped-us).
 - Kindergarten, health-k: P69 (safe-play-and-my-address).
 - Grade 1, reading-1: S335, S336, S1640, S1641 (read-the-word); S339, S1643, S1645 (sh-ch-th); S342, S1646, S1647 (silent-e); S344, S345, S346, S1649 (read-the-sentence). The four handwriting stories (tracing-more-small-letters and trace-small-letters-3, -4 and -5) were told anew in pass QV (writer WY) and planned around people and things, with what is written turned away or under a hand, so their eighteen rows left this list.
-- Grade 1, numbers-1: S332, S333, S1638, S1639 (writing-numbers); S3844, S3845, S3846 (open-number-lines); S3850, S3851 (the-equal-sign); S3854, S3856 (number-sentences-and-stories).
+- Grade 1, numbers-1: S3844, S3845, S3846 (open-number-lines); S3850, S3851 (the-equal-sign); S3854, S3856 (number-sentences-and-stories).
 - Grade 1, shapes-1: S3826, P85, P86 (hours-and-half-hours).
 - Grade 1, civics-1: S1685 (signs-around-town).
 - Grade 2, reading-2: S401, S402, S1714 (vowel-teams); S404, S405, S1716 (two-syllable-words); S407 (reading-for-meaning); S410, S411, S412, S1721 (word-meaning-from-context).

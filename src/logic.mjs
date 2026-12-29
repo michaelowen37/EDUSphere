@@ -21960,7 +21960,7 @@ function COUNTING_MODULES() { return [
       keyIdea: 'Write the digit for the ten first, and then the digit for the ones.',
       example: { kind: 'trace', text: '14', caption: 'A 1 for the ten, and then a 4. That is 14.' },
       script: [
-        { say: 'You can write zero to nine, and each one is one digit. Bigger numbers need two digits, side by side. The first one is for the ten.', show: { kind: 'letters', text: '14' } },
+        { say: 'You can write zero to nine, and each one is just one digit. Look at 14. It needs two digits, side by side, and the first one is for the ten.', show: { kind: 'letters', text: '14' } },
         { say: 'Ten is one ten and no more. Write a 1, and then a 0. That is 10.', show: { kind: 'trace', text: '10' } },
         { say: 'Eleven is one ten and one more. Write a 1, and then another 1. That is 11.', show: { kind: 'trace', text: '11' } },
         { say: 'Twelve is one ten and two more. Write a 1, and then a 2. That is 12.', show: { kind: 'trace', text: '12' } },
@@ -21975,7 +21975,7 @@ function COUNTING_MODULES() { return [
         { say: 'Twenty is two tens and no more, so it starts with a 2. Write a 2, and then a 0. That is 20.', show: { kind: 'trace', text: '20' } },
         { say: 'Which one is seventeen, written the right way? This one, with the 1 first. Turned around, it says seventy-one.', show: { kind: 'pair', a: { kind: 'letters', text: '17' }, b: { kind: 'letters', text: '71' } } },
         { say: 'Do not write a ten and then a seven. That has three digits, and seventeen has just two.', show: { kind: 'pair', a: { kind: 'letters', text: '17' }, b: { kind: 'letters', text: '107' } } },
-        { say: 'One number is missing here. Which number goes in the gap? After thirteen comes fourteen, so write 14.', show: { kind: 'letters', text: '13  ?  15' } },
+        { say: 'These numbers are in order, 13, then a question mark, then 15. Which number goes where the question mark is? Fourteen comes after thirteen, so write 14.', show: { kind: 'letters', text: '13  ?  15' } },
         { say: 'Now you try, with a grown-up. Your grown-up says a number from ten to twenty, and you write it with your finger in the air. Say what each digit is for.', show: { kind: 'trace', text: '12' } },
       ],
     },
@@ -22200,7 +22200,7 @@ function COUNTING_MODULES() { return [
         { say: 'Which picture has the cube behind the toy box? The top one, where part of the cube is hidden. In the bottom one, the cube is next to the toy box.', show: { kind: 'pair', stack: true, a: { kind: 'room', show: 'x-x.chest-x.block1b' }, b: { kind: 'room', show: 'x-x.chest-x.block1n' } } },
         { say: 'Here are two chairs. I am above a chair. Which shape am I? You cannot tell yet, because the circle and the square are both above a chair!', show: { kind: 'room', show: 'clock-window-flag.chair-chair-table.x' } },
         { say: 'So I will tell you more. I am above a chair, and I am next to the square. Which shape am I? The circle!', show: { kind: 'room', show: 'clock-window-flag.chair-chair-table.x' } },
-        { say: 'Now you try, with a grown-up. Find a circle near you. Say what it is above, or what it is next to, and see if your grown-up can find it.', show: { kind: 'room', show: 'clock-window-frame.table-chair-bed.ball3f' } },
+        { say: 'Now you try, with a grown-up. Find a circle near you. Say what it is above, or what it is next to, and see if your grown-up can find it.', show: { kind: 'room', show: 'clock-window-frame.table-chair-bed.x' } },
       ],
     },
     sources: ['Aligned with Common Core K.G.A.1 in part (describe objects in the environment using names of shapes, and describe the relative positions of these objects using terms such as above, below, beside, in front of, behind, and next to; this lesson teaches finding a shape in a thing, all six place words and two of them at once, and leaves out the child describing them out loud in words of their own, which the app cannot hear). Texas asks for the shape names in Shapes and Solid shapes and has no kindergarten math expectation for the place words.'],
@@ -22224,7 +22224,7 @@ function COUNTING_MODULES() { return [
       script: [
         { say: 'Shapes can join to make a new shape. Here are two squares. Slide the two pieces together, side to side.', show: { kind: 'blox', show: 'g.rectsq2.0' } },
         { say: 'What shape do they make? A long rectangle! It has two long sides and two short sides.', show: { kind: 'blox', show: 'j.rectsq2.0' } },
-        { say: 'Do their full sides touch? Yes! One whole side lies along the other whole side, and nothing sticks out.', show: { kind: 'blox', show: 'j.rectsq2.0' } },
+        { say: 'Do their full sides touch? Yes! One whole side of this square lies along a whole side of the other square, and nothing sticks out.', show: { kind: 'blox', show: 'j.rectsq2.0' } },
         { say: 'Do full sides touch here? No! One square slid out of line, so part of it sticks out. This is not a rectangle.', show: { kind: 'blox', show: 'h.rectsq2.0' } },
         { say: 'Here are two triangles. Slide them together along their longest sides. What shape do they make? A long rectangle!', show: { kind: 'blox', show: 'g.recttri2.0+s.recttri2' } },
         { say: 'These two triangles are not so long. They make a square.', show: { kind: 'blox', show: 'g.sqtri2.0+s.sqtri2' } },
@@ -22398,15 +22398,15 @@ function COUNTING_MODULES() { return [
       keyIdea: 'Small sums can stay in your head. If you are not sure yet, you can still count.',
       example: { kind: 'parts', a: 2, b: 2, caption: 'Two and two make four.' },
       script: [
-        { say: 'You can count to find out how many. But some small sums you can just know, the way you know your own name!', show: { kind: 'parts', a: 2, b: 1 } },
+        { say: 'How many dots are two and one? You can count and find three. But some small sums you can just know, the way you know your own name!', show: { kind: 'parts', a: 2, b: 1 } },
         { say: 'Look at two green dots and one yellow dot. See the two, and see the one. Two and one make three.', show: { kind: 'parts', a: 2, b: 1 } },
         { say: 'Now the dots hide under a cover. Tap the eye, and take a quick look.', show: { kind: 'glance', show: { kind: 'parts', a: 2, b: 2 } } },
         { say: 'How many dots in all? You saw two and two, so there are four!', show: { kind: 'parts', a: 2, b: 2 } },
         { say: 'Turn it around, and it is the same number. Three and one make four, and one and three make four too.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 1 }, b: { kind: 'parts', a: 1, b: 3 } } },
-        { say: 'Plus one is the next number you say. What is four plus one? Five!', show: { kind: 'letters', text: '4 + 1 = 5' } },
-        { say: 'Minus one is the number just before. What is four minus one? Three!', show: { kind: 'letters', text: '4 − 1 = 3' } },
-        { say: 'Zero changes nothing. What is three plus zero? Three, because no more came.', show: { kind: 'letters', text: '3 + 0 = 3' } },
-        { say: 'And what is three minus zero? Still three, because none went away.', show: { kind: 'letters', text: '3 − 0 = 3' } },
+        { say: 'Plus one is the next number you say. What is four plus one? Five! Four plus one equals five.', show: { kind: 'letters', text: '4 + 1 = 5' } },
+        { say: 'Minus one is the number just before. What is four minus one? Three! Four minus one equals three.', show: { kind: 'letters', text: '4 − 1 = 3' } },
+        { say: 'Zero changes nothing. Three plus zero equals three, because no more came.', show: { kind: 'letters', text: '3 + 0 = 3' } },
+        { say: 'And three minus zero equals three, because none went away.', show: { kind: 'letters', text: '3 − 0 = 3' } },
         { say: 'A whole hand has five fingers. This hand has three fingers up. How many more fingers make five? Two!', show: { kind: 'fingers', count: 3 } },
         { say: 'Here is one dot. How many more make three? Two, because one and two make three.', show: { kind: 'dots', count: 1 } },
         { say: 'One fact can help you with another. Two and three make five.', show: { kind: 'parts', a: 2, b: 3 } },
@@ -78494,7 +78494,7 @@ const QXH_LOOK = { square: 'has four sides all the same length', rectangle: 'has
 // The pieces that can never make a shape, tried by hand on each: straight pieces make no circle, round ones no straight shape, and two or three squares in a
 // row or in a bend make no square and no triangle. Two rectangles are never set beside a long rectangle, since end to end they make a longer one.
 const QXH_MAKES = { square: { right: ['sqtri2', 'sqrect2', 'sqsq4', 'sqtri4'], wrong: ['rectsq2', 'rectsq3', 'circhalf2'] }, rectangle: { right: ['rectsq2', 'rectsq3'], wrong: ['sqtri2', 'circhalf2', 'circquarter4'] }, triangle: { right: ['cornertri2', 'bigtri4'], wrong: ['rectsq2', 'sqrect2', 'circhalf2', 'sqsq4'] }, circle: { right: ['circhalf2', 'circquarter4'], wrong: ['sqtri2', 'rectsq2', 'sqrect2', 'bigtri4'] } };
-const QXH_LEFT = { rectsqtri: ['circle', 'rectangle', 'half'], rectrectsq: ['circle', 'corner', 'half'], sqrectsq: ['circle', 'corner', 'half'], circhalfq2: ['square', 'corner', 'rectangle', 'square'] };
+const QXH_LEFT = { rectsqtri: ['rectangle', 'rectangle', 'rectangle', 'circle'], rectrectsq: ['corner', 'corner', 'circle'], sqrectsq: ['corner', 'corner', 'half'], circhalfq2: ['square', 'corner', 'rectangle', 'square'] };
 const QXH_IN = { rectsqtri: ['square', 'corner'], rectrectsq: ['rectangle', 'square'], sqrectsq: ['rectangle', 'square'], circhalfq2: ['half', 'quarter'] };
 const QXH_MANY = { 2: ['rectsq2', 'sqtri2', 'sqrect2', 'recttri2', 'cornertri2', 'circhalf2'], 3: ['rectsq3', 'rectsqtri', 'sqrectsq'], 4: ['sqsq4', 'sqtri4', 'bigtri4', 'circquarter4'] };
 const qxhPieces = (f) => { const [k] = QVE9_FIGS[f][1][0]; return /circle/.test(k) ? 'round pieces' : qve9Many(2, k).slice(4); };
@@ -78519,27 +78519,30 @@ Object.assign(GENERATORS, {
 
 // Know it without counting. Every pair of small groups that make five or fewer.
 const QXH_PAIRS = oe1Range(1, 4).flatMap((a) => oe1Range(1, 5 - a).map((b) => [a, b]));
+// One pair, its answer dealt evenly, so no number is right more often than the others: by the whole, or by the second part.
+const qxhDeal = (rng, of, pairs = QXH_PAIRS) => { const all = [...new Set(pairs.map(of))]; const want = pick(rng, all); return pick(rng, pairs.filter((p) => of(p) === want)); };
+const qxhWhole = ([a, b]) => a + b; const qxhPart = ([, b]) => b;
 const qxhFact = (a, b) => [`five ${Math.min(a, b)} and ${Math.max(a, b)}`];
 const qxhNum = (n) => (n === 0 ? 'zero' : oe1Word(n)); const qxhCap = (n) => capFirst(qxhNum(n));
 const QXH_CHECK = () => 'is not it. Try it with your fingers.';
 Object.assign(GENERATORS, {
   // Two little groups under a cover: how many in all?
-  'qxhc-look': (rng) => { const [a, b] = pick(rng, QXH_PAIRS); const n = a + b;
+  'qxhc-look': (rng) => { const [a, b] = qxhDeal(rng, qxhWhole); const n = a + b;
     return qq4Ask(rng, { story: 'Tap the eye and take a quick look.', prompt: 'How many dots in all?', visual: { kind: 'glance', show: { kind: 'parts', a, b } }, answer: String(n), others: qq4Near(rng, n, 1, 6).map(String), about: qxhFact(a, b), explain: `${qxhCap(n)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, spare: QXH_CHECK,
       note: (c) => { const w = Number(c); return { name: qxhCap(w), why: w === a || w === b ? `is only one color. There were green dots and yellow dots.` : w < n ? 'is too few. Look at both colors again.' : 'is too many. Look at both colors again.' }; } }); },
   // How many more? Fingers of one hand, or dots on the way to two, three, four or five.
-  'qxhc-more': (rng) => { const hand = rng() < 0.4; const [a, b] = hand ? pick(rng, QXH_PAIRS.filter(([x, y]) => x + y === 5)) : pick(rng, QXH_PAIRS); const n = a + b;
+  'qxhc-more': (rng) => { const hand = rng() < 0.4; const [a, b] = hand ? qxhDeal(rng, qxhPart, QXH_PAIRS.filter(([x, y]) => x + y === 5)) : qxhDeal(rng, qxhPart); const n = a + b;
     return qq4Ask(rng, { story: hand ? `This hand has ${qxhNum(a)} ${a === 1 ? 'finger' : 'fingers'} up.` : `Here ${a === 1 ? 'is' : 'are'} ${qxhNum(a)} ${kDotNoun(a)}.`, prompt: hand ? 'How many more fingers make five?' : `How many more make ${qxhNum(n)}?`, visual: hand ? { kind: 'fingers', count: a } : { kind: 'dots', count: a }, answer: String(b), others: qq4Near(rng, b, 0, 5).map(String), about: qxhFact(a, b),
       explain: `${qxhCap(b)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, spare: QXH_CHECK, note: (c) => { const w = Number(c); return { name: qxhCap(w), why: w === n ? 'is how many you want in all.' : w === a ? 'is how many are there already.' : w === 0 ? 'would add none, and it is not enough yet.' : `more would make ${qxhNum(a + w)}.` }; } }); },
   // Plus and minus within five, heard and shown, with no picture until the answer.
-  'qxhc-plus': (rng) => { const [a, b] = rng() < 0.75 ? pick(rng, QXH_PAIRS) : shuffle(rng, [0, randInt(rng, 1, 5)]); const n = a + b;
-    return qq4Ask(rng, { prompt: `What is ${qxhNum(a)} plus ${qxhNum(b)}?`, visual: { kind: 'letters', text: `${a} + ${b} = ?` }, answer: String(n), others: qq4Near(rng, n, 0, 6).map(String), about: qxhFact(a, b), explain: a && b ? `${qxhCap(n)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.` : `${qxhCap(n)}. Zero adds none, so the number stays the same.`, spare: QXH_CHECK,
+  'qxhc-plus': (rng) => { const [a, b] = rng() < 0.75 ? qxhDeal(rng, qxhWhole) : shuffle(rng, [0, randInt(rng, 1, 5)]); const n = a + b;
+    return qq4Ask(rng, { story: 'Look at this number sentence.', prompt: `What is ${qxhNum(a)} plus ${qxhNum(b)}?`, visual: { kind: 'letters', text: `${a} + ${b} = ?` }, answer: String(n), others: qq4Near(rng, n, 0, 6).map(String), about: qxhFact(a, b), explain: a && b ? `${qxhCap(n)}. ${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.` : `${qxhCap(n)}. Zero adds none, so the number stays the same.`, spare: QXH_CHECK,
       note: (c) => { const w = Number(c); const most = Math.max(a, b); return { name: qxhCap(w), why: !a || !b ? `would mean the number changed, and zero changes nothing.` : w <= most ? `is not more than ${qxhNum(most)}, and plus makes more.` : `is ${qxhNum(most)} and ${qxhNum(w - most)}, not ${qxhNum(most)} and ${qxhNum(Math.min(a, b))}.` }; } }); },
   'qxhc-minus': (rng) => { const r = rng(); const all = randInt(rng, 1, 5); const [n, b] = r < 0.76 ? pick(rng, QXH_PAIRS) : r < 0.88 ? [0, all] : [all, 0]; const a = n + b;
-    return qq4Ask(rng, { prompt: `What is ${qxhNum(a)} minus ${qxhNum(b)}?`, visual: { kind: 'letters', text: `${a} − ${b} = ?` }, answer: String(n), others: qq4Near(rng, n, 0, 6).map(String), about: qxhFact(n, b), explain: b === 0 ? `${qxhCap(n)}. None went away, so the number stays the same.` : n === 0 ? `Zero. All ${a === 1 ? 'of it' : `${qxhNum(a)} of them`} went away, so none are left.` : `${qxhCap(n)}. ${qxhCap(n)} and ${qxhNum(b)} make ${qxhNum(a)}, so take ${qxhNum(b)} away and ${qxhNum(n)} ${n === 1 ? 'is' : 'are'} left.`, spare: QXH_CHECK,
+    return qq4Ask(rng, { story: 'Look at this number sentence.', prompt: `What is ${qxhNum(a)} minus ${qxhNum(b)}?`, visual: { kind: 'letters', text: `${a} − ${b} = ?` }, answer: String(n), others: qq4Near(rng, n, 0, 6).map(String), about: qxhFact(n, b), explain: b === 0 ? `${qxhCap(n)}. None went away, so the number stays the same.` : n === 0 ? `Zero. All ${a === 1 ? 'of it' : `${qxhNum(a)} of them`} went away, so none are left.` : `${qxhCap(n)}. ${qxhCap(n)} and ${qxhNum(b)} make ${qxhNum(a)}, so take ${qxhNum(b)} away and ${qxhNum(n)} ${n === 1 ? 'is' : 'are'} left.`, spare: QXH_CHECK,
       note: (c) => { const w = Number(c); return { name: qxhCap(w), why: b === 0 ? 'would mean the number changed, and zero changes nothing.' : w === a ? 'is where you start. Some went away.' : w > a ? 'is more than you start with, and minus makes fewer.' : w === b ? 'is how many went away, not how many are left.' : `is ${qxhNum(a)} minus ${qxhNum(a - w)}, not ${qxhNum(a)} minus ${qxhNum(b)}.` }; } }); },
   // One fact tells another: two parts make a number, so take one part away and the other is left.
-  'qxhc-family': (rng) => { const [a, b] = pick(rng, QXH_PAIRS); const n = a + b; const slips = shuffle(rng, [a, n, b + 1, b - 1, b + 2].filter((w, i, xs) => w !== b && w >= 0 && w < 6 && xs.indexOf(w) === i));
+  'qxhc-family': (rng) => { const [a, b] = qxhDeal(rng, qxhPart); const n = a + b; const slips = shuffle(rng, [a, n, b + 1, b - 1, b + 2].filter((w, i, xs) => w !== b && w >= 0 && w < 6 && xs.indexOf(w) === i));
     return qq4Ask(rng, { story: `${qxhCap(a)} and ${qxhNum(b)} make ${qxhNum(n)}.`, prompt: `So what is ${qxhNum(n)} minus ${qxhNum(a)}?`, answer: String(b), others: slips.slice(0, 2).map(String), about: qxhFact(a, b), explainVisual: { kind: 'parts', a, b }, explain: `${qxhCap(b)}. Take the ${qxhNum(a)} away, and ${qxhNum(b)} ${b === 1 ? 'is' : 'are'} left.`, spare: QXH_CHECK,
       note: (c) => { const w = Number(c); return { name: qxhCap(w), why: w === n ? 'is all of them. One part went away.' : w === a ? 'is the part that went away.' : 'is not one of the two parts. Listen to the first sentence again.' }; } }); },
   // Which two make the number? A wrong pair keeps one number of the right one, so both numbers have to be heard.

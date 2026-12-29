@@ -47366,6 +47366,43 @@ for (const cfg of [
 })(); }
 // END qwsx2
 
+// A second right answer in grade 1's science, social studies and music (pass QW, engineer BKX; bkx). In plain terms: tools/two-answers.mjs prints each bank with every
+// choice it is ever offered with and no key, and a reader who marked those tables found these pairs, where the choice called wrong was right too. Each pair is read here
+// over many questions, so it cannot come back. With them: three banks whose tiles alone told the answer, first wrong taps that gave no reason, people in the app's plain
+// yellow beside people with skin, and a line about goats with no goat. Each check has its plant.
+{ await (async () => {
+  const T2 = await import('../tools/two-answers.mjs'); const quiet = console.log; let bad = -1; try { console.log = () => {}; bad = T2.selftest(L); } finally { console.log = quiet; }
+  ok('bkx: the table of a bank shows five of six second right answers readers found, and never its key (tools/two-answers.mjs --selftest)', bad === 0, String(bad));
+  // Each row: a bank, the words of its question (or its answer), and the choice that is right as well.
+  const TOO = [['qwi-sign-says', (q) => q.answer === 'Stop', 'Wait'], ['qwi-sign-says', (q) => q.answer === 'Wait', 'Stop'], ['qwi-sign-says', (q) => q.answer === 'Train tracks cross here', 'Stop'], ['qwi-sign-says', (q) => q.answer === 'Train tracks cross here', 'Wait'],
+    ['qwa-heat-job', (q) => q.answer === 'icon:tool~toaster', 'icon:tool~oven'], ['qwa-heat-job', (q) => q.answer === 'It bakes batter into cake', 'It turns bread brown and crisp'], ['qwa-heat-job', (q) => q.answer === 'icon:tool~dryer', 'icon:tool~heater'], ['qwa-heat-job', (q) => q.answer === 'It warms up the cold room', 'It dries wet clothes'],
+    ['qwc-day-look', (q) => q.answer === 'Drops made puddles', 'Clouds covered the sky'], ['qwc-day-look', (q) => q.answer === 'Water had frozen hard', 'The red line was low'], ['qwl-song-picture', (q) => q.answer === 'civic:song.plain', 'civic:song.skies'], ['qwo-split-word', (q) => q.answer === 'Their freedom', 'One day of rest']];
+  const both = (qs, [, asks, too]) => { const mine = qs.filter(asks); return [mine.length, mine.filter((q) => q.choices.includes(too)).length]; };
+  const dealt = new Map([...new Set(TOO.map((t) => t[0]))].map((g) => [g, Array.from({ length: 1500 }, (_, i) => L.generateQuestion(g, i + 1))]));
+  const read = TOO.map((t) => both(dealt.get(t[0]), t)); const old = TOO.map((t) => { const q = dealt.get(t[0]).find(t[1]); return both([{ ...q, choices: [q.answer, t[2]] }], t); });
+  ok(`bkx: no question offers a second right answer the read of December 29 found (${TOO.length} pairs, each planted as it stood)`, read.every(([n, b]) => n >= 20 && b === 0) && old.every(([n, b]) => n === 1 && b === 1), JSON.stringify(read));
+  // A story that was true of two riders, two kinds of news, two people: the old sentence stands in no question.
+  const GONE = [['qwk-ride-who', 'He took the message by land, and not over the river.'], ['qwp-gush-brought', 'he gets a truck to bring his corn to market'], ['qwq-ruby-who', 'worked with one little girl day after day'], ['qwc-day-why', 'grown-ups hold on to the rail'], ['qwo-split-see', 'Which cloth is like our country after the Civil War?']];
+  const heard = (g) => Array.from({ length: 800 }, (_, i) => L.generateQuestion(g, i + 1)).map((q) => `${q.story || ''} ${q.prompt}`); const left = (all, [, was]) => all.some((x) => x.includes(was));
+  ok('bkx: five questions that were true of two of their choices are told so that one fits (each planted as it stood)', GONE.every((t) => !left(heard(t[0]), t)) && GONE.every((t) => left([...heard(t[0]), `x ${t[1]} y`], t)));
+  // The tiles alone: a child who remembers which tiles are ever right taps the one most often right when it is shown.
+  const alone = (qs) => { const seen = new Map(); for (const q of qs) for (const c of q.choices) { const t = seen.get(c) || [0, 0]; t[1] += 1; if (c === q.answer) t[0] += 1; seen.set(c, t); }
+    return qs.reduce((n, q) => { const at = (c) => seen.get(c)[0] / seen.get(c)[1]; const best = Math.max(...q.choices.map(at)); const tied = q.choices.filter((c) => at(c) === best); return n + (tied.includes(q.answer) ? 1 / tied.length : 0); }, 0) / qs.length; };
+  const TILES = [['qwl-sym-stands', 0.58], ['qwf-trash-next', 0.44], ['qwf-tank-gone', 0.43]]; const tiles = TILES.map(([g]) => Array.from({ length: 2000 }, (_, i) => L.generateQuestion(g, i + 1)));
+  const never = tiles.map((qs) => alone(qs.map((q) => ({ ...q, choices: q.choices.map((c) => (c === q.answer ? c : `never ${c}`)) }))));
+  ok('bkx: the tiles alone do not tell What does it stand for?, What will we see next? and Who is in trouble first? (88, 84 and 74 in 100 before; tiles that are never right planted)', tiles.every((qs, i) => alone(qs) <= TILES[i][1]) && never.every((n) => n > 0.99), tiles.map((qs) => alone(qs).toFixed(3)).join(' '));
+  // A first wrong tap hears why, on every wrong choice of the banks that had one with no reason.
+  const mute = (qs) => new Set(qs.flatMap((q) => q.choices.filter((c) => c !== q.answer && /^Not that one/.test(L.preReaderWrongWords(q, c, [c])))));
+  const WHY = ['qwp-deep-rock', 'qwp-deep-why', 'qwq-bus-why', 'qwo-split-word', 'qwl-sym-stands', 'qwf-trash-next', 'qwf-tank-gone'].map((g) => Array.from({ length: 800 }, (_, i) => L.generateQuestion(g, i + 1))); const lake = WHY[0].find((q) => q.choices.includes('The boat has to be a big one'));
+  ok('bkx: every first wrong tap of seven banks is told why (the lake boat\'s old reason, which named the rock, planted)', WHY.every((qs) => mute(qs).size === 0) && mute([{ ...lake, whyNot: { ...lake.whyNot, 'The boat has to be a big one': { name: 'The boat has to be a big one', why: 'is not true. No boat can go through rock.' } } }]).size === 1, WHY.map((qs) => [...mute(qs)].join(', ')).join(' | '));
+  // The drawings of four lessons: everybody has skin, as in the rest of the course.
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const from = ui.indexOf('const QWNUI_AUSTIN = '); const mine = ui.slice(from, ui.indexOf('Object.assign(QTCDUI_DRAW, {', from)) + ui.slice(ui.indexOf('const QWLUI = '), ui.indexOf('const QWLUI = ') + 60000).split('\n').filter((l) => /qwlPeople|as: 'katharine'/.test(l)).join('\n');
+  const plain = (text) => [...text.matchAll(/qtcduiWho\([^{]*\{([^}]*)/g)].filter((m) => !/skin:|\.\.\.QWNUI_(?:AUSTIN|TRAVIS)/.test(m[1])).length; const people = [...mine.matchAll(/qtcduiWho\(/g)].length;
+  ok(`bkx: nobody is plain yellow in stephen-f-austin, texas-says-it-is-free, travis-at-the-alamo and america-the-beautiful (${people} drawn; one without skin planted)`, people >= 28 && plain(mine) === 0 && /const QWNUI_AUSTIN = \{ as: 'austin', skin:/.test(ui) && /const QWNUI_TRAVIS = \{ as: 'travis', skin:/.test(ui) && plain(mine.replace(/ skin: '[^']*',/, '')) === 1, `${people} ${plain(mine)}`);
+  const goats = (script) => script.filter((l) => /\bgoats\b/.test(l.say)).every((l) => /goat/.test(L.describeChoice(`${l.show.kind}:${l.show.show}`))); const com = L.getModule('the-comanche').lesson.script;
+  ok('bkx: the line about goats shows goats (bare grass, as it stood, planted)', com.some((l) => /\bgoats\b/.test(l.say)) && goats(com) && !goats(com.map((l) => (/\bgoats\b/.test(l.say) ? { ...l, show: { kind: 'civic', show: 'plains.land' } } : l))));
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

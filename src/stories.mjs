@@ -21690,6 +21690,9 @@ export const COLOR_PAGES = {
   'a-shipwreck-in-texas': ['D639', 'A small wooden sailboat on wavy water near a beach, two people on the sand holding up a tray of fish, shells and a crab in front, and seabirds in the sky'],
   'looking-for-gold': ['D640', 'A town of stone houses with flat roofs, one on top of another, with ladders between them, a big shaggy bison and tall grass in front, and mountains behind'],
   'a-priest-on-the-road': ['D685', 'A small wooden church with a cross on its roof and a tall round grass house side by side in a pine forest, a corn field in front, a rabbit and two birds'],
+  'look-at-his-portrait': ['D643', 'A painter at an easel painting a man with his hair tied back in a ribbon who sits still on a chair, with a curtain, a window and a sleeping cat'],
+  'betsy-ross-and-the-flag': ['D644', 'A woman in a round cap sewing a striped flag at a big table, with paper stars, a basket of cloth and a window with a ship far away'],
+  'songs-we-stand-for': ['D687', 'A child with a hand over the heart looking up at a flag on a tall pole, with a second child in a wheelchair beside, a drum on the grass and birds above'],
   'george-washington': ['D470', 'General George Washington in a long coat and a three-cornered hat, sitting on a big horse in a snowy camp, two pointed tents and a small campfire behind him, bare trees and a rail fence with snow on it, drawn as an outline to color'],
   'columbus-crosses-the-ocean': ['D471', 'Three wooden sailing ships with big square sails crossing a wavy ocean, a small island with palm trees far ahead, seabirds over the ships, two fish jumping and a big sun with striped clouds, drawn as an outline to color'],
   // Coloring pages of the two new History lessons (pass QT, engineer CE): the globe with a letter and an airplane, and a corner of a town. No people.

@@ -98162,6 +98162,52 @@ export const WONDER = [
     closing: 'In a safe place, stand far from a grown-up and call softly. How many steps closer before your grown-up hears you?',
   },
   // End of pass QW (writer WQ1), Wonder questions.
+  // Pass QW (writer WQ2): two questions for the early years, one for Sky, water and living things (missing the moment a chick hatches) and one for Our community (finding out that a friend was right).
+  {
+    id: 'w-early-missed-the-hatching',
+    theme: 'failure',
+    stage: 'early',
+    courseIds: ['science-1'],
+    answerMode: 'pick',
+    prompt: 'You watched the egg all morning. You looked away, and the chick hatched! You missed it. What now?',
+    options: ['Ask what it looked like', 'Feel sad for a bit', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I blinked and missed our butterfly coming out. Mom and I wrote down the time, and we caught the next one.' },
+      { voice: 'An artist says', says: 'I missed the rainbow, so Grandpa told me its colors. I painted the one he saw, and it felt like mine.' },
+      { voice: 'A grandparent of faith says', says: 'I slept through the first snow. Grandmother said some gifts come while we rest, and I believe she was right.' },
+      { voice: 'A skeptic says', says: 'Uncle Ray said I missed the best wave. I think the ones I saw were good too, but who can tell?' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'We kept a fat green caterpillar in a jar on the porch, and it made itself a case. My mom said a butterfly would come out of it. I watched that case every day after school. On the ninth day I went inside for a drink of water. When I came back, the butterfly was already out and drying its wings. I had missed the whole thing, and I was cross. My mom helped me write down the day and the time. Technically, I still knew when it had happened. We had two more cases, so I pulled my chair up close. I saw the next one come out at breakfast.' },
+      { voice: 'An artist', says: 'One evening a huge rainbow stood over our street, and I was in the bath. By the time I ran out in a towel, the sky was plain gray. My grandpa had seen all of it from the porch. He told me where it started, behind the bakery, and where it came down. He said the purple was the thinnest part. I got my paints and made the rainbow he told me about. It was not the one in the sky, and it was not quite his. It was a third rainbow, and it was mine. I still think of it as the best one I ever missed.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother and I waited up for the first snow of the winter. I fell asleep on her lap long before it came. In the morning the whole yard was white, and I cried. I had wanted to see the very first flake. My grandmother wiped my face and said something I have kept. Some gifts come while we are resting, and they are still ours. I believe that she was right about that. We said a small thanks at the window for the snow. We said one more for the sleep I had needed. Afterward we went out and made the first footprints together.' },
+      { voice: 'A skeptic', says: 'My uncle took me to the shore to see the big waves after a storm. I bent down to tie my shoe, and everybody shouted. The biggest wave of the day had come and gone. My uncle said I had missed the best part. I wondered how anybody could know that it was the best. The day was not over, and nobody had counted the waves. I think the best part is just the part people shout about. I watched for another hour beside him, well back from the water. Some waves were small, and I liked them fine. I am still not sure which one was the best.' },
+    ],
+    closing: 'What is something you missed? Ask somebody who saw it to tell you all about it.',
+  },
+  {
+    id: 'w-early-my-friend-was-right',
+    theme: 'feelings',
+    stage: 'early',
+    courseIds: ['civics-1'],
+    answerMode: 'pick',
+    prompt: 'You and a friend did not agree. Then you found out that your friend was right. How does that feel?',
+    options: ['A little prickly', 'Glad to know', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'I said the store was closer than the school. Dad and I counted the steps, and my friend was right.' },
+      { voice: 'An artist says', says: 'My face went hot when my friend was right. Mom said it looked like a sunset, and soon it faded.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother said a friend who is right has given you a gift. I believe it, so I said thank you.' },
+      { voice: 'A skeptic says', says: 'Grandpa asked why being wrong felt so bad. I think I liked winning more than knowing, and I may still.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My friend said the school was closer to my house than the store was. I said the store was closer, and I was very sure. We argued about it for two whole days. So my dad walked both ways with me, and I counted every step. It was four hundred and ten steps to the store. It was three hundred and sixty steps to the school. My friend was right by fifty steps. Technically, I had been wrong the whole time and never known it. My ears felt hot for a minute. After that I felt lighter, because now I had the real numbers, and so did he.' },
+      { voice: 'An artist', says: 'My best friend said the old barn on the hill was red, and I said brown. I painted it brown in my picture to prove it. On Saturday my mom drove us past the barn in bright sun. It was red, a soft and dusty red. My face went hot, and I looked down at my shoes. My mom said my cheeks were the same color as the barn. That made both of us laugh. I mixed a little red into my brown paint that night. The barn in my picture turned warmer, and it looked much better. Being wrong felt prickly first and then cozy.' },
+      { voice: 'A grandparent of faith', says: 'My cousin told me that the creek ran toward the mill, and I said it ran away. We followed it with my grandmother one whole afternoon. It ran to the mill, just as my cousin had said. I did not want to tell her so. My grandmother saw my face and took my hand. She said a friend who is right has given you something true to keep. I believe that it is a kind of gift. It is hard to unwrap, but it is a gift. So I said thank you to my cousin, and it came out small. She smiled anyway, and we gave thanks for the walk.' },
+      { voice: 'A skeptic', says: 'My friend said a wooden spoon would float in the sink, and I said it would sink. My grandpa filled the sink and let me drop one in. It bobbed on top like a little boat. I felt a sting, and I did not like it. My grandpa asked me why being wrong felt so bad. I thought about that for a long time. I think I had wanted to win more than I had wanted to know. Maybe that was the real mistake, and not the spoon. I am not sure that the sting ever goes away. But I filled the sink again and tried a metal spoon.' },
+    ],
+    closing: 'When was a friend right and you were not? What did you say to your friend then?',
+  },
+  // End of pass QW (writer WQ2), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

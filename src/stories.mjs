@@ -4990,7 +4990,7 @@ STORIES['sun-moon-patterns'] = {
     'She decided to check, every morning for a week. She made a chart with a sun for each day.',
     'Every morning it rose in the east, over the fence. Every evening it set in the west, behind the far hill. Not once did it change.',
     'Then she watched the moon. One night it was a thin curve. A few nights later it was half, and a week after that it was round and full.',
-    'The moon changed shape a little each night, round, then thin, then round again. It was slow, but it was the same every month.',
+    'The moon looked a little different each night, round, then thin, then round again. It was slow, but it was the same every month.',
     'Rosa showed her chart to the class. The sun in the east, the sun in the west, and the moon getting round. Patterns that repeat.',
     'The sun and moon follow patterns that repeat.',
   ],
@@ -5005,24 +5005,234 @@ STORIES['water-changes'] = {
     'Nowhere, said Mom. It is right there. The sun warmed it, and heat melts ice into water.',
     'Leo scooped the puddle into a tray and put the tray in the freezer. It was cold in there, very cold.',
     'In the morning it was hard again, an ice cube, the same water frozen back.',
-    'Cold makes ice, and heat melts it back, round and round. The water never left. It just changed.',
+    'Cold makes ice, and heat melts it back, round and round. It was the same water each time. It just changed.',
     'Leo tried a snowball next. Warm hands melted it into water, and the freezer froze it into ice again. He did it three times.',
     'Cold makes ice. Heat melts it back to water.',
   ],
 };
+// Duck feet (animal-needs, pass QW, writer WQ2): It replaces What the puppy needed, which taught food, water and a home; the lesson now teaches one job done by many different parts. Flora kicks in the shallow water and hardly moves, watches a duck's feet, finds no skin between her own toes, and sees the same shape in her aunt's swim fins. Its facts are the lesson's: a fish pushes with its tail, a duck's toes spread wide with skin between them and each foot pushes the water back, and swim fins are wide and flat like them. Aunt Josie holds her in the water.
 STORIES['animal-needs'] = {
-  about: 'a puppy that was hungry, thirsty and tired, and what fixed each one',
-  more: [{ serial: 'S369', after: 0, alt: 'The puppy whining, the girl puzzled' }, { serial: 'S370', after: 2, alt: 'The puppy eating from its bowl' }, { serial: 'S1674', after: 3, alt: 'The puppy asleep in a soft bed' }, { serial: 'S1675', after: 5, alt: 'The girl checking the bowl, the dish and the bed each morning' }],
-  title: 'What the puppy needed', art: 'S368', cast: [],
-  alt: 'A small girl kneeling beside a small puppy with a bowl, a water dish and a soft bed',
+  about: 'a girl who kicked and went nowhere, the duck that paddled past her, and the part she did not have',
+  more: [{ serial: 'S369', after: 1, alt: 'A duck paddling past the girl and her aunt, the girl splashing white water with her kicks' }, { serial: 'S370', after: 2, alt: 'The duck\'s webbed feet under the water, the toes spread wide with skin between them' }, { serial: 'S1674', after: 3, alt: 'The girl standing in the shallow water and looking down at her own spread toes, her aunt beside her' }, { serial: 'S1675', after: 5, alt: 'The girl swimming with blue swim fins on her feet, her aunt beside her and the duck ahead' }],
+  title: 'Duck feet', art: 'S368', cast: [],
+  alt: 'A girl kicking in the shallow water of a lake while her aunt holds her up',
   words: [
-    'The puppy whined, and Ana did not know why. It had a collar, a name and a squeaky toy, and it still whined.',
-    'A puppy needs more than a name, said Dad. Think about what you need every day.',
-    'Food! Ana filled the bowl, and the puppy ate, crunch, crunch, and then it whined again. Water! Ana filled the dish, and the puppy lapped and lapped.',
-    'It was still tired, so Ana made it a soft bed in the corner. A blanket, a pillow, a home. The puppy curled up there and slept.',
-    'Fed, watered and rested, the puppy stopped whining. It had what it needed.',
-    'Every morning after that, Ana checked three things, the bowl, the dish and the bed. Food, water and a home. The puppy grew big and happy.',
-    'Animals need food, water and a home.',
+    'Flora kicked as hard as she could in the shallow water of the lake. Aunt Josie held her up, and Flora went nowhere at all.',
+    'She kicked faster, and the water splashed white. A duck paddled past her, as easy as anything, and it did not even splash.',
+    'Flora put her face in the water and watched the duck. Its toes spread out wide, with skin between them. Each foot pushed the water back.',
+    'Flora stood up and spread her own toes as wide as they would go. There was no skin between them at all.',
+    'I do not have the right part! said Flora. A duck has webbed feet, and a fish has a tail. I only have toes.',
+    'On the dock lay Aunt Josie\'s swim fins, wide and flat. Flora looked at them, and she looked at the duck. Duck feet! she shouted. She pulled the fins on and kicked, and away she went, with Aunt Josie beside her.',
+    'A duck has webbed feet, and each foot pushes the water back. Swim fins are wide and flat, just like them.',
+  ],
+  audio: [
+    '[cheerful] Flora kicked as hard as she could in the shallow water of the lake. Aunt Josie held her up, and Flora went nowhere at all.',
+    '[determined] She kicked faster, and the water splashed white. [amused] A duck paddled past her, as easy as anything, and it did not even splash.',
+    '[curious] Flora put her face in the water and watched the duck. Its toes spread out wide, with skin between them. Each foot pushed the water back.',
+    '[pause] [thoughtful] Flora stood up and spread her own toes as wide as they would go. There was no skin between them at all.',
+    '[in a bright, bubbly voice] I do not have the right part! said Flora. A duck has webbed feet, and a fish has a tail. I only have toes.',
+    '[calmly] On the dock lay Aunt Josie\'s swim fins, wide and flat. Flora looked at them, and she looked at the duck. [in a bright, bubbly voice] Duck feet! she shouted. [delighted] She pulled the fins on and kicked, and away she went, with Aunt Josie beside her.',
+    '[slowly, warmly] A duck has webbed feet, and each foot pushes the water back. Swim fins are wide and flat, just like them.',
+  ],
+};
+// A boat for the ocean (puddle-to-ocean, pass QW, writer WQ2): Coralie wants her leaf boat to sail to the ocean; it sits on a puddle and stays put on a pond, and she finds that it needs water that runs along, a stream. Its facts are the lesson's: a pond has land all the way around it, a leaf on a pond stays about where it is, a stream runs one way, downhill, streams make a river, and many rivers run to the ocean. Dad holds her hand at every water.
+STORIES['puddle-to-ocean'] = {
+  about: 'a leaf boat that sat still on a puddle and a pond, and the water that carried it away',
+  more: [{ serial: 'S5541', after: 1, alt: 'The girl crouching by a big puddle on the sidewalk and blowing on the leaf, her dad beside her' }, { serial: 'S5542', after: 2, alt: 'The girl holding her dad\'s hand at the edge of a pond, the leaf lying still on the water' }, { serial: 'S5543', after: 4, alt: 'The leaf riding down a thin stream around a stone, the girl and her dad on the bank hand in hand' }, { serial: 'S5544', after: 5, alt: 'The girl waving from the bank beside her dad, the leaf far away down the stream' }],
+  title: 'A boat for the ocean', art: 'S5540', cast: [],
+  alt: 'A girl holding up a boat made of one brown leaf, her dad beside her',
+  words: [
+    'Coralie made a boat out of one brown leaf. It was going to sail all the way to the ocean.',
+    'After the rain, Dad watched her set it on the biggest puddle on the sidewalk. The leaf sat there. She blew, and it turned in a slow circle.',
+    'So Dad walked her to the pond in the park. She held his hand and set the leaf on the water. It stayed about where it was.',
+    'Coralie looked across the pond. It has land all the way around it, she said. I need water that runs along!',
+    'Behind the park a thin stream ran downhill. Dad held her hand, and Coralie let the leaf go. Off it rode with the water, around a stone and away.',
+    'Where is it going? asked Coralie. Streams run together and make a river, said Dad, and many rivers run to the ocean. Coralie waved until the leaf was gone.',
+    'On a pond, a leaf stays about where it is. A stream is long and thin, and its water runs one way, downhill. A leaf on a stream rides away with the water.',
+  ],
+  audio: [
+    '[cheerful] Coralie made a boat out of one brown leaf. It was going to sail all the way to the ocean.',
+    '[calmly] After the rain, Dad watched her set it on the biggest puddle on the sidewalk. [amused] The leaf sat there. She blew, and it turned in a slow circle.',
+    '[calmly] So Dad walked her to the pond in the park. She held his hand and set the leaf on the water. [disappointed] It stayed about where it was.',
+    '[pause] [thoughtful] Coralie looked across the pond. [in a small, bright voice] It has land all the way around it, she said. I need water that runs along!',
+    '[excited] Behind the park a thin stream ran downhill. Dad held her hand, and Coralie let the leaf go. Off it rode with the water, around a stone and away.',
+    '[in a small, bright voice] Where is it going? asked Coralie. [in a deep, easy voice] Streams run together and make a river, said Dad, and many rivers run to the ocean. [warmly] Coralie waved until the leaf was gone.',
+    '[slowly, warmly] On a pond, a leaf stays about where it is. A stream is long and thin, and its water runs one way, downhill. A leaf on a stream rides away with the water.',
+  ],
+};
+// Pepper will not play (how-animals-grow, pass QW, writer WQ2): Demetri thinks his grandma's hen is sad, since she will not come out for corn; he feels the warm straw and finds that she is keeping an egg warm. Its facts are the lesson's: a hen sits on her egg to keep it warm, a chick hatches after about three weeks, and a chick is covered in soft, fluffy down. Grandma lifts the lid, and Demetri washes his hands after every visit.
+STORIES['how-animals-grow'] = {
+  about: 'a hen who would not leave her nest box, and what a boy felt in the straw beside her',
+  more: [{ serial: 'S5546', after: 1, alt: 'The boy shaking a corn tin beside the nest box, the hen sitting still' }, { serial: 'S5547', after: 2, alt: 'The grandma holding up the lid of the nest box while the boy holds one hand over the straw beside the hen' }, { serial: 'S5548', after: 4, alt: 'The boy making a mark on a wall chart with a crayon, his grandma watching' }, { serial: 'S5549', after: 5, alt: 'The hen walking in the yard with one fluffy yellow chick behind her, the boy clapping' }],
+  title: 'Pepper will not play', art: 'S5545', cast: [],
+  alt: 'A brown hen sitting in a wooden nest box, a boy looking in at her',
+  words: [
+    'Pepper the hen would not come out to play. She sat in her nest box all day long, and Demetri thought she must be sad.',
+    'He shook the corn tin, which always worked. Pepper looked at him, and she did not get up. The next day he tried again, and the day after that.',
+    'On Saturday Demetri asked Grandma to lift the lid of the nest box. He held his hand just over the straw beside Pepper, and it was as warm as toast.',
+    'She is not sad, said Demetri. She has a job! There is an egg under her, and she is keeping it warm.',
+    'A hen sits for about three weeks, said Grandma. So Demetri made a mark on the wall chart every night, and he washed his hands each time.',
+    'One morning something went crack, and a chick hatched! Soon it was covered in soft, fluffy down. Pepper came out into the yard at last, and the chick came with her.',
+    'A hen lays an egg, and she sits on it to keep it warm. After about three weeks, a chick hatches.',
+  ],
+  audio: [
+    '[worried] Pepper the hen would not come out to play. She sat in her nest box all day long, and Demetri thought she must be sad.',
+    '[hopeful] He shook the corn tin, which always worked. Pepper looked at him, and she did not get up. [calmly] The next day he tried again, and the day after that.',
+    '[curious] On Saturday Demetri asked Grandma to lift the lid of the nest box. He held his hand just over the straw beside Pepper, and it was as warm as toast.',
+    '[pause] [in a quick, husky voice] She is not sad, said Demetri. She has a job! There is an egg under her, and she is keeping it warm.',
+    '[in a warm, creaky voice] A hen sits for about three weeks, said Grandma. [calmly] So Demetri made a mark on the wall chart every night, and he washed his hands each time.',
+    '[eggshell cracking] [delighted] One morning something went crack, and a chick hatched! Soon it was covered in soft, fluffy down. [warmly] Pepper came out into the yard at last, and the chick came with her.',
+    '[slowly, warmly] A hen lays an egg, and she sits on it to keep it warm. After about three weeks, a chick hatches.',
+  ],
+};
+// The brown zebra (like-their-parents, pass QW, writer WQ2): Ilana has no black crayon, so her zebra foal has brown stripes, and her cousin says zebras are black and white; at the zoo the foal has brown stripes, and Ilana says what it shares with its mother and what is still to come. Its facts are the lesson's: a foal has stripes and hooves like the zebra, it is smaller, its stripes are brown, and they turn black as it grows. Aunt Vera takes the children to the zoo.
+STORIES['like-their-parents'] = {
+  about: 'a girl who lost her black crayon and drew a zebra foal with brown stripes, and the foal she met at the zoo',
+  more: [{ serial: 'S5551', after: 1, alt: 'The girl folding her drawing small while her cousin points at it' }, { serial: 'S5552', after: 2, alt: 'A black and white zebra standing in the grass behind a fence, a woman and two children looking at it' }, { serial: 'S5553', after: 3, alt: 'A small zebra foal with brown stripes stepping out from behind its mother' }, { serial: 'S5554', after: 5, alt: 'The girl holding her drawing up beside the fence, the foal and its mother behind it, her aunt smiling' }],
+  title: 'The brown zebra', art: 'S5550', cast: [],
+  alt: 'A girl at a table drawing a small zebra foal with a brown crayon',
+  words: [
+    'Ilana lost her black crayon on the day she drew a zebra foal. So she gave it brown stripes, and she did not like her drawing one bit.',
+    'Zebras are black and white, said her cousin Joss. Everybody knows that. Ilana folded the drawing small and pushed it deep into her pocket.',
+    'On Sunday Aunt Vera took them both to the zoo. A zebra stood in the grass, black and white, and Joss gave Ilana a look.',
+    'Then a foal stepped out from behind its mother. Ilana looked once, looked twice, and pulled the folded paper out of her pocket.',
+    'It has stripes and hooves like its mother, said Ilana. But it is smaller, and its stripes are brown. Brown, Joss, just like mine!',
+    'They will turn black as the foal grows, said Aunt Vera. Ilana held her drawing up beside the foal. So my zebra is right today, she said, and one day it will be wrong.',
+    'A foal has stripes and hooves, and so does the zebra. It is smaller, and its stripes are brown. They will turn black as the foal grows.',
+  ],
+  audio: [
+    '[sadly] Ilana lost her black crayon on the day she drew a zebra foal. So she gave it brown stripes, and she did not like her drawing one bit.',
+    '[in a loud, sure voice] Zebras are black and white, said her cousin Joss. Everybody knows that. [calmly] Ilana folded the drawing small and pushed it deep into her pocket.',
+    '[calmly] On Sunday Aunt Vera took them both to the zoo. A zebra stood in the grass, black and white, and Joss gave Ilana a look.',
+    '[pause] [surprised] Then a foal stepped out from behind its mother. Ilana looked once, looked twice, and pulled the folded paper out of her pocket.',
+    '[in a soft, quick voice] It has stripes and hooves like its mother, said Ilana. But it is smaller, and its stripes are brown. Brown, Joss, just like mine!',
+    '[in a kind, low voice] They will turn black as the foal grows, said Aunt Vera. [amused] Ilana held her drawing up beside the foal. [in a soft, quick voice] So my zebra is right today, she said, and one day it will be wrong.',
+    '[slowly, warmly] A foal has stripes and hooves, and so does the zebra. It is smaller, and its stripes are brown. They will turn black as the foal grows.',
+  ],
+};
+// The quietest baby (how-parents-help, pass QW, writer WQ2): Galen finds a fawn alone and runs for a blanket and milk; from the window he hears a shut-out kitten cry until its mother comes, sees that the fawn makes no sound, and works out that it is hiding and waiting. Its facts are the lesson's: a kitten alone cries and its mother comes, a fawn lies still in the tall grass and hides, its mother comes back to give it milk, and nobody touches a fawn. Mom keeps him at the window.
+STORIES['how-parents-help'] = {
+  about: 'a fawn all alone in the tall grass, and the boy who worked out why it never called',
+  more: [{ serial: 'S5556', after: 1, alt: 'The boy holding a blanket and a bowl of milk, his mom at the window with one hand up' }, { serial: 'S5557', after: 2, alt: 'A gray kitten crying on a doorstep, the boy and his mom watching through their window' }, { serial: 'S5558', after: 4, alt: 'The boy and his mom side by side at the window, the folded blanket back on a bed behind them' }, { serial: 'S5559', after: 5, alt: 'A big deer standing over the fawn at the edge of the trees at sunset, the fawn up on its thin legs' }],
+  title: 'The quietest baby', art: 'S5555', cast: [],
+  alt: 'A small spotted fawn curled up in tall grass, a boy looking at it from the garden path',
+  words: [
+    'Galen found a fawn in the tall grass behind the garden. It lay curled up as small as a cat, and no mother was anywhere.',
+    'He ran inside for a blanket and a bowl of milk. A baby all alone must be lost! Wait, said Mom. Let us watch from the window first.',
+    'So they watched. The kitten next door got shut out, and it cried mew, mew until its mother came. The fawn made no sound at all, and it never lifted its head.',
+    'A lost baby calls, said Galen slowly. That one is not calling. I think it is hiding, and I think it is waiting for somebody.',
+    'The blanket went back on the bed. Galen and Mom stayed at the window all afternoon.',
+    'When the sun was low, a big deer stepped out of the trees. The fawn stood up on its thin legs and drank its milk. Galen drank the milk in the bowl himself.',
+    'A fawn alone in the grass is not lost. It is waiting. If you ever see one, do not touch it, and tell a grown-up.',
+  ],
+  audio: [
+    '[curious] Galen found a fawn in the tall grass behind the garden. It lay curled up as small as a cat, and no mother was anywhere.',
+    '[worried] He ran inside for a blanket and a bowl of milk. A baby all alone must be lost! [in a calm, low voice] Wait, said Mom. Let us watch from the window first.',
+    '[calmly] So they watched. The kitten next door got shut out, and it cried mew, mew until its mother came. [puzzled] The fawn made no sound at all, and it never lifted its head.',
+    '[pause] [in a small, husky voice] A lost baby calls, said Galen slowly. That one is not calling. I think it is hiding, and I think it is waiting for somebody.',
+    '[calmly] The blanket went back on the bed. Galen and Mom stayed at the window all afternoon.',
+    '[softly] When the sun was low, a big deer stepped out of the trees. The fawn stood up on its thin legs and drank its milk. [delighted] Galen drank the milk in the bowl himself.',
+    '[slowly, warmly] A fawn alone in the grass is not lost. It is waiting. If you ever see one, do not touch it, and tell a grown-up.',
+  ],
+};
+// Nobody else sits here (who-uses-the-earth, pass QW, writer WQ2): Ember saves her sitting rock with her red hat, and all day she finds somebody on it, in it or under it; she works out that the rock was never only hers and leaves room. Its facts are the lesson's: the sun heats a dark rock and a lizard lies on top to get warm, a little plant uses a crack to hold on with its roots, and a lizard or a bug may need a stone. She touches no animal.
+STORIES['who-uses-the-earth'] = {
+  about: 'a girl who saved her rock with a red hat, and everybody who used the rock anyway',
+  more: [{ serial: 'S5561', after: 1, alt: 'A small green lizard lying on the red hat on top of the flat rock in the sun' }, { serial: 'S5562', after: 2, alt: 'A black beetle walking out from under the rock, a little plant growing in a crack on top, the girl frowning down at them' }, { serial: 'S5563', after: 3, alt: 'The girl sitting in the grass with her chin on her knees, looking at her rock and the hat in her hands' }, { serial: 'S5564', after: 5, alt: 'The girl sitting on one end of the rock with her red hat on her head, the lizard on the other end' }],
+  title: 'Nobody else sits here', art: 'S5560', cast: [],
+  alt: 'A girl putting her red hat on a flat dark rock at the end of a yard',
+  words: [
+    'Ember had a flat, dark rock at the end of the yard, and it was her seat. She put her red hat on it, so nobody else would sit there.',
+    'After breakfast a lizard lay on her hat in the sun. Ember waited. At last it ran off, and it did not hurry.',
+    'After lunch a beetle walked out from under the rock. In the crack on top, a little plant held on with its roots. Was everybody using her seat?',
+    'Ember sat down in the grass with her hat. She looked at her rock for a long time.',
+    'The lizard uses it to get warm, said Ember. The plant uses the crack to hold on with its roots, and a beetle may need it too. It was never only my rock!',
+    'That evening Ember sat on one end of the rock and left the other end free. The lizard came back and took it. Her hat went on her head.',
+    'The sun heats a dark rock, and a lizard lies down on top. Put back any stone you pick up. A lizard or a bug may need it.',
+  ],
+  audio: [
+    '[proudly] Ember had a flat, dark rock at the end of the yard, and it was her seat. She put her red hat on it, so nobody else would sit there.',
+    '[surprised] After breakfast a lizard lay on her hat in the sun. Ember waited. At last it ran off, and it did not hurry.',
+    '[grumpy] After lunch a beetle walked out from under the rock. In the crack on top, a little plant held on with its roots. Was everybody using her seat?',
+    '[pause] [thoughtful] Ember sat down in the grass with her hat. She looked at her rock for a long time.',
+    '[in a clear, slow voice] The lizard uses it to get warm, said Ember. The plant uses the crack to hold on with its roots, and a beetle may need it too. It was never only my rock!',
+    '[warmly] That evening Ember sat on one end of the rock and left the other end free. The lizard came back and took it. [amused] Her hat went on her head.',
+    '[slowly, warmly] The sun heats a dark rock, and a lizard lies down on top. Put back any stone you pick up. A lizard or a bug may need it.',
+  ],
+};
+// The quiet drip (save-the-water, pass QW, writer WQ2): Fidel cannot sleep for a dripping tap, hushes it with a washcloth in a bowl, and in the morning finds the bowl full: quiet is not fixed. Its facts are the lesson's: a dripping tap wastes water all day long, a grown-up who can fix it is told, and water left over goes to a plant. Grandma mends the tap.
+STORIES['save-the-water'] = {
+  about: 'a drip in a dark house, the washcloth that hushed it, and the bowl that was full by morning',
+  more: [{ serial: 'S5566', after: 1, alt: 'The boy turning the tap of a bathroom sink with both hands, one drop falling from the tap' }, { serial: 'S5567', after: 2, alt: 'A bowl in the sink with a washcloth in it under the tap, the boy tiptoeing away' }, { serial: 'S5568', after: 3, alt: 'The boy staring at a soaked washcloth in a bowl full of water in the sink, in morning light' }, { serial: 'S5569', after: 5, alt: 'The boy pouring the bowl of water onto a tomato plant in a pot, his grandma beside him with a wrench in her hand' }],
+  title: 'The quiet drip', art: 'S5565', cast: [],
+  alt: 'A boy sitting up in bed in a dark, still house with one hand behind his ear',
+  words: [
+    'Drip, drip, drip. Fidel lay in bed and listened, and the whole house was dark and still.',
+    'He followed the sound down the hall to the bathroom sink. He turned the tap as hard as he could, and it dripped on.',
+    'So Fidel had a clever idea. He set a bowl in the sink and laid a washcloth in it. Now the drip made no sound at all. He went back to bed and slept.',
+    'In the morning the washcloth was soaked, and the bowl was full to the top. Fidel stared at it. All of that water had come from one little drip!',
+    'I made it quiet, Fidel told Grandma, but I did not make it stop. It wasted water all night long. Can you fix it?',
+    'Grandma got her wrench and turned something under the sink, and the tap was dry. Fidel carried the bowl outside with both hands. He gave every drop to the tomato plant.',
+    'A dripping tap wastes water all day long, so tell a grown-up who can fix it. Is there water left over? Give it to a plant.',
+  ],
+  audio: [
+    '[water dripping] [softly] Drip, drip, drip. Fidel lay in bed and listened, and the whole house was dark and still.',
+    '[calmly] He followed the sound down the hall to the bathroom sink. He turned the tap as hard as he could, and it dripped on.',
+    '[pleased] So Fidel had a clever idea. He set a bowl in the sink and laid a washcloth in it. Now the drip made no sound at all. He went back to bed and slept.',
+    '[pause] [surprised] In the morning the washcloth was soaked, and the bowl was full to the top. Fidel stared at it. All of that water had come from one little drip!',
+    '[in a small, clear voice] I made it quiet, Fidel told Grandma, but I did not make it stop. It wasted water all night long. Can you fix it?',
+    '[calmly] Grandma got her wrench and turned something under the sink, and the tap was dry. [warmly] Fidel carried the bowl outside with both hands. He gave every drop to the tomato plant.',
+    '[slowly, warmly] A dripping tap wastes water all day long, so tell a grown-up who can fix it. Is there water left over? Give it to a plant.',
+  ],
+};
+// Who watered the fern? (inside-a-terrarium, pass QW, writer WQ2): Celestine forgets to water the class terrarium before a week's break and worries about the snail; on Monday the soil is damp, and she watches a drop run down the glass and works out that the lid kept the water in. Its facts are the lesson's: a snail must not dry out, drops on the glass get big and heavy and go down into the soil, the roots drink them again, it is like rain, and the lid keeps the water inside.
+STORIES['inside-a-terrarium'] = {
+  about: 'a girl who forgot to water the little world in glass before a week away, and what she saw on the glass',
+  more: [{ serial: 'S5571', after: 1, alt: 'The girl at home drawing a snail at a table, her chin in one hand' }, { serial: 'S5572', after: 2, alt: 'The girl running into the classroom with a full cup of water in her hand' }, { serial: 'S5573', after: 3, alt: 'The girl with her nose near the glass of the tank, little drops of water on the inside of it' }, { serial: 'S5574', after: 5, alt: 'The girl drinking from the cup beside the tank, her teacher laughing' }],
+  title: 'Who watered the fern?', art: 'S5570', cast: [],
+  alt: 'A girl looking at a glass tank with a lid on a classroom shelf, a fern, moss and a snail inside it',
+  words: [
+    'Celestine had one job, to look after the little world in glass on the classroom shelf. Before the long break, she forgot to give it water.',
+    'All week at home she thought about the fern and the moss. A snail must not dry out, she told her dad, and she could hardly eat.',
+    'On Monday Celestine ran in first. She had a full cup in her hand. The soil was dark and damp, and the snail was out on a leaf. Who had watered it?',
+    'Celestine put her nose near the glass. Little drops sat all over the inside of it. One got big and heavy, and it ran down into the soil.',
+    'It is like rain! said Celestine. The drops go down, and the roots drink them again. The lid is on, so the water stays inside!',
+    'So who watered it? asked her teacher, Mr. Abara. The lid did, said Celestine. She drank the cup of water herself.',
+    'The drops get big and heavy, and they go down into the soil. It is like rain! The lid is on, so the water stays inside.',
+  ],
+  audio: [
+    '[worried] Celestine had one job, to look after the little world in glass on the classroom shelf. Before the long break, she forgot to give it water.',
+    '[sadly] All week at home she thought about the fern and the moss. A snail must not dry out, she told her dad, and she could hardly eat.',
+    '[calmly] On Monday Celestine ran in first. She had a full cup in her hand. The soil was dark and damp, and the snail was out on a leaf. [puzzled] Who had watered it?',
+    '[pause] [curious] Celestine put her nose near the glass. Little drops sat all over the inside of it. One got big and heavy, and it ran down into the soil.',
+    '[in a high, quick voice] It is like rain! said Celestine. The drops go down, and the roots drink them again. The lid is on, so the water stays inside!',
+    '[in a slow, kind voice] So who watered it? asked her teacher, Mr. Abara. [in a high, quick voice] The lid did, said Celestine. [amused] She drank the cup of water herself.',
+    '[slowly, warmly] The drops get big and heavy, and they go down into the soil. It is like rain! The lid is on, so the water stays inside.',
+  ],
+};
+// A lawn for the bluebird (who-eats-what, pass QW, writer WQ2): Clemens has the messy field mowed as a present for his bluebird, and the bird leaves; he sees that no grasshopper jumps in the short grass and works out the chain himself. Its facts are the lesson's: the grasshopper eats the grass, the bluebird eats the grasshopper and never the grass, and with no grass there are no grasshoppers and no lunch for the bluebird. Grandpa works the mower.
+STORIES['who-eats-what'] = {
+  about: 'a boy who had the tall grass mowed as a present for a bluebird, and the bluebird that left',
+  more: [{ serial: 'S5576', after: 1, alt: 'A grandpa pushing a mower across the field of tall grass by the fence, the boy pointing' }, { serial: 'S5577', after: 2, alt: 'The boy putting a pile of cut grass on top of a fence post, the fence empty' }, { serial: 'S5578', after: 3, alt: 'The boy standing in the short grass and looking down at his shoes' }, { serial: 'S5579', after: 5, alt: 'The bluebird back on the fence above tall grass, a green grasshopper on a blade of grass, the boy and his grandpa smiling' }],
+  title: 'A lawn for the bluebird', art: 'S5575', cast: [],
+  alt: 'A bluebird on a wooden fence above tall grass, a boy watching it from a porch step',
+  words: [
+    'A bluebird sat on the fence behind Grandpa\'s house every morning, and Clemens loved it. He wanted to give it something nice.',
+    'The field under the fence was full of tall, messy grass. So Clemens asked Grandpa to mow it short and neat, like a lawn fit for a bird.',
+    'The next morning the fence was empty, and the morning after that. Clemens put a pile of cut grass on a post, and nobody came for it.',
+    'Clemens walked out into the short grass and looked down. Not one grasshopper jumped away from his shoes, and last week the field had been full of them.',
+    'The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, I mowed away its lunch!',
+    'So the mower stayed in the shed, and the grass grew tall and messy again. The grasshoppers came back first. One morning there was a flash of blue on the fence.',
+    'The bluebird never takes a bite of grass, but it needs the grass. No grass, no grasshoppers, and no lunch for the bluebird.',
+  ],
+  audio: [
+    '[warmly] A bluebird sat on the fence behind Grandpa\'s house every morning, and Clemens loved it. He wanted to give it something nice.',
+    '[cheerful] The field under the fence was full of tall, messy grass. So Clemens asked Grandpa to mow it short and neat, like a lawn fit for a bird.',
+    '[sadly] The next morning the fence was empty, and the morning after that. Clemens put a pile of cut grass on a post, and nobody came for it.',
+    '[pause] [thoughtful] Clemens walked out into the short grass and looked down. Not one grasshopper jumped away from his shoes, and last week the field had been full of them.',
+    '[in a slow, careful voice] The bluebird never eats grass, said Clemens. It eats grasshoppers, and the grasshoppers eat the grass. Grandpa, I mowed away its lunch!',
+    '[calmly] So the mower stayed in the shed, and the grass grew tall and messy again. The grasshoppers came back first. [delighted] One morning there was a flash of blue on the fence.',
+    '[slowly, warmly] The bluebird never takes a bite of grass, but it needs the grass. No grass, no grasshoppers, and no lunch for the bluebird.',
   ],
 };
 STORIES['leaders-near-and-far'] = {
@@ -5048,7 +5258,7 @@ STORIES['goods-and-services'] = {
   words: [
     'Mia bought a hat and got a haircut on the same street. Both cost money and both came from a shop. Only one of them went home in a bag.',
     'The haircut was not a thing she could hold, so what had she paid for?',
-    'The hat was a good, a thing you can buy, put on, take off and keep. Goods go in bags.',
+    'The hat was a good, a thing people make that you can buy and touch. This good went home in a bag.',
     'The haircut was a service, work someone did for her. Snip, snip. She could not put it in a bag, but she had it.',
     'Both were paid for with money, and money comes from work. Mom worked at the bakery, and that paid for the hat and the haircut.',
     'Mia looked down the street. The toy shop sold goods and the car wash sold a service. She could tell them apart now.',
@@ -5063,7 +5273,7 @@ STORIES['maps-of-my-world'] = {
   words: [
     'Sam had a map of his yard, and it said north at the top. He turned it every way, and he still could not tell which way was which.',
     'The map needed one true direction to start from, and Dad said to wait for the sun.',
-    'The sun rose over the fence, so that way was east. Sam faced the sun and turned the map until its east side pointed at the fence.',
+    'The sun rose over the fence, so that way was east. Sam faced the fence where the sun came up, and he turned the map until its east side pointed at it.',
     'Now north was on his left, where the tree stood. South was on his right, by the door. West was behind him. Four directions, like a cross laid over the yard.',
     'Sam drew the cross on the map, north, south, east and west. Now he would never have to wait for the sun again.',
     'He walked the yard, north to the tree, east to the fence and south to the door. Then west, back toward the house. The map matched the world.',
@@ -5072,17 +5282,142 @@ STORIES['maps-of-my-world'] = {
 };
 STORIES['signs-around-town'] = {
   about: 'a red sign with eight sides, and how every car knew what to do at once',
-  more: [{ serial: 'S381', after: 0, alt: 'The red eight-sided sign up close' }, { serial: 'S1685', after: 2, alt: 'A green sign with a street name and an arrow' }, { serial: 'S1686', after: 4, alt: 'A yellow sign with a picture of children walking' }, { serial: 'S1687', after: 5, alt: 'The girl pointing at each sign in turn' }],
+  more: [{ serial: 'S381', after: 0, alt: 'The red eight-sided sign up close' }, { serial: 'S1685', after: 2, alt: 'A green sign with a street name and an arrow' }, { serial: 'S1686', after: 4, alt: 'A yellow sign with a picture of a deer on it' }, { serial: 'S1687', after: 5, alt: 'The girl pointing at each sign in turn' }],
   title: 'The sign that stopped everyone', art: 'S380', cast: [],
   alt: 'A small girl at a street corner watching every car stop at a red eight-sided sign',
   words: [
     'Rosa watched a red sign with eight sides, and every car that came to it stopped. Nobody told the drivers to. How did they all know?',
     'The sign told them, all of them at once, and that is what signs do.',
     'A stop sign says stop, in red, with eight sides. A green sign says the street\'s name, like Oak Street, that way.',
-    'A yellow sign says to slow down, because something is ahead. This one had children on it, so a school was ahead.',
-    'Rosa read the signs all the way home, stop, Oak Street and school. She knew what each one meant.',
+    'A yellow sign says be careful, and its picture tells what may be ahead. This one had a deer on it, so a deer might cross the road.',
+    'Rosa read the signs all the way home, stop, Oak Street and deer. She knew what each one meant.',
     'Then she made a sign for her room, red with eight sides, and it said stop. Her brother stopped at the door. It worked.',
     'Signs tell everyone the same thing at once.',
+  ],
+};
+// The finger that fell in the sea (texas-on-the-map, pass QW, writer WQ2): Davit looks for El Paso on a map and slides his finger east from Houston into the sea; he finds the compass rose, reads its W, and slides west to the red dot by the river. Its facts are the lesson's: Houston is in the east near the water, El Paso is a city in the far west of Texas by a long blue river, and Houston is east of El Paso as El Paso is west of Houston.
+STORIES['texas-on-the-map'] = {
+  about: 'a boy who looked for his grandma\'s city on a map of Texas, and slid his finger the wrong way first',
+  more: [{ serial: 'S5586', after: 1, alt: 'The boy\'s finger sliding off the land into the blue sea on the map, his dad smiling' }, { serial: 'S5587', after: 3, alt: 'A little compass rose with four arms in the corner of the map, the boy looking closely at it' }, { serial: 'S5588', after: 4, alt: 'The boy\'s finger on a red dot beside a long blue line at the far left of the map, his dad leaning in' }, { serial: 'S5589', after: 5, alt: 'The boy sliding his finger back across the map toward the sea, his dad beside him' }],
+  title: 'The finger that fell in the sea', art: 'S5585', cast: [],
+  alt: 'A boy and his dad kneeling over a big map of Texas on the floor',
+  words: [
+    'Davit was going to see Grandma in El Paso, and he wanted to know the way. Dad opened a big map of Texas on the floor.',
+    'Davit found Houston, his own city, near the water. He slid his finger to the right, the way he reads a page. It went east, off the land and into the blue sea.',
+    'Grandma does not live in the sea, said Dad. Davit tried up, and he tried down, and he still could not find El Paso.',
+    'In the corner of the map sat a little drawing with four arms, the compass rose. Davit put his finger back on Houston.',
+    'This arm points to the W, said Davit, so that way is west. He slid his finger west, across all of Texas, to a red dot by a long blue river. El Paso! It is in the far west of Texas.',
+    'And which way will we come home? asked Dad. East, said Davit, but we stop before the sea.',
+    'Houston is east of El Paso, and El Paso is west of Houston. Can you slide your finger both ways?',
+  ],
+  audio: [
+    '[excited] Davit was going to see Grandma in El Paso, and he wanted to know the way. Dad opened a big map of Texas on the floor.',
+    '[calmly] Davit found Houston, his own city, near the water. He slid his finger to the right, the way he reads a page. [amused] It went east, off the land and into the blue sea.',
+    '[in a deep, slow voice] Grandma does not live in the sea, said Dad. [calmly] Davit tried up, and he tried down, and he still could not find El Paso.',
+    '[pause] [curious] In the corner of the map sat a little drawing with four arms, the compass rose. Davit put his finger back on Houston.',
+    '[in a quick, light voice] This arm points to the W, said Davit, so that way is west. [calmly] He slid his finger west, across all of Texas, to a red dot by a long blue river. [in a quick, light voice] El Paso! It is in the far west of Texas.',
+    '[in a deep, slow voice] And which way will we come home? asked Dad. [in a quick, light voice] East, said Davit, but we stop before the sea.',
+    '[slowly, warmly] Houston is east of El Paso, and El Paso is west of Houston. Can you slide your finger both ways?',
+  ],
+};
+// The neatest girl in school (how-we-know-long-ago, pass QW, writer WQ2): Great-Aunt Odile says she was the neatest girl in her school; the trunk holds her small coat with three patches and a letter her mother wrote back then, and Eliana says what she thinks and what she saw. Its facts are the lesson's: a patch tells that somebody mended a coat, a letter written back then by somebody who was there is a primary source, and a clue is asked who made it, and when.
+STORIES['how-we-know-long-ago'] = {
+  about: 'a great-aunt who said she never had a spot on her, and the coat and the letter in her old trunk',
+  more: [{ serial: 'S5591', after: 1, alt: 'The girl holding up a small old coat with a patch on each elbow over an open trunk' }, { serial: 'S5592', after: 2, alt: 'A folded old letter lying in the trunk under the coat, the great-aunt reaching for it' }, { serial: 'S5593', after: 4, alt: 'The girl counting the patches on the coat with one finger, the letter in her great-aunt\'s hand' }, { serial: 'S5594', after: 5, alt: 'The great-aunt laughing in an armchair with the letter in her lap, the girl holding up the coat' }],
+  title: 'The neatest girl in school', art: 'S5590', cast: [],
+  alt: 'A great-aunt telling a girl about her school days, her chin up and one finger in the air',
+  words: [
+    'Great-Aunt Odile said she had been the neatest girl in her school, with never one spot on her. Eliana believed every word.',
+    'One rainy day they opened her old trunk. Out came a small school coat, with a patch on each elbow and a patch on the back.',
+    'Moths, said Great-Aunt Odile quickly. Under the coat lay a letter. Her own mother had written it when Odile was seven.',
+    'Great-Aunt Odile read the letter out loud, and soon she slowed down. Odile climbed the plum tree in her school coat again, she read. I have mended it three times.',
+    'Eliana counted the patches on the coat, one, two, three. She looked at the letter in her great-aunt\'s hand.',
+    'You told me your story later, said Eliana. But the letter was made back then, by somebody who was there, and I can see three patches. I think you climbed trees! Great-Aunt Odile laughed until she had to sit down.',
+    'Some sources were made back then, by somebody who was there, and that is a primary source. So ask two questions about any clue. Who made it, and when?',
+  ],
+  audio: [
+    '[proudly] Great-Aunt Odile said she had been the neatest girl in her school, with never one spot on her. Eliana believed every word.',
+    '[calmly] One rainy day they opened her old trunk. Out came a small school coat, with a patch on each elbow and a patch on the back.',
+    '[in a dry, crackly voice] Moths, said Great-Aunt Odile quickly. [calmly] Under the coat lay a letter. Her own mother had written it when Odile was seven.',
+    '[calmly] Great-Aunt Odile read the letter out loud, and soon she slowed down. [in a dry, crackly voice] Odile climbed the plum tree in her school coat again, she read. I have mended it three times.',
+    '[pause] [thoughtful] Eliana counted the patches on the coat, one, two, three. She looked at the letter in her great-aunt\'s hand.',
+    '[in a small, sure voice] You told me your story later, said Eliana. But the letter was made back then, by somebody who was there, and I can see three patches. I think you climbed trees! [warmly] Great-Aunt Odile laughed until she had to sit down.',
+    '[slowly, warmly] Some sources were made back then, by somebody who was there, and that is a primary source. So ask two questions about any clue. Who made it, and when?',
+  ],
+};
+// Which came first? (before-and-after, pass QW, writer WQ2): Gianna's four drawings of herself fall off their string, with nothing to say which came first; she pins up her favorite first, is laughed at, and works the order out from what each drawing shows. Its facts are the lesson's: a timeline shows when things happened, in order, the left end has what happened longest ago, and the newest is at the right end.
+STORIES['before-and-after'] = {
+  about: 'four drawings that fell off a string in the hall, and the clues that put them back in order',
+  more: [{ serial: 'S5596', after: 1, alt: 'A gray cat running down the hall, the four drawings falling off the string' }, { serial: 'S5597', after: 2, alt: 'The girl pinning the drawing of a bike on the string, her big brother laughing' }, { serial: 'S5598', after: 3, alt: 'The four drawings laid out on the floor, the girl on her knees looking hard at them' }, { serial: 'S5599', after: 5, alt: 'The girl pinning the last drawing at the right end of the string, the cat watching from the floor' }],
+  title: 'Which came first?', art: 'S5595', cast: [],
+  alt: 'Four drawings pinned in a row on a string in a hall, a girl looking up at them',
+  words: [
+    'Gianna had four drawings of herself on a string in the hall. They showed a baby, a first step, a bike ride and a smile with a gap in it.',
+    'Whoosh! The cat ran down the hall, and all four drawings fell in a heap. Nothing on them said which came first.',
+    'Gianna pinned up the bike first, because she liked it best. Her brother Enzo laughed. You rode a bike before you were a baby? he asked.',
+    'Gianna laid all four drawings on the floor, and she looked hard at each one.',
+    'A baby comes before everything, said Gianna, so the baby goes at the left end. I could not ride before I could walk, so the first step comes next.',
+    'Two drawings were left. On the bike she had a big smile with every tooth in it. So the bike came before the gap, said Gianna, and the gap goes at the right end!',
+    'A timeline shows when things happened, in order. The left end has what happened longest ago, and the newest one is at the right end.',
+  ],
+  audio: [
+    '[cheerful] Gianna had four drawings of herself on a string in the hall. They showed a baby, a first step, a bike ride and a smile with a gap in it.',
+    '[surprised] Whoosh! The cat ran down the hall, and all four drawings fell in a heap. [worried] Nothing on them said which came first.',
+    '[calmly] Gianna pinned up the bike first, because she liked it best. Her brother Enzo laughed. [in a loud, teasing voice] You rode a bike before you were a baby? he asked.',
+    '[pause] [thoughtful] Gianna laid all four drawings on the floor, and she looked hard at each one.',
+    '[in a soft, busy voice] A baby comes before everything, said Gianna, so the baby goes at the left end. I could not ride before I could walk, so the first step comes next.',
+    '[calmly] Two drawings were left. On the bike she had a big smile with every tooth in it. [in a soft, busy voice] So the bike came before the gap, said Gianna, and the gap goes at the right end!',
+    '[slowly, warmly] A timeline shows when things happened, in order. The left end has what happened longest ago, and the newest one is at the right end.',
+  ],
+};
+// He does too! (when-we-disagree, pass QW, writer WQ2): Carmine and his cousin Rufus pick beans on two sides of a scarecrow and shout about whether it has a smile; Carmine asks what Rufus sees from there, and each walks around. Its facts are the lesson's: two people can each tell what is there to see from their own side, and asking what the other sees before saying no can turn a fight into a talk. The main picture shows the scarecrow from the side, so neither its face nor its back gives the end away.
+STORIES['when-we-disagree'] = {
+  about: 'two cousins on two sides of a scarecrow, a shouting match, and the question that ended it',
+  more: [{ serial: 'S5601', after: 1, alt: 'The two boys shouting at each other across the bean rows' }, { serial: 'S5602', after: 2, alt: 'One boy throwing down his basket of beans' }, { serial: 'S5603', after: 4, alt: 'The scarecrow from the back, straw and an old coat, one boy pointing at it' }, { serial: 'S5604', after: 5, alt: 'The two boys side by side in front of the scarecrow, which has a big painted smile, both laughing' }],
+  title: 'He does too!', art: 'S5600', cast: [],
+  alt: 'Two boys picking beans in a garden, one on each side of a scarecrow',
+  words: [
+    'Carmine and his cousin Rufus were picking beans in Grandma\'s garden, one on each side of the scarecrow. I like his big smile, said Carmine.',
+    'He has no smile, said Rufus, and he has no face at all. He does too! said Carmine. Rufus said it again, and soon both of them were shouting across the beans.',
+    'Carmine threw down his basket. Anybody could see that smile, so Rufus was only being mean. Carmine took a big breath to shout it one more time.',
+    'But Rufus looked so sure. Carmine let the breath out, and he asked something he had never asked in a fight.',
+    'What do you see from there? asked Carmine. Straw, said Rufus, and the back of an old coat. Come and look.',
+    'Carmine walked around the scarecrow, and Rufus walked around the other way. From the back there was no face at all, and from the front there was a big smile. Both boys had been right, and both had been shouting.',
+    'Ask before you say no. What do you see from there? That question can turn a fight into a talk.',
+  ],
+  audio: [
+    '[cheerful] Carmine and his cousin Rufus were picking beans in Grandma\'s garden, one on each side of the scarecrow. [in a bright, loud voice] I like his big smile, said Carmine.',
+    '[in a low, grumbly voice] He has no smile, said Rufus, and he has no face at all. [in a bright, loud voice] He does too! said Carmine. [calmly] Rufus said it again, and soon both of them were shouting across the beans.',
+    '[calmly] Carmine threw down his basket. Anybody could see that smile, so Rufus was only being mean. Carmine took a big breath to shout it one more time.',
+    '[pause] [thoughtful] But Rufus looked so sure. Carmine let the breath out, and he asked something he had never asked in a fight.',
+    '[in a bright, loud voice] What do you see from there? asked Carmine. [in a low, grumbly voice] Straw, said Rufus, and the back of an old coat. Come and look.',
+    '[calmly] Carmine walked around the scarecrow, and Rufus walked around the other way. [amused] From the back there was no face at all, and from the front there was a big smile. Both boys had been right, and both had been shouting.',
+    '[slowly, warmly] Ask before you say no. What do you see from there? That question can turn a fight into a talk.',
+  ],
+};
+// Give it back to the sheep (farmers-ranchers-shoppers, pass QW, writer WQ2): Ebba wants to take her itchy wool sweater back to where it started, and the store is not the place; at the fair she sees yarn spun and a sheep shorn, and she works the trip backward to the sheep. Its facts are the lesson's: first comes a sheep, next somebody cuts its wool, like a haircut, then the wool is spun into yarn, and last the yarn becomes a sweater. Grandma takes her, and she washes her hands after the sheep.
+STORIES['farmers-ranchers-shoppers'] = {
+  about: 'an itchy wool sweater, and the girl who tried to take it back to where it started',
+  more: [{ serial: 'S5606', after: 1, alt: 'A shopkeeper beside a shelf of folded sweaters shaking her head kindly, the girl holding up her sweater' }, { serial: 'S5607', after: 2, alt: 'A woman at a spinning wheel making yarn at a fair, a rancher cutting the wool off a sheep beside her' }, { serial: 'S5608', after: 3, alt: 'The girl looking from the sleeve of her sweater to a sheep with short wool behind a fence' }, { serial: 'S5609', after: 5, alt: 'The girl holding her sweater out over the fence to the sheep, which sniffs it, her grandma laughing' }],
+  title: 'Give it back to the sheep', art: 'S5605', cast: [],
+  alt: 'A girl scratching her neck in a wool sweater, her grandma walking her to a store',
+  words: [
+    'Ebba had a new wool sweater, and it itched. She wanted to take it back to where it started, so Grandma walked her to the store.',
+    'It did not start here, said Nadia at the store. I only sell sweaters. Ebba did not know where to go next.',
+    'On Saturday Grandma took her to the fair. A woman spun soft wool into yarn at a wheel. Next to her, a rancher cut the wool off a sheep, like a haircut.',
+    'Ebba looked at the yarn, and she looked at her sleeve. She looked at the sheep, who had lost its coat.',
+    'The yarn becomes a sweater, said Ebba. Before that, somebody cut the wool, and first of all there was a sheep. So it started with you!',
+    'She held the sweater out over the fence to give it back. The sheep sniffed it and went on eating grass. So Ebba washed her hands, and she kept her sweater after all.',
+    'First comes a sheep, and next somebody cuts its wool, like a haircut. Then the wool is spun into yarn. Last, the yarn becomes a sweater.',
+  ],
+  audio: [
+    '[grumpy] Ebba had a new wool sweater, and it itched. She wanted to take it back to where it started, so Grandma walked her to the store.',
+    '[in a warm, round voice] It did not start here, said Nadia at the store. I only sell sweaters. [calmly] Ebba did not know where to go next.',
+    '[calmly] On Saturday Grandma took her to the fair. A woman spun soft wool into yarn at a wheel. Next to her, a rancher cut the wool off a sheep, like a haircut.',
+    '[pause] [curious] Ebba looked at the yarn, and she looked at her sleeve. She looked at the sheep, who had lost its coat.',
+    '[in a small, firm voice] The yarn becomes a sweater, said Ebba. Before that, somebody cut the wool, and first of all there was a sheep. So it started with you!',
+    '[amused] She held the sweater out over the fence to give it back. The sheep sniffed it and went on eating grass. [warmly] So Ebba washed her hands, and she kept her sweater after all.',
+    '[slowly, warmly] First comes a sheep, and next somebody cuts its wool, like a haircut. Then the wool is spun into yarn. Last, the yarn becomes a sweater.',
   ],
 };
 STORIES['symbols-of-our-country'] = {
@@ -16018,6 +16353,8 @@ export const COURSE_STORIES = {
   // Pick for the weather (clear, windy and cold, and a hat that stays on) and Where did the hill go? (the rain carried the bed's
   // soil to the path, and roots hold soil). No age is stated. Georgette stands by the gate whenever the wagon rolls alone.
   'science-1': { title: 'The wagon on Georgette\'s hill', about: 'pots sorted two ways, a wagon with no handle, a guess that stayed put, two bangs on a pot, a flag on a sunny day, and soil that the rain carried down the hill', art: 'CS721', alt: 'A woman in a red coat at the door of a garden shed with three children, trays of seedlings on a bench beside them', cast: ['Chloe', 'Mike', 'Frederick', 'Georgette'], words: ['On Monday, Georgette had a job for three helpers. Her seedlings had to ride down the garden path to the new bed.', 'Georgette asked for the clay pots. Chloe had lined up every pot by color. Now she sorted the same pots into clay and plastic. The pots did not change, said Chloe. My way of sorting did.', 'Mike found the wagon, and its handle was gone. I cannot pull it, he said, but I can push it from behind. Then he spied the handle under a bench, and Georgette fastened it on.', 'On Tuesday the empty wagon rolled down the path too fast, and Mike pulled back to slow it. Where would it stop if nobody held on? asked Chloe.', 'Say your guess before we test it, said Frederick, and he pushed a stick into the ground. I think it will stop here. They let the wagon roll three times, with Georgette on watch by the gate. Chloe marked each stop with a stone.', 'All three stones lay far past the stick, and Mike reached out to move it. No, said Frederick, the stick stays, and the stones stay. I guessed wrong, and look what I found out!', 'On Wednesday, Mike filled the wagon at the hilltop, and Chloe dug holes at the bottom. He was too far away to hear. So she banged a pot two times to tell him to wait.', 'To Mike, two bangs meant come now. Down he came with twelve seedlings, and there were only three holes. We never agreed on a code, said Chloe, so let us agree first! They tried it close by, and then from the hilltop.', 'On Thursday the sun shone. Mike ran out in his t-shirt and right back in. The sky is clear, he said, but the flag is flying, and the air is cold! He went out again in a warm hat that stayed on.', 'That night it rained hard. By morning a heap of soil lay across the path below the new bed. The bed had a dip in it.', 'Who moved our soil? asked Mike. Frederick found thin tracks running from the bed to the path. The rain did, he said. Water runs downhill, and it carried the loose bits along with it.', 'The grassy part of the hill kept its soil, said Chloe. Roots hold the soil, said Georgette. So they wheeled the soil back up and planted every seedling.', 'You asked, and you tested, said Georgette. I am thankful for you all. Then everybody washed their hands, and Mike washed the wagon too.', 'One thing can be sorted in many ways. Say your guess, test it, and trust the marks. Agree on a code first. When the soil is gone, look downhill.'], more: [{ serial: 'CS722', after: 1, alt: 'A girl kneeling by two groups of pots, clay pots of many colors in one and plastic pots of many colors in the other' }, { serial: 'CS723', after: 2, alt: 'A boy pulling an old wagon along the garden path by its handle, the woman in the red coat walking beside him' }, { serial: 'CS724', after: 5, alt: 'Three stones in a row on the path far past a stick in the ground, one boy reaching for the stick and another boy holding up a hand' }, { serial: 'CS725', after: 7, alt: 'A boy arriving with a wagon full of seedlings beside a girl who holds a pot and a spoon, three small holes in the ground' }, { serial: 'CS726', after: 10, alt: 'A boy kneeling by thin tracks in the mud that run from a garden bed down to a heap of soil on the path, two children looking on' }], audio: ['[calmly] On Monday, Georgette had a job for three helpers. Her seedlings had to ride down the garden path to the new bed.', '[calmly] Georgette asked for the clay pots. Chloe had lined up every pot by color. Now she sorted the same pots into clay and plastic. [in a bright, quick voice] The pots did not change, said Chloe. My way of sorting did.', '[calmly] Mike found the wagon, and its handle was gone. [in a husky little voice] I cannot pull it, he said, but I can push it from behind. [calmly] Then he spied the handle under a bench, and Georgette fastened it on.', '[calmly] On Tuesday the empty wagon rolled down the path too fast, and Mike pulled back to slow it. [in a bright, quick voice] Where would it stop if nobody held on? asked Chloe.', '[in a soft, careful voice] Say your guess before we test it, said Frederick, and he pushed a stick into the ground. I think it will stop here. [calmly] They let the wagon roll three times, with Georgette on watch by the gate. Chloe marked each stop with a stone.', '[calmly] All three stones lay far past the stick, and Mike reached out to move it. [pause] [in a soft, careful voice] No, said Frederick, the stick stays, and the stones stay. I guessed wrong, and look what I found out!', '[calmly] On Wednesday, Mike filled the wagon at the hilltop, and Chloe dug holes at the bottom. He was too far away to hear. So she banged a pot two times to tell him to wait.', '[amused] To Mike, two bangs meant come now. Down he came with twelve seedlings, and there were only three holes. [in a bright, quick voice] We never agreed on a code, said Chloe, so let us agree first! [calmly] They tried it close by, and then from the hilltop.', '[calmly] On Thursday the sun shone. Mike ran out in his t-shirt and right back in. [in a husky little voice] The sky is clear, he said, but the flag is flying, and the air is cold! [calmly] He went out again in a warm hat that stayed on.', '[softly] That night it rained hard. [calmly] By morning a heap of soil lay across the path below the new bed. The bed had a dip in it.', '[in a husky little voice] Who moved our soil? asked Mike. [calmly] Frederick found thin tracks running from the bed to the path. [in a soft, careful voice] The rain did, he said. Water runs downhill, and it carried the loose bits along with it.', '[in a bright, quick voice] The grassy part of the hill kept its soil, said Chloe. [in a warm, low voice] Roots hold the soil, said Georgette. [calmly] So they wheeled the soil back up and planted every seedling.', '[in a warm, low voice] You asked, and you tested, said Georgette. I am thankful for you all. [amused] Then everybody washed their hands, and Mike washed the wagon too.', '[slowly, warmly] One thing can be sorted in many ways. Say your guess, test it, and trust the marks. Agree on a code first. When the soil is gone, look downhill.'] },
+  // A line for the mayor (civics-1, pass QW, writer WQ2): one week before the new park opens, woven through the course's lessons in their order: the compass rose and two blocks east, El Paso on the map of Texas, the mayor who leads the city, an old photograph made back then, a line with longest ago at its left end, disagreeing kindly, a sign read by its red circle, a good traded for a service, and a farmer who is a producer and a consumer. Cira is the child of this story; Chloe, Mike and Georgette are the core cast, as themselves.
+  'civics-1': { title: 'A line for the mayor', about: 'a card from the mayor, a park two blocks east, an old photograph, a line of pictures with longest ago at its left end, and a sign that said no bikes with no words at all', art: 'CS731', alt: 'A woman in a red coat drawing a map at a table for a small girl, a card from the mayor beside them', cast: ['Chloe', 'Mike', 'Georgette'], words: ['On Monday a card came from the mayor. The new park would open on Saturday. But where is it? asked Cira. Georgette drew her a map, with a compass rose in the corner.', 'The park was two blocks east of Cira\'s house. Cira, Mike and Chloe walked there with Georgette, one block, two blocks. How do we get home? asked Mike. West, said Cira, because east and west are opposites.', 'On Tuesday a postcard came from Cira\'s cousin in El Paso. They found the city on a map of Texas, in the far west. Is that two blocks too? asked Mike. It was a good deal more.', 'On Wednesday they wondered who would open the park. The president! said Chloe. The president leads the whole country, said Georgette. The mayor leads our city. Good, said Mike. A mayor is near enough to walk.', 'On Thursday Georgette showed them an old photograph of the park\'s corner. Somebody who was there had made it. People came here in a wagon, said Cira. I can see the horse!', 'They made a line of pictures for the mayor. The wagon went at the left end, for longest ago. An early car came next. The newest goes at the right end, said Chloe, and she drew the park.', 'On Friday the line needed a frame, and Mike wanted red. I see it another way, said Chloe, because green would look like the grass. We both want it bright, said Mike, so red goes on top and green below!', 'On Saturday Mike rode his bike to the park. Georgette walked beside him. A sign at the gate showed a bike in a red circle, with a line across it. A red circle with a line says no, said Mike, and the picture tells me what. No bikes here!', 'Inside, a baker had a table of rolls, and Chloe had her face paints. The baker\'s little boy wanted to be a tiger. A roll is a good, said Chloe, and painting a face is a service. Let us trade!', 'Next to them a farmer sold her corn. Then she bought a roll for herself. She is a producer at her table, said Cira, and a consumer at the baker\'s. One person can be both!', 'At noon the mayor cut the ribbon, and the children gave her the line. She hung it by the gate.', 'When the sun was low, they walked home with Georgette. West, said Mike, before anybody could ask. He was right, and he knew it.', 'A compass rose shows the way, and a mayor leads the city. The left end of a line has what happened longest ago. Say what you think kindly, and trade what you make.'], more: [{ serial: 'CS732', after: 1, alt: 'Three small children and the woman in the red coat walking along a sidewalk toward a park gate' }, { serial: 'CS733', after: 4, alt: 'The woman in the red coat showing an old photograph of a horse and a wagon to three small children' }, { serial: 'CS734', after: 5, alt: 'A long strip of paper with a wagon drawn at the left end, an early car in the middle and a park at the right end, a small girl drawing on it' }, { serial: 'CS735', after: 7, alt: 'A small boy holding his bike at a park gate, looking up at a sign with a bike inside a red circle with a line across it, the woman in the red coat beside him' }, { serial: 'CS736', after: 8, alt: 'A small girl painting a tiger face on a little boy beside a baker and his table of rolls' }], audio: ['[cheerful] On Monday a card came from the mayor. The new park would open on Saturday. [in a clear, eager voice] But where is it? asked Cira. [calmly] Georgette drew her a map, with a compass rose in the corner.', '[calmly] The park was two blocks east of Cira\'s house. Cira, Mike and Chloe walked there with Georgette, one block, two blocks. [in a husky little voice] How do we get home? asked Mike. [in a clear, eager voice] West, said Cira, because east and west are opposites.', '[calmly] On Tuesday a postcard came from Cira\'s cousin in El Paso. They found the city on a map of Texas, in the far west. [in a husky little voice] Is that two blocks too? asked Mike. [amused] It was a good deal more.', '[calmly] On Wednesday they wondered who would open the park. [in a bright, quick voice] The president! said Chloe. [in a warm, low voice] The president leads the whole country, said Georgette. The mayor leads our city. [in a husky little voice] Good, said Mike. A mayor is near enough to walk.', '[calmly] On Thursday Georgette showed them an old photograph of the park\'s corner. Somebody who was there had made it. [in a clear, eager voice] People came here in a wagon, said Cira. I can see the horse!', '[calmly] They made a line of pictures for the mayor. The wagon went at the left end, for longest ago. An early car came next. [in a bright, quick voice] The newest goes at the right end, said Chloe, and she drew the park.', '[calmly] On Friday the line needed a frame, and Mike wanted red. [in a bright, quick voice] I see it another way, said Chloe, because green would look like the grass. [in a husky little voice] We both want it bright, said Mike, so red goes on top and green below!', '[calmly] On Saturday Mike rode his bike to the park. Georgette walked beside him. A sign at the gate showed a bike in a red circle, with a line across it. [pause] [in a husky little voice] A red circle with a line says no, said Mike, and the picture tells me what. No bikes here!', '[calmly] Inside, a baker had a table of rolls, and Chloe had her face paints. The baker\'s little boy wanted to be a tiger. [in a bright, quick voice] A roll is a good, said Chloe, and painting a face is a service. Let us trade!', '[calmly] Next to them a farmer sold her corn. Then she bought a roll for herself. [in a clear, eager voice] She is a producer at her table, said Cira, and a consumer at the baker\'s. One person can be both!', '[warmly] At noon the mayor cut the ribbon, and the children gave her the line. She hung it by the gate.', '[calmly] When the sun was low, they walked home with Georgette. [in a husky little voice] West, said Mike, before anybody could ask. [warmly] He was right, and he knew it.', '[slowly, warmly] A compass rose shows the way, and a mayor leads the city. The left end of a line has what happened longest ago. Say what you think kindly, and trade what you make.'] },
 };
 export function courseStoryFor(courseId) { return COURSE_STORIES[courseId] || null; }
 // Second long stories (pass MH, Mikey: "I think we need long stories for both the first full completion of a lesson (before
@@ -20332,9 +20669,8 @@ STORIES["adding-to-20"].audio = ["Leo had crayons in both pockets, three in one 
 STORIES["subtracting-to-20"].audio = ["[birds chirping on a wire] Fifteen small brown birds sat on the wire, and Ana counted them twice to be sure. Fifteen.", "[wings flapping away] Then six flew away at once, flap, flap, off over the roof. [curious] How many were left?", "[a little frustrated] Ana started to count all over again, but the birds kept hopping and moving. Counting from one was slow.", "[pause] [thoughtful] Ana thought of ten. Fifteen is ten and five, she told Grandpa. [slowly] Five flew, and that lands on ten. One more flew, and ten take away one is nine.", "[pleased] Nine! Nine birds were left on the wire. Ana counted them the slow way to check, and it was nine, the same answer.", "Then two more flew off, so nine became eight, then seven. Seven birds. [a flurry of wings] Then all of them left at once, [amused] and that was zero.", "[slowly, warmly] Land on ten first, and take a rest there. Then take away the rest."];
 STORIES["tens-and-ones"].audio = ["[sticks clattering] Sam had a pile of craft sticks, flat and smooth, and his teacher asked how many. He started counting one at a time, but the pile did not seem to get any smaller.", "Then she handed him rubber bands. Ten sticks and one band made a bundle, so Sam counted ten [a rubber band snapping] and snapped a band on.", "[steady] He made three bundles, and four sticks were left over, not enough for another bundle.", "Three tens and four ones. Three, four. [delighted] Thirty-four! He read the number right off the bundles.", "[confident] His friend had five bundles and two loose, fifty-two. Sam could read it without counting a single stick.", "[cheerful] Then they pushed all their sticks together on the table. [calmly] Eight bundles and six loose ones. [delighted] Eighty-six! they said at once, and their teacher laughed.", "[slowly, warmly] Tens come in bundles. The ones are the loose ones."];
 STORIES["comparing-to-100"].audio = ["[buttons rattling in jars] Grandma had two big jars of buttons, and Rosa wanted the one with more for her sewing. [curious] The jars looked the same size, and both were nearly full.", "[thoughtful] Rosa did not want to count a hundred buttons one by one, so there had to be a faster way.", "[pleased] So she made stacks of ten. The first jar had six stacks and two loose. Sixty-two.", "The second jar had four stacks and eight loose, forty-eight. [in a warm, teasing voice] Eight loose ones is more than two, said Grandma, so which jar wins?", "[pause] [sure] The first one, said Rosa. Six tens is more than four tens, so the ones do not even matter. Sixty-two is greater than forty-eight!", "[pleased] Rosa took that jar and sewed six buttons on her coat. That left fifty-six, which was still more than forty-eight.", "[slowly, warmly] Look at the tens first. If the tens match, the ones decide."];
-STORIES["sun-moon-patterns"].audio = ["[birds at dawn] Rosa woke early and saw the sun come up over the fence. The next day it came up over the fence again, and the next. [curious] Was it always the same fence?", "[determined] She decided to check, every morning for a week. She made a chart with a sun for each day.", "[steady] Every morning it rose in the east, over the fence. Every evening it set in the west, behind the far hill. Not once did it change.", "[softly, night crickets] Then she watched the moon. One night it was a thin curve. A few nights later it was half, and a week after that it was round and full.", "[slow, wondering] The moon changed shape a little each night, round, then thin, then round again. It was slow, but it was the same every month.", "[proud] Rosa showed her chart to the class. The sun in the east, the sun in the west, and the moon getting round. Patterns that repeat.", "[slowly, warmly] The sun and moon follow patterns that repeat."];
-STORIES["water-changes"].audio = ["Leo left an ice cube on the step. It was hard, cold and slippery, but when he came back it was a puddle. [puzzled] Where did the ice go?", "[gently amused] Nowhere, said Mom. It is right there. The sun warmed it, and heat melts ice into water.", "[a freezer door opening and closing] Leo scooped the puddle into a tray and put the tray in the freezer. It was cold in there, very cold.", "[amazed] In the morning it was hard again, an ice cube, the same water frozen back.", "[thoughtful] Cold makes ice, and heat melts it back, round and round. The water never left. It just changed.", "[playful] Leo tried a snowball next. Warm hands melted it into water, and the freezer froze it into ice again. He did it three times.", "[slowly, warmly] Cold makes ice. Heat melts it back to water."];
-STORIES["animal-needs"].audio = ["[a puppy whining] The puppy whined, and Ana did not know why. It had a collar, a name and a squeaky toy, and it still whined.", "[gently] A puppy needs more than a name, said Dad. Think about what you need every day.", "[eager] Food! Ana filled the bowl, [crunching] and the puppy ate, crunch, crunch, and then it whined again. [eager] Water! Ana filled the dish, and the puppy lapped and lapped.", "It was still tired, so Ana made it a soft bed in the corner. A blanket, a pillow, a home. [softly] The puppy curled up there and slept.", "[relieved] Fed, watered and rested, the puppy stopped whining. It had what it needed.", "[warm] Every morning after that, Ana checked three things, the bowl, the dish and the bed. Food, water and a home. The puppy grew big and happy.", "[slowly, warmly] Animals need food, water and a home."];
+STORIES["sun-moon-patterns"].audio = ["[birds at dawn] Rosa woke early and saw the sun come up over the fence. The next day it came up over the fence again, and the next. [curious] Was it always the same fence?", "[determined] She decided to check, every morning for a week. She made a chart with a sun for each day.", "[steady] Every morning it rose in the east, over the fence. Every evening it set in the west, behind the far hill. Not once did it change.", "[softly, night crickets] Then she watched the moon. One night it was a thin curve. A few nights later it was half, and a week after that it was round and full.", "[slow, wondering] The moon looked a little different each night, round, then thin, then round again. It was slow, but it was the same every month.", "[proud] Rosa showed her chart to the class. The sun in the east, the sun in the west, and the moon getting round. Patterns that repeat.", "[slowly, warmly] The sun and moon follow patterns that repeat."];
+STORIES["water-changes"].audio = ["Leo left an ice cube on the step. It was hard, cold and slippery, but when he came back it was a puddle. [puzzled] Where did the ice go?", "[gently amused] Nowhere, said Mom. It is right there. The sun warmed it, and heat melts ice into water.", "[a freezer door opening and closing] Leo scooped the puddle into a tray and put the tray in the freezer. It was cold in there, very cold.", "[amazed] In the morning it was hard again, an ice cube, the same water frozen back.", "[thoughtful] Cold makes ice, and heat melts it back, round and round. It was the same water each time. It just changed.", "[playful] Leo tried a snowball next. Warm hands melted it into water, and the freezer froze it into ice again. He did it three times.", "[slowly, warmly] Cold makes ice. Heat melts it back to water."];
 STORIES["the-steady-beat"].audio = ["[a clock ticking] Tick, tick, tick. The clock on the wall kept time, and Mia tapped along on her knees. Then the music teacher played a song and told her to keep tapping.", "[confused] The song had lots of notes, fast ones and slow ones. Mia did not know where to tap.", "[gently] Listen under the notes, said the teacher. There is a pulse down there, even, like the clock.", "Mia listened, and there it was. [steady tapping] Tap, tap, tap, steady, under it all. The beat.", "[delighted] She found it and tapped it. The notes danced on top while the beat stayed steady underneath.", "The song had a clock inside it. [a radio playing, tapping along] Mia tapped the beat to the radio all the way home.", "[slowly, warmly] The beat is the even pulse under a song, like a clock."];
 STORIES["high-and-low"].audio = ["[a bird tweeting, a cow mooing] The bird sang, tweet, and the cow mooed, moo. Kai said they were the same sound, but his sister said one was high and one was low.", "[puzzled] What did high and low mean for a sound? A sound was not up or down, and Kai did not get it.", "[piano notes climbing] Inside, on the piano, Kai walked his fingers to the right. The notes climbed higher and higher, toward the bird.", "[piano notes sinking] Then he walked his fingers to the left, and the notes sank lower and lower, toward the cow.", "[understanding] High and low is pitch. The bird was high and the cow was low, and Kai could hear it now.", "He played a bird way up on the right, and then a cow way down on the left. [laughing] His sister laughed.", "[slowly, warmly] High and low is pitch. On a piano, right is higher."];
 STORIES["loud-and-soft"].audio = ["Ana stood on the sidewalk with her mom. The parade drum was so loud that Ana covered her ears. [a loud parade drum] Boom! Boom! [very softly] That night her mom sang a lullaby so soft that Ana could barely hear it.", "[curious] Why not sing loud too? Ana asked. Mom smiled and said that loud and soft are for different jobs.", "[bold] The drum had to reach the whole street, everyone at once, so it was loud.", "[softly] The lullaby had to reach one sleepy girl, just Ana, so it was soft.", "[explaining] A song can grow louder or fade away, and that is called dynamics. Loud, soft, and all the steps between.", "[whispering] Ana sang to her doll, soft as a whisper. [a pot lid banging] Then she marched with a pot lid, loud as a drum. Both were right.", "[slowly, warmly] Loud and soft is dynamics. A song can grow louder or fade."];
@@ -20344,9 +20680,9 @@ STORIES["silent-e"].audio = ["Leo read cap, a hat, and put it on. Then he saw ca
 STORIES["read-the-sentence"].audio = ["Rosa read the words one at a time. [flat, word by word] The. Dog. Is. Out. Four words, said like a list, and she did not know when to stop.","[thoughtful] A sentence is not a pile of words. It has a start and an end, and Rosa had to find both.","[gently] Start at the capital letter, said her teacher, the big T. Read across, and stop at the period, the little dot.","[smoothly] The dog is out. Rosa read from the capital to the period, and now it said one whole thing. [delighted] A dog was out!","[steady] On the next line, Rosa read from the capital to the period again. The big dog. [puzzled] But what about the dog, and what did he do? Nobody said! [thoughtful] So a big letter and a period were not enough.","[warm, excited] So Rosa read the whole page that way, asking each line if it was whole. One sentence ended with a question mark, and one ended with an exclamation point.","[slowly, warmly] A sentence says one whole thing. It starts with a capital letter, and it ends with a mark."];
 STORIES["what-happened"].audio = ["Sam told the story of his kite. [jumbled, hurried] Dad got it down, it went up, it got stuck. [puzzled] His mom looked confused and asked what happened first.","[thoughtful] All of it was true, but it was in the wrong order, with the end at the start.","[wind blowing] Sam tried again. First, the kite went up, high in the wind. Then it caught in a tree and got stuck.","[clear, in order] Last, Dad reached up and got it down. Three little words, first, then, last, and now the day made sense.","[pleased] Mom nodded, because she could see it now. Up, stuck, down, in that order.","[warm] Sam told the story again at dinner, in new words this time. What happened stayed the same, first, then, last, and everyone understood it.","[slowly, warmly] First, then and last put the parts in order. The words can change, but what happened has to stay the same."];
 STORIES["leaders-near-and-far"].audio = ["[curious] Kai heard about a mayor, a governor and a president, all in one day. Three leaders, and he thought they all did the same job.", "[explaining] They do the same kind of job, said his teacher, for places of different sizes. Small, medium and big.", "[warm] The mayor leads the city, and that is near. Kai could walk to the town hall, and the mayor had cut the ribbon at his park.", "The governor leads the whole state, which is bigger, [emphatic, proud] and Texas is huge. That is farther. The president leads the whole country, and that is far.", "[a pencil drawing] Kai drew three circles. A small one was for the city, and a bigger one around it was for the state. The biggest was for the country.", "The mayor went in the small circle and the governor in the middle. The president went in the big one. [slowly] Near, farther, far.", "[slowly, warmly] Mayor for the city, governor for the state, president for the country."];
-STORIES["goods-and-services"].audio = ["[a busy street] Mia bought a hat and got a haircut on the same street. Both cost money and both came from a shop. Only one of them went home in a bag.", "[puzzled] The haircut was not a thing she could hold, so what had she paid for?", "The hat was a good, a thing you can buy, put on, take off and keep. [a bag rustling] Goods go in bags.", "The haircut was a service, work someone did for her. [scissors snipping] Snip, snip. She could not put it in a bag, but she had it.", "[warm] Both were paid for with money, and money comes from work. Mom worked at the bakery, and that paid for the hat and the haircut.", "[pleased] Mia looked down the street. The toy shop sold goods and the car wash sold a service. She could tell them apart now.", "[slowly, warmly] Goods are things. Services are work done for you."];
-STORIES["maps-of-my-world"].audio = ["[puzzled] Sam had a map of his yard, and it said north at the top. He turned it every way, and he still could not tell which way was which.", "[patient] The map needed one true direction to start from, and Dad said to wait for the sun.", "[morning birds] The sun rose over the fence, so that way was east. Sam faced the sun and turned the map until its east side pointed at the fence.", "[slowly, turning] Now north was on his left, where the tree stood. South was on his right, by the door. West was behind him. Four directions, like a cross laid over the yard.", "[proud] Sam drew the cross on the map, north, south, east and west. Now he would never have to wait for the sun again.", "He walked the yard, north to the tree, east to the fence and south to the door. Then west, back toward the house. [satisfied] The map matched the world.", "[slowly, warmly] North, south, east, west. The sun rises in the east."];
-STORIES["signs-around-town"].audio = ["[cars braking at a stop sign] Rosa watched a red sign with eight sides, and every car that came to it stopped. Nobody told the drivers to. [curious] How did they all know?", "[explaining] The sign told them, all of them at once, and that is what signs do.", "[steady] A stop sign says stop, in red, with eight sides. A green sign says the street's name, like Oak Street, that way.", "[careful] A yellow sign says to slow down, because something is ahead. This one had children on it, so a school was ahead.", "[confident] Rosa read the signs all the way home, stop, Oak Street and school. She knew what each one meant.", "Then she made a sign for her room, red with eight sides, and it said stop. Her brother stopped at the door. [triumphant, giggling] It worked.", "[slowly, warmly] Signs tell everyone the same thing at once."];
+STORIES["goods-and-services"].audio = ["[a busy street] Mia bought a hat and got a haircut on the same street. Both cost money and both came from a shop. Only one of them went home in a bag.", "[puzzled] The haircut was not a thing she could hold, so what had she paid for?", "The hat was a good, a thing people make that you can buy and touch. [a bag rustling] This good went home in a bag.", "The haircut was a service, work someone did for her. [scissors snipping] Snip, snip. She could not put it in a bag, but she had it.", "[warm] Both were paid for with money, and money comes from work. Mom worked at the bakery, and that paid for the hat and the haircut.", "[pleased] Mia looked down the street. The toy shop sold goods and the car wash sold a service. She could tell them apart now.", "[slowly, warmly] Goods are things. Services are work done for you."];
+STORIES["maps-of-my-world"].audio = ["[puzzled] Sam had a map of his yard, and it said north at the top. He turned it every way, and he still could not tell which way was which.", "[patient] The map needed one true direction to start from, and Dad said to wait for the sun.", "[morning birds] The sun rose over the fence, so that way was east. Sam faced the fence where the sun came up, and he turned the map until its east side pointed at it.", "[slowly, turning] Now north was on his left, where the tree stood. South was on his right, by the door. West was behind him. Four directions, like a cross laid over the yard.", "[proud] Sam drew the cross on the map, north, south, east and west. Now he would never have to wait for the sun again.", "He walked the yard, north to the tree, east to the fence and south to the door. Then west, back toward the house. [satisfied] The map matched the world.", "[slowly, warmly] North, south, east, west. The sun rises in the east."];
+STORIES["signs-around-town"].audio = ["[cars braking at a stop sign] Rosa watched a red sign with eight sides, and every car that came to it stopped. Nobody told the drivers to. [curious] How did they all know?", "[explaining] The sign told them, all of them at once, and that is what signs do.", "[steady] A stop sign says stop, in red, with eight sides. A green sign says the street's name, like Oak Street, that way.", "[careful] A yellow sign says be careful, and its picture tells what may be ahead. This one had a deer on it, so a deer might cross the road.", "[confident] Rosa read the signs all the way home, stop, Oak Street and deer. She knew what each one meant.", "Then she made a sign for her room, red with eight sides, and it said stop. Her brother stopped at the door. [triumphant, giggling] It worked.", "[slowly, warmly] Signs tell everyone the same thing at once."];
 STORIES["symbols-of-our-country"].audio = ["[curious] Leo saw a picture of a bell with a big crack in it. Why keep a broken bell? His teacher said it was famous.", "[puzzled] Famous for what? A crack is a crack, and Leo did not get it.", "[gently] The Liberty Bell has the word Liberty on it, and liberty means freedom. A crack grew in it long ago, and they kept the bell anyway.", "[harbor waves, gulls] The Statue of Liberty holds up a torch to welcome people. She stands in the harbor, green and tall.", "[respectful] The Alamo is an old mission in Texas where Texans fought, and people remember what happened there. And the flag stands for the whole country.", "[proud] Each one stands for something bigger than itself. Leo drew all four, the bell, the torch, the mission and the flag.", "[slowly, warmly] The bell, the statue, the Alamo and the flag stand for us."];
 STORIES["sort-by-looks"].audio = ["[playful] Theo's toy box was a jumble. Blocks, a red ball, a teddy bear and three socks were all mixed up. [warmly] Dad said, Let's sort it out.", "Theo made a red pile and a blue pile. The red ball and the red sock went together, and the blue block with the blue sock. [pleased] Sorting by color was easy.", "Then Dad held up a brown block and the brown teddy bear. [curious] Where do these two go? he asked. [puzzled] Theo frowned. The same color, but they did not feel the same at all.", "[a wooden knock] He squeezed the block. It was hard, and it was made of wood. He squeezed the bear. [softly] It was soft, and it was made of cloth.", "[bright] So Theo sorted a new way. Hard things went in the box, and soft things went on the shelf. Now the bear and the block were apart, and both fit.", "[laughing] Dad laughed. The same toys, two ways to sort them, he said. Theo liked that. Tomorrow he might sort by shape, with the round ball all by itself.", "[slowly, warmly] Look at a thing and touch it. Its shape, color, feel and material tell you where it goes."];
 STORIES["magnets-k"].audio = ["[a jar clattering to the floor] Nora bumped the table, and the jar fell off. Paper clips went all over the rug, under the chair and under the couch. [sighs] Picking them up one by one would take all day.", "Grandpa came in with a red horseshoe magnet. [kindly] Try this, he said, but a magnet never goes in your mouth.", "Nora held the magnet near the rug. [small metal clicks] Click, click, click. [amazed] The paper clips jumped up and stuck to it before it even touched them.", "Three buttons were on the rug too, but they did not jump. [puzzled] Why not? asked Nora. A magnet pulls iron and steel, said Grandpa. A paper clip is made of steel, and these buttons are not.", "Then Grandpa gave her a second magnet. Nora put the two ends together, and snap, they pulled tight. [surprised] She turned one around, and now they pushed apart. She could feel the push in her hands.", "The jar went back on the shelf, full again. The magnet went on the fridge, holding up Nora's drawing. [warmly] The fridge door is steel too, said Grandpa, and a magnet pulls right through the paper.", "[slowly, warmly] A magnet pulls things made of iron or steel. Magnets can pull, and they can push."];

@@ -628,7 +628,9 @@ for (const [, cs, id] of LONG_ENTRIES) {
     // Since round three's alignment read, the rows whose background holds the street, the creek or the beach. Since pass NZ without
     // S1256, the girl at the parade, whose mom stands behind her on the sidewalk in its prompt (EARMARKS A189), and since round one's
     // picture read without S239, whose dad watches from the foot of the ladder, and S1699, singing to her doll at home, 55 in all.
-    'S374', 'S375', 'S408', 'S1680', 'S1686', 'S1687', 'S1719', 'CS392', 'CS395', 'CS563', 'CS564',
+    // Since pass QW without S1686, the yellow sign of The sign that stopped everyone, which shows a deer and no child (writer WQ2's
+    // mend: the lesson's yellow sign says watch for deer, and its school sign is another sign).
+    'S374', 'S375', 'S408', 'S1680', 'S1687', 'S1719', 'CS392', 'CS395', 'CS563', 'CS564',
     // Since pass PP without the eighteen rows that story fixer KFS gave a grown-up or took away from the water (S222, S263, S275, S314,
     // S1520, S1522, S1576, S1593, S2784, S3245, S3659, S3699, S3701, S3702, S3774, CS391, CS394 and CS396; the story read KRS, its G7).
     // Since pass QQ without S1534, whose mom kneels beside him (writer WQ's Two buckets, told anew).

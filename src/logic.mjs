@@ -6275,6 +6275,78 @@ function LETTER_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.3A in part (use a resource such as a picture dictionary or digital resource to find words; this lesson teaches finding a word\'s page by its first letter and what a picture dictionary can and cannot tell you, and leaves out the child using a real dictionary or digital resource, which the app cannot see).'],
     generators: ['qr8-dict-turn', 'qr8-dict-same', 'qr8-dict-order', 'qr8-dict-between', 'qr8-dict-help'],
   },
+  // A first little book, and a second (pass QX, engineer YG; Common Core RF.K.4). In plain terms: every lesson before these reads a word or a line. Here a
+  // child reads a whole book, page by page, before any voice says it. The lead's word: the voice gives the instruction and never the printed line, until
+  // the child taps the speaker on the page. The pictures never tell what the words tell, so the words are what is read. The app cannot hear the reading.
+  {
+    id: 'my-first-book',
+    order: 36,
+    title: 'I Can Read This',
+    tagline: 'Your very first book',
+    requires: ['words-by-sight', 'which-way-we-read'],
+    requiresWhy: { 'words-by-sight': 'The book\'s little words, like the, has and is, come from Words we know by sight, and the rest you sound out.', 'which-way-we-read': 'You read each page the way Which way we read shows, from the left, all the way to the end.' },
+    lesson: {
+      paragraphs: ['Before you read a book, ask what you want to find out. Then read each page with your own eyes, one word at a time, and turn the page.', 'The picture on a page does not tell you everything. The words tell you the rest, so read all the way to the end of the line.', 'If a word is hard, sound it out. If you still need help, tap the speaker on the page, and then read the page again yourself.'],
+      keyIdea: 'You can read a whole book by yourself. Read every word, and the words tell you what you want to find out.',
+      example: { kind: 'icon', name: 'book~cover', caption: 'Know what you want to find out, and then read to the very last page.' },
+      pictures: [{ serial: 'P666', step: 0, alt: 'A girl of about five with long wavy red-brown hair and light freckled skin in a sky-blue sweater, sitting cross-legged on a rug with a small open picture book in her lap, one finger on the page, looking down at it with a proud smile, while her grandfather with short white hair and light skin in a brown cardigan listens from the armchair behind her' }],
+      script: [
+        { say: 'Today you will read a whole book, all by yourself! A reader starts by asking, what do I want to find out?', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'Here is a little book about somebody\'s pet. Read it to find out where he is hiding.', show: { kind: 'leaflet', text: 'My Cat', art: { kind: 'icon', name: 'book~cover' } } },
+        { say: 'Read this page with your eyes, one word at a time. If you get stuck, tap the speaker on the page. Then turn the page.', show: { kind: 'leaflet', text: 'I have a cat.', art: { kind: 'pic', name: 'cat' }, page: 1 } },
+        { say: 'Read every word on this one. There is a bed in the picture, but is that where he is?', show: { kind: 'leaflet', text: 'He is not in bed.', art: { kind: 'icon', name: 'bed' }, page: 2 } },
+        { say: 'Turn the page, and read again. What do you know now?', show: { kind: 'leaflet', text: 'The van has no cat.', art: { kind: 'icon', name: 'van' }, page: 3 } },
+        { say: 'Now somebody goes to get something. Read to see what it is, and who it is for.', show: { kind: 'leaflet', text: 'I get his milk.', art: { kind: 'icon', name: 'milk' }, page: 4 } },
+        { say: 'Go slowly here. The last word has four letters, so say the sound of every one.', show: { kind: 'leaflet', text: 'My hat has a bump.', art: { kind: 'icon', name: 'hat' }, page: 5 } },
+        { say: 'This is the last page. Read it, and you will know!', show: { kind: 'leaflet', text: 'The cat is in it.', art: { kind: 'pic', name: 'cat' }, page: 6 } },
+        { say: 'Did you find the cat? He was hiding in the hat! The picture on the last page did not show you that. You got it from the words.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat' }, b: { kind: 'pic', name: 'cat' } } },
+        { say: 'Any word you can say, somebody can write down. Cat is always c, then a, then t, in that order. Mix up the letters, and it does not say cat anymore.', show: { kind: 'letters', text: 'c a t' } },
+        { say: 'Which picture goes with a page? One of these frogs is on the log, and one is in the log. One little word tells you which, so read them all.', show: { kind: 'jot', show: 'at.frog.on.log+at.frog.in.log' } },
+        { say: 'Which page tells what the pup has? Not this one. It tells where the pup is, so keep looking.', show: { kind: 'leaflet', text: 'The pup is in the van.', art: { kind: 'icon', name: 'puppy' } } },
+        { say: 'Uh-oh, a word is missing! Look at the picture, and try a word in the gap. Has does not fit. Can does.', show: { kind: 'leaflet', text: 'The cat ___ hop.', art: { kind: 'jot', show: 'do.cat.hop' } } },
+        { say: 'Who is in the tub? Read right to the end, and watch for the word not. It is the pig!', show: { kind: 'leaflet', text: 'The dog is not in the tub.\nThe pig is in the tub.', art: { kind: 'icon', name: 'tub' } } },
+        { say: 'Is the hen in the pot? Find the word pot, and read that whole line. The answer is no, because she is in the net.', show: { kind: 'leaflet', text: 'The hen is not in the pot.\nThe hen is in the net.', art: { kind: 'icon', name: 'hen' } } },
+        { say: 'Where is the bug now? The word was tells about before, and the word is tells about now. He was in the bed before, and he is in the cup now.', show: { kind: 'leaflet', text: 'The bug was in the bed.\nThe bug is in the cup.', art: { kind: 'icon', name: 'bug' } } },
+        { say: 'Now go back to the first page, with your grown-up beside you. Read the little book out loud to them, and turn every page yourself. Ask them, where is he hiding?', show: { kind: 'leaflet', text: 'My Cat', art: { kind: 'icon', name: 'book~cover' } } },
+      ],
+    },
+    sources: ['Aligned with Common Core RF.K.4 in part (read emergent-reader texts with purpose and understanding; this lesson has the child read a book of six pages and other short pages to find something out, and choose what the words tell, and leaves out hearing the child read, which the app cannot do) and RF.K.1.B (recognize that spoken words are represented in written language by specific sequences of letters). Every word in it is one of the words in Words we know by sight or can be sounded out with letters this course has taught.'],
+    generators: ['qxg-one-fit', 'qxg-one-page', 'qxg-one-gap', 'qxg-one-find', 'qxg-one-is'],
+  },
+  {
+    id: 'my-second-book',
+    order: 37,
+    title: 'The Hen and the Bug',
+    tagline: 'A book where something goes wrong',
+    requires: ['my-first-book', 'trouble-and-fix-k'],
+    requiresWhy: { 'my-first-book': 'You read this book the same way as I Can Read This, one page at a time, by yourself first.', 'trouble-and-fix-k': 'You look for the trouble and how it is fixed, as in Something Goes Wrong, but now you read it.' },
+    lesson: {
+      paragraphs: ['Some books have a trouble in them. Something goes wrong, somebody does something about it, and then you find out how it ends.', 'When a book has two animals in it, keep track of who is who. Read the name, and then read what the line says about that one.', 'Some little books are true, and some are made up. Ask yourself, could this really happen?'],
+      keyIdea: 'Read to find the trouble, what somebody does about it, and how it ends.',
+      example: { kind: 'icon', name: 'book~cover', caption: 'Something goes wrong, somebody does something about it, and then it ends.' },
+      pictures: [{ serial: 'P667', step: 0, alt: 'A boy of about five with thick straight black hair and warm tan skin in a green striped shirt, lying on his stomach on his bed and turning the page of a small picture book, his eyes wide and his mouth open in surprise, a lamp glowing beside him' }],
+      script: [
+        { say: 'In some books, something goes wrong. You keep reading, because you want to know how it will end!', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'This book has a hen in it, and a bug, too. Read to find out what goes wrong, and how it ends.', show: { kind: 'leaflet', text: 'The Hen and the Bug', art: { kind: 'pair', a: { kind: 'icon', name: 'hen' }, b: { kind: 'icon', name: 'bug' } } } },
+        { say: 'Read the first page by yourself. What does she have?', show: { kind: 'leaflet', text: 'The hen has a bed.', art: { kind: 'icon', name: 'hen' }, page: 1 } },
+        { say: 'Uh-oh. Read this page, and tell what is wrong.', show: { kind: 'leaflet', text: 'A bug is in it!', art: { kind: 'icon', name: 'bed' }, page: 2 } },
+        { say: 'So what is the trouble? Read every word, and do not miss the word not.', show: { kind: 'leaflet', text: 'The hen can not nap.', art: { kind: 'icon', name: 'hen' }, page: 3 } },
+        { say: 'How does she feel about that? The words tell you.', show: { kind: 'leaflet', text: 'She is mad.', art: { kind: 'icon', name: 'hen' }, page: 4 } },
+        { say: 'Now read about the bug. Why did he get into her bed?', show: { kind: 'leaflet', text: 'The bug has no bed.', art: { kind: 'icon', name: 'bug' }, page: 5 } },
+        { say: 'She thinks of something! Read what she gets. Can you guess what it is for?', show: { kind: 'leaflet', text: 'The hen gets a hat.', art: { kind: 'icon', name: 'hen' }, page: 6 } },
+        { say: 'Turn the page. Was your guess right?', show: { kind: 'leaflet', text: 'The bug can nap in it.', art: { kind: 'icon', name: 'bug' }, page: 7 } },
+        { say: 'Here is the very last page. How does the book end?', show: { kind: 'leaflet', text: 'So the hen can nap.', art: { kind: 'icon', name: 'hen' }, page: 8 } },
+        { say: 'You read the whole thing! What goes wrong? The bug is in the hen\'s bed. What does somebody do about it? She gives him a hat to sleep in. And how does it end? They both get some sleep.', show: { kind: 'pair', a: { kind: 'icon', name: 'hen' }, b: { kind: 'icon', name: 'bug' } } },
+        { say: 'Which page tells the trouble? Not this one. This one tells how somebody tries to fix it.', show: { kind: 'leaflet', text: 'The hen gets a hat.', art: { kind: 'icon', name: 'hen' } } },
+        { say: 'When there are two animals, look at who is who. Who is hot here? One of them is wet, and that is the pig. So it is the dog that is hot.', show: { kind: 'leaflet', text: 'The pig is wet.\nThe dog is hot.' } },
+        { say: 'Things can change by the last line, so read to the end. Is the cat wet now? No. He dried off in the sun.', show: { kind: 'leaflet', text: 'The cat was wet.\nHe sat in the sun.\nHe is not wet.', art: { kind: 'pic', name: 'cat' } } },
+        { say: 'Is this page true, or did somebody make it up? It is true, because real frogs do this. A frog with a drum and a hat? Somebody made that up!', show: { kind: 'leaflet', text: 'A frog can sit on a twig.', art: { kind: 'pic', name: 'frog' } } },
+        { say: 'Now go back to the first page, and read the book to your grown-up. Make her sound mad! Then tell them what went wrong, and how it ended.', show: { kind: 'leaflet', text: 'The Hen and the Bug', art: { kind: 'pair', a: { kind: 'icon', name: 'hen' }, b: { kind: 'icon', name: 'bug' } } } },
+      ],
+    },
+    sources: ['Aligned with Common Core RF.K.4 in part (read emergent-reader texts with purpose and understanding; this lesson has the child read a book of eight pages and other little books, find the trouble and the end, and tell a true page from a made-up one, and leaves out hearing the child read, which the app cannot do). Its true pages come from NASA Space Place (All About the Sun), the National Park Service (Ghost Crab, Padre Island National Seashore), the Smithsonian\'s National Zoo (Gray tree frog), the University of Missouri Extension (Pigs can\'t sweat to cool off) and eXtension (Normal Behaviors of Chickens in Small and Backyard Poultry Flocks).'],
+    generators: ['qxg-two-trouble', 'qxg-two-part', 'qxg-two-who', 'qxg-two-now', 'qxg-two-true'],
+  },
   // Four lessons of what a child hears and says (new in pass QR, engineer L9; the kindergarten read's G9, item 7). None of them shows a letter.
   {
     id: 'words-in-what-we-say',
@@ -8313,6 +8385,70 @@ function STORIES1_MODULES() { return [
     },
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.6H (synthesize information to create new understanding with adult assistance) and 1.9F (recognize characteristics of multimodal and digital texts), and with Common Core RI.1.9 in part (identify basic similarities in and differences between two texts on the same topic (e.g., in illustrations, descriptions, or procedures); this lesson has the child tell what each of two books said and whether both can be right, and leaves out their pictures and their steps).'],
     generators: ['qvs4-two-new', 'qvs4-two-need', 'qvs4-two-from', 'qvs4-two-agree', 'qvs4-two-tap'],
+  },
+  // Two lessons of grade 1 (pass QX, engineer YG). Words, pictures and sounds (kindergarten) puts the parts of a true book together. The first here is about a
+  // story, whose picture and words each hold something the other does not (Common Core RL.1.7); the second is a whole page read alone, a story, a poem and a
+  // true page (RL.1.10 and RI.1.10), on a page that stays quiet until the child taps its speaker.
+  {
+    id: 'words-and-pictures-1',
+    order: 20,
+    title: 'The Picture Knows Something Too',
+    tagline: 'The words tell some of a story, and the picture tells the rest',
+    requires: ['problem-and-fix'],
+    requiresWhy: 'The Picture Knows Something Too builds on A Try Can Teach You, since you listen for what happens in a story, and now you look for it as well.',
+    lesson: {
+      paragraphs: ['A story in a book has two tellers, the words and the picture. The words can tell you what somebody is thinking, or what happened yesterday. The picture can show you where everybody is, what they look like and what they are doing.', 'Sometimes both of them tell you the same thing. Sometimes one knows a thing that the other never says, so you need them both.', 'Things can change from picture to picture, too. Look for a new place, or a dark sky where there was a sunny one.'],
+      keyIdea: 'Listen to the words, and look at the picture. Each one can tell you something about the story that the other one leaves out.',
+      example: { kind: 'jot', show: 'at.dog.in.box', caption: 'The words say the dog is scared. Only the picture tells where he is.' },
+      script: [
+        { say: 'The dog heard thunder, and he was scared. Where did he go? The words did not say. Look at the picture. He is inside the box!', show: { kind: 'jot', show: 'at.dog.in.box' } },
+        { say: 'So a story can have two tellers, the words and the picture. The words told us that the dog was scared, and the picture told us that he was in the box.', show: { kind: 'jot', show: 'at.dog.in.box' } },
+        { say: 'What did only the picture tell us this time? It was a special day, and Bear was turning six. The picture tells us that Bear is painting.', show: { kind: 'jot', show: 'do.bear.paint' } },
+        { say: 'And what did only the words tell us? It is Bear\'s birthday. You can see him paint all day long, and you will not see that.', show: { kind: 'jot', show: 'do.bear.paint' } },
+        { say: 'A picture is good at showing the setting, which is where and when a story happens. Two cousins had packed a lunch. Where are they now? At the beach, and it is day.', show: { kind: 'tale', show: 'place.beach.day' } },
+        { say: 'It can show what somebody is like, too, or what somebody has. Here is a tiny spotted hat, and here is a big striped hat.', show: { kind: 'jot', show: 'is.hat.tiny.spotted+is.hat.big.striped' } },
+        { say: 'Sometimes you need the words and the picture together. The big hat belongs to Noor. So what is Noor\'s hat like? The words say big, not tiny. The picture shows that the big one is striped, not spotted.', show: { kind: 'jot', show: 'is.hat.tiny.spotted+is.hat.big.striped' } },
+        { say: 'Do the words and the picture tell the same thing? The cat is on the box, say the words, and there she is, on the box. Yes, they do.', show: { kind: 'jot', show: 'at.cat.on.box' } },
+        { say: 'Now the words say that the frog is on the box. But look, the frog is next to it, by the box! They do not tell the same thing, so go back and check.', show: { kind: 'jot', show: 'at.frog.by.box' } },
+        { say: 'Here are the first picture and the last picture of a story. What changed? She went from the woods to the barn, so only the place changed. It is still day.', show: { kind: 'tale', show: 'place.woods.day+place.barn.day' } },
+        { say: 'And here? It is the same pond, by day and then at night. Only the time of day changed.', show: { kind: 'tale', show: 'place.pond.day+place.pond.night' } },
+        { say: 'This time look at everything. First it is day in the garden, and then it is night on a snowy hill. The place and the time both changed!', show: { kind: 'tale', show: 'place.garden.day+place.snow.night' } },
+        { say: 'Your turn. The cat got up very early, before anybody else. Now look at the picture. Is it digging, or is it singing?', show: { kind: 'jot', show: 'do.cat.dig' }, voices: [['Is it digging, or is it singing?', 'ask', 'turn']] },
+        { say: 'Did you say that the cat is digging? You got that from the picture, all by yourself.', show: { kind: 'jot', show: 'do.cat.dig' } },
+        { say: 'Now open a storybook with your grown-up. They read one page out loud. Then you look, and tell them one thing the picture knows that the words did not say.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Common Core RL.1.7 (use illustrations and details in a story to describe its characters, setting, or events).'],
+    generators: ['qxg-pic-saw', 'qxg-pic-heard', 'qxg-pic-both', 'qxg-pic-agree', 'qxg-pic-changed'],
+  },
+  {
+    id: 'read-it-all-1',
+    order: 21,
+    title: 'Read It to the End',
+    tagline: 'A story, a poem and a true page, all by yourself',
+    requires: ['words-and-pictures-1', 'read-with-a-question', 'quick-words-3'],
+    requiresWhy: { 'words-and-pictures-1': 'You know what a picture can tell, and now you read a page that has none.', 'read-with-a-question': 'You read with something you want to find out, as in One Question in Your Pocket.', 'quick-words-3': 'The pages use the quick words from Reading words and sentences, so you know them right away.' },
+    lesson: {
+      paragraphs: ['You can read a whole page yourself. Start at the top, keep going to the last line, and then think about what you read. If you lose your place, go back one line.', 'A story has somebody in it, and something happens to them. A poem has short lines, and some of them rhyme. A true page tells about the real world.', 'When somebody asks you about the page, you do not have to guess. Go back and find the line that tells you.'],
+      keyIdea: 'Read to the very last line. Then go back and find the line that answers the question.',
+      example: { kind: 'icon', name: 'book', caption: 'Read all of it once. Then go back for the line you need.' },
+      pictures: [{ serial: 'P668', step: 0, alt: 'A girl of about six with two neat black braids and deep brown skin in a yellow raincoat, sitting on a wide window seat with an open book on her knees while rain runs down the window behind her, looking up from the page with a big smile' }],
+      script: [
+        { say: 'You know a lot of words now. So today you will read whole pages of a book by yourself, a story, a poem and a true page.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Here is a story, and it has somebody in it. Read it to find out what he wants to go after. Take your time, and tap the speaker if you need help.', show: { kind: 'leaflet', long: true, text: 'Zeke has a pet snail, and it is lost. He looks in the sink. He looks under the bed. It is not there! Then he sees a trail on the steps. It shines in the light. Zeke goes after the trail, and there is the snail, at the top!' } },
+        { say: 'What helped Zeke find his pet? The trail did. If you are not sure, go back and find the line about the trail.', show: { kind: 'leaflet', long: true, text: 'Zeke has a pet snail, and it is lost. He looks in the sink. He looks under the bed. It is not there! Then he sees a trail on the steps. It shines in the light. Zeke goes after the trail, and there is the snail, at the top!' } },
+        { say: 'Was it a slow snail or a fast one? The page never said. If it is not on the page, it is not the answer.', show: { kind: 'leaflet', long: true, text: 'Zeke has a pet snail, and it is lost. He looks in the sink. He looks under the bed. It is not there! Then he sees a trail on the steps. It shines in the light. Zeke goes after the trail, and there is the snail, at the top!' } },
+        { say: 'Now read a poem. The lines are short, and some of them end with the same sound. Read it two times, because a poem likes that.', show: { kind: 'leaflet', long: true, text: 'Tap, tap, tap,\nit is late at night.\nTap, tap, tap,\nI turn on the light.\nIs it a goat?\nIs it a crow?\nIt is just a branch\nin a coat of snow.' } },
+        { say: 'Which word rhymes with crow? It is snow. And which words come back? The three taps. Poets love to say a good thing again.', show: { kind: 'leaflet', long: true, text: 'Tap, tap, tap,\nit is late at night.\nTap, tap, tap,\nI turn on the light.\nIs it a goat?\nIs it a crow?\nIt is just a branch\nin a coat of snow.' } },
+        { say: 'This one is a true page, so it tells about the real world. It is about a ghost crab, which lives on the beach. Read to find out when it gets its food.', show: { kind: 'leaflet', long: true, text: 'Look at the sand on a beach. Do you see a deep hole? It may be the home of a crab like this one. In the day, it digs and digs. At night, it comes out to eat. It can run fast, too!' } },
+        { say: 'When does it come out to eat? At night. Which line tells you that? Go back and find the word night, and there it is.', show: { kind: 'leaflet', long: true, text: 'Look at the sand on a beach. Do you see a deep hole? It may be the home of a crab like this one. In the day, it digs and digs. At night, it comes out to eat. It can run fast, too!' } },
+        { say: 'When you close a book, ask yourself, what did I just read? A story has somebody in it, and something happens to them. A poem has short lines, and some of them rhyme. A true page tells real things about the world.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Did you get lost in the middle of the book? That happens to every reader. Put your finger on the last line you remember, and start again from there.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Now pick a story, a poem or a true book with your grown-up. Read a whole page of it out loud. Then ask them a question about it, and see if they can find the line!', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Common Core RL.1.10 in part (with prompting and support, read prose and poetry of appropriate complexity for grade 1; this lesson has the child read stories and poems of about 40 to 50 words alone, and leaves out longer ones and hearing the child read, which the app cannot do) and RI.1.10 in part (with prompting and support, read informational texts appropriately complex for grade 1; this lesson has the child read true pages of about 50 words, and leaves out longer ones and hearing the child read). Its true pages come from NASA Space Place (All About the Moon), the National Park Service (Owls, Big Bend National Park; Ghost Crab, Padre Island National Seashore), the Smithsonian\'s National Zoo (Gray tree frog) and the University of Missouri Extension (Pigs can\'t sweat to cool off).'],
+    generators: ['qxg-all-story', 'qxg-all-poem', 'qxg-all-true', 'qxg-all-kind', 'qxg-all-line'],
   },
 ]; }
 
@@ -83787,6 +83923,174 @@ const qucAsk = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.list
   whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
 const qucCap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`; const qucSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qucA = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
 const qucJot = (tok) => ({ kind: 'jot', show: tok });
+
+// ---- The little books (pass QX, engineer YG: I can read this, The Hen and the Bug, The picture knows something too, and Read it to the end). In plain
+// terms: a little book's page is a picture of kind leaflet, drawn by QXGLeaf in src/ui.jsx, with one small drawing or none (art) and the words a child
+// reads alone (text; a line of its own after each \n). The lead's word: the voice says the instruction and never the printed words, until the child
+// taps the speaker on the page, or after a wrong answer. So no prompt, setup or lesson line here says a sentence its page prints (qxgt holds it). Every
+// printed word of the kindergarten books is one of Words we know by sight's or is sounded out with letters kindergarten taught (qxgt holds that too).
+export const qxgLeaf = (text, art = null, more = null) => ({ kind: 'leaflet', text, ...(art ? { art } : null), ...more });
+const qxgPic = (w) => (w === 'cat' || w === 'frog' ? { kind: 'pic', name: w } : w === 'pup' ? { kind: 'icon', name: 'puppy' } : { kind: 'icon', name: w });
+const qxgTok = (w) => { const p = qxgPic(w); return `${p.kind}:${p.name}`; };
+const qxgAsk = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
+  choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, ...(/^(?:icon|pic):/.test(o.answer) ? { sideBySide: true } : null), aboutWords: [].concat(o.k).map((k) => `qxg ${k}`), explain: o.explain, visual: o.show, explainVisual: o.after || null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
+const qxgSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qxgPrint = (t) => `print:${t}`;
+// The page of each lesson's own book, in order: the words, and the drawing beside them, which never shows what the words tell.
+export const QXG_CAT = [['I have a cat.', 'cat'], ['He is not in bed.', 'bed'], ['The van has no cat.', 'van'], ['I get his milk.', 'milk'], ['My hat has a bump.', 'hat'], ['The cat is in it.', 'cat']];
+export const QXG_HEN = [['The hen has a bed.', 'hen'], ['A bug is in it!', 'bed'], ['The hen can not nap.', 'hen'], ['She is mad.', 'hen'], ['The bug has no bed.', 'bug'], ['The hen gets a hat.', 'hen'], ['The bug can nap in it.', 'bug'], ['So the hen can nap.', 'hen']];
+// My first book, five kinds. fit: a page with no picture, and the scene its words tell, against the same animal in another place and another animal there.
+export const QXG_FIT_WHO = ['frog', 'cat', 'dog'];
+// What each printed page of a three-page book tells: where its animal is, what it has, and what it can do.
+export const QXG_PAGES = { pup: ['The pup is in the van.', 'The pup has a bed.', 'The pup can dig.'], hen: ['The hen is on the bus.', 'The hen has a cup.', 'The hen can run.'], pig: ['The pig is in the mud.', 'The pig has a wig.', 'The pig can nap.'], cat: ['The cat is on the bed.', 'The cat has a bib.', 'The cat can jump.'], frog: ['The frog is on the log.', 'The frog has a hat.', 'The frog can hop.'], dog: ['The dog is in the tub.', 'The dog has a drum.', 'The dog can swim.'] };
+const QXG_TELLS = ['where the ANIMAL is', 'what the ANIMAL has', 'what the ANIMAL can do'];
+// A page with one word gone, the word, and two that do not fit. The drawing beside it tells which little word is so.
+export const QXG_GAPS = [...['cat', 'dog', 'frog'].flatMap((w) => [['on', 'in'], ['in', 'on']].map(([a, b]) => [`The ${w} is ___ the log.`, a, [b, 'has'], { kind: 'jot', show: `at.${w}.${a}.log`, size: 130 }])),
+  ...['cat', 'dog', 'frog'].flatMap((w) => ['hop', 'dig', 'swim'].map((x) => [`The ${w} ___ ${x}.`, 'can', ['is', 'on'], { kind: 'jot', show: `do.${w}.${x}`, size: 130 }])),
+  ...[['cat', 'hat'], ['pig', 'wig'], ['hen', 'cup'], ['dog', 'drum'], ['pup', 'bib'], ['frog', 'fan']].map(([a, b]) => [`The ${a} ___ a ${b}.`, 'has', ['is', 'can'], { kind: 'pair', a: qxgPic(a), b: qxgPic(b) }]),
+  ...[['hat', 'red'], ['cup', 'big'], ['bed', 'wet'], ['van', 'hot'], ['pig', 'sad'], ['cat', 'mad']].map(([a, b]) => [`The ${a} ___ ${b}.`, 'is', ['has', 'in'], qxgPic(a)])];
+// Read to find out: two sentences, in either order, one of which says no. The thing asked about is never told by the drawing.
+export const QXG_WHO = ['cat', 'dog', 'pig', 'hen', 'frog', 'bug'];
+export const QXG_IN = ['tub', 'van', 'bed', 'net', 'pot'];
+export const QXG_GOT = ['hat', 'cup', 'map', 'drum', 'bib', 'fan'];
+const qxgTwo = (rng, a, b) => (rng() < 0.5 ? `${a}\n${b}` : `${b}\n${a}`);
+function qxgFind(rng) { const kind = pick(rng, ['who', 'who', 'what', 'where']); const [a, b, c] = qxgSome(rng, QXG_WHO, 3);
+  if (kind === 'who') { const p = pick(rng, QXG_IN); const text = qxgTwo(rng, `The ${b} is not in the ${p}.`, `The ${a} is in the ${p}.`);
+    return qxgAsk(rng, { prompt: `Read to find out who is in the ${p}. Who is it?`, show: qxgLeaf(text, qxgPic(p)), answer: qxgTok(a), k: `find ${a} ${p}`, explain: `The page says, The ${a} is in the ${p}.`, wrong: [[qxgTok(b), 'That one', `is on the page, but the word not is there too. The ${b} is not in the ${p}.`], [qxgTok(c), 'That one', `is not in this book. No word here says ${c}.`]] }); }
+  const [x, y, z] = qxgSome(rng, kind === 'what' ? QXG_GOT : QXG_IN, 3);
+  if (kind === 'what') return qxgAsk(rng, { prompt: `Read to find out what the ${a} has. What is it?`, show: qxgLeaf(qxgTwo(rng, `The ${a} has a ${x}.`, `The ${a} has no ${y}.`), qxgPic(a)), answer: qxgTok(x), k: `find ${a} ${x}`, explain: `The page says, The ${a} has a ${x}.`,
+    wrong: [[qxgTok(y), 'That one', `has the word no in front of it. The ${a} has no ${y}.`], [qxgTok(z), 'That one', `is not in this book. No word here says ${z}.`]] });
+  return qxgAsk(rng, { prompt: `Read to find out where the ${a} is now. Where is it?`, show: qxgLeaf(qxgTwo(rng, `The ${a} was in the ${y}.`, `The ${a} is in the ${x}.`), qxgPic(a)), answer: qxgTok(x), k: `find ${a} ${x}`, explain: `The page says, The ${a} is in the ${x}. That is now.`,
+    wrong: [[qxgTok(y), 'That place', `goes with the word was. The ${a} was there before.`], [qxgTok(z), 'That place', `is not in this book. No word here says ${z}.`]] }); }
+// Is it so? Two places, one with the word not, and either one asked about, so not never tells the answer.
+function qxgIsIt(rng) { const a = pick(rng, QXG_WHO); const [p, r] = qxgSome(rng, QXG_IN, 2); const yes = rng() < 0.5; const asked = yes ? p : r; const said = `The ${a} is ${yes ? '' : 'not '}in the ${asked}.`;
+  return qxgAsk(rng, { prompt: `Read the page. Is the ${a} in the ${asked}?`, show: qxgLeaf(qxgTwo(rng, `The ${a} is in the ${p}.`, `The ${a} is not in the ${r}.`), qxgPic(a)), fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `is it ${a} ${asked}`, explain: `${yes ? 'Yes' : 'No'}. The page says, ${said}`,
+    wrong: [[yes ? 'No' : 'Yes', 'That', `is not what the page says. Read it again, and look for the word ${asked}.`]] }); }
+// My second book. Each little book is a trouble, what somebody did about it, and how it ended, with a heard way to say each one.
+export const QXG_BOOKS = {
+  hat: { who: 'The Pig and the Dog', art: ['pig', 'dog'], pages: ['The hat is in the mud.', 'The dog can dig it up.', 'The pig has his hat.'], said: ['A hat got stuck in the mud', 'The dog dug it up', 'The pig got his hat back'] },
+  fan: { who: 'The Cat and the Hen', art: ['cat', 'hen'], pages: ['The cat is hot.', 'The hen gets a fan.', 'The cat is not hot.'], said: ['The cat was too hot', 'The hen brought a fan', 'The cat felt cool again'] },
+  van: { who: 'The Man and the Van', art: ['van'], pages: ['The van has no gas.', 'The man gets gas.', 'The van can go.'], said: ['The van ran out of gas', 'The man put in more gas', 'The van could go again'] },
+  tent: { who: 'The Tent', art: ['tent'], pages: ['The tent has a rip.', 'Mom can mend it.', 'The bug can not get in.'], said: ['There was a hole in the tent', 'Mom fixed the hole', 'The bug had to stay outside'] },
+  sun: { who: 'The Pup', art: ['pup'], pages: ['The pup is wet.', 'He sits in the sun.', 'He is not wet.'], said: ['The pup was all wet', 'The pup sat in the sun', 'The pup got dry'] },
+  net: { who: 'The Frog and the Crab', art: ['frog', 'crab'], pages: ['The frog is in a net.', 'The crab can cut the net.', 'The frog can hop.'], said: ['A net was holding the frog', 'The crab cut the net', 'The frog hopped away'] },
+  cup: { who: 'The Bug and the Hen', art: ['bug', 'hen'], pages: ['The bug is in the cup.', 'The hen gets a twig.', 'The bug got up it.'], said: ['The bug was down in a cup', 'The hen brought a twig', 'The bug climbed out'] } };
+const QXG_ASKS = ['What goes wrong?', 'What does somebody do about it?', 'How does it end?']; const QXG_ROLE = ['what went wrong', 'what somebody did about it', 'how it ended'];
+const qxgBookArt = (b) => (b.art.length < 2 ? qxgPic(b.art[0]) : { kind: 'pair', a: qxgPic(b.art[0]), b: qxgPic(b.art[1]) });
+function qxgTrouble(rng) { const k = pick(rng, Object.keys(QXG_BOOKS)); const b = QXG_BOOKS[k]; const i = randInt(rng, 0, 2);
+  return qxgAsk(rng, { prompt: `Read the book. ${QXG_ASKS[i]}`, show: qxgLeaf(b.pages.join('\n'), qxgPic(b.art[0])), heard: true, answer: b.said[i], k: `book ${k}`, explain: `The book says, ${b.pages[i]}`,
+    wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [b.said[j], 'That', `is ${QXG_ROLE[j]}, and we want ${QXG_ROLE[i]}.`]) }); }
+function qxgPart(rng) { const k = pick(rng, Object.keys(QXG_BOOKS)); const b = QXG_BOOKS[k]; const i = randInt(rng, 0, 2);
+  return qxgAsk(rng, { prompt: ['Which page tells the trouble?', 'Which page tells how somebody tries to fix it?', 'Which page tells how it ends?'][i], show: qxgLeaf(b.who, qxgBookArt(b)), answer: qxgPrint(b.pages[i]), k: `book ${k}`, explain: `That page says, ${b.pages[i]}`,
+    wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [qxgPrint(b.pages[j]), 'That page', `tells ${QXG_ROLE[j]}.`]) }); }
+// Who is it: two animals on a page, each with its own word, in either order. The third one is not in the book.
+export const QXG_LIKE = ['wet', 'hot', 'sad', 'mad', 'fast'];
+function qxgWhoIs(rng) { const [a, b, c] = qxgSome(rng, QXG_WHO, 3); const has = rng() < 0.4; const [x, y] = qxgSome(rng, has ? QXG_GOT : QXG_LIKE, 2); const say = (w, t) => `The ${w} ${has ? 'has a' : 'is'} ${t}.`;
+  return qxgAsk(rng, { prompt: `Read the page. Who ${has ? 'has the' : 'is'} ${x}?`, show: qxgLeaf(qxgTwo(rng, say(a, x), say(b, y))), answer: qxgTok(a), k: `who ${a} ${x}`, explain: `The page says, ${say(a, x)}`,
+    wrong: [[qxgTok(b), 'That one', `is on the page, but the page says, ${say(b, y)}`], [qxgTok(c), 'That one', `is not in this book. No word here says ${c}.`]] }); }
+// Things change: how somebody was, what happened, and how it is now, half ending one way and half the other.
+export const QXG_CHANGE = [['wet', 'sat in the sun', true], ['wet', 'ran in the mud', false], ['hot', 'sat by a fan', true], ['hot', 'sat in the sun', false], ['sad', 'got a hug', true], ['sad', 'lost his hat', false], ['mad', 'had a nap', true], ['mad', 'lost his cup', false]];
+export const QXG_HE = ['cat', 'dog', 'pig', 'frog', 'bug'];
+function qxgNow(rng) { const yes = rng() < 0.5; const [x, did, was] = pick(rng, QXG_CHANGE.filter((r) => r[2] !== yes)); const a = pick(rng, QXG_HE); const last = was ? `He is not ${x}.` : `He is ${x}.`; const text = `The ${a} was ${was ? '' : 'not '}${x}.\nHe ${did === 'sat by a fan' ? 'sat at a fan' : did}.\n${last}`;
+  return qxgAsk(rng, { prompt: `Read to the end. Is the ${a} ${x} now?`, show: qxgLeaf(text, qxgPic(a)), fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `now ${a} ${x}`, explain: `${yes ? 'Yes' : 'No'}. The last line says, ${last}`,
+    wrong: [[yes ? 'No' : 'Yes', 'That', 'is how it was at the start. The word was is about before, and the word is tells about now.']] }); }
+// True or made up. Each true line is a thing a page of a park, a zoo, NASA or a university says (YG's notes name them); each made-up one has an animal
+// do what no animal does.
+export const QXG_REAL = [['A frog can sit on a twig.', 'frog'], ['The sun is hot.', 'sun'], ['A crab can dig in the sand.', 'crab'], ['A hen can sit in a nest.', 'hen'], ['Mud can help a hot pig.', 'pig'], ['A crab can run fast.', 'crab'], ['A frog can get a bug.', 'frog']];
+export const QXG_MADE = [['The frog has a job at the pond.', 'frog'], ['The sun has a hat on.', 'sun'], ['The crab can plan a trip.', 'crab'], ['The hen can drum in a band.', 'hen'], ['The pig has a desk and a pen.', 'pig'], ['The crab sat in a van and had milk.', 'crab'], ['The bug has a red belt.', 'bug']];
+function qxgTrue(rng) { const real = rng() < 0.5; const [text, w] = pick(rng, real ? QXG_REAL : QXG_MADE);
+  return qxgAsk(rng, { prompt: 'Read the page. Is it true, or did somebody make it up?', show: qxgLeaf(text, qxgPic(w)), fixed: shuffle(rng, ['It is true', 'Somebody made it up']), answer: real ? 'It is true' : 'Somebody made it up', k: `true ${text}`, explain: real ? `The page says, ${text} That is true.` : `The page says, ${text} That is only in stories!`,
+    wrong: [[real ? 'Somebody made it up' : 'It is true', 'That', real ? 'does not fit this page. This really happens.' : 'does not fit this page. It could never really happen.']] }); }
+Object.assign(GENERATORS, {
+  'qxg-one-fit': (rng) => { const w = pick(rng, QXG_FIT_WHO); const o = pick(rng, QXG_FIT_WHO.filter((x) => x !== w)); const acts = ['hop', 'dig', 'swim']; const at = rng() < 0.45; const [r, r2] = at ? shuffle(rng, ['on', 'in']) : qxgSome(rng, acts, 2);
+    const tok = (x, y) => (at ? `jot:at.${x}.${y}.log` : `jot:do.${x}.${y}`); const text = at ? `The ${w} is ${r} the log.` : `The ${w} can ${r}.`;
+    return qxgAsk(rng, { prompt: 'Read the page. Which picture goes with it?', show: qxgLeaf(text), answer: tok(w, r), k: `fit ${w} ${r}`, explain: `The page says, ${text}`, wrong: [[tok(w, r2), 'That picture', `has the right animal. Now read the ${at ? 'little word after is' : 'last word'} again.`], [tok(o, r), 'That picture', `has a ${o} in it. Read the word after the again.`]] }); },
+  'qxg-one-page': (rng) => { const w = pick(rng, Object.keys(QXG_PAGES)); const i = randInt(rng, 0, 2); const ps = QXG_PAGES[w]; const tells = (j) => QXG_TELLS[j].replace('ANIMAL', w);
+    return qxgAsk(rng, { prompt: `Which page tells ${tells(i)}?`, show: qxgLeaf(capFirst(w), qxgPic(w)), answer: qxgPrint(ps[i]), k: `page ${w}`, explain: `That page says, ${ps[i]}`, wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [qxgPrint(ps[j]), 'That page', `tells ${tells(j)}.`]) }); },
+  'qxg-one-gap': (rng) => { const word = pick(rng, ['on', 'in', 'can', 'has', 'is']); const [line, w, off, art] = pick(rng, QXG_GAPS.filter((g) => g[1] === word)); const whole = line.replace('___', w);
+    return qxgAsk(rng, { prompt: 'Read the page, and look at the picture. Which word is missing?', show: qxgLeaf(line, art), answer: qxgPrint(w), k: `gap ${line} ${w}`, explain: `Now the page says, ${whole}`, wrong: off.map((o) => [qxgPrint(o), 'That word', `says ${o}. ${['on', 'in'].includes(o) && ['on', 'in'].includes(w) ? 'Look at the picture again.' : 'Put it in the line, and the line does not work.'}`]) }); },
+  'qxg-one-find': (rng) => qxgFind(rng), 'qxg-one-is': (rng) => qxgIsIt(rng),
+  'qxg-two-trouble': (rng) => qxgTrouble(rng), 'qxg-two-part': (rng) => qxgPart(rng), 'qxg-two-who': (rng) => qxgWhoIs(rng), 'qxg-two-now': (rng) => qxgNow(rng), 'qxg-two-true': (rng) => qxgTrue(rng),
+});
+// Grade 1, The picture knows something too. A story is said, and one picture stands beside it: each row's picture tells one thing (saw) and its words another
+// (heard), and neither tells the third thing a question offers, which another picture of the same kind tells.
+export const QXG_SEEN = [
+  ...[['barn', 'at a barn'], ['pond', 'at a pond'], ['beach', 'at the beach'], ['garden', 'in a garden'], ['woods', 'in the woods'], ['snow', 'on a snowy hill']].map(([p, where]) => ({ kind: 'where', show: { kind: 'tale', show: `place.${p}.day` }, saw: `They are ${where}` })),
+  ...['dog', 'cat', 'frog', 'bear'].flatMap((w) => [['on', 'on the box'], ['in', 'inside the box'], ['by', 'next to the box']].map(([r, where]) => ({ kind: `at ${w}`, who: w, show: { kind: 'jot', show: `at.${w}.${r}.box` }, saw: `The ${w} is ${where}` }))),
+  ...['dog', 'cat', 'frog', 'bear'].flatMap((w) => [['dig', 'digging'], ['paint', 'painting'], ['read', 'reading'], ['sing', 'singing']].map(([a, ing]) => ({ kind: `do ${w}`, who: w, show: { kind: 'jot', show: `do.${w}.${a}` }, saw: `The ${w} is ${ing}` })))];
+export const QXG_TOLD = { where: [['Two cousins had packed a lunch, and now they were hungry.', 'They are hungry'], ['Two friends had looked for this place all morning, and they felt proud.', 'They feel proud'], ['Two sisters had walked so far that their legs were tired.', 'They are tired']],
+  at: [['The X heard thunder, and it felt scared.', 'The X is scared'], ['Today was a special day. The X was turning six!', 'It is the X\'s birthday'], ['The X was waiting for a friend.', 'The X has a friend coming']],
+  do: [['The X got up very early, before anybody else.', 'The X got up early'], ['Today was a special day. The X was turning six!', 'It is the X\'s birthday'], ['The X had a cold, so it stayed at home.', 'The X has a cold']] };
+const qxgSeen = (rng) => { const type = pick(rng, ['where', 'at', 'do']); const r = pick(rng, QXG_SEEN.filter((x) => x.kind.split(' ')[0] === type)); const rows = QXG_TOLD[type].map((t) => t.map((s) => s.replace(/X/g, r.who || ''))); const [t, t2] = qxgSome(rng, rows, 2); const other = pick(rng, QXG_SEEN.filter((x) => x.kind === r.kind && x.saw !== r.saw)); return { r, t, t2, other }; };
+// Two of one thing in a picture, and words that say which is whose: a child needs both to answer.
+export const QXG_KIDS = ['Kiran', 'Noor', 'Elsie', 'Bruno', 'Anya', 'Omar'];
+export const QXG_LOOKS = { striped: 'It has stripes', spotted: 'It has spots', wet: 'It is wet' };
+function qxgBoth(rng) { const n = pick(rng, QXG_KIDS); const t = pick(rng, QUC_IS); const [l, l2, l3] = shuffle(rng, Object.keys(QXG_LOOKS)); const tiny = rng() < 0.5; const [z, z2] = tiny ? ['tiny', 'big'] : ['big', 'tiny']; const cells = shuffle(rng, [`is.${t}.${z}.${l}`, `is.${t}.${z2}.${l2}`]);
+  return qxgAsk(rng, { story: `Two friends each left a ${t} by the door. The ${z} one belongs to ${n}.`, prompt: `Look at the picture. What is ${n}'s ${t} like?`, show: { kind: 'jot', show: cells.join('+'), size: 200 }, heard: true, answer: QXG_LOOKS[l], k: `both ${t} ${z} ${l}`, explain: `The words say ${n}'s is the ${z} one, and the picture shows the rest. ${QXG_LOOKS[l]}.`,
+    wrong: [[QXG_LOOKS[l2], 'That', `tells about the ${z2} one. The words said which one is ${n}'s.`], [QXG_LOOKS[l3], 'That', 'does not tell about anything in this picture.']] }); }
+// Do the words and the picture agree? The words name one place, and the picture shows that one or another.
+function qxgAgree(rng) { const yes = rng() < 0.5; const at = QXG_SEEN.filter((x) => x.kind.startsWith('at')); const r = pick(rng, at); const said = yes ? r : pick(rng, at.filter((x) => x.kind === r.kind && x !== r)); const why = `The words say ${said.saw.replace(/^The/, 'the')}, and the picture ${yes ? 'shows that too' : `shows it ${r.saw.split(' is ')[1]}`}.`;
+  return qxgAsk(rng, { story: `${said.saw}. It wants to play.`, prompt: 'Do the words and the picture tell the same thing?', show: { ...r.show, size: 160 }, fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `agree ${r.saw}`, explain: `${yes ? 'Yes' : 'No'}. ${why}`, wrong: [[yes ? 'No' : 'Yes', 'That', `does not fit. Look at where the ${r.who} is, and listen to the first sentence again.`]] }); }
+// The first picture and the last one: what changed, the place, the time of day or both.
+const QXG_MOVED = { place: 'Only the place changed', time: 'Only the time of day changed', both: 'The place and the time both changed' }; const QXG_AT = ['barn', 'pond', 'beach', 'garden', 'woods', 'snow'];
+function qxgChanged(rng) { const k = pick(rng, Object.keys(QXG_MOVED)); const [p, q] = qxgSome(rng, QXG_AT, 2); const [d, e] = shuffle(rng, ['day', 'night']); const to = k === 'time' ? p : q; const when = k === 'place' ? d : e; const name = pick(rng, QXG_KIDS); const whys = { place: k === 'time' ? 'is not so. It is the same place in both pictures.' : 'leaves something out. Look at the sky in both pictures.', time: k === 'place' ? 'is not so. The sky is the same in both pictures.' : 'leaves something out. Look at the place in both pictures.', both: `says too much. The ${k === 'place' ? 'sky' : 'place'} is the same in both pictures.` };
+  return qxgAsk(rng, { story: `${name}'s story has a first picture and a last picture.`, prompt: 'What changed from the first picture to the last one?', show: { kind: 'tale', show: `place.${p}.${d}+place.${to}.${when}` }, heard: true, answer: QXG_MOVED[k], k: `moved ${p} ${to} ${d} ${when}`, explain: `${QXG_MOVED[k]}. The pictures told you, and nobody had to say it.`, wrong: Object.keys(QXG_MOVED).filter((x) => x !== k).map((x) => [QXG_MOVED[x], 'That', whys[x]]) }); }
+Object.assign(GENERATORS, {
+  'qxg-pic-saw': (rng) => { const { r, t, other } = qxgSeen(rng); return qxgAsk(rng, { story: t[0], prompt: 'What did only the picture tell you?', show: { ...r.show, size: 150 }, heard: true, answer: r.saw, k: `saw ${r.saw} ${t[1]}`, explain: `The picture shows it. ${r.saw}. The words never said so.`, wrong: [[t[1], 'That', 'is what the words told you. The picture does not show it.'], [other.saw, 'That', 'is not in the picture, and the words do not say it.']] }); },
+  'qxg-pic-heard': (rng) => { const { r, t, t2 } = qxgSeen(rng); return qxgAsk(rng, { story: t[0], prompt: 'What did only the words tell you?', show: { ...r.show, size: 150 }, heard: true, answer: t[1], k: `heard ${r.saw} ${t[1]}`, explain: `The words said it. ${t[1]}. The picture cannot show that.`, wrong: [[r.saw, 'That', 'is what the picture shows. The words never said it.'], [t2[1], 'That', 'is not in the words, and the picture does not show it.']] }); },
+  'qxg-pic-both': (rng) => qxgBoth(rng), 'qxg-pic-agree': (rng) => qxgAgree(rng), 'qxg-pic-changed': (rng) => qxgChanged(rng),
+});
+// Grade 1, Read it to the end. Four stories, four poems and four true pages, about forty to fifty words each, every word one grade 1's Reading lessons teach
+// (qxgt holds it). Each has three questions, [question, answer, [wrong, why] twice], and the lines that tell something, [what it tells, its line].
+export const QXG_READ = {
+  boat: { kind: 'story', text: 'Sam made a boat from a box. He set it in the tub, but it got wet and sank. "I need a new plan," said Sam. He made the next boat from a milk jug. This boat did not sink. It had room for a toy duck and a toy frog, too.',
+    asks: [['Why did the first boat sink?', 'It was a box, and it got wet', ['It had too many toys in it', 'is about the next boat, and that boat did not sink.'], ['It had a hole in it', 'is not on the page. Read what happened in the tub.']], ['What did Sam use for the next boat?', 'A milk jug', ['A box', 'is what he used the first time.'], ['A toy duck', 'got to ride in the boat.']], ['What did Sam do when his boat sank?', 'He made a new plan', ['He gave up', 'does not fit. He made one more boat.'], ['He asked for help', 'is not on the page. Read what Sam said.']]],
+    lines: [['what Sam said', '"I need a new plan," said Sam.'], ['that the new boat worked', 'This boat did not sink.']] },
+  seed: { kind: 'story', text: 'Kate and Ben each had a seed. Kate set her seed in a pot and gave it water each day. Ben left his seed in his coat. One day Kate saw a green leaf. "I had a seed, too!" said Ben. He dug in his coat. Then he ran to get a pot.',
+    asks: [['Where was Ben\'s seed?', 'In his coat', ['In a pot', 'is where Kate has hers.'], ['In the yard', 'is not on the page. Read what Ben left, and where.']], ['What helped Kate\'s seed?', 'She gave it water each day', ['She kept it in her coat', 'is what Ben did, and his did not grow.'], ['She sang to it', 'is not on the page. Read what Kate gave it.']], ['Why did Ben run to get a pot?', 'He wants to plant his seed', ['He wants to cook lunch', 'does not fit. Read what he looked for in his coat.'], ['He is mad at Kate', 'is not on the page. Read what Ben said.']]],
+    lines: [['what Kate saw', 'One day Kate saw a green leaf.'], ['what Ben did at the very end', 'Then he ran to get a pot.']] },
+  hat: { kind: 'story', text: 'The wind was fast. It took Mom\'s hat up into a tree. Dad could not reach it. Rose had a plan. She got a long rake. Dad held it up and gave the hat a poke, and down it came! Mom got it back on. This time, she held on to it.',
+    asks: [['How did the hat get into the tree?', 'The wind took it', ['Dad threw it', 'does not fit. Dad was the one who tried to reach it.'], ['A bird took it', 'is not on the page. Read the start again.']], ['Who had the plan?', 'Rose', ['Dad', 'held the rake, but the plan was not his.'], ['Mom', 'had the hat. She did not make the plan.']], ['Why did Mom hold on to her hat at the end?', 'So the wind would not take it again', ['So Dad could not have it', 'does not fit. Dad helped her get it back.'], ['Because it was wet', 'is not on the page. Think of how it got lost.']]],
+    lines: [['what Rose got', 'She got a long rake.'], ['that the tree was too tall for Dad', 'Dad could not reach it.']] },
+  snow: { kind: 'story', text: 'Jake and his dog went out in the snow. Jake made a snowman and gave it his red scarf. Then it was time for lunch. When Jake came back, the scarf was not there! He saw dog tracks in the snow. They went to the dog house. His dog was asleep on the scarf!',
+    asks: [['What was missing when Jake came back?', 'The scarf', ['The snowman', 'was still there. Something on it was not.'], ['His lunch', 'is why he went in. It was not missing.']], ['What helped Jake find it?', 'Tracks in the snow', ['A note on the door', 'is not on the page. Read what Jake saw.'], ['The dog barked', 'does not fit. The dog was asleep.']], ['Who took the scarf?', 'The dog', ['The snowman', 'cannot walk. Read where the tracks went.'], ['The wind', 'does not leave tracks. Read the last line again.']]],
+    lines: [['what Jake saw', 'He saw dog tracks in the snow.'], ['why Jake went in', 'Then it was time for lunch.']] },
+  rain: { kind: 'poem', text: 'Rain on the road,\nrain on the tree,\nrain on the roof,\nbut no rain on me!\nI sit with my book,\nas dry as can be.\nRain on the road,\nrain on the tree.',
+    asks: [['Who is dry?', 'The one with the book', ['The tree', 'is out in the rain.'], ['The road', 'has rain on it. Read the first line again.']], ['Which word rhymes with tree?', 'Me', ['Road', 'is at the end of a line, but it does not sound like tree at the end.'], ['Book', 'does not sound like tree at the end.']], ['Which words come back at the end?', 'Rain on the road', ['I sit with my book', 'is in the poem just one time.'], ['No rain on me', 'is in the poem just one time.']]],
+    lines: [['who stays dry', 'but no rain on me!'], ['what somebody does inside', 'I sit with my book,']] },
+  sock: { kind: 'poem', text: 'One sock is green,\none sock is white.\nI could not find the mates\nin the dark last night.\nOne sock is green,\none sock is white.\nThey do not match at all,\nbut they feel just right.',
+    asks: [['Why do the socks not match?', 'It was too dark to find the mates', ['One sock got wet', 'is not in the poem. Read about last night.'], ['The dog took one', 'is not in the poem. Read about last night.']], ['Which word rhymes with white?', 'Night', ['Green', 'is another color, but it does not sound like white at the end.'], ['Mates', 'does not sound like white at the end.']], ['How does the one in the socks feel about it?', 'Just fine', ['Very sad', 'does not fit. Read the last line again.'], ['Mad at the socks', 'does not fit. Read the last line again.']]],
+    lines: [['when the mates got lost', 'in the dark last night.'], ['how the socks feel', 'but they feel just right.']] },
+  snail: { kind: 'poem', text: 'Go slow, snail, go slow.\nThere is no need to run.\nYou have your house on your back\nand your nose in the sun.\nGo slow, snail, go slow.\nThe day has just begun.',
+    asks: [['What is on the snail\'s back?', 'Its house', ['Its lunch', 'is not in the poem. Read the third line again.'], ['The sun', 'is up in the sky, shining on its nose.']], ['Which word rhymes with run?', 'Sun', ['Snail', 'does not sound like run at the end.'], ['Slow', 'does not sound like run at the end.']], ['When is it in the poem?', 'Early in the day', ['In the middle of the night', 'does not fit. The sun is out.'], ['Just before bed', 'does not fit. Read the last line again.']]],
+    lines: [['where the snail\'s house is', 'You have your house on your back'], ['what time it is', 'The day has just begun.']] },
+  town: { kind: 'poem', text: 'The moon is up,\nthe sun is down.\nThe lights go on\nall over town.\nGood night, street,\ngood night, park.\nGood night, owl,\nwide awake in the dark.',
+    asks: [['Who is awake?', 'The owl', ['The sun', 'went down. Read the second line again.'], ['Nobody', 'does not fit. Read the last two lines again.']], ['Which word rhymes with down?', 'Town', ['Up', 'means the other way from down, but it does not rhyme.'], ['Moon', 'ends with the same last sound as down, but the middle is not the same.']], ['Which words come back again and again?', 'Good night', ['The lights go on', 'is in the poem just one time.'], ['Wide awake', 'is in the poem just one time.']]],
+    lines: [['where the lights are', 'all over town.'], ['who is not in bed', 'wide awake in the dark.']] },
+  moon: { kind: 'true', text: 'The moon looks bright at night, but it does not make its own light. The light comes from the sun. It hits the moon, and then it comes down to us. The moon has big pits. Rocks made them when they hit the moon. People have been to the moon!',
+    asks: [['Where does the moon\'s light come from?', 'The sun', ['The moon makes it', 'is not so. The page says it does not make its own.'], ['Street lights', 'are not on the page. Read the second line again.']], ['What made the big pits?', 'Rocks that hit the moon', ['People with shovels', 'is not on the page. Read what hit the moon.'], ['Rain', 'is not on the page. Read what hit the moon.']], ['Has anybody been to the moon?', 'Yes, people have', ['No, it is too far', 'is not so. Read the last line again.'], ['No, only dogs have', 'is not on the page. Read the last line again.']]],
+    lines: [['where the light comes from', 'The light comes from the sun.'], ['what is on the moon', 'The moon has big pits.']] },
+  owl: { kind: 'true', text: 'An owl can not look to the side as you can. So it has to turn. It can turn so far that it sees what is in back of it! At night, an owl looks for food. It can fly and not make a sound. Then down it comes on a mouse.',
+    asks: [['Why does an owl turn so far?', 'It cannot look to the side as we do', ['It is playing a game', 'is not on the page. Read the first line again.'], ['It hears music', 'is not on the page. Read the first line again.']], ['What is an owl like when it flies?', 'It is quiet', ['It is very loud', 'is not so. Read about its sound again.'], ['It is slow and sleepy', 'is not on the page. Read how it flies.']], ['When does this page say an owl looks for food?', 'At night', ['At noon', 'is not on the page. Look for the word night.'], ['Only when it snows', 'is not on the page. Look for the word night.']]],
+    lines: [['how an owl flies', 'It can fly and not make a sound.'], ['what an owl does at night', 'At night, an owl looks for food.']] },
+  mud: { kind: 'true', text: 'Why do pigs like mud? When you are hot, your skin gets wet, and that cools you down. A pig can not do that well. So on a hot day, it gets in the mud. The wet mud cools its skin. It helps keep the sun off, too. That is a smart pig!',
+    asks: [['Why do pigs get in the mud?', 'To cool down', ['To get warm', 'is just the other way. Read about a hot day again.'], ['To hide from people', 'is not on the page. Read what wet mud does.']], ['What else does the mud do?', 'It helps keep the sun off', ['It helps them run fast', 'is not on the page. Read the line about the sun.'], ['It makes them sleepy', 'is not on the page. Read the line about the sun.']], ['What happens to your skin when you are hot?', 'It gets wet', ['It turns to mud', 'does not fit. The mud is for the pig.'], ['Nothing at all', 'is not so. Read the second line again.']]],
+    lines: [['what a pig does on a hot day', 'So on a hot day, it gets in the mud.'], ['what wet mud does', 'The wet mud cools its skin.']] },
+  frog: { kind: 'true', text: 'This tree frog can be green, gray or brown. Its toes help it grip a tree, so it can go right up the trunk. It eats bugs. It starts out as an egg in the water. Then it is a tadpole, and then it is a frog. At night it may sing a loud song.',
+    asks: [['How does this frog hold on to a tree?', 'With its toes', ['With its teeth', 'is not on the page. Look for the word grip.'], ['With a rope', 'is not on the page. Look for the word grip.']], ['What is it right before it is a frog?', 'A tadpole', ['An egg', 'comes first of all. One more thing comes after it.'], ['A bug', 'is what it eats.']], ['Where are its eggs?', 'In the water', ['Up in a tree', 'is where the frog can climb. The eggs are someplace else.'], ['In a nest', 'is not on the page. Read about the egg again.']]],
+    lines: [['what this frog eats', 'It eats bugs.'], ['what this frog does at night', 'At night it may sing a loud song.']] } };
+const QXG_KIND = { story: ['A story', 'has somebody in it, and something happens to them.'], poem: ['A poem', 'has short lines, and some of them rhyme.'], true: ['A true page', 'tells real things about the world.'] };
+const qxgReadAsk = (kind) => (rng) => { const k = pick(rng, Object.keys(QXG_READ).filter((x) => QXG_READ[x].kind === kind)); const [q, a, ...w] = pick(rng, QXG_READ[k].asks);
+  return qxgAsk(rng, { prompt: `Read it all. ${q}`, show: qxgLeaf(QXG_READ[k].text, null, { long: true }), heard: true, answer: a, k: `read ${k}`, explain: `${a}. The page tells you.`, wrong: w.map(([c, why]) => [c, 'That', why]) }); };
+Object.assign(GENERATORS, {
+  'qxg-all-story': qxgReadAsk('story'), 'qxg-all-poem': qxgReadAsk('poem'), 'qxg-all-true': qxgReadAsk('true'),
+  'qxg-all-kind': (rng) => { const kind = pick(rng, Object.keys(QXG_KIND)); const k = pick(rng, Object.keys(QXG_READ).filter((x) => QXG_READ[x].kind === kind)); const [name, why] = QXG_KIND[kind];
+    return qxgAsk(rng, { prompt: 'Read it. What did you just read?', show: qxgLeaf(QXG_READ[k].text, null, { long: true }), fixed: shuffle(rng, Object.values(QXG_KIND).map((x) => x[0])), answer: name, k: `read ${k}`, explain: `${name}. It ${why}`, wrong: Object.keys(QXG_KIND).filter((x) => x !== kind).map((x) => [QXG_KIND[x][0], QXG_KIND[x][0], QXG_KIND[x][1]]) }); },
+  // Which line tells it: the page is read, and its own lines are the answers, printed and never said. The third line is from the same page.
+  'qxg-all-line': (rng) => { const k = pick(rng, Object.keys(QXG_READ)); const r = QXG_READ[k]; const [[tells, line], [tells2, line2]] = shuffle(rng, r.lines); const n = r.kind === 'poem' ? 'poem' : 'page';
+    const more = (r.kind === 'poem' ? r.text.split('\n') : r.text.match(/[^.!?]+[.!?]+"?(?: said \w+\.)?/g).map((s) => s.trim())).filter((s) => s !== line && s !== line2 && s.length <= 34 && !r.lines.some(([, l]) => l.includes(s) || s.includes(l))); const third = pick(rng, more.length ? more : [r.kind === 'poem' ? r.text.split('\n')[0] : r.text.split(/(?<=[.!?])\s+/).find((s) => s !== line && s !== line2)]);
+    return qxgAsk(rng, { prompt: `Read the ${n}. Which line tells ${tells}?`, show: qxgLeaf(r.text, null, { long: true }), answer: qxgPrint(line), k: `read ${k}`, explain: `That line says, ${line}`, wrong: [[qxgPrint(line2), 'That line', `tells ${tells2}.`], [qxgPrint(third), 'That line', `is on the ${n}, but it does not tell that. Read the ${n} once more.`]] }); },
+});
 
 // Who, and what they do. Halves of sentences, short and long: who it is, what they do, and whole sentences in their two parts.
 export const QUC_HALF = {

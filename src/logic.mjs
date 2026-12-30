@@ -102940,6 +102940,55 @@ export const WONDER = [
     closing: 'Hide something with a grown-up, and give one clue. How many places does your clue fit?',
   },
   // End of pass QX (writer WY1), Wonder questions.
+  // Pass QX (writer WY3): two early Wonder questions about the world, one for kindergarten's Stories from long ago (history-k), on what
+  // stood where a home stands now, and one for grade 1's My body, my feelings, my choices (health-1), on whether the world needs mosquitoes.
+  // history-k, the whole course (who lived here first; a home from what is near); what stood where a child's own home stands, which no lesson answers.
+  {
+    id: 'w-early-what-was-here-before',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['history-k'],
+    answerMode: 'pick',
+    prompt: 'Long ago, no house stood where your home is now. What do you think was there?',
+    options: ['Trees and animals', 'Other people\'s homes', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Our oak stump had sixty-one rings, each one a year. Technically, the tree came before our house, and Dad agreed.' },
+      { voice: 'An artist says', says: 'Mom told me our street was once a meadow. I painted it with tall grass and one small deer.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother thanked the people who had lived on her hill before her. I believe a home is only lent.' },
+      { voice: 'A skeptic says', says: 'Grandpa said cows once stood where our kitchen is. An old neighbor remembered them, so I think Grandpa was right.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'When I was small, a big oak stump stood in our back yard. My dad said that the tree had been cut down before I was born. One Saturday we brushed the top clean and counted its rings together. Each ring was one year of the tree\'s life, my dad told me. I counted slowly with a toothpick, and I got to sixty-one. Our house was only forty years old. Technically, that oak had been growing there for twenty-one years before anybody built our house. I sat on the stump and tried to picture the yard with no fence and no door. Something had been living in that spot long before we came.' },
+      { voice: 'An artist', says: 'My mom once told me that our whole street used to be a meadow. I could not picture it, because all I had ever seen there was houses. So I got out my paints and tried. I painted tall yellow grass where the road was. I painted a pond where the corner store stood, and one small deer drinking from it. When I held the painting up to the window, the street looked different to me. The houses seemed newer, like guests who had come to stay. I hung the painting beside my bed. Some nights I looked at it and felt the meadow under our floor.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother lived on a hill, in a house that her own father had built. Every spring she planted beans beside the same stone wall. Before she put in the first seed, she stood still for a moment. She thanked the people who had lived on that hill before her family, though she did not know their names. I asked her why she thanked people she had never met. She said that they had cared for the ground, and now the ground cared for us. I believe a home is only lent to us for a while. When I plant something now, I still say her small thanks.' },
+      { voice: 'A skeptic', says: 'My grandpa liked to say that cows used to stand right where our kitchen was. I was not sure that I believed him. He told a lot of stories, and some of them grew a little each time. So I asked the oldest neighbor on our street, a man who had lived there since he was a boy. He remembered the cows, and he even remembered the name of the farmer. I think Grandpa\'s story was true, because somebody who saw it said so too. I still do not know what was there before the cows. Maybe nobody is left to ask, and I will have to keep wondering.' },
+    ],
+    closing: 'Ask a grown-up what was on your street before the houses. How could you find out more?',
+  },
+  // bugs-that-bite (health-1), where a mosquito waits and how to keep away from it; whether the world needs a creature nobody likes, which no lesson answers.
+  {
+    id: 'w-early-does-the-world-need-mosquitoes',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['health-1'],
+    answerMode: 'pick',
+    prompt: 'A mosquito bite itches, and nobody likes it. Do you think the world needs mosquitoes?',
+    options: ['Yes', 'No', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'One dragonfly hunted over the pond while Dad held my hand. Technically, it caught three small bugs before I reached twenty.' },
+      { voice: 'An artist says', says: 'At dusk the mosquitoes hummed like one tiny violin around our porch. Mom rubbed my arm, and I still scratched.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother blessed the frogs that sang beside her kitchen door. I believe every small creature feeds another one.' },
+      { voice: 'A skeptic says', says: 'My uncle said the world would be better with no mosquitoes. I think the bats might not agree with him.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One summer my dad and I sat beside a small pond at the edge of a park. The mosquitoes found us at once, and I got one bite through my long sleeves. I told my dad that the world did not need them. He pointed at a dragonfly that was zipping back and forth over the water. We watched it closely for a while. Technically, I counted it catch three small flying bugs before I reached twenty. Then a swallow swooped low and took some more. I did not like my bite any better. But I saw that somebody at that pond was having mosquitoes for supper.' },
+      { voice: 'An artist', says: 'On warm evenings my mom and I sat on the back porch until the sky turned purple. That was when the mosquitoes came out. They made a thin, high hum, like one tiny violin playing one note. I did not like the bites at all, and my mom put the bug spray on my arms for me. Still, I drew that hum once, as a silver thread looping through the dark. I drew the porch light too, with small wings all around it. When I look at that drawing now, I can feel the whole summer evening again. I am not sure the world needs mosquitoes, but my picture of summer did.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother had a little pond by her kitchen door, and frogs lived in it. On summer nights they sang so loudly that we had to raise our voices at supper. I complained about the mosquitoes that bit my ankles there. She laughed and said that the frogs were glad of every one. Before bed she said a blessing for all the creatures of the pond, the pretty ones and the pests. I believe each small creature has a place, even one that I do not enjoy. I still slapped at the mosquitoes, I must tell you. But I listened to the frogs with new ears after that.' },
+      { voice: 'A skeptic', says: 'My uncle slapped a mosquito on his arm and said that the world would be better without a single one. That sounded right to me at first. Then I started to wonder what else would change. My grandpa had told me that bats and little fish eat mosquitoes. Would they go hungry, or would they just eat something else? I asked my uncle, and he said that he did not know. I think that was the honest answer for both of us. I still do not like mosquitoes one bit. But I am slower now to say that the world would be better without a thing.' },
+    ],
+    closing: 'What small creature bothers you? Who might be glad that it is there?',
+  },
+  // End of pass QX (writer WY3), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

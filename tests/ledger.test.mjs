@@ -281,6 +281,22 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
       && lines.every((l) => l[col('model')] === modelFor(l[col('serial')]) && l[col('model')] === MODEL)
       && lines.filter((l) => coloringKind(l[col('serial')]) && l[col('group')] !== TRIAL_GROUP).every((l) => inColorGroup(l) === inColoringSet(l[col('serial')]))
       && lines.filter((l) => l[col('references to attach')]).every((l) => l[col('references to attach')].split(', ').every((x) => /^[A-Z][a-z]+ - \d \(C\d+\)$/.test(x))), names.join(', '));
+    // One face for each person at every age (pass QY, EARMARKS L14). In plain terms: each person's first reference is painted from its
+    // words alone and stands first in their group, and every other age is an edit of that one picture, so its row attaches it, its prompt
+    // opens by asking for the same person, and its settings say which picture to upload. Plants: a second age that attaches nobody, one
+    // that opens as a new description, and a group whose first reference comes second, each caught; a one-age person (Jaxon) is let by.
+    { const { FIRST_REFERENCE, referenceLabel } = await import('../tools/prompts-csv.mjs');
+      const cell = (l, n) => l[col(n)];
+      const offs = (rows) => CAST_ORDER.flatMap((who) => { const first = FIRST_REFERENCE[who];
+        const mine = rows.filter((l) => cell(l, 'group') === `${who}: references`); const out = [];
+        if (!mine.length || cell(mine[0], 'serial') !== first || cell(mine[0], 'references to attach')) out.push(`${who}: first`);
+        for (const l of mine.slice(1)) if (cell(l, 'references to attach') !== referenceLabel(first) || !/^Using the attached reference image, show the same (man|woman) /.test(cell(l, 'prompt (bans folded in)')) || !cell(l, 'settings').includes(`upload ${referenceLabel(first)}`)) out.push(cell(l, 'serial'));
+        return out; });
+      const change = (serial, name, to) => lines.map((l) => (cell(l, 'serial') === serial ? l.map((x, i) => (i === col(name) ? to : x)) : l));
+      const swapped = (() => { const at = lines.findIndex((l) => cell(l, 'serial') === FIRST_REFERENCE.Mike); const c = [...lines]; [c[at], c[at + 1]] = [c[at + 1], c[at]]; return c; })();
+      ok(`every person's first reference is painted first, from its words alone, and each other age (${sheetsListed.length - CAST_ORDER.length}) is an edit that uploads it; an age that attaches nobody, one written as a new person and a first reference that comes second, planted, each caught (EARMARKS L14)`,
+        sheetsListed.length >= 26 && offs(lines).length === 0 && offs(change('C15', 'references to attach', '')).join() === 'C15'
+        && offs(change('C20', 'prompt (bans folded in)', 'A boy of fourteen with neat dark hair.')).join() === 'C20' && offs(swapped).includes('Mike: first'), offs(lines).join(', ')); }
     // The trial (Q44, and Q145 since pass OG): five pages, one each of pre-K 3, pre-K 4, kindergarten and grade 2 and one letter
     // page, each painted once on Nano Banana 3 with no reference and no style, then saved as its level's coloring style, and none of
     // them listed again later while the trial waits (until pass OG each was listed twice, on Nano Banana 2.1 and on Lucid Origin).
@@ -323,7 +339,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     const shapeOf = (l) => /^(\d+:\d+) \(asked in the prompt\)/.exec(settingsOf(l).split(', ').slice(1).join(', '));
     const refsOf = (l) => l[col('references to attach')].split(', ').filter(Boolean);
     // What a row's naming sentence must be, worked out here from the references column alone (the person before " - ", in order).
-    const namingFor = (l) => { const who = refsOf(l).map((x) => x.split(' - ')[0]); if (!who.length || /^U\d/.test(l[col('serial')])) return '';
+    const namingFor = (l) => { const who = refsOf(l).map((x) => x.split(' - ')[0]); if (!who.length || /^[UC]\d/.test(l[col('serial')])) return '';
       const keep = 'the face, eye color, skin tone, hair color and build shown';
       if (who.length === 1) return `The attached reference image shows ${who[0]}, who keeps ${keep} there.`;
       const list = who.length === 2 ? who.join(' and ') : `${who.slice(0, -1).join(', ')} and ${who[who.length - 1]}`;
@@ -1045,7 +1061,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const pageSkin = (rows) => rows.filter(([serial, , , prompt]) => { const m = /^([DLG])(\d+)$/.exec(serial); return !!m && Number(m[2]) >= ({ D: 301, L: 27, G: 2 })[m[1]] && /\bskin\b/i.test(body(prompt)); }).map((r) => r[0]);
   const cast = readFileSync('docs/CHARACTERS.md', 'utf8'); const table = (cast.split('## Skin, the same in every picture')[1] || '').split('\n## ')[0];
   const words = Object.fromEntries([...table.matchAll(/^\| (Mike|Savanah|Jaxon|Harlow|Georgette|Frederick|Chloe) \| ([a-z -]+skin[a-z -]*) \|/gm)].map((m) => [m[1], m[2].trim()]));
-  const sheetPeople = { C1: 'Mike', C2: 'Mike', C3: 'Chloe', C4: 'Chloe', C12: 'Chloe', C5: 'Frederick', C6: 'Frederick', C13: 'Frederick', C7: 'Savanah', C8: 'Savanah', C9: 'Jaxon', C10: 'Harlow', C11: 'Georgette', C14: 'Georgette', U2: 'Frederick', U3: 'Chloe', U4: 'Georgette', U5: 'Mike' };
+  const sheetPeople = { C1: 'Mike', C2: 'Mike', C3: 'Chloe', C4: 'Chloe', C12: 'Chloe', C5: 'Frederick', C6: 'Frederick', C13: 'Frederick', C7: 'Savanah', C8: 'Savanah', C9: 'Jaxon', C10: 'Harlow', C11: 'Georgette', C14: 'Georgette', C15: 'Mike', C16: 'Mike', C17: 'Mike', C18: 'Chloe', C19: 'Chloe', C20: 'Frederick', C21: 'Frederick', C22: 'Georgette', C23: 'Georgette', C24: 'Savanah', C25: 'Savanah', C26: 'Savanah', U2: 'Frederick', U3: 'Chloe', U4: 'Georgette', U5: 'Mike' };
   const looksOff = (rows) => Object.entries(sheetPeople).filter(([serial, who]) => { const r = rows.find((x) => x[0] === serial); if (!r || !words[who]) return true;
     const text = body(r[3]); const w = words[who]; return !text.includes(w); }).map(([s]) => s);   // the table's words exactly (round one's code read: U2's turned-round form had passed)
   const rows = rowsOf(ledger); const newPeople = rows.filter(([serial, , scene]) => isNew(serial) && person(scene)).length;

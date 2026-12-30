@@ -265,11 +265,17 @@ export function replanSerials(earmarks) {
 // person and number. docs/LEONARDO-BRIEF.md (Generation day) has the whole plan.
 //
 // The cast in the order their pictures come, and each character sheet's reference name: one reference for each chapter of
-// docs/CHARACTERS.md's clock the person appears in, numbered in age order. The numbers of references still to be made are kept
-// for them (the brief lists them: Mike - 2, 3 and 5, Chloe - 3 and 5, Frederick - 2 and 5, Georgette - 2 and 4, Savanah - 1
-// and 4), so a name never changes once given.
+// docs/CHARACTERS.md's clock the person appears in, numbered in age order. The eleven that were still to be made (Mike - 2, 3 and 5,
+// Chloe - 3 and 5, Frederick - 2 and 5, Georgette - 2 and 4, Savanah - 1 and 4) are written since pass QY, C15 to C25; a name never
+// changes once given.
 export const CAST_ORDER = ['Mike', 'Chloe', 'Frederick', 'Georgette', 'Savanah', 'Jaxon', 'Harlow'];
-export const REFERENCE_NAMES = { C1: 'Mike - 1', C2: 'Mike - 4', C12: 'Chloe - 1', C3: 'Chloe - 2', C4: 'Chloe - 4', C13: 'Frederick - 1', C5: 'Frederick - 3', C6: 'Frederick - 4', C14: 'Georgette - 1', C11: 'Georgette - 3', C7: 'Savanah - 2', C8: 'Savanah - 3', C9: 'Jaxon - 1', C10: 'Harlow - 1' };
+export const REFERENCE_NAMES = { C1: 'Mike - 1', C2: 'Mike - 4', C12: 'Chloe - 1', C3: 'Chloe - 2', C4: 'Chloe - 4', C13: 'Frederick - 1', C5: 'Frederick - 3', C6: 'Frederick - 4', C14: 'Georgette - 1', C11: 'Georgette - 3', C7: 'Savanah - 2', C8: 'Savanah - 3', C9: 'Jaxon - 1', C10: 'Harlow - 1',
+  C15: 'Mike - 2', C16: 'Mike - 3', C17: 'Mike - 5', C18: 'Chloe - 3', C19: 'Chloe - 5', C20: 'Frederick - 2', C21: 'Frederick - 5', C22: 'Georgette - 2', C23: 'Georgette - 4', C24: 'Savanah - 1', C25: 'Savanah - 4', C26: 'Savanah - 5' };
+// The reference each person starts from, painted from its words alone; every other age is an edit of it (since pass QY, EARMARKS L14;
+// docs/LEONARDO-BRIEF.md, The reference set). In plain terms: a grown face carries the features every other age keeps, so it is painted
+// first, and the spreadsheet lists it first in its person's group whatever its number. Savanah - 5, her in her twenties (EARMARKS A21),
+// came after her other four, and a number is never given twice, so hers is the one out of age order.
+export const FIRST_REFERENCE = { Mike: 'C2', Chloe: 'C4', Frederick: 'C6', Georgette: 'C14', Savanah: 'C8', Jaxon: 'C9', Harlow: 'C10' };
 export const personOf = (sheet) => (REFERENCE_NAMES[sheet] ? REFERENCE_NAMES[sheet].split(' - ')[0] : null);
 export const referenceLabel = (sheet) => (REFERENCE_NAMES[sheet] ? `${REFERENCE_NAMES[sheet]} (${sheet})` : sheet);
 // The model every picture is made with, and where it is painted. Since pass OG it is Nano Banana 3 in the Gemini app (Mikey,
@@ -342,9 +348,10 @@ export const ratioSentence = (ratio) => { const [w, h] = ratio.split(':').map(Nu
 // character or object in your prompt.") and as EARMARKS L14 planned for Leonardo, and asks that each person keep what rule 4
 // of the brief keeps (face, eye color, skin tone, hair color and build). No picture uploads two references of one person, so a
 // first name is distinct. A Wonder portrait's prompt already opens on its sheet ("Using the attached character sheet ..."), so
-// it takes none, and a picture with no reference takes none.
+// it takes none; nor does a person's other ages, whose prompts open "Using the attached reference image, show the same man as ..."
+// (since pass QY), since the sentence would keep the hair and the build the edit changes; and a picture with no reference takes none.
 export function referenceSentence(serial, refs = []) {
-  if (!refs.length || /^U\d/.test(serial)) return '';
+  if (!refs.length || /^[UC]\d/.test(serial)) return '';
   const names = refs.map((s) => personOf(s) || s);
   return names.length === 1
     ? `The attached reference image shows ${names[0]}, who keeps the face, eye color, skin tone, hair color and build shown there.`
@@ -361,7 +368,9 @@ export function settingsFor(serial, refs = [], box = null, page = '') {
   }
   // Everything else: the shape (asked in the prompt), 2K, how many images, then what to upload and the style.
   const at = `${PAINT_PLACE}, ${ratioFor(serial, box)} (asked in the prompt), 2K`;
-  if (/^C\d/.test(serial)) return `${at}, 4 images; once a person's first reference is approved, upload it to make the others, so the person keeps one face, and once the set's first references are approved, save them as the custom style ${HOUSE_STYLE} and pick it for every other person's, so all seven share one look`;
+  if (/^C\d/.test(serial)) return refs.length
+    ? `${at}, 4 images; upload ${referenceLabel(refs[0])}, this person's first reference, once it is approved, so the person keeps one face, and pick the custom style ${HOUSE_STYLE} once it is saved`
+    : `${at}, 4 images; this person's first reference, painted from its words alone before their other ages; once every person's first is approved, save them as the custom style ${HOUSE_STYLE} and pick it for the other ages, so all seven share one look`;
   if (/^U\d/.test(serial)) return `${at}, 2 images, no custom style, since the house style would pull a flat portrait back to 3D; upload the person's reference, and once one portrait passes, that portrait too for the other three`;
   if (/^[DLG]\d/.test(serial)) return `${at}, 4 images, no custom style, since its kind's coloring trial failed`;
   if (/^M\d/.test(serial)) { const [w, h] = box ? [box[2] - box[0], box[3] - box[1]] : [1, 1]; return `${at}, 2 images, cropped to the map's own box (${w} by ${h} in MAPS) before its hit areas are traced`; }
@@ -428,7 +437,7 @@ export function generationOrder(rows) {
     const build = buildOf(r);
     if (inColoringSet(r.serial)) return { r, build, g: 2 * CAST_ORDER.length + 3, sub: COLORING_LEVEL_ORDER.indexOf(pageLevel(r.serial, r.where)), group: coloringGroupName(build) };
     const self = /^C\d/.test(r.serial) ? personOf(r.serial) : null; const who = people(r);
-    if (self) return { r, build, g: 2 * CAST_ORDER.indexOf(self), sub: Number(REFERENCE_NAMES[r.serial].split(' - ')[1]), group: `${self}: references` };
+    if (self) return { r, build, g: 2 * CAST_ORDER.indexOf(self), sub: FIRST_REFERENCE[self] === r.serial ? 0 : Number(REFERENCE_NAMES[r.serial].split(' - ')[1]), group: `${self}: references` };
     if (who.length === 1) return { r, build, g: 2 * CAST_ORDER.indexOf(who[0]) + 1, sub: gradeAt(r), group: who[0] };
     if (who.length > 1) return { r, build, g: 2 * CAST_ORDER.length, sub: gradeAt(r), group: 'Two or more of the cast' };
     return { r, build, g: 2 * CAST_ORDER.length + (r.grade ? 1 : 2), sub: gradeAt(r), group: r.grade ? gradeLabel(r.grade) : noGradeGroupName(build) };

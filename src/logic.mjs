@@ -14859,12 +14859,12 @@ function PREK3_READING_MODULES() { return [
         { say: 'In our sea drawing, a cow is standing in the water! A fish lives in the sea, and a cow does not. What can we take out? The cow!', show: { kind: 'pair', a: { kind: 'icon', name: 'drawing~seacow' }, b: { kind: 'icon', name: 'cow' } } },
         { say: 'We can take out words too, when they are not about our note. Our note says, Thank you for our bus rides, and we like the moon. The moon is not about our bus, so we take that part out.', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'icon', name: 'moon' } } },
         // The change kind in its bank's own words, and a drawing changed too.
-        { say: 'Our note says, Our bus is red. But look, our bus is a different color. It is yellow! What color should our note say? Yellow! So we change the word red to yellow.', show: { kind: 'icon', name: 'bus' } },
+        { say: 'Our note says, Our bus is red. But look, our bus is yellow! It is a different color. What color should our note say? Yellow! So we change the word red to yellow.', show: { kind: 'icon', name: 'bus' } },
         { say: 'We can change a drawing too. We colored our ball blue, but our ball is red, so we color it red, like this one. Our fish is blue, and that is right, so it stays blue.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'fish' }] } },
         // The grown-up's three guiding questions, each with what it is for, never a rule.
         { say: 'A grown-up, like our teacher, can help us look again. When something is missing, a grown-up can ask, What can we add? For a thing that does not belong, the question is, What can we take out? And when something is there but not right, ask, What can we change?', show: { kind: 'icon', name: 'teacher' } },
         // The ask kind and the yes or no kind, each in its bank's own words with its answer after it.
-        { say: 'Look at our sea drawing again, where a cow is standing in the water with the fish. The cow does not belong there. Which question fits best? What can we take out? Is it okay to make our drawing better? Yes! Writers fix and add things all the time, and so can we.', show: { kind: 'icon', name: 'drawing~seacow' } },
+        { say: 'Look at our sea drawing again. A cow is standing in the water with the fish, and the cow does not belong there. Which question fits best? What can we take out? Is it okay to make our drawing better? Yes! Writers fix and add things all the time, and so can we.', show: { kind: 'icon', name: 'drawing~seacow' } },
         { say: 'Now you try. Look at a drawing you made with a grown-up. Say one thing you could add, take out or change.', show: null, voices: [['Look at a drawing you made with a grown-up.', 'tell'], ['Say one thing you could add, take out or change.', 'tell', 'turn']] },
         { say: 'Look at our big paper again to make it better. Add what is missing, take out what does not belong, and change what is not right.', show: { kind: 'icon', name: 'paper~chart' } },
       ],
@@ -81597,7 +81597,7 @@ const BOOKS4_STAY = [
 const BOOKS4_WAY = { look: BOOKS4_LOOK, read: BOOKS4_READ_AGAIN, tell: BOOKS4_TELL };
 const BOOKS4_STAY_WHY = {
   look: { [BOOKS4_READ_AGAIN]: 'is for hearing every word of the book one more time.', [BOOKS4_TELL]: 'is for telling the story, and you want to find something new.' },
-  read: { [BOOKS4_LOOK]: 'is for finding something new in the pictures.', [BOOKS4_TELL]: 'is for telling the story in your own words, and you want to hear the book\'s words.' },
+  read: { [BOOKS4_LOOK]: 'is for finding something new in the pictures.', [BOOKS4_TELL]: 'is for telling the story in your own words, and you want the book\'s words.' },
   tell: { [BOOKS4_LOOK]: 'is for when the book is with you, and you have no book.', [BOOKS4_READ_AGAIN]: 'is for when the book is with you, and you have no book.' } };
 const BOOKS4_STAY_EXPLAIN = { look: 'Look again. When you look again, you can find something new.', read: 'Read it again. You get to hear every word of the book one more time.', tell: 'Tell it yourself. You can tell a story in your own words, even with no book.' };
 // Yes or no about picking and reading, four of each, each a fact a line says, each key holding one Yes row and one No row, so a round that

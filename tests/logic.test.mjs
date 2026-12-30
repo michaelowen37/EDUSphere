@@ -16550,7 +16550,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
     'Does a grown-up have to pick your book for you?': 'would mean a grown-up has to pick it, but you can pick a book yourself.', 'Do we turn the pages one at a time?': 'would mean we do not, but we turn them one at a time.',
     'Do we turn all the pages at once?': 'would mean all at once, but we turn them one at a time.', 'Is it okay to pick your favorite book again?': 'would mean just one time, but you can pick a favorite again.' };
   const OC_STAY_WHY = { 'Look again': { 'Read it again': 'is for hearing every word of the book one more time.', 'Tell it yourself': 'is for telling the story, and you want to find something new.' },
-    'Read it again': { 'Look again': 'is for finding something new in the pictures.', 'Tell it yourself': 'is for telling the story in your own words, and you want to hear the book\'s words.' },
+    'Read it again': { 'Look again': 'is for finding something new in the pictures.', 'Tell it yourself': 'is for telling the story in your own words, and you want the book\'s words.' },
     'Tell it yourself': { 'Look again': 'is for when the book is with you, and you have no book.', 'Read it again': 'is for when the book is with you, and you have no book.' } };
   const ocTruth = (q) => { const f = []; const a = String(q.answer); const why = q.whyNot || {}; const also = q.alsoRight || []; const ex = String(q.explain || '');
     const first = (w) => String(w).replace(/\.$/, '').split(', and ')[0]; const after = (pre) => (ex.startsWith(pre) ? ex.slice(pre.length).trim() : null);

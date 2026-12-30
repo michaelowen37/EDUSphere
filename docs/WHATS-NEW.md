@@ -9,19 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
-## December 30, 2026 (kindergarten history, and first grade health, technology and art)
+## December 30, 2026 (first grade finished, and history for kindergarten)
 
-- Kindergarten has a history course of its own now, called Stories from long ago. Children look at three homes made from what was near, sail with the Pilgrims, and hear how Bessie Coleman learned to fly. The hard parts are said in one quiet line, and they are said true. If a child already did the lessons on Columbus, George Washington or the Texas leaders, those lessons moved here with their stars.
-- First grade has three new courses for you to assign: health, technology and art. You may want to read two health lessons first. Look again, stay back, tell says what to do if somebody talks about hurting a person, and Which medicine is it? talks about alcohol, vapes and a loved one who drinks too much.
+- First grade is new from end to end. Science, history and music have seventy-three lessons now, and there used to be eleven. Health, technology and art are new courses for you to assign. Children test how far a ball will roll, find the added sugar on a label, and tell which note is higher. The music plays real notes when a child taps a row, so please turn the sound up a little.
+- There are two new history courses, Stories of Texas and America for first grade and Stories from long ago for kindergarten. The hard parts are said in one quiet line, and they are said true. You may want to read the lessons on the Civil War and Juneteenth first. In health, read Look again, stay back, tell, which says what to do if somebody talks about hurting a person, and Which medicine is it?, which talks about alcohol, vapes and a loved one who drinks too much.
 - Kindergartners can read their first two little books by themselves. The app stays quiet and waits, so give the child a minute with each page. A tap on the speaker reads the page aloud when they want help.
-- There are three new lessons in pre-K, on zero and five, the same number, and higher and lower. If a child had finished pre-K, those come up first, and kindergarten comes back when they are done. Nothing they earned is gone.
-
-## December 29, 2026 (first grade science, history and music made new)
-
-- First grade science, history and music are new, so all of first grade is new now. There are seventy-three lessons in these three subjects, and there used to be eleven. Children guess how far a ball will roll and then test it. They follow a chick from egg to hen, read a rhythm, and tell which note is higher.
-- There is a new history course for you to look at, called Stories of Texas and America. It goes from a dry desert in 1598 to the bus in Montgomery and the day Ruby walked into school. The hard parts are told gently, and they are told true. A lesson says what was wrong in one quiet line, and there is a note for the grown-up who wants to say more. You may want to read the lessons on the Civil War and Juneteenth first.
-- The music lessons play real notes when a child taps a row, so please turn the sound up a little. Try Which note is higher? on your own device before you use it with a group.
-- If a child was already in one of these courses, nothing they earned is gone. The lesson on the bell, the statue and the eagle moved to the new history course, and its stars moved with it. The new lessons come before second grade now, so a second grade course opens by itself only when they are passed too. Every lesson has its own short story, and each course ends with a longer one.
+- Nothing a child earned is gone, and lessons that moved to a new course took their stars with them. There are three new lessons in pre-K. If a child had finished pre-K, those come up first, and kindergarten comes back when they are done. The new first grade lessons come before second grade, so a second grade course opens by itself only when they are passed too.
 
 ## December 29, 2026 (first grade math, reading and writing made new)
 

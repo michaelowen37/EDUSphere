@@ -1,16 +1,16 @@
-QW: grade 1 science, social studies and music, 73 lessons
+QW and QX: grade 1 finished, and every lesson left below grade 2
 
-- Pass QW (Opus 5.6 and Fable 5.2): grade 1's science, social studies and music made new, 73 lessons in four courses where there were eleven in three. 62 are new, and eleven are written again under their own ids. Stories of Texas and America is a new course, with a game. Every course of grade 1 is new now, 180 lessons in all.
-- The hard parts of history are told "Gentle and true" (Mikey, December 28): what was wrong in one quiet line, how people died left out, no gun anywhere. The lines he may want to read are quoted in docs/DECISIONS.md.
-- A child in the middle of a course keeps every star and pass.
-- Every Texas standard of grade 1's science and social studies has a lesson, many of them in part, and each citation says what it leaves out. One of music's 21 waits, since the app never listens.
-- Stories: 62 new ones, one for every new lesson, and a long story for each course with the core cast. Twelve new Wonder questions.
-- The rules were read before anything was built. The accuracy read of all 73 lessons (Fable) found eight faults that had to be mended and 47 smaller ones, all mended but two that their pages bear out. Then the source, code, story and screen reads, a second read of every lesson, and a cold sample.
-- A new tool prints every question with every choice it can be offered with, and ten banks where a second choice was right as well are mended. The three longest browser tests run in parts now.
+- Pass QW (Opus 5.6 and Fable 5.2): grade 1's science, social studies and music made new, 73 lessons in four courses, 62 of them new. Stories of Texas and America is a new course, with a game. With it every older course of grade 1 is new.
+- Pass QX (Opus 5.6 and Fable 5.2): the last 53 lessons the plans asked for from pre-K 3 to grade 1. Kindergarten has a history course of its own, Stories from long ago (19 lessons, three moved in with their stars), and grade 1 has health (12), technology (5) and art (4). Kindergartners read their first two little books alone. The first band is built, 639 lessons.
+- The hard parts are told "Gentle and true" (Mikey, December 28): slavery, the missions, a cat that died, vapes, a loved one who drinks too much, and what to do when somebody talks of hurting a person or themselves. The lines a parent may stop at are quoted in docs/DECISIONS.md, in each pass's entry.
+- A child in the middle of a course keeps every star and pass. A child who had finished pre-K meets one or two new lessons before kindergarten shows again.
+- Standards: grade 1's science and social studies have a lesson for every Texas code, and kindergarten for 307 of 308, many in part, and each citation says what it leaves out. One code of grade 1 music and Physical Education wait, since no screen can hear a child sing or see a child move.
+- Stories: 115 new short ones and twelve long ones, so every course from pre-K to grade 1 has a long story. Twenty-three new Wonder questions, and one older one can be tapped now.
+- Checks: in each pass the rules were read before the build, and then came the accuracy read (Fable), the source, code, story and screen reads, a second read of every lesson and a cold sample. What had to be mended is mended. The last screen read found that three pairs games showed one picture on every card; they show their own now.
 - Nobody has heard the music or a voice yet, and no real phone was held.
-- Tests: check.sh: CHECK_SH_QW.
+- Tests: check.sh, run once on both passes together: CHECK_SH_QX.
 
-Passes: QW
+Passes: QW, QX
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01NP3XVNS69ZS3M4rBnDzHeN

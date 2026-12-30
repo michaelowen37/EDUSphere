@@ -135,7 +135,7 @@ const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'picto', 'dayni
   'bunch',   // since pass QV (engineer E5): Count the groups' pairs, hands, starfish, boxes and bundles
   'hundred'];   // since pass QQ (engineer KC6): Count to one hundred's rows of a hundred chart
 // Left out, each by name (above): writing and the holders.
-const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row'];
+const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row', 'leaflet'];   // leaflet since pass QX: a little book's page, whose drawing is read and whose words are not
 // Since pass OE, the quick look's cover (kind glance), left out by name: tests/e2e/quick-look.mjs reads its size, its words and its eye.
 const COVERS = ['glance'];
 const READ = [...KINDS, ...DIAGRAM_KINDS];
@@ -217,7 +217,7 @@ const LEAST = ONLY.length ? Object.fromEntries(Object.keys(FLOORS).map((k) => [k
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
-const leavesOf = (v) => (!v || typeof v !== 'object' || Array.isArray(v) ? [] : v.kind === 'pair' ? [...leavesOf(v.a), ...leavesOf(v.b)] : v.kind === 'row' ? (v.items || []).slice(0, 3).flatMap(leavesOf) : [v.kind ? v : { kind: 'item', ...v }]);
+const leavesOf = (v) => (!v || typeof v !== 'object' || Array.isArray(v) ? [] : v.kind === 'pair' ? [...leavesOf(v.a), ...leavesOf(v.b)] : v.kind === 'leaflet' ? leavesOf(v.art) : v.kind === 'row' ? (v.items || []).slice(0, 3).flatMap(leavesOf) : [v.kind ? v : { kind: 'item', ...v }]);
 const keyOf = (v) => JSON.stringify(Object.fromEntries(Object.keys(v).filter((k) => !LAYOUT.includes(k)).sort().map((k) => [k, v[k]])), (k, x) => (typeof x === 'string' ? x.replace(/#\d+$/, '') : x));
 const nameOf = (v) => { const n = v.name !== undefined ? String(v.name).replace(/#\d+$/, '') : null;
   if (['icon', 'pic', 'art', 'solid'].includes(v.kind)) return `${v.kind}:${n}`;

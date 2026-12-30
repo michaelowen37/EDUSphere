@@ -48814,7 +48814,7 @@ for (const cfg of [
 // is one bank, a sentence that says what was wrong, and a question as it stood before; every question of 1,500 is read, and the old one must be caught.
 { await (async () => {
   const N = 1500; const text = (q) => `${q.story || ''} ${q.prompt} ${q.choices.join(' | ')} ${q.explain} ${JSON.stringify(q.visual || '')}`; const has = (re) => (q) => re.test(text(q));
-  // The last sound of a word as g1Sounds spells it out, but for the twelve words whose letters do not say it (g1Sounds cuts only what grade 1 is taught).
+  // The last sound of a word as g1Sounds spells it out, but for the thirteen words whose letters do not say it (g1Sounds cuts only what grade 1 is taught).
   const EAR = { key: 'ee', city: 'ee', giraffe: 'fff', pie: 'ie', toe: 'oh', ring: 'ng', king: 'ng', car: 'rrr', jar: 'rrr', tooth: 'thh', nose: 'zzz', hose: 'zzz', six: 'sss' }; const end = (w) => { if (EAR[w]) return EAR[w]; const s = L.g1Sounds(w); return s[s.length - 1]; };
   const off = Object.keys(L.QVR3_LAST).filter((w) => L.QVR3_LAST[w] !== end(w)); ok(`the last sound of the ${Object.keys(L.QVR3_LAST).length} words of Same end, same start's rows is the one this test hears (pass QZ, MF)`, off.length === 0 && Object.values(L.QVR3_STARTS).flat().every((w) => L.QVR3_LAST[w]), off.join());
   const last = (w) => L.QVR3_LAST[w] || L.QVR3_LAST[L.qvr3EndOf(w)]; const twoOdd = (q) => q.choices.some((x) => x !== q.answer && q.choices.filter((y) => y !== x).every((y, i, r) => last(y) === last(r[0])) && last(x) !== last(q.choices.find((y) => y !== x)));

@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 43878 clips, 4,903,336 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 669 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 43878 clips, 4,903,364 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 669 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39319 | 3,887,283 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39319 | 3,887,311 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 39572 | 3,918,983 |
+| Pre-K to grade 2 | 39572 | 3,919,011 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -5340,7 +5340,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S6040-4: [curious] Reina looked for a paper that told about that day. There was no letter and no old newspaper. [gently] Nobody had written the ducks down.
 - S6040-5: [pause] [in a bright, sure voice, slowly] So our family told it, said Reina, and that is all. But how do we know? [in a bright, sure voice] Maybe we can see it somewhere, and count!
 - S6040-6: [calmly] Grandma went to her sewing box and took out a crayon drawing with soft brown corners. [in a soft, crackly voice] I drew that the very same week, she said.
-- S6040-7: [calmly] Reina and Jonty put a finger on each duck. [in a bright, sure voice, slowly, counting] One, two, three, four, five, six! they counted. [laughs] Both cousins were wrong. How they laughed!
+- S6040-7: [calmly] Reina and Jonty put a finger on each duck. [in a bright, sure voice, slowly, counting] One, two, three, four, five, six! they counted. [laughs] Both cousins were wrong, and they laughed so hard that Grandma laughed too.
 - S6040-8: [slowly, warmly] A family can keep a story by telling it, again and again. So ask, how do we know? Sometimes you can see it, and count.
 
 ### Stand up, Grandpa! (S6045, songs-we-stand-for)

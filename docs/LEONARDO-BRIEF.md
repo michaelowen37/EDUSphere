@@ -111,6 +111,22 @@ Since pass OG every picture is made with Nano Banana 3 in the Gemini app (the co
 
 Until pass OG the set was planned for Nano Banana 2.1 in Leonardo. Mikey's screenshots of its panel (October 18, 2026) gave the settings column its words (Custom 4:3 at Medium, Style None, Prompt Enhance Off, Private Mode On, 2 or 4 generations, the references at High and an approved painting at Mid), and Leonardo's tokens set the cost: with one image at Large chosen, his Generate button showed 43 tokens, about 413,000 tokens for the set at two images a picture, some seven months of the Ultimate plan's 60,000 a month. The section as it stood is kept by git (git show c0a4367:docs/LEONARDO-BRIEF.md), with the model list of his screenshots and the Character Reference of Leonardo's older models. Since Mikey's answer to Q145 nothing is painted in Leonardo, the coloring pages included (The coloring trial, below).
 
+### Rows that depend on a side (pass QY)
+
+Nano Banana 3 sometimes mixes up left and right (What the model is weak at, above). In build 1's sheet 139 paintings and coloring pages and the 26 letter pages use the word for a side; most only place a thing, and a mirrored painting would still be true. In the rows below a mirrored painting would say something false, so each is held beside its prompt, side first, before it is kept, and painted again if the side is wrong. A drawing whose line or question depends on left or right would stay drawn if Mikey says so (pass QX's research, a question of his to settle), so no row has been moved for it.
+
+| What the side carries | Rows |
+|---|---|
+| The way we read and write, a finger's place on a line, a letter's own shape | S309, S1568, S1570, S3771, S3772, S3782, S3785, S3791, S4210, S4211, S4212, S4218, S4704, D111, and L1 to L26 (each letter's shape, not only its place) |
+| The right hand over the heart, a hand a lesson names | CS785, S1609, S6048, P49, P656, D203, S4969 |
+| A flag, a statue or a keyboard as it really is | D81, P2, P75 |
+| A map, a coast, a ship's way west | S5585, S5586, S5588, S5589, S4948 |
+| The sun and its shadows, the lit side of the moon | P252, P6 |
+| Order along a line, a row, a strip of pictures or the piano's keys | P577, S5599, S3847, S3848, S1695, S1696, P631, S4412 to S4421 |
+| Left and right taught as words | S3691, S3692, S3693 |
+| Signs and sides a sum depends on | S5090, S5091, S5128 |
+| The same thing on the same side in two pictures of one story | S4437, S4438, S4439, S4441 (the balance), S4298 to S4300, S4317, S4319, S4321 (a book's two pages) |
+
 ### The coloring trial (Mikey's answer to Q44, pass ML: "Q44 - run the trial, then move them if they pass"; and to Q145, pass OG, on its card: "Gemini too, trial first")
 
 The spreadsheet's first five rows are the trial: five coloring pages, each painted on Nano Banana 3 in the Gemini app with no reference and no custom style, so each is judged on its words alone. From pass ML to pass OF each was to be painted twice, on Nano Banana 2.1 and on Leonardo's Lucid Origin, which Relaxed Generation covered once Leonardo's tokens were spent; since the paintings moved to the Gemini app, which spends no Leonardo tokens, Q145 asked whether Leonardo stayed for these pages alone, and Mikey chose the Gemini app for them too, trial first. The pages are chosen for what a coloring page can get wrong (TRIAL_PAGES in tools/prompts-csv.mjs):

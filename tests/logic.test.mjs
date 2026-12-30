@@ -48231,6 +48231,23 @@ for (const cfg of [
   ok('qxnt: every board of Walk It Again needs a loop of two or three steps, and the course opens it (a star straight ahead caught)', L.ROBOT_DECKS.again.length >= 8 && L.ROBOT_DECKS.again.every(boardOk) && !boardOk({ start: [0, 0], goal: [4, 0], rocks: [], times: 4 }) && G.young === true && G.minGrade === '1' && L.COURSE_GAMES['tech-1'].includes('walk-tech-1'), L.ROBOT_DECKS.again.map((b) => L.loopWay(b).join('')).join());
 })(); }
 
+// Drawings made from a list (pass QX, the code read). A picture that draws eight snowflakes from a list of eight places gives each one a name of its
+// own, its key; two with one name, and React may leave one out or draw it twice. The snow named each flake by its two numbers added up, and 30 and 24
+// come to the same as 10 and 44 (three older drawings, one keyed by a single number, had the same fault). This reads the screen's own text: every list written out in full just before it is drawn, its keys worked out here.
+{ await (async () => { const uiKeys = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
+  const keyLists = (src) => { const out = []; const re = /\]\.map\(\((\[[\w, ]*\]|\w+)((?:, *\w+)?)\) => <[A-Za-z]+ (?:data-[\w-]+=\{[^{}]*\} )?key=\{(`[^`]*`|[^{}]+)\}/g; let m;
+    while ((m = re.exec(src))) { let depth = 0; let j = m.index; for (; j >= 0; j -= 1) { if (src[j] === ']') depth += 1; if (src[j] === '[') depth -= 1; if (depth === 0) break; }
+      const list = src.slice(j, m.index + 1); if (!/^[\d\s.,[\]\-]*$/.test(list.replace(/'[\w #%.-]*'/g, '0'))) continue;   // a list that holds a name is another drawing's to answer for
+      let keys = null; try { keys = Function(`return (${list}).map((${m[1]}${m[2]}) => String(${m[3]}))`)(); } catch { continue; }   // a key made of a name from outside the list
+      out.push({ line: src.slice(0, j).split('\n').length, key: m[3], keys }); } return out; };
+  const twice = (src) => keyLists(src).filter((k) => new Set(k.keys).size !== k.keys.length).map((k) => `line ${k.line}: ${k.key} gives ${k.keys.join(' ')}`);
+  const snow = (key) => `<g>{[[12, 16], [30, 24], [10, 44]].map(([x, y]) => <path key={${key}} d="M0 0" />)}</g>`;
+  ok('ui lists: every list drawn from places written out gives each drawing a key of its own (the snow keyed by x + y caught, by both numbers passed)', keyLists(uiKeys).length > 1000 && twice(uiKeys).length === 0 && twice(snow('x + y')).length === 1 && twice(snow('`${x}.${y}`')).length === 0, twice(uiKeys).slice(0, 4).join(' | '));
+  // Walk It Again runs its steps as a loop, so the step that bumped may be any of them. It said to tap the last arrow, as Walk the Robot does.
+  const walkSays = (src) => (src.match(/: finished && res\.crash && times > 1 \? `(Bump![^`]*)`/) || [])[1] || '';
+  ok('ui lists: in a loop, a bump asks for any step back, never the last one (the old words caught)', /Tap a step/.test(walkSays(uiKeys)) && !/last/.test(walkSays(uiKeys)) && walkSays(": finished && res.crash ? 'Bump! A rock. Tap the last arrow to take it back.'") === '' && uiKeys.indexOf('res.crash && times > 1') < uiKeys.indexOf("'Bump! A rock. Tap the last arrow"));
+})(); }
+
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

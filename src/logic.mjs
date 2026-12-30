@@ -538,13 +538,13 @@ const IN_PERSON_CLEARER = {
   // an idea, a number next door, a blend). Each line says what the lesson said, so the grown-up can help.
   'i-wonder': { kind: 'talk', line: 'Say to your child, everything in the kitchen is food. Ask, is that true? Let your child find something that does not fit, such as a spoon. Then change the idea together until it is true.' },
   'help-in-a-new-place': { kind: 'talk', line: 'Ask your child to tell you how Squanto and Massasoit helped the Pilgrims, first, next and last. Then think together of somebody who is new where you are. What could you two show them?' },
-  'a-priest-on-the-road': { kind: 'talk', line: 'Tell your child something your family believes, or something you do together that matters to you. Then ask about the mission in the woods. The Caddo people lived there first, a priest came and built a church, and three years later the priests left.' },
+  'a-priest-on-the-road': { kind: 'talk', line: 'Tell your child something your family believes, or something you do together that matters to you. Then ask about the mission in the woods. The Caddo people lived there first. Priests came and built a church. Three years later, the Caddo people wanted them to go, and they left.' },
   'a-country-divided': { kind: 'talk', line: 'Ask your child to tell you why our country was cut in two. Eleven states said they were leaving, because they wanted to keep slavery, and there was a war. In 1865 the war ended, and a new law ended slavery in the whole country. If it makes your child sad, stop and talk about that first.' },
-  'life-at-a-mission': { kind: 'talk', line: 'Think of a meal you both like, such as tacos or stew, and tell your child what you know about where its foods came from first. When foods from two places go in one dish, it is a blend. Ask your child whether this meal is one.' },
-  'which-medicine': { kind: 'care', line: 'Take down one medicine yourself, keep the lid on, and show your child where the label tells how much to take. Put it back up high, out of reach. Then practice a strong no together.' },
+  'life-at-a-mission': { kind: 'talk', line: 'Think of a meal you both like, such as tacos or stew, and talk about where its foods came from first. Corn, beans and squash are from the Americas, and wheat, cows and sheep came on ships from Spain. When both go in one dish, it is a blend. Ask your child whether this meal is one.' },
+  'which-medicine': { kind: 'care', line: 'Take down one medicine yourself, keep the lid on, and show your child where the label tells how much to take. Put it back up high, out of reach. Then practice a strong no together, in case another kid ever says, try some of this.' },
   'flat-shapes-1': { kind: 'hold', line: 'Find something flat with four sides, such as a napkin or an envelope. Ask your child, are its corners square, like a rectangle\'s? Are all four sides the same length, like a rhombus\'s? A square says yes to both.' },
   'doubles-and-near': { kind: 'talk', line: 'Hold up some fingers on one hand, and let your child hold up the same number. Ask for the double, such as four and four make eight. Then put up one more finger, and ask, how many now?' },
-  'quick-words-2': { kind: 'make', line: 'Write the word said for your child to read. The letters A and I do not say their usual sound in it, so that part is learned by heart. Let your child draw a small heart under those two letters, and then write the whole word.' },
+  'quick-words-2': { kind: 'make', line: 'Write this word for your child to read: said. The letters A and I do not say their usual sound in it, so that part is learned by heart. Let your child draw a small heart under those two letters, and then write the whole word.' },
   'move-to-the-beat': { kind: 'move', line: 'One of you steps slowly in place, and keeps every step the same. The other one says, little yellow bunny jumps, and claps along with the words. The claps go fast, and the steps never change. Then trade.' },
   'joining-shapes': { kind: 'make', line: 'Cut a paper square from corner to corner together, with child-safe scissors. Give your child the two triangles, and ask how many different shapes they can make.' },
   'save-spend-share-k': { kind: 'hold', line: 'Set out three cups, and call them save, spend and share. Let your child deal nine crayons into them, as if they were money, the same number in each cup. Ask how many are in each, and what each cup is for.' },
@@ -554,9 +554,9 @@ Object.assign(IN_PERSON, IN_PERSON_CLEARER);
 // parent would). The page says "teaches part of this" and never "in part", so it needs no note on what that means.
 export const GUIDE_WORDS = {
   title: 'Things to Do Together',
-  intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for some days. Do them in any order, and you don't have to do them all. Under most is the school goal it goes with, in the words teachers use.",
+  intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for days. Do them in any order, and skip any you like. Under most is the school goal, in teachers' words.",
   howTitle: 'How to do one.',
-  how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day. If you don\'t have a thing it names, use something like it, or skip that one.',
+  how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day. If you don\'t have a thing it names, use something like it, or skip it.',
   // What stands before the words to do: a lesson's own ending speaks to the child, so it is read out loud, and says how close to stay when the
   // lesson does; a line a person wrote speaks to the grown-up.
   turn: 'Do this together. Read it to your child:',
@@ -673,6 +673,13 @@ export const GUIDE_ASKS = {
     'make-a-design': '117.105(b)(2)(B)', 'when-feelings-get-loud': '1.3C', 'kind-to-myself': '116.13(b)(9)(A)',
     'learning-another-way': '1.3F', 'ask-count-and-search': '126.2(c)(5)(B)', 'doing-words': '1.11D.ii', 'say-more': '1.11B.ii',
     'tell-what-you-found': '1.13D',
+    // Picked by the guide's second reader (pass QY), who read these activities again beside every standard of their lessons.
+    'people-and-events': 'PK3.VII.B.3', 'dog-and-frog': 'PK3.III.B.10', 'which-came-first': 'PK4.II.D.1',
+    'first-letter-tracing': 'PK4.IV.C.2', 'match-the-water-animals': 'PK4.VI.C.1', 'columbus-crosses-the-ocean': 'K.3A',
+    'before-during-after-k': 'K.5C', 'choose-and-place': '117.102(b)(2)(B)', 'drawing-shapes': '1.6C', 'solid-shapes-1': '1.6E',
+    'number-sentences-and-stories': '1.5D', 'what-happened': '1.7D', 'make-a-rhythm': '117.106(b)(4)(A)',
+    'listen-and-answer': '117.106(b)(6)(D)', 'happy-stress-hard-stress': '1.5B', 'steps-that-come-back': '126.2(c)(1)(B)',
+    'make-it-and-save-it': '126.2(c)(9)(C)',
   },
   CCSS: {
     'more-or-fewer': 'ELOF.P-MATH.4', 'clean-up-time': 'ELOF.P-ATL.3', 'help-a-friend': 'ELOF.P-SE.7', 'one-more-one-fewer': 'ELOF.P-MATH.6',
@@ -687,6 +694,9 @@ export const GUIDE_ASKS = {
     'add-to-subtract': '1.OA.B.4', 'sounds-in-a-row': 'RF.1.2.D', 'one-or-more': 'L.1.4.B', 'now-or-done': 'L.1.4.B',
     'see-it-in-your-mind': 'RL.1.4', 'which-kind-of': 'L.1.5.B', 'nearly-the-same-words': 'L.1.5.D', 'what-its-mostly-about': 'RI.1.2',
     'labels-and-captions': 'RI.1.6', 'doing-words': 'L.1.1.E', 'say-more': 'L.1.1.G',
+    // Picked by the guide's second reader, as in Texas's list.
+    'which-is-heavier': 'ELOF.P-MATH.8', 'parts-of-a-book': 'RI.K.5', 'who-and-does': 'L.K.1.F', 'three-numbers': '1.OA.B.3',
+    'what-happened': 'RL.1.2', 'why-they-did-it': 'RL.1.3', 'ask-to-know-more': 'SL.1.3',
   },
 };
 export const GUIDE_ASKS_NONE = {
@@ -696,7 +706,7 @@ export const GUIDE_ASKS_NONE = {
     'fair-shares', 'wants-needs-and-choices', 'farm-animals-k', 'a-day-on-the-farm-k', 'earning-money-k', 'every-beat-has-a-vowel',
     'quick-words-3', 'nearly-the-same-words', 'leaders-near-and-far', 'signs-around-town', 'symbols-of-our-country', 'stephen-f-austin',
     'travis-at-the-alamo', 'the-gusher-at-spindletop', 'builders-of-the-oil-years', 'ruby-goes-to-school', 'dr-hector-garcia',
-    'two-memorials',
+    'two-memorials', 'wants-and-needs-k',
   ]),
   CCSS: new Set([
     'care-for-the-outdoors', 'tools-help-us-look', 'run-jump-climb', 'people-and-events', 'match-the-water-animals', 'match-the-land-animals',
@@ -707,7 +717,7 @@ export const GUIDE_ASKS_NONE = {
     'picture-in-your-mind', 'who-says-it', 'teach-the-steps', 'change-one-sound', 'quick-words-3', 'problem-and-fix', 'books-remind-me',
     'water-changes', 'the-four-seasons', 'signs-around-town', 'stephen-f-austin', 'travis-at-the-alamo', 'the-gusher-at-spindletop',
     'builders-of-the-oil-years', 'two-memorials', 'look-and-find', 'art-everywhere', 'my-art-show', 'teasing-or-bullying',
-    'a-town-before-and-after', 'tell-what-you-found',
+    'a-town-before-and-after', 'tell-what-you-found', 'wants-and-needs-k',
   ]),
 };
 // The one standard the page prints under a lesson, in its published words, by the school's framework: the one the lists above name; else
@@ -799,9 +809,10 @@ export function courseGuideWords(guide) {
 }
 // A short equation in a standard's words held on one line, its spaces made no-break ones (pass ON, the screen read: grade 8's 8.5A broke
 // as "y" and "= kx"). Each side is taken with the plus, minus or times beside it, and an equation longer than 26 letters, more than a
-// narrow phone's line can hold, is held only around its equals sign. Only the spaces change.
+// narrow phone's line can hold, is held only around its equals sign. An empty box, "[ ]", is one word, so its two sides never part (pass QY:
+// grade 1's 1.3B printed "3 + [" and then "] = 7"). Only the spaces change.
 export function wholeEquations(text) {
-  const words = String(text).split(' '); const held = new Set(); const sign = (w) => /^[+\-−x·]$/.test(w || '');
+  const words = String(text).replace(/\[ \]/g, '[\u00A0]').split(' '); const held = new Set(); const sign = (w) => /^[+\-−x·]$/.test(w || '');
   const ends = (w) => /[,;:.]$/.test(w || '');
   words.forEach((w, i) => { if (!/^[=≠]$/.test(w) || !i || i === words.length - 1) return; let a = i - 1; let b = i + 1;
     while (a >= 2 && sign(words[a - 1]) && !ends(words[a - 2])) a -= 2;

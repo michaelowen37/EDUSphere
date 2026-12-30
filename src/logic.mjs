@@ -102940,6 +102940,55 @@ export const WONDER = [
     closing: 'Hide something with a grown-up, and give one clue. How many places does your clue fit?',
   },
   // End of pass QX (writer WY1), Wonder questions.
+  // Pass QX (writer WY2): two early Wonder questions about the world, one for grade 1's Making art on purpose (arts-1) and one for its
+  // Loops, searches and pages (tech-1), each on a point its lesson leaves open.
+  // art-everywhere (arts-1), the hands on the cave wall; why somebody leaves a mark, which the lesson never says.
+  {
+    id: 'w-early-hands-on-the-cave-wall',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['arts-1'],
+    answerMode: 'pick',
+    prompt: 'Long ago, people put their hands on a cave wall and painted around them. Why do you think they did it?',
+    options: ['To be remembered', 'For fun', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I pressed our hands into wet beach sand. Technically, a wave took both prints in four seconds.' },
+      { voice: 'An artist says', says: 'My mom dipped my hand in blue paint for our shed door. That small blue print seemed to wave hello.' },
+      { voice: 'A grandparent of faith says', says: 'A clay dish beside my grandmother\'s bed held my baby handprint. I believe her fingers said thanks whenever they touched it.' },
+      { voice: 'A skeptic says', says: 'Grandpa said cave people wanted to be remembered. I think they may have liked cold, squishy mud, as I did.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'My dad and I walked on the beach one cold morning. I pressed my hand into the wet sand near the water, and he pressed his beside it. His print was much bigger than mine. Then a wave slid up and washed over both of them. Technically, the prints were gone in about four seconds, because I counted. We made new ones farther up the beach, where the sand was dry and soft. Those lasted only until the wind blew. I asked my dad where a handprint could stay for good. He thought about it and said that rock would keep one. I remembered that whenever I saw a picture of an old cave.' },
+      { voice: 'An artist', says: 'My mom was painting our garden shed blue, and she let me help. I got paint all over one hand by mistake. She did not scold me at all. She said that I could press my hand on the inside of the shed door. I pushed hard and pulled my hand away slowly. There it was, a small blue hand with five fat fingers. It looked as if somebody inside the door was waving at me. I waved back, and my mom laughed. Every time I opened that shed, the little hand said hello. It felt good to see a piece of me that stayed in one place.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother kept a small clay dish on the shelf by her bed. In the middle of it was the print of a tiny hand. It was mine, from when I was a baby, and she had pressed it there herself. I asked her why she kept such a plain little dish. She said that hands grow, and she wanted to remember how small mine had been. Each night she touched the print before she said her prayers. I believe that dish was her way of giving thanks for me. Years later I laid my hand over it, and the little print fit inside my palm.' },
+      { voice: 'A skeptic', says: 'My grandpa showed me a picture of hands on a cave wall. He said that the people had wanted to be remembered. I asked him how he knew, and he said that it was only his best guess. So we tried it ourselves with mud on the back fence. The mud was cold, and it squished between my fingers. I liked that so much that I made six more prints. I was not trying to be remembered at all. I think the cave people may have had many reasons, and fun could be one of them. Grandpa said that my guess was as good as his. We left the prints for the rain.' },
+    ],
+    closing: 'If you left your handprint for someone far in the future, what would you want it to tell them?',
+  },
+  // a-town-before-and-after (tech-1), the lantern and the electric light; whether the dark night held anything good, which the lesson never says.
+  {
+    id: 'w-early-when-the-night-was-dark',
+    theme: 'world',
+    stage: 'early',
+    courseIds: ['tech-1'],
+    answerMode: 'pick',
+    prompt: 'Electric lights made the night bright. Was anything good about the dark?',
+    options: ['Yes, lots', 'Not much', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'A storm put out our lights, and Dad took me outside. Technically, I counted forty stars before I lost count.' },
+      { voice: 'An artist says', says: 'Mom lit one candle for supper. Our kitchen turned small and gold, and everybody leaned in close.' },
+      { voice: 'A grandparent of faith says', says: 'Each evening my grandmother lit one small lamp with a thank you. I believe darkness taught her what light was worth.' },
+      { voice: 'A skeptic says', says: 'Grandpa said dark nights were better. I think they were better for stories and worse for finding socks.' },
+    ],
+    perspectives: [
+      { voice: 'A scientist', says: 'One summer night a storm knocked out the lights on our whole street. My dad and I went out and sat on the back step. At first I could see only a few stars. We waited, and more of them came out, a few at a time. Technically, I counted forty before I lost my place and had to start over. My dad said that the stars had been there every night. Our own lights had made them too hard to see. When the street lamps came back on, most of the stars faded again. I was glad to have the lights, and I missed the stars a little.' },
+      { voice: 'An artist', says: 'One evening my mom turned off every lamp and lit a single candle for supper. The kitchen changed all at once. The corners went dark and soft, and the table turned gold. Our faces glowed, and our shadows grew tall on the wall behind us. Everybody leaned in close to see the food. We talked more quietly than we did on other nights. The room felt smaller, the way a tent feels small. I looked at my family in that little circle of light. I wanted to paint it, and I had no gold in my paint box. So I mixed yellow with a little brown until it looked right.' },
+      { voice: 'A grandparent of faith', says: 'My grandmother grew up in a house that had only oil lamps. When I stayed with her, she still lit one small lamp each evening. She had electric lights by then, and she liked them very much. Still, she lit that lamp first and said a short thanks for it. I asked her why she gave thanks for one little flame. She said that a dark night had taught her how much a light was worth. I believe the dark gave her that gift, and she never gave it back. We sat by her lamp, and she told me stories until I fell asleep.' },
+      { voice: 'A skeptic', says: 'My grandpa liked to say that nights were better before everything was so bright. I was not sure about better, so I asked him to show me. One night we turned off all the lights and sat in the dark. He told me three stories, and they were the best ones that I had ever heard. Then I went to find my socks, and I walked into a chair. I think the dark was good for stories and bad for finding socks. Grandpa rubbed his own knee and said that I might be right. We turned on one lamp and kept the stories going.' },
+    ],
+    closing: 'With a grown-up, turn off the lights for one minute tonight. What do you notice that you did not notice before?',
+  },
+  // End of pass QX (writer WY2), Wonder questions.
   {
     id: 'w-growing-left-it-at-home',
     theme: 'failure',

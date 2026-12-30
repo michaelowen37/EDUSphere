@@ -3080,6 +3080,10 @@ export const GAMES = [
   { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },   // First Steps: listen to the whole beat, then copy it, the wait too
   { id: 'hitch-first-sounds', kind: 'hitch', title: 'The Rhyme Train', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
   { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },   // Beat, high, low, loud, soft: read the signs, and keep the rest quiet
+  // GD (pass QZ): the word games and the flower stall. after names the lesson each game follows, which GA's switch reads.
+  { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
+  { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
+  { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3107,7 +3111,9 @@ export function spreadKinds(games) { return spreadBy(games, (g) => g.kind); }
 // decks and quick fires never lead unless nothing else is on the list.
 export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots', 'jigsaw', 'walk', 'balance', 'buckets', 'sort', 'map', 'mix', 'grow', 'sprout', 'savejar', 'share', 'pay', 'tool', 'spot', 'sense', 'turn', 'order', 'chord', 'cpr', 'bits', 'debug',
   // GC (pass QZ)
-  'hitch', 'drum'];
+  'hitch', 'drum',
+  // GD (pass QZ)
+  'stall', 'swap'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
 // one, and only a game that can open then may lead (playList). With no game allowed to lead, the list keeps its order.
 export function funFirst(games, canLead = () => true) {
@@ -3665,6 +3671,27 @@ const INTROS = {
     { say: 'After six beats, they all play together as one song.', act: 'look' },
     { say: 'Need the beat again? Tap the speaker next to the words.', act: 'replay' },
   ]),
+  // GD (pass QZ): Change One Letter, Word Ladder and The Flower Stall. The pointer finishes what each line promises: the letter goes to its
+  // place, and the look after it rests on the line where its picture hangs, or on the ladder's box; the order is on the counter when the
+  // bell is tapped, and the look after that rests on Open a bundle.
+  swap: (g) => (g.swap === 'ladder' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, one word turns into another, and you climb a rung each time.`, act: 'look' },
+    { say: 'The picture shows the new word. Drag a letter to its place, and the old word changes.', act: 'drag', ask: 'before' },
+    { say: 'You can put a letter between two others, too. And when a letter has to go, drag it to the box.', act: 'look' },
+    { say: 'Need to hear the word again? Tap the speaker next to the words.', act: 'replay' },
+  ] : [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, one word turns into another.`, act: 'look' },
+    { say: 'The picture shows the new word. Drag one letter to its place in the word.', act: 'drag', ask: 'before' },
+    { say: 'When the word is right, its picture goes up on the line. Make six new words to fill it.', act: 'look' },
+    { say: 'Need to hear the word again? Tap the speaker next to the words.', act: 'replay' },
+  ]),
+  stall: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! People come to buy flowers, and you count them out.`, act: 'look' },
+    { say: 'A bundle holds ten flowers. Tap a bundle or a loose flower, and it goes on the counter.', act: 'taps', times: 14, ask: 'before' },
+    { say: 'When the counter has just enough, tap the bell.', act: 'tap', same: true },
+    { say: 'Not enough loose flowers? Open a bundle, and out come ten.', act: 'look' },
+    { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
+  ],
 };
 // The lines a game says as it opens, in order, its closing line last (Mikey's "If you wish to hear these instructions again" line,
 // with the speaker named, since his later note gives the speaker that job; since pass MQ the youngest games close with his choice
@@ -3773,6 +3800,8 @@ export function gameItems(game, round, n = 3) {
     case 'grow': return from(growRounds(round), (q) => [q.plant, q.need]);
     case 'breakeven': return from(breakevenRounds(round), (q) => [q.what, q.fixed, q.price, q.cost]);
     case 'deal': return from(dealRounds(round), (q) => [q.what, q.price, q.pct, q.off]);
+    case 'swap': return from(swapRounds(round, game.swap), (q) => [q.from, q.to]);   // GD (pass QZ)
+    case 'stall': return from(stallDay(round).orders);   // GD (pass QZ)
     case 'savejar': return from(savejarRounds(round), (q) => [q.what, q.goal, q.weekly]);
     case 'tool': return from(toolRounds(round), (q) => q.job);
     case 'ledger': return from(ledgerRounds(round), (q) => q.item);
@@ -3819,6 +3848,8 @@ export function swipeSide(kind, q) { return SWIPE_RIGHT[kind] && q && SWIPE_RIGH
 const introActTimes = (game, act) => { const l = gameIntro(game).find((x) => x.act === act); return l ? l.times || 1 : 1; };
 const DEMO_SHOWS = {
   pay: (game, round) => payPrices(round)[0].price >= 5,
+  swap: (game, round) => swapRounds(round, game.swap)[0].how === 'swap',   // GD (pass QZ): the first move shown is a letter dragged onto a letter, as the words say
+  stall: (game, round) => { const d = stallDay(round); return !stallFill(d.start, d.orders[0]).open; },   // GD (pass QZ): the first order needs no bundle opened, since the welcome speaks of opening after it
   bits: (game, round) => { const ones = bitsTargets(round, 6)[0].toString(2).replace(/0/g, '').length; return ones >= 1 && ones <= introActTimes(game, 'taps'); },
   balance: (game, round) => { const deck = BALANCE_DECKS[game.balance]; const t = deck ? balanceTargets(deck, round)[0] : null; const set = t ? balanceFewest(deck.weights, t.value) : null; return !!set && set.length === introActTimes(game, 'drag'); },
   shape: (game, round) => dynamicsNearest(DYNAMICS_START, dynamicsPlan(round, 0)).cost <= introActTimes(game, 'taps'),
@@ -5221,6 +5252,180 @@ export function breakevenRounds(round) {
   });
 }
 // -----------------------------------------------------------------------------------------------------------------
+// Change One Letter and Word Ladder (pass QZ, builder GD: the word games of kindergarten's Letters and grade 1's Reading words). In plain
+// terms: a word stands on tiles, and a picture shows the word to make next. The child moves one letter, and one word turns into the other
+// (cat, hat, hut, nut), until every picture hangs on the line or the climber stands at the top of the ladder. The rule is the lessons' own:
+// Change a letter says "change just one letter, and a word turns into a new word", and adds and takes a letter away; The silent e turns cap
+// into cape; Sh, ch and th says that two letters can say one sound, so sh, ch, th, ck and ng are one tile each here.
+// Everything a child can meet is dealt here and nothing is typed twice: a word is cut into its tiles (swapTiles), one move is made
+// (swapMove), the made word is sounded as it stands (swapRun), and swapRounds deals a whole game from its round number. The screens only draw.
+// -----------------------------------------------------------------------------------------------------------------
+// The words of each game. Every one has a drawing and is said in a lesson of the game's own course (the rules test reads both).
+export const SWAP_WORDS = {
+  one: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'cup', 'map', 'mop', 'net', 'nut', 'hut', 'hen', 'pen', 'bag', 'bug', 'rug', 'bus'],
+  ladder: ['cat', 'hat', 'bat', 'can', 'van', 'pan', 'fan', 'cap', 'map', 'pin', 'pine', 'cane', 'cape', 'tape', 'cub', 'cube', 'tub', 'cup', 'nut', 'hut', 'net', 'bath', 'path', 'cab', 'crab', 'crib', 'ship', 'shop', 'chip', 'chin'],
+};
+// How many new words a game makes: six pictures on the line, eight rungs on the ladder.
+export const SWAP_LENGTH = { one: 6, ladder: 8 };
+// How many letters wait under the word.
+export const SWAP_LETTERS = 5;
+// A word as its tiles: ship is sh, i, p. Two letters that say one sound are one tile, as Sh, ch and th and Ck, ng and wh teach them.
+export function swapTiles(word) { return String(word).match(/sh|ch|th|ck|ng|[a-z]/g) || []; }
+// One move on a word's tiles, as a new list: a new tile in another's place (swap), a new tile put in before place at (add), or a tile
+// taken away (drop). The old list is left as it was.
+export function swapMove(tiles, how, at, tile = null) {
+  if (how === 'swap') return tiles.map((t, i) => (i === at ? tile : t));
+  if (how === 'add') return [...tiles.slice(0, at), tile, ...tiles.slice(at)];
+  return tiles.filter((_, i) => i !== at);
+}
+// The one move that turns a word into another, or null where it takes more than one.
+export function swapStep(from, to) {
+  const a = swapTiles(from); const b = swapTiles(to); const same = (x, y) => x.length === y.length && x.every((t, i) => t === y[i]);
+  if (a.length === b.length) { const off = b.map((t, i) => (t === a[i] ? -1 : i)).filter((i) => i >= 0); return off.length === 1 ? { how: 'swap', at: off[0], tile: b[off[0]] } : null; }
+  if (b.length === a.length + 1) { const at = b.findIndex((_, i) => same(swapMove(b, 'drop', i), a)); return at < 0 ? null : { how: 'add', at, tile: b[at] }; }
+  if (a.length === b.length + 1) { const at = a.findIndex((_, i) => same(swapMove(a, 'drop', i), b)); return at < 0 ? null : { how: 'drop', at, tile: a[at] }; }
+  return null;
+}
+// What each tile says, in order, for any run of tiles, a real word or not, so a child hears why "hac" is not hat: every letter says its sound,
+// and an e at the end after one vowel and one more tile is silent and has the vowel say its name (cuh, ay, puh for c, a, p, e).
+export function swapSounds(tiles) {
+  const vowel = (t) => !!VOWEL_ANCHOR[t]; const n = tiles.length; const quiet = n >= 3 && tiles[n - 1] === 'e' && vowel(tiles[n - 3]) && !vowel(tiles[n - 2]) && tiles.filter(vowel).length === 2;
+  return (quiet ? tiles.slice(0, n - 1) : tiles).map((t, i) => (quiet && i === n - 3 ? G1_NAMES[t.toUpperCase()] : g1Sound(t)));
+}
+export const swapRun = (tiles) => swapSounds(tiles).join(', ');
+// Words no child may make here, however a tile is dropped: rude, unkind, frightening or grown-up ones, and the names people are hurt by. A
+// letter that could make one, in any place, is never dealt. Each is matched by its spelling and by how it sounds, since "fuk" is heard as
+// well as read (swapUnkind). node tools/swap-words.mjs prints every word a child can reach, for a person to read.
+const SWAP_NEVER = 'ass arse bum butt tit titt pee poo poop pus piss pis crap shit shite fuck fuc fuq fux dick dic dik cock coc cok cum cunt cun cunny damn dam dammit hell hel slut slit slag slob slop slum scum skank hag nag shag whore hor hoar ho hoe hos sex sec sek semen fag fagg gag gay god jew jap nip nig nigg coon wop wog spic spik kike chink gyp paki dago gook gun shot shoot bomb bom stab kill kil die dye dies dead ded dum dumb dim fat ugly bad rum gin beer wine booze pot drug dope coke cig vape hate rape nude nud lust sin sot sod git twat prick pric pricc hump boob boner boned dike dyke pimp puke turd fart bitch bich wench noose nos hang hung hanged grave war lame dork dolt twit wimp runt lard chub crip tard spaz homo cad cadd fug mong hick hic punk pub thug chav stud tush bust tramp scab suck suc suk sux jizz jiz smut puss vag anus anal wang dong bong bang shiv shank knob clit cack cac caca kak kkk mut mutt pig hog rat bat~ lic sick sic vom gut guts cut~ hit bash bite rob robs rot rob~ heck hec fok foc fock feck fec shat shite shut~ lush loon loco nutso con jip jipp slap smack smac whip thot mug~ perv poke bone~ bung cuc cuck cuk dink dinc rac rack tat~ bash gat glock pube shith fage scat shim boche boch nob wus wuss les lez lezz pish frig prat pox std aid aids'.split(' ').filter((w) => !w.endsWith('~'));
+// A spelling brought down to how it sounds: ck, k and q are c, and a letter said twice is one.
+const swapHeard = (w) => w.replace(/ck|k|q/g, 'c').replace(/x/g, 'cs').replace(/(.)\1+/g, '$1');
+const SWAP_NEVER_HEARD = new Set(SWAP_NEVER.flatMap((w) => [w, swapHeard(w)]));
+export function swapUnkind(word) { return SWAP_NEVER_HEARD.has(word) || SWAP_NEVER_HEARD.has(swapHeard(word)); }
+// Every word one tile can make of a word: in Change One Letter it takes a letter's place; in Word Ladder it may also go in between.
+export function swapReach(tiles, tile, kind) {
+  const out = []; for (let i = 0; i < tiles.length; i++) if (tiles[i] !== tile) out.push({ how: 'swap', at: i, tiles: swapMove(tiles, 'swap', i, tile) });
+  if (kind === 'ladder') for (let i = 0; i <= tiles.length; i++) out.push({ how: 'add', at: i, tiles: swapMove(tiles, 'add', i, tile) });
+  return out;
+}
+// Every word a tile taken away can leave (Word Ladder only).
+export function swapLeft(tiles, kind) { return kind === 'ladder' ? tiles.map((_, i) => ({ how: 'drop', at: i, tiles: swapMove(tiles, 'drop', i) })) : []; }
+// The tiles a letter to choose may be. A y, a q and an x say more than one thing or stand for two sounds, so they are left out.
+export const SWAP_POOL = { one: 'a e i o u b c d f g h j l m n p r s t v w z'.split(' '), ladder: 'a e i o u b c d f g h j l m n p r s t v w z sh ch th'.split(' ') };
+// Whether a made word could be the picture's word to a child who hears it: the same sounds, a letter said twice counted once.
+const swapSame = (tiles, word) => { const once = (l) => l.filter((x, i) => x !== l[i - 1]).join('|'); return once(swapSounds(tiles)) === once(swapSounds(swapTiles(word))); };
+// Things a picture could also be called, so with no voice to say the word no second answer can be made (a hat is a cap, a rug is a mat).
+export const SWAP_ALSO = { hat: ['cap'], cap: ['hat'], rug: ['mat'], bug: ['ant'], hut: ['hat~'], van: ['car', 'bus'], bus: ['van'], pan: ['pot'], cup: ['mug'], fish: ['cod'], dish: ['pan'], log: ['bat~'], cab: ['car', 'van'], tub: ['bath'], bath: ['tub'], cub: ['bear'], dog: ['pup'], ship: ['boat'], path: ['road'], hen: ['chick'], bag: ['sac'], cane: ['can~'], rock: ['roc'], cone: ['con'], cape: ['cap~'] };
+// Whether a letter may wait under the word: nothing it makes is unkind, sounds like the word wanted, or is another name for the picture.
+export function swapTileOk(from, to, tile, kind) { const right = swapStep(from, to); const also = SWAP_ALSO[to] || []; return swapReach(swapTiles(from), tile, kind).every((m) => { const w = m.tiles.join(''); if (m.how === right.how && m.at === right.at && tile === right.tile) return true; return !swapUnkind(w) && !swapSame(m.tiles, to) && !also.includes(w); }); }
+// The words one move away from a word, each with its move, where the right letter itself can make nothing unkind in a wrong place and no
+// letter taken away leaves an unkind word.
+const swapNextMemo = new Map();
+export function swapNext(word, kind) {
+  const key = `${kind}:${word}`; if (swapNextMemo.has(key)) return swapNextMemo.get(key);
+  const list = SWAP_WORDS[kind].filter((w) => w !== word).map((to) => ({ from: word, to, ...swapStep(word, to) })).filter((s) => s.how && (kind === 'ladder' || s.how === 'swap') && (s.how === 'drop' || swapTileOk(word, s.to, s.tile, kind))
+    && swapLeft(swapTiles(word), kind).every((m) => (m.how === s.how && m.at === s.at) || (!swapUnkind(m.tiles.join('')) && !swapSame(m.tiles, s.to) && !(SWAP_ALSO[s.to] || []).includes(m.tiles.join('')))));
+  swapNextMemo.set(key, list); return list;
+}
+// Whether a run of steps is a good game, so far: no place changed more than half the time, so a child cannot learn to try the first letter
+// only; and in the ladder a letter is added or taken away, twice or beside two letters that say one sound, and there is a silent e.
+// The silent e takes turns, so the ladder is not cap and cape every time: each round has one of these words in it, and no other silent e
+// but in cape's round, where one leads on to the next (cape, cane, tape).
+const SWAP_E = ['cape', 'cube', 'pine'];
+const swapSilent = (w) => /[aeiou][a-z]e$/.test(w);
+const swapPlace = (s) => (s.how === 'swap' ? (s.at === 0 ? 'first' : s.at === swapTiles(s.from).length - 1 ? 'last' : 'middle') : s.how);
+function swapGood(steps, kind, e) {
+  const count = {}; for (const s of steps) { const p = swapPlace(s); count[p] = (count[p] || 0) + 1; }
+  const full = steps.length === SWAP_LENGTH[kind]; const most = Math.max(...Object.values(count));
+  if (most > SWAP_LENGTH[kind] / 2) return false;
+  if (kind === 'ladder' && [steps[0].from, ...steps.map((s) => s.to)].some((w) => swapSilent(w) && w !== e && (e !== 'cape' || !/^[ct]a/.test(w)))) return false;
+  if (!full) return true;
+  if (kind === 'one') return !!count.first && !!count.middle && !!count.last;
+  const moved = (count.add || 0) + (count.drop || 0); return !!count.first && moved >= 1 && (moved >= 2 || steps.some((s) => /sh|ch|th|ck|ng/.test(s.to))) && [steps[0].from, ...steps.map((s) => s.to)].includes(e);
+}
+// The letters under the word: the right one, and others a careful reader could be drawn to, at least two vowels and two that are not, so a
+// row never tells which kind of letter is wanted. Letters that sound alike or are easily turned around (b, d and p) never wait beside
+// the right one, and before an n or an m, where a, e and i are hard to tell apart by ear, only one of them does.
+function swapTray(rnd, step, kind) {
+  const vowel = (t) => !!VOWEL_ANCHOR[t]; const right = step.how === 'drop' ? null : step.tile; const nasal = /n$|m$/.test(step.to) && right && 'aei'.includes(right);
+  const fits = (t) => t !== right && swapTiles(step.from).indexOf(t) < 0 && swapTileOk(step.from, step.to, t, kind) && (!right || (qr5Clear(t, right) && g1Sound(t) !== g1Sound(right))) && !(nasal && 'aei'.includes(t));
+  const pool = shuffle(rnd, SWAP_POOL[kind].filter(fits)); const vowels = pool.filter(vowel); const others = pool.filter((t) => !vowel(t)); const near = shuffle(rnd, others.filter((t) => swapReach(swapTiles(step.from), t, kind).some((m) => SWAP_WORDS[kind].includes(m.tiles.join('')))));
+  const want = rnd() < 0.5 ? 2 : 3; const out = right ? [right] : []; const need = (v) => out.filter(vowel).length < want && v;
+  while (vowels.length && need(true)) out.push(vowels.shift());
+  if (near.length && out.length < SWAP_LETTERS) out.push(near[0]);
+  for (const t of others) { if (out.length >= SWAP_LETTERS) break; if (!out.includes(t) && !out.some((o) => o !== right && !vowel(o) && g1Sound(o) === g1Sound(t))) out.push(t); }
+  while (out.length < SWAP_LETTERS && vowels.length) out.push(vowels.shift());
+  return shuffle(rnd, out);
+}
+// A whole game: the words in a chain, each one move from the last and none met twice. A first word is chosen, then a way through the words,
+// turning back where a way ends too soon; the same round deals the same game on every device.
+export function swapRounds(round, kind = 'one') {
+  const rnd = lcgRandom(round * 52361 + (kind === 'ladder' ? 733 : 401)); const words = SWAP_WORDS[kind]; const length = SWAP_LENGTH[kind]; const e = SWAP_E[round % SWAP_E.length];
+  const walk = (word, steps, seen) => {
+    if (steps.length === length) return steps;
+    for (const s of shuffle(rnd, swapNext(word, kind))) { if (seen.includes(s.to)) continue; const next = [...steps, s]; if (!swapGood(next, kind, e)) continue; const done = walk(s.to, next, [...seen, s.to]); if (done) return done; }
+    return null;
+  };
+  let steps = null; for (const first of shuffle(rnd, words)) { steps = walk(first, [], [first]); if (steps) break; }
+  return steps.map((s) => ({ ...s, tiles: swapTiles(s.from), letters: swapTray(rnd, s, kind) }));
+}
+// Whether a child's move is the one the picture asks for. The place counts as well as the letter.
+export function swapRight(step, move) { return !!move && move.how === step.how && move.at === step.at && (step.how === 'drop' || move.tile === step.tile); }
+// What the voice says. The ask names the word and never a letter; a right move is sounded and said, as Change a letter does ("Huh, the
+// apple sound, tuh. Hat!"); a wrong one is sounded as it stands, and the word is asked for again; after two misses the ask says where to look.
+export function swapLine(what, step, made = null) {
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const where = { first: 'the first letter', middle: 'the middle letter', last: 'the last letter' }[swapPlace(step)];
+  if (what === 'right') return `${cap(swapRun(swapTiles(step.to)))}. ${cap(step.to)}!`;
+  if (what === 'wrong') return `${cap(swapRun(made))}. That does not say ${step.to}.`;
+  if (what === 'place') return step.how === 'add' ? 'Add a letter.' : step.how === 'drop' ? 'Take a letter away.' : `Change ${where}.`;
+  if (what === 'hint') return step.how === 'add' ? `Add a letter to ${step.from}, and make it say ${step.to}.` : step.how === 'drop' ? `Take a letter away from ${step.from}, and make it say ${step.to}.` : `Change ${where}, and make it say ${step.to}.`;
+  return `This word says ${step.from}. Make it say ${step.to}.`;
+}
+// The words of a finished game, said as the line or the ladder is looked over.
+export function swapEnd(steps, kind) { return kind === 'ladder' ? 'You are at the top! You made eight new words.' : `${steps.map((s) => s.to.charAt(0).toUpperCase() + s.to.slice(1)).join('. ')}. You made six new words!`; }
+// A word's drawing: the cat is a sign-in animal and every other word is an icon.
+export const swapPicture = (w) => (QR5_PICS.has(w) ? { kind: 'pic', name: w } : { kind: 'icon', name: w });
+// -----------------------------------------------------------------------------------------------------------------
+// The Flower Stall (pass QZ, builder GD: the game of grade 1's Numbers to 120). In plain terms: a stall has flowers tied in bundles of ten
+// and some loose ones. A customer asks for a number of flowers, and the child puts just that many on the counter. When the loose ones run
+// short a bundle is opened: off comes the band, and ten loose flowers come out, as in the lesson Open a ten. The number of flowers never changes
+// when a bundle is opened. Four customers come, and the last one buys all that is left, so the stall ends empty.
+// -----------------------------------------------------------------------------------------------------------------
+// A stall holds { bundles, loose }: what is in the bucket, or what is on the counter.
+export function stallCount(s) { return s.bundles * 10 + s.loose; }
+// A bundle may be opened only while fewer than ten flowers are loose, the bucket's and the counter's together. With ten loose ones any
+// number can be made, so nothing is ever stuck, and there are never more than nineteen loose flowers to look at.
+export const STALL_LOOSE_ENOUGH = 10;
+export function stallCanOpen(bucket, counter = { bundles: 0, loose: 0 }) { return bucket.bundles > 0 && bucket.loose + counter.loose < STALL_LOOSE_ENOUGH; }
+export function stallOpen(bucket) { return { bundles: bucket.bundles - 1, loose: bucket.loose + 10 }; }
+// An order filled the way the lesson does it, tens first and a bundle opened only when the loose ones run short: what is left, and
+// whether a bundle had to be opened.
+export function stallFill(bucket, order) {
+  const tens = Math.floor(order / 10); const ones = order % 10; const open = ones > bucket.loose; const b = open ? stallOpen(bucket) : bucket;
+  return { open, left: { bundles: b.bundles - tens, loose: b.loose - ones } };
+}
+// A day at the stall, fixed by its round number: what the bucket holds at first, and the four orders. At least two of them cannot be filled
+// without opening a ten, the last is all that is left, and no number is asked for twice. shows says which customer stands there, by place.
+export function stallDay(round) {
+  const rnd = lcgRandom(round * 60493 + 271); const between = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  for (;;) {
+    const start = { bundles: between(6, 7), loose: between(2, 6) }; const orders = []; let bucket = start; let opens = 0;
+    for (let k = 0; k < 3; k++) { const room = Math.min(k === 0 ? 29 : 19, stallCount(bucket) - 11 * (3 - k)); const order = room >= 11 ? between(11, room) : 0; if (!order || order % 10 === 0) break; const f = stallFill(bucket, order); if (f.left.bundles < 0) break; orders.push(order); opens += f.open ? 1 : 0; bucket = f.left; }
+    const last = stallCount(bucket); if (orders.length < 3 || last < 5 || last > 19) continue;
+    orders.push(last); if (opens < 2 || new Set(orders).size < 4) continue;
+    return { start, orders, faces: shuffle(rnd, [0, 1, 2, 3]) };
+  }
+}
+// What a customer says, and what the counter says back: always how many are there, never only no.
+export function stallLine(what, order, there = null, last = false) {
+  if (what === 'ask') return last ? `I will take all the rest! That is ${order} flowers, please.` : `${order} flowers, please.`;
+  if (what === 'right') return `That is ${order}. Thank you!`;
+  if (what === 'open') return 'Off comes the band, and out come ten loose flowers.';
+  if (what === 'enough') return 'There are ten loose flowers already, or more.';
+  if (what === 'empty') return 'Every bundle is open.';
+  if (what === 'end') return `Sold out! You sold ${order} flowers.`;
+  return there === 0 ? `Nothing is on the counter yet. We need ${order}.` : `That is ${there}. We need ${order}, so ${there > order ? 'take some back' : 'put some more'}.`;
+}
+// -----------------------------------------------------------------------------------------------------------------
 // Fill the Jar (2026-09-30, pass HG, the business game for grades 3 to 5). In plain terms: a jar has a savings goal on
 // it, the price of something a child wants, and a tag says how much goes in each week; the child taps how many weeks
 // it takes to fill the jar to the goal line, and the jar then fills one week at a time. `savejarWeeks` is the one rule
@@ -6594,7 +6799,7 @@ function LETTER_MODULES() { return [
         { say: 'The middle letter can change too. Map turns into mop, and net turns into nut.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'map' }, { kind: 'icon', name: 'mop' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'net' }, { kind: 'icon', name: 'nut' }] } } },
         { say: 'Bag turns into bug when the middle letter changes, and pan turns into pen.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bag' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pan' }, { kind: 'icon', name: 'pen' }] } } },
         { say: 'Bat turns into bag. Which letter changed, the first letter, the middle letter or the last letter? The last letter, because bat ends with tuh and bag ends with guh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'bag' }] } },
-        { say: 'Bus turns into bug when the last letter changes, and cat turns into can.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'can' }] } } },
+        { say: 'Bus turns into bug when the last letter changes, and cat turns into can. Change it again, and you get cap!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'can' }, { kind: 'icon', name: 'cap' }] } } },
         { say: 'This word says net. Change one letter, and make it say nut. Which new letter do we need? Nut has the umbrella sound in the middle, so we need the letter u.', show: { kind: 'pair', a: { kind: 'letters', text: 'n e t' }, b: { kind: 'icon', name: 'nut' } } },
         { say: 'You can add a letter too. This word says up. Put the letter c at the start, and now it says cup. The same way, at turns into hat, and an turns into fan.', show: { kind: 'pair', a: { kind: 'letters', text: 'u p' }, b: { kind: 'icon', name: 'cup' } } },
         { say: 'Put the letter t at the end of ten, and it says tent. Put the letter c at the start of lip, and it says clip.', show: { kind: 'row', items: [{ kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'clip' }] } },
@@ -109640,10 +109845,10 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 // game on a student's list, so there is always something to play.
 export const COURSE_GAMES = {
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
-  'numbers-1': ['dots-house', 'pairs-many'],   // the house's nine dots (pass MA; it was pre-K 3's)
+  'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],   // the house's nine dots (pass MA; it was pre-K 3's)
   'adding-1': ['jump-sums'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game
   'shapes-1': ['catch-hexagons', 'jigsaw-9'],   // Big Puzzle since pass QZ: pieces join to make one whole, as Joining shapes teaches (it was Reading words and sentences', which teaches no puzzle)
-  'reading-1': [],
+  'reading-1': ['swap-reading-1'],
   'numbers-2': ['maze-huge', 'ship-even'],
   'reading-2': ['catch-compound'],
   'reading-3': ['evidence-reading-3'],
@@ -109767,7 +109972,7 @@ export const COURSE_GAMES = {
   'first-steps-pk': ['pairs-first-steps', 'dots-fish', 'drum-first-steps'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
   'first-sounds-pk': ['spot-first-sounds', 'hitch-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
   'counting-k': ['maze-small'],
-  'letters-k': [],
+  'letters-k': ['swap-letters-k'],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
   'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order

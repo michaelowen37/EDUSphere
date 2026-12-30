@@ -22529,10 +22529,246 @@ function BandGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+// ---------- GD (pass QZ): Change One Letter, Word Ladder and The Flower Stall ----------
+// The speaker that says a game's question again, 44 pixels each way, drawn as the other young games draw theirs. Each game marks it for
+// its welcome's pointer (data-demo-replay), which the scripts test reads in the game's own code.
+function HearAgain({ onClick, ...marks }) {
+  return (
+    <button type="button" {...marks} onClick={onClick} aria-label="Hear it again" title="Hear it again" className="edu-press" style={{ flex: '0 0 auto', width: 44, height: 44, borderRadius: 999, border: 'none', background: 'none', color: B.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+    </button>
+  );
+}
+// The waits a young game keeps while its voice speaks (both games here). In plain terms: hold(line, then) says a line, keeps the board
+// still until it has been said, and then does the next thing; a new question holds the taps 120 ms, since speak() sends a line 80 ms after it
+// stops another. held is read by a tap at the moment it lands, and everything is dropped when a new round starts or the game closes.
+function useSpokenHold() {
+  const held = useRef(false); const stop = useRef(null); const [holding, setHolding] = useState(false);
+  const free = () => { if (stop.current) stop.current(); stop.current = null; held.current = false; setHolding(false); };
+  const hold = (line, then, opts) => { free(); held.current = true; setHolding(true); stop.current = afterSaid(line, () => { free(); then(); }, opts); };
+  const ask = (line) => { free(); if (!canSpeak()) return; held.current = true; speak(line); const t = setTimeout(() => { held.current = false; }, 120); stop.current = () => clearTimeout(t); };
+  useEffect(() => free, []);
+  return { held, holding, hold, ask, free };
+}
+// A word's drawing on the game's paper: the cat is the sign-in animal, every other word an icon (swapPicture in logic.mjs says which).
+function SwapPic({ word, size }) { const v = swapPicture(word); return v.kind === 'pic' ? <StudentPicture name={v.name} size={size} /> : <IconPic name={v.name} size={size} />; }
+// Change One Letter's clothesline: six pegs, and each picture made hangs on the next one, so a full line is six new words.
+function SwapLine({ steps, k }) {
+  return (
+    <div data-swap-line={k} data-demo-look={k > 0 ? '' : undefined} role="img" aria-label={`${k} of ${steps.length} pictures on the line`} style={{ position: 'relative', display: 'grid', gridTemplateColumns: `repeat(${steps.length}, 1fr)`, gap: 4, padding: '7px 2px 0', maxWidth: 'max(220px, 60vh)', margin: '0 auto' }}>
+      <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', left: 0, right: 0, top: 4, width: '100%', height: 12 }}><path d="M0 2 Q50 9 100 2" fill="none" stroke="#8B5A2B" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
+      {steps.map((s, i) => (
+        <div key={i} className={i === k - 1 ? 'edu-rise' : undefined} style={{ position: 'relative', aspectRatio: '1 / 1.08', borderRadius: 6, background: i < k ? '#FFFFFF' : 'transparent', border: i < k ? `1.5px solid ${B.ink}` : `1.5px dashed ${paperMuted()}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'visible' }}>
+          <span aria-hidden="true" style={{ position: 'absolute', top: -7, left: '50%', marginLeft: -4, width: 8, height: 14, borderRadius: 3, background: '#E3B878', border: '1px solid #7A5526', boxSizing: 'border-box' }} />
+          {i < k && <span style={{ width: '82%', display: 'flex', justifyContent: 'center' }}><SwapPic word={s.to} size="100%" /></span>}
+        </div>))}
+    </div>
+  );
+}
+// Word Ladder's ladder: eight rungs up a tree house, and the cat stands one rung higher for every word made; at the top she is home.
+function SwapClimb({ k, of }) {
+  const foot = 150; const step = 14.4; const y = foot - 6 - k * step;
+  return (
+    <svg viewBox="0 0 84 166" data-swap-rung={k} role="img" aria-label={`Rung ${k} of ${of}`} style={{ display: 'block', width: 'clamp(72px, 24vw, 104px)', height: 'auto' }}>
+      <rect x="54" y="26" width="12" height="136" rx="3" fill="#8B5A2B" stroke="#5A3A1C" strokeWidth="1.5" />
+      <path d="M40 30 Q38 8 58 8 Q82 6 81 28 Q82 38 70 38 L48 38 Q41 37 40 30 Z" fill="#5E9E54" stroke="#2F5D2A" strokeWidth="1.5" />
+      <path d="M8 162 H80" stroke="#5E9E54" strokeWidth="5" strokeLinecap="round" />
+      <path d="M4 34 H52" stroke="#5A3A1C" strokeWidth="5" strokeLinecap="round" />
+      <g stroke="#8A5A22" strokeWidth="4" strokeLinecap="round"><path d="M12 36 V160" /><path d="M40 36 V160" /></g>
+      {Array.from({ length: of }, (_, i) => <path key={i} d={`M13 ${foot - i * step} H39`} stroke={i < k ? '#C88A1B' : '#A9743F'} strokeWidth={i < k ? 5 : 3.6} strokeLinecap="round" />)}
+      <g style={{ transform: `translate(6px, ${k >= of ? -4 : y - 36}px)`, transition: 'transform 0.6s ease' }}><StudentPicture name="cat" size={40} /></g>
+    </svg>
+  );
+}
+// Change One Letter (kindergarten) and Word Ladder (grade 1). In plain terms: the word stands on tiles, the picture beside it is the word
+// to make, and five letters wait below. A letter is dragged onto the word, or tapped and then its place tapped. In Word Ladder it may also go
+// between two tiles, and a tile may be dragged out to the box. swapRounds deals the game and swapRight judges a move, both in logic.mjs; this
+// only draws and speaks. A wrong move costs nothing: the word is sounded as it stands, and the old letter comes back; after two, the
+// place to change is lit. The best counts the words right first time.
+function SwapGame({ game, round, onScore = null, demo = false }) {
+  const kind = game.swap; const ladder = kind === 'ladder'; const steps = useMemo(() => swapRounds(round, kind), [round, kind]);
+  const [k, setK] = useState(0); const [picked, setPicked] = useState(null);   // the piece picked up by a tap: { from: 'tray' or 'word', i }
+  const [drag, setDrag] = useState(null); const [made, setMade] = useState(null);   // made: a move being shown, { move, tiles, right }
+  const [misses, setMisses] = useState(0); const [done, setDone] = useState(false);
+  const boardRef = useRef(null); const rowRef = useRef(null); const boxRef = useRef(null); const first = useRef(0);
+  const { held, holding, hold, ask, free } = useSpokenHold();
+  const step = steps[Math.min(k, steps.length - 1)]; const word = done ? swapTiles(step.to) : made ? made.tiles : step.tiles; const lit = misses >= 2 && !made && !done;
+  useEffect(() => { free(); first.current = 0; setK(0); setPicked(null); setDrag(null); setMade(null); setMisses(0); setDone(false); ask(swapLine('ask', steps[0])); }, [steps]);
+  useEffect(() => { if (done && onScore && first.current > 0) onScore(first.current, 'high'); }, [done]);
+  // One move, however it was made: shown on the word, said, and then either the next word or the old letter back.
+  const play = (move) => {
+    if (held.current || done || !move) return; setPicked(null); setDrag(null);
+    const tiles = swapMove(step.tiles, move.how, move.at, move.tile); if (move.how === 'swap' && move.tile === step.tiles[move.at]) return;
+    const right = swapRight(step, move); setMade({ move, tiles, right });
+    if (!right) { const m = misses + 1; hold(swapLine('wrong', step, tiles), () => { setMade(null); setMisses(m); if (m >= 2) ask(swapLine('hint', step)); }, { hold: 1500, beat: 400 }); return; }
+    if (misses === 0) first.current += 1;
+    hold(swapLine('right', step), () => { setMade(null); setMisses(0); if (k + 1 >= steps.length) { setK(steps.length); setDone(true); speak(swapEnd(steps, kind)); return; } setK(k + 1); ask(swapLine('ask', steps[k + 1])); });
+  };
+  // Where a letter let go at (x, y) would land: the tile under it, or, in Word Ladder, the space between two. The whole row answers, a
+  // finger's width above and below it too, so a small hand need not be exact.
+  const landing = (x, y) => {
+    const row = rowRef.current; if (!row) return null; const r = row.getBoundingClientRect(); if (y < r.top - 34 || y > r.bottom + 26 || x < r.left - 30 || x > r.right + 30) return null;
+    const spots = [...row.querySelectorAll('[data-swap-tile]')].map((el) => { const b = el.getBoundingClientRect(); return { mid: b.left + b.width / 2, w: b.width }; });
+    let near = 0; spots.forEach((s, i) => { if (Math.abs(s.mid - x) < Math.abs(spots[near].mid - x)) near = i; });
+    if (!ladder || Math.abs(spots[near].mid - x) < spots[near].w * 0.36) return { how: 'swap', at: near };
+    return { how: 'add', at: spots.filter((s) => s.mid < x).length };
+  };
+  const overBox = (x, y) => { const b = boxRef.current && boxRef.current.getBoundingClientRect(); return !!b && x > b.left - 18 && x < b.right + 18 && y > b.top - 18 && y < b.bottom + 18; };
+  const moveOf = (piece, x, y) => { if (piece.from === 'word') return overBox(x, y) ? { how: 'drop', at: piece.i } : null; const l = landing(x, y); return l && { ...l, tile: step.letters[piece.i] }; };
+  // A letter picked up by a tap says its sound, so a child hears what it will do to the word.
+  const pickUp = (piece) => { if (picked && picked.from === piece.from && picked.i === piece.i) { setPicked(null); return; } setPicked(piece); speak(swapSounds([piece.from === 'word' ? step.tiles[piece.i] : step.letters[piece.i]])[0]); };
+  const press = (el, x, y) => {   // a tap (or a key) on something on the board
+    if (held.current || done) return;
+    const letter = el.closest('[data-swap-letter]'); if (letter) { pickUp({ from: 'tray', i: Number(letter.getAttribute('data-swap-letter')) }); return; }
+    if (el.closest('[data-swap-box]')) { if (picked && picked.from === 'word') play({ how: 'drop', at: picked.i }); return; }
+    const gap = el.closest('[data-swap-gap]'); const tile = el.closest('[data-swap-tile]');
+    if (picked && picked.from === 'tray') { const at = gap ? { how: 'add', at: Number(gap.getAttribute('data-swap-gap')) } : tile && x === null ? { how: 'swap', at: Number(tile.getAttribute('data-swap-tile')) } : x === null ? null : landing(x, y); if (at) play({ ...at, tile: step.letters[picked.i] }); return; }
+    if (tile) { const i = Number(tile.getAttribute('data-swap-tile')); if (ladder) pickUp({ from: 'word', i }); else speak(swapSounds([step.tiles[i]])[0]); }
+  };
+  const down = (e) => {
+    if (held.current || done || !e.target.closest) return; const letter = e.target.closest('[data-swap-letter]'); const tile = e.target.closest('[data-swap-tile]');
+    if (e.target.closest('[data-demo-replay]')) return;
+    const piece = letter ? { from: 'tray', i: Number(letter.getAttribute('data-swap-letter')) } : tile && ladder ? { from: 'word', i: Number(tile.getAttribute('data-swap-tile')) } : null;
+    grabPointer(boardRef.current, e); setDrag({ piece, el: e.target, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moved: false });
+  };
+  const slide = (e) => { if (!drag) return; const x = e.clientX; const y = e.clientY; setDrag({ ...drag, x, y, moved: drag.moved || Math.hypot(x - drag.x0, y - drag.y0) > 8 }); };
+  const drop = (e) => { if (!drag) return; const d = drag; setDrag(null); if (e.type === 'pointercancel') return; if (!d.moved || !d.piece) { press(d.el, d.x0, d.y0); return; } setPicked(null); play(moveOf(d.piece, d.x, d.y)); };
+  const key = (e) => { if (e.detail === 0) press(e.target, null, null); };   // a key press or a screen reader's tap, which sends no pointer
+  const flying = drag && drag.moved && drag.piece ? drag.piece : null; const over = flying ? moveOf(flying, drag.x, drag.y) : null; const holdsTray = (flying || picked || {}).from === 'tray'; const holdsWord = (flying || picked || {}).from === 'word';
+  const size = ladder ? 'clamp(44px, min(13.4vw, 15vh), 60px)' : 'clamp(54px, min(17vw, 14vh), 76px)'; const board = boardRef.current && drag ? boardRef.current.getBoundingClientRect() : null;
+  const isPicked = (from, i) => !!((picked && picked.from === from && picked.i === i) || (flying && flying.from === from && flying.i === i));
+  const face = (t, extra = {}) => ({ boxSizing: 'border-box', borderRadius: 12, border: `2px solid ${B.ink}`, background: '#FFFFFF', color: B.ink, fontFamily: FONT, fontWeight: 700, lineHeight: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0, cursor: 'grab', ...extra });
+  const gapAt = (i) => { const on = over && over.how === 'add' && over.at === i; const hint = lit && step.how === 'add' && step.at === i; return (
+    <span key={`g${i}`} role="button" tabIndex={holdsTray ? 0 : -1} data-swap-gap={i} data-demo-drop={demo && step.how === 'add' && step.at === i ? '' : undefined} aria-label={`Space ${i + 1}`} onClick={key} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(e.target, null, null); } }}
+      style={{ width: on ? 26 : 'clamp(11px, 3.6vw, 18px)', alignSelf: 'stretch', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'width 0.12s' }}>
+      <span aria-hidden="true" style={{ width: on || hint ? 6 : 4, height: on || hint ? '80%' : holdsTray ? '46%' : 0, borderRadius: 3, background: on || hint ? B.gold : paperMuted(), transition: 'height 0.15s' }} /></span>); };
+  const words = done ? (ladder ? 'Eight new words! You are at the top.' : 'Six new words! The line is full.') : lit ? swapLine('place', step) : canSpeak() ? 'Listen, and make the new word.' : 'Make the word for the picture.';
+  return (
+    <div ref={boardRef} className="edu-game-box" data-swap={kind} data-swap-step={k} data-swap-from={step.from} data-swap-hold={holding ? '' : undefined} data-right-hold={made && made.right ? '' : undefined} onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 10 }}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={['Listen, and make the new word.', 'Eight new words! You are at the top.', 'Change the middle letter.']} sizeAs={(s) => <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) ask(swapLine(misses >= 2 ? 'hint' : 'ask', step)); }} />}>
+        <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center', color: B.ink }}>{words}</p>
+      </SpokenRow>
+      {!ladder && <SwapLine steps={steps} k={done ? steps.length : k} />}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: ladder ? 'clamp(10px, 4vw, 22px)' : 12, margin: ladder ? '0 0 6px' : '10px 0 8px' }}>
+        {ladder && <SwapClimb k={done ? steps.length : k} of={steps.length} />}
+        <div data-swap-picture={step.to} role="img" aria-label="The picture of the new word" data-demo-look={k === 0 && !made ? '' : undefined} className={made && made.right ? 'edu-rise' : undefined} style={{ width: 'min(clamp(96px, 30vw, 132px), max(84px, 22vh))', aspectRatio: '1 / 1', borderRadius: 18, boxSizing: 'border-box', background: made && made.right ? B.greenSoft : '#FFFFFF', border: `3px solid ${made && made.right ? B.green : B.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}><SwapPic word={step.to} size={80} /></div>
+        {ladder && (
+          <button type="button" ref={boxRef} data-swap-box="" data-demo-look={k > 0 || made ? '' : undefined} data-demo-drop={demo && step.how === 'drop' ? '' : undefined} aria-label="The box, for a letter you take away" onClick={key} style={{ width: 'clamp(54px, 17vw, 72px)', flex: '0 1 auto', minWidth: 48, background: 'none', border: 'none', padding: 0, cursor: 'pointer', transform: over && over.how === 'drop' ? 'scale(1.14)' : holdsWord ? 'scale(1.06)' : 'none', transition: 'transform 0.15s' }}>
+            <svg viewBox="0 0 60 60" width="100%" aria-hidden="true" style={{ display: 'block' }}><path d="M8 24 L2 14 L22 14 L28 24 M52 24 L58 14 L38 14 L32 24" fill="#E3B878" stroke="#7A5526" strokeWidth="2" strokeLinejoin="round" /><path d="M8 24 H52 V54 H8 Z" fill={holdsWord || (lit && step.how === 'drop') ? '#F2C14E' : '#D3A05C'} stroke="#7A5526" strokeWidth="2.4" strokeLinejoin="round" /><path d="M30 30 V46 M23 40 L30 47 L37 40" fill="none" stroke="#5A3A1C" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>)}
+      </div>
+      {/* The word. Each tile holds a place; the tile a letter would land on lifts, and the place to change is lit after two
+          misses. A wrong tile's wobble sits on a wrapper, since the tile has a transform of its own. */}
+      <div ref={rowRef} data-swap-row={word.join('')} role="group" aria-label={`The word ${step.from}`} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: ladder ? 0 : 8, minHeight: size, width: 'max-content', maxWidth: '100%', margin: '0 auto' }}>
+        {word.flatMap((t, i) => {
+          const wrong = made && !made.right && made.move.how !== 'drop' && made.move.at === i; const right = done || (made && made.right); const on = over && over.how === 'swap' && over.at === i; const hint = lit && step.how !== 'add' && step.at === i;
+          const tile = (
+            <span key={`t${i}`} className={wrong ? 'edu-wobble edu-own-edge' : undefined} style={{ display: 'flex' }}><button type="button" data-swap-tile={i} data-demo-drop={demo && !made && step.how === 'swap' && step.at === i ? '' : undefined} data-demo-drag={demo && !made && !done && step.how === 'drop' && step.at === i ? '' : undefined} data-miss={wrong ? '' : undefined} aria-label={`Letter ${t}`} onClick={key}
+              style={face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, 10vw, 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' })}>{t}</button></span>);
+          return ladder ? [gapAt(i), tile, ...(i === word.length - 1 ? [gapAt(word.length)] : [])] : [tile];
+        })}
+      </div>
+      {/* When the game is over the letters give way to the words made, in order, to read down the row once more. */}
+      {done ? <div data-swap-made="" className="edu-rise" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: '2px 14px', minHeight: 72, marginTop: 12, fontSize: 20, fontWeight: 700, color: B.green }}>{steps.map((s, i) => <span key={i}>{s.to}</span>)}</div> : <>
+      {/* The five letters. A letter picked up stands higher, with a shadow under it; none is taken from the tray, so nothing here moves. */}
+      <div data-swap-tray="" role="group" aria-label="Letters to choose from" style={{ display: 'flex', justifyContent: 'center', gap: 5, marginTop: 12, padding: '10px 3px 12px', borderRadius: 14, background: '#E9DCC3' }}>
+        {step.letters.map((t, i) => (
+          <button type="button" key={`${k}-${i}`} data-swap-letter={i} data-letter={t} data-demo-drag={demo && !made && step.how !== 'drop' && t === step.tile ? '' : undefined} aria-label={`Letter ${t}`} aria-pressed={isPicked('tray', i)} onClick={key}
+            style={face(t, { flex: '0 1 60px', minWidth: 44, height: 'clamp(46px, 14.4vw, 60px)', fontSize: 'clamp(25px, 8vw, 32px)', color: B.green, transform: isPicked('tray', i) ? 'translateY(-9px)' : 'none', boxShadow: isPicked('tray', i) ? '0 9px 0 rgba(46,46,46,0.25)' : '0 2px 0 rgba(46,46,46,0.25)', opacity: flying && flying.from === 'tray' && flying.i === i ? 0.3 : 1, transition: 'transform 0.12s' })}>{t}</button>))}
+      </div></>}
+      {flying && board && <div aria-hidden="true" data-swap-flying="" style={{ position: 'absolute', left: drag.x - board.left, top: drag.y - board.top, transform: 'translate(-50%, -62%) scale(1.1)', pointerEvents: 'none', zIndex: 5, ...face('', { width: 54, height: 54, fontSize: 32, color: B.green, boxShadow: '0 8px 12px rgba(0,0,0,0.25)' }) }}>{flying.from === 'word' ? step.tiles[flying.i] : step.letters[flying.i]}</div>}
+      <Done show={done} />
+    </div>
+  );
+}
+// One loose flower, its blossom's middle at (0, 0), its stem down 13 units; petal and edge colors come in a pair.
+const STALL_PETALS = [['#F2A0BE', '#A33B68'], ['#F6C948', '#96690F'], ['#B79AE0', '#5D3F92']];
+function StallFlower({ x = 0, y = 0, tone = 0, stem = 13 }) {
+  const [fill, edge] = STALL_PETALS[tone % 3];
+  return <g transform={`translate(${x} ${y})`}><path d={`M0 3 V${stem}`} stroke="#3F7A3A" strokeWidth="2" strokeLinecap="round" />{stem > 8 && <path d={`M0 ${stem - 3} q5 -5 6 -1 q-2 3 -6 1 Z`} fill="#5E9E54" />}{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={3.9 * Math.sin((a * Math.PI) / 180)} cy={-3.9 * Math.cos((a * Math.PI) / 180)} r="3.3" fill={fill} stroke={edge} strokeWidth="0.9" />)}<circle r="2.6" fill={tone % 3 === 1 ? '#8B5A2B' : '#FFE08A'} stroke={edge} strokeWidth="0.6" /></g>;
+}
+// Ten flowers tied with a blue band: three, four and three blossoms, so a child who counts them finds ten.
+function StallBundle({ x, y, tone }) {
+  const spots = [[7, 9], [16, 6], [25, 9], [4, 17], [12, 15], [20, 15], [28, 17], [9, 23], [16, 24], [23, 23]];
+  return <g transform={`translate(${x} ${y})`}>{spots.map(([a, b], i) => <path key={`s${i}`} d={`M${a} ${b} L16 35 L${16 + (a - 16) * 0.42} 47`} fill="none" stroke="#3F7A3A" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />)}<rect x="10.5" y="33" width="11" height="5.4" rx="2" fill="#2F6FA8" stroke="#1D4566" strokeWidth="1" />{spots.map(([a, b], i) => <g key={i} transform={`translate(${a} ${b}) scale(0.74)`}><StallFlower tone={tone} stem={0} /></g>)}</g>;
+}
+// Flowers laid out for counting: bundles four to a row, loose ones five to a row, so a child sees fives and tens and not a heap.
+function StallFlowers({ held, x, y, looseX, fresh = false }) {
+  return <g pointerEvents="none">{Array.from({ length: held.bundles }, (_, i) => <StallBundle key={`b${i}`} x={x + (i % 4) * 34} y={y + Math.floor(i / 4) * 49} tone={i} />)}
+    <g key={fresh ? 'fresh' : 'still'} className={fresh ? 'edu-rise' : undefined}>{Array.from({ length: held.loose }, (_, i) => <StallFlower key={`l${i}`} x={looseX + (i % 5) * 19} y={y + 9 + Math.floor(i / 5) * 24.5} tone={i} />)}</g></g>;
+}
+// The Flower Stall (grade 1). In plain terms: a customer asks for a number of flowers, and the child moves bundles of ten and loose
+// flowers from the buckets to the counter by a tap or a drag, back again the same way, and taps the bell. When the loose ones run short, a
+// bundle is opened. The bell always says how many are there, so a wrong count is something to mend and costs nothing. stallDay deals the day
+// and stallCanOpen keeps it from ever being stuck, both in logic.mjs. The best counts the orders right first time.
+function StallGame({ round, onScore = null, demo = false }) {
+  const day = useMemo(() => stallDay(round), [round]); const none = { bundles: 0, loose: 0 };
+  const [k, setK] = useState(0); const [bucket, setBucket] = useState(day.start); const [counter, setCounter] = useState(none); const [missed, setMissed] = useState(false);
+  const [note, setNote] = useState(null); const [fresh, setFresh] = useState(false); const [drag, setDrag] = useState(null); const [done, setDone] = useState(false);
+  const { held, holding, hold, ask, free } = useSpokenHold(); const svgRef = useRef(null); const first = useRef(0);
+  const last = k === day.orders.length - 1; const order = day.orders[Math.min(k, day.orders.length - 1)]; const sold = stallCount(day.start);
+  useEffect(() => { free(); first.current = 0; setK(0); setBucket(day.start); setCounter(none); setMissed(false); setNote(null); setFresh(false); setDrag(null); setDone(false); ask(stallLine('ask', day.orders[0])); }, [day]);
+  useEffect(() => { if (done && onScore && first.current > 0) onScore(first.current, 'high'); }, [done]);
+  // One flower or one bundle goes from the buckets to the counter, or back.
+  const carry = (from, what) => {
+    const [a, b] = from === 'bucket' ? [bucket, counter] : [counter, bucket]; if (held.current || done || a[what] < 1) return; setNote(null); setFresh(false);
+    const less = { ...a, [what]: a[what] - 1 }; const more = { ...b, [what]: b[what] + 1 }; if (from === 'bucket') { setBucket(less); setCounter(more); } else { setCounter(less); setBucket(more); }
+  };
+  const open = () => { if (held.current || done) return; const line = stallCanOpen(bucket, counter) ? 'open' : bucket.bundles < 1 ? 'empty' : 'enough'; if (line === 'open') { setBucket(stallOpen(bucket)); setFresh(true); } else setFresh(false); setNote({ text: stallLine(line, order) }); speak(stallLine(line, order)); };
+  const ring = () => {
+    if (held.current || done) return; const there = stallCount(counter); setFresh(false);
+    if (there !== order) { setMissed(true); const line = stallLine('wrong', order, there); setNote({ text: line, wrong: true }); speak(line); return; }
+    if (!missed) first.current += 1; const line = stallLine('right', order); setNote({ text: line, right: true });
+    hold(line, () => { setNote(null); setCounter(none); setMissed(false); if (last) { setK(day.orders.length); setDone(true); speak(stallLine('end', sold)); return; } setK(k + 1); ask(stallLine('ask', day.orders[k + 1], null, k + 1 === day.orders.length - 1)); });
+  };
+  const at = (e) => { const b = svgRef.current.getBoundingClientRect(); return [((e.clientX - b.left) / b.width) * 260, ((e.clientY - b.top) / b.height) * 288]; };
+  const down = (e) => { const g = e.target.closest && e.target.closest('[data-stall-take]'); if (!g || held.current || done) return; const [from, what] = g.getAttribute('data-stall-take').split('.'); if ((from === 'bucket' ? bucket : counter)[what] < 1) return; grabPointer(svgRef.current, e); const [x, y] = at(e); setDrag({ from, what, x0: x, y0: y, x, y, moved: false }); };
+  const slide = (e) => { if (!drag) return; const [x, y] = at(e); setDrag({ ...drag, x, y, moved: drag.moved || Math.hypot(x - drag.x0, y - drag.y0) > 7 }); };
+  const drop = (e) => { if (!drag) return; const d = drag; setDrag(null); if (e.type === 'pointercancel') return; if (!d.moved || (d.from === 'bucket' ? d.y < 186 : d.y > 172)) carry(d.from, d.what); };
+  // What the welcome's pointer taps next: a bundle for each ten still wanted, then the loose ones, and then the bell.
+  const left = order - stallCount(counter); const next = !demo || done || note ? null : left >= 10 && bucket.bundles ? 'bucket.bundles' : left > 0 ? 'bucket.loose' : 'bell';
+  const zone = (from, what, x, y, w, h, label) => { const n = (from === 'bucket' ? bucket : counter)[what]; const id = `${from}.${what}`; return <rect data-stall-take={id} data-demo-tap={next === id ? '' : undefined} role="button" tabIndex={n ? 0 : -1} aria-label={`${label}: ${n}`} x={x} y={y} width={w} height={h} rx="8" fill="transparent" style={{ cursor: n ? 'grab' : 'default' }} onClick={(e) => { if (e.detail === 0) carry(from, what); }} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); carry(from, what); } }} />; };
+  const words = done ? stallLine('end', sold) : note ? note.text : stallLine('ask', order, null, last); const mayOpen = stallCanOpen(bucket, counter) && !done;
+  const ghost = drag && drag.moved ? drag : null; const shown = (from, s) => (ghost && ghost.from === from ? { ...s, [ghost.what]: s[ghost.what] - 1 } : s); const face = KID_LOOKS[day.faces[Math.min(k, 3)]];
+  return (
+    <div className="edu-game-box" data-stall-order={done ? '' : order} data-stall-there={stallCount(counter)} data-stall-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 8 }}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19)]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(stallLine('ask', order, null, last)); } }} />}>
+        <p data-stall-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{words}</p>
+      </SpokenRow>
+      <svg ref={svgRef} viewBox="0 0 260 288" role="group" aria-label="The flower stall" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(212px, calc((100vh - 290px) * 0.9)))', margin: '0 auto', overflow: 'visible' }}>
+        {/* The stall: a striped awning on two posts, the customer behind the counter, and the number asked for in a bubble. */}
+        <rect x="6" y="14" width="5" height="80" fill="#8B5A2B" /><rect x="249" y="14" width="5" height="80" fill="#8B5A2B" />
+        {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${i * 26} 0 H${(i + 1) * 26} V13 A13 9 0 0 1 ${i * 26} 13 Z`} fill={i % 2 ? '#FFF6E4' : '#3F8F7A'} stroke="#24574A" strokeWidth="1.2" />)}
+        {!done && <g key={k} data-demo-look={k > 0 || (note && note.right) ? undefined : ''} className="edu-rise"><g transform="translate(18 20) scale(0.74)"><KidFace k={face} feel="happy" /></g>
+          <path d="M92 38 q0 -10 10 -10 H176 q10 0 10 10 V62 q0 10 -10 10 H102 q-10 0 -10 -7 L82 60 L92 54 Z" fill="#FFFFFF" stroke={B.ink} strokeWidth="1.8" strokeLinejoin="round" /><text x="124" y="51" fontSize="31" fontWeight="800" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.ink}>{order}</text><g transform="translate(162 46) scale(1.25)"><StallFlower /></g></g>}
+        {done && <g className="edu-rise"><rect x="68" y="34" width="124" height="42" rx="8" fill="#FFF6E4" stroke="#7A5526" strokeWidth="2.4" /><text x="130" y="56" fontSize="23" fontWeight="800" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.green}>Sold out!</text></g>}
+        {/* The counter, with whatever is on it; when the stall is sold out, the four customers stand there with their flowers. */}
+        <rect x="0" y="88" width="260" height="92" rx="8" fill={note && note.right ? '#DDEFD6' : '#F0DCB4'} stroke={note && note.wrong ? B.clay : '#7A5526'} strokeWidth="2.4" strokeDasharray={note && note.wrong ? '6 4' : undefined} />
+        {done && <g className="edu-rise">{day.faces.map((f, i) => <g key={f} transform={`translate(${5 + i * 63} 101) scale(0.62)`}><KidFace k={KID_LOOKS[f]} feel="happy" /></g>)}{day.faces.map((f, i) => <g key={`h${f}`} transform={`translate(${55 + i * 63} 134) scale(0.66)`}><StallBundle x={-16} y={0} tone={i} /></g>)}</g>}
+        <StallFlowers held={shown('counter', counter)} x={5} y={92} looseX={160} />
+        {/* The two buckets below: tied bundles on the left, loose flowers on the right. */}
+        <path d="M2 194 H150 L143 286 H9 Z" fill="#CFE3F2" stroke="#2F5F91" strokeWidth="2.4" strokeLinejoin="round" /><path d="M156 194 H258 L253 286 H161 Z" fill="#CFE3F2" stroke="#2F5F91" strokeWidth="2.4" strokeLinejoin="round" />
+        <StallFlowers held={shown('bucket', bucket)} x={9} y={189} looseX={169} fresh={fresh} />
+        {zone('counter', 'bundles', 0, 88, 148, 92, 'Bundles on the counter')}{zone('counter', 'loose', 150, 88, 110, 92, 'Loose flowers on the counter')}{zone('bucket', 'bundles', 0, 184, 152, 104, 'Bundles of ten')}{zone('bucket', 'loose', 154, 184, 106, 104, 'Loose flowers')}
+        {/* The bell, tapped when the counter has just enough. */}
+        <g role="button" tabIndex={0} aria-label="The bell" data-stall-bell="" data-demo-next={next === 'bell' ? '' : undefined} onClick={ring} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ring(); } }} style={{ cursor: 'pointer', visibility: done ? 'hidden' : 'visible' }}><rect x="194" y="24" width="56" height="62" fill="transparent" /><path d="M202 74 a20 22 0 0 1 40 0 Z" fill="#F2C14E" stroke="#7A5A10" strokeWidth="2.2" strokeLinejoin="round" /><circle cx="222" cy="49" r="4" fill="#F2C14E" stroke="#7A5A10" strokeWidth="2" /><rect x="196" y="74" width="52" height="8" rx="3" fill="#7A5526" /><path d="M210 66 q3 -7 9 -8" fill="none" stroke="#FFF6E4" strokeWidth="2.4" strokeLinecap="round" /></g>
+        {ghost && <g pointerEvents="none">{ghost.what === 'bundles' ? <StallBundle x={ghost.x - 16} y={ghost.y - 30} tone={0} /> : <g transform={`translate(${ghost.x} ${ghost.y - 8}) scale(1.3)`}><StallFlower /></g>}</g>}
+      </svg>
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>
+        <button type="button" data-stall-open="" data-demo-look={k > 0 || (note && note.right) ? '' : undefined} onClick={open} disabled={done} className="edu-press" style={{ minHeight: 46, padding: '4px 16px 4px 10px', borderRadius: 999, border: `2px solid ${mayOpen ? B.green : paperMuted()}`, background: mayOpen ? '#FFFFFF' : 'transparent', color: mayOpen ? B.green : paperMuted(), fontFamily: FONT, fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', visibility: done ? 'hidden' : 'visible' }}>
+          <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><g transform="scale(0.7)"><StallBundle x={8} y={0} tone={0} /></g><path d="M4 30 l6 -6 M30 30 l-6 -6" stroke="#2F6FA8" strokeWidth="2.6" strokeLinecap="round" /></svg>Open a bundle
+        </button>
+      </div>
+      <Done show={done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
-  hitch: HitchGame, drum: DrumGame };
+  hitch: HitchGame, drum: DrumGame,
+  // GD (pass QZ)
+  swap: SwapGame, stall: StallGame };
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -22551,6 +22787,10 @@ function gameInstructionsAll(game) {
   if (game.kind === 'fund') return 'A first year on your own, one month a tap. Income comes in, the bills go out, and you choose how much of the 500 that is left goes into your emergency fund; the rest is spent. Some months bring a surprise bill: the fund pays what it can and the rest is borrowed at 2 percent a month. The score is the fund minus the loan after twelve months, higher is better.';
   if (game.kind === 'valid') return 'An argument in three lines: if this then that, a second line, and a conclusion. Ask whether the form guarantees the conclusion when the premises are true, however true the sentences sound, and tap Valid or Not valid. The right answer names the form. Six arguments a round, and the clock counts up. Flick the card left or right, tap a button, or press an arrow key.';
   if (game.kind === 'stat') return 'You see five quiz scores and one average to find: the mean, the median or the mode. Add and divide, or order and take the middle, or find the score that appears most, and tap the number. Six rounds, and the clock counts up.';
+  // GD (pass QZ)
+  if (game.kind === 'swap' && game.swap === 'ladder') return 'The picture shows the next word. Change one letter, put a letter in, or drag a letter out to the box, and the old word turns into the new one. You can also tap a letter and then tap its place. A wrong word is sounded out, and then your old word comes back. Eight new words take you up the ladder, and words right the first time are the better score.';
+  if (game.kind === 'swap') return 'The picture shows the next word. Drag one letter to its place, and the old word turns into the new one. You can also tap a letter and then tap its place. A wrong word is sounded out, and then your old letter comes back. Six new words fill the line, and words right the first time are the better score.';
+  if (game.kind === 'stall') return 'Someone asks for flowers. Tap a bundle of ten or a loose flower to put it on the counter, or drag it there, and tap it again to take it back. When the counter has just enough, tap the bell. If you need more loose flowers, open a bundle. Four people come, and orders right the first time are the better score.';
   if (game.kind === 'savejar') return 'Something to save for, its price, and how much goes in the jar each week. Tap how many weeks it takes to reach the goal line, and watch the jar fill to it, a stripe for every week. Six goals, and the clock counts up.';
   if (game.kind === 'breakeven') return 'A small business with its fixed costs for a month, the price of one item and what each costs to make. The chart draws the revenue line and the total-cost line; tap how many it must sell to break even, where the lines cross. Six businesses, and the clock counts up.';
   if (game.kind === 'tool') return 'A job is named, and three tools appear. Tap the tool that worker uses. Six jobs, and the clock counts up. Drag the question onto its tool, tap the tool, or press its number.';
@@ -23316,7 +23556,9 @@ function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScor
 const BEST_SECONDS = new Set(['order', 'evidence', 'ptable', 'debug', 'mix', 'build', 'fix', 'path', 'buckets', 'jump', 'map', 'balance', 'walk', 'bits', 'pay', 'spot', 'pattern', 'shape', 'chord', 'valid', 'reason', 'because', 'share', 'stat', 'recall', 'face', 'sense', 'filler', 'room', 'ask', 'turn', 'jar', 'relation', 'sprout', 'grow', 'breakeven', 'deal', 'savejar', 'tool', 'ledger', 'label', 'greenred']);
 const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search: ['guess', 'guesses'], cite: ['miss', 'misses'], gdp: ['miss', 'misses'], cause: ['miss', 'misses'], mythfact: ['miss', 'misses'],
   // GC (pass QZ): the trains that left with no wrong car, and the beats or cards that came right the first time.
-  set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], hitch: ['train', 'trains'], drum: ['right', 'right'] };
+  set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], hitch: ['train', 'trains'], drum: ['right', 'right'],
+  // GD (pass QZ): right the first time.
+  swap: ['first try', 'first tries'], stall: ['first try', 'first tries'] };
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
@@ -23342,6 +23584,11 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'bits') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{[0, 1, 2, 3].map((i) => <g key={i}><rect x={4 + i * 8.6} y="9" width="6.4" height="20" rx="3.2" fill={i === 1 || i === 3 ? B.green : C.paperBoard} stroke={k} strokeWidth="1" /><circle cx={7.2 + i * 8.6} cy={i === 1 || i === 3 ? 13 : 25} r="2.3" fill="#fff" stroke={k} strokeWidth="0.8" /></g>)}<text x="20" y="37" fontSize="6.5" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">0101</text></svg>;
   if (game && game.kind === 'teach') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" />{[[11, 12], [17, 21], [10, 27]].map(([x, y], i) => <g key={`a${i}`}><circle cx={x} cy={y} r="4.4" fill="none" stroke="#D9534F" strokeWidth="1" strokeDasharray="1.6 1" /><circle cx={x} cy={y} r="2.3" fill="#D9534F" /></g>)}{[[27, 14], [30, 26], [22, 31]].map(([x, y], i) => <g key={`b${i}`}><circle cx={x} cy={y} r="4.4" fill="none" stroke="#E6B84B" strokeWidth="1" strokeDasharray="1.6 1" /><path d={`M ${x - 2.4} ${y - 1} q 2.4 3.4 4.8 0 q -2.3 1.6 -4.8 0 z`} fill="#F2C94C" /></g>)}</svg>;
   if (game && game.kind === 'search') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <rect key={i} x={3 + (i % 4) * 8.8} y={i < 4 ? 8 : 22} width="7.5" height="10" rx="1.5" fill={i === 5 ? B.green : C.paperBoard} stroke={k} strokeWidth="1" />)}<path d="M20 4v34" stroke={k} strokeWidth="1" strokeDasharray="2 2" /></svg>;
+  // GD (pass QZ): Change One Letter's tile is a letter on its way into a word on tiles, Word Ladder's a ladder with a letter on its rungs,
+  // and The Flower Stall's a striped awning over a bunch of flowers.
+  if (game && game.kind === 'swap' && game.swap === 'ladder') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g stroke="#8A5A22" strokeWidth="2.6" strokeLinecap="round"><path d="M9 3 V38 M31 3 V38" /><path d="M9 8 H31 M9 34 H31" /></g>{['a', 'b'].map((t, i) => <g key={t}><rect x="13" y={11 + i * 11} width="14" height="10" rx="2.5" fill={i ? '#FFFFFF' : B.greenSoft} stroke={k} strokeWidth="1.2" /><text x="20" y={16.4 + i * 11} fontSize="9" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">{t}</text></g>)}</svg>;
+  if (game && game.kind === 'swap') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{['c', 'a', 't'].map((t, i) => <g key={t}><rect x={2 + i * 12.4} y="23" width="11.2" height="13" rx="2.5" fill="#FFFFFF" stroke={k} strokeWidth="1.2" /><text x={7.6 + i * 12.4} y="29.6" fontSize="10" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">{t}</text></g>)}<g transform="rotate(-9 13 10)"><rect x="6" y="3" width="12.4" height="13.6" rx="2.5" fill={B.greenSoft} stroke={B.green} strokeWidth="1.6" /><text x="12.2" y="9.8" fontSize="10.5" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={B.green} fontFamily="sans-serif">h</text></g></svg>;
+  if (game && game.kind === 'stall') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{[0, 1, 2, 3].map((i) => <path key={i} d={`M${2 + i * 9} 3 h9 v6 a4.5 3.4 0 0 1 -9 0 Z`} fill={i % 2 ? '#FFF6E4' : '#3F8F7A'} stroke="#24574A" strokeWidth="1" />)}<path d="M4 12 V37 M36 12 V37" stroke="#8B5A2B" strokeWidth="2" /><g transform="translate(7.5 12) scale(0.78 0.48)"><StallBundle x={0} y={0} tone={0} /></g><rect x="2" y="32" width="36" height="6" rx="1.5" fill="#E3B878" stroke="#7A5526" strokeWidth="1.1" /></svg>;
   if (game && game.kind === 'because') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="22" height="4" rx="1.5" fill={k} opacity="0.85" /><rect x="9" y="18" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /><rect x="9" y="25" width="22" height="4" rx="1.5" fill="none" stroke={k} strokeWidth="1" /><rect x="9" y="32" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /></svg>;
   if (game && game.kind === 'reason') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="11" width="22" height="5" rx="2" fill={k} opacity="0.85" /><path d="M9 23h14" stroke={k} strokeWidth="1.5" strokeLinecap="round" /><path d="M26 21l3 3 5-5" fill="none" stroke={B.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M9 29h10" stroke={k} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   if (game && game.kind === 'recall') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="9" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="21" y="10" width="10" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="9" y="18" width="11" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="9" y="26" width="22" height="5" rx="1.5" fill="none" stroke={B.green} strokeWidth="1.2" strokeDasharray="2 1.5" /><text x="25" y="22.5" fontSize="7" fontWeight="700" fill={B.green}>?</text></svg>;

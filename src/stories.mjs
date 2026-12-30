@@ -13660,6 +13660,215 @@ STORIES['healthy-every-day'] = {
     '[slowly, warmly] What did I just do? What will I do next? That tells us when to wash our hands and when to brush our teeth!',
   ],
 };
+// The tooth that got away (when-feelings-get-loud, pass QX, writer WY3): a happy feeling can be loud too: she is too excited to
+// hear where the tooth should go, running faster finds nothing, and a long slow breath brings her thinking back.
+STORIES['when-feelings-get-loud'] = {
+  about: 'a loose tooth that came out at recess, a happy feeling as loud as a radio, and a hand that was empty when the bell rang',
+  more: [{ serial: 'S6081', after: 1, alt: 'Her teacher holding out a little box and calling one word after another, the girl running past and not hearing' }, { serial: 'S6082', after: 2, alt: 'The girl looking at her empty hand, the slide and the sandbox behind her' }, { serial: 'S6083', after: 4, alt: 'The girl by the fence breathing out long and slow, her hands soft' }, { serial: 'S6084', after: 5, alt: 'The girl finding her small white tooth on the edge of the water fountain' }],
+  title: 'The tooth that got away', art: 'S6080', cast: [],
+  alt: 'A girl running around the playground with her loose tooth held up high, a gap in her happy smile',
+  words: [
+    'At recess, Raquel\'s loose tooth came out at last. She was so happy that she ran three times around the playground.',
+    'Put it in this little box, called Mr. Abel. Raquel did not hear one word. Her happy feeling was as loud as a radio turned all the way up.',
+    'When the bell rang, her hand was empty. Raquel ran to the slide, the fence and the sandbox, faster and faster, and she found nothing.',
+    'Raquel stopped by the fence, puffing hard. My feeling is too loud for thinking, said Raquel. I have to turn it down first.',
+    'So Raquel breathed in, and then she breathed out long and slow, like cooling a spoon of soup. Her hands got soft, and her thinking came back.',
+    'Now I can make a plan, said Raquel. Where did I stop running? She walked back to the water fountain, and there on its edge sat one small white tooth.',
+    'A happy feeling can be loud, too. When a feeling is that loud, it covers up your own thinking. Calm down, think of a plan, and then try it.',
+  ],
+  audio: [
+    '[excited] At recess, Raquel\'s loose tooth came out at last. She was so happy that she ran three times around the playground.',
+    '[in a calm, kind voice] Put it in this little box, called Mr. Abel. [calmly] Raquel did not hear one word. Her happy feeling was as loud as a radio turned all the way up.',
+    '[worried] When the bell rang, her hand was empty. [rushed] Raquel ran to the slide, the fence and the sandbox, faster and faster, and she found nothing.',
+    '[pause] [calmly] Raquel stopped by the fence, puffing hard. [in a quick, breathy voice] My feeling is too loud for thinking, said Raquel. I have to turn it down first.',
+    '[slowly] So Raquel breathed in, and then she breathed out long and slow, like cooling a spoon of soup. [calmly] Her hands got soft, and her thinking came back.',
+    '[in a quick, breathy voice, thoughtful] Now I can make a plan, said Raquel. Where did I stop running? [delighted] She walked back to the water fountain, and there on its edge sat one small white tooth.',
+    '[slowly, warmly] A happy feeling can be loud, too. When a feeling is that loud, it covers up your own thinking. Calm down, think of a plan, and then try it.',
+  ],
+};
+// What Lila said (kind-to-myself, pass QX, writer WY3): he says a mean thing to himself and hears it come back from his little
+// sister; he would never say it to her, so he says the kind, true words to both of them.
+STORIES['kind-to-myself'] = {
+  about: 'new red sneakers, a bow that would not stay tied, and a little sister who said every word her brother said',
+  more: [{ serial: 'S6086', after: 1, alt: 'His little sister beside her fallen tower of stacking cups, her arms up' }, { serial: 'S6087', after: 3, alt: 'The boy hearing his own words from his little sister, one hand over his own mouth' }, { serial: 'S6088', after: 4, alt: 'The boy with a hand on his heart, saying kind words, his little sister smiling' }, { serial: 'S6089', after: 5, alt: 'The boy holding up one loop of his lace, his little sister beside a stack of three cups' }],
+  title: 'What Lila said', art: 'S6085', cast: [],
+  alt: 'A boy on the floor with his new sneakers, trying to tie a bow, the loops falling apart',
+  words: [
+    'Mohan sat on the floor with his new sneakers and tried to tie a bow. The loops fell apart again. I am so bad at this, said Mohan.',
+    'His little sister, Lila, was stacking cups beside him. Down fell her tower. I am so bad at this, said Lila.',
+    'Mohan stared at her. Do not say that! said Mohan. Then his loops fell apart once more, and he said it again himself. So did Lila.',
+    'Mohan heard his own words come out of her small mouth, and they sounded mean. I would never say that to you, said Mohan. So why did he say it to himself?',
+    'Mohan turned to Lila. This is hard, and you can try again, said Mohan. Then he put a hand on his heart, and he said those kind words to himself, too.',
+    'Mohan tried again, and one loop stood up before the bow fell apart. I got one loop today, said Mohan. One loop today! said Lila, and she stacked three cups.',
+    'Would he say that to a friend? No! Kind words are true words. This is hard, and you can try again.',
+  ],
+  audio: [
+    '[calmly] Mohan sat on the floor with his new sneakers and tried to tie a bow. The loops fell apart again. [in a low, grumbly voice] I am so bad at this, said Mohan.',
+    '[calmly] His little sister, Lila, was stacking cups beside him. Down fell her tower. [in a tiny, squeaky voice] I am so bad at this, said Lila.',
+    '[surprised] Mohan stared at her. [in a low, grumbly voice] Do not say that! said Mohan. [calmly] Then his loops fell apart once more, and he said it again himself. So did Lila.',
+    '[pause] [gently] Mohan heard his own words come out of her small mouth, and they sounded mean. [in a low, grumbly voice, softly] I would never say that to you, said Mohan. [thoughtful] So why did he say it to himself?',
+    '[warmly] Mohan turned to Lila. [in a low, grumbly voice, kindly] This is hard, and you can try again, said Mohan. [calmly] Then he put a hand on his heart, and he said those kind words to himself, too.',
+    '[calmly] Mohan tried again, and one loop stood up before the bow fell apart. [in a low, grumbly voice, brightly] I got one loop today, said Mohan. [in a tiny, squeaky voice] One loop today! said Lila, and she stacked three cups.',
+    '[slowly, warmly] Would he say that to a friend? No! Kind words are true words. This is hard, and you can try again.',
+  ],
+};
+// Two tummy aches (happy-stress-hard-stress, pass QX, writer WY3): two aches that look the same: his own is about something he
+// wants and ends soon, his little brother's is about something sad and it stays, so they tell their mom.
+STORIES['happy-stress-hard-stress'] = {
+  about: 'the night before a plane ride, two brothers in two beds, and two stomachs that did not feel right',
+  more: [{ serial: 'S6091', after: 1, alt: 'The older brother showing his little brother how to take a slow breath' }, { serial: 'S6092', after: 3, alt: 'The little brother telling that he misses the old street and its swing, the older brother listening' }, { serial: 'S6093', after: 4, alt: 'The older brother with an arm around his little brother, calling for Mom about a different kind of ache' }, { serial: 'S6094', after: 5, alt: 'Their mom on the bed with both boys, looking at a picture of the old street with a swing in a yard' }],
+  title: 'Two tummy aches', art: 'S6090', cast: [],
+  alt: 'Two brothers in two beds at night, each one holding his stomach, a small suitcase by the door',
+  words: [
+    'On the night before the plane ride, Nicolo\'s stomach felt fluttery. In the other bed, his little brother Dario held his stomach, too.',
+    'Those are butterflies, said Nicolo, and I have them too! He showed Dario his trick. Take a slow breath, and think of the first thing you will do.',
+    'Nicolo thought of the window seat, and his butterflies felt almost like fun. But Dario\'s stomach still hurt, as it had hurt yesterday.',
+    'Is it about the plane? asked Nicolo. No, said Dario. I miss our old street, and I miss the swing in the yard.',
+    'Nicolo\'s own flutter was about something he wanted, and it would end soon. Dario\'s was about something sad, and it stayed. That is a different kind, said Nicolo, so we tell Mom.',
+    'Mom came and sat on Dario\'s bed, and she listened to all of it. They looked at a picture of the old street. Then came the same bedtime story as always.',
+    'Good stress is about something you want to do, and it ends soon. Which kind is it? If it hurts, or if it stays, tell a grown-up.',
+  ],
+  audio: [
+    '[calmly] On the night before the plane ride, Nicolo\'s stomach felt fluttery. [gently] In the other bed, his little brother Dario held his stomach, too.',
+    '[in a quick, knowing voice] Those are butterflies, said Nicolo, and I have them too! [calmly] He showed Dario his trick. Take a slow breath, and think of the first thing you will do.',
+    '[cheerful] Nicolo thought of the window seat, and his butterflies felt almost like fun. [gently] But Dario\'s stomach still hurt, as it had hurt yesterday.',
+    '[pause] [in a quick, knowing voice, slowly] Is it about the plane? asked Nicolo. [in a very small voice] No, said Dario. I miss our old street, and I miss the swing in the yard.',
+    '[thoughtful] Nicolo\'s own flutter was about something he wanted, and it would end soon. Dario\'s was about something sad, and it stayed. [in a quick, knowing voice] That is a different kind, said Nicolo, so we tell Mom.',
+    '[warmly] Mom came and sat on Dario\'s bed, and she listened to all of it. They looked at a picture of the old street. [softly] Then came the same bedtime story as always.',
+    '[slowly, warmly] Good stress is about something you want to do, and it ends soon. Which kind is it? If it hurts, or if it stays, tell a grown-up.',
+  ],
+};
+// The lizard in the boot (learning-another-way, pass QX, writer WY3): he thinks a friend who looks away is not listening, and
+// talking louder and moving closer only make it worse; he asks, and learns that his friend hears best when his eyes rest.
+STORIES['learning-another-way'] = {
+  about: 'a long story about a lizard, told at lunch to a new friend who looked at the window the whole time',
+  more: [{ serial: 'S6096', after: 1, alt: 'The boy standing right in front of the window and talking louder, his friend looking down at the table' }, { serial: 'S6097', after: 2, alt: 'The boy with his arms folded, his story stopped, his friend beside him' }, { serial: 'S6098', after: 4, alt: 'The friend telling the lizard story back, a small green lizard and a boot in a thought cloud above him' }, { serial: 'S6099', after: 5, alt: 'The boy with his mouth open, then telling the ending, both friends looking at the window' }],
+  title: 'The lizard in the boot', art: 'S6095', cast: [],
+  alt: 'A boy at lunch telling a story with his hands wide, his new friend looking at the window and rolling a bit of string',
+  words: [
+    'Tiago had a long story about his lizard, and he told it to his new friend Anders. Anders looked at the window the whole time and rolled a bit of string in his fingers.',
+    'Anders was not listening, thought Tiago. So Tiago talked louder. Then he moved right in front of the window, and Anders looked down at the table.',
+    'Tiago stopped in the middle of the best part. He folded his arms, and he did not finish the story.',
+    'Then Tiago thought again. He was not sure, and when you are not sure, you can ask. Anders, were you listening? asked Tiago.',
+    'Your lizard is named Pepper, said Anders. She got out on Tuesday, and you found her in your dad\'s boot. You did not say how she got back.',
+    'Tiago\'s mouth fell open, because Anders had heard every word. I hear best when my eyes rest, said Anders. So Tiago told him the ending, and this time they both looked at the window.',
+    'One friend looks at you, and one friend looks away. People listen in different ways. If you are not sure, ask.',
+  ],
+  audio: [
+    '[cheerful] Tiago had a long story about his lizard, and he told it to his new friend Anders. [calmly] Anders looked at the window the whole time and rolled a bit of string in his fingers.',
+    '[worried] Anders was not listening, thought Tiago. [calmly] So Tiago talked louder. Then he moved right in front of the window, and Anders looked down at the table.',
+    '[calmly] Tiago stopped in the middle of the best part. [gently] He folded his arms, and he did not finish the story.',
+    '[pause] [thoughtful] Then Tiago thought again. He was not sure, and when you are not sure, you can ask. [in a husky, friendly voice] Anders, were you listening? asked Tiago.',
+    '[in a soft, even voice] Your lizard is named Pepper, said Anders. She got out on Tuesday, and you found her in your dad\'s boot. You did not say how she got back.',
+    '[amazed] Tiago\'s mouth fell open, because Anders had heard every word. [in a soft, even voice] I hear best when my eyes rest, said Anders. [warmly] So Tiago told him the ending, and this time they both looked at the window.',
+    '[slowly, warmly] One friend looks at you, and one friend looks away. People listen in different ways. If you are not sure, ask.',
+  ],
+};
+// Noodle (teasing-or-bullying, pass QX, writer WY3): a joke both friends loved, said again all week by one of them who never looks;
+// she sees both faces in a door, stops and says sorry, and the next joke goes both ways. Nobody is hurt.
+STORIES['teasing-or-bullying'] = {
+  about: 'a very long noodle, a name that was funny on Monday, and two faces in the glass of a door on Friday',
+  more: [{ serial: 'S6101', after: 1, alt: 'The girl calling him Noodle again in the lunch line, the boy with a small, flat smile' }, { serial: 'S6102', after: 3, alt: 'Two faces in the dark glass of a classroom door, the girl laughing and the boy not laughing' }, { serial: 'S6103', after: 4, alt: 'The girl saying sorry to the boy in the hall, looking at his face' }, { serial: 'S6104', after: 5, alt: 'The boy pointing at the girl\'s round red lunch box, both of them laughing' }],
+  title: 'Noodle', art: 'S6100', cast: [],
+  alt: 'A boy at lunch with one very long noodle on his nose, a girl beside him laughing',
+  words: [
+    'On Monday, Felix slurped a noodle so long that it slapped his nose. Zahra called him Noodle, and Felix laughed until he got the hiccups.',
+    'So Zahra called him Noodle again on Tuesday, and on Wednesday, and on Thursday in the lunch line. It was the best joke she had ever made.',
+    'On Friday she said it in the hall, and three other children laughed. Felix had laughed on Monday, so it had to be funny still.',
+    'Then she saw two faces in the dark glass of the classroom door. One was her own, laughing. The other was Felix\'s, and it was not laughing at all.',
+    'I am sorry, said Zahra. I did not look at your face. It was funny one time, said Felix. Now I do not like that joke, so please stop.',
+    'So Noodle was done. At lunch, Felix looked at her round red lunch box. You eat out of a tomato, said Felix. This time both faces laughed.',
+    'Look at both faces to see if it is fun for both. If it hurts and it keeps going, it is not a joke.',
+  ],
+  audio: [
+    '[cheerful] On Monday, Felix slurped a noodle so long that it slapped his nose. [laughs] Zahra called him Noodle, and Felix laughed until he got the hiccups.',
+    '[calmly] So Zahra called him Noodle again on Tuesday, and on Wednesday, and on Thursday in the lunch line. [amused] It was the best joke she had ever made.',
+    '[calmly] On Friday she said it in the hall, and three other children laughed. [cheerful] Felix had laughed on Monday, so it had to be funny still.',
+    '[pause] [gently] Then she saw two faces in the dark glass of the classroom door. One was her own, laughing. [softly] The other was Felix\'s, and it was not laughing at all.',
+    '[in a quick, warm voice, softly] I am sorry, said Zahra. I did not look at your face. [in a slow, quiet voice] It was funny one time, said Felix. Now I do not like that joke, so please stop.',
+    '[warmly] So Noodle was done. [calmly] At lunch, Felix looked at her round red lunch box. [in a slow, quiet voice, brightly] You eat out of a tomato, said Felix. [delighted] This time both faces laughed.',
+    '[slowly, warmly] Look at both faces to see if it is fun for both. If it hurts and it keeps going, it is not a joke.',
+  ],
+};
+// Diamonds in the grass (stay-back-and-tell, pass QX, writer WY3): a helper picks things up, and this time that is the wrong help:
+// the field has changed since last week, so he keeps his hands off, moves away and tells. Nobody is hurt.
+STORIES['stay-back-and-tell'] = {
+  about: 'the best helper on the soccer field, something that sparkled by the goal, and a hand that stopped in the air',
+  more: [{ serial: 'S6106', after: 1, alt: 'The boy looking at something that sparkles in the grass by the goal' }, { serial: 'S6107', after: 3, alt: 'The boy bent down with his hand stopped in the air above the sparkles' }, { serial: 'S6108', after: 4, alt: 'The boy five big steps away, calling his coach with both hands by his mouth' }, { serial: 'S6109', after: 5, alt: 'The coach with thick gloves, a broom and a dustpan making the grass clean by the goal, the boy lining up water bottles' }],
+  title: 'Diamonds in the grass', art: 'S6105', cast: [],
+  alt: 'A boy carrying a stack of cones across a soccer field, his coach lining up water bottles',
+  words: [
+    'Sven was the best helper on the soccer field. Every Saturday he carried the cones and lined up the water bottles for Coach Dana.',
+    'This Saturday, something sparkled in the grass by the goal, like diamonds. The field had been clean last week. Sven walked closer and saw broken glass, where the little kids would play.',
+    'A good helper picks things up, thought Sven, and he bent down and reached out his hand.',
+    'His hand stopped in the air. Glass can cut, said Sven. I do not pick it up, not even to help!',
+    'So what was a helper to do? Sven kept his hands off the glass, and he moved away, five big steps. Coach Dana! called Sven. There is glass by the goal!',
+    'Coach Dana came with thick gloves, a broom and a dustpan, and soon the grass was clean. You helped the most by not touching, said Coach Dana.',
+    'A place can change, so look again each time. If a thing could hurt somebody, keep your hands off it, move away, and tell a grown-up.',
+  ],
+  audio: [
+    '[cheerful] Sven was the best helper on the soccer field. [calmly] Every Saturday he carried the cones and lined up the water bottles for Coach Dana.',
+    '[curious] This Saturday, something sparkled in the grass by the goal, like diamonds. The field had been clean last week. [calmly] Sven walked closer and saw broken glass, where the little kids would play.',
+    '[calmly] A good helper picks things up, thought Sven, and he bent down and reached out his hand.',
+    '[pause] [gently] His hand stopped in the air. [in a clear, careful voice] Glass can cut, said Sven. I do not pick it up, not even to help!',
+    '[calmly] So what was a helper to do? Sven kept his hands off the glass, and he moved away, five big steps. [in a clear, careful voice, calling] Coach Dana! called Sven. There is glass by the goal!',
+    '[warmly] Coach Dana came with thick gloves, a broom and a dustpan, and soon the grass was clean. [in a big, cheerful voice] You helped the most by not touching, said Coach Dana.',
+    '[slowly, warmly] A place can change, so look again each time. If a thing could hurt somebody, keep your hands off it, move away, and tell a grown-up.',
+  ],
+};
+// Two white bags (which-medicine, pass QX, writer WY3): two bags from the pharmacy look alike and a grown-up guesses by size; she
+// keeps her hands off, remembers that a prescription is picked for one person, and finds her own name on the label. A grown-up
+// gives the medicine.
+STORIES['which-medicine'] = {
+  about: 'a sore ear, a pair of dry eyes, two paper bags that looked just the same, and a grandpa who could not find his glasses',
+  more: [{ serial: 'S6111', after: 1, alt: 'Two white bags side by side on the kitchen counter, the grandpa patting his pockets for his glasses, the girl looking at the bags' }, { serial: 'S6112', after: 2, alt: 'The grandpa holding up one big bottle and one small bottle, one in each hand' }, { serial: 'S6113', after: 4, alt: 'The girl pointing at the label of the big bottle in her grandpa\'s hand, her other hand behind her back' }, { serial: 'S6114', after: 5, alt: 'The grandpa with his glasses on, reading the label, then putting both bottles up high' }],
+  title: 'Two white bags', art: 'S6110', cast: [],
+  alt: 'A girl and her grandpa at the pharmacy counter, the pharmacist handing over two white paper bags',
+  words: [
+    'Maxine had a sore ear, and Grandpa had dry eyes. The pharmacist asked for each name, and she gave them two white paper bags.',
+    'At home, the two bags sat side by side on the counter. They looked just the same, and Grandpa could not find his glasses.',
+    'Easy, said Grandpa. The big bottle is for the big person, and the small bottle is for you. He took one bottle out of each bag.',
+    'Maxine kept her hands behind her back and looked hard. Wait, said Maxine. A doctor picks a prescription for one person, so the label has that person\'s name on it!',
+    'Maxine could read her own name anywhere, and there it was on the big bottle! The small one was for Grandpa\'s eyes, and his glasses were on his head.',
+    'Good thing you looked, said Grandpa. He put on his glasses and read how much to give her. Then he gave Maxine her medicine and put both bottles up high.',
+    'Medicine that a doctor picks for one person is called a prescription. The label tells whose it is, and a grown-up gives it to you.',
+  ],
+  audio: [
+    '[calmly] Maxine had a sore ear, and Grandpa had dry eyes. [cheerful] The pharmacist asked for each name, and she gave them two white paper bags.',
+    '[calmly] At home, the two bags sat side by side on the counter. [worried] They looked just the same, and Grandpa could not find his glasses.',
+    '[in a rumbly, cheerful voice] Easy, said Grandpa. The big bottle is for the big person, and the small bottle is for you. [calmly] He took one bottle out of each bag.',
+    '[pause] [thoughtful] Maxine kept her hands behind her back and looked hard. [in a small, sure voice] Wait, said Maxine. A doctor picks a prescription for one person, so the label has that person\'s name on it!',
+    '[surprised] Maxine could read her own name anywhere, and there it was on the big bottle! [amused] The small one was for Grandpa\'s eyes, and his glasses were on his head.',
+    '[in a rumbly, cheerful voice] Good thing you looked, said Grandpa. [calmly] He put on his glasses and read how much to give her. Then he gave Maxine her medicine and put both bottles up high.',
+    '[slowly, warmly] Medicine that a doctor picks for one person is called a prescription. The label tells whose it is, and a grown-up gives it to you.',
+  ],
+};
+// As big as a bus (is-it-an-ad, pass QX, writer WY3): she believes a big sign because it is big; she asks who made it, what it
+// wants and whether it is true, watches the real bubbles with her dad, and then chooses for herself.
+STORIES['is-it-an-ad'] = {
+  about: 'three dollars in a pocket, a big sign at the street fair, and bubbles that were not quite what the sign had promised',
+  more: [{ serial: 'S6116', after: 1, alt: 'The girl pulling her dad to the table where the bubble soap is, a big sign above it' }, { serial: 'S6117', after: 2, alt: 'A man at the table dipping a wand in a tray, shiny bubbles as big as a melon floating up, the girl watching' }, { serial: 'S6118', after: 4, alt: 'The girl and her dad watching the bubbles together, the girl holding her hands apart as wide as a melon' }, { serial: 'S6119', after: 5, alt: 'The girl holding one small bottle of bubble soap and blowing a bubble, her dad smiling' }],
+  title: 'As big as a bus', art: 'S6115', cast: [],
+  alt: 'A girl at a street fair looking up at a big sign that shows a boy standing inside a bubble',
+  words: [
+    'At the street fair, Moira had three dollars in her pocket. A big sign showed a boy inside a bubble, and it promised bubbles as big as a bus!',
+    'I want that bubble soap, said Moira. It is on a big sign, so it must be true. She pulled Dad to the table.',
+    'A man at the table dipped a wand in a tray. His bubbles were round and shiny, and each was about as big as a melon.',
+    'Moira let go of Dad\'s hand. Who made that sign? asked Moira. The people who sell the soap did. It wants me to buy some, so it is an ad!',
+    'And do they get as big as a bus? asked Moira. Let us look, said Dad. They watched ten more bubbles, and none was bigger than a melon.',
+    'Part of the ad was true, since the bubbles were big and shiny. Moira liked melon bubbles, so she chose to buy one small bottle.',
+    'Some things in an ad are true, and some are not. When you know that it is an ad, you and your grown-up can choose for yourselves.',
+  ],
+  audio: [
+    '[cheerful] At the street fair, Moira had three dollars in her pocket. [excited] A big sign showed a boy inside a bubble, and it promised bubbles as big as a bus!',
+    '[in a bright, bouncy voice] I want that bubble soap, said Moira. It is on a big sign, so it must be true. [calmly] She pulled Dad to the table.',
+    '[calmly] A man at the table dipped a wand in a tray. [curious] His bubbles were round and shiny, and each was about as big as a melon.',
+    '[pause] [thoughtful] Moira let go of Dad\'s hand. [in a bright, bouncy voice, slowly] Who made that sign? asked Moira. The people who sell the soap did. It wants me to buy some, so it is an ad!',
+    '[in a bright, bouncy voice] And do they get as big as a bus? asked Moira. [in a deep, easy voice] Let us look, said Dad. [amused] They watched ten more bubbles, and none was bigger than a melon.',
+    '[warmly] Part of the ad was true, since the bubbles were big and shiny. [delighted] Moira liked melon bubbles, so she chose to buy one small bottle.',
+    '[slowly, warmly] Some things in an ad are true, and some are not. When you know that it is an ad, you and your grown-up can choose for yourselves.',
+  ],
+};
 // End of pass PP (writer WC).
 // Pass PP (fixer and writer FS): two module stories for engineer PC5's two lessons, Playground rules and Safe all over school.
 // Pass PP (writer FS). Wait for me, ball! (playground-rules): look first, and wait until the way is clear, the lesson's idea
@@ -14847,6 +15056,370 @@ STORIES['stories-first-peoples-tell'] = {
     '[in a small, clear voice, delighted] The beetle! said Camille. Next, a little water beetle dived down, down, down and came up with some soft mud. The mud grew and grew, and it became the land!',
     '[warmly] Asher told the whole story to his toy rabbit, two times. [playful] He did not skip the beetle once.',
     '[slowly, warmly] Some stories are very, very old. The old told the young, and the young remembered.',
+  ],
+};
+// The boy by the coat hooks (a-shipwreck-in-texas, pass QX, writer WY3): a child of today: a new boy knows nobody and no word,
+// saying it louder does not help, and she helps as the Karankawa people helped a man who was lost, with warmth and food.
+STORIES['a-shipwreck-in-texas'] = {
+  about: 'a new boy who knew no word that anybody said, a cold morning, a blanket from the reading corner and a plate of apple slices',
+  more: [{ serial: 'S6011', after: 1, alt: 'The girl saying hello to the boy, who is looking down at his shoes' }, { serial: 'S6012', after: 3, alt: 'The boy at a table at snack time, rubbing his cold arms, his hands empty, the girl watching him' }, { serial: 'S6013', after: 5, alt: 'The girl bringing a soft blanket to the boy, the teacher holding a plate of apple slices' }, { serial: 'S6014', after: 6, alt: 'The boy with the blanket around his shoulders, pointing at the fish tank, the girl smiling' }],
+  title: 'The boy by the coat hooks', art: 'S6010', cast: [],
+  alt: 'A new boy standing alone by the coat hooks in a classroom, a girl walking up to him',
+  words: [
+    'On a cold morning, a new boy named Emre came to Sabina\'s class. He stood by the coat hooks, and he did not know one person there.',
+    'Sabina walked right up to him. Hello, said Sabina. Do you want to see our fish? Emre looked down at his shoes.',
+    'So Sabina said it again, slower and louder. Their teacher, Ms. Ortiz, said that Emre did not know these words yet.',
+    'At snack time, Emre rubbed his cold arms. His hands were empty, and Sabina had no words to give him.',
+    'Cabeza de Vaca did not know one person here, said Sabina. The Karankawa people brought him fish. They made a fire, too!',
+    'The classroom had no fire, but the reading corner had a soft blanket. Sabina brought it to Emre, and Ms. Ortiz gave him a plate of apple slices.',
+    'Emre pulled the blanket around him and ate every slice. He said one small word that Sabina did not know, and she knew what it meant. Then he pointed at the fish tank.',
+    'A fire can help you when you are cold, and food can help you when you are hungry. Kind help needs no words at all.',
+  ],
+  audio: [
+    '[calmly] On a cold morning, a new boy named Emre came to Sabina\'s class. [gently] He stood by the coat hooks, and he did not know one person there.',
+    '[cheerful] Sabina walked right up to him. [in a clear, friendly voice] Hello, said Sabina. Do you want to see our fish? [calmly] Emre looked down at his shoes.',
+    '[calmly] So Sabina said it again, slower and louder. [gently] Their teacher, Ms. Ortiz, said that Emre did not know these words yet.',
+    '[curious] At snack time, Emre rubbed his cold arms. His hands were empty, and Sabina had no words to give him.',
+    '[pause] [in a clear, friendly voice, slowly] Cabeza de Vaca did not know one person here, said Sabina. The Karankawa people brought him fish. They made a fire, too!',
+    '[warmly] The classroom had no fire, but the reading corner had a soft blanket. Sabina brought it to Emre, and Ms. Ortiz gave him a plate of apple slices.',
+    '[gently] Emre pulled the blanket around him and ate every slice. [softly] He said one small word that Sabina did not know, and she knew what it meant. [delighted] Then he pointed at the fish tank.',
+    '[slowly, warmly] A fire can help you when you are cold, and food can help you when you are hungry. Kind help needs no words at all.',
+  ],
+};
+// Nine name tags (looking-for-gold, pass QX, writer WY3): a child of today: everybody has heard of nine puppies and nobody has seen
+// them, as Coronado only heard about the gold; he goes with his dad to see, and what is there is good.
+STORIES['looking-for-gold'] = {
+  about: 'the big news that everybody on the street had heard, nine paper name tags, and a walk to the gate to see',
+  more: [{ serial: 'S6016', after: 1, alt: 'The boy at a table coloring paper name tags, nine of them' }, { serial: 'S6017', after: 4, alt: 'The boy and his dad at the gate, the neighbor showing the mother dog in her basket with three puppies' }, { serial: 'S6018', after: 5, alt: 'The boy laughing at the tags in his hand, the neighbor tying one tag to a tomato plant' }, { serial: 'S6019', after: 6, alt: 'The boy and his dad looking at the three new puppies from a step away, nobody touching' }],
+  title: 'Nine name tags', art: 'S6015', cast: [],
+  alt: 'A boy on his street hearing the big news about puppies from his sister',
+  words: [
+    'Everybody on Orlando\'s street had the same big news. Mrs. Vance\'s dog had nine puppies! Orlando heard it from the twins next door and from his sister, Ines.',
+    'So Orlando cut nine paper name tags, one for each puppy, and he colored every one.',
+    'Then he asked Ines what the puppies looked like. I did not see them, said Ines. The twins told me. The twins had only heard it from the mail carrier.',
+    'Nobody saw them, said Orlando. We only heard about it, like Coronado and the cities of gold. I want to see for myself!',
+    'So Orlando and Dad walked to Mrs. Vance\'s gate with the nine tags. There lay the mother dog in her basket. Beside her slept three puppies, and not nine!',
+    'Orlando looked at the tags in his hand, and he started to laugh. Each puppy got one. Mrs. Vance kept the rest for her tomato plants.',
+    'Nobody touched the puppies, since they were so new. But Orlando had seen them with his own eyes.',
+    'Coronado never saw cities of gold. He only heard about it. When you want to know what is true, go and see.',
+  ],
+  audio: [
+    '[excited] Everybody on Orlando\'s street had the same big news. Mrs. Vance\'s dog had nine puppies! [cheerful] Orlando heard it from the twins next door and from his sister, Ines.',
+    '[calmly] So Orlando cut nine paper name tags, one for each puppy, and he colored every one.',
+    '[curious] Then he asked Ines what the puppies looked like. [in a quick, sure voice] I did not see them, said Ines. The twins told me. [calmly] The twins had only heard it from the mail carrier.',
+    '[pause] [in a small, husky voice, slowly] Nobody saw them, said Orlando. We only heard about it, like Coronado and the cities of gold. [in a small, husky voice, firmly] I want to see for myself!',
+    '[calmly] So Orlando and Dad walked to Mrs. Vance\'s gate with the nine tags. There lay the mother dog in her basket. [surprised] Beside her slept three puppies, and not nine!',
+    '[amused] Orlando looked at the tags in his hand, and he started to laugh. [warmly] Each puppy got one. Mrs. Vance kept the rest for her tomato plants.',
+    '[calmly] Nobody touched the puppies, since they were so new. [delighted] But Orlando had seen them with his own eyes.',
+    '[slowly, warmly] Coronado never saw cities of gold. He only heard about it. When you want to know what is true, go and see.',
+  ],
+};
+// Visitors do not unpack (the-pilgrims-sail, pass QX, writer WY3): a child of today: her family has moved, and she waits to go home
+// like a visitor until she sees that everybody has a job; the Pilgrims came to stay, and so has she.
+STORIES['the-pilgrims-sail'] = {
+  about: 'a house with echoes in it, a girl who kept her coat on, and one box that nobody had opened',
+  more: [{ serial: 'S6021', after: 1, alt: 'The girl sitting on her box with her coat and shoes on, arms folded' }, { serial: 'S6022', after: 2, alt: 'Her dad sitting on the bare floor beside her, the girl holding on to her sleeves' }, { serial: 'S6023', after: 5, alt: 'The girl with her shoes off, lifting a stuffed rabbit with one ear out of the open box' }, { serial: 'S6024', after: 6, alt: 'The girl hanging her coat on the lowest hook in the hall' }],
+  title: 'Visitors do not unpack', art: 'S6020', cast: [],
+  alt: 'A girl in her coat standing in an empty room with one box, a moving truck outside the window',
+  words: [
+    'The moving truck drove away, and Mathilde stood in a house she had never seen before. Her new room was only a floor, four walls and one box.',
+    'Mathilde sat down on her box and kept her coat and her shoes on. Visitors do not unpack, said Mathilde. We will go home soon.',
+    'Dad sat down beside her on the bare floor. Mathilde only held on to her sleeves.',
+    'Out in the hall, Mom was hanging coats on a row of new hooks. Mathilde\'s little brother was putting spoons in a drawer. Everybody had a job but Mathilde.',
+    'The Pilgrims crossed a whole ocean, said Mathilde, and then they built homes. Everybody had a job. They did not go back, because they came to stay!',
+    'So Mathilde took off her shoes and gave herself a job. Out of her box came her pillow, her blue lamp and her stuffed rabbit with one ear.',
+    'Last of all, she hung her coat on the lowest hook in the hall. The house had one room with a rabbit in it now.',
+    'Now the Pilgrims built homes, and everybody had a job. This was not a visit. They came to stay.',
+  ],
+  audio: [
+    '[calmly] The moving truck drove away, and Mathilde stood in a house she had never seen before. [gently] Her new room was only a floor, four walls and one box.',
+    '[calmly] Mathilde sat down on her box and kept her coat and her shoes on. [in a small, firm voice] Visitors do not unpack, said Mathilde. We will go home soon.',
+    '[gently] Dad sat down beside her on the bare floor. Mathilde only held on to her sleeves.',
+    '[curious] Out in the hall, Mom was hanging coats on a row of new hooks. Mathilde\'s little brother was putting spoons in a drawer. [calmly] Everybody had a job but Mathilde.',
+    '[pause] [in a small, firm voice, slowly] The Pilgrims crossed a whole ocean, said Mathilde, and then they built homes. Everybody had a job. [in a small, firm voice, surprised] They did not go back, because they came to stay!',
+    '[warmly] So Mathilde took off her shoes and gave herself a job. [cheerful] Out of her box came her pillow, her blue lamp and her stuffed rabbit with one ear.',
+    '[calmly] Last of all, she hung her coat on the lowest hook in the hall. [softly] The house had one room with a rabbit in it now.',
+    '[slowly, warmly] Now the Pilgrims built homes, and everybody had a job. This was not a visit. They came to stay.',
+  ],
+};
+// Arms like noodles (help-in-a-new-place, pass QX, writer WY3): a child of today: she pushes a new boy on the swing every day and
+// he still cannot go by himself; she shows him how, as Squanto showed the Pilgrims, and he shows the next child.
+STORIES['help-in-a-new-place'] = {
+  about: 'a new boy on a swing that hung still, a girl who pushed and pushed, and what happened on Friday',
+  more: [{ serial: 'S6026', after: 1, alt: 'The girl behind the boy, pushing his swing, her arms tired' }, { serial: 'S6027', after: 4, alt: 'The girl on her own swing leaning back with her legs out, the boy watching, her grandpa on the bench' }, { serial: 'S6028', after: 5, alt: 'The boy leaning back on his swing, high in the air, his shoes up by the sky' }, { serial: 'S6029', after: 6, alt: 'The boy showing a smaller girl on a still swing how to lean back' }],
+  title: 'Arms like noodles', art: 'S6025', cast: [],
+  alt: 'A girl swinging high in the park beside a new boy whose swing hangs still',
+  words: [
+    'Naima could swing higher than anybody in the park. Her grandpa watched from the bench. A new boy named Kofi sat on the next swing, and his swing hung still.',
+    'So Naima got behind him and pushed. Up he went! Again, said Kofi. Naima pushed and pushed, until her arms felt like noodles.',
+    'The next day, Kofi sat on the swing and waited for her. Naima never got to swing, and Kofi still could not go one inch by himself.',
+    'Squanto showed the Pilgrims how to plant corn, said Naima. Then they could do it. I only pushed, so now I will show you how!',
+    'Naima sat on her own swing. First, lean back and put your legs out, said Naima. Next, lean in and tuck your legs under.',
+    'Kofi leaned back, and then he leaned in. His swing moved a little. He did it again and again, and soon his shoes were up by the sky.',
+    'On Friday, a smaller girl came and sat on a swing that hung still. First, lean back, said Kofi.',
+    'Showing how is what Squanto did. It is one kind of help, and it can be handed on.',
+  ],
+  audio: [
+    '[cheerful] Naima could swing higher than anybody in the park. Her grandpa watched from the bench. [calmly] A new boy named Kofi sat on the next swing, and his swing hung still.',
+    '[warmly] So Naima got behind him and pushed. Up he went! [in a soft, shy voice] Again, said Kofi. [amused] Naima pushed and pushed, until her arms felt like noodles.',
+    '[calmly] The next day, Kofi sat on the swing and waited for her. [gently] Naima never got to swing, and Kofi still could not go one inch by himself.',
+    '[pause] [in a bright, bold voice, slowly] Squanto showed the Pilgrims how to plant corn, said Naima. Then they could do it. [in a bright, bold voice] I only pushed, so now I will show you how!',
+    '[calmly] Naima sat on her own swing. [in a bright, bold voice] First, lean back and put your legs out, said Naima. Next, lean in and tuck your legs under.',
+    '[gently] Kofi leaned back, and then he leaned in. His swing moved a little. [excited] He did it again and again, and soon his shoes were up by the sky.',
+    '[warmly] On Friday, a smaller girl came and sat on a swing that hung still. [in a soft, shy voice] First, lean back, said Kofi.',
+    '[slowly, warmly] Showing how is what Squanto did. It is one kind of help, and it can be handed on.',
+  ],
+};
+// Two knocks, or three? (rules-written-down, pass QX, writer WY3): a child of today: a rule that was only said changes by lunch and
+// nobody can look at it; she draws it, it says the same the next day, and it holds the one who made it too.
+STORIES['rules-written-down'] = {
+  about: 'a fort made of two chairs and a bedsheet, a rule that changed after lunch, and a paper taped to a chair',
+  more: [{ serial: 'S6031', after: 1, alt: 'The boy knocking on a chair of the fort, the sheet shut, the girl peeking out' }, { serial: 'S6032', after: 3, alt: 'The girl drawing two fat marks on a paper with a marker' }, { serial: 'S6033', after: 4, alt: 'The two friends taping the paper to the front chair of the fort' }, { serial: 'S6034', after: 5, alt: 'The girl with toast in both hands beside the fort, the boy poking one finger out to point at the paper' }],
+  title: 'Two knocks, or three?', art: 'S6030', cast: [],
+  alt: 'A girl and a boy building a fort from two chairs and a bedsheet',
+  words: [
+    'Zoya and Idris built a fort from two chairs and a bedsheet. Here is the rule, said Zoya. Knock two times, and I let you in.',
+    'After lunch, Idris knocked two times, and the sheet stayed shut. The rule is three knocks, said Zoya from inside. You said two! said Idris.',
+    'Zoya was sure that she had said three. Idris was sure that he had heard two. They had only said it, so there was nothing to look at.',
+    'A rule can be written down, too, said Zoya. She found a marker and a paper, and she made two fat marks, one for each knock.',
+    'They taped the paper to the front chair, where both of them could look at it.',
+    'The next morning, Zoya ran back with toast in both hands and bumped the chair once. Idris poked one finger out of the fort and pointed at the paper.',
+    'The paper still said two. So the girl who had made the rule put down her toast and knocked two times.',
+    'A rule that is only said is soon gone. Write it down. The next day, it still says the same thing!',
+  ],
+  audio: [
+    '[cheerful] Zoya and Idris built a fort from two chairs and a bedsheet. [in a quick, bossy voice] Here is the rule, said Zoya. Knock two times, and I let you in.',
+    '[calmly] After lunch, Idris knocked two times, and the sheet stayed shut. [in a quick, bossy voice] The rule is three knocks, said Zoya from inside. [in a slow, puzzled voice] You said two! said Idris.',
+    '[calmly] Zoya was sure that she had said three. Idris was sure that he had heard two. [gently] They had only said it, so there was nothing to look at.',
+    '[pause] [in a quick, bossy voice, slowly] A rule can be written down, too, said Zoya. [calmly] She found a marker and a paper, and she made two fat marks, one for each knock.',
+    '[warmly] They taped the paper to the front chair, where both of them could look at it.',
+    '[calmly] The next morning, Zoya ran back with toast in both hands and bumped the chair once. [amused] Idris poked one finger out of the fort and pointed at the paper.',
+    '[calmly] The paper still said two. [laughs] So the girl who had made the rule put down her toast and knocked two times.',
+    '[slowly, warmly] A rule that is only said is soon gone. Write it down. The next day, it still says the same thing!',
+  ],
+};
+// The girl in the green dress (look-at-his-portrait, pass QX, writer WY3): a child of today: nobody can tell him about the girl in
+// an old portrait, so he looks, finds three things and shows where he saw each; one question only his grandma can answer.
+STORIES['look-at-his-portrait'] = {
+  about: 'a painted girl in Grandma\'s hall, a grandma who had dozed off, and a boy with nobody to tell him a thing',
+  more: [{ serial: 'S6036', after: 1, alt: 'The grandma dozed off in her chair, the boy looking at her with nobody to tell him' }, { serial: 'S6037', after: 3, alt: 'The boy pointing at something down by the painted girl\'s feet, a small spotted dog' }, { serial: 'S6038', after: 5, alt: 'The boy showing his grandma the guitar in the picture, the grandma awake and smiling' }, { serial: 'S6039', after: 6, alt: 'The grandma humming a song, the boy listening with his eyes closed' }],
+  title: 'The girl in the green dress', art: 'S6035', cast: [],
+  alt: 'A boy and his grandma in a hall, looking up at a painted picture of a girl in a green dress',
+  words: [
+    'A painting of a girl in a green dress hung in Grandma\'s hall. Who is she? asked Tristan. My mother, Lou, said Grandma, when she was seven.',
+    'Tristan wanted to know all about Lou. But Grandma had dozed off in her chair, and there was nobody to tell him a thing.',
+    'Tristan stood before the portrait, and the painted girl just looked back at him.',
+    'Then he saw something down by her feet. A dog! said Tristan. A dog tells you about a pet. Nobody told me, and I can see it!',
+    'Tristan looked again, from the top of the picture down to the bottom. She has a guitar, said Tristan, so she liked music. And that flower tells about a garden!',
+    'When Grandma woke up, Tristan told her three things about Lou. He showed where he saw each one. Every one is true, said Grandma, and her dog was called Pickle.',
+    'How did her voice sound? asked Tristan. The portrait could not answer that. So Grandma hummed him a song that Lou used to sing.',
+    'A picture can tell you things, if you look. When you say what you know, show where you saw it.',
+  ],
+  audio: [
+    '[calmly] A painting of a girl in a green dress hung in Grandma\'s hall. [in a small, eager voice] Who is she? asked Tristan. [in a warm, sleepy voice] My mother, Lou, said Grandma, when she was seven.',
+    '[curious] Tristan wanted to know all about Lou. [calmly] But Grandma had dozed off in her chair, and there was nobody to tell him a thing.',
+    '[gently] Tristan stood before the portrait, and the painted girl just looked back at him.',
+    '[pause] [surprised] Then he saw something down by her feet. [in a small, eager voice] A dog! said Tristan. A dog tells you about a pet. Nobody told me, and I can see it!',
+    '[excited] Tristan looked again, from the top of the picture down to the bottom. [in a small, eager voice] She has a guitar, said Tristan, so she liked music. And that flower tells about a garden!',
+    '[warmly] When Grandma woke up, Tristan told her three things about Lou. He showed where he saw each one. [in a warm, sleepy voice] Every one is true, said Grandma, and her dog was called Pickle.',
+    '[in a small, eager voice] How did her voice sound? asked Tristan. [gently] The portrait could not answer that. [softly] So Grandma hummed him a song that Lou used to sing.',
+    '[slowly, warmly] A picture can tell you things, if you look. When you say what you know, show where you saw it.',
+  ],
+};
+// Seven ducks, or five? (betsy-ross-and-the-flag, pass QX, writer WY3): a child of today: a family story is told two ways and no
+// paper tells about that day, so she asks how do we know, and an old drawing lets the cousins count.
+STORIES['betsy-ross-and-the-flag'] = {
+  about: 'a story that Grandma told every summer, two cousins who were both sure, and a crayon drawing gone soft at the corners',
+  more: [{ serial: 'S6041', after: 1, alt: 'The two cousins face to face, each one sure, the girl holding up both hands and the boy one hand' }, { serial: 'S6042', after: 3, alt: 'The girl looking through a drawer of old letters for a paper about the ducks' }, { serial: 'S6043', after: 5, alt: 'The grandma taking an old crayon drawing out of her sewing box, the cousins reaching to see' }, { serial: 'S6044', after: 6, alt: 'The two cousins with a finger on each duck in the drawing, counting and laughing' }],
+  title: 'Seven ducks, or five?', art: 'S6040', cast: [],
+  alt: 'A grandma at the kitchen table telling a story to two cousins, her hands showing a line of ducks',
+  words: [
+    'Grandma had a story that she told every summer. When she was small, a line of ducks followed her all the way to school.',
+    'There were seven ducks, said Reina. Five! said her cousin Bruno. Each had heard the story a hundred times, and each was sure.',
+    'They asked Grandma, and Grandma laughed. It was so long ago, said Grandma. I tell it my way, and my mother told it her way.',
+    'Reina looked for a paper that told about that day. There was no letter and no old newspaper. Nobody had written the ducks down.',
+    'So our family told it, said Reina, and that is all. But how do we know? Maybe we can see it somewhere, and count!',
+    'Grandma went to her sewing box and took out a crayon drawing with soft brown corners. I drew that the very same week, said Grandma.',
+    'Reina and Bruno put a finger on each duck. One, two, three, four, five, six. Six ducks! Both cousins were wrong, and both of them laughed.',
+    'A family can keep a story by telling it, again and again. So ask, how do we know? Sometimes you can see it, and count.',
+  ],
+  audio: [
+    '[warmly] Grandma had a story that she told every summer. When she was small, a line of ducks followed her all the way to school.',
+    '[in a bright, sure voice] There were seven ducks, said Reina. [in a loud, sure voice] Five! said her cousin Bruno. [calmly] Each had heard the story a hundred times, and each was sure.',
+    '[calmly] They asked Grandma, and Grandma laughed. [in a soft, crackly voice] It was so long ago, said Grandma. I tell it my way, and my mother told it her way.',
+    '[curious] Reina looked for a paper that told about that day. There was no letter and no old newspaper. [gently] Nobody had written the ducks down.',
+    '[pause] [in a bright, sure voice, slowly] So our family told it, said Reina, and that is all. But how do we know? [in a bright, sure voice] Maybe we can see it somewhere, and count!',
+    '[calmly] Grandma went to her sewing box and took out a crayon drawing with soft brown corners. [in a soft, crackly voice] I drew that the very same week, said Grandma.',
+    '[slowly, counting] Reina and Bruno put a finger on each duck. One, two, three, four, five, six. [laughs] Six ducks! Both cousins were wrong, and both of them laughed.',
+    '[slowly, warmly] A family can keep a story by telling it, again and again. So ask, how do we know? Sometimes you can see it, and count.',
+  ],
+};
+// Stand up, Grandpa! (songs-we-stand-for, pass QX, writer WY3): a child of today: the anthem plays, her grandpa cannot stand and
+// she cannot lift him; she remembers that we stand if we are able, and he sits tall, faces the flag and listens.
+STORIES['songs-we-stand-for'] = {
+  about: 'a ball game, a song that made everybody stand, and a grandpa whose stiff knee would not let him',
+  more: [{ serial: 'S6046', after: 2, alt: 'The girl standing and whispering to her grandpa, who is still sitting down, a flag far across the field' }, { serial: 'S6047', after: 3, alt: 'The girl pulling her grandpa\'s elbow with both hands' }, { serial: 'S6048', after: 5, alt: 'The grandpa sitting up tall with his right hand over his heart, the girl standing beside him the same way' }, { serial: 'S6049', after: 6, alt: 'The grandpa patting the girl\'s hand, both cheering as the game begins' }],
+  title: 'Stand up, Grandpa!', art: 'S6045', cast: [],
+  alt: 'A girl and her grandpa with his cane in high seats at a ball game',
+  words: [
+    'Padma and Grandpa had seats high up at the ball game. Grandpa\'s knee was stiff, so he had climbed the steps with his cane.',
+    'All at once, the people around them stood up. A song began, and it was the national anthem!',
+    'Padma jumped up and found the flag, far across the field. But Grandpa was still sitting down. Stand up, Grandpa! whispered Padma.',
+    'Padma took his elbow in both hands, and she pulled as hard as she could. Grandpa tried. His knee would not let him, and Padma could not lift a whole grandpa.',
+    'Then Padma remembered. We stand if we are able, said Padma softly. You can look at the flag, and listen.',
+    'So Grandpa sat up tall in his seat. He turned to the flag and put his right hand over his heart. Padma stood beside him and did the same.',
+    'They listened quietly until the last note. Thank you, said Grandpa, and he patted her hand. Then the game began, and they both cheered as loud as they liked.',
+    'We stand if we are able. If a hand can\'t go up, that is fine too. Look at the flag, and listen.',
+  ],
+  audio: [
+    '[cheerful] Padma and Grandpa had seats high up at the ball game. [calmly] Grandpa\'s knee was stiff, so he had climbed the steps with his cane.',
+    '[calmly] All at once, the people around them stood up. [a band beginning to play] A song began, and it was the national anthem!',
+    '[calmly] Padma jumped up and found the flag, far across the field. [worried] But Grandpa was still sitting down. [in a light, quick voice, whispering] Stand up, Grandpa! whispered Padma.',
+    '[calmly] Padma took his elbow in both hands, and she pulled as hard as she could. [gently] Grandpa tried. His knee would not let him, and Padma could not lift a whole grandpa.',
+    '[pause] [thoughtful] Then Padma remembered. [in a light, quick voice, whispering] We stand if we are able, said Padma softly. You can look at the flag, and listen.',
+    '[warmly] So Grandpa sat up tall in his seat. He turned to the flag and put his right hand over his heart. [calmly] Padma stood beside him and did the same.',
+    '[softly] They listened quietly until the last note. [in a deep, gentle voice] Thank you, said Grandpa, and he patted her hand. [cheerful] Then the game began, and they both cheered as loud as they liked.',
+    '[slowly, warmly] We stand if we are able. If a hand can\'t go up, that is fine too. Look at the flag, and listen.',
+  ],
+};
+// The shelf with the bell (a-priest-on-the-road, pass QX, writer WY3): a child of today: she tells her friend all about her own way
+// of praying and he goes quiet; she sees that his family already has a way of its own, and she asks about it.
+STORIES['a-priest-on-the-road'] = {
+  about: 'a first visit to a friend\'s house, a low shelf with flowers and a small brass bell, and a friend who went quiet',
+  more: [{ serial: 'S6051', after: 1, alt: 'The girl telling her friend about her songs with her arms wide, the friend listening' }, { serial: 'S6052', after: 2, alt: 'The friend looking down at the rug and saying nothing, the girl still talking' }, { serial: 'S6053', after: 5, alt: 'The friend holding the small brass bell and telling about it, the girl listening with her hands in her lap' }, { serial: 'S6054', after: 6, alt: 'The girl singing for her friend at her turn, the friend clapping, the bell back on its shelf' }],
+  title: 'The shelf with the bell', art: 'S6050', cast: [],
+  alt: 'A girl in a friend\'s front room looking at a low shelf with flowers and a small brass bell',
+  words: [
+    'Serafina went to play at her friend Kiran\'s house for the first time. In the front room she saw a low shelf with flowers and a small brass bell.',
+    'We have a special place, too, said Serafina. Ours is a church, and we sing! She told him about the songs and her Sunday shoes for a long time.',
+    'Kiran had been smiling when she came in. Now he looked down at the rug, and he said nothing at all.',
+    'Serafina stopped talking. She had only wanted to share a good thing.',
+    'Then she looked at the shelf again, and the flowers on it were fresh. You have a way of your own, said Serafina. It was here long before I came.',
+    'Will you tell me about it? asked Serafina. We ring the bell, said Kiran, and we say thank you. My grandmother brings the flowers.',
+    'Serafina listened to all of it. Now tell me about your singing, said Kiran, and this time it was her turn.',
+    'Long ago, Father Massanet had his religion, and the Caddo people had theirs. Both prayed, and both had a special place to pray.',
+  ],
+  audio: [
+    '[cheerful] Serafina went to play at her friend Kiran\'s house for the first time. [curious] In the front room she saw a low shelf with flowers and a small brass bell.',
+    '[in a quick, sunny voice] We have a special place, too, said Serafina. Ours is a church, and we sing! [calmly] She told him about the songs and her Sunday shoes for a long time.',
+    '[gently] Kiran had been smiling when she came in. Now he looked down at the rug, and he said nothing at all.',
+    '[calmly] Serafina stopped talking. She had only wanted to share a good thing.',
+    '[pause] [thoughtful] Then she looked at the shelf again, and the flowers on it were fresh. [in a quick, sunny voice, softly] You have a way of your own, said Serafina. It was here long before I came.',
+    '[in a quick, sunny voice] Will you tell me about it? asked Serafina. [in a soft, careful voice] We ring the bell, said Kiran, and we say thank you. My grandmother brings the flowers.',
+    '[calmly] Serafina listened to all of it. [in a soft, careful voice] Now tell me about your singing, said Kiran, [delighted] and this time it was her turn.',
+    '[slowly, warmly] Long ago, Father Massanet had his religion, and the Caddo people had theirs. Both prayed, and both had a special place to pray.',
+  ],
+};
+// The runaway yarn (they-saw-a-need, pass QX, writer WY3): a child of today: the ball of yarn keeps rolling away, holding it tires
+// her arms, and she asks what would help, the question the lesson gives Ben Franklin; her idea is a new thing.
+STORIES['they-saw-a-need'] = {
+  about: 'a long red scarf, a ball of yarn that would not stay on a lap, a cat, and an old teapot with a chipped lid',
+  more: [{ serial: 'S6056', after: 1, alt: 'The girl crawling out from under the couch with the ball of yarn, one orange cat running after it' }, { serial: 'S6057', after: 2, alt: 'The girl holding the ball of yarn in her two hands beside her grandma, her arms tired' }, { serial: 'S6058', after: 5, alt: 'The yarn coming out of the spout of an old teapot, the grandma knitting, the cat staring at the teapot' }, { serial: 'S6059', after: 6, alt: 'The girl drawing a picture of her teapot with yarn, her grandma looking on' }],
+  title: 'The runaway yarn', art: 'S6055', cast: [],
+  alt: 'A grandma knitting a long red scarf, a girl watching, a ball of red yarn rolling off her lap',
+  words: [
+    'Grandma was knitting a long red scarf. Every time she pulled the yarn, the ball jumped off her lap and rolled under the couch.',
+    'Mavis crawled under and got it. One minute later it rolled away again, and the cat ran after it.',
+    'So Mavis held the ball in her two hands, and that worked. But soon her arms got tired, and she could not sit there until bedtime.',
+    'Mavis put the ball down and looked at it. When Ben Franklin saw a problem, he asked a question, said Mavis. What would help?',
+    'Mavis walked around the kitchen and looked at everything. A bowl was too open. A jar was too tall. Then she saw the teapot with the chipped lid.',
+    'Mavis dropped the ball of yarn inside and pulled its end out through the spout. Grandma knitted, and the yarn came out smooth and slow. The cat sat and stared at the teapot.',
+    'You thought up a new thing, said Grandma. That makes you an inventor! Mavis drew her yarn pot, to show how it worked.',
+    'When Ben saw a problem, he asked, what would help? A person who thinks up a new thing is an inventor.',
+  ],
+  audio: [
+    '[warmly] Grandma was knitting a long red scarf. [amused] Every time she pulled the yarn, the ball jumped off her lap and rolled under the couch.',
+    '[calmly] Mavis crawled under and got it. One minute later it rolled away again, and the cat ran after it.',
+    '[cheerful] So Mavis held the ball in her two hands, and that worked. [calmly] But soon her arms got tired, and she could not sit there until bedtime.',
+    '[pause] [thoughtful] Mavis put the ball down and looked at it. [in a small, busy voice] When Ben Franklin saw a problem, he asked a question, said Mavis. What would help?',
+    '[curious] Mavis walked around the kitchen and looked at everything. A bowl was too open. A jar was too tall. [excited] Then she saw the teapot with the chipped lid.',
+    '[delighted] Mavis dropped the ball of yarn inside and pulled its end out through the spout. [calmly] Grandma knitted, and the yarn came out smooth and slow. [amused] The cat sat and stared at the teapot.',
+    '[in a dry, cheerful voice] You thought up a new thing, said Grandma. That makes you an inventor! [warmly] Mavis drew her yarn pot, to show how it worked.',
+    '[slowly, warmly] When Ben saw a problem, he asked, what would help? A person who thinks up a new thing is an inventor.',
+  ],
+};
+// Too far to hear (a-wagon-that-cooks, pass QX, writer WY3): a child of today: the family works too far away to hear lunch called,
+// one sandwich at a time is too slow, and he puts the kitchen on wheels, as the first chuck wagon did.
+STORIES['a-wagon-that-cooks'] = {
+  about: 'a family raking leaves at the far end of a long field, a tall stack of sandwiches, and a red wagon',
+  more: [{ serial: 'S6061', after: 1, alt: 'The boy calling from the porch with his hands by his mouth, nobody in the far field looking up' }, { serial: 'S6062', after: 2, alt: 'The boy carrying one sandwich across the long field to his dad' }, { serial: 'S6063', after: 5, alt: 'The boy packing his red wagon with sandwiches, a jug of water, cups and a blanket' }, { serial: 'S6064', after: 6, alt: 'The boy pulling the red wagon across the field, his grandma beside him, his dad cheering' }],
+  title: 'Too far to hear', art: 'S6060', cast: [],
+  alt: 'A boy and his grandma in the kitchen with a tall stack of sandwiches, the family raking far away in the field outside',
+  words: [
+    'On Saturday, Minh\'s whole family raked leaves at the far end of Grandpa\'s long field. Minh and Grandma stayed in the kitchen and made a tall stack of sandwiches.',
+    'Lunch! called Minh from the porch. Nobody looked up, because they were too far away to hear him.',
+    'So Minh carried one sandwich all the way across the field to Dad. When he got back, the others were still hungry, and his legs were tired.',
+    'Shall we call them all in? asked Grandma. But then the leaves would have to wait, and the wind was coming.',
+    'The cowboys could not come to the kitchen, said Minh. So the kitchen went to them, on wheels! He ran to get his red wagon.',
+    'Into the wagon went the sandwiches and a big jug of water. What else should come along? Minh added cups, a blanket to sit on and a clean bandage for Dad\'s sore thumb.',
+    'Grandma walked beside him as the wagon bumped across the field. Everybody cheered. Here comes the cook, said Grandma.',
+    'Charles Goodnight built the first chuck wagon, so food could come along. He saw what the cowboys needed, and so he made it.',
+  ],
+  audio: [
+    '[cheerful] On Saturday, Minh\'s whole family raked leaves at the far end of Grandpa\'s long field. [calmly] Minh and Grandma stayed in the kitchen and made a tall stack of sandwiches.',
+    '[in a high, eager voice, calling] Lunch! called Minh from the porch. [calmly] Nobody looked up, because they were too far away to hear him.',
+    '[calmly] So Minh carried one sandwich all the way across the field to Dad. [amused] When he got back, the others were still hungry, and his legs were tired.',
+    '[in a soft, laughing voice] Shall we call them all in? asked Grandma. [calmly] But then the leaves would have to wait, and the wind was coming.',
+    '[pause] [in a high, eager voice, slowly] The cowboys could not come to the kitchen, said Minh. So the kitchen went to them, on wheels! [excited] He ran to get his red wagon.',
+    '[cheerful] Into the wagon went the sandwiches and a big jug of water. What else should come along? [calmly] Minh added cups, a blanket to sit on and a clean bandage for Dad\'s sore thumb.',
+    '[a wagon rattling over grass] Grandma walked beside him as the wagon bumped across the field. [delighted] Everybody cheered. [in a soft, laughing voice] Here comes the cook, said Grandma.',
+    '[slowly, warmly] Charles Goodnight built the first chuck wagon, so food could come along. He saw what the cowboys needed, and so he made it.',
+  ],
+};
+// One French word (she-flew, pass QX, writer WY3): a child of today: two people will not teach her and the neighbor who bakes
+// speaks French; like Bessie Coleman, she looks for another door and learns the word she needs.
+STORIES['she-flew'] = {
+  about: 'a girl who wanted to make bread, two people who said no, and a warm smell that came over the fence',
+  more: [{ serial: 'S6066', after: 2, alt: 'The girl on the back step, a warm smell of bread coming over the fence from the house next door' }, { serial: 'S6067', after: 3, alt: 'The girl on the step with her chin on her knees' }, { serial: 'S6068', after: 5, alt: 'The girl and her dad at the neighbor\'s door, the neighbor holding out an apron' }, { serial: 'S6069', after: 6, alt: 'The girl in an apron pushing dough with both hands, the neighbor beside her at the oven' }],
+  title: 'One French word', art: 'S6065', cast: [],
+  alt: 'A girl asking her dad, who is fixing the kitchen sink, about making bread',
+  words: [
+    'Shanti wanted to learn how to make bread, more than anything. She asked Dad first, but Dad was busy fixing the sink.',
+    'So she asked her big sister, Priya. No, said Priya. You are too little, and flour gets everywhere. Shanti sat down on the back step.',
+    'A warm smell came over the fence, and it was bread! Madame Colette next door baked every morning. But Madame Colette spoke French, and Shanti did not.',
+    'Shanti put her chin on her knees, since she could not ask without the words.',
+    'Bessie Coleman learned the words she needed, said Shanti. One door was shut, so she looked for another. And I know one French word already!',
+    'Dad dried his hands and walked next door with her, and Shanti knocked on the green door. Bonjour! said Shanti. Bonjour! said Madame Colette, and she held out an apron.',
+    'Shanti pushed and folded the dough with both hands, and Madame Colette worked the hot oven. That evening Shanti carried home a round loaf, and she taught Dad to say bonjour.',
+    'One door was shut, so she looked for another. Ask somebody else to teach you, or learn the words you need.',
+  ],
+  audio: [
+    '[warmly] Shanti wanted to learn how to make bread, more than anything. [calmly] She asked Dad first, but Dad was busy fixing the sink.',
+    '[calmly] So she asked her big sister, Priya. [in a bored, flat voice] No, said Priya. You are too little, and flour gets everywhere. [gently] Shanti sat down on the back step.',
+    '[curious] A warm smell came over the fence, and it was bread! [calmly] Madame Colette next door baked every morning. But Madame Colette spoke French, and Shanti did not.',
+    '[sadly] Shanti put her chin on her knees, since she could not ask without the words.',
+    '[pause] [in a bright, steady voice, slowly] Bessie Coleman learned the words she needed, said Shanti. One door was shut, so she looked for another. [in a bright, steady voice] And I know one French word already!',
+    '[calmly] Dad dried his hands and walked next door with her, and Shanti knocked on the green door. [in a bright, steady voice] Bonjour! said Shanti. [in a round, merry voice] Bonjour! said Madame Colette, and she held out an apron.',
+    '[warmly] Shanti pushed and folded the dough with both hands, and Madame Colette worked the hot oven. [delighted] That evening Shanti carried home a round loaf, and she taught Dad to say bonjour.',
+    '[slowly, warmly] One door was shut, so she looked for another. Ask somebody else to teach you, or learn the words you need.',
+  ],
+};
+// Three children, one hose (women-who-served, pass QX, writer WY3): a child of today: three cousins work hard at one job and it
+// does not get done, because nobody knows who does what; she leads, each does a part, as the lesson tells of Colonel Hobby.
+STORIES['women-who-served'] = {
+  about: 'a very big, very muddy dog, three cousins who all grabbed the same hose, and nobody holding the dog',
+  more: [{ serial: 'S6071', after: 1, alt: 'Three children all holding one hose, the big muddy dog walking away behind them' }, { serial: 'S6072', after: 3, alt: 'The girl with one hand up to say stop, her two cousins still working at the hose and looking at her' }, { serial: 'S6073', after: 5, alt: 'One cousin holding the dog\'s collar, the small cousin scrubbing, the girl rinsing with the hose, the aunt holding the towel' }, { serial: 'S6074', after: 6, alt: 'The clean dog shaking from his nose to his tail, water flying over the laughing children' }],
+  title: 'Three children, one hose', art: 'S6070', cast: [],
+  alt: 'A very big muddy dog beside a tub, a hose and a towel, a girl and her aunt looking at him',
+  words: [
+    'Biscuit was a very big dog, and he was very muddy. Aunt Rosa set out a tub, some soap, a hose and a towel. He is all yours, said Aunt Rosa.',
+    'Natalia grabbed the hose. Her cousin Theo grabbed it too, and so did little June. Three children held one hose, and nobody held the dog.',
+    'So Biscuit walked away, and the hose sprayed the fence, the porch and Aunt Rosa\'s chair. Then all three scrubbed his tail, while his muddy head stayed muddy.',
+    'Stop! said Natalia. Everybody was working hard, and still the job was not getting done.',
+    'Nobody knows who does what, said Natalia. We need somebody to lead, like Colonel Hobby! I will lead.',
+    'Theo, you hold his collar, said Natalia. June, you scrub. I will rinse, and Aunt Rosa has the towel. Each one did a part.',
+    'Soon Biscuit was clean from his nose to his tail. Then he shook, and everybody got a bath. They all washed their hands.',
+    'Colonel Hobby did not do it all alone. She was the somebody to lead. The rest of the women each did a part, and that is how a big job gets done.',
+  ],
+  audio: [
+    '[cheerful] Biscuit was a very big dog, and he was very muddy. [calmly] Aunt Rosa set out a tub, some soap, a hose and a towel. [in a low, easy voice] He is all yours, said Aunt Rosa.',
+    '[excited] Natalia grabbed the hose. Her cousin Theo grabbed it too, and so did little June. [amused] Three children held one hose, and nobody held the dog.',
+    '[water spraying] So Biscuit walked away, and the hose sprayed the fence, the porch and Aunt Rosa\'s chair. [calmly] Then all three scrubbed his tail, while his muddy head stayed muddy.',
+    '[in a clear, ringing voice] Stop! said Natalia. [thoughtful] Everybody was working hard, and still the job was not getting done.',
+    '[pause] [in a clear, ringing voice, slowly] Nobody knows who does what, said Natalia. We need somebody to lead, like Colonel Hobby! [in a clear, ringing voice] I will lead.',
+    '[in a clear, ringing voice] Theo, you hold his collar, said Natalia. June, you scrub. I will rinse, and Aunt Rosa has the towel. [calmly] Each one did a part.',
+    '[delighted] Soon Biscuit was clean from his nose to his tail. [a big dog shaking off water] Then he shook, and everybody got a bath. [cheerful] They all washed their hands.',
+    '[slowly, warmly] Colonel Hobby did not do it all alone. She was the somebody to lead. The rest of the women each did a part, and that is how a big job gets done.',
   ],
 };
 // Find Texas on the globe's story (pass QT, writer WR2). Garrett drove all day and was still in Texas, so he is sure Texas is the

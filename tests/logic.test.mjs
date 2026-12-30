@@ -46703,7 +46703,7 @@ for (const cfg of [
     'qxe-ben-was': [[/shop/, 'A business owner'], [/idea|new/, 'An inventor'], [/book/, 'A reader']],
     'qxe-chuck-need': [[/hungry|hot to eat/, C('chuck.beans')], [/thirsty|muddy/, C('chuck.water')], [/sleepy|lie down/, C('chuck.bed')], [/cut on|scratched/, C('chuck.aid')], [/fire is going|to burn/, C('chuck.wood')], [/hole in it|button/, C('chuck.thread')]],
     'qxe-chuck-part': [[/slide in|something little|salt/, 'The drawers'], [/a table|folds|biscuits/, 'The door'], [/heavy|lower|low to/, 'The box below']],
-    'qxe-chuck-why': [[/for supper|sleep outside/, 'Home was too far away'], [/kitchen on wheels|drive a wagon/, 'So food could come along'], [/ star\?|North Star/, 'To know which way is north'], [/cattle|calf/, 'To keep the cattle together']],
+    'qxe-chuck-why': [[/for supper|sleep outside/, 'Home was too far away'], [/kitchen on wheels|drive a wagon/, 'To bring the food along'], [/ star\?|North Star/, 'To know which way is north'], [/cattle|calf/, 'To keep the cattle together']],
     'qxe-chuck-who': [[/beans|meals|North Star/, C('chuck.cook')], [/horse|rides/, C('chuck.rider')], [/thought up|first chuck|ranch/, C('chuck.man')]],
     'qxe-bess-so': [[/told Bessie no|door was shut|Nobody near/, C('bess.sea')], [/did not speak|spoke French|words at/, C('bess.french')], [/money|got paid/, C('bess.save')], [/another way|come in|fairly/, C('bess.gate')]],
     'qxe-bess-where': [[/born|cotton|her mother/, 'In Texas'], [/nails|brother|big city/, 'In Chicago'], [/steered|bonjour|license/, 'In France']],

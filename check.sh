@@ -92,7 +92,7 @@ if [ -n "$lanes" ]; then
 # The rules test runs in a heap of 4 GB: since pass NR its parts hold more than Node's default of about 2 GB, and pass NR's final run of
 # 1:48 PM on November 17 stopped in this step at 1,043 seconds, out of memory, its last line a PASS line, so the step failed. A machine
 # with less memory to give stops the same way.
-step "1/13 rules tests" /tmp/edu_t.txt && { node --max-old-space-size=4096 tests/logic.test.mjs | tail -1 | tee /tmp/edu_t.txt; grep -q " 0 failed" /tmp/edu_t.txt || failed; }
+step "1/13 rules tests" /tmp/edu_t.txt && { node --max-old-space-size=4096 tests/logic.test.mjs > /tmp/edu_rules.log 2>&1; tail -1 /tmp/edu_rules.log | tee /tmp/edu_t.txt; grep -q " 0 failed" /tmp/edu_t.txt || failed; }
 step "2/13 curriculum coverage" /tmp/edu_c.txt && { node tests/coverage.test.mjs | grep -E 'FAIL|NOTE|passed' | tee /tmp/edu_c.txt; grep -q " 0 failed" /tmp/edu_c.txt || failed; }
 step "3/13 spelling and style" /tmp/edu_sp.txt && { node tests/spelling.test.mjs | tail -1 | tee /tmp/edu_sp.txt; grep -q " 0 failed" /tmp/edu_sp.txt || failed; }
 step "3b/13 the rules audit and algorithms match the code" /tmp/edu_ds.txt && { node tests/docs-sync.test.mjs | tail -1 | tee /tmp/edu_ds.txt; grep -q " 0 failed" /tmp/edu_ds.txt || failed; }

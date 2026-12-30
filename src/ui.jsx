@@ -19356,7 +19356,7 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
   if (done) return (
     <div className="edu-game-box" style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 16, textAlign: 'center' }}>
       <p style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 700 }}>{done.score} {done.score === 1 ? 'point' : 'points'}</p>
-      <p style={{ margin: '0 0 10px', color: paperMuted() }}>{done.caught} of {done.of} caught{game.young ? `, ${done.run} in a row` : ''}</p>
+      <p style={{ margin: '0 0 10px', color: paperMuted() }}>{game.young ? `${done.run} in a row, ` : ''}{done.caught} of {done.of} caught</p>
       <p style={{ margin: 0, color: paperMuted() }}>Tap the round arrow to go again.</p>
     </div>
   );
@@ -19367,7 +19367,7 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
         <text x="96" y="7" fontSize="3.4" fontFamily={FONT} fill={B.muted} textAnchor="end">{deck.a.label}</text>
         {items.map((it) => <g key={it.id} data-demo-follow={demo && it.yes ? '' : undefined}><SvgChip text={it.text} x={it.x} y={it.y} /></g>)}
         {tip && <g data-catch-out=""><SvgChip text={out.text} x={Math.max(8, Math.min(92, out.x + out.way * (10 + tip * 18)))} y={84 - Math.sin(tip * Math.PI) * 12 + tip * 8} /></g>}
-        <g className={shake ? 'edu-wobble' : undefined} data-demo-axis={demo ? 'x' : undefined} data-catch-tip={tip ? '' : undefined} transform={tip ? `rotate(${out.way * 16} ${basket} 92)` : undefined}><path d={`M${basket - 14} 88 L${basket - 11} 97 L${basket + 11} 97 L${basket + 14} 88`} fill={B.gold} stroke={tip ? B.clay : '#2E2E2E'} strokeWidth={tip ? 1.8 : 1} strokeDasharray={tip ? '3 2' : undefined} strokeLinejoin="round" /><rect x={basket - 15} y="86.5" width="30" height="3" rx="1.5" fill={B.green} /></g>
+        <g className={shake ? 'edu-wobble' : undefined} data-demo-axis={demo ? 'x' : undefined}><g data-catch-tip={tip ? '' : undefined} transform={tip ? `rotate(${out.way * 16} ${basket} 92)` : undefined}><path d={`M${basket - 14} 88 L${basket - 11} 97 L${basket + 11} 97 L${basket + 14} 88`} fill={B.gold} stroke={tip ? B.clay : '#2E2E2E'} strokeWidth={tip ? 1.8 : 1} strokeDasharray={tip ? '3 2' : undefined} strokeLinejoin="round" /><rect x={basket - 15} y="86.5" width="30" height="3" rx="1.5" fill={B.green} /></g></g>
       </svg>
     </div>
   );

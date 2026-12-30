@@ -19347,7 +19347,7 @@ function PREK_MODULES() { return [
         { say: 'Just one paper towel is enough for two wet hands. Which picture uses less paper? The one paper towel! A big pile of paper towels uses more paper.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'towel.one' }, b: { kind: 'care', show: 'towel.many' } } },
         { say: 'Rafa draws on one side of his paper, and then he draws on the other side. Which picture uses more paper? The three papers! One paper with pictures on both sides uses less.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'draw.both' }, b: { kind: 'care', show: 'draw.three' } } },
         // The become kind, its four pairs, both ways.
-        { say: 'Next, we use something again, the way Rafa\'s class used the box again, as a place to park toy cars. What did the box become? A garage!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'box' }, b: { kind: 'care', show: 'again.box' } } },
+        { say: 'Next, we use something again, the way Rafa\'s class used the box again. What did the box become? A garage, so we use the box again as a place to park toy cars!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'box' }, b: { kind: 'care', show: 'again.box' } } },
         { say: 'The plastic jar is empty now, and Ms. Selma rinsed it clean. What did the jar become? A crayon cup, so the jar has a new job!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'jar' }, b: { kind: 'care', show: 'again.jar' } } },
         { say: 'What was the puppet before? A sock! It was too small to wear, so Rafa drew a face on it.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'again.sock' }, b: { kind: 'care', show: 'sock' } } },
         { say: 'What was the hat before? A paper! Rafa was done with his picture, so Ms. Selma helped him fold it. Now it is a different thing, a hat!', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'again.hat' }, b: { kind: 'care', show: 'sheet' } } },
@@ -63470,8 +63470,7 @@ function oo4YesNo4(rng) { const yn = yesNo(rng);
     return { type: 'choice', story: OO4_ONE_LIFE, prompt: `Does ${oo4The(x)} come before ${oo4The(y)}?`, choices: yn, answer, aboutWords: [`oo4 yesno before ${p.join('.')}`], ...acrossBanks('yesno', ['next', 'before', 'first'], [`step ${p.join('.')}`]),
       explain: `${answer}. ${oo4TheCap(p[0])} comes first, and ${oo4The(p[1])} comes later.`, visual: { kind: 'life', show: `row.${shuffle(rng, p).join('.')}` }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: yes ? `would mean ${oo4The(x)} does not come before ${oo4The(y)}, but ${oo4The(x)} comes first.` : `would mean ${oo4The(x)} comes before ${oo4The(y)}, but it comes later.` } }, alsoRight: [] }; }
-  // It asks a lot like alone (pass QZ): a kitten is tiny, and that is very different to some. The kitten and the puppy do, the caterpillar and the seed do not.
-  const [x, y, alike] = pick(rng, OO4_LOOKS); const like = true; const yes = like === alike; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  const [x, y, alike] = pick(rng, OO4_LOOKS); const like = rng() < 0.5; const yes = like === alike; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
   const fact = alike ? `${oo4The(x)} looks a lot like ${oo4A(y)}, only smaller` : `${oo4The(x)} looks very different from ${oo4A(y)}`;
   // what the picture shows instead, its size left out where the wrong answer's own words are long, so the reason keeps to eighteen words
   const shown = !alike ? 'it looks very different' : (like ? 'it looks like one' : 'it looks like one, only smaller');
@@ -80538,7 +80537,7 @@ const SW4_WHO = [
   ['Frog picks up blocks, and Owl turns toward her teacher.', 'Who is at circle time?', 'owl', 'Owl. She sits in her spot and turns toward her teacher.', 'picks up blocks.', 'k:owl-spot'],
   ['Owl has a question, and Frog has a block.', 'Who waits for a turn to ask?', 'owl', 'Owl. She keeps her question in her mind until it is her turn.', 'has a block, and no question.', 'k:owl-question'],
   ['Frog keeps a crayon in his hand, and Owl keeps a question in her mind.', 'Who has something to ask?', 'owl', 'Owl. She waits for her turn, and then she asks.', 'keeps a crayon in his hand.', 'k:owl-question owl-turn'],
-  ['Frog calls out, I am done! Owl keeps a quiet mouth.', 'Who is quiet?', 'owl', 'Owl. She keeps a quiet mouth and her hands to herself.', 'calls out that he is done.', 'k:owl-quiet'],
+  ['Frog calls out to Bear, and Owl keeps a quiet mouth.', 'Who is quiet?', 'owl', 'Owl. She keeps a quiet mouth and her hands to herself.', 'calls out to Bear.', 'k:owl-quiet'],
   ['Owl listens to the very last page, and Frog puts books in the box.', 'Who stays until the end of the story?', 'owl', 'Owl. She listens to the very last page.', 'puts books in the box.', 'k:owl-page owl-back']
 ];
 // Stay with it: is the job, the story or the song done, each asked Yes as often as No, each told by what the setup says is still to do,
@@ -80574,7 +80573,7 @@ const SW4_YESNO = [
   ['Owl\'s teacher says, your turn, and then Owl asks.', 'Does she ask before her turn?', 'No', 'No. Owl waits until it is her turn, and then she asks.', 'would mean Owl asks before her turn, but she waits for her turn.', 'k:owl-turn'],
   ['Frog picks up one block, and then the next.', 'Does he pick up all the blocks together?', 'No', 'No. Frog puts the blocks away one at a time.', 'would mean the blocks go away all together, but Frog goes one at a time.', 'k:frog-one'],
   ['Do all children listen in one way?', 'No', 'No. Children listen in different ways, and that is okay.', 'would mean there is one way to listen, but children listen in different ways.', 'k:listen-ways'],
-  ['Frog puts the last crayon in the box.', 'Are the crayons still on the rug?', 'No', 'No. Frog puts the last crayon in the box.', 'would mean the crayons stay on the rug, but Frog puts them in the box.', 'k:frog-last'],
+  ['Frog puts the last crayon in the box.', 'Are the crayons on the rug now?', 'No', 'No. Frog puts the last crayon in the box.', 'would mean the crayons stay on the rug, but Frog puts them in the box.', 'k:frog-last'],
 ];
 Object.assign(GENERATORS, {
   // Try again (pre-K 3): how Bear or Rabbit feels, by the face's sign the setup says.
@@ -81292,17 +81291,17 @@ const RULES3_WHICH = [
 // Each wrong picture's reason is true beside every question it stands in and never names the step that comes next by what it is for:
 // the coat comes first, the soap comes after the coat, and snack comes last (pass OB's fix round: the apple's reason, which comes after
 // you wash your hands, told a first wrong tap that the soap came next, and the soap's said it comes next where the next was snack).
-const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, which comes after your coat.', banana: 'is for snack, and snack comes last.' };
+const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, in the middle.', banana: 'is for snack, and snack comes last.' };
 const RULES3_NEXT = [
-  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. Now he comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. Now she comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. Now you come into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. Now his coat is on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. Now her coat is on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. Now your coat is on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. He just washed his hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. She just washed her hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']],
-  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. You just washed your hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine coat', 'routine soap', 'routine snack', 'rules coat']]];
+  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. Now he comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'rules coat']],
+  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. Now she comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'rules coat']],
+  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. Now you come into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'rules coat']],
+  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. Now his coat is on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. Now her coat is on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. Now your coat is on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. He just washed his hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack', 'rules coat']],
+  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. She just washed her hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack', 'rules coat']],
+  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. You just washed your hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack', 'rules coat']]];
 // After a reminder: what Gordon or Frankie can do, stop and fix it, beside going on as before, which the lines say is not safe, not
 // gentle or not our routine, four moments each (the lines' own two among them: Gordon running to the blocks, Frankie shouting for the
 // crayon). The answer is the longer button on half the rows of each child's question, so a later round, which avoids the last rounds'
@@ -81381,19 +81380,19 @@ const RULES4_FIX = [
 // reason is true beside every question it stands in and never names the step that comes next by what it is for (pass OB's fix round:
 // the door's reason, after you wash your hands, told a first wrong tap that the soap came next): the plate goes first, the soap comes
 // after the plate, and the door comes last.
-const RULES4_STEP = { plate: 'goes away first, after lunch.', soap: 'is for washing your hands, which comes after your plate.', door: 'comes last, when you line up to go outside.' };
+const RULES4_STEP = { plate: 'goes away first, after lunch.', soap: 'is for washing your hands, in the middle.', door: 'comes last, when you line up to go outside.' };
 // The order is told before it is asked about (pass QZ, the keyless read): after a plate is put away a child may go straight out to play, so only the telling
 // makes one picture right.
 const RULES4_NEXT = [
-  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. Now lunch is done.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate', 'rules wash', 'rules door', 'rules routine']],
-  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. Now lunch is done.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate', 'rules wash', 'rules door']],
-  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. Now lunch is done.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate', 'rules wash', 'rules door']],
-  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just put his plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules plate', 'rules wash', 'rules door', 'rules routine']],
-  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just put your plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules plate', 'rules wash', 'rules door']],
-  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just put our plates away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules plate', 'rules wash', 'rules door']],
-  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just washed his hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules plate', 'rules wash', 'rules door', 'rules routine']],
-  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just washed your hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules plate', 'rules wash', 'rules door']],
-  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just washed our hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules plate', 'rules wash', 'rules door']]];
+  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. Now it is after lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate', 'rules routine']],
+  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. Now it is after lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate']],
+  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. Now it is after lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate']],
+  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just put his plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules plate', 'rules wash', 'rules routine']],
+  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just put your plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules plate', 'rules wash']],
+  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just put our plates away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules plate', 'rules wash']],
+  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just washed his hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules plate', 'rules door', 'rules routine']],
+  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just washed your hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules plate', 'rules door']],
+  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just washed our hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules plate', 'rules door']]];
 // Who did it in the lines (pre-K 4): Bertie, who stopped, thought and reminded himself, or Faisal, who listened to a reminder and fixed
 // it, five rows each. The wrong child's reason says what that child did in the lines instead.
 // Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.

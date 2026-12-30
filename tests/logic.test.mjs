@@ -48133,6 +48133,13 @@ for (const cfg of [
 })(); }
 // END qwsx2
 
+// Kindergarten's Health is cited as grade 1's is (pass QX's final read; qxfin). In plain terms: a standard that asks a child to explain or describe is whole where
+// the lesson teaches it and its questions ask it, so no Health lesson of either grade calls one in part only because nobody hears the child explain or describe.
+// K.6A alone waits, since no question asks why we drink water every day (EARMARKS A310).
+{ await (async () => { const only = (t) => [...t.matchAll(/([\dK][\w.()]*) in part \([^;]*; this lesson teaches (?:both|the \w+), and leaves out the child's own (?:describing|explaining|describing and explaining), which a grown-up hears/g)].map((m) => m[1]);
+  const text = ['health-k', 'health-1'].flatMap((c) => L.getCourse(c).modules).map((m) => [].concat(m.sources).join(' ')).join(' '); const old = "K.12C in part (describe appropriate actions to take in response to bullying; this lesson teaches the actions, and leaves out the child's own describing, which a grown-up hears and the app cannot)";
+  ok('qxfin: Health calls no standard in part only because the child\'s explaining is not heard, but K.6A (the old K.12C planted)', only(text).join() === 'K.6A' && only(old).join() === 'K.12C' && ['K.7A', 'K.10B', 'K.12C', '1.8A'].every((c) => text.includes(`${c} (`)), only(text).join(', '));
+})(); }
 // The screen read of health-1, tech-1 and pass QX's lessons in older courses (pass QX, SCY2; qxsy2): pictures that said another thing than their words, each
 // old one planted. A mean picture went into a bin where the line says to show a grown-up; the boy who listens and looks away was the one talking; a thing
 // that could hurt somebody was a green shape a child took for a bag; the fish chart's folder stood beside a drawing from the zoo. And the drawings: six

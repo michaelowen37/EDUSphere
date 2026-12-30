@@ -2,7 +2,7 @@
 
 Generated 2026-12-30 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 2183 items; first pass only (accuracy, punctuation, audio tags): 0 (1110 modules with their lessons, stories and question banks, 128 long stories, 4 next long stories, 170 games and 637 Wonder questions). Colons today: 2273 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 2215 items; first pass only (accuracy, punctuation, audio tags): 0 (1110 modules with their lessons, stories and question banks, 128 long stories, 16 next long stories, 178 games and 661 Wonder questions). Colons today: 2273 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -1265,30 +1265,30 @@ Reviewed to the full standard so far: 285 of 2183 items; first pass only (accura
 | yes (MK, the refined standard read again through the lesson and accuracy, story and flow, and Wonder, game and picture checks and a second read: its moral closes on [slowly, warmly] alone; CS638 keeps the sun beyond the frame. Earlier: MH, The ball over the wall, written new when Mikey chose Write both now as Listen and Point's next long story, opened at the course's second celebration: read whole by the story, story flow, picture and accuracy briefs with second reads (The letter A, like apple; by their shapes; holding her hand; the grass below, not long grass; one big red playground ball across both Listen and Point stories)) | PK3 | Listen and point | The ball over the wall (CS637) | 0 |
 | yes (ML, new: The shadow on the tent, First Steps' next long story (L9), opened at mastery. Mike, Frederick and Chloe sleep out in Mike's backyard with Georgette inside the tent; the tent's door is a triangle, a flashlight rolls and then stands on its flat end like a cylinder, an owl's hoot is a pattern said out loud, a giant shadow with two long shapes like ears is too big to be a rabbit, so it is a tiny snail right beside the lantern (a shadow, like a picture, can fool you, so think about real life), and three stars joined in order make a triangle. 446 words in eleven paragraphs, six pictures (CS643 to CS648), audio tags, no age in the words, and a battery lantern.) | PK4 | First steps | The shadow on the tent (CS643) | 0 |
 | yes (MM, new: The paper-cup telephone, the course's next long story (L9), opened at mastery. Frederick's dad's string telephone, three animal sounds in a row, E and F drawn on a back and told apart by counting the lines across, and a whispered clue heard as bat and set right by its first sound, mat; Chloe sets her cup down before she runs; read through the story, flow, picture and accuracy checks and a second read.) | PK4 | First sounds and letters | The paper-cup telephone (CS655) | 0 |
-| no | K | Looking at the world | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Me and my community | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Looking at the world | The boot with a garden in it (CS913) | 0 |
+|  | K | Me and my community | The sign that said no (CS919) | 0 |
 | no | K | Stories from long ago | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Taking care of me | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Counting | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Letters | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Counting | One stair too many (CS901) | 0 |
+|  | K | Letters | The mouse who ate the first letters (CS907) | 0 |
 | no | K | Stories and True Books | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Say It, Draw It, Write It | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Tell, show, step and repeat | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | I can listen, I can say | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Me and my mind | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Me and my mind | The word Frederick lost (CS937) | 0 |
 | no | K | I wonder | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Needs, wants, work and saving | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Needs, wants, work and saving | The marble that went down the street (CS931) | 0 |
 | no | K | On the farm | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Money and me | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Looking and listening | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Numbers to 120 | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Looking and listening | The song with holes in it (CS925) | 0 |
+|  | 1 | Numbers to 120 | The tree with orange leaves (CS943) | 0 |
 | no | 1 | Adding and subtracting to 20 | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Shapes, measuring and graphs | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Reading words and sentences | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | Shapes, measuring and graphs | The clubhouse with one step (CS955) | 0 |
+|  | 1 | Reading words and sentences | The dog who liked the slow parts (CS949) | 0 |
 | no | 1 | Stories and Books | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | How things move, change and grow | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | How things move, change and grow | The wall that peeped (CS967) | 0 |
 | no | 1 | Our community | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Stories of Texas and America | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | Stories of Texas and America | The name nobody knew (CS961) | 0 |
 | no | 1 | Beat, high, low, loud, soft | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 1 | My body, my feelings, my choices | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 1 | Loops, searches and pages | none yet (program item L9 in docs/EARMARKS.md) | |
@@ -1400,7 +1400,7 @@ Reviewed to the full standard so far: 285 of 2183 items; first pass only (accura
 | Reviewed | Game | Kind | Course |
 |---|---|---|---|
 | yes (MJ, the refined standard read again through the accuracy, lesson, story and flow, and Wonder, game and picture checks and a second read: raised, a string with two bows when done, and A kite! said after the last number. Earlier: MA, now pre-K 3's game (four dots, as Three Dots teaches; the nine-dot house went to grade 1): each dot says its number as it joins, a tap on or near a dot reaches it (the gold dot first), a wrong dot wobbles with a clay ring, new instructions; read by the game brief twice and by the screen and code briefs) | Kite (`dots-kite`) | dots | very-first-steps-pk3 |
-|  | Pairs (`pairs-shapes`) | pairs | letters-k |
+|  | Pairs (`pairs-shapes`) | pairs | psychology-k |
 |  | Big and Small (`sort-size`) | sort | civics-k |
 |  | Catch the Circles (`catch-circles`) | catch | science-k |
 |  | Maze (`maze-small`) | maze | counting-k |
@@ -1429,7 +1429,7 @@ Reviewed to the full standard so far: 285 of 2183 items; first pass only (accura
 |  | Story Place Puzzle (`jigsaw-stories-k`) | jigsaw | stories-k |
 |  | Star (`dots-star`) | dots |  |
 |  | Frog Jumps: Sums (`jump-sums`) | jump | adding-1 |
-|  | Big Puzzle (`jigsaw-9`) | jigsaw | reading-1 |
+|  | Big Puzzle (`jigsaw-9`) | jigsaw | shapes-1 |
 |  | Many Pairs (`pairs-many`) | pairs | numbers-1 |
 |  | Step on the even numbers (`path-even`) | path | math-4 |
 |  | Catch the multiples of 3 (`catch-multiples-3`) | catch | multiplication-3 |
@@ -1569,6 +1569,14 @@ Reviewed to the full standard so far: 285 of 2183 items; first pass only (accura
 |  | Build a sentence: because, when, if (`build-writing-5`) | build | writing-5 |
 |  | Fix it: tricky words (`fix-writing-9`) | fix | writing-9 |
 |  | Fix it: find the mistake (`fix-writing-7`) | fix | writing-7 |
+|  | One Cup Each (`set-cups`) | set | very-first-steps-pk3 |
+|  | First This, Then That (`steps-party`) | steps | listen-and-point-pk3 |
+|  | Drum It Back (`drum-first-steps`) | drum | first-steps-pk |
+|  | The Rhyme Train (`hitch-first-sounds`) | hitch | first-sounds-pk |
+|  | Keep the Band Together (`drum-music-1`) | drum | music-1 |
+|  | Change One Letter (`swap-letters-k`) | swap | letters-k |
+|  | The Flower Stall (`stall-numbers-1`) | stall | numbers-1 |
+|  | Word Ladder (`swap-reading-1`) | swap | reading-1 |
 
 ## 4. Wonder questions
 
@@ -2183,6 +2191,30 @@ Reviewed to the full standard so far: 285 of 2183 items; first pass only (accura
 |  | `w-early-when-the-night-was-dark` | Electric lights made the night bright. Was anything good about the dark? |
 |  | `w-early-what-was-here-before` | Long ago, no house stood where your home is now. What do you think was there? |
 |  | `w-early-does-the-world-need-mosquitoes` | A mosquito bite itches, and nobody likes it. Do you think the world needs mosquitoes? |
+|  | `w-early-not-this-week` | You want a toy at the store. Your grown-up says, we cannot buy it this week. Can it still be a good trip? |
+|  | `w-early-two-homes` | You sleep at Mom's home some nights, and at Dad's home on other nights. Which one is home? |
+|  | `w-early-laugh-on-a-sad-day` | Your little fish died, and you feel sad. Then a friend tells a joke, and you laugh. Is it okay to laugh on a sad day? |
+|  | `w-early-old-dog` | Your old dog cannot run with you anymore. What can the two of you still do? |
+|  | `w-early-new-dark-sounds` | Your family moved. Your bed is the same, but the dark sounds different. What could make it feel like home? |
+|  | `w-early-loose-tooth` | Your tooth is loose. You want it to come out, and you want it to stay. Can you want both? |
+|  | `w-early-only-two-came` | You set out four cups for four friends, and only two friends came. Is it still a party? |
+|  | `w-early-the-mended-bowl` | Your clay bowl cracked, and you glued it. Now a line shows where it broke. Is it still a good bowl? |
+|  | `w-early-when-the-lights-went-out` | The lights go out on your whole street, and nothing will turn on. What still works? |
+|  | `w-early-forgot-and-played` | Someone in your family has been sick for a long time. Today you forgot about it and played. Is that okay? |
+|  | `w-early-the-book-or-me` | Last month this book was too hard. Today it is easy. Which one changed, the book or you? |
+|  | `w-early-good-news-sad-news` | Rain is coming on Saturday. One friend is glad for her garden. One friend is sad about his picnic. What could you say to each? |
+|  | `w-early-a-song-that-stays-high` | A song goes low, and then it goes high again. Would you like a song that stays high the whole time? |
+|  | `w-early-the-bare-tree` | The tree outside has no leaves, and it looks as if nothing is happening. Is anything happening? |
+|  | `w-early-five-good-one-bad` | Five good things happened today, and one bad thing. Does the bad one take a good one away? |
+|  | `w-early-a-voice-from-far-away` | Someone you love is far away for work, and calls you every night. What can a voice bring you that a picture cannot? |
+|  | `w-early-two-words-for-everything` | You speak one language at home and another at school. How does it feel to have two words for everything? |
+|  | `w-early-i-do-mine-alone` | A grown-up helps your little brother with his shoes every day, and you do yours alone. How does that feel? |
+|  | `w-early-say-it-one-more-time` | Your friend wears hearing aids, and asks you to say it one more time. How might your friend feel? |
+|  | `w-early-proud-all-by-myself` | You are proud of what you made, and nobody asked about it. Can you be proud all by yourself? |
+|  | `w-early-all-right-and-easy` | You got every answer right, and it was very easy. Did you learn anything? |
+|  | `w-early-a-game-with-a-jump` | You made up a game with a jump in it, and your friend uses a wheelchair. What could you change? |
+|  | `w-early-the-steps-were-wrong` | You did every step just as it said, and it did not work. Could the steps be wrong? |
+|  | `w-early-the-sorry-card` | You wrote sorry on a card, and your friend is still mad. Did the card not work? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |
 |  | `w-growing-blamed-the-wrong-friend` | You blamed a friend for something, and then found out they did not do it. What now? |
 |  | `w-growing-one-small-lie` | You told a small lie to stay out of trouble, and now you have to keep remembering it. Was it worth it? |

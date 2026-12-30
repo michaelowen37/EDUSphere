@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-30 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 43885 clips, 4,904,165 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 669 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-30 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 44104 clips, 4,949,675 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 681 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39326 | 3,888,112 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39545 | 3,933,622 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -30,8 +30,8 @@ Mikey, opening pass MW: "I'm not reviewing any more audio for now since it's kin
 
 - **Descriptions.** Every row's description column says in plain words what the clip should sound like: the voice for its age, the way a say-it-together saying is said, the voice a lesson shows, the sounds in it, the words to stress. It is for whoever makes the clip and for the listening in the app; Eleven is sent the text column of every row, and a sound effect's text is the prompt that describes the sound, while its description says what to listen for and is never sent.
 - **Emphasis.** Eleven v4 reads capitals as emphasis (ElevenLabs' best practices: "Capitalization increases emphasis"). A lesson line asks for it where the app's own voice draws a word out inside a longer sentence (each word of a list that starts or ends alike: "DOG, LOG and FOG all end with "/ɑɡ/"."), on the say-it-together game's word in the sentence that names it ("Our word is RED."), and on a word a lesson says strong ("I want the RED circle, not the blue one."); a letter named as a letter is its capital, which Eleven is expected to say by its name (undocumented, so each such clip is heard before use), and the letter A, which a voice can read as the word a, is its name in the phonetic alphabet, "/eɪ/", wherever it is not the article; a story names its letters in its description. 194 lesson clips ask for a stressed word, a line's stress list among them (since round one, the words that change in the pass's four lessons: two DOGS, KICKED). The screen never shows the capitals of a list word, the say-along's word, a stressed word or a letter; a word said strong is in capitals on the screen too, as the lesson writes it.
-- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 580 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
-- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 580 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
+- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 581 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
+- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 581 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
 - **The app's own sounds.** Each sound the app makes itself today has a row of its own, below: what Eleven is asked for, and what to listen for when picking a take.
 
 ## The app's own sounds
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 39579 | 3,919,812 |
+| Pre-K to grade 2 | 39798 | 3,965,322 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -104,12 +104,12 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 1110 |
 | story | 7819 |
-| lesson line | 33245 |
+| lesson line | 33263 |
 | long story title | 128 |
 | long story | 1146 |
-| next long story title | 4 |
-| next long story | 41 |
-| game welcome | 353 |
+| next long story title | 16 |
+| next long story | 195 |
+| game welcome | 388 |
 | game welcome (keyboard) | 8 |
 | speech sound | 29 |
 | sound effect | 2 |
@@ -533,7 +533,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S3769-2: Grandpa sat down beside him. [kindly] Draw the line first, he said, straight down, then go back to the top. Bastian drew the line and went back to the top dot.
 - S3769-3: Now a bump, said Grandpa, out to the right and back in to the line. Bastian swung out and came back, a small bump on top, then a bigger one below.
 - S3769-4: [pleased] There was his B, bumps on the right. D is one big bump, said Grandpa, P is one bump, and R is P with a leg. Bastian drew all four in a row.
-- S3769-5: Which side do the bumps go on, asked Grandpa. The right, said Bastian, the same side as my right hand.
+- S3769-5: Which side do the bumps go on? asked Grandpa. The right, said Bastian, the same side as my right hand.
 - S3769-6: The name tag got a new B, bumps out front. [proud] Bastian wore it to school, and nobody saw a mirror.
 - S3769-7: [slowly, warmly] A line down first, then the bumps on the right. D has one big bump, P has one, B has two, and R is P with a leg.
 
@@ -6677,8 +6677,8 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 ### The boat on the library wall (S2891, what-a-picture-says)
 
 - S2891-1: [footsteps in a quiet hall] The class walked to the library to see the big picture on the wall. It showed a boat on a wide blue river, with a red sun going down.
-- S2891-2: [curious] What does it show, asked Miss Lopez. A boat, said Omar, and Ana added the river, and Kofi added the red sun. All of them were right.
-- S2891-3: How does it make you feel, she asked next. [calm] Omar said calm, because the water was so smooth and still. [softly] Ana said sad, because the boat was alone out there. Both of you are right, said Miss Lopez, and a picture can be two things at once.
+- S2891-2: [curious] What does it show? asked Miss Lopez. A boat, said Omar, and Ana added the river, and Kofi added the red sun. All of them were right.
+- S2891-3: How does it make you feel? she asked next. [calm] Omar said calm, because the water was so smooth and still. [softly] Ana said sad, because the boat was alone out there. Both of you are right, said Miss Lopez, and a picture can be two things at once.
 - S2891-4: [wonder] On the walk back, Kofi began to see art all around him. On a cup in the coffee shop window. On a street sign with a painted bird. On a quilt hung over a fence.
 - S2891-5: [warmly] People make art to show what they love, Miss Lopez said, and to make plain things beautiful. A cup does not need a bird on it. Someone wanted one there.
 - S2891-6: [slowly, warmly] A picture has two questions for you. What does it show? How does it make me feel?
@@ -6752,11 +6752,11 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The blue shirt reason (S3056, because-k)
 
-- S3056-1: Omar wanted to go outside, and he said so at circle time. Why should we go out, asked Miss Ruth. [proud, a little silly] Because my shirt is blue, said Omar.
+- S3056-1: Omar wanted to go outside, and he said so at circle time. Why should we go out? asked Miss Ruth. [proud, a little silly] Because my shirt is blue, said Omar.
 - S3056-2: [a class laughing] Everyone laughed, and Omar laughed too, because his shirt really was blue. But that was not a reason, since it was not about going outside at all.
 - S3056-3: Try again, said Miss Ruth. Omar thought. [brightly] Because the sun is out, he said, and we can run. That is a reason, she said. It is about going outside, and it is true.
 - S3056-4: [gently] Then Lila said we should all go out because she wanted to. Miss Ruth smiled and said that this was only a wish. It did not tell the others why they should go too. A reason has to be about the thing.
-- S3056-5: Omar had one more reason, and he said it would not rain. [curious] How do you know, asked Miss Ruth. Omar did not know, so the whole class walked to the window and looked out at the day. [delighted] The sky was clear and blue, like a shirt.
+- S3056-5: Omar had one more reason, and he said it would not rain. [curious] How do you know? asked Miss Ruth. Omar did not know, so the whole class walked to the window and looked out at the day. [delighted] The sky was clear and blue, like a shirt.
 - S3056-6: [slowly, warmly] A reason has to be about the thing, and it has to be true. When you do not know, go and look.
 
 ### A fish or a rabbit? (S3062, my-turn-your-turn)

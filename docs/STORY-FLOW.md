@@ -1,6 +1,6 @@
 # Story flow audit
 
-Generated 2026-12-30. 136 of 1242 stories have at least one paragraph that reads robotic (choppy: three or more sentences in a row of six words or fewer; monotone: four or more sentences in a row within three words of one length; then, then: two sentences in a row starting with Then). A story's closing moral, a short refrain by design, is exempt from the choppy rule, and single-word sentences (a sound, a shout, a beat) do not count toward it. Pre-K 3 to grade 2 are held at zero by a rule test. Grades 3 and up were read by hand on 2026-09-28 (pass FQ): the flags that remain there are deliberate short sentences, lists, dialogue or step sequences, kept on purpose, so a flag from grade 3 up is a prompt to read, not an order to rewrite.
+Generated 2026-12-30. 137 of 1254 stories have at least one paragraph that reads robotic (choppy: three or more sentences in a row of six words or fewer; monotone: four or more sentences in a row within three words of one length; then, then: two sentences in a row starting with Then). A story's closing moral, a short refrain by design, is exempt from the choppy rule, and single-word sentences (a sound, a shout, a beat) do not count toward it. Pre-K 3 to grade 2 are held at zero by a rule test. Grades 3 and up were read by hand on 2026-09-28 (pass FQ): the flags that remain there are deliberate short sentences, lists, dialogue or step sequences, kept on purpose, so a flag from grade 3 up is a prompt to read, not an order to rewrite.
 
 ## By grade
 
@@ -8,8 +8,8 @@ Generated 2026-12-30. 136 of 1242 stories have at least one paragraph that reads
 |---|---|---|---|
 | PK3 | 114 | 0 | 0 |
 | PK4 | 141 | 0 | 0 |
-| K | 205 | 0 | 0 |
-| 1 | 217 | 0 | 0 |
+| K | 212 | 1 | 1 |
+| 1 | 222 | 0 | 0 |
 | 2 | 23 | 0 | 0 |
 | 3 | 79 | 27 | 34 |
 | 4 | 46 | 21 | 32 |
@@ -26,6 +26,7 @@ Generated 2026-12-30. 136 of 1242 stories have at least one paragraph that reads
 
 | Grade | Kind | Story | Paragraph | Why | Sentence lengths |
 |---|---|---|---|---|---|
+| K | next long | econ-k | 4 of 12 | choppy | 9, 6, 4, 3 |
 | 3 | long | art-3 | 3 of 8 | choppy | 6, 14, 3, 2, 3, 13, 3, 3 |
 | 3 | story | building-fractions | 2 of 6 | choppy | 5, 3, 2, 8, 17 |
 | 3 | story | character-and-setting | 2 of 6 | monotone | 7, 5, 7, 6, 11 |

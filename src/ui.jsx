@@ -19311,7 +19311,13 @@ function SvgChip({ text, x, y, tone = null }) {
 }
 const chipIsShape = (text) => /^shape:/.test(text);
 // Catch: chips fall one after another; slide the basket under the ones that fit the rule and let the others fall past.
-// A right catch is a point and a wrong one costs a point, so the basket cannot just sit under everything.
+// A right catch is a point and, from grade 3 up, a wrong one costs a point, so the basket cannot just sit under everything. A young
+// game takes nothing away for a miss (pass QZ, the game brief: nothing punishes a miss; Catch the Circles, Catch the Hexagons and
+// Catch the Compound Words had taken a point each time): the basket tips the wrong one out, with the red-brown dashed edge that says
+// wrong in every game, and catches nothing until it stands up again, about 700 milliseconds (CATCH_TIP frames), as long as that edge shows elsewhere. What a young child's
+// best counts is the longest run of right catches with nothing else in between (a basket that takes everything runs about four of
+// the ten), so looking first is what the best rewards, and every point is kept.
+const CATCH_TIP = 42;
 function CatchGame({ game, round, onScore = null, demo = false }) {
   const deck = ruleDeck(game.rule); const boxRef = useRef(null); const st = useRef(null);
   const [items, setItems] = useState([]); const [score, setScore] = useState(0); const [done, setDone] = useState(null); const [shake, setShake] = useState(false);
@@ -19319,7 +19325,7 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
   useEffect(() => {
     const rnd = lcg(round * 7919 + 17);
     const half = TOTAL / 2; const pickN = (list, n) => Array.from({ length: n }, (_, k) => shuffle(rnd, list)[k % list.length]);
-    const s = { basket: 50, queue: shuffle(rnd, [...pickN(deck.a.items, half), ...pickN(deck.b.items, half)]), live: [], spawnAt: 0, t: 0, n: 0, score: 0, caught: 0 };
+    const s = { basket: 50, queue: shuffle(rnd, [...pickN(deck.a.items, half), ...pickN(deck.b.items, half)]), live: [], out: null, tipUntil: 0, spawnAt: 0, t: 0, n: 0, score: 0, caught: 0, run: 0, bestRun: 0 };
     st.current = s; setItems([]); setScore(0); setDone(null);
     let raf; let last = null;
     const tick = (now) => {
@@ -19329,12 +19335,15 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
       for (const it of s.live) it.y += (0.26 + gone * 0.012) * dt;
       const keep = [];
       for (const it of s.live) {
-        if (it.y >= 84 && it.y <= 93 && Math.abs(it.x - s.basket) < 14) { if (it.yes) { s.score += 1; s.caught += 1; } else { s.score = Math.max(0, s.score - 1); setShake(true); setTimeout(() => setShake(false), 350); } continue; }
+        // Young: the wrong one hops out to the side with more room, and the basket is tipped that way until tipUntil.
+        if (game.young && s.t < s.tipUntil) { if (it.y <= 106) keep.push(it); continue; }
+        if (game.young && !it.yes && it.y >= 84 && it.y <= 93 && Math.abs(it.x - s.basket) < 14) { s.run = 0; s.tipUntil = s.t + CATCH_TIP; s.out = { text: it.text, x: s.basket, way: s.basket < 50 ? 1 : -1 }; continue; }
+        if (it.y >= 84 && it.y <= 93 && Math.abs(it.x - s.basket) < 14) { if (it.yes) { s.score += 1; s.caught += 1; s.run += 1; s.bestRun = Math.max(s.bestRun, s.run); } else { s.score = Math.max(0, s.score - 1); setShake(true); setTimeout(() => setShake(false), 350); } continue; }
         if (it.y > 106) continue;
         keep.push(it);
       }
       s.live = keep; setItems(keep.map((it) => ({ ...it }))); setScore(s.score);
-      if (!s.queue.length && !s.live.length) { setDone({ caught: s.caught, of: half, score: s.score }); if (onScore && s.score > 0) onScore(s.score, 'high'); return; }
+      if (!s.queue.length && !s.live.length) { setDone({ caught: s.caught, of: half, score: s.score, run: s.bestRun }); const best = game.young ? s.bestRun : s.score; if (onScore && best > 0) onScore(best, 'high'); return; }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -19342,10 +19351,12 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
   }, [round]);
   const move = (e) => { if (!st.current) return; const [x] = boxPoint(boxRef.current, e); st.current.basket = Math.max(14, Math.min(86, x)); };
   const basket = st.current ? st.current.basket : 50;
+  // How far the tipping has gone, from just over 0 to 1, while a wrong one is on its way out; null at any other time.
+  const out = st.current && st.current.out; const tip = out && st.current.t < st.current.tipUntil ? Math.max(0.01, 1 - (st.current.tipUntil - st.current.t) / CATCH_TIP) : null;
   if (done) return (
     <div className="edu-game-box" style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 16, textAlign: 'center' }}>
       <p style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 700 }}>{done.score} {done.score === 1 ? 'point' : 'points'}</p>
-      <p style={{ margin: '0 0 10px', color: paperMuted() }}>{done.caught} of {done.of} caught</p>
+      <p style={{ margin: '0 0 10px', color: paperMuted() }}>{done.caught} of {done.of} caught{game.young ? `, ${done.run} in a row` : ''}</p>
       <p style={{ margin: 0, color: paperMuted() }}>Tap the round arrow to go again.</p>
     </div>
   );
@@ -19355,7 +19366,8 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
         <text x="4" y="7" fontSize="4" fontWeight="700" fontFamily={FONT} fill={B.muted}>{score}</text>
         <text x="96" y="7" fontSize="3.4" fontFamily={FONT} fill={B.muted} textAnchor="end">{deck.a.label}</text>
         {items.map((it) => <g key={it.id} data-demo-follow={demo && it.yes ? '' : undefined}><SvgChip text={it.text} x={it.x} y={it.y} /></g>)}
-        <g className={shake ? 'edu-wobble' : undefined} data-demo-axis={demo ? 'x' : undefined}><path d={`M${basket - 14} 88 L${basket - 11} 97 L${basket + 11} 97 L${basket + 14} 88`} fill={B.gold} stroke="#2E2E2E" strokeWidth="1" strokeLinejoin="round" /><rect x={basket - 15} y="86.5" width="30" height="3" rx="1.5" fill={B.green} /></g>
+        {tip && <g data-catch-out=""><SvgChip text={out.text} x={Math.max(8, Math.min(92, out.x + out.way * (10 + tip * 18)))} y={84 - Math.sin(tip * Math.PI) * 12 + tip * 8} /></g>}
+        <g className={shake ? 'edu-wobble' : undefined} data-demo-axis={demo ? 'x' : undefined} data-catch-tip={tip ? '' : undefined} transform={tip ? `rotate(${out.way * 16} ${basket} 92)` : undefined}><path d={`M${basket - 14} 88 L${basket - 11} 97 L${basket + 11} 97 L${basket + 14} 88`} fill={B.gold} stroke={tip ? B.clay : '#2E2E2E'} strokeWidth={tip ? 1.8 : 1} strokeDasharray={tip ? '3 2' : undefined} strokeLinejoin="round" /><rect x={basket - 15} y="86.5" width="30" height="3" rx="1.5" fill={B.green} /></g>
       </svg>
     </div>
   );
@@ -22080,13 +22092,13 @@ function gameInstructionsAll(game) {
   if (game.rule && ruleDeck(game.rule)) {
     const { a, b } = ruleDeck(game.rule); const low = (t) => t.charAt(0).toLowerCase() + t.slice(1);
     if (game.kind === 'ship') return `Tap where you want the ship to go: it glides there and fires straight up. Hit the ${low(a.label)} before they get past. You have ${['no', 'one', 'two', 'three', 'four', 'five'][SHIP_SHIELDS]} ships, shown at the top. You lose one when one of the ${low(a.label)} gets past, or when you hit something that is not one of the ${low(a.label)}. Everything falls a little faster as you go, until your last ship is gone. Every five hits starts a new wave, every ten hits brings back a ship you lost, and your score is how many you hit. On a keyboard, the arrow keys move the ship and the space bar fires.`;
-    if (game.kind === 'catch') return `Slide the basket to catch the ${low(a.label)} and let the ${low(b.label)} fall past. A right catch is a point; a wrong one costs a point.`;
+    if (game.kind === 'catch') return `Slide the basket to catch the ${low(a.label)} and let the ${low(b.label)} fall past. A right catch is a point${game.young ? '. If something else falls in, the basket tips it out, and you keep every point.' : '; a wrong one costs a point.'}`;
     if (game.kind === 'path' && game.young) return `Tap the ${low(a.label)} one at a time to walk the dot from the top corner to the star, or drag it there. A wrong step gets a red-brown edge and the dot stays put.`;
     if (game.kind === 'path') return `Drag the dot from the top corner to the star, stepping only on ${low(a.label)}. A wrong step gets a red-brown edge and the dot stays put.`;
     if (game.kind === 'buckets') return `Drag each chip into its bucket: ${a.label} on the left, ${b.label} on the right. A chip in the wrong bucket bounces back.`;
   }
   if (game.kind === 'sort') return game.by === 'size' ? 'Drag each big shape to the box with the big circle and each small shape to the box with the little circle. When they are all sorted, you win!' : 'Drag each red shape to the red box and each blue shape to the blue box. When each one is sorted, you win!';
-  return { sprint: 'Sixty seconds. Questions from your own lessons come one after another; tap the answer and the next one appears. A right answer is a point, a wrong one takes a point away, and three right in a row starts a streak. Beat your best.', order: 'The steps are shuffled. Tap them in the order they happen, first to last. Tap a numbered step to take back its number and the ones after it. When every step has a number, a right order moves on and the steps from the first mistake on come loose to try again. On a timeline, the dates appear once the set is in order, and the clock waits while you read them. Three sets, and the clock counts up, so race yourself.', dots: 'Tap the dots in order, 1, 2, 3, and a picture appears. Count along as each dot says its number. The gold dot is the next one, and a wrong dot gets a red-brown ring.', pairs: 'Tap two cards. If the pictures match, they stay up. If not, they turn back over. Find every pair.', maze: 'Drag the dot to the star without crossing a wall.', jigsaw: 'Drag each piece to where it belongs until the picture is whole.', pong: 'Slide the paddle to hit the ball back. Miss, and the ball resets. See how many hits you can keep going.' }[game.kind] || 'Tap to play.';
+  return { sprint: 'Sixty seconds. Questions from your own lessons come one after another; tap the answer and the next one appears. A right answer is a point, a wrong one takes a point away, and three right in a row starts a streak. Beat your best.', order: 'The steps are shuffled. Tap them in the order they happen, first to last. Tap a numbered step to take back its number and the ones after it. When every step has a number, a right order moves on and the steps from the first mistake on come loose to try again. On a timeline, the dates appear once the set is in order, and the clock waits while you read them. Three sets, and the clock counts up, so race yourself.', dots: 'Tap the dots in order, 1, 2, 3, and a picture appears. Count along as each dot says its number. The gold dot is the next one, and a wrong dot gets a red-brown ring.', pairs: `Tap two cards. If the pictures match, they stay up. If not, they turn back over. ${game.aloud ? 'Say what each picture is, out loud, because saying it helps you remember it. ' : ''}Find every pair.`, maze: 'Drag the dot to the star without crossing a wall.', jigsaw: 'Drag each piece to where it belongs until the picture is whole.', pong: 'Slide the paddle to hit the ball back. Miss, and the ball resets. See how many hits you can keep going.' }[game.kind] || 'Tap to play.';
 }
 // The foot of an opened fold (pass IT, Mikey): a centered Collapse link, so a long open list can be closed from the bottom.
 // Closing brings the fold's own title back into view, so the student is not left somewhere unfamiliar.
@@ -22782,6 +22794,7 @@ function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
   if (game.kind === 'path' && game.young) return null;
   if (game.kind === 'spot' && game.spot === 'letters') return null;   // Find the Letter keeps no score (pass MM)
+  if (game.kind === 'catch' && game.young) return `${kept.best} in a row`;   // a young catch keeps its longest run (CatchGame)
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
   if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;

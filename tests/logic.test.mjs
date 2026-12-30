@@ -19343,14 +19343,18 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   // pre-K course the first questions met are the course's own, the eight among them in their file order, a failure question and a
   // feelings question by turns; in a course none of them names (kindergarten's Counting, kept here as the plant) none of the eight is
   // among the first eight, which is what this check fails on when a question's courseIds are emptied or name one course alone.
+  // Since pass QZ a pre-K course may own one more question of one theme than of the other (When someone looks at your picture moved to
+  // feelings, and pre-K 3 has twelve of those and eleven of failure): the two themes come by turns for as long as both have one left,
+  // and the odd one waits its theme's next turn, so the three blocks here count the turns that pair up (pairedTurns).
+  const pairedTurns = (ids) => { const of = (t) => ids.filter((id) => L.WONDER.find((w) => w.id === id).theme === t).length; return 2 * Math.min(of('failure'), of('feelings')); };
   { const OA = ['w-early-stopped-for-today', 'w-early-mad-at-my-shoe', 'w-early-could-do-it-yesterday', 'w-early-friend-can-already', 'w-early-needed-a-little-help', 'w-early-job-feels-too-big', 'w-early-looked-easy', 'w-early-friend-said-no-thank-you'];
     const dealt = (courseId, n) => { const mods = L.getCourse(courseId).modules.slice(0, L.WONDER_EVERY).map((m) => m.id); const log = []; const met = []; let tick = 0;
       const when = () => `2026-09-01T10:${String(Math.floor(tick / 60)).padStart(2, '0')}:${String(tick++ % 60).padStart(2, '0')}.000Z`;
       for (let k = 0; k < n; k++) { for (const id of mods) log.push(failed(id, when())); const w = L.nextWonder(log, courseId, allApproved, true); if (!w) break; met.push(w); log.push(L.makeWonderEvent(w.id, mods[0], when(), 20, 1)); }
       return met; };
     const own = (courseId) => L.WONDER.filter((w) => w.stage === 'early' && Array.isArray(w.simple) && w.courseIds.includes(courseId) && ['failure', 'feelings'].includes(w.theme)).map((w) => w.id);
-    const firstOwn = (courseId) => { const mine = own(courseId); const met = dealt(courseId, mine.length); const ids = met.map((w) => w.id);
-      return mine.length >= OA.length && OA.every((id) => mine.includes(id)) && ids.length === mine.length && ids.every((id) => mine.includes(id)) && new Set(ids).size === ids.length
+    const firstOwn = (courseId) => { const mine = own(courseId); const met = dealt(courseId, pairedTurns(mine)); const ids = met.map((w) => w.id);
+      return mine.length >= OA.length && OA.every((id) => mine.includes(id)) && ids.length === pairedTurns(mine) && ids.every((id) => mine.includes(id)) && new Set(ids).size === ids.length
         && ids.filter((id) => OA.includes(id)).join() === OA.join() && met.every((w, i) => i === 0 || w.theme !== met[i - 1].theme); };
     const elsewhere = dealt('counting-k', OA.length).map((w) => w.id);
     ok('in each pre-K course a child who has had a hard round meets the course\'s own failure and feelings questions first, pass OA\'s eight among them in their file order and the two themes by turns (EARMARKS A151; in a course none of them names, planted, none of the eight is among the first eight)',
@@ -19377,8 +19381,8 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
       return out; };
     const own = (courseId) => L.WONDER.filter((w) => w.stage === 'early' && Array.isArray(w.simple) && w.courseIds.includes(courseId) && ['failure', 'feelings'].includes(w.theme)).map((w) => w.id);
     // After hard rounds: every one of the first met is the course's own, pass OA's eight and then the six in order, themes by turns.
-    const hardFirst = (courseId) => { const mine = own(courseId); const first = met(courseId, mine.length, failed); const ids = first.map((w) => w.id); const both = [...OA, ...OB_HARD];
-      return ids.length === mine.length && ids.every((id) => mine.includes(id)) && ids.filter((id) => both.includes(id)).join() === both.join() && first.every((w, i) => i === 0 || w.theme !== first[i - 1].theme); };
+    const hardFirst = (courseId) => { const mine = own(courseId); const first = met(courseId, pairedTurns(mine), failed); const ids = first.map((w) => w.id); const both = [...OA, ...OB_HARD];
+      return ids.length === pairedTurns(mine) && ids.every((id) => mine.includes(id)) && ids.filter((id) => both.includes(id)).join() === both.join() && first.every((w, i) => i === 0 || w.theme !== first[i - 1].theme); };
     // For a child who passes: the first three getting-through questions met are the three, in order.
     const throughFirst = (courseId) => met(courseId, 16, pass).filter((w) => w.theme === 'ups-and-downs').slice(0, 3).map((w) => w.id).join() === OB_THROUGH.join();
     const find = (id) => L.WONDER.find((w) => w.id === id) || { courseIds: [], theme: '' };
@@ -19412,9 +19416,9 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
       for (let k = 0; k < n; k++) { for (const id of mods) log.push(failed(id, when())); const w = L.nextWonder(log, courseId, allApproved, true); if (!w) break; out.push(w); log.push(L.makeWonderEvent(w.id, mods[0], when(), 20, 1)); }
       return out; };
     const own = (courseId) => L.WONDER.filter((w) => w.stage === 'early' && Array.isArray(w.simple) && w.courseIds.includes(courseId) && ['failure', 'feelings'].includes(w.theme)).map((w) => w.id);
-    const hardFirst = (courseId) => { const mine = own(courseId); const first = met(courseId, mine.length); const ids = first.map((w) => w.id); const all = [...OA, ...OB_HARD, ...OC];
-      return ids.length === mine.length && ids.every((id) => mine.includes(id)) && ids.filter((id) => all.includes(id)).join() === all.join() && first.every((w, i) => i === 0 || w.theme !== first[i - 1].theme); };
     const find = (id) => L.WONDER.find((w) => w.id === id) || { courseIds: [], theme: '' };
+    const hardFirst = (courseId) => { const mine = own(courseId); const first = met(courseId, pairedTurns(mine)); const ids = first.map((w) => w.id); const all = [...OA, ...OB_HARD, ...OC];
+      return ids.length === pairedTurns(mine) && ids.every((id) => mine.includes(id)) && ids.filter((id) => all.includes(id)).join() === all.join() && all.every((id, i) => i === 0 || find(id).theme !== find(all[i - 1]).theme) && first.every((w, i) => i === 0 || w.theme !== first[i - 1].theme); };
     const now = PREK.every(hardFirst);
     const planted = (id, change, check) => { const w = find(id); const keep = { courseIds: w.courseIds, theme: w.theme }; try { change(w); return check(); } finally { w.courseIds = keep.courseIds; w.theme = keep.theme; } };
     const noCourse = planted(OC[0], (w) => { w.courseIds = []; }, () => PREK.some(hardFirst));
@@ -19422,11 +19426,49 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const relabeled = planted(OC[1], (w) => { w.theme = 'failure'; }, () => PREK.some(hardFirst));
     const elsewhere = met('counting-k', 16).map((w) => w.id);
     const at = (id) => L.WONDER.findIndex((w) => w.id === id);
-    ok('in each pre-K course pass OC\'s two questions are met straight after pass OA\'s eight and pass OB\'s six following a hard round, the failure question first and the two themes by turns, 22 of the course\'s own in pre-K 3 since pass OJ and 19 in pre-K 4 since pass OI, pass OE\'s three and one, pass OF\'s one, in pre-K 3, pass OI\'s one and one and pass OJ\'s one, in pre-K 3, coming after them (EARMARKS A151; a course list emptied, one course named alone and the feelings question relabeled failure, each planted, caught; in a course neither names, neither is among the first sixteen met)',
+    ok('in each pre-K course pass OC\'s two questions are met straight after pass OA\'s eight and pass OB\'s six following a hard round, the failure question first and the two themes by turns, 23 of the course\'s own in pre-K 3 and 21 in pre-K 4 since pass QZ filed three older ones to these two themes, pass OE\'s three and one, pass OF\'s one, in pre-K 3, pass OI\'s one and one and pass OJ\'s one, in pre-K 3, coming after them (EARMARKS A151; a course list emptied, one course named alone and the feelings question relabeled failure, each planted, caught; in a course neither names, neither is among the first sixteen met)',
       OC.every((id) => L.WONDER.some((w) => w.id === id)) && find(OC[0]).theme === 'failure' && find(OC[1]).theme === 'feelings' && now && !noCourse && !oneCourse && !relabeled
-      && own('very-first-steps-pk3').length === 22 && own('first-steps-pk').length === 19 && elsewhere.length === 16 && !elsewhere.some((id) => OC.includes(id))
+      && own('very-first-steps-pk3').length === 23 && own('first-steps-pk').length === 21 && elsewhere.length === 16 && !elsewhere.some((id) => OC.includes(id))
       && at(OC[0]) > at(OB_HARD[OB_HARD.length - 1]) && at(OC[1]) === at(OC[0]) + 1,
       JSON.stringify({ now, noCourse, oneCourse, relabeled, pk3: met('very-first-steps-pk3', 16).map((w) => w.id), pk4: met('first-steps-pk', 17).map((w) => w.id), elsewhere })); }
+  // Pass QZ (engineer GA): a question for a later grade waits. In plain terms: until pass QZ, once a child had met her own course's
+  // questions, the tie went to whichever stood first in the file, so a pre-K 3 child was asked about needs and wants (kindergarten's)
+  // and a class vote (grade 2's) while questions every young child shares still waited, and those were spent before their own grade
+  // came. Here one child who cannot read goes through all of pre-K 3, pre-K 4, kindergarten and grade 1, passing every lesson, first
+  // each lesson once and then each on two days for its star, and answers every question she is offered. Held on every question she
+  // meets for the first time: when it belongs to a later grade, none of her course's own and none of the shared ones of that same
+  // theme is still unmet; and through pre-K, each lesson worked once, no later grade's question comes at all. The order before pass
+  // QZ, planted (the same walk with only the course's own put first, then the file's order), breaks both.
+  { const GR = ['PK3', 'PK4', 'K', '1']; const lessons = L.COURSES.filter((c) => GR.includes(c.grade)); const every = L.emptyWonderReview();
+    const early = L.WONDER.filter((w) => w.stage === 'early' && Array.isArray(w.simple));
+    const gradeOf = (id) => L.GRADES.indexOf(L.getCourse(id).grade); const later = (w, g) => w.courseIds.length > 0 && Math.min(...w.courseIds.map(gradeOf)) > L.GRADES.indexOf(g);
+    const walk = (days, ask) => { let answers = []; let log = []; let at = Date.parse('2027-01-04T00:00:00.000Z'); const met = new Set(); const out = { asked: 0, tooSoon: [], laterInPreK: [] };
+      for (const g of GR) for (const c of lessons.filter((x) => x.grade === g)) for (let d = 0; d < days; d++) for (const m of c.modules) {
+        at += 3600e3; log.push(pass(m.id, new Date(at).toISOString())); if (log.length < L.WONDER_EVERY) continue;
+        const w = ask([...answers, ...log], c.id); if (!w) continue; out.asked += 1;
+        if (!met.has(w.id) && later(w, g)) {
+          if (early.some((x) => !met.has(x.id) && x.theme === w.theme && (x.courseIds.includes(c.id) || !x.courseIds.length))) out.tooSoon.push(`${c.id} ${w.id}`);
+          if (/^PK/.test(g)) out.laterInPreK.push(w.id); }
+        met.add(w.id); at += 1000; answers = [...answers, L.makeWonderEvent(w.id, m.id, new Date(at).toISOString(), 20, 1)]; log = []; }
+      return out; };
+    // The old order: what the app's own answer ties with (the same number of answers, a theme met as long ago, itself answered as long
+    // ago), the course's own first and then the file's order. The child of the walk is never having a hard time, so no theme is lifted.
+    const old = (events, courseId) => { const w = L.nextWonder(events, courseId, every, true); if (!w) return null;
+      const said = events.filter((e) => e.type === 'wonder_answered'); const times = (id) => said.filter((e) => e.wonderId === id).length; if (times(w.id)) return w;
+      const themeAt = new Map(); said.forEach((e) => themeAt.set(L.WONDER.find((x) => x.id === e.wonderId).theme, e.at));
+      const tied = early.filter((x) => !times(x.id) && (themeAt.get(x.theme) || '') === (themeAt.get(w.theme) || ''));
+      return tied.find((x) => x.courseIds.includes(courseId)) || tied[0]; };
+    const now = (events, courseId) => L.nextWonder(events, courseId, every, true);
+    const once = walk(1, now); const twice = walk(2, now); const plant = walk(1, old);
+    ok(`a later grade's Wonder question never comes while one of the child's own course or a shared one of its theme waits, from pre-K 3 through grade 1, and none comes in pre-K when each lesson is worked once (${once.asked} questions met, and ${twice.asked} on two days; the order before pass QZ, planted, sends pre-K ${plant.laterInPreK.length} of a later grade's)`,
+      once.asked > 300 && twice.asked > 600 && once.tooSoon.length === 0 && twice.tooSoon.length === 0 && once.laterInPreK.length === 0 && plant.tooSoon.length > 0 && plant.laterInPreK.length >= 10,
+      JSON.stringify({ once, twice: { ...twice, laterInPreK: twice.laterInPreK.length }, plant })); }
+  // The six older questions pass QZ filed again: each asks after a feeling or a try that did not come out right, and all four of its
+  // voices speak of that, though they were filed as curiosity. Hand up forever stays curiosity: two of its voices speak of how waiting
+  // feels, one of why turns line up and one of whether the turn was fair.
+  { const FILED = { feelings: ['w-early-acting-sad', 'w-early-the-bear-and-your-hat', 'w-early-like-a-sad-story', 'w-early-when-someone-looks'], failure: ['w-early-is-a-wobble-a-mistake', 'w-early-spelled-my-own-way'], world: ['w-early-hand-up-forever'] };
+    const wrong = Object.entries(FILED).flatMap(([t, ids]) => ids.filter((id) => (L.WONDER.find((w) => w.id === id) || {}).theme !== t));
+    ok('six older Wonder questions sit in the theme all four of their voices speak of (pass QZ), and one whose voices differ stays curiosity', wrong.length === 0, wrong.join(', ')); }
   ok('nothing is due when every question is turned off', L.nextWonder(two, 'counting-k', L.setAllWonder(L.emptyWonderReview(), false)) === null && L.nextWonder(two, 'counting-k', L.emptyWonderReview()) !== null);
   const first = L.nextWonder(two, 'counting-k', allApproved);
   const answered = [...two, L.makeWonderEvent(first.id, 'count-to-10', '2026-09-01T11:30:00.000Z', 20, 1)];
@@ -21539,6 +21581,75 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   const runs = spread.reduce((acc, g, i) => (i && g.kind === spread[i - 1].kind ? [...acc.slice(0, -1), acc[acc.length - 1] + 1] : [...acc, 1]), []);
   ok('even the full walk-through list never runs one kind more than five deep', Math.max(...runs) <= 5, runs.join(','));
   ok('titles of the early games are capitalized words', early.every((g) => g.title.split(' ').filter((w) => !['and', 'the', 'on', 'a', 'or'].includes(w)).every((w) => /^[A-Z]/.test(w))), early.map((g) => g.title).join(' | '));
+})(); }
+// When a young child's game opens, and the two games that moved (pass QZ, engineer GA). In plain terms: Mikey is asked (Q170) whether a
+// young game should open as soon as the lessons it plays are passed, and whether the two mazes should be open from the first day. Both
+// are written as switches and both are off, so nothing changes until he answers. Held here: every lesson a game names (after) is one
+// of the course that owns it, and a picture game's lessons draw every picture it deals; a game of pre-K 3 to grade 2 that names none is
+// on the list below with its reason; with the switches off a game waits for its course's end as before; with the first on it opens at
+// the last of its lessons and not one sooner, in every early course, while grade 3 and up change in nothing; with the second on, Maze
+// is open on day one for a kindergartner and Big Maze for a first grader and for nobody younger; and under every setting each course's
+// child has a game on day one, with an open tile in front. Its plants: a game that names another course's lesson, a picture game that
+// leaves one of its lessons out, and a game that names no lesson and gives no reason.
+{ await (async () => {
+  const EARLY = ['PK3', 'PK4', 'K', '1', '2']; const early = L.COURSES.filter((c) => EARLY.includes(c.grade)); const game = (id) => L.GAMES.find((g) => g.id === id);
+  // The young games that name no lesson: each plays no lesson of the course that owns it, or every lesson of it.
+  const NO_LESSON = { 'maze-small': 'a maze, which no lesson teaches (Q170)', 'maze-big': 'a maze, which no lesson teaches (Q170)', 'maze-huge': 'a maze, which no lesson teaches', 'catch-circles': 'shapes, in a science course: it moves to Counting',
+    'sort-size': 'sizes, in a community course: it moves to Looking at the world', 'dots-rocket': 'counting, in a health course: it moves to Counting', 'balance-ten': 'equal sides, in a science course: it moves to Adding and subtracting to 20',
+    'dots-house': 'counting to nine, known before the course begins', 'dots-boat': 'counting, in a writing course', 'pairs-many': 'remembering, in a number course', 'pairs-more': 'remembering, in a science course', 'ship-even': 'even numbers, which no lesson of the course says',
+    'jump-differences': 'taking away, in a community course', 'tool-business-k': 'who uses which tool, which no lesson of the course says', 'pairs-health-1': 'pictures from across the whole course' };
+  const draws = (id, token) => ((L.MODULES.find((m) => m.id === id) || { lesson: {} }).lesson.script || []).some((l) => JSON.stringify(l.show || '').includes(token.split(':')[1]));
+  const wrongLessons = (list) => list.flatMap(({ g, cid }) => { const own = L.getCourse(cid).modules.map((m) => m.id); const need = L.gameLessons(g); const out = need.filter((id) => !own.includes(id)).map((id) => `${g.id}: ${id} is not a lesson of ${cid}`);
+    if (!need.length && !NO_LESSON[g.id]) out.push(`${g.id}: no lesson and no reason`); if (need.length && NO_LESSON[g.id]) out.push(`${g.id}: a lesson and a reason for none`);
+    if (need.length && g.pics) L.PAIR_PICS[g.pics].pics.filter((t) => !need.some((id) => draws(id, t))).forEach((t) => out.push(`${g.id}: ${t} is drawn by none of its lessons`));
+    return out; });
+  const owned = early.flatMap((c) => (L.COURSE_GAMES[c.id] || []).map((id) => ({ g: game(id), cid: c.id })));
+  const found = wrongLessons(owned); const plant = (id, change) => { const x = owned.find((o) => o.g.id === id); return wrongLessons([{ g: { ...x.g, ...change }, cid: x.cid }]).length; };
+  ok(`every game from pre-K 3 to grade 2 names the lessons it plays, all in its own course, or has its reason for naming none (${owned.length} games; a lesson of another course, a picture game with a lesson left out, and no lesson with no reason, planted, caught)`,
+    found.length === 0 && owned.length >= 38 && plant('catch-hexagons', { after: 'shapes' }) === 1 && plant('pairs-first-steps', { after: ['match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'bigger-and-smaller'] }) >= 2 && plant('jump-sums', { after: undefined }) === 1, found.join(' | '));
+  const ON = { afterLesson: true, mazesFromDayOne: false }; const MAZES = { afterLesson: false, mazesFromDayOne: true }; const BOTH = { afterLesson: true, mazesFromDayOne: true }; const OFF = { afterLesson: false, mazesFromDayOne: false };
+  const passed = (id, k = 0) => ({ type: 'attempt_completed', at: `2027-01-05T10:00:${String(k).padStart(2, '0')}.000Z`, startedAt: '2027-01-05T10:00:00.000Z', moduleId: id, seed: 1, core: [], review: null, coreCorrect: 5, coreTotal: 5 });
+  ok('both switches are off until Mikey answers Q170', L.GAME_SWITCHES.afterLesson === false && L.GAME_SWITCHES.mazesFromDayOne === false && Object.keys(L.GAME_SWITCHES).length === 2);
+  { const bad = []; let read = 0;
+    for (const { g, cid } of owned) { const need = L.gameLessons(g); if (!need.length) continue; read += 1; const c = L.getCourse(cid); const list = L.playList({ courses: [c], young: true });
+      if (L.unlockedGameIds([], list).has(g.id)) continue;   // open on day one already
+      const all = need.map(passed); const has = (events, sw) => L.unlockedGameIds(events, list, sw).has(g.id);
+      if (!has(all, ON)) bad.push(`${g.id} stays shut after its lessons`); if (has(all.slice(0, -1), ON)) bad.push(`${g.id} opens a lesson too soon`);
+      if (has(all, OFF) || has(all, undefined)) bad.push(`${g.id} opens early with the switch off`); if (!has(c.modules.map((m, k) => passed(m.id, k % 60)), OFF)) bad.push(`${g.id} stays shut when its course is finished`); }
+    const old = L.COURSES.filter((c) => !EARLY.includes(c.grade)); const older = old.filter((c) => { const list = L.playList({ courses: [c], young: false }); const once = c.modules.map((m, k) => passed(m.id, k % 60)); return [...L.unlockedGameIds(once, list, BOTH)].join() !== [...L.unlockedGameIds(once, list, OFF)].join(); });
+    ok(`with the first switch on, a young game opens when the last of its lessons is passed and not one sooner; off, it waits for its course as before; and from grade 3 up nothing changes (${read} games)`, read >= 25 && bad.length === 0 && older.length === 0, [...bad, ...older.map((c) => c.id)].join(' | ')); }
+  { const child = (g) => L.COURSES.filter((c) => c.grade === g); const openFor = (courses, sw) => { const list = L.playList({ courses, young: true, switches: sw }); const open = L.unlockedGameIds([], list, sw); return list.filter((g) => open.has(g.id)).map((g) => g.id); };
+    const one = (id) => [L.getCourse(id)];
+    ok('with the second switch on, Maze is open on day one for a child with any kindergarten course and Big Maze with any grade 1 course, and for no child in pre-K; off, a kindergartner with one elective has neither',
+      openFor(one('econ-k'), MAZES).includes('maze-small') && !openFor(one('econ-k'), MAZES).includes('maze-big') && openFor(one('arts-1'), MAZES).includes('maze-big') && ['PK3', 'PK4'].every((g) => !openFor(child(g), MAZES).some((id) => /^maze/.test(id))) && !openFor(one('econ-k'), OFF).some((id) => /^maze/.test(id)));
+    const shut = [];
+    for (const [name, sw] of Object.entries({ OFF, ON, MAZES, BOTH })) for (const c of early) for (const courses of [[c], child(c.grade)]) { const list = L.playList({ courses, young: true, switches: sw }); const open = L.unlockedGameIds([], list, sw); if (!list.length || !open.has(list[0].id)) shut.push(`${name} ${c.id}`); }
+    ok('under every setting of the two switches each early course\'s child has a game open on day one, and the first tile is an open one', shut.length === 0, shut.slice(0, 6).join(' | ')); }
+  // A young child's first day is what it was before pass QZ's moves and new games: the Star, and beside it only Step on the Circles with
+  // Listen and Point or all of pre-K 3, the Kite with Very First Steps alone, House with Numbers to 120 or all of grade 1, and Pong in
+  // grade 2. Read for each early course alone, each grade whole, and a child with every course from pre-K 3 to grade 1. With the waits
+  // set aside (DAY_ONE_WAITS emptied, planted), Catch the Hexagons leads for grade 1 and for that youngest child.
+  { const LEADS = { 'very-first-steps-pk3': 'dots-kite', 'listen-and-point-pk3': 'path-circles', 'numbers-1': 'dots-house', PK3: 'path-circles', 1: 'dots-house', 2: 'pong', all: 'path-circles' };
+    const kids = [...early.map((c) => [c.id, [c], LEADS[c.id] || (c.grade === '2' ? 'pong' : null)]), ...EARLY.map((g) => [g, early.filter((c) => c.grade === g), LEADS[g] || null]), ['all', early.filter((c) => c.grade !== '2'), LEADS.all]];
+    const changed = () => kids.filter(([, courses, lead]) => { const list = L.playList({ courses, young: true }); const open = list.map((g) => g.id).filter((id) => L.unlockedGameIds([], list).has(id)); return [...open].sort().join() !== [...new Set(['dots-star', ...(lead ? [lead] : [])])].sort().join(); }).map(([name]) => name);
+    const now = changed(); const keep = L.DAY_ONE_WAITS.splice(0); let planted = []; try { planted = changed(); } finally { L.DAY_ONE_WAITS.push(...keep); }
+    ok(`every young child's first day opens the games it opened before pass QZ (${kids.length} children; the waits emptied, planted, caught for grade 1 and for a child with every course)`, now.length === 0 && planted.includes('1') && planted.includes('all') && planted.includes('shapes-1') && L.DAY_ONE_WAITS.length === keep.length, JSON.stringify({ now, planted })); }
+  // The two moves of pass QZ's first wave, each to the course whose lesson says what the game asks: Pairs from Letters, which holds no
+  // letters, to Me and my mind, whose Remember it says to look and to say it out loud; Big Puzzle from Reading words and sentences to
+  // Shapes, measuring and graphs, whose Joining shapes joins pieces into one shape. Each welcome says its lesson's idea.
+  { const line = (id) => L.MODULES.find((m) => m.id === id).lesson.script.map((l) => l.say).join(' '); const said = (id) => L.gameIntro(game(id)).map((l) => l.say).join(' ');
+    ok('Pairs belongs to Me and my mind and asks a child to say each picture out loud, as Remember it does; Big Puzzle belongs to Shapes and joins pieces, as Joining shapes does (pass QZ)',
+      L.gameCourse('pairs-shapes') === 'psychology-k' && /He says it out loud/.test(line('remember-it')) && /out loud\. Saying it helps you remember it\./.test(said('pairs-shapes')) && !/out loud/.test(said('pairs-many'))
+      && L.gameCourse('jigsaw-9') === 'shapes-1' && /You can join shapes to make a new shape\./.test(line('joining-shapes')) && /helps you join pieces to make one whole picture\./.test(said('jigsaw-9'))); }
+  // A miss costs a young child nothing (the game brief; pass QZ): Catch the Circles' welcome and help had said that a wrong catch takes
+  // a point away, and the board took it. From grade 3 up a wrong catch still costs its point.
+  { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const board = ui.slice(ui.indexOf('function CatchGame('), ui.indexOf('\nfunction ', ui.indexOf('function CatchGame(') + 10));
+    const costs = (t) => /takes a point away|costs a point/.test(t); const catches = L.GAMES.filter((g) => g.kind === 'catch'); const intro = (g) => L.gameIntro(g).map((l) => l.say).join(' ');
+    const young = catches.filter((g) => g.young);
+    ok(`a wrong catch takes nothing from a young child, in the welcome, the help and the board, and its best is the longest run (${young.length} young games; the old line, planted, caught)`,
+      young.length === 3 && young.every((g) => !costs(intro(g)) && /you keep every point/.test(intro(g))) && catches.some((g) => !g.young && costs(intro(g))) && costs('Every right catch is a point, and catching something else takes a point away.')
+      && /game\.young \? '\. If something else falls in, the basket tips it out, and you keep every point\.' : '; a wrong one costs a point\.'/.test(ui)
+      && /if \(game\.young && !it\.yes && [^\n]*s\.run = 0; s\.tipUntil[^\n]*continue; \}/.test(board) && !/if \(game\.young && !it\.yes[^\n]*s\.score/.test(board) && /const best = game\.young \? s\.bestRun : s\.score;/.test(board)); }
 })(); }
 // A game for every course (2026-09-24, Mikey, pass CO). Every course has at least one game its grade can play and students
 // can see today; every game belongs to one course or is the starter; a course's games are different kinds; a new student

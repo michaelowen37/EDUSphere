@@ -2892,41 +2892,45 @@ export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod =
 // Let's Play: small games that need no words, one to start with and one more for every course
 // mastered. A game keeps the coloring clock: the play time for the student's age, then its rest (playSecondsFor and restMinutesFor). The list is
 // in the order they unlock; a game with a minGrade waits for a student whose courses reach it.
+// after (pass QZ, engineer GA) names the lesson a young game plays, by its id, or every lesson it draws on when there are several:
+// the ones that say its rule and show its pictures. All of them are in the course that owns the game. It opens nothing by itself
+// while GAME_SWITCHES.afterLesson is off (below, beside unlockedGameIds); a game from pre-K 3 to grade 2 with no after plays the
+// whole course, or something no lesson of it teaches, and waits for the course's end either way.
 export const GAMES = [
   // The early games (2026-09-23, Mikey): titles in capitals, no two of a kind side by side, and the connect-the-dots
   // pictures grow from four dots to twelve down the list, so the last is the most complex. The name game is gone.
-  { id: 'dots-kite', kind: 'dots', title: 'Kite', shape: 'kite' },
-  { id: 'pairs-shapes', kind: 'pairs', title: 'Pairs', pairs: 3 },
+  { id: 'dots-kite', kind: 'dots', title: 'Kite', shape: 'kite', after: 'three-dots' },
+  { id: 'pairs-shapes', kind: 'pairs', title: 'Pairs', pairs: 3, aloud: true, after: 'remember-it' },
   { id: 'sort-size', kind: 'sort', title: 'Big and Small', by: 'size' },
   { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true },
   { id: 'maze-small', kind: 'maze', title: 'Maze', cells: 6 },
-  { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K' },
-  { id: 'pay-econ-k', kind: 'pay', title: 'Pay the Price', pay: 'coins', young: true, minGrade: 'K' },
-  { id: 'share-philosophy-k', kind: 'share', title: 'Share the Cookies', share: 'plates', young: true, minGrade: 'K' },   // philosophy K to 2 (pass GL): equal shares is the rule
-  { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K' },   // psychology K to 2 (pass GP): each thing belongs to one sense
-  { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K' },   // speech K to 2 (pass GT): the circle is the rule
-  { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K' },   // art and music K to 2 (pass GE): find the line, shape or color a voice asks for   // economics K to 2 (pass FV): count out the exact price   // computer science K to 2 (pass FS): the child programs the robot
-  { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true },   // First Steps (pass ML): matching is the rule, dealt from its own lessons' pictures
+  { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K', after: 'first-next-then-last' },
+  { id: 'pay-econ-k', kind: 'pay', title: 'Pay the Price', pay: 'coins', young: true, minGrade: 'K', after: 'trading-and-markets' },
+  { id: 'share-philosophy-k', kind: 'share', title: 'Share the Cookies', share: 'plates', young: true, minGrade: 'K', after: 'fair-shares' },   // philosophy K to 2 (pass GL): equal shares is the rule
+  { id: 'sense-psychology-k', kind: 'sense', title: 'Which Sense', sense: 'things', young: true, minGrade: 'K', after: 'my-brain-and-senses' },   // psychology K to 2 (pass GP): each thing belongs to one sense
+  { id: 'turn-speech-k', kind: 'turn', title: 'Whose Turn Next', turn: 'friends', young: true, minGrade: 'K', after: 'my-turn-and-kind-words' },   // speech K to 2 (pass GT): the circle is the rule
+  { id: 'spot-arts-k', kind: 'spot', title: 'Spot It', spot: 'scenes', young: true, minGrade: 'K', after: 'lines-shapes-and-colors' },   // art and music K to 2 (pass GE): find the line, shape or color a voice asks for   // economics K to 2 (pass FV): count out the exact price   // computer science K to 2 (pass FS): the child programs the robot
+  { id: 'pairs-first-steps', kind: 'pairs', title: 'Look Closely', pairs: 3, pics: 'first-steps', young: true, after: ['match-the-water-animals', 'match-the-land-animals', 'match-the-shapes', 'match-the-solids', 'bigger-and-smaller'] },   // First Steps (pass ML): matching is the rule, dealt from its own lessons' pictures
   { id: 'dots-boat', kind: 'dots', title: 'Boat', shape: 'boat' },
   { id: 'pairs-more', kind: 'pairs', title: 'More Pairs', pairs: 4 },
-  { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color' },
-  { id: 'turn-speech-1', kind: 'turn', title: 'Which Way Around', turn: 'ways', young: true, minGrade: '1' },   // Talking and Listening (pass QV): the arrows turn around, so look before you tap
-  { id: 'buckets-writing-1', kind: 'buckets', title: 'Naming or Doing', rule: 'naming-doing', young: true, minGrade: '1' },   // Writing Sentences and Stories (pass QV, joiner JV5): a word names, or it says what somebody does
-  { id: 'order-stories-1', kind: 'order', title: 'How a Story Goes', deck: 'stories1', young: true, minGrade: '1' },   // Stories and Books (pass QV, joiner JV5): the problem, what somebody did, and how it ended, put in order
-  { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
-  { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true },   // Listen and Point (pass MB): only a circle moves the dot to the star
+  { id: 'sort-color', kind: 'sort', title: 'Red and Blue', by: 'color', after: 'red-and-blue' },
+  { id: 'turn-speech-1', kind: 'turn', title: 'Which Way Around', turn: 'ways', young: true, minGrade: '1', after: 'add-to-the-talk' },   // Talking and Listening (pass QV): the arrows turn around, so look before you tap
+  { id: 'buckets-writing-1', kind: 'buckets', title: 'Naming or Doing', rule: 'naming-doing', young: true, minGrade: '1', after: ['naming-words', 'doing-words'] },   // Writing Sentences and Stories (pass QV, joiner JV5): a word names, or it says what somebody does
+  { id: 'order-stories-1', kind: 'order', title: 'How a Story Goes', deck: 'stories1', young: true, minGrade: '1', after: 'problem-and-fix' },   // Stories and Books (pass QV, joiner JV5): the problem, what somebody did, and how it ended, put in order
+  { id: 'pairs-writing-k', kind: 'pairs', title: 'Little Word Pairs', pairs: 3, pics: 'little-words', young: true, minGrade: 'K', after: 'little-words-big-jobs' },   // Say It, Draw It, Write It (pass QU): the frog on the log and the frog in the log are not a pair
+  { id: 'path-circles', kind: 'path', title: 'Step on the Circles', rule: 'circle-square', young: true, after: 'circle-and-square' },   // Listen and Point (pass MB): only a circle moves the dot to the star
   { id: 'dots-house', kind: 'dots', title: 'House', shape: 'house' },
   { id: 'maze-big', kind: 'maze', title: 'Big Maze', cells: 9, minGrade: 'K' },
-  { id: 'pairs-history-k', kind: 'pairs', title: 'Long Ago Pairs', pairs: 3, pics: 'longago', young: true, minGrade: 'K' },   // Stories from long ago (pass QX, engineer YA): a pot and the same pot black from the fire are not a pair
+  { id: 'pairs-history-k', kind: 'pairs', title: 'Long Ago Pairs', pairs: 3, pics: 'longago', young: true, minGrade: 'K', after: ['homes-from-the-land', 'hunted-and-traded', 'stories-first-peoples-tell'] },   // Stories from long ago (pass QX, engineer YA): a pot and the same pot black from the fire are not a pair
   // Grade 1's loop (pass QX): the child writes three steps at most, and the robot does them again as many times as the board says.
-  { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1' },
+  { id: 'walk-tech-1', kind: 'walk', title: 'Walk It Again', walk: 'again', young: true, minGrade: '1', after: 'steps-that-come-back' },
   { id: 'pairs-health-1', kind: 'pairs', title: 'Healthy Pairs', pairs: 4, pics: 'healthy', young: true, minGrade: '1' },   // My body, my feelings, my choices (pass QX, engineer YK): a golf ball and a tennis ball are not a pair
-  { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1' },   // Making art on purpose (pass QX, engineer YJ): find the big one, the small one and the one with a color of its own
-  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1' },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
-  { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
+  { id: 'spot-arts-1', kind: 'spot', title: 'Spot the Design', spot: 'design', young: true, minGrade: '1', after: 'look-and-find' },   // Making art on purpose (pass QX, engineer YJ): find the big one, the small one and the one with a color of its own
+  { id: 'pairs-history-1', kind: 'pairs', title: 'Symbol Pairs', pairs: 4, pics: 'symbols', young: true, minGrade: '1', after: ['symbols-of-our-country', 'america-the-beautiful', 'the-lone-star'] },   // Stories of Texas and America (pass QW, engineer XL): the Texas flag and the flag of Chile are not a pair
+  { id: 'jigsaw-stories-k', kind: 'jigsaw', title: 'Story Place Puzzle', side: 2, scene: 'places', young: true, minGrade: 'K', after: 'who-and-where-k' },   // Stories and True Books (pass QU): four pieces make a place from the course's tales, by day or at night
   { id: 'dots-star', kind: 'dots', title: 'Star', shape: 'star' },
-  { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1' },
-  { id: 'jigsaw-9', kind: 'jigsaw', title: 'Big Puzzle', side: 3, minGrade: '1' },
+  { id: 'jump-sums', kind: 'jump', title: 'Frog Jumps: Sums', jump: 'sums', young: true, minGrade: '1', after: 'adding-to-20' },
+  { id: 'jigsaw-9', kind: 'jigsaw', title: 'Big Puzzle', side: 3, minGrade: '1', after: 'joining-shapes' },
   { id: 'pairs-many', kind: 'pairs', title: 'Many Pairs', pairs: 6, minGrade: '1' },
   // Three kinds that work on any topic (2026-09-23, Mikey: visual, hands-on games over decks): Catch (a basket under
   // falling chips), Path (stepping stones through a grid) and Buckets (drag every chip to its group). Each is paired
@@ -2952,8 +2956,8 @@ export const GAMES = [
   { id: 'catch-igneous', kind: 'catch', title: 'Catch the igneous rocks', rule: 'igneous-sedimentary', minGrade: '12' },
   { id: 'buckets-producer-consumer', kind: 'buckets', title: 'Producer or consumer', rule: 'producer-consumer', minGrade: '7' },
   { id: 'buckets-need-want', kind: 'buckets', title: 'Need or want', rule: 'need-want', minGrade: '12' },
-  { id: 'catch-compound', kind: 'catch', title: 'Catch the Compound Words', rule: 'compound-words', young: true, minGrade: '2' },
-  { id: 'path-goods', kind: 'path', title: 'Step on the Goods', rule: 'goods-services', young: true, minGrade: '1' },
+  { id: 'catch-compound', kind: 'catch', title: 'Catch the Compound Words', rule: 'compound-words', young: true, minGrade: '2', after: 'two-syllable-words' },
+  { id: 'path-goods', kind: 'path', title: 'Step on the Goods', rule: 'goods-services', young: true, minGrade: '1', after: 'goods-and-services' },
   { id: 'path-positive-sines', kind: 'path', title: 'Step on the positive sines', rule: 'sine-sign', minGrade: '12' },
   { id: 'buckets-cell-division', kind: 'buckets', title: 'Mitosis or meiosis', rule: 'mitosis-meiosis', minGrade: '9' },
   // Number line jumps and Where is it? (2026-09-23): a frog dragged to the answer's tick, and a map to tap.
@@ -2971,7 +2975,7 @@ export const GAMES = [
   { id: 'map-south-america', kind: 'map', title: 'Where is it? South America', map: 'south-america', minGrade: '6' },
   // Balance the scale (2026-09-23): weights dragged onto the right pan until it matches the left.
   { id: 'balance-ten', kind: 'balance', title: 'Balance the Scale', balance: 'ten', young: true, minGrade: '1' },
-  { id: 'catch-hexagons', kind: 'catch', title: 'Catch the Hexagons', rule: 'hexagons', young: true, minGrade: '1' },   // grade 1 Shapes, measuring and graphs (pass LC): six sides go in the basket
+  { id: 'catch-hexagons', kind: 'catch', title: 'Catch the Hexagons', rule: 'hexagons', young: true, minGrade: '1', after: 'flat-shapes-1' },   // grade 1 Shapes, measuring and graphs (pass LC): six sides go in the basket
   { id: 'balance-times', kind: 'balance', title: 'Balance the scale: times', balance: 'times', minGrade: '3' },
   { id: 'balance-fractions', kind: 'balance', title: 'Balance the scale: fractions', balance: 'fractions', minGrade: '4' },
   { id: 'balance-expressions', kind: 'balance', title: 'Balance the scale: expressions', balance: 'expressions', minGrade: '6' },
@@ -3000,8 +3004,8 @@ export const GAMES = [
   { id: 'order-timeline', kind: 'order', title: 'In order: timeline', minGrade: '5', deck: 'timeline' },
   { id: 'order-math', kind: 'order', title: 'In order: the math way', minGrade: '5', deck: 'mathsteps' },
   ...['3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].map((g) => ({ id: `pairs-science-${g}`, kind: 'pairs', title: `Grade ${g} science words`, pairs: 6, minGrade: g, deck: `science-${g}`, courseId: `science-${g}` })),
-  { id: 'spot-first-sounds', kind: 'spot', title: 'Find the Letter', spot: 'letters', young: true },   // First Sounds and Letters (pass MM): find the letter whose name you hear
-  { id: 'dots-fish', kind: 'dots', title: 'Fish', shape: 'fish' },   // First Steps since pass MM, with ten dots (it was First Sounds and Letters', with eleven)
+  { id: 'spot-first-sounds', kind: 'spot', title: 'Find the Letter', spot: 'letters', young: true, after: ['big-letters', 'first-letter-tracing', 'more-big-letters', 'trace-straight-letters'] },   // First Sounds and Letters (pass MM): find the letter whose name you hear
+  { id: 'dots-fish', kind: 'dots', title: 'Fish', shape: 'fish', after: 'connect-the-dots' },   // First Steps since pass MM, with ten dots (it was First Sounds and Letters', with eleven)
   { id: 'jump-differences', kind: 'jump', title: 'Frog Jumps: Take Away', jump: 'differences', young: true, minGrade: '2' },
   { id: 'maze-huge', kind: 'maze', title: 'Huge Maze', cells: 12, minGrade: '2' },
   { id: 'dots-rocket', kind: 'dots', title: 'Rocket', shape: 'rocket' },
@@ -3049,7 +3053,7 @@ export const GAMES = [
   { id: 'savejar-business-3', kind: 'savejar', title: 'Fill the Jar', minGrade: '3', savejar: 'goals' },   // business 3 to 5 (pass HG): the goal divided by the weekly amount
   { id: 'relation-agriculture-6', kind: 'relation', title: 'Who Gains', minGrade: '6', relation: 'cases' },   // agriculture 6 to 8 (pass GX): who gains is the rule
   { id: 'sprout-agriculture-3', kind: 'sprout', title: 'Will It Sprout?', minGrade: '3', sprout: 'seeds' },   // agriculture 3 to 5 (pass HB): water, air and warmth are the rule
-  { id: 'grow-agriculture-k', kind: 'grow', title: 'Grow the Plant', grow: 'needs', young: true, minGrade: 'K' },   // agriculture K to 2 (pass HC): the plant's needs are the rule
+  { id: 'grow-agriculture-k', kind: 'grow', title: 'Grow the Plant', grow: 'needs', young: true, minGrade: 'K', after: 'seed-to-plant-k' },   // agriculture K to 2 (pass HC): the plant's needs are the rule
   { id: 'room-speech-6', kind: 'room', title: 'Fit the Room', minGrade: '6', room: 'lines' },   // speech 6 to 8 (pass GR): the room is the rule
   { id: 'ask-speech-3', kind: 'ask', title: 'Ask the Right Question', minGrade: '3', ask: 'topics' },   // speech 3 to 5 (pass GS): the topic is the rule
   { id: 'chord-arts-9', kind: 'chord', title: 'Build the Chord', minGrade: '9', chord: 'triads' },   // art and music 9 to 12 (pass GH): four half steps then three   // personal finance 9 to 12 (pass FY): a year of saving against surprises
@@ -3256,6 +3260,8 @@ const INTROS = {
     { say: `Welcome to ${spokenTitle(g.title)}! ${g.pics ? 'This game helps you look closely, because some pictures are almost alike.' : g.deck ? 'This game helps you remember what goes together.' : 'This game helps you remember where things are.'}`, act: 'look' },
     ...(g.deck ? [{ say: introPairDeck[g.deck] || (String(g.deck).startsWith('science-') ? 'Every science word has a twin that says what it means.' : 'Every card has a twin that belongs with it.'), act: 'look' }] : []),
     { say: 'Tap two cards to turn them over. When they match, they stay up.', act: 'taps', times: 2 },
+    // Pairs belongs to Me and my mind since pass QZ, and this is Remember it's own way to remember (aloud, in GAMES).
+    ...(g.aloud ? [{ say: 'Say what each picture is, out loud. Saying it helps you remember it.', act: 'look' }] : []),
     { say: 'When they do not match, they turn back over, so remember where they were. Find every pair to win.', act: 'look' },
   ],
   sort: (g) => (g.by === 'size' ? [
@@ -3270,7 +3276,8 @@ const INTROS = {
   catch: (g, d) => [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you spot ${introSaid(g, d, 'a')} fast.`, act: 'look' },
     { say: `Things fall from the top. Slide the basket under the ${introSaid(g, d, 'a')} to catch them, and let the ${introSaid(g, d, 'b')} fall past.`, act: 'follow', ms: 4200 },
-    { say: 'Every right catch is a point, and catching something else takes a point away.', act: 'follow', ms: 2400 },
+    // A young game takes nothing away for a miss (the game brief; pass QZ): the basket tips the wrong one out.
+    { say: g.young ? 'Every right catch is a point. If something else falls in, the basket tips it out, and you keep every point.' : 'Every right catch is a point, and catching something else takes a point away.', act: 'follow', ms: 2400 },
   ],
   // The maze's pointer drags the dot the first eight cells of the way (a whole maze is 24 to 32), so its words say toward the star
   // (pass MS, round three's final read: they had said to the star, which the pointer never reaches).
@@ -3346,7 +3353,7 @@ const INTROS = {
     { say: 'A right landing brings the next one. A wrong one sends the frog back to try again.', act: 'look' },
   ],
   jigsaw: (g) => [
-    { say: `Welcome to ${spokenTitle(g.title)}! This game helps you put a picture back together.`, act: 'look' },
+    { say: `Welcome to ${spokenTitle(g.title)}! ${g.scene ? 'This game helps you put a picture back together.' : 'This game helps you join pieces to make one whole picture.'}`, act: 'look' },
     { say: 'Drag a piece to where it belongs, and it swaps places with the piece there.', act: 'drag' },
     { say: 'You can also tap one piece and then another to swap them. Keep going until the picture is whole.', act: 'look' },
   ],
@@ -100334,7 +100341,7 @@ export const WONDER = [
   // said by a voice, and no feeling is called the right one.
   {
     id: 'w-early-when-someone-looks',
-    theme: 'world',
+    theme: 'feelings',   // pass QZ: filed as curiosity until then, though all four voices speak of a feeling
     stage: 'early',
     courseIds: ['very-first-steps-pk3'],
     answerMode: 'pick',
@@ -100570,7 +100577,7 @@ export const WONDER = [
   // in it is small and ends well. Its lesson: act-out-our-story.
   {
     id: 'w-early-acting-sad',
-    theme: 'world',
+    theme: 'feelings',   // pass QZ: filed as curiosity until then, though all four voices speak of a feeling
     stage: 'early',
     courseIds: ['first-steps-pk'],
     answerMode: 'pick',
@@ -100662,7 +100669,7 @@ export const WONDER = [
   // grandmother's, with the child's hand in hers. Its lesson: balance-and-hop.
   {
     id: 'w-early-is-a-wobble-a-mistake',
-    theme: 'world',
+    theme: 'failure',   // pass QZ: filed as curiosity until then, though all four voices speak of a try that went wrong, or seemed to
     stage: 'early',
     courseIds: ['first-steps-pk'],
     answerMode: 'pick',
@@ -101406,7 +101413,7 @@ export const WONDER = [
   // Cares: Dad mails the note, Mom reads the card, Grandmother keeps the note, and Grandpa helps at the lemonade table. Its lesson: spell-a-word.
   {
     id: 'w-early-spelled-my-own-way',
-    theme: 'world',
+    theme: 'failure',   // pass QZ: filed as curiosity until then, though all four voices speak of a try that went wrong, or seemed to
     stage: 'early',
     courseIds: ['letters-k'],
     answerMode: 'pick',
@@ -102240,7 +102247,7 @@ export const WONDER = [
   // same-story-or-not (stories-k).
   {
     id: 'w-early-the-bear-and-your-hat',
-    theme: 'world',
+    theme: 'feelings',   // pass QZ: filed as curiosity until then, though all four voices speak of a feeling
     stage: 'early',
     courseIds: ['stories-k'],
     answerMode: 'pick',
@@ -102332,7 +102339,7 @@ export const WONDER = [
   // what-i-liked (writing-k).
   {
     id: 'w-early-like-a-sad-story',
-    theme: 'world',
+    theme: 'feelings',   // pass QZ: filed as curiosity until then, though all four voices speak of a feeling
     stage: 'early',
     courseIds: ['writing-k'],
     answerMode: 'pick',
@@ -104681,6 +104688,19 @@ export function stageForGrade(grade) {
   return 'grown';
 }
 
+// How close a question sits to the child, for breaking a tie (pass QZ, Claude's design, under Mikey's order). In plain terms: when
+// two questions are even on everything Mikey's order asks about, the child meets one written for the course in hand first (0), then
+// one that every course of the stage shares (1), then one written for a course of an earlier grade or of this one (2), and one that
+// belongs to a later grade last (3), so a three-year-old is not asked about grade 1's voting while a question of her own waits, and
+// grade 1 still has its own when she gets there. A question written for several courses goes by the youngest of them.
+export function wonderCloseness(w, courseId) {
+  const ids = w.courseIds || [];
+  if (ids.includes(courseId)) return 0;
+  if (!ids.length) return 1;
+  const gradeOf = (id) => { const c = getCourse(id); return c ? GRADES.indexOf(c.grade) : -1; };
+  return Math.min(...ids.map(gradeOf)) <= gradeOf(courseId) ? 2 : 3;
+}
+
 // The reflection a student should meet now, or null if none is due or every question is turned off (since pass NJ every question
 // starts on; until then, none approved).
 // Due means WONDER_EVERY different modules worked since the last reflection was answered. The
@@ -104707,7 +104727,8 @@ export function nextWonder(events, courseId, review, preReader = false) {
   const fresh = pool.filter((w) => (times[w.id] || 0) < WONDER_MAX_REPEATS);
   if (fresh.length === 0) return null;
   // After a rough patch, reframing failure and handling feelings come first, then hard days, then the rest. Otherwise
-  // (and within each of those) the least-answered question comes first, then the theme met longest ago.
+  // (and within each of those) the least-answered question comes first, then the theme met longest ago, then the question
+  // answered longest ago. Questions even on all of that go by how close they sit to the child (wonderCloseness, above).
   const themeLast = {};
   for (const e of active) if (e.type === 'wonder_answered') { const w = WONDER.find((x) => x.id === e.wonderId); if (w) themeLast[w.theme || 'world'] = e.at; }
   const comfort = (w) => { if (!roughPatch) return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' ? 1 : 2; };
@@ -104715,7 +104736,7 @@ export function nextWonder(events, courseId, review, preReader = false) {
     || (times[a.id] || 0) - (times[b.id] || 0)
     || String(themeLast[a.theme || 'world'] || '').localeCompare(String(themeLast[b.theme || 'world'] || ''))
     || String(lastAt[a.id] || '').localeCompare(String(lastAt[b.id] || ''))
-    || (b.courseIds.includes(courseId) ? 1 : 0) - (a.courseIds.includes(courseId) ? 1 : 0));
+    || wonderCloseness(a, courseId) - wonderCloseness(b, courseId));
   return fresh[0];
 }
 
@@ -109383,8 +109404,8 @@ export const COURSE_GAMES = {
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many'],   // the house's nine dots (pass MA; it was pre-K 3's)
   'adding-1': ['jump-sums'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game
-  'shapes-1': ['catch-hexagons'],
-  'reading-1': ['jigsaw-9'],
+  'shapes-1': ['catch-hexagons', 'jigsaw-9'],   // Big Puzzle since pass QZ: pieces join to make one whole, as Joining shapes teaches (it was Reading words and sentences', which teaches no puzzle)
+  'reading-1': [],
   'numbers-2': ['maze-huge', 'ship-even'],
   'reading-2': ['catch-compound'],
   'reading-3': ['evidence-reading-3'],
@@ -109461,7 +109482,7 @@ export const COURSE_GAMES = {
   'tech-1': ['walk-tech-1'],   // pass QX: the course's first lesson as a game, a loop of two or three steps
   'econ-k': ['pay-econ-k'],
   'philosophy-k': ['share-philosophy-k'],
-  'psychology-k': ['sense-psychology-k'],
+  'psychology-k': ['sense-psychology-k', 'pairs-shapes'],   // Pairs since pass QZ: remembering is Remember it's lesson (it was Letters', and it holds no letters)
   'speech-k': ['turn-speech-k'],
   'speech-1': ['turn-speech-1'],   // pass QV: the same circle, and the turns go either way
   'arts-k': ['spot-arts-k'],
@@ -109508,7 +109529,7 @@ export const COURSE_GAMES = {
   'first-steps-pk': ['pairs-first-steps', 'dots-fish'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
   'first-sounds-pk': ['spot-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
   'counting-k': ['maze-small'],
-  'letters-k': ['pairs-shapes'],
+  'letters-k': [],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
   'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order
@@ -109521,15 +109542,36 @@ export const STARTER_GAMES = ['dots-star', 'pong'];
 // a good setup as long as the rest of the courses unlock a new game." Step on the Circles may open on day one, though it is
 // Listen and Point's only game; no other course's only game ever opens before the course is finished.
 export const DAY_ONE_EXCEPTIONS = ['path-circles'];
+// Games that do not lead on day one though their course owns another (pass QZ, engineer GA). In plain terms: a course that gains a
+// second game may, by the rule above, open one of them on a child's very first day. Pass QZ's moves and new games would have done that
+// for grade 1 (Catch the Hexagons in place of House, before her course has said what a hexagon is), for a child who begins in pre-K 3 with
+// every course on (the same hexagons, at three), and for music alone (Big Maze, which Q170 asks Mikey about). So these wait for their
+// course, and every young child's first day is what it was before pass QZ. The second switch below lets the mazes through.
+export const DAY_ONE_WAITS = ['catch-hexagons', 'catch-circles', 'maze-small', 'maze-big'];
+// Two switches, both off until Mikey answers Q170 (pass QZ, engineer GA). In plain terms: they change when a young child's games open,
+// and turning one on is the whole change; no screen reads them, only the three functions below.
+//   afterLesson: from pre-K 3 to grade 2 a game opens as soon as the lessons it plays (its after, in GAMES) are each passed once, so
+//     Rhyme time passed brings the Rhyme Train that afternoon. Off, it waits for the course's first celebration, as since pass MM. A
+//     game with no after waits for the celebration either way.
+//   mazesFromDayOne: Maze is open from the first day for a child with a kindergarten course, and Big Maze with a grade 1 course, as
+//     plain fun beside the Star, whatever course owns them. Off, each opens with its course.
+export const GAME_SWITCHES = { afterLesson: false, mazesFromDayOne: false };
+export const DAY_ONE_MAZES = { 'maze-small': 'K', 'maze-big': '1' };
+// The lessons a game plays, always as a list; empty when it names none.
+export function gameLessons(game) { return game && game.after ? [].concat(game.after) : []; }
+// Whether a game is one of the mazes the second switch opens, for a child with a course of its grade.
+function isDayOneMaze(game, switches) { return !!game && !!switches.mazesFromDayOne && !!DAY_ONE_MAZES[game.id]; }
 const GAME_COURSE = new Map(Object.entries(COURSE_GAMES).flatMap(([cid, ids]) => ids.map((id) => [id, cid])));
 export function gameCourse(gameId) { return GAME_COURSE.get(gameId) || null; }
 // A game may open on day one when it is a starter, Mikey's exception, or a game whose course owns another game on the same list,
 // so finishing that course still opens something new.
-export function canOpenOnDayOne(game, list = []) {
+export function canOpenOnDayOne(game, list = [], switches = GAME_SWITCHES) {
   if (!game) return false;
+  if (isDayOneMaze(game, switches)) return true;
+  if (DAY_ONE_WAITS.includes(game.id)) return false;
   if (STARTER_GAMES.includes(game.id) || DAY_ONE_EXCEPTIONS.includes(game.id)) return true;
   const cid = gameCourse(game.id);
-  return !!cid && list.some((g) => g.id !== game.id && gameCourse(g.id) === cid);
+  return !!cid && list.some((g) => g.id !== game.id && gameCourse(g.id) === cid && !isDayOneMaze(g, switches));
 }
 // The Let's Play list for one student (pass MC moved it here from the screen, so the rules test reads what a child sees). The
 // student's top grade decides which games suit them. A young learner sees every game of their courses and the starters. An
@@ -109542,7 +109584,7 @@ export function canOpenOnDayOne(game, list = []) {
 // games that course unlocked stay on the list (until pass MC finishing it emptied Let's Play from pre-K 3 to grade 1). A child
 // with early-years courses and an older one keeps the early courses' games too once the older list takes over (the code check's
 // second read: Very First Steps beside Money That Works left only Pong and the price game).
-export function playList({ courses = [], young = false, preview = false, mapArt = [] } = {}) {
+export function playList({ courses = [], young = false, preview = false, mapArt = [], switches = GAME_SWITCHES } = {}) {
   const early = (c) => stageForGrade(c.grade) === 'early';
   if (!young && courses.length > 0 && courses.every(early)) young = true;
   if (young && !preview && courses.some(early)) courses = courses.filter(early);
@@ -109551,9 +109593,9 @@ export function playList({ courses = [], young = false, preview = false, mapArt 
   const ownCourse = (g) => { const c = getCourse(gameCourse(g.id)); return c && stageForGrade(c.grade) !== 'early' && !g.young; };
   const olderGame = (g) => g.deck || g.kind === 'pong' || g.kind === 'sprint' || g.kind === 'order' || ((g.rule || g.jump || g.map || g.balance) && !g.young) || ownCourse(g);
   const earnedEarly = (g) => { const c = getCourse(gameCourse(g.id)); return !!c && enrolled.has(c.id) && stageForGrade(c.grade) === 'early'; };
-  const listed = gamesFor(top).filter((g) => (young || olderGame(g) || earnedEarly(g)) && (preview || STARTER_GAMES.includes(g.id) || enrolled.has(gameCourse(g.id))) && (!g.map || preview || mapArt.includes((mapFor(g.map) || {}).art)) && (g.kind !== 'sprint' || sprintPool(modules, g).length > 0));
+  const listed = gamesFor(top).filter((g) => (young || olderGame(g) || earnedEarly(g)) && (preview || STARTER_GAMES.includes(g.id) || enrolled.has(gameCourse(g.id)) || (isDayOneMaze(g, switches) && courses.some((c) => c.grade === DAY_ONE_MAZES[g.id]))) && (!g.map || preview || mapArt.includes((mapFor(g.map) || {}).art)) && (g.kind !== 'sprint' || sprintPool(modules, g).length > 0));
   const ordered = young ? listed : spreadKinds(listed);
-  return funFirst(ordered, (g) => canOpenOnDayOne(g, ordered));
+  return funFirst(ordered, (g) => canOpenOnDayOne(g, ordered, switches));
 }
 // When a course's own games open (pass MM, Mikey's answer to Q45, "Q45 - yes C"): from pre-K 3 to grade 2, the early years, at
 // the course's first celebration, when every lesson is passed once and its first long story opens, since a young child feels a
@@ -109566,10 +109608,14 @@ export function courseGameOpen(progress, course) {
 }
 // Which games on a student's list are open: the starters, the list's first game when it may open on day one, every game of a
 // course whose games are open (courseGameOpen above), and since pass MC every game the student has played (a played event), so a
-// game open on day one never locks again when a new course moves a more playful game to the front.
-export function unlockedGameIds(events, list = []) {
+// game open on day one never locks again when a new course moves a more playful game to the front. With afterLesson on (GAME_SWITCHES),
+// a young game whose lessons are each passed once is open too. If Mikey picks that, two lines of words want a look: playLockedNote's
+// (below), which says that finishing the course opens a game, and the report's.
+export function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
   const progress = deriveProgress(events);
-  const open = new Set(STARTER_GAMES); if (list[0] && canOpenOnDayOne(list[0], list)) open.add(list[0].id);
+  const open = new Set(STARTER_GAMES); if (list[0] && canOpenOnDayOne(list[0], list, switches)) open.add(list[0].id);
+  for (const g of list) if (isDayOneMaze(g, switches)) open.add(g.id);
+  if (switches.afterLesson) for (const g of GAMES) { const need = gameLessons(g); if (need.length && need.every((id) => progress.passedIds.includes(id)) && gameOpensAtFirstPass(getCourse(gameCourse(g.id)))) open.add(g.id); }
   for (const e of activeEvents(events)) if (e.type === 'played' && e.game) open.add(e.game);
   for (const c of COURSES) if (courseGameOpen(progress, c)) for (const id of COURSE_GAMES[c.id] || []) open.add(id);
   return open;

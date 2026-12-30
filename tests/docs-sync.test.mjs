@@ -1353,14 +1353,16 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
 // first", where nextWonder counts different modules worked since the last answer and puts the rough patch's themes first, then the
 // fewest answers, then the theme met longest ago, then the question answered longest ago, then the course's own question). The count
 // is read from the paragraph and held to WONDER_EVERY and to nextWonder on logs: one module worked over and over is never due, as
-// many different modules as the paragraph says are, failed rounds too. The order is read as the order the paragraph names its six
-// keys in, and each key is held above the next by nextWonder on a log where the two disagree, with only two questions turned on
+// many different modules as the paragraph says are, failed rounds too. The order is read as the order the paragraph names its eight
+// keys in (six until pass QZ, which added after them a shared question before another course's, and an earlier grade's or this one's
+// before a later grade's), and each key is held above the next by nextWonder on a log where the two disagree, with only two questions turned on
 // (the second pair's case beside a calm one, since the rough patch's order holds only after a rough patch). MISS_STREAK and
 // WONDER_MAX_REPEATS are read too. The old count and the old order, planted in the paragraph, are caught.
 { const section = (doc) => { const at = doc.indexOf('\n## Reflections\n'); if (at < 0) return ''; const end = doc.indexOf('\n## ', at + 5); return doc.slice(at, end < 0 ? doc.length : end).replace(/\s+/g, ' '); };
   const KEYS = [['the rough patch\'s failure and feelings', /the failure and feelings questions come first/], ['their ups-and-downs next', /the ups-and-downs ones next/],
     ['the fewest answers', /the question answered fewest times comes first/], ['the theme met longest ago', /the one whose theme was met longest ago/],
-    ['the question answered longest ago', /then the one answered longest ago/], ['the course\'s own', /then one written for this course before one its stage shares/]];
+    ['the question answered longest ago', /then the one answered longest ago/], ['the course\'s own', /then one written for this course before one its stage shares/],
+    ['the shared before another course\'s', /then one its stage shares before one written for another course/], ['a later grade\'s last', /one for an earlier grade or this one before one for a later grade/]];
   const at = (text) => KEYS.map(([, re]) => { const m = re.exec(text); return m ? m.index : -1; });
   const inOrder = (text) => { const p = at(text); return p.every((x) => x >= 0) && p.every((x, k) => k === 0 || x > p[k - 1]); };
   const count = (text) => { const m = /reflection is offered once `WONDER_EVERY` \((\d+)\) different modules have been worked since the last one was answered, pass or fail/.exec(text); return m ? Number(m[1]) : null; };
@@ -1375,6 +1377,13 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const onlyTwo = (a, b) => L.setWonderOn(L.setWonderOn(L.setAllWonder(L.emptyWonderReview(), false), a.id, true), b.id, true);
   const first = (events, a, b) => (L.nextWonder(events, C, onlyTwo(a, b)) || {}).id || null;
   const early = (theme, own = false) => L.WONDER.filter((w) => (w.stage || 'early') === 'early' && (w.theme || 'world') === theme && (own ? w.courseIds.includes(C) : w.courseIds.length === 0) && L.wonderAllowed(w, C, 'early'));
+  // Two questions of one theme that belong to other courses, one of an earlier grade or kindergarten's and one of a later grade, the
+  // later one written first in the file, so only the key puts the other ahead of it (counting-k's child is in kindergarten).
+  const gradeOf = (w) => Math.min(...w.courseIds.map((id) => L.GRADES.indexOf(L.getCourse(id).grade))); const K = L.GRADES.indexOf('K');
+  const others = L.WONDER.filter((w) => (w.stage || 'early') === 'early' && w.courseIds.length > 0 && !w.courseIds.includes(C) && L.wonderAllowed(w, C, 'early'));
+  const farther = others.filter((w) => gradeOf(w) > K); const nearer = others.filter((w) => gradeOf(w) <= K);
+  const [Lt, Nr] = farther.flatMap((a) => nearer.filter((b) => b.theme === a.theme && L.WONDER.indexOf(a) < L.WONDER.indexOf(b)).slice(0, 1).map((b) => [a, b]))[0] || [];
+  const [Nr2, Sh] = nearer.flatMap((a) => L.WONDER.filter((b) => (b.stage || 'early') === 'early' && !b.courseIds.length && b.theme === a.theme && L.WONDER.indexOf(a) < L.WONDER.indexOf(b)).slice(0, 1).map((b) => [a, b]))[0] || [];
   const [F] = early('failure'); const [Fe] = early('feelings'); const [U] = early('ups-and-downs'); const [Wd, Wd2] = early('world'); const [own] = early('world', true);
   const counted = mods.length > L.WONDER_EVERY && L.nextWonder(mods.slice(0, L.WONDER_EVERY - 1).flatMap((id, k) => [round(id, 2 * k + 1, true), round(id, 2 * k + 2, true)]), C, L.emptyWonderReview()) === null
     && L.nextWonder(mods.slice(0, L.WONDER_EVERY).map((id, k) => round(id, k + 1, true)), C, L.emptyWonderReview()) !== null
@@ -1388,6 +1397,8 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     'the theme met longest ago comes above the question answered longest ago': first([answered(Wd.id, 1), answered(Fe.id, 3), answered(Wd2.id, 5), ...due(7, false)], Wd, Fe) === Fe.id,
     'the question answered longest ago comes above the course\'s own': first([answered(Wd.id, 1), answered(own.id, 3), ...due(5, false)], Wd, own) === Wd.id,
     'the course\'s own comes above its stage\'s, though written after it': L.WONDER.indexOf(Wd) < L.WONDER.indexOf(own) && first(due(1, false), Wd, own) === own.id,
+    'a shared question comes above one written for another course, though written after it': !!Sh && first(due(1, false), Nr2, Sh) === Sh.id,
+    'a question for this grade or an earlier one comes above one for a later grade, though written after it': !!Nr && first(due(1, false), Lt, Nr) === Nr.id,
   };
   const wrong = Object.entries(PAIRS).filter(([, held]) => !held).map(([name]) => name);
   // The old paragraph's count and order, planted.
@@ -1395,11 +1406,13 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const NEW_ORDER = 'question answered fewest times comes first, then the one whose theme was met longest ago\n(a theme never met first), then the one answered longest ago,';
   const oldCount = algo.replace(NEW_COUNT, 'A reflection is offered after every `WONDER_EVERY` (2) finished rounds, pass or fail,\nsince the last one was answered:');
   const oldOrder = algo.replace(NEW_ORDER, 'question whose theme was met longest ago comes first, then the one answered fewest times\n(a theme never met first), then the one answered longest ago,');
-  // A near miss of the order alone: the last two keys swapped, every phrase still there.
+  // A near miss of the order alone: the fifth and sixth keys swapped, every phrase still there.
   const LAST_TWO = 'then the one answered longest ago, then one written for this\ncourse before one its stage shares,';
   const swapped = algo.replace(LAST_TWO, 'then one written for this\ncourse before one its stage shares, then the one answered longest ago,');
-  ok(`the algorithms note's Reflections paragraph says a reflection comes once WONDER_EVERY (${L.WONDER_EVERY}) different modules are worked, and names nextWonder's order, rough patch, fewest answers, theme met longest ago, answered longest ago, the course's own, each held above the next by nextWonder (pass NQ, round one's code reads; the old count, the old order and the last two keys swapped, planted, caught)`,
-    !!(F && Fe && U && Wd && Wd2 && own) && docRight(algo) && counted && wrong.length === 0 && oldCount !== algo && !docRight(oldCount) && oldOrder !== algo && !docRight(oldOrder) && swapped !== algo && !docRight(swapped),
+  // Pass QZ's last key left out of the paragraph, planted.
+  const noLater = algo.replace('one for an earlier grade or this one before one for a\nlater grade', 'one for any grade');
+  ok(`the algorithms note's Reflections paragraph says a reflection comes once WONDER_EVERY (${L.WONDER_EVERY}) different modules are worked, and names nextWonder's order, rough patch, fewest answers, theme met longest ago, answered longest ago, the course's own, the shared before another course's, a later grade's last, each held above the next by nextWonder (pass NQ, round one's code reads; the old count, the old order, two keys swapped and the later grade's key left out, planted, caught)`,
+    !!(F && Fe && U && Wd && Wd2 && own) && docRight(algo) && counted && wrong.length === 0 && oldCount !== algo && !docRight(oldCount) && oldOrder !== algo && !docRight(oldOrder) && swapped !== algo && !docRight(swapped) && noLater !== algo && !docRight(noLater),
     JSON.stringify({ count: count(section(algo)), at: at(section(algo)), counted, wrong, picked: [F, Fe, U, Wd, Wd2, own].map((w) => w && w.id) })); }
 // The README's Confidence paragraph and the plain-English summary's confidence line say what the code does (pass NQ, engineer F2; F's
 // report, item 6). The README said two quick wrong answers earn "a quiet "guessing?" on the report", where only Who Needs Help names

@@ -174,8 +174,11 @@ this course's stage (early, growing, teen, grown), so courses share a pool. The 
 first and the ups-and-downs ones next, ahead of the rest; then, within each of those, the
 question answered fewest times comes first, then the one whose theme was met longest ago
 (a theme never met first), then the one answered longest ago, then one written for this
-course before one its stage shares, and questions tied on all of these keep the order they
-are written in. So the questions rotate rather than repeat. Until pass NQ (round one's code
+course before one its stage shares, then one its stage shares before one written for
+another course, and among those one for an earlier grade or this one before one for a
+later grade (since pass QZ, so a child in pre-K is not asked about a class vote, a grade 2
+question, while one of her own or a shared one waits), and questions tied on all of these
+keep the order they are written in. So the questions rotate rather than repeat. Until pass NQ (round one's code
 reads) this paragraph said a reflection came after every two finished rounds and put the
 theme met longest ago first. Pre-readers only ever draw questions that carry short spoken
 voices (`simple`, four since pass MH). No question is offered more than `WONDER_MAX_REPEATS`

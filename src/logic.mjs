@@ -3075,6 +3075,11 @@ export const GAMES = [
   // GB (pass QZ): pre-K 3's two new games. after names the lesson each one plays, for the day a game may open right after it.
   { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },   // Very First Steps: one cup for each friend, and the last number tells how many
   { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
+  // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
+  // lesson each one plays.
+  { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },   // First Steps: listen to the whole beat, then copy it, the wait too
+  { id: 'hitch-first-sounds', kind: 'hitch', title: 'The Rhyme Train', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
+  { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },   // Beat, high, low, loud, soft: read the signs, and keep the rest quiet
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3100,7 +3105,9 @@ export function spreadKinds(games) { return spreadBy(games, (g) => g.kind); }
 // a poor welcome). The list keeps its order, except that the most playful kind on it moves to the front, and the front of
 // the list is the game that opens before any course is finished. Arcade and hands-on kinds come first; reading-heavy
 // decks and quick fires never lead unless nothing else is on the list.
-export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots', 'jigsaw', 'walk', 'balance', 'buckets', 'sort', 'map', 'mix', 'grow', 'sprout', 'savejar', 'share', 'pay', 'tool', 'spot', 'sense', 'turn', 'order', 'chord', 'cpr', 'bits', 'debug'];
+export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots', 'jigsaw', 'walk', 'balance', 'buckets', 'sort', 'map', 'mix', 'grow', 'sprout', 'savejar', 'share', 'pay', 'tool', 'spot', 'sense', 'turn', 'order', 'chord', 'cpr', 'bits', 'debug',
+  // GC (pass QZ)
+  'hitch', 'drum'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
 // one, and only a game that can open then may lead (playList). With no game allowed to lead, the list keeps its order.
 export function funFirst(games, canLead = () => true) {
@@ -3638,6 +3645,26 @@ const INTROS = {
     { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
     { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
   ],
+  // GC (pass QZ): The Rhyme Train, Drum It Back and Keep the Band Together.
+  hitch: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen for words that rhyme.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you find words that rhyme.`, act: 'look' },
+    { say: 'Look at the picture on the engine. Then tap a car to hear its word.', quiet: 'Look at the picture on the engine. Then tap a car to pick it up.', act: 'tap' },
+    { say: 'Does it rhyme? Drag it up to the train, and it hooks on.', act: 'drag', same: true },
+    { say: 'A car that does not rhyme rolls back. When two cars are on, the train leaves.', act: 'look' },
+    { say: 'Need to hear the word on the engine again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  drum: (g) => (g.drum === 'band' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
+    { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'look' },
+    { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3 },
+    { say: 'Some cards go slowly, and some go fast. After four cards, the band plays them all as one song.', act: 'look' },
+  ] : [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen to a beat and copy it.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you watch a beat and copy it.`, act: 'look' },
+    { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'look' },
+    { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3 },
+    { say: 'After six beats, they all play together as one song.', act: 'look' },
+    { say: 'Need the beat again? Tap the speaker next to the words.', act: 'replay' },
+  ]),
 };
 // The lines a game says as it opens, in order, its closing line last (Mikey's "If you wish to hear these instructions again" line,
 // with the speaker named, since his later note gives the speaker that job; since pass MQ the youngest games close with his choice
@@ -3752,6 +3779,9 @@ export function gameItems(game, round, n = 3) {
     case 'label': return from(labelRounds(round), (q) => [q.food, q.nutrient]);
     case 'greenred': return from(greenredRounds(round), (q) => q.behavior);
     case 'cite': case 'gdp': case 'cause': case 'mythfact': return from({ cite: citeRounds, gdp: gdpRounds, cause: causeRounds, mythfact: mythfactRounds }[game.kind](round), (q) => q.text);
+    // GC (pass QZ)
+    case 'hitch': return from(hitchRounds(round), (q) => q.engine);
+    case 'drum': return game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
     default: return null;
   }
 }
@@ -3990,6 +4020,111 @@ export function demoRoundFor(game) {
   if (!demoRoundMemo.has(game.id)) demoRoundMemo.set(game.id, demoRoundSearch(game));
   return demoRoundMemo.get(game.id);
 }
+// ---------- Three games of sound: The Rhyme Train, Drum It Back, Keep the Band Together (pass QZ, engineer GC) ----------
+// In plain terms: what each round of these games deals, and how a child's play is judged. The boards in ui.jsx only draw it.
+//
+// The Rhyme Train. HITCH_FAMILIES are the words that rhyme, three to a family, each said and drawn in Rhyme time. A round is
+// three trains from three families. Each engine carries one word (engine), six cars wait (cars), and exactly two of them rhyme with
+// it (right). One wrong car starts like the engine's word (cat and cup), because a small child often listens to the front of a word;
+// the other wrong cars are any words of the course. No two wrong cars rhyme with each other, and none sounds nearly like the engine
+// (HITCH_NEAR: sock beside dog, cup beside bug), so there is never a second fair answer.
+export const HITCH_FAMILIES = [['cat', 'hat', 'bat'], ['dog', 'log', 'frog'], ['sock', 'block', 'rock'], ['boat', 'coat', 'goat'], ['bug', 'rug', 'jug']];
+const HITCH_PAIRS = [['ball', 'wall'], ['moon', 'spoon'], ['bear', 'chair'], ['sun'], ['pig', 'wig'], ['hen'], ['cup'], ['bed'], ['fish'], ['duck']];
+const HITCH_NEAR = [['dog', 'sock'], ['dog', 'ball'], ['sock', 'ball'], ['bug', 'cup'], ['bug', 'sun'], ['bug', 'duck'], ['sock', 'duck']];   // each family by its first word
+// The engines, each with the wrong cars that start the way it does.
+export const HITCH_ENGINES = { cat: ['cup', 'coat'], hat: ['hen'], bat: ['bear', 'bed', 'boat'], dog: ['duck'], frog: ['fish'], sock: ['sun'], block: ['bed', 'bear'], rock: ['rug'], boat: ['ball', 'bear', 'bat'], coat: ['cup', 'cat'], bug: ['bed', 'bear', 'ball'], rug: ['rock'] };
+const HITCH_PIC = new Set(['cat', 'frog', 'bear', 'fish', 'duck']);   // the animals whose drawing is a pic: token; every other word is an icon
+export const hitchPic = (word) => `${HITCH_PIC.has(word) ? 'pic' : 'icon'}:${word}`;
+const hitchFamily = (word) => [...HITCH_FAMILIES, ...HITCH_PAIRS].find((f) => f.includes(word));
+export const hitchRhymes = (a, b) => a !== b && hitchFamily(a) === hitchFamily(b);
+const hitchNear = (a, b) => { const [x, y] = [hitchFamily(a)[0], hitchFamily(b)[0]]; return HITCH_NEAR.some(([p, q]) => (p === x && q === y) || (p === y && q === x)); };
+export function hitchRounds(round) {
+  const rnd = lcgRandom(round * 7919 + 211);
+  return shuffle(rnd, HITCH_FAMILIES).slice(0, 3).map((family) => {
+    const engine = pick(rnd, family.filter((w) => HITCH_ENGINES[w])); const right = family.filter((w) => w !== engine);
+    const wrong = [pick(rnd, HITCH_ENGINES[engine])];
+    for (const f of shuffle(rnd, [...HITCH_FAMILIES, ...HITCH_PAIRS])) { if (wrong.length >= 4) break; const w = pick(rnd, f); if (f !== family && !hitchNear(w, engine) && !wrong.some((x) => hitchFamily(x) === f)) wrong.push(w); }
+    return { engine, right, alike: wrong[0], cars: shuffle(rnd, [...right, ...wrong]) };
+  });
+}
+// What the voice says: the engine's word as a train comes in, the two words side by side after a car is tried (the way the lesson
+// says cat and hat), and the whole family as the train leaves.
+export function hitchLine(what, engine, word = '', all = []) {
+  const E = capFirst(engine); const W = capFirst(word);
+  return what === 'ask' ? `${E}. Which cars rhyme with ${engine}?` : what === 'yes' ? `${E}. ${W}. They rhyme!` : what === 'no' ? `${E}. ${W}. They do not rhyme.` : what === 'go' ? `${capFirst(all[0])}, ${all[1]} and ${all[2]} all rhyme. All aboard!` : `${W}.`;
+}
+
+// Drum It Back. A beat is a run of letters: c is a clap, t a tap on the drum, s a shake and w a wait. A round is six beats that grow
+// from three to five (DRUM_LENGTHS). The first has no wait; each later one has exactly one, and always between two sounds, since a wait
+// at the very start or end could not be heard. No beat is one sound over and over, and no beat comes twice in a round.
+export const DRUM_LENGTHS = [3, 3, 4, 4, 4, 5];
+export const DRUM_SOUNDS = ['c', 't', 's', 'w'];
+export const DRUM_NAMES = { c: 'Clap', t: 'Tap', s: 'Shake', w: 'Wait' };
+export function drumRounds(round) {
+  const rnd = lcgRandom(round * 6151 + 37); const out = [];
+  DRUM_LENGTHS.forEach((n, k) => { for (;;) {
+    const beat = Array.from({ length: n }, () => pick(rnd, ['c', 't', 's'])); if (k > 0) beat[1 + Math.floor(rnd() * (n - 2))] = 'w';
+    const row = beat.join(''); if (new Set(row.replace('w', '')).size > 1 && !out.includes(row)) { out.push(row); break; }
+  } });
+  return out;
+}
+// A row of sounds as the moments it plays them, in thousandths of a second. The waits are in the list too, with no sound (a picture
+// still moves for them, so a child with the sound off sees the wait).
+export const DRUM_STEP_MS = 560;
+export function drumTimes(row, step = DRUM_STEP_MS, from = 0) { return [...row].map((s, i) => ({ s, i, at: from + i * step })); }
+
+// Keep the Band Together. A card is four beats in the lesson's three signs: q is a quarter note, e two eighth notes and r a quarter
+// rest. A round is four cards, slow (largo) and fast (allegro) by turns. The first card has a rest and quarter notes; the second has
+// eighth notes; the last two have both. So tapping once on every beat is never right, nor is tapping without a stop. A card never
+// begins or ends on a rest, so a child always knows when to come in.
+export const BAND_BEAT_MS = { largo: 1000, allegro: 700 };
+export function bandRounds(round) {
+  const rnd = lcgRandom(round * 5003 + 89); const out = [];
+  const all = ['q', 'e', 'r'].flatMap((a) => ['q', 'e', 'r'].flatMap((b) => ['q', 'e', 'r'].flatMap((c) => ['q', 'e', 'r'].map((d) => a + b + c + d)))).filter((x) => x[0] !== 'r' && x[3] !== 'r');
+  const count = (x, s) => x.split(s).length - 1;
+  const fits = [(x) => count(x, 'r') === 1 && !count(x, 'e'), (x) => !count(x, 'r') && count(x, 'e') === 1, (x) => count(x, 'r') === 1 && count(x, 'e') === 1, (x) => count(x, 'r') === 1 && count(x, 'e') >= 1];
+  fits.forEach((fit, k) => { const signs = pick(rnd, all.filter((x) => fit(x) && !out.some((o) => o.signs === x))); out.push({ signs, tempo: k % 2 === 0 ? 'largo' : 'allegro', beat: BAND_BEAT_MS[k % 2 === 0 ? 'largo' : 'allegro'] }); });
+  return out;
+}
+// The sounds of a card, each with its sign (i) and its moment in beats: a quarter note is one, two eighth notes are two, a rest none.
+export function bandOnsets(signs) { return [...signs].flatMap((s, i) => (s === 'q' ? [{ i, at: i }] : s === 'e' ? [{ i, at: i }, { i, at: i + 0.5 }] : [])); }
+// How a child's taps fit a card. taps are moments in thousandths of a second; the first tap is where the card starts, so a slow tablet
+// is never the child's fault. A tap belongs to the nearest sound still waiting, a third of a beat early or late (BAND_WINDOW). A sound
+// with no tap is missed, and a tap that belongs to no sound is extra. Each sign comes back right, missed or extra; an extra tap marks
+// the sign it fell on, so a tap in the rest marks the rest.
+export const BAND_WINDOW = 1 / 3;
+export function bandJudge(signs, beat, taps) {
+  const onsets = bandOnsets(signs).map((o) => ({ ...o, hit: false })); const marks = [...signs].map(() => 'right'); const first = taps.length ? taps[0] : 0;
+  for (const t of taps) { const at = (t - first) / beat; let best = null; for (const o of onsets) if (!o.hit && Math.abs(o.at - at) <= BAND_WINDOW + 1e-9 && (!best || Math.abs(o.at - at) < Math.abs(best.at - at))) best = o;
+    if (best) best.hit = true; else marks[Math.max(0, Math.min(signs.length - 1, Math.floor(at + 0.2)))] = 'extra'; }
+  for (const o of onsets) if (!o.hit && marks[o.i] === 'right') marks[o.i] = 'missed';
+  return { marks, ok: marks.every((m) => m === 'right') };
+}
+// The band's song at the end: the four cards one after another at one beat, a drum on every sound and a bell or a piano singing over
+// it, five notes that always sound well together. A rest is quiet here too.
+export const BAND_SONG_BEAT_MS = 520;
+const BAND_TUNE = [[1, 3, 4, 3, 4], [5, 4, 3, 4, 3], [3, 4, 5, 4, 5], [4, 3, 3, 1, 1]];
+export function bandSong(cards) {
+  const drum = []; const tune = [];
+  cards.forEach((c, k) => bandOnsets(c.signs).forEach((o, n, list) => { const at = Math.round((k * 4 + o.at) * BAND_SONG_BEAT_MS); drum.push({ at, note: 3, loud: 3 }); tune.push({ at, note: k === 3 && n === list.length - 1 ? 1 : BAND_TUNE[k][n % 5], loud: 3 }); }));
+  return [{ v: 'd', notes: drum }, { v: 'p', notes: tune }];
+}
+// The sounds these games play, each made here by arithmetic, all at one loudness: c is a clap (three quick bursts of noise, as two hands
+// make), t and d the course's own drum, s a shaker (a hiss that swells and stops) and k a click of two sticks. A wait has no sound.
+export const BEAT_LEVEL = 0.6; const BEAT_SOUNDS = {};
+export function beatSamples(s) {
+  if (BEAT_SOUNDS[s]) return BEAT_SOUNDS[s]; const fs = SOUND_RATE;
+  if (s === 't' || s === 'd') { const y = Float32Array.from(qwrTone('d', 3, 3)); const top = y.reduce((m, v) => Math.max(m, Math.abs(v)), 0); return (BEAT_SOUNDS[s] = y.map((v) => (v / top) * BEAT_LEVEL)); }
+  const n = Math.round({ c: 0.16, s: 0.17, k: 0.07 }[s] * fs); const x = new Float64Array(n); let a = s === 'c' ? 23 : 71; const noise = () => { a = (a * 16807) % 2147483647; return a / 1073741823.5 - 1; };
+  let low = 0; let slow = 0;
+  for (let i = 0; i < n; i++) { const t = i / fs;
+    if (s === 'k') { x[i] = (Math.sin(2 * Math.PI * 1850 * t) + 0.5 * Math.sin(2 * Math.PI * 2740 * t)) * Math.exp(-t / 0.011); continue; }
+    const v = noise(); low += (v - low) * (s === 'c' ? 0.34 : 0.9); slow += (low - slow) * (s === 'c' ? 0.12 : 0.55); const hiss = low - slow;
+    x[i] = hiss * (s === 'c' ? [0, 0.011, 0.023].reduce((m, d, k) => m + (t >= d ? Math.exp(-(t - d) / (k === 2 ? 0.03 : 0.004)) : 0), 0) : Math.min(1, t / 0.05) * (t < 0.07 ? 1 : Math.exp(-(t - 0.07) / 0.022))); }
+  let top = 0; for (let i = 0; i < n; i++) { x[i] *= Math.min(1, i / (0.001 * fs)) * Math.min(1, (n - i) / (0.01 * fs)); top = Math.max(top, Math.abs(x[i])); }
+  return (BEAT_SOUNDS[s] = Float32Array.from(x, (v) => (v / top) * BEAT_LEVEL));
+}
+
 // The space shooter's rules (pass MI, Mikey: "let's make the objects being shot speed up gradually and keep going, even past the
 // 10 rounds it's set to now.  I want them to basically go until failure.  That said, we probably shouldn't have a correct object
 // immediately over an incorrect one because you have to wait for the incorrect one to pass then quickly tap to catch the right
@@ -20556,9 +20691,13 @@ function PREK_READING_MODULES() { return [
         { say: 'Cat and dog do not rhyme. One ends in at, and the other ends in og.', show: { kind: 'letters', text: 'cat dog' } },
         { say: 'Ball and wall rhyme. They end the same way.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'wall' } } },
         { say: 'Dog, log and frog all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'log' }, { kind: 'pic', name: 'frog' }] } },
+        // Pass QZ (GC): three more families, each word drawn, so that every train in The Rhyme Train carries words this lesson says.
+        { say: 'A goat in a coat sits in a boat, and goat, coat and boat all rhyme!', show: { kind: 'row', items: [{ kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'boat' }] } },
         { say: 'Moon and spoon rhyme.', show: { kind: 'pair', a: { kind: 'icon', name: 'moon' }, b: { kind: 'icon', name: 'spoon' } } },
         { say: 'Bear and chair rhyme.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'icon', name: 'chair' } } },
+        { say: 'A bug on a rug looks at a jug, and bug, rug and jug all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'rug' }, { kind: 'icon', name: 'jug' }] } },
         { say: 'Sock, block and rock all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'block' }, { kind: 'icon', name: 'rock' }] } },
+        { say: 'Cat and hat rhyme, and bat rhymes with them too, because all three words end with at.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'bat' }] } },
         { say: 'Hat, cat, log. Hat and cat rhyme, and log does not rhyme with them.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'log' }] } },
         { say: 'Listen to the end of each word. If the ends sound the same, the words rhyme.', show: { kind: 'letters', text: 'cat hat', highlight: 'at' } },
       ],
@@ -109573,7 +109712,7 @@ export const COURSE_GAMES = {
   'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
   'history-1': ['pairs-history-1'],   // pass QW: pictures of the course's symbols, two of every board easy to mix up
   'civics-2': ['jump-differences'],
-  'music-1': ['maze-big'],
+  'music-1': ['maze-big', 'drum-music-1'],
   'music-4': ['pairs-music'],
   'health-1': ['pairs-health-1'],   // pass QX: pictures of the course's lessons, two of every board easy to mix up
   'health-k': ['dots-rocket'],
@@ -109625,8 +109764,8 @@ export const COURSE_GAMES = {
   'tech-7': ['sprint-tech-7'],
   'civics-3': ['map-continents', 'sprint-civics-3'],
   'science-2': ['pairs-more'],
-  'first-steps-pk': ['pairs-first-steps', 'dots-fish'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
-  'first-sounds-pk': ['spot-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
+  'first-steps-pk': ['pairs-first-steps', 'dots-fish', 'drum-first-steps'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
+  'first-sounds-pk': ['spot-first-sounds', 'hitch-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
   'counting-k': ['maze-small'],
   'letters-k': [],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night

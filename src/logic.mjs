@@ -3070,8 +3070,8 @@ export const GAMES = [
   { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
   // GD (pass QZ): the word games and the flower stall. after names the lesson each game follows, which GA's switch reads.
   { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
-  { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
   { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
+  { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -6557,8 +6557,7 @@ function LETTER_MODULES() { return [
         { say: 'The middle letter can change too. Map turns into mop, and net turns into nut.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'map' }, { kind: 'icon', name: 'mop' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'net' }, { kind: 'icon', name: 'nut' }] } } },
         { say: 'Bag turns into bug when the middle letter changes, and pan turns into pen.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bag' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'icon', name: 'pan' }, { kind: 'icon', name: 'pen' }] } } },
         { say: 'Bat turns into bag. Which letter changed, the first letter, the middle letter or the last letter? The last letter, because bat ends with tuh and bag ends with guh.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bat' }, { kind: 'icon', name: 'bag' }] } },
-        { say: 'Bus turns into bug when the last letter changes, and cat turns into can.', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'can' }] } } },
-        { say: 'Cat turns into cap too, and cap turns into cup.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'cap' }, { kind: 'icon', name: 'cup' }] } },   // GD (pass QZ): two words the game Change One Letter uses
+        { say: 'Bus turns into bug when the last letter changes, and cat turns into can. Change it again, and you get cap!', show: { kind: 'pair', stack: true, a: { kind: 'row', items: [{ kind: 'icon', name: 'bus' }, { kind: 'icon', name: 'bug' }] }, b: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'can' }, { kind: 'icon', name: 'cap' }] } } },
         { say: 'This word says net. Change one letter, and make it say nut. Which new letter do we need? Nut has the umbrella sound in the middle, so we need the letter u.', show: { kind: 'pair', a: { kind: 'letters', text: 'n e t' }, b: { kind: 'icon', name: 'nut' } } },
         { say: 'You can add a letter too. This word says up. Put the letter c at the start, and now it says cup. The same way, at turns into hat, and an turns into fan.', show: { kind: 'pair', a: { kind: 'letters', text: 'u p' }, b: { kind: 'icon', name: 'cup' } } },
         { say: 'Put the letter t at the end of ten, and it says tent. Put the letter c at the start of lip, and it says clip.', show: { kind: 'row', items: [{ kind: 'icon', name: 'tent' }, { kind: 'icon', name: 'clip' }] } },

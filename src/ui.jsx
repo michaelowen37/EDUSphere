@@ -22004,10 +22004,11 @@ function MythFactGame({ game, round, onScore = null, demo = false }) {
   );
 }
 // ---------- GD (pass QZ): Change One Letter, Word Ladder and The Flower Stall ----------
-// The speaker that says a game's question again, 44 pixels each way, drawn as the other young games draw theirs.
-function HearAgain({ onClick }) {
+// The speaker that says a game's question again, 44 pixels each way, drawn as the other young games draw theirs. Each game marks it for
+// its welcome's pointer (data-demo-replay), which the scripts test reads in the game's own code.
+function HearAgain({ onClick, ...marks }) {
   return (
-    <button type="button" data-demo-replay="" onClick={onClick} aria-label="Hear it again" title="Hear it again" className="edu-press" style={{ flex: '0 0 auto', width: 44, height: 44, borderRadius: 999, border: 'none', background: 'none', color: B.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <button type="button" {...marks} onClick={onClick} aria-label="Hear it again" title="Hear it again" className="edu-press" style={{ flex: '0 0 auto', width: 44, height: 44, borderRadius: 999, border: 'none', background: 'none', color: B.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
     </button>
   );
@@ -22118,7 +22119,7 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
   const words = done ? (ladder ? 'Eight new words! You are at the top.' : 'Six new words! The line is full.') : lit ? swapLine('place', step) : canSpeak() ? 'Listen, and make the new word.' : 'Make the word for the picture.';
   return (
     <div ref={boardRef} className="edu-game-box" data-swap={kind} data-swap-step={k} data-swap-from={step.from} data-swap-hold={holding ? '' : undefined} data-right-hold={made && made.right ? '' : undefined} onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 10 }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={['Listen, and make the new word.', 'Eight new words! You are at the top.', 'Change the middle letter.']} sizeAs={(s) => <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain onClick={() => { if (!holding) ask(swapLine(misses >= 2 ? 'hint' : 'ask', step)); }} />}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={['Listen, and make the new word.', 'Eight new words! You are at the top.', 'Change the middle letter.']} sizeAs={(s) => <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) ask(swapLine(misses >= 2 ? 'hint' : 'ask', step)); }} />}>
         <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center', color: B.ink }}>{words}</p>
       </SpokenRow>
       {!ladder && <SwapLine steps={steps} k={done ? steps.length : k} />}
@@ -22130,13 +22131,14 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
             <svg viewBox="0 0 60 60" width="100%" aria-hidden="true" style={{ display: 'block' }}><path d="M8 24 L2 14 L22 14 L28 24 M52 24 L58 14 L38 14 L32 24" fill="#E3B878" stroke="#7A5526" strokeWidth="2" strokeLinejoin="round" /><path d="M8 24 H52 V54 H8 Z" fill={holdsWord || (lit && step.how === 'drop') ? '#F2C14E' : '#D3A05C'} stroke="#7A5526" strokeWidth="2.4" strokeLinejoin="round" /><path d="M30 30 V46 M23 40 L30 47 L37 40" fill="none" stroke="#5A3A1C" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>)}
       </div>
-      {/* The word. Each tile holds a place; the tile a letter would land on lifts, and so does the place to change after two misses. */}
+      {/* The word. Each tile holds a place; the tile a letter would land on lifts, and the place to change is lit after two
+          misses. A wrong tile's wobble sits on a wrapper, since the tile has a transform of its own. */}
       <div ref={rowRef} data-swap-row={word.join('')} role="group" aria-label={`The word ${step.from}`} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: ladder ? 0 : 8, minHeight: size, width: 'max-content', maxWidth: '100%', margin: '0 auto' }}>
         {word.flatMap((t, i) => {
           const wrong = made && !made.right && made.move.how !== 'drop' && made.move.at === i; const right = done || (made && made.right); const on = over && over.how === 'swap' && over.at === i; const hint = lit && step.how !== 'add' && step.at === i;
           const tile = (
-            <button type="button" key={`t${i}`} data-swap-tile={i} data-demo-drop={demo && !made && step.how === 'swap' && step.at === i ? '' : undefined} data-demo-drag={demo && !made && !done && step.how === 'drop' && step.at === i ? '' : undefined} data-miss={wrong ? '' : undefined} aria-label={`Letter ${t}`} onClick={key} className={wrong ? 'edu-wobble edu-own-edge' : undefined}
-              style={face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, 10vw, 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' })}>{t}</button>);
+            <span key={`t${i}`} className={wrong ? 'edu-wobble edu-own-edge' : undefined} style={{ display: 'flex' }}><button type="button" data-swap-tile={i} data-demo-drop={demo && !made && step.how === 'swap' && step.at === i ? '' : undefined} data-demo-drag={demo && !made && !done && step.how === 'drop' && step.at === i ? '' : undefined} data-miss={wrong ? '' : undefined} aria-label={`Letter ${t}`} onClick={key}
+              style={face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, 10vw, 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' })}>{t}</button></span>);
           return ladder ? [gapAt(i), tile, ...(i === word.length - 1 ? [gapAt(word.length)] : [])] : [tile];
         })}
       </div>
@@ -22204,7 +22206,7 @@ function StallGame({ round, onScore = null, demo = false }) {
   const ghost = drag && drag.moved ? drag : null; const shown = (from, s) => (ghost && ghost.from === from ? { ...s, [ghost.what]: s[ghost.what] - 1 } : s); const face = KID_LOOKS[day.faces[Math.min(k, 3)]];
   return (
     <div className="edu-game-box" data-stall-order={done ? '' : order} data-stall-there={stallCount(counter)} data-stall-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 8 }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={[stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19)]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain onClick={() => { if (!holding) { setNote(null); ask(stallLine('ask', order, null, last)); } }} />}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19)]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(stallLine('ask', order, null, last)); } }} />}>
         <p data-stall-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{words}</p>
       </SpokenRow>
       <svg ref={svgRef} viewBox="0 0 260 288" role="group" aria-label="The flower stall" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(212px, calc((100vh - 290px) * 0.9)))', margin: '0 auto', overflow: 'visible' }}>

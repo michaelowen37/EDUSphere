@@ -30,9 +30,11 @@ from=''; if [ "${1:-}" = --from ] && [ -n "${2:-}" ] && [ $# = 2 ]; then from=$2
 # Since pass NX a resumed run keeps the file, and resume_from keeps in it the lines of the steps it keeps from the killed run.
 slow_file=/tmp/edu_slow.txt; [ -n "$from" ] || : > "$slow_file"
 slow() { if [ $(($2 * 3)) -gt $(($3 * 2)) ]; then echo "NOTE: $1 took $2 of its $3 seconds; raise its limit in check.sh to about twice its time (pass MT)" >> "$slow_file"; fi; }
+# Since pass QY run keeps the command's whole output too, in /tmp/edu_log_<its name>.txt: a step prints only its last line, so a failed
+# check could not be told from the run (pass QW's paper edges and pass QX's question screens each had to be read again to learn which).
 # Since pass NQ run also writes its command's exit code and its limit for the step's record (step, below), to a file, since run often
 # sits in a pipeline, a subshell whose variables the main shell never sees.
-run() { local name=$1 limit=$2 began=$SECONDS code; shift 2; timeout "$limit" "$@"; code=$?; echo "$code $limit" > "${step_run_file:-/dev/null}"
+run() { local name=$1 limit=$2 began=$SECONDS code; shift 2; timeout "$limit" "$@" 2>&1 | tee "/tmp/edu_log_${name//[^A-Za-z0-9]/_}.txt"; code=${PIPESTATUS[0]}; echo "$code $limit" > "${step_run_file:-/dev/null}"
   if [ "$code" = 124 ]; then echo "TIMEOUT: $name was stopped at its $limit-second limit, a hang or a machine slower than the limit allows; read its last lines" | tee -a "$slow_file"
   else slow "$name" $((SECONDS - began)) "$limit"; fi; return "$code"; }
 # check.sh's step times (pass NQ, EARMARKS L20): every step, plain or run under a limit, is timed, so a step's growth is seen and a raised

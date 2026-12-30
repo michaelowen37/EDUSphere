@@ -32533,7 +32533,7 @@ function HISTORY1_SYMBOLS_MODULES() { return [
       example: { kind: 'civic', show: 'song.mountains', caption: 'Purple mountain majesties.' },
       pictures: [{ serial: 'P594', alt: 'A woman in a long dress and a hat, seen from behind, standing on a rocky mountaintop and looking out over wide flat land', step: 1 }],
       script: [
-        { say: 'Long ago, in 1893, a teacher named Katharine Lee Bates went up a high mountain in Colorado. She rode in a wagon, all the way to the top!', show: { kind: 'civic', show: 'song.top' } },
+        { say: 'Long ago, in 1893, a teacher named Katharine Lee Bates went up a high mountain in Colorado. She rode up in a wagon. Near the top the wagon had to stop, and she rode a mule the rest of the way!', show: { kind: 'civic', show: 'song.top' } },
         { say: 'At the top she looked out, and the land seemed as wide as the sea. Katharine put what she saw into a poem. Later, people sang her poem, and it became a song.', show: { kind: 'civic', show: 'song.top' } },
         { say: 'The song is called America the Beautiful, and it is about our land. Katharine wrote the words. The tune is the music you can hum, and a man named Samuel Ward wrote it.', show: { kind: 'icon', name: 'music' } },
         { say: 'Here is how it starts. O beautiful for spacious skies. Spacious means wide open, with lots and lots of room.', show: { kind: 'civic', show: 'song.skies' } },
@@ -32551,7 +32551,7 @@ function HISTORY1_SYMBOLS_MODULES() { return [
         { say: 'Your turn, with a grown-up. Say or sing this verse together. Then look out a window. What do you see that could go in a song?', show: { kind: 'civic', show: 'song.skies' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.5B in part (recite the first stanza and identify the song from the melody of "America the Beautiful"; this lesson teaches the words of the first stanza in order, and leaves out hearing the child recite it, and the melody) and 1.5C (explain the meaning of "America the Beautiful" by Katherine Lee Bates, including features of America\'s landscape), and NCSS Theme III (People, Places, and Environments). The verse is from Katharine Lee Bates, America the Beautiful, 1911, and her trip is as the National Park Service and the Library of Congress tell it.'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026) 1.5B in part (recite the first stanza and identify the song from the melody of "America the Beautiful"; this lesson teaches the words of the first stanza in order, and leaves out hearing the child recite it, and the melody) and 1.5C (explain the meaning of "America the Beautiful" by Katherine Lee Bates, including features of America\'s landscape), and NCSS Theme III (People, Places, and Environments). The verse is from Katharine Lee Bates, America the Beautiful, 1911, and her trip is as the National Park Service and the Library of Congress tell it, with the wagon and the mule in her own words, as the New England Historical Society prints them.'],
     generators: ['qwl-song-picture', 'qwl-song-mean', 'qwl-song-next', 'qwl-song-fit', 'qwl-song-bates', 'qwl-song-write'],
   },
   {
@@ -33414,7 +33414,7 @@ function ARTS1_MODULES() { const c = (...rows) => ({ kind: 'studio', show: rows.
         { say: 'Look at these hands. People made them on the wall of a cave in South America, thousands of years ago. They put a hand on the rock and put color all around it.', show: c('craft.cave') },
         { say: 'People all over the world make art, and they have for a very long time. They make things like this jar, this basket and this quilt.', show: c('craft.jar', 'craft.basket', 'craft.quilt') },
         { say: 'Long ago, Pueblo potters rolled clay into long ropes, coiled the ropes up into a jar, and rubbed it smooth. They painted black lines with brushes made from the yucca plant. Pueblo potters make beautiful jars today, too.', show: c('craft.jar') },
-        { say: 'Gullah families, who are African American, coil grass and sew it into baskets. One basket maker started when she was only five, at her great-grandmother\'s side.', show: c('craft.basket') },
+        { say: 'Gullah families, who are African American, coil grass and sew it into baskets. One basket maker started with her great-grandmother when she was only five.', show: c('craft.basket') },
         { say: 'Diné weavers, also called Navajo, have worked with the wool of their sheep for a very long time. A weaver spins the wool into yarn and weaves a rug on a loom.', show: c('craft.rug') },
         { say: 'More than a hundred years ago, a woman named Elizabeth Salter Smith cut scraps of old cloth into squares and triangles. She sewed them together by hand and made a quilt.', show: c('craft.quilt') },
         { say: 'A mural is a painting as big as a wall. One town in North Carolina has a new one that shows people who helped the town, and anybody walking by can see it.', show: c('craft.mural') },
@@ -65172,7 +65172,7 @@ const QWL_BATES = [
   { k: 'about', q: 'What is America the Beautiful about?', a: 'Our land and its people', w: [['A bell that got lost long ago', 'is not in this song at all.'], ['A birthday party', 'is not in this song at all.']], e: 'Our land and its people. It has skies, grain, mountains and brotherhood in it.' },
   { k: 'how', q: 'How did Katharine know what to put in her song?', a: 'She looked at the land', w: [['She asked a king', 'is not it. No king is in her story.', 'That'], ['She found it deep in a cave', 'is not it. She was up high, in the open air.', 'That']], e: 'She looked at the land and wrote down what she saw.' },
   { k: 'wish', q: 'What is Katharine\'s wish at the end of the first part of the song?', a: 'That people care for each other', w: [['That it would snow', 'is not in the song.'], ['That everyone would move far away', 'is not it. She was glad for our country.']], e: 'That people care for each other. Her word for it is brotherhood.' },
-  { k: 'ride', q: 'How did Katharine get to the top of the mountain?', a: 'In a wagon', w: [['In an airplane', 'is not it. There were no airplanes yet in 1893.'], ['On a boat', 'is for water, and she went up a mountain.']], e: 'In a wagon. It was 1893, and it was a long way up.' },
+  { k: 'ride', q: 'How did Katharine go up the mountain?', a: 'In a wagon', w: [['In an airplane', 'is not it. There were no airplanes yet in 1893.'], ['On a boat', 'is for water, and she went up a mountain.']], e: 'In a wagon, and then on a mule near the top. It was 1893, and it was a long way up.' },
 ];
 function qwlBates(rng) { const r = pick(rng, QWL_BATES); return qwlAsk(rng, { prompt: r.q, answer: r.a, wrong: r.w, k: `bates ${r.k}`, explain: r.e }); }
 // Say what you see: the line that tells about this place. Every line is the answer of its own place.

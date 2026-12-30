@@ -40,7 +40,7 @@
 // 0.689), the light palette's gold sun and rays, the balance (0.836 to 0.869, its stand), the two-way arrows (0.855 to 0.861), 85 of the
 // 197 angles (0.811 to 0.948, the gold arc) and the beaker (0.906 to 0.949, the liquid's top); pass NF edged each in src/ui.jsx with the
 // house's patterns on the dark theme's paper (paperGold, PAPER_GRAY, and a frame, a rule or a deeper shade of a part's own color) and
-// marked the two grids' faint lines as guides, so none waits. Its plant: the day-and-night picture's deeper gold turned back to the
+// marked the two grids' faint lines as guides, so none waits. Its plant: the ray of light's deeper gold turned back to the
 // light palette's gold in the page, as it drew before pass NF, caught; the guides' plants: the first bar graph read with its guides
 // shown falls short (so the guides are what the rule leaves out), a bar marked a guide is caught by the guide's look, and a guide line
 // 1.2 units wide is caught too. Second, More Info's paper boxes: every drawing a choice draws in a box (228 drawings in 176 sheets), shot
@@ -445,9 +445,10 @@ const readPaper = async (scope, visual, where) => {
       if (diagram || v.kind === 'chart') for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
       // The paper's palette (pass NF): a clock, a ten-frame or a fraction bar wears no color of the dark theme's own.
       if (PALETTE_KINDS.includes(v.kind)) { paletteRead += 1; const own = (await colorsIn(page, d.i)).filter((c) => DARK_OWN.includes(c)); if (own.length) darkOwn.push(`${where}: ${nameOf(v)} wears ${own.join(', ')}`); }
-      // The diagrams' plant (pass NF), once, on the day-and-night picture, which reads: its deeper gold (the sun's edge and its rays) turned
-      // back to the light palette's gold, as it was before pass NF, caught.
-      if (plantSun === null && v.kind === 'daynight' && r && r.shares[0] >= BAR && DEEP_GOLD && LIGHT_GOLD) { const p = await shoot(page, d.i, { swap: [DEEP_GOLD, LIGHT_GOLD] }); const rp = p ? await readEdge(page, p, [paper]) : null; plantSun = rp ? rp.shares[0] : -1; }
+      // The diagrams' plant (pass NF), once, on the ray of light and its mirror, which reads: its deeper gold (the ray in and the ray out)
+      // turned back to the light palette's gold, as it was before pass NF, caught. It was made on the day-and-night picture until pass QY:
+      // pass QW's new lessons on the sky drew scenes of their own, so no lesson shows that picture, and the plant had nothing to try.
+      if (plantSun === null && v.kind === 'lightray' && r && r.shares[0] >= BAR && DEEP_GOLD && LIGHT_GOLD) { const p = await shoot(page, d.i, { swap: [DEEP_GOLD, LIGHT_GOLD] }); const rp = p ? await readEdge(page, p, [paper]) : null; plantSun = rp ? rp.shares[0] : -1; }
       // The guides' plants (pass NF), once, on the first bar graph, which reads: read with its guides shown, it falls short, so the guides
       // are what the rule leaves out; a bar marked a guide, caught by the guide's look; and a guide line 1.2 units wide, caught (each put
       // back after its reading).
@@ -558,7 +559,7 @@ ok(`every drawing a lesson's line or a question's own picture puts on the dark t
   { missing: missing.slice(0, 6), unread: unread.slice(0, 4), short: short.map((r) => `${r.name} ${r.share.toFixed(3)} (${r.where})`).slice(0, 12), counts: [rows.length, kindsRead.size], plantTurned, nearMelted, plantWide, barLow, barHigh });
 ok(`the paper is read from the page, not typed into the test (${[...papers].join(', ')}; every paper turned the dark theme's card color, ${PLANT_PAPER}, in the page, read as that color, and the digital clock caught on it)`, papers.size === 1 && [...papers].every((x) => /^#[0-9A-F]{6}$/.test(x)) && plantPaper === PLANT_PAPER && plantDark === true, { papers: [...papers], plantPaper, plantDark });
 ok(`every kind of picture a lesson's line or a question shows is read as a drawing or a diagram or left out by name (${KINDS.length} kinds read as drawings and ${DIAGRAM_KINDS.length} as diagrams since pass NF; writing, a pair and a row left out; a pair planted with a half of a kind no list names, caught)`, unplaced.size === 0 && plantKind === true, { unplaced: [...unplaced].slice(0, 6) });
-ok(`every diagram, chart, map and number line a lesson's line or a question puts on the dark theme's paper reads at its edge as a drawing does, its guides aside, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the paper (${dRows.length} diagrams of ${dKinds.size} kinds) (pass NF, EARMARKS A98; the day-and-night picture's deeper gold turned back to the light palette's gold, planted, caught at ${typeof plantSun === 'number' ? plantSun.toFixed(3) : plantSun})`,
+ok(`every diagram, chart, map and number line a lesson's line or a question puts on the dark theme's paper reads at its edge as a drawing does, its guides aside, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the paper (${dRows.length} diagrams of ${dKinds.size} kinds) (pass NF, EARMARKS A98; the ray of light's deeper gold turned back to the light palette's gold, planted, caught at ${typeof plantSun === 'number' ? plantSun.toFixed(3) : plantSun})`,
   dShort.length === 0 && dRows.length >= LEAST.diagrams && dKinds.size >= LEAST.diagramKinds && caught(plantSun),
   { shortKinds: byKind(dShort), short: dShort.map((r) => `${r.name.slice(0, 80)} ${r.share.toFixed(3)} (${r.where})`).slice(0, 8), counts: [dRows.length, dKinds.size], plantSun });
 ok(`every guide a diagram marks is a guide: a bare line no wider than ${GUIDE_WIDEST} unit, in a kind GUIDED names (${GUIDED.join(', ')}), hidden for the shot since it is drawn faint on purpose (${guidesRead} guides; pass NF; the first bar graph read with its guides shown fell short at ${typeof guidesShown === 'number' ? guidesShown.toFixed(3) : guidesShown}, so the guides are what the rule leaves out; a bar marked a guide, planted, caught; a guide line 1.2 units wide, planted, caught)`,

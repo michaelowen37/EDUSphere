@@ -102977,7 +102977,7 @@ export const WONDER = [
     prompt: 'Electric lights made the night bright. Was anything good about the dark?',
     options: ['Yes, lots', 'Not much', 'Not sure'],
     simple: [
-      { voice: 'A scientist says', says: 'After a storm put out our lights, Dad took me outside. Technically, I counted forty stars before I lost count.' },
+      { voice: 'A scientist says', says: 'After a storm put out our lights, Dad and I looked up. Technically, I counted forty stars before I lost count.' },
       { voice: 'An artist says', says: 'Mom lit one candle for supper. Our kitchen turned small and gold, and everybody leaned in close.' },
       { voice: 'A grandparent of faith says', says: 'Each evening my grandmother lit one small lamp with a thank you. I believe darkness taught her what light was worth.' },
       { voice: 'A skeptic says', says: 'Grandpa said dark nights were better. I think they were better for stories and worse for finding socks.' },

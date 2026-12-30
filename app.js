@@ -17442,6 +17442,484 @@ function standardsTaught(plans, fw, moduleIds) {
         }
     return inCodeOrder([...found.values()]);
 }
+const IN_PERSON_ENDS = {
+    talk: "The app can't hear your child, so you are the one who listens.",
+    move: "The app can't see your child move, so you are the one who watches.",
+    make: "The app can't see what your child makes, so you are the one to show it to.",
+    hold: "A screen can't hand your child the real thing. That part is yours to give.",
+    friend: "The app can't take a turn or be a friend. That part needs you, or another child.",
+    care: 'The app can only show it. Doing it for real is yours to do together.',
+};
+const IN_PERSON_WRITTEN = {
+    'read-the-sentence': { kind: 'talk', line: 'Write three short words on paper, such as hen, mud and log, and ask your child to read each one alone. Then open an easy book and listen to one whole page.' },
+    'read-it-like-talk': { kind: 'talk', line: 'Pick an easy page and let your child read it to you twice, once for the words and once like talking. Say one thing that sounded better the second time.' },
+    'fix-it-as-you-read': { kind: 'talk', line: 'While your child reads a page to you, wait when a word comes out wrong. Count to three in your head before you help, and then ask, did that make sense?' },
+    'what-happened': { kind: 'talk', line: 'After a story tonight, ask your child to tell it back: who was in it, where it was, and what happened first, then and last. Then ask why one of them did what they did.' },
+    'red-and-blue': { kind: 'talk', line: 'Walk around one room together and hunt for three red things and three blue things. Let your child say the color of each one out loud.' },
+    'find-the-match': { kind: 'hold', line: 'Tip a few clean socks out of the basket and let your child find the pairs. Ask how the two in each pair are the same.' },
+    'match-the-animals': { kind: 'hold', line: 'Put out a few toy animals or animal pictures, two of them alike. Ask your child to find the two that are the same, and to show you how the others are different.' },
+    'big-and-small': { kind: 'hold', line: 'Stand one of your shoes beside one of your child\'s, and ask which is bigger. Then lay two spoons side by side, with their ends even, and ask which one is longer.' },
+    'one-and-two': { kind: 'talk', line: 'Put two shoes side by side and count them out loud together, one, two. Do the same with two socks. Then hold up one spoon and ask, how many now?' },
+    'more-or-fewer': { kind: 'hold', line: 'Put three spoons on one plate and five on another. Let your child touch and count each group, and tell you which plate has more.' },
+    'first-marks': { kind: 'make', line: 'Give your child a fat crayon and a big sheet of paper, and draw rain together: lines down, lines across, then round puddles. If you have child-safe scissors, sit close and let your child snip the edge of the paper.' },
+    'three-dots': { kind: 'make', line: 'Draw three big dots on paper, not in a row, and write 1, 2 and 3 beside them. Let your child join them in order with a crayon and then go back to 1, and ask what shape came out.' },
+    'yellow-and-green': { kind: 'talk', line: 'At the table or outdoors, ask your child to point to something yellow and something green, and to name each color. Then swap, so your child gets to quiz you.' },
+    'triangles-too': { elsewhere: 'rectangles-too' },
+    'big-and-little': { kind: 'hold', line: 'Put out three cups or bowls, big, middle-size and little, like the three bears\' bowls. Ask your child to hand you the biggest and then the littlest, and to say which one is left.' },
+    'four-feelings': { kind: 'talk', line: 'At a quiet moment, make a happy, a sad, a mad and a scared face for each other, and guess which is which. Then tell your child one feeling you had today, and ask about one of theirs.' },
+    'try-again': { kind: 'make', line: 'Build a tower of blocks or plastic cups together, as tall as it will go. When it falls, breathe out slowly with your child and ask, what is another way to try?' },
+    'help-a-friend': { kind: 'friend', line: 'When someone at home looks sad or tired, quietly point it out to your child and ask, what kind thing could we do? Then do it together.' },
+    'one-more-one-fewer': { kind: 'hold', line: 'Put two blocks on a plate and ask how many. Add one more, then take one away, and let your child count the plate each time.' },
+    'join-in-play': { kind: 'friend', line: 'The next time other children are playing, stand with your child and watch their game for a moment. Then practice the words together: can I play too?' },
+    'say-what-you-need': { kind: 'talk', line: 'At snack time or bedtime, wait a moment before you help, and let your child tell you in words just what they need. Say back what you heard, so your child knows the words worked.' },
+    'voice-to-fit': { kind: 'talk', line: 'Put a doll or a teddy to bed and whisper good night to it together. Then ask your child to tell you one thing slowly, facing you, so you can understand every word.' },
+    'rectangles-too': { kind: 'hold', line: 'Go on a rectangle hunt: a door, a book, a window, a cereal box. Let your child run a finger around each one and count its four corners.' },
+    'show-how-many': { kind: 'make', line: 'Say, show me three, and count the fingers that go up. Then each of you draws three dots on paper, and you try again with two, four and five.' },
+    'circle-and-square': { elsewhere: 'triangles-too' },
+    'not-the-same': { kind: 'hold', line: 'Put three spoons and one fork in a row. Ask your child which one is different, and what makes it different.' },
+    'listen-and-tap-pictures': { kind: 'talk', line: 'Look out of a window together and take turns naming what you see, up in the sky and down on the ground. Never look right at the sun.' },
+    'animal-sounds': { kind: 'talk', line: 'Take turns being an animal: one of you makes its sound, and the other names it. Then ask your child one more thing about that animal, such as where it lives.' },
+    'two-steps': { elsewhere: 'two-steps-more' },
+    'two-ideas': { kind: 'talk', line: 'Ask for something with two ideas and the word and, such as, bring me something that is little and blue. Then let your child ask you for one.' },
+    'two-ideas-more': { kind: 'talk', line: 'Say one sentence with two ideas about the people at home, such as, I have the spoon, and you have the cup. Then ask, who has the cup? Wait for an answer in words.' },
+    'learning-words': { kind: 'talk', line: 'Use the words match, same and different while you tidy up: find the lid that matches this pot. Then ask your child to use one of those words to give you a job.' },
+    'count-and-sort-words': { kind: 'hold', line: 'Tip out some blocks or crayons and ask your child to sort them into groups by color, and then to count one group. Ask, how many? Wait for the last number.' },
+    'people-and-events': { kind: 'talk', line: 'Look at family photos or a picture book together and ask, who is this, and how do they help? Let your child name each person.' },
+    'things-that-happen': { kind: 'talk', line: 'At bedtime, talk through the day together: what happened, what was the best part, and what comes tomorrow. Let your child do most of the telling.' },
+    'voice-up-and-down': { kind: 'talk', line: 'Ask a short question, like, is it a cup? Let your child copy how your voice goes up at the end. Then say it as telling, it is a cup, and listen for your child\'s voice coming down.' },
+    'say-a-sentence': { kind: 'talk', line: 'Point to something in the room and say one short sentence about it. Ask your child to say one too, and then to tell you one more thing about it.' },
+    'one-cat-two-cats': { kind: 'talk', line: 'Hold up one sock and then two, and let your child say, one sock, two socks. Then ask, what did we do yesterday? If a word comes out wrong, just say it back the right way.' },
+    'words-in-a-sentence': { kind: 'talk', line: 'Say a short sentence slowly, such as, we like soup, and clap once for each word together. Then let your child pick a sentence for you both to clap.' },
+    'two-words-make-one': { kind: 'talk', line: 'Say two words with a little gap between them, such as rain, bow, and ask your child what one word they make. Then say bedtime, and ask for its two words.' },
+    'cat-or-hat': { kind: 'talk', line: 'Say one of two words that sound almost alike, such as bear or chair, and ask your child to show you which one you said. Swap, so your child gets to try to trick you.' },
+    'sun-and-sock': { kind: 'talk', line: 'Pick a starting sound, such as sss, and take turns saying words that start with it. Then make up one silly sentence together in which every word starts the same.' },
+    'dog-and-frog': { kind: 'talk', line: 'Say a word in two parts, such as mmm, ap, and let your child put it together. Try three or four words for things you can both see.' },
+    'sounds-in-a-word': { kind: 'talk', line: 'Play I spy with first sounds: I spy something that starts with buh. Then let your child spy one for you.' },
+    'letters-and-sounds': { kind: 'talk', line: 'Write M, S and B on three sheets of paper and lay them on a table. Say a sound, and let your child say it back and put a toy on its letter. Then show your child the first letter of their own name.' },
+    colours: { kind: 'talk', line: 'Look at what each of you is wearing and name every color you can find. Then ask your child how your clothes are alike and how they are different.' },
+    'same-and-different': { kind: 'talk', line: 'Tip out the crayons and ask your child to find two that match in every way. Then hold up two that do not match and ask what is different: the color, the shape or the size?' },
+    'match-the-things': { kind: 'talk', line: 'Put two things side by side, such as a spoon and a fork, and ask what is the same about them and what is different. Let your child pick the next two.' },
+    'match-the-water-animals': { kind: 'talk', line: 'Ask your child to tell you three things about a whale, a fish or a duck. If you have toy animals or an animal book, sort the ones that swim from the ones that do not.' },
+    'match-the-land-animals': { kind: 'talk', line: 'Look at a pet, a toy animal or a picture, and ask your child to tell you about its ears, its eyes and its feet. Then describe an animal yourself, and let your child guess it.' },
+    'match-the-shapes': { kind: 'talk', line: 'Put a plate, a book and a square napkin on the table. Ask your child to name the shape of each one, and to tell you how two of them are different.' },
+    'match-the-solids': { kind: 'hold', line: 'Gather a ball, a block and a can with its lid still on, and let your child try to roll each one and stack each one. Ask which one can do both.' },
+    'more-and-fewer-5': { kind: 'hold', line: 'Lay a row of spoons beside a row of forks, up to ten in each, and match them one with one. Ask which row has more, which has fewer, or whether they are the same number.' },
+    'bigger-and-smaller': { kind: 'hold', line: 'Build two block towers on the floor and ask which is taller and which is lower. Then build two that are the same, and ask your child how they can tell.' },
+    'patterns': { kind: 'make', line: 'Lay out forks and spoons in a pattern, such as fork, fork, spoon, fork, fork, spoon, and ask what comes next. Then let your child make a pattern for you to finish.' },
+    'count-to-3': { kind: 'talk', line: 'Count three real things together, such as three steps or three cups. Then write 1, 2 and 3 on paper and ask your child to name the one you point to.' },
+    'first-strokes': { kind: 'make', line: 'Draw wavy lines and zigzags on paper for your child to go over with a crayon, from the top down and from left to right. With child-safe scissors, and you beside them, let your child snip along one straight line.' },
+    'connect-the-dots': { kind: 'talk', line: 'Write the numbers 1 to 10 on ten pieces of paper and mix them up on the floor. Call out a number for your child to find, then swap, and let your child call one for you.' },
+    'draw-the-shapes': { kind: 'make', line: 'Draw a big circle, a square and a triangle, and let your child draw one of each beside yours. With child-safe scissors, and you close by, help your child cut one shape out.' },
+    'taking-turns': { kind: 'friend', line: 'Play a quick game that needs turns, such as rolling a ball back and forth or stacking one block each. Say, my turn, your turn, out loud as you go.' },
+    'big-bigger-biggest': { kind: 'hold', line: 'Gather three things of one kind, such as three shoes or three books, and ask your child to line them up from smallest to biggest. Let your child tell you which is which.' },
+    'helpers-all-around': { kind: 'talk', line: 'Talk about the helpers in your own family and on your own street: who cooks, who drives the bus, who brings the mail. Ask your child how two of them work together to keep people safe.' },
+    'feelings-show': { kind: 'care', line: 'When a big feeling comes this week, breathe together: pretend to smell a flower, and pretend to blow out a candle. Later, when all is calm, ask your child what the feeling was and what helped.' },
+    'how-friends-feel': { kind: 'talk', line: 'Tell your child about a time you felt worried or embarrassed, and what you did. Then ask, has that ever happened to you?' },
+    'when-it-is-hard': { kind: 'move', line: 'Set a laundry basket on the floor and take turns tossing a rolled-up sock into it. When one misses, ask your child, what is another way to try?' },
+    'stay-with-it': { kind: 'care', line: 'Give your child one small job to finish from start to end, such as putting every book back on the shelf. Stay near, and if something pulls your child away, say, first we finish, then we play.' },
+    'take-care-of-things': { kind: 'care', line: 'At cleanup time, pick three things together and ask your child where each one lives. Let your child put each one back alone, with every lid and cap closed.' },
+    'good-friend': { kind: 'friend', line: 'Use two soft toys to act out a small problem: one wants blocks, and one wants ball. Ask your child what the toys could say, and when they should go and get a grown-up.' },
+    'play-together': { kind: 'friend', line: 'Before a visit or a trip to the park, practice a hello with your child: a smile, a wave, and, hi, what is your name? Then stay close while your child tries it with one child.' },
+    'play-with-a-plan': { kind: 'friend', line: 'Plan a pretend game together before you start: what you will play, and who does each part. Play it for five minutes, and let your child change the plan by asking, is that okay?' },
+    'say-it-to-fit': { kind: 'talk', line: 'Play a voice game: whisper in the bedroom, and use an inside voice at the table. The next time you are outdoors, let your child call out, over here! Then ask which voice fits a library.' },
+    'any-size-any-turn': { kind: 'hold', line: 'Cut a triangle, a rectangle and an oval out of paper yourself, and turn them every which way on the table. Ask your child to name each one, however it lies.' },
+    'show-ten': { kind: 'hold', line: 'Say a number from six to ten and ask your child to show it on two hands. Then ask your child to count out that many spoons or crayons, one at a time, and to stop at the number.' },
+    'listen-for-rhymes': { elsewhere: 'first-sounds' },
+    'first-sounds': { elsewhere: 'listen-for-rhymes' },
+    'which-came-first': { kind: 'talk', line: 'Clap your hands, then tap the table, and ask your child which sound came first. Swap, so your child makes two sounds for you to put in order.' },
+    'which-came-second': { kind: 'talk', line: 'Line up three toys at a door and ask your child which is first, which is in the middle and which is last. Let your child move them and ask you.' },
+    'big-letters': { kind: 'talk', line: 'Look for big letters on a cereal box, a sign or a book cover, and ask your child to name the ones they know. Then show your child the first letter of their own name.' },
+    'first-letter-tracing': { kind: 'make', line: 'On plain paper, with no dots to follow, ask your child to write L, T and O with a crayon, each one from the top. Name each letter together when it is done.' },
+    'more-big-letters': { kind: 'make', line: 'Write I, H and E in the air together with big arm strokes, and then on paper with a crayon. Ask your child whether any of the three is in their own name.' },
+    'trace-straight-letters': { kind: 'make', line: 'Let your child write L, T and F big, with chalk on a board or a marker on a large sheet. Then let your child make a card for someone, with any marks and letters they choose.' },
+    'three-steps': { elsewhere: 'three-steps-more' },
+    'more-learning-words': { kind: 'talk', line: 'Ask your child to give you a direction that tells a size, a color and a thing, such as, bring me the big blue cup. Follow it exactly, even when it comes out funny.' },
+    'sort-and-shape-words': { kind: 'talk', line: 'Put a hat or a cup on the table and take turns saying words that rhyme with it, real or silly. Then ask your child to find something in the room with four corners.' },
+    'words-go-together': { kind: 'talk', line: 'Name a group, such as animals, clothes or things with wheels, and take turns naming one thing in it until somebody runs out. Let your child choose the next group.' },
+    'opposites-and-same': { kind: 'talk', line: 'Play opposites as you go about the house: you say up, and your child says down; you say fast, and your child says slow. Then ask for another word that means happy.' },
+    'things-we-do': { kind: 'talk', line: 'Act out drinking, cutting or sleeping without a word, and let your child guess the action and name the thing that goes with it. When a new word comes up in a book this week, stop and ask what it might mean.' },
+    'voice-tells-more': { kind: 'talk', line: 'Say, we are going home, once in a happy voice and once in a sad one, and ask your child which was which. Then let your child say a sentence two ways for you to guess.' },
+    'longer-sentences': { kind: 'talk', line: 'Ask your child one why question at dinner, and wait for an answer with because in it. Then ask for one more thing about the same topic.' },
+    'words-that-change': { elsewhere: 'she-he-and-they' },
+    'she-he-and-they': { elsewhere: 'words-that-change' },
+    'count-the-words': { kind: 'talk', line: 'Say a sentence about your day slowly, and let your child put down one block for each word. Count the blocks together, and then try a longer sentence.' },
+    'clap-the-beats': { elsewhere: 'put-beats-together' },
+    'same-word-or-different': { elsewhere: 'listen-for-rhymes' },
+    'put-beats-together': { kind: 'talk', line: 'Say a word in beats with a gap between them, such as ta, ble, and let your child say it whole. Use the names of things on the dinner table.' },
+    'think-of-a-word': { elsewhere: 'listen-for-rhymes' },
+    'star-and-spoon': { elsewhere: 'listen-for-rhymes' },
+    'make-a-rhyme': { elsewhere: 'first-sounds' },
+    'very-first-sound': { elsewhere: 'listen-for-rhymes' },
+    'sound-by-sound': { elsewhere: 'listen-for-rhymes' },
+    'hear-it-in-the-name': { kind: 'make', line: 'Write your child\'s first name in big letters and say each letter\'s name together. If a B, T, K, J or Z is in it, say that letter\'s sound too. Names have their own ways, so a letter may say something else there, and that is fine.' },
+    'end-of-the-name': { kind: 'make', line: 'Write the first names of the people at home on paper and hunt for M, S, F, L and R in them. Each time your child finds one, say the name slowly, and listen for whether you can hear that letter\'s sound.' },
+    'start-or-end': { kind: 'hold', line: 'Read the big letters on a food box together. Ask your child to point to any P, D, N or X, and to say the sound it makes.' },
+    'hear-it-in-a-word': { kind: 'talk', line: 'Look for a C, G, H or W in a name or on a box at home. Say the sound that starts cat, goat, hat or wagon, whichever one fits, and think of one more word that starts the same way.' },
+    'q-v-and-y': { kind: 'talk', line: 'Say van and fan slowly together, each with a hand on your own throat, and feel which one buzzes at the start. Then look for a V, a Q or a Y on one page of any book.' },
+    'a-e-and-i': { kind: 'talk', line: 'Write A, E and I on three pieces of paper. Say apple, elephant or igloo, and let your child touch the letter whose sound starts the word, and then say that sound.' },
+    'o-and-u': { kind: 'talk', line: 'Write big O, U and V on paper and ask your child to name each one as you point. Then walk through one room and look for those three letters on boxes, books and labels.' },
+    'small-letters': { kind: 'talk', line: 'Open any book to a page with large print and ask your child to find a small c, o or s, and to name it. Then find the big letter that starts your child\'s name, and its small one.' },
+    'end-marks': { kind: 'make', line: 'Write down one short sentence your child tells you, and leave off the mark at its end. Hand over the pencil, and let your child add a period, a question mark or an exclamation point.' },
+    'almost-the-same': { kind: 'make', line: 'Write big K, P, U and Y in a row, and small k, p, u and y mixed up below them. Let your child draw a line from each big letter to its small one, naming it on the way.' },
+    'more-small-letters': { kind: 'talk', line: 'Point to the big letters on a book cover, one at a time, and let your child name each one they know. Then find a small e, i, r or t inside the book.' },
+    'letter-sounds': { kind: 'talk', line: 'Write b, d, f, m, n, p, s and t on eight pieces of paper and turn them face down. Take turns turning one over and saying its sound.' },
+    'letter-sounds-more': { kind: 'talk', line: 'Point to a c, g, h, j, k, l, r or w in a book or on a sign, and ask your child to say its sound. Then ask for a word that starts with that sound.' },
+    'letter-sounds-last': { kind: 'talk', line: 'Ask your child to say the sounds of v, z, q, y and x, while each of you holds a hand on your own throat. Which ones buzz?' },
+    'tracing-more-letters': { kind: 'make', line: 'Say a letter, Z, W, M, X, Y or K, and let your child write it on plain paper with no letter to copy. Watch that each line starts at its top.' },
+    'sounding-out': { kind: 'talk', line: 'Write three short words, such as dog, bed and sun, one at a time. Ask your child to say each letter\'s sound alone, and then to say them fast and read the word.' },
+    'four-sound-words': { kind: 'talk', line: 'Write the word stop and cover its first letter with your finger. Let your child read what is left, then lift your finger and listen to the whole word.' },
+    'trace-slant-letters': { kind: 'make', line: 'Ask your child to write V, A and N on paper from memory, each slant from the top. Then write any name or word together that has one of them in it.' },
+    'tracing-curve-capitals': { kind: 'make', line: 'Let your child write G, J, S, U and Q with chalk or a marker, big, with nothing to trace. Praise the smooth curves, not the neatness.' },
+    'tracing-small-circles': { kind: 'make', line: 'Ask your child to write small a, d, g and q on paper, the circle first and then the line. Look together at which lines reach up tall and which hang down low.' },
+    'tracing-small-curls': { kind: 'make', line: 'Ask your child to write small s, j and y with a pencil, with no letter to copy. Then write a short word together that uses one of them, such as yes or jam.' },
+    'my-second-book': { kind: 'talk', line: 'Open this lesson in the app again and sit beside your child. Listen while your child reads The Hen and the Bug out loud from its first page. Then ask what went wrong, and how it ended.' },
+};
+const IN_PERSON_TURNS = {
+    talk: 'counting-to-120 ten-more-ten-less number-sentences-and-stories past-the-next-ten sounds-in-a-row change-one-sound same-end-same-start blends-both-ends one-or-more every-beat-has-a-vowel quick-words-1 quick-words-3 problem-and-fix why-they-did-it read-with-a-question see-it-in-your-mind which-kind-of nearly-the-same-words books-remind-me what-it-teaches once-upon-a-time who-tells-it poems what-its-mostly-about in-order-or-all-about two-books-one-topic words-and-pictures-1 read-it-all-1 please-and-thank-you one-thing-at-a-time classroom-helpers now-next-later our-class-graph what-is-the-weather i-wonder-pk3 people-i-know things-my-family-does look-at-our-art count-to-ten rhymes-with-pictures listen-to-the-story that-is-like-me book-told-us rules-and-helpers our-flag-and-holidays community-city-state-country families-and-traditions stories-first-peoples-tell the-pilgrims-sail help-in-a-new-place betsy-ross-and-the-flag onates-thanksgiving the-boston-tea-party the-midnight-ride jefferson-writes-it-down lincolns-life my-art-show steps-that-come-back first-next-then-last my-listening-body first-then-do my-clear-voice my-turn-and-kind-words making-friends because-k my-turn-your-turn i-can-not-yet our-classroom-jobs keep-a-friend morning-and-afternoon alike-and-different-families count-to-thirty story-questions story-clues tell-it-again that-reminds-me learn-from-a-book one-more-one-less to-twenty-and-back count-to-100 vowel-sounds-k beginning-sounds ending-sounds rhymes syllables take-a-beat-away word-meanings my-first-book words-in-what-we-say little-word-at-the-end wait-for-the-last-sound one-word-two-meanings who-and-where-k trouble-and-fix-k find-the-proof picture-in-your-mind what-the-story-teaches tales-long-told same-story-or-not who-and-does teach-the-steps ask-to-know-more add-to-the-talk naming-words doing-words telling-more-words when-and-where-words words-for-names say-more my-true-story tell-what-you-found reading-a-picture-graph',
+    move: 'now-or-done rules-at-school copy-the-pattern sing-and-shake move-to-the-music run-jump-climb move-in-order two-steps-more three-steps-more how-animals-grow the-steady-beat fast-and-slow loud-and-soft read-a-rhythm listen-and-answer moving-every-day warm-up-cool-down when-feelings-get-loud do-it-again beat-and-sound move-to-the-beat copy-a-pattern remember-the-rules copy-the-beat how-the-music-moves one-move-then-the-next higher-lower-same words-with-a-job undo-and-redo above-below-between',
+    make: 'writing-numbers comparing-to-100 greater-and-less-signs open-number-lines drawing-shapes joining-shapes halves-and-fourths more-shares-smaller tallies-and-graphs ck-ng-wh oa-ow-igh quick-words-2 spell-it-in-order which-spelling tracing-more-small-letters trace-small-letters-3 trace-small-letters-4 trace-small-letters-5 it-wants-you-to labels-and-captions make-a-shape what-can-we-build-with find-a-way-to-fix-it paint-clay-and-crayons my-picture-tells space-between-words draw-about-the-story write-together kinds-of-weather who-eats-what maps-and-globes rules-written-down before-and-after pilgrims-make-rules the-comanche the-bluebonnet-legend a-mission-becomes-the-alamo texas-says-it-is-free make-a-rhythm three-note-tunes make-a-design what-is-data my-art-tells ways-to-make build-a-shape tools-to-build-with plan-build-test find-it-on-a-map art-from-many-things make-it-and-tell-it write-your-name draw-and-write-story our-class-book fix-our-writing ways-to-make-k change-a-letter spell-a-word picture-dictionary check-my-sentence what-i-liked plan-my-story add-a-little-more fix-the-sentence from-idea-to-plan teach-somebody what-i-think thank-you-letter dr-hector-garcia choose-and-place spending-and-saving inside-a-terrarium',
+    hold: 'tens-and-ones break-a-ten count-the-groups what-a-coin-is-worth count-the-coins adding-to-20 subtracting-to-20 add-to-subtract three-numbers how-many-more-1 flat-shapes-1 solid-shapes-1 stacking-solids measuring-length two-units reading-a-ruler order-by-length hours-and-half-hours half-past bar-graphs-1 read-the-word sh-ch-th three-letter-teams silent-e open-vowels ai-ay-ee-ea oi-ou oo-ew-aw r-changes-it two-words-in-one guess-check-change parts-that-help-you-find put-together in-on-under heavy-and-light balls-blocks-cans-cones push-and-pull tools-help-us-look rocks-soil-sand-water zero-and-five hold-a-book words-all-around i-like-books pictures-and-words living-or-not sort-by-looks magnets-k light-and-shadows kinds-of-rocks two-ways-to-sort parts-make-a-whole george-washington find-texas-on-the-globe texas-on-the-map how-we-know-long-ago hunted-and-traded pilgrims-cross-the-ocean keys-and-saving tell-and-show which-is-heavier same-number-to-ten the-right-science-tool what-the-earth-gives-us what-people-need things-we-buy which-way-we-read-pk pick-a-book count-to-5 count-to-10 comparing-numbers eleven-to-twenty shapes shapes-in-the-room shapes-make-shapes longer-and-heavier heavier-and-holds-more sorting solids more-and-fewer-10 coins-k picture-graphs-k letter-names big-and-small-letters big-and-small-more tracing-small-letters which-way-we-read parts-of-a-book words-by-sight a-true-book little-words-big-jobs adding-to-5 taking-from-5 save-spend-share-k goods-and-services',
+    friend: 'talk-with-a-friend talk-about-it play-beside-play-with my-friends at-the-store lets-pretend when-we-disagree learning-another-way trading-and-markets first-and-last our-class-votes act-out-our-story fair-shares',
+    care: 'clean-up-time full-and-empty shadow-play look-up-at-the-sky try-it-and-see care-for-a-living-thing care-for-the-outdoors clean-and-healthy hot-and-cold find-the-plant-parts a-plant-diary water-changes sound-shakes a-closer-look-at-soil water-moves-the-land puddle-to-ocean save-the-water washing-hands brushing-teeth bugs-that-bite seed-to-plant-k holds-more guess-then-try where-shadows-fall sun-moon-clouds-stars say-it-then-test-it test-a-push speed-up-slow-down-turn start-stop-turn make-some-shade',
+};
+const IN_PERSON = { ...IN_PERSON_WRITTEN };
+for (const [kind, ids] of Object.entries(IN_PERSON_TURNS))
+    for (const id of ids.split(' '))
+        IN_PERSON[id] = { kind };
+const IN_PERSON_CLEARER = {
+    'talk-with-a-friend': { kind: 'friend', line: 'Sit with your child and a friend, or be the friend yourself. Pass a soft toy back and forth. Whoever holds the toy talks, and the other one listens.' },
+    'talk-about-it': { kind: 'friend', line: 'Roll a ball to your child and tell one thing about your day. Your child rolls it back, and says something about what you said. Then trade who starts.' },
+    'quick-words-1': { kind: 'talk', line: 'Write this on paper for your child to read: The cat is by the box, not on it. Then pick one of its little words, and hunt for that word in a book together.' },
+    'weather-and-my-day': { kind: 'talk', line: 'Look outside together. Ask your child if it is hot or cold, clear or cloudy, and calm or windy, and if there is any rain or ice. Then ask what will help today, and what would not help.' },
+    'a-shipwreck-in-texas': { kind: 'talk', line: 'Find Texas on a map, or draw its coast on paper. Let your child start a finger at the sea and walk it west while telling the story of Cabeza de Vaca. Ask, who helped him?' },
+    'america-the-beautiful': { kind: 'talk', line: 'Say or sing the first part of America the Beautiful together, the part that starts, O beautiful for spacious skies. Then look out a window, and ask your child what could go in a song.' },
+    'lincolns-life': { kind: 'talk', line: 'Draw a long line on paper, and mark each of your child\'s birthdays on it. Ask what came first, what came next, and what your child is learning now. Then ask what came first in the life of Abraham Lincoln.' },
+    'tracing-letters': { kind: 'make', line: 'Ask your child to draw a big L, T, E or C in the air with one finger, and guess which letter it is. Then trade. After that, write one on paper together.' },
+    'fair-shares': { kind: 'friend', line: 'Give your child a lump of clay or a strip of paper to make into two pieces. You pick first. Ask, did the pieces come out even?' },
+    'count-the-coins': { kind: 'hold', line: 'Mix up some real dimes, nickels and pennies. Let your child put them in order and count the cents out loud. Stay beside your child, and put the coins away after, since coins never go in a mouth.' },
+    'measuring-length': { kind: 'hold', line: 'Find some blocks that are all the same size, or cut a few paper strips the same length. Let your child lay them end to end along a book, with no gaps, and count them. Ask how long the book is, with the number and the unit.' },
+    'is-it-an-ad': { kind: 'talk', line: 'Look for an ad together, on a box, a sign or a screen. Then let your child ask the lesson\'s three questions about it: who made it, what does it want me to do, and is it true?' },
+    'problem-and-fix': { kind: 'talk', line: 'Tell each other about a time something went wrong. Let your child draw a ball for each try, bigger if the trouble grew, smaller if it shrank, and the same if nothing changed. End with a star for the fix.' },
+    'plays': { kind: 'friend', line: 'Make up a short play for two, with a teddy to watch. Put two things out to show where it happens. Then let your child show the story by talking and moving, with nobody stopping to explain it.' },
+    'it-wants-you-to': { kind: 'make', line: 'Make a sign for your home together, such as, please walk softly, the baby is asleep. Let your child tell what the sign asks, and why. Then ask, when will that reason stop being true?' },
+    'fast-and-slow': { kind: 'move', line: 'Take turns saying allegro, which means fast, or largo, which means slow, while the other one taps a beat to match. Then ask for allegro tapped softly, and largo tapped loudly.' },
+    'loud-and-soft': { kind: 'move', line: 'Sing one line of a song piano, which means softly. Then sing it forte, which means loudly, just loud enough for the room. Ask, did the tune change, or only how loud it was?' },
+    'read-a-rhythm': { kind: 'move', line: 'Clap four beats, and let your child draw them with the lesson\'s three signs: a quarter note for one clap, two eighth notes for two quick claps, and a rest for a quiet beat. Then trade, and clap what you see.' },
+    'make-a-rhythm': { kind: 'make', line: 'Draw four boxes in a row. Let your child put a note, two quick notes or a rest in each one, and clap the row. Then sing a song while your child claps it over and over.' },
+    'three-note-tunes': { kind: 'make', line: 'Draw two lines, one above the other. Your child sings so, mi and la in any order, and draws each note: so on the top line, mi on the bottom line, and la just above the top. Then try to sing it back from the paper.' },
+    'what-food-gives-you': { kind: 'talk', line: 'Pick two foods, like a carrot and a glass of milk, and ask your child which food group each one is in. Then name a tiny helper inside, such as vitamin A in the carrot or calcium in the milk, and ask what it does for the body.' },
+    'how-much-how-sweet': { kind: 'talk', line: 'Read the list on one food label out loud, and let your child listen for a sweet name, such as corn syrup, honey or molasses. Then look for something about as big as a tennis ball. That is one portion of rice for a grown-up.' },
+    'fix-the-sentence': { kind: 'make', line: 'Ask your child to write one line that asks and one line with a strong feeling. Let your child check four things: is it whole, are the capitals right, is the end mark right, and is every word spelled right? Then you look for anything still hiding.' },
+    'thank-you-letter': { kind: 'make', line: 'Help your child think of somebody to thank, and write the letter together with its five parts: the date, the greeting, the body, the closing and the name. Then help your child send it.' },
+    'juneteenth': { kind: 'talk', line: 'Ask your child to tell you what happened in Galveston, Texas, on June 19, 1865. An order was read out loud, and people held in slavery learned that they were free. The news came two and a half years late, and that was wrong. If a sad question comes, stay and talk about it.' },
+    'brave-on-the-bus': { kind: 'talk', line: 'Ask your child to tell you about Claudette Colvin and Rosa Parks, who each kept a seat on a bus in Montgomery, Alabama, in 1955. What happened after that? If any of it makes your child sad, stop and talk about that first.' },
+    'classroom-helpers': { kind: 'talk', line: 'Talk about jobs that help everyone, such as passing out plates, holding a door or watering a plant. Ask your child which one to do today, and do it together.' },
+    'our-class-graph': { kind: 'make', line: 'Ask each person at home, and a teddy or two, which one they like best, the dog or the pig. Let your child draw one dot for each answer, in a dog row or a pig row. Then ask which row has more.' },
+    'listen-to-the-story': { kind: 'talk', line: 'The lesson told two stories, one about a lost hat and one about a lost sock. Ask your child which one was better, and what happened in it.' },
+    'pictures-and-words': { kind: 'talk', line: 'Draw a dog on paper, and write the words, the dog, beside it. Ask your child which one we look at and which one we read. Then let your child point to the words, and read them out loud together.' },
+    'find-the-plant-parts': { kind: 'hold', line: 'Find a plant, outside or in a pot, and ask your child to point to its stem and its leaves. Where are the roots? Look with your eyes, and never put a plant you find in a mouth.' },
+    'safe-online-k': { kind: 'talk', line: 'Ask your child to name two grown-ups to tell if something online feels mean, scary or wrong. Say that nobody gets in trouble for telling. Then ask for one thing that is private, and one thing that is fine to share.' },
+    'what-a-picture-says': { kind: 'talk', line: 'Find one picture where you are, and each of you answers two questions about it. What does it show? How does it make me feel? Your feelings may be different, and both of you are right.' },
+    'voices-and-instruments': { kind: 'talk', line: 'Take turns saying good night in four voices: speaking, whispering, calling and singing. Then each of you says it in your inner voice, which makes no sound at all.' },
+    'healthy-every-day': { kind: 'care', line: 'Before the next snack, or after the bathroom, ask your child, what comes next? Wait for the answer, and then wash your hands with soap together.' },
+    'story-questions': { kind: 'talk', line: 'After a story today, let your child ask you a question about it that starts with who, what, where or when. Answer it, and then ask one back.' },
+    'tell-it-again': { kind: 'talk', line: 'Ask your child to tell you the lesson\'s story about the fox, or any story you both know. Listen for first, next and last.' },
+    'count-to-100': { kind: 'talk', line: 'Pick any number below one hundred, and let your child count on from it out loud, as far as one hundred. Listen for each new ten, such as forty after thirty-nine.' },
+    'sorting': { kind: 'hold', line: 'Find some socks, blocks or toys together. Let your child sort them and tell you the rule. Then mix them up, and ask for a new way to sort the very same things.' },
+    'little-words-big-jobs': { kind: 'hold', line: 'Get a box and a toy. Ask your child to put the toy in the box, on the box and by the box, and to say where it is each time. Then ask, whose toy is it?' },
+    'my-first-book': { kind: 'talk', line: 'Open this lesson in the app again, and let your child read the little book out loud to you, turning every page. At the end, ask, where is he hiding?' },
+    'messages-far-away': { kind: 'friend', line: 'Make up a code with taps on a pot, or with a flashlight pointed at a wall and never at anyone\'s eyes. Go to two ends of a room, and send yes or no. Then ask your child how to make it better.' },
+    'sound-shakes': { kind: 'care', line: 'Stretch some plastic wrap tight over a big bowl yourself, and put a few grains of rice on it. Let your child bang a pot close by, like a drum, and tell you what the rice does. Then put the wrap away, and pick up all the rice together.' },
+    'sun-moon-patterns': { kind: 'make', line: 'Find the moon together, at night or in the day, and never look right at the sun. Let your child draw the moon\'s shape. Look again in three days, and ask, is it growing or shrinking?' },
+    'instrument-families': { kind: 'hold', line: 'Rinse out an empty drink bottle. Let your child blow across the top of it, and then tap it gently with a spoon. Buzz your lips, too. Ask which one was like a trumpet, and which one was like a flute.' },
+    'magnets-k': { kind: 'hold', line: 'Use one big magnet, too big to fit in a mouth, and stay beside your child. Let your child guess first, and then test a spoon, a door and a toy. Put the magnet away after, since magnets never go in a mouth.' },
+    'light-and-shadows': { kind: 'hold', line: 'Shine a flashlight at a wall, never in anyone\'s eyes. Hold up some paper, a book and a clear lid, one at a time. Each time, ask your child to guess first what the wall will look like.' },
+    'george-washington': { kind: 'hold', line: 'Find George Washington on a quarter or a one dollar bill, and let your child tell his story. What was he first, next and last? Put a coin away after, since coins never go in a mouth.' },
+    'emergencies-and-helmets': { kind: 'talk', line: 'Give your child a pretend phone, never a real one, and be the 911 helper. Ask, what happened, what is your name, and where are you? If your child has a helmet, put it on together, and check that it sits flat and the strap is snug.' },
+    'medicines-and-harmful-things': { kind: 'care', line: 'Look around your home yourself, and put every medicine up high, out of reach and out of sight. Then ask your child who may give them medicine, and what to do if they find a pill. Practice a strong no together.' },
+    'ways-to-make-k': { kind: 'make', line: 'Cut out seven paper dots together, with child-safe scissors, and let your child color one side of each. Toss them, and ask your child to say how many of each side came up, and how many in all.' },
+    'playground-rules': { kind: 'care', line: 'The next time you are at a playground, stay right beside your child, well back from the swings. Ask, is the bottom of the slide clear? Has the swing stopped? At home, you can act it out with a toy, and a book for a slide.' },
+    'match-the-vehicles': { kind: 'talk', line: 'From a window, or from the sidewalk holding hands, look at two parked cars together. Ask your child about their color and their shape. Do they match?' },
+    'maps-and-globes': { kind: 'make', line: 'Pick a room, and draw a map of it together, the way it looks from above. Let your child choose one shape for a bed or a table and another for the door, and make a key that tells what each shape stands for.' },
+    'my-plate': { kind: 'talk', line: 'At a meal, ask your child to name the food group of each food on the plate. No plate has to have all five. Then ask which other food your child likes, and which group that one is in.' },
+    'words-with-a-job': { kind: 'move', line: 'Let your child call out words like forward, backward, hop and tiptoe, one at a time, and do just what each word says. Then trade, so your child does the moving.' },
+    'above-below-between': { kind: 'move', line: 'Ask your child to hold a toy above their head, and then below their knees. Then put two chairs a step apart, and ask your child to stand between them, and then next to one.' },
+    'first-and-last': { kind: 'move', line: 'Line up with your child and a teddy, and ask who is first and who is last. Then ask your child to stand in front of a chair, and then behind it.' },
+    'i-wonder': { kind: 'talk', line: 'Say to your child, everything in the kitchen is food. Ask, is that true? Let your child find something that does not fit, such as a spoon. Then change the idea together until it is true.' },
+    'help-in-a-new-place': { kind: 'talk', line: 'Ask your child to tell you how Squanto and Massasoit helped the Pilgrims, first, next and last. Then think together of somebody who is new where you are. What could you two show them?' },
+    'a-priest-on-the-road': { kind: 'talk', line: 'Tell your child something your family believes, or something you do together that matters to you. Then ask about the mission in the woods. The Caddo people lived there first, a priest came and built a church, and three years later the priests left.' },
+    'a-country-divided': { kind: 'talk', line: 'Ask your child to tell you why our country was cut in two. Eleven states said they were leaving, because they wanted to keep slavery, and there was a war. In 1865 the war ended, and a new law ended slavery in the whole country. If it makes your child sad, stop and talk about that first.' },
+    'life-at-a-mission': { kind: 'talk', line: 'Think of a meal you both like, such as tacos or stew, and tell your child what you know about where its foods came from first. When foods from two places go in one dish, it is a blend. Ask your child whether this meal is one.' },
+    'which-medicine': { kind: 'care', line: 'Take down one medicine yourself, keep the lid on, and show your child where the label tells how much to take. Put it back up high, out of reach. Then practice a strong no together.' },
+    'flat-shapes-1': { kind: 'hold', line: 'Find something flat with four sides, such as a napkin or an envelope. Ask your child, are its corners square, like a rectangle\'s? Are all four sides the same length, like a rhombus\'s? A square says yes to both.' },
+    'doubles-and-near': { kind: 'talk', line: 'Hold up some fingers on one hand, and let your child hold up the same number. Ask for the double, such as four and four make eight. Then put up one more finger, and ask, how many now?' },
+    'quick-words-2': { kind: 'make', line: 'Write the word said for your child to read. The letters A and I do not say their usual sound in it, so that part is learned by heart. Let your child draw a small heart under those two letters, and then write the whole word.' },
+    'move-to-the-beat': { kind: 'move', line: 'One of you steps slowly in place, and keeps every step the same. The other one says, little yellow bunny jumps, and claps along with the words. The claps go fast, and the steps never change. Then trade.' },
+    'joining-shapes': { kind: 'make', line: 'Cut a paper square from corner to corner together, with child-safe scissors. Give your child the two triangles, and ask how many different shapes they can make.' },
+    'save-spend-share-k': { kind: 'hold', line: 'Set out three cups, and call them save, spend and share. Let your child deal nine crayons into them, as if they were money, the same number in each cup. Ask how many are in each, and what each cup is for.' },
+};
+Object.assign(IN_PERSON, IN_PERSON_CLEARER);
+const GUIDE_WORDS = {
+    title: 'Things to Do Together',
+    intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for some days. Do them in any order, and you don't have to do them all. Under most is the school goal it goes with, in the words teachers use.",
+    howTitle: 'How to do one.',
+    how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day. If you don\'t have a thing it names, use something like it, or skip that one.',
+    turn: 'Do this together. Read it to your child:',
+    turnNear: 'Do this together, close to your child. Read it to your child:',
+    turnBeside: 'Do this together, right beside your child. Read it to your child:',
+    line: 'Do this together:',
+    part: 'The lesson teaches part of this.',
+    whole: 'The lesson teaches this.',
+    note: "The app doesn't know what you do together, so tick each one off on this page if you like.",
+    nothingPassed: 'No new lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Come back for the guide after the next lesson.',
+    nothingToDo: 'This guide holds things to do together from pre-K to grade 1, and the new lessons passed in these two weeks add none to it. Enjoy some time together anyway!',
+    classTitle: 'Goals That Grow with Practice',
+    classIntro: "The app has no lesson of its own for the goals below. They grow all year, in class or with you, through play, practice and time with other people. They are here so you know about them. They say nothing about how your child is doing.",
+    cardsTitle: 'Sit Beside Your Child for These',
+    cardsIntro: 'These lessons ask about sounds. When the device has no voice, a card on the screen tells you what to say.',
+    from: 'The standards on this guide are from:',
+    button: 'Things to do together, from the new lessons passed in the last two weeks.',
+    sameForAll: 'This guide is the same for every child.',
+};
+const GUIDE_GRADES = ['PK3', 'PK4', 'K', '1'];
+const GUIDE_DAYS = 14;
+const GUIDE_LESSONS = 10;
+const TURN_OPENS = /(?:^|[.!?] )(?:Now you try|Your turn)\b/;
+const TURN_WITH = /\bwith (?:a|your) grown-up\b|\bgrown-up beside\b/i;
+const TURN_LAST = /(?:^|[.!?] )(?:Now (?:go back|say|read|retell)|Read|Ask|Tell|Make)\b[^.!?]*\bgrown-up\b/;
+const TURN_GOES_ON = /^(?:Then|You could|When you are done,) /;
+const TURN_OPENING = /(?:^|(?<=[.!?] ))(?:Now you try|Your turn(?: now)?)(?:,? with (?:a|your) grown-up(?: (near|right beside you|right there))?)?[.!] /;
+const TURN_AND = /(?:^|(?<=[.!?] ))(?:Now you try|Your turn), and /;
+const TURN_KEEPS_OPENING = new Set(['fair-shares', 'i-wonder', 'my-turn-your-turn', 'my-feelings', 'making-friends', 'tales-long-told', 'a-town-before-and-after', 'stories-first-peoples-tell']);
+const HOW_CLOSE = { near: GUIDE_WORDS.turnNear, 'right beside you': GUIDE_WORDS.turnBeside, 'right there': GUIDE_WORDS.turnBeside };
+function lastTurn(module) {
+    const said = ((module && module.lesson && module.lesson.script) || []).map((l) => String((l && l.say) || ''));
+    let at = -1;
+    said.forEach((line, i) => { if (TURN_WITH.test(line) || (TURN_OPENS.test(line) && /\bgrown-up\b/.test(line)))
+        at = i; });
+    if (at < 0 && said.length && TURN_LAST.test(said[said.length - 1]))
+        at = said.length - 1;
+    if (at < 0)
+        return null;
+    let line = said[at];
+    let close = null;
+    const open = line.match(TURN_OPENING);
+    const and = line.match(TURN_AND);
+    if (open) {
+        close = open[1] || null;
+        line = line.slice(open.index + (TURN_KEEPS_OPENING.has(module.id) ? 0 : open[0].length));
+    }
+    else if (and)
+        line = line.slice(and.index + and[0].length);
+    else {
+        const joke = line.match(/^(?:Did|Who) [^?]*\? /);
+        if (joke) {
+            const rest = line.slice(joke[0].length);
+            const ask = rest.slice(0, rest.search(/\bgrown-up\b/));
+            line = rest.slice(ask.lastIndexOf('! ') < 0 ? 0 : ask.lastIndexOf('! ') + 2);
+        }
+    }
+    for (let i = at + 1; i < said.length && TURN_GOES_ON.test(said[i]); i++)
+        line = `${line} ${said[i]}`;
+    return { words: line.charAt(0).toUpperCase() + line.slice(1), lead: HOW_CLOSE[close] || GUIDE_WORDS.turn };
+}
+function whoAsks(fw, grade, code) {
+    if (fw === 'TEKS')
+        return 'Texas asks:';
+    if (/^PK/.test(grade))
+        return 'Head Start asks:';
+    if (/^NCSS /.test(code))
+        return 'A national social studies theme:';
+    if (/^CASEL /.test(code))
+        return 'A national framework asks for:';
+    return /^(?:RF|RL|RI|SL|W|L)\.|^(?:K|\d+)\.(?:CC|OA|NBT|NF|MD|G)\./.test(code) ? 'The Common Core asks:' : 'National standards ask:';
+}
+function guideQuote(text) { return `"${text}${/[.!?]$/.test(text) ? '' : '.'}"`; }
+const GUIDE_ROWS_KEPT = new WeakMap();
+function guideRows(plans, id) {
+    if (!GUIDE_ROWS_KEPT.has(plans)) {
+        const kept = new Map();
+        for (const plan of plans)
+            for (const row of plan.standards)
+                for (const m of row.moduleIds) {
+                    if (!kept.has(m))
+                        kept.set(m, []);
+                    kept.get(m).push({ row, grade: plan.grade });
+                }
+        GUIDE_ROWS_KEPT.set(plans, kept);
+    }
+    return GUIDE_ROWS_KEPT.get(plans).get(id) || [];
+}
+const GUIDE_ASKS = {
+    TEKS: {
+        'more-or-fewer': 'PK3.V.A.8', 'first-marks': 'PK3.IX.B.1', 'like-and-can-do': 'PK3.I.A.3', 'one-thing-at-a-time': 'PK3.I.B.3.a',
+        'clean-up-time': 'PK3.I.B.1.b', 'help-a-friend': 'PK3.I.C.6', 'talk-with-a-friend': 'PK3.II.B.2', 'listen-and-tap-pictures': 'PK3.II.D.1',
+        'things-that-happen': 'PK3.VII.A.3', 'space-between-words': 'PK3.IV.C.5', 'match-the-land-animals': 'PK4.VI.C.1',
+        'match-the-solids': 'PK4.V.B.2', 'more-and-fewer-5': 'PK4.V.A.8', 'draw-the-shapes': 'PK4.IX.B.2', 'helpers-all-around': 'PK4.VII.B.3',
+        'i-can-not-yet': 'PK4.I.A.3', 'stay-with-it': 'PK4.I.B.3.a', 'our-flags-and-our-promise': 'PK4.VII.D.1',
+        'which-came-second': 'PK4.II.D.1', 'more-big-letters': 'PK4.IV.C.2', 'trace-straight-letters': 'PK4.IV.C.2',
+        'three-steps-more': 'PK4.II.A.2', 'voice-tells-more': 'PK4.II.C.2', 'day-and-night': 'K.9A', 'near-far-left-right': '113.1(b)(8)(A)',
+        'maps-and-globes': '113.1(b)(9)(B)', 'find-texas-on-the-globe': 'K.2C', 'community-city-state-country': 'K.10B',
+        'stories-first-peoples-tell': '113.1(b)(6)(C)', 'help-in-a-new-place': 'K.5A', 'george-washington': 'K.6C', 'my-plate': 'K.6C',
+        'health-helpers': 'K.2A', 'about-bullying': 'K.12B', 'first-next-then-last': '126.1(c)(1)(C)', 'do-it-again': '126.1(c)(2)',
+        'safe-online-k': 'K.11', 'someone-made-it': '126.1(c)(6)(B)', 'keys-and-saving': '126.1(c)(8)(E)', 'my-feelings': '1.3G',
+        'making-friends': '115.12(b)(3)(F)', 'earning-income': 'Math K.9(C)', 'lines-shapes-and-colors': '117.102(b)(1)(B)',
+        'voices-and-instruments': '117.103(b)(1)(A)', 'move-to-the-beat': '117.103(b)(2)(D)', 'count-to-5': 'K.2C', 'count-to-10': 'K.2C',
+        'one-more-one-less': 'K.2F', 'comparing-numbers': 'K.2G', 'eleven-to-twenty': 'K.2C', shapes: 'K.6D', 'tracing-shapes': 'K.6F',
+        'longer-and-heavier': 'K.7B', 'heavier-and-holds-more': 'K.7B', solids: 'K.6C', 'which-way-we-read': 'K.2D.iii',
+        'trouble-and-fix-k': 'K.7C', 'a-true-book': 'K.8D.ii', 'why-they-wrote-it': 'K.9A', 'little-words-big-jobs': 'K.10D.v',
+        'add-a-little-more': 'K.10C', 'teach-the-steps': 'K.8D.iii', 'writing-numbers': '1.2C', 'comparing-to-100': '1.2E', 'one-or-more': '1.3C',
+        'now-or-done': '1.3C', 'quick-words-2': '1.2C.iv', 'read-with-a-question': '1.6B', 'what-its-mostly-about': '1.9D.i',
+        'in-order-or-all-about': '1.9D.iii', 'can-it-change-back': '1.8B', 'animal-needs': '1.13A', 'save-the-water': '1.11C',
+        'maps-of-my-world': '113.2(b)(9)(A)', 'texas-on-the-map': '1.1A', 'goods-and-services': 'K.7A', 'farmers-ranchers-shoppers': '1.14A',
+        'pilgrims-cross-the-ocean': '1.2A', 'the-plymouth-thanksgiving': '1.2E', 'pilgrims-make-rules': '1.3A', 'the-boston-tea-party': '1.4B',
+        'independence-hall': '1.5E', 'the-comanche': '1.7A', 'life-at-a-mission': '1.8B', 'the-lone-star': '1.10A', 'dr-kings-story': '1.15B',
+        'same-part-new-part': '117.106(b)(1)(D)', 'songs-people-share': '117.106(b)(5)(A)', 'look-and-find': '117.105(b)(1)(B)',
+        'make-a-design': '117.105(b)(2)(B)', 'when-feelings-get-loud': '1.3C', 'kind-to-myself': '116.13(b)(9)(A)',
+        'learning-another-way': '1.3F', 'ask-count-and-search': '126.2(c)(5)(B)', 'doing-words': '1.11D.ii', 'say-more': '1.11B.ii',
+        'tell-what-you-found': '1.13D',
+    },
+    CCSS: {
+        'more-or-fewer': 'ELOF.P-MATH.4', 'clean-up-time': 'ELOF.P-ATL.3', 'help-a-friend': 'ELOF.P-SE.7', 'one-more-one-fewer': 'ELOF.P-MATH.6',
+        'talk-with-a-friend': 'ELOF.P-LC.4', 'show-how-many': 'ELOF.P-MATH.3', 'listen-and-tap-pictures': 'ELOF.P-LC.6',
+        'two-steps-more': 'ELOF.P-ATL.8', 'more-and-fewer-5': 'ELOF.P-MATH.4', 'feelings-show': 'ELOF.P-SE.8', 'good-friend': 'ELOF.P-SE.5',
+        'play-together': 'ELOF.P-LC.4', 'trace-straight-letters': 'ELOF.P-PMP.3', 'three-steps-more': 'ELOF.P-ATL.8',
+        'light-and-shadows': 'NGSS 1-PS4-3', 'health-helpers': 'NHES 3.2.3', 'portions-and-allergies': 'NHES 7.2.1',
+        'emergencies-and-helmets': 'NHES 3.2.2', 'what-is-data': 'CSTA 1A-DA-06', 'my-listening-body': 'SL.K.2',
+        'my-turn-and-kind-words': 'SL.K.1.b', 'what-a-picture-says': 'NCAS VA:Re7.2.Ka', 'count-to-5': 'K.CC.B.4', 'count-to-10': 'K.CC.B.5',
+        'eleven-to-twenty': 'K.NBT.A.1', 'count-to-100': 'K.CC.A.2', 'longer-and-heavier': 'K.MD.A.2', 'heavier-and-holds-more': 'K.MD.A.2',
+        'making-ten': 'K.OA.A.4', 'which-way-we-read': 'RF.K.1.C', 'adding-to-20': '1.OA.C.5', 'subtracting-to-20': '1.OA.C.6',
+        'add-to-subtract': '1.OA.B.4', 'sounds-in-a-row': 'RF.1.2.D', 'one-or-more': 'L.1.4.B', 'now-or-done': 'L.1.4.B',
+        'see-it-in-your-mind': 'RL.1.4', 'which-kind-of': 'L.1.5.B', 'nearly-the-same-words': 'L.1.5.D', 'what-its-mostly-about': 'RI.1.2',
+        'labels-and-captions': 'RI.1.6', 'doing-words': 'L.1.1.E', 'say-more': 'L.1.1.G',
+    },
+};
+const GUIDE_ASKS_NONE = {
+    TEKS: new Set([
+        'our-classroom-jobs', 'living-or-not', 'families-and-traditions', 'tools-that-help', 'homes-from-the-land', 'looking-for-gold',
+        'rules-written-down', 'people-who-shaped-us', 'they-saw-a-need', 'a-wagon-that-cooks', 'she-flew', 'women-who-served', 'remember-it',
+        'fair-shares', 'wants-needs-and-choices', 'farm-animals-k', 'a-day-on-the-farm-k', 'earning-money-k', 'every-beat-has-a-vowel',
+        'quick-words-3', 'nearly-the-same-words', 'leaders-near-and-far', 'signs-around-town', 'symbols-of-our-country', 'stephen-f-austin',
+        'travis-at-the-alamo', 'the-gusher-at-spindletop', 'builders-of-the-oil-years', 'ruby-goes-to-school', 'dr-hector-garcia',
+        'two-memorials',
+    ]),
+    CCSS: new Set([
+        'care-for-the-outdoors', 'tools-help-us-look', 'run-jump-climb', 'people-and-events', 'match-the-water-animals', 'match-the-land-animals',
+        'use-it-again', 'tools-to-build-with', 'art-from-many-things', 'which-came-second', 'living-or-not', 'hunted-and-traded',
+        'looking-for-gold', 'a-wagon-that-cooks', 'safe-online-k', 'keys-and-saving', 'ask-plan-build', 'my-brain-and-senses', 'remember-it',
+        'earning-income', 'spending-and-saving', 'earning-money-k', 'save-spend-share-k', 'lines-shapes-and-colors',
+        'colors-patterns-and-balance', 'my-art-tells', 'to-twenty-and-back', 'words-with-a-job', 'trouble-and-fix-k', 'put-it-together',
+        'picture-in-your-mind', 'who-says-it', 'teach-the-steps', 'change-one-sound', 'quick-words-3', 'problem-and-fix', 'books-remind-me',
+        'water-changes', 'the-four-seasons', 'signs-around-town', 'stephen-f-austin', 'travis-at-the-alamo', 'the-gusher-at-spindletop',
+        'builders-of-the-oil-years', 'two-memorials', 'look-and-find', 'art-everywhere', 'my-art-show', 'teasing-or-bullying',
+        'a-town-before-and-after', 'tell-what-you-found',
+    ]),
+};
+function guideAsks(module, plans, fw) {
+    if (GUIDE_ASKS_NONE[fw].has(module.id))
+        return null;
+    const grade = getCourse(module.courseId).grade;
+    const rows = guideRows(plans, module.id).filter((r) => r.row.framework === fw);
+    const named = GUIDE_ASKS[fw][module.id];
+    const first = (list) => list.find((r) => r.grade === grade) || list[0];
+    const inPart = ({ row }) => taughtInPart(row, [module.id]);
+    const found = first(rows.filter((r) => r.row.code === named)) || first(rows.filter(inPart)) || first(rows);
+    if (!found)
+        return null;
+    const part = inPart(found);
+    const { code, text } = found.row;
+    return { who: whoAsks(fw, found.grade, code), grade: found.grade, code, text, quoted: guideQuote(text), part, note: part ? GUIDE_WORDS.part : GUIDE_WORDS.whole };
+}
+function guideLesson(id, { plans, fw, table = IN_PERSON, ends = IN_PERSON_ENDS }) {
+    const module = getModule(id);
+    if (!module || !GUIDE_GRADES.includes(getCourse(module.courseId).grade))
+        return null;
+    const mine = Object.prototype.hasOwnProperty.call(table, id) ? table[id] : {};
+    if (mine.elsewhere)
+        return null;
+    const turn = mine.line ? { words: mine.line, lead: GUIDE_WORDS.line } : lastTurn(module);
+    if (!turn)
+        return null;
+    return { id, title: titleCase(module.title), lead: turn.lead, words: turn.words, asks: guideAsks(module, plans, fw), close: (mine.kind && ends[mine.kind]) || '' };
+}
+function guideDay(ymd, year = false) { return new Date(`${ymd}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...(year ? { year: 'numeric' } : {}) }); }
+function guideForStudent(events, { plans, fw, now = new Date().toISOString(), table = IN_PERSON, ends = IN_PERSON_ENDS }) {
+    const to = localDay(now);
+    const back = new Date(now);
+    back.setDate(back.getDate() - GUIDE_DAYS);
+    const from = localDay(back.toISOString());
+    const passedAt = (p) => p.firstPassedAt || (p.passed && !p.placed ? p.masteredAt : null);
+    const passed = Object.entries(deriveProgress(events || []).perModule).map(([id, p]) => ({ id, at: passedAt(p) }))
+        .filter((x) => x.at && localDay(x.at) >= from && localDay(x.at) <= to).sort((a, b) => new Date(b.at) - new Date(a.at));
+    const all = passed.map((x) => ({ x, lesson: guideLesson(x.id, { plans, fw, table, ends }) })).filter((r) => r.lesson);
+    const listed = all.slice(0, GUIDE_LESSONS);
+    const more = all.length - listed.length;
+    const lessons = listed.map(({ x, lesson }) => ({ ...lesson, title: `${lesson.title}${fromCourse(x.id, [], listed.map((r) => r.x.id))}`, passedOn: localDay(x.at), passedWords: `passed ${guideDay(localDay(x.at))}` }));
+    return {
+        title: GUIDE_WORDS.title, from, to, span: `New lessons passed ${guideDay(from, from.slice(0, 4) !== to.slice(0, 4))} to ${guideDay(to, true)}.`,
+        lessons, more, moreWords: !more ? '' : `${more} more new ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Each course has a guide of its own that lists every one, and your child's teacher can print it.`,
+        emptyWords: lessons.length ? '' : passed.length ? GUIDE_WORDS.nothingToDo : GUIDE_WORDS.nothingPassed,
+    };
+}
+function guideCourseOf(plan) {
+    const count = new Map();
+    for (const row of plan.standards)
+        for (const id of row.moduleIds) {
+            const m = getModule(id);
+            if (m && getCourse(m.courseId).grade === plan.grade)
+                count.set(m.courseId, (count.get(m.courseId) || 0) + 1);
+        }
+    const most = [...count].sort((a, b) => b[1] - a[1])[0];
+    if (most)
+        return most[0];
+    const near = COURSES.find((c) => c.grade === plan.grade && c.subject === 'Health');
+    return near ? near.id : null;
+}
+function guideForCourse(courseId, { plans, fw, table = IN_PERSON, ends = IN_PERSON_ENDS }) {
+    const course = getCourse(courseId);
+    if (!course || !GUIDE_GRADES.includes(course.grade))
+        return null;
+    const inOrder = [...course.modules].sort((a, b) => a.order - b.order);
+    const classRows = plans.filter((p) => p.grade === course.grade && guideCourseOf(p) === courseId).map((p) => ({ subject: p.subject,
+        rows: p.standards.filter((r) => r.framework === fw && !r.moduleIds.length).map((r) => ({ who: whoAsks(fw, p.grade, r.code), code: r.code, text: r.text, quoted: guideQuote(r.text) })) })).filter((g) => g.rows.length);
+    const lessons = inOrder.map((m) => guideLesson(m.id, { plans, fw, table, ends })).filter(Boolean);
+    return { title: GUIDE_WORDS.title, courseId, course: titleCase(course.title), label: courseLabel(course), lessons, classRows,
+        cards: inOrder.filter((m) => m.generators.some((g) => GROWN_UP_CARD_BANKS.has(g))).map((m) => ({ id: m.id, title: titleCase(m.title) })) };
+}
+function guideStandards(guide) {
+    const course = guide.courseId ? getCourse(guide.courseId) : null;
+    return [...guide.lessons.map((x) => x.asks).filter(Boolean), ...(guide.classRows || []).flatMap((g) => g.rows.map((r) => ({ ...r, grade: course.grade })))].map(({ grade, code, text }) => ({ grade, code, text }));
+}
+function courseHasGuide(courseId) { const course = getCourse(courseId); return !!course && GUIDE_GRADES.includes(course.grade); }
+function guidePages(guide) {
+    const PAGE = 46;
+    const lines = (text, wide = 108) => (text ? Math.ceil(String(text).length / wide) : 0);
+    const asked = (x) => (x.asks ? lines(`${x.asks.who} ${x.asks.quoted} ${x.asks.note} ${x.close}`) : lines(x.close));
+    const blocks = guide.lessons.map((x) => 2 + lines(`${x.lead} ${x.words}`) + asked(x));
+    for (const g of guide.classRows || []) {
+        blocks.push(3);
+        for (const r of g.rows)
+            blocks.push(lines(r.quoted, 100));
+    }
+    if ((guide.cards || []).length)
+        blocks.push(4 + Math.ceil(guide.cards.length / 2));
+    blocks.push(5);
+    let page = 1;
+    let used = 11;
+    for (const b of blocks) {
+        if (used + b > PAGE) {
+            page += 1;
+            used = 2;
+        }
+        used += b;
+    }
+    return page;
+}
+function courseGuideWords(guide) {
+    const n = guide.lessons.length;
+    const pages = guidePages(guide);
+    return [`${n} ${n === 1 ? 'lesson' : 'lessons'} in this course ${n === 1 ? 'has' : 'have'} a part for a grown-up and a child to do together. ${GUIDE_WORDS.sameForAll}`, `It prints on about ${pages === 1 ? 'one page' : `${pages} pages`}.`];
+}
 function wholeEquations(text) {
     const words = String(text).split(' ');
     const held = new Set();
@@ -46041,7 +46519,7 @@ function HEALTHK_MODULES() {
                     { say: 'After lunch, we wash our hands, so crumbs do not travel to a friend.', show: { kind: 'guard', show: 'act.wash' } },
                     { say: 'Does this friend need a grown-up fast? Yes. Puffy lips, itchy bumps all over and trouble breathing can all come from an allergy.', show: { kind: 'guard', show: 'sign.lips+sign.bumps+sign.breath' } },
                     { say: 'Ulises tells a grown-up right then, so help comes right away. A friend who is only laughing or yawning is fine.', show: { kind: 'guard', show: 'act.tell+sign.laugh+sign.yawn' } },
-                    { say: 'Now you try, with your grown-up. At your next meal, hold your fist beside the rice or the noodles. Is your portion about the same? Now look at your grown-up\'s hand, which needs a bigger portion, because that body is bigger.', show: { kind: 'guard', show: 'hand.fist+hand.grow' } },
+                    { say: 'Now you try, with your grown-up. At your next meal, hold your fist beside the rice or the noodles. Is your portion about the same? Now look at your grown-up\'s hand. It is bigger than yours, so a grown-up\'s portion is bigger, too.', show: { kind: 'guard', show: 'hand.fist+hand.grow' } },
                 ],
                 pictures: [{ serial: 'P62', step: 0, alt: 'A boy of about five with short black hair and warm brown skin in a teal t-shirt, sitting at a lunch table and holding his closed fist right beside a small bowl of white rice, the round heap of rice about as big as his fist' }, { serial: 'P373', step: 11, alt: 'A boy of about five with short black hair and warm brown skin in a teal t-shirt, sitting at a lunch table with his own open lunch box, one hand raised palm out in a friendly way, a girl of about five with two dark braids and deep brown skin in a yellow t-shirt beside him holding out half a cookie, her own lunch box in front of her' }],
             },
@@ -46556,7 +47034,7 @@ function TECHK_MODULES() {
                     { say: 'Try it with these directions, one step at a time. Put the red block at the bottom. Put the blue block on top of it, and put the yellow block on the very top. Which tower follows the directions? This one does.', show: { kind: 'desk', show: 'tower.red.blue.yellow' } },
                     { say: 'Now you try, with your grown-up. Give each other directions for a block tower, one step at a time. Then test it, and see if it stands up.', show: { kind: 'desk', show: 'tower.green.yellow.red' } },
                 ],
-                pictures: [{ serial: 'P77', step: 2, alt: 'Children around a table calling out ideas while a teacher writes them on a chart, a water bowl in the middle' }, { serial: 'P78', step: 5, alt: 'A story board of four boxes drawn in crayon, a bowl, a box, tape and a hamster drinking' }],
+                pictures: [{ serial: 'P77', step: 2, alt: 'Children around a table calling out ideas while a teacher draws on a chart, a water bowl in the middle' }, { serial: 'P78', step: 5, alt: 'A story board of four boxes drawn in crayon, a bowl, a box, tape and a hamster drinking' }],
             },
             sources: ['Aligned with Texas TEKS Technology Applications 126.2(c)(3)(A) in part (practice personal skills and behaviors, including following directions and mental agility, needed to implement a design process successfully; this lesson teaches following directions, and leaves out the child practicing mental agility, which grade 1\'s Make it and save it teaches), 126.2(c)(3)(B) in part (use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance; this lesson teaches the design process on a bowl that tips, and leaves out using it on a problem of one\'s own), 126.1(c)(3)(A) in part (practice personal skills, including following directions, needed to successfully implement design processes; this lesson teaches listening to all the steps, doing them in order and asking when you are not sure, and has the child follow directions for a tower of blocks, and leaves out practicing the other personal skills a design needs) and 126.1(c)(3)(B) in part (use a design process with components such as asking questions, brainstorming, or storyboarding to identify and solve authentic problems with adult assistance; this lesson teaches the design process, ask, brainstorm, draw the plan, build, test and improve, on a bowl that tips, and leaves out using it on a problem of one\'s own), and, by the 2017 edition of the CSTA K-12 CS Standards, 1A-AP-12 in part (develop plans that describe a program\'s sequence of events, goals, and expected outcomes; this lesson teaches a plan drawn in boxes for a thing to build, and leaves out planning a program) and 1A-AP-14 in part (debug (identify and fix) errors in an algorithm or program that includes sequences and simple loops; this lesson teaches finding what went wrong in a test and changing it, and leaves out errors in an algorithm or a program).'],
             generators: ['tk-design', 'tk-fix-plan', 'tk-idea-or-test', 'tk-directions', 'tk-design-yesno'],
@@ -48552,7 +49030,7 @@ function AGRIK_MODULES() {
                     { say: 'Which animal counts on a farmer for its food? The cow does, and so do the sheep and the horse. Which animal is wild? The deer, because it finds its own food in the woods.', show: { kind: 'pair', stack: true, a: { kind: 'farm', show: 'one.cow+one.sheep+one.horse' }, b: { kind: 'farm', show: 'one.deer+grew.forest' } } },
                     { say: 'A fox, a squirrel and a bluebird are wild too. A hen can live on the same land, but farm animals count on people, so the farmer feeds the hen.', show: { kind: 'farm', show: 'one.fox+one.squirrel+one.bird+one.hen' } },
                     { say: 'Which picture shows plants that a farmer planted? The corn does, and so do the cabbages and the apple trees, because they stand in straight rows. Which picture shows plants that nobody planted? The flowers and the dandelion came up here and there, wherever a seed fell.', show: { kind: 'farm', show: 'grew.corn+grew.cabbages+grew.orchard+grew.flowers+grew.dandelion' } },
-                    { say: 'Now you try, with your grown-up. Look at the sky today. If you were the farmer, would you cut the hay, water the plants or mend the tools? Say why.', show: { kind: 'farm', show: 'job.hay+job.water+job.mend' } },
+                    { say: 'Now you try, with your grown-up. Look at the sky today, but never right at the sun. If you were the farmer, would you cut the hay, water the plants or mend the tools? Say why.', show: { kind: 'farm', show: 'job.hay+job.water+job.mend' } },
                 ],
                 pictures: [{ serial: 'P385', step: 1, alt: 'A boy of about six with short curly black hair and brown skin in an orange sweater, standing in front of a red barn and looking up at the sky, his grandmother standing right beside him, a woman with gray hair in a bun, brown skin and blue overalls, one hand raised to shade her eyes, half the sky clear and pale blue and half of it covered by gray rain clouds' }],
             },
@@ -124899,7 +125377,17 @@ function frameworkName(fw, grade) {
         return fw === 'TEKS' ? 'Texas Prekindergarten Guidelines, 2027 recommendations, not yet adopted by TEA' : 'Head Start Early Learning Outcomes Framework';
     return (FRAMEWORKS[fw] || FRAMEWORKS.CCSS).name;
 }
-function newerEditionNote(fw, moduleIds) {
+const PUBLISHED_SETS = {
+    CCRS: 'Texas College and Career Readiness Standards', NGSS: 'Next Generation Science Standards', NCAS: 'National Core Arts Standards',
+    NHES: 'National Health Education Standards', NCSS: 'National Curriculum Standards for Social Studies', CSTA: 'CSTA K-12 Computer Science Standards',
+    CASEL: 'CASEL framework for social and emotional learning', CEE: 'National Content Standards in K-12 Economics',
+    NALO: 'National Agricultural Literacy Outcomes', SHAPE: 'National Physical Education Standards',
+};
+function publishedSet(fw, grade, code) {
+    const own = String(code).match(/^([A-Z]{3,5}) /);
+    return (own && Object.prototype.hasOwnProperty.call(PUBLISHED_SETS, own[1]) && PUBLISHED_SETS[own[1]]) || frameworkName(fw, grade);
+}
+function newerEditionNote(fw, moduleIds, shown = null) {
     if (fw !== 'TEKS')
         return '';
     const years = [];
@@ -124909,7 +125397,7 @@ function newerEditionNote(fw, moduleIds) {
         const m = String(plan.source).match(/Adopted (\d{4}), in Texas classrooms from the (\d{4}-\d{4}) school year/);
         if (!m)
             continue;
-        const codes = plan.standards.filter((st) => st.framework === fw && st.moduleIds.some((id) => moduleIds.includes(id))).map((st) => st.code);
+        const codes = plan.standards.filter((st) => st.framework === fw && (shown ? shown.some((x) => x.grade === plan.grade && x.code === st.code && x.text === st.text) : st.moduleIds.some((id) => moduleIds.includes(id)))).map((st) => st.code);
         if (codes.some((c) => c.startsWith('ECON.')))
             econ = true;
         if (codes.some((c) => !c.startsWith('ECON.'))) {
@@ -124923,7 +125411,7 @@ function newerEditionNote(fw, moduleIds) {
     const first = years[0];
     const last = years[years.length - 1];
     const when = first === last ? `in the ${first} school year` : `grade by grade, from the ${first} school year to the ${last} school year`;
-    return `The social studies codes here${econ ? ', except those that begin with ECON,' : ''} are from the standards Texas adopted in ${[...new Set(adopted)].sort().join(' and ')}. Texas classrooms start using them ${when}.`;
+    return `The social studies ${shown ? 'standards' : 'codes'} here${econ ? ', except those that begin with ECON,' : ''} are from the standards Texas adopted in ${[...new Set(adopted)].sort().join(' and ')}. Texas classrooms start using them ${when}.`;
 }
 const PREK_OUTCOMES = {
     TEKS_DOMAINS: [
@@ -132469,7 +132957,7 @@ STORIES['keys-and-saving'] = {
 };
 STORIES['ask-plan-build'] = {
     about: 'a hamster who tipped his water bowl every day, and the class that asked, planned, built, tested and fixed',
-    more: [{ serial: 'S3765', after: 1, alt: 'The hamster climbing the edge of the bowl, water sloshing, the children watching' }, { serial: 'S3766', after: 2, alt: 'The teacher writing ideas on the board, a child drawing a tiny ladder in the air' }, { serial: 'S3767', after: 3, alt: 'The boy\'s plan in four boxes, a plastic ring, a smooth edge, glue, a bowl' }, { serial: 'S3768', after: 5, alt: 'The hamster asleep in dry shavings beside a bowl sitting in a low plastic ring' }],
+    more: [{ serial: 'S3765', after: 1, alt: 'The hamster climbing the edge of the bowl, water sloshing, the children watching' }, { serial: 'S3766', after: 2, alt: 'The teacher drawing ideas on the board, a child drawing a tiny ladder in the air' }, { serial: 'S3767', after: 3, alt: 'The boy\'s plan in four boxes, a plastic ring, a smooth edge, glue, a bowl' }, { serial: 'S3768', after: 5, alt: 'The hamster asleep in dry shavings beside a bowl sitting in a low plastic ring' }],
     title: 'The tipping bowl', art: 'S3764', cast: [],
     alt: 'A small boy mopping soggy shavings in a hamster cage, a tipped water bowl beside the hamster',
     words: [
@@ -132604,9 +133092,9 @@ STORIES['make-it-and-save-it'] = {
 };
 STORIES['tracing-bump-capitals'] = {
     about: 'a boy whose B grew its bumps on the wrong side, and the line that fixed it',
-    more: [{ serial: 'S3770', after: 1, alt: 'Grandpa drawing a line down on paper, the boy watching the pencil' }, { serial: 'S3771', after: 2, alt: 'Grandpa\'s hand tracing a bump out to the right and back in' }, { serial: 'S3772', after: 3, alt: 'The boy drawing B, D, P and R in a row, bumps on the right' }, { serial: 'S3773', after: 5, alt: 'The boy holding up his page, four letters standing tall' }],
+    more: [{ serial: 'S3770', after: 1, alt: 'Grandpa drawing a line down on paper, the boy watching the pencil' }, { serial: 'S3771', after: 2, alt: 'Grandpa\'s hand tracing a bump out to the right and back in' }, { serial: 'S3772', after: 3, alt: 'A small boy drawing in a row across a long sheet of paper, leaning close, his arm hiding the page' }, { serial: 'S3773', after: 5, alt: 'A small boy holding up his page with a big smile, its back toward us' }],
     title: 'Bumps on the B', art: 'S3769', cast: [],
-    alt: 'A small boy at a kitchen table frowning at a backward B he has drawn',
+    alt: 'A small boy at a kitchen table frowning at the name tag he holds, its back toward us',
     words: [
         'Bastian drew a B for his name tag, and it came out backward. The bumps stuck out to the left, and the line was on the right. It looked like a B in a mirror.',
         'Grandpa sat down beside him. Draw the line first, he said, straight down, then go back to the top. Bastian drew the line and went back to the top dot.',
@@ -132619,9 +133107,9 @@ STORIES['tracing-bump-capitals'] = {
 };
 STORIES['tracing-curve-capitals'] = {
     about: 'a girl whose S kept getting corners, and the snake in the sand that smoothed it out',
-    more: [{ serial: 'S3775', after: 1, alt: 'An S on paper with three sharp corners, the girl looking puzzled' }, { serial: 'S3776', after: 2, alt: 'A stick drawing a smooth S trail in the sand' }, { serial: 'S3777', after: 3, alt: 'The girl tracing a smooth S on a tablet with a slow finger' }, { serial: 'S3778', after: 4, alt: 'G, J, U and Q drawn in the sand beside the S' }],
+    more: [{ serial: 'S3775', after: 1, alt: 'A small girl looking puzzled at a zigzag line on her paper, all sharp corners, like lightning' }, { serial: 'S3776', after: 2, alt: 'A stick drawing a smooth S trail in the sand' }, { serial: 'S3777', after: 3, alt: 'A small girl tracing on a tablet with one slow finger, the back of the tablet toward us' }, { serial: 'S3778', after: 4, alt: 'G, J, U and Q drawn in the sand beside the S' }],
     title: 'The snake letter', art: 'S3774', cast: [],
-    alt: 'A small girl in a backyard sandbox drawing a winding line in the sand with a stick, her dad kneeling beside her',
+    alt: 'A small girl in a backyard sandbox drawing a long snake trail with many soft bends in the sand with a stick, her dad kneeling beside her',
     words: [
         'Suki could trace every letter with straight lines. Then came S, and her finger kept making corners. Her S looked like a lightning bolt.',
         'An S has no corners, said her dad. It winds the way a snake does. They went outside to the sandbox, and he drew a snake trail with a stick.',
@@ -132634,7 +133122,7 @@ STORIES['tracing-curve-capitals'] = {
 };
 STORIES['tracing-small-circles'] = {
     about: 'a boy who found that four small letters are small o with a line added',
-    more: [{ serial: 'S3780', after: 1, alt: 'The boy drawing a small o, then adding a short line to make a' }, { serial: 'S3781', after: 2, alt: 'A row of small o, a, d, g and q on a whiteboard' }, { serial: 'S3782', after: 3, alt: 'The boy drawing the tail of g curling to the left' }, { serial: 'S3783', after: 5, alt: 'The boy showing his teacher a page of circle letters' }],
+    more: [{ serial: 'S3780', after: 1, alt: 'A small boy watching his pencil closely as he draws a row of small round circles' }, { serial: 'S3781', after: 2, alt: 'A row of small o, a, d, g and q on a whiteboard' }, { serial: 'S3782', after: 3, alt: 'A small boy leaning close over his paper with a pencil, his arm hiding the page' }, { serial: 'S3783', after: 5, alt: 'A small boy showing his teacher a page, its back toward us' }],
     title: 'Small o and its cousins', art: 'S3779', cast: [],
     alt: 'A small boy at a whiteboard drawing a small circle with a marker, his teacher beside him',
     words: [
@@ -132649,9 +133137,9 @@ STORIES['tracing-small-circles'] = {
 };
 STORIES['tracing-small-bumps'] = {
     about: 'a girl whose p came out backward, and the line that told her which letter it was',
-    more: [{ serial: 'S3785', after: 1, alt: 'A small p drawn with its bump on the left, looking like q' }, { serial: 'S3786', after: 2, alt: 'The teacher pointing at the line of a b reaching up and a p reaching down' }, { serial: 'S3787', after: 3, alt: 'The girl drawing a small e, starting with the short line across' }, { serial: 'S3788', after: 5, alt: 'The girl holding up a page with b, p, e and f drawn in a row' }],
+    more: [{ serial: 'S3785', after: 1, alt: 'A small p drawn with its bump on the left, looking like q' }, { serial: 'S3786', after: 2, alt: 'A teacher with one arm reaching up high and the other arm reaching down low' }, { serial: 'S3787', after: 3, alt: 'A small girl starting a short line with her pencil, her arm curled around the page' }, { serial: 'S3788', after: 5, alt: 'A small girl holding up her page in both hands, its back toward us' }],
     title: 'The bump on the right', art: 'S3784', cast: [],
-    alt: 'A small girl at a desk looking at a backward p she has drawn, pencil in hand',
+    alt: 'A small girl at a desk, puzzled by what she wrote, the back of her paper toward us',
     words: [
         'Imani wrote her p with the bump on the left. Now it looked like q, and the word pig looked like qig. Her friend giggled.',
         'Miss Fox leaned over. The bump goes on the right, she said, for b and for p. Then look at the line. In b the line reaches up high.',
@@ -132664,9 +133152,9 @@ STORIES['tracing-small-bumps'] = {
 };
 STORIES['tracing-small-curls'] = {
     about: 'three more small letters, and a wall where nearly every letter had its card',
-    more: [{ serial: 'S3790', after: 1, alt: 'The girl tracing a small s on the tablet, slow where it bends' }, { serial: 'S3791', after: 2, alt: 'A small j with its tail curling left and its dot on top' }, { serial: 'S3792', after: 3, alt: 'The girl drawing y, the long slant coming down to meet the short one' }, { serial: 'S3793', after: 5, alt: 'A classroom wall of letter cards, big and small, nearly all of them filled in, a small girl walking along it' }],
+    more: [{ serial: 'S3790', after: 1, alt: 'A small girl tracing slowly on a tablet, the back of the tablet toward us' }, { serial: 'S3791', after: 2, alt: 'A small j with its tail curling left and its dot on top' }, { serial: 'S3792', after: 3, alt: 'A small girl drawing one long line with a pencil on a small card, her hand cupped around it' }, { serial: 'S3793', after: 5, alt: 'A classroom wall of small colored cards, nearly every place filled, a small girl walking along it' }],
     title: 'The last three', art: 'S3789', cast: [],
-    alt: 'A small girl standing at a classroom letter wall where a few cards, far apart, are still empty',
+    alt: 'A small girl standing at a classroom wall of small colored cards, a few places far apart still empty',
     words: [
         'The letter wall had a card for every letter, big and small. Wren had traced most of them. Nine small cards were still empty. This week had three of them, s, j and y.',
         'Small s was easy once she thought of big S. Around to the left, around to the right, winding the way a snake does, only smaller.',
@@ -134858,9 +135346,9 @@ STORIES['count-to-10'] = {
 };
 STORIES['tracing-numbers'] = {
     about: 'a number two that came out as a snake, until Lena started at the dot',
-    more: [{ serial: 'S243', after: 0, alt: 'A wobbly snake shape where a 2 should be' }, { serial: 'S1499', after: 1, alt: 'The girl starting to trace in the middle of a big number two, unsure' }, { serial: 'S1500', after: 4, alt: 'A finger tracing a three, curving around to the middle and around again to the bottom' }, { serial: 'S1501', after: 5, alt: 'A row of big numbers, each with its own green starting dot, the girl tracing them proudly' }],
+    more: [{ serial: 'S243', after: 0, alt: 'A wobbly snake shape where a 2 should be' }, { serial: 'S1499', after: 1, alt: 'A small girl with a crayon in her hand and no idea where to start, her paper turned away from us' }, { serial: 'S1500', after: 4, alt: 'A small finger pressed to one green dot near the top of a blank sheet of paper' }, { serial: 'S1501', after: 5, alt: 'A small girl grinning over a long sheet of paper with a row of green dots across it' }],
     title: 'Start at the dot', art: 'S242', cast: [],
-    alt: 'A small girl tracing a big number 2 on paper, a green dot at the top of the curve',
+    alt: 'A small girl with a crayon leaning over a sheet of paper, one green dot near the top',
     words: [
         'Lena tried to draw a two, and it came out like a snake. She tried again and got a snake with a hat. Her brother laughed.',
         'Where did a two even start? Lena had no idea, so she kept starting in the middle.',
@@ -134993,7 +135481,7 @@ STORIES['sorting'] = {
 };
 STORIES['solids'] = {
     about: 'a ball that rolled, a block that stacked, and a party hat that came to a point',
-    more: [{ serial: 'S270', after: 0, alt: 'The ball rolling off the block' }, { serial: 'S1526', after: 2, alt: 'Blocks stacked in a tower' }, { serial: 'S1527', after: 3, alt: 'A can rolling on its side, then standing up' }, { serial: 'S1528', after: 4, alt: 'A party hat on top of the tower' }],
+    more: [{ serial: 'S270', after: 0, alt: 'The ball rolling off the block' }, { serial: 'S1526', after: 2, alt: 'Blocks stacked in a tower' }, { serial: 'S1527', after: 3, alt: 'Two cans on the floor, one rolling on its side and one standing up' }, { serial: 'S1528', after: 4, alt: 'A party hat on top of the tower' }],
     title: 'Roll, stack, point', art: 'S269', cast: [],
     alt: 'A small boy with a ball, a block, a can and a party hat lined up on the floor',
     words: [
@@ -135038,9 +135526,9 @@ STORIES['more-and-fewer-10'] = {
 };
 STORIES['letter-names'] = {
     about: 'a boy who kept losing his place in the alphabet, and the song that held it',
-    more: [{ serial: 'S279', after: 0, alt: 'The boy stuck on the letter D, the rest of the letters faded' }, { serial: 'S1535', after: 3, alt: 'The boy singing, letters lighting up one by one' }, { serial: 'S1536', after: 4, alt: 'A boy singing all the way to the end of the alphabet song while his big sister claps' }, { serial: 'S1537', after: 5, alt: 'The boy sitting in the front seat of the parked school bus and singing, the children in the seats behind him singing along' }],
+    more: [{ serial: 'S279', after: 0, alt: 'The boy on the bus seat, stopped in the middle of his song, his mouth open, his face unsure' }, { serial: 'S1535', after: 3, alt: 'The boy singing on the bus, one hand tapping the beat on the seat in front of him' }, { serial: 'S1536', after: 4, alt: 'A boy singing all the way to the end of the alphabet song while his big sister claps' }, { serial: 'S1537', after: 5, alt: 'The boy sitting in the front seat of the parked school bus and singing, the children in the seats behind him singing along' }],
     title: 'The song that holds them', art: 'S278', cast: [],
-    alt: 'A small boy on a school bus singing with his mouth open, letters floating in a line above his head',
+    alt: 'A small boy on a school bus singing with his head up and his mouth open',
     words: [
         'Ben knew lots of letters, but he did not know what came next. A, B, C, D, and then he stopped. His mouth stayed open and nothing came out.',
         'His sister leaned over the bus seat and told him to sing it. Ben said he could not sing letters. But the bus ride was long, so he tried.',
@@ -135053,9 +135541,9 @@ STORIES['letter-names'] = {
 };
 STORIES['big-and-small-letters'] = {
     about: 'a big G and a small g that looked like strangers, until both of them had the same name',
-    more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'The teacher pointing at the big G card while the girl says its name' }, { serial: 'S1539', after: 3, alt: 'A big letter and a small letter with different shapes, holding hands like twins' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
+    more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'A teacher pointing at a small card while a girl says its name, the card\'s back toward us' }, { serial: 'S1539', after: 3, alt: 'Two teddy bears, a big one and a small one, alike in all their shapes, sitting paw in paw' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
     title: 'Big G, small g', art: 'S281', cast: [],
-    alt: 'A small girl holding two cards, a big G in one hand and a small g in the other',
+    alt: 'A small girl holding up two small cards, one in each hand, their backs toward us',
     words: [
         'Mia had two cards. One said G and one said g, and they did not look alike at all. One was tall, and one had a tail like a monkey.',
         'She was sure they were two different letters, because two cards meant two letters. Her teacher shook her head.',
@@ -135068,9 +135556,9 @@ STORIES['big-and-small-letters'] = {
 };
 STORIES['letter-sounds'] = {
     about: 'a ball, a buh, and the boy who heard the letter before he saw it',
-    more: [{ serial: 'S285', after: 0, alt: 'The boy saying ball, the teacher asking a question' }, { serial: 'S286', after: 2, alt: 'The boy with his lips pressed together, feeling the pop' }, { serial: 'S1542', after: 4, alt: 'The boy pointing at a bus, then a bird' }, { serial: 'S1543', after: 5, alt: 'A letter B with a ball, a bat, a bug, a bus and a bird around it' }],
+    more: [{ serial: 'S285', after: 0, alt: 'The boy saying ball, the teacher asking a question' }, { serial: 'S286', after: 2, alt: 'The boy with his lips pressed together, feeling the pop' }, { serial: 'S1542', after: 4, alt: 'The boy pointing at a bird, a bus waiting behind it' }, { serial: 'S1543', after: 5, alt: 'A letter B with a ball, a bat, a bug, a bus and a bird around it' }],
     title: 'Buh for ball', art: 'S284', cast: [],
-    alt: 'A small boy bouncing a red ball on a playground, a big letter B drawn in the air beside him',
+    alt: 'A small boy bouncing a red ball on a playground',
     words: [
         'Leo said ball, and his teacher asked what sound it started with. Leo said B. That is its name, she said, but what is its sound?',
         'A letter had a name and a sound? Leo had not known that. So he said ball again, slowly.',
@@ -135115,7 +135603,7 @@ STORIES['tracing-letters'] = {
     about: 'a wet window, a finger, and the first T a boy ever made',
     more: [{ serial: 'S294', after: 0, alt: 'A foggy window, a finger pressed to it' }, { serial: 'S1553', after: 2, alt: 'Mom drawing a dot at the top' }, { serial: 'S1554', after: 3, alt: 'A finger pulling a line straight down the middle of the foggy glass' }, { serial: 'S1555', after: 5, alt: 'A foggy window full of traced letters, the morning sun starting to melt them away' }],
     title: 'The T on the window', art: 'S293', cast: [],
-    alt: 'A small boy drawing a letter T on a foggy window with one finger, rain outside',
+    alt: 'A small boy drawing one straight line down a foggy window with one finger, rain outside',
     words: [
         'The window was foggy, and Diego pressed a finger on it to make a line. He wanted to make a T, like the one on his cup.',
         'He drew a line across, and then another line across. That looked like an equals sign, not a T.',
@@ -135128,9 +135616,9 @@ STORIES['tracing-letters'] = {
 };
 STORIES['tracing-small-letters'] = {
     about: 'a small c as tall as a big one, and the low spot where it belonged',
-    more: [{ serial: 'S297', after: 0, alt: 'Two curved letters of the same shape and the same tall size side by side on lined paper, the girl\'s teacher looking at them' }, { serial: 'S298', after: 1, alt: 'The girl looking from one tall curved letter to the other, her eyebrows up' }, { serial: 'S1557', after: 3, alt: 'A finger going around low on the line and stopping' }, { serial: 'S1558', after: 5, alt: 'A row of small letters on a line, most of them low and two of them tall' }],
+    more: [{ serial: 'S297', after: 0, alt: 'The girl\'s teacher looking at a sheet of paper, its back toward us, her head tilted' }, { serial: 'S298', after: 1, alt: 'The girl looking at her paper up close, its back toward us, her eyebrows up' }, { serial: 'S1557', after: 3, alt: 'A finger going around low on the line and stopping' }, { serial: 'S1558', after: 5, alt: 'A row of small letters on a line, most of them low and two of them tall' }],
     title: 'The small c sits low', art: 'S296', cast: [],
-    alt: 'A small girl tracing a small letter c on lined paper, a big C standing tall beside it',
+    alt: 'A small girl drawing with a pencil at a desk, her head bent low, her arm hiding the page',
     words: [
         'Lena traced a big C, and it stood up tall. Then came small c, and she made it just as tall. Her teacher looked at the page and read it out loud. Big C, big C, she said.',
         'But that one is small c, said Lena. She looked from one to the other. They went around the same way and stopped in the same place, and they were just the same size.',
@@ -135143,9 +135631,9 @@ STORIES['tracing-small-letters'] = {
 };
 STORIES['tracing-more-letters'] = {
     about: 'a K made of three lines, and the chalk that had to lift between them',
-    more: [{ serial: 'S300', after: 0, alt: 'A wiggly chalk snake with one leg on the board, the boy frowning at it' }, { serial: 'S1559', after: 2, alt: 'The chalk lifting off the board between two lines' }, { serial: 'S1560', after: 4, alt: 'Chalk lines on the board, two slants crossing in the middle, and beside them two slants meeting on top of one straight line' }, { serial: 'S1561', after: 5, alt: 'The boy beside a chalkboard full of letters made of straight lines, chalk dust on his hands' }],
+    more: [{ serial: 'S300', after: 0, alt: 'A wiggly chalk snake with two round eyes and one leg on the board, the boy frowning at it' }, { serial: 'S1559', after: 2, alt: 'The chalk lifting off the board between two lines' }, { serial: 'S1560', after: 4, alt: 'Chalk lines on the board, two slants crossing in the middle, and beside them two slants meeting on top of one straight line' }, { serial: 'S1561', after: 5, alt: 'The boy in front of a chalkboard full of long straight chalk lines, chalk dust on his hands' }],
     title: 'The K, one line at a time', art: 'S299', cast: [],
-    alt: 'A small boy at a chalkboard drawing the letter K with a big piece of chalk, one line at a time',
+    alt: 'A small boy at a chalkboard drawing one straight line with a big piece of chalk',
     words: [
         'Kai tried to draw a K, the first letter of his name, without lifting his chalk, and he got a wiggly snake with one leg. It did not look like a K.',
         'His teacher laughed, kindly. A K is not one line, she said. It is three.',
@@ -135173,9 +135661,9 @@ STORIES['syllables'] = {
 };
 STORIES['sounding-out'] = {
     about: 'three sounds on a door, and the word they made when said fast',
-    more: [{ serial: 'S306', after: 0, alt: 'Three letters on a door, C A T' }, { serial: 'S1565', after: 2, alt: 'Her brother beside her, pointing at the first letter' }, { serial: 'S1566', after: 4, alt: 'A girl opening a little door to find a cat sitting on a mat, looking up at her' }, { serial: 'S1567', after: 5, alt: 'A small girl beside a second door she has just swung wide open, grinning proudly, the room behind it empty' }],
+    more: [{ serial: 'S306', after: 0, alt: 'Three letters on a door, C A T' }, { serial: 'S1565', after: 2, alt: 'Her brother beside her at the closed door, pointing at it' }, { serial: 'S1566', after: 4, alt: 'A girl opening a little door to find a cat sitting on a mat, looking up at her' }, { serial: 'S1567', after: 5, alt: 'A small girl beside a second door she has just swung wide open, grinning proudly, the room behind it empty' }],
     title: 'The word on the door', art: 'S305', cast: [],
-    alt: 'A small girl standing at a door with three letters on it, sounding them out with her finger under each',
+    alt: 'A small girl standing at a closed door, one finger lifted toward it, saying a sound',
     words: [
         'There were three letters on the door, C, A and T, and Ana knew each one. What she did not know was the word.',
         'She said the letter names, see, ay, tee, but that was not a word. It was just three names in a row.',
@@ -135188,9 +135676,9 @@ STORIES['sounding-out'] = {
 };
 STORIES['which-way-we-read'] = {
     about: 'a finger that went the wrong way on the page, and learned the road',
-    more: [{ serial: 'S309', after: 0, alt: 'The finger going right to left, words coming out backward' }, { serial: 'S1568', after: 2, alt: 'The teacher tapping the top left corner' }, { serial: 'S1569', after: 4, alt: 'The finger at the end of a line, hopping down' }, { serial: 'S1570', after: 5, alt: 'The finger back at the left, starting the next line' }],
+    more: [{ serial: 'S309', after: 0, alt: 'The boy puzzled by the page under his finger, his nose wrinkled, the book\'s pages turned away from us' }, { serial: 'S1568', after: 2, alt: 'The teacher tapping the top left corner' }, { serial: 'S1569', after: 4, alt: 'The finger at the end of a line, hopping down' }, { serial: 'S1570', after: 5, alt: 'The finger back at the left, starting the next line' }],
     title: 'Which way the finger goes', art: 'S308', cast: [],
-    alt: 'A small boy on a reading rug with a book, his finger moving along a line of words',
+    alt: 'A small boy on a reading rug with an open book on his knees, its pages turned away from us, one finger on the page',
     words: [
         'Theo put his finger on the right side of the page and moved it to the left. The words came out backward. Dig can cat the, which made no sense at all.',
         'He tried starting in the middle, and that was even worse. He got half a line, and then nothing.',
@@ -135220,7 +135708,7 @@ STORIES['trace-slant-letters'] = {
     about: 'a stick in the sand, and the slanted lines that made V, A and N',
     more: [{ serial: 'S315', after: 0, alt: 'A line straight down and a line across in the sand' }, { serial: 'S1574', after: 2, alt: 'Down a slant, up a slant, a V' }, { serial: 'S1575', after: 3, alt: 'Two slants drawn down from one point in the sand, with a line across the middle' }, { serial: 'S1576', after: 4, alt: 'A boy drawing slanted lines in the wet sand with a stick, his dad and his sister watching from a towel' }],
     title: 'Slants in the sand', art: 'S314', cast: [],
-    alt: 'A small boy drawing a big letter V in wet sand with a stick, his dad sitting on a towel beside him, waves behind them',
+    alt: 'A small boy drawing one long slanted line in wet sand with a stick, his dad sitting on a towel beside him, waves behind them',
     words: [
         'Jamal had a stick and a patch of wet sand, and Dad sat on a towel close by. Jamal drew a line straight down and a line straight across. He knew lots of letters made of those two.',
         'His sister asked for a V. Jamal tried straight down and then straight across, but that was not a V. That was an L.',
@@ -135511,7 +135999,7 @@ STORIES['open-number-lines'] = {
 };
 STORIES['the-equal-sign'] = {
     about: 'a number sentence that ran on and on, until Ivy put each side on a balance',
-    more: [{ serial: 'S3850', after: 1, alt: 'A girl writing a long chain of numbers and equal signs across a whiteboard' }, { serial: 'S3851', after: 2, alt: 'A boy pointing at the first equal sign on the whiteboard, the girl looking puzzled' }, { serial: 'S3852', after: 4, alt: 'A pan balance level, four blocks and three blocks on one pan, seven blocks on the other' }, { serial: 'S3853', after: 5, alt: 'The pan balance tipped, seven blocks on one pan and seven blocks and two more on the other' }],
+    more: [{ serial: 'S3850', after: 1, alt: 'A girl stretching to write one long line of marks across a whiteboard' }, { serial: 'S3851', after: 2, alt: 'A boy pointing at one spot in the line of marks on the whiteboard, the girl stopped with the marker in her hand' }, { serial: 'S3852', after: 4, alt: 'A pan balance level, four blocks and three blocks on one pan, seven blocks on the other' }, { serial: 'S3853', after: 5, alt: 'The pan balance tipped, seven blocks on one pan and seven blocks and two more on the other' }],
     title: 'Both Sides the Same', art: 'S3849', cast: [],
     alt: 'A small girl at a classroom whiteboard holding a marker, a pan balance with blocks on the table beside her',
     words: [
@@ -135527,9 +136015,9 @@ STORIES['the-equal-sign'] = {
 };
 STORIES['number-sentences-and-stories'] = {
     about: 'a bag of blocks with some never counted, and the number sentence that found them',
-    more: [{ serial: 'S3855', after: 0, alt: 'A boy holding a cloth bag open, eleven blocks on the table beside it' }, { serial: 'S3856', after: 2, alt: 'The boy writing a number sentence with a box for the missing number on a scrap of paper' }, { serial: 'S3857', after: 3, alt: 'The boy counting on his fingers from four up to eleven' }, { serial: 'S3858', after: 5, alt: 'Grandpa listening as the boy explains with the paper and the blocks' }],
+    more: [{ serial: 'S3855', after: 0, alt: 'A boy holding a cloth bag open, eleven blocks on the table beside it' }, { serial: 'S3856', after: 2, alt: 'A close view of the boy drawing a little empty box on a scrap of paper' }, { serial: 'S3857', after: 3, alt: 'The boy counting on his fingers from four up to eleven' }, { serial: 'S3858', after: 5, alt: 'Grandpa listening as the boy explains with the paper and the blocks' }],
     title: 'The Missing Number', art: 'S3854', cast: [],
-    alt: 'A small boy at a table with a cloth bag and a pile of blocks, a scrap of paper with a number sentence beside him',
+    alt: 'A small boy at a table with a cloth bag and a pile of blocks, a scrap of paper and a pencil beside him',
     words: [
         'Oscar found four blocks under the couch and put them in his bag. Then he emptied the bag and counted. Eleven blocks.',
         'How many had been in the bag before he found the four? He did not know. He had never counted them.',
@@ -136124,9 +136612,9 @@ STORIES['r-changes-it'] = {
 };
 STORIES['read-the-word'] = {
     about: 'three letters on a box, and the word that came out when they were pushed together',
-    more: [{ serial: 'S336', after: 0, alt: 'The box with M A P on its side' }, { serial: 'S1640', after: 2, alt: 'Dad tapping the M, saying mmm' }, { serial: 'S1641', after: 3, alt: 'The finger sliding from M to A to P' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],
+    more: [{ serial: 'S336', after: 0, alt: 'Shut cardboard boxes in a row by a garage wall, one of them pulled out in front' }, { serial: 'S1640', after: 2, alt: 'Dad with one finger on the box and his lips closed to say mmm, the boy watching his mouth' }, { serial: 'S1641', after: 3, alt: 'The boy sliding one finger along the side of the box, his mouth open to say a word' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],
     title: 'The word on the box', art: 'S335', cast: [],
-    alt: 'A small boy looking at a cardboard box with three letters on it, his finger under the first letter',
+    alt: 'A small boy kneeling in a garage and looking closely at the side of a cardboard box, one finger on it',
     words: [
         'There were three letters on the box, M, A and P, and Kai knew them all. Em, ay, pee. He said the names, but that was not a word.',
         'Letter names do not make words, said Dad. Sounds do. He tapped the M and asked what sound it makes.',
@@ -136139,7 +136627,7 @@ STORIES['read-the-word'] = {
 };
 STORIES['sh-ch-th'] = {
     about: 'two letters that make one sound, and the shell that said shh',
-    more: [{ serial: 'S339', after: 0, alt: 'A sign on the beach with the word shell' }, { serial: 'S1643', after: 2, alt: 'S and H drawn together with a finger to the lips, shh' }, { serial: 'S1644', after: 4, alt: 'A girl on the beach holding up her thumb and grinning' }, { serial: 'S1645', after: 5, alt: 'T and H with a thumb' }],
+    more: [{ serial: 'S339', after: 0, alt: 'The back of a wooden sign on a beach, a girl in front of it reading with a puzzled face, her mom close beside her' }, { serial: 'S1643', after: 2, alt: 'A girl with one finger to her lips, saying shh, a shell in her other hand, her mom close beside her' }, { serial: 'S1644', after: 4, alt: 'A girl on the beach holding up her thumb and grinning' }, { serial: 'S1645', after: 5, alt: 'The girl laughing in a beach chair, the shell in one hand and her other thumb up, her mom close beside her' }],
     title: 'Shell, chair, thumb', art: 'S338', cast: [],
     alt: 'A small girl holding a shell to her ear on a beach, a folding chair beside her',
     words: [
@@ -136154,7 +136642,7 @@ STORIES['sh-ch-th'] = {
 };
 STORIES['silent-e'] = {
     about: 'a cap, a cape, and one letter that said nothing at all',
-    more: [{ serial: 'S342', after: 0, alt: 'The word cap on a tag, a baseball cap' }, { serial: 'S1646', after: 2, alt: 'An e sliding onto the end of cap' }, { serial: 'S1647', after: 3, alt: 'A shy little letter e staying silent with a finger to its lips, reaching back to change the letter beside it' }, { serial: 'S1648', after: 5, alt: 'The boy in the cape, flying around the room' }],
+    more: [{ serial: 'S342', after: 0, alt: 'The boy wearing a baseball cap, his big sister laughing beside him' }, { serial: 'S1646', after: 2, alt: 'A baseball cap and a superhero cape side by side on a rug' }, { serial: 'S1647', after: 4, alt: 'The boy holding up a bright kite and his sister a big wooden cube, the two of them on a rug' }, { serial: 'S1648', after: 5, alt: 'The boy in the cape, flying around the room' }],
     title: 'The quiet e', art: 'S341', cast: [],
     alt: 'A small boy holding a cap in one hand and a superhero cape in the other',
     words: [
@@ -136169,9 +136657,9 @@ STORIES['silent-e'] = {
 };
 STORIES['read-the-sentence'] = {
     about: 'four words that were only a list until a girl found the capital and the period, and three words that were not whole',
-    more: [{ serial: 'S345', after: 0, alt: 'Four words on a page, read one at a time' }, { serial: 'S346', after: 1, alt: 'A girl looking at a long line of words in her book, one finger at the start and one at the end' }, { serial: 'S1649', after: 2, alt: 'A big capital T at the start, glowing' }, { serial: 'S1651', after: 4, alt: 'The girl reading a whole page, finger sliding' }],
+    more: [{ serial: 'S345', after: 0, alt: 'The girl reading a book one word at a time, her finger stopped on the page and her head tilted' }, { serial: 'S346', after: 2, alt: 'The teacher kneeling beside the girl and pointing to the start of a line in her book' }, { serial: 'S1649', after: 3, alt: 'A brown dog trotting out through an open garden gate' }, { serial: 'S1651', after: 4, alt: 'The girl reading a whole page, finger sliding' }],
     title: 'From the capital to the period', art: 'S344', cast: [],
-    alt: 'A small girl on a rug reading a sentence in a book, her finger at the first capital letter',
+    alt: 'A small girl on a rug reading a picture book, one finger on the page',
     words: [
         'Rosa read the words one at a time. The. Dog. Is. Out. Four words, said like a list, and she did not know when to stop.',
         'A sentence is not a pile of words. It has a start and an end, and Rosa had to find both.',
@@ -136864,7 +137352,7 @@ STORIES['maps-of-my-world'] = {
 };
 STORIES['signs-around-town'] = {
     about: 'a red sign with eight sides, and how every car knew what to do at once',
-    more: [{ serial: 'S381', after: 0, alt: 'The red eight-sided sign up close' }, { serial: 'S1685', after: 2, alt: 'A green sign with a street name and an arrow' }, { serial: 'S1686', after: 4, alt: 'A yellow sign with a picture of a deer on it' }, { serial: 'S1687', after: 5, alt: 'The girl pointing at each sign in turn' }],
+    more: [{ serial: 'S381', after: 0, alt: 'The red eight-sided sign up close' }, { serial: 'S1685', after: 2, alt: 'The girl and her mom looking up at a green sign on a tall pole, seen from its thin edge' }, { serial: 'S1686', after: 4, alt: 'A yellow sign with a picture of a deer on it' }, { serial: 'S1687', after: 5, alt: 'The girl pointing at each sign in turn' }],
     title: 'The sign that stopped everyone', art: 'S380', cast: [],
     alt: 'A small girl at a street corner watching every car stop at a red eight-sided sign',
     words: [
@@ -141132,7 +141620,7 @@ STORIES['ending-sounds'] = {
     about: 'a cat said very slowly, and the little tuh at the end',
     more: [{ serial: 'S1173', after: 0, alt: 'The boy saying cat fast, the end sound blurred' }, { serial: 'S1547', after: 2, alt: 'The boy with his tongue tapping behind his teeth' }, { serial: 'S1549', after: 3, alt: 'A bus drawn with a hissing sss at its end' }, { serial: 'S1548', after: 4, alt: 'A boy saying the end of a word with his lips popping, a toy dog and a cup on the kitchen table' }],
     title: 'The sound at the end', art: 'S1172', cast: [],
-    alt: 'A small boy saying a word slowly with a cat on his lap, three letters floating from his mouth',
+    alt: 'A small boy saying a word slowly with a cat on his lap, his mouth open wide',
     words: [
         'Sam could hear the start of cat, cuh, but he could not hear the end. It went by too fast. Cat, and it was gone.',
         'His dad told him to say it slowly. Sam said cat. Slower, said his dad, like a snail.',
@@ -148598,7 +149086,7 @@ const COURSE_STORIES = {
     'tech-5': { title: 'The game that kept score', about: 'a class that built a game and learned what a program remembers and decides', art: 'CS14', alt: 'A classroom with a projected simple game, a paddle and ball, a scoreboard, students pointing at one line of code on a whiteboard', cast: [], words: ['The class built a game in a week. On Monday it had a ball and a paddle and no memory: every point was forgotten the moment it was scored. The ball bounced, the paddle moved, and nothing that happened mattered to anything that happened next.', 'Tuesday brought variables: a box named score, a box named lives, and the game began to remember. Score went from 0 to 5 to 8, and lives went down from 3 to 2 when the ball got past. The names stayed the same all game long; only the numbers inside them changed.', 'Wednesday was for deciding. IF the ball touches the paddle THEN bounce, ELSE lose a life. IF lives is 0 THEN show the end. The game did not decide anything by itself; it asked yes-or-no questions the class had written and took whichever road the answer pointed down.', 'The questions had to be asked again and again, many times every second, or the ball would slip past the paddle between two checks. So the whole program sat inside a loop: move the ball, check the paddle, check the lives, draw the screen, and start again. A loop is a set of steps a program repeats.', 'Thursday, the game was wrong. It ended after two lost balls, not three. Nobody deleted anything. They read the steps one at a time, and found the line that asked whether lives was 1. It should have asked whether lives was 0. One number changed, and the game was fixed.', 'Then they tested it the way players would try to break it. One student held the paddle at the very edge. Another pressed two keys at once. A third just let the ball go by, to see whether the end screen appeared. Every test that passed was one less surprise on Friday.', 'Friday was for playing, and for one last box. A variable named best kept the highest score anyone had reached, and IF a new score beat it, THEN best took the new number. By lunch the best score was 41, and a quiet student who had written the loop held it.', 'The game was simple, but it held the whole of programming: boxes that remember, questions that decide, a loop that keeps asking, and a careful reading when something goes wrong. Everything bigger is built from the same four parts. The class kept the game on the classroom computer, and the best score has changed hands eleven times since.'], more: [{ serial: 'CS153', after: 1, alt: 'A whiteboard with two boxes labeled score and lives, numbers crossed out and rewritten' }, { serial: 'CS154', after: 2, alt: 'A ball meeting a paddle beside a fork in the road: bounce, or lose a life' }, { serial: 'CS155', after: 3, alt: 'A circle of arrows around four steps: move the ball, check the paddle, check the lives, draw the screen' }, { serial: 'CS156', after: 5, alt: 'Three students testing a game, one holding the paddle at the very edge of the screen' }, { serial: 'CS157', after: 6, alt: 'A game screen showing best score 41, a proud student at the keyboard' }] },
     'tech-7': { title: 'The message across the ocean', about: 'a photo that crossed the ocean in pieces and the lock that guarded the account it came from', art: 'CS15', alt: 'A teenager at a laptop with a beach sunset photo on screen, a world map behind with a dotted route across the ocean, a phone showing a code', cast: [], words: ['The photo was a sunset on a beach in Portugal, sent to a cousin in Texas. It did not travel as a photo. It was cut into packets, a few thousand of them, each stamped with an address that was a number.', 'Each packet took whatever route was open: an undersea cable, a switch in London, a tower outside Dallas. Routers along the way read the address and passed each packet one step closer, the way sorting offices pass mail. The packets arrived out of order and were put back together in the right one.', 'Two packets never arrived at all. The cousin\'s computer noticed the gaps in the numbers and asked for those pieces again, and they came a moment later by a different road. Nobody saw it happen. The whole trip took less than a second.', 'The cousin\'s name for the site was words, but the address the packets used was numbers. A directory called DNS had turned one into the other before the first packet left. The little lock in the address bar meant every packet traveled sealed, scrambled for anyone who might open it along the way.', 'Underneath everything, the sunset was ones and zeros. Every tiny dot of color was a set of numbers. Every number was a row of switches, on and off, in places worth 1, 2, 4, 8 and on up. The orange of the sky was just a long row of lights.', 'The next morning a message arrived saying the account was locked and to click now. It even used the real company\'s colors. The cousin did not click. Hurry is the tell: whoever wants you not to think will tell you there is no time.', 'He went to the site the usual way, typing the address himself, entered the long password that was four unrelated words, and answered the code on his phone. His password manager filled in the password on the real site, as it always did. It would have filled in nothing on a fake one, which is one more reason to use one. He found nothing locked at all.', 'The sunset was still there. The scam was not. He sent the photo on to his grandmother in Ohio. It crossed the country the same way it had crossed the ocean, in a few thousand sealed envelopes that knew how to line up. She called within the minute to say it was beautiful.'], more: [{ serial: 'CS208', after: 0, alt: 'A sunset photo of a beach in Portugal cut into many small numbered envelopes' }, { serial: 'CS209', after: 1, alt: 'Envelopes traveling by undersea cable, through London and on to a tower outside Dallas' }, { serial: 'CS210', after: 3, alt: 'An address bar with a small lock beside a website name' }, { serial: 'CS211', after: 4, alt: 'The orange sky of the photo drawn as a long row of tiny lights, some on and some off' }, { serial: 'CS212', after: 6, alt: 'A boy typing a long password of four unrelated words while a code arrives on his phone' }] },
     'tech-k': { title: 'Mike and the robot that listened', about: 'a red robot that did nothing until Mike told it every step', art: 'CS373', alt: 'A small red robot with round eyes, four arrow buttons and a little dial on its back, in an open shoebox on a kitchen table, a six-year-old boy reaching for it', cast: ['Mike'], words: ['Mike was six when his uncle brought the robot in a shoebox. It was the size of a mug, red with two round eyes, and it had four arrow buttons and a little dial on its back. Mike pressed every button at once, and the robot did nothing at all. It just blinked at him, like it was waiting for something.', 'His uncle laughed. It cannot see you, and it cannot hear you, he said. It only knows what you press. Your press goes in, and its wheels and its beep come out. Something goes in, and then something comes out.', 'So Mike pressed up. The robot rolled forward one square on the kitchen tiles and stopped. He pressed up, up, up, and it rolled three squares and bumped the table leg. Every press was one step, and it did the steps in the order he pressed them, nothing more and nothing less.', 'Mike wanted the robot to carry a crayon to his uncle across the room. He pressed a long line of arrows without thinking, and the robot wandered off under a chair. Plan the steps first, his uncle said, and press them after. So Mike drew the path on paper, up, up, right, right, up.', 'He pressed the five arrows and let go. The robot rolled up two squares, went right for two, then up one more, and stopped at his uncle\'s feet with the crayon. First, next, then, last, his uncle said. That is a plan a robot can follow. Mike called it his robot list.', 'The next job was longer. The kitchen was twelve squares wide, and pressing up twelve times made Mike\'s thumb tired. His uncle showed him the little dial. That is for a loop, he said. Press up, turn the dial to twelve, and the robot does that one step twelve times. One press and one turn, instead of twelve presses.', 'Then the robot bumped a cup and stopped. Mike did not press every button again. He looked at his list, found the one step that was wrong, and changed just that one. The robot rolled the rest of the way. Fixing one wrong step, his uncle said, is how every robot gets fixed.', 'That night the robot sat on Mike\'s shelf, blinking and waiting. Mike knew now that it was not being lazy. It was listening for the next list. A robot only does what it is told, one step at a time, so the telling has to be right. He fell asleep planning tomorrow\'s path.'], more: [{ serial: 'CS374', after: 1, alt: 'An uncle in a work shirt laughing beside a boy and the robot, pointing at its buttons' }, { serial: 'CS375', after: 2, alt: 'The red robot rolling across kitchen tiles and bumping a table leg' }, { serial: 'CS376', after: 3, alt: 'A boy drawing an arrow path on paper while the robot peeks out from under a chair' }, { serial: 'CS377', after: 5, alt: 'A boy turning a little dial on the robot\'s back, a long kitchen floor of tiles ahead of it' }, { serial: 'CS378', after: 6, alt: 'The robot stopped against a fallen cup, a boy checking his list of arrows' }] },
-    'econ-k': { title: 'The lemonade stand on Maple Street', about: 'two friends, a kite that cost twenty coins, and a summer of earning, trading and saving', art: 'CS391', alt: 'Two children behind a lemonade stand at the end of a driveway, a pitcher, paper cups and a hand-lettered sign, a dad in a lawn chair behind them', cast: [], words: ['Nadia and Ben wanted the same thing, a kite with a long red tail from the shop on Maple Street. The kite cost twenty coins, and between them they had three. So on the first hot Saturday of summer they set up a lemonade stand at the end of Nadia\'s driveway, with a pitcher, paper cups and a sign, while her dad sat nearby.', 'The first thing they learned was that a stand has needs of its own. Lemons, sugar and cups had to be bought before a single cup could be sold. Ben wanted to buy a fancy tablecloth too. That is a want, Nadia said, and the lemons come first. They bought the lemons with their three coins and borrowed the sugar from Ben\'s kitchen.', 'By noon they had sold nine cups at one coin each, and the jar on the table held nine coins. That was income, money they had earned by squeezing and pouring. When Miss Alvarez dropped in two coins and did not take a cup, Nadia set those apart. That is a gift, she said. It is kind, but we did not work for it.', 'A boy named Theo came by with a plate of cookies and no coins at all. He wanted lemonade, and they wanted cookies. Two cookies for one cup, Ben offered, and Theo agreed. That was a trade, a swap with no money in it, and it only worked because each side wanted what the other had.', 'In the afternoon the line got longer, and Ben had an idea. He raised the price to two coins a cup. Three people paid it, and four walked on. Nadia lowered the price back to one coin, and the line came back. The price is how much a thing costs, they decided, and buyers must agree.', 'At the end of the day the jar held twenty-one coins, and Ben wanted to spend them all on ice cream. Nadia counted out what the next Saturday would need, coins for lemons, sugar and cups. Spending is now, she said, and the stand needs some of this later. They put six coins in a second jar and labeled it lemons.', 'That left fifteen coins for the kite, and a decision. Ice cream now would eat the whole kite. They chose two cones instead of four, spent two coins, and put the rest away. Giving up the other two cones was the price of the kite.', 'By the third Saturday the kite jar held twenty coins. They counted the coins onto the counter at the shop and flew the kite that evening from the top of the hill. Every coin had a story, earned, gifted, traded or saved. Nadia kept the sign for next summer.'], more: [{ serial: 'CS392', after: 1, alt: 'A girl holding lemons and sugar while a boy points at a fancy tablecloth' }, { serial: 'CS393', after: 2, alt: 'A jar of nine coins on the stand, a neighbor dropping in two more without taking a cup' }, { serial: 'CS394', after: 3, alt: 'A boy trading a plate of cookies for a cup of lemonade at the stand, a dad in a lawn chair nearby' }, { serial: 'CS395', after: 5, alt: 'Two jars on a table, one labeled lemons, a girl counting coins into it' }, { serial: 'CS396', after: 7, alt: 'Two children flying a kite with a long red tail from the top of a hill at evening, a dad watching from the grass' }] },
+    'econ-k': { title: 'The lemonade stand on Maple Street', about: 'two friends, a kite that cost twenty coins, and a summer of earning, trading and saving', art: 'CS391', alt: 'Two children behind a lemonade stand at the end of a driveway, a pitcher, paper cups and a small sign painted with one yellow lemon, a dad in a lawn chair behind them', cast: [], words: ['Nadia and Ben wanted the same thing, a kite with a long red tail from the shop on Maple Street. The kite cost twenty coins, and between them they had three. So on the first hot Saturday of summer they set up a lemonade stand at the end of Nadia\'s driveway, with a pitcher, paper cups and a sign, while her dad sat nearby.', 'The first thing they learned was that a stand has needs of its own. Lemons, sugar and cups had to be bought before a single cup could be sold. Ben wanted to buy a fancy tablecloth too. That is a want, Nadia said, and the lemons come first. They bought the lemons with their three coins and borrowed the sugar from Ben\'s kitchen.', 'By noon they had sold nine cups at one coin each, and the jar on the table held nine coins. That was income, money they had earned by squeezing and pouring. When Miss Alvarez dropped in two coins and did not take a cup, Nadia set those apart. That is a gift, she said. It is kind, but we did not work for it.', 'A boy named Theo came by with a plate of cookies and no coins at all. He wanted lemonade, and they wanted cookies. Two cookies for one cup, Ben offered, and Theo agreed. That was a trade, a swap with no money in it, and it only worked because each side wanted what the other had.', 'In the afternoon the line got longer, and Ben had an idea. He raised the price to two coins a cup. Three people paid it, and four walked on. Nadia lowered the price back to one coin, and the line came back. The price is how much a thing costs, they decided, and buyers must agree.', 'At the end of the day the jar held twenty-one coins, and Ben wanted to spend them all on ice cream. Nadia counted out what the next Saturday would need, coins for lemons, sugar and cups. Spending is now, she said, and the stand needs some of this later. They put six coins in a second jar and labeled it lemons.', 'That left fifteen coins for the kite, and a decision. Ice cream now would eat the whole kite. They chose two cones instead of four, spent two coins, and put the rest away. Giving up the other two cones was the price of the kite.', 'By the third Saturday the kite jar held twenty coins. They counted the coins onto the counter at the shop and flew the kite that evening from the top of the hill. Every coin had a story, earned, gifted, traded or saved. Nadia kept the sign for next summer.'], more: [{ serial: 'CS392', after: 1, alt: 'A girl holding lemons and sugar while a boy points at a fancy tablecloth' }, { serial: 'CS393', after: 2, alt: 'A jar of nine coins on the stand, a neighbor dropping in two more without taking a cup' }, { serial: 'CS394', after: 3, alt: 'A boy trading a plate of cookies for a cup of lemonade at the stand, a dad in a lawn chair nearby' }, { serial: 'CS395', after: 5, alt: 'Two jars on a table, one with two lemons set in front of it, a girl counting coins into it' }, { serial: 'CS396', after: 7, alt: 'Two children flying a kite with a long red tail from the top of a hill at evening, a dad watching from the grass' }] },
     'arts-k': { title: 'The concert in the park', about: 'a kindergarten banner of lines, shapes and mixed colors, three songs to a steady beat, and a good audience under it', art: 'CS421', alt: 'A kindergarten class standing around a wide roll of paper on a classroom floor with brushes, a park concert poster on the wall', cast: [], words: ['Every spring the park held a concert, and every spring the kindergarten class painted the banner that hung behind the stage. This year the banner was a wide roll of paper on the floor of Room 4, and twenty children stood around it with brushes and no idea where to begin.', 'Miss Lopez began with lines. A straight line for the ground, she said, and a curved line for the hill, and a zigzag for the mountains far away. Then shapes, a circle for the sun, triangles for the tents, squares for the picnic blankets. By lunchtime the banner had bones.', 'The colors came from three jars, red, yellow and blue, and from the mixing plates. Red and yellow made the orange of the tents. Blue and yellow made the green of the hill. Red and blue made a purple sky, because the concert would start at sunset. Warm colors near the stage, cool colors far away, and the picture began to feel like a place.', 'When it dried, the class stood back and asked the two questions. What does it show? A park at sunset with a stage on it. How does it feel? Most of them said happy, but Omar said sleepy, because of all the purple. Both are right, said Miss Lopez, and Omar\'s answer went on the card beside the banner.', 'The songs took longer than the banner. First the steady beat, tapped on a drum until every foot in the room agreed with it. Then the rhythm, the pattern of long and short sounds in each song. The lullaby went soft and slow, the marching song went loud and steady, and the class learned to tell them apart with their eyes closed.', 'Miss Lopez taught the five voices for the last song. Sing the first line, speak the second, whisper the third, call the fourth across the park, and think the fifth inside your head. The inner voice was everyone\'s favorite, because it was the funniest to watch.', 'On concert night the banner hung behind the stage, and the children saw their orange tents and purple sky from the grass. While they waited for their turn, a band played. A guitar was plucked, a violin was bowed, a flute was blown, and a drum was hit. Three families, and the class could name each one by its sound.', 'They sang their three songs to the beat, and when the last note ended, they went back to the grass and did the two things a good audience does for the next band. They sat still and listened. And at the end they clapped until their hands were warm, which is what you do for people who made something beautiful.'], more: [{ serial: 'CS422', after: 1, alt: 'A teacher drawing a straight line, a curved hill and zigzag mountains on the banner, circles and triangles above' }, { serial: 'CS423', after: 2, alt: 'Three jars of red, yellow and blue paint with mixing plates of orange, green and purple beside the banner' }, { serial: 'CS424', after: 3, alt: 'Children standing back from a dried banner of a park at sunset, a small card beside it' }, { serial: 'CS425', after: 5, alt: 'A teacher holding up five fingers as children sing, speak, whisper, call and think one line each' }, { serial: 'CS426', after: 7, alt: 'Children sitting still on the grass at night, clapping for a band under their own banner' }] },
     'arts-3': { title: 'Chloe and the orchestra', about: 'an assignment to draw a sound, four families in four kinds of line, and a form drawn as three blocks', art: 'CS427', alt: 'A fourteen-year-old girl in the last row of a rehearsal hall with a sketchbook open, an orchestra in a half circle below', cast: ['Chloe'], words: ['Chloe\'s art teacher gave the class an assignment that sounded impossible: draw a sound. Chloe took her sketchbook to the community orchestra\'s Thursday rehearsal, sat in the last row, and waited for a sound worth drawing.', 'The first thing she drew was not a sound but a shape: the orchestra itself, a half circle of chairs with the strings in front, the woodwinds behind them, the brass behind those, and the percussion along the back wall. Four families, arranged by how far their sound carries. The seating was a balance, she realized, big soft strings in front and loud brass held back where they would not drown the rest.', 'Then the conductor tapped the stand and the sound began, and Chloe found she could draw it after all. The strings were long smooth lines. The woodwinds were thin curves, air through a tube. The brass were short bright zigzags, lips buzzing into metal. The percussion were dots, a stick on a skin. Timbre, the color of each sound, turned into a line of its own.', 'In the slow middle section a single oboe took the tune while everyone else went to piano, almost nothing, and Chloe\'s pencil went to the oboe player the way every ear in the hall did. Emphasis, she wrote in the margin. One bright thing against a soft field. The conductor was arranging sound the way her teacher arranged a picture.', 'When the opening tune came back after the middle, she drew the whole piece as three blocks: a wide one, a narrow one, a wide one. ABA, the concertmaster told her afterward, looking over her shoulder. You drew the form. Most people my age cannot hear it, and you drew it.', 'She came back for the concert on Saturday and learned the other half of listening. She sat before the first note, kept her phone dark, and held her clapping through the pause between the movements, because the pause was inside the piece, not after it. At the last chord she clapped until her hands stung.', 'The oboe player found her in the lobby, saw the drawings, and asked what the zigzags were. The trumpets, Chloe said. The player laughed and said that was exactly right, and that she had never seen her own instrument drawn before, a smooth curve with a thin reed of a line inside it.', 'The orchestra hung the drawings in the lobby for the rest of the season, four families in four kinds of line, and a small card underneath that Chloe wrote herself. The elements are the building blocks, it said. The principles are the organizers. Music uses them too.'], more: [{ serial: 'CS428', after: 1, alt: 'A sketch of an orchestra seating plan, strings in front, woodwinds and brass behind, percussion along the back wall' }, { serial: 'CS429', after: 2, alt: 'A sketchbook page of four kinds of line: long smooth strings, thin curves, short zigzags and dots' }, { serial: 'CS430', after: 3, alt: 'A single oboe player lit against a soft field of players, a girl\'s pencil pointing at her' }, { serial: 'CS431', after: 5, alt: 'A girl in a concert audience with her phone dark and her hands folded through a pause' }, { serial: 'CS432', after: 7, alt: 'Four drawings hung in a lobby with a small handwritten card beneath them' }] },
     'arts-6': { title: 'The mural that changed its mind', about: 'two proposals for a library wall, four steps that settled it, and a concert on the steps where a style had a place', art: 'CS433', alt: 'A middle school art class in a new library looking at two mural proposals pinned to a long blank wall', cast: [], words: ['When the town of Alder Creek built its new library, the council set aside one long wall for a mural and asked the middle school\'s art class to advise on which of two proposals should be painted there.', 'The first proposal was pretty. A sunrise over the creek, cottonwoods, a heron, the library itself drawn small and neat in the corner. The second was harder to look at: the flood of 1921 that took the old library, brown water to the second-story windows, and above it, in gold, the town rebuilding. The class did what the course had taught them and refused to vote until they had done the four steps.', 'Describe took an afternoon. Analyze took another. The sunrise proposal had unity and not much else, every element the same soft weight. The flood proposal had emphasis, a single gold band against brown, and movement, the water pushing left and the builders pushing right. The sunrise meant peace, one student said. The flood meant we survived, said another, and that is the bigger meaning for a library.', 'Then a girl named Ines asked the question that settled it. Which proposal answers an event? The sunrise answered nothing; it could hang in any town. The flood answered 1921, and a mural on a library wall, she argued, ought to remember why the library was there at all. Evaluate: the class recommended the flood, with reasons, in a two-page letter the council read aloud.', 'The painter, a woman who had grown up in Alder Creek, changed one thing on the class\'s advice: a small figure in the gold band, a child carrying a single book up the steps of the new building, a symbol, she said, that anyone could read.', 'The unveiling came with a concert on the library steps. The school band played a rondo. The class, who had learned the form that spring, heard the tune go out and come home three times and elbowed each other at each return. A conjunto trio from the border played after, accordion and bajo sexto, and the whole town learned that a style has a place.', 'A retired music teacher judged nothing that night, but he told the class afterward what he had listened for: intonation, rhythm, tone, balance, expression. The band\'s balance was off, he said, the trumpets too loud for the flutes, and he said it kindly, and the band director agreed.', 'The mural has stood on the library wall for a year now. Visitors stop at the gold band and the child with the book. Nobody stops at a sunrise, the painter likes to say, because a sunrise never had to decide anything.'], more: [{ serial: 'CS434', after: 1, alt: 'Two proposals side by side: a soft sunrise over a creek, and brown floodwater under a gold band of a town rebuilding' }, { serial: 'CS435', after: 2, alt: 'Students at a table with four columns on a whiteboard: describe, analyze, interpret, evaluate' }, { serial: 'CS436', after: 3, alt: 'A girl standing to ask a question, a two-page letter being read aloud at a council table' }, { serial: 'CS437', after: 5, alt: 'A school band playing on library steps at dusk, a conjunto trio with accordion waiting beside them' }, { serial: 'CS438', after: 7, alt: 'Visitors stopped before a mural\'s gold band where a small child carries a book up library steps' }] },
@@ -148619,18 +149107,18 @@ const COURSE_STORIES = {
     'health-9': { title: 'Mike and the Saturday at the ballpark', about: 'a grandfather who collapsed in the bleachers, a coach who knew the steps, an AED from the concession stand, one shock, and a free CPR class with forty parents', art: 'CS577', alt: 'A youth baseball field on a sunny Saturday with families in the bleachers', cast: ['Mike'], words: ['Mike was coaching third base at his son\'s Saturday baseball game when a grandfather in the bleachers stood up to cheer, swayed and fell. By the time Mike reached him, the man was not answering, and his breathing came in strange, gasping pulls.', 'Gasping is not normal breathing, Mike knew, and it is a sign the heart has stopped pumping. He pointed at one parent and said, "Call 911 and put it on speaker." He pointed at a teenager and said, "Run to the concession stand and bring back the AED."', 'Then he knelt, placed the heel of one hand in the center of the man\'s chest with his other hand on top, and began to push hard and fast, at least two inches deep. He counted out loud to keep the pace near 110 a minute, the beat he had practiced in a CPR class the spring before.', 'The dispatcher\'s calm voice coached him from the phone. Within two minutes the teenager was back, out of breath, with the AED, and knelt by the man\'s head, ready to take a turn if Mike\'s arms tired. Mike turned it on, and it began to talk: it told him to bare the chest and showed where the pads went, one below the right collarbone and one on the left side below the armpit.', '"Analyzing heart rhythm. Do not touch the patient." Everyone stepped back. "Shock advised." Mike checked that no one was touching the man, called out clear, and pressed the button. The machine told him to begin CPR again, and he did, right away.', 'Six minutes later, the ambulance pulled onto the field. The paramedics took over, and on the way to the hospital the man\'s heart settled into a steady rhythm. Doctors later told the family that the minutes of CPR and the early shock were the reason he survived.', 'For each minute without CPR and a shock, a person\'s chance of surviving cardiac arrest drops by about 7 to 10 percent, Mike told his son\'s team at practice that week. That is why bystanders matter: help is usually several minutes away, and the people nearby are already there.', 'In the spring, the man came back to the ballpark with his grandson and a box of donuts for the team. He shook Mike\'s hand for a long time. That month the league held a free CPR class, and forty parents signed up. Mike took it again too, because the steps fade if you do not practice them.'], more: [{ serial: 'CS578', after: 1, alt: 'A coach directing a parent to call 911 and a teenager to run for an AED' }, { serial: 'CS579', after: 2, alt: 'A coach giving chest compressions beside the bleachers of a baseball field' }, { serial: 'CS580', after: 3, alt: 'A teenager running across a baseball field carrying an AED' }, { serial: 'CS581', after: 5, alt: 'Paramedics loading a stretcher into an ambulance beside a baseball field' }, { serial: 'CS582', after: 7, alt: 'An older man and his grandson bringing donuts to a youth baseball team' }] },
     'sexual-health-6': { title: 'Savanah and the smallest heartbeat', about: 'a job in customer service at a company that builds ultrasound machines, a baby\'s heart at twenty weeks, four chambers and tiny valves, one cell that became a person, prenatal care, and a printout in a backpack', art: 'CS583', alt: 'A cardiologist making pictures of a tiny heart with sound waves on an ultrasound screen, a young woman with a company badge watching beside her', cast: ['Savanah'], words: ['Savanah\'s first job at a company that built ultrasound machines was in customer service, answering calls from clinics. She wanted to understand what the callers needed, so on Thursdays she went along with the company\'s trainer to a clinic with a new machine. There Doctor Reyes, a cardiologist, studied the smallest hearts of all, the ones still growing before birth.', 'That Thursday, Elena came in twenty weeks pregnant, with her ten-year-old daughter, Paz, holding her hand. An earlier scan had raised a small question about the baby\'s heart, and the doctor wanted a closer look with a fetal echocardiogram. When Doctor Reyes asked, Elena said both visitors could stay.', 'Doctor Reyes dimmed the lights and moved the probe slowly. On the screen, a gray shape the size of a grape flickered. Paz gasped, and Elena squeezed her hand. That is the heart, the doctor said, and it is beating about 145 times a minute, right in the range a baby\'s heart should be.', 'Doctor Reyes showed them the four chambers, two on top and two on the bottom, and the valves opening and closing like tiny doors. The heart had started beating around week 6, she explained, when the baby was smaller than a pea, and it had been building itself ever since. She saved two views, one for her report and one for the family.', 'She studied every view and then smiled. The question from the earlier scan had only been the angle of the picture. The heart was healthy. Elena let out a long breath, and Paz asked whether she could have a printout.', 'While the printer worked, Paz asked how a baby could have a heart before it was even born. Doctor Reyes told her that every person begins as one cell, a fertilized egg, that divides again and again, and that by week 12 all the major organs have formed. After that, the baby mostly grows.', 'Elena talked about her prenatal care, the folic acid she started early, the vitamins her doctor prescribed, the checkups she never missed, the coffee she cut back on and the alcohol she stopped completely. She also walked every evening. The baby had about twenty weeks to go, Doctor Reyes added, and the lungs would be among the last organs to finish.', 'On the way out, Paz asked Savanah how a machine could see a heart. With sound, she said. The probe sends out sound too high for anyone to hear, the echoes come back, and the machine turns them into a picture many times a second. Paz folded the printout carefully and put it in her backpack, between her math book and her library book. Savanah said Thursdays like this made her want to learn how the machines were built.'], more: [{ serial: 'CS584', after: 1, alt: 'A pregnant woman and her young daughter holding hands in an exam room' }, { serial: 'CS585', after: 2, alt: 'A tiny heart flickering on an ultrasound screen as a girl gasps' }, { serial: 'CS586', after: 3, alt: 'A cardiologist pointing to the four chambers of a heart on a monitor' }, { serial: 'CS587', after: 5, alt: 'A girl watching an ultrasound printout come out of a printer, a cardiologist beside her' }, { serial: 'CS588', after: 7, alt: 'A girl tucking an ultrasound printout into her backpack, a woman with copper-red hair beside her' }] },
     'sexual-health-9': { title: 'Georgette and the question box', about: 'a retired history teacher who volunteers in a health class beside the school nurse, a wooden box of anonymous questions, plain answers about STIs, relationships, grooming and waiting, and a hotline number left on the board', art: 'CS589', alt: 'An elderly woman with short auburn hair beside a wooden question box in a high school classroom', cast: ['Georgette'], words: ['Georgette had taught history for forty years, and in retirement she volunteered every other Friday in a high school health class beside Nurse Okafor. The health teacher kept a wooden question box by the door, and the rule was simple: any question, no names, and an honest answer. All those years of classrooms had taught Georgette that no question could embarrass her.', 'The first card that Friday asked whether you could tell by looking if someone had an STI. Nurse Okafor shook her head. Many infections have no symptoms at all, she said, which is exactly why testing exists. The CDC reports, she added, that young people ages 15 to 24 account for nearly half of new STIs each year.', 'The second card asked how people know a relationship is unhealthy. Georgette listed the signs she had watched for in a long career of hallways and classrooms: control, jealousy, isolation from friends, threats and pressure to keep secrets. A partner who checks your phone or decides who your friends are, she said, is not protecting you. Love does not need any of it.', 'A third card asked what grooming meant. Georgette explained it plainly: building someone\'s trust with attention and gifts in order to exploit them, often online and often by someone the person knows. She wrote the National Human Trafficking Hotline number on the board, 1-888-373-7888, and left it there.', 'Another card asked whether it was too late to wait if you had already had sex. It is never too late, Georgette said. A person can choose abstinence at any point, and parents, trusted adults and friends who support the choice make it much easier to keep.', 'The last card asked what to do if you thought you might be pregnant. Tell a parent or another trusted adult, Nurse Okafor said, get tested early and start prenatal care early. She had cared for many young mothers, and the ones who started care early had the healthiest pregnancies.', 'After class, a student lingered by the door and asked, quietly, whether Georgette ever got tired of the questions. Never, she said. Every question in that box was one less person guessing alone.', 'On her way to the parking lot she passed the counselor\'s office, where a poster listed the same hotline number and a line she liked: you are not in trouble for asking. She agreed with every word. Then she drove home and started a list of the questions she expected next time.'], more: [{ serial: 'CS590', after: 1, alt: 'A retired teacher reading the first question card from a wooden box, a school nurse beside her' }, { serial: 'CS591', after: 2, alt: 'A retired teacher telling a high school class the signs of an unhealthy relationship' }, { serial: 'CS592', after: 3, alt: 'A hotline phone number written on a classroom whiteboard' }, { serial: 'CS593', after: 5, alt: 'A school nurse answering the last question card for the whole class, a retired teacher listening beside her' }, { serial: 'CS594', after: 7, alt: 'A poster outside a counselor\'s office with a hotline number' }] },
-    'business-k': { title: 'The cookie stand on Maple Street', about: 'a cookie stand, the cost to make one batch, a borrowed table, twelve dollars of income, six of profit and one dollar of gift, three jars, and a trip to the bank', art: 'CS559', alt: 'Two young children and their grandma at a cookie stand on a sunny neighborhood street', cast: [], words: ['June and her little brother Max wanted to earn some money of their own. They wanted a new ball for the park, and their old one had a hole. Their grandma had an idea at breakfast. We will bake cookies, she said, and you can sell them at a stand on Maple Street.', 'First they made a list of what the cookies would cost to make. Flour cost two dollars, and sugar cost one dollar. The butter cost three dollars, the most of all. Max counted on his fingers and said six dollars in all. That was the cost to make one big batch, before they sold a single cookie.', 'They baked twelve cookies. The whole kitchen smelled like warm sugar and butter. Grandma showed them how to measure and how to wait for the timer. Those are baking skills, she said, and every job needs some. June made a sign with a marker she borrowed from Grandma\'s desk. When she finished, she put it right back, with the cap on tight so it would not dry out.', 'On Saturday morning, they set up a table that their neighbor Rosa let them borrow. Each cookie cost one dollar. A man walking two dogs bought the first one. He said it was the best cookie on the street. A girl on a bike bought three. June and Max were the producers, because they made the cookies. Each person who bought one was a consumer.', 'By noon, all twelve cookies were gone. June counted the money twice to be sure, and it came to twelve dollars. Making the cookies had cost six dollars, so six dollars were left over. All twelve dollars were income, and the six left over were their profit.', 'Grandma tucked one more dollar into Max\'s pocket and winked. That one is a gift, she said, not income, because you did not work for it. Max looked at the two kinds of money in his hands. They looked just the same, but they had come from two different places.', 'Back home, they split the profit into three jars. Two dollars went in the save jar, two in the spend jar and two in the share jar. Max wanted to spend all of his on candy right away. June reminded him about the new ball, which he wanted even more. He moved one dollar to the save jar.', 'On Monday, June and Grandma took the save jar to the bank, which would keep the money safe until they had enough for the ball. That afternoon they carried Rosa\'s table back, wiped clean and with every leg steady. Rosa smiled and said they could borrow it any time. Max already had a new plan for next Saturday, lemonade.'], more: [{ serial: 'CS560', after: 1, alt: 'Two children and their grandma writing a list of flour, sugar and butter' }, { serial: 'CS561', after: 2, alt: 'Children taking a tray of cookies out of the oven with their grandma' }, { serial: 'CS562', after: 3, alt: 'A man walking two dogs buying a cookie from two children' }, { serial: 'CS563', after: 5, alt: 'Children splitting dollars into three glass jars at home' }, { serial: 'CS564', after: 7, alt: 'Two children carrying a small table back to a smiling neighbor' }] },
+    'business-k': { title: 'The cookie stand on Maple Street', about: 'a cookie stand, the cost to make one batch, a borrowed table, twelve dollars of income, six of profit and one dollar of gift, three jars, and a trip to the bank', art: 'CS559', alt: 'Two young children and their grandma at a cookie stand on a sunny neighborhood street', cast: [], words: ['June and her little brother Max wanted to earn some money of their own. They wanted a new ball for the park, and their old one had a hole. Their grandma had an idea at breakfast. We will bake cookies, she said, and you can sell them at a stand on Maple Street.', 'First they made a list of what the cookies would cost to make. Flour cost two dollars, and sugar cost one dollar. The butter cost three dollars, the most of all. Max counted on his fingers and said six dollars in all. That was the cost to make one big batch, before they sold a single cookie.', 'They baked twelve cookies. The whole kitchen smelled like warm sugar and butter. Grandma showed them how to measure and how to wait for the timer. Those are baking skills, she said, and every job needs some. June made a sign with a marker she borrowed from Grandma\'s desk. When she finished, she put it right back, with the cap on tight so it would not dry out.', 'On Saturday morning, they set up a table that their neighbor Rosa let them borrow. Each cookie cost one dollar. A man walking two dogs bought the first one. He said it was the best cookie on the street. A girl on a bike bought three. June and Max were the producers, because they made the cookies. Each person who bought one was a consumer.', 'By noon, all twelve cookies were gone. June counted the money twice to be sure, and it came to twelve dollars. Making the cookies had cost six dollars, so six dollars were left over. All twelve dollars were income, and the six left over were their profit.', 'Grandma tucked one more dollar into Max\'s pocket and winked. That one is a gift, she said, not income, because you did not work for it. Max looked at the two kinds of money in his hands. They looked just the same, but they had come from two different places.', 'Back home, they split the profit into three jars. Two dollars went in the save jar, two in the spend jar and two in the share jar. Max wanted to spend all of his on candy right away. June reminded him about the new ball, which he wanted even more. He moved one dollar to the save jar.', 'On Monday, June and Grandma took the save jar to the bank, which would keep the money safe until they had enough for the ball. That afternoon they carried Rosa\'s table back, wiped clean and with every leg steady. Rosa smiled and said they could borrow it any time. Max already had a new plan for next Saturday, lemonade.'], more: [{ serial: 'CS560', after: 1, alt: 'Two children and their grandma at a table with flour, sugar and butter, the girl writing on a notepad' }, { serial: 'CS561', after: 2, alt: 'Children taking a tray of cookies out of the oven with their grandma' }, { serial: 'CS562', after: 3, alt: 'A man walking two dogs buying a cookie from two children' }, { serial: 'CS563', after: 5, alt: 'Children splitting dollars into three glass jars at home' }, { serial: 'CS564', after: 7, alt: 'Two children carrying a small table back to a smiling neighbor' }] },
     'business-6': { title: 'Chloe and the thrift store jackets', about: 'a denim jacket bought for eight dollars and sold for thirty, a rule against borrowing, a register line for every jacket, photos that fixed slow sales, interest on interest, and a rule on the first page', art: 'CS547', alt: 'A fourteen-year-old girl holding up a denim jacket in a thrift store aisle', cast: ['Chloe'], words: ['Chloe found a denim jacket at a thrift store for $8 and sold it online a week later for $30. The buyer left a five-star review and asked if she had any more. By June, Chloe had a plan, a spiral notebook and a whole summer to try it.', 'Her mother made one rule before anything else: no borrowing. Chloe had wanted to put the first batch on her mother\'s credit card and pay it back from sales, but a debit card could spend only what she actually had. So she used her own savings, $160, and bought twenty jackets at $8 each from four different thrift stores.', 'She kept every number in a register at the back of the notebook, one line for each jacket bought and each jacket sold. The selling website took a fee of $3 on each $30 sale, and the buyer paid for shipping. Each jacket left her $30 minus $8 minus $3, or $19, as long as it sold at all.', 'The first ten sold in two weeks. The next ten sat untouched for nine days, and Chloe began to worry. She compared her listings with ones that sold quickly and found the problem: blurry photos taken on her bedroom floor. She reshot them outside in the morning light, and the last ten sold in five days.', 'At the end of the summer she added everything up. Twenty jackets at $19 each made $380 in profit, and she had her $160 back as well. Her mother asked what she planned to do with it all, and Chloe said she had already made a budget.', 'She put $300 into a savings account paying 4 percent interest, compounded once a year. A year later it would hold $312, and the year after that, $324.48, because the interest would start earning interest of its own. She kept the $160 for the next batch of jackets and spent the other $80 on a tripod for better photos.', 'Her net worth statement fit on one line of the notebook: $300 in savings, $160 in cash for jackets and a tripod worth about $80, with nothing owed to anyone. Assets of $540 minus liabilities of zero came to $540, more than she had ever had at once.', 'In the fall a girl at school asked how she had done it. Chloe showed her the notebook, the register and the budget, and then the first page, where she had written one rule in large letters the night she bought the first jacket. Know your costs before you set your price.'], more: [{ serial: 'CS548', after: 1, alt: 'A girl paying for a stack of denim jackets at a thrift store counter with a debit card' }, { serial: 'CS549', after: 2, alt: 'A notebook register with a line for every jacket bought and sold' }, { serial: 'CS550', after: 3, alt: 'A girl photographing a jacket outside in the morning light with a phone' }, { serial: 'CS551', after: 5, alt: 'A savings account statement and a calculator on a desk' }, { serial: 'CS552', after: 6, alt: 'A one-line net worth statement written in a spiral notebook' }] },
     'business-3': { title: 'Georgette and the market table', about: 'a grandmother\'s jam recipe, a ten-dollar table, two dollars a jar, a freeze that made peaches scarce, three jars for each grandchild\'s money, and a neighbor who borrowed for a canopy', art: 'CS553', alt: 'A cheerful grandmother with her two grandchildren behind a market table lined with jars of peach jam', cast: ['Georgette'], words: ['Georgette had been making peach jam for sixty years, ever since her own mother taught her in a farmhouse kitchen. One summer her grandchildren, Eli, who was ten, and Rosa, who was eight, asked if they could sell it. Georgette said yes, on one condition: they would learn how a business works.', 'They rented a table at the Saturday market for $10. Georgette explained that the table was a fixed expense, the same every week however many jars they sold. Each jar also needed peaches, sugar, a glass jar and a lid, about $2 in all, and that was a variable expense, because more jars meant more supplies.', 'They priced the jam at $6 a jar. Rosa worked it out on the chalkboard: each jar sold left $6 minus $2, or $4, to cover the table and maybe more.', 'On the first Saturday they sold 20 jars and took in $120. The supplies had cost $40 and the table $10, so the expenses came to $50. Their profit was $120 minus $50, or $70, and Eli cheered so loudly that the bread seller next to them laughed and bought a jar for her own breakfast table.', 'In the middle of the summer, the price of peaches went up. A late freeze that spring had killed many peach blossoms, so there were fewer peaches to sell. Each jar now cost $3 to make. Twenty jars still brought in $120, but the supplies cost $60 and the profit dropped to $50.', 'Georgette paid each grandchild $10 every Saturday for their work, money they had earned. Rosa set up three jars at home: $4 to spend, $5 to save and $1 to share. By the end of eight Saturdays, her save jar held $40, and she opened a savings account at the bank.', 'At the bank, Georgette pointed out their neighbor from the market, who had borrowed money for a new canopy to keep her booth dry. She would pay it back a little each month, with interest. That is credit, Georgette told them: useful when you need something now, but it always has to be paid back.', 'The last jar sold on the final Saturday in August. Eli asked his grandmother what had been the most valuable thing at the table all summer. Georgette tapped the recipe card in her apron pocket and said it was the sixty years of practice that went into every jar. Nobody could buy that at a market, she said.'], more: [{ serial: 'CS554', after: 1, alt: 'A grandmother and two children stirring a big pot of peach jam in a kitchen' }, { serial: 'CS555', after: 2, alt: 'A chalkboard showing six dollars minus two dollars equals four dollars' }, { serial: 'CS556', after: 4, alt: 'A peach orchard with frost on the branches in early spring' }, { serial: 'CS557', after: 5, alt: 'Two children dropping dollars into spend, save and share jars' }, { serial: 'CS558', after: 6, alt: 'A neighbor setting up a new canopy over a market booth' }] },
     'agriculture-6': { title: 'Frederick and the farm week', about: 'five days at a middle school: a taco traced to four farms, jars on a windowsill, an ecosystem inside the school fence, and a lettuce bed with a ledger', art: 'CS523', alt: 'A young man in his early twenties at a middle school garden bed with a class around him', cast: ['Frederick'], words: ['Frederick was a biology student at the university when the middle school asked him to run a farm week: five days in the courtyard garden for sixty sixth graders.', 'Monday he started with lunch. He wrote the day\'s menu on the whiteboard and traced it backward: the beef to a ranch, the bun to a wheat field, the milk to a dairy, and every one of them along the same chain, grown, harvested, packed, moved, sold, cooked. Then the three things every link needed, soil, water and energy.', 'Tuesday was jars. Each student brought a handful of soil from home and shook it in a jar of water, and by Wednesday morning the windowsill was a row of settled layers, sand at the bottom, silt, and clay last and thinnest. A boy named Marcus had brought soil from the creek bank, nearly all sand, and Frederick showed him why nothing grew there.', 'Wednesday he took them to the school fence and asked what lived inside it. An egret on the far field. A hawk on the light pole. Ants farming aphids on the peach tree, which was mutualism, both gaining. A farm, he said, is an ecosystem with a fence around it, and so is a school.', 'Thursday was the project. The class already had a raised bed of lettuce, planted in September by the science teacher, and Frederick handed them a ledger. Seed, four dollars. Compost, twelve. Water from the rain barrel, free, measured with a gauge. Every harvest weighed and written down the same day, because profit is income minus expenses.', 'He made them run one fair test on the bed: half watered every day, half every other day, everything else the same, heights measured with a metric ruler each morning and put in a table. By the second week the graph showed the every-other-day half growing just as well, which meant half the water for the same lettuce. Efficiency, a girl named Priya wrote at the top of the graph, and underlined it.', 'Friday the cafeteria manager came out to the bed with a scale and bought eleven pounds of lettuce at two dollars a pound. Twenty-two dollars of income, sixteen in expenses, a profit of six dollars, written in the ledger in Marcus\'s handwriting and checked by Priya.', 'Six dollars was not much, Frederick told them, and it was more than most first farms make. The bed was covered with straw before he left, so the soil would still be there in the spring, and the class voted to plant it again in March.'], more: [{ serial: 'CS524', after: 1, alt: 'A lunch traced on a whiteboard to four farms and one chain: grown, harvested, packed, moved, sold, cooked' }, { serial: 'CS525', after: 2, alt: 'A row of jars on a classroom windowsill settled into sand, silt and clay layers' }, { serial: 'CS526', after: 3, alt: 'A school fence with an egret, a hawk, ants on a peach tree and two students finding relationships' }, { serial: 'CS527', after: 5, alt: 'A raised bed of lettuce with a ledger and a rain gauge beside it' }, { serial: 'CS528', after: 6, alt: 'A cafeteria manager buying lettuce from students, a ledger showing a small profit' }] },
     'agriculture-3': { title: 'Mike and the twenty-one days', about: 'three weeks with an incubator in a third-grade class: twelve eggs turned by hand, a flashlight that showed nine, cups of radishes, the path of store eggs, and seven chicks', art: 'CS529', alt: 'A man carrying an incubator and a carton of eggs into a third-grade classroom', cast: ['Mike'], words: ['Mike kept a dozen laying hens and a rooster behind his house. In March the third-grade teacher down the street asked if he could bring the class some eggs that would hatch. He arrived with an incubator the size of a picnic cooler and twelve eggs.', 'The incubator kept the eggs at about 99.5 degrees, the warmth of a sitting hen, and the class took over the hen\'s other job. A hen turns her eggs many times a day, so the students marked each shell with an X on one side and an O on the other. They turned the eggs three times a day, and Mike came by on weekends to do it himself.', 'On day seven Mike brought a bright flashlight and darkened the room. Held against the light, nine eggs showed a web of thin red veins and a dark spot. Three were clear inside; they had never started, which happens even under a hen, and nobody had done anything wrong.', 'While they waited, the class planted radish seeds in paper cups so there would be something to watch. The seeds sprouted in four days with water, air and warmth. The students kept a tally of sprouts on the board and measured the tallest one each morning with a metric ruler.', 'A boy asked where the eggs at the store came from, if not from a class like this one. Mike walked them through it: big farms keep thousands of hens, and the eggs are collected, washed, checked under a light like theirs, packed in cartons and trucked to stores. The hens eat corn and soybeans grown on other farms.', 'On day eighteen they stopped turning the eggs, so the chicks could settle into place to hatch. On day twenty the first tiny crack appeared, and on day twenty-one the room went silent as a wet chick pushed its way out. By Friday seven of the nine had hatched.', 'The chicks moved to a box with a heat lamp, water and chick feed, kept at about 95 degrees the first week and a little cooler each week after. The students noticed beaks made for pecking seeds, and fluffy down starting to give way to real feathers on the wings.', 'After two weeks the chicks went home to Mike\'s yard, and the class came to visit in May. Mike promised the teacher a carton of eggs from the new hens in the fall, since a young hen starts laying at about five months old. The circle, he said, would close by Halloween.'], more: [{ serial: 'CS530', after: 1, alt: 'Children turning eggs marked with X and O inside an incubator' }, { serial: 'CS531', after: 2, alt: 'An egg held against a flashlight in a dark room, showing thin red veins' }, { serial: 'CS532', after: 3, alt: 'Radish sprouts in paper cups beside a tally on a whiteboard' }, { serial: 'CS533', after: 5, alt: 'A wet chick pushing out of a cracked egg while children watch' }, { serial: 'CS534', after: 7, alt: 'Children visiting young hens in a backyard coop in spring' }] },
-    'agriculture-k': { title: 'Ella\'s farm year', about: 'a year on her grandpa\'s farm: seeds a hand apart in spring, a thirsty summer, a fall harvest of roots, leaves and fruit, a snug barn in winter, and a new calf', art: 'CS535', alt: 'A girl and her grandpa standing by a big red barn with a garden, a corn field, cows and hens', cast: [], words: ['Ella spent a whole year helping on her grandpa\'s farm. The farm had a garden, a field of corn, and three brown cows. It also had a flock of hens and a big red barn with a squeaky door. Grandpa said each season had its own work, and Ella wanted to do all of it.', 'In spring, they planted seeds. Ella pushed each corn seed into the soil a hand apart, so every plant would have room. Grandpa watered the rows, and the warm sun did the rest. In about a week, tiny green shoots poked up in long, straight lines, and Ella cheered.', 'Summer was hot and dry. By afternoon the corn leaves curled in the heat, so Ella and Grandpa watered every evening. The cows stood under the trees, where the shade was cool. They drank so much water that Ella helped fill the trough twice a day. Ella learned that plants and cows both need water to grow.', 'In the fall, it was time to pick. Ella pulled up carrots, which are roots, and cut lettuce, which is leaves. She picked red tomatoes, which are fruits with seeds inside. The corn stalks dried out, and Grandpa saved a few ears of seed corn to plant next year.', 'Winter was cold and gray. The garden rested under a blanket of straw, and the animals spent cold nights in the snug barn. Its walls kept out the wind and the rain. Grandpa gave the cows hay every morning, because the grass had stopped growing.', 'Every morning, Ella gathered eggs from the hens. In summer there were often six eggs, but in winter there were only two or three. Grandpa said hens lay fewer eggs when the days are short and dark. Ella counted the eggs and wrote each number on the barn wall with chalk.', 'When spring came around again, one of the cows had a calf. The calf wobbled on long legs, and soon she was drinking her mother\'s milk. She had the same brown coat and white face as her mother. Ella named her Daisy. Every day she brought Daisy\'s mother a bucket of fresh water, because a nursing cow drinks a lot.', 'Then it was time to plant again. Ella pushed Grandpa\'s saved corn seeds into the soil, a hand apart, just like last spring. Grandpa said a farm year goes around like a wheel. Ella had helped it turn all the way around, from seeds to seeds.'], more: [{ serial: 'CS536', after: 1, alt: 'A girl pushing corn seeds into the soil a hand apart in spring' }, { serial: 'CS537', after: 2, alt: 'A girl and her grandpa watering a garden on a hot summer evening, cows resting in the shade' }, { serial: 'CS538', after: 3, alt: 'A girl holding carrots, lettuce and red tomatoes in a fall garden basket' }, { serial: 'CS539', after: 5, alt: 'A girl gathering eggs from hens in a barn, numbers written in chalk on the wall' }, { serial: 'CS540', after: 6, alt: 'A new brown calf with a white face standing on wobbly legs beside its mother' }] },
+    'agriculture-k': { title: 'Ella\'s farm year', about: 'a year on her grandpa\'s farm: seeds a hand apart in spring, a thirsty summer, a fall harvest of roots, leaves and fruit, a snug barn in winter, and a new calf', art: 'CS535', alt: 'A girl and her grandpa standing by a big red barn with a garden, a corn field, cows and hens', cast: [], words: ['Ella spent a whole year helping on her grandpa\'s farm. The farm had a garden, a field of corn, and three brown cows. It also had a flock of hens and a big red barn with a squeaky door. Grandpa said each season had its own work, and Ella wanted to do all of it.', 'In spring, they planted seeds. Ella pushed each corn seed into the soil a hand apart, so every plant would have room. Grandpa watered the rows, and the warm sun did the rest. In about a week, tiny green shoots poked up in long, straight lines, and Ella cheered.', 'Summer was hot and dry. By afternoon the corn leaves curled in the heat, so Ella and Grandpa watered every evening. The cows stood under the trees, where the shade was cool. They drank so much water that Ella helped fill the trough twice a day. Ella learned that plants and cows both need water to grow.', 'In the fall, it was time to pick. Ella pulled up carrots, which are roots, and cut lettuce, which is leaves. She picked red tomatoes, which are fruits with seeds inside. The corn stalks dried out, and Grandpa saved a few ears of seed corn to plant next year.', 'Winter was cold and gray. The garden rested under a blanket of straw, and the animals spent cold nights in the snug barn. Its walls kept out the wind and the rain. Grandpa gave the cows hay every morning, because the grass had stopped growing.', 'Every morning, Ella gathered eggs from the hens. In summer there were often six eggs, but in winter there were only two or three. Grandpa said hens lay fewer eggs when the days are short and dark. Ella counted the eggs and wrote each number on the barn wall with chalk.', 'When spring came around again, one of the cows had a calf. The calf wobbled on long legs, and soon she was drinking her mother\'s milk. She had the same brown coat and white face as her mother. Ella named her Daisy. Every day she brought Daisy\'s mother a bucket of fresh water, because a nursing cow drinks a lot.', 'Then it was time to plant again. Ella pushed Grandpa\'s saved corn seeds into the soil, a hand apart, just like last spring. Grandpa said a farm year goes around like a wheel. Ella had helped it turn all the way around, from seeds to seeds.'], more: [{ serial: 'CS536', after: 1, alt: 'A girl pushing corn seeds into the soil a hand apart in spring' }, { serial: 'CS537', after: 2, alt: 'A girl and her grandpa watering a garden on a hot summer evening, cows resting in the shade' }, { serial: 'CS538', after: 3, alt: 'A girl holding carrots, lettuce and red tomatoes in a fall garden basket' }, { serial: 'CS539', after: 5, alt: 'A girl gathering eggs from hens in a barn, a stick of white chalk in her shirt pocket' }, { serial: 'CS540', after: 6, alt: 'A new brown calf with a white face standing on wobbly legs beside its mother' }] },
     'speech-6': { title: 'Georgette and the quiet twenty minutes', about: 'a Saturday club for six sixth-graders, a sentence said back, a terrible pitcher of lemonade, two-minute talks, and twenty minutes without a teacher', art: 'CS499', alt: 'An older woman at a library table with six sixth-graders on a Saturday morning', cast: ['Georgette'], words: ['Georgette had taught history for forty years, mostly to sixth-graders, and in her retirement she ran a Saturday club at the library for six of them, on one subject: how to say what you mean and hear what was said.', 'The first Saturday was one drill, say it back. She gave each child a sentence and had the next child say it back before answering. Four of the six got it wrong on the first try, and the wrongness was the lesson. You did not hear the sentence, she said. You heard the word you were waiting for.', 'The second Saturday was instructions. She read seven steps for lemonade, once, fast, without counting them, and let them try. The lemonade was terrible. As a girl she had learned how instructions go wrong, when her grandmother followed her letter on folding a paper boat and made a paper hat. Then she read them again the way she taught it. Seven steps, she said first, and used first, then and last, and had a child say them back. That pitcher they drank.', 'The third Saturday was the one sentence. Each child had to explain something from the week to a partner who had not been there, in one sentence, one reason, one example, and then stop. Stopping was the hard part. A boy named Teo got to the sentence in his fourth try and looked surprised at how good it sounded alone.', 'They said the same news three ways after that, to a friend, in class, and to a stranger who was an adult, and she made them notice that none of the three was fake. Then came the two-minute talks, one each, with a stance and two reasons, practiced aloud three times at home, which she could hear in the ones who had.', 'The fifth Saturday was the hardest, disagreeing. She gave them a question with no right answer, the library\'s empty room. Then four habits: ask the quiet one, hold the idea before answering, take notes, and say out loud what they agreed on and what they did not. The talk was clumsy and honest, as she wanted.', 'On the last Saturday she told them she would not speak for twenty minutes, and she did not. They asked the quiet one. They wrote things down. Somebody said I see it differently, because, and somebody else built on the idea instead of defending her own. The empty room, they decided, should be a place to practice talks.', 'Twenty minutes is a long time to be quiet when you have been a teacher for forty years, and Georgette found it the best twenty minutes of the club. They had not needed her. That had been the sentence all along.'], more: [{ serial: 'CS500', after: 1, alt: 'A child saying a sentence back to the next child around a table, four of them getting it wrong' }, { serial: 'CS501', after: 2, alt: 'Seven lemonade steps read too fast, a terrible pitcher, and a second pitcher made from steps said back' }, { serial: 'CS502', after: 3, alt: 'A boy explaining his week to a partner in one sentence and stopping' }, { serial: 'CS503', after: 5, alt: 'Six children disagreeing about an empty room with notes, one asking the quiet one' }, { serial: 'CS504', after: 7, alt: 'An older woman quiet for twenty minutes while six children run the meeting themselves' }] },
     'speech-3': { title: 'Savanah and the fire chief', about: 'five Fridays getting a third-grade class ready for a visitor: on-topic questions, listening you can see, five steps to the fire station, one-minute talks, and turns', art: 'CS505', alt: 'A woman in her thirties at the front of a third-grade classroom with a fire truck drawn on the board', cast: ['Savanah'], words: ['Savanah volunteered on Friday mornings in a third-grade class near the company where she worked, and in March the teacher asked her to get the class ready for a visitor: the fire chief.', 'The first Friday she found out what the questions would be. A boy asked whether the chief liked pizza. Savanah did not say it was a bad question. She drew a fire truck on the board and asked which questions were about the truck and which were about the person asking. The pizza question, the class decided, was about the boy.', 'So they made a rule, on topic, and practiced it. She told them about a machine her company had built that lets a doctor watch a heart beating, and they asked questions. Was it hard to build? What did the picture look like? Every question was about the machine, and she answered every one, and the class found out that on-topic questions get longer answers.', 'The second Friday was listening you could see: body turned toward the speaker, a quiet mouth, hands to yourself. And the part you could not see, your mind on the words. She read a short report about how a fire truck pumps water and asked for the main idea back in their own words. The truck pushes water through the hose, a girl said. Yes, said Savanah. The rest was details.', 'The third Friday was instructions, because the class would walk to the fire station. She gave the route in one breath first, badly, and half of them pointed the wrong way. Then she gave it properly: five steps, she said first, with first, next, then and last, and had a boy say them back. He had step three wrong, and they fixed it in the classroom instead of on the sidewalk.', 'The fourth Friday was one-minute talks about helpers. One topic, three facts, why. A girl talked about her aunt the nurse in complete sentences, looking at one face at a time, with the ends of her words on, and Savanah understood the aunt better in one minute than she had from a year of hearing about her.', 'The last Friday before the visit was turns. Twenty-two children and one fire chief meant a talking stick, hands up, one voice at a time, and everyone gets a turn before anyone gets two. They practiced good morning, Chief, with the name, and a full sentence for every answer.', 'The chief came on a Tuesday and stayed forty minutes, because every question was about the truck or the job and every child said thank you. On the way out she asked the teacher who had prepared them. The teacher pointed at Savanah, who was, at that moment, listening.'], more: [{ serial: 'CS506', after: 1, alt: 'A fire truck on a board with questions sorted into about the truck and about the asker' }, { serial: 'CS507', after: 2, alt: 'A woman describing a machine that shows a beating heart to a class with every hand up' }, { serial: 'CS508', after: 3, alt: 'A class listening, turned toward the speaker, while a report about a fire truck pumping water is read' }, { serial: 'CS509', after: 5, alt: 'A girl giving a one-minute talk about her aunt the nurse, looking at one face at a time' }, { serial: 'CS510', after: 7, alt: 'A woman fire chief at a classroom door asking who prepared the class, a teacher pointing at a listening woman' }] },
     'speech-k': { title: 'The circle that learned to listen', about: 'a circle rug with twenty spots, a listening game, three steps for a seed, a voice for the back of the room, a stick that goes around, and twenty sprouts', art: 'CS511', alt: 'A kindergarten class on a round rug with twenty spots and a teacher in a chair', cast: [], words: ['Miss Park\'s kindergarten class had a circle rug with twenty spots. One week in October, the circle learned five things, one each day. Miss Park said the rug was a good place to learn how to talk and how to listen.', 'Monday was listening with your brain and body. Miss Park said, show me listening. Jonah turned and looked right at her. Lily looked down at her shoes, because that is how she listens best. Then Miss Park played a game where she said things once, softly. Jonah heard her say touch your nose, and Lily heard her say hop one time. Both of them had their brains on her words.', 'Tuesday was steps. Miss Park gave three of them. First, get a cup, and then put in the soil, and last, push in a seed with one finger. The class said them back together. Cup, soil, seed. Eli said soil first, and Miss Park fixed it before any soil was out. That is why you say the steps back, she said. Then everyone did it in order, and twenty cups had seeds in them.', 'Wednesday was the clear voice. Each child told about one thing from home. Miss Park sat in the back, on purpose. Talk to me, she said, and if I can hear you, everyone can. Jonah said, this is my truck, it is red, and I like it because it is fast. He said every word slowly, right to its end. Miss Park heard every word.', 'Thursday was turns. Twenty children had twenty ideas, all at once, and nobody could hear any of them. So Miss Park brought out a stick. Whoever holds it talks, and everyone else listens. It went around the circle, and every idea got heard. Lily had the last turn, and she had been quiet all year. She said the class should plant flowers by the door, and everyone agreed.', 'Friday another class came to visit, and Miss Park\'s children knew just what to do. Hello, my name is Lily, said Lily. Hello, my name is Omar, said Omar. Please and thank you went around the rug the way the stick had, and the visitors learned the stick rule in one try.', 'Eli did not understand the visitors\' game, but he did not grab or shout. He asked instead, can you say it again, please? A visitor said it again, and then they all played. Miss Park watched from the back and did not need to say a word.', 'On Monday the seeds came up. Twenty little green sprouts, one in each cup. Miss Park said the circle had learned to listen, one day at a time, while the seeds grew.'], more: [{ serial: 'CS512', after: 1, alt: 'A teacher saying things softly while children listen in their own ways' }, { serial: 'CS513', after: 2, alt: 'Twenty cups with soil and a seed in each, made in three steps' }, { serial: 'CS514', after: 3, alt: 'A boy holding up a red truck and talking to his teacher at the back of the room' }, { serial: 'CS515', after: 5, alt: 'Two classes on a rug saying hello and their names, a stick going around' }, { serial: 'CS516', after: 7, alt: 'Twenty green sprouts in twenty cups by a window' }] },
     'psychology-6': { title: 'Mike and the team that could not remember the plays', about: 'a whiteboard covered with a towel, a point guard who went gray, eleven kids who stood and looked, and a decision made on the bus', art: 'CS475', alt: 'A coach in his thirties at a whiteboard while a middle school team stares at a play as if it were a rumor', cast: ['Mike'], words: ['Mike had coached the middle school team for three seasons and had never had a group forget the plays so thoroughly. They could run a play perfectly at practice on Tuesday and stare at each other on Friday as if it had been a rumor.', 'His daughter, who was taking a class on how people work, diagnosed it. You show them the play, she said, and then you show them again, and they nod, which is not remembering. Make them run it with the board covered. Test them. Her book said testing beat rereading by a mile, and she had the year, 2006.', 'So on Tuesday he ran each play once and then covered the board and made them walk it from memory, and they were terrible, which was the point. Five times Tuesday, five Wednesday, five Thursday, and the gaps do the work. On Friday they remembered.', 'The nerves were next. His point guard, Luis, went gray before every game, and shake it off had never once worked. This time he asked what Luis was feeling and waited. Scared, Luis said, and then, quieter, that he did not want to let anyone down. Naming it helps, his daughter had said, and the boy\'s shoulders came down an inch. Mike taught him the breath, four in and six out.', 'In the third game a girl from the other team went down hard under the basket and eleven kids stood and looked. Mike knew this one from a hallway he still remembered. Ana, he said, get the trainer. Devin, water. Both went, and the freeze broke, because somebody is nobody and a name is a person.', 'Luis was late to the next practice and Mike had him benched in his head before he asked. The bus had not come. Mike heard his daughter explaining the attribution error, character for them and situation for yourself, and asked what Luis needed instead.', 'The rival team\'s center liked to whisper things at the free throw line. Mike did not tell his team to ignore it, since nobody can. He had them decide, on the bus, exactly what they would do when it happened: look at the rim, breathe, shoot. Deciding ahead of time was the whole protection, and on Friday it held.', 'They lost the last game by two, and the locker room was quiet, and Mike let it be quiet for a minute before he said the thing the book called resilience and he called next week. Then a kid asked to run the plays with the board covered again, because it had worked. Mike said yes, and did not tell them who had taught him.'], more: [{ serial: 'CS476', after: 1, alt: 'A daughter at dinner explaining that nodding is not remembering, a book open beside her plate' }, { serial: 'CS477', after: 2, alt: 'A team walking a play from memory with the whiteboard covered by a towel' }, { serial: 'CS478', after: 3, alt: 'A coach kneeling by a gray-faced point guard who is breathing four in and six out' }, { serial: 'CS479', after: 5, alt: 'A coach putting an imagined benching away and asking a late player what he needs, an empty bus stop behind him' }, { serial: 'CS480', after: 7, alt: 'A quiet locker room after a two-point loss, a kid asking to cover the board again' }] },
     'psychology-3': { title: 'Chloe and the worry jar', about: 'a week minding an eight-year-old, a spelling list split into four words a day, a jar for bedtime worries, and one careful sentence for a friend', art: 'CS481', alt: 'A fourteen-year-old girl beside an eight-year-old boy crying at a kitchen table over a spelling list', cast: ['Chloe'], words: ['Chloe was fourteen the summer she looked after her cousin Nico for a week, and she had been told he was easy. He was eight, he was funny, and on the first night he cried for an hour about a spelling test that was five days away.', 'She did not know what to do, so she did what her mother did and asked what the feeling was called. Scared, he said, after a while. Then, remembering a poster from health class, she had him breathe in for four and out for four until his shoulders came down. Naming it and breathing did not fix the test. It fixed the hour.', 'The next morning she found the spelling list, twenty words, and Nico\'s plan to read it a hundred times on Thursday. Chloe knew that slide from her own tests. Four words a day, she said, at the kitchen table with the tablet off, and every day say yesterday\'s out loud first. Reading feels like remembering and is not.', 'She found a jar in the pantry and called it the worry jar. Any worry that came at bedtime went on a slip of paper and into the jar, to be read in the morning, when worries are smaller. The first night there were four slips. By Thursday there were two, and one of them was about a friend.', 'The friend was Leo, who had said Nico ruined a game of tag. Nico wanted to say Leo was a liar. Chloe gave him the sentence her class had practiced: what you felt, when, and what you want. I felt bad when you said I ruined it, and I want to play again. Nico practiced it on the dog, and then on Leo, who said okay.', 'By Wednesday she had noticed the pattern under everything. Nico was sleeping seven hours, because his parents were away and the house was strange. A tired brain forgets, snaps and cries. She moved bedtime to eight and read to him until he was gone, and Thursday was a different boy.', 'Thursday night the jar held one slip. It said, what if I get one wrong. Chloe wrote under it, then you got nineteen right, and put it back, and in the morning Nico read both lines and laughed.', 'He got twenty on Friday, and when his mother called that night Chloe told her all of it: the fours, the four words a day, the jar, the sentence, the bedtime. His mother was quiet and then said that was more than she had known to do, and asked where Chloe had learned it. School, Chloe said, and then, honestly, from you.'], more: [{ serial: 'CS482', after: 1, alt: 'A girl and a boy breathing in for four and out for four on the edge of a bed' }, { serial: 'CS483', after: 2, alt: 'A spelling list of twenty words split into four a day on a kitchen calendar, a tablet turned off' }, { serial: 'CS484', after: 3, alt: 'A jar marked worry jar with four slips of paper inside at bedtime' }, { serial: 'CS485', after: 5, alt: 'A girl reading to a boy in bed at eight o\'clock, a clock on the wall' }, { serial: 'CS486', after: 7, alt: 'A girl on the phone at night with the worry jar, the list and a twenty on the table' }] },
-    'psychology-k': { title: 'The rainy day club', about: 'five days of rain, five reporters, a coat rack in the dark, a song in four pieces, a feelings chart, one umbrella, and a new friend', art: 'CS487', alt: 'A kindergarten class at rain-streaked windows, a teacher writing rainy day club on the board', cast: [], words: ['It rained for five days straight in October, and the kindergarten class could not go outside once. Miss Okafor called it the rainy day club, and every afternoon the club learned one thing about the mind.', 'Monday was the five reporters. Miss Okafor hid a lemon, a bell, a rose, an ice cube and a feather around the room, and the children found each one with a different sense. The eyes found the feather, the nose found the rose, and nobody wanted to taste the lemon twice.', 'Tuesday was the coat. In the reading corner, with the lights low for story time, Jonah saw a tall shape and shouted. Miss Okafor turned on the lamp, and it was the class coat rack. The eyes report, she said, and in the dark the brain guesses, and the guess is not always right. Jonah checked the rack three times that day and it stayed a rack.', 'Wednesday was the song. The class song had four lines, and nobody could keep it in their heads. Miss Okafor cut it into pieces, one line at a time, and the class said each line out loud before adding the next. By the end of the day they had all four, and they sang it to the rain.', 'Thursday was the feelings chart, and it was needed. Being inside for four days had made everyone loud. Ana pointed at the chart and said grumpy, and Miss Okafor said that naming it was the first step. Then the whole class breathed in slow and out slow, five times, and the room went quiet enough to hear the rain.', 'The fight came at the end of Thursday, over the one umbrella that had a working handle. Two children pulled on it and yelled. Miss Okafor gave them the sentence, what you feel and what you want. I felt mad when you grabbed it, said Leo, and I want a turn. Kai listened, and they took turns to the bus.', 'Friday brought a new girl named Rosa, who did not know anyone. Ana remembered how to start. Hello, my name is Ana, she said. What do you like, and do you want to play? Rosa liked drawing, so they drew the rain. By the last hour Rosa had two friends and a place at the table, and she had learned the song in four pieces, one line at a time.', 'On Saturday the sun came out, and the club was over. Miss Okafor said it was not really over, because the five reporters, the coat, the song, the chart and the sentence all worked just as well outside. She was right. Jonah checked the coat rack once more on Monday, in full daylight, and it was still a rack.'], more: [{ serial: 'CS488', after: 1, alt: 'A lemon, a bell, a rose, an ice cube and a feather hidden around a classroom, children finding them' }, { serial: 'CS489', after: 2, alt: 'A teacher switching on a lamp in a classroom reading corner, a boy looking up at a tall coat rack hung with coats' }, { serial: 'CS490', after: 3, alt: 'A class song cut into four lines on paper, children singing it to the rain' }, { serial: 'CS491', after: 5, alt: 'Two boys holding one umbrella between them in a classroom, one saying how he feels while the other listens, their teacher beside them' }, { serial: 'CS492', after: 7, alt: 'A sunny Monday with a boy checking a coat rack that is only a coat rack' }] },
+    'psychology-k': { title: 'The rainy day club', about: 'five days of rain, five reporters, a coat rack in the dark, a song in four pieces, a feelings chart, one umbrella, and a new friend', art: 'CS487', alt: 'A kindergarten class at rain-streaked windows, a teacher drawing a big umbrella on the board', cast: [], words: ['It rained for five days straight in October, and the kindergarten class could not go outside once. Miss Okafor called it the rainy day club, and every afternoon the club learned one thing about the mind.', 'Monday was the five reporters. Miss Okafor hid a lemon, a bell, a rose, an ice cube and a feather around the room, and the children found each one with a different sense. The eyes found the feather, the nose found the rose, and nobody wanted to taste the lemon twice.', 'Tuesday was the coat. In the reading corner, with the lights low for story time, Jonah saw a tall shape and shouted. Miss Okafor turned on the lamp, and it was the class coat rack. The eyes report, she said, and in the dark the brain guesses, and the guess is not always right. Jonah checked the rack three times that day and it stayed a rack.', 'Wednesday was the song. The class song had four lines, and nobody could keep it in their heads. Miss Okafor cut it into pieces, one line at a time, and the class said each line out loud before adding the next. By the end of the day they had all four, and they sang it to the rain.', 'Thursday was the feelings chart, and it was needed. Being inside for four days had made everyone loud. Ana pointed at the chart and said grumpy, and Miss Okafor said that naming it was the first step. Then the whole class breathed in slow and out slow, five times, and the room went quiet enough to hear the rain.', 'The fight came at the end of Thursday, over the one umbrella that had a working handle. Two children pulled on it and yelled. Miss Okafor gave them the sentence, what you feel and what you want. I felt mad when you grabbed it, said Leo, and I want a turn. Kai listened, and they took turns to the bus.', 'Friday brought a new girl named Rosa, who did not know anyone. Ana remembered how to start. Hello, my name is Ana, she said. What do you like, and do you want to play? Rosa liked drawing, so they drew the rain. By the last hour Rosa had two friends and a place at the table, and she had learned the song in four pieces, one line at a time.', 'On Saturday the sun came out, and the club was over. Miss Okafor said it was not really over, because the five reporters, the coat, the song, the chart and the sentence all worked just as well outside. She was right. Jonah checked the coat rack once more on Monday, in full daylight, and it was still a rack.'], more: [{ serial: 'CS488', after: 1, alt: 'A lemon, a bell, a rose, an ice cube and a feather hidden around a classroom, children finding them' }, { serial: 'CS489', after: 2, alt: 'A teacher switching on a lamp in a classroom reading corner, a boy looking up at a tall coat rack hung with coats' }, { serial: 'CS490', after: 3, alt: 'A big sheet of paper cut into long strips of different colors, children singing to the rain' }, { serial: 'CS491', after: 5, alt: 'Two boys holding one umbrella between them in a classroom, one saying how he feels while the other listens, their teacher beside them' }, { serial: 'CS492', after: 7, alt: 'A sunny Monday with a boy checking a coat rack that is only a coat rack' }] },
     'philosophy-6': { title: 'Savanah and the fair share', about: 'an hour after lunch, a cabin of ten-year-olds, a hot dog, a rumor about the lake, two campers not speaking, and four canoes', art: 'CS451', alt: 'An eighteen-year-old counselor holding up a hot dog in front of a cabin of ten-year-olds', cast: ['Savanah'], words: ['The camp director gave Savanah, a junior counselor, the hour after lunch and a cabin of ten-year-olds, and told her to teach them to think. She had no idea how, so she started with a hot dog.', 'Is a hot dog a sandwich, she asked, and the cabin split in seconds. She made them define a sandwich before anyone could vote, and every definition met a counterexample within a minute: a wrap, a taco, an open-faced piece of toast. By the end of the hour nobody had won and everybody had learned what a definition was for.', 'The next day a rumor went around that the lake was unsafe because a boy had cut his foot on a rock. Savanah asked the cabin how they knew. One boy, one rock, one story, said a girl named June. An anecdote. Savanah walked them to the lifeguard, who kept a log: two hundred swimmers a week, one cut foot all summer, and a rock moved that morning. That was evidence, because they had checked it.', 'On the third day two campers stopped speaking to each other over a bunk, and Savanah tried a rule from school. Nobody could answer until they had said the other one\'s view back and heard yes, that is it. It took Marco three tries to say what Ellie meant, and when he got there, the argument was half over, because they had wanted the same thing and called it two names.', 'The canoes were the real test, four canoes for twelve campers and one afternoon of water. Equal time, said the fair-minded campers. First to the dock, said the fast ones, and whoever had never paddled should go first, said the ones who never had. Savanah wrote the three rules on the cabin door and asked which one fit, and why.', 'She gave them the two old tests. Confucius, about 2,500 years ago, had said not to impose on others what you would not want for yourself. And decide the rule, she said, before you know which camper you are: the strong one, or the one who has never paddled. Behind that veil they chose beginners first, then equal time, and nobody argued with an order they had chosen themselves.', 'The no-swimming-after-dark rule got its exception that week for a camper whose brother was leaving early, and the whole cabin heard the reason, because a fair exception is one you would grant to anyone in the same spot.', 'On the last night the cabin cut its own cake. The camper who cut it chose last, and the pieces were the most even of the summer. She had not taught them what to think. She had taught them four questions, and they had done the rest.'], more: [{ serial: 'CS452', after: 1, alt: 'Campers shouting definitions of a sandwich while a wrap, a taco and toast sit on a table as counterexamples' }, { serial: 'CS453', after: 2, alt: 'A lifeguard showing campers a log book at the lake while a moved rock sits on the shore' }, { serial: 'CS454', after: 3, alt: 'Two campers on a bunk, one saying the other\'s view back after three tries' }, { serial: 'CS455', after: 5, alt: 'Campers deciding a rule behind a veil, beginners first written on the cabin door' }, { serial: 'CS456', after: 7, alt: 'A camper cutting a cake into even pieces on the last night while the others wait to choose' }] },
     'philosophy-3': { title: 'Georgette and the wondering jar', about: 'a glass jar with a slot in the lid, four rules for a Thursday club, and a parent who asked what it was for', art: 'CS457', alt: 'An elderly woman with short auburn hair setting a glass jar with a slotted lid on a library table', cast: ['Georgette'], words: ['History had fascinated Georgette since her grandmother\'s stories, and she worked her way up from teacher\'s aide to a history classroom of her own, where she taught for forty years. When she retired she took one thing home, a glass jar with a slot in the lid. On Thursdays at the library she set it on a table, and any child in the wonder club could drop a question in.', 'The first rule of the club was that she would not answer. Every question was read aloud, and the club decided which kind it was. How far is the moon? A look-up question, and Dev looked it up. Is it wrong to lie to be kind? A wonder question, and nobody could look that up.', 'The second rule was what do you mean. When Lila said a lie was any untrue thing you said, Georgette asked whether an actor on a stage was lying. Lila thought and said no, because the audience knew. Then a lie needs more than untrue, said Georgette, and Lila added it on purpose, to fool someone, and the meaning got better.', 'The third rule was because. Nobody could say what they thought without a because, and Georgette sorted the becauses out loud as they came: a headcount, an order, a wish, a real one. The real ones were about the thing, and true, and somebody could check them. Dev learned to ask how do you know so kindly that nobody minded.', 'The week the club nearly broke up, two boys wanted the jar\'s last question to be theirs, and the argument went on until Georgette made each one say the other\'s idea back. It took three tries, and when they got there, they found that one boy wanted the question read and the other wanted to read it, two different things, and both possible.', 'Fairness came up every Thursday, because a jar of questions is a jar of turns. Equal turns were fair until a new child came who had never had one, and the club decided, without Georgette, that a first turn counted for more. The child who had wanted equal turns most was the one who suggested it.', 'The last cookie on the plate was settled the old way, one child cutting and another choosing, and the halves were so even that Georgette kept one on the table as a reminder.', 'In June a parent asked what the club was for, since it never reached an answer. Georgette lifted the jar, which was full again, and said that it taught four things: which questions to look up, what a word means, what a because is, and how to disagree with a friend. The answers, she said, they would find on their own.'], more: [{ serial: 'CS458', after: 1, alt: 'Children around a table sorting questions into look-up and wonder piles, a boy checking the moon in a book' }, { serial: 'CS459', after: 2, alt: 'A girl adding on purpose to a definition of a lie on a board while an actor\'s mask sits beside it' }, { serial: 'CS460', after: 3, alt: 'Four becauses sorted into piles marked headcount, order, wish and real' }, { serial: 'CS461', after: 5, alt: 'Children passing a jar of turns to a new child for a first turn' }, { serial: 'CS462', after: 7, alt: 'A parent looking at a full jar while an elderly woman counts four things on her fingers' }] },
     'philosophy-k': { title: 'The wondering rug', about: 'a blue rug, one question a Wednesday, a stick and a spoon, the because game, a talking stick, and a cake cut by the one who picks last', art: 'CS463', alt: 'A kindergarten class sitting in a circle on a blue rug while a teacher asks one question', cast: [], words: ['Every Wednesday the kindergarten class sat on the blue rug for wondering time. The rule was simple. Miss Ruth asked one question, and the class thought about it out loud, one voice at a time.', 'The first question was whether a stick is a toy. Half the class said yes and half said no, so Miss Ruth asked what a toy was. A thing you play with, said Jonah. But what about a spoon, said Ana, because her baby brother played with spoons all day. The class fixed the idea three times before the bell, and nobody minded, because fixing an idea felt like building something.', 'The next Wednesday was the because game. Miss Ruth held up a picture of the playground and asked why they should go out. Jonah said because the sun is out, Ana said because I want to, and Theo said because his shoes were new. Only one of those was a reason, the class decided, and it was the one about the sun.', 'They found the rule together. A reason comes after because, but it has to be about the thing, and it has to be true. A wish is not a reason and an order is not a reason. When nobody knew whether it would rain, Miss Ruth asked how do you know, and the class walked to the window to look.', 'By the third Wednesday the class had a talking stick, painted with stars by the class itself. Whoever held it talked. Everyone else listened, with their brains on the words. When Theo forgot and talked out of turn, he said sorry, and the stick came around to him soon enough.', 'Saying it back was the hard part. Before you could answer a friend, you had to say their idea back until they said yes, that is it. Jonah got Ana\'s idea wrong twice and right the third time, and by then they were almost agreeing.', 'The last question of the month was about fair. Four cookies and two children was easy, two each. One child with a hurt knee and one ice pack was easy too, once someone said the reason out loud. The swing was the hard one, and the class decided on turns of ten pushes each, before they knew who would be first in line.', 'On the last Wednesday there was a cake. Miss Ruth handed Theo a butter knife, kept her own hand close, and told him the cutter picks last. He cut with great care, and the pieces came out even, and the class ate on the blue rug, one voice at a time, still wondering.'], more: [{ serial: 'CS464', after: 1, alt: 'Half a class with hands up for yes and half for no, a stick and a spoon on the rug' }, { serial: 'CS465', after: 2, alt: 'A teacher holding a picture of a playground while three children say because' }, { serial: 'CS466', after: 3, alt: 'A class walking to a window to look at the sky after asking how do you know' }, { serial: 'CS467', after: 5, alt: 'A boy saying a girl\'s idea back for the third time while she finally nods yes' }, { serial: 'CS468', after: 7, alt: 'A boy cutting a cake into even pieces with a butter knife on the blue rug, his teacher\'s hand close beside his, while the class waits to pick' }] },
@@ -148866,7 +149354,7 @@ STORIES['brushing-teeth'] = {
 };
 STORIES['sleep-k'] = {
     about: 'a phone that charged all night, and a boy who did not',
-    more: [{ serial: 'S1233', after: 0, alt: 'The phone plugged in, charging' }, { serial: 'S1616', after: 1, alt: 'The phone at one hundred, the boy at fifty and grumpy' }, { serial: 'S1617', after: 3, alt: 'That night, a boy tucked into bed early after his bath and a book, the lights going out' }, { serial: 'S1618', after: 4, alt: 'The boy bouncing out of bed in the morning' }],
+    more: [{ serial: 'S1233', after: 0, alt: 'The phone plugged in, charging' }, { serial: 'S1616', after: 1, alt: 'The phone with a full battery, the boy tired and grumpy' }, { serial: 'S1617', after: 3, alt: 'That night, a boy tucked into bed early after his bath and a book, the lights going out' }, { serial: 'S1618', after: 4, alt: 'The boy bouncing out of bed in the morning' }],
     title: 'The phone and the boy', art: 'S1232', cast: [],
     alt: 'A small boy yawning at the breakfast table, his dad\'s phone on the counter behind him showing a full battery',
     words: [
@@ -148881,7 +149369,7 @@ STORIES['sleep-k'] = {
 };
 STORIES['my-plate'] = {
     about: 'a plate that was all one color, and the rainbow that fixed it',
-    more: [{ serial: 'S1236', after: 0, alt: 'A plate with only beige food on it' }, { serial: 'S1619', after: 2, alt: 'Red tomatoes and orange carrots on the plate' }, { serial: 'S1620', after: 4, alt: 'A girl crunching a rainbow of fruits and vegetables, then running off full of energy' }, { serial: 'S1621', after: 5, alt: 'A glass of water beside a colorful plate' }],
+    more: [{ serial: 'S1236', after: 0, alt: 'A plate with only beige food on it' }, { serial: 'S1619', after: 2, alt: 'Red tomatoes and orange carrots on the plate' }, { serial: 'S1620', after: 4, alt: 'A girl crunching a carrot at the table, a rainbow of fruits and vegetables on her plate' }, { serial: 'S1621', after: 5, alt: 'A glass of water beside a colorful plate' }],
     title: 'The rainbow plate', art: 'S1235', cast: [],
     alt: 'A small girl at a table with a plate of many colors, a glass of water beside it',
     words: [
@@ -149718,7 +150206,7 @@ STORIES['food-webs-4'] = {
 };
 STORIES['tell-and-show'] = {
     about: 'a tablet that stayed dark until Nia told it something',
-    more: [{ serial: 'S2703', after: 2, alt: 'A finger tapping a tablet screen as a cat picture lights up' }, { serial: 'S2704', after: 3, alt: 'The tablet playing a drum picture, sound coming from its speaker' }, { serial: 'S2705', after: 4, alt: 'A girl typing her name on a keyboard, big blue letters on the screen' }, { serial: 'S2706', after: 5, alt: 'A happy girl holding the tablet, the screen bright with pictures' }],
+    more: [{ serial: 'S2703', after: 2, alt: 'A finger tapping a tablet screen as a cat picture lights up' }, { serial: 'S2704', after: 3, alt: 'The tablet playing a drum picture, sound coming from its speaker' }, { serial: 'S2705', after: 4, alt: 'A girl pressing a key on a keyboard, a row of big blue blocks on the screen' }, { serial: 'S2706', after: 5, alt: 'A happy girl holding the tablet, the screen bright with pictures' }],
     title: 'The quiet tablet', art: 'S2702', cast: [],
     alt: 'A girl looking at a dark, quiet tablet on a kitchen table, a birthday balloon behind her',
     words: [
@@ -149746,9 +150234,9 @@ STORIES['first-next-then-last'] = {
 };
 STORIES['do-it-again'] = {
     about: 'a robot dance that filled a whole board until a loop made it short',
-    more: [{ serial: 'S2713', after: 1, alt: 'A girl with her hand raised, pointing at four claps and one turn' }, { serial: 'S2714', after: 2, alt: 'The board wiped clean with just two lines on it' }, { serial: 'S2715', after: 3, alt: 'A small robot clapping while children cheer around it' }, { serial: 'S2716', after: 4, alt: 'A small card with three loops written on it, held up by a proud child' }],
+    more: [{ serial: 'S2713', after: 1, alt: 'A girl with her hand raised, pointing at a board with drawn clapping hands and a curved arrow' }, { serial: 'S2714', after: 2, alt: 'The board wiped clean but for one big looped arrow and one curved arrow under it' }, { serial: 'S2715', after: 3, alt: 'A small robot clapping while children cheer around it' }, { serial: 'S2716', after: 4, alt: 'A small card with looped arrows drawn on it, held up by a proud child' }],
     title: 'Clap four times', art: 'S2712', cast: [],
-    alt: 'A teacher at a board covered with a long list of claps, a small robot waiting on the desk',
+    alt: 'A teacher at a board covered with rows of drawn clapping hands, a small robot waiting on the desk',
     words: [
         'Miss Ada wrote a dance for the class robot on the board. Clap. Clap. Clap. Clap. Turn. She wrote it in big letters, and it filled the whole board.',
         'Priya raised her hand. There is a pattern, she said. Clap comes four times, and then one turn.',
@@ -149760,7 +150248,7 @@ STORIES['do-it-again'] = {
 };
 STORIES['safe-online-k'] = {
     about: 'Omar and the secret word that opened his page',
-    more: [{ serial: 'S2718', after: 1, alt: 'A boy asking another boy for his secret word, the second boy holding a finger to his lips' }, { serial: 'S2719', after: 3, alt: 'A game screen asking for an address, a boy walking away to find his teacher' }, { serial: 'S2720', after: 4, alt: 'A boy tapping log off as the bell rings, a small key drawn beside him' }, { serial: 'S2721', after: 5, alt: 'A boy keeping his secret, a finger on his lips, a key on a string' }],
+    more: [{ serial: 'S2718', after: 1, alt: 'A boy asking another boy for his secret word, the second boy holding a finger to his lips' }, { serial: 'S2719', after: 3, alt: 'A computer screen showing a house with an empty box under it, a boy walking away to find his teacher' }, { serial: 'S2720', after: 4, alt: 'A boy tapping log off as the bell rings, a small key drawn beside him' }, { serial: 'S2721', after: 5, alt: 'A boy keeping his secret, a finger on his lips, a key on a string' }],
     title: 'The secret word', art: 'S2717', cast: [],
     alt: 'A boy at a classroom computer typing a secret word, one hand shielding the keys',
     words: [
@@ -150208,7 +150696,7 @@ STORIES['beat-and-sound'] = {
 };
 STORIES['voices-and-instruments'] = {
     about: 'a hello said five ways, three families of instruments, and a good audience on Monday',
-    more: [{ serial: 'S2902', after: 1, alt: 'Children whispering hello with hands cupped, then calling it across the room' }, { serial: 'S2903', after: 2, alt: 'A silent class with mouths closed and eyes bright, saying hello inside their heads' }, { serial: 'S2904', after: 3, alt: 'A guitar, a flute and a drum on a table, children with eyes closed guessing' }, { serial: 'S2905', after: 4, alt: 'Grown-ups clapping at the end of a spring concert while children bow' }],
+    more: [{ serial: 'S2902', after: 1, alt: 'Children whispering hello with their hands cupped beside their mouths' }, { serial: 'S2903', after: 2, alt: 'A silent class with mouths closed and eyes bright, saying hello inside their heads' }, { serial: 'S2904', after: 3, alt: 'A guitar, a flute and a drum on a table, children with eyes closed guessing' }, { serial: 'S2905', after: 4, alt: 'Grown-ups clapping at the end of a spring concert while children bow' }],
     title: 'Five voices', art: 'S2901', cast: [],
     alt: 'A music teacher holding up five fingers while a class says hello together',
     words: [
@@ -150654,7 +151142,7 @@ STORIES['what-is-fair'] = {
 };
 STORIES['i-wonder'] = {
     about: 'a stick that might be a toy, a brother who said no, and the test that found a hole every time',
-    more: [{ serial: 'S3051', after: 1, alt: 'A girl holding up a stick to a boy who has just said a toy is a thing you play with' }, { serial: 'S3052', after: 2, alt: 'A dad with a thought bubble showing a blue sky and a question mark' }, { serial: 'S3053', after: 3, alt: 'Two children sitting in a big cardboard box that nobody bought as a toy' }, { serial: 'S3054', after: 4, alt: 'A drawing of Socrates asking a question with a boy laughing beside it' }, { serial: 'S3055', after: 5, alt: 'A stick held up between two children as a sword, both smiling' }],
+    more: [{ serial: 'S3051', after: 1, alt: 'A girl holding up a stick to a boy who has just said a toy is a thing you play with' }, { serial: 'S3052', after: 2, alt: 'A dad in a park looking up at the blue sky, one hand on his chin' }, { serial: 'S3053', after: 3, alt: 'Two children sitting in a big cardboard box that nobody bought as a toy' }, { serial: 'S3054', after: 4, alt: 'A drawing of Socrates asking a question with a boy laughing beside it' }, { serial: 'S3055', after: 5, alt: 'A stick held up between two children as a sword, both smiling' }],
     title: 'The stick', art: 'S3050', cast: [],
     alt: 'A girl holding a long smooth stick like a sword while her brother shakes his head',
     words: [
@@ -150668,7 +151156,7 @@ STORIES['i-wonder'] = {
 };
 STORIES['because-k'] = {
     about: 'a blue shirt that was not a reason, a wish that was not one either, and a class at the window',
-    more: [{ serial: 'S3057', after: 1, alt: 'A class laughing with a boy in a blue shirt who is laughing too' }, { serial: 'S3058', after: 2, alt: 'A boy giving a real reason, the sun out the window, children ready to run' }, { serial: 'S3059', after: 3, alt: 'A girl saying because I want to, a teacher drawing a wish beside the word reason' }, { serial: 'S3060', after: 4, alt: 'A whole class at a window looking at a clear blue sky' }, { serial: 'S3061', after: 5, alt: 'A boy holding a card that says because, pointing out the window to look' }],
+    more: [{ serial: 'S3057', after: 1, alt: 'A class laughing with a boy in a blue shirt who is laughing too' }, { serial: 'S3058', after: 2, alt: 'A boy giving a real reason, the sun out the window, children ready to run' }, { serial: 'S3059', after: 3, alt: 'A girl with her hands clasped under her chin, making a wish, her teacher smiling beside her' }, { serial: 'S3060', after: 4, alt: 'A whole class at a window looking at a clear blue sky' }, { serial: 'S3061', after: 5, alt: 'A boy at a classroom window pointing for everyone to look at the clear blue sky' }],
     title: 'The blue shirt reason', art: 'S3056', cast: [],
     alt: 'A boy at circle time pointing at his blue shirt while a teacher asks why',
     words: [
@@ -150878,7 +151366,7 @@ STORIES['friends-and-other-minds'] = {
 };
 STORIES['my-brain-and-senses'] = {
     about: 'five reporters, a puppy in a box, a shape in the dark, and the boss going to sleep',
-    more: [{ serial: 'S3147', after: 1, alt: 'A boy sniffing cookies in an oven as a doorbell rings and an uncle holds a big box' }, { serial: 'S3148', after: 2, alt: 'A puppy in a box, a boy stroking soft fur with one hand and holding a cookie in the other' }, { serial: 'S3149', after: 3, alt: 'A grandma switching on a bedroom light at night, a boy sitting up in bed looking at a puppy\'s bed by the door' }, { serial: 'S3150', after: 4, alt: 'A boy tucked in bed with a puppy nearby, a clock showing ten hours of sleep' }, { serial: 'S3151', after: 5, alt: 'Five senses drawn as five reporters handing news to a brain wearing a crown' }],
+    more: [{ serial: 'S3147', after: 1, alt: 'A boy sniffing cookies in an oven as a doorbell rings and an uncle holds a big box' }, { serial: 'S3148', after: 2, alt: 'A puppy in a box, a boy stroking soft fur with one hand and holding a cookie in the other' }, { serial: 'S3149', after: 3, alt: 'A grandma switching on a bedroom light at night, a boy sitting up in bed looking at a puppy\'s bed by the door' }, { serial: 'S3150', after: 4, alt: 'A boy tucked in bed with a puppy nearby, a round moon in the window' }, { serial: 'S3151', after: 5, alt: 'Five senses drawn as five reporters handing news to a brain wearing a crown' }],
     title: 'Five reporters', art: 'S3146', cast: [],
     alt: 'A grandma tapping a boy\'s head while five small reporters with notebooks stand around him',
     words: [
@@ -150892,9 +151380,9 @@ STORIES['my-brain-and-senses'] = {
 };
 STORIES['remember-it'] = {
     about: 'ten numbers that would not stay, three small pieces, and a little every day',
-    more: [{ serial: 'S3153', after: 1, alt: 'A dad turning off the TV so a girl can look and listen' }, { serial: 'S3154', after: 2, alt: 'A phone number cut into three small pieces on paper, a girl saying the first out loud' }, { serial: 'S3155', after: 3, alt: 'A calendar with one piece of a number learned each day, Monday, Tuesday, Wednesday' }, { serial: 'S3156', after: 4, alt: 'A girl saying the middle piece three more times on Thursday' }, { serial: 'S3157', after: 5, alt: 'A girl on the phone with her grandma, saying all ten numbers with a smile' }],
+    more: [{ serial: 'S3153', after: 1, alt: 'A dad turning off the TV so a girl can look and listen' }, { serial: 'S3154', after: 2, alt: 'A strip of paper cut into three small pieces, a girl pointing at the first and saying something out loud' }, { serial: 'S3155', after: 3, alt: 'The first, second and third pieces of a paper strip side by side on a refrigerator door, each under its own magnet' }, { serial: 'S3156', after: 4, alt: 'A girl saying the middle piece three more times on Thursday' }, { serial: 'S3157', after: 5, alt: 'A girl on the phone with her grandma, saying all ten numbers with a smile' }],
     title: 'A piece at a time', art: 'S3152', cast: [],
-    alt: 'A girl frowning at ten numbers on a card while a TV plays behind her',
+    alt: 'A girl frowning at a phone, trying to remember, while a TV plays behind her',
     words: [
         'Mina could not remember her phone number. Ten numbers is a lot. Her dad said the brain holds only a few new things at a time, so they made a goal. By Friday, she would know it.',
         'First, said Dad, look and listen. He turned off the TV. If your eyes are on the TV, the number does not go in.',
@@ -150907,7 +151395,7 @@ STORIES['remember-it'] = {
 };
 STORIES['my-feelings'] = {
     about: 'a block tower knocked down, a feeling with a name, five slow breaths, and a tower built again',
-    more: [{ serial: 'S3159', after: 1, alt: 'A boy finding the word angry and saying it out loud' }, { serial: 'S3160', after: 2, alt: 'A boy breathing in slow and out slow with his hands going soft' }, { serial: 'S3161', after: 3, alt: 'Toy blocks scattered on a playroom floor, every block whole' }, { serial: 'S3162', after: 4, alt: 'A boy, his dad and a baby building a tower together' }, { serial: 'S3163', after: 5, alt: 'A feeling with a name tag, a slow breath, and a boy choosing what to do' }],
+    more: [{ serial: 'S3159', after: 1, alt: 'An angry boy with one hand on his chest, saying out loud how he feels' }, { serial: 'S3160', after: 2, alt: 'A boy breathing in slow and out slow with his hands going soft' }, { serial: 'S3161', after: 3, alt: 'Toy blocks scattered on a playroom floor, every block whole' }, { serial: 'S3162', after: 4, alt: 'A boy, his dad and a baby building a tower together' }, { serial: 'S3163', after: 5, alt: 'A feeling with a name tag, a slow breath, and a boy choosing what to do' }],
     title: 'The name of the feeling', art: 'S3158', cast: [],
     alt: 'A boy with hot red cheeks beside a fallen block tower and his baby sister',
     words: [
@@ -150921,7 +151409,7 @@ STORIES['my-feelings'] = {
 };
 STORIES['making-friends'] = {
     about: 'a new girl by the fence, three steps to a friend, a no, and a fight fixed with words',
-    more: [{ serial: 'S3165', after: 1, alt: 'A girl saying hello to a boy with a red ball, the boy smiling' }, { serial: 'S3166', after: 2, alt: 'A girl saying no to a boy who wants to skip the lunch line, kids waiting behind' }, { serial: 'S3167', after: 3, alt: 'Two children with one ball, a girl saying what she feels and what she wants, the boy listening' }, { serial: 'S3168', after: 4, alt: 'A boy and a girl at a table with a picture book, the girl about to speak, the boy waiting with a friendly smile' }, { serial: 'S3169', after: 5, alt: 'Three rules on a wall: say hello, be kind, say what you feel' }],
+    more: [{ serial: 'S3165', after: 1, alt: 'A girl saying hello to a boy with a red ball, the boy smiling' }, { serial: 'S3166', after: 2, alt: 'A girl saying no to a boy who wants to skip the lunch line, kids waiting behind' }, { serial: 'S3167', after: 3, alt: 'Two children with one ball, a girl saying what she feels and what she wants, the boy listening' }, { serial: 'S3168', after: 4, alt: 'A boy and a girl at a table with a picture book, the girl about to speak, the boy waiting with a friendly smile' }, { serial: 'S3169', after: 5, alt: 'Three picture cards on a classroom wall, a speech bubble to say hello, a red heart to be kind and a red ball to take turns' }],
     title: 'Hello, my name is', art: 'S3164', cast: [],
     alt: 'A new girl standing by a fence at recess watching children play',
     words: [
@@ -153328,7 +153816,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-30 01:18 AM CST';
+const BUILD_STAMP = '2026-12-30 01:46 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -191316,6 +191804,36 @@ const PRINT_STYLES = () => `
   .edu-map .edu-map-row, .edu-map .edu-map-source { display: block !important; padding: 3px 0 !important; break-inside: avoid; }
   .edu-map .edu-map-source { break-after: avoid; }
   .edu-map .edu-no-print { display: none !important; }
+  /* The guide of things to do together (pass QY) prints alone, in place, so it runs onto as many sheets as it needs: everything beside it
+     leaves the page. It is laid out as one table, as the map's subjects are, so the line at its top, whose guide this is, stands again
+     on every sheet, and a lesson never parts from its title. */
+  body.edu-guide-mode { page: eduguide; }
+  @page eduguide { margin: 0.6in; }
+  body.edu-guide-mode .edu-wrap > :not(.edu-guide) { display: none !important; }
+  body.edu-guide-mode .edu-page { padding: 0 !important; min-height: 0 !important; background: none !important; }
+  body.edu-guide-mode .edu-frame-bottom { display: none !important; }
+  body.edu-guide-mode .edu-wrap { max-width: none !important; min-height: 0 !important; zoom: 1 !important; padding: 0 !important; }
+  .edu-guide { font-size: 13.5px; line-height: 1.42; color: #24291F; }
+  .edu-guide p, .edu-guide li { font-size: 13.5px; margin: 0 0 6px; }
+  .edu-guide h1 { font-size: 23px; line-height: 1.2; margin: 6px 0 8px; }
+  .edu-guide h2 { font-size: 16px; line-height: 1.3; margin: 0 0 3px; }
+  .edu-guide-sheet { display: table; width: 100%; }
+  .edu-guide-head { display: table-header-group; break-inside: avoid; break-after: avoid; }
+  .edu-guide-head > div { display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; padding: 0 0 3px; margin: 0 0 9px; border-bottom: 1.5px solid #5C6355; }
+  .edu-guide-body { display: table-row-group; }
+  .edu-guide-lesson { break-inside: avoid; padding: 9px 0 3px; border-bottom: 1px solid #B9BFB1; }
+  .edu-guide-lesson h2 { position: relative; padding-left: 24px; }
+  .edu-guide-lesson p { padding-left: 24px; }
+  .edu-guide-box { position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 1.5px solid #5C6355; border-radius: 2px; box-sizing: border-box; }
+  .edu-guide-when { font-size: 13px; font-weight: 400; white-space: nowrap; }
+  .edu-guide-back { padding-top: 14px; }
+  .edu-guide-back h2, .edu-guide-back .edu-guide-lead { break-after: avoid; }
+  .edu-guide-back li { break-inside: avoid; margin: 0 0 3px; }
+  .edu-guide-back ul { margin: 0 0 8px; padding: 0 0 0 20px; }
+  .edu-guide-cards { columns: 2; column-gap: 0.35in; }
+  .edu-guide-how { border-bottom: 1px solid #B9BFB1; padding-bottom: 10px; }
+  .edu-guide-foot { break-inside: avoid; padding-top: 14px; }
+  .edu-guide-foot p { font-size: 11.5px; margin: 0 0 4px; }
   /* Everything folded away on screen is opened for the printer, so a printed report is complete. */
   .edu-collapsible { display: block !important; }
   .edu-no-print { display: none !important; }
@@ -191853,6 +192371,290 @@ function WonderButton({ onClick, children }) {
             react_1.default.createElement(Spark, { x: 104, y: 27, size: 5.5, className: "edu-spark edu-spark-2" }),
             react_1.default.createElement(Spark, { x: 92, y: 9, size: 3.5, className: "edu-spark edu-spark-3" })),
         react_1.default.createElement("span", { style: { position: 'relative' } }, children)));
+}
+const TRIAL_INK = OH1_INK;
+const trialLine = (w, c = TRIAL_INK) => ({ stroke: c, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' });
+const trialFade = (id, a, b, side = false) => react_1.default.createElement("linearGradient", { id: id, x1: "0", y1: "0", x2: side ? 1 : 0, y2: side ? 0 : 1 },
+    react_1.default.createElement("stop", { offset: "0", stopColor: a }),
+    react_1.default.createElement("stop", { offset: "1", stopColor: b }));
+const trialLimb = (d, c, w, line = 2.4) => react_1.default.createElement("g", null,
+    react_1.default.createElement("path", { d: d, fill: "none", ...trialLine(w + 2 * line) }),
+    react_1.default.createElement("path", { d: d, fill: "none", ...trialLine(w, c) }));
+const trialFace = (x, y, s, turn, brow, cheek) => react_1.default.createElement("g", { transform: `translate(${x} ${y}) scale(${s})` },
+    [-9.5, 9.5].map((e) => react_1.default.createElement("g", { key: e },
+        react_1.default.createElement("ellipse", { cx: e + turn, cy: "0", rx: "2.9", ry: "3.7", fill: TRIAL_INK }),
+        react_1.default.createElement("circle", { cx: e + turn + 1, cy: "-1.4", r: "1.15", fill: "#FFFFFF" }),
+        react_1.default.createElement("path", { d: `M${e + turn - 4} -8 q4 -2.6 8 0`, fill: "none", ...trialLine(1.7, brow) }),
+        react_1.default.createElement("ellipse", { cx: e * 1.42 + turn, cy: "7.4", rx: "4", ry: "2.7", fill: cheek, opacity: "0.55" }))),
+    react_1.default.createElement("path", { d: `M${turn * 1.5 - 1} 2.4 q2.6 1.8 0.4 3.6`, fill: "none", ...trialLine(1.4, brow) }),
+    react_1.default.createElement("path", { d: `M${turn - 6.5} 8.6 Q${turn} 17.5 ${turn + 6.5} 8.6 Q${turn} 11 ${turn - 6.5} 8.6 Z`, fill: "#FFFFFF", ...trialLine(1.6) }));
+const trialBraid = (x, y, sway, c, dark) => {
+    const at = (i) => [x + sway * Math.sin(i / 2.2), y + i * 9.6];
+    const last = at(6.6);
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("path", { d: `M${last[0] - 4.6} ${last[1] + 3} Q${last[0]} ${last[1] + 18} ${last[0] + 5} ${last[1] + 3} Z`, fill: c, ...trialLine(2) }),
+        [6, 5, 4, 3, 2, 1, 0].map((i) => { const [a, b] = at(i); const s = 1 - i * 0.045; return react_1.default.createElement("g", { key: i, transform: `translate(${a} ${b}) scale(${s})` },
+            react_1.default.createElement("path", { d: "M-9.4 -4 Q-9.6 -8 0 -7.6 Q9.6 -8 9.4 -4 Q8.6 5 0 8.4 Q-8.6 5 -9.4 -4 Z", fill: c, ...trialLine(2.2) }),
+            react_1.default.createElement("path", { d: "M-0.4 -4.6 Q0.4 1.6 -5.4 1.8", fill: "none", ...trialLine(1.5, dark) })); }),
+        react_1.default.createElement("ellipse", { cx: last[0], cy: last[1] + 2.4, rx: "5.4", ry: "3.6", fill: "#F2B544", ...trialLine(2) }));
+};
+const trialHand = (x, y, s, turn, c) => react_1.default.createElement("g", { transform: `translate(${x} ${y}) rotate(${turn}) scale(${s})` },
+    react_1.default.createElement("path", { d: "M-2 -5 Q2 -12 6.5 -10.5 Q8.5 -9 5.5 -4 Z", fill: c, ...trialLine(1.9) }),
+    react_1.default.createElement("path", { d: "M-7 -5.6 H12 Q14.8 -5.2 14.6 -3 Q17 -2.2 16.6 0 Q17.2 2 15 3 Q14.8 5.8 11.5 5.8 H-7 Z", fill: c, ...trialLine(1.9) }),
+    react_1.default.createElement("path", { d: "M7 -2.9 H14 M7 0.1 H15.6 M7 3 H14.6", fill: "none", ...trialLine(1.1) }));
+function TrialSwing({ uid }) {
+    const id = (n) => `${uid}${n}`;
+    const u = (n) => `url(#${uid}${n})`;
+    const light = '#F7CFAF';
+    const brown = '#9A623C';
+    const w = 2.4;
+    const pole = (d, c = '#C6CED6') => react_1.default.createElement("g", null,
+        react_1.default.createElement("path", { d: d, fill: "none", ...trialLine(11.4) }),
+        react_1.default.createElement("path", { d: d, fill: "none", ...trialLine(7, c) }),
+        react_1.default.createElement("path", { d: d, transform: "translate(-1.6 0)", fill: "none", ...trialLine(1.8, '#EEF2F5') }));
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("defs", null,
+            trialFade(id('sky'), '#BFE4F7', '#EEF8FC'),
+            trialFade(id('grass'), '#A9D67F', '#83BC5E'),
+            trialFade(id('hill'), '#C6E5A9', '#A9D48A'),
+            trialFade(id('red'), '#E5574A', '#C93F36'),
+            trialFade(id('green'), '#5DB075', '#3F8D59'),
+            trialFade(id('jeans'), '#5C7FB4', '#42618F')),
+        react_1.default.createElement("rect", { width: "400", height: "300", fill: u('sky') }),
+        react_1.default.createElement("circle", { cx: "316", cy: "72", r: "20", fill: "#FFE08A" }),
+        react_1.default.createElement("circle", { cx: "316", cy: "72", r: "30", fill: "#FFE08A", opacity: "0.3" }),
+        [[118, 60, 0.9], [22, 84, 0.7], [384, 96, 0.62]].map(([x, y, s]) => react_1.default.createElement("path", { key: x, transform: `translate(${x} ${y}) scale(${s})`, d: "M-26 10 C-38 10 -36 -6 -20 -5 C-18 -20 4 -20 8 -10 C18 -16 28 -8 25 -2 C38 -2 36 10 26 10 Z", fill: "#FFFFFF", opacity: "0.92" })),
+        react_1.default.createElement("path", { d: "M0 196 Q60 152 140 184 Q220 150 300 180 Q360 162 400 182 V240 H0 Z", fill: u('hill') }),
+        [[26, 180, 1], [66, 188, 0.7], [388, 172, 0.95]].map(([x, y, s]) => react_1.default.createElement("g", { key: x, transform: `translate(${x} ${y}) scale(${s})` },
+            react_1.default.createElement("rect", { x: "-5", y: "0", width: "10", height: "34", rx: "3", fill: "#A47B55" }),
+            react_1.default.createElement("path", { d: "M0 -48 C24 -48 32 -26 24 -12 C22 6 -22 6 -24 -12 C-32 -26 -24 -48 0 -48 Z", fill: "#7FBF72" }),
+            react_1.default.createElement("path", { d: "M-24 -12 C-22 6 22 6 24 -12 C16 -2 -12 -2 -24 -12 Z", fill: "#67A95E" }))),
+        react_1.default.createElement("path", { d: "M0 214 Q200 200 400 212 V300 H0 Z", fill: u('grass') }),
+        react_1.default.createElement("path", { d: "M22 236 l3 -7 l3 7 M150 226 l3 -7 l3 7 M372 262 l3 -7 l3 7 M34 288 l3 -7 l3 7 M300 288 l3 -7 l3 7", fill: "none", ...trialLine(2, '#64A048') }),
+        react_1.default.createElement("g", { transform: "translate(322 218) scale(0.6)" },
+            react_1.default.createElement("ellipse", { cx: "0", cy: "22", rx: "58", ry: "7", fill: "#4F8A3E", opacity: "0.35" }),
+            react_1.default.createElement("path", { d: "M-46 -8 V20 M46 -8 V20", fill: "none", ...trialLine(8) }),
+            react_1.default.createElement("rect", { x: "-54", y: "-46", width: "108", height: "11", rx: "4", fill: "#C08A54", ...trialLine(2.8) }),
+            react_1.default.createElement("rect", { x: "-54", y: "-31", width: "108", height: "11", rx: "4", fill: "#C08A54", ...trialLine(2.8) }),
+            react_1.default.createElement("rect", { x: "-54", y: "-10", width: "108", height: "10", rx: "4", fill: "#D39C64", ...trialLine(2.8) }),
+            react_1.default.createElement("g", { transform: "translate(-18 0)" },
+                react_1.default.createElement("path", { d: "M-15 -52 Q0 -62 15 -52 L19 -8 H-19 Z", fill: "#A4ACB4", ...trialLine(3) }),
+                trialLimb('M-9 -8 L-13 -3 L-13 20', '#4A5666', 11, 3),
+                trialLimb('M9 -8 L11 -3 L11 20', '#4A5666', 11, 3),
+                react_1.default.createElement("path", { d: "M-25 26 q0 -9 11 -9 h5 v9 Z M1 26 q0 -9 11 -9 h5 v9 Z", fill: "#5B3B26", ...trialLine(2.6) }),
+                trialLimb('M-15 -44 Q-25 -28 -11 -16', '#B4BCC4', 9, 3),
+                trialLimb('M15 -44 Q25 -28 9 -16', '#B4BCC4', 9, 3),
+                react_1.default.createElement("circle", { cx: "-7", cy: "-14", r: "6", fill: brown, ...trialLine(2.6) }),
+                react_1.default.createElement("circle", { cx: "6", cy: "-14", r: "6", fill: brown, ...trialLine(2.6) }),
+                react_1.default.createElement("rect", { x: "-5.5", y: "-63", width: "11", height: "13", fill: brown, ...trialLine(2.6) }),
+                react_1.default.createElement("circle", { cx: "0", cy: "-79", r: "21", fill: brown, ...trialLine(3) }),
+                react_1.default.createElement("path", { d: "M-21.5 -80 Q-24 -103 0 -103 Q24 -103 21.5 -80 Q15 -92 0 -92 Q-15 -92 -21.5 -80 Z", fill: "#241A16", ...trialLine(2.6) }),
+                trialFace(0, -78, 0.82, -3.4, '#241A16', '#C9704E'))),
+        react_1.default.createElement("ellipse", { cx: "205", cy: "272", rx: "150", ry: "13", fill: "#4F8A3E", opacity: "0.28" }),
+        pole('M60 40 L36 246', '#A9B3BD'),
+        pole('M352 32 L334 236', '#A9B3BD'),
+        pole('M60 40 L82 280'),
+        pole('M352 32 L378 268'),
+        pole('M54 40 L358 31'),
+        [[204, 36], [282, 33.6]].map(([x, y]) => react_1.default.createElement("circle", { key: x, cx: x, cy: y + 5, r: "4.6", fill: "#8D98A3", ...trialLine(2) })),
+        react_1.default.createElement("path", { d: "M282 40 L268 206", fill: "none", ...trialLine(3.4) }),
+        react_1.default.createElement("path", { d: "M282 40 L268 206", fill: "none", strokeDasharray: "4 4", ...trialLine(1.5, '#C6CED6') }),
+        react_1.default.createElement("path", { d: "M176 209 L262 201 L276 209 L190 218 Z", fill: "#F2B544", ...trialLine(w) }),
+        react_1.default.createElement("path", { d: "M190 218 L276 209 V215 L190 224 Z", fill: "#CC8B22", ...trialLine(w) }),
+        react_1.default.createElement("g", null,
+            trialLimb('M222 206 Q232 212 226 232 L219 248', '#42618F', 17),
+            trialLimb('M246 205 Q264 208 262 226 L258 243', '#5C7FB4', 17),
+            react_1.default.createElement("path", { d: "M205 260 q-1 -14 14 -14 q10 0 11 8 l3 6 q0 4 -5 4 h-18 q-5 0 -5 -4 Z", fill: "#FFFFFF", ...trialLine(w) }),
+            react_1.default.createElement("path", { d: "M246 254 q-1 -14 14 -14 q10 0 11 8 l3 6 q0 4 -5 4 h-18 q-5 0 -5 -4 Z", fill: "#FFFFFF", ...trialLine(w) }),
+            react_1.default.createElement("g", { transform: "rotate(4 236 208)" },
+                react_1.default.createElement("path", { d: "M215 156 Q236 146 257 154 Q264 180 262 208 Q238 218 212 211 Q210 182 215 156 Z", fill: u('red'), ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M213 190 Q236 200 262.5 192 L262 208 Q238 218 212 211 Z", fill: "#A82F2A", opacity: "0.35" }),
+                react_1.default.createElement("path", { d: "M227 150 q9 9 19 -1 l-1 -8 h-17 Z", fill: "#7E4D2D", ...trialLine(w) }),
+                trialLimb('M254 163 Q265 178 267.5 158', '#E5574A', 11),
+                trialLimb('M268 158 L269.5 151', brown, 9),
+                react_1.default.createElement("ellipse", { cx: "212", cy: "117", rx: "5.5", ry: "7", fill: brown, ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M210 110 Q209 80 239 80 Q269 81 269 111 Q268 146 240 146 Q212 146 210 110 Z", fill: brown, ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M208 113 Q200 72 238 69 Q273 70 269.5 109 Q265 95 250 94 Q232 99 220 95 Q213 101 213 112 Z", fill: "#241A16", ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M222 82 Q232 75 246 77", fill: "none", ...trialLine(3, '#54433A') }),
+                trialFace(240, 117, 1.12, 3, '#241A16', '#D0714E'))),
+        trialLimb('M217 163 Q202 176 196 154', '#D94A3F', 11),
+        react_1.default.createElement("path", { d: "M204 40 L184 211", fill: "none", ...trialLine(3.4) }),
+        react_1.default.createElement("path", { d: "M204 40 L184 211", fill: "none", strokeDasharray: "4 4", ...trialLine(1.5, '#C6CED6') }),
+        [[190.5, 152], [274, 147]].map(([x, y]) => react_1.default.createElement("g", { key: x },
+            react_1.default.createElement("rect", { x: x - 7, y: y - 7, width: "14", height: "15", rx: "6.5", fill: brown, ...trialLine(w) }),
+            react_1.default.createElement("path", { d: `M${x - 6} ${y - 1.5} h7 M${x - 6} ${y + 3} h7`, ...trialLine(1.3) }))),
+        react_1.default.createElement("g", null,
+            trialBraid(108, 114, -17, '#7A4A2A', '#4F2D18'),
+            trialLimb('M118 210 Q112 236 97 258', '#42618F', 18),
+            trialLimb('M134 210 Q146 234 143 262', '#5C7FB4', 18),
+            react_1.default.createElement("path", { d: "M85 270 q-3 -14 11 -14 q10 1 12 8 l7 4 q3 5 -3 6 h-22 q-4 0 -5 -4 Z", fill: "#8E5BB5", ...trialLine(w) }),
+            react_1.default.createElement("path", { d: "M131 276 q-2 -15 12 -15 q10 0 11 8 l8 4 q3 6 -3 6 h-23 q-5 0 -5 -3 Z", fill: "#8E5BB5", ...trialLine(w) }),
+            trialLimb('M146 166 Q168 180 184 194', '#3F8D59', 12),
+            trialLimb('M174 189 L189 201', light, 9),
+            react_1.default.createElement("g", { transform: "rotate(6 126 212)" },
+                react_1.default.createElement("path", { d: "M115 158 Q132 149 149 156 Q152 184 146 214 Q126 222 106 213 Q104 184 115 158 Z", fill: u('green'), ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M105 194 Q126 206 149 196 L146 214 Q126 222 106 213 Z", fill: "#2F6E45", opacity: "0.35" }),
+                react_1.default.createElement("path", { d: "M125 152 q9 9 18 0 l-1 -9 h-16 Z", fill: "#E0AE89", ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M109 111 Q109 81 139 81 Q168 82 168 112 Q167 147 139 147 Q111 146 109 111 Z", fill: light, ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M106 124 Q94 70 138 68 Q172 70 169 106 Q158 101 153 89 Q140 104 118 104 Q112 112 113 124 Z", fill: "#7A4A2A", ...trialLine(w) }),
+                react_1.default.createElement("path", { d: "M138 69 Q148 76 153 89", fill: "none", ...trialLine(1.8, '#4F2D18') }),
+                react_1.default.createElement("path", { d: "M114 88 Q122 77 134 77", fill: "none", ...trialLine(3, '#A5714A') }),
+                trialFace(140, 118, 1.12, 4, '#6B3F22', '#F08C78'),
+                trialBraid(112, 126, -4, '#7A4A2A', '#4F2D18')),
+            trialLimb('M130 170 Q148 194 166 203', '#5DB075', 13),
+            trialLimb('M158 199 L174 206', light, 9.5),
+            trialHand(188, 198, 0.86, 10, light),
+            trialHand(179, 206, 0.95, 8, light)));
+}
+function TrialWhale({ uid, dark = false }) {
+    const edge = dark ? '#CFE6F2' : '#2A5468';
+    const body = 'M4.5 55 C4 38 17 27 37 27.5 C57 28 66 40 76 41.5 C81 42 83.5 37 84 31.5 C77.5 32.5 69 29 65.5 19 C74 15.5 83 18.5 87 24.5 C89 17.5 95 13 99 14 C100 23 96.5 30.5 90.5 33 C92 47 87 59 75 66 C62 74 42 79 26 75 C11 71 5 64 4.5 55 Z';
+    return react_1.default.createElement("g", { transform: "translate(3 2) scale(0.94)" },
+        react_1.default.createElement("defs", null,
+            trialFade(`${uid}w`, '#6FA9C1', '#4A8098'),
+            react_1.default.createElement("clipPath", { id: `${uid}wc` },
+                react_1.default.createElement("path", { d: body }))),
+        react_1.default.createElement("path", { d: body, fill: `url(#${uid}w)` }),
+        react_1.default.createElement("g", { clipPath: `url(#${uid}wc)` },
+            react_1.default.createElement("path", { d: "M2 59 C16 66 38 66 58 60 C70 57 82 54 94 42 L96 84 H2 Z", fill: "#E4F0F4" }),
+            react_1.default.createElement("path", { d: "M10 66 Q28 73 50 68 M18 72 Q34 77 54 71", fill: "none", ...trialLine(1.3, '#9DBFCC') }),
+            react_1.default.createElement("path", { d: "M16 35 Q28 29 42 31", fill: "none", ...trialLine(3, '#A8CFDF'), opacity: "0.8" }),
+            react_1.default.createElement("path", { d: "M71 21.5 Q80 23 86 31 M95 18 Q92 25 88.5 31", fill: "none", ...trialLine(1.5, '#33647A'), opacity: "0.7" })),
+        react_1.default.createElement("path", { d: body, fill: "none", ...trialLine(2.6, edge) }),
+        react_1.default.createElement("path", { d: "M4.8 58.5 Q14 63 23 58.5", fill: "none", ...trialLine(2, '#1F4557') }),
+        react_1.default.createElement("path", { d: "M37 60 Q50 61 55 74 Q57 81 51 81.5 Q39 78 34.5 66 Q33.5 60 37 60 Z", fill: "#4A8098", ...trialLine(2.4, edge) }),
+        react_1.default.createElement("circle", { cx: "25", cy: "50", r: "3.1", fill: "#16232A" }),
+        react_1.default.createElement("circle", { cx: "24", cy: "48.9", r: "1.1", fill: "#FFFFFF" }));
+}
+function TrialBird({ uid, dark = false }) {
+    const edge = dark ? '#DCE8F0' : '#2F4658';
+    const leg = dark ? '#E9B872' : '#8A5A1E';
+    const body = 'M8 60 L30 50 C37 38 48 34 52.5 26 C55 17 62 12 71 13 C81 14 87 22 86 32 C85.5 39 83 43 82 50 C80 66 67 76 50 75 C39 74.5 31 70 26 64 L13 72 Z';
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("defs", null,
+            trialFade(`${uid}b`, '#8FB2CB', '#6A91AE'),
+            react_1.default.createElement("clipPath", { id: `${uid}bc` },
+                react_1.default.createElement("path", { d: body }))),
+        react_1.default.createElement("path", { d: "M50 73 L47 90 M47 90 L38 92 M47 90 L54 92.5 M63 72 L63 90 M63 90 L55 92 M63 90 L71 92.5", fill: "none", ...trialLine(3.4, leg) }),
+        react_1.default.createElement("path", { d: body, fill: `url(#${uid}b)` }),
+        react_1.default.createElement("g", { clipPath: `url(#${uid}bc)` },
+            react_1.default.createElement("path", { d: "M90 40 C82 42 74 44 70 50 C66 62 52 68 34 70 L40 82 H92 Z", fill: "#F3E6D2" }),
+            react_1.default.createElement("path", { d: "M8 66 L30 56", fill: "none", ...trialLine(2, '#4F7590') })),
+        react_1.default.createElement("path", { d: body, fill: "none", ...trialLine(3, edge) }),
+        react_1.default.createElement("path", { d: "M62 40 C64 54 56 64 40 64 C32 64 25 66 17 63 C26 58 32 50 38 43 C45 36 57 34 62 40 Z", fill: "#4F7590", ...trialLine(2.6, edge) }),
+        react_1.default.createElement("path", { d: "M55 46 Q50 54 38 56 M58 53 Q51 60 40 61", fill: "none", ...trialLine(1.9, '#A9C6DA') }),
+        react_1.default.createElement("path", { d: "M85 24 L97 30 L85 35 Z", fill: "#F5B93A", ...trialLine(2.4, dark ? '#FFE3A3' : '#8A5A10') }),
+        react_1.default.createElement("circle", { cx: "74", cy: "26", r: "3.9", fill: "#17222A" }),
+        react_1.default.createElement("circle", { cx: "75.3", cy: "24.6", r: "1.4", fill: "#FFFFFF" }));
+}
+function TrialPlant({ uid, dry = false }) {
+    const u = (n) => `url(#${uid}${n})`;
+    const stem = dry ? 'M100 118 C97 92 98 70 113 62 C128 55 141 64 143 82' : 'M100 118 C98 92 102 68 100 44';
+    const leaf = (k, x, y, turn, s, back) => react_1.default.createElement("g", { key: k, transform: `translate(${x} ${y}) rotate(${turn}) scale(${s})` },
+        react_1.default.createElement("path", { d: "M0 0 C8 -16 32 -18 50 0 C32 16 8 14 0 0 Z", fill: dry ? (back ? '#97903E' : '#AEA64E') : back ? '#3E9A55' : '#58B868', ...trialLine(2.4 / s) }),
+        react_1.default.createElement("path", { d: "M2 1 C10 13 32 15 48 0.5 C30 3 14 3 2 1 Z", fill: dry ? '#8C8438' : '#3B8F50', opacity: "0.75" }),
+        react_1.default.createElement("path", { d: "M4 0 Q24 -2 42 0", fill: "none", ...trialLine(1.7, dry ? '#6E682C' : '#2B7440') }));
+    const crack = 'M72 121 L82 118 L86 123 L94 120 M82 118 L84 113 M108 123 L116 119 L126 122 M116 119 L118 114 M94 113 L101 116 L108 113 M126 122 L130 117';
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("defs", null,
+            trialFade(`${uid}wall`, '#FBF1DF', '#F4E4C9'),
+            trialFade(`${uid}pot`, '#E07A48', '#BC5528', true),
+            trialFade(`${uid}rim`, '#EA8A58', '#C86132', true),
+            trialFade(`${uid}top`, '#E3BE86', '#CFA264')),
+        react_1.default.createElement("rect", { width: "200", height: "200", fill: u('wall') }),
+        react_1.default.createElement("rect", { y: "156", width: "200", height: "44", fill: u('top') }),
+        react_1.default.createElement("path", { d: "M0 156 H200", fill: "none", ...trialLine(2) }),
+        react_1.default.createElement("path", { d: "M12 172 H64 M140 178 H190 M20 190 H92", fill: "none", ...trialLine(1.6, '#B98B50'), opacity: "0.6" }),
+        react_1.default.createElement("ellipse", { cx: "108", cy: "186", rx: "50", ry: "8", fill: "#8A6231", opacity: "0.4" }),
+        react_1.default.createElement("path", { d: "M62 126 H138 L128 182 Q100 192 72 182 Z", fill: u('pot'), ...trialLine(2.6) }),
+        react_1.default.createElement("path", { d: "M76 140 L82 180", fill: "none", ...trialLine(5, '#F5AE86'), opacity: "0.7" }),
+        react_1.default.createElement("path", { d: "M55 116 V130 Q100 150 145 130 V116 Z", fill: u('rim'), ...trialLine(2.6) }),
+        react_1.default.createElement("ellipse", { cx: "100", cy: "116", rx: "45", ry: "14", fill: "#C86132", ...trialLine(2.6) }),
+        react_1.default.createElement("ellipse", { cx: "100", cy: "118", rx: "38", ry: "10", fill: dry ? '#D8B78A' : '#4A2C1A', ...trialLine(2) }),
+        dry ? react_1.default.createElement("path", { d: crack, fill: "none", ...trialLine(1.8, '#8A6238') }) : react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M70 118 Q76 111 92 110", fill: "none", ...trialLine(3, '#A98468') }),
+            react_1.default.createElement("path", { d: "M112 125 Q124 123 130 119", fill: "none", ...trialLine(2.4, '#8D6A50') }),
+            react_1.default.createElement("circle", { cx: "80", cy: "121.5", r: "1.8", fill: "#C9E6F5" }),
+            react_1.default.createElement("circle", { cx: "118", cy: "113.5", r: "1.8", fill: "#C9E6F5" })),
+        dry ? leaf('a', 104, 68, 134, 0.84, true) : leaf('a', 100, 62, 208, 0.9, true),
+        dry ? leaf('b', 141, 74, 104, 0.84, true) : leaf('b', 101, 58, -30, 0.9, true),
+        react_1.default.createElement("path", { d: stem, fill: "none", ...trialLine(10) }),
+        react_1.default.createElement("path", { d: stem, fill: "none", ...trialLine(5.4, dry ? '#99913F' : '#3F9455') }),
+        dry ? [leaf('c', 98, 90, 140, 0.84), leaf('d', 101, 86, 44, 0.7), leaf('e', 121, 60, 84, 0.86), leaf('f', 143, 78, 62, 0.86)] : [leaf('c', 99, 96, 198, 1.04), leaf('d', 100, 92, -18, 1.04), leaf('e', 101, 48, -118, 0.74), leaf('f', 100, 48, -62, 0.74)]);
+}
+const trialDuck = (key, x, y, s, swims) => react_1.default.createElement("g", { key: key, "data-trial-duck": swims ? 'in' : 'comes', transform: `translate(${x} ${y}) scale(${swims ? -s : s} ${s})` },
+    swims ? null : react_1.default.createElement("g", null,
+        react_1.default.createElement("path", { d: "M2 18 L-3 36 M22 17 L27 33", fill: "none", ...trialLine(7.4) }),
+        react_1.default.createElement("path", { d: "M2 18 L-3 36 M22 17 L27 33", fill: "none", ...trialLine(3.8, '#F0862A') }),
+        react_1.default.createElement("path", { d: "M1 36 L-16 40 Q-16 43 -13 43 L3 42 Z M30 33 L15 39 Q14.5 42 18 42 L32 39 Z", fill: "#F0862A", ...trialLine(1.9) })),
+    react_1.default.createElement("path", { d: "M-24 -30 C-26 -47 -2 -48 -2 -29 C-2 -21 -6 -13 6 -12.5 C18 -12 28 -13 36 -16 C42 -18 47 -24 51 -23 C54 -8 50 20 16 22 C-14 23 -26 12 -23 -4 C-22 -13 -24 -20 -24 -30 Z", fill: "#FFFFFF", ...trialLine(2.5) }),
+    react_1.default.createElement("path", { d: "M-21 3 C-10 16 24 17 48 -4 C44 14 32 21 16 21 C-8 22 -20 14 -21 3 Z", fill: "#CBD8E0", opacity: "0.8" }),
+    react_1.default.createElement("path", { d: "M2 -5 C14 -11 30 -8 39 -8 C38 4 28 13 14 11 C5 9 0 3 2 -5 Z", fill: "#EDF2F5", ...trialLine(2) }),
+    react_1.default.createElement("path", { d: "M12 1 Q22 4 33 -3 M15 6 Q22 7.5 28 4", fill: "none", ...trialLine(1.5, '#8FA3AF') }),
+    react_1.default.createElement("path", { d: "M-22 -34 C-30 -35 -39 -32 -40 -28.5 C-38 -25 -30 -24 -22 -25.5 Z", fill: "#F5982F", ...trialLine(2) }),
+    react_1.default.createElement("path", { d: "M-39 -28.8 Q-31 -29.5 -25 -29.3", fill: "none", ...trialLine(1.3) }),
+    react_1.default.createElement("circle", { cx: "-15", cy: "-34", r: "2.9", fill: TRIAL_INK }),
+    react_1.default.createElement("circle", { cx: "-16", cy: "-35", r: "1", fill: "#FFFFFF" }));
+function TrialDucks({ uid, show = 'duck2.in1' }) {
+    const n = om3Parse(show);
+    const u = (k) => `url(#${uid}${k})`;
+    const pond = 'M22 96 C18 56 74 42 134 42 C196 41 248 58 246 96 C244 142 190 156 130 155 C68 155 26 140 22 96 Z';
+    const reeds = (x, y) => react_1.default.createElement("g", { key: x },
+        [[-7, -30, -3], [0, -40, 1], [7, -27, 4]].map(([a, h, b]) => react_1.default.createElement("g", { key: a },
+            react_1.default.createElement("path", { d: `M${x + a * 0.4} ${y} Q${x + a * 0.6} ${y + h / 2} ${x + a + b * 0.3} ${y + h}`, fill: "none", ...trialLine(2.4, '#4E8F3C') }),
+            react_1.default.createElement("rect", { x: x + a + b * 0.3 - 2.6, y: y + h - 9, width: "5.2", height: "13", rx: "2.6", fill: "#8A5A2E", ...trialLine(1.3) }))),
+        react_1.default.createElement("path", { d: `M${x - 4} ${y} Q${x - 16} ${y - 12} ${x - 18} ${y - 22} M${x + 4} ${y} Q${x + 13} ${y - 10} ${x + 18} ${y - 17}`, fill: "none", ...trialLine(2.4, '#4E8F3C') }));
+    return react_1.default.createElement("g", null,
+        react_1.default.createElement("defs", null,
+            trialFade(`${uid}g`, '#B4DD8A', '#8CC466'),
+            trialFade(`${uid}p`, '#A6DCF3', '#5DB3DE'),
+            react_1.default.createElement("clipPath", { id: `${uid}pc` },
+                react_1.default.createElement("path", { d: pond }))),
+        react_1.default.createElement("rect", { width: "400", height: "176", fill: u('g') }),
+        react_1.default.createElement("path", { d: "M286 30 l3 -7 l3 7 M340 22 l3 -7 l3 7 M268 158 l3 -7 l3 7 M384 118 l3 -7 l3 7 M12 164 l3 -7 l3 7 M20 32 l3 -7 l3 7", fill: "none", ...trialLine(2, '#5E9C42') }),
+        [[306, 162], [262, 26], [378, 34]].map(([x, y]) => react_1.default.createElement("g", { key: x },
+            [0, 72, 144, 216, 288].map((a) => react_1.default.createElement("circle", { key: a, cx: x, cy: y - 4, r: "2.6", transform: `rotate(${a} ${x} ${y})`, fill: "#FFFFFF" })),
+            react_1.default.createElement("circle", { cx: x, cy: y, r: "2.3", fill: "#F5C542" }))),
+        react_1.default.createElement("path", { d: pond, transform: "translate(134 98) scale(1.075 1.11) translate(-134 -98)", fill: "#D9BF8B", ...trialLine(2.4, '#6B5326') }),
+        react_1.default.createElement("path", { d: pond, fill: u('p'), ...trialLine(2.2, '#1F6C93') }),
+        react_1.default.createElement("g", { clipPath: `url(#${uid}pc)`, fill: "none" },
+            react_1.default.createElement("path", { d: "M44 72 q9 -5 18 0 t18 0 M196 74 q9 -5 18 0 M104 58 q9 -4 18 0 t18 0 M60 138 q9 -5 18 0 t18 0 M168 142 q9 -5 18 0", ...trialLine(2.6, '#FFFFFF'), opacity: "0.75" })),
+        reeds(36, 62),
+        Array.from({ length: n.there }, (_, i) => { const x = 92 + i * 92; const wave = `M${x - 46} 104 q12 -6 24 0 t24 0 t24 0 t20 0`; return react_1.default.createElement("g", { key: i },
+            react_1.default.createElement("clipPath", { id: `${uid}d${i}` },
+                react_1.default.createElement("path", { d: `${wave} H${x + 70} V20 H${x - 70} V104 Z` })),
+            react_1.default.createElement("g", { clipPath: `url(#${uid}d${i})` }, trialDuck(`p${i}`, x, 92, 0.9, true)),
+            react_1.default.createElement("path", { d: wave, fill: "none", ...trialLine(2.6, '#FFFFFF') }),
+            react_1.default.createElement("path", { d: `M${x - 26} 117 q12 -5 24 0 t24 0`, fill: "none", ...trialLine(2.2, '#FFFFFF'), opacity: "0.8" })); }),
+        react_1.default.createElement("g", { "data-trial-arrow": "in" },
+            react_1.default.createElement("path", { d: "M300 96 H275", fill: "none", ...trialLine(5.6) }),
+            react_1.default.createElement("path", { d: "M284 84 L270 96 L284 108", fill: "none", ...trialLine(5.6) })),
+        Array.from({ length: n.k }, (_, i) => react_1.default.createElement("g", { key: i },
+            react_1.default.createElement("ellipse", { cx: 346 + i * 80, cy: "132", rx: "34", ry: "5.5", fill: "#4F8A3E", opacity: "0.4" }),
+            trialDuck(`m${i}`, 341 + i * 80, 92, 0.9, false))));
+}
+const TRIAL_DRAWINGS = {
+    swing: { w: 400, h: 300, framed: true, art: (p) => react_1.default.createElement(TrialSwing, { ...p }), says: 'a girl pushing a boy on a swing, and a grown-up watching from a bench' },
+    whale: { w: 100, h: 100, art: (p) => react_1.default.createElement(TrialWhale, { ...p }), says: 'whale' },
+    ducks: { w: 400, h: 176, framed: true, art: (p) => react_1.default.createElement(TrialDucks, { ...p, show: "duck2.in1" }), says: om3Said('sum:duck2.in1') },
+    'plant.wet': { w: 200, h: 200, framed: true, art: (p) => react_1.default.createElement(TrialPlant, { ...p }), says: 'the plant, standing up tall in wet soil' },
+    'plant.dry': { w: 200, h: 200, framed: true, art: (p) => react_1.default.createElement(TrialPlant, { ...p, dry: true }), says: 'the dry plant, drooping' },
+    bird: { w: 100, h: 100, art: (p) => react_1.default.createElement(TrialBird, { ...p }), says: 'bird' },
+};
+function TrialDrawing({ name, size = 110, tile = false }) {
+    const uid = `trial${(0, react_1.useId)().replace(/[^a-zA-Z0-9]/g, '')}`;
+    const d = TRIAL_DRAWINGS[name];
+    if (!d)
+        return null;
+    const dark = tile && C.mode === 'dark';
+    const fw = (2.2 * d.w) / Math.max(1, size);
+    const r = (9 * d.w) / Math.max(1, size);
+    const kids = d.art({ uid, dark });
+    return react_1.default.createElement("svg", { viewBox: `0 0 ${d.w} ${d.h}`, width: size, height: Math.round((size * d.h) / d.w), role: "img", "aria-label": d.says, "data-trial": name, style: { display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' } }, d.framed ? react_1.default.createElement("g", null,
+        react_1.default.createElement("clipPath", { id: `${uid}f` },
+            react_1.default.createElement("rect", { x: fw / 2, y: fw / 2, width: d.w - fw, height: d.h - fw, rx: r })),
+        react_1.default.createElement("g", { clipPath: `url(#${uid}f)` }, kids),
+        react_1.default.createElement("rect", { x: fw / 2, y: fw / 2, width: d.w - fw, height: d.h - fw, rx: r, fill: "none", stroke: TRIAL_INK, strokeWidth: fw })) : kids);
 }
 function StudentPicture({ name, tint = null, size = 56, tile = false }) {
     const fur = { stroke: '#857356', strokeWidth: 1.5 };
@@ -201571,17 +202373,93 @@ function BodySafetyNote({ courseId, adding = false }) {
         " ",
         note.words);
 }
+function GuideSheet({ guide, whose, fw }) {
+    const shown = guideStandards(guide);
+    const names = [...new Set(shown.map((x) => publishedSet(fw, x.grade, x.code)))];
+    const edition = newerEditionNote(fw, [], shown);
+    return (react_1.default.createElement("div", { className: "edu-guide edu-print-only", "data-guide": guide.courseId || 'student' },
+        react_1.default.createElement("div", { className: "edu-guide-sheet" },
+            react_1.default.createElement("div", { className: "edu-guide-head" },
+                react_1.default.createElement("div", null,
+                    react_1.default.createElement("span", null, "The Wise Human"),
+                    react_1.default.createElement("span", null, keepTogether(whose)))),
+            react_1.default.createElement("div", { className: "edu-guide-body" },
+                react_1.default.createElement("h1", null, guide.title),
+                react_1.default.createElement("p", null,
+                    react_1.default.createElement("strong", null,
+                        keepTogether(whose),
+                        "."),
+                    guide.span ? ` ${guide.span}` : ''),
+                react_1.default.createElement("p", null, GUIDE_WORDS.intro),
+                react_1.default.createElement("p", { className: "edu-guide-how", style: { marginBottom: 0 } },
+                    react_1.default.createElement("strong", null, GUIDE_WORDS.howTitle),
+                    " ",
+                    GUIDE_WORDS.how),
+                guide.lessons.map((x, i) => (react_1.default.createElement("div", { key: x.id, className: "edu-guide-lesson", "data-guide-lesson": x.id },
+                    react_1.default.createElement("h2", null,
+                        react_1.default.createElement("span", { className: "edu-guide-box", "aria-hidden": "true" }),
+                        i + 1,
+                        ". ",
+                        x.title,
+                        x.passedWords && react_1.default.createElement("span", { className: "edu-guide-when" },
+                            " (",
+                            x.passedWords,
+                            ")")),
+                    react_1.default.createElement("p", null,
+                        react_1.default.createElement("em", null, x.lead),
+                        " ",
+                        wholeHyphens(x.words)),
+                    (x.asks || x.close) && react_1.default.createElement("p", null,
+                        x.asks && react_1.default.createElement(react_1.default.Fragment, null,
+                            react_1.default.createElement("em", null, x.asks.who),
+                            " ",
+                            react_1.default.createElement(StandardWords, { text: x.asks.quoted }),
+                            " ",
+                            x.asks.note,
+                            " "),
+                        x.close)))),
+                guide.moreWords && react_1.default.createElement("p", { style: { margin: '8px 0 0' } },
+                    react_1.default.createElement("strong", null, guide.moreWords)),
+                guide.classRows && guide.classRows.length > 0 && react_1.default.createElement("div", { className: "edu-guide-back", "data-guide-class": "" },
+                    react_1.default.createElement("h2", null, GUIDE_WORDS.classTitle),
+                    react_1.default.createElement("p", { className: "edu-guide-lead" }, GUIDE_WORDS.classIntro),
+                    guide.classRows.map((g) => (react_1.default.createElement("div", { key: g.subject },
+                        react_1.default.createElement("p", { className: "edu-guide-lead", style: { marginBottom: 3 } },
+                            react_1.default.createElement("strong", null,
+                                g.subject,
+                                "."),
+                            " ",
+                            g.rows[0].who),
+                        react_1.default.createElement("ul", null, g.rows.map((r) => react_1.default.createElement("li", { key: r.code },
+                            react_1.default.createElement(StandardWords, { text: r.quoted })))))))),
+                guide.cards && guide.cards.length > 0 && react_1.default.createElement("div", { className: "edu-guide-back", "data-guide-cards": "", style: { breakInside: 'avoid' } },
+                    react_1.default.createElement("h2", null, GUIDE_WORDS.cardsTitle),
+                    react_1.default.createElement("p", { className: "edu-guide-lead" }, GUIDE_WORDS.cardsIntro),
+                    react_1.default.createElement("ul", { className: "edu-guide-cards" }, guide.cards.map((c) => react_1.default.createElement("li", { key: c.id }, c.title)))),
+                react_1.default.createElement("div", { className: "edu-guide-foot" },
+                    react_1.default.createElement("p", null, GUIDE_WORDS.note),
+                    names.length > 0 && react_1.default.createElement("p", null,
+                        GUIDE_WORDS.from,
+                        " ",
+                        names.join('; '),
+                        ".",
+                        edition ? ' ' : '',
+                        edition && react_1.default.createElement(CodesNote, { "data-edition-note": "", text: edition })),
+                    react_1.default.createElement("p", null, "Copyright (c) 2026 iECHO, LLC. All rights reserved."))))));
+}
 function narrowCourseRows() { return typeof window !== 'undefined' && (window.innerWidth < 600 || (window.innerHeight < 500 && window.innerWidth <= 1000)); }
-function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }) {
+function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null, onGuide = null }) {
     const boxId = (0, react_1.useId)();
     const [touchOpen, setTouchOpen] = (0, react_1.useState)(false);
     const phone = narrowCourseRows();
     const touch = courseNeedsTouch(course.id);
     const touchButton = touch ? react_1.default.createElement(InfoButton, { tone: "warn", onClick: () => setTouchOpen(!touchOpen), label: `Needs a touch screen: ${course.title}`, open: touchOpen }) : null;
     const touchNote = touch && touchOpen ? react_1.default.createElement("p", { role: "note", style: { margin: '4px 0 0', fontSize: 13, color: C.clayInk, fontWeight: 600 } }, "This course needs a touch screen. An iPad or another large tablet with a stylus is best.") : null;
+    const guideLink = onGuide && courseHasGuide(course.id) ? react_1.default.createElement("button", { type: "button", className: "edu-no-print", "data-guide-link": course.id, onClick: () => onGuide(course.id), "aria-label": `Guide for ${course.title}`, style: { ...linkBtn, padding: phone ? '14px 8px' : '8px', margin: phone ? '-12px -8px' : '-6px -8px', minWidth: 44, fontSize: 14, whiteSpace: 'nowrap' } }, "Guide") : null;
     const link = react_1.default.createElement("span", { style: { display: 'inline-flex', gap: 14, alignItems: 'center' } },
         react_1.default.createElement("button", { type: "button", className: "edu-no-print", onClick: onPreview, "aria-label": `Preview ${course.title}`, style: { ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' } }, "Preview"),
-        onSave && react_1.default.createElement("button", { type: "button", className: "edu-no-print", onClick: onSave, "aria-label": `Save ${course.title}`, style: { ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' } }, "Save"));
+        onSave && react_1.default.createElement("button", { type: "button", className: "edu-no-print", onClick: onSave, "aria-label": `Save ${course.title}`, style: { ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' } }, "Save"),
+        guideLink);
     const gradeText = `${course.elective && course.audience ? bandShort(course.audience, true) : gradeShort(course.grade)} - ${course.subject}`;
     const box = react_1.default.createElement("input", { type: "checkbox", id: boxId, checked: checked, onChange: onToggle, style: { margin: 0, flexShrink: 0 } });
     if (phone) {
@@ -202637,6 +203515,36 @@ function EduSphereScreens() {
             window.print();
         return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); };
     }, [printAsked]);
+    const [guideAsk, setGuideAsk] = (0, react_1.useState)(null);
+    const guidePrinting = !!(guideAsk && guideAsk.print);
+    (0, react_1.useEffect)(() => {
+        if (!guidePrinting || typeof window === 'undefined')
+            return undefined;
+        const over = () => { setGuideAsk(null); setPrinting(false); };
+        window.addEventListener('pointerdown', over);
+        window.addEventListener('keydown', over);
+        document.body.classList.add('edu-guide-mode');
+        if (window.print)
+            window.print();
+        return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); document.body.classList.remove('edu-guide-mode'); };
+    }, [guidePrinting]);
+    const guideBoxOpen = !!(guideAsk && !guideAsk.print);
+    (0, react_1.useEffect)(() => {
+        if (!guideBoxOpen || typeof window === 'undefined')
+            return undefined;
+        const opener = document.activeElement;
+        const keys = (e) => { if (e.key === 'Escape')
+            setGuideAsk(null); };
+        window.addEventListener('keydown', keys);
+        const t = setTimeout(() => { const b = document.querySelector('[data-guide-box] button'); if (b)
+            b.focus({ preventScroll: true }); }, 60);
+        return () => { window.removeEventListener('keydown', keys); clearTimeout(t); try {
+            if (opener && opener.focus && document.contains(opener))
+                opener.focus({ preventScroll: true });
+        }
+        catch (e) { } };
+    }, [guideBoxOpen]);
+    (0, react_1.useEffect)(() => { setGuideAsk(null); setPrinting(false); }, [screen]);
     const returnTo = (0, react_1.useRef)(null);
     const goBackTo = () => { const r = returnTo.current; returnTo.current = null; if (r) {
         pendingScroll.current = { screen: r.screen, y: r.scrollY };
@@ -207409,8 +208317,12 @@ function EduSphereScreens() {
         const setEnabled = (ids) => addToStudent(makeCoursesEnabledEvent(ids, new Date().toISOString()));
         const assigned = COURSES.filter((c) => enabled.includes(c.id)).sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || a.subject.localeCompare(b.subject));
         const recommended = recommendedIds;
+        const guideFw = frameworkForState(stateCode || 'CA');
+        const openChildGuide = () => { const guide = guideForStudent(educatorRecord.events, { plans: CURRICULUM, fw: guideFw }); setGuideAsk({ guide, whose: shownName, print: !guide.emptyWords }); };
+        const openCourseGuide = (id) => { const guide = guideForCourse(id, { plans: CURRICULUM, fw: guideFw }); if (guide)
+            setGuideAsk({ guide, whose: guide.label, print: false }); };
         const toggleSubjectPanel = (id) => setOpenSubjects((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
-        return (react_1.default.createElement("div", { style: { ...page } },
+        return (react_1.default.createElement("div", { className: "edu-page", style: { ...page } },
             react_1.default.createElement(PageChrome, { idleWarning: idleWarning, logoutIn: logoutIn, walkthrough: !!(record && record.preview) }),
             react_1.default.createElement("div", { className: "edu-wrap", style: { ...wrap } },
                 react_1.default.createElement("button", { type: "button", onClick: () => setScreen('educator-pick'), style: { ...linkBtn } }, "Back to Classroom"),
@@ -207430,6 +208342,18 @@ function EduSphereScreens() {
                     ")") : null,
                 react_1.default.createElement("div", { className: "edu-no-print", style: { textAlign: 'center', margin: '0 0 12px' } },
                     react_1.default.createElement(Btn, { kind: "secondary", onClick: printReport }, "Print this report")),
+                enabled.some(courseHasGuide) && react_1.default.createElement("div", { className: "edu-no-print", "data-guide-ask": "", style: { textAlign: 'center', margin: '0 0 14px' } },
+                    react_1.default.createElement(Btn, { kind: "secondary", onClick: openChildGuide }, "Print the Guide"),
+                    react_1.default.createElement("p", { style: { margin: '6px 0 0', fontSize: 13, color: C.muted, textWrap: 'balance' } }, GUIDE_WORDS.button)),
+                guidePrinting && react_1.default.createElement(GuideSheet, { guide: guideAsk.guide, whose: guideAsk.whose, fw: guideFw }),
+                guideBoxOpen && react_1.default.createElement(Overlay, { className: "edu-no-print", role: "dialog", modal: true, label: guideAsk.guide.title, onClick: () => setGuideAsk(null) },
+                    react_1.default.createElement("div", { className: "edu-rise", "data-guide-box": "", onClick: (e) => e.stopPropagation(), style: { ...card, width: 'min(420px, 100%)', maxHeight: '86vh', boxSizing: 'border-box', overflowY: 'auto', margin: 0, padding: '22px 22px 18px', textAlign: 'center' } },
+                        react_1.default.createElement("h2", { style: { margin: '0 0 2px', fontSize: 19 } }, guideAsk.guide.title),
+                        react_1.default.createElement("p", { style: { margin: '0 0 12px', fontSize: 14, color: C.muted, textWrap: 'balance' } }, keepTogether(guideAsk.whose)),
+                        (guideAsk.guide.emptyWords ? [guideAsk.guide.emptyWords] : courseGuideWords(guideAsk.guide)).map((w) => react_1.default.createElement("p", { key: w, style: { margin: '0 0 10px', fontSize: 15.5, lineHeight: 1.45, textWrap: 'balance' } }, wholeHyphens(w))),
+                        react_1.default.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 14 } },
+                            !guideAsk.guide.emptyWords && react_1.default.createElement(Btn, { onClick: () => setGuideAsk({ ...guideAsk, print: true }) }, "Print the Guide"),
+                            react_1.default.createElement(Btn, { kind: "secondary", onClick: () => setGuideAsk(null) }, "Close")))),
                 react_1.default.createElement("div", { className: rep.notes.length ? undefined : 'edu-no-print', style: { ...card, marginBottom: 14 } },
                     react_1.default.createElement(HeadWithInfo, { onClick: () => setShowNoteWhy(!showNoteWhy), label: "About notes", open: showNoteWhy }, "Notes"),
                     showNoteWhy && react_1.default.createElement("p", { style: { margin: '0 0 12px', fontSize: 13, color: C.muted, textAlign: 'center' } }, "A note here stays with the student and can be restored through backups. Quickly search student notes through the Who Needs Help page."),
@@ -207530,7 +208454,7 @@ function EduSphereScreens() {
                         COURSES.filter((c) => matchesCourseSearch(c, courseQuery)).sort(byGradeOrder).map((c) => (react_1.default.createElement(CourseChoiceRow, { key: c.id, course: c, checked: enabled.includes(c.id), onToggle: () => { if (!enabled.includes(c.id) && c.consent) {
                                 setConsentAsk({ id: c.id, title: c.title });
                                 return;
-                            } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }, onPreview: () => setCoursePreview(c.id) }))),
+                            } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }, onPreview: () => setCoursePreview(c.id), onGuide: openCourseGuide }))),
                         COURSES.filter((c) => matchesCourseSearch(c, courseQuery)).length === 0 && react_1.default.createElement("p", { style: { margin: '0 0 8px', fontSize: 15, color: C.muted, textAlign: 'center' } }, "No course matches that. Try a grade, a subject, or a word from a course title."))),
                     !courseQuery.trim() && COURSES.filter((c) => recommended.includes(c.id)).length === 0 && (react_1.default.createElement("p", { style: { margin: '0 0 8px', fontSize: 15, color: C.muted } }, "Nothing is written yet for this student's level. Anything below can still be assigned.")),
                     !courseQuery.trim() && (() => {
@@ -207550,7 +208474,7 @@ function EduSphereScreens() {
                                 open && react_1.default.createElement("div", { style: { padding: '4px 14px 8px' } }, list.map((c) => react_1.default.createElement(CourseChoiceRow, { key: c.id, course: c, checked: enabled.includes(c.id), onToggle: () => { if (!enabled.includes(c.id) && c.consent) {
                                         setConsentAsk({ id: c.id, title: c.title });
                                         return;
-                                    } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }, onPreview: () => setCoursePreview(c.id) })))));
+                                    } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }, onPreview: () => setCoursePreview(c.id), onGuide: openCourseGuide })))));
                         });
                     })(),
                     !courseQuery.trim() && react_1.default.createElement("div", { className: "edu-no-print", style: { textAlign: 'center', marginTop: 6 } },
@@ -207583,7 +208507,7 @@ function EduSphereScreens() {
                                     open && react_1.default.createElement("div", { style: { padding: '4px 14px 8px' } }, list.map((c) => (react_1.default.createElement(CourseChoiceRow, { key: c.id, course: c, checked: enabled.includes(c.id), onToggle: () => { if (!enabled.includes(c.id) && c.consent) {
                                             setConsentAsk({ id: c.id, title: c.title });
                                             return;
-                                        } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }, onPreview: () => setCoursePreview(c.id), onSave: enabled.includes(c.id) ? () => setSavedCourseIds((l) => (l.includes(c.id) ? l : [...l, c.id])) : null }))))));
+                                        } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }, onPreview: () => setCoursePreview(c.id), onGuide: openCourseGuide, onSave: enabled.includes(c.id) ? () => setSavedCourseIds((l) => (l.includes(c.id) ? l : [...l, c.id])) : null }))))));
                             });
                         })())),
                     react_1.default.createElement("p", { style: { margin: '10px 0 0', fontSize: 13, color: C.muted, textAlign: 'center' } }, "Switching a course off hides it from the student. Their progress is kept."),

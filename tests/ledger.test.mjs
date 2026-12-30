@@ -952,9 +952,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     'S4063', 'S4064', 'S4065', 'S4066', 'S4071', 'S4072', 'S4073', 'S4074', 'S4075', 'S4076', 'S4077', 'S4078'];
   // KEPT_ND.look: 33 pairs named until pass NQ, none since: Q114 (a) sets every one apart by hairstyle or garment (each is listed, with its
   // words, in pass NQ's record of what the change did); the near and hair pairs read hair alone and stay as they were.
-  // Since pass QY (writer QYP2) every pre-K 4 painting writes its people's skin, which sets five of the six near pairs apart; the one that
-  // is left is S3911's girl and pre-K 3's S4047, and it leaves this list too if the skin written for S4047's girl sets them apart.
-  const KEPT_ND = { near: ['S3911 S4047'], hair: [], look: [] };
+  // Since pass QY (writer QYP2) every pre-K 4 painting writes its people's skin, which sets five of the six near pairs apart;
+  // the sixth, S3911's girl and pre-K 3's S4047, left with the skin QYP1 wrote for S4047's girl, so nothing is kept.
+  const KEPT_ND = { near: [], hair: [], look: [] };
   const set = new Set(REPICKED_ND); const key = ([a, b]) => [a.serial, b.serial].sort((x, y) => +x.slice(1) - +y.slice(1)).join(' ');
   const mine = (pairs) => [...new Set(pairs.filter(([a, b]) => set.has(a.serial) || set.has(b.serial)).map(key))];
   const judge = (text) => { const reads = personReads(text).filter((x) => x.read); return { near: mine(hairNearPairs(reads)), hair: mine(hairPairs(reads)), look: mine(lookPairs(reads)) }; };

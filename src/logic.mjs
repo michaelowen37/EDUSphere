@@ -308,8 +308,181 @@ export function standardsTaught(plans, fw, moduleIds) {
 //   { kind }         the lesson's own ending is printed, and only its closing sentence is chosen here.
 // IN_PERSON_ENDS holds the closing sentences, one for each kind: talk, move, make, hold (a real thing), friend and care. A lesson with no
 // kind prints none. Every lesson that is taught in part and has no ending of its own needs a line or an elsewhere; the test counts them.
-export const IN_PERSON = {};
-export const IN_PERSON_ENDS = {};
+// The six closing sentences. Each follows "The lesson teaches part of this." on the page.
+export const IN_PERSON_ENDS = {
+  talk: "The app can't hear your child, so you are the one who listens.",
+  move: "The app can't see your child move, so you are the one who watches.",
+  make: "The app can't see what your child makes, so you are the one to show it to.",
+  hold: 'A screen shows only pictures. The real thing in your child\'s hands is yours to give.',
+  friend: "The app can't take a turn or be a friend. That part needs you, or another child.",
+  care: 'The app can only show it. Doing it for real is yours to do together.',
+};
+
+// The lessons with no turn of their own (plan part 3: 107 taught in part, 15 neither), read one by one.
+const IN_PERSON_WRITTEN = {
+  // Grade 1, Reading words and sentences. Each of these four ends on a turn the plan's search missed ("to a grown-up").
+  'read-the-sentence': { kind: 'talk', line: 'Write three short words on paper, such as hen, mud and log, and ask your child to read each one alone. Then open an easy book and listen to one whole page.' },
+  'read-it-like-talk': { kind: 'talk', line: 'Pick an easy page and let your child read it to you twice, once for the words and once like talking. Say one thing that sounded better the second time.' },
+  'fix-it-as-you-read': { kind: 'talk', line: 'While your child reads a page to you, wait when a word comes out wrong. Count to three in your head before you help, and then ask, did that make sense?' },
+  'what-happened': { kind: 'talk', line: 'After a story tonight, ask your child to tell it back: who was in it, where it was, and what happened first, then and last. Then ask why one of them did what they did.' },
+
+  // Pre-K 3, Very first steps.
+  'red-and-blue': { kind: 'talk', line: 'Walk around one room together and hunt for three red things and three blue things. Let your child say the color of each one out loud.' },
+  'find-the-match': { kind: 'hold', line: 'Tip a few clean socks out of the basket and let your child find the pairs. Ask how the two in each pair are the same.' },
+  'match-the-animals': { kind: 'hold', line: 'Put out a few toy animals or animal pictures, two of them alike. Ask your child to find the two that are the same, and to show you how the others are different.' },
+  'big-and-small': { kind: 'hold', line: 'Hold your hand against your child\'s hand, palm to palm, and ask whose is bigger. Then stand two shoes heel to heel and ask which one is longer.' },
+  'one-and-two': { kind: 'talk', line: 'Count your child\'s two hands out loud together, then two eyes and two ears. Then ask, how many noses?' },
+  'more-or-fewer': { kind: 'hold', line: 'Put three spoons on one plate and five on another. Let your child touch and count each group, and tell you which plate has more.' },
+  'first-marks': { kind: 'make', line: 'Give your child a fat crayon and a big sheet of paper, and draw rain together: lines down, lines across, then round puddles. If you have child-safe scissors, sit close and let your child snip the edge of the paper.' },
+  'three-dots': { kind: 'make', line: 'Draw three big dots on paper and write 1, 2 and 3 beside them. Let your child join them in order with a crayon, and ask what shape came out.' },
+  'yellow-and-green': { kind: 'talk', line: 'At the table or outdoors, ask your child to point to something yellow and something green, and to name each color. Then swap, so your child gets to quiz you.' },
+  'triangles-too': { elsewhere: 'rectangles-too' },
+  'big-and-little': { kind: 'hold', line: 'Put out three cups or bowls, big, middle-size and little, like the three bears\' bowls. Ask your child to hand you the biggest and then the littlest, and to say which one is left.' },
+  'four-feelings': { kind: 'talk', line: 'At a quiet moment, make a happy, a sad, a mad and a scared face for each other, and guess which is which. Then tell your child one feeling you had today, and ask about one of theirs.' },
+  'try-again': { kind: 'make', line: 'Build a tower of blocks or plastic cups together, as tall as it will go. When it falls, breathe out slowly with your child and ask, what is another way to try?' },
+  'help-a-friend': { kind: 'friend', line: 'When someone at home looks sad or tired, quietly point it out to your child and ask, what kind thing could we do? Then do it together.' },
+  'one-more-one-fewer': { kind: 'hold', line: 'Put two blocks on a plate and ask how many. Add one more, then take one away, and let your child count the plate each time.' },
+  'join-in-play': { kind: 'friend', line: 'The next time other children are playing, stand with your child and watch their game for a moment. Then practice the words together: can I play too?' },
+  'say-what-you-need': { kind: 'talk', line: 'At snack time or bedtime, wait a moment before you help, and let your child tell you in words just what they need. Say back what you heard, so your child knows the words worked.' },
+  'voice-to-fit': { kind: 'talk', line: 'Put a doll or a teddy to bed and whisper good night to it together. Then ask your child to tell you one thing slowly, facing you, so you can understand every word.' },
+  'rectangles-too': { kind: 'hold', line: 'Go on a rectangle hunt: a door, a book, a window, a cereal box. Let your child run a finger around each one and count its four corners.' },
+  'show-how-many': { kind: 'make', line: 'Say, show me three, and count the fingers that go up. Then each of you draws three dots on paper, and you try again with two, four and five.' },
+
+  // Pre-K 3, Listen and point.
+  'circle-and-square': { elsewhere: 'triangles-too' },
+  'not-the-same': { kind: 'hold', line: 'Put three spoons and one fork in a row. Ask your child which one is different, and what makes it different.' },
+  'listen-and-tap-pictures': { kind: 'talk', line: 'Look out of a window together and take turns naming what you see, up in the sky and down on the ground. Never look right at the sun.' },
+  'animal-sounds': { kind: 'talk', line: 'Take turns being an animal: one of you makes its sound, and the other names it. Then ask your child one more thing about that animal, such as where it lives.' },
+  'two-steps': { elsewhere: 'two-steps-more' },
+  'two-ideas': { kind: 'talk', line: 'Ask for something with two ideas and the word and, such as, bring me something that is little and blue. Then let your child ask you for one.' },
+  'two-ideas-more': { kind: 'talk', line: 'Say one sentence with two ideas about the people at home, such as, I have the spoon, and you have the cup. Then ask, who has the cup? Wait for an answer in words.' },
+  'learning-words': { kind: 'talk', line: 'Use the words match, same and different while you tidy up: find the lid that matches this pot. Then ask your child to use one of those words to give you a job.' },
+  'count-and-sort-words': { kind: 'hold', line: 'Tip out some blocks or crayons and ask your child to sort them into groups by color, and then to count one group. Ask, how many? Wait for the last number.' },
+  'people-and-events': { kind: 'talk', line: 'Look at family photos or a picture book together and ask, who is this, and how do they help? Let your child name each person.' },
+  'things-that-happen': { kind: 'talk', line: 'At bedtime, talk through the day together: what happened, what was the best part, and what comes tomorrow. Let your child do most of the telling.' },
+  'voice-up-and-down': { kind: 'talk', line: 'Ask a short question, such as, is it a cup?, and let your child copy how your voice goes up at the end. Then say it as telling, and listen for your child\'s voice coming down.' },
+  'say-a-sentence': { kind: 'talk', line: 'Point to something in the room and say one short sentence about it. Ask your child to say one too, and then to tell you one more thing about it.' },
+  'one-cat-two-cats': { kind: 'talk', line: 'Hold up one sock and then two, and let your child say, one sock, two socks. Then ask, what did we do yesterday? If a word comes out wrong, just say it back the right way.' },
+  'words-in-a-sentence': { kind: 'talk', line: 'Say a short sentence slowly, such as, we like soup, and clap once for each word together. Then let your child pick a sentence for you both to clap.' },
+  'two-words-make-one': { kind: 'talk', line: 'Say two words with a little gap between them, such as rain, bow, and ask your child what one word they make. Then say bedtime, and ask for its two words.' },
+  'cat-or-hat': { kind: 'talk', line: 'Say one of two words that sound almost alike, such as bear or chair, and ask your child to show you which one you said. Swap, so your child gets to try to trick you.' },
+  'sun-and-sock': { kind: 'talk', line: 'Pick a starting sound, such as sss, and take turns saying words that start with it. Then make up one silly sentence together in which every word starts the same.' },
+  'dog-and-frog': { kind: 'talk', line: 'Say a word in two parts, such as mmm, ap, and let your child put it together. Try three or four words for things you can both see.' },
+  'sounds-in-a-word': { kind: 'talk', line: 'Play I spy with first sounds: I spy something that starts with buh. Then let your child spy one for you.' },
+  'letters-and-sounds': { kind: 'move', line: 'Write M, S and B on three sheets of paper and lay them on the floor. Say a sound and let your child step to its letter. Then show your child the first letter of their own name.' },
+
+  // Pre-K 4, First steps.
+  'colours': { kind: 'talk', line: 'Look at what each of you is wearing and name every color you can find. Then ask your child how your clothes are alike and how they are different.' },
+  'same-and-different': { kind: 'talk', line: 'Tip out the crayons and ask your child to find two that match in every way. Then hold up two that do not match and ask what is different: the color, the shape or the size?' },
+  'match-the-things': { kind: 'talk', line: 'Put two things side by side, such as a spoon and a fork, and ask what is the same about them and what is different. Let your child pick the next two.' },
+  'match-the-water-animals': { kind: 'talk', line: 'Ask your child to tell you three things about a whale, a fish or a duck. If you have toy animals or an animal book, sort the ones that swim from the ones that do not.' },
+  'match-the-land-animals': { kind: 'talk', line: 'Look at a pet, a toy animal or a picture, and ask your child to tell you about its ears, its eyes and its feet. Then describe an animal yourself, and let your child guess it.' },
+  'match-the-shapes': { kind: 'talk', line: 'Put a plate, a book and a square napkin on the table. Ask your child to name the shape of each one, and to tell you how two of them are different.' },
+  'match-the-solids': { kind: 'hold', line: 'Gather a ball, a block and a can with its lid still on, and let your child try to roll each one and stack each one. Ask which one can do both.' },
+  'more-and-fewer-5': { kind: 'hold', line: 'Lay a row of spoons beside a row of forks, up to ten in each, and match them one with one. Ask which row has more, which has fewer, or whether they are the same number.' },
+  'bigger-and-smaller': { kind: 'hold', line: 'Build two block towers on the floor and ask which is taller and which is lower. Then build two that are the same, and ask your child how they can tell.' },
+  'patterns': { kind: 'make', line: 'Lay out forks and spoons in a pattern, such as fork, fork, spoon, fork, fork, spoon, and ask what comes next. Then let your child make a pattern for you to finish.' },
+  'count-to-3': { kind: 'talk', line: 'Count three real things together, such as three steps or three cups. Then write 1, 2 and 3 on paper and ask your child to name the one you point to.' },
+  'first-strokes': { kind: 'make', line: 'Draw wavy lines and zigzags on paper for your child to go over with a crayon, from the top down and from left to right. With child-safe scissors, and you beside them, let your child snip along one straight line.' },
+  'connect-the-dots': { kind: 'talk', line: 'Write the numbers 1 to 10 on ten pieces of paper and mix them up on the floor. Call out a number for your child to find, then swap, and let your child call one for you.' },
+  'draw-the-shapes': { kind: 'make', line: 'Draw a big circle, a square and a triangle, and let your child draw one of each beside yours. With child-safe scissors, and you close by, help your child cut one shape out.' },
+  'taking-turns': { kind: 'friend', line: 'Play a quick game that needs turns, such as rolling a ball back and forth or stacking one block each. Say, my turn, your turn, out loud as you go.' },
+  'big-bigger-biggest': { kind: 'hold', line: 'Gather three things of one kind, such as three shoes or three books, and ask your child to line them up from smallest to biggest. Let your child tell you which is which.' },
+  'helpers-all-around': { kind: 'talk', line: 'Talk about the helpers in your own family and on your own street: who cooks, who drives the bus, who brings the mail. Ask your child how two of them work together to keep people safe.' },
+  'feelings-show': { kind: 'care', line: 'When a big feeling comes this week, breathe together: smell the flower, blow out the candle. Later, when all is calm, ask your child what the feeling was and what helped.' },
+  'how-friends-feel': { kind: 'talk', line: 'Tell your child about a time you felt worried or embarrassed, and what you did. Then ask, has that ever happened to you?' },
+  'when-it-is-hard': { kind: 'move', line: 'Set a laundry basket on the floor and take turns tossing a rolled-up sock into it. When one misses, ask your child, what is another way to try?' },
+  'stay-with-it': { kind: 'care', line: 'Give your child one small job to finish from start to end, such as putting every book back on the shelf. Stay near, and if something pulls your child away, say, first we finish, then we play.' },
+  'take-care-of-things': { kind: 'care', line: 'At cleanup time, pick three things together and ask your child where each one lives. Let your child put each one back alone, with every lid and cap closed.' },
+  'good-friend': { kind: 'friend', line: 'Use two soft toys to act out a small problem: one wants blocks, and one wants ball. Ask your child what the toys could say, and when they should go and get a grown-up.' },
+  'play-together': { kind: 'friend', line: 'Before a visit or a trip to the park, practice a hello with your child: a smile, a wave, and, hi, what is your name? Then stay close while your child tries it with one child.' },
+  'play-with-a-plan': { kind: 'friend', line: 'Plan a pretend game together before you start: what you will play, and who does each part. Play it for five minutes, and let your child change the plan by asking, is that okay?' },
+  'say-it-to-fit': { kind: 'talk', line: 'Play a voice game in three places: whisper in the bedroom, use an inside voice at the table, and call, over here!, outdoors. Then ask which voice fits a library.' },
+  'any-size-any-turn': { kind: 'hold', line: 'Cut a triangle, a rectangle and an oval out of paper yourself, and turn them every which way on the table. Ask your child to name each one, however it lies.' },
+  'show-ten': { kind: 'hold', line: 'Say a number from six to ten and ask your child to show it on two hands. Then ask your child to count out that many spoons or crayons, one at a time, and to stop at the number.' },
+
+  // Pre-K 4, First sounds and letters.
+  'listen-for-rhymes': { elsewhere: 'first-sounds' },
+  'first-sounds': { elsewhere: 'listen-for-rhymes' },
+  'which-came-first': { kind: 'talk', line: 'Clap your hands, then tap the table, and ask your child which sound came first. Swap, so your child makes two sounds for you to put in order.' },
+  'which-came-second': { kind: 'talk', line: 'Line up three toys at a door and ask your child which is first, which is in the middle and which is last. Let your child move them and ask you.' },
+  'big-letters': { kind: 'talk', line: 'Look for big letters on a cereal box, a sign or a book cover, and ask your child to name the ones they know. Then show your child the first letter of their own name.' },
+  'first-letter-tracing': { kind: 'make', line: 'On plain paper, with no dots to follow, ask your child to write L, T and O with a crayon, each one from the top. Name each letter together when it is done.' },
+  'more-big-letters': { kind: 'make', line: 'Write I, H and E in the air together with big arm strokes, and then on paper with a crayon. Ask your child whether any of the three is in their own name.' },
+  'trace-straight-letters': { kind: 'make', line: 'Let your child write L, T and F big, with chalk on a board or a marker on a large sheet. Then let your child make a card for someone, with any marks and letters they choose.' },
+  'three-steps': { elsewhere: 'three-steps-more' },
+  'more-learning-words': { kind: 'talk', line: 'Ask your child to give you a direction with three describing words, such as, bring me the big blue cup. Follow it exactly, even when it comes out funny.' },
+  'sort-and-shape-words': { kind: 'talk', line: 'Put a hat or a cup on the table and take turns saying words that rhyme with it, real or silly. Then ask your child to find something in the room with four corners.' },
+  'words-go-together': { kind: 'talk', line: 'Name a group, such as animals, clothes or things with wheels, and take turns naming one thing in it until somebody runs out. Let your child choose the next group.' },
+  'opposites-and-same': { kind: 'talk', line: 'Play opposites as you go about the house: you say up, and your child says down; you say fast, and your child says slow. Then ask for another word that means happy.' },
+  'things-we-do': { kind: 'talk', line: 'Act out drinking, cutting or sleeping without a word, and let your child guess the action and name the thing that goes with it. When a new word comes up in a book this week, stop and ask what it might mean.' },
+  'voice-tells-more': { kind: 'talk', line: 'Say, we are going home, once in a happy voice and once in a sad one, and ask your child which was which. Then let your child say a sentence two ways for you to guess.' },
+  'longer-sentences': { kind: 'talk', line: 'Ask your child one why question at dinner, and wait for an answer with because in it. Then ask for one more thing about the same topic.' },
+  'words-that-change': { elsewhere: 'she-he-and-they' },
+  'she-he-and-they': { elsewhere: 'words-that-change' },
+  'count-the-words': { kind: 'talk', line: 'Say a sentence about your day slowly, and let your child put down one block for each word. Count the blocks together, and then try a longer sentence.' },
+  'clap-the-beats': { elsewhere: 'put-beats-together' },
+  'same-word-or-different': { elsewhere: 'listen-for-rhymes' },
+  'put-beats-together': { kind: 'talk', line: 'Say a word in beats with a gap between them, such as ta, ble, and let your child say it whole. Use the names of things on the dinner table.' },
+  'think-of-a-word': { elsewhere: 'listen-for-rhymes' },
+  'star-and-spoon': { elsewhere: 'listen-for-rhymes' },
+  'make-a-rhyme': { elsewhere: 'first-sounds' },
+  'very-first-sound': { elsewhere: 'listen-for-rhymes' },
+  'sound-by-sound': { elsewhere: 'listen-for-rhymes' },
+  'hear-it-in-the-name': { kind: 'make', line: 'Write your child\'s first name in big letters and say each letter\'s name together. If a B, T, K, J or Z is in it, say that letter\'s sound too.' },
+  'end-of-the-name': { kind: 'make', line: 'Write the first names of the people at home on paper and hunt for M, S, F, L and R in them. Each time your child finds one, say its sound together.' },
+  'start-or-end': { kind: 'hold', line: 'Read the big letters on a food box together. Ask your child to point to any P, D, N or X, and to say the sound it makes.' },
+  'hear-it-in-a-word': { kind: 'talk', line: 'Write the name of someone your child loves and look for C, G, H or W in it. Say that letter\'s sound, and think of one more word that starts with it.' },
+  'q-v-and-y': { kind: 'talk', line: 'Say van and fan slowly together, each with a hand on your own throat, and feel which one buzzes at the start. Then look for a V, a Q or a Y on one page of any book.' },
+  'a-e-and-i': { kind: 'talk', line: 'Write A, E and I on three pieces of paper. Say apple, elephant or igloo, and let your child touch the letter whose sound starts the word, and then say that sound.' },
+  'o-and-u': { kind: 'talk', line: 'Write big O, U and V on paper and ask your child to name each one as you point. Then walk through one room and look for those three letters on boxes, books and labels.' },
+  'small-letters': { kind: 'talk', line: 'Open any book to a page with large print and ask your child to find a small c, o or s, and to name it. Then find the big letter that starts your child\'s name, and its small one.' },
+  'end-marks': { kind: 'make', line: 'Write down one short sentence your child tells you, and leave off the mark at its end. Hand over the pencil, and let your child add a period, a question mark or an exclamation point.' },
+  'almost-the-same': { kind: 'make', line: 'Write big K, P, U and Y in a row, and small k, p, u and y mixed up below them. Let your child draw a line from each big letter to its small one, naming it on the way.' },
+  'more-small-letters': { kind: 'talk', line: 'Point to the big letters on a book cover, one at a time, and let your child name each one they know. Then find a small e, i, r or t inside the book.' },
+
+  // Kindergarten, Letters.
+  'letter-sounds': { kind: 'talk', line: 'Write b, d, f, m, n, p, s and t on eight pieces of paper and turn them face down. Take turns turning one over and saying its sound.' },
+  'letter-sounds-more': { kind: 'talk', line: 'Point to a c, g, h, j, k, l, r or w in a book or on a sign, and ask your child to say its sound. Then ask for a word that starts with that sound.' },
+  'letter-sounds-last': { kind: 'talk', line: 'Ask your child to say the sounds of v, z, q, y and x, while each of you holds a hand on your own throat. Which ones buzz?' },
+  'tracing-more-letters': { kind: 'make', line: 'Say a letter, Z, W, M, X, Y or K, and let your child write it on plain paper with no letter to copy. Watch that each line starts at its top.' },
+  'sounding-out': { kind: 'talk', line: 'Write three short words, such as dog, bed and sun, one at a time. Ask your child to say each letter\'s sound alone, and then to say them fast and read the word.' },
+  'four-sound-words': { kind: 'talk', line: 'Write the word stop and cover its first letter with your finger. Let your child read what is left, then lift your finger and listen to the whole word.' },
+  'trace-slant-letters': { kind: 'make', line: 'Ask your child to write V, A and N on paper from memory, each slant from the top. Then write any name or word together that has one of them in it.' },
+  'tracing-curve-capitals': { kind: 'make', line: 'Let your child write G, J, S, U and Q with chalk or a marker, big, with nothing to trace. Praise the smooth curves, not the neatness.' },
+  'tracing-small-circles': { kind: 'make', line: 'Ask your child to write small a, d, g and q on paper, the circle first and then the line. Look together at which lines reach up tall and which hang down low.' },
+  'tracing-small-curls': { kind: 'make', line: 'Ask your child to write small s, j and y with a pencil, with no letter to copy. Then write a short word together that uses one of them, such as yes or jam.' },
+  'my-second-book': { kind: 'talk', line: 'Sit beside your child and listen to The Hen and the Bug, read aloud from its first page. Then ask what went wrong, and how it ended.' },
+};
+
+// The lessons whose own last turn is printed, and only a closing sentence is chosen: the ones where the turn's
+// whole point is something the app cannot see or hear. A lesson with a turn that is not listed prints no closing sentence.
+const IN_PERSON_TURNS = {
+  talk: 'counting-to-120 ten-more-ten-less number-sentences-and-stories past-the-next-ten sounds-in-a-row change-one-sound same-end-same-start blends-both-ends one-or-more every-beat-has-a-vowel quick-words-1 quick-words-3 problem-and-fix why-they-did-it read-with-a-question see-it-in-your-mind which-kind-of nearly-the-same-words books-remind-me what-it-teaches once-upon-a-time who-tells-it poems what-its-mostly-about in-order-or-all-about two-books-one-topic words-and-pictures-1 read-it-all-1 please-and-thank-you one-thing-at-a-time classroom-helpers now-next-later our-class-graph what-is-the-weather i-wonder-pk3 people-i-know things-my-family-does look-at-our-art count-to-ten rhymes-with-pictures listen-to-the-story that-is-like-me book-told-us rules-and-helpers our-flag-and-holidays community-city-state-country families-and-traditions stories-first-peoples-tell the-pilgrims-sail help-in-a-new-place betsy-ross-and-the-flag onates-thanksgiving the-boston-tea-party the-midnight-ride jefferson-writes-it-down lincolns-life my-art-show steps-that-come-back first-next-then-last my-listening-body first-then-do my-clear-voice my-turn-and-kind-words making-friends because-k my-turn-your-turn i-can-not-yet our-classroom-jobs keep-a-friend morning-and-afternoon alike-and-different-families count-to-thirty story-questions story-clues tell-it-again that-reminds-me learn-from-a-book one-more-one-less to-twenty-and-back count-to-100 vowel-sounds-k beginning-sounds ending-sounds rhymes syllables take-a-beat-away word-meanings my-first-book words-in-what-we-say little-word-at-the-end wait-for-the-last-sound one-word-two-meanings who-and-where-k trouble-and-fix-k find-the-proof picture-in-your-mind what-the-story-teaches tales-long-told same-story-or-not who-and-does teach-the-steps ask-to-know-more add-to-the-talk naming-words doing-words telling-more-words when-and-where-words words-for-names say-more my-true-story tell-what-you-found',
+  move: 'now-or-done rules-at-school copy-the-pattern sing-and-shake move-to-the-music run-jump-climb move-in-order two-steps-more three-steps-more how-animals-grow the-steady-beat fast-and-slow loud-and-soft read-a-rhythm listen-and-answer moving-every-day warm-up-cool-down when-feelings-get-loud do-it-again beat-and-sound move-to-the-beat copy-a-pattern remember-the-rules copy-the-beat how-the-music-moves one-move-then-the-next higher-lower-same words-with-a-job undo-and-redo above-below-between',
+  make: 'writing-numbers comparing-to-100 greater-and-less-signs open-number-lines drawing-shapes joining-shapes halves-and-fourths more-shares-smaller tallies-and-graphs ck-ng-wh oa-ow-igh quick-words-2 spell-it-in-order which-spelling tracing-more-small-letters trace-small-letters-3 trace-small-letters-4 trace-small-letters-5 it-wants-you-to labels-and-captions make-a-shape what-can-we-build-with find-a-way-to-fix-it paint-clay-and-crayons my-picture-tells space-between-words draw-about-the-story write-together kinds-of-weather who-eats-what maps-and-globes rules-written-down before-and-after pilgrims-make-rules the-comanche the-bluebonnet-legend a-mission-becomes-the-alamo texas-says-it-is-free make-a-rhythm three-note-tunes make-a-design what-is-data my-art-tells ways-to-make build-a-shape tools-to-build-with plan-build-test find-it-on-a-map art-from-many-things make-it-and-tell-it write-your-name draw-and-write-story our-class-book fix-our-writing ways-to-make-k change-a-letter spell-a-word picture-dictionary check-my-sentence what-i-liked plan-my-story add-a-little-more fix-the-sentence from-idea-to-plan teach-somebody what-i-think thank-you-letter dr-hector-garcia choose-and-place spending-and-saving',
+  hold: 'tens-and-ones break-a-ten count-the-groups what-a-coin-is-worth count-the-coins adding-to-20 subtracting-to-20 add-to-subtract three-numbers how-many-more-1 flat-shapes-1 solid-shapes-1 stacking-solids measuring-length two-units reading-a-ruler order-by-length hours-and-half-hours half-past bar-graphs-1 read-the-word sh-ch-th three-letter-teams silent-e open-vowels ai-ay-ee-ea oi-ou oo-ew-aw r-changes-it two-words-in-one guess-check-change parts-that-help-you-find put-together in-on-under heavy-and-light balls-blocks-cans-cones push-and-pull tools-help-us-look rocks-soil-sand-water zero-and-five hold-a-book words-all-around i-like-books pictures-and-words living-or-not sort-by-looks magnets-k light-and-shadows kinds-of-rocks two-ways-to-sort parts-make-a-whole george-washington find-texas-on-the-globe texas-on-the-map how-we-know-long-ago hunted-and-traded pilgrims-cross-the-ocean keys-and-saving tell-and-show which-is-heavier same-number-to-ten the-right-science-tool what-the-earth-gives-us what-people-need things-we-buy which-way-we-read-pk pick-a-book count-to-5 count-to-10 comparing-numbers eleven-to-twenty shapes shapes-in-the-room shapes-make-shapes longer-and-heavier heavier-and-holds-more sorting solids more-and-fewer-10 coins-k picture-graphs-k letter-names big-and-small-letters big-and-small-more tracing-small-letters which-way-we-read parts-of-a-book words-by-sight a-true-book little-words-big-jobs adding-to-5 taking-from-5 save-spend-share-k goods-and-services',
+  friend: 'talk-with-a-friend talk-about-it play-beside-play-with my-friends at-the-store lets-pretend when-we-disagree learning-another-way trading-and-markets first-and-last our-class-votes act-out-our-story reading-a-picture-graph fair-shares',
+  care: 'clean-up-time full-and-empty shadow-play look-up-at-the-sky try-it-and-see babies-grow-up care-for-a-living-thing care-for-the-outdoors clean-and-healthy what-plants-need hot-and-cold find-the-plant-parts a-plant-diary water-changes sound-shakes a-closer-look-at-soil water-moves-the-land puddle-to-ocean save-the-water inside-a-terrarium washing-hands brushing-teeth bugs-that-bite seed-to-plant-k holds-more guess-then-try where-shadows-fall sun-moon-clouds-stars what-living-things-need how-living-things-change say-it-then-test-it test-a-push speed-up-slow-down-turn start-stop-turn make-some-shade',
+};
+
+// The table itself, in the shape the brief settled: the written lines and marks, then a kind alone for each listed turn.
+export const IN_PERSON = { ...IN_PERSON_WRITTEN };
+for (const [kind, ids] of Object.entries(IN_PERSON_TURNS)) for (const id of ids.split(' ')) IN_PERSON[id] = { kind };
+// Ten rows laid over the ones above, for lessons whose own ending names a picture the grown-up is not looking at, or needs a safer thing to use (QYB, pass QY).
+const IN_PERSON_CLEARER = {
+  'talk-with-a-friend': { kind: 'friend', line: 'Sit with your child and a friend, or be the friend yourself. Pass a soft toy back and forth. Whoever holds the toy talks, and the other one listens.' },
+  'talk-about-it': { kind: 'friend', line: 'Roll a ball to your child and tell one thing about your day. Your child rolls it back, and says something about what you said. Then trade who starts.' },
+  'quick-words-1': { kind: 'talk', line: 'Write this on paper for your child to read: The cat is by the box, not on it. Then pick one of its little words, and hunt for that word in a book together.' },
+  'weather-and-my-day': { kind: 'talk', line: 'Look outside together. Ask your child if it is hot or cold, clear or cloudy, calm or windy, and rainy or icy. Then ask what will help today, and what would not help.' },
+  'a-shipwreck-in-texas': { kind: 'talk', line: 'Find Texas on a map, or draw its coast on paper. Let your child start a finger at the sea and walk it west while telling the story of Cabeza de Vaca. Ask, who helped him?' },
+  'america-the-beautiful': { kind: 'talk', line: 'Say or sing the first part of America the Beautiful together, the part that starts, O beautiful for spacious skies. Then look out a window, and ask your child what could go in a song.' },
+  'lincolns-life': { kind: 'talk', line: 'Draw a long line on paper, and mark each of your child\'s birthdays on it. Ask what came first, what came next, and what your child is learning now. Then ask what came first in the life of Abraham Lincoln.' },
+  'tracing-letters': { kind: 'make', line: 'Ask your child to draw a big L, T, E or C in the air with one finger, and guess which letter it is. Then trade. After that, write one on paper together.' },
+  'fair-shares': { kind: 'friend', line: 'Give your child a lump of clay or a strip of paper to make into two pieces. You pick first. Ask, did the pieces come out even?' },
+  'count-the-coins': { kind: 'hold', line: 'Mix up some real dimes, nickels and pennies. Let your child put them in order and count the cents out loud. Stay beside your child, and put the coins away after, since coins never go in a mouth.' },
+};
+Object.assign(IN_PERSON, IN_PERSON_CLEARER);
 // The guide's own fixed words, in one place, so they can be read and mended as a page (QYW wrote most of them, reading the page as a tired
 // parent would). The page says "teaches part of this" and never "in part", so it needs no note on what that means.
 export const GUIDE_WORDS = {

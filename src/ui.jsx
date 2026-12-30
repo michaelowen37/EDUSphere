@@ -22084,6 +22084,9 @@ const gameDots = (count, at, done, label) => (
 // The size of the two boards' pictures: as wide as the game's box, less on a phone held sideways, where the heading and the dots
 // need their room too.
 const GB_SCENE = { display: 'block', width: 'min(100%, max(236px, calc(100vh - 230px)))', margin: '0 auto', touchAction: 'none' };
+// The two boards' box: on a phone held sideways it is wider than its picture, so a line of words takes two rows and not four, and the
+// whole board stands in the window (at the other games' width, 270 pixels, the table's foot went under the window's edge).
+const GB_BOX = { aspectRatio: 'auto', width: 'min(520px, 100%, max(400px, calc(100vh - 120px)))' };
 // Where a finger is on a board's picture, in the picture's own 100 wide units.
 const scenePoint = (el, e) => { const r = el.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.width) * 100]; };
 const pressKeys = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
@@ -22104,7 +22107,7 @@ function SetGame({ round, onScore = null, demo = false }) {
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms)); const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
   // A new round, or the next blanket: nobody has a cup, and the voice says how many friends came and what they need.
   useEffect(() => { setK(0); setDone(false); setFirstTime(0); }, [round]);
-  useEffect(() => { clear(); setGiven([]); setPoured(false); setDrag(null); setBack(null); setEmpty(false); setWords(''); setClean(true); speak(setSay('start', q)); return clear; }, [q]);
+  useEffect(() => { clear(); setGiven([]); setPoured(false); setDrag(null); setBack(null); setEmpty(false); setWords(''); setClean(true); setReady(false); speak(setSay('start', q)); return clear; }, [q]);
   useEffect(() => { if (done && onScore && firstTime > 0) onScore(firstTime, 'high'); }, [done]);
   // Everyone drinks, the praise is said to its end, then a beat (afterSaid), and the next blanket comes, or the end.
   useEffect(() => { if (!poured || done) return undefined; return afterSaid(setSay('poured', q), () => { if (k + 1 >= rounds.length) { setDone(true); speak(setSay('end', q)); } else setK(k + 1); }); }, [poured]);
@@ -22117,7 +22120,7 @@ function SetGame({ round, onScore = null, demo = false }) {
     if (r.sign === 'lands' || r.sign === 'late') { setGiven(r.given); say(setSay(r.sign, q, r.given.length)); return; }
     if (r.sign === 'poured') { setWords(setSay('poured', q)); setFirstTime((n) => n + (clean ? 1 : 0)); setPoured(true); return; }
     clear(); setClean(false);
-    if (r.sign === 'extra') { const [x, y] = seats.at[what]; say(setSay('extra', q)); setBack({ x, y: y + 6, seat: what }); later(() => setBack((b) => (b ? { ...b, x: 32, y: 80 } : b)), 260); later(() => setBack(null), 960); return; }
+    if (r.sign === 'extra') { const [x, y] = seats.at[what]; say(setSay('extra', q, given.length)); setBack({ x, y: y + 6, seat: what }); later(() => setBack((b) => (b ? { ...b, x: 32, y: 80 } : b)), 260); later(() => setBack(null), 960); return; }
     setBack(null); setEmpty(true); say(setSay('early', q, sitting - given.length)); later(() => setEmpty(false), 2600);
   };
   // The basket: press it and a cup comes with the finger; let go over a friend and it is theirs, anywhere else and it goes back. A tap
@@ -22132,14 +22135,15 @@ function SetGame({ round, onScore = null, demo = false }) {
     setReady(false); if (near) move(near[0]);
   };
   const giveTo = (i) => { setReady(false); move(i); };
+  const again = () => speak(setSay('again', q, sitting)); useAskAgain(again, `${k}|${given.length}|${words}|${drag ? 1 : 0}`, demo || poured || done);
   const inBasket = Math.max(0, q.cups - given.length - (drag || back ? 1 : 0)); const cupK = seats.s / 62;
   const nextSeat = Array.from({ length: sitting }, (_, i) => i).find((i) => !given.includes(i));
   const demoCup = demo && !poured && nextSeat !== undefined; const demoJug = demo && !poured && nextSeat === undefined;
   const cupAt = (i) => { const [x, y] = seats.at[i]; return poured ? [x, y + seats.s * 0.27] : [x + seats.s * 0.02, y + seats.s * 0.42]; };
-  const heading = done ? `Four blankets set, ${firstTime} right the first time. Tap the round arrow for more.` : words || setSay('start', q);
+  const heading = done ? `Four blankets set${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : words || setSay('start', q);
   return (
-    <div className="edu-game-box" style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 12 }} data-set-friends={done ? '' : String(sitting)} data-set-given={given.length} data-right-hold={poured && !done ? '' : undefined}>
-      <SpokenRow margin="0 0 6px" minHeight={44} texts={['start', 'late', 'extra', 'poured'].map((s) => setSay(s, q, 4)).concat(setSay('early', q, 2))} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!poured && !done && <ReplaySpeaker text={setSay('start', q)} label="Hear it again" />}>
+    <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} data-set-friends={done ? '' : String(sitting)} data-set-given={given.length} data-right-hold={poured && !done ? '' : undefined}>
+      <SpokenRow margin="0 0 6px" minHeight={44} texts={['start', 'late', 'extra', 'poured'].map((s) => setSay(s, q, 4)).concat(setSay('early', q, 2), setSay('extra', q, 0))} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!poured && !done && canSpeak() && <HearAgain data-demo-replay="" onClick={again} />}>
         <p data-demo-look="" data-set-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: poured && !done ? B.green : B.ink, textAlign: 'center' }}>{heading}</p>
       </SpokenRow>
       <svg ref={scene} viewBox="0 0 100 100" style={GB_SCENE} role="group" aria-label={`A picnic blanket with ${sitting} friends, a basket of cups and a jug`} onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)}>
@@ -22233,11 +22237,11 @@ function StepsGame({ round, onScore = null, demo = false }) {
   const spot = (thing, i) => { if (drag && drag.thing === thing) return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? PARTY_PLACES[p] : spots[i]; };
   const demoThing = demo && !sign ? q.want[brought.length] : null;
   const wrong = sign === 'order' || sign === 'wrong';
-  const words = done ? `Five pairs brought, ${firstTime} right the first time. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice ? 'Listen to both steps. Then do them in order.' : stepsSay('ask', q);
-  const all = rounds.flatMap((r) => r.want);
+  const words = done ? `Five pairs brought${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice ? 'Listen to both steps. Then do them in order.' : stepsSay('ask', q);
+  const all = rounds.flatMap((r) => r.want); const again = () => speak(stepsSay('ask', q)); useAskAgain(again, `${k}|${brought.join()}|${sign}|${drag ? 1 : 0}`, demo || !!sign || done);
   return (
-    <div className="edu-game-box" style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 12 }} data-steps-want={done ? '' : q.want.join(' ')} data-right-hold={sign === 'right' && !done ? '' : undefined}>
-      <SpokenRow margin="0 0 6px" minHeight={44} texts={[...(voice ? ['Listen to both steps. Then do them in order.'] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!sign && !done && <ReplaySpeaker text={stepsSay('ask', q)} label="Hear the steps again" />}>
+    <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} data-steps-want={done ? '' : q.want.join(' ')} data-right-hold={sign === 'right' && !done ? '' : undefined}>
+      <SpokenRow margin="0 0 6px" minHeight={44} texts={[...(voice ? ['Listen to both steps. Then do them in order.'] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!sign && !done && canSpeak() && <HearAgain data-demo-replay="" onClick={again} />}>
         <p data-demo-look="" data-steps-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: sign === 'right' && !done ? B.green : B.ink, textAlign: 'center' }}>{words}</p>
       </SpokenRow>
       {/* With no voice the two steps are two small drawings, read left to right, each with its number, and an arrow between them. */}
@@ -22539,6 +22543,18 @@ function HearAgain({ onClick, ...marks }) {
     </button>
   );
 }
+// A child who has stopped, and cannot read, hears the ask once more: ASK_AGAIN_MS after the last thing done on the board (key changes with
+// each), and once only, so a quiet child is never nagged. It waits for a voice that is speaking, for the Instructions to close and for
+// the page to be looked at again. off: the welcome, a praise, the end. Used by One Cup Each, First This, Then That and the two word games.
+const ASK_AGAIN_MS = 14000;
+function useAskAgain(ask, key, off) {
+  const latest = useRef(ask); latest.current = ask;
+  useEffect(() => {
+    if (off || !canSpeak()) return undefined; let t = null;
+    const wait = (ms) => { t = setTimeout(() => { if (voiceTalking() || document.hidden || document.querySelector('[data-how-pop]')) wait(4000); else latest.current(); }, ms); };
+    wait(ASK_AGAIN_MS); return () => clearTimeout(t);
+  }, [key, off]);
+}
 // The waits a young game keeps while its voice speaks (both games here). In plain terms: hold(line, then) says a line, keeps the board
 // still until it has been said, and then does the next thing; a new question holds the taps 120 ms, since speak() sends a line 80 ms after it
 // stops another. held is read by a tap at the moment it lands, and everything is dropped when a new round starts or the game closes.
@@ -22595,6 +22611,7 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
   const step = steps[Math.min(k, steps.length - 1)]; const word = done ? swapTiles(step.to) : made ? made.tiles : step.tiles; const lit = misses >= 2 && !made && !done;
   useEffect(() => { free(); first.current = 0; setK(0); setPicked(null); setDrag(null); setMade(null); setMisses(0); setDone(false); ask(swapLine('ask', steps[0])); }, [steps]);
   useEffect(() => { if (done && onScore && first.current > 0) onScore(first.current, 'high'); }, [done]);
+  const again = () => ask(swapLine(misses >= 2 ? 'hint' : 'ask', step)); useAskAgain(again, `${k}|${misses}|${picked ? picked.i : ''}|${drag ? 1 : 0}`, demo || holding || done);
   // One move, however it was made: shown on the word, said, and then either the next word or the old letter back.
   const play = (move) => {
     if (held.current || done || !move) return; setPicked(null); setDrag(null);
@@ -22641,11 +22658,11 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
   const gapAt = (i) => { const on = over && over.how === 'add' && over.at === i; const hint = lit && step.how === 'add' && step.at === i; return (
     <span key={`g${i}`} role="button" tabIndex={holdsTray ? 0 : -1} data-swap-gap={i} data-demo-drop={demo && step.how === 'add' && step.at === i ? '' : undefined} aria-label={`Space ${i + 1}`} onClick={key} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(e.target, null, null); } }}
       style={{ width: on ? 26 : 'clamp(11px, 3.6vw, 18px)', alignSelf: 'stretch', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'width 0.12s' }}>
-      <span aria-hidden="true" style={{ width: on || hint ? 6 : 4, height: on || hint ? '80%' : holdsTray ? '46%' : 0, borderRadius: 3, background: on || hint ? B.gold : paperMuted(), transition: 'height 0.15s' }} /></span>); };
-  const words = done ? (ladder ? 'Eight new words! You are at the top.' : 'Six new words! The line is full.') : lit ? swapLine('place', step) : canSpeak() ? 'Listen, and make the new word.' : 'Make the word for the picture.';
+      <span aria-hidden="true" style={{ width: hint ? 8 : on ? 6 : 4, height: on || hint ? '80%' : holdsTray ? '46%' : 0, borderRadius: 3, boxShadow: hint || on ? `0 0 0 1.5px ${B.ink}` : 'none', background: on || hint ? B.gold : paperMuted(), transition: 'height 0.15s' }} /></span>); };
+  const words = done ? (ladder ? 'Eight new words! You are at the top.' : 'Six new words! The line is full.') : lit ? swapLine('place', step) : canSpeak() ? 'Listen, and make the new word.' : made && !made.right ? 'Not that word. Try again.' : 'Make the word for the picture.';
   return (
     <div ref={boardRef} className="edu-game-box" data-swap={kind} data-swap-step={k} data-swap-from={step.from} data-swap-hold={holding ? '' : undefined} data-right-hold={made && made.right ? '' : undefined} onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 10 }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={['Listen, and make the new word.', 'Eight new words! You are at the top.', 'Change the middle letter.']} sizeAs={(s) => <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) ask(swapLine(misses >= 2 ? 'hint' : 'ask', step)); }} />}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={['Listen, and make the new word.', 'Eight new words! You are at the top.', 'Change the middle letter.']} sizeAs={(s) => <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) again(); }} />}>
         <p style={{ margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center', color: B.ink }}>{words}</p>
       </SpokenRow>
       {!ladder && <SwapLine steps={steps} k={done ? steps.length : k} />}
@@ -22664,7 +22681,7 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
           const wrong = made && !made.right && made.move.how !== 'drop' && made.move.at === i; const right = done || (made && made.right); const on = over && over.how === 'swap' && over.at === i; const hint = lit && step.how !== 'add' && step.at === i;
           const tile = (
             <span key={`t${i}`} className={wrong ? 'edu-wobble edu-own-edge' : undefined} style={{ display: 'flex' }}><button type="button" data-swap-tile={i} data-demo-drop={demo && !made && step.how === 'swap' && step.at === i ? '' : undefined} data-demo-drag={demo && !made && !done && step.how === 'drop' && step.at === i ? '' : undefined} data-miss={wrong ? '' : undefined} aria-label={`Letter ${t}`} onClick={key}
-              style={face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, 10vw, 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' })}>{t}</button></span>);
+              style={face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, min(10vw, 9.4vh), 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' })}>{t}</button></span>);
           return ladder ? [gapAt(i), tile, ...(i === word.length - 1 ? [gapAt(word.length)] : [])] : [tile];
         })}
       </div>

@@ -10211,7 +10211,7 @@ function PREK3_MODULES() { return [
         { say: 'If your friend says yes, please, you can give your friend a hug.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
         { say: 'If your friend says no thank you, that is okay. Say okay. Do not hug anyway, but you can give a wave, or a happy smile.', show: { kind: 'face', feeling: 'happy' } },
         { say: 'Your body and your bubble are yours, too. If someone asks you for a hug and you want one, you can say yes, please. If you do not want one, you can say no thank you.', show: { kind: 'icon', name: 'bubble' } },
-        { say: 'When you are playing and a friend says stop, do you keep playing? No! You stop right away. If you say stop, and a friend does not stop, tell your grown-up.', show: { kind: 'icon', name: 'stop' } },
+        { say: 'When you are playing and a friend says stop, is it okay to keep going? No! You stop right away. If you say stop, and a friend does not stop, tell your grown-up.', show: { kind: 'icon', name: 'stop' } },
         { say: 'Your space bubble is all around your body. Ask before a hug, and keep your hands to yourself.', show: { kind: 'icon', name: 'bubble' } },
       ],
     },
@@ -10348,7 +10348,7 @@ function PREK3_MODULES() { return [
     title: 'One thing at a time',
     tagline: 'First this, then that',
     lesson: {
-      paragraphs: ['Owl is coloring a picture with her crayons. Then a ball rolls by, and she wants to color and play with the ball, both at the same time. She colors a little, then rolls the ball, then colors a little more. Owl tried two things at once, and her picture did not get done.', 'So Owl does one thing at a time. She says, first I color with my crayons, then I play with the ball. First means before, and then means after. She puts the ball in the box for now, so it will not pull her away from her picture, and she keeps her crayons, because she needs them. When she thinks about the ball, she looks back at her picture and keeps coloring. She colors the last part, and her picture is done, so she finished her picture. You can say first and then with lots of things, like first the book, then the slide, or first your coat, then the ball.', 'At story time, a teacher reads a book to a group of children on the rug. Duck sits in her spot, and she turns toward her teacher, so her teacher knows she is listening. Children listen in different ways, and that is okay. Duck keeps a quiet mouth and her hands to herself, and when she wants to talk, she waits for her turn. Story time is a short time, and Duck listens to the story, and only the story, until it is done. Then the child tells a grown-up one thing they will do first, and one thing they will do then.'],
+      paragraphs: ['Owl is coloring a picture with her crayons. Then a ball rolls by, and she wants to color and play with the ball, both at the same time. She colors with one hand, and rolls the ball with the other hand. Owl tried two things at once, and her picture did not get done.', 'So Owl does one thing at a time. She says, first I color with my crayons, then I play with the ball. First means before, and then means after. She puts the ball in the box for now, so it will not pull her away from her picture, and she keeps her crayons, because she needs them. When she thinks about the ball, she looks back at her picture and keeps coloring. She colors the last part, and her picture is done, so she finished her picture. You can say first and then with lots of things, like first the book, then the slide, or first your coat, then the ball.', 'At story time, a teacher reads a book to a group of children on the rug. Duck sits in her spot, and she turns toward her teacher, so her teacher knows she is listening. Children listen in different ways, and that is okay. Duck keeps a quiet mouth and her hands to herself, and when she wants to talk, she waits for her turn. Story time is a short time, and Duck listens to the story, and only the story, until it is done. Then the child tells a grown-up one thing they will do first, and one thing they will do then.'],
       keyIdea: 'Do one thing at a time, and stay with it until it is done. First this, then that.',
       example: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' }, caption: 'First the crayons, then the ball.' },
       // P200 paints line 9's story time, a teacher and a group of children, with no one named, since the line names no one.
@@ -10361,7 +10361,7 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Owl is coloring a picture with her crayons. That is her one job right now.', show: { kind: 'pair', a: { kind: 'pic', name: 'owl' }, b: { kind: 'icon', name: 'crayon~many' } } },
         { say: 'Then a ball rolls by! Owl wants to color and play with the ball, both at the same time.', show: { kind: 'icon', name: 'ball' } },
-        { say: 'She colors a little with her crayons, then rolls the ball, then colors a little more. What is Owl doing? Two things at once, and her picture does not get done.', show: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' } } },
+        { say: 'So she tries to do both! She colors with one hand, and rolls the ball with the other hand. What is Owl doing? Two things at once, and her picture does not get done.', show: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' } } },
         { say: 'So Owl does one thing at a time. She says, first I color with my crayons, then I play with the ball. What comes first? The crayons! First means before, and then means after.', show: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'ball' } } },
         { say: 'Owl puts the ball in the box for now, so it will not pull her away. She keeps her crayons, because she needs them.', show: { kind: 'pair', a: { kind: 'icon', name: 'box' }, b: { kind: 'icon', name: 'crayon~many' } } },
         { say: 'When Owl thinks about the ball, she looks back at her picture and keeps coloring. What did Owl color with? Her crayons!', show: { kind: 'icon', name: 'crayon~many' } },
@@ -10407,7 +10407,7 @@ function PREK3_MODULES() { return [
       // what we do not do (leave the cap off, step on the crayons, pull a page hard, keep playing, leave the blocks on the rug).
       script: [
         { say: 'Marcus draws a sun and a ball with his crayons, on paper. Crayons are for drawing on paper.', show: { kind: 'pair', a: { kind: 'icon', name: 'crayon~many' }, b: { kind: 'icon', name: 'drawing~outside' } } },
-        { say: 'Odette builds a tall tower with the blocks, all the way up high. Which one is for building? The blocks!', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'tower' } } },
+        { say: 'Odette stacks the blocks up high, and she builds a tall tower. Which one is for building? The blocks!', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'tower' } } },
         { say: 'When Odette looks at a book, how does she turn the pages? Gently, one page at a time! If you pull a page hard, it can tear.', show: { kind: 'icon', name: 'book' } },
         // The marker drawn with its cap on (marker~capped), the state the line puts it in, since round one's fixes (fix engineer FA, pass OB;
         // round one's screen read: the marker drawing shows its nib, a marker in use).
@@ -11230,7 +11230,7 @@ function PREK3_MODULES() { return [
         { say: 'Bram and Lumi play at the water table, and their teacher is right beside them. Bram fills a cup with water, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
         { say: 'Now the cup is full! Full means it holds all it can. The full cup holds all the water it can, right to the top.', show: { kind: 'fill', show: ['cup-full'] } },
         { say: 'Lumi pours all the water out of the cup. Now the cup is empty! Empty means nothing is in it, not even one drop of water.', show: { kind: 'fill', show: ['cup-empty'] } },
-        { say: 'We pour some water into the empty cup. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
+        { say: 'We pour some water into the empty cup, but not up to the top. Which picture shows the cup now? The cup that is not full yet! Some water is in it, and there is still room for more at the top.', show: { kind: 'fill', show: ['cup-full', 'cup-half', 'cup-empty'] } },
         { say: 'Full and empty work for other things too. The bucket is full of sand, and the basket is full of apples, but the box is empty, with nothing in it.', show: { kind: 'fill', show: ['bucket-full', 'basket-full', 'box-empty'] } },
         // The which kind, asked in its bank's own words with its answer in the next sentence.
         { say: 'Here are three bowls. Which bowl is full? The one with water right to the very top! The other two bowls still have room for more water.', show: { kind: 'fill', show: ['bowl-empty', 'bowl-full', 'bowl-half'] } },
@@ -11906,7 +11906,7 @@ function PREK3_MODULES() { return [
         { say: 'This house by the lake is yellow. Someone lives in the house, and Sefa wonders which person. Which word asks about a person? Who! Sefa can ask, who lives in the house? She asks her dad, and he says that the teacher does! What is in the house? The teacher has lots and lots of books in it!', show: { kind: 'icon', name: 'house' } },
         { say: 'The box is brown. Something is in the box, and Sefa wonders which thing. Which word asks about a thing? What! Sefa can ask, what is in the box? Her dad opens it, and she sees a new kite! Who is the box for? It is for Sefa, and she can fly the kite!', show: { kind: 'icon', name: 'box' } },
         // The say kind.
-        { say: 'Sefa wonders about the door, and she wants to know about a place. Which question can she ask? Where does this door go? Her dad opens it, and it goes to the yard!', show: { kind: 'icon', name: 'door' } },
+        { say: 'This door goes to a place, and Sefa wonders which place. Which question can she ask? Where does this door go? Her dad opens it, and it goes to the yard!', show: { kind: 'icon', name: 'door' } },
         // The yes or no kind, its two ways.
         { say: 'Listen. The bird is little. Is this asking? No! It tells us that the bird is little, and it does not ask. Is this telling? Yes, because it tells us what we see!', show: { kind: 'icon', name: 'bird' } },
         { say: 'Listen. Where is the boat going? Does this ask about a place? Yes! The word where asks about a place. Does this ask about a person? No!', show: { kind: 'icon', name: 'boat' } },
@@ -11953,15 +11953,15 @@ function PREK3_MODULES() { return [
         // The six tries, two by two, each asked in the after bank's words over its bank's two tiles, with the answer next (a wrong tile a
         // child meets in a question is seen on a line first).
         { say: 'Eitan puts the ball at the top of the ramp and lets go. Which picture shows what happened? The ball at the bottom of the ramp! The ball is round, so it rolls down.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'ball.same' }, b: { kind: 'tryit', show: 'ball.new' } } },
-        { say: 'Eitan puts the block at the top of the ramp and lets go. Which picture shows what happened? The block at the top! The block has flat sides, so it does not roll down this little ramp.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.same' }, b: { kind: 'tryit', show: 'block.new' } } },
+        { say: 'Eitan puts the block on its flat side at the top of a little ramp, and lets go. Which picture shows what happened? The block at the top! The block has flat sides, so it does not roll down this little ramp.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.same' }, b: { kind: 'tryit', show: 'block.new' } } },
         { say: 'Eitan and his mom put the ice in a warm room, and they wait. Which picture shows what happened? The water! The ice melts in the warm room, and now it is water.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'warm.same' }, b: { kind: 'tryit', show: 'warm.new' } } },
         { say: 'Eitan and his mom put the ice in the freezer, and they wait. Which picture shows what happened? The ice, not water! The freezer is very cold, so it is still ice.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'cold.same' }, b: { kind: 'tryit', show: 'cold.new' } } },
         { say: 'Eitan puts a paper towel on the water. Which picture shows what happened? The wet paper towel! The paper towel soaks up the water, so the water is gone.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'towel.same' }, b: { kind: 'tryit', show: 'towel.new' } } },
         { say: 'Eitan puts a plastic lid on the water. Which picture shows what happened? The lid with the water still there! A plastic lid does not soak up water, so the water is still under the lid.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'lid.same' }, b: { kind: 'tryit', show: 'lid.new' } } },
         // The yes or no kind, its six questions, over the picture its bank draws.
-        { say: 'Eitan puts the block at the top of the ramp and lets go. Does it roll down? No! Does it stay at the top? Yes!', show: { kind: 'tryit', show: 'block.start' } },
+        { say: 'Eitan puts the block on its flat side at the top of a little ramp, and lets go. Does it roll down? No! Does it stay at the top? Yes!', show: { kind: 'tryit', show: 'block.start' } },
         { say: 'Eitan and his mom put the ice in a warm room, and they wait. Does the ice melt? Yes! Is it still ice? No!', show: { kind: 'tryit', show: 'warm.start' } },
-        { say: 'Eitan puts a plastic lid on the water. Does it soak up the water? No! Is the water still there? Yes!', show: { kind: 'tryit', show: 'lid.start' } },
+        { say: 'Eitan puts a plastic lid on the water. Does it soak up the water? No! Is there still water in the tray? Yes!', show: { kind: 'tryit', show: 'lid.start' } },
         // The how kind, twice: the thing he wonders about, and the place.
         { say: 'Eitan wonders if the block will roll down the ramp. What can he try, to find out? The block, at the top of the ramp! The ball is a try to see if the ball will roll.', show: { kind: 'pair', full: true, a: { kind: 'tryit', show: 'block.start' }, b: { kind: 'tryit', show: 'ball.start' } } },
         { say: 'Eitan wonders if the ice will melt in the freezer. What can he try, to find out? He can put the ice in the freezer with his mom, and wait, and look!', show: { kind: 'tryit', show: 'cold.start' } },
@@ -12185,7 +12185,7 @@ function PREK3_MODULES() { return [
         // The where kind, its four places, each with its answer next.
         { say: 'When we are done with a paper cup or a paper napkin, it is trash. Where does the paper cup belong? In the trash can!', show: { kind: 'care', show: 'cup+napkin+can' } },
         // Safety, and the yes or no kind on what is okay to pick up.
-        { say: 'Ask a grown-up before you touch trash. Is this okay to pick up with a grown-up? Yes! Paper is not sharp, and a paper cup is not sharp.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'paper' }, b: { kind: 'care', show: 'cup' } } },
+        { say: 'Ask a grown-up before you touch trash. Is this safe for your hands to pick up with a grown-up? Yes! Paper is not sharp, and a paper cup is not sharp.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'paper' }, b: { kind: 'care', show: 'cup' } } },
         { say: 'Is this too sharp to touch? Yes! Broken glass is sharp, and so is this sharp tin can. Never touch them, and tell a grown-up.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'glass' }, b: { kind: 'care', show: 'tin' } } },
         // The next kind, its five acts (putting trash in the can is on line 1).
         { say: 'Listen. Olive and Grandma put the trash in the trash can, and the grass is clean. What do they do next? Wash their hands with soap! We wash after we dig in the soil too, since trash and soil can make our hands dirty.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'grass.clean' }, b: { kind: 'care', show: 'act.wash' } } },
@@ -12194,10 +12194,10 @@ function PREK3_MODULES() { return [
         { say: 'Listen. Olive and Grandma find a nest in the tree. What do they do next? Look, and leave it there! That is caring too, because a nest is a home for a bird and its eggs.', show: { kind: 'care', show: 'nest+nest.tree+act.look' } },
         { say: 'Is the nest where it belongs? No, because a hand takes it away from the tree! Did someone take the nest? Yes! Where does the nest belong? In the tree, and the squirrel runs up the tree too!', show: { kind: 'care', show: 'nest.hand+squirrel+tree' } },
         { say: 'Pretty flowers and a little plant grow in the park garden, where everyone can look at them. Where do the flowers belong? In the garden! We do not pick them, and nobody digs them up.', show: { kind: 'care', show: 'flowers+plant+garden' } },
-        { say: 'Did someone pick a flower? Yes, and now it is on the ground. Are the flowers where they belong? No, not this one!', show: { kind: 'care', show: 'flower.picked' } },
+        { say: 'Did someone pick a flower? Yes, and now it is on the ground. Are all the flowers where they belong? No, not this one!', show: { kind: 'care', show: 'flower.picked' } },
         { say: 'When we play outside, our toys go home with us again. Where does the ball belong? In the toy box, and so does the toy car!', show: { kind: 'care', show: 'ball+toycar+toybox' } },
         // The yes or no kind on the grass and the water, and the told kind, each way.
-        { say: 'Listen. The wind blows a paper cup onto the grass. Is the grass clean? No, because a paper cup is on the grass where it does not belong! Is there trash on the grass? Yes! Does this need our help? Yes, so we put the paper cup in the trash can!', show: { kind: 'care', show: 'grass.cup' } },
+        { say: 'Listen. The wind blows a paper cup onto the grass. Is the grass clean? No, because a paper cup is on the grass where it does not belong! Is there trash on the grass? Yes! Is this still waiting for help? Yes, so we put the paper cup in the trash can!', show: { kind: 'care', show: 'grass.cup' } },
         { say: 'Listen. Olive turns the water off. Which picture shows the water now? This one, where not even a drop of water comes out! Is the water running? No! Is the water off? Yes, so no clean water is wasted!', show: { kind: 'care', show: 'tap.off' } },
         { say: 'Listen. Olive gives the dry flowers water, and we wait. Which picture shows the flowers now? The tall ones! The flowers got water, so they stand up tall.', show: { kind: 'pair', full: true, a: { kind: 'care', show: 'flower.dry' }, b: { kind: 'care', show: 'flower.grow' } } },
         { say: 'Now you try, with your grown-up. Go outside, or look out of a window. Find one way to help, like putting a paper in the trash can. Then wash your hands!', show: null },
@@ -12242,7 +12242,7 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Bronwyn and her uncle build with a block, a box, paper and a blanket. They build with play dough too, down on the rug. What can each one do?', show: { kind: 'craft', show: 'row.block.box.paper.blanket' } },
         { say: 'A wooden block is hard. It does not bend, and it keeps its shape. Blocks stack up into a tall tower, or go side by side in a long wall.', show: { kind: 'craft', show: 'row.block.tower.wall' } },
-        { say: 'A box is stiff, and it keeps its shape. One big box makes a little house to sit in. Boxes in a row make a long train for a teddy bear!', show: { kind: 'craft', show: 'row.box.house.train' } },
+        { say: 'A box is stiff, and it keeps its shape. One big box makes a little house to sit in. Boxes in a row make a long train a teddy bear can ride in!', show: { kind: 'craft', show: 'row.box.house.train' } },
         { say: 'Paper is thin, so it bends and folds. Fold it, and we make a fan. Bend it around a head, and we make a crown.', show: { kind: 'craft', show: 'row.paper.fan.crown' } },
         { say: 'Play dough is soft. Press it with your fingers, and it changes shape! Roll it and press it, and it makes a snail or a bowl. Play dough is for hands, never for mouths.', show: { kind: 'craft', show: 'row.dough.snail.bowl' } },
         { say: 'A blanket is big and soft, and it bends and folds. With a grown-up, it goes over two chairs and makes a tent. Fold it, and it makes a cozy bed.', show: { kind: 'craft', show: 'row.blanket.tent.bed' } },
@@ -12250,13 +12250,13 @@ function PREK3_MODULES() { return [
         { say: 'What is the tower made of? The blocks! They are stacked up tall, one on top of another. What is the fan made of? The paper! See, it folds back and forth, over and over.', show: { kind: 'craft', show: 'row.tower.block.fan.paper' } },
         // The can kind, each of its three ways of asking.
         { say: 'Which one bends? The paper! It is thin, so it bends and folds. Which one is good for a tall tower? The block! A block is hard, and blocks stack up tall.', show: { kind: 'craft', show: 'row.paperb.blockb' } },
-        { say: 'Which one changes shape when we press it? The play dough! It is soft, and fingers press into it. Which one stacks up tall? The box! A box is stiff, and it keeps its shape. Boxes stack up tall, like blocks.', show: { kind: 'craft', show: 'row.doughb.boxb.boxc.blockc' } },
+        { say: 'Which one can we press into a snail? The play dough! It is soft, and it changes shape when we press it. Which one stacks up tall? The box! A box is stiff, and it keeps its shape. Boxes stack up tall, like blocks.', show: { kind: 'craft', show: 'row.doughb.boxb.boxc.blockc' } },
         // The now kind: what happens to a tower, a wall and a tent, each a question of its bank with its answer next.
         { say: 'Listen. Bronwyn stands a sheet of paper up for a tall tower, and she lets go. Which picture shows the tower now? The tower bent over! Paper is thin, so a tall sheet of paper bends over. Play dough is soft and sticky, so it squishes down. A tall tower of blocks stands up.', show: { kind: 'craft', show: 'row.tallup.tallbent.tallsquish' } },
-        { say: 'Listen. Bronwyn makes a wall out of a blanket. Which picture shows the wall now? The wall bent over! The blanket is soft, and it flops over. A wall of blocks stands up.', show: { kind: 'craft', show: 'row.stands.bent' } },
+        { say: 'Listen. Bronwyn stands a blanket up for a wall, and she lets go. Which picture shows the wall now? The wall bent over! The blanket is soft, and it flops over. A wall of blocks stands up.', show: { kind: 'craft', show: 'row.stands.bent' } },
         // The need kind, then the tent made of the wrong thing.
         { say: 'Bronwyn wants to make a tent over two chairs. Which one does she need? The blanket! It is big and soft, so it goes over both chairs. The paper and the play dough are too small to go over two chairs.', show: { kind: 'craft', show: 'row.blanketc.paperc.doughc' } },
-        { say: 'Listen. Bronwyn makes a tent out of paper. Which picture shows the tent now? The tent down on the floor! It fell down, because paper is too small to go over two chairs. A tent made of a blanket stays up.', show: { kind: 'craft', show: 'row.tentup.tentdown' } },
+        { say: 'Listen. Bronwyn puts one little sheet of paper over two chairs for a tent, and she lets go. Which picture shows the tent now? The tent down on the floor! It fell down, because paper is too small to go over two chairs. A tent made of a blanket stays up.', show: { kind: 'craft', show: 'row.tentup.tentdown' } },
         // The yes or no kind, its two ways.
         { say: 'Does this bend? Yes! A blanket is soft, and it bends. Is this good for a tall tower? No! The blanket is soft, and it flops over.', show: { kind: 'craft', show: 'blanket' } },
         { say: 'Does this change shape when we press it? Yes! Play dough is soft, and fingers press into it. Does this stack up tall? No! The play dough is soft, and it squishes down.', show: { kind: 'craft', show: 'dough' } },
@@ -52431,8 +52431,8 @@ const BODY3_YESNO = [
   ['Is it okay for your friend to say no thank you to a hug?', 'Yes', 'Yes. Your friend can say yes, please, or no thank you, and that is okay.', 'would mean no thank you is not okay, but it is okay.', ['body friend answer']],
   ['When a friend says stop, do you stop right away?', 'Yes', 'Yes. When a friend says stop, you stop right away.', 'would mean you keep playing, but you stop right away.', ['body stop']],
   ['Does your space bubble come with you when you walk?', 'Yes', 'Yes. Your bubble comes with you when you walk.', 'would mean your bubble does not come with you, but it does.', ['body walk']],
-  ['Do you hug a friend without asking?', 'No', 'No. Ask first, can I give you a hug?', 'would mean you hug without asking, but you ask first.', ['body ask first']],
-  ['When a friend says stop, do you keep playing?', 'No', 'No. You stop right away.', 'would mean you keep playing, but you stop right away.', ['body stop']],
+  ['Is it okay to hug a friend without asking?', 'No', 'No. Ask first, can I give you a hug?', 'would mean it is okay to hug without asking, but you ask first.', ['body ask first']],
+  ['When a friend says stop, is it okay to keep going?', 'No', 'No. You stop right away.', 'would mean you keep going, but you stop right away.', ['body stop']],
   ["On the rug, is it okay to sit in a friend's space bubble?", 'No', "No. Sit in your own space, not in a friend's bubble.", "would mean you sit in a friend's bubble, but you sit in your own space.", ['body rug']],
   ['If your friend says no thank you, do you hug anyway?', 'No', 'No. Say okay, and do not hug anyway.', 'would mean you hug anyway, but you say okay.', ['body friend answer']],
   ['Is it okay to run and bump into a friend?', 'No', 'No. Walk slowly, and look where you are going.', 'would mean it is okay to run and bump into a friend, but you walk slowly.', ['body walk']]];
@@ -52994,7 +52994,8 @@ Object.assign(GENERATORS, {
     const [said, back] = about ? pick(rng, rng() < 0.8 ? asking : kind) : pick(rng, TK_SAY_BACK);
     const reply = about ? back : rng() < 0.8 ? pick(rng, talkElsewhere(said).filter((r) => r.endsWith('?'))) : pick(rng, [...TK_OFF_TOPIC, ...talkOwnNews(said)]);
     const answer = about ? 'face:happy' : 'face:sad'; const choices = shuffle(rng, ['face:happy', 'face:sad']);
-    return { type: 'choice', story: `Your friend says, ${said} You say, ${msSaid(reply)}${reply.slice(-1)}`, prompt: 'How may your friend feel?', choices, answer,
+    // Said whether the reply is about the news (pass QZ, the keyless read), since a friend who loves slides may smile at any word of one.
+    return { type: 'choice', story: `Your friend says, ${said} You say, ${msSaid(reply)}${reply.slice(-1)} That is ${about ? '' : 'not '}about ${TK_ABOUT[said]}.`, prompt: 'How may your friend feel?', choices, answer,
       explain: about ? 'Happy. You said something about what your friend said, so your friend knows you listened.' : 'Sad. That is not about what your friend said, so your friend may think you did not listen.', visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (t) => ({ name: p3FaceName(t), why: t === 'face:sad' ? `has ${P3_FACE_SIGN.sad}, but your friend knows you listened.` : `has ${P3_FACE_SIGN.happy}, but your friend may think you did not listen.` })), alsoRight: [] };
   },
@@ -53529,9 +53530,9 @@ const VF3_YESNO = [
   // can hear (the fair-bank row reads hearing as ability): each slide row asks which voice you use there.
   ['When a baby is sleeping, do you use a whisper?', 'Yes', 'Yes. When a baby is sleeping, use a whisper, so the baby keeps sleeping.', 'would mean you do not whisper when a baby is sleeping, but you do.'],
   ['When a friend is sad, do you use a kind, soft voice?', 'Yes', 'Yes. When a friend is sad, use a kind, soft voice. You can ask, are you okay?', 'would mean a kind, soft voice does not fit a sad friend, but it does.'],
-  ['By the slide, do you use a big outside voice?', 'Yes', 'Yes. By the slide, use a big outside voice, so a friend far away can hear you.', 'would mean you do not use a big outside voice by the slide, but you do.'],
+  ['Your friend is far away, by the slide.', 'Do you use a big outside voice?', 'Yes', 'Yes. By the slide, use a big outside voice, so a friend far away can hear you.', 'would mean you do not use a big outside voice by the slide, but you do.'],
   ['In the library, do you use a big outside voice?', 'No', 'No. In the library, use a whisper, so others can read their books.', 'would mean a big outside voice fits the library, but it is too loud.'],
-  ['By the slide, do you use a whisper?', 'No', 'No. A whisper is too soft for a friend far away. By the slide, you can use a big outside voice.', 'would mean a whisper fits by the slide, but a whisper is too soft.'],
+  ['Your friend is far away, by the slide.', 'Do you use a whisper?', 'No', 'No. A whisper is too soft for a friend far away. By the slide, you can use a big outside voice.', 'would mean a whisper fits by the slide, but a whisper is too soft.'],
   ['In the classroom, is an inside voice too soft for your teacher?', 'No', 'No. In the classroom, an inside voice is not too loud and not too soft.', 'would mean an inside voice is too soft for your teacher, but it fits the classroom.'],
   ['In the classroom, do you use a big outside voice with your teacher?', 'No', 'No. In the classroom, use an inside voice with your teacher, not too loud and not too soft.', 'would mean a big outside voice fits the classroom, but it is too loud.'],
   ['Is a big outside voice too soft for a friend far away?', 'No', 'No. With a big outside voice, a friend far away can hear you.', 'would mean a friend far away cannot hear a big outside voice, but your friend can.'],
@@ -53540,8 +53541,8 @@ const VF3_YESNO = [
 // What helps a friend or a teacher understand you, beside what does not, each said on the lesson's own line.
 const VF3_CLEAR = [
   ['How do you say your words, so your friend can understand you?', 'Slowly and clearly', 'Very, very fast', 'is too fast, so your friend may not understand you.', 'Slowly and clearly. Then your friend can understand you.'],
-  ['Which one helps your friend understand you?', 'Turn toward your friend', 'Turn away from your friend', 'makes it harder for your friend to understand you.', 'Turn toward your friend. Then your friend can understand you.'],
-  ['Which one helps your teacher understand you?', 'Say your words slowly and clearly', 'Talk very fast', 'is too fast, so your teacher may not understand you.', 'Say your words slowly and clearly. Then your teacher can understand you.'],
+  ['Which one helps your friend understand you?', 'Turn toward your friend', 'Turn away from your friend', 'makes it harder for your friend to understand you.', 'Turn toward your friend. Then your friend can understand you.', 'Turning away'],
+  ['Which one helps your teacher understand you?', 'Say your words slowly and clearly', 'Talk very fast', 'makes it harder for your teacher to understand you.', 'Say your words slowly and clearly. Then your teacher can understand you.', 'Talking very fast'],
 ];
 // My voice goes up and down (pre-K 3) and My voice tells more (pre-K 4). Sentences said up high or down low, words that say nothing of
 // high or low; the things a question and its telling ask about (Is it a ball? beside It is a ball., no picture shown, since the
@@ -53642,13 +53643,13 @@ Object.assign(GENERATORS, {
   },
   // A voice to fit the place: yes or no about each voice and a big voice to call for help.
   'p3-vfit-yesno': (rng) => {
-    const [ask, answer, explain, why] = pick(rng, VF3_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const row = pick(rng, VF3_YESNO); const [story, ask, answer, explain, why] = row.length === 5 ? row : [null, ...row]; const wrong = answer === 'Yes' ? 'No' : 'Yes';
+    return { type: 'choice', story, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // A voice to fit the place: what helps a friend or a teacher understand you (PK3 II.C.1, in part).
   'p3-vfit-clear': (rng) => {
-    const [prompt, right, wrong, why, explain] = pick(rng, VF3_CLEAR);
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
+    const [prompt, right, wrong, why, explain, name = wrong] = pick(rng, VF3_CLEAR);
+    return { type: 'choice', story: null, prompt, choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name, why } }, alsoRight: [] };
   },
   // My voice goes up and down: a sentence said up high or down low, and which it was.
   'p3-tone-highlow': (rng) => {
@@ -57733,8 +57734,8 @@ const P3_FEEL_OKAY = [
   ['Is it okay to use your words when you feel mad?', 'Yes', 'Yes. When you feel mad, use your words, like, I feel mad.', 'would mean using your words is not okay, but when you feel mad, use your words.', 'Taking a slow breath with your grown-up is okay, too.'],
   ['Is it okay to hit when you feel sad?', 'No', 'No, it is not. Feeling sad is okay, but hitting is not okay, because it hurts.', 'would mean hitting is okay, but hitting is not okay, because it hurts.', 'Pushing is not okay either, because it hurts.'],
   ['Is it okay to push when someone grabs your toy?', 'No', 'No, it is not. Pushing is not okay, because it hurts. Use your words.', 'would mean pushing is okay, but pushing is not okay, because it hurts.', 'Hitting is not okay either, because it hurts.'],
-  ['Is hitting okay?', 'No', 'No. Hitting is not okay, because it hurts. When you feel mad, use your words.', 'would mean hitting is okay, but hitting hurts.', 'Pushing is not okay either, because it hurts.'],
-  ['Is pushing okay?', 'No', 'No. Pushing is not okay, because it hurts. When you feel mad, use your words.', 'would mean pushing is okay, but pushing hurts.', 'Hitting is not okay either, because it hurts.'],
+  ['Is it okay to hit a friend?', 'No', 'No. Hitting a friend is not okay, because it hurts. When you feel mad, use your words.', 'would mean hitting a friend is okay, but it hurts.', 'Pushing is not okay either, because it hurts.'],
+  ['Is it okay to push a friend down?', 'No', 'No. Pushing a friend down is not okay, because it hurts. When you feel mad, use your words.', 'would mean pushing a friend down is okay, but it hurts.', 'Hitting is not okay either, because it hurts.'],
 ];
 // Each row: the question (the big feeling and the slow breath merged into it, pass MH), the answer, the wrong choice, the
 // explanation, the face shown (or none), why the wrong choice does not fit, and one more example.
@@ -57781,7 +57782,7 @@ const P3_HELP_GROWNUP = [
   ['Who can help you and a friend when you both want one ball and a fight starts?', 'The ball', 'Get a grown-up. A grown-up can help you take turns, so you both get to play.', 'cannot stop a fight, so get a grown-up, who can help you take turns.'],
 ];
 const P3_HELP_BALL = [
-  ['What can you say when your friend tries to grab the ball from you?', 'Stop, please', 'Mine!', 'You can say, stop, please. Those kind words tell your friend that grabbing is not okay. Then get a grown-up to help you both.', 'Saying mine', 'is not a kind way to tell your friend to stop grabbing.', null],
+  ['What are kind words to say when your friend tries to grab the ball from you?', 'Stop, please', 'Mine!', 'You can say, stop, please. Those kind words tell your friend that grabbing is not okay. Then get a grown-up to help you both.', 'Saying mine', 'is not a kind way to tell your friend to stop grabbing.', null],
   ['What can you do when you and a friend both want one ball and a fight starts?', 'Get a grown-up', 'Grab the ball', 'Get a grown-up to help you both, because a grown-up can help you take turns. Grabbing is not okay.', 'Grabbing the ball', 'is not okay, and it can make the fight bigger, so get a grown-up.', 'You can also keep your hands to yourself, so nobody gets hurt.'],
   // Since pass NY (pass NX's measured reads) this explanation opens on the answer and its reason, in line 10's words, where it had
   // opened on the wrong choice ("Pushing is not okay, because it hurts.") and given no reason for getting a grown-up.
@@ -57838,7 +57839,7 @@ const P3_JOIN_YESNO = [
   ['Should you grab the blocks first when you want to play?', 'No', 'No. Grabbing your friends\' blocks is not kind, and it can make your friends sad or mad.', 'would mean you grab first, but grabbing their blocks is not kind.', 'Knocking down their tower is not kind, either.'],
   ['Is it kind to knock down your friends\' tower when they say, not now?', 'No', 'No, it is not kind. Not now is okay, and knocking down their tower can make your friends sad or mad.', 'would mean knocking it down is kind, but it can make your friends sad or mad.', 'Grabbing their blocks is not kind, either.'],
   ['Should you listen to your friend\'s idea for the tower?', 'Yes', 'Yes. Say your idea, like let\'s make it tall, and listen to your friend\'s idea too.', 'would mean you only say your idea, but you listen to your friend\'s idea too.', null],
-  ['Do your friends always say yes when you ask to play?', 'No', 'No. Sometimes friends say, not now, and that is okay.', 'would mean friends always say yes, but sometimes friends say, not now.', null],
+  ['Do your friends have to say yes when you ask to play?', 'No', 'No. Sometimes friends say, not now, and that is okay.', 'would mean friends have to say yes, but sometimes friends say, not now.', null],
 ];
 const P3_JOIN_NOT_NOW = [
   ['What can you do when your friends say, not now?', 'Play something else', 'Knock their tower down', 'Not now is okay. You can play something else, and ask again later.', 'Knocking their tower down', 'is not kind, and it can make your friends sad or mad.', 'You can find another friend to play with, too.'],
@@ -59587,7 +59588,7 @@ const oj1Key4 = (a, b) => `pots ${[oj1Name(a), oj1Name(b)].sort().join(' ')}`;
 const oj1Pours = (p) => ['water', 'sand'].includes(OJ1_PK3[p]);
 const oj1Filled = (p) => `We fill the ${p} with ${OJ1_PK3[p]} until it is full, right to the top.`;
 const oj1Emptied = (p) => (oj1Pours(p) ? `We pour all the ${OJ1_PK3[p]} out of the ${p}.` : `We take all the ${OJ1_PK3[p]} out of the ${p}.`);
-const oj1Little = (p) => (oj1Pours(p) ? `We pour some ${OJ1_PK3[p]} into the empty ${p}.` : `We put some ${OJ1_PK3[p]} into the empty ${p}.`);
+const oj1Little = (p) => (oj1Pours(p) ? `We pour some ${OJ1_PK3[p]} into the empty ${p}, but not up to the top.` : `We put some ${OJ1_PK3[p]} into the empty ${p}, but not up to the top.`);
 // Three of one container, full, empty and not full yet, in any order (pre-K 3).
 const oj1Three = (rng, p) => shuffle(rng, OJ1_LEVELS3.map((l) => `fill:${p}-${l}`));
 // Which cup is full? (pre-K 3) Three of one container; the full one, right to the top. Each reason says what the tapped one is, never the answer.
@@ -59958,6 +59959,9 @@ export const om1Nouns = (v) => [...new Set((v && Array.isArray(v.show) ? v.show 
 export const om1When = (day, now, t) => { const d = day.indexOf(t) - day.indexOf(now); return d === 0 ? 'now' : d === 1 ? 'next' : d >= 2 ? 'later' : 'done'; };
 const OM1_KID = { 3: { day: OM1_DAY3, who: 'Gustavo', he: 'he' }, 4: { day: OM1_DAY4, who: 'Valeria', he: 'she' } };
 const om1Does = (t) => OM1_MOMENTS[t].does;
+// The day told before now (pre-K 3, pass QZ, the keyless read): in another child's day the park can come before lunch, and a memory check asks weeks after
+// the lesson, so each question that rests on Gustavo's order says his order first, then what he does now.
+const om1Told = (age, now) => { const { day, who } = OM1_KID[age]; const line = `Now ${who} ${om1Does(now)}.`; return age === 3 ? `${who}'s day goes ${day.slice(0, -1).map(om1Name).join(', ')}, then ${om1Name(day[day.length - 1])}. ${line}` : line; };
 // The echo rule's keys (aboutWords): the order of two things of a day a question rests on, in either order (a round asks about each pair
 // once while it can), a thing's part of the day, or a pair of skies.
 const om1Keys = (...ts) => [`day ${[...ts].sort().join(' ')}`];
@@ -59978,7 +59982,7 @@ const om1KindKey = (kind, ...ts) => [`day ${kind} ${ts.join(' ')}`];
 const om1NextPairs = (day) => day.flatMap((x, a) => day.slice(a + 2).map((y) => [x, y])).filter(([x]) => x !== 'wake');
 function om1Next(rng, age) { const { day, who } = OM1_KID[age]; const [x, y] = pick(rng, om1NextPairs(day)); const ans = rng() < 0.5 ? x : y; const other = ans === x ? y : x;
   const i = day.indexOf(ans) - 1; const now = day[i]; const done = om1When(day, now, other) === 'done';
-  return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'What comes next?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('next', now),
+  return { type: 'choice', story: om1Told(age, now), prompt: 'What comes next?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('next', now),
     explain: `${om1Cap(om1Name(ans))}. It comes next, right after ${om1Name(now)}.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: done ? 'is done already. It came earlier, so it is not next.' : `comes later, not right after ${om1Name(now)}.` } }, alsoRight: [] }; }
 // Which comes later? (both ages) The tiles are one thing two or more after now, later, and one done already, either one first. Since pass QZ (the
@@ -59991,7 +59995,7 @@ function om1Next(rng, age) { const { day, who } = OM1_KID[age]; const [x, y] = p
 // up the child may hear waking up as the later one. Those done ones are left out (om1Wraps).
 const om1Laters = (day) => day.map((ans, at) => [ans, day.slice(0, Math.max(0, at - 1)).map((now, i) => [now, day.slice(0, i).filter((t) => !om1Wraps(ans, t))]).filter(([, done]) => done.length)]).filter(([, nows]) => nows.length);
 function om1Later(rng, age) { const { day, who } = OM1_KID[age]; const [ans, nows] = pick(rng, om1Laters(day)); const [now, done] = pick(rng, nows); const other = pick(rng, done);
-  return { type: 'choice', story: `Now ${who} ${om1Does(now)}.`, prompt: 'Which comes later?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('later', now, ans),
+  return { type: 'choice', story: om1Told(age, now), prompt: 'Which comes later?', choices: shuffle(rng, [`day:${ans}`, `day:${other}`]), answer: `day:${ans}`, aboutWords: om1KindKey('later', now, ans),
     explain: `${om1Cap(om1Name(ans))}. It comes later, some time from now.`, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: { [`day:${other}`]: { name: om1Cap(om1Name(other)), why: 'is done already. It came earlier, not later.' } }, alsoRight: [] }; }
 // Is bedtime now, next or later? (pre-K 3) Now is told and drawn, and the words are offered in the order of a day. Now and the word are
@@ -60017,7 +60021,7 @@ function om1When3(rng) { const day = OM1_DAY3; let x = rng() * OM1_WHEN3_CELLS.r
   const answer = om1Cap(want);
   const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
   const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: want === 'now' ? `would mean some time from now, but now Gustavo ${om1Does(now)}.` : `would mean some time from now, but ${T} comes right after ${om1Name(now)}.` };
-  return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
+  return { type: 'choice', story: om1Told(3, now), prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
     explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
     whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] }; }
 // Does the park come next? Does bedtime come later? (pre-K 3) Now is told and drawn. Every question the day
@@ -60051,7 +60055,7 @@ function om1YesNo3(rng) { const day = OM1_DAY3; const ks = OM1_YESNO3_ROWS.map((
   const truth = is === 'next' ? `${om1Cap(T)} comes next, right after ${om1Name(now)}.` : is === 'later' ? (form === 'next' ? `${om1Cap(T)} comes later, not next.` : `${om1Cap(T)} comes later, some time from now.`) : `${om1Cap(T)} is done already. It came earlier.`;
   const seen = is === 'next' ? `it comes right after ${om1Name(now)}` : is === 'later' ? (form === 'next' ? 'it comes later' : 'it comes some time from now') : 'it is done already';
   const why = yes ? `would mean ${T} does not come ${form}, but ${seen}.` : `would mean ${T} comes ${form}, but ${seen}.`;
-  return { type: 'choice', story: `Now Gustavo ${om1Does(now)}.`, prompt: `Does ${T} come ${form}?`, choices: yesNo(rng), answer, aboutWords: om1KindKey('yesno', now), explain: `${answer}. ${truth}`,
+  return { type: 'choice', story: om1Told(3, now), prompt: `Does ${T} come ${form}?`, choices: yesNo(rng), answer, aboutWords: om1KindKey('yesno', now), explain: `${answer}. ${truth}`,
     visual: { kind: 'day', show: [now] }, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
 // Gustavo eats lunch now, and next he plays at the park. What does Gustavo do next? (pre-K 3) Two things told, now and next or now and
 // later, and the child picks the one the question's word names; the tiles are the two told, either one first, now asked half the time.
@@ -61257,7 +61261,8 @@ function om6YesNo3(rng) { const r = om6Weighed(rng, OM6_YN3); const answer = r.y
     return { type: 'choice', story: null, prompt: `Is this the ${r.named}time sky?`, choices: yesNo(rng), answer, aboutWords: [`om6 yesno sky ${r.drawn}`],
       explain: `${answer}. ${om6Cap(is)}.`, visual: { kind: 'sky', show: pic }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: r.yes ? `would mean it is not the ${r.named}time sky, but ${how}.` : `would mean it is the ${r.named}time sky, but ${how}.` } }, alsoRight: [] }; }
-  return { type: 'choice', story: null, prompt: r.prompt, choices: yesNo(rng), answer, aboutWords: [`om6 yesno see ${/sun/.test(r.prompt) ? 'sun' : 'stars'}`],
+  // The other stars than the sun, which the setup says is a star (pass QZ, the keyless read: other than which?).
+  return { type: 'choice', story: /other stars/.test(r.prompt) ? 'The sun is a star.' : null, prompt: r.prompt, choices: yesNo(rng), answer, aboutWords: [`om6 yesno see ${/sun/.test(r.prompt) ? 'sun' : 'stars'}`],
     explain: `${answer}. ${om6Cap(r.rule)}.`, visual: null, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why: r.why } }, alsoRight: [] }; }
 // Listen. The sky is dark (or bright), and Uma sees ... Which picture shows what Uma sees? Three skies of four sorts (the day sky, the day
@@ -61821,7 +61826,7 @@ export const ON2_CHANGES = [
   { from: 'rainy', to: 'windy', then: 'the rain stopped, and the wind blew the clouds away' },
   { from: 'windy', to: 'sunny', then: 'the wind stopped, and the sun came out' },
   { from: 'windy', to: 'rainy', then: 'the wind stopped, and rain began to fall' },
-  { from: 'sunny', to: 'windy', then: 'the wind came and blew the leaves' },
+  { from: 'sunny', to: 'windy', then: 'clouds hid the sun, and the wind blew the leaves' },
 ];
 export const on2ChangeStory = (r) => `Listen. This morning, ${ON2_WAS[r.from]}. Then ${r.then}.`;
 function on2Change(rng) { const r = pick(rng, ON2_CHANGES); const now = rng() < 0.5;
@@ -62504,11 +62509,12 @@ function oo2Answer3(rng) { const kind = pick(rng, Object.keys(OO2_TILES)); const
   return { type: 'choice', story: `Listen. ${r.q}`, prompt: 'Which picture answers the question?', choices: shuffle(rng, Object.values(of).map((n) => `icon:${n}`)), answer, sideBySide: true, aboutWords: [`oo2 answer ${r.q}`],
     explain: `${OO2_TILES[r.w][of[r.w]]}. The word ${r.w} asks about ${OO2_WORDS3[r.w].is}.`, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(Object.keys(of).filter((w) => w !== r.w).map((w) => [`icon:${of[w]}`, { name: OO2_TILES[w][of[w]], why: `is ${OO2_WORDS3[w].is}, and the word ${r.w} asks about ${OO2_WORDS3[r.w].is}.` }])), alsoRight: [] }; }
-// Sefa wonders about the snail. She wants to know about a place. Which question can she ask? The thing's two questions, both heard.
+// Sefa wonders about the snail. She wonders which place. Which question can she ask? The thing's two questions, both heard. Since pass QZ (the keyless
+// read) she wonders which thing, where she had wanted to know about a thing: who is the box for asks about a thing too, the box.
 function oo2Say3(rng) { const r = pick(rng, OO2_ROWS3); const other = OO2_ROWS3.find((x) => x.t === r.t && x.w !== r.w); const is = OO2_WORDS3[r.w].is;
-  return { type: 'choice', story: `Sefa wonders about the ${r.t}. She wants to know about ${is}.`, prompt: 'Which question can she ask?', choices: shuffle(rng, [r.q, other.q]), answer: r.q, heardChoices: true, aboutWords: [`oo2 say ${r.t}`], ...oo2Across(OO2_B3, 'say', [oo2Fact(r)]),
+  return { type: 'choice', story: `Sefa wonders about the ${r.t}. She wonders which ${is.replace(/^an? /, '')}.`, prompt: 'Which question can she ask?', choices: shuffle(rng, [r.q, other.q]), answer: r.q, heardChoices: true, aboutWords: [`oo2 say ${r.t}`], ...oo2Across(OO2_B3, 'say', [oo2Fact(r)]),
     explain: `${r.q} The word ${r.w} asks about ${is}.`, visual: OO2_ASKS[r.t].pic, explainVisual: null,
-    whyNot: { [other.q]: { name: `Saying, ${oo2Low(other.q)}`, why: `asks about ${OO2_WORDS3[other.w].is}, and Sefa wants to know about ${is}.` } }, alsoRight: [] }; }
+    whyNot: { [other.q]: { name: `Saying, ${oo2Low(other.q)}`, why: `asks about ${OO2_WORDS3[other.w].is}, and Sefa wonders which ${is.replace(/^an? /, '')}.` } }, alsoRight: [] }; }
 // Yes or no, three questions a third of the time each, over a thing's picture and a sentence heard. Is this asking? Is this telling? A
 // question or a telling sentence, half the time each. Does this ask about a person (a place, a thing)? It was half of the bank until
 // round one's fixes, the hardest thing the lesson asks a three-year-old, a sentence about a sentence. Each of the twelve questions with its own and with one of
@@ -62729,7 +62735,7 @@ export const oo3Nouns = (v) => { const s = v && typeof v.show === 'string' ? oo3
 // The banks. Every reason after a wrong tap says what the tapped one shows or means, in the lesson's own words. Each try's words, once:
 // what is done, what is wondered, what happens and why (a sentence, and the same thing said after "but").
 export const OO3_DO = {
-  ball: 'Eitan puts the ball at the top of the ramp and lets go.', block: 'Eitan puts the block at the top of the ramp and lets go.',
+  ball: 'Eitan puts the ball at the top of the ramp and lets go.', block: 'Eitan puts the block on its flat side at the top of a little ramp, and lets go.',
   warm: 'Eitan and his mom put the ice in a warm room, and they wait.', cold: 'Eitan and his mom put the ice in the freezer, and they wait.',
   towel: 'Eitan puts a paper towel on the water.', lid: 'Eitan puts a plastic lid on the water.',
 };
@@ -62739,13 +62745,13 @@ const OO3_SEES = { ball: 'the ball on the ramp', block: 'the block on the ramp',
 const OO3_WHY = {
   ball: ['The ball is round, so it rolls down to the bottom.', 'it is round, so it rolls down'], block: ['The block has flat sides, so on this little ramp, it stays at the top.', 'flat sides do not roll'],
   warm: ['The ice melts in the warm room, and now it is water.', 'ice melts in a warm room'], cold: ['The freezer is very cold, so it is still ice.', 'ice does not melt in the cold freezer'],
-  towel: ['The paper towel soaks up the water, so the water is gone.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a lid does not soak up water'],
+  towel: ['The paper towel soaks up the water, so the water is gone from the tray.', 'a paper towel soaks up water'], lid: ['A plastic lid does not soak up water, so the water is still there.', 'a lid does not soak up water'],
 };
 // The yes or no questions of each kind of try: asked about the change and about no change, with what each would mean, said and denied.
 const OO3_YN = {
   ramp: { new: ['Does it roll down?', (T) => `the ${T} rolls down`, (T) => `the ${T} does not roll down`], same: ['Does it stay at the top?', (T) => `the ${T} stays at the top`, (T) => `the ${T} does not stay at the top`] },
   ice: { new: ['Does the ice melt?', () => 'the ice melts', () => 'the ice does not melt'], same: ['Is it still ice?', () => 'it is still ice', () => 'it is not still ice'] },
-  water: { new: ['Does it soak up the water?', () => 'it soaks up the water', () => 'it does not soak up the water'], same: ['Is the water still there?', () => 'the water is still there', () => 'the water is gone'] },
+  water: { new: ['Does it soak up the water?', () => 'it soaks up the water', () => 'it does not soak up the water'], same: ['Is there still water in the tray?', () => 'there is still water in the tray', () => 'there is no water in the tray'] },
 };
 const oo3TrySet = (t) => [`try ${t}`, `try ${OO3_TRIES[t].pair}`];
 // Which picture shows what happened? The try is heard, its hand is shown above, and the two tiles are nothing changed and the change;
@@ -62995,8 +63001,10 @@ const oo9Ask = (rng, { story = null, prompt, choices, answer, key, across = {}, 
 const oo9Is = (t) => (OO9_THINGS[t].many ? 'are' : 'is');
 // Which picture shows a problem? Which picture shows the problem fixed? The same thing not working and working, each asked half the time.
 // Keyed by the problem.
+// What Wanda wants, said first of the ball and the blanket (pass QZ, the keyless read): a blanket on the floor is no problem to a child who wants a picnic.
+const OO9_WANTS = { ball: 'Wanda wants to play with her ball.', blanket: 'Wanda wants the blanket up on the chairs for a tent.' };
 function oo9Which(rng) { const t = pick(rng, OO9_PROBLEM); const P = OO9_PROBLEMS[t]; const ask = rng() < 0.5; const a = oo9T(`${t}.trouble`); const b = oo9T(`${t}.fixed`);
-  return oo9Ask(rng, { prompt: ask ? 'Which picture shows a problem?' : 'Which picture shows the problem fixed?', choices: [a, b], answer: ask ? a : b, key: `oo9 problem ${t}`, across: acrossBanks('problem', ['yesno'], [`see ${t}`]),
+  return oo9Ask(rng, { story: OO9_WANTS[t] || null, prompt: ask ? 'Which picture shows a problem?' : 'Which picture shows the problem fixed?', choices: [a, b], answer: ask ? a : b, key: `oo9 problem ${t}`, across: acrossBanks('problem', ['yesno'], [`see ${t}`]),
     explain: ask ? `${P.trouble[1]} That is a problem.` : `${P.fixed[1]} The problem is fixed.`,
     whyNot: ask ? { [b]: { name: oo9Cap(P.fixed[0]), why: 'is not a problem now, because it is fixed.' } } : { [a]: { name: oo9Cap(P.trouble[0]), why: 'is the problem, and it is not fixed.' } } }); }
 // Which one could fix it? The problem is said and shown, and three things are offered, one that has what the problem needs and two that do
@@ -64464,7 +64472,7 @@ function oo5YesNo3(rng) { const k = Math.floor(rng() * 3); const yn = (o) => oo5
       why: yes ? `would mean the ${who} has ${ask}, but the ${ask} bowl is empty.` : `would mean the ${who} has no ${ask}, but the ${ask} bowl is full.` }); }
   const live = `${pick(rng, OO5_PETS)}.awake`; const toy = pick(rng, OO5_TOYS); const need = rng() < 0.5; const show = rng() < 0.5 ? live : toy; const alive = show === live; const yes = need === alive; const name = oo5Name(show.split('.')[0]).slice(4);
   return yn({ prompt: need ? 'Does this need food or water?' : 'Is this a toy to play with?', show, yes, key: `oo5 yesno ${need ? 'this' : 'toy'} ${show}`, set: [live, toy], explain: oo5Yes(yes, alive ? oo5LiveSay(show) : `A ${name} is a toy, so it does not eat or drink.`),
-    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs both.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? 'would mean this is no toy to play with, but it does not eat or drink.' : `would mean this is a toy to play with, but a ${name} needs food and water.` }); }
+    why: need ? (yes ? `would mean it needs no food and no water, but a ${name} needs both.` : `would mean it needs food or water, but a ${name} is a toy.`) : yes ? `would mean this is no toy to play with, but a ${name} is a toy.` : `would mean this is a toy to play with, but a ${name} needs food and water.` }); }
 // Listen. The dog eats all its food. Which picture shows the food bowl now? (pre-K 3) What care does, and what comes round again: a bowl
 // filled or emptied, a plant watered or not, the picture after what is heard beside the one before it. Every story has its way back, so each
 // picture is right as often as it is shown. Keyed by who, what and which way.
@@ -65179,19 +65187,21 @@ const OO7_ACT_WHY = { can: 'is for trash, and there is no trash here.', off: 'is
 function oo7Next(rng) { const set = shuffle(rng, pick(rng, OO7_ACT_SETS)); const [act, ...foils] = set; const r = pick(rng, OO7_NEXT.filter((x) => x.act === act && !set.includes(x.not) && !(act === 'off' && set.includes('wash') && !/washing/.test(x.story))));
   return oo7Ask(rng, { story: `Listen. ${r.story}`, prompt: 'What do they do next?', show: r.show, answer: oo7T(`act.${act}`), key: `oo7 next ${r.story}`, across: acrossBanks('next', ['yesno'], [`shows ${r.show}`]), explain: r.say,
     wrong: foils.map((a) => [oo7T(`act.${a}`), oo7Cap(oo7Name(`act.${a}`)), a === 'can' && r.show === 'grass.clean' ? 'is done already, and the trash is in the trash can.' : a === 'wash' && act === 'can' ? 'comes after, when the trash is in the trash can.' : OO7_ACT_WHY[a]]) }); }
-// Yes or no (pre-K 3), each kind two questions over two pictures: is this caring, or does this need our help; are the flowers (is the nest)
-// where they belong, or did someone pick (take) one; is this okay to pick up with a grown-up, or too sharp to touch; and is the water
+// Yes or no (pre-K 3), each kind two questions over two pictures: is this caring, or is this still waiting for help; are all the flowers (is the nest)
+// where they belong, or did someone pick (take) one; is this safe for your hands to pick up with a grown-up, or too sharp to touch; and is the water
 // running or off, the grass clean or with trash on it.
+// Since pass QZ (the keyless read): flowers being watered do need us, so that question asks who is still waiting; a sharp can is for a grown-up's hands, so that
+// one asks of yours; and one picked flower leaves the rest where they belong, so it asks of all of them.
 // The trash the wind blows onto the grass, said with its own small word.
 const OO7_TRASH = { paper: 'paper', cup: 'a paper cup' };
 const OO7_YN3 = [
-  ...OO7_CARING.flatMap((r) => r.need.map((need) => ({ w: 2 / OO7_CARING.length / r.need.length, a: 'Is this caring for the outdoors?', b: 'Does this need our help?', yes: r.act, no: need, sayYes: r.good, sayNo: OO7_NEED[need][0],
-    whyA: ['would mean nobody is caring here, but someone is helping.', `would mean someone is caring here, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`], whyB: [`would mean this needs no help, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`, 'would mean this needs our help, but someone is helping already.'] }))),
-  { a: 'Are the flowers where they belong?', b: 'Did someone pick a flower?', yes: 'flower.grow', no: 'flower.picked', sayYes: 'The flowers grow in the garden, and nobody picked them.', sayNo: 'Someone picked a flower, and now it is on the ground.',
-    whyA: ['would mean someone picked the flowers, but they grow in the garden.', 'would mean nobody picked the flowers, but one is on the ground.'], whyB: ['would mean nobody picked a flower, but one is on the ground.', 'would mean someone picked a flower, but they grow in the garden.'] },
+  ...OO7_CARING.flatMap((r) => r.need.map((need) => ({ w: 2 / OO7_CARING.length / r.need.length, a: 'Is this caring for the outdoors?', b: 'Is this still waiting for help?', yes: r.act, no: need, sayYes: r.good, sayNo: OO7_NEED[need][0],
+    whyA: ['would mean nobody is caring here, but someone is helping.', `would mean someone is caring here, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`], whyB: [`would mean this is not waiting for help, but ${OO7_NEED[need][2] || 'nobody is helping yet'}.`, 'would mean this is waiting for help, but someone is helping already.'] }))),
+  { a: 'Are all the flowers where they belong?', b: 'Did someone pick a flower?', yes: 'flower.grow', no: 'flower.picked', sayYes: 'The flowers grow in the garden, and nobody picked them.', sayNo: 'Someone picked a flower, and now it is on the ground.',
+    whyA: ['would mean someone picked the flowers, but they grow in the garden.', 'would mean all of them are in the garden, but one is on the ground.'], whyB: ['would mean nobody picked a flower, but one is on the ground.', 'would mean someone picked a flower, but they grow in the garden.'] },
   { a: 'Is the nest where it belongs?', b: 'Did someone take the nest?', yes: 'nest.tree', no: 'nest.hand', sayYes: 'The nest is in the tree, where a bird needs it.', sayNo: 'A hand takes the nest away, and a bird needs it in the tree.',
     whyA: ['would mean someone took the nest, but it is in the tree.', 'would mean the nest is in the tree, but a hand takes it away.'], whyB: ['would mean nobody took the nest, but a hand takes it away.', 'would mean someone took the nest, but it is in the tree.'] },
-  ...[['paper', 'glass', 'Paper is', 'Broken glass is'], ['cup', 'tin', 'A paper cup is', 'This tin can is']].map(([yes, no, Y, N]) => ({ a: 'Is this okay to pick up with a grown-up?', b: 'Is this too sharp to touch?', yes, no, sayYes: `${Y} not sharp, so we pick it up with a grown-up.`, sayNo: `${N} sharp, so we never touch it, and we tell a grown-up.`,
+  ...[['paper', 'glass', 'Paper is', 'Broken glass is'], ['cup', 'tin', 'A paper cup is', 'This tin can is']].map(([yes, no, Y, N]) => ({ a: 'Is this safe for your hands to pick up with a grown-up?', b: 'Is this too sharp to touch?', yes, no, sayYes: `${Y} not sharp, so we pick it up with a grown-up.`, sayNo: `${N} sharp, so we never touch it, and we tell a grown-up.`,
     whyA: [`would mean we never pick it up, but ${Y.toLowerCase()} not sharp.`, `would mean we pick it up, but ${N.toLowerCase()} too sharp.`], whyB: [`would mean it is not sharp, but ${N.toLowerCase()} too sharp to touch.`, `would mean it is too sharp, but ${Y.toLowerCase()} not sharp.`] })),
   { a: 'Is the water off?', b: 'Is the water running?', yes: 'tap.off', no: 'tap.on', sayYes: 'The water is off, and no water comes out.', sayNo: 'The water is running, so water comes out.', whyA: ['would mean the water is running, but no water comes out.', 'would mean the water is off, but it is running.'], whyB: ['would mean the water is off, but it is running.', 'would mean the water is running, but no water comes out.'] },
   ...['paper', 'cup'].map((t) => ({ w: 0.5, a: 'Is the grass clean?', b: 'Is there trash on the grass?', yes: 'grass.clean', no: `grass.${t}`, sayYes: 'The grass is clean, with no trash on it.', sayNo: `There is ${OO7_TRASH[t]} on the grass.`,
@@ -70272,26 +70282,28 @@ const OO8_UNSEEN = { block: 'is hard, and we see no blocks in it.', box: 'is sti
 function oo8Made(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
   return oo8Ask(rng, { prompt: `What is the ${t} made of?`, show: t, answer: m, key: `oo8 thing ${t}`, across: acrossBanks('made', ['yesno'], [`thing ${t}`]), explain: OO8_MADE_SAY[t], wrong: Object.keys(S).filter((x) => x !== m).map((x) => [x, OO8_UNSEEN[x]]) }); }
 // Which one bends? Which one is good for a tall tower? Which one changes shape when we press it? Which one stacks up tall? (pre-K 3) Two things to build with, asked
-// either way round, so each of a pair is right half the time. Cardboard bends a little, so a box is never asked about bending. Keyed by the
+// either way round, so each of a pair is right half the time. Cardboard bends a little, and it dents, so a box is never asked about bending or,
+// since pass QZ (the keyless read), about changing shape when we press it: beside a box the question is what we can press into a snail. Keyed by the
 // two, since a card tells about both.
-const OO8_CAN = { bend: 'Which one bends?', tall: 'Which one is good for a tall tower?', stack: 'Which one stacks up tall?', press: 'Which one changes shape when we press it?' };
+const OO8_CAN = { bend: 'Which one bends?', tall: 'Which one is good for a tall tower?', stack: 'Which one stacks up tall?', press: 'Which one changes shape when we press it?', snail: 'Which one can we press into a snail?' };
 // Each pair has a look of its own (its fourth word), so its two questions are two of their own and a round never leaves one of them out.
 export const OO8_PAIRS3 = [['block', 'paper', 'bend', 'b'], ['block', 'blanket', 'bend', 'c'], ['block', 'dough', 'press', ''], ['box', 'dough', 'press', 'b']];
 const OO8_CAN_SAY = { 'paper bend': 'Paper is thin, and it bends.', 'blanket bend': 'A blanket is soft, and it bends.', 'dough press': 'Play dough is soft, and it changes shape when we press it.', 'block tall': 'A block is hard, and blocks stack up tall.', 'box tall': 'A box is stiff, and boxes stack up tall.' };
 const OO8_CANNOT = { 'block bend': 'is hard, and it does not bend', 'block press': 'is hard, and it keeps its shape', 'box press': 'is stiff, and it keeps its shape', 'paper tall': 'is thin, and it bends over', 'blanket tall': 'is soft, and it flops over', 'dough tall': 'is soft, and it squishes down' };
 function oo8Can(rng) { const [stiff, soft, how, look] = pick(rng, OO8_PAIRS3); const tall = rng() < 0.5; const ask = tall ? 'tall' : how; const a = tall ? stiff : soft; const b = tall ? soft : stiff;
-  return oo8Ask(rng, { prompt: OO8_CAN[tall && how === 'press' ? 'stack' : ask], answer: `${a}${look}`, key: `oo8 can ${stiff} ${soft}`, across: acrossBanks('can', ['yesno'], [`${a} ${ask}`, `${b} ${ask}`]), explain: `${oo8The(a)}. ${OO8_CAN_SAY[`${a} ${ask}`]}`, wrong: [[`${b}${look}`, `${OO8_CANNOT[`${b} ${ask}`]}.`]] }); }
+  return oo8Ask(rng, { prompt: OO8_CAN[tall && how === 'press' ? 'stack' : ask === 'press' && stiff === 'box' ? 'snail' : ask], answer: `${a}${look}`, key: `oo8 can ${stiff} ${soft}`, across: acrossBanks('can', ['yesno'], [`${a} ${ask}`, `${b} ${ask}`]), explain: `${oo8The(a)}. ${OO8_CAN_SAY[`${a} ${ask}`]}`, wrong: [[`${b}${look}`, `${OO8_CANNOT[`${b} ${ask}`]}.`]] }); }
 // Bronwyn wants to make a tent over two chairs. Which one does she need? (pre-K 3) What she wants names what the material must be like or do,
 // never the material, and enough of it that no tile beside the right one is like that too (a blanket folds and bends as paper does, so the fan
 // and the crown are thin; play dough is soft, so the bed is big and soft). Keyed by the thing.
-export const OO8_WANTS = { tower: 'a tall tower', wall: 'a long, hard wall', house: 'a stiff little house to sit in', train: 'a long train that keeps its shape', fan: 'a thin fan that folds', crown: 'a thin crown that bends around her head', snail: 'a snail she can press and roll', bowl: 'a bowl she can press into shape', tent: 'a tent over two chairs', bed: 'a big, soft bed for her teddy bear' };
-const OO8_NEED_SAY = { tower: 'Blocks are hard, and they stack up tall.', wall: 'Blocks are hard, and they stack up in a wall.', house: 'A box is stiff and big, so it makes a house to sit in.', train: 'A box keeps its shape, and boxes in a row make a long train.', fan: 'Paper is thin, so it folds into a fan.', crown: 'Paper is thin, and it bends, so it makes a crown.', snail: 'Play dough changes shape, so it makes a snail.', bowl: 'Play dough changes shape, so it makes a bowl.',
+export const OO8_WANTS = { tower: 'a tall tower', wall: 'a long, hard wall', house: 'a stiff little house to sit in', train: 'a long train her teddy bear can ride in', fan: 'a thin fan that folds', crown: 'a thin crown that bends around her head', snail: 'a snail she can press and roll', bowl: 'a bowl she can press into shape', tent: 'a tent over two chairs', bed: 'a big, soft bed for her teddy bear' };
+const OO8_NEED_SAY = { tower: 'Blocks are hard, and they stack up tall.', wall: 'Blocks are hard, and they stack up in a wall.', house: 'A box is stiff and big, so it makes a house to sit in.', train: 'A box is stiff and big, and boxes in a row make a long train.', fan: 'Paper is thin, so it folds into a fan.', crown: 'Paper is thin, and it bends, so it makes a crown.', snail: 'Play dough changes shape, so it makes a snail.', bowl: 'Play dough changes shape, so it makes a bowl.',
   tent: 'A blanket bends, so it goes over two chairs.', bed: 'A blanket is big and soft, so it makes a good bed.' };
 // What is wrong with the other two for what she wants: said of the thing tapped, by what the wanted one has to do.
 const OO8_NOT_FOR = { box: { blanket: 'is soft, and it flops over', dough: 'is soft, and it squishes down', paper: 'is thin, and it bends over' }, paper: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', blanket: 'is big, and it flops over', dough: 'is soft, and it squishes down' },
   dough: { block: 'is hard, and it keeps its shape', box: 'is stiff, and it keeps its shape', paper: 'is thin, and we fold it', blanket: 'is big, and it flops over' }, tent: { block: 'is hard, and it does not bend', box: 'is stiff, and it keeps its shape', paper: 'is too small to go over two chairs', dough: 'is too small to go over two chairs' },
   bed: { block: 'is hard, not soft', paper: 'is thin, and it is not cozy', dough: 'is sticky, and it squishes down' } };
-const oo8NotFor = (x, m, t) => `${(m === 'blanket' ? OO8_NOT_FOR[t] : OO8_NOT_FOR[m === 'block' ? 'box' : m])[x]}.`;
+// Play dough lies down in a train as well as a box does, so what is wrong with it there is that a teddy bear cannot ride in it (pass QZ, the keyless read).
+const oo8NotFor = (x, m, t) => t === 'train' && x === 'dough' ? 'is soft and small, so a teddy bear cannot ride in it.' : `${(m === 'blanket' ? OO8_NOT_FOR[t] : OO8_NOT_FOR[m === 'block' ? 'box' : m])[x]}.`;
 function oo8Need(rng) { const S = pick(rng, OO8_SETS3); const m = pick(rng, Object.keys(S)); const t = pick(rng, S[m]);
   return oo8Ask(rng, { story: `Bronwyn wants to make ${OO8_WANTS[t]}.`, prompt: 'Which one does she need?', answer: `${m}c`, key: `oo8 thing ${t}`, across: acrossBanks('need', ['yesno'], [`thing ${t}`]), explain: `${oo8The(m)}. ${OO8_NEED_SAY[t]}`, wrong: Object.keys(S).filter((x) => x !== m).map((x) => [`${x}c`, oo8NotFor(x, m, t)]) }); }
 // Listen. Bronwyn makes a tall tower out of paper. Which picture shows the tower now? (pre-K 3, round one's fixes, fixer FB2) What happens to
@@ -70312,20 +70324,24 @@ const OO8_LIKE = { block: 'blocks are hard', box: 'boxes are stiff', paper: 'pap
 const OO8_ENDED = { tallup: 'is standing up', tallbent: 'bent over', tallsquish: 'squished down', stands: 'is standing up', bent: 'bent over', tentup: 'is over two chairs', tentdown: 'fell down' };
 const OO8_NOW_END = { tallup: 'the tower stands up tall', tallbent: 'the tower bent over', tallsquish: 'the tower squished down', stands: 'the wall stands up', bent: 'the wall bent over', tentup: 'the tent stays up', tentdown: 'the tent fell down' };
 const OO8_NOW_TELLS = { block: ['block tall'], box: ['box tall'], paper: ['paper tall', 'paper bend'], dough: ['dough tall'], blanket: ['blanket tall', 'blanket bend'] };
+// How each is put up (pass QZ, the keyless read): every story lets go at its end, since "makes a tall tower out of play dough" says a tower stands, and a
+// folded paper tent does stand. So the story never says how it ends, and what the thing is like still has to be known.
+const oo8Builds = (t, m) => (t === 'tent' ? (m === 'paper' ? 'puts one little sheet of paper over two chairs for a tent' : 'puts a blanket over two chairs for a tent')
+  : m === 'paper' || m === 'blanket' ? `stands ${m === 'paper' ? 'a sheet of paper' : 'a blanket'} up for ${t === 'tower' ? 'a tall tower' : 'a wall'}` : t === 'tower' ? `stacks ${m === 'dough' ? 'soft play dough' : OO8_OF[m]} up for a tall, tall tower` : `stacks ${OO8_OF[m]} up for a wall`);
 function oo8Now(rng) { const r = pick(rng, OO8_NOW); const [end, other] = shuffle(rng, Object.keys(r.ends)); const m = pick(rng, r.ends[end]); const like = OO8_LIKE[`${m} ${r.t}`] || OO8_LIKE[m];
-  return oo8Ask(rng, { story: m === 'paper' && r.t !== 'tent' ? `Listen. Bronwyn stands a sheet of paper up for ${r.what}, and she lets go.` : `Listen. Bronwyn makes ${r.what} out of ${OO8_OF[m]}.`, prompt: `Which picture shows the ${r.t} now?`, answer: end, key: `oo8 now ${m}`, across: acrossBanks('now', ['yesno'], r.t === 'tent' ? ['thing tent'] : OO8_NOW_TELLS[m]), explain: `${oo8Cap(like)}, so ${OO8_NOW_END[end]}.`,
+  return oo8Ask(rng, { story: `Listen. Bronwyn ${oo8Builds(r.t, m)}, and she lets go.`, prompt: `Which picture shows the ${r.t} now?`, answer: end, key: `oo8 now ${m}`, across: acrossBanks('now', ['yesno'], r.t === 'tent' ? ['thing tent'] : OO8_NOW_TELLS[m]), explain: `${oo8Cap(like)}, so ${OO8_NOW_END[end]}.`,
     wrong: [[other, `${OO8_ENDED[other]}, but it is made of ${OO8_OF[m]}, and ${like.replace(/ to go over two chairs$/, '')}.`, `This ${r.t}`]] }); }
 // Yes or no (pre-K 3), two kinds. What one can do, three times in four, since a child who only sees what a tower is made of knows the other: two things to build with, either one drawn, asked about a tall tower or
 // about bending or pressing. What a thing is made of: two things built of two materials, either one drawn, either material asked. So every
 // picture and every question is Yes half the time, and a set steps aside whole when another bank has told of either (acrossBanks, above).
-const OO8_YN_CAN = { bend: 'Does this bend?', tall: 'Is this good for a tall tower?', stack: 'Does this stack up tall?', press: 'Does this change shape when we press it?' };
-const OO8_WOULD = { 'bend y': 'bends', 'bend n': 'does not bend', 'tall y': 'is good for a tall tower', 'tall n': 'is not good for a tall tower', 'stack y': 'stacks up tall', 'stack n': 'does not stack up tall', 'press y': 'changes shape', 'press n': 'does not change shape' };
+const OO8_YN_CAN = { bend: 'Does this bend?', tall: 'Is this good for a tall tower?', stack: 'Does this stack up tall?', press: 'Does this change shape when we press it?', snail: 'Can we press this into a snail?' };
+const OO8_WOULD = { 'bend y': 'bends', 'bend n': 'does not bend', 'tall y': 'is good for a tall tower', 'tall n': 'is not good for a tall tower', 'stack y': 'stacks up tall', 'stack n': 'does not stack up tall', 'press y': 'changes shape', 'press n': 'does not change shape', 'snail y': 'presses into a snail', 'snail n': 'does not press into a snail' };
 const OO8_THIS_ONE = { block: 'a block', box: 'a box', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
 const OO8_YN_BUT = { 'paper bend': 'paper is thin, and it bends', 'blanket bend': 'a blanket is soft, and it bends', 'dough press': 'play dough is soft, and fingers press into it', 'block tall': 'blocks stack up tall', 'box tall': 'boxes stack up tall', 'blanket tall': 'a blanket flops over' };   // the last is a No's, said short
 const OO8_SEEN = { block: 'its blocks', box: 'its stiff cardboard', paper: 'its thin paper', dough: 'its soft play dough', blanket: 'its soft blanket' };
 export const OO8_MADE_PAIRS = [['tower', 'fan'], ['tower', 'tent'], ['tower', 'snail'], ['wall', 'crown'], ['wall', 'bed'], ['house', 'bowl'], ['house', 'crown'], ['train', 'tent'], ['train', 'snail'], ['fan', 'bed'], ['bowl', 'tent'], ['fan', 'snail'], ['crown', 'bowl'], ['bed', 'train']];
 function oo8YesNo3(rng) { const OTHERS = ['made', 'can', 'need', 'now'];
-  if (rng() < 0.75) { const [stiff, soft, how] = pick(rng, OO8_PAIRS3); const t = rng() < 0.5 ? stiff : soft; const ask = rng() < 0.5 ? 'tall' : how; const yes = (t === stiff) === (ask === 'tall'); const k = `${t} ${ask}`; const as = ask === 'tall' && how === 'press' ? 'stack' : ask;
+  if (rng() < 0.75) { const [stiff, soft, how] = pick(rng, OO8_PAIRS3); const t = rng() < 0.5 ? stiff : soft; const ask = rng() < 0.5 ? 'tall' : how; const yes = (t === stiff) === (ask === 'tall'); const k = `${t} ${ask}`; const as = ask === 'tall' && how === 'press' ? 'stack' : ask === 'press' && stiff === 'box' ? 'snail' : ask;
     return oo8Ask(rng, { prompt: OO8_YN_CAN[as], show: t, yes, key: `oo8 yesno ${k}`, across: acrossBanks('yesno', OTHERS, [k], [stiff, soft].flatMap((x) => [`${x} tall`, `${x} ${how}`])), explain: yes ? `Yes. ${OO8_CAN_SAY[k]}` : `No. ${oo8The(t)} ${OO8_CANNOT[k]}.`,
       why: `would mean this ${OO8_WOULD[`${as} ${yes ? 'n' : 'y'}`]}, but ${OO8_YN_BUT[k] || `${OO8_THIS_ONE[t]} ${OO8_CANNOT[k]}`}.` }); }
   const pr = pick(rng, OO8_MADE_PAIRS); const t = pick(rng, pr); const own = oo8From(t); const ask = oo8From(pick(rng, pr)); const yes = own === ask; const of = oo8Of1(ask, pr.includes('house') ? 'house' : t);
@@ -73629,7 +73645,7 @@ Object.assign(GENERATORS, {
       one: ['Which hand moves just one number in one hour?', S, { [L]: 'goes all the way around in one hour.', [B]: 'do not. One of them goes all the way around.' }, 'In one hour the short hand moves from one number to the next.'], top: [top, L, { [S]: `is at the ${h} now.`, [B]: `are not. One of them is at the ${h}.` }, "The long hand is at the 12, so it is o'clock."],
       round: [pick(rng, ['Which hand goes all the way around in one hour?', 'Which hand is the minute hand?']), L, null, null], both: [top, B, { [S]: 'is there, and it is not alone.', [L]: 'is there, and it is not alone.' }, "Both hands are at the 12, so it is 12 o'clock."],
       turn: [pick(rng, ['Which hand turns?', 'Which hand moves in one hour?']), B, { [S]: 'moves, and it is not the only one.', [L]: 'moves, and it is not the only one.' }, 'Both hands move. In one hour the long hand goes all the way around, and the short hand moves just one number.'] }[k];
-    if (k === 'round') { const names = /minute/.test(row[0]); row[2] = names ? { [S]: 'is the hour hand.', [B]: 'have two different names.' } : { [S]: 'moves just one number in one hour.', [B]: 'do not. One of them moves just one number.' }; row[3] = names ? 'The long hand is the minute hand, and the short hand is the hour hand.' : 'The long hand goes all the way around in one hour, and comes back to the 12.'; }
+    if (k === 'round') { const names = /minute/.test(row[0]); row[2] = names ? { [S]: 'is the hour hand.', [B]: 'cannot be. Each hand has a name of its own.' } : { [S]: 'moves just one number in one hour.', [B]: 'do not. One of them moves just one number.' }; row[3] = names ? 'The long hand is the minute hand, and the short hand is the hour hand.' : 'The long hand goes all the way around in one hour, and comes back to the 12.'; }
     return qve10Ask(rng, { prompt: row[0], answer: row[1], show: `c.${h}.0`, about: [`qve10 clock ${h}`], wrong: Object.fromEntries(Object.entries(row[2]).map(([c, why]) => [c, { name: c, why }])), explain: row[3] }); },
   // One hour on, and one hour back.
   'qve10-hour-later': (rng) => { const h = randInt(rng, 1, 12); const on = rng() < 0.55; const d = on ? 1 : -1; const t = (k) => qve10Time(h + k, 0);
@@ -73678,6 +73694,9 @@ Object.assign(GENERATORS, {
 
 // Tally marks and T-charts.
 const qve10Set = (rng, n) => { const s = pick(rng, Object.keys(QVE10_ICONS)); return { s, icons: shuffle(rng, QVE10_ICONS[s]).slice(0, n) }; };
+// The thing picked, with no the before a pet (more children picked dogs than fish; more children picked the apple than the banana). Said picked, not like,
+// since the graph shows what each child likes best, and a child who picked dogs may like fish too (pass QZ, the keyless read).
+const qve10Picked = (icon) => qve10Say(icon).replace(/^(?:like|picked) | best$/g, '');
 const qve10Say = (icon, one = false) => QVE10_OF[icon][one ? 1 : 0];
 const qve10Fives = (n) => { const g = Math.floor(n / 5); const k = n % 5; return `${g ? `${qve10Cap(g)} ${g === 1 ? 'group' : 'groups'} of five` : ''}${g && k ? ' and ' : ''}${k ? `${g ? countWords(k) : qve10Cap(k)} more` : ''}`; };
 Object.assign(GENERATORS, {
@@ -73729,8 +73748,8 @@ Object.assign(GENERATORS, {
   'qve10-one-more-bar': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); const c = qve10Counts(rng, icons.length, 7, 2); const at = randInt(rng, 0, icons.length - 1); const n = c[at]; const slips = [[n, 'is where it was before. One more child makes it one step longer.'], [n + 2, 'is two steps more, and only one more child answered.'], [n - 1, 'would make the bar shorter, and one more child answered.'], ...icons.map((x, k) => [k === at ? 0 : c[k], `is where the ${qve10Name(x)} bar stops.`])];
     return qve10Ask(rng, { story: `One more child ${qve10Say(icons[at], true)}.`, prompt: `Which number does the ${qve10Name(icons[at])} bar go to now?`, answer: String(n + 1), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${icons[at]}`], wrong: qve10Counted(qve10Two(rng, n + 1, slips)), explain: `The bar stopped at the ${n}. One more child is one more step, so now it goes to the ${n + 1}.` }); },
   // How many more, how many fewer? The part of the longer bar that goes past the other.
-  'qve10-bar-more': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); const d = pick(rng, [1, 2, 3, 3, 4, 4, 5, 5, 6]); const less = randInt(rng, 1, 8 - d); const c = icons.map(() => 0); const [i, j, rest] = shuffle(rng, icons.map((_, k) => k)); c[i] = less + d; c[j] = less; if (rest !== undefined) c[rest] = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8].filter((x) => x !== less && x !== less + d)); const more = rng() < 0.5; const [big, small] = [icons[i], icons[j]]; const than = more ? small : big; const who = qve10Say(more ? big : small); const slips = [[c[i], `is the whole ${qve10Name(big)} bar. Find how far it goes past the other bar.`], [c[j], `is the whole ${qve10Name(small)} bar. Find how far the other bar goes past it.`], [d + 1, 'is too many steps. Count from the end of the shorter bar.'], [d + 2, 'is too many steps. Count from the end of the shorter bar.'], [d - 1, 'is too few steps. Count from the end of the shorter bar.']];
-    return qve10Ask(rng, { prompt: `How many ${more ? 'more' : 'fewer'} children ${who.replace(' best', '')} than ${/ best$/.test(who) ? `${qve10Say(than).replace(/^like | best$/g, '')}` : `the ${qve10Name(than)}`}?`, answer: String(d), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${big}`], wrong: qve10Counted(qve10Two(rng, d, slips)),
+  'qve10-bar-more': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); const d = pick(rng, [1, 2, 3, 3, 4, 4, 5, 5, 6]); const less = randInt(rng, 1, 8 - d); const c = icons.map(() => 0); const [i, j, rest] = shuffle(rng, icons.map((_, k) => k)); c[i] = less + d; c[j] = less; if (rest !== undefined) c[rest] = pick(rng, [1, 2, 3, 4, 5, 6, 7, 8].filter((x) => x !== less && x !== less + d)); const more = rng() < 0.5; const [big, small] = [icons[i], icons[j]]; const than = more ? small : big; const slips = [[c[i], `is the whole ${qve10Name(big)} bar. Find how far it goes past the other bar.`], [c[j], `is the whole ${qve10Name(small)} bar. Find how far the other bar goes past it.`], [d + 1, 'is too many steps. Count from the end of the shorter bar.'], [d + 2, 'is too many steps. Count from the end of the shorter bar.'], [d - 1, 'is too few steps. Count from the end of the shorter bar.']];
+    return qve10Ask(rng, { prompt: `How many ${more ? 'more' : 'fewer'} children picked ${qve10Picked(more ? big : small)} than ${qve10Picked(than)}?`, answer: String(d), show: qve10Bars(icons, c, rng() < 0.35 ? 'bl' : 'b'), about: [`qve10 ${big}`], wrong: qve10Counted(qve10Two(rng, d, slips)),
       explain: `The ${qve10Name(big)} bar goes to the ${c[i]}, and the ${qve10Name(small)} bar goes to the ${c[j]}. From ${countWords(c[j])} to ${countWords(c[i])} is ${countWords(d)} ${d === 1 ? 'step' : 'steps'}.` }); },
   // How many answered in all? The bars put together.
   'qve10-bar-all': (rng) => { const { icons } = qve10Set(rng, randInt(rng, 2, 3)); let c; do { c = qve10Counts(rng, icons.length, 7); } while (c.reduce((a, b) => a + b, 0) > 12 || c.reduce((a, b) => a + b, 0) < 5); const n = c.reduce((a, b) => a + b, 0); const k = randInt(rng, 0, icons.length - 1); const top = Math.max(...c); const slips = [[top, 'is just the longest bar. Put all the bars together.'], [n - c[k], `leaves out the ${qve10Name(icons[k])} bar.`], [n + 1, 'is one too many. Start with the longest bar, and count on.'], [n - 1, 'is one too few. Start with the longest bar, and count on.'], [n + c[k], `counts the ${qve10Name(icons[k])} bar two times.`]];
@@ -80151,10 +80170,12 @@ function oaFeel(rng, rows, faces) {
 // Which character did it: the lesson's two characters are always the two choices, and each row names the one its lines say did it.
 // The reason after a tap on the other character answers the question asked, in the lesson's words (Cat did not throw a ball.), and
 // names no other moment of the stories, since a reason is heard as a later question's setup too (round one's lesson reads, LO MF1).
+// Since pass QZ (the keyless read) a pre-K 3 row begins with a pair, what each of the two did, which the setup tells first, in either order: a
+// memory check asks it weeks after the lesson, when Who asked a teacher for help? alone can only be guessed. Its reason says what the other one did.
 function oaWho(rng, rows, pair) {
-  const { body: [prompt, who, explain, whyOther], keys } = oaRow(pick(rng, rows)); const other = pair.find((p) => p !== who);
-  const choices = shuffle(rng, pair.map((p) => `pic:${p}`));
-  return { type: 'choice', story: null, prompt, choices, answer: `pic:${who}`, explain, visual: null, explainVisual: null,
+  const { body, keys } = oaRow(pick(rng, rows)); const told = Array.isArray(body[0]) ? body[0] : null; const [prompt, who, explain, whyOther] = told ? body.slice(1) : body; const other = pair.find((p) => p !== who);
+  const choices = shuffle(rng, pair.map((p) => `pic:${p}`)); const story = told ? shuffle(rng, told).map((t) => `${t}.`).join(' ') : null;
+  return { type: 'choice', story, prompt, choices, answer: `pic:${who}`, explain, visual: null, explainVisual: null,
     whyNot: { [`pic:${other}`]: { name: capFirst(other), why: whyOther } }, alsoRight: [], saysFirstOf: keys, asksFirstOf: keys };
 }
 // Which thing in the stories: two of the lesson's own drawings, each the answer of one row and the wrong choice of another. A row's
@@ -80167,10 +80188,11 @@ const oaTok = (x) => (OA_ANIMALS.has(x) ? `pic:${x}` : `icon:${x}`);
 const oaThing = (x) => (OA_ANIMALS.has(x) ? capFirst(x) : OA_MANY[x] ? `The ${OA_MANY[x]}` : p3PicName(`icon:${x}`));
 // A reason's verb agrees with its thing: "The crayons are", "The ball is" (a row writes is, and are takes its place for a thing in OA_MANY).
 const oaAgree = (x, why) => (OA_MANY[x] ? why.replace(/^is\b/, 'are').replace(/^comes\b/, 'come').replace(/^was\b/, 'were') : why);
+// A row may begin with a setup of its own, as a yes or no row may (pass QZ).
 function oaPic(rng, rows) {
-  const { body: [prompt, right, wrong, explain, whyWrong], keys } = oaRow(pick(rng, rows));
+  const { body, keys } = oaRow(pick(rng, rows)); const [story, prompt, right, wrong, explain, whyWrong] = body.length === 6 ? body : [null, ...body];
   const choices = shuffle(rng, [oaTok(right), oaTok(wrong)]);
-  return { type: 'choice', story: null, prompt, choices, answer: oaTok(right), explain, visual: null, explainVisual: null,
+  return { type: 'choice', story, prompt, choices, answer: oaTok(right), explain, visual: null, explainVisual: null,
     whyNot: { [oaTok(wrong)]: { name: oaThing(wrong), why: oaAgree(wrong, whyWrong) } }, alsoRight: [], saysFirstOf: keys, asksFirstOf: keys };
 }
 // What a character is doing, by the lesson's own names for each way (trying again, trying another way, asking for help and the rest):
@@ -80229,19 +80251,19 @@ const TA3_NAME = [
   ['This time, Rabbit holds the bottom of the zipper still, and pulls up slowly.', 'Rabbit', 'Trying another way', 'Her teacher said, try another way, and Rabbit zips it a new way.', ['Taking a slow breath'], 'k:rabbit-another'],
   ['Bear smells a pretend flower, and then he blows out a pretend candle.', 'Bear', 'Taking a slow breath', 'Bear breathes in and out slowly, and that is a slow breath.', ['Trying another way'], 'k:bear-breath'],
 ];
-// Try again: who did it, Bear or Rabbit, five rows each, as the stories' lines tell it. Each explanation names only its own moment,
-// and each reason answers its own question (Bear did not zip a coat.).
+// Try again: who did it, Bear or Rabbit, five rows each, in the stories' own words. Since pass QZ (the keyless read) each row tells what each of
+// them did, then asks, and most tellings are asked both ways round, so no telling points at one of them.
 const TA3_WHO = [
-  ['Whose tower fell down on the very first try?', 'bear', 'Bear. On his very first try, his tower fell down.', 'did not build a tower.', 'k:bear-fall'],
-  ['Who had never built a tall tower before?', 'bear', 'Bear. It was something new for him.', 'did not build a tower.', 'k:bear-build'],
-  ['Who took a slow breath, smelling a flower and blowing out a candle?', 'bear', 'Bear. He pretended to smell a flower and to blow out a candle.', 'did not take the slow breath.', 'k:bear-breath'],
-  ['Who put the big blocks at the bottom?', 'bear', 'Bear. He tried another way, and his tower stood up tall.', 'did not build a tower.', 'k:bear-another'],
-  ['Who felt mad, with eyebrows that squeeze down?', 'bear', 'Bear. His eyebrows squeezed down, and he felt mad.', 'did not feel mad.', 'k:bear-mad'],
-  ['Whose zipper was hard to zip?', 'rabbit', 'Rabbit. Her zipper was hard, and it would not zip.', 'did not zip a coat.', 'k:rabbit-hard'],
-  ['Who asked a teacher for help?', 'rabbit', 'Rabbit. She asked her teacher, can you help me, please?', 'did not ask a teacher for help.', 'k:rabbit-help'],
-  ['Who held the bottom of the zipper still?', 'rabbit', 'Rabbit. Her teacher said how, and Rabbit held the bottom of the zipper still.', 'did not zip a coat.', 'k:rabbit-another'],
-  ['Who felt sad, with a tear rolling out?', 'rabbit', 'Rabbit. A tear rolled out, and she felt sad.', 'did not feel sad.', 'k:rabbit-sad'],
-  ['Who zipped up a coat?', 'rabbit', 'Rabbit. She tried again, and she zipped up her coat.', 'did not zip a coat.', 'k:rabbit-zipped'],
+  [['Bear\'s tower fell down', 'Rabbit\'s zipper would not zip'], 'Whose tower fell down?', 'bear', 'Bear. His tower fell down, and the blocks tumbled onto the rug.', 'had a zipper that would not zip.', 'k:bear-fall rabbit-hard'],
+  [['Bear\'s tower fell down', 'Rabbit\'s zipper would not zip'], 'Whose zipper would not zip?', 'rabbit', 'Rabbit. Her zipper was hard, and it would not zip.', 'had a tower that fell down.', 'k:rabbit-hard bear-fall'],
+  [['Bear built a tall tower for the very first time', 'Rabbit tried her zipper again'], 'Who tried something new?', 'bear', 'Bear. He had never built a tall tower before, so it was something new.', 'tried her zipper again, and that is trying again.', 'k:bear-build rabbit-again'],
+  [['Rabbit zipped up her coat', 'Bear built a tall tower'], 'Who zipped up a coat?', 'rabbit', 'Rabbit. She tried again, and she zipped up her coat.', 'built a tall tower.', 'k:rabbit-zipped bear-build'],
+  [['Bear took a slow breath', 'Rabbit asked her teacher for help'], 'Who took a slow breath?', 'bear', 'Bear. He pretended to smell a flower and to blow out a candle.', 'asked her teacher for help.', 'k:bear-breath rabbit-help'],
+  [['Bear took a slow breath', 'Rabbit asked her teacher for help'], 'Who asked a teacher for help?', 'rabbit', 'Rabbit. She asked her teacher, can you help me, please?', 'took a slow breath.', 'k:rabbit-help bear-breath'],
+  [['Bear put the big blocks at the bottom', 'Rabbit held her zipper still'], 'Who put the big blocks at the bottom?', 'bear', 'Bear. He tried another way, and his tower stood up tall.', 'held her zipper still.', 'k:bear-another rabbit-another'],
+  [['Bear put the big blocks at the bottom', 'Rabbit held her zipper still'], 'Who held the zipper still?', 'rabbit', 'Rabbit. Her teacher said how, and Rabbit held the bottom of the zipper still.', 'put the big blocks at the bottom.', 'k:rabbit-another bear-another'],
+  [['Bear\'s eyebrows squeezed down', 'Rabbit had a tear rolling out'], 'Who felt mad?', 'bear', 'Bear. His eyebrows squeezed down, and he felt mad.', 'had a tear rolling out, and she felt sad.', 'k:bear-mad rabbit-sad'],
+  [['Bear\'s eyebrows squeezed down', 'Rabbit had a tear rolling out'], 'Who felt sad?', 'rabbit', 'Rabbit. A tear rolled out, and she felt sad.', 'had eyebrows that squeezed down, and he felt mad.', 'k:rabbit-sad bear-mad'],
 ];
 // Try again: the things of the stories, each drawing the answer of one row and the wrong choice of another. The coat is drawn zipped
 // (coat~zipped, the fix round: the coat with buttons stood for a coat Rabbit zipped, LF MF5). Each mirrored pair carries both its
@@ -80253,32 +80275,33 @@ const TA3_PIC = [
   ['As Bear breathed out slowly, what did he pretend to blow out?', 'candle', 'flower', 'The candle. Bear pretended to blow out a candle as he breathed out.', 'is what Bear pretended to smell.', 'k:bear-breath'],
   ['What was hard for Rabbit to zip?', 'zipper', 'block', 'The zipper. It was hard to zip.', 'is what Bear built his tower with.', 'k:rabbit-hard bear-fall'],
   ['What tumbled onto the rug when the tower fell?', 'block', 'zipper', 'The blocks. The tower fell down, and the blocks tumbled onto the rug.', 'was on Rabbit\'s coat, not in the tower.', 'k:bear-fall rabbit-hard'],
-  ['Who did Rabbit ask for help?', 'teacher', 'bear', 'The teacher. Rabbit asked her teacher, can you help me, please?', 'did not help Rabbit.', 'k:rabbit-help'],
-  ['Who tried another way with the blocks?', 'bear', 'teacher', 'Bear. He put the big blocks at the bottom.', 'did not build a tower.', 'k:bear-another'],
+  ['Rabbit\'s zipper would not zip, and she wanted a grown-up to show her how.', 'Who did Rabbit ask for help?', 'teacher', 'bear', 'The teacher. Rabbit asked her teacher, can you help me, please?', 'did not help Rabbit.', 'k:rabbit-help'],
+  ['Bear put the big blocks at the bottom this time, and his teacher smiled.', 'Who tried another way with the blocks?', 'bear', 'teacher', 'Bear. He put the big blocks at the bottom.', 'did not build a tower.', 'k:bear-another'],
 ];
-// Try again: yes or no about the lines, seven Yes and six No, each answered from what the lesson says and asked without can you.
+// Try again: yes or no about the lines, seven Yes and six No, each answered from what the lesson says and asked without can you. Since pass QZ a row
+// about Bear's or Rabbit's story tells its bit of the story first.
 const TA3_YESNO = [
   ['Bear\'s tower fell down. Is it okay for Bear to feel mad?', 'Yes', 'Yes. It is okay to feel mad when something is hard.', 'would mean Bear should not feel mad, but feeling mad is okay.', 'k:bear-mad bear-fall'],
   ['Rabbit\'s zipper would not zip. Is it okay for Rabbit to feel sad?', 'Yes', 'Yes. Rabbit felt sad, and a tear rolled out, and that is okay.', 'would mean Rabbit should not feel sad, but feeling sad is okay.', 'k:rabbit-sad rabbit-hard'],
   ['Does trying again mean you try one more time?', 'Yes', 'Yes. Trying again means you try one more time.', 'would mean trying again is not one more try, but it is.', 'k:def-again'],
   ['Is asking for help a smart thing to do?', 'Yes', 'Yes. Asking for help is a smart thing to do.', 'would mean asking for help is not smart, but it is.', 'k:smart'],
-  ['Did the tower stand up tall when Bear put the big blocks at the bottom?', 'Yes', 'Yes. With the big blocks at the bottom, the tower stood up tall.', 'would mean the tower fell, but it stood up tall.', 'k:bear-another'],
-  ['When her teacher said how, did Rabbit zip up her coat?', 'Yes', 'Yes. Rabbit tried again, and she zipped up her coat.', 'would mean Rabbit did not zip it, but she did.', 'k:rabbit-zipped rabbit-another'],
+  ['Bear put the big blocks at the bottom, and his tower did not fall.', 'Did his tower stand up tall?', 'Yes', 'Yes. With the big blocks at the bottom, the tower stood up tall.', 'would mean the tower fell, but it stood up tall.', 'k:bear-another'],
+  ['Rabbit\'s teacher said how. Rabbit tried again, and zip!', 'Did Rabbit zip up her coat?', 'Yes', 'Yes. Rabbit tried again, and she zipped up her coat.', 'would mean Rabbit did not zip it, but she did.', 'k:rabbit-zipped rabbit-another'],
   ['When a try does not work, is that okay?', 'Yes', 'Yes. Sometimes a try does not work, and that is okay.', 'would mean a try that does not work is not okay, but it is okay.', 'k:try-works'],
   ['Does every try work?', 'No', 'No. Sometimes a try does not work, and that is okay.', 'would mean every try works, but sometimes a try does not work.', 'k:try-works'],
-  ['Did Rabbit\'s teacher zip up the coat for her?', 'No', 'No. Her teacher said how, and then Rabbit zipped it herself.', 'would mean her teacher zipped it, but Rabbit zipped her own coat.', 'k:rabbit-zipped'],
-  ['Did Bear\'s tower stand up tall the very first time?', 'No', 'No. It fell down, so Bear tried again.', 'would mean the tower stood up the first time, but it fell down.', 'k:bear-fall'],
-  ['Did Bear put the little blocks at the bottom?', 'No', 'No. Bear put the big blocks at the bottom, and the little blocks on top.', 'would mean the little blocks went at the bottom, but the big ones did.', 'k:bear-another'],
+  ['Rabbit\'s teacher said how, and Rabbit zipped up her coat herself.', 'Did her teacher zip it for her?', 'No', 'No. Her teacher said how, and then Rabbit zipped it herself.', 'would mean her teacher zipped it, but Rabbit zipped her own coat.', 'k:rabbit-zipped'],
+  ['On Bear\'s very first try, the blocks tumbled down.', 'Did his tower stand up tall?', 'No', 'No. It fell down, so Bear tried again.', 'would mean the tower stood up tall, but it fell down.', 'k:bear-fall'],
+  ['Bear put the big blocks at the bottom of his tower.', 'Did he put the little blocks at the bottom?', 'No', 'No. Bear put the big blocks at the bottom, and the little blocks on top.', 'would mean the little blocks went at the bottom, but the big ones did.', 'k:bear-another'],
   // Asked plainly since the fix round (LO SC9: "Is something you have done before something new?" was a hard sentence for a three-year-old).
   ['Does new mean you have done it before?', 'No', 'No. Something new is something you have never done before.', 'would mean new is something you have done before, but new means never done before.', 'k:def-new'],
-  ['Did Rabbit\'s zipper zip on the very first try?', 'No', 'No. It was hard, and it would not zip.', 'would mean the zipper zipped right away, but it was hard.', 'k:rabbit-hard'],
+  ['Rabbit tried and tried, and her zipper was still hard.', 'Did it zip on the very first try?', 'No', 'No. It was hard, and it would not zip.', 'would mean the zipper zipped right away, but it was hard.', 'k:rabbit-hard'],
 ];
 
 // One thing at a time (pre-K 3): one thing at a time, or two things at once, four rows of each, all Owl's, from her lines (since the fix
 // round: Duck's two things at once, a picture colored or a ball rolled while her teacher read, set a way some children listen against
 // "Children listen in different ways", and gave Duck a moment the who bank called wrong, LO MF1 and MF3, LF SC4; and "Duck sits in her
-// spot, and she listens to her teacher." was two acts by the bank's own words). Two things at once is Owl's trying to do her picture
-// and the ball together, at the same time or back and forth, as the lines show both and call both two things at once.
+// spot, and she listens to her teacher." was two acts by the bank's own words). Two things at once is Owl doing her picture and the ball at the
+// same time. Until pass QZ two rows went back and forth, "colors a little, then rolls the ball", which is one thing and then another (the keyless read).
 const OT3_MEANS = { 'One thing at a time': 'means doing just one thing, until it is done.', 'Two things at once': 'means trying to do two things together.' };
 const OT3_ONE = [
   ['Owl colors her picture, and only her picture.', 'Owl', 'One thing at a time', 'Owl does just her picture, one thing at a time.', 'k:owl-color'],
@@ -80286,9 +80309,9 @@ const OT3_ONE = [
   ['Owl looks back at her picture, and she keeps coloring.', 'Owl', 'One thing at a time', 'Owl keeps coloring her picture, one thing at a time.', 'k:one-back'],
   ['Owl colors the last part, and her picture is done.', 'Owl', 'One thing at a time', 'Owl stays with her picture until it is done.', 'k:one-done'],
   ['Owl colors and plays with the ball, both at the same time.', 'Owl', 'Two things at once', 'Owl tries to color and play at the same time.', 'k:owl-both owl-ball'],
-  ['Owl colors a little, then rolls the ball, then colors a little more.', 'Owl', 'Two things at once', 'Owl colors, then rolls the ball, then colors, so her picture does not get done.', 'k:owl-switch owl-ball'],
-  ['Owl wants to color her picture and roll the ball, both at the same time.', 'Owl', 'Two things at once', 'Owl tries to do her picture and the ball together.', 'k:owl-both owl-ball'],
-  ['Owl rolls the ball, then colors a little, then rolls the ball a little more.', 'Owl', 'Two things at once', 'Owl rolls the ball, then colors, then rolls the ball, so her picture does not get done.', 'k:owl-switch owl-ball'],
+  ['Owl colors with one hand, and rolls the ball with the other hand.', 'Owl', 'Two things at once', 'Owl colors and rolls the ball at the same time, so her picture does not get done.', 'k:owl-switch owl-ball'],
+  ['Owl tries to color her picture and roll the ball, both at the same time.', 'Owl', 'Two things at once', 'Owl tries to do her picture and the ball together.', 'k:owl-both owl-ball'],
+  ['Owl rolls the ball while she colors her picture.', 'Owl', 'Two things at once', 'Owl rolls the ball and colors at the same time, so her picture does not get done.', 'k:owl-switch owl-ball'],
 ];
 // One thing at a time: what comes first and what comes after, for Owl's words and the lesson's first and then pairs, each pair both
 // ways round (Owl's crayons and ball by First the ball, then the crayons), so each thing is first as often as it comes after. A pair and
@@ -80303,19 +80326,19 @@ const OT3_FIRST = [
   ['First the book, then the crayons.', 'book', 'crayon~many', 'The book. First means before, so the book comes first.', 'The crayons. Then means after, so the crayons come after the book.', 'k:pair-crayons-book'],
   ['First the ball, then the crayons.', 'ball', 'crayon~many', 'The ball. First means before, so the ball comes first.', 'The crayons. Then means after, so the crayons come after the ball.', 'k:pair-crayons-ball'],
 ];
-// One thing at a time: who did it, Owl or Duck, five rows each. Each reason answers its own question (Duck did not color a picture.,
-// Owl was not at story time.), where every one had said "was at story time, not coloring" (LO MF1).
+// One thing at a time: who did it, Owl or Duck, five rows each. Since pass QZ (the keyless read) each row tells what each of them did, then asks,
+// and each telling is asked both ways round.
 const OT3_WHO = [
-  ['Who kept her crayons, because she needed them?', 'owl', 'Owl. She needed her crayons for her picture.', 'did not color a picture.', 'k:owl-keep'],
-  ['Who put the ball in the box for now?', 'owl', 'Owl. She put the ball away, so it would not pull her away.', 'did not put a ball in the box.', 'k:owl-box'],
-  ['Who said, first I color, then I play with the ball?', 'owl', 'Owl. First she colored, and then she played with the ball.', 'did not color a picture.', 'k:owl-first'],
-  ['Who looked back at her picture and kept coloring?', 'owl', 'Owl. When she thought about the ball, she looked back at her picture.', 'did not color a picture.', 'k:owl-back'],
-  ['Who smiled a big smile when her picture was done?', 'owl', 'Owl. Her picture was done, and she smiled a big smile.', 'did not color a picture.', 'k:owl-done'],
-  ['Who sat in her spot at story time?', 'duck', 'Duck. She sat in her spot and listened.', 'was not at story time.', 'k:duck-spot'],
-  ['Who turned toward the teacher at story time?', 'duck', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'was not at story time.', 'k:duck-toward'],
-  ['Who kept a quiet mouth and waited for a turn to talk?', 'duck', 'Duck. She waited for her turn to talk.', 'was not at story time.', 'k:duck-quiet'],
-  ['Who listened until the story was done?', 'duck', 'Duck. She listened until the story was done.', 'was not at story time.', 'k:duck-until'],
-  ['Who kept her hands to herself at story time?', 'duck', 'Duck. She kept her hands to herself at story time.', 'was not at story time.', 'k:duck-hands'],
+  [['Owl put the ball in the box', 'Duck sat in her spot on the rug'], 'Who put the ball in the box?', 'owl', 'Owl. She put the ball away for now, so it would not pull her away.', 'sat in her spot on the rug.', 'k:owl-box duck-spot'],
+  [['Owl put the ball in the box', 'Duck sat in her spot on the rug'], 'Who sat in her spot?', 'duck', 'Duck. She sat in her spot and listened.', 'put the ball in the box.', 'k:duck-spot owl-box'],
+  [['Owl kept her crayons, so she could color', 'Duck turned toward her teacher'], 'Who needed her crayons?', 'owl', 'Owl. She needed her crayons for her picture.', 'turned toward her teacher.', 'k:owl-keep duck-toward'],
+  [['Owl kept her crayons, so she could color', 'Duck turned toward her teacher'], 'Who turned toward the teacher?', 'duck', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'kept her crayons, so she could color.', 'k:duck-toward owl-keep'],
+  [['Owl looked back at her picture and kept coloring', 'Duck kept her hands to herself'], 'Who kept coloring?', 'owl', 'Owl. When she thought about the ball, she looked back at her picture.', 'kept her hands to herself.', 'k:owl-back duck-hands'],
+  [['Owl looked back at her picture and kept coloring', 'Duck kept her hands to herself'], 'Who kept her hands to herself?', 'duck', 'Duck. She kept her hands to herself at story time.', 'kept coloring her picture.', 'k:duck-hands owl-back'],
+  [['Owl colored until her picture was done', 'Duck listened until the story was done'], 'Who finished her picture?', 'owl', 'Owl. She colored the last part, and she smiled a big smile.', 'listened until the story was done.', 'k:owl-done duck-until'],
+  [['Owl colored until her picture was done', 'Duck listened until the story was done'], 'Who listened until the story was done?', 'duck', 'Duck. She listened to the story, and only the story.', 'colored until her picture was done.', 'k:duck-until owl-done'],
+  [['Owl said, first I color, then I play with the ball', 'Duck waited for her turn to talk'], 'Who wanted to color first?', 'owl', 'Owl. First means before, so she colored before she played.', 'waited for her turn to talk.', 'k:owl-first duck-quiet'],
+  [['Owl said, first I color, then I play with the ball', 'Duck waited for her turn to talk'], 'Who waited for a turn to talk?', 'duck', 'Duck. She kept a quiet mouth, and she waited for her turn.', 'said, first I color, then I play with the ball.', 'k:duck-quiet owl-first'],
 ];
 // One thing at a time: the things of the two stories, each drawing the answer of one row and the wrong choice of another. Owl's crayons
 // are drawn as crayons (crayon~many); "What did Owl keep, because she needed it?" had told the ball from the crayons by its it, so the
@@ -80330,20 +80353,20 @@ const OT3_PIC = [
   ['Who read a book to the group at story time?', 'teacher', 'duck', 'The teacher. A teacher read a book to the group on the rug.', 'sat in her spot and listened.', 'k:teacher-reads duck-spot'],
   ['Who turned toward the teacher at story time?', 'duck', 'teacher', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'read the book to the group.', 'k:duck-toward teacher-reads'],
 ];
-// One thing at a time: yes or no about the lines, six of each.
+// One thing at a time: yes or no about the lines, six of each. Since pass QZ a row about Owl's or Duck's story tells its bit of the story first.
 const OT3_YESNO = [
-  ['Did Owl put the ball in the box for now?', 'Yes', 'Yes. Owl put the ball in the box, so it would not pull her away.', 'would mean the ball stayed out, but Owl put it in the box.', 'k:owl-box'],
+  ['Owl put the ball in the box, so she could color.', 'Did she put the ball away for now?', 'Yes', 'Yes. Owl put the ball in the box, so it would not pull her away.', 'would mean the ball stayed out, but Owl put it in the box.', 'k:owl-box'],
   ['Does first mean before?', 'Yes', 'Yes. First means before, and then means after.', 'would mean first is not before, but first means before.', 'k:def-first'],
   ['Does then mean after?', 'Yes', 'Yes. Then means after, and first means before.', 'would mean then is not after, but then means after.', 'k:def-then'],
-  ['Did Owl finish her picture?', 'Yes', 'Yes. Owl colored the last part, and her picture was done.', 'would mean Owl did not finish her picture, but she did.', 'k:owl-done'],
-  ['At story time, did Duck turn toward her teacher?', 'Yes', 'Yes. Duck turned toward her teacher, so her teacher knew she was listening.', 'would mean Duck did not turn toward her teacher, but she did.', 'k:duck-toward'],
+  ['Owl colored the last part of her picture.', 'Did Owl finish her picture?', 'Yes', 'Yes. Owl colored the last part, and her picture was done.', 'would mean Owl did not finish her picture, but she did.', 'k:owl-done'],
+  ['Duck turned toward her teacher at story time.', 'Did her teacher know Duck was listening?', 'Yes', 'Yes. Duck turned toward her teacher, so her teacher knew she was listening.', 'would mean her teacher did not know, but Duck turned toward her.', 'k:duck-toward'],
   ['Do children listen in different ways?', 'Yes', 'Yes. Children listen in different ways, and that is okay.', 'would mean children all listen one way, but they listen in different ways.', 'k:listen-ways'],
-  ['When Owl did two things at once, did her picture get done?', 'No', 'No. Owl tried two things at once, and her picture did not get done.', 'would mean her picture got done, but it did not.', 'k:owl-both'],
+  ['Owl tried two things at once, and she did not get to the last part of her picture.', 'Did Owl finish her picture?', 'No', 'No. Owl tried two things at once, and her picture did not get done.', 'would mean her picture got done, but it did not.', 'k:owl-both'],
   ['Does first mean after?', 'No', 'No. First means before, and then means after.', 'would mean first is after, but first means before.', 'k:def-first'],
   ['Does then mean before?', 'No', 'No. Then means after, and first means before.', 'would mean then is before, but then means after.', 'k:def-then'],
-  ['At story time, did Duck talk while her teacher read?', 'No', 'No. Duck kept a quiet mouth, and she waited for her turn to talk.', 'would mean Duck talked while her teacher read, but she waited for her turn.', 'k:duck-quiet'],
-  ['Did Owl keep the ball out while she colored?', 'No', 'No. Owl put the ball in the box for now.', 'would mean the ball stayed out, but Owl put the ball in the box.', 'k:owl-box'],
-  ['Did Duck listen to just a little of the story?', 'No', 'No. Duck listened until the story was done.', 'would mean Duck listened to just a little, but she listened until the story was done.', 'k:duck-until'],
+  ['Duck wanted to talk at story time, and she waited for her turn.', 'Did Duck talk while her teacher read?', 'No', 'No. Duck kept a quiet mouth, and she waited for her turn to talk.', 'would mean Duck talked while her teacher read, but she waited for her turn.', 'k:duck-quiet'],
+  ['Owl put the ball in the box, and then she colored.', 'Was the ball out while she colored?', 'No', 'No. Owl put the ball in the box for now.', 'would mean the ball stayed out, but Owl put the ball in the box.', 'k:owl-box'],
+  ['Duck listened until the story was done.', 'Did Duck listen to just a little of the story?', 'No', 'No. Duck listened until the story was done.', 'would mean Duck listened to just a little, but she listened until the story was done.', 'k:duck-until'],
 ];
 
 // When it is hard (pre-K 4): the face for each moment of Fox's story, four rows each of mad, happy and worried, every question showing
@@ -80618,14 +80641,15 @@ const CU3_PLACE = { blocks: 'In the box', books: 'On the shelf', crayons: 'In th
 const CU3_THINGS = ['blocks', 'books', 'crayons'];
 // Which one: a thing by what it is for or where it goes, as lines 1 to 7 say them, each row its question, its answer, the things it may
 // set beside the answer, its explanation, its keys and whether it asks what a thing is for or where it goes. The marker draws too, so it
-// is never beside the crayons for drawing, and the lines give it no place, so it is never offered where a question asks for a place.
+// is never beside the crayons for drawing, and the lines give it no place, so it is never offered where a question asks for a place. Since pass QZ
+// (the keyless read) no row asks what goes in the box, where crayons live at many homes: it asks what stacks up high, never beside the book, which stacks too.
 const CU3_WHICH = [
   ['Which one is for building?', 'icon:block', ['icon:book', 'icon:crayon~many', 'icon:marker'], 'The blocks. Blocks are for building.', ['clean use blocks'], 'for building'],
   ['Which one is for drawing on paper?', 'icon:crayon~many', ['icon:block', 'icon:book'], 'The crayons. Crayons are for drawing on paper.', ['clean use crayons'], 'for drawing on paper'],
   ['Which one has pages you turn gently?', 'icon:book', ['icon:block', 'icon:crayon~many', 'icon:marker'], 'The book. You turn its pages gently, one at a time.', ['clean use book'], 'pages'],
   ['Which one do you put a cap back on?', 'icon:marker', ['icon:block', 'icon:book', 'icon:crayon~many'], 'The marker. When you are done with it, put its cap back on.', ['clean cap'], 'cap'],
-  ['Which one goes in the box?', 'icon:block', ['icon:book', 'icon:crayon~many'], 'The blocks. The blocks go in the box.', ['clean place blocks'], 'in the box'],
-  ['Which one goes on the shelf?', 'icon:book', ['icon:block', 'icon:crayon~many'], 'The book. The books go on the shelf.', ['clean place books'], 'on the shelf'],
+  ['Which one can you stack up high?', 'icon:block', ['icon:crayon~many', 'icon:marker'], 'The blocks. You can stack the blocks up high.', ['clean use blocks'], 'stack'],
+  ['Which one has pages, and goes on the shelf?', 'icon:book', ['icon:block', 'icon:crayon~many'], 'The book. It has pages, and the books go on the shelf.', ['clean use book', 'clean place books'], 'pages'],
   ['Which one goes in the cup?', 'icon:crayon~many', ['icon:block', 'icon:book'], 'The crayons. The crayons go in the cup.', ['clean place crayons'], 'in the cup'],
   ['Which one does Odette build a tall tower with?', 'icon:block', ['icon:book', 'icon:crayon~many', 'icon:marker'], 'The blocks. Odette builds a tall tower with the blocks.', ['clean use blocks'], 'tower'],
   ['Which one does Marcus draw a sun and a ball with?', 'icon:crayon~many', ['icon:block', 'icon:book'], 'The crayons. Marcus draws a sun and a ball with his crayons.', ['clean use crayons'], 'sun']];
@@ -80633,7 +80657,7 @@ const CU3_WHICH = [
 const CU3_THING = { 'icon:block': ['The blocks', 'are'], 'icon:book': ['The book', 'is'], 'icon:crayon~many': ['The crayons', 'are'], 'icon:marker': ['The marker', 'is'] };
 const cu3Not = (thing, kind) => { const [name, verb] = CU3_THING[thing]; const plural = verb === 'are';
   const why = { 'for building': `${verb} not for building.`, 'for drawing on paper': `${verb} not for drawing on paper.`, pages: `${plural ? 'have' : 'has'} no pages to turn.`,
-    cap: `${plural ? 'have' : 'has'} no cap.`, 'in the box': `${plural ? 'do' : 'does'} not go in the box.`, 'on the shelf': `${plural ? 'do' : 'does'} not go on the shelf.`,
+    cap: `${plural ? 'have' : 'has'} no cap.`, stack: `${plural ? 'do' : 'does'} not stack up high.`,
     'in the cup': `${plural ? 'do' : 'does'} not go in the cup.`, tower: `${verb} not what Odette builds with.`, sun: `${verb} not what Marcus draws with.` }[kind];
   return { name, why }; };
 // What do you do: each row its setup, its question, the right and the wrong choice, the explanation, the wrong choice's name and reason,
@@ -80666,10 +80690,11 @@ const CU3_WHO = [
   ['Odette puts the books on the shelf. Marcus leaves them on the floor.', 'Who puts the books where they go?', 'Odette', 'Odette. The books go on the shelf.', 'leaves them on the floor.', ['clean place books']],
   ['Marcus leaves the crayons on the rug. Odette puts them in the cup.', 'Who puts the crayons where they go?', 'Odette', 'Odette. The crayons go in the cup.', 'leaves them on the rug.', ['clean place crayons']],
   ['Odette plays on the rug. Marcus helps his friend put the books back.', 'Who helps a friend clean up?', 'Marcus', 'Marcus. He helps his friend, and they clean up together.', 'plays on the rug.', ['clean together']]];
-// Yes or no about what the lines say, ten Yes rows and ten No, each topic asked both ways, so no one word tells the answer.
+// Yes or no about what the lines say, ten Yes rows and ten No, each topic asked both ways, so no one word tells the answer. Since pass QZ the two that
+// ask about the shelf say first where the things go, since at another school blocks and crayons do live on a shelf.
 const CU3_YESNO = [
   ['Do the books go on the shelf?', 'Yes', 'Yes. The books go on the shelf.', 'would mean the books do not go on the shelf, but they do.', ['clean place books']],
-  ['Do the blocks go on the shelf?', 'No', 'No. The blocks go in the box.', 'would mean the blocks go on the shelf, but they go in the box.', ['clean place blocks']],
+  ['Do you put them on the shelf?', 'No', 'No. The blocks go in the box.', 'would mean the blocks go on the shelf, but they go in the box.', ['clean place blocks'], 'The blocks go in the box.'],
   ['Do the crayons go in the cup?', 'Yes', 'Yes. The crayons go in the cup.', 'would mean the crayons do not go in the cup, but they do.', ['clean place crayons']],
   ['Do the books go in the cup?', 'No', 'No. The books go on the shelf.', 'would mean the books go in the cup, but they go on the shelf.', ['clean place books']],
   ['Are blocks for building?', 'Yes', 'Yes. Blocks are for building.', 'would mean blocks are not for building, but they are.', ['clean use blocks']],
@@ -80684,7 +80709,7 @@ const CU3_YESNO = [
   // the other banks or left free, never tips the bank toward Yes or No (friends cleaning up together, asked only Yes, came up in 22 percent
   // of this bank's questions in triple doses, and the bank answered Yes 57.8 percent of the time there).
   ['Do the blocks go in the box?', 'Yes', 'Yes. The blocks go in the box.', 'would mean the blocks do not go in the box, but they do.', ['clean place blocks']],
-  ['Do the crayons go on the shelf?', 'No', 'No. The crayons go in the cup.', 'would mean the crayons go on the shelf, but they go in the cup.', ['clean place crayons']],
+  ['Do you put them on the shelf?', 'No', 'No. The crayons go in the cup.', 'would mean the crayons go on the shelf, but they go in the cup.', ['clean place crayons'], 'The crayons go in the cup.'],
   ['Are crayons for drawing on paper?', 'Yes', 'Yes. Crayons are for drawing on paper.', 'would mean crayons are not for drawing on paper, but they are.', ['clean use crayons']],
   ['Are blocks for drawing on paper?', 'No', 'No. Blocks are for building.', 'would mean blocks are for drawing on paper, but they are for building.', ['clean use blocks']],
   ['When your friend cleans up, do you keep playing on the rug?', 'No', 'No. Help, and clean up together.', 'would mean you keep playing on the rug, but friends clean up together.', ['clean together']],
@@ -80710,12 +80735,11 @@ const HJ3 = [
 // answer, A friend can be the plant helper, so everyone gets a turn, three lines high beside two at 320 pixels, and the friend rows'
 // answer one line beside two at 375 and 390, so a child who tapped the taller tile, or the shorter, was right about two times in three.
 // Each row keeps its own answer, its job's name, so no one choice answers more than one row. Each reason says the tapped choice is not
-// what happens, and why, in line 9's words; since the read of the last words of pass OB the you rows' reason names you as the job's
-// helper every day, the friend rows' own form, where "A friend with no turn as the door holder" had two noes and called a friend what
-// happens.
+// what happens, and why, in line 9's words; since pass QZ (the keyless read) the you rows' reason names the choice tapped, No friend getting a
+// turn, where it had named you as the helper every day, a choice not on the screen.
 const HT3 = HJ3.flatMap(({ job }) => [
   [`Today, your friend is the ${job}.`, 'When the jobs change, what can happen?', `You can have a turn as the ${job}`, `Your friend is the ${job} every day`, `You can have a turn as the ${job}. The jobs change, so everyone gets a turn.`, `Your friend as the ${job} every day`, 'is not what happens. The jobs change.', ['helper turn']],
-  [`Today, you are the ${job}.`, 'When the jobs change, what can happen?', `A friend can have a turn as the ${job}`, `No friend gets a turn as the ${job}`, `A friend can have a turn as the ${job}. The jobs change, so everyone gets a turn.`, `You as the ${job} every day`, 'is not what happens. A friend gets a turn.', ['helper turn']]]);
+  [`Today, you are the ${job}.`, 'When the jobs change, what can happen?', `A friend can have a turn as the ${job}`, `No friend gets a turn as the ${job}`, `A friend can have a turn as the ${job}. The jobs change, so everyone gets a turn.`, 'No friend getting a turn', 'is not what happens. A friend gets a turn.', ['helper turn']]]);
 // Yes or no about what the lines say, five Yes rows and five No, each topic asked both ways but a job, whose row carries its job's key.
 // The jobs changing is asked by the turn bank alone (this pass's own rounds read: a yes or no row on the turn, drawn first, left the
 // turn bank nothing to ask in one round of ten), and the chart is asked both ways instead.
@@ -80726,7 +80750,7 @@ const HY3 = [
   ['Does the door holder walk first in the line?', 'No', 'No. The door holder holds the door open.', 'would mean the door holder walks first, but the door holder holds the door open.', ['helper door holder']],
   ['Does the plant helper give our plant water?', 'Yes', 'Yes. The plant helper gives our plant a little water.', 'would mean the plant helper does not give the plant water, but the plant helper does.', ['helper plant helper']],
   ['Does the snack helper give our plant water?', 'No', 'No. The snack helper passes out the plates for snack.', 'would mean the snack helper gives the plant water, but the snack helper passes out the plates.', ['helper snack helper']],
-  ['Does a grown-up help you do your job?', 'Yes', 'Yes. A grown-up helps you do your job.', 'would mean a grown-up does not help you, but a grown-up helps.', ['helper grown-up']],
+  ['Can a grown-up help you do your job?', 'Yes', 'Yes. A grown-up can help you do your job.', 'would mean no grown-up can help you, but a grown-up can.', ['helper grown-up']],
   ['Do you have to do your job all alone?', 'No', 'No. A grown-up helps you. You do not have to do it all alone.', 'would mean you do it all alone, but a grown-up helps.', ['helper grown-up']],
   ['Does the helper chart show whose job is whose?', 'Yes', 'Yes. The helper chart shows whose job is whose.', 'would mean the helper chart does not show whose job is whose, but it does.', ['helper chart']],
   ['Is the helper chart a list of our snacks?', 'No', 'No. The helper chart is a list of our helper jobs.', 'would mean the helper chart is a list of snacks, but it lists our jobs.', ['helper chart']]];
@@ -80874,17 +80898,18 @@ const CYN4 = [
   ['Do the crayons go in the bin with a block on it?', 'No', 'No. The crayons go in the bin with a crayon on it.', 'would mean the crayons go in the bin with a block on it, but they do not.', ['care bin']],
   ['Do you wait for someone to ask you to clean up?', 'No', 'No. You put things back all by yourself, without being asked.', 'would mean you wait for someone to ask you, but you do it all by yourself.', ['care home']],
   ['When you are done, do you put things back all by yourself?', 'Yes', 'Yes. You put things back all by yourself, without being asked.', 'would mean you wait to be asked, but you put things back all by yourself.', ['care home']]];
-// A yes or no row: its question, its answer, the explanation, the wrong answer's reason and its keys.
-const obYesNo = (rng, [ask, answer, explain, why, about]) => { const wrong = answer === 'Yes' ? 'No' : 'Yes';
-  return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [], aboutWords: about }; };
+// A yes or no row: its question, its answer, the explanation, the wrong answer's reason, its keys and, where the question needs one, its setup.
+const obYesNo = (rng, [ask, answer, explain, why, about, story = null]) => { const wrong = answer === 'Yes' ? 'No' : 'Yes';
+  return { type: 'choice', story, prompt: ask, choices: yesNo(rng), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [], aboutWords: about }; };
 Object.assign(GENERATORS, {
-  // Clean-up time (pre-K 3): where a thing goes, in words, when a named child picks it up at clean-up time or is done with it. A question
-  // set at clean-up time is keyed by clean-up time too, since its setup tells what we do then (this pass's own rounds read).
-  'p3-clean-where': (rng) => { const thing = pick(rng, CU3_THINGS); const kid = pick(rng, ['Marcus', 'Odette']); const other = pick(rng, CU3_THINGS.filter((t) => t !== thing));
-    const story = rng() < 0.5 ? `${kid} is done with the ${thing}.` : `It is clean-up time, and ${kid} picks up the ${thing}.`;
+  // Clean-up time (pre-K 3): where a thing goes, in words, when you pick it up or are done with it. Since pass QZ (the keyless read) the setup says
+  // where both things go, the asked one first or second, since crayons live in a box at many homes, and it names no child, since a who question of
+  // the round could then seem to say another child did it.
+  'p3-clean-where': (rng) => { const thing = pick(rng, CU3_THINGS); const other = pick(rng, CU3_THINGS.filter((t) => t !== thing)); const [x, y] = shuffle(rng, [thing, other]);
+    const story = `The ${x} go ${obLower(CU3_PLACE[x])}, and the ${y} go ${obLower(CU3_PLACE[y])}. ${rng() < 0.5 ? `You pick up the ${thing}.` : `You are done with the ${thing}.`}`;
     const right = CU3_PLACE[thing]; const wrong = CU3_PLACE[other];
     return { type: 'choice', story, prompt: `Where do the ${thing} go?`, choices: shuffle(rng, [right, wrong]), answer: right, explain: `${right}. The ${thing} go ${obLower(right)}.`, visual: null, explainVisual: null,
-      whyNot: { [wrong]: { name: `The ${wrong.split(' ').pop()}`, why: 'is where other things go.' } }, alsoRight: [], aboutWords: story.startsWith('It is clean-up time') ? [`clean place ${thing}`, 'clean time'] : [`clean place ${thing}`] }; },
+      whyNot: { [wrong]: { name: `The ${wrong.split(' ').pop()}`, why: 'is where other things go.' } }, alsoRight: [], aboutWords: [`clean place ${thing}`, `clean place ${other}`] }; },
   // Clean-up time (pre-K 3): which thing, by its picture, is for a use or goes in a place, beside one thing the question never fits.
   'p3-clean-which': (rng) => { const [prompt, answer, others, explain, about, kind] = pick(rng, CU3_WHICH); const wrong = pick(rng, others);
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [answer, wrong]), answer, explain, visual: null, explainVisual: null, whyNot: { [wrong]: cu3Not(wrong, kind) }, alsoRight: [], aboutWords: about }; },
@@ -81245,16 +81270,18 @@ const RULES3_WHICH = [
 // the coat comes first, the soap comes after the coat, and snack comes last (pass OB's fix round: the apple's reason, which comes after
 // you wash your hands, told a first wrong tap that the soap came next, and the soap's said it comes next where the next was snack).
 const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, which comes after your coat.', banana: 'is for snack, and snack comes last.' };
+// Since pass QZ (the keyless read) each row says the order of Gordon and Frankie's school first, and asks about them, never you: a child's own school may go
+// another way, and a memory check asks weeks after the lesson.
 const RULES3_NEXT = [
-  ['Gordon comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
-  ['Frankie comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
-  ['You come into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
-  ['Gordon hangs his coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
-  ['Frankie hangs her coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
-  ['You hang your coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
-  ['Gordon washes his hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
-  ['Frankie washes her hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
-  ['You wash your hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']]];
+  ['At Gordon\'s school, first comes the coat, then soap, and last a banana for snack. Gordon comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
+  ['At Frankie\'s school, first comes the coat, then soap, and last a banana for snack. Frankie comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
+  ['Gordon and Frankie go to one school. First comes the coat, then soap, and last a banana for snack. They come into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
+  ['At Gordon\'s school, first comes the coat, then soap, and last a banana for snack. Gordon hangs his coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At Frankie\'s school, first comes the coat, then soap, and last a banana for snack. Frankie hangs her coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['Gordon and Frankie go to one school. First comes the coat, then soap, and last a banana for snack. They hang their coats on their hooks.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At Gordon\'s school, first comes the coat, then soap, and last a banana for snack. Gordon washes his hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
+  ['At Frankie\'s school, first comes the coat, then soap, and last a banana for snack. Frankie washes her hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
+  ['Gordon and Frankie go to one school. First comes the coat, then soap, and last a banana for snack. They wash their hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']]];
 // After a reminder: what Gordon or Frankie can do, stop and fix it, beside going on as before, which the lines say is not safe, not
 // gentle or not our routine, four moments each (the lines' own two among them: Gordon running to the blocks, Frankie shouting for the
 // crayon). The answer is the longer button on half the rows of each child's question, so a later round, which avoids the last rounds'

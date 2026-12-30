@@ -10776,7 +10776,7 @@ const NZ_OLD_ROWS = {
     IDS.every((id) => turn(L.getModule(id).lesson.script)) && !turn(moved), IDS.filter((id) => !turn(L.getModule(id).lesson.script)).join(', '));
   // Every word a question asks with, its setup's, its question's and its worded answer's, is said in its own lesson's lines in one of its
   // simple forms (waits for waiting, sat for sit), but the little words of every sentence. Plants: Stay with it with its lines 9 and 10's
-  // wait taken out, and One thing at a time with its line 6's finish, each caught by the word it lost.
+  // wait taken out (line 10 asks Does she wait for her turn? since pass QZ), and One thing at a time with its line 6's finish, each caught by the word it lost.
   const FUNC = new Set("a an the and or but so to of in on at is are was were be been it its he she her his him herself himself they them their you your i me my we us do does did not no yes this that these those what who whose which how when where why with for from as by then than too up down out all one there here can could will would has have had just very now if about into over while until".split(' '));
   const PAST = { fell: 'fall', took: 'take', felt: 'feel', stood: 'stand', sat: 'sit', kept: 'keep', said: 'say', went: 'go', brought: 'bring', thought: 'think', came: 'come', knew: 'know', heard: 'hear', sang: 'sing', threw: 'throw', thrown: 'throw', got: 'get', had: 'have', built: 'build', left: 'leave', held: 'hold' };
   const norm = (w) => w.toLowerCase().replace(/[^a-z'-]/g, '').replace(/'s$/, '').replace(/^'|'$/g, '');
@@ -10787,7 +10787,7 @@ const NZ_OLD_ROWS = {
       for (const w of text.split(/\s+/).map(norm).filter(Boolean)) if (!FUNC.has(w) && ![...forms(w)].some((f) => said.has(f))) out.add(w); } return [...out]; };
   const words = IDS.flatMap((id) => unsaid(id, L.getModule(id).lesson.script).map((w) => `${id}: ${w}`));
   const sw = L.getModule('stay-with-it').lesson.script; const ot = L.getModule('one-thing-at-a-time').lesson.script;
-  const noWait = unsaid('stay-with-it', sw.map((l, i) => (i === 9 ? { ...l, say: l.say.replace(' She waits for her turn.', '') } : i === 10 ? { ...l, say: l.say.replace(' Did Owl wait for her turn to ask her question? Yes!', '') } : l)));
+  const noWait = unsaid('stay-with-it', sw.map((l, i) => (i === 9 ? { ...l, say: l.say.replace(' She waits for her turn.', '') } : i === 10 ? { ...l, say: l.say.replace(' Does she wait for her turn? Yes!', '') } : l)));
   const noFinish = unsaid('one-thing-at-a-time', ot.map((l, i) => (i === 6 ? { ...l, say: l.say.replace('Did Owl finish her picture? Yes! ', '') } : l)));
   ok(`every word the four lessons' questions ask with is said in their own lines (${words.length} unsaid; Stay with it's lines 9 and 10 without their wait, planted, missing ${noWait.join(', ')}, and One thing at a time's line 6 without its finish, missing ${noFinish.join(', ')}, each caught)`,
     words.length === 0 && noWait.includes('waiting') && noFinish.includes('finish'), words.slice(0, 8).join(' | '));

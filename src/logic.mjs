@@ -17065,7 +17065,7 @@ function PREK_MODULES() { return [
       script: [
         { say: 'Circle, square, circle, square. This pattern repeats the same way each time.', show: { kind: 'pattern', items: ['circle', 'square', 'circle', 'square'] } },
         { say: 'What comes next? Say it out loud. Circle, square, circle, square, circle. A circle comes next.', show: { kind: 'pattern', items: ['circle', 'square', 'circle', 'square', 'circle'] } },
-        { say: 'Square, circle, square, circle, square. What comes next? Say it out loud. Square, circle, square, circle, square, circle. A circle comes next.', show: { kind: 'pattern', items: ['square', 'circle', 'square', 'circle', 'square', 'circle'] } },
+        { say: 'Square, circle, square, circle, square. What comes next? Say it out loud. Square, circle, square, circle, square, circle. A circle comes next, because the two shapes take turns.', show: { kind: 'pattern', items: ['square', 'circle', 'square', 'circle', 'square', 'circle'] } },
         { say: 'A pattern can have three shapes too. Circle, square, triangle, circle, square, triangle. It repeats the same way each time.', show: { kind: 'pattern', items: ['circle', 'square', 'triangle', 'circle', 'square', 'triangle'] } },
         { say: 'When one is missing, say the pattern and listen for the gap. Here the gap comes first. Circle, square, circle, square. The missing one is a circle.', show: { kind: 'pattern', items: ['?', 'square', 'circle', 'square'] } },
         { say: 'Here the gap comes second. Say it out loud. Circle, square, circle, square. The missing one is a square.', show: { kind: 'pattern', items: ['circle', '?', 'circle', 'square'] } },
@@ -18392,7 +18392,7 @@ function PREK_MODULES() { return [
         { say: 'Now the crayon and the box are on the balance, and the box goes down. Is the crayon heavier than the box? No! Is the box heavier than the crayon? Yes, because its side goes down, and the crayon\'s side goes up.', show: { kind: 'weigh', on: ['crayon', 'box'] } },
         // The down kind, both ways (and the yes or no's lighter).
         { say: 'The can is heavier than the sponge. We put them on the balance. Which one will go down? The can, because the can is heavier than the sponge!', show: { kind: 'weigh', on: ['sponge', 'can'] } },
-        { say: 'The feather is lighter than the crayon. We put them on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
+        { say: 'The feather is lighter than the crayon, and here we put them on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
         // The what kind: told heavier, told lighter, and told the same, each over three balances.
         { say: 'The rock is heavier than the box. We put them on the balance. Which picture shows the balance now? It is the one with the rock down, and the box up!', show: { kind: 'weigh', scales: ['box.rock.left', 'box.rock.level', 'box.rock.right'] } },
         { say: 'The rock is lighter than the brick. We put them on the balance. Which picture shows the balance now? The one with the brick down, and the rock up high!', show: { kind: 'weigh', scales: ['rock.brick.right', 'rock.brick.left', 'rock.brick.level'] } },
@@ -19528,7 +19528,7 @@ function PREK_MODULES() { return [
         // The whose kind and the what kind.
         { say: 'Which family has this? It is a kora, so the answer is Amadou\'s family! Jia\'s family plays a flute, and a flute is long and thin.', show: { kind: 'folk', show: 'row.kora.amafam.jiafam' } },
         { say: 'What does Jia\'s family eat? The dumplings! The rice and fish are what Amadou\'s family eats.', show: { kind: 'folk', show: 'row.dumplings.rice' } },
-        { say: 'What does Amadou\'s family fly with the town? The kites! What does Jia\'s family carry with the town at night? The lanterns!', show: { kind: 'folk', show: 'row.kites.lanterns' } },
+        { say: 'What does Amadou\'s family fly with the town? The kites, up in the wind! What does Jia\'s family carry with the town at night? The lanterns, and the whole town comes along!', show: { kind: 'folk', show: 'row.kites.lanterns' } },
         // The both kind, its three ways.
         { say: 'Which one do both families have? The tea! Which one does only Jia\'s family have? The red jacket! Of these two families, only Jia\'s family wears it on the family day.', show: { kind: 'folk', show: 'row.tea.jacket' } },
         { say: 'Which one does only Amadou\'s family have? The boubou! Which one do both families have? The song, because both families sing a song!', show: { kind: 'folk', show: 'row.boubou.song' } },

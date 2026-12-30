@@ -3535,7 +3535,7 @@ STORIES['sorting'] = {
 };
 STORIES['solids'] = {
   about: 'a ball that rolled, a block that stacked, and a party hat that came to a point',
-  more: [{ serial: 'S270', after: 0, alt: 'The ball rolling off the block' }, { serial: 'S1526', after: 2, alt: 'Blocks stacked in a tower' }, { serial: 'S1527', after: 3, alt: 'A can rolling on its side, then standing up' }, { serial: 'S1528', after: 4, alt: 'A party hat on top of the tower' }],
+  more: [{ serial: 'S270', after: 0, alt: 'The ball rolling off the block' }, { serial: 'S1526', after: 2, alt: 'Blocks stacked in a tower' }, { serial: 'S1527', after: 3, alt: 'Two cans on the floor, one rolling on its side and one standing up' }, { serial: 'S1528', after: 4, alt: 'A party hat on top of the tower' }],
   title: 'Roll, stack, point', art: 'S269', cast: [],
   alt: 'A small boy with a ball, a block, a can and a party hat lined up on the floor',
   words: [
@@ -3610,7 +3610,7 @@ STORIES['big-and-small-letters'] = {
 };
 STORIES['letter-sounds'] = {
   about: 'a ball, a buh, and the boy who heard the letter before he saw it',
-  more: [{ serial: 'S285', after: 0, alt: 'The boy saying ball, the teacher asking a question' }, { serial: 'S286', after: 2, alt: 'The boy with his lips pressed together, feeling the pop' }, { serial: 'S1542', after: 4, alt: 'The boy pointing at a bus, then a bird' }, { serial: 'S1543', after: 5, alt: 'A letter B with a ball, a bat, a bug, a bus and a bird around it' }],
+  more: [{ serial: 'S285', after: 0, alt: 'The boy saying ball, the teacher asking a question' }, { serial: 'S286', after: 2, alt: 'The boy with his lips pressed together, feeling the pop' }, { serial: 'S1542', after: 4, alt: 'The boy pointing at a bird, a bus waiting behind it' }, { serial: 'S1543', after: 5, alt: 'A letter B with a ball, a bat, a bug, a bus and a bird around it' }],
   title: 'Buh for ball', art: 'S284', cast: [],
   alt: 'A small boy bouncing a red ball on a playground, a big letter B drawn in the air beside him',
   words: [
@@ -18693,7 +18693,7 @@ STORIES['sleep-k'] = {
 };
 STORIES['my-plate'] = {
   about: 'a plate that was all one color, and the rainbow that fixed it',
-  more: [{ serial: 'S1236', after: 0, alt: 'A plate with only beige food on it' }, { serial: 'S1619', after: 2, alt: 'Red tomatoes and orange carrots on the plate' }, { serial: 'S1620', after: 4, alt: 'A girl crunching a rainbow of fruits and vegetables, then running off full of energy' }, { serial: 'S1621', after: 5, alt: 'A glass of water beside a colorful plate' }],
+  more: [{ serial: 'S1236', after: 0, alt: 'A plate with only beige food on it' }, { serial: 'S1619', after: 2, alt: 'Red tomatoes and orange carrots on the plate' }, { serial: 'S1620', after: 4, alt: 'A girl crunching a carrot at the table, a rainbow of fruits and vegetables on her plate' }, { serial: 'S1621', after: 5, alt: 'A glass of water beside a colorful plate' }],
   title: 'The rainbow plate', art: 'S1235', cast: [],
   alt: 'A small girl at a table with a plate of many colors, a glass of water beside it',
   words: [
@@ -20043,7 +20043,7 @@ STORIES['beat-and-sound'] = {
 };
 STORIES['voices-and-instruments'] = {
   about: 'a hello said five ways, three families of instruments, and a good audience on Monday',
-  more: [{ serial: 'S2902', after: 1, alt: 'Children whispering hello with hands cupped, then calling it across the room' }, { serial: 'S2903', after: 2, alt: 'A silent class with mouths closed and eyes bright, saying hello inside their heads' }, { serial: 'S2904', after: 3, alt: 'A guitar, a flute and a drum on a table, children with eyes closed guessing' }, { serial: 'S2905', after: 4, alt: 'Grown-ups clapping at the end of a spring concert while children bow' }],
+  more: [{ serial: 'S2902', after: 1, alt: 'Children whispering hello with their hands cupped beside their mouths' }, { serial: 'S2903', after: 2, alt: 'A silent class with mouths closed and eyes bright, saying hello inside their heads' }, { serial: 'S2904', after: 3, alt: 'A guitar, a flute and a drum on a table, children with eyes closed guessing' }, { serial: 'S2905', after: 4, alt: 'Grown-ups clapping at the end of a spring concert while children bow' }],
   title: 'Five voices', art: 'S2901', cast: [],
   alt: 'A music teacher holding up five fingers while a class says hello together',
   words: [

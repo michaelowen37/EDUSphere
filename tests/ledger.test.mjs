@@ -133,7 +133,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // The ledger's own prompts still say what a picture is not in some rows (pass MC counted them when the fold arrived); the number
   // may only fall, and a new row says what the picture is (EARMARKS A13). 92 since pass ML (110 before, when 95 rows said it): First Steps' P17, S1421 and S1433
   // say what they show. 91 since pass NZ: S1567, whose prompt said "with no dog behind it", says an empty room behind the door (EARMARKS A189). 90 since pass PP, by its count.
-  const NOT_PROMPT_LIMIT = 90; const saying = all.filter((r) => saysNot(r[3]));
+  const NOT_PROMPT_LIMIT = 66; const saying = all.filter((r) => saysNot(r[3]));
   ok(`ledger prompts that say what the picture is not stay at or under ${NOT_PROMPT_LIMIT} and only fall (${saying.length} now)`, saying.length <= NOT_PROMPT_LIMIT && saysNot('A ball, no flowers') === 'no flowers' && saysNot('A ball among plain green leaves') === null, saying.slice(0, 3).map((r) => r[0]).join(','));
   ok('a character-sheet note leaves the folded prompt, and its sheets reach their column when the scene shows a person', noteLeft.length === 0 && sheetsLost.length === 0, [...noteLeft, ...sheetsLost].slice(0, 6).join(','));
   // Hands and skin are said only where a person is drawn: a clock's hands, a fox's face, a cube's flat face, a mother duck or a
@@ -281,6 +281,22 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
       && lines.every((l) => l[col('model')] === modelFor(l[col('serial')]) && l[col('model')] === MODEL)
       && lines.filter((l) => coloringKind(l[col('serial')]) && l[col('group')] !== TRIAL_GROUP).every((l) => inColorGroup(l) === inColoringSet(l[col('serial')]))
       && lines.filter((l) => l[col('references to attach')]).every((l) => l[col('references to attach')].split(', ').every((x) => /^[A-Z][a-z]+ - \d \(C\d+\)$/.test(x))), names.join(', '));
+    // One face for each person at every age (pass QY, EARMARKS L14). In plain terms: each person's first reference is painted from its
+    // words alone and stands first in their group, and every other age is an edit of that one picture, so its row attaches it, its prompt
+    // opens by asking for the same person, and its settings say which picture to upload. Plants: a second age that attaches nobody, one
+    // that opens as a new description, and a group whose first reference comes second, each caught; a one-age person (Jaxon) is let by.
+    { const { FIRST_REFERENCE, referenceLabel } = await import('../tools/prompts-csv.mjs');
+      const cell = (l, n) => l[col(n)];
+      const offs = (rows) => CAST_ORDER.flatMap((who) => { const first = FIRST_REFERENCE[who];
+        const mine = rows.filter((l) => cell(l, 'group') === `${who}: references`); const out = [];
+        if (!mine.length || cell(mine[0], 'serial') !== first || cell(mine[0], 'references to attach')) out.push(`${who}: first`);
+        for (const l of mine.slice(1)) if (cell(l, 'references to attach') !== referenceLabel(first) || !/^Using the attached reference image, show the same (man|woman) /.test(cell(l, 'prompt (bans folded in)')) || !cell(l, 'settings').includes(`upload ${referenceLabel(first)}`)) out.push(cell(l, 'serial'));
+        return out; });
+      const change = (serial, name, to) => lines.map((l) => (cell(l, 'serial') === serial ? l.map((x, i) => (i === col(name) ? to : x)) : l));
+      const swapped = (() => { const at = lines.findIndex((l) => cell(l, 'serial') === FIRST_REFERENCE.Mike); const c = [...lines]; [c[at], c[at + 1]] = [c[at + 1], c[at]]; return c; })();
+      ok(`every person's first reference is painted first, from its words alone, and each other age (${sheetsListed.length - CAST_ORDER.length}) is an edit that uploads it; an age that attaches nobody, one written as a new person and a first reference that comes second, planted, each caught (EARMARKS L14)`,
+        sheetsListed.length >= 26 && offs(lines).length === 0 && offs(change('C15', 'references to attach', '')).join() === 'C15'
+        && offs(change('C20', 'prompt (bans folded in)', 'A boy of fourteen with neat dark hair.')).join() === 'C20' && offs(swapped).includes('Mike: first'), offs(lines).join(', ')); }
     // The trial (Q44, and Q145 since pass OG): five pages, one each of pre-K 3, pre-K 4, kindergarten and grade 2 and one letter
     // page, each painted once on Nano Banana 3 with no reference and no style, then saved as its level's coloring style, and none of
     // them listed again later while the trial waits (until pass OG each was listed twice, on Nano Banana 2.1 and on Lucid Origin).
@@ -323,7 +339,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
     const shapeOf = (l) => /^(\d+:\d+) \(asked in the prompt\)/.exec(settingsOf(l).split(', ').slice(1).join(', '));
     const refsOf = (l) => l[col('references to attach')].split(', ').filter(Boolean);
     // What a row's naming sentence must be, worked out here from the references column alone (the person before " - ", in order).
-    const namingFor = (l) => { const who = refsOf(l).map((x) => x.split(' - ')[0]); if (!who.length || /^U\d/.test(l[col('serial')])) return '';
+    const namingFor = (l) => { const who = refsOf(l).map((x) => x.split(' - ')[0]); if (!who.length || /^[UC]\d/.test(l[col('serial')])) return '';
       const keep = 'the face, eye color, skin tone, hair color and build shown';
       if (who.length === 1) return `The attached reference image shows ${who[0]}, who keeps ${keep} there.`;
       const list = who.length === 2 ? who.join(' and ') : `${who.slice(0, -1).join(', ')} and ${who[who.length - 1]}`;
@@ -402,8 +418,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const sheetOf = Object.fromEntries(sheetsListed.map((s) => [s, Object.keys(LOOK).find((n) => by[s][2].startsWith(n))]));
   // 121 since pass MK (124 before): Mike's three rows in The ball that rolled away write him out now. 118 since pass ML: Three
   // stones' S1, S29 and S1448 write him out too. 117 since pass NY: CS494's speech card, whose word audience the person reading
-  // no longer takes for a person (Q133), attaches no sheet.
-  const UNWRITTEN_SHEET_LIMIT = 117; let attached = 0; const unwrittenSheets = [];
+  // no longer takes for a person (Q133), attaches no sheet. 112 since pass QY: The robot that listened's five rows (CS373 to CS378) write Mike out.
+  const UNWRITTEN_SHEET_LIMIT = 112; let attached = 0; const unwrittenSheets = [];
   for (const [serial, , , prompt, bans] of all) {
     const f = foldPrompt(prompt, bans); const body = f.prompt.toLowerCase();
     for (const s of (f.sheets || '').split(/[,\s]+/).filter(Boolean)) { attached++; const who = sheetOf[s]; if (!who || !LOOK[who].some((w) => body.includes(w))) unwrittenSheets.push(`${serial}:${s}`); }
@@ -955,7 +971,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // Since round two's story read (its S9): hair trimmed low is the same cut in yet other words, and The bridge that sagged's boy wore it
   // through round one's fixes, in Mike's own course, unseen by the words above. So trimmed low, trimmed close and trimmed short are read
   // too; his five rows' old words are planted on his first row and caught, and his new look, soft springy coils, passes.
-  const MIKE = /shaved-short haircut and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved|cropped close|close-cropped|cropped short|trimmed (?:low|close|short))/;
+  const MIKE = /shaved-short haircut(?:, olive-toned tan skin)? and curious brown eyes/; const SHORT_CUT = /\b(?:buzz cut|crew cut|shaved|cropped close|close-cropped|cropped short|trimmed (?:low|close|short))/;
   const offenders = (text) => personReads(text).filter((x) => x.group === 'boy' && SHORT_CUT.test(x.words) && !MIKE.test(x.words)).map((x) => x.serial);
   const mikes = personReads(ledger).filter((x) => x.group === 'boy' && MIKE.test(x.words)).length; const now = offenders(ledger);
   const plant = offenders(ledger.split('A small boy with wavy red hair over his ears and round cheeks,').join('A small boy with a red buzz cut and round cheeks,')).includes('S4103');
@@ -1045,7 +1061,7 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   const pageSkin = (rows) => rows.filter(([serial, , , prompt]) => { const m = /^([DLG])(\d+)$/.exec(serial); return !!m && Number(m[2]) >= ({ D: 301, L: 27, G: 2 })[m[1]] && /\bskin\b/i.test(body(prompt)); }).map((r) => r[0]);
   const cast = readFileSync('docs/CHARACTERS.md', 'utf8'); const table = (cast.split('## Skin, the same in every picture')[1] || '').split('\n## ')[0];
   const words = Object.fromEntries([...table.matchAll(/^\| (Mike|Savanah|Jaxon|Harlow|Georgette|Frederick|Chloe) \| ([a-z -]+skin[a-z -]*) \|/gm)].map((m) => [m[1], m[2].trim()]));
-  const sheetPeople = { C1: 'Mike', C2: 'Mike', C3: 'Chloe', C4: 'Chloe', C12: 'Chloe', C5: 'Frederick', C6: 'Frederick', C13: 'Frederick', C7: 'Savanah', C8: 'Savanah', C9: 'Jaxon', C10: 'Harlow', C11: 'Georgette', C14: 'Georgette', U2: 'Frederick', U3: 'Chloe', U4: 'Georgette', U5: 'Mike' };
+  const sheetPeople = { C1: 'Mike', C2: 'Mike', C3: 'Chloe', C4: 'Chloe', C12: 'Chloe', C5: 'Frederick', C6: 'Frederick', C13: 'Frederick', C7: 'Savanah', C8: 'Savanah', C9: 'Jaxon', C10: 'Harlow', C11: 'Georgette', C14: 'Georgette', C15: 'Mike', C16: 'Mike', C17: 'Mike', C18: 'Chloe', C19: 'Chloe', C20: 'Frederick', C21: 'Frederick', C22: 'Georgette', C23: 'Georgette', C24: 'Savanah', C25: 'Savanah', C26: 'Savanah', U2: 'Frederick', U3: 'Chloe', U4: 'Georgette', U5: 'Mike' };
   const looksOff = (rows) => Object.entries(sheetPeople).filter(([serial, who]) => { const r = rows.find((x) => x[0] === serial); if (!r || !words[who]) return true;
     const text = body(r[3]); const w = words[who]; return !text.includes(w); }).map(([s]) => s);   // the table's words exactly (round one's code read: U2's turned-round form had passed)
   const rows = rowsOf(ledger); const newPeople = rows.filter(([serial, , scene]) => isNew(serial) && person(scene)).length;

@@ -424,7 +424,7 @@ function TracePad({ letter, paths, onChange, disabled = false, tone = null, chec
   return (
     <svg ref={ref} viewBox={`0 0 ${wide} 100`} role="img" data-trace-wide={wide} aria-label={def && def.dots ? `Connect the dots to make a ${letter}` : def && def.line ? 'Draw along the line' : `Trace ${letter}`}
       onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerLeave={end} onPointerCancel={end}
-      style={{ width: '100%', maxWidth: wide > 100 ? 340 : tight === 'word' ? 246 : tight ? 276 : 320, aspectRatio: `${wide} / 100`, display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16, touchAction: 'none', cursor: 'crosshair' }}>
+      style={{ width: '100%', maxWidth: wide > 100 ? (tight ? 262 : 340) : (tight === 'word' ? 246 : tight ? (wide < 100 ? 258 : 276) : 320) * (wide / 100), aspectRatio: `${wide} / 100`, display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16, touchAction: 'none', cursor: 'crosshair' }}>
       {def && def.dots && def.strokes[0].map((p, i) => (i === def.strokes[0].length - 1 && p.join() === def.strokes[0][0].join() ? null : (
         <g key={`dot-${i}`}><circle cx={p[0]} cy={p[1]} r="5" fill={C.gold} /><text x={p[0]} y={p[1] - 7} fontSize="7" textAnchor="middle" fill={C.ink} fontFamily={FONT}>{i + 1}</text></g>
       )))}
@@ -460,7 +460,7 @@ const PACES = [26, 40, 65]; // units per second: slower on request, the pre-K pa
 function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0, ruled = false }) {
   const def = TRACE_LETTERS[letter];
   if (!def) return null;
-  const strokes = def.strokes; const wide = def.wide || 100;
+  const strokes = def.strokes; const wide = def.wide || 100;   // a shape narrower than its height, as 11 is, is drawn no taller than the rest (pass QX's screen read)
   const lengths = strokes.map((st, i) => strokeLength(st, cornersOf(def, i)) + (cornersOf(def, i) ? 1 : 0)); // a curve's length is sampled, plus a unit so its dash always covers it
   const speed = PACES[Math.max(0, Math.min(2, (pace === 'quick' ? 2 : 1) + nudge))]; // the lesson's own pace, nudged slower or faster by the student
   const rest = 1.8; // seconds with the finished shape before it draws again
@@ -468,7 +468,9 @@ function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0, ruled = fals
   const id = `edu-tr-${String(letter).replace(/[^a-z0-9]/gi, '')}`;
   let t = 0.5;
   const frames = strokes.map((st, i) => { const dur = lengths[i] / speed; const a = (t / cycle) * 100; const b = ((t + dur) / cycle) * 100; t += dur + 0.5; return { a, b }; });
-  const css = frames.map((f, i) => `@keyframes ${id}-${i} { 0%, ${f.a.toFixed(2)}% { stroke-dashoffset: ${lengths[i].toFixed(2)}; } ${f.b.toFixed(2)}%, 100% { stroke-dashoffset: 0; } }`).join('\n');
+  // A stroke not yet drawn starts its dash half a unit past its end, in a gap two units wide, so no round dot shows on it early (pass QX's screen read:
+  // rounded to two places, the 7 of 17 had a dot at its foot and the 8 of 18 one at its top while the 1 was being drawn).
+  const css = frames.map((f, i) => `@keyframes ${id}-${i} { 0%, ${f.a.toFixed(2)}% { stroke-dashoffset: ${(lengths[i] + 0.5).toFixed(2)}; } ${f.b.toFixed(2)}%, 100% { stroke-dashoffset: 0; } }`).join('\n');
   const points = (st) => st.map((pt) => pt.join(',')).join(' ');
   const a = strokes[0][0]; const { tip, ux, uy } = arrowOnStroke(strokes[0], cornersOf(def, 0));
   // A small filled arrowhead inside the ink's width (pass KB): it shows on the gray guide ahead of the pen and disappears under
@@ -478,7 +480,7 @@ function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0, ruled = fals
   const wing = (side) => [tip[0] - ux * 6 + side * uy * 2, tip[1] - uy * 6 - side * ux * 2];
   return (
     <svg key={animKey} viewBox={`0 0 ${wide} 100`} role="img" aria-label={def.dots ? `Connect the dots to make a ${letter}` : def.line ? 'A line drawing itself' : `${letter} drawing itself`}
-      style={{ width: '100%', maxWidth: wide > 100 ? 320 : shortPhone() ? 196 : 230, aspectRatio: `${wide} / 100`, display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16 }}>
+      style={{ width: '100%', maxWidth: wide > 100 ? 320 : (shortPhone() ? 196 : 230) * (wide / 100), aspectRatio: `${wide} / 100`, display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 16 }}>
       {/* 196 pixels square on a short phone since pass MZ (EARMARKS A80): at 230 the say-along line that shows how to trace L put its
           Next 14 pixels under a 375 by 667 phone's fold in the dark theme, the last older line there. */}
       {ruled && <QVR5Rules x0={0} x1={100} rule={qvr5Rule(letter)} ink={C.muted} w={0.9} />}
@@ -487,7 +489,7 @@ function TraceDemo({ letter, animKey = 0, pace = 'slow', nudge = 0, ruled = fals
       {def.dots && strokes[0].map((pt, i) => (i === strokes[0].length - 1 && pt.join() === strokes[0][0].join() ? null : <circle key={`dot-${i}`} cx={pt[0]} cy={pt[1]} r="5" fill={C.gold} />))}
       {!def.dots && strokes.map((st, i) => <path key={`guide-${i}`} d={strokeD(st, cornersOf(def, i))} fill="none" stroke={C.line} strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />)}
       {strokes.map((st, i) => <path key={`ink-${i}`} className="edu-trace-draw" d={strokeD(st, cornersOf(def, i))} fill="none" stroke={C.green} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"
-        style={{ strokeDasharray: lengths[i], strokeDashoffset: 0, animation: `${id}-${i} ${cycle.toFixed(2)}s linear infinite` }} />)}
+        style={{ strokeDasharray: `${lengths[i].toFixed(2)} ${(lengths[i] + 2).toFixed(2)}`, strokeDashoffset: 0, animation: `${id}-${i} ${cycle.toFixed(2)}s linear infinite` }} />)}
       <circle cx={a[0]} cy={a[1]} r="4.5" fill={C.green} />
       {/* The dots' numbers are drawn after the ink, each with a halo of the card's color, so a finished picture still shows every
           number its line counts (pass ML, the code check's second read: the house hid its 4 and 5, the star its 2, 5, 7 and 10). */}
@@ -564,12 +566,12 @@ function QVR5Demo({ text, animKey = 0, nudge = 0 }) {
   const frames = parts.map((p) => { const dur = p.len / speed; const a = (t / cycle) * 100; const b = ((t + dur) / cycle) * 100; t += dur + p.rest; return { a, b }; }); const secs = `${cycle.toFixed(2)}s`;
   return (
     <svg key={animKey} data-trace-words={text} viewBox={`0 0 ${W} 122`} role="img" aria-label={`${text} writing itself on the lines`} style={{ width: '100%', maxWidth: Math.min(320, Math.round((150 * W) / 122)), height: 'auto', display: 'block', margin: '0 auto', background: C.surface, border: `2px solid ${C.line}`, borderRadius: 12 }}>
-      <style>{frames.map((f, i) => `@keyframes ${id}-${i} { 0%, ${f.a.toFixed(2)}% { stroke-dashoffset: ${parts[i].len.toFixed(2)}; } ${f.b.toFixed(2)}%, 100% { stroke-dashoffset: 0; } }`).join('\n')}</style>
+      <style>{frames.map((f, i) => `@keyframes ${id}-${i} { 0%, ${f.a.toFixed(2)}% { stroke-dashoffset: ${(parts[i].len + 0.5).toFixed(2)}; } ${f.b.toFixed(2)}%, 100% { stroke-dashoffset: 0; } }`).join('\n')}</style>
       <QVR5Rules x0={2} x1={W - 2} rule={QVR5_LINES} ink={C.muted} />
       <g transform={`translate(${pad} 0)`}>
         {s.items.map((it) => <QVR5Letter key={it.i} it={it} ink={C.line} w={9} />)}
         {parts.map((p, i) => { const times = `0;${(frames[i].a / 100).toFixed(4)};${(frames[i].b / 100).toFixed(4)};1`; return <g key={i} transform={`translate(${p.it.dx.toFixed(2)} ${p.it.dy.toFixed(2)}) scale(${p.it.k.toFixed(4)})`}>
-          <path className="edu-trace-draw" d={p.d} fill="none" stroke={C.green} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: p.len, strokeDashoffset: 0, animation: `${id}-${i} ${secs} linear infinite` }} />
+          <path className="edu-trace-draw" d={p.d} fill="none" stroke={C.green} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: `${p.len.toFixed(2)} ${(p.len + 2).toFixed(2)}`, strokeDashoffset: 0, animation: `${id}-${i} ${secs} linear infinite` }} />
           {!prefersReducedMotion() && <circle r="5" fill={C.gold} stroke="#fff" strokeWidth="1.5" opacity="0">
             <animateMotion dur={secs} repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes={times} path={p.d} />
             <animate attributeName="opacity" dur={secs} repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes={times} /></circle>}
@@ -7473,6 +7475,7 @@ Object.assign(QST2UI_DRAW, {
   fish: { many: qxnuiBig((sw) => <g>{qxnuiTank(50, 72, 1.15, sw)}{[[20, 22, 150], [50, 14, 180], [80, 22, 210]].map(([x, y, r]) => <g key={x}>{qst2Hand(x, y, 0.8, r, sw)}</g>)}{[[34, 40], [48, 38], [62, 41], [42, 46], [57, 46]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="2" fill={QST2UI.wood} {...qst2St(sw * 0.6)} />)}</g>),
     page: qxnuiBig((sw) => qxnuiPage(50, 50, 1.3, sw, <g>{qxnuiFish(-2, -23, 0.72, sw)}{[-10, 0, 10, 20, 29].map((y, i) => <g key={y}><rect x="-20" y={y - 3.6} width="7" height="7" fill="#FFFFFF" {...qst2St(sw)} />{i < 2 ? qst2Ink(`M-19 ${y} L-17 ${y + 2} L-13 ${y - 4}`, 2.2, QST2UI.green) : null}{qst2Ink(`M-7 ${y} L${[14, 18, 12, 16, 9][i]} ${y}`, 2.6)}</g>)}</g>)) },
   file: { folder: qxnuiBig((sw) => <g><path d="M10 26 L40 26 L46 34 L90 34 L90 88 L10 88 Z" fill="#D9982C" {...qst2St(sw)} /><rect x="24" y="14" width="42" height="50" fill="#FFFFFF" {...qst2St(sw)} />{qxnuiFish(43, 30, 0.8, sw)}<path d="M10 46 L90 46 L90 88 L10 88 Z" fill={QST2UI.yellow} {...qst2St(sw)} /><rect x="26" y="60" width="48" height="14" rx="3" fill="#FFFFFF" {...qst2St(sw)} />{qst2Ink('M32 67 L68 67', 3)}</g>),
+    any: qxnuiBig((sw) => <g><path d="M10 26 L40 26 L46 34 L90 34 L90 88 L10 88 Z" fill="#D9982C" {...qst2St(sw)} />{[[22, 18], [32, 12]].map(([x, y]) => <rect key={x} x={x} y={y} width="42" height="50" fill="#FFFFFF" {...qst2St(sw)} />)}<path d="M39 22 L66 22 M39 30 L60 30 M39 38 L64 38" fill="none" stroke={QST2UI.steelDark} strokeWidth="2.6" strokeLinecap="round" /><path d="M10 46 L90 46 L90 88 L10 88 Z" fill={QST2UI.yellow} {...qst2St(sw)} /><rect x="26" y="60" width="48" height="14" rx="3" fill="#FFFFFF" {...qst2St(sw)} />{qst2Ink('M32 67 L68 67', 3)}</g>),
     mess: qxnuiBig((sw) => <g>{[[22, 40, -10], [50, 54, 4], [78, 40, 11]].map(([x, y, r]) => <g key={x} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 14} y={y - 20} width="28" height="38" fill="#FFFFFF" {...qst2St(sw)} />{qst2Mark(x, y, 1)}</g>)}</g>),
     tiny: qxnuiBig((sw) => qxnuiPage(50, 50, 1.3, sw, <g>{qxnuiFish(-2, -15, 1.1, sw)}{qst2Ink('M-8 9 L6 9 M-8 13 L6 13 M-8 17 L2 17', 1.4)}</g>)),
     big: qxnuiBig((sw) => qxnuiPage(50, 50, 1.3, sw, <g>{qxnuiFish(-2, -21, 0.9, sw)}<text x="0" y="10" textAnchor="middle" fontSize="18" fontWeight="700" fontFamily="Verdana, Geneva, sans-serif" fill={OH1_INK}>Feed</text><text x="0" y="27" textAnchor="middle" fontSize="18" fontWeight="700" fontFamily="Verdana, Geneva, sans-serif" fill={OH1_INK}>him</text></g>)),
@@ -8311,8 +8314,10 @@ const qxfSign = (t, n, sw) => (t === 'bus' ? <g>{qxfPage}{qxfP('M8 18 Q8 10 16 1
     : t === 'door' ? <g><rect width="100" height="100" fill={QXFUI.sand} />{qxfP('M20 4 H80 V102 H20 Z', QXFUI.red, sw)}{qxfP('M29 12 H71 V60 H29 Z', QXFUI.cream, sw)}<circle cx="71" cy="72" r="4" fill={QXFUI.gold} {...quaSt(sw)} />{qxfDigit(50, 52, 46, n)}</g>
       : <g><rect width="100" height="100" fill={QXFUI.sky} /><path d="M50 84 Q58 90 48 95 Q42 98 46 102" fill="none" {...quaSt(sw * 1.4)} />{qxfP('M50 3 L88 40 L50 85 L12 40 Z', '#F3B4C6', sw)}{qxfDigit(50, 58, 46, n)}</g>);
 // Two rows matched one to one, each thing under its partner, with a line between the two; w or v spreads one row and draws no lines.
-const qxfMatch = (f, sw) => { const at = (n, wide, tight) => (i) => (wide ? 9 + i * (202 / Math.max(1, n - 1)) : tight ? 40 + i * 15.500 : 11 + i * 22); const top = at(f.m, f.w === 'w', f.w === 'v'); const low = at(f.n, f.w === 'v', f.w === 'w'); const k = f.w ? 0.15 : 0.2; const h = k * 50; const N = (n) => Array.from({ length: n }, (_, i) => i); const X = (g, i) => Math.min(220 - h - 1, Math.max(h + 1, g(i)));
-  return <g><rect width="220" height="76" fill={QXFUI.page} />{!f.w && N(Math.min(f.m, f.n)).map((i) => <path key={i} d={`M${X(top, i)} 29 V47`} fill="none" {...quaSt(sw * 1.5)} />)}{N(f.m).map((i) => qvs1Icon(f.x, X(top, i) - h, 17 - h, k))}{N(f.n).map((i) => qvs1Icon(f.b, X(low, i) - h, 59 - h, k))}</g>; };
+// Two rows to match one to one. Partners stand in the middle of the picture, as big as the longer row lets them be (the screen read, pass QX: they were
+// drawn for ten, so six dogs stood 20 pixels wide on the left with a third of the picture empty). A row spread wide keeps its own places.
+const qxfMatch = (f, sw) => { const most = Math.max(f.m, f.n); const step = Math.min(31, 190 / Math.max(1, most - 1)); const x0 = 110 - (step * (most - 1)) / 2; const at = (n, wide, tight) => (i) => (wide ? 9 + i * (202 / Math.max(1, n - 1)) : tight ? 40 + i * 15.500 : x0 + i * step); const top = at(f.m, f.w === 'w', f.w === 'v'); const low = at(f.n, f.w === 'v', f.w === 'w'); const k = f.w ? 0.15 : Math.min(0.27, step * 0.0091); const h = k * 50; const N = (n) => Array.from({ length: n }, (_, i) => i); const X = (g, i) => Math.min(220 - h - 1, Math.max(h + 1, g(i)));
+  return <g><rect width="220" height="76" fill={QXFUI.page} />{!f.w && N(Math.min(f.m, f.n)).map((i) => <path key={i} d={`M${X(top, i)} ${17 + h + 1.4} V${59 - h - 1.4}`} fill="none" {...quaSt(sw * 1.5)} />)}{N(f.m).map((i) => qvs1Icon(f.x, X(top, i) - h, 17 - h, k))}{N(f.n).map((i) => qvs1Icon(f.b, X(low, i) - h, 59 - h, k))}</g>; };
 const qxfStand = (t, h, x, base, sw) => { const H = [0, 26, 48, 70][h]; const y = base - H; if (t === 'tower') { const n = [0, 2, 4, 6][h]; const b = H / n; return <g key={x}>{Array.from({ length: n }, (_, i) => <path key={i} d={`M${x - 10} ${base - b * (i + 1)} h20 v${b} h-20 Z`} fill={i % 2 ? QXFUI.gold : QXFUI.blue} {...quaSt(sw)} />)}</g>; }
   if (t === 'candle') return <g key={x}>{qxfP(`M${x - 8} ${y + 11} h16 V${base} h-16 Z`, QXFUI.pink, sw)}{qxfP(`M${x} ${y} Q${x + 6} ${y + 7} ${x} ${y + 11} Q${x - 6} ${y + 7} ${x} ${y} Z`, QXFUI.gold, sw)}</g>;
   if (t === 'ladder') return <g key={x}><path d={`M${x - 9} ${y} V${base} M${x + 9} ${y} V${base}${Array.from({ length: h * 2 }, (_, i) => ` M${x - 9} ${y + 6 + i * 11} h18`).join('')}`} fill="none" {...quaSt(sw * 2.2)} /></g>;
@@ -8819,7 +8824,7 @@ const qtcduiWho = (key, x, y, s, o, sw0) => { const sw = sw0 / Math.max(0.5, s);
     <path d={o.long ? 'M-14 -12 L-12.5 -42 Q-12 -47 -6 -47.6 L6 -47.6 Q12 -47 12.5 -42 L14 -12 Z' : 'M-11.5 -24 L-12.5 -42 Q-12 -47 -6 -47.6 L6 -47.6 Q12 -47 12.5 -42 L11.5 -24 Z'} fill={o.top} {...st} />
     {o.front ? <path d={`M-4 -47 L4 -47 L5 ${o.long ? -12 : -24} L-5 ${o.long ? -12 : -24} Z`} fill={o.front} {...st} /> : null}{o.medals ? <g>{[0, 4.4].map((dx) => <circle key={dx} cx={4 + dx} cy="-39" r="2" fill={F.gold} {...op4uiSt(sw * 0.7)} />)}</g> : null}
     <circle cx="0" cy="-61" r="13.5" fill={o.skin || OE3_HAND_YELLOW} {...st} /><path d="M-13.5 -61 Q-15 -76 0 -76 Q15 -76 13.5 -61 Q9 -69 0 -69 Q-9 -69 -13.5 -61 Z" fill={o.hair || F.brownDark} {...st} />
-    <circle cx="-4.4" cy="-61" r="1.7" fill={OH1_INK} /><circle cx="4.4" cy="-61" r="1.7" fill={OH1_INK} />{o.mouth === 'talk' ? <ellipse cx="0" cy="-54" rx="3" ry="2.3" fill="#8E3B3B" {...op4uiSt(sw * 0.7)} /> : o.mouth === 'calm' ? <path d="M-3.4 -54.4 L3.4 -54.4" fill="none" {...op4uiSt(sw)} /> : <path d="M-4.4 -56 Q0 -51.8 4.4 -56" fill="none" {...op4uiSt(sw)} />}
+    <circle cx={-4.4 + (o.eyes || 0)} cy="-61" r="1.7" fill={OH1_INK} /><circle cx={4.4 + (o.eyes || 0)} cy="-61" r="1.7" fill={OH1_INK} />{o.mouth === 'talk' ? <ellipse cx="0" cy="-54" rx="3" ry="2.3" fill="#8E3B3B" {...op4uiSt(sw * 0.7)} /> : o.mouth === 'calm' ? <path d="M-3.4 -54.4 L3.4 -54.4" fill="none" {...op4uiSt(sw)} /> : <path d="M-4.4 -56 Q0 -51.8 4.4 -56" fill="none" {...op4uiSt(sw)} />}
     {o.hat === 'tricorn' ? <path d="M-19 -68 Q-9 -74 0 -70 Q9 -74 19 -68 Q10 -84 0 -84 Q-10 -84 -19 -68 Z" fill={F.dark} {...st} /> : o.hat === 'cap' ? <><path d="M-13 -69 Q-12 -80 0 -80 Q12 -80 13 -69 Z" fill={o.hatFill || F.coat} {...st} /><path d="M-13 -69 L15 -69 Q17 -65.5 12 -66 L-12 -66 Z" fill={F.dark} {...st} /></> : o.hat === 'wide' ? <><path d="M-22 -69 Q0 -63.5 22 -69 Q0 -75 -22 -69 Z" fill={F.brown} {...st} /><path d="M-10 -70.5 Q-10 -84 0 -83 Q10 -84 10 -70.5 Z" fill={F.brown} {...st} /></> : null}
     {[[L, -1], [R, 1]].slice(0, o.one ? 1 : 2).map(([h, side]) => qtcduiArm(side, `M${side * 11} -43 L${mid(h, side).join(' ')} L${h.join(' ')}`, o.sleeve || o.top, h, sw, o.skin))}</g>; };
 // A little flag of the United States on a stick, its pole's foot at x, y and up its height.
@@ -10093,6 +10098,8 @@ const qxmuiThink = (sw, x, y, art) => <><path d={`M${x - 23} ${y} Q${x - 26} ${y
 const qxmuiLines = (x, y, w, n, sw) => Array.from({ length: n }, (_, i) => <path key={i} d={`M${x} ${y + i * 6} L${x + w - (i % 2) * 5} ${y + i * 6}`} stroke={QTCDUI.grey} strokeWidth={sw * 1.4} strokeLinecap="round" />);
 // The tube of strong glue: its own picture tile, and small in the older kid's hand when Arvid says no (a marker was in that hand until the accuracy read of pass QX).
 const qxmuiGlue = (sw) => <><path d="M26 92 L30 42 L70 42 L74 92 Z" fill={QTCDUI.gold} {...op4uiSt(sw * 1.2)} /><path d="M38 42 L46 20 L54 20 L62 42 Z" fill={QTCDUI.dark} {...op4uiSt(sw)} /><path d="M24 86 L76 86 L76 95 L24 95 Z" fill={QTCDUI.white} {...op4uiSt(sw)} /><path d="M40 52 L60 52 L60 76 L40 76 Z" fill={QTCDUI.white} {...op4uiSt(sw)} /><path d="M45 58 Q55 60 50 65 Q45 70 55 71" fill="none" stroke={QTCDUI.coat} strokeWidth="3" strokeLinecap="round" /></>;
+// The grown-up a boy goes to in the lesson on teasing (pass QX's screen read).
+const qxmuiAdult = (sw) => qtcduiWho('t', 73, 98, 1.12, { as: 'grown-up', skin: '#E3B48C', top: '#4C72B0', legs: '#22305C', hair: '#5A3420', long: true, tail: true, mouth: 'calm', l: [-18, -34] }, sw);
 const QXMUI_DRAW = {
   // ---- Two faces, and what bullying does.
   laugh: (sw) => <>{qxkuiField(sw)}{qwouiTree(12, 84, 1.7, sw)}{qtcduiWho('u', 34, 95, 0.98, { ...QXMUI.uriel, mouth: 'talk', l: [-20, -58], r: [20, -58] }, sw)}{qtcduiWho('d', 72, 95, 0.98, { ...QXMUI.dem, mouth: 'talk', l: [-6, -32], r: [6, -32] }, sw)}</>,
@@ -10105,11 +10112,12 @@ const QXMUI_DRAW = {
   alone: (sw) => <>{qxkuiField(sw)}{qtcduiWho('a', 16, 68, 0.5, { ...QXMUI.dem, l: [-20, -50], r: [20, -50] }, sw)}{qtcduiWho('c', 44, 68, 0.5, { ...QXMUI.pal, mouth: 'talk', l: [-20, -50], r: [20, -50] }, sw)}<circle cx="30" cy="24" r="6" fill={QTCDUI.red} {...op4uiSt(sw)} />{qtcduiWho('b', 78, 97, 0.98, { ...QXMUI.big, mouth: 'calm', l: [-5, -26], r: [5, -26] }, sw)}</>,
   watch: (sw) => <>{qxkuiField(sw)}{qtcduiWho('b', 14, 66, 0.52, { ...QXMUI.big, mouth: 'talk', r: [24, -46] }, sw)}{qtcduiWho('u', 38, 66, 0.44, { ...QXMUI.uriel, mouth: 'calm' }, sw)}<rect x="52" y="40" width="9" height="52" fill={QTCDUI.brown} {...op4uiSt(sw)} />{qtcduiWho('d', 77, 97, 1, { ...QXMUI.dem, mouth: 'calm', l: [-7, -48], r: [7, -48] }, sw)}</>,
   room: (sw) => <>{qxkuiField(sw)}{qtcduiWho('a', 15, 94, 0.78, { ...QXMUI.uriel, r: [18, -44] }, sw)}{qtcduiWho('b', 40, 94, 0.78, { ...QXMUI.dem, mouth: 'talk', r: [22, -46], l: [-16, -44] }, sw)}{qtcduiWho('c', 85, 94, 0.78, { ...QXMUI.pal, l: [-20, -44] }, sw)}<ellipse cx="62" cy="93" rx="9" ry="3.4" fill="none" stroke={QTCDUI.white} strokeWidth="2.6" strokeDasharray="5 3.4" /></>,
-  note: (sw) => qxmuiRoom(sw, <>{qtcduiWho('u', 34, 98, 1.08, { ...QXMUI.uriel, mouth: 'calm', r: [27, -36] }, sw)}<path d="M60 48 L76 42 L82 56 L66 62 Z" fill={QTCDUI.white} {...op4uiSt(sw)} /><path d="M66 50 q4 -5 7 0 t5 4" fill="none" {...op4uiSt(sw)} /><path d="M58 68 L92 68 L88 98 L62 98 Z" fill={QTCDUI.grey} {...op4uiSt(sw)} /><path d="M70 74 L71 92 M80 74 L79 92" {...op4uiSt(sw)} /></>),
+  note: (sw) => qxmuiRoom(sw, <>{qxmuiAdult(sw)}{qtcduiWho('u', 30, 98, 0.88, { ...QXMUI.uriel, mouth: 'calm', r: [17, -38] }, sw)}<path d="M43 50 L59 46 L63 60 L47 64 Z" fill={QTCDUI.white} {...op4uiSt(sw)} /><path d="M48 54 q4 -5 6 0 t5 2" fill="none" {...op4uiSt(sw)} /></>),
+  adult: (sw) => qxmuiRoom(sw, <>{qxmuiAdult(sw)}{qtcduiWho('u', 30, 98, 0.88, { ...QXMUI.uriel, mouth: 'talk', r: [15, -28] }, sw)}</>),
   side: (sw) => <>{qxkuiField(sw)}<rect x="0" y="86" width="100" height="14" fill={QTCDUI.stone} {...op4uiSt(sw * 0.8)} />{qtcduiWho('d', 34, 95, 1, { ...QXMUI.dem, r: [15, -23] }, sw)}{qtcduiWho('u', 66, 95, 1, { ...QXMUI.uriel, l: [-15, -23] }, sw)}</>,
   // ---- Four places, twice each.
   dry: (sw) => qxmuiPlay(sw), flood: (sw) => qxmuiPlay(sw, true), path: (sw) => qxmuiPath(sw), wire: (sw) => qxmuiPath(sw, true), field: (sw) => qxmuiField(sw), glass: (sw) => qxmuiField(sw, true), house: (sw) => qxmuiHouse(sw), smoke: (sw) => qxmuiHouse(sw, true),
-  back: (sw) => <>{qxkuiField(sw)}{qtcduiWho('g', 28, 96, 1.02, { ...QXMUI.gul, mouth: 'calm', l: [-16, -24], r: [16, -24] }, sw)}<path d="M66 96 Q62 76 78 74 Q94 74 92 96 Z" fill={QTCDUI.green} {...op4uiSt(sw)} /><path d="M70 96 L70 86 L86 86 L86 96 Z" fill={QTCDUI.grey} {...op4uiSt(sw)} />{[0, 1, 2].map((i) => <path key={i} d={`M${56 - i * 5} 92 l-4 3 l4 3`} fill="none" {...op4uiSt(sw * 1.3)} />)}</>,
+  back: (sw) => <>{qxkuiField(sw)}{qtcduiWho('g', 28, 96, 1.02, { ...QXMUI.gul, mouth: 'calm', l: [-16, -24], r: [16, -24] }, sw)}<path d="M62 92 L67 78 L79 76 L85 86 L77 89 L79 96 Z" fill="#8CC7A8" {...op4uiSt(sw * 1.2)} /><path d="M84 97 L88 88 L95 96 Z M60 98 L64 94 L68 98 Z" fill="#8CC7A8" {...op4uiSt(sw)} /><path d="M70 82 L73 87" stroke={QTCDUI.white} strokeWidth="1.8" strokeLinecap="round" />{[0, 1, 2].map((i) => <path key={i} d={`M${55 - i * 5} 92 l-4 3 l4 3`} fill="none" {...op4uiSt(sw * 1.3)} />)}</>,
   tell: (sw) => <>{qxkuiField(sw)}{qtcduiWho('a', 70, 96, 1.08, { ...QXMUI.aunt, mouth: 'calm', l: [-20, -36] }, sw)}{qtcduiWho('g', 31, 96, 0.8, { ...QXMUI.gul, mouth: 'talk', l: [-24, -40], r: [14, -26] }, sw)}</>,
   screen: (sw) => qxmuiTablet(sw, <><path d="M20 30 L80 30 L80 58 L48 58 L38 68 L38 58 L20 58 Z" fill="#F3C9C4" {...op4uiSt(sw)} /><path d="M50 35 L50 46" stroke="#B3261E" strokeWidth="6" strokeLinecap="round" /><circle cx="50" cy="53" r="3.2" fill="#B3261E" /></>),
   game: (sw) => qxmuiTablet(sw, <><rect x="12" y="58" width="76" height="20" fill={QTCDUI.stone} /><path d="M24 60 L26 48 L38 48 L44 38 L60 38 L66 48 L76 50 L76 60 Z" fill={QTCDUI.teal} {...op4uiSt(sw)} />{[36, 65].map((x) => <circle key={x} cx={x} cy="61" r="6" fill={QTCDUI.dark} {...op4uiSt(sw)} />)}{[[24, QTCDUI.red], [36, QTCDUI.gold], [48, QTCDUI.teal]].map(([x, c]) => <circle key={x} cx={x} cy="30" r="4" fill={c} {...op4uiSt(sw)} />)}</>),
@@ -10250,6 +10258,7 @@ const QXLUI_DRAW = {
   nope: (sw) => <>{qxluiRoom(sw)}{qxluiWho('i', 24, 106, 1.06, { ...qxluiHalf(QXLUI_I), l: [-9, -26], r: [9, -26] }, sw)}{qxluiWho('u', 70, 106, 1.14, { ...qxluiHalf(QXLUI_U), l: [-20, -46], r: [10, -26] }, sw)}{qxluiTable(80, sw)}<path d="M52 24 q-4 7 0 14 M88 24 q4 7 0 14" fill="none" stroke={QXLUI.deep} strokeWidth={sw * 1.8} strokeLinecap="round" /><path d="M64 85 h9 q-1 -4 3 -4 q4 0 3 4 h9 v11 h-24 Z" fill={QTCDUI.gold} {...op4uiSt(sw)} /></>,
   helper: (sw) => <>{qxluiRoom(sw)}{qxluiWho('h', 86, 106, 1.1, { as: 'helper', skin: '#6E4428', top: '#6B5B95', legs: null, hair: '#241A14', tail: true, mouth: 'calm' }, sw)}{qxluiWho('u', 53, 108, 0.96, { ...qxluiHalf(QXLUI_U), mouth: 'talk' }, sw)}{qxluiWho('i', 17, 106, 1, { ...qxluiHalf(QXLUI_I), mouth: 'talk', r: [18, -34] }, sw)}{qxluiTable(82, sw)}</>,
   nod: (sw) => <>{qxluiRoom(sw)}{qxluiWho('i', 28, 98, 1.08, { ...QXLUI_I, r: [18, -40] }, sw)}{qxluiWho('u', 74, 98, 1.04, { ...QXLUI_U, mouth: 'talk', l: [-16, -34] }, sw)}<path d="M8 24 l0 14 M5 34 l3 5 l3 -5 M49 24 l0 14 M46 34 l3 5 l3 -5" fill="none" stroke={QXLUI.deep} strokeWidth={sw * 1.6} strokeLinecap="round" /></>,
+  aside: (sw) => <>{qxluiRoom(sw)}{qxluiWho('i', 28, 98, 1.08, { ...QXLUI_I, mouth: 'talk', r: [18, -36] }, sw)}{qxluiWho('u', 74, 98, 1.04, { ...QXLUI_U, eyes: 6 }, sw)}</>,
   back: (sw) => <>{qxluiRoom(sw)}{qxluiWho('u', 72, 98, 1.06, { ...QXLUI_U, feel: 'sad', l: [-16, -34] }, sw)}{qxluiWho('i', 28, 98, 1.08, { ...QXLUI_I, l: [-9, -34], r: [9, -34] }, sw)}<path d="M13.420 32.1 A14.580 14.580 0 0 1 42.580 32.1 Q42 46.7 28 46.7 Q14 46.7 13.420 32.1 Z" fill={QXLUI_I.hair} {...op4uiSt(sw)} /></>,
   phone: (sw) => <><rect width="50" height="100" fill={QXLUI.room} /><rect x="50" width="50" height="100" fill={QXLUI.rug} /><path d="M50 0 L50 100" {...op4uiSt(sw * 1.4)} />{qxluiWho('m', 25, 100, 1.06, { as: 'iskomom', skin: '#B97C50', top: '#D9578C', legs: '#22305C', hair: '#241A14', tail: true, mouth: 'talk', r: [15, -56] }, sw)}{qxluiWho('d', 75, 100, 1.06, { as: 'urieldad', skin: '#F0C9A0', top: '#7C8A55', legs: '#6B4526', hair: '#8A4B22', l: [-15, -56] }, sw)}{[[41, 38], [59, 38]].map(([x, y]) => <rect key={x} x={x - 3} y={y - 9} width="6" height="14" rx="1.8" fill={QTCDUI.dark} {...op4uiSt(sw * 0.8)} />)}</>,
   visit: (sw) => <>{qxluiRoom(sw)}{qxluiWho('i', 26, 104, 1.08, { ...qxluiHalf(QXLUI_I), r: [16, -26] }, sw)}{qxluiWho('u', 74, 104, 1.08, { ...qxluiHalf(QXLUI_U), l: [-16, -26] }, sw)}{qxluiTable(80, sw)}<path d="M34 84 L49 84 L49 88 Q54 86 54 90 Q54 94 49 92 L49 97 L34 97 Z" fill={QTCDUI.gold} {...op4uiSt(sw)} /><path d="M56 83 L70 83 L70 96 L56 96 L56 92 Q61 94 61 90 Q61 86 56 88 Z" fill={QTCDUI.teal} {...op4uiSt(sw)} /></>,
@@ -13744,11 +13753,14 @@ const ONE_PICTURE_CHOICE = /^(memo|serve|hearth|page|jot|howto|atlas|money|stall
 // Since pass QT (engineer CA) a rule, a helper, a grown-up in charge, a reason to work or a thing to vote for (serve:).
 // Coder since pass QS (engineer T1), but a row of steps, a pattern or a row of moves, which stands one under another.
 const ROW_TILE = /^(?:(?:(?:serve|hearth|page|jot|howto|atlas|money|stall|mind|yarn|saga|twin|folio|tale|verse|geo|blox|world|nature|bio|guard|clean|well|desk|farm|friendart|learntool|tool|tryit|craft|making|handy|safely|shop|stage|care|folk|civic|dance|active|fuel|earth|fix|place|made):|studio:(?!(?:clip|sign|tune|song)\.)|music:(?!row\.))|doit:(?!row\.)|coder:(?!(?:steps|pat|moves)\.))/;
-const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choices.length : 0; if (n < 2 || n > 4 || !(q.sideBySide || q.choices.every((c) => ROW_TILE.test(String(c))))) return null; return `repeat(${n === 4 ? 2 : n}, minmax(0, 1fr))`; };
+// Little pictures under a drawn room, a sky or two matched rows stand side by side too (pass QX's screen read): one under another, they put Check answer at
+// 684 to 748 on a 375 by 667 phone (What is above the bed?, Which one is higher?, Which are there more of?).
+const sceneTiles = (q) => q.choices.length === 3 && (q.choices.every((c) => /^room:/.test(String(c))) || (q.choices.includes('twin:even') && !q.sideBySide) || (!!q.visual && /^(?:room|twin)$/.test(q.visual.kind))) && q.choices.every((c) => /^(?:room|twin|icon|shape|solid):/.test(String(c)));
+const rowTileColumns = (q) => { const n = q && Array.isArray(q.choices) ? q.choices.length : 0; if (n < 2 || n > 4 || !(q.sideBySide || sceneTiles(q) || q.choices.every((c) => ROW_TILE.test(String(c))))) return null; return `repeat(${n === 4 ? 2 : n}, minmax(0, 1fr))`; };
 // The picture above a yes or no, or above words, in pass OO's lessons on a short phone (the same read's CONSIDER 1): drawn smaller, so after an
 // answer the button under the reason stays above a 375 by 667 phone's fold too, or nearer it. A flag or a vote, the tallest of them, shrinks
 // the most; a map keeps more of its size, since the child finds a star on it. The size is the one a question whose answers are pictures has had there since pass MZ.
-const ROW_PICTURE = /^(?:memo|serve|hearth|page|jot|howto|atlas|money|stall|mind|yarn|saga|twin|folio|tale|verse|geo|blox|studio|world|nature|bio|guard|clean|well|coder|desk|farm|lay|measure|chart|sorted|skylab|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|bundle|compare|openline|cents|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
+const ROW_PICTURE = /^(?:memo|room|serve|hearth|page|jot|howto|atlas|money|stall|mind|yarn|saga|twin|folio|tale|verse|geo|blox|studio|world|nature|bio|guard|clean|well|coder|desk|farm|lay|measure|chart|sorted|skylab|friendart|learntool|tool|tryit|seen|life|needs|craft|handy|safely|teens|bundle|compare|openline|cents|making|shop|stage|care|folk|civic|music|dance|active|doit|fuel|earth|fix|place|made)$/;   // teens since pass QQ (engineer KC4)   // music since pass PP (engineer PB1)   // active since pass PP (engineer PC1), its chalk path over two pictures too   // doit since pass PP (engineer PC2)
 // Since pass QQ (test fixer U2) a graph over answers two lines long (its question says short; a graph over short
 // answers fits, and its spoons read faint any smaller), the shape whose tracing is asked about (its gold start dot) and a pair above four answers in words (the
 // coin beside a penny) shrink so too: the first two put Check answer under the fold, 9 and 39 pixels, and the third ended a pixel above it.
@@ -13764,7 +13776,9 @@ const SHORT_TOO = (q) => (q.visual.kind === 'picto' && !!q.visual.short) || (q.v
 // more of its size than the other scenes, since the child looks for one key on it.
 // Since pass QU's screen read (TB) a true book's page too, one page or two books side by side: they put Check answer at 691 to 742 there.
 const UNDER_WORDS = { guard: 0.58, desk: 0.62, mind: 0.7, saga: 0.52, twin: 0.52, yarn: 0.52, folio: 0.62, tale: 0.52, page: 0.56 };
-const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : LONG_ICON(q) ? 0.5 : q.choices.length >= 3 && UNDER_WORDS[q.visual.kind] ? (/^kb/.test(String(q.visual.show)) ? 0.66 : UNDER_WORDS[q.visual.kind]) : q.visual.kind === 'world' && /^uses\.[a-z]+\.[a-z]+$/.test(String(q.visual.show)) ? 0.74 : SHORT_PICTURES) : null);   // an animal at a need since pass QR's screen read: three needs under it put Check answer 11 pixels under the fold
+// Since pass QX's screen read a picture over three heard answers (What did only the picture tell you?) and a graph over questions two lines long (short: 'less')
+// shrink more: Check answer stood at 675 to 695 and at 722.
+const ROW_PICTURE_SHORT = (q) => (q && q.visual && Array.isArray(q.choices) && q.choices.every((c) => !/:/.test(String(c))) && (ROW_PICTURE.test(q.visual.kind) || SHORT_TOO(q)) ? (q.visual.kind === 'civic' ? 0.58 : LONG_ICON(q) ? 0.5 : q.visual.short === 'less' ? 0.55 : q.heardChoices && q.visual.kind === 'jot' ? 0.62 : q.heardChoices && q.visual.kind === 'tale' ? 0.46 : q.choices.length >= 3 && UNDER_WORDS[q.visual.kind] ? (/^kb/.test(String(q.visual.show)) ? 0.66 : UNDER_WORDS[q.visual.kind]) : q.visual.kind === 'world' && /^uses\.[a-z]+\.[a-z]+$/.test(String(q.visual.show)) ? 0.74 : SHORT_PICTURES) : null);   // an animal at a need since pass QR's screen read: three needs under it put Check answer 11 pixels under the fold
 // A lone letter offered among pictures, every other answer one picture (pass NF, round one's lesson read: Look and write's Which one is a
 // real letter? drew its S at body-text size, 18 pixels, beside a 64-pixel drawing of marks, so the real letter was the smallest thing on
 // the screen, in a tile as wide as a laptop's card): it draws as large and as bold as the lesson draws its letters, at LETTER_TILE pixels
@@ -13787,15 +13801,16 @@ function StepBadge({ n, pal = C }) {
 const stepTile = (numbered) => ({ border: numbered ? `3px solid ${B.gold}` : `2px solid ${B.line}`, padding: numbered ? 8 : 9, borderRadius: 12, boxSizing: 'border-box' });
 // A little book's page (pass QX, engineer YG), kind leaflet. In plain terms: the words a child reads alone, big, under one small drawing or none, on a page with
 // a fold down its left side and its number at the foot, and a speaker of its own. Nothing says the words until the child taps that speaker, so a child can
-// try first and get help after. A long page (grade 1's) is set smaller and from the left, as a book is, and a poem keeps its lines.
+// try first and get help after. A long page (grade 1's) is set smaller and from the left, as a book is, and a poem keeps its lines: the end of a line too long for
+// the phone stands in a little, as a printed poem's does, so it is not taken for a line of its own (the screen read, pass QX).
 function QXGLeaf({ visual, short = 1 }) {
-  const rows = String(visual.text || '').split('\n'); const long = !!visual.long; const art = visual.art; const several = rows.length > 1;
+  const rows = String(visual.text || '').split('\n'); const long = !!visual.long; const art = visual.art; const several = rows.length > 1; const tiny = !long && shortPhone();   // a short phone's page is a little closer set, so Check answer stays in sight (pass QX's screen read)
   const speaker = <SpeakButton mini paper text={rows.join(' ').replace(/_+/g, 'blank')} label="Hear this page" />;   // drawn only where the device can speak
-  return <div data-leaf="" style={{ position: 'relative', maxWidth: long ? 420 : 340, margin: '0 auto', padding: long ? '8px 10px 8px 20px' : `10px 12px ${visual.page ? 24 : 10}px 20px`, background: B.surface, border: `1.5px solid ${B.green}`, borderRadius: '4px 12px 12px 4px', boxShadow: `inset 9px 0 0 ${B.greenSoft}` }}>
+  return <div data-leaf="" style={{ position: 'relative', maxWidth: long ? 420 : 340, margin: '0 auto', padding: long ? '8px 10px 8px 20px' : `${tiny ? 2 : 10}px 12px ${visual.page ? 24 : tiny ? 2 : 10}px 20px`, background: B.surface, border: `1.5px solid ${B.green}`, borderRadius: '4px 12px 12px 4px', boxShadow: `inset 9px 0 0 ${B.greenSoft}` }}>
     {long ? <div style={{ float: 'right', margin: '0 0 4px 8px' }}>{speaker}</div> : art ? <div style={{ position: 'absolute', top: 8, right: 8, zIndex: 1 }}>{speaker}</div> : null}
-    {art && <div data-leaf-art=""><PictureInner visual={art} k={(several ? 0.45 : 0.62) * short} /></div>}
+    {art && <div data-leaf-art=""><PictureInner visual={art} k={(several ? 0.45 : 0.62) * (tiny ? 0.64 : 1) * short} /></div>}
     <div style={long || art ? undefined : { display: 'flex', alignItems: 'center', gap: 8 }}>
-      <div data-leaf-words="" style={{ flex: '1 1 0', minWidth: 0 }}><PrintGroupIf on={several && !long}>{rows.map((t, i) => (long ? <p key={i} style={{ margin: 0, fontFamily: FONT, fontWeight: 600, fontSize: 17, lineHeight: 1.42, color: B.ink, textAlign: 'left', wordSpacing: '0.12em' }}>{t}</p> : <PrintWords key={i} text={t} size={several ? 22 : 28} />))}</PrintGroupIf></div>
+      <div data-leaf-words="" style={{ flex: '1 1 0', minWidth: 0 }}><PrintGroupIf on={several && !long}>{rows.map((t, i) => (long ? <p key={i} style={{ margin: 0, ...(several ? { paddingLeft: '1.1em', textIndent: '-1.1em' } : null), fontFamily: FONT, fontWeight: 600, fontSize: 17, lineHeight: 1.42, color: B.ink, textAlign: 'left', wordSpacing: '0.12em' }}>{t}</p> : <PrintWords key={i} text={t} size={several ? 22 : 28} />))}</PrintGroupIf></div>
       {long || art ? null : speaker}
     </div>
     {visual.page ? <span style={{ position: 'absolute', right: 14, bottom: 4, fontSize: 14, color: B.muted, fontFamily: FONT }}>{visual.page}</span> : null}
@@ -18408,6 +18423,9 @@ function PairPicFace({ token, card = 88 }) {
   const k = card / 88; const [kind, name] = token.split(':');
   if (kind === 'pic') return <StudentPicture name={name} size={Math.round(70 * k)} />;
   if (kind === 'jot') return <QUCJot show={name} size={Math.round(78 * k)} paper />;   // Little Word Pairs (pass QU)
+  // The scenes of Symbol Pairs, Healthy Pairs and Long Ago Pairs. Until pass QX's screen read no line drew them, so every card of the three games turned over
+  // to one same green cone, the drawing below for a solid with no such name.
+  if (kind === 'civic') return <OP4Civic show={name} size={Math.round(78 * k)} paper />;
   if (kind === 'shape') return <ShapePic name={name} size={Math.round(58 * k)} color={B.green} />;
   return <SolidPic name={name} size={Math.round(64 * k)} color={B.green} />;
 }
@@ -18439,6 +18457,8 @@ function PairsGame({ game, round, demo = false }) {
   // The columns are pinned (2026-09-23, Mikey): a 1fr column still grows to its longest word, so four columns of
   // long cards overflowed the box once a pair turned over. minmax(0, 1fr) holds the width and a card grows taller
   // instead; text decks run three wide on a phone (the grid classes carry the widths).
+  // Each card is told its column's width (the screen read, pass QX): on a 320-pixel phone four columns are 54 wide, and a square card with a least height of
+  // 64 made itself 64 wide too, so the cards touched and the last one stood past the box.
   const cols = game.pairs <= 3 ? 3 : 4;
   // A demonstration turns a card and then its twin (pass MP): the first card not yet found, then the one that matches it.
   const twinOf = (i) => cards.findIndex((c, j) => j !== i && (typeof c === 'string' ? c === cards[i] : c.key === cards[i].key));
@@ -18448,7 +18468,7 @@ function PairsGame({ game, round, demo = false }) {
       <div ref={gridRef} className={`edu-pairs-grid${cols === 3 ? ' edu-pairs-three' : ''}${game.deck ? ' edu-pairs-text' : ''}`} data-pairs-cards={game.pics ? cards.join(',') : undefined} data-pairs-miss={game.pics && miss ? up.join(',') : undefined} style={{ display: 'grid', gap: 10 }}>
         {cards.map((ic, i) => { const shown = up.includes(i) || found.includes(i); return (
           <button key={i} type="button" data-demo-tap={demo && (i === demoNext) ? '' : undefined} onClick={() => flip(i)} aria-label={shown ? (typeof ic === 'string' ? (game.pics ? (/^jot:/.test(ic) ? describeChoice(ic) : ic.split(':')[1]) : ic) : ic.text) : 'Card'} className="edu-press"
-            style={{ aspectRatio: '1 / 1', minWidth: 0, minHeight: 64, borderRadius: 12, border: `${game.pics && shown && (found.includes(i) || (miss && up.includes(i))) ? 3 : 2}px ${game.pics && miss && up.includes(i) ? 'dashed' : 'solid'} ${!shown ? B.ink : game.pics && miss && up.includes(i) ? B.clay : game.pics && found.includes(i) ? B.gold : B.green}`, background: shown ? '#FFFFFF' : B.greenSoft, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, overflowWrap: 'anywhere' }}>
+            style={{ aspectRatio: '1 / 1', width: '100%', minWidth: 0, minHeight: 64, borderRadius: 12, border: `${game.pics && shown && (found.includes(i) || (miss && up.includes(i))) ? 3 : 2}px ${game.pics && miss && up.includes(i) ? 'dashed' : 'solid'} ${!shown ? B.ink : game.pics && miss && up.includes(i) ? B.clay : game.pics && found.includes(i) ? B.gold : B.green}`, background: shown ? '#FFFFFF' : B.greenSoft, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, overflowWrap: 'anywhere' }}>
             {shown ? (typeof ic === 'string' ? (game.pics ? <PairPicFace token={ic} card={cardW} /> : <IconPic name={ic} size={60} />) : <span lang="en" style={{ fontFamily: FONT, fontSize: Math.max(...ic.text.split(/\s+/).map((w) => w.length)) > 9 ? 12 : ic.text.length > 10 ? 13 : 16, fontWeight: 700, color: B.ink, padding: 2, textAlign: 'center', lineHeight: 1.2, overflowWrap: 'anywhere', hyphens: 'auto', WebkitHyphens: 'auto', minWidth: 0, maxWidth: '100%' }}>{ic.text}</span>) : <span style={{ width: 26, height: 26, borderRadius: 13, background: B.green, opacity: 0.35 }} />}
           </button>); })}
       </div>

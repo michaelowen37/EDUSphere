@@ -21,6 +21,8 @@
 // or one theme alone, as check.sh's steps 13h and 13x do since pass QW: --theme light, or --theme dark. Each theme reads every bank, every lesson
 // picture and every different question picture, with the same floors and its own planted faults, so the two together read what the whole
 // test reads; section 4, which looks at words and not at colors, goes with the light one.
+// DIAGRAM_WORDS_ONLY=<lesson ids, a comma between> reads only those lessons and their banks, for a reader of a few; its floors and some plants then fail,
+// and only a whole run counts.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { partsOf, clockOf, drawn } from './steady.mjs';
@@ -87,7 +89,8 @@ const browser = await chromium.launch();
 // 1. Every question bank whose picture is a diagram, in the real app on a phone, in each theme.
 const NOT_DIAGRAMS = new Set(['icon', 'pic', 'art', 'shape', 'item', 'swatch', 'dots', 'pattern', 'row', 'pair', 'face', 'letters', 'trace', 'tenframe', 'solid', 'split']);   // split since pass QQ (engineer KC6): dots with no words; hundred is read, its numbers in their squares
 const banks = [];
-for (const id of Object.keys(L.GENERATORS)) { let q; try { q = L.generateQuestion(id, 1); } catch (e) { continue; } const v = q.visual; if (v && v.kind && !NOT_DIAGRAMS.has(v.kind)) banks.push(id); }
+const ONLY = String(process.env.DIAGRAM_WORDS_ONLY || '').split(',').filter(Boolean); const ONLY_BANKS = new Set(ONLY.flatMap((id) => L.getModule(id).generators)); const skips = (bank) => ONLY.length > 0 && !ONLY_BANKS.has(bank);   // a short read, by lesson (see the top)
+for (const id of Object.keys(L.GENERATORS)) { if (skips(id)) continue; let q; try { q = L.generateQuestion(id, 1); } catch (e) { continue; } const v = q.visual; if (v && v.kind && !NOT_DIAGRAMS.has(v.kind)) banks.push(id); }
 const openApp = async (theme) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   await context.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) {} }, theme);
@@ -144,8 +147,8 @@ const found = []; const seen = new Set();
 const walk = (o, where, depth = 0) => { if (!o || typeof o !== 'object' || depth > 12) return; if (Array.isArray(o)) { o.forEach((x) => walk(x, where, depth + 1)); return; }
   if (readable(o)) { const key = JSON.stringify(o); if (!seen.has(key)) { seen.add(key); found.push({ where, props: o }); } }
   for (const v of Object.values(o)) if (v && typeof v === 'object') walk(v, where, depth + 1); };
-for (const c of U.COURSES) for (const m of c.modules || []) walk(m.lesson, m.id);
-walk(U.STORIES, 'stories');
+for (const c of U.COURSES) for (const m of c.modules || []) if (!ONLY.length || ONLY.includes(m.id)) walk(m.lesson, m.id);
+if (!ONLY.length) walk(U.STORIES, 'stories');
 const lessonPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const drawing = (f) => { const t = performance.now(); try { return f(); } finally { drawnFor += performance.now() - t; } }; let drawnFor = 0;   // the seconds spent drawing here, for the run's NOTE
 // Drawn one by one, every picture gives its clips and shades the same names, and a page of them would cut each by the first one's clip: a pair's
@@ -186,7 +189,7 @@ ok('the read fails a word moved onto a line, white words run off their sign, and
 // the picture with their "?"), g10-supplementary (11 angles of about 150 degrees or more, the "?" crossed by the second line)
 // and s11-angle-out (18 rays under about 38 degrees, their "in" and "out" crossed by the rays).
 const dealt = new Map(); const dealtSeen = new Set();   // each bank's different pictures, in the order its seeds deal them
-for (const id of Object.keys(U.GENERATORS)) for (let seed = 1; seed <= 300; seed++) {
+for (const id of Object.keys(U.GENERATORS)) if (!skips(id)) for (let seed = 1; seed <= 300; seed++) {
   let q; try { q = U.generateQuestion(id, seed); } catch (e) { continue; }
   for (const [v, whose] of [[q.visual, ''], [q.explainVisual, ', its explanation']]) {
     if (!readable(v)) continue;
@@ -248,7 +251,7 @@ const showsAnswer = (q, v) => { const n = answerNumber(q.answer); if (n === null
   const words = pictureWords(v); if (!words) return null;
   return timesIn(words, n) > timesIn(`${q.story || ''} ${q.prompt || ''}`, n) ? `"${q.prompt}" (answer ${q.answer}): its picture says ${words.slice(0, 90)}` : null; };
 const shown = {}; let readQs = 0;
-for (const id of Object.keys(U.GENERATORS)) for (let seed = 1; seed <= 300; seed++) {
+for (const id of Object.keys(U.GENERATORS)) if (!skips(id)) for (let seed = 1; seed <= 300; seed++) {
   let q; try { q = U.generateQuestion(id, seed); } catch (e) { continue; }
   if (!answerNumber(q.answer) || !q.visual || Array.isArray(q.visual)) continue;
   let why; try { why = showsAnswer(q, q.visual); } catch (e) { continue; } readQs += 1;

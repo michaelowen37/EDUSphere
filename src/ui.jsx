@@ -15350,9 +15350,10 @@ const PRINT_STYLES = () => `
   .edu-map .edu-no-print { display: none !important; }
   /* The guide of things to do together (pass QY) prints alone, in place, so it runs onto as many sheets as it needs: everything beside it
      leaves the page. It is laid out as one table, as the map's subjects are, so the line at its top, whose guide this is, stands again
-     on every sheet, and a lesson never parts from its title. */
+     on every sheet, and a lesson never parts from its title. The margins and the gaps are as small as read well, so five lessons and the
+     foot fit on one sheet and ten on two (tests/e2e/guide-print.mjs counts them). */
   body.edu-guide-mode { page: eduguide; }
-  @page eduguide { margin: 0.6in; }
+  @page eduguide { margin: 0.5in; }
   body.edu-guide-mode .edu-wrap > :not(.edu-guide) { display: none !important; }
   body.edu-guide-mode .edu-page { padding: 0 !important; min-height: 0 !important; background: none !important; }
   body.edu-guide-mode .edu-frame-bottom { display: none !important; }
@@ -15365,9 +15366,9 @@ const PRINT_STYLES = () => `
   .edu-guide-head { display: table-header-group; break-inside: avoid; break-after: avoid; }
   .edu-guide-head > div { display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; padding: 0 0 3px; margin: 0 0 9px; border-bottom: 1.5px solid #5C6355; }
   .edu-guide-body { display: table-row-group; }
-  .edu-guide-lesson { break-inside: avoid; padding: 9px 0 3px; border-bottom: 1px solid #B9BFB1; }
+  .edu-guide-lesson { break-inside: avoid; padding: 8px 0 3px; border-bottom: 1px solid #B9BFB1; }
   .edu-guide-lesson h2 { position: relative; padding-left: 24px; }
-  .edu-guide-lesson p { padding-left: 24px; }
+  .edu-guide-lesson p { padding-left: 24px; margin-bottom: 4px; }
   .edu-guide-box { position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 1.5px solid #5C6355; border-radius: 2px; box-sizing: border-box; }
   .edu-guide-when { font-size: 13px; font-weight: 400; white-space: nowrap; }
   .edu-guide-back { padding-top: 14px; }
@@ -15376,8 +15377,8 @@ const PRINT_STYLES = () => `
   .edu-guide-back ul { margin: 0 0 8px; padding: 0 0 0 20px; }
   .edu-guide-cards { columns: 2; column-gap: 0.35in; }
   .edu-guide-how { border-bottom: 1px solid #B9BFB1; padding-bottom: 10px; }
-  .edu-guide-foot { break-inside: avoid; padding-top: 14px; }
-  .edu-guide-foot p { font-size: 11.5px; margin: 0 0 4px; }
+  .edu-guide-foot { break-inside: avoid; padding-top: 9px; }
+  .edu-guide-foot p { font-size: 11.5px; margin: 0 0 2px; }
   /* Everything folded away on screen is opened for the printer, so a printed report is complete. */
   .edu-collapsible { display: block !important; }
   .edu-no-print { display: none !important; }

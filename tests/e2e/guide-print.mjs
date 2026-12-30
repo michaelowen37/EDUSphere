@@ -87,10 +87,11 @@ for (const [label, most, count] of [['Student 14', 1, 5], ['Student 10', 2, 10],
     now === was + 1 && guide.lessons.length === count && r.sheets === most && r.per[0] === 5 && whole(r) && before === after && L.guidePages(guide) === most, { r, prints: now - was, said: L.guidePages(guide), saved: before !== after });
   if (label === 'Student 14') {
     // The faults the read must see: a lesson allowed to break across sheets, on a guide pushed down the page; the line at the top gone; the report left on the page.
-    await tx.addStyleTag({ content: '@media print { .edu-guide-lesson { break-inside: auto !important; } .edu-guide h1 { padding-top: 5.1in; } }' }).then((h) => h.evaluate((x) => { x.id = 'plant'; }));
-    const p1 = readGuide(await sheets(tx), guide, label);
-    await tx.evaluate(() => { document.getElementById('plant').textContent = '@media print { .edu-guide h1 { padding-top: 5.1in; } }'; }); const p2 = readGuide(await sheets(tx), guide, label);
-    await tx.evaluate(() => { document.getElementById('plant').textContent = '@media print { .edu-guide h1 { padding-top: 5.1in; } .edu-guide-head { display: none !important; } }'; }); const p3 = readGuide(await sheets(tx), guide, label);
+    // How far down is found, not fixed: the first push of four that puts a sheet's end inside a lesson, since a changed word can move a gap there.
+    await tx.addStyleTag({ content: ' ' }).then((h) => h.evaluate((x) => { x.id = 'plant'; })); let push = ''; let p1 = null;
+    for (const inches of [5.1, 5.3, 5.5, 5.7]) { push = `.edu-guide h1 { padding-top: ${inches}in; }`; await tx.evaluate((t) => { document.getElementById('plant').textContent = `@media print { .edu-guide-lesson { break-inside: auto !important; } ${t} }`; }, push); p1 = readGuide(await sheets(tx), guide, label); if (p1.split.length) break; }
+    await tx.evaluate((t) => { document.getElementById('plant').textContent = `@media print { ${t} }`; }, push); const p2 = readGuide(await sheets(tx), guide, label);
+    await tx.evaluate((t) => { document.getElementById('plant').textContent = `@media print { ${t} .edu-guide-head { display: none !important; } }`; }, push); const p3 = readGuide(await sheets(tx), guide, label);
     await tx.evaluate(() => { document.getElementById('plant').remove(); document.body.classList.remove('edu-guide-mode'); }); const p4 = readGuide(await sheets(tx), guide, label);
     ok('a lesson let break across two sheets is caught, the same page with lessons kept whole passes, and the line at the top taken off and the report left beside the guide are caught', p1.split.length >= 1 && whole(p2) && p2.sheets === 2 && p3.unnamed >= 1 && p4.stray.length >= 1, { p1, p2, p3, p4 });
   }

@@ -3068,9 +3068,10 @@ export const GAMES = [
   { id: 'build-writing-5', kind: 'build', title: 'Build a sentence: because, when, if', minGrade: '5', deck: 'open' },
   { id: 'fix-writing-9', kind: 'fix', title: 'Fix it: tricky words', minGrade: '9', deck: 'usage9' },
   { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
-  // GC (pass QZ): three games of sound. after is the lesson each one plays.
-  { id: 'hitch-first-sounds', kind: 'hitch', title: 'The Rhyme Train', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
+  // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
+  // lesson each one plays.
   { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },   // First Steps: listen to the whole beat, then copy it, the wait too
+  { id: 'hitch-first-sounds', kind: 'hitch', title: 'The Rhyme Train', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
   { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },   // Beat, high, low, loud, soft: read the signs, and keep the rest quiet
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
@@ -20584,13 +20585,13 @@ function PREK_READING_MODULES() { return [
         { say: 'Cat and dog do not rhyme. One ends in at, and the other ends in og.', show: { kind: 'letters', text: 'cat dog' } },
         { say: 'Ball and wall rhyme. They end the same way.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'wall' } } },
         { say: 'Dog, log and frog all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'log' }, { kind: 'pic', name: 'frog' }] } },
+        // Pass QZ (GC): three more families, each word drawn, so that every train in The Rhyme Train carries words this lesson says.
+        { say: 'A goat in a coat sits in a boat, and goat, coat and boat all rhyme!', show: { kind: 'row', items: [{ kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'boat' }] } },
         { say: 'Moon and spoon rhyme.', show: { kind: 'pair', a: { kind: 'icon', name: 'moon' }, b: { kind: 'icon', name: 'spoon' } } },
         { say: 'Bear and chair rhyme.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'icon', name: 'chair' } } },
+        { say: 'A bug on a rug looks at a jug, and bug, rug and jug all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'rug' }, { kind: 'icon', name: 'jug' }] } },
         { say: 'Sock, block and rock all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'block' }, { kind: 'icon', name: 'rock' }] } },
-        // Pass QZ (GC): three more families, each word drawn, so that every train in The Rhyme Train carries words this lesson says.
-        { say: 'Cat, hat and bat all rhyme.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'bat' }] } },
-        { say: 'Boat, coat and goat all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'boat' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'goat' }] } },
-        { say: 'Bug, rug and jug all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'bug' }, { kind: 'icon', name: 'rug' }, { kind: 'icon', name: 'jug' }] } },
+        { say: 'Cat and hat rhyme, and bat rhymes with them too, because all three words end with at.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'bat' }] } },
         { say: 'Hat, cat, log. Hat and cat rhyme, and log does not rhyme with them.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'pic', name: 'cat' }, { kind: 'icon', name: 'log' }] } },
         { say: 'Listen to the end of each word. If the ends sound the same, the words rhyme.', show: { kind: 'letters', text: 'cat hat', highlight: 'at' } },
       ],

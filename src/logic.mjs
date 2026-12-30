@@ -20280,7 +20280,7 @@ function PREK_MODULES() { return [
         { say: 'But there is no otter in this room to look at, and no otter to touch. The answer is not in this room! How can Birgit find out what an otter eats? She and Grandpa look it up together, and he reads to her!', show: { kind: 'stage', show: 'read' } },
         { say: 'To look something up is to find the answer in a book, or on a grown-up\'s tablet. We do it together.', show: { kind: 'stage', show: 'row.read.tablet' } },
         // The three steps, each asked in the questions' one way, so the asking never tells which step it is.
-        { say: 'Birgit wonders what an otter eats, and nothing here can tell her. What does Birgit do first? She asks Grandpa.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Birgit wonders what an otter eats, and nothing here can tell her. She has not asked Grandpa yet. What does Birgit do next? She asks Grandpa.', show: { kind: 'stage', show: 'ask' } },
         { say: 'Birgit asked Grandpa what an otter eats, and he says, let\'s look it up! What does Birgit do next? She and Grandpa find the page together. Birgit points to the otter\'s picture.', show: { kind: 'stage', show: 'find' } },
         { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What does Birgit do next? She looks at the picture, and she listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
         // One page, one question.
@@ -20395,7 +20395,7 @@ function PREK_MODULES() { return [
         // The missed kind, in its bank's own words.
         { say: 'Look at Horatio and the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
         // The next kind, both ways.
-        { say: 'Listen. Horatio puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
+        { say: 'Listen. Horatio has his coat, and he holds it with the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
         { say: 'Listen. Horatio zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
         // The plant.
         { say: 'The plant in the classroom needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
@@ -71368,9 +71368,9 @@ function pp6How4(rng) { const w = pick(rng, Object.keys(PP6_HOW)); const s = pic
 const PP6_STEPS = ['ask', 'find', 'read'];
 const PP6_STEP_NAME = { ask: 'Asking', find: 'Finding the page', read: 'Reading the page' };
 function pp6Next4(rng) { const a = pick(rng, PP6_ANIMALS); const k = pick(rng, ['eat', 'place']); const at = pick(rng, [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2]); const A = /^[aeiou]/.test(a) ? `an ${a}` : `a ${a}`; const Q = PP6_PAGES[a][k][1];
-  const story = [`Birgit wonders ${Q}, and nothing here can tell her.`, `Birgit asked Grandpa ${Q}, and he says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
+  const story = [`Birgit wonders ${Q}, and nothing here can tell her. She has not asked Grandpa yet.`, `Birgit asked Grandpa ${Q}, and he says, let's look it up!`, `Birgit and Grandpa found a page about ${A}.`][at];
   const why = [[null, 'comes later. No grown-up is looking with her yet.', 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', null, 'comes last. They have no page to read yet.'], ['comes first, and it is already done.', 'is already done. The page is right here.', null]][at];
-  return pp6Ask(rng, { story, prompt: at === 0 ? 'What does Birgit do first?' : 'What does Birgit do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, she and Grandpa find the page together.', 'Now she looks at the picture, and she listens while Grandpa reads.'][at],
+  return pp6Ask(rng, { story, prompt: 'What does Birgit do next?', answer: PP6_STEPS[at], key: `pp6 next ${a}`, across: acrossBanks('next', ['stop'], [`step ${PP6_STEPS[at]}`]), explain: ['First of all, she asks a grown-up.', 'Next, she and Grandpa find the page together.', 'Now she looks at the picture, and she listens while Grandpa reads.'][at],
     wrong: [0, 1, 2].filter((i) => i !== at).map((i) => [PP6_STEPS[i], PP6_STEP_NAME[PP6_STEPS[i]], why[i]]) }); }
 // What does Birgit do now? Keep reading a page that looks right, stop and tell Grandpa when something does not, or go and ask him when he is not
 // there. Two pictures, and telling and asking never stand together: a child who turns to Grandpa when something looks wrong has done the safe

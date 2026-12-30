@@ -20280,7 +20280,7 @@ function PREK_MODULES() { return [
         { say: 'But there is no otter in this room to look at, and no otter to touch. The answer is not in this room! How can Birgit find out what an otter eats? She and Grandpa look it up together, and he reads to her!', show: { kind: 'stage', show: 'read' } },
         { say: 'To look something up is to find the answer in a book, or on a grown-up\'s tablet. We do it together.', show: { kind: 'stage', show: 'row.read.tablet' } },
         // The three steps, each asked in the questions' one way, so the asking never tells which step it is.
-        { say: 'Birgit wonders what an otter eats, and nothing here can tell her. She has not asked Grandpa yet. What does Birgit do next? She asks Grandpa.', show: { kind: 'stage', show: 'ask' } },
+        { say: 'Birgit wonders what an otter eats, and nothing here can tell her. What does Birgit do next? She asks Grandpa.', show: { kind: 'stage', show: 'ask' } },
         { say: 'Birgit asked Grandpa what an otter eats, and he says, let\'s look it up! What does Birgit do next? She and Grandpa find the page together. Birgit points to the otter\'s picture.', show: { kind: 'stage', show: 'find' } },
         { say: 'Birgit and Grandpa found a page about an otter, and it looks just right. What does Birgit do next? She looks at the picture, and she listens while Grandpa reads the words.', show: { kind: 'stage', show: 'read' } },
         // One page, one question.
@@ -20395,7 +20395,7 @@ function PREK_MODULES() { return [
         // The missed kind, in its bank's own words.
         { say: 'Look at Horatio and the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
         // The next kind, both ways.
-        { say: 'Listen. Horatio has his coat, and he holds it with the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
+        { say: 'Listen. Horatio puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
         { say: 'Listen. Horatio zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
         // The plant.
         { say: 'The plant in the classroom needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },

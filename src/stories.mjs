@@ -14911,7 +14911,7 @@ STORIES['one-word-two-meanings'] = {
     'Her aunt set it on top, and the whole pile leaned over. Not that kind, said her aunt. So Aziza brought the lamp from beside her bed, and that was worse.',
     'Aziza stopped and said the whole sentence over in her head. Something light for the top of the pile.',
     'Top is a clue! said Aziza. Nothing heavy can go up there, so you mean light like a feather! She ran inside and came back with her pillow.',
-    'That night in the tent, her aunt opened a book. I need a light to read by, she said. Aziza looked at the pillow, and she looked at the big lantern. Read is a clue, she said, and she switched the lantern on.',
+    'That night in the tent, her aunt opened a book. I need a light to read by, she said. Aziza looked from the pillow to the lantern. Read is a clue, she said, and she switched the lantern on.',
     'One word can mean two things! So listen to the rest of the sentence.',
   ],
   audio: [
@@ -14921,7 +14921,7 @@ STORIES['one-word-two-meanings'] = {
     '[surprised] Her aunt set it on top, and the whole pile leaned over. [in a warm, low voice, gently] Not that kind, said her aunt. [calmly] So Aziza brought the lamp from beside her bed, and that was worse.',
     '[pause] [thoughtful] Aziza stopped and said the whole sentence over in her head. Something light for the top of the pile.',
     '[in a small, breathy voice, excited] Top is a clue! said Aziza. Nothing heavy can go up there, so you mean light like a feather! [calmly] She ran inside and came back with her pillow.',
-    '[warmly] That night in the tent, her aunt opened a book. [in a warm, low voice] I need a light to read by, she said. [playful] Aziza looked at the pillow, and she looked at the big lantern. [in a small, breathy voice] Read is a clue, she said, and she switched the lantern on.',
+    '[warmly] That night in the tent, her aunt opened a book. [in a warm, low voice] I need a light to read by, she said. [playful] Aziza looked from the pillow to the lantern. [in a small, breathy voice] Read is a clue, she said, and she switched the lantern on.',
     '[slowly, warmly] One word can mean two things! So listen to the rest of the sentence.',
   ],
 };

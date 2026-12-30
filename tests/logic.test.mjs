@@ -17419,11 +17419,11 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   // Show how many builds on More and fewer since pass OE's fix round (fix engineer FA, R1-L2 SCg): One and two counts to two.
   const WANT = { 'show-how-many': { order: 33, skill: 'Counting', requires: 'more-or-fewer', serial: 'P236', page: 'D355' }, 'show-ten': { order: 36, skill: 'Counting', requires: 'count-to-3', serial: 'P237', page: 'D356' } };
   const { COLOR_PAGES: OE_PAGES } = await import('../src/stories.mjs');
-  const shapeOffOf = (get) => MODS.filter((m) => { const s = get(m); const w = WANT[m]; return s.order !== w.order || s.skill !== w.skill || s.requires !== w.requires || s.lines !== 14 || s.bare !== 0 || s.shared !== 1 || !s.key || !s.painting || L.getModule(m).lesson.pictures[0].serial !== w.serial || (OE_PAGES[m] || [])[0] !== w.page; });
+  const shapeOffOf = (get) => MODS.filter((m) => { const s = get(m); const w = WANT[m]; return s.order !== w.order || s.skill !== w.skill || s.requires !== w.requires || s.lines !== (m === 'show-how-many' ? 15 : 14) || s.bare !== 0 || s.shared !== 1 || !s.key || !s.painting || L.getModule(m).lesson.pictures[0].serial !== w.serial || (OE_PAGES[m] || [])[0] !== w.page; });
   const shapeOff = shapeOffOf(shape); const requiresPlant = shapeOffOf((m) => (m === 'show-how-many' ? { ...shape(m), requires: 'one-and-two' } : shape(m))).includes('show-how-many');
   const sharedPlant = !sentencesOf(scriptOf('show-ten')[13].say.replace('things or drawings', 'toys or drawings')).includes(SHARED);
   const paintPlant = new RegExp(`\\b(?:${NUM.slice(1).join('|')})\\b`).test('At school, Janelle lines up three blocks.');
-  ok(`Show how many's and Show it to ten's shape (pass OE, engineer E3): order 33 and 36, Counting, requiring More and fewer (since pass OE's fix round, One and two until then, planted, caught) and One, two, three, fourteen lines each with a picture (since pass OE's merge, the lead: each turn to hold up fingers ends a line of its own), the shared sentence on one line and as the key idea, the painting on a line that names its blocks and says no count, and each coloring page (${shapeOff.length} off: ${shapeOff.join(', ')}); the sentence one word changed and a count on the painting's line, planted, caught (${sharedPlant}, ${paintPlant})`,
+  ok(`Show how many's and Show it to ten's shape (pass OE, engineer E3): order 33 and 36, Counting, requiring More and fewer (since pass OE's fix round, One and two until then, planted, caught) and One, two, three, fourteen lines each with a picture (fifteen in Show how many since pass QZ, its picnic line for the game One Cup Each; since pass OE's merge, the lead: each turn to hold up fingers ends a line of its own), the shared sentence on one line and as the key idea, the painting on a line that names its blocks and says no count, and each coloring page (${shapeOff.length} off: ${shapeOff.join(', ')}); the sentence one word changed and a count on the painting's line, planted, caught (${sharedPlant}, ${paintPlant})`,
     shapeOff.length === 0 && sharedPlant && paintPlant && requiresPlant, JSON.stringify(MODS.map(shape)));
   // 9. Pre-K 4's groups by fives, and a group of more drawn smaller.
   const classOff = (qs) => qs.filter((q) => { const ks = q.choices.map((c) => groupOf(c)).filter(Boolean).map((g) => g.k); const two = q.choices.some((c) => /^fingers:(?:[6-9]|10)$/.test(c));
@@ -48432,6 +48432,60 @@ for (const cfg of [
   // Walk It Again runs its steps as a loop, so the step that bumped may be any of them. It said to tap the last arrow, as Walk the Robot does.
   const walkSays = (src) => (src.match(/: finished && res\.crash && times > 1 \? `(Bump![^`]*)`/) || [])[1] || '';
   ok('ui lists: in a loop, a bump asks for any step back, never the last one (the old words caught)', /Tap a step/.test(walkSays(uiKeys)) && !/last/.test(walkSays(uiKeys)) && walkSays(": finished && res.crash ? 'Bump! A rock. Tap the last arrow to take it back.'") === '' && uiKeys.indexOf('res.crash && times > 1') < uiKeys.indexOf("'Bump! A rock. Tap the last arrow"));
+})(); }
+
+// ---------- Pass QZ, GB: One Cup Each and First This, Then That (pre-K 3's two new games) ----------
+// In plain terms: each game's rounds are played here by three kinds of child, two thousand rounds each: one who follows the lesson's
+// rule, one who taps anything, and one who follows a habit that is not the rule. The first must always win and the others must not. Then
+// every round is read for a way through and for one right answer, every thing asked for is found in a line of its own course, every word
+// said is a plain one, and the welcome's pointer finishes what its words say. Each check has its old or broken way planted beside it.
+{ await (async () => { const rounds = Array.from({ length: 2000 }, (_, i) => i + 1); let x = 20261230; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  // One Cup Each, played by a child whose next move is what choose gives; a blanket with no miss is a clean one, as the best counts it.
+  const playSet = (q, choose, most = 400) => { let given = []; let clean = true; for (let n = 0; n < most; n += 1) { const r = L.setTry(q, given, choose(q, given)); if (r.sign === 'poured') return { clean, moves: n + 1, done: true }; if (r.sign === 'extra' || r.sign === 'early') clean = false; given = r.given; } return { clean: false, moves: most, done: false }; };
+  const ruleSet = (q, given) => { const i = Array.from({ length: L.setSitting(q, given) }, (_, s) => s).find((s) => !given.includes(s)); return i === undefined ? 'pour' : i; };
+  const anySet = (q, given) => { const n = L.setSitting(q, given); const m = Math.floor(rnd() * (n + 1)); return m === n ? 'pour' : m; };
+  const twoSet = (q, given) => (given.length >= 2 ? (rnd() < 0.5 ? 'pour' : ruleSet(q, given)) : ruleSet(q, given));   // two cups are enough for a picnic
+  const score = (choose, few = rounds) => { let clean = 0; let all = 0; let stuck = 0; for (const r of few) for (const q of L.setRounds(r)) { const p = playSet(q, choose); all += 1; clean += p.clean ? 1 : 0; stuck += p.done ? 0 : 1; } return { clean: clean / all, stuck }; };
+  const rule = score(ruleSet); const any = score(anySet); const two = score(twoSet);
+  const setShape = (q) => q.friends >= 2 && q.friends <= 5 && q.cups > q.friends && q.who.length === q.friends && new Set(q.who).size === q.friends && q.who.every((w) => w >= 0 && w < L.SET_FACES);
+  const setsOff = rounds.filter((r) => { const qs = L.setRounds(r); return qs.map((q) => q.friends).join() !== '2,3,4,5' || !qs.every(setShape) || qs.filter((q) => q.late).length !== 1; }).length;
+  const setPlants = [!setShape({ ...L.setRounds(1)[0], cups: 2 }), !setShape({ ...L.setRounds(1)[1], who: [0, 0, 1] }), playSet({ friends: 3, late: false, cups: 4, who: [0, 1, 2] }, () => 0, 50).done === false];
+  ok(`qzgb: One Cup Each over 2,000 rounds: a child who gives one cup to each friend and then taps the jug never misses (${Math.round(rule.clean * 100)} of 100 blankets), a child who taps anything is clean on ${Math.round(any.clean * 100)}, one for whom two cups are always enough on ${Math.round(two.clean * 100)}, everybody finishes (${rule.stuck + any.stuck + two.stuck} stuck), and the basket always holds more cups than friends (${setsOff} not; a basket with none over, a friend twice and one friend given every cup planted)`,
+    rule.clean === 1 && any.clean < 0.1 && two.clean < 0.55 && rule.stuck + any.stuck + two.stuck === 0 && setsOff === 0 && setPlants.every(Boolean), JSON.stringify({ rule, any, two, setsOff, setPlants }));
+  // The fifth friend comes once the four have their cups, and the jug before that pours nothing.
+  const last = L.setRounds(3)[3]; const four = [0, 1, 2, 3].reduce((g, s) => L.setTry(last, g, s).given, []);
+  ok('qzgb: on the last blanket a fifth friend comes when four have a cup, the jug waits for that friend, and a second cup for one friend lands nowhere (the jug at four planted)',
+    L.setSitting(last, []) === 4 && L.setSitting(last, four) === 5 && L.setTry(last, [0, 1, 2], 3).sign === 'late' && L.setTry(last, four, 'pour').sign === 'early' && L.setTry(last, four, 2).sign === 'extra' && L.setTry(last, four, 2).given === four && L.setTry(last, [0], 4).sign === 'nobody' && L.setTry(last, [...four, 4], 'pour').sign === 'poured');
+  // First This, Then That: the listener, the child who takes any two, the one who takes the right two in the shelf's order, and the one
+  // who remembers only the last thing said.
+  const playPair = (q, two) => { const a = L.stepsTry(q, [], two[0]); return L.stepsTry(q, a.brought, two[1]).sign; };
+  const pairs = rounds.flatMap((r) => L.stepsRounds(r)); const right = (pick2) => pairs.filter((q) => playPair(q, pick2(q)) === 'right').length / pairs.length;
+  const pick2 = (q) => { const s = [...q.shelf]; const a = s.splice(Math.floor(rnd() * s.length), 1)[0]; return [a, s[Math.floor(rnd() * s.length)]]; };
+  const listens = right((q) => q.want); const blind = right(pick2); const shelfOrder = right((q) => q.shelf.filter((t) => q.want.includes(t))); const lastFirst = right((q) => [q.want[1], q.want[0]]);
+  // One right answer: of every way to bring two things, exactly one is right.
+  const ways = (q) => q.shelf.flatMap((a) => q.shelf.filter((b) => b !== a).map((b) => playPair(q, [a, b]))).filter((s) => s === 'right').length;
+  const pairOff = pairs.filter((q) => ways(q) !== 1 || new Set(q.shelf).size !== q.shelf.length || q.want[0] === q.want[1]).length;
+  const roundOff = rounds.filter((r) => { const qs = L.stepsRounds(r); const asked = qs.flatMap((q) => q.want); const left = qs.filter((q) => q.shelf.indexOf(q.want[0]) < q.shelf.indexOf(q.want[1])).length;
+    return qs.map((q) => q.shelf.length).join() !== L.STEPS_SHELF.join() || new Set(asked).size !== 10 || left < 2 || left > 3 || qs.some((q, k) => q.shelf.some((t) => asked.slice(0, k * 2).includes(t))); }).length;
+  const pairPlants = [ways({ ...pairs[0], shelf: pairs[0].shelf.map((t) => (t === pairs[0].want[1] ? 'moon' : t)) }) === 0, L.stepsTry(pairs[0], [], 'moon').sign === 'none'];
+  ok(`qzgb: First This, Then That over 2,000 rounds: a child who hears both steps is right on ${Math.round(listens * 100)} of 100 pairs, any two things on ${Math.round(blind * 100)}, the right two in the shelf's order on ${Math.round(shelfOrder * 100)}, and the last thing first on ${Math.round(lastFirst * 100)}; every pair has one right way (${pairOff} not) and no round asks a thing twice, puts it back on the shelf once it is on the table or leans to one side (${roundOff} not; a pair whose thing is not on the shelf planted)`,
+    listens === 1 && blind < 0.12 && shelfOrder < 0.56 && shelfOrder > 0.44 && lastFirst === 0 && pairOff === 0 && roundOff === 0 && pairPlants.every(Boolean), JSON.stringify({ listens, blind, shelfOrder, lastFirst, pairOff, roundOff, pairPlants }));
+  // Taught before it is played: every thing asked for is drawn in a line of Listen and Point, both ways of asking are the lesson's own
+  // words with other things in them, and Show how many says one cup for each friend and what the last number tells.
+  const linesOf = (id) => L.getCourse(id).modules.flatMap((m) => (L.getModule(m.id).lesson.script || [])); const drawnIn = JSON.stringify(linesOf('listen-and-point-pk3').map((l) => l.show));
+  const drawn = (t) => drawnIn.includes(`"kind":"icon","name":"${t}"`); const undrawn = L.STEPS_THINGS.filter((t) => !drawn(t));
+  const two2 = L.getModule('two-steps').lesson.script.map((l) => l.say).join(' '); const many = L.getModule('show-how-many').lesson.script.map((l) => l.say).join(' ');
+  const taught = (words, res) => res.every((re) => re.test(words)); const STEPS_SAID = [/Get a cup, and then get a spoon\./, /First tap the moon, then tap the sun\./, /Listen to both steps before you start\. Then do them in order/]; const SET_SAID = [/one cup for each friend, one, two, three/, /The last number we say tells how many/];
+  const asks = pairs.slice(0, 400).every((q) => (q.first ? /^First get the \w+, then get the \w+\.$/ : /^Get the \w+, and then get the \w+\.$/).test(L.stepsSay('ask', q)));
+  ok(`qzgb: both games play what their lessons say first: the ${L.STEPS_THINGS.length} things of First This, Then That are drawn in Listen and Point's lines (${undrawn.length} not: ${undrawn.join(', ')}), its two ways of asking are Two steps' own, and Show how many says one cup for each friend (a thing no line draws and the lesson without its picnic line planted)`,
+    undrawn.length === 0 && !drawn('teapot') && taught(two2, STEPS_SAID) && taught(many, SET_SAID) && !taught(many.replace('one cup for each friend', 'some cups'), SET_SAID) && asks, JSON.stringify({ undrawn, asks }));
+  // The welcome's drags finish the board's first round, and each game names a lesson of its own course.
+  const game = (id) => L.GAMES.find((g) => g.id === id); const drags = (g) => (L.gameIntro(g).find((l) => l.act === 'drag') || {}).times;
+  const cupsNeeded = (g) => L.setRounds(L.demoRoundFor(g))[0].friends; const own = (g) => L.getCourse(L.gameCourse(g.id)).modules.some((m) => m.id === g.after);
+  const said = [...rounds.slice(0, 40).flatMap((r) => L.setRounds(r).flatMap((q) => ['start', 'late', 'extra', 'poured', 'end'].map((s) => L.setSay(s, q, q.friends - 1)).concat([1, 2, 3, 4, 5].flatMap((n) => [L.setSay('lands', q, n), L.setSay('early', q, n)]))), ...rounds.slice(0, 40).flatMap((r) => L.stepsRounds(r).flatMap((q) => ['ask', 'right', 'order', 'wrong', 'end'].map((s) => L.stepsSay(s, q)))))];
+  const saidOff = [...new Set(said)].filter((t) => /undefined|null|NaN|\u2014|  /.test(t) || !/^[A-Z].*[.!?]$/.test(t) || t.split(L.SENTENCE_BREAK).some((s) => s.trim().split(/\s+/).length > 11));
+  ok(`qzgb: the welcomes' pointers give every friend a cup and bring both things, each game follows a lesson of its own course, and every word the two boards say is a short whole sentence (${saidOff.length} not: ${saidOff.slice(0, 2).join(' | ')}; one drag for two friends planted)`,
+    drags(game('set-cups')) === cupsNeeded(game('set-cups')) && drags(game('steps-party')) === 2 && 1 !== cupsNeeded(game('set-cups')) && own(game('set-cups')) && own(game('steps-party')) && !own({ ...game('set-cups'), after: 'two-steps' }) && saidOff.length === 0, JSON.stringify({ saidOff: saidOff.slice(0, 4) }));
 })(); }
 
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;

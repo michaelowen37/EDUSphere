@@ -8008,7 +8008,7 @@ function STORIESK_MODULES() { return [
         { say: 'Now we guess, Pig will use bricks. The page says, the wind blew the wall down. Were we right? The page has not told us yet. So read on!', show: { kind: 'tale', show: 'pig.trouble' } },
         { say: 'After we read, we look back at how it all came out. The story is over, and Pig used bricks. Was my guess right, and what did Pig learn? Those questions are for the end.', show: { kind: 'tale', show: 'pig.fix' } },
         { say: 'Here is Goat on a cover, at the beach. When do we ask, what could this book be about? Before we read, while the book is still closed.', show: { kind: 'tale', show: 'book.goat.beach' } },
-        { say: 'The bridge was broken. When do we ask, what will Goat do now? While we read. And when the story is over, we ask, was my guess right? That is after we read.', show: { kind: 'tale', show: 'goat.trouble+goat.fix' } },
+        { say: 'The bridge was broken. When do we ask, what will Goat do now? While we read. And when Goat is safe in her boat and the story is over, we ask, was my guess right? That is after we read.', show: { kind: 'tale', show: 'goat.trouble+goat.fix' } },
         { say: 'Now you try, with your grown-up. Pick a book, and say why you picked it. Guess from its cover. Stop in the middle to ask a question, and at the end, see if your guess was right.', show: { kind: 'icon', name: 'book' } },
       ],
     },

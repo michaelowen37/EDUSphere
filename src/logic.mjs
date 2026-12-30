@@ -7643,7 +7643,7 @@ function STORIESK_MODULES() { return [
       script: [
         { say: 'Listen. Duck hid behind the door when her friends looked at her. The story never said that Duck is shy. We worked it out!', show: { kind: 'tale', show: 'who.duck' } },
         { say: 'How do we know? We go back to the part that shows it. Duck hid behind the door. That part is the proof.', show: { kind: 'tale', show: 'who.duck' } },
-        { say: 'Here are three parts, one for each dot. Goat sat down to listen, Duck hid behind the door, and a string broke. Which part shows that Duck is shy? The middle one does.', show: { kind: 'dots', count: 3 } },
+        { say: 'Here are three parts, one for each dot. Goat sat down to listen, Duck hid behind the door, and a string broke. Which part best shows that Duck is shy? The middle one does.', show: { kind: 'dots', count: 3 } },
         { say: 'A string broke on her guitar. That is true, but it does not show that Duck is shy. It only tells the trouble.', show: { kind: 'tale', show: 'duck.trouble' } },
         { say: 'Did the story say that a string broke on the guitar, or did we work it out? The story said it. We heard those words.', show: { kind: 'tale', show: 'duck.trouble' } },
         { say: 'At the end of the story, they all danced to the drum. Did the story say Duck was happy? No, we worked it out from the dancing. If you hear the words, Duck was happy, then the story said it.', show: { kind: 'tale', show: 'duck.fix' } },
@@ -7653,7 +7653,7 @@ function STORIESK_MODULES() { return [
         { say: 'Cow walked into the dark all by herself. Does this part show that Cow is brave? Yes, because someone brave does a scary thing.', show: { kind: 'tale', show: 'who.cow' } },
         { say: 'Hen looked under the rug, just to see what was there. Does this part show that Hen is brave? No. It shows that Hen is curious.', show: { kind: 'tale', show: 'who.hen' } },
         { say: 'Bee gave her own drink to the littlest flower, and that shows that Bee is kind. Zebra stopped, and looked, and listened first, and that shows that Zebra is careful.', show: { kind: 'tale', show: 'who.bee+who.zebra' } },
-        { say: 'Frog jumped, and jumped, and jumped one more time. Which part shows that Frog never gives up? That one! Point to the part that shows it.', show: { kind: 'tale', show: 'who.frog' } },
+        { say: 'Frog jumped, and jumped, and jumped one more time. Which part best shows that Frog never gives up? That one! Point to the part that shows it.', show: { kind: 'tale', show: 'who.frog' } },
         { say: 'Now you try, with your grown-up. Read a page of a storybook together. Say what somebody in it is like, and then point to the part that tells you.', show: { kind: 'icon', name: 'book' } },
       ],
     },
@@ -7816,7 +7816,7 @@ function STORIESK_MODULES() { return [
         { say: 'This line comes from an old rhyme about two children and a bucket. Jack and Jill went up the hill. Tap it, and you get four strong beats, one more than the mouse had when he ran up the clock!', show: { kind: 'verse', show: 'row.jack1' } },
         { say: 'Here comes a surprise. One, two, buckle my shoe. That line has only five words, and this next one has seven. Jack and Jill went up the hill. The dots show four taps for both!', show: { kind: 'verse', show: 'row.one1+row.jack1' } },
         { say: 'So we do not count the words. We count the strong beats, and in a poem they come back again and again, like the taps on a drum.', show: { kind: 'verse', show: 'drum' } },
-        { say: 'A poem starts, a duck in the rain. Which line comes next? Is watching a train. That line has two strong beats, the same as the first one, and train rhymes with rain. It fits both ways, and the dots line up.', show: { kind: 'verse', show: 'row.duck1+row.duck2' } },
+        { say: 'A poem starts, a duck in the rain. Which line rhymes and keeps the beat? Is watching a train. That line has two strong beats, the same as the first one, and train rhymes with rain. It fits both ways, and the dots line up.', show: { kind: 'verse', show: 'row.duck1+row.duck2' } },
         { say: 'What if the duck is watching a bus? A duck in the rain is watching a bus. The dots still line up, but bus and rain do not rhyme.', show: { kind: 'verse', show: 'row.duck1+row.duckmiss' } },
         { say: 'Now somebody squeezes in more words. A duck in the rain is watching the people and puppies and boxes and bikes on a train. Does the second line keep the beat? No! It rhymes, but look, there are six dots under only two!', show: { kind: 'verse', show: 'row.duck1+row.ducklong' } },
         { say: 'Try another one, all about snow. The snow on the hill is quiet and still. Does the second line keep the beat? Yes! You can see two dots in the first row, and two more dots right under them.', show: { kind: 'verse', show: 'row.snow1+row.snow2' } },
@@ -7933,8 +7933,8 @@ function STORIESK_MODULES() { return [
         { say: 'Here are two more folktales. One by one, they all pulled on a big turnip. And one by one, the animals got in a lost mitten.', show: { kind: 'tale', show: 'old.turnip+old.mitten' } },
         { say: 'A tale can be two kinds at once. The Little Red Hen is a folktale, and it teaches a lesson, too, like a fable.', show: { kind: 'tale', show: 'old.redhen' } },
         { say: 'Hickory, dickory, dock. The mouse ran up the clock. That one is a short poem that children know, and dock and clock rhyme. Which kind is this? A nursery rhyme.', show: { kind: 'tale', show: 'old.clock' } },
-        { say: 'Listen to the ends of the lines, and tell me, is this a nursery rhyme? Twinkle, twinkle, little star. How I wonder what you are. Yes, because star and are rhyme, and it is a short poem.', show: { kind: 'tale', show: 'old.star' } },
-        { say: 'Is this a nursery rhyme? We saw a little star, and we did not know its name. No. It is about a star, and no two words rhyme.', show: { kind: 'tale', show: 'old.star' } },
+        { say: 'Listen to the ends of the lines, and tell me, do the words rhyme, like a nursery rhyme? Twinkle, twinkle, little star. How I wonder what you are. Yes, star and are rhyme, so this short poem is a nursery rhyme.', show: { kind: 'tale', show: 'old.star' } },
+        { say: 'Do the words rhyme, like a nursery rhyme? We saw a little star, and we did not know its name. No. It is about a star, and no two words rhyme.', show: { kind: 'tale', show: 'old.star' } },
         { say: 'Humpty Dumpty sat on a wall, and Humpty Dumpty had a great fall. Which picture goes with this one? The one with an egg up on a wall!', show: { kind: 'tale', show: 'old.wall' } },
         { say: 'And which picture goes with Hey Diddle Diddle? The cow over the moon, and a real cow could never jump that high.', show: { kind: 'tale', show: 'old.moon' } },
         { say: 'Animals in old tales can do what people do. Pig took a nap, and Pig read a book. Which part is only pretend? Pig read a book!', show: { kind: 'tale', show: 'who.pig' } },
@@ -8006,9 +8006,9 @@ function STORIESK_MODULES() { return [
         { say: 'We guess, Goat will ride in a boat. Then the page says, Goat rode across in a boat. What about our guess? It was right!', show: { kind: 'tale', show: 'goat.fix' } },
         { say: 'Here is a new guess. Duck will tie up the string on her guitar. But the page says, Duck played a drum. So what about our guess? Change it! That is good thinking, and not a mistake.', show: { kind: 'tale', show: 'duck.trouble+duck.fix' } },
         { say: 'Now we guess, Pig will use bricks. The page says, the wind blew the wall down. Were we right? The page has not told us yet. So read on!', show: { kind: 'tale', show: 'pig.trouble' } },
-        { say: 'After we read, we look back at how it all came out. So Pig used bricks. Was my guess right, and what did Pig learn? Those questions are for the end.', show: { kind: 'tale', show: 'pig.fix' } },
+        { say: 'After we read, we look back at how it all came out. The story is over, and Pig used bricks. Was my guess right, and what did Pig learn? Those questions are for the end.', show: { kind: 'tale', show: 'pig.fix' } },
         { say: 'Here is Goat on a cover, at the beach. When do we ask, what could this book be about? Before we read, while the book is still closed.', show: { kind: 'tale', show: 'book.goat.beach' } },
-        { say: 'The bridge was broken. When do we ask, what will Goat do now? While we read. And when she is safe in the boat, we ask, was my guess right? That is after we read.', show: { kind: 'tale', show: 'goat.trouble+goat.fix' } },
+        { say: 'The bridge was broken. When do we ask, what will Goat do now? While we read. And when Goat is safe in her boat and the story is over, we ask, was my guess right? That is after we read.', show: { kind: 'tale', show: 'goat.trouble+goat.fix' } },
         { say: 'Now you try, with your grown-up. Pick a book, and say why you picked it. Guess from its cover. Stop in the middle to ask a question, and at the end, see if your guess was right.', show: { kind: 'icon', name: 'book' } },
       ],
     },
@@ -20648,7 +20648,7 @@ function PREK_MODULES() { return [
         { say: 'The bus is coming, and it comes close. Which way is safe? Behind the line, until the bus stops and his teacher says go! The fire alarm rings, and it is time to go out. Which way needs a reminder? Carrying his blocks, since they could make him late! Everyone forgets sometimes, and a reminder helps.', show: { kind: 'safely', show: 'row.behind.over.stops.toys' } },
         // The wrong kind, three of its four stories; the last is told as what could go wrong, so that each line keeps to few places.
         { say: 'Listen. Pretend Yosef runs round a corner in the hall. What could go wrong? He could bump somebody! Listen. Pretend Yosef walks around with food in his mouth. What could go wrong? He could cough!', show: { kind: 'safely', show: 'row.hallbump.cough' } },
-        { say: 'Listen. Pretend Yosef steps over the line, and the bus is coming. What could go wrong? He could be too close to the bus! In a fire drill, his blocks could make him late for the line.', show: { kind: 'safely', show: 'row.busnear.late' } },
+        { say: 'Listen. Pretend Yosef steps over the line, and the bus is coming. What could go wrong? He could be too close to the bus! Pretend the fire alarm rings, and Yosef keeps building with his blocks. What could go wrong? He could be late for the line!', show: { kind: 'safely', show: 'row.busnear.late' } },
         // The drill kind.
         { say: 'Listen. The fire alarm rings, and Yosef is building with blocks. What does he do next? He leaves his blocks, right there on the floor! Listen. The fire alarm rings, Yosef gets in line, and his teacher opens the door. What does he do next? He walks out, with his teacher and his class!', show: { kind: 'safely', show: 'row.stops.out' } },
         // The new kind.
@@ -23766,7 +23766,7 @@ function COUNTING_MODULES() { return [
         { say: 'This can is a cylinder. It has a curved side and two flat circles, one at each end. It rolls on its side, and it stacks on its end.', show: { kind: 'pair', a: { kind: 'real', show: ['can'] }, b: { kind: 'solid', name: 'cylinder' } } },
         { say: 'This play cone is shaped like a cone. A cone has a point at one end and a flat circle at the other. On its side, it rolls around in a circle.', show: { kind: 'pair', a: { kind: 'real', show: ['playcone'] }, b: { kind: 'solid', name: 'cone' } } },
         { say: 'A box has flat sides all around, like a cube, so it slides and does not roll, and some of its sides are longer.', show: { kind: 'solid', name: 'box' } },
-        { say: 'Can this shape roll? Look for a curved side. The cylinder has one, so yes, it rolls. The cube has flat sides only, so no, it slides.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'cube' } } },
+        { say: 'Lay this shape down on the floor, and give it a little push. Does it roll? Look for a curved side. The cylinder has one, so yes, it rolls. The cube has flat sides only, so no, it slides.', show: { kind: 'pair', a: { kind: 'solid', name: 'cylinder' }, b: { kind: 'solid', name: 'cube' } } },
         { say: 'What solid shape is this party hat? It has a point at the top and a round edge at the bottom, so it is shaped like a cone.', show: { kind: 'real', show: ['hat'] } },
         { say: 'Which thing is a cylinder, the drum or the present? The drum. It has two flat round ends. The present has flat square sides, so it is a cube.', show: { kind: 'real', show: ['drum', 'present'] } },
         { say: 'Is this shape flat or solid? You can pick up a cube and hold it, so it is solid. A square is like a drawing on paper, so it is flat.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'shape', name: 'square' } } },
@@ -24194,8 +24194,8 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Esteban counts one hundred seven, one hundred eight, one hundred ten. Which number did he skip? He skipped one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [107, 108, 110] } },
         { say: 'This row lost its numbers, all but one hundred thirteen. Which number goes where the question mark is? Count on. One hundred fourteen, one hundred fifteen, one hundred sixteen!', show: { kind: 'hundred', rows: [12], only: [113], hide: 116 } },
         { say: 'Sometimes you count back to find it. One hundred eight, one hundred seven, one hundred six, one hundred five. The question mark is one hundred five.', show: { kind: 'hundred', rows: [11], only: [108], hide: 105 } },
-        { say: 'Esteban says one hundred, then one hundred ten. Is that right? No! After one hundred comes one hundred one. One hundred ten comes later.', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 110] } },
-        { say: 'Esteban counts back, one hundred twenty, then one hundred nineteen. Is that right? Yes! One hundred nineteen comes right before one hundred twenty.', show: { kind: 'hundred', rows: [12], marks: [119, 120] } },
+        { say: 'Esteban counts on by ones, one hundred, then one hundred ten. Is that right? No! After one hundred comes one hundred one. One hundred ten comes later.', show: { kind: 'hundred', rows: [10, 11], marks: [100, 101, 110] } },
+        { say: 'Esteban counts back by ones, one hundred twenty, then one hundred nineteen. Is that right? Yes! One hundred nineteen comes right before one hundred twenty.', show: { kind: 'hundred', rows: [12], marks: [119, 120] } },
         { say: 'So listen for the nine going up, and for the zero going back. That is where the ten changes. One hundred nine, one hundred ten. One hundred ten, one hundred nine.', show: { kind: 'hundred', rows: [11], marks: [109, 110] } },
         { say: 'Now you try, with your grown-up. Start at ninety-five and count out loud to one hundred twenty. Then count back as far as you like!', show: { kind: 'hundred', rows: [10, 11, 12], marks: [95, 120] } },
       ],
@@ -24226,12 +24226,12 @@ function GRADE1_MATH_MODULES() { return [
         { say: 'Each starfish has five arms. Five, ten, fifteen, twenty, twenty-five, thirty. Do you hear it? Five, then zero, again and again.', show: { kind: 'bunch', show: 'star.6' } },
         { say: 'Each box holds ten crayons, so count the crayons by tens. Ten, twenty, thirty. Three boxes hold thirty crayons. How many crayons are there? Thirty!', show: { kind: 'bunch', show: 'box.3' } },
         { say: 'Jumps go past one hundred too. Here are eleven bundles, and each bundle has ten sticks. Eighty, ninety, one hundred, one hundred ten! There are one hundred ten sticks.', show: { kind: 'bunch', show: 'stick.11' } },
-        { say: 'How should we count these shoes? By twos! Each pair has two shoes. By fives would count more shoes than a pair has.', show: { kind: 'bunch', show: 'shoe.5' } },
-        { say: 'How should we count these fingers? By fives! By twos would leave some fingers out.', show: { kind: 'bunch', show: 'hand.3' } },
+        { say: 'We jump once for each pair. How should we count these shoes? By twos! Each pair has two shoes. By fives would count more shoes than a pair has.', show: { kind: 'bunch', show: 'shoe.5' } },
+        { say: 'We jump once for each hand. How should we count these fingers? By fives! By twos would leave some fingers out.', show: { kind: 'bunch', show: 'hand.3' } },
         { say: 'Four hands have twenty fingers. Then comes one more hand. How many fingers are there now? One more hand is one more jump, so there are twenty-five fingers.', show: { kind: 'bunch', show: 'hand.5' } },
         { say: 'Magnolia counts crayons by tens. Ten, twenty, thirty, forty. How many boxes are there? She jumped four times, so there are four boxes.', show: { kind: 'bunch', show: 'box.4' } },
-        { say: 'Magnolia counts these arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
-        { say: 'Magnolia counts these sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
+        { say: 'Magnolia jumps once for each starfish, and she counts the arms by tens. Is that right? No! Each starfish has five arms, so she needs to count by fives.', show: { kind: 'bunch', show: 'star.4' } },
+        { say: 'Magnolia jumps once for each bundle, and she counts the sticks by tens. Is that right? Yes! Each bundle has ten sticks.', show: { kind: 'bunch', show: 'stick.5' } },
         { say: 'Jumping works when every group has the same number of things. Every pair here has two socks. Look at one group, pick your jump, and jump once for each group.', show: { kind: 'bunch', show: 'sock.7' } },
         { say: 'Now you try, with your grown-up. Put the shoes at home in pairs, and count them by twos. How many shoes are there?', show: { kind: 'bunch', show: 'shoe.4' } },
       ],
@@ -24936,7 +24936,7 @@ function GRADE1_SHAPES_MODULES() { return [
         { say: 'Here is a rule. Four sides the same length, and no square corners. Which drawing follows the rule? The square has square corners, so it does not. The rhombus does.', show: { kind: 'geo', show: 'l.square.plain.ok+l.rhombus.leaning.ok' } },
         { say: 'Take a square and paint it red, make it bigger, make it smaller, or turn it around. Which change leaves it a square? Every one of them, because its sides and corners stay the same.', show: { kind: 'geo', show: 's.square.plain.r+s.square.small.g+s.square.turned.g' } },
         { say: 'Which change makes it a new shape? Cut off one corner of the square, and you add one more side. Now it has five sides, so it is not a square.', show: { kind: 'geo', show: 's.square.plain.b+s.pent.cut.b' } },
-        { say: 'Here is a sneaky change. Make two sides of a square longer, and it is not a square anymore. Lean it over, and it is a rhombus with no square corners.', show: { kind: 'geo', show: 's.rect.plain.b+s.rhombus.leaning.b' } },
+        { say: 'Here is a sneaky change. Make two sides of a square longer, and it is not a square anymore. Push its top to one side, and it is a rhombus with no square corners.', show: { kind: 'geo', show: 's.rect.plain.b+s.rhombus.leaning.b' } },
         { say: 'Now you try with a grown-up. Draw a hexagon nobody has ever drawn before. Count six straight sides, and close it up!', show: { kind: 'geo', show: 's.hex.crooked.y' } },
       ],
     },
@@ -52511,7 +52511,7 @@ const BUB4_YESNO = [
   ['When a friend says stop, do you stop right away?', 'Yes', 'Yes. Stop right away, and do not keep playing.', 'would mean you keep playing, but you stop right away.', ['space stop']],
   ["Do you grab a friend's hand without asking?", 'No', 'No. Ask first, and wait for the answer.', 'would mean you grab without asking, but you ask first.', ['space ask first']],
   ['If your friend says no thank you, do you hug anyway?', 'No', 'No. Say okay, and do not hug anyway.', 'would mean you hug anyway, but you say okay and do not hug.', ['space friend answer']],
-  ['When a friend says stop, do you keep playing?', 'No', 'No. When a friend says stop, stop right away.', 'would mean you keep playing, but you stop right away.', ['space stop']],
+  ['When a friend says stop, is it okay to keep playing?', 'No', 'No. When a friend says stop, stop right away.', 'would mean you keep playing, but you stop right away.', ['space stop']],
   ['In a line, do you stand right up against a friend?', 'No', 'No. Leave a little space in front of you.', 'would mean you stand right up against a friend, but you leave a little space.', ['space line room']],
   ['When you walk, do you leave your bubble on one spot?', 'No', 'No. Your bubble goes where you go.', 'would mean you leave your bubble on one spot, but it goes where you go.', ['space bubble']]];
 // Two pairs of children, as lines 5 and 6 state them: what is the same about the two and what is different, hair or eyes, each pair the
@@ -70234,10 +70234,10 @@ function pp11Way(rng) { const k = pick(rng, Object.keys(PP11_WAYS)); const W = P
 // Listen. Pretend Yosef runs round a corner in the hall. What could go wrong? Three tiles of the four, each right as often as the others. when is
 // what a tile needs before it can happen, and lacks is what the other stories say or leave out, so each reason is true of the story told.
 export const PP11_WRONG = {
-  hallbump: { place: 'hall', name: 'Bumping somebody', say: 'He could bump somebody. Children come from both ways.', told: ['Pretend Yosef runs round a corner in the hall.', 'Pretend Yosef runs to his class, and children come from both ways.'], when: 'happens when he runs, and he does not run.' },
+  hallbump: { place: 'hall', name: 'Bumping somebody', say: 'He could bump somebody. Children come from both ways.', told: ['Pretend Yosef runs round a corner in the hall.', 'Pretend Yosef runs to his class, and children come from both ways.'], when: 'could happen when he runs in the hall, and he is not in the hall.' },
   busnear: { place: 'bus', name: 'Being too close to the bus', say: 'He could be too close to the bus. The driver may not see him.', told: ['Pretend Yosef steps over the line, and the bus is coming.', 'Pretend Yosef stands over the line, and the bus is coming.'], when: 'needs a bus, and no bus is here.' },
   cough: { place: 'lunch', name: 'Coughing', say: 'He could cough. Food can go down the wrong way.', told: ['Pretend Yosef walks around with food in his mouth.', 'Pretend Yosef gets up from lunch, and his mouth is full of food.'], when: 'happens with food in his mouth, and he is not eating.' },
-  late: { place: 'drill', name: 'Being late', say: 'He could be late for the line. His class gets in line now.', told: ['Pretend the fire alarm rings, and Yosef goes back for his blocks.', 'Pretend the fire alarm rings, and Yosef is carrying his blocks.'], when: 'happens in a fire drill, and no alarm rings.' },
+  late: { place: 'drill', name: 'Being late', say: 'He could be late for the line. His class gets in line now.', told: ['Pretend the fire alarm rings, and Yosef keeps building with his blocks.', 'Pretend the fire alarm rings, and Yosef stays with his blocks.'], when: 'happens in a fire drill, and no alarm rings.' },
 };
 function pp11Wrong(rng) { const [t, a, b] = shuffle(rng, Object.keys(PP11_WRONG)); const W = PP11_WRONG[t]; const n = Math.floor(rng() * W.told.length);
   return pp11Ask(rng, { story: `Listen. ${W.told[n]}`, prompt: 'What could go wrong?', answer: t, key: `pp11 wrong ${t} ${n}`, across: acrossBanks('wrong', t === 'late' && n === 1 ? ['yesno', 'way'] : ['yesno'], [`place ${W.place}`]), explain: W.say, wrong: [a, b].map((x) => [x, PP11_WRONG[x].name, PP11_WRONG[x].when]) }); }
@@ -72952,12 +72952,12 @@ const QVE3_RULES = [
 ];
 const qve3LineWhy = ([s, l, f]) => (f === 'gap' ? 'has a gap, so it is not closed.' : f === 'curve' ? 'has a curved side, and every side of this shape must be straight.' : `${qve3Has([s, l])}.`);
 // Changes a child can make to a shape: true where the change makes a new kind of shape, worked out for the shape it starts as. Color, size and turning
-// never do; a side more always does; longer sides and leaning do only where the shape's name asks for matching sides or square corners.
+// never do; a side more always does; longer sides and leaning (said as a push at its top, since a tipped square is a square) do only where the shape's name asks for matching sides or square corners.
 const QVE3_CHANGES = {
   red: { said: 'Paint it red', name: 'Red paint', makes: () => false, why: 'changes its color, and nothing else about it.' }, big: { said: 'Make it bigger', name: 'A bigger size', makes: () => false, why: 'is still the same shape, just bigger.' },
   small: { said: 'Make it smaller', name: 'A smaller size', makes: () => false, why: 'is still the same shape, just smaller.' }, turn: { said: 'Turn it around', name: 'Turning it', makes: () => false, why: 'moves it, and nothing else about it changes.' },
   add: { said: 'Give it one more side', name: 'Adding one', makes: () => true, why: 'would give it a new count, and a new name.' }, cut: { said: 'Cut a corner off it', name: 'Cutting it', makes: () => true, why: 'would leave a new edge there. Count again.' },
-  long: { said: 'Make two sides longer', name: 'Making two longer', makes: (s) => s === 'square', why: 'would leave them not all the same length.', keep: 'changes how long they are, and not how many.' }, lean: { said: 'Lean it over', name: 'Leaning it over', makes: (s) => s === 'square' || s === 'rectangle', why: 'would leave it with no square corners.' },
+  long: { said: 'Make two sides longer', name: 'Making two longer', makes: (s) => s === 'square', why: 'would leave them not all the same length.', keep: 'changes how long they are, and not how many.' }, lean: { said: 'Push its top to one side', name: 'Pushing it over', makes: (s) => s === 'square' || s === 'rectangle', why: 'would leave it with no square corners.' },
 };
 const QVE3_CHANGE_FOR = { triangle: ['tri', ['red', 'big', 'small', 'turn', 'long', 'add', 'cut']], square: ['square', ['red', 'big', 'small', 'turn', 'long', 'lean', 'add', 'cut']], rectangle: ['rect', ['red', 'big', 'small', 'turn', 'lean', 'add', 'cut']], hexagon: ['hex', ['red', 'big', 'small', 'turn', 'long', 'add', 'cut']] };
 Object.assign(GENERATORS, {
@@ -73298,7 +73298,7 @@ Object.assign(GENERATORS, {
   // The name of a solid that stands, lies or stretches in a way a child may not have met.
   'qve9-name': (rng) => {
     const s = pick(rng, ['box', 'box', 'prism', 'prism', 'cylinder', 'cone', 'cube', 'sphere']); const l = qve9AnyLook(rng, s); const near = { box: ['cube', 'prism'], prism: ['box', 'cone', 'cube'], cylinder: ['cone', 'sphere', 'box'], cone: ['cylinder', 'prism', 'sphere'], cube: ['prism', 'cylinder'], sphere: ['cone', 'cylinder'] }[s]; const t = (x) => capFirst(QVE9_NAME[x]);
-    return qve9Ask(rng, { prompt: 'What is this solid called?', show: `o.${s}.${l}.${qve9Hue(rng)}`, answer: t(s), key: `qve9 name ${s}`, wrong: shuffle(rng, near).slice(0, 2).map((x) => [t(x), `A ${QVE9_NAME[x]}`, `${QVE9_NAMED[x]}. This solid does not.`]), explain: `${t(s)}. It has ${qve9FaceWords(s, l)}.` });
+    return qve9Ask(rng, { prompt: 'What is this solid called?', show: `o.${s}.${l}.${qve9Hue(rng)}`, answer: t(s), key: `qve9 name ${s}`, wrong: shuffle(rng, near).slice(0, 2).map((x) => [t(x), `A ${QVE9_NAME[x]}`, `${QVE9_NAMED[x]}. This solid ${x === 'sphere' ? 'does' : 'does not'}.`]), explain: `${t(s)}. It has ${qve9FaceWords(s, l)}.` });
   },
   // All the flat faces of a solid, laid out: which solid were they?
   'qve9-whose': (rng) => {
@@ -74107,11 +74107,12 @@ Object.assign(GENERATORS, {
   },
   // Where does your finger go next? The lines traced so far are told, and three lines of that shape stand to choose from: one traced
   // already or one that comes later does not fit yet. The last line is asked as the one that closes the shape. The shape wears the start dot
-  // (dot), where its trace starts, since first and to the dot mean nothing without one.
+  // (dot), where its trace starts, since first and to the dot mean nothing without one. Asked first, the finger waits at the dot already, and a square or a
+  // rectangle never offers the line down the side, which could be drawn first just as well (pass QZ, KL20).
   'ktr-next-line': (rng) => {
     const name = pick(rng, Object.keys(QQ7_LINES)); const lines = QQ7_LINES[name]; const k = randInt(rng, 0, lines.length - 1); const last = k === lines.length - 1;
-    const others = shuffle(rng, lines.map((x, i) => i).filter((i) => i !== k)).slice(0, 2); const choices = shuffle(rng, [k, ...others]).map((i) => capFirst(lines[i])); const answer = capFirst(lines[k]);
-    return { type: 'choice', story: `You trace a ${name}.${k ? ` You go ${k < 3 ? lines.slice(0, k).join(', then ') : `${lines.slice(0, k - 1).join(', ')}, then ${lines[k - 1]}`}.` : ''}`, prompt: `Where does your finger go ${last ? `to close the ${name}` : k ? 'next' : 'first'}?`, choices, answer, aboutWords: [`qq7 next ${name}`],
+    const others = k === 0 && lines.length === 4 ? [2, 3] : shuffle(rng, lines.map((x, i) => i).filter((i) => i !== k)).slice(0, 2); const choices = shuffle(rng, [k, ...others]).map((i) => capFirst(lines[i])); const answer = capFirst(lines[k]);
+    return { type: 'choice', story: `You trace a ${name}${k ? '' : ', and your finger waits at the dot'}.${k ? ` You go ${k < 3 ? lines.slice(0, k).join(', then ') : `${lines.slice(0, k - 1).join(', ')}, then ${lines[k - 1]}`}.` : ''}`, prompt: `Where does your finger go ${last ? `to close the ${name}` : k ? 'next' : 'first'}?`, choices, answer, aboutWords: [`qq7 next ${name}`],
       explain: last ? `${answer}. The line comes all the way back, so the ${name} is closed.` : `${answer}. After that, it goes ${lines[k + 1]}.`, visual: { kind: 'shape', name, dot: true }, explainVisual: null,
       whyNot: Object.fromEntries(others.map((i) => [capFirst(lines[i]), { name: capFirst(lines[i]), why: i < k ? 'is a line you have traced already.' : 'comes later, after another line.' }])), alsoRight: [] };
   },
@@ -74126,7 +74127,7 @@ const QQ7_SOLIDS = {
   sphere: { thing: 'ball', has: 'is round all over', seen: 'is round all over, so it is a sphere', look: 'It is round all over, with no flat part.', roll: true, why: 'A ball is round all over, so it rolls every way.' },
   cube: { thing: 'block', has: 'has flat sides only', seen: 'has flat square sides, so it is a cube', look: 'Every side of it is a flat square.', roll: false, why: 'A block has flat sides only, so it slides and does not roll.' },
   cylinder: { thing: 'can', has: 'has two flat round ends', seen: 'has a curved side and two flat round ends, so it is a cylinder', look: 'It has a curved side and two flat circles, one at each end.', roll: true, why: 'A can has a curved side, so it rolls when it lies down.' },
-  cone: { thing: 'cone', has: 'has a point', seen: 'comes to a point, and its other end is round, so it is shaped like a cone', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle.' },
+  cone: { thing: 'cone', has: 'has a point', seen: 'comes to a point, and its other end is round, so it is shaped like a cone', look: 'It has a point at one end and a flat circle at the other.', roll: true, why: 'A cone has a curved side, so it rolls around in a circle when it lies down.' },
   box: { thing: 'box', has: 'has flat sides only', seen: 'has flat sides', look: 'It has flat sides all around.', roll: false, why: 'A box has flat sides only, so it slides and does not roll.' },
 };
 const QQ7_ROUND = ['sphere', 'cube', 'cylinder', 'cone'];   // the four solids K.6B names; the box is asked only where its name is not
@@ -74196,10 +74197,10 @@ Object.assign(GENERATORS, {
       explain: solid ? `Solid. A ${thing} is a thing you can pick up and hold.` : `Flat. A ${thing} is like a drawing on paper.`, visual: { kind: solid ? 'solid' : 'shape', name }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: solid ? `would mean a drawing on paper, and a ${thing} is a thing you can hold.` : `would mean a thing you can hold, and a ${thing} is like a drawing on paper.` } }, alsoRight: [] };
   },
-  // Can this shape roll? A sphere, a cylinder or a cone half the time, and a cube or a box half the time; each reason is the part that decides it.
+  // Laid down and pushed, does it roll? (A child who plays board games rolls a cube, so the question says how, pass QZ, KL20.) A sphere, a cylinder or a cone half the time, and a cube or a box half the time; each reason is the part that decides it.
   'kd-rolls': (rng) => {
     const yes = rng() < 0.5; const name = pick(rng, Object.keys(QQ7_SOLIDS).filter((x) => QQ7_SOLIDS[x].roll === yes)); const { thing, why } = QQ7_SOLIDS[name]; const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: 'Can this shape roll?', choices: yesNo(rng), answer, aboutWords: [`qq7 roll ${name}`],
+    return { type: 'choice', story: 'Lay this shape down on the floor, and give it a little push.', prompt: 'Does it roll?', choices: yesNo(rng), answer, aboutWords: [`qq7 roll ${name}`],
       explain: `${answer}. ${why}`, visual: { kind: 'solid', name }, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: yes ? `would mean it has flat sides only, and a ${thing} ${name === 'sphere' ? 'is round all over' : 'has a curved side'}.` : `would mean it has a curved side, and a ${thing} has flat sides only.` } }, alsoRight: [] };
   },
@@ -74420,7 +74421,8 @@ const qq6Off = (rng, ways, n, [x, y]) => { const from = shuffle(rng, ways);
 // What a question is about, the two parts in either order, so a card that tells one way is not followed by a question it answers.
 const qq6About = (a, b) => [`kw ${Math.min(a, b)} ${Math.max(a, b)}`];
 Object.assign(GENERATORS, {
-  // One dot turns over: how many green, how many yellow, how many in all. The picture shows the dots before the turn.
+  // One dot turns over: how many green, how many yellow, how many in all. The picture shows the dots before the turn, and the story says that a dot has two
+  // colors, so a child who meets it weeks later can work it out (pass QZ, KL20).
   'kw-turn': (rng) => {
     const n = randInt(rng, 5, 9); const [side, other] = shuffle(rng, ['green', 'yellow']); const from = randInt(rng, 2, n - 1);
     const was = { [side]: from, [other]: n - from }; const now = { [side]: from - 1, [other]: n - from + 1 }; const ask = pick(rng, ['green', 'yellow', 'all']);
@@ -74429,7 +74431,7 @@ Object.assign(GENERATORS, {
       ? [[n - 1, 'means one dot went away, and no dot did.'], [n + 1, 'means one more dot came, and no dot did.'], [now.green, 'counts only the green dots.'], [now.yellow, 'counts only the yellow dots.'], [n + 2, 'means more dots came, and no dot did.']]
       : [[was[ask], `is how many were ${ask} before the turn.`], [was[ask] + 2 * step, 'means more than one dot turned over.'], [was[ask] - step, `means a ${other} dot turned over, not a ${side} one.`], [now[rest], `is how many dots are ${rest} now.`], [n, 'counts all the dots, green and yellow together.']];
     const wrong = qq6Near(rng, answer, pool, 3, 10);
-    return { type: 'choice', story: `Baxter has ${qq6Dots(was.green, 'green')} and ${qq6Dots(was.yellow, 'yellow')}. He turns one ${side} dot over.`, prompt: ask === 'all' ? 'How many dots are there in all now?' : `How many dots are ${ask} now?`,
+    return { type: 'choice', story: `Each dot is green on one side and yellow on the other. ${capFirst(qq6Word(was.green))} ${was.green === 1 ? 'is' : 'are'} green and ${qq6Word(was.yellow)} ${was.yellow === 1 ? 'is' : 'are'} yellow. Baxter turns one ${side} dot over.`, prompt: ask === 'all' ? 'How many dots are there in all now?' : `How many dots are ${ask} now?`,
       choices: shuffle(rng, [answer, ...wrong.map(([c]) => c)].map(String)), answer: String(answer),
       explain: ask === 'all' ? `Turning a dot over adds none and takes none away, so there are still ${qq6Dots(n)}.` : `One ${side} dot turned ${other}. That is one ${ask === side ? 'fewer' : 'more'} ${ask} dot, so ${qq6Word(was[ask])} becomes ${qq6Word(answer)}.`,
       visual: { kind: 'parts', a: was.green, b: was.yellow }, explainVisual: { kind: 'parts', a: now.green, b: now.yellow }, whyNot: qq6Whys(wrong), alsoRight: [], aboutWords: qq6About(now.green, now.yellow) };
@@ -74599,12 +74601,12 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt: 'Which number goes where the question mark is?', ...q,
       explain: `Start at ${p} and count ${up ? 'on' : 'back'}, ${steps.join(', ')}. The question mark is ${h}.`, visual: { kind: 'hundred', rows: [row], only: [p], hide: h }, explainVisual: qve5On([p, h]), aboutWords: [`ct ${h}`] };
   },
-  // Is the next number right, up or back? Half are. Two right answers are dealt together, and each is said as often when it is wrong as when it
+  // Is the next number right, up or back? He counts by ones, and the story says so, since 100 and then 110 is right by tens (pass QZ, KL14). Half are. Two right answers are dealt together, and each is said as often when it is wrong as when it
   // is right, so neither the number heard first nor the number heard last tells yes from no.
   'qve5-right': (rng) => {
     const up = rng() < 0.5; const t = randInt(rng, 91, 109); const two = rng() < 0.5 ? (up ? pick(rng, [[100, 110], [101, 110], [110, 120], [101, 111]]) : pick(rng, [[99, 109], [109, 119], [100, 109], [99, 110]])) : [t, t + 10];
     const [right, other] = shuffle(rng, two); const n = up ? right - 1 : right + 1; const yes = rng() < 0.5; const said = yes ? right : other; const how = up ? `come next after ${n}` : `come right before ${n}`; const does = how.replace('come', 'comes');
-    return { type: 'choice', story: `Esteban ${up ? 'says' : 'counts back,'} ${n}, then ${said}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+    return { type: 'choice', story: `Esteban counts ${up ? 'on' : 'back'} by ones, ${n}, then ${said}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
       explain: `${up ? `After ${n}` : `Right before ${n}`} comes ${right}${yes ? ', so Esteban is right' : `, not ${said}`}.`, visual: null, explainVisual: qve5On([n, right].sort((a, b) => a - b)),
       whyNot: yes ? { No: { name: 'No', why: `would mean ${said} does not ${how}, and it does.` } } : { Yes: { name: 'Yes', why: `would mean ${said} ${does}, and it does not.` } }, alsoRight: [], aboutWords: [`ct ${right}`] };
   },
@@ -74641,10 +74643,10 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: `${t.id === 'hand' ? `${n} hands are up` : `Magnolia sees ${n} ${t.groups}`}. ${t.holds}`, prompt: `How many ${t.unit} are there?`, ...qve5Pick(rng, a, qve5Totals(t, n), 3),
       explain: `Count ${qve5By(t.each)}, one jump for each ${t.one}, ${qve5Jumps(t.each, n)}. That is ${a} ${t.unit}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n}` }, aboutWords: [`cg ${t.each} ${n}`] };
   },
-  // Which jump fits the group.
+  // Which jump fits the group, one jump for each: four hands by tens come out right as well, two hands at a time, so the story says how we jump.
   'qve5-how': (rng) => {
     const t = qve5Thing(rng); const n = randInt(rng, 3, 8);
-    return { type: 'choice', story: null, prompt: `How should we count these ${t.unit}?`, choices: shuffle(rng, Object.values(QVE5_BY)), answer: QVE5_BY[t.each],
+    return { type: 'choice', story: `We jump once for each ${t.one}.`, prompt: `How should we count these ${t.unit}?`, choices: shuffle(rng, Object.values(QVE5_BY)), answer: QVE5_BY[t.each],
       explain: `${t.holds} So count ${qve5By(t.each)}, one jump for each ${t.one}.`, visual: { kind: 'bunch', show: `${t.id}.${n}` }, explainVisual: null,
       whyNot: Object.fromEntries([2, 5, 10].filter((j) => j !== t.each).map((j) => [QVE5_BY[j], { name: QVE5_BY[j], why: j < t.each ? `would leave out some ${t.unit} in each ${t.one}.` : `would count more ${t.unit} than each ${t.one} ${t.has}.` }])), alsoRight: [], aboutWords: [`how ${t.id}`] };
   },
@@ -74662,10 +74664,10 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: `Magnolia counts ${t.unit} ${qve5By(t.each)}, ${qve5Jumps(t.each, n)}.`, prompt: `How many ${t.groups} are there?`, ...q,
       explain: `She jumped ${n} times, once for each ${t.one}. So there are ${n} ${t.groups}.`, visual: null, explainVisual: { kind: 'bunch', show: `${t.id}.${n}` }, aboutWords: [`cg ${t.each} ${n}`] };
   },
-  // Does her jump fit the group? Half do, whichever jump is heard and whichever thing is shown.
+  // Does her jump fit the group? The story says that she jumps once for each group, since two hands do make a ten (pass QZ, KL14). Half do, whichever jump is heard and whichever thing is shown.
   'qve5-by': (rng) => {
     const t = qve5Thing(rng); const n = randInt(rng, 3, 8); const yes = rng() < 0.5; const j = yes ? t.each : pick(rng, [2, 5, 10].filter((x) => x !== t.each));
-    return { type: 'choice', story: `Magnolia counts these ${t.unit} ${qve5By(j)}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
+    return { type: 'choice', story: `Magnolia jumps once for each ${t.one}, and she counts the ${t.unit} ${qve5By(j)}.`, prompt: 'Is that right?', choices: yesNo(rng), answer: yes ? 'Yes' : 'No',
       explain: `${t.holds} ${yes ? `So counting ${qve5By(j)} is right.` : `So she needs to count ${qve5By(t.each)}, not ${qve5By(j)}.`}`, visual: { kind: 'bunch', show: `${t.id}.${n}` }, explainVisual: null,
       whyNot: yes ? { No: { name: 'No', why: `would mean each ${t.one} does not ${t.has === 'holds' ? 'hold' : 'have'} ${t.each} ${t.unit}, and it does.` } } : { Yes: { name: 'Yes', why: `would mean each ${t.one} ${t.has} ${j} ${t.unit}, and it does not.` } }, alsoRight: [], aboutWords: [`how ${t.id}`] };
   },
@@ -74969,7 +74971,7 @@ function qq8Apart(rng, up) { const late = randInt(rng, 0, 1); const kind = randI
 export const QQ8_FIND = {
   long: { choice: 'How long', told: ['Omar starts two ribbons at the same line and looks at their ends.', 'Omar asks if this rope will reach across the whole room.', 'Omar wants a string that goes all the way around the drum.', 'Omar puts two socks heel to heel and looks at the toes.', 'Omar asks if this stick will reach from one side of the puddle to the other.'], say: 'Length is how long a thing is, from end to end.', why: 'is about reaching from end to end, and this story is not.' },
   tall: { choice: 'How tall', told: ['Omar stands back to back with a friend to see whose head is higher.', 'Omar asks how high his block tower reaches.', 'Omar wants to know if he can walk under the table.', 'Omar asks a grown-up to mark the door frame right over the top of his head.', 'Omar stands two plants on the floor and looks at their tops.'], say: 'Height is how tall a thing stands, from the floor up.', why: 'is about reaching up from the floor, and this story is not.' },
-  color: { choice: 'What color', told: ['Omar looks for the yellow cup, not the blue one.', 'Omar asks if the leaf is green or brown.', 'Omar wants a red crayon for his picture of a fire truck.', 'Omar puts his blue sock with the other blue sock.'], say: 'A color is how a thing looks. It is not a size, so we do not measure it.', why: 'does not tell a size, and Omar asks about a size here.' },
+  color: { choice: 'What color', told: ['Omar looks into his lunch box to see if his cup is the blue one.', 'Omar asks if the leaf is green or brown.', 'Omar asks if the fire truck is red or yellow.', 'Omar holds up two socks to see if both are blue.'], say: 'A color is how a thing looks. It is not a size, so we do not measure it.', why: 'does not tell a size, and Omar asks about a size here.' },
 };
 // A story and the words that could go with it: a choice is a few words, heard when it is tapped. key keeps two cards about one word apart.
 const qq8Told = (rng, table, prompt, key) => { const k = pick(rng, Object.keys(table)); const choices = shuffle(rng, Object.values(table).map((x) => x.choice));
@@ -75564,7 +75566,7 @@ function evenAnswers(rng, answers, make, answerOf) {
 // Every question is heard, and while the voice can speak it prints none of the words it asks about. A reason after a wrong tap tells about the
 // tapped word alone (what stands before it, what it still holds), never the answer.
 const qr9Words = (s) => String(s).replace(/[.!?]+$/, '').split(' ');
-const qr9Low = (w) => (w === 'I' ? w : w.toLowerCase());
+const qr9Low = (w) => (/^(?:I|Dad|Grandpa)$/.test(w) ? w : w.toLowerCase());   // I and a name keep their capitals
 const qr9Names = (list) => list.map((w) => `${capFirst(w)}.`).join(' ');
 // Sentences with a long word or two, and how many beats each one has, so a child who counts beats taps the wrong dots.
 const QR9_COUNT = [
@@ -76285,7 +76287,7 @@ export const QUB_ASKS = [
   { ask: 'Please put a bench by the slide.', reason: 'Some people need to sit and rest.', plain: 'The slide is yellow.', tells: 'the color of the slide', want: 'Put a bench by the slide', not: { 'Paint the slide': 'is not what the author asks. The slide is yellow already.', 'Go down the slide': 'is not what the author asks. The slide only tells where.' }, who: 'A grandpa who wants to sit down', wish: 'a place to sit' },
   { ask: 'Please bring your library books back.', reason: 'Other children are waiting to read them.', plain: 'The library has a blue door.', tells: 'the color of the door', want: 'Bring the books back', not: { 'Keep the books': 'is the other way around. Then nobody else could read them.', 'Knock on the blue door': 'is not what the author asks. The door only tells about the library.' }, who: 'A person who works at the library', wish: 'books back' },
   { ask: 'Please be quiet in the hall.', reason: 'The babies next door are asleep.', plain: 'The hall is long.', tells: 'about the hall', want: 'Be quiet in the hall', not: { 'Wake the babies up': 'is the other way around. The babies are asleep.', 'Run down the long hall': 'is not what the author asks. Running makes noise.' }, who: 'A teacher in the baby room', wish: 'quiet' },
-  { ask: 'Please drive slowly on our street.', reason: 'Children play here.', plain: 'Our street has ten houses.', tells: 'how many houses there are', want: 'Drive slowly', not: { 'Count the houses': 'is not what the author asks. The houses only tell about the street.', 'Play in the street': 'is never safe, and the author asks the drivers.' }, who: 'A mom who lives on that street', wish: 'slow cars' },
+  { ask: 'Please drive slowly on our street.', reason: 'Children play here.', plain: 'Our street has ten houses.', tells: 'how many houses there are', want: 'Drive slowly', not: { 'Count the houses': 'is not what the author asks. The houses only tell about the street.', 'Play in the street': 'is never safe, and the author asks the drivers.' }, who: 'A neighbor who sees fast cars', wish: 'slow cars' },
   { ask: 'Please turn off the water while you brush.', reason: 'That saves a lot of water.', plain: 'The sink is white.', tells: 'the color of the sink', want: 'Turn off the water while you brush', not: { 'Stop brushing your teeth': 'is not what the author asks. You still brush.', 'Clean the white sink': 'is not what the author asks. The sink is only a place.' }, who: 'Someone who wants to save water', wish: 'less water to run' },
   { ask: 'Please come and hear our song on Friday.', reason: 'We have practiced it for weeks.', plain: 'The room is upstairs.', tells: 'where the room is', want: 'Come and hear the song', not: { 'Practice for weeks': 'is what the singers did.', 'Go upstairs to sleep': 'is not what the author asks. Upstairs only tells where the room is.' }, who: 'A child who sings with her class', wish: 'people to come and listen' },
 ];
@@ -76336,9 +76338,10 @@ Object.assign(GENERATORS, {
     return qubAsk(rng, { story: `Listen. ${said}`, listen: QUB_WHY_LISTEN, prompt: 'Does the author ask you to do something?', yes, why: yes ? 'does not fit, since one line tells you what to do. Listen for please or come.' : tale ? `would mean you. Here ${p.by === 'nine friends' ? 'the friends ask' : `${p.by} asks`} somebody else in a story.` : 'would need a line that tells you to do something. This only tells true things.', key: `asks ${yes ? p.want : t}`,
       explain: yes ? `Yes. ${p.ask}` : tale ? `No, that is a story. ${p.by === 'nine friends' ? 'The friends are asking Bramble' : `${p.by} is the one asking`}, and not the author.` : 'No, the author only teaches you something true.' });
   },
-  // Who would write it: the person who wants that thing.
+  // Who would write it: the person who wants that thing. The one who works at the library never stands beside the piece that asks for quiet, since library
+  // people ask for quiet, too (pass QZ, KL13).
   'qub-why-who': (rng) => {
-    const [p, ...others] = qubSome(rng, QUB_ASKS, 3); return qubAsk(rng, { story: `Listen. ${qubAskSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'Who would write this?', heard: true, answer: p.who, wrong: others.map((x) => [x.who, 'That one', `would ask for ${x.wish}. These words ask for something else.`]), key: `who ${p.want}`,
+    const [p] = qubSome(rng, QUB_ASKS, 1); const others = qubSome(rng, QUB_ASKS.filter((x) => x !== p && !(p.wish === 'quiet' && x.wish === 'books back')), 2); return qubAsk(rng, { story: `Listen. ${qubAskSaid(rng, p)}`, listen: QUB_WHY_LISTEN, prompt: 'Who would write this?', heard: true, answer: p.who, wrong: others.map((x) => [x.who, 'That one', `would ask for ${x.wish}. These words ask for something else.`]), key: `who ${p.want}`,
       explain: `That one wants it to happen. ${p.ask}` });
   },
 });
@@ -76360,8 +76363,8 @@ export const QUB_THREE = [
 // you put the two together. The same words come with two pictures or two sounds, so neither the words nor the picture alone can answer. off: something the
 // words themselves rule out, and why.
 export const QUB_BOTH = [
-  { words: 'A kitten wants to go outside.', two: [{ show: 'door~gap', know: 'The kitten can get out' }, { show: 'door~shut', know: 'The kitten has to wait' }], off: ['The puppy can get out', 'The words tell about a kitten.'] },
-  { words: 'It has not rained on the garden for days.', two: [{ show: 'flower~droop', know: 'The flower needs a drink' }, { show: 'flower~tall', know: 'The flower is doing fine without rain' }], off: ['The rain hurt the flower', 'The words tell about days with no rain.'] },
+  { words: 'A kitten wants to go outside.', two: [{ show: 'door~gap', know: 'The kitten can get out' }, { show: 'door~shut', know: 'The kitten has to wait' }], off: ['The kitten wants to stay inside', 'The words tell what the kitten wants.'] },
+  { words: 'It has not rained on the garden for days.', two: [{ show: 'flower~droop', know: 'The flower needs a drink right now' }, { show: 'flower~tall', know: 'The flower is doing fine without rain' }], off: ['The rain hurt the flower', 'The words tell about days with no rain.'] },
   { words: 'The dog just came home from the pond.', two: [{ show: 'dog~drenched', know: 'The dog went into the water' }, { show: 'dog', know: 'The dog stayed out of the water' }], off: ['The dog was home all day', 'The words tell where the dog was.'] },
   { words: 'You want to carry the pumpkin home by yourself.', two: [{ show: 'pumpkin~little', know: 'You can do it' }, { show: 'pumpkin~giant', know: 'You will need lots of help' }], off: ['You want to leave it here', 'The words tell what you want to do.'] },
   { words: 'A mouse takes tiny bites, and a dog takes big ones.', two: [{ show: 'cookie~nibble', know: 'A mouse was here' }, { show: 'cookie~bite', know: 'A dog was here' }], off: ['Nobody was here', 'The words tell about bites, and this cookie has some.'] },
@@ -76443,7 +76446,7 @@ export const QUD_LINES = { ...Object.fromEntries(Object.entries(QUD_POEMS).flatM
 const qudPlain = (line) => line.replace(/\^/g, ''); const qudUp = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const qudBeats = (id) => (QUD_LINES[id].match(/\^/g) || []).length;
 export const qudLine = (id) => `${qudUp(qudPlain(QUD_LINES[id]))}.`;
-export const qudStrong = (id) => QUD_LINES[id].split(/\s+/).filter((w) => w.includes('^')).map((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase());
+export const qudStrong = (id) => QUD_LINES[id].split(/\s+/).filter((w) => w.includes('^')).map((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase().replace(/^(?:jack|jill)$/, qudUp));   // a name keeps its capital
 const qudWeak = (id) => QUD_LINES[id].split(/\s+/).filter((w) => !w.includes('^')).map((w) => w.replace(/[^A-Za-z]/g, '').toLowerCase());
 const qudBoth = (p, b = p.b) => `${qudUp(qudPlain(p.a))}${p.join || ''} ${qudPlain(b)}.`;
 // Where the strong beats are in something the voice says. In plain terms: the words said are read one by one; wherever they are the words of a
@@ -76522,11 +76525,11 @@ Object.assign(GENERATORS, {
     return qudAsk(rng, { story: `Tap along. ${qudLine(id)}`, listen: 'Tap along with the drum.', prompt: 'Which word gets a strong beat?', heard: true, show: qudShow('drum'), answer, wrong: [[weak, qudUp(weak), 'is a little word here, and it hurries by between the taps.'], [other, qudUp(other), 'is not in this line. Listen to the line one more time.']], key: `poem ${qudPoemOf(id)}`,
       explain: `Tap it again. ${qudLine(id)} The strong beats are on ${qudList(qudStrong(id))}.`, after: qudShow(`row.${id}`) });
   },
-  // A poem's first line, and the line that comes next: it has to rhyme and keep the beat. A long poem offers two lines, so there is less to hold.
+  // A poem's first line, and the line that goes with it: it has to rhyme and keep the beat, and the question says so, since some poems do not rhyme. A long poem offers two lines, so there is less to hold.
   'qud-next-line': (rng) => {
     const k = pick(rng, QUD_KEYS); const p = QUD_POEMS[k]; const line = (x) => `${qudUp(qudPlain(p[x]))}.`; const end = qudStrong(`${k}miss`).slice(-1)[0];
     const two = [[line('miss'), 'That line', `keeps the beat, but ${end} does not rhyme with ${p.ends[0]}.`], [line('long'), 'That line', `rhymes with ${p.ends[0]}, but it has far too many strong beats.`]];
-    return qudAsk(rng, { story: `The poem starts, ${qudPlain(p.a)}.`, listen: 'Listen to how the poem starts.', prompt: 'Which line comes next?', heard: true, show: qudShow('drum'), answer: line('b'), wrong: qudBeats(`${k}1`) < 3 ? two : [pick(rng, two)], key: `poem ${k}`, explain: `${qudBoth(p)} It rhymes, and it keeps the beat.`, after: qudShow(`row.${k}1+row.${k}2`) });
+    return qudAsk(rng, { story: `The poem starts, ${qudPlain(p.a)}.`, listen: 'Listen to how the poem starts.', prompt: 'Which line rhymes and keeps the beat?', heard: true, show: qudShow('drum'), answer: line('b'), wrong: qudBeats(`${k}1`) < 3 ? two : [pick(rng, two)], key: `poem ${k}`, explain: `${qudBoth(p)} It rhymes, and it keeps the beat.`, after: qudShow(`row.${k}1+row.${k}2`) });
   },
   // Two lines heard: does the second one keep the beat of the first, or did somebody squeeze in more words? Both kinds rhyme.
   'qud-keeps-beat': (rng) => {
@@ -77171,9 +77174,10 @@ Object.assign(GENERATORS, {
       explain: `You can find the word ${w} ${n === 1 ? 'one time' : `${NUMBER_NAMES[n]} times`}.`, visual: { kind: 'pair', stack: true, a: { kind: 'print', text: top }, b: { kind: 'print', text: bottom } }, explainVisual: null,
       whyNot: p3WhyNot(choices, String(n), (c) => ({ name: capFirst(NUMBER_NAMES[Number(c)]), why: Number(c) < n ? 'is too few. Look at both lines, from the first word to the last.' : 'is too many. Another word here only looks a little like it.' })), alsoRight: [] };
   },
-  // The lesson's own idea, asked both ways: which word has a letter that does not say its usual sound, or which has none.
+  // The lesson's own idea, asked both ways: which word has a letter that does not say its usual sound, or which has none. Beside a word to sound out all the
+  // way stand only words whose letter breaks its rule: no, we and he are said just as they are spelled once a vowel can say its own name (pass QZ, KL13).
   'qr8-sight-tricky': (rng) => {
-    const tricky = Object.keys(QR8_TRICKY); const askTricky = rng() < 0.5; const [right, wrong] = askTricky ? [pick(rng, tricky), shuffle(rng, QR8_EASY).slice(0, 2)] : [pick(rng, QR8_EASY), shuffle(rng, tricky).slice(0, 2)];
+    const tricky = Object.keys(QR8_TRICKY); const askTricky = rng() < 0.5; const [right, wrong] = askTricky ? [pick(rng, tricky), shuffle(rng, QR8_EASY).slice(0, 2)] : [pick(rng, QR8_EASY), shuffle(rng, tricky.filter((w) => QR8_TRICKY[w][1] !== 'says its own name')).slice(0, 2)];
     const say = (w) => (QR8_TRICKY[w] ? `says ${w}, and its letter ${QR8_TRICKY[w][0]} ${QR8_TRICKY[w][1]}.` : `says ${w}, and every letter says the sound you know.`);
     return { type: 'choice', story: null, prompt: askTricky ? 'Which word has a part to learn by heart?' : 'Which word can you sound out all the way?', choices: shuffle(rng, [right, ...wrong]).map(qr8Print), answer: qr8Print(right), aboutWords: [right],
       explain: `This word ${say(right)}`, visual: null, explainVisual: { kind: 'print', text: right }, whyNot: Object.fromEntries(wrong.map((o) => [qr8Print(o), { name: 'That word', why: say(o) }])), alsoRight: [] };
@@ -78639,7 +78643,7 @@ const QR6_WORDS = {
     wrong: { 'Very dusty': 'does not fit, because the frame looks clean.', 'Painted blue': 'names a color. Look at how the frame hangs.', 'Full of holes': 'does not fit, because the frame is all in one piece.' },
     clue: { word: 'Our fence was crooked.', clue: 'Its posts leaned this way and that way.', x: { 'It was made of wood from an old barn.': 'what it was made of', 'A goat lived behind it.': 'who lived there' } },
     sense: ['The sign was crooked, so we fixed it.', { 'The sign was crooked, so it hung perfectly straight.': 'a crooked sign leans to one side', 'The sign was crooked, and both sides were just as high.': 'one side of a crooked sign hangs lower' }],
-    elseAsk: 'What else could be crooked?', fits: ['A bent nail', 'A winding road'], unfit: { 'A new ruler': 'has straight edges, so we can draw lines.', 'A flagpole': 'stands up straight and tall.', 'A new pencil': 'is long and straight.' } },
+    elseAsk: 'What else could be crooked?', fits: ['A bent nail', 'A winding road'], unfit: { 'A new ruler': 'has straight edges, so we can draw lines.', 'A full moon': 'is round, with no part that could bend.', 'A new pencil': 'is long and straight.' } },
 };
 const QR6_WORD_LIST = Object.keys(QR6_WORDS);
 // What a thing of its own is, said when its picture is tapped for the word gigantic: a plain size reason, since none of them is big.
@@ -83631,8 +83635,9 @@ Object.assign(GENERATORS, {
     const seen = pick(rng, [x, y]); const others = qve2Wrong(rng, n, [slip, seen, n - 1, n - 2, n - 3], [slip, seen, n + 1, n + 2, n + 3]);
     return qve2Ask(rng, { story: qve8Told3(t, hide), prompt: t.ask(hide), answer: n, others, about: t.key, explain: joins ? `Run it backward. ${e} and ${c} make ${n}.` : `${n} is the hidden number, because ${p} ${t.sign} ${c} = ${e}.`, explainVisual: { kind: 'letters', text: `${p} ${t.sign} ${c} = ${e}` },
       note: (w) => { if (w === x || w === y) return 'is a number the story tells you. Find the one that hides.'; if (w === slip) return joins ? `takes ${Math.min(x, y)} from ${Math.max(x, y)}. The ones that went have to come back.` : `puts ${x} and ${y} together. The ${Math.max(x, y)} had the ${Math.min(x, y)} in them already.`; const got = hide ? (t.plus ? p + w : p - w) : t.plus ? w + c : w - c; return got < 1 ? 'does not fit. Too few would be left at the end.' : `would make the end ${got}, and the story ends with ${e}.`; } }); },
-  // Stories: which picture shows it? Gold dots came and crossed-out dots went. One wrong picture goes the other way, one has a number wrong.
-  'qve8-picture': (rng) => { let t; do t = qve8Tale(rng); while (Math.max(t.p, t.e) < 11 || (t.plus && t.p > 10)); const { p, c, plus } = t; const all = Math.max(t.p, t.e); const c2 = c === 2 ? 3 : c === 9 ? 8 : c + pick(rng, [-1, 1]);
+  // Stories: which picture shows it? Gold dots came and crossed-out dots went. One wrong picture goes the other way, one has a number wrong,
+  // and never the two numbers turned around, since 7 and 8 make what 8 and 7 make (pass QZ, KL14).
+  'qve8-picture': (rng) => { let t; do t = qve8Tale(rng); while (Math.max(t.p, t.e) < 11 || (t.plus && t.p > 10)); const { p, c, plus } = t; const all = Math.max(t.p, t.e); const near = [c - 1, c + 1].filter((x) => x > 1 && x < 10 && !(plus && x === p)); const c2 = near.length ? pick(rng, near) : 7;
     const tile = (came, k) => `bundle:${came ? qve8Came(all - k, k) : qve8Went(all, k)}`;
     return qve8Ask(rng, { story: `${t.say('start', p)} ${t.say(t.move, c)}`, prompt: 'Which picture shows this story?', answer: tile(plus, c), others: qve8Two(rng, [tile(!plus, c), tile(plus, c2), tile(!plus, c2)]), about: t.key, explain: plus ? `${p} green dots are there at the start, and ${c} gold dots come.` : `${p} dots are there at the start, and ${c} are crossed out, because they went.`,
       note: (w) => { const gone = /x/.test(w); if (gone === plus) return gone ? 'has dots crossed out, as if some went. In this story some came.' : 'has gold dots that came. In this story some went.'; const k = gone ? [...w.matchAll(/(\d+)x/g)].reduce((s, m) => s + Number(m[1]), 0) : Number(/o(\d+)/.exec(w)[1]); return `has ${k} ${gone ? 'crossed out' : 'gold dots'}. Listen again for how many ${plus ? 'came' : 'went'}.`; } }); },
@@ -84888,7 +84893,7 @@ export const QUA_TALES = {
   bee: { she: true, at: 'garden', when: 'day', pal: 'ant', by: 'Ant marched by', want: '{h} was looking for a flower', bad: 'the flowers drooped in the dry soil', tried: '{h} turned on a fan, and the flowers still drooped', fixed: '{h} gave the flowers water, and they stood up tall', did: '{h} gave the flowers water', why: 'give them water', trait: 'kind', shows: '{h} gave {p} own drink to the littlest flower', seen: ['a flower that droops', 'a fan', 'water and a tall flower'], feel: 'sad', learn: 'Find out what is wrong, and then help.' },
   ant: { she: true, at: 'garden', when: 'day', pal: 'worm', by: 'Worm popped up to look', want: '{h} was taking an apple home', bad: 'the apple was too heavy', tried: '{h} pulled the apple with yarn, and the yarn broke', fixed: '{h} asked {p} sisters, and they moved the apple together', did: '{h} asked {p} sisters', why: 'ask {p} sisters', trait: 'careful', shows: '{h} looked both ways before {s} went on the path', seen: ['one ant and a big apple', 'an apple and broken yarn', 'four ants and a big apple'], feel: 'mad', learn: 'Ask for help with a big job.' },
   snail: { she: false, at: 'garden', when: 'night', pal: 'bat', by: 'Bat flew over', want: '{h} wanted to see the other side', bad: 'the fence was too tall', tried: '{h} climbed a sunflower, and it bent back down', fixed: '{h} found a hole and went right under the fence', did: '{h} went under the fence', why: 'go under the fence', trait: 'shy', shows: '{h} slid into {p} shell when a friend said hello', seen: ['Snail and a tall fence', 'Snail on a sunflower', 'a hole under a fence'], feel: 'sad', learn: 'When you cannot go over, go under.' },
-  caterpillar: { she: false, at: 'garden', when: 'night', pal: 'snail', by: 'Snail slid by', want: '{h} wanted to see the moon', bad: 'a big leaf was in the way', tried: '{h} climbed a rock, and the leaf was still in the way', fixed: '{h} ate a hole in the leaf, and there was the moon', did: '{h} ate a hole in the leaf', why: 'eat a hole in the leaf', trait: 'curious', shows: '{h} asked what the moon is made of', seen: ['a big leaf', 'Caterpillar on a rock', 'the moon through a leaf'], feel: 'mad', learn: 'Use what you are good at.' },
+  caterpillar: { she: false, at: 'garden', when: 'night', pal: 'snail', by: 'Snail slid by', want: '{h} wanted to see the moon', bad: 'a big leaf hid the moon', tried: '{h} climbed a rock, and the leaf was still in the way', fixed: '{h} ate a hole in the leaf, and there was the moon', did: '{h} ate a hole in the leaf', why: 'eat a hole in the leaf', trait: 'curious', shows: '{h} asked what the moon is made of', seen: ['a big leaf', 'Caterpillar on a rock', 'the moon through a leaf'], feel: 'mad', learn: 'Use what you are good at.' },
   bear: { she: false, at: 'woods', when: 'night', pal: 'robin', by: 'Robin sang one last song', want: '{h} wanted to go to sleep', bad: 'the ground was full of rocks', tried: '{h} slept on a log, and {s} rolled off', fixed: '{h} made a bed of leaves, and it was soft', did: '{h} made a bed of leaves', why: 'make a bed of leaves', trait: 'never', shows: '{h} said, that did not work, so I will try one more way', seen: ['the ground full of hard rocks', 'a log', 'a bed of leaves'], feel: 'mad', learn: 'If one way does not work, try another.' },
   robin: { she: true, at: 'woods', when: 'day', pal: 'zebra', by: 'Zebra stopped to rest', want: '{h} was making a nest', bad: 'the nest had a hole in it', tried: '{h} put a feather in the hole, and it blew away', fixed: '{h} filled the hole with mud, and the mud got hard', did: '{h} filled the hole with mud', why: 'fill the hole with mud', trait: 'curious', shows: '{h} peeked in every nest to see how it was made', seen: ['a nest with a hole', 'a feather', 'a nest with mud on it'], feel: 'sad', learn: 'Look at how others do it.' },
   zebra: { she: false, at: 'woods', when: 'day', pal: 'bear', by: 'Bear picked berries', want: '{h} was going home', bad: 'a tree fell across the path', tried: '{h} pulled the tree with a rope, and the rope broke', fixed: '{h} looked at a map and found a new path', did: '{h} looked at a map', why: 'look at a map', trait: 'careful', shows: '{h} stopped, and looked, and listened first', seen: ['a tree across a path', 'a broken rope', 'a map'], feel: 'mad', learn: 'There can be more than one way home.' },
@@ -84988,10 +84993,11 @@ function quaRetell(rng) { const k = pick(rng, QUA_WHO); const [x] = quaOther(rng
 const quaIs = (k) => `${quaName(k)} ${QUA_TRAITS[QUA_TALES[k].trait].is}`;
 function quaProof(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const h = quaName(k); const upTo = `tells what ${h} was up to, not what ${h} is like.`; const trouble = [quaCap(quaPart(k, 'bad')), `tells the trouble, not what ${h} is like.`];
   // One long part and one short one, so the longest is not the proof. A try of one who never gives up, and Bee's, would show it too, so those take another part.
-  // So would Duckling blowing on hot soup or cooling the pot in the snow (careful), and Bat going to look in the cave (brave), so those are left out too (pass QU, reader COLDU).
-  const shown = [...(t.trait === 'never' || ['bee', 'duckling'].includes(k) ? [] : ['tried']), ...(['bee', 'turtle', 'zebra', 'duckling', 'bat'].includes(k) ? [] : ['fixed'])].map((p) => [quaCap(quaPart(k, p)), upTo]); const long = [trouble, ...shown].sort((a, b) => b[0].length - a[0].length)[0];
-  const rest = [long, pick(rng, [[quaCap(quaPart(k, 'want')), upTo], [t.by, `is about ${quaName(t.pal)}, not ${h}.`], ...(long === trouble ? [] : [trouble])])];
-  return quaAsk(rng, { k, story: null, prompt: `Which part shows that ${quaIs(k)}?`, answer: quaCap(quaPart(k, 'shows')), explain: `The story never says it. That part shows it, since ${QUA_TRAITS[t.trait].means}.`, wrong: rest.map(([c, why]) => [c, 'That part', why]) }); }
+  // So would Duckling blowing on hot soup or cooling the pot in the snow (careful), and Bat going to look in the cave (brave), so those are left out too (pass QU, reader COLDU);
+  // and Chick shining a lamp on the scary splash (brave), and Caterpillar wanting to see the moon (curious) (pass QZ, KL13).
+  const shown = [...(t.trait === 'never' || ['bee', 'duckling'].includes(k) ? [] : ['tried']), ...(['bee', 'turtle', 'zebra', 'duckling', 'bat', 'chick'].includes(k) ? [] : ['fixed'])].map((p) => [quaCap(quaPart(k, p)), upTo]); const long = [trouble, ...shown].sort((a, b) => b[0].length - a[0].length)[0];
+  const rest = [long, pick(rng, [...(k === 'caterpillar' ? [] : [[quaCap(quaPart(k, 'want')), upTo]]), [t.by, `is about ${quaName(t.pal)}, not ${h}.`], ...(long === trouble ? [] : [trouble])])];
+  return quaAsk(rng, { k, story: null, prompt: `Which part best shows that ${quaIs(k)}?`, answer: quaCap(quaPart(k, 'shows')), explain: `The story never says it. That part shows it, since ${QUA_TRAITS[t.trait].means}.`, wrong: rest.map(([c, why]) => [c, 'That part', why]) }); }
 // The trouble, a friend who walks by, and the fix, with nothing else to hold: the story of the two questions below.
 const quaShort = (k) => `Listen. ${quaCap(QUA_TALES[k].bad.replace('{p}', `${quaName(k)}'s`).replace('{s}', quaName(k)))}. ${QUA_TALES[k].by}. Then ${quaPart(k, 'did')}.`;
 function quaWhy(rng) { const k = pick(rng, QUA_WHO); const t = QUA_TALES[k]; const [x] = quaOther(rng, k, 1, (y) => y !== 'octopus'); const because = (s) => `Because ${s}`;
@@ -85025,7 +85031,7 @@ Object.assign(GENERATORS, {
 //   In the words, {x} is the friend, {t} the thing, and the rest are the table of tales' own ({h}, {s}, {p}, {o}).
 export const QUA2_LESSONS = {
   share: { say: 'Share what you have.', about: 'Sharing', us: 'to share what we have', set: '{h} had two {t}, and {x} had none', things: ['pears', 'muffins', 'blankets', 'drums'], did: '{h} gave one to {x}', end: 'Then they each had one', none: 'nobody gives anything away', who: ['Someone who has all the blocks', 'Someone with a whole pizza'] },
-  truth: { say: 'Tell the truth.', about: 'Telling the truth', us: 'to tell the truth', set: '{h} broke a {t}, and nobody saw', things: ['plate', 'vase', 'flower pot', 'toy boat'], did: '{h} went to {x} and said, I did it', end: '{x} said, Thank you for telling me', none: 'nobody has to say, I did it', who: ['Someone who lost a library book', 'Someone who spilled and told nobody'] },
+  truth: { say: 'Tell the truth.', about: 'Telling the truth', us: 'to tell the truth', set: '{h} broke a {t}, and nobody saw', things: ['plate', 'vase', 'flower pot', 'toy boat'], did: '{h} went to {x} and said, I broke it', end: '{x} said, Thank you for telling me', none: 'nobody has to say, I broke it', who: ['Someone who lost a library book', 'Someone who spilled and told nobody'] },
   keep: { say: 'Keep trying.', about: 'Not giving up', us: 'to keep trying', set: '{h} could not {t} yet', things: ['skate', 'jump rope', 'whistle', 'ride a bike'], did: '{h} had one more go, and one more, and one more', end: 'One day, {s} did it', none: 'nobody has one more go', who: ['Someone who wants to give up', 'Someone who cannot tie a shoe yet'] },
   help: { say: 'Help each other.', about: 'Helping', us: 'to help each other', set: '{x} could not lift the big {t}', things: ['box', 'basket', 'log', 'bag of apples'], did: '{h} took one end, and they lifted it together', end: 'Up it went', none: 'nobody gives a friend a hand', who: ['Someone whose friend fell down', 'Someone who sees a friend drop a box'] },
   brave: { say: 'You can be scared and still try.', about: 'Being brave', us: 'to be brave', set: '{h} was scared of the {t}', things: ['tall slide', 'dark hall', 'big stage', 'high bridge'], did: '{h} took a big breath and went anyway', end: '{h} was glad', none: 'nobody is scared', who: ['Someone who is scared of the dark', 'Someone who is scared to sing'] },
@@ -85125,10 +85131,11 @@ function qua2Pretend(rng) { const h = pick(rng, QUA2_BEASTS); const n = quaName(
 // Which picture goes with it? By its name, by its own telling, or by a clue that never says what is drawn.
 function qua2Pic(rng) { const k = pick(rng, QUA2_DRAWN); const O = QUA2_OLD[k]; const way = randInt(rng, 0, 2); const wrong = shuffle(rng, QUA2_DRAWN.filter((x) => x !== k)).slice(0, 2);
   return quaAsk(rng, { k, story: way === 0 ? null : way === 1 ? `Listen. ${O.clue}.` : `Listen. ${O.told[0]}`, prompt: way === 0 ? `Which picture goes with ${O.name}?` : 'Which picture goes with this one?', answer: quaT(`old.${k}`), explain: `That picture goes with ${O.name}.`, wrong: wrong.map((x) => [quaT(`old.${x}`), `The picture of ${QUA2_OLD[x].sees}`, `goes with ${QUA2_OLD[x].name}.`]) }); }
-// Is it a nursery rhyme? The old rhyme itself, or the same thing told with no rhyme, so what it is about never tells the answer.
+// Is it told like a nursery rhyme? The old rhyme itself, or the same thing told with no rhyme, so what it is about never tells the answer. The question asks
+// about the words, since the boy in blue on his hay is a nursery rhyme to a child who knows it, however it is told (pass QZ, KL14).
 const QUA2_RHYMES = QUA2_OLDS.filter((k) => QUA2_OLD[k].kind === 'rhyme');
 function qua2Rhyme(rng) { const k = pick(rng, QUA2_RHYMES); const O = QUA2_OLD[k]; const yes = rng() < 0.5;
-  return quaAsk(rng, { k, story: `Listen. ${yes ? O.told[0] : O.prose}`, prompt: 'Is this a nursery rhyme?', yes, explain: yes ? `Yes. ${O.rhymes.join(' and ')} rhyme, and it is a short poem.` : `No. It tells what happened, and no two words rhyme.`, why: yes ? `nothing rhymes, but ${O.rhymes[0].toLowerCase()} and ${O.rhymes[1]} do.` : 'it is a short poem that rhymes, but no two words rhyme here.' }); }
+  return quaAsk(rng, { k, story: `Listen. ${yes ? O.told[0] : O.prose}`, prompt: 'Do the words rhyme, like a nursery rhyme?', yes, explain: yes ? `Yes. ${O.rhymes.join(' and ')} rhyme, and it is a short poem.` : `No. It tells what happened, and no two words rhyme.`, why: yes ? `nothing rhymes, but ${O.rhymes[0].toLowerCase()} and ${O.rhymes[1]} do.` : 'it is a short poem that rhymes, but no two words rhyme here.' }); }
 
 // Who is talking? A play for two or three animals. The one who talks first has the high voice and the other the low one, so a child hears two actors.
 export const QUA2_LINES = [['Where is my hat?', 'It is on your head!', '{h} could not find {p} hat, and it was on {p} head'], ['Who ate the pie?', 'I did, and it was good!', '{h} looked for the pie, and {x} had eaten it'], ['Can you come and play?', 'I will get my boots!', '{h} wanted to play, so {x} put on some boots'], ['What is in the box?', 'It is a surprise!', '{h} saw a box, and {x} did not say what was in it'], ['Is it time for bed?', 'Yes, the moon is up!', '{h} was sleepy, and {x} saw that the moon was up'], ['Why is it so dark?', 'You have your eyes shut!', '{h} thought it was dark, and {p} eyes were shut'], ['Who is at the door?', 'It is only me!', '{h} went to the door, and there was {x}'], ['What is that noise?', 'That is my new drum!', '{h} heard a noise, and it was {x} with a new drum'], ['Do you like my coat?', 'I love the buttons!', '{h} had a new coat, and {x} loved the buttons'], ['Can I have a turn?', 'Yes, after one more slide!', '{h} wanted a turn, and {x} slid one more time'], ['Where are we going?', 'We are going to the beach!', '{h} got in the car, and {x} drove to the beach'], ['How did you get so muddy?', 'I fell in the pond!', '{h} saw that {x} was muddy from the pond']];
@@ -85894,7 +85901,7 @@ const QXF_END = {
   careful: ['with lots of care', 'I carry the eggs slowly, so not one will break. I am being...', ['careless', 'toothless']], careless: ['without care', 'He swings the wet paintbrush and does not look. He is being...', ['careful', 'seedless']],
   colorful: ['with lots of colors', 'My kite is red, blue, green and yellow. My kite is...', ['colorless', 'helpful']], colorless: ['with no color', 'This glass has no red, no blue and no green, and you see right through it. The glass is...', ['colorful', 'playful']],
   helpful: ['giving lots of help', 'She sets the table, and then she feeds the cat. She is being...', ['colorless', 'cloudless']], playful: ['full of play', 'The puppy runs, rolls over and brings you a ball. The puppy is being...', ['cloudless', 'painless']],
-  hopeful: ['full of hope', 'She looks out the window and wishes for snow. She is feeling...', ['seedless', 'spotless']], thankful: ['full of thanks', 'Grandpa fixed his bike, so he gives Grandpa a big hug. He is feeling...', ['painless', 'colorless']],
+  hopeful: ['full of hope', 'She looks out the window and wishes for snow. She is feeling...', ['seedless', 'spotless']], thankful: ['full of thanks', 'Grandpa fixed my bike, so I give him a big hug. I am feeling...', ['painless', 'colorless']],
   cloudless: ['with no clouds', 'The sky is blue all over, with nothing gray or white in it. The sky is...', ['careful', 'toothless']], spotless: ['with no spots', 'I washed my plate, and now it is clean all over. My plate is...', ['playful', 'careless']],
   toothless: ['with no teeth', 'The new baby smiles, and you see only pink gums. The baby is...', ['careful', 'colorful']], painless: ['with no pain', 'The bandage came off, and it did not hurt one bit. It was...', ['hopeful', 'toothless']], seedless: ['with no seeds', 'I ate the whole orange, and there was nothing to spit out. The orange was...', ['thankful', 'cloudless']],
 };
@@ -86609,7 +86616,7 @@ export const quaMore = (k) => QUA3_MORE[k];
 // The words that name each of these lessons' pictures on its line (quaHeard, for the scripts test), where a picture's own name is longer than a line says.
 Object.assign(QUA_HEARD, { 'pig.fix': ['bricks?'], 'hen.trouble': ['door', 'locked'], 'otter.trouble': ['shell'], 'crab.trouble': ['wave', 'castle'], 'calf.trouble': ['snow cow', 'head'], 'puppy.trouble': ['sled'], 'frog.trouble': ['rock'], 'snail.trouble': ['fence'], 'cow.trouble': ['lamp'], 'caterpillar.trouble': ['leaf'], 'ant.trouble': ['apple', 'ant'], 'ant.fix': ['ants', 'apple'], 'zebra.fix': ['map'], 'duckling.trouble': ['soup'], 'robin.fix': ['nest', 'mud'], 'octopus.fix': ['quilt'] });
 // Pairs of tales whose titles or pictures could be taken for each other's, beside QUA_ALIKE's: a splash and any water, a tale with a rock, snow.
-const QUA3_ALIKE = [['chick', 'crab'], ['chick', 'goat'], ['crab', 'goat'], ['octopus', 'duckling'], ['octopus', 'cow'], ['bear', 'caterpillar'], ['frog', 'otter'], ['frog', 'bear'], ['puppy', 'cat'], ['puppy', 'calf'], ['calf', 'duckling'], ['cow', 'caterpillar'], ['goat', 'snail'], ['goat', 'zebra'], ['hen', 'otter'], ['bat', 'cow'], ['cow', 'bear'], ['turtle', 'crab'], ['bat', 'cat'], ['robin', 'snail'], ['ant', 'frog'], ['ant', 'elephant'], ['bee', 'duckling'], ['bat', 'chick'], ['bat', 'hen'], ['hen', 'cow'], ['snail', 'zebra'], ['bear', 'chick'], ['zebra', 'caterpillar'], ['octopus', 'robin']];
+const QUA3_ALIKE = [['chick', 'crab'], ['chick', 'goat'], ['crab', 'goat'], ['octopus', 'duckling'], ['octopus', 'cow'], ['bear', 'caterpillar'], ['frog', 'otter'], ['frog', 'bear'], ['puppy', 'cat'], ['puppy', 'calf'], ['calf', 'duckling'], ['cow', 'caterpillar'], ['goat', 'snail'], ['goat', 'zebra'], ['hen', 'otter'], ['bat', 'cow'], ['cow', 'bear'], ['turtle', 'crab'], ['bat', 'cat'], ['robin', 'snail'], ['ant', 'frog'], ['ant', 'elephant'], ['bee', 'duckling'], ['bat', 'chick'], ['bat', 'hen'], ['hen', 'cow'], ['snail', 'zebra'], ['bear', 'chick'], ['zebra', 'caterpillar'], ['octopus', 'robin'], ['frog', 'chick'], ['goat', 'frog'], ['snail', 'caterpillar']];
 const qua3Other = (rng, k, n = 1, ok = () => true) => { const got = []; for (const x of shuffle(rng, QUA_WHO)) { if (got.length < n && x !== k && ok(x) && ![k, ...got].some((y) => [...QUA_ALIKE, ...QUA3_ALIKE].some((p) => p.includes(x) && p.includes(y)))) got.push(x); } return got; };
 // Any other animal as the one who reads, listens or says something: never one of the tale's own two.
 const qua3Reader = (rng, k) => pick(rng, QUA_WHO.filter((x) => x !== k && x !== QUA_TALES[k].pal)); const qua3Bad = (k) => { const h = quaName(k); return quaCap(QUA_TALES[k].bad.replace('{p}', `${h}'s`).replace('{s}', h)); }; const qua3Low = (k) => qua3Bad(k).replace(/^(?:The|Something|One|A) /, (w) => w.toLowerCase()); const qua3In = (at) => QUA_PLACES[at][0];
@@ -86630,7 +86637,7 @@ function qua3Cover2(rng) { const k = pick(rng, QUA_WHO); const at = pick(rng, Ob
 // Before, while or after? The question itself tells: a guess from the cover or the title, what comes next, or how it all came out.
 const QUA3_WHEN = { before: 'Before we read', while: 'While we read', after: 'After we read' };
 function qua3When(rng) { const k = pick(rng, QUA_WHO); const h = quaName(k); const at = pick(rng, ['before', 'while', 'after']); const one = rng() < 0.5;
-  const says = { before: one ? `I see ${h} on the cover. What could this book be about?` : `The title is, ${QUA3_MORE[k].title}. What could it be about?`, while: one ? `Oh no, ${qua3Low(k)}! What will ${h} do now?` : `${quaCap(quaPart(k, 'tried')).split(', and ')[0]}. Will that work?`, after: one ? `So ${quaPart(k, 'did')}. Was my guess right?` : `It all came out fine. What did ${h} learn?` }[at];
+  const says = { before: one ? `I see ${h} on the cover. What could this book be about?` : `The title is, ${QUA3_MORE[k].title}. What could it be about?`, while: one ? `Oh no, ${qua3Low(k)}! What will ${h} do now?` : `${quaCap(quaPart(k, 'tried')).split(', and ')[0]}. Will that work?`, after: one ? `The story is over, and ${quaPart(k, 'did')}. Was my guess right?` : `It all came out fine. What did ${h} learn?` }[at];
   const why = { before: 'is for the cover and the title, when the book is still closed.', while: 'is for the middle, when we do not know yet what comes next.', after: 'is for the end, when we know how it all came out.' };
   return quaAsk(rng, { k, story: `Listen. ${says}`, prompt: 'When do we ask this?', answer: QUA3_WHEN[at], explain: { before: 'The book is still closed, and we make a guess from the cover or the title. That is before we read.', while: 'We are in the middle of the book, and we do not know what comes next. That is while we read.', after: 'We know how it all came out. That is after we read.' }[at], wrong: Object.keys(QUA3_WHEN).filter((x) => x !== at).map((x) => [QUA3_WHEN[x], QUA3_WHEN[x], why[x]]) }); }
 // What could be in it? The title is the clue, and three pictures are the guesses.
@@ -86671,10 +86678,11 @@ function qua3Who(rng) { const want = pick(rng, ['both', 'only', 'none']); const 
   const x = rng() < 0.5 ? a : b; const o = x === a ? b : a; const X = quaName(x); const O = quaName(o); const thing = place ? (want === 'none' ? pick(rng, Object.keys(QUA_PLACES).filter((p) => p !== qua3At(a) && p !== qua3At(b))) : qua3At(x)) : want === 'none' ? pick(rng, kinds.filter((q) => !qua3Clash(q, QUA3_KIND[a]) && !qua3Clash(q, QUA3_KIND[b]))) : QUA3_KIND[x]; const did = place ? `was ${qua3In(thing)}` : QUA3_KINDS[thing][2];
   const answer = { both: 'Both of them', only: `Only ${X}`, none: 'Nobody' }[want]; const aux = place ? 'was' : 'did'; const why = { 'Both of them': want === 'only' ? `would mean ${O} ${did}, too, and ${O} ${aux} not.` : `would mean ${X} ${did}, and ${X} ${aux} not.`, [`Only ${X}`]: want === 'both' ? `leaves out ${O}, who ${did}, too.` : `would mean ${X} ${did}, and ${X} ${aux} not.`, Nobody: `would mean no one ${did}, and ${X} ${aux}.` };
   return quaAsk(rng, { k: `${a} ${b}`, story: qua3Two(a, b), prompt: place ? `Who was ${qua3In(thing)}?` : QUA3_KINDS[thing][1], answer, explain: want === 'both' ? `${X} ${did}, and ${O} ${did}, too.` : want === 'only' ? `${X} ${did}. ${O}'s story does not have that.` : `No one in these two stories ${did}.`, wrong: ['Both of them', `Only ${X}`, 'Nobody'].filter((c) => c !== answer).map((c) => [c, c, why[c]]) }); }
-// Something like that happened to a child, too. The things are never the same, and what happened is.
+// Something like that happened to a child, too. The things are never the same, and what happened is. The story tells what the friend wanted or what the friend
+// did about it, since rocks on the ground alone do not say that Bear wanted to sleep (pass QZ, KL14).
 const QUA3_ME = QUA_WHO.filter((k) => QUA3_MORE[k].me);
-function qua3Me(rng) { const k = pick(rng, QUA3_ME); const xs = qua3Other(rng, k, 2, (x) => !!QUA3_MORE[x].me && !(QUA3_KIND[k] && QUA3_KIND[x] && qua3Clash(QUA3_KIND[k], QUA3_KIND[x])));
-  return quaAsk(rng, { k, story: `Listen to ${quaName(k)}'s day. ${qua3Bad(k)}${rng() < 0.5 ? '' : `, so ${quaPart(k, 'did')}`}.`, prompt: 'Which child had a day like this one?', answer: QUA3_MORE[k].me, explain: `${qua3Bad(k)}. The things are not the same, but what happened is a lot alike.`, wrong: xs.map((x) => [QUA3_MORE[x].me, 'That child', `had a day more like ${quaName(x)}'s, and this story is about ${quaName(k)}.`]) }); }
+function qua3Me(rng) { const k = pick(rng, QUA3_ME); const short = rng() < 0.5; const xs = qua3Other(rng, k, 2, (x) => !!QUA3_MORE[x].me && !(QUA3_KIND[k] && QUA3_KIND[x] && qua3Clash(QUA3_KIND[k], QUA3_KIND[x])));
+  return quaAsk(rng, { k, story: `Listen to ${quaName(k)}'s day. ${short ? `${quaLine(k, 'want')} ` : ''}${qua3Bad(k)}${short ? '' : `, so ${quaPart(k, 'did')}`}.`, prompt: 'Which child had a day like this one?', answer: QUA3_MORE[k].me, explain: `${qua3Bad(k)}. The things are not the same, but what happened is a lot alike.`, wrong: xs.map((x) => [QUA3_MORE[x].me, 'That child', `had a day more like ${quaName(x)}'s, and this story is about ${quaName(k)}.`]) }); }
 // People in a real town do things like that, too: from the tale to the town, or from the town to the tale's picture.
 const QUA3_TOWN = QUA_WHO.filter((k) => QUA3_MORE[k].town); const QUA3_WORK = [['snail', 'goat'], ['zebra', 'robin'], ['zebra', 'cat'], ['pig', 'robin'], ['ant', 'turtle'], ['cat', 'snail'], ['zebra', 'snail'], ['bee', 'turtle'], ['zebra', 'goat'], ['duck', 'turtle']];
 function qua3Town(rng) { const k = pick(rng, QUA3_TOWN); const xs = []; for (const x of shuffle(rng, QUA3_TOWN)) if (xs.length < 2 && x !== k && ![k, ...xs].some((y) => QUA3_WORK.some((p) => p.includes(x) && p.includes(y)))) xs.push(x); const M = QUA3_MORE;

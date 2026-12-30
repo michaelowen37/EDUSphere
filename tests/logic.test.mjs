@@ -4545,7 +4545,7 @@ const pp11tCould = (S) => { if (/stands up on the slide, and her feet slip/.test
 const PP11T_SEEN = { seesand: true, seeball: true, hidbush: false, hidhouse: false };
 // The safe way and the way that needs a reminder, by the place a story names, and what could go wrong there.
 const PP11T_WAY = [[/in the hall/, 'walks', 'runs'], [/bus is coming/, 'behind', 'over'], [/eating lunch/, 'sits', 'eatwalk'], [/fire alarm rings/, 'stops', 'toys']];
-const PP11T_WRONG = [[/\bruns\b/, 'hallbump'], [/over the line/, 'busnear'], [/food in his mouth|mouth is full of food/, 'cough'], [/alarm rings, and Yosef (?:keeps building with|stays to put) his blocks/, 'late']];
+const PP11T_WRONG = [[/\bruns\b/, 'hallbump'], [/over the line/, 'busnear'], [/food in his mouth|mouth is full of food/, 'cough'], [/alarm rings, and Yosef (?:keeps building|stays) with his blocks/, 'late']];
 // How far the fire drill has come, read from its last step back.
 const pp11tDrill = (S) => (!/fire alarm rings/.test(S) ? null : /walks out with his class/.test(S) ? 'outside' : /gets in line/.test(S) ? 'out' : /leaves his blocks/.test(S) ? 'lines' : /building with blocks/.test(S) ? 'stops' : null);
 const PP11T_NEW = [[/\bstairs\b|\bramp\b/, 'rail'], [/\bcars\b/, 'hand'], [/floor is wet|on the floor/, 'around'], [/\bballs\b/, 'gymback']];
@@ -40935,7 +40935,7 @@ const oo2tKid = { first: (q) => q.choices[0], yes: (q) => (q.choices.includes('Y
   const graphed = (t) => { const m = /^(?:sorted:)?graph\.(.+)$/.exec(String(t)); return m ? m[1].split('.').map((r) => ({ shape: { c: 'circle', s: 'square', t: 'triangle' }[r[1]], n: Number(r[2]), late: Number((/o(\d)/.exec(r) || [0, 0])[1]), big: /g$/.test(r) })) : null; };
   const reach = (r) => r.late + r.n * (r.big ? 1.5 : 1); const fair = (g) => g.every((r) => !r.late && !r.big); const inTray = (t, shape) => trays(t).flat().filter((x) => x.shape === shape).length;
   // Which word goes with a story, by the acts and the things it tells.
-  const KIN = [['How long', /same line and looks at their ends|across the whole room|all the way around the drum|heel to heel|side of the puddle to the other/], ['How tall', /back to back|how high|walk under the table|over the top of his head|looks at their tops|reaches higher|which top is higher/], ['What color', /yellow cup|green or brown|red crayon|blue sock/], ['How heavy', /balance|pulls down more|harder to lift/], ['How much it holds', /fills a jar|cups of sand|no more room|still room/]];
+  const KIN = [['How long', /same line and looks at their ends|across the whole room|all the way around the drum|heel to heel|side of the puddle to the other/], ['How tall', /back to back|how high|walk under the table|over the top of his head|looks at their tops|reaches higher|which top is higher/], ['What color', /if his cup is the blue one|green or brown|red or yellow|see if both are blue/], ['How heavy', /balance|pulls down more|harder to lift/], ['How much it holds', /fills a jar|cups of sand|no more room|still room/]];
   const WAY = [[/is heavier/, 'Put them on a balance'], [/is taller/, 'Stand them side by side'], [/holds more/, 'Fill one and pour']];
   // The answer of one question, or null where this reader cannot tell.
   const only = (q, f) => { const hit = q.choices.filter(f); return hit.length === 1 ? hit[0] : null; }; const more = (q, val, a, b, less, same) => (val(a) < 0 || val(b) < 0 ? null : val(a) === val(b) ? same : the((val(a) > val(b)) !== less ? a : b));
@@ -42664,7 +42664,7 @@ const quatFits = (q) => { const P = q.prompt; const S = quatS(q); const cs = q.c
   if (/does this show\?$/.test(P)) { const t = quatTok(q.visual.show); return t[0] !== hero ? null : cs.filter((c) => c === { trouble: 'The trouble', try: 'A try', fix: 'The fix' }[t[1]]); }
   const stem = (s) => s.toLowerCase().split(' ').filter((w) => w.length > 2); const inFix = (s) => { const f = S[S.length - 1].toLowerCase(); return stem(s).every((w) => f.includes(w)); };
   if (/tells the same story/.test(P)) return cs.filter((c) => { const [a, b] = c.split(', so '); const who = (s) => s.replace(new RegExp(`\\b(?:she|he|her|his|${hero}(?:'s)?)(?![\\w'])`, 'gi'), 'X'); return who(a) === who(S[S.length - 3]) && inFix(b); });
-  if ((m = /^(?:Which part shows|Does this part show) that \w+ (.+)\?$/.exec(P))) { const k = quatCap(m[1].replace(/^is /, '')); return cs.includes('Yes') ? yn(quatHas(q.story).includes(k)) : cs.filter((c) => quatHas(c).includes(k)); }
+  if ((m = /^(?:Which part best shows|Does this part show) that \w+ (.+)\?$/.exec(P))) { const k = quatCap(m[1].replace(/^is /, '')); return cs.includes('Yes') ? yn(quatHas(q.story).includes(k)) : cs.filter((c) => quatHas(c).includes(k)); }
   if (/^Why did /.test(P)) { const plain = (x) => quatCap(x).replace(/\b(?:his|her|he|she|[A-Z][a-z]+'s)\b/gi, 'X').replace(new RegExp(`\\b${P.split(' ')[2]}\\b`, 'g'), 'X'); return cs.filter((c) => plain(c.replace('Because ', '')) === plain(S[0])); } if (P === 'What happened because of the trouble?') return cs.filter((c) => inFix(c.replace(/^So /, '')));
   if ((m = /^Did the story say that (.+), or did we work it out\?$/.exec(P))) return [S.includes(quatCap(m[1])) ? 'The story said it' : 'We worked it out'];
   return null; };

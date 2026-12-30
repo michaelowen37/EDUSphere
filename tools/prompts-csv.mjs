@@ -433,6 +433,11 @@ export function buildOf(r) {
 export function generationOrder(rows) {
   const people = (r) => [...new Set(r.refs.map(personOf).filter(Boolean))];
   const gradeAt = (r) => { const i = GRADES.indexOf(String(r.grade)); return i < 0 ? GRADES.length : i; };
+  // A story's pictures stand together (pass QY). In plain terms: a story's first pictures and its later ones were written into the
+  // ledger in different passes, hundreds of rows apart, and its children keep their clothes only when its pictures are painted in one
+  // chat (docs/LEONARDO-BRIEF.md, How to keep them consistent, step 6), so every story picture takes the place of its story's first.
+  const firstAt = new Map(); const storyKey = (r) => (/^C?S\d/.test(r.serial) ? `${r.serial.replace(/\d+/, '')} ${r.where}` : r.serial);
+  for (const r of rows) if (!firstAt.has(storyKey(r)) || r.at < firstAt.get(storyKey(r))) firstAt.set(storyKey(r), r.at);
   const keyed = rows.map((r) => {
     const build = buildOf(r);
     if (inColoringSet(r.serial)) return { r, build, g: 2 * CAST_ORDER.length + 3, sub: COLORING_LEVEL_ORDER.indexOf(pageLevel(r.serial, r.where)), group: coloringGroupName(build) };
@@ -442,7 +447,7 @@ export function generationOrder(rows) {
     if (who.length > 1) return { r, build, g: 2 * CAST_ORDER.length, sub: gradeAt(r), group: 'Two or more of the cast' };
     return { r, build, g: 2 * CAST_ORDER.length + (r.grade ? 1 : 2), sub: gradeAt(r), group: r.grade ? gradeLabel(r.grade) : noGradeGroupName(build) };
   });
-  return keyed.sort((a, b) => a.build - b.build || a.g - b.g || a.sub - b.sub || a.r.at - b.r.at);
+  return keyed.sort((a, b) => a.build - b.build || a.g - b.g || a.sub - b.sub || firstAt.get(storyKey(a.r)) - firstAt.get(storyKey(b.r)) || a.r.at - b.r.at);
 }
 
 // The trial's rows (Q44, Q145): each of TRIAL_PAGES whose kind is still waiting, once, in the order the pages are listed, painted

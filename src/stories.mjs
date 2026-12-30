@@ -1135,7 +1135,7 @@ STORIES['tracing-small-bumps'] = {
   about: 'a girl whose p came out backward, and the line that told her which letter it was',
   more: [{ serial: 'S3785', after: 1, alt: 'A small p drawn with its bump on the left, looking like q' }, { serial: 'S3786', after: 2, alt: 'A teacher with one arm reaching up high and the other arm reaching down low' }, { serial: 'S3787', after: 3, alt: 'A small girl starting a short line with her pencil, her arm curled around the page' }, { serial: 'S3788', after: 5, alt: 'A small girl holding up her page in both hands, its back toward us' }],
   title: 'The bump on the right', art: 'S3784', cast: [],
-  alt: 'A small girl at a desk, puzzled by what she wrote, the back of her paper toward us',
+  alt: 'A small girl at a desk, puzzled by what she wrote, her friend giggling beside her, the back of her paper toward us',
   words: [
     'Imani wrote her p with the bump on the left. Now it looked like q, and the word pig looked like qig. Her friend giggled.',
     'Miss Fox leaned over. The bump goes on the right, she said, for b and for p. Then look at the line. In b the line reaches up high.',
@@ -3595,7 +3595,7 @@ STORIES['letter-names'] = {
 };
 STORIES['big-and-small-letters'] = {
   about: 'a big G and a small g that looked like strangers, until both of them had the same name',
-  more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'A teacher pointing at a small card while a girl says its name, the card\'s back toward us' }, { serial: 'S1539', after: 3, alt: 'Two teddy bears, a big one and a small one, alike in all their shapes, sitting paw in paw' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
+  more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'A teacher pointing at a small card while a girl says its name, the card\'s back toward us' }, { serial: 'S1539', after: 3, alt: 'Two toy dogs of different shapes, a big shaggy one and a small one with short legs, sitting side by side' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
   title: 'Big G, small g', art: 'S281', cast: [],
   alt: 'A small girl holding up two small cards, one in each hand, their backs toward us',
   words: [
@@ -18678,7 +18678,7 @@ STORIES['brushing-teeth'] = {
 };
 STORIES['sleep-k'] = {
   about: 'a phone that charged all night, and a boy who did not',
-  more: [{ serial: 'S1233', after: 0, alt: 'The phone plugged in, charging' }, { serial: 'S1616', after: 1, alt: 'The phone with a full battery, the boy tired and grumpy' }, { serial: 'S1617', after: 3, alt: 'That night, a boy tucked into bed early after his bath and a book, the lights going out' }, { serial: 'S1618', after: 4, alt: 'The boy bouncing out of bed in the morning' }],
+  more: [{ serial: 'S1233', after: 0, alt: 'The phone plugged in, charging' }, { serial: 'S1616', after: 1, alt: 'The phone with a full battery on the breakfast table, the boy yawning behind it, tired and grumpy' }, { serial: 'S1617', after: 3, alt: 'That night, a boy tucked into bed early after his bath and a book, the lights going out' }, { serial: 'S1618', after: 4, alt: 'The boy bouncing out of bed in the morning' }],
   title: 'The phone and the boy', art: 'S1232', cast: [],
   alt: 'A small boy yawning at the breakfast table, his dad\'s phone on the counter behind him showing a full battery',
   words: [
@@ -19543,7 +19543,7 @@ STORIES['food-webs-4'] = {
 // Computer science, K to 2 (2026-09-28, pass FS): four stories at the kindergarten length with five pictures each.
 STORIES['tell-and-show'] = {
   about: 'a tablet that stayed dark until Nia told it something',
-  more: [{ serial: 'S2703', after: 2, alt: 'A finger tapping a tablet screen as a cat picture lights up' }, { serial: 'S2704', after: 3, alt: 'The tablet playing a drum picture, sound coming from its speaker' }, { serial: 'S2705', after: 4, alt: 'A girl pressing a key on a keyboard, a row of big blue blocks on the screen' }, { serial: 'S2706', after: 5, alt: 'A happy girl holding the tablet, the screen bright with pictures' }],
+  more: [{ serial: 'S2703', after: 2, alt: 'A finger tapping a tablet screen as a cat picture lights up' }, { serial: 'S2704', after: 3, alt: 'The tablet playing a drum picture, sound coming from its speaker' }, { serial: 'S2705', after: 4, alt: 'A girl pressing a key on a keyboard, the blue light of the screen on her face' }, { serial: 'S2706', after: 5, alt: 'A happy girl holding the tablet, the screen bright with pictures' }],
   title: 'The quiet tablet', art: 'S2702', cast: [],
   alt: 'A girl looking at a dark, quiet tablet on a kitchen table, a birthday balloon behind her',
   words: [

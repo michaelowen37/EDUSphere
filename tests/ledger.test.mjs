@@ -310,6 +310,14 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
       && new Set(trialLines.map((l) => /saved as the custom style (@\w+)$/.exec(l[col('settings')])[1])).size === trialLines.length
       && lines.filter((l) => trialSerials.includes(l[col('serial')])).length === trialLines.length,
       trialLines.map((l) => `${l[col('serial')]}:${l[col('model')]}`).join(','));
+    // A story's pictures stand together (pass QY): its children keep their clothes only when its pictures are painted in one chat
+    // (docs/LEONARDO-BRIEF.md, How to keep them consistent, step 6), so inside a build and a group no other picture comes between two
+    // of one story's. The plant is the ledger's own order, where a story's first and later pictures stand hundreds of rows apart.
+    const storyApart = (ls) => { const last = new Map(); const apart = new Set(); ls.forEach((l, i) => { const s = l[col('serial')]; if (!/^C?S\d/.test(s)) return;
+      const key = [s.replace(/\d+/, ''), l[col('where')], l[col('build')], l[col('group')]].join('|'); if (last.has(key) && last.get(key) !== i - 1) apart.add(key); last.set(key, i); }); return [...apart]; };
+    const ledgerAt = new Map([...readFileSync(new URL('../docs/ART-REQUESTS.md', import.meta.url), 'utf8').matchAll(/^\| ([A-Z]+\d+) \|/gm)].map((m, i) => [m[1], i]));
+    ok('the spreadsheet lists each story\'s pictures one after another inside its group, and the ledger\'s own order would not',
+      storyApart(lines).length === 0 && storyApart([...lines].sort((x, y) => ledgerAt.get(x[col('serial')]) - ledgerAt.get(y[col('serial')]))).length > 100, storyApart(lines).slice(0, 5).join(' ; '));
     // A coloring page picks its level's coloring style, saved from the level's approved trial page, so a level's outlines stay alike
     // (a Style Reference on Lucid Origin until pass OG); the trial row of each level names the same style.
     const styleOfTrial = Object.fromEntries(trialLines.map((l) => [/saved as the custom style (@\w+)$/.exec(l[col('settings')])[1], l[col('serial')]]));

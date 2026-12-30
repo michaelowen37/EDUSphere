@@ -15704,7 +15704,7 @@ STORIES['women-who-served'] = {
     'Nobody knows who does what, said Natalia. We need somebody to lead, like Colonel Hobby! I will lead.',
     'Fitz, you hold his collar, she said. Pim, you scrub. I will rinse, and Aunt Sidonie has the towel. Each one did a part.',
     'Soon Pretzel was clean from his nose to his tail. Then he shook, and everybody got a bath. They all washed their hands.',
-    'Colonel Hobby did not do it all alone. She was the somebody to lead. The rest of the women each did a part, and that is how a big job gets done.',
+    'Colonel Hobby did not do it all alone. Her part was to lead. Each of the other women did a part, too, and that is how a big job gets done.',
   ],
   audio: [
     '[cheerful] Pretzel was a very big dog, and he was very muddy. [calmly] Aunt Sidonie set out a tub, some soap, a hose and a towel. [in a low, easy voice] He is all yours, she said.',
@@ -15714,7 +15714,7 @@ STORIES['women-who-served'] = {
     '[pause] [in a clear, ringing voice, slowly] Nobody knows who does what, said Natalia. We need somebody to lead, like Colonel Hobby! [in a clear, ringing voice] I will lead.',
     '[in a clear, ringing voice] Fitz, you hold his collar, she said. Pim, you scrub. I will rinse, and Aunt Sidonie has the towel. [calmly] Each one did a part.',
     '[delighted] Soon Pretzel was clean from his nose to his tail. [a big dog shaking off water] Then he shook, and everybody got a bath. [cheerful] They all washed their hands.',
-    '[slowly, warmly] Colonel Hobby did not do it all alone. She was the somebody to lead. The rest of the women each did a part, and that is how a big job gets done.',
+    '[slowly, warmly] Colonel Hobby did not do it all alone. Her part was to lead. Each of the other women did a part, too, and that is how a big job gets done.',
   ],
 };
 // Find Texas on the globe's story (pass QT, writer WR2). Garrett drove all day and was still in Texas, so he is sure Texas is the

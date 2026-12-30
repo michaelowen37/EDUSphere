@@ -705,13 +705,13 @@ STORIES['portions-and-allergies'] = {
     'We never share food at school, and we never trade snacks. If a friend swells or breathes hard, tell a grown-up right away.',
   ],
 };
-// Four little ponds (bugs-that-bite, pass QX, writer WY2): her uncle says that a mosquito lays its eggs near still water, and the
+// We have no pond (bugs-that-bite, pass QX, writer WY2): her uncle says that a mosquito lays its eggs near still water, and the
 // yard has no pond, so she hunts for one and finds only grass; her own wagon, full of rain, shows her that still water can be
 // small, and she finds three more.
 STORIES['bugs-that-bite'] = {
   about: 'itchy bumps on the back steps, a yard with no pond in it, and a red wagon that had sat out in the rain',
   more: [{ serial: 'S5956', after: 1, alt: 'The girl and her uncle on the steps, the uncle looking out over a yard that is all grass' }, { serial: 'S5957', after: 2, alt: 'The girl looking down into her red wagon, which is full of rain water' }, { serial: 'S5958', after: 4, alt: 'The girl and her uncle tipping the red wagon so the water runs out into the grass' }, { serial: 'S5959', after: 5, alt: 'The girl with her hands on her hips, closing her ponds, her uncle laughing' }],
-  title: 'Four little ponds', art: 'S5955', cast: [],
+  title: 'We have no pond', art: 'S5955', cast: [],
   alt: 'A girl on the back steps in the evening, bending to scratch her ankle',
   words: [
     'Every evening that week, mosquitoes found Dulce on the back steps. She had three itchy bumps on one ankle.',
@@ -951,13 +951,13 @@ STORIES['ask-plan-build'] = {
     'Ask, brainstorm, draw the plan, build it with a grown-up and test it. A failed test is information, because the test shows you what to change.',
   ],
 };
-// One more dot (steps-that-come-back, pass QX, writer WY2): she tells her little brother every step for every cousin and loses her
-// place, so one cousin gets two cups and one only a napkin; hearing the same three steps come back, she draws them once with a dot
-// for each cousin.
+// Napkin, melon, cup (steps-that-come-back, pass QX, writer WY2): she tells her little brother every step for every cousin and
+// loses her place, so one cousin gets two cups and one only a napkin; hearing the same three steps come back, she draws them once
+// with a dot for each cousin.
 STORIES['steps-that-come-back'] = {
   about: 'five cousins on the porch steps, a snack with three steps, a girl who lost her place, and a paper bag with five dots',
   more: [{ serial: 'S5981', after: 1, alt: 'The girl counting on her fingers and talking fast, her little brother holding one napkin and looking lost' }, { serial: 'S5982', after: 3, alt: 'The girl who stopped and listened to her own words, one hand over her mouth and a cup in the other' }, { serial: 'S5983', after: 4, alt: 'A paper bag with a napkin, a melon slice and a cup drawn inside a ring and five dots under it, the girl holding a crayon' }, { serial: 'S5984', after: 5, alt: 'The grandpa sitting on the bottom porch step, the girl adding a dot to the paper bag and her brother pointing at him' }],
-  title: 'One more dot', art: 'S5980', cast: [],
+  title: 'Napkin, melon, cup', art: 'S5980', cast: [],
   alt: 'A girl and her little brother on a porch with a tray of napkins, melon slices and cups',
   words: [
     'Five cousins sat on the porch steps, and Margot was in charge of the snack. Each cousin got a napkin, a slice of melon and a cup of water.',
@@ -1032,13 +1032,12 @@ STORIES['ask-count-and-search'] = {
     '[slowly, warmly] When a word means two things, one more word tells the search which one you want.',
   ],
 };
-// The smile that did not go through (kind-when-you-type, pass QX, writer WY2): she types two quick words with a smile and her
-// cousin goes quiet; reading them aloud, flat as the screen shows them, she hears what her cousin got, and types all of what she
-// meant.
+// Not now (kind-when-you-type, pass QX, writer WY2): she types two quick words with a smile and her cousin goes quiet; reading them
+// aloud, flat as the screen shows them, she hears what her cousin got, and types all of what she meant.
 STORIES['kind-when-you-type'] = {
   about: 'a bowl of noodles, a cousin with a new kitten, and two quick words that sounded like a door shutting',
   more: [{ serial: 'S5996', after: 1, alt: 'The girl tapping the tablet with one finger and smiling, her other fingers held away from it' }, { serial: 'S5997', after: 2, alt: 'The girl with her chin on the table, staring at the dark, quiet tablet, her mom beside her' }, { serial: 'S5998', after: 3, alt: 'The girl reading her two words out loud from the screen with wide eyes, her mom listening' }, { serial: 'S5999', after: 5, alt: 'The girl laughing as the tablet chimed in her hands, her mom laughing too' }],
-  title: 'The smile that did not go through', art: 'S5995', cast: [],
+  title: 'Not now', art: 'S5995', cast: [],
   alt: 'A girl eating a bowl of noodles at a kitchen table, a tablet lit up beside her bowl',
   words: [
     'Mariana was eating noodles when Mom\'s tablet chimed. It was her cousin Flavia. Come and see my new kitten! wrote Flavia.',
@@ -14563,12 +14562,12 @@ STORIES['my-first-book'] = {
     '[slowly, warmly] The picture did not show where to look. You got it from the words.',
   ],
 };
-// The worst place to stop (my-second-book, pass QX, writer WY2): he reads half and shuts the book to get to sleep sooner; he has
-// stopped just where something went wrong, so now neither of them can sleep, and he finds out why a reader keeps going.
+// Half a book (my-second-book, pass QX, writer WY2): he reads half and shuts the book to get to sleep sooner; he has stopped just
+// where something went wrong, so now neither of them can sleep, and he finds out why a reader keeps going.
 STORIES['my-second-book'] = {
   about: 'a sleepy boy who read half a book to his sister, a kite stuck in a tree, and two children who could not sleep',
   more: [{ serial: 'S5911', after: 1, alt: 'The tired boy yawning with the book open at its half way page, his sister waiting' }, { serial: 'S5912', after: 2, alt: 'The boy shutting the book with one hand and reaching for the lamp with the other' }, { serial: 'S5913', after: 3, alt: 'The boy in the dark with a pillow over his ears, his sister sitting up and asking' }, { serial: 'S5914', after: 5, alt: 'Both children asleep with the lamp still on, the closed book on the boy\'s chest' }],
-  title: 'The worst place to stop', art: 'S5910', cast: [],
+  title: 'Half a book', art: 'S5910', cast: [],
   alt: 'A boy reading a little book to his small sister in her bed at night',
   words: [
     'Every night, Enrique read one little book to his sister Elsa. Tonight the book was about a goat who had a new red kite.',
@@ -16644,13 +16643,13 @@ STORIES['words-and-pictures-1'] = {
     '[slowly, warmly] A story can have two tellers, the words and the picture.',
   ],
 };
-// The last line (read-it-all-1, pass QX, writer WY2): she reads the first line of a true page, drops the book and hunts all day;
-// the page's last line, which she never reached, says when the crab comes out. She puts her finger on the last line she remembers
-// and reads to the end.
+// A day for a ghost crab (read-it-all-1, pass QX, writer WY2): she reads the first line of a true page, drops the book and hunts
+// all day; the page's last line, which she never reached, says when the crab comes out. She puts her finger on the last line she
+// remembers and reads to the end.
 STORIES['read-it-all-1'] = {
   about: 'one day at the beach, a true page about a ghost crab, and a last line that nobody had read',
   more: [{ serial: 'S5926', after: 1, alt: 'The girl running off across the sand, her book dropped open on the towel' }, { serial: 'S5927', after: 2, alt: 'The girl and her grandma on the sand after lunch, the girl holding a feather, shells at her feet' }, { serial: 'S5928', after: 4, alt: 'The girl on the towel with her finger on the last line of the page, her eyes wide' }, { serial: 'S5929', after: 5, alt: 'The girl and her grandma sitting on the sand at night with a flashlight, something small and pale by the girl\'s toes' }],
-  title: 'The last line', art: 'S5925', cast: [],
+  title: 'A day for a ghost crab', art: 'S5925', cast: [],
   alt: 'A girl and her grandma on a beach towel, the girl looking out over the sand with a book in her lap',
   words: [
     'Keira and Grandma were at the beach for one whole day. Keira wanted to see a ghost crab more than anything in the world.',
@@ -19482,13 +19481,13 @@ STORIES['look-and-find'] = {
     '[slowly, warmly] Art is made of lines, and here they are on a leaf!',
   ],
 };
-// Two suns, then one moon (make-a-design, pass QX, writer WY2): she tells her cousin to make his end like hers, and he stamps suns
-// and moons in any order, because looking does not show him a rule she never said; she says the rule out loud, and then he can
-// finish the border and fill its last place.
+// What else is there? (make-a-design, pass QX, writer WY2): she tells her cousin to make his end like hers, and he stamps suns and
+// moons in any order, because looking does not show him a rule she never said; she says the rule out loud, and then he can finish
+// the border and fill its last place.
 STORIES['make-a-design'] = {
   about: 'a long paper for a party table, a sun stamp and a moon stamp, and a cousin who could not see what else there was',
   more: [{ serial: 'S5936', after: 1, alt: 'The far end of the paper stamped with moon after moon and suns in no order, the girl staring' }, { serial: 'S5937', after: 3, alt: 'The girl pointing along her own end, two suns, then one moon, and telling her cousin the rule' }, { serial: 'S5938', after: 4, alt: 'The two cousins stamping along the paper, sun, sun, moon, all the way down' }, { serial: 'S5939', after: 5, alt: 'The cousin pressing the moon into the hole after two suns, the girl turning toward the doorbell' }],
-  title: 'Two suns, then one moon', art: 'S5935', cast: [],
+  title: 'What else is there?', art: 'S5935', cast: [],
   alt: 'A girl in a party dress at a long table covered with plain paper, a sun stamp and a moon stamp in her hands',
   words: [
     'The party was at four o\'clock, and the long paper for the table was still plain. Estelle had a sun stamp and a moon stamp for its border. Her cousin Kamil took the far end of the paper to help.',
@@ -19509,12 +19508,12 @@ STORIES['make-a-design'] = {
     '[slowly, warmly] Every border has a rule, and you can say it out loud.',
   ],
 };
-// Our art is busy (art-everywhere, pass QX, writer WY2): she looks for art where a painting would hang and finds none on any wall;
-// reaching for the bread, she sees that somebody made its basket pretty on purpose, and that her home's art is all at work.
+// No art at our house (art-everywhere, pass QX, writer WY2): she looks for art where a painting would hang and finds none on any
+// wall; reaching for the bread, she sees that somebody made its basket pretty on purpose, and that her home's art is all at work.
 STORIES['art-everywhere'] = {
   about: 'a hunt for one piece of art at home, walls with only a clock and a calendar, and a basket full of bread',
   more: [{ serial: 'S5941', after: 1, alt: 'The girl looking up at a wall with a round clock, a calendar and a hook with keys' }, { serial: 'S5942', after: 3, alt: 'A round coiled grass basket full of bread on the supper table, the girl\'s hand stopped above it' }, { serial: 'S5943', after: 4, alt: 'The girl kneeling by her bed and touching her quilt of squares and triangles' }, { serial: 'S5944', after: 5, alt: 'The girl at the table drawing the basket with the bread in it, her dad smiling' }],
-  title: 'Our art is busy', art: 'S5940', cast: [],
+  title: 'No art at our house', art: 'S5940', cast: [],
   alt: 'A girl from the art club at home with a sketch pad, looking for a piece of art',
   words: [
     'The art club had one job for the weekend. Find a piece of art at home.',

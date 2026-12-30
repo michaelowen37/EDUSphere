@@ -1269,7 +1269,7 @@ Reviewed to the full standard so far: 285 of 2215 items; first pass only (accura
 |  | K | Me and my community | The sign that said no (CS919) | 0 |
 | no | K | Stories from long ago | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Taking care of me | none yet (program item L9 in docs/EARMARKS.md) | |
-|  | K | Counting | One stair too many (CS901) | 0 |
+|  | K | Counting | Dark as a pocket (CS901) | 0 |
 |  | K | Letters | The mouse who ate the first letters (CS907) | 0 |
 | no | K | Stories and True Books | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | K | Say It, Draw It, Write It | none yet (program item L9 in docs/EARMARKS.md) | |
@@ -1284,7 +1284,7 @@ Reviewed to the full standard so far: 285 of 2215 items; first pass only (accura
 |  | 1 | Numbers to 120 | The tree with orange leaves (CS943) | 0 |
 | no | 1 | Adding and subtracting to 20 | none yet (program item L9 in docs/EARMARKS.md) | |
 |  | 1 | Shapes, measuring and graphs | The clubhouse with one step (CS955) | 0 |
-|  | 1 | Reading words and sentences | The dog who liked the slow parts (CS949) | 0 |
+|  | 1 | Reading words and sentences | One brown ear (CS949) | 0 |
 | no | 1 | Stories and Books | none yet (program item L9 in docs/EARMARKS.md) | |
 |  | 1 | How things move, change and grow | The wall that peeped (CS967) | 0 |
 | no | 1 | Our community | none yet (program item L9 in docs/EARMARKS.md) | |
@@ -2192,7 +2192,7 @@ Reviewed to the full standard so far: 285 of 2215 items; first pass only (accura
 |  | `w-early-what-was-here-before` | Long ago, no house stood where your home is now. What do you think was there? |
 |  | `w-early-does-the-world-need-mosquitoes` | A mosquito bite itches, and nobody likes it. Do you think the world needs mosquitoes? |
 |  | `w-early-not-this-week` | You want a toy at the store. Your grown-up says, we cannot buy it this week. Can it still be a good trip? |
-|  | `w-early-two-homes` | You sleep at Mom's home some nights, and at Dad's home on other nights. Which one is home? |
+|  | `w-early-two-homes` | You sleep at Mom's house some nights, and at Dad's house on other nights. Can both houses feel like home? |
 |  | `w-early-laugh-on-a-sad-day` | Your little fish died, and you feel sad. Then a friend tells a joke, and you laugh. Is it okay to laugh on a sad day? |
 |  | `w-early-old-dog` | Your old dog cannot run with you anymore. What can the two of you still do? |
 |  | `w-early-new-dark-sounds` | Your family moved. Your bed is the same, but the dark sounds different. What could make it feel like home? |
@@ -2209,10 +2209,10 @@ Reviewed to the full standard so far: 285 of 2215 items; first pass only (accura
 |  | `w-early-a-voice-from-far-away` | Someone you love is far away for work, and calls you every night. What can a voice bring you that a picture cannot? |
 |  | `w-early-two-words-for-everything` | You speak one language at home and another at school. How does it feel to have two words for everything? |
 |  | `w-early-i-do-mine-alone` | A grown-up helps your little brother with his shoes every day, and you do yours alone. How does that feel? |
-|  | `w-early-say-it-one-more-time` | Your friend wears hearing aids, and asks you to say it one more time. How might your friend feel? |
+|  | `w-early-say-it-one-more-time` | A child with hearing aids asks a friend, can you say it one more time? How might it feel to ask? |
 |  | `w-early-proud-all-by-myself` | You are proud of what you made, and nobody asked about it. Can you be proud all by yourself? |
 |  | `w-early-all-right-and-easy` | You got every answer right, and it was very easy. Did you learn anything? |
-|  | `w-early-a-game-with-a-jump` | You made up a game with a jump in it, and your friend uses a wheelchair. What could you change? |
+|  | `w-early-a-game-with-a-jump` | A new game has a jump in it, and one of the players uses a wheelchair. What could change? |
 |  | `w-early-the-steps-were-wrong` | You did every step just as it said, and it did not work. Could the steps be wrong? |
 |  | `w-early-the-sorry-card` | You wrote sorry on a card, and your friend is still mad. Did the card not work? |
 |  | `w-growing-left-it-at-home` | You finished your homework and then left it at home. What would help next time? |

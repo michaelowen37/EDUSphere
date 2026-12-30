@@ -5306,13 +5306,18 @@ export function swapSounds(tiles) {
 }
 export const swapRun = (tiles) => swapSounds(tiles).join(', ');
 // Words no child may make here, however a tile is dropped: rude, unkind, frightening or grown-up ones, and the names people are hurt by. A
-// letter that could make one, in any place, is never dealt. Each is matched by its spelling and by how it sounds, since "fuk" is heard as
-// well as read (swapUnkind). node tools/swap-words.mjs prints every word a child can reach, for a person to read.
-const SWAP_NEVER = 'ass arse bum butt tit titt pee poo poop pus piss pis crap shit shite fuck fuc fuq fux dick dic dik cock coc cok cum cunt cun cunny damn dam dammit hell hel slut slit slag slob slop slum scum skank hag nag shag whore hor hoar ho hoe hos sex sec sek semen fag fagg gag gay god jew jap nip nig nigg coon wop wog spic spik kike chink gyp paki dago gook gun shot shoot bomb bom stab kill kil die dye dies dead ded dum dumb dim fat ugly bad rum gin beer wine booze pot drug dope coke cig vape hate rape nude nud lust sin sot sod git twat prick pric pricc hump boob boner boned dike dyke pimp puke turd fart bitch bich wench noose nos hang hung hanged grave war lame dork dolt twit wimp runt lard chub crip tard spaz homo cad cadd fug mong hick hic punk pub thug chav stud tush bust tramp scab suck suc suk sux jizz jiz smut puss vag anus anal wang dong bong bang shiv shank knob clit cack cac caca kak kkk mut mutt pig hog rat bat~ lic sick sic vom gut guts cut~ hit bash bite rob robs rot rob~ heck hec fok foc fock feck fec shat shite shut~ lush loon loco nutso con jip jipp slap smack smac whip thot mug~ perv poke bone~ bung cuc cuck cuk dink dinc rac rack tat~ bash gat glock pube shith fage scat shim boche boch nob wus wuss les lez lezz pish frig prat pox std aid aids fap wap shiz'.split(' ').filter((w) => !w.endsWith('~'));
+// letter that could make one, in any place, is never dealt. Each is matched by its spelling and by how it sounds, since a wrong spelling is
+// heard as well as read (swapUnkind). The words themselves are not in this file, which every school loads and a web filter may read: they
+// stand in tests/fixtures/swap-never.txt, and here is a number made from each (swapNumber). After a change there, node
+// tools/swap-words.mjs --write makes this line again, and the rules test holds the two together. The same tool, with no flag, prints every
+// word a child can reach, for a person to read.
+const SWAP_NEVER = [35318560, 47364266, 88357816, 95725647, 179613742, 202693842, 231918075, 320139124, 336914794, 345001326, 356838088, 359819448, 367181919, 400737157, 408154174, 413403709, 426029319, 477198310, 486633437, 488314273, 502359479, 503260346, 514929086, 523433242, 526692524, 561389160, 564402280, 568910705, 572057173, 582733099, 594944398, 607931310, 615617707, 619937099, 622986187, 680462517, 701320503, 740225889, 757207139, 798301107, 818017123, 833763463, 837648788, 846393306, 852634984, 854130228, 860668223, 867281992, 890700774, 890815577, 911295270, 923666692, 952238075, 987533343, 1016455172, 1025036529, 1043488840, 1043670821, 1090457144, 1092326392, 1093820449, 1112425088, 1114303984, 1138951772, 1142365059, 1158553358, 1160978694, 1209769725, 1265302555, 1280201278, 1306490592, 1326918868, 1345543741, 1353091091, 1353153095, 1362321360, 1389579696, 1397479969, 1406517536, 1412086891, 1412778439, 1413536787, 1429431836, 1446512704, 1456765026, 1460770119, 1476342381, 1481757223, 1487154227, 1496542312, 1502279001, 1514947283, 1530380502, 1534231524, 1540653121, 1579491469, 1579863081, 1588485366, 1592842948, 1599397587, 1609675306, 1622628984, 1624600460, 1648028968, 1698156692, 1699954950, 1744782184, 1749089167, 1778087159, 1780031804, 1797542478, 1819451047, 1821323511, 1825958011, 1839484226, 1846132902, 1881600894, 1900928689, 1911768552, 1913342670, 1948810969, 1955941821, 1962395599, 1973421709, 1984234515, 2011442179, 2044040935, 2051777857, 2067690919, 2076069117, 2083031921, 2083256722, 2089878225, 2090526271, 2110165673, 2113294878, 2123226675, 2140859128, 2154420537, 2185256537, 2190828487, 2235558830, 2260685598, 2261164244, 2269889212, 2279733433, 2295520764, 2298524107, 2356152252, 2361114482, 2380100407, 2417206513, 2422782770, 2438564955, 2441953354, 2442017627, 2444789715, 2454978369, 2474521264, 2506468302, 2562682740, 2569110061, 2588375894, 2597914442, 2649975795, 2670069965, 2686129127, 2706139031, 2715512153, 2719203655, 2723900535, 2756443345, 2761596009, 2782622629, 2784196747, 2798283979, 2824268595, 2842326142, 2853368828, 2855537870, 2857823833, 2885938328, 2886008777, 2890393333, 2985822365, 3017509295, 3021313648, 3026340815, 3028757985, 3036566063, 3051301671, 3059155261, 3070944574, 3091972562, 3093990427, 3094317871, 3114006918, 3119530390, 3130294067, 3134952628, 3136820936, 3139892658, 3152482286, 3184630747, 3203931412, 3204342253, 3210153832, 3213059926, 3274113610, 3306112409, 3322066293, 3339093943, 3344531890, 3347280878, 3350868953, 3368596176, 3376970419, 3384996698, 3385998309, 3392542681, 3399030161, 3413395019, 3421350764, 3427600395, 3428114557, 3434159517, 3455722193, 3496118841, 3510208562, 3525777895, 3528337751, 3529674079, 3543143894, 3547123555, 3548694457, 3561168442, 3587743858, 3605534278, 3610473989, 3612579652, 3630339793, 3644029227, 3655906905, 3660984585, 3663895031, 3667375780, 3672323501, 3679336322, 3685727517, 3688409572, 3691556361, 3717260469, 3733274389, 3745178858, 3761252941, 3778758817, 3787390207, 3813557274, 3845446577, 3850474342, 3859557458, 3866578250, 3884430066, 3907531420, 3934708178, 3943526902, 3948289138, 3951937900, 3958333045, 3981844376, 3993893232, 4000799202, 4001873399, 4003769270, 4022571063, 4023003277, 4029751245, 4031722721, 4032177233, 4035825995, 4053071609, 4056126301, 4064161250, 4082510090, 4084481566, 4086158852, 4098728214, 4125680237, 4134814423, 4137990222, 4164663745, 4183830597, 4240680110, 4249104160, 4257457729];
+const SWAP_NEVER_SET = new Set(SWAP_NEVER);
+// A word made into a number (FNV-1a, 32 bits): the same word always gives the same number, and the number does not give the word back.
+export const swapNumber = (w) => { let h = 2166136261; for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 16777619); return h >>> 0; };
 // A spelling brought down to how it sounds: ck, k and q are c, and a letter said twice is one.
-const swapHeard = (w) => w.replace(/ck|k|q/g, 'c').replace(/x/g, 'cs').replace(/(.)\1+/g, '$1');
-const SWAP_NEVER_HEARD = new Set(SWAP_NEVER.flatMap((w) => [w, swapHeard(w)]));
-export function swapUnkind(word) { return SWAP_NEVER_HEARD.has(word) || SWAP_NEVER_HEARD.has(swapHeard(word)); }
+export const swapHeard = (w) => w.replace(/ck|k|q/g, 'c').replace(/x/g, 'cs').replace(/(.)\1+/g, '$1');
+export function swapUnkind(word) { return SWAP_NEVER_SET.has(swapNumber(word)) || SWAP_NEVER_SET.has(swapNumber(swapHeard(word))); }
 // Every word one tile can make of a word: in Change One Letter it takes a letter's place; in Word Ladder it may also go in between.
 export function swapReach(tiles, tile, kind) {
   const out = []; for (let i = 0; i < tiles.length; i++) if (tiles[i] !== tile) out.push({ how: 'swap', at: i, tiles: swapMove(tiles, 'swap', i, tile) });
@@ -5408,6 +5413,10 @@ export function stallCount(s) { return s.bundles * 10 + s.loose; }
 // number can be made, so nothing is ever stuck, and there are never more than nineteen loose flowers to look at.
 export const STALL_LOOSE_ENOUGH = 10;
 export function stallCanOpen(bucket, counter = { bundles: 0, loose: 0 }) { return bucket.bundles > 0 && bucket.loose + counter.loose < STALL_LOOSE_ENOUGH; }
+// What the Open a bundle button says (pass QZ, the code read: with every bundle on the counter it had said every bundle was open): it opens
+// one, or there are loose ones enough, or the bundles are on the counter, or there is none left to open. A bundle put back can always be
+// opened, since enough loose ones is asked before the counter is.
+export function stallOpenSays(bucket, counter) { return stallCanOpen(bucket, counter) ? 'open' : bucket.bundles + counter.bundles < 1 ? 'empty' : bucket.loose + counter.loose >= STALL_LOOSE_ENOUGH ? 'enough' : 'moved'; }
 export function stallOpen(bucket) { return { bundles: bucket.bundles - 1, loose: bucket.loose + 10 }; }
 // An order filled the way the lesson does it, tens first and a bundle opened only when the loose ones run short: what is left, and
 // whether a bundle had to be opened.
@@ -5434,6 +5443,7 @@ export function stallLine(what, order, there = null, last = false) {
   if (what === 'open') return 'Off comes the band, and out come ten loose flowers.';
   if (what === 'enough') return 'There are ten loose flowers already, or more.';
   if (what === 'empty') return 'Every bundle is open.';
+  if (what === 'moved') return 'Every bundle is on the counter. Put one back to open it.';
   if (what === 'end') return `Sold out! You sold ${order} flowers.`;
   return there === 0 ? `Nothing is on the counter yet. We need ${order}.` : `That is ${there}. We need ${order}, so ${there > order ? 'take some back' : 'put some more'}.`;
 }
@@ -78164,14 +78174,15 @@ const qvr9Pair = (w, text, letters = false) => ({ kind: 'pair', a: qvr1Pic(w), b
 // The letters of a team as a voice says them, and as Two vowels, one name prints them: the letters S and H; the letters T, C and H.
 const qvr9Letters = (p) => { const l = p.toUpperCase().split(''); return l.length === 1 ? `the letter ${l[0]}` : l.length === 2 && l[0] === l[1] ? `two of the letter ${l[0]}` : `the letters ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`; };
 // Every slip of a word: [the tiles written, what went wrong, the sound it is about, the sound we want]. A tile that says another sound comes from
-// QVR9_NEAR alone, the sounds a child mixes up. A slip that makes a word nobody should meet here is left out (QVR9_NEVER).
+// QVR9_NEAR alone, the sounds a child mixes up. A slip that makes a word nobody should meet here is left out (QVR9_NEVER, numbers
+// made from the words in tests/fixtures/swap-never.txt, as SWAP_NEVER's are, since this file goes to every school).
 const QVR9_NEAR = { sh: 'ch', ch: 'sh', th: 'sh', m: 'n', n: 'm', ck: 'ng', ng: 'ck' };
-const QVR9_NEVER = new Set(['cock', 'fag', 'crap', 'cok', 'dung', 'dick', 'tit', 'slag', 'git', 'cum', 'prick', 'hung', 'pric']);
+const QVR9_NEVER = [1412086891, 1698156692, 1839484226, 1973421709, 2185256537, 2985822365, 3070944574, 3427600395, 3610473989, 3612227081, 3981844376, 4086158852, 4249104160];
 function qvr9Slips(w) {
   const p = qvr9Parts(w); const out = [];
   for (let i = 0; i + 1 < p.length; i += 1) out.push([[...p.slice(0, i), p[i + 1], p[i], ...p.slice(i + 2)], 'soon', qvr9Say(p[i + 1])]);
   p.forEach((x, i) => { if (!VOWEL_ANCHOR[x]) out.push([p.filter((_, k) => k !== i), 'gone', qvr9Say(x)]); if (QVR9_NEAR[x]) out.push([p.map((y, k) => (k === i ? QVR9_NEAR[x] : y)), 'other', qvr9Say(QVR9_NEAR[x]), qvr9Say(x)]); });
-  return out.map(([t, how, a, b]) => ({ text: t.join(''), how, a, b })).filter((s) => s.text !== w && !QVR9_NEVER.has(s.text));
+  return out.map(([t, how, a, b]) => ({ text: t.join(''), how, a, b })).filter((s) => s.text !== w && !QVR9_NEVER.includes(swapNumber(s.text)));
 }
 const qvr9SlipWhy = (s, w) => { const say = (x) => (s.how === 'soon' ? `has ${s.a} too soon. In ${x}, that sound comes later.` : s.how === 'gone' ? `leaves out ${s.a}. Say ${x} slowly, and listen for it.` : `has ${s.a}, and ${x} has ${s.b} there.`); return { name: 'That one', why: say(w), printedWhy: say('the word') }; };
 
@@ -105380,12 +105391,14 @@ export function nextWonder(events, courseId, review, preReader = false) {
   // answered longest ago. Questions even on all of that go by how close they sit to the child (wonderCloseness, above).
   const themeLast = {};
   for (const e of active) if (e.type === 'wonder_answered') { const w = WONDER.find((x) => x.id === e.wonderId); if (w) themeLast[w.theme || 'world'] = e.at; }
+  // Worked out once for each question before the sort, which would ask it thousands of times (pass QZ, the code read).
+  const close = new Map(fresh.map((w) => [w, wonderCloseness(w, courseId)]));
   const comfort = (w) => { if (!roughPatch) return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' ? 1 : 2; };
   fresh.sort((a, b) => comfort(a) - comfort(b)
     || (times[a.id] || 0) - (times[b.id] || 0)
     || String(themeLast[a.theme || 'world'] || '').localeCompare(String(themeLast[b.theme || 'world'] || ''))
     || String(lastAt[a.id] || '').localeCompare(String(lastAt[b.id] || ''))
-    || wonderCloseness(a, courseId) - wonderCloseness(b, courseId));
+    || close.get(a) - close.get(b));
   return fresh[0];
 }
 

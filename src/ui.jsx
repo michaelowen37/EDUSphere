@@ -1027,8 +1027,8 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
     // A slice of pizza (pass JV, Mikey): drawn beside a triangle where a lesson says a slice is almost a triangle. The point is
     // at the bottom and the crust is the curved top edge, so the three corners line up with the triangle's.
     pizza: <g><path d="M18 24 Q50 8 82 24 L50 90 Z" fill="#F2C14E" stroke={dk ? '#C98A2E' : '#94741A'} strokeWidth="3" strokeLinejoin="round" /><path d="M18 24 Q50 8 82 24 L79 31 Q50 17 21 31 Z" fill="#C98A2E" /><circle cx="44" cy="40" r="6" fill={red} /><circle cx="58" cy="52" r="5.5" fill={red} /><circle cx="48" cy="66" r="5" fill={red} /></g>,
-    // Three friends at a picnic, one cup for each (pass QZ, GB): Show how many's picture for the line One Cup Each plays.
-    picnic: <g><g transform="translate(2 38)">{picnicCloth(96, 46, 'picnic')}</g>{[[18, 0], [50, 2], [82, 1]].map(([x, who], i) => <g key={x}><g transform={`translate(${x - 15.5} 23) scale(0.31)`}>{picnicKid(who)}</g><g transform={`translate(${x} 56) scale(0.5)`}>{picnicCup(PICNIC_CUPS[i])}</g></g>)}</g>,
+    // Three friends at a picnic, one cup for each (pass QZ, GB): Show how many's picture for the line One Cup Each plays. Drawn only when it is asked for, being three children and a cloth.
+    picnic: <g>{base === 'picnic' && <><g transform="translate(2 38)">{picnicCloth(96, 46, 'picnic')}</g>{[[18, 0], [50, 2], [82, 1]].map(([x, who], i) => <g key={x}><g transform={`translate(${x - 15.5} 23) scale(0.31)`}>{picnicKid(who)}</g><g transform={`translate(${x} 56) scale(0.5)`}>{picnicCup(PICNIC_CUPS[i])}</g></g>)}</>}</g>,
     // A door and a window (pass JW): drawn beside the rectangle and the square in kindergarten Shapes, so a child sees the real
     // thing beside the shape. The door is tall and narrow (two long sides, two short); the window's four sides are equal.
     door: <g><rect x="31" y="10" width="38" height="80" rx="2" fill={dk ? '#BC8650' : '#A9743F'} stroke="#6E4A26" strokeWidth="3" /><rect x="37" y="18" width="26" height="28" rx="1" fill="none" stroke="#6E4A26" strokeWidth="2" opacity="0.55" /><rect x="37" y="53" width="26" height="30" rx="1" fill="none" stroke="#6E4A26" strokeWidth="2" opacity="0.55" /><circle cx="61" cy="50" r="3.6" fill={gold} stroke="#8A6A1F" strokeWidth="1" /></g>,
@@ -14328,12 +14328,18 @@ function canSpeak() {
 // A soft two-note blip when a young learner taps an answer. Made with the browser's own
 // sound engine, so there is no file to load and it works offline. Silent where blocked.
 let tapAudio = null;
+// Makes the sound engine if there is none and starts it if it is not running. An iPhone or an iPad starts it only inside a finished tap,
+// and has a third state besides suspended, interrupted (a call, or the screen going dark), so anything but running is started (pass QZ,
+// the code read). It answers false where there is no engine; where the start is refused, the next tap tries again.
+function wakeTapAudio() {
+  const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return false;
+  tapAudio = tapAudio || new Ctx();
+  if (tapAudio.state !== 'running') { const p = tapAudio.resume(); if (p && p.catch) p.catch(() => {}); }
+  return true;
+}
 function playTap() {
   try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    tapAudio = tapAudio || new Ctx();
-    if (tapAudio.state === 'suspended') tapAudio.resume();
+    if (!wakeTapAudio()) return;
     const now = tapAudio.currentTime;
     const o = tapAudio.createOscillator(); const g = tapAudio.createGain();
     o.type = 'sine'; o.frequency.setValueAtTime(520, now); o.frequency.exponentialRampToValueAtTime(780, now + 0.09);
@@ -14394,7 +14400,10 @@ function soundGuardMs(sound, slow, once = false) { const ms = soundMs[`${sound}$
 // until one plays through (round one's screen check, pass MO: the comment said once); it is kept so, since a phone's browser may
 // decide at the play a tap starts or only once it truly plays, and a twentieth of a second of silence, never while a sound plays,
 // costs nothing.
+// Since pass QZ it wakes the sound engine too (wakeTapAudio), on every touch: the two drum games play from timers and from a finger going
+// down, neither of which may start it on a phone, so they were silent there until something else had.
 function unlockSounds() {
+  try { wakeTapAudio(); } catch (e) { /* no sound is never a problem */ }
   const a = soundPlayer(); if (!a || a.__eduUnlocked || soundPlaying) return;
   const url = soundUrl('quiet', false); if (!url) return;
   a.__eduUnlocked = true;
@@ -19320,8 +19329,9 @@ const chipIsShape = (text) => /^shape:/.test(text);
 // game takes nothing away for a miss (pass QZ, the game brief: nothing punishes a miss; Catch the Circles, Catch the Hexagons and
 // Catch the Compound Words had taken a point each time): the basket tips the wrong one out, with the red-brown dashed edge that says
 // wrong in every game, and catches nothing until it stands up again, about 700 milliseconds (CATCH_TIP frames), as long as that edge shows elsewhere. What a young child's
-// best counts is the longest run of right catches with nothing else in between (a basket that takes everything runs about four of
-// the ten), so looking first is what the best rewards, and every point is kept.
+// tile shows is the longest run of right catches with nothing else in between (a basket that takes everything runs about four of
+// the ten), so looking first is what it rewards, and every point is kept. The run is kept under a name of its own (run), beside the
+// points, since a best from before pass QZ was points and would read as a run nobody made.
 const CATCH_TIP = 42;
 function CatchGame({ game, round, onScore = null, demo = false }) {
   const deck = ruleDeck(game.rule); const boxRef = useRef(null); const st = useRef(null);
@@ -19348,7 +19358,8 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
         keep.push(it);
       }
       s.live = keep; setItems(keep.map((it) => ({ ...it }))); setScore(s.score);
-      if (!s.queue.length && !s.live.length) { setDone({ caught: s.caught, of: half, score: s.score, run: s.bestRun }); const best = game.young ? s.bestRun : s.score; if (onScore && best > 0) onScore(best, 'high');
+      // The round waits for a tipped basket to stand up again, so a wrong one caught last is seen going out (pass QZ, the code read).
+      if (!s.queue.length && !s.live.length && s.t >= s.tipUntil) { setDone({ caught: s.caught, of: half, score: s.score, run: s.bestRun }); if (onScore && s.score > 0) onScore(s.score, 'high', game.young ? { run: s.bestRun } : null);
         // A young child hears how it went, since the end card is words she may not read yet (pass QZ, the game read).
         if (game.young) speak(s.caught ? `You caught ${s.caught}${s.bestRun > 1 ? `, and ${s.bestRun} were in a row` : ''}!` : 'All done! Tap the round arrow to go again.'); return; }
       raf = requestAnimationFrame(tick);
@@ -22299,8 +22310,7 @@ function StepsGame({ round, onScore = null, demo = false }) {
 // so all three games can be played with the sound off. A welcome's own playing makes no sound (demoMute), as its voice makes none.
 const gcBuffers = {}; let gcPlaying = [];
 function gcSource(key, samples, at) {
-  const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
-  tapAudio = tapAudio || new Ctx(); if (tapAudio.state === 'suspended') tapAudio.resume();
+  if (!wakeTapAudio()) return;
   if (!gcBuffers[key]) { const x = samples(); const b = tapAudio.createBuffer(1, x.length, SOUND_RATE); b.getChannelData(0).set(x); if (key === 'song') return gcStart(b, at); gcBuffers[key] = b; }
   return gcStart(gcBuffers[key], at);
 }
@@ -22372,26 +22382,27 @@ function HitchCar({ word = null, paint = GC_PAINT[0], w = 80, engine = false, ne
 function HitchGame({ round, onScore = null, demo = false }) {
   const trains = useMemo(() => hitchRounds(round), [round]); const { after, later, clear } = useGcLater(); const [boxRef, inner] = useGcWidth();
   const [k, setK] = useState(0); const [on, setOn] = useState([]); const [lift, setLift] = useState(null); const [drag, setDrag] = useState(null); const [miss, setMiss] = useState(null); const [line, setLine] = useState(''); const [go, setGo] = useState(false); const [good, setGood] = useState(false); const [done, setDone] = useState(false);
-  const holdNow = useRef(false); const slips = useRef([]); const pressed = useRef(0); const trainRef = useRef(null); const grip = useRef(null);
+  const holdNow = useRef(false); const trying = useRef(false); const slips = useRef([]); const pressed = useRef(0); const trainRef = useRef(null); const grip = useRef(null);
   const q = trains[Math.min(k, trains.length - 1)]; const voice = canSpeak();
   const tell = (text, isGood = false) => { setLine(voice ? '' : text); setGood(isGood && !voice); };
-  // Hear it again does nothing once both cars are on: it clears what is waiting, and the train waiting to leave went with it, so a child who
-  // tapped the train in the praise had a full train that never left (pass QZ, the game read).
+  // Hear it again does nothing while a car's words are being said (trying) or the train is leaving: it clears what is waiting, and the train
+  // waiting to leave went with it, so a child who tapped the train in the praise had a full train that never left (pass QZ, the game read and
+  // the code read). A tap there no longer cuts the first car's praise off either.
   // A train comes in: its word is said, and taps wait a blink so that the word is on its way first (as Find the Letter's asks do).
-  const open = (n) => { clear(); setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo) later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', trains[n].engine)); };
+  const open = (n) => { clear(); trying.current = false; setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo) later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', trains[n].engine)); };
   useEffect(() => { slips.current = []; setDone(false); open(0); return clear; }, [trains]);
-  useEffect(() => { if (!done) return; const clean = trains.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean); }, [done]);
+  useEffect(() => { if (!done) return; const clean = trains.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean, 'high'); }, [done]);
   const leave = () => { setGo(true); const all = [q.engine, ...q.right]; tell(sentencesOf(hitchLine('go', q.engine, '', all))[0], true);
     after(hitchLine('go', q.engine, '', all), () => { if (k + 1 < trains.length) { open(k + 1); return; } holdNow.current = false; tell(''); setDone(true); speak('Three trains left the station. You found every rhyme!'); }); };
   // Trying a car on the train: a rhyme hooks on, anything else rolls back to its own place, and both words are said together.
-  const tryCar = (w) => { if (holdNow.current || done || on.includes(w)) return; setLift(null); holdNow.current = true; const right = q.right.includes(w); const words = hitchLine(right ? 'yes' : 'no', q.engine, w); tell(words, right);
-    if (right) { const now = [...on, w]; setOn(now); if (typeof playTap === 'function') playTap(); after(words, () => { if (now.length === q.right.length) leave(); else { tell(''); holdNow.current = false; } }, { hold: 900, beat: 250 }); return; }
-    slips.current.push(k); setMiss(w); later(() => setMiss(null), 800); after(words, () => { tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 }); };
+  const tryCar = (w) => { if (holdNow.current || done || on.includes(w)) return; setLift(null); holdNow.current = true; trying.current = true; const right = q.right.includes(w); const words = hitchLine(right ? 'yes' : 'no', q.engine, w); tell(words, right);
+    if (right) { const now = [...on, w]; setOn(now); if (typeof playTap === 'function') playTap(); after(words, () => { trying.current = false; if (now.length === q.right.length) leave(); else { tell(''); holdNow.current = false; } }, { hold: 900, beat: 250 }); return; }
+    slips.current.push(k); setMiss(w); later(() => setMiss(null), 800); after(words, () => { trying.current = false; tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 }); };
   const take = (w) => { if (holdNow.current || done) return; setLift(w); tell(hitchLine('word', q.engine, w)); speak(hitchLine('word', q.engine, w)); };
   const down = (w, e) => { if (holdNow.current || done) return; pressed.current = Date.now(); grabPointer(boxRef.current, e); grip.current = { w, x: e.clientX, y: e.clientY, far: false }; take(w); };
   const move = (e) => { const g = grip.current; if (!g) return; const dx = e.clientX - g.x; const dy = e.clientY - g.y; if (!g.far && Math.hypot(dx, dy) < 7) return; g.far = true; setDrag({ w: g.w, dx, dy }); };
   const up = (e) => { const g = grip.current; if (!g) return; grip.current = null; setDrag(null); if (!g.far || e.type === 'pointercancel') return; const r = trainRef.current ? trainRef.current.getBoundingClientRect() : null; if (r && e.clientY <= r.bottom + 14) tryCar(g.w); };
-  const again = () => { if (done || go || on.length === q.right.length) return; clear(); setMiss(null); tell(''); const busy = voice && voiceTalking(); holdNow.current = busy; if (busy) later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', q.engine)); };
+  const again = () => { if (done || go || trying.current || on.length === q.right.length) return; clear(); setMiss(null); tell(''); const busy = voice && voiceTalking(); holdNow.current = busy; if (busy) later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', q.engine)); };
   const cols = inner >= 440 ? 6 : 3; const car = Math.min(104, Math.floor((inner - 24 - (cols - 1) * 8) / cols)); const unit = Math.min(104, Math.floor((inner - 24 - 10) / 3.36)); const nextRight = q.right.find((w) => !on.includes(w));
   const small = Math.min(62, Math.floor((inner - 34) / 3.36));
   const heads = [`Which cars rhyme with ${q.engine}?`, ...q.cars.map((w) => (w && q.right.includes(w) ? hitchLine('yes', q.engine, w) : hitchLine('no', q.engine, w)))];
@@ -22454,7 +22465,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
   // The six beats as one song, a wait's length of quiet between two of them.
   const song = () => { clear(); to('song'); setLine('Here is your song!'); const step = 420; let at = 0; const list = []; beats.forEach((r, j) => { drumTimes(r, step, at).forEach((x) => list.push({ ...x, j })); at += (r.length + 1) * step; });
     after('Here is your song!', () => { playBeats(list); list.forEach((x) => later(() => setLit(x), x.at)); later(() => { setLit(null); to('done'); setLine('You made a song!'); speak('You made a song!'); }, at); }, { hold: 900, beat: 200 }); };
-  useEffect(() => { if (turn !== 'done') return; const clean = beats.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean); }, [turn]);
+  useEffect(() => { if (turn !== 'done') return; const clean = beats.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean, 'high'); }, [turn]);
   const tap = (s) => { if (turnNow.current !== 'copy') return; playBeats([{ s, at: 0 }]); setLit({ s, i: -1 }); later(() => setLit((x) => (x && x.i === -1 && x.s === s ? null : x)), 220);
     if (row[nNow.current] !== s) { slips.current.push(k); setSlipsHere((x) => x + 1); setKept(Math.max(kept, nNow.current)); nNow.current = 0; setN(0); to('hear'); setMiss(s); const words = voice ? 'Not yet. Listen again.' : 'Not yet. Watch again.'; setLine(words); later(() => setMiss(null), 800); after(words, () => play(row), { hold: 900, beat: 250 }); return; }
     nNow.current += 1; setN(nNow.current); if (nNow.current < row.length) return;
@@ -22509,7 +22520,7 @@ function BandGame({ round, onScore = null, demo = false }) {
   const count = (c, again = 0) => { to('count'); setMarks(null); setTaps([]); tapped.current = []; setLine('Wait for four ticks.'); playBeats([0, 1, 2, 3].map((i) => ({ s: 'k', at: i * c.beat }))); lights(c.beat); later(() => { to('play'); setLine('Now you play it!'); }, 3.66 * c.beat); if (again < 2) later(() => { if (turnNow.current === 'play' && !tapped.current.length) count(c, again + 1); }, 12 * c.beat); };
   const open = (j) => { clear(); setK(j); tries.current = 0; setOn(-1); setMarks(null); setTaps([]); tapped.current = []; if (demo) { to('play'); setLine('Now you play it!'); return; } to('count'); setLine(BAND_TEMPO[cards[j].tempo].say); after(`${BAND_TEMPO[cards[j].tempo].say}${j === 0 ? ' Wait for four ticks.' : ''}`, () => count(cards[j]), { hold: 900, beat: 200 }); };
   useEffect(() => { slips.current = []; open(0); return clear; }, [cards]);
-  useEffect(() => { if (turn !== 'done') return; const clean = cards.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean); }, [turn]);
+  useEffect(() => { if (turn !== 'done') return; const clean = cards.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean, 'high'); }, [turn]);
   const song = () => { clear(); to('song'); setMarks(null); setLine('Now the band plays your song!'); after('Now the band plays your song!', () => { playBandSong(cards); for (let i = 0; i < 16; i++) later(() => setOn(i), i * BAND_SONG_BEAT_MS); later(() => { setOn(-1); to('done'); setLine('You kept the band together!'); speak('You kept the band together!'); }, 16 * BAND_SONG_BEAT_MS + 500); }, { hold: 900, beat: 200 }); };
   const go = () => { if (k + 1 < cards.length) open(k + 1); else song(); };
   // The card as it goes: the sticks on every beat and the drum on every sound.
@@ -22741,7 +22752,7 @@ function StallGame({ round, onScore = null, demo = false }) {
     const [a, b] = from === 'bucket' ? [bucket, counter] : [counter, bucket]; if (held.current || done || a[what] < 1) return; setNote(null); setFresh(false);
     const less = { ...a, [what]: a[what] - 1 }; const more = { ...b, [what]: b[what] + 1 }; if (from === 'bucket') { setBucket(less); setCounter(more); } else { setCounter(less); setBucket(more); }
   };
-  const open = () => { if (held.current || done) return; const line = stallCanOpen(bucket, counter) ? 'open' : bucket.bundles < 1 ? 'empty' : 'enough'; if (line === 'open') { setBucket(stallOpen(bucket)); setFresh(true); } else setFresh(false); setNote({ text: stallLine(line, order) }); speak(stallLine(line, order)); };
+  const open = () => { if (held.current || done) return; const line = stallOpenSays(bucket, counter); if (line === 'open') { setBucket(stallOpen(bucket)); setFresh(true); } else setFresh(false); setNote({ text: stallLine(line, order) }); speak(stallLine(line, order)); };
   const ring = () => {
     if (held.current || done) return; const there = stallCount(counter); setFresh(false);
     if (there !== order) { setMissed(true); const line = stallLine('wrong', order, there); setNote({ text: line, wrong: true }); speak(line); return; }
@@ -22759,7 +22770,7 @@ function StallGame({ round, onScore = null, demo = false }) {
   const ghost = drag && drag.moved ? drag : null; const shown = (from, s) => (ghost && ghost.from === from ? { ...s, [ghost.what]: s[ghost.what] - 1 } : s); const face = KID_LOOKS[day.faces[Math.min(k, 3)]];
   return (
     <div className="edu-game-box" data-stall-order={done ? '' : order} data-stall-there={stallCount(counter)} data-stall-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={[stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19)]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(stallLine('ask', order, null, last)); } }} />}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19), stallLine('moved', 19)]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(stallLine('ask', order, null, last)); } }} />}>
         <p data-stall-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{words}</p>
       </SpokenRow>
       <svg ref={svgRef} viewBox="0 0 260 288" role="group" aria-label="The flower stall" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(212px, calc((100vh - 290px) * 0.9)))', margin: '0 auto', overflow: 'visible' }}>
@@ -23591,7 +23602,7 @@ function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
   if (game.kind === 'path' && game.young) return null;
   if (game.kind === 'spot' && game.spot === 'letters') return null;   // Find the Letter keeps no score (pass MM)
-  if (game.kind === 'catch' && game.young) return `${kept.best} in a row`;   // a young catch keeps its longest run (CatchGame)
+  if (game.kind === 'catch' && game.young) return kept.run > 0 ? `${kept.run} in a row` : null;   // a young catch shows its longest run (CatchGame), and nothing until it has one
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
   if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;
@@ -27178,11 +27189,11 @@ function EduSphereScreens() {
     return (
       <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap edu-wrap-wide" style={{ ...wrap }}>
         {coloring.startsWith('play:') ? <GamePad key={coloring} game={GAMES.find((g) => `play:${g.id}` === coloring) || GAMES[0]} modules={visibleModules} best={(colorState[coloring] || {}).best === undefined ? null : colorState[coloring].best} young={youngLearner} grade={topGrade(visibleCourses)} intro={gameIntroNext.current} onPhase={(ph) => { playPaused.current = ph !== 'play'; if (ph === 'play') gameBegun.current = true; }} onScore={(value, better, extra = null) => {
-          // The best score is kept per game on this device; Quick fire also keeps its most right and longest streak (2026-09-23).
+          // The best score is kept per game on this device; Quick fire also keeps its most right and longest streak (2026-09-23), and a young Catch its longest run (pass QZ).
           const latest = colorStateNow.current; const cur = latest[coloring] || {}; const isBest = cur.best === undefined || (better === 'high' ? value > cur.best : value < cur.best);
           const next = { ...cur, ...(isBest ? { best: value } : {}) };
-          if (extra) for (const key of ['right', 'streak']) if (extra[key] !== undefined && (cur[key] === undefined || extra[key] > cur[key])) next[key] = extra[key];
-          if (isBest || next.right !== cur.right || next.streak !== cur.streak) { const state = { ...latest, [coloring]: next }; setColorState(state); colorStateNow.current = state; if (!record.preview) saveColors(state); }
+          if (extra) for (const key of ['right', 'streak', 'run']) if (extra[key] !== undefined && (cur[key] === undefined || extra[key] > cur[key])) next[key] = extra[key];
+          if (isBest || next.right !== cur.right || next.streak !== cur.streak || next.run !== cur.run) { const state = { ...latest, [coloring]: next }; setColorState(state); colorStateNow.current = state; if (!record.preview) saveColors(state); }
         }} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3'))} onClose={leaveColoring} /> : (
           <ColoringPad key={`${coloring}-${displayName}`} picture={coloring} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3'))} saved={(colorState[coloring] || {}).art} onArt={(art) => { colorArt.current = art; }} onClose={leaveColoring} />
         )}

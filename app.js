@@ -19799,7 +19799,7 @@ const GAMES = [
     { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },
     { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },
     { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },
-    { id: 'hitch-first-sounds', kind: 'hitch', title: 'The Rhyme Train', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },
+    { id: 'hitch-first-sounds', kind: 'hitch', title: 'All Aboard', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },
     { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },
     { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
     { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
@@ -21563,13 +21563,15 @@ function setTry(q, given, move) {
 }
 function setSay(sign, q, n = 0) {
     if (sign === 'start')
-        return `${countCap(q.late ? q.friends - 1 : q.friends)} friends. One cup for each friend.`;
+        return `${countCap(n || (q.late ? q.friends - 1 : q.friends))} friends. One cup for each friend.`;
+    if (sign === 'again')
+        return `${setSay('start', q, n)} When everyone has a cup, tap the jug.`;
     if (sign === 'lands')
         return `${countCap(n)}.`;
     if (sign === 'late')
         return `${countCap(n)}. Look, here comes one more friend!`;
     if (sign === 'extra')
-        return 'That friend has a cup. Who has no cup?';
+        return n >= q.friends ? 'Everyone has a cup. Now tap the jug!' : 'That friend has a cup. Who has no cup?';
     if (sign === 'early')
         return n === 1 ? 'Not yet. One friend has no cup.' : `Not yet. ${countCap(n)} friends have no cup.`;
     if (sign === 'poured')
@@ -22003,10 +22005,12 @@ function swapSounds(tiles) {
     return (quiet ? tiles.slice(0, n - 1) : tiles).map((t, i) => (quiet && i === n - 3 ? G1_NAMES[t.toUpperCase()] : g1Sound(t)));
 }
 const swapRun = (tiles) => swapSounds(tiles).join(', ');
-const SWAP_NEVER = 'ass arse bum butt tit titt pee poo poop pus piss pis crap shit shite fuck fuc fuq fux dick dic dik cock coc cok cum cunt cun cunny damn dam dammit hell hel slut slit slag slob slop slum scum skank hag nag shag whore hor hoar ho hoe hos sex sec sek semen fag fagg gag gay god jew jap nip nig nigg coon wop wog spic spik kike chink gyp paki dago gook gun shot shoot bomb bom stab kill kil die dye dies dead ded dum dumb dim fat ugly bad rum gin beer wine booze pot drug dope coke cig vape hate rape nude nud lust sin sot sod git twat prick pric pricc hump boob boner boned dike dyke pimp puke turd fart bitch bich wench noose nos hang hung hanged grave war lame dork dolt twit wimp runt lard chub crip tard spaz homo cad cadd fug mong hick hic punk pub thug chav stud tush bust tramp scab suck suc suk sux jizz jiz smut puss vag anus anal wang dong bong bang shiv shank knob clit cack cac caca kak kkk mut mutt pig hog rat bat~ lic sick sic vom gut guts cut~ hit bash bite rob robs rot rob~ heck hec fok foc fock feck fec shat shite shut~ lush loon loco nutso con jip jipp slap smack smac whip thot mug~ perv poke bone~ bung cuc cuck cuk dink dinc rac rack tat~ bash gat glock pube shith fage scat shim boche boch nob wus wuss les lez lezz pish frig prat pox std aid aids'.split(' ').filter((w) => !w.endsWith('~'));
+const SWAP_NEVER = [35318560, 47364266, 88357816, 95725647, 179613742, 202693842, 231918075, 320139124, 336914794, 345001326, 356838088, 359819448, 367181919, 400737157, 408154174, 413403709, 426029319, 477198310, 486633437, 488314273, 502359479, 503260346, 514929086, 523433242, 526692524, 561389160, 564402280, 568910705, 572057173, 582733099, 594944398, 607931310, 615617707, 619937099, 622986187, 680462517, 701320503, 740225889, 757207139, 798301107, 818017123, 833763463, 837648788, 846393306, 852634984, 854130228, 860668223, 867281992, 890700774, 890815577, 911295270, 923666692, 952238075, 987533343, 1016455172, 1025036529, 1043488840, 1043670821, 1090457144, 1092326392, 1093820449, 1112425088, 1114303984, 1138951772, 1142365059, 1158553358, 1160978694, 1209769725, 1265302555, 1280201278, 1306490592, 1326918868, 1345543741, 1353091091, 1353153095, 1362321360, 1389579696, 1397479969, 1406517536, 1412086891, 1412778439, 1413536787, 1429431836, 1446512704, 1456765026, 1460770119, 1476342381, 1481757223, 1487154227, 1496542312, 1502279001, 1514947283, 1530380502, 1534231524, 1540653121, 1579491469, 1579863081, 1588485366, 1592842948, 1599397587, 1609675306, 1622628984, 1624600460, 1648028968, 1698156692, 1699954950, 1744782184, 1749089167, 1778087159, 1780031804, 1797542478, 1819451047, 1821323511, 1825958011, 1839484226, 1846132902, 1881600894, 1900928689, 1911768552, 1913342670, 1948810969, 1955941821, 1962395599, 1973421709, 1984234515, 2011442179, 2044040935, 2051777857, 2067690919, 2076069117, 2083031921, 2083256722, 2089878225, 2090526271, 2110165673, 2113294878, 2123226675, 2140859128, 2154420537, 2185256537, 2190828487, 2235558830, 2260685598, 2261164244, 2269889212, 2279733433, 2295520764, 2298524107, 2356152252, 2361114482, 2380100407, 2417206513, 2422782770, 2438564955, 2441953354, 2442017627, 2444789715, 2454978369, 2474521264, 2506468302, 2562682740, 2569110061, 2588375894, 2597914442, 2649975795, 2670069965, 2686129127, 2706139031, 2715512153, 2719203655, 2723900535, 2756443345, 2761596009, 2782622629, 2784196747, 2798283979, 2824268595, 2842326142, 2853368828, 2855537870, 2857823833, 2885938328, 2886008777, 2890393333, 2985822365, 3017509295, 3021313648, 3026340815, 3028757985, 3036566063, 3051301671, 3059155261, 3070944574, 3091972562, 3093990427, 3094317871, 3114006918, 3119530390, 3130294067, 3134952628, 3136820936, 3139892658, 3152482286, 3184630747, 3203931412, 3204342253, 3210153832, 3213059926, 3274113610, 3306112409, 3322066293, 3339093943, 3344531890, 3347280878, 3350868953, 3368596176, 3376970419, 3384996698, 3385998309, 3392542681, 3399030161, 3413395019, 3421350764, 3427600395, 3428114557, 3434159517, 3455722193, 3496118841, 3510208562, 3525777895, 3528337751, 3529674079, 3543143894, 3547123555, 3548694457, 3561168442, 3587743858, 3605534278, 3610473989, 3612579652, 3630339793, 3644029227, 3655906905, 3660984585, 3663895031, 3667375780, 3672323501, 3679336322, 3685727517, 3688409572, 3691556361, 3717260469, 3733274389, 3745178858, 3761252941, 3778758817, 3787390207, 3813557274, 3845446577, 3850474342, 3859557458, 3866578250, 3884430066, 3907531420, 3934708178, 3943526902, 3948289138, 3951937900, 3958333045, 3981844376, 3993893232, 4000799202, 4001873399, 4003769270, 4022571063, 4023003277, 4029751245, 4031722721, 4032177233, 4035825995, 4053071609, 4056126301, 4064161250, 4082510090, 4084481566, 4086158852, 4098728214, 4125680237, 4134814423, 4137990222, 4164663745, 4183830597, 4240680110, 4249104160, 4257457729];
+const SWAP_NEVER_SET = new Set(SWAP_NEVER);
+const swapNumber = (w) => { let h = 2166136261; for (let i = 0; i < w.length; i++)
+    h = Math.imul(h ^ w.charCodeAt(i), 16777619); return h >>> 0; };
 const swapHeard = (w) => w.replace(/ck|k|q/g, 'c').replace(/x/g, 'cs').replace(/(.)\1+/g, '$1');
-const SWAP_NEVER_HEARD = new Set(SWAP_NEVER.flatMap((w) => [w, swapHeard(w)]));
-function swapUnkind(word) { return SWAP_NEVER_HEARD.has(word) || SWAP_NEVER_HEARD.has(swapHeard(word)); }
+function swapUnkind(word) { return SWAP_NEVER_SET.has(swapNumber(word)) || SWAP_NEVER_SET.has(swapNumber(swapHeard(word))); }
 function swapReach(tiles, tile, kind) {
     const out = [];
     for (let i = 0; i < tiles.length; i++)
@@ -22112,7 +22116,8 @@ function swapRounds(round, kind = 'one') {
 function swapRight(step, move) { return !!move && move.how === step.how && move.at === step.at && (step.how === 'drop' || move.tile === step.tile); }
 function swapLine(what, step, made = null) {
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-    const where = { first: 'the first letter', middle: 'the middle letter', last: 'the last letter' }[swapPlace(step)];
+    const team = step.how === 'swap' && Math.max(step.tile.length, swapTiles(step.from)[step.at].length) > 1;
+    const where = `the ${swapPlace(step)} ${team ? 'sound' : 'letter'}`;
     if (what === 'right')
         return `${cap(swapRun(swapTiles(step.to)))}. ${cap(step.to)}!`;
     if (what === 'wrong')
@@ -22128,6 +22133,7 @@ const swapPicture = (w) => (QR5_PICS.has(w) ? { kind: 'pic', name: w } : { kind:
 function stallCount(s) { return s.bundles * 10 + s.loose; }
 const STALL_LOOSE_ENOUGH = 10;
 function stallCanOpen(bucket, counter = { bundles: 0, loose: 0 }) { return bucket.bundles > 0 && bucket.loose + counter.loose < STALL_LOOSE_ENOUGH; }
+function stallOpenSays(bucket, counter) { return stallCanOpen(bucket, counter) ? 'open' : bucket.bundles + counter.bundles < 1 ? 'empty' : bucket.loose + counter.loose >= STALL_LOOSE_ENOUGH ? 'enough' : 'moved'; }
 function stallOpen(bucket) { return { bundles: bucket.bundles - 1, loose: bucket.loose + 10 }; }
 function stallFill(bucket, order) {
     const tens = Math.floor(order / 10);
@@ -22176,6 +22182,8 @@ function stallLine(what, order, there = null, last = false) {
         return 'There are ten loose flowers already, or more.';
     if (what === 'empty')
         return 'Every bundle is open.';
+    if (what === 'moved')
+        return 'Every bundle is on the counter. Put one back to open it.';
     if (what === 'end')
         return `Sold out! You sold ${order} flowers.`;
     return there === 0 ? `Nothing is on the counter yet. We need ${order}.` : `That is ${there}. We need ${order}, so ${there > order ? 'take some back' : 'put some more'}.`;
@@ -26334,7 +26342,7 @@ function PREK3_MODULES() {
                     { say: 'Here is one dot. One.', show: { kind: 'dots', count: 1 } },
                     { say: 'Here comes one more dot. Now there are two.', show: { kind: 'dots', count: 2 } },
                     { say: 'Touch each dot as you count it. One, two.', show: { kind: 'dots', count: 2 } },
-                    { say: 'The last number we say tells how many. One, two. There are two dots.', show: { kind: 'dots', count: 2 } },
+                    { say: 'The last number we say tells how many. One, two. This group has two dots.', show: { kind: 'dots', count: 2 } },
                     { say: 'This is how we write 1, and this is how we write 2.', show: { kind: 'letters', text: '1 2' } },
                     { say: 'Most people have two hands. Let\'s count two hands, one, two.', show: { kind: 'dots', count: 2 } },
                     { say: 'Most people have two eyes and two ears, but only one nose. Two eyes, one, two.', show: { kind: 'dots', count: 2 } },
@@ -34022,8 +34030,8 @@ function PREK_MODULES() {
                     { say: 'Now Horatio wants to go outside, so he needs his coat. First, he puts the hood on top, so the coat is the right way up. Next, he puts his arms in, and last, he zips up the coat.', show: { kind: 'doit', show: 'row.coat.123' } },
                     { say: 'Oh, what a funny coat! He does not put the hood on top, so the coat is upside down. Here he does not put his arms in, so the sleeves hang empty. When he does not zip up the coat, the coat flaps in the wind.', show: { kind: 'doit', show: 'coat.no.top+coat.no.arms+coat.no.zip' } },
                     { say: 'Look at Horatio and the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
-                    { say: 'Listen. Horatio puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
-                    { say: 'Listen. Horatio zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
+                    { say: 'Listen. First Horatio\'s hood goes on top, then his arms go in, then he zips up. Now he puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
+                    { say: 'Listen. First Horatio\'s hood goes on top, then his arms go in, then he zips up. Now he zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
                     { say: 'The plant in the classroom needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
                     { say: 'Look what happens when a move is missed! He does not fill the cup, so no water comes out when he tips it over the pot. Here he does not walk slowly to the plant, so the water spills on the floor. The plant is still dry in the last one, because he does not pour the water.', show: { kind: 'doit', show: 'plant.no.fill+plant.no.walk+plant.no.pour' } },
                     { say: 'Now look at two jobs with all three moves done. When the coat is zipped up and shut, the coat keeps him warm. When the water goes in the pot, the plant gets a drink!', show: { kind: 'doit', show: 'coat.done+plant.done' } },
@@ -57746,10 +57754,9 @@ Object.assign(GENERATORS, {
     'p3-tap-count': (rng) => {
         const n = randInt(rng, 1, 2);
         const other = n === 1 ? 2 : 1;
-        const word = n === 1 ? 'one' : 'two';
         const choices = shuffle(rng, [`dots:${n}`, `dots:${other}`]);
         const answer = `dots:${n}`;
-        return { type: 'choice', story: null, prompt: `Tap ${word} ${n === 1 ? 'dot' : 'dots'}.`, choices, answer,
+        return { type: 'choice', story: null, prompt: n === 1 ? 'Tap the group with just one dot.' : 'Tap the group with two dots.', choices, answer,
             explain: n === 1 ? 'This is one dot, just one.' : 'These are two dots. Count them, one, two.', visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3DotsName(p3DotCount(x)), why: p3DotCount(x) === 2 ? 'are too many, because you want just one dot.' : 'is not enough, because you want two dots, one, two.' })),
             alsoRight: [n === 1 ? 'Most people have just one nose.' : 'Most people have two eyes and two ears.'] };
@@ -77144,7 +77151,7 @@ const QWE_TWO = [
     ['sit', 'zoo.hen', 'What does a hen do for her eggs that a trout does not?', 'She sits on them', [['She lays them', 'That is something both of them do.'], ['She covers them with stones', 'is what the trout does.']], 'She sits on them. That keeps the eggs warm.'],
     ['stones', 'zoo.roe', 'What does a trout do for her eggs that a hen does not?', 'She covers them with stones', [['She sits on them', 'is what the hen does.'], ['She lays them', 'That is something both of them do.']], 'She covers them with small stones, down in the stream.'],
     ['milk', 'zoo.newborn', 'What does a new puppy do that a new chick does not?', 'It drinks its mother\'s milk', [['It grows bigger', 'That is something both of them do.'], ['It hatches', 'is what the chick does.']], 'It drinks its mother\'s milk. That is what makes a dog a mammal.'],
-    ['sac', 'zoo.fry', 'What does a tiny trout have that a new puppy does not?', 'Food in a sac on its belly', [['Its mother\'s milk', 'is what the new puppy has.'], ['Soft, warm fur', 'is what a puppy has. A trout has no fur.']], 'It has food in a sac on its belly, like a lunch bag that grew on.'],
+    ['sac', 'zoo.fry', 'What does a tiny trout have that a new puppy does not?', 'Food in a sac on its belly', [['Its mother\'s milk', 'is what the new puppy has.'], ['Warm fur', 'is what a puppy has. A trout has no fur.']], 'It has food in a sac on its belly, like a lunch bag that grew on.'],
     ['down', 'zoo.chick', 'What does a new chick have that a tiny trout does not?', 'Soft, fluffy down', [['An egg to hatch from', 'is something both of them had.'], ['Food in a sac', 'is what the tiny trout has.']], 'It has soft, fluffy down. A trout never grows down or feathers.'],
     ['store', 'zoo.egg', 'What happens to an egg from the store?', 'It is food, and it does not hatch', [['A chick hatches in three weeks', 'is what happens under a mother hen, not at the store.'], ['It grows bigger', 'An egg stays the same size.']], 'It is food, and it does not hatch.'],
 ];
@@ -81242,7 +81249,7 @@ const qwkOf = (rng, rows, q, all, o = {}) => { const r = qwnRow(rng, rows); retu
 const QWK_PARTS = { b: ['The beginning', 'is when the ships came, still full of tea.', 'The ships were in the harbor, and the tea was still in its chests.'], m: ['The middle', 'is the night when people were on the ships.', 'That was the night of the tea.'], e: ['The end', 'is what came later, when the harbor was closed.', 'That came after the night of the tea.'] };
 const QWK_PART_ROWS = [
     { a: 'b', s: 'Three ships with tea come to Boston.' }, { a: 'b', s: 'People say, take that tea back to England!' }, { a: 'b', s: 'The governor will not let the ships leave.' }, { a: 'b', s: 'All of the tea is still dry, and nobody has opened a chest.' }, { a: 'b', s: 'The ships wait at the dock with their chests shut.' },
-    { a: 'm', s: 'People go onto the ships at night.' }, { a: 'm', s: 'They open one chest after another.' }, { a: 'm', s: 'Splash! The tea goes into the water.' }, { a: 'm', s: 'A lock breaks by accident.' }, { a: 'm', s: 'The people work fast, and the harbor fills up with tea.' },
+    { a: 'm', s: 'People go onto the ships at night.' }, { a: 'm', s: 'They open one chest after another.' }, { a: 'm', s: 'Splash! The tea goes into the water.' }, { a: 'm', s: 'They open the tea chests, and one lock breaks by accident.' }, { a: 'm', s: 'The people work fast, and the harbor fills up with tea.' },
     { a: 'e', s: 'The leaders in England hear about the tea in the harbor, and they are angry.' }, { a: 'e', s: 'Now most ships cannot come in or go out.' }, { a: 'e', s: 'The other colonies send help to Boston.' }, { a: 'e', s: 'The tea is long gone, and Boston needs help.' }, { a: 'e', s: 'The harbor is quiet now, because the leaders closed it.' },
 ];
 const QWK_SAID = { vote: 'voted, so they had a say.', ask: 'were asked, and that is a way to have a say.', pick: 'helped to pick, so they had a say.', make: 'helped to make the rule, so they had a say.', mayor: 'helped to pick, and that is a way to have a say.' };
@@ -94025,7 +94032,7 @@ const qvr9Run = (w) => qvr9Parts(w).map(qvr9Say).join(', ');
 const qvr9Pair = (w, text, letters = false) => ({ kind: 'pair', a: qvr1Pic(w), b: { kind: letters ? 'letters' : 'print', text } });
 const qvr9Letters = (p) => { const l = p.toUpperCase().split(''); return l.length === 1 ? `the letter ${l[0]}` : l.length === 2 && l[0] === l[1] ? `two of the letter ${l[0]}` : `the letters ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}`; };
 const QVR9_NEAR = { sh: 'ch', ch: 'sh', th: 'sh', m: 'n', n: 'm', ck: 'ng', ng: 'ck' };
-const QVR9_NEVER = new Set(['cock', 'fag', 'crap', 'cok', 'dung', 'dick', 'tit', 'slag', 'git', 'cum', 'prick', 'hung', 'pric']);
+const QVR9_NEVER = [1412086891, 1698156692, 1839484226, 1973421709, 2185256537, 2985822365, 3070944574, 3427600395, 3610473989, 3612227081, 3981844376, 4086158852, 4249104160];
 function qvr9Slips(w) {
     const p = qvr9Parts(w);
     const out = [];
@@ -94034,7 +94041,7 @@ function qvr9Slips(w) {
     p.forEach((x, i) => { if (!VOWEL_ANCHOR[x])
         out.push([p.filter((_, k) => k !== i), 'gone', qvr9Say(x)]); if (QVR9_NEAR[x])
         out.push([p.map((y, k) => (k === i ? QVR9_NEAR[x] : y)), 'other', qvr9Say(QVR9_NEAR[x]), qvr9Say(x)]); });
-    return out.map(([t, how, a, b]) => ({ text: t.join(''), how, a, b })).filter((s) => s.text !== w && !QVR9_NEVER.has(s.text));
+    return out.map(([t, how, a, b]) => ({ text: t.join(''), how, a, b })).filter((s) => s.text !== w && !QVR9_NEVER.includes(swapNumber(s.text)));
 }
 const qvr9SlipWhy = (s, w) => { const say = (x) => (s.how === 'soon' ? `has ${s.a} too soon. In ${x}, that sound comes later.` : s.how === 'gone' ? `leaves out ${s.a}. Say ${x} slowly, and listen for it.` : `has ${s.a}, and ${x} has ${s.b} there.`); return { name: 'That one', why: say(w), printedWhy: say('the word') }; };
 const QVR9_BUILD = { ship: 'ch', shop: 'ch', shell: 'ch', fish: 'ch', dish: 'th', brush: 'ch', chin: 'sh', chip: 'sh', chest: 'sh', bench: 'sh', bath: 'sh', moth: 'sh', path: 'ch', cloth: 'sh', duck: 'ch', sock: 'sh', rock: 'ng', lock: 'ng', truck: 'ch', brick: 'ng', ring: 'ck', king: 'ck', wing: 'ck', swing: 'ck', string: 'ck', stamp: 'n', stump: 'n', plant: 'm', blimp: 'n', crab: 't', flag: 'r', drum: 'n', nest: 'sh', lamp: 'n' };
@@ -97733,7 +97740,7 @@ const BOOK4_YESNO = [
     ['Do the words on Nevin\'s page say, My dog runs?', 'Yes', 'Yes. The words on Nevin\'s page say, My dog runs.', 'would mean Nevin\'s page does not say it, but it says, My dog runs.', ['yn nevin'], 'Here is Nevin\'s page.', 'page~dog'],
     ['Do the words on Nevin\'s page say, My cat naps?', 'No', 'No. The words on Nevin\'s page say, My dog runs.', 'would mean Nevin\'s page says, My cat naps, but it says, My dog runs.', ['yn nevin'], 'Here is Nevin\'s page.', 'page~dog'],
     ['When you share your page, do you tell what it means?', 'Yes', 'Yes. When we share, we tell what our page means.', 'would mean you do not, but you tell what it means.', ['yn share']],
-    ['Did our teacher tell what Nevin\'s page means?', 'No', 'No. Nevin shared his page, and he said what it means.', 'would mean our teacher said what it means, but Nevin said it.', ['yn share'], 'Nevin shared his page. He said, This is my dog!'],
+    ['Did our teacher tell what it means?', 'No', 'No. Nevin shared his page, and he said what it means.', 'would mean our teacher said what it means, but Nevin said it.', ['yn share'], 'Nevin shared his page. He said, This is my dog!'],
     ['Does a pig fit a book about animals?', 'Yes', 'Yes. The pig is an animal, so it fits.', 'would mean the pig does not fit, but the pig is an animal.', ['fits animals']],
     ['Does a boat fit a book about animals?', 'No', 'No. The boat is a thing we ride in.', 'would mean the boat fits, but the boat is a thing we ride in.', ['fits animals']],
     ['Should each idea for our book be an animal?', 'Yes', 'Yes. Our book is about animals, so each idea is an animal.', 'would mean any idea fits, but our book is about animals.', ['fits animals'], 'Our class is making a book called Animals we love.'],
@@ -100985,7 +100992,7 @@ const qst1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o
     whyNot: o.yes === undefined ? Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])) : { [o.yes ? 'No' : 'Yes']: { name: o.yes ? 'No' : 'Yes', why: o.why } }, alsoRight: [] });
 const QST1_PARTS = {
     keyboard: { in: true, does: 'takes in the letters you press', job: 'do you type on', use: 'Zenaida presses the letters of her name.', bad: ['Zenaida presses the letters, and no letters come.', 'Zenaida types her name, and none of the letters show up.'], not: ['screen'] },
-    mouse: { in: true, does: 'takes in your clicks', job: 'do you move and click', use: 'Zenaida moves the arrow and clicks on a door.', bad: ['Zenaida moves her hand and clicks, and the arrow stays still.', 'Zenaida clicks and clicks on the door, and nothing happens.'], not: ['screen'] },
+    mouse: { in: true, does: 'takes in your clicks', job: 'do you move and click', use: 'Zenaida moves the arrow and clicks on a door.', bad: ['Zenaida moves her hand and clicks, and the arrow stays still.', 'Zenaida clicks and clicks on a game, and nothing happens.'], not: ['screen'] },
     mic: { in: true, does: 'takes in your voice', job: 'takes in your voice', use: 'Zenaida says hello to the computer.', bad: ['Zenaida talks, and the computer hears nothing.', 'Zenaida sings to the computer, and none of her song goes in.'], not: ['speaker', 'phones'] },
     camera: { in: true, does: 'takes in a picture', job: 'takes in a picture', use: 'Zenaida smiles, and the computer takes her photo.', bad: ['Zenaida smiles, and no photo gets taken.', 'Zenaida holds up her drawing for a photo, and the computer cannot see it.'], not: ['screen'] },
     screen: { in: false, does: 'shows you pictures and words', job: 'shows you pictures and words', use: 'Zenaida watches a movie about whales.', bad: ['The music plays, and Zenaida sees nothing at all.', 'Zenaida hears the story, and all she sees is black.'], not: ['printer', 'camera'] },
@@ -102345,7 +102352,7 @@ function qvt1Grow(rng) {
         wrong: [[G.echo, 'That one', `only repeats what ${N} told us, so the talk stays the same size.`], [off, 'That one', `is new, and it is not about what ${N} said.`]] });
 }
 const QVT1_IDEAS = { picnic: ['have a picnic', 'We will need a big blanket to sit on', 'sitting on a blanket'], kites: ['fly kites', 'It has to be windy that day', 'wind'], paint: ['paint the wall', 'We cannot lean on it until it dries', 'waiting for it to dry'], bread: ['bake bread', 'I will help squish the dough', 'dough'], seeds: ['plant a garden', 'We will have to water it every day', 'watering'], show: ['put on a puppet show', 'I can hide behind the curtain', 'hiding behind a curtain'],
-    train: ['ride the train', 'I hope we go through a tunnel', 'a tunnel'], race: ['have a race', 'Where will the finish line be?', 'a finish line'], fort: ['build a fort out of boxes', 'I will cut a window in the side', 'cutting a window'], mail: ['write letters to a ship captain', 'My dad has some stamps', 'stamps'], birds: ['look for birds', 'We will have to be very quiet, or they will all fly away', 'staying quiet'], wash: ['wash the school bus', 'It will take a lot of soap', 'soap'] };
+    train: ['ride the train', 'I hope we go through a tunnel', 'a tunnel'], race: ['have a race', 'Where will the finish line be?', 'a finish line'], fort: ['build a fort out of boxes', 'I will cut a door in the biggest box', 'cutting a door'], mail: ['write letters to a ship captain', 'My dad has some stamps', 'stamps'], birds: ['look for birds', 'We will have to be very quiet, or they will all fly away', 'staying quiet'], wash: ['wash the school bus', 'It will take a lot of soap', 'soap'] };
 const qvt1Ideas = (rng) => { const deal = qtsaSome(rng, Object.keys(QVT1_IDEAS), 4); const ks = deal.slice(0, 3); if (ks.includes('paint') && ks.includes('wash'))
     ks[ks.indexOf('wash')] = deal[3]; return ks; };
 function qvt1Whose(rng) {
@@ -103905,9 +103912,10 @@ const QVS4_BIG = {
 };
 const QVS4_THINGS = Object.keys(QVS4_BIG);
 const qvs4Idea = (rng) => { const t = pick(rng, QVS4_THINGS); const i = randInt(rng, 0, 1); const T = QVS4_BIG[t]; const say = (x) => ({ idea: x[0], title: x[1], small: x[2], det: x[3] }); return { t, T, me: say(T.two[i]), no: say(T.two[1 - i]) }; };
+const QVS4_NEAR = { wind: ['sun'], sun: ['wind'], tree: ['drop', 'dog'], drop: ['tree', 'dog'], robin: ['tree'], snow: ['drop'] };
 function qvs4Hold(rng) {
     const { t, me, no } = qvs4Idea(rng);
-    const o = pick(rng, QVS4_THINGS.filter((x) => QVS4_BIG[x].wide !== QVS4_BIG[t].wide));
+    const o = pick(rng, QVS4_THINGS.filter((x) => QVS4_BIG[x].wide !== QVS4_BIG[t].wide && !(QVS4_NEAR[t] || []).includes(x)));
     const O = QVS4_BIG[o];
     return qvs4Ask(rng, { k: t, show: `hold.${t}`, story: `Here is the big idea. ${me.idea}.`, prompt: 'Which detail holds it up?', answer: pick(rng, me.det), explain: `That detail helps show the big idea. ${me.idea}.`, wrong: [[pick(rng, no.det), 'That', `is true, but it holds up this. ${no.idea}.`], [pick(rng, O.two[randInt(rng, 0, 1)].slice(-1)[0]), 'That', `is about ${O.say}, so it does not help here.`]] });
 }
@@ -104312,6 +104320,8 @@ function qua3Keep(rng) {
 const QUA3_KIND = { pig: 'fell', turtle: 'fell', calf: 'fell', zebra: 'fell', duck: 'broke', goat: 'broke', puppy: 'broke', frog: 'tall', snail: 'tall', hen: 'shut', otter: 'shut', cow: 'see', caterpillar: 'see', cat: 'see' };
 const QUA3_KINDS = { fell: ['Something fell', 'Who had something fall?', 'had something fall'], broke: ['Something broke', 'Who had something break?', 'had something break'], tall: ['Something was too tall', 'Who had something too tall?', 'had something too tall'], shut: ['Something was shut tight', 'Who had something shut tight?', 'had something shut tight'], see: ['Something was hard to see', 'Who had something hard to see?', 'had something hard to see'] };
 const qua3Clash = (a, b) => a === b || (['fell', 'broke'].includes(a) && ['fell', 'broke'].includes(b));
+const QUA3_LOOKS = { cat: ['fell'], chick: ['fell'], cow: ['broke'] };
+const qua3Looks = (k, kind) => (QUA3_LOOKS[k] || []).includes(kind);
 const qua3Was = (at) => `They were ${qua3In(at)}`;
 const qua3Tell = (k) => `${quaName(k)} was ${qua3In(QUA_TALES[k].at)}, and ${quaPart(k, 'bad')}.`;
 const qua3Two = (a, b, tell = qua3Tell) => `Story one. ${tell(a)} Story two. ${tell(b)}`;
@@ -104340,13 +104350,14 @@ function qua3Both(rng) {
     const kind = QUA3_KIND[a];
     let rows;
     if (place) {
-        const kinds = [[a, A], [b, B]].filter(([k]) => QUA3_KIND[k]).map(([k, h]) => [QUA3_KINDS[QUA3_KIND[k]][0], only(h)]);
+        const kinds = [[a, A, b], [b, B, a]].filter(([k, , o]) => QUA3_KIND[k] && !qua3Looks(o, QUA3_KIND[k])).map(([k, h]) => [QUA3_KINDS[QUA3_KIND[k]][0], only(h)]);
         const clash = kinds.length === 2 && qua3Clash(QUA3_KIND[a], QUA3_KIND[b]);
         const far = shuffle(rng, Object.keys(QUA_PLACES).filter((p) => p !== at)).slice(0, 2).map((p) => [qua3Was(p), none]);
         rows = [...(clash ? kinds.filter(([c]) => c !== QUA3_KINDS.broke[0]) : kinds), ...far].slice(0, 3);
     }
     else {
-        const no = pick(rng, Object.keys(QUA3_KINDS).filter((x) => !qua3Clash(x, kind)));
+        const free = Object.keys(QUA3_KINDS).filter((x) => !qua3Clash(x, kind) && !qua3Looks(a, x) && !qua3Looks(b, x));
+        const no = pick(rng, [...free, ...free.filter((x) => x === 'broke')]);
         rows = [[qua3Was(at), only(A)], [qua3Was(qua3At(b)), only(B)], [QUA3_KINDS[no][0], none]];
     }
     return quaAsk(rng, { k: about, story: qua3Two(a, b), prompt: 'What is the same in both?', answer: place ? qua3Was(at) : QUA3_KINDS[kind][0], explain: place ? `${A} was ${qua3In(at)}, and ${B} was ${qua3In(at)}, too. The troubles were not alike.` : `In ${A}'s story and in ${B}'s, ${QUA3_KINDS[kind][0].toLowerCase()}. The places were not alike.`, wrong: shuffle(rng, rows).slice(0, 2).map(([c, why]) => [c, 'That', why]) });
@@ -104370,11 +104381,13 @@ function qua3Who(rng) {
     const place = rng() < 0.5;
     const kinds = Object.keys(QUA3_KINDS);
     const [a, b] = pick(rng, want === 'both' ? (place ? QUA3_PLACED : QUA3_WRONG) : place ? QUA3_PAIRS.filter(([x, y]) => qua3At(x) !== qua3At(y)) : QUA3_PAIRS.filter(([x, y]) => QUA3_KIND[x] && QUA3_KIND[y] && !qua3Clash(QUA3_KIND[x], QUA3_KIND[y])));
-    const x = rng() < 0.5 ? a : b;
+    const first = rng() < 0.5;
+    const swap = !place && want === 'only' && qua3Looks(first ? b : a, QUA3_KIND[first ? a : b]);
+    const x = first !== swap ? a : b;
     const o = x === a ? b : a;
     const X = quaName(x);
     const O = quaName(o);
-    const thing = place ? (want === 'none' ? pick(rng, Object.keys(QUA_PLACES).filter((p) => p !== qua3At(a) && p !== qua3At(b))) : qua3At(x)) : want === 'none' ? pick(rng, kinds.filter((q) => !qua3Clash(q, QUA3_KIND[a]) && !qua3Clash(q, QUA3_KIND[b]))) : QUA3_KIND[x];
+    const thing = place ? (want === 'none' ? pick(rng, Object.keys(QUA_PLACES).filter((p) => p !== qua3At(a) && p !== qua3At(b))) : qua3At(x)) : want === 'none' ? pick(rng, kinds.filter((q) => !qua3Clash(q, QUA3_KIND[a]) && !qua3Clash(q, QUA3_KIND[b]) && !qua3Looks(a, q) && !qua3Looks(b, q))) : QUA3_KIND[x];
     const did = place ? `was ${qua3In(thing)}` : QUA3_KINDS[thing][2];
     const answer = { both: 'Both of them', only: `Only ${X}`, none: 'Nobody' }[want];
     const aux = place ? 'was' : 'did';
@@ -104995,7 +105008,7 @@ function qrs4CastAsk(rng) {
     const [what, show, good, short] = QRS4_TELLS[i];
     return qrs4Ask(rng, { prompt: `Which question can ${what} answer?`, show, answer: qs[i], key: `qrs4 asks ${w} ${i}`, explain: `${qs[i]} ${good}`, wrong: [0, 1, 2].filter((j) => j !== i).map((j) => [qs[j], 'This question', `asks about ${QRS4_ABOUT[j]}, and ${short} is not for that.`]) });
 }
-const QRS4_THUNDER = { house: ['house', true, 'its walls and roof keep us safe'], school: ['school', true, 'its walls and roof keep us safe'], car: ['car', true, 'its hard metal roof and shut windows keep us safe'], bus: ['bus', true, 'its hard metal roof and shut windows keep us safe'], tree: ['tree', false, 'lightning can hit a tall tree'], pool: ['pool', false, 'lightning can hit water'], field: ['open field', false, 'nothing keeps lightning away in an open field'], slide: ['slide', false, 'nothing keeps lightning away on a slide'] };
+const QRS4_THUNDER = { house: ['house', true, 'its walls and roof keep us safe'], school: ['school', true, 'its walls and roof keep us safe'], car: ['car', true, 'its metal roof and shut windows keep us safe'], bus: ['bus', true, 'its metal roof and shut windows keep us safe'], tree: ['tree', false, 'lightning can hit a tall tree'], pool: ['pool', false, 'lightning can hit water'], field: ['open field', false, 'nothing keeps lightning away in an open field'], slide: ['slide', false, 'nothing keeps lightning away on a slide'] };
 function qrs4CastSafe(rng) {
     const good = rng() < 0.5;
     const k = pick(rng, Object.keys(QRS4_THUNDER).filter((x) => QRS4_THUNDER[x][1] === good));
@@ -106188,7 +106201,7 @@ const QVW3_SAME = [['Paper', 'Strips of paper', 'An envelope'], ['Crayons', 'A m
 const qvw3Not = (J) => [...new Set(QVW3_J.flatMap((x) => QVW3_JOBS[x].need))].filter((w) => !J.need.includes(w) && !QVW3_SAME.some((g) => g.includes(w) && g.some((y) => J.need.includes(y))));
 const QVW3_READER = [
     ['Draw on the card.', [['Where do I draw?', 'Draw on the front of the card.', 'where'], ['What do I draw?', 'Draw a big yellow sun on the card.', 'what to draw'], ['What do I draw with?', 'Draw on the card with a crayon.', 'what to use']]], ['Let the rock dry.', [['How long do I wait?', 'Let the rock dry until lunch.', 'how long'], ['Where do I put it?', 'Let the rock dry in the sun.', 'where'], ['Which side goes up?', 'Let the rock dry with its flat side up.', 'which side goes up']]],
-    ['Pour in the rice.', [['How much rice?', 'Pour in two spoons of rice.', 'how much'], ['What do I pour it into?', 'Pour the rice into the jar.', 'where it goes'], ['How fast do I pour?', 'Pour in the rice very slowly.', 'how fast']]], ['Feed the cat.', [['How much food?', 'Feed the cat one cup of food.', 'how much'], ['When does the cat eat?', 'Feed the cat in the morning.', 'when'], ['What does the food go in?', 'Feed the cat from the blue bowl.', 'what to use']]],
+    ['Pour in the rice.', [['How much rice?', 'Pour in two spoons of rice.', 'how much'], ['What do I pour it into?', 'Pour the rice into the jar.', 'where it goes'], ['How fast do I pour?', 'Pour in the rice very slowly.', 'how fast']]], ['Feed the cat.', [['How much food?', 'Feed the cat one scoop of food.', 'how much'], ['When does the cat eat?', 'Feed the cat in the morning.', 'when'], ['What does the food go in?', 'Feed the cat from the blue bowl.', 'what to use']]],
     ['Put on some tape.', [['How many pieces?', 'Put on three pieces of tape.', 'how many'], ['Where does it go?', 'Put tape where the two ends meet.', 'where'], ['What kind of tape?', 'Put on some wide, clear tape.', 'what kind']]], ['Hold up the kite.', [['How high?', 'Hold up the kite over your head.', 'how high'], ['For how long?', 'Hold up the kite until the wind pulls it.', 'how long'], ['Which way do I face?', 'Hold up the kite with your back to the wind.', 'which way']]],
 ];
 const QVW3_LINES = [
@@ -121509,7 +121522,7 @@ const WONDER = [
         options: ['Yes', 'No', 'Not sure'],
         simple: [
             { voice: 'A scientist says', says: 'I wanted a toy rocket. Dad said, not this week. So we counted every kind of apple in the store. Nine kinds!' },
-            { voice: 'An artist says', says: 'I could not have the paint set. At home I mixed my old paints until I found its pink. I made that pink myself.' },
+            { voice: 'An artist says', says: 'I could not have the paint set. At home I mixed my old paints. I made a pink the store did not have!' },
             { voice: 'A grandparent of faith says', says: 'A doll sat in my father\'s store, and she was not for me. I visited her each morning. I loved her without owning her.' },
             { voice: 'A skeptic says', says: 'I was mad about the toy truck. Or was I mad that Dad picked everything? He let me pick our bread. That helped.' },
         ],
@@ -121528,16 +121541,16 @@ const WONDER = [
         courseIds: ['civics-k'],
         answerMode: 'pick',
         prompt: 'You sleep at Mom\'s house some nights, and at Dad\'s house on other nights. Can both houses feel like home?',
-        options: ['Yes', 'Not yet', 'Not sure'],
+        options: ['Yes', 'No', 'Not sure'],
         simple: [
             { voice: 'A scientist says', says: 'Some nights I slept at my aunt\'s house. I listed what both houses had. A bed, a toothbrush, and someone glad to see me.' },
-            { voice: 'An artist says', says: 'My friend had a blue room and a yellow room. Blue felt like home first. Yellow was catching up, shell by shell.' },
+            { voice: 'An artist says', says: 'My friend had a blue room and a yellow room. Blue felt like home. Yellow felt like visiting. She told me both.' },
             { voice: 'A grandparent of faith says', says: 'I slept many nights at Grandmother\'s house. In both houses, somebody heard my prayers and called me by name. I was known in both.' },
             { voice: 'A skeptic says', says: 'After school I stayed at Grandpa\'s, and I slept at home. Which house would miss me if I did not come? Both would.' },
         ],
         perspectives: [
             { voice: 'A scientist', says: 'Some weeks I slept at my aunt\'s house for three nights in a row. I had a toothbrush there, and a drawer, and a pillow that smelled different from mine. I wondered which house was really my home. So I made a list in my head of what each one had. Both had a bed for me and a place for my shoes. Both had a grown-up who was glad when I walked in. Only one of them had my dad\'s tomato plants. I decided that home was not one thing on my list. It was most of the list, and I had found most of it in two places.' },
-            { voice: 'An artist', says: 'A friend of mine slept at her mom\'s house on some nights and at her dad\'s house on others. I asked her to draw them for me, because I wanted to see. She drew a blue room with a window by the bed. Then she turned the paper over and drew a yellow room with a shelf of shells. She put her stuffed rabbit in both pictures, since he went wherever she went. I asked her whether both rooms felt like home. The blue one did, she said. The yellow one was newer, and it was catching up, one shell at a time. To my eyes, her yellow shelf had plenty of room left for shells.' },
+            { voice: 'An artist', says: 'A friend of mine slept at her mom\'s house on some nights and at her dad\'s house on others. I asked her to draw them for me, because I wanted to see. She drew a blue room with a window by the bed. Then she turned the paper over and drew a yellow room with a shelf of shells. She put her stuffed rabbit in both pictures, since he went wherever she went. I asked her whether both rooms felt like home. The blue one did, she said. The yellow one felt like visiting. She said that as plainly as she had told me the colors, and I did not try to paint it any other way. To me, both of her pictures were true.' },
             { voice: 'A grandparent of faith', says: 'I lived in my mother and father\'s house, and I spent a great many nights at my grandmother\'s. The beds were not alike at all. At home I shared a room with my sister, and at my grandmother\'s I slept under a quilt that was older than she was. One night I asked her which house I belonged to. She said that I belonged to the people, and that the people happened to have two roofs. In both houses somebody heard my prayers before I slept. In both, somebody called me to breakfast by my name. I believe home is where you are known, and I was known under both of those roofs.' },
             { voice: 'A skeptic', says: 'After school I stayed at my grandpa\'s house, and at night I slept at my own. My big brother said that only one place can be home, the one where your bed is. I was not sure that he was right, so I looked for a better test. I asked myself where I had a spot at the table. I had one in both houses. I asked where somebody would notice if I did not come. That was both houses again. My brother\'s bed test and my noticing test did not agree, and I had to pick one. I picked my own test. I still think a home is a place that would miss you.' },
         ],
@@ -121561,7 +121574,7 @@ const WONDER = [
             { voice: 'A scientist', says: 'Our class had a small brown hamster, and one Monday morning it had died. Our teacher told us plainly, and I felt sad all the way down in my stomach. At lunch a boy told a joke about a cow, and I laughed before I could stop myself. I felt strange about that. I wondered whether my sad had been real, if a joke could move it. So I paid attention for the rest of the day. The sad came back at reading time, and again when I saw the empty cage. The laugh had not taken anything away. I had room for the two feelings, and they took turns.' },
             { voice: 'An artist', says: 'My friend had a little green bird, and one day it died. I went to her house to sit with her, and we were both sad. We did not talk very much. Then her dog sneezed so hard that it sat down, and the two of us laughed out loud. I looked at her face, because I notice faces. Her eyes were still wet, and her mouth was smiling. It looked like a sunny day with rain in it. I did not think her laugh meant that she had stopped missing her bird. To me, it looked as if the laugh had come to keep her company for a minute.' },
             { voice: 'A grandparent of faith', says: 'Our family cat grew very old, and one spring she died. I had fed her every morning before school, and I cried when my mother told me. That same evening my sister did her silly walk across the kitchen, and I laughed. Right away I felt bad, as if I had forgotten our cat already. My mother saw my face. She told me that a laugh on a sad day is a gift, and that it is all right to take a gift. That night I thanked God for our cat, and for my sister\'s silly walk as well. I did not understand dying, and I do not claim to now. I only knew that I was allowed to laugh.' },
-            { voice: 'A skeptic', says: 'I had one fish in a bowl on my dresser, and one morning it had died. My dad helped me bury it under the bush by our back steps, and I was sad. That afternoon my friend told me a joke, and I laughed. After that I got worried. I had a rule in my head that said sad people do not laugh. So either I was not really sad, or my rule was wrong. I thought about my fish, and the sad was right there, the same size as before. The rule was the thing that was wrong. I threw the rule out, and I kept the laugh and the sad.' },
+            { voice: 'A skeptic', says: 'I had one fish in a little tank on my dresser, and one morning it had died. My dad helped me bury it under the bush by our back steps, and I was sad. That afternoon my friend told me a joke, and I laughed. After that I got worried. I had a rule in my head that said sad people do not laugh. So either I was not really sad, or my rule was wrong. I thought about my fish, and the sad was right there, the same size as before. The rule was the thing that was wrong. I threw the rule out, and I kept the laugh and the sad.' },
         ],
         closing: 'Who makes you laugh, even on a hard day?',
     },
@@ -121648,7 +121661,7 @@ const WONDER = [
         perspectives: [
             { voice: 'A scientist', says: 'I set out four cups for my birthday, and only two of my friends could come. The other two had colds. I looked at the two empty cups, and I felt my party shrink. My dad said that we could count what we had, since I liked counting. There were three children, one cake and a whole afternoon. With five of us, each piece of cake would have been small. With three of us, each piece was huge. We also had more turns at every game, and I counted those too. Some things at a party get bigger when the party gets smaller. I missed my two friends, and I saved each of them a party hat.' },
             { voice: 'An artist', says: 'I had made a party table with four cups, four napkins and four paper flowers. Then the rain came, and only two friends did. The table looked as if it had holes in it. My mom asked what the two empty places could be instead. So we changed them both. One cup became a vase for the paper flowers. The other cup held brushes, and we painted the napkins while we ate. The table did not look like the party I had planned. It looked like a different party, a smaller and messier one. I felt a little sad about my plan. I liked the real party anyway, and I kept a painted napkin.' },
-            { voice: 'A grandparent of faith', says: 'My father kept a hardware store, and on some rainy days hardly anybody came in. One such day he had only two customers. I thought that he would be sad about it, and he was not. He found the first one a hinge, and he asked after her mother. He showed the second one three kinds of rope, and he took his time. I asked him why he worked so hard for only two. He said that the two who came should not pay for the ones who stayed home. I remembered that at my tea party, when half my friends could not come. I believe the people in front of me are the ones I am given, and I poured their tea.' },
+            { voice: 'A grandparent of faith', says: 'My father kept a hardware store, and on some rainy days hardly anybody came in. One such day he had only two customers. I thought that he would be sad about it, and he was not. He found the first one a hinge, and he asked after her mother. He showed the second one three kinds of rope, and he took his time. I asked him why he worked so hard for only two. He said that the two who came should not get less because the others stayed home. I remembered that at my tea party, when half my friends could not come. I believe the people in front of me are the ones I am given, and I poured their tea.' },
             { voice: 'A skeptic', says: 'I had asked four friends to come and play, and I had set out four cups to prove it. Only two of them came. I sat on the step and wondered whether it still counted as a party, or whether it was only two friends in my yard. My mom asked me what makes a party a party. I had never thought about that. I guessed that it was the number of people. Then I tried other guesses. Was it the cake, or the games, or the laughing? We had all three of those. The only thing missing was my number. I decided that the number had been my idea, and the party did not know about it.' },
         ],
         closing: 'If you had a party for two, what would you do?',
@@ -121669,8 +121682,8 @@ const WONDER = [
         ],
         perspectives: [
             { voice: 'A scientist', says: 'I made a clay bowl at school, and it cracked on the way home. My dad and I glued it back together at the kitchen table, and a thin line showed where the break had been. I did not know whether it was still a good bowl. I thought that a bowl is good if it does a bowl\'s job. So I tested my bowl. I put in twelve crayons, and it held them. I carried it across the room, and it stayed in one piece. Technically, it could not hold soup anymore, since glue is not for food. It was a good crayon bowl with a line on it. The line showed me where to be gentle.' },
-            { voice: 'An artist', says: 'My clay bowl broke into two pieces, and my mom helped me glue it. When the glue dried, there was a line across the blue, and I was sad about it. I had loved how smooth that bowl was. For a while I kept the line turned to the wall. Then one night I reached up to my shelf in the dark, and my hand found a bowl. I ran my thumb around it, and my thumb bumped over the line. I knew at once whose bowl it was. A smooth bowl could have been anybody\'s. I still missed the way mine used to look. To my thumb, though, it had never been so easy to find.' },
-            { voice: 'A grandparent of faith', says: 'My grandmother had a blue plate with a mended crack across it. It was older than my mother, and it had been dropped once, long before I was born. She used it every Sunday for the bread. I asked her why she did not buy a new plate, one with no line. She ran her thumb along the crack. She said that somebody had cared enough about this plate to sit down and mend it, and that she could see that care every time she set the table. A new plate would have nothing to tell. I think mended things have been loved twice, once when they were made and once when they were saved. I always asked to carry that plate.' },
+            { voice: 'An artist', says: 'My clay bowl broke into two pieces, and my mom helped me glue it. When the glue dried, there was a line across the blue, and I was sad about it. I had loved how smooth that bowl was. For a while I kept the line turned to the wall. Then one night I reached up to the kitchen shelf in the dark, and my hand found a bowl. I ran my thumb around it, and my thumb bumped over the line. I knew at once whose bowl it was. A smooth bowl could have been anybody\'s. I still missed the way mine used to look. To my thumb, though, it had never been so easy to find.' },
+            { voice: 'A grandparent of faith', says: 'My grandmother had a blue plate with a mended crack across it. It was older than my mother, and it had been dropped once, long before I was born. She used it every Sunday for the bread. I asked her why she did not buy a new plate, one with no line. She turned the plate until the crack caught the light. She said that somebody had cared enough about this plate to sit down and mend it, and that she could see that care every time she set the table. A new plate would have nothing to tell. I think mended things have been loved twice, once when they were made and once when they were saved. I always asked to carry that plate.' },
             { voice: 'A skeptic', says: 'My clay bowl had a line across it where I had glued it, and I could not tell whether it was still good. My grandpa thought of a way to find out. He took a bowl down from his own shelf, a white one with no line, and he set it beside mine. He asked me whether I would like to trade. I looked at the white bowl for a long time. It was rounder than mine, and it could hold milk. Then I pictured my bowl staying behind on his shelf, and I said no. I cannot say that my bowl was good for everybody. It was good to me, and I had not known that until somebody offered me a better one.' },
         ],
         closing: 'Is there something at your house that was broken and fixed?',
@@ -121778,7 +121791,7 @@ const WONDER = [
             { voice: 'A skeptic says', says: 'I wanted a song with only the best part. My brother played that part ten times. By the tenth, I asked him to stop!' },
         ],
         perspectives: [
-            { voice: 'A scientist', says: 'My dad had a song that he hummed while he watered his tomato plants. I wanted to know what would happen if it stayed high the whole time. So I hummed it for him all on one high note, and I asked him to guess what it was. He guessed two songs, and both were wrong. Then I hummed it again with its low part and its climb, and he knew it before I was halfway through. Technically, I had hummed the same number of notes both times. The ups and downs were what made it his song and no other. We tried to make up a song that stayed high, too. It was pretty, and by supper neither of us could remember it.' },
+            { voice: 'A scientist', says: 'My dad had a song that he hummed while he watered his tomato plants. I wanted to know what would happen if it stayed high the whole time. So I hummed it for him all on one high note, and I asked him to guess what it was. He guessed two songs, and both were wrong. Then I hummed it again with its low part and its climb, and he knew it before I was halfway through. Technically, the beat had been the same both times. The ups and downs were what made it his song and no other. We tried to make up a song that stayed high, too. It was pretty, and by supper neither of us could remember it.' },
             { voice: 'An artist', says: 'One day I painted a bird so small that she fit on my fingernail, and I wanted a song for her. My first song went down low in the middle, and it did not suit her. The low part sounded like a cow. So I made up a song that stayed high from the start to the end, like a row of bright dots. I sang it while my mom washed the brushes, and she said that it tickled her ears. I liked other songs that dipped and climbed, big ones with room for a cow. To my eyes, though, this bird never came down out of the sun. I painted a second bird to keep her company, and I sang it again.' },
             { voice: 'A grandparent of faith', says: 'My sister sang in church, and her voice could climb where mine could not. When a song went high, I closed my mouth and listened to her, and I felt a little left out. But there was one song that went down low in the middle, and it stayed there for a while. My grandmother leaned over and told me that the low part was for the rest of us. So I hummed it with her, and I could feel it in my chest. All along our bench, people were humming. Then the song rose, and my sister went up by herself. I believe there is good company in the low places. I would have missed them in a song with none.' },
             { voice: 'A skeptic', says: 'There was a song on the radio with one high part that I liked better than all the rest. I told my big brother that the whole song should be that part. He said fine, and he played me just that piece, ten times in a row. The first time was great. By the fourth time I was looking out the window. By the tenth I asked him to stop. I had been sure that more of the best part would be better, and I had been wrong. So we played the song the right way, from its slow beginning. The high part was good again. It seems the best part needed the other parts.' },
@@ -121824,7 +121837,7 @@ const WONDER = [
         perspectives: [
             { voice: 'A scientist', says: 'I kept a list one day, because I had a new notebook and nothing to put in it. By supper I had written five good things. A ladybug had landed on my sleeve, and there had been pancakes. Then I lost my red mitten on the way home, and I wrote that down as well. The bad thing felt big enough to scratch out the whole page. So I counted the good lines again, and there were still five. The ladybug had still landed on me. Nothing on my list had been erased. I had been doing take away in my head, five take away one. The page said that it was six things, and that all six had happened.' },
             { voice: 'An artist', says: 'I had six flowers in a pot on our step, and one morning one of them had drooped. Its head hung down, and its petals had gone brown at the edges. I sat and looked at that one flower for a long time, and I felt sad about it. Then my mom came out and asked which flower I liked best today. I had to look up to answer her. The other five were wide open, orange and pink, with a bee walking around inside one. They had been there the whole time, a hand away from the droopy one. My eyes had gone to the sad thing and stayed there. I had to move them myself.' },
-            { voice: 'A grandparent of faith', says: 'My grandmother ended every day the same way. She sat on the edge of her bed and gave thanks for the good things, one by one, out loud. She named the bread that rose and the letter that came and the neighbor who waved. If something hard had happened, she spoke of that too, and she asked for help with it. I listened from under the old quilt. I asked her whether the hard thing spoiled the others. She said that her thanks were already given, and that nobody could take them back. I believe a good thing that has happened stays happened. On my worst days as a girl, I counted the way she did.' },
+            { voice: 'A grandparent of faith', says: 'My grandmother ended every day the same way. She sat on the edge of my bed and gave thanks for the good things, one by one, out loud. She named the bread that rose and the letter that came and the neighbor who waved. If something hard had happened, she spoke of that too, and she asked for help with it. I listened from under the old quilt. I asked her whether the hard thing spoiled the others. She said that her thanks were already given, and that nobody could take them back. I believe a good thing that has happened stays happened. On my worst days as a girl, I counted the way she did.' },
             { voice: 'A skeptic', says: 'One day I got a new ball, found a nickel, ate two pancakes, won a race and saw a hawk. Then I stubbed my toe on the porch step, and at bedtime the toe was all that I talked about. My dad asked why one bad thing got more talk than five good ones. I said that it was bigger. He asked how I had measured it, and I had not measured anything. A hurt toe is loud, and a nickel is quiet, and I had mixed up loud with big. I am still not sure how to weigh a hawk against a toe. I only know that I had been letting the loudest thing do all the counting.' },
         ],
         closing: 'What is one good thing from today that nothing can take away?',
@@ -121906,7 +121919,7 @@ const WONDER = [
         simple: [
             { voice: 'A scientist says', says: 'My friend said asking again is like knocking on a door. He hoped someone nice would open it. So I said it again.' },
             { voice: 'An artist says', says: 'My friend asked, say it again? Her face looked brave and a little worried. I said it again, smiling. Her shoulders came down.' },
-            { voice: 'A grandparent of faith says', says: 'Grandfather often asked us to say it again. He said the words never mind shut him out. So I told him everything.' },
+            { voice: 'A grandparent of faith says', says: 'Grandfather often asked us to say it again. When we said never mind, he felt shut out. So I told him everything.' },
             { voice: 'A skeptic says', says: 'I guessed my friend felt bad about asking again. So I asked him. He said no. He only wanted the end of my joke!' },
         ],
         perspectives: [
@@ -122022,7 +122035,7 @@ const WONDER = [
         perspectives: [
             { voice: 'A scientist', says: 'I broke my friend\'s best pencil by leaning on it, and I wrote him a card that said sorry. He read it, and he was still mad at me. I thought that my card had failed. So I thought about what a card can do. It can carry my words from me to him, and mine had done that. It cannot reach inside him and turn his mad off. Those are two different jobs, and only the first one was mine. His feeling was his own, and it had its own clock. He was mad for two more days. On the third day he sat by me at lunch, and I cannot say whether it was the card or the days.' },
             { voice: 'An artist', says: 'I had said something unkind about my friend\'s drawing, and I made her a card. I wrote sorry in my best letters and drew a sun in the corner. She took it without smiling. She was still mad, and I felt sad about that. But I notice things, and I noticed what she did with the card. She did not crumple it, and she did not leave it on the table. She slid it into the front pocket of her bag, flat, so that it would not bend. Her face said, not yet. Her hands said something a little different. I decided to believe her hands and to wait for her face.' },
-            { voice: 'A grandparent of faith', says: 'I tore my sister\'s hair ribbon in a quarrel, and I wrote her a note to say sorry. I left it on her pillow, on her side of our bed. At supper she would not look at me. I told my grandmother that saying sorry had not worked. She asked what I had wanted it to do. I had wanted my sister to stop being mad at once. My grandmother said that sorry is something I give, and that forgiving is something my sister gives, and that I could only do the one. At prayers that night I said sorry again, to God this time. I left the note where it was, and I mended the ribbon as well as I could.' },
+            { voice: 'A grandparent of faith', says: 'I tore my sister\'s hair ribbon in a quarrel, and I wrote her a note to say sorry. I left it on her pillow. At supper she would not look at me. I told my grandmother that saying sorry had not worked. She asked what I had wanted it to do. I had wanted my sister to stop being mad at once. My grandmother said that sorry is something I give, and that forgiving is something my sister gives, and that I could only do the one. At prayers that night I said sorry again, to God this time. I left the note where it was, and I mended the ribbon as well as I could.' },
             { voice: 'A skeptic', says: 'I knocked over my friend\'s block castle on purpose, and I was sorry afterward. I wrote sorry on a card, and I gave it to him. He was still mad at me. My big brother said that the card had not worked, so I should not have bothered. I was not sure about that. It depended on what the card was for. If it was a trick to make him stop being mad, then it had failed. But I had not written it as a trick. I had written it because it was true. A true thing does not stop being true when somebody is still mad. I helped him build the castle again, and he let me.' },
         ],
         closing: 'What can you do while you wait for a friend to feel ready?',
@@ -122556,13 +122569,14 @@ function nextWonder(events, courseId, review, preReader = false) {
             if (w)
                 themeLast[w.theme || 'world'] = e.at;
         }
+    const close = new Map(fresh.map((w) => [w, wonderCloseness(w, courseId)]));
     const comfort = (w) => { if (!roughPatch)
         return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' ? 1 : 2; };
     fresh.sort((a, b) => comfort(a) - comfort(b)
         || (times[a.id] || 0) - (times[b.id] || 0)
         || String(themeLast[a.theme || 'world'] || '').localeCompare(String(themeLast[b.theme || 'world'] || ''))
         || String(lastAt[a.id] || '').localeCompare(String(lastAt[b.id] || ''))
-        || wonderCloseness(a, courseId) - wonderCloseness(b, courseId));
+        || close.get(a) - close.get(b));
     return fresh[0];
 }
 function wonderFor(courseId, seed, review) {
@@ -154966,7 +154980,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-30 01:01 PM CST';
+const BUILD_STAMP = '2026-12-30 04:19 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -155565,11 +155579,11 @@ function IconPic({ name, size = 90, tile = false, grow = null }) {
             react_1.default.createElement("circle", { cx: "44", cy: "40", r: "6", fill: red }),
             react_1.default.createElement("circle", { cx: "58", cy: "52", r: "5.5", fill: red }),
             react_1.default.createElement("circle", { cx: "48", cy: "66", r: "5", fill: red })),
-        picnic: react_1.default.createElement("g", null,
+        picnic: react_1.default.createElement("g", null, base === 'picnic' && react_1.default.createElement(react_1.default.Fragment, null,
             react_1.default.createElement("g", { transform: "translate(2 38)" }, picnicCloth(96, 46, 'picnic')),
             [[18, 0], [50, 2], [82, 1]].map(([x, who], i) => react_1.default.createElement("g", { key: x },
                 react_1.default.createElement("g", { transform: `translate(${x - 15.5} 23) scale(0.31)` }, picnicKid(who)),
-                react_1.default.createElement("g", { transform: `translate(${x} 56) scale(0.5)` }, picnicCup(PICNIC_CUPS[i]))))),
+                react_1.default.createElement("g", { transform: `translate(${x} 56) scale(0.5)` }, picnicCup(PICNIC_CUPS[i])))))),
         door: react_1.default.createElement("g", null,
             react_1.default.createElement("rect", { x: "31", y: "10", width: "38", height: "80", rx: "2", fill: dk ? '#BC8650' : '#A9743F', stroke: "#6E4A26", strokeWidth: "3" }),
             react_1.default.createElement("rect", { x: "37", y: "18", width: "26", height: "28", rx: "1", fill: "none", stroke: "#6E4A26", strokeWidth: "2", opacity: "0.55" }),
@@ -191965,14 +191979,22 @@ function canSpeak() {
     return typeof window !== 'undefined' && !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function';
 }
 let tapAudio = null;
+function wakeTapAudio() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx)
+        return false;
+    tapAudio = tapAudio || new Ctx();
+    if (tapAudio.state !== 'running') {
+        const p = tapAudio.resume();
+        if (p && p.catch)
+            p.catch(() => { });
+    }
+    return true;
+}
 function playTap() {
     try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx)
+        if (!wakeTapAudio())
             return;
-        tapAudio = tapAudio || new Ctx();
-        if (tapAudio.state === 'suspended')
-            tapAudio.resume();
         const now = tapAudio.currentTime;
         const o = tapAudio.createOscillator();
         const g = tapAudio.createGain();
@@ -192028,6 +192050,10 @@ function soundUrl(sound, slow, once = false) {
 }
 function soundGuardMs(sound, slow, once = false) { const ms = soundMs[`${sound}${slow ? '-slow' : ''}${once ? '-once' : ''}`]; return ms > 0 ? Math.min(SOUND_LONGEST_MS, ms + 400) : SOUND_LONGEST_MS; }
 function unlockSounds() {
+    try {
+        wakeTapAudio();
+    }
+    catch (e) { }
     const a = soundPlayer();
     if (!a || a.__eduUnlocked || soundPlaying)
         return;
@@ -193046,7 +193072,7 @@ const KID_ANIMATION = () => `
    px on a phone), so the page's wobble swung a Step on the Circles chip about 30 px, out of its cell (pass MK, the second read). */
 @keyframes edu-wobble-chip { 0%, 100% { transform: translateX(0) rotate(0deg); } 20% { transform: translateX(-1.6px) rotate(-8deg); } 40% { transform: translateX(1.6px) rotate(8deg); } 60% { transform: translateX(-1px) rotate(-4deg); } 80% { transform: translateX(1px) rotate(4deg); } }
 .edu-wobble-chip { animation: edu-wobble-chip 0.55s ease-in-out; }
-/* The Rhyme Train (pass QZ): a full train waits while its words are said, then rolls off the way its engine faces. */
+/* All Aboard (pass QZ): a full train waits while its words are said, then rolls off the way its engine faces. */
 .edu-gc-leave { animation: edu-gc-leave 2.2s ease-in 0.5s both; }
 @keyframes edu-gc-leave { from { transform: translateX(0); } to { transform: translateX(-115%); } }
 /* An SVG piece that takes taps keeps the browser's focus ring for the keyboard only (pass MM, Find the Letter in the real page):
@@ -197728,11 +197754,12 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
             s.live = keep;
             setItems(keep.map((it) => ({ ...it })));
             setScore(s.score);
-            if (!s.queue.length && !s.live.length) {
+            if (!s.queue.length && !s.live.length && s.t >= s.tipUntil) {
                 setDone({ caught: s.caught, of: half, score: s.score, run: s.bestRun });
-                const best = game.young ? s.bestRun : s.score;
-                if (onScore && best > 0)
-                    onScore(best, 'high');
+                if (onScore && s.score > 0)
+                    onScore(s.score, 'high', game.young ? { run: s.bestRun } : null);
+                if (game.young)
+                    speak(s.caught ? `You caught ${s.caught}${s.bestRun > 1 ? `, and ${s.bestRun} were in a row` : ''}!` : 'All done! Tap the round arrow to go again.');
                 return;
             }
             raf = requestAnimationFrame(tick);
@@ -197757,11 +197784,12 @@ function CatchGame({ game, round, onScore = null, demo = false }) {
                 " of ",
                 done.of,
                 " caught"),
-            react_1.default.createElement("p", { style: { margin: 0, color: paperMuted() } }, "Tap the round arrow to go again.")));
+            react_1.default.createElement("p", { style: { margin: 0, color: paperMuted() } }, "Tap the round arrow to go again."),
+            react_1.default.createElement(Done, { show: !!game.young && done.caught > 0 })));
     return (react_1.default.createElement("div", { ref: boxRef, className: "edu-game-box", style: { ...GAME_BOX }, onPointerMove: move, onPointerDown: (e) => { grabPointer(boxRef.current, e); move(e); } },
         react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: "100%", height: "100%", style: { display: 'block' } },
-            react_1.default.createElement("text", { x: "4", y: "7", fontSize: "4", fontWeight: "700", fontFamily: FONT, fill: B.muted }, score),
-            react_1.default.createElement("text", { x: "96", y: "7", fontSize: "3.4", fontFamily: FONT, fill: B.muted, textAnchor: "end" }, deck.a.label),
+            react_1.default.createElement("text", { x: "4", y: "7", fontSize: "4", fontWeight: "700", fontFamily: FONT, fill: paperMuted() }, score),
+            react_1.default.createElement("text", { x: "96", y: "7", fontSize: "4", fontFamily: FONT, fill: paperMuted(), textAnchor: "end" }, deck.a.label),
             items.map((it) => react_1.default.createElement("g", { key: it.id, "data-demo-follow": demo && it.yes ? '' : undefined },
                 react_1.default.createElement(SvgChip, { text: it.text, x: it.x, y: it.y }))),
             tip && react_1.default.createElement("g", { "data-catch-out": "" },
@@ -201479,6 +201507,7 @@ const PICNIC_SEATS = {
 };
 const gameDots = (count, at, done, label) => (react_1.default.createElement("div", { role: "img", "aria-label": `${label} ${Math.min(at + 1, count)} of ${count}`, style: { display: 'flex', justifyContent: 'center', gap: 8, marginTop: 8 } }, Array.from({ length: count }, (_, b) => react_1.default.createElement("span", { key: b, style: { width: 12, height: 12, borderRadius: 6, boxSizing: 'border-box', background: b < at || done ? B.green : b === at ? B.gold : 'transparent', border: `2px solid ${b === at && !done ? B.gold : B.green}` } }))));
 const GB_SCENE = { display: 'block', width: 'min(100%, max(236px, calc(100vh - 230px)))', margin: '0 auto', touchAction: 'none' };
+const GB_BOX = { aspectRatio: 'auto', width: 'min(520px, 100%, max(400px, calc(100vh - 120px)))' };
 const scenePoint = (el, e) => { const r = el.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.width) * 100]; };
 const pressKeys = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') {
     e.preventDefault();
@@ -201507,7 +201536,7 @@ function SetGame({ round, onScore = null, demo = false }) {
     const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
     const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
     (0, react_1.useEffect)(() => { setK(0); setDone(false); setFirstTime(0); }, [round]);
-    (0, react_1.useEffect)(() => { clear(); setGiven([]); setPoured(false); setDrag(null); setBack(null); setEmpty(false); setWords(''); setClean(true); speak(setSay('start', q)); return clear; }, [q]);
+    (0, react_1.useEffect)(() => { clear(); setGiven([]); setPoured(false); setDrag(null); setBack(null); setEmpty(false); setWords(''); setClean(true); setReady(false); speak(setSay('start', q)); return clear; }, [q]);
     (0, react_1.useEffect)(() => { if (done && onScore && firstTime > 0)
         onScore(firstTime, 'high'); }, [done]);
     (0, react_1.useEffect)(() => { if (!poured || done)
@@ -201542,7 +201571,7 @@ function SetGame({ round, onScore = null, demo = false }) {
         setClean(false);
         if (r.sign === 'extra') {
             const [x, y] = seats.at[what];
-            say(setSay('extra', q));
+            say(setSay('extra', q, given.length));
             setBack({ x, y: y + 6, seat: what });
             later(() => setBack((b) => (b ? { ...b, x: 32, y: 80 } : b)), 260);
             later(() => setBack(null), 960);
@@ -201574,15 +201603,17 @@ function SetGame({ round, onScore = null, demo = false }) {
             move(near[0]);
     };
     const giveTo = (i) => { setReady(false); move(i); };
+    const again = () => speak(setSay('again', q, sitting));
+    useAskAgain(again, `${k}|${given.length}|${words}|${drag ? 1 : 0}`, demo || poured || done);
     const inBasket = Math.max(0, q.cups - given.length - (drag || back ? 1 : 0));
     const cupK = seats.s / 62;
     const nextSeat = Array.from({ length: sitting }, (_, i) => i).find((i) => !given.includes(i));
     const demoCup = demo && !poured && nextSeat !== undefined;
     const demoJug = demo && !poured && nextSeat === undefined;
     const cupAt = (i) => { const [x, y] = seats.at[i]; return poured ? [x, y + seats.s * 0.27] : [x + seats.s * 0.02, y + seats.s * 0.42]; };
-    const heading = done ? `Four blankets set, ${firstTime} right the first time. Tap the round arrow for more.` : words || setSay('start', q);
-    return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, aspectRatio: 'auto', padding: 12 }, "data-set-friends": done ? '' : String(sitting), "data-set-given": given.length, "data-right-hold": poured && !done ? '' : undefined },
-        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: ['start', 'late', 'extra', 'poured'].map((s) => setSay(s, q, 4)).concat(setSay('early', q, 2)), sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !poured && !done && react_1.default.createElement(ReplaySpeaker, { text: setSay('start', q), label: "Hear it again" }) },
+    const heading = done ? `Four blankets set${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : words || setSay('start', q);
+    return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, "data-set-friends": done ? '' : String(sitting), "data-set-given": given.length, "data-right-hold": poured && !done ? '' : undefined },
+        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: ['start', 'late', 'extra', 'poured'].map((s) => setSay(s, q, 4)).concat(setSay('early', q, 2), setSay('extra', q, 0)), sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !poured && !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
             react_1.default.createElement("p", { "data-demo-look": "", "data-set-words": "", style: { margin: 0, fontSize: 18, fontWeight: 700, color: poured && !done ? B.green : B.ink, textAlign: 'center' } }, heading)),
         react_1.default.createElement("svg", { ref: scene, viewBox: "0 0 100 100", style: GB_SCENE, role: "group", "aria-label": `A picnic blanket with ${sitting} friends, a basket of cups and a jug`, onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) },
             react_1.default.createElement("defs", null,
@@ -201715,10 +201746,12 @@ function StepsGame({ round, onScore = null, demo = false }) {
         return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? PARTY_PLACES[p] : spots[i]; };
     const demoThing = demo && !sign ? q.want[brought.length] : null;
     const wrong = sign === 'order' || sign === 'wrong';
-    const words = done ? `Five pairs brought, ${firstTime} right the first time. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice ? 'Listen to both steps. Then do them in order.' : stepsSay('ask', q);
+    const words = done ? `Five pairs brought${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice ? 'Listen to both steps. Then do them in order.' : stepsSay('ask', q);
     const all = rounds.flatMap((r) => r.want);
-    return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, aspectRatio: 'auto', padding: 12 }, "data-steps-want": done ? '' : q.want.join(' '), "data-right-hold": sign === 'right' && !done ? '' : undefined },
-        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: [...(voice ? ['Listen to both steps. Then do them in order.'] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !sign && !done && react_1.default.createElement(ReplaySpeaker, { text: stepsSay('ask', q), label: "Hear the steps again" }) },
+    const again = () => speak(stepsSay('ask', q));
+    useAskAgain(again, `${k}|${brought.join()}|${sign}|${drag ? 1 : 0}`, demo || !!sign || done);
+    return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, "data-steps-want": done ? '' : q.want.join(' '), "data-right-hold": sign === 'right' && !done ? '' : undefined },
+        react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: [...(voice ? ['Listen to both steps. Then do them in order.'] : []), ...['right', 'order', 'wrong', 'ask'].map((s) => stepsSay(s, q))], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !sign && !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
             react_1.default.createElement("p", { "data-demo-look": "", "data-steps-words": "", style: { margin: 0, fontSize: 18, fontWeight: 700, color: sign === 'right' && !done ? B.green : B.ink, textAlign: 'center' } }, words)),
         !voice && !done && react_1.default.createElement("div", { "data-steps-shown": "", role: "img", "aria-label": stepsSay('ask', q), style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '0 0 6px' } }, q.want.map((t, i) => react_1.default.createElement(react_1.default.Fragment, { key: t },
             i === 1 && react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "24", height: "24", "aria-hidden": "true" },
@@ -201762,12 +201795,8 @@ function StepsGame({ round, onScore = null, demo = false }) {
 const gcBuffers = {};
 let gcPlaying = [];
 function gcSource(key, samples, at) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx)
+    if (!wakeTapAudio())
         return;
-    tapAudio = tapAudio || new Ctx();
-    if (tapAudio.state === 'suspended')
-        tapAudio.resume();
     if (!gcBuffers[key]) {
         const x = samples();
         const b = tapAudio.createBuffer(1, x.length, SOUND_RATE);
@@ -201880,6 +201909,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
     const [good, setGood] = (0, react_1.useState)(false);
     const [done, setDone] = (0, react_1.useState)(false);
     const holdNow = (0, react_1.useRef)(false);
+    const trying = (0, react_1.useRef)(false);
     const slips = (0, react_1.useRef)([]);
     const pressed = (0, react_1.useRef)(0);
     const trainRef = (0, react_1.useRef)(null);
@@ -201887,12 +201917,12 @@ function HitchGame({ round, onScore = null, demo = false }) {
     const q = trains[Math.min(k, trains.length - 1)];
     const voice = canSpeak();
     const tell = (text, isGood = false) => { setLine(voice ? '' : text); setGood(isGood && !voice); };
-    const open = (n) => { clear(); setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo)
+    const open = (n) => { clear(); trying.current = false; setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo)
         later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', trains[n].engine)); };
     (0, react_1.useEffect)(() => { slips.current = []; setDone(false); open(0); return clear; }, [trains]);
     (0, react_1.useEffect)(() => { if (!done)
         return; const clean = trains.length - new Set(slips.current).size; if (onScore && clean > 0)
-        onScore(clean); }, [done]);
+        onScore(clean, 'high'); }, [done]);
     const leave = () => {
         setGo(true);
         const all = [q.engine, ...q.right];
@@ -201900,13 +201930,14 @@ function HitchGame({ round, onScore = null, demo = false }) {
         after(hitchLine('go', q.engine, '', all), () => { if (k + 1 < trains.length) {
             open(k + 1);
             return;
-        } holdNow.current = false; tell(''); setDone(true); speak('Three trains left the station. You heard every rhyme!'); });
+        } holdNow.current = false; tell(''); setDone(true); speak('Three trains left the station. You found every rhyme!'); });
     };
     const tryCar = (w) => {
         if (holdNow.current || done || on.includes(w))
             return;
         setLift(null);
         holdNow.current = true;
+        trying.current = true;
         const right = q.right.includes(w);
         const words = hitchLine(right ? 'yes' : 'no', q.engine, w);
         tell(words, right);
@@ -201915,7 +201946,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
             setOn(now);
             if (typeof playTap === 'function')
                 playTap();
-            after(words, () => { if (now.length === q.right.length)
+            after(words, () => { trying.current = false; if (now.length === q.right.length)
                 leave();
             else {
                 tell('');
@@ -201926,7 +201957,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
         slips.current.push(k);
         setMiss(w);
         later(() => setMiss(null), 800);
-        after(words, () => { tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 });
+        after(words, () => { trying.current = false; tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 });
     };
     const take = (w) => { if (holdNow.current || done)
         return; setLift(w); tell(hitchLine('word', q.engine, w)); speak(hitchLine('word', q.engine, w)); };
@@ -201939,7 +201970,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
         return; grip.current = null; setDrag(null); if (!g.far || e.type === 'pointercancel')
         return; const r = trainRef.current ? trainRef.current.getBoundingClientRect() : null; if (r && e.clientY <= r.bottom + 14)
         tryCar(g.w); };
-    const again = () => { if (done || go)
+    const again = () => { if (done || go || trying.current || on.length === q.right.length)
         return; clear(); setMiss(null); tell(''); const busy = voice && voiceTalking(); holdNow.current = busy; if (busy)
         later(() => { holdNow.current = false; }, 120); speak(hitchLine('ask', q.engine)); };
     const cols = inner >= 440 ? 6 : 3;
@@ -202012,6 +202043,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
     const [lit, setLit] = (0, react_1.useState)(null);
     const [miss, setMiss] = (0, react_1.useState)(null);
     const [slipsHere, setSlipsHere] = (0, react_1.useState)(0);
+    const [kept, setKept] = (0, react_1.useState)(0);
     const [line, setLine] = (0, react_1.useState)('');
     const slips = (0, react_1.useRef)([]);
     const pressed = (0, react_1.useRef)(0);
@@ -202029,7 +202061,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
         later(() => { to('copy'); setLine('Your turn! Copy the beat.'); speak('Your turn!'); }, r.length * DRUM_STEP_MS);
     };
     const hear = (r, words) => { clear(); setLit(null); to('hear'); setLine(words); after(words, () => play(r), { hold: 700, beat: 150 }); };
-    const open = (j) => { setK(j); setN(0); nNow.current = 0; setMiss(null); setSlipsHere(0); if (demo) {
+    const open = (j) => { setK(j); setN(0); nNow.current = 0; setMiss(null); setSlipsHere(0); setKept(0); if (demo) {
         to('copy');
         setLine('Your turn! Copy the beat.');
         return;
@@ -202047,7 +202079,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
     };
     (0, react_1.useEffect)(() => { if (turn !== 'done')
         return; const clean = beats.length - new Set(slips.current).size; if (onScore && clean > 0)
-        onScore(clean); }, [turn]);
+        onScore(clean, 'high'); }, [turn]);
     const tap = (s) => {
         if (turnNow.current !== 'copy')
             return;
@@ -202057,11 +202089,15 @@ function DrumGame({ round, onScore = null, demo = false }) {
         if (row[nNow.current] !== s) {
             slips.current.push(k);
             setSlipsHere((x) => x + 1);
+            setKept(Math.max(kept, nNow.current));
+            nNow.current = 0;
+            setN(0);
             to('hear');
             setMiss(s);
-            setLine('Not yet. Listen again.');
+            const words = voice ? 'Not yet. Listen again.' : 'Not yet. Watch again.';
+            setLine(words);
             later(() => setMiss(null), 800);
-            after('Not yet. Listen again.', () => play(row), { hold: 900, beat: 250 });
+            after(words, () => play(row), { hold: 900, beat: 250 });
             return;
         }
         nNow.current += 1;
@@ -202094,9 +202130,9 @@ function DrumGame({ round, onScore = null, demo = false }) {
         react_1.default.createElement(DrumPic, { s: s, size: w - 10, skin: own })) : null);
     const songOn = turn === 'song' || turn === 'done';
     return (react_1.default.createElement("div", { ref: boxRef, className: "edu-game-box", "data-drum-answer": turn === 'copy' ? row[n] || '' : '', "data-drum-turn": turn, "data-right-hold": turn === 'right' ? '' : undefined, style: gcBox() },
-        react_1.default.createElement(GcHead, { texts: ['Listen!', 'Your turn! Copy the beat.', 'Not yet. Listen again.', 'You copied the beat!'], right: turn === 'right', line: line, speaker: (turn === 'copy' || demo) && react_1.default.createElement(GcAgain, { "data-demo-replay": "", onClick: again }) }),
+        react_1.default.createElement(GcHead, { texts: ['Listen!', 'Your turn! Copy the beat.', 'Not yet. Listen again.', 'Not yet. Watch again.', 'You copied the beat!'], right: turn === 'right', line: line, speaker: (turn === 'copy' || demo) && react_1.default.createElement(GcAgain, { "data-demo-replay": "", onClick: again }) }),
         songOn ? react_1.default.createElement("div", { "data-drum-song": "", style: { display: 'grid', gridTemplateColumns: wide ? 'auto auto' : 'auto', gap: wide ? '8px 18px' : 6, justifyContent: 'center' } }, beats.map((r, j) => react_1.default.createElement("div", { key: r, style: { display: 'flex', gap: 4 } }, [...r].map((s, i) => place(s, true, !!lit && lit.j === j && lit.i === i, false, Math.min(42, cell), i, GC_SKINS[(round + j) % GC_SKINS.length]))))) : (react_1.default.createElement("div", null,
-            react_1.default.createElement("div", { role: "img", "aria-label": `${n} of ${row.length} copied`, "data-demo-look": "", style: { display: 'flex', gap: 6, justifyContent: 'center', marginBottom: 14 } }, [...row].map((s, i) => place(s, i < n, turn === 'hear' ? !!lit && lit.i === i : turn === 'copy' && i === n, slipsHere >= 2 && turn === 'copy', cell, i))),
+            react_1.default.createElement("div", { role: "img", "aria-label": `${n} of ${row.length} copied`, "data-demo-look": "", style: { display: 'flex', gap: 6, justifyContent: 'center', marginBottom: 14 } }, [...row].map((s, i) => place(s, i < n, turn === 'hear' ? !!lit && lit.i === i : turn === 'copy' && i === n, i < kept || (slipsHere >= 2 && turn === 'copy'), cell, i))),
             react_1.default.createElement("div", { role: "group", "aria-label": "Four pads", style: { display: 'grid', gridTemplateColumns: `repeat(${wide ? 4 : 2}, 1fr)`, gap: 10 } }, DRUM_SOUNDS.map((s) => {
                 const on = !!lit && lit.s === s;
                 return (react_1.default.createElement("button", { key: s, type: "button", "aria-label": DRUM_NAMES[s], "data-drum-pad": s, "data-lit": on ? '' : undefined, className: miss === s ? 'edu-wobble' : undefined, "data-demo-tap": demo && turn === 'copy' && s === row[n] ? '' : undefined, ...gcPress(pressed, () => tap(s)), style: { minHeight: pad + 14, borderRadius: 18, border: `3px solid ${on ? '#A87B12' : turn === 'copy' ? B.green : B.line}`, background: on ? '#FFE9A8' : '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, cursor: turn === 'copy' ? 'pointer' : 'default', touchAction: 'manipulation' } },
@@ -202144,16 +202180,18 @@ function BandGame({ round, onScore = null, demo = false }) {
         later(() => setOn(i), from + i * beat);
         later(() => setOn((x) => (x === i ? -1 : x)), from + (i + 0.8) * beat);
     } };
-    const count = (c) => { to('count'); setMarks(null); setTaps([]); tapped.current = []; setLine('Wait for four ticks.'); playBeats([0, 1, 2, 3].map((i) => ({ s: 'k', at: i * c.beat }))); lights(c.beat); later(() => { to('play'); setLine('Now you play it!'); }, 3.66 * c.beat); };
+    const count = (c, again = 0) => { to('count'); setMarks(null); setTaps([]); tapped.current = []; setLine('Wait for four ticks.'); playBeats([0, 1, 2, 3].map((i) => ({ s: 'k', at: i * c.beat }))); lights(c.beat); later(() => { to('play'); setLine('Now you play it!'); }, 3.66 * c.beat); if (again < 2)
+        later(() => { if (turnNow.current === 'play' && !tapped.current.length)
+            count(c, again + 1); }, 12 * c.beat); };
     const open = (j) => { clear(); setK(j); tries.current = 0; setOn(-1); setMarks(null); setTaps([]); tapped.current = []; if (demo) {
         to('play');
         setLine('Now you play it!');
         return;
-    } to('count'); setLine(BAND_TEMPO[cards[j].tempo].say); after(BAND_TEMPO[cards[j].tempo].say, () => count(cards[j]), { hold: 900, beat: 200 }); };
+    } to('count'); setLine(BAND_TEMPO[cards[j].tempo].say); after(`${BAND_TEMPO[cards[j].tempo].say}${j === 0 ? ' Wait for four ticks.' : ''}`, () => count(cards[j]), { hold: 900, beat: 200 }); };
     (0, react_1.useEffect)(() => { slips.current = []; open(0); return clear; }, [cards]);
     (0, react_1.useEffect)(() => { if (turn !== 'done')
         return; const clean = cards.length - new Set(slips.current).size; if (onScore && clean > 0)
-        onScore(clean); }, [turn]);
+        onScore(clean, 'high'); }, [turn]);
     const song = () => { clear(); to('song'); setMarks(null); setLine('Now the band plays your song!'); after('Now the band plays your song!', () => { playBandSong(cards); for (let i = 0; i < 16; i++)
         later(() => setOn(i), i * BAND_SONG_BEAT_MS); later(() => { setOn(-1); to('done'); setLine('You kept the band together!'); speak('You kept the band together!'); }, 16 * BAND_SONG_BEAT_MS + 500); }, { hold: 900, beat: 200 }); };
     const go = () => { if (k + 1 < cards.length)
@@ -202214,7 +202252,8 @@ function BandGame({ round, onScore = null, demo = false }) {
                 react_1.default.createElement("div", null,
                     react_1.default.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, marginBottom: 6 } },
                         react_1.default.createElement("span", { style: { lineHeight: 0 } }, tempo.who === 'mouse' ? react_1.default.createElement(IconPic, { name: "mouse", size: 44 }) : react_1.default.createElement(StudentPicture, { name: "turtle", size: 44 })),
-                        react_1.default.createElement("span", { style: { fontSize: 19, fontWeight: 700, color: B.ink } }, tempo.word)),
+                        react_1.default.createElement("span", { style: { fontSize: 19, fontWeight: 700, color: B.ink } }, tempo.word),
+                        react_1.default.createElement("span", { "aria-hidden": "true", style: { width: 44 } })),
                     react_1.default.createElement("div", { "data-demo-look": "", style: { display: 'flex', justifyContent: 'center' } },
                         react_1.default.createElement(BandCard, { signs: q.signs, w: cardW, on: on, marks: marks, taps: taps }))),
                 react_1.default.createElement("button", { type: "button", "aria-label": "Drum", "data-band-drum": "", "data-demo-tap": demo && taps.length < bandOnsets(q.signs).length ? '' : undefined, ...gcPress(pressed, tap), style: { marginTop: beside ? 0 : 12, width: drumW + 28, height: Math.round(drumW * 0.72) + 20, borderRadius: 28, border: `4px solid ${hit ? '#A87B12' : open2 ? B.green : B.line}`, background: hit ? '#FFE9A8' : '#FFFFFF', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: open2 ? 'pointer' : 'default', touchAction: 'manipulation', transform: hit ? 'scale(0.96)' : 'none', transition: 'transform 0.06s ease' } },
@@ -202227,6 +202266,22 @@ function HearAgain({ onClick, ...marks }) {
         react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "28", height: "28", "aria-hidden": "true" },
             react_1.default.createElement("path", { d: "M4 9.5h3.5L12 5.5v13L7.5 14.5H4z", fill: "currentColor" }),
             react_1.default.createElement("path", { d: "M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round" }))));
+}
+const ASK_AGAIN_MS = 14000;
+function useAskAgain(ask, key, off) {
+    const latest = (0, react_1.useRef)(ask);
+    latest.current = ask;
+    (0, react_1.useEffect)(() => {
+        if (off || !canSpeak())
+            return undefined;
+        let t = null;
+        const wait = (ms) => { t = setTimeout(() => { if (voiceTalking() || document.hidden || document.querySelector('[data-how-pop]'))
+            wait(4000);
+        else
+            latest.current(); }, ms); };
+        wait(ASK_AGAIN_MS);
+        return () => clearTimeout(t);
+    }, [key, off]);
 }
 function useSpokenHold() {
     const held = (0, react_1.useRef)(false);
@@ -202287,6 +202342,8 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
     (0, react_1.useEffect)(() => { free(); first.current = 0; setK(0); setPicked(null); setDrag(null); setMade(null); setMisses(0); setDone(false); ask(swapLine('ask', steps[0])); }, [steps]);
     (0, react_1.useEffect)(() => { if (done && onScore && first.current > 0)
         onScore(first.current, 'high'); }, [done]);
+    const again = () => ask(swapLine(misses >= 2 ? 'hint' : 'ask', step));
+    useAskAgain(again, `${k}|${misses}|${picked ? picked.i : ''}|${drag ? 1 : 0}`, demo || holding || done);
     const play = (move) => {
         if (held.current || done || !move)
             return;
@@ -202399,12 +202456,12 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
                 e.preventDefault();
                 press(e.target, null, null);
             } }, style: { width: on ? 26 : 'clamp(11px, 3.6vw, 18px)', alignSelf: 'stretch', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'width 0.12s' } },
-            react_1.default.createElement("span", { "aria-hidden": "true", style: { width: on || hint ? 6 : 4, height: on || hint ? '80%' : holdsTray ? '46%' : 0, borderRadius: 3, background: on || hint ? B.gold : paperMuted(), transition: 'height 0.15s' } })));
+            react_1.default.createElement("span", { "aria-hidden": "true", style: { width: hint ? 8 : on ? 6 : 4, height: on || hint ? '80%' : holdsTray ? '46%' : 0, borderRadius: 3, boxShadow: hint || on ? `0 0 0 1.5px ${B.ink}` : 'none', background: on || hint ? B.gold : paperMuted(), transition: 'height 0.15s' } })));
     };
-    const words = done ? (ladder ? 'Eight new words! You are at the top.' : 'Six new words! The line is full.') : lit ? swapLine('place', step) : canSpeak() ? 'Listen, and make the new word.' : 'Make the word for the picture.';
+    const words = done ? (ladder ? 'Eight new words! You are at the top.' : 'Six new words! The line is full.') : lit ? swapLine('place', step) : canSpeak() ? 'Listen, and make the new word.' : made && !made.right ? 'Not that word. Try again.' : 'Make the word for the picture.';
     return (react_1.default.createElement("div", { ref: boardRef, className: "edu-game-box", "data-swap": kind, "data-swap-step": k, "data-swap-from": step.from, "data-swap-hold": holding ? '' : undefined, "data-right-hold": made && made.right ? '' : undefined, onPointerDown: down, onPointerMove: slide, onPointerUp: drop, onPointerCancel: drop, style: { ...GAME_BOX, aspectRatio: 'auto', padding: 10 } },
         react_1.default.createElement(SpokenRow, { margin: "0 0 4px", minHeight: 44, texts: ['Listen, and make the new word.', 'Eight new words! You are at the top.', 'Change the middle letter.'], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center' } }, s), speaker: !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: () => { if (!holding)
-                    ask(swapLine(misses >= 2 ? 'hint' : 'ask', step)); } }) },
+                    again(); } }) },
             react_1.default.createElement("p", { style: { margin: 0, fontSize: 17, fontWeight: 700, textAlign: 'center', color: B.ink } }, words)),
         !ladder && react_1.default.createElement(SwapLine, { steps: steps, k: done ? steps.length : k }),
         react_1.default.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: ladder ? 'clamp(10px, 4vw, 22px)' : 12, margin: ladder ? '0 0 6px' : '10px 0 8px' } },
@@ -202422,7 +202479,7 @@ function SwapGame({ game, round, onScore = null, demo = false }) {
             const on = over && over.how === 'swap' && over.at === i;
             const hint = lit && step.how !== 'add' && step.at === i;
             const tile = (react_1.default.createElement("span", { key: `t${i}`, className: wrong ? 'edu-wobble edu-own-edge' : undefined, style: { display: 'flex' } },
-                react_1.default.createElement("button", { type: "button", "data-swap-tile": i, "data-demo-drop": demo && !made && step.how === 'swap' && step.at === i ? '' : undefined, "data-demo-drag": demo && !made && !done && step.how === 'drop' && step.at === i ? '' : undefined, "data-miss": wrong ? '' : undefined, "aria-label": `Letter ${t}`, onClick: key, style: face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, 10vw, 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' }) }, t)));
+                react_1.default.createElement("button", { type: "button", "data-swap-tile": i, "data-demo-drop": demo && !made && step.how === 'swap' && step.at === i ? '' : undefined, "data-demo-drag": demo && !made && !done && step.how === 'drop' && step.at === i ? '' : undefined, "data-miss": wrong ? '' : undefined, "aria-label": `Letter ${t}`, onClick: key, style: face(t, { width: size, height: size, fontSize: ladder ? 'clamp(24px, 7.6vw, 34px)' : 'clamp(32px, min(10vw, 9.4vh), 46px)', background: right ? B.greenSoft : hint ? '#FFE9A8' : on ? '#FFF3CF' : '#FFFFFF', borderColor: right ? B.green : wrong ? B.clay : B.ink, borderStyle: wrong ? 'dashed' : 'solid', transform: isPicked('word', i) ? 'translateY(-8px)' : on ? 'scale(1.08)' : 'none', boxShadow: isPicked('word', i) ? '0 8px 0 rgba(46,46,46,0.22)' : 'none', opacity: flying && flying.from === 'word' && flying.i === i ? 0.35 : 1, transition: 'transform 0.12s' }) }, t)));
             return ladder ? [gapAt(i), tile, ...(i === word.length - 1 ? [gapAt(word.length)] : [])] : [tile];
         })),
         done ? react_1.default.createElement("div", { "data-swap-made": "", className: "edu-rise", style: { display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignContent: 'center', gap: '2px 14px', minHeight: 72, marginTop: 12, fontSize: 20, fontWeight: 700, color: B.green } }, steps.map((s, i) => react_1.default.createElement("span", { key: i }, s.to))) : react_1.default.createElement(react_1.default.Fragment, null,
@@ -202447,9 +202504,9 @@ function StallBundle({ x, y, tone }) {
         spots.map(([a, b], i) => react_1.default.createElement("g", { key: i, transform: `translate(${a} ${b}) scale(0.74)` },
             react_1.default.createElement(StallFlower, { tone: tone, stem: 0 }))));
 }
-function StallFlowers({ held, x, y, looseX, fresh = false }) {
+function StallFlowers({ held, x, y, looseX, row = 49, fresh = false }) {
     return react_1.default.createElement("g", { pointerEvents: "none" },
-        Array.from({ length: held.bundles }, (_, i) => react_1.default.createElement(StallBundle, { key: `b${i}`, x: x + (i % 4) * 34, y: y + Math.floor(i / 4) * 49, tone: i })),
+        Array.from({ length: held.bundles }, (_, i) => react_1.default.createElement(StallBundle, { key: `b${i}`, x: x + (i % 4) * 34, y: y + Math.floor(i / 4) * row, tone: i })),
         react_1.default.createElement("g", { key: fresh ? 'fresh' : 'still', className: fresh ? 'edu-rise' : undefined }, Array.from({ length: held.loose }, (_, i) => react_1.default.createElement(StallFlower, { key: `l${i}`, x: looseX + (i % 5) * 19, y: y + 9 + Math.floor(i / 5) * 24.5, tone: i }))));
 }
 function StallGame({ round, onScore = null, demo = false }) {
@@ -202490,7 +202547,7 @@ function StallGame({ round, onScore = null, demo = false }) {
         }
     };
     const open = () => { if (held.current || done)
-        return; const line = stallCanOpen(bucket, counter) ? 'open' : bucket.bundles < 1 ? 'empty' : 'enough'; if (line === 'open') {
+        return; const line = stallOpenSays(bucket, counter); if (line === 'open') {
         setBucket(stallOpen(bucket));
         setFresh(true);
     }
@@ -202541,8 +202598,8 @@ function StallGame({ round, onScore = null, demo = false }) {
     const ghost = drag && drag.moved ? drag : null;
     const shown = (from, s) => (ghost && ghost.from === from ? { ...s, [ghost.what]: s[ghost.what] - 1 } : s);
     const face = KID_LOOKS[day.faces[Math.min(k, 3)]];
-    return (react_1.default.createElement("div", { className: "edu-game-box", "data-stall-order": done ? '' : order, "data-stall-there": stallCount(counter), "data-stall-hold": holding ? '' : undefined, "data-right-hold": note && note.right ? '' : undefined, style: { ...GAME_BOX, aspectRatio: 'auto', padding: 8 } },
-        react_1.default.createElement(SpokenRow, { margin: "0 0 4px", minHeight: 44, texts: [stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19)], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 } }, s), speaker: !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: () => { if (!holding) {
+    return (react_1.default.createElement("div", { className: "edu-game-box", "data-stall-order": done ? '' : order, "data-stall-there": stallCount(counter), "data-stall-hold": holding ? '' : undefined, "data-right-hold": note && note.right ? '' : undefined, style: { ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' } },
+        react_1.default.createElement(SpokenRow, { margin: "0 0 4px", minHeight: 44, texts: [stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19), stallLine('moved', 19)], sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 } }, s), speaker: !done && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: () => { if (!holding) {
                     setNote(null);
                     ask(stallLine('ask', order, null, last));
                 } } }) },
@@ -202567,7 +202624,7 @@ function StallGame({ round, onScore = null, demo = false }) {
                     react_1.default.createElement(KidFace, { k: KID_LOOKS[f], feel: "happy" }))),
                 day.faces.map((f, i) => react_1.default.createElement("g", { key: `h${f}`, transform: `translate(${55 + i * 63} 134) scale(0.66)` },
                     react_1.default.createElement(StallBundle, { x: -16, y: 0, tone: i })))),
-            react_1.default.createElement(StallFlowers, { held: shown('counter', counter), x: 5, y: 92, looseX: 160 }),
+            react_1.default.createElement(StallFlowers, { held: shown('counter', counter), x: 5, y: 90, looseX: 160, row: 42 }),
             react_1.default.createElement("path", { d: "M2 194 H150 L143 286 H9 Z", fill: "#CFE3F2", stroke: "#2F5F91", strokeWidth: "2.4", strokeLinejoin: "round" }),
             react_1.default.createElement("path", { d: "M156 194 H258 L253 286 H161 Z", fill: "#CFE3F2", stroke: "#2F5F91", strokeWidth: "2.4", strokeLinejoin: "round" }),
             react_1.default.createElement(StallFlowers, { held: shown('bucket', bucket), x: 9, y: 189, looseX: 169, fresh: fresh }),
@@ -202592,7 +202649,7 @@ function StallGame({ round, onScore = null, demo = false }) {
                     react_1.default.createElement("g", { transform: "scale(0.7)" },
                         react_1.default.createElement(StallBundle, { x: 8, y: 0, tone: 0 })),
                     react_1.default.createElement("path", { d: "M4 30 l6 -6 M30 30 l-6 -6", stroke: "#2F6FA8", strokeWidth: "2.6", strokeLinecap: "round" })),
-                "Open a bundle")),
+                react_1.default.createElement("span", null, "Open a bundle"))),
         react_1.default.createElement(Done, { show: done })));
 }
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
@@ -202609,7 +202666,7 @@ function gameInstructionsAll(game) {
     if (game.kind === 'drum' && game.drum === 'band')
         return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
     if (game.kind === 'drum')
-        return 'The pictures play a beat: a clap, a tap on the drum, a shake, or a wait. Then you tap the same pictures in the same order. Take all the time you like. After a wrong picture the beat plays again, and the ones you had right stay. Six beats, and then they all play as one song. The best counts the beats that came right the first time.';
+        return 'The pictures play a beat: a clap, a tap on the drum, a shake, or a wait. Then you tap the same pictures in the same order. Take all the time you like. After a wrong picture the beat plays again, and you start it again from the first one. The ones you had right stay in their places, faintly, to help you. Six beats, and then they all play as one song. The best counts the beats that came right the first time.';
     if (game.kind === 'bits')
         return 'A number sits at the top and eight switches below it, worth 128 down to 1. Tap the switches on and off until the lit places add up to the number; the sum shows as you go. Six numbers, and the clock counts up.';
     if (game.kind === 'teach')
@@ -203648,7 +203705,7 @@ function bestLine(game, kept) {
     if (game.kind === 'spot' && game.spot === 'letters')
         return null;
     if (game.kind === 'catch' && game.young)
-        return `${kept.best} in a row`;
+        return kept.run > 0 ? `${kept.run} in a row` : null;
     if (BEST_SECONDS.has(game.kind))
         return `${kept.best}s`;
     if (BEST_WORDS[game.kind]) {
@@ -207705,10 +207762,10 @@ function EduSphereScreens() {
                         const isBest = cur.best === undefined || (better === 'high' ? value > cur.best : value < cur.best);
                         const next = { ...cur, ...(isBest ? { best: value } : {}) };
                         if (extra)
-                            for (const key of ['right', 'streak'])
+                            for (const key of ['right', 'streak', 'run'])
                                 if (extra[key] !== undefined && (cur[key] === undefined || extra[key] > cur[key]))
                                     next[key] = extra[key];
-                        if (isBest || next.right !== cur.right || next.streak !== cur.streak) {
+                        if (isBest || next.right !== cur.right || next.streak !== cur.streak || next.run !== cur.run) {
                             const state = { ...latest, [coloring]: next };
                             setColorState(state);
                             colorStateNow.current = state;

@@ -58,6 +58,12 @@ ok('no browser errors on the standalone page', errors.length === 0);
 // without it every sound would end at once on its error and every other check would stay green (round one's code check).
 { const page = readFileSync('index.html', 'utf8'); const csp = (page.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1] || '';
   ok('the standalone page\'s security policy lets the app\'s own sounds play (media-src keeps blob:)', /(?:^|;)\s*media-src [^;]*\bblob:/.test(csp), csp); }
+// The words no child may make in the two word games stay out of every file a school loads, since a web filter reads a file and so may a parent;
+// the app holds a number for each (pass QZ, the code read: about 250 of them, slurs among them, had stood in app.js). The words are read from
+// tests/fixtures/swap-never.txt and never printed here. A run of letters inside a sound's or a font's data is no word.
+{ const { swapNeverWords } = await import('../tools/swap-words.mjs'); const { hard } = swapNeverWords(); const found = (text) => new Set((text.match(new RegExp(`(?<![\\w+/=-])(?:${hard.join('|')})(?![\\w+/=-])`, 'gi')) || []).map((w) => w.toLowerCase())).size;
+  const app = readFileSync('app.js', 'utf8'); const files = ['app.js', 'index.html', 'sw.js', 'dist/index.html'].map((f) => [f, f === 'app.js' ? found(app) : found(readFileSync(f, 'utf8'))]);
+  ok('no slur or worst word of the two word games stands in a file a school loads (six planted in app.js, all six found)', hard.length >= 20 && files.every(([, n]) => n === 0) && found(`${app}\nconst a = '${hard.slice(0, 6).join(' ')}';`) === 6, files.map(([f, n]) => `${f} ${n}`).join(', ')); }
 ok("the What's new pop-up opens on a phone with the newest block in short notes, at most four", !!wantNews && newsSeen.shown && newsSeen.text.includes(wantNews.date) && wantNews.brief.slice(0, 4).every((t) => newsSeen.text.includes(t)) && newsGone);
 ok('the backup reminder and What\'s new never open at the same time, so every button can be tapped', oneAtATime);
 ok("on a phone the educator's countdown chip hides while What's new is open, until its last ten seconds, as under a sheet (pass NU, EARMARKS A173)", !!chipUnderNews && chipUnderNews.popup === true && chipUnderNews.lastTen === false && chipUnderNews.opacity === '0', chipUnderNews);

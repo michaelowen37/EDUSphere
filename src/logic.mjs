@@ -30281,7 +30281,7 @@ function HISTORYK_PILGRIMS_MODULES() { return [
         'The Pilgrims hoped to share their faith, to choose their own leaders, and to build a town together. They sailed west across the **Atlantic Ocean** for more than two months, and they reached **Massachusetts**.',
         'The **Wampanoag** people already lived there. It had been their home for thousands of years.'],
       keyIdea: 'The Pilgrims sailed from England to Massachusetts on the Mayflower, so they could worship in their own way.',
-      example: { kind: 'atlas', show: 'ocean.england.mass.go.names', caption: 'West, from England to Massachusetts.' },
+      example: { kind: 'atlas', show: 'ocean.england.mass.go.names.rose', caption: 'West, from England to Massachusetts.' },
       pictures: [{ serial: 'P648', alt: 'A small wooden ship with three masts and big white sails on a wide blue ocean', step: 1 }, { serial: 'P649', alt: 'A mother, a father and two children in plain clothes of long ago, standing close together to pray and worship', step: 3 }],
       script: [
         { say: 'Klaus floats a toy boat in a tub. He puts one little person on it, and then ten more. Now the boat is very full! Once, a real ship was very full, too.', show: { kind: 'civic', show: 'mayf.tub' } },

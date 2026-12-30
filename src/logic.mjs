@@ -534,13 +534,27 @@ const IN_PERSON_CLEARER = {
   'words-with-a-job': { kind: 'move', line: 'Let your child call out words like forward, backward, hop and tiptoe, one at a time, and do just what each word says. Then trade, so your child does the moving.' },
   'above-below-between': { kind: 'move', line: 'Ask your child to hold a toy above their head, and then below their knees. Then put two chairs a step apart, and ask your child to stand between them, and then next to one.' },
   'first-and-last': { kind: 'move', line: 'Line up with your child and a teddy, and ask who is first and who is last. Then ask your child to stand in front of a chair, and then behind it.' },
+  // Endings a parent who never saw the lesson could not follow: a story nobody names, or a word only the lesson explains (a club, a hole in
+  // an idea, a number next door, a blend). Each line says what the lesson said, so the grown-up can help.
+  'i-wonder': { kind: 'talk', line: 'Say to your child, everything in the kitchen is food. Ask, is that true? Let your child find something that does not fit, such as a spoon. Then change the idea together until it is true.' },
+  'help-in-a-new-place': { kind: 'talk', line: 'Ask your child to tell you how Squanto and Massasoit helped the Pilgrims, first, next and last. Then think together of somebody who is new where you are. What could you two show them?' },
+  'a-priest-on-the-road': { kind: 'talk', line: 'Tell your child something your family believes, or something you do together that matters to you. Then ask about the mission in the woods. The Caddo people lived there first, a priest came and built a church, and three years later the priests left.' },
+  'a-country-divided': { kind: 'talk', line: 'Ask your child to tell you why our country was cut in two. Eleven states said they were leaving, because they wanted to keep slavery, and there was a war. In 1865 the war ended, and a new law ended slavery in the whole country. If it makes your child sad, stop and talk about that first.' },
+  'life-at-a-mission': { kind: 'talk', line: 'Think of a meal you both like, such as tacos or stew, and tell your child what you know about where its foods came from first. When foods from two places go in one dish, it is a blend. Ask your child whether this meal is one.' },
+  'which-medicine': { kind: 'care', line: 'Take down one medicine yourself, keep the lid on, and show your child where the label tells how much to take. Put it back up high, out of reach. Then practice a strong no together.' },
+  'flat-shapes-1': { kind: 'hold', line: 'Find something flat with four sides, such as a napkin or an envelope. Ask your child, are its corners square, like a rectangle\'s? Are all four sides the same length, like a rhombus\'s? A square says yes to both.' },
+  'doubles-and-near': { kind: 'talk', line: 'Hold up some fingers on one hand, and let your child hold up the same number. Ask for the double, such as four and four make eight. Then put up one more finger, and ask, how many now?' },
+  'quick-words-2': { kind: 'make', line: 'Write the word said for your child to read. The letters A and I do not say their usual sound in it, so that part is learned by heart. Let your child draw a small heart under those two letters, and then write the whole word.' },
+  'move-to-the-beat': { kind: 'move', line: 'One of you steps slowly in place, and keeps every step the same. The other one says, little yellow bunny jumps, and claps along with the words. The claps go fast, and the steps never change. Then trade.' },
+  'joining-shapes': { kind: 'make', line: 'Cut a paper square from corner to corner together, with child-safe scissors. Give your child the two triangles, and ask how many different shapes they can make.' },
+  'save-spend-share-k': { kind: 'hold', line: 'Set out three cups, and call them save, spend and share. Let your child deal nine crayons into them, as if they were money, the same number in each cup. Ask how many are in each, and what each cup is for.' },
 };
 Object.assign(IN_PERSON, IN_PERSON_CLEARER);
 // The guide's own fixed words, in one place, so they can be read and mended as a page (QYW wrote most of them, reading the page as a tired
 // parent would). The page says "teaches part of this" and never "in part", so it needs no note on what that means.
 export const GUIDE_WORDS = {
   title: 'Things to Do Together',
-  intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for some days. Do them in any order, and you don't have to do them all.",
+  intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for some days. Do them in any order, and you don't have to do them all. Under most is the school goal it goes with, in the words teachers use.",
   howTitle: 'How to do one.',
   how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day. If you don\'t have a thing it names, use something like it, or skip that one.',
   // What stands before the words to do: a lesson's own ending speaks to the child, so it is read out loud, and says how close to stay when the
@@ -626,13 +640,84 @@ function guideRows(plans, id) {
     GUIDE_ROWS_KEPT.set(plans, kept); }
   return GUIDE_ROWS_KEPT.get(plans).get(id) || [];
 }
-// The one standard the page prints under a lesson, in its published words, by the school's framework: the first the lesson teaches in
-// part, since that is where a person comes in, and else the first it teaches; the lesson's own grade before any other. A lesson whose
-// framework has no row for it gives null, and the page prints no standard.
+// Which of a lesson's standards the page prints (pass QY). A lesson often teaches several, and its activity goes with only one: food groups
+// at a meal stood over a standard on the body being mostly water. No rule about codes can tell which one fits, so a person read every
+// activity beside every standard of its lesson, and the rule is this: the page prints the one the activity does, and none where none fits.
+// GUIDE_ASKS names it by its code where it is not the one guideAsks would take by itself, and GUIDE_ASKS_NONE lists the lessons that print
+// none. tests/fixtures/guide-pairs.json holds every pair as it was read, so a new ending or a new standard has to be read again.
+export const GUIDE_ASKS = {
+  TEKS: {
+    'more-or-fewer': 'PK3.V.A.8', 'first-marks': 'PK3.IX.B.1', 'like-and-can-do': 'PK3.I.A.3', 'one-thing-at-a-time': 'PK3.I.B.3.a',
+    'clean-up-time': 'PK3.I.B.1.b', 'help-a-friend': 'PK3.I.C.6', 'talk-with-a-friend': 'PK3.II.B.2', 'listen-and-tap-pictures': 'PK3.II.D.1',
+    'things-that-happen': 'PK3.VII.A.3', 'space-between-words': 'PK3.IV.C.5', 'match-the-land-animals': 'PK4.VI.C.1',
+    'match-the-solids': 'PK4.V.B.2', 'more-and-fewer-5': 'PK4.V.A.8', 'draw-the-shapes': 'PK4.IX.B.2', 'helpers-all-around': 'PK4.VII.B.3',
+    'i-can-not-yet': 'PK4.I.A.3', 'stay-with-it': 'PK4.I.B.3.a', 'our-flags-and-our-promise': 'PK4.VII.D.1',
+    'which-came-second': 'PK4.II.D.1', 'more-big-letters': 'PK4.IV.C.2', 'trace-straight-letters': 'PK4.IV.C.2',
+    'three-steps-more': 'PK4.II.A.2', 'voice-tells-more': 'PK4.II.C.2', 'day-and-night': 'K.9A', 'near-far-left-right': '113.1(b)(8)(A)',
+    'maps-and-globes': '113.1(b)(9)(B)', 'find-texas-on-the-globe': 'K.2C', 'community-city-state-country': 'K.10B',
+    'stories-first-peoples-tell': '113.1(b)(6)(C)', 'help-in-a-new-place': 'K.5A', 'george-washington': 'K.6C', 'my-plate': 'K.6C',
+    'health-helpers': 'K.2A', 'about-bullying': 'K.12B', 'first-next-then-last': '126.1(c)(1)(C)', 'do-it-again': '126.1(c)(2)',
+    'safe-online-k': 'K.11', 'someone-made-it': '126.1(c)(6)(B)', 'keys-and-saving': '126.1(c)(8)(E)', 'my-feelings': '1.3G',
+    'making-friends': '115.12(b)(3)(F)', 'earning-income': 'Math K.9(C)', 'lines-shapes-and-colors': '117.102(b)(1)(B)',
+    'voices-and-instruments': '117.103(b)(1)(A)', 'move-to-the-beat': '117.103(b)(2)(D)', 'count-to-5': 'K.2C', 'count-to-10': 'K.2C',
+    'one-more-one-less': 'K.2F', 'comparing-numbers': 'K.2G', 'eleven-to-twenty': 'K.2C', shapes: 'K.6D', 'tracing-shapes': 'K.6F',
+    'longer-and-heavier': 'K.7B', 'heavier-and-holds-more': 'K.7B', solids: 'K.6C', 'which-way-we-read': 'K.2D.iii',
+    'trouble-and-fix-k': 'K.7C', 'a-true-book': 'K.8D.ii', 'why-they-wrote-it': 'K.9A', 'little-words-big-jobs': 'K.10D.v',
+    'add-a-little-more': 'K.10C', 'teach-the-steps': 'K.8D.iii', 'writing-numbers': '1.2C', 'comparing-to-100': '1.2E', 'one-or-more': '1.3C',
+    'now-or-done': '1.3C', 'quick-words-2': '1.2C.iv', 'read-with-a-question': '1.6B', 'what-its-mostly-about': '1.9D.i',
+    'in-order-or-all-about': '1.9D.iii', 'can-it-change-back': '1.8B', 'animal-needs': '1.13A', 'save-the-water': '1.11C',
+    'maps-of-my-world': '113.2(b)(9)(A)', 'texas-on-the-map': '1.1A', 'goods-and-services': 'K.7A', 'farmers-ranchers-shoppers': '1.14A',
+    'pilgrims-cross-the-ocean': '1.2A', 'the-plymouth-thanksgiving': '1.2E', 'pilgrims-make-rules': '1.3A', 'the-boston-tea-party': '1.4B',
+    'independence-hall': '1.5E', 'the-comanche': '1.7A', 'life-at-a-mission': '1.8B', 'the-lone-star': '1.10A', 'dr-kings-story': '1.15B',
+    'same-part-new-part': '117.106(b)(1)(D)', 'songs-people-share': '117.106(b)(5)(A)', 'look-and-find': '117.105(b)(1)(B)',
+    'make-a-design': '117.105(b)(2)(B)', 'when-feelings-get-loud': '1.3C', 'kind-to-myself': '116.13(b)(9)(A)',
+    'learning-another-way': '1.3F', 'ask-count-and-search': '126.2(c)(5)(B)', 'doing-words': '1.11D.ii', 'say-more': '1.11B.ii',
+    'tell-what-you-found': '1.13D',
+  },
+  CCSS: {
+    'more-or-fewer': 'ELOF.P-MATH.4', 'clean-up-time': 'ELOF.P-ATL.3', 'help-a-friend': 'ELOF.P-SE.7', 'one-more-one-fewer': 'ELOF.P-MATH.6',
+    'talk-with-a-friend': 'ELOF.P-LC.4', 'show-how-many': 'ELOF.P-MATH.3', 'listen-and-tap-pictures': 'ELOF.P-LC.6',
+    'two-steps-more': 'ELOF.P-ATL.8', 'more-and-fewer-5': 'ELOF.P-MATH.4', 'feelings-show': 'ELOF.P-SE.8', 'good-friend': 'ELOF.P-SE.5',
+    'play-together': 'ELOF.P-LC.4', 'trace-straight-letters': 'ELOF.P-PMP.3', 'three-steps-more': 'ELOF.P-ATL.8',
+    'light-and-shadows': 'NGSS 1-PS4-3', 'health-helpers': 'NHES 3.2.3', 'portions-and-allergies': 'NHES 7.2.1',
+    'emergencies-and-helmets': 'NHES 3.2.2', 'what-is-data': 'CSTA 1A-DA-06', 'my-listening-body': 'SL.K.2',
+    'my-turn-and-kind-words': 'SL.K.1.b', 'what-a-picture-says': 'NCAS VA:Re7.2.Ka', 'count-to-5': 'K.CC.B.4', 'count-to-10': 'K.CC.B.5',
+    'eleven-to-twenty': 'K.NBT.A.1', 'count-to-100': 'K.CC.A.2', 'longer-and-heavier': 'K.MD.A.2', 'heavier-and-holds-more': 'K.MD.A.2',
+    'making-ten': 'K.OA.A.4', 'which-way-we-read': 'RF.K.1.C', 'adding-to-20': '1.OA.C.5', 'subtracting-to-20': '1.OA.C.6',
+    'add-to-subtract': '1.OA.B.4', 'sounds-in-a-row': 'RF.1.2.D', 'one-or-more': 'L.1.4.B', 'now-or-done': 'L.1.4.B',
+    'see-it-in-your-mind': 'RL.1.4', 'which-kind-of': 'L.1.5.B', 'nearly-the-same-words': 'L.1.5.D', 'what-its-mostly-about': 'RI.1.2',
+    'labels-and-captions': 'RI.1.6', 'doing-words': 'L.1.1.E', 'say-more': 'L.1.1.G',
+  },
+};
+export const GUIDE_ASKS_NONE = {
+  TEKS: new Set([
+    'our-classroom-jobs', 'living-or-not', 'families-and-traditions', 'tools-that-help', 'homes-from-the-land', 'looking-for-gold',
+    'rules-written-down', 'people-who-shaped-us', 'they-saw-a-need', 'a-wagon-that-cooks', 'she-flew', 'women-who-served', 'remember-it',
+    'fair-shares', 'wants-needs-and-choices', 'farm-animals-k', 'a-day-on-the-farm-k', 'earning-money-k', 'every-beat-has-a-vowel',
+    'quick-words-3', 'nearly-the-same-words', 'leaders-near-and-far', 'signs-around-town', 'symbols-of-our-country', 'stephen-f-austin',
+    'travis-at-the-alamo', 'the-gusher-at-spindletop', 'builders-of-the-oil-years', 'ruby-goes-to-school', 'dr-hector-garcia',
+    'two-memorials',
+  ]),
+  CCSS: new Set([
+    'care-for-the-outdoors', 'tools-help-us-look', 'run-jump-climb', 'people-and-events', 'match-the-water-animals', 'match-the-land-animals',
+    'use-it-again', 'tools-to-build-with', 'art-from-many-things', 'which-came-second', 'living-or-not', 'hunted-and-traded',
+    'looking-for-gold', 'a-wagon-that-cooks', 'safe-online-k', 'keys-and-saving', 'ask-plan-build', 'my-brain-and-senses', 'remember-it',
+    'earning-income', 'spending-and-saving', 'earning-money-k', 'save-spend-share-k', 'lines-shapes-and-colors',
+    'colors-patterns-and-balance', 'my-art-tells', 'to-twenty-and-back', 'words-with-a-job', 'trouble-and-fix-k', 'put-it-together',
+    'picture-in-your-mind', 'who-says-it', 'teach-the-steps', 'change-one-sound', 'quick-words-3', 'problem-and-fix', 'books-remind-me',
+    'water-changes', 'the-four-seasons', 'signs-around-town', 'stephen-f-austin', 'travis-at-the-alamo', 'the-gusher-at-spindletop',
+    'builders-of-the-oil-years', 'two-memorials', 'look-and-find', 'art-everywhere', 'my-art-show', 'teasing-or-bullying',
+    'a-town-before-and-after', 'tell-what-you-found',
+  ]),
+};
+// The one standard the page prints under a lesson, in its published words, by the school's framework: the one the lists above name; else
+// the first the lesson teaches in part, since that is where a person comes in, and else the first it teaches; the lesson's own grade before
+// any other. A lesson on the second list, or whose framework has no row for it, gives null, and the page prints no standard.
 function guideAsks(module, plans, fw) {
-  const grade = getCourse(module.courseId).grade; const rows = guideRows(plans, module.id).filter((r) => r.row.framework === fw);
+  if (GUIDE_ASKS_NONE[fw].has(module.id)) return null;
+  const grade = getCourse(module.courseId).grade; const rows = guideRows(plans, module.id).filter((r) => r.row.framework === fw); const named = GUIDE_ASKS[fw][module.id];
   const first = (list) => list.find((r) => r.grade === grade) || list[0]; const inPart = ({ row }) => taughtInPart(row, [module.id]);
-  const found = first(rows.filter(inPart)) || first(rows); if (!found) return null;
+  const found = first(rows.filter((r) => r.row.code === named)) || first(rows.filter(inPart)) || first(rows); if (!found) return null;
   const part = inPart(found); const { code, text } = found.row;
   return { who: whoAsks(fw, found.grade, code), grade: found.grade, code, text, quoted: guideQuote(text), part, note: part ? GUIDE_WORDS.part : GUIDE_WORDS.whole };
 }
@@ -662,7 +747,7 @@ export function guideForStudent(events, { plans, fw, now = new Date().toISOStrin
   const lessons = listed.map(({ x, lesson }) => ({ ...lesson, title: `${lesson.title}${fromCourse(x.id, [], listed.map((r) => r.x.id))}`, passedOn: localDay(x.at), passedWords: `passed ${guideDay(localDay(x.at))}` }));
   return {
     title: GUIDE_WORDS.title, from, to, span: `New lessons passed ${guideDay(from, from.slice(0, 4) !== to.slice(0, 4))} to ${guideDay(to, true)}.`,
-    lessons, more, moreWords: !more ? '' : `${more} more new ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Each course has a guide of its own that lists every one.`,
+    lessons, more, moreWords: !more ? '' : `${more} more new ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Each course has a guide of its own that lists every one, and your child's teacher can print it.`,
     emptyWords: lessons.length ? '' : passed.length ? GUIDE_WORDS.nothingToDo : GUIDE_WORDS.nothingPassed,
   };
 }

@@ -91511,13 +91511,26 @@ export const WONDER = [
     ],
     closing: 'What could you say to a friend whose choice lost?',
   },
+  // The same song, two ways (short voices and choices since pass QX, writer WZ). In plain terms: this question asked for a typed
+  // answer, so only readers met it and it had no short voices. A child who cannot read yet must tap, never type, so it now
+  // offers three choices to tap, and its "and why" is left to the closing line and the grown-up. Its four short voices are
+  // each a small memory with a point of its own, matching the longer voice below it: a loud, fast song set a heart thumping
+  // and a slow one settled it; a soft, slow morning was painted in quiet strokes; one song was hummed slowly at bedtime and
+  // quickly at breakfast; and a loud room, not the child, had picked the loudness.
   {
     id: 'w-same-song',
     theme: 'feelings',
     stage: 'early',
     courseIds: ['music-1', 'music-4'],
-    answerMode: 'typed',
-    prompt: 'The same song can be sung soft and slow or loud and fast, and it feels like two different songs. If you were a song today, how would you be played, and why?',
+    answerMode: 'pick',
+    prompt: 'The same song can be sung soft and slow, or loud and fast. If you were a song today, how would you be played?',
+    options: ['Soft and slow', 'Loud and fast', 'Not sure'],
+    simple: [
+      { voice: 'A scientist says', says: 'Dad and I marched to a loud, fast song. My heart went thump, thump! Then a soft, slow one settled it down.' },
+      { voice: 'An artist says', says: 'One morning I felt like a soft, slow song. So I painted with Mom in tiny, quiet strokes. It felt just right.' },
+      { voice: 'A grandparent of faith says', says: 'Grandmother hummed our song slowly at bedtime and quickly at breakfast. I believe each day asks for its own music.' },
+      { voice: 'A skeptic says', says: 'My cousins were loud, so I got loud too. Grandpa asked who had picked that. I think the room picked for me.' },
+    ],
     perspectives: [
       { voice: 'A scientist', says: 'Loud and fast makes a heart beat faster, and soft and slow settles it down. Music reaches the body before it reaches the mind.' },
       { voice: 'An artist', says: 'A musician chooses the dynamics on purpose. You choose yours too, every morning, whether you notice the choice or not.' },

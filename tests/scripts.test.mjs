@@ -938,7 +938,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     const NEEDS = { tap: /data-demo-tap|mark=\{|data-demo-next|data-demo-aim/, taps: /data-demo-tap|mark=\{|data-demo-next/, drag: /data-demo-drag|<DragCard[^>]*\bdemo\b|<SwipeCard[^>]*\bdemo\b/, key: /data-demo-key/, follow: /data-demo-axis[\s\S]*data-demo-follow|data-demo-follow[\s\S]*data-demo-axis/, replay: /<ReplaySpeaker|data-demo-replay/ };
     for (const act of L.GAME_INTRO_ACTS) if (act !== 'look' && !hands.includes(`act === '${act}'`) && !(act === 'look' && hands.includes("act === 'look'"))) bad.push(`the pointer does not know ${act}`);
     for (const g of L.GAMES) {
-      const name = g.kind === 'spot' && g.spot === 'letters' ? 'FindLetterGame' : ofKind[g.kind]; const b = name && body(name);
+      const name = g.kind === 'spot' && g.spot === 'letters' ? 'FindLetterGame' : g.drum === 'band' ? 'BandGame' : ofKind[g.kind]; const b = name && body(name);   // the two drum games have a board each (pass QZ)
       if (!b) { bad.push(`${g.id}: no board`); continue; }
       if (!/\bdemo = false\b/.test(b.split('\n')[1] || '')) bad.push(`${g.id}: ${name} takes no demo prop`);
       for (const l of L.gameIntro(g)) {

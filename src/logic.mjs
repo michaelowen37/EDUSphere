@@ -3624,7 +3624,7 @@ const INTROS = {
   hitch: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen for words that rhyme.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you find words that rhyme.`, act: 'look' },
     { say: 'Look at the picture on the engine. Then tap a car to hear its word.', quiet: 'Look at the picture on the engine. Then tap a car to pick it up.', act: 'tap' },
-    { say: 'Does it rhyme? Drag it up to the train, and it clicks on.', act: 'drag', same: true },
+    { say: 'Does it rhyme? Drag it up to the train, and it hooks on.', act: 'drag', same: true },
     { say: 'A car that does not rhyme rolls back. When two cars are on, the train leaves.', act: 'look' },
     { say: 'Need to hear the word on the engine again? Tap the speaker next to the words.', act: 'replay' },
   ],

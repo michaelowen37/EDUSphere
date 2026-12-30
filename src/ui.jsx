@@ -22045,12 +22045,15 @@ function useGcWidth(start = 300) {
 }
 const gcBox = () => ({ ...GAME_BOX, width: 'min(520px, 100%)', aspectRatio: 'auto', padding: 12 });
 // The line at the top of a board, with its speaker, and the dots under it that show how far the round has come.
-function GcHead({ texts, line, right = false, again = null }) {
+// The speaker beside a board's line (each board marks its own for the welcome's pointer).
+function GcAgain(props) {
+  return <button type="button" aria-label="Hear it again" title="Hear it again" className="edu-press" {...props} style={{ width: 44, height: 44, borderRadius: 999, border: 'none', background: 'none', color: B.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+  </button>;
+}
+function GcHead({ texts, line, right = false, speaker = null }) {
   const p = (s, own = null) => <p {...(own || {})} style={{ margin: 0, fontSize: 19, fontWeight: 700, color: own && right ? B.green : B.ink, textAlign: 'center' }}>{s}</p>;
-  return <SpokenRow margin="0 0 8px" minHeight={44} texts={texts} sizeAs={(s) => p(s)} speaker={again && (
-    <button type="button" data-demo-replay="" onClick={again} aria-label="Hear it again" title="Hear it again" className="edu-press" style={{ width: 44, height: 44, borderRadius: 999, border: 'none', background: 'none', color: B.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
-    </button>)}>{p(line, { role: 'status' })}</SpokenRow>;
+  return <SpokenRow margin="0 0 8px" minHeight={44} texts={texts} sizeAs={(s) => p(s)} speaker={speaker}>{p(line, { role: 'status' })}</SpokenRow>;
 }
 function GcDots({ of, at, done, what }) {
   return <div role="img" aria-label={`${what} ${Math.min(at + 1, of)} of ${of}`} style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 10 }}>{Array.from({ length: of }, (_, b) => <span key={b} style={{ width: 12, height: 12, borderRadius: 6, boxSizing: 'border-box', background: b < at || done ? B.green : b === at ? B.gold : 'transparent', border: `2px solid ${b === at && !done ? B.gold : B.green}` }} />)}</div>;
@@ -22062,7 +22065,7 @@ function gcPress(ref, fn) {
 }
 
 // The Rhyme Train (pre-K 4, First Sounds and Letters). The engine carries a picture. Tap a car to hear its word, then drag it up to
-// the train, or tap the train. A car that rhymes clicks on, and one that does not rolls back; after two the train leaves. Three
+// the train, or tap the train. A car that rhymes hooks on, and one that does not rolls back; after two the train leaves. Three
 // trains make a round, and the best counts the trains that left with no wrong car.
 const GC_PAINT = ['#4A86C5', '#7DC383', '#F2C230', '#9B7FC7', '#4FB3A5', '#F09A3E'];
 // One car (or, with engine, the engine), its picture in a white window. A place that is still empty is a dashed outline.
@@ -22094,7 +22097,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
   useEffect(() => { if (!done) return; const clean = trains.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean); }, [done]);
   const leave = () => { setGo(true); const all = [q.engine, ...q.right]; tell(sentencesOf(hitchLine('go', q.engine, '', all))[0], true);
     after(hitchLine('go', q.engine, '', all), () => { if (k + 1 < trains.length) { open(k + 1); return; } holdNow.current = false; tell(''); setDone(true); speak('Three trains left the station. You heard every rhyme!'); }); };
-  // Trying a car on the train: a rhyme clicks on, anything else rolls back to its own place, and both words are said together.
+  // Trying a car on the train: a rhyme hooks on, anything else rolls back to its own place, and both words are said together.
   const tryCar = (w) => { if (holdNow.current || done || on.includes(w)) return; setLift(null); holdNow.current = true; const right = q.right.includes(w); const words = hitchLine(right ? 'yes' : 'no', q.engine, w); tell(words, right);
     if (right) { const now = [...on, w]; setOn(now); if (typeof playTap === 'function') playTap(); after(words, () => { if (now.length === q.right.length) leave(); else { tell(''); holdNow.current = false; } }, { hold: 900, beat: 250 }); return; }
     slips.current.push(k); setMiss(w); later(() => setMiss(null), 800); after(words, () => { tell(''); holdNow.current = false; }, { hold: voice ? 800 : 1800, beat: 150 }); };
@@ -22108,7 +22111,7 @@ function HitchGame({ round, onScore = null, demo = false }) {
   const heads = [`Which cars rhyme with ${q.engine}?`, ...q.cars.map((w) => (w && q.right.includes(w) ? hitchLine('yes', q.engine, w) : hitchLine('no', q.engine, w)))];
   return (
     <div ref={boxRef} className="edu-game-box" data-hitch-answer={done ? '' : q.right.filter((w) => !on.includes(w)).join(' ')} data-right-hold={go ? '' : undefined} style={gcBox()} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-      <GcHead texts={voice ? ['Which cars rhyme with the picture on the engine?'] : heads} right={good} again={!done && voice ? again : null} line={done ? 'Three trains left the station!' : line || (voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${q.engine}?`)} />
+      <GcHead texts={voice ? ['Which cars rhyme with the picture on the engine?'] : heads} right={good} speaker={!done && voice && <GcAgain data-demo-replay="" onClick={again} />} line={done ? 'Three trains left the station!' : line || (voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${q.engine}?`)} />
       {done ? <div data-hitch-end="" style={{ display: 'grid', gap: 10, justifyContent: 'center' }}>{trains.map((t) => <div key={t.engine} style={{ display: 'flex', alignItems: 'flex-end', borderBottom: `3px solid ${B.muted}` }}><HitchCar engine word={t.engine} w={Math.round(small * 1.36)} />{t.right.map((w, i) => <HitchCar key={w} word={w} w={small} paint={GC_PAINT[i * 2]} />)}</div>)}</div> : (
         <div>
           {/* The track, the engine and its two empty places. The whole train is one big target. */}
@@ -22120,10 +22123,10 @@ function HitchGame({ round, onScore = null, demo = false }) {
           </div>
           <div role="group" aria-label="Six cars" style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, ${car}px)`, gap: 8, justifyContent: 'center', marginTop: 16 }}>
             {q.cars.map((w, i) => { const away = on.includes(w); const held = drag && drag.w === w; const up2 = lift === w; return (
-              <div key={`${k}-${w}`} role="button" tabIndex={away ? -1 : 0} aria-hidden={away ? 'true' : undefined} aria-label={capFirst(w)} aria-pressed={up2} data-hitch-car={w} className={miss === w ? 'edu-wobble' : undefined} data-demo-tap={demo && w === nextRight && !lift ? '' : undefined} data-demo-drag={demo && w === nextRight ? '' : undefined}
+              <div key={`${k}-${w}`} role="button" tabIndex={away ? -1 : 0} aria-hidden={away ? 'true' : undefined} aria-label={capFirst(w)} aria-pressed={up2} data-hitch-car={w} data-demo-tap={demo && w === nextRight && !lift ? '' : undefined} data-demo-drag={demo && w === nextRight ? '' : undefined}
                 onPointerDown={(e) => { if (!away) down(w, e); }} onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !away) { e.preventDefault(); take(w); } }} onClick={() => { if (!away && Date.now() - pressed.current > 700) take(w); }}
                 style={{ width: car, visibility: away ? 'hidden' : 'visible', cursor: 'grab', touchAction: 'none', borderRadius: 12, position: 'relative', zIndex: held ? 5 : 1, transform: held ? `translate(${drag.dx}px, ${drag.dy}px) scale(1.06)` : up2 ? 'translateY(-6px)' : undefined, transition: held ? 'none' : 'transform 0.25s ease' }}>
-                <HitchCar word={w} w={car} paint={GC_PAINT[i]} glow={up2} />
+                <div data-hitch-miss={miss === w ? '' : undefined} className={miss === w ? 'edu-wobble' : undefined} style={{ borderRadius: 12 }}><HitchCar word={w} w={car} paint={GC_PAINT[i]} glow={up2} /></div>
                 <span aria-hidden="true" style={{ display: 'block', height: 5, margin: '3px 14% 0', borderRadius: 3, background: up2 ? '#A87B12' : 'transparent' }} />
               </div>); })}
           </div>
@@ -22150,7 +22153,7 @@ function DrumPic({ s, size = 60, skin = GC_SKINS[0] }) {
 // too. A right one fills its place. A wrong one wears the dashed edge, and the beat plays again from its start while the places already
 // filled stay filled; after two slips in one beat the places show faintly what goes there. How fast a child taps never matters. Six
 // beats make a round, and then all six play as one song. The best counts the beats that came right the first time.
-function DrumCopyGame({ round, onScore = null, demo = false }) {
+function DrumGame({ round, onScore = null, demo = false }) {
   const beats = useMemo(() => drumRounds(round), [round]); const { later, after, clear } = useGcLater(); const [boxRef, inner] = useGcWidth(); const voice = canSpeak();
   const [k, setK] = useState(0); const [turn, setTurn] = useState('hear'); const [n, setN] = useState(0); const [lit, setLit] = useState(null); const [miss, setMiss] = useState(null); const [slipsHere, setSlipsHere] = useState(0); const [line, setLine] = useState('');
   const slips = useRef([]); const pressed = useRef(0); const nNow = useRef(0); const turnNow = useRef('hear'); const to = (t) => { turnNow.current = t; setTurn(t); };
@@ -22169,20 +22172,20 @@ function DrumCopyGame({ round, onScore = null, demo = false }) {
     if (row[nNow.current] !== s) { slips.current.push(k); setSlipsHere((x) => x + 1); to('hear'); setMiss(s); setLine('Not yet. Listen again.'); later(() => setMiss(null), 800); after('Not yet. Listen again.', () => play(row), { hold: 900, beat: 250 }); return; }
     nNow.current += 1; setN(nNow.current); if (nNow.current < row.length) return;
     to('right'); setLine('You copied the beat!'); if (demo) return; later(() => after('You copied the beat!', () => { if (k + 1 < beats.length) open(k + 1); else song(); }), 350); };
-  const again = () => { if (turnNow.current === 'copy') { clear(); setMiss(null); speak(''); play(row); } };
+  const again = () => { if (turnNow.current === 'copy' || demo) { if (demo) { nNow.current = 0; setN(0); } clear(); setMiss(null); speak(''); play(row); } };
   const cell = Math.min(58, Math.floor((inner - 24 - 4 * 6) / 5)); const wide = inner >= 440; const pad = wide ? Math.min(92, Math.floor((inner - 24 - 30) / 4) - 12) : Math.min(104, Math.floor((inner - 34) / 2) - 26);
   const place = (s, on, now, faint = false, w = cell, key = 0, own = skin) => <span key={key} style={{ width: w, height: w, boxSizing: 'border-box', borderRadius: 10, background: on ? '#FFFFFF' : now ? '#FFF6D6' : 'transparent', border: `${now ? 3 : 2}px ${on || now ? 'solid' : 'dashed'} ${now ? '#A87B12' : on ? B.green : B.muted}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{s && (on || faint) ? <span style={{ opacity: on ? 1 : 0.4 }}><DrumPic s={s} size={w - 10} skin={own} /></span> : null}</span>;
   const songOn = turn === 'song' || turn === 'done';
   return (
     <div ref={boxRef} className="edu-game-box" data-drum-answer={turn === 'copy' ? row[n] || '' : ''} data-drum-turn={turn} data-right-hold={turn === 'right' ? '' : undefined} style={gcBox()}>
-      <GcHead texts={['Listen!', 'Your turn! Copy the beat.', 'Not yet. Listen again.', 'You copied the beat!']} right={turn === 'right'} line={line} again={turn === 'copy' ? again : null} />
+      <GcHead texts={['Listen!', 'Your turn! Copy the beat.', 'Not yet. Listen again.', 'You copied the beat!']} right={turn === 'right'} line={line} speaker={(turn === 'copy' || demo) && <GcAgain data-demo-replay="" onClick={again} />} />
       {songOn ? <div data-drum-song="" style={{ display: 'grid', gridTemplateColumns: wide ? 'auto auto' : 'auto', gap: wide ? '8px 18px' : 6, justifyContent: 'center' }}>{beats.map((r, j) => <div key={r} style={{ display: 'flex', gap: 4 }}>{[...r].map((s, i) => place(s, true, !!lit && lit.j === j && lit.i === i, false, Math.min(42, cell), i, GC_SKINS[(round + j) % GC_SKINS.length]))}</div>)}</div> : (
         <div>
           <div role="img" aria-label={`${n} of ${row.length} copied`} data-demo-look="" style={{ display: 'flex', gap: 6, justifyContent: 'center', marginBottom: 14 }}>{[...row].map((s, i) => place(s, i < n, turn === 'hear' ? !!lit && lit.i === i : turn === 'copy' && i === n, slipsHere >= 2 && turn === 'copy', cell, i))}</div>
           <div role="group" aria-label="Four pads" style={{ display: 'grid', gridTemplateColumns: `repeat(${wide ? 4 : 2}, 1fr)`, gap: 10 }}>
             {DRUM_SOUNDS.map((s) => { const on = !!lit && lit.s === s; return (
               <button key={s} type="button" aria-label={DRUM_NAMES[s]} data-drum-pad={s} data-lit={on ? '' : undefined} className={miss === s ? 'edu-wobble' : undefined} data-demo-tap={demo && turn === 'copy' && s === row[n] ? '' : undefined} {...gcPress(pressed, () => tap(s))}
-                style={{ minHeight: pad + 14, borderRadius: 18, border: `3px solid ${on ? '#A87B12' : turn === 'copy' ? B.green : B.line}`, background: on ? '#FFE9A8' : '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, cursor: turn === 'copy' ? 'pointer' : 'default', touchAction: 'manipulation', transform: on ? 'scale(1.05)' : 'none', transition: 'transform 0.09s ease' }}><DrumPic s={s} size={pad} skin={skin} /></button>); })}
+                style={{ minHeight: pad + 14, borderRadius: 18, border: `3px solid ${on ? '#A87B12' : turn === 'copy' ? B.green : B.line}`, background: on ? '#FFE9A8' : '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4, cursor: turn === 'copy' ? 'pointer' : 'default', touchAction: 'manipulation' }}><span style={{ transform: on ? 'scale(1.12)' : 'none', transition: 'transform 0.09s ease' }}><DrumPic s={s} size={pad} skin={skin} /></span></button>); })}
           </div>
           <GcDots of={beats.length} at={k} done={false} what="Beat" />
         </div>)}
@@ -22231,25 +22234,25 @@ function BandGame({ round, onScore = null, demo = false }) {
     tapped.current = [...tapped.current, now]; const first = tapped.current[0]; if (demo) { setTaps(bandOnsets(q.signs).slice(0, tapped.current.length).map((o) => o.at)); return; }
     setTaps(tapped.current.map((t) => (t - first) / q.beat)); if (tapped.current.length > 1) return;
     playBeats([1, 2, 3].map((i) => ({ s: 'k', at: i * q.beat }))); lights(q.beat); later(judge, 3.92 * q.beat); };
-  const songOn = turn === 'song' || turn === 'done'; const cardW = Math.min(360, inner - 24); const small = inner >= 440 ? Math.floor((inner - 36) / 2) : Math.min(216, inner - 24); const tempo = BAND_TEMPO[q.tempo]; const open2 = turn === 'play'; const drumW = Math.min(168, inner - 90);
+  const songOn = turn === 'song' || turn === 'done'; // On a phone held sideways the card and the drum stand side by side, so both are in view while the child plays.
+  const beside = inner >= 440 && typeof window !== 'undefined' && window.innerHeight < 480; const cardW = beside ? inner - 24 - 190 : Math.min(360, inner - 24); const small = inner >= 440 ? Math.floor((inner - 36) / 2) : Math.min(216, inner - 24); const tempo = BAND_TEMPO[q.tempo]; const open2 = turn === 'play'; const drumW = beside ? 146 : Math.min(168, inner - 90);
   return (
     <div ref={boxRef} className="edu-game-box" data-band-card={turn === 'done' ? '' : q.signs} data-band-beat-ms={q.beat} data-band-turn={turn} data-right-hold={turn === 'right' ? '' : undefined} style={gcBox()}>
       <GcHead texts={['Allegro. A fast beat.', 'Shh! The rest is quiet. Listen.', 'Not yet. Listen to the card.', 'Now you play it!']} right={turn === 'right'} line={line} />
       {songOn ? <div data-band-song="" style={{ display: 'grid', gridTemplateColumns: inner >= 440 ? 'auto auto' : 'auto', gap: 8, justifyContent: 'center' }}>{cards.map((c, j) => <BandCard key={j} signs={c.signs} w={small} on={on >= j * 4 && on < j * 4 + 4 ? on - j * 4 : -1} />)}</div> : (
         <div style={{ textAlign: 'center' }}>
+          <div style={beside ? { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 } : undefined}><div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, marginBottom: 6 }}><span style={{ lineHeight: 0 }}>{tempo.who === 'mouse' ? <IconPic name="mouse" size={44} /> : <StudentPicture name="turtle" size={44} />}</span><span style={{ fontSize: 19, fontWeight: 700, color: B.ink }}>{tempo.word}</span></div>
-          <div data-demo-look="" style={{ display: 'flex', justifyContent: 'center' }}><BandCard signs={q.signs} w={cardW} on={on} marks={marks} taps={taps} /></div>
+          <div data-demo-look="" style={{ display: 'flex', justifyContent: 'center' }}><BandCard signs={q.signs} w={cardW} on={on} marks={marks} taps={taps} /></div></div>
           <button type="button" aria-label="Drum" data-band-drum="" data-demo-tap={demo && taps.length < bandOnsets(q.signs).length ? '' : undefined} {...gcPress(pressed, tap)}
-            style={{ marginTop: 12, width: drumW + 28, height: Math.round(drumW * 0.72) + 20, borderRadius: 28, border: `4px solid ${hit ? '#A87B12' : open2 ? B.green : B.line}`, background: hit ? '#FFE9A8' : '#FFFFFF', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: open2 ? 'pointer' : 'default', touchAction: 'manipulation', transform: hit ? 'scale(0.96)' : 'none', transition: 'transform 0.06s ease' }}>
-            <svg viewBox="-42 -30 84 64" width={drumW} height={Math.round((drumW * 64) / 84)} aria-hidden="true">{pp4uiMaker('drum', 'a', 0, 0, 1, 2.2)}</svg></button>
+            style={{ marginTop: beside ? 0 : 12, width: drumW + 28, height: Math.round(drumW * 0.72) + 20, borderRadius: 28, border: `4px solid ${hit ? '#A87B12' : open2 ? B.green : B.line}`, background: hit ? '#FFE9A8' : '#FFFFFF', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: open2 ? 'pointer' : 'default', touchAction: 'manipulation', transform: hit ? 'scale(0.96)' : 'none', transition: 'transform 0.06s ease' }}>
+            <svg viewBox="-42 -30 84 64" width={drumW} height={Math.round((drumW * 64) / 84)} aria-hidden="true">{pp4uiMaker('drum', 'a', 0, 0, 1, 2.2)}</svg></button></div>
           <GcDots of={cards.length} at={k} done={false} what="Card" />
         </div>)}
       <Done show={turn === 'done'} />
     </div>
   );
 }
-// The two drum games are one kind with a board each.
-function DrumGame(props) { return props.game.drum === 'band' ? <BandGame {...props} /> : <DrumCopyGame {...props} />; }
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   // GC (pass QZ)
   hitch: HitchGame, drum: DrumGame };
@@ -22262,7 +22265,7 @@ function gameInstructions(game, { keys = true } = {}) {
 }
 function gameInstructionsAll(game) {
   // GC (pass QZ): The Rhyme Train, Drum It Back and Keep the Band Together.
-  if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes clicks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
+  if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
   if (game.kind === 'drum' && game.drum === 'band') return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
   if (game.kind === 'drum') return 'The pictures play a beat: a clap, a tap on the drum, a shake, or a wait. Then you tap the same pictures in the same order. Take all the time you like. After a wrong picture the beat plays again, and the ones you had right stay. Six beats, and then they all play as one song. The best counts the beats that came right the first time.';
   if (game.kind === 'bits') return 'A number sits at the top and eight switches below it, worth 128 down to 1. Tap the switches on and off until the lit places add up to the number; the sum shows as you go. Six numbers, and the clock counts up.';
@@ -22913,7 +22916,7 @@ function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScor
     const t = setTimeout(() => { const b = document.querySelector('[data-how-pop] button'); if (b) b.focus({ preventScroll: true }); }, 60);
     return () => { window.removeEventListener('keydown', keys, true); clearTimeout(t); const link = document.querySelector('[data-how-link]'); if (link) link.focus({ preventScroll: true }); };
   }, [showHow]);
-  const Game = game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : GAME_OF[game.kind];   // Find the Letter (pass MM) has a board of its own
+  const Game = game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), and Find the Letter (pass MM) has a board of its own
   // While a game is open, its learner decides the young voice (pass MQ): a young learner hears its welcome and its spoken questions a
   // little slower, with a rest between sentences; the page's own choice comes back when the game closes.
   React.useLayoutEffect(() => { setYoungVoice('game', !!young); return () => setYoungVoice('game', null); }, [young]);

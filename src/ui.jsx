@@ -23613,7 +23613,7 @@ function BodySafetyNote({ courseId, adding = false }) {
 // lesson has a small box to tick. It is on the page only once a print is asked for, and only the printer sees it (edu-print-only).
 function GuideSheet({ guide, whose, fw }) {
   const names = [...new Set([...guide.lessons.map((x) => x.asks && x.asks.grade), guide.classRows && guide.classRows.length ? getCourse(guide.courseId).grade : null].filter(Boolean).map((g) => frameworkName(fw, g)))];
-  const edition = newerEditionNote(fw, guide.lessons.map((x) => x.id));   // said once, as the transcript and the story book say it
+  const edition = newerEditionNote(fw, guide.lessons.filter((x) => x.asks).map((x) => x.id));   // said once, as the transcript and the story book say it, and only when a standard is printed
   return (
     <div className="edu-guide edu-print-only" data-guide={guide.courseId || 'student'}>
       <div className="edu-guide-sheet">

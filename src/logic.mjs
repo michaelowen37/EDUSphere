@@ -104277,7 +104277,7 @@ export const WONDER = [
     options: ['Yes', 'No', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'My loose tooth wiggled for nine days. I wanted the gap, and I wanted my tooth. Both wants were mine, at once.' },
-      { voice: 'An artist says', says: 'I looked at my loose tooth in the mirror. I liked my old smile, and I wanted to see my new one. So, both!' },
+      { voice: 'An artist says', says: 'I looked at my loose tooth in the mirror. I liked my old smile. I wanted to see my new one too. So, both!' },
       { voice: 'A grandparent of faith says', says: 'I wished my tooth gone, and I wished it would stay. Grandmother said two wishes can share one heart. I prayed with both.' },
       { voice: 'A skeptic says', says: 'My brother said, pick one! But one day I wiggled my tooth, and the next day I kept it safe. I wanted both.' },
     ],
@@ -104554,7 +104554,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'Dad put my baby cousin\'s shoes on and sang about toes. I wanted that too. Not the help. Only the song!' },
       { voice: 'An artist says', says: 'My aunt zipped my little cousin\'s coat, and I zipped mine alone. I felt proud. I also wanted somebody to look.' },
-      { voice: 'A grandparent of faith says', says: 'Mother carried my baby brother, and I walked. I felt left out. She said, walk beside me, I need your company.' },
+      { voice: 'A grandparent of faith says', says: 'Mother carried my baby brother, and I walked. I felt a little left out. She said, walk beside me, I need your company.' },
       { voice: 'A skeptic says', says: 'Dad did my little sister\'s shoes. One morning I let him do mine too. It was so slow! I liked my own way.' },
     ],
     perspectives: [

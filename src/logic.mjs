@@ -294,6 +294,164 @@ export function standardsTaught(plans, fw, moduleIds) {
     const part = taughtInPart(row, [id]); const was = found.get(row.code); found.set(row.code, { code: row.code, text: row.text, part: was ? was.part && part : part }); }
   return inCodeOrder([...found.values()]);
 }
+// ---- The printable guide (pass QY, EARMARKS L61) ----
+// In plain terms: a lesson can teach an idea and ask about it, and it can't hear a child talk, or watch a child pour, push or build. So
+// nearly every lesson for the youngest ends by handing the child something to do away from the screen, with a grown-up. The guide gathers
+// those endings on paper for the person who does them: for one child, from the lessons that child passed in the last two weeks
+// (guideForStudent), and for a whole course (guideForCourse). Both give plain data, and the page only draws it. Nothing is stored, no
+// event is made, and no mastery, report number or recommendation reads any of it. It never says a child met a standard, and never says a
+// grown-up's part was done, since the app can't know. It stands in this section because it reads citedAs, through lessonsOfRow.
+//
+// IN_PERSON holds what a person wrote for a lesson, by the lesson's id, in one of three forms:
+//   { kind, line }   one or two sentences for the grown-up, printed in place of the lesson's own ending;
+//   { elsewhere }    the id of the lesson that teaches the rest, so this one stays out of the guide;
+//   { kind }         the lesson's own ending is printed, and only its closing sentence is chosen here.
+// IN_PERSON_ENDS holds the closing sentences, one for each kind: talk, move, make, hold (a real thing), friend and care. A lesson with no
+// kind prints none. Every lesson that is taught in part and has no ending of its own needs a line or an elsewhere; the test counts them.
+export const IN_PERSON = {};
+export const IN_PERSON_ENDS = {};
+// The guide's own fixed words, in one place, so they can be read and mended as a page (QYW wrote most of them, reading the page as a tired
+// parent would). The page says "teaches part of this" and never "in part", so it needs no note on what that means.
+export const GUIDE_WORDS = {
+  title: 'Things to Do Together',
+  intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Each one takes about five minutes. Do them in any order, and you don't have to do them all.",
+  howTitle: 'How to do one.',
+  how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day.',
+  // What stands before the words to do: a lesson's own ending speaks to the child, so it is read out loud, and says how close to stay when the
+  // lesson does; a line a person wrote speaks to the grown-up.
+  turn: 'Do this together. Read it to your child:',
+  turnNear: 'Do this together, close to your child. Read it to your child:',
+  turnBeside: 'Do this together, right beside your child. Read it to your child:',
+  line: 'Do this together:',
+  part: 'The lesson teaches part of this.',
+  whole: 'The lesson teaches this.',
+  note: "The app doesn't know what you do together, so tick each one off on this page if you like.",
+  nothingPassed: 'No lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Print this page again after the next lesson.',
+  nothingToDo: 'The lessons passed in these two weeks have no part that needs you. Enjoy some time together anyway!',
+  classTitle: 'A Class Does This One',
+  classIntro: 'No lesson in the app teaches these. They need a teacher, a group or room to move.',
+  cardsTitle: 'Sit Beside Your Child for These',
+  cardsIntro: 'These lessons ask about sounds. When the device has no voice, a card on the screen tells you what to say.',
+};
+// The grades the guide serves: every lesson in them ends with something to do, or is read by a person for the table above.
+export const GUIDE_GRADES = ['PK3', 'PK4', 'K', '1'];
+export const GUIDE_DAYS = 14;      // a child's guide looks back two weeks
+export const GUIDE_LESSONS = 10;   // and lists ten lessons at most, two sheets of paper
+
+// The words that hand a child something to do. A line hands over when it says "with a grown-up", or opens a sentence with "Now you try"
+// or "Your turn" and names a grown-up somewhere in it. A "your turn" with no grown-up in it is practice in front of the screen, and "then
+// it is your turn" only talks about taking turns, so neither counts.
+const TURN_OPENS = /(?:^|[.!?] )(?:Now you try|Your turn)\b/;
+const TURN_WITH = /\bwith (?:a|your) grown-up\b|\bgrown-up beside\b/i;
+// The other way a lesson ends: its very last line tells the child to read, say or make something for a grown-up, with neither opening.
+const TURN_LAST = /(?:^|[.!?] )(?:Now (?:go back|say|read|retell)|Read|Ask|Tell|Make)\b[^.!?]*\bgrown-up\b/;
+// A turn that runs on into the line after it ("Then you can draw it on paper with a crayon ...").
+const TURN_GOES_ON = /^(?:Then|You could|When you are done,) /;
+// The opening a grown-up's page does not need, "Now you try, with your grown-up near.", taken off only when it is a whole sentence, so
+// "Your turn, with a grown-up and a pencil." is never cut down to words that forget the pencil. How close the grown-up stays is kept.
+const TURN_OPENING = /(?:^|(?<=[.!?] ))(?:Now you try|Your turn(?: now)?)(?:,? with (?:a|your) grown-up(?: (near|right beside you|right there))?)?[.!] /;
+const TURN_AND = /(?:^|(?<=[.!?] ))(?:Now you try|Your turn), and /;
+// Eight turns say "they" or "their" of the grown-up their opening names ("You break a cracker in two, and they pick first"), so these keep
+// their opening. The test finds every turn with such a word and holds it to this list or to its own list of the ones read and cleared.
+const TURN_KEEPS_OPENING = new Set(['fair-shares', 'i-wonder', 'my-turn-your-turn', 'my-feelings', 'making-friends', 'tales-long-told', 'a-town-before-and-after', 'stories-first-peoples-tell']);
+const HOW_CLOSE = { near: GUIDE_WORDS.turnNear, 'right beside you': GUIDE_WORDS.turnBeside, 'right there': GUIDE_WORDS.turnBeside };
+// A lesson's last turn: { words, lead }, or null when it has none. words are the lesson's own, word for word, with only the opening taken
+// off; lead is what the page prints before them, which says how close to stay when the lesson says it.
+export function lastTurn(module) {
+  const said = ((module && module.lesson && module.lesson.script) || []).map((l) => String((l && l.say) || ''));
+  let at = -1;
+  said.forEach((line, i) => { if (TURN_WITH.test(line) || (TURN_OPENS.test(line) && /\bgrown-up\b/.test(line))) at = i; });
+  if (at < 0 && said.length && TURN_LAST.test(said[said.length - 1])) at = said.length - 1;
+  if (at < 0) return null;
+  let line = said[at]; let close = null; const open = line.match(TURN_OPENING); const and = line.match(TURN_AND);
+  if (open) { close = open[1] || null; line = line.slice(open.index + (TURN_KEEPS_OPENING.has(module.id) ? 0 : open[0].length)); }
+  else if (and) line = line.slice(and.index + and[0].length);
+  else {
+    // A lesson that ends on a joke about its picture first ("Did you see a fox on a log?") starts after the joke: past the question, and
+    // past the last cheer before the sentence that names the grown-up.
+    const joke = line.match(/^(?:Did|Who) [^?]*\? /);
+    if (joke) { const rest = line.slice(joke[0].length); const ask = rest.slice(0, rest.search(/\bgrown-up\b/)); line = rest.slice(ask.lastIndexOf('! ') < 0 ? 0 : ask.lastIndexOf('! ') + 2); }
+  }
+  for (let i = at + 1; i < said.length && TURN_GOES_ON.test(said[i]); i++) line = `${line} ${said[i]}`;
+  return { words: line.charAt(0).toUpperCase() + line.slice(1), lead: HOW_CLOSE[close] || GUIDE_WORDS.turn };
+}
+// Who asks for a standard, as the page says it before the standard's words: Texas; Head Start, whose framework stands in the second
+// place for pre-K; the Common Core by the shape of its codes; and every other published set (science, health, the arts) as national.
+function whoAsks(fw, grade, code) {
+  if (fw === 'TEKS') return 'Texas asks:';
+  if (/^PK/.test(grade)) return 'Head Start asks:';
+  if (/^NCSS /.test(code)) return 'A national social studies theme:';   // its rows are the ten themes' names, not sentences that ask
+  return /^(?:RF|RL|RI|SL|W|L)\.|^(?:K|\d+)\.(?:CC|OA|NBT|NF|MD|G)\./.test(code) ? 'The Common Core asks:' : 'National standards ask:';
+}
+// A standard's published words in quotation marks, closed with a period where the published line has none.
+function guideQuote(text) { return `"${text}${/[.!?]$/.test(text) ? '' : '.'}"`; }
+// Every lesson's rows in the plans, gathered once for the whole curriculum, each with the grade of its plan.
+const GUIDE_ROWS_KEPT = new WeakMap();
+function guideRows(plans, id) {
+  if (!GUIDE_ROWS_KEPT.has(plans)) { const kept = new Map();
+    for (const plan of plans) for (const row of plan.standards) for (const m of row.moduleIds) { if (!kept.has(m)) kept.set(m, []); kept.get(m).push({ row, grade: plan.grade }); }
+    GUIDE_ROWS_KEPT.set(plans, kept); }
+  return GUIDE_ROWS_KEPT.get(plans).get(id) || [];
+}
+// The one standard the page prints under a lesson, in its published words, by the school's framework: the first the lesson teaches in
+// part, since that is where a person comes in, and else the first it teaches; the lesson's own grade before any other. A lesson whose
+// framework has no row for it gives null, and the page prints no standard.
+function guideAsks(module, plans, fw) {
+  const grade = getCourse(module.courseId).grade; const rows = guideRows(plans, module.id).filter((r) => r.row.framework === fw);
+  const first = (list) => list.find((r) => r.grade === grade) || list[0]; const inPart = ({ row }) => taughtInPart(row, [module.id]);
+  const found = first(rows.filter(inPart)) || first(rows); if (!found) return null;
+  const part = inPart(found); const { code, text } = found.row;
+  return { who: whoAsks(fw, found.grade, code), code, text, quoted: guideQuote(text), part, note: part ? GUIDE_WORDS.part : GUIDE_WORDS.whole };
+}
+// One lesson as the guide prints it, or null when it has no part to do together. A line a person wrote comes before the lesson's own
+// ending, and a lesson whose rest another lesson teaches stays out. table and ends are the two lists above; the tests hand in their own.
+export function guideLesson(id, { plans, fw, table = IN_PERSON, ends = IN_PERSON_ENDS }) {
+  const module = getModule(id); if (!module || !GUIDE_GRADES.includes(getCourse(module.courseId).grade)) return null;
+  const mine = Object.prototype.hasOwnProperty.call(table, id) ? table[id] : {}; if (mine.elsewhere) return null;
+  const turn = mine.line ? { words: mine.line, lead: GUIDE_WORDS.line } : lastTurn(module); if (!turn) return null;
+  return { id, title: titleCase(module.title), lead: turn.lead, words: turn.words, asks: guideAsks(module, plans, fw), close: (mine.kind && ends[mine.kind]) || '' };
+}
+// A day in words, from its year-month-day: "December 29", or with its year.
+function guideDay(ymd, year = false) { return new Date(`${ymd}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...(year ? { year: 'numeric' } : {}) }); }
+// The guide for one child. It lists the lessons first passed in the last two weeks, newest first, ten at most, read from the log after its
+// latest reset (deriveProgress, which also leaves out a lesson reset on its own since). A lesson passed again for its star is not listed
+// twice, one skipped by a quick check was never taught here, and a day after today, from a clock set wrong, is left out. now is this
+// moment. The page adds the student's label itself: nothing here names a child.
+export function guideForStudent(events, { plans, fw, now = new Date().toISOString(), table = IN_PERSON, ends = IN_PERSON_ENDS }) {
+  const to = localDay(now); const back = new Date(now); back.setDate(back.getDate() - GUIDE_DAYS); const from = localDay(back.toISOString());
+  // A lesson moved past and later answered cleanly in a fresh review has no passed round, so its star's day stands for the pass.
+  const passedAt = (p) => p.firstPassedAt || (p.passed && !p.placed ? p.masteredAt : null);
+  const passed = Object.entries(deriveProgress(events || []).perModule).map(([id, p]) => ({ id, at: passedAt(p) }))
+    .filter((x) => x.at && localDay(x.at) >= from && localDay(x.at) <= to).sort((a, b) => new Date(b.at) - new Date(a.at));
+  const all = passed.map((x) => ({ x, lesson: guideLesson(x.id, { plans, fw, table, ends }) })).filter((r) => r.lesson);
+  const listed = all.slice(0, GUIDE_LESSONS); const more = all.length - listed.length;
+  // Two lessons can share a title (More and Fewer, in pre-K 3 and pre-K 4), so such a one says its course.
+  const lessons = listed.map(({ x, lesson }) => ({ ...lesson, title: `${lesson.title}${fromCourse(x.id, [], listed.map((r) => r.x.id))}`, passedOn: localDay(x.at), passedWords: `passed ${guideDay(localDay(x.at))}` }));
+  return {
+    title: GUIDE_WORDS.title, from, to, span: `Lessons passed ${guideDay(from, from.slice(0, 4) !== to.slice(0, 4))} to ${guideDay(to, true)}.`,
+    lessons, more, moreWords: !more ? '' : `${more} more ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Print the guide for the course to see every one.`,
+    emptyWords: lessons.length ? '' : passed.length ? GUIDE_WORDS.nothingToDo : GUIDE_WORDS.nothingPassed,
+  };
+}
+// The course whose guide carries a plan's rows that no lesson teaches: the course of its grade that teaches most of the plan. A plan no
+// lesson teaches at all is grade 1's Physical Education, whose half about knowing stands in Health, so its half about moving goes there.
+function guideCourseOf(plan) {
+  const count = new Map(); for (const row of plan.standards) for (const id of row.moduleIds) { const m = getModule(id); if (m && getCourse(m.courseId).grade === plan.grade) count.set(m.courseId, (count.get(m.courseId) || 0) + 1); }
+  const most = [...count].sort((a, b) => b[1] - a[1])[0]; if (most) return most[0];
+  const near = COURSES.find((c) => c.grade === plan.grade && c.subject === 'Health'); return near ? near.id : null;
+}
+// The guide for a whole course, the same for every child, read from no record: every lesson with a part to do together, in the course's
+// order; the standards of its plan that no lesson teaches, which a class does, in their own words; and the lessons that show a grown-up's
+// card when the device has no voice. null for a course of a later grade, which has no guide, so the page draws no link.
+export function guideForCourse(courseId, { plans, fw, table = IN_PERSON, ends = IN_PERSON_ENDS }) {
+  const course = getCourse(courseId); if (!course || !GUIDE_GRADES.includes(course.grade)) return null;
+  const inOrder = [...course.modules].sort((a, b) => a.order - b.order);
+  const classRows = plans.filter((p) => p.grade === course.grade && guideCourseOf(p) === courseId).map((p) => ({ subject: p.subject,
+    rows: p.standards.filter((r) => r.framework === fw && !r.moduleIds.length).map((r) => ({ who: whoAsks(fw, p.grade, r.code), code: r.code, text: r.text, quoted: guideQuote(r.text) })) })).filter((g) => g.rows.length);
+  const lessons = inOrder.map((m) => guideLesson(m.id, { plans, fw, table, ends })).filter(Boolean);
+  return { title: GUIDE_WORDS.title, courseId, course: titleCase(course.title), label: courseLabel(course), lessons, classRows,
+    cards: inOrder.filter((m) => m.generators.some((g) => GROWN_UP_CARD_BANKS.has(g))).map((m) => ({ id: m.id, title: titleCase(m.title) })) };
+}
 // A short equation in a standard's words held on one line, its spaces made no-break ones (pass ON, the screen read: grade 8's 8.5A broke
 // as "y" and "= kx"). Each side is taken with the plus, minus or times beside it, and an equation longer than 26 letters, more than a
 // narrow phone's line can hold, is held only around its equals sign. Only the spaces change.

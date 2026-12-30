@@ -14859,12 +14859,12 @@ function PREK3_READING_MODULES() { return [
         { say: 'In our sea drawing, a cow is standing in the water! A fish lives in the sea, and a cow does not. What can we take out? The cow!', show: { kind: 'pair', a: { kind: 'icon', name: 'drawing~seacow' }, b: { kind: 'icon', name: 'cow' } } },
         { say: 'We can take out words too, when they are not about our note. Our note says, Thank you for our bus rides, and we like the moon. The moon is not about our bus, so we take that part out.', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'icon', name: 'moon' } } },
         // The change kind in its bank's own words, and a drawing changed too.
-        { say: 'Our note says, Our bus is red. But look, our bus is yellow! What color should our note say? Yellow! So we change the word red to yellow.', show: { kind: 'icon', name: 'bus' } },
+        { say: 'Our note says, Our bus is red. But look, our bus is a different color. It is yellow! What color should our note say? Yellow! So we change the word red to yellow.', show: { kind: 'icon', name: 'bus' } },
         { say: 'We can change a drawing too. We colored our ball blue, but our ball is red, so we color it red, like this one. Our fish is blue, and that is right, so it stays blue.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'fish' }] } },
         // The grown-up's three guiding questions, each with what it is for, never a rule.
         { say: 'A grown-up, like our teacher, can help us look again. When something is missing, a grown-up can ask, What can we add? For a thing that does not belong, the question is, What can we take out? And when something is there but not right, ask, What can we change?', show: { kind: 'icon', name: 'teacher' } },
         // The ask kind and the yes or no kind, each in its bank's own words with its answer after it.
-        { say: 'Look at our sea drawing again, where a cow is standing in the water with the fish. What can a grown-up ask? What can we take out? Is it okay to make our drawing better? Yes! Writers fix and add things all the time, and so can we.', show: { kind: 'icon', name: 'drawing~seacow' } },
+        { say: 'Look at our sea drawing again, where a cow is standing in the water with the fish. The cow does not belong there. Which question fits best? What can we take out? Is it okay to make our drawing better? Yes! Writers fix and add things all the time, and so can we.', show: { kind: 'icon', name: 'drawing~seacow' } },
         { say: 'Now you try. Look at a drawing you made with a grown-up. Say one thing you could add, take out or change.', show: null, voices: [['Look at a drawing you made with a grown-up.', 'tell'], ['Say one thing you could add, take out or change.', 'tell', 'turn']] },
         { say: 'Look at our big paper again to make it better. Add what is missing, take out what does not belong, and change what is not right.', show: { kind: 'icon', name: 'paper~chart' } },
       ],
@@ -14911,7 +14911,7 @@ function PREK3_READING_MODULES() { return [
         // The describe kind, asked in its bank's own words with its answer after it: a fact the duckling's picture does not show.
         { say: 'Look at this duckling. Its picture shows no egg, but the book told us where it came from. What did the book tell us about the duckling? It hatched from an egg.', show: { kind: 'icon', name: 'duckling' } },
         // The kind that asks where a fact comes from, both ways: the words tell what a baby drinks, and the picture shows a baby.
-        { say: 'Desta wants to know what the calf drinks. What can Desta do? Listen to the words! The picture shows only the calf, and a grown-up can read us the words. Bakari wants to see the chick, so what can Bakari do? Look at the picture! It shows us what the chick looks like.', show: { kind: 'pair', a: { kind: 'icon', name: 'calf' }, b: { kind: 'icon', name: 'chick' } } },
+        { say: 'This page shows only the calf, and Desta wants to know what the calf drinks. What can Desta do? Listen to the words! A grown-up can read them to us. Bakari wants to see the chick, so what can Bakari do? Look at the picture! It shows us what the chick looks like.', show: { kind: 'pair', a: { kind: 'icon', name: 'calf' }, b: { kind: 'icon', name: 'chick' } } },
         { say: 'Two groups! Since the chick and the duckling hatched from an egg, they go in the egg group. The calf and the puppy drink their mother\'s milk, so they go in the milk group.', show: { kind: 'pair', stack: true, a: { kind: 'pair', a: { kind: 'icon', name: 'chick' }, b: { kind: 'icon', name: 'duckling' } }, b: { kind: 'pair', a: { kind: 'icon', name: 'calf' }, b: { kind: 'icon', name: 'puppy' } } } },
         // The two sorting kinds, each in its bank's own words with its answer after it.
         { say: 'Does the calf go in the egg group, or the milk group? The milk group! Which baby goes in the egg group? The chick!', show: { kind: 'pair', a: { kind: 'icon', name: 'calf' }, b: { kind: 'icon', name: 'chick' } } },
@@ -21253,7 +21253,7 @@ function PREK_READING_MODULES() { return [
     title: 'Words that go together',
     tagline: 'Animals, clothes, toys and more',
     lesson: {
-      paragraphs: ['Some words name a group, and many things can go in it. A cat, a duck, a bear, an owl, a frog and a fox are all animals. A hat, a sock and a coat are clothes, things you wear. A ball, a teddy bear and a block are toys. A tree, a flower and a cactus are plants. A car, a train, a boat and a bus are vehicles, things that carry people from place to place.', 'At cleanup time, the clothes go in the basket, and the toys go in the toy box. Cat, duck and hat. The hat does not go with the others, because a hat is clothes, not an animal.'],
+      paragraphs: ['Some words name a group, and many things can go in it. A cat, a duck, a bear, an owl, a frog and a fox are all animals. A hat, a sock and a coat are clothes, things you wear. A ball, a teddy bear and a block are toys. A tree, a flower and a cactus are plants. A car, a train, a boat and a bus are vehicles, things that carry people from place to place.', 'At cleanup time, the clothes go in the clothes basket, and the toys go in the toy box. Cat, duck and hat. The hat does not go with the others, because a hat is clothes, not an animal.'],
       keyIdea: 'Words go together. Some name a group, like animals or clothes.',
       example: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'coat' }], caption: 'A hat, a sock and a coat are all clothes.' },
       pictures: [{ serial: 'P164', alt: 'A small child at cleanup time putting a hat into a laundry basket, a toy box with a ball and a teddy bear beside it', step: 7 }],
@@ -21265,7 +21265,7 @@ function PREK_READING_MODULES() { return [
         { say: 'A tree, a flower and a cactus are plants. ' + sayAlong('plants', ['giant', 'whisper', 'silly', 'fast', 'stretch']), show: { kind: 'row', items: [{ kind: 'icon', name: 'tree' }, { kind: 'icon', name: 'flower' }, { kind: 'icon', name: 'cactus' }] } },
         { say: 'A car and a train are vehicles, things that carry people from place to place. Our word is vehicles. ' + sayAlong('vehicles', ['giant', 'mouse', 'slide', 'fast', 'stretch']), show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'train' } } },
         { say: 'A boat and a bus are vehicles too.', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'icon', name: 'bus' } } },
-        { say: 'At cleanup time, the clothes go in the basket, and the toys go in the toy box.', show: null },
+        { say: 'At cleanup time, the clothes go in the clothes basket, and the toys go in the toy box.', show: null },
         { say: 'Cat, duck and hat. The hat does not go with the others, because a hat is clothes, not an animal.', show: { kind: 'row', items: [{ kind: 'pic', name: 'cat' }, { kind: 'pic', name: 'duck' }, { kind: 'icon', name: 'hat' }] } },
         { say: 'Words go together. Some name a group, like animals or clothes. A hat, a sock and a coat are all clothes.', show: { kind: 'row', items: [{ kind: 'icon', name: 'hat' }, { kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'coat' }] } },
       ],
@@ -22568,7 +22568,7 @@ function PREK_READING_MODULES() { return [
         { say: 'Clues can also tell us things a story does not say. Listen. Leo pulled on his boots and opened his umbrella. Why? It was raining! The umbrella and the boots are clues.', show: { kind: 'pair', a: { kind: 'icon', name: 'umbrella' }, b: { kind: 'icon', name: 'rain' } } },
         { say: 'Everyone sang a song to Zoe, and she opened her presents. Why? It was her birthday, a day for cake! The song and the presents are clues.', show: { kind: 'icon', name: 'cake' } },
         { say: 'Nora\'s eyes kept closing, and she put her head on her pillow. Why? She was sleepy and ready for bed!', show: { kind: 'icon', name: 'bed' } },
-        { say: 'Clues tell us how someone feels, too. When Ava jumped up and down and clapped, how do you think she felt? Happy is a good guess! A tear rolled down Ava\'s cheek, so we can guess she felt sad.', show: { kind: 'pair', a: { kind: 'face', feeling: 'happy' }, b: { kind: 'face', feeling: 'sad' } } },
+        { say: 'Clues tell us how someone feels, too. When Ava jumped up and down and clapped, how do you think she felt? Happy is a good guess! Ava waved goodbye, and a tear rolled down her cheek, so we can guess she felt sad.', show: { kind: 'pair', a: { kind: 'face', feeling: 'happy' }, b: { kind: 'face', feeling: 'sad' } } },
         { say: 'Ava stomped her feet and made tight fists. Mad is a good guess! Ava hid under her blanket when the thunder boomed, so we can guess she felt scared.', show: { kind: 'pair', a: { kind: 'face', feeling: 'mad' }, b: { kind: 'face', feeling: 'scared' } } },
         { say: 'Now you try. When a grown-up reads you a book, stop and guess what will happen next, and tell why. Then listen to find out.', show: { kind: 'icon', name: 'book' }, voices: [['When a grown-up reads you a book, stop and guess what will happen next, and tell why.', 'tell'], ['Then listen to find out.', 'tell', 'turn']] },
         { say: 'An umbrella can be a clue about rain. Use clues to guess what will happen next, and to figure out what a story does not say.', show: { kind: 'pair', a: { kind: 'icon', name: 'umbrella' }, b: { kind: 'icon', name: 'rain' } } },
@@ -22793,12 +22793,12 @@ function PREK_READING_MODULES() { return [
         // The like kind in its bank's own words with its answer after it, and the yes or no kind, answered in the next sentence.
         { say: 'Pascal loves trucks. Which book is about what Pascal loves? The truck book! Is it okay to pick your favorite book again? Yes! You do not have to pick a new book every time, and you can try a new one too.', show: { kind: 'icon', name: 'book~truck' } },
         { say: 'Lots of other things have words to read too. A magazine has stories and pictures, and a menu tells us the foods we can pick to eat.', show: { kind: 'pair', a: { kind: 'icon', name: 'magazine' }, b: { kind: 'icon', name: 'menu' } } },
-        { say: 'We use a list to remember what to buy at the store. A card that a friend wrote can say something kind, such as happy birthday. Agatha wants to know the foods she can pick to eat. Which one can Agatha read? The menu!', show: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'card' }, { kind: 'icon', name: 'menu' }] } },
+        { say: 'We use a list to remember what to buy at the store. A card that a friend wrote can say something kind, such as happy birthday. Agatha is at a restaurant, and she wants to know the foods she can pick to eat. Which one should Agatha read? The menu!', show: { kind: 'row', items: [{ kind: 'icon', name: 'list' }, { kind: 'icon', name: 'card' }, { kind: 'icon', name: 'menu' }] } },
         { say: 'When we read a book, we turn the pages one at a time, not all at once. We look at the pictures, and we point to the words.', show: { kind: 'icon', name: 'book~truck' } },
         { say: 'We talk about what we see, such as a boat, a fish and a starfish. Then we guess what comes next, and we turn the page to find out!', show: { kind: 'icon', name: 'page~sea' } },
-        { say: 'We can stay with a book a little longer. Look again to find something new, or read it again to hear the whole story one more time. And you can tell it yourself, in your own words, even with no book.', show: { kind: 'icon', name: 'book~sea' } },
+        { say: 'We can stay with a book a little longer. Look again to find something new, or read it again to hear every word of the book one more time. And you can tell it yourself, in your own words, even with no book.', show: { kind: 'icon', name: 'book~sea' } },
         // The stay kind both ways it is modeled, and the new kind, with why each of its wrong choices is not the answer.
-        { say: 'You saw this page fast, and you found the sun and a cloud. Now you want to find something new on it. What can you do? Look again! This time, you find a kite there too. The story ended, and you want to hear it one more time. What can you do? Read it again!', show: { kind: 'icon', name: 'page~sky' } },
+        { say: 'You saw this page fast, and you found the sun and a cloud. Now you want to find something new on it. What can you do? Look again! This time, you find a kite there too. The story ended, and you want to hear every word of it one more time. What can you do? Read it again!', show: { kind: 'icon', name: 'page~sky' } },
         { say: 'You found the tree on this page, and now you can look again. What else can you find? The bird! And the ball is new too, since you did not find it before. The tree is the one you found before, and the boat is not on this page.', show: { kind: 'icon', name: 'page~park' } },
         { say: 'Now you try. Pick a book with a grown-up, and say why you picked it. Then look again, and find one new thing in it.', show: null, voices: [['Pick a book with a grown-up, and say why you picked it.', 'tell'], ['Then look again, and find one new thing in it.', 'tell', 'turn']] },
         { say: 'Pick a book you love, and stay with it a little longer. You can look again, read it again, or tell it in your own words.', show: { kind: 'icon', name: 'book~truck' } },
@@ -22895,7 +22895,7 @@ function PREK_READING_MODULES() { return [
       pictures: [{ serial: 'P229', alt: 'A small boy sitting in a small chair at the front of a classroom rug, holding open a big class-made picture book to show his page, a crayon drawing of a brown dog running with a few plain lines under it, while a small girl and two more small children sit on the rug, listening and smiling, the boy with dark-brown hair in a short high-top fade and deep brown skin in an olive-green hoodie, the girl with black hair cut chin-length and medium brown skin in a fuchsia top, and the two more children with different skin tones and hair, in bright shirts', step: 7 }],
       script: [
         { say: 'Our class made a book together! It is called Animals we love, and each of us made one page for it.', show: { kind: 'icon', name: 'book' } },
-        { say: 'Our teacher asked, What animal do you love? Each of us gave an idea that fits our book, an animal, such as a zebra or a pig.', show: { kind: 'pair', a: { kind: 'icon', name: 'zebra' }, b: { kind: 'icon', name: 'pig' } } },
+        { say: 'Our teacher asked, What animal do you love? Each of us gave an idea that fits our book. Each idea should be an animal, such as a zebra or a pig.', show: { kind: 'pair', a: { kind: 'icon', name: 'zebra' }, b: { kind: 'icon', name: 'pig' } } },
         // The yes or no kind, answered in its next sentence, and the means kind on the next line, in its bank's own words.
         { say: 'Lakshmi said, My cat naps. Our teacher wrote her words on her page, and Lakshmi drew her cat napping. Does our teacher write the words a child says? Yes!', show: { kind: 'icon', name: 'page~cat' } },
         { say: 'Now Nevin shows his page, with his dog running. What do the words on this page say? My dog runs! Nevin said those words, and our teacher wrote them.', show: { kind: 'icon', name: 'page~dog' } },
@@ -52667,7 +52667,7 @@ const LW4_SHAPE_IS = { triangle: 'has three sides and three corners', circle: 'i
 const lw4ShapeName = (s) => (s === 'rectangle' ? 'The long rectangle' : `The ${s}`);
 // More learning words and Rhymes and shapes (pass MR, Q70): which word means what, yes or no about a shape's corners and sides, and
 // how many corners or sides, each answered by a line of its own lesson.
-const LW4_WHICH_WORD = [['Which learning word means say one number for each one?', 'Count'], ['Which learning word means put the ones that go together into groups?', 'Sort'], ['Which learning word means find one just like it?', 'Match'], ['Which learning word means go over the lines with your finger?', 'Trace']];
+const LW4_WHICH_WORD = [['Which learning word means say one number for each one?', 'Count'], ['Which learning word means put things into groups, like the red ones here and the blue ones there?', 'Sort'], ['Which learning word means find one just like it?', 'Match'], ['Which learning word means go over the lines with your finger?', 'Trace']];
 const LW4_WORD_MEANS = { Count: 'means say one number for each one', Sort: 'means put the ones that go together into groups', Match: 'means find one just like it', Trace: 'means go over the lines with your finger' };
 const LW4_SHAPE_YESNO = [['Does a circle have corners?', 'No', 'No. A circle is round, with no corners.', 'would mean a circle has corners, but a circle is round.', 'circle'], ['Does a triangle have three corners?', 'Yes', 'Yes. A triangle has three sides and three corners.', 'would mean a triangle does not have three corners, but it does.', 'triangle'], ['Does a long rectangle have two long sides?', 'Yes', 'Yes. A long rectangle has two long sides and two short sides.', 'would mean a long rectangle does not have two long sides, but it does.', 'rectangle'], ['Are the four sides of a square all the same length?', 'Yes', 'Yes. A square has four sides that are all the same length.', 'would mean the sides of a square are not the same length, but they are.', 'square'], ['Does a triangle have four corners?', 'No', 'No. A triangle has three corners.', 'would mean a triangle has four corners, but it has three.', 'triangle'], ['Is a corner where two sides meet?', 'Yes', 'Yes. A corner is where two sides meet.', 'would mean a corner is not where two sides meet, but it is.', 'corner'],
   // Since pass NZ (EARMARKS A178: four of its six rows answered Yes, and a child who answered No whenever a question said circle was
@@ -52727,7 +52727,7 @@ const WG_SAME_SAYS = { glad: 'Glad means happy, with a big smile.', angry: 'Angr
 // Words that go together (pass MR, Q70): a group named from three of its pictures (vehicles stay out, since a row draws icons and
 // animals, not the vehicles' paintings), and where each thing goes at cleanup time.
 const WG_NAME_GROUPS = ['animals', 'clothes', 'toys', 'plants'];
-const WG_CLEANUP = { clothes: 'In the basket', toys: 'In the toy box' };
+const WG_CLEANUP = { clothes: 'In the clothes basket', toys: 'In the toy box' };
 // Big and small asked with the two the lesson draws in two sizes: blue circles, and red squares.
 const WG_SIZES = [['circle', 'blue'], ['square', 'red']];
 Object.assign(GENERATORS, {
@@ -53143,7 +53143,8 @@ Object.assign(GENERATORS, {
       explain: `${cap(g)}. ${capFirst(aOrAn(nm(names[0])))} ${nm(names[0])}, ${aOrAn(nm(names[1]))} ${nm(names[1])} and ${aOrAn(nm(names[2]))} ${nm(names[2])} are all ${g}.`,
       whyNot: Object.fromEntries(others.map((h) => [cap(h), { name: cap(h), why: `is the group for ${WG_GROUPS[h].slice(0, 2).map((t) => `${aOrAn(nm(t.split(':')[1]))} ${nm(t.split(':')[1])}`).join(' and ')}.` }])), alsoRight: [] };
   },
-  // Words that go together (pass MR, Q70): where a thing goes at cleanup time, the clothes in the basket and the toys in the toy box.
+  // Words that go together (pass MR, Q70): where a thing goes at cleanup time, the clothes in the clothes basket and the toys in the
+  // toy box (since pass QZ the basket says whose it is, since toys go in a basket in many homes).
   'p4-group-cleanup': (rng) => {
     const g = pick(rng, ['clothes', 'toys']); const t = pick(rng, WG_GROUPS[g]); const name = t.split(':')[1]; const nm = name === 'teddy' ? 'teddy bear' : name;
     const answer = WG_CLEANUP[g]; const wrong = WG_CLEANUP[g === 'clothes' ? 'toys' : 'clothes'];
@@ -53201,17 +53202,17 @@ const TW_THING_IS = { book: 'is what you read.', scissors: 'are what you cut pap
 const TW_DOES = { read: 'is what you do with a book.', cut: 'is what you do with scissors.', draw: 'is what you do with a crayon.', kick: 'is what you do with a ball.', eat: 'is what you do with a spoon.', drink: 'is what you do with a cup.', sleep: 'is what you do in a bed.', ride: 'is what you do on a bus.' };
 // Things never offered against an action, and actions never offered against a thing, because a child could fairly pick them: you
 // can sleep on a bus, and read, draw, eat or drink on one (since round one's lesson check, pass MS, which read the reason against its
-// list), eat soup from a cup, sip from a spoon, and read in bed.
+// list), eat soup from a cup, sip from a spoon, read in bed and, since pass QZ, draw in a drawing book.
 const TW_THING_FAIR = { sleep: ['bus'], eat: ['cup'], drink: ['spoon'] };
-const TW_WORD_FAIR = { bus: ['sleep', 'read', 'draw', 'eat', 'drink'], cup: ['eat'], spoon: ['drink'], bed: ['read'] };
+const TW_WORD_FAIR = { bus: ['sleep', 'read', 'draw', 'eat', 'drink'], cup: ['eat'], spoon: ['drink'], bed: ['read'], book: ['draw'] };
 // The times of the day and the place the lesson names: each with its actions, its things and its own sentence.
 const TW_TIMES = [['lunchtime', ['eat', 'drink'], ['spoon', 'plate', 'cup'], 'At lunchtime, you eat with a spoon from a plate, and you drink from a cup.'], ['art time', ['draw', 'cut'], ['crayon', 'scissors'], 'At art time, you draw with a crayon, and you cut paper with scissors.'], ['story time', ['read'], ['book'], 'At story time, you read a book together.'], ['bedtime', ['sleep'], ['bed'], 'At bedtime, you sleep in your bed.'], ['the park', ['kick'], ['ball', 'slide'], 'At the park, you can kick a ball and go down the slide.']];
 // Never offered as wrong at a time or the place, because a child could fairly do or use them there: cutting food, a book and kitchen
 // scissors at lunchtime; a bedtime story, a drink of water and a bedtime snack at bedtime; a nap, a drawing and the bed at story time; a cup of water
 // for a brush and a paper plate of paint at art time; a bedtime snack's plate and spoon at bedtime (round two); and at the park a picnic, a book on a bench, a bike ride, a chalk drawing and
-// the bus that takes you there.
-const TW_TIME_FAIR_DO = { lunchtime: ['cut', 'read'], bedtime: ['read', 'drink', 'eat'], 'story time': ['sleep', 'draw'], 'the park': ['eat', 'drink', 'read', 'ride', 'draw'] };
-const TW_TIME_FAIR_USE = { lunchtime: ['scissors', 'book'], 'art time': ['cup', 'plate'], bedtime: ['book', 'cup', 'plate', 'spoon'], 'story time': ['bed', 'crayon'], 'the park': ['cup', 'spoon', 'plate', 'book', 'bus', 'crayon'] };
+// the bus that takes you there. Since pass QZ a book and reading too at art time, where a child colors in a coloring book.
+const TW_TIME_FAIR_DO = { lunchtime: ['cut', 'read'], bedtime: ['read', 'drink', 'eat'], 'story time': ['sleep', 'draw'], 'art time': ['read'], 'the park': ['eat', 'drink', 'read', 'ride', 'draw'] };
+const TW_TIME_FAIR_USE = { lunchtime: ['scissors', 'book'], 'art time': ['cup', 'plate', 'book'], bedtime: ['book', 'cup', 'plate', 'spoon'], 'story time': ['bed', 'crayon'], 'the park': ['cup', 'spoon', 'plate', 'book', 'bus', 'crayon'] };
 const TW_THINGS = ['book', 'scissors', 'crayon', 'ball', 'spoon', 'cup', 'bed', 'bus', 'plate', 'slide'];
 // The time or the place each action and each thing goes with, for a wrong choice's reason; riding goes with the bus itself.
 const TW_DOES_WHEN = { read: 'is what you do at story time.', cut: 'is what you do at art time.', draw: 'is what you do at art time.', kick: 'is what you can do at the park.', eat: 'is what you do at lunchtime.', drink: 'is what you do at lunchtime.', sleep: 'is what you do at bedtime.', ride: 'is what you do on a bus.' };
@@ -54154,7 +54155,7 @@ const WS3_YESNO = [
   ['Does, the cat sleeps, have four words?', 'No', 'No. The, cat, sleeps. Three words.', 'would mean the, cat, sleeps, has four words, but it has three.'],
   ['Does, I see the dog, have three words?', 'No', 'No. I, see, the, dog. Four words.', 'would mean I, see, the, dog, has three words, but it has four.'],
   ['Does a little word, like the, count as a word?', 'Yes', 'Yes. Even a little word, like the, counts as a word, so I, see, the, dog, has four words.', 'would mean a little word is not a word, but it counts as a word too.'],
-  ['When we add a word to a sentence, does it have more words?', 'Yes', 'Yes. I, run, fast, has more words than I, run.', 'would mean it has fewer words, but it has more.'],
+  ['When we add a word to a sentence, does it have more words?', 'Yes', 'Yes. I, run, fast, has more words than I, run.', 'would mean it does not have more words, but it does.'],
   ['Does, we like to play, have three words?', 'No', 'No. We, like, to, play. Four words.', 'would mean we, like, to, play, has three words, but it has four.'],
   // Since pass MY (round one's screen check) every frame has rows of both answers: three, two and four words.
   ['Does, the cat sleeps, have three words?', 'Yes', 'Yes. The, cat, sleeps. Three words.', 'would mean the, cat, sleeps, does not have three words, but it does.'],
@@ -54866,6 +54867,13 @@ Object.assign(GENERATORS, {
 const SNS4_WORDS = [['sun', 'sss', null, 'icon'], ['star', 'sss-tuh', null, 'icon'], ['spoon', 'sss-puh', null, 'icon'], ['fish', 'fff', null, 'pic'], ['frog', 'fff-rrr', 'og', 'pic'], ['flower', 'fff-lll', null, 'icon'],
   ['table', 'tuh', null, 'icon'], ['tree', 'tuh-rrr', null, 'icon'], ['dog', 'duh', 'og', 'icon'], ['log', 'lll', 'og', 'icon'], ['cat', 'cuh', 'at', 'pic'], ['hat', 'huh', 'at', 'icon'], ['pig', 'puh', 'ig', 'icon'], ['mat', 'mmm', 'at', null]];
 const SNS4_GROUPS = [['sun', 'star', 'spoon'], ['fish', 'frog', 'flower'], ['table', 'tree']];
+// What stands beside each word's first part, and beside each picture whose first part is one sound (pass QZ, the keyless read). In plain
+// terms: star, spoon, frog and flower do start with sss or fff, as The very first sound asks, so that first sound alone is never offered
+// against their two-sound part, and no picture that starts with sss, fff or tuh stands beside the sun, the fish or the table when that one
+// sound is asked. Each part is right for one word and wrong beside another, and the one-sound part is right for sun, fish and table alone,
+// so its length tells nothing. The dog never stands beside the table, since duh differs from tuh only in voicing.
+const SNS4_FIRST_BESIDE = { sun: ['sss-tuh', 'sss-puh'], star: ['sss-puh', 'fff'], spoon: ['sss-tuh', 'fff'], fish: ['fff-rrr', 'fff-lll'], frog: ['fff-lll', 'tuh'], flower: ['fff-rrr', 'sss'], table: ['tuh-rrr', 'fff'], tree: ['fff-rrr', 'sss'] };
+const SNS4_PIC_BESIDE = { sun: ['frog', 'flower', 'tree', 'log'], fish: ['star', 'spoon', 'tree', 'pig'], table: ['log', 'cat', 'pig', 'spoon'] };
 const snsEntry = (w) => SNS4_WORDS.find((x) => x[0] === w);
 const snsFirst = (w) => snsEntry(w)[1];
 const snsEnd = (w) => snsEntry(w)[2];
@@ -54887,19 +54895,20 @@ const snsTwoBeside = (rng, w, ws) => { const same = ws.filter((x) => x !== w && 
 // first part, or other parts (each under 18 words, the reasons' limit; the parts heard are the question's own).
 const snsWhyBeside = (x, w) => (snsEnd(x) === snsEnd(w) ? 'ends with ' + snsEnd(x) + ' too, but its first part is ' + snsFirst(x) + '.' : 'has other parts. ' + snsParts(x) + '.');
 Object.assign(GENERATORS, {
-  // Star and spoon: a word heard, and its first part among the first parts of its group (and lll beside table and tree), each heard. Since
-  // round one's lesson check the third first part is lll, not duh, which differs from tuh only in voicing, the pair preschoolers most
-  // often take for one sound (Treiman, Broderick, Tincoff and Rodriguez 1998).
+  // Star and spoon: a word heard, and its first part beside two others (SNS4_FIRST_BESIDE), each heard. Since round one's lesson check duh
+  // is never one of them, since it differs from tuh only in voicing, the pair preschoolers most often take for one sound (Treiman,
+  // Broderick, Tincoff and Rodriguez 1998); since pass QZ neither is the word's own first sound where its first part has two.
   'p4-part-first': (rng) => {
-    const g = pick(rng, SNS4_GROUPS); const w = pick(rng, g); const first = snsFirst(w); const choices = shuffle(rng, g.length >= 3 ? g.map(snsFirst) : [...g.map(snsFirst), 'lll']);
+    const g = pick(rng, SNS4_GROUPS); const w = pick(rng, g); const first = snsFirst(w); const choices = shuffle(rng, [first, ...SNS4_FIRST_BESIDE[w]]);
     return { type: 'choice', story: 'Listen. ' + capFirst(w) + '.', printedStory: 'Listen to the word.', prompt: 'What is the first part of ' + w + '?', printed: 'Tap to hear each part. Which one is the first part of the word you hear?', choices, answer: first, heardChoices: true, aboutWords: [w],
       explain: 'The first part of ' + w + ' is ' + first + (first.includes('-') ? ', two sounds said together.' : '.'), visual: null, explainVisual: snsShow(w),
       whyNot: Object.fromEntries(choices.filter((c) => c !== first).map((c) => [c, { name: capFirst(c), why: 'is the first part of ' + snsWordOf(c) + '.' }])), alsoRight: [] };
   },
-  // Star and spoon: a first part heard, and the picture of its group that has it (a log, a cat or a pig beside table and tree, never the
-  // dog, whose duh differs from tuh only in voicing), the pictures' names said in the buttons' order.
+  // Star and spoon: a first part heard, and the picture that has it: a two-sound part beside its own group (a log, a cat or a pig beside
+  // table and tree), where only one picture has both sounds, and, since pass QZ, a one-sound part beside pictures that do not start with
+  // that sound (SNS4_PIC_BESIDE), the pictures' names said in the buttons' order.
   'p4-part-pic': (rng) => {
-    const g = pick(rng, SNS4_GROUPS); const w = pick(rng, g); const first = snsFirst(w); const three = shuffle(rng, g.length >= 3 ? g : [...g, pick(rng, ['log', 'cat', 'pig'])]);
+    const g = pick(rng, SNS4_GROUPS); const w = pick(rng, g); const first = snsFirst(w); const three = shuffle(rng, SNS4_PIC_BESIDE[w] ? [w, ...shuffle(rng, SNS4_PIC_BESIDE[w]).slice(0, 2)] : g.length >= 3 ? g : [...g, pick(rng, ['log', 'cat', 'pig'])]);
     return { type: 'choice', story: 'Listen to this first part. ' + capFirst(first) + '. Now listen to these three. ' + snsNames(three), keyStory: 'Listen to this first part. ' + capFirst(first) + '.', printedStory: 'Listen to the first part and the words.', prompt: 'Which one has that first part?', choices: three.map(snsPic), answer: snsPic(w), aboutWords: [w],
       explain: 'The first part of ' + w + ' is ' + first + '.', visual: null, explainVisual: snsShow(w),
       whyNot: Object.fromEntries(three.filter((x) => x !== w).map((x) => [snsPic(x), { name: 'The ' + x, why: 'starts with the first part ' + snsFirst(x) + ', and the first part you heard is ' + first + '.' }])), alsoRight: [] };
@@ -56413,9 +56422,10 @@ export const CLUE4_WHYS = [
 ];
 // How Ava felt, from what she did: the signs Feelings show teaches (a jump and a clap; a tear; a stomp and tight fists; hiding), each
 // said in the lines.
+// Since pass QZ the tear comes with a goodbye: a child cries when she is scared or mad too, and one of the two stood beside sad each time.
 export const CLUE4_FEELS = [
   { told: 'Ava jumped up and down and clapped.', who: 'Ava', feel: 'happy' },
-  { told: 'A tear rolled down Ava\'s cheek.', who: 'Ava', feel: 'sad' },
+  { told: 'Ava waved goodbye, and a tear rolled down her cheek.', who: 'Ava', feel: 'sad' },
   { told: 'Ava stomped her feet and made tight fists.', who: 'Ava', feel: 'mad' },
   { told: 'Ava hid under her blanket when the thunder boomed.', who: 'Ava', feel: 'scared' },
 ];
@@ -56661,10 +56671,10 @@ export const AROUND3_WHICH = {
 // lesson reads: fridge is said in no line). A red sign with eight sides says stop, since other red signs say other words, and a shop's
 // door can say open, since it can say closed too (round one's lesson reads). Since round two's read the door's story is the milk
 // carton's shape, you see a sign on a shop's door, and its explanation says when the sign says open, since hangs and then were said in
-// no line.
+// no line. Since pass QZ the carton's story says that its word tells us what is inside, since a real carton says open too, by its spout.
 export const AROUND3_SAYS = {
   stop: { told: 'A red sign with eight sides stands at the corner.', word: 'Stop', explain: 'Stop. A red sign with eight sides says stop, and it tells cars to stop.', why: 'is what the word on a red sign with eight sides says.' },
-  milk: { told: 'You see a word on a carton.', word: 'Milk', explain: 'Milk. The word on a milk carton says milk, and it tells us what is inside.', why: 'is what the word on a milk carton says.' },
+  milk: { told: 'You see a carton. Its word tells us what is inside.', word: 'Milk', explain: 'Milk. The word on a milk carton says milk, and it tells us what is inside.', why: 'is what the word on a milk carton says.' },
   door: { told: 'You see a sign on a shop\'s door.', word: 'Open', explain: 'Open. When the sign on a shop\'s door says open, it tells us that we can go in.', why: 'is what the word on a shop\'s door can say.' },
 };
 // Yes or no, four of each, every one a fact a line says: the question, its answer, the explanation, the reason a wrong tap hears (after
@@ -56739,7 +56749,7 @@ export const PRINT4_PEOPLE = { grandma: ['Grandma', 'Grandma', 'icon:grandma'], 
 export const PRINT4_TELLS = {
   stop: { look: 'icon:sign~stop', name: 'stop sign', says: 'says stop', tells: 'To stop', explain: 'To stop. A stop sign\'s print tells cars to stop.', meant: 'is what a stop sign tells us.' },
   box: { look: 'icon:box~crayons', name: 'crayon box', says: 'says crayons', tells: 'What is inside', explain: 'What is inside. The box\'s print says crayons.', meant: 'is what a box\'s print tells us.' },
-  note: { look: 'icon:note~love', name: 'note', says: 'says, I love you', tells: 'I love you', explain: 'I love you. Mom wrote it to tell Ana, I love you.', meant: 'is what Mom\'s note says.' },
+  note: { look: 'icon:note~love', name: 'note', says: 'says, I love you', tells: 'I love you', explain: 'I love you. This note\'s print says, I love you.', meant: 'is what a note can tell us.' },
 };
 // Which one tells us something, asked of each picture with print by what its print tells, in the lesson's words: the lead's question first,
 // and the same question with "print" and with "can tell". With one question to an answer, as the design gave them, a later round's rule
@@ -56765,15 +56775,17 @@ export const PRINT4_FRIENDS = [['Leo', 'Mia'], ['Ana', 'Ben']];
 // and now the best one-word rule, Yes when a row says a word or No, is right 62.5 percent (four rows of each, every word in at most one
 // more row of one answer than of the other). Each is keyed on what its explanation tells: the note's words, a key of its own, the
 // box, the stop sign, or Leo's words written down (written down, which talk written down's explanation tells too).
+// Since pass QZ (the keyless read) a row about a note says first who wrote it and what it says, its sixth field: only the lesson knew
+// Leo's note and Mom's, so weeks later both Yes and No held.
 export const PRINT4_YESNO = [
   ['Does all print say something?', 'Yes', 'Yes. All print says something, on a sign, a box, a page or a note.', 'would mean print does not say something, but all print says something.', ['all print']],
-  ['Does Mom\'s note tell Ana, I love you, even though Mom is not there?', 'Yes', 'Yes. Mom is not there, but her note still tells Ana, I love you.', 'would mean the note does not tell Ana, but it still tells her, I love you.', ['note']],
-  ['Does Leo\'s teacher write his words down on a note?', 'Yes', 'Yes. Leo says, I like dogs, and his teacher writes his words down on a note.', 'would mean his teacher does not write his words down, but the teacher writes them down.', ['written down']],
-  ['Does the box\'s print tell us what is inside?', 'Yes', 'Yes. The crayon box\'s print says crayons. It tells us what is inside.', 'would mean it does not, but it tells us what is inside.', ['box']],
-  ['Is Mom there when a grown-up reads the note to Ana?', 'No', 'No. Mom is not there, but a grown-up reads her note to Ana.', 'would mean Mom is there, but Mom is not there when the note is read.', ['writer']],
-  ['Does Leo\'s note say what Mia says?', 'No', 'No. The teacher wrote down Leo\'s words, and it still says, I like dogs.', 'would mean Leo\'s note says what Mia says, but it says what Leo says.', ['written down']],
+  ['Does the note still tell Ana, I love you?', 'Yes', 'Yes. Mom is not there, but her note still tells Ana, I love you.', 'would mean the note does not tell Ana, but it still tells her, I love you.', ['note'], 'Mom wrote, I love you, on a note for Ana. Now Mom is not there, and a grown-up reads it to Ana.'],
+  ['Are Leo\'s words on the note now?', 'Yes', 'Yes. Leo said, I like dogs, and his teacher wrote his words down on a note.', 'would mean the note does not have his words, but his teacher wrote them down.', ['written down'], 'Leo says, I like dogs! His teacher writes that on a note.'],
+  ['Does a crayon box\'s print tell us what is inside?', 'Yes', 'Yes. The crayon box\'s print says crayons. It tells us what is inside.', 'would mean it does not, but it tells us what is inside.', ['box']],
+  ['Does Mom have to be there for the note to tell Ana?', 'No', 'No. Mom is not there, but her note still tells Ana, I love you.', 'would mean the note tells Ana only when Mom is there, but it tells Ana without her.', ['writer'], 'Mom wrote a note for Ana. At lunch, a grown-up reads it to Ana.'],
+  ['Does the note say, I like cats?', 'No', 'No. The teacher wrote down Leo\'s words, so the note says, I like dogs.', 'would mean the note says what Mia said, but it says what Leo said.', ['written down'], 'Leo says, I like dogs! Mia says, I like cats! The teacher writes Leo\'s words on a note.'],
   ['Does a stop sign\'s print tell us what is inside?', 'No', 'No. A stop sign\'s print says stop, and it tells cars to stop.', 'would mean it tells us what is inside, but it tells cars to stop.', ['stop']],
-  ['Does Mom\'s note say, I like dogs?', 'No', 'No. Mom\'s note says, I love you.', 'would mean the note says, I like dogs, but it says, I love you.', ['note']],
+  ['Does the note say, I like dogs?', 'No', 'No. Mom\'s note says, I love you.', 'would mean the note says, I like dogs, but it says, I love you.', ['note'], 'Mom wrote a note for Ana\'s lunch box. It says, I love you.'],
 ];
 
 Object.assign(GENERATORS, {
@@ -56807,8 +56819,7 @@ Object.assign(GENERATORS, {
       explain: `The ${t.name}. Its print ${t.says}.`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries(Object.entries(PRINT4_TELLS).filter(([x]) => x !== k).map(([, o]) => [o.look, { name: `The ${o.name}'s print`, why: `${o.says}.` }])), alsoRight: [] }; },
   // Yes or no, a row of PRINT4_YESNO, four Yes and four No.
-  'p4-print-yesno': (rng) => { const [ask, answer, explain, why, about] = pick(rng, PRINT4_YESNO); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices: yesNo(rng), answer, aboutWords: [...about], explain, visual: null, explainVisual: null, whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; },
+  'p4-print-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, PRINT4_YESNO)),
 });
 
 // That is like me! (pre-K 3, pass NR's second wave, PK3 III.D.2): Ben's short stories, one sentence each in the lesson's shape, each about
@@ -56863,16 +56874,17 @@ export const LINK3_NOT = [
 // hears after Yes or No. Four stories and the four comments the lesson's friends say of them, crossed, so each story and each comment is
 // a Yes once and a No once: a child who heard only the story, or only the comment, is right half the time, as by chance (a No row's
 // comment is another story's connection, each the comment of a story that shares nothing with the one it is offered beside). Each
-// friend says one comment, so who speaks tells nothing either.
+// friend says one comment, so who speaks tells nothing either. Since pass QZ the No rows are paired again, so none is a thought a child
+// could truly have of her own life (we take our puppy to the park, and a puppy is a birthday present).
 export const LINK3_YESNO = [
   ['puppy', 'Mia', 'I have a puppy!', 'Yes', 'Yes. Ben got a new puppy, and Mia has a puppy too.', 'would mean it is not a connection, but Mia has a puppy, like Ben.'],
-  ['puppy', 'Leo', 'I go to the park!', 'No', 'No. Ben\'s story has no park in it, so that is not a connection.', 'would mean it is a connection, but there is no park in Ben\'s story.'],
+  ['puppy', 'Sam', 'My tower fell down once!', 'No', 'No. Ben\'s story has no tower in it, so that is not a connection.', 'would mean it is a connection, but there is no tower in Ben\'s story.'],
   ['park', 'Leo', 'I go to the park!', 'Yes', 'Yes. Ben went to the park, and Leo goes to the park too.', 'would mean it is not a connection, but Leo goes to the park, like Ben.'],
-  ['park', 'Sam', 'My tower fell down once!', 'No', 'No. Ben\'s story has no tower in it, so that is not a connection.', 'would mean it is a connection, but there is no tower in Ben\'s story.'],
+  ['park', 'Ana', 'I had a birthday cake!', 'No', 'No. Ben\'s story has no cake in it, so that is not a connection.', 'would mean it is a connection, but there is no cake in Ben\'s story.'],
   ['tower', 'Sam', 'My tower fell down once!', 'Yes', 'Yes. Ben\'s tower fell down, and Sam\'s tower fell down once too.', 'would mean it is not a connection, but Sam\'s tower fell down, like Ben\'s.'],
-  ['tower', 'Ana', 'I had a birthday cake!', 'No', 'No. Ben\'s story has no cake in it, so that is not a connection.', 'would mean it is a connection, but there is no cake in Ben\'s story.'],
+  ['tower', 'Mia', 'I have a puppy!', 'No', 'No. Ben\'s story has no puppy in it, so that is not a connection.', 'would mean it is a connection, but there is no puppy in Ben\'s story.'],
   ['cake', 'Ana', 'I had a birthday cake!', 'Yes', 'Yes. Ben had a birthday cake, and Ana had one too.', 'would mean it is not a connection, but Ana had a birthday cake, like Ben.'],
-  ['cake', 'Mia', 'I have a puppy!', 'No', 'No. Ben\'s story has no puppy in it, so that is not a connection.', 'would mean it is a connection, but there is no puppy in Ben\'s story.'],
+  ['cake', 'Leo', 'I go to the park!', 'No', 'No. Ben\'s story has no park in it, so that is not a connection.', 'would mean it is a connection, but there is no park in Ben\'s story.'],
 ];
 // How did they both feel: Ben's feeling in a story, and a friend who says the same thing happened, naming no feeling (the lead's design).
 // Each thing that happens comes in two stories, one sad and one happy (a tower that fell down, a rainy day, a trip to the park), mirrored
@@ -57054,9 +57066,10 @@ Object.assign(GENERATORS, {
   // Which one is a connection: one of the story's two comments, beside a comment of each of two other stories, shuffled. A wrong comment of a
   // friend's own life is not like the story, where pre-K 3's is not about it: an answer that tells of another story says about, and a reason
   // saying a word of the answer the question never said is held back from a first wrong tap (whyNotNamesAnswer), which "is not about
-  // Penguin's story" was (the engineer's build).
+  // Penguin's story" was (the engineer's build). Since pass QZ the crab who dug in the sand never stands beside Snail's seed, since we
+  // dig a hole to plant a seed, which is a fair connection.
   'p4-link-which': (rng) => { const k = pick(rng, Object.keys(LINK4_STORIES)); const s = LINK4_STORIES[k]; const c = pick(rng, s.comments);
-    const others = shuffle(rng, Object.keys(LINK4_STORIES).filter((x) => x !== k)).slice(0, 2).map((x) => pick(rng, LINK4_STORIES[x].comments));
+    const others = shuffle(rng, Object.keys(LINK4_STORIES).filter((x) => x !== k)).slice(0, 2).map((x) => pick(rng, LINK4_STORIES[x].comments.filter((o) => !(k === 'snail' && /dug/.test(o.said)))));
     return { type: 'choice', story: `Listen. ${s.told}`, prompt: 'Which one is a connection to the story?', choices: shuffle(rng, [c.said, ...others.map((o) => o.said)]), answer: c.said, heardChoices: true, aboutWords: [k],
       explain: `${c.said} That is a connection, because ${c.because}.`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries(others.map((o) => [o.said, o.kind === 'own' ? { name: linkSaid(o.said), why: `is not like ${s.name}'s story.` } : { name: `The story about ${o.story}`, why: `is not like ${s.name}'s story.` }])), alsoRight: [] }; },
@@ -81561,12 +81574,12 @@ const BOOKS4_LIKE = [
   ['Pascal loves trucks.', 'Pascal', 'truck'], ['Pascal loves dogs.', 'Pascal', 'dog'], ['Pascal loves the sea.', 'Pascal', 'sea'],
   ['Agatha loves trucks.', 'Agatha', 'truck'], ['Agatha loves dogs.', 'Agatha', 'dog'], ['Agatha loves the sea.', 'Agatha', 'sea'],
   ['You love trucks.', 'you', 'truck'], ['You love dogs.', 'you', 'dog'], ['You love the sea.', 'you', 'sea']];
-// Which one can a child read? What the child wants, and the thing with words that tells it: the foods to pick (a menu), what to buy (a
+// Which one should a child read (since pass QZ, since she can read any of them)? What the child wants, and the thing with words that tells it: the foods to pick (a menu), what to buy (a
 // list), something kind for a birthday (a card) and stories and pictures that are not in a book (a magazine), two rows of each, one for
 // each child; the answer and two of the other three, each wrong one with what it is for, in the lines' words.
 const BOOKS4_FOR = { menu: 'tells us the foods we can pick.', list: 'is for remembering what to buy.', card: 'can say something kind.', magazine: 'has stories and pictures.' };
 const BOOKS4_READ = [
-  ['Agatha wants to know the foods she can pick to eat.', 'Agatha', 'menu'], ['Pascal wants to know the foods he can pick to eat.', 'Pascal', 'menu'],
+  ['Agatha is at a restaurant, and she wants to know the foods she can pick to eat.', 'Agatha', 'menu'], ['Pascal is at a restaurant, and he wants to know the foods he can pick to eat.', 'Pascal', 'menu'],
   ['Agatha wants to remember what to buy at the store.', 'Agatha', 'list'], ['Pascal wants to remember what to buy at the store.', 'Pascal', 'list'],
   ['A friend wrote something kind for Agatha\'s birthday.', 'Agatha', 'card'], ['A friend wrote something kind for Pascal\'s birthday.', 'Pascal', 'card'],
   ['Agatha wants to read stories and look at pictures, but not in a book.', 'Agatha', 'magazine'], ['Pascal wants to read stories and look at pictures, but not in a book.', 'Pascal', 'magazine']];
@@ -81574,18 +81587,19 @@ const BOOKS4_READ = [
 // time, or tell it yourself, in your own words, when there is no book, three rows of each. No row's moment says look, read, tell, again
 // or yourself, the answers' own words (the rules test's echo check), and each wrong way's reason is said against its moment. Each choice is
 // short (Tell it yourself, where Tell it in your own words took 90 percent of its tile's line at 320 pixels in the test page, past the
-// 85 percent a phone's wider font leaves room for), so no tile wraps and none tells an answer by its height.
+// 85 percent a phone's wider font leaves room for), so no tile wraps and none tells an answer by its height. Since pass QZ a read row
+// wants every word of the book: a child who tells the story herself hears it one more time as well, but in her own words.
 const BOOKS4_LOOK = 'Look again'; const BOOKS4_READ_AGAIN = 'Read it again'; const BOOKS4_TELL = 'Tell it yourself';
 const BOOKS4_STAY = [
-  ['You saw the pictures fast, and you want to find something new.', 'look'], ['You want to find something new in the pictures.', 'look'], ['You want to see something new in your book.', 'look'],
-  ['The story ended, and you want to hear it one more time.', 'read'], ['You love your book, and you want to hear the whole story one more time.', 'read'], ['You want to hear your favorite story one more time.', 'read'],
+  ['You saw the pictures fast, and you want to find something new.', 'look'], ['You want to find something new in the pictures.', 'look'], ['You love the pictures, and you want to find more in them.', 'look'],
+  ['The story ended, and you want to hear every word of it one more time.', 'read'], ['You love your book, and you want to hear every word in it one more time.', 'read'], ['You want to hear every word of your favorite book one more time.', 'read'],
   ['Your friend did not hear the story, and you have no book.', 'tell'], ['You want your friend to know the story, and you have no book.', 'tell'], ['Your friend wants to hear the story, and you have no book.', 'tell']];
 const BOOKS4_WAY = { look: BOOKS4_LOOK, read: BOOKS4_READ_AGAIN, tell: BOOKS4_TELL };
 const BOOKS4_STAY_WHY = {
-  look: { [BOOKS4_READ_AGAIN]: 'is for hearing the whole story one more time.', [BOOKS4_TELL]: 'is for telling the story, and you want to find something new.' },
-  read: { [BOOKS4_LOOK]: 'is for finding something new in the pictures.', [BOOKS4_TELL]: 'is for telling the story yourself, and you want to hear it.' },
+  look: { [BOOKS4_READ_AGAIN]: 'is for hearing every word of the book one more time.', [BOOKS4_TELL]: 'is for telling the story, and you want to find something new.' },
+  read: { [BOOKS4_LOOK]: 'is for finding something new in the pictures.', [BOOKS4_TELL]: 'is for telling the story in your own words, and you want to hear the book\'s words.' },
   tell: { [BOOKS4_LOOK]: 'is for when the book is with you, and you have no book.', [BOOKS4_READ_AGAIN]: 'is for when the book is with you, and you have no book.' } };
-const BOOKS4_STAY_EXPLAIN = { look: 'Look again. When you look again, you can find something new.', read: 'Read it again. You get to hear the whole story one more time.', tell: 'Tell it yourself. You can tell a story in your own words, even with no book.' };
+const BOOKS4_STAY_EXPLAIN = { look: 'Look again. When you look again, you can find something new.', read: 'Read it again. You get to hear every word of the book one more time.', tell: 'Tell it yourself. You can tell a story in your own words, even with no book.' };
 // Yes or no about picking and reading, four of each, each a fact a line says, each key holding one Yes row and one No row, so a round that
 // leaves a key out leans neither way: the magazine rows share the read bank's magazine key, since its explanation answers them. Rows that
 // a read question's key or explanation could leave out alone (a menu's row keyed to the menu and the list, and one kept after any read
@@ -81600,7 +81614,7 @@ const BOOKS4_YESNO = [
   ['Do we turn the pages one at a time?', 'Yes', 'Yes. We turn the pages of a book one at a time.', 'would mean we do not, but we turn them one at a time.', ['yn pages']],
   ['Do we turn all the pages at once?', 'No', 'No. We turn the pages one at a time, not all at once.', 'would mean all at once, but we turn them one at a time.', ['yn pages']],
   ['Does a magazine have stories and pictures?', 'Yes', 'Yes. A magazine has stories and pictures.', 'would mean a magazine has no stories or pictures, but it has stories and pictures.', ['read magazine']],
-  ['Does a magazine tell us the foods we can pick?', 'No', 'No. A menu tells us the foods we can pick. A magazine has stories and pictures.', 'would mean a magazine tells us that, but a menu does.', ['read magazine']],
+  ['Is a magazine a menu?', 'No', 'No. A magazine has stories and pictures, and a menu tells us the foods we can pick.', 'would mean a magazine is a menu, but a menu tells us the foods we can pick.', ['read magazine']],
   ['Is it okay to pick your favorite book again?', 'Yes', 'Yes. You can pick a favorite again, or try a new one.', 'would mean just one time, but you can pick a favorite again.', ['yn favorite']],
   ['Do you have to pick a new book every time?', 'No', 'No. You can pick your favorite book again, or try a new one.', 'would mean a new book every time, but you can pick a favorite again.', ['yn favorite']]];
 // A page shown above a question (a page of a picture book, by its place).
@@ -81640,7 +81654,7 @@ Object.assign(GENERATORS, {
       whyNot: Object.fromEntries(all.filter((b) => b !== book).map((b) => [`icon:book~${b}`, { name: BOOKS4_BOOK[b][0], why: BOOKS4_BOOK[b][1] }])), alsoRight: [], aboutWords: [`love ${book}`] }; },
   // Pick a book (pre-K 4): which thing with words a child can read for what the child wants, beside two of the other three.
   'p4-pick-read': (rng) => { const [story, who, thing] = pick(rng, BOOKS4_READ); const others = shuffle(rng, Object.keys(BOOKS4_FOR).filter((t) => t !== thing)).slice(0, 2);
-    return { type: 'choice', story, prompt: `Which one can ${who} read?`, choices: shuffle(rng, [thing, ...others].map((t) => `icon:${t}`)), answer: `icon:${thing}`,
+    return { type: 'choice', story, prompt: `Which one should ${who} read?`, choices: shuffle(rng, [thing, ...others].map((t) => `icon:${t}`)), answer: `icon:${thing}`,
       explain: `The ${thing}. A ${thing} ${BOOKS4_FOR[thing]}`, visual: null, explainVisual: null,
       whyNot: Object.fromEntries(others.map((t) => [`icon:${t}`, { name: `The ${t}`, why: BOOKS4_FOR[t] }])), alsoRight: [], aboutWords: [`read ${thing}`] }; },
   // Pick a book (pre-K 4): what you can do to stay with a book a little longer, the three ways on every question.
@@ -81747,16 +81761,18 @@ const DAS3_ASK_WHY = { [DAS3_ASK[0]]: 'something', [DAS3_ASK[1]]: 'someone' };
 // and do not have to (line 2's what you may draw, line 12's not the same as the book) hold one key, and its Yes and No asked the other
 // way (line 12's a drawing about the story shows something from it, line 13's draw something from it, and a thing or a kite the story
 // does not have) the other, so each key's four rows answer one another and a round asks one of each key at most; the two keys hold as
-// many rows, so a round or a dose that asks one key, or both, leans neither way by the stem.
+// many rows, so a round or a dose that asks one key, or both, leans neither way by the stem. Since pass QZ no row asks for leave (is it
+// okay): a child who adds a kite to her own drawing does nothing wrong, and was told no. The rows ask whether a drawing is about a story,
+// a kite and a dog the story has (Yes) and a kite and a dog it does not have (No), so that stem, too, is Yes as often as No.
 const DAS3_YESNO = [
   ['Does your drawing have to look the same as the book?', 'No', 'No. Your drawing does not have to look the same as the book.', 'would mean it has to look the same as the book, but it does not.', ['yn okay']],
   ['Do you have to draw the whole story?', 'No', 'No. You do not have to draw the whole story.', 'would mean you have to draw the whole story, but you do not.', ['yn okay']],
-  ['Is it okay to draw the part you liked best?', 'Yes', 'Yes. It is okay to draw the part you liked best.', 'would mean it is not okay, but it is okay to draw the part you liked best.', ['yn okay']],
-  ['Is it okay to draw someone in the story?', 'Yes', 'Yes. It is okay to draw someone in the story.', 'would mean it is not okay, but it is okay to draw someone in the story.', ['yn okay']],
+  ['If a story has a kite, is a drawing of the kite about that story?', 'Yes', 'Yes. A drawing that shows something from the story is about it.', 'would mean the kite is not about that story, but the story has a kite.', ['yn okay']],
+  ['If a story has a dog, is a drawing of the dog about that story?', 'Yes', 'Yes. A drawing that shows something from the story is about it.', 'would mean the dog is not about that story, but the story has a dog.', ['yn okay']],
   ['Does a drawing about the story have to show something from the story?', 'Yes', 'Yes. Any drawing that shows something from the story is about it.', 'would mean it does not, but a drawing about the story shows something from the story.', ['yn about']],
   ['To draw about a story, do you have to draw something from it?', 'Yes', 'Yes. A drawing about the story shows something from the story.', 'would mean you do not, but a drawing about the story shows something from it.', ['yn about']],
-  ['To draw about a story, is it okay to draw a thing the story does not have?', 'No', 'No. A drawing about the story shows something from the story.', 'would mean a thing the story does not have is about it, but it is not.', ['yn about']],
-  ['If a story has no kite, is it okay to draw a kite about it?', 'No', 'No. That story has no kite, so a kite is not about it.', 'would mean a kite is about that story, but the story has no kite.', ['yn about']]];
+  ['If a story has no kite, is a drawing of a kite about that story?', 'No', 'No. That story has no kite, so a kite is not about it.', 'would mean a kite is about that story, but the story has no kite.', ['yn about']],
+  ['If a story has no dog, is a drawing of a dog about that story?', 'No', 'No. That story has no dog, so a dog is not about it.', 'would mean a dog is about that story, but the story has no dog.', ['yn about']]];
 // Draw and write about a story (pre-K 4): the letter a child can write beside a drawing for the first sound of a word it shows, four
 // letters whose sounds pre-K 4's letters lessons teach and its lines say by name (B, K, D and M), each word's first sound its letter's
 // plain sound and none a hiss. The letter is picked first, so each is the answer a quarter of the time, and its wrong letters are two of
@@ -81773,21 +81789,27 @@ const DAWS4_KIDS = [['Enya', 'her', 'she'], ['Elmer', 'his', 'he']];
 const DAWS4_SLOW = 'Say the word slowly'; const DAWS4_DOWN = 'Write the word down';
 const DAWS4_HELP = [['Enya', 'hear', 'dog'], ['Enya', 'see', 'kite'], ['Elmer', 'hear', 'kite'], ['Elmer', 'see', 'dog'],
   ['Enya', 'hear', 'mud'], ['Enya', 'see', 'ball'], ['Elmer', 'hear', 'ball'], ['Elmer', 'see', 'mud']];
-// Yes or no about writing and drawing, four of each, each row a fact a line says, no row about a story it does not tell (since pass OD's
+// Yes or no about writing and drawing, six of each, each row a fact a line says, no row about a story it does not tell (since pass OD's
 // round two, R2-F 2: the dog's story's two rows asked about a story the question never told). Each stem asks as often with Yes as with No
 // (R2-F 1: as round one left them, a child who tapped by the stem read 66.0 to 75.3 percent in rounds). The lines' own Is it okay and do
 // not have to about writing (lines 10 and 11) hold one key, and the Yes and No asked the other way about drawing (line 13's we draw a part
 // of the story, and line 2's tower and kite the story has none of) the other, each key four rows, so a round or a dose that asks one key,
-// or both, leans neither way by the stem.
+// or both, leans neither way by the stem. Since pass QZ no row asks for leave (is it okay): a grown-up lets a child draw any tower she
+// likes, so the rows ask whether a drawing is about the story, a tower and a kite it has (Yes) and has none of (No), in a third key of
+// their own, line 3's beginning and end took their place, and the two about writing ask without a stem.
 const DAWS4_YESNO = [
-  ['Is it okay to write just the first letter of a word?', 'Yes', 'Yes. Just the first letter is a great start.', 'would mean it is not okay, but just the first letter is a great start.', ['yn write']],
+  ['When you write a word, is just the first letter a great start?', 'Yes', 'Yes. Just the first letter is a great start.', 'would mean it is not a great start, but it is.', ['yn write']],
   ['Does your writing have to be just right?', 'No', 'No. Your writing does not have to be just right.', 'would mean it has to be just right, but it does not.', ['yn write']],
-  ['Is it okay to ask a grown-up to help?', 'Yes', 'Yes. It is okay to ask a grown-up to help, as much as you need.', 'would mean it is not okay, but it is okay to ask a grown-up to help.', ['yn write']],
+  ['When you write, can a grown-up help you?', 'Yes', 'Yes. You can ask a grown-up to help, as much as you need.', 'would mean a grown-up does not help, but a grown-up can help you write.', ['yn write']],
   ['Do you have to write every letter by yourself?', 'No', 'No. You do not have to write every letter by yourself.', 'would mean you have to write every letter by yourself, but you do not.', ['yn write']],
   ['Does a drawing about the story have to show a part of the story?', 'Yes', 'Yes. A drawing about the story shows a part of it, the beginning or the end.', 'would mean it does not, but a drawing about the story shows a part of the story.', ['yn about']],
   ['To draw about a story, do you have to draw a part of it?', 'Yes', 'Yes. A drawing about the story shows a part of it.', 'would mean you do not, but a drawing about the story shows a part of it.', ['yn about']],
-  ['If a story has no tower, is it okay to draw a tower about it?', 'No', 'No. That story has no tower, so a tower is not about it.', 'would mean a tower is about that story, but the story has no tower.', ['yn about']],
-  ['If a story has no kite, is it okay to draw a kite about it?', 'No', 'No. That story has no kite, so a kite is not about it.', 'would mean a kite is about that story, but the story has no kite.', ['yn about']]];
+  ['Is the end of a story what happened first?', 'No', 'No. The end is what happened last.', 'would mean the end is what happened first, but the end is what happened last.', ['yn about']],
+  ['Is the beginning of a story what happened last?', 'No', 'No. The beginning is what happened first.', 'would mean the beginning is what happened last, but the beginning is what happened first.', ['yn about']],
+  ['If a story has a tower, is a drawing of the tower about that story?', 'Yes', 'Yes. That story has a tower, so a tower is about it.', 'would mean the tower is not about that story, but the story has a tower.', ['yn has']],
+  ['If a story has a kite, is a drawing of the kite about that story?', 'Yes', 'Yes. That story has a kite, so a kite is about it.', 'would mean the kite is not about that story, but the story has a kite.', ['yn has']],
+  ['If a story has no tower, is a drawing of a tower about that story?', 'No', 'No. That story has no tower, so a tower is not about it.', 'would mean a tower is about that story, but the story has no tower.', ['yn has']],
+  ['If a story has no kite, is a drawing of a kite about that story?', 'No', 'No. That story has no kite, so a kite is not about it.', 'would mean a kite is about that story, but the story has no kite.', ['yn has']]];
 Object.assign(GENERATORS, {
   // Draw about the story (pre-K 3): which drawing is about the story, beside a drawing of another story.
   'p3-das-which': (rng) => dasWhich(rng, DAS3_STORIES, DAS3_SHOWS, 2),
@@ -81876,13 +81898,16 @@ const WRITE3_WHO = [
   ['At home, Lars says the words for a card.', 'home', 'Lars'], ['At home, Nessa says the words for a card.', 'home', 'Nessa'], ['At home, you say the words for a note to a friend.', 'home', 'you']];
 const WRITE3_GRAND = { grandma: 'Grandma', grandpa: 'Grandpa' };
 // Which words tell what it means? Our note, a drawing of a cake and a drawing of flowers, each with its meaning, the explanation, what a
-// wrong tap on its meaning hears it goes with, and its picture; every question offers all three meanings, and its setup never says which
-// one it shows.
+// wrong tap on its meaning hears it goes with, and its picture; every question offers all three meanings, and a drawing's setup never says
+// which one it shows.
 const WRITE3_MEANS = {
   note: ['It says thank you!', 'It says thank you! Our note says thank you to our bus driver.', 'goes with our note to our bus driver.', 'note~thanks'],
   cake: ['It was my birthday!', 'It was my birthday! The drawing shows a cake with candles.', 'goes with a drawing of a cake with candles.', 'drawing~cake'],
   flowers: ['We planted flowers!', 'We planted flowers! The drawing shows flowers growing in the ground.', 'goes with a drawing of flowers in the ground.', 'drawing~flowers'] };
 const WRITE3_SHOWS = ['Lars shows something to our class.', 'Nessa shows something to our class.', 'Here is something from our class.'];
+// The note's own three setups (pass QZ): only the lesson knew that the page with a bus and a heart is our note to our bus driver, and a
+// child who meets it weeks later could take it for a birthday card, so the setup says what it is. The two drawings keep the three above.
+const WRITE3_SHOWS_NOTE = ['Here is our note to our bus driver.', 'Lars holds up our note to our bus driver.', 'Nessa holds up our note to our bus driver.'];
 // What can our teacher ask? Before we write, What should we say?, and about a drawing a child holds up, What does it show?, four rows of
 // each. No setup says say, should or show, the answers' own words (the rules test's echo check). The row: the setup, the moment, and whose
 // drawing it is.
@@ -81947,20 +81972,22 @@ const BOOK4_SAY = [
 // reads as reading aloud (R1-L2 9), nor as whose the idea is (R2-F 5: "Is the idea for each page our teacher's?" ended on a possessive).
 // Since round two (R2-F 1) no row asks by Is it okay or have to: the one have to that was No, a page not having to be perfect, stood
 // alone among the rows no other bank's key holds, and the have to that was Yes, under the fits bank's animals, asks whether each idea is
-// an animal; who tells what a page means is asked each way.
+// an animal; who tells what a page means is asked each way. Since pass QZ (the keyless read) a row about our book, or about one child's
+// page, says first what the book is or what the child said and did, since only the lesson knew, and the same lesson's fits bank makes a
+// book about things we ride in too.
 const BOOK4_YESNO = [
-  ['Does our teacher write the words a child says?', 'Yes', 'Yes. A child says the words, and our teacher writes them.', 'would mean our teacher does not, but our teacher writes the words a child says.', ['yn writes']],
-  ['Does our teacher give the idea for each page?', 'No', 'No. Each of us gave an idea, and our teacher wrote our words.', 'would mean our teacher gave each idea, but each of us gave an idea.', ['yn writes']],
+  ['Did our teacher write the words Lakshmi said?', 'Yes', 'Yes. Lakshmi said the words, and our teacher wrote them.', 'would mean our teacher wrote other words, but the page has the words Lakshmi said.', ['yn writes'], 'Lakshmi said, My cat naps. Our teacher wrote that on her page.'],
+  ['Did our teacher give the idea for Lakshmi\'s page?', 'No', 'No. Lakshmi gave the idea, and our teacher wrote her words.', 'would mean our teacher gave the idea, but Lakshmi gave it.', ['yn writes'], 'Our teacher asked, What animal do you love? Lakshmi said, My cat!'],
   ['Do the words on a page tell the same idea as its drawing?', 'Yes', 'Yes. The words and the drawing tell the same idea.', 'would mean they do not, but they tell the same idea.', ['yn same']],
-  ['Is each page of our book about the same animal?', 'No', 'No. Lakshmi\'s page is about her cat, and Nevin\'s page is about his dog.', 'would mean all the pages are about one animal, but there is a cat and a dog.', ['yn same']],
+  ['Is Nevin\'s page about the same animal as Lakshmi\'s page?', 'No', 'No. Lakshmi\'s page is about a cat, and Nevin\'s page is about a dog.', 'would mean the pages are about one animal, but there is a cat and a dog.', ['yn same'], 'Lakshmi\'s page is about her cat, and Nevin\'s page is about his dog.'],
   ['Do the words on Nevin\'s page say, My dog runs?', 'Yes', 'Yes. The words on Nevin\'s page say, My dog runs.', 'would mean Nevin\'s page does not say it, but it says, My dog runs.', ['yn nevin'], 'Here is Nevin\'s page.', 'page~dog'],
   ['Do the words on Nevin\'s page say, My cat naps?', 'No', 'No. The words on Nevin\'s page say, My dog runs.', 'would mean Nevin\'s page says, My cat naps, but it says, My dog runs.', ['yn nevin'], 'Here is Nevin\'s page.', 'page~dog'],
   ['When you share your page, do you tell what it means?', 'Yes', 'Yes. When we share, we tell what our page means.', 'would mean you do not, but you tell what it means.', ['yn share']],
-  ['When you share your page, does a friend tell what it means?', 'No', 'No. When we share, we tell what our page means.', 'would mean a friend tells what it means, but you tell it.', ['yn share']],
+  ['Did our teacher tell what Nevin\'s page means?', 'No', 'No. Nevin shared his page, and he said what it means.', 'would mean our teacher said what it means, but Nevin said it.', ['yn share'], 'Nevin shared his page. He said, This is my dog!'],
   ['Does a pig fit a book about animals?', 'Yes', 'Yes. The pig is an animal, so it fits.', 'would mean the pig does not fit, but the pig is an animal.', ['fits animals']],
   ['Does a boat fit a book about animals?', 'No', 'No. The boat is a thing we ride in.', 'would mean the boat fits, but the boat is a thing we ride in.', ['fits animals']],
-  ['Is each idea for our book an animal?', 'Yes', 'Yes. Our book is about animals, so each idea is an animal.', 'would mean an idea is not an animal, but our book is about animals.', ['fits animals']],
-  ['Is our class book about things we ride in?', 'No', 'No. Our class book is about animals. It is called Animals we love.', 'would mean our book is about things we ride in, but it is about animals.', ['fits animals']]];
+  ['Should each idea for our book be an animal?', 'Yes', 'Yes. Our book is about animals, so each idea is an animal.', 'would mean any idea fits, but our book is about animals.', ['fits animals'], 'Our class is making a book called Animals we love.'],
+  ['Is our book about things we ride in?', 'No', 'No. Our book is about animals. It is called Animals we love.', 'would mean our book is about things we ride in, but it is about animals.', ['fits animals'], 'Our class is making a book called Animals we love.']];
 Object.assign(GENERATORS, {
   // We write together (pre-K 3): which idea fits what our class is writing, a list for a picnic, a story about the sea or one about a farm.
   'p3-together-fits': (rng) => writeFitsQuestion(rng, WRITE3_FITS, 'Which idea fits?'),
@@ -81973,7 +82000,7 @@ Object.assign(GENERATORS, {
       whyNot: { [wrong]: home ? { name: 'Our teacher', why: `writes our words at school, and ${who} ${be} at home.` } : { name, why: `can write your words at home, and ${who} ${be} at school.` } },
       alsoRight: home ? [`${other} can write them at home too.`] : [], aboutWords: [`who ${place}`] }; },
   // We write together (pre-K 3): which words tell what our note or a drawing means, the picture shown above the three meanings.
-  'p3-together-means': (rng) => { const story = pick(rng, WRITE3_SHOWS); const all = Object.keys(WRITE3_MEANS); const key = pick(rng, all); const [answer, explain, , picture] = WRITE3_MEANS[key];
+  'p3-together-means': (rng) => { const all = Object.keys(WRITE3_MEANS); const key = pick(rng, all); const story = pick(rng, key === 'note' ? WRITE3_SHOWS_NOTE : WRITE3_SHOWS); const [answer, explain, , picture] = WRITE3_MEANS[key];
     return { type: 'choice', story, prompt: 'Which words tell what it means?', choices: shuffle(rng, all.map((k) => WRITE3_MEANS[k][0])), answer, explain, visual: { kind: 'icon', name: picture }, explainVisual: null,
       whyNot: Object.fromEntries(all.filter((k) => k !== key).map((k) => [WRITE3_MEANS[k][0], { name: WRITE3_MEANS[k][0].replace(/!$/, ''), why: WRITE3_MEANS[k][2] }])), alsoRight: [], aboutWords: [`means ${key}`] }; },
   // We write together (pre-K 3): what our teacher can ask, before we write or about a drawing a child holds up.
@@ -82048,20 +82075,22 @@ const BETTER3_SWATCHES = ['red', 'yellow', 'blue'];
 // keeps to More Info's 18 words. Four of each, so each question is right a third of the time, and one of each kind keyed to itself alone
 // (the thank you, the moon and the blue ball), so a triple dose, which leaves this bank the rows no other bank's key has taken, still leans
 // to none of the three (with the moon alone keyed so, What can we take out? answered 45 percent of triple doses' questions).
+// Since pass QZ each setup says what the trouble is, in the lines' own words, and the question is which one fits best: a grown-up can ask
+// any of the three about any drawing, and a cow in the sea is not right either, so What can we change? was a fair answer told no.
 export const BETTER3_ASKS = { add: 'What can we add?', out: 'What can we take out?', change: 'What can we change?' };
 const BETTER3_ASK_FOR = { add: 'is for something missing', out: 'is for what does not belong', change: 'is for what is not right' };
 export const BETTER3_MOMENTS = [
-  ['drawing~notail', 'Look at our cat drawing.', 'add', 'cat', 'Our cat has no tail, so we can add a tail.', 'our cat has no tail'],
-  ['drawing~nodoor', 'Look at our house drawing.', 'add', 'house', 'Our house has no door, so we can add a door.', 'our house has no door'],
-  ['drawing~nowheel', 'Look at our car drawing.', 'add', 'car', 'Our car has just one wheel, so we can add a wheel.', 'our car has just one wheel'],
+  ['drawing~notail', 'Our cat drawing is missing its tail.', 'add', 'cat', 'Our cat has no tail, so we can add a tail.', 'our cat has no tail'],
+  ['drawing~nodoor', 'Our house drawing is missing its door.', 'add', 'house', 'Our house has no door, so we can add a door.', 'our house has no door'],
+  ['drawing~nowheel', 'Our car drawing is missing a wheel.', 'add', 'car', 'Our car has just one wheel, so we can add a wheel.', 'our car has just one wheel'],
   ['bus', 'Our note to the bus driver forgot to say thank you.', 'add', 'note thanks', 'Our note forgot to say thank you, so we add it.', 'our note forgot thank you'],
-  ['drawing~farmfish', 'Look at our farm drawing.', 'out', 'farm', 'A fish does not belong in the sky, so we take it out.', 'a fish does not belong there'],
-  ['drawing~seacow', 'Look at our sea drawing.', 'out', 'sea', 'A cow does not belong in the sea, so we take it out.', 'a cow does not belong there'],
-  ['bus', 'Our note to the bus driver says, Thank you for our bus rides, and we like the moon.', 'out', 'note moon', 'The moon is not about our bus, so we take that part out.', 'the moon is not about our bus'],
-  ['bus', 'Our note says, Our bus is red.', 'change', 'change bus', 'Our bus is yellow, so we change red to yellow.', 'our bus is not red'],
-  ['ball', 'Our note says, Our ball is blue.', 'change', 'change ball', 'Our ball is red, so we change blue to red.', 'our ball is not blue'],
-  ['fish', 'Our note says, Our fish is yellow.', 'change', 'change fish', 'Our fish is blue, so we change yellow to blue.', 'our fish is not yellow'],
-  ['ball', 'We colored our ball blue in our drawing, but our ball is red.', 'change', 'color ball', 'Our ball is red, so we color it red.', 'our ball is not blue'],
+  ['drawing~farmfish', 'A fish is up in the sky of our farm drawing, and it does not belong there.', 'out', 'farm', 'A fish does not belong in the sky, so we take it out.', 'a fish does not belong there'],
+  ['drawing~seacow', 'A cow is standing in the water of our sea drawing, and it does not belong there.', 'out', 'sea', 'A cow does not belong in the sea, so we take it out.', 'a cow does not belong there'],
+  ['bus', 'Our note to the bus driver says, Thank you for our bus rides, and we like the moon. The moon does not belong there.', 'out', 'note moon', 'The moon is not about our bus, so we take that part out.', 'the moon is not about our bus'],
+  ['bus', 'Our note says, Our bus is red. But our bus is yellow.', 'change', 'change bus', 'Our bus is yellow, so we change red to yellow.', 'our bus is a different color'],
+  ['ball', 'Our note says, Our ball is blue. But our ball is red.', 'change', 'change ball', 'Our ball is red, so we change blue to red.', 'our ball is a different color'],
+  ['fish', 'Our note says, Our fish is yellow. But our fish is blue.', 'change', 'change fish', 'Our fish is blue, so we change yellow to blue.', 'our fish is a different color'],
+  ['ball', 'We colored our ball blue in our drawing, but our ball is red.', 'change', 'color ball', 'Our ball is red, so we color it red.', 'our ball is a different color'],
 ];
 // Yes or no, ten of each, every one a fact a line says: the question, its answer, the explanation, the reason a wrong tap hears (after Yes
 // or No), its key, and the picture and setup a row about a drawing or a note shows. Since pass OD's round one the house and the car are
@@ -82072,7 +82101,8 @@ export const BETTER3_MOMENTS = [
 // child who tapped by the stem in triple doses, where the farm's and the sea's are taken), so line 2's look again asks without it; and
 // (R2-F 6) the time is asked in the lines' own words, a first try, beside its twin. Each key holds one Yes row and one No row, so a round
 // that leaves a key out leans neither way, and the drawing rows are mirrored (Should we take out the fish? is Yes on the farm and No in the
-// sea), so the question alone never tells the answer. No row asks what a child is able to do.
+// sea), so the question alone never tells the answer. No row asks what a child is able to do. Since pass QZ the cow and the fish are asked
+// whether they belong where they are, never whether it is okay for them to stay, since a silly cow at the sea is okay.
 export const BETTER3_YESNO = [
   ['Do we look at our big paper again, to make it better?', 'Yes', 'Yes. We look at our big paper again, since writers add, take out and change things all the time.', 'would mean we do not look again, but we look again to make it better.', ['yn better'], null, null],
   ['Does making it better mean our first try was bad?', 'No', 'No. Making it better does not mean our first try was bad.', 'would mean our first try was bad, but it was not.', ['yn better'], null, null],
@@ -82088,12 +82118,12 @@ export const BETTER3_YESNO = [
   ['Should we take out the cow?', 'No', 'No. A cow lives on a farm, so the cow stays.', 'would mean we take out the cow, but a cow lives on a farm.', ['farm'], 'drawing~farmfish', 'Look at our farm drawing.'],
   ['Should we take out the cow?', 'Yes', 'Yes. A cow does not belong in the sea.', 'would mean we do not take out the cow, but it does not belong in the sea.', ['sea'], 'drawing~seacow', 'Look at our sea drawing.'],
   ['Should we take out the fish?', 'No', 'No. A fish lives in the sea, so the fish stays.', 'would mean we take out the fish, but a fish lives in the sea.', ['sea'], 'drawing~seacow', 'Look at our sea drawing.'],
-  ['Is it okay for the cow to stay?', 'Yes', 'Yes. A cow lives on a farm, so the cow stays.', 'would mean the cow does not stay, but a cow lives on a farm.', ['farm'], 'drawing~farmfish', 'Look at our farm drawing.'],
-  ['Is it okay for the fish to stay?', 'No', 'No. A fish does not belong in the sky, so we take it out.', 'would mean the fish stays, but a fish does not belong in the sky.', ['farm'], 'drawing~farmfish', 'Look at our farm drawing.'],
-  ['Is it okay for the cow to stay?', 'No', 'No. A cow does not belong in the sea, so we take it out.', 'would mean the cow stays, but a cow does not belong in the sea.', ['sea'], 'drawing~seacow', 'Look at our sea drawing.'],
-  ['Is it okay for the fish to stay?', 'Yes', 'Yes. A fish lives in the sea, so the fish stays.', 'would mean the fish does not stay, but a fish lives in the sea.', ['sea'], 'drawing~seacow', 'Look at our sea drawing.'],
-  ['Should we change red to yellow?', 'Yes', 'Yes. Our bus is yellow, so our note should say yellow.', 'would mean our note says red, but our bus is yellow.', ['change bus'], 'bus', 'Our note says, Our bus is red.'],
-  ['Should our note say red?', 'No', 'No. Our bus is yellow, so we change red to yellow.', 'would mean our note says red, but our bus is yellow.', ['change bus'], 'bus', 'Our note says, Our bus is red.']];
+  ['Does the cow belong where it is?', 'Yes', 'Yes. A cow lives on a farm, so the cow stays.', 'would mean the cow does not belong there, but a cow lives on a farm.', ['farm'], 'drawing~farmfish', 'Look at our farm drawing.'],
+  ['Does the fish belong where it is?', 'No', 'No. A fish does not belong in the sky, so we take it out.', 'would mean the fish belongs there, but a fish does not belong in the sky.', ['farm'], 'drawing~farmfish', 'Look at our farm drawing.'],
+  ['Does the cow belong where it is?', 'No', 'No. A cow does not belong in the sea, so we take it out.', 'would mean the cow belongs there, but a cow does not belong in the sea.', ['sea'], 'drawing~seacow', 'Look at our sea drawing.'],
+  ['Does the fish belong where it is?', 'Yes', 'Yes. A fish lives in the sea, so the fish stays.', 'would mean the fish does not belong there, but a fish lives in the sea.', ['sea'], 'drawing~seacow', 'Look at our sea drawing.'],
+  ['Should we change red to yellow?', 'Yes', 'Yes. Our bus is yellow, so our note should say yellow.', 'would mean the word red stays, but our bus is yellow.', ['change bus'], 'bus', 'Our note says, Our bus is red.'],
+  ['Should our note say red?', 'No', 'No. Our bus is yellow, so we change red to yellow.', 'would mean our note should say red, but our bus is yellow.', ['change bus'], 'bus', 'Our note says, Our bus is red.']];
 // Make our writing better (pre-K 4): the class's three pieces of writing, each three parts in their own order, every sentence one the lines
 // say, each part with the picture the lines draw for it and its name: steps to plant a seed (National Geographic Kids, Plant seeds: "Put
 // the soil into the pot.", "Place a seed in each hole and cover it with soil." and "Pour four tablespoons of water into the pot.", read
@@ -82191,7 +82221,7 @@ Object.assign(GENERATORS, {
       whyNot: { [`swatch:${said}`]: { name: capFirst(said), why: `is what our note says now, but our ${thing} is not that color.` }, [`swatch:${other}`]: { name: capFirst(other), why: `is not the color of our ${thing}.` } }, alsoRight: [], aboutWords: [`change ${thing}`] }; },
   // Make it better (pre-K 3): which of a grown-up's three questions fits a moment, all three on every question.
   'p3-better-ask': (rng) => { const [pic, story, kind, key, because, moment] = pick(rng, BETTER3_MOMENTS); const answer = BETTER3_ASKS[kind];
-    return { type: 'choice', story, prompt: 'What can a grown-up ask?', choices: shuffle(rng, Object.values(BETTER3_ASKS)), answer,
+    return { type: 'choice', story, prompt: 'Which question fits best?', choices: shuffle(rng, Object.values(BETTER3_ASKS)), answer,
       explain: `${answer} ${because}`, visual: { kind: 'icon', name: pic }, explainVisual: null,
       whyNot: Object.fromEntries(Object.keys(BETTER3_ASKS).filter((k) => k !== kind).map((k) => [BETTER3_ASKS[k], { name: BETTER3_ASKS[k].replace(/\?$/, ''), why: `${BETTER3_ASK_FOR[k]}, and ${moment}.` }])), alsoRight: [], aboutWords: [key] }; },
   // Make it better (pre-K 3): yes or no about making our work better, a row about a drawing or a note showing it.
@@ -82237,7 +82267,8 @@ const TOLD3_FACT = { egg: 'Hatched from an egg', milk: 'Drinks milk' };
 const TOLD3_GROUP = { egg: 'The egg group', milk: 'The milk group' };
 const told3Other = (g) => (g === 'egg' ? 'milk' : 'egg');
 // Where a child finds a thing out: the words tell what a baby drinks or where it came from, and the picture shows a baby. Two rows of each
-// way for each child, each baby once in each way, so neither the child's name nor the baby tells the answer.
+// way for each child, each baby once in each way, so neither the child's name nor the baby tells the answer. Since pass QZ a words row
+// says that the page shows only the baby: a picture book's calf is often drinking, so a child who said look was told no for a fair answer.
 const TOLD3_LISTEN = 'Listen to the words'; const TOLD3_LOOK = 'Look at the picture';
 const TOLD3_SOURCE = [
   ['Desta', 'calf', 'what the calf drinks', 'words'], ['Bakari', 'puppy', 'what the puppy drinks', 'words'],
@@ -82251,7 +82282,8 @@ const TOLD3_SOURCE = [
 // and its No is line 1's little book, about more than one baby. Each baby's key holds one Yes row and one No row, as does each other key, and each
 // picture is shown on as many Yes rows as No rows, so neither a round that leaves a key out nor a child who sees only the picture leans
 // either way (the engineer's first draft showed the duck on one Yes row alone and the dog on one No row alone, so the picture told three
-// answers in four). No row asks what a child is able to do (section 6's row on a balanced and fair yes or no).
+// answers in four). No row asks what a child is able to do (section 6's row on a balanced and fair yes or no). Since pass QZ the row about
+// only one baby says first what the book told, its seventh field, since weeks later nobody knows which book is meant.
 const TOLD3_YESNO = [
   ['Did the chick hatch from an egg?', 'Yes', 'Yes. The book told us that a hen lays eggs, and her chicks hatch from them.', 'would mean the chick did not hatch from an egg, but it did.', ['told chick'], 'chick'],
   ['Does the chick drink its mother\'s milk?', 'No', 'No. The chick hatched from an egg, so it goes in the egg group.', 'would mean the chick drinks its mother\'s milk, but it hatched from an egg.', ['told chick'], 'chick'],
@@ -82266,7 +82298,7 @@ const TOLD3_YESNO = [
   ['Does this picture show what the calf looks like?', 'Yes', 'Yes. This picture shows us what the calf looks like.', 'would mean it does not, but it shows us the calf.', ['told picture'], 'calf'],
   ['Does this picture show what the calf drinks?', 'No', 'No. This picture shows the calf, and the words tell us what it drinks.', 'would mean the picture shows it, but it shows only the calf.', ['told picture'], 'calf'],
   ['If you do not remember, can a grown-up read the book again?', 'Yes', 'Yes. If you do not remember what the book told us, a grown-up can read it again.', 'would mean a grown-up does not read it again, but a grown-up can.', ['told again'], null],
-  ['Did the book tell us about only one baby?', 'No', 'No. The book told us about the chick, the duckling, the calf and the puppy.', 'would mean one baby, but the book told us about the chick and the calf too.', ['told again'], null]];
+  ['Did the book tell us about only one baby?', 'No', 'No. The book told us about the calf and the puppy.', 'would mean one baby, but the book told us about two.', ['told again'], null, 'Our book told us about a calf, and then about a puppy.']];
 // Pre-K 4's book, by the four things it told of each animal (each a key): what covers it, its babies, when it sleeps and what it looks
 // for or catches. Each describe question sets the asked animal's fact beside the other animal's, with the reason the other one is not
 // this one's. A robin eats insects too, so the bat's bugs are always said as caught at night, which a robin never does (it sleeps).
@@ -82369,7 +82401,7 @@ const LEARN4_YESNO = [
   ['Do a robin and a bat both have wings?', 'Yes', 'Yes. They both have wings, and they both can fly.', 'would mean they do not, but they both have wings.', ['learn wings']],
   ['Can only birds fly?', 'No', 'No. A bat can fly too.', 'would mean only birds fly, but a bat flies too.', ['learn wings']],
   ['Can a grown-up read it again for her?', 'Yes', 'Yes. A grown-up can read a page again when you do not remember.', 'would mean a grown-up does not read it again, but a grown-up can.', ['learn again'], 'Dagmar does not remember what the book told us about the bat.'],
-  ['Did the book tell us about only one animal?', 'No', 'No. The book told us about two animals, a robin and a bat.', 'would mean one animal, but the book told us about a robin and a bat.', ['learn again']]];
+  ['Did it tell us about only one animal?', 'No', 'No. The book told us about two animals, a robin and a bat.', 'would mean one animal, but the book told us about a robin and a bat.', ['learn again'], 'Our book told us about a robin, and then it told us about a bat.']];
 Object.assign(GENERATORS, {
   // What the book told us (pre-K 3): what the book told about a baby, its picture shown, the baby's own fact beside the other group's.
   'p3-told-tell': (rng) => { const baby = pick(rng, TOLD3_BABY_IDS); const g = TOLD3_BABIES[baby]; const answer = TOLD3_FACT[g]; const wrong = TOLD3_FACT[told3Other(g)];
@@ -82395,16 +82427,16 @@ Object.assign(GENERATORS, {
       alsoRight: [], aboutWords: [`told ${baby}`] }; },
   // What the book told us (pre-K 3): where a child finds a thing out, the words a grown-up reads or the picture.
   'p3-told-source': (rng) => { const [who, baby, what, way] = pick(rng, TOLD3_SOURCE); const words = way === 'words'; const answer = words ? TOLD3_LISTEN : TOLD3_LOOK; const wrong = words ? TOLD3_LOOK : TOLD3_LISTEN;
-    return { type: 'choice', story: words ? `${who} wants to know ${what}.` : `${who} wants to see the ${baby}.`, prompt: `What can ${who} do?`, choices: shuffle(rng, [answer, wrong]), answer,
+    return { type: 'choice', story: words ? `The page shows only the ${baby}, and ${who} wants to know ${what}.` : `${who} wants to see the ${baby}.`, prompt: `What can ${who} do?`, choices: shuffle(rng, [answer, wrong]), answer,
       explain: words ? `Listen to the words. The picture does not show ${what}, and the words tell us.` : `Look at the picture. The picture shows us the ${baby}.`, visual: null, explainVisual: null,
       whyNot: { [wrong]: words ? { name: TOLD3_LOOK, why: `is for seeing, and the picture does not show ${what}.` } : { name: TOLD3_LISTEN, why: `is for what the book told us, and ${who} wants to see the ${baby}.` } },
       alsoRight: [], aboutWords: [words ? 'told source words' : 'told source picture'] }; },
   // What the book told us (pre-K 3): yes or no about what the book told, a baby's row showing its picture.
-  'p3-told-yesno': (rng) => { const [ask, answer, explain, why, about, shown] = pick(rng, TOLD3_YESNO); const q = yesNoRowQuestion(rng, [ask, answer, explain, why, about]); return shown ? { ...q, visual: { kind: 'icon', name: shown } } : q; },
+  'p3-told-yesno': (rng) => { const [ask, answer, explain, why, about, shown, setup] = pick(rng, TOLD3_YESNO); const q = yesNoRowQuestion(rng, [ask, answer, explain, why, about, setup]); return shown ? { ...q, visual: { kind: 'icon', name: shown } } : q; },
   // Learn it from a book (pre-K 4): what the book told about the robin or the bat, its own fact beside the other animal's.
   'p4-learn-tell': (rng) => { const topic = pick(rng, Object.keys(LEARN4_TELL)); const animal = pick(rng, ['robin', 'bat']); const other = animal === 'robin' ? 'bat' : 'robin';
     const answer = LEARN4_TELL[topic][animal]; const wrong = LEARN4_TELL[topic][other];
-    return { type: 'choice', story: null, prompt: `What did the book tell us about the ${animal}?`, choices: shuffle(rng, [answer, wrong]), answer,
+    return { type: 'choice', story: 'Our book was about a robin and a bat.', prompt: `What did the book tell us about the ${animal}?`, choices: shuffle(rng, [answer, wrong]), answer,
       explain: `${answer}. ${LEARN4_TELL_SAYS[topic][animal]}`, visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: LEARN4_TELL_WHY[topic][animal] } }, alsoRight: [], aboutWords: [`learn ${animal} ${topic}`] }; },
   // Learn it from a book (pre-K 4): relate, which thing a child knows has what the book told, one that has it beside one that has not.

@@ -15676,7 +15676,7 @@ STORIES['she-flew'] = {
     'Bessie Coleman learned the words she needed, said Shanti. One door was shut, so she looked for another. And I know one French word already!',
     'Dad dried his hands and walked next door with her, and Shanti knocked on the green door. Bonjour! said Shanti. Bonjour! said Madame Babette, and she held out an apron.',
     'Shanti pushed and folded the dough with both hands, and Madame Babette worked the hot oven. That evening Shanti carried home a round loaf, and she taught Lalita to say bonjour.',
-    'One door was shut, so she looked for another. Ask somebody else to teach you, or learn the words you need.',
+    'One door was shut, so she looked for another. Ask another teacher, or learn the words you need.',
   ],
   audio: [
     '[warmly] Shanti wanted to learn how to make bread, more than anything. [calmly] She asked Dad first, but Dad was busy fixing the sink.',
@@ -15686,7 +15686,7 @@ STORIES['she-flew'] = {
     '[pause] [in a bright, steady voice, slowly] Bessie Coleman learned the words she needed, said Shanti. One door was shut, so she looked for another. [in a bright, steady voice] And I know one French word already!',
     '[calmly] Dad dried his hands and walked next door with her, and Shanti knocked on the green door. [in a bright, steady voice] Bonjour! said Shanti. [in a round, merry voice] Bonjour! said Madame Babette, and she held out an apron.',
     '[warmly] Shanti pushed and folded the dough with both hands, and Madame Babette worked the hot oven. [delighted] That evening Shanti carried home a round loaf, and she taught Lalita to say bonjour.',
-    '[slowly, warmly] One door was shut, so she looked for another. Ask somebody else to teach you, or learn the words you need.',
+    '[slowly, warmly] One door was shut, so she looked for another. Ask another teacher, or learn the words you need.',
   ],
 };
 // Three children, one hose (women-who-served, pass QX, writer WY3): a child of today: three cousins work hard at one job and it

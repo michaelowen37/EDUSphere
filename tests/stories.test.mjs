@@ -636,7 +636,7 @@ for (const [, cs, id] of LONG_ENTRIES) {
     // Since pass QW without S1686, the yellow sign of The sign that stopped everyone, which shows a deer and no child (writer WQ2's
     // mend: the lesson's yellow sign says watch for deer, and its school sign is another sign).
     // Since pass QW without ten more of grade 1's (S338, S374, S375, S380, S1644, S1680, S1681, S1687 and D114; D129 below too), each given a grown-up close by in its prompt.
-    'S408', 'S1719', 'CS392', 'CS395', 'CS563', 'CS564',
+    'S408', 'S1719', 'CS392', 'CS395', 'CS563',
     // Since pass PP without the eighteen rows that story fixer KFS gave a grown-up or took away from the water (S222, S263, S275, S314,
     // S1520, S1522, S1576, S1593, S2784, S3245, S3659, S3699, S3701, S3702, S3774, CS391, CS394 and CS396; the story read KRS, its G7).
     // Since pass QQ without S1534, whose mom kneels beside him (writer WQ's Two buckets, told anew).

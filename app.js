@@ -80207,7 +80207,7 @@ const QXE_CHUCK_PART = { ask: 'Which part of the kitchen is it?', of: { drawers:
         { a: 'door', s: 'When it is down, the cook has a table.' }, { a: 'door', s: 'It folds down for cooking, and it folds up again when the wagon rolls.' }, { a: 'door', s: 'The cook makes the biscuits on top of it.' },
         { a: 'below', s: 'The big iron pots go in here, since they are so heavy.' }, { a: 'below', s: 'It is lower than all the drawers, close to the wheels.' }, { a: 'below', s: 'The cook bends down low to get a pot.' }
     ].map((r) => ({ ...r, show: 'chuck.box' })) };
-const QXE_CHUCK_WHY = { of: { far: ['Home was too far away', 'That', 'is why they did not eat supper at home.', 'They were out on the open range.'], along: ['So food could come along', 'That', 'is why the kitchen had wheels.', 'The kitchen went where the cowboys went.'], north: ['To know which way is north', 'That', 'is what the North Star can show.', 'The North Star is always in the north.'], together: ['To keep the cattle together', 'That', 'is why the cowboys rode beside them.', 'There was no fence to do it.'] }, rows: [
+const QXE_CHUCK_WHY = { of: { far: ['Home was too far away', 'That', 'is why they did not eat supper at home.', 'They were out on the open range.'], along: ['To bring the food along', 'That', 'is why the kitchen had wheels.', 'The kitchen went where the cowboys went.'], north: ['To know which way is north', 'That', 'is what the North Star can show.', 'The North Star is always in the north.'], together: ['To keep the cattle together', 'That', 'is why the cowboys rode beside them.', 'There was no fence to do it.'] }, rows: [
         { a: 'far', q: 'Why could the cowboys not go home for supper?' }, { a: 'far', no: ['together'], q: 'Why did the cowboys sleep outside, under the stars?' }, { a: 'along', no: ['far'], q: 'Why did Charles put a kitchen on wheels?' }, { a: 'along', no: ['far'], q: 'Why did a cook drive a wagon out on the open range?' },
         { a: 'north', q: 'Why did the cook look for the North Star?' }, { a: 'north', q: 'Why did the cook point the front of the wagon at a star?' }, { a: 'together', q: 'Why did cowboys ride beside the cattle?' }, { a: 'together', q: 'Why did a cowboy ride after a calf that walked away?' }
     ] };
@@ -153824,7 +153824,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-30 02:20 AM CST';
+const BUILD_STAMP = '2026-12-30 05:56 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

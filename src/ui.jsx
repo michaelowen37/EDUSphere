@@ -16034,7 +16034,7 @@ function TrialPlant({ uid, dry = false }) {
     {dry ? <path d={crack} fill="none" {...trialLine(1.8, '#8A6238')} /> : <g><path d="M70 118 Q76 111 92 110" fill="none" {...trialLine(3, '#A98468')} /><path d="M112 125 Q124 123 130 119" fill="none" {...trialLine(2.4, '#8D6A50')} /><circle cx="80" cy="121.5" r="1.8" fill="#C9E6F5" /><circle cx="118" cy="113.5" r="1.8" fill="#C9E6F5" /></g>}
     {dry ? leaf('a', 104, 68, 134, 0.84, true) : leaf('a', 100, 62, 208, 0.9, true)}{dry ? leaf('b', 141, 74, 104, 0.84, true) : leaf('b', 101, 58, -30, 0.9, true)}
     <path d={stem} fill="none" {...trialLine(10)} /><path d={stem} fill="none" {...trialLine(5.4, dry ? '#99913F' : '#3F9455')} />
-    {dry ? [leaf('c', 98, 88, 118, 0.86), leaf('d', 101, 92, 56, 0.72), leaf('e', 121, 60, 84, 0.86), leaf('f', 143, 78, 62, 0.86)] : [leaf('c', 99, 96, 198, 1.04), leaf('d', 100, 92, -18, 1.04), leaf('e', 101, 48, -118, 0.74), leaf('f', 100, 48, -62, 0.74)]}
+    {dry ? [leaf('c', 98, 90, 140, 0.84), leaf('d', 101, 86, 44, 0.7), leaf('e', 121, 60, 84, 0.86), leaf('f', 143, 78, 62, 0.86)] : [leaf('c', 99, 96, 198, 1.04), leaf('d', 100, 92, -18, 1.04), leaf('e', 101, 48, -118, 0.74), leaf('f', 100, 48, -62, 0.74)]}
   </g>;
 }
 

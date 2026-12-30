@@ -242,8 +242,8 @@ export function taughtCountWords({ total, taught, part, short = false }) {
 // Several plans' counts added up, for a grade's own line; the sum is short when any plan in it is.
 export function addCounts(counts) { return counts.reduce((a, b) => ({ total: a.total + b.total, taught: a.taught + b.taught, part: a.part + b.part, short: a.short || !!b.short }), { total: 0, taught: 0, part: 0, short: false }); }
 // Whether a plan lists only some of its grade's standards. In plain terms: Texas's plans list every standard of the sections they cite,
-// and so do both frameworks' pre-K plans; from kindergarten up the Common Core side lists only the ones a lesson was written for (one
-// waits), so the map of every other state says so in SHORT_LIST_WORDS and never "7 of 7".
+// and so do both frameworks' pre-K plans; from kindergarten up the Common Core side lists only the ones a lesson was written for, but
+// for grade 2's, listed whole in pass RA before its lessons, while its social studies is not; so the map of every other state says so in SHORT_LIST_WORDS and never "7 of 7".
 export function planIsShort(entry, fw) { return fw !== 'TEKS' && !/^PK/.test(entry.grade); }
 export const SHORT_LIST_WORDS = 'From kindergarten up, this list does not hold every standard yet, so it counts only the ones with a lesson.';
 // The one sentence a page says about "in part", once: the map, the transcript, the student report and the story book's last pages.

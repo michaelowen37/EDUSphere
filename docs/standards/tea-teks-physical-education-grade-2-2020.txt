@@ -1,0 +1,65 @@
+# Source: Texas Essential Knowledge and Skills for Physical Education, Grade 2 (19 TAC §116.14)
+# URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch116a.pdf
+# Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
+# Edition: Adopted 2020 (the section's title), in effect August 1, 2022; no newer edition is adopted or proposed for it (TEA's pages of adopted rules not yet in effect and of proposed rules, opened December 30, 2026)
+# Read: 2026-12-30
+# Notes: (1) How it was read: the knowledge and skills were read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second time from TEA's one file of every grade 2 subject (https://tea.texas.gov/curriculum-and-instruction/curriculum-standards/grade2-teks-062024.pdf, revised June 2024): every line agrees word for word. (4) Held to the chapter PDF by tools/teks-pdf-check.mjs, which found every line at its own code and no stretch of the section in no line; no mirror was read. (5) "health-and skill-related goals" in 116.14(b)(9)(A) is printed so in both PDFs, with no space after the hyphen, and is kept as printed.
+# Section: 19 Tex. Admin. Code § 116.14 - Physical Education, Grade 2, Adopted 2020 (The provisions of this §116.14 adopted to be effective August 1, 2022, 47 TexReg 4517)
+## § 116.14 - Physical Education, Grade 2, Adopted 2020
+## 116.14(b)(1) Movement patterns and movement skills--locomotor skills. The physically literate student demonstrates competency in fundamental movement patterns and developmentally appropriate skills. The student is expected to:
+116.14(b)(1)(A)	practice and apply correct technique while hopping, galloping, running, sliding, and skipping;
+116.14(b)(1)(B)	demonstrate correct jumping and landing technique while consecutively jumping in place, forward and backward, side to side, half turns, and in tuck position;
+116.14(b)(1)(C)	demonstrate basic balancing, cross lateralization, and sequencing of three skills with repetition; and
+116.14(b)(1)(D)	spin and roll at different levels, speeds, and positions.
+## 116.14(b)(2) Movement patterns and movement skills--non-locomotor skills. The physically literate student demonstrates competency in fundamental movement patterns and developmentally appropriate skills. The student is expected to:
+116.14(b)(2)(A)	demonstrate maintaining balance standing on one foot while placing the free leg in a variety of different positions for eight seconds; and
+116.14(b)(2)(B)	differentiate between bending, stretching, twisting, curling, pushing, pulling, and swaying.
+## 116.14(b)(3) Movement patterns and movement skills--manipulative skills. The physically literate student demonstrates competency in developmentally appropriate manipulative skills. The student is expected to:
+116.14(b)(3)(A)	demonstrate key elements in underhand throwing to a partner and overhand throwing to a target with opposite foot forward;
+116.14(b)(3)(B)	demonstrate key elements when catching an accurately and softly thrown large ball without trapping against the body;
+116.14(b)(3)(C)	demonstrate key elements of hand dribbling while walking;
+116.14(b)(3)(D)	dribble a ball with control using both feet while walking;
+116.14(b)(3)(E)	kick a moving ball using a continuous running approach;
+116.14(b)(3)(F)	volley a lightweight object with consecutive hits to self or partner;
+116.14(b)(3)(G)	strike a stationary object off the ground or an elevated surface with a hand or short- or long-handled implement consecutively;
+116.14(b)(3)(H)	jump forward and backward with a self-turned rope; and
+116.14(b)(3)(I)	demonstrate turning and jumping a long rope.
+## 116.14(b)(4) Movement patterns and movement skills--spatial and body awareness. The physically literate student demonstrates competency in spatial and body awareness, including pathways, shapes, levels, speed, direction, and force. The student is expected to:
+116.14(b)(4)(A)	demonstrate locomotor, non-locomotor, and manipulative skills safely in personal and general space;
+116.14(b)(4)(B)	combine pathways, shapes, and levels into simple sequences; and
+116.14(b)(4)(C)	combine speed and direction as directed by the teacher.
+## 116.14(b)(5) Movement patterns and movement skills--rhythmic activities. The physically literate student demonstrates competency in rhythmic activities and rhythmic combinations. The student is expected to demonstrate simple rhythmic sequences using various locomotor and coordination skills in eight counts.
+116.14(b)(5)	demonstrate simple rhythmic sequences using various locomotor and coordination skills in eight counts.
+## 116.14(b)(6) Performance strategies--games and activities. The physically literate student demonstrates competency in performance strategies in invasion, target, net or wall, fielding, striking, and cooperative games. The student is expected to:
+116.14(b)(6)(A)	apply the skills of chasing, fleeing, and dodging to avoid or catch others during a variety of games at low, middle, and high levels with appropriate speed and direction;
+116.14(b)(6)(B)	participate in appropriate drills and activities to enhance the learning of specific motor development skills; and
+116.14(b)(6)(C)	demonstrate safe practices by using equipment appropriately and respecting personal space with minimal teacher guidance.
+## 116.14(b)(7) Performance strategies--outdoor and recreational pursuits. The physically literate student demonstrates competency in outdoor and recreational pursuits. The student is expected to describe outdoor recreation and health and fitness activities in school and the community.
+116.14(b)(7)	describe outdoor recreation and health and fitness activities in school and the community.
+## 116.14(b)(8) Health, physical activity, and fitness--fitness principles. The physically literate student demonstrates and recognizes a health-enhancing, physically active lifestyle. The student is expected to:
+116.14(b)(8)(A)	list the benefits of regular physical activity on the heart and lungs;
+116.14(b)(8)(B)	define frequency and endurance as it relates to physical activities; and
+116.14(b)(8)(C)	demonstrate correct technique of exercises that promote health-related fitness.
+## 116.14(b)(9) Health, physical activity, and fitness--analyze data. The physically literate student demonstrates competency in the ability to analyze data used during fitness performance. The student is expected to:
+116.14(b)(9)(A)	develop health-and skill-related goals with teacher guidance; and
+116.14(b)(9)(B)	identify how to measure improvement and track progress in physical skills with a measuring tool.
+## 116.14(b)(10) Health, physical activity, and fitness--nutrition and hydration. The physically literate student recognizes the correlation between nutrition, hydration, and physical activity. The student is expected to:
+116.14(b)(10)(A)	identify the types of food that produce energy to enhance physical activity; and
+116.14(b)(10)(B)	explain the need for proper hydration to enhance physical activity.
+## 116.14(b)(11) Health, physical activity, and fitness--environmental awareness and safety practices. The physically literate student demonstrates competency in environmental awareness and understands safety practices. The student is expected to:
+116.14(b)(11)(A)	explain how proper attire and safety equipment promote safe participation and prevent injury in a variety of physical activities; and
+116.14(b)(11)(B)	identify and explain safety precautions, including pedestrian, water, sun, cycling, and skating safety.
+## 116.14(b)(12) Social and emotional health--personal responsibility and self-management. The physically literate student demonstrates competency in personal responsibility. The student is expected to:
+116.14(b)(12)(A)	differentiate between the positive and negative consequences of personal actions;
+116.14(b)(12)(B)	explain and demonstrate respect for differences and similarities in abilities of self and others; and
+116.14(b)(12)(C)	identify self-management skills to control personal impulses and emotions.
+## 116.14(b)(13) Social and emotional health--resolving conflict and social interaction. The physically literate student demonstrates competency in resolving conflict and social interaction. The student is expected to:
+116.14(b)(13)(A)	identify the causes of problems and propose solutions with teacher guidance; and
+116.14(b)(13)(B)	communicate feelings and thoughts appropriately without cue.
+## 116.14(b)(14) Social and emotional health--perseverance. The physically literate student perseveres while addressing challenges. The student is expected to explain how practicing challenging physical activities can build confidence and minimize frustration when learning skills.
+116.14(b)(14)	explain how practicing challenging physical activities can build confidence and minimize frustration when learning skills.
+## 116.14(b)(15) Social and emotional health--accepting and providing constructive feedback. The physically literate student accepts and provides constructive feedback. The student is expected to listen respectfully and respond appropriately to specific corrective feedback with teacher guidance.
+116.14(b)(15)	listen respectfully and respond appropriately to specific corrective feedback with teacher guidance.
+## 116.14(b)(16) Lifetime wellness--application of lifetime wellness. The physically literate student identifies the value of lifetime wellness. The student is expected to:
+116.14(b)(16)(A)	participate in moderate to vigorous physical activity on a regular basis; and
+116.14(b)(16)(B)	identify and select physical activities for personal enjoyment.

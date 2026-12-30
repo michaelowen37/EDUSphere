@@ -477,7 +477,9 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // all, from 5,584 (writers WA to WH): the floor stands between the 6,007 pictures without the mastery stories' and the 6,031 with them.
   // 6,355 since pass QW's grade 1 science, social studies and music: 62 new short stories and four long ones, from 6,021 (writers WQ1 to WQ5):
   // the floor stands between the 6,341 pictures without the mastery stories' and the 6,365 with them.
-  const ALT_FLOOR = 6355;
+  // 6,668 since pass QX's kindergarten and grade 1: 53 new short stories brought 265 pictures and eight long ones 48, from 6,355 (writers WY1 to WY4):
+  // the floor stands between the 6,654 pictures without the mastery stories' and the 6,678 with them.
+  const ALT_FLOOR = 6668;
   const withoutMastery = [...Object.values(STORIES), ...Object.values(COURSE_STORIES)].flatMap((s) => [{ serial: s.art, alt: s.alt }, ...(s.more || [])]).length;
   ok(`a story picture's alt is its ledger scene word for word (${pics.length} read, ${withoutMastery} without the mastery stories'; ${STORY_ALT_WAITING.length} older ones wait by name and only fall)`, pics.length >= ALT_FLOOR && withoutMastery < ALT_FLOOR && unlisted.length === 0 && stale.length === 0 && !near('Elijah saying his name fast, one blur, his hands still and unsure') && !!s1562 && near(s1562.alt), `differ: ${unlisted.join(', ')}; listed but matching: ${stale.join(', ')}`);
 }
@@ -524,7 +526,8 @@ ok('the ledger has no rows the app does not use', orphans.length === 0, orphans.
   // 2,170 since passes QS, QT and QU's 31 kindergarten short stories brought 155 more, from 2,015; 2,215 are read, 2,167 without the mastery stories'.
   // 2,182 since pass QU's two kindergarten long stories (CS667 to CS678, writer WR4) brought 12 more, from 2,170; 2,227 are read, 2,179 without the mastery stories'.
   // 2,619 since pass QV's grade 1 brought 437 more (79 short stories and seven long ones), from 2,182; 2,664 are read, 2,616 without the mastery stories'.
-  const NAME_FLOOR = 2975; const hits = []; let read = 0; let readMastery = 0;
+  // 3,288 since pass QX's 53 short stories and eight long ones brought 313 more, from 2,975; 3,311 are read, 3,263 without the mastery stories'.
+  const NAME_FLOOR = 3288; const hits = []; let read = 0; let readMastery = 0;
   for (const [id, st] of [...Object.entries(STORIES), ...Object.entries(COURSE_STORIES), ...Object.entries(MASTERY_STORIES)]) {
     if (!['PK3', 'PK4', 'K', '1'].includes(gradeOf(id))) continue; const names = namesIn(st.words || []);
     for (const serial of [st.art, ...(st.more || []).map((m) => m.serial)]) { read++; if (Object.hasOwn(MASTERY_STORIES, id)) readMastery++; const found = named(names, promptOf[serial] || ''); if (found.length) hits.push(`${serial} (${found.join(', ')})`); } }

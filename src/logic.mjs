@@ -1143,7 +1143,7 @@ export const COURSES = [
     // Kindergarten's second history course (pass QX, engineer YA): the people and the days of long ago that 19 TAC 113.1, Adopted 2026, asks for. civics-k keeps
     // the child's own class, town, maps and flags. An open course: each lesson opens after the ones it names in requires. Its order is one list, HISTORYK_ORDER's.
     linear: false,
-    keywords: ['history', 'long ago', 'first peoples', 'American Indians', 'Texas', 'America', 'stories'],
+    keywords: ['history', 'long ago', 'first peoples', 'American Indians', 'Texas', 'America', 'stories', 'explorers', 'Pilgrims', 'Thanksgiving', 'George Washington', 'Betsy Ross', 'anthem', 'inventors', 'pilot'],
     grade: 'K',
     subject: 'History',
     title: 'Stories from long ago',
@@ -34367,7 +34367,7 @@ function TECH1_MODULES() { const d = (show) => ({ kind: 'desk', show }); return 
     requires: [],   // free, since what a tool does is taught in another subject, Technology at home and school in Me and my community
     lesson: {
       // The new idea: a tool changes how people live, not everything about how they live, and one tool can change a lot for some people and little for others.
-      pictures: [{ serial: 'P694', step: 2, alt: 'A farm kitchen at night long ago with one plain electric light bulb glowing over a table, a mother with brown skin and black hair in a bun in a blue dress and a girl of about six with two black braids and brown skin in a red dress looking up at it, a lantern with no flame on a shelf' }],
+      pictures: [{ serial: 'P694', step: 2, alt: 'A farm kitchen at night long ago with one plain electric light bulb glowing over a table, a mother with brown skin and black hair in a bun in a blue dress and a girl of about six with two black braids and brown skin in a red dress looking up at it, a dark old lantern on a shelf' }],
       paragraphs: ['A new tool can change how people live. Before electric wires came, many farm families in the Texas Hill Country used lanterns at night. After the wires came, they had electric lights and radios.', 'Not everything changes. The cows still needed care, and the family still ate supper together. Ask two questions about any new tool. What changed? What stayed the same?', 'One tool may help some people much more than others. A plain telephone did not help a deaf person who could not hear the voice. A phone that types did.'],
       keyIdea: 'Look before and after a new tool. Ask what changed, what stayed the same, and who it helps the most.',
       example: { ...d('town.farmold+town.farmnew'), caption: 'The farm before the wires came, and after.', another: ['A path across a field was quiet until a bridge was built. After that, people from two towns could shop, work and visit on both sides.', { text: 'Before the scanner, a worker typed each price. After it, a machine reads the price with one beep.', visual: d('town.shopold+town.shopnew') }, 'When you see something new in your town, ask who can do more now. Then ask who still needs a different kind of help.'] },

@@ -4998,8 +4998,9 @@ export const CURRICULUM = [
   },
   {
     // Pass QX (engineer YK). Every one of 115.13's 42 codes stands here, and a code that a kindergarten lesson already teaches names that lesson (each held against its spoken
-    // lines). A code with no lesson yet waits for the course's next lessons, groups L and M of HEALTH1_ORDER, which add their ids here.
-    grade: '1', subject: 'Health', status: 'planned',
+    // lines). Since groups L and M joined, every code names a lesson, so the plan is ready; what a lesson leaves out of a code (the vision and hearing screenings, a child's own
+    // telling and practice) stands in earmarks E231 and E233 to E239.
+    grade: '1', subject: 'Health', status: 'ready',
     source: 'Texas Essential Knowledge and Skills, Health Education, Grade 1 (§115.13, Adopted 2020), and the knowing half of Physical Education, Grade 1 (§116.13, Adopted 2020); the National Health Education Standards, third edition (SHAPE America, 2024), shown in the Common Core column. The facts are as the CDC, the National Institutes of Health, MedlinePlus and the Dietary Guidelines for Americans, 2025 to 2030, give them.',
     standards: [
       { framework: 'TEKS', code: '1.1', text: 'Demonstrate use of the five senses.', moduleIds: ['my-brain-and-senses'] },   // the five senses, in Psychology's first kindergarten lesson

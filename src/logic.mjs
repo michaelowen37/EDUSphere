@@ -3072,6 +3072,9 @@ export const GAMES = [
   { id: 'build-writing-5', kind: 'build', title: 'Build a sentence: because, when, if', minGrade: '5', deck: 'open' },
   { id: 'fix-writing-9', kind: 'fix', title: 'Fix it: tricky words', minGrade: '9', deck: 'usage9' },
   { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
+  // GB (pass QZ): pre-K 3's two new games. after names the lesson each one plays, for the day a game may open right after it.
+  { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },   // Very First Steps: one cup for each friend, and the last number tells how many
+  { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3621,6 +3624,20 @@ const INTROS = {
     { say: 'You can tap a button too.', act: 'tap' },
     { say: 'On a keyboard, you can press the left or right arrow key.', act: 'key', keys: true },
   ],
+  // GB (pass QZ): One Cup Each and First This, Then That. Each drag line drags as many things as its board's first round needs (two
+  // cups for two friends, two things for two steps), so the pointer finishes what the words say.
+  set: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! Friends are sitting down for a picnic, and every friend needs one cup.`, act: 'look' },
+    { say: 'Drag one cup to each friend. The last number we say tells how many.', act: 'drag', times: 2 },
+    { say: 'When everyone has a cup, tap the jug, and everybody drinks!', act: 'tap', same: true },
+    { say: 'If you tap the jug too soon, a friend with no cup holds up two empty hands.', act: 'look' },
+  ],
+  steps: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! You are getting things for a party, two at a time.`, act: 'look' },
+    { say: 'Listen to both steps before you start.', quiet: 'Look at both pictures before you start.', act: 'look', ask: 'after' },
+    { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
+    { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
+  ],
 };
 // The lines a game says as it opens, in order, its closing line last (Mikey's "If you wish to hear these instructions again" line,
 // with the speaker named, since his later note gives the speaker that job; since pass MQ the youngest games close with his choice
@@ -3713,6 +3730,8 @@ export function gameItems(game, round, n = 3) {
     case 'reason': return from(reasonRounds(round), (q) => [q.claim, q.reason]);
     case 'because': return from(becauseRounds(round), (q) => q.claim);
     case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
+    case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
+    case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
     case 'recall': return from(recallRounds(round), (q) => q.answer);
     case 'face': return from(feelingRounds(round), (q) => q.answer);
@@ -4716,6 +4735,85 @@ export function shareRounds(round) {
     const plates = 2 + (i % 2); const each = 1 + Math.floor(rnd() * 3); const cookies = plates * each;
     return { plates, cookies, each, say: `${cookies} cookies. ${plates} plates. The same on every plate.` };
   });
+}
+// ---------- One Cup Each (pass QZ, GB; Very First Steps, pre-K 3) ----------
+// In plain terms: friends sit down on a picnic blanket and every friend gets one cup, one and no more, which is how a three-year-old
+// first learns what counting is for. The child gives out the cups, a voice counts each as it lands, and when everyone has one the
+// child taps the jug and everybody drinks. Four blankets: two friends, then three, then four, and on the last one four friends sit
+// down and, when all four have a cup, one more friend comes. The basket always holds more cups than friends, so an empty basket never
+// says stop; the child has to look. Nothing here draws: the board (SetGame in src/ui.jsx) asks setTry what a move does and shows it.
+const COUNT_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const countWord = (n) => COUNT_WORDS[n]; const countCap = (n) => countWord(n).charAt(0).toUpperCase() + countWord(n).slice(1);
+export const SET_FACES = 5;   // how many different children the board can draw, so nobody sits on one blanket twice
+export function setRounds(round) {
+  const rnd = lcgRandom(round * 48271 + 23); let last = '';
+  return [2, 3, 4, 5].map((friends) => {
+    let who; do { who = shuffle(rnd, Array.from({ length: SET_FACES }, (_, i) => i)).slice(0, friends); } while (String(who[0]) === last);
+    last = String(who[0]);
+    return { friends, late: friends === 5, cups: friends + 1 + Math.floor(rnd() * 2), who };
+  });
+}
+// How many friends are sitting on the blanket now: all of them, or on the last blanket all but one until those have their cups.
+// given is the list of seats that have a cup, in the order the cups landed.
+export function setSitting(q, given) { return q.late && given.length < q.friends - 1 ? q.friends - 1 : q.friends; }
+// What one move does. move is a seat number (a cup given to that friend) or 'pour' (the jug tapped). A cup for a friend with none
+// lands; a second cup slides back; the jug pours only when everyone sitting has a cup, and nothing is ever taken away for a miss.
+export function setTry(q, given, move) {
+  const sitting = setSitting(q, given);
+  if (move === 'pour') return { sign: given.length === sitting && sitting === q.friends ? 'poured' : 'early', given };
+  if (!(move >= 0 && move < sitting)) return { sign: 'nobody', given };
+  if (given.includes(move)) return { sign: 'extra', given };
+  const next = [...given, move];
+  return { sign: setSitting(q, next) > sitting ? 'late' : 'lands', given: next };
+}
+// The words for each thing that can happen, said by the voice and printed for a grown-up beside the child. n is how many cups are
+// out, and for the jug tapped too soon how many friends still have none.
+export function setSay(sign, q, n = 0) {
+  if (sign === 'start') return `${countCap(q.late ? q.friends - 1 : q.friends)} friends. One cup for each friend.`;
+  if (sign === 'lands') return `${countCap(n)}.`;
+  if (sign === 'late') return `${countCap(n)}. Look, here comes one more friend!`;
+  if (sign === 'extra') return 'That friend has a cup. Who has no cup?';
+  if (sign === 'early') return n === 1 ? 'Not yet. One friend has no cup.' : `Not yet. ${countCap(n)} friends have no cup.`;
+  if (sign === 'poured') return `${countCap(q.friends)} friends, ${countWord(q.friends)} cups. Everyone has one!`;
+  return 'Every friend has a cup. What a good picnic!';
+}
+// ---------- First This, Then That (pass QZ, GB; Listen and Point, pre-K 3) ----------
+// In plain terms: a voice asks for two things, one and then the other ("Get the cup, and then get the ball."), and the child brings them
+// from a shelf to a table in that order, the rule of the lesson Two steps. The shelf grows from three things to six, so the first pair is
+// easy to find and the last is not. Both things are judged together, once the second is down, so a child has to hold both steps in mind,
+// as the lesson says; the wrong two, or the right two the wrong way round, go back to the shelf and the voice says why. What was brought
+// stays on the table, and after five pairs it is a party. Every thing here is drawn in a line of the course (the rules test reads them).
+export const STEPS_THINGS = ['cup', 'spoon', 'plate', 'cake', 'apple', 'flower', 'hat', 'ball', 'book', 'teddy', 'sock', 'block', 'shoe', 'kite', 'guitar', 'box'];
+export const STEPS_SHELF = [3, 4, 5, 6, 6];   // how many things stand on the shelf, pair by pair
+export function stepsRounds(round) {
+  const rnd = lcgRandom(round * 69621 + 31); const deck = shuffle(rnd, STEPS_THINGS);
+  // Which way the pair stands on the shelf, the first thing to the left or to the right of the second: each way at least twice in five,
+  // so a child who takes them from left to right without listening is right on two or three pairs, not on all of them.
+  const ways = shuffle(rnd, [true, false, true, false, rnd() < 0.5]);
+  return STEPS_SHELF.map((size, k) => {
+    const want = deck.slice(k * 2, k * 2 + 2); const rest = shuffle(rnd, deck.filter((t) => deck.indexOf(t) >= k * 2 + 2)).slice(0, size - 2);
+    const shelf = shuffle(rnd, [...want, ...rest]); const a = shelf.indexOf(want[0]); const b = shelf.indexOf(want[1]);
+    if ((a < b) !== ways[k]) { shelf[a] = want[1]; shelf[b] = want[0]; }
+    return { want, shelf, first: k % 2 === 1 };
+  });
+}
+// What bringing one thing does, given what is already on the two places (brought, none or one). The first thing just lands; the second
+// decides: right, the right two in the wrong order, or not the two asked for.
+export function stepsTry(q, brought, thing) {
+  if (brought.includes(thing) || !q.shelf.includes(thing) || brought.length > 1) return { sign: 'none', brought };
+  const next = [...brought, thing];
+  if (next.length < 2) return { sign: 'lands', brought: next };
+  if (next[0] === q.want[0] && next[1] === q.want[1]) return { sign: 'right', brought: next };
+  return { sign: next.every((t) => q.want.includes(t)) ? 'order' : 'wrong', brought: next };
+}
+// The words: the two steps, asked in the lesson's two ways, and what the voice says after a pair.
+export function stepsSay(sign, q) {
+  const [a, b] = q ? q.want : ['', ''];
+  if (sign === 'ask') return q.first ? `First get the ${a}, then get the ${b}.` : `Get the ${a}, and then get the ${b}.`;
+  if (sign === 'right') return `Yes! First the ${a}, and then the ${b}.`;
+  if (sign === 'order') return `You got both! Now try the ${a} first, and then the ${b}.`;
+  if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
+  return 'Everything is on the table. Time for the party!';
 }
 // Mean, Median, Mode (2026-09-29, pass GM, psychology 9 to 12): a handful of scores and one of the three averages to
 // find, tapped from four numbers. Every round is built so the median is a whole score, the mode is single and the mean
@@ -12829,7 +12927,7 @@ function PREK3_MODULES() { return [
       example: { kind: 'ways', count: 3, caption: 'Three fingers, three blocks and three dots all show three.' },
       // P236 paints Janelle lining up blocks and Musa drawing dots, on a line of its own that states no count (a painted count can disagree
       // with the words); until it is painted, the line's block and crayon show.
-      pictures: [{ serial: 'P236', alt: 'Two small children at a low classroom table, a girl with black hair in locs and dark brown skin in a teal dungaree dress lining up big wooden blocks in a row, and a boy with dark-brown hair in cornrows and medium brown skin in a pumpkin-orange hoodie drawing big dots on a sheet of paper with a crayon', step: 12 }],
+      pictures: [{ serial: 'P236', alt: 'Two small children at a low classroom table, a girl with black hair in locs and dark brown skin in a teal dungaree dress lining up big wooden blocks in a row, and a boy with dark-brown hair in cornrows and medium brown skin in a pumpkin-orange hoodie drawing big dots on a sheet of paper with a crayon', step: 13 }],
       script: [
         { say: 'Let\'s show three, and let\'s start with blocks! Which blocks show three? These blocks! Count them with me, one at a time, one, two, three. The last number we say tells how many.', show: { kind: 'things', name: 'block', count: 3 } },
         { say: 'Janelle shows three with her fingers. She holds up one, two, three.', show: { kind: 'fingers', count: 3 } },
@@ -12846,6 +12944,7 @@ function PREK3_MODULES() { return [
         { say: 'Count them, one, two blocks. Which hand shows the same number? The hand with two fingers up shows the same number, two!', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 2 }, b: { kind: 'fingers', count: 2 } } },
         { say: 'Here are three blocks, and here are two dots. Which one does not show three? The dots, since they show two, not three.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 3 }, b: { kind: 'dots', count: 2 } } },
         { say: 'Janelle wants to show four. Does this show four? No! Count the fingers up, one, two, three, so it shows three, not four.', show: { kind: 'fingers', count: 3 } },
+        { say: 'It is time for a picnic! Put out one cup for each friend, one, two, three. The last number we say tells how many cups.', show: { kind: 'icon', name: 'picnic', size: 200 } },
         { say: 'Now you try. Hold up two fingers.', show: { kind: 'fingers', count: 2 }, voices: [['Hold up two fingers.', 'tell', 'turn']] },
         { say: 'Which hand shows the same number as yours? This hand, with two fingers up!', show: { kind: 'fingers', count: 2 } },
         { say: 'At school, Janelle lines up blocks, and Musa draws dots with a crayon.', show: { kind: 'pair', a: { kind: 'icon', name: 'block' }, b: { kind: 'icon', name: 'crayon' } } },
@@ -109462,8 +109561,8 @@ export const COURSE_GAMES = {
   'history-5': ['order-timeline'],
   'math-4': ['path-even'],
   'multiplication-3': ['catch-multiples-3', 'balance-times'],   // pass MP (round one): multiples of 3 and times facts, which this course teaches
-  'very-first-steps-pk3': ['dots-kite', 'sort-color'],   // four dots, as Three Dots teaches (pass MA; it was grade 1's); Red and Blue sorts by color, as the Red and Blue lesson says word for word (pass MB; it was Listen and Point's, which now has Step on the Circles)
-  'listen-and-point-pk3': ['path-circles'],   // pass MB: circles and squares, as Circle and Square teaches
+  'very-first-steps-pk3': ['dots-kite', 'sort-color', 'set-cups'],   // four dots, as Three Dots teaches (pass MA; it was grade 1's); Red and Blue sorts by color, as the Red and Blue lesson says word for word (pass MB; it was Listen and Point's, which now has Step on the Circles)
+  'listen-and-point-pk3': ['path-circles', 'steps-party'],   // pass MB: circles and squares, as Circle and Square teaches
   'art-3': ['mix-art-3'],
   'art-4': ['mix-art-4'],
   'science-k': ['catch-circles'],

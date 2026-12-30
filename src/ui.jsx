@@ -22055,8 +22055,8 @@ const picnicKid = (i, { hands = false } = {}) => {
 // Where the friends sit, by how many come: the middle of each child, and the size of all of them, in the board's 100 by 100. On the
 // last blanket the four who come first leave the fifth friend's place open, so nobody moves when one more friend comes.
 const PICNIC_SEATS = {
-  2: { s: 31, at: [[30, 35], [70, 35]] },
-  3: { s: 28, at: [[19, 35], [50, 35], [81, 35]] },
+  2: { s: 37, at: [[29, 35], [71, 35]] },
+  3: { s: 30, at: [[19, 36], [50, 36], [81, 36]] },
   4: { s: 25, at: [[30, 20], [70, 20], [30, 51], [70, 51]] },
   5: { s: 25, at: [[18, 20], [50, 20], [82, 20], [33, 51], [67, 51]] },
 };
@@ -22120,7 +22120,7 @@ function SetGame({ round, onScore = null, demo = false }) {
   const inBasket = Math.max(0, q.cups - given.length - (drag || back ? 1 : 0)); const cupK = seats.s / 62;
   const nextSeat = Array.from({ length: sitting }, (_, i) => i).find((i) => !given.includes(i));
   const demoCup = demo && !poured && nextSeat !== undefined; const demoJug = demo && !poured && nextSeat === undefined;
-  const cupAt = (i) => { const [x, y] = seats.at[i]; return poured ? [x, y + seats.s * 0.12] : [x + seats.s * 0.02, y + seats.s * 0.42]; };
+  const cupAt = (i) => { const [x, y] = seats.at[i]; return poured ? [x, y + seats.s * 0.27] : [x + seats.s * 0.02, y + seats.s * 0.42]; };
   const heading = done ? `Four blankets set, ${firstTime} right the first time. Tap the round arrow for more.` : words || setSay('start', q);
   return (
     <div className="edu-game-box" style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 12 }} data-set-friends={done ? '' : String(sitting)} data-set-given={given.length} data-right-hold={poured && !done ? '' : undefined}>
@@ -22151,7 +22151,7 @@ function SetGame({ round, onScore = null, demo = false }) {
         <g role="img" aria-label={`A basket with ${inBasket} cups`} data-set-basket="" data-demo-drag={demoCup ? '' : undefined} onPointerDown={lift} style={{ cursor: poured ? 'default' : 'grab', touchAction: 'none' }}>
           <rect x="4" y="68" width="56" height="31" fill="transparent" />
           <path d="M10 82 Q32 60 54 82" fill="none" stroke="#7A4E24" strokeWidth="2.6" strokeLinecap="round" /><path d="M10 82 Q32 60 54 82" fill="none" stroke="#C48A4A" strokeWidth="1.4" strokeLinecap="round" />
-          {Array.from({ length: inBasket }, (_, i) => { const n = given.length + i; const step = Math.min(8.4, 36 / Math.max(1, inBasket - 1)); return <g key={n} transform={`translate(${32 + (i - (inBasket - 1) / 2) * step} ${81 - (ready && i === 0 ? 7 : i % 2 ? 1.2 : 0)}) scale(0.5)`}>{picnicCup(PICNIC_CUPS[n % PICNIC_CUPS.length])}</g>; })}
+          {Array.from({ length: inBasket }, (_, i) => { const n = given.length + i + (drag || back ? 1 : 0); const step = Math.min(8.4, 36 / Math.max(1, inBasket - 1)); return <g key={n} transform={`translate(${32 + (i - (inBasket - 1) / 2) * step} ${81 - (ready && i === 0 ? 7 : i % 2 ? 1.2 : 0)}) scale(0.5)`}>{picnicCup(PICNIC_CUPS[n % PICNIC_CUPS.length])}</g>; })}
           <path d="M8 83 L56 83 L51.5 97 Q32 99.5 12.5 97 Z" fill="#D9A25E" stroke="#7A4E24" strokeWidth="1" strokeLinejoin="round" />
           <path d="M9.6 87.6 L54.6 87.6 M11 92.4 L53 92.4 M16 83.4 L18.4 97 M24 83.4 L25.2 98 M32 83.4 L32 98.4 M40 83.4 L38.8 98 M48 83.4 L45.6 97" fill="none" stroke="#9C6A33" strokeWidth="0.8" />
           <rect x="6.6" y="81.4" width="50.8" height="3.4" rx="1.7" fill="#E8B878" stroke="#7A4E24" strokeWidth="0.9" />
@@ -22159,7 +22159,7 @@ function SetGame({ round, onScore = null, demo = false }) {
         {/* The jug of orange juice: tapped when everyone has a cup. It never says when: the child looks at the friends. */}
         <g role="button" tabIndex={0} aria-label="The jug of juice. Tap it when everyone has a cup." data-set-jug="" data-demo-tap={demoJug ? '' : undefined} onClick={() => move('pour')} onKeyDown={pressKeys(() => move('pour'))} style={{ cursor: poured ? 'default' : 'pointer' }}>
           <rect x="66" y="68" width="32" height="31" fill="transparent" />
-          <g style={{ transformBox: 'fill-box', transformOrigin: '70% 60%', transform: poured && !done ? 'rotate(-24deg)' : 'none', transition: calm ? 'none' : 'transform 0.35s ease' }} strokeLinejoin="round">
+          <g style={{ transformBox: 'fill-box', transformOrigin: '70% 60%', transform: poured && !done ? 'translate(-3px, -7px) rotate(-24deg)' : 'none', transition: calm ? 'none' : 'transform 0.35s ease' }} strokeLinejoin="round">
             <path d="M91 78 Q99 78 97.4 86 Q96 92 90 91" fill="none" stroke="#2E2E2E" strokeWidth="3.4" strokeLinecap="round" /><path d="M91 78 Q99 78 97.4 86 Q96 92 90 91" fill="none" stroke="#EAF6FA" strokeWidth="1.8" strokeLinecap="round" />
             <path d="M70 71 L92 71 L90.6 81 Q95 89 91 97 L73 97 Q69 89 73.4 81 Z" fill="#EAF6FA" stroke="#2E2E2E" strokeWidth="1" />
             <path d="M73.2 82 L90.8 82 Q94 89 90.6 96.2 L73.4 96.2 Q70 89 73.2 82 Z" fill="#FFA62B" /><path d="M73.2 82 Q82 84 90.8 82" fill="none" stroke="#D97F12" strokeWidth="0.9" />
@@ -22178,7 +22178,7 @@ function SetGame({ round, onScore = null, demo = false }) {
 // lower plank for three, then on both), the two places on the table, and the back of the table, where what was brought waits for the
 // party.
 const PARTY_SHELF = { 3: [3], 4: [2, 2], 5: [3, 2], 6: [3, 3] };
-const partySpots = (n) => { const rows = PARTY_SHELF[n]; return rows.flatMap((c, r) => Array.from({ length: c }, (_, i) => [50 + (i - (c - 1) / 2) * (c === 2 ? 36 : 30), rows.length === 1 ? 30 : r ? 40 : 15])); };
+const partySpots = (n) => { const rows = PARTY_SHELF[n]; return rows.flatMap((c, r) => Array.from({ length: c }, (_, i) => [50 + (i - (c - 1) / 2) * (c === 2 ? 36 : 30), rows.length === 1 ? 29.5 : r ? 41 : 16])); };
 const PARTY_PLACES = [[30, 87], [70, 87]];
 const partyBack = (i) => [9.5 + i * 9, 67.5];
 // First This, Then That: hear two steps, then bring the two things to the table in that order, by a drag or a tap. Tap a thing on the
@@ -22202,7 +22202,7 @@ function StepsGame({ round, onScore = null, demo = false }) {
     if (sign || done) return; const r = stepsTry(q, brought, thing); if (r.sign === 'none') return;
     if (typeof playTap === 'function') playTap(); setBrought(r.brought); if (r.sign === 'lands') return;
     setSign(r.sign); if (r.sign === 'right') { setFirstTime((n) => n + (clean ? 1 : 0)); return; }
-    setClean(false); speak(stepsSay(r.sign, q)); timer.current = setTimeout(() => { setBrought([]); setSign(null); }, 1300);
+    setClean(false); speak(stepsSay(r.sign, q)); timer.current = setTimeout(() => { setBrought([]); setSign(null); }, voice ? 1300 : 3200);   // with no voice the reason is read, so it stays longer
   };
   const takeBack = (thing) => { if (sign || done) return; if (typeof playTap === 'function') playTap(); setBrought(brought.filter((t) => t !== thing)); };
   const lift = (thing, e) => { if (sign || done) return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); downAt.current = [x, y]; setDrag({ thing, x, y }); };
@@ -22212,7 +22212,7 @@ function StepsGame({ round, onScore = null, demo = false }) {
     const tapped = Math.hypot(x - x0, y - y0) < 3;
     if (on) { if (tapped || y < 56) takeBack(thing); } else if (tapped || y > 56) bring(thing);
   };
-  const size = q.shelf.length > 4 ? 21 : 24; const taken = rounds.slice(0, k).flatMap((r) => r.want);
+  const size = q.shelf.length > 4 ? 21 : q.shelf.length > 3 ? 23 : 28; const taken = rounds.slice(0, k).flatMap((r) => r.want);
   // Where a thing is now: under the finger, on its place on the table, or on the shelf.
   const spot = (thing, i) => { if (drag && drag.thing === thing) return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? PARTY_PLACES[p] : spots[i]; };
   const demoThing = demo && !sign ? q.want[brought.length] : null;

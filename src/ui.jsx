@@ -22519,6 +22519,7 @@ function BandGame({ round, onScore = null, demo = false }) {
     setTaps(tapped.current.map((t) => (t - first) / q.beat)); if (tapped.current.length > 1) return;
     playBeats([1, 2, 3].map((i) => ({ s: 'k', at: i * q.beat }))); lights(q.beat); later(judge, 3.92 * q.beat); };
   const songOn = turn === 'song' || turn === 'done'; // On a phone held sideways the card and the drum stand side by side, so both are in view while the child plays.
+  // The word keeps the middle: an empty 44 pixels on its right stands across from the animal on its left.
   const beside = inner >= 440 && typeof window !== 'undefined' && window.innerHeight < 480; const cardW = beside ? inner - 24 - 190 : Math.min(360, inner - 24); const small = inner >= 440 ? Math.floor((inner - 36) / 2) : Math.min(216, inner - 24); const tempo = BAND_TEMPO[q.tempo]; const open2 = turn === 'play'; const drumW = beside ? 146 : Math.min(168, inner - 90);
   return (
     <div ref={boxRef} className="edu-game-box" data-band-card={turn === 'done' ? '' : q.signs} data-band-beat-ms={q.beat} data-band-turn={turn} data-right-hold={turn === 'right' ? '' : undefined} style={gcBox()}>
@@ -22526,7 +22527,7 @@ function BandGame({ round, onScore = null, demo = false }) {
       {songOn ? <div data-band-song="" style={{ display: 'grid', gridTemplateColumns: inner >= 440 ? 'auto auto' : 'auto', gap: 8, justifyContent: 'center' }}>{cards.map((c, j) => <BandCard key={j} signs={c.signs} w={small} on={on >= j * 4 && on < j * 4 + 4 ? on - j * 4 : -1} />)}</div> : (
         <div style={{ textAlign: 'center' }}>
           <div style={beside ? { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 } : undefined}><div>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, marginBottom: 6 }}><span style={{ lineHeight: 0 }}>{tempo.who === 'mouse' ? <IconPic name="mouse" size={44} /> : <StudentPicture name="turtle" size={44} />}</span><span style={{ fontSize: 19, fontWeight: 700, color: B.ink }}>{tempo.word}</span></div>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, marginBottom: 6 }}><span style={{ lineHeight: 0 }}>{tempo.who === 'mouse' ? <IconPic name="mouse" size={44} /> : <StudentPicture name="turtle" size={44} />}</span><span style={{ fontSize: 19, fontWeight: 700, color: B.ink }}>{tempo.word}</span><span aria-hidden="true" style={{ width: 44 }} /></div>
           <div data-demo-look="" style={{ display: 'flex', justifyContent: 'center' }}><BandCard signs={q.signs} w={cardW} on={on} marks={marks} taps={taps} /></div></div>
           <button type="button" aria-label="Drum" data-band-drum="" data-demo-tap={demo && taps.length < bandOnsets(q.signs).length ? '' : undefined} {...gcPress(pressed, tap)}
             style={{ marginTop: beside ? 0 : 12, width: drumW + 28, height: Math.round(drumW * 0.72) + 20, borderRadius: 28, border: `4px solid ${hit ? '#A87B12' : open2 ? B.green : B.line}`, background: hit ? '#FFE9A8' : '#FFFFFF', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: open2 ? 'pointer' : 'default', touchAction: 'manipulation', transform: hit ? 'scale(0.96)' : 'none', transition: 'transform 0.06s ease' }}>
@@ -22740,7 +22741,7 @@ function StallGame({ round, onScore = null, demo = false }) {
   const words = done ? stallLine('end', sold) : note ? note.text : stallLine('ask', order, null, last); const mayOpen = stallCanOpen(bucket, counter) && !done;
   const ghost = drag && drag.moved ? drag : null; const shown = (from, s) => (ghost && ghost.from === from ? { ...s, [ghost.what]: s[ghost.what] - 1 } : s); const face = KID_LOOKS[day.faces[Math.min(k, 3)]];
   return (
-    <div className="edu-game-box" data-stall-order={done ? '' : order} data-stall-there={stallCount(counter)} data-stall-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 8 }}>
+    <div className="edu-game-box" data-stall-order={done ? '' : order} data-stall-there={stallCount(counter)} data-stall-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
       <SpokenRow margin="0 0 4px" minHeight={44} texts={[stallLine('wrong', 19, 28), stallLine('ask', 19, null, true), stallLine('open', 19)]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(stallLine('ask', order, null, last)); } }} />}>
         <p data-stall-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{words}</p>
       </SpokenRow>
@@ -22765,7 +22766,7 @@ function StallGame({ round, onScore = null, demo = false }) {
       </svg>
       <div style={{ display: 'flex', justifyContent: 'center', marginTop: 8 }}>
         <button type="button" data-stall-open="" data-demo-look={k > 0 || (note && note.right) ? '' : undefined} onClick={open} disabled={done} className="edu-press" style={{ minHeight: 46, padding: '4px 16px 4px 10px', borderRadius: 999, border: `2px solid ${mayOpen ? B.green : paperMuted()}`, background: mayOpen ? '#FFFFFF' : 'transparent', color: mayOpen ? B.green : paperMuted(), fontFamily: FONT, fontSize: 16, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', visibility: done ? 'hidden' : 'visible' }}>
-          <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><g transform="scale(0.7)"><StallBundle x={8} y={0} tone={0} /></g><path d="M4 30 l6 -6 M30 30 l-6 -6" stroke="#2F6FA8" strokeWidth="2.6" strokeLinecap="round" /></svg>Open a bundle
+          <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><g transform="scale(0.7)"><StallBundle x={8} y={0} tone={0} /></g><path d="M4 30 l6 -6 M30 30 l-6 -6" stroke="#2F6FA8" strokeWidth="2.6" strokeLinecap="round" /></svg><span>Open a bundle</span>
         </button>
       </div>
       <Done show={done} />

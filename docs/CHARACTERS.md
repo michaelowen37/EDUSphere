@@ -38,6 +38,27 @@ Every picture row painted in color writes each person's skin in plain words, nev
 | Frederick | fair skin with a rosy tone | Claude's, at Mikey's word ("you can choose the tone") |
 | Chloe | light skin with a warm golden tone | Claude's, at Mikey's word |
 
+### The children who come back (pass QY)
+
+A made-up child who stands in more than one early story in the same hair and clothes has one skin in all of them, and the family beside them belongs with them. The ledger test reads this table: wherever a row of build 1 writes the hair and then the clothes, the skin stands between them. The same name in other hair is another child, and a name is no evidence of a look.
+
+| Child | Hair, as a row writes it | Clothes | Skin |
+|---|---|---|---|
+| Mia | a black bob | yellow t-shirt | light tan skin |
+| Sam | curly brown hair | green t-shirt | light brown skin |
+| Ben | straight blond hair | blue t-shirt | fair skin |
+| Ana | her black hair in two little puffs | orange t-shirt | deep brown skin |
+| Leo | with black hair | purple t-shirt | tan skin |
+| Kai | wavy brown hair | yellow sweater | light tan skin |
+| Theo | with black hair | red t-shirt | warm brown skin |
+| Diego | with curly black hair | orange t-shirt | tan skin |
+| Lena | brown pigtails | yellow shirt | light skin |
+| Rosa | with long black hair | pink dress | light brown skin |
+| Omar | short wavy black hair | white t-shirt | medium brown skin |
+| Milo | short brown curls | navy hoodie | dark brown skin |
+| Ruby | shoulder-length straight brown hair | purple t-shirt | light skin |
+| Zara | short black curls | red t-shirt | medium brown skin |
+
 ## The Wonder voices are the cast grown up
 
 The four Wonder voices are Frederick, Chloe, Georgette and Mike speaking as grown people, each from the way of seeing they live by (pass LY), while the stories meet Mike, Chloe and Frederick as small children first. Mikey (pass LZ): "I'm okay with the grown voices for wonder questions. It's like a sophisticated story that has flashbacks to their childhood to show how they developed the mindset they have today. All of the little experiences they had throughout life led them to either become a scientist, artist, grandparent of faith or skeptic. It's one of the beautifully unique aspects of this app."
@@ -132,6 +153,7 @@ Each story names its children, and its five picture rows in docs/ART-REQUESTS.md
 - **Stories and Books.** Emeka; Fumiko (Yusuke); Cornelius; Ottoline; Haruto (Ulla); Esperanza (Evander); Barnaby; Delphine (Udo); Aurelio (Thisbe); Nehal; Imogen (Leopold); Oswald (Nefeli); Solveig (Tobiah); Guillermo (Rosemary); Folasade (Olympia); Masaru; Birgitta (Sylvester); Rigoberto; Yevgenia (Valentin); the long story has the core cast.
 - **Writing Sentences and Stories.** Quillon (Ivy); Zipporah; Xanthe (Uriah); Kwame; Hadley; Florentino; Leontyne; Jemima (Otto); Catalina (Mateo); Dunstan; Khadija (Wren); Edwina; Gwilym; Lucienne (Anatole); the long story has the core cast and Mr. Tate, with his tortoise Pebble.
 - **Talking and Listening.** Tarun; Ngozi (Chukwu); Theodora (Sergio); Penelope (Wallace and Orsolya); the long story has the core cast and Nikolai.
+- **The looks of grade 1's older stories (pass QY, engineer QYP1),** whose rows had said only a small boy or a small girl. The children of the table above keep their look there (Mia, Sam, Ben, Ana, Leo, Kai, Theo, Rosa, Omar, Milo, Ruby, Zara). New: Elio, short curly dark brown hair and olive skin, a red t-shirt, and his sister Pia, a long dark brown ponytail, a gray hoodie; Finn, straight brown hair and light brown skin, an orange t-shirt (as pre-K 4's Finn, in pajamas there), with Lily, a blond ponytail and fair skin, a white t-shirt, Noor, one long black braid and warm brown skin, a red t-shirt, and their teacher, a woman with short black curls and dark brown skin, a white blouse; Ivy, a short blond bob and fair skin, a purple dress, and Tomas, short black hair and brown skin, a striped shirt; Oscar and his grandpa, short curly black hair and short white hair, dark brown skin, a yellow t-shirt and a gray sweater; Nia, curly brown hair and light brown skin, a blue dress, and her brother Kai, their mom as Nia, their dad and grandma as Kai; Jonah and his grandpa, straight red hair and short white hair, light olive skin, a blue soccer shirt and a green cardigan; Mia's mom, long black hair, light tan skin, a blue dress; Rosa's mom, short curly black hair, light brown skin, a denim jacket; Ana's grandpa, short gray hair, deep brown skin, a blue shirt; the mayor of Near and far, as P575 paints her.
 - **How things move, change and grow (grade 1's science; pass QW, writers WQ1 and WQ2).** Adelina (Tavi, Aunt Rosa); Aldo; Amias; Aurora (Ramon); Azul (Alonzo); Rodrigo; Beatriz (Rui); Benno (Pia); Brisa; Bjorn (Aunt Signe); Blessing; Bruna (Caio, and the dog Sooty); Coralie; Demetri (the hen Pepper); Ilana (Joss, Aunt Vera); Galen; Flora (Aunt Josie); Ember; Fidel; Celestine (Mr. Abara); Clemens; from older passes Rosa and Leo; the long story has Mike, Chloe, Frederick and Georgette of the core cast.
 - **Our community (pass QW, writer WQ2).** Davit; Eliana (Great-Aunt Odile); Gianna (Enzo); Carmine (Rufus); Ebba (Nadia); from older passes Sam, Rosa, Mia and Kai; and Cira, the long story, with Chloe, Mike and Georgette of the core cast.
 - **Beat, high, low, loud, soft (pass QW, writer WQ3).** Anwar; Neela (Sunil); Marcel (Josette); Kalani (the dog Domino); Luna; Odell (Chayo, heard on the phone); Lilia (her uncle Tavo); Manuela (Memo); Nasser (Rima); the long story has Mike, Chloe, Frederick and Georgette of the core cast, with Mike's grandpa.

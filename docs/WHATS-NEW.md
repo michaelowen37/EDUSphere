@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 30, 2026 (fairer questions, eight new games and new stories)
+
+- We read every question from pre-K 3 to first grade again, and this time the reader could not see the answer. That showed us ninety-three places where a child who was thinking hard could be told she was wrong. All of them are fixed. Some questions tell a small story first now, so a child can answer them weeks after the lesson.
+- There are eight new games: four in pre-K, one in kindergarten and three in first grade. Children give each friend one cup, hook rhyming cars onto a train, play a beat back, and turn cat into hat one letter at a time. Each game opens when the child finishes its course. The drum games have real sound, so please turn it up a little.
+- Twelve courses have a second long story now. It opens when a child has earned every star in the course. In one, the lights go out and the children find their way by counting stairs. In another, a shy dog at the shelter comes out for the boy who reads slowly.
+- There are twenty-four new Wonder Questions for young children, and most are about hard days. A little fish dies, somebody the child loves is far away for work, or a child sleeps at two houses. None of them has a right answer. You may want to read them first, and you can remove any you don't want on the Wonder Questions page.
+
 ## December 30, 2026 (a printed guide of things to do together)
 
 - You can print a guide of things to do together with a child. On the student's report, look under Print this report and tap Print the Guide. The button is there when the student has a course from pre-K 3 to first grade. A screen can teach a lot, but it can't hear a child talk or watch a child pour water into a cup. So the guide takes the new lessons the child passed in the last two weeks, ten at the most, and gives you one small thing to do for each. Most take about five minutes, and you don't have to do them all.

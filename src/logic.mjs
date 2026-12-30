@@ -102813,7 +102813,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'I traded my magnet for a whistle. Technically, I missed it four times, and I played my whistle eleven times.' },
       { voice: 'An artist says', says: 'I traded away my red scarf. All week I sat by Mom, drawing it, because it was my small fire.' },
-      { voice: 'A grandparent of faith says', says: 'My grandmother carved a bird, and I traded it away. She helped me get it back. I believe her hands made it special.' },
+      { voice: 'A grandparent of faith says', says: 'My grandmother carved a bird, and I traded it away. We asked for it back. I believe her hands made it special.' },
       { voice: 'A skeptic says', says: 'A trade is a trade, said my uncle. Asking was still fine, I think, and Grandpa came along with me.' },
     ],
     perspectives: [

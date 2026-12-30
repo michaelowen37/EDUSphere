@@ -61,6 +61,20 @@ export function frameworkName(fw, grade) {
   if (grade === 'PK3' || grade === 'PK4') return fw === 'TEKS' ? 'Texas Prekindergarten Guidelines, 2027 recommendations, not yet adopted by TEA' : 'Head Start Early Learning Outcomes Framework';
   return (FRAMEWORKS[fw] || FRAMEWORKS.CCSS).name;
 }
+// The published set one standard's words come from, by the shape of its code (pass QY, the code read). In plain terms: outside Texas the plans
+// hold ten sets in one column, called the Common Core's, and a code there names its own set. A printed guide shows the words and no code, so
+// its foot must name each set: it said a science, music, health or social studies guide was from the Common Core State Standards. In Texas
+// the philosophy course quotes the College and Career Readiness Standards, which are not the TEKS.
+const PUBLISHED_SETS = {
+  CCRS: 'Texas College and Career Readiness Standards', NGSS: 'Next Generation Science Standards', NCAS: 'National Core Arts Standards',
+  NHES: 'National Health Education Standards', NCSS: 'National Curriculum Standards for Social Studies', CSTA: 'CSTA K-12 Computer Science Standards',
+  CASEL: 'CASEL framework for social and emotional learning', CEE: 'National Content Standards in K-12 Economics',
+  NALO: 'National Agricultural Literacy Outcomes', SHAPE: 'National Physical Education Standards',
+};
+export function publishedSet(fw, grade, code) {
+  const own = String(code).match(/^([A-Z]{3,5}) /);
+  return (own && Object.prototype.hasOwnProperty.call(PUBLISHED_SETS, own[1]) && PUBLISHED_SETS[own[1]]) || frameworkName(fw, grade);
+}
 // One plain sentence or two for a page that prints codes with no plan beside them (the transcript, the student report and the story
 // book's last pages). In plain terms: the social studies codes name the edition Texas adopted in 2026, and Texas classrooms start using
 // it in later years, so a school that looks a code up in the book it teaches from today would find other words. The plan's own source
@@ -69,19 +83,21 @@ export function frameworkName(fw, grade) {
 // empty string when none of those codes is ahead of the classroom, and Government's plan holds Economics too, whose codes (ECON.)
 // are the 2022 edition classrooms already use, so where a page shows those as well the note says they are not meant. Each grade starts in
 // its own year, so a page with several says "grade by grade, from ... to ..." (it said "between", which read as a date not yet set).
-export function newerEditionNote(fw, moduleIds) {
+// shown is for a page that prints standards in their words and no code, the printed guide (pass QY): the standards on it, each with its grade,
+// code and words, are read in place of the lessons, and the note says standards where it says codes.
+export function newerEditionNote(fw, moduleIds, shown = null) {
   if (fw !== 'TEKS') return '';   // the note is about Texas's codes, and another state's page prints none of them
   const years = []; const adopted = []; let econ = false;
   for (const plan of CURRICULUM) {
     const m = String(plan.source).match(/Adopted (\d{4}), in Texas classrooms from the (\d{4}-\d{4}) school year/); if (!m) continue;
-    const codes = plan.standards.filter((st) => st.framework === fw && st.moduleIds.some((id) => moduleIds.includes(id))).map((st) => st.code);
+    const codes = plan.standards.filter((st) => st.framework === fw && (shown ? shown.some((x) => x.grade === plan.grade && x.code === st.code && x.text === st.text) : st.moduleIds.some((id) => moduleIds.includes(id)))).map((st) => st.code);
     if (codes.some((c) => c.startsWith('ECON.'))) econ = true;
     if (codes.some((c) => !c.startsWith('ECON.'))) { years.push(m[2]); adopted.push(m[1]); }
   }
   if (!years.length) return '';
   years.sort(); const first = years[0]; const last = years[years.length - 1];
   const when = first === last ? `in the ${first} school year` : `grade by grade, from the ${first} school year to the ${last} school year`;
-  return `The social studies codes here${econ ? ', except those that begin with ECON,' : ''} are from the standards Texas adopted in ${[...new Set(adopted)].sort().join(' and ')}. Texas classrooms start using them ${when}.`;
+  return `The social studies ${shown ? 'standards' : 'codes'} here${econ ? ', except those that begin with ECON,' : ''} are from the standards Texas adopted in ${[...new Set(adopted)].sort().join(' and ')}. Texas classrooms start using them ${when}.`;
 }
 
 // ---------- Pre-K, counted against every outcome (pass MS, Mikey's answer to Q76, "Q76 - C") ----------

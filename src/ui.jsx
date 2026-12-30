@@ -23612,8 +23612,8 @@ function BodySafetyNote({ courseId, adding = false }) {
 // which holds every word; this only lays them out. whose is the student's label or the course's, and fw the school's framework. Each
 // lesson has a small box to tick. It is on the page only once a print is asked for, and only the printer sees it (edu-print-only).
 function GuideSheet({ guide, whose, fw }) {
-  const names = [...new Set([...guide.lessons.map((x) => x.asks && x.asks.grade), guide.classRows && guide.classRows.length ? getCourse(guide.courseId).grade : null].filter(Boolean).map((g) => frameworkName(fw, g)))];
-  const edition = newerEditionNote(fw, guide.lessons.map((x) => x.id));   // said once, as the transcript and the story book say it
+  const shown = guideStandards(guide); const names = [...new Set(shown.map((x) => publishedSet(fw, x.grade, x.code)))];   // each set by its own name, since no code is printed
+  const edition = newerEditionNote(fw, [], shown);   // said once, as the transcript and the story book say it, and only for a standard on the page
   return (
     <div className="edu-guide edu-print-only" data-guide={guide.courseId || 'student'}>
       <div className="edu-guide-sheet">
@@ -24830,12 +24830,12 @@ function EduSphereScreens() {
     return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); }; }, [printAsked]);
   // The guide of things to do together (pass QY, EARMARKS L61): { guide, whose, print }, or null. With print it is on the page for the
   // printer alone, and this opens the print once it is drawn, as the report's own print above does; the next tap or key takes it off
-  // again, so the report prints as before. Without print it is a box on the screen: a course's, which says how many pages before it
+  // again, so the report prints as before, and closes the folds the print opened, for a phone that never says its print has closed. Without print it is a box on the screen: a course's, which says how many pages before it
   // prints, or a kind line when a child has nothing new to do. It is worked out once, on the tap, and nothing is saved.
   const [guideAsk, setGuideAsk] = useState(null);
   const guidePrinting = !!(guideAsk && guideAsk.print);
   useEffect(() => { if (!guidePrinting || typeof window === 'undefined') return undefined;
-    const over = () => setGuideAsk(null); window.addEventListener('pointerdown', over); window.addEventListener('keydown', over); document.body.classList.add('edu-guide-mode');
+    const over = () => { setGuideAsk(null); setPrinting(false); }; window.addEventListener('pointerdown', over); window.addEventListener('keydown', over); document.body.classList.add('edu-guide-mode');
     if (window.print) window.print();
     return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); document.body.classList.remove('edu-guide-mode'); }; }, [guidePrinting]);
   // The box takes the focus on its first button, Escape closes it, and the link that opened it gets the focus back.
@@ -24844,7 +24844,7 @@ function EduSphereScreens() {
     const opener = document.activeElement; const keys = (e) => { if (e.key === 'Escape') setGuideAsk(null); }; window.addEventListener('keydown', keys);
     const t = setTimeout(() => { const b = document.querySelector('[data-guide-box] button'); if (b) b.focus({ preventScroll: true }); }, 60);
     return () => { window.removeEventListener('keydown', keys); clearTimeout(t); try { if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true }); } catch (e) { /* the page moved on */ } }; }, [guideBoxOpen]);
-  useEffect(() => { setGuideAsk(null); }, [screen]);   // it belongs to the report it was asked for on, so back or sign-out leaves none behind
+  useEffect(() => { setGuideAsk(null); setPrinting(false); }, [screen]);   // it belongs to the report it was asked for on, so back or sign-out leaves none behind, nor its open folds
   const returnTo = useRef(null);                                     // { screen, scrollY } to go back to after Change state or a PIN unlock
   const goBackTo = () => { const r = returnTo.current; returnTo.current = null; if (r) { pendingScroll.current = { screen: r.screen, y: r.scrollY }; setScreen(r.screen); } else setScreen('educator-pick'); };
   const pendingScroll = useRef(null);

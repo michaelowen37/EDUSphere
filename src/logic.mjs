@@ -552,15 +552,17 @@ export const GUIDE_WORDS = {
   part: 'The lesson teaches part of this.',
   whole: 'The lesson teaches this.',
   note: "The app doesn't know what you do together, so tick each one off on this page if you like.",
-  nothingPassed: 'No lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Come back for the guide after the next lesson.',
-  nothingToDo: 'The lessons passed in these two weeks have no part that needs you. Enjoy some time together anyway!',
+  // A second pass that earned a star is a pass too, and a lesson from grade 2 on can need a person as well, so these say only what the guide
+  // knows: no new lesson was passed, or the new ones add nothing to a guide that stops at grade 1 (pass QY, the code read).
+  nothingPassed: 'No new lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Come back for the guide after the next lesson.',
+  nothingToDo: 'This guide holds things to do together from pre-K to grade 1, and the new lessons passed in these two weeks add none to it. Enjoy some time together anyway!',
   classTitle: 'Goals That Grow with Practice',
   classIntro: "The app has no lesson of its own for the goals below. They grow all year, in class or with you, through play, practice and time with other people. They are here so you know about them. They say nothing about how your child is doing.",
   cardsTitle: 'Sit Beside Your Child for These',
   cardsIntro: 'These lessons ask about sounds. When the device has no voice, a card on the screen tells you what to say.',
   from: 'The standards on this guide are from:',
   // The words by the report's button, and in the box a course's Guide link opens.
-  button: 'Things to do together, from the lessons passed in the last two weeks.',
+  button: 'Things to do together, from the new lessons passed in the last two weeks.',
   sameForAll: 'This guide is the same for every child.',
 };
 // The grades the guide serves: every lesson in them ends with something to do, or is read by a person for the table above.
@@ -611,6 +613,7 @@ function whoAsks(fw, grade, code) {
   if (fw === 'TEKS') return 'Texas asks:';
   if (/^PK/.test(grade)) return 'Head Start asks:';
   if (/^NCSS /.test(code)) return 'A national social studies theme:';   // its rows are the ten themes' names, not sentences that ask
+  if (/^CASEL /.test(code)) return 'A national framework asks for:';   // CASEL's five are abilities, and it calls itself a framework
   return /^(?:RF|RL|RI|SL|W|L)\.|^(?:K|\d+)\.(?:CC|OA|NBT|NF|MD|G)\./.test(code) ? 'The Common Core asks:' : 'National standards ask:';
 }
 // A standard's published words in quotation marks, closed with a period where the published line has none.
@@ -658,8 +661,8 @@ export function guideForStudent(events, { plans, fw, now = new Date().toISOStrin
   // Two lessons can share a title (More and Fewer, in pre-K 3 and pre-K 4), so such a one says its course.
   const lessons = listed.map(({ x, lesson }) => ({ ...lesson, title: `${lesson.title}${fromCourse(x.id, [], listed.map((r) => r.x.id))}`, passedOn: localDay(x.at), passedWords: `passed ${guideDay(localDay(x.at))}` }));
   return {
-    title: GUIDE_WORDS.title, from, to, span: `Lessons passed ${guideDay(from, from.slice(0, 4) !== to.slice(0, 4))} to ${guideDay(to, true)}.`,
-    lessons, more, moreWords: !more ? '' : `${more} more ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Print the guide for the course to see every one.`,
+    title: GUIDE_WORDS.title, from, to, span: `New lessons passed ${guideDay(from, from.slice(0, 4) !== to.slice(0, 4))} to ${guideDay(to, true)}.`,
+    lessons, more, moreWords: !more ? '' : `${more} more new ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Each course has a guide of its own that lists every one.`,
     emptyWords: lessons.length ? '' : passed.length ? GUIDE_WORDS.nothingToDo : GUIDE_WORDS.nothingPassed,
   };
 }
@@ -681,6 +684,11 @@ export function guideForCourse(courseId, { plans, fw, table = IN_PERSON, ends = 
   const lessons = inOrder.map((m) => guideLesson(m.id, { plans, fw, table, ends })).filter(Boolean);
   return { title: GUIDE_WORDS.title, courseId, course: titleCase(course.title), label: courseLabel(course), lessons, classRows,
     cards: inOrder.filter((m) => m.generators.some((g) => GROWN_UP_CARD_BANKS.has(g))).map((m) => ({ id: m.id, title: titleCase(m.title) })) };
+}
+// Every standard a guide prints, under its lessons and at its back, each as { grade, code, text }, so the foot can say whose words they are.
+export function guideStandards(guide) {
+  const course = guide.courseId ? getCourse(guide.courseId) : null;
+  return [...guide.lessons.map((x) => x.asks).filter(Boolean), ...(guide.classRows || []).flatMap((g) => g.rows.map((r) => ({ ...r, grade: course.grade })))].map(({ grade, code, text }) => ({ grade, code, text }));
 }
 // Whether a course has a guide, asked for every course's row on a report that draws each second, so it reads the grade alone.
 export function courseHasGuide(courseId) { const course = getCourse(courseId); return !!course && GUIDE_GRADES.includes(course.grade); }

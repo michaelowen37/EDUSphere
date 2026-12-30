@@ -96,13 +96,14 @@ for (const [label, most, count] of [['Student 14', 1, 5], ['Student 10', 2, 10],
   }
   await done(tx);
 }
-ok('thirty passed prints the ten newest and says how many more there are; five and ten say nothing', kept['Student 30'].sh.join('').includes(flat('20 more lessons passed in these two weeks have a part to do together.')) && !/more ?lessons? ?passed/.test(kept['Student 14'].sh.join('') + kept['Student 10'].sh.join('')) && !kept['Student 10'].guide.moreWords, kept['Student 30'].guide.moreWords);
+ok('thirty passed prints the ten newest and says how many more there are; five and ten say nothing', kept['Student 30'].sh.join('').includes(flat('20 more new lessons passed in these two weeks have a part to do together.')) && !/more ?(?:new ?)?lessons? ?passed/.test(kept['Student 14'].sh.join('') + kept['Student 10'].sh.join('')) && !kept['Student 10'].guide.moreWords, kept['Student 30'].guide.moreWords);
 
 // 2. After the guide, the page is as it was: the next tap takes the guide off, and the report prints as the report.
-{ await report(tx, 'Student 14'); await ask(tx); const during = await tx.evaluate(() => [!!document.querySelector('[data-guide]'), document.body.classList.contains('edu-guide-mode')]); await tx.mouse.click(3, 420); await tx.waitForTimeout(150);
-  const after = await tx.evaluate(() => [!!document.querySelector('[data-guide]'), document.body.classList.contains('edu-guide-mode')]);
+{ await report(tx, 'Student 14'); await tx.evaluate(() => { window.__open = [...document.querySelectorAll('.edu-collapsible')].filter((x) => x.style.display !== 'none').length; }); await ask(tx); const during = await tx.evaluate(() => [!!document.querySelector('[data-guide]'), document.body.classList.contains('edu-guide-mode')]); await tx.mouse.click(3, 420); await tx.waitForTimeout(150);
+  // This print never said it closed (no afterprint, as on some phones), so the tap must also shut the course folds the print opened.
+  const after = await tx.evaluate(() => [!!document.querySelector('[data-guide]'), document.body.classList.contains('edu-guide-mode'), [...document.querySelectorAll('.edu-collapsible')].filter((x) => x.style.display !== 'none').length > window.__open]);
   await tx.getByRole('button', { name: 'Print this report' }).click(); await tx.waitForTimeout(400); const rep = (await sheets(tx)).join(''); await done(tx);
-  ok('the next tap takes the guide off the page, and Print this report prints the report with no guide in it', during.every(Boolean) && !after.some(Boolean) && rep.includes('Reportgenerated') && !rep.includes(flat(L.GUIDE_WORDS.intro)) && !rep.includes(flat(L.GUIDE_WORDS.button)), { during, after }); }
+  ok('the next tap takes the guide off the page and shuts the folds its print opened, and Print this report prints the report with no guide in it', during.every(Boolean) && !after.some(Boolean) && rep.includes('Reportgenerated') && !rep.includes(flat(L.GUIDE_WORDS.intro)) && !rep.includes(flat(L.GUIDE_WORDS.button)), { during, after }); }
 
 // 3. A print left open past the educator's quiet minute signs nobody out, and with no print open the same quiet does.
 { await ask(tx); const jump = (ms) => tx.evaluate((m) => { const real = window.__realNow || (window.__realNow = Date.now.bind(Date)); Date.now = () => real() + m; }, ms);

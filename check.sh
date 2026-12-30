@@ -276,8 +276,8 @@ step "13j/13 every pre-K line and question on a short phone, in both themes" /tm
 # its ink check holds each drawing's width too: 327 and 335 seconds alone, under two thirds of the limit, which stands. Since pass OJ's
 # run (452 seconds beside the next pass's engineer, past two thirds of eleven minutes) the limit is fifteen minutes, about twice its time.
 # Since pass QW it is a step for each theme, each with its own limit, floors and plants (--theme): its 4,200-second limit stopped it in pass QV's last run.
-step "13k/13 every drawing on an answer tile, at its edge, in the light theme" /tmp/edu_edges.txt && { run "the tile edges" 3600 node tests/e2e/tile-edges.mjs --theme light 2>&1 | tail -1 | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
-step "13y/13 every drawing on an answer tile, at its edge, in the dark theme" /tmp/edu_edges_dark.txt && { run "the tile edges in the dark theme" 3600 node tests/e2e/tile-edges.mjs --theme dark 2>&1 | tail -1 | tee /tmp/edu_edges_dark.txt; grep -q " 0 failed" /tmp/edu_edges_dark.txt || failed; }
+step "13k/13 every drawing on an answer tile, at its edge, in the light theme" /tmp/edu_edges.txt && { run "the tile edges" 3600 node tests/e2e/tile-edges.mjs --theme light > /tmp/edu_tile_edges_light.log 2>&1; tail -1 /tmp/edu_tile_edges_light.log | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
+step "13y/13 every drawing on an answer tile, at its edge, in the dark theme" /tmp/edu_edges_dark.txt && { run "the tile edges in the dark theme" 3600 node tests/e2e/tile-edges.mjs --theme dark > /tmp/edu_tile_edges_dark.log 2>&1; tail -1 /tmp/edu_tile_edges_dark.log | tee /tmp/edu_edges_dark.txt; grep -q " 0 failed" /tmp/edu_edges_dark.txt || failed; }
 # Every drawing a lesson's line or a question's own picture puts on the dark theme's light paper reads at its edge (pass NE, EARMARKS A92,
 # found by the screen read beyond A89's tiles; the light theme's paper is white, a light tile's color, which 13k reads), none waiting,
 # and every kind a lesson or a question shows read or left out by name: about two and a half minutes alone, so its limit of five
@@ -287,7 +287,8 @@ step "13y/13 every drawing on an answer tile, at its edge, in the dark theme" /t
 # 1,600, about twice that.
 # Pass QV's last run alone took 6,914 seconds of 7,800 beside one other browser, with grade 1's new questions to read, so its limit is 14,000,
 # about twice.
-step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 14000 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
+# Since pass QX the paper edges and both tile edges keep their whole log too, since pass QW's run said 1 failed and not which.
+step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 14000 node tests/e2e/paper-edges.mjs > /tmp/edu_paper_edges.log 2>&1; tail -1 /tmp/edu_paper_edges.log | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
 # No word of a pre-K lesson line, its say-along strip or a practice round's feedback lies under the scroll cue on a short phone (pass NE,
 # EARMARKS A63, the screen read): every read-aloud pre-K lesson line at 320 by 568 and 375 by 667 in both themes, and every pre-K bank
 # after a first wrong tap and the right one, each of its six seeds in one of the four in turn, with the fix undone in the page caught on

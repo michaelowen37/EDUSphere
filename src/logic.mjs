@@ -310,15 +310,23 @@ export function standardsTaught(plans, fw, moduleIds) {
 // kind prints none. Every lesson that is taught in part and has no ending of its own needs a line or an elsewhere; the test counts them.
 export const IN_PERSON = {};
 export const IN_PERSON_ENDS = {};
-// The guide's own fixed words, in one place, so they can be read and mended as a page. "In part" is said by IN_PART_WORDS above.
+// The guide's own fixed words, in one place, so they can be read and mended as a page (QYW wrote most of them, reading the page as a tired
+// parent would). The page says "teaches part of this" and never "in part", so it needs no note on what that means.
 export const GUIDE_WORDS = {
   title: 'Things to Do Together',
-  intro: "The app can teach an idea and check it with questions. It can't hear a child talk, or watch a child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and you can do them in any order.",
-  how: 'Read the words out loud. Then let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, try again another day.',
+  intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Each one takes about five minutes. Do them in any order, and you don't have to do them all.",
+  howTitle: 'How to do one.',
+  how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day.',
+  // What stands before the words to do: a lesson's own ending speaks to the child, so it is read out loud, and says how close to stay when the
+  // lesson does; a line a person wrote speaks to the grown-up.
+  turn: 'Do this together. Read it to your child:',
+  turnNear: 'Do this together, close to your child. Read it to your child:',
+  turnBeside: 'Do this together, right beside your child. Read it to your child:',
+  line: 'Do this together:',
   part: 'The lesson teaches part of this.',
   whole: 'The lesson teaches this.',
-  studentNote: "This page comes from the lessons passed on this device. The app doesn't know which of these you have done, so keep the page if you want to check them off.",
-  nothingPassed: 'No lesson was passed in these two weeks, so there is nothing new to do together yet. That is all right. After the next lessons are passed, print this page again.',
+  note: "The app doesn't know what you do together, so tick each one off on this page if you like.",
+  nothingPassed: 'No lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Print this page again after the next lesson.',
   nothingToDo: 'The lessons passed in these two weeks have no part that needs you. Enjoy some time together anyway!',
   classTitle: 'A Class Does This One',
   classIntro: 'No lesson in the app teaches these. They need a teacher, a group or room to move.',
@@ -343,7 +351,10 @@ const TURN_GOES_ON = /^(?:Then|You could|When you are done,) /;
 // "Your turn, with a grown-up and a pencil." is never cut down to words that forget the pencil. How close the grown-up stays is kept.
 const TURN_OPENING = /(?:^|(?<=[.!?] ))(?:Now you try|Your turn(?: now)?)(?:,? with (?:a|your) grown-up(?: (near|right beside you|right there))?)?[.!] /;
 const TURN_AND = /(?:^|(?<=[.!?] ))(?:Now you try|Your turn), and /;
-const HOW_CLOSE = { near: 'Do this together, close to your child:', 'right beside you': 'Do this together, right beside your child:', 'right there': 'Do this together, right beside your child:' };
+// Eight turns say "they" or "their" of the grown-up their opening names ("You break a cracker in two, and they pick first"), so these keep
+// their opening. The test finds every turn with such a word and holds it to this list or to its own list of the ones read and cleared.
+const TURN_KEEPS_OPENING = new Set(['fair-shares', 'i-wonder', 'my-turn-your-turn', 'my-feelings', 'making-friends', 'tales-long-told', 'a-town-before-and-after', 'stories-first-peoples-tell']);
+const HOW_CLOSE = { near: GUIDE_WORDS.turnNear, 'right beside you': GUIDE_WORDS.turnBeside, 'right there': GUIDE_WORDS.turnBeside };
 // A lesson's last turn: { words, lead }, or null when it has none. words are the lesson's own, word for word, with only the opening taken
 // off; lead is what the page prints before them, which says how close to stay when the lesson says it.
 export function lastTurn(module) {
@@ -353,7 +364,7 @@ export function lastTurn(module) {
   if (at < 0 && said.length && TURN_LAST.test(said[said.length - 1])) at = said.length - 1;
   if (at < 0) return null;
   let line = said[at]; let close = null; const open = line.match(TURN_OPENING); const and = line.match(TURN_AND);
-  if (open) { close = open[1] || null; line = line.slice(open.index + open[0].length); }
+  if (open) { close = open[1] || null; line = line.slice(open.index + (TURN_KEEPS_OPENING.has(module.id) ? 0 : open[0].length)); }
   else if (and) line = line.slice(and.index + and[0].length);
   else {
     // A lesson that ends on a joke about its picture first ("Did you see a fox on a log?") starts after the joke: past the question, and
@@ -362,7 +373,7 @@ export function lastTurn(module) {
     if (joke) { const rest = line.slice(joke[0].length); const ask = rest.slice(0, rest.search(/\bgrown-up\b/)); line = rest.slice(ask.lastIndexOf('! ') < 0 ? 0 : ask.lastIndexOf('! ') + 2); }
   }
   for (let i = at + 1; i < said.length && TURN_GOES_ON.test(said[i]); i++) line = `${line} ${said[i]}`;
-  return { words: line.charAt(0).toUpperCase() + line.slice(1), lead: HOW_CLOSE[close] || 'Do this together:' };
+  return { words: line.charAt(0).toUpperCase() + line.slice(1), lead: HOW_CLOSE[close] || GUIDE_WORDS.turn };
 }
 // Who asks for a standard, as the page says it before the standard's words: Texas; Head Start, whose framework stands in the second
 // place for pre-K; the Common Core by the shape of its codes; and every other published set (science, health, the arts) as national.
@@ -397,7 +408,7 @@ function guideAsks(module, plans, fw) {
 export function guideLesson(id, { plans, fw, table = IN_PERSON, ends = IN_PERSON_ENDS }) {
   const module = getModule(id); if (!module || !GUIDE_GRADES.includes(getCourse(module.courseId).grade)) return null;
   const mine = Object.prototype.hasOwnProperty.call(table, id) ? table[id] : {}; if (mine.elsewhere) return null;
-  const turn = mine.line ? { words: mine.line, lead: 'Do this together:' } : lastTurn(module); if (!turn) return null;
+  const turn = mine.line ? { words: mine.line, lead: GUIDE_WORDS.line } : lastTurn(module); if (!turn) return null;
   return { id, title: titleCase(module.title), lead: turn.lead, words: turn.words, asks: guideAsks(module, plans, fw), close: (mine.kind && ends[mine.kind]) || '' };
 }
 // A day in words, from its year-month-day: "December 29", or with its year.
@@ -420,7 +431,6 @@ export function guideForStudent(events, { plans, fw, now = new Date().toISOStrin
     title: GUIDE_WORDS.title, from, to, span: `Lessons passed ${guideDay(from, from.slice(0, 4) !== to.slice(0, 4))} to ${guideDay(to, true)}.`,
     lessons, more, moreWords: !more ? '' : `${more} more ${more === 1 ? 'lesson' : 'lessons'} passed in these two weeks ${more === 1 ? 'has' : 'have'} a part to do together. Print the guide for the course to see every one.`,
     emptyWords: lessons.length ? '' : passed.length ? GUIDE_WORDS.nothingToDo : GUIDE_WORDS.nothingPassed,
-    inPart: lessons.some((l) => l.asks && l.asks.part),
   };
 }
 // The course whose guide carries a plan's rows that no lesson teaches: the course of its grade that teaches most of the plan. A plan no
@@ -440,8 +450,7 @@ export function guideForCourse(courseId, { plans, fw, table = IN_PERSON, ends = 
     rows: p.standards.filter((r) => r.framework === fw && !r.moduleIds.length).map((r) => ({ who: whoAsks(fw, p.grade, r.code), code: r.code, text: r.text, quoted: guideQuote(r.text) })) })).filter((g) => g.rows.length);
   const lessons = inOrder.map((m) => guideLesson(m.id, { plans, fw, table, ends })).filter(Boolean);
   return { title: GUIDE_WORDS.title, courseId, course: titleCase(course.title), label: courseLabel(course), lessons, classRows,
-    cards: inOrder.filter((m) => m.generators.some((g) => GROWN_UP_CARD_BANKS.has(g))).map((m) => ({ id: m.id, title: titleCase(m.title) })),
-    inPart: lessons.some((l) => l.asks && l.asks.part) };
+    cards: inOrder.filter((m) => m.generators.some((g) => GROWN_UP_CARD_BANKS.has(g))).map((m) => ({ id: m.id, title: titleCase(m.title) })) };
 }
 // A short equation in a standard's words held on one line, its spaces made no-break ones (pass ON, the screen read: grade 8's 8.5A broke
 // as "y" and "= kx"). Each side is taken with the plus, minus or times beside it, and an equation longer than 26 letters, more than a

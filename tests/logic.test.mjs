@@ -680,7 +680,7 @@ const nkMarkNameOf = (q) => { const m = /^Tap the (period|question mark|exclamat
 const nkMarkMeansOf = (q) => { const s = nkLetterText(q); if (!s || !NK_SENT.includes(s) || q.story !== 'Look at the mark at the end of this sentence.' || q.prompt !== 'What does the mark show, telling, asking, or a strong feeling?' || q.voices) return null;
   if ([...(q.choices || [])].sort().join('|') !== Object.values(NK_MARK_SHOWS).sort().join('|')) return null; return mqOne(q, (c) => c === NK_MARK_SHOWS[s.slice(-1)]); };
 // A sentence heard in its manner and not shown, and the mark at its end; with no voice a grown-up's line says it without its mark.
-const nkMarkHeardOf = (q) => { const m = /^Listen\. (.+)$/.exec(q.story || ''); if (!m || !NK_SENT.includes(m[1]) || q.visual || q.printedStory !== 'Listen to the sentence.' || q.prompt !== 'Which mark goes at its end?') return null; const s = m[1];
+const nkMarkHeardOf = (q) => { const m = /^Listen\. (?:Nayeli has something to tell\. (?=.*\.$)|Nayeli has something to ask\. (?=.*\?$)|Nayeli is very excited\. (?=.*!$))(.+)$/.exec(q.story || ''); if (!m || !NK_SENT.includes(m[1]) || q.visual || q.printedStory !== 'Listen to the sentence.' || q.prompt !== 'Which mark goes at its end?') return null; const s = m[1];
   if (!Array.isArray(q.voices) || q.voices.length !== 1 || q.voices[0][0] !== s || q.voices[0][1] !== NK_MARK_MANNER[s.slice(-1)] || q.unvoicedStory !== 'For the grown-up: say this sentence ' + NK_MARK_SAY[s.slice(-1)] + ': "' + s.slice(0, -1) + '"') return null;
   if ([...(q.choices || [])].sort().join('') !== '!.?') return null; return mqOne(q, (c) => c === s.slice(-1)); };
 // A mark shown and one named: whether it is the one named.
@@ -7907,7 +7907,7 @@ const PREK_DERIVE = {
   //    taken out, caught.
   const KIND_LINES = { 'p4-sml-tap': /Which one is the small [a-z]\? The short one/, 'p4-sml-big': /Here is the small [a-z]\. Which big letter goes with it\?/, 'p4-sml-find': /Which small letter goes with the big [A-Z]\?/,
     'p4-sml-yesno': /Is this the small [a-z]\? (?:Yes|No)/, 'p4-sml-same': /Are these two the same letter, one big and one small\?/,
-    'p4-mark-name': /Which mark ends a sentence that asks\? The question mark/, 'p4-mark-means': /Look at the mark at the end of this sentence\. What does the mark show, telling, asking, or a strong feeling\? (?:Telling|Asking|A strong feeling)\./, 'p4-mark-heard': /Listen\. [A-Z][^.?!]+[.?!] It asks, so a question mark goes at its end/,
+    'p4-mark-name': /Which mark ends a sentence that asks\? The question mark/, 'p4-mark-means': /Look at the mark at the end of this sentence\. What does the mark show, telling, asking, or a strong feeling\? (?:Telling|Asking|A strong feeling)\./, 'p4-mark-heard': /Listen to what Nayeli has to ask her mom\. Can we run\? It asks, so a question mark goes at its end/,
     'p4-mark-yesno': /Is this a question mark\? No/, 'p4-mark-start': /A sentence starts with a big letter\. Which one starts that way\?/ };
   const lessonOf = (g) => (/^p4-sml-/.test(g) ? SL : EM); const linesOf = (m, drop) => m.lesson.script.map((l) => l.say).filter((s) => !(drop && drop.test(s)));
   const unmodeled = BANKS.filter((g) => !linesOf(lessonOf(g)).some((s) => KIND_LINES[g].test(s)));
@@ -7999,7 +7999,7 @@ const PREK_DERIVE = {
   const withShow = (m, re, show) => ({ ...m, lesson: { ...m.lesson, script: m.lesson.script.map((l) => (re.test(l.say) ? { ...l, show } : l)) } });
   const linePlants = [lineFaults(withShow(SL, /^Is this the small v\? No\b/, { kind: 'letters', text: 'v' })), lineFaults(withShow(EM, /^Is this a question mark\? No\b/, { kind: 'letters', text: '?' })),
     lineFaults(withShow(EM, /The one with the big W\b/, { kind: 'pair', stack: true, a: { kind: 'letters', text: 'we can run!' }, b: { kind: 'letters', text: 'We can run.' } })), lineFaults(withShow(SL, /^Which one is the small s\?/, { kind: 'letters', text: 'S' })),
-    lineFaults(withShow(EM, /^Listen\. Can we run\?/, { kind: 'letters', text: '?' })), lineFaults(withShow(EM, /^Listen to these three\./, { kind: 'icon', name: 'sun' })),
+    lineFaults(withShow(EM, /^Listen to what Nayeli has to ask her mom\./, { kind: 'letters', text: '?' })), lineFaults(withShow(EM, /^Listen to these three\./, { kind: 'icon', name: 'sun' })),
     sentenceFaults(withShow(EM, /The one with the big C\b/, { kind: 'pair', stack: true, a: { kind: 'letters', text: 'Can we run?' }, b: { kind: 'letters', text: 'Can we run?' } }))];
   ok('every model line of Small letters and End marks shows what it says, every sentence a line says is shown in it, and every sentence and a small w and a small c at a sentence\'s start are shown in some line (round two\'s six undos and a lesson with no small c, planted, caught: ' + linePlants.filter((f) => f.length > 0).length + ' of ' + linePlants.length + ')',
     faultsNow.length === 0 && linePlants.every((f) => f.length > 0), faultsNow.slice(0, 4).join(' | '));
@@ -9155,7 +9155,7 @@ const PREK_DERIVE = {
       return t === r ? e.name === N4(r, true) && e.why === `read the note to you, and ${N4(w)} wrote it.` : e.name === N4(w, true) && e.why === `wrote the note, and ${N4(r)} read it to you.`; }
     if (g === 'p4-print-tells') { const p = Object.values(NR_P4).find((y) => y[3] === c); return !!p && e.name === c && e.why === p[5]; }
     if (g === 'p4-print-talk') { const m = /^(\w+) says, (.+?)! (\w+) says, (.+?)! The teacher writes down (\w+)'s words\.$/.exec(x.story); const other = m[5] === m[1] ? [m[3], m[4]] : [m[1], m[2]];
-      return c === `${other[1]}.` && e.name === other[1] && e.why === `is what ${other[0]} said, and the teacher wrote down ${m[5]}'s words.`; }
+      return c === `${other[1]}.` && e.name === other[1] && e.why === `That is what ${other[0]} said, and the teacher wrote down ${m[5]}'s words.`; }
     if (g === 'p4-print-which') { const p = NR_P4[P4K(c)]; return !!p && e.name === `The ${p[1]}'s print` && e.why === `${p[2]}.`; }
     return false; };
   const explainTrue = (g, x) => { const e = x.explain;
@@ -10392,7 +10392,7 @@ const NZ_OLD_ROWS = {
       return row[2] === 'own' ? e.name === saying(c) && e.why === `is not like ${NR2_P4[k][0]}'s story.` : e.name === `The story about ${row[3]}` && e.why === `is not like ${NR2_P4[k][0]}'s story.`; }
     if (g === 'p4-link-alike' || g === 'p4-link-same') { const { a, b, named } = pairOf(x); const d = kindOfPhrase(c); const A = NR2_P4_GRID[a][2]; const B = NR2_P4_GRID[b][2];
       const ofA = NR2_P4_BOTH[d][A[d]] === c; const other = ofA ? b : a; const who = ofA && named ? `the ${b}` : NR2_P4_GRID[other][0];
-      return (ofA || NR2_P4_BOTH[d][B[d]] === c) && e.name === cut(c) && e.why === `is not true, because ${who} ${nr2Did(other, d)}.`; }
+      return (ofA || NR2_P4_BOTH[d][B[d]] === c) && e.name === cut(c) && e.why === `That is not true, because ${who} ${nr2Did(other, d)}.`; }
     return false; };
   const explainTrue = (g, x) => { const e = x.explain;
     if (g === 'p3-link-which') { const k = nr2Story3(/^Listen\. (.+)$/.exec(x.story)[1]); const row = NR2_P3[k][1].find(([c]) => c === x.answer); return !!row && e === `${row[0]} That is a connection, because ${row[1]}.`; }
@@ -10420,7 +10420,7 @@ const NZ_OLD_ROWS = {
   const toldOf = (x) => { const same = /^Listen\. (.+?[.!]) (?:Mia|Ana) said, That reminds me of the story about the ([a-z]+)! (.+)$/.exec(x.story);
     if (same) return { [nr2Grid(same[1])]: same[1], [same[2]]: same[3] };
     const two = /^Listen\. (.+?[.!]) ([A-Z].+)$/.exec(x.story); return { [nr2Grid(two[1])]: two[1], [nr2Grid(two[2])]: two[2] }; };
-  const heardWhy = (x, e) => { const m = /^is not true, because (?:the ([a-z]+)|([A-Z][a-z]+)) (.+)\.$/.exec(e.why); const k = m && (m[1] || m[2].toLowerCase()); const said = m && toldOf(x)[k];
+  const heardWhy = (x, e) => { const m = /^That is not true, because (?:the ([a-z]+)|([A-Z][a-z]+)) (.+)\.$/.exec(e.why); const k = m && (m[1] || m[2].toLowerCase()); const said = m && toldOf(x)[k];
     return !!said && said.includes(m[3].replace(/^was /, '')); };
   const unheard = (qs) => qs.flatMap((x) => Object.values(x.whyNot || {}).filter((e) => !heardWhy(x, e)).map((e) => `${x.story} | ${e.name} ${e.why}`));
   const unheardNow = ['p4-link-alike', 'p4-link-same'].flatMap((g) => unheard(gen(g, 400)));
@@ -16859,7 +16859,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
       if (!ex.startsWith(`${a}. `) || !says || !says[0].test(ex)) f.push('explain fact'); if (!why[other] || !says || !(typeof says[1] === 'string' ? why[other].why === says[1] : says[1].test(why[other].why))) f.push('reason'); }
     else if (q.genId === 'p4-learn-tell') { const m = /about the (robin|bat)\?$/.exec(q.prompt); const animal = m[1]; const other = animal === 'robin' ? 'bat' : 'robin'; const topic = Object.keys(OD4_FACT.robin).find((t) => OD4_FACT[animal][t] === a);
       if (!topic || !ex.startsWith(`${a}. The book told us a ${animal}`)) f.push('explain'); const wrong = OD4_FACT[other][topic];
-      for (const [c, w] of Object.entries(why)) if (c !== wrong || !(new RegExp(`^would mean the ${animal}`).test(w.why) || (topic === 'food' && animal === 'robin' && w.why === 'is what the bat does, and the robin sleeps at night.'))) f.push(`reason ${c}`); }
+      for (const [c, w] of Object.entries(why)) if (c !== wrong || !(new RegExp(`^would mean the ${animal}`).test(w.why) || (topic === 'food' && animal === 'robin' && w.why === 'That is what the bat does, and the robin sleeps at night.'))) f.push(`reason ${c}`); }
     else if (q.genId === 'p4-learn-link') { const what = linkWhat[q.prompt]; const x = a.slice(5); if (!OD4_HAS[x].includes(what) || !new RegExp(`^The ${x}\\. An? ${x} ${HAS_SAYS[what]}, as `).test(ex)) f.push('explain');
       for (const [c, w] of Object.entries(why)) { const y = c.slice(5); if (OD4_HAS[y].includes(what) || new RegExp(`^${HAS_SAYS[what]}\\b`).test(w.why) || !/\bnot\b/.test(w.why)) f.push(`reason ${y}`); } }
     else if (q.genId === 'p4-learn-group') { const m = /^Does the (robin|bat) go in the (fur group, or the feather group|egg group, or the milk group)\?$/.exec(q.prompt); const want = OD4_GROUPS[m[2]][m[1]];
@@ -26778,7 +26778,9 @@ const moreRightProblems = (L) => { const r = {};
   // The fix engineer's search over every weighting of its runs, read in rounds as built, found none that kept a child who always taps one
   // number, or the number most often right, under 56 in triple doses (57.0 at best on the missing bank, 56.2 on the next bank); so the two
   // banks' one-choice and question-alone habits are held under 58 percent, the bound the shape sets, and every other habit under 56.
-  const limitOf = (g, k) => (FROM_ONE_BANKS.includes(g) && (k === 'one' || k === 'question') ? 0.58 : 0.56);
+  // Since pass QZ the counting said right starts at one, too, so it is one of seven runs, one to three up to one to nine, and a child who always taps
+  // the run she heard right most often is right 57.1 percent of the time by the shape alone (one in seven, and half of the rest).
+  const limitOf = (g, k) => (([...FROM_ONE_BANKS, 'p3-ten-right'].includes(g)) && (k === 'one' || k === 'question') ? (g === 'p3-ten-right' ? 0.61 : 0.58) : 0.56);
   const toolHabits = (g, gs) => gs.flatMap((qs) => [['first', firstBtn(qs)], ['one', oneChoice(qs)], ...(qs.some((q) => q.story) ? [['question', questionOnly(qs)], ['story', storyOnly(qs)]] : [])].filter(([k, v]) => v >= limitOf(g, k)).map(([k, v]) => `${g} ${k} ${pct(v)}`));
   const habits = BANKS.flatMap((g) => toolHabits(g, groups(g)));
   const yesAll = YN.flatMap((g) => groups(g).map(yesOf));
@@ -26818,8 +26820,8 @@ const moreRightProblems = (L) => { const r = {};
   ok(`Count to ten's and Count to thirty's banks read blind by the engineer's own habits (pass OE, engineer E1): the number the question did not say, the smaller number (pre-K 4), the number unlike the run's last, the child who counted first and the longer run, each between 44 and 56 percent alone and in every kind of round (${ownOver.length} outside); pre-K 3's runs from one, the smaller number right in every group (${fromOneSmaller.map(pct).join(', ')}), the bound its shape sets since pass OE's fix round; every bank two choices, so no odd one out or odd first word; plants caught: a heard neighbor as the missing bank's wrong number, the after bank always offering the number two after, and the who bank naming the right child first`,
     ownOver.length === 0 && boundHeld && heardPlant && smallerPlant && firstPlant2 && endsPlant, JSON.stringify({ ownOver, ownReads: ownReads.map(([k, g, v]) => `${g} ${k} ${pct(v)}`), fromOneSmaller, heardPlant, smallerPlant, firstPlant2, endsPlant }));
   // 4. Every kind modeled in a line in its bank's words and answered in the next sentence, rightly by the line's own run.
-  const KINDS = { 'p3-ten-after': /^What comes next\?$/, 'p3-ten-missing': /^Which number did (?:we|he) skip\?$/, 'p3-ten-right': /^Which one counts right\?$/, 'p3-ten-who': /^Who counts right\?$/, 'p3-ten-yesno': /^Did we count right\?$/,
-    'p4-thirty-next': /^What comes next\?$/, 'p4-thirty-after': /^Which number comes just after ([a-z-]+)\?$/, 'p4-thirty-missing': /^Which number did (?:we|he) skip\?$/, 'p4-thirty-right': /^Which one counts right\?$/, 'p4-thirty-yesno': /^Did we count right\?$/ };
+  const KINDS = { 'p3-ten-after': /^What comes next\?$/, 'p3-ten-missing': /^Which number did (?:we|he|the fox) skip\?$/, 'p3-ten-right': /^Which one counts right\?$/, 'p3-ten-who': /^Who counts right\?$/, 'p3-ten-yesno': /^Did we count right\?$/,
+    'p4-thirty-next': /^What comes next\?$/, 'p4-thirty-after': /^Which number comes just after ([a-z-]+)\?$/, 'p4-thirty-missing': /^Which number did (?:we|he|the fox) skip\?$/, 'p4-thirty-right': /^Which one counts right\?$/, 'p4-thirty-yesno': /^Did we count right\?$/ };
   // The numbers a sentence says, in order, read word by word (Listen to the next ones, twenty-six, twenty-seven reads 26, 27).
   const numbersIn = (t) => String(t).toLowerCase().replace(/[^a-z\s-]/g, ' ').split(/\s+/).map(oe1tAt).filter(Boolean);
   const answers = (g, ss, i) => { const q = ss[i]; const a = ss[i + 1] || ''; const before = ss.slice(0, i).join(' '); const m = KINDS[g].exec(q); if (!m) return false;
@@ -26881,7 +26883,7 @@ const moreRightProblems = (L) => { const r = {};
   // 8. The counts a line shows and says.
   const dotsOf = (show) => (!show ? [] : show.kind === 'dots' ? [show.count] : show.kind === 'pair' ? [...dotsOf(show.a), ...dotsOf(show.b)] : show.kind === 'row' ? (show.items || []).flatMap(dotsOf) : []);
   const dotsUnsaid = (script) => script.flatMap((l, i) => dotsOf(l.show).filter((n) => !numbersIn(l.say).includes(n)).map((n) => `line ${i} ${n} dots`));
-  const MODEL_LINE = /Which number did he skip\?|Which one counts right\?|Who counts right\?|Did we count right\? No!/;   // since pass OE's fix round a yes or no line asks a No too
+  const MODEL_LINE = /Which number did (?:he|the fox) skip\?|Which one counts right\?|Who counts right\?|Did we count right\? No!/;   // since pass OE's fix round a yes or no line asks a No too
   const runsOutOfOrder = (script) => script.flatMap((l, i) => (MODEL_LINE.test(l.say) ? [] : sentencesOf(l.say).flatMap(runsIn).filter((r) => r.length >= 3 && !oe1tInOrder(r)).map((r) => `line ${i} ${r.join(' ')}`)));
   const countsNow = MODS.flatMap((m) => [...dotsUnsaid(scriptOf(m)), ...runsOutOfOrder(scriptOf(m))].map((x) => `${m} ${x}`));
   const teens = OE1T_ORDER.slice(12, 19); const smallFirst = teens.filter((t) => OE1T_ORDER.slice(0, 9).some((s) => t === `${s}teen`.replace('tt', 't'))).length;
@@ -26962,8 +26964,8 @@ const moreRightProblems = (L) => { const r = {};
     if (g === 'p4-thirty-after') { const n = oe1tAt(/after ([a-z-]+)\?$/.exec(q.prompt)[1]); const A = capW(lowW(n + 1));
       if (ex !== `${A}. ${capRun(oe1Range2(n - 2, n + 1))} After ${lowW(n)} comes ${lowW(n + 1)}.`) f.push('explain');
       for (const [c, w] of Object.entries(why)) { const v = oe1tAt(c); if (w.why !== (!v ? `is not a number we say. After ${lowW(n)} comes ${lowW(n + 1)}.` : v < n ? `comes before ${lowW(n)}, not after it.` : v === n + 2 ? `comes after ${lowW(n + 1)}, so it skips ${lowW(n + 1)}.` : '?')) f.push(`reason ${c}`); } }
-    else if (/missing$/.test(g)) { const r = oe1tRun(q.story); const z = r[r.length - 1]; const gap = oe1tAt(a); if (ex !== `${a}. ${capRun(oe1Range2(r[0], z))} ${a} was missing.`) f.push('explain');
-      for (const [c, w] of Object.entries(why)) { const v = oe1tAt(c); if (w.why !== (v === r[0] - 1 ? `comes before ${lowW(r[0])}, so it is not the one missing.` : v === z + 1 ? `comes after ${lowW(z)}, so it is not the one missing.` : '?')) f.push(`reason ${c}`); } if (!(gap > r[0] && gap < z)) f.push('gap'); }
+    else if (/missing$/.test(g)) { const r = oe1tRun(q.story); const z = r[r.length - 1]; const gap = oe1tAt(a); if (ex !== `${a}. ${capRun(oe1Range2(r[0], z))} We skipped ${lowW(gap)}.`) f.push('explain');
+      for (const [c, w] of Object.entries(why)) { const v = oe1tAt(c); if (w.why !== (v === r[0] - 1 ? `comes before ${lowW(r[0])}, and we started at ${lowW(r[0])}.` : v === z + 1 ? `comes after ${lowW(z)}, and we stopped at ${lowW(z)}.` : '?')) f.push(`reason ${c}`); } if (!(gap > r[0] && gap < z)) f.push('gap'); }
     else if (/next$/.test(g) || g === 'p3-ten-after') { const r = oe1tRun(q.story); const n = r[r.length - 1]; if (ex !== `${a}. ${capRun([...r, n + 1])} After ${lowW(n)} comes ${lowW(n + 1)}.`) f.push('explain');
       for (const [c, w] of Object.entries(why)) { const v = oe1tAt(c); if (w.why !== (v > n + 1 ? `skips ${lowW(n + 1)}, so it is not next.` : v && v < r[0] ? `comes before ${lowW(r[0])}, not next.` : '?')) f.push(`reason ${c}`); } }
     else if (/right$/.test(g)) { const r = oe1tRun(a); if (ex !== `${a} ${age === 3 ? 'Each number comes once, in the same order every time.' : 'Each number comes in its place, and the numbers keep going.'}`) f.push('explain');
@@ -26990,7 +26992,7 @@ const moreRightProblems = (L) => { const r = {};
     afterRestated: ((q) => ({ ...q, explain: q.explain.replace(/^(\S+\.) .*? (After )/, '$1 $2') }))(one('p4-thirty-after')),
     rightNamedByRun: ((q) => { const c = Object.keys(q.whyNot)[0]; return { ...q, whyNot: { [c]: { ...q.whyNot[c], name: c } } }; })(one('p3-ten-right')),
     whoSameOrder: ((q) => ({ ...q, explain: q.explain.replace('in the order we always say them', 'in the same order every time') }))(one('p3-ten-who')),
-    missingWrongSide: ((q) => { const r = oe1tRun(q.story); return withWhy(q, `comes after ${lowW(r[2])}, so it is not the one missing.`); })(one('p4-thirty-missing', (x) => { const r = oe1tRun(x.story); return oe1tAt(x.choices.find((c) => c !== x.answer)) < r[0]; })),   // pre-K 4's, since pre-K 3's runs start at one (pass OE's fix round)
+    missingWrongSide: ((q) => { const r = oe1tRun(q.story); return withWhy(q, `comes after ${lowW(r[2])}, and we stopped at ${lowW(r[2])}.`); })(one('p4-thirty-missing', (x) => { const r = oe1tRun(x.story); return oe1tAt(x.choices.find((c) => c !== x.answer)) < r[0]; })),   // pre-K 4's, since pre-K 3's runs start at one (pass OE's fix round)
     rightSkipsOther: ((q) => withWhy(q, 'skips five.'))(one('p3-ten-right', (x) => /^skips four\./.test(Object.values(x.whyNot)[0].why))),
     whoOtherHow: ((q) => withWhy(q, 'says two again.'))(one('p3-ten-who', (x) => /^skips/.test(Object.values(x.whyNot)[0].why))),
     yesNoSaysYes: ((q) => ({ ...q, explain: 'Yes. Every number came once, in order.' }))(one('p3-ten-yesno', (x) => x.answer === 'No')),
@@ -29792,12 +29794,15 @@ const om1tLineQ = (age) => (g, s, ans, drawn, ctx, before) => { const D = OM1T_D
     pictureIsLesson: { 'p3-day-next': 'the thing right after now is one thing for each now, so a child who knows the day reads it from the picture of now', 'p3-day-later': 'the later tile is the one after now, which the picture of now tells a child who knows the day' },
     askedIsLesson: { 'p3-day-next': 'now told, the thing right after it is the answer, which is the lesson', 'p3-day-later': 'now told, the thing some time from now is the answer, which is the lesson', 'p3-day-when': 'now and the thing asked told, now, next or later is the answer, which is the lesson',
       'p3-day-yesno': 'now and the thing asked told, whether it comes next or later is the answer, which is the lesson', 'p3-day-told': 'the story tells what is now and what is next or later, and listening to it is the lesson' },
-    tilesIsLesson: { 'p3-day-later': 'the later tile is always the one later in the day, since the other is the thing right after now (88 percent of the questions) or one done already: a child who knows the order of the day knows which is later' },
-    oneIsLesson: { 'p3-day-later': { tile: 'day:bed', lim: 0.73, why: 'bedtime is later from every now a question tells, as lines 4 and 5 say (last of all, a long time from now); the answer is chosen first, each of the four things from playing with blocks on as often as another, so bedtime is a quarter of the answers' } },
+    tilesIsLesson: { 'p3-day-later': 'the later tile is always the one later in the day, since the other is the thing right after now (88 percent of the questions until pass QZ) or, since then, always one done already: a child who knows the order of the day knows which is later' },
+    oneIsLesson: { 'p3-day-later': { tile: 'day:bed', lim: 0.73, why: 'bedtime is later from every now a question tells, as lines 4 and 5 say (last of all, a long time from now); the answer is chosen first, each of the three things from lunch on as often as another (from playing with blocks on until pass QZ), so bedtime is a third of the answers' } },
     roundEcho: 0.02, doseEcho: 0.05, nowShared: 1,
     // The after-now child read 62.3 percent until round one's FA-S4 (pass OM, fix engineer FXA) told three things a third of the time in
     // the told kind; 55.8 since, under a bound about three points over it.
-    children: { first: 0.17, left: 0.17, yes: 0.18, afterNow: 0.59 },
+    // The child who knows only what is done and what comes right after now: 74.9 percent of rounds since pass QZ, 55.8 before it, since which comes later no
+    // longer sets the next thing beside the later one (both come later, and a child who tapped the next one was told she was wrong). Is it now, next or later?
+    // still tells the two apart.
+    children: { first: 0.17, left: 0.17, yes: 0.18, afterNow: 0.77 },
     namedPlant: /wakes up in the morning|here are waking up/,
     wayPlant: (ls) => ['p3-day-told now', ls.map((l) => ({ ...l, say: l.say.replace('What does Gustavo do now? He eats his lunch, sitting at the table at school! ', '').replace('What does Gustavo do now? He eats his breakfast, with a spoon and a bowl! ', '') }))],
     linePlants: (ls) => ({ claim: swap(ls, /^Next means it comes right after now/, (l) => ({ ...l, say: l.say.replace('Right after breakfast, Gustavo plays with blocks', 'Right after breakfast, Gustavo eats lunch') })),
@@ -46293,7 +46298,7 @@ for (const cfg of [
   const KEY = {
     'qxa-home-whose': [[/Haudenosaunee|tree bark|families|buses/, 'civic:first.long'], [/Cherokee|clay|wattle/, 'civic:first.daub'], [/Comanche|bison|takes it down|tent/, 'civic:plains.tipi']],
     'qxa-home-near': [[/bison/i, 'civic:plains.hide'], [/clay|mud here is sticky/i, 'civic:first.weave'], [/bark/i, 'civic:first.bark']],
-    'qxa-home-map': [[/Haudenosaunee|Northeast|longhouses|up high/, NE], [/Cherokee|Southeastern|clay and sticks|down low/, SE], [/Comanche|Plains|tipis|bison ate/, GP]],
+    'qxa-home-map': [[/Haudenosaunee|Northeast|longhouses|top of the map/, NE], [/Cherokee|Southeastern|clay and sticks|bottom of the map/, SE], [/Comanche|Plains|tipis|bison ate/, GP]],
     'qxa-home-made': [[/covers this longhouse|this roof/, 'Tree bark'], [/down the middle|made the smoke/, 'A row of fires'], [/outside of these walls|hands push/, 'Clay'], [/under the clay|no clay on it/, 'Woven sticks'], [/cover of this home|from an animal/, 'Bison hide'], [/holds this tent|under the bark/, 'Wooden poles']],
     'qxa-home-why': [[/today/, 'In houses and apartments'], [/Haudenosaunee people live long/, 'In longhouses'], [/Comanche people live long/, 'In tipis'], [/Cherokee people live long/, 'In homes of clay and sticks'], [/good home/, 'It could move with them'], [/so long/, 'Many families lived in it'], [/holes/, 'To let the smoke out'], [/not build/, 'There were not many trees'], [/build with/, 'It was near']],
     'qxa-trade-how': [[/meat|bison/, 'By hunting'], [/corn|beans|squash/, 'By planting seeds'], [/pot|point|shoe/, 'By making it']],
@@ -46706,7 +46711,7 @@ for (const cfg of [
     'qwk-hall-which': [[/long crack|Liberty in its name|hung up|metal|Ding/, 'The bell'], [/bricks|signed|white tower|State House|rooms, and/, 'The hall'], [/symbol of liberty|in Philadelphia|to visit it|stands for being free|long, long ago/, BOTH]],
     'qwk-hall-loud': [[/Grandpa|by a sign|baby cousin|storybook/, 'Read it out loud'], [/soup|the song|Twenty schools|list of games/, 'Make copies'], [/big yard|fields|Campers|square/, 'Ring a bell']],
     'qwk-hall-place': [[/full of tea|closed the harbor|Revere left|five thousand/, 'Boston'], [/people here that the army|got all the way here|on their way here|stone wall/, 'Concord'], [/Liberty Bell|John Nixon|said yes to|Bells called/, 'Philadelphia']],
-    'qwk-hall-facts': [[/^ Why did they read/, 'So a crowd could hear it at once'], [/Who read/, 'John Nixon'], [/first read/, 'In the yard outside the hall'], [/leaders sign/, 'Weeks after July 4'], [/bells ring/, 'To call people to the yard'], [/called long ago/, 'The State House'], [/stand for/, 'Liberty'], [/visit/, 'To see where it happened'], [/keep July 4/, 'With fireworks and parades'], [/birthday/, 'Leaders said we were free'], [/too loud/, 'Go inside, where it is quiet']],
+    'qwk-hall-facts': [[/^ Why did they read/, 'So a crowd could hear it at once'], [/Who read/, 'John Nixon'], [/first read/, 'In the yard outside the hall'], [/leaders sign/, 'Weeks after July 4'], [/bells ring/, 'To call people to the yard'], [/called long ago/, 'The State House'], [/stand for/, 'Liberty'], [/visit/, 'To see where it happened'], [/celebrate July 4/, 'With fireworks and parades'], [/birthday/, 'Leaders said we were free'], [/too loud/, 'Go inside, where it is quiet']],
   };
   // The pictures of each story in the order the pages give, with the words each is called by.
   const ORDER = { tea: [['bships', 'tea.ships', /ships coming/], ['bmeet', 'tea.meet', /big meeting/], ['bthrow', 'tea.throw', /throwing the tea/], ['bclosed', 'tea.closed', /closing the harbor/], ['bhelp', 'tea.help', /sending help/]], ride: [['rlights', 'ride.tower', /two lanterns/], ['rrow', 'ride.row', /boat on the river/], ['rthree', 'ride.three', /three riders together/], ['rstop', 'ride.stop', /soldiers stopping/], ['rwall', 'ride.wall', /jump over/]], jeff: [['jtax', 'jeff.king'], ['jmeet', 'jeff.meet'], ['jwrite', 'jeff.write'], ['jyes', 'jeff.yes'], ['jprint', 'jeff.print']], hall: [['jyes', 'jeff.yes'], ['jprint', 'jeff.print'], ['hbells', 'indy.bells'], ['hread', 'indy.read'], ['hsign', 'indy.sign']] };
@@ -48190,7 +48195,7 @@ for (const cfg of [
   const ten = (prompt, wrong) => T.missingFaults(row('p3-ten-missing', { story: 'Listen. One, two, three, five, six, seven, eight, nine.', prompt, choices: ['Four', wrong], answer: 'Four' })).length;
   ok('qza: a run of numbers has one number to name; four and ten, both missing, are caught, and four skipped beside ten never reached is let by', F.missing.length === 0 && ten('Which number is missing?', 'Ten') === 1 && ten('Which number did we skip?', 'Ten') === 0 && ten('Which number is missing?', 'Nine') === 0, list(F.missing));
   const two = (a, b) => [a, b].flatMap((x) => row('p4-mark-heard', { story: `Listen. ${x}`, prompt: 'Which mark goes at its end?', choices: ['.', '?', '!'], answer: x.slice(-1) }));
-  ok('qza: two questions with the same words to the ear have one answer, but in the lessons on how a voice says a thing; We can run. and We can run! are caught, and the two told apart by who says them, or by a number, are let by', F.sameEar.length === 0 && T.sameEarFaults(two('We can run.', 'We can run!')).length === 1 && T.sameEarFaults(two('Nayeli tells her mom, We can run.', 'Nayeli is so excited. She shouts, We can run!')).length === 0
+  ok('qza: two questions with the same words to the ear have one answer, but in the lessons on how a voice says a thing; We can run. and We can run! are caught, and the two told apart by who says them, or by a number, are let by', F.sameEar.length === 0 && T.sameEarFaults(two('We can run.', 'We can run!')).length === 1 && T.sameEarFaults(two('Nayeli has something to tell. We can run.', 'Nayeli is very excited. We can run!')).length === 0
     && T.sameEarFaults([...row('x', { prompt: 'What is 2 + 3?', choices: ['5', '6'], answer: '5' }), ...row('x', { prompt: 'What is 2 + 4?', choices: ['5', '6'], answer: '6' })]).length === 0, list(F.sameEar));
   const why = (name, w) => T.brokenFaults(row('x', { prompt: 'Why?', choices: [name], answer: 'a' }, [[name, name, L.whyNotSentence({ name, why: w })]])).length;
   ok('qza: no reason takes a choice that is a whole sentence as its subject; three found in grade 1 are caught, and the choice asked back, or a thing\'s name, is let by', F.broken.length === 0 && why('They wanted colder weather', 'is not it. A state cannot move to a colder place.') === 1 && why('The Civil War ended', 'comes too late. Something else here came before it.') === 1 && why('The states said they were leaving', 'happened years before the new law.') === 1

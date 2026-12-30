@@ -22139,7 +22139,8 @@ function SetGame({ round, onScore = null, demo = false }) {
           <g key={`${k}-${i}`} className={calm ? undefined : 'edu-rise'} role="button" tabIndex={0} aria-label={has ? `Friend ${i + 1}, with a cup` : `Friend ${i + 1}, no cup`} data-set-seat={i} data-has-cup={has ? '' : undefined} data-demo-drop={demoCup && i === nextSeat ? '' : undefined} onClick={() => giveTo(i)} onKeyDown={pressKeys(() => giveTo(i))} style={{ cursor: poured ? 'default' : 'pointer', animationDelay: q.late && i === q.friends - 1 ? '0s' : `${i * 0.09}s` }}>
             <rect x={x - s * 0.58} y={y - s * 0.56} width={s * 1.16} height={s * 1.3} rx="5" fill="transparent" />
             <g transform={`translate(${x - s / 2} ${y - s / 2}) scale(${s / 100})`}>{picnicKid(q.who[i], { hands: waits })}</g>
-            {(wrong || waits) && <rect x={x - s * 0.56} y={y - s * 0.54} width={s * 1.12} height={s * 1.28} rx="5" fill="none" stroke={B.clay} strokeWidth="1.2" strokeDasharray="3 2" />}
+            {/* The miss's sign, red-brown dashes over a white line, so it shows on the pink squares as well as the white ones. */}
+            {(wrong || waits) && ['#FFFFFF', B.clay].map((c, n) => <rect key={c} x={x - s * 0.56} y={y - s * 0.54} width={s * 1.12} height={s * 1.28} rx="5" fill="none" stroke={c} strokeWidth={n ? 1.2 : 2.4} strokeDasharray={n ? '3 2' : undefined} />)}
           </g>); })}
         {/* Each cup that has landed, with its number in the count; when the jug pours, the cups go up to the friends' mouths. */}
         {given.map((i, n) => { const [cx, cy] = cupAt(i); return (

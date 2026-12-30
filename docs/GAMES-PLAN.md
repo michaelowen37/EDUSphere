@@ -2,7 +2,7 @@
 
 Written by tools/games-plan.mjs from the app's own lists; run it again after any change to the games. Every course has its own game, or two, chosen to suit its subject and grade; finishing the course unlocks them. Inside a grade the same kind is avoided wherever today's kinds allow. A course that no game suits yet has a quick fire of its own lessons, and so does a history course whose only game is a map still waiting for its painting.
 
-Starters, open from the first day: Star (for the youngest) and Pong (from grade 2 up). A course's own game opens on the first day only when the course owns another game on the student's list, so finishing any course brings a new game, except Listen and Point, whose Step on the Circles is Mikey's day-one exception (pass MC). Kinds of game: 61. Quick fires still standing in for a game: 8. Kinds repeated inside a grade: 14. Courses holding two games of one kind: none. The rules test holds both numbers as ceilings, so each new kind must bring them down.
+Starters, open from the first day: Star (for the youngest) and Pong (from grade 2 up). A course's own game opens on the first day only when the course owns another game on the student's list, so finishing any course brings a new game, except Listen and Point, whose Step on the Circles is Mikey's day-one exception (pass MC). Kinds of game: 67. Quick fires still standing in for a game: 8. Kinds repeated inside a grade: 14. Courses holding two games of one kind: none. The rules test holds both numbers as ceilings, so each new kind must bring them down.
 
 ## New kinds, in order
 
@@ -20,35 +20,35 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 
 | Grade | Course | Games |
 |---|---|---|
-| PK3 | Very first steps | Kite (dots), Red and Blue (sort) |
-| PK3 | Listen and point | Step on the Circles (path) |
-| PK4 | First steps | Look Closely (pairs), Fish (dots) |
-| PK4 | First sounds and letters | Find the Letter (spot) |
+| PK3 | Very first steps | Kite (dots), Red and Blue (sort), One Cup Each (set) |
+| PK3 | Listen and point | Step on the Circles (path), First This, Then That (steps) |
+| PK4 | First steps | Look Closely (pairs), Fish (dots), Drum It Back (drum) |
+| PK4 | First sounds and letters | Find the Letter (spot), The Rhyme Train (hitch) |
 | K | Looking at the world | Catch the Circles (catch) |
 | K | Me and my community | Big and Small (sort) |
 | K | Stories from long ago | Long Ago Pairs (pairs) |
 | K | Taking care of me | Rocket (dots) |
 | K | Tell, show, step and repeat | Walk the Robot (walk) |
 | K | I can listen, I can say | Whose Turn Next (turn) |
-| K | Me and my mind | Which Sense (sense) |
+| K | Me and my mind | Which Sense (sense), Pairs (pairs) |
 | K | I wonder | Share the Cookies (share) |
 | K | Needs, wants, work and saving | Pay the Price (pay) |
 | K | On the farm | Grow the Plant (grow) |
 | K | Money and me | Find the Tool (tool) |
 | K | Looking and listening | Spot It (spot) |
 | K | Counting | Maze (maze) |
-| K | Letters | Pairs (pairs) |
+| K | Letters | Change One Letter (swap) |
 | K | Stories and True Books | Story Place Puzzle (jigsaw) |
 | K | Say It, Draw It, Write It | Little Word Pairs (pairs) |
-| 1 | Numbers to 120 | House (dots), Many Pairs (pairs) |
+| 1 | Numbers to 120 | House (dots), Many Pairs (pairs), The Flower Stall (stall) |
 | 1 | Adding and subtracting to 20 | Frog Jumps: Sums (jump) |
-| 1 | Shapes, measuring and graphs | Catch the Hexagons (catch) |
-| 1 | Reading words and sentences | Big Puzzle (jigsaw) |
+| 1 | Shapes, measuring and graphs | Catch the Hexagons (catch), Big Puzzle (jigsaw) |
+| 1 | Reading words and sentences | Word Ladder (swap) |
 | 1 | Stories and Books | How a Story Goes (order) |
 | 1 | How things move, change and grow | Balance the Scale (balance) |
 | 1 | Our community | Step on the Goods (path) |
 | 1 | Stories of Texas and America | Symbol Pairs (pairs) |
-| 1 | Beat, high, low, loud, soft | Big Maze (maze) |
+| 1 | Beat, high, low, loud, soft | Big Maze (maze), Keep the Band Together (drum) |
 | 1 | Making art on purpose | Spot the Design (spot) |
 | 1 | My body, my feelings, my choices | Healthy Pairs (pairs) |
 | 1 | Loops, searches and pages | Walk It Again (walk) |

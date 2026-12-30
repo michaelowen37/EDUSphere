@@ -4043,6 +4043,14 @@ export const DEMO_ROUNDS = {
   'build-writing-5': 500,
   'fix-writing-9': 502,
   'fix-writing-7': 502,
+  'set-cups': 500,
+  'steps-party': 500,
+  'drum-first-steps': 500,
+  'hitch-first-sounds': 500,
+  'drum-music-1': 500,
+  'swap-letters-k': 500,
+  'stall-numbers-1': 501,
+  'swap-reading-1': 500,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {

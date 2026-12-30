@@ -18392,7 +18392,7 @@ function PREK_MODULES() { return [
         { say: 'Now the crayon and the box are on the balance, and the box goes down. Is the crayon heavier than the box? No! Is the box heavier than the crayon? Yes, because its side goes down, and the crayon\'s side goes up.', show: { kind: 'weigh', on: ['crayon', 'box'] } },
         // The down kind, both ways (and the yes or no's lighter).
         { say: 'The can is heavier than the sponge. We put them on the balance. Which one will go down? The can, because the can is heavier than the sponge!', show: { kind: 'weigh', on: ['sponge', 'can'] } },
-        { say: 'The feather is lighter than the crayon, and here we put them on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
+        { say: 'The feather is lighter than the crayon. We put them on the balance. Which one will go up? The feather, because the feather is lighter than the crayon! Is the crayon lighter than the feather? No, the crayon is the heavier one, and its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
         // The what kind: told heavier, told lighter, and told the same, each over three balances.
         { say: 'The rock is heavier than the box. We put them on the balance. Which picture shows the balance now? It is the one with the rock down, and the box up!', show: { kind: 'weigh', scales: ['box.rock.left', 'box.rock.level', 'box.rock.right'] } },
         { say: 'The rock is lighter than the brick. We put them on the balance. Which picture shows the balance now? The one with the brick down, and the rock up high!', show: { kind: 'weigh', scales: ['rock.brick.right', 'rock.brick.left', 'rock.brick.level'] } },
@@ -19528,7 +19528,7 @@ function PREK_MODULES() { return [
         // The whose kind and the what kind.
         { say: 'Which family has this? It is a kora, so the answer is Amadou\'s family! Jia\'s family plays a flute, and a flute is long and thin.', show: { kind: 'folk', show: 'row.kora.amafam.jiafam' } },
         { say: 'What does Jia\'s family eat? The dumplings! The rice and fish are what Amadou\'s family eats.', show: { kind: 'folk', show: 'row.dumplings.rice' } },
-        { say: 'What does Amadou\'s family fly with the town? The kites, up in the wind! What does Jia\'s family carry with the town at night? The lanterns, and the whole town comes along!', show: { kind: 'folk', show: 'row.kites.lanterns' } },
+        { say: 'What does Amadou\'s family fly with the town? The kites! What does Jia\'s family carry with the town at night? The lanterns! The lanterns are what Jia\'s family carries.', show: { kind: 'folk', show: 'row.kites.lanterns' } },
         // The both kind, its three ways.
         { say: 'Which one do both families have? The tea! Which one does only Jia\'s family have? The red jacket! Of these two families, only Jia\'s family wears it on the family day.', show: { kind: 'folk', show: 'row.tea.jacket' } },
         { say: 'Which one does only Amadou\'s family have? The boubou! Which one do both families have? The song, because both families sing a song!', show: { kind: 'folk', show: 'row.boubou.song' } },
@@ -80702,11 +80702,13 @@ const CU3_THINGS = ['blocks', 'books', 'crayons'];
 // set beside the answer, its explanation, its keys and whether it asks what a thing is for or where it goes. The marker draws too, so it
 // is never beside the crayons for drawing, and the lines give it no place, so it is never offered where a question asks for a place. Since pass QZ
 // (the keyless read) no row asks what goes in the box, where crayons live at many homes: it asks what stacks up high, never beside the book, which stacks too.
+// The blocks and the crayons, each the answer of three rows, stand twice as often as the rest beside the marker and the book, so a child who always taps one of
+// them is right about half the time in every kind of round.
 const CU3_WHICH = [
   ['Which one is for building?', 'icon:block', ['icon:book', 'icon:crayon~many', 'icon:marker'], 'The blocks. Blocks are for building.', ['clean use blocks'], 'for building'],
   ['Which one is for drawing on paper?', 'icon:crayon~many', ['icon:block', 'icon:book'], 'The crayons. Crayons are for drawing on paper.', ['clean use crayons'], 'for drawing on paper'],
-  ['Which one has pages you turn gently?', 'icon:book', ['icon:block', 'icon:crayon~many', 'icon:marker'], 'The book. You turn its pages gently, one at a time.', ['clean use book'], 'pages'],
-  ['Which one do you put a cap back on?', 'icon:marker', ['icon:block', 'icon:book', 'icon:crayon~many'], 'The marker. When you are done with it, put its cap back on.', ['clean cap'], 'cap'],
+  ['Which one has pages you turn gently?', 'icon:book', ['icon:block', 'icon:block', 'icon:crayon~many', 'icon:crayon~many', 'icon:marker'], 'The book. You turn its pages gently, one at a time.', ['clean use book'], 'pages'],
+  ['Which one do you put a cap back on?', 'icon:marker', ['icon:block', 'icon:block', 'icon:book', 'icon:crayon~many', 'icon:crayon~many'], 'The marker. When you are done with it, put its cap back on.', ['clean cap'], 'cap'],
   ['Which one can you stack up high?', 'icon:block', ['icon:crayon~many', 'icon:marker'], 'The blocks. You can stack the blocks up high.', ['clean use blocks'], 'stack'],
   ['Which one has pages, and goes on the shelf?', 'icon:book', ['icon:block', 'icon:crayon~many'], 'The book. It has pages, and the books go on the shelf.', ['clean use book', 'clean place books'], 'pages'],
   ['Which one goes in the cup?', 'icon:crayon~many', ['icon:block', 'icon:book'], 'The crayons. The crayons go in the cup.', ['clean place crayons'], 'in the cup'],
@@ -80794,11 +80796,11 @@ const HJ3 = [
 // answer, A friend can be the plant helper, so everyone gets a turn, three lines high beside two at 320 pixels, and the friend rows'
 // answer one line beside two at 375 and 390, so a child who tapped the taller tile, or the shorter, was right about two times in three.
 // Each row keeps its own answer, its job's name, so no one choice answers more than one row. Each reason says the tapped choice is not
-// what happens, and why, in line 9's words; since pass QZ (the keyless read) the you rows' reason names the choice tapped, No friend getting a
-// turn, where it had named you as the helper every day, a choice not on the screen.
+// what happens, and why, in line 9's words; since pass QZ (the keyless read) the you rows' reason names the choice tapped, Just you
+// getting a turn (never No friend getting a turn, two noes in one sentence), where it had named you as the helper every day, a choice not on the screen.
 const HT3 = HJ3.flatMap(({ job }) => [
   [`Today, your friend is the ${job}.`, 'When the jobs change, what can happen?', `You can have a turn as the ${job}`, `Your friend is the ${job} every day`, `You can have a turn as the ${job}. The jobs change, so everyone gets a turn.`, `Your friend as the ${job} every day`, 'is not what happens. The jobs change.', ['helper turn']],
-  [`Today, you are the ${job}.`, 'When the jobs change, what can happen?', `A friend can have a turn as the ${job}`, `No friend gets a turn as the ${job}`, `A friend can have a turn as the ${job}. The jobs change, so everyone gets a turn.`, 'No friend getting a turn', 'is not what happens. A friend gets a turn.', ['helper turn']]]);
+  [`Today, you are the ${job}.`, 'When the jobs change, what can happen?', `A friend can have a turn as the ${job}`, `No friend gets a turn as the ${job}`, `A friend can have a turn as the ${job}. The jobs change, so everyone gets a turn.`, 'Just you getting a turn', 'is not what happens. A friend gets a turn.', ['helper turn']]]);
 // Yes or no about what the lines say, five Yes rows and five No, each topic asked both ways but a job, whose row carries its job's key.
 // The jobs changing is asked by the turn bank alone (this pass's own rounds read: a yes or no row on the turn, drawn first, left the
 // turn bank nothing to ask in one round of ten), and the chart is asked both ways instead.
@@ -80863,7 +80865,7 @@ const JY4 = [
   ['Does the light helper wipe the table after snack?', 'No', 'No. The light helper turns off the lights.', 'would mean the light helper wipes the table, but the light helper turns off the lights.', ['jobs light helper']],
   ['Does the paper passer pass out the paper?', 'Yes', 'Yes. The paper passer passes out the paper for drawing.', 'would mean the paper passer does not pass out the paper, but the paper passer does.', ['jobs paper passer']],
   ['Does the door holder pass out the paper?', 'No', 'No. The door holder holds the door open.', 'would mean the door holder passes out the paper, but the door holder holds the door open.', ['jobs door holder']],
-  ['Does everyone get a turn?', 'Yes', 'Yes. The jobs change each week, so everyone gets a turn.', 'would mean some friends never get a turn, but the jobs change each week.', ['jobs turn'], 'The job chart changes each week.'],
+  ['Does everyone get a turn?', 'Yes', 'Yes. The jobs change each week, so everyone gets a turn.', 'would mean some friends do not get a turn, but the jobs change each week.', ['jobs turn'], 'The job chart changes each week.'],
   ['Does one friend do the same job every week?', 'No', 'No. The jobs change each week, so everyone gets a turn.', 'would mean one friend does the same job every week, but the jobs change.', ['jobs turn'], 'The job chart changes each week.'],
   ['When nobody reminds you, do you still do your job?', 'Yes', 'Yes. Your friends count on you, so you do your job even when nobody reminds you.', 'would mean you wait when nobody reminds you, but your friends count on you.', ['jobs remind']],
   ['Do you wait to be reminded to do your job?', 'No', 'No. You do your job even when nobody reminds you.', 'would mean you wait to be reminded, but you do your job.', ['jobs remind']]];
@@ -80874,7 +80876,7 @@ const JY4 = [
 // bins, so both choices repeat a word it says. Every wrong choice is said on a line as what we do not do.
 const CW4 = [
   ['Pedro has the blocks.', 'What are blocks for?', 'Building with them', 'Throwing them', 'Building with them. Blocks are for building, not throwing.', 'Throwing them', 'is not the right way. A thrown block can hurt a friend.', ['care blocks']],
-  ['You turn a page of the book.', 'Where do you hold the page?', 'At its corner', 'In the middle', 'At its corner, gently, so the page does not tear.', 'Holding it in the middle', 'can make the page tear.', ['care page']],
+  ['You turn a page of the book.', 'Where do you hold the page?', 'At its corner', 'In the middle', 'At its corner, gently, so the page does not tear.', 'Holding it in the middle', 'can tear the page.', ['care page']],
   ['You are at the art table, with the glue.', 'How much glue do you use?', 'A little dot', 'A lot of glue', 'A little dot. It is just enough.', 'A lot of glue', 'is too much. A little dot is just enough.', ['care glue']],
   ['You finish painting.', 'What do you do with your paintbrush?', 'Wash it in a jar of water', 'Leave paint on it', 'Wash it in a jar of water, so no paint is left on it.', 'Leaving paint on it', 'is not taking care of the paintbrush.', ['care brush']],
   // The lid and the cap left off it, each a little longer than its answer, so the longer writing is right about half the time and every
@@ -80914,13 +80916,13 @@ const CY4_FACT = { 'Why do we put the lid back on the glue?': 'The glue can dry 
 // Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
 const CWHO4 = [
   ['Pedro builds with the blocks, and Beatrix throws them.', 'Who uses the blocks the right way?', 'Pedro', 'Pedro. Pedro builds with the blocks, not throwing them.', 'throws the blocks, and blocks are for building.', ['care blocks']],
-  ['Pedro pulls a page from the middle, and Beatrix turns a page at its corner.', 'Who takes care of the book?', 'Beatrix', 'Beatrix. Beatrix turns a page of the book at its corner, gently.', 'pulls a page from the middle, and the page can tear.', ['care page']],
+  ['Pedro holds a page in the middle, and Beatrix turns a page at its corner.', 'Who takes care of the book?', 'Beatrix', 'Beatrix. Beatrix turns a page of the book at its corner, gently.', 'holds a page in the middle, and the page can tear.', ['care page']],
   ['Beatrix uses a lot of glue, and Pedro uses a little dot.', 'Who uses just enough?', 'Pedro', 'Pedro. Pedro uses a little dot of glue, not a lot.', 'uses a lot of glue, and a little dot is just enough.', ['care glue']],
   ['Beatrix washes her paintbrush, and Pedro leaves paint on his.', 'Who takes care of a paintbrush?', 'Beatrix', 'Beatrix. Beatrix washes her paintbrush, so no paint is left on it.', 'leaves paint on his paintbrush.', ['care brush']],
   ['Beatrix leaves the cap off her marker, and Pedro puts the cap back on his.', 'Whose marker does not dry out?', 'Pedro', 'Pedro. Pedro puts the cap back on, so his marker does not dry out.', 'leaves the cap off, so her marker can dry out.', ['care cap']],
   ['Beatrix puts the lid back on her glue, and Pedro leaves the lid off his.', 'Whose glue does not dry out?', 'Beatrix', 'Beatrix. Beatrix puts the lid back on, so her glue does not dry out.', 'leaves the lid off, so his glue can dry out.', ['care lid']],
-  ['Pedro puts his blocks back in their bin, and Beatrix leaves hers on the floor.', 'Who takes care of the blocks?', 'Pedro', 'Pedro. Pedro puts the blocks back in their bin, all by himself.', 'leaves her blocks on the floor.', ['care home']],
-  ['Pedro walks past a crayon on the floor, and Beatrix picks it up.', 'Who takes care of the crayon?', 'Beatrix', 'Beatrix. Beatrix picks up the crayon, so nobody steps on it.', 'walks past the crayon on the floor.', ['care floor']]];
+  ['Pedro puts his blocks back in their bin, and Beatrix leaves hers on the floor.', 'Who puts the blocks back?', 'Pedro', 'Pedro. Pedro puts the blocks back in their bin, all by himself.', 'leaves her blocks on the floor.', ['care home']],
+  ['Pedro leaves a crayon on the floor, and Beatrix picks it up.', 'Who takes care of the crayon?', 'Beatrix', 'Beatrix. Beatrix picks up the crayon, so nobody steps on it.', 'leaves the crayon on the floor.', ['care floor']]];
 // All by yourself (lines 9, 11 and 12): what you do when nobody asks you to, and when a friend has lots to put away; the wrong choices
 // are line 11's waiting to be asked, line 5's lid and cap left off, line 10's things on the floor and line 12's walking away. Helping a
 // friend put the blocks away is keyed by putting things back too, since that is what it is, so in rounds it comes up about as often as

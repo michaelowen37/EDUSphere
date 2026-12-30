@@ -104907,7 +104907,7 @@ export const WONDER = [
     options: ['Yes', 'No', 'Not sure'],
     simple: [
       { voice: 'A scientist says', says: 'The bell rang, and my heart jumped. I knew it was practice! Technically, my heart heard the bell before I could think.' },
-      { voice: 'An artist says', says: 'The bell hurt my ears, and I felt scared. Outside, my teacher touched each head and counted. She counted me too.' },
+      { voice: 'An artist says', says: 'The bell hurt my ears, and I felt scared. On the grass, my teacher touched each head and counted. She counted me too.' },
       { voice: 'A grandparent of faith says', says: 'I was the smallest, and the bell made me cry. A big girl held my hand. She was brave for both of us.' },
       { voice: 'A skeptic says', says: 'The first drill scared me. By the third, my feet knew the way. It was not scary then. It was only loud.' },
     ],
@@ -104929,8 +104929,8 @@ export const WONDER = [
     prompt: 'This year your friend is in a different class. Your friend has new jokes there, and you do not know them. How does that feel?',
     options: ['Left out', 'Curious', 'Both'],
     simple: [
-      { voice: 'A scientist says', says: 'My friend was in the other class, and I felt left out. We had only recess! We each brought one game. We wasted less.' },
-      { voice: 'An artist says', says: 'She had new jokes, and I felt left out. Then she showed me how her class draws horses. She had saved that for me.' },
+      { voice: 'A scientist says', says: 'My friend was in the other class, and I missed him. We had only recess! We each brought one game. We wasted less.' },
+      { voice: 'An artist says', says: 'She had new jokes, and they left me out. Then she showed me how her class draws horses. She had saved that for me.' },
       { voice: 'A grandparent of faith says', says: 'My friend moved up to the big bench, and I missed her. Grandmother said I would learn to love her from across a room.' },
       { voice: 'A skeptic says', says: 'He had jokes without me. Was he still my friend? Well, I had porch games at Grandpa\'s without him. We were even!' },
     ],

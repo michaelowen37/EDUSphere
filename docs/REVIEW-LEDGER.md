@@ -1572,7 +1572,7 @@ Reviewed to the full standard so far: 285 of 2215 items; first pass only (accura
 |  | One Cup Each (`set-cups`) | set | very-first-steps-pk3 |
 |  | First This, Then That (`steps-party`) | steps | listen-and-point-pk3 |
 |  | Drum It Back (`drum-first-steps`) | drum | first-steps-pk |
-|  | The Rhyme Train (`hitch-first-sounds`) | hitch | first-sounds-pk |
+|  | All Aboard (`hitch-first-sounds`) | hitch | first-sounds-pk |
 |  | Keep the Band Together (`drum-music-1`) | drum | music-1 |
 |  | Change One Letter (`swap-letters-k`) | swap | letters-k |
 |  | The Flower Stall (`stall-numbers-1`) | stall | numbers-1 |

@@ -23,7 +23,7 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 | PK3 | Very first steps | Kite (dots), Red and Blue (sort), One Cup Each (set) |
 | PK3 | Listen and point | Step on the Circles (path), First This, Then That (steps) |
 | PK4 | First steps | Look Closely (pairs), Fish (dots), Drum It Back (drum) |
-| PK4 | First sounds and letters | Find the Letter (spot), The Rhyme Train (hitch) |
+| PK4 | First sounds and letters | Find the Letter (spot), All Aboard (hitch) |
 | K | Looking at the world | Catch the Circles (catch) |
 | K | Me and my community | Big and Small (sort) |
 | K | Stories from long ago | Long Ago Pairs (pairs) |

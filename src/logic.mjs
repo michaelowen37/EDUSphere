@@ -3078,7 +3078,7 @@ export const GAMES = [
   // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
   // lesson each one plays.
   { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },   // First Steps: listen to the whole beat, then copy it, the wait too
-  { id: 'hitch-first-sounds', kind: 'hitch', title: 'The Rhyme Train', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
+  { id: 'hitch-first-sounds', kind: 'hitch', title: 'All Aboard', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
   { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },   // Beat, high, low, loud, soft: read the signs, and keep the rest quiet
   // GD (pass QZ): the word games and the flower stall. after names the lesson each game follows, which GA's switch reads.
   { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
@@ -3651,7 +3651,7 @@ const INTROS = {
     { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
     { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
   ],
-  // GC (pass QZ): The Rhyme Train, Drum It Back and Keep the Band Together.
+  // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   hitch: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen for words that rhyme.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you find words that rhyme.`, act: 'look' },
     { say: 'Look at the picture on the engine. Then tap a car to hear its word.', quiet: 'Look at the picture on the engine. Then tap a car to pick it up.', act: 'tap' },
@@ -4059,10 +4059,10 @@ export function demoRoundFor(game) {
   if (!demoRoundMemo.has(game.id)) demoRoundMemo.set(game.id, demoRoundSearch(game));
   return demoRoundMemo.get(game.id);
 }
-// ---------- Three games of sound: The Rhyme Train, Drum It Back, Keep the Band Together (pass QZ, engineer GC) ----------
+// ---------- Three games of sound: All Aboard, Drum It Back, Keep the Band Together (pass QZ, engineer GC) ----------
 // In plain terms: what each round of these games deals, and how a child's play is judged. The boards in ui.jsx only draw it.
 //
-// The Rhyme Train. HITCH_FAMILIES are the words that rhyme, three to a family, each said and drawn in Rhyme time. A round is
+// All Aboard. HITCH_FAMILIES are the words that rhyme, three to a family, each said and drawn in Rhyme time. A round is
 // three trains from three families. Each engine carries one word (engine), six cars wait (cars), and exactly two of them rhyme with
 // it (right). One wrong car starts like the engine's word (cat and cup), because a small child often listens to the front of a word;
 // the other wrong cars are any words of the course. No two wrong cars rhyme with each other, and none sounds nearly like the engine
@@ -20909,7 +20909,7 @@ function PREK_READING_MODULES() { return [
         { say: 'Cat and dog do not rhyme. One ends in at, and the other ends in og.', show: { kind: 'letters', text: 'cat dog' } },
         { say: 'Ball and wall rhyme. They end the same way.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'wall' } } },
         { say: 'Dog, log and frog all rhyme.', show: { kind: 'row', items: [{ kind: 'icon', name: 'dog' }, { kind: 'icon', name: 'log' }, { kind: 'pic', name: 'frog' }] } },
-        // Pass QZ (GC): three more families, each word drawn, so that every train in The Rhyme Train carries words this lesson says.
+        // Pass QZ (GC): three more families, each word drawn, so that every train in All Aboard carries words this lesson says.
         { say: 'A goat in a coat sits in a boat, and goat, coat and boat all rhyme!', show: { kind: 'row', items: [{ kind: 'icon', name: 'goat' }, { kind: 'icon', name: 'coat' }, { kind: 'icon', name: 'boat' }] } },
         { say: 'Moon and spoon rhyme.', show: { kind: 'pair', a: { kind: 'icon', name: 'moon' }, b: { kind: 'icon', name: 'spoon' } } },
         { say: 'Bear and chair rhyme.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'icon', name: 'chair' } } },
@@ -110200,7 +110200,7 @@ export const DAY_ONE_WAITS = ['catch-hexagons', 'catch-circles', 'maze-small', '
 // Two switches, both off until Mikey answers Q170 (pass QZ, engineer GA). In plain terms: they change when a young child's games open,
 // and turning one on is the whole change; no screen reads them, only the three functions below.
 //   afterLesson: from pre-K 3 to grade 2 a game opens as soon as the lessons it plays (its after, in GAMES) are each passed once, so
-//     Rhyme time passed brings the Rhyme Train that afternoon. Off, it waits for the course's first celebration, as since pass MM. A
+//     Rhyme time passed brings All Aboard that afternoon. Off, it waits for the course's first celebration, as since pass MM. A
 //     game with no after waits for the celebration either way.
 //   mazesFromDayOne: Maze is open from the first day for a child with a kindergarten course, and Big Maze with a grade 1 course, as
 //     plain fun beside the Star, whatever course owns them. Off, each opens with its course.

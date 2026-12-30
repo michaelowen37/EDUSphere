@@ -22002,7 +22002,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const game = L.GAMES.find((g) => g.id === 'spot-first-sounds');
     ok('Find the Letter deals only the thirteen capitals First Sounds and Letters\' lessons draw, five a board with two of L, T and F, E beside F when either is asked, three asks on the board, none twice in a round', [...drawn].sort().join('') === [...L.SPOT_LETTERS].sort().join('') && L.SPOT_LETTERS.length === 13 && bad === 0 && asked.size === 13 && shown.size === 13, `drawn ${[...drawn].sort().join('')}; bad ${bad}`);
     ok('Find the Letter says each letter\'s shape in the course\'s own words, and every line says "the letter" before a name', ownWords.length === 13 && badLines.length === 0, `own words for ${ownWords.join('')}; lines ${badLines.map((l) => l.join(' ')).join(', ')}`);
-    // Its only game until pass QZ, when The Rhyme Train joined the course: Rhyme time and Make a rhyme had no game of their own.
+    // Its only game until pass QZ, when All Aboard joined the course: Rhyme time and Make a rhyme had no game of their own.
     ok('Find the Letter is First Sounds and Letters\' first game, a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['first-sounds-pk'].join() === 'spot-first-sounds,hitch-first-sounds');
   }
   let repeats = 0; for (const gr of L.GRADES) { const ks = L.COURSES.filter((c) => c.grade === gr).flatMap((c) => (L.COURSE_GAMES[c.id] || []).map(kindOf)); repeats += ks.length - new Set(ks).size; }
@@ -49010,7 +49010,7 @@ for (const cfg of [
 
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
-// Pass QZ (engineer GC): The Rhyme Train, Drum It Back and Keep the Band Together, over 2,000 rounds each. In plain terms: every round
+// Pass QZ (engineer GC): All Aboard, Drum It Back and Keep the Band Together, over 2,000 rounds each. In plain terms: every round
 // can be won, there is never a second right answer, every word is said and drawn in the game's own course, and a child who guesses
 // earns far less than one who follows the rule. Each check is shown a planted mistake, so it is known to catch one.
 { await (async () => {
@@ -49034,7 +49034,7 @@ for (const cfg of [
   // Players: one listens to the ends, one to the front of each word, one taps anything. A train is clean when no wrong car was tried.
   const clean = (pickCar) => rounds.reduce((sum, r) => sum + L.hitchRounds(r).filter((t) => { const left = t.cars.slice(); let need = 2; while (need) { const w = pickCar(t, left); if (!t.right.includes(w)) return false; left.splice(left.indexOf(w), 1); need -= 1; } return true; }).length, 0) / ROUNDS;
   const [ear, front, guess] = [clean((t, l) => l.find((w) => END[w] === END[t.engine])), clean((t, l) => l.find((w) => START(w) === START(t.engine)) || l[0]), clean((t, l) => any(l))];
-  ok('on The Rhyme Train a child who listens to the ends keeps all three trains clean, one who listens to the front or guesses under a third of one', ear === 3 && front < 0.34 && guess < 0.34, `${ear} ${front.toFixed(2)} ${guess.toFixed(2)}`);
+  ok('on All Aboard a child who listens to the ends keeps all three trains clean, one who listens to the front or guesses under a third of one', ear === 3 && front < 0.34 && guess < 0.34, `${ear} ${front.toFixed(2)} ${guess.toFixed(2)}`);
 
   const beatFault = (row, k) => (row.length !== [3, 3, 4, 4, 4, 5][k] ? 'length' : /[^ctsw]/.test(row) ? 'a strange sound' : [...row].filter((c) => c === 'w').length !== (k ? 1 : 0) ? 'waits' : /^w|w$/.test(row) ? 'a wait nobody can hear' : new Set(row.replace('w', '')).size < 2 ? 'one sound' : '');
   const badBeats = rounds.flatMap((r) => { const b = L.drumRounds(r); return new Set(b).size === 6 ? b.map(beatFault).filter(Boolean) : ['a beat twice']; });
@@ -49067,6 +49067,24 @@ for (const cfg of [
   // Both drum games are one kind, so only the one that keeps time says so under Begin.
   const moves = (src) => /const gameMoves = \(game\) => MOVING_GAMES\.has\(game\.kind\) \|\| game\.drum === 'band';/.test(src) && (src.match(/gameMoves\(game\)/g) || []).length >= 2 && !/MOVING_GAMES\.has\(game\.kind\) \?/.test(src) && !/MOVING_GAMES = new Set\(\[[^\]]*'drum'/.test(src);
   ok('Keep the Band Together waits behind Begin as a game that moves, and Drum It Back does not (a plant caught)', band.drum === 'band' && back.drum === 'copy' && train.kind === 'hitch' && moves(uiq) && !moves(uiq.replace("['ship', 'catch', 'pong']", "['ship', 'catch', 'pong', 'drum']")));
+  // What the game read of pass QZ found by playing them (GRC). A child who tapped the train in the praise after its last car cleared the
+  // wait it was leaving on, and the full train stood there for good. A beat that had played whole again after a slip was to be taken up in
+  // its middle, so a child who began it again was told Not yet. Six bundles on the stall's counter hung over its edge. And a young Catch
+  // game ended on a card of words, said to nobody. Each is read in the board's own code, and the old code is planted.
+  const held = {
+    'a full train leaves whatever is tapped': [(t) => /const again = \(\) => \{ if \(done \|\| go \|\| on\.length === q\.right\.length\) return;/.test(t), [' || on.length === q.right.length) return; clear()', ') return; clear()']],
+    'a beat begins again after a slip': [(t) => /if \(row\[nNow\.current\] !== s\) \{[^\n]*nNow\.current = 0; setN\(0\);[^\n]*play\(row\)/.test(t), ['nNow.current = 0; setN(0); to(\'hear\')', 'to(\'hear\')']],
+    'the ticks come back for a child who has not begun': [(t) => /if \(again < 2\) later\(\(\) => \{ if \(turnNow\.current === 'play' && !tapped\.current\.length\) count\(c, again \+ 1\); \}, 12 \* c\.beat\);/.test(t), ['&& !tapped.current.length) count(', ') count(']],
+    'two rows of bundles stay on the counter': [(t) => { const m = /held=\{shown\('counter', counter\)\} x=\{\d+\} y=\{(\d+)\} looseX=\{\d+\}(?: row=\{(\d+)\})?/.exec(t); return !!m && Number(m[1]) + Number(m[2] || 49) + 47 <= 180; }, ['y={90} looseX={160} row={42}', 'y={92} looseX={160}']],
+    'a young Catch game says its end': [(t) => /if \(game\.young\) speak\(s\.caught \? /.test(t), ['if (game.young) speak(s.caught ? ', 'if (false) speak(s.caught ? ']],
+  };
+  const lost = Object.entries(held).filter(([, [ok2, [now, was]]]) => !ok2(uiq) || !uiq.includes(now) || ok2(uiq.replace(now, was))).map(([w]) => w);
+  ok('what the game read of pass QZ mended in the boards stays mended (five old lines planted and caught)', lost.length === 0, lost.join('; '));
+  // A game's name is no story's name in its own course: First Sounds and Letters had a long story The rhyme train and a game The Rhyme
+  // Train, one of them read and one played, and a child who cannot read knows them by their spoken names alone (pass QZ, GRC).
+  const T9 = await import('../src/stories.mjs'); const plain = (t) => String(t).toLowerCase().replace(/[^a-z0-9 ]/g, '').trim(); const storyOf = (id, name) => [T9.MASTERY_STORIES, T9.COURSE_STORIES].some((set) => set[id] && plain(set[id].title) === plain(name)) || L.getCourse(id).modules.some((m) => T9.STORIES[m.id] && plain(T9.STORIES[m.id].title) === plain(name));
+  const twins = L.GAMES.filter((g) => L.gameCourse(g.id) && L.getCourse(L.gameCourse(g.id)) && storyOf(L.gameCourse(g.id), g.title)).map((g) => g.title);
+  ok('no game has the name of a story in its own course (the old name of the rhyme game planted and caught)', twins.length === 0 && storyOf('first-sounds-pk', 'The Rhyme Train'), twins.join());
 })(); }
 // What the keyless readers of reading and of stories found (pass QZ, reports KL08 and KL09), mended and held (mender MF). In plain terms: each row
 // is one bank, a sentence that says what was wrong, and a question as it stood before; every question of 1,500 is read, and the old one must be caught.

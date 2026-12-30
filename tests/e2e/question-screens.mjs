@@ -1740,9 +1740,9 @@ if (inPart('page')) { await page.setViewportSize({ width: 320, height: 568 });
     // The wrap plant needs a title that fits at 15, long enough to wrap when let wrap at 18 pixels in 120. Since pass OM (engineer E6),
     // when every one of the sixteen longest titles wraps (Sun, Moon, Clouds and Stars joined the eight longest pre-K titles and pushed out
     // the last one that fit), it is planted on the next longest pre-K title that fits at 15, drawn by the screen the same way (at most
-    // six tried), so a long new title never leaves the plant unread. A title too short to wrap at all (Shapes) would never catch it.
+    // sixty tried since pass QY, six before it, since passes QW and QX's new titles made the next six wrap too), so a long new title never leaves the plant unread. A title too short to wrap at all (Shapes) would never catch it.
     const plantShown = plantWrap === null;
-    for (const m of [...prek].filter((x) => !drawnMods.includes(x)).sort((x, y) => L.titleCase(y.title).length - L.titleCase(x.title).length).slice(0, 6)) { if (plantWrap !== null) break;
+    for (const m of [...prek].filter((x) => !drawnMods.includes(x)).sort((x, y) => L.titleCase(y.title).length - L.titleCase(x.title).length).slice(0, 60)) { if (plantWrap !== null) break;
       await show(m.generators[0], 1, m.id); await page.waitForTimeout(300); const b = await titleBox();
       if (b && !titleWrong(b) && b.fitsAt15) { await page.evaluate(() => { const sp = document.querySelector('[data-title-row] [data-fit-text]'); sp.dataset.plantWas = sp.getAttribute('style'); Object.assign(sp.style, { whiteSpace: 'normal', fontSize: '18px', width: '120px' }); });
         plantWrap = titleWrong(await titleBox()); await page.evaluate(() => { const sp = document.querySelector('[data-title-row] [data-fit-text]'); sp.setAttribute('style', sp.dataset.plantWas); delete sp.dataset.plantWas; }); } }

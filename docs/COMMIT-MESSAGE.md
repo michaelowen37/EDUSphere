@@ -9,9 +9,9 @@ QW to QY: the first band finished, and a printed guide for grown-ups
 - Stories: 115 new short ones and twelve long ones, so every course from pre-K to grade 1 has a long story. Twenty-three new Wonder questions, and one older one can be tapped now.
 - Pictures: the first paintings are ready to paint, every person with one look in a story. The trial of five pictures is on Mikey's phone (Q168 and Q169), and no drawing a child sees changed for it.
 - Checks: in each pass the rules were read before the build, and then came the accuracy read (Fable), the source, code, story and screen reads, a second read of every lesson and a cold sample. What had to be mended is mended.
-- Still open: a later sample of 20 lessons found a second answer that also fits in four and a wrong key in one. The next pass reads every bank with its answers hidden, and mends them.
+- Still open: the next pass has read all 639 lessons with the answers hidden. About one lesson in seven had a question where a second answer also fits. Those mends are made and are being checked, and they come in the next pull request, not in this one.
 - Nobody has heard the music or a voice yet, no parent has tried the guide, and no real phone or printer was used.
-- Tests: check.sh, run whole on all three passes together: CHECK_SH_QY.
+- Tests: check.sh, run whole on all three passes together: 56 of 59 steps passed in the whole run of December 30; two of the other three failed on the tests' own planted mistakes and one on a word left alone on a line; all three are mended and checked again, one of them whole.
 
 Passes: QW, QX, QY
 

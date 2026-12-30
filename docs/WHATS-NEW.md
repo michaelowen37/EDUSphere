@@ -9,6 +9,13 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 30, 2026 (kindergarten history, and first grade health, technology and art)
+
+- Kindergarten has a history course of its own now, called Stories from long ago. Children look at three homes made from what was near, sail with the Pilgrims, and hear how Bessie Coleman learned to fly. The hard parts are said in one quiet line, and they are said true. If a child already did the lessons on Columbus, George Washington or the Texas leaders, those lessons moved here with their stars.
+- First grade has three new courses for you to assign: health, technology and art. You may want to read two health lessons first. Look again, stay back, tell says what to do if somebody talks about hurting a person, and Which medicine is it? talks about alcohol, vapes and a loved one who drinks too much.
+- Kindergartners can read their first two little books by themselves. The app stays quiet and waits, so give the child a minute with each page. A tap on the speaker reads the page aloud when they want help.
+- There are three new lessons in pre-K, on zero and five, the same number, and higher and lower. If a child had finished pre-K, those come up first, and kindergarten comes back when they are done. Nothing they earned is gone.
+
 ## December 29, 2026 (first grade science, history and music made new)
 
 - First grade science, history and music are new, so all of first grade is new now. There are seventy-three lessons in these three subjects, and there used to be eleven. Children guess how far a ball will roll and then test it. They follow a chick from egg to hen, read a rhythm, and tell which note is higher.

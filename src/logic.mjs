@@ -4941,12 +4941,16 @@ export function setTry(q, given, move) {
   return { sign: setSitting(q, next) > sitting ? 'late' : 'lands', given: next };
 }
 // The words for each thing that can happen, said by the voice and printed for a grown-up beside the child. n is how many cups are
-// out, and for the jug tapped too soon how many friends still have none.
+// out, for the jug tapped too soon how many friends still have none, and for the two asks how many friends are sitting there (the fifth
+// friend too, once she has come). again is what the speaker says: how many came, what they need, and when to tap the jug, a rule and
+// never a sign that it is time. A cup too many when nobody waits for one says so and sends the child to the jug, since "Who has no cup?"
+// would then have no answer.
 export function setSay(sign, q, n = 0) {
-  if (sign === 'start') return `${countCap(q.late ? q.friends - 1 : q.friends)} friends. One cup for each friend.`;
+  if (sign === 'start') return `${countCap(n || (q.late ? q.friends - 1 : q.friends))} friends. One cup for each friend.`;
+  if (sign === 'again') return `${setSay('start', q, n)} When everyone has a cup, tap the jug.`;
   if (sign === 'lands') return `${countCap(n)}.`;
   if (sign === 'late') return `${countCap(n)}. Look, here comes one more friend!`;
-  if (sign === 'extra') return 'That friend has a cup. Who has no cup?';
+  if (sign === 'extra') return n >= q.friends ? 'Everyone has a cup. Now tap the jug!' : 'That friend has a cup. Who has no cup?';
   if (sign === 'early') return n === 1 ? 'Not yet. One friend has no cup.' : `Not yet. ${countCap(n)} friends have no cup.`;
   if (sign === 'poured') return `${countCap(q.friends)} friends, ${countWord(q.friends)} cups. Everyone has one!`;
   return 'Every friend has a cup. What a good picnic!';
@@ -5304,7 +5308,7 @@ export const swapRun = (tiles) => swapSounds(tiles).join(', ');
 // Words no child may make here, however a tile is dropped: rude, unkind, frightening or grown-up ones, and the names people are hurt by. A
 // letter that could make one, in any place, is never dealt. Each is matched by its spelling and by how it sounds, since "fuk" is heard as
 // well as read (swapUnkind). node tools/swap-words.mjs prints every word a child can reach, for a person to read.
-const SWAP_NEVER = 'ass arse bum butt tit titt pee poo poop pus piss pis crap shit shite fuck fuc fuq fux dick dic dik cock coc cok cum cunt cun cunny damn dam dammit hell hel slut slit slag slob slop slum scum skank hag nag shag whore hor hoar ho hoe hos sex sec sek semen fag fagg gag gay god jew jap nip nig nigg coon wop wog spic spik kike chink gyp paki dago gook gun shot shoot bomb bom stab kill kil die dye dies dead ded dum dumb dim fat ugly bad rum gin beer wine booze pot drug dope coke cig vape hate rape nude nud lust sin sot sod git twat prick pric pricc hump boob boner boned dike dyke pimp puke turd fart bitch bich wench noose nos hang hung hanged grave war lame dork dolt twit wimp runt lard chub crip tard spaz homo cad cadd fug mong hick hic punk pub thug chav stud tush bust tramp scab suck suc suk sux jizz jiz smut puss vag anus anal wang dong bong bang shiv shank knob clit cack cac caca kak kkk mut mutt pig hog rat bat~ lic sick sic vom gut guts cut~ hit bash bite rob robs rot rob~ heck hec fok foc fock feck fec shat shite shut~ lush loon loco nutso con jip jipp slap smack smac whip thot mug~ perv poke bone~ bung cuc cuck cuk dink dinc rac rack tat~ bash gat glock pube shith fage scat shim boche boch nob wus wuss les lez lezz pish frig prat pox std aid aids'.split(' ').filter((w) => !w.endsWith('~'));
+const SWAP_NEVER = 'ass arse bum butt tit titt pee poo poop pus piss pis crap shit shite fuck fuc fuq fux dick dic dik cock coc cok cum cunt cun cunny damn dam dammit hell hel slut slit slag slob slop slum scum skank hag nag shag whore hor hoar ho hoe hos sex sec sek semen fag fagg gag gay god jew jap nip nig nigg coon wop wog spic spik kike chink gyp paki dago gook gun shot shoot bomb bom stab kill kil die dye dies dead ded dum dumb dim fat ugly bad rum gin beer wine booze pot drug dope coke cig vape hate rape nude nud lust sin sot sod git twat prick pric pricc hump boob boner boned dike dyke pimp puke turd fart bitch bich wench noose nos hang hung hanged grave war lame dork dolt twit wimp runt lard chub crip tard spaz homo cad cadd fug mong hick hic punk pub thug chav stud tush bust tramp scab suck suc suk sux jizz jiz smut puss vag anus anal wang dong bong bang shiv shank knob clit cack cac caca kak kkk mut mutt pig hog rat bat~ lic sick sic vom gut guts cut~ hit bash bite rob robs rot rob~ heck hec fok foc fock feck fec shat shite shut~ lush loon loco nutso con jip jipp slap smack smac whip thot mug~ perv poke bone~ bung cuc cuck cuk dink dinc rac rack tat~ bash gat glock pube shith fage scat shim boche boch nob wus wuss les lez lezz pish frig prat pox std aid aids fap wap shiz'.split(' ').filter((w) => !w.endsWith('~'));
 // A spelling brought down to how it sounds: ck, k and q are c, and a letter said twice is one.
 const swapHeard = (w) => w.replace(/ck|k|q/g, 'c').replace(/x/g, 'cs').replace(/(.)\1+/g, '$1');
 const SWAP_NEVER_HEARD = new Set(SWAP_NEVER.flatMap((w) => [w, swapHeard(w)]));
@@ -5378,10 +5382,10 @@ export function swapRounds(round, kind = 'one') {
 }
 // Whether a child's move is the one the picture asks for. The place counts as well as the letter.
 export function swapRight(step, move) { return !!move && move.how === step.how && move.at === step.at && (step.how === 'drop' || move.tile === step.tile); }
-// What the voice says. The ask names the word and never a letter; a right move is sounded and said, as Change a letter does ("Huh, the
+// What the voice says. The ask names the word and never a letter (and calls sh, ch or th a sound, since two letters are never one letter); a right move is sounded and said, as Change a letter does ("Huh, the
 // apple sound, tuh. Hat!"); a wrong one is sounded as it stands, and the word is asked for again; after two misses the ask says where to look.
 export function swapLine(what, step, made = null) {
-  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const where = { first: 'the first letter', middle: 'the middle letter', last: 'the last letter' }[swapPlace(step)];
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const team = step.how === 'swap' && Math.max(step.tile.length, swapTiles(step.from)[step.at].length) > 1; const where = `the ${swapPlace(step)} ${team ? 'sound' : 'letter'}`;
   if (what === 'right') return `${cap(swapRun(swapTiles(step.to)))}. ${cap(step.to)}!`;
   if (what === 'wrong') return `${cap(swapRun(made))}. That does not say ${step.to}.`;
   if (what === 'place') return step.how === 'add' ? 'Add a letter.' : step.how === 'drop' ? 'Take a letter away.' : `Change ${where}.`;

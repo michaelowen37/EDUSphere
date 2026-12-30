@@ -17647,13 +17647,13 @@ const IN_PERSON_CLEARER = {
     'first-and-last': { kind: 'move', line: 'Line up with your child and a teddy, and ask who is first and who is last. Then ask your child to stand in front of a chair, and then behind it.' },
     'i-wonder': { kind: 'talk', line: 'Say to your child, everything in the kitchen is food. Ask, is that true? Let your child find something that does not fit, such as a spoon. Then change the idea together until it is true.' },
     'help-in-a-new-place': { kind: 'talk', line: 'Ask your child to tell you how Squanto and Massasoit helped the Pilgrims, first, next and last. Then think together of somebody who is new where you are. What could you two show them?' },
-    'a-priest-on-the-road': { kind: 'talk', line: 'Tell your child something your family believes, or something you do together that matters to you. Then ask about the mission in the woods. The Caddo people lived there first, a priest came and built a church, and three years later the priests left.' },
+    'a-priest-on-the-road': { kind: 'talk', line: 'Tell your child something your family believes, or something you do together that matters to you. Then ask about the mission in the woods. The Caddo people lived there first. Priests came and built a church. Three years later, the Caddo people wanted them to go, and they left.' },
     'a-country-divided': { kind: 'talk', line: 'Ask your child to tell you why our country was cut in two. Eleven states said they were leaving, because they wanted to keep slavery, and there was a war. In 1865 the war ended, and a new law ended slavery in the whole country. If it makes your child sad, stop and talk about that first.' },
-    'life-at-a-mission': { kind: 'talk', line: 'Think of a meal you both like, such as tacos or stew, and tell your child what you know about where its foods came from first. When foods from two places go in one dish, it is a blend. Ask your child whether this meal is one.' },
-    'which-medicine': { kind: 'care', line: 'Take down one medicine yourself, keep the lid on, and show your child where the label tells how much to take. Put it back up high, out of reach. Then practice a strong no together.' },
+    'life-at-a-mission': { kind: 'talk', line: 'Think of a meal you both like, such as tacos or stew, and talk about where its foods came from first. Corn, beans and squash are from the Americas, and wheat, cows and sheep came on ships from Spain. When both go in one dish, it is a blend. Ask your child whether this meal is one.' },
+    'which-medicine': { kind: 'care', line: 'Take down one medicine yourself, keep the lid on, and show your child where the label tells how much to take. Put it back up high, out of reach. Then practice a strong no together, in case another kid ever says, try some of this.' },
     'flat-shapes-1': { kind: 'hold', line: 'Find something flat with four sides, such as a napkin or an envelope. Ask your child, are its corners square, like a rectangle\'s? Are all four sides the same length, like a rhombus\'s? A square says yes to both.' },
     'doubles-and-near': { kind: 'talk', line: 'Hold up some fingers on one hand, and let your child hold up the same number. Ask for the double, such as four and four make eight. Then put up one more finger, and ask, how many now?' },
-    'quick-words-2': { kind: 'make', line: 'Write the word said for your child to read. The letters A and I do not say their usual sound in it, so that part is learned by heart. Let your child draw a small heart under those two letters, and then write the whole word.' },
+    'quick-words-2': { kind: 'make', line: 'Write this word for your child to read: said. The letters A and I do not say their usual sound in it, so that part is learned by heart. Let your child draw a small heart under those two letters, and then write the whole word.' },
     'move-to-the-beat': { kind: 'move', line: 'One of you steps slowly in place, and keeps every step the same. The other one says, little yellow bunny jumps, and claps along with the words. The claps go fast, and the steps never change. Then trade.' },
     'joining-shapes': { kind: 'make', line: 'Cut a paper square from corner to corner together, with child-safe scissors. Give your child the two triangles, and ask how many different shapes they can make.' },
     'save-spend-share-k': { kind: 'hold', line: 'Set out three cups, and call them save, spend and share. Let your child deal nine crayons into them, as if they were money, the same number in each cup. Ask how many are in each, and what each cup is for.' },
@@ -17661,9 +17661,9 @@ const IN_PERSON_CLEARER = {
 Object.assign(IN_PERSON, IN_PERSON_CLEARER);
 const GUIDE_WORDS = {
     title: 'Things to Do Together',
-    intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for some days. Do them in any order, and you don't have to do them all. Under most is the school goal it goes with, in the words teachers use.",
+    intro: "The app can teach an idea and check it with questions. It can't hear your child talk, or watch your child pour, push or build. Each lesson below has a part that needs you. Most take about five minutes, and a few go on for days. Do them in any order, and skip any you like. Under most is the school goal, in teachers' words.",
     howTitle: 'How to do one.',
-    how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day. If you don\'t have a thing it names, use something like it, or skip that one.',
+    how: 'Let your child go first, and wait. If it goes well, ask your child to tell you about it. If it is hard today, stop, and try again another day. If you don\'t have a thing it names, use something like it, or skip it.',
     turn: 'Do this together. Read it to your child:',
     turnNear: 'Do this together, close to your child. Read it to your child:',
     turnBeside: 'Do this together, right beside your child. Read it to your child:',
@@ -17778,6 +17778,12 @@ const GUIDE_ASKS = {
         'make-a-design': '117.105(b)(2)(B)', 'when-feelings-get-loud': '1.3C', 'kind-to-myself': '116.13(b)(9)(A)',
         'learning-another-way': '1.3F', 'ask-count-and-search': '126.2(c)(5)(B)', 'doing-words': '1.11D.ii', 'say-more': '1.11B.ii',
         'tell-what-you-found': '1.13D',
+        'people-and-events': 'PK3.VII.B.3', 'dog-and-frog': 'PK3.III.B.10', 'which-came-first': 'PK4.II.D.1',
+        'first-letter-tracing': 'PK4.IV.C.2', 'match-the-water-animals': 'PK4.VI.C.1', 'columbus-crosses-the-ocean': 'K.3A',
+        'before-during-after-k': 'K.5C', 'choose-and-place': '117.102(b)(2)(B)', 'drawing-shapes': '1.6C', 'solid-shapes-1': '1.6E',
+        'number-sentences-and-stories': '1.5D', 'what-happened': '1.7D', 'make-a-rhythm': '117.106(b)(4)(A)',
+        'listen-and-answer': '117.106(b)(6)(D)', 'happy-stress-hard-stress': '1.5B', 'steps-that-come-back': '126.2(c)(1)(B)',
+        'make-it-and-save-it': '126.2(c)(9)(C)',
     },
     CCSS: {
         'more-or-fewer': 'ELOF.P-MATH.4', 'clean-up-time': 'ELOF.P-ATL.3', 'help-a-friend': 'ELOF.P-SE.7', 'one-more-one-fewer': 'ELOF.P-MATH.6',
@@ -17792,6 +17798,8 @@ const GUIDE_ASKS = {
         'add-to-subtract': '1.OA.B.4', 'sounds-in-a-row': 'RF.1.2.D', 'one-or-more': 'L.1.4.B', 'now-or-done': 'L.1.4.B',
         'see-it-in-your-mind': 'RL.1.4', 'which-kind-of': 'L.1.5.B', 'nearly-the-same-words': 'L.1.5.D', 'what-its-mostly-about': 'RI.1.2',
         'labels-and-captions': 'RI.1.6', 'doing-words': 'L.1.1.E', 'say-more': 'L.1.1.G',
+        'which-is-heavier': 'ELOF.P-MATH.8', 'parts-of-a-book': 'RI.K.5', 'who-and-does': 'L.K.1.F', 'three-numbers': '1.OA.B.3',
+        'what-happened': 'RL.1.2', 'why-they-did-it': 'RL.1.3', 'ask-to-know-more': 'SL.1.3',
     },
 };
 const GUIDE_ASKS_NONE = {
@@ -17801,7 +17809,7 @@ const GUIDE_ASKS_NONE = {
         'fair-shares', 'wants-needs-and-choices', 'farm-animals-k', 'a-day-on-the-farm-k', 'earning-money-k', 'every-beat-has-a-vowel',
         'quick-words-3', 'nearly-the-same-words', 'leaders-near-and-far', 'signs-around-town', 'symbols-of-our-country', 'stephen-f-austin',
         'travis-at-the-alamo', 'the-gusher-at-spindletop', 'builders-of-the-oil-years', 'ruby-goes-to-school', 'dr-hector-garcia',
-        'two-memorials',
+        'two-memorials', 'wants-and-needs-k',
     ]),
     CCSS: new Set([
         'care-for-the-outdoors', 'tools-help-us-look', 'run-jump-climb', 'people-and-events', 'match-the-water-animals', 'match-the-land-animals',
@@ -17812,7 +17820,7 @@ const GUIDE_ASKS_NONE = {
         'picture-in-your-mind', 'who-says-it', 'teach-the-steps', 'change-one-sound', 'quick-words-3', 'problem-and-fix', 'books-remind-me',
         'water-changes', 'the-four-seasons', 'signs-around-town', 'stephen-f-austin', 'travis-at-the-alamo', 'the-gusher-at-spindletop',
         'builders-of-the-oil-years', 'two-memorials', 'look-and-find', 'art-everywhere', 'my-art-show', 'teasing-or-bullying',
-        'a-town-before-and-after', 'tell-what-you-found',
+        'a-town-before-and-after', 'tell-what-you-found', 'wants-and-needs-k',
     ]),
 };
 function guideAsks(module, plans, fw) {
@@ -17921,7 +17929,7 @@ function courseGuideWords(guide) {
     return [`${n} ${n === 1 ? 'lesson' : 'lessons'} in this course ${n === 1 ? 'has' : 'have'} a part for a grown-up and a child to do together. ${GUIDE_WORDS.sameForAll}`, `It prints on about ${pages === 1 ? 'one page' : `${pages} pages`}.`];
 }
 function wholeEquations(text) {
-    const words = String(text).split(' ');
+    const words = String(text).replace(/\[ \]/g, '[\u00A0]').split(' ');
     const held = new Set();
     const sign = (w) => /^[+\-−x·]$/.test(w || '');
     const ends = (w) => /[,;:.]$/.test(w || '');
@@ -133139,7 +133147,7 @@ STORIES['tracing-small-bumps'] = {
     about: 'a girl whose p came out backward, and the line that told her which letter it was',
     more: [{ serial: 'S3785', after: 1, alt: 'A small p drawn with its bump on the left, looking like q' }, { serial: 'S3786', after: 2, alt: 'A teacher with one arm reaching up high and the other arm reaching down low' }, { serial: 'S3787', after: 3, alt: 'A small girl starting a short line with her pencil, her arm curled around the page' }, { serial: 'S3788', after: 5, alt: 'A small girl holding up her page in both hands, its back toward us' }],
     title: 'The bump on the right', art: 'S3784', cast: [],
-    alt: 'A small girl at a desk, puzzled by what she wrote, the back of her paper toward us',
+    alt: 'A small girl at a desk, puzzled by what she wrote, her friend giggling beside her, the back of her paper toward us',
     words: [
         'Imani wrote her p with the bump on the left. Now it looked like q, and the word pig looked like qig. Her friend giggled.',
         'Miss Fox leaned over. The bump goes on the right, she said, for b and for p. Then look at the line. In b the line reaches up high.',
@@ -135541,7 +135549,7 @@ STORIES['letter-names'] = {
 };
 STORIES['big-and-small-letters'] = {
     about: 'a big G and a small g that looked like strangers, until both of them had the same name',
-    more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'A teacher pointing at a small card while a girl says its name, the card\'s back toward us' }, { serial: 'S1539', after: 3, alt: 'Two teddy bears, a big one and a small one, alike in all their shapes, sitting paw in paw' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
+    more: [{ serial: 'S282', after: 0, alt: 'The two cards side by side, one tall and one with a tail' }, { serial: 'S1538', after: 2, alt: 'A teacher pointing at a small card while a girl says its name, the card\'s back toward us' }, { serial: 'S1539', after: 3, alt: 'Two toy dogs of different shapes, a big shaggy one and a small one with short legs, sitting side by side' }, { serial: 'S1540', after: 5, alt: 'A row of pairs: A and a, M and m, G and g' }],
     title: 'Big G, small g', art: 'S281', cast: [],
     alt: 'A small girl holding up two small cards, one in each hand, their backs toward us',
     words: [
@@ -149354,7 +149362,7 @@ STORIES['brushing-teeth'] = {
 };
 STORIES['sleep-k'] = {
     about: 'a phone that charged all night, and a boy who did not',
-    more: [{ serial: 'S1233', after: 0, alt: 'The phone plugged in, charging' }, { serial: 'S1616', after: 1, alt: 'The phone with a full battery, the boy tired and grumpy' }, { serial: 'S1617', after: 3, alt: 'That night, a boy tucked into bed early after his bath and a book, the lights going out' }, { serial: 'S1618', after: 4, alt: 'The boy bouncing out of bed in the morning' }],
+    more: [{ serial: 'S1233', after: 0, alt: 'The phone plugged in, charging' }, { serial: 'S1616', after: 1, alt: 'The phone with a full battery on the breakfast table, the boy yawning behind it, tired and grumpy' }, { serial: 'S1617', after: 3, alt: 'That night, a boy tucked into bed early after his bath and a book, the lights going out' }, { serial: 'S1618', after: 4, alt: 'The boy bouncing out of bed in the morning' }],
     title: 'The phone and the boy', art: 'S1232', cast: [],
     alt: 'A small boy yawning at the breakfast table, his dad\'s phone on the counter behind him showing a full battery',
     words: [
@@ -150206,7 +150214,7 @@ STORIES['food-webs-4'] = {
 };
 STORIES['tell-and-show'] = {
     about: 'a tablet that stayed dark until Nia told it something',
-    more: [{ serial: 'S2703', after: 2, alt: 'A finger tapping a tablet screen as a cat picture lights up' }, { serial: 'S2704', after: 3, alt: 'The tablet playing a drum picture, sound coming from its speaker' }, { serial: 'S2705', after: 4, alt: 'A girl pressing a key on a keyboard, a row of big blue blocks on the screen' }, { serial: 'S2706', after: 5, alt: 'A happy girl holding the tablet, the screen bright with pictures' }],
+    more: [{ serial: 'S2703', after: 2, alt: 'A finger tapping a tablet screen as a cat picture lights up' }, { serial: 'S2704', after: 3, alt: 'The tablet playing a drum picture, sound coming from its speaker' }, { serial: 'S2705', after: 4, alt: 'A girl pressing a key on a keyboard, the blue light of the screen on her face' }, { serial: 'S2706', after: 5, alt: 'A happy girl holding the tablet, the screen bright with pictures' }],
     title: 'The quiet tablet', art: 'S2702', cast: [],
     alt: 'A girl looking at a dark, quiet tablet on a kitchen table, a birthday balloon behind her',
     words: [
@@ -153816,7 +153824,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-30 01:46 AM CST';
+const BUILD_STAMP = '2026-12-30 02:10 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -191806,9 +191814,10 @@ const PRINT_STYLES = () => `
   .edu-map .edu-no-print { display: none !important; }
   /* The guide of things to do together (pass QY) prints alone, in place, so it runs onto as many sheets as it needs: everything beside it
      leaves the page. It is laid out as one table, as the map's subjects are, so the line at its top, whose guide this is, stands again
-     on every sheet, and a lesson never parts from its title. */
+     on every sheet, and a lesson never parts from its title. The margins and the gaps are as small as read well, so five lessons and the
+     foot fit on one sheet and ten on two (tests/e2e/guide-print.mjs counts them). */
   body.edu-guide-mode { page: eduguide; }
-  @page eduguide { margin: 0.6in; }
+  @page eduguide { margin: 0.5in; }
   body.edu-guide-mode .edu-wrap > :not(.edu-guide) { display: none !important; }
   body.edu-guide-mode .edu-page { padding: 0 !important; min-height: 0 !important; background: none !important; }
   body.edu-guide-mode .edu-frame-bottom { display: none !important; }
@@ -191821,9 +191830,9 @@ const PRINT_STYLES = () => `
   .edu-guide-head { display: table-header-group; break-inside: avoid; break-after: avoid; }
   .edu-guide-head > div { display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; padding: 0 0 3px; margin: 0 0 9px; border-bottom: 1.5px solid #5C6355; }
   .edu-guide-body { display: table-row-group; }
-  .edu-guide-lesson { break-inside: avoid; padding: 9px 0 3px; border-bottom: 1px solid #B9BFB1; }
+  .edu-guide-lesson { break-inside: avoid; padding: 8px 0 3px; border-bottom: 1px solid #B9BFB1; }
   .edu-guide-lesson h2 { position: relative; padding-left: 24px; }
-  .edu-guide-lesson p { padding-left: 24px; }
+  .edu-guide-lesson p { padding-left: 24px; margin-bottom: 4px; }
   .edu-guide-box { position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 1.5px solid #5C6355; border-radius: 2px; box-sizing: border-box; }
   .edu-guide-when { font-size: 13px; font-weight: 400; white-space: nowrap; }
   .edu-guide-back { padding-top: 14px; }
@@ -191832,8 +191841,8 @@ const PRINT_STYLES = () => `
   .edu-guide-back ul { margin: 0 0 8px; padding: 0 0 0 20px; }
   .edu-guide-cards { columns: 2; column-gap: 0.35in; }
   .edu-guide-how { border-bottom: 1px solid #B9BFB1; padding-bottom: 10px; }
-  .edu-guide-foot { break-inside: avoid; padding-top: 14px; }
-  .edu-guide-foot p { font-size: 11.5px; margin: 0 0 4px; }
+  .edu-guide-foot { break-inside: avoid; padding-top: 9px; }
+  .edu-guide-foot p { font-size: 11.5px; margin: 0 0 2px; }
   /* Everything folded away on screen is opened for the printer, so a printed report is complete. */
   .edu-collapsible { display: block !important; }
   .edu-no-print { display: none !important; }

@@ -21734,7 +21734,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
       if (cards.length !== 6 || kinds.length !== 3 || !kinds.every((t) => cards.filter((c) => c === t).length === 2 && deck.pics.includes(t)) || !couple || (kinds.includes('shape:square') && kinds.includes('shape:rectangle'))) bad++;
     }
     const game = L.GAMES.find((g) => g.id === 'pairs-first-steps');
-    ok('Look Closely deals only pictures First Steps\' lines draw, and every board holds an almost-alike couple (a fox and a cat, or a whale and a fish)', undrawn.length === 0 && bad === 0 && couples.size === 2 && game && game.young && !game.deck && L.COURSE_GAMES['first-steps-pk'].join() === 'pairs-first-steps,dots-fish', `undrawn ${undrawn.join(',')}; bad boards ${bad}; couples ${[...couples].join(' ')}`);
+    ok('Look Closely deals only pictures First Steps\' lines draw, and every board holds an almost-alike couple (a fox and a cat, or a whale and a fish)', undrawn.length === 0 && bad === 0 && couples.size === 2 && game && game.young && !game.deck && L.COURSE_GAMES['first-steps-pk'].slice(0, 2).join() === 'pairs-first-steps,dots-fish', `undrawn ${undrawn.join(',')}; bad boards ${bad}; couples ${[...couples].join(' ')}`);
   }
   // The Fish (pass MM, round one's game check): it moved from First Sounds and Letters, which does not teach counting, to First
   // Steps, whose Connect the Dots counts to ten and names a fish, so it has ten dots where it had eleven.
@@ -21766,7 +21766,8 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     const game = L.GAMES.find((g) => g.id === 'spot-first-sounds');
     ok('Find the Letter deals only the thirteen capitals First Sounds and Letters\' lessons draw, five a board with two of L, T and F, E beside F when either is asked, three asks on the board, none twice in a round', [...drawn].sort().join('') === [...L.SPOT_LETTERS].sort().join('') && L.SPOT_LETTERS.length === 13 && bad === 0 && asked.size === 13 && shown.size === 13, `drawn ${[...drawn].sort().join('')}; bad ${bad}`);
     ok('Find the Letter says each letter\'s shape in the course\'s own words, and every line says "the letter" before a name', ownWords.length === 13 && badLines.length === 0, `own words for ${ownWords.join('')}; lines ${badLines.map((l) => l.join(' ')).join(', ')}`);
-    ok('Find the Letter is First Sounds and Letters\' only game, a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['first-sounds-pk'].join() === 'spot-first-sounds');
+    // Its only game until pass QZ, when The Rhyme Train joined the course: Rhyme time and Make a rhyme had no game of their own.
+    ok('Find the Letter is First Sounds and Letters\' first game, a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['first-sounds-pk'].join() === 'spot-first-sounds,hitch-first-sounds');
   }
   let repeats = 0; for (const gr of L.GRADES) { const ks = L.COURSES.filter((c) => c.grade === gr).flatMap((c) => (L.COURSE_GAMES[c.id] || []).map(kindOf)); repeats += ks.length - new Set(ks).size; }
   ok('kinds repeated inside a grade stay at or under 14 (new kinds, timelines, the periodic table and find the evidence, 2026-09-25; world capitals in world geography, 2026-10-02; kindergarten\'s Little Word Pairs beside Pairs, pass QU: one little word apart, not one shape; grade 1\'s Symbol Pairs beside Many Pairs, pass QW: the bell, the statue and flags that look alike, not shapes; kindergarten\'s Long Ago Pairs and grade 1\'s Healthy Pairs beside them, pass QX: homes, tools and old stories, and things and foods from the lessons, not shapes)', repeats <= 14, `${repeats}`);
@@ -48436,5 +48437,63 @@ for (const cfg of [
 
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
+// Pass QZ (engineer GC): The Rhyme Train, Drum It Back and Keep the Band Together, over 2,000 rounds each. In plain terms: every round
+// can be won, there is never a second right answer, every word is said and drawn in the game's own course, and a child who guesses
+// earns far less than one who follows the rule. Each check is shown a planted mistake, so it is known to catch one.
+{ await (async () => {
+  const uiq = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const ROUNDS = 2000; const rounds = Array.from({ length: ROUNDS }, (_, i) => i + 1);
+  let seed = 9; const chance = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; const any = (l) => l[Math.floor(chance() * l.length)];
+  const games = ['hitch-first-sounds', 'drum-first-steps', 'drum-music-1'].map((id) => L.GAMES.find((g) => g.id === id)); const [train, back, band] = games;
+  // How each word ends and starts, written here by ear and apart from the game's own families.
+  const END = { cat: 'at', hat: 'at', bat: 'at', dog: 'og', log: 'og', frog: 'og', sock: 'ock', block: 'ock', rock: 'ock', boat: 'oat', coat: 'oat', goat: 'oat', bug: 'ug', rug: 'ug', jug: 'ug', ball: 'all', wall: 'all', moon: 'oon', spoon: 'oon', bear: 'air', chair: 'air', sun: 'un', pig: 'ig', wig: 'ig', hen: 'en', cup: 'up', bed: 'ed', fish: 'ish', duck: 'uck' };
+  const START = (w) => (/^(ch|sh)/.test(w) ? w.slice(0, 2) : w[0]);
+  const CLOSE = ['og ock', 'og all', 'ock all', 'ug up', 'ug un', 'ug uck', 'ock uck'];   // endings many Texas children hear as almost one
+  const trainFault = (t) => { const rhyme = t.cars.filter((w) => END[w] === END[t.engine]); const wrong = t.cars.filter((w) => !rhyme.includes(w));
+    if (t.cars.some((w) => !END[w]) || !END[t.engine]) return 'a word with no ending here'; if (t.cars.length !== 6 || new Set([...t.cars, t.engine]).size !== 7) return 'not six different cars';
+    if (rhyme.slice().sort().join() !== t.right.slice().sort().join() || rhyme.length !== 2) return `${rhyme.length} rhymes`; if (new Set(wrong.map((w) => END[w])).size !== 4) return 'two wrong cars rhyme';
+    if (!wrong.some((w) => START(w) === START(t.engine))) return 'no car starts alike'; return wrong.some((w) => CLOSE.some((c) => c.split(' ').sort().join() === [END[w], END[t.engine]].sort().join())) ? 'a near rhyme' : ''; };
+  const trains = rounds.flatMap((r) => L.hitchRounds(r)); const badTrains = trains.map(trainFault).filter(Boolean);
+  const plants = [{ engine: 'cat', right: ['hat', 'bat'], cars: ['hat', 'bat', 'cup', 'dog', 'log', 'sun'] }, { engine: 'dog', right: ['log', 'frog'], cars: ['log', 'frog', 'duck', 'sock', 'sun', 'bed'] }, { engine: 'cat', right: ['hat', 'bat'], cars: ['hat', 'bat', 'dog', 'moon', 'sun', 'pig'] }].map(trainFault);
+  ok('every train of 6,000 has six cars and exactly two that rhyme, one wrong car that starts like the engine, and no near rhyme (three plants caught)', trains.length === ROUNDS * 3 && badTrains.length === 0 && plants.join() === 'two wrong cars rhyme,a near rhyme,no car starts alike' && rounds.every((r) => new Set(L.hitchRounds(r).map((t) => END[t.engine])).size === 3), badTrains.slice(0, 3).join('; ') + plants.join());
+  const course = L.getCourse('first-sounds-pk'); const lines = course.modules.flatMap((m) => (m.lesson.script || []).map((x) => x.say.toLowerCase())).join(' '); const said = (w) => new RegExp(`\\b${w}\\b`).test(lines);
+  const rhymeLines = L.getModule('listen-for-rhymes').lesson.script.map((x) => x.say.toLowerCase()); const dealt = [...new Set(trains.flatMap((t) => [t.engine, ...t.cars]))];
+  ok('every word on a train is said in First Sounds and Letters, and each family that rhymes is said together in Rhyme time (a plant caught)', dealt.every(said) && !said('trombone') && L.HITCH_FAMILIES.every((f) => rhymeLines.some((l) => f.every((w) => new RegExp(`\\b${w}\\b`).test(l)))), dealt.filter((w) => !said(w)).join());
+  // Players: one listens to the ends, one to the front of each word, one taps anything. A train is clean when no wrong car was tried.
+  const clean = (pickCar) => rounds.reduce((sum, r) => sum + L.hitchRounds(r).filter((t) => { const left = t.cars.slice(); let need = 2; while (need) { const w = pickCar(t, left); if (!t.right.includes(w)) return false; left.splice(left.indexOf(w), 1); need -= 1; } return true; }).length, 0) / ROUNDS;
+  const [ear, front, guess] = [clean((t, l) => l.find((w) => END[w] === END[t.engine])), clean((t, l) => l.find((w) => START(w) === START(t.engine)) || l[0]), clean((t, l) => any(l))];
+  ok('on The Rhyme Train a child who listens to the ends keeps all three trains clean, one who listens to the front or guesses under a third of one', ear === 3 && front < 0.34 && guess < 0.34, `${ear} ${front.toFixed(2)} ${guess.toFixed(2)}`);
+
+  const beatFault = (row, k) => (row.length !== [3, 3, 4, 4, 4, 5][k] ? 'length' : /[^ctsw]/.test(row) ? 'a strange sound' : [...row].filter((c) => c === 'w').length !== (k ? 1 : 0) ? 'waits' : /^w|w$/.test(row) ? 'a wait nobody can hear' : new Set(row.replace('w', '')).size < 2 ? 'one sound' : '');
+  const badBeats = rounds.flatMap((r) => { const b = L.drumRounds(r); return new Set(b).size === 6 ? b.map(beatFault).filter(Boolean) : ['a beat twice']; });
+  ok('every beat of 12,000 grows from three to five, with one wait inside each but the first, which has none (four plants caught)', badBeats.length === 0 && [beatFault('wct', 1), beatFault('cwc', 1), beatFault('cwct', 0), beatFault('ctsc', 2)].join() === 'a wait nobody can hear,one sound,length,waits', badBeats.slice(0, 3).join());
+  const drumClean = (play) => rounds.reduce((sum, r) => sum + L.drumRounds(r).filter((row) => [...row].every((c, i) => play(row, i) === c)).length, 0) / ROUNDS;
+  const [copies, hurries, taps] = [drumClean((row, i) => row[i]), drumClean((row, i) => row.replace('w', '')[i]), drumClean(() => any(['c', 't', 's', 'w']))];
+  ok('on Drum It Back a child who copies keeps all six beats, one who leaves out the wait keeps only the first, and a guesser almost none', copies === 6 && hurries === 1 && taps < 0.1, `${copies} ${hurries} ${taps.toFixed(3)}`);
+
+  const cardFault = (c, k) => { const n = (x) => [...c.signs].filter((y) => y === x).length; return c.signs.length !== 4 || /[^qer]/.test(c.signs) ? 'signs' : /^r|r$/.test(c.signs) ? 'a rest at an end' : n('r') !== (k === 1 ? 0 : 1) ? 'rests' : (k === 0 ? n('e') !== 0 : n('e') < 1) ? 'eighths' : c.tempo !== (k % 2 ? 'allegro' : 'largo') || c.beat !== { largo: 1000, allegro: 700 }[c.tempo] ? 'tempo' : ''; };
+  const cards = rounds.map((r) => L.bandRounds(r)); const badCards = cards.flatMap((four) => [...four.map(cardFault).filter(Boolean), ...(new Set(four.map((c) => c.signs)).size === 4 && four.length === 4 ? [] : ['a card twice'])]);
+  ok('every card of 8,000 has four signs, a rest or eighth notes to read, slow and fast by turns, and no rest at an end (three plants caught)', badCards.length === 0 && [cardFault({ signs: 'qqqr', tempo: 'largo', beat: 1000 }, 0), cardFault({ signs: 'qqqq', tempo: 'allegro', beat: 700 }, 1), cardFault({ signs: 'qerq', tempo: 'allegro', beat: 700 }, 2)].join() === 'a rest at an end,eighths,tempo', badCards.slice(0, 3).join());
+  // Players at the drum. The steady one taps on every beat whatever the card says, and the fast one never stops.
+  const at = (c, f) => { const start = 5000 + chance() * 3000; return f(c).map((b) => start + b * c.beat); }; const plays = { q: [0], e: [0, 0.5], r: [] };
+  const keeps = (c, off) => [...c.signs].flatMap((s, i) => plays[s].map((x) => i + x + (i || x ? (chance() - 0.5) * 2 * off : 0)));
+  const bandClean = (f) => cards.reduce((sum, four) => sum + four.filter((c) => L.bandJudge(c.signs, c.beat, at(c, f)).ok).length, 0) / ROUNDS;
+  const reads = bandClean((c) => keeps(c, 0.2)); const loose = bandClean((c) => keeps(c, 0.45)); const steady = bandClean(() => [0, 1, 2, 3]); const fast = bandClean((c) => Array.from({ length: Math.floor((3.9 * c.beat) / 150) }, (_, i) => (i * 150) / c.beat)); const wild = bandClean(() => [0, ...Array.from({ length: 2 + Math.floor(chance() * 4) }, () => chance() * 3.9).sort((a, b) => a - b)]);
+  ok('in Keep the Band Together a child who reads the card keeps all four, a fifth of a beat early or late, and one who taps every beat, never stops or taps anywhere keeps almost none', reads === 4 && loose < 2.5 && steady === 0 && fast === 0 && wild < 0.35, [reads, loose, steady, fast, wild].map((x) => x.toFixed(2)).join(' '));
+  const marks = (signs, taps2) => L.bandJudge(signs, 1000, taps2).marks.join();
+  ok('a tap in the rest marks the rest, a missing eighth note marks its sign, and the first tap starts the card whenever it comes', marks('qqrq', [0, 1000, 2000, 3000]) === 'right,right,extra,right' && marks('qeqq', [0, 1000, 2000, 3000]) === 'right,missed,right,right' && marks('qqrq', [9000, 10200, 11900]) === 'right,right,right,right' && marks('qqrq', [9000]) === 'right,missed,right,missed', marks('qqrq', [9000, 10200, 11900]));
+
+  const loud = ['c', 't', 's', 'k', 'd'].map((x) => { const w = L.beatSamples(x); return [Math.max(...w.map(Math.abs)), w.length / L.SOUND_RATE]; });
+  ok('the five sounds are made at one loudness and end within half a second, so no sound is known by how loud it is', loud.every(([p, secs]) => Math.abs(p - L.BEAT_LEVEL) < 0.001 && secs <= 0.5) && new Set(['c', 't', 's'].map((x) => L.beatSamples(x).length)).size === 3, JSON.stringify(loud));
+  const song = L.bandSong(cards[0]); const sounds = cards[0].reduce((n, c) => n + L.bandOnsets(c.signs).length, 0);
+  ok('the band plays every sound of the four cards, a drum and a piano together, and is quiet on each rest', song.length === 2 && song.every((l) => l.notes.length === sounds) && cards[0].every((c, k) => [...c.signs].every((s, i) => s !== 'r' || !song[0].notes.some((x) => x.at >= (k * 4 + i) * L.BAND_SONG_BEAT_MS - 1 && x.at < (k * 4 + i + 1) * L.BAND_SONG_BEAT_MS - 1))));
+
+  // Each game's place, the lesson it plays, and the words it takes from that lesson.
+  ok('the three games sit in the courses that teach them, each naming a lesson of its own course', games.every((g) => g && g.young && L.getModule(g.after) && L.getModule(g.after).courseId === L.gameCourse(g.id)) && games.map((g) => L.gameCourse(g.id)).join() === 'first-sounds-pk,first-steps-pk,music-1', games.map((g) => g && L.gameCourse(g.id)).join());
+  const beatLesson = L.getModule('copy-the-beat').lesson.script.map((x) => x.say).join(' ').toLowerCase(); const music = L.getCourse('music-1').modules.flatMap((m) => (m.lesson.script || []).map((x) => x.say)).join(' ').toLowerCase();
+  ok('the pads carry the names Copy the beat says, never drum as a sound, and the card\'s signs and speeds are the music course\'s', Object.values(L.DRUM_NAMES).join() === 'Clap,Tap,Shake,Wait' && Object.values(L.DRUM_NAMES).every((w) => beatLesson.includes(w.toLowerCase())) && ['largo', 'allegro', 'quarter note', 'two eighth notes', 'quarter rest'].every((w) => music.includes(w)));
+  // Both drum games are one kind, so only the one that keeps time says so under Begin.
+  const moves = (src) => /const gameMoves = \(game\) => MOVING_GAMES\.has\(game\.kind\) \|\| game\.drum === 'band';/.test(src) && (src.match(/gameMoves\(game\)/g) || []).length >= 2 && !/MOVING_GAMES\.has\(game\.kind\) \?/.test(src) && !/MOVING_GAMES = new Set\(\[[^\]]*'drum'/.test(src);
+  ok('Keep the Band Together waits behind Begin as a game that moves, and Drum It Back does not (a plant caught)', band.drum === 'band' && back.drum === 'copy' && train.kind === 'hitch' && moves(uiq) && !moves(uiq.replace("['ship', 'catch', 'pong']", "['ship', 'catch', 'pong', 'drum']")));
+})(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

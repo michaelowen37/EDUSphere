@@ -166,9 +166,9 @@ await page.getByRole('button', { name: 'Core', exact: true }).click();
 await page.getByRole('button', { name: /^Grade 1\b/ }).first().click();
 ok('a grade dropdown opens to its courses', (await text()).includes('Grade 1 - Math'));
 // On a phone each course row stacks: the title, the grade line under it, the Preview link under that (pass GZ), with the checkbox
-// centered top to bottom against all three lines (pass HA, Mikey).
-{ const stacked = await page.evaluate(() => { const row = document.querySelector('[data-course-row="numbers-1"]'); if (!row) return null; const r = (el) => el.getBoundingClientRect(); const lines = row.querySelector('[data-course-lines]'); const label = lines.querySelector('label'); const grade = lines.querySelector('[data-course-grade]'); const b = row.querySelector('button[aria-label="Preview Numbers to 120"]'); const box = row.querySelector('input[type=checkbox]'); const lr = r(label), gr = r(grade), br = r(b), xr = r(box), nr = r(lines), rr = r(row); return { order: lr.bottom <= gr.top + 1 && gr.bottom <= br.top + 1, gradeText: grade.textContent, centered: Math.abs((br.left + br.right) / 2 - (rr.left + rr.right) / 2) < 12, boxMiddle: Math.abs((xr.top + xr.bottom) / 2 - (nr.top + nr.bottom) / 2) < 3, labelFor: label.htmlFor === box.id }; });
-  ok('a phone course row stacks title, grade line and a centered Preview link', !!stacked && stacked.order && stacked.gradeText === 'Grade 1 - Math' && stacked.centered);
+// centered top to bottom against all three lines (pass HA, Mikey). Since pass QY a pre-K to grade 1 course has a Guide link beside Preview.
+{ const stacked = await page.evaluate(() => { const row = document.querySelector('[data-course-row="numbers-1"]'); if (!row) return null; const r = (el) => el.getBoundingClientRect(); const lines = row.querySelector('[data-course-lines]'); const label = lines.querySelector('label'); const grade = lines.querySelector('[data-course-grade]'); const b = row.querySelector('button[aria-label="Preview Numbers to 120"]'); const box = row.querySelector('input[type=checkbox]'); const g = r(row.querySelector('[data-guide-link]')); const lr = r(label), gr = r(grade), br = r(b), xr = r(box), nr = r(lines), rr = r(row); return { order: lr.bottom <= gr.top + 1 && gr.bottom <= br.top + 1, gradeText: grade.textContent, centered: g.left >= br.right && Math.abs(br.top + br.bottom - g.top - g.bottom) < 4 && Math.abs((br.left + g.right) / 2 - (rr.left + rr.right) / 2) < 12, boxMiddle: Math.abs((xr.top + xr.bottom) / 2 - (nr.top + nr.bottom) / 2) < 3, labelFor: label.htmlFor === box.id }; });
+  ok('a phone course row stacks title, grade line and, centered as a pair, the Preview and Guide links', !!stacked && stacked.order && stacked.gradeText === 'Grade 1 - Math' && stacked.centered);
   ok('the checkbox is centered against all three lines of a phone row, and the title is its label', !!stacked && stacked.boxMiddle && stacked.labelFor); }
 await page.fill('input[aria-label="Search courses"]', 'grade 1 math');
 t = await text();
@@ -822,7 +822,8 @@ ok('the transcript offers a way to print', (await page.getByRole('button', { nam
 { const x = await printedAtOnce('Print or save as PDF'); ok('the transcript\'s print button hands the printer the whole page at once (pass ON)', x.whole, paperInfo(x)); }
 await tap('Back to report');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'educator-report');
-ok('resetting one module changes the summary', (await text()).includes('0 of 21 in Kindergarten math'));
+// The course's count of lessons is read from the logic since pass QY: it was written here as 21, and pass QX's lessons made it 25.
+{ const n = (await import('../../src/logic.mjs')).getCourse('counting-k').modules.length; ok('resetting one module changes the summary', (await text()).includes(`0 of ${n} in Kindergarten math`)); }
 ok('a summary with a coloring line carries a short rule above it', !(await text()).includes('Coloring breaks taken') || (await page.locator('[data-summary-rule]').count()) >= 1);
 ok('a new student starts on a short list of recommended courses', !(await text()).includes('fourth grade math'));
 ok('the all-progress reset carries the student\'s name', (await page.getByRole('button', { name: /^Reset .*Progress$/ }).count()) === 1);

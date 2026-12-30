@@ -49,12 +49,17 @@ ok('a template inside a template is read whole: its slip is caught, and its own 
 // standards quote the Constitution's own spelling, "provide for the common defence", and print "Remember the Alamo !" with a space before
 // its mark. Each is set aside whole, so the same slip anywhere else is still caught (the plant after the loop).
 const QUOTED_AS_PRINTED = /provide for the common defence, promote the general Welfare|"Remember the Alamo !"/g;
+// A row of the printable guide's table opens with its lesson's id ('colours': { kind: ... }, pass QY), which is code as an id field is; the
+// words in the row are still read (the plant).
+const GUIDE_KEY = /^ *'[a-z0-9-]+': \{ (kind|elsewhere):/gm;
+{ const read = (row) => proseStrings(`const t = {\n${row}\n};`.replace(GUIDE_KEY, 'lesson: { $1:')).filter((t) => /\bcolour/i.test(t)).length;
+  ok("a guide row's lesson id is set aside and its words are still read (pass QY, both made)", read("  'colours': { kind: 'talk', line: 'Name every color.' },") === 0 && read("  'colours': { kind: 'talk', line: 'Name every colour.' },") === 1); }
 const LETTER_RUN = /\bkind: 'letters', text: '[A-Za-z.?!](?: +[A-Za-z.?!])+'/g;
 for (const file of ['src/logic.mjs', 'src/ui.jsx']) {
   const src = readFileSync(file, 'utf8');
   // Comments are for developers and may quote anything; the compiler reads past them, so only prose is checked.
   // Identifiers are code, not prose: strip id fields, module id lists and requires lists before scanning.
-  const code = src.replace(/\b(id|courseId|moduleId|toModuleId): '[^']*'/g, '$1: 0').replace(/\b(requires|moduleIds|courseIds|generators): \[[^\]]*\]/g, '$1: []').replace(/\bSAY_ALONG_(LESSONS|WAITS) = \[[^\]]*\]/g, 'SAY_ALONG_$1 = []').replace(LETTER_RUN, 'kind: 0').replace(QUOTED_AS_PRINTED, 'the words as printed');   // the standards' two phrases (pass ON), the say-along's module id lists (pass MT), and a run of letters (pass NE); each leaves whole code behind it, since the compiler reads it (pass QQ)
+  const code = src.replace(/\b(id|courseId|moduleId|toModuleId): '[^']*'/g, '$1: 0').replace(/\b(requires|moduleIds|courseIds|generators): \[[^\]]*\]/g, '$1: []').replace(/\bSAY_ALONG_(LESSONS|WAITS) = \[[^\]]*\]/g, 'SAY_ALONG_$1 = []').replace(LETTER_RUN, 'kind: 0').replace(GUIDE_KEY, 'lesson: { $1:').replace(QUOTED_AS_PRINTED, 'the words as printed');   // the standards' two phrases (pass ON), the say-along's module id lists (pass MT), and a run of letters (pass NE); each leaves whole code behind it, since the compiler reads it (pass QQ)
   const strings = proseStrings(code).filter((t) => !/@media|@keyframes/.test(t));   // a style sheet is code (pass QQ: the old pattern never read it whole)
   for (const [pattern, american, detect] of BRITISH) {
     const hits = strings.filter((t) => detect.test(t.replace(/\$\{[^}]*\}/g, 'X'))).slice(0, 3);
@@ -69,7 +74,7 @@ for (const file of ['src/logic.mjs', 'src/ui.jsx']) {
 }
 ok('the two phrases quoted as Texas prints them are set aside whole, and the same slips in other words are not (pass ON, planted)',
   /defence/.test('the common defence of the town'.replace(QUOTED_AS_PRINTED, 'the words as printed')) && / !/.test('Look at the Alamo !'.replace(QUOTED_AS_PRINTED, 'the words as printed')) && !/defence| !/.test('"provide for the common defence, promote the general Welfare" and "Remember the Alamo !"'.replace(QUOTED_AS_PRINTED, 'the words as printed')));
-{ const sample = "{ say: 'Four  letters.', show: { kind: 'letters', text: 'P  D  N  X' } }"; const left = proseStrings(sample.replace(LETTER_RUN, 'kind: 0'));
+{ const sample = "{ say: 'Four  letters.', show: { kind: 'letters', text: 'P  D  N  X' } }"; const left = proseStrings(sample.replace(LETTER_RUN, 'kind: 0').replace(GUIDE_KEY, 'lesson: { $1:'));
   ok('a run of single letters spaced two apart is layout, set aside, while a double space in the sentence beside it is still caught (pass NE; the sentence planted beside P  D  N  X)', left.length === 1 && /\S  \S/.test(left[0]) && !left.some((t) => t.includes('P  D'))); }
 // Since pass NE (pass ND's delivery found What's new's line on the dark theme's ruled-out answer saying grey, while this test read only
 // src/logic.mjs and src/ui.jsx): the stories' prose and docs/WHATS-NEW.md, which educators read in the What's new pop-up and on its More

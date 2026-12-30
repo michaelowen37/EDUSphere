@@ -552,12 +552,16 @@ export const GUIDE_WORDS = {
   part: 'The lesson teaches part of this.',
   whole: 'The lesson teaches this.',
   note: "The app doesn't know what you do together, so tick each one off on this page if you like.",
-  nothingPassed: 'No lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Print this page again after the next lesson.',
+  nothingPassed: 'No lesson was passed in these two weeks, so there is nothing new to do together. That is fine. Come back for the guide after the next lesson.',
   nothingToDo: 'The lessons passed in these two weeks have no part that needs you. Enjoy some time together anyway!',
   classTitle: 'Goals That Grow with Practice',
   classIntro: "The app has no lesson of its own for the goals below. They grow all year, in class or with you, through play, practice and time with other people. They are here so you know about them. They say nothing about how your child is doing.",
   cardsTitle: 'Sit Beside Your Child for These',
   cardsIntro: 'These lessons ask about sounds. When the device has no voice, a card on the screen tells you what to say.',
+  from: 'The standards on this guide are from:',
+  // The words by the report's button, and in the box a course's Guide link opens.
+  button: 'Things to do together, from the lessons passed in the last two weeks.',
+  sameForAll: 'This guide is the same for every child.',
 };
 // The grades the guide serves: every lesson in them ends with something to do, or is read by a person for the table above.
 export const GUIDE_GRADES = ['PK3', 'PK4', 'K', '1'];
@@ -627,7 +631,7 @@ function guideAsks(module, plans, fw) {
   const first = (list) => list.find((r) => r.grade === grade) || list[0]; const inPart = ({ row }) => taughtInPart(row, [module.id]);
   const found = first(rows.filter(inPart)) || first(rows); if (!found) return null;
   const part = inPart(found); const { code, text } = found.row;
-  return { who: whoAsks(fw, found.grade, code), code, text, quoted: guideQuote(text), part, note: part ? GUIDE_WORDS.part : GUIDE_WORDS.whole };
+  return { who: whoAsks(fw, found.grade, code), grade: found.grade, code, text, quoted: guideQuote(text), part, note: part ? GUIDE_WORDS.part : GUIDE_WORDS.whole };
 }
 // One lesson as the guide prints it, or null when it has no part to do together. A line a person wrote comes before the lesson's own
 // ending, and a lesson whose rest another lesson teaches stays out. table and ends are the two lists above; the tests hand in their own.
@@ -677,6 +681,28 @@ export function guideForCourse(courseId, { plans, fw, table = IN_PERSON, ends = 
   const lessons = inOrder.map((m) => guideLesson(m.id, { plans, fw, table, ends })).filter(Boolean);
   return { title: GUIDE_WORDS.title, courseId, course: titleCase(course.title), label: courseLabel(course), lessons, classRows,
     cards: inOrder.filter((m) => m.generators.some((g) => GROWN_UP_CARD_BANKS.has(g))).map((m) => ({ id: m.id, title: titleCase(m.title) })) };
+}
+// Whether a course has a guide, asked for every course's row on a report that draws each second, so it reads the grade alone.
+export function courseHasGuide(courseId) { const course = getCourse(courseId); return !!course && GUIDE_GRADES.includes(course.grade); }
+// About how many pages a guide prints on, said before a course's guide prints (pass QY). In plain terms: a letter page holds about 46
+// lines of the guide's print, a line about 108 letters, and a lesson never breaks across two pages, so the lessons are laid down one by
+// one, as the printer does it. It is a count of letters and not a measure of the page, since each printer's fonts and paper differ a
+// little, so the page says "about". tests/e2e/guide-print.mjs prints guides and holds this count to the pages that come out.
+export function guidePages(guide) {
+  const PAGE = 46; const lines = (text, wide = 108) => (text ? Math.ceil(String(text).length / wide) : 0);
+  const asked = (x) => (x.asks ? lines(`${x.asks.who} ${x.asks.quoted} ${x.asks.note} ${x.close}`) : lines(x.close));
+  const blocks = guide.lessons.map((x) => 2 + lines(`${x.lead} ${x.words}`) + asked(x));
+  for (const g of guide.classRows || []) { blocks.push(3); for (const r of g.rows) blocks.push(lines(r.quoted, 100)); }
+  if ((guide.cards || []).length) blocks.push(4 + Math.ceil(guide.cards.length / 2));
+  blocks.push(5);   // the foot: the note, whose standards these are, and the notice
+  let page = 1; let used = 11;   // the title and the two paragraphs that open the guide
+  for (const b of blocks) { if (used + b > PAGE) { page += 1; used = 2; } used += b; }
+  return page;
+}
+// What the box that a course's Guide link opens says: how many of its lessons have a part, and about how long the guide is.
+export function courseGuideWords(guide) {
+  const n = guide.lessons.length; const pages = guidePages(guide);
+  return [`${n} ${n === 1 ? 'lesson' : 'lessons'} in this course ${n === 1 ? 'has' : 'have'} a part for a grown-up and a child to do together. ${GUIDE_WORDS.sameForAll}`, `It prints on about ${pages === 1 ? 'one page' : `${pages} pages`}.`];
 }
 // A short equation in a standard's words held on one line, its spaces made no-break ones (pass ON, the screen read: grade 8's 8.5A broke
 // as "y" and "= kx"). Each side is taken with the plus, minus or times beside it, and an equation longer than 26 letters, more than a

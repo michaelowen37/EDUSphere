@@ -770,7 +770,7 @@ STORIES['how-much-how-sweet'] = {
   words: [
     'Ilse was serving supper while Dad stirred the beans. One portion of rice on each plate, please, said Dad.',
     'Ilse had no idea how much rice one portion was, so she guessed. A big scoop seemed right. After two plates the pot was empty, and two plates were still bare.',
-    'So she pushed the rice back and tried tiny scoops. Now each plate had one small white bump, no bigger than a mouse.',
+    'So she pushed the rice back and tried tiny scoops. Now each plate had one small white bump, no bigger than a thumb.',
     'Ilse looked around the kitchen for help. Her tennis ball sat by the back door, next to her racket. I know this one! said Ilse. A portion of rice is about as big as a tennis ball.',
     'Ilse held the ball beside each plate and shaped four round hills to match. She made her own hill a bit smaller. These sizes are for a grown-up, she said, and I may need less.',
     'Dad turned around and saw a tennis ball in her hand. Are we eating, or playing? he asked. Measuring, said Ilse. Your chicken is next, so I need the deck of cards.',
@@ -779,7 +779,7 @@ STORIES['how-much-how-sweet'] = {
   audio: [
     '[cheerful] Ilse was serving supper while Dad stirred the beans. [in a big, cheerful voice] One portion of rice on each plate, please, said Dad.',
     '[calmly] Ilse had no idea how much rice one portion was, so she guessed. A big scoop seemed right. [dismayed] After two plates the pot was empty, and two plates were still bare.',
-    '[calmly] So she pushed the rice back and tried tiny scoops. [amused] Now each plate had one small white bump, no bigger than a mouse.',
+    '[calmly] So she pushed the rice back and tried tiny scoops. [amused] Now each plate had one small white bump, no bigger than a thumb.',
     '[pause] [thoughtful] Ilse looked around the kitchen for help. Her tennis ball sat by the back door, next to her racket. [in a high, quick voice, excited] I know this one! said Ilse. A portion of rice is about as big as a tennis ball.',
     '[calmly] Ilse held the ball beside each plate and shaped four round hills to match. She made her own hill a bit smaller. [in a high, quick voice] These sizes are for a grown-up, she said, and I may need less.',
     '[surprised] Dad turned around and saw a tennis ball in her hand. [in a big, cheerful voice] Are we eating, or playing? he asked. [in a high, quick voice] Measuring, said Ilse. Your chicken is next, so I need the deck of cards.',
@@ -1015,7 +1015,7 @@ STORIES['ask-count-and-search'] = {
   alt: 'A boy and his grandma at a kitchen table with a tablet, a crayon drawing of a tall bird beside it',
   words: [
     'Javier was making a page about his favorite bird, the crane. He sat down at the tablet with his grandma to find a picture.',
-    'Javier typed the word crane, and pages came back. Every one showed a tall yellow machine that lifted steel for a building.',
+    'Javier typed the word crane, and pages came back. The ones on top all showed a tall yellow machine that lifted steel for a building.',
     'No, the bird! Javier told the tablet. He typed crane again, slowly this time, and he pressed the keys harder. Back came the very same machines.',
     'It knows what I want, he said, and it is being silly. Does it know? asked Grandma. What did you give it?',
     'Javier looked at the little box on the screen. One word sat in it, and that was all. It cannot see inside my head, he said. It only gets the words I type, and crane means two things!',
@@ -1024,7 +1024,7 @@ STORIES['ask-count-and-search'] = {
   ],
   audio: [
     '[cheerful] Javier was making a page about his favorite bird, the crane. He sat down at the tablet with his grandma to find a picture.',
-    '[calmly] Javier typed the word crane, and pages came back. [surprised] Every one showed a tall yellow machine that lifted steel for a building.',
+    '[calmly] Javier typed the word crane, and pages came back. [surprised] The ones on top all showed a tall yellow machine that lifted steel for a building.',
     '[in a loud, sure voice] No, the bird! Javier told the tablet. [calmly] He typed crane again, slowly this time, and he pressed the keys harder. [disappointed] Back came the very same machines.',
     '[in a loud, sure voice, grumpy] It knows what I want, he said, and it is being silly. [in a soft, dry voice] Does it know? asked Grandma. What did you give it?',
     '[pause] [thoughtful] Javier looked at the little box on the screen. One word sat in it, and that was all. [in a loud, sure voice, slowly] It cannot see inside my head, he said. It only gets the words I type, and crane means two things!',
@@ -14543,9 +14543,9 @@ STORIES['my-first-book'] = {
   about: 'a note in a slipper before anybody was awake, a drawing of the sun, and three little words under it',
   more: [{ serial: 'S5906', after: 2, alt: 'The girl looking at an empty sunny window sill, the note in her hand' }, { serial: 'S5907', after: 3, alt: 'The girl in the quiet hall with her note, the whole house asleep behind its closed doors' }, { serial: 'S5908', after: 4, alt: 'An old straw hat on a bench by the door, a muffin in a napkin inside it, the girl peeking in' }, { serial: 'S5909', after: 5, alt: 'The girl and her grandma at breakfast, the girl holding up the note beside half a muffin' }],
   title: 'The note in the slipper', art: 'S5905', cast: [],
-  alt: 'A girl in pajamas sitting up in bed at dawn and pulling a folded note out of her slipper',
+  alt: 'A girl in pajamas sitting up in bed in the early morning and pulling a folded note out of her slipper',
   words: [
-    'Dimitra woke up before the birds did. Something scratchy was in her slipper, and it was a note from Grandma.',
+    'Dimitra woke up before anybody else did. Something scratchy was in her slipper, and it was a note from Grandma.',
     'Grandma hid a surprise every Saturday, and she always left a note. Today the note had a big smiling sun on it, with three little words under the sun.',
     'Dimitra looked at the sun and ran to the sunny window. Nothing was on the sill, and nothing was on the sunny back step either.',
     'The whole house was asleep, so nobody could read the note for her. What do I want to find out? whispered Dimitra. Where it is! And the sun does not know.',
@@ -14554,7 +14554,7 @@ STORIES['my-first-book'] = {
     'The picture did not show where to look. You got it from the words.',
   ],
   audio: [
-    '[softly] Dimitra woke up before the birds did. [curious] Something scratchy was in her slipper, and it was a note from Grandma.',
+    '[softly] Dimitra woke up before anybody else did. [curious] Something scratchy was in her slipper, and it was a note from Grandma.',
     '[calmly] Grandma hid a surprise every Saturday, and she always left a note. Today the note had a big smiling sun on it, with three little words under the sun.',
     '[eager] Dimitra looked at the sun and ran to the sunny window. [disappointed] Nothing was on the sill, and nothing was on the sunny back step either.',
     '[quietly] The whole house was asleep, so nobody could read the note for her. [in a small, clear voice] What do I want to find out? whispered Dimitra. Where it is! And the sun does not know.',
@@ -16649,25 +16649,25 @@ STORIES['words-and-pictures-1'] = {
 // and reads to the end.
 STORIES['read-it-all-1'] = {
   about: 'one day at the beach, a true page about a ghost crab, and a last line that nobody had read',
-  more: [{ serial: 'S5926', after: 1, alt: 'The girl running off across the sand, her book dropped open on the towel' }, { serial: 'S5927', after: 2, alt: 'The girl and her grandma on the wet sand, the girl holding a feather, shells and one sandal at her feet' }, { serial: 'S5928', after: 4, alt: 'The girl on the towel with her finger on the last line of the page, her eyes wide' }, { serial: 'S5929', after: 5, alt: 'The girl and her grandma sitting on the sand at sunset with a little flashlight, a small pale crab by the girl\'s toes' }],
+  more: [{ serial: 'S5926', after: 1, alt: 'The girl running off across the sand, her book dropped open on the towel' }, { serial: 'S5927', after: 2, alt: 'The girl and her grandma on the sand after lunch, the girl holding a feather, shells at her feet' }, { serial: 'S5928', after: 4, alt: 'The girl on the towel with her finger on the last line of the page, her eyes wide' }, { serial: 'S5929', after: 5, alt: 'The girl and her grandma sitting on the sand at night with a flashlight, something small and pale by the girl\'s toes' }],
   title: 'The last line', art: 'S5925', cast: [],
   alt: 'A girl and her grandma on a beach towel, the girl looking out over the sand with a book in her lap',
   words: [
     'Keira and Grandma were at the beach for one whole day. Keira wanted to see a ghost crab more than anything in the world.',
-    'Her beach book had a true page about it. A ghost crab lives on the beach, read Keira. That was all she needed! She dropped the book and ran.',
-    'All morning she looked by the rocks. After lunch she looked along the wet sand, with Grandma beside her. She found shells, a feather and no crab at all.',
+    'Her beach book had a true page about it. A ghost crab lives on the beach, read Keira. That was all she needed! She dropped the book and ran, and Grandma hurried after her.',
+    'All morning they looked by the rocks, and after lunch they looked along the sand. Keira found shells, a feather and no crab at all.',
     'This book is wrong, said Keira, and she flopped down. Is it? asked Grandma. How did the page end?',
     'Keira did not know, so she put her finger on the last line she remembered and read on. The last line said that the crab came out at night to get its food. The answer was on the page all day, said Keira, and I stopped too soon!',
-    'At sunset they sat still on the cool sand, with Grandma\'s flashlight. Something small and quick ran past Keira\'s toes.',
+    'That night they sat still on the sand, with Grandma\'s flashlight. Something small and quick ran past Keira\'s toes.',
     'Read every page right to the end. Put your finger on the last line you remember, and start again from there.',
   ],
   audio: [
     '[cheerful] Keira and Grandma were at the beach for one whole day. Keira wanted to see a ghost crab more than anything in the world.',
-    '[calmly] Her beach book had a true page about it. [in a light, quick voice] A ghost crab lives on the beach, read Keira. [excited] That was all she needed! She dropped the book and ran.',
-    '[determined] All morning she looked by the rocks. After lunch she looked along the wet sand, with Grandma beside her. [disappointed] She found shells, a feather and no crab at all.',
+    '[calmly] Her beach book had a true page about it. [in a light, quick voice] A ghost crab lives on the beach, read Keira. [excited] That was all she needed! She dropped the book and ran, and Grandma hurried after her.',
+    '[determined] All morning they looked by the rocks, and after lunch they looked along the sand. [disappointed] Keira found shells, a feather and no crab at all.',
     '[in a light, quick voice, grumpy] This book is wrong, said Keira, and she flopped down. [in a soft, crinkly voice] Is it? asked Grandma. How did the page end?',
     '[pause] [calmly] Keira did not know, so she put her finger on the last line she remembered and read on. [surprised] The last line said that the crab came out at night to get its food. [in a light, quick voice] The answer was on the page all day, said Keira, and I stopped too soon!',
-    '[softly] At sunset they sat still on the cool sand, with Grandma\'s flashlight. [delighted] Something small and quick ran past Keira\'s toes.',
+    '[softly] That night they sat still on the sand, with Grandma\'s flashlight. [delighted] Something small and quick ran past Keira\'s toes.',
     '[slowly, warmly] Read every page right to the end. Put your finger on the last line you remember, and start again from there.',
   ],
 };

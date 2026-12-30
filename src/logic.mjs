@@ -81436,19 +81436,22 @@ const RULES4_NEXT = [
 // Who did it in the lines (pre-K 4): Bertie, who stopped, thought and reminded himself, or Faisal, who listened to a reminder and fixed
 // it, five rows each. The wrong child's reason says what that child did in the lines instead.
 // Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
+// The other child's part is kept to one that no other bank asks about (pass QZ's join): a row that told the plate put away kept every What comes next? out of
+// its round, since each of those starts from the plate, so its row asks about the chair, the first step of lining up in the lesson's line 9.
 const RULES4_WHO = [
   ['Faisal runs to the books, and Bertie walks to the books.', 'Who uses walking feet?', 'Bertie', 'Bertie. He walks to the books, with walking feet.', 'runs to the books, and we walk inside.', ['rules think', 'rules walk']],
   ['Bertie says walking feet to himself, and the teacher says it to Faisal.', 'Who reminds himself?', 'Bertie', 'Bertie. He says walking feet to himself.', 'listens to a reminder from his teacher.', ['rules think', 'rules walk', 'rules remind']],
   ['The teacher points to the rules picture for Faisal, and Bertie remembers the rule by himself.', 'Who needs no reminder?', 'Bertie', 'Bertie. He remembers the rule by himself, so he reminds himself.', 'gets a reminder, a point at the rules picture.', ['rules think', 'rules remind']],
   ['Bertie does his routine by himself, and the teacher helps Faisal with his.', 'Who does it with no help?', 'Bertie', 'Bertie. He does his routine by himself.', 'does his routine with help from his teacher.', ['rules routine']],
-  ['Faisal gives the ball back, and Bertie puts his plate away.', 'Who puts a plate away?', 'Bertie', 'Bertie. He puts his plate away, all by himself.', 'gives the ball back, and that is not a plate.', ['rules routine', 'rules plate', 'rules ball']],
+  ['Faisal stands in the line, and Bertie pushes in his chair.', 'Who pushes in a chair?', 'Bertie', 'Bertie. He pushes in his chair before he lines up.', 'stands in the line, with no chair to push in.', ['rules chair', 'rules routine']],
   ['Faisal grabs the ball, and Bertie asks for a turn.', 'Who needs gentle hands?', 'Faisal', 'Faisal. He grabs the ball, and gentle hands do not grab.', 'asks for a turn, with kind words.', ['rules ball', 'rules hands']],
-  ['The teacher says, Faisal, gentle hands, and Bertie walks to the books.', 'Who gets a reminder from the teacher?', 'Faisal', 'Faisal. His teacher says, Faisal, gentle hands.', 'walks to the books, with no reminder.', ['rules ball', 'rules hands', 'rules remind', 'rules walk']],
+  ['The teacher says, Faisal, gentle hands, and Bertie stands in the line.', 'Who gets a reminder from the teacher?', 'Faisal', 'Faisal. His teacher says, Faisal, gentle hands.', 'stands in the line, with no reminder.', ['rules ball', 'rules hands', 'rules remind']],
   ['Bertie puts a book back, and Faisal gives the ball back.', 'Who gives the ball back?', 'Faisal', 'Faisal. He gives the ball back, and he does not keep it.', 'puts a book back, not the ball.', ['rules ball']],
   ['Faisal says, may I have a turn, please? Bertie says, good job!', 'Who asks for a turn?', 'Faisal', 'Faisal. He asks for a turn, with kind words.', 'says good job, and does not ask for a turn.', ['rules ball', 'rules words']],
   ['Bertie remembers the rule by himself, and Faisal listens to his teacher.', 'Who listens to a reminder?', 'Faisal', 'Faisal. He listens to a reminder, and he fixes it.', 'remembers the rule by himself.', ['rules remind']]];
 // Yes or no about why the rules help, stopping to think, a reminder and practice (pre-K 4), a Yes row and a No row for each key, so no
-// key leans a round toward one answer, and do asked on Yes and No rows alike, so no one word tells the answer (part 58's bound); the row that names Bertie has its setup first, as pass OA's rows that name a child do. The
+// key leans a round toward one answer, and do asked on Yes and No rows alike, so no one word tells the answer (part 58's bound); the two rows on stopping to
+// think hold the same two keys, so a round that has walked leaves out both and leans neither way (pass QZ's join); the row that names Bertie has its setup first, as pass OA's rows that name a child do. The
 // routine's order is the routine bank's alone, so no round asks it twice.
 const RULES4_YESNO = [
   ['Do walking feet keep everyone safe inside?', 'Yes', 'Yes. Running inside is not safe, so walking feet keep everyone safe.', 'would mean walking feet do not keep everyone safe, but they do.', ['rules walk']],
@@ -81463,7 +81466,7 @@ const RULES4_YESNO = [
   ['Is grabbing gentle?', 'No', 'No. Gentle hands keep friends safe, with no pushing, grabbing or hitting.', 'would mean grabbing is gentle, but it is not gentle.', ['rules hands']],
   ['With practice, do you need fewer reminders?', 'Yes', 'Yes. The more you practice the rules, the more you remember them by yourself.', 'would mean practice does not help, but you need fewer reminders.', ['rules practice']],
   ['With practice, do you need more reminders?', 'No', 'No. With practice, you remember the rules by yourself, so you need fewer reminders.', 'would mean you need more reminders with practice, but you need fewer.', ['rules practice']],
-  ['Before we do something, do we stop and think?', 'Yes', 'Yes. Stop and think, what is the rule here? Then do it the rule\'s way.', 'would mean we do not stop and think, but we do.', ['rules think']],
+  ['Before we do something, do we stop and think?', 'Yes', 'Yes. Stop and think, what is the rule here? Then do it the rule\'s way.', 'would mean we do not stop and think, but we do.', ['rules think', 'rules walk']],
   ['Did Bertie run to the books?', 'No', 'No. Bertie stopped and thought, and he walked to the books.', 'would mean Bertie did run, but he stopped and walked to the books.', ['rules think', 'rules walk'], 'Bertie wanted to run to the books.']];
 // The three-choice maker the rule banks share: the setup, the question, the three rules shuffled, the answer, its explanation, and for
 // each other rule its name and what that rule is for, said beside what the moment is about.

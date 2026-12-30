@@ -15898,6 +15898,191 @@ function WonderButton({ onClick, children }) {
   );
 }
 
+// ---- The picture trial (pass QY, engineer QYA; EARMARKS L62) ----
+// In plain terms: Mikey asked that the pictures drawn in code be updated, and that about five be made both ways first, so he can judge drawing
+// against painting before anything a child sees is changed. These are the five drawn again (the plant is two, dry and watered), beside the old
+// ones and under names of their own. Nothing in the app shows them: no lesson, no question and no screen names them, and tests/pictures.test.mjs
+// fails if one does. The trial page, which is not part of the app, draws them from here. When he has answered, each picture he chooses to have
+// redrawn takes its old drawing's place in its own kind, and this block goes.
+// All the lines are the app's dark ink or a deeper shade of the thing they edge. The whale and the bird stand on answer tiles too, so on a dark
+// tile (dark) they take a pale edge, as the app's other animals do; on the lesson's paper they look the same in both themes.
+const TRIAL_INK = OH1_INK;
+// Every line of the trial's drawings: round ends and corners, in ink unless a color is given.
+const trialLine = (w, c = TRIAL_INK) => ({ stroke: c, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round' });
+// Two colors that run from top to bottom, for a sky, a pot or a body lit from above. id is the drawing's own, so two on a page never share one.
+const trialFade = (id, a, b, side = false) => <linearGradient id={id} x1="0" y1="0" x2={side ? 1 : 0} y2={side ? 0 : 1}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>;
+// An arm or a leg: one thick line with an ink edge around it.
+const trialLimb = (d, c, w, line = 2.4) => <g><path d={d} fill="none" {...trialLine(w + 2 * line)} /><path d={d} fill="none" {...trialLine(w, c)} /></g>;
+// A face seen a little from the side: x and y are the middle of the face, s its size, turn how far it looks to the right (or left, below 0).
+const trialFace = (x, y, s, turn, brow, cheek) => <g transform={`translate(${x} ${y}) scale(${s})`}>
+  {[-9.5, 9.5].map((e) => <g key={e}><ellipse cx={e + turn} cy="0" rx="2.9" ry="3.7" fill={TRIAL_INK} /><circle cx={e + turn + 1} cy="-1.4" r="1.15" fill="#FFFFFF" /><path d={`M${e + turn - 4} -8 q4 -2.6 8 0`} fill="none" {...trialLine(1.7, brow)} /><ellipse cx={e * 1.42 + turn} cy="7.4" rx="4" ry="2.7" fill={cheek} opacity="0.55" /></g>)}
+  <path d={`M${turn * 1.5 - 1} 2.4 q2.6 1.8 0.4 3.6`} fill="none" {...trialLine(1.4, brow)} /><path d={`M${turn - 6.5} 8.6 Q${turn} 17.5 ${turn + 6.5} 8.6 Q${turn} 11 ${turn - 6.5} 8.6 Z`} fill="#FFFFFF" {...trialLine(1.6)} /></g>;
+// A braid that hangs from a head: seven soft knots, one under another, smaller toward the end, then a band and the hair's tip.
+const trialBraid = (x, y, sway, c, dark) => { const at = (i) => [x + sway * Math.sin(i / 2.2), y + i * 9.6]; const last = at(6.6);
+  return <g><path d={`M${last[0] - 4.6} ${last[1] + 3} Q${last[0]} ${last[1] + 18} ${last[0] + 5} ${last[1] + 3} Z`} fill={c} {...trialLine(2)} />{[6, 5, 4, 3, 2, 1, 0].map((i) => { const [a, b] = at(i); const s = 1 - i * 0.045; return <g key={i} transform={`translate(${a} ${b}) scale(${s})`}><path d="M-9.4 -4 Q-9.6 -8 0 -7.6 Q9.6 -8 9.4 -4 Q8.6 5 0 8.4 Q-8.6 5 -9.4 -4 Z" fill={c} {...trialLine(2.2)} /><path d="M-0.4 -4.6 Q0.4 1.6 -5.4 1.8" fill="none" {...trialLine(1.5, dark)} /></g>; })}<ellipse cx={last[0]} cy={last[1] + 2.4} rx="5.4" ry="3.6" fill="#F2B544" {...trialLine(2)} /></g>; };
+// An open hand, seen from its back: four fingers side by side, pointing right, and a thumb above them.
+const trialHand = (x, y, s, turn, c) => <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${s})`}><path d="M-2 -5 Q2 -12 6.5 -10.5 Q8.5 -9 5.5 -4 Z" fill={c} {...trialLine(1.9)} /><path d="M-7 -5.6 H12 Q14.8 -5.2 14.6 -3 Q17 -2.2 16.6 0 Q17.2 2 15 3 Q14.8 5.8 11.5 5.8 H-7 Z" fill={c} {...trialLine(1.9)} /><path d="M7 -2.9 H14 M7 0.1 H15.6 M7 3 H14.6" fill="none" {...trialLine(1.1)} /></g>;
+// Trial 1, the swing: a girl with two brown braids and a green shirt, both hands on the back edge of the seat, pushes a boy in a red shirt, who
+// holds a chain in each hand, while a grown-up watches from a bench. The two children are the ones Making friends' painting (P413) describes.
+function TrialSwing({ uid }) {
+  const id = (n) => `${uid}${n}`; const u = (n) => `url(#${uid}${n})`; const light = '#F7CFAF'; const brown = '#9A623C'; const w = 2.4;
+  const pole = (d, c = '#C6CED6') => <g><path d={d} fill="none" {...trialLine(11.4)} /><path d={d} fill="none" {...trialLine(7, c)} /><path d={d} transform="translate(-1.6 0)" fill="none" {...trialLine(1.8, '#EEF2F5')} /></g>;
+  return <g>
+    <defs>{trialFade(id('sky'), '#BFE4F7', '#EEF8FC')}{trialFade(id('grass'), '#A9D67F', '#83BC5E')}{trialFade(id('hill'), '#C6E5A9', '#A9D48A')}{trialFade(id('red'), '#E5574A', '#C93F36')}{trialFade(id('green'), '#5DB075', '#3F8D59')}{trialFade(id('jeans'), '#5C7FB4', '#42618F')}</defs>
+    <rect width="400" height="300" fill={u('sky')} />
+    <circle cx="316" cy="72" r="20" fill="#FFE08A" /><circle cx="316" cy="72" r="30" fill="#FFE08A" opacity="0.3" />
+    {[[118, 60, 0.9], [22, 84, 0.7], [384, 96, 0.62]].map(([x, y, s]) => <path key={x} transform={`translate(${x} ${y}) scale(${s})`} d="M-26 10 C-38 10 -36 -6 -20 -5 C-18 -20 4 -20 8 -10 C18 -16 28 -8 25 -2 C38 -2 36 10 26 10 Z" fill="#FFFFFF" opacity="0.92" />)}
+    <path d="M0 196 Q60 152 140 184 Q220 150 300 180 Q360 162 400 182 V240 H0 Z" fill={u('hill')} />
+    {[[26, 180, 1], [66, 188, 0.7], [388, 172, 0.95]].map(([x, y, s]) => <g key={x} transform={`translate(${x} ${y}) scale(${s})`}><rect x="-5" y="0" width="10" height="34" rx="3" fill="#A47B55" /><path d="M0 -48 C24 -48 32 -26 24 -12 C22 6 -22 6 -24 -12 C-32 -26 -24 -48 0 -48 Z" fill="#7FBF72" /><path d="M-24 -12 C-22 6 22 6 24 -12 C16 -2 -12 -2 -24 -12 Z" fill="#67A95E" /></g>)}
+    <path d="M0 214 Q200 200 400 212 V300 H0 Z" fill={u('grass')} />
+    <path d="M22 236 l3 -7 l3 7 M150 226 l3 -7 l3 7 M372 262 l3 -7 l3 7 M34 288 l3 -7 l3 7 M300 288 l3 -7 l3 7" fill="none" {...trialLine(2, '#64A048')} />
+    {/* The grown-up on the bench, a few steps behind, watching them. */}
+    <g transform="translate(322 218) scale(0.6)">
+      <ellipse cx="0" cy="22" rx="58" ry="7" fill="#4F8A3E" opacity="0.35" />
+      <path d="M-46 -8 V20 M46 -8 V20" fill="none" {...trialLine(8)} />
+      <rect x="-54" y="-46" width="108" height="11" rx="4" fill="#C08A54" {...trialLine(2.8)} /><rect x="-54" y="-31" width="108" height="11" rx="4" fill="#C08A54" {...trialLine(2.8)} />
+      <rect x="-54" y="-10" width="108" height="10" rx="4" fill="#D39C64" {...trialLine(2.8)} />
+      <g transform="translate(-18 0)"><path d="M-15 -52 Q0 -62 15 -52 L19 -8 H-19 Z" fill="#A4ACB4" {...trialLine(3)} />
+      {trialLimb('M-9 -8 L-13 -3 L-13 20', '#4A5666', 11, 3)}{trialLimb('M9 -8 L11 -3 L11 20', '#4A5666', 11, 3)}
+      <path d="M-25 26 q0 -9 11 -9 h5 v9 Z M1 26 q0 -9 11 -9 h5 v9 Z" fill="#5B3B26" {...trialLine(2.6)} />
+      {trialLimb('M-15 -44 Q-25 -28 -11 -16', '#B4BCC4', 9, 3)}{trialLimb('M15 -44 Q25 -28 9 -16', '#B4BCC4', 9, 3)}<circle cx="-7" cy="-14" r="6" fill={brown} {...trialLine(2.6)} /><circle cx="6" cy="-14" r="6" fill={brown} {...trialLine(2.6)} />
+      <rect x="-5.5" y="-63" width="11" height="13" fill={brown} {...trialLine(2.6)} /><circle cx="0" cy="-79" r="21" fill={brown} {...trialLine(3)} />
+      <path d="M-21.5 -80 Q-24 -103 0 -103 Q24 -103 21.5 -80 Q15 -92 0 -92 Q-15 -92 -21.5 -80 Z" fill="#241A16" {...trialLine(2.6)} />
+      {trialFace(0, -78, 0.82, -3.4, '#241A16', '#C9704E')}</g>
+    </g>
+    {/* The frame: a bar, and two legs at each end. */}
+    <ellipse cx="205" cy="272" rx="150" ry="13" fill="#4F8A3E" opacity="0.28" />
+    {pole('M60 40 L36 246', '#A9B3BD')}{pole('M352 32 L334 236', '#A9B3BD')}{pole('M60 40 L82 280')}{pole('M352 32 L378 268')}
+    {pole('M54 40 L358 31')}
+    {/* The far chain, then the boy on the seat, then the near chain. */}
+    {[[204, 36], [282, 33.6]].map(([x, y]) => <circle key={x} cx={x} cy={y + 5} r="4.6" fill="#8D98A3" {...trialLine(2)} />)}
+    <path d="M282 40 L268 206" fill="none" {...trialLine(3.4)} /><path d="M282 40 L268 206" fill="none" strokeDasharray="4 4" {...trialLine(1.5, '#C6CED6')} />
+    <path d="M176 209 L262 201 L276 209 L190 218 Z" fill="#F2B544" {...trialLine(w)} /><path d="M190 218 L276 209 V215 L190 224 Z" fill="#CC8B22" {...trialLine(w)} />
+    <g>
+      {trialLimb('M222 206 Q232 212 226 232 L219 248', '#42618F', 17)}{trialLimb('M246 205 Q264 208 262 226 L258 243', '#5C7FB4', 17)}
+      <path d="M205 260 q-1 -14 14 -14 q10 0 11 8 l3 6 q0 4 -5 4 h-18 q-5 0 -5 -4 Z" fill="#FFFFFF" {...trialLine(w)} /><path d="M246 254 q-1 -14 14 -14 q10 0 11 8 l3 6 q0 4 -5 4 h-18 q-5 0 -5 -4 Z" fill="#FFFFFF" {...trialLine(w)} />
+      <g transform="rotate(4 236 208)"><path d="M215 156 Q236 146 257 154 Q264 180 262 208 Q238 218 212 211 Q210 182 215 156 Z" fill={u('red')} {...trialLine(w)} /><path d="M213 190 Q236 200 262.5 192 L262 208 Q238 218 212 211 Z" fill="#A82F2A" opacity="0.35" />
+      <path d="M227 150 q9 9 19 -1 l-1 -8 h-17 Z" fill="#7E4D2D" {...trialLine(w)} />
+      {trialLimb('M254 163 Q265 178 267.5 158', '#E5574A', 11)}{trialLimb('M268 158 L269.5 151', brown, 9)}
+      <ellipse cx="212" cy="117" rx="5.5" ry="7" fill={brown} {...trialLine(w)} />
+      <path d="M210 110 Q209 80 239 80 Q269 81 269 111 Q268 146 240 146 Q212 146 210 110 Z" fill={brown} {...trialLine(w)} />
+      <path d="M208 113 Q200 72 238 69 Q273 70 269.5 109 Q265 95 250 94 Q232 99 220 95 Q213 101 213 112 Z" fill="#241A16" {...trialLine(w)} /><path d="M222 82 Q232 75 246 77" fill="none" {...trialLine(3, '#54433A')} />
+      {trialFace(240, 117, 1.12, 3, '#241A16', '#D0714E')}</g>
+    </g>
+    {trialLimb('M217 163 Q202 176 196 154', '#D94A3F', 11)}
+    <path d="M204 40 L184 211" fill="none" {...trialLine(3.4)} /><path d="M204 40 L184 211" fill="none" strokeDasharray="4 4" {...trialLine(1.5, '#C6CED6')} />
+    {[[190.5, 152], [274, 147]].map(([x, y]) => <g key={x}><rect x={x - 7} y={y - 7} width="14" height="15" rx="6.5" fill={brown} {...trialLine(w)} /><path d={`M${x - 6} ${y - 1.5} h7 M${x - 6} ${y + 3} h7`} {...trialLine(1.3)} /></g>)}
+    {/* The girl, both hands flat on the back edge of the seat, leaning into her push. */}
+    <g>
+      {trialBraid(108, 114, -17, '#7A4A2A', '#4F2D18')}
+      {trialLimb('M118 210 Q112 236 97 258', '#42618F', 18)}{trialLimb('M134 210 Q146 234 143 262', '#5C7FB4', 18)}
+      <path d="M85 270 q-3 -14 11 -14 q10 1 12 8 l7 4 q3 5 -3 6 h-22 q-4 0 -5 -4 Z" fill="#8E5BB5" {...trialLine(w)} /><path d="M131 276 q-2 -15 12 -15 q10 0 11 8 l8 4 q3 6 -3 6 h-23 q-5 0 -5 -3 Z" fill="#8E5BB5" {...trialLine(w)} />
+      {trialLimb('M146 166 Q168 180 184 194', '#3F8D59', 12)}{trialLimb('M174 189 L189 201', light, 9)}
+      <g transform="rotate(6 126 212)"><path d="M115 158 Q132 149 149 156 Q152 184 146 214 Q126 222 106 213 Q104 184 115 158 Z" fill={u('green')} {...trialLine(w)} /><path d="M105 194 Q126 206 149 196 L146 214 Q126 222 106 213 Z" fill="#2F6E45" opacity="0.35" />
+      <path d="M125 152 q9 9 18 0 l-1 -9 h-16 Z" fill="#E0AE89" {...trialLine(w)} />
+      <path d="M109 111 Q109 81 139 81 Q168 82 168 112 Q167 147 139 147 Q111 146 109 111 Z" fill={light} {...trialLine(w)} />
+      <path d="M106 124 Q94 70 138 68 Q172 70 169 106 Q158 101 153 89 Q140 104 118 104 Q112 112 113 124 Z" fill="#7A4A2A" {...trialLine(w)} /><path d="M138 69 Q148 76 153 89" fill="none" {...trialLine(1.8, '#4F2D18')} /><path d="M114 88 Q122 77 134 77" fill="none" {...trialLine(3, '#A5714A')} />
+      {trialFace(140, 118, 1.12, 4, '#6B3F22', '#F08C78')}
+        {trialBraid(112, 126, -4, '#7A4A2A', '#4F2D18')}</g>
+      {trialLimb('M130 170 Q148 194 166 203', '#5DB075', 13)}{trialLimb('M158 199 L174 206', light, 9.5)}
+      {trialHand(188, 198, 0.86, 10, light)}{trialHand(179, 206, 0.95, 8, light)}
+    </g>
+  </g>;
+}
+
+// Trial 2, the whale: one outline from its head to its tail, whose two fins lie flat and spread to both sides, a pale belly, one flipper.
+function TrialWhale({ uid, dark = false }) {
+  const edge = dark ? '#CFE6F2' : '#2A5468'; const body = 'M4.5 55 C4 38 17 27 37 27.5 C57 28 66 40 76 41.5 C81 42 83.5 37 84 31.5 C77.5 32.5 69 29 65.5 19 C74 15.5 83 18.5 87 24.5 C89 17.5 95 13 99 14 C100 23 96.5 30.5 90.5 33 C92 47 87 59 75 66 C62 74 42 79 26 75 C11 71 5 64 4.5 55 Z';
+  return <g transform="translate(3 2) scale(0.94)">
+    <defs>{trialFade(`${uid}w`, '#6FA9C1', '#4A8098')}<clipPath id={`${uid}wc`}><path d={body} /></clipPath></defs>
+    <path d={body} fill={`url(#${uid}w)`} />
+    <g clipPath={`url(#${uid}wc)`}><path d="M2 59 C16 66 38 66 58 60 C70 57 82 54 94 42 L96 84 H2 Z" fill="#E4F0F4" /><path d="M10 66 Q28 73 50 68 M18 72 Q34 77 54 71" fill="none" {...trialLine(1.3, '#9DBFCC')} /><path d="M16 35 Q28 29 42 31" fill="none" {...trialLine(3, '#A8CFDF')} opacity="0.8" /><path d="M71 21.5 Q80 23 86 31 M95 18 Q92 25 88.5 31" fill="none" {...trialLine(1.5, '#33647A')} opacity="0.7" /></g>
+    <path d={body} fill="none" {...trialLine(2.6, edge)} />
+    <path d="M4.8 58.5 Q14 63 23 58.5" fill="none" {...trialLine(2, '#1F4557')} />
+    <path d="M37 60 Q50 61 55 74 Q57 81 51 81.5 Q39 78 34.5 66 Q33.5 60 37 60 Z" fill="#4A8098" {...trialLine(2.4, edge)} />
+    <circle cx="25" cy="50" r="3.1" fill="#16232A" /><circle cx="24" cy="48.9" r="1.1" fill="#FFFFFF" />
+  </g>;
+}
+// Trial 5, the bird: a small gray-blue songbird with a folded wing, a tail, two legs, a beak and a round eye, still a bird at 48 pixels.
+function TrialBird({ uid, dark = false }) {
+  const edge = dark ? '#DCE8F0' : '#2F4658'; const leg = dark ? '#E9B872' : '#8A5A1E';
+  const body = 'M8 60 L30 50 C37 38 48 34 52.5 26 C55 17 62 12 71 13 C81 14 87 22 86 32 C85.5 39 83 43 82 50 C80 66 67 76 50 75 C39 74.5 31 70 26 64 L13 72 Z';
+  return <g>
+    <defs>{trialFade(`${uid}b`, '#8FB2CB', '#6A91AE')}<clipPath id={`${uid}bc`}><path d={body} /></clipPath></defs>
+    <path d="M50 73 L47 90 M47 90 L38 92 M47 90 L54 92.5 M63 72 L63 90 M63 90 L55 92 M63 90 L71 92.5" fill="none" {...trialLine(3.4, leg)} />
+    <path d={body} fill={`url(#${uid}b)`} />
+    <g clipPath={`url(#${uid}bc)`}><path d="M90 40 C82 42 74 44 70 50 C66 62 52 68 34 70 L40 82 H92 Z" fill="#F3E6D2" /><path d="M8 66 L30 56" fill="none" {...trialLine(2, '#4F7590')} /></g>
+    <path d={body} fill="none" {...trialLine(3, edge)} />
+    <path d="M62 40 C64 54 56 64 40 64 C32 64 25 66 17 63 C26 58 32 50 38 43 C45 36 57 34 62 40 Z" fill="#4F7590" {...trialLine(2.6, edge)} />
+    <path d="M55 46 Q50 54 38 56 M58 53 Q51 60 40 61" fill="none" {...trialLine(1.9, '#A9C6DA')} />
+    <path d="M85 24 L97 30 L85 35 Z" fill="#F5B93A" {...trialLine(2.4, dark ? '#FFE3A3' : '#8A5A10')} />
+    <circle cx="74" cy="26" r="3.9" fill="#17222A" /><circle cx="75.3" cy="24.6" r="1.4" fill="#FFFFFF" />
+  </g>;
+}
+// Trial 4, the plant: the same pot, table and light in both, seen a little from above so the soil shows; only the plant and the soil change.
+function TrialPlant({ uid, dry = false }) {
+  const u = (n) => `url(#${uid}${n})`; const stem = dry ? 'M100 118 C97 92 98 70 113 62 C128 55 141 64 143 82' : 'M100 118 C98 92 102 68 100 44';
+  const leaf = (k, x, y, turn, s, back) => <g key={k} transform={`translate(${x} ${y}) rotate(${turn}) scale(${s})`}><path d="M0 0 C8 -16 32 -18 50 0 C32 16 8 14 0 0 Z" fill={dry ? (back ? '#97903E' : '#AEA64E') : back ? '#3E9A55' : '#58B868'} {...trialLine(2.4 / s)} /><path d="M2 1 C10 13 32 15 48 0.5 C30 3 14 3 2 1 Z" fill={dry ? '#8C8438' : '#3B8F50'} opacity="0.75" /><path d="M4 0 Q24 -2 42 0" fill="none" {...trialLine(1.7, dry ? '#6E682C' : '#2B7440')} /></g>;
+  const crack = 'M72 121 L82 118 L86 123 L94 120 M82 118 L84 113 M108 123 L116 119 L126 122 M116 119 L118 114 M94 113 L101 116 L108 113 M126 122 L130 117';
+  return <g>
+    <defs>{trialFade(`${uid}wall`, '#FBF1DF', '#F4E4C9')}{trialFade(`${uid}pot`, '#E07A48', '#BC5528', true)}{trialFade(`${uid}rim`, '#EA8A58', '#C86132', true)}{trialFade(`${uid}top`, '#E3BE86', '#CFA264')}</defs>
+    <rect width="200" height="200" fill={u('wall')} /><rect y="156" width="200" height="44" fill={u('top')} /><path d="M0 156 H200" fill="none" {...trialLine(2)} /><path d="M12 172 H64 M140 178 H190 M20 190 H92" fill="none" {...trialLine(1.6, '#B98B50')} opacity="0.6" />
+    <ellipse cx="108" cy="186" rx="50" ry="8" fill="#8A6231" opacity="0.4" />
+    <path d="M62 126 H138 L128 182 Q100 192 72 182 Z" fill={u('pot')} {...trialLine(2.6)} /><path d="M76 140 L82 180" fill="none" {...trialLine(5, '#F5AE86')} opacity="0.7" />
+    <path d="M55 116 V130 Q100 150 145 130 V116 Z" fill={u('rim')} {...trialLine(2.6)} />
+    <ellipse cx="100" cy="116" rx="45" ry="14" fill="#C86132" {...trialLine(2.6)} /><ellipse cx="100" cy="118" rx="38" ry="10" fill={dry ? '#D8B78A' : '#4A2C1A'} {...trialLine(2)} />
+    {dry ? <path d={crack} fill="none" {...trialLine(1.8, '#8A6238')} /> : <g><path d="M70 118 Q76 111 92 110" fill="none" {...trialLine(3, '#A98468')} /><path d="M112 125 Q124 123 130 119" fill="none" {...trialLine(2.4, '#8D6A50')} /><circle cx="80" cy="121.5" r="1.8" fill="#C9E6F5" /><circle cx="118" cy="113.5" r="1.8" fill="#C9E6F5" /></g>}
+    {dry ? leaf('a', 104, 68, 134, 0.84, true) : leaf('a', 100, 62, 208, 0.9, true)}{dry ? leaf('b', 141, 74, 104, 0.84, true) : leaf('b', 101, 58, -30, 0.9, true)}
+    <path d={stem} fill="none" {...trialLine(10)} /><path d={stem} fill="none" {...trialLine(5.4, dry ? '#99913F' : '#3F9455')} />
+    {dry ? [leaf('c', 98, 88, 118, 0.86), leaf('d', 101, 92, 56, 0.72), leaf('e', 121, 60, 84, 0.86), leaf('f', 143, 78, 62, 0.86)] : [leaf('c', 99, 96, 198, 1.04), leaf('d', 100, 92, -18, 1.04), leaf('e', 101, 48, -118, 0.74), leaf('f', 100, 48, -62, 0.74)]}
+  </g>;
+}
+
+// Trial 3, the ducks: a pond with a bank, the ducks that are in it, and the ones that come over the grass, with the arrow between them. How
+// many there are of each comes from the lesson's own token (om3Parse), as in the drawing it stands beside, so the picture cannot miscount.
+const trialDuck = (key, x, y, s, swims) => <g key={key} data-trial-duck={swims ? 'in' : 'comes'} transform={`translate(${x} ${y}) scale(${swims ? -s : s} ${s})`}>
+  {swims ? null : <g><path d="M2 18 L-3 36 M22 17 L27 33" fill="none" {...trialLine(7.4)} /><path d="M2 18 L-3 36 M22 17 L27 33" fill="none" {...trialLine(3.8, '#F0862A')} /><path d="M1 36 L-16 40 Q-16 43 -13 43 L3 42 Z M30 33 L15 39 Q14.5 42 18 42 L32 39 Z" fill="#F0862A" {...trialLine(1.9)} /></g>}
+  <path d="M-24 -30 C-26 -47 -2 -48 -2 -29 C-2 -21 -6 -13 6 -12.5 C18 -12 28 -13 36 -16 C42 -18 47 -24 51 -23 C54 -8 50 20 16 22 C-14 23 -26 12 -23 -4 C-22 -13 -24 -20 -24 -30 Z" fill="#FFFFFF" {...trialLine(2.5)} />
+  <path d="M-21 3 C-10 16 24 17 48 -4 C44 14 32 21 16 21 C-8 22 -20 14 -21 3 Z" fill="#CBD8E0" opacity="0.8" />
+  <path d="M2 -5 C14 -11 30 -8 39 -8 C38 4 28 13 14 11 C5 9 0 3 2 -5 Z" fill="#EDF2F5" {...trialLine(2)} /><path d="M12 1 Q22 4 33 -3 M15 6 Q22 7.5 28 4" fill="none" {...trialLine(1.5, '#8FA3AF')} />
+  <path d="M-22 -34 C-30 -35 -39 -32 -40 -28.5 C-38 -25 -30 -24 -22 -25.5 Z" fill="#F5982F" {...trialLine(2)} /><path d="M-39 -28.8 Q-31 -29.5 -25 -29.3" fill="none" {...trialLine(1.3)} />
+  <circle cx="-15" cy="-34" r="2.9" fill={TRIAL_INK} /><circle cx="-16" cy="-35" r="1" fill="#FFFFFF" /></g>;
+function TrialDucks({ uid, show = 'duck2.in1' }) {
+  const n = om3Parse(show); const u = (k) => `url(#${uid}${k})`; const pond = 'M22 96 C18 56 74 42 134 42 C196 41 248 58 246 96 C244 142 190 156 130 155 C68 155 26 140 22 96 Z';
+  const reeds = (x, y) => <g key={x}>{[[-7, -30, -3], [0, -40, 1], [7, -27, 4]].map(([a, h, b]) => <g key={a}><path d={`M${x + a * 0.4} ${y} Q${x + a * 0.6} ${y + h / 2} ${x + a + b * 0.3} ${y + h}`} fill="none" {...trialLine(2.4, '#4E8F3C')} /><rect x={x + a + b * 0.3 - 2.6} y={y + h - 9} width="5.2" height="13" rx="2.6" fill="#8A5A2E" {...trialLine(1.3)} /></g>)}<path d={`M${x - 4} ${y} Q${x - 16} ${y - 12} ${x - 18} ${y - 22} M${x + 4} ${y} Q${x + 13} ${y - 10} ${x + 18} ${y - 17}`} fill="none" {...trialLine(2.4, '#4E8F3C')} /></g>;
+  return <g>
+    <defs>{trialFade(`${uid}g`, '#B4DD8A', '#8CC466')}{trialFade(`${uid}p`, '#A6DCF3', '#5DB3DE')}<clipPath id={`${uid}pc`}><path d={pond} /></clipPath></defs>
+    <rect width="400" height="176" fill={u('g')} />
+    <path d="M286 30 l3 -7 l3 7 M340 22 l3 -7 l3 7 M268 158 l3 -7 l3 7 M384 118 l3 -7 l3 7 M12 164 l3 -7 l3 7 M20 32 l3 -7 l3 7" fill="none" {...trialLine(2, '#5E9C42')} />
+    {[[306, 162], [262, 26], [378, 34]].map(([x, y]) => <g key={x}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cx={x} cy={y - 4} r="2.6" transform={`rotate(${a} ${x} ${y})`} fill="#FFFFFF" />)}<circle cx={x} cy={y} r="2.3" fill="#F5C542" /></g>)}
+    <path d={pond} transform="translate(134 98) scale(1.075 1.11) translate(-134 -98)" fill="#D9BF8B" {...trialLine(2.4, '#6B5326')} /><path d={pond} fill={u('p')} {...trialLine(2.2, '#1F6C93')} />
+    <g clipPath={`url(#${uid}pc)`} fill="none"><path d="M44 72 q9 -5 18 0 t18 0 M196 74 q9 -5 18 0 M104 58 q9 -4 18 0 t18 0 M60 138 q9 -5 18 0 t18 0 M168 142 q9 -5 18 0" {...trialLine(2.6, '#FFFFFF')} opacity="0.75" /></g>
+    {reeds(36, 62)}
+    {Array.from({ length: n.there }, (_, i) => { const x = 92 + i * 92; const wave = `M${x - 46} 104 q12 -6 24 0 t24 0 t24 0 t20 0`; return <g key={i}><clipPath id={`${uid}d${i}`}><path d={`${wave} H${x + 70} V20 H${x - 70} V104 Z`} /></clipPath><g clipPath={`url(#${uid}d${i})`}>{trialDuck(`p${i}`, x, 92, 0.9, true)}</g><path d={wave} fill="none" {...trialLine(2.6, '#FFFFFF')} /><path d={`M${x - 26} 117 q12 -5 24 0 t24 0`} fill="none" {...trialLine(2.2, '#FFFFFF')} opacity="0.8" /></g>; })}
+    <g data-trial-arrow="in"><path d="M300 96 H275" fill="none" {...trialLine(5.6)} /><path d="M284 84 L270 96 L284 108" fill="none" {...trialLine(5.6)} /></g>
+    {Array.from({ length: n.k }, (_, i) => <g key={i}><ellipse cx={346 + i * 80} cy="132" rx="34" ry="5.5" fill="#4F8A3E" opacity="0.4" />{trialDuck(`m${i}`, 341 + i * 80, 92, 0.9, false)}</g>)}
+  </g>;
+}
+// The six by name: how wide and tall each is, whether it is a scene with a frame, the drawing, and what it says to a screen reader.
+const TRIAL_DRAWINGS = {
+  swing: { w: 400, h: 300, framed: true, art: (p) => <TrialSwing {...p} />, says: 'a girl pushing a boy on a swing, and a grown-up watching from a bench' },
+  whale: { w: 100, h: 100, art: (p) => <TrialWhale {...p} />, says: 'whale' },
+  ducks: { w: 400, h: 176, framed: true, art: (p) => <TrialDucks {...p} show="duck2.in1" />, says: om3Said('sum:duck2.in1') },
+  'plant.wet': { w: 200, h: 200, framed: true, art: (p) => <TrialPlant {...p} />, says: 'the plant, standing up tall in wet soil' },
+  'plant.dry': { w: 200, h: 200, framed: true, art: (p) => <TrialPlant {...p} dry />, says: 'the dry plant, drooping' },
+  bird: { w: 100, h: 100, art: (p) => <TrialBird {...p} />, says: 'bird' },
+};
+// One of them, size pixels wide. A scene is cut to a frame with round corners, as the lessons' other scenes are.
+function TrialDrawing({ name, size = 110, tile = false }) {
+  const uid = `trial${useId().replace(/[^a-zA-Z0-9]/g, '')}`; const d = TRIAL_DRAWINGS[name]; if (!d) return null;
+  const dark = tile && C.mode === 'dark'; const fw = (2.2 * d.w) / Math.max(1, size); const r = (9 * d.w) / Math.max(1, size);
+  const kids = d.art({ uid, dark });
+  return <svg viewBox={`0 0 ${d.w} ${d.h}`} width={size} height={Math.round((size * d.h) / d.w)} role="img" aria-label={d.says} data-trial={name} style={{ display: 'block', margin: '0 auto', maxWidth: '100%', height: 'auto' }}>
+    {d.framed ? <g><clipPath id={`${uid}f`}><rect x={fw / 2} y={fw / 2} width={d.w - fw} height={d.h - fw} rx={r} /></clipPath><g clipPath={`url(#${uid}f)`}>{kids}</g><rect x={fw / 2} y={fw / 2} width={d.w - fw} height={d.h - fw} rx={r} fill="none" stroke={TRIAL_INK} strokeWidth={fw} /></g> : kids}
+  </svg>;
+}
+// ---- The picture trial ends ----
+
 // ---------- Pictures a young student picks instead of reading a name ----------
 // Eight friendly faces, drawn here so nothing is ever uploaded. Simple enough to read at
 // thumbnail size, distinct enough that a five-year-old finds theirs at a glance.

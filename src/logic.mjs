@@ -12368,7 +12368,7 @@ function PREK3_MODULES() { return [
         // The same person in other clothes, the two colors of each of the five.
         { say: 'Phoebe was in yellow, and now she is in green. The clothes are different, and she is still Phoebe! See her two puffs of hair.', show: { kind: 'folk', show: 'row.phoebe.phoebeb' } },
         { say: 'Which one is the same person? Look at the face and the hair, not at the clothes. Grandpa in blue and Grandpa in red are the same person!', show: { kind: 'folk', show: 'row.grandpa.grandpab' } },
-        { say: 'Mom is in green, and then she is in purple. Same mom! Benito is in red, and then he is in yellow. Same Benito!', show: { kind: 'folk', show: 'row.mom.momb.benito.benitob' } },
+        { say: 'Listen. Mom is in green, and then she is in purple. Same mom! Benito is in red, and then he is in yellow. Same Benito!', show: { kind: 'folk', show: 'row.mom.momb.benito.benitob' } },
         { say: 'Ms. Savita is in purple today, and tomorrow she is in blue. Is she still Ms. Savita? Yes! Look at her long braid, the same as before.', show: { kind: 'folk', show: 'row.teacher.teacherb' } },
         // The photo kind and the missing kind.
         { say: 'Look, a picture of two people! Which picture shows Phoebe and her brother Benito? This one!', show: { kind: 'folk', show: 'photo.phoebe.benito' } },
@@ -12899,7 +12899,7 @@ function PREK3_MODULES() { return [
         { say: 'Wanjiru is up in the air. What does she do next? She lands on both feet, and she bends her knees again. Is her landing soft? Yes, her knees are bent, so her landing is soft!', show: { kind: 'active', show: 'jump.land' } },
         { say: 'Bump! Is her landing soft this time? No, her legs are straight, so her landing is hard. Bent knees make a soft landing.', show: { kind: 'active', show: 'jump.stiff' } },
         // Running: look, run, slow down, and what happens with each.
-        { say: 'Wanjiru wants to run to the tree. First she looks to see if the way is clear. Then she runs, one foot and then the other! Wanjiru runs fast to the tree. What does she do next? She slows down, and she stops by the tree.', show: { kind: 'active', show: 'run.look+run.go+run.stop' } },
+        { say: 'Wanjiru wants to run to the tree, and she has not looked yet to see if the way is clear. What does she do next? She looks to see if the way is clear! Then she runs, one foot and then the other! Wanjiru runs fast to the tree. What does she do next? She slows down, and she stops by the tree.', show: { kind: 'active', show: 'run.look+run.go+run.stop' } },
         { say: 'Listen. Harlan slows down before the tree. What happens? He slows down, so he stops at the tree! Wanjiru does not slow down before the tree. What happens? She goes past the tree!', show: { kind: 'active', show: 'tree.stop.r+tree.past' } },
         { say: 'Listen. Harlan looks where he is going, and he sees the ball. What happens? He stops in time! Wanjiru looks back, and she does not see the ball. What happens? She cannot see it, so she bumps the ball!', show: { kind: 'active', show: 'ball.stop.r+ball.bump' } },
         { say: 'Is Wanjiru looking back? Yes, her eyes look back, so she cannot see the way. Is Harlan looking where he is going? Yes, his eyes look ahead, so he can see the way!', show: { kind: 'active', show: 'way.back+way.ahead.r' } },
@@ -18441,7 +18441,7 @@ function PREK_MODULES() { return [
       pictures: [{ serial: 'P252', alt: 'A small girl with dark brown hair in a side part, tucked behind her ears, and tan skin in a lavender t-shirt and blue jeans, coming down a low green slide at a park with her arms out and a big smile, her teacher standing right beside the slide with one hand out to her, a woman with white hair in a short bob and deep brown skin in a mustard-yellow cardigan, the afternoon sun on the right side of the sky, a little way down from its top, green grass and one tree, the girl\'s, the teacher\'s, the slide\'s and the tree\'s shadows on the grass falling to the left, away from the sun, the girl looking at her teacher, nothing on the ground', step: 4 }],
       script: [
         { say: 'This is Valeria\'s day. It starts in the morning, when Valeria wakes up and the sun comes up.', show: { kind: 'day', show: ['wake'] } },
-        { say: 'In the morning, Valeria wakes up, eats breakfast, and then plays with blocks. All of that comes before lunch.', show: { kind: 'day', show: ['wake', 'breakfast', 'blocks'] } },
+        { say: 'In the morning, Valeria wakes up first, eats breakfast, and then plays with blocks. All of that comes before lunch.', show: { kind: 'day', show: ['wake', 'breakfast', 'blocks'] } },
         { say: 'Lunch comes in the middle of the day. Before lunch is the morning, and after lunch, all the way until supper, is the afternoon.', show: { kind: 'day', show: ['lunch'] } },
         { say: 'In the afternoon, after lunch, Valeria has rest time, lying down quietly on her mat. Does Valeria rest in the afternoon? Yes, right after lunch!', show: { kind: 'day', show: ['rest'] } },
         { say: 'Next, Valeria plays at the park, with her teacher right beside her, while the sun starts to go down.', show: { kind: 'day', show: ['park'] } },
@@ -19537,7 +19537,7 @@ function PREK_MODULES() { return [
         { say: 'The flute is for music. Which one is the same kind of thing? The kora, because it is for music, like the flute! Both families make music on their big day.', show: { kind: 'folk', show: 'row.flute.kora' } },
         // The yes or no kind, both answers of each question.
         { say: 'Do both families have this? Yes! Both families pick flowers and put them on the table. Does only Jia\'s family have this? No!', show: { kind: 'folk', show: 'flowers' } },
-        { say: 'Does only Jia\'s family have this? Yes! On the family day, Jia\'s family carries lanterns, and Amadou\'s family does not. Do both families have this? No!', show: { kind: 'folk', show: 'lanterns' } },
+        { say: 'Listen. Does only Jia\'s family have this? Yes! On the family day, Jia\'s family carries lanterns, and Amadou\'s family does not. Do both families have this? No!', show: { kind: 'folk', show: 'lanterns' } },
         { say: 'Now you try, with your grown-up. Tell about a day your family loves, or a day with people who take care of you. What do you eat, sing or wear?', show: null },
         { say: 'Jia belongs to her family and her town, and so does Amadou! Some things they do are different, and some are the same.', show: { kind: 'folk', show: 'row.jiafam.amafam' } },
       ],
@@ -65279,7 +65279,7 @@ function oo7Bins(rng) { const bin = pick(rng, Object.keys(OO7_BIN)); const other
 // and held apart from the way bank's card on the same pair, which says what it became ("The box became a garage").
 export const OO7_BECOME = { box: 'again.box', jar: 'again.jar', sock: 'again.sock', sheet: 'again.hat' };
 // How Rafa's class used each again is told (pass QZ, the keyless read), since a box can be a garage, a puppet, a hat or a crayon cup.
-const OO7_AS = { box: ', as a place to park toy cars', jar: ', as a place to keep what they color with', sock: ', and now it has a face', sheet: ', as something to wear' };
+const OO7_AS = { box: ', as a place to park toy cars', jar: ', as a place for what they draw with', sock: ', and now it has a face', sheet: ', as something to wear' };
 function oo7Become(rng) { const xs = shuffle(rng, Object.keys(OO7_BECOME)).slice(0, 3); const was = xs[0]; const now = OO7_BECOME[was]; const N = (t) => oo7Name(t).slice(4); const fwd = rng() < 0.5; const across = acrossBanks('become', ['yesno', 'way'], [`shows ${now}`]);
   return fwd ? oo7Ask(rng, { story: `Rafa's class used the ${N(was)} again${OO7_AS[was]}.`, prompt: `What did the ${N(was)} become?`, show: was, answer: oo7T(now), key: `oo7 become ${was}`, across, explain: `${oo7Cap(oo7Name(now))}. The ${N(was)} became a ${N(now)}.`, wrong: xs.slice(1).map((x) => [oo7T(OO7_BECOME[x]), oo7Cap(oo7Name(OO7_BECOME[x])), `was a different thing before, not the ${N(was)}.`]) })
     : oo7Ask(rng, { prompt: `What was the ${N(now)} before?`, show: now, answer: oo7T(was), key: `oo7 before ${was}`, across, explain: `${oo7Cap(oo7Name(was))}. The ${N(was)} became a ${N(now)}.`, wrong: xs.slice(1).map((x) => [oo7T(x), oo7Cap(oo7Name(x)), `became a ${N(OO7_BECOME[x])}, not a ${N(now)}.`]) }); }
@@ -70167,8 +70167,8 @@ function pp11Look(rng) { const k = pick(rng, Object.keys(PP11_LOOK)); const L3 =
 // feet slip, she is right in the swing's way), since a child who has jumped off a swing and landed knows that both can happen (pass QZ, the keyless read).
 export const PP11_COULD = [
   [['bump', 'Pretend Ximena slides down, and a friend sits at the bottom and does not move.', 'She could bump her friend, since her friend is in the way.', 'needs a friend at the bottom, and nobody is there.'], ['land', 'Pretend Ximena sits and slides down, and the bottom is clear.', 'She lands on her feet, and nobody is in the way.', 'needs a clear bottom, and a friend is there.']],
-  [['fall', 'Pretend Ximena stands up on the slide, and her feet slip.', 'She could fall, since she is standing up.', 'happens when she stands up, and she sits down, feet first.'], ['land', 'Pretend Ximena sits down, feet first, and the bottom is clear.', 'She lands on her feet, and nobody is in the way.', 'happens when she sits down, feet first, and here her feet slip.']],
-  [['swingbump', 'Pretend Ximena stands up close to a moving swing, right in its way.', 'The swing could bump her, since she is up close.', 'bumps Ximena up close, and she is far back.'], ['swingpass', 'Pretend Ximena stands far back from a moving swing.', 'The swing goes right by, since she is far back.', 'goes by Ximena far back, and she is up close.']],
+  [['fall', 'Pretend Ximena stands up on the slide, and her feet slip.', 'She could fall, since she is standing up.', 'happens when she stands up, and she sits down, feet first.'], ['land', 'Pretend Ximena sits down, feet first, and the bottom is clear.', 'She lands on her feet, and nobody is in the way.', 'happens when she sits down, feet first, and now her feet slip.']],
+  [['swingbump', 'Pretend Ximena stands up close to a moving swing, right in the way.', 'The swing could bump her, since she is up close.', 'bumps Ximena up close, and she is far back.'], ['swingpass', 'Pretend Ximena stands far back from a moving swing.', 'The swing goes right by, since she is far back.', 'goes by Ximena far back, and she is up close.']],
   [['swingfall', 'Pretend Ximena gets off her swing. It is moving, and her feet slip.', 'She could fall, since her swing is moving.', 'happens when the swing is moving, and her swing stopped.'], ['getoff', 'Pretend Ximena gets off her swing, and it stopped.', 'She gets off, and she does not fall.', 'is for a swing that stopped, and hers is moving.']],
 ];
 const PP11_COULD_NAME = { bump: 'Bumping a friend', land: 'Landing on her feet', fall: 'Falling', swingbump: 'This swing', swingpass: 'This swing', swingfall: 'Falling', getoff: 'Getting off with no fall' };
@@ -71644,7 +71644,7 @@ export const PP8_JOBS = {
     { id: 'go', does: 'lets go of the ball', base: 'let go of the ball', ing: 'letting go of the ball', past: 'let go of the ball', no: 'The ball stays in his hand', named: 'the ball still in his hand' }],
   done: 'The ball flies all the way to Dad', named: 'Dad with the ball', proof: { step: 'his foot is far out in front', swing: 'his arm is out in front', go: 'the ball is not in his hand' }, mixed: ['132', '312', '321'] },
   coat: { moves: [
-    { id: 'top', does: 'puts the hood on top', told: 'has his coat, and he holds it with the hood on top', base: 'put the hood on top', ing: 'putting the hood on top', past: 'put the hood on top', now: 'Horatio put the hood on top.', no: 'The coat is upside down', named: 'the coat upside down' },
+    { id: 'top', does: 'puts the hood on top', told: 'has his coat, and he has the hood on top', base: 'put the hood on top', ing: 'putting the hood on top', past: 'put the hood on top', now: 'Horatio put the hood on top.', no: 'The coat is upside down', named: 'the coat upside down' },
     { id: 'arms', does: 'puts his arms in', told: 'has his coat, and he puts his arms in the sleeves', base: 'put his arms in', ing: 'putting his arms in', past: 'put his arms in', now: 'Horatio put his arms in.', no: 'The sleeves hang empty', named: 'the sleeves hanging empty' },
     { id: 'zip', does: 'zips up the coat', base: 'zip up the coat', ing: 'zipping up the coat', past: 'zipped up the coat', no: 'The coat flaps in the wind', named: 'the coat flapping in the wind' }],
   done: 'The coat keeps him warm', named: 'the coat keeping him warm', proof: { top: 'the hood is at the top', arms: 'his hands come out of the sleeves', zip: 'the front of the coat is shut' }, mixed: ['132', '213', '231', '312', '321'] },
@@ -80525,7 +80525,7 @@ const WH4_YESNO = [
   ['Does every try work?', 'No', 'No. Sometimes a try still does not work, and that is okay.', 'would mean every try works, but sometimes a try does not work.', 'k:try-works'],
   ['Cat\'s grandpa says how, and Cat turns the lid and opens the jar.', 'Does her grandpa open it for her?', 'No', 'No. Her grandpa says how, and Cat opens the jar herself.', 'would mean her grandpa opens the jar, but Cat opens it.', 'k:cat-opens'],
   ['Fox throws, and the ball misses. He steps closer, and it goes in.', 'Does it go in the very first time?', 'No', 'No. It misses, and then Fox tries another way.', 'would mean the ball goes in the first time, but it misses.', 'k:fox-miss'],
-  ['The ball misses the bucket. Fox steps closer, and it goes in.', 'Does he throw from the same spot as before?', 'No', 'No. Fox steps closer, and then the ball goes in.', 'would mean Fox throws from the same spot, but he steps closer.', 'k:fox-another'],
+  ['The ball misses the bucket. Fox steps closer, and it goes in.', 'Is he in the same spot as before?', 'No', 'No. Fox steps closer, and then the ball goes in.', 'would mean Fox throws from the same spot, but he steps closer.', 'k:fox-another'],
   ['Cat turns the lid one way, and it will not come off. She turns it the other way, and the jar opens.', 'Does the same way open the jar?', 'No', 'No. Cat opens it by turning the lid the other way.', 'would mean the same way opens the jar, but the other way does.', 'k:cat-other'],
   ['Does a short break mean you never come back?', 'No', 'No. You take a short break, and then you come back.', 'would mean you never come back, but after a short break you come back.', 'k:def-break'],
 ];

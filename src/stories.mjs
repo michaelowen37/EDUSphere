@@ -796,8 +796,8 @@ STORIES['warm-up-cool-down'] = {
   alt: 'A boy lying flat on his back in the grass under a big oak tree, his arms spread wide',
   words: [
     'Maceo beat his cousins in the first race to the big oak. He stopped all at once and dropped flat on the grass.',
-    'His heart banged like a drum, and the sky seemed to tip. Grandma, I feel dizzy, he called. Grandma sat beside him with his water until the dizzy feeling passed. A fast heart is fine when you play hard, she said, but dizzy means stop.',
-    'When he felt well again, Grandma said that he could run, and he won the second race too. This time the wind rolled his cap far down the field. He had to walk and walk after it.',
+    'His heart banged like a drum, and the sky seemed to tip. Grandma, I feel dizzy, he called. Grandma sat beside him with his water until the feeling passed. A fast heart is fine when you play hard, she said, but dizzy means stop.',
+    'When he felt well again, Grandma said he could run, and he won the second race too. This time the wind rolled his cap far down the field. He had to walk and walk after it.',
     'When he picked the cap up, the sky was not tipping. He put a hand on his chest, and his heart was going soft and slow.',
     'The walk did that, said Maceo. My heart came down a little at a time, like walking down the stairs.',
     'After the third race, he threw his cap down the field on purpose and strolled after it. His cousins looked at one another, and then four more caps went flying.',
@@ -805,8 +805,8 @@ STORIES['warm-up-cool-down'] = {
   ],
   audio: [
     '[excited] Maceo beat his cousins in the first race to the big oak. [calmly] He stopped all at once and dropped flat on the grass.',
-    '[uneasy] His heart banged like a drum, and the sky seemed to tip. [in a thin, puffing voice] Grandma, I feel dizzy, he called. [gently] Grandma sat beside him with his water until the dizzy feeling passed. [in a calm, sandy voice] A fast heart is fine when you play hard, she said, but dizzy means stop.',
-    '[cheerful] When he felt well again, Grandma said that he could run, and he won the second race too. This time the wind rolled his cap far down the field. [grumpy] He had to walk and walk after it.',
+    '[uneasy] His heart banged like a drum, and the sky seemed to tip. [in a thin, puffing voice] Grandma, I feel dizzy, he called. [gently] Grandma sat beside him with his water until the feeling passed. [in a calm, sandy voice] A fast heart is fine when you play hard, she said, but dizzy means stop.',
+    '[cheerful] When he felt well again, Grandma said he could run, and he won the second race too. This time the wind rolled his cap far down the field. [grumpy] He had to walk and walk after it.',
     '[pause] [surprised] When he picked the cap up, the sky was not tipping. He put a hand on his chest, and his heart was going soft and slow.',
     '[in a thin, puffing voice, slowly] The walk did that, said Maceo. My heart came down a little at a time, like walking down the stairs.',
     '[playful] After the third race, he threw his cap down the field on purpose and strolled after it. [amused] His cousins looked at one another, and then four more caps went flying.',

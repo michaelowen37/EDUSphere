@@ -4087,7 +4087,7 @@ STORIES['open-number-lines'] = {
 STORIES['the-equal-sign'] = {
   // Pass LB (earmark E7 part three (b)): a run-on chain of equal signs, and a pan balance that shows the equal sign means the same as.
   about: 'a number sentence that ran on and on, until Ivy put each side on a balance',
-  more: [{ serial: 'S3850', after: 1, alt: 'A girl writing a long chain of numbers and equal signs across a whiteboard' }, { serial: 'S3851', after: 2, alt: 'A boy pointing at the first equal sign on the whiteboard, the girl looking puzzled' }, { serial: 'S3852', after: 4, alt: 'A pan balance level, four blocks and three blocks on one pan, seven blocks on the other' }, { serial: 'S3853', after: 5, alt: 'The pan balance tipped, seven blocks on one pan and seven blocks and two more on the other' }],
+  more: [{ serial: 'S3850', after: 1, alt: 'A girl stretching to write one long line of marks across a whiteboard' }, { serial: 'S3851', after: 2, alt: 'A boy pointing at one spot in the line of marks on the whiteboard, the girl stopped with the marker in her hand' }, { serial: 'S3852', after: 4, alt: 'A pan balance level, four blocks and three blocks on one pan, seven blocks on the other' }, { serial: 'S3853', after: 5, alt: 'The pan balance tipped, seven blocks on one pan and seven blocks and two more on the other' }],
   title: 'Both Sides the Same', art: 'S3849', cast: [],
   alt: 'A small girl at a classroom whiteboard holding a marker, a pan balance with blocks on the table beside her',
   words: [
@@ -4104,9 +4104,9 @@ STORIES['the-equal-sign'] = {
 STORIES['number-sentences-and-stories'] = {
   // Pass LB: some plus four is eleven, a box for the missing number, and three ways to explain the answer.
   about: 'a bag of blocks with some never counted, and the number sentence that found them',
-  more: [{ serial: 'S3855', after: 0, alt: 'A boy holding a cloth bag open, eleven blocks on the table beside it' }, { serial: 'S3856', after: 2, alt: 'The boy writing a number sentence with a box for the missing number on a scrap of paper' }, { serial: 'S3857', after: 3, alt: 'The boy counting on his fingers from four up to eleven' }, { serial: 'S3858', after: 5, alt: 'Grandpa listening as the boy explains with the paper and the blocks' }],
+  more: [{ serial: 'S3855', after: 0, alt: 'A boy holding a cloth bag open, eleven blocks on the table beside it' }, { serial: 'S3856', after: 2, alt: 'A close view of the boy drawing a little empty box on a scrap of paper' }, { serial: 'S3857', after: 3, alt: 'The boy counting on his fingers from four up to eleven' }, { serial: 'S3858', after: 5, alt: 'Grandpa listening as the boy explains with the paper and the blocks' }],
   title: 'The Missing Number', art: 'S3854', cast: [],
-  alt: 'A small boy at a table with a cloth bag and a pile of blocks, a scrap of paper with a number sentence beside him',
+  alt: 'A small boy at a table with a cloth bag and a pile of blocks, a scrap of paper and a pencil beside him',
   words: [
     'Oscar found four blocks under the couch and put them in his bag. Then he emptied the bag and counted. Eleven blocks.',
     'How many had been in the bag before he found the four? He did not know. He had never counted them.',
@@ -4758,9 +4758,9 @@ STORIES['r-changes-it'] = {
 };
 STORIES['read-the-word'] = {
   about: 'three letters on a box, and the word that came out when they were pushed together',
-  more: [{ serial: 'S336', after: 0, alt: 'The box with M A P on its side' }, { serial: 'S1640', after: 2, alt: 'Dad tapping the M, saying mmm' }, { serial: 'S1641', after: 3, alt: 'The finger sliding from M to A to P' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],
+  more: [{ serial: 'S336', after: 0, alt: 'Shut cardboard boxes in a row by a garage wall, one of them pulled out in front' }, { serial: 'S1640', after: 2, alt: 'Dad with one finger on the box and his lips closed to say mmm, the boy watching his mouth' }, { serial: 'S1641', after: 3, alt: 'The boy sliding one finger along the side of the box, his mouth open to say a word' }, { serial: 'S1642', after: 4, alt: 'A map unfolded on the garage floor' }],
   title: 'The word on the box', art: 'S335', cast: [],
-  alt: 'A small boy looking at a cardboard box with three letters on it, his finger under the first letter',
+  alt: 'A small boy kneeling in a garage and looking closely at the side of a cardboard box, one finger on it',
   words: [
     'There were three letters on the box, M, A and P, and Kai knew them all. Em, ay, pee. He said the names, but that was not a word.',
     'Letter names do not make words, said Dad. Sounds do. He tapped the M and asked what sound it makes.',
@@ -4773,7 +4773,7 @@ STORIES['read-the-word'] = {
 };
 STORIES['sh-ch-th'] = {
   about: 'two letters that make one sound, and the shell that said shh',
-  more: [{ serial: 'S339', after: 0, alt: 'A sign on the beach with the word shell' }, { serial: 'S1643', after: 2, alt: 'S and H drawn together with a finger to the lips, shh' }, { serial: 'S1644', after: 4, alt: 'A girl on the beach holding up her thumb and grinning' }, { serial: 'S1645', after: 5, alt: 'T and H with a thumb' }],
+  more: [{ serial: 'S339', after: 0, alt: 'The back of a wooden sign on a beach, a girl in front of it reading with a puzzled face, her mom close beside her' }, { serial: 'S1643', after: 2, alt: 'A girl with one finger to her lips, saying shh, a shell in her other hand, her mom close beside her' }, { serial: 'S1644', after: 4, alt: 'A girl on the beach holding up her thumb and grinning' }, { serial: 'S1645', after: 5, alt: 'The girl laughing in a beach chair, the shell in one hand and her other thumb up, her mom close beside her' }],
   title: 'Shell, chair, thumb', art: 'S338', cast: [],
   alt: 'A small girl holding a shell to her ear on a beach, a folding chair beside her',
   words: [
@@ -4788,7 +4788,7 @@ STORIES['sh-ch-th'] = {
 };
 STORIES['silent-e'] = {
   about: 'a cap, a cape, and one letter that said nothing at all',
-  more: [{ serial: 'S342', after: 0, alt: 'The word cap on a tag, a baseball cap' }, { serial: 'S1646', after: 2, alt: 'An e sliding onto the end of cap' }, { serial: 'S1647', after: 3, alt: 'A shy little letter e staying silent with a finger to its lips, reaching back to change the letter beside it' }, { serial: 'S1648', after: 5, alt: 'The boy in the cape, flying around the room' }],
+  more: [{ serial: 'S342', after: 0, alt: 'The boy wearing a baseball cap, his big sister laughing beside him' }, { serial: 'S1646', after: 2, alt: 'A baseball cap and a superhero cape side by side on a rug' }, { serial: 'S1647', after: 4, alt: 'The boy holding up a bright kite and his sister a big wooden cube, the two of them on a rug' }, { serial: 'S1648', after: 5, alt: 'The boy in the cape, flying around the room' }],
   title: 'The quiet e', art: 'S341', cast: [],
   alt: 'A small boy holding a cap in one hand and a superhero cape in the other',
   words: [
@@ -4803,9 +4803,9 @@ STORIES['silent-e'] = {
 };
 STORIES['read-the-sentence'] = {
   about: 'four words that were only a list until a girl found the capital and the period, and three words that were not whole',
-  more: [{ serial: 'S345', after: 0, alt: 'Four words on a page, read one at a time' }, { serial: 'S346', after: 1, alt: 'A girl looking at a long line of words in her book, one finger at the start and one at the end' }, { serial: 'S1649', after: 2, alt: 'A big capital T at the start, glowing' }, { serial: 'S1651', after: 4, alt: 'The girl reading a whole page, finger sliding' }],
+  more: [{ serial: 'S345', after: 0, alt: 'The girl reading a book one word at a time, her finger stopped on the page and her head tilted' }, { serial: 'S346', after: 2, alt: 'The teacher kneeling beside the girl and pointing to the start of a line in her book' }, { serial: 'S1649', after: 3, alt: 'A brown dog trotting out through an open garden gate' }, { serial: 'S1651', after: 4, alt: 'The girl reading a whole page, finger sliding' }],
   title: 'From the capital to the period', art: 'S344', cast: [],
-  alt: 'A small girl on a rug reading a sentence in a book, her finger at the first capital letter',
+  alt: 'A small girl on a rug reading a picture book, one finger on the page',
   words: [
     'Rosa read the words one at a time. The. Dog. Is. Out. Four words, said like a list, and she did not know when to stop.',
     'A sentence is not a pile of words. It has a start and an end, and Rosa had to find both.',
@@ -5524,7 +5524,7 @@ STORIES['maps-of-my-world'] = {
 };
 STORIES['signs-around-town'] = {
   about: 'a red sign with eight sides, and how every car knew what to do at once',
-  more: [{ serial: 'S381', after: 0, alt: 'The red eight-sided sign up close' }, { serial: 'S1685', after: 2, alt: 'A green sign with a street name and an arrow' }, { serial: 'S1686', after: 4, alt: 'A yellow sign with a picture of a deer on it' }, { serial: 'S1687', after: 5, alt: 'The girl pointing at each sign in turn' }],
+  more: [{ serial: 'S381', after: 0, alt: 'The red eight-sided sign up close' }, { serial: 'S1685', after: 2, alt: 'The girl and her mom looking up at a green sign on a tall pole, seen from its thin edge' }, { serial: 'S1686', after: 4, alt: 'A yellow sign with a picture of a deer on it' }, { serial: 'S1687', after: 5, alt: 'The girl pointing at each sign in turn' }],
   title: 'The sign that stopped everyone', art: 'S380', cast: [],
   alt: 'A small girl at a street corner watching every car stop at a red eight-sided sign',
   words: [

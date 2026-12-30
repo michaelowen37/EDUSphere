@@ -10806,7 +10806,7 @@ function PREK3_MODULES() { return [
       // lather by rubbing, then rinse under running water), with a teacher beside the child, on the line of the steps. Until each is painted, its line's drawing shows.
       pictures: [{ serial: 'P218', alt: 'Two small children walking calmly side by side across a bright classroom, a boy with short straight red hair and fair skin in a lime-green t-shirt, and a girl with short straight black hair and deep brown skin in a coral dress', step: 0 }, { serial: 'P219', alt: 'A small child at a low classroom sink, rubbing soapy hands together with the faucet turned off, a bar of soap and a towel beside the sink and a teacher standing beside the child', step: 6 }],
       script: [
-        { say: 'This is Gordon, and this is Frankie, two friends at school. Inside, they use walking feet. Walk, walk, walk! At school, we have rules, and rules help us stay safe.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'This is Gordon, and this is Frankie, two friends at school. Inside, they use their walking feet. Walk, walk, walk! At school, we have rules, and rules help us stay safe.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         // The first kind modeled in its bank's own words (What do you do?), with its wrong choice said as what it is: running inside.
         { say: 'You want to play with the blocks. What do you do? Walk to the blocks, with walking feet, since running inside is not safe. Is it safe to run inside? No! You can trip, or bump into a friend.', show: { kind: 'icon', name: 'block' } },
         // Gentle hands as a touch a friend agrees to, a soft high five when your friend holds up a hand (pass OB's fix round: a soft pat had
@@ -11640,7 +11640,7 @@ function PREK3_MODULES() { return [
         { say: 'Does this picture show the moon? No, it shows a cloud, floating high in the sky! Does this picture show a cloud? Yes!', show: { kind: 'sky', show: 'cloud' } },
         { say: 'Is this the nighttime sky? Yes! The sky is dark, and we see the stars and the moon. Is this the daytime sky? No!', show: { kind: 'sky', show: 'night-full' } },
         { say: 'Do we see the sun shining at night? No! Do we see the sun shining in the day? Yes! The sun shines in the day, and its light makes the sky bright.', show: { kind: 'sky', show: 'sun' } },
-        { say: 'Do we see the other stars in the day? No, the sun\'s bright light hides them. Do we see the other stars at night? Yes!', show: { kind: 'sky', show: 'stars' } },
+        { say: 'The sun is a star. Do we see the other stars in the day? No, the sun\'s bright light hides them. Do we see the other stars at night? Yes!', show: { kind: 'sky', show: 'stars' } },
         // The told kind: a sky heard, with the picture it tells.
         { say: 'Listen. The sky is dark, and Uma sees the moon and the stars. Which picture shows what Uma sees? The dark sky, with the moon and the stars!', show: { kind: 'pair', a: { kind: 'sky', show: 'night-full' }, b: { kind: 'sky', show: 'night' } } },
         { say: 'Now you try, with your grown-up. Go outside and look up at the sky, but never right at the sun!', show: null },
@@ -57782,7 +57782,7 @@ const P3_HELP_GROWNUP = [
   ['Who can help you and a friend when you both want one ball and a fight starts?', 'The ball', 'Get a grown-up. A grown-up can help you take turns, so you both get to play.', 'cannot stop a fight, so get a grown-up, who can help you take turns.'],
 ];
 const P3_HELP_BALL = [
-  ['What are kind words to say when your friend tries to grab the ball from you?', 'Stop, please', 'Mine!', 'You can say, stop, please. Those kind words tell your friend that grabbing is not okay. Then get a grown-up to help you both.', 'Saying mine', 'is not a kind way to tell your friend to stop grabbing.', null],
+  ['What kind words can you say when your friend tries to grab the ball from you?', 'Stop, please', 'Mine!', 'You can say, stop, please. Those kind words tell your friend that grabbing is not okay. Then get a grown-up to help you both.', 'Saying mine', 'is not a kind way to tell your friend to stop grabbing.', null],
   ['What can you do when you and a friend both want one ball and a fight starts?', 'Get a grown-up', 'Grab the ball', 'Get a grown-up to help you both, because a grown-up can help you take turns. Grabbing is not okay.', 'Grabbing the ball', 'is not okay, and it can make the fight bigger, so get a grown-up.', 'You can also keep your hands to yourself, so nobody gets hurt.'],
   // Since pass NY (pass NX's measured reads) this explanation opens on the answer and its reason, in line 10's words, where it had
   // opened on the wrong choice ("Pushing is not okay, because it hurts.") and given no reason for getting a grown-up.
@@ -70334,8 +70334,8 @@ function oo8Now(rng) { const r = pick(rng, OO8_NOW); const [end, other] = shuffl
 // Yes or no (pre-K 3), two kinds. What one can do, three times in four, since a child who only sees what a tower is made of knows the other: two things to build with, either one drawn, asked about a tall tower or
 // about bending or pressing. What a thing is made of: two things built of two materials, either one drawn, either material asked. So every
 // picture and every question is Yes half the time, and a set steps aside whole when another bank has told of either (acrossBanks, above).
-const OO8_YN_CAN = { bend: 'Does this bend?', tall: 'Is this good for a tall tower?', stack: 'Does this stack up tall?', press: 'Does this change shape when we press it?', snail: 'Can we press this into a snail?' };
-const OO8_WOULD = { 'bend y': 'bends', 'bend n': 'does not bend', 'tall y': 'is good for a tall tower', 'tall n': 'is not good for a tall tower', 'stack y': 'stacks up tall', 'stack n': 'does not stack up tall', 'press y': 'changes shape', 'press n': 'does not change shape', 'snail y': 'changes shape into a snail', 'snail n': 'does not change shape into a snail' };
+const OO8_YN_CAN = { bend: 'Does this bend?', tall: 'Is this good for a tall tower?', stack: 'Does this stack up tall?', press: 'Does this change shape when we press it?', snail: 'Does this press into a snail?' };
+const OO8_WOULD = { 'bend y': 'bends', 'bend n': 'does not bend', 'tall y': 'is good for a tall tower', 'tall n': 'is not good for a tall tower', 'stack y': 'stacks up tall', 'stack n': 'does not stack up tall', 'press y': 'changes shape', 'press n': 'does not change shape', 'snail y': 'makes a snail', 'snail n': 'makes no snail' };
 const OO8_THIS_ONE = { block: 'a block', box: 'a box', paper: 'paper', dough: 'play dough', blanket: 'a blanket' };
 const OO8_YN_BUT = { 'paper bend': 'paper is thin, and it bends', 'blanket bend': 'a blanket is soft, and it bends', 'dough press': 'play dough is soft, and fingers press into it', 'block tall': 'blocks stack up tall', 'box tall': 'boxes stack up tall', 'blanket tall': 'a blanket flops over' };   // the last is a No's, said short
 const OO8_SEEN = { block: 'its blocks', box: 'its stiff cardboard', paper: 'its thin paper', dough: 'its soft play dough', blanket: 'its soft blanket' };
@@ -81270,7 +81270,7 @@ const RULES3_WHICH = [
 // Each wrong picture's reason is true beside every question it stands in and never names the step that comes next by what it is for:
 // the coat comes first, the soap comes after the coat, and snack comes last (pass OB's fix round: the apple's reason, which comes after
 // you wash your hands, told a first wrong tap that the soap came next, and the soap's said it comes next where the next was snack).
-const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, which comes after your coat.', banana: 'is for snack, and snack comes last.' };
+const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, and it is not time for that.', banana: 'is for snack, and snack comes last.' };
 // Since pass QZ (the keyless read) each row says the order of Gordon and Frankie's school first, and asks about them, never you: a child's own school may go
 // another way, and a memory check asks weeks after the lesson.
 const RULES3_NEXT = [

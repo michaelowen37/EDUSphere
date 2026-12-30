@@ -631,7 +631,7 @@ function whoAsks(fw, grade, code) {
   return /^(?:RF|RL|RI|SL|W|L)\.|^(?:K|\d+)\.(?:CC|OA|NBT|NF|MD|G)\./.test(code) ? 'The Common Core asks:' : 'National standards ask:';
 }
 // A standard's published words in quotation marks, closed with a period where the published line has none. A line that ends its last sentence
-// inside a bracket, "(Commutative property of addition.)", is closed already.
+// inside parentheses, "(Commutative property of addition.)", is closed already.
 function guideQuote(text) { return `"${text}${/[.!?]\)?$/.test(text) ? '' : '.'}"`; }
 // Every lesson's rows in the plans, gathered once for the whole curriculum, each with the grade of its plan.
 const GUIDE_ROWS_KEPT = new WeakMap();
@@ -80632,7 +80632,7 @@ const OBB_FRIENDS_YESNO = [
 // ask for the sorry, 56.2, a child who always tapped the thank you then over the bound (tools/blind-read.mjs --rounds); the tower's
 // four, 50.6 (the same tool).
 const OBB_PAIR4 = ['Wyatt', 'Elodie'];
-const OBB_OOPS = { tower: ['{A} bumps {B}\'s tower by accident, and it falls down.', 'the one who bumps the tower'], crayons: ['{A} knocks {B}\'s crayons off the table by accident.', 'the one who knocks the crayons off'] };
+const OBB_OOPS = { tower: '{A} bumps {B}\'s tower by accident, and it falls down.', crayons: '{A} knocks {B}\'s crayons off the table by accident.' };
 const OBB_TOWER_SORRY = OBB_PAIR4.map((A) => `sorry tower ${A}`);
 // What a friend likes, as line 5 says it, the picture of each, and what each likes in words. Both are the app's colored drawings, the
 // same size on a tile, the boat the one pre-K 4's sound lessons name boat; until round one's screen read of pass OB Wyatt liked trains,
@@ -80707,11 +80707,11 @@ Object.assign(GENERATORS, {
   'p3-friends-yesno': (rng) => obbYesNo(rng, pick(rng, OBB_FRIENDS_YESNO)),
   // Keeping a friend (pre-K 4): after a mistake by accident, what the friend who made it says, I am sorry, and what the other says back,
   // thank you for saying sorry.
-  'p4-keep-sorry': (rng) => { const scene = pick(rng, Object.keys(OBB_OOPS)); const [act, theOne] = OBB_OOPS[scene]; const A = pick(rng, OBB_PAIR4); const B = obbOther(A, OBB_PAIR4); const did = act.replace('{A}', A).replace('{B}', B);
+  'p4-keep-sorry': (rng) => { const scene = pick(rng, Object.keys(OBB_OOPS)); const act = OBB_OOPS[scene]; const A = pick(rng, OBB_PAIR4); const B = obbOther(A, OBB_PAIR4); const did = act.replace('{A}', A).replace('{B}', B);
     return rng() < 0.5 ? obbTwo(rng, { story: did, prompt: `What can ${A} say?`, answer: `I am sorry, ${B}.`, wrong: 'Thank you for saying sorry.', explain: `I am sorry, ${B}. Friends make mistakes sometimes, and ${A} says sorry.`,
       wrongName: 'Thank you for saying sorry', wrongWhy: `is what ${B} can say when ${A} says sorry.`, keys: [`sorry ${scene} ${A}`] })
       : obbTwo(rng, { story: `${did} ${A} says, I am sorry, ${B}.`, prompt: `What can ${B} say?`, answer: 'Thank you for saying sorry.', wrong: `I am sorry, ${A}.`, explain: `Thank you for saying sorry. Then ${A} and ${B} make up.`,
-        wrongName: `I am sorry, ${A}`, wrongWhy: `That is what ${theOne} says, and that is ${A}.`, keys: [`sorry ${scene} ${A}`] }); },
+        wrongName: `I am sorry, ${A}`, wrongWhy: `That is what ${A} says, not ${B}.`, keys: [`sorry ${scene} ${A}`] }); },
   // Keeping a friend: what each friend likes, and the picture one friend can draw for the other. A draw question's setup says, as the
   // lesson's line does ("Wyatt wants to draw a picture for Elodie, of something she likes."), that the friend wants to draw something the
   // other likes, since without it the other picture is a fair thing to draw for anyone (round one's lesson reads of pass OB, when it was a

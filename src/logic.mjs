@@ -18304,9 +18304,9 @@ function PREK_MODULES() { return [
         // less is a spill here and the word more is room to spare, against the one-word map (more means it spills, less means room) the banks'
         // other way round asks a child to drop; and (round two's reads, S4 and SF2) the three in a row are tall ones, the bucket and the jar
         // where three short, wide bowls and pots drew the room a level leaves a few pixels high.
-        { say: 'The glass holds less than the jar. We fill the jar to the top and pour it all into the glass. Which picture shows the glass now? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
-        { say: 'The tub and the bucket hold the same amount. We fill the tub to the top and pour it all into the bucket. Which picture shows the bucket now? The bucket full to the top!', show: { kind: 'hold', show: ['bucket-half', 'bucket-spill', 'bucket-full'] } },
-        { say: 'The jar holds more than the bowl. We fill the bowl to the top and pour it all into the jar. Which picture shows the jar now? The jar with room to spare, since the bowl holds less!', show: { kind: 'hold', show: ['jar-spill', 'jar-half', 'jar-full'] } },
+        { say: 'The glass holds less than the jar. We fill the jar to the top and pour it all into the glass. Which picture shows what happens? The glass spilling over, since it cannot hold all the water!', show: { kind: 'hold', show: ['glass-spill', 'glass-full', 'glass-half'] } },
+        { say: 'The tub and the bucket hold the same amount. We fill the tub to the top and pour it all into the bucket. Which picture shows what happens? The bucket full to the top!', show: { kind: 'hold', show: ['bucket-half', 'bucket-spill', 'bucket-full'] } },
+        { say: 'The jar holds more than the bowl. We fill the bowl to the top and pour it all into the jar. Which picture shows what happens? The jar with room to spare, since the bowl holds less!', show: { kind: 'hold', show: ['jar-spill', 'jar-half', 'jar-full'] } },
         // The full kind, both ways.
         { say: 'Which vase is full? The one with water right to the top! Which vase is empty? The one with nothing in it!', show: { kind: 'hold', show: ['vase-half', 'vase-full', 'vase-empty'] } },
         { say: 'Now you try, with your grown-up right beside you. Fill a cup with water or sand, and pour it all into a bowl. Does it spill over, or fill it right to the top, or is there room to spare? Say which holds more, which holds less, or if they hold the same amount. Then help pour it all out.', show: null },
@@ -18383,8 +18383,8 @@ function PREK_MODULES() { return [
         { say: 'Here are a red present and a blue present, wrapped up tight. We cannot tell which is heavier by looking! So we put them on the balance. The blue present goes down, so this time the blue present is heavier. Another time, the red one may be heavier, so we always look at the balance.', show: { kind: 'weigh', on: ['redpresentb', 'bluepresenta'] } },
         { say: 'Now the crayon and the box are on the balance, and the box goes down. Is the crayon heavier than the box? No! Is the box heavier than the crayon? Yes, because its side goes down, and the crayon\'s side goes up.', show: { kind: 'weigh', on: ['crayon', 'box'] } },
         // The down kind, both ways (and the yes or no's lighter).
-        { say: 'We put the sponge and the can on the balance. Which one will go down? The can, because the can is heavier than the sponge!', show: { kind: 'weigh', on: ['sponge', 'can'] } },
-        { say: 'We put the feather and the crayon on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
+        { say: 'The can is heavier than the sponge. We put them on the balance. Which one will go down? The can, because the can is heavier than the sponge!', show: { kind: 'weigh', on: ['sponge', 'can'] } },
+        { say: 'The feather is lighter than the crayon. We put them on the balance. Which one will go up? The feather, because it is lighter. Is the crayon lighter than the feather? No, the crayon is heavier, so its side goes down.', show: { kind: 'weigh', on: ['feather', 'crayon'] } },
         // The what kind: told heavier, told lighter, and told the same, each over three balances.
         { say: 'The rock is heavier than the box. We put them on the balance. Which picture shows the balance now? It is the one with the rock down, and the box up!', show: { kind: 'weigh', scales: ['box.rock.left', 'box.rock.level', 'box.rock.right'] } },
         { say: 'The rock is lighter than the brick. We put them on the balance. Which picture shows the balance now? The one with the brick down, and the rock up high!', show: { kind: 'weigh', scales: ['rock.brick.right', 'rock.brick.left', 'rock.brick.level'] } },
@@ -59698,7 +59698,8 @@ function oj1YesNo4(rng) { const form = pick(rng, ['same', 'more', 'less']); cons
     // a twin's names the one sentence ran to 25 words).
     explain: result === 'full' ? `${answer}. ${seen}. They hold the same amount.` : `${answer}. ${seen}, so ${truth}.`, visual: { kind: 'hold', pour: [a, b] }, explainVisual: null,
     whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] }; }
-// The pot holds more than the glass. We fill the pot and pour it all into the glass. Which picture shows the glass now? (pre-K 4) What each
+// The pot holds more than the glass. We fill the pot and pour it all into the glass. Which picture shows what happens? (It asked how the glass is now, until
+// pass QZ: after the water spills, the glass is full to the top, so a child who said full was right.) (pre-K 4) What each
 // holds told, and the second container three ways to tap: spilling over, full to the top and with room to spare; the answer worked out from
 // what each holds, a third of the time each (a pair of OJ1_SAME for full to the top), over the seven a child knows by name. Since pass OJ's
 // fix round what each holds is told the other way round half the time ("The glass holds less than the pot."), so the word more never
@@ -59712,7 +59713,7 @@ function oj1What4(rng) { const result = pick(rng, ['spill', 'full', 'half']); co
   const told = `${capFirst(rel(result, rev))}.`;
   const answer = `hold:${b}-${result}`;
   const explain = result === 'spill' ? `It spills over. The ${a} holds more, so the ${b} cannot hold all its water.` : result === 'full' ? 'It is full right to the top, and none spills. They hold the same amount.' : `It is not full. The ${a} holds less, so the ${b} has room to spare.`;
-  return { type: 'choice', story: `${told} We fill the ${a} to the top and pour it all into the ${b}.`, prompt: `Which picture shows the ${b} now?`, choices: shuffle(rng, ['spill', 'full', 'half'].map((r) => `hold:${b}-${r}`)), answer, aboutWords: [oj1Key4(a, b)],
+  return { type: 'choice', story: `${told} We fill the ${a} to the top and pour it all into the ${b}.`, prompt: 'Which picture shows what happens?', choices: shuffle(rng, ['spill', 'full', 'half'].map((r) => `hold:${b}-${r}`)), answer, aboutWords: [oj1Key4(a, b)],
     explain, visual: null, explainVisual: null,
     whyNot: Object.fromEntries(['spill', 'full', 'half'].filter((r) => r !== result).map((r) => [`hold:${b}-${r}`, { name: capFirst(OJ1_SAID4[r](b)), why: `would mean ${rel(r, rev)}.` }])), alsoRight: [] }; }
 // Which jar is full? Which jar is empty? (pre-K 4) Three of one container at one size: full to the top, empty and with room to spare.
@@ -59895,7 +59896,9 @@ function ok1YesNo4(rng) { const form = pick(rng, ['same', 'heavier', 'lighter'])
 // which one the balance will show heavier, from what the lesson says of the pair; down and up each half the time.
 // Never the presents here (ok1Pair4, not ok1Pair4b): this kind draws no balance, and only a balance tells which present is heavier.
 function ok1Down4(rng) { const [a, b] = ok1Pair4(rng); const [h, l] = ok1Ends(a, b); const down = rng() < 0.5; const ans = down ? h : l; const other = down ? l : h;
-  return { type: 'choice', story: `We put the ${ok1Name(a)} and the ${ok1Name(b)} on the balance.`, prompt: down ? 'Which one will go down?' : 'Which one will go up?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, aboutWords: ok1Keys(a, b),
+  // Which one is heavier is told first, either way round (pass QZ, the keyless read): nobody can see that the box is empty or how big the rock is.
+  const told = rng() < 0.5 ? `The ${ok1Name(h)} is heavier than the ${ok1Name(l)}.` : `The ${ok1Name(l)} is lighter than the ${ok1Name(h)}.`;
+  return { type: 'choice', story: `${told} We put them on the balance.`, prompt: down ? 'Which one will go down?' : 'Which one will go up?', choices: shuffle(rng, [`weigh:${a}`, `weigh:${b}`]), answer: `weigh:${ans}`, aboutWords: ok1Keys(a, b),
     explain: down ? `The ${ok1Name(h)}. It is heavier than the ${ok1Name(l)}, so its side goes down.` : `The ${ok1Name(l)}. It is lighter than the ${ok1Name(h)}, so its side goes up.`, visual: null, explainVisual: null,
     whyNot: { [`weigh:${other}`]: { name: `The ${ok1Name(other)}`, why: down ? 'is lighter, so its side goes up.' : 'is heavier, so its side goes down.' } }, alsoRight: [] }; }
 // The rock is heavier than the box. We put them on the balance. Which picture shows the balance now? (pre-K 4) What each weighs told, of
@@ -80172,10 +80175,12 @@ function oaFeel(rng, rows, faces) {
 // Which character did it: the lesson's two characters are always the two choices, and each row names the one its lines say did it.
 // The reason after a tap on the other character answers the question asked, in the lesson's words (Cat did not throw a ball.), and
 // names no other moment of the stories, since a reason is heard as a later question's setup too (round one's lesson reads, LO MF1).
+// A row may carry a setup that tells what each of the two does (pre-K 4's rows, since pass QZ's keyless read): a memory check comes back weeks later, when nobody
+// can know which of them it was, so the setup tells both and the child listens for the one asked about.
 function oaWho(rng, rows, pair) {
-  const { body: [prompt, who, explain, whyOther], keys } = oaRow(pick(rng, rows)); const other = pair.find((p) => p !== who);
+  const { body, keys } = oaRow(pick(rng, rows)); const [story, prompt, who, explain, whyOther] = body.length === 5 ? body : [null, ...body]; const other = pair.find((p) => p !== who);
   const choices = shuffle(rng, pair.map((p) => `pic:${p}`));
-  return { type: 'choice', story: null, prompt, choices, answer: `pic:${who}`, explain, visual: null, explainVisual: null,
+  return { type: 'choice', story, prompt, choices, answer: `pic:${who}`, explain, visual: null, explainVisual: null,
     whyNot: { [`pic:${other}`]: { name: capFirst(other), why: whyOther } }, alsoRight: [], saysFirstOf: keys, asksFirstOf: keys };
 }
 // Which thing in the stories: two of the lesson's own drawings, each the answer of one row and the wrong choice of another. A row's
@@ -80435,36 +80440,37 @@ const WH4_WAY = [
   ['Cat turns and turns the lid, just like before.', 'The same way', 'Cat keeps turning the lid the very same way.', 'k:cat-tighter'],
   ['Fox takes a big step closer, and then he throws.', 'Another way', 'Fox throws from a different spot, closer to the bucket.', 'k:fox-another'],
   ['Fox throws from a different spot, closer to the bucket.', 'Another way', 'Fox does not throw from the same spot, so it is a different way.', 'k:fox-another'],
-  ['Cat turns the lid the way her grandpa said.', 'Another way', 'Cat turns the lid the other way, not the same way.', 'k:cat-other'],
-  ['Cat tries what her grandpa said, and pop, the jar opens.', 'Another way', 'Cat tries her grandpa\'s way, turning the lid the other way.', 'k:cat-other cat-help'],
+  ['Before, Cat turned the lid to the right. Now she turns it to the left.', 'Another way', 'Cat turns the lid the other way, not the same way.', 'k:cat-other'],
+  ['Cat turns the lid to the right, and it stays shut. She turns it to the left, and pop, the jar opens.', 'Another way', 'Cat turns the lid the other way, not just like before.', 'k:cat-other cat-help'],
 ];
 // When it is hard: who did it, Fox or Cat, five rows each. Each reason answers its own question (Cat did not throw a ball.), where a tap
 // on Cat had heard "Cat wanted to open a jar, not throw a ball." beside Who felt a little worried? (LO MF1).
+// Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
 const WH4_WHO = [
-  ['Who tried something new?', 'fox', 'Fox. He had never thrown a ball into a bucket before.', 'did not throw a ball.', 'k:fox-new'],
-  ['Who felt a little worried, with a wiggly mouth?', 'fox', 'Fox. Trying something new can feel that way, and that is okay.', 'did not feel worried.', 'k:fox-worried'],
-  ['Who counted to five, slowly?', 'fox', 'Fox. He said the numbers slowly, and he felt calm again.', 'did not count to five.', 'k:fox-count'],
-  ['Who took a big step closer?', 'fox', 'Fox. He tried another way, and the ball went in.', 'did not throw a ball.', 'k:fox-another'],
-  ['Who felt frustrated when the ball missed the bucket?', 'fox', 'Fox. The ball missed, and his eyebrows squeezed down.', 'did not throw a ball.', 'k:fox-mad fox-miss'],
-  ['Whose jar lid would not come off?', 'cat', 'Cat. She wanted to open a jar, but the lid would not come off.', 'did not open a jar.', 'k:cat-jar'],
-  ['Who asked a grandpa for help?', 'cat', 'Cat. She asked, can you help me, please?', 'did not ask a grandpa for help.', 'k:cat-help'],
-  ['Whose jar lid only got tighter?', 'cat', 'Cat. She turned the lid the same way, and it got tighter.', 'did not open a jar.', 'k:cat-tighter'],
-  ['Who turned a lid the other way?', 'cat', 'Cat. She turned the lid the other way.', 'did not open a jar.', 'k:cat-other'],
-  ['Who opened the jar?', 'cat', 'Cat. Pop, the jar opened, and Cat opened it herself.', 'did not open a jar.', 'k:cat-opens'],
+  ['Cat turns the lid the same way again, and Fox throws a ball for the very first time.', 'Who tries something new?', 'fox', 'Fox. He throws a ball for the very first time.', 'turns the lid the same way again.', 'k:fox-new'],
+  ['Fox\'s mouth is a little wiggly, and Cat smiles a big smile.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
+  ['Cat rests a little while, and Fox says one, two, three, four, five, slowly.', 'Who counts to five?', 'fox', 'Fox. He says the numbers slowly, and he feels calm again.', 'rests a little while.', 'k:fox-count'],
+  ['Fox takes a big step closer to the bucket, and Cat turns the lid the same way.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
+  ['The ball misses, and Fox\'s eyebrows squeeze down. The jar opens, and Cat smiles.', 'Who feels frustrated?', 'fox', 'Fox. The ball misses, and his eyebrows squeeze down.', 'smiles, because the jar opens.', 'k:fox-mad fox-miss'],
+  ['Fox\'s ball misses the bucket, and Cat\'s lid will not come off.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
+  ['Cat says, can you help me, please? Fox counts to five, slowly.', 'Who asks for help?', 'cat', 'Cat. She asks, can you help me, please?', 'counts to five, slowly.', 'k:cat-help'],
+  ['Fox throws the ball, and it misses. Cat turns the lid, and it gets tighter.', 'Whose lid gets tighter?', 'cat', 'Cat. She turns the lid the same way, and it gets tighter.', 'throws a ball, and it misses.', 'k:cat-tighter'],
+  ['Cat turns the lid the other way, and Fox throws the ball just like before.', 'Who tries another way?', 'cat', 'Cat. She turns the lid the other way.', 'throws the ball just like before.', 'k:cat-other'],
+  ['Fox\'s ball goes in the bucket, and Cat\'s jar opens.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
 ];
 // When it is hard: yes or no about the lines, six of each.
 const WH4_YESNO = [
   ['Fox felt worried to try something new. Is that okay?', 'Yes', 'Yes. Trying something new can feel that way, and that is okay.', 'would mean feeling worried is not okay, but it is okay.', 'k:fox-worried'],
   ['Is frustrated a kind of mad feeling?', 'Yes', 'Yes. Frustrated is a kind of mad feeling, when something will not work.', 'would mean frustrated is not a mad feeling, but it is a kind of mad.', 'k:def-frustrated'],
-  ['Did Fox take a big step closer to the bucket?', 'Yes', 'Yes. Fox tried another way, and he took a big step closer.', 'would mean Fox did not step closer, but he did.', 'k:fox-another'],
-  ['When Cat turned the lid the same way, did it get tighter?', 'Yes', 'Yes. Cat turned it and turned it, and it only got tighter.', 'would mean the lid did not get tighter, but it did.', 'k:cat-tighter'],
+  ['The ball misses, so Fox steps closer and throws again.', 'Does he try another way?', 'Yes', 'Yes. Fox takes a step closer, and that is another way.', 'would mean Fox throws the same way, but he steps closer.', 'k:fox-another'],
+  ['Cat turns the lid the same way, and it gets tighter.', 'Is it harder to open now?', 'Yes', 'Yes. The lid is tighter now, so it is harder to open.', 'would mean the lid is not harder to open, but it got tighter.', 'k:cat-tighter'],
   ['Is asking for help a smart thing to do?', 'Yes', 'Yes. Asking for help is a smart thing to do.', 'would mean asking for help is not smart, but it is.', 'k:smart'],
   ['Does practice help many hard things get easier?', 'Yes', 'Yes. With practice, many hard things can get easier.', 'would mean practice does not help, but it can help hard things get easier.', 'k:practice'],
   ['Does every try work?', 'No', 'No. Sometimes a try still does not work, and that is okay.', 'would mean every try works, but sometimes a try does not work.', 'k:try-works'],
-  ['Did Cat\'s grandpa open the jar for her?', 'No', 'No. Her grandpa said how, and Cat opened the jar herself.', 'would mean her grandpa opened the jar, but Cat opened it.', 'k:cat-opens'],
-  ['Did the ball go in the bucket the very first time?', 'No', 'No. It missed, and it missed again, and then Fox tried another way.', 'would mean the ball went in the first time, but it missed.', 'k:fox-miss'],
-  ['When the ball went in, did Fox throw from the same spot as before?', 'No', 'No. Fox took a big step closer, and then the ball went in.', 'would mean Fox threw from the same spot, but he stepped closer.', 'k:fox-another'],
-  ['Did Cat open the jar by turning the lid the same way?', 'No', 'No. Cat opened it by turning the lid the other way.', 'would mean the same way opened the jar, but the other way did.', 'k:cat-other'],
+  ['Cat\'s grandpa says how, and Cat turns the lid and opens the jar.', 'Does her grandpa open it for her?', 'No', 'No. Her grandpa says how, and Cat opens the jar herself.', 'would mean her grandpa opens the jar, but Cat opens it.', 'k:cat-opens'],
+  ['Fox throws, and the ball misses. He steps closer, and it goes in.', 'Does it go in the very first time?', 'No', 'No. It misses, and then Fox tries another way.', 'would mean the ball goes in the first time, but it misses.', 'k:fox-miss'],
+  ['The ball misses from far away. Fox steps closer, and it goes in.', 'Does he throw from the same spot as before?', 'No', 'No. Fox steps closer, and then the ball goes in.', 'would mean Fox throws from the same spot, but he steps closer.', 'k:fox-another'],
+  ['Cat turns the lid one way, and it stays shut. She turns it the other way, and it opens.', 'Does the same way open it?', 'No', 'No. Cat opens it by turning the lid the other way.', 'would mean the same way opens the jar, but the other way does.', 'k:cat-other'],
   ['Does a short break mean you never come back?', 'No', 'No. You take a short break, and then you come back.', 'would mean you never come back, but after a short break you come back.', 'k:def-break'],
 ];
 
@@ -80501,19 +80507,18 @@ const SW4_NAME = [
 // comes first" beside the setup's crayons).
 const SW4_STEPS = { block: 'blocks', book: 'books', 'crayon~many': 'crayons' };
 // Stay with it: who did it, Frog or Owl, five rows each. Each reason answers its own question.
+// Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
 const SW4_WHO = [
-  ['Who checked the rug to see what was left?', 'frog', 'Frog. He looked at what was left, a few more blocks.', 'did not clean up the blocks.', 'k:frog-left'],
-  ['Who picked up one block, and then the next block?', 'frog', 'Frog. He went one at a time.', 'did not clean up the blocks.', 'k:frog-one'],
-  ['Who said, first I finish cleaning up, and then I can play?', 'frog', 'Frog. He finished cleaning up first, and then he could play.', 'did not clean up the blocks.', 'k:frog-bear'],
-  ['Who came back to the job after a loud noise?', 'frog', 'Frog. The noise pulled him away, and then he came back to his job.', 'did not clean up the blocks.', 'k:frog-noise'],
-  ['Who put the last crayon in the box?', 'frog', 'Frog. He stayed with his job until the end.', 'did not clean up the blocks.', 'k:frog-last'],
-  ['Who sat in a spot and turned toward the teacher?', 'owl', 'Owl. She sat in her spot and turned toward her teacher.', 'was not at circle time.', 'k:owl-spot'],
-  ['Who had a question at circle time?', 'owl', 'Owl. She kept her question in her mind until it was her turn.', 'was not at circle time.', 'k:owl-question'],
-  ['Who kept a question in mind until it was time to ask?', 'owl', 'Owl. She waited for her turn, and then she asked.', 'was not at circle time.', 'k:owl-question owl-turn'],
-  ['Who kept a quiet mouth at circle time?', 'owl', 'Owl. She kept a quiet mouth and her hands to herself.', 'was not at circle time.', 'k:owl-quiet'],
-  // Since the fix round (LO SC9): "Who brought a mind back to the teacher and the book?", which no one says, gave way to the end of
-  // Owl's story, in the words of line 11.
-  ['Who listened to the story all the way to the last page?', 'owl', 'Owl. She brought her mind back to the book, and she listened to the end.', 'was not at circle time.', 'k:owl-page owl-back'],
+  ['Owl listens to a book, and Frog checks the rug for more blocks.', 'Who looks at what is left?', 'frog', 'Frog. He looks at what is left, a few more blocks.', 'listens to a book.', 'k:frog-left'],
+  ['Frog picks up one block, and then the next. Owl sits in her spot.', 'Who goes one at a time?', 'frog', 'Frog. He picks up one block, and then the next.', 'sits in her spot.', 'k:frog-one'],
+  ['Owl listens to a book. Frog says, first I finish cleaning up, and then I can play.', 'Who finishes a job first?', 'frog', 'Frog. He finishes cleaning up first, and then he can play.', 'listens to a book.', 'k:frog-bear'],
+  ['A loud noise pulls Frog away, and then he picks up blocks again. Owl waits for her turn.', 'Who comes back to a job?', 'frog', 'Frog. The noise pulls him away, and then he comes back to his job.', 'waits for her turn.', 'k:frog-noise'],
+  ['Frog puts the last crayon in the box, and Owl turns toward her teacher.', 'Who finishes cleaning up?', 'frog', 'Frog. He stays with his job until the end.', 'turns toward her teacher.', 'k:frog-last'],
+  ['Frog picks up blocks, and Owl turns toward her teacher.', 'Who gets ready to listen?', 'owl', 'Owl. She sits in her spot and turns toward her teacher.', 'picks up blocks.', 'k:owl-spot'],
+  ['Owl has a question, and Frog has a block.', 'Who waits for a turn to ask?', 'owl', 'Owl. She keeps her question in her mind until it is her turn.', 'has a block, and no question.', 'k:owl-question'],
+  ['Frog keeps a crayon in his hand, and Owl keeps a question in her mind.', 'Who has something to ask?', 'owl', 'Owl. She waits for her turn, and then she asks.', 'keeps a crayon in his hand.', 'k:owl-question owl-turn'],
+  ['Frog calls out, I am done! Owl keeps a quiet mouth.', 'Who is quiet?', 'owl', 'Owl. She keeps a quiet mouth and her hands to herself.', 'calls out that he is done.', 'k:owl-quiet'],
+  ['Owl listens to the very last page, and Frog puts books in the box.', 'Who stays until the end of the story?', 'owl', 'Owl. She listens to the very last page.', 'puts books in the box.', 'k:owl-page owl-back']
 ];
 // Stay with it: is the job, the story or the song done, each asked Yes as often as No, each told by what the setup says is still to do,
 // in the words the lesson's lines say (the fix round: a floor, an empty box, a lid, a middle page and a part of a song had been said by
@@ -80537,18 +80542,18 @@ const SW4_DONE = [
 // Stay with it: yes or no about the lines, six of each, each in the lines' words (the fix round: stop, once, only, leave and talking
 // were said by no line).
 const SW4_YESNO = [
-  ['Did Frog pick up one block at a time?', 'Yes', 'Yes. Frog picked up one block, and then the next block.', 'would mean Frog did not go one at a time, but he did.', 'k:frog-one'],
+  ['Frog picks up one block, and then the next.', 'Does he go one at a time?', 'Yes', 'Yes. Frog picks up one block, and then the next block.', 'would mean Frog does not go one at a time, but he does.', 'k:frog-one'],
   ['Does first come before next?', 'Yes', 'Yes. First comes before next, and last comes at the end.', 'would mean first does not come before next, but it does.', 'k:def-order'],
-  ['Did Frog come back to his job after the loud noise?', 'Yes', 'Yes. The noise pulled him away, and then he came back to his job.', 'would mean Frog did not come back, but he did.', 'k:frog-noise'],
+  ['A loud noise pulls Frog away, and then he picks up blocks again.', 'Does he come back to his job?', 'Yes', 'Yes. The noise pulls him away, and then he comes back to his job.', 'would mean Frog does not come back, but he does.', 'k:frog-noise'],
   ['Do children listen in different ways?', 'Yes', 'Yes. Children listen in different ways, and that is okay.', 'would mean children all listen one way, but they listen in different ways.', 'k:listen-ways'],
-  ['Did Owl wait for her turn to ask her question?', 'Yes', 'Yes. Owl kept her question in her mind until it was her turn.', 'would mean Owl did not wait, but she waited for her turn.', 'k:owl-turn'],
-  ['Did Frog finish cleaning up before he played?', 'Yes', 'Yes. Frog said, first I finish cleaning up, and then I can play.', 'would mean Frog played first, but he finished cleaning up first.', 'k:frog-bear'],
-  ['When Bear called, did Frog play first?', 'No', 'No. Frog said, first I finish cleaning up, and then I can play.', 'would mean Frog played first, but he finished cleaning up first.', 'k:frog-bear'],
+  ['Owl has a question, and she asks it when her teacher says, your turn.', 'Does she wait for her turn?', 'Yes', 'Yes. Owl keeps her question in her mind until it is her turn.', 'would mean Owl does not wait, but she waits for her turn.', 'k:owl-turn'],
+  ['Frog puts the last crayon away, and then he plays.', 'Does he finish cleaning up first?', 'Yes', 'Yes. Frog finishes cleaning up first, and then he plays.', 'would mean Frog plays first, but he finishes cleaning up first.', 'k:frog-bear'],
+  ['Bear calls, come play! Frog says, first I finish cleaning up.', 'Does Frog play first?', 'No', 'No. Frog says, first I finish cleaning up, and then I can play.', 'would mean Frog plays first, but he finishes cleaning up first.', 'k:frog-bear'],
   ['Does last come before first?', 'No', 'No. First comes first, next comes next, and last comes at the end.', 'would mean last comes before first, but last comes at the end.', 'k:def-order'],
-  ['Did Owl ask her question before her turn?', 'No', 'No. Owl waited until it was her turn, and then she asked.', 'would mean Owl asked before her turn, but she waited for her turn.', 'k:owl-turn'],
-  ['Did Frog pick up all the blocks together?', 'No', 'No. Frog put the blocks away one at a time.', 'would mean the blocks went away all together, but Frog went one at a time.', 'k:frog-one'],
+  ['Owl\'s teacher says, your turn, and then Owl asks.', 'Does she ask before her turn?', 'No', 'No. Owl waits until it is her turn, and then she asks.', 'would mean Owl asks before her turn, but she waits for her turn.', 'k:owl-turn'],
+  ['Frog picks up one block, and then the next.', 'Does he pick up all the blocks together?', 'No', 'No. Frog puts the blocks away one at a time.', 'would mean the blocks go away all together, but Frog goes one at a time.', 'k:frog-one'],
   ['Do all children listen in one way?', 'No', 'No. Children listen in different ways, and that is okay.', 'would mean there is one way to listen, but children listen in different ways.', 'k:listen-ways'],
-  ['When Frog was done, were the crayons on the rug?', 'No', 'No. Frog put the last crayon in the box.', 'would mean the crayons stayed on the rug, but Frog put them in the box.', 'k:frog-last'],
+  ['Frog puts the last crayon in the box.', 'Are the crayons still on the rug?', 'No', 'No. Frog puts the last crayon in the box.', 'would mean the crayons stay on the rug, but Frog puts them in the box.', 'k:frog-last'],
 ];
 Object.assign(GENERATORS, {
   // Try again (pre-K 3): how Bear or Rabbit feels, by the face's sign the setup says.
@@ -80849,16 +80854,16 @@ const CY4_FACT = { 'Why do we put the lid back on the glue?': 'The glue can dry 
   'Why do we use a little dot of glue?': 'A little dot of glue is just enough.', 'Why do we put things back in their home?': 'In their home, everyone can find them.',
   'Why do we pick up a crayon that fell?': 'Someone can step on a crayon that fell.' };
 // Who: Pedro or Beatrix, by what the lines say each one does, four rows each, each keyed by the fact it states.
+// Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
 const CWHO4 = [
-  ['Who builds with the blocks?', 'Pedro', 'Pedro. Pedro builds with the blocks.', 'does not build with the blocks.', ['care blocks']],
-  ['Who turns a page at its corner?', 'Beatrix', 'Beatrix. Beatrix turns a page of the book at its corner, gently.', 'does not turn the page.', ['care page']],
-  // Beatrix puts the glue's lid back on (line 5), so she is said not to use the little dot, which Pedro uses (round one's lesson read).
-  ['Who uses a little dot of glue?', 'Pedro', 'Pedro. Pedro uses a little dot of glue, not a lot.', 'does not use the little dot of glue.', ['care glue']],
-  ['Who washes the paintbrush in a jar of water?', 'Beatrix', 'Beatrix. Beatrix finishes painting, and she washes her paintbrush in a jar of water.', 'does not wash the paintbrush.', ['care brush']],
-  ['Who puts the cap back on the marker?', 'Pedro', 'Pedro. Pedro puts the cap back on the marker.', 'does not put the cap back on the marker.', ['care cap']],
-  ['Who puts the lid back on the glue?', 'Beatrix', 'Beatrix. Beatrix puts the lid back on the glue.', 'does not put the lid back on the glue.', ['care lid']],
-  ['Who puts the blocks back?', 'Pedro', 'Pedro. Pedro puts the blocks back in their bin, all by himself.', 'does not put the blocks back.', ['care home']],
-  ['Who picks up a crayon that fell?', 'Beatrix', 'Beatrix. Beatrix checks the floor, and she picks up a crayon that fell.', 'does not pick up the crayon.', ['care floor']]];
+  ['Pedro builds with the blocks, and Beatrix throws them.', 'Who uses the blocks the right way?', 'Pedro', 'Pedro. Pedro builds with the blocks, not throwing them.', 'throws the blocks, and blocks are for building.', ['care blocks']],
+  ['Pedro pulls a page from the middle, and Beatrix turns a page at its corner.', 'Who takes care of the book?', 'Beatrix', 'Beatrix. Beatrix turns a page of the book at its corner, gently.', 'pulls a page from the middle, and the page can tear.', ['care page']],
+  ['Beatrix uses a lot of glue, and Pedro uses a little dot.', 'Who uses just enough?', 'Pedro', 'Pedro. Pedro uses a little dot of glue, not a lot.', 'uses a lot of glue, and a little dot is just enough.', ['care glue']],
+  ['Beatrix washes her paintbrush, and Pedro leaves paint on his.', 'Who takes care of a paintbrush?', 'Beatrix', 'Beatrix. Beatrix washes her paintbrush, so no paint is left on it.', 'leaves paint on his paintbrush.', ['care brush']],
+  ['Beatrix leaves the cap off her marker, and Pedro puts the cap back on his.', 'Whose marker does not dry out?', 'Pedro', 'Pedro. Pedro puts the cap back on, so his marker does not dry out.', 'leaves the cap off, so her marker can dry out.', ['care cap']],
+  ['Beatrix puts the lid back on her glue, and Pedro leaves the lid off his.', 'Whose glue does not dry out?', 'Beatrix', 'Beatrix. Beatrix puts the lid back on, so her glue does not dry out.', 'leaves the lid off, so his glue can dry out.', ['care lid']],
+  ['Pedro puts his blocks back in their bin, and Beatrix leaves hers on the floor.', 'Who takes care of the blocks?', 'Pedro', 'Pedro. Pedro puts the blocks back in their bin, all by himself.', 'leaves her blocks on the floor.', ['care home']],
+  ['Pedro walks past a crayon on the floor, and Beatrix picks it up.', 'Who takes care of the crayon?', 'Beatrix', 'Beatrix. Beatrix picks up the crayon, so nobody steps on it.', 'walks past the crayon on the floor.', ['care floor']]];
 // All by yourself (lines 9, 11 and 12): what you do when nobody asks you to, and when a friend has lots to put away; the wrong choices
 // are line 11's waiting to be asked, line 5's lid and cap left off, line 10's things on the floor and line 12's walking away. Helping a
 // friend put the blocks away is keyed by putting things back too, since that is what it is, so in rounds it comes up about as often as
@@ -80963,8 +80968,8 @@ Object.assign(GENERATORS, {
     return { type: 'choice', story: null, prompt, choices: shuffle(rng, [right, wrong]), answer: right, explain, visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why: `is not why. ${CY4_FACT[prompt]}` } }, alsoRight: [], aboutWords: about }; },
   // Take care of our things (pre-K 4): who did it, Pedro or Beatrix, as the lines tell it.
-  'p4-care-who': (rng) => { const [prompt, answer, explain, why, about] = pick(rng, CWHO4); const other = answer === 'Pedro' ? 'Beatrix' : 'Pedro';
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, ['Pedro', 'Beatrix']), answer, explain, visual: null, explainVisual: null, whyNot: { [other]: { name: other, why } }, alsoRight: [], aboutWords: about }; },
+  'p4-care-who': (rng) => { const [story, prompt, answer, explain, why, about] = pick(rng, CWHO4); const other = answer === 'Pedro' ? 'Beatrix' : 'Pedro';
+    return { type: 'choice', story, prompt, choices: shuffle(rng, ['Pedro', 'Beatrix']), answer, explain, visual: null, explainVisual: null, whyNot: { [other]: { name: other, why } }, alsoRight: [], aboutWords: about }; },
   // Take care of our things (pre-K 4): what you do all by yourself, when nobody asks you, and when a friend has lots to put away.
   'p4-care-self': (rng) => obTwo(rng, pick(rng, CS4)),
   // Take care of our things (pre-K 4): yes or no about what the lines say.
@@ -81267,15 +81272,15 @@ const RULES3_WHICH = [
 // you wash your hands, told a first wrong tap that the soap came next, and the soap's said it comes next where the next was snack).
 const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, which comes after your coat.', banana: 'is for snack, and snack comes last.' };
 const RULES3_NEXT = [
-  ['Gordon comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
-  ['Frankie comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
-  ['You come into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
-  ['Gordon hangs his coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
-  ['Frankie hangs her coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
-  ['You hang your coat on its hook.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
-  ['Gordon washes his hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
-  ['Frankie washes her hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
-  ['You wash your hands with soap.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']]];
+  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. He just came into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
+  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. She just came into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
+  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. You just came into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat']],
+  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. He just hung up his coat.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. She just hung up her coat.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. You just hung up your coat.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['routine soap', 'rules coat']],
+  ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. He just washed his hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
+  ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. She just washed her hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']],
+  ['At school, you hang your coat on its hook, then you wash your hands with soap, and last you have a banana. You just washed your hands.', 'What comes next?', 'banana', 'The banana. Then it is snack time.', ['routine snack']]];
 // After a reminder: what Gordon or Frankie can do, stop and fix it, beside going on as before, which the lines say is not safe, not
 // gentle or not our routine, four moments each (the lines' own two among them: Gordon running to the blocks, Frankie shouting for the
 // crayon). The answer is the longer button on half the rows of each child's question, so a later round, which avoids the last rounds'
@@ -81355,29 +81360,32 @@ const RULES4_FIX = [
 // the door's reason, after you wash your hands, told a first wrong tap that the soap came next): the plate goes first, the soap comes
 // after the plate, and the door comes last.
 const RULES4_STEP = { plate: 'goes away first, after lunch.', soap: 'is for washing your hands, which comes after your plate.', door: 'comes last, when you line up to go outside.' };
+// The order is told before it is asked about (pass QZ, the keyless read): after a plate is put away a child may go straight out to play, so only the telling
+// makes one picture right.
 const RULES4_NEXT = [
-  ['Bertie has lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate', 'rules routine']],
-  ['You have lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate']],
-  ['We have lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate']],
-  ['Bertie puts his plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules wash', 'rules routine']],
-  ['You put your plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules wash']],
-  ['We put our plates away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules wash']],
-  ['Bertie washes his hands with soap.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules door', 'rules routine']],
-  ['You wash your hands with soap.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules door']],
-  ['We wash our hands with soap.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules door']]];
+  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just finished lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate', 'rules routine']],
+  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just finished lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate']],
+  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just finished lunch.', 'What comes next?', 'plate', 'The plate. First, put your plate away.', ['rules plate']],
+  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just put his plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules wash', 'rules routine']],
+  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just put your plate away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules wash']],
+  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just put our plates away.', 'What comes next?', 'soap', 'The soap. Next, wash your hands with soap.', ['rules wash']],
+  ['After lunch, Bertie puts his plate away, then he washes his hands with soap, and last he lines up at the door. He just washed his hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules door', 'rules routine']],
+  ['After lunch, you put your plate away, then you wash your hands with soap, and last you line up at the door. You just washed your hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules door']],
+  ['After lunch, we put our plates away, then we wash our hands with soap, and last we line up at the door. We just washed our hands.', 'What comes next?', 'door', 'The door. Then line up at the door, to go outside.', ['rules door']]];
 // Who did it in the lines (pre-K 4): Bertie, who stopped, thought and reminded himself, or Faisal, who listened to a reminder and fixed
 // it, five rows each. The wrong child's reason says what that child did in the lines instead.
+// Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
 const RULES4_WHO = [
-  ['Who stopped and thought, and walked to the books?', 'Bertie', 'Bertie. He stopped and thought, and he walked to the books.', 'gave the ball back to his friend.', ['rules think', 'rules walk']],
-  ['Who said walking feet to himself?', 'Bertie', 'Bertie. He said walking feet to himself, and he walked.', 'listened to a reminder from his teacher.', ['rules think', 'rules walk']],
-  ['Who reminded himself?', 'Bertie', 'Bertie. Bertie reminded himself, when he stopped and thought.', 'listened to a reminder from his teacher.', ['rules think']],
-  ['Who did his routine by himself after lunch?', 'Bertie', 'Bertie. He did his routine by himself after lunch.', 'gave the ball back to his friend.', ['rules routine']],
-  ['Who put his plate away after lunch?', 'Bertie', 'Bertie. He put his plate away, and he did his routine by himself.', 'gave the ball back to his friend.', ['rules routine', 'rules plate']],
-  ['Who grabbed the ball from his friend?', 'Faisal', 'Faisal. He grabbed the ball, and then he fixed it.', 'stopped and thought, and walked to the books.', ['rules ball']],
-  ['Whose teacher said, gentle hands?', 'Faisal', 'Faisal. His teacher said, Faisal, gentle hands.', 'reminded himself, and walked to the books.', ['rules ball', 'rules hands']],
-  ['Who gave the ball back?', 'Faisal', 'Faisal. He gave the ball back, and he did not keep it.', 'walked to the books, with walking feet.', ['rules ball']],
-  ['Who asked, may I have a turn, please?', 'Faisal', 'Faisal. He asked for a turn, with kind words.', 'did his routine by himself after lunch.', ['rules ball', 'rules words']],
-  ['Who listened to a reminder?', 'Faisal', 'Faisal. He listened to a reminder, and he fixed it.', 'reminded himself, when he stopped and thought.', ['rules remind']]];
+  ['Faisal runs to the books, and Bertie walks to the books.', 'Who uses walking feet?', 'Bertie', 'Bertie. He walks to the books, with walking feet.', 'runs to the books, and we walk inside.', ['rules think', 'rules walk']],
+  ['Bertie says walking feet to himself, and the teacher says it to Faisal.', 'Who reminds himself?', 'Bertie', 'Bertie. He says walking feet to himself.', 'listens to a reminder from his teacher.', ['rules think', 'rules walk']],
+  ['The teacher points to the rules picture for Faisal, and Bertie remembers the rule by himself.', 'Who needs no reminder?', 'Bertie', 'Bertie. He remembers the rule by himself, so he reminds himself.', 'gets a reminder, a point at the rules picture.', ['rules think']],
+  ['Bertie does his routine by himself, and the teacher helps Faisal with his.', 'Who does it with no help?', 'Bertie', 'Bertie. He does his routine by himself.', 'does his routine with help from his teacher.', ['rules routine']],
+  ['Faisal leaves his plate on the table, and Bertie puts his plate away.', 'Who puts a plate away?', 'Bertie', 'Bertie. He puts his plate away, all by himself.', 'leaves his plate on the table.', ['rules routine', 'rules plate']],
+  ['Faisal grabs the ball, and Bertie asks for a turn.', 'Who needs gentle hands?', 'Faisal', 'Faisal. He grabs the ball, and gentle hands do not grab.', 'asks for a turn, with kind words.', ['rules ball']],
+  ['The teacher says, Faisal, gentle hands, and Bertie walks to the books.', 'Who gets a reminder from the teacher?', 'Faisal', 'Faisal. His teacher says, Faisal, gentle hands.', 'walks to the books, with no reminder.', ['rules ball', 'rules hands']],
+  ['Bertie puts a book back, and Faisal gives the ball back.', 'Who gives the ball back?', 'Faisal', 'Faisal. He gives the ball back, and he does not keep it.', 'puts a book back, not the ball.', ['rules ball']],
+  ['Faisal says, may I have a turn, please? Bertie says, good job!', 'Who asks for a turn?', 'Faisal', 'Faisal. He asks for a turn, with kind words.', 'says good job, and does not ask for a turn.', ['rules ball', 'rules words']],
+  ['Bertie remembers the rule by himself, and Faisal listens to his teacher.', 'Who listens to a reminder?', 'Faisal', 'Faisal. He listens to a reminder, and he fixes it.', 'remembers the rule by himself.', ['rules remind']]];
 // Yes or no about why the rules help, stopping to think, a reminder and practice (pre-K 4), a Yes row and a No row for each key, so no
 // key leans a round toward one answer, and do asked on Yes and No rows alike, so no one word tells the answer (part 58's bound); the row that names Bertie has its setup first, as pass OA's rows that name a child do. The
 // routine's order is the routine bank's alone, so no round asks it twice.
@@ -81424,8 +81432,8 @@ Object.assign(GENERATORS, {
   // Remember the rules (pre-K 4): what comes next in the after-lunch routine, the plate, washing hands with soap, or the door.
   'p4-rules-next': (rng) => rulesStepQuestion(rng, pick(rng, RULES4_NEXT), RULES4_STEP),
   // Remember the rules (pre-K 4): who did it in the lines, Bertie or Faisal.
-  'p4-rules-who': (rng) => { const [prompt, answer, explain, why, about] = pick(rng, RULES4_WHO); const other = answer === 'Bertie' ? 'Faisal' : 'Bertie';
-    return { type: 'choice', story: null, prompt, choices: shuffle(rng, ['Bertie', 'Faisal']), answer, explain, visual: null, explainVisual: null, whyNot: { [other]: { name: other, why } }, alsoRight: [], aboutWords: about }; },
+  'p4-rules-who': (rng) => { const [story, prompt, answer, explain, why, about] = pick(rng, RULES4_WHO); const other = answer === 'Bertie' ? 'Faisal' : 'Bertie';
+    return { type: 'choice', story, prompt, choices: shuffle(rng, ['Bertie', 'Faisal']), answer, explain, visual: null, explainVisual: null, whyNot: { [other]: { name: other, why } }, alsoRight: [], aboutWords: about }; },
   // Remember the rules (pre-K 4): yes or no about why the rules help, stopping to think, a reminder and the routine.
   'p4-rules-yesno': (rng) => yesNoRowQuestion(rng, pick(rng, RULES4_YESNO)),
 });

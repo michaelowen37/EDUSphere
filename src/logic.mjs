@@ -630,8 +630,9 @@ function whoAsks(fw, grade, code) {
   if (/^CASEL /.test(code)) return 'A national framework asks for:';   // CASEL's five are abilities, and it calls itself a framework
   return /^(?:RF|RL|RI|SL|W|L)\.|^(?:K|\d+)\.(?:CC|OA|NBT|NF|MD|G)\./.test(code) ? 'The Common Core asks:' : 'National standards ask:';
 }
-// A standard's published words in quotation marks, closed with a period where the published line has none.
-function guideQuote(text) { return `"${text}${/[.!?]$/.test(text) ? '' : '.'}"`; }
+// A standard's published words in quotation marks, closed with a period where the published line has none. A line that ends its last sentence
+// inside a bracket, "(Commutative property of addition.)", is closed already.
+function guideQuote(text) { return `"${text}${/[.!?]\)?$/.test(text) ? '' : '.'}"`; }
 // Every lesson's rows in the plans, gathered once for the whole curriculum, each with the grade of its plan.
 const GUIDE_ROWS_KEPT = new WeakMap();
 function guideRows(plans, id) {

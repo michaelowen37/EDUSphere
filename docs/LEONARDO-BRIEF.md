@@ -113,7 +113,7 @@ Until pass OG the set was planned for Nano Banana 2.1 in Leonardo. Mikey's scree
 
 ### Rows that depend on a side (pass QY)
 
-Nano Banana 3 sometimes mixes up left and right (What the model is weak at, above). In build 1's sheet 139 paintings and coloring pages and the 26 letter pages use the word for a side; most only place a thing, and a mirrored painting would still be true. In the rows below a mirrored painting would say something false, so each is held beside its prompt, side first, before it is kept, and painted again if the side is wrong. A drawing whose line or question depends on left or right would stay drawn if Mikey says so (pass QX's research, a question of his to settle), so no row has been moved for it.
+Nano Banana 3 sometimes mixes up left and right (What the model is weak at, above). In build 1's sheet about 140 paintings and coloring pages and the 26 letter pages use the word for a side; most only place a thing, and a mirrored painting would still be true. In the rows below a mirrored painting would say something false, so each is held beside its prompt, side first, before it is kept, and painted again if the side is wrong. A drawing whose line or question depends on left or right would stay drawn if Mikey says so (pass QX's research, a question of his to settle), so no row has been moved for it.
 
 | What the side carries | Rows |
 |---|---|

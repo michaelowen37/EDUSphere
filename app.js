@@ -17734,7 +17734,7 @@ function whoAsks(fw, grade, code) {
         return 'A national framework asks for:';
     return /^(?:RF|RL|RI|SL|W|L)\.|^(?:K|\d+)\.(?:CC|OA|NBT|NF|MD|G)\./.test(code) ? 'The Common Core asks:' : 'National standards ask:';
 }
-function guideQuote(text) { return `"${text}${/[.!?]$/.test(text) ? '' : '.'}"`; }
+function guideQuote(text) { return `"${text}${/[.!?]\)?$/.test(text) ? '' : '.'}"`; }
 const GUIDE_ROWS_KEPT = new WeakMap();
 function guideRows(plans, id) {
     if (!GUIDE_ROWS_KEPT.has(plans)) {
@@ -153824,7 +153824,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-30 02:10 AM CST';
+const BUILD_STAMP = '2026-12-30 02:20 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

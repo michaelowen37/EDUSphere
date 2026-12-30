@@ -11,7 +11,7 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 ## December 30, 2026 (a printed guide of things to do together)
 
-- You can print a guide of things to do together with a child. On the student's report, look under Print this report and tap Print the Guide. A screen can teach a lot, but it can't hear a child talk or watch a child pour water into a cup. So the guide takes the new lessons the child passed in the last two weeks, ten at the most, and gives you one small thing to do for each. Most take about five minutes, and you don't have to do them all.
+- You can print a guide of things to do together with a child. On the student's report, look under Print this report and tap Print the Guide. The button is there when the student has a course from pre-K 3 to first grade. A screen can teach a lot, but it can't hear a child talk or watch a child pour water into a cup. So the guide takes the new lessons the child passed in the last two weeks, ten at the most, and gives you one small thing to do for each. Most take about five minutes, and you don't have to do them all.
 - Each course from pre-K 3 to first grade has a guide of its own, too. In the list of courses on the report, tap Guide beside Preview. It is the same for every child, so it works well for a class or a home that is planning ahead. The box tells you about how many pages it takes before you print.
 - Under most of the activities you will see the school goal it goes with, in the words teachers use. There is a box to tick on the paper when you have done one. The app doesn't know what you did together, and it saves nothing about it.
 

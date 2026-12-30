@@ -369,12 +369,12 @@ step "13t/13 each record kept in IndexedDB, moved once from localStorage, and th
 # seconds in a run alone beside other agents' work, so its limit was 300, about twice its time. With round one's fixes (11 checks) pass
 # OE's check.sh run took 216 of the 300 (its NOTE), so its limit is 430, about twice that.
 step "13u/13 a quick look's cover, as a child meets it" /tmp/edu_quick.txt && { run "the quick look" 430 node tests/e2e/quick-look.mjs 2>&1 | tail -1 | tee /tmp/edu_quick.txt; grep -q " 0 failed" /tmp/edu_quick.txt || failed; }
-# The run's end (finish, above): a step stopped at its limit, or one past two thirds of it, is named again, then the verdict, and after it
-# the run's step times when CHECK_TIMES_FILE is set; the exit code is the verdict's, as before.
 # The guide of things to do together, on paper (pass QY, EARMARKS L61): a student's guide with five, ten and thirty lessons passed and with
 # none, and the guides of six courses in Texas and outside it, printed as letter pages and read sheet by sheet: how many come out beside the
 # number the page says first, every lesson whole on one sheet, whose guide it is on each, nothing of the screen, nothing saved; a print left
 # open past the educator's quiet minute; the back button; and the box on a small phone in both themes. It took 61 seconds in pass QY
 # beside three other browsers and the rules test, so its limit is 200, about three times that.
 step "13z/13 the guide of things to do together, printed" /tmp/edu_guide.txt && { run "the printed guide" 200 node tests/e2e/guide-print.mjs > /tmp/edu_guide_print.log 2>&1; tail -1 /tmp/edu_guide_print.log | tee /tmp/edu_guide.txt; grep -q " 0 failed" /tmp/edu_guide.txt || failed; }
+# The run's end (finish, above): a step stopped at its limit, or one past two thirds of it, is named again, then the verdict, and after it
+# the run's step times when CHECK_TIMES_FILE is set; the exit code is the verdict's, as before.
 finish || exit 1

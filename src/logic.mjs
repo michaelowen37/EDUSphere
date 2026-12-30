@@ -30283,7 +30283,7 @@ function HISTORYK_PILGRIMS_MODULES() { return [
       example: { kind: 'atlas', show: 'ocean.england.mass.go.names', caption: 'West, from England to Massachusetts.' },
       pictures: [{ serial: 'P648', alt: 'A small wooden ship with three masts and big white sails on a wide blue ocean', step: 1 }, { serial: 'P649', alt: 'A mother, a father and two children in plain clothes of long ago, standing close together to pray and worship', step: 3 }],
       script: [
-        { say: 'Orson floats a toy boat in a tub. He puts one little person on it, and then ten more. Now the boat is very full! Once, a real ship was very full, too.', show: { kind: 'civic', show: 'mayf.tub' } },
+        { say: 'Klaus floats a toy boat in a tub. He puts one little person on it, and then ten more. Now the boat is very full! Once, a real ship was very full, too.', show: { kind: 'civic', show: 'mayf.tub' } },
         { say: 'The Mayflower was a ship made of wood. It had no engine. What pushed the ship along? The wind, in its big sails.', show: { kind: 'civic', show: 'pil.ship' } },
         { say: 'Who sailed on it? About one hundred people. We call them the Pilgrims. They came from England, and the red ring on this map is around England.', show: { kind: 'civic', show: 'mayf.eng' } },
         { say: 'Why did they leave their homes? They were Christians, and they wanted to worship in their own way. To worship is to pray and sing to God. In England, they were not allowed to do it their way.', show: { kind: 'civic', show: 'pil.pray' } },
@@ -30437,7 +30437,7 @@ function HISTORYK_LOOKING_MODULES() { return [
       example: { kind: 'civic', show: 'line.qxdvisit.qxdsnip.qxdship', caption: 'The beginning, the middle and the end of the story her family told.' },
       pictures: [{ serial: 'P654', alt: 'A woman in a white cap and a long blue dress holding scissors in one hand and a white paper star with five points in the other', step: 5 }],
       script: [
-        { say: 'Kamaria\'s grandma tells a story about when she was small. It is not in any book. A family can keep a story by telling it, again and again.', show: { kind: 'civic', show: 'ross.tell' } },
+        { say: 'Finola\'s grandma tells a story about when she was small. It is not in any book. A family can keep a story by telling it, again and again.', show: { kind: 'civic', show: 'ross.tell' } },
         { say: 'Betsy Ross\'s family kept a story like that. Betsy lived long ago, when our country was new. Her work was sewing. She sewed curtains, covers for beds, and flags.', show: { kind: 'civic', show: 'ross.shop' } },
         { say: 'Here is the story her family told. This is the beginning. Three men came to Betsy\'s shop with a drawing of a flag, and one of them was George Washington!', show: { kind: 'civic', show: 'ross.visit' } },
         { say: 'Can you make this flag, they asked. Betsy did not know if she could. She said that she would try.', show: { kind: 'civic', show: 'ross.visit' } },

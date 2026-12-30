@@ -15348,6 +15348,36 @@ const PRINT_STYLES = () => `
   .edu-map .edu-map-row, .edu-map .edu-map-source { display: block !important; padding: 3px 0 !important; break-inside: avoid; }
   .edu-map .edu-map-source { break-after: avoid; }
   .edu-map .edu-no-print { display: none !important; }
+  /* The guide of things to do together (pass QY) prints alone, in place, so it runs onto as many sheets as it needs: everything beside it
+     leaves the page. It is laid out as one table, as the map's subjects are, so the line at its top, whose guide this is, stands again
+     on every sheet, and a lesson never parts from its title. */
+  body.edu-guide-mode { page: eduguide; }
+  @page eduguide { margin: 0.6in; }
+  body.edu-guide-mode .edu-wrap > :not(.edu-guide) { display: none !important; }
+  body.edu-guide-mode .edu-page { padding: 0 !important; min-height: 0 !important; background: none !important; }
+  body.edu-guide-mode .edu-frame-bottom { display: none !important; }
+  body.edu-guide-mode .edu-wrap { max-width: none !important; min-height: 0 !important; zoom: 1 !important; padding: 0 !important; }
+  .edu-guide { font-size: 13.5px; line-height: 1.42; color: #24291F; }
+  .edu-guide p, .edu-guide li { font-size: 13.5px; margin: 0 0 6px; }
+  .edu-guide h1 { font-size: 23px; line-height: 1.2; margin: 6px 0 8px; }
+  .edu-guide h2 { font-size: 16px; line-height: 1.3; margin: 0 0 3px; }
+  .edu-guide-sheet { display: table; width: 100%; }
+  .edu-guide-head { display: table-header-group; break-inside: avoid; break-after: avoid; }
+  .edu-guide-head > div { display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; padding: 0 0 3px; margin: 0 0 9px; border-bottom: 1.5px solid #5C6355; }
+  .edu-guide-body { display: table-row-group; }
+  .edu-guide-lesson { break-inside: avoid; padding: 9px 0 3px; border-bottom: 1px solid #B9BFB1; }
+  .edu-guide-lesson h2 { position: relative; padding-left: 24px; }
+  .edu-guide-lesson p { padding-left: 24px; }
+  .edu-guide-box { position: absolute; left: 0; top: 3px; width: 13px; height: 13px; border: 1.5px solid #5C6355; border-radius: 2px; box-sizing: border-box; }
+  .edu-guide-when { font-size: 13px; font-weight: 400; white-space: nowrap; }
+  .edu-guide-back { padding-top: 14px; }
+  .edu-guide-back h2, .edu-guide-back .edu-guide-lead { break-after: avoid; }
+  .edu-guide-back li { break-inside: avoid; margin: 0 0 3px; }
+  .edu-guide-back ul { margin: 0 0 8px; padding: 0 0 0 20px; }
+  .edu-guide-cards { columns: 2; column-gap: 0.35in; }
+  .edu-guide-how { border-bottom: 1px solid #B9BFB1; padding-bottom: 10px; }
+  .edu-guide-foot { break-inside: avoid; padding-top: 14px; }
+  .edu-guide-foot p { font-size: 11.5px; margin: 0 0 4px; }
   /* Everything folded away on screen is opened for the printer, so a printed report is complete. */
   .edu-collapsible { display: block !important; }
   .edu-no-print { display: none !important; }
@@ -23392,16 +23422,69 @@ function BodySafetyNote({ courseId, adding = false }) {
 // bottom against every line of the row on phones too, and a course that needs a touch screen shows a small red i after
 // its title instead of a tag; tapping the i shows the warning.
 // -----------------------------------------------------------------------------------------------------------------
+// GuideSheet (pass QY, EARMARKS L61). In plain terms: the printable guide of things to do together, as it stands on paper: a child's, from
+// the lessons that child passed in the last two weeks, or a whole course's. guide is logic.mjs's (guideForStudent or guideForCourse),
+// which holds every word; this only lays them out. whose is the student's label or the course's, and fw the school's framework. Each
+// lesson has a small box to tick. It is on the page only once a print is asked for, and only the printer sees it (edu-print-only).
+function GuideSheet({ guide, whose, fw }) {
+  const names = [...new Set([...guide.lessons.map((x) => x.asks && x.asks.grade), guide.classRows && guide.classRows.length ? getCourse(guide.courseId).grade : null].filter(Boolean).map((g) => frameworkName(fw, g)))];
+  const edition = newerEditionNote(fw, guide.lessons.map((x) => x.id));   // said once, as the transcript and the story book say it
+  return (
+    <div className="edu-guide edu-print-only" data-guide={guide.courseId || 'student'}>
+      <div className="edu-guide-sheet">
+        <div className="edu-guide-head"><div><span>The Wise Human</span><span>{keepTogether(whose)}</span></div></div>
+        <div className="edu-guide-body">
+          <h1>{guide.title}</h1>
+          <p><strong>{keepTogether(whose)}.</strong>{guide.span ? ` ${guide.span}` : ''}</p>
+          <p>{GUIDE_WORDS.intro}</p>
+          <p className="edu-guide-how" style={{ marginBottom: 0 }}><strong>{GUIDE_WORDS.howTitle}</strong> {GUIDE_WORDS.how}</p>
+          {guide.lessons.map((x, i) => (
+            <div key={x.id} className="edu-guide-lesson" data-guide-lesson={x.id}>
+              <h2><span className="edu-guide-box" aria-hidden="true" />{i + 1}. {x.title}{x.passedWords && <span className="edu-guide-when"> ({x.passedWords})</span>}</h2>
+              <p><em>{x.lead}</em> {wholeHyphens(x.words)}</p>
+              {(x.asks || x.close) && <p>{x.asks && <><em>{x.asks.who}</em> <StandardWords text={x.asks.quoted} /> {x.asks.note} </>}{x.close}</p>}
+            </div>
+          ))}
+          {guide.moreWords && <p style={{ margin: '8px 0 0' }}><strong>{guide.moreWords}</strong></p>}
+          {guide.classRows && guide.classRows.length > 0 && <div className="edu-guide-back" data-guide-class="">
+            <h2>{GUIDE_WORDS.classTitle}</h2>
+            <p className="edu-guide-lead">{GUIDE_WORDS.classIntro}</p>
+            {guide.classRows.map((g) => (
+              <div key={g.subject}>
+                <p className="edu-guide-lead" style={{ marginBottom: 3 }}><strong>{g.subject}.</strong> {g.rows[0].who}</p>
+                <ul>{g.rows.map((r) => <li key={r.code}><StandardWords text={r.quoted} /></li>)}</ul>
+              </div>
+            ))}
+          </div>}
+          {guide.cards && guide.cards.length > 0 && <div className="edu-guide-back" data-guide-cards="" style={{ breakInside: 'avoid' }}>
+            <h2>{GUIDE_WORDS.cardsTitle}</h2>
+            <p className="edu-guide-lead">{GUIDE_WORDS.cardsIntro}</p>
+            <ul className="edu-guide-cards">{guide.cards.map((c) => <li key={c.id}>{c.title}</li>)}</ul>
+          </div>}
+          <div className="edu-guide-foot">
+            <p>{GUIDE_WORDS.note}</p>
+            {names.length > 0 && <p>{GUIDE_WORDS.from} {names.join('; ')}.{edition ? ' ' : ''}{edition && <CodesNote data-edition-note="" text={edition} />}</p>}
+            <p>Copyright (c) 2026 iECHO, LLC. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function narrowCourseRows() { return typeof window !== 'undefined' && (window.innerWidth < 600 || (window.innerHeight < 500 && window.innerWidth <= 1000)); }
-function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null }) {
+function CourseChoiceRow({ course, checked, onToggle, onPreview, onSave = null, onGuide = null }) {
   const boxId = useId(); // a unique id that ties this row's checkbox to its title, so tapping the title ticks the box
   const [touchOpen, setTouchOpen] = useState(false); // the red i's note, shown only when tapped (pass HA, Mikey)
   const phone = narrowCourseRows();
   const touch = courseNeedsTouch(course.id);
   const touchButton = touch ? <InfoButton tone="warn" onClick={() => setTouchOpen(!touchOpen)} label={`Needs a touch screen: ${course.title}`} open={touchOpen} /> : null;
   const touchNote = touch && touchOpen ? <p role="note" style={{ margin: '4px 0 0', fontSize: 13, color: C.clayInk, fontWeight: 600 }}>This course needs a touch screen. An iPad or another large tablet with a stylus is best.</p> : null;
+  // Guide (pass QY) opens the box that prints the course's things to do together. It stands last, so Save coming and going never moves it, and
+  // the room around its word makes it easy to tap.
+  const guideLink = onGuide && courseHasGuide(course.id) ? <button type="button" className="edu-no-print" data-guide-link={course.id} onClick={() => onGuide(course.id)} aria-label={`Guide for ${course.title}`} style={{ ...linkBtn, padding: phone ? '14px 8px' : '8px', margin: phone ? '-12px -8px' : '-6px -8px', minWidth: 44, fontSize: 14, whiteSpace: 'nowrap' }}>Guide</button> : null;
   // Save appears to the right of Preview once a course in the other lists is checked (2026-09-29, Mikey); it moves the course up to the assigned list.
-  const link = <span style={{ display: 'inline-flex', gap: 14, alignItems: 'center' }}><button type="button" className="edu-no-print" onClick={onPreview} aria-label={`Preview ${course.title}`} style={{ ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' }}>Preview</button>{onSave && <button type="button" className="edu-no-print" onClick={onSave} aria-label={`Save ${course.title}`} style={{ ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' }}>Save</button>}</span>;
+  const link = <span style={{ display: 'inline-flex', gap: 14, alignItems: 'center' }}><button type="button" className="edu-no-print" onClick={onPreview} aria-label={`Preview ${course.title}`} style={{ ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' }}>Preview</button>{onSave && <button type="button" className="edu-no-print" onClick={onSave} aria-label={`Save ${course.title}`} style={{ ...linkBtn, padding: '2px 0', fontSize: 14, whiteSpace: 'nowrap' }}>Save</button>}{guideLink}</span>;
   const gradeText = `${course.elective && course.audience ? bandShort(course.audience, true) : gradeShort(course.grade)} - ${course.subject}`;
   const box = <input type="checkbox" id={boxId} checked={checked} onChange={onToggle} style={{ margin: 0, flexShrink: 0 }} />;
   if (phone) {
@@ -24560,6 +24643,23 @@ function EduSphereScreens() {
     const over = () => { setPrintAsked(false); setPrinting(false); }; window.addEventListener('pointerdown', over); window.addEventListener('keydown', over);
     if (window.print) window.print();
     return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); }; }, [printAsked]);
+  // The guide of things to do together (pass QY, EARMARKS L61): { guide, whose, print }, or null. With print it is on the page for the
+  // printer alone, and this opens the print once it is drawn, as the report's own print above does; the next tap or key takes it off
+  // again, so the report prints as before. Without print it is a box on the screen: a course's, which says how many pages before it
+  // prints, or a kind line when a child has nothing new to do. It is worked out once, on the tap, and nothing is saved.
+  const [guideAsk, setGuideAsk] = useState(null);
+  const guidePrinting = !!(guideAsk && guideAsk.print);
+  useEffect(() => { if (!guidePrinting || typeof window === 'undefined') return undefined;
+    const over = () => setGuideAsk(null); window.addEventListener('pointerdown', over); window.addEventListener('keydown', over); document.body.classList.add('edu-guide-mode');
+    if (window.print) window.print();
+    return () => { window.removeEventListener('pointerdown', over); window.removeEventListener('keydown', over); document.body.classList.remove('edu-guide-mode'); }; }, [guidePrinting]);
+  // The box takes the focus on its first button, Escape closes it, and the link that opened it gets the focus back.
+  const guideBoxOpen = !!(guideAsk && !guideAsk.print);
+  useEffect(() => { if (!guideBoxOpen || typeof window === 'undefined') return undefined;
+    const opener = document.activeElement; const keys = (e) => { if (e.key === 'Escape') setGuideAsk(null); }; window.addEventListener('keydown', keys);
+    const t = setTimeout(() => { const b = document.querySelector('[data-guide-box] button'); if (b) b.focus({ preventScroll: true }); }, 60);
+    return () => { window.removeEventListener('keydown', keys); clearTimeout(t); try { if (opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true }); } catch (e) { /* the page moved on */ } }; }, [guideBoxOpen]);
+  useEffect(() => { setGuideAsk(null); }, [screen]);   // it belongs to the report it was asked for on, so back or sign-out leaves none behind
   const returnTo = useRef(null);                                     // { screen, scrollY } to go back to after Change state or a PIN unlock
   const goBackTo = () => { const r = returnTo.current; returnTo.current = null; if (r) { pendingScroll.current = { screen: r.screen, y: r.scrollY }; setScreen(r.screen); } else setScreen('educator-pick'); };
   const pendingScroll = useRef(null);
@@ -29870,10 +29970,14 @@ function EduSphereScreens() {
     // Beginner to advanced, so a third grade course never sits above a kindergarten one.
     const assigned = COURSES.filter((c) => enabled.includes(c.id)).sort((a, b) => GRADES.indexOf(a.grade) - GRADES.indexOf(b.grade) || a.subject.localeCompare(b.subject));
     const recommended = recommendedIds;
+    // The guide, for this child and for a course (pass QY).
+    const guideFw = frameworkForState(stateCode || 'CA');
+    const openChildGuide = () => { const guide = guideForStudent(educatorRecord.events, { plans: CURRICULUM, fw: guideFw }); setGuideAsk({ guide, whose: shownName, print: !guide.emptyWords }); };
+    const openCourseGuide = (id) => { const guide = guideForCourse(id, { plans: CURRICULUM, fw: guideFw }); if (guide) setGuideAsk({ guide, whose: guide.label, print: false }); };
     const toggleSubjectPanel = (id) => setOpenSubjects((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
 
     return (
-      <div style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap" style={{ ...wrap }}>
+      <div className="edu-page" style={{ ...page }}><PageChrome idleWarning={idleWarning} logoutIn={logoutIn} walkthrough={!!(record && record.preview)} /><div className="edu-wrap" style={{ ...wrap }}>
         <button type="button" onClick={() => setScreen('educator-pick')} style={{ ...linkBtn }}>Back to Classroom</button>
         <h1 style={{ fontSize: 26, margin: '10px 0 26px', textAlign: 'center' }}>{keepTogether(shownName)}</h1>
         {since && (since.attempts || since.mastered.length || since.stories || since.colored || since.played) ? (
@@ -29882,6 +29986,23 @@ function EduSphereScreens() {
           </p>
         ) : since ? <p style={{ margin: '0 0 14px', fontSize: 14, color: C.muted, textAlign: 'center' }}>Nothing new since you last looked.<br />({niceDateShort(reportOpenedFrom)})</p> : null}
         <div className="edu-no-print" style={{ textAlign: 'center', margin: '0 0 12px' }}><Btn kind="secondary" onClick={printReport}>Print this report</Btn></div>
+        {/* The guide (pass QY): only for a child with a course that has one, pre-K 3 to grade 1. */}
+        {enabled.some(courseHasGuide) && <div className="edu-no-print" data-guide-ask="" style={{ textAlign: 'center', margin: '0 0 14px' }}>
+          <Btn kind="secondary" onClick={openChildGuide}>Print the Guide</Btn>
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: C.muted, textWrap: 'balance' }}>{GUIDE_WORDS.button}</p>
+        </div>}
+        {guidePrinting && <GuideSheet guide={guideAsk.guide} whose={guideAsk.whose} fw={guideFw} />}
+        {guideBoxOpen && <Overlay className="edu-no-print" role="dialog" modal label={guideAsk.guide.title} onClick={() => setGuideAsk(null)}>
+          <div className="edu-rise" data-guide-box="" onClick={(e) => e.stopPropagation()} style={{ ...card, width: 'min(420px, 100%)', maxHeight: '86vh', boxSizing: 'border-box', overflowY: 'auto', margin: 0, padding: '22px 22px 18px', textAlign: 'center' }}>
+            <h2 style={{ margin: '0 0 2px', fontSize: 19 }}>{guideAsk.guide.title}</h2>
+            <p style={{ margin: '0 0 12px', fontSize: 14, color: C.muted, textWrap: 'balance' }}>{keepTogether(guideAsk.whose)}</p>
+            {(guideAsk.guide.emptyWords ? [guideAsk.guide.emptyWords] : courseGuideWords(guideAsk.guide)).map((w) => <p key={w} style={{ margin: '0 0 10px', fontSize: 15.5, lineHeight: 1.45, textWrap: 'balance' }}>{wholeHyphens(w)}</p>)}
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 14 }}>
+              {!guideAsk.guide.emptyWords && <Btn onClick={() => setGuideAsk({ ...guideAsk, print: true })}>Print the Guide</Btn>}
+              <Btn kind="secondary" onClick={() => setGuideAsk(null)}>Close</Btn>
+            </div>
+          </div>
+        </Overlay>}
 
         {/* Teacher notes: written here, kept on the student's log, so they ride along in every backup. With no notes the
             card stays on screen for writing one but leaves the printed report (2026-09-26, Mikey). */}
@@ -30026,7 +30147,7 @@ function EduSphereScreens() {
           {courseQuery.trim() && (
             <div>
               {COURSES.filter((c) => matchesCourseSearch(c, courseQuery)).sort(byGradeOrder).map((c) => (
-                <CourseChoiceRow key={c.id} course={c} checked={enabled.includes(c.id)} onToggle={() => { if (!enabled.includes(c.id) && c.consent) { setConsentAsk({ id: c.id, title: c.title }); return; } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }} onPreview={() => setCoursePreview(c.id)} />
+                <CourseChoiceRow key={c.id} course={c} checked={enabled.includes(c.id)} onToggle={() => { if (!enabled.includes(c.id) && c.consent) { setConsentAsk({ id: c.id, title: c.title }); return; } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }} onPreview={() => setCoursePreview(c.id)} onGuide={openCourseGuide} />
               ))}
               {COURSES.filter((c) => matchesCourseSearch(c, courseQuery)).length === 0 && <p style={{ margin: '0 0 8px', fontSize: 15, color: C.muted, textAlign: 'center' }}>No course matches that. Try a grade, a subject, or a word from a course title.</p>}
             </div>
@@ -30046,7 +30167,7 @@ function EduSphereScreens() {
                     <span style={{ fontSize: 14, color: C.muted }}>{list.filter((c) => enabled.includes(c.id)).length} of {list.length} selected {open ? '▴' : '▾'}</span>
                   </button>
                   {open && <div style={{ padding: '4px 14px 8px' }}>
-                    {list.map((c) => <CourseChoiceRow key={c.id} course={c} checked={enabled.includes(c.id)} onToggle={() => { if (!enabled.includes(c.id) && c.consent) { setConsentAsk({ id: c.id, title: c.title }); return; } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }} onPreview={() => setCoursePreview(c.id)} />)}
+                    {list.map((c) => <CourseChoiceRow key={c.id} course={c} checked={enabled.includes(c.id)} onToggle={() => { if (!enabled.includes(c.id) && c.consent) { setConsentAsk({ id: c.id, title: c.title }); return; } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }} onPreview={() => setCoursePreview(c.id)} onGuide={openCourseGuide} />)}
                   </div>}
                 </div>
               ); });
@@ -30077,7 +30198,7 @@ function EduSphereScreens() {
                       </button>
                       {open && <div style={{ padding: '4px 14px 8px' }}>
                         {list.map((c) => (
-                          <CourseChoiceRow key={c.id} course={c} checked={enabled.includes(c.id)} onToggle={() => { if (!enabled.includes(c.id) && c.consent) { setConsentAsk({ id: c.id, title: c.title }); return; } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }} onPreview={() => setCoursePreview(c.id)} onSave={enabled.includes(c.id) ? () => setSavedCourseIds((l) => (l.includes(c.id) ? l : [...l, c.id])) : null} />
+                          <CourseChoiceRow key={c.id} course={c} checked={enabled.includes(c.id)} onToggle={() => { if (!enabled.includes(c.id) && c.consent) { setConsentAsk({ id: c.id, title: c.title }); return; } setEnabled(enabled.includes(c.id) ? enabled.filter((id) => id !== c.id) : [...enabled, c.id]); }} onPreview={() => setCoursePreview(c.id)} onGuide={openCourseGuide} onSave={enabled.includes(c.id) ? () => setSavedCourseIds((l) => (l.includes(c.id) ? l : [...l, c.id])) : null} />
                         ))}
                       </div>}
                     </div>

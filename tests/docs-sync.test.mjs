@@ -919,6 +919,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   // Twenty-eight since pass OE's step for a quick look's cover, as a child meets it (13u, engineer E2).
   // Thirty-two since pass QW, which cut three long steps in parts: the question screens in three (13e, 13v, 13w), the drawn pictures' words (13h, 13x)
   // and the tile edges (13k, 13y) in one for each theme.
+  // Thirty-three since pass QY's step for the printed guide of things to do together (13z, EARMARKS L61).
   // And each step's test file has something in it (pass OE's fix round, fix engineer FA, R1-C 1): a merge emptied tests/e2e/quick-look.mjs,
   // and node runs an empty file, prints nothing and exits 0, so only the step's own " 0 failed" grep would have told, at check.sh's end.
   // Every test or tool file a step's run line names is read; a step that names an empty file, planted in a folder of its own, is caught.
@@ -932,7 +933,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     stepFilesNow.length >= steps.length && emptyNow.length === 0 && emptyPlant, JSON.stringify({ emptyNow, emptyPlant }));
   ok(`check.sh names a browser step stopped at its time limit and notes one past two thirds of it, so a limit is raised before it stops a passing run (pass MT; ${steps.length} browser steps, each through run; the click-through's 695 seconds of 720 noted, a hung step named with its code kept, three near misses passed, a bare timeout caught)`,
     slowFn !== '' && runFn !== '' && notes.length === want.length && want.every((w, i) => notes[i].startsWith(w)) && last.startsWith(hung) && codes === 'code 124\ncode 0\ncode 1'
-    && steps.length === 32 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
+    && steps.length === 33 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
     JSON.stringify({ notes, codes, last: last.slice(0, 60), steps: steps.length, bare: bare(check).length, planted: bare(planted).length }));
 }
 // Every step that runs a tool's self-test runs under a limit through run, and every step run under a limit has a comment naming the pass

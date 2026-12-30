@@ -711,7 +711,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const span = [newerEditionNote('TEKS', idsOf('history-6')), newerEditionNote('TEKS', L.MODULES.map((m) => m.id))];
   ok('where the codes start in more than one school year, the note names the first and then the last', /2030-2031.*2033-2034/.test(span[0]) && /2028-2029.*2033-2034/.test(span[1]) && span.every((x) => (x.match(/\d{4}-\d{4}/g) || []).length === 2), span.join(' | '));
   const ui = rd(new URL('../src/ui.jsx', import.meta.url), 'utf8');
-  ok('the map, the transcript, the report and the story book print those words from the logic', /taughtByWords\(entry, st\)/.test(ui) && (ui.match(/data-edition-note=/g) || []).length === 3 && (ui.match(/newerEditionNote\(/g) || []).length === 3);
+  ok('the map, the transcript, the report, the story book and, since pass QY, the printed guide print those words from the logic', /taughtByWords\(entry, st\)/.test(ui) && (ui.match(/data-edition-note=/g) || []).length === 4 && (ui.match(/newerEditionNote\(/g) || []).length === 4);
 }
 // Whole or in part, as the lesson's own sources line says it (pass ON; readers B1's MUST FIX 1 and B2's 24: the map said "Covered by" and
 // the transcript "Satisfies" for a standard the line cites in part). Every plan row and lesson is read twice, by logic's citedAs and by a
@@ -926,6 +926,13 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   const freeze = (o) => { if (o && typeof o === 'object') { Object.values(o).forEach(freeze); Object.freeze(o); } return o; }; const record = freeze([round(a, day(5)), round(b, day(3))]); const before = JSON.stringify(record); const twice = [guide(record), guide(record)].map((x) => JSON.stringify(x));
   const text = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8'); const mine = text.slice(text.indexOf('// ---- The printable guide'), text.indexOf('export function wholeEquations')).replace(/\/\/.*$/gm, ''); const writes = (t) => /\bmake\w*Event\b|[sS]torage|saveRecord|\.push\(\{ type|\bfetch\(|https?:/.test(t);
   ok('printing a guide makes no event, saves nothing and leaves the record as it was, and holds no name of a student', twice[0] === twice[1] && JSON.stringify(record) === before && mine.length > 4000 && !writes(mine) && writes(`${mine} makeGuideEvent(id);`) && writes(`${mine} saveRecord(x);`) && !/learnerName|label:/.test(mine.slice(mine.indexOf('export function guideForStudent'), mine.indexOf('function guideCourseOf'))));
+  // What the page says before a course's guide prints, and which courses offer one (engineer QYC). The count of pages is held to real sheets in
+  // tests/e2e/guide-print.mjs; here, that it grows with the guide, never falls under a page, and is said in good grammar.
+  const giving = L.COURSES.filter((x) => L.courseHasGuide(x.id)); const offered = (has) => L.COURSES.filter((x) => has(x.id) !== (L.guideForCourse(x.id, TX) !== null)).map((x) => x.id);
+  ok(`a course offers its Guide just when it has one to print, ${giving.length} courses, each with a lesson in it; a rule that offers one to every course is caught`, giving.length >= 34 && offered(L.courseHasGuide).length === 0 && giving.every((x) => L.guideForCourse(x.id, TX).lessons.length > 0) && offered(() => true).length > 0 && !L.courseHasGuide('no-such-course'), offered(L.courseHasGuide));
+  const longGuide = L.guideForCourse('first-steps-pk', TX); const cut = (n) => L.guidePages({ ...longGuide, lessons: longGuide.lessons.slice(0, n) }); const says = (n) => L.courseGuideWords({ ...longGuide, lessons: longGuide.lessons.slice(0, n) }).join(' ');
+  ok('the pages said grow with the guide, four lessons on one page, ten on two and eighty-three on thirteen to fifteen, and one lesson and one page are said as one', cut(1) === 1 && cut(4) === 1 && cut(10) === 2 && [20, 40, 60, 83].every((n, k, a) => !k || cut(n) > cut(a[k - 1])) && cut(83) >= 13 && cut(83) <= 15
+    && says(1).startsWith('1 lesson in this course has a part') && says(1).endsWith('on about one page.') && says(83).startsWith('83 lessons in this course have a part') && /on about 1[345] pages\.$/.test(says(83)), [cut(1), cut(4), cut(10), cut(83), says(1)]);
 })(); }
 // One threshold for whole and in part (pass ON's second round of reads, c1's SHOULD 7; the lead's rule, RULES-AUDIT's row on whole and in
 // part). In plain terms: a standard that asks the learner to do a thing (recite it, perform it, make it, listen to a sound) is in part

@@ -48978,5 +48978,37 @@ for (const cfg of [
   const got = ROWS.map(([g, why, bad, old]) => { const qs = Array.from({ length: N }, (_, i) => L.generateQuestion(g, i + 1)); return [g, why, qs.filter(bad).length, bad({ ...qs[0], ...old })]; });
   ok(`the ${ROWS.length} banks mended from the keyless read of reading and stories keep their mends (pass QZ, KL08 and KL09; the old words planted in each)`, got.every(([, , n, caught]) => n === 0 && caught), got.filter(([, , n, caught]) => n || !caught).map(([g, why, n, caught]) => `${g}: ${why} ${n}${caught ? '' : ', the old one not caught'}`).join(' | '));
 })(); }
+// What the Wonder read of pass QZ mended, held (writer NC; each rule tried on the words it replaced, and on a near miss). In plain
+// terms: six mistakes of the first draft that a machine can see, so none comes back when a voice is next rewritten.
+//   One: the two homes question never asks a child to choose a parent. Its prompt has no "which", and no choice names Mom or Dad.
+//   Two: a question about a child who wears hearing aids or uses a wheelchair never calls that child "your friend", since the child
+//   asked may be that child.
+//   Three: the extra place at Georgette's grandmother's table is told in one early question, w-early-ships-on-the-sea, and no other.
+//   Four: no voice of the mended bowl paints its line gold, which is the artist's voice in w-early-broke-a-friends-toy.
+//   Five: every short voice of the long-sickness question says the word sick, since a pre-reader hears no long voice.
+//   Six: the song that stays high has a short voice that likes it, so yes is not a wrong answer (all four once said no).
+{ await (async () => {
+  const W = Object.fromEntries(L.WONDER.map((w) => [w.id, w])); const early = L.WONDER.filter((w) => w.stage === 'early');
+  const says = (w) => [...(w.simple || []), ...(w.perspectives || [])].map((v) => v.says);
+  const choosesAParent = (w) => /\bwhich\b/i.test(w.prompt) || (w.options || []).some((o) => /\b(mom|dad|mother|father)/i.test(o));
+  const home = W['w-early-two-homes'];
+  const one = !!home && !choosesAParent(home) && choosesAParent({ prompt: 'You sleep at Mom\'s home some nights, and at Dad\'s home on other nights. Which one is home?', options: ['Mom\'s home', 'Dad\'s home', 'Both'] })
+    && choosesAParent({ prompt: home ? home.prompt : '', options: ['Mom\'s house', 'Both', 'Not sure'] }) && !choosesAParent({ prompt: 'Can both houses feel like home?', options: ['Yes', 'Not yet', 'Not sure'] });
+  const yourFriend = (w) => /\byour friend\b/i.test(w.prompt);
+  const two = ['w-early-say-it-one-more-time', 'w-early-a-game-with-a-jump'].every((id) => W[id] && !yourFriend(W[id])) && yourFriend({ prompt: 'Your friend wears hearing aids, and asks you to say it one more time. How might your friend feel?' })
+    && yourFriend({ prompt: 'You made up a game with a jump in it, and your friend uses a wheelchair. What could you change?' }) && !yourFriend({ prompt: 'A child with hearing aids asks a friend, can you say it one more time?' });
+  const extraPlace = (list) => list.filter((w) => says(w).some((t) => /\b(?:one )?(?:extra|more) (?:chair|plate)\b[^.]*\b(?:needed|knock|guest|came)\b|\bone extra (?:chair|plate)\b/i.test(t) && /grandmother/i.test(t))).map((w) => w.id);
+  const firstDraft = { id: 'planted', simple: [{ says: 'Every night Grandmother set one extra chair. Most nights nobody came. She said a welcome is real, even when the chair stays empty.' }], perspectives: [] };
+  const nearChair = { id: 'near', simple: [{ says: 'Grandmother asked me to bring one more chair, since my cousin had come.' }], perspectives: [] };
+  const three = extraPlace(early).join() === 'w-early-ships-on-the-sea' && extraPlace([firstDraft]).length === 1 && extraPlace([{ ...firstDraft, simple: [{ says: firstDraft.simple[0].says.replace(/chair/g, 'plate') }] }]).length === 1 && extraPlace([nearChair]).length === 0;
+  const gold = (w) => says(w).some((t) => /\bgold\b/i.test(t)); const bowl = W['w-early-the-mended-bowl'];
+  const four = !!bowl && !gold(bowl) && gold({ simple: [{ says: 'After the glue, my bowl had a dark line. I painted the line gold. Now it was the part I liked best.' }] }) && !gold({ simple: [{ says: 'I painted a goldfish on my bowl.' }] });
+  const allSaySick = (w) => (w.simple || []).length === 4 && w.simple.every((v) => /\bsick\b/i.test(v.says)); const played = W['w-early-forgot-and-played'];
+  const five = !!played && allSaySick(played) && !allSaySick({ simple: played ? played.simple.map((v, i) => (i === 3 ? { ...v, says: 'I tried staying sad all day for Grandpa. He asked if my stomach hurt! My long face did not help him one bit.' } : v)) : [] });
+  const likesIt = (w) => (w.simple || []).some((v) => /\bjust right\b/i.test(v.says)); const song = W['w-early-a-song-that-stays-high'];
+  const six = !!song && likesIt(song) && !likesIt({ simple: [{ says: 'I painted a picture all in yellow. It was bright, and it was boring! I added dark blue. Now the yellow could shine.' }] });
+  ok('the Wonder read of pass QZ keeps its mends: two homes never asks a child to choose a parent, the hearing aids and wheelchair questions never say your friend, the extra place at Grandmother\'s table is told in one early question, the mended bowl has no gold, every short voice of the long sickness says sick, and one short voice likes the song that stays high (the first draft\'s words planted and caught in each; four near misses pass)',
+    one && two && three && four && five && six, JSON.stringify({ one, two, three, four, five, six, extra: extraPlace(early) }));
+})(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

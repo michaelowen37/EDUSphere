@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 43878 clips, 4,903,364 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 669 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-29 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 43884 clips, 4,904,062 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 669 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39319 | 3,887,311 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39325 | 3,888,009 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 39572 | 3,919,011 |
+| Pre-K to grade 2 | 39578 | 3,919,709 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -104,7 +104,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 |---|---|
 | story title | 1110 |
 | story | 7819 |
-| lesson line | 33238 |
+| lesson line | 33244 |
 | long story title | 128 |
 | long story | 1146 |
 | next long story title | 4 |
@@ -5034,7 +5034,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5905-2: [calmly] Grandma hid a surprise every Saturday, and she always left a note. Today the note had a big smiling sun at the top, with three little words under it.
 - S5905-3: [eager] Dimitra looked at the sun and ran to the sunny window. [disappointed] Nothing was on the sill, and nothing was on the sunny kitchen chair either.
 - S5905-4: [quietly] The whole house was asleep, so nobody could read the note for her. [in a small, clear voice] What do I want to find out? whispered Dimitra. Where it is! And the sun does not know.
-- S5905-5: [pause] [carefully] So she put her finger under the first little word, and she read every word by herself. [in a small, clear voice] In the hat, read Dimitra. [delighted] Grandpa's old straw hat sat on the bench by the door, and inside it lay a blueberry muffin.
+- S5905-5: [pause] [carefully] So she put her finger under the first little word, and she read every word by herself. [in a small, clear voice] In the mug, read Dimitra. [delighted] Grandpa's big blue mug sat on the bench by the door, and inside it sat a blueberry muffin.
 - S5905-6: [warmly] At breakfast, Grandma asked how she had found it so fast. [in a small, clear voice] The sun only said good morning, said Dimitra. I got it from the words!
 - S5905-7: [slowly, warmly] The picture did not show where to look. You got it from the words.
 
@@ -5407,7 +5407,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S6070-5: [pause] [in a clear, ringing voice, slowly] Nobody knows who does what, said Natalia. We need somebody to lead, like Colonel Hobby! [in a clear, ringing voice] I will lead.
 - S6070-6: [in a clear, ringing voice] Fitz, you hold his collar, she said. Pim, you scrub. I will rinse, and Aunt Sidonie has the towel. [calmly] Each one did a part.
 - S6070-7: [delighted] Soon Pretzel was clean from his nose to his tail. [a big dog shaking off water] Then he shook, and everybody got a bath. [cheerful] They all washed their hands.
-- S6070-8: [slowly, warmly] Colonel Hobby did not do it all alone. She was the somebody to lead. The rest of the women each did a part, and that is how a big job gets done.
+- S6070-8: [slowly, warmly] Colonel Hobby did not do it all alone. Her part was to lead. Each of the other women did a part, too, and that is how a big job gets done.
 
 ### The biggest place there is (S4952, find-texas-on-the-globe)
 
@@ -6735,7 +6735,7 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 - S5945-1: [cheerful] Grandma had hung a string in the hall with three clothespins on it. [in a soft, singing voice] It is your wall, Livia, she said. Pick three.
 - S5945-2: [calmly] Livia opened her portfolio, the fat folder where she kept her art. She pulled out her three best pictures, a rocket, a cake and a tiger, and up they went.
-- S5945-3: [in a low, flat voice] What is your wall about? asked her brother Gaspar. [uneasy] Livia opened her mouth, and nothing came out. A rocket, a cake and a tiger were about nothing at all.
+- S5945-3: [in a low, flat voice] What is your wall about? asked her brother Gaspar. [uneasy] Livia frowned. A rocket, a cake and a tiger were about nothing at all.
 - S5945-4: [pause] [thoughtful] So she spread the whole folder across the floor. Near the bottom was a bus with square wheels. Beside it lay a lumpy suitcase and a face with curly gray hair.
 - S5945-5: [in a high, sure voice, excited] These go together! said Livia. Here are the bus, the suitcase and you, Grandma. It is the day you came to stay!
 - S5945-6: [in a low, flat voice] The wheels are square, said Gaspar. [in a high, sure voice] I know, said Livia. I made that bus when I was five. [calmly] She hung all three anyway. [tender] Grandma looked at that wall for a long time, and then she wiped her glasses.

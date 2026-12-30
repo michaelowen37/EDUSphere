@@ -15478,7 +15478,7 @@ function GRADE1_TOGETHER_MODULES() { return [
       keyIdea: 'Plants, animals and people all use rocks, soil and water, each in its own way.',
       example: { kind: 'bio', show: 'eco.lizard+eco.otter', caption: 'A lizard uses a rock to get warm. A sea otter uses a rock to crack open its food.' },
       script: [
-        { say: 'Rock, soil and water! People use all three, every day. But who else uses them? Fenton looks around, and he finds somebody everywhere.', show: { kind: 'bio', show: 'eco.rock+eco.soil+eco.water' } },
+        { say: 'Rock, soil and water! People use all three, every day. But who else uses them? Fenton looks around, and everywhere he finds somebody.', show: { kind: 'bio', show: 'eco.rock+eco.soil+eco.water' } },
         { say: 'What does this lizard use the rock for? To get warm! The sun heats a dark rock fast, and the lizard lies down on top.', show: { kind: 'bio', show: 'eco.lizard' } },
         { say: 'A sea otter uses a rock too. What for? To crack open its food. Bang, bang, bang! The rock is its hammer.', show: { kind: 'bio', show: 'eco.otter' } },
         { say: 'This penguin uses small stones to make a nest. When the snow melts, the stones hold the egg up out of the wet.', show: { kind: 'bio', show: 'eco.stonenest' } },

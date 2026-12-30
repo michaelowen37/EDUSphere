@@ -76,7 +76,8 @@ const QTCA_WAS = {
     script: [
       { say: 'Why do grown-ups go to work? To earn money for needs, like food and a home.', show: null },
       { say: 'Many jobs help other people too. Who uses a hose? A firefighter puts out fires with water from a hose.', show: { kind: 'icon', name: 'fire' } },
-      { say: 'Who helps you when you are sick? A doctor helps when you are sick, and listens to your heart with a stethoscope. A teacher helps you learn, and writes on a whiteboard.', show: null },
+      // Get well since pass QZ, the which helper bank's own words now (a grown-up at home helps a sick child too).
+      { say: 'Who helps you get well when you are sick? A doctor helps when you are sick, and listens to your heart with a stethoscope. A teacher helps you learn, and writes on a whiteboard.', show: null },
       { say: 'A mail carrier often drives a mail truck and brings letters and packages. A police officer keeps people safe on the street.', show: null },
       { say: 'There are jobs at home too, like cooking and cleaning, and jobs at school, like teaching. Every job has its tools.', show: null },
     ],
@@ -14386,7 +14387,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   //    a child always tapping Firefighter read 46.0 percent in triple doses (blind-read; 39.7 at most after pass NZ and 40.2 since pass OB,
   //    none marked). The keys change no round of kindergarten's two lessons, which deal the which helper question alone, question for
   //    question (300 first rounds, later rounds and triple doses of each). Plants: each bank's key taken out alone, caught.
-  const JOBS = [[/^Who puts out fires\?$/, /put out the fire when/], [/^Who helps you when you are sick\?$/, /when you are sick with a fever\?$/], [/^Who helps you learn at school\?$/, /^Who helps the whole class learn at school\?$/], [/^Who brings letters and packages to your home\?$/, /^Who brings the birthday card |^Who brings a package /], [/^Who keeps people safe on the street\?$/, /safe on a busy street\?$/]];
+  const JOBS = [[/^Who puts out fires\?$/, /put out the fire when/], [/^Who helps you (?:get well )?when you are sick\?$/, /when you are sick with a fever\?$/], [/^Who helps you learn at school\?$/, /^Who helps the whole class learn at school\?$/], [/^Who brings letters and packages to your home\?$/, /^Who brings the birthday card |^Who brings a package /], [/^Who keeps people safe on the street\?$/, /safe on a busy street\?$/]];
   const jobTwice = (core) => JOBS.some((res) => core.filter((q) => res.some((re) => re.test(q.prompt))).length > 1);
   const HAA = 'helpers-all-around';
   const roundsOf = (mid, n) => { const out = { first: [], later: [], reviews: [], doses: [] }; let p1 = [], p2 = [];
@@ -14648,13 +14649,15 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   //     fists and stomping your feet are each the answer in one row and the wrong choice in another, and alone no choice always tapped is
   //     right past 56 percent (in rounds a share of 56.2 to 56.9 stays, since want a hug and hold on tight fit more than one feeling and
   //     are never a fair wrong choice, EARMARKS A209). Plant: the three rows as pass NZ offered them, caught.
+  // 56.5 since pass QZ (it was 56): a choice that is one row's answer and no row's wrong choice is right 56.25 percent of the time when
+  // always tapped, and hiding, no longer set against a mad friend, is a third such choice, so the best of the three reads a little over.
   const MIRRORED = ['Smile', 'Make tight fists', 'Stomp your feet'];
   const bothWays = (qs) => MIRRORED.filter((c) => qs.some((q) => q.answer === c) && qs.some((q) => q.answer !== c && q.choices.includes(c)));
   const doesNow = gen('p4-feel-does');
   const doesNZ = planted('p4-feel-does', (keep) => (rng) => { const q = keep(rng); const was = { 'Make tight fists': 'Jump and clap', Smile: 'Jump and clap', 'Stomp your feet': 'Jump and clap' }; const back = { 'What might your friend do when she feels happy?': 'Hide' };
     const swap = (c) => (c === q.answer ? c : back[q.prompt] || was[c] || c); return { ...q, choices: q.choices.map(swap) }; }, () => [bothWays(gen('p4-feel-does')).length, sameBest(gen('p4-feel-does'))]);
-  ok(`Feelings and what we do's what you might do question offers each of ${MIRRORED.join(', ')} as the answer in one row and the wrong choice in another, and alone no choice always tapped is right past 56 percent (${pct(sameBest(doesNow))}); planted, the three rows as pass NZ offered them (${doesNZ[0]} both ways, ${pct(doesNZ[1])}), caught`,
-    bothWays(doesNow).length === 3 && sameBest(doesNow) <= 0.56 && doesNZ[0] === 0 && doesNZ[1] > 0.56, JSON.stringify({ both: bothWays(doesNow), best: sameBest(doesNow), doesNZ }));
+  ok(`Feelings and what we do's what you might do question offers each of ${MIRRORED.join(', ')} as the answer in one row and the wrong choice in another, and alone no choice always tapped is right past 56.5 percent (${pct(sameBest(doesNow))}); planted, the three rows as pass NZ offered them (${doesNZ[0]} both ways, ${pct(doesNZ[1])}), caught`,
+    bothWays(doesNow).length === 3 && sameBest(doesNow) <= 0.565 && doesNZ[0] === 0 && doesNZ[1] > 0.565, JSON.stringify({ both: bothWays(doesNow), best: sameBest(doesNow), doesNZ }));
 
   // 5e. A say-back turn inside a line, one with words of the line after it, is three words at most, the most a child says back in the
   //     1.2-second say-back wait (Claude's design, from A209: Say it in a sentence's dog line held "My dog is big, and he is brown." with that
@@ -14672,7 +14675,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   //     question carries its own words as what it asks the first of (helperAsk), which no question says first, so it never echoes and can
   //     take the turn a which helper question hands on; pass NZ's fix engineer FA's block holds the doses at none. Plant: the keys taken off,
   //     caught by the doses asking a job twice again.
-  const JOB_ASKS = [/^Who puts out fires\?$/, /put out the fire when/, /^Who helps you when you are sick\?$/, /when you are sick with a fever\?$/, /^Who helps you learn at school\?$/, /^Who helps the whole class learn at school\?$/, /^Who brings letters and packages to your home\?$/, /^Who brings the birthday card |^Who brings a package /, /^Who keeps people safe on the street\?$/, /safe on a busy street\?$/];
+  const JOB_ASKS = [/^Who puts out fires\?$/, /put out the fire when/, /^Who helps you (?:get well )?when you are sick\?$/, /when you are sick with a fever\?$/, /^Who helps you learn at school\?$/, /^Who helps the whole class learn at school\?$/, /^Who brings letters and packages to your home\?$/, /^Who brings the birthday card |^Who brings a package /, /^Who keeps people safe on the street\?$/, /safe on a busy street\?$/];
   const OTHER_HELPER = ['pk-helper-where', 'ck-job-tool', 'pk-helper-scene'];
   const others = OTHER_HELPER.flatMap((g) => gen(g, 400)).filter((q) => !JOB_ASKS.some((re) => re.test(q.prompt)));
   const unkeyed = others.filter((q) => !(Array.isArray(q.asksFirstOf) && q.asksFirstOf.length === 1 && q.asksFirstOf[0] === L.helperAsk(q.prompt))).map((q) => q.prompt);
@@ -16003,9 +16006,11 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   // Which rule helps? and What can he say to himself? offer the three rules, and a round whose other questions have asked all three
   // before them hands their turn on (the echo rule's price, as pass OA's likes lesson pays it), bounded at 3 percent of first and later
   // rounds; keyed to all three rules at once, planted, the which bank drops out far more often.
+  // Bounds of 19 and 13 since pass QZ (they were 3): each routine question tells all three steps, which are other banks' answers, so the
+  // two never meet in a round and another kind of question takes the place.
   const shortShare = (m) => short[m] / played[m].length;
   const shortPlant = withBanks((g, q) => (g === 'p3-rules-which' ? { ...q, aboutWords: ['rules walk', 'rules hands', 'rules words'] } : q), () => kindShort(playedOf('rules-at-school', 300), 'rules-at-school') / 600);
-  const roundsOk = MODS.every((m) => twice[m] === 0 && keyTwice[m] === 0 && shortShare(m) <= 0.03) && shortPlant > 0.03 && Object.values(unkeyed).every((n) => n > 30);
+  const roundsOk = MODS.every((m) => twice[m] === 0 && keyTwice[m] === 0 && shortShare(m) <= (m === 'rules-at-school' ? 0.19 : 0.13)) && shortPlant > 0.3 && Object.values(unkeyed).every((n) => n > 30);
   // The groups a bank is read in: alone at seeds 1 to 2,000, and in each kind of round of its own lesson.
   const groups = (g) => { const m = modOf(g); const of = (RR) => RR.flatMap((r) => r.filter((q) => q.genId === g)); return [gen(g, 2000), of(RG[m].first), of(RG[m].later), of(RG[m].dose), of(RG[m].review)].filter((qs) => qs.length >= 30); };
   // 2. The longer button, alone and in every kind of round, in the three banks of words.
@@ -16038,7 +16043,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
     () => MODS.map((m) => { const g = m === 'rules-at-school' ? 'p3-rules-next' : 'p4-rules-next'; return oneChoice(blindRounds(L, m, 600).later.flatMap((r) => r.filter((q) => q.genId === g))); }));
   const firstAskedPlant = firstAsked.every((v) => v >= 0.42);
   const sayPlant = questionOnly(gen('p4-rules-say', 2000).map((q) => ({ ...q, prompt: q.answer === 'Walking feet' ? 'What can Bertie say to himself?' : q.prompt }))) >= 0.42;
-  ok(`Rules at school's and Remember the rules' banks held from the start (pass OB, engineer R): every question keyed (${q400.length} read), no first or later round asking one rule, step or reminder twice by its keys or by this test's own reading (${MODS.map((m) => `${m} ${twice[m]}`).join(', ')} of 2,000), every kind once a round but where a three-rule kind hands its turn on (${MODS.map((m) => `${pct(shortShare(m))}`).join(' and ')} percent, bound 3; keyed to all three rules, planted, ${pct(shortPlant)}); the keys taken out, planted (${Object.values(unkeyed).join(' and ')} of 600), caught; the longer or the shorter button right at most ${pct(longest)} percent in ${WORD_BANKS.length} banks alone and in every kind of round, rows always longer, planted, caught; no blind habit over its bound alone or in any kind of round (${habits.length}), the three banks of words held by design within 6 points of their BY_DESIGN reads, Yes ${pct(yesLo)} to ${pct(yesHi)} percent, What can he say to himself? at ${pct(sayOnly)} for a child who hears only the question; a first-button bank, walking feet every time, Yes in eight of twelve, a read past its by-design share, the say bank leaning by name and What comes first? on the routine's first step (${firstAsked.map(pct).join(' and ')} in later rounds), each planted, caught`,
+  ok(`Rules at school's and Remember the rules' banks held from the start (pass OB, engineer R): every question keyed (${q400.length} read), no first or later round asking one rule, step or reminder twice by its keys or by this test's own reading (${MODS.map((m) => `${m} ${twice[m]}`).join(', ')} of 2,000), every kind once a round but where a three-rule kind hands its turn on (${MODS.map((m) => `${pct(shortShare(m))}`).join(' and ')} percent, bounds 19 and 13, since pass QZ's routine questions tell the whole routine first and so never share a round with a question whose answer that tells; keyed to all three rules, planted, ${pct(shortPlant)}); the keys taken out, planted (${Object.values(unkeyed).join(' and ')} of 600), caught; the longer or the shorter button right at most ${pct(longest)} percent in ${WORD_BANKS.length} banks alone and in every kind of round, rows always longer, planted, caught; no blind habit over its bound alone or in any kind of round (${habits.length}), the three banks of words held by design within 6 points of their BY_DESIGN reads, Yes ${pct(yesLo)} to ${pct(yesHi)} percent, What can he say to himself? at ${pct(sayOnly)} for a child who hears only the question; a first-button bank, walking feet every time, Yes in eight of twelve, a read past its by-design share, the say bank leaning by name and What comes first? on the routine's first step (${firstAsked.map(pct).join(' and ')} in later rounds), each planted, caught`,
     keysOk && roundsOk && longest < 0.56 && longPlant && habits.length === 0 && designOk && designPlant && yesLo >= 0.4 && yesHi <= 0.6 && sayOnly < 0.42 && firstPlant && onePlant && yesPlant && sayPlant && firstAskedPlant,
     JSON.stringify({ keysOk, twice, keyTwice, short, shortPlant, unkeyed, longest, longPlant, habits, designed, designPlant, yesLo, yesHi, sayOnly, firstPlant, onePlant, yesPlant, sayPlant, firstAsked }));
   // 4. Every kind modeled in a line in its bank's words, a child's name read as any child's.

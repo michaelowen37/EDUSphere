@@ -57988,7 +57988,7 @@ const P4_FRIEND_FEELS = [
 const P4_NEW_MOMENTS = [
   ['How might you feel when you think something bad might happen on your first day at a new school?', 'worried', ['embarrassed'], 'Thinking something bad might happen can make you feel worried, and that is okay.', 'thinking something bad might happen can make you worried', 'You may feel worried when you think something bad might happen.'],
   ['How might you feel when you think something bad might happen?', 'worried', ['embarrassed', 'happy'], 'Thinking something bad might happen can make you feel worried, and that is okay.', 'thinking something bad might happen can make you worried', 'You may feel worried on the first day at a new school, too.'],
-  ['How might your friend feel when she thinks something bad might happen on her first day at a new school?', 'worried', ['embarrassed'], 'Thinking something bad might happen can make your friend feel worried, and that is okay.', 'thinking something bad might happen can make your friend worried', 'A worried face can have a wiggly mouth, and eyebrows that go up in the middle.'],
+  ['How might your friend feel when she thinks something bad might happen on her first day at a new school?', 'worried', ['embarrassed'], 'Thinking something bad might happen can make your friend feel worried, and that is okay.', 'thinking of something bad can make your friend worried', 'A worried face can have a wiggly mouth, and eyebrows that go up in the middle.'],
   ['How might you feel when you spill, and everyone looks at you?', 'embarrassed', ['happy'], 'Spilling when everyone looks can make you feel embarrassed, and that is okay.', 'spilling when everyone looks can make you feel embarrassed', 'You may feel embarrassed when you fall or make a mistake, and everyone looks at you.'],
   ['How might your friend feel when he falls, and everyone looks at him?', 'embarrassed', ['happy'], 'Falling when everyone looks can make your friend feel embarrassed. He may want to hide his face.', 'falling when everyone looks can make you feel embarrassed', 'An embarrassed face can have eyes that look down and pink cheeks.'],
   ['How might you feel when you make a mistake, and everyone looks at you?', 'embarrassed', ['happy'], 'A mistake when everyone looks can make you feel embarrassed, and that is okay.', 'a mistake when everyone looks can make you feel embarrassed', 'You may feel embarrassed when you spill or fall, and everyone looks at you.'],
@@ -81291,7 +81291,7 @@ const RULES3_WHICH = [
 // Each wrong picture's reason is true beside every question it stands in and never names the step that comes next by what it is for:
 // the coat comes first, the soap comes after the coat, and snack comes last (pass OB's fix round: the apple's reason, which comes after
 // you wash your hands, told a first wrong tap that the soap came next, and the soap's said it comes next where the next was snack).
-const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands, in the middle.', banana: 'is for snack, and snack comes last.' };
+const RULES3_STEP = { coat: 'comes first, when you come into school.', soap: 'is for washing your hands.', banana: 'is for snack, and snack comes last.' };
 const RULES3_NEXT = [
   ['At school, Gordon hangs his coat on its hook, then he washes his hands with soap, and last he has a banana. Now he comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'rules coat']],
   ['At school, Frankie hangs her coat on its hook, then she washes her hands with soap, and last she has a banana. Now she comes into school.', 'What comes next?', 'coat', 'The coat. The coat comes first, when you come into school.', ['routine coat', 'rules coat']],
@@ -81380,7 +81380,7 @@ const RULES4_FIX = [
 // reason is true beside every question it stands in and never names the step that comes next by what it is for (pass OB's fix round:
 // the door's reason, after you wash your hands, told a first wrong tap that the soap came next): the plate goes first, the soap comes
 // after the plate, and the door comes last.
-const RULES4_STEP = { plate: 'goes away first, after lunch.', soap: 'is for washing your hands, in the middle.', door: 'comes last, when you line up to go outside.' };
+const RULES4_STEP = { plate: 'goes away first, after lunch.', soap: 'is for washing your hands.', door: 'comes last, when you line up to go outside.' };
 // The order is told before it is asked about (pass QZ, the keyless read): after a plate is put away a child may go straight out to play, so only the telling
 // makes one picture right.
 const RULES4_NEXT = [
@@ -81401,9 +81401,9 @@ const RULES4_WHO = [
   ['Bertie says walking feet to himself, and the teacher says it to Faisal.', 'Who reminds himself?', 'Bertie', 'Bertie. He says walking feet to himself.', 'listens to a reminder from his teacher.', ['rules think', 'rules walk', 'rules remind']],
   ['The teacher points to the rules picture for Faisal, and Bertie remembers the rule by himself.', 'Who needs no reminder?', 'Bertie', 'Bertie. He remembers the rule by himself, so he reminds himself.', 'gets a reminder, a point at the rules picture.', ['rules think', 'rules remind']],
   ['Bertie does his routine by himself, and the teacher helps Faisal with his.', 'Who does it with no help?', 'Bertie', 'Bertie. He does his routine by himself.', 'does his routine with help from his teacher.', ['rules routine']],
-  ['Faisal gives the ball back, and Bertie puts his plate away.', 'Who puts a plate away?', 'Bertie', 'Bertie. He puts his plate away, all by himself.', 'gives the ball back, and that is not a plate.', ['rules routine', 'rules plate']],
-  ['Faisal grabs the ball, and Bertie asks for a turn.', 'Who needs gentle hands?', 'Faisal', 'Faisal. He grabs the ball, and gentle hands do not grab.', 'asks for a turn, with kind words.', ['rules ball']],
-  ['The teacher says, Faisal, gentle hands, and Bertie walks to the books.', 'Who gets a reminder from the teacher?', 'Faisal', 'Faisal. His teacher says, Faisal, gentle hands.', 'walks to the books, with no reminder.', ['rules ball', 'rules hands', 'rules remind']],
+  ['Faisal gives the ball back, and Bertie puts his plate away.', 'Who puts a plate away?', 'Bertie', 'Bertie. He puts his plate away, all by himself.', 'gives the ball back, and that is not a plate.', ['rules routine', 'rules plate', 'rules ball']],
+  ['Faisal grabs the ball, and Bertie asks for a turn.', 'Who needs gentle hands?', 'Faisal', 'Faisal. He grabs the ball, and gentle hands do not grab.', 'asks for a turn, with kind words.', ['rules ball', 'rules hands']],
+  ['The teacher says, Faisal, gentle hands, and Bertie walks to the books.', 'Who gets a reminder from the teacher?', 'Faisal', 'Faisal. His teacher says, Faisal, gentle hands.', 'walks to the books, with no reminder.', ['rules ball', 'rules hands', 'rules remind', 'rules walk']],
   ['Bertie puts a book back, and Faisal gives the ball back.', 'Who gives the ball back?', 'Faisal', 'Faisal. He gives the ball back, and he does not keep it.', 'puts a book back, not the ball.', ['rules ball']],
   ['Faisal says, may I have a turn, please? Bertie says, good job!', 'Who asks for a turn?', 'Faisal', 'Faisal. He asks for a turn, with kind words.', 'says good job, and does not ask for a turn.', ['rules ball', 'rules words']],
   ['Bertie remembers the rule by himself, and Faisal listens to his teacher.', 'Who listens to a reminder?', 'Faisal', 'Faisal. He listens to a reminder, and he fixes it.', 'remembers the rule by himself.', ['rules remind']]];

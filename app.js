@@ -56839,9 +56839,9 @@ Object.assign(GENERATORS, {
             whyNot: p3WhyNot(choices, answer, (c) => ({ name: c, why: `tells its ${QRS3_WAYS[ways[choices.indexOf(c)]].part}, and we want its ${QRS3_WAYS[way].part}.` })), alsoRight: [] };
     },
 });
-const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: (t) => `shiny ${t.color} ${t.noun}`, glass: (t) => `${t.color === 'clear' ? '' : `${t.color} `}${t.noun} we can see through`, paper: (t) => `folded ${t.color} ${t.noun}`, cloth: (t) => `${t.color} ${t.noun} with stitches` };
+const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: (t) => `shiny ${t.color} ${t.noun}`, glass: (t) => `${t.color === 'clear' ? '' : `${t.color} `}${t.noun} we can see through`, paper: (t) => (t.noun === 'plate' ? `${t.color} plate with small folds around its rim` : `folded ${t.color} ${t.noun}`), cloth: (t) => `${t.color} ${t.noun} with stitches` };
 const qrs3Seen = (name) => (QRS3_PLAIN[name] ? { feather: 'feather', teddy: 'teddy bear', log: 'log', rock: 'rock', bricks: 'stack of bricks', apple: 'red apple' }[name] : QRS3_SEEN[qrs3Thing(name).stuff](qrs3Thing(name)));
-const QRS3_SORT_NAMES = Object.fromEntries([...QRS3_THINGS.map((t) => [t.look, qrs3Seen(t.look)]), ...Object.keys(QRS3_PILE_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_PILE_HAS[p].map((n) => `${/^[aeiou]/.test(qrs3Seen(n)) ? 'an' : 'a'} ${qrs3Seen(n)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
+const QRS3_SORT_NAMES = Object.fromEntries([...[...QRS3_THINGS, qrs3Thing('hat~red-cloth')].map((t) => [t.look, qrs3Seen(t.look)]), ...Object.keys(QRS3_PILE_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_PILE_HAS[p].map((n) => `${/^[aeiou]/.test(qrs3Seen(n)) ? 'an' : 'a'} ${qrs3Seen(n)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
 const QRS3_ROCKS = [
     'big-round-gray-smooth', 'big-round-brown-smooth', 'big-round-white-smooth', 'big-round-speckled-smooth', 'big-round-brown-rough',
     'little-round-gray-smooth', 'little-round-brown-smooth', 'little-round-white-smooth', 'little-round-speckled-smooth', 'little-round-gray-rough',
@@ -158550,7 +158550,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 05:02 AM CST';
+const BUILD_STAMP = '2026-12-31 05:23 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -200638,7 +200638,7 @@ function SortGame({ round, demo = false }) {
         const shapes = ['circle', 'square', 'triangle'];
         const list = [0, 1, 2, 3, 4, 5].map((i) => ({ id: i, bin: i % 2, shape: shapes[i % 3], colour: i % 2 === 0 ? SWATCH.red : SWATCH.blue }));
         return shuffle(rnd, list).map((it, k) => ({ ...it, x: 18 + (k % 3) * 32, y: 16 + Math.floor(k / 3) * 24 }));
-    }, [game, round]);
+    }, [round]);
     const [placed, setPlaced] = (0, react_1.useState)({});
     const [drag, setDrag] = (0, react_1.useState)(null);
     const [shake, setShake] = (0, react_1.useState)(null);

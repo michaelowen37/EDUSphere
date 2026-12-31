@@ -18814,7 +18814,7 @@ function SortGame({ round, demo = false }) {
     const rnd = lcg(round * 104729 + 5); const shapes = ['circle', 'square', 'triangle'];
     const list = [0, 1, 2, 3, 4, 5].map((i) => ({ id: i, bin: i % 2, shape: shapes[i % 3], colour: i % 2 === 0 ? SWATCH.red : SWATCH.blue }));
     return shuffle(rnd, list).map((it, k) => ({ ...it, x: 18 + (k % 3) * 32, y: 16 + Math.floor(k / 3) * 24 }));
-  }, [game, round]);
+  }, [round]);
   const [placed, setPlaced] = useState({}); const [drag, setDrag] = useState(null); const [shake, setShake] = useState(null); const boxRef = useRef(null);
   // The color game's shapes are 48 across, or about 13 percent of a narrow board, so three sorted shapes stay inside their box (the
   // second read: on a board under about 300 pixels the third crossed the dashed edge).

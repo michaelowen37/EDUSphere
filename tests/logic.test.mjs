@@ -6794,7 +6794,7 @@ const PREK_DERIVE = {
       // under its title balanced with its last two words held (22 of the 93 early lines ended on one word alone at 320), and a story
       // paragraph's lone letters kept with the word before them (keepLoneLetters, as a lesson line keeps them).
       yoyoString: ['<path d="M50 14 L50 34"', '<path d="M50 14 L50 58"'],
-      moreInfoPrint: ['face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\\.|^skylab:time\\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)}', 'face={(c) => choiceFace(c, 0.6, true)}'],
+      moreInfoPrint: ['face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^few:|^chart:t\\.|^skylab:time\\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)}', 'face={(c) => choiceFace(c, 0.6, true)}'],
       closingTitle: ["letterSpacing: '0.01em', textWrap: 'balance', color: C.mode === 'dark' ? '#E9C46A' : C.green }}>{String(title).replace(/ (\\S+)$/, '\\u00A0$1')}</p>", "letterSpacing: '0.01em', color: C.mode === 'dark' ? '#E9C46A' : C.green }}>{title}</p>"],
       ponderLine: ["<p data-ponder-line=\"\" style={{ fontSize: big ? 20 : 16, lineHeight: 1.5, margin: 0, textWrap: 'balance' }}>{wholeHyphens(String(text).replace(/ (\\S+)$/, '\\u00A0$1'))}</p>", '<p style={{ fontSize: big ? 20 : 16, lineHeight: 1.5, margin: 0 }}>{wholeHyphens(text)}</p>'],
       storyLone: ['<RichText text={keepLoneLetters(t)} size={17} lineGap={12}', '<RichText text={t} size={17} lineGap={12}'],
@@ -49889,6 +49889,9 @@ for (const cfg of [
   ok('every bank a browser test names is one a lesson deals, or is kept with its reason (pass RA; Match the things\' older bank, planted, caught, and the one it deals today passed)', files.length > 25 && found.filter((x) => !KEPT[x]).length === 0 && Object.keys(KEPT).every((k) => found.includes(k)) && stale("show('pm-same-things', 1)").length === 1 && stale("show('p4-mt-same', 1)").length === 0, found.join('; '));
   const typed = (t) => /i < \d+ && !\(await page\.getByLabel\('Start practice'\)/.test(t.replace(/\bn < /g, 'i < ')); const short = files.filter((f) => typed(text(f)));
   ok('no walk to a lesson\'s last line stops at a number typed by hand (pass RA; the old twelve taps, planted, caught)', short.length === 0 && typed("for (let i = 0; i < 12 && !(await page.getByLabel('Start practice').count()); i++)") && !typed("for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++)"), short.join('; '));
+  // More Info gives a group of real things a row of its own, as large as a lesson draws it: in the small box five ducks stood ten pixels wide beside "Count each group and see."
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const wideList = (t) => { const m = /const wide = \(c\) => (\/\^\(few\|[^\n]*?\/)\.test\(String\(c\)\)/.exec(t); return !!m && new RegExp(m[1].slice(1, -1)).test('few:duck-5') && t.includes("/^few:|^chart:t\\.|^skylab:time\\.") && !new RegExp(m[1].slice(1, -1)).test('sized:ball-big'); };
+  ok('More Info draws a group of one to five things in a row of its own, as large as a lesson does (pass RA; its small box back, planted, caught)', wideList(ui) && !wideList(ui.replace('/^(few|look', '/^(look')));
   const qs = text('question-screens.mjs'); ok('the question screens\' test stops by name when a bank does not open (pass RA)', /throw new Error\(`no lesson asks \$\{gen\}/.test(qs) && (qs.match(/opens\((?:gen|g), await page\.evaluate/g) || []).length === 2);
 })(); }
 console.log(`\n${pass} passed, ${fail} failed`);

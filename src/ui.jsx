@@ -15200,7 +15200,9 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
   // 64-pixel box they drew 52 pixels wide and 12 tall, too small to count or read.
   // So do two things in one picture (icon:duck~on-fridge) and a written line of a few words (lined:), which drew 38 and 54 pixels wide there.
   // A row of notes takes the sheet's whole width too (pass QW's screen read: in the small box it drew 52 pixels wide, its dots a pixel each).
-  const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || QWR_TILE.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
+  // Since pass RA (engineer MC, the paper read) a group of one to five real things (few:duck-5) does too: its row stood in the small box at ten pixels
+  // a duck, under words that ask a child to count each group, so every group is drawn as large as a lesson draws it.
+  const wide = (c) => /^(few|look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || QWR_TILE.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
   const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
   useEffect(() => {
     const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -29120,7 +29122,7 @@ function EduSphereScreens() {
           )}
           {/* A print answer at its own size in More Info (pass NI's round one screen read: Write your name's tries, the comparison its question is
             about, drew at 13 pixels under the question's own name at 28; FitText still fits the row). */}
-          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
+          {moreInfo && insight && insight.any && <MoreInfoSheet insight={insight} face={(c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^few:|^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true)} visual={q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null)} young={readAloud} onClose={() => setMoreInfo(false)} />}
         </div>
         {/* A pre-reader who got it wrong tries again. Nobody moves on from a wrong answer. The row is a scroll cue's target (pass
             MH, the alignment read): a pre-reader's reason after a wrong tap can push Try again below a short phone's screen, where a

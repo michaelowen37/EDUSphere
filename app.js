@@ -158550,7 +158550,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 09:42 AM CST';
+const BUILD_STAMP = '2026-12-31 10:10 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -196637,7 +196637,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
     const litAt = (i) => (lit && lit.i === i ? lit.s : null);
     const worded = [insight.answer, ...insight.wrong.map((w) => w.choice)].some((c) => typeof face(c) === 'string' && String(c).length > 3 && !Object.prototype.hasOwnProperty.call(VOICE_SOUNDS, String(c)));
     const drawn = (c) => typeof face(c) !== 'string' || !worded;
-    const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || QWR_TILE.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
+    const wide = (c) => /^(few|look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || QWR_TILE.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
     const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
     (0, react_1.useEffect)(() => {
         const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -213409,7 +213409,7 @@ function EduSphereScreens() {
                                 react_1.default.createElement(Picture, { visual: q.explainVisual, note: record.preview ? undefined : false })))),
                         !readAloud && insight && insight.any && react_1.default.createElement("p", { style: { margin: '8px 0 0', textAlign: 'center' } },
                             react_1.default.createElement("button", { type: "button", "data-more-info-link": "", onClick: () => setMoreInfo(true), style: { ...linkBtn, fontSize: 14 } }, "More Info")))),
-                    moreInfo && insight && insight.any && react_1.default.createElement(MoreInfoSheet, { insight: insight, face: (c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true), visual: q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null), young: readAloud, onClose: () => setMoreInfo(false) })),
+                    moreInfo && insight && insight.any && react_1.default.createElement(MoreInfoSheet, { insight: insight, face: (c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^few:|^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true), visual: q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null), young: readAloud, onClose: () => setMoreInfo(false) })),
                 react_1.default.createElement("div", { "data-practice-next": "", style: { scrollMarginBottom: 56 } }, checked && !wasCorrect && readAloud
                     ? react_1.default.createElement(Btn, { full: true, halo: true, onClick: tryAgain }, "Try again")
                     : checked

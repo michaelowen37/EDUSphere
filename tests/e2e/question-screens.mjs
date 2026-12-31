@@ -2010,7 +2010,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   // scale and transform above it reaches, read with the font size the code set. A plant is set, read and put back in one call, so a fitted
   // text never refits between them.
   // Since pass NF (EARMARKS A101) five lines more, by kinds of their own (pair2, stackrun, stackdraw, mixed and printstack, the print read as print).
-  const A93_LINES = [['start-or-end', 1, 'letter'], ['start-or-end', 14, 'run'], ['a-and-b', 2, 'lit'], ['spaces-between-words', 1, 'print'], ['start-or-end', 11, 'pair2'], ['start-or-end', 13, 'stackrun'], ['write-by-sounds', 6, 'stackdraw'], ['look-and-write', 9, 'mixed'], ['look-and-write', 8, 'printstack']];
+  const A93_LINES = [['start-or-end', 1, 'letter'], ['start-or-end', 14, 'run'], ['a-and-b', 2, 'lit'], ['spaces-between-words', 1, 'print'], ['start-or-end', 11, 'pair2'], ['start-or-end', 13, 'stackrun'], ['write-by-sounds', 6, 'stackdraw'], ['a-and-b', 13, 'mixed'], ['look-and-write', 8, 'printstack']];
   const PRINTISH = ['print', 'printstack']; const A101_KINDS = ['pair2', 'stackrun', 'stackdraw', 'mixed', 'printstack'];
   const a93Read = (pg, kind, how = null) => pg.evaluate(([kd, hw]) => { const card = document.querySelector('.edu-wrap .edu-rise'); if (!card) return null;
     const host = kd === 'print' || kd === 'printstack' ? card.querySelector('[data-print] [data-fit-text]') : [...card.querySelectorAll('p')].find((p) => p.style.letterSpacing === '6px'); if (!host) return null;
@@ -2063,7 +2063,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   ok('a walk to a lesson line stands on the line it was sent to though a tap is lost, and says it tapped again (pass QW; a tap swallowed, planted: the walk that only counts its taps stands on line 3 of 4, caught)', goodWalk === 4 && lostSaid.length === 1 && shortWalk === 3, { goodWalk, lostSaid, shortWalk });
   const groupOff = groups.filter((g) => g.r.length < 2 || new Set(g.r.map((x) => x.size)).size !== 1 || g.r.some((x) => x.lines !== 1 || !x.inside));
   ok(`writings a lesson line shows together are drawn at one size, the size the longest needs, each on one line inside its box, at 320 by 568, 375 by 667 and 390 by 844 in both themes (EARMARKS A102, pass NF; ${PRINT_PAIRS.length} lines, ${groups.length} reads; Spaces between words' shorter prints set back to 28 pixels at 320, planted, caught)`,
-    PRINT_PAIRS.length === 104 && groups.length === 624   // 38 lines until pass QV, grade 1's sixty-six added (103 until pass QW counted them again)
+    PRINT_PAIRS.length === 110 && groups.length === 660   // 104 until pass RA, whose grown pre-K lessons added six; 38 lines until pass QV, grade 1's sixty-six added (103 until pass QW counted them again)
       && groupOff.length === 0 && rewalked.length <= 6 && plantGroup === true, { rewalked, groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
   // Section 16c (pass NF, round one's lesson read): the lone letter among pictures read in the page, each plant put back after it is read.
   const tileLetterRead = (pg, plant = '') => pg.evaluate((pl) => { const s = document.querySelector('[data-tile-letter]'); const svg = [...document.querySelectorAll('button[data-choice^="icon:"] svg')][0]; const grid = s && s.closest('button') && s.closest('button').parentElement;
@@ -2104,7 +2104,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   // from 1. Since pass NY Helping a friend's two lines are its fifth and sixth (Grown-ups have feelings too, and get a grown-up): engineer
   // content-a's fix put a line on the three faces second, and check.sh's first run of the pass found the fourth line, now You can sit
   // beside your friend, with no hyphenated word to read.
-  const HYPHEN_LINES = [['write-by-sounds', 3], ['write-by-sounds', 13], ['say-what-you-need', 1], ['spaces-between-words', 13], ['space-between-words', 13], ['write-to-tell', 12], ['help-a-friend', 5], ['help-a-friend', 6], ['good-friend', 12], ['feelings-show', 11], ['big-bigger-biggest', 2], ['bigger-and-smaller', 11]];
+  const HYPHEN_LINES = [['write-by-sounds', 3], ['write-by-sounds', 13], ['say-what-you-need', 1], ['spaces-between-words', 13], ['space-between-words', 13], ['write-to-tell', L.getModule('write-to-tell').lesson.script.findIndex((l) => /[a-z]-[a-z]/.test(l.say)) + 1], ['help-a-friend', 5], ['help-a-friend', 6], ['good-friend', 12], ['feelings-show', 11], ['big-bigger-biggest', 2], ['bigger-and-smaller', 11]];
   const lineSplits = (pg) => pg.evaluate(() => { const out = []; const host = document.querySelector('.edu-wrap .edu-rise'); if (!host) return ['no line']; let read = 0;
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT); let n; while ((n = walker.nextNode())) { if (n.parentElement && n.parentElement.closest('svg, button, [data-print]')) continue;
       for (const m of n.textContent.matchAll(/[A-Za-z]+-[A-Za-z]+/g)) { read += 1; const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const tops = [...new Set([...rg.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)))]; if (tops.length > 1) out.push(m[0] + ' split across lines'); } }

@@ -24414,7 +24414,7 @@ function COUNTING_MODULES() { return [
         { say: 'Now he turns one green dot over. How many dots are green now? Six. How many dots are yellow now? Two.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 7, b: 1 }, b: { kind: 'parts', a: 6, b: 2 } } },
         { say: 'How many dots are there in all now? Still eight! Six and two make eight too, because no dot came and no dot went away.', show: { kind: 'parts', a: 6, b: 2 } },
         { say: 'He turns one more green dot over. Which way comes next? Five and three, and that makes eight too.', show: { kind: 'split', n: 8, rows: [7, 6, 5] } },
-        { say: 'Go on, one dot at a time. Here is every way to make eight with both colors. Green goes down by one, yellow goes up by one, and we miss none.', show: { kind: 'split', n: 8 } },
+        { say: 'Go on, one dot at a time. Go in order, and you find every way to make eight with both colors. Green goes down by one, yellow goes up by one, and we miss none.', show: { kind: 'split', n: 8 } },
         { say: 'One way is missing from this list. Which way is missing? Five and three, because it goes between six and two, and four and four.', show: { kind: 'split', n: 8, gone: 5 } },
         { say: 'He turns one yellow dot over, and it goes back to green. Three and five was eight, and four and four is still eight.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 5 }, b: { kind: 'parts', a: 4, b: 4 } } },
         { say: 'The two parts can trade places. Six and two make eight, and two and six make eight.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 6, b: 2 }, b: { kind: 'parts', a: 2, b: 6 } } },

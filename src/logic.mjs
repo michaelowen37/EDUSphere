@@ -14815,7 +14815,7 @@ function PREK3_READING_MODULES() { return [
         { say: 'Now you try. Look at S, and draw it in the air with your finger, starting at the top.', show: { kind: 'letters', text: 'S' }, voices: [['Look at S, and draw it in the air with your finger, starting at the top.', 'tell', 'turn']] },
         { say: 'S starts at the top and curves around. Did you start at the top?', show: { kind: 'trace', text: 'S' } },
         { say: 'Your name has letters too. A grown-up can write names for you to look at. Here are three, Sam, Mia and Ben. Look closely, because no two of them look just alike.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sam' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Mia' }, b: { kind: 'print', text: 'Ben' } } } },
-        { say: 'The first letter of a name is the big one at the start. Here are Max, Soren and Bella. Max starts with M, so Max writes M first. Does Soren start with B? No, Soren starts with S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Soren' }, b: { kind: 'print', text: 'Bella' } } } },
+        { say: 'The first letter of a name is the big one at the start. Here are Max, Sergio and Bella. Max starts with M, so Max writes M first. Does Sergio start with B? No, Sergio starts with S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sergio' }, b: { kind: 'print', text: 'Bella' } } } },
         { say: 'Listen to this name, Ben. Which letter does Ben write first, M or B? It is B, because Ben starts with buh, the sound that B says.', show: { kind: 'pair', a: { kind: 'letters', text: 'M' }, b: { kind: 'letters', text: 'B' } } },
         { say: 'Is this a real letter? No. These marks look a little like letters, but they are not real letters yet.', show: { kind: 'icon', name: 'marks' } },
         { say: 'Now you try. Ask a grown-up to write your name with a pencil, and look at its first letter.', show: { kind: 'icon', name: 'pencil' }, voices: [['Ask a grown-up to write your name with a pencil, and look at its first letter.', 'tell', 'turn']] },
@@ -93237,7 +93237,7 @@ const RP2_BOOK_DO = [
 
 // Look and write: three more names that start with M, S or B, looked at or heard; the name that looks just like the one shown; and whether a
 // name starts with the letter asked.
-const RP2_NAMES = { Max: 'M', Soren: 'S', Bella: 'B' };
+const RP2_NAMES = { Max: 'M', Sergio: 'S', Bella: 'B' };
 const RP2_ALL_NAMES = { ...LW3_NAMES, ...RP2_NAMES };
 const rp2Others = (x) => LW3_LETTERS.filter((y) => y !== x);
 const rp2Print = (n) => ({ kind: 'print', text: n });
@@ -107033,7 +107033,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'My lettuce was gone, and I was mad. Dad and I found tracks and a gap under the fence. Technically, I had my rabbit.' },
       { voice: 'An artist says', says: 'I saw the rabbit at sunrise, with Mom. Light came pink through his ears. I was mad, and I could not stop looking.' },
-      { voice: 'A grandparent of faith says', says: 'A rabbit ate Grandmother\'s peas, and she was mad! That night she said thank you for what was left. She did not thank the rabbit.' },
+      { voice: 'A grandparent of faith says', says: 'A rabbit ate Grandmother\'s peas, and she was mad! That night she was thankful for what was left. She did not thank the rabbit.' },
       { voice: 'A skeptic says', says: 'I called the rabbit a thief. Then I wondered. Did he know the carrots were mine? I think wrong needs knowing. I stayed sad.' },
     ],
     perspectives: [

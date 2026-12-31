@@ -17195,6 +17195,7 @@ const CONFIG = {
     MASTERY_MIN_CORRECT: 4,
     REVIEW_QUESTIONS_PER_ATTEMPT: 2,
     CHOICES_PER_QUESTION: 4,
+    ROUNDS_TO_PLAY: { prek: 2, later: 2 },
 };
 const GRADES = ['PK3', 'PK4', 'K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'C'];
 function lowerTitle(title) {
@@ -23023,7 +23024,6 @@ function dotsTooClose(points, gap = DOT_GAP) {
 }
 const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Art', 'Music', 'Pretending', 'My body', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];
 function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
-function playSecondsFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 180 : at <= GRADES.indexOf('5') ? 150 : at <= GRADES.indexOf('8') ? 120 : 90; }
 const ART_STEP = 0.5;
 const ART_BUDGET = 16000;
 function artPoint(x, y) { return [Math.round(x * 10) / 10, Math.round(y * 10) / 10]; }
@@ -118093,7 +118093,7 @@ const WONDER = [
             { voice: 'A scientist', says: 'My dad and I ran a test at the playground when I was small. I never believed him when he said we had been there for an hour, because it felt like ten minutes to me. So each time, before we left, I guessed how long we had played, and then we checked his watch. My guess was too short every single time. Fun makes time feel short, at least for me. Now when a good time ends too soon, I take it as a sign that it was a very good time.' },
             { voice: 'An artist', says: 'When I was little, I never wanted to leave the park, so my mom told me something I still think about. She said a day at the park is like a storybook, and leaving is its last page. A story with no ending would just stop in the middle, and nobody would know how it turned out. So on the way to the car, she asked me how our story ended, and I told her, the last swing, the last slide and the gate. At home, I drew that last page. A good ending is part of what makes a story good.' },
             { voice: 'A grandparent of faith', says: 'Saturdays were park days for my grandmother and me, and I never wanted to leave. She did not argue with me. She just held out her hand, and we walked home slowly while she told me stories the whole way. Now that I am old, I can hardly remember the swings, but I can still feel her hand around mine. The leaving turned out to be the part I kept.' },
-            { voice: 'A skeptic', says: 'I asked for one more turn at the playground every time, and I usually got it. After a while, I noticed something. The extra turn left me just as mad about leaving as before. The mad feeling did not go away. It just waited for me at the end of the next turn. So I tried something different. I picked my own last turn and told my dad which one it was. I think I was mad about being told, not about the slide, so choosing my last turn myself made the leaving mine too.' },
+            { voice: 'A skeptic', says: 'I asked for one more turn at the playground every time, and I usually got it. After a while, I noticed something. The extrplay time left me just as mad about leaving as before. The mad feeling did not go away. It just waited for me at the end of the next turn. So I tried something different. I picked my own last turn and told my dad which one it was. I think I was mad about being told, not about the slide, so choosing my last turn myself made the leaving mine too.' },
         ],
         closing: 'What do you like to do last at the playground?',
     },
@@ -128306,8 +128306,9 @@ function visitLeftOpen(state, events) {
 }
 const isGameBreak = (e) => !!e && e.type === 'played' && e.begun !== false;
 function gameBreaks(events) { return activeEvents(events).filter(isGameBreak).length; }
-const TURNS_HELD = 2;
-const TURNS_AT_START = 1;
+const PLAY_UNLOCK_SECONDS = 300;
+const PLAY_HELD_SECONDS = 600;
+const PLAY_LEAST_SECONDS = 20;
 const RUSHED_ANSWER_MS = 2000;
 function roundTappedThrough(e) {
     const m = e && getModule(e.moduleId);
@@ -128317,42 +128318,74 @@ function roundTappedThrough(e) {
         return false;
     return core.filter((r) => typeof r.timeMs === 'number' && r.timeMs < RUSHED_ANSWER_MS).length * 5 >= core.length * 3;
 }
-function playTurns(events, topGrade) {
-    const full = playSecondsFor(topGrade);
-    let turns = TURNS_AT_START;
-    let left = 0;
+function roundsToPlayFor(grade, rule = CONFIG.ROUNDS_TO_PLAY) { return grade === 'PK3' || grade === 'PK4' ? rule.prek : rule.later; }
+function eventGrade(e) { const m = getModule(e.moduleId || ((e.results || [])[0] || {}).moduleId); const c = m && getCourse(m.courseId); return c ? c.grade : null; }
+function playClock(events, rule = CONFIG.ROUNDS_TO_PLAY) {
+    let kept = PLAY_UNLOCK_SECONDS;
+    let rounds = 0;
+    let unlocks = 0;
     let tapped = false;
+    let grade = null;
     const unmarked = new Set();
-    const earn = (counts) => { tapped = !counts; if (counts)
-        turns = Math.min(TURNS_HELD, turns + 1); };
+    const finish = (e, counts) => {
+        tapped = !counts;
+        if (!counts)
+            return;
+        grade = eventGrade(e) || grade;
+        rounds += 1;
+        if (rounds >= roundsToPlayFor(grade, rule)) {
+            rounds = 0;
+            unlocks += 1;
+            kept = Math.min(PLAY_HELD_SECONDS, kept + PLAY_UNLOCK_SECONDS);
+        }
+    };
     for (const e of activeEvents(events || [])) {
         if (e.type === 'attempt_completed')
-            earn(!roundTappedThrough(e));
+            finish(e, !roundTappedThrough(e));
         else if (e.type === 'quick_check')
-            earn(!e.guessed);
+            finish(e, !e.guessed);
         else if (e.type === 'light_review_completed' || e.type === 'checkpoint_completed')
-            earn(true);
+            finish(e, true);
         else if (e.type === 'writing_submitted') {
             if (!unmarked.has(e.moduleId))
-                earn(true);
+                finish(e, true);
             unmarked.add(e.moduleId);
         }
         else if (e.type === 'writing_marked')
             unmarked.delete(e.moduleId);
-        else if (e.type === 'colored' || isGameBreak(e)) {
-            const used = Number.isFinite(e.seconds) ? Math.max(0, e.seconds) : full;
-            if (left > 0)
-                left = Math.max(0, left - used);
-            else if (used > 0 && turns > 0) {
-                turns -= 1;
-                left = Math.max(0, full - used);
-            }
-        }
+        else if ((e.type === 'colored' || e.type === 'played') && e.seconds > 0)
+            kept = Math.max(0, kept - e.seconds);
     }
-    left = Math.min(left, full);
-    return { turns, left, open: turns > 0 || left > 0, seconds: left > 0 ? left : turns > 0 ? full : 0, tapped };
+    const open = kept >= PLAY_LEAST_SECONDS;
+    return { open, seconds: open ? kept : 0, kept, rounds, unlocks, tapped, grade };
 }
-function playWaitWords({ tapped = false } = {}, what = 'play') { return `${tapped ? 'Take your time on a round' : 'Finish a round'}, and you can ${what} again.`; }
+function roundsLeftToPlay(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) { return Math.max(1, roundsToPlayFor(grade || clock.grade, rule) - clock.rounds); }
+const inMinutes = (seconds) => { const n = Math.round(seconds / 60); return seconds < 60 ? 'less than a minute' : `${n * 60 === seconds ? '' : 'about '}${n} ${n === 1 ? 'minute' : 'minutes'}`; };
+function playNews(events, e, rule = CONFIG.ROUNDS_TO_PLAY) {
+    if (!e || !events)
+        return null;
+    const at = events.findIndex((x) => x === e || (x.type === e.type && x.at === e.at && x.moduleId === e.moduleId));
+    if (at < 0)
+        return null;
+    const before = playClock(events.slice(0, at), rule);
+    const after = playClock(events.slice(0, at + 1), rule);
+    const held = inMinutes(PLAY_HELD_SECONDS);
+    if (before.kept >= PLAY_HELD_SECONDS)
+        return null;
+    if (after.unlocks > before.unlocks)
+        return after.kept - before.kept >= PLAY_UNLOCK_SECONDS ? { kind: 'unlocked', line: `You've unlocked ${inMinutes(PLAY_UNLOCK_SECONDS)} of play time!` } : { kind: 'full', line: `Your play time is full. You have ${held}!` };
+    if (after.tapped)
+        return { kind: 'fast', line: 'That was a fast round. Take your time on the next one, and it will count toward play time.' };
+    if (after.rounds > before.rounds && roundsLeftToPlay(after, null, rule) === 1)
+        return { kind: 'soon', line: `One more round unlocks ${before.open ? 'more ' : ''}play time.` };
+    return null;
+}
+function playTimeWords(seconds, what = 'play') { return `You have ${inMinutes(seconds)} to ${what}.`; }
+function playWaitWords(clock, what = 'play', grade = null, rule = CONFIG.ROUNDS_TO_PLAY) {
+    const n = roundsLeftToPlay(clock, grade, rule);
+    const rounds = n === 1 ? 'one round' : `${NUMBER_NAMES[n] || n} rounds`;
+    return `${clock.tapped ? `Take your time on ${rounds}` : `Finish ${rounds}`}, and you can ${what} again.`;
+}
 function nextLessonFromHome(courses, statuses, events, now) {
     const last = [...activeEvents(events || [])].reverse().find((e) => e.type === 'attempt_completed');
     const m = last && getModule(last.moduleId);
@@ -128360,19 +128393,7 @@ function nextLessonFromHome(courses, statuses, events, now) {
     const next = (own && own.length && nextCourseToStart(null, own, statuses, events, now)) || nextCourseToStart(null, courses, statuses, events, now);
     return next ? next.module : null;
 }
-function gameJustOpened(events, round, games) {
-    if (!round || round.type !== 'attempt_completed' || !events)
-        return null;
-    const at = events.findIndex((e) => e === round || (e.type === round.type && e.at === round.at && e.moduleId === round.moduleId));
-    if (at < 0)
-        return null;
-    const before = unlockedGameIds(events.slice(0, at), games);
-    const after = unlockedGameIds(events.slice(0, at + 1), games);
-    const game = games.find((g) => after.has(g.id) && !before.has(g.id));
-    if (!game)
-        return null;
-    return { game, line: gameLessons(game).includes(round.moduleId) ? 'A new game! It plays what you just learned.' : 'A new game!' };
-}
+function gamesPlayed(events) { return new Set(activeEvents(events || []).filter(isGameBreak).map((e) => e.game)); }
 const STORY_REREAD_SECONDS = 20;
 function makeStoryRereadEvent(storyId, at, from = 'shelf', openedAt = at) { return { type: 'story_reread', at, moduleId: storyId, from, openedAt }; }
 function rereadIsElective(events, storyId, from = 'shelf') {
@@ -129648,7 +129669,7 @@ function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
         open.add(id);
     return open;
 }
-function openFirst(games, isOpen) { return [...games.filter(isOpen), ...games.filter((g) => !isOpen(g))]; }
+function openFirst(games, isOpen, isNew = () => false) { const open = games.filter(isOpen); return [...open.filter(isNew), ...open.filter((g) => !isNew(g)), ...games.filter((g) => !isOpen(g))]; }
 function playLockedNote(locked = []) {
     const games = (locked || []).filter((g) => getCourse(gameCourse(g.id)));
     if (!games.length)
@@ -158658,7 +158679,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 12:29 PM CST';
+const BUILD_STAMP = '2026-12-31 02:17 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -197962,28 +197983,49 @@ function StoryCover({ serial, title, label, onClick, disabled = false, attrs = n
                     react_1.default.createElement("path", { d: "M12 7v12.2", fill: "none", stroke: C.onAccent, strokeWidth: "2", strokeLinecap: "round" })))),
         react_1.default.createElement("span", { style: { fontSize: 13, fontWeight: 600, color: C.ink, textAlign: 'center', lineHeight: 1.25, textWrap: 'balance' } }, title)));
 }
-function TurnWash() { return react_1.default.createElement("span", { "aria-hidden": "true", "data-turn-wash": "", style: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: 'rgba(150,158,152,0.72)' } }); }
-function PlayWait({ words, young = false, next, onNext, busy = false }) {
-    (0, react_1.useEffect)(() => { if (young)
+function PlayWash() { return react_1.default.createElement("span", { "aria-hidden": "true", "data-play-wash": "", style: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: 'rgba(150,158,152,0.72)' } }); }
+const withItsWord = (text) => String(text).replace(/(\d+) (?=minute)/g, '$1\u00a0');
+function PlayBar({ seconds, height = 10, slides = false }) {
+    return (react_1.default.createElement("div", { style: { height, borderRadius: 999, background: C.line, overflow: 'hidden' } },
+        react_1.default.createElement("div", { "data-play-left": seconds, style: { height: '100%', width: `${Math.min(100, Math.max(0, (seconds / PLAY_HELD_SECONDS) * 100))}%`, background: `linear-gradient(90deg, ${CRAYONS[0]}, ${CRAYONS[3]}, ${CRAYONS[4]})`, transition: slides ? 'width 1s linear' : 'none' } })));
+}
+function PlayStrip({ words, seconds = 0, waiting = false, young = false, next = null, onNext = null, busy = false }) {
+    (0, react_1.useEffect)(() => { if (young && waiting)
         speak(words); }, []);
-    const go = next ? `Go to your next lesson, ${titleCase(next.title)}` : '';
-    return (react_1.default.createElement("div", { "data-play-wait": "", style: { background: C.mode === 'dark' ? C.surface : C.greenSoft, color: C.ink, padding: '14px 16px', textAlign: 'center' } },
-        react_1.default.createElement("p", { style: { margin: 0, fontSize: young ? 20 : 16, fontWeight: 600, lineHeight: 1.4, textWrap: 'balance' } }, words),
+    const go = waiting && next ? `Go to your next lesson, ${titleCase(next.title)}` : '';
+    return (react_1.default.createElement("div", { ...(waiting ? { 'data-play-wait': '' } : { 'data-play-time': seconds }), style: { background: C.mode === 'dark' ? C.surface : C.greenSoft, color: C.ink, padding: '14px 16px', textAlign: 'center' } },
+        !waiting && react_1.default.createElement("div", { style: { maxWidth: 280, margin: '0 auto 10px' } },
+            react_1.default.createElement(PlayBar, { seconds: seconds })),
+        react_1.default.createElement("p", { style: { margin: 0, fontSize: young ? 20 : 16, fontWeight: 600, lineHeight: 1.4, textWrap: 'balance' } }, withItsWord(words)),
         young ? (react_1.default.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, marginTop: 12 } },
             react_1.default.createElement(SpeakButton, { mini: true, text: words, label: "Hear it" }),
-            next && react_1.default.createElement("button", { type: "button", "data-play-wait-next": "", onClick: onNext, disabled: busy, "aria-label": go, className: "edu-press edu-pulse", style: { width: 72, height: 72, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.gold, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
+            go && react_1.default.createElement("button", { type: "button", "data-play-wait-next": "", onClick: onNext, disabled: busy, "aria-label": go, className: "edu-press edu-pulse", style: { width: 72, height: 72, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.gold, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                 react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "38", height: "38", "aria-hidden": "true" },
-                    react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }))))) : next && react_1.default.createElement("div", { "data-play-wait-next": "", style: { marginTop: 12 } },
+                    react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }))))) : go && react_1.default.createElement("div", { "data-play-wait-next": "", style: { marginTop: 12 } },
             react_1.default.createElement(Btn, { onClick: onNext, disabled: busy },
                 "Next: ",
                 titleCase(next.title)))));
 }
-function NewGame({ game, line, onClick, onShown, busy = false }) {
-    (0, react_1.useEffect)(() => { onShown(); }, []);
-    return (react_1.default.createElement("div", { "data-new-game": game.id, className: "edu-no-print", style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, margin: '18px auto 14px', maxWidth: 300 } },
-        react_1.default.createElement("button", { type: "button", onClick: onClick, disabled: busy, "aria-label": `Play ${game.title}`, className: "edu-press", style: { flex: '0 0 auto', width: 60, height: 60, boxSizing: 'border-box', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer' } },
-            react_1.default.createElement(GameThumb, { kind: game.kind, game: game })),
-        react_1.default.createElement("p", { style: { margin: 0, fontSize: 15, lineHeight: 1.4, textAlign: 'left', textWrap: 'balance' } }, line)));
+function PlayNewsLine({ news }) {
+    if (!news)
+        return null;
+    const good = news.kind === 'unlocked' || news.kind === 'full';
+    return react_1.default.createElement("p", { "data-play-news": news.kind, style: { fontSize: good ? 18 : 16, margin: '12px 0 0', textAlign: 'center', textWrap: 'balance', ...(good ? { fontWeight: 700, color: C.green } : { color: C.muted }) } }, withItsWord(news.line));
+}
+function ShelfButton({ young = false, onClick, busy = false }) {
+    if (!young)
+        return react_1.default.createElement("div", { "data-play-shelf-way": "", className: "edu-no-print", style: { textAlign: 'center' } },
+            react_1.default.createElement(Btn, { kind: "secondary", onClick: onClick, disabled: busy }, "Play a game"));
+    return (react_1.default.createElement("div", { "data-play-shelf-way": "", className: "edu-no-print", style: { display: 'flex', justifyContent: 'center', margin: '18px auto 14px' } },
+        react_1.default.createElement("button", { type: "button", onClick: onClick, disabled: busy, className: "edu-press", style: { fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 16px 6px 8px', borderRadius: 14, background: C.surface, color: C.ink, border: `2px solid ${C.green}`, fontSize: 16, fontWeight: 600, cursor: 'pointer' } },
+            react_1.default.createElement("svg", { viewBox: "0 0 48 48", width: "44", height: "44", "aria-hidden": "true", style: { background: C.paperBoard, borderRadius: 9 } },
+                react_1.default.createElement("circle", { cx: "17", cy: "30", r: "11", fill: CRAYONS[4], stroke: B.ink, strokeWidth: "1.8" }),
+                react_1.default.createElement("path", { d: "M6.5 27 Q17 33 27.5 27 M17 19 Q11 30 17 41", fill: "none", stroke: "#FFFFFF", strokeWidth: "2.2" }),
+                react_1.default.createElement("g", { transform: "rotate(38 33 19)" },
+                    react_1.default.createElement("rect", { x: "28.5", y: "12", width: "9", height: "24", rx: "1.5", fill: CRAYONS[0], stroke: B.ink, strokeWidth: "1.8" }),
+                    react_1.default.createElement("path", { d: "M29.5 12 L33 4 L36.5 12 Z", fill: CRAYONS[0], stroke: B.ink, strokeWidth: "1.8", strokeLinejoin: "round" }),
+                    react_1.default.createElement("path", { d: "M28.5 17 H37.5 M28.5 31 H37.5", stroke: B.ink, strokeWidth: "1.4" }))),
+            "Play or color")));
 }
 function HomeButton({ onClick, disabled = false, invite = false, label = 'Return Home', attrs = null }) {
     return (react_1.default.createElement("button", { type: "button", onClick: onClick, disabled: disabled, "aria-label": label, ...(attrs || {}), className: invite && !disabled ? 'edu-press edu-pulse' : 'edu-press', style: { fontFamily: FONT, display: 'block', width: '100%', minHeight: 58, padding: '14px 18px', borderRadius: 14, border: `2px solid ${C.green}`, background: C.green, color: C.onAccent, fontSize: 19, fontWeight: 700, cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.5 : 1 } }, label));
@@ -208455,7 +208497,7 @@ function useBarSlidesAfterFirstFrame() {
     (0, react_1.useEffect)(() => { let next = 0; const first = requestAnimationFrame(() => { next = requestAnimationFrame(() => setSlides(true)); }); return () => { cancelAnimationFrame(first); cancelAnimationFrame(next); }; }, []);
     return slides;
 }
-function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScore = null, best = null, young = false, grade = null, intro = true, onPhase = null }) {
+function GamePad({ game, name, secondsLeft, onClose, modules = [], onScore = null, best = null, young = false, grade = null, intro = true, onPhase = null }) {
     const [round, setRound] = (0, react_1.useState)(1);
     const barSlides = useBarSlidesAfterFirstFrame();
     const [showHow, setShowHow] = (0, react_1.useState)(false);
@@ -208574,8 +208616,8 @@ function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScor
             react_1.default.createElement("button", { type: "button", "aria-label": "Close game", onClick: onClose, style: { ...iconBtn, margin: '0 -10px 0 0' } },
                 react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "32", height: "32", "aria-hidden": "true" },
                     react_1.default.createElement("path", { d: "M5 5 L19 19 M19 5 L5 19", fill: "none", stroke: "currentColor", strokeWidth: "3.4", strokeLinecap: "round" })))),
-        react_1.default.createElement("div", { style: { margin: '8px 0 12px', height: 10, borderRadius: 5, background: C.line, overflow: 'hidden' } },
-            react_1.default.createElement("div", { "data-play-left": secondsLeft, style: { height: '100%', width: `${Math.min(100, Math.max(0, (secondsLeft / total) * 100))}%`, background: `linear-gradient(90deg, ${CRAYONS[0]}, ${CRAYONS[3]}, ${CRAYONS[4]})`, transition: barSlides ? 'width 1s linear' : 'none' } })),
+        react_1.default.createElement("div", { style: { margin: '8px 0 12px' } },
+            react_1.default.createElement(PlayBar, { seconds: secondsLeft, slides: barSlides })),
         phase === 'intro' ? react_1.default.createElement(GameIntro, { game: game, Game: Game, gameProps: gameProps, onEnd: () => setPhase('ready'), onSize: (size) => { boardSize.current = size; } })
             : phase === 'ready' ? react_1.default.createElement(BeginCover, { onBegin: () => setPhase('play'), moving: gameMoves(game), size: boardSize.current })
                 : react_1.default.createElement(Game, { game: game, name: name, round: round, modules: modules, onScore: onScore, best: best, grade: grade }),
@@ -209644,7 +209686,7 @@ function paperMove(pxPerMs) { if (paper)
     paper.gain.gain.setTargetAtTime(Math.min(0.3, pxPerMs * 0.25), paper.ctx.currentTime, 0.03); }
 function paperStop() { if (paper)
     paper.gain.gain.setTargetAtTime(0, paper.ctx.currentTime, 0.05); }
-function ColoringPad({ picture, name, secondsLeft, total, saved, onArt, onClose }) {
+function ColoringPad({ picture, name, secondsLeft, saved, onArt, onClose }) {
     const [crayon, setCrayon] = (0, react_1.useState)(CRAYONS[0]);
     const barSlides = useBarSlidesAfterFirstFrame();
     const [nib, setNib] = (0, react_1.useState)(NIB_DEFAULT);
@@ -209719,8 +209761,7 @@ function ColoringPad({ picture, name, secondsLeft, total, saved, onArt, onClose 
                 react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "32", height: "32", "aria-hidden": "true" },
                     react_1.default.createElement("path", { d: "M5 5 L19 19 M19 5 L5 19", fill: "none", stroke: "currentColor", strokeWidth: "3.4", strokeLinecap: "round" })))),
         typeof secondsLeft === 'number' && (react_1.default.createElement("div", { className: "edu-pad-bar edu-pad-col", style: { margin: '8px auto 12px' } },
-            react_1.default.createElement("div", { style: { height: 14, borderRadius: 999, background: C.line, overflow: 'hidden' } },
-                react_1.default.createElement("div", { style: { height: '100%', width: `${Math.min(100, Math.max(0, (secondsLeft / total) * 100))}%`, background: `linear-gradient(90deg, ${CRAYONS[0]}, ${CRAYONS[3]}, ${CRAYONS[4]})`, transition: barSlides ? 'width 1s linear' : 'none' } })))),
+            react_1.default.createElement(PlayBar, { seconds: secondsLeft, height: 14, slides: barSlides }))),
         react_1.default.createElement("div", { className: "edu-picture edu-pad-col", style: { position: 'relative', margin: '0 auto' } },
             BETTER_PAGES[picture] && !betterPainted(BETTER_PAGES[picture][0]) && react_1.default.createElement(ReplaceNote, { style: { top: 10, right: 12, zIndex: 2, background: C.paperBoard, padding: '1px 5px', borderRadius: 4 } }),
             react_1.default.createElement("svg", { ref: svgRef, viewBox: `${view.x} ${view.y} ${span} ${spanY}`, role: "img", "aria-label": `A ${picture} to color`, onPointerDown: start, onPointerMove: move, onPointerUp: stop, onPointerLeave: stop, style: { width: '100%', aspectRatio: `1 / ${tall}`, display: 'block', background: C.paperBoard, border: `2px solid ${C.line}`, borderRadius: 16, clipPath: 'inset(0 round 15px)', touchAction: freeDraw ? 'none' : 'auto' } },
@@ -211051,7 +211092,9 @@ function EduSphereScreens() {
     const [cheer, setCheer] = (0, react_1.useState)(0);
     const [record, setRecord] = (0, react_1.useState)(null);
     const [colorState, setColorState] = (0, react_1.useState)({});
-    const [colorLeft, setColorLeft] = (0, react_1.useState)(() => playSecondsFor(GRADES[0]));
+    const [colorLeft, setColorLeft] = (0, react_1.useState)(PLAY_UNLOCK_SECONDS);
+    const colorLeftNow = (0, react_1.useRef)(colorLeft);
+    colorLeftNow.current = colorLeft;
     const colorArt = (0, react_1.useRef)({ fills: {}, strokes: [] });
     const colorStateNow = (0, react_1.useRef)(colorState);
     colorStateNow.current = colorState;
@@ -211081,7 +211124,7 @@ function EduSphereScreens() {
     react_1.default.useLayoutEffect(() => {
         if (screen !== 'coloring' || !coloring || !record)
             return;
-        const from = (record.preview ? 0 : turns.seconds) || playSecondsFor(topGrade(visibleCourses));
+        const from = (record.preview ? 0 : clock.seconds) || PLAY_UNLOCK_SECONDS;
         visitNow.current = { key: coloring, startedAt: new Date().toISOString(), from };
         setColorLeft(from);
     }, [screen, coloring]);
@@ -211090,34 +211133,27 @@ function EduSphereScreens() {
         const latest = colorStateNow.current;
         visitNow.current = null;
         if (!visit)
-            return null;
+            return false;
         const state = { ...latest, openVisit: null, [coloring]: { ...(latest[coloring] || {}), art: keptArt(coloring, colorArt.current) } };
         setColorState(state);
         colorStateNow.current = state;
         saveColors(state);
         if (!record.preview)
             addEvent(makeVisitEvent({ ...visit, seconds: visit.from - left, begun: gameBegun.current }, new Date().toISOString()));
-        const toResult = playReturn.current === 'result' && !!lastEvent;
-        playReturn.current = null;
         setColoring(null);
-        if (toResult) {
-            setScreen('result');
-            return 'result';
-        }
         setScreen('overview');
-        return 'overview';
+        return true;
     };
-    const playReturn = (0, react_1.useRef)(null);
     (0, react_1.useEffect)(() => {
         if (screen !== 'coloring' || !coloring || !record)
             return undefined;
-        const id = setInterval(() => setColorLeft((n) => {
-            if (playPaused.current)
-                return n;
-            const next = n - 1;
+        const id = setInterval(() => {
+            if (playPaused.current || (typeof document !== 'undefined' && document.hidden))
+                return;
+            const next = colorLeftNow.current - 1;
             if (next <= 0) {
                 endVisitNow.current(0);
-                return n;
+                return;
             }
             if (next % 5 === 0 && visitNow.current) {
                 const { from, ...visit } = visitNow.current;
@@ -211127,8 +211163,9 @@ function EduSphereScreens() {
                 colorStateNow.current = state;
                 saveColors(state);
             }
-            return next;
-        }), 1000);
+            colorLeftNow.current = next;
+            setColorLeft(next);
+        }, 1000);
         return () => clearInterval(id);
     }, [screen, coloring]);
     const endVisitNow = (0, react_1.useRef)(endVisit);
@@ -211137,14 +211174,14 @@ function EduSphereScreens() {
     (0, react_1.useEffect)(() => { if (screen !== 'coloring')
         gameIntroNext.current = true; }, [screen]);
     const leaveColoring = () => {
-        if (record && coloring && endVisit(colorLeft) === 'overview')
+        if (record && coloring && endVisit(colorLeft))
             pendingScroll.current = { screen: 'overview', place: overviewScroll.current };
     };
     const overviewScroll = (0, react_1.useRef)(0);
     const fromShelf = (0, react_1.useRef)(false);
     const storyReading = (0, react_1.useRef)(null);
     const noteStoryOpen = (storyId, from) => { const rec = recordRef.current || record; storyReading.current = rec && !rec.preview && rec.events.some((e) => e.type === 'story_read' && e.moduleId === storyId) ? { id: storyId, from, openedAt: new Date().toISOString(), at: Date.now(), seen: false, logged: false } : null; };
-    const leaveOverviewTo = (fn) => { overviewScroll.current = readPlace(); playReturn.current = null; fn(); };
+    const leaveOverviewTo = (fn) => { overviewScroll.current = readPlace(); fn(); };
     const quietly = (fn) => { try {
         fn();
     }
@@ -211267,7 +211304,7 @@ function EduSphereScreens() {
     }, [record, roster]);
     const visibleCourses = (0, react_1.useMemo)(() => (record ? COURSES.filter((c) => (record.preview ? enabledCourseIds(record.events) : openCourseIds(enabledCourseIds(record.events), licensedFor(record.name))).includes(c.id)) : []), [record, licenses]);
     const visibleModules = (0, react_1.useMemo)(() => visibleCourses.flatMap((c) => c.modules), [visibleCourses]);
-    const turns = (0, react_1.useMemo)(() => playTurns(record ? record.events : [], topGrade(visibleCourses)), [record, visibleCourses]);
+    const clock = (0, react_1.useMemo)(() => playClock(record ? record.events : []), [record]);
     const subjects = (0, react_1.useMemo)(() => sortSubjects(visibleCourses.map((c) => c.subject)), [visibleCourses]);
     const earlyModuleIds = (0, react_1.useMemo)(() => visibleCourses.filter((c) => stageForGrade(c.grade) === 'early').flatMap((c) => c.modules.map((m) => m.id)), [visibleCourses]);
     const youngLearner = earlyModuleIds.length > 0 && earlyModuleIds.some((id) => !progress.masteredIds.includes(id));
@@ -211752,16 +211789,31 @@ function EduSphereScreens() {
     react_1.default.useLayoutEffect(() => { setOneBreath(oneBreathOn({ screen, moduleId: mod ? mod.id : null, genId: q ? q.genId : null })); }, [screen, mod, q]);
     const nextToStart = (courseId) => nextCourseToStart(courseId, shownCourses, statuses, record ? record.events : [], new Date().toISOString());
     const gamesOnList = () => playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt: typeof window !== 'undefined' && Array.isArray(window.__eduMapArt) ? window.__eduMapArt : [], events: record.events });
-    const newGame = (0, react_1.useMemo)(() => ((screen === 'result' || screen === 'story') && record && lastEvent ? gameJustOpened(record.events, lastEvent, gamesOnList()) : null), [screen, lastEvent, record]);
-    const newGameShown = (0, react_1.useRef)(null);
-    const newGameSeen = (0, react_1.useRef)(null);
-    const newGameSaid = (0, react_1.useRef)(null);
-    (0, react_1.useEffect)(() => () => { if (newGameShown.current)
-        newGameSeen.current = newGameShown.current; }, [screen]);
-    const newGameOffer = (say) => (newGame && newGameSeen.current !== lastEvent.at ? (react_1.default.createElement(NewGame, { game: newGame.game, line: newGame.line, busy: busy, onShown: () => { newGameShown.current = lastEvent.at; if (say && newGameSaid.current !== lastEvent.at) {
-            newGameSaid.current = lastEvent.at;
-            speak(newGame.line);
-        } }, onClick: () => { setStoryVoiceOn(false); setStoryReward(null); playReturn.current = 'result'; setColoring(`play:${newGame.game.id}`); setScreen('coloring'); } })) : null);
+    const roundNews = (0, react_1.useMemo)(() => {
+        if (!['result', 'story', 'light-review-result', 'checkpoint-result', 'quick-result', 'writing-sent'].includes(screen) || !record || record.preview)
+            return null;
+        const e = screen === 'quick-result' ? quickResult && { type: 'quick_check', at: quickResult.at, moduleId: quickResult.moduleId } : lastEvent;
+        const news = playNews(record.events, e);
+        if (!news || (screen === 'quick-result' && news.kind === 'fast'))
+            return null;
+        if (youngLearner)
+            return news;
+        const list = gamesOnList();
+        const openIds = unlockedGameIds(record.events, list);
+        return list.some((g) => openIds.has(g.id)) ? news : null;
+    }, [screen, lastEvent, quickResult, record]);
+    const goToShelf = () => {
+        const list = gamesOnList();
+        const openIds = unlockedGameIds(record.events, list);
+        setStoryVoiceOn(false);
+        setStoryReward(null);
+        setAttempt(null);
+        setQuickResult(null);
+        setOpenSubject(list.some((g) => openIds.has(g.id)) ? '__play' : '__coloring');
+        pendingScroll.current = { screen: 'overview', shelf: true };
+        setScreen('overview');
+    };
+    const shelfWay = () => (roundNews && (roundNews.kind === 'unlocked' || roundNews.kind === 'full') ? react_1.default.createElement(ShelfButton, { young: youngLearner, onClick: goToShelf, busy: busy }) : null);
     const readAloudNext = () => {
         if (!lastEvent || !mod || !record || !progress)
             return;
@@ -211977,7 +212029,24 @@ function EduSphereScreens() {
         if (typeof window !== 'undefined' && window.scrollTo) {
             const back = pendingScroll.current;
             pendingScroll.current = null;
-            if (back && back.screen === screen && back.place) {
+            if (back && back.screen === screen && back.shelf) {
+                let touched = false;
+                const mark = () => { touched = true; };
+                const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+                for (const ev of evs)
+                    window.addEventListener(ev, mark, { passive: true, capture: true });
+                const go = () => { const el = document.querySelector('[data-play-shelf]'); if (el && el.scrollIntoView) {
+                    el.style.scrollMarginTop = '12px';
+                    el.scrollIntoView({ block: 'start', behavior: 'auto' });
+                } };
+                for (const wait of [0, 120, 360])
+                    setTimeout(() => { if (!touched)
+                        go(); }, wait);
+                window.__eduSettleUntil = Date.now() + 420;
+                setTimeout(() => { for (const ev of evs)
+                    window.removeEventListener(ev, mark, { capture: true }); }, 500);
+            }
+            else if (back && back.screen === screen && back.place) {
                 let touched = false;
                 const mark = () => { touched = true; };
                 const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -212087,7 +212156,8 @@ function EduSphereScreens() {
         const finished = stage === 'mastered';
         const storyDue = rewardStoryDue(record.events, mod.id, { passed: mastered, readAloud: true, hasStory: !!storyFor(mod.id) });
         const card = mastered ? (lastEvent.dose > 1 ? 'You did it! The tricky one is yours now.' : finished ? 'Well done! That was the whole course.' : stage === 'complete' ? 'Well done! That was every lesson.' : 'Well done!') : 'Good try. Let\'s go again.';
-        return { mastered, nextMod, stage, finished, storyDue, card, spoken: storyDue ? `${card} You earned a story!` : newGame && newGameSeen.current !== lastEvent.at ? `${card} ${newGame.line}` : card };
+        const news = roundNews && (!storyDue || roundNews.kind === 'unlocked' || roundNews.kind === 'full') ? roundNews : null;
+        return { mastered, nextMod, stage, finished, storyDue, card, news, spoken: [card, storyDue ? 'You earned a story!' : '', news ? news.line : ''].filter(Boolean).join(' ') };
     };
     const celebrationWords = (courseId, stage = 'mastered') => {
         const cc = getCourse(courseId);
@@ -212356,7 +212426,7 @@ function EduSphereScreens() {
                     return false; const paths = def.strokes.map((s) => s.flatMap((p, i) => (i === 0 ? [p] : Array.from({ length: 8 }, (_, k) => [s[i - 1][0] + ((p[0] - s[i - 1][0]) * (k + 1)) / 8, s[i - 1][1] + ((p[1] - s[i - 1][1]) * (k + 1)) / 8])))); setTracePaths(paths); setGiven(JSON.stringify(paths)); return true; }, openColoring: (pic, opts = null) => { gameIntroNext.current = !!(opts && opts.intro); setColoring(pic); setScreen('coloring'); }, setColoringLeft: (n) => setColorLeft(n), openCertificate: (id, grade) => { setCertFor({ id, grade }); setCertTemplate('classic'); setCertName(''); setCertPhotos([]); setScreen('certificate'); }, visibleModuleIds: () => visibleModules.map((m) => m.id), openStory: (id) => { noteStoryOpen(id, 'shelf'); setModuleId(id); setStoryVoiceOn(canSpeak()); setScreen('story'); }, openCourseStory: (id, part = 'course') => { noteStoryOpen(`${part}:${id}`, 'shelf'); setCourseStoryId(id); setCourseStoryPart(part); setStoryVoiceOn(canSpeak()); setScreen('course-story'); }, openWonderVoices: (id, mid) => { if (mid)
                     setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderVoiceStep(0); setScreen('wonder-voices'); }, openWonder: (id, mid) => { if (mid)
                     setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); },
-                logEvents: (list) => addEvents(list), turns,
+                logEvents: (list) => addEvents(list), clock,
                 showQuestion: (genId, seed = 1, fromModule = null) => { const home = (fromModule && getModule(fromModule)) || COURSES.flatMap((c) => c.modules).find((m) => (m.generators || []).includes(genId)); if (!home)
                     return false; setModuleId(home.id); setAttempt({ moduleId: home.id, seed, core: [moduleQuestion(genId, seed, home.id)], review: null, review2: null }); setQIndex(0); setGiven(''); setChecked(false); setMisses(0); setWrongPicks([]); setTracePaths([]); setWordInks([[]]); setTraceNote(''); setMoreInfo(false); setCoreResults([]); setOrderPicked([]); setReviewResult(null); setReview2Result(null); setStartedAt(new Date().toISOString()); setQShownAt(Date.now()); setScreen('practice'); return true; }, reviewWonder: (id) => { setReviewing(id); setOpenVoices([]); setScreen('wonder-review'); }, crash: () => setBoom(true), quietFor: (ms) => { studentQuietSince.current = Date.now() - Number(ms || 0); return onStudentScreen; }, educatorQuietFor: (ms) => { setLastActive(Date.now() - Number(ms || 0)); return true; }, goTo: (name, arg) => {
                     if (name === 'story' || name === 'lesson') {
@@ -212394,7 +212464,7 @@ function EduSphereScreens() {
                     }
                     setScreen(name);
                 }, goHome: () => { setRecord(null); setModuleId(null); setScreen(educator ? 'educator-pick' : 'welcome'); } };
-    }, [screen, q, isReviewQ, visibleModules, educator, moduleId, turns]);
+    }, [screen, q, isReviewQ, visibleModules, educator, moduleId, clock]);
     (0, react_1.useEffect)(() => { if (!pinAsk || pinTry.length !== PIN_LENGTH)
         return; const st = findStudent(roster, pinAsk); if (!st)
         return; if (pinMatches(st, pinTry)) {
@@ -212636,7 +212706,9 @@ function EduSphereScreens() {
     const placementPending = record && !youngLearner && !record.preview
         ? ['Math', 'Reading', 'Science'].filter((subject) => placementGrades(subject, (findStudent(roster, record.name) || {}).level).length > 0 && !placementDone(record.events, subject) && !activeEvents(record.events).some((e) => e.type === 'attempt_completed' && (getCourse((getModule(e.moduleId) || {}).courseId) || {}).subject === subject))
         : [];
-    const nextFromHome = screen === 'overview' && record && !record.preview && !turns.open ? nextLessonFromHome(shownCourses.filter((c) => youngLearner || !placementPending.includes(c.subject)), statuses, record.events, new Date().toISOString()) : null;
+    const nextFromHome = screen === 'overview' && record && !record.preview && !clock.open ? nextLessonFromHome(shownCourses.filter((c) => youngLearner || !placementPending.includes(c.subject)), statuses, record.events, new Date().toISOString()) : null;
+    const playOrColor = youngLearner ? 'play or color' : 'play';
+    const shelfWords = screen !== 'overview' || !record ? '' : clock.open ? playTimeWords(clock.seconds, playOrColor) : playWaitWords(clock, playOrColor, nextFromHome ? (getCourse((getModule(nextFromHome.id) || {}).courseId) || {}).grade || null : null);
     async function skipPlacement(subject) {
         const st = findStudent(roster, record.name);
         const outcome = placementOutcome(subject, st ? st.level : null, []);
@@ -212743,7 +212815,7 @@ function EduSphereScreens() {
                             if (!record.preview)
                                 saveColors(state);
                         }
-                    }, name: displayName, secondsLeft: colorLeft, total: playSecondsFor(topGrade(visibleCourses)), onClose: leaveColoring }) : (react_1.default.createElement(ColoringPad, { key: `${coloring}-${displayName}`, picture: coloring, name: displayName, secondsLeft: colorLeft, total: playSecondsFor(topGrade(visibleCourses)), saved: (colorState[coloring] || {}).art, onArt: (art) => { colorArt.current = art; }, onClose: leaveColoring })),
+                    }, name: displayName, secondsLeft: colorLeft, onClose: leaveColoring }) : (react_1.default.createElement(ColoringPad, { key: `${coloring}-${displayName}`, picture: coloring, name: displayName, secondsLeft: colorLeft, saved: (colorState[coloring] || {}).art, onArt: (art) => { colorArt.current = art; }, onClose: leaveColoring })),
                 (coloring.startsWith('play:') || coloring.startsWith('letter-')) && react_1.default.createElement(VoiceNote, null))));
     }
     if (screen === 'overview') {
@@ -212921,10 +212993,10 @@ function EduSphereScreens() {
                         return null;
                     const unlocked = record.preview ? COLORING_PICTURES.length : coloringUnlocked(record.events);
                     const open = openSubject === '__coloring';
-                    const waiting = !(record.preview || turns.open);
+                    const waiting = !(record.preview || clock.open);
                     if (waiting && !nextFromHome)
                         return null;
-                    return (react_1.default.createElement("div", { style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
+                    return (react_1.default.createElement("div", { "data-play-shelf": "", style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
                         react_1.default.createElement("button", { type: "button", "aria-expanded": open, "aria-label": "Let's Color", onClick: () => setOpenSubject(open ? null : '__coloring'), className: "edu-colorwash edu-press", style: { fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' } },
                             react_1.default.createElement("span", { className: "edu-sparkle", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-2", "aria-hidden": "true" }),
@@ -212932,17 +213004,17 @@ function EduSphereScreens() {
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-4", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { style: { fontSize: 20, fontWeight: 700, position: 'relative' } }, "Let's Color"),
                             react_1.default.createElement("span", { "aria-hidden": "true", style: { position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' } }, open ? '▴' : '▾')),
-                        open && waiting && react_1.default.createElement(PlayWait, { words: playWaitWords(turns, 'color'), young: true, next: nextFromHome, onNext: () => openModule(nextFromHome.id), busy: busy }),
+                        open && !record.preview && react_1.default.createElement(PlayStrip, { key: String(waiting), words: shelfWords, seconds: clock.seconds, waiting: waiting, young: true, next: nextFromHome, onNext: () => openModule(nextFromHome.id), busy: busy }),
                         open && (react_1.default.createElement("div", { className: C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash', "data-fold-body": "color", style: { padding: 14 } },
                             react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, COLORING_PICTURES.map((pic, i) => {
                                 const locked = i >= unlocked;
                                 const waits = !locked && waiting;
-                                return (react_1.default.createElement("button", { key: pic, type: "button", disabled: locked || waits, "aria-label": locked ? 'Locked picture' : `${waits ? 'For your next turn: ' : 'Color '}the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${!locked && !waits ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
+                                return (react_1.default.createElement("button", { key: pic, type: "button", disabled: locked || waits, "aria-label": locked ? 'Locked picture' : `${waits ? 'Waiting for play time: ' : 'Color '}the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${!locked && !waits ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
                                     react_1.default.createElement("path", { d: "M7 10V8a5 5 0 0110 0v2", fill: "none", stroke: C.muted, strokeWidth: "2", strokeLinecap: "round" }),
                                     react_1.default.createElement("rect", { x: "5", y: "10", width: "14", height: "10", rx: "2", fill: C.line, stroke: C.muted, strokeWidth: "1.5" }))) : (react_1.default.createElement(react_1.default.Fragment, null,
                                     react_1.default.createElement("span", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' } },
                                         react_1.default.createElement(ColorThumb, { picture: pic, name: displayName, size: "100%" })),
-                                    waits && react_1.default.createElement(TurnWash, null)))));
+                                    waits && react_1.default.createElement(PlayWash, null)))));
                             })),
                             (() => {
                                 const hasArt = (serial) => typeof window !== 'undefined' && Array.isArray(window.__eduColoringArt) && window.__eduColoringArt.includes(serial);
@@ -212952,9 +213024,9 @@ function EduSphereScreens() {
                                 return (react_1.default.createElement(react_1.default.Fragment, null,
                                     react_1.default.createElement("p", { style: { margin: '16px 0 8px', fontSize: 14, fontWeight: 700, color: C.muted, textAlign: 'center' } }, "From your lessons"),
                                     react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, pages.map((pic) => {
-                                        return (react_1.default.createElement("button", { key: pic, type: "button", disabled: waiting, "aria-label": `${waiting ? 'For your next turn: ' : 'Color '}${pictureTitle(pic)}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${waiting ? '' : ' edu-press'}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': waiting ? 0 : 1, ...inBeat(2.2) } },
+                                        return (react_1.default.createElement("button", { key: pic, type: "button", disabled: waiting, "aria-label": `${waiting ? 'Waiting for play time: ' : 'Color '}${pictureTitle(pic)}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${waiting ? '' : ' edu-press'}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': waiting ? 0 : 1, ...inBeat(2.2) } },
                                             react_1.default.createElement(ColorThumb, { picture: pic, name: displayName, size: "100%" }),
-                                            waiting && react_1.default.createElement(TurnWash, null)));
+                                            waiting && react_1.default.createElement(PlayWash, null)));
                                     }))));
                             })())),
                         open && react_1.default.createElement(FoldEnd, { label: "Let's Color", onCollapse: () => setOpenSubject(null) })));
@@ -213052,10 +213124,12 @@ function EduSphereScreens() {
                     const openIds = unlockedGameIds(record.events, games);
                     const isOpen = (g) => record.preview || openIds.has(g.id);
                     const open = openSubject === '__play';
-                    const waiting = !(record.preview || turns.open);
+                    const played = gamesPlayed(record.events);
+                    const isNew = (g) => !record.preview && openIds.has(g.id) && !played.has(g.id);
+                    const waiting = !(record.preview || clock.open);
                     if (youngLearner && (!games.some(isOpen) || (waiting && !nextFromHome)))
                         return null;
-                    return (react_1.default.createElement("div", { style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
+                    return (react_1.default.createElement("div", { "data-play-shelf": "", style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
                         react_1.default.createElement("button", { type: "button", "aria-expanded": open, "aria-label": "Let's Play", onClick: () => setOpenSubject(open ? null : '__play'), className: "edu-colorwash edu-press", style: { fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' } },
                             react_1.default.createElement("span", { className: "edu-sparkle", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-2", "aria-hidden": "true" }),
@@ -213063,20 +213137,21 @@ function EduSphereScreens() {
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-4", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { style: { fontSize: 20, fontWeight: 700, position: 'relative' } }, "Let's Play"),
                             react_1.default.createElement("span", { "aria-hidden": "true", style: { position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' } }, open ? '▴' : '▾')),
-                        open && waiting && games.some(isOpen) && react_1.default.createElement(PlayWait, { words: playWaitWords(turns), young: youngLearner, next: nextFromHome, onNext: () => openModule(nextFromHome.id), busy: busy }),
+                        open && !record.preview && games.some(isOpen) && react_1.default.createElement(PlayStrip, { key: String(waiting), words: shelfWords, seconds: clock.seconds, waiting: waiting, young: youngLearner, next: nextFromHome, onNext: () => openModule(nextFromHome.id), busy: busy }),
                         open && !youngLearner && playLockedNote(games.filter((g) => !isOpen(g))) && (react_1.default.createElement("div", { "data-play-strip": true, style: { background: C.mode === 'dark' ? '#AAD8C5' : C.greenSoft, padding: '12px 16px' } },
                             react_1.default.createElement("p", { "data-play-note": true, style: { margin: 0, fontSize: 14, color: C.mode === 'dark' ? '#16201B' : C.ink, textAlign: 'center' } }, playLockedNote(games.filter((g) => !isOpen(g)))))),
                         open && (react_1.default.createElement("div", { className: C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash', "data-fold-body": "play", style: { padding: 14 } },
-                            react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, openFirst(games, isOpen).map((g, i) => {
+                            react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, openFirst(games, isOpen, isNew).map((g, i) => {
                                 const locked = !isOpen(g);
                                 const waits = !locked && waiting;
-                                return (react_1.default.createElement("button", { key: g.id, type: "button", disabled: locked || waits, "aria-label": locked ? 'Locked game' : `${waits ? 'For your next turn: ' : 'Play '}${g.title}`, onClick: () => leaveOverviewTo(() => { setColoring(`play:${g.id}`); setScreen('coloring'); }), className: `edu-breathe${!locked && !waits ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
+                                return (react_1.default.createElement("button", { key: g.id, type: "button", disabled: locked || waits, "aria-label": locked ? 'Locked game' : `${waits ? 'Waiting for play time: ' : 'Play '}${g.title}${isNew(g) ? ', new' : ''}`, onClick: () => leaveOverviewTo(() => { setColoring(`play:${g.id}`); setScreen('coloring'); }), className: `edu-breathe${!locked && !waits ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
                                     react_1.default.createElement("path", { d: "M7 10V8a5 5 0 0110 0v2", fill: "none", stroke: C.muted, strokeWidth: "2", strokeLinecap: "round" }),
                                     react_1.default.createElement("rect", { x: "5", y: "10", width: "14", height: "10", rx: "2", fill: C.line, stroke: C.muted, strokeWidth: "1.5" }))) : (react_1.default.createElement(react_1.default.Fragment, null,
                                     react_1.default.createElement("span", { "data-game-thumb": "", style: { display: 'inline-flex', transform: 'scale(1.25)' } },
                                         react_1.default.createElement(GameThumb, { kind: g.kind, game: g })),
                                     (colorState[`play:${g.id}`] || {}).best !== undefined && !waits && bestLine(g, colorState[`play:${g.id}`] || {}) !== null && (react_1.default.createElement("span", { "data-best-badge": true, style: { position: 'absolute', bottom: 4, right: 6, fontSize: 11, fontWeight: 700, color: B.green, background: 'rgba(255,255,255,0.85)', borderRadius: 8, padding: '1px 6px' } }, bestLine(g, colorState[`play:${g.id}`] || {}))),
-                                    waits && react_1.default.createElement(TurnWash, null)))));
+                                    isNew(g) && !waits && react_1.default.createElement("span", { "data-game-new": "", "aria-hidden": "true", style: { position: 'absolute', top: 4, left: 5, fontSize: 11, fontWeight: 700, color: B.onAccent, background: B.green, borderRadius: 8, padding: '1px 7px' } }, "New"),
+                                    waits && react_1.default.createElement(PlayWash, null)))));
                             })))),
                         open && react_1.default.createElement(FoldEnd, { label: "Let's Play", onCollapse: () => setOpenSubject(null) })));
                 })(),
@@ -213248,7 +213323,7 @@ function EduSphereScreens() {
                         react_1.default.createElement("button", { type: "button", onClick: onward, disabled: busy, "aria-label": "Keep going", className: storyVoiceOn ? 'edu-press' : 'edu-press edu-pulse', style: { position: 'relative', width: 84, height: 84, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.gold, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                             react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "46", height: "46", "aria-hidden": "true" },
                                 react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }))))),
-                reward && !storyVoiceOn && newGameOffer(true),
+                reward && !storyVoiceOn && !courseCelebrationStage(progress, course, lastEvent) && shelfWay(),
                 !storyVoiceOn && react_1.default.createElement(ScrollCue, { target: "[data-story-next]", watch: `${mod.id}-${storyVoiceOn}` }),
                 react_1.default.createElement(VoiceNote, { keys: storyClipKeys(storyFor(mod.id)) }))));
     }
@@ -213605,9 +213680,11 @@ function EduSphereScreens() {
             react_1.default.createElement("div", { className: "edu-wrap", style: { ...wrap } },
                 react_1.default.createElement("div", { style: { ...card, textAlign: 'center' } },
                     react_1.default.createElement("h1", { style: { fontSize: 24, margin: '12px 0 6px' } }, "Great job!"),
-                    react_1.default.createElement("p", { style: { fontSize: 16, margin: 0 } }, String(lastEvent.prompt || '').startsWith('Typed') ? 'Now you just need to give your teacher your printed or sent file and the next module will open after they check it.' : 'Now you just need to give your teacher the paper and the next module will open after they check it.')),
+                    react_1.default.createElement("p", { style: { fontSize: 16, margin: 0 } }, String(lastEvent.prompt || '').startsWith('Typed') ? 'Now you just need to give your teacher your printed or sent file and the next module will open after they check it.' : 'Now you just need to give your teacher the paper and the next module will open after they check it.'),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { textAlign: 'center' } },
-                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")))));
+                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")),
+                shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()))));
     }
     if (screen === 'quick-result' && quickResult) {
         const qr = quickResult;
@@ -213636,12 +213713,14 @@ function EduSphereScreens() {
                                 qr.total,
                                 " right. Nothing you got wrong counts against you. The lesson is the way in from here."),
                     react_1.default.createElement("p", { style: { fontSize: 15, margin: 0, color: C.muted } }, qr.passed ? 'It is not counted as mastered. The star is still yours to earn, and memory checks will visit it along the way.' : 'The quick check is one try per module. Practice rounds work as usual.'),
-                    qcCheer && react_1.default.createElement("p", { "data-course-finished-line": "", style: { fontSize: 18, fontWeight: 700, color: C.green, margin: '14px 0 0', textAlign: 'center' } }, courseFinishedWords(qcCourse, qcStage).result)),
+                    qcCheer && react_1.default.createElement("p", { "data-course-finished-line": "", style: { fontSize: 18, fontWeight: 700, color: C.green, margin: '14px 0 0', textAlign: 'center' } }, courseFinishedWords(qcCourse, qcStage).result),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { textAlign: 'center', ...(qcCheer ? { display: 'grid', gap: 10 } : {}) } },
                     qcCheer && react_1.default.createElement(Btn, { full: true, halo: true, onClick: qcCelebrate, disabled: busy, style: { background: C.gold, borderColor: C.gold, color: C.onGold } }, "Celebrate!"),
                     qr.passed
                         ? react_1.default.createElement(Btn, { halo: !qcCheer, kind: qcCheer ? 'secondary' : undefined, onClick: () => { setQuickResult(null); setScreen('overview'); } }, "Back to my courses")
-                        : react_1.default.createElement(Btn, { halo: true, onClick: () => { setQuickResult(null); openModule(qr.moduleId); } }, "Open the lesson")))));
+                        : react_1.default.createElement(Btn, { halo: true, onClick: () => { setQuickResult(null); openModule(qr.moduleId); } }, "Open the lesson")),
+                !qcCheer && shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()))));
     }
     if (screen === 'placement-result' && placementResult) {
         const pr = placementResult;
@@ -213673,7 +213752,7 @@ function EduSphereScreens() {
             : lastEvent.outcome === 'clear' ? `You remembered ${title} well. That one is yours to keep!`
                 : lastEvent.outcome === 'bare' ? `You remembered a lot of ${title}. We will look back at it once more soon.`
                     : `${title} is worth another visit. It's open again on your list so you can go back through it any time.`;
-        const spokenLine = `${lastEvent.correct} of ${lastEvent.total}. ${line.replace(/\*/g, '')}`;
+        const spokenLine = `${lastEvent.correct} of ${lastEvent.total}. ${line.replace(/\*/g, '')}${roundNews ? ` ${roundNews.line}` : ''}`;
         return (react_1.default.createElement("div", { style: { ...page } },
             react_1.default.createElement(PageChrome, { idleWarning: idleWarning, logoutIn: logoutIn, walkthrough: !!(record && record.preview) }),
             react_1.default.createElement("div", { className: "edu-wrap", style: { ...wrap } },
@@ -213685,6 +213764,8 @@ function EduSphereScreens() {
                         lastEvent.total),
                     react_1.default.createElement("p", { style: { fontSize: 17, lineHeight: 1.5, margin: '0 0 18px' } },
                         react_1.default.createElement(Emphasized, { text: line })),
+                    roundNews && react_1.default.createElement("div", { style: { margin: '-6px 0 18px' } },
+                        react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                     youngLearner && react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginBottom: 14 } },
                         react_1.default.createElement(SpeakButton, { mini: true, text: spokenLine, label: "Hear it" })),
                     (() => {
@@ -213701,7 +213782,9 @@ function EduSphereScreens() {
                             react_1.default.createElement("p", { "data-course-finished-line": "", style: { fontSize: 18, fontWeight: 700, color: C.green, margin: '0 0 12px' } }, courseFinishedWords(rc, reviewStage).result),
                             react_1.default.createElement("div", { style: { display: 'grid', gap: 10 } },
                                 react_1.default.createElement(Btn, { full: true, halo: true, onClick: celebrate, disabled: busy, style: { background: C.gold, borderColor: C.gold, color: C.onGold } }, "Celebrate!"),
-                                own))) : own;
+                                own))) : react_1.default.createElement(react_1.default.Fragment, null,
+                            own,
+                            !cheer && shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()));
                     })()),
                 youngLearner && react_1.default.createElement(VoiceNote, null))));
     }
@@ -213726,12 +213809,14 @@ function EduSphereScreens() {
                                 "Worth a quick refresher: ",
                                 react_1.default.createElement("strong", null, missed.map((m) => lowerTitle(m.title)).join(', ')),
                                 "."),
-                            react_1.default.createElement("p", { style: { fontSize: 15, margin: 0, color: C.muted } }, "Nothing you passed is lost. A miss here only means the memory needs one more visit, so those modules are marked on your course list."))),
+                            react_1.default.createElement("p", { style: { fontSize: 15, margin: 0, color: C.muted } }, "Nothing you passed is lost. A miss here only means the memory needs one more visit, so those modules are marked on your course list.")),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { textAlign: 'center' } },
-                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")))));
+                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")),
+                shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()))));
     }
     if (screen === 'result' && lastEvent && mod && course && course.readAloud) {
-        const { mastered, nextMod, finished, storyDue, card: resultCard, spoken: resultSpoken } = readAloudResultWords();
+        const { mastered, nextMod, stage, finished, storyDue, card: resultCard, news, spoken: resultSpoken } = readAloudResultWords();
         const passedToday = !readAloud && mastered && !(progress.perModule[mod.id] || {}).mastered;
         const next = finished ? nextToStart(mod.courseId) : null;
         const nextCourse = next ? next.course : null;
@@ -213752,6 +213837,7 @@ function EduSphereScreens() {
                     react_1.default.createElement("p", { style: { fontSize: 22, margin: 0 } }, resultCard),
                     passedToday && react_1.default.createElement("p", { style: { fontSize: 15, margin: '8px 0 0', color: C.muted } }, "Passed today. Pass it again another day and the star is yours."),
                     storyDue && react_1.default.createElement("p", { "data-story-reward": "", style: { fontSize: 18, margin: '10px 0 0', fontWeight: 700, color: C.green } }, "You earned a story!"),
+                    react_1.default.createElement(PlayNewsLine, { news: news }),
                     finished && react_1.default.createElement("p", { style: { fontSize: 15, margin: '8px 0 0', color: C.muted } }, nextCourse ? `Next: ${titleCase(nextCourse.title)}.` : everyFinished ? 'Every course here is finished.' : 'What comes next is not open yet.')),
                 react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginBottom: 14 } }, canSpeak() && (react_1.default.createElement("button", { type: "button", onClick: () => speak(resultSpoken), "aria-label": "Say it again", className: "edu-press edu-sway", style: { width: 66, height: 66, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.goldSoft, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                     react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
@@ -213761,7 +213847,7 @@ function EduSphereScreens() {
                     react_1.default.createElement("span", { style: { position: 'relative', display: 'inline-flex' } }, storyDue ? (react_1.default.createElement(GoldBook, { onClick: openRewardStory, disabled: busy, label: "Hear your story", pulse: true, attrs: { 'data-story-reward-button': '' } })) : (react_1.default.createElement("button", { type: "button", onClick: readAloudNext, disabled: busy, "aria-label": mastered ? 'Keep going' : 'Go again', className: "edu-press edu-pulse", style: { position: 'relative', width: 84, height: 84, borderRadius: 999, border: `3px solid ${mastered ? C.gold : C.green}`, background: mastered ? C.gold : C.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                         react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "46", height: "46", "aria-hidden": "true" },
                             react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" })))))),
-                !storyDue && newGameOffer(false),
+                !storyDue && !(stage && celebratedRound.current !== lastEvent.at) && shelfWay(),
                 react_1.default.createElement(VoiceNote, null))));
     }
     if (screen === 'result' && lastEvent && mod) {
@@ -213811,20 +213897,21 @@ function EduSphereScreens() {
                         lastEvent.review2 ? 'checks' : 'check',
                         " from earlier: ",
                         [lastEvent.review, lastEvent.review2].filter(Boolean).map((r) => `${lessonInSentence(r.moduleId, mod.id, assignedIds) || 'earlier'} ${r.correct ? 'correct' : 'missed'}`).join(', '),
-                        " (does not affect mastery).")),
+                        " (does not affect mastery)."),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { display: 'grid', gap: 10 } },
                     cheer && react_1.default.createElement(Btn, { full: true, halo: true, onClick: celebrate, disabled: busy, style: { background: C.gold, borderColor: C.gold, color: C.onGold } }, "Celebrate!"),
                     FEATURES.reflection && !readAloud && wonderOnFor(findStudent(roster, record.name)) && nextWonder(record.events, mod.courseId, previewReview()) && react_1.default.createElement(WonderButton, { onClick: () => { setWonder(nextWonder(record.events, mod.courseId, previewReview())); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); } }, "Wonder for a minute"),
                     mastered && nextMod && react_1.default.createElement(Btn, { full: true, onClick: () => openModule(nextMod.id), disabled: busy },
                         "Next: ",
                         titleCase(nextMod.title)),
-                    newGameOffer(false),
                     !mastered && loopBackTarget(record.events, mod.id) && react_1.default.createElement(Btn, { full: true, onClick: () => loopBack(mod.id, loopBackTarget(record.events, mod.id)), disabled: busy, style: { textWrap: 'balance' } },
                         "Look back at ",
                         lessonInSentence(loopBackTarget(record.events, mod.id), mod.id, assignedIds)),
                     !mastered && !loopBackTarget(record.events, mod.id) && react_1.default.createElement(Btn, { full: true, onClick: () => setScreen('lesson') }, "Review the lesson"),
                     (mastered || !loopBackTarget(record.events, mod.id)) && react_1.default.createElement(Btn, { full: true, kind: "secondary", onClick: startPractice }, mastered ? 'Practice this again' : 'Try a fresh set of questions'),
-                    react_1.default.createElement(Btn, { full: true, kind: "secondary", onClick: () => setScreen('overview') }, "Back to overview")),
+                    react_1.default.createElement(Btn, { full: true, kind: "secondary", onClick: () => setScreen('overview') }, "Back to overview"),
+                    !cheer && shelfWay()),
                 errorMsg && react_1.default.createElement("p", { style: { color: C.clayInk } }, errorMsg))));
     }
     if (screen === 'wonder' && wonder && readAloud) {

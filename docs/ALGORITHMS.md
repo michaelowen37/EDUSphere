@@ -907,44 +907,49 @@ is never signed out, and the first week tour pauses the clock. Every screen the 
 educator's (`EDUCATOR_SCREENS`, a quiet minute, counted down on a chip) and `UNTIMED_SCREENS`, the front door and six educator screens the
 educator's clock does not cover (EARMARKS A131), each with its reason.
 
-## Game turns, and a page's colors kept (pass RB, Q173; the times and the colors from pass NY)
+## The play clock, and a page's colors kept (pass RB, Q173 and Q174; the colors from pass NY)
 
-A game or a coloring page opens on a turn, and finishing a round gives one. A turn lasts `playSecondsFor` the student's highest grade:
-180 seconds from pre-K 3 to grade 2, 150 for grades 3 to 5, 120 for grades 6 to 8 and 90 from grade 9 up (Claude's choice in pass NY, at
-Mikey's word that the five-minute timers ran long, from brain-break guidance of one to five minutes). Until pass RB each game and page had
-a clock of its own and rested 15, 30, 45 or 60 minutes after it.
+One clock serves every game and every coloring page (Mikey's answer to Q173, December 31, 2026). Finishing rounds adds five minutes to it,
+`PLAY_UNLOCK_SECONDS`, at every age ("5 minutes instead of 3 was on purpose since they are sharing games and coloring"). It holds ten at most,
+`PLAY_HELD_SECONDS`, so play cannot be saved up into an afternoon. Until pass RB each game and page had a clock of its own: three minutes to
+grade 2, 2.5, 2 and 1.5 above, and then a rest of 15, 30, 45 or 60 minutes.
 
-`playTurns` reads the log since the latest reset, from start to end, and stores nothing:
+`playClock` reads the log since the latest reset, from start to end, and stores nothing:
 
-- It starts at `TURNS_AT_START`, one, so nobody's first day meets a locked door.
-- A finished round adds one, passed or not. So do a Quick Review, a checkpoint, a quick check that was read and a paper handed in, one a
-  lesson until an educator marks it. It never holds more than `TURNS_HELD`, two unused, so play cannot be saved up into an afternoon.
-- A round in a reader's course that was tapped through adds none (`roundTappedThrough`): three in five of its answers came in under
-  `RUSHED_ANSWER_MS`, two seconds, and it was not passed. Without this a turn would cost ten seconds of tapping. A quick round that is
+- It starts at five minutes, so nobody's first day meets a locked door.
+- A finished round counts, passed or not. So do a Quick Review, a checkpoint, a quick check that was read and a paper handed in, one a
+  lesson until an educator marks it. When the rounds since the last five minutes reach `CONFIG.ROUNDS_TO_PLAY`, five more are added and the
+  count starts again. The setting has one number for rounds in a pre-K course and one for rounds from kindergarten up. Both are 2 until Mikey
+  answers Q174. The course the round is in decides, not the child's grade, so the log alone gives the answer.
+- A round in a reader's course that was tapped through does not count (`roundTappedThrough`): three in five of its answers came in under
+  `RUSHED_ANSWER_MS`, two seconds, and it was not passed. Without this five minutes would cost twenty seconds of tapping. A quick round that is
   passed counts. A read-aloud course has no such rule, since each question there stays until it is right.
-- A visit takes the seconds its event says it played. If part of a turn is left, they come out of that; if not, a turn is opened, and what
-  the visit leaves of it waits for the next visit, at any game or page. No visit takes more than one turn. A visit logged before pass RB
-  says no seconds and counts as a whole turn, and a game closed before Begin takes nothing.
+- A visit takes the seconds its event says it played, at any game or page. What it leaves waits. A visit logged before pass RB says no
+  seconds and takes nothing, since it ran on a clock of its own, so an older record opens with five or ten minutes. A game closed before Begin
+  takes nothing.
+- Under twenty seconds, `PLAY_LEAST_SECONDS`, nothing opens, since a game would end as it began. Those seconds are kept, and they join the
+  next five minutes.
 
-No time of day is read, so a wrong clock changes nothing on one device. Two devices' logs are joined in time order, and the turns come
-from the joined log; a clock set years back can then move an event, and the turns still stay between none and two. A page closed in the
-middle of play is logged when the student is next here, from the count the device keeps every five seconds (`visitLeftOpen`), so closing
-the page never hands a turn back.
+The clock runs only while a child plays or colors. It waits through a game's welcome, and while the page is out of sight. No time of day is
+read, so a wrong clock on the device changes nothing. Two devices' logs are joined in time order, and the play clock comes from the joined log. A
+page closed in the middle of play is logged when the student is next here, from the count the device keeps every five seconds
+(`visitLeftOpen`), so closing the page never hands play time back. One student open in two tabs has a clock in each until the page is opened
+again, and can play the same five minutes twice.
 
-A day's play for a child who plays after every round, worked out by the rules test, beside one favorite game under the old rests (a round
-taken as seven minutes, ten from grade 4 up):
+A day's play for a child who plays as soon as she can, worked out by the rules test, in each choice of Q174, beside one favorite game under
+the old rests (a round taken as seven minutes, ten from grade 4 up). A first day has five minutes more.
 
-| Child | Rounds | Before | Now |
-|---|---|---|---|
-| Pre-K 3 | 6 | 9 minutes | 21 minutes |
-| Kindergarten | 8 | 9 | 27 |
-| Grade 4 | 8 | 7.5 | 22.5 |
-| Grade 7 | 8 | 4 | 18 |
-| Grade 10 | 8 | 3 | 13.5 |
+| Child | Rounds | Before | A: every two rounds | B: every round | C: one in pre-K, two after |
+|---|---|---|---|---|---|
+| Pre-K 3 | 6 | 9 minutes | 15 | 30 | 30 |
+| Pre-K 4 | 6 | 9 | 15 | 30 | 30 |
+| Kindergarten | 8 | 9 | 20 | 40 | 20 |
+| Grade 4 | 8 | 7.5 | 20 | 40 | 20 |
+| Grade 7 | 8 | 4 | 20 | 40 | 20 |
+| Grade 10 | 8 | 3 | 20 | 40 | 20 |
 
 Before, a child who hopped from game to game had no such limit: with six or more open, one was always rested, and a day with no round at
-all could be all play. Now a day with no round gives the turns already held and no more, six minutes at most from pre-K 3 to grade 2,
-and the rest of one begun.
+all could be all play. Now a day with no round gives what the clock holds and no more, ten minutes at most.
 
 When the time runs out, a page keeps the colors the child put on (Mikey's answer to Q131: "Yes, the color pages can keep the colors from
 the child's previous coloring time even after timer resets."), so it opens with them again; a game keeps none. Every writer (the five-second save and the end of a visit) stores a picture's colors
@@ -952,7 +957,7 @@ through `keptArt`: each point taken to one decimal of the picture's 100 units (`
 has moved `ART_STEP` (half a unit) from the last one kept, and a page's colors thinned to `ART_BUDGET` (16,000 characters of JSON) by
 `thinArt`, which drops every other inner point of each stroke as often as needed, each stroke keeping its two ends and every fill kept.
 Measured in pass NY by script: a three-minute visit of steady scribbling at 60 pointer moves a second took about 418,000 characters
-before, and 10,600 to 15,300 after. The clock bar shows what is left of the turn from the first frame the screen paints (set before the paint, in a layout
+before, and 10,600 to 15,300 after. The clock bar, its whole the ten minutes the clock can hold, shows what is left from the first frame the screen paints (set before the paint, in a layout
 effect, and held still until the second frame, so it never slides from the last picture's time; round one's screen read, its S6).
 
 ## Where the records are kept, and two waits (pass OA, Mikey's answer to Q135 (a))

@@ -20458,34 +20458,23 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const missed = planted.filter(([, src, key]) => src === ui || reads(src)[key]).map(([name]) => name);
     ok(`each of the thirteen reads above fails on a copy of the screen code with its guard taken out (${planted.length} plants, each one changing the code)`, missed.length === 0 && planted.length === 15 && Object.keys(as).length === 13, missed.join('; '));
   }
-  // The play time by age (pass NY, Mikey under his answer to Q129), and since pass RB the turns that let a child play it. The reads, each by
-  // one judge that reads the live code and every plant beside it:
-  //   - the numbers: playSecondsFor at both ends of every band, each written here as a number, and over every grade in order it never rises
-  //     with age (until pass RB a rest of 15 to 60 minutes was read here too);
-  //   - the turns, playTurns: what gives one, what uses one and how much, two held at most, a first day's one, a reset, a round tapped
-  //     through, two devices' logs joined and a clock that is wrong; each case written with its log and its answer, and each plant a copy of
-  //     the rule with one thing wrong, giving exactly its faults;
-  //   - a day of rounds and play for a child of each stage, walked in the app's own events;
+  // The play clock (pass RB, Mikey's answer to Q173), one for every game and coloring page. The reads, each by one judge that reads the live
+  // code and every plant beside it:
+  //   - the clock, playClock: what fills it, what empties it, ten minutes held at most, a first day's five, a reset, a round tapped through,
+  //     two devices' logs joined and a clock that is wrong; each case written with its log and its answer, and each plant a copy of the rule
+  //     with one thing wrong, caught by its own case;
+  //   - how many rounds fill it (CONFIG.ROUNDS_TO_PLAY, Q174, open): the app's own setting is one of the three shapes asked about, and all
+  //     three are held true, so his answer changes that one line and no test;
+  //   - what a child is told as a round ends (playNews), and over the games and pages;
+  //   - a day of rounds and play for a child of each stage, in each shape, walked in the app's own events;
   //   - the screens, read from src/ui.jsx with its comments set aside, and a page's colors, below, as pass NY read them.
-  { const BANDS = [['PK3', 180], ['2', 180], ['3', 150], ['5', 150], ['6', 120], ['8', 120], ['9', 90], ['12', 90], ['C', 90]];
-    const isTime = (v) => Number.isFinite(v) && v > 0;
-    const clockFaults = (play) => { const out = [];
-      for (const [g, secs] of BANDS) if (play(g) !== secs) out.push(`play at ${g}: ${play(g)}, not ${secs}`);
-      L.GRADES.forEach((g, i) => { if (!isTime(play(g))) { out.push(`no time at ${g}`); return; } const before = L.GRADES[i - 1]; if (i && isTime(play(before)) && play(g) > play(before)) out.push(`play rises at ${g}`); });
-      return out; };
-    const CLOCK_PLANTS = [
-      ['300 seconds for the youngest', (g) => (L.playSecondsFor(g) === 180 ? 300 : L.playSecondsFor(g)), 'play at PK3: 300, not 180; play at 2: 300, not 180'],
-      ['a rise inside a band, 160 seconds at grade 4', (g) => (g === '4' ? 160 : L.playSecondsFor(g)), 'play rises at 4'],
-      ['a grade with no time, grade 7', (g) => (g === '7' ? undefined : L.playSecondsFor(g)), 'no time at 7'],
-    ];
-    const wrongClock = CLOCK_PLANTS.filter(([, play, want]) => clockFaults(play).join('; ') !== want).map(([what, play]) => `${what}: ${clockFaults(play).join('; ') || 'nothing'}`);
-    ok(`a turn of play lasts 180 seconds from pre-K 3 to grade 2, 150 for grades 3 to 5, 120 for 6 to 8 and 90 from grade 9 up, at both ends of every band, never rising with age (pass NY; ${CLOCK_PLANTS.length} plants each giving exactly its faults)`,
-      clockFaults(L.playSecondsFor).length === 0 && wrongClock.length === 0, JSON.stringify({ live: clockFaults(L.playSecondsFor), wrongClock }));
-    ok('the rests are gone, not left dead: no restMinutesFor, no playSecondsAtOpen and no restUntil but the one that drops an old entry\'s', L.restMinutesFor === undefined && L.playSecondsAtOpen === undefined
-      && !/restMinutesFor|playSecondsAtOpen/.test(readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8') + readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8')));
+  { const SHAPES = { 'every two rounds': { prek: 2, later: 2 }, 'every round': { prek: 1, later: 1 }, 'one in pre-K, two after': { prek: 1, later: 2 } }; const EVERY2 = SHAPES['every two rounds']; const ONE = SHAPES['every round']; const MIXED = SHAPES['one in pre-K, two after'];
+    ok('the play clock fills by five minutes at every age and holds ten, and the rounds that fill it are one setting, one of the three shapes Q174 asks about', L.PLAY_UNLOCK_SECONDS === 300 && L.PLAY_HELD_SECONDS === 600 && L.PLAY_LEAST_SECONDS === 20 && Object.values(SHAPES).some((r) => JSON.stringify(r) === JSON.stringify(L.CONFIG.ROUNDS_TO_PLAY)), JSON.stringify(L.CONFIG.ROUNDS_TO_PLAY));
+    ok("the clocks before it are gone, not left dead: no play time by age, no rests, no turns and no game a round opens by itself", ['playSecondsFor', 'restMinutesFor', 'playSecondsAtOpen', 'playTurns', 'gameJustOpened', 'TURNS_HELD'].every((n) => L[n] === undefined)
+      && !/restMinutesFor|playSecondsAtOpen|playSecondsFor|playTurns|gameJustOpened|TURNS_/.test(readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8') + readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8')));
     // The log's own events, minute by minute. A round is made with the app's own maker; right is how many of five, ms each answer's time.
     const at = (m) => new Date(Date.UTC(2026, 11, 31, 14, m)).toISOString();
-    const YOUNG = 'count-to-5'; const OLDER = L.COURSES.find((c) => c.grade === '4' && !c.readAloud && c.subject === 'Math').modules[0].id;
+    const YOUNG = 'count-to-5'; const PREK = L.COURSES.find((c) => c.grade === 'PK3').modules[0].id; const OLDER = L.COURSES.find((c) => c.grade === '4' && !c.readAloud && c.subject === 'Math').modules[0].id;
     const round = (m, { id = YOUNG, right = 5, ms = 9000 } = {}) => { const n = L.moduleRules(id).questions; return L.makeAttemptEvent({ moduleId: id, seed: m }, Array.from({ length: n }, (_, k) => ({ genId: 'g', correct: k < Math.round(right * n / 5), timeMs: ms })), null, at(m - 1), at(m)); };
     const play = (m, seconds, begun = true) => L.makePlayedEvent('dots-star', at(m), begun, { seconds, startedAt: at(m) });
     const color = (m, seconds) => L.makeColoredEvent('star', at(m), { seconds, startedAt: at(m) });
@@ -20493,97 +20482,131 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const quick = (m, guessed) => ({ type: 'quick_check', at: at(m), moduleId: OLDER, right: 1, total: 5, guessed, passed: false });
     const paper = (m) => ({ type: 'writing_submitted', at: at(m), moduleId: 'w', text: '' }); const marked = (m) => ({ type: 'writing_marked', at: at(m), moduleId: 'w', meets: true });
     const joined = (a, b) => L.mergeBackup({ roster: { students: [] }, records: [{ name: 'S', events: a }], covered: { covered: [] } }, { roster: { students: [] }, records: [{ name: 'S', events: b }] }).records[0].events;
-    const TURN_CASES = [
-      ['a first day', 'K', [], [1, 0]],
-      ['a round finished', 'K', [round(1)], [2, 0]],
-      ['a round finished and not passed', 'K', [play(0, 180), round(1, { right: 1 })], [1, 0]],
-      ['nine rounds and no play', 'K', Array.from({ length: 9 }, (_, i) => round(i + 1)), [2, 0]],
-      ['a turn played out', 'K', [play(1, 180)], [0, 0]],
-      ['a minute of a turn', 'K', [play(1, 60)], [0, 120]],
-      ['a turn shared by a game, a page and a game', 'K', [play(1, 60), color(2, 60), play(3, 30)], [0, 30]],
-      ['a round while part of a turn is left', 'K', [play(1, 60), round(2)], [1, 120]],
-      ['a game closed before Begin', 'K', [L.makePlayedEvent('dots-star', at(1), false), play(2, 0, false)], [1, 0]],
-      ['a visit logged before pass RB, with no seconds', 'K', [L.makePlayedEvent('dots-star', at(1)), round(2)], [1, 0]],
-      ['forty old visits and one round', 'K', [...Array.from({ length: 40 }, (_, i) => L.makeColoredEvent('star', at(i))), round(50)], [1, 0]],
-      ['a reset', 'K', [round(1), round(2), play(3, 170), L.makeResetEvent(at(4))], [1, 0]],
-      ['a Quick Review', 'K', [play(1, 180), review(2)], [1, 0]],
-      ['a round tapped through in grade 4', '4', [play(0, 150), round(1, { id: OLDER, right: 1, ms: 700 })], [0, 0]],
-      ['a slow round in grade 4, not passed', '4', [play(0, 150), round(1, { id: OLDER, right: 1 })], [1, 0]],
-      ['a quick round in grade 4, passed', '4', [play(0, 150), round(1, { id: OLDER, ms: 1500 })], [1, 0]],
-      ['a quick finger in pre-K, where a question stays until it is right', 'PK3', [play(0, 180), round(1, { right: 1, ms: 700 })], [1, 0]],
-      ['a quick check guessed through', '4', [play(0, 150), quick(1, true)], [0, 0]],
-      ['a quick check read', '4', [play(0, 150), quick(1, false)], [1, 0]],
-      ['one paper handed in three times', '4', [play(0, 150), paper(1), paper(2), paper(3)], [1, 0]],
-      ['a paper handed in again after its mark', '4', [paper(1), marked(2), play(3, 150), play(4, 150), paper(5)], [1, 0]],
-      ['two devices, each with a first day played out, one round on the second', 'K', joined([play(1, 180)], [play(2, 180), round(5)]), [1, 0]],
-      ['two devices, a turn half played on each', 'K', joined([play(1, 90)], [play(3, 60)]), [0, 30]],
-      ['a clock set ten years back in the middle of the day', 'K', [round(1), round(2), play(3, 180), { ...round(4), at: '2016-01-01T00:01:00.000Z' }], [2, 0]],
-      ['a visit with a time no clock could give', 'K', [play(1, -50)], [1, 0]],
-      ['a child who moved to grade 9 with two minutes left', '9', [play(1, 60)], [0, 30]],
+    const spent = (m) => play(m, 300);   // the first day's five minutes, played
+    // Each case: its name, the rounds that fill the clock, the log, then the seconds kept and the rounds since it filled.
+    const CLOCK_CASES = [
+      ['a first day', EVERY2, [], [300, 0]],
+      ['one round of two', EVERY2, [spent(0), round(1)], [0, 1]],
+      ['two rounds', EVERY2, [spent(0), round(1), round(2)], [300, 0]],
+      ['two rounds, neither passed', EVERY2, [spent(0), round(1, { right: 1 }), round(2, { right: 0 })], [300, 0]],
+      ['three rounds', EVERY2, [spent(0), round(1), round(2), round(3)], [300, 1]],
+      ['one round, where every round fills it', ONE, [spent(0), round(1)], [300, 0]],
+      ['a pre-K round, where pre-K takes one', MIXED, [spent(0), round(1, { id: PREK })], [300, 0]],
+      ['a kindergarten round, where pre-K takes one', MIXED, [spent(0), round(1)], [0, 1]],
+      ['a kindergarten round and then a pre-K one, where pre-K takes one', MIXED, [spent(0), round(1), round(2, { id: PREK })], [300, 0]],
+      ['twelve rounds and no play', EVERY2, Array.from({ length: 12 }, (_, i) => round(i + 1)), [600, 0]],
+      ['four minutes left when it fills', EVERY2, [play(0, 60), round(1), round(2)], [540, 0]],
+      ['seven minutes held when it fills', EVERY2, [round(1), round(2), play(3, 180), round(4), round(5)], [600, 0]],
+      ['a clock shared by a game, a page and a game', EVERY2, [play(1, 60), color(2, 60), play(3, 30)], [150, 0]],
+      ['a visit longer than the clock', EVERY2, [play(1, 400)], [0, 0]],
+      ['a game closed before Begin', EVERY2, [L.makePlayedEvent('dots-star', at(1), false), play(2, 0, false)], [300, 0]],
+      ['forty visits logged before pass RB, with no seconds', EVERY2, Array.from({ length: 40 }, (_, i) => L.makeColoredEvent('star', at(i))), [300, 0]],
+      ['twelve seconds left, too short to play', EVERY2, [play(1, 288)], [12, 0]],
+      ['those twelve seconds, after two more rounds', EVERY2, [play(1, 288), round(2), round(3)], [312, 0]],
+      ['a reset', EVERY2, [round(1), round(2), round(3), play(4, 500), L.makeResetEvent(at(5))], [300, 0]],
+      ['a Quick Review and a round', EVERY2, [spent(0), review(1), round(2)], [300, 0]],
+      ['a checkpoint and a round', EVERY2, [spent(0), { type: 'checkpoint_completed', at: at(1), correct: 6, total: 8, results: [{ genId: 'g', correct: true, moduleId: OLDER }] }, round(2, { id: OLDER })], [300, 0]],
+      ['a round tapped through in grade 4', EVERY2, [spent(0), round(1, { id: OLDER }), round(2, { id: OLDER, right: 1, ms: 700 })], [0, 1]],
+      ['a slow round in grade 4, not passed', EVERY2, [spent(0), round(1, { id: OLDER }), round(2, { id: OLDER, right: 1 })], [300, 0]],
+      ['a quick round in grade 4, passed', EVERY2, [spent(0), round(1, { id: OLDER }), round(2, { id: OLDER, ms: 1500 })], [300, 0]],
+      ['a quick finger in pre-K, where a question stays until it is right', ONE, [spent(0), round(1, { id: PREK, right: 1, ms: 700 })], [300, 0]],
+      ['a quick check guessed through', ONE, [spent(0), quick(1, true)], [0, 0]],
+      ['a quick check read', ONE, [spent(0), quick(1, false)], [300, 0]],
+      ['one paper handed in three times', ONE, [spent(0), paper(1), paper(2), paper(3)], [300, 0]],
+      ['a paper handed in again after its mark', ONE, [spent(0), paper(1), marked(2), play(3, 300), paper(5)], [300, 0]],
+      ['two devices, a first day half played on each', EVERY2, joined([play(1, 90)], [play(3, 60)]), [150, 0]],
+      ['two devices, one round on each', EVERY2, joined([spent(0), round(2)], [round(5)]), [300, 0]],
+      ['a clock set ten years back in the middle of the day', EVERY2, [play(0, 400), ...[1, 2].map((m) => ({ ...round(m), at: `2016-01-01T00:0${m}:00.000Z` }))], [300, 0]],
+      ['a visit with a time no clock could give', EVERY2, [play(1, -50)], [300, 0]],
     ];
-    const turnFaults = (rule) => TURN_CASES.filter(([, g, log, [t, l]]) => { const r = rule(log, g); return r.turns !== t || r.left !== l || r.open !== (t > 0 || l > 0) || r.seconds !== (l > 0 ? l : t > 0 ? L.playSecondsFor(g) : 0); }).map(([what]) => what);
+    const caseFaults = (rule) => CLOCK_CASES.filter(([, shape, log, [kept, rounds]]) => { const r = rule(log, shape); return r.kept !== kept || r.rounds !== rounds || r.open !== (kept >= 20) || r.seconds !== (kept >= 20 ? kept : 0); }).map(([what]) => what);
     // Each plant is the live rule's own source with one thing in it changed, so a plant that changes nothing is caught.
-    const src = L.playTurns.toString(); const helpers = { ...L, RUSHED: L.RUSHED_ANSWER_MS };
+    const src = L.playClock.toString(); const helpers = { ...L, eventGrade: (e) => { const m = L.getModule(e.moduleId || ((e.results || [])[0] || {}).moduleId); const c = m && L.getCourse(m.courseId); return c ? c.grade : null; } };
     const planted = (a, b) => { if (!src.includes(a)) throw new Error(`the plant finds nothing: ${a}`); return new Function(...Object.keys(helpers), `return (${src.replace(a, b)});`)(...Object.values(helpers)); };
-    const TURN_PLANTS = [
-      ['no turn on a first day', planted('let turns = TURNS_AT_START', 'let turns = 0'), 'a first day'],
-      ['turns with no end to them', planted('Math.min(TURNS_HELD, turns + 1)', 'turns + 1'), 'nine rounds and no play'],
-      ['the rest of a turn lost on leaving', planted('left = Math.max(0, full - used)', 'left = 0'), 'a minute of a turn'],
+    const CLOCK_PLANTS = [
+      ['nothing on a first day', planted('let kept = PLAY_UNLOCK_SECONDS', 'let kept = 0'), 'a first day'],
+      ['a clock with no end to it', planted('Math.min(PLAY_HELD_SECONDS, kept + PLAY_UNLOCK_SECONDS)', 'kept + PLAY_UNLOCK_SECONDS'), 'twelve rounds and no play'],
+      ['what is left lost when it fills', planted('kept + PLAY_UNLOCK_SECONDS)', 'PLAY_UNLOCK_SECONDS)'), 'four minutes left when it fills'],
+      ['the few seconds left thrown away', planted('Math.max(0, kept - e.seconds)', '(kept - e.seconds < 20 ? 0 : kept - e.seconds)'), 'those twelve seconds, after two more rounds'],
+      ['a game that opens on a few seconds', planted('kept >= PLAY_LEAST_SECONDS', 'kept > 0'), 'twelve seconds left, too short to play'],
+      ['every round fills it, whatever the setting', planted('roundsToPlayFor(grade, rule)', '1'), 'one round of two'],
+      ['the setting read for kindergarten alone', planted('roundsToPlayFor(grade, rule)', 'rule.later'), 'a pre-K round, where pre-K takes one'],
       ['a round tapped through that counts', planted('!roundTappedThrough(e)', 'true'), 'a round tapped through in grade 4'],
-      ['only a passed round counts', planted('!roundTappedThrough(e)', 'isMasteredAttempt(e)'), 'a round finished and not passed'],
+      ['only a passed round counts', planted('!roundTappedThrough(e)', 'isMasteredAttempt(e)'), 'two rounds, neither passed'],
+      ['a page that takes no time', planted("(e.type === 'colored' || e.type === 'played')", "e.type === 'played'"), 'a clock shared by a game, a page and a game'],
       ['a reset read past', planted('activeEvents(events || [])', '(events || [])'), 'a reset'],
-      ['a game closed before Begin uses a turn', planted('isGameBreak(e)', "e.type === 'played'"), 'a game closed before Begin'],
-      ['an old visit free', planted(': full;', ': 0;'), 'a visit logged before pass RB, with no seconds'],
-      ['a paper counted each time', planted("if (!unmarked.has(e.moduleId)) earn(true)", 'earn(true)'), 'one paper handed in three times'],
+      ['a paper counted each time', planted("if (!unmarked.has(e.moduleId)) finish(e, true)", 'finish(e, true)'), 'one paper handed in three times'],
       ['the day read by its times, not in its order', planted('activeEvents(events || [])', 'activeEvents([...(events || [])].sort((x, y) => String(x.at).localeCompare(String(y.at))))'), 'a clock set ten years back in the middle of the day'],
     ];
-    const uncaught = TURN_PLANTS.filter(([, rule, want]) => !turnFaults(rule).includes(want)).map(([what]) => what);
-    const live = turnFaults(L.playTurns);
-    ok(`game turns come from the log alone (playTurns, pass RB): ${TURN_CASES.length} logs give the turns and the time left written beside them, a first day, two held at most, a reset, two devices joined and a wrong clock among them (${TURN_PLANTS.length} plants, each caught by its own case)`, live.length === 0 && uncaught.length === 0, JSON.stringify({ live, uncaught }));
-    // Whatever the log holds, in any order, the turns stay between none and two, and the time left under one turn.
+    const uncaught = CLOCK_PLANTS.filter(([, rule, want]) => !caseFaults(rule).includes(want)).map(([what]) => what);
+    const live = caseFaults(L.playClock);
+    ok(`the play clock comes from the log alone (playClock, pass RB): ${CLOCK_CASES.length} logs give the seconds and the rounds written beside them, in all three shapes of Q174, a first day, ten minutes held at most, a reset, two devices joined and a wrong clock among them (${CLOCK_PLANTS.length} plants, each caught by its own case)`, live.length === 0 && uncaught.length === 0, JSON.stringify({ live, uncaught }));
+    // Whatever the log holds, in any order and in every shape, the clock stays between nothing and ten minutes.
     { let bad = 0; let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-      for (let i = 0; i < 400; i++) { const log = Array.from({ length: 30 }, (_, k) => { const r = rnd(); return r < 0.4 ? round(k + 1, { right: Math.floor(rnd() * 6) }) : r < 0.7 ? play(k, Math.floor(rnd() * 400) - 20) : r < 0.9 ? color(k, Math.floor(rnd() * 200)) : r < 0.95 ? L.makeColoredEvent('star', at(k)) : L.makeResetEvent(at(k)); });
-        const r = L.playTurns(log, 'K'); if (!(r.turns >= 0 && r.turns <= 2 && r.left >= 0 && r.left <= 180 && r.open === (r.seconds > 0))) bad++; }
-      ok('in 400 logs of thirty events in any order the turns stay between none and two and the time left within one turn', bad === 0, bad); }
-    // A day for a child of each stage: a round, then all the play the child may have, over and over, in the app's own events. Before pass RB
-    // the same child, with one favorite game, played it whenever its rest was over (15 to 60 minutes; a round taken as seven minutes, ten
-    // from grade 3 up). The minutes before and after are held, since they are what the change is for.
-    { const DAY = [['pre-K 3', 'PK3', YOUNG, 6, 7, 15, 9, 21], ['kindergarten', 'K', YOUNG, 8, 7, 15, 9, 27], ['grade 4', '4', OLDER, 8, 10, 30, 7.5, 22.5], ['grade 7', '7', OLDER, 8, 10, 45, 4, 18], ['grade 10', '10', OLDER, 8, 10, 60, 3, 13.5]];
-      const walk = (grade, id, rounds) => { const log = []; let played = 0; let m = 0; const playAll = () => { for (let t = L.playTurns(log, grade); t.open; t = L.playTurns(log, grade)) { log.push(play(++m, t.seconds)); played += t.seconds; } };
+      for (let i = 0; i < 400; i++) { const log = Array.from({ length: 30 }, (_, k) => { const r = rnd(); return r < 0.4 ? round(k + 1, { id: rnd() < 0.5 ? YOUNG : PREK, right: Math.floor(rnd() * 6) }) : r < 0.7 ? play(k, Math.floor(rnd() * 400) - 20) : r < 0.9 ? color(k, Math.floor(rnd() * 200)) : r < 0.95 ? L.makeColoredEvent('star', at(k)) : L.makeResetEvent(at(k)); });
+        for (const shape of Object.values(SHAPES)) { const r = L.playClock(log, shape); if (!(r.kept >= 0 && r.kept <= 600 && r.rounds >= 0 && r.rounds < 2 && r.open === (r.seconds >= 20))) bad++; } }
+      ok('in 400 logs of thirty events in any order, in each shape, the clock stays between nothing and ten minutes', bad === 0, bad); }
+    // What a child is told as a round ends. Each case: the rounds that fill the clock, the log before, the round, and the words, null for none.
+    { const UNLOCKED = "You've unlocked 5 minutes of play time!"; const FULL = 'Your play time is full. You have 10 minutes!'; const FAST = 'That was a fast round. Take your time on the next one, and it will count toward play time.';
+      const NEWS = [
+        ['the second round of two', EVERY2, [spent(0), round(1)], round(2), UNLOCKED], ['a second round not passed', EVERY2, [spent(0), round(1)], round(2, { right: 1 }), UNLOCKED],
+        ['the first round of two, with nothing left', EVERY2, [spent(0)], round(1), 'One more round unlocks play time.'], ['the first round of two, with some left', EVERY2, [play(0, 60)], round(1), 'One more round unlocks more play time.'],
+        ['the first round of two, with ten seconds left', EVERY2, [play(0, 290)], round(1), 'One more round unlocks play time.'],
+        ['every round', ONE, [spent(0)], round(1), UNLOCKED], ['a pre-K round where pre-K takes one', MIXED, [spent(0)], round(1, { id: PREK }), UNLOCKED], ['a kindergarten round where pre-K takes one', MIXED, [spent(0)], round(1), 'One more round unlocks play time.'],
+        ['a fill with seven minutes held', ONE, [round(1), play(2, 180)], round(3), FULL], ['a fill with ten held', ONE, [round(1)], round(2), null], ['a first round with ten held', EVERY2, [round(1), round(2)], round(3), null],
+        ['a round tapped through', EVERY2, [spent(0)], round(1, { id: OLDER, right: 1, ms: 700 }), FAST], ['a round tapped through with ten held', ONE, [round(1)], round(2, { id: OLDER, right: 1, ms: 700 }), null],
+      ];
+      const newsFaults = (rule) => NEWS.filter(([, shape, log, e, want]) => { const n = rule([...log, e], e, shape); return (n ? n.line : null) !== want; }).map(([what]) => what);
+      const nsrc = L.playNews.toString(); const nh = { ...helpers, inMinutes: (s) => `${Math.round(s / 60)} minutes` };
+      const nplant = (a, b) => { if (!nsrc.includes(a)) throw new Error(`the plant finds nothing: ${a}`); return new Function(...Object.keys(nh), `return (${nsrc.replace(a, b)});`)(...Object.values(nh)); };
+      const NEWS_PLANTS = [['five minutes promised when three were added', nplant('after.kept - before.kept >= PLAY_UNLOCK_SECONDS', 'true'), 'a fill with seven minutes held'], ['a full clock that asks for more rounds', nplant('if (before.kept >= PLAY_HELD_SECONDS) return null;', ''), 'a first round with ten held'], ['a fast round left unsaid', nplant('if (after.tapped)', 'if (false)'), 'a round tapped through']];
+      const missedNews = NEWS_PLANTS.filter(([, rule, want]) => !newsFaults(rule).includes(want)).map(([what]) => what); const nlive = newsFaults(L.playNews);
+      ok(`a round's result says what it did for the play clock and nothing that is not so (${NEWS.length} rounds, ${NEWS_PLANTS.length} plants, pass RB): five minutes only when five were added, one more round when one more will do it, and nothing when the clock is full`, nlive.length === 0 && missedNews.length === 0 && L.playNews([round(1)], round(2)) === null && L.playNews([], null) === null, JSON.stringify({ nlive, missedNews })); }
+    // The words over the games and pages.
+    ok('over the games a child reads how much play time there is, or how to get some, kindly and with no clock', L.playTimeWords(300, 'play or color') === 'You have 5 minutes to play or color.' && L.playTimeWords(250) === 'You have about 4 minutes to play.' && L.playTimeWords(45) === 'You have less than a minute to play.' && L.playTimeWords(62) === 'You have about 1 minute to play.'
+      && L.playWaitWords(L.playClock([spent(0)], EVERY2), 'play or color', 'K', EVERY2) === 'Finish two rounds, and you can play or color again.' && L.playWaitWords(L.playClock([spent(0), round(1)], EVERY2), 'play', 'K', EVERY2) === 'Finish one round, and you can play again.' && L.playWaitWords(L.playClock([spent(0)], MIXED), 'play', 'PK3', MIXED) === 'Finish one round, and you can play again.'
+      && L.playWaitWords(L.playClock([spent(0), round(1, { id: OLDER, right: 1, ms: 700 })], EVERY2), 'play', '4', EVERY2) === 'Take your time on two rounds, and you can play again.');
+    // A game not yet played stands first among the open ones, and a locked one stays behind them.
+    { const list = L.GAMES.slice(0, 5); const [a, b, c, d, e] = list; const played = L.gamesPlayed([L.makePlayedEvent(a.id, at(1)), L.makePlayedEvent(b.id, at(2), false)]);
+      ok('an open game not yet played past Begin stands first, then the ones played, then the locked ones', played.has(a.id) && !played.has(b.id) && L.openFirst(list, (g) => g !== c, (g) => !played.has(g.id)).map((g) => g.id).join() === [b, d, e, a, c].map((g) => g.id).join() && L.openFirst(list, (g) => g !== c).map((g) => g.id).join() === [a, b, d, e, c].map((g) => g.id).join()); }
+    // A day for a child of each stage: a round, then all the play the clock holds, over and over, in the app's own events, once the first
+    // day's five minutes are played. Before pass RB the same child, with one favorite game, played it whenever its rest was over (3, 2.5, 2 or
+    // 1.5 minutes, then 15 to 60 of rest; a round taken as seven minutes, ten from grade 4 up). The minutes are held, since they are what the
+    // choice is about. A first day has five more.
+    { const DAY = [['pre-K 3', PREK, 6, 7, 3, 15, 9, 15, 30, 30], ['pre-K 4', L.COURSES.find((c) => c.grade === 'PK4').modules[0].id, 6, 7, 3, 15, 9, 15, 30, 30], ['kindergarten', YOUNG, 8, 7, 3, 15, 9, 20, 40, 20], ['grade 4', OLDER, 8, 10, 2.5, 30, 7.5, 20, 40, 20],
+        ['grade 7', L.COURSES.find((c) => c.grade === '7' && c.subject === 'Math').modules[0].id, 8, 10, 2, 45, 4, 20, 40, 20], ['grade 10', L.COURSES.find((c) => ['9', '10'].includes(c.grade) && c.subject === 'Math').modules[0].id, 8, 10, 1.5, 60, 3, 20, 40, 20]];
+      const walk = (id, rounds, shape, first = false) => { const log = first ? [] : [spent(0)]; let played = 0; let m = 0; const playAll = () => { for (let c = L.playClock(log, shape); c.open; c = L.playClock(log, shape)) { log.push(m % 2 ? play(++m, c.seconds) : color(++m, c.seconds)); played += c.seconds; } };
         playAll(); for (let r = 0; r < rounds; r++) { log.push(round(++m, { id, right: r % 3 === 0 ? 2 : 5 })); playAll(); } return played / 60; };
-      const before = (grade, rounds, each, rest) => { const turn = L.playSecondsFor(grade) / 60; let clock = 0; let ready = 0; let played = 0; for (let r = 0; r <= rounds; r++) { if (clock >= ready) { played += turn; clock += turn; ready = clock + rest; } clock += each; } return played; };
-      const got = DAY.map(([who, g, id, n, each, rest]) => [who, before(g, n, each, rest), walk(g, id, n)]);
-      console.log(`  a day's play, before and after: ${got.map(([who, b, a]) => `${who} ${b} and ${a} minutes`).join('; ')}`);
-      ok('a child who plays after every round plays one turn a round and the day\'s first, so a day of rounds gives more play than one favorite game did with its rest, at every stage', got.every(([, b, a], i) => b === DAY[i][6] && a === DAY[i][7] && a > b), JSON.stringify(got)); }
+      const before = (rounds, each, turn, rest) => { let clock = 0; let ready = 0; let played = 0; for (let r = 0; r <= rounds; r++) { if (clock >= ready) { played += turn; clock += turn; ready = clock + rest; } clock += each; } return played; };
+      const got = DAY.map(([who, id, n, each, turn, rest]) => [who, before(n, each, turn, rest), ...Object.values(SHAPES).map((shape) => walk(id, n, shape)), walk(id, n, EVERY2, true)]);
+      console.log(`  a day's play, before, then every two rounds, every round, and one in pre-K and two after: ${got.map(([who, ...m]) => `${who} ${m.slice(0, 4).join(', ')}`).join('; ')} minutes`);
+      ok('a day of rounds gives each stage the play written here, before and in each of the three shapes, always more than one favorite game gave with its rests, and a first day five minutes more', got.every(([, ...m], i) => m.slice(0, 4).join() === DAY[i].slice(6).join() && m.slice(1, 4).every((x) => x > m[0]) && m[4] === m[1] + 5), JSON.stringify(got)); }
     // A visit the page never logged joins the log once, and only when it played.
     { const open = { openVisit: { key: 'play:dots-star', startedAt: at(1), seconds: 45, begun: true } }; const e = L.visitLeftOpen(open, []);
-      ok('a visit cut off by a closed page is logged when the student is next here, once, with the seconds it played, so it uses its part of the turn', !!e && e.type === 'played' && e.seconds === 45 && L.playTurns([e], 'K').left === 135 && L.visitLeftOpen(open, [e]) === null
+      ok('a visit cut off by a closed page is logged when the student is next here, once, with the seconds it played, so it takes its time off the clock', !!e && e.type === 'played' && e.seconds === 45 && L.playClock([e], EVERY2).kept === 255 && L.visitLeftOpen(open, [e]) === null
         && L.visitLeftOpen({ openVisit: { key: 'star', startedAt: at(1), seconds: 5, begun: false } }, []).type === 'colored' && [null, {}, { openVisit: null }, { openVisit: { key: 'star', startedAt: at(1), seconds: 0 } }, { openVisit: { seconds: 9 } }].every((x) => L.visitLeftOpen(x, []) === null)); }
-    // The words, and the one tap beside them.
-    ok('with no turn left a child reads how to get one, kindly, with no count and no clock', L.playWaitWords({}) === 'Finish a round, and you can play again.' && L.playWaitWords({}, 'color') === 'Finish a round, and you can color again.' && L.playWaitWords(L.playTurns([play(0, 150), round(1, { id: OLDER, right: 1, ms: 700 })], '4')) === 'Take your time on a round, and you can play again.');
-    // The game a round opens: offered on the round that opens it, by a game that plays its lesson, and on no other round.
-    { const g = L.GAMES.find((x) => x.after && L.gameLessons(x).length === 1 && !L.canOpenOnDayOne(x, L.GAMES) && L.stageForGrade(L.getCourse(L.gameCourse(x.id)).grade) === 'early'); const les = L.gameLessons(g)[0]; const c = L.getCourse(L.gameCourse(g.id)); const other = c.modules.find((m) => m.id !== les && !L.GAMES.some((x) => L.gameLessons(x).includes(m.id)));
-      const list = L.playList({ courses: [c], young: true }); const first = round(2, { id: les }); const log = [round(1, { id: other.id }), first]; const again = round(3, { id: les });
-      const offer = L.gameJustOpened(log, first, list);
-      ok(`the game a round has just opened is offered on that round alone (${g.id} after ${les}): not on the round before, a missed one, the same lesson passed again, or a round not in the log`, !!offer && offer.game.id === g.id && offer.line === 'A new game! It plays what you just learned.'
-        && L.gameJustOpened(log, log[0], list) === null && L.gameJustOpened([round(1, { id: les, right: 1 })], round(1, { id: les, right: 1 }), list) === null && L.gameJustOpened([...log, again], again, list) === null && L.gameJustOpened(log, again, list) === null, JSON.stringify(offer)); }
     // The screens read the logic for every number of the clock. The code is read with its comments set aside (every block comment, a JSX
     // {/* */} among them, and what follows // on a line unless a colon comes just before it, as in a web address), so a comment that
     // names the old constant is no copy; a // inside a string sets the rest of its line aside too, which can only pass a name as missing.
     const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
     const uncommented = (src) => src.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' ')).replace(/(^|[^:])\/\/[^\n]*/g, '$1');
     // Where the clock starts: the one layout effect keyed on the screen and the picture, before the pad's first paint (pass NY's round one,
-    // its S6), and nowhere else. Since pass RB it starts at what the student's turn has left (turns.seconds).
+    // its S6), and nowhere else. Since pass RB it starts at what the student's play clock holds (clock.seconds).
     const layoutOpenOf = (c) => { const m = /React\.useLayoutEffect\(\(\) => \{\s*if \(screen !== 'coloring' \|\| !coloring \|\| !record\) return;([\s\S]*?)\}, \[screen, coloring\]\);/.exec(c); return m ? m[1] : ''; };
-    const clockReads = (src) => { const c = uncommented(src); const totals = [...c.matchAll(/secondsLeft=\{colorLeft\} total=\{([^}]*)\}/g)].map((m) => m[1]); 
-      return { first: /const \[colorLeft, setColorLeft\] = useState\(\(\) => playSecondsFor\(GRADES\[0\]\)\);/.test(c), noCopy: !/\bCOLOR_BREAK_SECONDS\b/.test(c),
-        opens: (c.replace('setColoringLeft: (n) => setColorLeft(n)', '').match(/\bsetColorLeft\((?!\(n\))/g) || []).length === 1 && /const from = \(record\.preview \? 0 : turns\.seconds\) \|\| playSecondsFor\(topGrade\(visibleCourses\)\);/.test(layoutOpenOf(c)) && /setColorLeft\(from\);/.test(layoutOpenOf(c)),
+    const clockReads = (src) => { const c = uncommented(src);
+      return { first: /const \[colorLeft, setColorLeft\] = useState\(PLAY_UNLOCK_SECONDS\);/.test(c), noCopy: !/\bCOLOR_BREAK_SECONDS\b/.test(c),
+        opens: (c.replace('setColoringLeft: (n) => setColorLeft(n)', '').match(/\bsetColorLeft\((?!next\))/g) || []).length === 1 && /const from = \(record\.preview \? 0 : clock\.seconds\) \|\| PLAY_UNLOCK_SECONDS;/.test(layoutOpenOf(c)) && /setColorLeft\(from\);/.test(layoutOpenOf(c)),
+        // The clock is the log's, worked out in one place, and it stands still while the page is out of sight.
+        fromLog: (c.match(/\bplayClock\(/g) || []).length === 1 && /const clock = useMemo\(\(\) => playClock\(record \? record\.events : \[\]\), \[record\]\);/.test(c), hidden: /if \(playPaused\.current \|\| \(typeof document !== 'undefined' && document\.hidden\)\) return;/.test(c),
+        // The tick ends a visit and saves from its own code, never inside a state's updater, which React may run twice.
+        tick: /const next = colorLeftNow\.current - 1;/.test(c) && /colorLeftNow\.current = next; setColorLeft\(next\);/.test(c) && !/setColorLeft\(\(/.test(c),
         // Every visit ends through endVisit alone, which logs the seconds it played; the five-second save keeps them for a page closed now.
-        ends: (c.match(/makeVisitEvent\(\{ \.\.\.visit, seconds: visit\.from - left, begun: gameBegun\.current \}/g) || []).length === 1 && /if \(next <= 0\) \{ endVisitNow\.current\(0\); return n; \}/.test(c) && /endVisit\(colorLeft\)/.test(c) && !/makePlayedEvent\(|makeColoredEvent\(/.test(c)
+        ends: (c.match(/makeVisitEvent\(\{ \.\.\.visit, seconds: visit\.from - left, begun: gameBegun\.current \}/g) || []).length === 1 && /if \(next <= 0\) \{ endVisitNow\.current\(0\); return; \}/.test(c) && /endVisit\(colorLeft\)/.test(c) && !/makePlayedEvent\(|makeColoredEvent\(/.test(c)
           && /openVisit: \{ \.\.\.visit, seconds: from - next, begun: gameBegun\.current \}/.test(c),
-        // A walk-through has every game and page open, with no turns.
-        free: (c.match(/const waiting = !\(record\.preview \|\| turns\.open\);/g) || []).length === 2,
-        totals: totals.length === 2 && totals.every((t) => /^playSecondsFor\(/.test(t) && !/\b\d{2,}\b/.test(t)),
+        // A walk-through has every game and page open, with no clock, and hears nothing of one.
+        free: (c.match(/const waiting = !\(record\.preview \|\| clock\.open\);/g) || []).length === 2 && /!record \|\| record\.preview\) return null;\s*const e = screen === 'quick-result'/.test(c),
+        // One bar, by one scale: both pads and the strip over the tiles draw PlayBar, whose whole is the ten minutes the clock can hold.
+        bar: (c.match(/<PlayBar seconds=\{/g) || []).length === 3 && /\(seconds \/ PLAY_HELD_SECONDS\) \* 100/.test(c) && (c.match(/data-play-left=/g) || []).length === 1,
         // Since Mikey's word at 10:58 AM in pass NY, a page whose time runs out keeps its colors through its rest; a game keeps none.
         // Since round one's code read of pass NY every writer of a picture's art (since pass RB two, the end of a visit and the five-second
         // save) stores keptArt(coloring, colorArt.current), and no art is written raw anywhere in the screens.
@@ -20599,14 +20622,17 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     const constantBack = (src) => src.replace("// A picture's colors and a game's best live on the device", "const COLOR_BREAK_SECONDS = 300;\n// A picture's colors and a game's best live on the device");
     const UI_PLANTS = [
       ['the constant put back where it stood, read by nothing', constantBack(ui), 'noCopy'],
-      ['the old first value, the constant of 300', constantBack(ui).replace('useState(() => playSecondsFor(GRADES[0]))', 'useState(COLOR_BREAK_SECONDS)'), 'first,noCopy'],
-      ['a number as the first value', ui.replace('useState(() => playSecondsFor(GRADES[0]))', 'useState(180)'), 'first'],
-      ['a start that hands every visit a whole turn', ui.replace('(record.preview ? 0 : turns.seconds) || playSecondsFor(', 'playSecondsFor('), 'opens'],
+      ['the old first value, the constant of 300', constantBack(ui).replace('setColorLeft] = useState(PLAY_UNLOCK_SECONDS)', 'setColorLeft] = useState(COLOR_BREAK_SECONDS)'), 'first,noCopy'],
+      ['a number as the first value', ui.replace('setColorLeft] = useState(PLAY_UNLOCK_SECONDS)', 'setColorLeft] = useState(300)'), 'first'],
+      ['a start that hands every visit five minutes', ui.replace('(record.preview ? 0 : clock.seconds) || PLAY_UNLOCK_SECONDS', 'PLAY_UNLOCK_SECONDS'), 'opens'],
+      ['the tick back inside an updater', ui.replace('colorLeftNow.current = next; setColorLeft(next);', 'setColorLeft((n) => n - 1);'), 'opens,tick'],
+      ['a clock that runs on out of sight', ui.replace(" || (typeof document !== 'undefined' && document.hidden)", ''), 'hidden'],
+      ['a second reading of the clock, by another rule', ui.replace('  const clock = useMemo(', '  const other = playClock([]);\n  const clock = useMemo('), 'fromLog'],
       ['a second start put below the first', ui.replace('    setColorLeft(from);\n', '    setColorLeft(from); setColorLeft(180);\n'), 'opens'],
       ['a visit logged without its seconds', ui.replace('seconds: visit.from - left, begun: gameBegun.current }, new Date()', 'begun: gameBegun.current }, new Date()'), 'ends'],
       ['the five-second save forgetting the visit', ui.replace('openVisit: { ...visit, seconds: from - next, begun: gameBegun.current }, ', ''), 'ends'],
-      ['a walk-through that waits for turns', ui.replace('const waiting = !(record.preview || turns.open);', 'const waiting = !turns.open;'), 'free'],
-      ['a total typed in on the coloring pad', ui.replace(/(<ColoringPad [^\n]*?secondsLeft=\{colorLeft\} total=\{)[^}]*\}/, '$1180}'), 'totals'],
+      ['a walk-through that waits for the clock', ui.replace('const waiting = !(record.preview || clock.open);', 'const waiting = !clock.open;'), 'free'],
+      ['a bar by a scale of its own', ui.replace('(seconds / PLAY_HELD_SECONDS) * 100', '(seconds / 300) * 100'), 'bar'],
       ['the end of a visit leaving a page blank', ui.replace('art: keptArt(coloring, colorArt.current) } };\n    setColorState', 'art: null } };\n    setColorState'), 'writers'],
       ["the end of a visit keeping a game's stale colors", ui.replace('art: keptArt(coloring, colorArt.current) } };\n    setColorState', 'art: colorArt.current } };\n    setColorState'), 'writers'],
       ["the five-second save as pass NY's round one had it", ui.replace('art: keptArt(coloring, colorArt.current) } }; setColorState', 'art: colorArt.current } }; setColorState'), 'writers'],
@@ -20616,7 +20642,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
     ];
     const liveUi = tripped(ui);
     const wrongUi = UI_PLANTS.filter(([, src, want]) => src === ui || tripped(src) !== want).map(([what, src]) => `${what}: ${src === ui ? 'the plant changed nothing' : tripped(src) || 'nothing tripped'}`);
-    ok(`the screens keep no copy of the play time: the clock's first value is playSecondsFor's, no COLOR_BREAK_SECONDS stands in the code, the clock opens at what the student's turn has left, its one start, both pads' bars take their total from playSecondsFor, and every visit ends through endVisit, which logs the seconds it played; a page whose time runs out keeps its colors, a game none, both writers of a picture's art storing keptArt's, none raw; and the pad takes each point to one decimal, keeps a stroke's point only past the step and keeps a point held back as its end (src/ui.jsx read with its comments set aside; pass NY, and round one's code read, M1 and M2; ${UI_PLANTS.length} plants each tripping exactly its read, pass RB)`,
+    ok(`the screens keep no copy of the play time: the clock's first value is the logic's five minutes, no COLOR_BREAK_SECONDS stands in the code, the clock opens at what the student's play clock holds, its one start, worked out from the log in one place and still while the page is out of sight, one bar by one scale is drawn in both pads and over the tiles, and every visit ends through endVisit, which logs the seconds it played; a page whose time runs out keeps its colors, a game none, both writers of a picture's art storing keptArt's, none raw; and the pad takes each point to one decimal, keeps a stroke's point only past the step and keeps a point held back as its end (src/ui.jsx read with its comments set aside; pass NY, and round one's code read, M1 and M2; ${UI_PLANTS.length} plants each tripping exactly its read, pass RB)`,
       liveUi === '' && wrongUi.length === 0, JSON.stringify({ liveUi, wrongUi }));
     // A page's colors kept small enough to store (round one's code read of pass NY, its M2), by cases of the test's own run through one
     // judge, artFaults, for the logic and for every plant. artPoint takes a point to one decimal of the picture's 100 units; artStepKept

@@ -147,9 +147,9 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
 // A page keeps its colors when its time runs out, read in the real page beside the rules test's read of the screens' writers (pass NY, round
 // one's code read, its S6 and M1; after the report above, so its breaks change no count there): S-55's star, a page brushed with a
 // crayon, is opened and its clock set to three seconds; a line is brushed on and the time runs out. Since pass RB the visit's seconds are in
-// the log and use a turn of play, so with the student's turns played out Let's Color shows its pages in gray under the words that say how to
-// get one, spoken, with one tap to the next lesson; one more round, not passed, brings the pages back, and the star opened from its own tile
-// shows the line, every point the device stored to one decimal at most. Then a game played past a
+// the log and come off the one play clock, so with the clock empty Let's Color shows its pages in gray under the words that say how to get
+// more, spoken, with one tap to the next lesson; the rounds that fill it, none passed, bring the pages back, and the star opened from its own
+// tile shows the line, every point the device stored to one decimal at most. Then a game played past a
 // five-second save and left early stores no colors, though the star is the last page colored (colorArt still holds its line).
 { const keyOf = () => page.evaluate(() => Object.keys(localStorage).find((k) => k.startsWith('fake:edusphere_v1_coloring:') && /"ball"/.test(localStorage.getItem(k) || '')) || null);
   const signIn = async () => { await page.evaluate(() => window.__eduTest.goHome()); await screenIs('educator-pick'); await page.waitForTimeout(400); await tapIf('Got it');
@@ -160,12 +160,13 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
   const stored = () => page.evaluate((k) => JSON.parse(localStorage.getItem(k) || '{}'), KEY);
   const lineShown = () => page.evaluate(() => [...document.querySelectorAll('.edu-pad svg[role=img] polyline')].some((l) => l.getAttribute('stroke') === '#D62828' && l.getAttribute('points').split(' ').length >= 2));
   const t0 = Date.now();
-  // A turn's worth of time for each step below, whatever the visits above left: the turns are played out, then one round is given.
-  const at = () => new Date().toISOString(); const turnsNow = () => page.evaluate(() => window.__eduTest.turns);
+  // Five minutes for each step below, whatever the visits above left: the clock is emptied, then filled by as many rounds as fill it.
+  const at = () => new Date().toISOString(); const clockNow = () => page.evaluate(() => window.__eduTest.clock);
   const log = (list) => page.evaluate((l) => window.__eduTest.logEvents(l), list).then(() => page.waitForTimeout(600));   // a long record takes a moment to draw
-  const playOut = async () => { for (let i = 0; i < 6 && (await turnsNow()).open; i++) await log([{ type: 'colored', at: at(), picture: 'ball', seconds: 180, startedAt: at() }]); };
+  const playOut = async () => { if ((await clockNow()).kept > 0) await log([{ type: 'colored', at: at(), picture: 'ball', seconds: 600, startedAt: at() }]); };
   const oneRound = () => log([{ type: 'attempt_completed', at: at(), startedAt: at(), moduleId: 'count-to-5', seed: 1, core: [0, 1, 2, 3, 4].map((k) => ({ genId: 'g', correct: k === 0, timeMs: 6000 })), review: null, review2: null, coreCorrect: 1, coreTotal: 5, dose: 1 }]);
-  await playOut(); await oneRound(); const oneTurn = await turnsNow();
+  const fill = async () => { const n = (await clockNow()).unlocks; for (let i = 0; i < 3 && (await clockNow()).unlocks === n; i++) await oneRound(); };
+  await playOut(); await fill(); const filled = await clockNow();
   await page.evaluate(() => window.__eduTest.openColoring('star')); await screenIs('coloring');
   await page.waitForFunction(() => { const s = document.querySelector('.edu-pad svg[role=img]'); return !!s && s.getAttribute('aria-label') === 'A star to color'; });
   await page.evaluate(() => window.__eduTest.setColoringLeft(3));
@@ -192,19 +193,26 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
   // the finger's last place, under half a unit from the 13th.
   const linePts = ptsOf(afterTimeUp); const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const stepped = linePts.length === 14 && linePts.slice(1, 13).every((p, i) => gap(p, linePts[i]) >= 0.5) && gap(linePts[13], linePts[12]) > 0 && gap(linePts[13], linePts[12]) < 0.5;
-  const afterTurn = await turnsNow();
+  const emptied = await clockNow();
   await page.evaluate(() => { window.__said = []; const was = window.speechSynthesis.speak.bind(window.speechSynthesis); window.speechSynthesis.speak = (u) => { window.__said.push(u.text); return was(u); }; });
   const colorFold = page.getByRole('button', { name: "Let's Color", exact: true });
   if ((await colorFold.getAttribute('aria-expanded')) !== 'true') await colorFold.click();
   await page.waitForTimeout(700);
   const wait = await page.evaluate(() => { const w = document.querySelector('[data-play-wait]'); const tiles = [...document.querySelectorAll('[data-fold-body="color"] button')]; const go = document.querySelector('button[data-play-wait-next]');
-    return w && { words: w.querySelector('p').textContent, open: tiles.filter((b) => !b.disabled).length, gray: document.querySelectorAll('[data-turn-wash]').length, go: go && go.getAttribute('aria-label'), size: go && Math.round(go.getBoundingClientRect().width), said: window.__said.join(' ') }; });
-  ok('with no turn of play left Let\'s Color shows its pages in gray under how to get one, says it aloud, and has one big tap to the next lesson (pass RB)', oneTurn.turns === 1 && afterTurn.turns === 0 && afterTurn.left === 0 && !!wait && wait.words === 'Finish a round, and you can color again.' && wait.open === 0 && wait.gray >= 1 && /^Go to your next lesson, /.test(wait.go || '') && wait.size >= 60 && wait.said.includes('Finish a round'), { oneTurn, afterTurn, wait });
+    return w && { words: w.querySelector('p').textContent, open: tiles.filter((b) => !b.disabled).length, gray: document.querySelectorAll('[data-play-wash]').length, go: go && go.getAttribute('aria-label'), size: go && Math.round(go.getBoundingClientRect().width), said: window.__said.join(' ') }; });
+  ok('with the play clock empty Let\'s Color shows its pages in gray under how to get more, says it aloud, and has one big tap to the next lesson (pass RB)', filled.kept === 300 && filled.open && emptied.kept === 0 && !emptied.open && !!wait && /^Finish (one round|two rounds), and you can play or color again\.$/.test(wait.words) && wait.open === 0 && wait.gray >= 1 && /^Go to your next lesson, /.test(wait.go || '') && wait.size >= 60 && wait.said.includes('and you can play or color again.'), { filled, emptied, wait });
   if (await page.locator('button[data-play-wait-next]').count()) { await page.locator('button[data-play-wait-next]').click(); await screenIs('lesson'); await page.evaluate(() => window.__eduTest.goHome()); await screenIs('educator-pick'); await signIn(); }
-  await oneRound();
+  await fill();
   if ((await colorFold.getAttribute('aria-expanded')) !== 'true') { await colorFold.click(); await page.waitForTimeout(300); }
   const tile = page.getByRole('button', { name: 'Color the star', exact: true });
-  await tile.waitFor({ timeout: 5000 });   // one more round, though it was not passed, and the pages open again
+  await tile.waitFor({ timeout: 5000 });   // the rounds that fill the clock, though none was passed, and the pages open again
+  // The strip over the tiles says the time the clock holds, with the same bar a game draws, half its ten minutes, and Let's Play says the same.
+  const strip = () => page.evaluate(() => { const st = document.querySelector('[data-play-time]'); const b = st && st.querySelector('[data-play-left]'); return st && { words: st.querySelector('p').textContent.replace(/\u00a0/g, ' '), bar: Math.round(100 * b.getBoundingClientRect().width / b.parentElement.getBoundingClientRect().width) }; });
+  const overPages = await strip(); await page.getByRole('button', { name: "Let's Play", exact: true }).click(); await page.waitForTimeout(400); const overGames = await strip();
+  const newOnes = await page.evaluate(() => [...document.querySelectorAll('[data-fold-body="play"] button:not([disabled])')].map((b) => ({ name: b.getAttribute('aria-label'), badge: !!b.querySelector('[data-game-new]') })));
+  ok("Let's Color and Let's Play show the one clock's time, five minutes, half the bar, and the open games not yet played say New and stand first (pass RB)", !!overPages && overPages.words === 'You have 5 minutes to play or color.' && overPages.bar === 50 && JSON.stringify(overPages) === JSON.stringify(overGames)
+    && newOnes.length > 2 && newOnes.some((b) => b.badge) && newOnes.every((b) => b.badge === /, new$/.test(b.name)) && newOnes.map((b) => b.badge).join().replace(/(true,?)*(false,?)*/, '') === '', { overPages, overGames, newOnes: newOnes.slice(0, 6) });
+  await colorFold.click(); await page.waitForTimeout(400);
   await tile.click({ force: true }); await screenIs('coloring');
   await page.waitForFunction(() => { const s = document.querySelector('.edu-pad svg[role=img]'); return !!s && s.getAttribute('aria-label') === 'A star to color'; });
   const back = await lineShown();
@@ -214,22 +222,22 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
   const gameSaved = (await stored())['play:dots-house'] || {};
   await page.getByRole('button', { name: 'Close game' }).first().click({ force: true }); await screenIs('overview'); await page.waitForTimeout(300);
   const gameLeft = (await stored())['play:dots-house'] || {};
-  ok('a page keeps its colors when its time runs out, in the real page: a line brushed on the star is stored at its time-up, every point to one decimal, a slowing finger\'s tiny moves kept only as the line\'s end, and after one more round the star opened from its tile shows it (round one\'s code read of pass NY, S6 and M2)', !!KEY && brushed && keptAtTimeUp && oneDecimal && stepped && back, { KEY, brushed, keptAtTimeUp, oneDecimal, stepped, count: linePts.length, back, points: ptsOf(afterTimeUp).slice(-3) });
+  ok('a page keeps its colors when its time runs out, in the real page: a line brushed on the star is stored at its time-up, every point to one decimal, a slowing finger\'s tiny moves kept only as the line\'s end, and once rounds fill the clock again the star opened from its tile shows it (round one\'s code read of pass NY, S6 and M2)', !!KEY && brushed && keptAtTimeUp && oneDecimal && stepped && back, { KEY, brushed, keptAtTimeUp, oneDecimal, stepped, count: linePts.length, back, points: ptsOf(afterTimeUp).slice(-3) });
   ok('a game stores no colors at its five-second save or when left early, though the star was the last page colored (round one\'s code read of pass NY, M1)', !!KEY && 'art' in gameSaved && gameSaved.art === null && 'art' in gameLeft && gameLeft.art === null, { gameSaved, gameLeft });
-  // The clock bar opens at its own time (round one's screen read of pass NY, its S6): the ball, opened with 60 seconds left of a turn, is
-  // closed and that turn played out, and the star opens on a new, whole turn (pass RB); then the same before a game. Every frame of each one's first 2.2
+  // The clock bar opens at its own time (round one's screen read of pass NY, its S6): the ball, opened with 180 seconds held, is
+  // closed, and the star opens on a full clock, ten minutes (pass RB); then the same before a game. Every frame of each one's first 2.2
   // seconds, read as it is drawn, shows its own time, within two points, and the bar still slides from one second to the next (four
   // widths or more, not a jump). The bar had shown the ball's time (about a third) for its first frames when the clock's opening value
   // was set after the first paint, and slid from it over the first second when the bar slid from its first frame, though the value was
   // set before it (each read in a page built that way: 32.8 percent at the first frames).
   const barRead = async (pic) => {
-    await playOut(); await oneRound(); await log([{ type: 'colored', at: at(), picture: 'ball', seconds: 120, startedAt: at() }]);
+    await playOut(); await fill(); await log([{ type: 'colored', at: at(), picture: 'ball', seconds: 120, startedAt: at() }]);
     await page.evaluate(() => window.__eduTest.openColoring('ball')); await screenIs('coloring'); await page.waitForTimeout(1500);
-    const ballBar = await page.evaluate(() => { const o = document.querySelector('.edu-pad-bar > div'); const i = o && o.firstElementChild; return i ? Math.round((i.getBoundingClientRect().width / o.getBoundingClientRect().width) * 1000) / 10 : null; });
-    await page.getByRole('button', { name: 'Close coloring' }).first().click({ force: true }); await screenIs('overview'); await page.waitForTimeout(600); await playOut(); await oneRound();
+    const ballBar = await page.evaluate(() => { const i = document.querySelector('[data-play-left]'); const o = i && i.parentElement; return i ? Math.round((i.getBoundingClientRect().width / o.getBoundingClientRect().width) * 1000) / 10 : null; });
+    await page.getByRole('button', { name: 'Close coloring' }).first().click({ force: true }); await screenIs('overview'); await page.waitForTimeout(600); await fill(); await fill();
     const frames = await page.evaluate((p) => new Promise((done) => { const out = []; const t0 = performance.now();
-      const read = () => { const g = document.querySelector('[data-play-left]'); const o = g ? g.parentElement : document.querySelector('.edu-pad-bar > div'); const i = g || (o && o.firstElementChild);
-        if (i) out.push([Math.round(performance.now() - t0), Math.round((i.getBoundingClientRect().width / o.getBoundingClientRect().width) * 1000) / 10]);
+      const read = () => { const i = document.querySelector(p.startsWith('play:') ? '[data-game-pad] [data-play-left]' : '.edu-pad-bar [data-play-left]'); const o = i && i.parentElement;
+        if (i) out.push([Math.round(performance.now() - t0), Math.round((i.getBoundingClientRect().width / o.getBoundingClientRect().width) * 10000) / 100]);
         if (performance.now() - t0 < 2200) requestAnimationFrame(read); else done(out); };
       window.__eduTest.openColoring(p); requestAnimationFrame(read); }), pic);
     await page.getByRole('button', { name: pic.startsWith('play:') ? 'Close game' : 'Close coloring' }).first().click({ force: true }); await screenIs('overview'); await page.waitForTimeout(300);
@@ -237,6 +245,20 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
   };
   const bars = [await barRead('star'), await barRead('play:dots-house')];
   ok('a picture\'s and a game\'s clock bar shows its own time from its first frame, never the last one\'s (round one\'s screen read of pass NY, its S6: the ball left at a third, then the star and a game at their full time, every frame of their first 2.2 seconds at 98 percent or more, and the bar sliding between seconds)', bars.every((b) => b.ballBar !== null && b.ballBar < 50 && b.frames >= 40 && b.low >= 98 && b.widths >= 4), bars);
+  // A real round that fills the clock says so on its result, aloud and in print, with one quiet way to the games, smaller than the way on and
+  // under it; that way opens Let's Play at the top of the page. One that does not fill it says how near it is, in no more than a line.
+  { const toGo = async () => { await playOut(); await fill(); await playOut(); }; await toGo();
+    const news = () => page.evaluate(() => { const n = document.querySelector('[data-play-news]'); const way = document.querySelector('[data-play-shelf-way] button'); const go = document.querySelector('button[aria-label="Keep going"], button[aria-label="Go again"], [data-story-reward-button]'); const r = (e) => { const b = e && e.getBoundingClientRect(); return b && { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height) }; };
+      return { kind: n && n.getAttribute('data-play-news'), words: n && n.textContent.replace(/\u00a0/g, ' '), way: r(way), go: r(go), said: (window.__said || []).join(' ') }; });
+    await page.evaluate(() => { window.__said = []; });
+    const need = L.roundsToPlayFor(L.getCourse(FINISH).grade); const mods = L.getCourse(FINISH).modules.map((m) => m.id); const seen = [];
+    for (let i = 0; i < need; i++) { await passRound(mods[0]); seen.push(await news()); if (i < need - 1) { await page.evaluate(() => { window.__said = []; }); await page.getByRole('button', { name: 'Back', exact: true }).first().click(); await screenIs('overview'); await page.waitForTimeout(400); } }
+    const last = seen[need - 1]; const near = need > 1 ? seen[need - 2] : null;
+    ok("a round that fills the play clock says You've unlocked 5 minutes of play time! in print and aloud, with one quiet way to the games under the larger way on, and the round before it says only that one more will do it (pass RB)", last.kind === 'unlocked' && last.words === "You've unlocked 5 minutes of play time!" && last.said.includes(last.words) && !!last.way && !!last.go && last.way.top >= last.go.bottom && last.way.h < last.go.h
+      && (!near || (near.kind === 'soon' && near.words === 'One more round unlocks play time.' && !near.way)), seen);
+    await page.locator('[data-play-shelf-way] button').click(); await screenIs('overview'); await settle(); await page.waitForTimeout(300);
+    const landed = await page.evaluate(() => { const t = document.querySelector('[data-play-shelf]'); return { top: t && Math.round(t.getBoundingClientRect().top), open: document.querySelector('button[aria-label="Let\'s Play"]').getAttribute('aria-expanded'), games: [...document.querySelectorAll('[data-fold-body="play"] button:not([disabled])')].length, screen: window.__eduTest.screen }; });
+    ok("that way opens Let's Play with its games to choose from, at the top of the page, and starts none of them (pass RB)", landed.open === 'true' && landed.games > 1 && landed.top !== null && landed.top >= 0 && landed.top < 200 && landed.screen === 'overview', landed); }
   console.log(`  (the star's kept colors and the game's none, read in ${Math.round((Date.now() - t0) / 1000)} seconds)`); }
 // Pass MC: an Elementary student on day one sees Pong open, her own courses' games locked, and the line that says how they open,
 // in its strip and readable (the screen check measured the line at 2.74 to 1 when it sat on the moving wash).

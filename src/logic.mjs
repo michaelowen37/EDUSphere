@@ -39,6 +39,9 @@ export const CONFIG = {
   MASTERY_MIN_CORRECT: 4,          // how many of those must be right to count as mastered
   REVIEW_QUESTIONS_PER_ATTEMPT: 2, // memory-check questions from lessons passed (they measure retention and never affect the gate)
   CHOICES_PER_QUESTION: 4,         // options shown for multiple-choice questions
+  // How many finished rounds unlock five minutes of play (pass RB, Q174, open): prek for a round in a pre-K 3 or pre-K 4 course, later for
+  // one from kindergarten up. This line is the whole choice: 2 and 2 is every two rounds, 1 and 1 every round, 1 and 2 one in pre-K.
+  ROUNDS_TO_PLAY: { prek: 2, later: 2 },
 };
 
 // ---------------------------------------------------------------------
@@ -2890,7 +2893,7 @@ export const COLORING_PICTURES = DRAWINGS.flatMap((pic, i) => (LETTER_PICTURES[i
 export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod = MODULES.find((x) => x.id === pic.slice(7)); return mod ? mod.title : 'Picture'; } return pic === 'my-name' ? 'My name' : pic.startsWith('letter-') ? `Letter ${pic.slice(-1).toUpperCase()}` : pic.replace(/-/g, ' '); }
 
 // Let's Play: small games that need no words, one to start with, one more after each lesson a young game
-// plays, and one or more for every course mastered from grade 3 up. A game and a coloring page share one clock, the student's turn of play (playTurns and playSecondsFor). The list is
+// plays, and one or more for every course mastered from grade 3 up. Every game and coloring page shares one play clock (playClock). The list is
 // in the order they unlock; a game with a minGrade waits for a student whose courses reach it.
 // after (pass QZ, engineer GA) names the lesson a young game plays, by its id, or every lesson it draws on when there are several:
 // the ones that say its rule and show its pictures. All of them are in the course that owns the game. Since pass RA (Mikey's answer
@@ -6279,12 +6282,6 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Art', 'Music', 'Pretending', 'My body', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Pass PP: Art, Music and Pretending (Domain VIII) and My body (Domain IX's moving, small hands and healthy choices) after My world. Pass OO: Finding out (VI.A's tools, inquiry and simple investigations) after Moving; Living things (VI.C's babies that grow up, lives in order, and what plants and animals need) after it; Our Earth (VI.D.1's rocks, soil, sand and water, and VI.D.4's caring for the environment) after Living things; Building (VI.E's materials, tools, problems and solutions) after Our Earth; My world (Domain VII's people, needs, stores, places, maps, flags and votes) after Building   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
-// How long one turn of play is, by age, the one place its numbers live: 3 minutes from pre-K 3 to grade 2, 2.5 for grades 3 to 5, 2 for
-// grades 6 to 8 and 1.5 from grade 9 up, read from the student's highest grade. The youngest fill more of their day with play. The times
-// are pass NY's (Mikey, under his answer to Q129: "I can complete a page quickly and the timer stays on for quite a long time afterwards
-// so I think they should all be shortened to whatever you recommend"). The screens' clock and its bar read this, and the rules test holds
-// every band. How often a child may play is playTurns, below: until pass RB each game and page rested 15 to 60 minutes instead.
-export function playSecondsFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 180 : at <= GRADES.indexOf('5') ? 150 : at <= GRADES.indexOf('8') ? 120 : 90; }
 // A page's colors, kept small enough to store (pass NY, round one's code read, its M1 and M2). Since Mikey's answer to Q131 ("Yes, the
 // color pages can keep the colors from the child's previous coloring time even after timer resets.") a page keeps its strokes for good,
 // until Start over, in one stored value per student that the screens write again every five seconds, on the standalone page in
@@ -99085,7 +99082,7 @@ export const WONDER = [
       { voice: 'A scientist', says: 'My dad and I ran a test at the playground when I was small. I never believed him when he said we had been there for an hour, because it felt like ten minutes to me. So each time, before we left, I guessed how long we had played, and then we checked his watch. My guess was too short every single time. Fun makes time feel short, at least for me. Now when a good time ends too soon, I take it as a sign that it was a very good time.' },
       { voice: 'An artist', says: 'When I was little, I never wanted to leave the park, so my mom told me something I still think about. She said a day at the park is like a storybook, and leaving is its last page. A story with no ending would just stop in the middle, and nobody would know how it turned out. So on the way to the car, she asked me how our story ended, and I told her, the last swing, the last slide and the gate. At home, I drew that last page. A good ending is part of what makes a story good.' },
       { voice: 'A grandparent of faith', says: 'Saturdays were park days for my grandmother and me, and I never wanted to leave. She did not argue with me. She just held out her hand, and we walked home slowly while she told me stories the whole way. Now that I am old, I can hardly remember the swings, but I can still feel her hand around mine. The leaving turned out to be the part I kept.' },
-      { voice: 'A skeptic', says: 'I asked for one more turn at the playground every time, and I usually got it. After a while, I noticed something. The extra turn left me just as mad about leaving as before. The mad feeling did not go away. It just waited for me at the end of the next turn. So I tried something different. I picked my own last turn and told my dad which one it was. I think I was mad about being told, not about the slide, so choosing my last turn myself made the leaving mine too.' },
+      { voice: 'A skeptic', says: 'I asked for one more turn at the playground every time, and I usually got it. After a while, I noticed something. The extrplay time left me just as mad about leaving as before. The mad feeling did not go away. It just waited for me at the end of the next turn. So I tried something different. I picked my own last turn and told my dad which one it was. I think I was mad about being told, not about the slide, so choosing my last turn myself made the leaving mine too.' },
     ],
     closing: 'What do you like to do last at the playground?',
   },
@@ -111609,14 +111606,14 @@ export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
 // records the visit, never a verdict), and every count of breaks leaves it out (isGameBreak: the report's line, the weekly note,
 // the changes since a report was seen). A visit logged before pass MQ has no begun and counts, as it always did; a game the child
 // opened still stays open on the list (unlockedGameIds reads every visit).
-// Since pass RB a visit says how long it played, in seconds of its own clock (never the time of day), and when it started, so the turns
-// can be worked out from the log (playTurns).
+// Since pass RB a visit says how long it played, in seconds of its own clock (never the time of day), and when it started, so the play
+// clock can be worked out from the log (playClock).
 const visitFacts = (visit) => (visit && Number.isFinite(visit.seconds) ? { seconds: Math.max(0, Math.round(visit.seconds)), startedAt: visit.startedAt } : {});
 export function makePlayedEvent(game, at, begun = true, visit = null) { return { type: 'played', at, game, begun: !!begun, ...visitFacts(visit) }; }
 // The event of one visit to a game or a page, from what the screen counted: { key, startedAt, seconds, begun }.
 export function makeVisitEvent(visit, at) { return visit.key.startsWith('play:') ? makePlayedEvent(visit.key.slice(5), at, visit.begun, visit) : makeColoredEvent(visit.key, at, visit); }
 // A visit the page never got to log, since the tab was closed or the student was signed out in the middle of it: the device keeps its
-// count as it goes, and it joins the log when the student is next here, once, so closing the page never hands a turn back. Null when
+// count as it goes, and it joins the log when the student is next here, once, so closing the page never hands play time back. Null when
 // there is nothing to log.
 export function visitLeftOpen(state, events) {
   const v = state && state.openVisit;
@@ -111626,52 +111623,82 @@ export function visitLeftOpen(state, events) {
 }
 export const isGameBreak = (e) => !!e && e.type === 'played' && e.begun !== false;
 export function gameBreaks(events) { return activeEvents(events).filter(isGameBreak).length; }
-// Game turns (pass RB, the option Q173's card recommends: "Yes, earn turns by learning"). In plain terms: finishing a round gives a child
-// one turn to play, at any open game or coloring page, and a turn lasts the play time for the child's age (playSecondsFor). So play grows
-// with learning. Two unused turns can be saved up (TURNS_HELD). A first day, or a fresh start after a reset, opens with one
-// (TURNS_AT_START), so nobody meets a locked door. Nothing here is stored: playTurns reads the student's log from its start to its end
-// and works the turns out each time, in the order the log holds, with no clock anywhere, so a device with the wrong time gives the same
-// answer, and two devices' logs joined together give one.
-//   What gives a turn: a finished round, passed or not, so a child who struggles still plays; a Quick Review, a checkpoint and a quick
+// The play clock (pass RB, Mikey's answer to Q173: "I think I like a shared play clock.  They can receive a message like "you've unlocked 5
+// minutes of play time!"" and "5 minutes instead of 3 was on purpose since they are sharing games and coloring"). In plain terms: there is
+// one clock for every game and every coloring page. Finishing rounds adds five minutes to it (PLAY_UNLOCK_SECONDS, the same at every age),
+// it runs only while a child plays or colors, and what is left waits for the next time, at any game or page and on any day. It never holds
+// more than ten minutes (PLAY_HELD_SECONDS), so play is not saved up into an afternoon. A first day, or a fresh start after a reset, opens
+// with five, so nobody meets a locked door. Nothing here is stored: playClock reads the student's log from its start to its end and works
+// the clock out each time, in the order the log holds, by no time of day, so a device with the wrong time gives the same answer, and two
+// devices' logs joined together give one.
+//   How many rounds unlock it: CONFIG.ROUNDS_TO_PLAY, by the course the round is in, so the log alone says it (roundsToPlayFor).
+//   What counts as a round: a finished round, passed or not, so a child who struggles still plays; a Quick Review, a checkpoint and a quick
 //   check, which are rounds too; and a piece of writing handed in, once until an educator has marked it. A round left in the middle logs
-//   nothing, so it gives nothing.
+//   nothing, so it counts for nothing.
 //   A round tapped through (roundTappedThrough): three in five of its answers in under two seconds, too fast to have been read (the quick
-//   check's own rule), and the round not passed. It gives no turn, since a turn would then cost ten seconds of tapping. A quick round
-//   that is passed is knowing, not tapping, and counts. A read-aloud course has no such rule: there a question stays until it is
-//   right, so the round has already cost its time, and a three-year-old's quick finger means nothing.
-//   What a visit uses: its own seconds, which its event says. The first second of play opens a turn, and what the visit leaves of the turn
-//   waits for the next one, at any game or page, so a child who changes games or leaves loses nothing. No visit uses more than one turn.
-//   A visit logged before pass RB says no seconds and counts as a whole turn. A game closed before Begin uses nothing.
-export const TURNS_HELD = 2;
-export const TURNS_AT_START = 1;
+//   check's own rule), and the round not passed. It does not count, since play would then cost seconds of tapping. A quick round that is
+//   passed is knowing, not tapping, and counts. A read-aloud course has no such rule: there a question stays until it is right, so the
+//   round has already cost its time, and a three-year-old's quick finger means nothing.
+//   What a visit takes: its own seconds, which its event says. A visit logged before pass RB says none and takes nothing, since it ran on a
+//   clock of its own. A game closed before Begin takes nothing.
+//   Under twenty seconds (PLAY_LEAST_SECONDS) no game opens, since it would end as it began; those seconds are kept and join the next five
+//   minutes.
+export const PLAY_UNLOCK_SECONDS = 300;
+export const PLAY_HELD_SECONDS = 600;
+export const PLAY_LEAST_SECONDS = 20;
 export const RUSHED_ANSWER_MS = 2000;   // an answer faster than this was not read; the quick check reads it too
 export function roundTappedThrough(e) {
   const m = e && getModule(e.moduleId); const c = m && getCourse(m.courseId); const core = (e && e.core) || [];
   if (!c || c.readAloud || !core.length || e.coreCorrect >= passMark(e)) return false;
   return core.filter((r) => typeof r.timeMs === 'number' && r.timeMs < RUSHED_ANSWER_MS).length * 5 >= core.length * 3;
 }
-export function playTurns(events, topGrade) {
-  const full = playSecondsFor(topGrade); let turns = TURNS_AT_START; let left = 0; let tapped = false; const unmarked = new Set();
-  const earn = (counts) => { tapped = !counts; if (counts) turns = Math.min(TURNS_HELD, turns + 1); };
+export function roundsToPlayFor(grade, rule = CONFIG.ROUNDS_TO_PLAY) { return grade === 'PK3' || grade === 'PK4' ? rule.prek : rule.later; }
+// The grade of the course an event's lesson is in; a checkpoint's is read from its first answer, since it asks from many lessons.
+function eventGrade(e) { const m = getModule(e.moduleId || ((e.results || [])[0] || {}).moduleId); const c = m && getCourse(m.courseId); return c ? c.grade : null; }
+export function playClock(events, rule = CONFIG.ROUNDS_TO_PLAY) {
+  let kept = PLAY_UNLOCK_SECONDS; let rounds = 0; let unlocks = 0; let tapped = false; let grade = null; const unmarked = new Set();
+  const finish = (e, counts) => {
+    tapped = !counts; if (!counts) return;
+    grade = eventGrade(e) || grade; rounds += 1;
+    if (rounds >= roundsToPlayFor(grade, rule)) { rounds = 0; unlocks += 1; kept = Math.min(PLAY_HELD_SECONDS, kept + PLAY_UNLOCK_SECONDS); }
+  };
   for (const e of activeEvents(events || [])) {
-    if (e.type === 'attempt_completed') earn(!roundTappedThrough(e));
-    else if (e.type === 'quick_check') earn(!e.guessed);
-    else if (e.type === 'light_review_completed' || e.type === 'checkpoint_completed') earn(true);
-    else if (e.type === 'writing_submitted') { if (!unmarked.has(e.moduleId)) earn(true); unmarked.add(e.moduleId); }
+    if (e.type === 'attempt_completed') finish(e, !roundTappedThrough(e));
+    else if (e.type === 'quick_check') finish(e, !e.guessed);
+    else if (e.type === 'light_review_completed' || e.type === 'checkpoint_completed') finish(e, true);
+    else if (e.type === 'writing_submitted') { if (!unmarked.has(e.moduleId)) finish(e, true); unmarked.add(e.moduleId); }
     else if (e.type === 'writing_marked') unmarked.delete(e.moduleId);
-    else if (e.type === 'colored' || isGameBreak(e)) {
-      const used = Number.isFinite(e.seconds) ? Math.max(0, e.seconds) : full;
-      if (left > 0) left = Math.max(0, left - used);
-      else if (used > 0 && turns > 0) { turns -= 1; left = Math.max(0, full - used); }
-    }
+    else if ((e.type === 'colored' || e.type === 'played') && e.seconds > 0) kept = Math.max(0, kept - e.seconds);
   }
-  left = Math.min(left, full);
-  // open: a game or a page can be opened now. seconds: where its clock starts, the rest of a turn begun first. tapped: the last round
-  // was tapped through, so the words say to take time (playWaitWords).
-  return { turns, left, open: turns > 0 || left > 0, seconds: left > 0 ? left : turns > 0 ? full : 0, tapped };
+  // open: a game or a page can be opened now, and seconds is where its clock starts. kept: all that is held, the few seconds too short to
+  // play among it. rounds: finished since the last five minutes. unlocks: how many times the clock was filled. tapped: the last round was
+  // tapped through. grade: the last counted round's.
+  const open = kept >= PLAY_LEAST_SECONDS;
+  return { open, seconds: open ? kept : 0, kept, rounds, unlocks, tapped, grade };
 }
-// What a child reads or hears when the games and pages wait for the next turn: how to get it, and nothing else. what is 'play' or 'color'.
-export function playWaitWords({ tapped = false } = {}, what = 'play') { return `${tapped ? 'Take your time on a round' : 'Finish a round'}, and you can ${what} again.`; }
+// How many more rounds unlock play, for a next round in a course of this grade: never under one.
+export function roundsLeftToPlay(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) { return Math.max(1, roundsToPlayFor(grade || clock.grade, rule) - clock.rounds); }
+const inMinutes = (seconds) => { const n = Math.round(seconds / 60); return seconds < 60 ? 'less than a minute' : `${n * 60 === seconds ? '' : 'about '}${n} ${n === 1 ? 'minute' : 'minutes'}`; };
+// What a child is told as a round ends (e, the round's own event), or null for nothing. unlocked: the clock was filled. full: it was filled
+// up to its ten minutes, by less than five. soon: one more round unlocks it. fast: the round was tapped through, so it did not count. A
+// clock already at ten minutes says nothing, since nothing is added and nothing is missing.
+export function playNews(events, e, rule = CONFIG.ROUNDS_TO_PLAY) {
+  if (!e || !events) return null;
+  const at = events.findIndex((x) => x === e || (x.type === e.type && x.at === e.at && x.moduleId === e.moduleId)); if (at < 0) return null;
+  const before = playClock(events.slice(0, at), rule); const after = playClock(events.slice(0, at + 1), rule); const held = inMinutes(PLAY_HELD_SECONDS);
+  if (before.kept >= PLAY_HELD_SECONDS) return null;
+  if (after.unlocks > before.unlocks) return after.kept - before.kept >= PLAY_UNLOCK_SECONDS ? { kind: 'unlocked', line: `You've unlocked ${inMinutes(PLAY_UNLOCK_SECONDS)} of play time!` } : { kind: 'full', line: `Your play time is full. You have ${held}!` };
+  if (after.tapped) return { kind: 'fast', line: 'That was a fast round. Take your time on the next one, and it will count toward play time.' };
+  if (after.rounds > before.rounds && roundsLeftToPlay(after, null, rule) === 1) return { kind: 'soon', line: `One more round unlocks ${before.open ? 'more ' : ''}play time.` };
+  return null;
+}
+// What a child reads or hears over the games and pages. With time on the clock: how much. With none: how to get some, and nothing else.
+// what names what can be done there, 'play', 'color' or 'play or color'.
+export function playTimeWords(seconds, what = 'play') { return `You have ${inMinutes(seconds)} to ${what}.`; }
+export function playWaitWords(clock, what = 'play', grade = null, rule = CONFIG.ROUNDS_TO_PLAY) {
+  const n = roundsLeftToPlay(clock, grade, rule); const rounds = n === 1 ? 'one round' : `${NUMBER_NAMES[n] || n} rounds`;
+  return `${clock.tapped ? `Take your time on ${rounds}` : `Finish ${rounds}`}, and you can ${what} again.`;
+}
 // The next lesson from the courses page, for the one tap beside those words: the course of the student's last round goes on where it can,
 // else the first open lesson of the courses the screen shows (nextCourseToStart). Null when nothing is open today.
 export function nextLessonFromHome(courses, statuses, events, now) {
@@ -111680,16 +111707,8 @@ export function nextLessonFromHome(courses, statuses, events, now) {
   const next = (own && own.length && nextCourseToStart(null, own, statuses, events, now)) || nextCourseToStart(null, courses, statuses, events, now);
   return next ? next.module : null;
 }
-// The game a round has just opened, offered once on that round's result (pass RB): the first game on the child's list that was locked
-// before this round and is open after it, with its words. Null when the round opened none. The line says the game plays the lesson only
-// when it does (its after, in GAMES); a game a finished course opened is only called new.
-export function gameJustOpened(events, round, games) {
-  if (!round || round.type !== 'attempt_completed' || !events) return null;
-  const at = events.findIndex((e) => e === round || (e.type === round.type && e.at === round.at && e.moduleId === round.moduleId)); if (at < 0) return null;
-  const before = unlockedGameIds(events.slice(0, at), games); const after = unlockedGameIds(events.slice(0, at + 1), games);
-  const game = games.find((g) => after.has(g.id) && !before.has(g.id)); if (!game) return null;
-  return { game, line: gameLessons(game).includes(round.moduleId) ? 'A new game! It plays what you just learned.' : 'A new game!' };
-}
+// The games a child has played, past Begin: any other open one wears a small New on Let's Play and stands first (pass RB).
+export function gamesPlayed(events) { return new Set(activeEvents(events || []).filter(isGameBreak).map((e) => e.game)); }
 // Elective stories (pass MB, Mikey). Every module pairs with a short story and every course with a long one, and a story
 // stays open to read again once it unlocks. The first read of each story is the one the course asks for (story_read, logged
 // once); an elective read is a later read to the end (story_reread). Where the read starts decides the rest: a lesson sends a
@@ -113208,8 +113227,9 @@ export function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
   return open;
 }
 // The order the tiles stand in (pass RA, the game read): the open games first, then the locked ones, each part in the list's own order. A
-// game that has just opened then stands where the child sees it, where Fill the Ten opened under eighteen locks.
-export function openFirst(games, isOpen) { return [...games.filter(isOpen), ...games.filter((g) => !isOpen(g))]; }
+// game that has just opened then stands where the child sees it, where Fill the Ten opened under eighteen locks. Since pass RB the open
+// games not yet played stand before the ones played (isNew).
+export function openFirst(games, isOpen, isNew = () => false) { const open = games.filter(isOpen); return [...open.filter(isNew), ...open.filter((g) => !isNew(g)), ...games.filter((g) => !isOpen(g))]; }
 // The line a reader sees above Let's Play's tiles while one is locked (pass MC; worded by stage since pass MM, with Q45): it says
 // what opens the locked tiles. From grade 3 up a course's game waits for every star, which a reader's lessons call Mastered. A game of
 // the early years opens after its own lesson since pass RA (Mikey's answer to Q170), or, when it names none, when every module is passed

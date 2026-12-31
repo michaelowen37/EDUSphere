@@ -730,7 +730,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // paper (the Begin line, the shooter's, Catch's and Quick fire's end lines) take paperMuted, whose dark value reads 4.5 to 1 or
 // better on the dark theme's paper (Mikey: the line under Begin looked oddly colored).
 { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
-  const clock = ui.slice(ui.indexOf('const id = setInterval(() => setColorLeft((n) => {'), ui.indexOf('return () => clearInterval(id);', ui.indexOf('const id = setInterval(() => setColorLeft((n) => {')));
+  const clock = ui.slice(ui.indexOf('const id = setInterval(() => {\n      if (playPaused.current'), ui.indexOf('return () => clearInterval(id);', ui.indexOf('const id = setInterval(() => {\n      if (playPaused.current')));
   const score = ui.slice(ui.indexOf('onScore={(value, better, extra = null) => {'), ui.indexOf('}} name={displayName}', ui.indexOf('onScore={(value, better, extra = null) => {')));
   ok('the play clock and a game\'s score build the saved play state from the latest (colorStateNow), and the time-up keeps the best', clock.length > 100 && score.length > 100 && !/\.\.\.colorState[,\[]|colorState\[coloring\]/.test(clock + score) && /colorStateNow\.current/.test(clock) && /colorStateNow\.current/.test(score) && /\.\.\.\(latest\[coloring\] \|\| \{\}\), art: /.test(clock) && /const latest = colorStateNow\.current; visitNow\.current = null;[\s\S]{0,260}\[coloring\]: \{ \.\.\.\(latest\[coloring\] \|\| \{\}\), art: /.test(ui));
   const dark = (ui.match(/const paperMuted = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-F]{6})'/) || [])[1]; const paper = (ui.match(/mode: 'dark',[\s\S]*?paperBoard: '(#[0-9A-F]{6})'/) || [])[1];

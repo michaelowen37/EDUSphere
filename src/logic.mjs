@@ -16734,12 +16734,18 @@ function PREK_MODULES() { return [
         // ocean can look green or gray, as Red and blue says of the sea.
         { say: 'The ocean is often blue too.', show: { kind: 'pair', a: { kind: 'swatch', colour: 'blue' }, b: { kind: 'icon', name: 'ocean' } } },
         { say: 'A red circle and a red square are the same color, even though their shapes are different.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'red' }, b: { kind: 'item', shape: 'square', colour: 'red' } } },
+        // Pass RA (engineer RP3): what is the same about two things, the color and the shape together, and the odd color out are each asked
+        // here before the practice asks them.
+        { say: 'What is the same about these two? One is a circle and one is a triangle, so the shape is different. Both are yellow, so the color is the same.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'yellow' }, b: { kind: 'item', shape: 'triangle', colour: 'yellow' } } },
+        { say: 'Two circles are the same shape, even when one is red and one is blue.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'red' }, b: { kind: 'item', shape: 'circle', colour: 'blue' } } },
+        { say: 'Listen for the shape and the color. Which one is the square that is blue? Not the red square, and not the blue circle. It is this blue square.', show: { kind: 'row', items: [{ kind: 'item', shape: 'square', colour: 'red' }, { kind: 'item', shape: 'circle', colour: 'blue' }, { kind: 'item', shape: 'square', colour: 'blue' }] } },
+        { say: 'When you practice, find the two that are the same color, then tap the one that is different. Here, two are green and one is blue, so the blue one is different.', show: { kind: 'row', items: [{ kind: 'item', shape: 'circle', colour: 'green' }, { kind: 'item', shape: 'square', colour: 'green' }, { kind: 'item', shape: 'triangle', colour: 'blue' }] } },
         { say: 'Colors help us sort. All the red blocks can go together, and all the blue blocks can go together.', show: { kind: 'pair', stack: true, a: { kind: 'pattern', items: ['square', 'square'], colour: 'red' }, b: { kind: 'pattern', items: ['square', 'square'], colour: 'blue' } } },
         { say: 'Look at your clothes. Can you name a color you are wearing today?', show: { kind: 'icon', name: 'coat' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the things that are the same color and the one that is a different color, and sorts the red blocks from the blue ones, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), II.D.1 (understands (receptive) and uses (expressive) a growing variety of words to label, describe and make connections among objects, people, places, actions, and events), in part, its receptive half for the color words red, blue, yellow and green, while their expressive half is the child\'s own talk (EARMARKS E13), the receptive half of the order words first, then, second, middle and last is taught in First Sounds and Letters\' Which came first? and Second and last, its connections are taught in Words that go together and Same and opposite, its words for people and places and the actions and tools of each helper\'s job in Helpers all around, and its words for actions and events in Things we do, and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies the colors of things and compares them, the same color and a different one, and Head Start ELOF Goal P-SCI 1 (observes and describes observable phenomena (objects, materials, organisms, and events)), whose 48 to 60 month progression reads "Makes increasingly complex observations of objects, materials, organisms, and events. Provides greater detail in descriptions. Represents observable phenomena in more complex ways, such as pictures that include more detail.", in part, since the lesson observes the colors of things by sight, while the greater detail in descriptions, which is the child\'s own talk, and the more detailed pictures wait (EARMARKS E13).'],
-    generators: ['pc-tap-colour', 'pc-name-colour', 'pc-same-colour', 'pc-different-colour', 'pc-colour-of-thing'],
+    generators: ['pc-tap-colour', 'pc-name-colour', 'pc-same-colour', 'pc-different-colour', 'pc-colour-of-thing', 'p4-mc-both', 'p4-mc-odd', 'p4-mc-alike'],
   },
   {
     id: 'same-and-different',
@@ -16793,11 +16799,18 @@ function PREK_MODULES() { return [
         { say: 'To match, look at the parts. A car has wheels, and a boat has none.', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'boat' } } },
         { say: 'A car drives on the road, and a train runs on a track.', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'train' } } },
         { say: 'A boat goes on the water, and a rocket goes up into space.', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'rocket' } } },
+        // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
+        { say: 'A bus and a truck drive on the road too. A bus has seats for lots of people, and a truck carries big loads in the back.', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'icon', name: 'truck' } } },
+        { say: 'A boat and a ship look a little alike. This boat has sails. A ship is much bigger, and it can carry lots of people over the ocean.', show: { kind: 'pair', a: { kind: 'icon', name: 'boat' }, b: { kind: 'icon', name: 'ship' } } },
+        { say: 'A plane and a helicopter both fly in the sky. A plane has two wings, and a helicopter has blades that spin on top.', show: { kind: 'pair', a: { kind: 'icon', name: 'plane' }, b: { kind: 'icon', name: 'helicopter' } } },
+        { say: 'A sled slides on the snow. It has no wheels at all.', show: { kind: 'icon', name: 'sled' } },
+        { say: 'What is the same about these two? A car and a train are different, but both have wheels.', show: { kind: 'pair', a: { kind: 'icon', name: 'car' }, b: { kind: 'icon', name: 'train' } } },
+        { say: 'Which one can take you over the ocean, high in the sky? A plane can. Which one can take you down a snowy hill? A sled can.', show: { kind: 'pair', a: { kind: 'icon', name: 'plane' }, b: { kind: 'icon', name: 'sled' } } },
         { say: 'When you are out with a grown-up and see two cars, look at their color and their shape. Do they match?', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'car' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the vehicle that is the same and the one that is different, by its shape and its parts, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts vehicles by their parts and by where they go, while sorting them with increasing independence is the child\'s own, and using measurement tools is taught in part in Which is heavier?, a pan balance read in pictures.'],
-    generators: ['pm-same-vehicles', 'pm-different-vehicles', 'pm-vehicle-where', 'pm-tap-vehicle', 'pm-same-vehicles'],
+    generators: ['p4-mv-same', 'p4-mv-odd', 'pm-vehicle-where', 'pm-tap-vehicle', 'p4-mv-part', 'p4-mv-ride', 'p4-mv-alike'],
   },
   {
     id: 'match-the-things',
@@ -16824,11 +16837,21 @@ function PREK_MODULES() { return [
         // the practice draws (so P108 moved to step 5).
         { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two balls are the same, and the star is different.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'star' }] } },
         { say: 'A butterfly has wings, and this robot has arms and legs.', show: { kind: 'pair', a: { kind: 'art', name: 'butterfly' }, b: { kind: 'art', name: 'robot' } } },
+        // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
+        { say: 'A spoon and a fork are almost alike, and both help you eat. A spoon has a round end for soup, and a fork has points for poking food.', show: { kind: 'pair', a: { kind: 'icon', name: 'spoon' }, b: { kind: 'icon', name: 'fork' } } },
+        { say: 'A sock and a mitten both keep you warm. A sock goes on your foot, and a mitten goes on your hand.', show: { kind: 'pair', a: { kind: 'icon', name: 'sock' }, b: { kind: 'icon', name: 'mitten' } } },
+        { say: 'A hat and a cap both go on your head. This hat has a brim all the way around, and a cap has a brim only in front.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat' }, b: { kind: 'icon', name: 'cap' } } },
+        { say: 'A key opens a lock, and a clock tells the time.', show: { kind: 'pair', a: { kind: 'icon', name: 'key' }, b: { kind: 'icon', name: 'clock' } } },
+        { say: 'A book has pages to turn. A kite has a tail, and it flies in the wind.', show: { kind: 'pair', a: { kind: 'icon', name: 'book' }, b: { kind: 'icon', name: 'kite' } } },
+        { say: 'What is the same about these two? A shoe and a boot are different, but both go on your feet.', show: { kind: 'pair', a: { kind: 'icon', name: 'shoe' }, b: { kind: 'icon', name: 'boot' } } },
+        { say: 'A ball and a button are different, but both are round. A plate is round too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'button' }, { kind: 'icon', name: 'plate' }] } },
+        { say: 'A pencil and a crayon both help you draw.', show: { kind: 'pair', a: { kind: 'icon', name: 'pencil' }, b: { kind: 'icon', name: 'crayon' } } },
+        { say: 'A chair and a stool are both for sitting on.', show: { kind: 'pair', a: { kind: 'icon', name: 'chair' }, b: { kind: 'icon', name: 'stool' } } },
         { say: 'You have two arms and two legs, and so does this robot. Can you wiggle yours?', show: { kind: 'art', name: 'robot' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the thing that is the same and the one that is different, by its parts, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies and compares what common things have, a ball\'s round shape, a balloon\'s string, a star\'s points and a flower\'s petals, and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts things by their parts, points, petals, wings, arms and legs and a string, and tells a light balloon from a ball, while sorting them with increasing independence is the child\'s own, and using measurement tools is taught in part in Which is heavier?, a pan balance read in pictures.'],
-    generators: ['pm-same-things', 'pm-different-things', 'pm-thing-part', 'pm-same-things', 'pm-thing-part'],
+    generators: ['p4-mt-same', 'p4-mt-odd', 'pm-thing-part', 'p4-mt-part', 'p4-mt-alike'],
   },
   {
     id: 'match-the-water-animals',
@@ -16860,10 +16883,18 @@ function PREK_MODULES() { return [
         { say: 'Side by side in the ocean, a whale is huge, and a fish is tiny.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale', size: 120 }, b: { kind: 'pic', name: 'fish', size: 34 } } },
         { say: 'Many turtles and frogs live in and near the water too.', show: { kind: 'pair', a: { kind: 'pic', name: 'turtle' }, b: { kind: 'pic', name: 'frog' } } },
         { say: 'A duck lives near the water and swims on top of it.', show: { kind: 'pic', name: 'duck' } },
+        // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
+        { say: 'A duck and a goose both have feathers. A goose has a longer neck.', show: { kind: 'pair', a: { kind: 'icon', name: 'duck' }, b: { kind: 'icon', name: 'goose' } } },
+        { say: 'A shark is a fish with lots of sharp teeth. A little fish and a shark both breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'shark' }, b: { kind: 'icon', name: 'fish' } } },
+        { say: 'A seal has flippers, and it comes up to breathe air, just like a whale.', show: { kind: 'icon', name: 'seal' } },
+        { say: 'An otter has thick fur, and it floats on its back. An otter and a seal both have fur, and both come up to breathe air.', show: { kind: 'pair', a: { kind: 'icon', name: 'otter' }, b: { kind: 'icon', name: 'seal' } } },
+        { say: 'An octopus has eight arms, and a crab has two big claws. Both breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'octopus' }, b: { kind: 'icon', name: 'crab' } } },
+        { say: 'This starfish has five arms, and an octopus has eight, so both have arms. A jellyfish has a soft, round top like an umbrella.', show: { kind: 'row', items: [{ kind: 'icon', name: 'starfish' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'jellyfish' }] } },
+        { say: 'What is the same about these two? A whale and a fish are different, but both swim.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'icon', name: 'fish' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the animal that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.C.1 (describes the characteristics of living organisms), in part, since the lesson teaches characteristics of animals, that a whale breathes air and is much, much bigger than most fish, and that many turtles, frogs and ducks live in and near the water, while describing them is the child\'s own talk (EARMARKS E13), and Head Start ELOF Goal P-MATH 8 (measures objects by their various attributes using standard and non-standard measurement. Uses differences in attributes to make comparisons.), whose 48 to 60 month progression reads "With some adult support, uses measurable attributes to make comparisons, such as identifies objects as the same/different and more/less."'],
-    generators: ['pm-same-water', 'pm-different-water', 'pm-tap-water', 'pm-water-facts', 'pm-same-water'],
+    generators: ['p4-mw-same', 'p4-mw-odd', 'pm-tap-water', 'pm-water-facts', 'p4-mw-part', 'p4-mw-alike'],
   },
   {
     id: 'match-the-land-animals',
@@ -16891,10 +16922,19 @@ function PREK_MODULES() { return [
         { say: 'A fox has pointy ears, and so does a cat, so look at their faces and their colors too.', show: { kind: 'pair', a: { kind: 'pic', name: 'fox' }, b: { kind: 'pic', name: 'cat' } } },
         { say: 'A snail has no ears and no legs at all. It slides along slowly on one flat foot.', show: { kind: 'pic', name: 'snail' } },
         { say: 'An owl has big round eyes, and most owls hunt at night. The tufts on top of its head are feathers, not ears.', show: { kind: 'pic', name: 'owl' } },
+        // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
+        { say: 'A horse and a zebra look a lot alike, but only the zebra has stripes, black and white ones.', show: { kind: 'pair', a: { kind: 'icon', name: 'horse' }, b: { kind: 'icon', name: 'zebra' } } },
+        { say: 'A goat and a sheep look a little alike too. This goat has horns and a beard, and a sheep has thick wool.', show: { kind: 'pair', a: { kind: 'icon', name: 'goat' }, b: { kind: 'icon', name: 'sheep' } } },
+        { say: 'An elephant has a long trunk. A mouse is tiny, with a long, thin tail.', show: { kind: 'pair', a: { kind: 'icon', name: 'elephant' }, b: { kind: 'icon', name: 'mouse' } } },
+        { say: 'This cow has black spots, and she gives us milk. A goat and a cow are different, but these two both have horns.', show: { kind: 'pair', a: { kind: 'icon', name: 'cow' }, b: { kind: 'icon', name: 'goat' } } },
+        { say: 'A pig has a flat, round nose, and this dog has floppy ears.', show: { kind: 'pair', a: { kind: 'icon', name: 'pig' }, b: { kind: 'icon', name: 'dog' } } },
+        { say: 'What is the same about these two? A horse and a cow are different, but both have hooves, which are hard feet. Goats, sheep and zebras have hooves too.', show: { kind: 'pair', a: { kind: 'icon', name: 'horse' }, b: { kind: 'icon', name: 'cow' } } },
+        { say: 'A hen and an owl both have feathers and two legs.', show: { kind: 'pair', a: { kind: 'icon', name: 'hen' }, b: { kind: 'pic', name: 'owl' } } },
+        { say: 'A dog and a cat both have soft fur and four legs. So do a bear, a fox, a rabbit and a mouse.', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'pic', name: 'cat' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the animal that is the same and the one that is different, by its ears, its face and its color, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.C.1 (describes the characteristics of living organisms), in part, since the lesson teaches characteristics of animals, a bear\'s round ears, a rabbit\'s long ears, the pointy ears of a fox and a cat, a snail\'s one flat foot and an owl\'s big round eyes, while describing them is the child\'s own talk (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts animals by their ears, faces and color, while sorting them with increasing independence is the child\'s own, and using measurement tools is taught in part in Which is heavier?, a pan balance read in pictures.'],
-    generators: ['pm-same-land', 'pm-different-land', 'pm-land-ears', 'pm-same-land', 'pm-land-ears'],
+    generators: ['p4-ml-same', 'p4-ml-odd', 'pm-land-ears', 'p4-ml-part', 'p4-ml-alike'],
   },
   {
     id: 'match-the-shapes',
@@ -16922,11 +16962,16 @@ function PREK_MODULES() { return [
         { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two triangles are just the same, and the circle is different.', show: { kind: 'row', items: [{ kind: 'shape', name: 'triangle' }, { kind: 'shape', name: 'triangle' }, { kind: 'shape', name: 'circle' }] } },
         { say: 'A square and a rectangle both have four corners. A square\'s four sides are all the same length. This rectangle is long, with two long sides and two short ones.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'Look for shapes at home. Most doors are rectangles, a window can be a square, and a clock can be a circle.', show: { kind: 'row', items: [{ kind: 'shape', name: 'rectangle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'circle' }] } },
+        // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
+        { say: 'A plate and a coin are different, but both are round, like a circle. A button is round too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'plate' }, { kind: 'icon', name: 'coin' }, { kind: 'icon', name: 'button' }] } },
+        { say: 'This tent is shaped like a triangle, and both have three corners. A slice of pizza is almost a triangle too.', show: { kind: 'pair', a: { kind: 'icon', name: 'tent' }, b: { kind: 'icon', name: 'pizza' } } },
+        { say: 'A phone and an envelope are shaped like rectangles. Both have long sides and short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'phone' }, b: { kind: 'icon', name: 'envelope' } } },
+        { say: 'What is the same about these two? A square and a rectangle are different, but both have four corners.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
         { say: 'Draw a triangle in the air with your finger. One, two, three corners!', show: { kind: 'shape', name: 'triangle' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.1 (names two-dimensional shapes including circles, squares, rectangles, triangles, ovals, and rhombi regardless of size and orientation), in part, since the lesson names the circle, the square, the triangle and the rectangle and tells them apart by their corners and sides, while the oval and the rhombus, and these shapes in different sizes and orientations, are taught in Any size, any turn, and V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the shape that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson compares four shapes by their corners and sides, while shapes of different sizes and orientations are taught in Any size, any turn, and composing shapes from their sides is taught in Build a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E13).'],
-    generators: ['pm-same-shape', 'pm-different-shape', 'pm-shape-corners', 'pm-tap-shape', 'pm-same-shape'],
+    generators: ['pm-same-shape', 'pm-different-shape', 'pm-shape-corners', 'pm-tap-shape', 'p4-ms-like', 'p4-ms-thing', 'p4-ms-alike'],
   },
   {
     id: 'match-the-solids',
@@ -16947,13 +16992,23 @@ function PREK_MODULES() { return [
         { say: 'Here is another cube, just the same. The two cubes match.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'solid', name: 'cube' } } },
         { say: 'This is a sphere. It is round all over, so it is not the same as the cube. It is different.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'solid', name: 'sphere' } } },
         { say: 'A cube is like a block, a sphere is like a ball, a cone is like an ice cream cone, and a cylinder is like a can.', show: { kind: 'pair', a: { kind: 'solid', name: 'cone' }, b: { kind: 'solid', name: 'cylinder' } } },
+        // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
+        { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two cubes are just the same, and the sphere is different.', show: { kind: 'row', items: [{ kind: 'solid', name: 'cube' }, { kind: 'solid', name: 'cube' }, { kind: 'solid', name: 'sphere' }] } },
+        { say: 'A cone has a point at the top. This traffic cone has a point too.', show: { kind: 'pair', a: { kind: 'solid', name: 'cone' }, b: { kind: 'icon', name: 'cone' } } },
+        { say: 'A globe and a snowball are round all over, like a sphere.', show: { kind: 'pair', a: { kind: 'icon', name: 'globe' }, b: { kind: 'icon', name: 'snowball' } } },
+        { say: 'A gift box is like a cube. It has six flat sides, and both have corners.', show: { kind: 'pair', a: { kind: 'icon', name: 'gift' }, b: { kind: 'solid', name: 'cube' } } },
+        { say: 'A cylinder has two flat, round ends. A can and a drum are like a cylinder, so both have flat ends. A log has flat ends too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'can' }, { kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'log' }] } },
         { say: 'Spheres roll, and cubes stack. The shape tells you what a thing can do.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'solid', name: 'sphere' } } },
         { say: 'A cylinder rolls on its curved side, and it stands still on its flat end.', show: { kind: 'solid', name: 'cylinder' } },
+        // Pass RA (engineer RP3): what is the same, and what each solid is good for.
+        { say: 'What is the same about these two? A sphere and a cylinder are different, but both can roll.', show: { kind: 'pair', a: { kind: 'solid', name: 'sphere' }, b: { kind: 'solid', name: 'cylinder' } } },
+        { say: 'A cube and a can are different, but both can stack. Each one has a flat top.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'icon', name: 'can' } } },
+        { say: 'To build a tower, put a cube at the bottom. The next block can sit on its flat side.', show: { kind: 'solid', name: 'cube' } },
         { say: 'Try it at home. Roll a ball, then stack two blocks.', show: { kind: 'pair', a: { kind: 'solid', name: 'sphere' }, b: { kind: 'solid', name: 'cube' } } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.B.2 (recognizes three-dimensional shapes including spheres, cubes, cylinders, and cones), since the lesson recognizes and names all four, the cube, the sphere, the cone and the cylinder, and real things shaped like them, a block, a ball, an ice cream cone and a can, V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the solid that is the same and the one that is different, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.B.1 (identifies and compares observable properties of objects such as color, shape, texture, and size), since the lesson identifies and compares the shapes of solids, a sphere round all over, a cube with flat sides and corners and a cylinder with a curved side and a flat end, and what each shape lets a thing do, spheres roll and cubes stack, and Head Start ELOF Goal P-MATH 9 (identifies, describes, compares, and composes shapes), whose 48 to 60 month progression reads "Recognizes and compares a greater number of shapes of different sizes and orientations. Begins to identify sides and angles as distinct parts of shapes.", in part, since the lesson recognizes and compares four solid shapes and names a cube\'s flat sides and corners, while flat shapes of different sizes and orientations are taught in Any size, any turn, and composing shapes from their sides is taught in Build a shape, the child\'s own composing with real materials the child\'s own (EARMARKS E13).'],
-    generators: ['pm-same-solid', 'pm-different-solid', 'pm-solid-like', 'pm-solid-do', 'pm-same-solid'],
+    generators: ['pm-same-solid', 'pm-different-solid', 'pm-solid-like', 'p4-mo-do', 'p4-mo-like', 'p4-mo-part', 'p4-mo-alike'],
   },
   {
     id: 'more-and-fewer-5',
@@ -45117,7 +45172,9 @@ const LU_VEHICLE_NOT = { train: ['car'], car: ['train'] };   // a toy car can ru
 // times in ten each and the track and road two (LU_VEHICLE_DEAL, the rows' places), and the water and space questions offer the other
 // of the boat and the rocket beside the car or the train, never the car beside the train (LU_VEHICLE_ALSO): the car-or-train habit
 // and the set habit each read 39.9 percent at seeds 1 to 4,000, and one picture always 36.6 at most.
-const LU_VEHICLE_DEAL = [0, 0, 0, 1, 1, 1, 2, 2, 3, 3];
+// Since pass RA (engineer RP3), with seven banks in the lesson and not four, the track and the road are dealt once in eight each: at two in ten
+// a child who tapped the car or the train read 50.7 percent in the test's triple doses, over the 50 it allows.
+const LU_VEHICLE_DEAL = [0, 0, 0, 1, 1, 1, 2, 3];
 const LU_VEHICLE_ALSO = { boat: 'rocket', rocket: 'boat' };
 const LU_THING_PARTS = [['has wings', 'butterfly', ['ball', 'balloon', 'star', 'robot']], ['has petals', 'flower', ['ball', 'balloon', 'star', 'butterfly', 'robot']], ['has points', 'star', ['ball', 'balloon', 'butterfly', 'robot']], ['has arms and legs', 'robot', ['ball', 'balloon', 'star', 'flower']], ['has a string', 'balloon', ['ball', 'star', 'flower']]];
 const LU_EARS = [['has long ears', 'rabbit', ['bear', 'fox', 'cat'], 'A rabbit has long ears.'], ['has round ears', 'bear', ['fox', 'cat', 'snail'], 'A bear has round ears.'], ['has pointy ears', 'fox', ['bear', 'snail'], 'A fox has pointy ears.'], ['has no legs and slides along on one foot', 'snail', ['bear', 'fox', 'rabbit', 'cat'], 'A snail has no legs. It slides along on one flat foot.']];
@@ -79498,6 +79555,239 @@ Object.assign(GENERATORS, {
   'r1-trace-tall': traceQuestion(TRACE_SMALL_TALL),
   'r1-trace-bumps': traceQuestion(TRACE_SMALL_BUMPS),
   'r1-trace-zigzag': traceQuestion(TRACE_SMALL_ZIGZAG),
+});
+// ---- Pass RA (engineer RP3): more to match in First Steps (Match the vehicles, the things, the water animals, the land animals, the
+// shapes and the solids, and Colors). In plain terms: a child who did four rounds of these lessons met a third to nearly a half of the
+// questions a second time, since each had fourteen to nineteen of them (Colors thirty-two). The banks below ask the same one idea of new
+// things, and nothing harder: find the one just the same, find the odd one, find the one with a part, and say what is the same about two
+// different things (PK4.V.D.1). Each lesson's facts stand once in a table (`fact`, what each picture has or does, in its lesson's own
+// words), and every question, answer and reason is put together from it.
+// A row of `which` holds the question, the answer, the wrong pictures it may offer, the reason, and `lack`, which must be true of every
+// one of those wrong pictures: it is what a wrong tap hears, so a picture the question also fits could not be told why it is wrong.
+// A row of `alike` holds two pictures and what is the same about them. `has` lists every picture that has each thing, and `unsure` the
+// pictures a child could fairly argue about, so what is offered as wrong is false of at least one of the two, for certain.
+// Lists of `near` say which pictures look the most alike, so the one beside the answer has to be looked at closely.
+const RP3 = {
+  vehicles: {
+    near: { car: ['bus', 'truck'], bus: ['truck', 'train'], truck: ['bus', 'car'], train: ['bus', 'truck'], boat: ['ship'], ship: ['boat'], plane: ['helicopter'], helicopter: ['plane'], sled: ['boat', 'car'] },
+    fact: { car: 'drives on the road', bus: 'has seats for lots of people', truck: 'carries big loads in the back', train: 'runs on a track', boat: 'has sails', ship: 'carries lots of people over the ocean', plane: 'has two wings', helicopter: 'has blades that spin on top', sled: 'slides on the snow' },
+    which: [
+      ['Which one has two wings?', 'plane', ['helicopter', 'car', 'bus', 'train', 'boat', 'truck'], 'The plane has two wings.', 'has no wings'],
+      ['Which one has blades that spin on top?', 'helicopter', ['plane', 'car', 'truck', 'boat', 'train'], 'The helicopter has blades that spin on top.', 'has no blades on top'],
+      ['Which one has sails?', 'boat', ['ship', 'car', 'bus', 'plane', 'truck'], 'The boat has sails.', 'has no sails'],
+      ['Which one slides on the snow, with no wheels?', 'sled', ['car', 'bus', 'truck', 'train'], 'The sled slides on the snow, and it has no wheels.', 'has wheels'],
+      ['Which one carries big loads in the back?', 'truck', ['car', 'sled', 'boat', 'helicopter'], 'The truck carries big loads in the back.', 'does not have a big back for loads'],
+      ['Which one has seats for lots of people and drives on the road?', 'bus', ['ship', 'train', 'sled', 'boat'], 'The bus has seats for lots of people, and it drives on the road.', 'does not drive on the road'],
+      ['Which one goes on the water and is much bigger than a boat?', 'ship', ['plane', 'car', 'bus', 'truck', 'train'], 'The ship goes on the water, and it is much bigger than a boat.', 'does not go on the water'],
+      ['Which one flies in the sky with no wings?', 'helicopter', ['plane', 'ship', 'bus', 'truck'], 'The helicopter flies with blades that spin, and it has no wings.', { plane: 'has two wings, so it does not fly with no wings.', else: 'does not fly in the sky' }],
+    ],
+    ride: [
+      ['Which one can Nina ride down a snowy hill?', 'sled', ['boat', 'ship', 'train', 'plane'], 'A sled slides on the snow, so Nina can ride it down the hill.', 'is not for sliding down a hill'],
+      ['Which one can take Omar across the lake, with the wind in its sails?', 'boat', ['car', 'bus', 'train', 'truck'], 'A boat goes on the water, and the wind in its sails takes Omar across.', 'does not go on the water'],
+      ['Which one can take Rosa over the ocean, high in the sky?', 'plane', ['ship', 'train', 'car', 'boat'], 'A plane flies in the sky, so it can take Rosa over the ocean.', 'does not fly in the sky'],
+      ['Which one can take lots of children to school on the road?', 'bus', ['boat', 'sled', 'ship', 'train'], 'A bus has seats for lots of people, so it can take the children to school.', 'does not drive on the road'],
+      ['Which one can carry a big bed to Kofi\'s new house?', 'truck', ['sled', 'car'], 'A truck carries big loads in the back, so it can carry the bed.', 'has no room for a big bed'],
+      ['Which one can take Mei to see Grandma on a track?', 'train', ['boat', 'plane', 'sled', 'helicopter'], 'A train runs on a track, so it can take Mei to see Grandma.', 'does not run on a track'],
+      ['Which one can carry lots and lots of people over the ocean, on the water?', 'ship', ['plane', 'bus', 'train', 'car'], 'A ship goes on the water, and it carries lots of people over the ocean.', 'does not go on the water'],
+      ['Which one can lift Luis straight up off the ground?', 'helicopter', ['bus', 'boat', 'car', 'truck'], 'A helicopter has blades that spin on top, and they lift it straight up.', 'does not fly in the sky'],
+    ],
+    has: { 'drive on the road': ['car', 'bus', 'truck'], 'go on the water': ['boat', 'ship'], 'fly in the sky': ['plane', 'helicopter'], 'have wheels': ['car', 'bus', 'truck', 'train'] },
+    lacks: { 'drive on the road': 'does not drive on the road', 'go on the water': 'does not go on the water', 'fly in the sky': 'does not fly', 'have wheels': 'has no wheels' },
+    unsure: { 'have wheels': ['plane', 'helicopter'] },   // a real plane has wheels, folded away where the drawing does not show them
+    alike: [['car', 'truck', 'drive on the road'], ['bus', 'truck', 'drive on the road'], ['car', 'bus', 'drive on the road'], ['boat', 'ship', 'go on the water'], ['plane', 'helicopter', 'fly in the sky'], ['train', 'bus', 'have wheels'], ['train', 'truck', 'have wheels'], ['train', 'car', 'have wheels']],
+  },
+  things: {
+    near: { spoon: ['fork', 'key'], fork: ['spoon'], sock: ['mitten'], mitten: ['sock'], hat: ['cap'], cap: ['hat'], key: ['spoon', 'fork'], book: ['clock', 'kite'], clock: ['book', 'key'], kite: ['book', 'cap'] },
+    fact: { spoon: 'has a round end for soup', fork: 'has points for poking food', sock: 'goes on your foot', mitten: 'goes on your hand', hat: 'has a brim all the way around', cap: 'has a brim only in front', key: 'opens a lock', book: 'has pages to turn', clock: 'tells the time', kite: 'flies in the wind', shoe: 'goes on your foot' },
+    which: [
+      ['Which one has pages to turn?', 'book', ['clock', 'key', 'kite', 'spoon'], 'The book has pages to turn.', 'has no pages'],
+      ['Which one tells the time?', 'clock', ['book', 'key', 'kite', 'sock'], 'The clock tells the time.', 'does not tell the time'],
+      ['Which one has a tail and flies in the wind?', 'kite', ['book', 'clock', 'mitten', 'spoon'], 'The kite has a tail, and it flies in the wind.', 'has no tail'],
+      ['Which one keeps your hand warm?', 'mitten', ['sock', 'hat', 'cap', 'key'], 'The mitten goes on your hand and keeps it warm.', 'does not go on your hand'],
+      ['Which one goes on your foot?', 'sock', ['mitten', 'hat', 'cap', 'fork'], 'The sock goes on your foot.', 'does not go on your foot'],
+      ['Which one opens a lock?', 'key', ['clock', 'book', 'spoon', 'hat'], 'The key opens a lock.', 'does not open a lock'],
+      ['Which one is best for eating soup?', 'spoon', ['fork', 'key', 'cap', 'book'], 'The spoon has a round end that holds the soup.', 'does not hold soup'],
+      ['Which one has points for poking food?', 'fork', ['spoon', 'cap', 'book', 'mitten'], 'The fork has points for poking food.', 'has no points for food'],
+      ['Which one goes on your head and has a brim only in front?', 'cap', ['hat', 'mitten', 'sock', 'shoe'], 'The cap goes on your head, and its brim is only in front.', { hat: 'has a brim all the way around, not only in front.', else: 'does not go on your head' }],
+      ['Which one goes on your head and has a brim all the way around?', 'hat', ['cap', 'mitten', 'sock', 'shoe'], 'The hat goes on your head, and its brim goes all the way around.', { cap: 'has a brim only in front, not all the way around.', else: 'does not go on your head' }],
+    ],
+    has: { 'go on your feet': ['sock', 'shoe', 'boot'], 'go on your head': ['hat', 'cap'], 'help you eat': ['spoon', 'fork'], 'help you draw': ['pencil', 'crayon'], 'are for sitting on': ['chair', 'stool'], 'are round': ['ball', 'button', 'plate', 'clock'], 'keep you warm': ['sock', 'mitten'] },
+    lacks: { 'go on your feet': 'does not go on your feet', 'go on your head': 'does not go on your head', 'help you eat': 'does not help you eat', 'help you draw': 'does not help you draw', 'are for sitting on': 'is not for sitting on', 'are round': 'is not round', 'keep you warm': 'does not keep you warm' },
+    unsure: { 'help you eat': ['plate', 'chair', 'stool'], 'are round': ['hat', 'cap', 'stool', 'spoon'], 'keep you warm': ['hat', 'cap', 'shoe', 'boot'], 'help you draw': ['chair', 'stool'] },
+    alike: [['shoe', 'boot', 'go on your feet'], ['sock', 'shoe', 'go on your feet'], ['hat', 'cap', 'go on your head'], ['spoon', 'fork', 'help you eat'], ['pencil', 'crayon', 'help you draw'], ['chair', 'stool', 'are for sitting on'], ['ball', 'button', 'are round'], ['plate', 'clock', 'are round'], ['sock', 'mitten', 'keep you warm']],
+  },
+  water: {
+    near: { fish: ['shark'], shark: ['fish'], seal: ['otter', 'shark'], otter: ['seal', 'duck'], crab: ['octopus', 'starfish'], octopus: ['jellyfish', 'crab'], jellyfish: ['octopus'], starfish: ['crab', 'octopus'], duck: ['goose'], goose: ['duck'] },
+    fact: { fish: 'breathes under the water', shark: 'has lots of sharp teeth', seal: 'has flippers', otter: 'has thick fur', crab: 'has two big claws', octopus: 'has eight arms', jellyfish: 'has a soft, round top', starfish: 'has five arms', duck: 'swims on top of the water', goose: 'has a long neck' },
+    which: [
+      ['Which one has eight arms?', 'octopus', ['starfish', 'fish', 'seal', 'duck'], 'The octopus has eight arms.', 'does not have eight arms'],
+      ['Which one has two big claws?', 'crab', ['octopus', 'shark', 'starfish', 'jellyfish', 'fish'], 'The crab has two big claws.', 'has no big claws'],
+      ['Which one has five arms?', 'starfish', ['octopus', 'fish', 'shark', 'duck'], 'This starfish has five arms.', 'does not have five arms'],
+      ['Which one has feathers and swims on top of the water?', 'duck', ['fish', 'seal', 'crab', 'jellyfish'], 'The duck has feathers, and it swims on top of the water.', 'has no feathers'],
+      ['Which one has thick fur and floats on its back?', 'otter', ['fish', 'crab', 'shark', 'goose', 'octopus'], 'The otter has thick fur, and it floats on its back.', 'has no fur'],
+      ['Which one has a soft, round top like an umbrella?', 'jellyfish', ['starfish', 'fish', 'crab', 'seal', 'shark'], 'The jellyfish has a soft, round top like an umbrella.', 'has no top like an umbrella'],
+      ['Which one is a fish with lots of sharp teeth?', 'shark', ['jellyfish', 'otter', 'seal', 'crab', 'octopus'], 'The shark is a fish, and it has lots of sharp teeth.', 'is not a fish'],
+      ['Which one has flippers and comes up to breathe air?', 'seal', ['fish', 'crab', 'octopus', 'starfish', 'jellyfish'], 'The seal has flippers, and it comes up to breathe air.', 'does not come up to breathe'],
+    ],
+    has: { 'breathe under the water': ['fish', 'shark', 'crab', 'octopus', 'starfish', 'jellyfish'], 'come up to breathe air': ['seal', 'otter', 'whale'], 'have feathers': ['duck', 'goose'], 'have fur': ['seal', 'otter'], 'have arms': ['octopus', 'starfish'] },
+    lacks: { 'breathe under the water': 'does not breathe under the water', 'come up to breathe air': 'does not come up to breathe', 'have feathers': 'has no feathers', 'have fur': 'has no fur', 'have arms': 'has no arms' },
+    unsure: { 'come up to breathe air': ['duck', 'goose'], 'have arms': ['crab', 'jellyfish'], 'have fur': ['whale'], 'breathe under the water': ['duck', 'goose'] },
+    alike: [['fish', 'shark', 'breathe under the water'], ['crab', 'fish', 'breathe under the water'], ['octopus', 'fish', 'breathe under the water'], ['seal', 'whale', 'come up to breathe air'], ['otter', 'whale', 'come up to breathe air'], ['duck', 'goose', 'have feathers'], ['seal', 'otter', 'have fur'], ['octopus', 'starfish', 'have arms']],
+  },
+  land: {
+    near: { horse: ['zebra', 'cow'], zebra: ['horse'], cow: ['zebra', 'horse'], goat: ['sheep', 'cow'], sheep: ['goat'], elephant: ['mouse', 'cow'], mouse: ['elephant', 'pig'], dog: ['pig', 'mouse'], pig: ['dog'], hen: ['mouse', 'dog'] },
+    fact: { horse: 'is brown, with no stripes', zebra: 'has black and white stripes', cow: 'has black spots', goat: 'has horns and a beard', sheep: 'has thick wool', elephant: 'has a long trunk', mouse: 'is tiny, with a long, thin tail', dog: 'has floppy ears', pig: 'has a flat, round nose', hen: 'has feathers and two legs' },
+    which: [
+      ['Which one has black and white stripes?', 'zebra', ['horse', 'cow', 'goat', 'sheep'], 'The zebra has black and white stripes.', 'has no stripes'],
+      ['Which one has a long trunk?', 'elephant', ['mouse', 'horse', 'pig', 'cow'], 'The elephant has a long trunk.', 'has no trunk'],
+      ['Which one has thick wool?', 'sheep', ['goat', 'pig', 'cow', 'dog'], 'The sheep has thick wool.', 'has no wool'],
+      ['Which one has horns and a beard?', 'goat', ['horse', 'sheep', 'dog', 'zebra'], 'The goat has horns and a beard.', 'has no beard'],
+      ['Which one has a flat, round nose?', 'pig', ['dog', 'mouse', 'horse', 'elephant'], 'The pig has a flat, round nose.', 'does not have a flat, round nose'],
+      ['Which one gives us milk?', 'cow', ['hen', 'dog', 'pig', 'mouse'], 'The cow gives us milk.', 'does not give us milk'],
+      ['Which one has feathers and two legs?', 'hen', ['dog', 'sheep', 'mouse', 'pig'], 'The hen has feathers and two legs.', 'has no feathers'],
+      ['Which one is tiny, with a long, thin tail?', 'mouse', ['elephant', 'cow', 'sheep', 'horse'], 'The mouse is tiny, and it has a long, thin tail.', 'is not tiny'],
+      ['Which one has floppy ears?', 'dog', ['mouse', 'horse', 'zebra', 'hen'], 'This dog has floppy ears.', 'does not have floppy ears'],
+    ],
+    has: { 'have hooves': ['horse', 'zebra', 'cow', 'goat', 'sheep'], 'have feathers': ['hen', 'owl'], 'have pointy ears': ['fox', 'cat'], 'have soft fur': ['fox', 'cat', 'dog', 'bear', 'rabbit', 'mouse'], 'have four legs': ['horse', 'zebra', 'cow', 'goat', 'sheep', 'elephant', 'mouse', 'dog', 'pig', 'fox', 'cat', 'bear', 'rabbit'], 'have horns': ['goat', 'cow'] },
+    lacks: { 'have hooves': 'has no hooves', 'have feathers': 'has no feathers', 'have pointy ears': 'does not have pointy ears', 'have soft fur': 'has no soft fur', 'have four legs': 'does not have four legs', 'have horns': 'has no horns' },
+    unsure: { 'have hooves': ['elephant', 'pig'], 'have pointy ears': ['horse', 'zebra', 'cow', 'goat', 'sheep', 'pig', 'rabbit', 'owl'], 'have soft fur': ['horse', 'zebra', 'cow', 'goat', 'sheep', 'hen', 'owl'], 'have four legs': [] },
+    alike: [['horse', 'zebra', 'have hooves'], ['goat', 'cow', 'have horns'], ['sheep', 'horse', 'have hooves'], ['hen', 'owl', 'have feathers'], ['fox', 'cat', 'have pointy ears'], ['dog', 'bear', 'have soft fur'], ['rabbit', 'mouse', 'have soft fur'], ['elephant', 'mouse', 'have four legs']],
+  },
+  shapes: {
+    fact: { circle: 'is round, with no corners', triangle: 'has three corners', square: 'has four sides the same length', rectangle: 'has two long sides and two short sides' },
+    has: { 'have four corners': ['square', 'rectangle', 'window', 'door', 'envelope'], 'have three corners': ['triangle', 'tent'], 'are round': ['circle', 'plate', 'coin', 'clock', 'button'], 'have long sides and short sides': ['rectangle', 'door', 'envelope'] },
+    lacks: { 'have four corners': 'does not have four corners', 'have three corners': 'does not have three corners', 'are round': 'is not round', 'have long sides and short sides': 'does not have long and short sides' },
+    unsure: { 'have three corners': ['envelope'] },   // its flap is drawn with a point
+    alike: [['square', 'rectangle', 'have four corners'], ['window', 'door', 'have four corners'], ['square', 'window', 'have four corners'], ['plate', 'coin', 'are round'], ['circle', 'clock', 'are round'], ['triangle', 'tent', 'have three corners'], ['rectangle', 'door', 'have long sides and short sides'], ['door', 'envelope', 'have long sides and short sides']],
+    like: [['plate', 'circle'], ['coin', 'circle'], ['clock', 'circle'], ['button', 'circle'], ['tent', 'triangle'], ['pizza', 'triangle'], ['window', 'square'], ['door', 'rectangle'], ['envelope', 'rectangle'], ['phone', 'rectangle']],
+  },
+  solids: {
+    fact: { sphere: 'is round all over', cube: 'has flat sides and corners', cone: 'has a point at the top', cylinder: 'has two flat, round ends' },
+    which: [
+      ['Which shape has a point at the top?', 'cone', ['cube', 'sphere', 'cylinder'], 'The cone has a point at the top.', 'has no point at the top'],
+      ['Which shape is round all over?', 'sphere', ['cube', 'cone', 'cylinder'], 'The sphere is round all over.', 'is not round all over'],
+      ['Which shape has six flat sides?', 'cube', ['sphere', 'cone', 'cylinder'], 'The cube has six flat sides.', 'does not have six flat sides'],
+      ['Which shape has two flat, round ends?', 'cylinder', ['cube', 'sphere', 'cone'], 'The cylinder has two flat, round ends.', 'does not have two flat, round ends'],
+      ['Which shape can roll and can stack too?', 'cylinder', ['sphere', 'cube'], 'The cylinder rolls on its curved side, and it stacks on its flat end.', { sphere: 'rolls, but it does not stack.', cube: 'stacks, but it does not roll.' }],
+      ['Which shape has no corners and no flat ends?', 'sphere', ['cube', 'cylinder'], 'The sphere is round all over, with no corners and no flat ends.', { cube: 'has flat sides and corners.', cylinder: 'has two flat, round ends.' }],
+    ],
+    does: [
+      ['Which one can roll?', 'sphere', ['cube'], 'A sphere is round all over, so it rolls.', 'does not roll'],
+      ['Which one can you stack?', 'cube', ['sphere', 'cone'], 'A cube has flat sides, so it stacks.', 'has no flat side on top'],
+      ['Which one would roll away if Ana gave it a little push?', 'sphere', ['cube'], 'The sphere is round all over, so it rolls away.', 'does not roll'],
+      ['Which one would stay put if Kwame set it on a bumpy rug?', 'cube', ['sphere'], 'The cube sits on a flat side, so it stays put.', 'can roll away'],
+      ['Which one should Priya put at the bottom of her tower?', 'cube', ['sphere', 'cone'], 'The cube has a flat side on top, so the next block can sit on it.', 'has no flat side on top'],
+      ['Which one can Diego roll across the rug to a friend?', 'sphere', ['cube'], 'The sphere is round all over, so it rolls across the rug.', 'does not roll'],
+      ['Which one would roll down the slide at the park?', 'sphere', ['cube'], 'The sphere is round all over, so it rolls down the slide.', 'does not roll'],
+      ['Which one can Lucia stack up to build a wall?', 'cube', ['sphere', 'cone'], 'The cube has flat sides, so cubes stack up into a wall.', 'has no flat side on top'],
+    ],
+    has: { 'can roll': ['sphere', 'cylinder', 'ball', 'can', 'log'], 'can stack': ['cube', 'cylinder', 'block', 'can', 'gift'], 'are round all over': ['sphere', 'ball'], 'have flat ends': ['cylinder', 'can', 'drum', 'log'], 'have corners': ['cube', 'block', 'gift'] },
+    lacks: { 'can roll': 'does not roll', 'can stack': 'does not stack', 'are round all over': 'is not round all over', 'have flat ends': 'has no flat ends', 'have corners': 'has no corners' },
+    unsure: { 'can roll': ['cone', 'drum'], 'can stack': ['drum', 'log', 'cone'], 'have corners': [], 'have flat ends': ['cube', 'block', 'gift', 'cone'] },
+    alike: [['sphere', 'cylinder', 'can roll'], ['ball', 'can', 'can roll'], ['cube', 'cylinder', 'can stack'], ['block', 'can', 'can stack'], ['cube', 'gift', 'have corners'], ['can', 'drum', 'have flat ends'], ['log', 'cylinder', 'have flat ends'], ['sphere', 'ball', 'are round all over']],
+    like: [['can', 'cylinder'], ['drum', 'cylinder'], ['log', 'cylinder'], ['ball', 'sphere'], ['globe', 'sphere'], ['snowball', 'sphere'], ['block', 'cube'], ['gift', 'cube'], ['cone', 'cone']],
+  },
+};
+// Each picture's token: a sign-in animal (pic) where that is the only drawing of it, a flat or a solid shape, and an icon for all the rest.
+const RP3_PICS = ['whale', 'owl', 'fox', 'cat', 'bear']; const RP3_FLAT = ['circle', 'triangle', 'square', 'rectangle']; const RP3_SOLID = ['cube', 'sphere', 'cylinder'];
+const rp3Kind = (x) => (RP3_PICS.includes(x) ? 'pic' : RP3_FLAT.includes(x) ? 'shape' : RP3_SOLID.includes(x) ? 'solid' : 'icon');
+const rp3Show = (x) => ({ kind: rp3Kind(x), name: x });
+// The words a picture goes by, where they are not its token's own name.
+const RP3_SAID = { gift: 'gift box', cone: 'traffic cone', pizza: 'slice of pizza' };
+const rp3Said = (x) => RP3_SAID[x] || x;
+const rp3Name = (token) => `The ${String(token).split(':')[1].split('#')[0]}`;
+// Tap the one that is the same: the asked picture, the one that looks most like it, and one more. A wrong tap hears what the tapped
+// picture has or does, and never the name of the one to find.
+const rp3Same = (t, more) => (rng) => {
+  const names = Object.keys(t.near); const a = pick(rng, names); const near = pick(rng, t.near[a]); const third = pick(rng, names.filter((x) => x !== a && x !== near));
+  const choices = shuffle(rng, [a, near, third].map((x) => `icon:${x}`));
+  return { type: 'choice', story: null, prompt: 'Tap the one that is the same as this one.', choices, answer: `icon:${a}`,
+    explain: `Both are ${pluralOf(a)}, just the same, so they match.`, visual: rp3Show(a), explainVisual: { kind: 'pair', a: rp3Show(a), b: rp3Show(a) },
+    whyNot: p3WhyNot(choices, `icon:${a}`, (c) => ({ name: rp3Name(c), why: `${t.fact[p3PicWord(c)]}, so it is not the same as this one.` })), alsoRight: [more], aboutWords: [`match ${a}`] };
+};
+// Find the two that are the same, then tap the one that is different: the odd one is dealt evenly, beside two of a picture near it.
+const rp3Odd = (t, more) => (rng) => {
+  const b = pick(rng, Object.keys(t.near)); const a = pick(rng, t.near[b]);
+  const choices = shuffle(rng, [`icon:${a}#0`, `icon:${a}#1`, `icon:${b}#2`]); const answer = `icon:${b}#2`;
+  return { type: 'choice', story: null, prompt: 'Find the two that are the same, then tap the one that is different.', choices, answer,
+    explain: `The ${b} is not the same as the ${pluralOf(a)}, so it is different.`, visual: null, explainVisual: { kind: 'pair', a: rp3Show(a), b: rp3Show(b) },
+    whyNot: p3WhyNot(choices, answer, (c) => ({ name: rp3Name(c), why: `is just the same as the other ${a}, so the two ${pluralOf(a)} match.` })), alsoRight: [more], aboutWords: [`match ${b}`] };
+};
+// Which one has it, does it or can take a child there. A wrong tap hears what the tapped picture has, and that it lacks what was asked.
+const rp3Which = (t, rows) => (rng) => {
+  const [prompt, a, wrong, explain, lack] = pick(rng, rows); const tok = (x) => `${t === RP3.solids ? 'solid' : 'icon'}:${x}`;
+  const choices = shuffle(rng, [a, ...shuffle(rng, wrong).slice(0, 2)].map(tok));
+  const why = (x) => (typeof lack === 'string' ? `${t.fact[x] === lack ? '' : `${t.fact[x]}, and it `}${lack}.` : lack[x] || `${t.fact[x]}, and it ${lack.else}.`);
+  return { type: 'choice', story: null, prompt, choices, answer: tok(a), explain, visual: null, explainVisual: null,
+    whyNot: p3WhyNot(choices, tok(a), (c) => ({ name: rp3Name(c), why: why(String(c).split(':')[1]) })), alsoRight: [], aboutWords: [`match ${a}`] };
+};
+// What is the same about these two? One thing is true of both, and each wrong choice is false of at least one of them, true of the
+// other where it can be, so a child who looks at one picture only is not sure of it.
+const rp3Shared = (t, w, x) => t.has[w].includes(x);
+const rp3Offers = (t, a, b, w) => Object.keys(t.has).filter((o) => o !== w && !(rp3Shared(t, o, a) && rp3Shared(t, o, b)) && ![a, b].some((x) => (t.unsure[o] || []).includes(x)));
+// A wrong tap hears a sentence of its own, which of the two it is not true of: Both have wheels. The boat has no wheels.
+const rp3Alike = (t) => (rng) => {
+  const [a, b, w] = pick(rng, t.alike); const all = shuffle(rng, rp3Offers(t, a, b, w)); const one = all.filter((o) => rp3Shared(t, o, a) || rp3Shared(t, o, b));
+  const wrong = [...one, ...all.filter((o) => !one.includes(o))].slice(0, 2); const choices = shuffle(rng, [w, ...wrong].map((o) => `Both ${o}`));
+  const other = t.alike.find(([c, d, o]) => o === w && !(c === a && d === b));
+  return { type: 'choice', story: null, prompt: 'What is the same about these two?', choices, answer: `Both ${w}`,
+    explain: `The ${rp3Said(a)} and the ${rp3Said(b)} are different, but both ${w}.`, visual: { kind: 'pair', a: rp3Show(a), b: rp3Show(b) }, explainVisual: null,
+    whyNot: p3WhyNot(choices, `Both ${w}`, (c) => { const o = c.slice(5); return { name: c, why: `The ${rp3Said(rp3Shared(t, o, a) ? b : a)} ${t.lacks[o]}.` }; }),
+    alsoRight: other ? [`${capFirst(aOrAn(rp3Said(other[0])))} ${rp3Said(other[0])} and ${aOrAn(rp3Said(other[1]))} ${rp3Said(other[1])} both ${w} too.`] : [], aboutWords: [`match ${w}`] };
+};
+// Which shape does this look like? A real thing the app draws, and three shapes. A square is a rectangle too, so the two are never offered
+// against each other; a slice of pizza is almost a triangle, the lesson says, and nothing else it is offered with has a point.
+// The envelope is drawn with a pointed flap, so it is never set against a triangle.
+const rp3Pointed = (thing, s) => thing === 'envelope' && s === 'triangle';
+const rp3Like = (t, kind, prompt, all) => (rng) => {
+  const [thing, s] = pick(rng, t.like); const others = shuffle(rng, all.filter((x) => x !== s && !rp3Pointed(thing, x) && !(['square', 'rectangle'].includes(x) && ['square', 'rectangle'].includes(s)))).slice(0, 2);
+  const choices = shuffle(rng, [s, ...others].map((x) => `${kind}:${x}`)); const said = `${aOrAn(rp3Said(thing))} ${rp3Said(thing)}`;
+  return { type: 'choice', story: null, prompt, choices, answer: `${kind}:${s}`, explain: thing === 'pizza' ? 'A slice of pizza is almost a triangle, with three corners.' : `${capFirst(said)} is shaped like a ${s}, which ${t.fact[s]}.`,
+    visual: rp3Show(thing), explainVisual: null, whyNot: p3WhyNot(choices, `${kind}:${s}`, (c) => ({ name: rp3Name(c), why: `${t.fact[String(c).split(':')[1]]}, and this one is not like that.` })), alsoRight: [], aboutWords: [`match ${thing}`] };
+};
+// Which thing is shaped like a circle? The other way round: a shape's name, and three real things.
+const rp3Thing = (t) => (rng) => {
+  const rows = t.like.filter(([x]) => x !== 'pizza'); const [thing, s] = pick(rng, rows); const four = ['square', 'rectangle'];
+  const kinds = shuffle(rng, RP3_FLAT.filter((x) => x !== s && !(four.includes(x) && four.includes(s))));
+  const choices = shuffle(rng, [thing, ...kinds.slice(0, 2).map((k) => pick(rng, rows.filter((r) => r[1] === k && !rp3Pointed(r[0], s)))[0])].map((x) => `icon:${x}`));
+  return { type: 'choice', story: null, prompt: `Which one is shaped like a ${s}?`, choices, answer: `icon:${thing}`, explain: `The ${thing} is shaped like a ${s}, which ${t.fact[s]}.`, visual: null, explainVisual: null,
+    whyNot: p3WhyNot(choices, `icon:${thing}`, (c) => { const k = rows.find((r) => r[0] === p3PicWord(c))[1]; return { name: rp3Name(c), why: `${t.fact[k]}, so it is not shaped like a ${s}.` }; }), alsoRight: [], aboutWords: [`match ${thing}`] };
+};
+Object.assign(GENERATORS, {
+  'p4-mv-same': rp3Same(RP3.vehicles, 'Two cars match when they have the same color and the same shape.'), 'p4-mv-odd': rp3Odd(RP3.vehicles, 'A car has wheels and a boat has none, so they are different.'),
+  'p4-mv-part': rp3Which(RP3.vehicles, RP3.vehicles.which), 'p4-mv-ride': rp3Which(RP3.vehicles, RP3.vehicles.ride), 'p4-mv-alike': rp3Alike(RP3.vehicles),
+  'p4-mt-same': rp3Same(RP3.things, 'Two balls that look just alike match.'), 'p4-mt-odd': rp3Odd(RP3.things, 'A ball and a balloon are both round, but a balloon has a string, so they are different.'),
+  'p4-mt-part': rp3Which(RP3.things, RP3.things.which), 'p4-mt-alike': rp3Alike(RP3.things),
+  'p4-mw-same': rp3Same(RP3.water, 'Two whales that are just the same match.'), 'p4-mw-odd': rp3Odd(RP3.water, 'A whale and a fish both swim, but a whale breathes air, so they are different.'),
+  'p4-mw-part': rp3Which(RP3.water, RP3.water.which), 'p4-mw-alike': rp3Alike(RP3.water),
+  'p4-ml-same': rp3Same(RP3.land, 'Two bears that are just the same match.'), 'p4-ml-odd': rp3Odd(RP3.land, 'A fox and a cat both have pointy ears, but their faces and colors are different.'),
+  'p4-ml-part': rp3Which(RP3.land, RP3.land.which), 'p4-ml-alike': rp3Alike(RP3.land),
+  'p4-ms-like': rp3Like(RP3.shapes, 'shape', 'Which shape does this look like?', RP3_FLAT), 'p4-ms-thing': rp3Thing(RP3.shapes), 'p4-ms-alike': rp3Alike(RP3.shapes),
+  'p4-mo-like': rp3Like(RP3.solids, 'solid', 'Which solid shape does this look like?', ['cube', 'sphere', 'cone', 'cylinder']), 'p4-mo-part': rp3Which(RP3.solids, RP3.solids.which), 'p4-mo-do': rp3Which(RP3.solids, RP3.solids.does), 'p4-mo-alike': rp3Alike(RP3.solids),
+  // Colors: the color and the shape together. The two wrong pictures share one of them each, so a child has to listen to both words.
+  // Red is never set against green (EARMARKS A11).
+  'p4-mc-both': (rng) => {
+    const c = pickColor(rng); const s = pick(rng, PATTERN_SHAPES); const o = clearOtherColor(rng, c); const w = pick(rng, PATTERN_SHAPES.filter((x) => x !== s));
+    const choices = shuffle(rng, [`item:${s}-${c}`, `item:${s}-${o}`, `item:${w}-${c}`]); const answer = `item:${s}-${c}`;
+    return { type: 'choice', story: null, prompt: `Tap the ${s} that is ${c}.`, choices, answer, explain: `This one is a ${s}, and it is ${c} ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3ItemName(x), why: p3Item(x).shape === s ? `is a ${s}, but it is not ${c}.` : `is ${c}, but it is not a ${s}.` })), alsoRight: [FS_COLOR_MORE[c]], aboutWords: [`match ${c}`] };
+  },
+  // Three shapes, two of one color: only the color says which is different, since every shape is another one.
+  'p4-mc-odd': (rng) => {
+    const [c, o] = pick(rng, ['red', 'green'].flatMap((x) => ['blue', 'yellow'].flatMap((y) => [[x, y], [y, x]]))); const [s, a, b] = shuffle(rng, PATTERN_SHAPES);
+    const choices = shuffle(rng, [`item:${a}-${c}`, `item:${b}-${c}`, `item:${s}-${o}`]); const answer = `item:${s}-${o}`;
+    return { type: 'choice', story: null, prompt: 'Find the two that are the same color, then tap the one that is different.', choices, answer, explain: `Two are ${c}, and this one is ${o}, so it is different.`, visual: null, explainVisual: null,
+      whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3ItemName(x), why: `is ${c}, and another one here is ${c} too, so those two go together.` })), alsoRight: ['A stop sign and a blueberry are different colors, red and blue.'], aboutWords: [`match ${o}`] };
+  },
+  // Color or shape? Two pictures share one and not the other, so the answer is the color half of the time and the shape half.
+  'p4-mc-alike': (rng) => {
+    const color = rng() < 0.5; const c = pickColor(rng); const [s, z] = shuffle(rng, PATTERN_SHAPES); const o = clearOtherColor(rng, c);
+    // The two stand in one order, so the same two pictures the other way round are never dealt as another question.
+    const [a, b] = [{ kind: 'item', shape: s, colour: c }, color ? { kind: 'item', shape: z, colour: c } : { kind: 'item', shape: s, colour: o }].sort((x, y) => (x.shape + x.colour < y.shape + y.colour ? -1 : 1));
+    const choices = shuffle(rng, ['The color', 'The shape']); const answer = color ? 'The color' : 'The shape';
+    return { type: 'choice', story: null, prompt: 'What is the same about these two?', choices, answer, explain: color ? `Both are ${c}, but one is a ${s} and one is a ${z}.` : `Both are ${s}s, but one is ${c} and one is ${o}.`, visual: { kind: 'pair', a, b }, explainVisual: null,
+      whyNot: { [color ? 'The shape' : 'The color']: { name: color ? 'The shape' : 'The color', why: color ? `is not the same, since one is a ${s} and one is a ${z}.` : `is not the same, since one is ${c} and one is ${o}.` } }, alsoRight: [color ? 'A red circle and a red square are the same color.' : 'A big circle and a little circle are the same shape.'], aboutWords: [`match ${c}`] };
+  },
 });
 // Pass QR: the parts of a small letter (Trace h, k, m, r, w and z, trace-small-tall). In plain terms: the lesson says each letter by its parts,
 // its line, its humps and its slants, and shows that a new letter is an old one with one change. Two banks ask about that, beside the lesson's

@@ -318,7 +318,7 @@ if (!ONLY.length) for (const theme of ['light', 'dark']) {
   // educator's own page, so no question shows a stand-in note.
   // First the near miss for that count (round two's code check): the walk-through shows its notes, and pm-same-things' fifth seed,
   // whose pictures wait for paintings, read there, must show some, so a count that could see none fails.
-  const pmHome = early.flatMap((c) => c.modules).find((m) => m.generators.includes('pm-same-things'));
+  const pmHome = early.flatMap((c) => c.modules).find((m) => m.id === 'match-the-things');   // by its name since pass RA: the lesson deals p4-mt-same now, and the older bank, whose pictures wait for paintings, stays for this check
   await page.evaluate((mid) => window.__eduTest.showQuestion('pm-same-things', 5, mid), pmHome.id); await screenIs('practice'); await drawn();
   const walkNotes = ((await CHECK()) || { notes: 0 }).notes;
   await page.evaluate(() => window.__eduTest.goHome()); await screenIs('educator-pick'); await page.waitForTimeout(400);

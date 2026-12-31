@@ -23536,6 +23536,47 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   ok('pre-readers have spoken failure and feelings questions for three early reflections in four', spokenComfort.length * L.WONDER_MAX_REPEATS >= Math.ceil(0.75 * L.COURSES.filter((c) => L.stageForGrade(c.grade) === 'early').reduce((n, c) => n + c.modules.length, 0) / L.WONDER_EVERY));
 })(); }
 
+// The themes take turns for a young child (pass RB, engineer WT; Mikey's answer to Q171, "Yes, take turns by theme"). In plain terms: one
+// child goes through pre-K 3, pre-K 4, kindergarten and grade 1, working every lesson on two days for its star, and answers every Wonder
+// question she is offered. Until pass RB a new question always came before one she had met, so in kindergarten 135 of her 192 were
+// curiosity and 19 hard days. Held now, on every question she meets: in each grade but the last no theme is ahead of another by more
+// than one (in grade 1 the three smaller themes run out, each question met twice); none comes back while its own theme has one she has met
+// fewer times; none comes a third time; the shortest wait between two meetings is 300 other questions or more; and with one round in
+// five gone badly, failure and feelings come after each of those for as long as one is left. A school that kept four hard-day questions
+// waits WONDER_REST others for each, and none it turned off comes. From grade 3 up the order is the one before pass RB, question for
+// question. nextWonder is run from its own source for the plants: the old order (a question rests until every new one is met) and no
+// rest at all, each caught.
+{ await (async () => {
+  const src = String(L.nextWonder); const names = ['WONDER', 'WONDER_EVERY', 'WONDER_MAX_REPEATS', 'WONDER_REST', 'MISS_STREAK', 'wonderReviewState', 'activeEvents', 'isMasteredAttempt', 'missStreak', 'getCourse', 'stageForGrade', 'isWonderOn', 'wonderAllowed', 'wonderCloseness'];
+  const REST = 'turns ? WONDER_REST : Infinity'; const made = (to) => new Function(...names, `return ${src.replace(REST, to)}`)(...names.map((n) => L[n]));
+  const before = made('Infinity'); const noRest = made('0'); const every = L.emptyWonderReview(); const themes = Object.keys(L.WONDER_THEMES);
+  const walk = (grades, { ask = L.nextWonder, review = every, badEach = 0, beside = null } = {}) => { const out = { byGrade: {}, gap: Infinity, most: 0, early: [], off: [], notComfort: [], unlike: [] };
+    let answers = []; let log = []; let at = Date.parse('2027-01-04T00:00:00.000Z'); let n = 0; let rounds = 0; const last = new Map(); const times = new Map(); const met = (id) => times.get(id) || 0;
+    for (const g of grades) { const count = out.byGrade[g] = Object.fromEntries(themes.map((t) => [t, 0]));
+      for (const c of L.COURSES.filter((x) => x.grade === g && !x.consent)) for (let d = 0; d < 2; d++) for (const m of c.modules) {
+        at += 3600e3; rounds += 1; const bad = badEach > 0 && rounds % badEach === 0; const when = new Date(at).toISOString();
+        log.push({ type: 'attempt_completed', at: when, startedAt: when, moduleId: m.id, seed: 1, core: [], review: null, coreCorrect: bad ? 1 : 5, coreTotal: 5 }); if (log.length < L.WONDER_EVERY) continue;
+        const events = [...answers, ...log]; const w = ask(events, c.id, review, L.isPreReader(c.id)); if (beside && (beside(events, c.id, review, L.isPreReader(c.id)) || {}).id !== (w || {}).id) out.unlike.push(`${c.id} ${n}`); if (!w) continue;
+        n += 1; count[w.theme] += 1; if (!L.isWonderOn(review, w.id)) out.off.push(w.id);
+        const pool = L.WONDER.filter((x) => (x.stage || 'early') === (w.stage || 'early') && L.isWonderOn(review, x.id) && (!L.isPreReader(c.id) || Array.isArray(x.simple)));
+        if (pool.some((x) => x.theme === w.theme && L.wonderAllowed(x, c.id, L.stageForGrade(g)) && met(x.id) < met(w.id))) out.early.push(w.id);
+        if (log.some((e) => e.coreCorrect < 4) && !['failure', 'feelings'].includes(w.theme) && pool.some((x) => ['failure', 'feelings'].includes(x.theme) && met(x.id) < L.WONDER_MAX_REPEATS)) out.notComfort.push(w.id);
+        if (last.has(w.id)) out.gap = Math.min(out.gap, n - last.get(w.id)); last.set(w.id, n); times.set(w.id, met(w.id) + 1); out.most = Math.max(out.most, met(w.id));
+        at += 1000; answers = [...answers, L.makeWonderEvent(w.id, m.id, new Date(at).toISOString(), 20, 1)]; log = []; } }
+    return out; };
+  const YOUNG = ['PK3', 'PK4', 'K', '1']; const even = (out) => ['PK3', 'PK4', 'K'].every((g) => { const v = Object.values(out.byGrade[g]); return Math.max(...v) - Math.min(...v) <= 1; });
+  const now = walk(YOUNG); const old = walk(YOUNG, { ask: before });
+  ok(`the four Wonder themes take turns for a child who earns every star from pre-K 3 to grade 1 (kindergarten: ${JSON.stringify(now.byGrade.K)}), no question comes back while its own theme has one she has met fewer times, none comes a third time, and ${now.gap} questions is the shortest wait (Q171; the order before it, planted, gives kindergarten ${JSON.stringify(old.byGrade.K)}, caught)`,
+    src.includes(REST) && even(now) && now.early.length === 0 && now.most === L.WONDER_MAX_REPEATS && now.gap >= 300 && !even(old) && old.byGrade.K.world > 3 * old.byGrade.K['ups-and-downs'], JSON.stringify({ now, old: old.byGrade }));
+  const hard = walk(YOUNG, { badEach: 5 });
+  ok('after a round that went badly failure and feelings still come first for as long as one of them is left, and no question comes back within 200 others with one round in five gone badly', hard.notComfort.length === 0 && hard.early.length === 0 && hard.gap >= 200, JSON.stringify({ gap: hard.gap, notComfort: hard.notComfort.slice(0, 5), early: hard.early.slice(0, 5) }));
+  let kept = every; L.WONDER.filter((w) => (w.stage || 'early') === 'early' && w.theme === 'ups-and-downs').sort((a, b) => Array.isArray(b.simple) - Array.isArray(a.simple)).slice(4).forEach((w) => { kept = L.setWonderOn(kept, w.id, false); });
+  const four = walk(['PK3', 'PK4'], { review: kept }); const hurried = walk(['PK3', 'PK4'], { review: kept, ask: noRest });
+  ok(`a school that kept four hard-day questions waits ${L.WONDER_REST} others for one to come back (${four.gap}), and none it turned off comes (no rest, planted, brings one back after ${hurried.gap}, caught)`, four.gap > L.WONDER_REST && four.off.length === 0 && Object.values(four.byGrade).reduce((t, g) => t + g['ups-and-downs'], 0) === 8 && hurried.gap < 20, JSON.stringify({ four, hurried }));
+  const older = [['3', '4', '5'], ['6', '7', '8'], ['9', '10', '11', '12']].map((g) => walk(g, { beside: before, badEach: 5 }));
+  ok('from grade 3 up the Wonder questions come in the order they came in before pass RB, new ones first, whatever the rounds', older.every((o) => o.unlike.length === 0 && o.early.length === 0) && walk(['K', '1'], { beside: before }).unlike.length > 0, JSON.stringify(older.map((o) => o.unlike.slice(0, 3))));
+})(); }
+
 // Explanations stand on their own (pass JO, Mikey: review the explanatory quality too). A learner hears or reads the
 // explanation after a wrong answer, so it says the answer and the reason in whole sentences instead of continuing a
 // thought ("And in good shape."). Checked for the grades read by hand so far, pre-K through grade 1.
@@ -49547,7 +49588,9 @@ for (const cfg of [
   // The Wonder question met is the one the whole order names, worked out here apart from the app's own sort.
   const day = (n) => new Date(Date.UTC(2026, 8, 1) + n * 3600000).toISOString(); const worked = (id, n) => ({ type: 'attempt_completed', moduleId: id, at: day(n), coreCorrect: 5, core: Array.from({ length: 5 }, () => ({ correct: true })) }); const review = L.emptyWonderReview();
   const order = (events, course) => { const c = L.getCourse(course); const at = (w) => events.filter((e) => e.type === 'wonder_answered' && e.wonderId === w.id); const theme = (w) => w.theme || 'world'; const themeAt = (w) => events.filter((e) => e.type === 'wonder_answered' && theme(L.WONDER.find((x) => x.id === e.wonderId)) === theme(w)).map((e) => e.at).pop() || '';
-    const key = (w) => [String(at(w).length), themeAt(w), at(w).map((e) => e.at).pop() || '', String(L.wonderCloseness(w, course))]; const before = (x, y) => { const i = x.findIndex((v, k) => v !== y[k]); return i >= 0 && x[i] < y[i]; }; const pool = L.WONDER.filter((w) => L.wonderAllowed(w, course, L.stageForGrade(c.grade)) && at(w).length < L.WONDER_MAX_REPEATS); return pool.map((w) => [key(w), w]).reduce((a, b) => (before(b[0], a[0]) ? b : a))[1]; };
+    // A met question rests, for WONDER_REST others in the early years and until every new one is met from grade 3 up (pass RB, Q171).
+    const said = events.filter((e) => e.type === 'wonder_answered'); const rest = L.stageForGrade(c.grade) === 'early' ? L.WONDER_REST : Infinity; const resting = (w) => (at(w).length && said.length - 1 - said.map((e) => e.wonderId).lastIndexOf(w.id) < rest ? '1' : '0');
+    const key = (w) => [resting(w), themeAt(w), String(at(w).length), at(w).map((e) => e.at).pop() || '', String(L.wonderCloseness(w, course))]; const before = (x, y) => { const i = x.findIndex((v, k) => v !== y[k]); return i >= 0 && x[i] < y[i]; }; const pool = L.WONDER.filter((w) => L.wonderAllowed(w, course, L.stageForGrade(c.grade)) && at(w).length < L.WONDER_MAX_REPEATS); return pool.map((w) => [key(w), w]).reduce((a, b) => (before(b[0], a[0]) ? b : a))[1]; };
   const off = []; for (const course of ['first-steps-pk', 'counting-k', 'numbers-1', 'fractions-3'].filter((id) => L.getCourse(id))) { const events = []; for (let n = 0; n < 40; n++) { events.push(worked('count-to-5', n * 3), worked('count-to-10', n * 3 + 1)); const got = L.nextWonder(events, course, review); const want = order(events, course); if (!got || got.id !== want.id) { off.push(`${course} ${n} ${got && got.id} ${want.id}`); break; } events.push({ type: 'wonder_answered', wonderId: got.id, at: day(n * 3 + 2) }); } }
   const once = (f) => /new Map\(fresh\.map\(\(w\) => \[w, wonderCloseness\(w, courseId\)\]\)\)/.test(f) && (f.match(/wonderCloseness\(/g) || []).length === 1; const picks = String(L.nextWonder);
   ok('forty Wonder questions in each of four courses come in the order the rules name, and how close each sits is worked out once (the old sort planted, caught)', off.length === 0 && once(picks) && !once(picks.replace('close.get(a) - close.get(b)', 'wonderCloseness(a, courseId) - wonderCloseness(b, courseId)')), off.join('; '));

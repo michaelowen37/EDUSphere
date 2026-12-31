@@ -171,14 +171,24 @@ theme (world, failure, feelings, ups-and-downs). The pool is every question stil
 this course's stage (early, growing, teen, grown), so courses share a pool. The order
 (nextWonder): after a rough patch since the last answer, a round not passed or
 `MISS_STREAK` (3) misses in a row inside one, the failure and feelings questions come
-first and the ups-and-downs ones next, ahead of the rest; then, within each of those, the
-question answered fewest times comes first, then the one whose theme was met longest ago
-(a theme never met first), then the one answered longest ago, then one written for this
+first and the ups-and-downs ones next, ahead of the rest; then, within each of those, a
+question still resting comes last, then the one whose theme was met longest ago
+(a theme never met first), then the one answered fewest times, then the one answered longest ago, then one written for this
 course before one its stage shares, then one its stage shares before one written for
 another course, and among those one for an earlier grade or this one before one for a
 later grade (since pass QZ, so a child in pre-K is not asked about a class vote, a grade 2
 question, while one of her own or a shared one waits), and questions tied on all of these
-keep the order they are written in. So the questions rotate rather than repeat. Until pass NQ (round one's code
+keep the order they are written in. A question rests from the time it is answered. From pre-K 3 to
+grade 2 it rests until `WONDER_REST` (100) other questions have been answered, about 200 lessons
+worked, so the four themes take turns and a question met once can come back before every
+question of another theme has been met (pass RB, Mikey's answer to Q171, "Yes, take turns by
+theme"), but never while its own theme still has one she has met fewer times. After a rough
+patch there, a failure or feelings question comes first however lately it was met, and an
+ups-and-downs one only once it has rested. From grade 3 up a question rests until every new one has
+been answered, the order every grade had until pass RB, since those stages hold only 10 to 14
+questions on hard days. With every question on, a young child who earns every star waits at
+least 316 other questions, about 630 rounds, for one to come back; after bad rounds only, at least
+160 for a failure or feelings one and 100 for a hard-days one. So the questions rotate rather than repeat. Until pass NQ (round one's code
 reads) this paragraph said a reflection came after every two finished rounds and put the
 theme met longest ago first. Pre-readers only ever draw questions that carry short spoken
 voices (`simple`, four since pass MH). No question is offered more than `WONDER_MAX_REPEATS`

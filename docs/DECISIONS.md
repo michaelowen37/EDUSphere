@@ -11991,7 +11991,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 ## 2026-12-31 (pass RB): a second long story for every course from pre-K 3 to grade 1, a second read of 8,075 questions with the answers hidden, and older banks that name what they ask; the thread on Opus 5.6
 
 - Pass RB was built on December 31, 2026 (UTC), on pass RA's tree, while pass RA's check.sh ran. It goes out after pass RA's pull request, in one of its own. It finishes work that needed no answer from Mikey: EARMARKS L9 for the first band, L83, and one more reading of the band's questions, since he wants the lessons "done and rechecked thoroughly" before the pictures. DELIVERY_RB
-- **No lesson, course, bank or game is new.** What a child meets that is new: eighteen long stories, better words in some forty places, and rounds that ask about more things.
+- **No lesson, course, bank or game is new.** What a child meets that is new: eighteen long stories, better words in some forty places, rounds that ask about more things, and Wonder questions whose four themes take turns.
 
 ### Eighteen second long stories (writers MSA and MSB, Fable 5.2; reader and mender SRB, Opus 5.6; reports/msa.md, msb.md and srb.md)
 
@@ -12057,9 +12057,30 @@ Its records were finished before the last hours of its delivery, so these are wr
 
 - KM found a fault older than this pass and left it: in p4-hard-who a child who taps the last one named was right 62.9 times in 100 in a long round. Four of its ten rows are turned around, and it is 46.9 now (51.1 and 51.0 in the shorter rounds). The rules test now reads the four who banks of those lessons for a tap on the first or the last one named, under the same 56 in 100, and catches the four rows as they stood.
 
+### Wonder questions take turns by theme (engineer WT, Opus 5.6; reports/wt.md)
+
+- **Mikey answered Q171 on its card on December 31, 2026, at 15:25 UTC: "Yes, take turns by theme".** It is built here. Until now a new question always came before one the child had met. There are 196 early questions on curiosity and 80 on each of the other three themes, so a child who earned every star ran out of the three and met little but curiosity in kindergarten.
+- **What changes, from pre-K 3 to grade 2.** The theme met longest ago comes next, and inside it the question met fewest times. So a hard-day question met once can come back while new curiosity questions wait. None comes back while its own theme has one she has met fewer times, and none comes a third time.
+- **After a round that went badly** failure and feelings still come first, and hard days next. A hard-day question must have rested first, which is new.
+- **A question rests until 100 others have been answered** (WONDER_REST, Claude's number, about 200 rounds). With every question on it hardly matters. It is there for a school that has removed most of a theme, where the few left would come round every fourth question. A question the school removed stays out.
+- **Grades 3 to 12 keep the old order.** Those stages hold only 10 to 14 questions on hard days, and turns would use both meetings of each early on. That is Claude's reading: the card spoke of a young child.
+
+| A child who earns every star | Before: curiosity, failure, feelings, hard days | Now |
+|---|---|---|
+| Pre-K 3 (110 questions) | 28, 28, 27, 27 | the same |
+| Pre-K 4 (137) | 34, 34, 35, 34 | the same |
+| Kindergarten (192) | 135, 19, 19, 19 | 48, 48, 48, 48 |
+| Grade 1 (206) | 51, 52, 51, 52 | 57, 50, 50, 49 |
+
+- **A child who works each lesson once** meets the same as before through kindergarten. In grade 1 it was 28, 25, 25 and 25, and it is 26, 26, 25 and 26. Two questions come back there, where none did.
+- **How long before a question comes back.** The shortest wait is 316 other questions, about 630 rounds. It was 432. With one round in five gone badly it is 224, and it was 266. When every other round goes badly it is 101, and it was 79.
+- **What it costs, said plainly.** The three small themes are nearly used up by the end of grade 1, each question met twice. Grade 2 has few lessons today, and a child who has earned every star before it meets almost only curiosity there. It needs its own questions before its lessons are built (EARMARKS L80).
+- **One older fault is left.** In grade 2's writing course one feelings question can come twice running (w-on-paper). It takes a bad round, and a child who has used up every early question on failure and feelings. It could happen before this pass too, and new questions for grade 2 end it (EARMARKS L80).
+- The walks take every course of a grade in the app's order. No screen changed, and nobody looked at one for this.
+
 ### Smaller courses, planned (planner CSP, Opus 5.6; reports/plan-split.md)
 
-- The plan for EARMARKS L82, a must for Mikey, is asked as Q172. Pre-K 3's two courses would become nine, pre-K 4's two ten, and two courses each of kindergarten and grade 1 would be cut in two. Every lesson stays. CSP ran old and new side by side on made-up records and found what breaks, with a test for each. **Nothing of it is in this pass.** It is built after his answer and the usage reset of January 3, 2027.
+- The plan for EARMARKS L82, a must for Mikey, is asked as Q172. Pre-K 3's two courses would become nine, pre-K 4's two ten, and two courses each of kindergarten and grade 1 would be cut in two. Every lesson stays. CSP ran old and new side by side on made-up records and found what breaks, with a test for each. **Nothing of it is in this pass.** Mikey answered on the card at 15:30 UTC on December 31, 2026: "Yes, and open more kindergarten". So the plan is approved as drafted, and it is built after the usage reset of January 3, 2027.
 
 ### Decisions of the lead, for Mikey to change (Claude's; none is his word)
 
@@ -12087,7 +12108,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 - **Tightened.** UNKEYED_BANKS is gone; the 64 banks' keys are read back out of their questions, with four planted faults; What beside the paw prints is refused in Which word asks about someone?; and the who banks' new read, above. This pass moved no limit.
 - **What nobody did, said plainly.** Nobody has heard one of the eighteen stories read aloud. No picture of them is painted. No real phone or tablet was used. The facts the two writers took from web pages were read by them and by nobody after them.
 - **The preview.** PREVIEW_RB
-- **Usage.** No reading was taken when it began. The last one before it was 88 percent of all models and 57 of Fable, on December 31 at 04:52 UTC, while pass RA was built. At its end: USAGE_END_RB
+- **Usage.** No reading was taken when it began. The last one before it was 88 percent of all models and 57 of Fable, on December 31 at 04:52 UTC, while pass RA was built. Mikey's reading at 15:31 UTC, near its end: "93 and 60% now". At its end: USAGE_END_RB
 - **Each model's share of the pass.** Not counted token by token. By run, Fable 5.2 had the two story writers, and Opus 5.6 the rest.
 - **The advisor.** The thread offers no advisor tool, as since pass OG. No line of CLAUDE.md or its parts changed in this pass, so no Fable read of one is owed.
 - **To tell Mikey.**
@@ -12095,7 +12116,9 @@ Its records were finished before the last hours of its delivery, so these are wr
   - Mike's mom is in one of them. She has never been painted, so her look is the writer's: long dark hair in a low bun, tan skin, a coral sweater. He can change it with a word.
   - 8,075 more questions were read with the answers hidden. No answer was wrong. Nine told a thinking child she was wrong, and all are mended. About one question in four has now been read by eye.
   - Some pictures and some of the words after a wrong tap were not judged in that read.
-  - Q172, the smaller courses, waits for his answer. Nothing of it is built.
+  - The four themes of the Wonder questions take turns now, as he chose (Q171). In kindergarten a child who earns every star meets 48 questions on hard days, where she met 19. A question waits for more than 300 others before it comes back, fewer when many rounds go badly.
+  - The smaller courses are approved (Q172), and nothing of them is built. They come after the reset of January 3.
+  - One question waits for him, Q173: whether each finished round earns one game turn. He raised it at 15:31 UTC ("Is there another way to introduce the games so they can play more than before but not so much that they lose momentum in their education?  I remember that was an issue before.").
 - For future passes: what changed: the docs (RULES-AUDIT sections 2, 3, 6 and 9, EARMARKS L9, L83 and A321, CHARACTERS, NEW-CHAT, HANDOFF, PROJECT-CONTEXT), the briefs (docs/INDEPENDENT-CHECKS.md, The keyless read), the tests (rules) and no tool. What the pass learned: a mended question can break the judge that reads it, so the rules blocks that name a mended bank or its lesson run before the mend is called done (the lesson's name finds the checks on the words it says, which the bank's name alone missed); a test that names a lesson's line by its number goes stale when the lesson grows, so it finds the line by its words; a list of kinds that skips what it does not know hides it, so tests/e2e/tile-edges.mjs now fails on a kind of drawing no list names (both mended in pass RA's branch, found while its check.sh ran); and two writers side by side search each other's stories by idea before they write, since two of eighteen had one idea.
 
 ## Open items

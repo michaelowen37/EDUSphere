@@ -108149,6 +108149,13 @@ export const WONDER_EVERY = 2;
 // A question is never offered more than this many times to one student. Once every
 // question in the pool has hit the limit, the reflection is skipped rather than repeated.
 export const WONDER_MAX_REPEATS = 2;
+// How long a question rests before a young child may meet it again (pass RB, Mikey's answer to Q171: "Yes, take turns by theme"). In
+// plain terms: since his answer the four themes take turns from pre-K 3 to grade 2, so a hard-day question met once may come back while
+// curiosity questions she has never met still wait. It rests until this many other Wonder questions have been met, about 200 lessons
+// worked, unless nothing better rested is left. With every question on, each theme holds 80 or more and a question is some 320 others
+// away from its second time, so the rest matters where a school has kept only a few of a theme: those wait their rest, and do not come
+// round every fourth question. The number is Claude's; the turns are Mikey's.
+export const WONDER_REST = 100;
 // A rough patch since the last reflection (Mikey, 2026-09-28): a round that was not passed, or this many misses in a
 // row inside one round. After one, the questions about reframing failure and handling hard feelings come first, ahead
 // of every other question, even ones not yet seen; hard-days questions come next.
@@ -108179,8 +108186,8 @@ export function wonderCloseness(w, courseId) {
 // The reflection a student should meet now, or null if none is due or every question is turned off (since pass NJ every question
 // starts on; until then, none approved).
 // Due means WONDER_EVERY different modules worked since the last reflection was answered. The
-// pool is every question still on for this course or this course's stage, rotated so questions
-// are met evenly, and never more than WONDER_MAX_REPEATS times each.
+// pool is every question still on for this course or this course's stage, rotated so the themes take turns and the
+// questions of a theme are met evenly, and never more than WONDER_MAX_REPEATS times each.
 export function nextWonder(events, courseId, review, preReader = false) {
   const state = wonderReviewState(review);
   const active = activeEvents(events);
@@ -108202,16 +108209,24 @@ export function nextWonder(events, courseId, review, preReader = false) {
   const fresh = pool.filter((w) => (times[w.id] || 0) < WONDER_MAX_REPEATS);
   if (fresh.length === 0) return null;
   // After a rough patch, reframing failure and handling feelings come first, then hard days, then the rest. Otherwise
-  // (and within each of those) the least-answered question comes first, then the theme met longest ago, then the question
-  // answered longest ago. Questions even on all of that go by how close they sit to the child (wonderCloseness, above).
-  const themeLast = {};
-  for (const e of active) if (e.type === 'wonder_answered') { const w = WONDER.find((x) => x.id === e.wonderId); if (w) themeLast[w.theme || 'world'] = e.at; }
+  // (and within each of those) a question still resting comes last, then the theme met longest ago comes first, and inside that
+  // theme the least-answered question, then the one answered longest ago. Questions even on all of that go by how close they sit
+  // to the child (wonderCloseness, above).
+  // From pre-K 3 to grade 2 a question rests for WONDER_REST others, so the themes take turns (pass RB, Mikey's answer to Q171);
+  // after a rough patch a failure or feelings question comes first however lately it was met, and a hard-days one once it has rested.
+  // From grade 3 up it rests until every new one has been met, which is the order every grade had until then: those stages hold
+  // only ten to fourteen questions on hard days, and turns would use both meetings of each in the stage's first year or two.
+  const themeLast = {}; const place = {}; let met = 0;
+  for (const e of active) if (e.type === 'wonder_answered') { met += 1; place[e.wonderId] = met; const w = WONDER.find((x) => x.id === e.wonderId); if (w) themeLast[w.theme || 'world'] = e.at; }
+  const turns = stage === 'early'; const rest = turns ? WONDER_REST : Infinity;
+  const resting = (w) => (times[w.id] && met - place[w.id] < rest ? 1 : 0);
   // Worked out once for each question before the sort, which would ask it thousands of times (pass QZ, the code read).
   const close = new Map(fresh.map((w) => [w, wonderCloseness(w, courseId)]));
-  const comfort = (w) => { if (!roughPatch) return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' ? 1 : 2; };
+  const comfort = (w) => { if (!roughPatch) return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' && !(turns && resting(w)) ? 1 : 2; };
   fresh.sort((a, b) => comfort(a) - comfort(b)
-    || (times[a.id] || 0) - (times[b.id] || 0)
+    || resting(a) - resting(b)
     || String(themeLast[a.theme || 'world'] || '').localeCompare(String(themeLast[b.theme || 'world'] || ''))
+    || (times[a.id] || 0) - (times[b.id] || 0)
     || String(lastAt[a.id] || '').localeCompare(String(lastAt[b.id] || ''))
     || close.get(a) - close.get(b));
   return fresh[0];

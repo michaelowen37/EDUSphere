@@ -5024,7 +5024,56 @@ const qxfPrekOf = (g, q) => {
   if (g === 'qxf-tall-match') { m = /^Which (\w+) is the same height\?$/.exec(p); return m && v[0] === 'one' && v[1] === m[1] ? has(`twin:${show}`) : null; }
   if (g === 'qxf-tall-box') { m = /^Are the two (\w+)s the same height\?$/.exec(p); return m && v[0] === 'tall' && v[1] === m[1] ? yn(v[2] === v[3]) : null; }
   return null; };
+// Pre-K 4's grown banks (pass RA, engineer RP4), read again by this test: PREK_DERIVE's twenty-three entries and the block of the seven lessons both read
+// this. In plain terms: the answer is worked out from the words heard and the picture shown, by tables written here and never copied from the source, and a
+// question outside its own words gives no answer. A story is read by a sign in it (a toaster, a raincloud, a helmet), so two signs for one story fail.
+const RA4_NUM = ['zero', 'one', 'two', 'three', 'four', 'five'];
+const RA4_SIGNS = {
+  next: [[/\btoaster\b/, 'toast'], [/\bbatter\b/, 'pancake'], [/\bhen's nest\b/, 'chick'], [/\bmother dog\b/, 'puppy'], [/\bpajamas\b/, 'bed'], [/\bmud\b/, 'bathtub'], [/\bhelmet\b/, 'bike~red'], [/\bshovel\b/, 'sandbox'], [/\bseed\b/, 'flower'], [/\bsnow\b/, 'snowman']],
+  why: [[/\bmittens\b/, 'snow'], [/\bshade\b/, 'sun'], [/\bover his ears\b/, 'drum'], [/\bsniff\b/, 'flower'], [/\btwigs\b/, 'nest'], [/\bdug a hole\b/, 'bone'], [/\bdrank\b/, 'bottle'], [/\byawned\b/, 'crib']],
+  feel: [[/\blaughed\b|\bdanced\b/, 'happy'], [/\btears\b|\bcried\b/, 'sad'], [/\bNot fair|not fair\b|\bslammed\b/, 'mad'], [/\bhid behind\b|\bshook\b/, 'scared']],
+  need: [[/\bstore\b|\bforget\b|\bglue\b/, 'list'], [/\bbirthday\b|\bsick\b|\bgood friend\b/, 'card'], [/\bfar away\b/, 'envelope'], [/\bcorner\b|\bend of the street\b/, 'sign~stop']],
+  mark: [[/\bway to go\b|\bthe way to\b/, 'arrow'], [/\bmeans love\b|\bI love you\b|\bloves her\b/, 'heart'], [/\bto stop\b/, 'sign~stop']],
+  drew: [[/^I flew a kite!$/, 'kite'], [/^It was my birthday!$/, 'cake'], [/^I built a tall tower!$/, 'tower'], [/^I played outside today!$/, 'outside'], [/^It rained today\.$/, 'rain'], [/^It is time for bed\.$/, 'bedtime']],
+  helper: [[/\bshed\b|\bfire truck\b|\bbarn\b|\bput out fires\b/, 'Firefighter'], [/\bheart\b|\bears\b|\bhospital\b|\bsick\b/, 'Doctor'], [/\bclass\b|\bletters at school\b/, 'Teacher'], [/\bmailbox\b|\bpackage\b|\bhouse to house\b|\bto your home\b|\bmail truck\b/, 'Mail carrier'], [/\bcars\b|\bdriver/, 'Police officer']],
+  needs: [[/\bfirefighter\b/, 'water~hose'], [/\bteacher\b/, 'whiteboard'], [/\bmail carrier\b|\bmail truck\b/, 'envelope'], [/\bpolice officer\b/, 'badge']],
+};
+const RA4_SHARED = /\btogether\b|\bfrom one bowl\b|\bthe same book\b|\bone box\b|\bunder one umbrella\b/; const RA4_UNFAIR = /\bgrabs\b|\bpushes\b|\bnever gets\b|\bhides\b|\bout of \w+'s hands\b|\bwhile \w+ is still\b/;
+const RA4_STARTS = { queen: 'Q', quilt: 'Q', quick: 'Q', quack: 'Q', quiet: 'Q', question: 'Q', van: 'V', volcano: 'V', vest: 'V', vine: 'V', voice: 'V', vet: 'V', very: 'V', 'yo-yo': 'Y', yarn: 'Y', yawn: 'Y', yes: 'Y', yell: 'Y', yellow: 'Y', yard: 'Y' };
+const ra4Of = (g, q) => {
+  const p = q.prompt || ''; const s = q.story || ''; const c = q.choices || []; let m; const has = (x) => (x && c.includes(x) ? x : null); const yn = (b) => has(b ? 'Yes' : 'No');
+  const sign = (t, text) => { const hit = [...new Set(RA4_SIGNS[t].filter(([re]) => re.test(text)).map((r) => r[1]))]; return hit.length === 1 ? hit[0] : null; };
+  const show = q.visual && q.visual.kind === 'twin' ? q.visual.show.split('.') : []; const said = { cracker: 'cracker', apple: 'apple', strawberry: 'berry', strawberrie: 'berry', bone: 'bone', spoon: 'spoon', nest: 'nest', lid: 'lid' }; const thing = (w) => said[String(w).replace(/s$/, '')];
+  const group = (x) => { const k = /^twin:(?:plate|few)\.([a-z]+)\.(\d)$/.exec(x); return k && [k[1], Number(k[2])]; };
+  const ends = (k, more) => { const gs = c.map(group); if (gs.length !== 2 || !gs.every((x) => x && x[0] === k) || gs[0][1] === gs[1][1]) return null; return c[(gs[0][1] > gs[1][1]) === more ? 0 : 1]; };
+  if (g === 'ra4-three-things') { m = /^How many (\w+) (?:are on the plate|do you see)\?$/.exec(p); return m && show[1] === thing(m[1]) ? has(show[2]) : null; }
+  if (g === 'ra4-three-find') { m = /^(\w+) wants (\w+) (\w+)\.$/.exec(s); if (m ? p !== `Which plate is for ${m[1]}?` : !(m = /^(Which) picture shows (\w+) (\w+)\?$/.exec(p))) return null; const hit = c.filter((x) => { const k = group(x); return k && k[0] === thing(m[3]) && k[1] === RA4_NUM.indexOf(m[2]); }); return hit.length === 1 ? hit[0] : null; }
+  if (g === 'ra4-three-hear') { m = /^How many (\w+)s did you hear\?$/.exec(p); const heard = s.replace(/^Listen\. |\.$/g, '').toLowerCase().split(', '); return m && heard.every((x) => x === m[1]) ? has(String(heard.length)) : null; }
+  if (g === 'ra4-three-more' || g === 'ra4-five-plates') { m = /^Which (?:plate|picture) has (more|fewer) (\w+)\?$/.exec(p); return m ? ends(thing(m[2]), m[1] === 'more') : null; }
+  if (g === 'ra4-five-rows') { m = /^Are there (more|fewer) (\w+)s or \1 (\w+)s\?$/.exec(p); return m && show[0] === 'match' && show[1] === m[2] && show[2] !== show[3] ? has(`icon:${(Number(show[2]) > Number(show[3])) === (m[1] === 'more') ? m[2] : m[3]}`) : null; }
+  if (g === 'ra4-five-told') { m = /^Listen\. (\w+) \w+ (\w+) \w+, and (\w+) \w+ (\w+) \w+\.$/.exec(s); const w = /^Who \w+ (more|fewer) \w+\?$/.exec(p); if (!m || !w) return null; const [x, y] = [RA4_NUM.indexOf(m[2]), RA4_NUM.indexOf(m[4])]; return x < 1 || y < 1 || x === y || q.visual.a.count !== x || q.visual.b.count !== y ? null : has((x > y) === (w[1] === 'more') ? m[1] : m[3]); }
+  if (g === 'ra4-turn-now') { const u = /(\w+) is (done|still) /.exec(s); const w = /(\w+) is waiting/.exec(s); return p === 'Whose turn is it now?' && u && w && u[1] !== w[1] ? has(u[2] === 'done' ? w[1] : u[1]) : null; }
+  if (g === 'ra4-turn-share') { const then = /, and then \w+ \w+/.test(s); return p === 'Is this taking turns or sharing?' && then !== RA4_SHARED.test(s) ? has(then ? 'Taking turns' : 'Sharing') : null; }
+  if (g === 'ra4-turn-fair') return p === 'Is that taking turns?' ? yn(!RA4_UNFAIR.test(s)) : null;
+  if (g === 'ra4-help-scene') return has(sign('helper', p));
+  if (g === 'ra4-help-needs') { const k = sign('needs', `${s} ${p}`) || (/^Grandma sent/.test(s) ? 'envelope' : null); return k ? has(`icon:${k}`) : null; }
+  if (g === 'ra4-help-yesno') { m = /^Does an? ([\w ]+?) (put|ride|listen|help|read|write|bring|drive|keep) .*\?$/.exec(p); const who = m && sign('helper', p.replace(m[1], '')); return who ? yn(who.toLowerCase() === m[1]) : null; }
+  if (g === 'ra4-tell-need') { const k = sign('need', s); return k ? has(`icon:${k}`) : null; }
+  if (g === 'ra4-tell-mark') { const k = sign('mark', `${s} ${p}`); return k ? has(`icon:${k}`) : null; }
+  if (g === 'ra4-tell-drew') { if (q.visual) { const d = q.visual.name.replace('drawing~', ''); const hit = c.filter((x) => sign('drew', x) === d); return hit.length === 1 ? hit[0] : null; } m = /^\w+ wants to tell, (.*)$/.exec(s); const d = m && sign('drew', m[1]); return d ? has(`icon:drawing~${d}`) : null; }
+  if (g === 'ra4-tell-match') { m = /^Look at this drawing\. Listen\. (.*)$/.exec(s); const d = m && sign('drew', m[1]); return d ? yn(q.visual.name === `drawing~${d}`) : null; }
+  if (g === 'ra4-qvy-same') { m = /^Which one starts with the same sound as ([\w-]+)\?$/.exec(p); const hit = m && RA4_STARTS[m[1]] ? c.filter((x) => RA4_STARTS[x.slice(5)] === RA4_STARTS[m[1]] && x.slice(5) !== m[1]) : []; return hit.length === 1 ? hit[0] : null; }
+  if (g === 'ra4-qvy-hear') { m = /^Which letter says the sound ([\w-]+) starts with\?$/.exec(p); return m ? has(RA4_STARTS[m[1]]) : null; }
+  if (g === 'ra4-qvy-starts') { m = /^Does ([\w-]+) start with the sound that ([QVY]) says\?$/.exec(p); return m && RA4_STARTS[m[1]] && q.visual.text === m[2] ? yn(RA4_STARTS[m[1]] === m[2]) : null; }
+  if (g === 'ra4-clue-next') { const k = p === 'What will happen next?' ? sign('next', s) : null; return k ? has(`icon:${k}`) : null; }
+  if (g === 'ra4-clue-why') { const k = p === 'Why?' ? sign('why', s) : null; return k ? has(`icon:${k}`) : null; }
+  if (g === 'ra4-clue-feel') { const k = sign('feel', s); return k ? has(`face:${k}`) : null; }
+  return null; };
+const RA4_BANKS = { 'q-v-and-y': ['ra4-qvy-same', 'ra4-qvy-hear', 'ra4-qvy-starts'], 'story-clues': ['ra4-clue-next', 'ra4-clue-why', 'ra4-clue-feel'], 'write-to-tell': ['ra4-tell-need', 'ra4-tell-mark', 'ra4-tell-drew', 'ra4-tell-match'], 'count-to-3': ['ra4-three-things', 'ra4-three-find', 'ra4-three-hear', 'ra4-three-more'], 'more-and-fewer-5': ['ra4-five-plates', 'ra4-five-rows', 'ra4-five-told'], 'helpers-all-around': ['ra4-help-scene', 'ra4-help-needs', 'ra4-help-yesno'], 'taking-turns': ['ra4-turn-now', 'ra4-turn-share', 'ra4-turn-fair'] };
+// A lesson's banks as they stood before pass RA, for the checks that hold an older pass's own banks (its counts, its near misses, its cards). The new banks have a block of their own.
+const gensBeforeRA = (id) => L.getModule(id).generators.filter((g) => !g.startsWith('ra4-'));
 const PREK_DERIVE = {
+  ...Object.fromEntries(Object.values(RA4_BANKS).flat().map((g) => [g, (q) => ra4Of(g, q)])),   // pass RA (engineer RP4)
   // Learning words (pre-K 3): the one just like the picture shown; the one not like the two alike; whether the counted row holds the
   // number asked; the one in the group's color; and the shape the lesson says has those sides or corners.
   'p3-learn-match': (q) => { const v = q.visual || {}; if (q.prompt !== 'Tap the one that matches this one.') return null; const want = v.kind === 'icon' ? `icon:${v.name}` : v.kind === 'item' ? `item:${v.shape}-${v.colour}` : null; return want && q.choices.includes(want) ? want : null; },
@@ -7275,7 +7324,7 @@ const PREK_DERIVE = {
 // Q, V and Y and Write your name (pass NI): their ten banks worked out from what each question says and shows by the test's own tables
 // (NI_LETTERS, NI_FIRST, WYN_NAMES), each near miss caught by the guard it names and no other, as pass NF's are. Round one's code read
 // found the ten banks with re-derivations only, no near miss, no table check and no rule read, and four rules undone together passed.
-{ await (async () => { const D = PREK_DERIVE; const NI_BANKS = [...L.getModule('q-v-and-y').generators, ...L.getModule('write-your-name').generators];
+{ await (async () => { const D = PREK_DERIVE; const NI_BANKS = [...gensBeforeRA('q-v-and-y'), ...L.getModule('write-your-name').generators];
   const otherWord = (w) => Object.keys(NI_FIRST).find((v) => NI_FIRST[v] !== NI_FIRST[w]); const otherLetter = (l) => Object.keys(NI_LETTERS).find((y) => y !== l);
   const NEAR = [
     ['p4-qvy-letter', 'prompt', (x) => ({ ...x, prompt: 'Which letter makes that sound?' })],
@@ -7319,7 +7368,7 @@ const PREK_DERIVE = {
 // kept the big letter first, passed every check): what they print, what their lessons say and draw, the sounds they set side by side and
 // of which kind, what their reasons claim, every kind their lessons model, the code's tables against the test's, and every word asked.
 { await (async () => { const NI_LESSON = { 'p4-qvy': 'q-v-and-y', 'p4-wyn': 'write-your-name' }; const lessonOf = (g) => NI_LESSON[g.split('-').slice(0, 2).join('-')];
-  const BANKS = Object.values(NI_LESSON).flatMap((id) => L.getModule(id).generators); const gen = (g, n) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1));
+  const BANKS = Object.values(NI_LESSON).flatMap(gensBeforeRA); const gen = (g, n) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1));
   const QVY = BANKS.filter((g) => g.startsWith('p4-qvy')); const WYN = BANKS.filter((g) => g.startsWith('p4-wyn'));
   // The near pairs (pass NC to NE's, and pass NI's three: vvv and fff, kwuh and cuh, kwuh and wuh), the sounds Q, V and Y's which-sound
   // bank offers, and its letters' draw, as the lesson's design says them (the blind block below holds what they do to a child's chances).
@@ -8719,7 +8768,7 @@ const PREK_DERIVE = {
 // What happens next?, Story clues, Act it out and Tell it again (pass NP): their twenty banks worked out from what each question says and
 // shows by the test's own tables (NP_N3*, NP_C4*, NP_A3_*, NP_R4_*), each near miss caught by the guard it names and no other: with that
 // guard taken out of its derivation's own text it gets an answer at every seed from 1 to 400, and with it in, none.
-{ await (async () => { const D = PREK_DERIVE; const NPB = ['what-happens-next', 'story-clues', 'act-it-out', 'tell-it-again'].flatMap((id) => L.getModule(id).generators);
+{ await (async () => { const D = PREK_DERIVE; const NPB = ['what-happens-next', 'story-clues', 'act-it-out', 'tell-it-again'].flatMap(gensBeforeRA);
   const ASKS = [...new Set([...Object.values(NP_N3), ...Object.values(NP_C4)].map((s) => s.ask))];
   const otherAsk = (x) => ({ ...x, prompt: ASKS.find((a) => a !== x.prompt) });
   const otherGuess = (guesses) => (x) => { const g = /We guessed (.+?)\./.exec(x.story)[1]; const alt = guesses.find((y) => y !== g); return { ...x, story: x.story.replace(`We guessed ${g}.`, `We guessed ${alt}.`) }; };
@@ -8784,7 +8833,7 @@ const PREK_DERIVE = {
 // What pass NP's twenty banks may and may not do, read over seeds 1 to 400 by the test's own tables.
 { await (async () => { const N3 = L.getModule('what-happens-next'); const C4 = L.getModule('story-clues'); const A3 = L.getModule('act-it-out'); const R4 = L.getModule('tell-it-again');
   const gen = (g, n) => Array.from({ length: n }, (_, i) => L.generateQuestion(g, i + 1)); const lineText = (m) => m.lesson.script.map((l) => l.say).join(' ');
-  const BANKS = [...N3.generators, ...C4.generators, ...A3.generators, ...R4.generators];
+  const BANKS = [...N3.generators, ...gensBeforeRA('story-clues'), ...A3.generators, ...R4.generators];
   const lessonOf = (g) => (/^p3-next-/.test(g) ? N3 : /^p4-clue-/.test(g) ? C4 : /^p3-act-/.test(g) ? A3 : R4);
   // 1. Every story the prediction banks tell is said in its own lesson's lines first, in one of its orders (and every guess-checking
   //    story, feeling, reason and pre-K 4 clue story with its two guesses as the lines say them), every friend and thing the
@@ -14494,7 +14543,7 @@ ok(`every pre-K 3 and First Steps choice question says why each wrong choice doe
   const RULES_Q = 'Who helps everyone follow the rules?';
   const stems11 = (t) => new Set((String(t || '').toLowerCase().match(/[a-z]+/g) || []).map((w) => w.replace(/s$/, '')));
   const tellsRules = (t) => { const s = stems11(t); return ['help', 'everyone', 'follow', 'rule'].every((w) => s.has(w)); };
-  const hBanks = L.getModule('helpers-all-around').generators;
+  const hBanks = gensBeforeRA('helpers-all-around');
   const rulesTold = () => [...new Set(hBanks.flatMap((g) => gen(g, 400).filter((q) => q.prompt !== RULES_Q).flatMap((q) => [q.explain, ...(q.alsoRight || []), ...Object.values(q.whyNot || {}).map((e) => (e && e.why) || '')]).filter(tellsRules).map((t) => `${g}: ${t}`)))];
   const rulesAsked = hBanks.some((g) => gen(g, 400).some((q) => q.prompt === RULES_Q));
   const OLD_POLICE = 'A police officer keeps people safe on the street and helps everyone follow the rules.';
@@ -19160,7 +19209,8 @@ ok('attempt is reproducible from its seed', JSON.stringify(L.buildAttempt('compa
   // Kindergarten Counting's banks with no key (pass QQ), each by name: their lessons key only the questions that would ask one thing twice (a step
   // between two tens, a coin, a word of size), and those lessons' own checks above and below read their rounds for repeats. A bank here that is
   // keyed in any of its questions makes the entry stale, and any other bank with no key fails.
-  const UNKEYED_BANKS = { 'count-to-3': ['p3-how-many', 'p3-tap-group', 'p3-tap-one', 'p3-more', 'p4-how-many-3'], 'tracing-shapes': ['ktr-trace-shape'], 'counting-by-tens': ['kt-how-many-tens', 'kt-tap-tens', 'kt-how-many-groups'], 'longer-and-heavier': ['kl-lined-up', 'kl-start-apart', 'kl-on-a-box', 'kl-fair-start', 'kl-show-me'], 'heavier-and-holds-more': ['kw-balance', 'kw-three', 'kw-pour', 'kw-two-ways'], 'coins-k': ['kc-worth'],
+  // Since pass RA (engineer RP4) More and fewer's five older banks and Taking turns' five too, whose lessons' new banks each name their words.
+  const UNKEYED_BANKS = { 'more-and-fewer-5': ['p4-tap-more-5', 'p4-tap-fewer-5', 'p4-more-close', 'p4-fewer-close', 'p4-looks-like-more'], 'taking-turns': ['pk-turn-choice', 'ck-good-choice', 'pk-whose-turn', 'pk-turn-or-share', 'pk-while-waiting'], 'count-to-3': ['p3-how-many', 'p3-tap-group', 'p3-tap-one', 'p3-more', 'p4-how-many-3'], 'tracing-shapes': ['ktr-trace-shape'], 'counting-by-tens': ['kt-how-many-tens', 'kt-tap-tens', 'kt-how-many-groups'], 'longer-and-heavier': ['kl-lined-up', 'kl-start-apart', 'kl-on-a-box', 'kl-fair-start', 'kl-show-me'], 'heavier-and-holds-more': ['kw-balance', 'kw-three', 'kw-pour', 'kw-two-ways'], 'coins-k': ['kc-worth'],
     // Grade 1's three lessons with one tracing bank among keyed ones (pass QV): a trace may come again, and Q50's checks hold when.
     'writing-numbers': ['qve1-trace-number'], 'drawing-shapes': ['g1-trace-shape'], 'tracing-more-small-letters': ['qvr5-line-trace'] };
   const unkeyedStale = Object.entries(UNKEYED_BANKS).flatMap(([mid, gs]) => gs.filter((g) => !NAMING.includes(mid) || !L.getModule(mid).generators.includes(g) || Array.from({ length: 60 }, (_, i) => L.generateQuestion(g, i + 1)).some((q) => Array.isArray(q.aboutWords))).map((g) => `${mid} ${g}`));
@@ -19175,7 +19225,7 @@ ok('attempt is reproducible from its seed', JSON.stringify(L.buildAttempt('compa
   const four = (ws) => ws.map((w) => ({ aboutWords: [w] }));
   const planted = twice([{ aboutWords: ['birdhouse'] }, { aboutWords: ['doghouse', 'birdhouse'] }]) && !twice([{ aboutWords: ['birdhouse'] }, { aboutWords: ['doghouse'] }])
     && twice(four(['rectangle', 'rectangle', 'circle', 'triangle', 'square']), 4) && !twice(four(['rectangle', 'circle', 'triangle', 'square', 'rectangle']), 4);
-  ok(`a round of the ${NAMING.length} lessons that name their words asks about each word or sentence once while it can (${rows.map(([m, n]) => m + ' ' + n).join(', ')} of 600 rounds; a planted round caught, and a round of Rectangles' four shapes asking about one again second, planted, caught, and fifth, passed), and every question of their rounds carries its key, but the other banks of the ${YESNO_KEYED_ALONE.length} lessons keyed in their yes or no alone, each so keyed, and ${Object.values(UNKEYED_BANKS).flat().length} banks of kindergarten Counting, grade 1's tracing and pre-K 4's One, two, three, each by name (a round with the yes or no's key taken off and one of Three steps with a bank's key taken off, planted, each caught)`, NAMING.length >= 6 && rows.every(([, n]) => n <= 12) && named && planted && aloneStale.length === 0 && unkeyedStale.length === 0 && namedPlants.every(Boolean), JSON.stringify({ rows, aloneStale, unkeyedStale, namedPlants }));
+  ok(`a round of the ${NAMING.length} lessons that name their words asks about each word or sentence once while it can (${rows.map(([m, n]) => m + ' ' + n).join(', ')} of 600 rounds; a planted round caught, and a round of Rectangles' four shapes asking about one again second, planted, caught, and fifth, passed), and every question of their rounds carries its key, but the other banks of the ${YESNO_KEYED_ALONE.length} lessons keyed in their yes or no alone, each so keyed, and ${Object.values(UNKEYED_BANKS).flat().length} banks of kindergarten Counting, grade 1's tracing and pre-K 4's One, two, three, More and fewer and Taking turns, each by name (a round with the yes or no's key taken off and one of Three steps with a bank's key taken off, planted, each caught)`, NAMING.length >= 6 && rows.every(([, n]) => n <= 12) && named && planted && aloneStale.length === 0 && unkeyedStale.length === 0 && namedPlants.every(Boolean), JSON.stringify({ rows, aloneStale, unkeyedStale, namedPlants }));
   // The same as the screen builds a round, the last two rounds' prompts avoided (round two's code read: the echo had only the tries
   // avoid left it), and in a Quick Review, which deals its own questions (buildLightReview).
   const screen = []; const reviews = [];
@@ -24771,7 +24821,7 @@ const moreRightProblems = (L) => { const r = {};
     // Since pass QX 194: grade 1's Tiny helpers in your food, two banks whose reasons name vitamin A or vitamin C, so the letter stays with its word (engineer YK).
     // And 198 with four of grade 1's art banks, a1-right-tool, a1-what-for, a1-pattern-in and a1-where-art-goes, whose reasons open with the word A
     // after the tile's name ("A quilt covers somebody in bed."), so that A keeps to the word before it as a letter would (joiner JQ).
-    joined.size === 194 && joined.has('qwm-ala-facts') && joined.has('qvr1-team-gap') && joined.has('qvr5-word-next') && joined.has('ck-tex-who') && joined.has('tk-keys') && [...joined].filter((g) => lettersK.has(g)).length === 50 && inLessons === 31 && ['p4-daws-letter', 'p4-fix-edit', 'p4-qvy-letter', 'p4-qvy-sound', 'p4-qvy-first', 'p4-qvy-yesno', 'p4-wyn-first', 'p4-wyn-next', 'p4-wyn-last', 'p4-wyn-right', 'p4-aei-first', 'p4-aei-pic', 'p4-aei-both', 'p4-aei-or', 'p4-aei-yesno', 'p4-ou-first', 'p4-ou-pic', 'p4-ou-or', 'p4-ou-yesno', 'p4-sml-tap', 'p4-sml-big', 'p4-sml-same', 'p4-sml-find', 'p4-sml-yesno', 'p4-mark-start', 'p4-space-kind', 'p4-kpuy-tap', 'p4-kpuy-big', 'p4-kpuy-find', 'p4-kpuy-yesno', 'p4-kpuy-same', 'p4-eirt-tap', 'p4-eirt-big', 'p4-eirt-find', 'p4-eirt-yesno', 'p4-eirt-same'].every((g) => joined.has(g)) && !joined.has('p4-ou-name') && ells.size === 95 && [...ells].filter((g) => lettersK.has(g)).length === 37 && [...roundOne].some((g) => !joined.has(g)), JSON.stringify({ joined: joined.size, inLessons, ells: ells.size, roundOne: roundOne.size })); })(); }
+    joined.size === 195 && joined.has('ra4-qvy-hear') && joined.has('qwm-ala-facts') && joined.has('qvr1-team-gap') && joined.has('qvr5-word-next') && joined.has('ck-tex-who') && joined.has('tk-keys') && [...joined].filter((g) => lettersK.has(g)).length === 50 && inLessons === 32 && ['p4-daws-letter', 'p4-fix-edit', 'p4-qvy-letter', 'p4-qvy-sound', 'p4-qvy-first', 'p4-qvy-yesno', 'p4-wyn-first', 'p4-wyn-next', 'p4-wyn-last', 'p4-wyn-right', 'p4-aei-first', 'p4-aei-pic', 'p4-aei-both', 'p4-aei-or', 'p4-aei-yesno', 'p4-ou-first', 'p4-ou-pic', 'p4-ou-or', 'p4-ou-yesno', 'p4-sml-tap', 'p4-sml-big', 'p4-sml-same', 'p4-sml-find', 'p4-sml-yesno', 'p4-mark-start', 'p4-space-kind', 'p4-kpuy-tap', 'p4-kpuy-big', 'p4-kpuy-find', 'p4-kpuy-yesno', 'p4-kpuy-same', 'p4-eirt-tap', 'p4-eirt-big', 'p4-eirt-find', 'p4-eirt-yesno', 'p4-eirt-same'].every((g) => joined.has(g)) && !joined.has('p4-ou-name') && ells.size === 95 && [...ells].filter((g) => lettersK.has(g)).length === 37 && [...roundOne].some((g) => !joined.has(g)), JSON.stringify({ joined: joined.size, inLessons, ells: ells.size, roundOne: roundOne.size })); })(); }
 // The card's and the reason's words (pass NG, round one's screen read): keepLoneCapitals joins a lone capital to the word before it by a
 // no-break space and changes nothing else ("the sound N says", "Does J say", never after a sentence's end, never inside a word), and
 // ellRuns finds every run of small l's that stands as a word (lll, Lll, the lll of fff-lll), never the l's inside a word (all, Bell, hill).
@@ -49248,6 +49298,30 @@ for (const cfg of [
   const wrong = FAULTS.flatMap(([id, fault, old]) => { const w = W[id]; if (!w) return [`${id} is gone`]; return [...(fault(words(w).join(' '), w) ? [id] : []), ...(old.every((t) => fault(t, w)) ? [] : [`${id}, the old words not caught`])]; });
   const bowlFish = (t) => /\bfish in (?:a|the|my|his|her) (?:\w+ )?bowl\b/i.test(t); const bowls = early.filter((w) => words(w).some(bowlFish)).map((w) => w.id);
   ok('nd: eight Wonder questions keep what the read of their voices mended, No to tap for the child who does not feel at home among them, and no early voice keeps a fish in a bowl (the old words planted in each)', wrong.length === 0 && bowls.length === 0 && bowlFish('I had one fish in a bowl on my dresser.') && !bowlFish('A small blue fish was painted in my bowl.'), [...wrong, ...bowls].join(' | '));
+})(); }
+// Pre-K 4's seven thin lessons (pass RA, engineer RP4; Claude's design). In plain terms: a child who did four rounds of Q, V and Y, Story clues, Write to tell,
+// One, two, three, More and fewer, Helpers all around or Taking turns met about a third of the questions again. Each lesson keeps its own banks, id, order and
+// lines, and has more of the same idea. Held here: how many questions a lesson has and how many come back in four rounds; that each of the new banks has one
+// answer, worked out from its own words; that no turn story is a thing two can do at once; and that each kind is asked on a line first. Each is planted.
+{ await (async () => {
+  const back = (LL, id) => { let rep = 0; let all = 0; for (let t = 0; t < 12; t++) { const seen = new Set(); for (let r = 0; r < 4; r++) for (const q of LL.buildAttempt(id, 1000 + t * 97 + r * 13, []).core) { const k = LL.questionKey(q); all++; if (seen.has(k)) rep++; seen.add(k); } } return rep / all; };
+  const pool = (gens) => new Set(gens.flatMap((g) => Array.from({ length: 300 }, (_, i) => L.questionKey(L.generateQuestion(g, i * 7919 + 1))))).size;
+  const ids = Object.keys(RA4_BANKS); const thin = (gensOf) => ids.filter((id) => pool(gensOf(id)) < 55);
+  const many = ids.filter((id) => back(L, id) > 0.2);
+  // The plant: the same lessons with this pass's banks taken out, as pass QZ had them.
+  const old = (id) => [...new Set(L.getModule(id).generators)].filter((g) => !RA4_BANKS[id].includes(g)); const thinOld = thin(old);
+  const backOld = ids.filter((id) => { const m = L.getModule(id); const kept = m.generators; m.generators = kept.filter((g) => !RA4_BANKS[id].includes(g)); const x = back(L, id); m.generators = kept; return x > 0.28; });
+  ok(`ra4: the seven thin lessons of pre-K 4 each hold 55 questions or more, and at most one question in five comes back in four rounds (${many.join(', ') || 'none over'}; the old banks alone are ${thinOld.length} short and ${backOld.length} over)`, thin((id) => [...new Set(L.getModule(id).generators)]).length === 0 && many.length === 0 && thinOld.length === 7 && backOld.length === 7);
+  const wrong = (LL) => Object.values(RA4_BANKS).flat().filter((g) => { for (let i = 1; i <= 400; i++) { const q = LL(g, i); if (ra4Of(g, q) !== q.answer || q.choices.filter((c) => ra4Of(g, { ...q, choices: [c, ...q.choices.filter((x) => x !== c)] }) === c).length > 1) return true; } return false; });
+  const make = (g, i) => L.generateQuestion(g, i); const plant = (id, from, to) => wrong((g, i) => (g === id ? JSON.parse(JSON.stringify(make(g, i)).split(from).join(to)) : make(g, i)));
+  ok('ra4: each new question has one answer, worked out from its words and its picture (a drum handed the grab, a toaster that makes batter and a queen that starts with yuh are planted)', wrong(make).length === 0 && plant('ra4-turn-fair', 'hands it to', 'grabs it from').join() === 'ra4-turn-fair' && plant('ra4-clue-next', 'toaster', 'batter').join() === 'ra4-clue-next' && plant('ra4-qvy-same', 'yarn', 'queen').join() === 'ra4-qvy-same');
+  // Two friends can play with one ball at once, as the lesson's own line says, so no taking turns story is about a ball (the first draft had one).
+  const ballTurn = (list) => list.filter((q) => q.answer === 'Taking turns' && /\bball\b/.test(q.story)); const turnQs = Array.from({ length: 300 }, (_, i) => make('ra4-turn-share', i + 1));
+  ok('ra4: no taking turns story is about a thing two can use at once (a ball thrown by one and then the other is planted; one box of toy cars is sharing)', ballTurn(turnQs).length === 0 && ballTurn([{ story: 'Priya throws the ball, and then Zane throws it.', answer: 'Taking turns' }]).length === 1 && turnQs.some((q) => /one box/.test(q.story) && q.answer === 'Sharing'));
+  // Each kind on a line, by the words its question asks.
+  const ASKED = { 'q-v-and-y': [/Which one starts with the same sound/, /Which letter says the sound quick starts with\?/, /Does volcano start with the sound that V says\?/], 'story-clues': [/toaster\. What will happen next\?/, /scarf\. Why\?/], 'write-to-tell': [/I flew a kite!.*birthday!.*tower!/, /Does it tell us, It rained today\?/], 'count-to-3': [/How many knocks did you hear\?/, /has more strawberries/], 'more-and-fewer-5': [/Which plate has more apples\?/, /Are there more dogs or more bones\?/, /Who found more\?/], 'helpers-all-around': [/Which one will the firefighter use\?/, /Does a teacher put out fires\?/], 'taking-turns': [/Whose turn is it now\?/, /Is that taking turns\?/] };
+  const unasked = (linesOf) => Object.entries(ASKED).flatMap(([id, res]) => res.filter((re) => !linesOf(id).some((x) => re.test(x))).map(() => id)); const linesOf = (id) => L.getModule(id).lesson.script.map((x) => x.say);
+  ok('ra4: each new kind of question is asked on a line of its lesson first, at most sixteen lines (the lines without this pass\'s are planted)', unasked(linesOf).length === 0 && new Set(unasked((id) => linesOf(id).filter((x) => !ASKED[id].some((re) => re.test(x))))).size === 7 && ids.every((id) => linesOf(id).length <= 16));
 })(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

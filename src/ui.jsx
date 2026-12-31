@@ -3061,6 +3061,9 @@ const ICON_LOOKS = {
   'book~kite-back': ({ dk }) => <QR6Book dk={dk} art="kite" part="back" />,
   'book~kite-title': ({ dk }) => <QR6Book dk={dk} art="kite" part="title" />,
   'book~kite-story': ({ dk }) => <QR6Book dk={dk} art="kite" part="story" />,
+  // Hold a book's kite book and duck book upside down (pass RA, RP2): the same covers turned over, as book~down is the first book's.
+  'book~kite-down': ({ dk }) => <g transform="rotate(180 50 50)"><QR6Book dk={dk} art="kite" part="front" /></g>,
+  'book~duck-down': ({ dk }) => <g transform="rotate(180 50 50)"><QR6Book dk={dk} art="duck" part="front" /></g>,
   'book~duck-front': ({ dk }) => <QR6Book dk={dk} art="duck" part="front" />,
   'book~duck-back': ({ dk }) => <QR6Book dk={dk} art="duck" part="back" />,
   'book~duck-title': ({ dk }) => <QR6Book dk={dk} art="duck" part="title" />,

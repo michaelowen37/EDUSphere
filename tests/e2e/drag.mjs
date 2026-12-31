@@ -155,5 +155,22 @@ ok('a drag still works when the browser refuses pointer capture, as Safari can',
     ok('a whole board dragged with every corner cut reaches Done', path[0][0] === 0 && fingers.length < path.length && (await page.locator('.edu-game-box [aria-label="Done"]').count()) === 1); }
   await page.close();
 }
+// All Aboard, a finger that will not wait (pass QZ, the game read and the code read): a child who tapped the train while its last car's praise was
+// said had a full train that never left. With a voice that takes its time, the train is tapped every 100 ms from the second car on, and the
+// next train must come all the same.
+{
+  const page = await setup(false);
+  await page.evaluate(() => { let queue = []; let busy = false; let n = 0; const next = () => { if (busy || !queue.length) return; const u = queue.shift(); busy = true; const my = ++n; setTimeout(() => { if (my !== n) return; if (u.onstart) u.onstart({}); setTimeout(() => { if (my !== n) return; busy = false; if (u.onend) u.onend({}); next(); }, Math.max(150, u.text.length * 25)); }, 20); };
+    Object.defineProperty(window, 'speechSynthesis', { value: { get speaking() { return busy; }, get pending() { return queue.length > 0; }, speak(u) { queue.push(u); next(); }, cancel() { queue = []; busy = false; n += 1; }, getVoices() { return []; }, addEventListener() {}, removeEventListener() {} }, configurable: true }); });
+  await page.evaluate(() => window.__eduTest.openColoring('play:hitch-first-sounds')); await page.waitForTimeout(700);
+  const begin = page.getByRole('button', { name: 'Begin', exact: true }); if (await begin.count()) { await begin.first().click({ force: true }); await page.waitForTimeout(500); }
+  const train = page.locator('.edu-game-box [role=button][aria-label^="The train."]'); const which = () => page.evaluate(() => (document.querySelector('.edu-game-box [role=img][aria-label^="Train "]') || { getAttribute: () => '' }).getAttribute('aria-label'));
+  const words = (await page.locator('[data-hitch-answer]').first().getAttribute('data-hitch-answer')).split(' ');
+  const on = async (w) => { for (let k = 0; k < 40; k++) { if (await page.locator(`[data-hitch-place="${w}"]`).count()) return true; await page.locator(`[data-hitch-car="${w}"]`).click({ force: true }); await train.click({ force: true }); await page.waitForTimeout(150); } return false; };
+  const both = (await on(words[0])) && (await on(words[1])); const first = await which(); const t0 = Date.now(); let taps = 0;
+  while (Date.now() - t0 < 14000 && (await which()) === first) { await train.click({ force: true }); taps += 1; await page.waitForTimeout(100); }
+  ok('in All Aboard a full train leaves and the next one comes, though the train is tapped every 100 ms through the praise', both && taps > 8 && first === 'Train 1 of 3' && (await which()) === 'Train 2 of 3');
+  await page.close();
+}
 await browser.close();
 console.log(`${passed} passed, ${failed} failed`); process.exitCode = failed ? 1 : 0;

@@ -16,6 +16,8 @@
 //   a bank of --whole different questions or fewer is printed whole; a bigger one prints --some of them, as unlike one another as its
 //   seeds give, and says "N of M". --key prints the answers too, after each bank, for the look at the rows a reader marked.
 //   Letters stand for choices only where that makes the table shorter; the list above the table says which is which.
+//      node tools/two-answers.mjs --rules   the five faults a script can see, over pre-K 3 to grade 1 (below); exit code 1 when one stands
+//      node tools/two-answers.mjs --lists   two lists for a reader, never a fault by themselves: reasons with no new word, and who questions of names alone
 // Exit code 0 (it reports; the reader decides), or 2 for an id that is no bank, lesson or course.
 // --selftest: six second right answers that readers found in passes QV and QW, each in words near those it stood in, dealt by chance as
 // its bank dealt it: five are in the table with both right choices on one line, and the sixth, from a bank of thousands, is not, which
@@ -146,12 +148,80 @@ export function selftest(L) {
   console.log(`second right answers shown: ${seenHere} of 6 by the table, ${seenFive} of 6 by five questions a bank`); console.log(`two-answers self-test: ${pass} passed, ${fail} failed`); return fail;
 }
 
+// -----------------------------------------------------------------------------------------------------------------
+// Five faults a script can see with the key in hand (pass QZ, the cross-check of pre-K 3 to grade 1). In plain terms: a cold read of twenty lessons found
+// five with a fault, four of them a second choice a child can fairly defend, and every one had passed a reader who saw the key. Each rule below is
+// one of those faults, read over every question of a bank; the rules test runs them over the whole band, with the old words planted.
+//   order    a question asking later, earlier, before or after (never right after, just before or next) offers one true choice, by the bank's own list
+//   steps    a row called an algorithm leaves out no step between its first and its last
+//   missing  a run of numbers never asks which number is missing, since every number not said is; it asks which was skipped, and offers one such
+//   sameEar  two questions with the same words to the ear, one picture and the same choices have one answer, but where the voice is the lesson
+//   broken   a reason never takes a choice that is a whole sentence as its subject (They wanted colder weather is not it.)
+// A question is a plain row { bank, q, why } (rowsOf), why each wrong choice's sentence as it is said.
+export const BAND = ['PK3', 'PK4', 'K', '1'];
+export const rowsOf = (L, id, seeds = 150) => { const seen = new Map(); for (let s = 1; s <= seeds; s += 1) { const q = L.generateQuestion(id, s); if (q.type !== 'choice') continue;
+  const k = JSON.stringify([q.story, q.prompt, q.answer, [...q.choices].sort(), q.visual]); if (!seen.has(k)) seen.set(k, { bank: id, q, why: Object.entries(q.whyNot || {}).map(([c, e]) => [c, said(L, c, q), L.whyNotSentence(e)]) }); } return [...seen.values()]; };
+// The lists. A day's list is the app's own; the four tales of kindergarten's history are written out here from their lessons' lines, each with the
+// words a question names its things by, so the reading never leans on the bank it reads.
+const TALES = {
+  'ck-sea-order': [['sea.leave', /left Spain/], ['sea.sail', /open ocean/], ['sea.reach', /island/]],
+  'ck-gw-when': [['gw.boy', /a boy/], ['gw.general', /a general/], ['gw.president', /the president/]],
+  'qxd-flag-order': [['ross.visit', /men came/], ['ross.snip', /cut the star|sewed the flag/], ['ross.ship', /flag went up/]],
+  'ck-tex-when': [['tex.mexico', /part of Mexico/], ['tex.own', /its own country/], ['tex.state', /a state/]],
+};
+// Read one by one in pass QZ: the words before, after or later stand in the question, and only one thing offered ever happened there, or only two
+// are offered and one is the earlier. A new bank that asks so joins this set only after such a read, or it goes in a list above.
+const ORDER_TOLD = new Set(['p3-focus-first', 'p3-act-then', 'p3-day-told', 's1-stars', 'qxk-bug-next', 'qvs4-kind-word', 'p3-join-not-now', 'p3-fuel-before', 'sk-plant-which', 'sk-cast-read', 'qwa-first', 'ck-sea-facts', 'qxd-port-then',
+  'qwh-which-source', 'qwj-ona-facts', 'qwm-com-facts', 'qwn-trav-facts', 'qwp-gush-facts', 'qwq-ruby-facts', 'qxk-warm-safe', 'agk-grow-ripe', 'p4-wx-day', 'p4-life-first', 'p4-again-become', 'p4-steps-tips']);
+const ORDER_ASK = /^(?:Which|What|How)\b(?: \w+)?(?: \w+)? (?:comes?|came|happened|was|does|did|do|will)\b.*\b(?:later|earlier|before|after)\b/;
+const NEAR_ASK = /\b(?:right|just) (?:before|after)\b|\bcomes? next\b/;
+export function orderFaults(L, rows, todo = null) {
+  const out = []; const days = { 'p3-day-later': L.OM1_DAY3, 'p4-day-next': L.OM1_DAY4, 'p4-day-before': L.OM1_DAY4 };
+  for (const { bank, q } of rows) { if (!ORDER_ASK.test(q.prompt) || NEAR_ASK.test(q.prompt)) continue; let ok = null; const at = (x) => (list) => list.indexOf(x);
+    if (days[bank]) { const day = days[bank]; const now = at(q.visual.show[0])(day); const up = /\b(?:later|after)\b/.test(q.prompt); ok = (c) => { const i = day.indexOf(String(c).slice(4)); return up ? i > now : i >= 0 && i < now; }; }
+    else if (TALES[bank]) { const tale = TALES[bank]; const bound = (w) => { const m = new RegExp(`\\b${w}\\b(.*?)(?=\\b(?:and )?(?:before|after)\\b|\\?)`).exec(q.prompt); return m ? tale.findIndex(([, re]) => re.test(m[1])) : null; };
+      const lo = bound('after'); const hi = bound('before'); if (lo === -1 || hi === -1) { out.push(`${bank}: a thing its list does not know: ${q.prompt}`); continue; } ok = (c) => { const i = tale.findIndex(([t]) => String(c) === `civic:${t}`); return i >= 0 && (lo === null || i > lo) && (hi === null || i < hi); }; }
+    else { if (todo && !ORDER_TOLD.has(bank)) todo.add(bank); continue; }
+    const right = q.choices.filter(ok); if (right.length !== 1 || right[0] !== q.answer) out.push(`${bank}: ${clean(`${q.story || ''} ${q.prompt}`)} ${right.map((c) => said(L, c, q)).join(' and ')}`); }
+  return out; }
+// A row of steps is steps.<step>.<step>...; the job is the list in QST1_JOBS that holds them all.
+export const stepFaults = (L, rows) => rows.filter(({ q }) => /\b(?:is an algorithm|are the steps) for\b/.test(q.prompt) && /steps\./.test(q.answer)).filter(({ q }) => { const row = String(q.answer).replace(/^.*steps\./, '').split('.'); const job = Object.values(L.QST1_JOBS).find((j) => row.every((s) => j.includes(s)));
+  return !job || row.some((s, i) => i && job.indexOf(s) !== job.indexOf(row[i - 1]) + 1); }).map(({ bank, q }) => `${bank}: ${q.prompt} ${q.answer}`);
+const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']; const TENS = { twenty: 20, thirty: 30 };
+const numberIn = (w) => { const t = String(w).toLowerCase(); if (/^\d+$/.test(t)) return Number(t); if (ONES.includes(t)) return ONES.indexOf(t); const [a, b] = t.split('-'); return TENS[a] === undefined ? null : TENS[a] + (b ? ONES.indexOf(b) : 0); };
+export const missingFaults = (rows) => rows.filter(({ q }) => /\bnumber\b.*\b(?:missing|left out|skip)/.test(q.prompt)).filter(({ q }) => { const run = (String(q.story || '').match(/[A-Za-z]+-[a-z]+|[A-Za-z]+|\d+/g) || []).map(numberIn).filter((n) => n !== null); if (run.length < 3) return false;
+  const unsaid = q.choices.filter((c) => numberIn(c) !== null && !run.includes(numberIn(c))); const inside = unsaid.filter((c) => numberIn(c) > Math.min(...run) && numberIn(c) < Math.max(...run));
+  return (/skip/.test(q.prompt) ? inside : unsaid).length !== 1; }).map(({ bank, q }) => `${bank}: ${q.story} ${q.prompt} ${q.choices.join(', ')}`);
+// The lessons on how a voice says a thing: the voice is what they ask about, so there the ear alone decides.
+export const VOICE_BANKS = new Set(['p3-tone-highlow', 'p3-tone-strong', 'p3-tone-who', 'p4-tone-feel', 'p4-tone-strong', 'qvr4-like-how']);
+const heardWords = (t) => (clean(t).toLowerCase().match(/[a-z0-9']+/g) || []).join(' ');
+export const sameEarFaults = (rows) => { const seen = new Map(); const out = []; for (const { bank, q } of rows) { if (VOICE_BANKS.has(bank)) continue; const k = `${bank}|${heardWords(`${q.story || ''} ${q.prompt}`)}|${JSON.stringify(q.visual || null)}|${[...q.choices].map(String).sort().join('/')}`;
+  if (seen.has(k) && seen.get(k) !== q.answer) out.push(`${bank}: ${clean(`${q.story || ''} ${q.prompt}`)}`); else seen.set(k, q.answer); } return out; };
+// A choice that is a whole sentence: somebody or something, and then what it is or does. How old they were, a stage where people can sing and To tell
+// a grown-up are names of things, which a reason may take as its subject.
+const DOES = '(?:is|are|was|were|am|has|have|had|did|does|do|can|could|will|would|came|went|got|gets|goes|made|makes|took|gave|said|says|saw|began|ended|wants?|likes?|became|kept|knew|read|wrote|built|broke|fell|threw|rode|sat|ran|met|led|won|swallowed|needs?|eats?|lives?|shows?|tells?|knows?|grows?|fits?|works?|comes?|puts?|gives?|feels?|[a-z]{2,}ed)';
+const WHO = '(?:He|She|They|It|I|You|We|There|People|Everybody|Everyone|Nobody|Somebody|(?:The|His|Her|Its|My|Their|Our|One|Two|Both|No|Every|Some|All)(?: [A-Za-z\']+){0,3}|[A-Z][a-z]+(?: [A-Z][a-z]+)?)';
+const WHOLE = new RegExp(`^${WHO}(?: (?:only|never|just|always|still))? ${DOES}\\b`);
+const NAMED = /^(?:How|What|Where|Who|When|Why|Which|To|So|With|Because|If|About|Something|After|Before|In|On|At|For|From|Next|A|An)\b|^(?:The|One|Some|People|Somebody|Nobody)\b[^,]*\b(?:that|who|where|when)\b|^The \w+ of\b/;
+const BROKEN = /^,? (?:(?:is|are) (?:not (?:it|so|why|right|true|one|what)\b|wrong\b|true\b|what\b|something\b|the\b|about\b|from\b)|comes? (?:too|later|sooner|earlier)\b|came\b|happened\b)/;
+export const brokenFaults = (rows) => rows.flatMap(({ bank, why }) => why.filter(([, name, w]) => { const n = name.replace(/[.!?]$/, ''); return w.startsWith(n) && WHOLE.test(n) && !NAMED.test(n) && BROKEN.test(w.slice(n.length)); }).map(([, , w]) => `${bank}: ${w}`));
+// Two lists a reader looks through; neither is a fault by itself. empty: a reason with no word the question and its choice have not said already. who: a
+// who question of names alone, with no picture and nothing told, which only a child who remembers the lesson's people can answer.
+const SMALL = new Set('the a an is are was were not to of in on it its that this what where which who do does did go goes and or for with be so they them he she his her we you your would mean but one right answer'.split(' '));
+const stem = (w) => w.replace(/(?:ing|es|s|ed)$/, ''); const partsOf = (t) => (String(t).toLowerCase().match(/[a-z0-9']+/g) || []);
+export const emptyReasons = (rows) => rows.flatMap(({ bank, q, why }) => why.filter(([, name, w]) => { const known = new Set(partsOf(`${name} ${q.prompt} ${q.story || ''}`).map(stem)); return !/^(?:Yes|No) would/.test(w) && partsOf(w).every((x) => SMALL.has(x) || known.has(stem(x))); }).map(([, , w]) => `${bank}: ${q.prompt} ${w}`));
+export const whoAlone = (rows) => rows.filter(({ q }) => /^Who /.test(q.prompt) && !q.visual && !q.story && q.choices.every((c) => /^[A-Z][a-z]+$/.test(c))).map(({ bank, q }) => `${bank}: ${q.prompt} ${q.choices.join(', ')}`);
+export function bandFaults(L, seeds = 150) { const rows = []; const seen = new Set(); for (const c of L.COURSES) if (BAND.includes(c.grade)) for (const m of c.modules) for (const g of m.generators) if (!seen.has(g)) { seen.add(g); rows.push(...rowsOf(L, g, seeds)); }
+  const todo = new Set(); const order = orderFaults(L, rows, todo); return { banks: seen.size, rows, order, unlisted: [...todo], steps: stepFaults(L, rows), missing: missingFaults(rows), sameEar: sameEarFaults(rows), broken: [...new Set(brokenFaults(rows))] }; }
+
 // Run by hand only (a tool another tool imports does nothing by itself).
 if (process.argv[1] && process.argv[1].endsWith('two-answers.mjs')) {
   const args = process.argv.slice(2); const flag = (n, d) => { const i = args.indexOf(n); return i < 0 ? d : args.splice(i, 2)[1]; };
   const tree = resolve(flag('--tree', join(dirname(fileURLToPath(import.meta.url)), '..'))); const opts = { seeds: Number(flag('--seeds', 1500)), whole: Number(flag('--whole', 40)), some: Number(flag('--some', 12)), key: args.includes('--key') };
   const L = await import(pathToFileURL(join(tree, 'src/logic.mjs')).href);
   if (args.includes('--selftest')) process.exitCode = selftest(L) ? 1 : 0;
+  else if (args.includes('--rules')) { const F = bandFaults(L); for (const k of ['order', 'unlisted', 'steps', 'missing', 'sameEar', 'broken']) { console.log(`${k}: ${F[k].length}`); for (const x of F[k].slice(0, 200)) console.log(`  ${x}`); } process.exitCode = ['order', 'unlisted', 'steps', 'missing', 'sameEar', 'broken'].some((k) => F[k].length) ? 1 : 0; }
+  else if (args.includes('--lists')) { const F = bandFaults(L); for (const [k, list] of [['reasons with no new word', emptyReasons(F.rows)], ['who questions of names alone', whoAlone(F.rows)]]) { const by = new Map(); for (const x of new Set(list)) { const b = x.split(':')[0]; by.set(b, [...(by.get(b) || []), x]); } console.log(`${k}: ${by.size} banks`); for (const [, xs] of by) console.log(`  ${xs[0]}${xs.length > 1 ? ` (${xs.length})` : ''}`); } }
   else { const ids = args.filter((a) => !a.startsWith('--')); const bad = ids.filter((id) => !banksOf(L, id));
     if (!ids.length || bad.length) { console.error(ids.length ? `no bank, lesson or course: ${bad.join(', ')}` : 'name a bank, a lesson or a course'); process.exitCode = 2; }
     else { let banks = 0; let part = 0; let two = 0; let last = null; for (const id of ids) for (const [m, g] of banksOf(L, id)) { if (m && m !== last) { console.log(`\n# ${m.title} (${m.id})`); last = m; } const t = table(L, g, (s) => L.generateQuestion(g, s), opts); console.log(t.text); banks += 1; if (t.shown < t.rows) part += 1; two += t.turned; }

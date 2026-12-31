@@ -1,0 +1,24 @@
+# Words no child may make in Change One Letter or Word Ladder (pass QZ). READ BEFORE OPENING FURTHER: rude and hateful words follow.
+# In plain terms: this list is read only by tools/swap-words.mjs and the rules test, and never goes to a school. The app holds numbers made
+# from these words (SWAP_NEVER in src/logic.mjs), since a school's web filter reads a page's file, and so may a parent.
+# After a change here, run: node tools/swap-words.mjs --write
+# Left out on purpose, being good words that a lesson uses: bat, cut, rob, shut, mug, bone, tat.
+# [slips] is a list of its own: the wrong spellings Spell it in order's questions leave out (QVR9_NEVER in src/logic.mjs, pass QV).
+# [hard] is the worst of them. The rules test holds that none of these stands anywhere in the files a school loads.
+[hard]
+titt shit shite fuck fuc fuq fux cunt cunny slut whore fagg nig nigg wop wog spic spik kike paki dago gook
+twat pricc tard jizz jiz clit cuck lezz
+[other]
+fag prick pric
+ass arse bum butt tit pee poo poop pus piss pis crap dick dic dik cock coc cok cum cun damn dam dammit hell
+hel slit slag slob slop slum scum skank hag nag shag hor hoar ho hoe hos sex sec sek semen gag gay god jew jap
+nip coon chink gyp gun shot shoot bomb bom stab kill kil die dye dies dead ded dum dumb dim fat ugly bad rum
+gin beer wine booze pot drug dope coke cig vape hate rape nude nud lust sin sot sod git hump boob boner boned
+dike dyke pimp puke turd fart bitch bich wench noose nos hang hung hanged grave war lame dork dolt twit wimp
+runt lard chub crip spaz homo cad cadd fug mong hick hic punk pub thug chav stud tush bust tramp scab suck suc
+suk sux smut puss vag anus anal wang dong bong bang shiv shank knob cack cac caca kak kkk mut mutt pig hog rat
+lic sick sic vom gut guts hit bash bite rob robs rot heck hec fok foc fock feck fec shat lush loon loco nutso
+con jip jipp slap smack smac whip thot perv poke bung cuc cuk dink dinc rac rack gat glock pube shith fage
+scat shim boche boch nob wus wuss les lez pish frig prat pox std aid aids fap wap shiz
+[slips]
+cock fag crap cok dung dick tit slag git cum prick hung pric

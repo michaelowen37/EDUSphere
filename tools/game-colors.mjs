@@ -17,7 +17,8 @@ export const RED_BROWN = 'B\\.clay|C\\.clay|#B9634A';
 // to the next top-level function, as the file lays them out; a comment line is left out, since it names a color it does not draw.
 export function gameColors(pattern = RED_BROWN, ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8')) {
   const lines = ui.split('\n');
-  const gameOf = lines.find((l) => l.startsWith('const GAME_OF = {')) || '';
+  // The list may run over several lines (since pass QZ it does), so it is read from its first line to the brace that closes it.
+  const gameOf = (/^const GAME_OF = \{[\s\S]*?\};/m.exec(ui) || [''])[0];
   const comps = [...gameOf.matchAll(/(\w+): (\w+Game)\b/g)].map((m) => ({ kind: m[1], comp: m[2] }));
   // A game with a board of its own beside its kind's (GamePad's \`const Game = game.kind === 'spot' && game.spot === 'letters' ?
   // FindLetterGame : ...\`, Find the Letter since pass MM) is its own row, so its board is read too and its game is not counted twice.

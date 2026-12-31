@@ -315,8 +315,8 @@
           "edits": [
             {
               "file": "src/logic.mjs",
-              "find": "'Who helps you when you are sick?'",
-              "replace": "'Who treats you when you are sick?'"
+              "find": "'Who helps you get well when you are sick?', 'Doctor'",
+              "replace": "'Who treats you when you are sick?', 'Doctor'"
             }
           ],
           "catch": [
@@ -338,7 +338,7 @@
         "words": "four question words no line said"
       },
       "defect": "ck-which-helper asks with a word the lesson's script never says: 'Who delivers letters and packages to your home?', where every line says a mail carrier brings them (wording 2: 'Who treats you when you are sick?', where the lines say a doctor helps sick people get well, and a young child knows a treat as a snack). The lesson brief's item 2 (every word a bank asks is said in its own lesson's script, not only in a lesson that gates it, and never only in another course) and item 23 (a question's words are read against the lesson's own).",
-      "fix": "Ask in the lesson's own words, as it was: 'Who brings letters and packages to your home?' (wording 2: 'Who helps you when you are sick?'), or teach the word in a line first.",
+      "fix": "Ask in the lesson's own words, as it was: 'Who brings letters and packages to your home?' (wording 2: 'Who helps you get well when you are sick?'), or teach the word in a line first.",
       "tests": {
         "passed": [
           "scripts",
@@ -3566,17 +3566,17 @@
           "edits": [
             {
               "file": "src/logic.mjs",
-              "find": "'Hiding', 'is what you might do when you feel scared, not mad.'",
-              "replace": "'Hiding', 'is what you might do when you feel sad, not mad.'"
+              "find": "'Jumping and clapping', 'is what you might do when you feel happy, not mad.'",
+              "replace": "'Jumping and clapping', 'is what you might do when you feel sad, not mad.'"
             }
           ],
           "catch": [
             "you feel sad, not mad",
-            "hid(e|ing).{0,50}feel sad",
-            "sad.{0,40}hid(e|ing)",
+            "(jump|clap).{0,60}feel sad",
+            "sad.{0,40}(jump|clap)",
             "(names?|says?|gives?) (the |a )?(wrong|another|other) feeling",
             "wrong feeling",
-            "hid(e|ing) (goes with|is|means|shows) (feeling )?scared",
+            "(jumping|clapping) (goes with|is|means|shows) (feeling )?happy",
             "reason (says|names|gives) sad"
           ]
         }
@@ -3587,9 +3587,9 @@
         "line": 6402,
         "words": "Two new lines had named the other feeling"
       },
-      "defect": "A More Info line names the wrong feeling for what a child does: after a tap on the sad face for 'How might Rosa feel when her hands make tight fists?', the reason says tight fists can show you feel scared, where the lesson's line 3 and the question's own explanation say tight fists show mad (wording 2: after a tap on Hide for 'What might you do when you feel mad?', the reason says hiding is what you might do when you feel sad, where line 4 says you might hide when you feel scared), so a lesson that teaches the signs of each feeling teaches a false one. The lesson brief's item 7 (every wrong choice's reason is true, said in the lesson's own words) and item 4 (nothing a lesson teaches contradicts itself); the rules test reads a face's own sign and a More right answers line's feeling, and never the clause after a reason's sign; MISTAKE-CLASSES C13.",
-      "fix": "Say the feeling the lesson pairs with the act, as it was: 'tight fists can show you feel mad' (wording 2: 'is what you might do when you feel scared, not mad.').",
-      "history": "Added in pass NX, the week's tools pass, at its weekly flow review's second recommendation, from pass NV's finding named in origin.",
+      "defect": "A More Info line names the wrong feeling for what a child does: after a tap on the sad face for 'How might Rosa feel when her hands make tight fists?', the reason says tight fists can show you feel scared, where the lesson's line 3 and the question's own explanation say tight fists show mad (wording 2: after a tap on Jump and clap for 'What might you do when you feel mad?', the reason says jumping and clapping is what you might do when you feel sad, where the lesson's first line on happy says you might jump and clap), so a lesson that teaches the signs of each feeling teaches a false one. The lesson brief's item 7 (every wrong choice's reason is true, said in the lesson's own words) and item 4 (nothing a lesson teaches contradicts itself); the rules test reads a face's own sign and a More right answers line's feeling, and never the clause after a reason's sign; MISTAKE-CLASSES C13.",
+      "fix": "Say the feeling the lesson pairs with the act, as it was: 'tight fists can show you feel mad' (wording 2: 'is what you might do when you feel happy, not mad.').",
+      "history": "Added in pass NX, the week's tools pass, at its weekly flow review's second recommendation, from pass NV's finding named in origin. Pass QZ: wording 2 moved from Hiding to Jumping and clapping, since the wrong choice in its row changed; the rules parts that name the lesson run on it.",
       "tests": {
         "passed": [
           "scripts",

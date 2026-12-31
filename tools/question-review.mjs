@@ -59,7 +59,7 @@ export function wordingFlags(q) {
   const lastSentence = prompt.split(/(?<=[.?!])(?<!\b(?:Mr|Mrs|Ms|Dr|Jr)\.)(?<!\b[A-Z][a-z]+[ \u00A0][A-Z]\.)(?<!\b[A-Z]\. [A-Z]\.)(?!(?<=(?:^|[\s("“])[A-Z]\.)\s+[A-Z]\.(?:\s|$))\s+(?=[A-Z0-9"'(])/).pop().trim();   // a title before a name never ends one (pass MN)
   const lastWords = lastSentence.replace(/[?.!,;:]/g, ' ').trim().split(/\s+/).filter(Boolean);
   const wholeAsk = lastWords.length >= 3 && /\b(what|how|where|whom|why)\?$/i.test(lastSentence);
-  if (q.type !== 'writing' && q.type !== 'trace' && /\?$/.test(lastSentence) && !/=/.test(prompt) && !wholeAsk && lastWords.length <= 4 && !namesChoices(q, lastSentence) && !VERBS.test(lastSentence) && !/^(who|what|which|where|when|why|how)\b/i.test(lastSentence)) flags.push('fragment');
+  if (q.type !== 'writing' && q.type !== 'trace' && /\?$/.test(lastSentence) && !/=/.test(prompt) && !wholeAsk && lastWords.length <= 4 && !namesChoices(q, lastSentence) && !VERBS.test(lastSentence) && !/^(who|whose|what|which|where|when|why|how)\b/i.test(lastSentence)) flags.push('fragment');
   if (q.type !== 'writing' && /\b(is|are)\?$/.test(lastSentence) && !/^(who|what|which|where|when|why|how|is|are|do|does|can)\b/i.test(lastSentence)) flags.push('trailing');
   if (q.type !== 'writing' && TRAILING.test(prompt) && !/\bthe word \w+\?$/.test(prompt) && !asksHeardWord(q)) flags.push('trailing');
   if (q.type !== 'writing' && q.type !== 'trace' && !/[?]/.test(prompt) && !/=/.test(prompt) && !/\.\.\.$/.test(prompt.trim()) && !IMPERATIVE.test(prompt.trim()) && !IMPERATIVE.test(lastSentence)) flags.push('no-question');

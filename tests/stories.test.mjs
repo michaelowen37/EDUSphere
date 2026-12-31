@@ -980,5 +980,26 @@ for (const [, cs, id] of LONG_ENTRIES) {
   const now = boatOff(line, alt); const planted = boatOff(roundOne(line), roundOne(alt));
   ok('the coloring page for Keeping a friend says its toy sailboat\'s only marks, a smooth round hull and one plain sail, in its scene, check note, prompt and page description, and the page description is the row\'s scene (round one\'s wording planted, caught in all four)',
     now.length === 0 && ['scene', 'check note', 'prompt', 'page'].every((x) => planted.includes(x)) && boatOff(roundOne(line), alt).includes('scene'), `${now.join(', ')}; planted ${planted.join(', ')}`); }
+// What the story read of pass QZ mended in the twelve next long stories, held (writer NC; each rule tried on the words it replaced).
+// In plain terms, three things a machine can see. One: no long story leaves the lone letter a before a comma or a full stop ("It
+// was a, it was a, and there he stopped"), where a voice says the letter's name. Two: a next long story's title is not its own find,
+// read as no run of three words shared between the title and the story's second half, the closing line left out ("The dog who liked
+// the slow parts", where Chloe says at the turn that she likes the slow parts). Three: the title and about line of Counting's next
+// long story never say that a count came out one too many, which is Mike's to find.
+{ const S = await import('../src/stories.mjs');
+  const loneA = (t) => /(^|[\s(])a[,.](\s|$)/.test(t);
+  const long = [...Object.entries(S.COURSE_STORIES), ...Object.entries(S.MASTERY_STORIES)].filter(([, st]) => st && Array.isArray(st.words));
+  const withLoneA = long.filter(([, st]) => st.words.some(loneA)).map(([id]) => id);
+  const toks = (t) => t.toLowerCase().replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const runs = (t) => { const w = toks(t); const o = new Set(); for (let i = 0; i + 3 <= w.length; i += 1) o.add(w.slice(i, i + 3).join(' ')); return o; };
+  const titleTells = (st, title) => { const r = runs(title); return st.words.slice(Math.floor(st.words.length / 2), -1).some((para) => [...runs(para)].some((x) => r.has(x))); };
+  const next = Object.entries(S.MASTERY_STORIES); const telling = next.filter(([, st]) => titleTells(st, st.title)).map(([id]) => id);
+  const dog = S.MASTERY_STORIES['reading-1']; const stairs = S.MASTERY_STORIES['counting-k'];
+  const givesCount = (st) => /too many|fourteen|fifteen/i.test(`${st.title} ${st.about}`);
+  ok(`no long story leaves a lone letter a before a comma or a stop (${long.length} read), no next long story's title shares three words in a row with its second half (${next.length} read), and Counting's never says its count came out one too many (pass QZ's story read; the first draft's lines planted and caught, and the letters a and t pass)`,
+    withLoneA.length === 0 && loneA('It was a, it was a, and there he stopped.') && loneA('and he called it a, he called it a.') && !loneA('The nearest label still had the letters a and t.')
+    && telling.length === 0 && !!dog && titleTells(dog, 'The dog who liked the slow parts') && !titleTells(dog, 'One brown ear')
+    && !!stairs && !givesCount(stairs) && givesCount({ title: 'One stair too many', about: 'a count that came out one too many' }) && !givesCount({ title: 'Dark as a pocket', about: 'two numbers that would not match' }),
+    `lone a: ${withLoneA.join(', ')}; titles: ${telling.join(', ')}`); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

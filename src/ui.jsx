@@ -22923,7 +22923,7 @@ function RampGame({ round, onScore = null, demo = false }) {
   const letGo = () => {
     if (held.current || done || phase !== 'guess') return;
     if (flag === null) { const line = rampLine('flag', name); setNote({ text: line }); speak(line); return; }
-    flags.current = [...flags.current, flag]; setNote(null); setPhase('roll'); hushSpeech(); roll(0);
+    flags.current = [...flags.current, flag]; setNote(null); setPhase('roll'); if (!demo) hushSpeech(); roll(0);   // her tap ends the line that asked for it; the welcome's own voice goes on
   };
   // The flag goes where the finger is, on the floor or over it, and stays there until the thing rolls.
   const place = (e, end) => { const b = svgRef.current.getBoundingClientRect(); const x = ((e.clientX - b.left) / b.width) * 260; const y = 26 + ((e.clientY - b.top) / b.height) * 222; if (y > 158 || x < RAMP_FOOT - 6) return; setFlag(Math.max(0, Math.min(100, Math.round((x - 64) / 1.86)))); setNote(null); if (end && !told.current) { told.current = true; speak(rampLine('go', name)); } };
@@ -22942,7 +22942,7 @@ function RampGame({ round, onScore = null, demo = false }) {
   const rows = [['low', 162], ['tall', 191], ['rug', 220]].map(([id, y]) => ({ id, y, marks: hills.flatMap((h, i) => (h.hill === id && i <= k ? (i < k || done ? h.marks : h.marks.slice(0, seen)) : [])), on: !done && hill === id }));
   return (
     <div className="edu-game-box" data-ramp-hill={done ? 'done' : k} data-ramp-phase={phase} data-ramp-marks={seen === 3 ? marks.join(' ') : ''} data-ramp-at={flag === null ? '' : flag} data-right-hold={note && note.near ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={[...[0, 1, 2, 3].map((i) => rampLine('ask', name, i)), rampLine('sooner', name, 3), rampLine('farther', name, 2), rampLine('near', name, 3), rampLine('end', name)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (phase === 'guess') { setNote(null); ask(rampLine('ask', name, k)); } }} />}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[...[0, 1, 2, 3].map((i) => rampLine('ask', name, i)), rampLine('sooner', name, 3), rampLine('farther', name, 2), rampLine('near', name, 3), rampLine('end', name)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={(mayMove || (demo && !done)) && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!mayMove) return; setNote(null); ask(rampLine('ask', name, k)); }} />}>
         <p data-ramp-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.near ? B.green : B.ink }}>{words}</p>
       </SpokenRow>
       <svg ref={svgRef} viewBox="0 26 260 222" role="group" aria-label="A ramp and a floor" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.17)))', margin: '0 auto' }}>
@@ -23035,13 +23035,15 @@ function ParadeGame({ round, onScore = null, demo = false }) {
   const slide = (e) => { if (drag) { const [x, y] = point(e); setDrag({ x, y }); } };
   const drop = (e) => { if (!drag) return; setDrag(null); if (e.type === 'pointercancel') return; const m = near(...point(e)); if (m) go(m); };
   const words = done ? paradeLine('end', town) : note ? note.text : paradeLine('ask', town, k); useAskAgain(() => ask(paradeLine('ask', town, k)), `${k}.${misses}`, demo || done || gone !== null || !!drag);
-  const over = drag ? near(drag.x, drag.y) : null; const head = drag ? [drag.x - 2, drag.y + 8] : gone === null ? [star[0], star[1] + 6] : along(gone).map((v, i) => v + (i ? 6 : 0));
+  const over = drag ? near(drag.x, drag.y) : null; const head = drag ? [drag.x - 2, drag.y + 8] : gone === null ? [star[0], star[1] + 7] : along(gone).map((v, i) => v + (i ? 7 : 0));
+  // With no voice to say the place, its picture stands over the words, the same picture as in the key.
+  const placePic = canSpeak() || done ? null : <svg viewBox="0 0 100 100" width="42" height="42" role="img" aria-label={`The ${town.want}`} style={{ display: 'block', margin: '0 auto 3px' }}>{QTCEUI_REAL[town.want](3)}<rect x="1.5" y="1.5" width="97" height="97" fill="none" {...qrs4St(3)} /></svg>;
   // The march in order, the leader first; the one who waits at this town's shape comes last, once the parade is there.
   const here = gone !== null && gone >= long - 1 && !joined.includes(town.want) ? [...joined, town.want] : joined;
   return (
     <div className="edu-game-box" data-parade-town={done ? 'done' : k} data-parade-want={done ? '' : town.want} data-parade-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={[paradeLine('ask', { want: 'library' }, 1), paradeLine('hint', { want: 'library', key: { t: 'school' } }, 1, 't'), paradeLine('right', { want: 'library', crosses: true }), paradeLine('end', town)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(paradeLine('ask', town, k)); } }} />}>
-        <p data-parade-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{words}</p>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[paradeLine('ask', { want: 'library' }, 1), paradeLine('hint', { want: 'library', key: { t: 'school' } }, 1, 't'), paradeLine('right', { want: 'library', crosses: true }), paradeLine('end', town)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{placePic}{t}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(paradeLine('ask', town, k)); } }} />}>
+        <p data-parade-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{placePic}{words}</p>
       </SpokenRow>
       {!done && <svg ref={svgRef} viewBox="0 0 154 104" role="group" aria-label="The map and its key" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.1)))', margin: '0 auto' }}>
         <g key={k} className="edu-rise">
@@ -23052,7 +23054,7 @@ function ParadeGame({ round, onScore = null, demo = false }) {
         </g>
         {['s', 't', 'c'].map((m) => { const [x, y] = lotOf(m); return <g key={m} role="button" tabIndex={0} aria-label={`The ${PARADE_SHAPES[m]}`} data-parade-shape={m} data-miss={wrong === m ? '' : undefined} data-demo-drop={demo && m === town.shape ? '' : undefined} onClick={() => go(m)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(m); } }} style={{ cursor: 'pointer' }}><circle cx={x + 2} cy={y + 2} r="16.5" fill={over === m ? 'rgba(242,193,78,0.45)' : 'transparent'} stroke={wrong === m ? B.clay : over === m ? '#8A6100' : 'none'} strokeWidth="2.4" strokeDasharray={wrong === m ? '4 3' : undefined} /></g>; })}
         {gone !== null && joined.map((who, i) => { const d = gone - (i + 1) * 10; if (d <= 0) return null; const [x, y] = along(d); return <g key={who} transform={`translate(${x + 2} ${y + 8}) scale(0.26)`}><ParadeWalker who={who} sw={2.6} /></g>; }).reverse()}
-        <g data-parade-leader="" data-demo-drag={demo && gone === null && !drag ? '' : undefined} aria-label="The leader" transform={`translate(${head[0] + 2} ${head[1] + 2})`} style={{ cursor: 'grab' }}><circle cx="0" cy="-8" r="15" fill="transparent" /><g transform={`scale(${drag ? 0.44 : 0.34})`}><ParadeWalker who="leader" sw={2.4} /></g></g>
+        <g data-parade-leader="" data-demo-drag={demo && gone === null && !drag ? '' : undefined} aria-label="The leader" transform={`translate(${head[0] + 2} ${head[1] + 2})`} style={{ cursor: 'grab' }}><circle cx="0" cy="-8" r="15" fill="transparent" /><g transform={`scale(${drag ? 0.42 : 0.3})`}><ParadeWalker who="leader" sw={2.4} /></g></g>
       </svg>}
       {/* The parade so far, on its street, the leader in front; when everybody is in it, the street is wide and the flags are up. */}
       <svg viewBox={done ? '0 0 154 118' : '0 0 300 58'} data-parade-line={here.length} role="img" aria-label={`${here.length + 1} in the parade`} style={{ display: 'block', width: done ? 'min(100%, max(236px, calc((100vh - 250px) * 1.1)))' : 'min(100%, max(236px, calc((100vh - 250px) * 1.1)))', margin: '6px auto 0' }}>

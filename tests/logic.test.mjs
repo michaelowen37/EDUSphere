@@ -44811,14 +44811,14 @@ const qst2tForm = (p) => p.toLowerCase().replace(/\b(?:asking questions|brainsto
   ok('desk pictures read only what is drawn (pass QS)', ['desk:info.secret', 'desk:kb.q', 'desk:days.sun.rain.sun', 'desk:tower.red.red.blue', 'desk:info.name+', 'desk:info', 'desk:info.name+info.name+info.name+info.name', 'desk:info.toString'].every((c) => L.qst2Of(c) === null) && Object.entries(L.QST2_LISTS || {}).every(([k, o]) => Object.keys(o).every((t) => !!L.qst2Name(`${k}.${t}`) && L.qst2Heard(`${k}.${t}`).length > 0)), 'a near miss was read');
 })(); }
 // What the screen read of five kindergarten courses found and mended (pass QT, SQ1: health, technology, farming, psychology and philosophy).
-// In plain terms: a child's first wrong tap in any of their 165 banks hears why that answer does not fit, never the bare "Not that one."
+// In plain terms: a child's first wrong tap in any of their 171 banks (165 until pass RA's lesson on the land and its eye and ear tests) hears why that answer does not fit, never the bare "Not that one."
 // (What does Cornelius say? heard it six times in ten, because the reasons used a word of the right answer and were held back); the row of
 // blocks she counts has as many blocks as the words say; and the small pictures of two banks stand side by side, not one to a wide bar.
 { await (async () => {
   const BARE = 'Not that one. Have another try.'; const banks = ['health-k', 'tech-k', 'agriculture-k', 'psychology-k', 'philosophy-k'].flatMap((c) => L.getCourse(c).modules.flatMap((m) => m.generators));
   let taps = 0; const held = [];
   for (const g of banks) for (let s = 1; s <= 200; s++) { const q = L.generateQuestion(g, s); if (!Array.isArray(q.choices) || q.type === 'order') continue; for (const c of q.choices) { if (c === q.answer) continue; taps += 1; if (L.preReaderWrongWords(q, c, [c]) === BARE) held.push(`${g} ${s} ${c}`); } }
-  ok(`every first wrong tap in the ${banks.length} banks of five kindergarten courses hears its reason (pass QT, SQ1: ${taps} taps)`, banks.length === 165 && taps > 30000 && held.length === 0, `${held.length}: ${held.slice(0, 12).join(' | ')}`);
+  ok(`every first wrong tap in the ${banks.length} banks of five kindergarten courses hears its reason (pass QT, SQ1: ${taps} taps)`, banks.length === 171 && taps > 30000 && held.length === 0, `${held.length}: ${held.slice(0, 12).join(' | ')}`);
   // Plant: the reason as it was, he feels sick beside the answer I do not feel well, is held back.
   const sick = Array.from({ length: 200 }, (_, i) => L.generateQuestion('hk-medicine-say', i + 1)).find((q) => /do not feel well/.test(q.answer)); const w = sick.choices.find((c) => c !== sick.answer);
   ok('the reason What does Cornelius say? had, he feels sick, is held back, so the check above would name it (pass QT, SQ1)', L.preReaderWrongWords({ ...sick, whyNot: { ...sick.whyNot, [w]: { name: 'That', why: 'is for another time, and he feels sick.' } } }, w, [w]) === BARE);

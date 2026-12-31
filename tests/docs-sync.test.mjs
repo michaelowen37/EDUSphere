@@ -1968,7 +1968,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const logicSrc = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8');
   const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
-  const inWords = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''));
+  const inWords = (n) => (n > 100 && n < 200 ? 'a hundred and ' + inWords(n - 100) : n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? '-' + ONES[n % 10] : ''));
   const lit = (ui.match(/const LIT_LETTER_DARK = '(#[0-9A-F]{6})'/) || [])[1];
   const banks = L.GROWN_UP_CARD_BANKS.size; const letters = [...L.GROWN_UP_CARD_BANKS].filter((b) => !L.GROWN_UP_CARD_OTHER.has(b)).length; const hides = L.GROWN_UP_CARD_HIDES.size;
   // A name the code defines: a word with a capital inside it or capitals joined by underscores, found as a whole word in either source.

@@ -17241,7 +17241,7 @@ function PREK_MODULES() { return [
         // Match the vehicles' is, and worked on a row the app draws: two balls and a star, as icons, since a row cannot hold the outlines
         // the practice draws (so P108 moved to step 5).
         { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two balls are the same, and the star is different.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'star' }] } },
-        { say: 'This butterfly has wings, and this robot has arms and legs.', show: { kind: 'pair', a: { kind: 'art', name: 'butterfly' }, b: { kind: 'art', name: 'robot' } } },
+        { say: 'A butterfly has wings, and this robot has arms and legs.', show: { kind: 'pair', a: { kind: 'art', name: 'butterfly' }, b: { kind: 'art', name: 'robot' } } },
         // Pass RA (engineer RP3): the banks that ask of new things (RP3) each have their facts and their question said here first.
         { say: 'A spoon and a fork are almost alike, and both help you eat. The spoon has a round end for soup, and the fork has points for poking food.', show: { kind: 'pair', a: { kind: 'icon', name: 'spoon' }, b: { kind: 'icon', name: 'fork' } } },
         { say: 'A sock and a mitten both keep you warm. The sock goes on your foot, and the mitten goes on your hand.', show: { kind: 'pair', a: { kind: 'icon', name: 'sock' }, b: { kind: 'icon', name: 'mitten' } } },
@@ -17292,7 +17292,7 @@ function PREK_MODULES() { return [
         { say: 'A duck and a goose both have feathers. The goose has a longer neck.', show: { kind: 'pair', a: { kind: 'icon', name: 'duck' }, b: { kind: 'icon', name: 'goose' } } },
         { say: 'A shark is a fish with lots of sharp teeth. Both a little fish and a shark breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'shark' }, b: { kind: 'icon', name: 'fish' } } },
         { say: 'A seal has flippers, and it comes up to breathe air, just like a whale.', show: { kind: 'icon', name: 'seal' } },
-        { say: 'An otter has thick fur, and it floats on its back. Both an otter and a seal have fur, and both come up to breathe air.', show: { kind: 'pair', a: { kind: 'icon', name: 'otter' }, b: { kind: 'icon', name: 'seal' } } },
+        { say: 'This otter has thick fur, and it floats on its back. An otter and a seal both have fur, and both come up to breathe air.', show: { kind: 'pair', a: { kind: 'icon', name: 'otter' }, b: { kind: 'icon', name: 'seal' } } },
         { say: 'An octopus has eight arms, and a crab has two big claws. Both breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'octopus' }, b: { kind: 'icon', name: 'crab' } } },
         { say: 'This starfish has five arms, and an octopus has eight, so both have arms. A jellyfish has a soft, round top like an umbrella.', show: { kind: 'row', items: [{ kind: 'icon', name: 'starfish' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'jellyfish' }] } },
         { say: 'What is the same about these two? A whale and a fish are different, but both swim.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'icon', name: 'fish' } } },

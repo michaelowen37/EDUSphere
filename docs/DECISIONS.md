@@ -11493,7 +11493,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 
 ### The questions read with their answers hidden (KA, KB and KC, Opus 5.6; reports/ka.md to kc.md)
 
-- 1,287 questions of 43 lessons were answered from the page alone before the key was opened. No key was wrong. The readers asked for 49 changes to the banks, the lines and the reasons, 28 of them musts, and all are in.
+- 1,287 questions of 43 lessons were answered from the page alone before the key was opened. No key was wrong. The readers asked for 49 changes to the banks, the lines and the reasons, 27 of them musts, and all are in.
 - **The largest:** the map lesson put the Wampanoag people only in the past, so a second choice was true; it said Plymouth had one street, against its own source; a firefighter was said not to help sick people, when most of a fire department's calls are for just that; and the voice said mouses and gooses.
 - A screen reader named the red plate of Red and blue "the folded red plate", by what it is made of, a question of a later course. It says the red plate now.
 - READS_RA
@@ -11948,13 +11948,15 @@ Its records were finished before the last hours of its delivery, so these are wr
   - George Washington alone may have six banks and 19 lines, where a lesson of its course has five and 18.
   - Past one hundred may have 18 spoken lines, where it had 15.
   - Four older checks (pass NI's, pass NP's and the two on Helpers) read those lessons' older banks alone, since the new banks have checks of their own; so do the older checks of Look and write and Hold a book.
-  - UNKEYED_BANKS names ten older banks of More and fewer and Taking turns that carry no word for what they are about.
+  - UNKEYED_BANKS names 26 banks that carry no word for what they are about: ten of More and fewer and Taking turns, and 16 of Please and thank you, Talking with a friend, A and B, and Hold a book. Their new banks carry keys, and a lesson with one keyed bank is held to keys in all, but for those named.
+  - DAY_ONE_WAITS, four games, is gone from src/logic.mjs: a game that names its lesson waits for it by rule since Mikey's answer to Q170, and the mazes are let through.
+  - check.sh's limits for the fold check, 9,500 to 13,000 seconds, and the paper edges, 14,000 to 19,000: they took 6,352 and 9,412 seconds beside two other lanes, and a limit stands at about twice a step's time (pass MT). Pass QZ raised both after its run, so the newest recorded run still has the older ones.
 LOOSE_RA
   - Tightened: two limits on a topic asked twice, 43 to 41 and 48 to 40, and a third 29 to 24; SORT_IT_AGAIN and DAY_ONE_WAITS are gone with what they held.
 - **Counts that moved with the work, and are no loosening:** COUNTS_RA
 - **The new checks.** In the rules test: the share of questions that comes back in each grown lesson; every new bank's answer worked out again by the test's own table; each game's rule and its guessers; the games a child had open before this pass, read from the older code's own record; the color names; and a block for each lesson engineer. In coverage: grade 2's national lists whole.
 - **The final read and the short alignment read:** READS_RA
-- **What nobody did, said plainly.** Nobody has heard a voice of this pass. No real phone or tablet was used. No person has played the games. Four facts of the two new lessons were taught before anybody opened a page for them (minerals come from rock, who gives an eye test at school, that the bay is salty, a parking lot by Plymouth's water today): READS_RA.
+- **What nobody did, said plainly.** Nobody has heard a voice of this pass. No real phone or tablet was used. No person has played the games. Four facts were taught before anybody had opened a page for them (minerals come from rock, who gives an eye test at school, that the bay is salty, a parking lot by Plymouth's water today); the accuracy reader (ACR, Fable 5.2; reports/acr.md) opened one for each, and all four hold.
 - **The preview.** PREVIEW_RA
 - **Usage.** 84 percent of all models and 56 of Fable on December 31 at 00:37 UTC, while pass QZ's check.sh ran and this pass had begun; 88 and 57 at 04:52 UTC. At its end: USAGE_END_RA
 - **Each model's share of the pass.** Not counted token by token. By run, Fable 5.2 had the four writers and the accuracy reader, and Opus 5.6 the rest.

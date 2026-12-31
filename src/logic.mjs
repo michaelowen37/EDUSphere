@@ -8189,12 +8189,48 @@ function GRADE1_WRITING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.11D.iv in part (adjectives, including articles; this lesson teaches choosing an adjective, and the articles a, an and the, and leaves out editing the child\'s own draft), and Common Core L.1.1.F in part (use frequently occurring adjectives; this lesson has the child choose them, and leaves out the child using them in a sentence of their own) and L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the articles, and leaves out demonstratives, such as this and that, and the child using them).'],
     generators: ['qvw1-tell-which', 'qvw1-tell-find', 'qvw1-tell-an', 'qvw1-tell-same', 'qvw1-tell-about'],
   },
+  // This, that, these and those (pass RA, engineer RL1; EARMARKS E133 and E151). Quick words reads this, that and these by their print. The one new
+  // thing: the word tells near or far and one or more than one, both at once, so it changes when the speaker walks over or one more comes.
+  {
+    id: 'this-that-these-those',
+    order: 4,
+    title: 'This, that, these and those',
+    tagline: 'Near or far, one or more than one',
+    requires: ['telling-more-words'],
+    requiresWhy: { 'telling-more-words': 'These four little words tell which one you mean, as a, an and the do in Words that tell more.' },
+    lesson: {
+      paragraphs: [
+        'This and that point at one thing. These and those point at more than one.',
+        'This and these are for things near you. That and those are for things far away. When you walk over to a thing, the word can change.',
+      ],
+      keyIdea: 'Ask two things. Is it near or far? Is it one, or more than one?',
+      example: { kind: 'jot', show: 'near.one.hat+far.two.hat', caption: 'This hat is near Tilda. Those hats are far away.' },
+      script: [
+        { say: 'Here is Tilda, with her long red hair. She says, this hat is mine. One hat is right beside her, so she says this.', show: { kind: 'jot', show: 'near.one.hat' } },
+        { say: 'Now the hat is far away. Tilda points at it and says, that hat is mine. That is for one thing far away.', show: { kind: 'jot', show: 'far.one.hat' } },
+        { say: 'Here are two hats, right beside her. She says, these hats are mine. These is for more than one, and near.', show: { kind: 'jot', show: 'near.two.hat' } },
+        { say: 'And here are two hats, far away. She says, those hats are mine. Those is for more than one, and far.', show: { kind: 'jot', show: 'far.two.hat' } },
+        { say: 'So ask two things every time. Is it near or far? Is it one, or more than one?', show: { kind: 'jot', show: 'near.one.hat+far.two.hat' } },
+        { say: 'Tilda says, I like those drums. Which picture goes with it? Those means more than one, and far away, so it is the last picture.', show: { kind: 'jot', show: 'near.two.drum+far.one.drum+far.two.drum' } },
+        { say: 'Sometimes only words tell you. The crayon is in your hand, so you say, this crayon. The boots are way over by the gate, so you say, those boots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'boots' }] } },
+        { say: 'When you move, the word can change. Tilda says, that ball. Then she walks over and picks it up. What does Tilda say now? This ball!', show: { kind: 'jot', show: 'far.one.ball+near.one.ball' } },
+        { say: 'Tilda says, these cups. Then she leaves them there and walks all the way to the gate. Now they are far away, so she says, those cups.', show: { kind: 'jot', show: 'near.two.cup+far.two.cup' } },
+        { say: 'Tilda says, this sock. Then a friend puts one more right beside it. Now there are two, so she says, these socks.', show: { kind: 'jot', show: 'near.one.sock+near.two.sock' } },
+        { say: 'The next word has to agree. We say, this hat, and, these hats. We do not say, these hat.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'this hat' }, b: { kind: 'print', text: 'these hats' } } },
+        { say: 'Which line is right? The top line says, this cup is hot. The bottom line says, these cup is hot. Cup is just one, so the top line is right.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'This cup is hot.' }, b: { kind: 'print', text: 'These cup is hot.' } } },
+        { say: 'Some words do not end in s when there is more than one. We say, this foot, and, these feet.', show: { kind: 'jot', show: 'many.one.foot+many.two.foot' } },
+        { say: 'Your turn, with a grown-up. Put one toy beside you and two toys across the room. Say this, that, these or those for each one. Then walk over there, and say it again!', show: { kind: 'icon', name: 'ball' } },
+      ],
+    },
+    sources: ['Aligned with Common Core L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the four demonstratives, this, that, these and those, and leaves out the articles, which Words that tell more teaches, and the child using them in a sentence of their own).'],
+    generators: ['qra1-this-fit', 'qra1-this-picture', 'qra1-this-place', 'qra1-this-line', 'qra1-this-move'],
+  },
   // When and where words (pass QV, engineer W2). Kindergarten said on, in, by, to and from, and W1's verbs told when by themselves. The one new
   // thing: the order you hear is not always the order it happened, since before and after can turn it around, and yesterday, today and
   // tomorrow name another day when you talk on another day.
   {
     id: 'when-and-where-words',
-    order: 4,
+    order: 5,
     title: 'When and where words',
     tagline: 'What you hear first may not have happened first',
     requires: ['doing-words'],
@@ -8233,7 +8269,7 @@ function GRADE1_WRITING_MODULES() { return [
   // pronoun works only when it fits just one of the people we named, and when it fits two, a careful speaker says the name again.
   {
     id: 'words-for-names',
-    order: 5,
+    order: 6,
     title: 'Words for names',
     tagline: 'She, him, them and mine only work if we know who',
     requires: ['naming-words'],
@@ -8269,11 +8305,48 @@ function GRADE1_WRITING_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.11D.vii in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches all three cases by choosing the word or the line that fits, and leaves out editing the child\'s own draft), and Common Core L.1.1.D in part (use personal, possessive, and indefinite pronouns (e.g., I, me, my; they, them, their, anyone, everything); this lesson teaches the three kinds, with everybody, somebody, nobody, everything, something and nothing for the last, and leaves out anyone and the child using them in a sentence of their own).'],
     generators: ['qvw2-name-who', 'qvw2-name-tell', 'qvw2-name-short', 'qvw2-name-two', 'qvw2-name-yes', 'qvw2-name-all'],
   },
+  // He runs, we run (pass RA, engineer RL1; EARMARKS E133). Doing words gives an s to one bus and none to two. The one new thing: I and you are just one
+  // and take no s, so only he, she and it do; and a day or a month is a name, so a date takes its capitals, where today, morning and summer take none.
+  {
+    id: 'he-runs-we-run',
+    order: 7,
+    title: 'He runs, we run',
+    tagline: 'A verb listens to who does it, and a date gets its capitals',
+    requires: ['doing-words', 'words-for-names'],
+    requiresWhy: { 'doing-words': 'A verb changes to fit who does it, which Doing words begins.', 'words-for-names': 'He, she, it, we and they stand in for names, as Words for names teaches.' },
+    lesson: {
+      paragraphs: [
+        'He runs, she runs, and it runs. The verb gets an s. But I run, you run, we run, and they run, with no s at all.',
+        'Monday is the name of a day, and June is the name of a month. Names get capitals, so days and months do, too.',
+      ],
+      keyIdea: 'He, she and it want an s on the verb. The names of days and months want a capital.',
+      example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'He runs on Monday.' }, b: { kind: 'print', text: 'We run on Monday.' }, caption: 'He runs has an s, and we run does not. Monday has its capital both times.' },
+      script: [
+        { say: 'The duck swims. We can say, he swims, she swims, or, it swims. Just one swims, so the verb gets its s.', show: { kind: 'jot', show: 'do.duck.swim' } },
+        { say: 'Now two ducks swim. They swim, and the s is gone.', show: { kind: 'jot', show: 'two.duck.swim' } },
+        { say: 'Here is the surprise. I am just one, and so are you. But we say, I swim, and, you swim, with no s.', show: { kind: 'jot', show: 'act.swim' } },
+        { say: 'So only he, she and it want that s. I, you, we and they go without it.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'he   she   it' }, b: { kind: 'print', text: 'I   you   we   they' } } },
+        { say: 'Here is the end of a line, digs in the sand. Which word can start it? Digs has its s, so he, she or it can.', show: { kind: 'jot', show: 'act.dig' } },
+        { say: 'This end says, dig in the sand. The s is gone, so I, you, we or they can start it. We dig in the sand!', show: { kind: 'jot', show: 'act.dig' } },
+        { say: 'He runs to the gate. Now say it with we. We run to the gate. The s drops right off.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'He runs.' }, b: { kind: 'print', text: 'We run.' } } },
+        { say: 'Go the other way, and the s comes back. We feed the hens. Say it with she. She feeds the hens.', show: { kind: 'icon', name: 'hen' } },
+        { say: 'Some verbs need more than an s. Wash turns into washes, and catch turns into catches. Go turns into goes!', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'go' }, b: { kind: 'print', text: 'goes' } } },
+        { say: 'Here is a line about a day. He digs on Monday. The big M is there because Monday is the name of a day. It gets a capital, just as your own name does.', show: { kind: 'print', text: 'He digs on Monday.' } },
+        { say: 'A month has a name, too. We swim in June. June gets a capital, and so does every other month.', show: { kind: 'print', text: 'We swim in June.' } },
+        { say: 'Which word needs a capital, today, morning or Friday? Friday is the name of a day. Today and morning are not names, so they start small.', show: { kind: 'print', text: 'today   morning   Friday' } },
+        { say: 'Summer, winter, week and month start small, too. We rest in the summer. Which word gets the capital there? Only the first one.', show: { kind: 'print', text: 'We rest in the summer.' } },
+        { say: 'Now you are the checker. This line has one mistake. It says, we plants corn on Monday. Is it the first word, the verb or the day? It is the verb. We plant.', show: { kind: 'print', text: 'We plants corn on Monday.' } },
+        { say: 'Your turn, with a grown-up. Find today on a calendar, and write the name of the day with its capital. Then say one thing you do every day, and say it again about somebody else.', show: { kind: 'icon', name: 'pencil' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.11D.i in part (complete sentences with subject-verb agreement; this lesson teaches the verb that agrees with he, she, it, I, you, we and they, and leaves out checking that a sentence is complete and editing the child\'s own draft), and Common Core L.1.1.C in part (use singular and plural nouns with matching verbs in basic sentences (e.g., He hops; We hop); this lesson teaches the verb that matches he, we and the other pronouns, and leaves out the nouns, which Doing words teaches, and the child making the sentence) and L.1.2.A in part (capitalize dates and names of people; this lesson teaches the names of days and months, and leaves out the names of people, which Naming words teaches, and the child writing them in a sentence of their own).'],
+    generators: ['qra1-runs-who', 'qra1-runs-say', 'qra1-runs-line', 'qra1-runs-name', 'qra1-runs-fix'],
+  },
   // Fix the sentence (pass QV, engineer W2). Kindergarten checked four things one at a time, in a line with one mistake. The one new thing: one line
   // can hide two or three mistakes, so a writer goes on looking after the first; and the end mark comes from the whole line, never its first word.
   {
     id: 'fix-the-sentence',
-    order: 6,
+    order: 8,
     title: 'Fix the sentence',
     tagline: 'Find one mistake, and then keep looking',
     requires: ['doing-words', 'read-the-sentence'],
@@ -8312,7 +8385,7 @@ function GRADE1_WRITING_MODULES() { return [
   // right size, one time when something happened, and a plan can be a few words that bring the whole day back, with more than one thing in its middle.
   {
     id: 'from-idea-to-plan',
-    order: 7,
+    order: 9,
     title: 'From an idea to a plan',
     tagline: 'Find one small time, and plan it in a few words',
     requires: ['read-the-sentence'],
@@ -8351,7 +8424,7 @@ function GRADE1_WRITING_MODULES() { return [
   // (and one more thing, but a surprise, because a reason), and a detail earns its place when it shows something and belongs to this story.
   {
     id: 'say-more',
-    order: 8,
+    order: 10,
     title: 'A detail that helps',
     tagline: 'Add what a reader wants, and join it with and, but or because',
     requires: ['from-idea-to-plan'],
@@ -8389,7 +8462,7 @@ function GRADE1_WRITING_MODULES() { return [
   // name it, and can tell how much time went by where a child would only say then. Its last two lines can rhyme, which is the poetry in the standard.
   {
     id: 'my-true-story',
-    order: 9,
+    order: 11,
     title: 'My true story',
     tagline: 'Start it, show how it felt, and know when it is over',
     requires: ['say-more'],
@@ -8428,7 +8501,7 @@ function GRADE1_WRITING_MODULES() { return [
   // has to work with nobody there to help, so it lists what you need, answers a reader's question before it is asked, and is tested by doing only what it says.
   {
     id: 'teach-somebody',
-    order: 10,
+    order: 12,
     title: 'How-to pages that work',
     tagline: 'A page that works even when you are not there',
     requires: ['doing-words'],
@@ -8466,7 +8539,7 @@ function GRADE1_WRITING_MODULES() { return [
   // wants a funny part, sad a sad one), and an ending says what you think again in new words, without turning around.
   {
     id: 'what-i-think',
-    order: 11,
+    order: 13,
     title: 'What I think',
     tagline: 'Say what you think of a book, say why, and end it',
     requires: ['read-the-sentence'],
@@ -8505,7 +8578,7 @@ function GRADE1_WRITING_MODULES() { return [
   // whom, what about, is that all, from whom), so a part left out is a question left open. The letters are drawn whole, with their words printed.
   {
     id: 'thank-you-letter',
-    order: 12,
+    order: 14,
     title: 'Thank-you letter',
     tagline: 'Five parts, and each one has a job',
     requires: ['read-the-sentence'],
@@ -8546,7 +8619,7 @@ function GRADE1_WRITING_MODULES() { return [
   // best place to look, and it works the other way round, since what you have in your hand tells which question you can answer.
   {
     id: 'ask-and-look',
-    order: 13,
+    order: 15,
     title: 'Ask and look',
     tagline: 'Your question tells you where to look',
     requires: ['read-the-sentence'],
@@ -8585,7 +8658,7 @@ function GRADE1_WRITING_MODULES() { return [
   // your own words, and then check that it is still true. The best way to tell it also depends on who is listening and where they are.
   {
     id: 'tell-what-you-found',
-    order: 14,
+    order: 16,
     title: 'Tell what you found',
     tagline: 'In your own words, and still true',
     requires: ['ask-and-look'],
@@ -9594,11 +9667,47 @@ function WRITINGK_MODULES() { return [
     sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches a, an and words for size and look, and leaves out the word the and editing the child\'s own draft), K.10D.v in part (prepositions; this lesson teaches on, in, under, by, to and from, and leaves out the others and editing the child\'s own draft) and K.10D.vi in part (pronouns, including subjective, objective, and possessive cases; this lesson teaches the objective and possessive ones, and leaves out the subjective ones, which She, he and they teaches, and editing the child\'s own draft), Texas TEKS Social Studies (Adopted 2026) K.7C in part (describe individual ownership using the words mine and yours; this lesson teaches what each word means by who is talking, and leaves out hearing the child use them), and Common Core L.K.1.E in part (use the most frequently occurring prepositions (e.g., to, from, in, out, on, off, for, of, by, with); this lesson teaches to, from, in, on and by, and leaves out out, off, for, of and with, and hearing the child use them).'],
     generators: ['quc-little-where', 'quc-little-place', 'quc-little-whose', 'quc-little-short', 'quc-little-an', 'quc-little-both'],
   },
+  // A few more little words (pass RA, engineer RL1; EARMARKS E98). The one new thing: some little words come in pairs that undo each other (on and off, in
+  // and out), and one can change a full cup into an empty one (a cup of milk, a cup for milk); and a is any one, where the is the one we both know.
+  {
+    id: 'a-few-more-little-words',
+    order: 4,
+    title: 'A few more little words',
+    tagline: 'Out, off, with, for, of, and a or the',
+    requires: ['little-words-big-jobs'],
+    requiresWhy: { 'little-words-big-jobs': 'It goes on with the little words that change a picture, which Little words, big jobs begins.' },
+    lesson: {
+      paragraphs: [
+        'Out is for something that was in. Off is for something that was on. With means together, and for tells who gets it.',
+        'A cup of milk has milk in it, but a cup for milk can be empty. A ball is any ball at all, and the ball is the one we both know.',
+      ],
+      keyIdea: 'Out goes with in, and off goes with on. With means together. For tells who gets it.',
+      example: { kind: 'jot', show: 'rel.frog.out.box+rel.frog.off.box', caption: 'The frog hops out of the box. The frog hops off the box.' },
+      script: [
+        { say: 'The frog hops out of the box. It was in the box, and now it is coming out.', show: { kind: 'jot', show: 'rel.frog.out.box' } },
+        { say: 'Now the frog hops off the box. It was on the box, way up on top, and it hops down.', show: { kind: 'jot', show: 'rel.frog.off.box' } },
+        { say: 'Which picture goes with the sentence, the dog hops out of the box? In the first one it hops off. In the other one it hops out, so that is the one!', show: { kind: 'jot', show: 'rel.dog.off.box+rel.dog.out.box' } },
+        { say: 'The hat was on my head. Now it is not. It is off my head!', show: { kind: 'icon', name: 'hat' } },
+        { say: 'The milk was in the fridge. Now it is not. It is out of the fridge!', show: { kind: 'icon', name: 'milk' } },
+        { say: 'The book was on the shelf, and nobody took it. So where is the book now? It is still on the shelf.', show: { kind: 'icon', name: 'book' } },
+        { say: 'With means together. The cat is with the duck, so the cat has a friend beside it.', show: { kind: 'jot', show: 'rel.cat.with.duck' } },
+        { say: 'For tells who gets something. This gift is for Emmet, so Emmet gets to open it.', show: { kind: 'pair', a: { kind: 'icon', name: 'gift' }, b: { kind: 'jot', show: 'kid.emmet' } } },
+        { say: 'Tilda bakes a pie for Grandma, with Emmet. Who gets the pie? It is for Grandma. Who helps? Tilda bakes with Emmet, so Emmet helps.', show: { kind: 'icon', name: 'pie' } },
+        { say: 'This is a cup of milk. Of tells what is in it, so there is milk in the cup.', show: { kind: 'icon', name: 'milk' } },
+        { say: 'But a cup for milk can be empty. It is still waiting for its milk. One little word changed the cup!', show: { kind: 'jot', show: 'one.cup' } },
+        { say: 'Here are three balls, all the same. Any one will do, so I say, get a ball.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'ball' }] } },
+        { say: 'Here is just one ball, and we both see it. I say, get the ball, because you know which one I mean.', show: { kind: 'icon', name: 'ball' } },
+        { say: 'Your turn, with a grown-up. Put a sock on your hand, and take it off. Put a toy in a box, and take it out. Then draw a picture for somebody, and tell who it is for.', show: { kind: 'icon', name: 'sock' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (Adopted 2017) K.10D.iv in part (adjectives, including articles; this lesson teaches when to say a and when to say the, and leaves out an and words for size and look, which Little words, big jobs teaches, and editing the child\'s own draft) and K.10D.v in part (prepositions; this lesson teaches out, off, for, of and with, and leaves out the others and editing the child\'s own draft), and Common Core L.K.1.E in part (use the most frequently occurring prepositions (e.g., to, from, in, out, on, off, for, of, by, with); this lesson teaches out, off, for, of and with, and leaves out to, from, in, on and by, which Little words, big jobs teaches, and hearing the child use them).'],
+    generators: ['qra1-few-picture', 'qra1-few-now', 'qra1-few-who', 'qra1-few-full', 'qra1-few-the'],
+  },
   // Check my sentence (pass QU, engineer C). The one new thing: a writer reads the sentence again, and checks four things, one at a time: a big letter
   // first, a big letter on every name, a period, and a letter for every sound. Only words the reading lessons taught are printed.
   {
     id: 'check-my-sentence',
-    order: 4,
+    order: 5,
     title: 'Check my sentence',
     tagline: 'Four things to look for before you are done',
     requires: ['words-by-sight', 'spell-a-word'],
@@ -9635,7 +9744,7 @@ function WRITINGK_MODULES() { return [
   // What a child thinks of a story (pass QU, engineer A3), on the table of tales.
   {
     id: 'what-i-liked',
-    order: 7,   // its place in pass QU's plan of the course
+    order: 8,   // its place in pass QU's plan of the course
     title: 'I Liked It, Because',
     tagline: 'Say what you liked, say why, and use a new word',
     requires: ['find-the-proof'],
@@ -9709,7 +9818,7 @@ function WRITINGK_MODULES() { return [
   },
   {
     id: 'add-a-little-more',
-    order: 5,
+    order: 6,
     title: 'Say a Little More',
     tagline: 'A friend asks, and you add a word or a picture that answers',
     requires: ['plan-my-story'],
@@ -9750,7 +9859,7 @@ function WRITINGK_MODULES() { return [
   // hears a page, tells how it is put together, and picks the page a friend's question asks for. No stove, no blade, nothing small.
   {
     id: 'teach-the-steps',
-    order: 6,   // its place in pass QU's plan of the course
+    order: 7,   // its place in pass QU's plan of the course
     title: 'Teach someone how',
     tagline: 'Steps in order, or all about it',
     requires: ['a-true-book'],
@@ -9791,7 +9900,7 @@ function WRITINGK_MODULES() { return [
   // Look it up together finds a page and stops at a wrong one; What data is (tech-k) asks, counts and measures. Every place and every search is beside a grown-up.
   {
     id: 'find-out-and-show',
-    order: 8,
+    order: 9,
     title: 'Find out, then show it',
     tagline: 'Ask, look, note, show',
     requires: ['teach-the-steps', 'what-is-data'],
@@ -23984,7 +24093,7 @@ function COUNTING_MODULES() { return [
         { say: 'Your turn, with a grown-up. Hold up seven fingers. Your grown-up tells you how many more make ten. Then trade places.', show: { kind: 'fingers', count: 7 } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches the pairs that make ten, and leaves out making the numbers under ten, which Every way to make a number teaches from five up) and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way, e.g., by using objects or drawings, and record each decomposition by a drawing or equation; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten and the child recording each pair with a drawing or an equation) and K.OA.A.4 in part (for any number from 1 to 9, find the number that makes 10 when added to the given number, e.g., by using objects or drawings, and record the answer with a drawing or equation; this lesson teaches finding the number, and leaves out the child recording it with a drawing or an equation).'],
+    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches the pairs that make ten, and leaves out making the numbers under ten, which Every way to make a number teaches) and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way, e.g., by using objects or drawings, and record each decomposition by a drawing or equation; this lesson teaches the pairs that make ten, and leaves out the pairs for the numbers under ten and the child recording each pair with a drawing or an equation) and K.OA.A.4 in part (for any number from 1 to 9, find the number that makes 10 when added to the given number, e.g., by using objects or drawings, and record the answer with a drawing or equation; this lesson teaches finding the number, and leaves out the child recording it with a drawing or an equation).'],
     generators: ['kn-partner', 'kn-frame', 'kn-two-ways', 'kn-take-from-ten', 'kn-one-more-in', 'kn-hidden-number', 'kn-is-ten'],
   },
   {
@@ -24013,19 +24122,19 @@ function COUNTING_MODULES() { return [
         { say: 'One way is missing from this list. Which way is missing? Five and three, because it goes between six and two, and four and four.', show: { kind: 'split', n: 8, gone: 5 } },
         { say: 'He turns one yellow dot over, and it goes back to green. Three and five was eight, and four and four is still eight.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 5 }, b: { kind: 'parts', a: 4, b: 4 } } },
         { say: 'The two parts can trade places. Six and two make eight, and two and six make eight.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 6, b: 2 }, b: { kind: 'parts', a: 2, b: 6 } } },
-        { say: 'We can write a way with numbers, in a number sentence. Five plus two equals seven.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '5 + 2 = 7' } } },
-        { say: 'The plus sign puts five and two together. The equals sign says that is the same number as seven.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '5 + 2 = 7' } } },
+        { say: 'We can write a way with numbers, in a number sentence. Five plus two equals seven. The equals sign says that five and two are the same number as seven.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '5 + 2 = 7' } } },
         { say: 'You can say the whole number first, as in seven equals five plus two, and it is still true.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 2 }, b: { kind: 'letters', text: '7 = 5 + 2' } } },
         { say: 'Which number sentence tells about this picture? There are six green dots and three yellow dots. Six plus three equals nine.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 6, b: 3 }, b: { kind: 'letters', text: '6 + 3 = 9' } } },
         { say: 'Baxter writes, four plus four equals eight. Is it true? Yes! Four dots and four dots make eight dots.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 4, b: 4 }, b: { kind: 'letters', text: '4 + 4 = 8' } } },
         { say: 'Baxter writes, five plus three equals nine. Is it true? No! Five and three make eight, not nine.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 3 }, b: { kind: 'letters', text: '5 + 3 = 9' } } },
         { say: 'There are nine dots in all, and four are out. How many dots are under the cloth? Count on from four, and say five, six, seven, eight, nine. That is five more.', show: { kind: 'split', n: 9, shows: 4 } },
-        { say: 'Turn one dot over, and the number in all stays the same. Go in order, and you find every way with both colors.', show: { kind: 'split', n: 5 } },
+        { say: 'Small numbers have ways, too. Three dots can be two and one, or one and two. How many ways can he make three with both colors? Two, one fewer than the dots.', show: { kind: 'split', n: 3 } },
+        { say: 'Four dots have three ways, three and one, two and two, and one and three. Two dots have just one, one and one. Say two and two, and two and three. Which one does not make four? Two and three.', show: { kind: 'split', n: 4 } },
         { say: 'Now you try, with your grown-up. Cut out seven paper dots, and color one side of each. Toss them, and say the way you made.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'green' }, b: { kind: 'item', shape: 'circle', colour: 'yellow' } } },
       ],
     },
-    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches every way to make each number from five to nine with two groups of dots, and leaves out making ten, which Making ten teaches, and the numbers under five) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches telling a picture of two groups with an adding number sentence, and leaves out number sentences for taking away and the child explaining a strategy in words), and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way, e.g., by using objects or drawings, and record each decomposition by a drawing or equation; this lesson teaches five to nine, and leaves out ten, the numbers under five and the child recording each way with a drawing or an equation).'],
-    generators: ['kw-turn', 'kw-gap', 'kw-next', 'kw-hide', 'kw-sentence', 'kw-true'],
+    sources: ['Aligned with Texas TEKS K.2I in part (compose and decompose numbers up to 10 with objects and pictures; this lesson teaches every way to make each number from two to nine with two groups of dots, and leaves out making ten, which Making ten teaches) and K.3C in part (explain the strategies used to solve problems involving adding and subtracting within 10 using spoken words, concrete and pictorial models, and number sentences; this lesson teaches telling a picture of two groups with an adding number sentence, and leaves out number sentences for taking away and the child explaining a strategy in words), and Common Core K.OA.A.3 in part (decompose numbers less than or equal to 10 into pairs in more than one way, e.g., by using objects or drawings, and record each decomposition by a drawing or equation; this lesson teaches two to nine, and leaves out ten and the child recording each way with a drawing or an equation).'],
+    generators: ['kw-turn', 'kw-gap', 'kw-next', 'kw-hide', 'kw-sentence', 'kw-true', 'qra1-ways-few'],
   },
   {
     id: 'more-and-fewer-10',
@@ -26084,8 +26193,45 @@ function GRADE1_READING_MODULES() { return [
     generators: ['qvr6-r-read', 'qvr6-r-swap', 'qvr6-r-gap', 'qvr6-r-same', 'qvr6-r-line'],
   },
   {
-    id: 'two-words-in-one',
+    id: 'three-at-the-start',
     order: 16,
+    title: 'Spring, squid, shrimp, three',
+    tagline: 'Three letters at the start, and how many sounds they say',
+    lesson: {
+      // New in pass RA (engineer RL1; EARMARKS E147): the starts Three letters together leaves out. The one new thing: a blend can have a team inside it, so
+      // three letters say two sounds in shrimp and three, and three in spring. It stands after The letter r changes a vowel, since sprout, throne and spray need their vowels.
+      prose: true,
+      paragraphs: [
+        'Some words start with three letters in a row. In spring, the letters S, P and R each keep a sound. Say all three.',
+        'In shrimp, S and H work as a team, so its first three letters say two sounds. In three, T and H are the team. In squid, Q and U stick together and say kwuh.',
+      ],
+      keyIdea: 'Spring starts with three sounds. Shrimp and three start with two, because S and H are a team, and so are T and H.',
+      example: { kind: 'letters', text: 'spring shrimp', caption: 'Spring starts with three letters that say three sounds. Shrimp starts with three letters that say two.' },
+      script: [
+        { say: 'Spring starts with S, P and R in a row, and each one keeps its own sound. Sss, puh, rrr. Spring!', show: { kind: 'pair', a: { kind: 'icon', name: 'spring' }, b: { kind: 'letters', text: 'spring', highlight: 'spr' } } },
+        { say: 'Sprout and spray start that way, too. A sprout is a baby plant, and this bottle can spray water.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sprout' }, { kind: 'icon', name: 'spray' }] } },
+        { say: 'Shrimp starts with three letters, too. But S and H are a team, and a team says just one sound. Shh, rrr. Shrimp!', show: { kind: 'pair', a: { kind: 'icon', name: 'shrimp' }, b: { kind: 'letters', text: 'shrimp', highlight: 'shr' } } },
+        { say: 'Shrub and shred start with shh, rrr. A shrub is a small bush. When you shred paper, you tear it into thin strips.', show: { kind: 'row', items: [{ kind: 'icon', name: 'shrub' }, { kind: 'icon', name: 'shred' }] } },
+        { say: 'Three starts with T, H and R, and the letters T and H are a team, too. The thumb sound, rrr. Three!', show: { kind: 'pair', a: { kind: 'icon', name: 'three' }, b: { kind: 'letters', text: 'three', highlight: 'thr' } } },
+        { say: 'Throne and throw start that way. A king sits on a throne, and you throw a ball.', show: { kind: 'row', items: [{ kind: 'icon', name: 'throne' }, { kind: 'icon', name: 'throw' }] } },
+        { say: 'Squid starts with S, Q and U, but Q and U stick together, and they say kwuh. Sss, kwuh. Squid!', show: { kind: 'pair', a: { kind: 'icon', name: 'squid' }, b: { kind: 'letters', text: 'squid', highlight: 'squ' } } },
+        { say: 'Squint starts that way, too. You squint when the light is too bright.', show: { kind: 'icon', name: 'squint' } },
+        { say: 'Say every sound, or the word changes. Take the sss away from spray, and you get pray.', show: { kind: 'print', text: 'spray   pray' } },
+        { say: 'Read the word. How many sounds do its first three letters say? This word says sprint. Sss, puh, rrr. They say three sounds.', show: { kind: 'letters', text: 'sprint', highlight: 'spr' } },
+        { say: 'How many sounds do the first three letters say here? This word says thrill. The thumb sound, rrr. They say two sounds.', show: { kind: 'letters', text: 'thrill', highlight: 'thr' } },
+        { say: 'Which three letters start the picture\'s word? This is a shrimp. You hear shh, and then rrr, so it is the letters S, H and R.', show: { kind: 'pair', a: { kind: 'icon', name: 'shrimp' }, b: { kind: 'print', text: '__imp' } } },
+        { say: 'Now there is no picture at all. How does the word throat start? The thumb sound, rrr. It starts with the letters T, H and R.', show: { kind: 'print', text: 'thr' } },
+        { say: 'Which word goes with this picture? The first one says spout, and the next one says scout. The last one starts with sss, puh, rrr, and it says sprout.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'sprout' }, b: { kind: 'print', text: 'spout   scout   sprout' } } },
+        { say: 'Read this word, and find its picture. Sss, kwuh, the igloo sound, duh. Is it the squid, the shrimp or the spring? It is the squid.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'squid' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'squid' }, { kind: 'icon', name: 'shrimp' }, { kind: 'icon', name: 'spring' }] } } },
+        { say: 'Your turn, with a grown-up. Hunt in a book for words that start the way spring does, or the way three does. Say each one slowly, and count its first sounds on your fingers.', show: { kind: 'icon', name: 'book' } },
+      ],
+    },
+    sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.2B.ii in part (decoding words with initial and final consonant blends, digraphs, and trigraphs; this lesson teaches the starts spr, squ, shr and thr, a blend of three letters, a blend with Q and U, and two blends with a digraph in them, and leaves out the trigraphs and the other blends and digraphs) and 1.2C in part (demonstrate and apply spelling knowledge by: (i) spelling words with closed syllables, open syllables, VCe syllables, vowel teams, and r-controlled syllables; (ii) spelling words with initial and final consonant blends, digraphs, and trigraphs; (iii) spelling words using sound-spelling patterns; and (iv) spelling high-frequency words from a research-based list; this lesson teaches part of (ii), choosing the three letters a word starts with when they are spr, squ, shr or thr, and leaves out the child writing the words, the rest of (ii), and (i), (iii) and (iv)), and Common Core RF.1.3.b in part (decode regularly spelled one-syllable words; this lesson teaches words that start with spr, squ, shr or thr, and leaves out the other patterns).'],
+    generators: ['qra1-spr-read', 'qra1-spr-word', 'qra1-spr-count', 'qra1-spr-gap', 'qra1-spr-start'],
+  },
+  {
+    id: 'two-words-in-one',
+    order: 17,
     title: 'Two words in one',
     tagline: 'Joined whole, or squeezed',
     lesson: {
@@ -26122,7 +26268,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'one-or-more',
-    order: 17,
+    order: 18,
     title: 'More than one',
     tagline: 'An S, or an E and an S',
     lesson: {
@@ -26157,7 +26303,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'now-or-done',
-    order: 18,
+    order: 19,
     title: 'Now or done',
     tagline: 'The endings that tell when',
     lesson: {
@@ -26192,7 +26338,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'every-beat-has-a-vowel',
-    order: 19,
+    order: 20,
     title: 'Every beat has a vowel',
     tagline: 'How to read a word with two beats',
     lesson: {
@@ -26231,7 +26377,7 @@ function GRADE1_READING_MODULES() { return [
   // idea past kindergarten's Words we know by sight: the words a reader mixes up are one letter apart (then, than, them), and the line says which one is right.
   {
     id: 'quick-words-1',
-    order: 20,
+    order: 21,
     title: 'Quick words you can sound out',
     tagline: 'Sound it out, then know it fast',
     lesson: {
@@ -26268,7 +26414,7 @@ function GRADE1_READING_MODULES() { return [
   // rule (said beside paid). The new idea: two words can sound just the same and be written two ways (there and their, to and two), and only the line says which.
   {
     id: 'quick-words-2',
-    order: 21,
+    order: 22,
     title: 'Quick words with a part to learn',
     tagline: 'One part to learn by heart',
     lesson: {
@@ -26305,7 +26451,7 @@ function GRADE1_READING_MODULES() { return [
   // word was used (at six answers when, the red one answers which, by bus answers how), so a reader can work backwards. Pre-K 4 asked what who and where words ask for.
   {
     id: 'quick-words-3',
-    order: 22,
+    order: 23,
     title: 'Quick words that ask and tell',
     tagline: 'The answer tells you what was asked',
     lesson: {
@@ -26340,7 +26486,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'spell-it-in-order',
-    order: 23,
+    order: 24,
     title: 'Spell every sound',
     tagline: 'A tile for each sound, in order',
     lesson: {
@@ -26376,7 +26522,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'which-spelling',
-    order: 24,
+    order: 25,
     title: 'One sound, two spellings',
     tagline: 'What comes right before it?',
     lesson: {
@@ -26414,7 +26560,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-the-sentence',
-    order: 25,
+    order: 26,
     title: 'Read the sentence',
     tagline: 'From the capital to the end mark',
     lesson: {
@@ -26450,7 +26596,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'read-it-like-talk',
-    order: 26,
+    order: 27,
     title: 'Read it like talking',
     tagline: 'Put the words in groups',
     lesson: {
@@ -26486,7 +26632,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'fix-it-as-you-read',
-    order: 27,
+    order: 28,
     title: 'Does it make sense?',
     tagline: 'Stop, look and fix it',
     lesson: {
@@ -26522,7 +26668,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'what-happened',
-    order: 28,
+    order: 29,
     title: 'What happened?',
     tagline: 'Tell it again, and keep it true',
     lesson: {
@@ -26557,7 +26703,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'tracing-more-small-letters',
-    order: 29,
+    order: 30,
     title: 'Tall, small and hanging',
     tagline: 'Where each letter sits on the lines',
     needsTouch: true,
@@ -26595,7 +26741,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-3',
-    order: 30,
+    order: 31,
     title: 'Write a word',
     tagline: 'Close together, all on one line',
     requires: ['tracing-more-small-letters'],
@@ -26631,7 +26777,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-4',
-    order: 31,
+    order: 32,
     title: 'Write a sentence',
     tagline: 'A big letter, finger spaces and an end mark',
     requires: ['trace-small-letters-3'],
@@ -26668,7 +26814,7 @@ function GRADE1_READING_MODULES() { return [
   },
   {
     id: 'trace-small-letters-5',
-    order: 32,
+    order: 33,
     title: 'Write your answer',
     tagline: 'The question lends you its words',
     requires: ['trace-small-letters-4'],
@@ -74741,7 +74887,7 @@ const qq6Dots = (n, colour = '') => `${qq6Word(n)} ${colour}${colour ? ' ' : ''}
 // always the same, so it never tells how many are under it. Without it, the list of the ways to make n (five to nine), one row of dots for
 // each number of green dots from the most to the fewest, or only the rows named, with the row called gone drawn as an empty box.
 export function qq6Split(v) {
-  if (!v || !Number.isInteger(v.n) || v.n < 5 || v.n > 9) return null;
+  if (!v || !Number.isInteger(v.n) || v.n < (v.shows === undefined ? 2 : 5) || v.n > 9) return null;   // two, three and four since pass RA (engineer RL1), as lists alone
   if (v.shows !== undefined) return Number.isInteger(v.shows) && v.shows >= 1 && v.shows < v.n ? { n: v.n, cloth: true, shows: v.shows, rows: [] } : null;
   const list = v.rows === undefined ? Array.from({ length: v.n - 1 }, (_, i) => v.n - 1 - i) : v.rows;
   if (!Array.isArray(list) || !list.length || !list.every((a, i) => Number.isInteger(a) && a >= 1 && a < v.n && (i === 0 || a < list[i - 1]))) return null;
@@ -77674,7 +77820,7 @@ export const G1_WORDS = {
   ck: ['duck', 'sock', 'rock', 'lock', 'clock', 'truck', 'block', 'brick'], ng: ['ring', 'king', 'wing', 'swing', 'string'], wh: ['whisk'] };
 // The words whose t and h buzz, with the voice on (that), and not with air alone (thumb). A word with both would need its own row.
 export const G1_BUZZY = new Set(['this', 'that', 'them', 'then', 'than', 'thus', 'the']);
-const G1_TEAMS = { sh: 'shh', ch: 'the chair sound', th: 'the thumb sound', ck: 'cuh', ng: "sing's last sound", wh: 'wuh', ll: 'lll', ss: 'sss', ff: 'fff', zz: 'zzz', se: 'sss', tch: 'the chair sound', dge: 'juh' };
+const G1_TEAMS = { sh: 'shh', ch: 'the chair sound', th: 'the thumb sound', ck: 'cuh', ng: "sing's last sound", wh: 'wuh', ll: 'lll', ss: 'sss', ff: 'fff', zz: 'zzz', se: 'sss', tch: 'the chair sound', dge: 'juh', qu: 'kwuh' };
 const G1_LETTERS = { ...CONSONANT_SOUND, k: 'cuh', v: 'vvv', x: 'cuh-sss', y: 'yuh', z: 'zzz' };
 // A word's letters and teams in order: ship is sh, i, p.
 // A vowel that says its name is one part of its own (pass QV, engineer r2): a team (ai, igh), a vowel with a silent e after the next sound (cape is c,
@@ -77691,7 +77837,7 @@ const G1_COW = new Set(['cow', 'owl', 'crown', 'clown', 'down', 'brown', 'gown',
 const G1_FOOT = new Set(['book', 'foot', 'hook', 'wood', 'good', 'took', 'cook', 'stood', 'hood', 'shook', 'brook', 'look', 'wool']);
 const G1_HOME = { oi: ['boy', 'joy', 'toy'], oy: ['boy', 'joy', 'toy'], ou: ['cow', 'now', 'how'], 'ow~': ['cow', 'now', 'how'], oo: ['moon', 'zoo', 'too'], ew: ['moon', 'zoo', 'too'], 'oo~': ['book', 'good', 'look'], aw: ['saw', 'jaw', 'law'], ar: ['car', 'far', 'jar'], or: ['corn', 'for', 'born'], er: ['bird', 'her', 'fur'], ir: ['bird', 'her', 'fur'], ur: ['bird', 'her', 'fur'] };
 const G1_SAID = { oi: 'oy', oy: 'oy', ou: 'ow', 'ow~': 'ow', oo: 'ooh', ew: 'ooh', 'oo~': 'the vowel sound in book', aw: 'aw', ar: 'the vowel sound in car', or: 'or', er: 'er', ir: 'er', ur: 'er' };
-const G1_CUT = /igh|tch|dge|ai|ay|ee|ea|oa|ow|oi|oy|ou|oo|ew|aw|ar|or|er|ir|ur|se$|sh|ch|th|ck|ng|wh|ll|ss|ff|zz|[a-z]/g;
+const G1_CUT = /igh|tch|dge|qu|ai|ay|ee|ea|oa|ow|oi|oy|ou|oo|ew|aw|ar|or|er|ir|ur|se$|sh|ch|th|ck|ng|wh|ll|ss|ff|zz|[a-z]/g;
 export const g1Parts = (word) => { const w = String(word); const cut = (x) => (x.match(G1_CUT) || []).map((p) => (p === 'ow' && G1_COW.has(w) ? 'ow~' : p === 'oo' && G1_FOOT.has(w) ? 'oo~' : p));
   const m = G1_ODD.has(w) || /(?:dge|rse)$/.test(w) ? null : /^([^aeiou]*)([aeiou])([^aeiouwy]{1,2})e$/.exec(w) || /^([^aeiou]+)([eioy])()$/.exec(w);
   return m ? [...cut(m[1]), m[2] + (m[3] ? '_e' : '_'), ...cut(m[3])] : cut(w); };
@@ -87703,6 +87849,7 @@ export const qucRead = (tok) => { const p = String(tok).split('.'); const [k, a,
   if (k === 'kid' && n === 2) return ['tilda', 'emmet', 'both'].includes(a) ? { kind: 'kid', who: a } : null;
   if (k === 'mid' && n === 2) return qucIn(QUC_SHARE, a) ? { kind: 'mid', t: a } : null;
   if (k === 'many' || k === 'when') return qvw1Token(p);   // grade 1's writing lessons (pass QV)
+  if (QRA1_KINDS.includes(k)) return qra1Token(p);   // near and far, and out, off and with (pass RA, engineer RL1)
   if (QVW2_KINDS.includes(k)) return qvw2Token(p);   // and the next three of them (pass QV, engineer W2)
   return k === 'is' && n === 4 && qucIn(QUC_IS, a) && qucIn(QUC_SIZES, b) && qucIn(QUC_LOOKS, c) ? { kind: 'is', t: a, size: b, look: c } : null; };
 export const qucOf = (c) => { const m = /^jot:([a-z.]+(?:\+[a-z.]+){0,2})$/.exec(String(c)); return m && m[1].split('+').every(qucRead) ? m[1] : null; };
@@ -87711,6 +87858,7 @@ const QUC_MANY = { box: 'boxes', bus: 'buses' }; const qucMany = (w) => QUC_MANY
 const QUC_ING = { hop: 'hopping', sleep: 'sleeping', dig: 'digging', swim: 'swimming', sing: 'singing', read: 'reading', paint: 'painting' };
 const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
   if (f.kind === 'many' || f.kind === 'when') return qvw1Said(f);
+  if (QRA1_KINDS.includes(f.kind)) return qra1Said(f);
   if (QVW2_KINDS.includes(f.kind)) return qvw2Said(f);
   if (f.kind === 'do') return f.n === 2 ? `two ${qucMany(f.who)} ${QUC_ING[f.act]}` : `one ${f.who} ${QUC_ING[f.act]}`;
   if (f.kind === 'still') return f.n === 2 ? `two ${qucMany(f.who)}` : `one ${f.who}`;
@@ -87720,7 +87868,7 @@ const qucTokSaid = (tok) => { const f = qucRead(tok); if (!f) return null;
   return f.kind === 'mid' ? `Tilda and Emmet with a ${f.t} between them` : `a ${f.size} ${f.look} ${f.t}`; };
 export const qucSaid = (c) => { const s = qucOf(c); if (!s) return null; const xs = s.split('+').map(qucTokSaid); return xs.length < 2 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`; };
 // The words a lesson line has to say when it shows a picture.
-export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : f.kind === 'many' || f.kind === 'when' ? qvw1Heard(f) : QVW2_KINDS.includes(f.kind) ? qvw2Heard(f) : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
+export const qucHeard = (tok) => { const f = qucRead(tok); return !f ? [] : QRA1_KINDS.includes(f.kind) ? qra1Heard(f) : f.kind === 'many' || f.kind === 'when' ? qvw1Heard(f) : QVW2_KINDS.includes(f.kind) ? qvw2Heard(f) : f.kind === 'do' ? [f.who, f.act] : f.kind === 'still' ? [f.who] : f.kind === 'act' ? [f.act] : f.kind === 'at' ? [f.who, f.rel, f.t] : f.kind === 'kid' ? (f.who === 'both' ? ['Tilda', 'Emmet'] : [f.who]) : f.kind === 'mid' ? [f.t] : [f.t, f.size, f.look]; };
 
 // One question, dealt (pass QU, engineer C): a prompt, its answer, a reason for every wrong tap, and the one thing it asks about (key), so a round
 // asks each once. heard is for choices the voice says; listen is what is printed in place of a story that is only heard.
@@ -87729,6 +87877,156 @@ const qucAsk = (rng, o) => ({ type: 'choice', story: o.story || null, ...(o.list
   whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
 const qucCap = (s) => `${s[0].toUpperCase()}${s.slice(1)}`; const qucSome = (rng, xs, n) => shuffle(rng, xs).slice(0, n); const qucA = (w) => (/^[aeiou]/.test(w) ? `an ${w}` : `a ${w}`);
 const qucJot = (tok) => ({ kind: 'jot', show: tok });
+
+// ---- Pass RA, engineer RL1 (qra1): the banks of This, that, these and those, He runs, we run, A few more little words, and Spring, squid, shrimp, three,
+// and one more bank of Every way to make a number. In plain terms: each bank deals from a small table below, works out the one answer from the table, and
+// gives each wrong tap a reason that is true of that question. No answer is written by hand beside its question ----
+// Two kinds of small drawing join kind jot. near and far: Tilda and one or two things, beside her or a long way off (near.one.hat, far.two.drum).
+// rel: an animal hopping out of or off a box or a log, or standing with another animal (rel.frog.out.box, rel.cat.with.duck).
+export const QRA1_KINDS = ['near', 'far', 'rel'];
+export const QRA1_THINGS = { hat: 'hats', cup: 'cups', sock: 'socks', kite: 'kites', drum: 'drums', ball: 'balls' };
+const QRA1_REL = { out: ['box'], off: ['box', 'log'], with: ['frog', 'cat', 'dog', 'duck', 'bear'] };
+function qra1Token(p) { const [k, a, b, c] = p;
+  if (k === 'rel') return p.length === 4 && QUC_WHO.includes(a) && qucIn(QRA1_REL, b) && QRA1_REL[b].includes(c) && a !== c ? { kind: 'rel', who: a, rel: b, t: c } : null;
+  return p.length === 3 && ['one', 'two'].includes(a) && qucIn(QRA1_THINGS, b) ? { kind: k, n: a === 'two' ? 2 : 1, t: b } : null; }
+const qra1Said = (f) => (f.kind === 'rel' ? (f.rel === 'with' ? `the ${f.who} with the ${f.t}` : `the ${f.who} hopping ${f.rel === 'out' ? 'out of' : 'off'} the ${f.t}`)
+  : `Tilda with ${f.n === 2 ? `two ${QRA1_THINGS[f.t]}` : `one ${f.t}`} ${f.kind === 'near' ? 'right beside her' : 'far away from her'}`);
+const qra1Heard = (f) => (f.kind === 'rel' ? [f.who, f.rel, f.t] : [f.t]);
+// One question. wrong: [choice, its name, why it does not fit]; k: what it is about, so a round asks each thing once.
+const qra1Ask = (rng, o) => ({ type: 'choice', story: o.story || null, prompt: o.prompt, ...(o.heard ? { printed: `Tap to hear each one. ${o.prompt}`, heardChoices: true } : null),
+  choices: o.fixed || shuffle(rng, [o.answer, ...o.wrong.map(([c]) => c)]), answer: o.answer, aboutWords: [`qra1 ${o.k}`], explain: o.explain, visual: o.show || null, explainVisual: o.after || null,
+  whyNot: Object.fromEntries(o.wrong.map(([c, name, why]) => [c, { name, why }])), alsoRight: [] });
+const qra1Two = (rng, xs, n = 2) => shuffle(rng, xs).slice(0, n);
+
+// This, that, these and those. Each word is a place (near or far) and a count (one or more), and every answer is read from those two.
+export const QRA1_POINT = { this: ['near', 1], that: ['far', 1], these: ['near', 2], those: ['far', 2] };
+const qra1Word = (place, n) => Object.keys(QRA1_POINT).find((w) => QRA1_POINT[w][0] === place && QRA1_POINT[w][1] === n);
+const qra1Name = (w, one, many) => `${qucCap(w)} ${QRA1_POINT[w][1] === 2 ? many : one}`;
+// Why a pointing word does not fit: its count first, since that can be seen or heard at once, and then its place.
+const qra1PointWhy = (w, place, n, one, many) => { const [p, m] = QRA1_POINT[w]; return m !== n ? (m === 2 ? `is for more than one, and there is just one ${one}.` : `is for just one, and there are more ${many} than that.`) : p === 'far' ? `is for something far away. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.` : `is for something near. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.`; };
+// Three of the four words, any three with the right one among them, so no choice is the odd one out every time.
+const qra1Point = (rng, place, n, one, many, keep = null) => { const right = qra1Word(place, n); const rest = Object.keys(QRA1_POINT).filter((w) => w !== right && w !== keep); const off = keep ? [keep, pick(rng, rest)] : qra1Two(rng, rest);
+  return { answer: qra1Name(right, one, many), wrong: off.map((w) => [qra1Name(w, one, many), `The word ${w}`, qra1PointWhy(w, place, n, one, many)]) }; };
+// Things told in words alone: where they are and how many, [what we hear, one, more, place, count].
+export const QRA1_PLACES = [['You hold a crayon in your hand.', 'crayon', 'crayons', 'near', 1], ['A kitten sleeps in your lap.', 'kitten', 'kittens', 'near', 1], ['A spoon is next to your bowl, and you pick it up.', 'spoon', 'spoons', 'near', 1], ['You are wearing a red ring.', 'ring', 'rings', 'near', 1],
+  ['You have on two red mittens.', 'mitten', 'mittens', 'near', 2], ['Three shells are in your hand.', 'shell', 'shells', 'near', 2], ['You are eating some grapes.', 'grape', 'grapes', 'near', 2], ['Two books are in your arms.', 'book', 'books', 'near', 2],
+  ['A bird is on a roof across the street.', 'bird', 'birds', 'far', 1], ['A boat is way out on the lake.', 'boat', 'boats', 'far', 1], ['A plane is high up in the sky.', 'plane', 'planes', 'far', 1], ['A tree stands on a hill, a long walk away.', 'tree', 'trees', 'far', 1],
+  ['Two goats are at the top of a hill, and you are at the bottom.', 'goat', 'goats', 'far', 2], ['Some boots are way over by the gate.', 'boot', 'boots', 'far', 2], ['Lots of stars are up in the night sky.', 'star', 'stars', 'far', 2], ['Some cows are on the other side of the field.', 'cow', 'cows', 'far', 2]];
+// Lines to read: a thing, more than one of it, and what it is like. A line is right when its first word and its noun say the same count.
+export const QRA1_LINES = [['cup', 'cups', 'hot'], ['hat', 'hats', 'big'], ['bug', 'bugs', 'red'], ['sock', 'socks', 'wet'], ['hen', 'hens', 'mad'], ['pig', 'pigs', 'sad'], ['van', 'vans', 'fast'], ['foot', 'feet', 'cold'], ['pen', 'pens', 'black'], ['bed', 'beds', 'soft']];
+const qra1Line = (w, many, r) => `${qucCap(w)} ${many ? r[1] : r[0]} ${many ? 'are' : 'is'} ${r[2]}.`;
+// Something changes, and the word changes with it: [place and count before, place and count after, the story].
+export const QRA1_MOVES = [['far', 1, 'near', 1, (a) => `Tilda says, that ${a}. Then she walks over and picks it up.`], ['far', 2, 'near', 2, (a, b) => `Tilda says, those ${b}. Then she walks over and picks them up.`],
+  ['near', 1, 'far', 1, (a) => `Tilda says, this ${a}. Then she leaves it there and walks all the way to the gate.`], ['near', 2, 'far', 2, (a, b) => `Tilda says, these ${b}. Then she leaves them there and walks all the way to the gate.`],
+  ['near', 1, 'near', 2, (a) => `Tilda says, this ${a}. Then a friend puts one more right beside it.`], ['far', 1, 'far', 2, (a) => `Tilda sees one ${a} far away. She says, that ${a}. Then a friend puts one more beside it.`],
+  ['near', 2, 'near', 1, (a, b) => `Tilda has two ${b} beside her. She says, these ${b}. Then a friend takes one away.`], ['far', 2, 'far', 1, (a, b) => `Tilda sees two ${b} far away. She says, those ${b}. Then a friend takes one away.`]];
+Object.assign(GENERATORS, {
+  'qra1-this-fit': (rng) => { const w = pick(rng, Object.keys(QRA1_POINT)); const [place, n] = QRA1_POINT[w]; const t = pick(rng, Object.keys(QRA1_THINGS)); const q = qra1Point(rng, place, n, t, QRA1_THINGS[t]);
+    return qra1Ask(rng, { ...q, story: 'Tilda points, and she says which one she means.', prompt: 'What does Tilda say?', heard: true, show: qucJot(`${place}.${n === 2 ? 'two' : 'one'}.${t}`), k: `fit ${w} ${t}`,
+      explain: `${n === 2 ? `There are two ${QRA1_THINGS[t]}` : `There is just one ${t}`}, ${place === 'near' ? 'right beside her' : 'far away'}. She says, ${q.answer.toLowerCase()}.` }); },
+  'qra1-this-picture': (rng) => { const w = pick(rng, Object.keys(QRA1_POINT)); const [place, n] = QRA1_POINT[w]; const t = pick(rng, Object.keys(QRA1_THINGS)); const tok = (x) => `jot:${QRA1_POINT[x][0]}.${QRA1_POINT[x][1] === 2 ? 'two' : 'one'}.${t}`; const said = n === 2 ? QRA1_THINGS[t] : t;
+    return qra1Ask(rng, { story: `Tilda says, I like ${w} ${said}.`, prompt: 'Which picture goes with it?', answer: tok(w), k: `picture ${w} ${t}`, explain: `The word ${w} is for ${n === 2 ? 'more than one' : 'just one'}, and it is for something ${place === 'near' ? 'near' : 'far away'}.`,
+      wrong: qra1Two(rng, Object.keys(QRA1_POINT).filter((x) => x !== w)).map((x) => [tok(x), 'That picture', QRA1_POINT[x][1] !== n ? `shows ${n === 2 ? `just one ${t}` : `two ${QRA1_THINGS[t]}`}. Listen for how many.` : `shows ${n === 2 ? 'them' : 'it'} ${place === 'near' ? 'far away. Tilda means something near' : 'right beside her. Tilda means something far away'}.`]) }); },
+  'qra1-this-place': (rng) => { const n = pick(rng, [1, 2]); const place = pick(rng, ['near', 'far']); const [story, one, many] = pick(rng, QRA1_PLACES.filter((r) => r[3] === place && r[4] === n)); const q = qra1Point(rng, place, n, one, many);
+    return qra1Ask(rng, { ...q, story, prompt: `You tell a friend about the ${n === 2 ? many : one}. What do you say?`, heard: true, k: `place ${one}`, explain: `${place === 'near' ? 'You can touch' : 'You cannot reach'} ${n === 2 ? 'them' : 'it'} from where you are, and there is ${n === 2 ? 'more than one' : 'just one'}. So say, ${q.answer.toLowerCase()}.` }); },
+  'qra1-this-line': (rng) => { const w = pick(rng, Object.keys(QRA1_POINT)); const many = QRA1_POINT[w][1] === 2; const r = pick(rng, QRA1_LINES); const bad = Object.keys(QRA1_POINT).map((x) => [x, QRA1_POINT[x][1] !== 2]);
+    return qra1Ask(rng, { prompt: 'Which line is right?', answer: qxgPrint(qra1Line(w, many, r)), k: `line ${r[0]}`, explain: `The line says, ${qra1Line(w, many, r)} The word ${w} is for ${many ? 'more than one' : 'just one'}, and so is ${many ? r[1] : r[0]}.`,
+      wrong: qra1Two(rng, bad).map(([x, m]) => [qxgPrint(qra1Line(x, m, r)), 'That line', `says ${x} ${m ? r[1] : r[0]}. The word ${x} is for ${m ? 'just one' : 'more than one'}.`]) }); },
+  'qra1-this-move': (rng) => { const [p0, n0, p, n, tell] = pick(rng, QRA1_MOVES); const t = pick(rng, Object.keys(QRA1_THINGS)); const ts = QRA1_THINGS[t]; const was = qra1Word(p0, n0); const q = qra1Point(rng, p, n, t, ts, was);
+    return qra1Ask(rng, { answer: q.answer, wrong: q.wrong.map(([c, name, why]) => (c === qra1Name(was, t, ts) ? [c, name, 'is from before. Something changed after she said it.'] : [c, name, why])), story: tell(t, ts), prompt: 'What does Tilda say now?', heard: true, k: `move ${p0}${n0} ${p}${n} ${t}`,
+      explain: `Now ${n === 2 ? 'there are two, and they are' : `there is one ${t}, and it is`} ${p === 'near' ? 'right beside her' : 'far away'}. She says, ${q.answer.toLowerCase()}.` }); },
+});
+
+// He runs, we run. Each row: the verb with its s, the verb without it, and the rest of the line. No verb here is spelled the same for
+// yesterday (read, cut), since He read to the baby would be right as well.
+export const QRA1_VERBS = [['digs', 'dig', 'in the sand'], ['runs', 'run', 'to the gate'], ['sings', 'sing', 'a silly song'], ['washes', 'wash', 'the truck'], ['feeds', 'feed', 'the hens'], ['goes', 'go', 'up the hill'], ['catches', 'catch', 'the ball'], ['helps', 'help', 'in the garden'], ['waters', 'water', 'the beans'], ['jumps', 'jump', 'over the log']];
+export const QRA1_S = ['He', 'She', 'It'];
+export const QRA1_BARE = ['I', 'You', 'We', 'They'];
+const QRA1_IT = ['digs', 'runs', 'goes', 'catches', 'jumps', 'sings'];   // what an animal does too, so It can be the answer
+export const QRA1_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export const QRA1_MONTHS = ['January', 'February', 'April', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];   // March and May are words of their own too, so they are never asked
+export const QRA1_SMALL = ['today', 'morning', 'week', 'month', 'summer', 'winter', 'spring', 'night'];
+// Lines a beginner can read, [verb with s, without it, the rest], and the parts of a line that can be written wrong.
+export const QRA1_READ = [['digs', 'dig', 'in the mud'], ['runs', 'run', 'up the hill'], ['swims', 'swim', 'in the pond'], ['plants', 'plant', 'corn'], ['helps', 'help', 'Mom'], ['rests', 'rest', 'in bed'], ['hops', 'hop', 'on a log'], ['naps', 'nap', 'on the rug']];
+const qra1Agree = (who, [s, bare]) => (QRA1_S.includes(who) ? s : bare); const qra1Low = (t) => `${t[0].toLowerCase()}${t.slice(1)}`; const qra1Mid = (who) => (who === 'I' ? 'I' : who.toLowerCase());
+Object.assign(GENERATORS, {
+  'qra1-runs-who': (rng) => { const withS = rng() < 0.5; const r = pick(rng, QRA1_VERBS); const end = `${withS ? r[0] : r[1]} ${r[2]}`; const who = pick(rng, withS ? QRA1_S.filter((x) => x !== 'It' || QRA1_IT.includes(r[0])) : QRA1_BARE);
+    return qra1Ask(rng, { story: `Here is the end of a line, ${end}.`, prompt: 'Which word can start it?', answer: who, k: `who ${r[1]} ${withS}`, explain: `${who} ${end}. ${withS ? `${qucCap(r[0])} has its s, and ${qra1Mid(who)} wants one.` : `The word ${qra1Mid(who)} takes a verb with no s.`}`,
+      wrong: qra1Two(rng, withS ? QRA1_BARE : QRA1_S).map((x) => [x, `The word ${x === 'I' ? 'I' : x.toLowerCase()}`, withS ? `goes with ${r[1]}, and this line says ${r[0]}.` : `goes with ${r[0]}, and this line says ${r[1]}.`]) }); },
+  'qra1-runs-say': (rng) => { const toS = rng() < 0.5; const r = pick(rng, QRA1_VERBS); const from = pick(rng, toS ? QRA1_BARE : QRA1_S.slice(0, 2)); const to = pick(rng, toS ? QRA1_S.slice(0, 2) : QRA1_BARE); const line = (v) => `${to} ${v} ${r[2]}`;
+    return qra1Ask(rng, { story: `${from} ${toS ? r[1] : r[0]} ${r[2]}.`, prompt: `Now say it with ${qra1Mid(to)}. Which one is right?`, heard: true, answer: line(toS ? r[0] : r[1]), k: `say ${r[1]} ${toS}`, explain: `${line(toS ? r[0] : r[1])}. ${toS ? `The word ${qra1Mid(to)} wants the s.` : `The word ${qra1Mid(to)} goes without the s.`}`,
+      wrong: [[line(toS ? r[1] : r[0]), 'That one', toS ? `leaves off the s that ${qra1Mid(to)} wants.` : 'has the s that goes with he, she or it.'], [`${from} ${toS ? r[1] : r[0]} ${r[2]}`, 'That one', `is the line we began with. It does not say ${qra1Mid(to)}.`]] }); },
+  // One line, right or with a capital gone wrong. The right line is never the one with the most capitals or the fewest every time, since a wrong line can have one too many.
+  'qra1-runs-line': (rng) => { const who = pick(rng, [...QRA1_S.slice(0, 2), 'We', 'They']); const r = pick(rng, QRA1_READ.filter((x) => x[2] !== 'Mom')); const v = qra1Agree(who, r); const kind = pick(rng, ['day', 'month', 'plain']);
+    const [at, name] = kind === 'day' ? ['on', pick(rng, QRA1_DAYS)] : kind === 'month' ? ['in', pick(rng, QRA1_MONTHS)] : ['in the', pick(rng, ['summer', 'winter', 'morning'])]; const line = (a, b, c) => `${a} ${b} ${at} ${c}.`; const flip = kind === 'plain' ? qucCap(name) : qra1Low(name);
+    const off = [[line(who, v, flip), kind === 'plain' ? `gives ${name} a capital, and ${name} is not the name of a day or a month.` : `starts ${name} small, and it is the name of a ${kind}.`], [line(who, qucCap(v), name), `gives ${v} a capital, and ${v} is not a name.`], [line(who.toLowerCase(), v, name), 'starts small. The first word in a line gets a capital.']];
+    return qra1Ask(rng, { prompt: 'Which line has its capitals right?', answer: qxgPrint(line(who, v, name)), k: `line ${kind} ${name}`, explain: `The line says, ${line(who, v, name)} ${kind === 'plain' ? `Only the first word gets a capital here.` : `${name} is the name of a ${kind}, so it gets a capital.`}`, wrong: qra1Two(rng, off).map(([t, why]) => [qxgPrint(t), 'That line', why]) }); },
+  // Asked both ways, so the name of a day or a month is right half the time and a plain word the other half.
+  'qra1-runs-name': (rng) => { const big = rng() < 0.5; const isDay = (x) => QRA1_DAYS.includes(x); const names = [pick(rng, QRA1_DAYS), pick(rng, QRA1_MONTHS)]; const plain = qra1Two(rng, QRA1_SMALL); const right = big ? pick(rng, names) : plain[0]; const tok = (x) => qxgPrint(x.toLowerCase());
+    return qra1Ask(rng, { prompt: big ? 'All of these start small. Which one needs a capital?' : 'All of these start small. Which one is right that way?', answer: tok(right), k: `name ${right}`, explain: big ? `${right} is the name of a ${isDay(right) ? 'day' : 'month'}, so it gets a capital.` : `The word ${right} is not the name of a day or a month, so it starts small.`,
+      wrong: (big ? plain : names).map((x) => [tok(x), 'That word', big ? `says ${x}. It is not the name of a day or a month.` : `says ${qra1Low(x)}. It is the name of a ${isDay(x) ? 'day' : 'month'}, so it needs a capital.`]) }); },
+  'qra1-runs-fix': (rng) => { const slip = pick(rng, ['word', 'verb', 'day']); const who = pick(rng, [...QRA1_S.slice(0, 2), 'We', 'They']); const r = pick(rng, QRA1_READ); const day = pick(rng, QRA1_DAYS); const v = qra1Agree(who, r); const off = v === r[0] ? r[1] : r[0]; const whole = `${who} ${v} ${r[2]} on ${day}.`;
+    const said = { word: 'The first word', verb: 'The verb', day: 'The day' }; const fine = { word: 'has its capital, so nothing is wrong there.', verb: `fits. We say, ${who.toLowerCase()} ${v}.`, day: 'has its capital, so nothing is wrong there.' };
+    return qra1Ask(rng, { prompt: 'This line has one mistake. Where is it?', heard: true, show: qucPrint(`${slip === 'word' ? who.toLowerCase() : who} ${slip === 'verb' ? off : v} ${r[2]} on ${slip === 'day' ? qra1Low(day) : day}.`), after: qucPrint(whole), answer: said[slip], k: `fix ${slip} ${r[1]} ${day}`,
+      explain: `The line should say, ${whole} ${slip === 'word' ? 'The first word gets a capital.' : slip === 'day' ? `${day} is a name, so it gets a capital.` : `${who} goes with ${v}.`}`, wrong: Object.keys(said).filter((x) => x !== slip).map((x) => [said[x], said[x], fine[x]]) }); },
+});
+
+// A few more little words. Things that were on or in something, [what, where it was, on or in]; full and empty cups and boxes; who a thing is for.
+export const QRA1_WAS = [['hat', 'my head', 'on'], ['cat', 'the chair', 'on'], ['book', 'the shelf', 'on'], ['lid', 'the pot', 'on'], ['sock', 'my foot', 'on'], ['bug', 'the leaf', 'on'], ['cup', 'the table', 'on'], ['frog', 'the log', 'on'],
+  ['milk', 'the fridge', 'in'], ['bird', 'the cage', 'in'], ['car', 'the garage', 'in'], ['duck', 'the pond', 'in'], ['pig', 'the mud', 'in'], ['toy', 'the box', 'in'], ['bear', 'the cave', 'in'], ['key', 'the drawer', 'in']];
+export const QRA1_FULL = [['cup', 'milk', 'is'], ['box', 'crayons', 'are'], ['bowl', 'soup', 'is'], ['bag', 'apples', 'are'], ['bucket', 'sand', 'is'], ['jar', 'shells', 'are'], ['glass', 'water', 'is'], ['basket', 'eggs', 'are']];
+export const QRA1_PEOPLE = ['Tilda', 'Emmet', 'Grandma', 'Grandpa', 'Noor', 'Omar'];
+export const QRA1_MAKES = [['bakes a pie', 'the pie', 'bakes'], ['makes soup', 'the soup', 'makes it'], ['sings a song', 'the song', 'sings'], ['paints a picture', 'the picture', 'paints'], ['picks some flowers', 'the flowers', 'picks them'], ['builds a kite', 'the kite', 'builds it']];
+export const QRA1_ONE = ['ball', 'hat', 'cup', 'sock', 'kite', 'book', 'drum', 'key'];
+const qra1Rel = (w, r, t) => (r === 'with' ? `The ${w} is with the ${t}.` : r === 'on' || r === 'in' ? `The ${w} is ${r} the ${t}.` : `The ${w} hops ${r === 'out' ? 'out of' : 'off'} the ${t}.`);
+Object.assign(GENERATORS, {
+  'qra1-few-picture': (rng) => { const w = pick(rng, QUC_WHO); const other = pick(rng, QUC_WHO.filter((x) => x !== w)); const scenes = [['out', 'box'], ['off', 'box'], ['with', other], [pick(rng, ['on', 'in']), 'box']]; const right = pick(rng, scenes); const tok = ([r, t]) => `jot:${r === 'on' || r === 'in' ? 'at' : 'rel'}.${w}.${r}.${t}`;
+    return qra1Ask(rng, { story: qra1Rel(w, ...right), prompt: 'Which picture goes with the sentence?', answer: tok(right), k: `picture ${w} ${right[0]}`, explain: { out: 'Out means it was in the box, and now it is coming out.', off: 'Off means it was on top, and now it hops down.', with: 'With means the two are together.', on: 'On means it is up on top, and it has not hopped down.', in: 'In means it is inside, and it has not come out.' }[right[0]],
+      wrong: qra1Two(rng, scenes.filter((x) => x !== right)).map((x) => [tok(x), 'That picture', { out: `shows the ${w} coming out from inside the box.`, off: `shows the ${w} hopping down from on top.`, with: `shows the ${w} beside a friend.`, on: `shows the ${w} still up on the box.`, in: `shows the ${w} still inside the box.` }[x[0]]]) }); },
+  // Something was on or in a place, and it came off, came out, or is there still.
+  'qra1-few-now': (rng) => { const now = pick(rng, ['off', 'out', 'still']); const [t, where, r] = pick(rng, now === 'still' ? QRA1_WAS : QRA1_WAS.filter((x) => x[2] === (now === 'off' ? 'on' : 'in'))); const say = { off: `Off ${where}`, out: `Out of ${where}`, still: `Still ${r} ${where}` }; const left = now !== 'still';
+    const why = { off: r === 'on' ? 'means it came down, and it did not.' : 'is for something that was on, and this was in.', out: r === 'in' ? 'means it came out, and it did not.' : 'is for something that was in, and this was on.', still: 'is where it was before. Listen for the word not.' };
+    return qra1Ask(rng, { story: left ? `The ${t} was ${r} ${where}. Now it is not.` : `The ${t} was ${r} ${where}. It is there now, too.`, prompt: `Where is the ${t} now?`, heard: true, answer: say[now], k: `now ${t} ${left}`, explain: left ? `It was ${r} ${where}, so now it is ${now === 'off' ? 'off' : 'out of'} ${where}.` : `It did not come ${r === 'on' ? 'off' : 'out'}, so it is still ${r} ${where}.`,
+      wrong: Object.keys(say).filter((x) => x !== now).map((x) => [say[x], x === 'still' ? 'That' : `The word ${x}`, why[x]]) }); },
+  'qra1-few-who': (rng) => { const [a, b, c] = qra1Two(rng, QRA1_PEOPLE, 3); const [does, it, short] = pick(rng, QRA1_MAKES); const forIt = rng() < 0.5; const turn = rng() < 0.5; const [right, other] = forIt ? [b, c] : [c, b];
+    return qra1Ask(rng, { story: turn ? `${a} ${does} for ${b}, with ${c}.` : `${a} ${does} with ${c}, for ${b}.`, prompt: forIt ? `Who ${it === 'the flowers' ? 'are' : 'is'} ${it} for?` : `Who helps ${a}?`, heard: true, answer: right, k: `who ${it} ${forIt}`, explain: forIt ? `The word for tells you. ${qucCap(it)} ${it === 'the flowers' ? 'are' : 'is'} for ${b}.` : `The word with tells you. ${a} ${short} with ${c}, so ${c} helps.`,
+      wrong: [[other, other, forIt ? 'comes after the word with. That is who helps.' : 'comes after the word for. That is who gets it.']] }); },
+  'qra1-few-full': (rng) => { const [c, x, be] = pick(rng, QRA1_FULL); const full = rng() < 0.5; const [of, wait] = [`A ${c} of ${x}`, `A ${c} for ${x}`];
+    return qra1Ask(rng, { story: full ? `This ${c} has ${x} in it.` : `This ${c} is empty. We will put ${x} in it later.`, prompt: 'What do you call it now?', heard: true, answer: full ? of : wait, k: `full ${c} ${full}`, explain: full ? `${of} has ${x} in it.` : `${wait} is ready for ${be === 'are' ? 'them' : 'it'}. It can still be empty.`,
+      wrong: [full ? [wait, 'The word for', `tells what goes in later. This ${c} is not waiting.`] : [of, 'The word of', `tells what is in it now, and this ${c} is empty.`]] }); },
+  // a or the: any one of three alike, or the only one there, which we both see.
+  'qra1-few-the': (rng) => { const t = pick(rng, QRA1_ONE); const any = rng() < 0.5; const pic = { kind: 'icon', name: t }; const say = (w) => `Get ${w} ${t}`;
+    return qra1Ask(rng, { story: any ? `Here are three ${QUC_MANY_S[`${t}s`] ? `${t}s` : qucMany(t)}, all the same. Any one will do.` : `Here is just one ${t}, and we both see it.`, prompt: 'What do I say?', heard: true, show: any ? { kind: 'row', items: [pic, pic, pic] } : pic, answer: say(any ? 'a' : 'the'), k: `the ${t} ${any}`,
+      explain: any ? `Any ${t} will do, so I say, get a ${t}.` : `You know which ${t} I mean, so I say, get the ${t}.`, wrong: [[say(any ? 'the' : 'a'), `The word ${any ? 'the' : 'a'}`, any ? 'means one that we both know, and any of the three will do.' : 'means any one at all, and there is only this one.']] }); },
+});
+
+// Spring, squid, shrimp, three: the starts Three letters together leaves out. Each team's sounds are said by the same table as every grade 1 word.
+['shred', 'throw', 'squint', 'spray'].forEach((w) => QVR6_ACTS.add(w));   // a picture of what one does, so its reason does not begin The shred
+Object.assign(G1_WORDS, { spr: ['spring', 'sprout', 'spray'], squ: ['squid', 'squint'], shr: ['shrimp', 'shrub', 'shred'], thr: ['three', 'throne', 'throw'] });
+export const QRA1_START = { spr: ['sprint', 'sprain', 'sprig', 'spread'], squ: ['squeeze', 'squeak', 'squirt', 'squish'], shr: ['shrink', 'shrug', 'shriek', 'shrunk'], thr: ['throat', 'thrill', 'throb', 'thread'] };
+const QRA1_READS = { spring: ['string', 'swing', 'sprout'], sprout: ['spray', 'cloud', 'spring'], spray: ['tray', 'sprout', 'string'], squid: ['squint', 'split', 'shrimp'], squint: ['squid', 'split', 'string'], shrimp: ['ship', 'shrub', 'scrub'], shrub: ['scrub', 'shrimp', 'shred'], shred: ['shed', 'shrub', 'sled'], three: ['tree', 'throne', 'bee'], throne: ['three', 'throw', 'crow'], throw: ['throne', 'three', 'crow'] };
+const QRA1_NEAR = { spring: ['string', 'sing', 'sprang'], sprout: ['spout', 'scout', 'shout'], spray: ['pray', 'stray', 'say'], squid: ['skid', 'quit', 'squish'], squint: ['quilt', 'sprint', 'squish'], shrimp: ['skimp', 'chimp', 'shrink'], shrub: ['rub', 'scrub', 'shrug'], shred: ['shed', 'red', 'sled'], three: ['tree', 'free', 'throw'], throne: ['tone', 'stone', 'throb'], throw: ['row', 'grow', 'throne'] };
+const QRA1_COUNT = { 2: ['shrink', 'shrug', 'shrub', 'shrimp', 'shred', 'thrill', 'throb', 'three', 'throat', 'throne'], 3: ['spring', 'sprint', 'spray', 'sprout', 'sprig', 'string', 'strip', 'split', 'scrap', 'scrub'] };
+export const qra1Each = (team) => (team === 'thr' ? 'the thumb sound, rrr' : g1Parts(team).map((p) => g1Sound(p)).join(', '));
+const qra1Starts = (rng, w, team, o) => { const off = qra1Two(rng, ['spr', 'squ', 'shr', 'thr'].filter((x) => x !== team));
+  return { type: 'choice', story: o.story, prompt: o.prompt, choices: shuffle(rng, [team, ...off]).map(qvr1Print), answer: qvr1Print(team), aboutWords: [w], explain: `${capFirst(w)} starts with ${qra1Each(team)}, so it is the letters ${qvr2Letters(team)}.`, visual: o.show, explainVisual: o.after,
+    whyNot: qvr1Whys(off, qvr1Print, (x) => ({ name: `The letters ${qvr2Letters(x)}`, why: `say ${qra1Each(x)}. Listen to how ${o.story ? `the word ${w}` : "the picture's word"} starts.` })), alsoRight: [] }; };
+Object.assign(GENERATORS, {
+  'qra1-spr-read': (rng) => qvr6Read(rng, QRA1_READS),
+  'qra1-spr-word': (rng) => qvr6Which(rng, QRA1_NEAR),
+  'qra1-spr-count': (rng) => { const n = pick(rng, [2, 3]); const w = pick(rng, QRA1_COUNT[n]); const team = w.slice(0, 3); const [TWO, THREE] = ['Two sounds', 'Three sounds']; const pairUp = team.slice(0, 2).toUpperCase().split('').join(' and ');
+    return { type: 'choice', story: null, prompt: 'Read the word. How many sounds do its first three letters say?', choices: shuffle(rng, [TWO, THREE]), answer: n === 2 ? TWO : THREE, aboutWords: [w], explain: `This word says ${w}. ${n === 2 ? `The letters ${pairUp} are a team, so you hear two sounds` : 'You hear all three, one for each letter'}. ${capFirst(qra1Each(team))}.`,
+      visual: { kind: 'letters', text: w, highlight: team }, explainVisual: null, whyNot: n === 2 ? { [THREE]: { name: 'Three sounds', why: 'would mean each letter works alone. Look for two letters that are a team.' } } : { [TWO]: { name: 'Two sounds', why: 'would mean two of these letters are a team. Say the word slowly, and count.' } }, alsoRight: [] }; },
+  'qra1-spr-gap': (rng) => { const team = pick(rng, ['spr', 'squ', 'shr', 'thr']); const w = pick(rng, G1_WORDS[team]); return qra1Starts(rng, w, team, { story: null, prompt: "Which three letters start the picture's word?", show: { kind: 'pair', a: qvr1Pic(w), b: { kind: 'print', text: w.replace(team, '__') } }, after: qvr1Card(w) }); },
+  'qra1-spr-start': (rng) => { const team = pick(rng, Object.keys(QRA1_START)); const w = pick(rng, QRA1_START[team]); return qra1Starts(rng, w, team, { story: `Listen to this word, ${w}.`, prompt: 'Which three letters does it start with?', show: null, after: { kind: 'letters', text: w, highlight: team } }); },
+  // Every way to make a number: two, three and four. How many ways there are, one fewer than the dots, and the pair that does not make the number.
+  'qra1-ways-few': (rng) => { if (rng() < 0.4) { const n = pick(rng, [2, 3, 4, 5]); const right = n - 1; const off = [[n, 'is how many dots there are. We want the ways.'], [n + 1, 'is more than all the dots, and there are never that many ways.'], ...(n > 2 ? [[n - 2, 'misses a way. Start with just one yellow dot, and go in order.']] : [[4, 'is too many for two dots.']])].filter(([x]) => x !== right);
+      const two = n > 2 ? (rng() < 0.5 ? off.slice(0, 2) : [off[2], pick(rng, off.slice(0, 2))]) : qra1Two(rng, off);
+      return { type: 'choice', story: `Each dot has a green side and a yellow side. Baxter has ${qq6Word(n)} dots.`, prompt: `How many ways can he make ${qq6Word(n)} with both colors?`, choices: shuffle(rng, [right, ...two.map(([x]) => x)].map(String)), answer: String(right), explain: `${n === 2 ? 'There is just one way, one and one' : `Count the rows. There are ${qq6Word(right)} ways`}, one fewer than the dots.`, visual: null, explainVisual: { kind: 'split', n }, whyNot: qq6Whys(two), alsoRight: [], aboutWords: [`kw ways ${n}`] }; }
+    const n = pick(rng, [3, 4]); const ways = Array.from({ length: n - 1 }, (_, i) => [i + 1, n - 1 - i]); const two = qra1Two(rng, ways); const [a, b] = pick(rng, n === 3 ? [[2, 2], [1, 3], [3, 1], [1, 1]] : [[2, 3], [3, 2], [1, 2], [2, 1], [1, 4], [4, 1]]);
+    return { type: 'choice', story: `Two of these make ${qq6Word(n)}.`, prompt: `Which one does not make ${qq6Word(n)}?`, choices: shuffle(rng, [[a, b], ...two].map(qq6Way)), answer: qq6Way([a, b]), explain: `${capFirst(qq6Word(a))} and ${qq6Word(b)} make ${qq6Word(a + b)}, not ${qq6Word(n)}.`, visual: null, explainVisual: { kind: 'parts', a, b },
+      whyNot: qq6Whys(two.map((x) => [qq6Way(x), `make ${qq6Word(n)}, and we want the one that does not.`]), qq6WayWords), alsoRight: [], aboutWords: [`kw not ${n} ${a} ${b}`] }; },
+});
 
 // ---- The little books (pass QX, engineer YG: I can read this, The Hen and the Bug, The picture knows something too, and Read it to the end). In plain
 // terms: a little book's page is a picture of kind leaflet, drawn by QXGLeaf in src/ui.jsx, with one small drawing or none (art) and the words a child

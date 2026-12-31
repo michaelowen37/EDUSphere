@@ -322,6 +322,11 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // rules, and the word list was written again from all of them: 4,190 lines, 0 differing. The day after, B1's finding 5: the two 2026 files'
   // notes name three more of TEA's own slips; no code line changed, and the PDF check read all 5,672 lines again, 0 differing.)
   const HELD = {
+    // Grade 2's small subjects (pass RA, engineer SV): read from TEA's own chapter PDFs, December 30, 2026.
+    'tea-teks-art-music-grade-2-2013.txt': '1b973b8da898738503f0f09843b48db17ad4ded6bd0439a29634f6edd333d67c',
+    'tea-teks-health-grade-2-2020.txt': '53762b89fb5d29f4fac48866ebea992b57031e9de378a72cbcb3ed7bcd84adfb',
+    'tea-teks-physical-education-grade-2-2020.txt': '263421e97796c94c44ef21d8df974631bd80cfef79454df2c824264895227aab',
+    'tea-teks-technology-grade-2-2022.txt': '6b4ed84a68eb5a8a805b50fb9801cb78af84fbd513037866dd941fb91b58f052',
     'tea-teks-career-courses.txt': '080a321b8b335040c189d3c62c8fa27d5b70d67672b2a84ca5d3e834e95ef576',
     'tea-teks-communication-applications.txt': '90ba42ae584e9e6b8b8000fe74ebf4214743b83fc55b6a5fddeb35dc1c95655a',
     'tea-teks-economics-2022.txt': '6d13ee8005af623db3e852515411effd61b7076570d472ac0c05086c0c773627',
@@ -335,7 +340,7 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
     'tea-teks-math-grade-6-precalculus-2012.txt': 'f00d95c015ca37103b3237cf4051771e95bebc979fb369b18dceeb042400bf13',
     'tea-teks-math-k-5-7-8-2012.txt': '73edbf4eda028368cfd1b162551b2ef64d622ded872515df8dd5670b905499a5',
     'tea-teks-music-grade-4-2013.txt': '610751186682e781d3cae23676558622db3bf1ce88bd8e28d72e7f8d604ac66a',
-    'tea-teks-pdf-words.txt': 'c35b42e221901449fdb14510f15b85dba8b746cf4ab92e94e343b7bfd0285178',
+    'tea-teks-pdf-words.txt': '1249e752a65b2b53c7ea3c524455bf0143ce32990f555159e6187b4ad6f77a63',
     'tea-teks-physical-education-grade-1-2020.txt': '05d424a03e4d3f1e0290991dc71286def3560e4b1d4ce7ea71bf68f77f0a0de0',
     'tea-teks-science-high-school.txt': 'cea0cbba0ed6900c93f8dac3d1e0a818ebcfcd8daefcae11070b6f0fdf1eb56b',
     'tea-teks-science-k-8-2021.txt': '7bf3a4898ea139a269ab014388b7984334a04459a4560dac9304f66d971e936e',
@@ -646,13 +651,13 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // (§110.58, Communication Applications, prints no edition in its title: 2011 is the year TEA last amended it, never an "Adopted 2011".)
   const NEWEST = new Map([...year(2017, 110, [2, 3, 4, 5, 6, 7, 22, 23, 24, 36, 37, 38, 39]), ...year(2011, 110, [58]), ...year(2012, 111, [2, 3, 4, 5, 6, 7, 26, 27, 28, 39, 40, 41, 42]),
     ...year(2021, 112, [2, 3, 4, 5, 6, 7, 26, 27, 28, 49]), ...year(2020, 112, [42, 43, 45]), ...year(2026, 113, [1, 2, 3, 4, 5, 6, 21, 22, 23, 24, 25, 26, 27, 28, 32]), ...year(2022, 113, [31]),
-    ...year(2020, 115, [12, 13, 15, 16, 26, 38]), ...year(2020, 116, [13]), ...year(2013, 117, [102, 103, 105, 106, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 2, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
+    ...year(2020, 115, [12, 13, 14, 15, 16, 26, 38]), ...year(2020, 116, [13, 14]), ...year(2013, 117, [102, 103, 105, 106, 108, 109, 111, 112, 114, 115, 202, 208, 302, 314]), ...year(2022, 126, [1, 2, 3, 8, 10, 17, 18]), ...year(2024, 127, [30]), ...year(2015, 127, [241]), ...year(2022, 127, [672])]);
   // The sections the plans cited before, and what stands in their place, so the failure says where to look.
   const MOVED = { 113.11: 113.1, 113.12: 113.2, 113.13: 113.3, 113.14: 113.4, 113.15: 113.5, 113.16: 113.6, 113.18: 113.21, 113.19: 113.22, '113.20': 113.23, 113.41: 113.24, 113.42: 113.27, 113.43: 113.28, 113.44: 113.25, 113.45: 113.32, 113.49: 113.26, 127.788: 127.672 };
   const SUBJECT_YEAR = { Math: '2012', Reading: '2017', Writing: '2017', Science: '2021' };
   const NATIONAL = [[/Voluntary National Content Standards in Economics|National Content Standards in K-12 Economics/, /third edition/, 'the economics standards\' third edition (2025)'],
     [/National Health Education Standards/, /third edition/, 'the health education standards\' third edition (2024)'],
-    [/CSTA K-12 Computer Science Standards/, /\b2026\b/, 'the computer science standards of 2026'],
+    [/CSTA P?K-12 Computer Science Standards/, /\b2026\b/, 'the computer science standards of 2026'],
     [/Texas College and Career Readiness Standards, (?:Mathematics|English Language Arts)/, /\(2018\)/, 'the readiness standards for English and math as revised in 2018']];
   const editionFaults = (p) => { const src = String(p.source).replace(/,? ?which replaced [^)]*/g, '').replace(/; it replaced [^)]*/g, '').replace(/; numbered §[^,;)]*/g, ''); const bad = [];
     const secs = [...src.matchAll(/§+\s?(\d{3}\.\d+)/g)].map((m) => m[1]); const years = [...src.matchAll(/Adopted (\d{4})/g)].map((m) => m[1]);
@@ -796,9 +801,12 @@ ok('no plan repeats a code', repeats.length === 0, repeats.join(', '));
   // The few that do wait are read by name: kindergarten's three rows entered whole in pass QQ (EARMARKS E19, E25 and E26) have had lessons since pass QX (engineer YH), so none of them waits, and two older ones do; pass QV listed grade 1's two missing
   // rows and took a lesson off a third it never taught (word problems of three numbers), which Three numbers to add has taught since the same pass (engineer E7).
   // Since pass QX (joiner JQ) grade 1's Physical Education plan, planned and not built, holds SHAPE America's four standards, which only a gym can teach.
-  const CCSS_WAITS = ['1 SHAPE PE 1', '1 SHAPE PE 2', '1 SHAPE PE 3', '1 SHAPE PE 4', '11 HS-PS3-3', '4 3.5.2']; const waiting = CURRICULUM.filter((p) => !/^PK/.test(p.grade)).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort();
+  // Grade 2's national side is listed whole before its lessons are written (pass RA, engineer SV), so its waiting rows are counted by plan and not named one by one; the counts fall as lessons come.
+  const g2Waits = Object.fromEntries(CURRICULUM.filter((p) => p.grade === '2' && p.subject !== 'History').map((p) => { const rows = p.standards.filter((r) => r.framework === 'CCSS'); return [p.subject, [rows.length, rows.filter((r) => !r.moduleIds.length).length]]; }));
+  ok('grade 2\'s national standards are listed whole: 26 in math, 45 in reading, 18 in writing, NGSS\'s 14 and Magnets\' one, and every one of health, movement, technology, art and music', JSON.stringify(Object.fromEntries(Object.entries(g2Waits).map(([k, [n]]) => [k, n]).sort())) === JSON.stringify({ Art: 15, Health: 33, Math: 26, Music: 20, 'Physical Education': 4, Reading: 45, Science: 15, Technology: 16, Writing: 18 }), JSON.stringify(g2Waits));
+  const CCSS_WAITS = ['1 SHAPE PE 1', '1 SHAPE PE 2', '1 SHAPE PE 3', '1 SHAPE PE 4', '11 HS-PS3-3', '4 3.5.2']; const waitsOf = (test) => CURRICULUM.filter(test).flatMap((p) => p.standards.filter((r) => r.framework === 'CCSS' && !r.moduleIds.length).map((r) => `${p.grade} ${r.code.replace(/^(?:NGSS|NHES) /, '')}`)).sort(); const waiting = waitsOf((p) => !/^(?:PK|2$)/.test(p.grade));
   const ccss = shortSide('CCSS', false); const others = [shortSide('TEKS', false), shortSide('TEKS', true), shortSide('CCSS', true)];
-  ok('a map that lists only the standards its lessons teach says how many have a lesson, never "of" a whole, and every list that is whole keeps its "of"', ccss.n > 20 && ccss.said === ccss.n && ccss.waits === waiting.length && JSON.stringify(waiting) === JSON.stringify(CCSS_WAITS) && ccss.short && /^\d+ standards have a lesson/.test(ccss.words) && others.every((x) => x.n > 0 && x.said === 0 && !x.short && /^\d+ of \d+ standards have a lesson/.test(x.words))
+  ok('a map that lists only the standards its lessons teach says how many have a lesson, never "of" a whole, and every list that is whole keeps its "of"', ccss.n > 20 && ccss.said === ccss.n && ccss.waits === waiting.length + waitsOf((p) => p.grade === '2').length && JSON.stringify(waiting) === JSON.stringify(CCSS_WAITS) && ccss.short && /^\d+ standards have a lesson/.test(ccss.words) && others.every((x) => x.n > 0 && x.said === 0 && !x.short && /^\d+ of \d+ standards have a lesson/.test(x.words))
     && L.taughtCountWords({ total: 7, taught: 7, part: 0, short: true }) === '7 standards have a lesson' && L.taughtCountWords({ total: 1, taught: 1, part: 0, short: true }) === '1 standard has a lesson' && (ui.match(/SHORT_LIST_WORDS/g) || []).length === 1, JSON.stringify({ ccss, others, waiting }));
   // A kindergarten lesson named under another grade's row wears a small letter, as the grades beside it do ("(fourth grade history)").
   const spoken = CURRICULUM.flatMap((p) => p.standards.map((r) => L.taughtByWords(p, r))); ok('a lesson from kindergarten is said in a small letter beside its course, as the other grades are', spoken.some((x) => /\(kindergarten [a-z]/.test(x)) && !spoken.some((x) => /\(Kindergarten\b/.test(x)), spoken.find((x) => /\(Kindergarten\b/.test(x)));

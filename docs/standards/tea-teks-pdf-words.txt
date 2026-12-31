@@ -1,4 +1,4 @@
-# Every distinct word of the knowledge and skills of the TEKS sections saved in docs/standards/tea-teks-*.txt, as the Texas Education Agency's chapter PDFs print them (tools/teks-pdf-check.mjs --write; read 2026-12-22; the words of §§115.13, 116.13, 117.105 and 126.2 added 2026-12-29 by the same reading). One word a line, lower case, its leading and trailing marks taken off. tests/coverage.test.mjs fails on any word of a saved line that is not here.
+# Every distinct word of the knowledge and skills of the TEKS sections saved in docs/standards/tea-teks-*.txt, as the Texas Education Agency's chapter PDFs print them (tools/teks-pdf-check.mjs --write; read 2026-12-22; the words of §§115.13, 116.13, 117.105 and 126.2 added 2026-12-29, and those of §§115.14, 116.14, 117.108, 117.109 and 126.3 on 2026-12-30, by the same reading). One word a line, lower case, its leading and trailing marks taken off. tests/coverage.test.mjs fails on any word of a saved line that is not here.
 0
 1
 1,000
@@ -229,6 +229,8 @@ accepts
 access
 accessible
 accessing
+accidental
+accidents
 accompaniments
 accompanying
 accomplish
@@ -336,6 +338,7 @@ advantages
 adventure
 adverbs
 adverse
+advertisements
 advertising
 advice
 advised
@@ -491,6 +494,7 @@ ancient
 and
 and/k
 and/or
+andante
 andes
 andrew
 anecdote
@@ -725,6 +729,7 @@ attending
 attention
 attention-deficit
 attention-deficit/hyperactivity
+attire
 attitudes
 attorney
 attracted
@@ -909,6 +914,7 @@ betsy
 better
 between
 beverage
+beverages
 beyond
 bh
 bias
@@ -1025,6 +1031,7 @@ brass
 bravely
 bravery
 break
+breakfast
 breaks
 breeds
 brick
@@ -1039,6 +1046,7 @@ british
 britt
 broad
 broader
+broken
 bronsted-lowry
 brotherhood
 brought
@@ -1231,6 +1239,7 @@ centripetal
 centuries
 century
 ceramics
+cereals
 certain
 certification
 certifications
@@ -1248,6 +1257,7 @@ changes
 changing
 channel
 channels
+chanting
 chapter
 chapters
 character
@@ -1300,6 +1310,7 @@ choices
 choking
 choose
 choosing
+choral
 chord
 chords
 chose
@@ -1756,6 +1767,7 @@ cooperative
 coordinate
 coordinates
 coordinating
+coordination
 cope
 copper
 copy
@@ -1883,6 +1895,7 @@ cuban
 cube
 cubes
 cubic
+cue
 cues
 culp
 cultivating
@@ -2186,6 +2199,7 @@ diphthongs
 diplomacy
 diplomatic
 direct
+directed
 direction
 directional
 directionality
@@ -2338,6 +2352,7 @@ dribble
 dribbling
 drift
 drill
+drills
 drinking
 drinks
 driscoll
@@ -2465,6 +2480,7 @@ electrostatic
 element
 elemental
 elements
+elevated
 eliciting
 eligible
 eliminate
@@ -2615,6 +2631,7 @@ es
 escalate
 escalating
 escape
+especially
 espionage
 espuela
 essays
@@ -2849,6 +2866,7 @@ federation
 feed
 feedback
 feel
+feeling
 feelings
 fees
 feet
@@ -3012,6 +3030,7 @@ fort
 forte
 forte/piano
 forth
+fortissimo
 forts
 forward
 fossil
@@ -3085,6 +3104,7 @@ front
 frontier
 fruit
 fruits
+frustration
 fuel
 fueled
 fueling
@@ -3389,6 +3409,7 @@ he
 head
 heads
 health
+health-and
 health-enhancing
 health-promoting
 health-related
@@ -3422,6 +3443,7 @@ helmets
 help
 helped
 helpers
+helpful
 helping
 helps
 hemisphere
@@ -3481,6 +3503,7 @@ historical
 history
 hitler
 hitler's
+hits
 hiv
 hiv/aids
 hobbies
@@ -3605,6 +3628,7 @@ identity
 ideology
 idioms
 if
+if-then
 igneous
 ii
 iii
@@ -3703,6 +3727,7 @@ indicators
 indigenous
 indirectly
 individual
+individual's
 individually
 individuals
 indonesia
@@ -4301,6 +4326,7 @@ logy
 loma
 lone
 long
+long-handled
 long-term
 longevity
 longhouses
@@ -4322,6 +4348,7 @@ louder/softer
 louis
 louisiana
 love
+low
 low-risk
 lower
 lower-case
@@ -4588,6 +4615,7 @@ milestones
 militarism
 military
 militias
+milk
 milky
 miller
 million
@@ -4596,6 +4624,7 @@ mind
 mindset
 mine
 minerals
+minimal
 minimally
 minimize
 minimum
@@ -4881,6 +4910,7 @@ non-linear
 non-locomotor
 non-magnetic
 non-mendelian
+non-numerical
 non-overlapping
 non-price
 non-proportional
@@ -4920,6 +4950,7 @@ notates
 notating
 notation
 note
+note/half
 note/paired
 notebooks
 noted
@@ -5150,6 +5181,7 @@ over-the-counter
 overall
 overcome
 overdose
+overhand
 overlaps
 overseas
 oversight
@@ -5414,6 +5446,7 @@ physicals
 physiological
 physiology
 piaget's
+pianissimo
 piano
 picchu
 pictograph
@@ -5647,6 +5680,7 @@ presidios
 press
 pressure
 pressures
+presto
 prevalence
 prevent
 preventative
@@ -5720,6 +5754,7 @@ program
 programmed
 programming
 programs
+progress
 progression
 progressive
 prohibited
@@ -6126,6 +6161,7 @@ rental
 renters
 renting
 rené-robert
+repair
 repaying
 repayment
 repeal
@@ -6206,6 +6242,7 @@ responsibilities
 responsibility
 responsible
 responsive
+rest
 restate
 restaurants
 restoration
@@ -6238,6 +6275,7 @@ revenues
 revere
 reversed
 review
+reviewing
 revise
 revised
 revision
@@ -6726,9 +6764,11 @@ sixteenth
 sixteenth-note
 size
 sizes
+skating
 skeletal
 sketchbooks
 skill
+skill-related
 skills
 skin
 skip
@@ -6768,6 +6808,7 @@ society
 socio-emotional
 sociocultural
 socrates
+soda
 sodium
 softly
 software
@@ -6976,6 +7017,7 @@ storybook
 stowe
 straight
 straightedge
+strangers
 strategic
 strategies
 strategy
@@ -6991,6 +7033,7 @@ strengthen
 strengthened
 strengthening
 stress
+stressors
 stretching
 strike
 striking
@@ -7074,6 +7117,7 @@ sumter
 sun
 sun's
 sun-moon-earth
+sunglasses
 sunlight
 sunni
 super
@@ -7119,6 +7163,7 @@ swear
 sweatt
 sweep
 sweeping
+sweetened
 sweeteners
 swings
 switches
@@ -7240,6 +7285,7 @@ tempi
 temple
 temples
 tempo
+tempos
 ten
 ten-year
 tenant
@@ -7490,6 +7536,7 @@ transversal
 transverse
 trap
 trapezoids
+trapping
 trash
 trauma
 travel
@@ -7530,6 +7577,7 @@ tripoli
 troops
 trophic
 tropical
+troubleshoot
 troubleshooting
 truck
 true
@@ -7546,6 +7594,7 @@ tube
 tubes
 tubman
 tubman's
+tuck
 tulsa
 tundra
 tunefully
@@ -7783,6 +7832,7 @@ visible
 vision
 visual
 visualization
+visualizations
 visualize
 visually
 vitamins
@@ -7880,6 +7930,7 @@ wealth
 wealthiest
 wealthy
 weapons
+wearing
 weather
 weathering
 web

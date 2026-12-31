@@ -12092,6 +12092,19 @@ Its records were finished before the last hours of its delivery, so these are wr
 - The seven history banks' gap says right before or right after, as KD2 asked, where another reader might have let it stand.
 - When your teacher stops talking, is it your turn to talk? is three short sentences now, where the house has one. A three-year-old holds three short ones better than one long one.
 
+### Game turns: play by learning (engineer GT, Opus 5.6; reports/gt.md; built on his yes to Q173)
+
+- **What Mikey asked,** December 31, 2026, 15:31 UTC: "Is there another way to introduce the games so they can play more than before but not so much that they lose momentum in their education?  I remember that was an issue before." Q173's first choice is built as its card words it. This section stands only on his yes.
+- **What a child meets.** One finished round gives one turn at any open game or coloring page, three minutes from pre-K 3 to grade 2 and less as a child grows. Two unused turns are kept at most, and a first day opens with one. The rests of 15 to 60 minutes are gone, with their words and their tests. A walk-through is free, as before.
+- **Before and now,** for a child who plays after every round of a day: pre-K 3, 9 minutes and 21; kindergarten, 9 and 27; grade 4, 7.5 and 22.5; grade 7, 4 and 18; grade 10, 3 and 13.5. Before is one favorite game under its rest. A child who hopped from game to game had no limit before; now the limit is the rounds.
+- **Time left in a turn is kept** for the next game or page, wherever the child goes. The visit's event says the seconds it played, so the log holds it all and nothing about turns is stored. A page closed in the middle of play is logged when the child is next here.
+- **A round tapped through gives no turn,** in a reader's course only: three in five answers under two seconds, and not passed. The words then say "Take your time on a round, and you can play again." In a read-aloud course a question stays until it is right, so the round has already cost its time. This limit is Claude's, since the card says a finished round counts.
+- **With no turn left** the open games and pages stand in gray under "Finish a round, and you can play again.", said aloud for a young learner, with one tap to the next lesson. A young learner with no lesson open today sees neither list, as a child whose games all rested saw neither before.
+- **A new game is offered once,** small, under the way on to the next lesson. Where the round gives a story first, the game waits for the story's end. Closing the game comes back to the round's result, so the next lesson is still one tap away; from the courses page a game goes back to its tiles, as before.
+- **Old records:** a visit logged before this pass says no seconds, so it counts as a whole turn, and every record comes out at none to two turns.
+- **What it costs, said plainly.** A child who can play as much as the rounds give plays two to four and a half times as long as with one favorite game. A reader can earn a turn by practicing an easy lesson again, since a finished round counts; every turn still costs a round.
+- For future passes: a new way to play opens on playTurns, and a visit's event says its seconds; a browser walk gives itself a turn by adding a round to the log (logEvents), never by setting the device's play state.
+
 ### The checks
 
 | | Old (pass RA) | New |

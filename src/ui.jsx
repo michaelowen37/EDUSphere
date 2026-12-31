@@ -16386,6 +16386,39 @@ function StoryCover({ serial, title, label, onClick, disabled = false, attrs = n
     </button>
   );
 }
+// The gray over a game or a picture that waits for the next turn of play (pass RB): the drawing still shows through, still.
+function TurnWash() { return <span aria-hidden="true" data-turn-wash="" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: 'rgba(150,158,152,0.72)' }} />; }
+// What a child with no turn left sees when Let's Play or Let's Color is open (pass RB): how to get one (playWaitWords in logic.mjs), and one
+// tap to the next lesson. A young learner hears the words as they appear, and again from the speaker, and taps a big arrow; a reader has a
+// button that names the lesson. No count, no clock, no badge.
+function PlayWait({ words, young = false, next, onNext, busy = false }) {
+  useEffect(() => { if (young) speak(words); }, []);
+  const go = next ? `Go to your next lesson, ${titleCase(next.title)}` : '';
+  return (
+    <div data-play-wait="" style={{ background: C.mode === 'dark' ? C.surface : C.greenSoft, color: C.ink, padding: '14px 16px', textAlign: 'center' }}>
+      <p style={{ margin: 0, fontSize: young ? 20 : 16, fontWeight: 600, lineHeight: 1.4, textWrap: 'balance' }}>{words}</p>
+      {young ? (
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, marginTop: 12 }}>
+          <SpeakButton mini text={words} label="Hear it" />
+          {next && <button type="button" data-play-wait-next="" onClick={onNext} disabled={busy} aria-label={go} className="edu-press edu-pulse" style={{ width: 72, height: 72, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.gold, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke={C.onAccent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>}
+        </div>
+      ) : next && <div data-play-wait-next="" style={{ marginTop: 12 }}><Btn onClick={onNext} disabled={busy}>Next: {titleCase(next.title)}</Btn></div>}
+    </div>
+  );
+}
+// A game a round has just opened, offered once on that round's result (pass RB, gameJustOpened in logic.mjs): a small tile and its words,
+// under a plainly larger way on to the next lesson. It never opens by itself.
+function NewGame({ game, line, onClick, onShown, busy = false }) {
+  useEffect(() => { onShown(); }, []);
+  return (
+    <div data-new-game={game.id} className="edu-no-print" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, margin: '18px auto 14px', maxWidth: 300 }}>
+      <button type="button" onClick={onClick} disabled={busy} aria-label={`Play ${game.title}`} className="edu-press" style={{ flex: '0 0 auto', width: 60, height: 60, boxSizing: 'border-box', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', cursor: 'pointer' }}><GameThumb kind={game.kind} game={game} /></button>
+      <p style={{ margin: 0, fontSize: 15, lineHeight: 1.4, textAlign: 'left', textWrap: 'balance' }}>{line}</p>
+    </div>
+  );
+}
 // The way home (pass MG, Mikey on his screenshot of the course-finished page: "No home icon, just a home button across the
 // bottom"): one wide button at the foot of the page with its words and no drawing, in the app's own primary look, so it reads
 // as the way out and never competes with the gold book above it. It replaced pass MF's gold house (HomeTap) on the celebration
@@ -24331,11 +24364,15 @@ function GameThumb({ kind, game = null }) {
 }
 // Coloring: play, not work. Tap a part to fill it with the color you picked. Nothing is scored,
 // nothing is recorded; a picture is simply there to enjoy once the student has earned it.
-// A picture's play time and its rest afterwards (each by the student's age, playSecondsFor and restMinutesFor in logic.mjs) live on the
-// device, next to the settings, never in the student's record: coloring is play and leaves no history. Leaving and coming back picks up
-// where the timer stopped, never past today's play time (playSecondsAtOpen), and a picture whose play time ran out rests.
+// A picture's colors and a game's best live on the device, next to the settings, never in the student's record. How long a child may play
+// is not kept here: it is worked out from the record's own events (playTurns in logic.mjs). The one thing about time kept here is
+// openVisit, the visit going on now, so a page closed in the middle of it can still be logged when the student is next here
+// (visitLeftOpen). Entries saved before pass RB also hold a clock of their own (left, restUntil), which is dropped as they are read.
 const colorKey = (studentId) => `edusphere_v1_coloring:${studentId}`;
-async function loadColorState(studentId) { return safeJson((await storageGet(colorKey(studentId))) || '{}') || {}; }
+async function loadColorState(studentId) {
+  const saved = safeJson((await storageGet(colorKey(studentId))) || '{}') || {};
+  return Object.fromEntries(Object.entries(saved).map(([key, entry]) => { if (!entry || typeof entry !== 'object') return [key, entry]; const { left, restUntil, ...kept } = entry; return [key, kept]; }));
+}
 async function saveColorState(studentId, state) { return storageSet(colorKey(studentId), JSON.stringify(state)); }
 // How fat the line is, finest first. A phone shows four; a wider screen has room for all six.
 const NIBS = [0.7, 1.1, 1.5, 2.2, 3, 5];
@@ -26371,11 +26408,10 @@ function EduSphereScreens() {
   const [ticks, setTicks] = useState([]);              // the self-check boxes ticked on a writing question           // the finger's path on a tracing question
   const [cheer, setCheer] = useState(0);                      // bumped to replay the celebration
   const [record, setRecord] = useState(null);      // { name, events, ... } for the current learner
-  const [colorState, setColorState] = useState({});                  // per picture: seconds left, and when its rest ends
+  const [colorState, setColorState] = useState({});                  // per picture or game: its colors, its best; and the visit going on now (openVisit)
   // The play clock's seconds left. Its first value, before the clock's effect below sets the student's own, is the youngest band's play
   // time read from the logic (playSecondsFor), so the screens keep no copy of the number (pass NY; until then a constant of 300 here).
   const [colorLeft, setColorLeft] = useState(() => playSecondsFor(GRADES[0]));
-  const [colorNow, setColorNow] = useState(Date.now());               // ticks while the overview is up, so a resting picture fills
   const colorArt = useRef({ fills: {}, strokes: [] });                // the colors on the picture open right now
   // The saved play state as it is now (pass MI, the game check): the play clock's saves and a game's score run from closures made
   // when the game opened, and wrote back the state of that moment, so a best set since was lost after five seconds.
@@ -26392,57 +26428,64 @@ function EduSphereScreens() {
   // live under one key. The pages then open blank for the visit, and the stored colors come back on the next visit that reads them.
   const colorsReadFor = useRef(null);
   useEffect(() => { if (!record || !record.name) return; const name = record.name; colorsReadFor.current = null;
-    loadColorState(name).then((state) => { colorsReadFor.current = name; setColorState(state); }, () => setColorState({})); }, [record && record.name]);
+    loadColorState(name).then((state) => { colorsReadFor.current = name;
+      // A visit the page never logged, since it was closed in the middle of play, joins the log now (visitLeftOpen, pass RB).
+      const open = record.preview ? null : visitLeftOpen(state, record.events);
+      const kept = { ...state, openVisit: null }; setColorState(kept);
+      if (open) { addEvent(open); saveColors(kept); }
+    }, () => setColorState({})); }, [record && record.name]);
   const saveColors = (state) => { if (record && colorsReadFor.current === record.name) saveColorState(record.name, state); };
-  useEffect(() => { if (screen !== 'overview') return undefined; const id = setInterval(() => setColorNow(Date.now()), 5000); return () => clearInterval(id); }, [screen]);
   // The clock's first value for the picture or game opening now, set before its first paint (pass NY, round one's screen read, its S6):
   // set in the clock's effect below, which runs after the pad has drawn, the bar showed the last picture's time for its first frames.
   // The bar itself starts still (useBarSlidesAfterFirstFrame), since a slide from the last one's width showed that time for a second.
-  // The clock picks up where this picture or game was left, never past today's play time (playSecondsAtOpen in logic.mjs, pass NY).
+  // The clock starts with what the student's turn has left, or a whole turn (playTurns in logic.mjs, pass RB), whichever game or picture
+  // this is. A walk-through always has a whole one. visitNow is this visit: what is open, when it started and the seconds it started
+  // with, so the seconds it played are those less the seconds left. A pad opened with no turn (only a browser test can) runs a whole one.
+  const visitNow = useRef(null);
   React.useLayoutEffect(() => {
     if (screen !== 'coloring' || !coloring || !record) return;
-    const topGrade = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-    setColorLeft(playSecondsAtOpen((colorState[coloring] || {}).left, topGrade));
+    const from = (record.preview ? 0 : turns.seconds) || playSecondsFor(topGrade(visibleCourses));
+    visitNow.current = { key: coloring, startedAt: new Date().toISOString(), from };
+    setColorLeft(from);
   }, [screen, coloring]);
+  // Ends the visit on screen, with the seconds it leaves of the turn: its colors are kept as every writer keeps them (keptArt: a game's
+  // none, a page's its own, thinned), its event is logged with the seconds it played, and the student goes back to where the visit was
+  // opened, the courses page or, from the game a round had just opened, that round's result with its way on to the next lesson. A game
+  // visit is a game break and a picture's a coloring break (pass MB): both are play, never marked.
+  const endVisit = (left) => {
+    const visit = visitNow.current; const latest = colorStateNow.current; visitNow.current = null;
+    if (!visit) return null;   // ended already: a second tap on the way out logs nothing more
+    const state = { ...latest, openVisit: null, [coloring]: { ...(latest[coloring] || {}), art: keptArt(coloring, colorArt.current) } };
+    setColorState(state); colorStateNow.current = state; saveColors(state);
+    if (!record.preview) addEvent(makeVisitEvent({ ...visit, seconds: visit.from - left, begun: gameBegun.current }, new Date().toISOString()));
+    const toResult = playReturn.current === 'result' && !!lastEvent; playReturn.current = null; setColoring(null);
+    if (toResult) { setScreen('result'); return 'result'; }
+    setScreen('overview'); return 'overview';
+  };
+  const playReturn = useRef(null);   // 'result' while a game opened from a round's result is up, else null
   useEffect(() => {
     if (screen !== 'coloring' || !coloring || !record) return undefined;
-    const topGrade = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-    const playSecs = playSecondsFor(topGrade); const restMins = restMinutesFor(topGrade);
     const id = setInterval(() => setColorLeft((n) => {
       if (playPaused.current) return n;
       const next = n - 1;
-      if (next <= 0) { // the play time is up: this picture rests, and the courses come back
-        // The play time is up: the picture rests. Since pass NY a page keeps the colors the child put on, so after its rest it opens
-        // with them again (Mikey: "Yes, the color pages can keep the colors from the child's previous coloring time even after timer
-        // resets."); until then it came back blank. A game keeps no colors. Since round one's code read of pass NY every writer stores
-        // through keptArt (logic.mjs): a game's colors none, a page's its own, thinned to ART_BUDGET.
-        const latest = colorStateNow.current; const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: playSecs, restUntil: Date.now() + restMins * 60000, art: keptArt(coloring, colorArt.current) } };
-        setColorState(state); saveColors(state);
-        if (!record.preview) addEvent(coloring.startsWith('play:') ? makePlayedEvent(coloring.slice(5), new Date().toISOString(), gameBegun.current) : makeColoredEvent(coloring, new Date().toISOString()));
-        setColoring(null); setScreen('overview'); return playSecs;
-      }
-      // Every five seconds the time left and the colors so far are saved (keptArt: a game's none, though colorArt still holds the last
-      // page colored, since a game's pad hands up no art; a page's own, thinned).
-      if (next % 5 === 0) { const latest = colorStateNow.current; const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: next, art: keptArt(coloring, colorArt.current) } }; setColorState(state); colorStateNow.current = state; saveColors(state); }
+      // The turn is over. A page keeps the colors the child put on, so it opens with them again (Mikey, pass NY: "Yes, the color pages can
+      // keep the colors from the child's previous coloring time even after timer resets.").
+      if (next <= 0) { endVisitNow.current(0); return n; }
+      // Every five seconds the colors so far and the seconds played are saved, so a page closed now loses neither.
+      if (next % 5 === 0 && visitNow.current) { const { from, ...visit } = visitNow.current; const latest = colorStateNow.current; const state = { ...latest, openVisit: { ...visit, seconds: from - next, begun: gameBegun.current }, [coloring]: { ...(latest[coloring] || {}), art: keptArt(coloring, colorArt.current) } }; setColorState(state); colorStateNow.current = state; saveColors(state); }
       return next;
     }), 1000);
     return () => clearInterval(id);
   }, [screen, coloring]);
+  const endVisitNow = useRef(endVisit); endVisitNow.current = endVisit;   // the newest, since the clock above was made when the pad opened
   // The game pad holds the clock while its welcome or Begin shows (onPhase, pass MP); a new picture or screen lets go of it, before the
   // new pad says where it is (React clears the old effects first), and a game opened later opens on its welcome again.
   useEffect(() => () => { playPaused.current = false; gameBegun.current = false; }, [screen, coloring]);
   useEffect(() => { if (screen !== 'coloring') gameIntroNext.current = true; }, [screen]);
-  // Leaving early keeps the time that is left, so the picture is not handed back a fresh play time, and its colors as every writer
-  // keeps them (keptArt: a game's none, a page's own, thinned).
+  // Leaving early keeps the rest of the turn for the next visit, at any game or page.
   const leaveColoring = () => {
-    if (record && coloring) {
-      const state = { ...colorState, [coloring]: { ...(colorState[coloring] || {}), left: colorLeft, art: keptArt(coloring, colorArt.current) } };
-      setColorState(state); saveColors(state);
-      // A game session is a game break and a picture a coloring break (pass MB): both are play, never marked.
-      if (!record.preview) addEvent(coloring.startsWith('play:') ? makePlayedEvent(coloring.slice(5), new Date().toISOString(), gameBegun.current) : makeColoredEvent(coloring, new Date().toISOString()));
-    }
     // Back to the overview where the student left it (2026-09-23, Mikey): the fold stays open and the page scrolls back to the tiles.
-    pendingScroll.current = { screen: 'overview', place: overviewScroll.current }; setColoring(null); setScreen('overview');
+    if (record && coloring && endVisit(colorLeft) === 'overview') pendingScroll.current = { screen: 'overview', place: overviewScroll.current };
   };
   const overviewScroll = useRef(0);                                   // where the overview was scrolled when a game, a picture or a long story opened
   // Whether Let's Read opened the story on screen (pass MI, the second read of the late fixes): only such a story gives the
@@ -26455,7 +26498,7 @@ function EduSphereScreens() {
   // rereadIsElective in logic.mjs), so a change to the rule reaches every read ever made. A walk-through records nothing.
   const storyReading = useRef(null);
   const noteStoryOpen = (storyId, from) => { const rec = recordRef.current || record; storyReading.current = rec && !rec.preview && rec.events.some((e) => e.type === 'story_read' && e.moduleId === storyId) ? { id: storyId, from, openedAt: new Date().toISOString(), at: Date.now(), seen: false, logged: false } : null; };
-  const leaveOverviewTo = (fn) => { overviewScroll.current = readPlace(); fn(); };   // readPlace: any kind of page (pass MI)
+  const leaveOverviewTo = (fn) => { overviewScroll.current = readPlace(); playReturn.current = null; fn(); };   // readPlace: any kind of page (pass MI)
   // The phone's back button goes up one level inside the app instead of leaving it: a lesson or a
   // picture goes back to the courses, the courses go back to the sign-in screen, an educator page
   // goes back to the educator's list. One guard entry sits on the browser's history whenever the
@@ -26570,6 +26613,8 @@ function EduSphereScreens() {
   }, [record, roster]);
   const visibleCourses = useMemo(() => (record ? COURSES.filter((c) => (record.preview ? enabledCourseIds(record.events) : openCourseIds(enabledCourseIds(record.events), licensedFor(record.name))).includes(c.id)) : []), [record, licenses]);
   const visibleModules = useMemo(() => visibleCourses.flatMap((c) => c.modules), [visibleCourses]);
+  // The student's turns of play (pass RB), worked out from the log every time it grows: playTurns in logic.mjs says what gives and uses one.
+  const turns = useMemo(() => playTurns(record ? record.events : [], topGrade(visibleCourses)), [record, visibleCourses]);
   // Alphabetical, so the order never depends on how the content happens to be written.
   const subjects = useMemo(() => sortSubjects(visibleCourses.map((c) => c.subject)), [visibleCourses]);
   // A young learner is any student with an early-years course (pre-K to grade 2) still
@@ -27011,6 +27056,18 @@ function EduSphereScreens() {
   // The course to go on to when one is finished (pass ME): nextCourseToStart in logic decides, from the courses the child's
   // screen shows, the page's own statuses and the log; the screen only opens what it names.
   const nextToStart = (courseId) => nextCourseToStart(courseId, shownCourses, statuses, record ? record.events : [], new Date().toISOString());
+  // The student's Let's Play list, the one the courses page draws and a round's new game is found in (playList in logic.mjs).
+  const gamesOnList = () => playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt: typeof window !== 'undefined' && Array.isArray(window.__eduMapArt) ? window.__eduMapArt : [], events: record.events });
+  // The game this round has just opened (pass RB, gameJustOpened in logic.mjs), offered once, small, beside the way on. A pre-reader's
+  // first passed round gives a story first, so there the game waits for the story's end, on the story's own page. Once it has been on a
+  // screen the student left, it was seen or skipped, and it is not offered again; Let's Play keeps it.
+  const newGame = useMemo(() => ((screen === 'result' || screen === 'story') && record && lastEvent ? gameJustOpened(record.events, lastEvent, gamesOnList()) : null), [screen, lastEvent, record]);
+  const newGameShown = useRef(null); const newGameSeen = useRef(null); const newGameSaid = useRef(null);
+  useEffect(() => () => { if (newGameShown.current) newGameSeen.current = newGameShown.current; }, [screen]);
+  const newGameOffer = (say) => (newGame && newGameSeen.current !== lastEvent.at ? (
+    <NewGame game={newGame.game} line={newGame.line} busy={busy} onShown={() => { newGameShown.current = lastEvent.at; if (say && newGameSaid.current !== lastEvent.at) { newGameSaid.current = lastEvent.at; speak(newGame.line); } }}
+      onClick={() => { setStoryVoiceOn(false); setStoryReward(null); playReturn.current = 'result'; setColoring(`play:${newGame.game.id}`); setScreen('coloring'); }} />
+  ) : null);
   const readAloudNext = () => {
     if (!lastEvent || !mod || !record || !progress) return;
     const mastered = isMasteredAttempt(lastEvent);
@@ -27276,7 +27333,7 @@ function EduSphereScreens() {
     const finished = stage === 'mastered';
     const storyDue = rewardStoryDue(record.events, mod.id, { passed: mastered, readAloud: true, hasStory: !!storyFor(mod.id) });
     const card = mastered ? (lastEvent.dose > 1 ? 'You did it! The tricky one is yours now.' : finished ? 'Well done! That was the whole course.' : stage === 'complete' ? 'Well done! That was every lesson.' : 'Well done!') : 'Good try. Let\'s go again.';
-    return { mastered, nextMod, stage, finished, storyDue, card, spoken: storyDue ? `${card} You earned a story!` : card };
+    return { mastered, nextMod, stage, finished, storyDue, card, spoken: storyDue ? `${card} You earned a story!` : newGame && newGameSeen.current !== lastEvent.at ? `${card} ${newGame.line}` : card };
   };
   // What the course-finished page says (pass ME): one set of words for the card, the voice as the page opens and its speaker,
   // so what is seen and what is heard never differed (DESIGN.md: one spoken line).
@@ -27541,9 +27598,9 @@ function EduSphereScreens() {
     // Test-only (pass ME): draws the current trace question along its own strokes, the way a steady hand would, so a browser
     // walk can pass a round whose memory check reaches into a tracing lesson (a finished course has those among its stars).
     traceWell: () => { if (q && q.type === 'trace' && q.traceKind === 'word') { const well = traceTargets(q).map((x) => TRACE_LETTERS[x.ch].strokes.map((s) => s.flatMap((p, i) => (i === 0 ? [p] : Array.from({ length: 8 }, (_, k) => [s[i - 1][0] + ((p[0] - s[i - 1][0]) * (k + 1)) / 8, s[i - 1][1] + ((p[1] - s[i - 1][1]) * (k + 1)) / 8]))))); setWordInks(well); setGiven(JSON.stringify(well)); return true; } const def = q && q.type === 'trace' ? TRACE_LETTERS[q.answer] : null; if (!def) return false; const paths = def.strokes.map((s) => s.flatMap((p, i) => (i === 0 ? [p] : Array.from({ length: 8 }, (_, k) => [s[i - 1][0] + ((p[0] - s[i - 1][0]) * (k + 1)) / 8, s[i - 1][1] + ((p[1] - s[i - 1][1]) * (k + 1)) / 8])))); setTracePaths(paths); setGiven(JSON.stringify(paths)); return true; }, openColoring: (pic, opts = null) => { gameIntroNext.current = !!(opts && opts.intro); setColoring(pic); setScreen('coloring'); }, setColoringLeft: (n) => setColorLeft(n), openCertificate: (id, grade) => { setCertFor({ id, grade }); setCertTemplate('classic'); setCertName(''); setCertPhotos([]); setScreen('certificate'); }, visibleModuleIds: () => visibleModules.map((m) => m.id), openStory: (id) => { noteStoryOpen(id, 'shelf'); setModuleId(id); setStoryVoiceOn(canSpeak()); setScreen('story'); }, openCourseStory: (id, part = 'course') => { noteStoryOpen(`${part}:${id}`, 'shelf'); setCourseStoryId(id); setCourseStoryPart(part); setStoryVoiceOn(canSpeak()); setScreen('course-story'); }, openWonderVoices: (id, mid) => { if (mid) setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderVoiceStep(0); setScreen('wonder-voices'); }, openWonder: (id, mid) => { if (mid) setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); },
-    // Test-only (pass NY, round one's code read, its S6): sets a picture's saved play state as the screens save it (the time left, its
-    // rest), so a browser walk can run a page's clock out in seconds and open the page again after its rest.
-    seedColoring: (pic, entry) => { const latest = colorStateNow.current; const state = { ...latest, [pic]: { ...(latest[pic] || {}), ...entry } }; setColorState(state); colorStateNow.current = state; if (record && !record.preview) saveColors(state); return state[pic]; },
+    // Test-only (pass RB): adds events to the student's log as the screens add them, so a browser walk can give a turn of play or leave
+    // three seconds of one; and the turns the log gives.
+    logEvents: (list) => addEvents(list), turns,
     // Test-only (pass MH): one round of a single named question, so a browser check can look at any kind of question on screen.
     showQuestion: (genId, seed = 1, fromModule = null) => { const home = (fromModule && getModule(fromModule)) || COURSES.flatMap((c) => c.modules).find((m) => (m.generators || []).includes(genId)); if (!home) return false; setModuleId(home.id); setAttempt({ moduleId: home.id, seed, core: [moduleQuestion(genId, seed, home.id)], review: null, review2: null }); setQIndex(0); setGiven(''); setChecked(false); setMisses(0); setWrongPicks([]); setTracePaths([]); setWordInks([[]]); setTraceNote(''); setMoreInfo(false); setCoreResults([]); setOrderPicked([]); setReviewResult(null); setReview2Result(null); setStartedAt(new Date().toISOString()); setQShownAt(Date.now()); setScreen('practice'); return true; }, reviewWonder: (id) => { setReviewing(id); setOpenVoices([]); setScreen('wonder-review'); }, crash: () => setBoom(true), quietFor: (ms) => { studentQuietSince.current = Date.now() - Number(ms || 0); return onStudentScreen; }, educatorQuietFor: (ms) => { setLastActive(Date.now() - Number(ms || 0)); return true; }, goTo: (name, arg) => {
     // Test-only: land on a screen with enough state for it to render, so the back-button sweep can press back from every screen.
@@ -27555,7 +27612,7 @@ function EduSphereScreens() {
     if (name === 'coloring') setColoring(COLORING_PICTURES[0].id);
     if (name === 'certificate') { const st = (roster && roster.students && roster.students[0]) || record; if (st) { setCertFor({ id: st.id, grade: '3' }); setCertTemplate('classic'); setCertName(''); setCertPhotos([]); } }
     setScreen(name);
-  }, goHome: () => { setRecord(null); setModuleId(null); setScreen(educator ? 'educator-pick' : 'welcome'); } }; }, [screen, q, isReviewQ, visibleModules, educator, moduleId]);
+  }, goHome: () => { setRecord(null); setModuleId(null); setScreen(educator ? 'educator-pick' : 'welcome'); } }; }, [screen, q, isReviewQ, visibleModules, educator, moduleId, turns]);
   // A full PIN opens the door on its own (2026-09-23, Mikey): nobody has to lower the phone keypad to reach Go or Open.
   // A student's wrong PIN clears the box and says so; an educator's wrong PIN just sits there with its line under it.
   useEffect(() => { if (!pinAsk || pinTry.length !== PIN_LENGTH) return; const st = findStudent(roster, pinAsk); if (!st) return; if (pinMatches(st, pinTry)) { setPinAsk(null); startWithName(st.id); } else { setPinWrong(true); setPinTry(''); } }, [pinTry, pinAsk]);
@@ -27711,6 +27768,8 @@ function EduSphereScreens() {
   const placementPending = record && !youngLearner && !record.preview
     ? ['Math', 'Reading', 'Science'].filter((subject) => placementGrades(subject, (findStudent(roster, record.name) || {}).level).length > 0 && !placementDone(record.events, subject) && !activeEvents(record.events).some((e) => e.type === 'attempt_completed' && (getCourse((getModule(e.moduleId) || {}).courseId) || {}).subject === subject))
     : [];
+  // The one tap to the next lesson beside the words for a child with no turn left (nextLessonFromHome); worked out only then.
+  const nextFromHome = screen === 'overview' && record && !record.preview && !turns.open ? nextLessonFromHome(shownCourses.filter((c) => youngLearner || !placementPending.includes(c.subject)), statuses, record.events, new Date().toISOString()) : null;   // a subject still waiting for its starting point offers no lesson, as on the page
   async function skipPlacement(subject) {
     // Starting at the beginning is a placement decision too: nothing cleared, first grade of the band,
     // and the subject's courses switch to that grade so the student really does start there.
@@ -27820,8 +27879,8 @@ function EduSphereScreens() {
           const next = { ...cur, ...(isBest ? { best: value } : {}) };
           if (extra) for (const key of ['right', 'streak', 'run']) if (extra[key] !== undefined && (cur[key] === undefined || extra[key] > cur[key])) next[key] = extra[key];
           if (isBest || next.right !== cur.right || next.streak !== cur.streak || next.run !== cur.run) { const state = { ...latest, [coloring]: next }; setColorState(state); colorStateNow.current = state; if (!record.preview) saveColors(state); }
-        }} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3'))} onClose={leaveColoring} /> : (
-          <ColoringPad key={`${coloring}-${displayName}`} picture={coloring} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3'))} saved={(colorState[coloring] || {}).art} onArt={(art) => { colorArt.current = art; }} onClose={leaveColoring} />
+        }} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(topGrade(visibleCourses))} onClose={leaveColoring} /> : (
+          <ColoringPad key={`${coloring}-${displayName}`} picture={coloring} name={displayName} secondsLeft={colorLeft} total={playSecondsFor(topGrade(visibleCourses))} saved={(colorState[coloring] || {}).art} onArt={(art) => { colorArt.current = art; }} onClose={leaveColoring} />
         )}
 
         {(coloring.startsWith('play:') || coloring.startsWith('letter-')) && <VoiceNote />}
@@ -28036,21 +28095,20 @@ function EduSphereScreens() {
           );
         })}
         {/* Let's Color: a grid of drawings, no words. One more picture for every module passed.
-            A picture rests after its play time, for as long as the student's age gives it (playSecondsFor and restMinutesFor in
-            logic.mjs), and fills with color while it rests. */}
+            Since pass RB a page opens on a turn of play, which a finished round gives (playTurns in logic.mjs). */}
         {(() => {
           // Coloring is for pre-K through grade 2. Once a student has graduated the early years it goes.
           if (!youngLearner) return null;
-          const top = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-          // An educator's walk-through sees every picture, unlocked and rested, so they can look at all of them.
+          // An educator's walk-through sees every picture, unlocked and open, so they can look at all of them.
           const unlocked = record.preview ? COLORING_PICTURES.length : coloringUnlocked(record.events); const open = openSubject === '__coloring';
-          const restLeft = (pic) => (record.preview ? 0 : Math.max(0, ((colorState[pic] || {}).restUntil || 0) - colorNow));
-          const anyReady = COLORING_PICTURES.slice(0, unlocked).some((pic) => restLeft(pic) === 0);
-          if (!anyReady) return null;   // nothing to color right now: a young learner sees only what they can open (Mikey, 2026-09-24)
+          // With no turn left the pages wait in gray under the words that say how to get one, unless no lesson is open today: then the
+          // fold goes, since a young learner sees only what they can open (Mikey, 2026-09-24).
+          const waiting = !(record.preview || turns.open);
+          if (waiting && !nextFromHome) return null;
           return (
             <div style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) }}>
               <button type="button" aria-expanded={open} aria-label="Let's Color" onClick={() => setOpenSubject(open ? null : '__coloring')}
-                className={`edu-colorwash${anyReady ? ' edu-press' : ''}`}
+                className="edu-colorwash edu-press"
                 style={{ fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
                 <span className="edu-sparkle" aria-hidden="true" />
                 <span className="edu-sparkle edu-sparkle-2" aria-hidden="true" />
@@ -28059,28 +28117,24 @@ function EduSphereScreens() {
                 <span style={{ fontSize: 20, fontWeight: 700, position: 'relative' }}>Let's Color</span>
                 <span aria-hidden="true" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' }}>{open ? '▴' : '▾'}</span>
               </button>
+              {open && waiting && <PlayWait words={playWaitWords(turns, 'color')} young next={nextFromHome} onNext={() => openModule(nextFromHome.id)} busy={busy} />}
               {open && (
                 <div className={C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash'} data-fold-body="color" style={{ padding: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
                     {COLORING_PICTURES.map((pic, i) => {
                       const locked = i >= unlocked;
-                      const resting = !locked && restLeft(pic) > 0;
-                      const restFraction = resting ? restLeft(pic) / (restMinutesFor(top) * 60000) : 0;
+                      const waits = !locked && waiting;
                       // The picture's title in its label as lowerTitle writes it (pass NQ, F3): Letter A reads "letter A", not "letter a".
                       return (
-                        <button key={pic} type="button" disabled={locked || resting} aria-label={locked ? 'Locked picture' : resting ? 'Resting picture' : `Color the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`}
-                          onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${!locked && !resting ? ' edu-press' : ''}`}
-                          style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || resting ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || resting ? 'default' : 'pointer', '--beat': locked || resting ? 0 : 1, ...inBeat(2.2) }}>
+                        <button key={pic} type="button" disabled={locked || waits} aria-label={locked ? 'Locked picture' : `${waits ? 'For your next turn: ' : 'Color '}the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`}
+                          onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${!locked && !waits ? ' edu-press' : ''}`}
+                          style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) }}>
                           {locked ? (
                             <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke={C.muted} strokeWidth="2" strokeLinecap="round" /><rect x="5" y="10" width="14" height="10" rx="2" fill={C.line} stroke={C.muted} strokeWidth="1.5" /></svg>
                           ) : (
                             <>
                               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}><ColorThumb picture={pic} name={displayName} size="100%" /></span>
-                              {/* Resting: grey covers the whole square and sweeps away like a clock hand, so the
-                                  drawing comes back into view as its break runs down. */}
-                              {resting && (
-                                <span aria-hidden="true" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: `conic-gradient(from 0deg, rgba(150,158,152,0.92) 0 ${(restFraction * 100).toFixed(1)}%, rgba(150,158,152,0) ${(restFraction * 100).toFixed(1)}% 100%)` }} />
-                              )}
+                              {waits && <TurnWash />}
                             </>
                           )}
                         </button>
@@ -28098,12 +28152,12 @@ function EduSphereScreens() {
                         <p style={{ margin: '16px 0 8px', fontSize: 14, fontWeight: 700, color: C.muted, textAlign: 'center' }}>From your lessons</p>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
                           {pages.map((pic) => {
-                            const resting = restLeft(pic) > 0;
                             return (
-                              <button key={pic} type="button" disabled={resting} aria-label={resting ? 'Resting picture' : `Color ${pictureTitle(pic)}`}
-                                onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${resting ? '' : ' edu-press'}`}
-                                style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': resting ? 0 : 1, ...inBeat(2.2) }}>
+                              <button key={pic} type="button" disabled={waiting} aria-label={`${waiting ? 'For your next turn: ' : 'Color '}${pictureTitle(pic)}`}
+                                onClick={() => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); })} className={`edu-breathe${waiting ? '' : ' edu-press'}`}
+                                style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': waiting ? 0 : 1, ...inBeat(2.2) }}>
                                 <ColorThumb picture={pic} name={displayName} size="100%" />
+                                {waiting && <TurnWash />}
                               </button>
                             );
                           })}
@@ -28237,29 +28291,26 @@ function EduSphereScreens() {
           );
         })()}
         {/* Let's Play: the same fold as Let's Color, for games. A young learner's games open
-            after their lessons, an older student's when the course is mastered; a game rests like a picture does. Harder games wait for the grade that suits them. */}
+            after their lessons, an older student's when the course is mastered; since pass RB each opens on a turn of play, as a picture does. Harder games wait for the grade that suits them. */}
         {(() => {
           // Young learners get the games of their early-years courses and the Star; older students get the games of their own
           // courses, the matching-pairs decks (fractions, roots, elements, dates, formulas) and Pong, so play reaches every age
           // without the pre-K games following them up (playList in logic says exactly which).
-          const top = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-          const mapArt = typeof window !== 'undefined' && Array.isArray(window.__eduMapArt) ? window.__eduMapArt : [];
           // The list lives in logic since pass MC (playList), so the rules test reads the same list a child sees: older lists take
           // turns between kinds (2026-09-23, Mikey), and the most playful game that may open on day one leads (2026-10-02; pass MC).
-          const games = playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt, events: record.events });
+          const games = gamesOnList();
           if (!games.length) return null;
           // A game opens when its course is finished (2026-09-24, Mikey): each course has its own, so finishing one always brings
           // something new, and the walk-through opens them all. Since pass MM (Q45) an early-years course's game opens when every
           // lesson is passed once, and since pass RA (Q170) right after the lesson the game plays, with a maze open from day one; logic
           // decides it all (unlockedGameIds), and the note above the tiles says which (playLockedNote).
           const openIds = unlockedGameIds(record.events, games); const isOpen = (g) => record.preview || openIds.has(g.id); const open = openSubject === '__play';
-          const restLeft = (g) => (record.preview ? 0 : Math.max(0, ((colorState[`play:${g.id}`] || {}).restUntil || 0) - colorNow));
-          const anyReady = games.filter(isOpen).some((g) => restLeft(g) === 0);
-          if (youngLearner && !anyReady) return null;   // a young learner sees only what they can open (Mikey, 2026-09-24)
+          const waiting = !(record.preview || turns.open);   // no turn left: the open games wait in gray under the words that say how to get one
+          if (youngLearner && (!games.some(isOpen) || (waiting && !nextFromHome))) return null;   // a young learner sees only what they can open (Mikey, 2026-09-24)
           return (
             <div style={{ ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) }}>
               <button type="button" aria-expanded={open} aria-label="Let's Play" onClick={() => setOpenSubject(open ? null : '__play')}
-                className={`edu-colorwash${anyReady ? ' edu-press' : ''}`}
+                className="edu-colorwash edu-press"
                 style={{ fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' }}>
                 <span className="edu-sparkle" aria-hidden="true" />
                 <span className="edu-sparkle edu-sparkle-2" aria-hidden="true" />
@@ -28268,6 +28319,7 @@ function EduSphereScreens() {
                 <span style={{ fontSize: 20, fontWeight: 700, position: 'relative' }}>Let's Play</span>
                 <span aria-hidden="true" style={{ position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' }}>{open ? '▴' : '▾'}</span>
               </button>
+              {open && waiting && games.some(isOpen) && <PlayWait words={playWaitWords(turns)} young={youngLearner} next={nextFromHome} onNext={() => openModule(nextFromHome.id)} busy={busy} />}
               {/* A locked tile says nothing on its own (the code check, pass MC), so while one shows, a reader sees how a game opens,
                   in a strip like Let's Read's note: on the moving wash the words fell to 2.74 to 1 in the light theme (the screen
                   check). A young learner sees no sentence here, since a pre-reader's screens explain with pictures (DESIGN.md). */}
@@ -28280,25 +28332,22 @@ function EduSphereScreens() {
                 <div className={C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash'} data-fold-body="play" style={{ padding: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
                     {openFirst(games, isOpen).map((g, i) => {
-                      const locked = !isOpen(g); const resting = !locked && restLeft(g) > 0;
-                      const restFraction = resting ? restLeft(g) / (restMinutesFor(top) * 60000) : 0;
+                      const locked = !isOpen(g); const waits = !locked && waiting;
                       return (
-                        <button key={g.id} type="button" disabled={locked || resting} aria-label={locked ? 'Locked game' : resting ? 'Resting game' : `Play ${g.title}`}
-                          onClick={() => leaveOverviewTo(() => { setColoring(`play:${g.id}`); setScreen('coloring'); })} className={`edu-breathe${!locked && !resting ? ' edu-press' : ''}`}
-                          style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || resting ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || resting ? 'default' : 'pointer', '--beat': locked || resting ? 0 : 1, ...inBeat(2.2) }}>
+                        <button key={g.id} type="button" disabled={locked || waits} aria-label={locked ? 'Locked game' : `${waits ? 'For your next turn: ' : 'Play '}${g.title}`}
+                          onClick={() => leaveOverviewTo(() => { setColoring(`play:${g.id}`); setScreen('coloring'); })} className={`edu-breathe${!locked && !waits ? ' edu-press' : ''}`}
+                          style={{ position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) }}>
                           {locked ? (
                             <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke={C.muted} strokeWidth="2" strokeLinecap="round" /><rect x="5" y="10" width="14" height="10" rx="2" fill={C.line} stroke={C.muted} strokeWidth="1.5" /></svg>
                           ) : (
                             <>
                               <span data-game-thumb="" style={{ display: 'inline-flex', transform: 'scale(1.25)' }}><GameThumb kind={g.kind} game={g} /></span>
-                              {(colorState[`play:${g.id}`] || {}).best !== undefined && !resting && bestLine(g, colorState[`play:${g.id}`] || {}) !== null && (
+                              {(colorState[`play:${g.id}`] || {}).best !== undefined && !waits && bestLine(g, colorState[`play:${g.id}`] || {}) !== null && (
                                 // The badge sits on a white chip on paper, so it draws with the paper palette (B): mint C.green on white was
                                 // 2.00 to 1 in the dark theme (the screen check, pass MC).
                                 <span data-best-badge style={{ position: 'absolute', bottom: 4, right: 6, fontSize: 11, fontWeight: 700, color: B.green, background: 'rgba(255,255,255,0.85)', borderRadius: 8, padding: '1px 6px' }}>{bestLine(g, colorState[`play:${g.id}`] || {})}</span>
                               )}
-                              {resting && (
-                                <span aria-hidden="true" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: `conic-gradient(from 0deg, rgba(150,158,152,0.92) 0 ${(restFraction * 100).toFixed(1)}%, rgba(150,158,152,0) ${(restFraction * 100).toFixed(1)}% 100%)` }} />
-                              )}
+                              {waits && <TurnWash />}
                             </>
                           )}
                         </button>
@@ -28585,6 +28634,7 @@ function EduSphereScreens() {
             </button>
           </span>
         </div>
+        {reward && !storyVoiceOn && newGameOffer(true)}
         {!storyVoiceOn && <ScrollCue target="[data-story-next]" watch={`${mod.id}-${storyVoiceOn}`} />}
         <VoiceNote keys={storyClipKeys(storyFor(mod.id))} />
       </div></div>
@@ -29365,6 +29415,7 @@ function EduSphereScreens() {
             )}
           </span>
         </div>
+        {!storyDue && newGameOffer(false)}
         <VoiceNote />
       </div></div>
     );
@@ -29413,6 +29464,7 @@ function EduSphereScreens() {
           {cheer && <Btn full halo onClick={celebrate} disabled={busy} style={{ background: C.gold, borderColor: C.gold, color: C.onGold }}>Celebrate!</Btn>}
           {FEATURES.reflection && !readAloud && wonderOnFor(findStudent(roster, record.name)) && nextWonder(record.events, mod.courseId, previewReview()) && <WonderButton onClick={() => { setWonder(nextWonder(record.events, mod.courseId, previewReview())); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); }}>Wonder for a minute</WonderButton>}
           {mastered && nextMod && <Btn full onClick={() => openModule(nextMod.id)} disabled={busy}>Next: {titleCase(nextMod.title)}</Btn>}
+          {newGameOffer(false)}
           {/* Balanced (pass NR, MUST FIX 2): "Look back at the first Texans / from fourth grade history" on two even lines. */}
           {!mastered && loopBackTarget(record.events, mod.id) && <Btn full onClick={() => loopBack(mod.id, loopBackTarget(record.events, mod.id))} disabled={busy} style={{ textWrap: 'balance' }}>Look back at {lessonInSentence(loopBackTarget(record.events, mod.id), mod.id, assignedIds)}</Btn>}
           {!mastered && !loopBackTarget(record.events, mod.id) && <Btn full onClick={() => setScreen('lesson')}>Review the lesson</Btn>}

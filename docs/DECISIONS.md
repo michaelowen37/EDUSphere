@@ -11950,7 +11950,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 | Wonder questions, early ones among them | 661 and 391 | 706 and 436 |
 | Pictures asked for | | 42 (30 for stories, six paintings, six coloring pages) |
 
-- **Tests.** RULES_RUN_RA
+- **Tests.** The rules test ran whole on the joined tree in its six groups, each on a frozen copy: groups 3 to 6 passed (699 checks), group 2 passed 119 of 121 and group 1 passed 6,349 of 6,350. The three failures were wording: two lines and one that a check reads word for word. Each was mended, and its block passed alone. tests/scripts 111 of 111, stories 10,398, coverage 428, spelling 83, the ledger's 64, floor-guard 26, untaught 0 of 1,116 modules, two-answers --rules nothing broken, and the planted set's 60 entries land. A machine restart ended an earlier run of group 1, which was run again from its start.
 - **check.sh.** CHECK_SH_RA
 - **Loosened.** Against pass QZ's tree. These allow more than before, each with its reason:
   - ECHO_KEPT in tests/logic.test.mjs, "ra2-vfit-scene" added: A voice to fit the place asks about a voice, so its word voice comes back in the next question, as p3-vfit-voice's does.

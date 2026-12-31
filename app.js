@@ -32119,7 +32119,7 @@ function PREK_MODULES() {
                     { say: 'Look for shapes at home. Most doors are rectangles, a window can be a square, and a clock can be a circle.', show: { kind: 'row', items: [{ kind: 'shape', name: 'rectangle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'circle' }] } },
                     { say: 'A plate and a coin are different, but both are round, like a circle. A button is round too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'plate' }, { kind: 'icon', name: 'coin' }, { kind: 'icon', name: 'button' }] } },
                     { say: 'This tent is shaped like a triangle, and both have three corners. A slice of pizza is almost a triangle too.', show: { kind: 'pair', a: { kind: 'icon', name: 'tent' }, b: { kind: 'icon', name: 'pizza' } } },
-                    { say: 'A phone and an envelope are shaped like rectangles, since both have two long sides and two short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'phone' }, b: { kind: 'icon', name: 'envelope' } } },
+                    { say: 'A phone and an envelope are shaped like rectangles, since they have long sides and short sides, two of each.', show: { kind: 'pair', a: { kind: 'icon', name: 'phone' }, b: { kind: 'icon', name: 'envelope' } } },
                     { say: 'What is the same about these two? A square and a rectangle are different, but both have four corners.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
                     { say: 'Draw a triangle in the air with your finger. One, two, three corners!', show: { kind: 'shape', name: 'triangle' } },
                 ],
@@ -158549,7 +158549,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 04:07 AM CST';
+const BUILD_STAMP = '2026-12-31 04:43 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

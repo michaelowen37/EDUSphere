@@ -2898,7 +2898,7 @@ export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod =
 // from pre-K 3 to grade 2 with no after plays the whole course, or something no lesson of it teaches, and waits for the course's end.
 // Big and Small's make-over (pass RA, RG2). Off, it is Big and Small in Me and my community. On, it is Sort It Again in Looking at the world,
 // after Sorting things. A course is never left with no game, so it goes on in the join that gives Me and my community Lead the Parade.
-export const SORT_IT_AGAIN = false;
+export const SORT_IT_AGAIN = true;
 export const GAMES = [
   // The early games (2026-09-23, Mikey): titles in capitals, no two of a kind side by side, and the connect-the-dots
   // pictures grow from four dots to twelve down the list, so the last is the most complex. The name game is gone.
@@ -2979,7 +2979,7 @@ export const GAMES = [
   { id: 'map-africa', kind: 'map', title: 'Where is it? Africa', map: 'africa', minGrade: '6' },
   { id: 'map-south-america', kind: 'map', title: 'Where is it? South America', map: 'south-america', minGrade: '6' },
   // Balance the scale (2026-09-23): weights dragged onto the right pan until it matches the left.
-  { id: 'balance-ten', kind: 'balance', title: 'Balance the Scale', balance: 'ten', young: true, minGrade: '1' },
+  { id: 'balance-ten', kind: 'balance', title: 'Balance the Scale', balance: 'ten', young: true, minGrade: '1', after: 'the-equal-sign' },
   { id: 'catch-hexagons', kind: 'catch', title: 'Catch the Hexagons', rule: 'hexagons', young: true, minGrade: '1', after: 'flat-shapes-1' },   // grade 1 Shapes, measuring and graphs (pass LC): six sides go in the basket
   { id: 'balance-times', kind: 'balance', title: 'Balance the scale: times', balance: 'times', minGrade: '3' },
   { id: 'balance-fractions', kind: 'balance', title: 'Balance the scale: fractions', balance: 'fractions', minGrade: '4' },
@@ -3093,6 +3093,9 @@ export const GAMES = [
   { id: 'ten-counting-k', kind: 'ten', title: 'Fill the Ten', ten: 'bus', young: true, minGrade: 'K', after: 'making-ten' },   // Counting: every number has a partner that makes ten, and a full bus has ten friends on it
   // RG2 (pass RA)
   { id: 'shade-science-k', kind: 'shade', title: 'Keep Him Cool', shade: 'snowman', young: true, minGrade: 'K', after: 'make-some-shade' },   // Looking at the world: something that blocks light, between the sun and the snowman
+  // RG3 (pass RA): a guess tested on a ramp, and a parade led by a map and its key.
+  { id: 'ramp-science-1', kind: 'ramp', title: 'How Far Will It Go?', young: true, minGrade: '1', after: 'say-it-then-test-it' },
+  { id: 'parade-civics-k', kind: 'parade', title: 'Lead the Parade', young: true, minGrade: 'K', after: 'maps-and-globes' },
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3126,7 +3129,9 @@ export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots
   // RG1 (pass RA)
   'ten',
   // RG2 (pass RA)
-  'shade'];
+  'shade',
+  // RG3 (pass RA)
+  'ramp', 'parade'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
 // one, and only a game that can open then may lead (playList). With no game allowed to lead, the list keeps its order.
 export function funFirst(games, canLead = () => true) {
@@ -3725,6 +3730,22 @@ const INTROS = {
     { say: 'Is a bus full when it comes? Then ring the bell, and off it goes.', act: 'look' },
     { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
   ],
+  // RG3 (pass RA): How Far Will It Go? and Lead the Parade. The pointer puts the flag where the marks will land, so the welcome shows a guess
+  // that came out near; then it rests on the strip that keeps the marks. The parade's first town is one with its place over the bridge.
+  ramp: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, you say your guess first, and then you test it.`, act: 'look' },
+    { say: 'Something is going to roll down the ramp. Where will it stop? Drag the flag there.', act: 'drag' },
+    { say: 'Now tap the ramp, and watch it roll three times. Each mark shows where it stopped.', act: 'tap', same: true },
+    { say: 'The marks stay down here, so look at them before your next guess.', act: 'look' },
+    { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+  ],
+  parade: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! You lead the parade, and the map shows the way.`, act: 'look' },
+    { say: 'Listen for the place. Then find it in the key, and see which shape stands for it.', quiet: 'Look at the place. Then find it in the key, and see which shape stands for it.', act: 'look', ask: 'after' },
+    { say: 'Drag the leader to that shape on the map. If a river is in between, the parade goes over the bridge.', act: 'drag' },
+    { say: 'Every town has a new key, so look at the key every time.', act: 'look' },
+    { say: 'Need to hear the place again? Tap the speaker next to the words.', act: 'replay' },
+  ],
 };
 // The lines a game says as it opens, in order, its closing line last (Mikey's "If you wish to hear these instructions again" line,
 // with the speaker named, since his later note gives the speaker that job; since pass MQ the youngest games close with his choice
@@ -3838,6 +3859,8 @@ export function gameItems(game, round, n = 3) {
     case 'swap': return from(swapRounds(round, game.swap), (q) => [q.from, q.to]);   // GD (pass QZ)
     case 'stall': return from(stallDay(round).orders);   // GD (pass QZ)
     case 'ten': return from(tenBuses(round), (q) => q.on);   // RG1 (pass RA)
+    case 'ramp': return from([rampGame(round)], (q) => [q.thing.id, q.hills[0].marks]);   // RG3 (pass RA): one thing rolls all game
+    case 'parade': return from(paradeTowns(round), (q) => [q.want, q.lots, q.shape]);   // RG3 (pass RA)
     case 'savejar': return from(savejarRounds(round), (q) => [q.what, q.goal, q.weekly]);
     case 'tool': return from(toolRounds(round), (q) => q.job);
     case 'ledger': return from(ledgerRounds(round), (q) => q.item);
@@ -3885,6 +3908,7 @@ const introActTimes = (game, act) => { const l = gameIntro(game).find((x) => x.a
 const DEMO_SHOWS = {
   pay: (game, round) => payPrices(round)[0].price >= 5,
   swap: (game, round) => swapRounds(round, game.swap)[0].how === 'swap',   // GD (pass QZ): the first move shown is a letter dragged onto a letter, as the words say
+  parade: (game, round) => paradeTowns(round)[0].crosses,   // RG3 (pass RA): the words speak of a river in between
   stall: (game, round) => { const d = stallDay(round); return !stallFill(d.start, d.orders[0]).open; },   // GD (pass QZ): the first order needs no bundle opened, since the welcome speaks of opening after it
   shade: (game, round) => shadeRounds(round).slice(0, 2).every((q) => q.tray.includes('net')),   // RG2 (pass RA): its third line speaks of a net, by when the board may show its second tray
   sort: (game, round) => game.by !== 'again' || [...againRounds(round)[0].sorts[0].bins].sort().join() === 'red,yellow',   // RG2 (pass RA): red and yellow, as its line names them
@@ -5638,6 +5662,89 @@ export function stallLine(what, order, there = null, last = false) {
   if (what === 'moved') return 'Every bundle is on the counter. Put one back to open it.';
   if (what === 'end') return `Sold out! You sold ${order} flowers.`;
   return there === 0 ? `Nothing is on the counter yet. We need ${order}.` : `That is ${there}. We need ${order}, so ${there > order ? 'take some back' : 'put some more'}.`;
+}
+// -----------------------------------------------------------------------------------------------------------------
+// How Far Will It Go? (pass RA, engineer RG3: the game of grade 1's How things move, change and grow, after Say it, then test it). In plain
+// terms: a truck, a wagon or a car waits on a ramp. The child puts a flag where she thinks it will stop, and only then does it roll, three
+// times, leaving a mark each time. There are four hills: a low ramp, the same ramp again, a taller one, and the low ramp with a rug on
+// the floor. The rule is the lesson's own: say the guess first, test it more than once, and trust the marks. The marks of every hill stay in
+// sight, so the second flag belongs by the marks, the third past them and the fourth short of them, as the lesson found.
+// -----------------------------------------------------------------------------------------------------------------
+// What may roll, and who rides on it. One thing rolls all game long, since a good test changes only one thing.
+export const RAMP_THINGS = [{ id: 'truck', rider: 'cat' }, { id: 'wagon', rider: 'frog' }, { id: 'car', rider: 'rabbit' }];
+export const RAMP_HILLS = ['low', 'low', 'tall', 'rug'];
+// The tall ramp's height in the drawing. The low ramp's is worked out from where the things stop: on one floor, twice as high rolls twice as far.
+export const RAMP_TALL = 44;
+// How far from the nearest mark a flag still counts as near, on a floor 100 long.
+export const RAMP_NEAR = 9;
+// A whole game, fixed by its round number. The floor runs from 0, at the foot of the ramp, to 100. The low ramp sends the thing to about
+// middle; the tall one about halfway from there to the floor's end, and the rug stops it a little short of half as far. Three marks never share a spot.
+export function rampGame(round) {
+  const rnd = lcgRandom(round * 48271 + 911); const between = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  rnd(); const thing = RAMP_THINGS[(round + Math.floor(rnd() * 2)) % RAMP_THINGS.length]; const low = between(28, 56);
+  const tall = Math.round(low + (100 - low) / 2) + between(-1, 4); const rug = Math.round(low * 0.42) + between(-1, 1);
+  const marksAt = (middle) => shuffle(rnd, [middle - between(3, 5), middle + between(-1, 1), middle + between(3, 5)]);
+  return { thing, lowHeight: Math.round((RAMP_TALL * low) / tall), hills: RAMP_HILLS.map((hill) => { const middle = { low, tall, rug }[hill]; return { hill, middle, marks: marksAt(middle) }; }) };
+}
+// What the marks say about a flag: near it, or that the thing went farther or stopped sooner.
+export function rampSays(flag, marks) { const off = Math.min(...marks.map((m) => Math.abs(m - flag))); return off <= RAMP_NEAR ? 'near' : marks[0] > flag ? 'farther' : 'sooner'; }
+// The game's score: the flags the marks came near, from the second hill on. The first flag is only a guess, with no marks to look at yet, so
+// it is never counted, for a child or against her.
+export function rampScore(flags, game) { return flags.reduce((n, f, i) => n + (i > 0 && rampSays(f, game.hills[i].marks) === 'near' ? 1 : 0), 0); }
+// What the voice says: the question for each hill, what to tap once the flag stands, what the marks show, and the end.
+export function rampLine(what, thing, k = 0) {
+  if (what === 'ask') return [`Where will the ${thing} stop? Put your flag there.`, `The same ramp again. Look at the marks. Where will the ${thing} stop?`, `This ramp is taller. Where will the ${thing} stop now?`, `The low ramp again, but now there is a rug. Where will the ${thing} stop?`][k];
+  if (what === 'go') return `Now tap the ${thing}, and let it roll.`;
+  if (what === 'flag') return 'Your flag goes first. Where will it stop?';
+  if (what === 'end') return 'You said your guess, and then you tested it. That is what scientists do!';
+  const found = [null, null, ' A taller ramp sends it farther.', ' The rug makes it stop sooner.'][k] || '';
+  if (what === 'near') return `The marks are near your flag. You guessed right!${found}`;
+  return `The ${thing} ${what === 'farther' ? 'went farther than' : 'stopped sooner than'} your flag.${found || ' Now you know!'}`;
+}
+// -----------------------------------------------------------------------------------------------------------------
+// Lead the Parade (pass RA, engineer RG3: the game of kindergarten's Me and my community, after Maps and globes). In plain terms: a small map of a
+// town has a star, three plain shapes, a river and one bridge, and beside it stands the key. The voice names a place. The child finds it in the
+// key, sees which shape stands for it, and leads the parade to that shape on the map. Somebody who waits there joins in, and the next
+// town has a new key, as the lesson says: look at the key every time. Five towns, five places, and a parade of six at the end.
+// -----------------------------------------------------------------------------------------------------------------
+// The five places of the lesson's keys, and who joins the parade at each.
+export const PARADE_PLACES = { school: 'The teacher', store: 'The baker', house: 'A neighbor', library: 'A friend with a book', park: 'A dog' };
+export const PARADE_SHAPES = { s: 'square', t: 'triangle', c: 'circle' };
+// Which side of the river each corner of the map is on (0 and 2 are left, 1 and 3 right, as the lesson's town is drawn).
+const paradeSide = (lot) => lot % 2;
+// Five towns, fixed by the round number. Every place is asked for once. A place never keeps the shape it had in the town before, so a child who goes by
+// the old key is wrong; no shape is the answer three times; and three or four of the five places lie over the bridge, so neither the shape
+// beside the star nor any one shape is a way to win without reading.
+export function paradeTowns(round) {
+  const rnd = lcgRandom(round * 39119 + 547); const names = Object.keys(PARADE_PLACES);
+  for (;;) {
+    const wants = shuffle(rnd, names); const towns = [];
+    for (const want of wants) {
+      const before = towns[towns.length - 1]; let town = null;
+      for (let n = 0; n < 60 && !town; n++) {
+        const places = shuffle(rnd, [want, ...shuffle(rnd, names.filter((p) => p !== want)).slice(0, 2)]); const key = { s: places[0], t: places[1], c: places[2] };
+        if (before && ['s', 't', 'c'].some((m) => before.key[m] === key[m])) continue;
+        const lots = shuffle(rnd, ['y', 's', 't', 'c']).join(''); if (before && before.lots === lots) continue;
+        const shape = ['s', 't', 'c'].find((m) => key[m] === want); town = { lots, key, want, shape, crosses: paradeSide(lots.indexOf('y')) !== paradeSide(lots.indexOf(shape)) };
+      }
+      if (town) towns.push(town);
+    }
+    const over = towns.filter((t) => t.crosses).length; const lured = towns.filter((t, i) => i > 0 && Object.values(towns[i - 1].key).includes(t.want)).length;
+    if (towns.length === 5 && over >= 3 && over <= 4 && lured >= 2 && ['s', 't', 'c'].every((m) => towns.filter((t) => t.shape === m).length <= 2)) return towns;
+  }
+}
+// The way through a town from the star to a shape, corner by corner along the drawn streets, on the map's box of 100 by 100.
+export function paradeWay(lots, to) {
+  const at = (m) => [[20, 20], [80, 20], [20, 80], [80, 80]][lots.indexOf(m)]; const [a, b] = [at('y'), at(to)];
+  return a[0] === b[0] ? [a, b] : [a, [a[0], 50], [b[0], 50], b];
+}
+// What the voice says: the place, who joins, what a wrong shape stands for (never which one is right), and after two misses the row of the key.
+export function paradeLine(what, town, k = 0, tapped = null) {
+  if (what === 'ask') return k === 0 ? `Take the parade to the ${town.want}. Look at the key.` : `A new town, and a new key! Take the parade to the ${town.want}.`;
+  if (what === 'right') return `${town.crosses ? 'Over the bridge! ' : ''}${PARADE_PLACES[town.want]} joins the parade!`;
+  if (what === 'wrong') return `The ${PARADE_SHAPES[tapped]} stands for the ${town.key[tapped]}. Look at the key again.`;
+  if (what === 'hint') return `The ${PARADE_SHAPES[tapped]} stands for the ${town.key[tapped]}. Find the ${town.want} in the key. Which shape is beside it?`;
+  return 'What a parade! You found all five places with a map and a key.';
 }
 // -----------------------------------------------------------------------------------------------------------------
 // Fill the Jar (2026-09-30, pass HG, the business game for grades 3 to 5). In plain terms: a jar has a savings goal on
@@ -112745,7 +112852,7 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 export const COURSE_GAMES = {
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],   // the house's nine dots (pass MA; it was pre-K 3's)
-  'adding-1': ['jump-sums'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game
+  'adding-1': ['jump-sums', 'balance-ten'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game
   'shapes-1': ['catch-hexagons', 'jigsaw-9'],   // Big Puzzle since pass QZ: pieces join to make one whole, as Joining shapes teaches (it was Reading words and sentences', which teaches no puzzle)
   'reading-1': ['swap-reading-1'],
   'numbers-2': ['maze-huge', 'ship-even'],
@@ -112809,8 +112916,8 @@ export const COURSE_GAMES = {
   'art-3': ['mix-art-3'],
   'art-4': ['mix-art-4'],
   'science-k': ['catch-circles', 'shade-science-k', ...(SORT_IT_AGAIN ? ['sort-size'] : [])],   // pass RA (RG2): shade, as Make some shade teaches, and one set sorted two ways, as Sorting things does
-  'science-1': ['balance-ten'],
-  'civics-k': [...(SORT_IT_AGAIN ? [] : ['sort-size'])],   // SORT_IT_AGAIN goes on in the join that puts Lead the Parade here (pass RA)
+  'science-1': ['ramp-science-1'],   // pass RA (RG3): Balance the Scale went to adding-1, whose lesson The equal sign is taught on a balance
+  'civics-k': ['parade-civics-k', ...(SORT_IT_AGAIN ? [] : ['sort-size'])],   // pass RA: Lead the Parade; Big and Small was made over as Sort It Again
   'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
   'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
@@ -112887,10 +112994,13 @@ export const GAME_MOVES = [
   { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1', moved: true },
   // Catch the Circles goes to Counting, after Shapes. It waits for Looking at the world's own new game (Keep Him Cool), since no course
   // is ever left without a game: say true in the join that brings it.
-  { game: 'catch-circles', from: 'science-k', to: 'counting-k', after: 'shapes', moved: false },
+  { game: 'catch-circles', from: 'science-k', to: 'counting-k', after: 'shapes', moved: true },
   // Balance the Scale goes to Adding and subtracting to 20, after The equal sign, which is taught on a balance. It waits for How things
   // move, change and grow's own new game (How Far Will It Go?), the same way.
-  { game: 'balance-ten', from: 'science-1', to: 'adding-1', after: 'the-equal-sign', moved: false },
+  { game: 'balance-ten', from: 'science-1', to: 'adding-1', after: 'the-equal-sign', moved: true },
+  // Big and Small, which matched no lesson of Me and my community, was made over as Sort It Again and went to Looking at the world, after
+  // Sorting things; Lead the Parade is Me and my community's own game now (pass RA, engineers RG2 and RG3).
+  { game: 'sort-size', from: 'civics-k', to: 'science-k', after: 'sort-by-looks', moved: true },
 ];
 // Carry the moves out on the two lists above: the game leaves the first course, joins the second and takes the lesson it plays there.
 export function moveGames(moves, courseGames, games) {

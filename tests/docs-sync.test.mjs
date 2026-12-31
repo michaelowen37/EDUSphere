@@ -697,6 +697,29 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const block = a >= 0 && b > a ? hist.slice(hist.indexOf('\n\n', a + open.length) + 2, b) : '';
   ok('docs/NEW-CHAT-HISTORY.md keeps the history NEW-CHAT.md held through pass ML, every line unchanged (pass MM)', createHash('sha256').update(block, 'utf8').digest('hex') === '09944cffc5de080b09d0ca0f9f4c599b9e415859fc7cb36f039e75efab0e3576');
 }
+// A long browser test cut in parts reads all of itself (pass QW, the flow review of December 29, 2026; Claude's design). In plain terms: a test whose
+// parts are steps of their own (tests/e2e/steady.mjs, partsOf) would quietly read less if check.sh left a part out, or if a section of the test named no
+// part. So every part a test knows is named by exactly one of check.sh's steps, no step runs such a test whole beside its parts, and every section of
+// the question screens names one of its parts. Its helpers are proven on made cases: a mistyped part is refused, a wait that ran out is tried once more
+// and said, a second failure and any other error are failures, and nothing but a wait is tried again.
+{
+  const e2e = (f) => readFileSync(new URL(`./e2e/${f}`, import.meta.url), 'utf8'); const { readdirSync } = await import('node:fs'); const S = await import('./e2e/steady.mjs');
+  const check = readFileSync(new URL('../check.sh', import.meta.url), 'utf8');
+  const tests = readdirSync(new URL('./e2e/', import.meta.url)).filter((f) => f.endsWith('.mjs') && f !== 'steady.mjs').map((f) => ({ f, m: /partsOf\('(--[a-z]+)', \[([^\]]+)\]\)/.exec(e2e(f)) })).filter((x) => x.m).map(({ f, m }) => ({ f, flag: m[1], parts: [...m[2].matchAll(/'([^']+)'/g)].map((x) => x[1]) }));
+  const partFaults = (text) => { const runs = text.split('\n').filter((l) => /^step "/.test(l)); return tests.flatMap(({ f, flag, parts }) => { const mine = runs.filter((l) => l.includes(`tests/e2e/${f}`)); const of = (p) => mine.filter((l) => l.includes(`${f} ${flag} ${p} `)).length;
+    return [...parts.filter((p) => of(p) !== 1).map((p) => `${f} ${p}: ${of(p)} steps`), ...(mine.length === parts.length ? [] : [`${f}: ${mine.length} steps for ${parts.length} parts`])]; }); };
+  const loose = (text) => { const parts = (tests.find((x) => x.f === 'question-screens.mjs') || { parts: [] }).parts; const at = text.indexOf("// 1. The question's own picture"); return text.slice(at).split('\n').filter((l) => /^(?:if \([^\n]*?\) )?\{/.test(l) && !parts.some((p) => l.startsWith(`if (inPart('${p}'))`)) && !/^if \(inPart\('clock'\) && !inPart\('page'\)\)/.test(l)).length; };
+  const qs = e2e('question-screens.mjs'); const sections = (qs.match(/^if \(inPart\('/gm) || []).length;
+  const dropped = check.split('\n').filter((l) => !/^step "13y\//.test(l)).join('\n'); const twice = check.replace('--part own ', '--part page '); const whole = check.replace('diagram-words.mjs --theme dark ', 'diagram-words.mjs ');
+  const refused = (argv) => { try { S.partsOf('--theme', ['light', 'dark'], argv); return false; } catch (e) { return true; } };
+  const partsOk = S.partsOf('--theme', ['light', 'dark'], []).join() === 'light,dark' && S.partsOf('--theme', ['light', 'dark'], ['--theme', 'dark']).join() === 'dark' && [['--theme', 'drak'], ['--theme'], ['dark'], ['--theme', 'dark', 'light']].every(refused);
+  const late = () => Object.assign(new Error('page.waitForFunction: Timeout 15000ms exceeded.'), { name: 'TimeoutError' });
+  const tryOut = async (errors) => { const said = []; let n = 0; try { const got = await S.onceMore('a made wait', async () => { n += 1; if (errors[n - 1]) throw errors[n - 1]; return 'came'; }, (l) => said.push(l)); return { got, n, said: said.length }; } catch (e) { return { got: 'failed', n, said: said.length }; } };
+  const tries = [await tryOut([]), await tryOut([late()]), await tryOut([late(), late()]), await tryOut([new Error('no such name')])].map((x) => `${x.got} ${x.n} ${x.said}`).join('; ');
+  ok(`every part of a long browser test cut in parts is one step of check.sh, and every section of the question screens names its part (pass QW: ${tests.map((x) => `${x.f} ${x.parts.join(', ')}`).join('; ')}; ${sections} sections; a part's step taken out, a part run twice, a test run whole beside its part and a section with no part, planted, each caught; a mistyped part refused, and a wait that ran out tried once more and said, a second one and any other error failing)`,
+    tests.length >= 3 && partFaults(check).length === 0 && partFaults(dropped).length === 2 && partFaults(twice).length === 2 && partFaults(whole).length === 1 && sections >= 39 && loose(qs) === 0 && loose(qs.replace("if (inPart('own')) {", '{')) === 1 && partsOk && tries === 'came 1 0; came 2 1; failed 2 1; failed 1 0',
+    JSON.stringify({ faults: partFaults(check), dropped: partFaults(dropped), twice: partFaults(twice), whole: partFaults(whole), sections, loose: loose(qs), partsOk, tries }));
+}
 // The question screens test's walk waits out the page's settle window before it taps a walk-through button (pass NG). Pass JM's rule,
 // which the click-through and the drag test keep for every tap (settleTaps): a new screen asks for its top again at 80 and 320
 // milliseconds unless the person moves, so a tap whose own scroll lands inside that window is undone and misses. The walk tapped 300
@@ -894,6 +917,9 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   // Twenty-six since pass NX's step for a print question's drawings read in the page (13s, EARMARKS L35).
   // Twenty-seven since pass OA's step for each record kept in IndexedDB, moved once from localStorage, and the Home Screen note (13t, Q135 (a)).
   // Twenty-eight since pass OE's step for a quick look's cover, as a child meets it (13u, engineer E2).
+  // Thirty-two since pass QW, which cut three long steps in parts: the question screens in three (13e, 13v, 13w), the drawn pictures' words (13h, 13x)
+  // and the tile edges (13k, 13y) in one for each theme.
+  // Thirty-three since pass QY's step for the printed guide of things to do together (13z, EARMARKS L61).
   // And each step's test file has something in it (pass OE's fix round, fix engineer FA, R1-C 1): a merge emptied tests/e2e/quick-look.mjs,
   // and node runs an empty file, prints nothing and exits 0, so only the step's own " 0 failed" grep would have told, at check.sh's end.
   // Every test or tool file a step's run line names is read; a step that names an empty file, planted in a folder of its own, is caught.
@@ -907,7 +933,7 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     stepFilesNow.length >= steps.length && emptyNow.length === 0 && emptyPlant, JSON.stringify({ emptyNow, emptyPlant }));
   ok(`check.sh names a browser step stopped at its time limit and notes one past two thirds of it, so a limit is raised before it stops a passing run (pass MT; ${steps.length} browser steps, each through run; the click-through's 695 seconds of 720 noted, a hung step named with its code kept, three near misses passed, a bare timeout caught)`,
     slowFn !== '' && runFn !== '' && notes.length === want.length && want.every((w, i) => notes[i].startsWith(w)) && last.startsWith(hung) && codes === 'code 124\ncode 0\ncode 1'
-    && steps.length === 28 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
+    && steps.length === 33 && steps.every((l) => / run "[^"]+" \d+ /.test(l)) && bare(check).length === 0 && bare(planted).length === 1,
     JSON.stringify({ notes, codes, last: last.slice(0, 60), steps: steps.length, bare: bare(check).length, planted: bare(planted).length }));
 }
 // Every step that runs a tool's self-test runs under a limit through run, and every step run under a limit has a comment naming the pass

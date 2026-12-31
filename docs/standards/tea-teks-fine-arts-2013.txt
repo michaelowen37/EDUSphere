@@ -1,11 +1,12 @@
-# Source: Texas Essential Knowledge and Skills for Fine Arts: Art, kindergarten, grade 3, grade 4, Middle School 1 and Level I (19 TAC §§117.102, 117.111, 117.114, 117.202 and 117.302), and Music, kindergarten, grade 1, grade 3, Middle School 1 and Music Studies (§§117.103, 117.106, 117.112, 117.208 and 117.314)
+# Source: Texas Essential Knowledge and Skills for Fine Arts: Art, kindergarten, grade 1, grade 3, grade 4, Middle School 1 and Level I (19 TAC §§117.102, 117.105, 117.111, 117.114, 117.202 and 117.302), and Music, kindergarten, grade 1, grade 3, Middle School 1 and Music Studies (§§117.103, 117.106, 117.112, 117.208 and 117.314)
 # URL: https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117a.pdf; https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117b.pdf; https://tea.texas.gov/laws-and-rules/sboe-rules-tac/sboe-tac-currently-effect/ch117c.pdf
 # Publisher: Texas Education Agency (the rules the State Board of Education adopts), Texas Administrative Code, Title 19, Part 2
 # Edition: Adopted 2013 (each section's title); no newer edition adopted
-# Read: 2026-12-22
+# Read: 2026-12-22 (§117.105 on 2026-12-29, the same way, from the same PDF)
 # Notes: (1) How it was read: every section's knowledge and skills was read by a script from the Texas Education Agency's own chapter PDF (pdftotext, its layout mode; running headers and footers dropped, wrapped lines joined, curly quotes read as straight), each code built by following the section's designators in order, (1), (A), (i); no word was typed by hand. (2) A line is a code, a tab and the words as printed, its closing punctuation (";", "; and", ".") kept. A knowledge and skills statement is a heading line, "## ", its code and its words; where the statement is one expectation with no letters, its words after "The student is expected to" are also a code line under its number alone. (3) Read a second way: the same sections were downloaded whole from Cornell Law School's Legal Information Institute (www.law.cornell.edu/regulations/texas/), parsed by its page's own markup, and compared line by line: every line agrees word for word but two (the accent of "solfège" in 117.208(c)(1)(B) and 117.314(c)(1)(B), dropped on the mirror). (4) tools/teks-pdf-check.mjs finds every line here in TEA's PDF and every stretch of each section's knowledge and skills in some line here. (5) Codes are written by section and paragraph, 117.111(b)(1)(A). The knowledge and skills are subsection (b) for kindergarten to grade 5 and (c) from middle school up.
 # Section: 19 Tex. Admin. Code § 117.102 - Art, Kindergarten, Adopted 2013 (The provisions of this §117.102 adopted to be effective July 28, 2013, 38 TexReg 4575)
 # Section: 19 Tex. Admin. Code § 117.103 - Music, Kindergarten, Adopted 2013 (The provisions of this §117.103 adopted to be effective July 28, 2013, 38 TexReg 4575)
+# Section: 19 Tex. Admin. Code § 117.105 - Art, Grade 1, Adopted 2013 (The provisions of this §117.105 adopted to be effective July 28, 2013, 38 TexReg 4575)
 # Section: 19 Tex. Admin. Code § 117.106 - Music, Grade 1, Adopted 2013 (The provisions of this §117.106 adopted to be effective July 28, 2013, 38 TexReg 4575)
 # Section: 19 Tex. Admin. Code § 117.111 - Art, Grade 3, Adopted 2013 (The provisions of this §117.111 adopted to be effective July 28, 2013, 38 TexReg 4575)
 # Section: 19 Tex. Admin. Code § 117.112 - Music, Grade 3, Adopted 2013 (The provisions of this §117.112 adopted to be effective July 28, 2013, 38 TexReg 4575)
@@ -51,6 +52,23 @@
 117.103(b)(4)(A)	identify and demonstrate appropriate audience behavior during live or recorded performances;
 117.103(b)(4)(B)	identify steady beat in musical performances; and
 117.103(b)(4)(C)	compare same/different in beat/rhythm, higher/lower, louder/softer, faster/slower, and simple patterns in musical performances.
+## § 117.105 - Art, Grade 1, Adopted 2013
+## 117.105(b)(1) Foundations: observation and perception. The student develops and expands visual literacy skills using critical thinking, imagination, and the senses to observe and explore the world by learning, understanding, and applying the elements of art and principles of design. The student uses what the student sees, knows, and has experienced as sources for examining, understanding, and creating artworks. The student is expected to:
+117.105(b)(1)(A)	identify similarities, differences, and variations among subjects in the environment using the senses; and
+117.105(b)(1)(B)	identify the elements of art, including line, shape, color, texture, and form, and the principles of design, including emphasis, repetition/pattern, and balance, in nature and human-made environments.
+## 117.105(b)(2) Creative expression. The student communicates ideas through original artworks using a variety of media with appropriate skills. The student expresses thoughts and ideas creatively while challenging the imagination, fostering reflective thinking, and developing disciplined effort and progressive problem-solving skills. The student is expected to:
+117.105(b)(2)(A)	invent images that combine a variety of lines, shapes, colors, textures, and forms;
+117.105(b)(2)(B)	place components in orderly arrangements to create designs; and
+117.105(b)(2)(C)	increase manipulative skills necessary for using a variety of materials to produce drawings, paintings, prints, constructions, and sculptures, including modeled forms.
+## 117.105(b)(3) Historical and cultural relevance. The student demonstrates an understanding of art history and culture by analyzing artistic styles, historical periods, and a variety of cultures. The student develops global awareness and respect for the traditions and contributions of diverse cultures. The student is expected to:
+117.105(b)(3)(A)	identify simple ideas expressed in artworks through different media;
+117.105(b)(3)(B)	demonstrate an understanding that art is created globally by all people throughout time;
+117.105(b)(3)(C)	discuss the use of art in everyday life; and
+117.105(b)(3)(D)	relate visual art concepts to other disciplines.
+## 117.105(b)(4) Critical evaluation and response. The student responds to and analyzes artworks of self and others, contributing to the development of lifelong skills of making informed judgments and reasoned evaluations. The student is expected to:
+117.105(b)(4)(A)	explain ideas about personal artworks;
+117.105(b)(4)(B)	identify ideas found in collections such as real or virtual art museums, galleries, portfolios, or exhibitions using original artworks created by artists or peers; and
+117.105(b)(4)(C)	compile collections of artwork such as physical artwork, electronic images, sketchbooks, or portfolios for the purposes of self-evaluations or exhibitions.
 ## § 117.106 - Music, Grade 1, Adopted 2013
 ## 117.106(b)(1) Foundations: music literacy. The student describes and analyzes musical sound and reads, writes, and reproduces music notation. The student is expected to:
 117.106(b)(1)(A)	identify the known five voices and adult/children singing voices;

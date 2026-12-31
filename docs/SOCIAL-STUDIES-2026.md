@@ -33,7 +33,7 @@ Each keeps its other framework's rows and has no Texas row, and its sources line
 | Helpers who serve (jobs-people-do) | K, civics-k | own and others | **K:** K.13A, K.13B; **1:** 1.14D, 1.14E |
 | We vote (voting-in-class) | K, civics-k | own | **K:** K.9D (part) |
 | Our two flags (our-two-flags) | K, civics-k | own | **K:** K.9A (part), K.12A (part) |
-| People who shaped Texas and America (people-who-shaped-us) | K, civics-k | own and others | **K:** K.3A (part), K.6C (part); **1:** 1.9A (part) |
+| People who shaped Texas and America (people-who-shaped-us) | K, history-k | own and others | **K:** K.3A (part), K.6C (part); **1:** 1.9A (part) |
 | The two pledges (our-pledges) | K, civics-k | own | **K:** K.9C (part), K.12B (part) |
 | Over, under, near and far (near-far-left-right) | K, civics-k | own | **K:** K.2D, 113.1(b)(8)(A) |
 | Maps and globes (maps-and-globes) | K, civics-k | own | **K:** 113.1(b)(8)(B) (part), 113.1(b)(9)(B) (part) |

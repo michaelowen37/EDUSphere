@@ -30,9 +30,11 @@ from=''; if [ "${1:-}" = --from ] && [ -n "${2:-}" ] && [ $# = 2 ]; then from=$2
 # Since pass NX a resumed run keeps the file, and resume_from keeps in it the lines of the steps it keeps from the killed run.
 slow_file=/tmp/edu_slow.txt; [ -n "$from" ] || : > "$slow_file"
 slow() { if [ $(($2 * 3)) -gt $(($3 * 2)) ]; then echo "NOTE: $1 took $2 of its $3 seconds; raise its limit in check.sh to about twice its time (pass MT)" >> "$slow_file"; fi; }
+# Since pass QY run keeps the command's whole output too, in /tmp/edu_log_<its name>.txt: a step prints only its last line, so a failed
+# check could not be told from the run (pass QW's paper edges and pass QX's question screens each had to be read again to learn which).
 # Since pass NQ run also writes its command's exit code and its limit for the step's record (step, below), to a file, since run often
 # sits in a pipeline, a subshell whose variables the main shell never sees.
-run() { local name=$1 limit=$2 began=$SECONDS code; shift 2; timeout "$limit" "$@"; code=$?; echo "$code $limit" > "${step_run_file:-/dev/null}"
+run() { local name=$1 limit=$2 began=$SECONDS code; shift 2; timeout "$limit" "$@" 2>&1 | tee "/tmp/edu_log_${name//[^A-Za-z0-9]/_}.txt"; code=${PIPESTATUS[0]}; echo "$code $limit" > "${step_run_file:-/dev/null}"
   if [ "$code" = 124 ]; then echo "TIMEOUT: $name was stopped at its $limit-second limit, a hang or a machine slower than the limit allows; read its last lines" | tee -a "$slow_file"
   else slow "$name" $((SECONDS - began)) "$limit"; fi; return "$code"; }
 # check.sh's step times (pass NQ, EARMARKS L20): every step, plain or run under a limit, is timed, so a step's growth is seen and a raised
@@ -92,7 +94,7 @@ if [ -n "$lanes" ]; then
 # The rules test runs in a heap of 4 GB: since pass NR its parts hold more than Node's default of about 2 GB, and pass NR's final run of
 # 1:48 PM on November 17 stopped in this step at 1,043 seconds, out of memory, its last line a PASS line, so the step failed. A machine
 # with less memory to give stops the same way.
-step "1/13 rules tests" /tmp/edu_t.txt && { node --max-old-space-size=4096 tests/logic.test.mjs | tail -1 | tee /tmp/edu_t.txt; grep -q " 0 failed" /tmp/edu_t.txt || failed; }
+step "1/13 rules tests" /tmp/edu_t.txt && { node --max-old-space-size=4096 tests/logic.test.mjs > /tmp/edu_rules.log 2>&1; tail -1 /tmp/edu_rules.log | tee /tmp/edu_t.txt; grep -q " 0 failed" /tmp/edu_t.txt || failed; }
 step "2/13 curriculum coverage" /tmp/edu_c.txt && { node tests/coverage.test.mjs | grep -E 'FAIL|NOTE|passed' | tee /tmp/edu_c.txt; grep -q " 0 failed" /tmp/edu_c.txt || failed; }
 step "3/13 spelling and style" /tmp/edu_sp.txt && { node tests/spelling.test.mjs | tail -1 | tee /tmp/edu_sp.txt; grep -q " 0 failed" /tmp/edu_sp.txt || failed; }
 step "3b/13 the rules audit and algorithms match the code" /tmp/edu_ds.txt && { node tests/docs-sync.test.mjs | tail -1 | tee /tmp/edu_ds.txt; grep -q " 0 failed" /tmp/edu_ds.txt || failed; }
@@ -138,6 +140,9 @@ step "3l/13 the Stop hook's check proves itself" /tmp/edu_sh.txt && { run "the S
 # fails, one meets its limit, one is killed and resumed. It took 38 seconds in pass QR beside three
 # engineers' work, nearly all of it waiting on its made steps, so its limit is 150, about four times that, to catch a hang (pass KU's rule).
 step "3m/13 check.sh's lanes prove themselves" /tmp/edu_ln.txt && { run "the lanes' self-test" 150 node tools/check-lanes.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_ln.txt; grep -q " 0 failed" /tmp/edu_ln.txt || failed; }
+# The tool that joins a pass's branches (tools/join-branches.mjs, pass QW, the flow review of December 29, 2026) proves itself on made repositories,
+# the three faults its scratch forerunner made among them. It took 25 seconds beside five agents' work, so its limit is 150, to catch a hang.
+step "3n/13 the join tool proves itself" /tmp/edu_jb.txt && { run "the join tool's self-test" 150 node tools/join-branches.mjs --selftest 2>&1 | tail -1 | tee /tmp/edu_jb.txt; grep -q " 0 failed" /tmp/edu_jb.txt || failed; }
 step "4/13 lesson lines and pictures" /tmp/edu_sc.txt && { node tests/scripts.test.mjs | tail -1 | tee /tmp/edu_sc.txt; grep -q " 0 failed" /tmp/edu_sc.txt || failed; }
 step "5/13 stories" /tmp/edu_st.txt && { node tests/stories.test.mjs | tail -1 | tee /tmp/edu_st.txt; grep -q " 0 failed" /tmp/edu_st.txt || failed; }
 step "5b/11 art ledger" /tmp/edu_le.txt && { node tests/ledger.test.mjs | tail -1 | tee /tmp/edu_le.txt; grep -q " 0 failed" /tmp/edu_le.txt || failed; }
@@ -219,8 +224,12 @@ step "13d/13 game breaks, elective stories and Let's Read, walked as a student a
 # minutes, so the limit is 4,000 seconds, about twice its time. Pass NX's section 5b (More Info's close at 320 by 568, EARMARKS A177) took
 # it to 2,692 seconds in its engineer's whole run beside other agents' work, past two thirds of 4,000, so the limit is 5,400, about twice its
 # time.
-# Pass QV's run of December 29, 2026 took 6,462 of its 8,200 seconds beside two other lanes, so its limit is 13,000, about twice.
-step "13e/13 question pictures, More Info, the Wonder pictures and the read-along" /tmp/edu_qs.txt && { run "the question screens" 13000 node tests/e2e/question-screens.mjs 2>&1 | tail -1 | tee /tmp/edu_qs.txt; grep -q " 0 failed" /tmp/edu_qs.txt || failed; }
+# Since pass QW it is three steps, each a part of the one test (its header says which sections; --part), each with its own limit: whole it took
+# 6,462 seconds in pass QV's last run and ran alone after the lanes, though only two of its sections hold real time to a limit. Those two, a letter page
+# closed in the rest between two sentences and the say-along's pauses, are 13w, the one part that still runs alone.
+step "13e/13 question pictures, More Info and the Wonder pictures, on one page" /tmp/edu_qs.txt && { run "the question screens" 3000 node tests/e2e/question-screens.mjs --part page 2>&1 | tail -1 | tee /tmp/edu_qs.txt; grep -q " 0 failed" /tmp/edu_qs.txt || failed; }
+step "13v/13 a lesson's letters, print and hyphens at every size, and the read-along, on pages of their own" /tmp/edu_qs_own.txt && { run "the question screens on pages of their own" 6000 node tests/e2e/question-screens.mjs --part own 2>&1 | tail -1 | tee /tmp/edu_qs_own.txt; grep -q " 0 failed" /tmp/edu_qs_own.txt || failed; }
+step "13w/13 a say-along's pauses, and a page closed between two sentences" /tmp/edu_qs_clock.txt && { run "the question screens held to the clock" 600 node tests/e2e/question-screens.mjs --part clock 2>&1 | tail -1 | tee /tmp/edu_qs_clock.txt; grep -q " 0 failed" /tmp/edu_qs_clock.txt || failed; }
 # A game's spoken welcome and its demonstration (pass MP, Mikey's notes of October 26, 2026): a tile opens on it, a child's own taps
 # wait, the play clock waits, Begin, Skip, the round arrow, the Instructions link, the speaker, a visit after leaving, a computer's
 # key press and numbers, and less motion; since round two two short screens played whole and the claude.ai preview's page-tall frame.
@@ -243,9 +252,10 @@ step "13g/13 every game on the narrowest phone, in a wider font, after a wrong t
 # the built file. Since pass OJ's final run (646 of 900 seconds, past two thirds, with the next pass's work beside it), the limit is
 # 1,300 seconds, about twice its time (pass MT); a limit catches a hang, never a slow day.
 # Since pass OO its limit is 1,700: pass ON's run of December 23, 2026, beside agents' work, took 1,059 of its 1,300 seconds (pass OO's Loosened bullet).
-# Pass QV's run of December 29, 2026 was stopped at 4,800 seconds for the same reason; run beside other work it took more than four hours, so its
-# limit is 20,000 until pass QW's cut by theme.
-step "13h/13 every word in every drawn picture, in both themes" /tmp/edu_words.txt && { run "the drawn pictures' words" 20000 npx tsx tests/e2e/diagram-words.mjs 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
+# Since pass QW it is a step for each theme, each with its own limit, floors and planted faults (--theme), and it draws with the app's own React: with
+# the development one it spent most of its 4,801 seconds, where its limit stopped it in pass QV's last run, drawing and not reading.
+step "13h/13 every word in every drawn picture, in the light theme" /tmp/edu_words.txt && { run "the drawn pictures' words" 1200 npx tsx tests/e2e/diagram-words.mjs --theme light 2>&1 | tail -1 | tee /tmp/edu_words.txt; grep -q " 0 failed" /tmp/edu_words.txt || failed; }
+step "13x/13 every word in every drawn picture, in the dark theme" /tmp/edu_words_dark.txt && { run "the drawn pictures' words in the dark theme" 1200 npx tsx tests/e2e/diagram-words.mjs --theme dark 2>&1 | tail -1 | tee /tmp/edu_words_dark.txt; grep -q " 0 failed" /tmp/edu_words_dark.txt || failed; }
 # The reading lists' Details (pass MR, Mikey's books): every list's books in order, each with its Details button and a short rule
 # between every two; one book a list opens exactly its summary under its title and author, and Got it, the dimmed page and Escape
 # each close it; nothing runs past the screen's edge. Both themes, about forty seconds.
@@ -267,9 +277,9 @@ step "13j/13 every pre-K line and question on a short phone, in both themes" /tm
 # alone, past two thirds of eight minutes, so the limit is eleven minutes, about twice its time (pass MT). Since pass NX (EARMARKS L35)
 # its ink check holds each drawing's width too: 327 and 335 seconds alone, under two thirds of the limit, which stands. Since pass OJ's
 # run (452 seconds beside the next pass's engineer, past two thirds of eleven minutes) the limit is fifteen minutes, about twice its time.
-# Pass QV's run of December 29, 2026 was stopped at 4,200 seconds, beside other work and with grade 1's 569 new banks to read, so its limit is
-# 8,000; pass QW cuts the step in two by theme, which halves it.
-step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/edu_edges.txt && { run "the tile edges" 8000 node tests/e2e/tile-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
+# Since pass QW it is a step for each theme, each with its own limit, floors and plants (--theme): its 4,200-second limit stopped it in pass QV's last run.
+step "13k/13 every drawing on an answer tile, at its edge, in the light theme" /tmp/edu_edges.txt && { run "the tile edges" 3600 node tests/e2e/tile-edges.mjs --theme light > /tmp/edu_tile_edges_light.log 2>&1; tail -1 /tmp/edu_tile_edges_light.log | tee /tmp/edu_edges.txt; grep -q " 0 failed" /tmp/edu_edges.txt || failed; }
+step "13y/13 every drawing on an answer tile, at its edge, in the dark theme" /tmp/edu_edges_dark.txt && { run "the tile edges in the dark theme" 3600 node tests/e2e/tile-edges.mjs --theme dark > /tmp/edu_tile_edges_dark.log 2>&1; tail -1 /tmp/edu_tile_edges_dark.log | tee /tmp/edu_edges_dark.txt; grep -q " 0 failed" /tmp/edu_edges_dark.txt || failed; }
 # Every drawing a lesson's line or a question's own picture puts on the dark theme's light paper reads at its edge (pass NE, EARMARKS A92,
 # found by the screen read beyond A89's tiles; the light theme's paper is white, a light tile's color, which 13k reads), none waiting,
 # and every kind a lesson or a question shows read or left out by name: about two and a half minutes alone, so its limit of five
@@ -279,7 +289,8 @@ step "13k/13 every drawing on an answer tile, at its edge, in both themes" /tmp/
 # 1,600, about twice that.
 # Pass QV's last run alone took 6,914 seconds of 7,800 beside one other browser, with grade 1's new questions to read, so its limit is 14,000,
 # about twice.
-step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 14000 node tests/e2e/paper-edges.mjs 2>&1 | tail -1 | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
+# Since pass QX the paper edges and both tile edges keep their whole log too, since pass QW's run said 1 failed and not which.
+step "13l/13 every drawing on the dark theme's lesson paper, at its edge" /tmp/edu_paper.txt && { run "the paper edges" 14000 node tests/e2e/paper-edges.mjs > /tmp/edu_paper_edges.log 2>&1; tail -1 /tmp/edu_paper_edges.log | tee /tmp/edu_paper.txt; grep -q " 0 failed" /tmp/edu_paper.txt || failed; }
 # No word of a pre-K lesson line, its say-along strip or a practice round's feedback lies under the scroll cue on a short phone (pass NE,
 # EARMARKS A63, the screen read): every read-aloud pre-K lesson line at 320 by 568 and 375 by 667 in both themes, and every pre-K bank
 # after a first wrong tap and the right one, each of its six seeds in one of the four in turn, with the fix undone in the page caught on
@@ -360,6 +371,12 @@ step "13t/13 each record kept in IndexedDB, moved once from localStorage, and th
 # seconds in a run alone beside other agents' work, so its limit was 300, about twice its time. With round one's fixes (11 checks) pass
 # OE's check.sh run took 216 of the 300 (its NOTE), so its limit is 430, about twice that.
 step "13u/13 a quick look's cover, as a child meets it" /tmp/edu_quick.txt && { run "the quick look" 430 node tests/e2e/quick-look.mjs 2>&1 | tail -1 | tee /tmp/edu_quick.txt; grep -q " 0 failed" /tmp/edu_quick.txt || failed; }
+# The guide of things to do together, on paper (pass QY, EARMARKS L61): a student's guide with five, ten and thirty lessons passed and with
+# none, and the guides of six courses in Texas and outside it, printed as letter pages and read sheet by sheet: how many come out beside the
+# number the page says first, every lesson whole on one sheet, whose guide it is on each, nothing of the screen, nothing saved; a print left
+# open past the educator's quiet minute; the back button; and the box on a small phone in both themes. It took 61 seconds in pass QY
+# beside three other browsers and the rules test, so its limit is 200, about three times that.
+step "13z/13 the guide of things to do together, printed" /tmp/edu_guide.txt && { run "the printed guide" 200 node tests/e2e/guide-print.mjs > /tmp/edu_guide_print.log 2>&1; tail -1 /tmp/edu_guide_print.log | tee /tmp/edu_guide.txt; grep -q " 0 failed" /tmp/edu_guide.txt || failed; }
 # The run's end (finish, above): a step stopped at its limit, or one past two thirds of it, is named again, then the verdict, and after it
 # the run's step times when CHECK_TIMES_FILE is set; the exit code is the verdict's, as before.
 finish || exit 1

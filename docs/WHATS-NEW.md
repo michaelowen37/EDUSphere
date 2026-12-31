@@ -9,6 +9,19 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 30, 2026 (a printed guide of things to do together)
+
+- You can print a guide of things to do together with a child. On the student's report, look under Print this report and tap Print the Guide. The button is there when the student has a course from pre-K 3 to first grade. A screen can teach a lot, but it can't hear a child talk or watch a child pour water into a cup. So the guide takes the new lessons the child passed in the last two weeks, ten at the most, and gives you one small thing to do for each. Most take about five minutes, and you don't have to do them all.
+- Each course from pre-K 3 to first grade has a guide of its own, too. In the list of courses on the report, tap Guide beside Preview. It is the same for every child, so it works well for a class or a home that is planning ahead. The box tells you about how many pages it takes before you print.
+- Under most of the activities you will see the school goal it goes with, in the words teachers use. There is a box to tick on the paper when you have done one. The app doesn't know what you did together, and it saves nothing about it.
+
+## December 30, 2026 (first grade finished, and history for kindergarten)
+
+- First grade is new from end to end. Science, history and music have seventy-three lessons now, and there used to be eleven. Health, technology and art are new courses for you to assign. Children test how far a ball will roll, find the added sugar on a label, and tell which note is higher. The music plays real notes when a child taps a row, so please turn the sound up a little.
+- There are two new history courses, Stories of Texas and America for first grade and Stories from long ago for kindergarten. The hard parts are said in one quiet line, and they are said true. You may want to read the lessons on the Civil War and Juneteenth first. In health, read Look again, stay back, tell, which says what to do if somebody talks about hurting a person, and Which medicine is it?, which talks about alcohol, vapes and a loved one who drinks too much.
+- Kindergartners can read their first two little books by themselves. The app stays quiet and waits, so give the child a minute with each page. A tap on the speaker reads the page aloud when they want help.
+- Nothing a child earned is gone, and lessons that moved to a new course took their stars with them. There are three new lessons in pre-K. If a child had finished pre-K, those come up first, and kindergarten comes back when they are done. The new first grade lessons come before second grade, so a second grade course opens by itself only when they are passed too.
+
 ## December 29, 2026 (first grade math, reading and writing made new)
 
 - First grade math, reading and writing are new from beginning to end. There are one hundred seven lessons now, and there used to be twenty-eight. Children bundle sticks into tens, count coins, read a ruler and split a sandwich into fair shares. They blend sounds, spell words, and find out what an old tale teaches. When a child taps a wrong answer, the voice nearly always says why that one does not fit.

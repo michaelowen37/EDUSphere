@@ -69,7 +69,8 @@ const PICTURE_NAMES = {
   // Parts of a computer, steps, patterns, loops and a robot's paths (pass QS, engineer T1: Tell and show, First, next, then, last, and Do it
   // again): a line names every picture it shows, by the word or two that tell it (qst1Heard).
   coder: { every: true, unnamed: (h, said) => L.qst1Tokens(h).filter((t) => !L.qst1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qst1Name(t)) },
-  icon: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
+  // Grade 1's hoops, balances, parts, changes and tools (pass QW, engineer XA) are heard by the words that tell each one (qwaHeard), not by the first half of a name.
+  icon: { every: true, unnamed: (h, said) => { const heard = L.qwaHeard(h.name); return (heard ? new RegExp(`\\b(?:${heard})`, 'i').test(said) : said.includes(nameBase(h.name))) ? [] : [`the ${h.name}`]; } },
   art: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) ? [] : [`the ${h.name}`]) },
   pic: { every: true, unnamed: (h, said) => (said.includes(nameBase(h.name)) || FRIEND_OR_ANIMALS.test(said) ? [] : [`the ${h.name}`]) },   // by its name, or since pass NY as a friend or the animals
   face: { every: true, unnamed: (h, said) => (new RegExp(`\\b${h.feeling}\\b`).test(said) ? [] : [`a ${h.feeling} face`]) },
@@ -201,12 +202,16 @@ const PICTURE_NAMES = {
   yarn: { every: true, unnamed: (h, said) => L.qvs2Tokens(h).filter((t) => !L.qvs2Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // old tales, tellers, plays and poems (pass QV, engineer S2): a tale by its thing, a stage by its place, a scene by its word
   folio: { every: true, unnamed: (h, said) => L.qvs4Tokens(h).filter((t) => !L.qvs4Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // grade 1's true pages and signs (pass QV, engineer S4): a sign by its place, a page part by its name
   memo: { every: true, unnamed: (h, said) => L.qvw4Tokens(h).filter((t) => !new RegExp(`\\b(?:${L.qvw4Heard(t)})\\b`, 'i').test(said)) },   // grade 1's comments, letters and finding out (pass QV, engineer W4): a card by its part, a place to look, a way to tell, a letter, a cover by its subject
+  twin: { every: true, unnamed: (h, said) => L.qxfTokens(h).filter((t) => !L.qxfHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // a word's two meanings, a thing undone, numbers on things, matched rows and heights (pass QX, engineer YF)
   saga: { every: true, unnamed: (h, said) => L.qvs1Tokens(h).filter((t) => !L.qvs1Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))) },   // grade 1's stories and books (pass QV, engineer S1): a row by its ball and star, a cover by its topic, a scene by its things
+  leaflet: { every: true, unnamed: () => [] },   // a little book's page (pass QX): its words are the child's to read, so no line says them; qxgt in the rules test holds that
   tale: { every: true, unnamed: (h, said) => L.quaTokens(h).filter((t) => !L.quaHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.quaTokName(t)) },
   // Senses, shapes in the dark, faces, friends, reasons and shares (pass QT, engineer PS: My brain and my senses to Fair shares): a line names
   // every picture it shows, by the word or two that tell it (qtpsHeard).
   verse: { every: true, unnamed: (h, said) => L.qudTokens(h).filter((t) => !L.qudHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qudHeard(t).join(', ')})`) },   // a poem's strong beats, a drum, or a picture words can paint (pass QU, engineer D)
   geo: { every: true, unnamed: (h, said) => L.qve3Tokens(h).filter((t) => !L.qve3Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qve3Heard(t).join(', ')})`) },   // grade 1's shapes, cuts and shares (pass QV, engineer E3)
+  // Kindergarten's room (pass QX, engineer YH): each solid shape in it is named, and at least one of the shapes on its wall, since a line asks about one of the three.
+  room: { every: true, unnamed: (h, said) => { const r = L.qxhRoom(h.show); const names = { clock: 'circle|clock', window: 'square|window', frame: 'long rectangle|picture', flag: 'triangle|flag', ball: 'sphere|ball', block: 'cube|block', drum: 'cylinder|drum', hat: 'cone|hat' }; const miss = (w) => !new RegExp(`\\b(?:${names[w]})`, 'i').test(said); if (!r) return ['a room that cannot be drawn']; const up = r.wall.filter((w) => w !== 'x'); return [...r.solids.map((o) => o.what).filter(miss), ...(up.length && up.every(miss) ? up : [])]; } },
   blox: { every: true, unnamed: (h, said) => L.qve9Tokens(h).filter((t) => !L.qve9Heard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => `${t} (${L.qve9Heard(t).join(', ')})`) },   // grade 1's solids and joined shapes (pass QV, engineer E9)
   draft: { every: true, unnamed: (h, said) => L.queTokens(h).filter((t) => !L.queHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.queName(t)) },
   mind: { every: true, unnamed: (h, said) => L.qtpsTokens(h).filter((t) => !L.qtpsHeard(t).every((w) => new RegExp(`\\b(?:${w})`, 'i').test(said))).map((t) => L.qtpsName(t)) },
@@ -396,7 +401,7 @@ for (const mod of L.MODULES) {
     // open such a line are INSTRUCTION, above, one rule for this skip and the judge's (since pass NX).
     if (INSTRUCTION.test(line.say.trim())) continue;
     if (show.kind === 'letters') {
-      const words = show.text.split(' ').filter(Boolean);
+      const words = show.text.split(/[ \u00a0]+/).filter(Boolean);   // a no-break space keeps two numbers apart (pass QX), so it parts words too
       const spelled = words.every((w) => w.length > 1 && /^[a-z]+$/.test(w)) && words.join('').length >= 3 && new Set(words.map((w) => w.length)).size === 1 && words.length >= 2 && !words.some((w) => said.includes(w));
       // a word shown must be said; a single letter shown must be said as a letter; split syllables must appear joined
       // Since pass NK an end mark shown is said by its name (End marks' "a question mark" over ?), and no mark is read as a pattern.
@@ -445,10 +450,10 @@ const oe2NamesPicture = (q) => { const v = q.visual && q.visual.kind === 'glance
   const text = `${q.story || ''} ${q.prompt}`.toLowerCase();
   let fine = deictic.test(text);
   if (!fine) {
-    if (v.kind === 'letters') { const words = v.text.split(' ').filter((w) => !/^[?=+−]$/.test(w)); const singles = words.every((w) => w.length === 1); fine = singles ? words.some((w) => /^[a-z0-9]$/i.test(w) && new RegExp(`\\b${w.toLowerCase()}\\b`).test(text)) : words.every((w) => text.includes(w.toLowerCase())); }   // a sign like + or = is never a word to find (pass LB)
+    if (v.kind === 'letters') { const words = v.text.split(/[ \u00a0]+/).filter((w) => !/^[?=+−]$/.test(w)); const singles = words.every((w) => w.length === 1); fine = singles ? words.some((w) => /^[a-z0-9]$/i.test(w) && new RegExp(`\\b${w.toLowerCase()}\\b`).test(text)) : words.every((w) => text.includes(w.toLowerCase())); }   // a sign like + or = is never a word to find (pass LB)
     else if (v.kind === 'shape' || v.kind === 'solid') fine = text.includes(v.name) || (v.kind === 'solid' && text.includes(THING[v.name]));
     else if (v.kind === 'swatch') fine = text.includes(v.colour);
-    else if (v.kind === 'icon') fine = text.includes(String(v.name).split('~')[0]);
+    else if (v.kind === 'icon') fine = L.qwaHeard(v.name) ? new RegExp(`\\b(?:${L.qwaHeard(v.name)})`, 'i').test(text) : text.includes(String(v.name).split('~')[0]);
     else if (v.kind === 'dots') fine = text.includes(NUMBER_BY_VALUE[v.count]) || text.includes(String(v.count)) || /how many|count/.test(text);
     else if (v.kind === 'tens') fine = text.includes(String(v.count * 10)) || /how many|count|tens/.test(text);
     else if (v.kind === 'tenframe') fine = /ten|frame|make 10|empty|spaces|left|more|how many dots/.test(text) || text.includes(String(v.filled));
@@ -562,7 +567,7 @@ const nestedRowProblems = (line) => { const show = line.show; const said = Strin
     if (!show.stack) out.push('a row in a side-by-side pair');
     const items = Array.isArray(h.items) ? h.items : [];
     if (!(items.length >= 2 && items.length <= 3 && items.every((x) => x && ['pic', 'shape', 'icon', 'item'].includes(x.kind)))) out.push('a row the screen cannot draw whole');   // a shape item since pass NK
-    for (const x of items) if (x && (x.kind === 'icon' ? !said.includes(String(x.name).split('~')[0]) : x.kind === 'pic' && PICTURE_NAMES.pic.unnamed(x, said).length > 0)) out.push(`a ${x.name} it never names`); }
+    for (const x of items) if (x && (x.kind === 'icon' ? PICTURE_NAMES.icon.unnamed(x, said).length > 0 : x.kind === 'pic' && PICTURE_NAMES.pic.unnamed(x, said).length > 0)) out.push(`a ${x.name} it never names`); }
   return out; };
 { const real = []; let rows = 0;
   for (const mod of L.MODULES) { const ex = mod.lesson && mod.lesson.example; const lines = [...((mod.lesson && mod.lesson.script) || []), ...(ex ? [{ say: ex.caption || '', show: ex }] : [])];

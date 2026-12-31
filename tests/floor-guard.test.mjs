@@ -275,6 +275,13 @@ function pinnedIn(rel, text, groups) {
 const stepsOf = (text) => String(text || '').split('\n').filter((l) => /^step "/.test(l)).map((l) => { const label = /^step "([^"]+)"/.exec(l)[1]; const r = / run "([^"]+)" (\d+) /.exec(l); return { label, run: r ? r[1] : '', limit: r ? Number(r[2]) : null }; });
 const bare = (label) => label.replace(/^\d+[a-z]?\/\d+ /, '');
 
+// Steps check.sh once ran whole and now runs in parts (pass QW), each old step's name beside its parts' names.
+const STEP_PARTS = {
+  '13e/13 question pictures, More Info, the Wonder pictures and the read-along': ['13e/13 question pictures, More Info and the Wonder pictures, on one page', "13v/13 a lesson's letters, print and hyphens at every size, and the read-along, on pages of their own", "13w/13 a say-along's pauses, and a page closed between two sentences"],
+  '13h/13 every word in every drawn picture, in both themes': ['13h/13 every word in every drawn picture, in the light theme', '13x/13 every word in every drawn picture, in the dark theme'],
+  '13k/13 every drawing on an answer tile, at its edge, in both themes': ['13k/13 every drawing on an answer tile, at its edge, in the light theme', '13y/13 every drawing on an answer tile, at its edge, in the dark theme'],
+};
+
 // The tree's values: named values, pinned counts, check.sh's limits, and each step's count of checks from its newest passing run.
 // source(rel) gives a file's text, from the tree or, for a plant, from its temporary copy.
 function readTree(source) {
@@ -290,6 +297,11 @@ function readTree(source) {
   for (const label of labels) { const run = doc.runs.find((r) => r.steps.some((s) => s.name === label && /^passed/.test(s.status) && countOf(s.summary) !== null)); if (!run) continue;
     const s = run.steps.find((x) => x.name === label && /^passed/.test(x.status) && countOf(x.summary) !== null);
     values.push({ kind: 'number', key: `CHECK-TIMES::${label}`, file: 'docs/CHECK-TIMES.md', name: bare(label), run: (steps.find((x) => x.label === label) || {}).run || '', family: 'count', value: countOf(s.summary), lenient: 'lower', from: run.began }); }
+  // A step cut in parts (STEP_PARTS, below) is read as its parts together: once each has a passing run, their counts of checks added up stand
+  // for the old step's, so a check lost between two parts is a fallen count, and a step gone from the record is not a value gone.
+  for (const [was, parts] of Object.entries(STEP_PARTS)) { const each = parts.map((label) => values.find((e) => e.key === `CHECK-TIMES::${label}`)); if (each.some((e) => !e)) continue;
+    const at = values.findIndex((e) => e.key === `CHECK-TIMES::${was}`); if (at >= 0) values.splice(at, 1);
+    values.push({ kind: 'number', key: `CHECK-TIMES::${was}`, file: 'docs/CHECK-TIMES.md', name: bare(was), run: '', family: 'count', value: each.reduce((n, e) => n + e.value, 0), lenient: 'lower', from: each[0].from }); }
   return { values, computed, steps, doc, timesError };
 }
 
@@ -478,20 +490,20 @@ if (process.argv[1] && process.argv[1].endsWith('floor-guard.test.mjs') && proce
       const arithTree = arith && readTree(disk(arith)); const arithRes = arith && compare(baseline, arithTree, entry);
       out.push([`a floor written as arithmetic is read as built by code, so it is gone from the tree and fails with no line (question-screens' KEPT_FLOOR = ${keptNow} made ${keptNow} - 10, planted in a copy; round one's code read of pass NQ)`,
         !!arith && arithTree.computed.includes('tests/e2e/question-screens.mjs KEPT_FLOOR') && has(arithRes.lenient, `KEPT_FLOOR in tests/e2e/question-screens.mjs: ${kept}, gone from the tree`), arith ? arithRes.lenient.join(' | ') : 'the plant found no KEPT_FLOOR']);
-      // A limit raised (the question screens' limit in check.sh, a tenth over the highest of the baseline's, the tree's and the one the newest
+      // A limit raised (the welcomes' limit in check.sh, a tenth over the highest of the baseline's, the tree's and the one the newest
       // run recorded): with no line it fails against the baseline and against CHECK-TIMES; its item in the Loosened bullet passes, every other
       // lenient move of the tree as it stands still there; and a line outside the bullet that holds its name and new limit, beside a bullet
       // that names only a floor, still fails twice (round one's code read of pass NQ).
-      const qs = baseOf('check.sh::run "the question screens"'); const qsNow = value('check.sh::run "the question screens"');
-      const qsStep = (t.values.find((e) => e.key === 'check.sh::run "the question screens"') || {}).step; const qsRun = t.doc.runs.find((r) => r.steps.some((x) => x.name === qsStep && x.limit !== null));
+      const qs = baseOf('check.sh::run "the welcomes"'); const qsNow = value('check.sh::run "the welcomes"');
+      const qsStep = (t.values.find((e) => e.key === 'check.sh::run "the welcomes"') || {}).step; const qsRun = t.doc.runs.find((r) => r.steps.some((x) => x.name === qsStep && x.limit !== null));
       const qsWas = qsRun ? qsRun.steps.find((x) => x.name === qsStep && x.limit !== null).limit : qs; const up = qs && qsNow && Math.round(Math.max(qs, qsNow, qsWas) * 1.1);
-      const lim = qs && qsNow && copy('check.sh', (x) => x.replace(`run "the question screens" ${qsNow} `, `run "the question screens" ${up} `)); const limRes = lim && verdict(lim);
-      const limNamed = lim && verdict(lim, loosened(`the question screens' limit ${qs.toLocaleString('en-US')} to ${up.toLocaleString('en-US')}, a tenth more seconds (planted by the guard's own test, its new limit followed by a comma)`));
-      const limOutside = lim && verdict(lim, withLines(`${LOOSENED} tile-edges FLOORS.drawings ${drawings} to ${drawings - 4} (planted by the guard's own test).`, `- The question screens' limit was raised from ${qs.toLocaleString('en-US')} to ${up.toLocaleString('en-US')} seconds, a line planted by the guard's own test outside the Loosened bullet.`));
-      out.push([`a limit raised in check.sh with no line fails, against the baseline and against docs/CHECK-TIMES.md's newest run; it passes with its item in the Loosened bullet; and a line outside the bullet holding its name and new limit still fails twice (the question screens, ${qs} to ${up}, planted in a copy)`,
-        !!lim && has(limRes.lenient, `check.sh's run "the question screens": ${qs} to ${up}, raised`) && has(limRes.limits, `check.sh's run "the question screens": ${up} seconds, over the ${qsWas}`) && limNamed.lenient.length === own.lenient.filter((l) => !l.includes('"the question screens"')).length && limNamed.limits.length === 0
-        && has(limOutside.lenient, `check.sh's run "the question screens": ${qs} to ${up}, raised`) && has(limOutside.limits, `check.sh's run "the question screens": ${up} seconds`),
-        lim ? JSON.stringify({ lenient: limRes.lenient, limits: limRes.limits, named: limNamed && limNamed.named, outside: limOutside && [limOutside.lenient, limOutside.limits] }) : 'the plant found no run "the question screens"']);
+      const lim = qs && qsNow && copy('check.sh', (x) => x.replace(`run "the welcomes" ${qsNow} `, `run "the welcomes" ${up} `)); const limRes = lim && verdict(lim);
+      const limNamed = lim && verdict(lim, loosened(`the welcomes' limit ${qs.toLocaleString('en-US')} to ${up.toLocaleString('en-US')}, a tenth more seconds (planted by the guard's own test, its new limit followed by a comma)`));
+      const limOutside = lim && verdict(lim, withLines(`${LOOSENED} tile-edges FLOORS.drawings ${drawings} to ${drawings - 4} (planted by the guard's own test).`, `- The welcomes' limit was raised from ${qs.toLocaleString('en-US')} to ${up.toLocaleString('en-US')} seconds, a line planted by the guard's own test outside the Loosened bullet.`));
+      out.push([`a limit raised in check.sh with no line fails, against the baseline and against docs/CHECK-TIMES.md's newest run; it passes with its item in the Loosened bullet; and a line outside the bullet holding its name and new limit still fails twice (the welcomes, ${qs} to ${up}, planted in a copy)`,
+        !!lim && has(limRes.lenient, `check.sh's run "the welcomes": ${qs} to ${up}, raised`) && has(limRes.limits, `check.sh's run "the welcomes": ${up} seconds, over the ${qsWas}`) && limNamed.lenient.length === own.lenient.filter((l) => !l.includes('"the welcomes"')).length && limNamed.limits.length === 0
+        && has(limOutside.lenient, `check.sh's run "the welcomes": ${qs} to ${up}, raised`) && has(limOutside.limits, `check.sh's run "the welcomes": ${up} seconds`),
+        lim ? JSON.stringify({ lenient: limRes.lenient, limits: limRes.limits, named: limNamed && limNamed.named, outside: limOutside && [limOutside.lenient, limOutside.limits] }) : 'the plant found no run "the welcomes"']);
       // A step's count fallen (the stories' count in docs/CHECK-TIMES.md's newest passing run, nine under the baseline's): with no line it
       // fails, and a check.sh bullet that reports the fallen count, as every entry's does, still fails (round one's code read of pass NQ).
       const stories = baseOf('CHECK-TIMES::5/13 stories'); const storiesNow = value('CHECK-TIMES::5/13 stories');
@@ -500,29 +512,35 @@ if (process.argv[1] && process.argv[1].endsWith('floor-guard.test.mjs') && proce
       const fallBullet = fall && verdict(fall, withLines(`- **check.sh.** ALL CHECKS PASSED, its one whole run on the final tree, a bullet planted by the guard's own test: the rules test 3,243, the docs sync test 122, the stories ${(stories - 9).toLocaleString('en-US')}, the click-through 366 and every other step whole.`));
       out.push([`a step's count of checks fallen with no line fails, and a check.sh bullet that reports the fallen count does not name it (the stories, ${stories} to ${stories - 9} in docs/CHECK-TIMES.md's newest run, planted in a copy)`,
         !!fall && has(fallRes.lenient, `the step stories (docs/CHECK-TIMES.md): ${stories} to ${stories - 9}, lowered`) && has(fallBullet.lenient, `the step stories (docs/CHECK-TIMES.md): ${stories} to ${stories - 9}, lowered`), fall ? JSON.stringify([fallRes.lenient, fallBullet.lenient]) : 'the plant found no count for 5/13 stories']);
+      // A step cut in parts (pass QW): its parts' counts, planted in the newest run, add up to the old step's count and pass, and one check fewer fails.
+      const [whole, halves] = Object.entries(STEP_PARTS)[1]; const words = baseOf(`CHECK-TIMES::${whole}`); const row = (label, n) => `| ${label} | 10 | 100 | 10% | passed | ${n} passed, 0 failed |`;
+      const cut = (less) => { const f = words && copy('docs/CHECK-TIMES.md', (x) => { const i = x.indexOf('| 5/13 stories |'); return i < 0 ? x : `${x.slice(0, i)}${row(halves[0], words - 4 - less)}\n${row(halves[1], 4)}\n${x.slice(i)}`; }); return f ? verdict(f).lenient : null; };
+      const cutWhole = cut(0); const cutShort = cut(1);
+      out.push([`a step cut in parts is held to its parts' counts added up: ${words} in two parts passes and ${words - 1} fails (the drawn pictures' words, planted in a copy of docs/CHECK-TIMES.md; pass QW)`,
+        !!cutWhole && !!cutShort && !has(cutWhole, bare(whole)) && has(cutShort, `the step ${bare(whole)} (docs/CHECK-TIMES.md): ${words} to ${words - 1}, lowered`), JSON.stringify([cutWhole, cutShort]).slice(0, 600)]);
       return out;
     };
     for (const [label, cond, info] of plantChecks({})) ok(label, cond, info);
     // The tree raised before --write, as pass NR's was (EARMARKS L34): tile-edges' FLOORS.drawings six over the baseline, question-screens'
-    // PRINT_PAIRS.length and screens one over and its KEPT_FLOOR four over, the question screens' limit in check.sh a fifth over, as the
+    // PRINT_PAIRS.length and screens one over and its KEPT_FLOOR four over, the welcomes' limit in check.sh a fifth over, as the
     // limit the newest run recorded for its step, and the stories' newest count 36 over, each written whatever the tree holds.
     const tv = (key) => (tree.values.find((e) => e.key === key) || {}).value; const tp = (key) => (tree.values.find((e) => e.key === key) || { values: [] }).values[0];
     const writeAs = (rel, edit) => { const p = join(dir, `${rel.replace(/\//g, '__')}-raised`); writeFileSync(p, edit(readFileSync(join(ROOT, rel), 'utf8'))); return p; };
     const R = { drawings: drawings + 6, pairs: basePinOf('tests/e2e/question-screens.mjs::PRINT_PAIRS.length ===')[0] + 1, screens: basePinOf('tests/e2e/question-screens.mjs::screens ===')[0] + 1,
-      kept: baseOf('tests/e2e/question-screens.mjs::KEPT_FLOOR') + 4, limit: Math.round(baseOf('check.sh::run "the question screens"') * 1.2), stories: baseOf('CHECK-TIMES::5/13 stories') + 36 };
-    const limitStep = (tree.values.find((e) => e.key === 'check.sh::run "the question screens"') || {}).step;
+      kept: baseOf('tests/e2e/question-screens.mjs::KEPT_FLOOR') + 4, limit: Math.round(baseOf('check.sh::run "the welcomes"') * 1.2), stories: baseOf('CHECK-TIMES::5/13 stories') + 36 };
+    const limitStep = (tree.values.find((e) => e.key === 'check.sh::run "the welcomes"') || {}).step;
     const newestLine = (x, start, edit) => { const i = x.indexOf(start); const j = x.indexOf('\n', i); return i < 0 ? x : x.slice(0, i) + edit(x.slice(i, j)) + x.slice(j); };
     const raised = {
       'tests/e2e/tile-edges.mjs': writeAs('tests/e2e/tile-edges.mjs', (x) => x.replace(/(const FLOORS = \{ drawings: )\d+/, `$1${R.drawings}`)),
       'tests/e2e/question-screens.mjs': writeAs('tests/e2e/question-screens.mjs', (x) => x.replace(`PRINT_PAIRS.length === ${tp('tests/e2e/question-screens.mjs::PRINT_PAIRS.length ===')}`, `PRINT_PAIRS.length === ${R.pairs}`)
         .replace(`screens === ${tp('tests/e2e/question-screens.mjs::screens ===')} `, `screens === ${R.screens} `).replace(`const KEPT_FLOOR = ${tv('tests/e2e/question-screens.mjs::KEPT_FLOOR')};`, `const KEPT_FLOOR = ${R.kept};`)),
-      'check.sh': writeAs('check.sh', (x) => x.replace(`run "the question screens" ${tv('check.sh::run "the question screens"')} `, `run "the question screens" ${R.limit} `)),
+      'check.sh': writeAs('check.sh', (x) => x.replace(`run "the welcomes" ${tv('check.sh::run "the welcomes"')} `, `run "the welcomes" ${R.limit} `)),
       'docs/CHECK-TIMES.md': writeAs('docs/CHECK-TIMES.md', (x) => newestLine(newestLine(x, '| 5/13 stories |', (l) => l.replace(new RegExp(`\\b${tv('CHECK-TIMES::5/13 stories')}( passed)`), `${R.stories}$1`)),
         `| ${limitStep} |`, (l) => l.replace(/^(\| [^|]+ \| [^|]+ \| )\d+( \|)/, `$1${R.limit}$2`))) };
     const rt = readTree(disk(raised)); const rv = (key) => (rt.values.find((e) => e.key === key) || {}).value; const rp = (key) => (rt.values.find((e) => e.key === key) || { values: [] }).values[0];
     const rRun = rt.doc.runs.find((r) => r.steps.some((x) => x.name === limitStep && x.limit !== null));
-    const raisedRead = { drawings: rv('tests/e2e/tile-edges.mjs::FLOORS.drawings'), pairs: rp('tests/e2e/question-screens.mjs::PRINT_PAIRS.length ==='), screens: rp('tests/e2e/question-screens.mjs::screens ==='), kept: rv('tests/e2e/question-screens.mjs::KEPT_FLOOR'), limit: rv('check.sh::run "the question screens"'), stories: rv('CHECK-TIMES::5/13 stories'), recorded: rRun ? rRun.steps.find((x) => x.name === limitStep && x.limit !== null).limit : null };
-    ok(`the tree raised before --write reads every value raised, the limit the newest run recorded too (EARMARKS L34, pass NT: FLOORS.drawings ${R.drawings}, PRINT_PAIRS.length ${R.pairs}, screens ${R.screens}, KEPT_FLOOR ${R.kept}, the question screens' limit ${R.limit}, the stories ${R.stories})`,
+    const raisedRead = { drawings: rv('tests/e2e/tile-edges.mjs::FLOORS.drawings'), pairs: rp('tests/e2e/question-screens.mjs::PRINT_PAIRS.length ==='), screens: rp('tests/e2e/question-screens.mjs::screens ==='), kept: rv('tests/e2e/question-screens.mjs::KEPT_FLOOR'), limit: rv('check.sh::run "the welcomes"'), stories: rv('CHECK-TIMES::5/13 stories'), recorded: rRun ? rRun.steps.find((x) => x.name === limitStep && x.limit !== null).limit : null };
+    ok(`the tree raised before --write reads every value raised, the limit the newest run recorded too (EARMARKS L34, pass NT: FLOORS.drawings ${R.drawings}, PRINT_PAIRS.length ${R.pairs}, screens ${R.screens}, KEPT_FLOOR ${R.kept}, the welcomes' limit ${R.limit}, the stories ${R.stories})`,
       Object.keys(R).every((k) => raisedRead[k] === R[k]) && raisedRead.recorded === R.limit, JSON.stringify(raisedRead));
     for (const [label, cond, info] of plantChecks(raised)) ok(`on a tree that raised its values before --write (EARMARKS L34, pass NT), ${label}`, cond, info);
     // The FAIL line names every lenient move (pass NQ, F4, after round three's code read; until then the first twelve): thirteen made moves.

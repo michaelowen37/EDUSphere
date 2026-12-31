@@ -11,6 +11,14 @@
 import { createRequire } from 'node:module'; import { execSync } from 'node:child_process';
 const G = execSync('npm root -g').toString().trim(); const { chromium } = createRequire(import.meta.url)(`${G}/playwright`);
 const L = await import('../../src/logic.mjs');
+import { partsOf, clockOf, toLessonLine, lessonLine, drawn } from './steady.mjs';
+// Its parts since pass QW, each a step of its own in check.sh (--part <name>; with no argument the test runs whole). In plain terms: this test took over
+// an hour and a half, and all of it ran alone after the lanes, though two of its sections alone hold real time to a limit.
+//   - clock: those two, a letter page closed in the rest between two sentences and the say-along's pauses. It runs with nothing beside it.
+//   - page: the other sections that walk one open page from screen to screen, 1 to 9 and the ones after them.
+//   - own: sections 14 to 21, each of which opens pages of its own.
+// Every section names its part (inPart), each part ends on its own page-error check, and tests/docs-sync.test.mjs holds every section to a part.
+const PARTS = partsOf('--part', ['clock', 'page', 'own']); const inPart = (name) => PARTS.includes(name); const clock = clockOf();
 // The lesson lines that show a big and a small shape side by side, read from the lessons themselves, so the pair checks below can
 // say plainly when a split or a new line moves one (pass MR: Q70's split moved Two steps' pair to Two steps every day, and the
 // walk timed out looking for a Next button that line 12 no longer had).
@@ -95,7 +103,7 @@ const rowLook = () => page.evaluate(() => {
 
 // 1. The question's own picture is bigger on a laptop, and the answer buttons keep their size (Mikey: "Please make the answer
 //    choice buttons and corresponding images the size they were before and enlarge the lesson images instead").
-{ const q = await show('p3-sort-red-blue', 11);
+if (inPart('page')) { const q = await show('p3-sort-red-blue', 11);
   const look = await rowLook();
   ok("on a laptop the question's row of shapes draws each shape 80 pixels or more across (about 37 before pass MH), on one line", look && look.n === 3 && look.sizes.every((w) => w >= 80) && look.lines === 1, look);
   // The buttons' pictures are drawn at 64 (69 with the page's 1.08 zoom), never the 1.7 times of the tiles Mikey sent back.
@@ -229,14 +237,14 @@ const rowLook = () => page.evaluate(() => {
   await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300); }
 
 // 2. The size lesson's three circles grow in order on a laptop (the code check: the middle one once drew bigger than the biggest).
-{ await page.evaluate(() => window.__eduTest.openModule('big-bigger-biggest')); await page.waitForTimeout(900);
+if (inPart('page')) { await page.evaluate(() => window.__eduTest.openModule('big-bigger-biggest')); await page.waitForTimeout(900);
   const sizes = [];
   for (let k = 0; k < 3; k++) { sizes.push(await page.evaluate(() => { const s = document.querySelector('.edu-paper-picture svg, [data-lesson-step] svg'); return s ? Math.round(s.getBoundingClientRect().width) : 0; })); const next = page.getByLabel('Next', { exact: true }); if (await next.count()) { await next.first().click({ force: true }); await page.waitForTimeout(700); } }
   ok('Big, bigger, biggest draws its small, middle and big circles in that order of size, each grown for a laptop', sizes.length === 3 && sizes[0] > 0 && sizes[0] < sizes[1] && sizes[1] < sizes[2] && sizes[2] >= 190, sizes); }
 
 // 3. A pre-reader's wrong tap: a reason that leaves the answer unsaid is heard; one that names it is not, since a young learner
 //    tries again (RULES-AUDIT: nothing gives an answer away by sound), and waits in More Info after the right tap.
-{ const heardAfterWrong = async (gen, seed, pickWrong) => {
+if (inPart('page')) { const heardAfterWrong = async (gen, seed, pickWrong) => {
     await page.evaluate(() => { window.__spoken = []; });
     const q = await show(gen, seed); const wrong = pickWrong(q);
     await settle(); await page.locator(`button[data-choice="${wrong}"]`).click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(500);
@@ -255,7 +263,7 @@ const rowLook = () => page.evaluate(() => {
 
 // 4. More Info after a pre-reader's right answer: the choice tapped is named first, even when it was not first among the choices,
 //    and the question's own picture sits at the top of the sheet.
-{ const q = await show('p3-tap-picture', 5); const wrongs = q.choices.filter((c) => c !== q.answer); const last = wrongs[wrongs.length - 1];
+if (inPart('page')) { const q = await show('p3-tap-picture', 5); const wrongs = q.choices.filter((c) => c !== q.answer); const last = wrongs[wrongs.length - 1];
   await settle(); await page.locator(`button[data-choice="${last}"]`).click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(400);
   await tapIf('Try again');
   await settle(); await page.locator(`button[data-choice="${q.answer}"]`).click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(500);
@@ -279,7 +287,7 @@ const rowLook = () => page.evaluate(() => {
 // 4b. A pre-reader's next button on a short phone (pass MH, the alignment read): the reason after a wrong tap can push Try again
 //     below the screen of a 375 by 667 or 360 by 640 phone, where a child who cannot read would never find it. Then the scroll
 //     cue shows, as on the lesson and story pages, and a tap on it brings the button into view.
-{ const nextAt = () => page.evaluate(() => { const b = document.querySelector('[data-practice-next] button'); if (!b) return null; const r = b.getBoundingClientRect(); return { bottom: Math.round(r.bottom), H: window.innerHeight, cue: !!document.querySelector('[data-scroll-cue]') }; });
+if (inPart('page')) { const nextAt = () => page.evaluate(() => { const b = document.querySelector('[data-practice-next] button'); if (!b) return null; const r = b.getBoundingClientRect(); return { bottom: Math.round(r.bottom), H: window.innerHeight, cue: !!document.querySelector('[data-scroll-cue]') }; });
   const seen = []; const retries = [];
   for (const [w, h] of [[375, 667], [360, 640]]) {
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(300);
@@ -303,7 +311,7 @@ const rowLook = () => page.evaluate(() => {
 //     lesson teaches past). In the buttons, the picture after the right tap and More Info, every dot or circle of one kind is one
 //     size, and More Info draws them at a size a child can count. And a pre-reader who taps a choice on a short phone sees the
 //     scroll cue when Check answer is below the screen.
-{ const sizesIn = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)].map((box) => [...box.querySelectorAll('circle')].map((c) => Math.round(c.getBoundingClientRect().width * 10) / 10).filter((w) => w > 2)), sel);
+if (inPart('page')) { const sizesIn = (sel) => page.evaluate((s) => [...document.querySelectorAll(s)].map((box) => [...box.querySelectorAll('circle')].map((c) => Math.round(c.getBoundingClientRect().width * 10) / 10).filter((w) => w > 2)), sel);
   const spread = (list) => { const all = list.flat(); return all.length ? Math.max(...all) / Math.min(...all) : 99; };
   const found = [];
   for (const [w, h] of [[360, 640], [320, 568]]) {
@@ -361,7 +369,7 @@ const rowLook = () => page.evaluate(() => {
 // 5. A reader's wrong answer opens More Info by itself (Mikey: "It could be cool to have the popup show up automatically when a
 //    wrong answer is selected too"), the one chosen first; on a 375 by 667 phone a tall sheet starts on screen and worded
 //    choices are not squeezed into a narrow box.
-{ await walk('Walk through elementary');
+if (inPart('page')) { await walk('Walk through elementary');
   // The setup line sits above its question since pass MH (the order the voice reads them), kept there by Mikey's answer to Q30.
   { const gen = Object.keys(L.GENERATORS).find((id) => { try { const k = L.generateQuestion(id, 3); return id.startsWith('r3-') && k.type === 'choice' && k.story; } catch (e) { return false; } });
     if (gen) await show(gen, 3);
@@ -393,7 +401,7 @@ const rowLook = () => page.evaluate(() => {
 //     first opening, each caught: the close hidden, and the close moved below the screen's foot; since round one's code read of pass NX
 //     each other bound too: the close at 30 by 30, the close moved 40 pixels in from the row's right end, the title moved off center and
 //     the speaker moved to the title's right.
-{ const OPEN = [['s3-which-state', 1], ['s3-which-state', 2], ['s3-which-force', 1], ['s3-which-force', 2], ['s4-which-form', 1], ['s4-which-form', 2], ['s4-which-step', 1], ['s4-which-step', 2], ['c3-which-level', 1], ['c3-which-level', 2]];
+if (inPart('page')) { const OPEN = [['s3-which-state', 1], ['s3-which-state', 2], ['s3-which-force', 1], ['s3-which-force', 2], ['s4-which-form', 1], ['s4-which-form', 2], ['s4-which-step', 1], ['s4-which-step', 2], ['c3-which-level', 1], ['c3-which-level', 2]];
   const sheetRead = () => page.evaluate(() => {
     const box = document.querySelector('[data-more-info]'); if (!box) return null; const H = window.innerHeight; const c = box.getBoundingClientRect(); const cs = getComputedStyle(box);
     const x = [...box.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === 'Close'); const sp = box.querySelector('[data-more-info-speaker]');
@@ -459,7 +467,7 @@ const ponder = () => page.evaluate(() => {
   return { n: icons.length, outside: icons.filter((a) => !inside(a)).length, beside: icons.filter((a) => a.b > top + 1 && a.t < bottom - 1).length,
     above: icons.filter((a) => a.b <= top + 1).length, below: icons.filter((a) => a.t >= bottom - 1).length, filled: icons.reduce((n, a) => n + a.filled, 0), lineArt: icons.every((a) => a.fill === 'none'), ink, text };
 });
-{ await walk('Walk through early years');
+if (inPart('page')) { await walk('Walk through early years');
   await page.evaluate(() => window.__eduTest.openWonder('w-big-or-small', 'big-and-little')); await screenIs('wonder'); await page.waitForTimeout(600);
   const q1 = await ponder();
   ok("the Let's Wonder question holds six pondering pictures inside its card, above and below the words, none beside them", !!q1 && q1.n === 6 && q1.outside === 0 && q1.beside === 0 && q1.above >= 2 && q1.below >= 2, q1);
@@ -492,7 +500,7 @@ const ponder = () => page.evaluate(() => {
 // said on over the overview to its end), with a stand-in voice that says a sentence a second, as section 7's does. Since pass MQ
 // it takes two and a half seconds a sentence, since the young voice now rests between sentences (Mikey: "small pauses between
 // sentences"): the letter pages below are closed while their second sentence is being said, so the close lands in a sentence.
-{ await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = [];
+if (inPart('clock')) { await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; timer = setTimeout(() => { if (cur !== mine) return; cur = null; if (mine.onend) mine.onend({}); if (!cur) next(); }, 2500); };
     window.__curText = () => (cur ? cur.text : null);
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; if (timer) clearTimeout(timer); cur = null; }, getVoices() { return []; }, speak(u) { window.__spoken.push(u.text); q.push(u); if (!cur) next(); } } }); });
@@ -544,7 +552,7 @@ const ponder = () => page.evaluate(() => {
 // 7. The read-along lights the sentence being read, not the paragraph (Mikey: "I meant just the words (how they were before) but
 //    the highlight color is supposed to make it easier to read.  It was hard to see before in dark theme"). A stand-in voice says
 //    one sentence at a time, a second each, so the light can be watched moving from the first sentence to the next.
-{ await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = []; window.__rates = [];
+if (inPart('page')) { await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = []; window.__rates = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; timer = setTimeout(() => { if (cur !== mine) return; cur = null; if (mine.onend) mine.onend({}); if (!cur) next(); }, 1000); };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; if (timer) clearTimeout(timer); cur = null; }, getVoices() { return []; }, speak(u) { window.__spoken.push(u.text); window.__rates.push(u.rate); q.push(u); if (!cur) next(); } } }); });
   await page.evaluate(() => window.__eduTest.openStory('colours'));
@@ -632,7 +640,7 @@ const ponder = () => page.evaluate(() => {
 // 7b. The whole book waits for the reader too (the second read of the late fixes): a reader who has scrolled the page down is never
 //     pulled back up, as the voice reads on and starts the next story. Since pass NP the book follows each paragraph its voice reads
 //     (round one's screen read), so once the voice reaches what the reader can see the page may follow it on down; it never goes up.
-{ await page.setViewportSize({ width: 390, height: 600 }); await page.waitForTimeout(300);
+if (inPart('page')) { await page.setViewportSize({ width: 390, height: 600 }); await page.waitForTimeout(300);
   await page.evaluate(() => window.__eduTest.goTo('story-book')); await screenIs('story-book'); await page.waitForTimeout(800);
   await page.evaluate(() => (document.scrollingElement || document.documentElement).scrollTo(0, 0)); await page.waitForTimeout(300);
   const y = () => page.evaluate(() => Math.round((document.scrollingElement || document.documentElement).scrollTop));
@@ -651,7 +659,7 @@ const ponder = () => page.evaluate(() => {
 //    modern and unique designer perspective"): it had shown nothing there since September 2026, since the wide screen's backing
 //    reset the clip that draws the gradient in the letters. Switched to the light theme on the Classroom page, at 1280 wide it
 //    shows its letters, and every color of the shimmer reads at 3 to 1 or better on the page.
-{ await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(400); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
+if (inPart('page')) { await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(400); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
   await page.getByLabel('Light theme').first().click({ force: true }); await page.waitForTimeout(400);
   await walk('Walk through early years');
   await page.evaluate(() => window.__eduTest.openWonderVoices('w-ants-elephant', 'count-to-5')); await page.waitForTimeout(400);
@@ -669,7 +677,7 @@ const ponder = () => page.evaluate(() => {
 // 9. Pass MI, from Mikey's notes, in the light theme the section above left on, at 1280 wide.
 //    a. Q32 ("I agree with you"): the lit sentence is the same light green in the light theme; since pass NO (Mikey's answer to Q110) it
 //       wears no box, the words ahead faint at the light theme's 0.66, and once the voice stops no word is left faint.
-{ await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = []; window.__rates = [];
+if (inPart('page')) { await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = []; window.__rates = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; if (mine.onstart) mine.onstart({}); timer = setTimeout(() => { if (cur !== mine) return; cur = null; if (mine.onend) mine.onend({}); if (!cur) next(); }, 1000); };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; if (timer) clearTimeout(timer); cur = null; }, getVoices() { return []; }, speak(u) { window.__spoken.push(u.text); window.__rates.push(u.rate); q.push(u); if (!cur) next(); } } }); });
   await page.evaluate(() => window.__eduTest.openStory('colours'));
@@ -686,7 +694,7 @@ const ponder = () => page.evaluate(() => {
   ok('once the reader stops the voice, every word of the story is back at full ink (pass NO; a faint mark left behind, planted, caught)', rest && leftOn === 1, { stopped, rest, leftOn }); }
 //    b. "the answer is repeated twice.  "Blue, blue" and "red, red"": a voice with a real speaking flag says a short word and is
 //       done inside the 700 ms the old retry waited; the word is said once.
-{ await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = [];
+if (inPart('page')) { await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__spoken = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; if (mine.onstart) mine.onstart({}); timer = setTimeout(() => { if (cur !== mine) return; cur = null; if (mine.onend) mine.onend({}); if (!cur) next(); }, 150); };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; if (timer) clearTimeout(timer); cur = null; }, getVoices() { return []; }, speak(u) { window.__spoken.push(u.text); (window.__ratesWord = window.__ratesWord || []).push(u.rate); q.push(u); if (!cur) next(); } } }); });
   await page.evaluate(() => { window.__spoken = []; window.__ratesWord = []; });
@@ -707,7 +715,7 @@ const ponder = () => page.evaluate(() => {
 //    c. The touch-screen warning (Mikey: "isolated by itself under the gold stars ... doesn't appear to be associated with any
 //       particular module"): on a device with no touch screen a touch lesson opens a pop-up that names it, and nothing is left on
 //       the page.
-{ await page.evaluate(() => window.__eduTest.goHome && window.__eduTest.goHome()); await walk('Walk through early years');
+if (inPart('page')) { await page.evaluate(() => window.__eduTest.goHome && window.__eduTest.goHome()); await walk('Walk through early years');
   await page.evaluate(() => { window.__touchWas = { m: window.matchMedia, d: Object.getOwnPropertyDescriptor(Navigator.prototype, 'maxTouchPoints') }; Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: () => 0 }); const mm = window.matchMedia.bind(window); window.matchMedia = (qq) => (/pointer: coarse/.test(qq) ? { matches: false, media: qq, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false; } } : mm(qq)); });
   await page.evaluate(() => window.__eduTest.openModule('tracing-letters')); await page.waitForTimeout(700);
   const pop = await page.evaluate(() => { const el = document.querySelector('[data-touch-only]'); return el ? { text: el.textContent, screen: window.__eduTest.screen } : null; });
@@ -718,7 +726,7 @@ const ponder = () => page.evaluate(() => {
   await page.evaluate(() => { delete navigator.maxTouchPoints; window.matchMedia = window.__touchWas.m; }); }
 //    d. More Info read aloud (Mikey: "highlight those words when they are spoken too", "a delay between each description so it
 //       isn't witching sentences too fast", "a little slower too for early learners"): a stand-in voice that times each line.
-{ const q = await show('p3-tap-picture', 5);
+if (inPart('page')) { const q = await show('p3-tap-picture', 5);
   await settle(); await page.locator(`button[data-choice="${q.answer}"]`).click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(600);
   await page.locator('[data-more-info-link]').click(); await page.waitForTimeout(500);
   await page.evaluate(() => { const q2 = []; let cur = null; let timer = null; window.__lines = [];
@@ -753,7 +761,7 @@ const ponder = () => page.evaluate(() => {
 //       voice can say it ("Tap the letter E." over E, S and B let a child match the printed capital), and the whole question with
 //       no voice, for a grown-up to read; and the tracing pad shows every stroke's starting dot on top, T's stem included, which
 //       the bar's guide had covered once the stem came first.
-{ const DL = await import('../../src/logic.mjs');
+if (inPart('page')) { const DL = await import('../../src/logic.mjs');
   const qt = async () => (await page.locator('[data-question-text]').first().innerText()).trim();
   await show('pl-tap-letter', 1); const tapText = await qt();
   await show('pl-is-letter', 2); const isText = await qt();
@@ -810,7 +818,7 @@ const ponder = () => page.evaluate(() => {
 //    f. A pre-reader's answer stays plain after a wrong tap, until the child gets it (round two's screen check, pass MM: it turned
 //       green before the retry, so the retry could be answered by color), and at 320 pixels the lesson keeps Next on the screen,
 //       its dots wrapping (thirteen pushed it past the edge).
-{ const q = await show('p4-rhyme-pic', 1); const wrong = q.choices.find((c) => c !== q.answer);
+if (inPart('page')) { const q = await show('p4-rhyme-pic', 1); const wrong = q.choices.find((c) => c !== q.answer);
   const borderOf = (c) => page.locator(`button[data-choice="${c}"]`).first().evaluate((b) => getComputedStyle(b).borderTopColor);
   await settle(); await page.locator(`button[data-choice="${wrong}"]`).first().click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(500);
   const answerAfterWrong = await borderOf(q.answer); const wrongAfter = await borderOf(wrong);
@@ -906,7 +914,7 @@ const ponder = () => page.evaluate(() => {
 //    times", fff the same, mmm "like moon", tuh "like the word two"). A stand-in voice that records every line it is handed, put in
 //    after the page has loaded, and the app's own sounds as they are asked for (window.__eduSounds): First sounds' first five lines
 //    ask for each sound in its place and hand the voice no sss, fff, mmm or tuh and no word after "start with" where a sound goes.
-{ await page.setViewportSize({ width: 390, height: 844 });
+if (inPart('page')) { await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => { window.__voiceBeforeSounds = window.speechSynthesis; const q = []; let cur = null; window.__spoken = []; window.__eduSounds = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const u = cur; window.__spoken.push(u.text); if (u.onstart) u.onstart({}); setTimeout(() => { if (cur === u) cur = null; if (u.onend) u.onend({}); if (!cur) next(); }, 30); };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; cur = null; }, getVoices() { return []; }, speak(u) { q.push(u); if (!cur) next(); } } }); });
@@ -934,7 +942,7 @@ const ponder = () => page.evaluate(() => {
 //    visually appealing and sleek."): the rabbit's outline and the candle's, read from the drawings on the page, are 3 to 1 or more
 //    against the paper they sit on, in the light theme and the dark, where until pass MO the light theme's rabbit had none and the
 //    candle's read 1.8 to 1.
-{ const outline = () => page.evaluate(() => {
+if (inPart('page')) { const outline = () => page.evaluate(() => {
     const parse = (s) => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (m) { const p = m[1].split(/[\s,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2] }; } const h = String(s).match(/^#([0-9a-f]{6})$/i); return h ? { r: parseInt(h[1].slice(0, 2), 16), g: parseInt(h[1].slice(2, 4), 16), b: parseInt(h[1].slice(4, 6), 16) } : null; };
     const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; const lum = (c) => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
     const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
@@ -961,7 +969,7 @@ const ponder = () => page.evaluate(() => {
 //    a numbered picture takes it back with every number after it, a tap past the last step does nothing, and Check waits for every
 //    step; a wrong order says the direction again, turns every tapped picture clay alike and Try again clears them; the right order
 //    is Correct. The gold badge's number reads on the gold in both themes.
-{ await page.evaluate(() => { window.__voiceBeforeSteps = window.speechSynthesis; const q = []; let cur = null; let timer = null; window.__spoken = [];
+if (inPart('page')) { await page.evaluate(() => { window.__voiceBeforeSteps = window.speechSynthesis; const q = []; let cur = null; let timer = null; window.__spoken = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; timer = setTimeout(() => { if (cur !== mine) return; cur = null; if (mine.onend) mine.onend({}); if (!cur) next(); }, 20); };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; if (timer) clearTimeout(timer); cur = null; }, getVoices() { return []; }, speak(u) { window.__spoken.push(u.text); q.push(u); if (!cur) next(); } } }); });
   const badges = () => page.evaluate(() => [...document.querySelectorAll('[data-steps] button')].map((b) => ({ c: b.getAttribute('data-choice'), n: b.getAttribute('data-step'), badge: (b.querySelector('[data-step-badge]') || {}).textContent || null })));
@@ -1129,7 +1137,7 @@ const ponder = () => page.evaluate(() => {
 // draws at 85 percent, but its drift (an entrance animation that holds its last frame) took that size, and nine pairs touched or
 // overlapped by up to 1.8 pixels; the dark theme keeps the size on a wrapper the drift never reaches. Every pre-K lesson line that
 // shows a big and a small shape side by side is measured by its drawings' ink once the drift has settled.
-{ await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(300); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
+if (inPart('page')) { await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(300); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
   if ((await page.evaluate(() => document.documentElement.getAttribute('data-theme') || 'light')) !== 'dark') { await page.getByLabel('Dark theme').first().click({ force: true }); await page.waitForTimeout(400); }
   await walk('Walk through early years');
   await page.setViewportSize({ width: 320, height: 844 }); await page.emulateMedia({ reducedMotion: 'no-preference' }); await page.waitForTimeout(300);
@@ -1164,7 +1172,7 @@ const ponder = () => page.evaluate(() => {
 // A lesson's Say it again (pass MQ, round two's code read: since round one it reads the line again through the lesson's own reading, lit
 // sentence by sentence and from its recording when there is one, and no test pressed it): a pre-reader's first line is read to its
 // end, Say it again is pressed, and the first sentence is lit while the stand-in voice says it again (the old speak(line) lit nothing).
-{ await page.setViewportSize({ width: 390, height: 844 });
+if (inPart('page')) { await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__again = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; window.__again.push(mine.text); if (mine.onstart) mine.onstart({}); timer = setTimeout(() => { if (cur !== mine) return; cur = null; if (mine.onend) mine.onend({}); if (!cur) next(); }, 700); };
     Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { get speaking() { return !!cur; }, get pending() { return q.length > 0; }, cancel() { q.length = 0; if (timer) clearTimeout(timer); cur = null; }, getVoices() { return []; }, speak(u) { q.push(u); if (!cur) next(); } } }); });
@@ -1193,7 +1201,10 @@ const ponder = () => page.evaluate(() => {
 // voice takes 400 ms to begin each utterance, as a network voice can, and the light must wait for it (no syllable past a saying's
 // first before the voice begins it); every saying of four times low and three times fast is lit through, the calls with no voice
 // are one to a line, and at 320 pixels the strip's height and Next's place hold through the whole game.
-{ await page.setViewportSize({ width: 390, height: 844 });
+// Section 8 leaves the light theme on for the sections after it; a part that does not run it turns it on here, so the say-along is read as before.
+if (inPart('clock') && !inPart('page')) { await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(400); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
+  await settle(); await page.getByLabel('Light theme').first().click({ force: true }); await page.waitForTimeout(400); await walk('Walk through early years'); }
+if (inPart('clock')) { await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => { window.__voiceBeforeSayAlong = window.speechSynthesis; });
   const install = () => page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__sa = []; window.__eduSounds = []; window.__lits = []; const LATENCY = 400;
     // A silly way (a shape of its own, so not the young voice's plain 0.774 and 1.15) is timed as a phone says a word, about 62 ms a
@@ -1298,7 +1309,7 @@ const ponder = () => page.evaluate(() => {
 // again from Hear it again, each sentence choice tapped, and the explanation after a right answer, each sentence in its manner. With no
 // voice on the device, the setup prints the cue for the grown-up. Each check is proven on its own record doctored to the plain pitch, and
 // the turn on one doctored short.
-{ await page.setViewportSize({ width: 390, height: 844 });
+if (inPart('page')) { await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => { window.__voiceBeforeManners = window.speechSynthesis; });
   const install = () => page.evaluate(() => { const q = []; let cur = null; let timer = null; window.__mv = []; window.__mvLit = [];
     const next = () => { cur = q.shift() || null; if (!cur) return; const mine = cur; const ms = Math.round((String(mine.text).length * 30) / (mine.rate || 1)) + 60; const rec = { text: mine.text, rate: mine.rate, pitch: mine.pitch, volume: mine.volume, at: Date.now() }; window.__mv.push(rec);
@@ -1396,7 +1407,7 @@ const ponder = () => page.evaluate(() => {
 // one's screen check, pass MR: the side columns were plain 1fr, so a long title's empty left column shrank to nothing while the speaker's
 // kept its width, and 94 of the 675 titles sat more than 3 pixels left of center at 390 pixels, by up to 22 at 320). Every module
 // title is put in the real row in turn; the planted fault puts the old columns back and must be caught.
-{ const L2 = await import('../../src/logic.mjs'); const titles = [...new Set(L2.COURSES.flatMap((c) => c.modules.map((m) => L2.titleCase(m.title))))];
+if (inPart('page')) { const L2 = await import('../../src/logic.mjs'); const titles = [...new Set(L2.COURSES.flatMap((c) => c.modules.map((m) => L2.titleCase(m.title))))];
   const anyMod = L2.COURSES.flatMap((c) => c.modules).find((m) => m.generators && m.generators.length);
   // Under 360 pixels the title stands in FitText's span (pass NC, EARMARKS A72), so each trial title is written into that span, never over
   // it (writing over React's span broke the title row for the next screen), and fitted as FitText fits it, from 18 pixels down by halves to
@@ -1453,7 +1464,7 @@ const ponder = () => page.evaluate(() => {
 // line measured is the cup line), and with the motion on, after its drift, the sizes hold. Three planted faults must be caught on a
 // laptop: the row's half back to wrapping its content (a cup too small), the pair's width cap gone (cups far apart) and the one
 // cup's half squeezed (a cup too big beside it), each by its own bound.
-{ const L3 = await import('../../src/logic.mjs'); const mod = L3.COURSES.flatMap((c) => c.modules).find((m) => m.id === 'one-cat-two-cats');
+if (inPart('page')) { const L3 = await import('../../src/logic.mjs'); const mod = L3.COURSES.flatMap((c) => c.modules).find((m) => m.id === 'one-cat-two-cats');
   const at = mod.lesson.script.findIndex((ln) => /^Here is one cup/.test(ln.say));
   // Measures the cup line's pair: each cup's width against the one cup's, the two cups' centers apart in cups, and every picture's
   // name; a plant changes one style on the page, is measured and is put back.
@@ -1484,7 +1495,7 @@ const ponder = () => page.evaluate(() => {
 // A look is named with its picture for a screen reader (pass MW, round two's code read and the third read): Longer sentences draws a
 // sleeping baby and a broken crayon, and each is named with its look, as a sleeping cat is (pictureLookName in ui.jsx), where until
 // round two a screen reader heard only baby and crayon.
-{ const L4 = await import('../../src/logic.mjs'); const m4 = L4.COURSES.flatMap((c) => c.modules).find((m) => m.id === 'longer-sentences');
+if (inPart('page')) { const L4 = await import('../../src/logic.mjs'); const m4 = L4.COURSES.flatMap((c) => c.modules).find((m) => m.id === 'longer-sentences');
   const lineOf = (name) => m4.lesson.script.findIndex((l) => JSON.stringify(l.show || '').includes(name)); const names = {};
   for (const [look, want] of [['baby~asleep', 'sleeping baby'], ['crayon~broken', 'broken crayon']]) { const at = lineOf(look);
     await page.evaluate(() => window.__eduTest.openModule('longer-sentences')); await page.waitForFunction(() => window.__eduTest.screen === 'lesson'); await page.waitForTimeout(400);
@@ -1496,7 +1507,7 @@ const ponder = () => page.evaluate(() => {
 // voice, Words in a sentence's p3-words-same prints "Listen to the sentence." over two buttons that each say "Tap to hear", wear
 // data-heard-choice and name their sentence to a screen reader; with no voice (the page's SpeechSynthesisUtterance taken away for the
 // moment) its sentence and both choices print, as a grown-up reads them.
-{ const look = () => page.evaluate(() => ({ heard: document.body.innerText.includes('Listen to the sentence.'), buttons: [...document.querySelectorAll('[data-choice]')].filter((b) => b.offsetParent)
+if (inPart('page')) { const look = () => page.evaluate(() => ({ heard: document.body.innerText.includes('Listen to the sentence.'), buttons: [...document.querySelectorAll('[data-choice]')].filter((b) => b.offsetParent)
     .map((b) => ({ choice: b.getAttribute('data-choice'), text: (b.textContent || '').trim(), heard: b.hasAttribute('data-heard-choice'), label: b.getAttribute('aria-label') })) }));
   await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(200);
   await show('p3-words-same', 3, 'words-in-a-sentence'); const voiced = await look();
@@ -1513,7 +1524,7 @@ const ponder = () => page.evaluate(() => {
 //    question whose answers hold a hyphenated word, a word of nine letters or more, or eighteen letters in all, each width reached by
 //    resizing as a phone turned or a window dragged would; the layout read still, transforms and motion off, since a tile the voice reads
 //    grows a little on purpose. Its plants: a tile made 60 pixels wider than its column, and a grown-up let break in a narrow box.
-{ const WIDE = L.WONDER.filter((w) => w.stage === 'early' && w.answerMode === 'pick' && w.options.some((o) => /-/.test(o) || o.length >= 18 || o.split(/\s+/).some((x) => x.length >= 9)));
+if (inPart('page')) { const WIDE = L.WONDER.filter((w) => w.stage === 'early' && w.answerMode === 'pick' && w.options.some((o) => /-/.test(o) || o.length >= 18 || o.split(/\s+/).some((x) => x.length >= 9)));
   const WIDTHS = [320, 340, 360, 375, 390, 412];
   const tileFaults = (pg) => pg.evaluate(() => {
     const row = document.querySelector('.edu-wonder-answers'); if (!row) return ['no tiles'];
@@ -1569,7 +1580,7 @@ const ponder = () => page.evaluate(() => {
 //     on p4-feel-tells seed 20 (whose reason ended on "scared." alone), the same seed's six-line reason and r10-bias-move seed 2 (on
 //     "mentioned."), with the old wrap, pretty alone, the held words alone and a six-line reason set to pretty planted, each caught.
 //     tests/e2e/more-info-lines.mjs holds the check and runs alone too; here it runs in this test's browser, its page errors counted below.
-{ const { checkMoreInfoLines } = await import('./more-info-lines.mjs');
+if (inPart('page')) { const { checkMoreInfoLines } = await import('./more-info-lines.mjs');
   for (const r of await checkMoreInfoLines(browser, { errors })) ok(r.name, r.pass, r.info); }
 // 11. EARMARKS A77's browser check (pass NC, the screen read): on a laptop a column of picture answers is a phone's width, centered
 //    (PICTURE_COLUMN, 420 pixels), where each 69-pixel drawing had sat in a tile 737 pixels wide; read on three banks of pictures at 1280
@@ -1577,7 +1588,7 @@ const ponder = () => page.evaluate(() => {
 //    one's lead run the width is read against 420 times the page's own zoom (a wide screen's 1.08 drew 454), and on a tablet held both
 //    ways (820 by 1180 and 1024 by 768) as well as a laptop; the column's width has no theme of its own, so one theme is read. Since pass
 //    ND's round one (the screen read: a 69-pixel sun in a 737-pixel tile) a column of writing as print stands in it too.
-{ const column = () => page.evaluate(() => { const b = document.querySelector('button[data-choice]'); if (!b) return null; const grid = b.parentElement; const r = grid.getBoundingClientRect(); const card = grid.parentElement.getBoundingClientRect(); const wrap = document.querySelector('.edu-wrap'); const zoom = (wrap && parseFloat(getComputedStyle(wrap).zoom)) || 1; return { zoom, width: Math.round(r.width), centred: Math.abs((r.left + r.right) / 2 - (card.left + card.right) / 2) <= 1.5, tile: Math.round(b.getBoundingClientRect().width) }; });
+if (inPart('page')) { const column = () => page.evaluate(() => { const b = document.querySelector('button[data-choice]'); if (!b) return null; const grid = b.parentElement; const r = grid.getBoundingClientRect(); const card = grid.parentElement.getBoundingClientRect(); const wrap = document.querySelector('.edu-wrap'); const zoom = (wrap && parseFloat(getComputedStyle(wrap).zoom)) || 1; return { zoom, width: Math.round(r.width), centred: Math.abs((r.left + r.right) / 2 - (card.left + card.right) / 2) <= 1.5, tile: Math.round(b.getBoundingClientRect().width) }; });
   const read = [];
   for (const [g, w, h] of [['p3-snd-pic', 1280, 900], ['pm-same-things', 1280, 900], ['p4-vfs-pic', 1024, 768], ['p3-snd-pic', 820, 1180], ['p4-sbs-count', 1280, 900], ['p4-space-kind', 1280, 900], ['p4-space-which', 1280, 900]]) {
     await page.setViewportSize({ width: w, height: h }); await page.evaluate((gen) => window.__eduTest.showQuestion(gen, 1), g); await page.waitForFunction(() => window.__eduTest.screen === 'practice'); await page.waitForTimeout(300);
@@ -1591,7 +1602,7 @@ const ponder = () => page.evaluate(() => {
 //    together's story at rest and "Rab, / bit." in the reason (partsWhole kept a run only when it was the whole text); and the runs the
 //    stories and reasons say are read kept. A voice that takes every line and says none keeps the story's paragraphs at rest. Its plants:
 //    a kept span broken by a line break, and a run's span taken away, each caught.
-{ const keptRead = () => page.evaluate(() => { const spans = [...document.querySelectorAll('[data-whole]')].filter((s) => s.offsetParent !== null);
+if (inPart('page')) { const keptRead = () => page.evaluate(() => { const spans = [...document.querySelectorAll('[data-whole]')].filter((s) => s.offsetParent !== null);
     const out = (s) => { const p = s.closest('p') || s.parentElement; const pr = p.getBoundingClientRect(); return [...s.getClientRects()].some((r) => r.right > pr.right + 1 || r.left < pr.left - 1); };
     return { texts: spans.map((s) => s.textContent), broken: spans.filter((s) => s.getClientRects().length > 1).map((s) => s.textContent), outside: spans.filter(out).map((s) => s.textContent),
       seen: [...document.querySelectorAll('p')].filter((x) => x.offsetParent !== null).map((x) => x.textContent).join('\n') }; });
@@ -1669,7 +1680,7 @@ const ponder = () => page.evaluate(() => {
 //    two's code read, which found the title never shrank and pushed the speaker off the screen). Its plants: a cue put on a question whose
 //    last answer is hidden by less than a third, the cue's mark taken off one more than a third hidden, a title let wrap at 18 pixels, and
 //    the old fit, each caught.
-{ await page.setViewportSize({ width: 320, height: 568 });
+if (inPart('page')) { await page.setViewportSize({ width: 320, height: 568 });
   const cueNow = () => page.evaluate(() => { const last = document.querySelector('[data-choice-last]'); if (!last) return null; const r = last.getBoundingClientRect(); return { hid: Math.max(0, Math.min(r.height, r.bottom - window.innerHeight)) / r.height, cue: !!document.querySelector('[data-scroll-cue]') }; });
   const cueWrong = (c) => !c || (c.cue && c.hid < 1 / 3 - 0.02) || (!c.cue && c.hid > 1 / 3 + 0.02);
   const cueOff = []; let read = 0; let shown = 0; let plantFake = null; let plantGone = null;
@@ -1729,9 +1740,9 @@ const ponder = () => page.evaluate(() => {
     // The wrap plant needs a title that fits at 15, long enough to wrap when let wrap at 18 pixels in 120. Since pass OM (engineer E6),
     // when every one of the sixteen longest titles wraps (Sun, Moon, Clouds and Stars joined the eight longest pre-K titles and pushed out
     // the last one that fit), it is planted on the next longest pre-K title that fits at 15, drawn by the screen the same way (at most
-    // six tried), so a long new title never leaves the plant unread. A title too short to wrap at all (Shapes) would never catch it.
+    // sixty tried since pass QY, six before it, since passes QW and QX's new titles made the next six wrap too), so a long new title never leaves the plant unread. A title too short to wrap at all (Shapes) would never catch it.
     const plantShown = plantWrap === null;
-    for (const m of [...prek].filter((x) => !drawnMods.includes(x)).sort((x, y) => L.titleCase(y.title).length - L.titleCase(x.title).length).slice(0, 6)) { if (plantWrap !== null) break;
+    for (const m of [...prek].filter((x) => !drawnMods.includes(x)).sort((x, y) => L.titleCase(y.title).length - L.titleCase(x.title).length).slice(0, 60)) { if (plantWrap !== null) break;
       await show(m.generators[0], 1, m.id); await page.waitForTimeout(300); const b = await titleBox();
       if (b && !titleWrong(b) && b.fitsAt15) { await page.evaluate(() => { const sp = document.querySelector('[data-title-row] [data-fit-text]'); sp.dataset.plantWas = sp.getAttribute('style'); Object.assign(sp.style, { whiteSpace: 'normal', fontSize: '18px', width: '120px' }); });
         plantWrap = titleWrong(await titleBox()); await page.evaluate(() => { const sp = document.querySelector('[data-title-row] [data-fit-text]'); sp.setAttribute('style', sp.dataset.plantWas); delete sp.dataset.plantWas; }); } }
@@ -1753,7 +1764,7 @@ const ponder = () => page.evaluate(() => {
 //    read 45 pixels or more where a dot was 42.9 across in the dark theme on a tablet), and every read must be a number (a null passed the
 //    phone's bounds). Its plants: the coat beside its dots drawn at the old share, and since round one the tablet's dots drawn at a phone's
 //    size and the phone's coat drawn at the tablet's share, each caught.
-{ const sizes = (pg) => pg.evaluate(() => { const svgs = [...document.querySelectorAll('svg')].filter((s) => !s.closest('button') && !s.closest('[data-lesson-nav]') && s.getBoundingClientRect().height > 20 && s.getBoundingClientRect().width > 20 && s.getBoundingClientRect().height < window.innerHeight * 0.6);
+if (inPart('own')) { const sizes = (pg) => pg.evaluate(() => { const svgs = [...document.querySelectorAll('svg')].filter((s) => !s.closest('button') && !s.closest('[data-lesson-nav]') && s.getBoundingClientRect().height > 20 && s.getBoundingClientRect().width > 20 && s.getBoundingClientRect().height < window.innerHeight * 0.6);
     const pair = document.querySelector('[data-pair]'); const inPair = pair ? svgs.filter((s) => pair.contains(s) && !/dots$/.test(s.getAttribute('aria-label') || '')) : [];
     const circles = pair ? [...pair.querySelectorAll('svg[aria-label$="dots"] circle')].map((c) => c.getBoundingClientRect().width) : [];
     return { alone: pair ? null : Math.max(0, ...svgs.map((s) => s.getBoundingClientRect().height)), drawing: inPair.length ? Math.round(inPair[0].getBoundingClientRect().height) : null, dots: circles.length ? +Math.max(...circles).toFixed(1) : null }; });
@@ -1769,10 +1780,8 @@ const ponder = () => page.evaluate(() => {
     await pg.getByRole('button', { name: 'Create account', exact: true }).click(); await isScreen('educator-pick'); await pg.waitForTimeout(400);
     for (const n of ['Skip tour', 'Later', 'Got it']) await tap(n);
     await pg.getByLabel('Walk through early years').first().click({ force: true }); await isScreen('overview'); await pg.waitForTimeout(300);
-    await pg.evaluate(() => window.__eduTest.openModule('sound-by-sound')); await pg.waitForTimeout(600);
-    const next = async () => { await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(350); };
-    for (let i = 1; i < 8; i++) await next();
-    const alone = (await sizes(pg)).alone; await next(); const beside = await sizes(pg);
+    await toLessonLine(pg, 'sound-by-sound', 8); await pg.waitForTimeout(350);
+    const alone = (await sizes(pg)).alone; await toLessonLine(pg, 'sound-by-sound', 9); await pg.waitForTimeout(350); const beside = await sizes(pg);
     read.push({ theme, w, alone: Math.round(alone), drawing: beside.drawing, dots: beside.dots });
     if (w === 390) phoneDots[theme] = beside.dots;
     await pg.evaluate(() => { window.__coat = () => [...document.querySelector('[data-pair]').querySelectorAll('svg')].find((x) => !/dots$/.test(x.getAttribute('aria-label') || '')); });
@@ -1839,7 +1848,7 @@ const ponder = () => page.evaluate(() => {
 // 17. Round one's lesson read (pass NE): a hyphenated word in a lesson line stays whole on its line (Write it by its sounds broke grown-up as
 //    "grown- / up" at 375 pixels in both themes): twelve pre-K lines with grown-up, grown-ups or middle-sized, read at 320, 340, 360, 375,
 //    390 and 412 pixels wide in both themes, every hyphenated word's text on one line. Its plant: a word let break, caught.
-{ const openAs = async (theme, w, h) => {
+if (inPart('own')) { const openAs = async (theme, w, h) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion: 'reduce' });
     await ctx.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) { /* none */ } }, theme);
     const pg = await ctx.newPage(); await pg.goto(new URL('./page.html', import.meta.url).href);
@@ -1851,7 +1860,7 @@ const ponder = () => page.evaluate(() => {
     for (const n of ['Skip tour', 'Later', 'Got it']) await tap(n);
     await pg.getByLabel('Walk through early years').first().click({ force: true }); await isScreen('overview'); await pg.waitForTimeout(300);
     return { ctx, pg, isScreen }; };
-  const toLine = async (pg, mod, n) => { await pg.evaluate((m) => window.__eduTest.openModule(m), mod); await pg.waitForTimeout(600); for (let i = 1; i < n; i++) { await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(260); } };
+  const toLine = (pg, mod, n) => clock.of('walk to a line', toLessonLine(pg, mod, n));   // it looks at the line it stands on after every tap (steady.mjs, pass QW)
   // Every [data-print] in scope: its fitted words on one line, and not past its box.
   const printRead = (pg, scope) => pg.evaluate((sc) => { const out = { n: 0, faults: [] }; for (const p of document.querySelectorAll(sc + ' [data-print]')) { const t = p.querySelector('[data-fit-text]') || p; const cs = getComputedStyle(t); const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25; const lines = Math.round(t.getBoundingClientRect().height / lh); out.n += 1;
     if (lines !== 1) out.faults.push(`"${t.textContent}" on ${lines} lines`); if (t.scrollWidth > p.clientWidth + 0.5) out.faults.push(`"${t.textContent}" past its box`); } return out; }, scope);
@@ -1866,7 +1875,7 @@ const ponder = () => page.evaluate(() => {
         // its box and on no line count, since each plant above is caught by the line count.
         if (plantPast === null && r.n > 0) { const tag = await pg.addStyleTag({ content: '[data-print] [data-fit-text] { white-space: nowrap !important; font-size: 60px !important; line-height: normal !important; }' }); await pg.waitForTimeout(200);
           const pr = await printRead(pg, '#root'); plantPast = pr.faults.some((f) => f.endsWith('past its box')) && !pr.faults.some((f) => / on \d+ lines$/.test(f)); await tag.evaluate((n) => n.remove()); await pg.waitForTimeout(250); }
-        const nx = pg.locator('[data-lesson-nav] button[aria-label="Next"]'); if (i === 14 || !(await nx.count())) break; await nx.first().click({ force: true }); await pg.waitForTimeout(260); } }
+        const nx = pg.locator('[data-lesson-nav] button[aria-label="Next"]'); if (i === 14 || !(await nx.count())) break; await toLine(pg, mod, i + 1); } }
     // More Info at 320, then 390: a right answer, Check answer, the More Info link, and every print in its sheet.
     for (const width of [320, 390]) { await pg.setViewportSize({ width, height: 800 });
       for (const g of SPACE) { for (const seed of [3, 2, 1]) { await pg.evaluate(([x, s]) => window.__eduTest.showQuestion(x, s), [g, seed]); await isScreen('practice'); await pg.waitForTimeout(450);
@@ -1890,7 +1899,7 @@ const ponder = () => page.evaluate(() => {
   const letters = []; let plantLetter = null; let plantScale = null; const phoneDrawn = {};
   for (const theme of ['light', 'dark']) for (const [w, h] of [[390, 844], [820, 1180], [1280, 800]]) {
     const { ctx, pg } = await openAs(theme, w, h); await toLine(pg, 'letters-and-sounds', 4); const alone = (await letterRead(pg)).alone;
-    for (let i = 4; i < 7; i++) { await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(300); }
+    await toLine(pg, 'letters-and-sounds', 7); await pg.waitForTimeout(300);
     const r = await letterRead(pg); letters.push({ theme, w, alone, ...r }); if (w === 390) phoneDrawn[theme] = r.drawn;
     if (plantLetter === null && w === 820 && phoneDrawn[theme]) { await pg.evaluate(() => { const p = [...document.querySelector('[data-pair]').querySelectorAll('p')].find((x) => /^[A-Z]$/.test(x.textContent.trim())); window.__was = p.style.fontSize; p.style.fontSize = '44px'; }); const pr = await letterRead(pg); plantLetter = !(pr.drawn >= 1.4 * phoneDrawn[theme]); await pg.evaluate(() => { const p = [...document.querySelector('[data-pair]').querySelectorAll('p')].find((x) => /^[A-Z]$/.test(x.textContent.trim())); p.style.fontSize = window.__was; delete window.__was; }); }
     // A transform the font size cannot see (round two's code read), the letter drawn at 0.8 of its size, caught, its font size unchanged.
@@ -2045,9 +2054,16 @@ const ponder = () => page.evaluate(() => {
       if (!r.length) { rewalked.push([theme, w, mod, line]); await toLine(pg, mod, line); await pg.waitForTimeout(700); r = await printsRead(pg); } groups.push({ theme, w, mod, line, r });
       if (theme === 'light' && w === 320 && mod === 'spaces-between-words' && line === 7) { const p = await printsRead(pg, true); plantGroup = p.length === 3 && new Set(p.map((x) => x.size)).size > 1; } }
     await ctx.close(); }
+  // The walk's own plant (pass QW): a tap on Next swallowed on its way. The walk that only counts its taps, as every walk here did until then,
+  // stands a line short of Spaces between words' line 4; the walk that looks stands on it, and says it tapped again.
+  let shortWalk = null; let goodWalk = null; const lostSaid = [];
+  { const { ctx, pg } = await openAs('light', 390, 844); const swallow = () => pg.evaluate(() => document.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true }));
+    await toLine(pg, 'spaces-between-words', 1); await swallow(); for (let i = 1; i < 4; i++) { await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(260); } shortWalk = (await lessonLine(pg)).line;
+    await toLine(pg, 'spaces-between-words', 1); await swallow(); goodWalk = await toLessonLine(pg, 'spaces-between-words', 4, (l) => lostSaid.push(l)); const back = await toLessonLine(pg, 'spaces-between-words', 2); if (back !== 2) goodWalk = null; await ctx.close(); }
+  ok('a walk to a lesson line stands on the line it was sent to though a tap is lost, and says it tapped again (pass QW; a tap swallowed, planted: the walk that only counts its taps stands on line 3 of 4, caught)', goodWalk === 4 && lostSaid.length === 1 && shortWalk === 3, { goodWalk, lostSaid, shortWalk });
   const groupOff = groups.filter((g) => g.r.length < 2 || new Set(g.r.map((x) => x.size)).size !== 1 || g.r.some((x) => x.lines !== 1 || !x.inside));
   ok(`writings a lesson line shows together are drawn at one size, the size the longest needs, each on one line inside its box, at 320 by 568, 375 by 667 and 390 by 844 in both themes (EARMARKS A102, pass NF; ${PRINT_PAIRS.length} lines, ${groups.length} reads; Spaces between words' shorter prints set back to 28 pixels at 320, planted, caught)`,
-    PRINT_PAIRS.length === 104 && groups.length === 624   // 38 lines until pass QV, grade 1's sixty-six added
+    PRINT_PAIRS.length === 104 && groups.length === 624   // 38 lines until pass QV, grade 1's sixty-six added (103 until pass QW counted them again)
       && groupOff.length === 0 && rewalked.length <= 6 && plantGroup === true, { rewalked, groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
   // Section 16c (pass NF, round one's lesson read): the lone letter among pictures read in the page, each plant put back after it is read.
   const tileLetterRead = (pg, plant = '') => pg.evaluate((pl) => { const s = document.querySelector('[data-tile-letter]'); const svg = [...document.querySelectorAll('button[data-choice^="icon:"] svg')][0]; const grid = s && s.closest('button') && s.closest('button').parentElement;
@@ -2073,10 +2089,12 @@ const ponder = () => page.evaluate(() => {
     if (pl) for (const x of xs) { const box = x.parentElement; x.style.whiteSpace = 'nowrap'; let f = 22; x.style.fontSize = `${f}px`; while (f > 12 && x.scrollWidth > box.clientWidth + 0.5) { f -= 0.5; x.style.fontSize = `${f}px`; } }
     const out = xs.map((x) => { const tops = new Set([...x.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top))); return { size: parseFloat(getComputedStyle(x).fontSize), lines: tops.size, inside: x.scrollWidth <= x.parentElement.clientWidth + 0.5 }; });
     if (pl) xs.forEach((x, i) => { x.style.fontSize = was[i][0]; x.style.whiteSpace = was[i][1]; }); return out; }, plant);
+  // Until pass QW each screen stood a fixed 400 milliseconds first, most of this section's 830 seconds; drawn (steady.mjs) waits until the page
+  // stands still, and 138 of these screens read the same after it as after the 400 more.
   const choiceGroups = []; let plantChoices = null;
   for (const theme of ['light', 'dark']) { const { ctx, pg, isScreen } = await openAs(theme, 320, 568);
     for (const g of PRINT_BANKS) for (let seed = 1; seed <= 8; seed += 1) { if ((L.generateQuestion(g, seed).choices || []).filter((c) => String(c).startsWith('print:')).length < 2) continue;
-      await pg.evaluate(([gen, s]) => window.__eduTest.showQuestion(gen, s), [g, seed]); await isScreen('practice'); await pg.waitForTimeout(400); const r = await choicePrints(pg); choiceGroups.push({ theme, g, seed, r });
+      await pg.evaluate(([gen, s]) => window.__eduTest.showQuestion(gen, s), [g, seed]); await isScreen('practice'); await drawn(pg); const r = await choicePrints(pg); choiceGroups.push({ theme, g, seed, r });
       if (theme === 'light' && g === 'p4-space-which' && seed === 2) { const p = await choicePrints(pg, true); plantChoices = p.length >= 2 && new Set(p.map((x) => x.size)).size > 1; } }
     await ctx.close(); }
   const choiceOff = choiceGroups.filter((x) => x.r.length < 2 || new Set(x.r.map((y) => y.size)).size !== 1 || x.r.some((y) => y.lines !== 1 || !y.inside));
@@ -2151,9 +2169,7 @@ const ponder = () => page.evaluate(() => {
   const sizeFaults = []; let sizeReads = 0; let plantSizes = null;
   for (const theme of ['light', 'dark']) for (const [w, h] of [[375, 667], [320, 568]]) { const { ctx, pg } = await openAs(theme, w, h);
     await toLine(pg, 'any-size-any-turn', 1); const one = await rowWidths(pg);
-    await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(260);
-    await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(260);
-    await pg.locator('[data-lesson-nav] button[aria-label="Next"]').first().click({ force: true }); await pg.waitForTimeout(400);
+    await toLine(pg, 'any-size-any-turn', 4); await pg.waitForTimeout(400);
     const oval = await pg.evaluate(() => { const e = document.querySelector('.edu-row-pic ellipse'); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
     await toLine(pg, 'any-size-any-turn', 10); const ten = await rowWidths(pg); sizeReads += 1;
     for (const f of sizeOff(one, ten, oval)) sizeFaults.push(`${theme} ${w}: ${f}`);
@@ -2176,7 +2192,7 @@ const ponder = () => page.evaluate(() => {
 //     grow (Q111 (a)); with no voice on the device nothing is faint. Plants, each caught: a read sentence marked faint, a faint at 0.3, a
 //     faint that fades, a faint mark left behind, a Wonder choice that lost its green, and since pass NQ, on the reason after a wrong tap,
 //     a mark with no fade and a fade of 0.97 with no mark, each alone.
-{ const RA_MS = 700;   // how long the stand-in voice takes to say one piece
+if (inPart('own')) { const RA_MS = 700;   // how long the stand-in voice takes to say one piece
   const openRA = async (theme, w, h, voice = true) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, reducedMotion: 'reduce' });
     await ctx.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) { /* none */ } }, theme);
@@ -2420,7 +2436,7 @@ const ponder = () => page.evaluate(() => {
 // 21. Every kind held (pass OL, Mikey's answer to Q157, tried on Which holds more?): a real round on the screen, its first question
 //     missed once and then tapped right, the next three right; the round's last place must ask the missed kind again, a question the
 //     round has not asked (reaskSlot in logic, called by checkCurrent). The rules test reads the rule; this reads the screen's one call.
-{ await walk('Walk through early years');
+if (inPart('own')) { await walk('Walk through early years');
   await page.evaluate(() => window.__eduTest.openModule('holds-more')); await page.waitForTimeout(900);
   for (let i = 0; i < 40 && (await screen()) !== 'practice'; i++) { let hit = false; for (const n of ['Practice', 'Start practice', 'Next']) if (await tapIf(n)) { hit = true; break; } if (!hit) { const nx = page.getByLabel('Next', { exact: true }); if (await nx.count()) await nx.first().click({ force: true }); } await page.waitForTimeout(300); }
   const asked = [];
@@ -2437,5 +2453,6 @@ const ponder = () => page.evaluate(() => {
     asked.length === 5 && !!last && last.genId === asked[0].genId && !asked.slice(0, 4).some((x) => key(x) === key(last)), asked.map((x) => `${x.genId}: ${x.prompt}`)); }
 ok('no page errors along the way', errors.length === 0, errors);
 await browser.close();
+console.log(clock.line('the question screens'));
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;

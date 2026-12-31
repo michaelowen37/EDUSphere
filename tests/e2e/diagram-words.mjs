@@ -17,11 +17,22 @@
 // "Plymouth, 1620"), ten with a line through a word ("equilibrium" on the supply line, "sin" on the circle), the triangles'
 // "height 2" crossed by a slanted side, a number line's "-10-9-8", the dictionary sign whose white words ran off it, and the
 // periodic table's symbols, cream on pastel in the dark theme; the planted cases below prove it fails each fault.
-// Run with tsx (check.sh does), since the lesson pictures are drawn from the built app's own components.
+// Run with tsx (check.sh does), since the lesson pictures are drawn from the built app's own components: npx tsx tests/e2e/diagram-words.mjs,
+// or one theme alone, as check.sh's steps 13h and 13x do since pass QW: --theme light, or --theme dark. Each theme reads every bank, every lesson
+// picture and every different question picture, with the same floors and its own planted faults, so the two together read what the whole
+// test reads; section 4, which looks at words and not at colors, goes with the light one.
+// DIAGRAM_WORDS_ONLY=<lesson ids, a comma between> reads only those lessons and their banks, for a reader of a few; its floors and some plants then fail,
+// and only a whole run counts.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { partsOf, clockOf, drawn } from './steady.mjs';
+const THEMES = partsOf('--theme', ['light', 'dark']); const clock = clockOf();
+// The app's own React, as the page and the product run it (production; pass QW). React's development build notes where in the code each piece of
+// a drawing was made, and one drawn icon makes every icon the app has before it picks one, so a picture graph took a second to draw here and
+// this test spent over an hour drawing, not reading. The markup is the same, letter for letter (303 pictures of 101 kinds compared).
+process.env.NODE_ENV = 'production';
+const { default: React } = await import('react');
+const { renderToStaticMarkup } = await import('react-dom/server');
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const L = await import('../../src/logic.mjs');
@@ -71,14 +82,15 @@ function readPictures([sel, wider, faintest]) {
   }
   return res;
 }
-const read = (page, sel) => page.evaluate(readPictures, [sel, WIDER, FAINT]);
+const read = (page, sel) => clock.of('read', page.evaluate(readPictures, [sel, WIDER, FAINT]));
 
 const browser = await chromium.launch();
 
 // 1. Every question bank whose picture is a diagram, in the real app on a phone, in each theme.
 const NOT_DIAGRAMS = new Set(['icon', 'pic', 'art', 'shape', 'item', 'swatch', 'dots', 'pattern', 'row', 'pair', 'face', 'letters', 'trace', 'tenframe', 'solid', 'split']);   // split since pass QQ (engineer KC6): dots with no words; hundred is read, its numbers in their squares
 const banks = [];
-for (const id of Object.keys(L.GENERATORS)) { let q; try { q = L.generateQuestion(id, 1); } catch (e) { continue; } const v = q.visual; if (v && v.kind && !NOT_DIAGRAMS.has(v.kind)) banks.push(id); }
+const ONLY = String(process.env.DIAGRAM_WORDS_ONLY || '').split(',').filter(Boolean); const ONLY_BANKS = new Set(ONLY.flatMap((id) => L.getModule(id).generators)); const skips = (bank) => ONLY.length > 0 && !ONLY_BANKS.has(bank);   // a short read, by lesson (see the top)
+for (const id of Object.keys(L.GENERATORS)) { if (skips(id)) continue; let q; try { q = L.generateQuestion(id, 1); } catch (e) { continue; } const v = q.visual; if (v && v.kind && !NOT_DIAGRAMS.has(v.kind)) banks.push(id); }
 const openApp = async (theme) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   await context.addInitScript((t) => { try { localStorage.setItem('edusphere_v1_theme', t); } catch (e) {} }, theme);
@@ -95,16 +107,16 @@ const openApp = async (theme) => {
   await page.waitForFunction(() => window.__eduTest.screen === 'overview', null, { timeout: 15000 }).catch(() => {});
   return { context, page };
 };
-for (const theme of ['light', 'dark']) {
+for (const theme of THEMES) {
   const { context, page } = await openApp(theme);
   const bad = []; let shown = 0;
   for (const id of banks) {
-    const opened = await page.evaluate((g) => window.__eduTest.showQuestion(g, 1), id); if (opened === false) continue;
-    await page.waitForTimeout(250); shown += 1;
+    const opened = await clock.of('show', page.evaluate((g) => window.__eduTest.showQuestion(g, 1), id)); if (opened === false) continue;
+    await clock.of('wait', drawn(page)); shown += 1;
     for (const p of await read(page, 'svg[role="img"]')) bad.push(`${id}: ${p}`);
   }
   ok(`every word in a question's diagram, in the ${theme} theme, is inside its picture, clear of the other words and of the lines, and plain to see (${shown} banks read)`, shown >= 100 && bad.length === 0, bad.slice(0, 8));
-  if (theme === 'light') {
+  if (theme === THEMES[0]) {   // once a run, so once in each part
     // The planted faults: a word moved past the picture's edge, and one laid over another, each in a picture on the screen.
     await page.evaluate(() => window.__eduTest.showQuestion('m5-read-point', 1)); await page.waitForTimeout(300);
     await page.evaluate(() => { const svg = document.querySelector('svg[role="img"]'); const t = svg.querySelector('text'); t.setAttribute('y', '108'); });
@@ -122,7 +134,7 @@ for (const theme of ['light', 'dark']) {
 // banks, for section 3), and each is drawn once per different set of settings.
 const outDir = new URL('./out/', import.meta.url);
 mkdirSync(outDir, { recursive: true });
-const copy = new URL('./diagram-pictures.jsx', outDir);
+const copy = new URL(`./diagram-pictures-${THEMES.join('-')}.jsx`, outDir);   // a copy for each part, since the two run side by side in lanes
 writeFileSync(copy, readFileSync(new URL('../../dist/edusphere-prototype.jsx', import.meta.url), 'utf8') + '\nexport { DIAGRAMS, PictureInner, COURSES, STORIES, C, THEMES, generateQuestion, GENERATORS };\n');
 const U = await import(copy.href);
 // A picture section 1 would count as a diagram, or a pair with such a half; a diagram is drawn by its own component, any other
@@ -135,18 +147,27 @@ const found = []; const seen = new Set();
 const walk = (o, where, depth = 0) => { if (!o || typeof o !== 'object' || depth > 12) return; if (Array.isArray(o)) { o.forEach((x) => walk(x, where, depth + 1)); return; }
   if (readable(o)) { const key = JSON.stringify(o); if (!seen.has(key)) { seen.add(key); found.push({ where, props: o }); } }
   for (const v of Object.values(o)) if (v && typeof v === 'object') walk(v, where, depth + 1); };
-for (const c of U.COURSES) for (const m of c.modules || []) walk(m.lesson, m.id);
-walk(U.STORIES, 'stories');
+for (const c of U.COURSES) for (const m of c.modules || []) if (!ONLY.length || ONLY.includes(m.id)) walk(m.lesson, m.id);
+if (!ONLY.length) walk(U.STORIES, 'stories');
 const lessonPage = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-for (const theme of ['light', 'dark']) {
+const drawing = (f) => { const t = performance.now(); try { return f(); } finally { drawnFor += performance.now() - t; } }; let drawnFor = 0;   // the seconds spent drawing here, for the run's NOTE
+// Drawn one by one, every picture gives its clips and shades the same names, and a page of them would cut each by the first one's clip: a pair's
+// second picture then hid its white words' green sign or red band (pass QW, SCX2). So each cell's names are its own, as they are in the app.
+const ownIds = (html, k) => html.replace(/\bid="([^"]+)"/g, (_, x) => `id="${x}-${k}"`).replace(/url\(#([^)]+)\)/g, (_, x) => `url(#${x}-${k})`).replace(/href="#([^"]+)"/g, (_, x) => `href="#${x}-${k}"`);
+const PAGE = 40;   // pictures to a page
+const showCells = async (theme, list, from) => { const cells = drawing(() => list.map((f, k) => `<div class="cell" data-pic="${f.where} (${f.props.kind} ${from + k})">${ownIds(renderToStaticMarkup(drawOne(f.props)), `l${from + k}`)}</div>`).join(''));
+  await lessonPage.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>body { margin: 0; padding: 12px 16px; background: ${U.THEMES[theme].paperBoard}; } .cell { width: 358px; margin: 0 0 12px; }</style></head><body>${cells}</body></html>`); };
+for (const theme of THEMES) {
   Object.assign(U.C, U.THEMES[theme]);   // the live palette, the way the theme switch sets it
-  const cells = found.map((f, i) => `<div class="cell" data-pic="${f.where} (${f.props.kind} ${i})">${renderToStaticMarkup(drawOne(f.props))}</div>`).join('');
-  await lessonPage.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>body { margin: 0; padding: 12px 16px; background: ${U.THEMES[theme].paperBoard}; } .cell { width: 358px; margin: 0 0 12px; }</style></head><body>${cells}</body></html>`);
-  const lessonBad = await read(lessonPage, '.cell svg');
+  // Forty to a page since pass QW, as section 3 reads its pictures: all 5,454 stood on one page until then, and each read got slower as the page grew,
+  // so this section took longer than every question bank together. Each picture is read as before, alone in its cell.
+  const lessonBad = [];
+  for (let i = 0; i < found.length; i += PAGE) { await showCells(theme, found.slice(i, i + PAGE), i); lessonBad.push(...await read(lessonPage, '.cell svg')); }
   ok(`every word in a lesson's diagram, in the ${theme} theme, is inside its picture, clear of the other words and of the lines, and plain to see (${found.length} pictures of ${new Set(found.map((f) => f.props.kind)).size} kinds read)`, found.length >= 500 && lessonBad.length === 0, lessonBad.slice(0, 8));
 }
+await showCells(THEMES[THEMES.length - 1], found.filter((f) => ['cell', 'sign'].includes(f.props.kind)), 0);   // the pictures the plants change, in the last theme read
 Object.assign(U.C, U.THEMES.light);
-// The planted faults, on the dark theme's page: a cell's name moved onto the cell's wall, and a sign whose white words outgrow it.
+// The planted faults, in the last theme read (the dark one in a whole run): a cell's name moved onto the cell's wall, and a sign whose white words outgrow it.
 const plant = async (kind, needs, change) => { await lessonPage.evaluate(([k, nd, ch]) => { const cell = [...document.querySelectorAll('.cell')].find((c) => c.dataset.pic.includes(`(${k} `) && c.querySelector(nd)); cell.dataset.planted = '1'; new Function('svg', ch)(cell.querySelector('svg')); }, [kind, needs, change]); const r = await read(lessonPage, '[data-planted] svg'); await lessonPage.evaluate(() => { for (const c of document.querySelectorAll('[data-planted]')) delete c.dataset.planted; }); return r; };
 const onLine = await plant('cell', 'svg text', "const t = [...svg.querySelectorAll('text')].find((x) => x.textContent === 'wall'); t.setAttribute('x', '43'); t.setAttribute('text-anchor', 'middle');");
 const offSign = await plant('sign', 'svg rect', "const r = svg.querySelector('rect'); r.setAttribute('x', '70'); r.setAttribute('width', '20');");
@@ -168,7 +189,7 @@ ok('the read fails a word moved onto a line, white words run off their sign, and
 // the picture with their "?"), g10-supplementary (11 angles of about 150 degrees or more, the "?" crossed by the second line)
 // and s11-angle-out (18 rays under about 38 degrees, their "in" and "out" crossed by the rays).
 const dealt = new Map(); const dealtSeen = new Set();   // each bank's different pictures, in the order its seeds deal them
-for (const id of Object.keys(U.GENERATORS)) for (let seed = 1; seed <= 300; seed++) {
+for (const id of Object.keys(U.GENERATORS)) if (!skips(id)) for (let seed = 1; seed <= 300; seed++) {
   let q; try { q = U.generateQuestion(id, seed); } catch (e) { continue; }
   for (const [v, whose] of [[q.visual, ''], [q.explainVisual, ', its explanation']]) {
     if (!readable(v)) continue;
@@ -177,13 +198,13 @@ for (const id of Object.keys(U.GENERATORS)) for (let seed = 1; seed <= 300; seed
     dealt.get(id).push({ where: `${id} seed ${seed}${whose}`, props: v });
   }
 }
-const qPictures = [...dealt.values()].flat(); const PAGE = 40;
-for (const theme of ['light', 'dark']) {
+const qPictures = [...dealt.values()].flat();
+for (const theme of THEMES) {
   Object.assign(U.C, U.THEMES[theme]); const T = U.THEMES[theme];
   // The dark theme's paper under a picture, as Picture lays it (paperBoard, rounded, 4 by 10 pixels in, the light palette's
   // ink); the light theme draws a picture straight on the card.
   const paper = theme === 'dark' ? `background: ${T.paperBoard}; border-radius: 12px; padding: 4px 10px; color: ${U.THEMES.light.ink};` : '';
-  const draw = (list) => list.map((f) => `<div class="cell" data-pic="${f.where} (${f.props.kind})"><div style="${paper}">${renderToStaticMarkup(drawOne(f.props))}</div></div>`).join('');
+  const draw = (list) => drawing(() => list.map((f, i) => `<div class="cell" data-pic="${f.where} (${f.props.kind})"><div style="${paper}">${ownIds(renderToStaticMarkup(drawOne(f.props)), `q${i}`)}</div></div>`).join(''));
   const bad = []; let wide = 0; const wordySmall = []; let cells = draw(qPictures.slice(0, PAGE));
   for (let i = 0; i < qPictures.length; i += PAGE) {
     await lessonPage.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>body { margin: 0; padding: 12px 16px; background: ${T.surface}; } .cell { width: 358px; margin: 0 0 12px; }</style></head><body>${cells}</body></html>`);
@@ -210,6 +231,7 @@ Object.assign(U.C, U.THEMES.light);
 // question's own words do (so a triangle whose base equals its height, both given, passes). The banks whose picture is a scale or the
 // data the child reads the answer from are named below with the reason, each for the case it covers only; a light ray planted with
 // its answer shown must fail.
+if (THEMES.includes('light')) {
 const READ_FROM_PICTURE = {
   'g6-opposite': ['a number line whose numbers the child reads'],
   'g6-temperature': ['a thermometer whose scale the child reads'],
@@ -222,12 +244,14 @@ const READ_FROM_PICTURE = {
 const answerNumber = (a) => { const m = /^\s*(-?\d+(?:\.\d+)?)\s*(?:degrees|°|%|percent)?\s*$/.exec(String(a)); return m ? m[1] : null; };
 // A number counts where it stands whole: not inside a longer number, a decimal or a negative one, though a sentence's full stop may follow.
 const timesIn = (text, n) => (text.match(new RegExp(`(^|[^\\d.\\-])${n.replace(/[.-]/g, '\\$&')}(?!\\d|\\.\\d)`, 'g')) || []).length;
-const pictureWords = (v) => [...renderToStaticMarkup(drawOne(v)).matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')).join(' | ');
+const wordsKept = new Map();   // the same picture stands on many questions, so its words are worked out once (pass QW)
+const pictureWords = (v) => { const key = JSON.stringify(v); if (!wordsKept.has(key)) wordsKept.set(key, drawing(() => wordsDrawn(v))); return wordsKept.get(key); };
+const wordsDrawn = (v) => [...renderToStaticMarkup(drawOne(v)).matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, '')).join(' | ');
 const showsAnswer = (q, v) => { const n = answerNumber(q.answer); if (n === null || !v || Array.isArray(v) || typeof v.kind !== 'string') return null;
   const words = pictureWords(v); if (!words) return null;
   return timesIn(words, n) > timesIn(`${q.story || ''} ${q.prompt || ''}`, n) ? `"${q.prompt}" (answer ${q.answer}): its picture says ${words.slice(0, 90)}` : null; };
 const shown = {}; let readQs = 0;
-for (const id of Object.keys(U.GENERATORS)) for (let seed = 1; seed <= 300; seed++) {
+for (const id of Object.keys(U.GENERATORS)) if (!skips(id)) for (let seed = 1; seed <= 300; seed++) {
   let q; try { q = U.generateQuestion(id, seed); } catch (e) { continue; }
   if (!answerNumber(q.answer) || !q.visual || Array.isArray(q.visual)) continue;
   let why; try { why = showsAnswer(q, q.visual); } catch (e) { continue; } readQs += 1;
@@ -238,7 +262,9 @@ const plantQ = U.generateQuestion('s11-angle-out', 1);
 const planted = showsAnswer(plantQ, { ...plantQ.visual, out: true });
 ok(`no question's picture shows its own answer, over 300 seeds of every bank (${readQs} questions with a number for an answer read, ${Object.keys(READ_FROM_PICTURE).length} banks named as read from their picture), and a light ray planted with its angle out shown fails`,
   readQs >= 20000 && Object.keys(shown).length === 0 && !!planted && plantQ.visual.out === false, { shown, planted });
+}
 
 await browser.close();
+console.log(`${clock.line("the drawn pictures' words")}, of it ${Math.round(drawnFor / 1000)} drawing the pictures here`);
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exitCode = failed ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (CLAUDE.md, 2026-09-23)

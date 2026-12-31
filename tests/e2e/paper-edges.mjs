@@ -40,7 +40,7 @@
 // 0.689), the light palette's gold sun and rays, the balance (0.836 to 0.869, its stand), the two-way arrows (0.855 to 0.861), 85 of the
 // 197 angles (0.811 to 0.948, the gold arc) and the beaker (0.906 to 0.949, the liquid's top); pass NF edged each in src/ui.jsx with the
 // house's patterns on the dark theme's paper (paperGold, PAPER_GRAY, and a frame, a rule or a deeper shade of a part's own color) and
-// marked the two grids' faint lines as guides, so none waits. Its plant: the day-and-night picture's deeper gold turned back to the
+// marked the two grids' faint lines as guides, so none waits. Its plant: the ray of light's deeper gold turned back to the
 // light palette's gold in the page, as it drew before pass NF, caught; the guides' plants: the first bar graph read with its guides
 // shown falls short (so the guides are what the rule leaves out), a bar marked a guide is caught by the guide's look, and a guide line
 // 1.2 units wide is caught too. Second, More Info's paper boxes: every drawing a choice draws in a box (228 drawings in 176 sheets), shot
@@ -60,6 +60,7 @@
 // own edges (EARMARKS A107).
 import { createRequire } from 'node:module'; import { execSync } from 'node:child_process'; import { readFileSync } from 'node:fs';
 const G = execSync('npm root -g').toString().trim(); const { chromium } = createRequire(import.meta.url)(`${G}/playwright`);
+import { onceMore } from './steady.mjs';
 const L = await import('../../src/logic.mjs');
 let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passed++; console.log('PASS - ' + name); } else { failed++; console.log('FAIL - ' + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); } };
 // Every kind the paper draws as a drawing: the kinds an answer tile draws too (tile-edges' KINDS, its print aside), and the paper's own
@@ -112,11 +113,13 @@ const KINDS = ['finder', 'lined', 'jot',   // since pass QU (engineer C): kinder
   'yarn',   // since pass QV (engineer S2): old tales, stages, two tellers and a poem's lines, each in its own frame
   'folio',   // since pass QV (engineer S4): signs, pages, books and rings, each in its own frame
   'memo',   // since pass QV (engineer W4): comment cards, letters, places to look and book covers, each in its own frame
+  'twin',   // since pass QX (engineer YF): a word's two meanings, a thing undone, plates, signs, matched rows and heights, each in its own frame
   'saga',   // since pass QV (engineer S1): Stories and Books' rows of balls, book covers and small scenes, each in its own frame
   'tale',   // since pass QU (engineer A): Stories and True Books' animals, places and tales, each in its own frame
   'verse',   // since pass QU (engineer D): a poem's strong beats in dots, a drum, or a scene words can paint
   'geo',   // since pass QV (engineer E3): grade 1's shapes, line drawings, endings, cuts and shares
   'blox',   // since pass QV (engineer E9): grade 1's solids, joined shapes and piles of cubes
+  'room',   // since pass QX (engineer YH): kindergarten's room, its shapes and where they are
   'draft',   // since pass QU (engineer E): Plan My Story's and Say a Little More's drawings, each in its own frame
   'mind',   // since pass QT (engineer PS): My brain and my senses to Fair shares' senses, dark shapes, faces, plans, friends, reasons and shares
   'studio',   // since pass QT (engineer SA): kindergarten Speech's and Art's children, steps, lines, pictures, beats and instruments
@@ -132,7 +135,7 @@ const DIAGRAM_KINDS = ['numberline', 'openline', 'sets', 'pans', 'picto', 'dayni
   'bunch',   // since pass QV (engineer E5): Count the groups' pairs, hands, starfish, boxes and bundles
   'hundred'];   // since pass QQ (engineer KC6): Count to one hundred's rows of a hundred chart
 // Left out, each by name (above): writing and the holders.
-const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row'];
+const WRITING = ['letters', 'print']; const HOLDERS = ['pair', 'row', 'leaflet'];   // leaflet since pass QX: a little book's page, whose drawing is read and whose words are not
 // Since pass OE, the quick look's cover (kind glance), left out by name: tests/e2e/quick-look.mjs reads its size, its words and its eye.
 const COVERS = ['glance'];
 const READ = [...KINDS, ...DIAGRAM_KINDS];
@@ -206,11 +209,15 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // (734), since the round's changed questions in the four science lessons open one box fewer, with every kind still read; the rest as they were.
 // Since pass QV (the screen read, its run on the merged grade 1): 27 kinds of diagram, from 31. Grade 1's old sets, pans, tally marks, bar graph and joined
 // shapes left the app, and things measured are read as drawings; the charts, solids and shapes that took their place are drawings too.
+// EDGES_COURSES=<course ids, comma-separated> reads only those courses' lessons and questions, for a focused look (pass QW's screen read); it pins no floor,
+// so a whole run alone counts as the check.
+const ONLY = (process.env.EDGES_COURSES || '').split(',').map((x) => x.trim()).filter(Boolean); const COURSES_READ = ONLY.length ? L.COURSES.filter((c) => ONLY.includes(c.id)) : L.COURSES;
 const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 27, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
+const LEAST = ONLY.length ? Object.fromEntries(Object.keys(FLOORS).map((k) => [k, 0])) : FLOORS;   // the floors a run holds: none for a focused look
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.
 const LAYOUT = ['size', 'step', 'frame', 'snap', 'gap', 'grow', 'tight', 'align', 'caption', 'another'];
-const leavesOf = (v) => (!v || typeof v !== 'object' || Array.isArray(v) ? [] : v.kind === 'pair' ? [...leavesOf(v.a), ...leavesOf(v.b)] : v.kind === 'row' ? (v.items || []).slice(0, 3).flatMap(leavesOf) : [v.kind ? v : { kind: 'item', ...v }]);
+const leavesOf = (v) => (!v || typeof v !== 'object' || Array.isArray(v) ? [] : v.kind === 'pair' ? [...leavesOf(v.a), ...leavesOf(v.b)] : v.kind === 'leaflet' ? leavesOf(v.art) : v.kind === 'row' ? (v.items || []).slice(0, 3).flatMap(leavesOf) : [v.kind ? v : { kind: 'item', ...v }]);
 const keyOf = (v) => JSON.stringify(Object.fromEntries(Object.keys(v).filter((k) => !LAYOUT.includes(k)).sort().map((k) => [k, v[k]])), (k, x) => (typeof x === 'string' ? x.replace(/#\d+$/, '') : x));
 const nameOf = (v) => { const n = v.name !== undefined ? String(v.name).replace(/#\d+$/, '') : null;
   if (['icon', 'pic', 'art', 'solid'].includes(v.kind)) return `${v.kind}:${n}`;
@@ -223,13 +230,13 @@ const nameOf = (v) => { const n = v.name !== undefined ? String(v.name).replace(
 // Where each drawing first shows on the paper: a lesson's line, or a bank's question at a seed (its own picture, or its explanation's).
 const planned = new Map(); const lines = new Map(); const asks = new Map(); const unplaced = new Map(); const unread = [];
 const note = (v, where, into = unplaced) => { for (const x of leavesOf(v)) if (!placed(x.kind) && !into.has(x.kind)) into.set(x.kind, where); };
-for (const c of L.COURSES) if (c.readAloud) for (const m of c.modules) L.readAloudScript(m).forEach((st, i) => {
+for (const c of COURSES_READ) if (c.readAloud) for (const m of c.modules) L.readAloudScript(m).forEach((st, i) => {
   note(st.show, `${m.id} line ${i + 1}`);
   const fresh = leavesOf(st.show).filter((v) => READ.includes(v.kind) && !planned.has(keyOf(v))); if (!fresh.length) return;
   for (const v of fresh) planned.set(keyOf(v), `${m.id} line ${i + 1}`);
   if (!lines.has(m.id)) lines.set(m.id, []); lines.get(m.id).push({ line: i, show: st.show });
 });
-for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
+for (const c of COURSES_READ) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
   let q; try { q = L.generateQuestion(g, s); } catch (e) { continue; } if (!q) continue;
   // An explanation's dots and bars are drawn on the answer's own green or clay box, not on the paper (the practice screen).
   for (const [part, v] of [['visual', q.visual], ['explain', q.explainVisual && !Array.isArray(q.explainVisual) && q.explainVisual.kind !== 'dots' ? q.explainVisual : null]]) {
@@ -245,10 +252,10 @@ for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Se
 // question at seeds 1 to 80 whose sheet draws it in a box, a wrong choice with a reason of its own or the answer under why it fits
 // (choiceInsight, as the sheet reads it after the right answer is checked). A choice of a kind no list names fails here until it is placed.
 const BOX_KINDS = ['bundle', 'compare', 'openline', 'chart',   // grade 1's numbers, sums, lines and graphs (pass QV, the screen read)
-  'finder', 'lined', 'cents', 'memo', 'serve', 'hearth', 'page', 'jot', 'howto', 'atlas', 'money', 'stall', 'mind', 'yarn', 'saga', 'folio', 'tale', 'verse', 'geo', 'blox', 'draft', 'studio', 'world', 'bio', 'guard', 'clean', 'well', 'coder', 'desk', 'farm', 'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'tool', 'seen', 'tryit', 'life', 'needs', 'nature', 'earth', 'care', 'civic', 'music', 'dance', 'active', 'doit', 'fuel', 'craft', 'fix', 'folk', 'shop', 'stage', 'place', 'making', 'made', 'friendart', 'learntool', 'handy', 'safely', 'teens', 'lay', 'measure', 'sorted', 'skylab', 'tray', 'tenframe'];   // tray and tenframe since pass QQ (the code read's P7: things in an egg tray, and dots on a ten frame, offered by Zero to five and Six to ten); teens since pass QQ (engineer KC4: a group past ten offered);   // making since pass PP (engineer PA1: an art material, what it made, or a thing glued or laid down offered);   // made since pass PP (engineer PA2: a line, a part, an artwork or a way to make it offered); dance since pass PP (engineer PB2: a music, a person moving or a thing that moves like it offered); stage since pass PP (engineer PB3: a thing in a game, a worker, a part of a story, a part acted out or a page offered); doit since pass PP (engineer PC2: a move, what happened or a row of moves offered); fuel since pass PP (engineer PC3: a food, a body, a heart or a lunch offered); handy since pass PP (engineer PC4: a hand and what it does, a step that keeps us clean or a moment of the day offered);   // folk since pass OO (engineer EC1: a person, a picture of two people or a family's thing offered); civic since pass OO (engineer EC4: a flag, Kerensa, a thing to vote on or three friends' votes offered); earth since pass OO (engineer EB1: a tub, a tipped pail or a use offered);  care since pass OO (engineer EB2: a place outdoors, a thing, a bin or a thing used again offered); craft since pass OO (engineer EB3: a thing to build with, a tool or a thing built offered); fix since pass OO (engineer EB4: a problem, a thing to try, a bridge, a change or a step offered); seen since pass OO (engineer EA2: a thing seen closely);  tryit since pass OO (engineer EA3: a try, a thing in the tub or one alone offered); life since pass OO (engineer EA4: a living thing at a step of its life offered as a tile); needs since pass OO (engineer EA5: pets, plants, needs, shelters and rows of needs); move since pass ON (engineer E1: a thing pushed, pulled, rolling or still offered); weather since pass ON (engineer E2: a day's weather, a season or a thing offered); sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
+  'finder', 'lined', 'cents', 'memo', 'serve', 'hearth', 'page', 'jot', 'howto', 'atlas', 'money', 'stall', 'mind', 'yarn', 'saga', 'twin', 'folio', 'tale', 'verse', 'geo', 'blox', 'room', 'draft', 'studio', 'world', 'bio', 'guard', 'clean', 'well', 'coder', 'desk', 'farm', 'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'parts', 'fingers', 'things', 'sticks', 'where', 'row', 'fill', 'hold', 'weigh', 'scale', 'day', 'graph', 'sum', 'real', 'shade', 'sky', 'move', 'weather', 'tool', 'seen', 'tryit', 'life', 'needs', 'nature', 'earth', 'care', 'civic', 'music', 'dance', 'active', 'doit', 'fuel', 'craft', 'fix', 'folk', 'shop', 'stage', 'place', 'making', 'made', 'friendart', 'learntool', 'handy', 'safely', 'teens', 'lay', 'measure', 'sorted', 'skylab', 'tray', 'tenframe'];   // tray and tenframe since pass QQ (the code read's P7: things in an egg tray, and dots on a ten frame, offered by Zero to five and Six to ten); teens since pass QQ (engineer KC4: a group past ten offered);   // making since pass PP (engineer PA1: an art material, what it made, or a thing glued or laid down offered);   // made since pass PP (engineer PA2: a line, a part, an artwork or a way to make it offered); dance since pass PP (engineer PB2: a music, a person moving or a thing that moves like it offered); stage since pass PP (engineer PB3: a thing in a game, a worker, a part of a story, a part acted out or a page offered); doit since pass PP (engineer PC2: a move, what happened or a row of moves offered); fuel since pass PP (engineer PC3: a food, a body, a heart or a lunch offered); handy since pass PP (engineer PC4: a hand and what it does, a step that keeps us clean or a moment of the day offered);   // folk since pass OO (engineer EC1: a person, a picture of two people or a family's thing offered); civic since pass OO (engineer EC4: a flag, Kerensa, a thing to vote on or three friends' votes offered); earth since pass OO (engineer EB1: a tub, a tipped pail or a use offered);  care since pass OO (engineer EB2: a place outdoors, a thing, a bin or a thing used again offered); craft since pass OO (engineer EB3: a thing to build with, a tool or a thing built offered); fix since pass OO (engineer EB4: a problem, a thing to try, a bridge, a change or a step offered); seen since pass OO (engineer EA2: a thing seen closely);  tryit since pass OO (engineer EA3: a try, a thing in the tub or one alone offered); life since pass OO (engineer EA4: a living thing at a step of its life offered as a tile); needs since pass OO (engineer EA5: pets, plants, needs, shelters and rows of needs); move since pass ON (engineer E1: a thing pushed, pulled, rolling or still offered); weather since pass ON (engineer E2: a day's weather, a season or a thing offered); sky since pass OM (engineer E6: the sun, the moon, a cloud, the stars or a sky offered); shade since pass OM (engineer E5: a toy, a shadow or a scene of light offered); real since pass OM (engineer E4: a real thing shaped like a solid offered); sum since pass OM (engineer E3: a story picture offered); graph since pass OM (engineer E2: a picture graph offered); day since pass OM (a thing in a day, or the sky); sticks since pass OF, where since pass OH, row since pass OI (a row of pieces offered), fill and hold since pass OJ (a container offered), weigh and scale since pass OK (a thing or a balance offered)
 const BOX_WRITING = ['print'];
 const boxPlanned = new Map(); const boxAsks = new Map(); const boxUnplaced = new Set();
-for (const c of L.COURSES) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
+for (const c of COURSES_READ) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
   let q; try { q = L.generateQuestion(g, s); } catch (e) { continue; } if (!q || q.type !== 'choice' || !Array.isArray(q.choices)) continue;
   const ins = L.choiceInsight(q, [], {}); if (!ins.any) continue;
   for (const t of [...ins.wrong.map((w) => w.choice), ...(ins.right ? [String(q.answer)] : [])]) {
@@ -313,7 +320,7 @@ const shoot = async (page, i, plant = null, alone = false, guides = false) => {
     if (pl) { window.__edgePlant = [...f.querySelectorAll('*')].map((x) => [x, x.getAttribute('fill'), x.getAttribute('stroke'), x.getAttribute('stroke-width')]); for (const x of f.querySelectorAll('*')) { if (pl.swap) { for (const at of ['fill', 'stroke']) if ((x.getAttribute(at) || '').toUpperCase() === pl.swap[0]) x.setAttribute(at, pl.swap[1]); continue; } if (pl.all && x.getAttribute('fill') && x.getAttribute('fill') !== 'none') x.setAttribute('fill', pl.all); const st = pl.all || pl.strokes; if (x.getAttribute('stroke') && x.getAttribute('stroke') !== 'none') { x.setAttribute('stroke', st); if (pl.width) x.setAttribute('stroke-width', String(pl.width)); } } }
     return f; }, [i, plant, alone, guides]);
   const el = handle.asElement(); if (!el) return null;
-  const png = await el.screenshot({ omitBackground: true, animations: 'disabled' });
+  const png = await onceMore('a drawing\'s own picture', () => el.screenshot({ omitBackground: true, animations: 'disabled' }));   // the test died here on a full machine, December 29, 2026
   await page.evaluate(() => { for (const [e, s] of (window.__edgeWas || []).reverse()) { if (s === null) e.removeAttribute('style'); else e.setAttribute('style', s); } delete window.__edgeWas;
     for (const [x, f, s, w] of window.__edgePlant || []) { if (f === null) x.removeAttribute('fill'); else x.setAttribute('fill', f); if (s === null) x.removeAttribute('stroke'); else x.setAttribute('stroke', s); if (w === null) x.removeAttribute('stroke-width'); else x.setAttribute('stroke-width', w); } delete window.__edgePlant; });
   return png.toString('base64');
@@ -392,7 +399,7 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, de
 await ctx.addInitScript(() => { try { localStorage.setItem('edusphere_v1_theme', 'dark'); } catch (e) { /* none */ } });
 const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
 await page.goto(new URL('./page.html', import.meta.url).href);
-const screenIs = (n) => page.waitForFunction((x) => window.__eduTest && window.__eduTest.screen === x, n, { timeout: 15000 });
+const screenIs = (n) => onceMore(`the ${n} screen`, () => page.waitForFunction((x) => window.__eduTest && window.__eduTest.screen === x, n, { timeout: 15000 }));
 const tap = async (name) => { const b = page.getByRole('button', { name, exact: true }); if (await b.count()) { await b.first().click({ force: true }); await page.waitForTimeout(250); } };
 await screenIs('welcome'); await page.getByRole('button', { name: 'Create account', exact: true }).first().click(); await screenIs('educator-setup');
 await page.fill('input[placeholder="PIN"]', '2468'); await page.fill('input[placeholder="PIN again"]', '2468'); await page.fill('input[placeholder="This device\'s name"]', 'Paper'); await page.selectOption('select[aria-label="Your state"]', 'TX');
@@ -438,9 +445,10 @@ const readPaper = async (scope, visual, where) => {
       if (diagram || v.kind === 'chart') for (const g of await guidesIn(page, d.i)) { guidesRead += 1; if (!GUIDED.includes(v.kind) || !guideLook(g)) badGuides.push(`${where}: ${nameOf(v)}: a ${g.tag} ${g.width || ''} marked a guide`); }
       // The paper's palette (pass NF): a clock, a ten-frame or a fraction bar wears no color of the dark theme's own.
       if (PALETTE_KINDS.includes(v.kind)) { paletteRead += 1; const own = (await colorsIn(page, d.i)).filter((c) => DARK_OWN.includes(c)); if (own.length) darkOwn.push(`${where}: ${nameOf(v)} wears ${own.join(', ')}`); }
-      // The diagrams' plant (pass NF), once, on the day-and-night picture, which reads: its deeper gold (the sun's edge and its rays) turned
-      // back to the light palette's gold, as it was before pass NF, caught.
-      if (plantSun === null && v.kind === 'daynight' && r && r.shares[0] >= BAR && DEEP_GOLD && LIGHT_GOLD) { const p = await shoot(page, d.i, { swap: [DEEP_GOLD, LIGHT_GOLD] }); const rp = p ? await readEdge(page, p, [paper]) : null; plantSun = rp ? rp.shares[0] : -1; }
+      // The diagrams' plant (pass NF), once, on the ray of light and its mirror, which reads: its deeper gold (the ray in and the ray out)
+      // turned back to the light palette's gold, as it was before pass NF, caught. It was made on the day-and-night picture until pass QY:
+      // pass QW's new lessons on the sky drew scenes of their own, so no lesson shows that picture, and the plant had nothing to try.
+      if (plantSun === null && v.kind === 'lightray' && r && r.shares[0] >= BAR && DEEP_GOLD && LIGHT_GOLD) { const p = await shoot(page, d.i, { swap: [DEEP_GOLD, LIGHT_GOLD] }); const rp = p ? await readEdge(page, p, [paper]) : null; plantSun = rp ? rp.shares[0] : -1; }
       // The guides' plants (pass NF), once, on the first bar graph, which reads: read with its guides shown, it falls short, so the guides
       // are what the rule leaves out; a bar marked a guide, caught by the guide's look; and a guide line 1.2 units wide, caught (each put
       // back after its reading).
@@ -475,7 +483,7 @@ const readPaper = async (scope, visual, where) => {
 };
 for (const [mid, list] of lines) {
   await page.evaluate((id) => window.__eduTest.openModule(id), mid);
-  try { await page.waitForFunction((id) => window.__eduTest.screen === 'lesson' && window.__eduTest.moduleId === id, mid, { timeout: 15000 }); } catch (e) { for (const x of list) missing.push(`${mid} line ${x.line + 1}: the lesson did not open`); continue; }
+  try { await onceMore('a line or a question to show', () => page.waitForFunction((id) => window.__eduTest.screen === 'lesson' && window.__eduTest.moduleId === id, mid, { timeout: 15000 })); } catch (e) { for (const x of list) missing.push(`${mid} line ${x.line + 1}: the lesson did not open`); continue; }
   for (const x of list) {
     // Next, tapped until the line's own dot is lit (the lesson's dots, one for each line, data-lit on the line showing).
     const at = await page.evaluate(async (target) => { const lit = () => [...document.querySelectorAll('[data-lesson-dots] span')].findIndex((s) => s.hasAttribute('data-lit'));
@@ -489,7 +497,7 @@ for (const [qk, parts] of asks) {
   const [gen, seed, mid] = qk.split('|'); const q = L.generateQuestion(gen, Number(seed));
   const shown = await page.evaluate(([g, s, m]) => window.__eduTest.showQuestion(g, Number(s), m), [gen, seed, mid]);
   if (!shown) { missing.push(`${gen} seed ${seed}: not shown`); continue; }
-  try { await page.waitForFunction(([p, v]) => window.__eduTest.screen === 'practice' && window.__eduTest.question && window.__eduTest.question.prompt === p && JSON.stringify(window.__eduTest.question.visual || null) === v, [q.prompt, JSON.stringify(q.visual || null)], { timeout: 15000 }); } catch (e) { missing.push(`${gen} seed ${seed}: did not show`); continue; }
+  try { await onceMore('a line or a question to show', () => page.waitForFunction(([p, v]) => window.__eduTest.screen === 'practice' && window.__eduTest.question && window.__eduTest.question.prompt === p && JSON.stringify(window.__eduTest.question.visual || null) === v, [q.prompt, JSON.stringify(q.visual || null)], { timeout: 15000 })); } catch (e) { missing.push(`${gen} seed ${seed}: did not show`); continue; }
   questionsShown += 1;
   if (parts.visual) await readPaper('.edu-paper-picture:not([data-explain-picture] .edu-paper-picture)', q.visual, `${gen} seed ${seed}`);
   if (parts.explain) {
@@ -509,7 +517,7 @@ for (const [qk, list] of boxAsks) {
   const [gen, seed, mid] = qk.split('|'); const q = L.generateQuestion(gen, Number(seed));
   const shown = await page.evaluate(([g, s, m]) => window.__eduTest.showQuestion(g, Number(s), m), [gen, seed, mid]);
   if (!shown) { boxMissing.push(`${gen} seed ${seed}: not shown`); continue; }
-  try { await page.waitForFunction((p) => window.__eduTest.screen === 'practice' && window.__eduTest.question && window.__eduTest.question.prompt === p, q.prompt, { timeout: 15000 }); } catch (e) { boxMissing.push(`${gen} seed ${seed}: did not show`); continue; }
+  try { await onceMore('a line or a question to show', () => page.waitForFunction((p) => window.__eduTest.screen === 'practice' && window.__eduTest.question && window.__eduTest.question.prompt === p, q.prompt, { timeout: 15000 })); } catch (e) { boxMissing.push(`${gen} seed ${seed}: did not show`); continue; }
   const tapped = await page.evaluate((a) => { const b = [...document.querySelectorAll('button[data-choice]')].find((x) => x.getAttribute('data-choice') === a); if (b) b.click(); return !!b; }, String(q.answer));
   if (!tapped) { boxMissing.push(`${gen} seed ${seed}: no button for its answer`); continue; }
   try { await page.getByRole('button', { name: 'Check answer' }).click({ timeout: 5000 }); await page.waitForSelector('[data-more-info-link]', { timeout: 5000 }); await page.locator('[data-more-info-link]').first().click(); await page.waitForSelector('[data-more-info]', { timeout: 5000 }); } catch (e) { boxMissing.push(`${gen} seed ${seed}: its More Info did not open`); continue; }
@@ -547,26 +555,26 @@ const caught = (x) => typeof x === 'number' && x >= 0 && x < BAR;
 // How many fall short in each kind, for a failure's report.
 const byKind = (list) => list.reduce((o, r) => ({ ...o, [r.kind]: (o[r.kind] || 0) + 1 }), {});
 ok(`every drawing a lesson's line or a question's own picture puts on the dark theme's paper reads at its edge, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the paper (${rows.length} drawings of ${kindsRead.size} kinds, first shown on ${linesShown} lesson lines and ${questionsShown} questions) (pass NE, EARMARKS A92; the digital clock turned the paper's own colors, planted, caught; its dark outline melted into the paper with its body reading, passed; that outline at seven units wide, caught; a square reading about 92 percent of its edge caught and one about 96 percent passed)`,
-  missing.length === 0 && unread.length === 0 && short.length === 0 && rows.length >= FLOORS.drawings && kindsRead.size >= FLOORS.kinds && plantTurned === true && nearMelted === true && plantWide === true && barLow > 0 && barHigh > 0,
+  missing.length === 0 && unread.length === 0 && short.length === 0 && rows.length >= LEAST.drawings && kindsRead.size >= LEAST.kinds && plantTurned === true && nearMelted === true && plantWide === true && barLow > 0 && barHigh > 0,
   { missing: missing.slice(0, 6), unread: unread.slice(0, 4), short: short.map((r) => `${r.name} ${r.share.toFixed(3)} (${r.where})`).slice(0, 12), counts: [rows.length, kindsRead.size], plantTurned, nearMelted, plantWide, barLow, barHigh });
 ok(`the paper is read from the page, not typed into the test (${[...papers].join(', ')}; every paper turned the dark theme's card color, ${PLANT_PAPER}, in the page, read as that color, and the digital clock caught on it)`, papers.size === 1 && [...papers].every((x) => /^#[0-9A-F]{6}$/.test(x)) && plantPaper === PLANT_PAPER && plantDark === true, { papers: [...papers], plantPaper, plantDark });
 ok(`every kind of picture a lesson's line or a question shows is read as a drawing or a diagram or left out by name (${KINDS.length} kinds read as drawings and ${DIAGRAM_KINDS.length} as diagrams since pass NF; writing, a pair and a row left out; a pair planted with a half of a kind no list names, caught)`, unplaced.size === 0 && plantKind === true, { unplaced: [...unplaced].slice(0, 6) });
-ok(`every diagram, chart, map and number line a lesson's line or a question puts on the dark theme's paper reads at its edge as a drawing does, its guides aside, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the paper (${dRows.length} diagrams of ${dKinds.size} kinds) (pass NF, EARMARKS A98; the day-and-night picture's deeper gold turned back to the light palette's gold, planted, caught at ${typeof plantSun === 'number' ? plantSun.toFixed(3) : plantSun})`,
-  dShort.length === 0 && dRows.length >= FLOORS.diagrams && dKinds.size >= FLOORS.diagramKinds && caught(plantSun),
+ok(`every diagram, chart, map and number line a lesson's line or a question puts on the dark theme's paper reads at its edge as a drawing does, its guides aside, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the paper (${dRows.length} diagrams of ${dKinds.size} kinds) (pass NF, EARMARKS A98; the ray of light's deeper gold turned back to the light palette's gold, planted, caught at ${typeof plantSun === 'number' ? plantSun.toFixed(3) : plantSun})`,
+  dShort.length === 0 && dRows.length >= LEAST.diagrams && dKinds.size >= LEAST.diagramKinds && caught(plantSun),
   { shortKinds: byKind(dShort), short: dShort.map((r) => `${r.name.slice(0, 80)} ${r.share.toFixed(3)} (${r.where})`).slice(0, 8), counts: [dRows.length, dKinds.size], plantSun });
 ok(`every guide a diagram marks is a guide: a bare line no wider than ${GUIDE_WIDEST} unit, in a kind GUIDED names (${GUIDED.join(', ')}), hidden for the shot since it is drawn faint on purpose (${guidesRead} guides; pass NF; the first bar graph read with its guides shown fell short at ${typeof guidesShown === 'number' ? guidesShown.toFixed(3) : guidesShown}, so the guides are what the rule leaves out; a bar marked a guide, planted, caught; a guide line 1.2 units wide, planted, caught)`,
-  badGuides.length === 0 && guidesRead >= FLOORS.guides && caught(guidesShown) && plantGuideBar === 1 && plantGuideWide === 1,
+  badGuides.length === 0 && guidesRead >= LEAST.guides && caught(guidesShown) && plantGuideBar === 1 && plantGuideWide === 1,
   { badGuides: badGuides.slice(0, 6), guidesRead, guidesShown, plantGuideBar, plantGuideWide });
 ok(`every drawing in More Info's paper boxes reads at its edge, 3 to 1 or better on ${Math.round(BAR * 100)} percent of it against the box, whose color is the lesson's paper's, read from the page (${bRows.length} drawings in ${sheets} sheets, every kind a box draws read or left out by name) (pass NF, EARMARKS A98; a box's dots with their rim taken away, as before pass NF, planted, caught at ${typeof plantRim === 'number' ? plantRim.toFixed(3) : plantRim})`,
-  boxMissing.length === 0 && bShort.length === 0 && boxUnplaced.size === 0 && bRows.length >= FLOORS.boxes && sheets >= FLOORS.sheets && boxColors.size === 1 && [...boxColors][0] === [...papers][0] && caught(plantRim),
+  boxMissing.length === 0 && bShort.length === 0 && boxUnplaced.size === 0 && bRows.length >= LEAST.boxes && sheets >= LEAST.sheets && boxColors.size === 1 && [...boxColors][0] === [...papers][0] && caught(plantRim),
   { missing: boxMissing.slice(0, 6), short: bShort.map(([k, r]) => `${k} ${r.share.toFixed(3)} (${r.where})`).slice(0, 16), unplaced: [...boxUnplaced], counts: [bRows.length, sheets], boxColors: [...boxColors], plantRim });
 ok(`a clock, a ten-frame and a fraction bar on the dark theme's paper draw in the light palette, wearing no color of the dark theme's own (${paletteRead} read; ${DARK_OWN.length} colors THEMES names for the dark theme alone, read from src/ui.jsx) (pass NF, EARMARKS A98; a clock's face filled with the dark theme's surface, ${DARK_SURFACE}, as it drew before pass NF, planted, caught)`,
-  darkOwn.length === 0 && paletteRead >= FLOORS.palette && DARK_OWN.length >= 20 && typeof plantPalette === 'number' && plantPalette >= 1,
+  darkOwn.length === 0 && paletteRead >= LEAST.palette && DARK_OWN.length >= 20 && typeof plantPalette === 'number' && plantPalette >= 1,
   { darkOwn: darkOwn.slice(0, 6), paletteRead, plantPalette });
 // Since pass OH's fix round: every where picture draws its things where its name says.
 const sizeFaults = treeSizeFaults(trees); const swapped = Object.fromEntries(Object.entries(trees).map(([a, v]) => [a, { front: v.behind, behind: v.front }])); const sizePlant = treeSizeFaults(swapped).length;
 ok(`every where picture draws its things where its name says (${whereRead} read, ${Object.keys(trees).filter((a) => trees[a].front && trees[a].behind).length} animals both by the tree and behind it): the first in a line nearest the pond, the pond on the side the line walks to, an animal in front of the tree after the trunk and one behind before it, drawn smaller and higher, and a top shelf toy above the bottom's, each in its place across, an animal behind drawn across the trunk, and a thing in a box, on a table, a bed or a chair or under it drawn there, by the thing's marked top (pass OH's fix round and round two's; planted, each caught: a line back to front ${wherePlant.line} faults, a line walking left unmirrored ${wherePlant.mirror}, the tree the wrong way round ${wherePlant.tree}, front and behind's sizes swapped ${sizePlant}, a thing moved from on to under or under to on ${wherePlant.onUnder}, a shelf toy moved one place across ${wherePlant.across}, an animal behind moved beside the trunk ${wherePlant.beside})`,
-  whereBad.length === 0 && sizeFaults.length === 0 && whereRead >= FLOORS.where && Object.keys(trees).filter((a) => trees[a].front && trees[a].behind).length === 4 && wherePlant.line > 0 && wherePlant.mirror > 0 && wherePlant.tree > 0 && sizePlant > 0 && wherePlant.onUnder > 0 && wherePlant.across > 0 && wherePlant.beside > 0,
+  whereBad.length === 0 && sizeFaults.length === 0 && whereRead >= LEAST.where && Object.keys(trees).filter((a) => trees[a].front && trees[a].behind).length === 4 && wherePlant.line > 0 && wherePlant.mirror > 0 && wherePlant.tree > 0 && sizePlant > 0 && wherePlant.onUnder > 0 && wherePlant.across > 0 && wherePlant.beside > 0,
   { bad: [...whereBad, ...sizeFaults].slice(0, 8), whereRead, wherePlant, sizePlant });
 ok('no page errors along the way', errors.length === 0, errors);
 console.log(`\n${passed} passed, ${failed} failed`);

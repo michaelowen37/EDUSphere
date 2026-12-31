@@ -11477,11 +11477,11 @@ Its records were finished before the last hours of its delivery, so these are wr
 - Balance the Scale went to Adding and subtracting to 20, after The equal sign, and Catch the Circles to Counting, after Shapes. Rocket waits, since Counting has its three games. Every Bit of Your Hands waits for a lesson that names each part of the hand.
 - A far flag is never called wrong, and the first guess is never counted.
 - **What the game read (CG, Opus 5.6; reports/cg.md) found, eight mended by MR (Opus 5.6; reports/mr.md) and the ninth, old comments, by the joiner before it, and all played again at 320 by 568 and 375 by 667:** a game that has just opened stands with the open ones, before every locked tile (openFirst; Fill the Ten had opened under eighteen locks). A tap that slides a little is still a tap: six young boards ask one rule, onlyTapped, the puzzle, One Cup Each and First This, Then That among them. A fast double tap is one tap (tappedTwice): it no longer mixes the things in Sort It Again before they are looked at, puts a thing back in First This, Then That, or counts a second miss in Lead the Parade. The three marks of a hill stand four or five apart, so each is seen. The ramp's speaker says the line that is printed. Nobody sits twice on one bus of Fill the Ten.
-- READS_RA
+- The games' second read by CG was the only one: the mends after it were played again by the mender, not by a new reader.
 
 ### Pre-K's thin question banks (engineers RP1 to RP4, Opus 5.6; reports/rp1.md to rp4.md)
 
-- In 32 pre-K lessons a child who played four rounds met 30 to 50 of every 100 questions again. Now it is 9 to 19 of 100. Ninety-seven new banks do it, with every id, order, prerequisite and mastery number as it was, and with lines added so that each new kind of question is worked on a line first.
+- In 32 pre-K lessons a child who played four rounds met 30 to 50 of every 100 questions again. Now it is 9 to 19 of 100. A hundred and five new banks do it, with every id, order, prerequisite and mastery number as it was, and with lines added so that each new kind of question is worked on a line first.
 - **The large counts flatter.** A child's name or a pair of numbers makes a question count as another one, so Whose turn is it now? counts 118 for 16 real moments. The share that comes back is the honest number.
 - **Hold a book still brings back nearly one in five**, since its idea is small and more would need new covers drawn.
 - What was mended on the way: a red ball beside a green one in Find the match; a word that gave the answer away in Is that taking turns?; and big blocks that are fewer, which More or fewer taught and never asked.
@@ -11500,7 +11500,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 - A screen reader named the red plate of Red and blue "the folded red plate", by what it is made of, a question of a later course. It says the red plate now.
 - **What the last two readers found, mended by MR (reports/acr.md, rd.md and mr.md).** The accuracy read (ACR, Fable 5.2) had one must: cover crops are plants grown to cover the soil, and nothing says they are short, since cereal rye grows taller than the child. Three smaller ones went in with it: another trained grown-up may test Yaretzi's eyes, the map lesson's Texas code is cited in part, and the cat sits on the rug. Of the pictures (RD, Opus 5.6), a paper plate's folds stand around its rim, since three folds inside a circle read as a peace sign; and on the old map each ringed place wears its own name alone, large, so "The label says brook" can be read on a phone 320 wide.
 - **A fault nobody had read:** the Red and Blue game crashed as it opened. Taking out the old form of Sort It Again had left one name behind in its board. The name check of check.sh finds it in twenty seconds, so an engineer who takes code out of the screens runs that check before the hand-over.
-- READS_RA
+- **The last read (NR, Opus 5.6; reports/nr.md)** read the thirty-odd lines the joiner had reworded: true and simple, four made better.
 
 ### Forty-five Wonder questions (writers FA, FB and FC, then SW, Fable 5.2)
 
@@ -11935,8 +11935,8 @@ Its records were finished before the last hours of its delivery, so these are wr
 - **What holds the grown banks.** Every pre-K question's answer is worked out again by the test's own table, and a wrong key has a check that fails without it (61,364 questions, each keyed wrong and caught). Whether a wrong choice is fair in a child's own world was judged by eye, by KA, KB and KC with the answers hidden, and only on the 43 lessons they read.
 - **What holds the games.** Each game's rule, its deals and a guesser's score has a check that fails without it, a wrong board planted. How a game looks and feels in a hand was seen by eye on screenshots only, by its maker.
 - **What holds the six new lessons.** Each kind of question is asked on a line first, with a check that fails without it; a lesson line's words match its picture. The facts of the land and of Plymouth were read by eye against a page each (reports/acr.md).
-- **What the join found.** The rules test and tests/scripts, run on the joined tree, found faults no builder had met: reasons with no word of their question, two children with near names, three letters banks silent on a device with no voice, a picture of boots nobody had drawn, a coloring page's painting on the wrong line, and short, even lines in fourteen lessons. Each is mended, and each has a check that fails without it, the one that found it. The new wording itself was read by eye by the joiner alone (JX, Opus 5.6), and no second reader has seen it.
-- **Screen words.** Changed: the questions and reasons of the banks above, the lines of the grown and new lessons, the five games' welcomes, helps and boards, six short stories, the Wonder questions and What's new. READS_RA
+- **What the join found.** The rules test and tests/scripts, run on the joined tree, found faults no builder had met: reasons with no word of their question, two children with near names, three letters banks silent on a device with no voice, a picture of boots nobody had drawn, a coloring page's painting on the wrong line, and short, even lines in fourteen lessons. Each is mended, and each has a check that fails without it, the one that found it. The new wording was read by eye by the joiner (JX) and then, line by line, by the last reader (NR, both Opus 5.6; reports/nr.md), who changed three lines and one reason.
+- **Screen words.** Changed: the questions and reasons of the banks above, the lines of the grown and new lessons, the five games' welcomes, helps and boards, six short stories, the Wonder questions and What's new, read by the pass's second and screen read (RD, Opus 5.6; reports/rd.md), the games by theirs (CG, Opus 5.6; reports/cg.md). The alignment read: the short alignment read (made with the final read by NR, Opus 5.6; reports/nr.md).
 - **The pass packet.** None was made with node tools/pass-packet.mjs --task. In its place the builders had plan-ra.md (21,950 bytes), rules-ra.md (19,268) and the briefs brief-ra1.md to brief-ra4.md (24,623 in all), the parts that touched their work read whole. No reader kept the two counts, so the joiner traced the kinds of fault the join found. Findings traced to a line the packet left out: 3 (one name for one child in all of pre-K; the grown-up's card for a new letters bank; short, even lines in a pre-K lesson). Findings whose rule was in the packet and was missed: 2 (a yes or no reason names a word of its question; a bank says what it is about, by its keys).
 
 ### Tests and tools
@@ -11945,9 +11945,9 @@ Its records were finished before the last hours of its delivery, so these are wr
 
 | | Old (pass QZ) | New |
 |---|---|---|
-| Lessons, courses and question banks | 1,110, 133 and 4,214 | 1,116, 133 and 4,353 |
+| Lessons, courses and question banks | 1,110, 133 and 4,214 | 1,116, 133 and 4,354 |
 | Lessons from pre-K 3 to grade 1 | 639 | 645 |
-| Spoken lines of older lessons with new words | | 111, in 36 lessons |
+| Spoken lines of older lessons, new or with new words | | 112, in 36 lessons |
 | Games, and kinds of game | 178 and 67 | 182 and 71 |
 | Module stories | 1,110 | 1,116 |
 | Wonder questions, early ones among them | 661 and 391 | 706 and 436 |
@@ -11964,7 +11964,7 @@ Its records were finished before the last hours of its delivery, so these are wr
   - UNKEYED_BANKS names 47 more banks that carry no word for what they are about: ten of More and fewer and Taking turns, and 37 of twelve other pre-K lessons (Please and thank you, Talking with a friend, A and B, Hold a book, Listen and tap, Colors and the six matching lessons). Their new banks carry keys, and a lesson with one keyed bank is held to keys in all, but for those named.
   - DAY_ONE_WAITS, four games, is gone from src/logic.mjs: a game that names its lesson waits for it by rule since Mikey's answer to Q170, and the mazes are let through.
   - check.sh's limits for the fold check, 9,500 to 13,000 seconds, and the paper edges, 14,000 to 19,000: they took 6,352 and 9,412 seconds beside two other lanes, and a limit stands at about twice a step's time (pass MT). Pass QZ raised both after its run, so the newest recorded run still has the older ones.
-  - OLD_FRIENDS, the friends who may visit more than one pre-K lesson: 14 names added (Kofi, Priya, Mei, Luis, Hana, Eli, Zane, Nina, June, Noor, Max, Amir, Lily, Lucia) and 12 counts raised, since the grown banks ask of one small class in a line or two each (Nia asked and waited). A story's own child is still named once: two new names that met older ones were changed (Sofia to Sergio).
+  - OLD_FRIENDS, the friends who may visit more than one pre-K lesson: 14 names added (Kofi, Priya, Mei, Luis, Hana, Eli, Zane, Nina, June, Noor, Max, Amir, Lily, Lucia) and 12 counts raised, since the grown banks ask of one small class in a line or two each (Nia asked and waited), and such a line says nothing of a child that another lesson denies. Read name by name by the last reader (NR): seven of the 14 are also in a story of their own lesson (Kofi, Hana, Eli, Zane, June, Noor and Max), no two lessons call one of the 14 both he and she, and one name does stand for two, Max, a big dog in Big and small's story and a child in Look and write. One new name that met older ones was changed (Sofia, then Soren, now Sergio).
   - The yes or no check's short names take sky, a word of three letters, as they take bus.
   - The census of banks that ask which is the same, 13 to 15.
   - SAID_OR_LISTED, the banks whose choices are sayings with a comma: two added (ra2-help-say, ra2-vfit-words).
@@ -11974,14 +11974,14 @@ Its records were finished before the last hours of its delivery, so these are wr
   - Tightened: two limits on a topic asked twice, 43 to 41 and 48 to 40, and a third 29 to 24; SORT_IT_AGAIN and DAY_ONE_WAITS are gone with what they held.
 - **Counts that moved with the work, and are no loosening:** early Wonder questions 391 to 436, 435 of them with short voices, and those of a hard round 23 to 27 in pre-K 3 and 21 to 25 in pre-K 4; free lessons 436 to 439; grade 1's lessons 203 to 206 (one block's count); six kindergarten subjects' lessons 53 to 54; the grown-up's card's banks 115 to 118; five kindergarten courses' banks 165 to 171; choking reasons read 50 to 55; the ledger's floor of alternate texts 6,668 to 6,698; pre-K's banks worked out again 1,153 to 1,249, and their questions 58,274 to 61,364.
 - **The new checks.** In the rules test: the share of questions that comes back in each grown lesson; every new bank's answer worked out again by the test's own table; each game's rule and its guessers; the games a child had open before this pass, read from the older code's own record; the color names; and a block for each lesson engineer. In coverage: grade 2's national lists whole.
-- **The final read and the short alignment read:** READS_RA
+- **The final read and the short alignment read:** by NR (Opus 5.6; reports/nr.md), 28 changes, 20 of them musts and nearly all in these records: a count, a claim that no game was gone, a reason that was not true, and what the Wonder order does after a hard round.
 - **What nobody did, said plainly.** Nobody has heard a voice of this pass. No real phone or tablet was used. No person has played the games. Four facts were taught before anybody had opened a page for them (minerals come from rock, who gives an eye test at school, that the bay is salty, a parking lot by Plymouth's water today); the accuracy reader (ACR, Fable 5.2; reports/acr.md) opened one for each, and all four hold.
 - **The preview.** PREVIEW_RA
 - **Usage.** 84 percent of all models and 56 of Fable on December 31 at 00:37 UTC, while pass QZ's check.sh ran and this pass had begun; 88 and 57 at 04:52 UTC. At its end: USAGE_END_RA
 - **Each model's share of the pass.** Not counted token by token. By run, Fable 5.2 had the four writers and the accuracy reader, and Opus 5.6 the rest.
 - **The advisor.** The thread offers no advisor tool, as since pass OG. No line of CLAUDE.md or its parts changed in this pass, so no Fable read of one is owed.
 - **To tell Mikey.**
-  - Games open right after their lessons now, from pre-K to grade 2, and the mazes on the first day of kindergarten and grade 1. No child loses a game.
+  - Games open right after their lessons now, from pre-K to grade 2, and the mazes on the first day of kindergarten and grade 1. No child loses a game, but Big and Small is made over as Sort It Again.
   - Five new games, six small lessons, forty-five Wonder questions, and far fewer repeats in 32 pre-K lessons.
   - Grade 2 is planned lesson by lesson, about 200 lessons.
   - Pre-K's smaller courses are written down as a must before the pictures. The plan comes to him after January 3.

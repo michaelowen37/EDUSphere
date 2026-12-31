@@ -11,10 +11,10 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 ## December 31, 2026 (games right after their lessons, and more to ask in pre-K)
 
-- From pre-K to second grade, most games now open as soon as the child passes the lesson they go with. Before, a child had to finish the whole course first. In kindergarten and first grade the maze is open from the very first day, just for fun. No game a child already had is gone.
+- From pre-K to second grade, most games now open as soon as the child passes the lesson they go with. Before, a child had to finish the whole course first. In kindergarten and first grade the maze is open from the very first day, just for fun. No game a child already had is lost, though Big and Small has grown into Sort It Again.
 - There are five new games, all in kindergarten and first grade. Children fill a bus to ten, hang a blanket so a snowman stays cool, sort the same toys two ways, guess how far a wagon will roll, and lead a parade with a map. A guess about the wagon is never called wrong. That is the point of a guess!
 - Thirty-two pre-K lessons ask many more questions. A child who played one of them again and again used to meet the same few. There are six new small lessons too, such as taking care of the land in kindergarten, and this, that, these and those in first grade.
-- There are forty-five new Wonder Questions for young children. About half are on hard days, like a grandpa who forgets a name, or getting lost in a store. None of them has a right answer. You may want to read them first, and you can remove any you don't want on the Wonder Questions page.
+- There are forty-five new Wonder Questions for young children. About half are on hard days, like a grandpa who forgets a name, or losing a library book. None of them has a right answer. You may want to read them first, and you can remove any you don't want on the Wonder Questions page.
 
 ## December 30, 2026 (fairer questions, eight new games and new stories)
 

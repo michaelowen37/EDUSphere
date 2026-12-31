@@ -9,6 +9,12 @@ The newest block is what educators see once, in a pop-up on the classroom page, 
 
 
 
+## December 31, 2026 (a second long story for every early course)
+
+- Every course from pre-K 3 to first grade has a second long story now. It opens when a child has earned every star in the course. Eighteen are new. In one, a boy digs a very good hole and wants to take it home. In another, six bags of pears are left at six doors, and every bag comes back.
+- We read about 8,000 more questions with the answers hidden, from almost every lesson from pre-K 3 to first grade. No answer was wrong. In nine places, though, a child who was thinking hard could still be told she was wrong, and those are fixed.
+- In pre-K and in kindergarten counting, a round asks about more things now. Some rounds used to ask about the same fish or the same color again while others had not come up yet. Now each one gets its turn before any comes back.
+
 ## December 31, 2026 (games right after their lessons, and more to ask in pre-K)
 
 - From pre-K to second grade, most games now open as soon as the child passes the lesson they go with. Before, a child had to finish the whole course first. In kindergarten and first grade the maze is open from the very first day, just for fun. No game a child already had is lost, though Big and Small has grown into Sort It Again.

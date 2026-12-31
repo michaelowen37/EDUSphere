@@ -81835,17 +81835,18 @@ const WH4_WAY = [
 // When it is hard: who did it, Fox or Cat, five rows each. Each reason answers its own question (Cat did not throw a ball.), where a tap
 // on Cat had heard "Cat wanted to open a jar, not throw a ball." beside Who felt a little worried? (LO MF1).
 // Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
+// Four rows were turned around in pass RB: a long round asks some rows more often than others, and a tap on the last one named was right 63 times in 100.
 const WH4_WHO = [
   ['Cat turns the lid the same way again, and Fox throws a ball for the very first time.', 'Who tries something new?', 'fox', 'Fox. He throws a ball for the very first time.', 'turns the lid the same way again.', 'k:fox-new'],
-  ['Fox\'s mouth is a little wiggly, and Cat smiles a big smile.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
+  ['Cat smiles a big smile, and Fox\'s mouth is a little wiggly.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
   ['Cat rests a little while, and Fox says one, two, three, four, five, slowly.', 'Who counts to five?', 'fox', 'Fox. He says the numbers slowly, and he feels calm again.', 'rests a little while.', 'k:fox-count'],
-  ['Fox takes a big step closer to the bucket, and Cat turns the lid the same way.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
+  ['Cat turns the lid the same way, and Fox takes a big step closer to the bucket.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
   ['The ball misses, and Fox\'s eyebrows squeeze down. The jar opens, and Cat smiles.', 'Who feels frustrated?', 'fox', 'Fox. The ball misses, and his eyebrows squeeze down.', 'smiles, because the jar opens.', 'k:fox-mad fox-miss'],
-  ['Fox\'s ball misses the bucket, and Cat\'s lid will not come off.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
+  ['Cat\'s lid will not come off, and Fox\'s ball misses the bucket.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
   ['Cat says, can you help me, please? Fox counts to five, slowly.', 'Who asks for help?', 'cat', 'Cat. She asks, can you help me, please?', 'counts to five, slowly.', 'k:cat-help'],
   ['Fox throws the ball, and it misses. Cat turns the lid, and it gets tighter.', 'Whose lid gets tighter?', 'cat', 'Cat. She turns the lid the same way, and it gets tighter.', 'throws a ball, and it misses.', 'k:cat-tighter'],
   ['Cat turns the lid the other way, and Fox throws the ball just like before.', 'Who tries another way?', 'cat', 'Cat. She turns the lid the other way.', 'throws the ball just like before.', 'k:cat-other'],
-  ['Fox\'s ball goes in the bucket, and Cat\'s jar opens.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
+  ['Cat\'s jar opens, and Fox\'s ball goes in the bucket.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
 ];
 // When it is hard: yes or no about the lines, six of each.
 const WH4_YESNO = [

@@ -91618,10 +91618,10 @@ const RP2_PLEASE_SAY = RP2_GIFTS.flatMap(([a, x, who]) => { const ask = `May I h
   return [{ story: `You want ${a}.`, prompt: 'What can you say?', about: [x], visual: rp2Icon(x), answer: ask, explain: `${ask} Please is the word for asking.`, wrong: [[thanks, 'Saying thank you', 'is for when someone gives you something, and you are asking.']] },
     { story: `${capFirst(who)} gives you ${a}.`, prompt: 'What can you say?', about: [x], visual: rp2Icon(x), answer: thanks, explain: `${thanks} It shows you are glad.`, wrong: [[ask, 'Saying please', `is for asking, and you have the ${x} now.`]] }]; });
 // Please and thank you: what a friend's words tell you. A friend who says please is asking, and one who says thank you has the thing.
-const RP2_GOT = [['the ball', 'Priya', 'Theo'], ['the teddy', 'Ben', 'Mei'], ['the crackers', 'Ana', 'Diego'], ['the paint', 'Leo', 'Lily'], ['the truck', 'Mia', 'Amir'], ['the puzzle', 'Sam', 'Nina'], ['the water', 'Zoe', 'Jonah']];
-const RP2_PLEASE_GOT = RP2_GOT.flatMap(([x, asks, has]) => [[asks, true, `says, may I have ${x}, please?`], [has, false, `says, thank you for ${x}!`]].map(([n, asking, says]) => { const wants = `${n} is asking for ${x}`; const got = `${n} has ${x}`;
-  return { story: `${n} ${says}`, prompt: 'What do those words tell you?', answer: asking ? wants : got, explain: asking ? `Please is the word for asking, so ${n} does not have ${x} yet.` : `${n} says thank you, because someone gave ${n} ${x}.`,
-    wrong: [asking ? [got, got, 'is not so yet, because please is for asking.'] : [wants, wants, 'is not so now, because thank you is for when someone gives you something.']] }; }));
+const RP2_GOT = [['the ball', 'Priya'], ['the teddy', 'Mei'], ['the crackers', 'Ana'], ['the paint', 'Leo'], ['the truck', 'Amir'], ['the puzzle', 'Nina'], ['the water', 'Jonah']];
+const RP2_PLEASE_GOT = RP2_GOT.flatMap(([x, n]) => [[true, `says, may I have ${x}, please?`], [false, `says, thank you for ${x}!`]].map(([asking, says]) => { const wants = `${n} is asking for ${x}`; const got = `${n} has ${x}`;
+  return { story: `${n} ${says}`, prompt: 'What do those words tell you?', about: [x.slice(4)], answer: asking ? wants : got, explain: asking ? `Please is the word for asking, so ${n} does not have ${x} yet.` : `${n} says thank you, because someone gave ${n} ${x}.`,
+    wrong: [asking ? [got, got, 'is not so yet, because please is for asking.'] : [wants, wants, 'is not so now, because thank you means someone gave it.']] }; }));
 // Please and thank you: yes or no about the two words, taking turns and sharing, six each way.
 const RP2_PLEASE_YES = [
   ['Is it kind to take turns on the slide?', true, 'You take turns, so you both get to play.', 'taking turns is not kind, but it is.'],

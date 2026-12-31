@@ -43910,7 +43910,7 @@ Object.assign(GENERATORS, {
   },
 });
 // What a screen reader says for each look: what is seen (a color, a sign), never the material's own word, which the questions ask for.
-const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: (t) => `shiny ${t.color} ${t.noun}`, glass: (t) => `${t.color === 'clear' ? '' : `${t.color} `}${t.noun} we can see through`, paper: (t) => `folded ${t.color} ${t.noun}`, cloth: (t) => `${t.color} ${t.noun} with stitches` };
+const QRS3_SEEN = { wood: (t) => `${t.color} ${t.noun} with wavy lines`, metal: (t) => `shiny ${t.color} ${t.noun}`, glass: (t) => `${t.color === 'clear' ? '' : `${t.color} `}${t.noun} we can see through`, paper: (t) => (t.noun === 'plate' ? `${t.color} plate with small folds around its rim` : `folded ${t.color} ${t.noun}`), cloth: (t) => `${t.color} ${t.noun} with stitches` };
 const qrs3Seen = (name) => (QRS3_PLAIN[name] ? { feather: 'feather', teddy: 'teddy bear', log: 'log', rock: 'rock', bricks: 'stack of bricks', apple: 'red apple' }[name] : QRS3_SEEN[qrs3Thing(name).stuff](qrs3Thing(name)));
 const QRS3_SORT_NAMES = Object.fromEntries([...QRS3_THINGS.map((t) => [t.look, qrs3Seen(t.look)]), ...Object.keys(QRS3_PILE_HAS).map((p) => [`pile~${p}`, `pile with ${QRS3_PILE_HAS[p].map((n) => `${/^[aeiou]/.test(qrs3Seen(n)) ? 'an' : 'a'} ${qrs3Seen(n)}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}`])]);
 // ==== end of pass QR, engineer S3, part 1 ====

@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-31 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 44802 clips, 5,015,091 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,933 in all, each line a request of its own). 687 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-31 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 44802 clips, 5,015,155 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,933 in all, each line a request of its own). 687 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 40243 | 3,999,038 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 40243 | 3,999,102 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 40496 | 4,030,738 |
+| Pre-K to grade 2 | 40496 | 4,030,802 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -6435,37 +6435,37 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### Four boots by the door (S6120, this-that-these-those)
 
-- S6120-1: [rain drumming on a roof] [cheerful] Rain drummed on the roof. Makena sat on the top stair with one sock on. Four boots stood by the door, way down the hall.
+- S6120-1: [rain drumming on a roof] [cheerful] Rain drummed on the roof. Makena sat on the bottom stair with one sock on. Four boots stood by the door, way down the hall.
 - S6120-2: [in a clear, bossy voice] Bring me those boots, please! she called. [calmly] Her little brother Jomo trotted off. [amused] He came back with two big green boots, and both were Dad's.
 - S6120-3: [in a clear, bossy voice] Not those boots, said Makena. Those boots! [calmly] She pointed so hard that her arm shook. [amused] Jomo looked along her finger, and he brought her the umbrella.
 - S6120-4: [pause] [calmly] Makena hopped down the hall on her sock foot, thump, thump, thump. She put one hand on each small red boot. [in a clear, bossy voice, delighted] These boots! said Makena. From far away I can only point, but up close I can touch them!
-- S6120-5: [calmly] By now, Jomo sat on the top stair. He pointed down the hall at her. [in a small, high voice] Those boots? he asked.
+- S6120-5: [calmly] By now, Jomo sat on the bottom stair. He pointed down the hall at her. [in a small, high voice] Those boots? he asked.
 - S6120-6: [warmly] Makena laughed. [in a clear, bossy voice, delighted] They are these boots to me and those boots to you, said Makena. They are the same boots, and we are both right!
 - S6120-7: [slowly, warmly] These is for more than one, and near. Those is for more than one, and far. When you move, the word can change.
 
-### The s that fell off (S6125, he-runs-we-run)
+### A bump in the blue book (S6125, he-runs-we-run)
 
 - S6125-1: [cheerful] Grandpa's rowboat had a little blue book. Every day, somebody wrote one line in it.
-- S6125-2: [calmly] Rahel read the old lines, and every one was the same. [slowly] Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. [glum] Grandpa always rowed, and Rahel always sat on the back seat and watched the ducks.
+- S6125-2: [calmly] Rahel read the old lines, and every one started the same way. [slowly] Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. [glum] Grandpa always rowed, and Rahel sat in the back in her life vest and watched the ducks.
 - S6125-3: [delighted] But on Wednesday, Grandpa handed her an oar. [oars splashing in water] They pulled together, splash, splash, all the way to the lily pads. [calmly] Then Rahel got the pencil.
 - S6125-4: [carefully] She wrote, We rows on Wednesday. [puzzled] She read it out loud, and it bumped like a boat on a rock. She read it louder, and it still bumped!
 - S6125-5: [pause] [thoughtful] Rahel tapped the pencil on her chin. [in a quick, bright voice, slowly] Grandpa is just one, so he rows, said Rahel. But we are two. [in a quick, bright voice, delighted] We row, and that s has to come right off!
 - S6125-6: [calmly] She rubbed it out. [in a slow, rumbly voice] Where did that s go? asked Grandpa. [in a quick, bright voice] I am saving it, said Rahel. Tomorrow I will write, Grandpa naps on Thursday.
-- S6125-7: [slowly, warmly] He, she and it want that s. I, you, we and they go without it. And the name of a day gets a capital, every time.
+- S6125-7: [slowly, warmly] He, she and it want that s. I, you, we and they go without it.
 
 ### The snail and the juice cups (S6130, a-few-more-little-words)
 
 - S6130-1: [gently] Lerato found a snail on the garden path. It was small and slow, and the path was hot.
 - S6130-2: [in a sweet, eager voice] I will carry you to the shade, said Lerato. [calmly] She ran inside to her big brother Dayo, who was stacking the yellow paper cups for juice. [in a sweet, eager voice] A cup of juice, please! she said.
-- S6130-3: [calmly] Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. [amused] So Lerato drank it.
+- S6130-3: [calmly] Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. [amused] So Lerato drank the juice.
 - S6130-4: [in a sweet, eager voice] A cup of juice, please! she said again. [amused] Here came one more full cup. Lerato drank that one, too, and her tummy sloshed.
 - S6130-5: [pause] [thoughtful] Lerato sat down on the back step, as full as a jug. [in a sweet, eager voice, slowly] Of tells what is in it, said Lerato, and I do not want juice in it. [in a sweet, eager voice, delighted] I want a cup for my snail!
-- S6130-6: [warmly] Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. [in a sweet, eager voice, giggling] Now it is a cup of snail! said Lerato.
+- S6130-6: [warmly] Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. [in a sweet, eager voice, giggling] Now it is a cup of snail! said Lerato, and she went in to wash her hands.
 - S6130-7: [slowly, warmly] Of tells what is in it. For tells who gets something. One little word can change the cup!
 
 ### Water the spout (S6135, three-at-the-start)
 
-- S6135-1: [cheerful] A note was stuck on the fridge door. Grandma had gone to the shop, and the note was for Leander.
+- S6135-1: [cheerful] A note was stuck on the fridge door. It was for Leander, and it was from Grandma. She had gone to the shop, and Dad was out in the yard.
 - S6135-2: [quickly] He read it fast, on his way to the yard. Please water the spout, it said. [puzzled] The spout? [calmly] Well, Grandma always knew best about growing things, so off he went.
 - S6135-3: [amused] Leander found the teapot, and he poured a whole cup of water over its spout. He waited. [water dripping onto a floor] The spout did not grow one bit, and the table got wet.
 - S6135-4: [pause] [thoughtful] He went back to the note and put his finger under the word. [in a light, husky voice, slowly] Sss, puh, rrr, said Leander, as slowly as a snail. [in a light, husky voice, delighted] I skipped a sound, and it says sprout!
@@ -6475,9 +6475,9 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 ### The pile behind the barn (S6140, care-for-the-land-k)
 
-- S6140-1: [cheerful] At the end of summer, Efua raked old leaves into a pile behind Nana's barn. Nana added manure. [amused] Phew!
+- S6140-1: [cheerful] In the fall, Efua raked old leaves into a pile behind Nana's barn. Nana added manure. [amused] Phew!
 - S6140-2: [in a small, firm voice, puzzled] Why do we keep a pile of trash? asked Efua. [calmly] Nana only smiled. [in a low, kind voice] Keep it a little wet, she said, and help me turn it over.
-- S6140-3: [calmly] So Efua did. She sprinkled it, and she poked it with the big fork. [glum] It still looked like trash, and it still smelled.
+- S6140-3: [calmly] So Efua did. She sprinkled it, and they turned it with the big fork. [glum] It still looked like trash, and it still smelled.
 - S6140-4: [surprised] In spring, she went to turn it again. The leaves were gone! Had the wind blown them away? She dug in with her glove to look.
 - S6140-5: [pause] [curious] The pile was dark and crumbly now, and it smelled like the woods. [in a small, firm voice, delighted] Nobody took the leaves, said Efua. They changed, and this is compost!
 - S6140-6: [warmly] They spread it on the bean field, and it fed the soil. Efua washed her hands with soap and water. By summer, the beans were taller than her boots.

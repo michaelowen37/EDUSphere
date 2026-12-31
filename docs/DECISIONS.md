@@ -11476,6 +11476,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 
 - Balance the Scale went to Adding and subtracting to 20, after The equal sign, and Catch the Circles to Counting, after Shapes. Rocket waits, since Counting has its three games. Every Bit of Your Hands waits for a lesson that names each part of the hand.
 - A far flag is never called wrong, and the first guess is never counted.
+- **What the game read (CG, Opus 5.6; reports/cg.md) found, eight mended by MR (Opus 5.6; reports/mr.md) and the ninth, old comments, by the joiner before it, and all played again at 320 by 568 and 375 by 667:** a game that has just opened stands with the open ones, before every locked tile (openFirst; Fill the Ten had opened under eighteen locks). A tap that slides a little is still a tap: six young boards ask one rule, onlyTapped, the puzzle, One Cup Each and First This, Then That among them. A fast double tap is one tap (tappedTwice): it no longer mixes the things in Sort It Again before they are looked at, puts a thing back in First This, Then That, or counts a second miss in Lead the Parade. The three marks of a hill stand four or five apart, so each is seen. The ramp's speaker says the line that is printed. Nobody sits twice on one bus of Fill the Ten.
 - READS_RA
 
 ### Pre-K's thin question banks (engineers RP1 to RP4, Opus 5.6; reports/rp1.md to rp4.md)
@@ -11490,7 +11491,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 - **New:** This, that, these and those; He runs, we run; and Spring, squid, shrimp, three (grade 1). A few more little words; Taking care of the land; and A map of a place long ago (kindergarten). They close EARMARKS E98, E133, E147 and E81, and E73, E151 and E21 in part.
 - **Added to:** Every way to make a number (two, three and four); Past one hundred (110 as 11 tens); Number sentences and stories (two groups both there); People who help us stay healthy (an eye test and an ear test); George Washington (North America, the United States and Texas in gold). They close E113, E139, E231 and E82.
 - **The map of Plymouth, long ago and today,** names the Wampanoag people first, as the ones who cleared the land and grew corn there, and says that Wampanoag people live in Massachusetts today.
-- **Six stories** (S6120 to S6149): Four boots by the door, The s that fell off, The snail and the juice cups, Water the spout, The pile behind the barn and The barn on the map. Six coloring pages (D690 to D695) and six paintings (P698 to P703) are asked for.
+- **Six stories** (S6120 to S6149): Four boots by the door, A bump in the blue book (The s that fell off until round five), The snail and the juice cups, Water the spout, The pile behind the barn and The barn on the map. Six coloring pages (D690 to D695) and six paintings (P698 to P703) are asked for.
 
 ### The questions read with their answers hidden (KA, KB and KC, Opus 5.6; reports/ka.md to kc.md)
 

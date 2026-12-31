@@ -49383,6 +49383,22 @@ for (const cfg of [
   const plain = Array.from({ length: 40 }, (_, i) => i + 1).find((r) => L.stallFill(L.stallDay(r).start, L.stallDay(r).orders[0]).open); ok('GD: each welcome shows what its words say (and a round that would not is caught)', shows((id) => L.demoRoundFor(L.GAMES.find((g) => g.id === id))) && !shows(() => plain));
 })(); }
 
+// ---------- MR (pass RA): what the game read and the screen read found ----------
+{ await (async () => {
+  // An open game stands before every locked one, and each part keeps the list's order. The plant is the list as it stood: a kindergartner's Fill the Ten under its locks.
+  const list = L.playList({ courses: L.COURSES.filter((c) => c.grade === 'K'), young: true }); const open = new Set(['dots-star', 'ten-counting-k', 'parade-civics-k', list[0].id]); const isOpen = (g) => open.has(g.id);
+  const fault = (tiles) => { const lastOpen = tiles.reduce((n, g, i) => (isOpen(g) ? i : n), -1); const firstLock = tiles.findIndex((g) => !isOpen(g)); return tiles.length !== list.length || (firstLock >= 0 && lastOpen > firstLock); };
+  const tiles = L.openFirst(list, isOpen); const inOrder = [true, false].every((o) => { const at = tiles.filter((g) => isOpen(g) === o).map((g) => list.indexOf(g)); return at.every((n, i) => i === 0 || n > at[i - 1]); });
+  ok('MR tiles: an open game stands before every locked one, each part in the list\'s own order, and the list as it stood is caught', !fault(tiles) && inOrder && fault(list), tiles.map((g) => g.id).join(' '));
+  // Three tapes, each seen by itself: a tape is 4.8 wide where the floor's hundred is 186, so marks less than three apart touch. The plant is the first game's tall hill as it was, 63 and 65.
+  const near = (marks) => { const m = [...marks].sort((a, b) => a - b); return Math.min(m[1] - m[0], m[2] - m[1]) * 1.86 < 6; }; const touch = Array.from({ length: 2000 }, (_, i) => L.rampGame(i + 1)).flatMap((g) => g.hills).filter((h) => near(h.marks)).length;
+  ok('MR ramp: on 8,000 hills no two marks touch, and the old ones are caught', touch === 0 && near([63, 65, 60]), `${touch}`);
+  // One rule says what a tap is on the young boards that take a drag or a tap, and one what a double tap is. The plant is the old limit, three.
+  const ui = (await import('node:fs')).readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const part = (name) => { const a = ui.indexOf(`function ${name}(`); return a < 0 ? '' : ui.slice(a, ui.indexOf('\nfunction ', a + 9)); };
+  const own = (src) => !/onlyTapped\(/.test(src) || /Math\.hypot\(x - x0, y - y0\) < \d/.test(src); const boards = ['JigsawGame', 'SetGame', 'StepsGame', 'TenGame', 'ShadeGame', 'SortAgainGame'].filter((n) => own(part(n)));
+  const twice = ['SetGame', 'StepsGame', 'ParadeGame'].filter((n) => !/tappedTwice\(/.test(part(n)));
+  ok('MR taps: six young boards ask one rule what a tap is, three ask one rule what a double tap is, and the old limit is caught', !boards.length && !twice.length && own('if (Math.hypot(x - x0, y - y0) < 3) { tapThing(i); return; }'), `${boards} ${twice}`);
+})(); }
 // ---------- RG3 (pass RA): How Far Will It Go? and Lead the Parade ----------
 // In plain terms: over 2,000 rounds each, a child who follows the lesson's rule is right every time and one who guesses, always does the same thing, or never
 // looks again earns far less; every town can be won one way only; and each game stands in the course of the lesson it plays. Each check meets a planted mistake.

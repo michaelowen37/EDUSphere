@@ -635,7 +635,7 @@ Reviewed to the full standard so far: 285 of 2270 items; first pass only (accura
 |  | 1 | Writing Sentences and Stories | This, that, these and those (`this-that-these-those`) | 0 | Four boots by the door (S6120) | 0 | qra1-this-fit, qra1-this-picture, qra1-this-place, qra1-this-line, qra1-this-move |
 |  | 1 | Writing Sentences and Stories | When and where words (`when-and-where-words`) | 0 | Three hens in the beans (S5397) | 0 | qvw2-when-tells, qvw2-when-line, qvw2-when-order, qvw2-when-day, qvw2-when-way, qvw2-when-mix |
 |  | 1 | Writing Sentences and Stories | Words for names (`words-for-names`) | 0 | Pie for the winner (S5402) | 0 | qvw2-name-who, qvw2-name-tell, qvw2-name-short, qvw2-name-two, qvw2-name-yes, qvw2-name-all |
-|  | 1 | Writing Sentences and Stories | He runs, we run (`he-runs-we-run`) | 0 | The s that fell off (S6125) | 0 | qra1-runs-who, qra1-runs-say, qra1-runs-line, qra1-runs-name, qra1-runs-fix |
+|  | 1 | Writing Sentences and Stories | He runs, we run (`he-runs-we-run`) | 0 | A bump in the blue book (S6125) | 0 | qra1-runs-who, qra1-runs-say, qra1-runs-line, qra1-runs-name, qra1-runs-fix |
 |  | 1 | Writing Sentences and Stories | Fix the sentence (`fix-the-sentence`) | 0 | The card on the handlebars (S5407) | 0 | qvw2-fix-mark, qvw2-fix-stop, qvw2-fix-spell, qvw2-fix-many, qvw2-fix-what, qvw2-fix-done |
 |  | 1 | Writing Sentences and Stories | From an idea to a plan (`from-idea-to-plan`) | 0 | Two words in a pocket (S5412) | 0 | qvw3-plan-list, qvw3-plan-small, qvw3-plan-note, qvw3-plan-where, qvw3-plan-gap |
 |  | 1 | Writing Sentences and Stories | A detail that helps (`say-more`) | 0 | Otto wants soup (S5417) | 0 | qvw3-more-join, qvw3-more-end, qvw3-more-ask, qvw3-more-see, qvw3-more-where, qvw3-more-fit |

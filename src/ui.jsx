@@ -22880,12 +22880,107 @@ function StallGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+// ---------- RG1 (pass RA): Fill the Ten ----------
+// Where things stand on Fill the Ten's board, in its own units (100 wide, 104 tall): the bus's ten windows, two rows of five as on the
+// lesson's ten frame, and the four groups under it. A group stands two and two from the ground up, so a glance tells how many.
+const TEN_BUS_COLORS = ['#F6C948', '#8CC5E8', '#9ED08B', '#C9A7E8', '#F4A9C4', '#7CCFC0'];
+const TEN_CARD = { x: 0.8, step: 20.2, w: 19.2, y: 55, h: 48 };
+const tenWindow = (i) => [3.4 + (i % 5) * 15.3, 6.4 + Math.floor(i / 5) * 18];
+const tenStand = (i) => [1.9 + (i % 2) * 7.8, 32.2 - Math.floor(i / 2) * 7.7];
+// Ten friends for the ten seats, so a full bus is not one child ten times: the turn game's four drawn heads, each with its own hair, in the
+// four real skins, light to dark, and a shirt of their own. Each row is the head, the skin and the shirt.
+const TEN_KIDS = [[0, 0, '#F08C4A'], [1, 1, '#4F96D6'], [2, 2, '#5BB36A'], [3, 3, '#A472C2'], [0, 2, '#F2C230'], [1, 3, '#E57FA0'], [3, 2, '#4FB3A5'], [2, 1, '#F08C4A'], [3, 0, '#5BB36A'], [1, 2, '#A472C2']]
+  .map(([head, skin, shirt]) => ({ ...KID_LOOKS[head], skin: KID_LOOKS[skin].skin, shade: KID_LOOKS[skin].shade, line: KID_LOOKS[skin].line, mouth: KID_LOOKS[skin].mouth, shirt, shirtShade: shirt }));
+// One friend's face, s wide, its top left corner at x, y.
+function TenFace({ look, x, y, s }) { return <g transform={`translate(${x} ${y}) scale(${s / 100})`}><KidFace k={TEN_KIDS[look]} feel="happy" /></g>; }
+// Fill the Ten (kindergarten, Counting). In plain terms: a bus comes with some of its ten seats taken. The child taps the group that just
+// fills it, or drags the group up to the bus, or rings the bell when the bus is full already. tenBuses deals the six buses, tenPick judges a
+// pick and tenSay has every word, all in logic.mjs; this draws them. After a pick that does not fit, the friends who found a seat sit in it
+// and the others are left standing under a red-brown dashed edge, or the seats still empty wear that edge; then everybody goes back, at once
+// if the child taps again. On a bus with its windows covered, that pick opens them, so the seats can be counted. The best counts the buses
+// filled at the first try.
+function TenGame({ round, onScore = null, demo = false }) {
+  const buses = useMemo(() => tenBuses(round), [round]); const uid = useId().replace(/:/g, ''); const calm = prefersReducedMotion();
+  const [k, setK] = useState(0); const [picked, setPicked] = useState(null); const [missed, setMissed] = useState(false); const [away, setAway] = useState(false); const [done, setDone] = useState(false); const [drag, setDrag] = useState(null);
+  const { held, holding, hold, ask, free } = useSpokenHold(); const scene = useRef(null); const first = useRef(0); const back = useRef(null); const timer = useRef(null);
+  const bus = buses[Math.min(k, buses.length - 1)]; const covered = bus.covered && !missed && !(picked && picked.sign === 'right'); const askLine = tenSay('ask', { ...bus, covered });
+  const drop = () => { if (back.current) back.current(); back.current = null; clearTimeout(timer.current); };
+  useEffect(() => { drop(); first.current = 0; setK(0); setPicked(null); setMissed(false); setAway(false); setDone(false); setDrag(null); ask(tenSay('ask', buses[0])); }, [buses]);
+  useEffect(() => drop, []);
+  useEffect(() => { if (done && onScore && first.current > 0) onScore(first.current, 'high'); }, [done]);
+  // The full bus drives off and the next one comes, or the game ends with the last one standing full.
+  const drive = () => {
+    if (k + 1 >= buses.length) { setDone(true); speak(tenSay('end', bus)); return; }
+    setAway(true); held.current = true;
+    timer.current = setTimeout(() => { setAway(false); setPicked(null); setMissed(false); setK(k + 1); ask(tenSay('ask', buses[k + 1])); }, calm ? 250 : 800);
+  };
+  const pick = (what) => {
+    if (held.current || done || away) return; drop(); const r = { what, ...tenPick(bus, what) }; const line = tenSay(r.sign, bus, r.got); if (typeof playTap === 'function') playTap(); setPicked(r);
+    if (r.sign === 'right') { if (!missed) first.current += 1; hold(line, drive); return; }
+    setMissed(true); back.current = afterSaid(line, () => { back.current = null; setPicked(null); });
+  };
+  // A group is tapped, or carried up to the bus: let go anywhere over the bus, it gets on; let go lower down, it goes back to the stop.
+  const down = (e) => { const g = e.target.closest && e.target.closest('[data-ten-group]'); if (!g || held.current || done || away) return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); setDrag({ i: Number(g.getAttribute('data-ten-group')), x0: x, y0: y, x, y, moved: false }); };
+  const slide = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y, moved: drag.moved || Math.hypot(x - drag.x0, y - drag.y0) > 3 }); };
+  const letGo = (e) => { if (!drag) return; const d = drag; setDrag(null); if (e.type !== 'pointercancel' && (!d.moved || d.y < TEN_CARD.y - 1)) pick(d.i); };
+  const again = () => ask(askLine); useAskAgain(again, `${k}|${picked ? picked.what : ''}|${drag ? 1 : 0}`, demo || holding || done || away);
+  const right = !!picked && picked.sign === 'right'; const over = !!picked && (picked.sign === 'many' || picked.sign === 'extra'); const short = !!picked && (picked.sign === 'few' || picked.sign === 'early');
+  const seated = picked ? Math.min(TEN_SEATS, bus.on + picked.got) : bus.on; const next = demo && !picked && !done && !away ? bus.groups.findIndex((n) => bus.on + n === TEN_SEATS) : -1;
+  const words = done ? `${tenSay('end', bus)}${first.current ? ` ${first.current} filled at the first try.` : ''}` : picked ? tenSay(picked.sign, bus, picked.got) : askLine;
+  const color = TEN_BUS_COLORS[k % TEN_BUS_COLORS.length]; const stay = (i) => (picked && picked.what === i ? (over ? picked.left : 0) : bus.groups[i]);
+  return (
+    <div className="edu-game-box" data-ten-on={done ? '' : bus.on} data-ten-seated={seated} data-ten-covered={covered ? '' : undefined} data-ten-sign={picked ? picked.sign : undefined} data-right-hold={right && !done ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: '8px 10px' }}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[tenSay('ask', { on: 7, covered: true }), tenSay('many', { on: 8 }, 7), tenSay('ask', { on: 7 }), `${tenSay('end', bus)} 6 filled at the first try.`]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{s}</p>} speaker={!right && !done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { drop(); setPicked(null); again(); }} />}>
+        <p data-ten-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: right && !done ? B.green : B.ink }}>{words}</p>
+      </SpokenRow>
+      <svg ref={scene} viewBox="0 0 100 104" style={GB_SCENE} role="group" aria-label="A bus with ten seats, and four groups of friends at the stop" onPointerDown={down} onPointerMove={slide} onPointerUp={letGo} onPointerCancel={letGo}>
+        <defs><clipPath id={`${uid}-road`}><rect x="0" y="0" width="100" height="104" rx="4" /></clipPath><clipPath id={`${uid}-seat`}><rect width="14" height="15.6" rx="2" /></clipPath></defs>
+        <g clipPath={`url(#${uid}-road)`}><rect width="100" height="46" fill="#DDF0FA" /><rect y="42" width="100" height="11" fill="#9AA0A6" /><path d="M2 47.6 H98" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="6 5" /><rect y="53" width="100" height="51" fill="#EFE3CB" /><path d="M0 53 H100" stroke="#8A7650" strokeWidth="0.8" />
+          {/* The bus: ten windows, each with its seat, and a cab in front where the bear drives. */}
+          <g key={k} className={calm || k === 0 ? undefined : 'edu-rise'}><g data-demo-look={k > 0 || right ? undefined : ''} role="img" aria-label={covered ? `The windows are covered. ${bus.on} plus a hidden number equals 10.` : `${seated} seats are full and ${TEN_SEATS - seated} are empty`} style={{ transform: away ? 'translateX(112px)' : 'none', transition: calm ? 'none' : 'transform 0.75s ease-in' }}>
+            <path d="M4 2.6 H86 Q98.4 3 98.4 20 V42 Q98.4 45 95 45 H4 Q1 45 1 42 V6 Q1 2.6 4 2.6 Z" fill={color} stroke={B.ink} strokeWidth="1" />
+            <rect x="81.6" y="8" width="14.4" height="17" rx="3" fill="#F4FBFE" stroke={B.ink} strokeWidth="0.8" /><g transform="translate(82.4 11)"><StudentPicture name="bear" size={13} /></g><circle cx="94.6" cy="36" r="2" fill="#FFF7CF" stroke={B.ink} strokeWidth="0.7" />
+            {Array.from({ length: TEN_SEATS }, (_, i) => { const [x, y] = tenWindow(i); const full = i < seated; const fresh = full && i >= bus.on; return (
+              <g key={i} data-ten-seat={full ? 'full' : 'empty'} transform={`translate(${x} ${y})`}>
+                <rect width="14" height="15.6" rx="2" fill="#F4FBFE" stroke={B.ink} strokeWidth="0.8" />
+                {full ? <g clipPath={`url(#${uid}-seat)`}><g key={fresh ? `${picked.what}` : 'on'} className={fresh && !calm ? 'edu-rise' : undefined}><TenFace look={bus.looks[(fresh && picked.what !== 'bell' ? i + picked.what * 3 : i) % 10]} x={-0.6} y={1.6} s={15.2} /></g></g>
+                  : <g><path d="M4 13.8 V7 Q4 4.8 7 4.8 Q10 4.8 10 7 V13.8" fill="#C9D6DE" stroke="#4A6472" strokeWidth="0.8" /><rect x="2.8" y="10.6" width="8.4" height="3.4" rx="1.2" fill="#A9BCC7" stroke="#4A6472" strokeWidth="0.8" /></g>}
+                {short && !full && ['#FFFFFF', B.clay].map((c, n) => <rect key={c} width="14" height="15.6" rx="2" fill="none" stroke={c} strokeWidth={n ? 1.3 : 2.4} strokeDasharray={n ? '3 2' : undefined} />)}
+              </g>); })}
+            {covered && <g><rect x="2.6" y="5.4" width="77" height="35.6" rx="2.4" fill="#3F6E8C" stroke={B.ink} strokeWidth="0.8" /><path d="M2.6 10.4 H79.6 M2.6 36 H79.6" stroke="#8FB6CC" strokeWidth="1.2" /><rect x="7" y="13.6" width="68.4" height="19" rx="3" fill="#FFFFFF" stroke={B.ink} strokeWidth="0.8" /><text x="41.2" y="23.6" fontSize="13" fontWeight="800" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.ink}>{`${bus.on} + ? = 10`}</text></g>}
+            {[17, 80].map((x) => <g key={x}><circle cx={x} cy="45.4" r="5" fill="#3A3F44" stroke={B.ink} strokeWidth="0.8" /><circle cx={x} cy="45.4" r="2" fill="#D5DADF" /></g>)}
+          </g></g>
+        </g>
+        {/* The four groups at the stop. One whose friends have no seat is left with them standing, under the wrong pick's edge. */}
+        {bus.groups.map((n, i) => { const x = TEN_CARD.x + i * TEN_CARD.step; const wrong = over && picked.what === i; const lifted = drag && drag.moved && drag.i === i; const gone = done || away || (picked && picked.what === i && !wrong); return (
+          <g key={`${k}-${i}`} role="button" tabIndex={done ? -1 : 0} data-ten-group={i} data-demo-tap={next === i ? '' : undefined} aria-label={`${n} ${n === 1 ? 'friend' : 'friends'}`} onClick={(e) => { if (e.detail === 0) pick(i); }} onKeyDown={pressKeys(() => pick(i))} style={{ cursor: done ? 'default' : 'grab', visibility: done ? 'hidden' : 'visible' }}>
+            <rect x={x} y={TEN_CARD.y} width={TEN_CARD.w} height={TEN_CARD.h} rx="3" fill="#FFFDF6" stroke={wrong ? B.clay : '#7A5526'} strokeWidth={wrong ? 1.4 : 0.8} strokeDasharray={wrong ? '3 2' : undefined} />
+            {!gone && !lifted && Array.from({ length: stay(i) }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(bus.on + f + i * 3) % 10]} x={x + a} y={TEN_CARD.y + b} s={7.8} />; })}
+            <text x={x + TEN_CARD.w / 2} y={TEN_CARD.y + 44.2} fontSize="7.4" fontWeight="800" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.ink}>{n}</text>
+          </g>); })}
+        {/* The bell on its post, rung when the bus is full as it comes. */}
+        <g role="button" tabIndex={done ? -1 : 0} aria-label="The bell. Ring it when the bus is full." data-ten-bell="" data-demo-look={k > 0 || right ? '' : undefined} onClick={() => pick('bell')} onKeyDown={pressKeys(() => pick('bell'))} style={{ cursor: done ? 'default' : 'pointer', visibility: done ? 'hidden' : 'visible' }}>
+          <rect x="82" y="55" width="17.4" height="48" rx="3" fill="#FFFDF6" stroke="#7A5526" strokeWidth="0.8" /><path d="M90.7 60 V64" stroke="#7A5526" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M84.6 82 Q86.6 79.6 86.6 73 Q86.6 64.6 90.7 64.6 Q94.8 64.6 94.8 73 Q94.8 79.6 96.8 82 Z" fill="#F2C14E" stroke="#7A5A10" strokeWidth="1" strokeLinejoin="round" /><circle cx="90.7" cy="84.4" r="2.2" fill="#C8922A" stroke="#7A5A10" strokeWidth="0.9" /><path d="M88.6 77 Q89 69.6 90.4 68" fill="none" stroke="#FFF6E4" strokeWidth="1.3" strokeLinecap="round" />
+          <path d="M84.8 91 q-1.4 3 0 6 M96.6 91 q1.4 3 0 6 M88 92.4 q-0.8 1.6 0 3.2 M93.4 92.4 q0.8 1.6 0 3.2" fill="none" stroke="#7A5526" strokeWidth="0.9" strokeLinecap="round" />
+        </g>
+        {/* At the end every bus that left full is parked below, each in its own color with its ten friends. */}
+        {done && <g className={calm ? undefined : 'edu-rise'} role="img" aria-label="Six full buses">{buses.map((_, i) => <g key={i} data-ten-parked="" transform={`translate(${3 + (i % 3) * 32} ${60 + Math.floor(i / 3) * 22})`}><path d="M1 0 H26 Q30 0.6 30 6 V14 H1 Q0 14 0 13 V1 Q0 0 1 0 Z" fill={TEN_BUS_COLORS[i]} stroke={B.ink} strokeWidth="0.8" />{Array.from({ length: TEN_SEATS }, (_s, f) => <circle key={f} cx={3.2 + (f % 5) * 4.6} cy={4 + Math.floor(f / 5) * 5} r="1.9" fill={TEN_KIDS[(f + i) % 10].skin} stroke={B.ink} strokeWidth="0.5" />)}<circle cx="6" cy="14.4" r="2.2" fill="#3A3F44" /><circle cx="24" cy="14.4" r="2.2" fill="#3A3F44" /></g>)}</g>}
+        {drag && drag.moved && <g pointerEvents="none">{Array.from({ length: bus.groups[drag.i] }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(bus.on + f + drag.i * 3) % 10]} x={drag.x + a - 9} y={drag.y + b - 32} s={7.8} />; })}</g>}
+      </svg>
+      {gameDots(buses.length, k, done, 'Bus')}
+      <Done show={done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
   hitch: HitchGame, drum: DrumGame,
   // GD (pass QZ)
-  swap: SwapGame, stall: StallGame };
+  swap: SwapGame, stall: StallGame,
+  // RG1 (pass RA)
+  ten: TenGame };
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -22908,6 +23003,8 @@ function gameInstructionsAll(game) {
   if (game.kind === 'swap' && game.swap === 'ladder') return 'The picture shows the next word. Change one letter, put a letter in, or drag a letter out to the box, and the old word turns into the new one. You can also tap a letter and then tap its place. A wrong word is sounded out, and then your old word comes back. Eight new words take you up the ladder, and words right the first time are the better score.';
   if (game.kind === 'swap') return 'The picture shows the next word. Drag one letter to its place, and the old word turns into the new one. You can also tap a letter and then tap its place. A wrong word is sounded out, and then your old letter comes back. Six new words fill the line, and words right the first time are the better score.';
   if (game.kind === 'stall') return 'Someone asks for flowers. Tap a bundle of ten or a loose flower to put it on the counter, or drag it there, and tap it again to take it back. When the counter has just enough, tap the bell. If you need more loose flowers, open a bundle. Four people come, and orders right the first time are the better score.';
+  // RG1 (pass RA)
+  if (game.kind === 'ten') return 'A bus has ten seats, and some friends are on it. Tap the group that fills the empty seats, or drag it to the bus. If the bus is full when it comes, ring the bell. On the last two buses the windows are covered, so think of the number that makes ten. Six buses come, and buses filled at the first try are the better score.';
   if (game.kind === 'savejar') return 'Something to save for, its price, and how much goes in the jar each week. Tap how many weeks it takes to reach the goal line, and watch the jar fill to it, a stripe for every week. Six goals, and the clock counts up.';
   if (game.kind === 'breakeven') return 'A small business with its fixed costs for a month, the price of one item and what each costs to make. The chart draws the revenue line and the total-cost line; tap how many it must sell to break even, where the lines cross. Six businesses, and the clock counts up.';
   if (game.kind === 'tool') return 'A job is named, and three tools appear. Tap the tool that worker uses. Six jobs, and the clock counts up. Drag the question onto its tool, tap the tool, or press its number.';
@@ -23675,7 +23772,9 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   // GC (pass QZ): the trains that left with no wrong car, and the beats or cards that came right the first time.
   set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], hitch: ['train', 'trains'], drum: ['right', 'right'],
   // GD (pass QZ): right the first time.
-  swap: ['first try', 'first tries'], stall: ['first try', 'first tries'] };
+  swap: ['first try', 'first tries'], stall: ['first try', 'first tries'],
+  // RG1 (pass RA): buses filled at the first try.
+  ten: ['first try', 'first tries'] };
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
@@ -23706,6 +23805,8 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'swap' && game.swap === 'ladder') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g stroke="#8A5A22" strokeWidth="2.6" strokeLinecap="round"><path d="M9 3 V38 M31 3 V38" /><path d="M9 8 H31 M9 34 H31" /></g>{['a', 'b'].map((t, i) => <g key={t}><rect x="13" y={11 + i * 11} width="14" height="10" rx="2.5" fill={i ? '#FFFFFF' : B.greenSoft} stroke={k} strokeWidth="1.2" /><text x="20" y={16.4 + i * 11} fontSize="9" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">{t}</text></g>)}</svg>;
   if (game && game.kind === 'swap') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{['c', 'a', 't'].map((t, i) => <g key={t}><rect x={2 + i * 12.4} y="23" width="11.2" height="13" rx="2.5" fill="#FFFFFF" stroke={k} strokeWidth="1.2" /><text x={7.6 + i * 12.4} y="29.6" fontSize="10" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">{t}</text></g>)}<g transform="rotate(-9 13 10)"><rect x="6" y="3" width="12.4" height="13.6" rx="2.5" fill={B.greenSoft} stroke={B.green} strokeWidth="1.6" /><text x="12.2" y="9.8" fontSize="10.5" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={B.green} fontFamily="sans-serif">h</text></g></svg>;
   if (game && game.kind === 'stall') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{[0, 1, 2, 3].map((i) => <path key={i} d={`M${2 + i * 9} 3 h9 v6 a4.5 3.4 0 0 1 -9 0 Z`} fill={i % 2 ? '#FFF6E4' : '#3F8F7A'} stroke="#24574A" strokeWidth="1" />)}<path d="M4 12 V37 M36 12 V37" stroke="#8B5A2B" strokeWidth="2" /><g transform="translate(7.5 12) scale(0.78 0.48)"><StallBundle x={0} y={0} tone={0} /></g><rect x="2" y="32" width="36" height="6" rx="1.5" fill="#E3B878" stroke="#7A5526" strokeWidth="1.1" /></svg>;
+  // RG1 (pass RA): Fill the Ten's tile is a yellow bus, two rows of five windows, eight of them full.
+  if (game && game.kind === 'ten') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M3 8 H33 Q38 9 38 18 V29 H3 Q1.5 29 1.5 27 V10 Q1.5 8 3 8 Z" fill="#F6C948" stroke={k} strokeWidth="1.2" />{Array.from({ length: 10 }, (_, i) => <g key={i} transform={`translate(${3.4 + (i % 5) * 6.1} ${10.4 + Math.floor(i / 5) * 8})`}><rect width="5.2" height="6.6" rx="1" fill="#F4FBFE" stroke={k} strokeWidth="0.8" />{i < 8 && <circle cx="2.6" cy="3.6" r="2" fill={['#8D5524', '#F5CBA7', '#C68642'][i % 3]} stroke={k} strokeWidth="0.6" />}</g>)}<circle cx="10" cy="30" r="3.4" fill={k} /><circle cx="31" cy="30" r="3.4" fill={k} /><circle cx="10" cy="30" r="1.2" fill="#fff" /><circle cx="31" cy="30" r="1.2" fill="#fff" /></svg>;
   if (game && game.kind === 'because') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="22" height="4" rx="1.5" fill={k} opacity="0.85" /><rect x="9" y="18" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /><rect x="9" y="25" width="22" height="4" rx="1.5" fill="none" stroke={k} strokeWidth="1" /><rect x="9" y="32" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /></svg>;
   if (game && game.kind === 'reason') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="11" width="22" height="5" rx="2" fill={k} opacity="0.85" /><path d="M9 23h14" stroke={k} strokeWidth="1.5" strokeLinecap="round" /><path d="M26 21l3 3 5-5" fill="none" stroke={B.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M9 29h10" stroke={k} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   if (game && game.kind === 'recall') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="9" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="21" y="10" width="10" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="9" y="18" width="11" height="5" rx="1.5" fill={k} opacity="0.7" /><rect x="9" y="26" width="22" height="5" rx="1.5" fill="none" stroke={B.green} strokeWidth="1.2" strokeDasharray="2 1.5" /><text x="25" y="22.5" fontSize="7" fontWeight="700" fill={B.green}>?</text></svg>;
@@ -27689,8 +27790,8 @@ function EduSphereScreens() {
             </div>
           );
         })()}
-        {/* Let's Play: the same fold as Let's Color, for games. One more game for every course
-            mastered; a game rests like a picture does. Harder games wait for the grade that suits them. */}
+        {/* Let's Play: the same fold as Let's Color, for games. A young learner's games open
+            after their lessons, an older student's when the course is mastered; a game rests like a picture does. Harder games wait for the grade that suits them. */}
         {(() => {
           // Young learners get the games of their early-years courses and the Star; older students get the games of their own
           // courses, the matching-pairs decks (fractions, roots, elements, dates, formulas) and Pong, so play reaches every age
@@ -27699,11 +27800,12 @@ function EduSphereScreens() {
           const mapArt = typeof window !== 'undefined' && Array.isArray(window.__eduMapArt) ? window.__eduMapArt : [];
           // The list lives in logic since pass MC (playList), so the rules test reads the same list a child sees: older lists take
           // turns between kinds (2026-09-23, Mikey), and the most playful game that may open on day one leads (2026-10-02; pass MC).
-          const games = playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt });
+          const games = playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt, events: record.events });
           if (!games.length) return null;
           // A game opens when its course is finished (2026-09-24, Mikey): each course has its own, so finishing one always brings
           // something new, and the walk-through opens them all. Since pass MM (Q45) an early-years course's game opens when every
-          // lesson is passed once; logic decides it (courseGameOpen), and the note above the tiles says which (playLockedNote).
+          // lesson is passed once, and since pass RA (Q170) right after the lesson the game plays, with a maze open from day one; logic
+          // decides it all (unlockedGameIds), and the note above the tiles says which (playLockedNote).
           const openIds = unlockedGameIds(record.events, games); const isOpen = (g) => record.preview || openIds.has(g.id); const open = openSubject === '__play';
           const restLeft = (g) => (record.preview ? 0 : Math.max(0, ((colorState[`play:${g.id}`] || {}).restUntil || 0) - colorNow));
           const anyReady = games.filter(isOpen).some((g) => restLeft(g) === 0);

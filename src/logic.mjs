@@ -2889,13 +2889,13 @@ export const LETTER_PICTURES = 'abcdefghijklmnopqrstuvwxyz'.split('').map((ch) =
 export const COLORING_PICTURES = DRAWINGS.flatMap((pic, i) => (LETTER_PICTURES[i] ? [pic, LETTER_PICTURES[i]] : [pic])).concat(LETTER_PICTURES.slice(DRAWINGS.length));
 export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod = MODULES.find((x) => x.id === pic.slice(7)); return mod ? mod.title : 'Picture'; } return pic === 'my-name' ? 'My name' : pic.startsWith('letter-') ? `Letter ${pic.slice(-1).toUpperCase()}` : pic.replace(/-/g, ' '); }
 
-// Let's Play: small games that need no words, one to start with and one more for every course
-// mastered. A game keeps the coloring clock: the play time for the student's age, then its rest (playSecondsFor and restMinutesFor). The list is
+// Let's Play: small games that need no words, one to start with, one more after each lesson a young game
+// plays, and one or more for every course mastered from grade 3 up. A game keeps the coloring clock: the play time for the student's age, then its rest (playSecondsFor and restMinutesFor). The list is
 // in the order they unlock; a game with a minGrade waits for a student whose courses reach it.
 // after (pass QZ, engineer GA) names the lesson a young game plays, by its id, or every lesson it draws on when there are several:
-// the ones that say its rule and show its pictures. All of them are in the course that owns the game. It opens nothing by itself
-// while GAME_SWITCHES.afterLesson is off (below, beside unlockedGameIds); a game from pre-K 3 to grade 2 with no after plays the
-// whole course, or something no lesson of it teaches, and waits for the course's end either way.
+// the ones that say its rule and show its pictures. All of them are in the course that owns the game. Since pass RA (Mikey's answer
+// to Q170) the game opens as soon as each of them is passed once (GAME_SWITCHES.afterLesson, below, beside unlockedGameIds); a game
+// from pre-K 3 to grade 2 with no after plays the whole course, or something no lesson of it teaches, and waits for the course's end.
 export const GAMES = [
   // The early games (2026-09-23, Mikey): titles in capitals, no two of a kind side by side, and the connect-the-dots
   // pictures grow from four dots to twelve down the list, so the last is the most complex. The name game is gone.
@@ -3084,6 +3084,8 @@ export const GAMES = [
   { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
   { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
   { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
+  // RG1 (pass RA)
+  { id: 'ten-counting-k', kind: 'ten', title: 'Fill the Ten', ten: 'bus', young: true, minGrade: 'K', after: 'making-ten' },   // Counting: every number has a partner that makes ten, and a full bus has ten friends on it
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3113,7 +3115,9 @@ export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots
   // GC (pass QZ)
   'hitch', 'drum',
   // GD (pass QZ)
-  'stall', 'swap'];
+  'stall', 'swap',
+  // RG1 (pass RA)
+  'ten'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
 // one, and only a game that can open then may lead (playList). With no game allowed to lead, the list keeps its order.
 export function funFirst(games, canLead = () => true) {
@@ -3692,6 +3696,14 @@ const INTROS = {
     { say: 'Not enough loose flowers? Open a bundle, and out come ten.', act: 'look' },
     { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
   ],
+  // RG1 (pass RA): Fill the Ten. The pointer rests on the bus while its seats are counted, taps the group that fills it, and rests on the bell.
+  ten: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! This bus has ten seats, and it goes when every seat is full.`, act: 'look' },
+    { say: 'Count the empty seats on the bus.', act: 'look', ask: 'before' },
+    { say: 'Now tap the group that fills them all.', act: 'tap' },
+    { say: 'Is a bus full when it comes? Then ring the bell, and off it goes.', act: 'look' },
+    { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
+  ],
 };
 // The lines a game says as it opens, in order, its closing line last (Mikey's "If you wish to hear these instructions again" line,
 // with the speaker named, since his later note gives the speaker that job; since pass MQ the youngest games close with his choice
@@ -3802,6 +3814,7 @@ export function gameItems(game, round, n = 3) {
     case 'deal': return from(dealRounds(round), (q) => [q.what, q.price, q.pct, q.off]);
     case 'swap': return from(swapRounds(round, game.swap), (q) => [q.from, q.to]);   // GD (pass QZ)
     case 'stall': return from(stallDay(round).orders);   // GD (pass QZ)
+    case 'ten': return from(tenBuses(round), (q) => q.on);   // RG1 (pass RA)
     case 'savejar': return from(savejarRounds(round), (q) => [q.what, q.goal, q.weekly]);
     case 'tool': return from(toolRounds(round), (q) => q.job);
     case 'ledger': return from(ledgerRounds(round), (q) => q.item);
@@ -4051,6 +4064,7 @@ export const DEMO_ROUNDS = {
   'swap-letters-k': 500,
   'stall-numbers-1': 501,
   'swap-reading-1': 500,
+  'ten-counting-k': 501,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -5402,6 +5416,49 @@ export function swapEnd(steps, kind) { return kind === 'ladder' ? 'You are at th
 // A word's drawing: the cat is a sign-in animal and every other word is an icon.
 export const swapPicture = (w) => (QR5_PICS.has(w) ? { kind: 'pic', name: w } : { kind: 'icon', name: w });
 // -----------------------------------------------------------------------------------------------------------------
+// Fill the Ten (pass RA, engineer RG1: the game of kindergarten's Counting, after Making ten). In plain terms: a bus has ten seats, in two
+// rows of five like the lesson's ten frame. Some friends are on it, four groups wait at the stop, and the child picks the group that just
+// fills it: the number's partner in making ten. Six buses come. One of the second, third and fourth is full already, so the child rings the
+// bell, since ten and zero are partners too. On the last two the windows are covered and only the number sentence shows, 8 + ? = 10, so the
+// partner has to be known, or worked out on ten fingers. A group that does not fit costs nothing but a moment: whoever has a seat sits
+// down, whoever has none is left standing, and they all go back.
+// -----------------------------------------------------------------------------------------------------------------
+export const TEN_SEATS = 10;
+export const TEN_BUSES = 6;
+const TEN_TEENS = ['eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen'];   // the sums a bus that is too full can come to
+// The buses of one game, fixed by its round number. on is how many friends are on the bus, groups the four that wait and covered whether
+// its windows are. Five buses need a partner and no number comes twice, from two to eight, so no group is bigger than nine. The first bus has
+// four empty seats at the most. The group one too many and the group one too few always wait beside the right one. The fourth is the number
+// on the bus itself, the usual mix-up, or a number next door to the other three, turn about, so neither the size of a group nor its place
+// among the four ever gives the answer.
+export function tenBuses(round) {
+  const rnd = lcgRandom(round * 40503 + 977); const pick = (list) => list[Math.floor(rnd() * list.length)];
+  const first = pick([6, 7, 8]); const rest = shuffle(rnd, [2, 3, 4, 5, 6, 7, 8].filter((n) => n !== first)); const full = 1 + Math.floor(rnd() * 3); const turn = Math.floor(rnd() * 2);
+  return Array.from({ length: TEN_BUSES }, (_, k) => {
+    const on = k === 0 ? first : k === full ? TEN_SEATS : rest.pop(); const need = TEN_SEATS - on; let groups;
+    if (need === 0) groups = shuffle(rnd, [1, 2, 3, 4, 5, 6]).slice(0, 4);
+    else { const near = [need - 1, need, need + 1]; const beside = [need - 2, need + 2].filter((n) => n >= 1 && n <= 9); groups = [...near, (k + turn) % 2 && !near.includes(on) ? on : pick(beside)]; }
+    return { on, groups: shuffle(rnd, groups), covered: k >= TEN_BUSES - 2, looks: shuffle(rnd, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) };
+  });
+}
+// What a pick does: what is a group's place among the four, or bell. right when the bus has just ten; many, few and early when it has not;
+// extra when a full bus is given somebody more. left is how many are standing, or how many seats are empty.
+export function tenPick(bus, what) {
+  const got = what === 'bell' ? 0 : bus.groups[what]; const all = bus.on + got; const sign = all === TEN_SEATS ? 'right' : what === 'bell' ? 'early' : bus.on === TEN_SEATS ? 'extra' : all > TEN_SEATS ? 'many' : 'few';
+  return { sign, got, left: Math.abs(TEN_SEATS - all) };
+}
+// What the voice says. The ask is the same for every bus, so it never tells that one is full; a wrong pick hears its own sum, and never the
+// number that fits.
+export function tenSay(what, bus, got = 0) {
+  const name = (n) => (n > TEN_SEATS ? TEN_TEENS[n - 11] : NUMBER_NAMES[n]); const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const on = cap(name(bus.on)); const all = bus.on + got; const left = Math.abs(TEN_SEATS - all);
+  if (what === 'ask') return bus.covered ? `The windows are covered! ${on} plus a hidden number equals ten. Make ten!` : `${on} friends are on this bus. Make ten, and off it goes!`;
+  if (what === 'right') return got ? `${on} and ${name(got)} make ten. The bus is full!` : 'Ten and zero make ten. This bus was full already!';
+  if (what === 'many') return `${on} and ${name(got)} make ${name(all)}. ${left === 1 ? 'One friend has' : `${cap(name(left))} friends have`} no seat.`;
+  if (what === 'few') return `${on} and ${name(got)} make ${name(all)}. ${left === 1 ? 'One seat is' : `${cap(name(left))} seats are`} still empty.`;
+  if (what === 'extra') return `Every seat is full. ${got === 1 ? 'One friend has' : `${cap(name(got))} friends have`} no seat.`;
+  if (what === 'early') return 'Not yet. Some seats are still empty.';
+  return 'Six full buses! Every one has ten friends on it.';
+}
 // The Flower Stall (pass QZ, builder GD: the game of grade 1's Numbers to 120). In plain terms: a stall has flowers tied in bundles of ten
 // and some loose ones. A customer asks for a number of flowers, and the child puts just that many on the counter. When the loose ones run
 // short a bundle is opened: off comes the band, and ten loose flowers come out, as in the lesson Open a ten. The number of flowers never changes
@@ -112545,7 +112602,8 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 }
 
 // ---------- A game for every course (2026-09-24, Mikey, pass CO) ----------
-// Every course has its own game, or two, chosen to suit its subject and grade; finishing the course unlocks them. Inside a
+// Every course has its own game, or two or three, chosen to suit its subject and grade; finishing the course unlocks them, and
+// from pre-K 3 to grade 2 a game opens as soon as the lesson it plays is passed (pass RA, Mikey's answer to Q170). Inside a
 // grade the same kind is avoided wherever today's kinds allow (docs/GAMES-PLAN.md lists the repeats that new kinds will
 // replace), and a course's two games are different kinds. The starter is open from the first day, and so is the first
 // game on a student's list, so there is always something to play.
@@ -112677,34 +112735,58 @@ export const COURSE_GAMES = {
   'science-2': ['pairs-more'],
   'first-steps-pk': ['pairs-first-steps', 'dots-fish', 'drum-first-steps'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
   'first-sounds-pk': ['spot-first-sounds', 'hitch-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
-  'counting-k': ['maze-small'],
+  'counting-k': ['maze-small', 'ten-counting-k'],   // Fill the Ten since pass RA: a bus with ten seats, as Making ten's frame has ten spaces
   'letters-k': ['swap-letters-k'],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
   'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
 };
+// The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
+// rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). moved is the one word that
+// carries a move out: while it is false the game stays where it was and names no lesson, and nothing else reads the row. after is the
+// lesson of its new course that the game plays. The first three moved in passes QV and QZ and are here for the children who had them.
+export const GAME_MOVES = [
+  { game: 'jump-sums', from: 'music-1', to: 'adding-1', moved: true },
+  { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k', moved: true },
+  { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1', moved: true },
+  // Catch the Circles goes to Counting, after Shapes. It waits for Looking at the world's own new game (Keep Him Cool), since no course
+  // is ever left without a game: say true in the join that brings it.
+  { game: 'catch-circles', from: 'science-k', to: 'counting-k', after: 'shapes', moved: false },
+  // Balance the Scale goes to Adding and subtracting to 20, after The equal sign, which is taught on a balance. It waits for How things
+  // move, change and grow's own new game (How Far Will It Go?), the same way.
+  { game: 'balance-ten', from: 'science-1', to: 'adding-1', after: 'the-equal-sign', moved: false },
+];
+// Carry the moves out on the two lists above: the game leaves the first course, joins the second and takes the lesson it plays there.
+export function moveGames(moves, courseGames, games) {
+  for (const m of moves) if (m.moved) {
+    courseGames[m.from] = (courseGames[m.from] || []).filter((id) => id !== m.game);
+    if (!(courseGames[m.to] || []).includes(m.game)) courseGames[m.to] = [...(courseGames[m.to] || []), m.game];
+    const g = games.find((x) => x.id === m.game); if (g && m.after) g.after = m.after;
+  }
+}
+moveGames(GAME_MOVES, COURSE_GAMES, GAMES);
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up
 // (pass MC), so an older student always has a game to play while every course keeps one of its own to unlock.
 export const STARTER_GAMES = ['dots-star', 'pong'];
 // Mikey's day-one exception (pass MC, answering pass MB's question about a pre-K child with Listen and Point): "I think that's
 // a good setup as long as the rest of the courses unlock a new game." Step on the Circles may open on day one, though it is
-// Listen and Point's only game; no other course's only game ever opens before the course is finished.
+// Listen and Point's only game (it was then); no other course's only game opened before the course was finished.
 export const DAY_ONE_EXCEPTIONS = ['path-circles'];
-// Games that do not lead on day one though their course owns another (pass QZ, engineer GA). In plain terms: a course that gains a
-// second game may, by the rule above, open one of them on a child's very first day. Pass QZ's moves and new games would have done that
-// for grade 1 (Catch the Hexagons in place of House, before her course has said what a hexagon is), for a child who begins in pre-K 3 with
-// every course on (the same hexagons, at three), and for music alone (Big Maze, which Q170 asks Mikey about). So these wait for their
-// course, and every young child's first day is what it was before pass QZ. The second switch below lets the mazes through.
-export const DAY_ONE_WAITS = ['catch-hexagons', 'catch-circles', 'maze-small', 'maze-big'];
-// Two switches, both off until Mikey answers Q170 (pass QZ, engineer GA). In plain terms: they change when a young child's games open,
-// and turning one on is the whole change; no screen reads them, only the three functions below.
+// The two young games that may open before the lesson they name (pass RA, engineer RG1). In plain terms: a course that owns two games
+// may open one of them on a child's very first day, but since Mikey's answer to Q170 a young game opens right after its own lesson, so
+// opening it any sooner would only be playing what nobody has taught. These two did it before that answer, and a game a child has had
+// open never locks again: Step on the Circles (his own exception, above) and Kite, for a child with Very First Steps and no other
+// course. Every other young game that names its lesson waits for it. (Pass QZ kept a list of four that waited, DAY_ONE_WAITS: the two
+// mazes are open from day one now, and Catch the Hexagons and Catch the Circles each name a lesson, so the rule holds them.)
+export const DAY_ONE_BEFORE_LESSON = [...DAY_ONE_EXCEPTIONS, 'dots-kite'];
+// Two switches, both on since pass RA: Mikey, December 31, 2026, to Q170, "Yes, and mazes on day one". No screen reads them, only the
+// functions below; a test turns them off to read how it was before.
 //   afterLesson: from pre-K 3 to grade 2 a game opens as soon as the lessons it plays (its after, in GAMES) are each passed once, so
-//     Rhyme time passed brings All Aboard that afternoon. Off, it waits for the course's first celebration, as since pass MM. A
-//     game with no after waits for the celebration either way.
+//     Rhyme time passed brings All Aboard that afternoon. A game with no after waits for the course's first celebration.
 //   mazesFromDayOne: Maze is open from the first day for a child with a kindergarten course, and Big Maze with a grade 1 course, as
-//     plain fun beside the Star, whatever course owns them. Off, each opens with its course.
-export const GAME_SWITCHES = { afterLesson: false, mazesFromDayOne: false };
+//     plain fun beside the Star, whatever course owns them.
+export const GAME_SWITCHES = { afterLesson: true, mazesFromDayOne: true };
 export const DAY_ONE_MAZES = { 'maze-small': 'K', 'maze-big': '1' };
 // The lessons a game plays, always as a list; empty when it names none.
 export function gameLessons(game) { return game && game.after ? [].concat(game.after) : []; }
@@ -112713,15 +112795,18 @@ function isDayOneMaze(game, switches) { return !!game && !!switches.mazesFromDay
 const GAME_COURSE = new Map(Object.entries(COURSE_GAMES).flatMap(([cid, ids]) => ids.map((id) => [id, cid])));
 export function gameCourse(gameId) { return GAME_COURSE.get(gameId) || null; }
 // A game may open on day one when it is a starter, Mikey's exception, or a game whose course owns another game on the same list,
-// so finishing that course still opens something new.
+// so that course still has something new to open. A young game that names its lesson waits for the lesson (DAY_ONE_BEFORE_LESSON, above).
 export function canOpenOnDayOne(game, list = [], switches = GAME_SWITCHES) {
   if (!game) return false;
   if (isDayOneMaze(game, switches)) return true;
-  if (DAY_ONE_WAITS.includes(game.id)) return false;
   if (STARTER_GAMES.includes(game.id) || DAY_ONE_EXCEPTIONS.includes(game.id)) return true;
   const cid = gameCourse(game.id);
+  if (gameLessons(game).length && gameOpensAtFirstPass(getCourse(cid)) && !DAY_ONE_BEFORE_LESSON.includes(game.id)) return false;
   return !!cid && list.some((g) => g.id !== game.id && gameCourse(g.id) === cid && !isDayOneMaze(g, switches));
 }
+// The one course game that opens on day one is the front of the list (funFirst), and a maze open from day one never takes that place:
+// it is open by itself, and the game that led before the mazes opened (House, for grade 1) still leads and stays open.
+function mayLead(game, list, switches) { return !isDayOneMaze(game, switches) && canOpenOnDayOne(game, list, switches); }
 // The Let's Play list for one student (pass MC moved it here from the screen, so the rules test reads what a child sees). The
 // student's top grade decides which games suit them. A young learner sees every game of their courses and the starters. An
 // older student sees every game of their courses that is not one of the youngest's, the decks, Pong, Quick fire, order and
@@ -112733,18 +112818,20 @@ export function canOpenOnDayOne(game, list = [], switches = GAME_SWITCHES) {
 // games that course unlocked stay on the list (until pass MC finishing it emptied Let's Play from pre-K 3 to grade 1). A child
 // with early-years courses and an older one keeps the early courses' games too once the older list takes over (the code check's
 // second read: Very First Steps beside Money That Works left only Pong and the price game).
-export function playList({ courses = [], young = false, preview = false, mapArt = [], switches = GAME_SWITCHES } = {}) {
+// Since pass RA the screen hands it the child's record (events), and a game that moved to another course stays on the list of a child
+// who had it open where it was (keptGames, below).
+export function playList({ courses = [], young = false, preview = false, mapArt = [], switches = GAME_SWITCHES, events = null } = {}) {
   const early = (c) => stageForGrade(c.grade) === 'early';
   if (!young && courses.length > 0 && courses.every(early)) young = true;
   if (young && !preview && courses.some(early)) courses = courses.filter(early);
   const top = topGrade(courses);
-  const enrolled = new Set(courses.map((c) => c.id)); const modules = courses.flatMap((c) => c.modules);
+  const enrolled = new Set(courses.map((c) => c.id)); const modules = courses.flatMap((c) => c.modules); const kept = events ? keptGames(events, enrolled) : [];
   const ownCourse = (g) => { const c = getCourse(gameCourse(g.id)); return c && stageForGrade(c.grade) !== 'early' && !g.young; };
   const olderGame = (g) => g.deck || g.kind === 'pong' || g.kind === 'sprint' || g.kind === 'order' || ((g.rule || g.jump || g.map || g.balance) && !g.young) || ownCourse(g);
   const earnedEarly = (g) => { const c = getCourse(gameCourse(g.id)); return !!c && enrolled.has(c.id) && stageForGrade(c.grade) === 'early'; };
-  const listed = gamesFor(top).filter((g) => (young || olderGame(g) || earnedEarly(g)) && (preview || STARTER_GAMES.includes(g.id) || enrolled.has(gameCourse(g.id)) || (isDayOneMaze(g, switches) && courses.some((c) => c.grade === DAY_ONE_MAZES[g.id]))) && (!g.map || preview || mapArt.includes((mapFor(g.map) || {}).art)) && (g.kind !== 'sprint' || sprintPool(modules, g).length > 0));
+  const listed = gamesFor(top).filter((g) => kept.includes(g.id) || (young || olderGame(g) || earnedEarly(g)) && (preview || STARTER_GAMES.includes(g.id) || enrolled.has(gameCourse(g.id)) || (isDayOneMaze(g, switches) && courses.some((c) => c.grade === DAY_ONE_MAZES[g.id]))) && (!g.map || preview || mapArt.includes((mapFor(g.map) || {}).art)) && (g.kind !== 'sprint' || sprintPool(modules, g).length > 0));
   const ordered = young ? listed : spreadKinds(listed);
-  return funFirst(ordered, (g) => canOpenOnDayOne(g, ordered, switches));
+  return funFirst(ordered, (g) => mayLead(g, ordered, switches));
 }
 // When a course's own games open (pass MM, Mikey's answer to Q45, "Q45 - yes C"): from pre-K 3 to grade 2, the early years, at
 // the course's first celebration, when every lesson is passed once and its first long story opens, since a young child feels a
@@ -112755,29 +112842,38 @@ export function courseGameOpen(progress, course) {
   if (!progress || !course || !course.modules || !course.modules.length) return false;
   return gameOpensAtFirstPass(course) ? isCourseCompleted(progress.passedIds, course) : isCourseFinished(progress.masteredIds, course);
 }
-// Which games on a student's list are open: the starters, the list's first game when it may open on day one, every game of a
-// course whose games are open (courseGameOpen above), and since pass MC every game the student has played (a played event), so a
-// game open on day one never locks again when a new course moves a more playful game to the front. With afterLesson on (GAME_SWITCHES),
-// a young game whose lessons are each passed once is open too. If Mikey picks that, two lines of words want a look: playLockedNote's
-// (below), which says that finishing the course opens a game, and the report's.
+// The games a child had open in the course they were in before they moved, for the courses the child still has: opened there by its
+// course's celebration, or played (pass RA, Mikey's answer to Q170 kept whole: a game a child had open never locks again). A game that
+// moves takes a row in GAME_MOVES, and this keeps it for every child who had earned it. progress is handed in where it is worked out already.
+export function keptGames(events, enrolled = null, progress = deriveProgress(events)) {
+  const played = new Set(activeEvents(events).filter((e) => e.type === 'played' && e.game).map((e) => e.game));
+  return GAME_MOVES.filter((m) => m.moved && (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseGameOpen(progress, getCourse(m.from)))).map((m) => m.game);
+}
+// Which games on a student's list are open: the starters, the list's first game when it may open on day one, the maze that is open from
+// day one, every young game whose lessons are each passed once (GAME_SWITCHES), every game of a course whose games are open
+// (courseGameOpen above), every game that was open before it moved (keptGames), and since pass MC every game the student has played (a
+// played event), so a game open once never locks again when a new course moves a more playful game to the front.
 export function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
   const progress = deriveProgress(events);
-  const open = new Set(STARTER_GAMES); if (list[0] && canOpenOnDayOne(list[0], list, switches)) open.add(list[0].id);
+  const open = new Set(STARTER_GAMES); if (list[0] && mayLead(list[0], list, switches)) open.add(list[0].id);
   for (const g of list) if (isDayOneMaze(g, switches)) open.add(g.id);
   if (switches.afterLesson) for (const g of GAMES) { const need = gameLessons(g); if (need.length && need.every((id) => progress.passedIds.includes(id)) && gameOpensAtFirstPass(getCourse(gameCourse(g.id)))) open.add(g.id); }
   for (const e of activeEvents(events)) if (e.type === 'played' && e.game) open.add(e.game);
   for (const c of COURSES) if (courseGameOpen(progress, c)) for (const id of COURSE_GAMES[c.id] || []) open.add(id);
+  for (const id of keptGames(events, null, progress)) open.add(id);
   return open;
 }
 // The line a reader sees above Let's Play's tiles while one is locked (pass MC; worded by stage since pass MM, with Q45): it says
-// what opens the locked tiles. An early-years course opens its game when every module is passed once, the moment Mikey's Let's
-// Read line calls finishing every module ("Finishing every module within a course unlocks a story which ties all of the
-// concepts together."); from grade 3 up a course's game waits for every star, which a reader's lessons call Mastered. Null
-// when nothing on the list is locked behind a course.
+// what opens the locked tiles. From grade 3 up a course's game waits for every star, which a reader's lessons call Mastered. A game of
+// the early years opens after its own lesson since pass RA (Mikey's answer to Q170), or, when it names none, when every module is passed
+// once, the moment Mikey's Let's Read line calls finishing every module; no screen shows those words today, since a young learner sees
+// no strip. Null when nothing on the list is locked behind a course.
 export function playLockedNote(locked = []) {
-  const stages = (locked || []).map((g) => getCourse(gameCourse(g.id))).filter(Boolean).map(gameOpensAtFirstPass);
-  if (!stages.length) return null;
-  if (stages.every(Boolean)) return 'Finishing every module within a course unlocks a new game.';
-  if (!stages.some(Boolean)) return 'Mastering every module within a course unlocks a new game.';
-  return 'Finishing every module within a course unlocks a new game. From grade 3 up, a course\'s game waits until every module is mastered.';
+  const games = (locked || []).filter((g) => getCourse(gameCourse(g.id))); if (!games.length) return null;
+  const early = games.filter((g) => gameOpensAtFirstPass(getCourse(gameCourse(g.id))));
+  const soon = GAME_SWITCHES.afterLesson && early.some((g) => gameLessons(g).length);
+  const young = soon ? 'Passing the module a game goes with unlocks it, and finishing every module within a course unlocks all of its games.' : 'Finishing every module within a course unlocks a new game.';
+  if (early.length === games.length) return young;
+  if (!early.length) return 'Mastering every module within a course unlocks a new game.';
+  return `${young} From grade 3 up, a course\'s game waits until every module is mastered.`;
 }

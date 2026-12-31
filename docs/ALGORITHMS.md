@@ -876,8 +876,8 @@ starts empty.
   on (Count the words to She, he and they). Since pass MZ (Mikey's answer to Q84, "Q84 - B") each pre-K lesson names the lesson its
   ideas build on, or none, with its reason, so Count the words loops back to Longer sentences (What is open, above).
 - For a child with progress (EARMARKS A57, before the first classroom): the lesson after a new half locks again, a child who had
-  finished pre-K sees the pre-K groups again, a finished course celebrates again when the new half is passed, and a game opened by
-  every lesson passed, never played, closes until then.
+  finished pre-K sees the pre-K groups again, a finished course celebrates again when the new half is passed, and a game that names no
+  lesson, opened by every lesson passed and never played, closes until then (since pass RA a game that names its lesson stays open).
 
 ## A student signed out after fifteen quiet minutes (pass NJ, Mikey: "Maybe we should have students auto-logged out after a period of inactivity kind of like the instructors?")
 

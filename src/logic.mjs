@@ -45407,12 +45407,12 @@ const RA4_TURN_SHARE = [
 ];
 // Is that taking turns: a child who waits, asks or hands it on, beside a child who grabs, pushes in front or keeps it.
 const RA4_FAIR = [
-  ['Mei waits while Omar uses the swing. Then Mei swings.', 'Yes', 'Mei waited, and then Mei had a turn'], ['Luis is done with the drum, so Luis hands it to Hana.', 'Yes', 'Luis had a turn, and now Hana has one'],
-  ['Zane slides down. Then Zane goes to the end of the line.', 'Yes', 'Zane had a turn and let the others go'], ['Nia asks, May I go next? Then Nia waits for Eli to be done.', 'Yes', 'Nia asked and waited'],
-  ['Priya rings the bell, and then Omar rings it.', 'Yes', 'one friend goes first and then the other'], ['Eli lets Mei ride the bike when Eli is done.', 'Yes', 'Eli had a turn, and now Mei has one'],
+  ['Mei waits until Omar is done on the swing.', 'Yes', 'Mei waited for a turn'], ['Luis is done with the drum, so Luis hands it to Hana.', 'Yes', 'Luis had a turn, and now Hana has one'],
+  ['Zane slides down and goes to the end of the line.', 'Yes', 'Zane had a turn and let the others go'], ['Nia asks, May I go next? Nia waits for Eli to be done.', 'Yes', 'Nia asked and waited'],
+  ['Priya rings the bell, and then Omar rings it.', 'Yes', 'one friend goes first and then the other'], ['Eli rides around once and lets Mei have the bike.', 'Yes', 'Eli had a turn, and now Mei has one'],
   ['Omar grabs the truck while Mei is still playing with it.', 'No', 'Mei was not done'], ['Hana pushes in front of Luis at the slide.', 'No', 'Luis was next in the line'],
   ['Eli keeps the swing all day, and Nia never gets to swing.', 'No', 'Nia never had a turn'], ['Zane hides the flashlight so that Priya cannot have it.', 'No', 'Priya cannot have a turn'],
-  ['Luis takes the drum out of Zane\'s hands.', 'No', 'Zane was not done'], ['Priya climbs on the bike while Hana is still riding it.', 'No', 'Hana was not done'],
+  ['Zane plays the drum, and then Luis takes it out of Zane\'s hands.', 'No', 'Zane was not done'], ['Priya climbs on the bike while Hana is still riding it.', 'No', 'Hana was not done'],
 ];
 // Who helps, in fifteen new scenes, three to a helper, each a job the lesson's lines say.
 const RA4_SCENES = [
@@ -45467,7 +45467,7 @@ Object.assign(GENERATORS, {
       explain: `Line them up, one with one. ${left === 1 ? `One ${m > n ? one : two} has` : `Two ${m > n ? top : low} have`} no partner, so there are ${more ? 'more' : 'fewer'} ${want === one ? top : low}.`, visual: { kind: 'twin', show: `match.${k}.${m}.${n}` }, explainVisual: null,
       whyNot: { [`icon:${other}`]: { name: `The ${other === one ? top : low}`, why: more ? 'are fewer. Look for the row with some left over.' : 'are more. Look for the row that runs out first.' } }, alsoRight: [] }; },
   // Two children and how many each has, heard: who has more, or fewer.
-  'ra4-five-told': (rng) => { const [a, b] = ra4Two(rng); const [did, one, many] = pick(rng, RA4_DID); const [m, n] = shuffle(rng, [1, 2, 3, 4, 5]).slice(0, 2); const more = rng() < 0.5; const want = more === m > n ? a : b; const other = want === a ? b : a; const wn = want === a ? m : n; const on = want === a ? n : m; const say = (k) => `${NUMBER_NAMES[k]} ${k === 1 ? one : many}`;
+  'ra4-five-told': (rng) => { const [a, b] = pick(rng, [['Mei', 'Omar'], ['Nia', 'Luis'], ['Hana', 'Eli'], ['Priya', 'Zane']]); const [did, one, many] = pick(rng, RA4_DID); const [m, n] = shuffle(rng, [1, 2, 3, 4, 5]).slice(0, 2); const more = rng() < 0.5; const want = more === m > n ? a : b; const other = want === a ? b : a; const wn = want === a ? m : n; const on = want === a ? n : m; const say = (k) => `${NUMBER_NAMES[k]} ${k === 1 ? one : many}`;
     return { type: 'choice', story: `Listen. ${a} ${did} ${say(m)}, and ${b} ${did} ${say(n)}.`, prompt: `Who ${did} ${more ? 'more' : 'fewer'} ${many}?`, choices: shuffle(rng, [a, b]), answer: want, aboutWords: [`${one} ${more}`],
       explain: `${want} did, because ${NUMBER_NAMES[wn]} ${wn === 1 ? 'is' : 'are'} ${more ? 'more' : 'fewer'} than ${NUMBER_NAMES[on]}.`, visual: { kind: 'pair', stack: true, a: { kind: 'fingers', count: m }, b: { kind: 'fingers', count: n } }, explainVisual: null,
       whyNot: { [other]: { name: other, why: `${did} ${say(on)}, and that is ${more ? 'fewer' : 'more'}, not ${more ? 'more' : 'fewer'}.` } }, alsoRight: [] }; },
@@ -45486,7 +45486,7 @@ Object.assign(GENERATORS, {
   'ra4-help-scene': (rng) => { const [prompt, answer, explain] = pick(rng, RA4_SCENES); const choices = helperChoices(rng, answer, prompt);
     return { type: 'choice', story: null, prompt, choices, answer, explain, visual: null, explainVisual: null, ...ra4JobKeys(prompt), whyNot: p3WhyNot(choices, answer, (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: [] }; },
   'ra4-help-needs': (rng) => { const k = pick(rng, Object.keys(RA4_NEEDS)); const [, , asks, why] = RA4_NEEDS[k]; const [story, prompt] = pick(rng, asks); const others = shuffle(rng, Object.keys(RA4_NEEDS).filter((x) => x !== k)).slice(0, 2);
-    return { type: 'choice', story, prompt, choices: shuffle(rng, [k, ...others]).map((x) => `icon:${x}`), answer: `icon:${k}`, aboutWords: [`needs ${k}`], explain: why, visual: null, explainVisual: { kind: 'icon', name: k },
+    return { type: 'choice', story, prompt, choices: shuffle(rng, [k, ...others]).map((x) => `icon:${x}`), answer: `icon:${k}`, asksFirstOf: [`needs ${k}`], explain: why, visual: null, explainVisual: { kind: 'icon', name: k },
       whyNot: Object.fromEntries(others.map((o) => [`icon:${o}`, { name: RA4_NEEDS[o][0], why: `${RA4_NEEDS[o][1]}.` }])), alsoRight: [] }; },
   'ra4-help-yesno': (rng) => { const yes = rng() < 0.5; const h = pick(rng, Object.keys(RA4_DOES)); const from = yes ? h : pick(rng, Object.keys(RA4_DOES).filter((x) => x !== h && x !== 'Police officer')); const act = pick(rng, RA4_DOES[from]); const wrong = yes ? 'No' : 'Yes';
     return { type: 'choice', story: null, prompt: `Does ${fsHelperName(h).replace(/^A/, 'a')} ${act}?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No', ...ra4JobKeys(act), explain: yes ? `Yes. ${fsHelperName(h)} does ${act}.` : `No. ${fsHelperName(h)} does not ${act}. ${fsHelperName(from)} does that.`, visual: null, explainVisual: null,

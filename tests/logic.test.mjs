@@ -49751,7 +49751,7 @@ for (const cfg of [
     if (g === 'qra1-runs-say') { const to = /with (\w+)\./.exec(q.prompt)[1]; return by((c) => { const [w, v] = c.split(' '); return low(w) === low(to) && hasS(v) === (WANTS[low(w)] === 's'); }); }
     if (g === 'qra1-runs-line') return by((c) => lineRight(bare(c), true));
     if (g === 'qra1-runs-name') { const name = (c) => DAYS.includes(bare(c)) || MONTHS.includes(bare(c)); return by((c) => name(c) === /needs a capital/.test(q.prompt)); }
-    if (g === 'qra1-runs-fix') { const w = q.visual.text.replace('.', '').split(' '); const faults = [/^[a-z]/.test(w[0]) && 'The first word', hasS(w[1]) !== (WANTS[low(w[0])] === 's') && 'The verb', /^[a-z]/.test(w[w.length - 1]) && 'The day'].filter(Boolean); return faults.length === 1 ? by((c) => c === faults[0]) : faults; }
+    if (g === 'qra1-runs-fix') { const w = q.visual.text.replace('.', '').split(' '); const faults = [/^[a-z]/.test(w[0]) && 'The first letter', hasS(w[1]) !== (WANTS[low(w[0])] === 's') && 'The verb', /^[a-z]/.test(w[w.length - 1]) && 'The day'].filter(Boolean); return faults.length === 1 ? by((c) => c === faults[0]) : faults; }
     if (g === 'qra1-few-picture') { m = /^The (\w+) (?:is|hops) (out of|\w+) the (\w+)\.$/.exec(s); return by((c) => { const [, a, r, t] = bare(c).split('.'); return a === m[1] && r === m[2].split(' ')[0] && t === m[3]; }); }
     if (g === 'qra1-few-now') { m = /was (on|in) (.+?)\. (Now it is not|It is there now, too)\.$/.exec(s); const want = m[3] === 'Now it is not' ? `${m[1] === 'on' ? 'Off' : 'Out of'} ${m[2]}` : `Still ${m[1]} ${m[2]}`; return by((c) => c === want); }
     if (g === 'qra1-few-who') { const who = new RegExp(`\\b${/^Who helps/.test(q.prompt) ? 'with' : 'for'} (\\w+)`).exec(s)[1]; return by((c) => c === who); }

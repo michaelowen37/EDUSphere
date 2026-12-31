@@ -10184,7 +10184,7 @@ function PREK3_MODULES() { return [
       paragraphs: ['Say please when you ask for something, like a glass of water. It tells the other person you are asking kindly, not grabbing.', 'Say thank you when someone gives you something or helps you, like reading you a book. It shows you are glad, and it makes them glad too. What do you say when you want a turn with the ball? Please. What do you say when a friend shares a toy with you? Thank you.', 'When two friends want one ball, they can take turns or share it. That is kind, too. When you and a friend both want the slide, the kind thing to do is take turns. Pushing to go first can hurt your friend, and grabbing leaves your friend with no turn, so neither is kind.', 'Practice please and thank you at snack time. Taking turns works with lots of things, like the slide, the swing, a new book and the red crayon. Friends can share a box of blocks and a box of crayons, too. Keeping it all or hiding it is not kind, because then your friend has nothing to play with.'],
       keyIdea: 'Say please when you ask. Say thank you when you get something.',
       example: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' }, caption: 'Please. Thank you.' },
-      pictures: [{ serial: 'P97', alt: 'Two children taking turns on a playground slide while a grown-up watches', step: 7 }],
+      pictures: [{ serial: 'P97', alt: 'Two children taking turns on a playground slide while a grown-up watches', step: 9 }],
       // Since pass NZ (the lead's task, from EARMARKS A181's reads) the turns question this lesson shares with pre-K 4's Taking turns
       // (pk-turn-choice) asks only about things these lines say: line 7 names the red crayon beside the slide, the swing and a new book,
       // and line 8 is new, the box of blocks and the box of crayons two friends can share, which no line had said.
@@ -10206,6 +10206,8 @@ function PREK3_MODULES() { return [
         { say: 'Please tells the other person you are asking kindly, not grabbing.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'Thank you is what we say when someone gives us something or helps us, like reading us a book.', show: { kind: 'icon', name: 'book' } },
         { say: 'Thank you shows we are glad, and it makes the other person glad too.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
+        { say: 'You want an apple. May I have an apple, please? Then Rosa gives you an apple. Thank you for the apple!', show: { kind: 'icon', name: 'apple' } },
+        { say: 'Priya says, may I have the ball, please? Priya is asking, so she has no ball yet. Theo says, thank you for the teddy! Theo has the teddy now.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'teddy' } } },
         { say: 'What do you say when you want a turn with the ball? Please! What do you say when a friend shares a toy with you? Thank you!', show: { kind: 'icon', name: 'ball' } },
         { say: 'When two friends want one ball, they can take turns or share it. That is kind, too.', show: { kind: 'icon', name: 'ball' } },
         { say: 'Practice with a grown-up. Hold out your plate and say please. When you get your snack, say thank you.', show: { kind: 'icon', name: 'plate' } },
@@ -10217,7 +10219,7 @@ function PREK3_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.1 (begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers), in part, since the lesson teaches the kind words that build them, please when asking and thank you when someone gives or helps, with grown-ups and friends alike, and taking turns or sharing with a friend, while nonverbal skills, turning toward a friend, a nod and a smile, are taught in Talking with a friend, and II.B.2 (begins to use appropriate language, style, and nonverbal cues during communication with familiar adults and peers), in part, since the lesson teaches the appropriate language of asking and thanking, please and thank you, with grown-ups and friends, while the rest of a talk\'s language, style and nonverbal cues are taught in Talking with a friend and Talk about it, and Head Start ELOF Goals P-SE 2 (engages in prosocial and cooperative behavior with adults), one of whose indicators reads "Engages in prosocial behaviors with adults, such as using respectful language or greetings.", in part, since the lesson teaches saying please and thank you, prosocial behavior of the kind the first sentence of its 36 to 48 month progression names, "Sometimes engages in prosocial behavior with adults, such as greeting the teacher or saying goodbye, and responds to adult requests and directions that may include assistance or prompting.", while responding to adult requests and directions is taught in Two steps every day, and its second sentence, "Sometimes demonstrates uncooperative behavior with familiar adults, such as saying "No" to requests, but these moments are typically resolved with support from adults.", is a grown-up\'s to resolve (EARMARKS E12), P-SE 3 (engages in and maintains positive interactions and relationships with other children), in part, since the lesson teaches sharing and taking turns with materials from the second sentence of its 36 to 48 month progression, "May spontaneously engage in prosocial behaviors with other children, such as sharing and taking turns with materials and in conversations, or may engage in these with prompting from adults.", while the skills of its first sentence, "Sometimes engages in and maintains interactions with other children without support from an adult, or demonstrates skills in doing this when prompted by an adult.", are taught in Can I play too?, doing them without a grown-up, or spontaneously, is the child\'s own, and taking turns in conversations is taught in Talking with a friend, and P-SE 5 (uses basic problem-solving skills to resolve conflicts with other children), one of whose indicators reads "Uses basic strategies for dealing with common conflicts, such as sharing, taking turns, and compromising.", in part, since the lesson teaches the second sentence of its 36 to 48 month progression, "Suggests solutions to conflicts with adult guidance and support.", taking turns or sharing when two friends want one thing, while its first, "Begins to recognize and describe social problems.", is taught in Helping a friend.'],
-    generators: ['pk3-magic-word', 'pk-turn-choice', 'pk3-magic-word', 'pk3-magic-word', 'pk-turn-choice'],
+    generators: ['pk3-magic-word', 'pk-turn-choice', 'ra2-please-say', 'ra2-please-got', 'ra2-please-yesno', 'pk3-magic-word', 'ra2-please-say'],
   },
   // Pass OA (engineer A), pre-K 3's Self-Concept outcomes of the 2027 recommendations (docs/standards/tea-pk3-2027-recommended.txt):
   // I.A.1, where your own body is in space and personal boundaries, taught whole here (Talking with a friend keeps its friend's room,
@@ -10581,7 +10583,7 @@ function PREK3_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.C.5 (seeks adult help when experiencing conflicts with peers), since the lesson teaches getting a grown-up to help when two friends both want one ball and a fight starts, I.C.6 (responds with concern when a child or adult is distressed), since the lesson teaches noticing a friend or a grown-up who is distressed and the kind words and acts to offer, and I.D.1 (shows interest and curiosity in other people and their feelings), in part, since the lesson teaches noticing a friend\'s or a grown-up\'s feelings and asking about them, and not yet interest and curiosity in other people beyond their feelings, and Head Start ELOF Goals P-SE 7 (expresses care and concern toward others), whose 36 to 48 month progression reads "Often pays attention when others are distressed, but attention and response to this distress may be brief. May seek out adult support to help another child who is distressed.", P-SE 6 (expresses a broad range of emotions and recognizes these emotions in self and others), in part, since the lesson teaches reading sad, scared and happy on a friend\'s face, by a tear, wide-open eyes and a big smile, and sad on a grown-up\'s, while expressing one\'s own feelings is taught in Happy, sad, mad and scared, and expressing them across contexts is the child\'s own (EARMARKS E12), P-SE 5 (uses basic problem-solving skills to resolve conflicts with other children), whose 36 to 48 month progression reads "Begins to recognize and describe social problems. Suggests solutions to conflicts with adult guidance and support.", and P-SE 1 (engages in and maintains positive relationships and interactions with adults), in part, since the lesson teaches the third sentence of its 36 to 48 month progression, "Uses adults as a resource to solve problems.", getting a grown-up when a friend is hurt or a fight starts, and the affection its first sentence names, a kind question and a hug, asked for first, for a grown-up who looks sad, while talking about ideas, from that sentence, "Engages in positive interactions with adults, such as by demonstrating affection or talking about ideas.", and its second, "Is able to separate from trusted adults when in familiar settings.", are the child\'s own time with grown-ups (EARMARKS E12).'],
-    generators: ['p3-help-who', 'p3-help-kind', 'p3-help-grownup', 'p3-help-ball', 'p3-help-yesno'],
+    generators: ['p3-help-who', 'p3-help-kind', 'p3-help-grownup', 'p3-help-ball', 'p3-help-yesno', 'ra2-help-feel', 'ra2-help-pic', 'ra2-help-say', 'p3-help-yesno', 'ra2-help-feel', 'ra2-help-say'],
   },
   // Earmark E12 part two (pass ME): adding one and taking one away, the PK3 joining and separating outcomes, with the dots on
   // the screen as the objects and every group counted to find how many now. Since pass OM's fix round (round one's FA-S8, the lead's
@@ -10600,7 +10602,7 @@ function PREK3_MODULES() { return [
       paragraphs: ['Here are two dots. Touch each dot once as you count, one, two. The last number tells how many. When one more dot comes, there are three dots. Adding one makes more.', 'Here are three dots. When one dot goes away, there are two dots. Taking one away makes fewer.', 'Adding more than one makes more too. Two dots and two more dots make four dots. Taking more than one away makes fewer. Four dots take away two dots leave two dots.', 'Count to find how many now. One and one more is two. Two and one more is three. Three and one more is four. Four and one more is five. One, two, three, four, five.', 'Five take away one is four. Four take away one is three. Three take away one is two. Two take away one is one.', 'Three dots are one more than two dots. Two dots are one fewer than three dots. Count each group to see.', 'At snack time, when your grown-up gives you one more cracker, you have more crackers. When you eat one, there are fewer crackers on your plate. Try it. Put two crackers on a plate, add one more, and count them.'],
       keyIdea: 'One more makes more, and one taken away makes fewer. Count to find how many now.',
       example: { kind: 'pair', stack: true, a: { kind: 'dots', count: 2 }, b: { kind: 'dots', count: 3 }, caption: 'Two dots, and one more, make three dots.' },
-      pictures: [{ serial: 'P132', alt: 'A grown-up\'s hand setting one more cracker on a small child\'s snack plate', step: 10 }, { serial: 'P133', alt: 'A small child at the table taking a bite of a cracker from her snack plate', step: 11 }],
+      pictures: [{ serial: 'P132', alt: 'A grown-up\'s hand setting one more cracker on a small child\'s snack plate', step: 12 }, { serial: 'P133', alt: 'A small child at the table taking a bite of a cracker from her snack plate', step: 13 }],
       script: [
         { say: 'Here are two dots. Touch each dot once as we count. One, two. The last number tells how many, so there are two dots.', show: { kind: 'dots', count: 2 } },
         { say: 'Here comes one more dot. Now there are three dots. One, two, three.', show: { kind: 'dots', count: 3 } },
@@ -10612,12 +10614,14 @@ function PREK3_MODULES() { return [
         { say: 'Let\'s add one more each time. One and one more is two. Two and one more is three. Three and one more is four. Four and one more is five. One, two, three, four, five.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 4 }, b: { kind: 'dots', count: 5 } } },
         { say: 'Now let\'s take one away each time. Five take away one is four. Four take away one is three. Three take away one is two. Two take away one is one.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 2 }, b: { kind: 'dots', count: 1 } } },
         { say: 'Three dots are one more than two dots. Two dots are one fewer than three dots. Count each group to see.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 2 } } },
+        { say: 'Two ducks are in the pond. Another duck comes. Now there are more ducks. One, two, three!', show: { kind: 'row', items: [{ kind: 'pic', name: 'duck' }, { kind: 'pic', name: 'duck' }, { kind: 'pic', name: 'duck' }] } },
+        { say: 'Here are three blocks. You put one block away. How many are left? Two blocks. One, two.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 3 }, b: { kind: 'things', name: 'block', count: 2 } } },
         { say: 'At snack time, your grown-up gives you one more cracker. Now you have more crackers. Try it. Put two crackers on a plate, add one more, and count them.', show: null },
         { say: 'You eat one cracker. Crunch! Now there are fewer crackers on your plate.', show: null },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.A.9 (uses objects or pictorial models to represent real world addition problems up to 5 with support.) and V.A.10 (uses objects or pictorial models to represent real world subtraction problems up to 5 with support.), each in part, since the lesson represents addition and subtraction problems up to five with pictorial models, the dots on the screen (one more and one away, then two more and two away, and one more each time up to five), the voice and a grown-up near the support, and asks the child to try a real-world problem with objects, the crackers at snack time, with a grown-up, while a real-world problem drawn on the screen (ducks that come to a pond, as pre-K 4\'s Adding to draws one) is not drawn here, and the child\'s own use of objects to represent a problem, making the model with the child\'s own hands, is the child\'s own, which the app cannot see or hear (EARMARKS E12), and V.A.3 (counts up to 5 objects with one-to-one correspondence.) and V.A.4 (counts up to 5 items and demonstrates cardinality by communicating that the last number indicates how many items are in the set.), since the groups are counted to find how many now, touching each dot once, with the last number telling how many, and Head Start ELOF Goal P-MATH 6 (understands addition as adding to and understands subtraction as taking away from), whose 36 to 48 month progression reads "Begins to add and subtract very small collections of objects with adult support. For example, the teacher says, "You have three grapes and get one more. How many in all?" Child counts out three, then counts out one more, then counts all four: "One, two, three, four. I have four!"" (the lesson\'s snack uses crackers, since the AAP keeps whole grapes from children under four), in part, since the lesson adds and subtracts very small collections in pictures, the dots on the screen, while the child\'s own adding and subtracting of objects, counting them out with adult support, is the child\'s own, which the app cannot see or hear (EARMARKS E12), with P-MATH 1 (knows number names and the count sequence), in part, since the first sentence of its 36 to 48 month progression, "Says or signs some number words in sequence (up to 10), starting with one.", goes past the lesson\'s count to five (Count to ten says the numbers in order up to ten), while its second, "Understands that counting words are separate words, such as "one," "two," "three" versus "onetwothree".", is shown by touching each dot once as it is counted, while saying or signing the number words is the child\'s own (EARMARKS E12), and P-MATH 3 (understands the relationship between numbers and quantities) for the counting, whose 36 to 48 month progression reads "Begins to coordinate verbal counting with objects by pointing to or moving objects for small groups of objects laid in a line (referred to as one-to-one correspondence). Begins to understand that the last number represents how many objects are in a group (referred to as "cardinality")."'],
-    generators: ['p3-add-one', 'p3-take-one', 'p3-more-or-fewer-now', 'p3-one-more-group', 'p3-one-fewer-group'],
+    generators: ['p3-add-one', 'p3-take-one', 'p3-more-or-fewer-now', 'p3-one-more-group', 'p3-one-fewer-group', 'ra2-one-blocks', 'ra2-one-animals', 'ra2-one-snack', 'ra2-one-blocks', 'ra2-one-animals'],
   },
   // Pass MN, earmarks E12 and E13 built together, side by side by domain (Mikey's answer to Q48), Domain I first: joining other
   // children's play, from the 2022 Texas Prekindergarten Guidelines' PK3 I.C.3 and the Head Start ELOF goals P-SE 3 and P-SE 4 with
@@ -10687,7 +10691,7 @@ function PREK3_MODULES() { return [
       script: [
         { say: 'Talking with a friend is like rolling a ball. You roll it to your friend, and your friend rolls it back.', show: { kind: 'icon', name: 'ball' } },
         { say: 'Your friend talks, and you listen. Then you talk, and your friend listens. That is taking turns.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
-        { say: 'Two friends can take turns talking, one and then the other, back and forth.', show: null },
+        { say: 'Two friends can take turns talking, one and then the other, back and forth. Omar talks, and Rosa listens. Then Omar stops, and it is Rosa\'s turn.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'Say hi to start talking. Hi! And your friend says, hi!', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
         { say: 'When your friend is talking, wait. Listen, and do not talk at the same time.', show: { kind: 'pic', name: 'rabbit' } },
         { say: 'When your friend stops talking, it is your turn to talk. When you stop, it is your friend\'s turn.', show: { kind: 'pic', name: 'bear' } },
@@ -10700,7 +10704,7 @@ function PREK3_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) I.A.1 (is building awareness of where own body is in space and an understanding of personal boundaries), in part, since the lesson teaches a friend\'s personal space, a bubble of room around each of you, never right in a friend\'s face, while awareness of where one\'s own body is in space, on one spot and as it moves, and the rest of personal boundaries, asking before a hug and stopping when a friend says stop, are taught in My body and my space, I.C.1 (begins to use effective verbal and nonverbal communication skills, home language, assistive communication, or other preferred methods to develop positive relationships with adults and peers), in part, since the lesson teaches turning toward a friend, a nod and a smile, and hi and bye, while the kind words of asking and thanking are taught in Please and thank you, II.B.2 (begins to use appropriate language, style, and nonverbal cues during communication with familiar adults and peers), in part, since the lesson teaches saying hi to start and bye when you are done, taking turns talking, waiting until a friend stops, turning toward a friend, a nod and a smile, giving a friend some room and not shouting while a friend talks, with friends and with grown-ups you know, while saying something about what a friend said is taught in Talk about it and the language of asking and thanking, please and thank you, in Please and thank you, and Head Start ELOF Goals P-SE 3 (engages in and maintains positive interactions and relationships with other children), in part, since the lesson teaches taking turns in conversations, from the second sentence of its 36 to 48 month progression, "May spontaneously engage in prosocial behaviors with other children, such as sharing and taking turns with materials and in conversations, or may engage in these with prompting from adults.", while the skills of its first sentence are taught in Can I play too?, sharing in Please and thank you, taking turns with materials in Please and thank you and Can I play too?, and doing them without a grown-up, or spontaneously, is the child\'s own (EARMARKS E12), and P-LC 4 (understands, follows, and uses appropriate social and conversational rules), whose 36 to 48 month progression reads "Engages in conversations with adults, other children, or within the group setting lasting two or three conversational turns, and, with support, will sometimes use appropriate tone and volume for different situations.", in part, since the lesson teaches the turns of a conversation with friends and with grown-ups, a hi, a turn each and a bye, and one rule of volume, no shouting while a friend talks, while saying something about what the other one said, which keeps a conversation going for another turn, is taught in Talk about it, and using an appropriate tone and volume for different situations is taught in A voice to fit the place, as pre-K 4\'s Say it to fit teaches it.'],
-    generators: ['p3-talk-listen', 'p3-talk-turn', 'p3-talk-hi-bye', 'p3-talk-yesno', 'p3-talk-room'],
+    generators: ['p3-talk-listen', 'p3-talk-turn', 'p3-talk-hi-bye', 'p3-talk-yesno', 'p3-talk-room', 'ra2-talk-who', 'ra2-talk-when', 'ra2-talk-who', 'ra2-talk-when', 'p3-talk-yesno', 'ra2-talk-who'],
   },
   // Talk about it (pass MR, Mikey's answer to Q70, "Q70 - C"): the second half of Talking with a friend, saying something about what
   // a friend said, from the same Texas outcome (PK3 II.B.2) and its guide's child behaviors ("listening to others or extending/
@@ -10806,8 +10810,10 @@ function PREK3_MODULES() { return [
         // The child's turn at the whisper (round two's alignment read: the lesson modeled every voice and asked the child to try none).
         { say: 'When a baby is sleeping, use a whisper, so the baby keeps sleeping. Now you try, and whisper it like me. Shh, the baby is sleeping.', show: { kind: 'icon', name: 'baby~asleep' }, voices: [['Shh, the baby is sleeping.', 'whisper', 'turn']] },
         { say: 'In the library, use a whisper too, so others can read their books.', show: { kind: 'icon', name: 'book' } },
+        { say: 'Whisper beside anyone who is asleep, like Grandpa, or a cat. Good night, little cat.', show: { kind: 'pic', name: 'cat~asleep' }, voices: [['Good night, little cat.', 'whisper']] },
         { say: 'In the classroom, use an inside voice, not too loud and not too soft, when you talk with your teacher. This is an inside voice. May I have a crayon, please?', show: { kind: 'icon', name: 'teacher' }, voices: [['May I have a crayon, please?', 'inside']] },
         { say: 'On the playground, by the slide, you can use a big outside voice, so a friend far away can hear you. This is a big outside voice. Over here!', show: { kind: 'icon', name: 'slide' }, voices: [['Over here!', 'outside']] },
+        { say: 'When someone is close to you, use an inside voice. Your friend beside you at lunch, or Grandma at the table, can hear it.', show: { kind: 'icon', name: 'plate' } },
         { say: 'A whisper or an inside voice is too soft for a friend far away by the slide, so your friend cannot hear it.', show: { kind: 'icon', name: 'slide' } },
         { say: 'Your voice can sound kind too. When a friend is sad, use a kind, soft voice. Are you okay?', show: { kind: 'face', feeling: 'sad' }, voices: [['Are you okay?', 'kind']] },
         { say: 'When you ask for a turn, use a kind voice too. May I have a turn on the slide, please?', show: { kind: 'icon', name: 'slide' }, voices: [['May I have a turn on the slide, please?', 'kind']] },
@@ -10817,7 +10823,7 @@ function PREK3_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.C.1 (Child\'s speech is understood by familiar adults and peers.), in part, since the lesson teaches what helps a friend and a teacher understand a child, words said slowly and clearly while the child turns toward them, where very fast words or turning away may not be understood, while the child\'s own speech, understood as the child says it, is the child\'s own talk (EARMARKS E12), and Head Start ELOF Goal P-LC 4 (understands, follows, and uses appropriate social and conversational rules), in part, whose 36 to 48 month progression reads "Engages in conversations with adults, other children, or within the group setting lasting two or three conversational turns, and, with support, will sometimes use appropriate tone and volume for different situations.", since the lesson teaches the tone and volume for different situations, a whisper when a baby is sleeping and in the library, an inside voice with a teacher in the classroom, a big outside voice for a friend far away on the playground, and a kind, soft voice for a friend who is sad and for asking a turn, each said the way it sounds, and a child using a voice to fit each place, with support from the grown-ups around them, is the lesson at work (sometimes says how often a child does so, which makes no part), while the conversations of two or three turns are taught in Talking with a friend and Talk about it.'],
-    generators: ['p3-vfit-voice', 'p3-vfit-where', 'p3-vfit-kind', 'p3-vfit-yesno', 'p3-vfit-clear'],
+    generators: ['p3-vfit-voice', 'p3-vfit-where', 'p3-vfit-kind', 'p3-vfit-yesno', 'p3-vfit-clear', 'ra2-vfit-scene', 'ra2-vfit-words', 'ra2-vfit-scene', 'ra2-vfit-words', 'p3-vfit-yesno'],
   },
   // Pass OB (engineer R), pre-K 3's rules and reminders: the 2027 recommendations' I.B.1.a and I.B.1.c (docs/standards/tea-pk3-2027-
   // recommended.txt) with Head Start's P-ATL 2, P-ATL 4 and P-ATL 5 by their 36 to 48 month progressions, and, since washing hands before
@@ -13468,11 +13474,13 @@ function PREK3_READING_MODULES() { return [
         { say: 'Some other letters are hard to tell from A or B, so look closely. The sides of the letter A meet at the top, and B has two round bumps.', show: { kind: 'letters', text: 'A   B' } },
         { say: 'This is the letter H. It has a bar too, but its sides stand up straight and never meet, so it is not A.', show: { kind: 'letters', text: 'A   H', highlight: 'H' } },
         { say: 'This is the letter P. It has just one bump, so it is not B.', show: { kind: 'letters', text: 'B   P', highlight: 'P' } },
+        { say: 'Does bed start with B? Yes, its first letter has two round bumps. Does ant start with B? No, ant starts with A.', show: { kind: 'letters', text: 'Bed Ant', highlight: 'first' } },
+        { say: 'Here are two words. Which one starts with A? Look at each first letter. This one, because the sides of its first letter meet at the top.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Bus' }, b: { kind: 'letters', text: 'Apple', highlight: 'first' } } },
         { say: 'A and B are the first two letters of the alphabet, so the alphabet song starts with them. Sing it with your grown-up. A, B, C!', show: { kind: 'letters', text: 'A   B   C' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) III.C.1 (participates in alphabet activities and recognizes some frequently encountered letters with adult assistance), since the lesson is an alphabet activity that recognizes A and B, tells them from letters that look a little like them, looks for them on signs and in books, where they are met often, and invites the alphabet song with a grown-up, and Head Start ELOF Goal P-LIT 3 (identifies letters of the alphabet and produces correct sounds associated with letters), in part, since the app keeps no names, the ABC song it invites is a grown-up\'s to hear, and this lesson names letters rather than their sounds; for three-year-olds it reads "Shows an awareness of alphabet letters, such as singing the ABC song, recognizing letters from one\'s name, or naming some letters that are encountered often."'],
-    generators: ['p3-tap-ab', 'p3-name-ab', 'p3-ab-by-look', 'p3-ab-in-word', 'p3-ab-look-alike'],
+    generators: ['p3-tap-ab', 'p3-name-ab', 'p3-ab-by-look', 'p3-ab-in-word', 'p3-ab-look-alike', 'ra2-ab-starts', 'ra2-ab-word', 'p3-name-ab', 'p3-ab-in-word', 'ra2-ab-starts', 'ra2-ab-word'],
   },
   {
     id: 'not-the-same',
@@ -13535,12 +13543,13 @@ function PREK3_READING_MODULES() { return [
         { say: 'The sun, the moon and the clouds are up in the sky.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'cloud' }] } },
         { say: 'The sun is up in the sky, and a fish is down in the water.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'fish' } } },
         { say: 'When you practice, listen to the word, then find its picture and tap it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'flower' }] } },
+        { say: 'What is this? A bird! Does it have wings? Yes! Do we drink from it? No!', show: { kind: 'icon', name: 'bird' } },
       ],
     },
     // VI.D.2 cited in part since pass OM (engineer E6), until then whole: this lesson never teaches the stars, which Look up at the sky
     // teaches, and exploring the real sky is the child's own.
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (shows understanding of spoken communication by responding to adults and peers using verbal and nonverbal behaviors), in part, since the child shows understanding of a spoken word by responding without words, tapping its picture, while responding to peers, and responding in words, are the child\'s own, with the people around them (EARMARKS E12), II.D.1 (understands (receptive) and uses (expressive) words to label and describe common objects, people, places, actions, and events), in part, its receptive half for words for things, places and actions, while using them, its expressive half, is the child\'s own talk (EARMARKS E12), and VI.D.2 (explores common objects in the sky such as Sun, Moon, clouds, and stars), in part, since the lesson teaches that the sun, the moon and the clouds are up in the sky, the sun shining in the day and the moon seen most often at night, while the stars are taught in Look up at the sky and exploring the real sky is the child\'s own (EARMARKS E12), and Head Start ELOF Goals P-LC 1 (attends to communication and language from others), whose 36 to 48 month progression reads "Shows acknowledgment of comments or questions and is able to attend to conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question by tapping its answer, while attending to conversations needs a partner to talk with, which the app cannot be (EARMARKS E12), and P-LC 6 (understands and uses a wide variety of words for a variety of purposes), whose 36 to 48 month progression reads "Shows a rapid increase in acquisition of new vocabulary words that describe actions, emotions, things, or ideas that are meaningful within the everyday environment. Uses new vocabulary words to describe relations among things or ideas. Shows repetition of new words offered by adults.", in part, since the lesson teaches new words for things and actions and offers ten of them for the child to say after the voice, sun, moon, fish, tree, flower, cup, cloud, rain, bird and pizza, each in silly voices, while using them to describe relations, and saying them, are the child\'s own talk (EARMARKS E12).'],
-    generators: ['p3-tap-picture', 'p3-tap-by-clue', 'p3-tap-picture', 'p3-up-or-down', 'p3-tap-by-clue'],
+    generators: ['p3-tap-picture', 'p3-tap-by-clue', 'p3-up-or-down', 'ra2-tap-name', 'ra2-tap-does', 'p3-tap-picture', 'ra2-tap-does'],
   },
   {
     id: 'animal-sounds',
@@ -14270,6 +14279,7 @@ function PREK3_READING_MODULES() { return [
         { say: 'A book tells a story, with pictures and words.', show: { kind: 'icon', name: 'book' } },
         { say: 'A drawing can tell an idea too. Ana drew the sun and a ball, and her drawing tells us, I played outside today!', show: { kind: 'icon', name: 'drawing~outside' } },
         { say: 'Here are two more drawings. A cloud and an umbrella tell us, It rained today. The moon and a bed tell us, It is time for bed.', show: { kind: 'pair', a: { kind: 'icon', name: 'drawing~rain' }, b: { kind: 'icon', name: 'drawing~bedtime' } } },
+        { say: 'Here are three more. A kite up in the sky tells us, I flew my kite! A tall tower tells us, I built a tall tower! And a dog in the mud tells us, My dog got muddy!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drawing~kite' }, { kind: 'icon', name: 'drawing~tower' }, { kind: 'icon', name: 'drawing~muddy' }] } },
         { say: 'Scribbles, and marks that look a little like letters, can tell an idea too. Leo made some on his paper and said, This is a note for Mom!', show: { kind: 'pair', a: { kind: 'icon', name: 'scribble' }, b: { kind: 'icon', name: 'marks' } } },
         { say: 'We draw and write with tools. Here are three of them, a crayon, a pencil and a marker.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'marker' }] } },
         { say: 'A sock is for your foot, a ball is for throwing, and a spoon is for eating. They are not tools for drawing, so we pick a crayon.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'spoon' }] } },
@@ -14279,7 +14289,7 @@ function PREK3_READING_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IV.A.1 (engages in free-choice playful drawing and writing activities and verbally shares meaning with peers and/or adults.), in part, since the lesson has the child think of something fun they did and tell a grown-up what they could draw about it, in a turn of their own, and says to tell a grown-up all about the picture they draw, while the child\'s own free-choice drawing and writing, and sharing what it means with friends, wait (EARMARKS E12), and IV.A.2 (draws and writes for different purposes to communicate ideas, using a variety of writing tools with adult modeling.), in part, since the lesson shows people drawing and writing for different purposes to tell ideas, a list to remember what to buy, a card to tell a friend happy birthday, a sign that tells a car to stop and a book that tells a story, and names a variety of tools to draw and write with, a crayon, a pencil and a marker, never a sock, a ball or a spoon, the voice the adult modeling, and asks which one fits a reason to write, which one is a tool to draw and write with, and yes or no about what each one is for, while a child\'s own drawing and writing with the tools, on paper with a grown-up, waits (EARMARKS E12), and IV.C.2 (uses drawings, scribbles, and mock letters to communicate ideas.), in part, since the lesson shows drawings, scribbles and marks that look a little like letters telling ideas, a drawing of the sun and a ball that tells, I played outside today, has the child think of something to draw and tell a grown-up about it in a turn of their own, and asks what a drawing tells and which drawing tells an idea, while a child\'s own use of them waits, and Head Start ELOF Goal P-LIT 6 (writes for a variety of purposes using increasingly sophisticated marks), whose 36 to 48 month progression reads "Engages in writing activities that consist largely of drawing and scribbling. Begins to convey meaning. With modeling and support, writes some letter-like forms and letters.", in part, since the lesson shows drawing and scribbling that convey meaning, modeled by the voice, while a child\'s own writing activities wait, and Look and write shows letter-like forms and letters made with a model.'],
-    generators: ['p3-draw-job', 'p3-draw-tool', 'p3-draw-tells', 'p3-draw-make', 'p3-draw-yesno'],
+    generators: ['p3-draw-job', 'p3-draw-tool', 'p3-draw-tells', 'p3-draw-make', 'p3-draw-yesno', 'ra2-draw-more', 'ra2-draw-does', 'ra2-draw-for', 'p3-draw-yesno', 'ra2-draw-does', 'ra2-draw-for'],
   },
   // Letters and sounds (pass ND, the standards review of Domain III's letters and their sounds, EARMARKS E12): PK3 III.C.2, "recognizes
   // some distinct letter-sound correspondences with adult assistance.", and III.C.3, "produces some distinct letter-sound
@@ -14399,8 +14409,8 @@ function PREK3_READING_MODULES() { return [
         { say: 'M, S and B each start at the top. Watch how we make this M, starting at the top and going down.', show: { kind: 'trace', text: 'M' } },
         { say: 'Now you try. Look at S, and draw it in the air with your finger, starting at the top.', show: { kind: 'letters', text: 'S' }, voices: [['Look at S, and draw it in the air with your finger, starting at the top.', 'tell', 'turn']] },
         { say: 'S starts at the top and curves around. Did you start at the top?', show: { kind: 'trace', text: 'S' } },
-        { say: 'Your name has letters too. A grown-up can write names for you to look at. Here are three, Sam, Mia and Ben.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sam' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Mia' }, b: { kind: 'print', text: 'Ben' } } } },
-        { say: 'The first letter of a name is the big one at the start. Sam starts with S, so Sam writes S first.', show: { kind: 'pair', a: { kind: 'print', text: 'Sam' }, b: { kind: 'letters', text: 'S' } } },
+        { say: 'Your name has letters too. A grown-up can write names for you to look at. Here are three, Sam, Mia and Ben. Look closely, because no two of them look just alike.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sam' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Mia' }, b: { kind: 'print', text: 'Ben' } } } },
+        { say: 'The first letter of a name is the big one at the start. Here are Max, Sofia and Bella. Max starts with M, so Max writes M first. Does Sofia start with B? No, Sofia starts with S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sofia' }, b: { kind: 'print', text: 'Bella' } } } },
         { say: 'Listen to this name, Ben. Which letter does Ben write first, M or B? It is B, because Ben starts with buh, the sound that B says.', show: { kind: 'pair', a: { kind: 'letters', text: 'M' }, b: { kind: 'letters', text: 'B' } } },
         { say: 'Is this a real letter? No. These marks look a little like letters, but they are not real letters yet.', show: { kind: 'icon', name: 'marks' } },
         { say: 'Now you try. Ask a grown-up to write your name with a pencil, and look at its first letter.', show: { kind: 'icon', name: 'pencil' }, voices: [['Ask a grown-up to write your name with a pencil, and look at its first letter.', 'tell', 'turn']] },
@@ -14409,7 +14419,7 @@ function PREK3_READING_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IV.C.3 (uses letter like forms when writing and begins to include recognizable letters with a model and adult guidance.), in part, since the lesson shows a scribble and marks that look a little like letters as a great start, says that a real letter is a shape we write words with, each with its own name, tells marks from a real letter, M, says to make a letter by looking at one a grown-up writes and making the same shape, says that M, S and B each start at the top, shows M and S drawn from the top, has the child draw S in the air from the top in a turn of their own, says that marks are a great start and real letters come next, and asks which one is a real letter, which letter looks just like a letter shown and whether a picture is a real letter, while the child\'s own writing, with a model and a grown-up on paper, is the child\'s own (EARMARKS E12), and IV.C.1 (attempts to write letters of own name (usually beginning with the first letter) using a model when needed.), in part, since the lesson says that a grown-up can write a name for the child to look at, shows Sam, Mia and Ben written, says that the first letter of a name is the big one at its start and the one a child writes first, has the child ask a grown-up to write their name and look at its first letter in a turn of their own, says to make that letter looking at it, and asks which letter a written name starts with and which letter a name heard is written with first, while the child\'s own attempts to write the letters of their name, and the letters after the first, are the child\'s own (EARMARKS E12), and Head Start ELOF Goal P-LIT 6 (writes for a variety of purposes using increasingly sophisticated marks), whose 36 to 48 month progression reads "Engages in writing activities that consist largely of drawing and scribbling. Begins to convey meaning. With modeling and support, writes some letter-like forms and letters.", in part, since the lesson shows letter-like forms and real letters made with a model and support, while beginning to convey meaning is Draw and tell\'s, and the child\'s own writing activities wait.'],
-    generators: ['p3-look-real', 'p3-look-same', 'p3-look-first', 'p3-look-name', 'p3-look-yesno'],
+    generators: ['p3-look-real', 'p3-look-same', 'p3-look-first', 'p3-look-name', 'p3-look-yesno', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts'],
   },
   // Listen to the story (pass NM, PK3 III.D.4 whole and Head Start P-LIT 5 in part; Claude's design): a short story read aloud, in
   // which one friend loses a thing and feels sad, looks for it in one place, and another friend finds it in another, and the friend who
@@ -14587,17 +14597,18 @@ function PREK3_READING_MODULES() { return [
         { say: 'Is this the front of the book? Yes! It has the book\'s name and a picture, so it is the front.', show: { kind: 'icon', name: 'book~cover' } },
         { say: 'Uh-oh, this book is upside down! Its sun is at the bottom, and its hill is on top.', show: { kind: 'icon', name: 'book~down' } },
         { say: 'Which book is right side up? This one, with its sun at the top and its hill at the bottom. Its picture is the right way.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~cover' }, b: { kind: 'icon', name: 'book~down' } } },
-        { say: 'We open a book at the front. We turn one page at a time, gently, so the pages do not tear.', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'Is this duck book right side up? No! The duck\'s head is at the bottom, so it is upside down. Turn it around, and the duck is the right way up.', show: { kind: 'pair', a: { kind: 'icon', name: 'book~duck-down' }, b: { kind: 'icon', name: 'book~duck-front' } } },
+        { say: 'We open a book at the front. We turn one page at a time, gently, so the pages do not tear.', show: { kind: 'icon', name: 'book~kite-front' } },
         { say: 'On a page, we start reading at the top, by the first word, where this dot is. In English, we read along each line the way this arrow points.', show: { kind: 'pair', a: { kind: 'icon', name: 'page~start' }, b: { kind: 'icon', name: 'arrow' } } },
         { say: 'We stop at the bottom of the page, after the last word. This dot is where we stop.', show: { kind: 'icon', name: 'page~end' } },
         { say: 'Where do we start reading on this page? At the top, by the first word! And we stop at the bottom, after the very last word on the page.', show: { kind: 'pair', a: { kind: 'icon', name: 'page~start' }, b: { kind: 'icon', name: 'page~end' } } },
         { say: 'Is this where we start? No, this dot is at the bottom of the page, so it shows where we stop.', show: { kind: 'icon', name: 'page~end' } },
         { say: 'Now you try. Hold a book with a grown-up, and find its front. Then turn the pages one at a time, point to where each page starts, and pretend to read it.', show: { kind: 'icon', name: 'book~cover' }, voices: [['Hold a book with a grown-up, and find its front.', 'tell'], ['Then turn the pages one at a time, point to where each page starts, and pretend to read it.', 'tell', 'turn']] },
-        { say: 'Hold a book right side up, start at the front, and read from the top of each page.', show: { kind: 'icon', name: 'book~cover' } },
+        { say: 'Hold a book right side up, start at the front, and read from the top of each page.', show: { kind: 'icon', name: 'book~moon-front' } },
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) III.E.3 (handles books with increasing skill and imitates reading with awareness of directionality.), in part, since the lesson teaches the front and the back of a book, holding it right side up, opening it at the front and turning one page at a time, and that on a page we start reading at the top, by the first word, read along each line, in English, the way an arrow points, and stop at the bottom, after the last word, and asks the child which one is the front or the back of a book, which book is right side up or upside down, and where on a page we start or stop reading, the child answering by a tap, while the child\'s own handling of a real book and pretending to read it, with a grown-up, are the child\'s own, which a turn of the child\'s own asks for (EARMARKS E12).'],
-    generators: ['p3-book-front', 'p3-book-up', 'p3-book-start', 'p3-book-isfront', 'p3-book-isstart'],
+    generators: ['p3-book-front', 'p3-book-up', 'p3-book-start', 'p3-book-isfront', 'p3-book-isstart', 'ra2-book-which', 'ra2-book-way', 'ra2-book-do', 'ra2-book-which', 'ra2-book-way', 'ra2-book-do'],
   },
   // Words all around us (pass NR, PK3 III.E.1 whole and Head Start P-LIT 2 in part; the lead's design): words are not only in books but
   // all around us, on signs, on boxes and on doors, while this tree, this ball and this dog have none; each word tells us something, and
@@ -84281,6 +84292,7 @@ export const LOOK_NAMES = { 'sign~stop': 'stop sign', 'book~cover': 'book with a
   'book~kite-title': 'open book with a few big words, two names and no picture', 'book~kite-story': 'open book with a picture of a kite and lots of words',
   'book~duck-front': 'closed book with big words and a big picture of a duck', 'book~duck-back': 'closed book with a few small words and no picture',
   'book~duck-title': 'open book with a few big words, two names and no picture', 'book~duck-story': 'open book with a picture of a duck and lots of words',
+  'book~kite-down': 'closed book with big words and a kite whose tail is at the top', 'book~duck-down': 'closed book with big words and a duck whose head is at the bottom',   // pass RA (RP2): Hold a book's duck and kite books turned over
   'book~moon-front': 'closed book with big words and a big picture of a moon', 'book~moon-back': 'closed book with a few small words and no picture',
   'book~moon-title': 'open book with a few big words, two names and no picture', 'book~moon-story': 'open book with a picture of a moon and lots of words',
   // What a word means' pictures (pass QR, engineer L6), each by what it shows, never by the new word a question asks about.
@@ -91668,6 +91680,258 @@ function tidyQuestion(q) {
   if (Array.isArray(q.alsoRight)) out.alsoRight = q.alsoRight.map(tidyNumberWords);
   return out;
 }
+// -----------------------------------------------------------------------------------------------------------------
+// Pre-K 3's ten thin lessons, grown (pass RA, engineer RP2). In plain terms: a child who did four rounds of Helping a friend, Please and
+// thank you, Talking with a friend, A voice to fit the place, One more and one fewer, A and B, Draw and tell, Hold a book, Look and write
+// or Listen and tap met a third to a half of the questions again. Each lesson keeps every question it had and gains two or three new
+// kinds, the same idea in new scenes, each kind said first on a line of its lesson. A question is a row: its setup, what it asks, the
+// picture shown, the right answer, the wrong choices with why each does not fit, and what is said after.
+// -----------------------------------------------------------------------------------------------------------------
+const rp2Icon = (name) => ({ kind: 'icon', name });
+// One question from a row: the right answer beside n of the row's wrong ones (one, or two where a child taps among three pictures).
+function rp2Ask(rng, { story = null, prompt, visual = null, answer, wrong, explain, explainVisual = null, about = null }, n = 1) {
+  const others = shuffle(rng, wrong).slice(0, n);
+  return { type: 'choice', story, prompt, choices: shuffle(rng, [answer, ...others.map((w) => w[0])]), answer, explain, visual, explainVisual,
+    whyNot: Object.fromEntries(others.map(([c, name, why]) => [c, { name, why }])), alsoRight: [], ...(about ? { aboutWords: about } : {}) };
+}
+// A yes or no question: what the answer says, and what the other answer would mean.
+function rp2Yes(rng, { story = null, prompt, visual = null, yes, explain, why, about = null }) {
+  const answer = yes ? 'Yes' : 'No'; const wrong = yes ? 'No' : 'Yes';
+  return { type: 'choice', story, prompt, choices: yesNo(rng), answer, explain: `${answer}. ${explain}`, visual, explainVisual: null, whyNot: { [wrong]: { name: wrong, why: `would mean ${why}` } }, alsoRight: [], ...(about ? { aboutWords: about } : {}) };
+}
+
+// Helping a friend: the face a friend may show after what you do. Five kind things and five that are not.
+const RP2_HELP_FEEL = [
+  ['You laugh when your friend falls down.', 'friend', 'sad', 'Laughing at a friend who falls can make your friend feel sad.', 'laughing at a hurt friend is not kind.'],
+  ['You say, go away, to your friend.', 'friend', 'sad', 'Go away is not a kind thing to say, and your friend may feel sad.', 'go away is not a kind thing to say.'],
+  ['Your friend is crying, and you walk away.', 'friend', 'sad', 'Walking away leaves your friend alone and still sad.', 'walking away leaves your friend alone.'],
+  ['You grab the ball from your friend.', 'friend', 'sad', 'Grabbing is not okay, and your friend may feel sad.', 'grabbing the ball is not okay.'],
+  ['Your friend trips and hurts a knee.', 'friend', 'sad', 'A hurt knee can make your friend cry. Get a grown-up to help.', 'a hurt knee does not feel good.'],
+  ['You bring your friend a teddy to hug, and your friend feels better.', 'friend', 'happy', 'Helping a friend can make you both feel happy.', 'your friend feels better now.'],
+  ['You sit beside your friend, and now your friend wants to play.', 'friend', 'happy', 'Sitting beside a friend is kind, and it can help.', 'your friend wants to play now.'],
+  ['A grown-up helps you and your friend take turns with the ball.', 'friend', 'happy', 'Taking turns means you both get to play.', 'your friend gets to play too.'],
+  ['You give your grown-up a hug, and your grown-up feels better.', 'grown-up', 'happy', 'Grown-ups have feelings too, and a hug can help.', 'your grown-up feels better now.'],
+  ['You ask, are you okay? Your friend says, yes, thank you!', 'friend', 'happy', 'Asking is kind, and it shows your friend you care.', 'your friend is okay now.'],
+].map(([story, who, f, explain, why]) => { const other = f === 'sad' ? 'happy' : 'sad';
+  return { story, prompt: `Which face may your ${who} show?`, answer: `face:${f}`, explain, wrong: [[`face:${other}`, `The ${other} face`, `has ${other === 'happy' ? 'a big smile' : 'a tear rolling out'}, and ${why}`]] }; });
+// Helping a friend: who can help, what to bring to hug, and the ball two friends take turns with, tapped by its picture.
+const RP2_HELP_PIC = [
+  ['Your friend falls down at school and gets hurt.', 'Who can help?', 'teacher', ['ball', 'teddy'], 'Your teacher is a grown-up, and grown-ups know how to help.'],
+  ['At school, you and a friend fight over one toy.', 'Who can help you both?', 'teacher', ['ball', 'teddy'], 'Your teacher can help you take turns, so you both get to play.'],
+  ['At your house, your friend cannot stop crying.', 'Who can help?', 'grandma', ['ball'], 'Grandma is a grown-up, and grown-ups know how to help.'],
+  ['At your house, you and a friend fight over one toy.', 'Who can help you both?', 'grandma', ['ball', 'teddy'], 'Grandma can help you take turns, so you both get to play.'],
+  ['Your friend trips in your yard and gets hurt.', 'Who can help?', 'grandpa', ['ball', 'teddy'], 'Grandpa is a grown-up, and grown-ups know how to help.'],
+  ['A big boom scares your friend.', 'What can you bring to hug?', 'teddy', ['ball'], 'A teddy to hug can help a friend who is scared.'],
+  ['Your friend misses Mom and looks sad.', 'What can you bring to hug?', 'teddy', ['ball'], 'A teddy to hug can help a friend who is sad.'],
+  ['A grown-up helps you and a friend take turns.', 'Which one can you roll back and forth?', 'ball', ['teddy'], 'You roll the ball, and then your friend rolls it. That is taking turns.'],
+].map(([story, prompt, a, wrong, explain]) => ({ story, prompt, answer: `icon:${a}`, explain,
+  wrong: wrong.map((w) => [`icon:${w}`, `The ${w}`, /^Who/.test(prompt) ? 'is a toy and cannot help, so get a grown-up.' : /hug/.test(prompt) ? 'is for rolling, and a teddy is soft to hug.' : 'is for hugging, and it does not roll like a ball.']) }));
+// Helping a friend: the words that fit the moment, each the lesson's own, and each right in one moment and wrong in another.
+const RP2_SAY_FOR = { 'Are you okay?': 'is for a friend who is sad, scared or hurt.', 'Stop, please.': 'is for when a friend grabs or pushes.', 'Can I give you a hug?': 'is for someone who is sad.', 'We both want the ball.': 'is for telling a grown-up about the fight.' };
+const RP2_HELP_SAY = [
+  ['Your friend falls down and starts to cry.', 'Are you okay?', ['Stop, please.', 'We both want the ball.'], 'It is a kind way to ask how your friend feels.'],
+  ['Thunder booms, and your friend hides under the table.', 'Are you okay?', ['Stop, please.', 'We both want the ball.'], 'It is a kind way to ask a friend who may be scared.'],
+  ['Your friend sits alone and looks sad.', 'Are you okay?', ['Stop, please.', 'We both want the ball.'], 'It is a kind way to ask how your friend feels.'],
+  ['A friend grabs your toy.', 'Stop, please.', ['Are you okay?', 'Can I give you a hug?'], 'Say it, keep your hands to yourself, and get a grown-up to help.'],
+  ['A friend pushes you to get to the slide.', 'Stop, please.', ['Are you okay?', 'We both want the ball.'], 'Pushing is not okay. Say it, and get a grown-up to help.'],
+  ['A friend keeps pulling on your coat.', 'Stop, please.', ['Can I give you a hug?', 'We both want the ball.'], 'It tells your friend to stop in a kind way.'],
+  ['Your grown-up has a tear rolling out.', 'Can I give you a hug?', ['Stop, please.', 'We both want the ball.'], 'Grown-ups have feelings too, and asking shows you care.'],
+  ['Grandma looks sad today.', 'Can I give you a hug?', ['Stop, please.', 'We both want the ball.'], 'Asking to give a hug shows Grandma you care.'],
+  ['A fight starts over one toy, and your teacher asks what the problem is.', 'We both want the ball.', ['Can I give you a hug?', 'Are you okay?'], 'Now your teacher knows the problem and can help you take turns.'],
+].map(([story, a, wrong, explain]) => ({ story, prompt: 'What can you say?', answer: a, explain, wrong: wrong.map((w) => [w, `Saying, ${w.charAt(0).toLowerCase()}${w.slice(1).replace(/[.?]$/, '')}`, RP2_SAY_FOR[w]]) }));
+
+// Please and thank you: the whole kind sentence, before you get a thing and after, the thing shown. Each sentence is right in one of its two.
+const RP2_GIFTS = [['an apple', 'apple', 'Rosa'], ['a banana', 'banana', 'Grandpa'], ['a book', 'book', 'your teacher'], ['a kite', 'kite', 'Omar'], ['some milk', 'milk', 'Mom'], ['a crayon', 'crayon', 'Kofi'], ['a hat', 'hat', 'Grandma'], ['a cupcake', 'cupcake', 'Nia']];
+const RP2_PLEASE_SAY = RP2_GIFTS.flatMap(([a, x, who]) => { const ask = `May I have ${a}, please?`; const thanks = `Thank you for the ${x}!`;
+  return [{ story: `You want ${a}.`, prompt: 'What can you say?', about: [x], visual: rp2Icon(x), answer: ask, explain: `${ask} Please is the word for asking.`, wrong: [[thanks, 'Saying thank you', 'is for when someone gives you something, and you are asking.']] },
+    { story: `${capFirst(who)} gives you ${a}.`, prompt: 'What can you say?', about: [x], visual: rp2Icon(x), answer: thanks, explain: `${thanks} It shows you are glad.`, wrong: [[ask, 'Saying please', `is for asking, and you have the ${x} now.`]] }]; });
+// Please and thank you: what a friend's words tell you. A friend who says please is asking, and one who says thank you has the thing.
+const RP2_GOT = [['the ball', 'Priya'], ['the teddy', 'Mei'], ['the crackers', 'Ana'], ['the paint', 'Leo'], ['the truck', 'Amir'], ['the puzzle', 'Nina'], ['the water', 'Jonah']];
+const RP2_PLEASE_GOT = RP2_GOT.flatMap(([x, n]) => [[true, `says, may I have ${x}, please?`], [false, `says, thank you for ${x}!`]].map(([asking, says]) => { const wants = `${n} is asking for ${x}`; const got = `${n} has ${x}`;
+  return { story: `${n} ${says}`, prompt: 'What do those words tell you?', about: [x.slice(4)], answer: asking ? wants : got, explain: asking ? `Please is the word for asking, so ${n} does not have ${x} yet.` : `${n} says thank you, because someone gave ${n} ${x}.`,
+    wrong: [asking ? [got, 'That one', 'is not so yet, because please is for asking.'] : [wants, 'That one', 'is not so now, because thank you means someone gave it.']] }; }));
+// Please and thank you: yes or no about the two words, taking turns and sharing, six each way.
+const RP2_PLEASE_YES = [
+  ['Is it kind to take turns on the slide?', true, 'You take turns, so you both get to play.', 'taking turns is not kind, but it is.'],
+  ['Is it kind to push a friend to go first on the slide?', false, 'Pushing can hurt your friend. You can take turns.', 'pushing is kind, but it can hurt your friend.'],
+  ['Is it kind to share a box of blocks?', true, 'You share the blocks, so you can both build.', 'sharing is not kind, but it is.'],
+  ['Is it kind to keep all the blocks for yourself?', false, 'Then your friend has nothing to build with.', 'keeping them all is kind, but it leaves your friend with none.'],
+  ['Is it kind to share your crayons with a friend who has none?', true, 'You share, so your friend can draw too.', 'sharing is not kind, but it is.'],
+  ['Is it kind to hide the crayons from a friend?', false, 'Then your friend has nothing to draw with.', 'hiding them is kind, but your friend cannot draw then.'],
+  ['Is it kind to grab a new book from a friend?', false, 'Grabbing leaves your friend with no turn.', 'grabbing is kind, but it leaves your friend with no turn.'],
+  ['Is it kind to take turns with the red crayon?', true, 'You take turns, so you both get to use it.', 'taking turns is not kind, but it is.'],
+  ['Do we say please when we ask for a snack?', true, 'Please is the word for asking.', 'please is not for asking, but it is.'],
+  ['Do we say thank you when someone helps us?', true, 'Thank you shows we are glad.', 'we do not say thank you for help, but we do.'],
+  ['Do we say please when someone gives us a snack?', false, 'We say thank you then. Please is for asking.', 'please is for when we get something, but it is for asking.'],
+  ['Do we say thank you to ask for a turn?', false, 'We say please to ask for a turn.', 'thank you is for asking, but please is.'],
+].map(([prompt, yes, explain, why]) => ({ prompt, yes, explain, why }));
+
+// Talking with a friend: two friends who talk. When one stops, it is the other one's turn; while one talks, the other listens, and it is
+// still the first one's turn. So neither the friend named first nor the one named last is always right.
+const RP2_PAIRS = [['Omar', 'Rosa', 'a kite'], ['Mei', 'Kofi', 'a puppy'], ['Theo', 'Nia', 'the park'], ['Lily', 'Amir', 'a snowman'], ['Diego', 'Priya', 'a big truck'], ['Zoe', 'Ben', 'a birthday cake']];
+const RP2_TALK_WHO = RP2_PAIRS.flatMap(([a, b, x]) => [
+  { story: `${a} and ${b} are taking turns talking. ${a} just stopped.`, prompt: 'Whose turn is it to talk now?', about: [a, b].map((n) => n.toLowerCase()), answer: b, explain: `${a} talked and stopped, so now it is ${b}'s turn.`, wrong: [[a, a, `just talked, so now it is ${b}'s turn.`]] },
+  { story: `${a} is telling ${b} about ${x}.`, prompt: 'Who listens now?', about: [a, b].map((n) => n.toLowerCase()), answer: b, explain: `${a} talks, and ${b} listens.`, wrong: [[a, a, `is talking now, so ${b} listens.`]] },
+  { story: `${a} is telling ${b} about ${x}.`, prompt: 'Whose turn is it to talk now?', about: [a, b].map((n) => n.toLowerCase()), answer: a, explain: `${a} is still talking, so ${b} listens and waits.`, wrong: [[b, b, `waits for a turn, because ${a} is still talking.`]] }]);
+// Talking with a friend: a hi to start or a bye when you are done, in ten moments, five each way.
+const RP2_HI_BYE = [
+  ['You come to school and see your friend.', 'Hi!'], ['A friend sits down beside you to talk.', 'Hi!'], ['Grandma just came in the door.', 'Hi!'], ['You see a friend at the park.', 'Hi!'], ['Your teacher meets you in the morning.', 'Hi!'],
+  ['You are done talking, and your friend is going home.', 'Bye!'], ['Grandpa puts on his coat to go home.', 'Bye!'], ['School is over, and your friend is leaving.', 'Bye!'], ['You are done at the park, and your friend stays to play.', 'Bye!'], ['You are done talking with your teacher, and it is time to go home.', 'Bye!'],
+].map(([story, a]) => ({ story, prompt: 'What can you say?', answer: a, explain: a === 'Hi!' ? 'Hi! We say hi to start talking.' : 'Bye! We say bye when we are done talking.', wrong: [a === 'Hi!' ? ['Bye!', 'Bye', 'is for when you are done talking.'] : ['Hi!', 'Hi', 'is for when you start talking.']] }));
+
+// A voice to fit the place: new places and moments, and the voice that fits each.
+const RP2_VOICE_IS = { whisper: 'A whisper', inside: 'An inside voice', outside: 'A big outside voice' };
+const RP2_VOICE_SCENE = [
+  ['The cat is asleep beside you.', 'whisper', ['outside'], 'A whisper lets the cat keep sleeping.', { kind: 'pic', name: 'cat~asleep' }],
+  ['Grandpa is asleep in his chair.', 'whisper', ['outside'], 'A whisper lets Grandpa keep sleeping.', null],
+  ['Your little sister is asleep in her bed.', 'whisper', ['outside'], 'A whisper lets your sister keep sleeping.', rp2Icon('bed')],
+  ['You and Mom look for a book in the library.', 'whisper', ['outside'], 'In the library, a whisper lets others read.', rp2Icon('book')],
+  ['You eat lunch beside a friend in the classroom, and you talk.', 'inside', ['outside'], 'Your friend is right beside you, so an inside voice fits.', rp2Icon('plate')],
+  ['You ask your teacher for a pencil in the classroom.', 'inside', ['outside'], 'An inside voice is not too loud and not too soft.', rp2Icon('pencil')],
+  ['You sit with Grandma at the table and tell her about your day.', 'inside', ['outside'], 'Grandma is close, so an inside voice fits.', rp2Icon('cup')],
+  ['You show your drawing to your class in the classroom.', 'inside', ['outside'], 'An inside voice is not too loud and not too soft.', rp2Icon('crayon')],
+  ['Your dog runs far away across the park.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so your dog can hear you.', rp2Icon('dog')],
+  ['Dad is far away on the other side of the park.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so Dad can hear you.', rp2Icon('tree')],
+  ['Your friend is far away, flying a kite.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so your friend can hear you.', rp2Icon('kite')],
+  ['You want a friend far away on the playground to throw the ball.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so your friend can hear you.', rp2Icon('ball')],
+].map(([story, v, wrong, explain, visual]) => ({ story, prompt: 'Which voice fits?', visual, answer: RP2_VOICE_IS[v], explain,
+  wrong: wrong.map((w) => [RP2_VOICE_IS[w], RP2_VOICE_IS[w], w === 'outside' ? (v === 'whisper' ? 'is too loud here, where it is quiet.' : 'is too loud for someone so close.') : 'is too soft for someone far away to hear.']) }));
+// A voice to fit the place: the words that go with a voice, a whisper, an inside voice, a kind, soft voice or a big outside one.
+const RP2_VOICE_WORDS = [
+  ['Which words go with a whisper?', 'Shh, the cat is sleeping.', 'Kick the ball to me!'], ['Which words go with a whisper?', 'Good night, little baby.', 'Look at my kite!'], ['Which words go with a whisper?', 'Sleep tight, sleepy Grandpa.', 'Come back here, puppy!'],
+  ['Which words go with a big outside voice?', 'Kick the ball to me!', 'Good night, little baby.'], ['Which words go with a big outside voice?', 'Look at my kite!', 'Shh, the cat is sleeping.'], ['Which words go with a big outside voice?', 'Come back here, puppy!', 'Sleep tight, sleepy Grandpa.'],
+  ['You are hurt. Which words go with a big voice?', 'Help! I fell down!', 'Shh, the cat is sleeping.'],
+  ['Which words go with an inside voice in the classroom?', 'May I have a pencil, please?', 'Come back here, puppy!'], ['Which words go with an inside voice in the classroom?', 'I drew a cat today.', 'Kick the ball to me!'],
+  ['Your friend is sad. Which words go with a kind, soft voice?', 'Do you want a hug?', 'Kick the ball to me!'], ['Your friend is sad. Which words go with a kind, soft voice?', 'I can sit with you.', 'Come back here, puppy!'],
+].map(([prompt, a, w]) => { const full = /^(You are hurt\.|Your friend is sad\.) (.+)$/.exec(prompt); const loud = /[!]$/.test(w);
+  return { story: full ? full[1] : null, prompt: full ? full[2] : prompt, answer: a, wrong: [[w, `Saying, ${w.charAt(0).toLowerCase()}${w.slice(1).replace(/[.?!]$/, '')}`, loud ? 'is for a big outside voice, to someone far away.' : 'is for a whisper, when someone is sleeping.']],
+    explain: /whisper/.test(prompt) ? 'You whisper when someone is sleeping.' : /outside/.test(prompt) ? 'A big outside voice goes far, so a friend or a puppy far away can hear you.' : /hurt/.test(prompt) ? 'If you are hurt, a big voice is okay anywhere.' : /inside/.test(prompt) ? 'In the classroom, an inside voice fits.' : 'A kind, soft voice can help a sad friend.' }; });
+
+// One more and one fewer: blocks to count, animals who come and go, and snacks, the same adding and taking away.
+const rp2Blocks = (n) => `${P3_NUM[n]} ${n === 1 ? 'block' : 'blocks'}`;
+const RP2_BLOCKS = [[1, 1], [2, 1], [3, 1], [4, 1], [2, -1], [3, -1], [4, -1], [5, -1]].map(([n, d]) => { const m = n + d; const add = d > 0;
+  return { story: `Here ${n === 1 ? 'is' : 'are'} ${rp2Blocks(n)}. ${add ? 'You put one more block down.' : 'You put one block away.'}`, prompt: add ? 'Tap the picture that shows how many there are now.' : 'Tap the picture that shows how many are left.', visual: { kind: 'things', name: 'block', count: n }, answer: `things:block-${m}`,
+    explain: `${add ? `You put one more down, so now there ${m === 1 ? 'is' : 'are'} ${rp2Blocks(m)}.` : `You put one away, so ${rp2Blocks(m)} ${m === 1 ? 'is' : 'are'} left.`} ${p3CountUp(m)}.`, explainVisual: { kind: 'things', name: 'block', count: m },
+    // The wrong picture is the count from before, or one past the answer, so a child who taps whichever is not the one shown is not always right.
+    wrong: [n, m + d].filter((k) => k >= 1 && k <= 5).map((k) => [`things:block-${k}`, `The picture with ${rp2Blocks(k)}`, `${k === n ? 'shows how many there were before' : `has one ${add ? 'more' : 'fewer'} than ${P3_NUM[m]}`}, and ${P3_NUM[n]} ${add ? 'and one more' : 'take away one'} is ${P3_NUM[m]}.`]) }; });
+const RP2_ANIMALS = [['duck', 'pond', 2, 1], ['duck', 'pond', 3, -1], ['frog', 'log', 1, 1], ['frog', 'log', 2, -1], ['rabbit', 'grass', 3, 1], ['rabbit', 'grass', 2, -1], ['cat', 'rug', 1, 1], ['cat', 'rug', 3, -1], ['bee', 'flower', 3, 1], ['bee', 'flower', 2, -1], ['turtle', 'rock', 2, 1], ['turtle', 'rock', 3, -1]].map(([x, place, n, d]) => { const add = d > 0; const many = `${P3_NUM[n]} ${x}${n === 1 ? '' : 's'}`; const where = place === 'pond' || place === 'grass' ? 'in' : 'on';
+  return { story: `${capFirst(many)} ${n === 1 ? 'is' : 'are'} ${where} the ${place}. ${add ? `Another ${x} comes.` : `One ${x} goes away.`}`, prompt: `Are there more ${x}s now, or fewer?`, visual: n === 1 ? { kind: 'pic', name: x } : { kind: 'row', items: Array.from({ length: n }, () => ({ kind: 'pic', name: x })) }, answer: add ? 'More' : 'Fewer',
+    explain: add ? `Another ${x} came, so there are more ${x}s now. ${capFirst(P3_NUM[n])} and one more is ${P3_NUM[n + 1]}.` : `One ${x} went away, so there are fewer ${x}s now. ${capFirst(P3_NUM[n])} take away one is ${P3_NUM[n - 1]}.`,
+    wrong: [add ? ['Fewer', 'Fewer', `would mean a ${x} went away, but another one came.`] : ['More', 'More', `would mean a ${x} came, but one went away.`]] }; });
+const RP2_SNACKS = [
+  ['You have three crackers. You eat one.', 'Do you have more crackers now?', false, 'You ate one, so you have fewer crackers.', 'you got one more, but you ate one.'],
+  ['You have two crackers. Mom gives you another one.', 'Do you have more crackers now?', true, 'You got one more, so you have more crackers.', 'you did not get one, but Mom gave you one more.'],
+  ['There are four apples in a bowl. Dad eats one.', 'Are there fewer apples now?', true, 'Dad ate one, so there are fewer apples.', 'no apple went away, but Dad ate one.'],
+  ['There are two apples in a bowl. Dad puts another one in.', 'Are there fewer apples now?', false, 'Dad put one more in, so there are more apples.', 'an apple went away, but Dad put one more in.'],
+  ['You have one crayon. A friend gives you another one.', 'Do you have more crayons now?', true, 'You got one more, so you have more crayons.', 'you did not get one, but your friend gave you one more.'],
+  ['You have five crayons. You give one to a friend.', 'Do you have more crayons now?', false, 'You gave one away, so you have fewer crayons.', 'you got one more, but you gave one away.'],
+  ['There are three birds in a tree. One flies away.', 'Are there fewer birds now?', true, 'One flew away, so there are fewer birds.', 'no bird went away, but one flew away.'],
+  ['There are four birds in a tree. Another one lands.', 'Are there fewer birds now?', false, 'Another bird came, so there are more birds.', 'a bird went away, but another one came.'],
+].map(([story, prompt, yes, explain, why]) => ({ story, prompt, yes, explain, why }));
+
+// A and B: whether a word starts with the letter asked, the word shown with its first letter lit, and the word that starts with a letter
+// found by looking (a written word is never said, so a child reads its first letter).
+const RP2_AB = { A: ['Ant', 'Apple', 'Apron', 'Airplane', 'Alligator'], B: ['Bed', 'Bug', 'Bell', 'Banana', 'Bird'] };
+const RP2_AB_SIGN = { A: 'slanted sides that meet at the top', B: 'two round bumps' };
+const RP2_AB_STARTS = ['A', 'B'].flatMap((x) => RP2_AB[x].flatMap((w) => ['A', 'B'].map((ask) => ({ prompt: `Does ${w.toLowerCase()} start with ${ask}?`, about: [w.toLowerCase()], visual: { kind: 'letters', text: w, highlight: 'first' }, yes: ask === x,
+  explain: ask === x ? `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.` : `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}, not ${ask}.`,
+  why: ask === x ? `it starts with a different letter, but its first letter is ${x}.` : `its first letter is ${ask}, but it is ${x}.` }))));
+const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, answer: `print:${right}`,
+  explain: `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.`, explainVisual: { kind: 'letters', text: right, highlight: 'first' }, wrong: [[`print:${wrong}`, 'That word', `starts with a letter that has ${RP2_AB_SIGN[x === 'A' ? 'B' : 'A']}.`]] })));
+
+// Draw and tell: three more drawings, what each tells and which one tells an idea; whether a drawing tells an idea, all six; and new
+// moments for the list, the card, the stop sign and the book.
+const RP2_DRAWINGS = { kite: 'I flew my kite!', tower: 'I built a tall tower!', muddy: 'My dog got muddy!' };
+const RP2_DRAWN = { kite: 'a kite in the sky', tower: 'a tall tower', muddy: 'a dog in the mud', outside: 'the sun and a ball', rain: 'a cloud and an umbrella', bedtime: 'the moon and a bed' };
+const RP2_DRAW_ALL = { ...Object.fromEntries(WRITE_DRAWINGS), ...RP2_DRAWINGS };
+const RP2_DRAW_MORE = [['kite', 'Kofi', ['tower', 'muddy']], ['tower', 'Rosa', ['kite', 'muddy']], ['muddy', 'Omar', ['kite', 'tower']]].flatMap(([d, who, others]) => [
+  { heard: true, story: `${who} made this drawing.`, prompt: 'What does the drawing tell?', visual: writeDrawing(d), answer: RP2_DRAWINGS[d], about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [RP2_DRAWINGS[o], 'That one', `goes with a drawing of ${RP2_DRAWN[o]}.`]) },
+  { story: `${who} wants to tell, ${RP2_DRAWINGS[d]}`, prompt: 'Which drawing could tell it?', answer: `icon:drawing~${d}`, about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [`icon:drawing~${o}`, `The drawing of ${RP2_DRAWN[o]}`, `tells us, ${RP2_DRAW_ALL[o].replace('!', '.')}`]) }]);
+const RP2_DRAW_DOES = [['kite', 'rain', 'Nia'], ['tower', 'kite', 'Theo'], ['muddy', 'bedtime', 'Mia'], ['outside', 'rain', 'Leo'], ['rain', 'tower', 'Lily'], ['bedtime', 'muddy', 'Diego']].flatMap(([d, o, who]) => [
+  { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `it tells something else, but it shows ${RP2_DRAWN[d]}.` },
+  { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `it shows ${RP2_DRAWN[o]}, but it shows ${RP2_DRAWN[d]}.` }]);
+const RP2_DRAW_FOR = [
+  ['list', 'Grandma needs eggs and bread, and she does not want to forget.', 'What can she write?'], ['list', 'Dad has six things to buy at the store.', 'What can help him remember?'], ['list', 'Nia and Mom plan what to buy for soup.', 'What can they write?'],
+  ['card', 'It is Grandpa\'s birthday.', 'What can you make for him?'], ['card', 'Theo\'s friend is sick at home, and Theo wants to say, feel better.', 'What can he make?'], ['card', 'Mei wants to tell Mom, I love you.', 'What can she make?'],
+  ['stop', 'A truck comes to the corner, where children walk.', 'What tells the truck what to do?'], ['stop', 'A bus comes to the corner.', 'What tells the bus what to do?'],
+  ['book', 'It is story time, and the children sit on the rug.', 'What can the teacher read?'], ['book', 'Diego wants to hear a story about a bear at bedtime.', 'What can Dad read to him?'],
+].map(([x, story, prompt]) => ({ story, prompt, about: [x], answer: `icon:${writeIcon(x)}`, explain: { list: 'A list helps us remember what to buy.', card: 'A card tells someone something kind.', stop: 'A stop sign at the corner tells it to stop.', book: 'A book tells a story, with pictures and words.' }[x], explainVisual: rp2Icon(writeIcon(x)),
+  wrong: ['list', 'card', 'stop', 'book'].filter((o) => o !== x && !(x === 'card' && o === 'book') && !(x === 'book' && o === 'card')).map((o) => [`icon:${writeIcon(o)}`, WRITE_THINGS[o][0], `is for ${WRITE_THINGS[o][1]}.`]) }));
+
+// Hold a book: three more books, each front told by its picture, each back by having none, and the duck book and the kite book the right
+// way up or turned over; the same asked yes or no, the lesson's first book too; and where a book and a page start and end, in words.
+const RP2_BOOK_UP = { cover: ['its sun is at the top', true], down: ['its sun is at the bottom', false], 'duck-front': ['the duck\'s head is at the top', true], 'duck-down': ['the duck\'s head is at the bottom', false], 'kite-front': ['the kite\'s tail hangs down', true], 'kite-down': ['the kite\'s tail points up', false] };
+const RP2_BOOK_WHICH = [
+  ...['duck', 'kite', 'moon'].flatMap((b) => [['front', 'front', 'back'], ['back', 'back', 'front']].map(([side, a, w]) => ({ about: [side], prompt: `Which one is the ${side} of the ${b} book?`, answer: `icon:book~${b}-${a}`, explain: side === 'front' ? `It has the book's name and a big picture of a ${b}.` : 'It has no picture. The back is where the book ends.',
+    wrong: [[`icon:book~${b}-${w}`, side === 'front' ? 'The one with no picture' : `The one with the ${b} on it`, `is the ${w}, where the book ${w === 'back' ? 'ends' : 'starts'}.`]] }))),
+  ...['duck', 'kite'].flatMap((b) => [true, false].map((up) => ({ about: [up ? 'up' : 'down'], prompt: `Which ${b} book is ${up ? 'right side up' : 'upside down'}?`, answer: `icon:book~${b}-${up ? 'front' : 'down'}`, explain: `In this one, ${RP2_BOOK_UP[`${b}-${up ? 'front' : 'down'}`][0]}.`,
+    wrong: [[`icon:book~${b}-${up ? 'down' : 'front'}`, 'The other book', `is ${up ? 'upside down' : 'right side up'}, because ${RP2_BOOK_UP[`${b}-${up ? 'down' : 'front'}`][0]}.`]] }))),
+];
+const RP2_BOOK_WAY = Object.entries(RP2_BOOK_UP).flatMap(([b, [sign, up]]) => ['right side up', 'upside down'].map((ask) => { const yes = up === (ask === 'right side up');
+  return { story: 'Look at this book.', prompt: `Is it ${ask}?`, visual: rp2Icon(`book~${b}`), yes, explain: yes ? `${capFirst(sign)}.` : `${capFirst(sign)}, so it is ${up ? 'right side up' : 'upside down'}.`, why: yes ? `it is not ${ask}, but ${sign}.` : `it is ${ask}, but ${sign}.` }; }));
+const RP2_BOOK_DO = [
+  ['Where do we open a book to start?', 'front', 'We start a book at the front, where its name is.'], ['Where do you look to find the book\'s name?', 'front', 'The front has the book\'s name and a picture.'],
+  ['Where does a book end?', 'back', 'We start at the front, and the back is where the book ends.'], ['Where is the last page of a book?', 'back', 'The last page is near the back, where the book ends.'],
+  ['Where on a page do we start reading?', 'top', 'We start at the top, by the first word.'], ['Where is the first word on a page?', 'top', 'The first word is at the top, and we start there.'],
+  ['Where on a page do we stop reading?', 'bottom', 'We stop at the bottom, after the last word.'], ['Where is the very last word on a page?', 'bottom', 'The last word is at the bottom, and we stop there.'],
+].map(([prompt, a, explain]) => { const [w, why] = { front: ['back', 'is where the book ends.'], back: ['front', 'is where the book starts.'], top: ['bottom', 'is where we stop reading.'], bottom: ['top', 'is where we start reading.'] }[a];
+  return { prompt, about: [{ top: 'start', bottom: 'stop' }[a] || a], answer: `At the ${a}`, explain, wrong: [[`At the ${w}`, `The ${w}`, why]] }; });
+
+// Look and write: three more names that start with M, S or B, looked at or heard; the name that looks just like the one shown; and whether a
+// name starts with the letter asked.
+const RP2_NAMES = { Max: 'M', Sofia: 'S', Bella: 'B' };
+const RP2_ALL_NAMES = { ...LW3_NAMES, ...RP2_NAMES };
+const rp2Others = (x) => LW3_LETTERS.filter((y) => y !== x);
+const rp2Print = (n) => ({ kind: 'print', text: n });
+const RP2_LOOK_NAMES = Object.entries(RP2_NAMES).flatMap(([n, x]) => [
+  { story: 'Look at this name.', prompt: 'Which letter does it start with?', visual: rp2Print(n), answer: x, about: [n.toLowerCase()], explain: `The big letter at the start of this name is ${x}.`, wrong: rp2Others(x).map((o) => [o, `The letter ${o}`, 'is not at the start of this name.']) },
+  { heardName: n, story: `Listen to this name. ${n}.`, prompt: `Which letter does ${n} write first?`, answer: x, about: [n.toLowerCase()], explain: `${n} starts with ${LS3_LETTERS[x][0]}, and ${x} says ${LS3_LETTERS[x][0]}, so ${n} writes ${x} first.`, wrong: rp2Others(x).map((o) => [o, `The letter ${o}`, `does not say the sound ${n} starts with.`]) }]);
+const RP2_LOOK_TWIN = Object.entries(RP2_ALL_NAMES).map(([n, x]) => ({ story: 'Look at this name.', prompt: 'Which one looks just like it?', visual: rp2Print(n), answer: `print:${n}`, about: [n.toLowerCase()], explain: `Every letter is the same. They both start with ${x}.`,
+  wrong: Object.entries(RP2_ALL_NAMES).filter(([, y]) => y !== x).map(([o, y]) => [`print:${o}`, 'The other name', `starts with ${y}, and this name starts with ${x}.`]) }));
+const RP2_LOOK_STARTS = Object.entries(RP2_ALL_NAMES).flatMap(([n, x], i) => [x, rp2Others(x)[i % 2]].map((ask) => ({ story: 'Look at this name.', prompt: `Does it start with ${ask}?`, visual: rp2Print(n), yes: ask === x, about: [n.toLowerCase()],
+  explain: ask === x ? `The big letter at the start is ${x}.` : `The big letter at the start is ${x}, not ${ask}.`, why: ask === x ? `it starts with a different letter, but it starts with ${x}.` : `it starts with ${ask}, but it starts with ${x}.` })));
+
+// Listen and tap: the picture shown and its word heard among two, and yes or no about what the lesson says each thing is or does.
+const RP2_TAP = { sun: ['Does it shine in the day?', 'cup'], fish: ['Does it swim in the water?', 'flower'], tree: ['Does it have a trunk?', 'moon'], cup: ['Do we drink from it?', 'bird'], cloud: ['Does it float high in the sky?', 'pizza'], rain: ['Does it fall from the clouds?', 'tree'], bird: ['Does it have wings?', 'fish'], pizza: ['Do we cut it into slices to eat?', 'rain'], flower: ['Does it grow on a plant?', 'cloud'], moon: ['Is it up in the sky?', 'cup'] };
+const RP2_TAP_SAYS = { sun: 'The sun shines in the day', moon: 'The moon is up in the sky', fish: 'A fish swims in the water', tree: 'A tree grows tall, with a trunk', cup: 'We drink from a cup', cloud: 'A cloud floats high in the sky', rain: 'Rain falls from the clouds', bird: 'A bird has wings', pizza: 'We cut a pizza into slices to eat it', flower: 'A flower grows on a plant' };
+const RP2_TAP_WORD = { sun: 'The sun', moon: 'The moon', fish: 'A fish', tree: 'A tree', cup: 'A cup', cloud: 'A cloud', rain: 'Rain', bird: 'A bird', pizza: 'A slice of pizza', flower: 'A flower' };
+const RP2_TAP_NAME = Object.keys(RP2_TAP_WORD).map((x) => ({ prompt: 'What is this?', about: [x], visual: rp2Icon(x), answer: RP2_TAP_WORD[x], explain: `${RP2_TAP_SAYS[x]}.`, wrong: Object.keys(RP2_TAP_WORD).filter((o) => o !== x && !(x === 'rain' && o === 'cloud') && !(x === 'cloud' && o === 'rain')).map((o) => [RP2_TAP_WORD[o], RP2_TAP_WORD[o], `is not in this picture. ${RP2_TAP_SAYS[o]}.`]) }));
+const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${/^Do we/.test(ask) ? 'we do' : /^Is/.test(ask) ? 'it is' : 'it does'} not, but ${RP2_TAP_SAYS[pic].charAt(0).toLowerCase()}${RP2_TAP_SAYS[pic].slice(1)}.` : `${/^Do we/.test(ask) ? 'we do' : /^Is/.test(ask) ? 'it is' : 'it does'}, but this is ${RP2_TAP_WORD[pic].charAt(0).toLowerCase()}${RP2_TAP_WORD[pic].slice(1)}.` })));
+
+// A yes or no row, yes half the time and no the other half, whatever the counts of each.
+const rp2Fair = (rng, rows) => { const yes = rng() < 0.5; return rp2Yes(rng, pick(rng, rows.filter((r) => r.yes === yes))); };
+Object.assign(GENERATORS, {
+  'ra2-help-feel': (rng) => rp2Ask(rng, pick(rng, RP2_HELP_FEEL)),
+  'ra2-help-pic': (rng) => rp2Ask(rng, pick(rng, RP2_HELP_PIC)),
+  'ra2-help-say': (rng) => rp2Ask(rng, pick(rng, RP2_HELP_SAY)),
+  'ra2-please-say': (rng) => rp2Ask(rng, pick(rng, RP2_PLEASE_SAY)),
+  'ra2-please-got': (rng) => rp2Ask(rng, pick(rng, RP2_PLEASE_GOT)),
+  'ra2-please-yesno': (rng) => rp2Fair(rng, RP2_PLEASE_YES),
+  'ra2-talk-who': (rng) => rp2Ask(rng, pick(rng, RP2_TALK_WHO)),
+  'ra2-talk-when': (rng) => rp2Ask(rng, pick(rng, RP2_HI_BYE)),
+  'ra2-vfit-scene': (rng) => rp2Ask(rng, pick(rng, RP2_VOICE_SCENE)),
+  'ra2-vfit-words': (rng) => rp2Ask(rng, pick(rng, RP2_VOICE_WORDS)),
+  'ra2-one-blocks': (rng) => rp2Ask(rng, pick(rng, RP2_BLOCKS)),
+  'ra2-one-animals': (rng) => rp2Ask(rng, pick(rng, RP2_ANIMALS)),
+  'ra2-one-snack': (rng) => rp2Fair(rng, RP2_SNACKS),
+  'ra2-ab-starts': (rng) => rp2Fair(rng, RP2_AB_STARTS),
+  'ra2-ab-word': (rng) => rp2Ask(rng, pick(rng, RP2_AB_WORD)),
+  // The ideas a drawing could tell are heard, as the lesson's older kind has them (writeTells).
+  'ra2-draw-more': (rng) => { const row = pick(rng, RP2_DRAW_MORE); const q = rp2Ask(rng, row); return row.heard ? { ...q, printed: 'Tap to hear each one. What does the drawing tell?', heardChoices: true } : q; },
+  'ra2-draw-does': (rng) => rp2Fair(rng, RP2_DRAW_DOES),
+  'ra2-draw-for': (rng) => rp2Ask(rng, pick(rng, RP2_DRAW_FOR), 2),
+  'ra2-book-which': (rng) => rp2Ask(rng, { story: 'Look at these two.', ...pick(rng, RP2_BOOK_WHICH) }),
+  'ra2-book-way': (rng) => rp2Fair(rng, RP2_BOOK_WAY),
+  'ra2-book-do': (rng) => rp2Ask(rng, pick(rng, RP2_BOOK_DO)),
+  // A name heard is never printed while the voice can speak, as the lesson's older kind has it (lwName).
+  'ra2-look-names': (rng) => { const row = pick(rng, RP2_LOOK_NAMES); const q = rp2Ask(rng, row); if (!row.heardName) return q;
+    return { ...q, printedStory: 'Listen to the name.', printed: 'Which letter does the name start with?', explainVisual: lsLetter(q.answer), whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, w]) => [c, { ...w, printedWhy: 'does not say the sound the name starts with.' }])) }; },
+  'ra2-look-twin': (rng) => rp2Ask(rng, pick(rng, RP2_LOOK_TWIN)),
+  'ra2-look-starts': (rng) => rp2Fair(rng, RP2_LOOK_STARTS),
+  'ra2-tap-name': (rng) => rp2Ask(rng, pick(rng, RP2_TAP_NAME)),
+  'ra2-tap-does': (rng) => rp2Fair(rng, RP2_TAP_CAN),
+});
+
 // Every question in the app comes through here, so the tidy step above sees all of them.
 export function generateQuestion(genId, seed) { return tidyQuestion(generateQuestionRaw(genId, seed)); }
 function generateQuestionRaw(genId, seed) {

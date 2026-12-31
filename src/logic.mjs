@@ -2600,7 +2600,7 @@ export const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-l
   'p4-hiw-letter', 'p4-hiw-sound', 'p4-hiw-first', 'p4-hiw-yesno',
   'p3-tap-ab', 'p3-ab-in-word', 'p3-ab-look-alike', 'pl-tap-letter', 'pl-is-letter', 'pl-hear-first', 'pl-hear-more', 'pl-hear-ltf',
   'p3-ls-pic', 'p4-name-pic', 'p4-end-pic', 'p4-soe-pic', 'p4-hiw-pic', 'p4-wbs-end', 'p4-wbs-word',
-  'p4-qvy-letter', 'p4-qvy-sound', 'p4-qvy-pic', 'p4-qvy-first', 'p4-qvy-yesno',
+  'p4-qvy-letter', 'p4-qvy-sound', 'p4-qvy-pic', 'p4-qvy-first', 'p4-qvy-yesno', 'ra4-qvy-hear', 'ra4-qvy-starts', 'ra2-look-names',
   'p4-aei-first', 'p4-aei-pic', 'p4-aei-both', 'p4-aei-or', 'p4-aei-yesno', 'p4-ou-first', 'p4-ou-pic', 'p4-ou-name', 'p4-ou-or', 'p4-ou-yesno',
   'p4-sml-tap', 'p4-sml-big', 'p4-sml-find', 'p4-sml-yesno',
   'p4-kpuy-tap', 'p4-kpuy-big', 'p4-kpuy-find', 'p4-kpuy-yesno', 'p4-eirt-tap', 'p4-eirt-big', 'p4-eirt-find', 'p4-eirt-yesno',
@@ -14824,7 +14824,7 @@ function PREK3_READING_MODULES() { return [
       ],
     },
     sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IV.C.3 (uses letter like forms when writing and begins to include recognizable letters with a model and adult guidance.), in part, since the lesson shows a scribble and marks that look a little like letters as a great start, says that a real letter is a shape we write words with, each with its own name, tells marks from a real letter, M, says to make a letter by looking at one a grown-up writes and making the same shape, says that M, S and B each start at the top, shows M and S drawn from the top, has the child draw S in the air from the top in a turn of their own, says that marks are a great start and real letters come next, and asks which one is a real letter, which letter looks just like a letter shown and whether a picture is a real letter, while the child\'s own writing, with a model and a grown-up on paper, is the child\'s own (EARMARKS E12), and IV.C.1 (attempts to write letters of own name (usually beginning with the first letter) using a model when needed.), in part, since the lesson says that a grown-up can write a name for the child to look at, shows Sam, Mia and Ben written, says that the first letter of a name is the big one at its start and the one a child writes first, has the child ask a grown-up to write their name and look at its first letter in a turn of their own, says to make that letter looking at it, and asks which letter a written name starts with and which letter a name heard is written with first, while the child\'s own attempts to write the letters of their name, and the letters after the first, are the child\'s own (EARMARKS E12), and Head Start ELOF Goal P-LIT 6 (writes for a variety of purposes using increasingly sophisticated marks), whose 36 to 48 month progression reads "Engages in writing activities that consist largely of drawing and scribbling. Begins to convey meaning. With modeling and support, writes some letter-like forms and letters.", in part, since the lesson shows letter-like forms and real letters made with a model and support, while beginning to convey meaning is Draw and tell\'s, and the child\'s own writing activities wait.'],
-    generators: ['p3-look-real', 'p3-look-same', 'p3-look-first', 'p3-look-name', 'p3-look-yesno', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts'],
+    generators: ['p3-look-real', 'p3-look-same', 'p3-look-first', 'p3-look-name', 'p3-look-yesno', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts', 'ra2-look-first', 'ra2-look-twin', 'ra2-look-starts'],
   },
   // Listen to the story (pass NM, PK3 III.D.4 whole and Head Start P-LIT 5 in part; Claude's design): a short story read aloud, in
   // which one friend loses a thing and feels sad, looks for it in one place, and another friend finds it in another, and the friend who
@@ -93286,7 +93286,9 @@ Object.assign(GENERATORS, {
   'ra2-book-way': (rng) => rp2Fair(rng, RP2_BOOK_WAY),
   'ra2-book-do': (rng) => rp2Ask(rng, pick(rng, RP2_BOOK_DO)),
   // A name heard is never printed while the voice can speak, as the lesson's older kind has it (lwName).
-  'ra2-look-names': (rng) => { const row = pick(rng, RP2_LOOK_NAMES); const q = rp2Ask(rng, row); if (!row.heardName) return q;
+  // A name read on the screen, and (the next kind) a name only heard, which the grown-up's card says where no voice does.
+  'ra2-look-first': (rng) => rp2Ask(rng, pick(rng, RP2_LOOK_NAMES.filter((r) => !r.heardName))),
+  'ra2-look-names': (rng) => { const q = rp2Ask(rng, pick(rng, RP2_LOOK_NAMES.filter((r) => r.heardName)));
     return { ...q, printedStory: 'Listen to the name.', printed: 'Which letter does the name start with?', explainVisual: lsLetter(q.answer), whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, w]) => [c, { ...w, printedWhy: 'does not say the sound the name starts with.' }])) }; },
   'ra2-look-twin': (rng) => rp2Ask(rng, pick(rng, RP2_LOOK_TWIN)),
   'ra2-look-starts': (rng) => rp2Fair(rng, RP2_LOOK_STARTS),

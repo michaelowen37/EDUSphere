@@ -79690,14 +79690,14 @@ const rp3Which = (t, rows) => (rng) => {
 // other where it can be, so a child who looks at one picture only is not sure of it.
 const rp3Shared = (t, w, x) => t.has[w].includes(x);
 const rp3Offers = (t, a, b, w) => Object.keys(t.has).filter((o) => o !== w && !(rp3Shared(t, o, a) && rp3Shared(t, o, b)) && ![a, b].some((x) => (t.unsure[o] || []).includes(x)));
+// A wrong tap hears a sentence of its own, which of the two it is not true of: Both have wheels. The boat has no wheels.
 const rp3Alike = (t) => (rng) => {
   const [a, b, w] = pick(rng, t.alike); const all = shuffle(rng, rp3Offers(t, a, b, w)); const one = all.filter((o) => rp3Shared(t, o, a) || rp3Shared(t, o, b));
   const wrong = [...one, ...all.filter((o) => !one.includes(o))].slice(0, 2); const choices = shuffle(rng, [w, ...wrong].map((o) => `Both ${o}`));
   const other = t.alike.find(([c, d, o]) => o === w && !(c === a && d === b));
   return { type: 'choice', story: null, prompt: 'What is the same about these two?', choices, answer: `Both ${w}`,
     explain: `The ${rp3Said(a)} and the ${rp3Said(b)} are different, but both ${w}.`, visual: { kind: 'pair', a: rp3Show(a), b: rp3Show(b) }, explainVisual: null,
-    whyNot: p3WhyNot(choices, `Both ${w}`, (c) => { const o = c.slice(5); const x = rp3Shared(t, o, a) ? b : a; const why = `is not right, since the ${rp3Said(x)} ${t.lacks[o]}.`;
-      return { name: c, why: `${c} ${why}`.split(' ').length > 18 ? `is not right, since the ${rp3Said(x)} does not.` : why }; }),
+    whyNot: p3WhyNot(choices, `Both ${w}`, (c) => { const o = c.slice(5); return { name: c, why: `The ${rp3Said(rp3Shared(t, o, a) ? b : a)} ${t.lacks[o]}.` }; }),
     alsoRight: other ? [`${capFirst(aOrAn(rp3Said(other[0])))} ${rp3Said(other[0])} and ${aOrAn(rp3Said(other[1]))} ${rp3Said(other[1])} both ${w} too.`] : [], aboutWords: [`match ${w}`] };
 };
 // Which shape does this look like? A real thing the app draws, and three shapes. A square is a rectangle too, so the two are never offered

@@ -22880,12 +22880,198 @@ function StallGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+// ---------- RG3 (pass RA): How Far Will It Go? and Lead the Parade ----------
+// The three things that may roll, each on wheels whose foot is at y 10.4 (the truck is the lesson's own drawing), and the friend who rides on it.
+const RAMP_WHEELS = [-7, 7].map((x) => <circle key={x} cx={x} cy="7" r="3.4" fill="#33424A" stroke="#1B252B" strokeWidth="1" />);
+const RAMP_BODIES = {
+  truck: [qwbTruck(false), -13, -23],
+  wagon: [<g key="w"><path d="M13 -1 L20 -12" stroke="#33424A" strokeWidth="2.4" strokeLinecap="round" /><path d="M-13 -6 H13 V4 H-13 Z" fill="#D9473B" stroke="#5E1D16" strokeWidth="2" strokeLinejoin="round" />{RAMP_WHEELS}</g>, -9, -22],
+  car: [<g key="c"><path d="M-14 5 V-1 Q-13 -4 -8 -4 L-4 -9 H5 L9 -4 Q14 -3 14 1 V5 Z" fill="#8A5BB5" stroke="#3F2659" strokeWidth="2" strokeLinejoin="round" /><path d="M-3 -4 L-1.6 -7 H4 L6 -4 Z" fill="#DDEFF8" stroke="#3F2659" strokeWidth="1" />{RAMP_WHEELS}</g>, -9, -25],
+};
+function RampThing({ thing }) { const [body, x, y] = RAMP_BODIES[thing.id]; return <g>{<g transform={`translate(${x} ${y})`}><StudentPicture name={thing.rider} size={18} /></g>}{body}</g>; }
+// The places of the board, in its own units: the ramp from x 8 to its foot at 60, and the floor after it, where 0 to 100 is 64 to 250.
+const RAMP_FOOT = 60; const RAMP_FLOOR = 128; const rampX = (at) => 64 + at * 1.86;
+const rampShape = (h, x = 8, y = RAMP_FLOOR, w = RAMP_FOOT - 8) => <path d={`M${x} ${y} V${y - h} L${x + w} ${y} Z`} fill="#B98A4E" stroke="#4A3B2C" strokeWidth="2.2" strokeLinejoin="round" />;
+const rampTape = (x, y, h) => <rect x={x - 2.4} y={y} width="4.8" height={h} rx="1" fill="#F2C14E" stroke="#5E4708" strokeWidth="1.2" />;
+const rampRug = (x, y, w, h) => <g><rect x={x} y={y} width={w} height={h} fill="#A9C6EA" stroke="#2F5F91" strokeWidth="1.6" /><path d={Array.from({ length: Math.floor(w / 14) }, (_, i) => `M${x + 8 + i * 14} ${y + 2} V${y + h - 2}`).join(' ')} stroke="#F4F7F8" strokeWidth="4" /></g>;
+// How Far Will It Go? (grade 1). In plain terms: the child drags the flag to where she thinks the truck will stop, or taps the floor there, and then
+// taps the truck. It rolls three times and leaves three marks, and the flag cannot be moved any more. The strips below keep the marks of every
+// ramp, right under the floor they were made on, so the next flag has something to go by. rampGame deals the game and rampSays reads the marks,
+// both in logic.mjs. A flag that is far off is never called bad, and the best counts the flags the marks came near, from the second hill on.
+function RampGame({ round, onScore = null, demo = false }) {
+  const plan = useMemo(() => rampGame(round), [round]); const { thing, hills } = plan; const name = thing.id;
+  const [k, setK] = useState(0); const [flag, setFlag] = useState(null); const [phase, setPhase] = useState('guess'); const [seen, setSeen] = useState(0);   // seen: how many of this hill's marks have landed
+  const [at, setAt] = useState(null); const [note, setNote] = useState(null); const [done, setDone] = useState(false);   // at: where the thing is, null at the top of the ramp, else { ramp } or { floor }
+  const { held, holding, hold, ask, free } = useSpokenHold(); const svgRef = useRef(null); const flags = useRef([]); const pulling = useRef(false); const told = useRef(false);
+  const timers = useRef([]); const frame = useRef(0);
+  const later = (ms, then) => { timers.current.push(setTimeout(then, ms)); };
+  const still = () => { timers.current.forEach(clearTimeout); timers.current = []; cancelAnimationFrame(frame.current); };
+  useEffect(() => { free(); still(); flags.current = []; told.current = false; pulling.current = false; setK(0); setFlag(null); setPhase('guess'); setSeen(0); setAt(null); setNote(null); setDone(false); ask(rampLine('ask', name, 0)); return still; }, [plan]);
+  useEffect(() => { if (!done || !onScore) return; const near = rampScore(flags.current, plan); if (near > 0) onScore(near, 'high'); }, [done]);
+  const { hill, marks } = hills[Math.min(k, 3)]; const height = hill === 'tall' ? RAMP_TALL : plan.lowHeight;
+  // One roll: down the ramp faster and faster, then along the floor slower and slower. The clock below moves the game on; this only draws.
+  const draw = (stop, ms) => {
+    if (prefersReducedMotion()) { setAt({ floor: stop }); return; } const start = performance.now();
+    const tick = (now) => { const u = Math.min(1, Math.max(0, (now - start) / ms)); if (u < 0.3) setAt({ ramp: (u / 0.3) ** 2 }); else { const v = (u - 0.3) / 0.7; setAt({ floor: -2 + (stop + 2) * (1 - (1 - v) ** 2) }); } if (u < 1) frame.current = requestAnimationFrame(tick); };
+    frame.current = requestAnimationFrame(tick);
+  };
+  const next = () => { if (k === 3) { setDone(true); setNote(null); speak(rampLine('end', name)); return; } setK(k + 1); setFlag(null); setSeen(0); setAt(null); setNote(null); setPhase('guess'); ask(rampLine('ask', name, k + 1)); };
+  const roll = (n) => {
+    const ms = [1700, 1300, 1300][n]; draw(marks[n], ms);
+    later(ms + 60, () => { setAt({ floor: marks[n] }); setSeen(n + 1); later(480, () => { if (n < 2) { roll(n + 1); return; } const says = rampSays(flag, marks); const line = rampLine(says, name, k); setPhase('said'); setNote({ text: line, near: says === 'near' }); hold(line, next, { hold: 2600 }); }); });
+  };
+  const letGo = () => {
+    if (held.current || done || phase !== 'guess') return;
+    if (flag === null) { const line = rampLine('flag', name); setNote({ text: line }); speak(line); return; }
+    flags.current = [...flags.current, flag]; setNote(null); setPhase('roll'); hushSpeech(); roll(0);
+  };
+  // The flag goes where the finger is, on the floor or over it, and stays there until the thing rolls.
+  const place = (e, end) => { const b = svgRef.current.getBoundingClientRect(); const x = ((e.clientX - b.left) / b.width) * 260; const y = 26 + ((e.clientY - b.top) / b.height) * 222; if (y > 158 || x < RAMP_FOOT - 6) return; setFlag(Math.max(0, Math.min(100, Math.round((x - 64) / 1.86)))); setNote(null); if (end && !told.current) { told.current = true; speak(rampLine('go', name)); } };
+  const mayMove = phase === 'guess' && !done;
+  const down = (e) => { if (!mayMove || held.current || !e.target.closest('[data-ramp-floor], [data-ramp-flag]')) return; grabPointer(svgRef.current, e); pulling.current = !!e.target.closest('[data-ramp-flag]') ? 'flag' : 'floor'; if (pulling.current === 'floor') place(e, false); };
+  const slide = (e) => { if (pulling.current && mayMove) place(e, false); };
+  const drop = (e) => { const was = pulling.current; pulling.current = false; if (!was || !mayMove || e.type === 'pointercancel') return; place(e, true); };
+  const keys = (e) => { const by = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key]; if (!by || !mayMove) return; e.preventDefault(); setNote(null); setFlag(Math.max(0, Math.min(100, (flag === null ? 50 : flag) + by))); };
+  const press = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); letGo(); } };
+  const question = rampLine(flag === null ? 'ask' : 'go', name, k); useAskAgain(() => ask(question), `${k}.${flag}.${note ? 1 : 0}`, demo || done || phase !== 'guess');
+  const words = done ? rampLine('end', name) : note ? note.text : phase === 'roll' ? `${['One', 'Two', 'Three'][Math.min(2, seen)]}!` : question;
+  const slope = (q) => [8 + (RAMP_FOOT - 8) * q, RAMP_FLOOR - height * (1 - q)]; const angle = (Math.atan2(height, RAMP_FOOT - 8) * 180) / Math.PI;
+  const spot = at && at.floor !== undefined ? { x: rampX(at.floor), y: RAMP_FLOOR, turn: 0 } : (() => { const q = 0.3 + 0.7 * (at ? at.ramp : 0); const [x, y] = slope(q); return { x, y, turn: angle }; })();
+  const flagAt = flag === null ? [226, 74] : [rampX(flag), 142]; const ready = mayMove && flag !== null;
+  // The strips: every mark of a ramp, on a paper strip under the floor. The two hills of the low ramp share one.
+  const rows = [['low', 162], ['tall', 191], ['rug', 220]].map(([id, y]) => ({ id, y, marks: hills.flatMap((h, i) => (h.hill === id && i <= k ? (i < k || done ? h.marks : h.marks.slice(0, seen)) : [])), on: !done && hill === id }));
+  return (
+    <div className="edu-game-box" data-ramp-hill={done ? 'done' : k} data-ramp-phase={phase} data-ramp-marks={seen === 3 ? marks.join(' ') : ''} data-ramp-at={flag === null ? '' : flag} data-right-hold={note && note.near ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[...[0, 1, 2, 3].map((i) => rampLine('ask', name, i)), rampLine('sooner', name, 3), rampLine('farther', name, 2), rampLine('near', name, 3), rampLine('end', name)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (phase === 'guess') { setNote(null); ask(rampLine('ask', name, k)); } }} />}>
+        <p data-ramp-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.near ? B.green : B.ink }}>{words}</p>
+      </SpokenRow>
+      <svg ref={svgRef} viewBox="0 26 260 222" role="group" aria-label="A ramp and a floor" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.17)))', margin: '0 auto' }}>
+        <rect x="0" y="26" width="260" height="126" rx="8" fill="#EAF3F7" />
+        <rect x="0" y="116" width="260" height="36" fill="#E7CFA0" /><path d="M0 116 H260" stroke="#6E5A34" strokeWidth="1.6" />
+        {hill === 'rug' && rampRug(72, 118, 186, 32)}
+        <path d={`M${RAMP_FOOT + 4} 117 V151`} stroke="#B3261E" strokeWidth="3.4" />
+        {marks.slice(0, seen).map((m, i) => <g key={i} className="edu-rise" data-ramp-mark="">{rampTape(rampX(m), 131, 18)}</g>)}
+        {/* The ramp, and the thing on it: one big button, which waits for the flag. */}
+        <g role="button" tabIndex={mayMove ? 0 : -1} aria-label={`Let the ${name} roll`} data-ramp-go="" data-demo-tap={demo && ready ? '' : undefined} data-demo-look={mayMove && k === 0 && flag === null ? '' : undefined} onClick={letGo} onKeyDown={press} style={{ cursor: ready ? 'pointer' : 'default' }}>
+          <rect x="0" y="40" width="62" height="112" fill="transparent" />{ready && <rect x="2" y="60" width="60" height="78" rx="10" fill="#FFE9A8" stroke={B.gold} strokeWidth="3" />}
+          {rampShape(height)}
+          {!done && <g data-ramp-thing="" transform={`translate(${spot.x} ${spot.y}) rotate(${spot.turn}) scale(1.2) translate(0 -10.4)`}><RampThing thing={thing} /></g>}
+        </g>
+        {done && <g transform={`translate(${rampX(hills[3].marks[2])} ${RAMP_FLOOR}) scale(1.2) translate(0 -10.4)`}><RampThing thing={thing} /></g>}
+        <rect data-ramp-floor="" x="64" y="40" width="196" height="112" fill="transparent" style={{ cursor: mayMove ? 'pointer' : 'default' }} />
+        {demo && k === 0 && <rect data-demo-drop="" x={rampX(hills[0].middle) - 8} y="112" width="16" height="30" fill="transparent" pointerEvents="none" />}
+        {/* The flag: in its pot until it is placed, then on the floor. With the marks near it, it wears a star. */}
+        {flag === null && !done && <path d="M214 74 H238 L234 92 H218 Z" fill="#C8653A" stroke="#6B2E14" strokeWidth="1.8" strokeLinejoin="round" />}
+        {!done && <g data-ramp-flag="" data-demo-drag={demo && mayMove && flag === null ? '' : undefined} role="slider" tabIndex={mayMove ? 0 : -1} aria-label="Your flag" aria-valuemin={0} aria-valuemax={100} aria-valuenow={flag === null ? 50 : flag} onKeyDown={keys} transform={`translate(${flagAt[0]} ${flagAt[1]})`} style={{ cursor: mayMove ? 'grab' : 'default' }}>
+          <rect x="-17" y="-50" width="38" height="64" fill="transparent" /><path d="M0 2 V-44" stroke="#4A3B2C" strokeWidth="3.4" strokeLinecap="round" /><path d="M1 -44 L23 -36 L1 -27 Z" fill="#4E9A62" stroke="#1F4A2C" strokeWidth="2" strokeLinejoin="round" />{flag !== null && <ellipse cx="0" cy="3" rx="6" ry="2.6" fill="#4A3B2C" />}
+          {note && note.near && <path className="edu-rise" d="M-10 -62 l3.4 7 7.6 1 -5.5 5.4 1.3 7.6 -6.8 -3.6 -6.8 3.6 1.3 -7.6 -5.5 -5.4 7.6 -1 Z" fill="#F2C14E" stroke="#6B4E00" strokeWidth="1.4" strokeLinejoin="round" />}</g>}
+        {rows.map((r) => <g key={r.id} data-ramp-row={r.id} data-demo-look={r.id === 'low' && (k > 0 || phase !== 'guess') ? '' : undefined} role="img" aria-label={`${{ low: 'Low ramp', tall: 'Tall ramp', rug: 'Low ramp and rug' }[r.id]}: ${r.marks.length} marks`}>
+          <rect x="1" y={r.y - 4} width="258" height="27" rx="5" fill={r.on ? '#FFF3CF' : 'transparent'} />
+          {r.id === 'rug' && rampRug(33, r.y + 13, 22, 7)}{rampShape((r.id === 'tall' ? RAMP_TALL : plan.lowHeight) * 0.45, 8, r.y + 20, r.id === 'rug' ? 24 : 24)}
+          <rect x={RAMP_FOOT + 4} y={r.y} width="192" height="20" rx="2" fill={r.marks.length ? '#FFFFFF' : 'transparent'} stroke={r.marks.length ? '#6E5A34' : paperMuted()} strokeWidth="1.4" strokeDasharray={r.marks.length ? undefined : '4 4'} /><path d={`M${RAMP_FOOT + 4} ${r.y} V${r.y + 20}`} stroke="#B3261E" strokeWidth="3" />{r.marks.map((m, i) => <g key={i}>{rampTape(rampX(m), r.y + 2, 16)}</g>)}</g>)}
+      </svg>
+      <Done show={done} />
+    </div>
+  );
+}
+// Somebody in the parade, feet at (0, 0), about 60 high, in real skin from light to dark: the leader in a tall red hat with a baton, the teacher with
+// a bell, the baker with a loaf, the neighbor with a small flag, a friend with a big book, and a dog with a bow.
+const PARADE_LOOKS = {
+  leader: { skin: '#8D5524', hair: '#1E1410', shirt: '#D94A3D', legs: '#FFFFFF' }, school: { skin: '#5C3A21', hair: '#17100C', shirt: '#3F78B4', legs: '#4A5A78' }, store: { skin: '#E0AC69', hair: '#3A2416', shirt: '#FFFFFF', legs: '#6E7A80' },
+  house: { skin: '#F5CBA7', hair: '#B9BDC2', shirt: '#8257A8', legs: '#4A5A78', long: true }, library: { skin: '#C68642', hair: '#2B1B12', shirt: '#E8892B', legs: '#3E7D5C', long: true, small: true },
+};
+function ParadeWalker({ who, sw = 1.6 }) {
+  const st = qrs4St(sw); if (who === 'park') return <g><path d="M-13 -9 L-14 0 M-6 -8 L-5 0 M7 -9 L6 0 M13 -9 L14 0" stroke={OH1_INK} strokeWidth="7" strokeLinecap="round" /><path d="M-13 -9 L-14 0 M-6 -8 L-5 0 M7 -9 L6 0 M13 -9 L14 0" stroke="#A9714A" strokeWidth="4" strokeLinecap="round" /><path d="M-14 -17 Q-24 -22 -21 -30" fill="none" stroke={OH1_INK} strokeWidth="6.4" strokeLinecap="round" /><path d="M-14 -17 Q-24 -22 -21 -30" fill="none" stroke="#A9714A" strokeWidth="3.4" strokeLinecap="round" /><rect x="-17" y="-21" width="33" height="14" rx="7" fill="#A9714A" {...st} /><circle cx="15" cy="-27" r="9.6" fill="#A9714A" {...st} /><ellipse cx="22" cy="-24" rx="5.4" ry="4" fill="#E8C9A0" {...st} /><circle cx="25.6" cy="-25" r="1.8" fill={OH1_INK} /><circle cx="17.4" cy="-29.6" r="1.5" fill={OH1_INK} /><path d="M9 -35 Q3 -33 5 -22 Q10 -22 11.6 -30 Z" fill="#7B4A2C" {...st} /><path d="M10 -15 L4 -19 V-11 Z M10 -15 L16 -19 V-11 Z" fill="#D94A3D" {...st} /></g>;
+  const l = PARADE_LOOKS[who]; const lead = who === 'leader';
+  return (
+    <g transform={l.small ? 'scale(0.84)' : undefined}>
+      {qrs4Line('M-4 -15 L-7 0 M4 -15 L8 -2', l.legs, 5, sw)}
+      {l.long && <path d="M-12 -52 Q-15 -34 -9 -31 L9 -31 Q15 -34 12 -52 Z" fill={l.hair} {...st} />}
+      {lead && qrs4Line('M17 -34 L23 -58', '#F2C14E', 2.4, sw)}
+      {who === 'house' && <g>{qrs4Line('M17 -34 L19 -60', '#B98652', 1.8, sw)}<path d="M19 -61 L31 -56 L20 -50 Z" fill="#3E9A8B" {...st} /></g>}
+      {qrs4Line(who === 'library' ? 'M-8 -33 L-10 -24 L0 -23 M8 -33 L10 -24 L2 -23' : 'M-8 -33 L-14 -21 M8 -33 L17 -35', l.skin, 4, sw)}
+      <path d="M-8 -36 L8 -36 L10 -13 L-10 -13 Z" fill={l.shirt} {...st} />
+      {lead && <g fill="#F2C14E">{[-31, -25, -19].map((y) => <circle key={y} cx="0" cy={y} r="1.7" />)}</g>}
+      {who === 'store' && <path d="M-5 -30 H5 L7 -13 H-7 Z" fill="#CFE3F2" {...qrs4St(sw * 0.7)} />}
+      {who === 'library' && <g><rect x="-9" y="-31" width="18" height="14" rx="1.5" fill="#3F78B4" {...st} /><path d="M0 -31 V-17" stroke={OH1_INK} strokeWidth={sw} /></g>}
+      {who === 'store' && <path d="M12 -38 Q19 -46 28 -40 Q31 -34 25 -32 L14 -32 Q10 -34 12 -38 Z" fill="#D3A05C" {...st} />}
+      {who === 'school' && <g><path d="M13 -27 Q13 -38 19 -38 Q25 -38 25 -27 Z" fill="#F2C14E" {...st} /><circle cx="19" cy="-26" r="2" fill="#6B4E00" /><path d="M19 -38 V-43" stroke={OH1_INK} strokeWidth="3" strokeLinecap="round" /></g>}
+      {who === 'house' && <circle cx="0" cy="-61" r="5" fill={l.hair} {...st} />}{lead && <g fill={l.hair} {...st}><circle cx="-12" cy="-47" r="4.6" /><circle cx="12" cy="-47" r="4.6" /></g>}
+      <circle cx="0" cy="-47" r="11" fill={l.skin} {...st} />
+      {lead ? <g><path d="M-9 -54 L-8 -73 H8 L9 -54 Z" fill="#D94A3D" {...st} /><path d="M-12 -54 H12" stroke="#F2C14E" strokeWidth="3.6" strokeLinecap="round" /><path d="M0 -73 Q-5 -84 3 -86 Q8 -80 2 -73 Z" fill="#FFFFFF" {...st} /></g>
+        : who === 'store' ? <g><path d="M-9 -55 V-62 Q-16 -65 -12 -71 Q-6 -77 0 -73 Q7 -77 12 -71 Q16 -65 9 -62 V-55 Z" fill="#FFFFFF" {...st} /></g>
+          : <path d="M-11.4 -47 Q-12 -60 0 -60 Q12 -60 11.4 -47 Q6 -54 -2 -54 Q-8 -54 -11.4 -47 Z" fill={l.hair} {...st} />}
+      <circle cx="-3.8" cy="-46" r="1.5" fill={OH1_INK} /><circle cx="3.8" cy="-46" r="1.5" fill={OH1_INK} /><path d="M-3.8 -42 Q0 -38.4 3.8 -42" fill="none" stroke={OH1_INK} strokeWidth="1.7" strokeLinecap="round" />
+    </g>
+  );
+}
+// A row of little flags on a string, for the last street.
+const paradeFlags = (w) => <g><path d={`M0 6 Q${w / 2} 16 ${w} 6`} fill="none" stroke={OH1_INK} strokeWidth="1" />{Array.from({ length: 11 }, (_, i) => { const x = (w / 11) * (i + 0.5); const y = 6 + 10 * (1 - ((x - w / 2) / (w / 2)) ** 2) * 0.5; return <path key={i} d={`M${x - 4.4} ${y} H${x + 4.4} L${x} ${y + 10} Z`} fill={['#D94A3D', '#F5BE2E', '#3F78B4', '#6BB04A'][i % 4]} stroke={OH1_INK} strokeWidth="0.9" strokeLinejoin="round" />; })}</g>;
+// Lead the Parade (kindergarten). In plain terms: the voice names a place, the key beside the map says which shape stands for it, and the child drags the
+// leader to that shape, or taps the shape. The parade walks there along the streets, over the bridge where it must, and somebody joins. A wrong
+// shape gets a red-brown dashed ring, hears what it stands for and costs nothing; after two, the row of the key is lit. paradeTowns deals the
+// five towns in logic.mjs, each with a key of its own. The best counts the places found on the first try.
+function ParadeGame({ round, onScore = null, demo = false }) {
+  const towns = useMemo(() => paradeTowns(round), [round]); const [k, setK] = useState(0); const [joined, setJoined] = useState([]); const [misses, setMisses] = useState(0);
+  const [wrong, setWrong] = useState(null); const [note, setNote] = useState(null); const [drag, setDrag] = useState(null); const [gone, setGone] = useState(null); const [done, setDone] = useState(false);   // gone: how far along its way the parade is, null before it starts
+  const { held, holding, hold, ask, free } = useSpokenHold(); const svgRef = useRef(null); const first = useRef(0); const frame = useRef(0);
+  const town = towns[Math.min(k, towns.length - 1)]; const lotOf = (m) => [[20, 20], [80, 20], [20, 80], [80, 80]][town.lots.indexOf(m)]; const star = lotOf('y');
+  useEffect(() => { free(); cancelAnimationFrame(frame.current); first.current = 0; setK(0); setJoined([]); setMisses(0); setWrong(null); setNote(null); setDrag(null); setGone(null); setDone(false); ask(paradeLine('ask', towns[0], 0)); return () => cancelAnimationFrame(frame.current); }, [towns]);
+  useEffect(() => { if (done && onScore && first.current > 0) onScore(first.current, 'high'); }, [done]);
+  // The way to the right shape as a line of points, its length, and the point some way along it.
+  const way = paradeWay(town.lots, town.shape); const legs = way.slice(1).map((p, i) => Math.hypot(p[0] - way[i][0], p[1] - way[i][1])); const long = legs.reduce((a, b) => a + b, 0) - 13;
+  const along = (d) => { let left = Math.max(0, Math.min(long, d)); for (let i = 0; i < legs.length; i++) { if (left <= legs[i]) { const t = left / legs[i]; return [way[i][0] + (way[i + 1][0] - way[i][0]) * t, way[i][1] + (way[i + 1][1] - way[i][1]) * t]; } left -= legs[i]; } return way[way.length - 1]; };
+  const next = () => { if (k === towns.length - 1) { setDone(true); speak(paradeLine('end', town)); return; } setK(k + 1); setMisses(0); setNote(null); setGone(null); setWrong(null); ask(paradeLine('ask', towns[k + 1], k + 1)); };
+  const go = (m) => {
+    if (held.current || done || gone !== null) return;
+    if (m !== town.shape) { const line = paradeLine(misses > 0 ? 'hint' : 'wrong', town, k, m); setMisses(misses + 1); setWrong(m); setNote({ text: line }); speak(line); return; }
+    if (misses === 0) first.current += 1; const line = paradeLine('right', town); const walk = prefersReducedMotion() ? 1 : 2300; const start = performance.now(); setWrong(null); setNote({ text: line, right: true }); setGone(0);
+    const tick = (now) => { const u = Math.min(1, Math.max(0, (now - start) / walk)); setGone(u * long); if (u < 1) frame.current = requestAnimationFrame(tick); }; frame.current = requestAnimationFrame(tick);
+    hold(line, () => { setJoined((list) => (list.includes(town.want) ? list : [...list, town.want])); setGone(long); next(); }, { hold: 3000 });
+  };
+  const point = (e) => { const b = svgRef.current.getBoundingClientRect(); return [((e.clientX - b.left) / b.width) * 154, ((e.clientY - b.top) / b.height) * 104]; };
+  const near = (x, y) => ['s', 't', 'c'].find((m) => Math.hypot(lotOf(m)[0] + 2 - x, lotOf(m)[1] + 2 - y) < 24) || null;
+  const down = (e) => { if (held.current || done || gone !== null || !e.target.closest('[data-parade-leader]')) return; grabPointer(svgRef.current, e); const [x, y] = point(e); setDrag({ x, y }); };
+  const slide = (e) => { if (drag) { const [x, y] = point(e); setDrag({ x, y }); } };
+  const drop = (e) => { if (!drag) return; setDrag(null); if (e.type === 'pointercancel') return; const m = near(...point(e)); if (m) go(m); };
+  const words = done ? paradeLine('end', town) : note ? note.text : paradeLine('ask', town, k); useAskAgain(() => ask(paradeLine('ask', town, k)), `${k}.${misses}`, demo || done || gone !== null || !!drag);
+  const over = drag ? near(drag.x, drag.y) : null; const head = drag ? [drag.x - 2, drag.y + 8] : gone === null ? [star[0], star[1] + 6] : along(gone).map((v, i) => v + (i ? 6 : 0));
+  // The march in order, the leader first; the one who waits at this town's shape comes last, once the parade is there.
+  const here = gone !== null && gone >= long - 1 && !joined.includes(town.want) ? [...joined, town.want] : joined;
+  return (
+    <div className="edu-game-box" data-parade-town={done ? 'done' : k} data-parade-want={done ? '' : town.want} data-parade-hold={holding ? '' : undefined} data-right-hold={note && note.right ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[paradeLine('ask', { want: 'library' }, 1), paradeLine('hint', { want: 'library', key: { t: 'school' } }, 1, 't'), paradeLine('right', { want: 'library', crosses: true }), paradeLine('end', town)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!done && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!holding) { setNote(null); ask(paradeLine('ask', town, k)); } }} />}>
+        <p data-parade-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.right ? B.green : B.ink }}>{words}</p>
+      </SpokenRow>
+      {!done && <svg ref={svgRef} viewBox="0 0 154 104" role="group" aria-label="The map and its key" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.1)))', margin: '0 auto' }}>
+        <g key={k} className="edu-rise">
+          <g transform="translate(2 2)">{qtceuiTown({ lots: town.lots, go: null }, 1.2)}<rect width="100" height="100" fill="none" stroke={OH1_INK} strokeWidth="1.6" /></g>
+          {/* The key: each shape beside the place it stands for. */}
+          <g data-demo-look=""><rect x="107" y="2" width="45" height="100" rx="3" fill={QTCEUI.paper} stroke={OH1_INK} strokeWidth="1.6" />
+            {['s', 't', 'c'].map((m, i) => { const y = 4 + i * 32.5; return <g key={m} data-parade-key={`${m}.${town.key[m]}`} role="img" aria-label={`The ${PARADE_SHAPES[m]} stands for the ${town.key[m]}`}><rect x="108.4" y={y - 0.8} width="42.2" height="31.6" rx="3" fill={misses > 1 && town.key[m] === town.want ? '#FFE08A' : 'transparent'} stroke={misses > 1 && town.key[m] === town.want ? '#8A6100' : 'none'} strokeWidth="1.6" />{qtceuiMark(m, 116.5, y + 15, 6, 1.1)}<g transform={`translate(124 ${y + 2}) scale(0.255 0.262)`}>{QTCEUI_REAL[town.key[m]](3.6)}<rect width="100" height="100" fill="none" {...qrs4St(4.4)} /></g></g>; })}</g>
+        </g>
+        {['s', 't', 'c'].map((m) => { const [x, y] = lotOf(m); return <g key={m} role="button" tabIndex={0} aria-label={`The ${PARADE_SHAPES[m]}`} data-parade-shape={m} data-miss={wrong === m ? '' : undefined} data-demo-drop={demo && m === town.shape ? '' : undefined} onClick={() => go(m)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(m); } }} style={{ cursor: 'pointer' }}><circle cx={x + 2} cy={y + 2} r="16.5" fill={over === m ? 'rgba(242,193,78,0.45)' : 'transparent'} stroke={wrong === m ? B.clay : over === m ? '#8A6100' : 'none'} strokeWidth="2.4" strokeDasharray={wrong === m ? '4 3' : undefined} /></g>; })}
+        {gone !== null && joined.map((who, i) => { const d = gone - (i + 1) * 10; if (d <= 0) return null; const [x, y] = along(d); return <g key={who} transform={`translate(${x + 2} ${y + 8}) scale(0.26)`}><ParadeWalker who={who} sw={2.6} /></g>; }).reverse()}
+        <g data-parade-leader="" data-demo-drag={demo && gone === null && !drag ? '' : undefined} aria-label="The leader" transform={`translate(${head[0] + 2} ${head[1] + 2})`} style={{ cursor: 'grab' }}><circle cx="0" cy="-8" r="15" fill="transparent" /><g transform={`scale(${drag ? 0.44 : 0.34})`}><ParadeWalker who="leader" sw={2.4} /></g></g>
+      </svg>}
+      {/* The parade so far, on its street, the leader in front; when everybody is in it, the street is wide and the flags are up. */}
+      <svg viewBox={done ? '0 0 154 118' : '0 0 300 58'} data-parade-line={here.length} role="img" aria-label={`${here.length + 1} in the parade`} style={{ display: 'block', width: done ? 'min(100%, max(236px, calc((100vh - 250px) * 1.1)))' : 'min(100%, max(236px, calc((100vh - 250px) * 1.1)))', margin: '6px auto 0' }}>
+        {done ? <g className="edu-rise"><rect width="154" height="118" rx="4" fill={QTCEUI.sky} /><rect y="70" width="154" height="48" rx="4" fill="#B9B4AA" /><rect y="66" width="154" height="6" fill={QTCEUI.grass} />{Object.keys(PARADE_PLACES).map((p, i) => <g key={p} transform={`translate(${3 + i * 30} 24) scale(0.27 0.44)`}>{QTCEUI_REAL[p](3)}<rect width="100" height="100" fill="none" {...qrs4St(3)} /></g>)}{paradeFlags(154)}
+          {['leader', ...joined].map((who, i) => <g key={who} transform={`translate(${137 - i * 25} ${i % 2 ? 108 : 112}) scale(0.56)`}><g style={prefersReducedMotion() ? undefined : { animation: `edu-bob 0.9s ease-in-out ${i * 0.12}s infinite` }}><ParadeWalker who={who} /></g></g>)}</g>
+          : <g><rect y="44" width="300" height="14" rx="4" fill="#B9B4AA" /><path d="M8 51 H292" stroke="#FFFFFF" strokeWidth="1.6" strokeDasharray="10 8" />{[0, 1, 2, 3, 4].map((i) => (here[i] ? <g key={here[i]} className="edu-rise"><g transform={`translate(${222 - i * 48} 53) scale(0.62)`}><ParadeWalker who={here[i]} /></g></g> : <ellipse key={i} cx={222 - i * 48} cy="51" rx="13" ry="4.4" fill="none" stroke={OH1_INK} strokeWidth="1.2" strokeDasharray="3 3" />))}<g transform="translate(272 54) scale(0.6)"><ParadeWalker who="leader" /></g></g>}
+      </svg>
+      <Done show={done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
   hitch: HitchGame, drum: DrumGame,
   // GD (pass QZ)
-  swap: SwapGame, stall: StallGame };
+  swap: SwapGame, stall: StallGame,
+  // RG3 (pass RA)
+  ramp: RampGame, parade: ParadeGame };
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -22904,6 +23090,9 @@ function gameInstructionsAll(game) {
   if (game.kind === 'fund') return 'A first year on your own, one month a tap. Income comes in, the bills go out, and you choose how much of the 500 that is left goes into your emergency fund; the rest is spent. Some months bring a surprise bill: the fund pays what it can and the rest is borrowed at 2 percent a month. The score is the fund minus the loan after twelve months, higher is better.';
   if (game.kind === 'valid') return 'An argument in three lines: if this then that, a second line, and a conclusion. Ask whether the form guarantees the conclusion when the premises are true, however true the sentences sound, and tap Valid or Not valid. The right answer names the form. Six arguments a round, and the clock counts up. Flick the card left or right, tap a button, or press an arrow key.';
   if (game.kind === 'stat') return 'You see five quiz scores and one average to find: the mean, the median or the mode. Add and divide, or order and take the middle, or find the score that appears most, and tap the number. Six rounds, and the clock counts up.';
+  // RG3 (pass RA)
+  if (game.kind === 'ramp') return 'Something is about to roll down a ramp. Drag the flag to the place where you think it will stop, or tap the floor there. Then tap the ramp. It rolls three times and leaves three marks, and the flag stays where you put it. Look at the marks before your next guess. There are four hills. The first guess is only a guess, so the best counts the flags the marks came near after that.';
+  if (game.kind === 'parade') return 'A place is named. Find it in the key, see which shape stands for it, and drag the leader to that shape on the map, or tap the shape. The parade walks there, and somebody joins it. A wrong shape says what it stands for, and you can try again. Every town has a new key. Five towns, and the best counts the places found on the first try.';
   // GD (pass QZ)
   if (game.kind === 'swap' && game.swap === 'ladder') return 'The picture shows the next word. Change one letter, put a letter in, or drag a letter out to the box, and the old word turns into the new one. You can also tap a letter and then tap its place. A wrong word is sounded out, and then your old word comes back. Eight new words take you up the ladder, and words right the first time are the better score.';
   if (game.kind === 'swap') return 'The picture shows the next word. Drag one letter to its place, and the old word turns into the new one. You can also tap a letter and then tap its place. A wrong word is sounded out, and then your old letter comes back. Six new words fill the line, and words right the first time are the better score.';
@@ -23675,7 +23864,9 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   // GC (pass QZ): the trains that left with no wrong car, and the beats or cards that came right the first time.
   set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], hitch: ['train', 'trains'], drum: ['right', 'right'],
   // GD (pass QZ): right the first time.
-  swap: ['first try', 'first tries'], stall: ['first try', 'first tries'] };
+  swap: ['first try', 'first tries'], stall: ['first try', 'first tries'],
+  // RG3 (pass RA): the flags the marks came near after the first hill, and the places found on the first try.
+  ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'] };
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
@@ -23705,6 +23896,9 @@ function GameThumb({ kind, game = null }) {
   // and The Flower Stall's a striped awning over a bunch of flowers.
   if (game && game.kind === 'swap' && game.swap === 'ladder') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g stroke="#8A5A22" strokeWidth="2.6" strokeLinecap="round"><path d="M9 3 V38 M31 3 V38" /><path d="M9 8 H31 M9 34 H31" /></g>{['a', 'b'].map((t, i) => <g key={t}><rect x="13" y={11 + i * 11} width="14" height="10" rx="2.5" fill={i ? '#FFFFFF' : B.greenSoft} stroke={k} strokeWidth="1.2" /><text x="20" y={16.4 + i * 11} fontSize="9" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">{t}</text></g>)}</svg>;
   if (game && game.kind === 'swap') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{['c', 'a', 't'].map((t, i) => <g key={t}><rect x={2 + i * 12.4} y="23" width="11.2" height="13" rx="2.5" fill="#FFFFFF" stroke={k} strokeWidth="1.2" /><text x={7.6 + i * 12.4} y="29.6" fontSize="10" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">{t}</text></g>)}<g transform="rotate(-9 13 10)"><rect x="6" y="3" width="12.4" height="13.6" rx="2.5" fill={B.greenSoft} stroke={B.green} strokeWidth="1.6" /><text x="12.2" y="9.8" fontSize="10.5" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={B.green} fontFamily="sans-serif">h</text></g></svg>;
+  // RG3 (pass RA): a truck on a ramp with a flag far off, and the leader under a string of flags.
+  if (game && game.kind === 'ramp') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 33 V16 L20 33 Z" fill="#B98A4E" stroke="#4A3B2C" strokeWidth="1.4" strokeLinejoin="round" /><path d="M20 33 H39" stroke={k} strokeWidth="2" strokeLinecap="round" /><g transform="translate(11 24.6) rotate(43) scale(0.56) translate(0 -10.4)">{qwbTruck(false)}</g><path d="M31 33 V12" stroke={k} strokeWidth="1.8" strokeLinecap="round" /><path d="M31.6 12 L39 15.4 L31.6 19 Z" fill="#4E9A62" stroke={k} strokeWidth="1" strokeLinejoin="round" /></svg>;
+  if (game && game.kind === 'parade') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="5" fill="#CFE8F5" stroke={k} strokeWidth="1" /><rect x="1.6" y="31" width="36.8" height="7.4" rx="3" fill="#B9B4AA" /><g transform="translate(1 2) scale(0.247)">{paradeFlags(154)}</g><g transform="translate(26 36) scale(0.3)"><ParadeWalker who="leader" sw={2.6} /></g><g transform="translate(11 36) scale(0.34)"><ParadeWalker who="park" sw={2.6} /></g></svg>;
   if (game && game.kind === 'stall') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{[0, 1, 2, 3].map((i) => <path key={i} d={`M${2 + i * 9} 3 h9 v6 a4.5 3.4 0 0 1 -9 0 Z`} fill={i % 2 ? '#FFF6E4' : '#3F8F7A'} stroke="#24574A" strokeWidth="1" />)}<path d="M4 12 V37 M36 12 V37" stroke="#8B5A2B" strokeWidth="2" /><g transform="translate(7.5 12) scale(0.78 0.48)"><StallBundle x={0} y={0} tone={0} /></g><rect x="2" y="32" width="36" height="6" rx="1.5" fill="#E3B878" stroke="#7A5526" strokeWidth="1.1" /></svg>;
   if (game && game.kind === 'because') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="10" width="22" height="4" rx="1.5" fill={k} opacity="0.85" /><rect x="9" y="18" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /><rect x="9" y="25" width="22" height="4" rx="1.5" fill="none" stroke={k} strokeWidth="1" /><rect x="9" y="32" width="22" height="4" rx="1.5" fill={B.green} opacity="0.9" /></svg>;
   if (game && game.kind === 'reason') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="4" y="5" width="32" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><rect x="9" y="11" width="22" height="5" rx="2" fill={k} opacity="0.85" /><path d="M9 23h14" stroke={k} strokeWidth="1.5" strokeLinecap="round" /><path d="M26 21l3 3 5-5" fill="none" stroke={B.green} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><path d="M9 29h10" stroke={k} strokeWidth="1.5" strokeLinecap="round" /></svg>;

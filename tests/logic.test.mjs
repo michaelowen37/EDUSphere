@@ -47836,7 +47836,7 @@ for (const cfg of [
 // tall, too small to count. The list is read from the screen's own code; the list as it stood before is the plant.
 { await (async () => {
   const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
-  const line = (/const wide = \(c\) => (\/\^\(look.*?\/)\.test\(String\(c\)\)/.exec(ui) || [])[1] || '';
+  const line = (/const wide = \(c\) => (\/\^\([a-z|]*look.*?\/)\.test\(String\(c\)\)/.exec(ui) || [])[1] || '';
   const read = (t) => new RegExp(t.slice(1, -1)); const now = line ? read(line) : null;
   const was = line ? read(line.replace('|bundle|compare|measure|openline', '').replace('|^chart:t\\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-', '')) : null;
   const WIDE = ['bundle:frames.24', 'bundle:sticks.3.4', 'compare:62.gt.90', 'measure:u.pencil12.p4', 'openline:0.10', 'chart:t.banana3', 'cents:ddd', 'cents:qqppp', 'lined:ok:Thesun is hot.', 'icon:duck~on-fridge', 'icon:boot~by-moon', 'icon:duck~into-box']; const SMALL = ['cents:q', 'cents:dd', 'chart:c.3', 'icon:cat', 'icon:dog~sit', 'lined:ok:dog'];

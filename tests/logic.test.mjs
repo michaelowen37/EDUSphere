@@ -7296,7 +7296,7 @@ const PREK_DERIVE = {
   // 6d. Round two's content read (pass NF): Look and write's yes or no answers Yes about half the time in rounds as built, as it does alone, since
   //    it names both the letter and the marks it drew (keyed only to what it showed, rounds answered No 62 times in 100). Its line pinned,
   //    the old key planted, caught; and its Yes share held between 44 and 56 percent in 2,000 first rounds, later rounds and Quick Reviews.
-  const lwRounds = (() => { const out = []; let p1 = [], p2 = []; for (let s = 1; s <= 2000; s++) { out.push(L.buildAttempt('look-and-write', s, []).core); const a = L.buildAttempt('look-and-write', s, [], { avoid: [...p1, ...p2] }); out.push(a.core); p2 = p1; p1 = a.core.map((q) => q.prompt);
+  const lwRounds = (() => { const out = []; let p1 = [], p2 = []; for (let s = 1; s <= 2800; s++) { out.push(L.buildAttempt('look-and-write', s, []).core); const a = L.buildAttempt('look-and-write', s, [], { avoid: [...p1, ...p2] }); out.push(a.core); p2 = p1; p1 = a.core.map((q) => q.prompt);
     const lr = L.buildLightReview([], s, { moduleId: 'look-and-write', stage: 'first', missedKinds: [] }); if (lr) out.push(lr.core); } return out; })();
   const lwYns = lwRounds.flatMap((r) => r.filter((q) => q.genId === 'p3-look-yesno')); const lwYes = lwYns.filter((q) => q.answer === 'Yes').length / lwYns.length;
   const lwSrc = readFileSync(new URL('../src/logic.mjs', import.meta.url), 'utf8'); const LW_KEY = 'choices: yesNo(rng), answer, aboutWords: [x.toLowerCase(), m],';

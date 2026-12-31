@@ -3699,7 +3699,8 @@ const INTROS = {
   // RG1 (pass RA): Fill the Ten. The pointer rests on the bus while its seats are counted, taps the group that fills it, and rests on the bell.
   ten: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! This bus has ten seats, and it goes when every seat is full.`, act: 'look' },
-    { say: 'Count the empty seats. Then tap the group that fills them all.', act: 'tap', ask: 'before' },
+    { say: 'Count the empty seats on the bus.', act: 'look', ask: 'before' },
+    { say: 'Now tap the group that fills them all.', act: 'tap' },
     { say: 'Is a bus full when it comes? Then ring the bell, and off it goes.', act: 'look' },
     { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
   ],
@@ -5437,7 +5438,7 @@ export function tenBuses(round) {
     const on = k === 0 ? first : k === full ? TEN_SEATS : rest.pop(); const need = TEN_SEATS - on; let groups;
     if (need === 0) groups = shuffle(rnd, [1, 2, 3, 4, 5, 6]).slice(0, 4);
     else { const near = [need - 1, need, need + 1]; const beside = [need - 2, need + 2].filter((n) => n >= 1 && n <= 9); groups = [...near, (k + turn) % 2 && !near.includes(on) ? on : pick(beside)]; }
-    return { on, groups: shuffle(rnd, groups), covered: k >= TEN_BUSES - 2, looks: shuffle(rnd, [0, 1, 2, 3, 4, 5]) };
+    return { on, groups: shuffle(rnd, groups), covered: k >= TEN_BUSES - 2, looks: shuffle(rnd, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) };
   });
 }
 // What a pick does: what is a group's place among the four, or bell. right when the bus has just ten; many, few and early when it has not;
@@ -5450,7 +5451,7 @@ export function tenPick(bus, what) {
 // number that fits.
 export function tenSay(what, bus, got = 0) {
   const name = (n) => (n > TEN_SEATS ? TEN_TEENS[n - 11] : NUMBER_NAMES[n]); const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1); const on = cap(name(bus.on)); const all = bus.on + got; const left = Math.abs(TEN_SEATS - all);
-  if (what === 'ask') return bus.covered ? `The windows are covered! ${on} plus a hidden number equals ten. Make ten, and off it goes!` : `${on} friends are on this bus. Make ten, and off it goes!`;
+  if (what === 'ask') return bus.covered ? `The windows are covered! ${on} plus a hidden number equals ten. Make ten!` : `${on} friends are on this bus. Make ten, and off it goes!`;
   if (what === 'right') return got ? `${on} and ${name(got)} make ten. The bus is full!` : 'Ten and zero make ten. This bus was full already!';
   if (what === 'many') return `${on} and ${name(got)} make ${name(all)}. ${left === 1 ? 'One friend has' : `${cap(name(left))} friends have`} no seat.`;
   if (what === 'few') return `${on} and ${name(got)} make ${name(all)}. ${left === 1 ? 'One seat is' : `${cap(name(left))} seats are`} still empty.`;

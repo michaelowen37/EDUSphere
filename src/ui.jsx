@@ -22887,8 +22887,12 @@ const TEN_BUS_COLORS = ['#F6C948', '#8CC5E8', '#9ED08B', '#C9A7E8', '#F4A9C4', '
 const TEN_CARD = { x: 0.8, step: 20.2, w: 19.2, y: 55, h: 48 };
 const tenWindow = (i) => [3.4 + (i % 5) * 15.3, 6.4 + Math.floor(i / 5) * 18];
 const tenStand = (i) => [1.9 + (i % 2) * 7.8, 32.2 - Math.floor(i / 2) * 7.7];
-// One friend's face, s wide, its top left corner at x, y. The six looks are the ones the turn game's friends have, light skin to dark.
-function TenFace({ look, x, y, s }) { return <g transform={`translate(${x} ${y}) scale(${s / 100})`}><KidFace k={KID_LOOKS[look % KID_LOOKS.length]} feel="happy" /></g>; }
+// Ten friends for the ten seats, so a full bus is not one child ten times: the turn game's four drawn heads, each with its own hair, in the
+// four real skins, light to dark, and a shirt of their own. Each row is the head, the skin and the shirt.
+const TEN_KIDS = [[0, 0, '#F08C4A'], [1, 1, '#4F96D6'], [2, 2, '#5BB36A'], [3, 3, '#A472C2'], [0, 2, '#F2C230'], [1, 3, '#E57FA0'], [3, 2, '#4FB3A5'], [2, 1, '#F08C4A'], [3, 0, '#5BB36A'], [1, 2, '#A472C2']]
+  .map(([head, skin, shirt]) => ({ ...KID_LOOKS[head], skin: KID_LOOKS[skin].skin, shade: KID_LOOKS[skin].shade, line: KID_LOOKS[skin].line, mouth: KID_LOOKS[skin].mouth, shirt, shirtShade: shirt }));
+// One friend's face, s wide, its top left corner at x, y.
+function TenFace({ look, x, y, s }) { return <g transform={`translate(${x} ${y}) scale(${s / 100})`}><KidFace k={TEN_KIDS[look]} feel="happy" /></g>; }
 // Fill the Ten (kindergarten, Counting). In plain terms: a bus comes with some of its ten seats taken. The child taps the group that just
 // fills it, or drags the group up to the bus, or rings the bell when the bus is full already. tenBuses deals the six buses, tenPick judges a
 // pick and tenSay has every word, all in logic.mjs; this draws them. After a pick that does not fit, the friends who found a seat sit in it
@@ -22939,7 +22943,7 @@ function TenGame({ round, onScore = null, demo = false }) {
             {Array.from({ length: TEN_SEATS }, (_, i) => { const [x, y] = tenWindow(i); const full = i < seated; const fresh = full && i >= bus.on; return (
               <g key={i} data-ten-seat={full ? 'full' : 'empty'} transform={`translate(${x} ${y})`}>
                 <rect width="14" height="15.6" rx="2" fill="#F4FBFE" stroke={B.ink} strokeWidth="0.8" />
-                {full ? <g clipPath={`url(#${uid}-seat)`}><g key={fresh ? `${picked.what}` : 'on'} className={fresh && !calm ? 'edu-rise' : undefined}><TenFace look={bus.looks[(fresh ? i - bus.on + picked.what + 1 : i) % 6]} x={-0.6} y={1.6} s={15.2} /></g></g>
+                {full ? <g clipPath={`url(#${uid}-seat)`}><g key={fresh ? `${picked.what}` : 'on'} className={fresh && !calm ? 'edu-rise' : undefined}><TenFace look={bus.looks[(fresh && picked.what !== 'bell' ? i + picked.what * 3 : i) % 10]} x={-0.6} y={1.6} s={15.2} /></g></g>
                   : <g><path d="M4 13.8 V7 Q4 4.8 7 4.8 Q10 4.8 10 7 V13.8" fill="#C9D6DE" stroke="#4A6472" strokeWidth="0.8" /><rect x="2.8" y="10.6" width="8.4" height="3.4" rx="1.2" fill="#A9BCC7" stroke="#4A6472" strokeWidth="0.8" /></g>}
                 {short && !full && ['#FFFFFF', B.clay].map((c, n) => <rect key={c} width="14" height="15.6" rx="2" fill="none" stroke={c} strokeWidth={n ? 1.3 : 2.4} strokeDasharray={n ? '3 2' : undefined} />)}
               </g>); })}
@@ -22951,7 +22955,7 @@ function TenGame({ round, onScore = null, demo = false }) {
         {bus.groups.map((n, i) => { const x = TEN_CARD.x + i * TEN_CARD.step; const wrong = over && picked.what === i; const lifted = drag && drag.moved && drag.i === i; const gone = done || away || (picked && picked.what === i && !wrong); return (
           <g key={`${k}-${i}`} role="button" tabIndex={done ? -1 : 0} data-ten-group={i} data-demo-tap={next === i ? '' : undefined} aria-label={`${n} ${n === 1 ? 'friend' : 'friends'}`} onClick={(e) => { if (e.detail === 0) pick(i); }} onKeyDown={pressKeys(() => pick(i))} style={{ cursor: done ? 'default' : 'grab', visibility: done ? 'hidden' : 'visible' }}>
             <rect x={x} y={TEN_CARD.y} width={TEN_CARD.w} height={TEN_CARD.h} rx="3" fill="#FFFDF6" stroke={wrong ? B.clay : '#7A5526'} strokeWidth={wrong ? 1.4 : 0.8} strokeDasharray={wrong ? '3 2' : undefined} />
-            {!gone && !lifted && Array.from({ length: stay(i) }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(f + i + 1) % 6]} x={x + a} y={TEN_CARD.y + b} s={7.8} />; })}
+            {!gone && !lifted && Array.from({ length: stay(i) }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(bus.on + f + i * 3) % 10]} x={x + a} y={TEN_CARD.y + b} s={7.8} />; })}
             <text x={x + TEN_CARD.w / 2} y={TEN_CARD.y + 44.2} fontSize="7.4" fontWeight="800" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.ink}>{n}</text>
           </g>); })}
         {/* The bell on its post, rung when the bus is full as it comes. */}
@@ -22960,7 +22964,9 @@ function TenGame({ round, onScore = null, demo = false }) {
           <path d="M84.6 82 Q86.6 79.6 86.6 73 Q86.6 64.6 90.7 64.6 Q94.8 64.6 94.8 73 Q94.8 79.6 96.8 82 Z" fill="#F2C14E" stroke="#7A5A10" strokeWidth="1" strokeLinejoin="round" /><circle cx="90.7" cy="84.4" r="2.2" fill="#C8922A" stroke="#7A5A10" strokeWidth="0.9" /><path d="M88.6 77 Q89 69.6 90.4 68" fill="none" stroke="#FFF6E4" strokeWidth="1.3" strokeLinecap="round" />
           <path d="M84.8 91 q-1.4 3 0 6 M96.6 91 q1.4 3 0 6 M88 92.4 q-0.8 1.6 0 3.2 M93.4 92.4 q0.8 1.6 0 3.2" fill="none" stroke="#7A5526" strokeWidth="0.9" strokeLinecap="round" />
         </g>
-        {drag && drag.moved && <g pointerEvents="none">{Array.from({ length: bus.groups[drag.i] }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(f + drag.i + 1) % 6]} x={drag.x + a - 9} y={drag.y + b - 32} s={7.8} />; })}</g>}
+        {/* At the end every bus that left full is parked below, each in its own color with its ten friends. */}
+        {done && <g className={calm ? undefined : 'edu-rise'} role="img" aria-label="Six full buses">{buses.map((_, i) => <g key={i} data-ten-parked="" transform={`translate(${3 + (i % 3) * 32} ${60 + Math.floor(i / 3) * 22})`}><path d="M1 0 H26 Q30 0.6 30 6 V14 H1 Q0 14 0 13 V1 Q0 0 1 0 Z" fill={TEN_BUS_COLORS[i]} stroke={B.ink} strokeWidth="0.8" />{Array.from({ length: TEN_SEATS }, (_s, f) => <circle key={f} cx={3.2 + (f % 5) * 4.6} cy={4 + Math.floor(f / 5) * 5} r="1.9" fill={TEN_KIDS[(f + i) % 10].skin} stroke={B.ink} strokeWidth="0.5" />)}<circle cx="6" cy="14.4" r="2.2" fill="#3A3F44" /><circle cx="24" cy="14.4" r="2.2" fill="#3A3F44" /></g>)}</g>}
+        {drag && drag.moved && <g pointerEvents="none">{Array.from({ length: bus.groups[drag.i] }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(bus.on + f + drag.i * 3) % 10]} x={drag.x + a - 9} y={drag.y + b - 32} s={7.8} />; })}</g>}
       </svg>
       {gameDots(buses.length, k, done, 'Bus')}
       <Done show={done} />

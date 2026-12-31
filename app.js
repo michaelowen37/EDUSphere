@@ -44431,7 +44431,7 @@ function HISTORYK_PILGRIMS_MODULES() {
                     { say: 'The label here says bay. A bay is water with land around part of it. This water is salty, so nobody drinks it. Why was it good? For their boats, because they could keep them close by.', show: { kind: 'civic', show: 'pmap.bay' } },
                     { say: 'And this field was good to grow corn. The land was clear, with no trees in the way. Who cleared it? The Wampanoag people long ago. They lived here and grew corn here before the Mayflower came, and they called this place Patuxet.', show: { kind: 'civic', show: 'pmap.field' } },
                     { say: 'So the land itself helped people choose a place to live, long ago. The brook, the hill, the bay and the field were all close together.', show: { kind: 'civic', show: 'pmap.all' } },
-                    { say: 'Here is the same place now. This title says, Plymouth today. It has many streets and a parking lot by the water. People today drive cars there! And Wampanoag people still live in Massachusetts today.', show: { kind: 'civic', show: 'pmap.today' } },
+                    { say: 'Here is the same place now. This title says, Plymouth today. It has many streets and a parking lot by the water. People today drive cars there! And today, Wampanoag people still live in Massachusetts.', show: { kind: 'civic', show: 'pmap.today' } },
                     { say: 'What is on both maps? The hill, the brook and the bay. They are still there today. What is only on the map of long ago? The field of corn, right by the houses.', show: { kind: 'civic', show: 'pmap.all+pmap.today' } },
                     { say: 'Listen. A girl fills her bucket with water to drink. Which red ring shows that place? This one, around the brook.', show: { kind: 'civic', show: 'pmap.brook' } },
                     { say: 'Thaddea wants to know what the whole map shows. What does she read? The title. Then she wants to know the name of one place. What does she read now? A label.', show: { kind: 'civic', show: 'pmap.title' } },
@@ -158550,7 +158550,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 05:54 AM CST';
+const BUILD_STAMP = '2026-12-31 10:10 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -163924,7 +163924,7 @@ const ICON_LOOKS = {
     'bike~red': ({ dk }) => { const e = dk ? '#DDE2E6' : '#24291F'; return react_1.default.createElement("g", { fill: "none", strokeLinecap: "round", strokeLinejoin: "round" },
         react_1.default.createElement("circle", { cx: "25", cy: "64", r: "20", stroke: e, strokeWidth: "5" }),
         react_1.default.createElement("circle", { cx: "75", cy: "64", r: "20", stroke: e, strokeWidth: "5" }),
-        react_1.default.createElement("path", { d: "M25 64 L41 36 H64 L75 64 M41 36 L50 64 L64 36 M25 64 H50", stroke: "#24291F", strokeWidth: "8" }),
+        react_1.default.createElement("path", { d: "M25 64 L41 36 H64 L75 64 M41 36 L50 64 L64 36 M25 64 H50", stroke: dk ? e : '#24291F', strokeWidth: "8" }),
         react_1.default.createElement("path", { d: "M25 64 L41 36 H64 L75 64 M41 36 L50 64 L64 36 M25 64 H50", stroke: "#D9594C", strokeWidth: "4.6" }),
         react_1.default.createElement("path", { d: "M33 29 H47 M41 36 L40 29 M64 36 L62 22 H75", stroke: e, strokeWidth: "5" })); },
     'door~green': ({ gold }) => react_1.default.createElement("g", null,
@@ -182775,7 +182775,7 @@ const QXCUI_DRAW = {
 };
 Object.assign(QTCDUI_DRAW, { qxcScene: (o, sw) => QXCUI_DRAW[o.g][o.of](sw) });
 const RL2UI_AT = { hill: [17, 50, 14, 13], brook: [34, 81, 15, 8], bay: [89, 56, 9.5, 15], field: [43, 29, 19.5, 10], street: [51, 56, 24, 13] };
-const RL2UI_NAME = { hill: ['Hill', 17, 34], brook: ['Brook', 71, 96.5], bay: ['Bay', 82, 86], field: ['Field', 80, 34, 13.5], street: ['Street', 52, 93] };
+const RL2UI_NAME = { hill: ['Hill', 17, 34], brook: ['Brook', 73, 95], bay: ['Bay', 82, 86], field: ['Field', 80, 34, 13.5], street: ['Street', 52, 93] };
 const RL2UI_WORD = (t, x, y, size = 6.2) => react_1.default.createElement("text", { key: t, x: x, y: y, textAnchor: "middle", fontSize: size, fontWeight: "700", fontFamily: "system-ui, sans-serif", fill: OH1_INK, stroke: "#FFFFFF", strokeWidth: "2", strokeLinejoin: "round", style: { paintOrder: 'stroke' } }, t);
 const rl2uiHouse = (x, y, f, sw) => react_1.default.createElement("g", { key: `${x},${y}`, transform: `translate(${x} ${y})` },
     react_1.default.createElement("path", { d: "M-3.6 0 L-3.6 -4.6 L0 -8 L3.6 -4.6 L3.6 0 Z", fill: f, ...op4uiSt(sw * 0.8) }));
@@ -196637,7 +196637,7 @@ function MoreInfoSheet({ insight, face, onClose, visual = null, young = false })
     const litAt = (i) => (lit && lit.i === i ? lit.s : null);
     const worded = [insight.answer, ...insight.wrong.map((w) => w.choice)].some((c) => typeof face(c) === 'string' && String(c).length > 3 && !Object.prototype.hasOwnProperty.call(VOICE_SOUNDS, String(c)));
     const drawn = (c) => typeof face(c) !== 'string' || !worded;
-    const wide = (c) => /^(look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || QWR_TILE.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
+    const wide = (c) => /^(few|look|print|row|sum|graph|move|seen|dance|bundle|compare|measure|openline):|^chart:t\.|^cents:[pndq]{3,}$|^lined:.{9,}|^icon:[a-z]+~(?:on|by|up|down|into|out)-|^skylab:(?:chart|time)\.|^coder:(?:steps|pat|moves)\.|^fuel:[a-z]+\.|^shade:cast\.|^sky:(?:day|night)|^weather:(?:sunny|cloudy|rainy|windy|snowy|spring|summer|fall|winter)|^tryit:[a-z]+\.(?:start|same|new|hold|float|sunk)$|^fix:[a-z]+\.|^folk:(?:photo\.|supper$|party$|parade$)|^place:|^music:(?:row|play|still)\.|^active:|^doit:(?:row|throw|coat|plant)\.|^day:(?:morning|afternoon)\d/.test(String(c)) || QWR_TILE.test(String(c)) || (/^civic:/.test(String(c)) && !CIVIC_THING.test(String(c)));
     const row = (c) => ({ display: 'grid', gridTemplateColumns: drawn(c) && !wide(c) ? '64px 1fr' : '1fr', gap: wide(c) ? 6 : 12, alignItems: 'center', padding: '10px 0', borderTop: `1px solid ${C.line}` });
     (0, react_1.useEffect)(() => {
         const back = typeof document !== 'undefined' ? document.activeElement : null;
@@ -213409,7 +213409,7 @@ function EduSphereScreens() {
                                 react_1.default.createElement(Picture, { visual: q.explainVisual, note: record.preview ? undefined : false })))),
                         !readAloud && insight && insight.any && react_1.default.createElement("p", { style: { margin: '8px 0 0', textAlign: 'center' } },
                             react_1.default.createElement("button", { type: "button", "data-more-info-link": "", onClick: () => setMoreInfo(true), style: { ...linkBtn, fontSize: 14 } }, "More Info")))),
-                    moreInfo && insight && insight.any && react_1.default.createElement(MoreInfoSheet, { insight: insight, face: (c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true), visual: q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null), young: readAloud, onClose: () => setMoreInfo(false) })),
+                    moreInfo && insight && insight.any && react_1.default.createElement(MoreInfoSheet, { insight: insight, face: (c) => choiceFace(c, /^(?:print|bundle|compare|measure|openline|lined):/.test(String(c)) ? 1 : /^few:|^chart:t\.|^skylab:time\.|^icon:[a-z]+~(?:on|by|up|down|into|out)-/.test(String(c)) ? 1.6 : 0.6, true), visual: q.visual && q.visual.kind === 'glance' ? seenVisual : (q.visual || null), young: readAloud, onClose: () => setMoreInfo(false) })),
                 react_1.default.createElement("div", { "data-practice-next": "", style: { scrollMarginBottom: 56 } }, checked && !wasCorrect && readAloud
                     ? react_1.default.createElement(Btn, { full: true, halo: true, onClick: tryAgain }, "Try again")
                     : checked

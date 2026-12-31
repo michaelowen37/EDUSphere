@@ -8,6 +8,8 @@ const { chromium } = createRequire(import.meta.url)(`${G}/playwright`);
 
 // The Wonder review counts come from the content itself, so adding a reflection never breaks this test.
 const WONDER_COUNT = (await import('../../src/logic.mjs')).WONDER.length;
+// The longest lesson's line count, read from the lessons, so a lesson that grows never outruns a walk to its last line (pass RA).
+const LINES_MOST = Math.max(...(await import('../../src/logic.mjs')).COURSES.flatMap((c) => c.modules).map((m) => ((m.lesson && m.lesson.script) || []).length));
 let pass = 0, fail = 0;
 // A failed check prints what it measured, when given (since round two's code read: the third argument had been dropped).
 const ok = (label, cond, info) => { console.log((cond ? 'PASS' : 'FAIL') + ' - ' + label + (cond || info === undefined ? '' : '  ' + JSON.stringify(info).slice(0, 600))); cond ? pass++ : fail++; };
@@ -605,8 +607,9 @@ ok('kindergarten counting waits out of sight while pre-K is unfinished', !t.incl
 await openModuleNamed('One, two, three');
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
 // Step through every spoken line to the Start practice star (pass JS: the lesson grew from four lines to five, so walk
-// until the star appears rather than counting taps).
-for (let i = 0; i < 12 && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
+// until the star appears rather than counting taps). LINES_MOST is only a stop for a lesson with no star, and the longest lesson's own
+// length sets it: the stop was 12 taps, and pass RA grew this lesson to fifteen lines, so the walk gave up two taps short of the star.
+for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
 await page.getByLabel('Start practice').click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'practice');
 await runSet([true, true, true, true, true]);
@@ -636,7 +639,7 @@ ok('the lesson speaks itself without being asked', (await page.evaluate(() => wi
 ok('the controls are drawn rather than written', (await page.getByLabel('Next').count()) === 1 && (await page.getByLabel('Say it again').count()) === 1);
 await page.getByLabel('Next').click();
 ok('the rule comes after the example has been shown', (await text()).includes('the number stays the same'));
-for (let i = 0; i < 24 && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
+for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++) await page.getByLabel('Next').click();
 await page.getByLabel('Start practice').click();
 await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'practice');
 const spokenBefore = await page.evaluate(() => window.__spoken.length);
@@ -1267,7 +1270,7 @@ ok('coloring records nothing: the round count is untouched', (await state()).scr
 // to its end, and Back returns to the overview for the steps below.
 { await page.evaluate(() => window.__eduTest.openModule('match-the-vehicles'));
   await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
-  for (let i = 0; i < 16 && !(await page.getByLabel('Start practice').count()); i++) { await page.getByLabel('Next').first().click(); await page.waitForTimeout(120); }
+  for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++) { await page.getByLabel('Next').first().click(); await page.waitForTimeout(120); }
   await page.getByLabel('Start practice').click();
   await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'practice');
   let asked = 0, noted = 0, shown = 0, drawn = 0;

@@ -130,7 +130,9 @@ for (const s of screens.filter((x) => !studentScreens.has(x) && !paper.has(x))) 
 // the printed map's dark backing behind Back to Classroom was found the same way in round one.
 // Since round four's screen read the printed report is read for its Key Words' definitions too, every one of EXPLANATIONS on paper:
 // only an open definition was drawn, so the eight words printed with none, while the report's folds had been said to print open.
-const { EXPLANATIONS } = await import(new URL('../../src/logic.mjs', import.meta.url).href);
+const { EXPLANATIONS, COURSES } = await import(new URL('../../src/logic.mjs', import.meta.url).href);
+// The longest lesson's line count, read from the lessons, so a lesson that grows never outruns a walk to its last line (pass RA).
+const LINES_MOST = Math.max(...COURSES.flatMap((c) => c.modules).map((m) => ((m.lesson && m.lesson.script) || []).length));
 const squash = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 const printedWords = async (theme) => {
   for (const s of ['educator-report', 'standards-map']) {
@@ -226,7 +228,7 @@ const tapInk = () => page.evaluate(() => {
   await check('lesson with lit letters (A and B)');
   const inkNext = await tapInk();
   ok('in the dark theme the arrow on the green Next tap reads at 3 to 1 or better on its fill (Q23)', inkNext.some((x) => x.label === 'Next') && inkNext.every((x) => x.ratio >= 3), JSON.stringify(inkNext.filter((x) => x.ratio < 3).slice(0, 3)));
-  for (let n = 0; n < 16 && !(await page.getByLabel('Start practice').count()); n++) { await page.getByLabel('Next').first().click({ force: true }); await page.waitForTimeout(120); }
+  for (let n = 0; n < LINES_MOST && !(await page.getByLabel('Start practice').count()); n++) { await page.getByLabel('Next').first().click({ force: true }); await page.waitForTimeout(120); }
   const inkStar = await tapInk();
   ok('the star on the gold tap that starts practice reads at 3 to 1 or better too (Q23)', inkStar.some((x) => x.label === 'Start practice') && inkStar.every((x) => x.ratio >= 3), JSON.stringify(inkStar.filter((x) => x.ratio < 3).slice(0, 3)));
   await page.evaluate(() => window.__eduTest.goTo('course-done')); await page.waitForTimeout(500);
@@ -248,15 +250,17 @@ const tapInk = () => page.evaluate(() => {
     const sc = await page.evaluate(() => window.__eduTest.screen);
     // A read-aloud lesson can run several spoken lines (since pass JP every lesson speaks all of its teaching), so step
     // through them with Next until the Start practice star appears.
-    if (sc === 'lesson') { for (let n = 0; n < 24 && !(await page.getByLabel('Start practice').count()); n++) { const next = page.getByLabel('Next'); if (!(await next.count())) break; await next.first().click(); await page.waitForTimeout(150); }
+    if (sc === 'lesson') { for (let n = 0; n < LINES_MOST && !(await page.getByLabel('Start practice').count()); n++) { const next = page.getByLabel('Next'); if (!(await next.count())) break; await next.first().click(); await page.waitForTimeout(150); }
       const start = page.getByLabel('Start practice'); if (await start.count()) { await start.first().click(); await page.waitForTimeout(500); } }
     if ((await page.evaluate(() => window.__eduTest.screen)) === 'practice') break;
     await page.evaluate(() => window.__eduTest.goTo('overview')); await page.waitForTimeout(200);
   }
   const q0 = await page.evaluate(() => (window.__eduTest && window.__eduTest.question) || null);
   if (q0 && q0.choices && q0.type !== 'number') {
-    const wrong = q0.choices.find((c) => c !== q0.answer); const m = /^(?:dots|tray|tenframe|print):/.test(wrong || '');
-    const el = m ? page.locator(`button[data-choice="${wrong}"]`).first() : page.getByRole('button', { name: wrong, exact: true }).first();
+    // A choice's button is found by its own mark (data-choice), which every choice button carries, a picture's and a word's alike. Until
+    // pass RA a list of four picture kinds was marked and the rest found by name, and One, two, three's new plates of crackers were on
+    // no list: the walk waited for a button named by the picture's code and stopped there.
+    const wrong = q0.choices.find((c) => c !== q0.answer); const el = page.locator(`button[data-choice="${wrong}"]`).first();
     await el.click(); await page.getByRole('button', { name: 'Check answer' }).click(); await page.waitForTimeout(200);
     const again = page.getByRole('button', { name: 'Try again' }); if (await again.count()) { await again.click(); await page.waitForTimeout(200); }
     const look = await el.evaluate((node) => { const cs = getComputedStyle(node); return { opacity: Number(cs.opacity), color: cs.color, bg: cs.backgroundColor }; });

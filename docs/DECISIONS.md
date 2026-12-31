@@ -11948,7 +11948,7 @@ Its records were finished before the last hours of its delivery, so these are wr
   - George Washington alone may have six banks and 19 lines, where a lesson of its course has five and 18.
   - Past one hundred may have 18 spoken lines, where it had 15.
   - Four older checks (pass NI's, pass NP's and the two on Helpers) read those lessons' older banks alone, since the new banks have checks of their own; so do the older checks of Look and write and Hold a book.
-  - UNKEYED_BANKS names 26 banks that carry no word for what they are about: ten of More and fewer and Taking turns, and 16 of Please and thank you, Talking with a friend, A and B, and Hold a book. Their new banks carry keys, and a lesson with one keyed bank is held to keys in all, but for those named.
+  - UNKEYED_BANKS names 47 more banks that carry no word for what they are about: ten of More and fewer and Taking turns, and 37 of twelve other pre-K lessons (Please and thank you, Talking with a friend, A and B, Hold a book, Listen and tap, Colors and the six matching lessons). Their new banks carry keys, and a lesson with one keyed bank is held to keys in all, but for those named.
   - DAY_ONE_WAITS, four games, is gone from src/logic.mjs: a game that names its lesson waits for it by rule since Mikey's answer to Q170, and the mazes are let through.
   - check.sh's limits for the fold check, 9,500 to 13,000 seconds, and the paper edges, 14,000 to 19,000: they took 6,352 and 9,412 seconds beside two other lanes, and a limit stands at about twice a step's time (pass MT). Pass QZ raised both after its run, so the newest recorded run still has the older ones.
 LOOSE_RA

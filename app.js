@@ -81483,7 +81483,7 @@ const RL2_HELP = {
     spread: { c: 'farm:land.spread', name: 'The compost', say: 'Spread on the field, it feeds the soil.', why: 'feeds the soil.' },
 };
 const RL2_HELPS = [
-    { a: 'cover', s: 'The corn is picked, and the soil is bare.', q: 'Which one covers the whole field?', out: ['spread'] }, { a: 'cover', s: 'Rain could wash the bare soil away.', q: 'Which one holds the soil with its roots?', out: ['trees'] }, { a: 'cover', s: 'The farmer plants something short and green after the harvest.', q: 'Which one is it?' },
+    { a: 'cover', s: 'The corn is picked, and the soil is bare.', q: 'Which one covers the whole field?', out: ['spread'] }, { a: 'cover', s: 'Rain could wash the bare soil away.', q: 'Which one holds the soil with its roots?', out: ['trees'] }, { a: 'cover', s: 'After the harvest, the farmer plants something green all over the field.', q: 'Which one is it?' },
     { a: 'trees', s: 'A strong wind comes across the farm.', q: 'Which one is tall and slows it down?', out: ['cover'] }, { a: 'trees', s: 'The farmer planted these at the edge of the field, and they grew tall.', q: 'Which one is it?', out: ['cover'] }, { a: 'trees', q: 'Which one makes the wind slow down before it gets to the field?', out: ['cover'] },
     { a: 'drip', s: 'It has not rained for weeks, and there is not much water.', q: 'Which one waters the plants and saves water?' }, { a: 'drip', q: 'Which one puts water right by the roots?' }, { a: 'drip', s: 'The farmer wants water to go only where the plants need it.', q: 'Which one puts water only by the plants?' },
     { a: 'spread', s: 'Old leaves and manure turned dark and crumbly.', q: 'Which one shows where they went?' }, { a: 'spread', q: 'Which one gives old leaves back to the soil?', out: ['cover'] }, { a: 'spread', s: 'The pile is ready, and the farmer has a shovel.', q: 'Which one feeds the soil now?', out: ['cover'] },
@@ -158550,7 +158550,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 05:23 AM CST';
+const BUILD_STAMP = '2026-12-31 05:44 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,

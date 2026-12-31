@@ -8,6 +8,8 @@
 import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { execSync } from 'node:child_process'; import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 const G = execSync('npm root -g').toString().trim(); const { chromium } = createRequire(import.meta.url)(`${G}/playwright`);
 const L = await import('../../src/logic.mjs'); const ST = await import('../../src/stories.mjs');
+// The longest lesson's line count, read from the lessons, so a lesson that grows never outruns a walk to its last line (pass RA).
+const LINES_MOST = Math.max(...L.COURSES.flatMap((c) => c.modules).map((m) => ((m.lesson && m.lesson.script) || []).length));
 const FINISH = 'first-steps-pk';   // an Early years student's pre-K 4 course with a long story (pre-K 3's courses are not assigned at that level)
 const storyTitle = L.titleCase(ST.COURSE_STORIES[FINISH].title);
 let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passed++; console.log('PASS - ' + name); } else { failed++; console.log('FAIL - ' + name + (info ? '  ' + JSON.stringify(info).slice(0, 400) : '')); } };
@@ -31,7 +33,7 @@ const waitForCheer = () => page.waitForFunction(() => (window.__spoken || []).jo
 // tracing lesson a finished course has among its stars) is drawn along its strokes by the test hook (pass ME).
 const passRound = async (id) => {
   await page.evaluate((m) => window.__eduTest.openModule(m), id); await screenIs('lesson');
-  for (let i = 0; i < 25 && !(await page.getByLabel('Start practice').count()); i++) { await settle(); await page.getByLabel('Next').click(); }
+  for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++) { await settle(); await page.getByLabel('Next').click(); }
   await settle(); await page.getByLabel('Start practice').click(); await screenIs('practice');
   for (let i = 0; i < 30; i++) {
     const st = await page.evaluate(() => ({ screen: window.__eduTest.screen, q: window.__eduTest.question })); if (st.screen !== 'practice') break;

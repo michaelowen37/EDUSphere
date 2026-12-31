@@ -49876,5 +49876,20 @@ for (const cfg of [
   const both = (q) => { const p = PAIR[q.genId]; return !!p && p[0].test(said(q)) && p[1].every((c) => q.choices.includes(c)); }; const two = [...new Set(all.filter(both).map(said))]; const wind = q1('rl2-land-help', /slows it down/); ok('RL2: two choices that are both true never stand together, and one planted is caught (pass RA)', !two.length && both({ ...wind, choices: [F('land.trees'), F('land.cover'), F('land.drip')] }), two.join('; '));
   const show = ['care-for-the-land-k', 'a-map-of-long-ago'].flatMap((id) => L.getModule(id).lesson.script.filter((l) => !l.show || L.describeChoice(`${l.show.kind}:${l.show.show}`) === `${l.show.kind}:${l.show.show}`).map((l) => l.say)); ok('RL2: every line of the two new lessons has a picture the app draws and names (pass RA)', !show.length, show.join('; '));
 })(); }
+// The browser tests open what a lesson asks today (pass RA, the run's eleven steps, engineer MC). In plain terms: a browser test names a bank and asks the page for its question. When pass
+// RA's grown lessons stopped dealing two of those banks, the page opened nothing, kept the question before it, and a test read that one as if it were the bank's. And a walk to a lesson's
+// last line stopped at twelve taps when the lesson had grown to fifteen. So every bank a browser test names is one a lesson deals (or stands here with its reason), and no walk stops at a
+// number typed by hand: it reads the longest lesson's length.
+{ await (async () => {
+  const { readdirSync } = await import('node:fs'); const dir = new URL('./e2e/', import.meta.url); const files = readdirSync(dir).filter((f) => f.endsWith('.mjs')); const text = (f) => readFileSync(new URL(f, dir), 'utf8');
+  const dealt = new Set(L.COURSES.flatMap((c) => c.modules).flatMap((m) => m.generators || []));
+  const KEPT = { 'fold-check.mjs pm-same-things': 'opened by its lesson\'s name beside it, for its pictures that wait for paintings' };
+  const stale = (t) => [...new Set([...t.matchAll(/'([a-z][a-z0-9]*(?:-[a-z0-9]+)+)'/g)].map((m) => m[1]))].filter((g) => g in L.GENERATORS && !dealt.has(g));
+  const found = files.flatMap((f) => stale(text(f)).map((g) => `${f} ${g}`));
+  ok('every bank a browser test names is one a lesson deals, or is kept with its reason (pass RA; Match the things\' older bank, planted, caught, and the one it deals today passed)', files.length > 25 && found.filter((x) => !KEPT[x]).length === 0 && Object.keys(KEPT).every((k) => found.includes(k)) && stale("show('pm-same-things', 1)").length === 1 && stale("show('p4-mt-same', 1)").length === 0, found.join('; '));
+  const typed = (t) => /i < \d+ && !\(await page\.getByLabel\('Start practice'\)/.test(t.replace(/\bn < /g, 'i < ')); const short = files.filter((f) => typed(text(f)));
+  ok('no walk to a lesson\'s last line stops at a number typed by hand (pass RA; the old twelve taps, planted, caught)', short.length === 0 && typed("for (let i = 0; i < 12 && !(await page.getByLabel('Start practice').count()); i++)") && !typed("for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++)"), short.join('; '));
+  const qs = text('question-screens.mjs'); ok('the question screens\' test stops by name when a bank does not open (pass RA)', /throw new Error\(`no lesson asks \$\{gen\}/.test(qs) && (qs.match(/opens\((?:gen|g), await page\.evaluate/g) || []).length === 2);
+})(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

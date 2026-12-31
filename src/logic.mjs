@@ -2896,18 +2896,14 @@ export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod =
 // the ones that say its rule and show its pictures. All of them are in the course that owns the game. Since pass RA (Mikey's answer
 // to Q170) the game opens as soon as each of them is passed once (GAME_SWITCHES.afterLesson, below, beside unlockedGameIds); a game
 // from pre-K 3 to grade 2 with no after plays the whole course, or something no lesson of it teaches, and waits for the course's end.
-// Big and Small's make-over (pass RA, RG2). Off, it is Big and Small in Me and my community. On, it is Sort It Again in Looking at the world,
-// after Sorting things. A course is never left with no game, so it goes on in the join that gives Me and my community Lead the Parade.
-export const SORT_IT_AGAIN = true;
 export const GAMES = [
   // The early games (2026-09-23, Mikey): titles in capitals, no two of a kind side by side, and the connect-the-dots
   // pictures grow from four dots to twelve down the list, so the last is the most complex. The name game is gone.
   { id: 'dots-kite', kind: 'dots', title: 'Kite', shape: 'kite', after: 'three-dots' },
   { id: 'pairs-shapes', kind: 'pairs', title: 'Pairs', pairs: 3, aloud: true, after: 'remember-it' },
-  // Sort It Again (pass RA, RG2) is Big and Small made over under its old id, so a child who had it open keeps it. Big and Small stays in Me
-  // and my community until that course has Lead the Parade; SORT_IT_AGAIN, above, is the one line that turns it over.
-  SORT_IT_AGAIN ? { id: 'sort-size', kind: 'sort', title: 'Sort It Again', by: 'again', young: true, minGrade: 'K', after: 'sort-by-looks' } : { id: 'sort-size', kind: 'sort', title: 'Big and Small', by: 'size' },
-  { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true },
+  // Sort It Again (pass RA, RG2) is Big and Small made over under its old id, so a child who had it open keeps it.
+  { id: 'sort-size', kind: 'sort', title: 'Sort It Again', by: 'again', young: true, minGrade: 'K', after: 'sort-by-looks' },
+  { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true, after: 'shapes' },
   { id: 'maze-small', kind: 'maze', title: 'Maze', cells: 6 },
   { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K', after: 'first-next-then-last' },
   { id: 'pay-econ-k', kind: 'pay', title: 'Pay the Price', pay: 'coins', young: true, minGrade: 'K', after: 'trading-and-markets' },
@@ -3303,10 +3299,6 @@ const INTROS = {
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you sort the same things in two ways.`, act: 'look' },
     { say: 'First, sort by color. Drag a red thing to the red box, and a yellow thing to the yellow box.', act: 'drag', picks: ['red', 'yellow'] },
     { say: 'When they are all sorted, mix them up. Then sort the same things a new way!', act: 'look' },
-  ] : g.by === 'size' ? [
-    { say: `Welcome to ${spokenTitle(g.title)}! This game helps you sort big things from small things.`, act: 'look' },
-    { say: 'Drag each big shape to the box with the big circle, and each small shape to the box with the little circle.', act: 'drag', picks: ['big', 'small'] },
-    { say: 'When every shape is sorted, you win!', act: 'look' },
   ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you sort by color.`, act: 'look' },
     { say: 'Drag each red shape to the red box, and each blue shape to the blue box.', act: 'drag', picks: ['red', 'blue'] },
@@ -112917,9 +112909,9 @@ export const COURSE_GAMES = {
   'listen-and-point-pk3': ['path-circles', 'steps-party'],   // pass MB: circles and squares, as Circle and Square teaches
   'art-3': ['mix-art-3'],
   'art-4': ['mix-art-4'],
-  'science-k': ['catch-circles', 'shade-science-k', ...(SORT_IT_AGAIN ? ['sort-size'] : [])],   // pass RA (RG2): shade, as Make some shade teaches, and one set sorted two ways, as Sorting things does
+  'science-k': ['shade-science-k', 'sort-size'],   // pass RA (RG2): shade, as Make some shade teaches, and one set sorted two ways, as Sorting things does
   'science-1': ['ramp-science-1'],   // pass RA (RG3): Balance the Scale went to adding-1, whose lesson The equal sign is taught on a balance
-  'civics-k': ['parade-civics-k', ...(SORT_IT_AGAIN ? [] : ['sort-size'])],   // pass RA: Lead the Parade; Big and Small was made over as Sort It Again
+  'civics-k': ['parade-civics-k'],   // pass RA: Lead the Parade; Big and Small was made over as Sort It Again
   'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
   'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own
@@ -112979,7 +112971,7 @@ export const COURSE_GAMES = {
   'science-2': ['pairs-more'],
   'first-steps-pk': ['pairs-first-steps', 'dots-fish', 'drum-first-steps'],   // the Fish since pass MM: ten dots, as Connect the Dots counts to ten and names a fish
   'first-sounds-pk': ['spot-first-sounds', 'hitch-first-sounds'],   // Find the Letter since pass MM (the Fish counted, which this course does not teach)
-  'counting-k': ['maze-small', 'ten-counting-k'],   // Fill the Ten since pass RA: a bus with ten seats, as Making ten's frame has ten spaces
+  'counting-k': ['maze-small', 'ten-counting-k', 'catch-circles'],   // pass RA: Fill the Ten, a bus with ten seats, as Making ten's frame has ten spaces, and Catch the Circles, as Shapes teaches
   'letters-k': ['swap-letters-k'],
   'stories-k': ['jigsaw-stories-k'],   // pass QU: put a tale's place back together, by day or at night
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
@@ -112987,32 +112979,19 @@ export const COURSE_GAMES = {
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
 };
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
-// rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). moved is the one word that
-// carries a move out: while it is false the game stays where it was and names no lesson, and nothing else reads the row. after is the
-// lesson of its new course that the game plays. The first three moved in passes QV and QZ and are here for the children who had them.
+// rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says
+// where each game is now, and its after, in GAMES, names the lesson it plays there; a row here is only what was. A game that goes to
+// another course takes a row in the same change. The first three moved in passes QV and QZ, the last three in pass RA.
 export const GAME_MOVES = [
-  { game: 'jump-sums', from: 'music-1', to: 'adding-1', moved: true },
-  { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k', moved: true },
-  { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1', moved: true },
-  // Catch the Circles goes to Counting, after Shapes. It waits for Looking at the world's own new game (Keep Him Cool), since no course
-  // is ever left without a game: say true in the join that brings it.
-  { game: 'catch-circles', from: 'science-k', to: 'counting-k', after: 'shapes', moved: true },
-  // Balance the Scale goes to Adding and subtracting to 20, after The equal sign, which is taught on a balance. It waits for How things
-  // move, change and grow's own new game (How Far Will It Go?), the same way.
-  { game: 'balance-ten', from: 'science-1', to: 'adding-1', after: 'the-equal-sign', moved: true },
+  { game: 'jump-sums', from: 'music-1', to: 'adding-1' },
+  { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k' },
+  { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1' },
+  { game: 'catch-circles', from: 'science-k', to: 'counting-k' },
+  { game: 'balance-ten', from: 'science-1', to: 'adding-1' },
   // Big and Small, which matched no lesson of Me and my community, was made over as Sort It Again and went to Looking at the world, after
   // Sorting things; Lead the Parade is Me and my community's own game now (pass RA, engineers RG2 and RG3).
-  { game: 'sort-size', from: 'civics-k', to: 'science-k', after: 'sort-by-looks', moved: true },
+  { game: 'sort-size', from: 'civics-k', to: 'science-k' },
 ];
-// Carry the moves out on the two lists above: the game leaves the first course, joins the second and takes the lesson it plays there.
-export function moveGames(moves, courseGames, games) {
-  for (const m of moves) if (m.moved) {
-    courseGames[m.from] = (courseGames[m.from] || []).filter((id) => id !== m.game);
-    if (!(courseGames[m.to] || []).includes(m.game)) courseGames[m.to] = [...(courseGames[m.to] || []), m.game];
-    const g = games.find((x) => x.id === m.game); if (g && m.after) g.after = m.after;
-  }
-}
-moveGames(GAME_MOVES, COURSE_GAMES, GAMES);
 // The starters belong to no course and are open from the first day: the Star for young learners, and Pong from grade 2 up
 // (pass MC), so an older student always has a game to play while every course keeps one of its own to unlock.
 export const STARTER_GAMES = ['dots-star', 'pong'];
@@ -113094,7 +113073,7 @@ export function courseGameOpen(progress, course) {
 // moves takes a row in GAME_MOVES, and this keeps it for every child who had earned it. progress is handed in where it is worked out already.
 export function keptGames(events, enrolled = null, progress = deriveProgress(events)) {
   const played = new Set(activeEvents(events).filter((e) => e.type === 'played' && e.game).map((e) => e.game));
-  return GAME_MOVES.filter((m) => m.moved && (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseGameOpen(progress, getCourse(m.from)))).map((m) => m.game);
+  return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseGameOpen(progress, getCourse(m.from)))).map((m) => m.game);
 }
 // Which games on a student's list are open: the starters, the list's first game when it may open on day one, the maze that is open from
 // day one, every young game whose lessons are each passed once (GAME_SWITCHES), every game of a course whose games are open

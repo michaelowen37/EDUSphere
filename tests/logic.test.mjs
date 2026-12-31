@@ -21932,11 +21932,10 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
 { await (async () => {
   const EARLY = ['PK3', 'PK4', 'K', '1', '2']; const early = L.COURSES.filter((c) => EARLY.includes(c.grade)); const game = (id) => L.GAMES.find((g) => g.id === id);
   // The young games that name no lesson: each plays no lesson of the course that owns it, or every lesson of it.
-  const NO_LESSON = { 'maze-small': 'a maze, which no lesson teaches (open from day one, Q170)', 'maze-big': 'a maze, which no lesson teaches (open from day one, Q170)', 'maze-huge': 'a maze, which no lesson teaches', 'catch-circles': 'shapes, in a science course: it moves to Counting (GAME_MOVES)',
-    ...(L.SORT_IT_AGAIN ? {} : { 'sort-size': 'sizes, in a community course: it is made over as Sort It Again in Looking at the world (SORT_IT_AGAIN)' }), 'dots-rocket': 'counting, in a health course: it moves to Counting',
+  const NO_LESSON = { 'maze-small': 'a maze, which no lesson teaches (open from day one, Q170)', 'maze-big': 'a maze, which no lesson teaches (open from day one, Q170)', 'maze-huge': 'a maze, which no lesson teaches',
+    'dots-rocket': 'counting, in a health course: it moves to Counting',
     'dots-house': 'counting to nine, known before the course begins', 'dots-boat': 'counting, in a writing course', 'pairs-many': 'remembering, in a number course', 'pairs-more': 'remembering, in a science course', 'ship-even': 'even numbers, which no lesson of the course says',
     'jump-differences': 'taking away, in a community course', 'tool-business-k': 'who uses which tool, which no lesson of the course says', 'pairs-health-1': 'pictures from across the whole course' };
-  for (const m of L.GAME_MOVES) if (m.moved && m.after) delete NO_LESSON[m.game];   // a move that is made gives the game its lesson
   const draws = (id, token) => ((L.MODULES.find((m) => m.id === id) || { lesson: {} }).lesson.script || []).some((l) => JSON.stringify(l.show || '').includes(token.split(':')[1]));
   const wrongLessons = (list) => list.flatMap(({ g, cid }) => { const own = L.getCourse(cid).modules.map((m) => m.id); const need = L.gameLessons(g); const out = need.filter((id) => !own.includes(id)).map((id) => `${g.id}: ${id} is not a lesson of ${cid}`);
     if (!need.length && !NO_LESSON[g.id]) out.push(`${g.id}: no lesson and no reason`); if (need.length && NO_LESSON[g.id]) out.push(`${g.id}: a lesson and a reason for none`);
@@ -21978,19 +21977,17 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
       changed.length === 0 && !L.canOpenOnDayOne(hex, list) && L.canOpenOnDayOne({ ...hex, after: undefined }, list) && L.DAY_ONE_BEFORE_LESSON.join() === 'path-circles,dots-kite', changed.slice(0, 5).join(' | ')); }
   // A game a child had open never locks again (pass RA). tests/fixtures/play-before-ra.json was made by pass QZ's own code: for each early
   // course alone, each grade whole and every early course at once, with nothing finished, one course finished or all of them, the games that
-  // were on the child's list and open. Every one of them is on her list and open today, and still would be once each move that waits in
-  // GAME_MOVES is carried out. Planted: with the moves' rows taken away, a child who had finished Letters loses Pairs.
+  // were on the child's list and open. Every one of them is on her list and open today. Planted: with the moves' rows taken away, a child who had finished Letters loses Pairs.
   { const was = JSON.parse(readFileSync(new URL('./fixtures/play-before-ra.json', import.meta.url), 'utf8')); const old = (c) => was.lessons[c].map((id, k) => passed(id, k % 60));
     const now = (row, events) => { const list = L.playList({ courses: row.courses.map(L.getCourse), young: true, events }); const open = L.unlockedGameIds(events, list); return new Set(list.filter((g) => open.has(g.id)).map((g) => g.id)); };
     const lost = () => was.rows.flatMap((row) => { const seen = now(row, row.finished.flatMap(old)); return row.open.filter((id) => !seen.has(id)).map((id) => `${row.courses.slice(0, 2)} after ${row.finished.slice(0, 2)}: ${id}`); });
-    const today = lost(); const waiting = L.GAME_MOVES.filter((m) => !m.moved); const table = JSON.parse(JSON.stringify(L.COURSE_GAMES)); const afters = waiting.map((m) => [game(m.game), game(m.game).after]); let moved = [];
-    try { waiting.forEach((m) => { m.moved = true; }); L.moveGames(L.GAME_MOVES, L.COURSE_GAMES, L.GAMES); moved = lost(); } finally { waiting.forEach((m) => { m.moved = false; }); Object.assign(L.COURSE_GAMES, table); afters.forEach(([g, after]) => { if (after === undefined) delete g.after; else g.after = after; }); }
+    const today = lost();
     // Pairs moved in pass QZ, so a child from before it had it with Letters: her record is every lesson of Letters, passed.
     const letters = { courses: ['letters-k'] }; const has = () => now(letters, old('letters-k')).has('pairs-shapes'); const kept = has(); const rows = L.GAME_MOVES.splice(0); let plant = true; try { plant = has(); } finally { L.GAME_MOVES.push(...rows); }
     const played = now({ courses: ['letters-k'] }, [L.makePlayedEvent('pairs-shapes', '2026-12-20T10:00:00Z')]).has('pairs-shapes');
-    ok(`a game a young child had open before pass RA is still on her list and open, today and once the waiting moves are made (${was.rows.length} records from pass QZ's code; the moves' rows taken away, planted, loses Pairs)`, was.rows.length > 90 && today.length === 0 && moved.length === 0 && kept && played && !plant, [...today, ...moved].slice(0, 6).join(' | ')); }
+    ok(`a game a young child had open before pass RA is still on her list and open (${was.rows.length} records from pass QZ's code; the moves' rows taken away, planted, loses Pairs)`, was.rows.length > 90 && today.length === 0 && kept && played && !plant, today.slice(0, 6).join(' | ')); }
   // No course is left without a game by a move, and a moved game's lesson is its new course's.
-  ok('every move of a game that is made leaves the first course a game of its own and names a lesson of the second, and every move that waits names one too', L.GAME_MOVES.every((m) => game(m.game) && L.getCourse(m.from) && L.getCourse(m.to) && (!m.moved || (L.COURSE_GAMES[m.from].length > 0 && !L.COURSE_GAMES[m.from].includes(m.game) && L.gameCourse(m.game) === m.to)) && (!m.after || L.getCourse(m.to).modules.some((x) => x.id === m.after))));
+  ok(`every game that moved left its first course a game of its own and plays a lesson of its second (${L.GAME_MOVES.length} moves)`, L.GAME_MOVES.length >= 6 && L.GAME_MOVES.every((m) => game(m.game) && L.getCourse(m.from) && L.getCourse(m.to) && L.COURSE_GAMES[m.from].length > 0 && !L.COURSE_GAMES[m.from].includes(m.game) && L.gameCourse(m.game) === m.to && L.gameLessons(game(m.game)).length > 0 && L.gameLessons(game(m.game)).every((id) => L.getCourse(m.to).modules.some((x) => x.id === id))));
   // The two moves of pass QZ's first wave, each to the course whose lesson says what the game asks: Pairs from Letters, which holds no
   // letters, to Me and my mind, whose Remember it says to look and to say it out loud; Big Puzzle from Reading words and sentences to
   // Shapes, measuring and graphs, whose Joining shapes joins pieces into one shape. Each welcome says its lesson's idea.
@@ -49308,9 +49305,9 @@ for (const cfg of [
   const A = board('ShadeGame'); const B2 = board('SortAgainGame');
   ok('rg2: both boards ask once more after a quiet while and never in the welcome, start a drag with grabPointer, work by taps and keys, never say none were right, and hold nothing on a timer a tap could cancel (each planted)',
     kind(A) && kind(B2) && !kind(A.replace('demo || won', 'won')) && !kind(B2.replace('grabPointer(', 'scene.current.setPointerCapture(')) && !kind(B2.replace('${firstTime ? ', '${true ? ')) && mixWaits(B2) && !mixWaits(B2.replace('return undefined; }', 'setTimeout(() => mix(), 900); return undefined; }')) && tapTakes(A) && !tapTakes(A.replace('clear(); setHung(null);', '')));
-  // One game, two forms, and one switch: Big and Small in Me and my community, or Sort It Again after Sorting things, under one id.
-  const g = L.GAMES.find((y) => y.id === 'sort-size'); const form = (on, game, cid) => (on ? game.by === 'again' && game.after === 'sort-by-looks' && cid === 'science-k' : game.by === 'size' && !game.after && cid === 'civics-k');
-  ok(`rg2: sort-size is ${L.SORT_IT_AGAIN ? 'Sort It Again, in Looking at the world' : 'Big and Small, in Me and my community, until Lead the Parade stands there'}, and Keep Him Cool follows Make some shade (the other form planted)`, form(L.SORT_IT_AGAIN, g, L.gameCourse('sort-size')) && !form(!L.SORT_IT_AGAIN, g, L.gameCourse('sort-size')) && L.gameCourse('shade-science-k') === 'science-k' && L.GAMES.find((y) => y.id === 'shade-science-k').after === 'make-some-shade' && ['shade-science-k', 'sort-size'].every((id) => L.DAY_ONE_WAITS.includes(id)));
+  // Sort It Again keeps Big and Small's id. Planted: the old game, sorted by size with no lesson, in Me and my community.
+  const g = L.GAMES.find((y) => y.id === 'sort-size'); const again = (game, cid) => game.by === 'again' && game.after === 'sort-by-looks' && cid === 'science-k';
+  ok('rg2: sort-size is Sort It Again, in Looking at the world after Sorting things, and Keep Him Cool follows Make some shade (Big and Small as it was, planted)', again(g, L.gameCourse('sort-size')) && !again({ by: 'size' }, 'civics-k') && !again(g, 'civics-k') && L.gameCourse('shade-science-k') === 'science-k' && L.GAMES.find((y) => y.id === 'shade-science-k').after === 'make-some-shade');
 })(); }
 // ---------- GD (pass QZ): Change One Letter, Word Ladder and The Flower Stall ----------
 // In plain terms: many games are dealt and each is read for what a child must be able to trust. Every word is drawn and taught, every picture has one move that

@@ -18797,18 +18797,17 @@ function PairsGame({ game, round, demo = false }) {
     </div>
   );
 }
-// Sort: drag each shape into the box it belongs to, by size or by color. The boxes wear their rule.
+// Sort: drag each shape into the box it belongs to, by color. The boxes wear their rule.
 // Sort by color (pass MJ, the game check): the voice says "the red box" and "the blue box", so each box wears its color as a
 // dashed edge and a light wash, the shapes are drawn at 48 so a small hand can drag them, a shape that lands in its box says its
-// color, and one dropped in the other box wobbles before it slides back. The sort by size keeps its look.
-function SortGame({ game, round, demo = false }) {
-  const byColour = game.by === 'color';
-  const binColour = (bin) => (byColour ? (bin === 0 ? SWATCH.red : SWATCH.blue) : B.muted);
+// color, and one dropped in the other box wobbles before it slides back.
+function SortGame({ round, demo = false }) {
+  const binColour = (bin) => (bin === 0 ? SWATCH.red : SWATCH.blue);
   // Opaque washes (the alignment read): a see-through wash over the dark theme's green paper left a sorted shape at 2.7 to 1.
-  const binWash = (bin) => (byColour ? (bin === 0 ? '#FAEAEA' : '#E9EFF7') : 'transparent');
+  const binWash = (bin) => (bin === 0 ? '#FAEAEA' : '#E9EFF7');
   const items = useMemo(() => {
     const rnd = lcg(round * 104729 + 5); const shapes = ['circle', 'square', 'triangle'];
-    const list = [0, 1, 2, 3, 4, 5].map((i) => (game.by === 'size' ? { id: i, bin: i % 2, shape: shapes[i % 3], colour: B.green, big: i % 2 === 0 } : { id: i, bin: i % 2, shape: shapes[i % 3], colour: i % 2 === 0 ? SWATCH.red : SWATCH.blue, big: false }));
+    const list = [0, 1, 2, 3, 4, 5].map((i) => ({ id: i, bin: i % 2, shape: shapes[i % 3], colour: i % 2 === 0 ? SWATCH.red : SWATCH.blue }));
     return shuffle(rnd, list).map((it, k) => ({ ...it, x: 18 + (k % 3) * 32, y: 16 + Math.floor(k / 3) * 24 }));
   }, [game, round]);
   const [placed, setPlaced] = useState({}); const [drag, setDrag] = useState(null); const [shake, setShake] = useState(null); const boxRef = useRef(null);
@@ -18822,30 +18821,30 @@ function SortGame({ game, round, demo = false }) {
   const move = (e) => { if (!drag) return; const [x, y] = boxPoint(boxRef.current, e); setDrag({ ...drag, x, y }); };
   const drop = () => {
     if (!drag) return; const it = items.find((i) => i.id === drag.id); const bin = drag.y > 64 ? (drag.x < 50 ? 0 : 1) : -1;
-    if (bin === it.bin) { setPlaced({ ...placed, [it.id]: bin }); if (byColour) speak(bin === 0 ? 'Red' : 'Blue'); }
+    if (bin === it.bin) { setPlaced({ ...placed, [it.id]: bin }); speak(bin === 0 ? 'Red' : 'Blue'); }
     else if (bin !== -1) { setShake(it.id); setTimeout(() => setShake((s) => (s === it.id ? null : s)), 600); }
     setDrag(null);
   };
   const inBin = (bin) => items.filter((it) => placed[it.id] === bin);
   // A demonstration (pass MP) drags, since pass MS, the shape its words name (Mikey: "when it said to drag the red shape, the demo
-  // showed dragging the blue shape"): each box's first shape not yet sorted is marked with what it is (data-demo-what: red or blue, big
-  // or small), and its box with the same, so the welcome's line, which names red and then blue (picks), drags a red shape into the red
+  // showed dragging the blue shape"): each box's first shape not yet sorted is marked with what it is (data-demo-what: red or blue),
+  // and its box with the same, so the welcome's line, which names red and then blue (picks), drags a red shape into the red
   // box and then a blue one into the blue box.
-  const sortWhat = (bin) => (byColour ? (bin === 0 ? 'red' : 'blue') : bin === 0 ? 'big' : 'small');
+  const sortWhat = (bin) => (bin === 0 ? 'red' : 'blue');
   const demoNext = demo ? [0, 1].map((bin) => items.find((it) => placed[it.id] === undefined && it.bin === bin) || null) : [null, null];
   const demoMarked = (it) => !!demoNext[it.bin] && demoNext[it.bin].id === it.id;
-  const spot = (it) => { const p = placed[it.id]; if (p !== undefined) return [(p === 0 ? 12 : 60) + inBin(p).indexOf(it) * (byColour ? 14.5 : 12), 84]; if (drag && drag.id === it.id) return [drag.x, drag.y]; return [it.x, it.y]; };
+  const spot = (it) => { const p = placed[it.id]; if (p !== undefined) return [(p === 0 ? 12 : 60) + inBin(p).indexOf(it) * 14.5, 84]; if (drag && drag.id === it.id) return [drag.x, drag.y]; return [it.x, it.y]; };
   return (
     <div ref={boxRef} className="edu-game-box" style={{ ...GAME_BOX }} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
       {[0, 1].map((bin) => (
-        <div key={bin} data-sort-bin={byColour ? (bin === 0 ? 'red' : 'blue') : bin} data-demo-drop={demoNext[bin] ? '' : undefined} data-demo-what={demo ? sortWhat(bin) : undefined} style={{ position: 'absolute', left: bin === 0 ? '4%' : '52%', top: '66%', width: '44%', height: '30%', border: `3px dashed ${binColour(bin)}`, background: binWash(bin), borderRadius: 14, boxSizing: 'border-box' }}>
-          <span style={{ position: 'absolute', left: 6, top: 4, opacity: byColour ? 1 : 0.55, lineHeight: 0 }}>{game.by === 'size' ? <ShapePic name="circle" size={bin === 0 ? 30 : 16} color={B.muted} /> : <Swatch colour={bin === 0 ? 'red' : 'blue'} size={22} />}</span>
+        <div key={bin} data-sort-bin={sortWhat(bin)} data-demo-drop={demoNext[bin] ? '' : undefined} data-demo-what={demo ? sortWhat(bin) : undefined} style={{ position: 'absolute', left: bin === 0 ? '4%' : '52%', top: '66%', width: '44%', height: '30%', border: `3px dashed ${binColour(bin)}`, background: binWash(bin), borderRadius: 14, boxSizing: 'border-box' }}>
+          <span style={{ position: 'absolute', left: 6, top: 4, lineHeight: 0 }}><Swatch colour={sortWhat(bin)} size={22} /></span>
         </div>
       ))}
       {items.map((it) => { const [x, y] = spot(it); const stuck = placed[it.id] !== undefined; return (
         <div key={it.id} data-demo-drag={demoMarked(it) ? '' : undefined} data-demo-what={demoMarked(it) ? sortWhat(it.bin) : undefined} onPointerDown={(e) => start(it, e)} style={{ position: 'absolute', left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)', cursor: stuck ? 'default' : 'grab', touchAction: 'none', lineHeight: 0, transition: drag && drag.id === it.id ? 'none' : 'left 0.2s ease, top 0.2s ease' }}>
           {/* A wrong drop wobbles, and wears a clay ring that shows even when motion is off (the second read). */}
-          <span className={shake === it.id ? 'edu-wobble edu-own-edge' : undefined} style={{ display: 'inline-block', lineHeight: 0, borderRadius: 999, boxShadow: shake === it.id ? '0 0 0 3px ' + B.clay : 'none' }}><ShapePic name={it.shape} size={it.big ? 58 : byColour ? colourSize : 34} color={it.colour} /></span>
+          <span className={shake === it.id ? 'edu-wobble edu-own-edge' : undefined} style={{ display: 'inline-block', lineHeight: 0, borderRadius: 999, boxShadow: shake === it.id ? '0 0 0 3px ' + B.clay : 'none' }}><ShapePic name={it.shape} size={colourSize} color={it.colour} /></span>
         </div>); })}
       <Done show={items.every((it) => placed[it.id] !== undefined)} />
     </div>
@@ -23491,7 +23490,7 @@ function gameInstructionsAll(game) {
   // RG2 (pass RA)
   if (game.kind === 'shade') return 'The sun shines on the snowman, so make him some shade. Drag a thing from the tray to the spot between the sun and him, or tap the thing and then the spot. A blanket, cardboard and a thick towel block the light. Clear wrap and a net let it through. If the sun still shines on him, the thing goes back to the tray, and a scoop of snow mends him. The sun moves, so look for it each time. Five shades, and then the moon comes up.';
   if (game.kind === 'sort' && game.by === 'again') return 'Sort the six things into the two boxes. Drag each one, or tap it and then tap a box. Each box has a sign that shows what goes in it: a color, a shape, or what the things are made of. When all six are in, mix them up, and sort the same things a new way. A thing for the other box stays where it was, and you can try again. Two sets, two sorts each.';
-  if (game.kind === 'sort') return game.by === 'size' ? 'Drag each big shape to the box with the big circle and each small shape to the box with the little circle. When they are all sorted, you win!' : 'Drag each red shape to the red box and each blue shape to the blue box. When each one is sorted, you win!';
+  if (game.kind === 'sort') return 'Drag each red shape to the red box and each blue shape to the blue box. When each one is sorted, you win!';
   return { sprint: 'Sixty seconds. Questions from your own lessons come one after another; tap the answer and the next one appears. A right answer is a point, a wrong one takes a point away, and three right in a row starts a streak. Beat your best.', order: 'The steps are shuffled. Tap them in the order they happen, first to last. Tap a numbered step to take back its number and the ones after it. When every step has a number, a right order moves on and the steps from the first mistake on come loose to try again. On a timeline, the dates appear once the set is in order, and the clock waits while you read them. Three sets, and the clock counts up, so race yourself.', dots: 'Tap the dots in order, 1, 2, 3, and a picture appears. Count along as each dot says its number. The gold dot is the next one, and a wrong dot gets a red-brown ring.', pairs: `Tap two cards. If the pictures match, they stay up. If not, they turn back over. ${game.aloud ? 'Say what each picture is, out loud, because saying it helps you remember it. ' : ''}Find every pair.`, maze: 'Drag the dot to the star without crossing a wall.', jigsaw: 'Drag each piece to where it belongs until the picture is whole.', pong: 'Slide the paddle to hit the ball back. Miss, and the ball resets. See how many hits you can keep going.' }[game.kind] || 'Tap to play.';
 }
 // The foot of an opened fold (pass IT, Mikey): a centered Collapse link, so a long open list can be closed from the bottom.

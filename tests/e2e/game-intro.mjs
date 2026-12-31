@@ -562,16 +562,15 @@ for (const [w, h, touch] of [[320, 568, true], [844, 390, false]]) {
   await ctx.close(); }
 // ---- What the pointer drags is what the words name (pass MS, Mikey: "when it said to drag the red shape, the demo showed dragging the
 // blue shape.   These small details should be accurate too."): each welcome played in the page, and what each drag really moved read
-// from the welcome's log: Red and Blue drags a red shape and then a blue one, Big and Small a big one and then a small one, Noun or
+// from the welcome's log: Red and Blue drags a red shape and then a blue one, Sort It Again a red thing and then a yellow one, Noun or
 // verb a noun and then a verb (the left bucket's group, a, then the right's, b), the two swipe welcomes that had flicked their first
 // card left now flick it right, the way their words name first, and the balance drags two weights, the fewest that level its first
 // amount.
 { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
   await signIn(page, 'S-93', PHONE_PAGE.href);
-  // Since pass RA (RG2) sort-size is one of two games, by the switch in src/logic.mjs: Big and Small, or Sort It Again, which drags a red thing and then a yellow one.
-  const AGAIN = /^export const SORT_IT_AGAIN = true;/m.test(readFileSync(new URL('../../src/logic.mjs', import.meta.url), 'utf8'));
-  const WANT = { 'sort-color': ['red', 'blue'], 'sort-size': AGAIN ? ['red', 'yellow'] : ['big', 'small'], 'buckets-noun-verb': ['a', 'b'], 'cause-psychology-college': ['right'], 'cite-speech-college': ['right'], 'balance-ten': ['', ''] };
+  // Since pass RA sort-size is Sort It Again, which drags a red thing and then a yellow one; it was Big and Small.
+  const WANT = { 'sort-color': ['red', 'blue'], 'sort-size': ['red', 'yellow'], 'buckets-noun-verb': ['a', 'b'], 'cause-psychology-college': ['right'], 'cite-speech-college': ['right'], 'balance-ten': ['', ''] };
   const got = {}; const seen = {};
   // What the pointer really pressed and where it let go, read from outside the board's own marks (round one's screen check, pass MS:
   // the check read only data-demo-what, the board's mark): the pressed shape's color and size, and the box under the pointer as it let
@@ -588,13 +587,13 @@ for (const [w, h, touch] of [[320, 568, true], [844, 390, false]]) {
     seen[id] = await page.evaluate(() => window.__dragSeen.slice());
   }
   const matched = Object.entries(WANT).every(([id, want]) => Array.isArray(got[id]) && got[id].length === 1 && got[id][0].ok && JSON.stringify(got[id][0].what) === JSON.stringify(want));
-  ok('each welcome\'s pointer drags what its words name, in their order: red then blue, big then small, a noun then a verb, the swipe card the way named first, and two weights to level the balance (pass MS)', matched, got);
-  // The shapes themselves: a red shape let go over the red box and then a blue one over the blue box; a big shape over the big box
-  // (the first) and then a smaller one over the small box.
+  ok('each welcome\'s pointer drags what its words name, in their order: red then blue, red then yellow, a noun then a verb, the swipe card the way named first, and two weights to level the balance (pass MS)', matched, got);
+  // The shapes themselves: a red shape let go over the red box and then a blue one over the blue box. Sort It Again's boxes wear their
+  // sign as data-demo-what, read above.
   const rgb = (s) => (String(s).match(/\d+/g) || []).map(Number); const hue = (s) => { const [r, g, b2] = rgb(s); return r > b2 + 40 ? 'red' : b2 > r + 40 ? 'blue' : 'other'; };
-  const colors = (seen['sort-color'] || []).map((x) => `${hue(x.fill)}>${x.bin}`); const sizes = seen['sort-size'] || [];
-  const really = JSON.stringify(colors) === JSON.stringify(['red>red', 'blue>blue']) && (AGAIN || (sizes.length === 2 && sizes[0].w > sizes[1].w && sizes[0].bin === '0' && sizes[1].bin === '1'));   // Sort It Again's box wears its sign as data-demo-what, read above
-  ok('in Red and Blue the pointer really lets a red shape go over the red box and then a blue one over the blue box, and in Big and Small a big shape over the big box and then a smaller one over the small box (pass MS, round one\'s screen check)', really, { colors, sizes, sortColor: seen['sort-color'] });
+  const colors = (seen['sort-color'] || []).map((x) => `${hue(x.fill)}>${x.bin}`);
+  const really = JSON.stringify(colors) === JSON.stringify(['red>red', 'blue>blue']);
+  ok('in Red and Blue the pointer really lets a red shape go over the red box and then a blue one over the blue box (pass MS, round one\'s screen check)', really, { colors, sortColor: seen['sort-color'] });
   await ctx.close(); }
 // ---- A walk reaches what its words promise (pass MS, round three's final read, Mikey: "These small details should be accurate
 // too."): each welcome played in the page while a watcher reads the board every 50 ms, and the board must mark that it reached its

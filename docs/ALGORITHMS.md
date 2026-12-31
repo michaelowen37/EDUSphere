@@ -746,7 +746,7 @@ sentences, so its timers live as long as the line (pass MS).
 
 "A while back I saw a game demo talking about putting the red and blue shapes into the appropriate boxes but when it said to drag the
 red shape, the demo showed dragging the blue shape.   These small details should be accurate too." A welcome line that names what it
-drags names its picks (Sort's Red and Blue: red first, then blue; Big and Small: big, then small; every Buckets game: one of each
+drags names its picks (Sort's Red and Blue: red first, then blue; Sort It Again: red, then yellow; every Buckets game: one of each
 group in the order its words name them), and the board marks one piece of each pick with data-demo-what and the place it goes with
 the same; the pointer drags the named piece to its own place (makeDemoHands' drag(pick)), so it never drags a blue shape while the
 words say red, and the welcome's log records what it dragged. Where a demonstration would otherwise do something its words do not,

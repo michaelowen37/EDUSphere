@@ -46099,7 +46099,7 @@ Object.assign(GENERATORS, {
       whyNot: p3WhyNot(choices, answer, (w) => ({ name: w, why: w === 'Sharing' ? 'would mean both use it at the same time, but here one goes first.' : 'would mean one goes first, but here both use it at the same time.' })), alsoRight: [] }; },
   'ra4-turn-fair': (rng) => { const answer = pick(rng, ['Yes', 'No']); const [story, , why] = pick(rng, RA4_FAIR.filter((r) => r[1] === answer)); const wrong = answer === 'Yes' ? 'No' : 'Yes';
     return { type: 'choice', story, prompt: 'Is that taking turns?', choices: yesNo(rng), answer, aboutWords: [story], explain: `${answer}. ${capFirst(why)}.`, visual: null, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: `would not fit, because ${why}.` } }, alsoRight: [] }; },
+      whyNot: { [wrong]: { name: wrong, why: `would mean it is ${wrong === 'Yes' ? '' : 'not '}taking turns, but ${why}.` } }, alsoRight: [] }; },
   // Helpers all around: who helps, in new scenes; the thing a helper needs; and yes or no about a helper's job.
   'ra4-help-scene': (rng) => { const [prompt, answer, explain] = pick(rng, RA4_SCENES); const choices = helperChoices(rng, answer, prompt);
     return { type: 'choice', story: null, prompt, choices, answer, explain, visual: null, explainVisual: null, ...ra4JobKeys(prompt), whyNot: p3WhyNot(choices, answer, (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: [] }; },
@@ -46108,7 +46108,7 @@ Object.assign(GENERATORS, {
       whyNot: Object.fromEntries(others.map((o) => [`icon:${o}`, { name: RA4_NEEDS[o][0], why: `${RA4_NEEDS[o][1]}.` }])), alsoRight: [] }; },
   'ra4-help-yesno': (rng) => { const yes = rng() < 0.5; const h = pick(rng, Object.keys(RA4_DOES)); const from = yes ? h : pick(rng, Object.keys(RA4_DOES).filter((x) => x !== h && x !== 'Police officer' && !(x === 'Doctor' && ['Firefighter', 'Police officer'].includes(h)))); const act = pick(rng, RA4_DOES[from].filter((x) => yes || x !== 'read stories to the class')); const wrong = yes ? 'No' : 'Yes';
     return { type: 'choice', story: null, prompt: `Does ${fsHelperName(h).replace(/^A/, 'a')} ${act}?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No', ...ra4JobKeys(act), explain: yes ? `Yes. ${fsHelperName(h)} does ${act}.` : `No. ${fsHelperName(h)} does not ${act}. ${fsHelperName(from)} does that.`, visual: null, explainVisual: null,
-      whyNot: { [wrong]: { name: wrong, why: yes ? `would not fit, because that is a job of ${fsHelperName(h).replace(/^A/, 'a')}.` : `would not fit, because ${fsHelperName(from).replace(/^A/, 'a')} does that job.` } }, alsoRight: [] }; },
+      whyNot: { [wrong]: { name: wrong, why: yes ? `would not fit, because that is a job of ${fsHelperName(h).replace(/^A/, 'a')}.` : `would mean it is the job of ${fsHelperName(h).replace(/^A/, 'a')}, but ${fsHelperName(from).replace(/^A/, 'a')} does that job.` } }, alsoRight: [] }; },
 });
 Object.assign(GENERATORS, {
   'pl-tap-letter': (rng) => {
@@ -93193,7 +93193,7 @@ const RP2_AB = { A: ['Ant', 'Apple', 'Apron', 'Airplane', 'Alligator'], B: ['Bed
 const RP2_AB_SIGN = { A: 'slanted sides that meet at the top', B: 'two round bumps' };
 const RP2_AB_STARTS = ['A', 'B'].flatMap((x) => RP2_AB[x].flatMap((w) => ['A', 'B'].map((ask) => ({ prompt: `Does ${w.toLowerCase()} start with ${ask}?`, about: [w.toLowerCase()], visual: { kind: 'letters', text: w, highlight: 'first' }, yes: ask === x,
   explain: ask === x ? `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.` : `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}, not ${ask}.`,
-  why: ask === x ? `it starts with a different letter, but its first letter is ${x}.` : `its first letter is ${ask}, but it is ${x}.` }))));
+  why: ask === x ? `the word starts with another letter, but its first letter is ${x}.` : `the word starts with ${ask}, but its first letter is ${x}.` }))));
 const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, answer: `print:${right}`,
   explain: `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.`, explainVisual: { kind: 'letters', text: right, highlight: 'first' }, wrong: [[`print:${wrong}`, 'That word', `starts with a letter that has ${RP2_AB_SIGN[x === 'A' ? 'B' : 'A']}.`]] })));
 
@@ -93206,8 +93206,8 @@ const RP2_DRAW_MORE = [['kite', 'Kofi', ['tower', 'muddy']], ['tower', 'Rosa', [
   { heard: true, story: `${who} made this drawing.`, prompt: 'What does the drawing tell?', visual: writeDrawing(d), answer: RP2_DRAWINGS[d], about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [RP2_DRAWINGS[o], 'That one', `goes with a drawing of ${RP2_DRAWN[o]}.`]) },
   { story: `${who} wants to tell, ${RP2_DRAWINGS[d]}`, prompt: 'Which drawing could tell it?', answer: `icon:drawing~${d}`, about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [`icon:drawing~${o}`, `The drawing of ${RP2_DRAWN[o]}`, `tells us, ${RP2_DRAW_ALL[o].replace('!', '.')}`]) }]);
 const RP2_DRAW_DOES = [['kite', 'rain', 'Nia'], ['tower', 'kite', 'Theo'], ['muddy', 'bedtime', 'Mia'], ['outside', 'rain', 'Leo'], ['rain', 'tower', 'Lily'], ['bedtime', 'muddy', 'Diego']].flatMap(([d, o, who]) => [
-  { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `it tells something else, but it shows ${RP2_DRAWN[d]}.` },
-  { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `it shows ${RP2_DRAWN[o]}, but it shows ${RP2_DRAWN[d]}.` }]);
+  { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `the drawing tells something else, but it shows ${RP2_DRAWN[d]}.` },
+  { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `the drawing shows ${RP2_DRAWN[o]}, but it shows ${RP2_DRAWN[d]}.` }]);
 const RP2_DRAW_FOR = [
   ['list', 'Grandma needs eggs and bread, and she does not want to forget.', 'What can she write?'], ['list', 'Dad has six things to buy at the store.', 'What can help him remember?'], ['list', 'Nia and Mom plan what to buy for soup.', 'What can they write?'],
   ['card', 'It is Grandpa\'s birthday.', 'What can you make for him?'], ['card', 'Theo\'s friend is sick at home, and Theo wants to say, feel better.', 'What can he make?'], ['card', 'Mei wants to tell Mom, I love you.', 'What can she make?'],
@@ -93254,7 +93254,10 @@ const RP2_TAP = { sun: ['Does it shine in the day?', 'cup'], fish: ['Does it swi
 const RP2_TAP_SAYS = { sun: 'The sun shines in the day', moon: 'The moon is up in the sky', fish: 'A fish swims in the water', tree: 'A tree grows tall, with a trunk', cup: 'We drink from a cup', cloud: 'A cloud floats high in the sky', rain: 'Rain falls from the clouds', bird: 'A bird has wings', pizza: 'We cut a pizza into slices to eat it', flower: 'A flower grows on a plant' };
 const RP2_TAP_WORD = { sun: 'The sun', moon: 'The moon', fish: 'A fish', tree: 'A tree', cup: 'A cup', cloud: 'A cloud', rain: 'Rain', bird: 'A bird', pizza: 'A slice of pizza', flower: 'A flower' };
 const RP2_TAP_NAME = Object.keys(RP2_TAP_WORD).map((x) => ({ prompt: 'What is this?', about: [x], visual: rp2Icon(x), answer: RP2_TAP_WORD[x], explain: `${RP2_TAP_SAYS[x]}.`, wrong: Object.keys(RP2_TAP_WORD).filter((o) => o !== x && !(x === 'rain' && o === 'cloud') && !(x === 'cloud' && o === 'rain')).map((o) => [RP2_TAP_WORD[o], RP2_TAP_WORD[o], `is not in this picture. ${RP2_TAP_SAYS[o]}.`]) }));
-const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${/^Do we/.test(ask) ? 'we do' : /^Is/.test(ask) ? 'it is' : 'it does'} not, but ${RP2_TAP_SAYS[pic].charAt(0).toLowerCase()}${RP2_TAP_SAYS[pic].slice(1)}.` : `${/^Do we/.test(ask) ? 'we do' : /^Is/.test(ask) ? 'it is' : 'it does'}, but this is ${RP2_TAP_WORD[pic].charAt(0).toLowerCase()}${RP2_TAP_WORD[pic].slice(1)}.` })));
+// What Yes or No says of the question, in its own words: Does it have wings? is, it has wings, or, it does not have wings.
+const rp2Tells = (ask, yes) => { const rest = ask.replace(/^(?:Do we|Does it|Is it) /, '').replace(/\?$/, ''); if (/^Is/.test(ask)) return `it is ${yes ? '' : 'not '}${rest}`; if (/^Do we/.test(ask)) return `we ${yes ? '' : 'do not '}${rest}`;
+  return yes ? `it ${rest.replace(/^\w+/, (v) => (v === 'have' ? 'has' : `${v}s`))}` : `it does not ${rest}`; };
+const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${rp2Tells(ask, false)}, but ${RP2_TAP_SAYS[pic].charAt(0).toLowerCase()}${RP2_TAP_SAYS[pic].slice(1)}.` : `${rp2Tells(ask, true)}, but this is ${RP2_TAP_WORD[pic].charAt(0).toLowerCase()}${RP2_TAP_WORD[pic].slice(1)}.` })));
 
 // A yes or no row, yes half the time and no the other half, whatever the counts of each.
 const rp2Fair = (rng, rows) => { const yes = rng() < 0.5; return rp2Yes(rng, pick(rng, rows.filter((r) => r.yes === yes))); };

@@ -12918,9 +12918,9 @@ for (const [genId, gen] of Object.entries(L.GENERATORS)) {
 { await (async () => { const STOP = new Set(['would', 'mean', 'they', 'that', 'this', 'with', 'your', 'then', 'there', 'does', 'have', 'what', 'when', 'were']);
   // Since pass PP a word with a hyphen is one word, so mix-up, whose halves are each too short to count, names its question.
   const words = (s) => (String(s).match(/\b[A-Z]\b|[A-Za-z']+-[A-Za-z']+|[A-Za-z']{4,}/g) || []).map((w) => (w.length === 1 ? w : w.toLowerCase())).filter((w) => !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/s$/, '') : w));
-  // So does the one thing a question asks of when its name is three letters long (a hop, a box, a jar, a big job; pass PP's screen read; a bus with a number on it since pass QX): named here, so
+  // So does the one thing a question asks of when its name is three letters long (a hop, a box, a jar, a big job; pass PP's screen read; a bus with a number on it since pass QX; the sky since pass RA): named here, so
   // no other short word makes a reason fit, planted both ways below.
-  const SHORT_NAMES = { hop: 'hop', box: 'box', jar: 'jar', job: 'job', jobs: 'job', bus: 'bus' }; const short = (s) => (String(s).toLowerCase().match(/[a-z]+/g) || []).map((w) => (Object.hasOwn(SHORT_NAMES, w) ? SHORT_NAMES[w] : null)).filter(Boolean);
+  const SHORT_NAMES = { hop: 'hop', box: 'box', jar: 'jar', job: 'job', jobs: 'job', bus: 'bus', sky: 'sky' }; const short = (s) => (String(s).toLowerCase().match(/[a-z]+/g) || []).map((w) => (Object.hasOwn(SHORT_NAMES, w) ? SHORT_NAMES[w] : null)).filter(Boolean);
   // A capital letter alone is a question's word only where the question names it as a letter ("Is this the letter B?"), so the pronoun
   // I never makes a reason fit (round two's code read: "would mean I got it wrong, but I did not." passed beside a question with I).
   const asked = (prompt) => new Set([...words(prompt).filter((w) => w.length > 1), ...[...String(prompt).matchAll(/\bletter ([A-Z])\b/g)].map((m) => m[1])]);

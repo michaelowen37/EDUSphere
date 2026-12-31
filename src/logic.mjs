@@ -106840,7 +106840,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'At the zoo, I led Dad the wrong way. Technically, my turns were right. I had started from the wrong dot!' },
       { voice: 'An artist says', says: 'I led Mom the wrong way, and I said sorry three times. She said one was plenty. My face stayed hot anyway.' },
-      { voice: 'A grandparent of faith says', says: 'I got us lost. Father named three wrong roads of his own. I had thought grown-ups always knew the way.' },
+      { voice: 'A grandparent of faith says', says: 'I got us lost. Father told me his own wrong roads. I had thought grown-ups always knew the way.' },
       { voice: 'A skeptic says', says: 'I wanted to blame the map. Grandpa and I checked it. The map was right! Saying I was wrong took one second.' },
     ],
     perspectives: [
@@ -106863,7 +106863,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'My truck flew off three times, at the same spot. Dad and I looked there. The board dipped! Technically, the truck showed me where.' },
       { voice: 'An artist says', says: 'Off the ramp my truck flew, into Mom\'s shoe! We yelled. I tried to do it again, and I never could.' },
-      { voice: 'A grandparent of faith says', says: 'My spool rolled off my tall ramp. Too tall, Father said, and he was right. Low was better. We played that way all winter.' },
+      { voice: 'A grandparent of faith says', says: 'My spool rolled off my tall ramp. Too tall, Father said, and he was right. Lower was better. We played that way all winter.' },
       { voice: 'A skeptic says', says: 'Was taller a bad idea? I had pushed my truck too! With no push, it stayed on. I think I had changed two things.' },
     ],
     perspectives: [
@@ -107117,7 +107117,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'My great-grandpa forgot our names. He still shuffled cards and peeled apples in one curl. Technically, his hands remembered what his words had lost.' },
       { voice: 'An artist says', says: 'Our old neighbor forgot my name. I felt sad. Her face still lit up at the door. I think her face knew me.' },
-      { voice: 'A grandparent of faith says', says: 'My great-aunt called me by my mother\'s name. Mother said, just sing with her. She knew every word of her hymn.' },
+      { voice: 'A grandparent of faith says', says: 'My great-aunt called me by my mother\'s name. Mother said, just sing with her. We sang her hymn, and she knew every word.' },
       { voice: 'A skeptic says', says: 'Grandpa\'s old friend forgot my name each Saturday. I said it louder. Grandpa said louder cannot fix it. It was not my job.' },
     ],
     perspectives: [
@@ -107168,7 +107168,7 @@ export const WONDER = [
     ],
     perspectives: [
       { voice: 'A scientist', says: 'I did up my own shirt one morning, and it came out crooked. One side hung lower than the other, and there was a button at the top with no hole to go in. I wanted to find the bad button, so I checked them one at a time. The second one was in a hole. So was the third, and so was every one after it. Then I looked at the very bottom. Technically, I had made only one mistake, on my very first button. Every button after that had done just what I told it to and gone into the next hole up. One small slip at the start had been carried all the way to my chin.' },
-      { voice: 'An artist', says: 'The first time I buttoned my own shirt, I got it one off. One side of my collar stood up by my ear, and the bottom of the shirt made a slanted line, like a roof. My mom asked whether I wanted to fix it. I told her that I did not, and she let it be. I thought the slanted line was the most interesting thing I had ever worn. I wore it that way to the store with her, and a lady smiled at me. By supper the slanted line looked plain to me, and I had stopped noticing it. I still knew that the buttons were wrong. I had only found out that wrong could be nice to look at.' },
+      { voice: 'An artist', says: 'The first time I buttoned my own shirt, I got it one off. One side of my collar stood up by my ear, and the bottom of the shirt made a slanted line, like a roof. My mom asked whether I wanted to fix it. I told her that I did not, and she let it be. I thought the slanted line was the most interesting thing I had ever worn. I wore it that way to the store with her, and a lady smiled at me. By supper I had stopped noticing the slanted line at all. I still knew that the buttons were wrong. To me, wrong had been nice to look at for one whole day.' },
       { voice: 'A grandparent of faith', says: 'On Sunday mornings my grandmother looked us over at the door, and one Sunday my coat was buttoned all wrong. I had been proud of doing it alone, and my face went hot. She knelt down and undid the buttons, and then she showed me the way her own grandmother had shown her. You begin at the bottom, she said, where your eyes can see both edges meet. Up by your chin you are working blind. I tried it her way, and the coat came out even. I believe a good deal of what I know was handed to me like that, on a doorstep, by somebody kneeling. We were late for church, and she did not mind at all.' },
       { voice: 'A skeptic', says: 'I buttoned my whole shirt by myself, and it came out crooked. Before I could do anything about it, my dad reached down and fixed it. His big fingers undid them all and did them up again in about two seconds. The shirt was straight, and I was mad. I could not say why at first. So I thought about it, and then I undid every button that he had done. It was my mistake, and I had wanted to be the one to fix it. I think a mistake that somebody else fixes for you is only half finished. I started again from the bottom. It took me until my toast was cold, and my dad waited, and he did not help.' },
     ],

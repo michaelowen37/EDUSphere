@@ -8506,7 +8506,7 @@ function GRADE1_WRITING_MODULES() { return [
         { say: 'And here are two hats, far away. She says, those hats are mine. Those is for more than one, and far.', show: { kind: 'jot', show: 'far.two.hat' } },
         { say: 'So ask two things every time. Is it near or far? Is it one, or more than one?', show: { kind: 'jot', show: 'near.one.hat+far.two.hat' } },
         { say: 'Tilda says, I like those drums. Which picture goes with it? Those means more than one, and far away, so it is the last picture.', show: { kind: 'jot', show: 'near.two.drum+far.one.drum+far.two.drum' } },
-        { say: 'Sometimes only words tell you. The crayon is in your hand, so you say, this crayon. The boots are way over by the gate, so you say, those boots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'boots' }] } },
+        { say: 'Sometimes only words tell you. The crayon is in your hand, so you say, this crayon. The boots are way over by the gate, so you say, those boots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'boot' }, { kind: 'icon', name: 'boot' }] } },
         { say: 'When you move, the word can change. Tilda says, that ball. Then she walks over and picks it up. What does Tilda say now? This ball!', show: { kind: 'jot', show: 'far.one.ball+near.one.ball' } },
         { say: 'Tilda says, these cups. Then she leaves them there and walks all the way to the gate. Now they are far away, so she says, those cups.', show: { kind: 'jot', show: 'near.two.cup+far.two.cup' } },
         { say: 'Tilda says, this sock. Then a friend puts one more right beside it. Now there are two, so she says, these socks.', show: { kind: 'jot', show: 'near.one.sock+near.two.sock' } },
@@ -14815,7 +14815,7 @@ function PREK3_READING_MODULES() { return [
         { say: 'Now you try. Look at S, and draw it in the air with your finger, starting at the top.', show: { kind: 'letters', text: 'S' }, voices: [['Look at S, and draw it in the air with your finger, starting at the top.', 'tell', 'turn']] },
         { say: 'S starts at the top and curves around. Did you start at the top?', show: { kind: 'trace', text: 'S' } },
         { say: 'Your name has letters too. A grown-up can write names for you to look at. Here are three, Sam, Mia and Ben. Look closely, because no two of them look just alike.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sam' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Mia' }, b: { kind: 'print', text: 'Ben' } } } },
-        { say: 'The first letter of a name is the big one at the start. Here are Max, Sofia and Bella. Max starts with M, so Max writes M first. Does Sofia start with B? No, Sofia starts with S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sofia' }, b: { kind: 'print', text: 'Bella' } } } },
+        { say: 'The first letter of a name is the big one at the start. Here are Max, Soren and Bella. Max starts with M, so Max writes M first. Does Soren start with B? No, Soren starts with S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Soren' }, b: { kind: 'print', text: 'Bella' } } } },
         { say: 'Listen to this name, Ben. Which letter does Ben write first, M or B? It is B, because Ben starts with buh, the sound that B says.', show: { kind: 'pair', a: { kind: 'letters', text: 'M' }, b: { kind: 'letters', text: 'B' } } },
         { say: 'Is this a real letter? No. These marks look a little like letters, but they are not real letters yet.', show: { kind: 'icon', name: 'marks' } },
         { say: 'Now you try. Ask a grown-up to write your name with a pencil, and look at its first letter.', show: { kind: 'icon', name: 'pencil' }, voices: [['Ask a grown-up to write your name with a pencil, and look at its first letter.', 'tell', 'turn']] },
@@ -56486,7 +56486,7 @@ const RA4_WRITE = [
   ['list', 'Dad is going to the store for eggs, bread and jam.', 'Which one could help him remember?'], ['list', 'Rosa does not want to forget what to pack.', 'Which one could help her?'], ['list', 'The class needs paper, glue and tape.', 'Which one could help the class remember?'],
   ['card', 'Today is Kai\'s birthday.', 'Which one could you make for Kai?'], ['card', 'Hana\'s friend is sick at home.', 'Which one could Hana make to say, Get well?'], ['card', 'Eli wants to tell Nia, You are a good friend.', 'Which one could Eli make?'],
   ['envelope', 'Priya\'s aunt lives far away, and Priya has news to tell her.', 'Which one could Priya mail?'], ['envelope', 'Luis wrote a letter to his cousin far away.', 'What does the letter go inside?'], ['envelope', 'Zane moved far away and wants to tell his old friend about it.', 'Which one could Zane mail?'],
-  ['stop', 'Children are crossing at the corner, and a car is coming.', 'Which one tells the car what to do?'], ['stop', 'A truck comes to the end of the street.', 'Which one tells it to stop?'], ['stop', 'A bus comes to the corner.', 'Which one tells the driver to stop?'],
+  ['stop', 'Children are crossing at the corner, and a car is coming.', 'Which one tells the car what to do?'], ['stop', 'A truck comes to the end of the street.', 'Which one tells the truck what to do?'], ['stop', 'A bus comes to the corner.', 'Which one tells the driver what to do?'],
 ];
 const RA4_MARKS = { arrow: ['The arrow', 'tells which way to go', [[null, 'Which one tells which way to go?'], ['Omar wants to show the way to the slide.', 'Which mark could Omar draw?'], ['June cannot find the way to the gym.', 'Which mark could help June?']]],
   heart: ['The heart', 'means love', [[null, 'Which one means love?'], ['Priya wants to tell Grandma, I love you.', 'Which mark could Priya draw?'], ['Theo made a card for Mom.', 'Which mark tells Mom that Theo loves her?']]],
@@ -88448,7 +88448,7 @@ export const QRA1_POINT = { this: ['near', 1], that: ['far', 1], these: ['near',
 const qra1Word = (place, n) => Object.keys(QRA1_POINT).find((w) => QRA1_POINT[w][0] === place && QRA1_POINT[w][1] === n);
 const qra1Name = (w, one, many) => `${qucCap(w)} ${QRA1_POINT[w][1] === 2 ? many : one}`;
 // Why a pointing word does not fit: its count first, since that can be seen or heard at once, and then its place.
-const qra1PointWhy = (w, place, n, one, many) => { const [p, m] = QRA1_POINT[w]; return m !== n ? (m === 2 ? `is for more than one, and there is just one ${one}.` : `is for just one, and there are more ${many} than that.`) : p === 'far' ? `is for something far away. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.` : `is for something near. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.`; };
+const qra1PointWhy = (w, place, n, one, many) => { const [p, m] = QRA1_POINT[w]; return m !== n ? (m === 2 ? `is for more than one, and there is just one ${one}.` : `is for just one, and here there is more than one.`) : p === 'far' ? `is for something far away. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.` : `is for something near. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.`; };
 // Three of the four words, any three with the right one among them, so no choice is the odd one out every time.
 const qra1Point = (rng, place, n, one, many, keep = null) => { const right = qra1Word(place, n); const rest = Object.keys(QRA1_POINT).filter((w) => w !== right && w !== keep); const off = keep ? [keep, pick(rng, rest)] : qra1Two(rng, rest);
   return { answer: qra1Name(right, one, many), wrong: off.map((w) => [qra1Name(w, one, many), `The word ${w}`, qra1PointWhy(w, place, n, one, many)]) }; };
@@ -93206,8 +93206,8 @@ const RP2_DRAW_MORE = [['kite', 'Kofi', ['tower', 'muddy']], ['tower', 'Rosa', [
   { heard: true, story: `${who} made this drawing.`, prompt: 'What does the drawing tell?', visual: writeDrawing(d), answer: RP2_DRAWINGS[d], about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [RP2_DRAWINGS[o], 'That one', `goes with a drawing of ${RP2_DRAWN[o]}.`]) },
   { story: `${who} wants to tell, ${RP2_DRAWINGS[d]}`, prompt: 'Which drawing could tell it?', answer: `icon:drawing~${d}`, about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [`icon:drawing~${o}`, `The drawing of ${RP2_DRAWN[o]}`, `tells us, ${RP2_DRAW_ALL[o].replace('!', '.')}`]) }]);
 const RP2_DRAW_DOES = [['kite', 'rain', 'Nia'], ['tower', 'kite', 'Theo'], ['muddy', 'bedtime', 'Mia'], ['outside', 'rain', 'Leo'], ['rain', 'tower', 'Lily'], ['bedtime', 'muddy', 'Diego']].flatMap(([d, o, who]) => [
-  { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `the drawing tells something else, but it shows ${RP2_DRAWN[d]}.` },
-  { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `the drawing shows ${RP2_DRAWN[o]}, but it shows ${RP2_DRAWN[d]}.` }]);
+  { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `the drawing tells something else, not ${RP2_DRAWN[d]}.` },
+  { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `the drawing shows ${RP2_DRAWN[o]}, not ${RP2_DRAWN[d]}.` }]);
 const RP2_DRAW_FOR = [
   ['list', 'Grandma needs eggs and bread, and she does not want to forget.', 'What can she write?'], ['list', 'Dad has six things to buy at the store.', 'What can help him remember?'], ['list', 'Nia and Mom plan what to buy for soup.', 'What can they write?'],
   ['card', 'It is Grandpa\'s birthday.', 'What can you make for him?'], ['card', 'Theo\'s friend is sick at home, and Theo wants to say, feel better.', 'What can he make?'], ['card', 'Mei wants to tell Mom, I love you.', 'What can she make?'],
@@ -93237,7 +93237,7 @@ const RP2_BOOK_DO = [
 
 // Look and write: three more names that start with M, S or B, looked at or heard; the name that looks just like the one shown; and whether a
 // name starts with the letter asked.
-const RP2_NAMES = { Max: 'M', Sofia: 'S', Bella: 'B' };
+const RP2_NAMES = { Max: 'M', Soren: 'S', Bella: 'B' };
 const RP2_ALL_NAMES = { ...LW3_NAMES, ...RP2_NAMES };
 const rp2Others = (x) => LW3_LETTERS.filter((y) => y !== x);
 const rp2Print = (n) => ({ kind: 'print', text: n });
@@ -93255,9 +93255,10 @@ const RP2_TAP_SAYS = { sun: 'The sun shines in the day', moon: 'The moon is up i
 const RP2_TAP_WORD = { sun: 'The sun', moon: 'The moon', fish: 'A fish', tree: 'A tree', cup: 'A cup', cloud: 'A cloud', rain: 'Rain', bird: 'A bird', pizza: 'A slice of pizza', flower: 'A flower' };
 const RP2_TAP_NAME = Object.keys(RP2_TAP_WORD).map((x) => ({ prompt: 'What is this?', about: [x], visual: rp2Icon(x), answer: RP2_TAP_WORD[x], explain: `${RP2_TAP_SAYS[x]}.`, wrong: Object.keys(RP2_TAP_WORD).filter((o) => o !== x && !(x === 'rain' && o === 'cloud') && !(x === 'cloud' && o === 'rain')).map((o) => [RP2_TAP_WORD[o], RP2_TAP_WORD[o], `is not in this picture. ${RP2_TAP_SAYS[o]}.`]) }));
 // What Yes or No says of the question, in its own words: Does it have wings? is, it has wings, or, it does not have wings.
+const rp2Small = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const rp2Tells = (ask, yes) => { const rest = ask.replace(/^(?:Do we|Does it|Is it) /, '').replace(/\?$/, ''); if (/^Is/.test(ask)) return `it is ${yes ? '' : 'not '}${rest}`; if (/^Do we/.test(ask)) return `we ${yes ? '' : 'do not '}${rest}`;
   return yes ? `it ${rest.replace(/^\w+/, (v) => (v === 'have' ? 'has' : `${v}s`))}` : `it does not ${rest}`; };
-const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${rp2Tells(ask, false)}, but ${RP2_TAP_SAYS[pic].charAt(0).toLowerCase()}${RP2_TAP_SAYS[pic].slice(1)}.` : `${rp2Tells(ask, true)}, but this is ${RP2_TAP_WORD[pic].charAt(0).toLowerCase()}${RP2_TAP_WORD[pic].slice(1)}.` })));
+const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${rp2Tells(ask, false)}, but ${/^Does/.test(ask) ? `${rp2Small(RP2_TAP_WORD[pic])} does` : /^Do we/.test(ask) ? `we do ${pic === 'cup' ? 'drink from a cup' : 'cut a pizza'}` : rp2Small(RP2_TAP_SAYS[pic])}.` : `${rp2Tells(ask, true)}, but this is ${rp2Small(RP2_TAP_WORD[pic])}.` })));
 
 // A yes or no row, yes half the time and no the other half, whatever the counts of each.
 const rp2Fair = (rng, rows) => { const yes = rng() < 0.5; return rp2Yes(rng, pick(rng, rows.filter((r) => r.yes === yes))); };
@@ -107032,7 +107033,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'My lettuce was gone, and I was mad. Dad and I found tracks and a gap under the fence. Technically, I had my rabbit.' },
       { voice: 'An artist says', says: 'I saw the rabbit at sunrise, with Mom. Light came pink through his ears. I was mad, and I could not stop looking.' },
-      { voice: 'A grandparent of faith says', says: 'A rabbit ate Grandmother\'s peas, and she was mad! That night she gave thanks for what was left. She did not thank the rabbit.' },
+      { voice: 'A grandparent of faith says', says: 'A rabbit ate Grandmother\'s peas, and she was mad! That night she said thank you for what was left. She did not thank the rabbit.' },
       { voice: 'A skeptic says', says: 'I called the rabbit a thief. Then I wondered. Did he know the carrots were mine? I think wrong needs knowing. I stayed sad.' },
     ],
     perspectives: [

@@ -5672,12 +5672,13 @@ export const RAMP_TALL = 44;
 // How far from the nearest mark a flag still counts as near, on a floor 100 long.
 export const RAMP_NEAR = 9;
 // A whole game, fixed by its round number. The floor runs from 0, at the foot of the ramp, to 100. The low ramp sends the thing to about
-// middle; the tall one about halfway from there to the floor's end, and the rug stops it a little short of half as far. Three marks never share a spot.
+// middle; the tall one about halfway from there to the floor's end, and the rug stops it a little short of half as far. The three
+// marks stand four or five apart, so each strip of tape is seen by itself (pass RA, the game read: at three apart two of them often lay on one another).
 export function rampGame(round) {
   const rnd = lcgRandom(round * 48271 + 911); const between = (a, b) => a + Math.floor(rnd() * (b - a + 1));
   rnd(); const thing = RAMP_THINGS[(round + Math.floor(rnd() * 2)) % RAMP_THINGS.length]; const low = between(28, 56);
   const tall = Math.round(low + (100 - low) / 2) + between(-1, 4); const rug = Math.round(low * 0.42) + between(-1, 1);
-  const marksAt = (middle) => shuffle(rnd, [middle - between(3, 5), middle + between(-1, 1), middle + between(3, 5)]);
+  const marksAt = (middle) => shuffle(rnd, [middle - between(4, 5), middle, middle + between(4, 5)]);
   return { thing, lowHeight: Math.round((RAMP_TALL * low) / tall), hills: RAMP_HILLS.map((hill) => { const middle = { low, tall, rug }[hill]; return { hill, middle, marks: marksAt(middle) }; }) };
 }
 // What the marks say about a flag: near it, or that the thing went farther or stopped sooner.
@@ -31930,7 +31931,7 @@ function HISTORYK_PILGRIMS_MODULES() { return [
         { say: 'Your turn, with a grown-up. Ask what your home or your street was like long ago. Draw a map of it together, and give it a title, a label and one symbol.', show: { kind: 'civic', show: 'pmap.all' } },
       ],
     },
-    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026), its social studies skills 113.1(b)(8)(B) in part (identify and use geographic tools to determine location as they examine places from the past; this lesson teaches a map as the tool for a place from the past, and leaves out other tools, such as a globe), 113.1(b)(8)(C) (identify physical characteristics of place to explain how geographic locations influenced human characteristics) and 113.1(b)(9)(B) in part (recognize and apply basic map elements such as titles, labels, symbols, and legends in the study of historic events; this lesson teaches titles, labels and symbols, and leaves out legends, which Maps and globes teaches), and NCSS Theme III (People, Places, and Environments). The brook, the hill, the bay and the cleared land that had been planted with corn are as Mourt\'s Relation (1622) tells of them, in the University of Maryland\'s Early Americas Digital Archive, the name Patuxet and its cornfields as the Colonial Society of Massachusetts does, and the street from the hill to the shore, with the brook beside it, as a study of Leyden Street\'s first houses (Plymouth Archaeological Rediscovery Project) does.'],
+    sources: ['Aligned with Texas TEKS Social Studies (Adopted 2026), its social studies skills 113.1(b)(8)(B) in part (identify and use geographic tools to determine location as they examine places from the past; this lesson teaches a map as the tool for a place from the past, and leaves out other tools, such as a globe), 113.1(b)(8)(C) in part (identify physical characteristics of place to explain how geographic locations influenced human characteristics; this lesson teaches why the brook, the hill, the bay and the field made it a good place to live, and leaves out hearing the child explain) and 113.1(b)(9)(B) in part (recognize and apply basic map elements such as titles, labels, symbols, and legends in the study of historic events; this lesson teaches titles, labels and symbols, and leaves out legends, which Maps and globes teaches), and NCSS Theme III (People, Places, and Environments). The brook, the hill, the bay and the cleared land that had been planted with corn are as Mourt\'s Relation (1622) tells of them, in the University of Maryland\'s Early Americas Digital Archive, the name Patuxet and its cornfields as the Colonial Society of Massachusetts does, and the street from the hill to the shore, with the brook beside it, as a study of Leyden Street\'s first houses (Plymouth Archaeological Rediscovery Project) does.'],
     generators: ['rl2-map-ring', 'rl2-map-good', 'rl2-map-part', 'rl2-map-when', 'rl2-map-facts'],
   },
   {
@@ -35311,7 +35312,7 @@ function HEALTHK_MODULES() { return [
         { say: 'At school, her teacher is right there in class, so she can tell her teacher first. Who takes care of scrapes at school? The school nurse does, and a nurse helps with tummy aches too. If no nurse is there today, a teacher can help.', show: { kind: 'guard', show: 'who.teacher+who.nurse' } },
         { say: 'Some people learned all about bodies for a job. A doctor, a nurse and a dentist are health care professionals, and they can answer your questions too.', show: { kind: 'guard', show: 'who.doctor+who.nurse+who.dentist' } },
         { say: 'Whose job is taking care of teeth? That is the dentist\'s job. Who gives you a checkup from head to toe? The doctor does.', show: { kind: 'guard', show: 'who.dentist+who.doctor' } },
-        { say: 'How well can Yaretzi see? The school nurse finds out. Yaretzi covers one eye and tells which shapes she sees on a chart. Which checkup is it? It is an eye test, and it is called a vision screening.', show: { kind: 'guard', show: 'test.eyes' } },
+        { say: 'How well can Yaretzi see? The school nurse or another trained grown-up finds out. Yaretzi covers one eye and tells which shapes she sees on a chart. Which checkup is it? It is an eye test, and it is called a vision screening.', show: { kind: 'guard', show: 'test.eyes' } },
         { say: 'How well can she hear? Yaretzi puts on headphones. When she hears a soft beep, she puts her hand up. That is an ear test, and it is called a hearing screening. All she has to do is listen!', show: { kind: 'guard', show: 'test.ears' } },
         { say: 'What if some shapes look fuzzy, or she does not hear a beep? That is good to know, and she did nothing wrong. An eye doctor or an ear doctor can take a closer look, and glasses or hearing aids may help.', show: { kind: 'guard', show: 'test.eyes+test.ears' } },
         { say: 'Many shots are vaccines. Why do we get a vaccine? So your body can learn to fight a germ, before that germ can make you sick. That is called immunization.', show: { kind: 'guard', show: 'vax.shot' } },
@@ -37826,7 +37827,7 @@ function AGRIK_MODULES() { return [
         { say: 'Look at the tractor. Is it a natural resource? No, people made it. Look at the water. Did people make it? No, it comes from nature.', show: { kind: 'farm', show: 'tool.tractor+nat.water' } },
         { say: 'The corn is gone now, and the soil is bare. Bare means that nothing is growing there. The wind blows, and it takes some of the soil away!', show: { kind: 'farm', show: 'land.bare' } },
         { say: 'Rain can wash bare soil away too. Then the farmer has less soil, and plants need that soil to grow.', show: { kind: 'farm', show: 'land.wash' } },
-        { say: 'So the farmer plants something short and green all over the field. Short plants that cover the soil are called cover crops. Their leaves cover it, and their roots hold it.', show: { kind: 'farm', show: 'land.cover' } },
+        { say: 'So the farmer plants something green all over the field. Plants grown to cover the soil are called cover crops. Their leaves cover it, and their roots hold it.', show: { kind: 'farm', show: 'land.cover' } },
         { say: 'A row of trees stands tall at the edge of the field. The wind hits the trees and slows down, so more of the soil stays on the farm.', show: { kind: 'farm', show: 'land.trees' } },
         { say: 'Water is a natural resource, so the farmer saves it. A pipe with tiny holes lets the water out, drip by drip, right by the roots. The farmer needs less water this way.', show: { kind: 'farm', show: 'land.drip' } },
         { say: 'Phew! What is that smell? It is manure. Manure comes from animals, and it is their waste. The farmer cleans the barn, and the manure goes in a pile with old leaves.', show: { kind: 'farm', show: 'land.pile' } },
@@ -67811,7 +67812,7 @@ function rl2Steps(rng) { const id = pick(rng, Object.keys(RL2_STEPS)); const T =
     wrong: [[T1(near), cap(near), near > i && way === 'before' ? 'comes later than that.' : nearWhy], [qsa1T(other.t[far]), qsa1Cap(other.did[far]), id === 'heap' ? 'belongs to the field\'s year, not to the pile.' : 'belongs to the story of the compost.']] }) }; }
 // Facts in threes, each three over the same three choices, so every choice is right for a question beside it.
 const RL2_LANDFACTS = [
-  [['nat', 'What is a natural resource?', 'Something from nature that we use', 'The sun, the soil and the water are natural resources.', 'is what a natural resource is.'], ['cov', 'What are cover crops?', 'Short plants that cover the soil', 'Their roots hold the soil, too.', 'are what cover crops are.'], ['com', 'What is compost?', 'Old leaves turned dark and crumbly', 'Manure can go in the pile, too.', 'are what compost is.']],
+  [['nat', 'What is a natural resource?', 'Something from nature that we use', 'The sun, the soil and the water are natural resources.', 'is what a natural resource is.'], ['cov', 'What are cover crops?', 'Plants grown to cover the soil', 'Their roots hold the soil, too.', 'are what cover crops are.'], ['com', 'What is compost?', 'Old leaves turned dark and crumbly', 'Manure can go in the pile, too.', 'are what compost is.']],
   [['min', 'Where do minerals come from?', 'Rock', 'They are tiny bits, and plants need them.', 'is where minerals come from.'], ['man', 'Where does manure come from?', 'Animals', 'Manure is animal waste.', 'are where manure comes from.'], ['lig', 'Where does the light for the plants come from?', 'The sun', 'It shines on the whole farm.', 'is where the light comes from.']],
   [['takes', 'The wind blows over a bare field. What does the wind take away with it?', 'Soil', 'Nothing is there to hold it.', 'is what the wind can take.'], ['drips', 'What drips out of the pipe with tiny holes?', 'Water', 'It goes right by the roots.', 'is what the pipe drips.'], ['goes', 'The farmer cleans the barn. What goes in the pile with the old leaves?', 'Manure', 'It helps make the compost.', 'goes in the pile.']],
   [['feeds', 'What does the farmer spread on the field to feed the soil?', 'Compost', 'It was a pile of old leaves and manure.', 'is what feeds the soil.'], ['slows', 'What stands tall at the edge of the field and slows the wind?', 'A row of trees', 'The soil stays on the farm.', 'is what slows the wind.'], ['taps', 'What brings water to the roots, drip by drip?', 'A pipe with tiny holes', 'It saves water.', 'is what brings the water.']],
@@ -88517,7 +88518,7 @@ Object.assign(GENERATORS, {
 });
 
 // A few more little words. Things that were on or in something, [what, where it was, on or in]; full and empty cups and boxes; who a thing is for.
-export const QRA1_WAS = [['hat', 'my head', 'on'], ['cat', 'the chair', 'on'], ['book', 'the shelf', 'on'], ['lid', 'the pot', 'on'], ['sock', 'my foot', 'on'], ['bug', 'the leaf', 'on'], ['cup', 'the table', 'on'], ['frog', 'the log', 'on'],
+export const QRA1_WAS = [['hat', 'my head', 'on'], ['cat', 'the rug', 'on'], ['book', 'the shelf', 'on'], ['lid', 'the pot', 'on'], ['sock', 'my foot', 'on'], ['bug', 'the leaf', 'on'], ['cup', 'the table', 'on'], ['frog', 'the log', 'on'],
   ['milk', 'the fridge', 'in'], ['bird', 'the cage', 'in'], ['car', 'the garage', 'in'], ['duck', 'the pond', 'in'], ['pig', 'the mud', 'in'], ['toy', 'the box', 'in'], ['bear', 'the cave', 'in'], ['key', 'the drawer', 'in']];
 export const QRA1_FULL = [['cup', 'milk', 'is'], ['box', 'crayons', 'are'], ['bowl', 'soup', 'is'], ['bag', 'apples', 'are'], ['bucket', 'sand', 'is'], ['jar', 'shells', 'are'], ['glass', 'water', 'is'], ['basket', 'eggs', 'are']];
 export const QRA1_PEOPLE = ['Tilda', 'Emmet', 'Grandma', 'Grandpa', 'Noor', 'Omar'];
@@ -113106,6 +113107,9 @@ export function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
   for (const id of keptGames(events, null, progress)) open.add(id);
   return open;
 }
+// The order the tiles stand in (pass RA, the game read): the open games first, then the locked ones, each part in the list's own order. A
+// game that has just opened then stands where the child sees it, where Fill the Ten opened under eighteen locks.
+export function openFirst(games, isOpen) { return [...games.filter(isOpen), ...games.filter((g) => !isOpen(g))]; }
 // The line a reader sees above Let's Play's tiles while one is locked (pass MC; worded by stage since pass MM, with Q45): it says
 // what opens the locked tiles. From grade 3 up a course's game waits for every star, which a reader's lessons call Mastered. A game of
 // the early years opens after its own lesson since pass RA (Mikey's answer to Q170), or, when it names none, when every module is passed

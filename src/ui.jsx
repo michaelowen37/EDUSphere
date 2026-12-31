@@ -2399,7 +2399,8 @@ function QR6Frame({ dk, turn }) { const edge = dk ? '#F0CFA0' : '#5E3D1C'; retur
 // plate, a star, a square, a cup, a spoon, a hat, a boat, a box or a sock), a color, and what it is made of. Each material has a sign a child
 // can see, the one the lesson teaches, so a thing's color and shape never tell it: wood has wavy lines, metal has bright stripes of shine, a red
 // stick shows through glass (standing in a cup, lying nearly level behind anything else, with an edge of its own; a red line from corner to
-// corner read as the sign for no on "Which one will a magnet pull?", pass QR's screen read), paper has folds, and cloth has stitches. QRS3_INKS holds each color's fill, its edge on light ground and its edge
+// corner read as the sign for no on "Which one will a magnet pull?", pass QR's screen read), paper has folds (a paper plate has its small ones
+// all around the rim and none across it, since three folds inside a circle read as a peace sign, pass RA's screen read), and cloth has stitches. QRS3_INKS holds each color's fill, its edge on light ground and its edge
 // on a dark tile.
 const QRS3_INKS = { red: ['#DB6A55', '#8E3A27', '#F6B3A5'], blue: ['#6AA0DA', '#2A5488', '#B4D2F2'], yellow: ['#F4C95D', '#7A5E12', '#F9E2A0'], brown: ['#DDAE72', '#6E4420', '#F0CFA0'], gray: ['#C3CBD0', '#4F5A60', '#E3E9EC'], clear: ['#D6EEF8', '#3F6C82', '#BFE3F2'] };
 const QRS3_SHAPES = {
@@ -2422,7 +2423,8 @@ function QRS3Thing({ look, dk, uid }) {
       {stuff === 'wood' && <g {...line} strokeWidth="2.6">{[18, 32, 62, 76, 90].map((y) => <path key={y} d={`M0 ${y} Q25 ${y - 7} 50 ${y} T100 ${y}`} />)}<path d="M0 47 Q30 39 38 45 M62 49 Q80 52 100 46" /><ellipse cx="50" cy="47" rx="8" ry="4.5" /></g>}
       {stuff === 'metal' && <g><path d="M-4 66 L66 -4 H84 L-4 84 Z" fill="#FFFFFF" opacity="0.85" /><path d="M30 104 L104 30 V38 L38 104 Z" fill="#FFFFFF" opacity="0.7" /><path d="M62 104 L104 62 V76 L76 104 Z" fill={ink} opacity="0.35" /></g>}
       {stuff === 'glass' && <path d="M26 58 L58 26 M30 72 L46 56" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />}
-      {stuff === 'paper' && <g><path d="M50 0 L100 0 V100 H50 Z" fill={ink} opacity="0.2" /><path d="M50 50 L0 100 H100 Z" fill="#FFFFFF" opacity="0.35" /><path d="M50 0 V100 M50 50 L0 100 M50 50 L100 100" {...line} strokeWidth="2.4" /></g>}
+      {stuff === 'paper' && shape === 'plate' && <path d={Array.from({ length: 24 }, (_, i) => { const a = ((i + 0.5) * Math.PI) / 12; const at = (r) => `${(50 + Math.cos(a) * r).toFixed(1)} ${(50 + Math.sin(a) * r).toFixed(1)}`; return `M${at(30)} L${at(40)}`; }).join(' ')} {...line} strokeWidth="2.4" />}
+      {stuff === 'paper' && shape !== 'plate' && <g><path d="M50 0 L100 0 V100 H50 Z" fill={ink} opacity="0.2" /><path d="M50 50 L0 100 H100 Z" fill="#FFFFFF" opacity="0.35" /><path d="M50 0 V100 M50 50 L0 100 M50 50 L100 100" {...line} strokeWidth="2.4" /></g>}
     </g>
     {stuff === 'cloth' && <g transform="translate(50 50) scale(0.8) translate(-50 -50)"><path d={d} {...line} strokeWidth="4" strokeDasharray="7 7" strokeLinecap="butt" /></g>}
     {shape === 'plate' && <circle cx="50" cy="50" r="25" {...line} strokeWidth="2.6" />}
@@ -9745,8 +9747,10 @@ const QXCUI_DRAW = {
 };
 Object.assign(QTCDUI_DRAW, { qxcScene: (o, sw) => QXCUI_DRAW[o.g][o.of](sw) });
 // A map of a place long ago (pass RA, engineer RL2): Plymouth from above, the hill to the left, the shore to the right, one street between them and the brook beside it. The same
-// land is drawn for today, with many streets, buildings, cars and a parking lot. A red ring with a white edge goes around one part at a time, never over its label.
+// land is drawn for today, with many streets, buildings, cars and a parking lot. A red ring with a white edge goes around one part at a time, and that map
+// wears only the ringed part's name, large, never under the ring: three such maps stand side by side on a small phone, where five names were five dots tall (the screen read).
 const RL2UI_AT = { hill: [17, 50, 14, 13], brook: [34, 81, 15, 8], bay: [89, 56, 9.5, 15], field: [43, 29, 19.5, 10], street: [51, 56, 24, 13] };
+const RL2UI_NAME = { hill: ['Hill', 17, 34], brook: ['Brook', 71, 96.5], bay: ['Bay', 82, 86], field: ['Field', 80, 34, 13.5], street: ['Street', 52, 93] };
 const RL2UI_WORD = (t, x, y, size = 6.2) => <text key={t} x={x} y={y} textAnchor="middle" fontSize={size} fontWeight="700" fontFamily="system-ui, sans-serif" fill={OH1_INK} stroke="#FFFFFF" strokeWidth="2" strokeLinejoin="round" style={{ paintOrder: 'stroke' }}>{t}</text>;
 const rl2uiHouse = (x, y, f, sw) => <g key={`${x},${y}`} transform={`translate(${x} ${y})`}><path d="M-3.6 0 L-3.6 -4.6 L0 -8 L3.6 -4.6 L3.6 0 Z" fill={f} {...op4uiSt(sw * 0.8)} /></g>;
 const RL2UI_MAP = (of, sw) => { const now = of === 'today'; const st = op4uiSt(sw * 0.8); const at = RL2UI_AT[of];
@@ -9760,7 +9764,7 @@ const RL2UI_MAP = (of, sw) => { const now = of === 'today'; const st = op4uiSt(s
         <rect x="28" y="22" width="30" height="14" fill="#C79B6B" {...st} />{[32, 37, 42, 47, 52].map((x) => <path key={x} d={`M${x + 1} 34 L${x + 1} 25 M${x + 1} 31 L${x - 1.6} 27 M${x + 1} 31 L${x + 3.6} 27`} fill="none" stroke="#2F6E39" strokeWidth="1.5" strokeLinecap="round" />)}
         <path d="M85 56 L95 56 L92.6 60 L87.4 60 Z" fill={QTCDUI.brown} {...op4uiSt(sw * 0.7)} /><path d="M90 56 L90 47 L95 54 L90 54" fill="#FFFFFF" {...op4uiSt(sw * 0.7)} /></g>}
     <rect x="4" y="3" width="92" height="13" rx="2" fill="#FFFDF4" {...st} />{RL2UI_WORD(now ? 'Plymouth today' : 'Plymouth long ago', 50, 12.6, 9)}
-    {RL2UI_WORD('Hill', 17, 71)}{RL2UI_WORD('Brook', 61, 95)}{RL2UI_WORD('Bay', 90, 82)}{now ? null : [RL2UI_WORD('Field', 71.5, 31), RL2UI_WORD('Street', 58, 76.5)]}
+    {RL2UI_NAME[of] ? RL2UI_WORD(...[...RL2UI_NAME[of], 15].slice(0, 4)) : <>{RL2UI_WORD('Hill', 17, 71, 7.6)}{RL2UI_WORD('Brook', 61, 96, 7.6)}{RL2UI_WORD('Bay', 89.5, 82, 7.6)}{now ? null : [RL2UI_WORD('Field', 69.5, 31, 7.6), RL2UI_WORD('Street', 57, 76.5, 7.6)]}</>}
     {at ? <><ellipse cx={at[0]} cy={at[1]} rx={at[2]} ry={at[3]} fill="none" stroke="#FFFFFF" strokeWidth={sw * 2 + 2.4} /><ellipse cx={at[0]} cy={at[1]} rx={at[2]} ry={at[3]} fill="none" stroke="#C5221C" strokeWidth={sw * 1.6} /></> : null}
     {of === 'title' ? <><rect x="3" y="2.4" width="94" height="14.6" rx="6" fill="none" stroke="#FFFFFF" strokeWidth={sw * 2 + 2.4} /><rect x="3" y="2.4" width="94" height="14.6" rx="6" fill="none" stroke="#C5221C" strokeWidth={sw * 1.6} /></> : null}</>; };
 Object.assign(QTCDUI_DRAW, { rl2Map: (o, sw) => RL2UI_MAP(o.of, sw) });
@@ -18937,7 +18941,7 @@ function JigsawGame({ game, round, demo = false }) {
   const demoFrom = demo && !done ? order.findIndex((v, i) => v !== i) : -1;   // a demonstration moves a misplaced piece home (pass MP)
   const start = (slot, e) => { if (done) return; grabPointer(boxRef.current, e); const [x, y] = boxPoint(boxRef.current, e); setDrag({ from: slot, x, y, x0: x, y0: y, moved: false }); };
   const move = (e) => { if (!drag) return; const [x, y] = boxPoint(boxRef.current, e); setDrag({ ...drag, x, y, moved: drag.moved || Math.hypot(x - drag.x0, y - drag.y0) > 3 }); };
-  const drop = () => { if (!drag) return; if (drag.moved) { swap(drag.from, slotAt(drag.x, drag.y)); setPick(-1); } else if (pick < 0) setPick(drag.from); else { swap(pick, drag.from); setPick(-1); } setDrag(null); };
+  const drop = () => { if (!drag) return; if (drag.moved && !onlyTapped(drag.x0, drag.y0, drag.x, drag.y)) { swap(drag.from, slotAt(drag.x, drag.y)); setPick(-1); } else if (pick < 0) setPick(drag.from); else { swap(pick, drag.from); setPick(-1); } setDrag(null); };
   return (
     <div ref={boxRef} className="edu-game-box" style={{ ...GAME_BOX }} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>
       <div style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 3, padding: 3, height: '100%', boxSizing: 'border-box' }}>
@@ -22190,6 +22194,15 @@ const GB_SCENE = { display: 'block', width: 'min(100%, max(236px, calc(100vh - 2
 // whole board stands in the window (at the other games' width, 270 pixels, the table's foot went under the window's edge).
 const GB_BOX = { aspectRatio: 'auto', width: 'min(520px, 100%, max(400px, calc(100vh - 120px)))' };
 // Where a finger is on a board's picture, in the picture's own 100 wide units.
+// A young finger slides a little as it taps (pass RA, the game read). So on the young boards that take a drag or a tap, a piece let go close
+// to where it was pressed, less than nine of the board's hundred across, was tapped. The puzzle, One Cup Each, First This, Then That, Fill
+// the Ten, Keep Him Cool and Sort It Again all ask this one rule, so a tap is never lost on one of them and kept on another.
+const TAP_SLIP = 9;
+function onlyTapped(x0, y0, x, y) { return Math.hypot(x - x0, y - y0) < TAP_SLIP; }
+// A fast double tap on one thing is one tap (pass RA, the game read). last is a ref of the board's, holding what was tapped and when. True for
+// the second tap, which the board then leaves alone, so it never takes a thing back, counts a second miss or skips a step.
+const DOUBLE_TAP_MS = 700;
+function tappedTwice(last, what) { const now = Date.now(); const twice = !!last.current && last.current.what === what && now - last.current.at < DOUBLE_TAP_MS; if (!twice) last.current = { what, at: now }; return twice; }
 const scenePoint = (el, e) => { const r = el.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.width) * 100]; };
 const pressKeys = (fn) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } };
 // One Cup Each: drag a cup from the basket to a friend, or tap a friend to hand one over. Each cup is counted as it lands. A second
@@ -22232,11 +22245,11 @@ function SetGame({ round, onScore = null, demo = false }) {
   const carry = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ x, y }); };
   const letGo = () => {
     if (!drag) return; const { x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null);
-    if (Math.hypot(x - x0, y - y0) < 3) { setReady(true); return; }
+    if (onlyTapped(x0, y0, x, y)) { setReady(true); return; }
     const near = seats.at.slice(0, sitting).map(([sx, sy], i) => [i, Math.abs(x - sx), Math.abs(y - sy - 2)]).filter(([, dx, dy]) => dx < seats.s * 0.62 && dy < seats.s * 0.72).sort((a, b) => a[1] + a[2] - b[1] - b[2])[0];
     setReady(false); if (near) move(near[0]);
   };
-  const giveTo = (i) => { setReady(false); move(i); };
+  const lastTap = useRef(null); const giveTo = (i) => { if (tappedTwice(lastTap, `${k}${i}`)) return; setReady(false); move(i); };
   const again = () => speak(setSay('again', q, sitting)); useAskAgain(again, `${k}|${given.length}|${words}|${drag ? 1 : 0}`, demo || poured || done);
   const inBasket = Math.max(0, q.cups - given.length - (drag || back ? 1 : 0)); const cupK = seats.s / 62;
   const nextSeat = Array.from({ length: sitting }, (_, i) => i).find((i) => !given.includes(i));
@@ -22313,7 +22326,7 @@ function StepsGame({ round, onScore = null, demo = false }) {
   const [drag, setDrag] = useState(null);   // the thing under the finger, and where it is
   const [clean, setClean] = useState(true); const [firstTime, setFirstTime] = useState(0);
   const scene = useRef(null); const downAt = useRef(null); const timer = useRef(null); const calm = prefersReducedMotion(); const voice = canSpeak();
-  const q = rounds[Math.min(k, rounds.length - 1)]; const spots = partySpots(q.shelf.length);
+  const lastTap = useRef(null); const q = rounds[Math.min(k, rounds.length - 1)]; const spots = partySpots(q.shelf.length);
   useEffect(() => { setK(0); setDone(false); setFirstTime(0); }, [round]);
   useEffect(() => { clearTimeout(timer.current); setBrought([]); setSign(null); setDrag(null); setClean(true); speak(stepsSay('ask', q)); return () => clearTimeout(timer.current); }, [q]);
   useEffect(() => { if (done && onScore && firstTime > 0) onScore(firstTime, 'high'); }, [done]);
@@ -22331,7 +22344,7 @@ function StepsGame({ round, onScore = null, demo = false }) {
   const carry = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y }); };
   const letGo = () => {
     if (!drag) return; const { thing, x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null); const on = brought.includes(thing);
-    const tapped = Math.hypot(x - x0, y - y0) < 3;
+    const tapped = onlyTapped(x0, y0, x, y); if (tapped && tappedTwice(lastTap, thing)) return;
     if (on) { if (tapped || y < 56) takeBack(thing); } else if (tapped || y > 56) bring(thing);
   };
   const size = q.shelf.length > 4 ? 21 : q.shelf.length > 3 ? 23 : 28; const taken = rounds.slice(0, k).flatMap((r) => r.want);
@@ -22899,6 +22912,9 @@ const tenStand = (i) => [1.9 + (i % 2) * 7.8, 32.2 - Math.floor(i / 2) * 7.7];
 // four real skins, light to dark, and a shirt of their own. Each row is the head, the skin and the shirt.
 const TEN_KIDS = [[0, 0, '#F08C4A'], [1, 1, '#4F96D6'], [2, 2, '#5BB36A'], [3, 3, '#A472C2'], [0, 2, '#F2C230'], [1, 3, '#E57FA0'], [3, 2, '#4FB3A5'], [2, 1, '#F08C4A'], [3, 0, '#5BB36A'], [1, 2, '#A472C2']]
   .map(([head, skin, shirt]) => ({ ...KID_LOOKS[head], skin: KID_LOOKS[skin].skin, shade: KID_LOOKS[skin].shade, line: KID_LOOKS[skin].line, mouth: KID_LOOKS[skin].mouth, shirt, shirtShade: shirt }));
+// Which friend stands at place f of group i. The first ones are the friends not yet on the bus, in another order for each group, so nobody
+// sits on one bus twice; a group too big for the seats has somebody over, and those look like friends who sit there already.
+const tenFriend = (bus, i, f) => { const seats = TEN_SEATS - bus.on; return bus.looks[f < seats ? bus.on + ((f + i * 3) % seats) : (f - seats + i * 3) % bus.on]; };
 // One friend's face, s wide, its top left corner at x, y.
 function TenFace({ look, x, y, s }) { return <g transform={`translate(${x} ${y}) scale(${s / 100})`}><KidFace k={TEN_KIDS[look]} feel="happy" /></g>; }
 // Fill the Ten (kindergarten, Counting). In plain terms: a bus comes with some of its ten seats taken. The child taps the group that just
@@ -22930,7 +22946,7 @@ function TenGame({ round, onScore = null, demo = false }) {
   // A group is tapped, or carried up to the bus: let go anywhere over the bus, it gets on; let go lower down, it goes back to the stop.
   const down = (e) => { const g = e.target.closest && e.target.closest('[data-ten-group]'); if (!g || held.current || done || away) return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); setDrag({ i: Number(g.getAttribute('data-ten-group')), x0: x, y0: y, x, y, moved: false }); };
   const slide = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y, moved: drag.moved || Math.hypot(x - drag.x0, y - drag.y0) > 3 }); };
-  const letGo = (e) => { if (!drag) return; const d = drag; setDrag(null); if (e.type !== 'pointercancel' && (!d.moved || d.y < TEN_CARD.y - 1)) pick(d.i); };
+  const letGo = (e) => { if (!drag) return; const d = drag; setDrag(null); if (e.type !== 'pointercancel' && (!d.moved || d.y < TEN_CARD.y - 1 || onlyTapped(d.x0, d.y0, d.x, d.y))) pick(d.i); };
   const again = () => ask(askLine); useAskAgain(again, `${k}|${picked ? picked.what : ''}|${drag ? 1 : 0}`, demo || holding || done || away);
   const right = !!picked && picked.sign === 'right'; const over = !!picked && (picked.sign === 'many' || picked.sign === 'extra'); const short = !!picked && (picked.sign === 'few' || picked.sign === 'early');
   const seated = picked ? Math.min(TEN_SEATS, bus.on + picked.got) : bus.on; const next = demo && !picked && !done && !away ? bus.groups.findIndex((n) => bus.on + n === TEN_SEATS) : -1;
@@ -22951,7 +22967,7 @@ function TenGame({ round, onScore = null, demo = false }) {
             {Array.from({ length: TEN_SEATS }, (_, i) => { const [x, y] = tenWindow(i); const full = i < seated; const fresh = full && i >= bus.on; return (
               <g key={i} data-ten-seat={full ? 'full' : 'empty'} transform={`translate(${x} ${y})`}>
                 <rect width="14" height="15.6" rx="2" fill="#F4FBFE" stroke={B.ink} strokeWidth="0.8" />
-                {full ? <g clipPath={`url(#${uid}-seat)`}><g key={fresh ? `${picked.what}` : 'on'} className={fresh && !calm ? 'edu-rise' : undefined}><TenFace look={bus.looks[(fresh && picked.what !== 'bell' ? i + picked.what * 3 : i) % 10]} x={-0.6} y={1.6} s={15.2} /></g></g>
+                {full ? <g clipPath={`url(#${uid}-seat)`}><g key={fresh ? `${picked.what}` : 'on'} className={fresh && !calm ? 'edu-rise' : undefined}><TenFace look={fresh ? tenFriend(bus, picked.what, i - bus.on) : bus.looks[i]} x={-0.6} y={1.6} s={15.2} /></g></g>
                   : <g><path d="M4 13.8 V7 Q4 4.8 7 4.8 Q10 4.8 10 7 V13.8" fill="#C9D6DE" stroke="#4A6472" strokeWidth="0.8" /><rect x="2.8" y="10.6" width="8.4" height="3.4" rx="1.2" fill="#A9BCC7" stroke="#4A6472" strokeWidth="0.8" /></g>}
                 {short && !full && ['#FFFFFF', B.clay].map((c, n) => <rect key={c} width="14" height="15.6" rx="2" fill="none" stroke={c} strokeWidth={n ? 1.3 : 2.4} strokeDasharray={n ? '3 2' : undefined} />)}
               </g>); })}
@@ -22963,7 +22979,7 @@ function TenGame({ round, onScore = null, demo = false }) {
         {bus.groups.map((n, i) => { const x = TEN_CARD.x + i * TEN_CARD.step; const wrong = over && picked.what === i; const lifted = drag && drag.moved && drag.i === i; const gone = done || away || (picked && picked.what === i && !wrong); return (
           <g key={`${k}-${i}`} role="button" tabIndex={done ? -1 : 0} data-ten-group={i} data-demo-tap={next === i ? '' : undefined} aria-label={`${n} ${n === 1 ? 'friend' : 'friends'}`} onClick={(e) => { if (e.detail === 0) pick(i); }} onKeyDown={pressKeys(() => pick(i))} style={{ cursor: done ? 'default' : 'grab', visibility: done ? 'hidden' : 'visible' }}>
             <rect x={x} y={TEN_CARD.y} width={TEN_CARD.w} height={TEN_CARD.h} rx="3" fill="#FFFDF6" stroke={wrong ? B.clay : '#7A5526'} strokeWidth={wrong ? 1.4 : 0.8} strokeDasharray={wrong ? '3 2' : undefined} />
-            {!gone && !lifted && Array.from({ length: stay(i) }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(bus.on + f + i * 3) % 10]} x={x + a} y={TEN_CARD.y + b} s={7.8} />; })}
+            {!gone && !lifted && Array.from({ length: stay(i) }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={tenFriend(bus, i, wrong ? picked.got + f : f)} x={x + a} y={TEN_CARD.y + b} s={7.8} />; })}
             <text x={x + TEN_CARD.w / 2} y={TEN_CARD.y + 44.2} fontSize="7.4" fontWeight="800" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.ink}>{n}</text>
           </g>); })}
         {/* The bell on its post, rung when the bus is full as it comes. */}
@@ -22974,7 +22990,7 @@ function TenGame({ round, onScore = null, demo = false }) {
         </g>
         {/* At the end every bus that left full is parked below, each in its own color with its ten friends. */}
         {done && <g className={calm ? undefined : 'edu-rise'} role="img" aria-label="Six full buses">{buses.map((_, i) => <g key={i} data-ten-parked="" transform={`translate(${3 + (i % 3) * 32} ${60 + Math.floor(i / 3) * 22})`}><path d="M1 0 H26 Q30 0.6 30 6 V14 H1 Q0 14 0 13 V1 Q0 0 1 0 Z" fill={TEN_BUS_COLORS[i]} stroke={B.ink} strokeWidth="0.8" />{Array.from({ length: TEN_SEATS }, (_s, f) => <circle key={f} cx={3.2 + (f % 5) * 4.6} cy={4 + Math.floor(f / 5) * 5} r="1.9" fill={TEN_KIDS[(f + i) % 10].skin} stroke={B.ink} strokeWidth="0.5" />)}<circle cx="6" cy="14.4" r="2.2" fill="#3A3F44" /><circle cx="24" cy="14.4" r="2.2" fill="#3A3F44" /></g>)}</g>}
-        {drag && drag.moved && <g pointerEvents="none">{Array.from({ length: bus.groups[drag.i] }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={bus.looks[(bus.on + f + drag.i * 3) % 10]} x={drag.x + a - 9} y={drag.y + b - 32} s={7.8} />; })}</g>}
+        {drag && drag.moved && <g pointerEvents="none">{Array.from({ length: bus.groups[drag.i] }, (_, f) => { const [a, b] = tenStand(f); return <TenFace key={f} look={tenFriend(bus, drag.i, f)} x={drag.x + a - 9} y={drag.y + b - 32} s={7.8} />; })}</g>}
       </svg>
       {gameDots(buses.length, k, done, 'Bus')}
       <Done show={done} />
@@ -23065,7 +23081,7 @@ function ShadeGame({ round, onScore = null, demo = false }) {
   // Where a thing was let go: the spot on that side or overhead, on the snowman himself (told where to try, no miss), or home to the tray.
   const letGo = () => {
     if (!drag) return; const { thing, x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null);
-    if (Math.hypot(x - x0, y - y0) < 3) { tapThing(thing); return; } if (y > 84) return;
+    if (onlyTapped(x0, y0, x, y)) { tapThing(thing); return; } if (y > 84) return;
     const place = x < 32 ? 'l' : x > 68 ? 'r' : y < 38 ? 'o' : null; if (place) put(thing, place); else say(shadeSay('on', q));
   };
   const again = () => speak(shadeSay('again', q)); useAskAgain(again, `${k}|${words}|${held}|${spot}|${drag ? 1 : 0}`, demo || won || done);
@@ -23178,7 +23194,7 @@ function RampGame({ round, onScore = null, demo = false }) {
   const rows = [['low', 162], ['tall', 191], ['rug', 220]].map(([id, y]) => ({ id, y, marks: hills.flatMap((h, i) => (h.hill === id && i <= k ? (i < k || done ? h.marks : h.marks.slice(0, seen)) : [])), on: !done && hill === id }));
   return (
     <div className="edu-game-box" data-ramp-hill={done ? 'done' : k} data-ramp-phase={phase} data-ramp-marks={seen === 3 ? marks.join(' ') : ''} data-ramp-at={flag === null ? '' : flag} data-right-hold={note && note.near ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: '8px 10px' }}>
-      <SpokenRow margin="0 0 4px" minHeight={44} texts={[...[0, 1, 2, 3].map((i) => rampLine('ask', name, i)), rampLine('sooner', name, 3), rampLine('farther', name, 2), rampLine('near', name, 3), rampLine('end', name)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={(mayMove || (demo && !done)) && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!mayMove) return; setNote(null); ask(rampLine('ask', name, k)); }} />}>
+      <SpokenRow margin="0 0 4px" minHeight={44} texts={[...[0, 1, 2, 3].map((i) => rampLine('ask', name, i)), rampLine('sooner', name, 3), rampLine('farther', name, 2), rampLine('near', name, 3), rampLine('end', name)]} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={(mayMove || (demo && !done)) && canSpeak() && <HearAgain data-demo-replay="" onClick={() => { if (!mayMove) return; setNote(null); ask(question); }} />}>
         <p data-ramp-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: note && note.near ? B.green : B.ink }}>{words}</p>
       </SpokenRow>
       <svg ref={svgRef} viewBox="0 26 260 222" role="group" aria-label="A ramp and a floor" onPointerDown={down} onPointerMove={slide} onPointerUp={drop} onPointerCancel={drop} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.17)))', margin: '0 auto' }}>
@@ -23227,7 +23243,7 @@ function SortAgainGame({ round, onScore = null, demo = false }) {
   const [n, setN] = useState(0);   // which of the four sorts: the first set's two, then the second's
   const [placed, setPlaced] = useState([]); const [held, setHeld] = useState(null); const [drag, setDrag] = useState(null); const [wrong, setWrong] = useState(null);
   const [mixing, setMixing] = useState(false); const [done, setDone] = useState(false); const [words, setWords] = useState(''); const [clean, setClean] = useState(true); const [firstTime, setFirstTime] = useState(0);
-  const scene = useRef(null); const downAt = useRef(null); const timer = useRef(null); const calm = prefersReducedMotion();
+  const scene = useRef(null); const downAt = useRef(null); const timer = useRef(null); const mixFrom = useRef(0); const calm = prefersReducedMotion();
   const set = sets[Math.min(Math.floor(n / 2), sets.length - 1)]; const second = n % 2 === 1; const sort = set.sorts[second ? 1 : 0]; const full = placed.length === set.things.length;
   const say = (text) => { setWords(text); speak(text); }; const binOf = (i) => sort.bins.indexOf(againIs(set.things[i], sort.by));
   useEffect(() => { setN(0); setDone(false); setFirstTime(0); }, [round]);
@@ -23237,20 +23253,21 @@ function SortAgainGame({ round, onScore = null, demo = false }) {
   // All six are in. After a set's first sort the mixing waits for the child, and nothing is timed; after its second the praise is said to its end.
   useEffect(() => {
     if (!full || done) return undefined; setFirstTime((c) => c + (clean ? 1 : 0));
-    if (!second) { setMixing(true); say(`${againSay('sorted', sort)} ${againSay('mix')}`); return undefined; }
+    if (!second) { mixFrom.current = Date.now() + DOUBLE_TAP_MS; setMixing(true); say(`${againSay('sorted', sort)} ${againSay('mix')}`); return undefined; }
     setWords(againSay('sorted', sort)); return afterSaid(againSay('sorted', sort), () => { if (n + 1 >= sets.length * 2) { setDone(true); speak(againSay('end')); } else setN(n + 1); });
   }, [full]);
-  const mix = () => { if (!mixing) return; if (typeof playTap === 'function') playTap(); setMixing(false); setN(n + 1); };
+  // A fast second tap on the box that took the last thing lands here, so for a moment a tap does not mix yet.
+  const mix = () => { if (!mixing || Date.now() < mixFrom.current) return; if (typeof playTap === 'function') playTap(); setMixing(false); setN(n + 1); };
   const put = (i, bin) => {
     if (full || done || placed.includes(i)) return; if (typeof playTap === 'function') playTap(); setHeld(null); const look = set.things[i];
     if (binOf(i) === bin) { setWrong(null); setPlaced([...placed, i]); if (placed.length + 1 < set.things.length) { setWords(''); speak(againSay('lands', sort, { look })); } return; }
     setClean(false); setWrong(i); say(againSay('wrong', sort, { look })); clearTimeout(timer.current); timer.current = setTimeout(() => setWrong(null), 2400);
   };
-  const tapThing = (i) => { if (full || done || placed.includes(i)) return; if (typeof playTap === 'function') playTap(); setWrong(null); setHeld(held === i ? null : i); };
+  const tapThing = (i) => { if (full || done || placed.includes(i)) return; if (typeof playTap === 'function') playTap(); setWrong(null); setHeld(i); };   // a second tap keeps it, since a fast double tap would only put it down again
   const tapBox = (bin) => { if (mixing) { mix(); return; } if (held !== null) put(held, bin); };
   const lift = (i, e) => { if (full || done || placed.includes(i)) return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); downAt.current = [x, y]; setDrag({ i, x, y }); };
   const carry = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y }); };
-  const letGo = () => { if (!drag) return; const { i, x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null); if (Math.hypot(x - x0, y - y0) < 3) { tapThing(i); return; } if (y > 50) put(i, x < 50 ? 0 : 1); };
+  const letGo = () => { if (!drag) return; const { i, x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null); if (onlyTapped(x0, y0, x, y)) { tapThing(i); return; } if (y > 50) put(i, x < 50 ? 0 : 1); };
   const again = () => speak(mixing ? againSay('mix') : againSay('start', sort, { second })); useAskAgain(again, `${n}|${placed.length}|${words}|${held}|${drag ? 1 : 0}`, demo || (full && !mixing) || done);
   // Where a thing is: under the finger, in its box in the order it came, or on the mat, in a new place after each mixing.
   const place = (i) => { if (drag && drag.i === i) return [drag.x, drag.y, 23]; if (placed.includes(i)) { const b = binOf(i); return [AGAIN_BOX[b][0] + 9.7 + placed.filter((j) => binOf(j) === b).indexOf(i) * 12.8, 82.2, 12.2]; } const [x, y] = AGAIN_AT[second ? set.mixed.indexOf(i) : i]; return [x, y, 21]; };
@@ -23328,7 +23345,7 @@ const paradeFlags = (w) => <g><path d={`M0 6 Q${w / 2} 16 ${w} 6`} fill="none" s
 function ParadeGame({ round, onScore = null, demo = false }) {
   const towns = useMemo(() => paradeTowns(round), [round]); const [k, setK] = useState(0); const [joined, setJoined] = useState([]); const [misses, setMisses] = useState(0);
   const [wrong, setWrong] = useState(null); const [note, setNote] = useState(null); const [drag, setDrag] = useState(null); const [gone, setGone] = useState(null); const [done, setDone] = useState(false);   // gone: how far along its way the parade is, null before it starts
-  const { held, holding, hold, ask, free } = useSpokenHold(); const svgRef = useRef(null); const first = useRef(0); const frame = useRef(0);
+  const { held, holding, hold, ask, free } = useSpokenHold(); const svgRef = useRef(null); const first = useRef(0); const frame = useRef(0); const lastTap = useRef(null);
   const town = towns[Math.min(k, towns.length - 1)]; const lotOf = (m) => [[20, 20], [80, 20], [20, 80], [80, 80]][town.lots.indexOf(m)]; const star = lotOf('y');
   useEffect(() => { free(); cancelAnimationFrame(frame.current); first.current = 0; setK(0); setJoined([]); setMisses(0); setWrong(null); setNote(null); setDrag(null); setGone(null); setDone(false); ask(paradeLine('ask', towns[0], 0)); return () => cancelAnimationFrame(frame.current); }, [towns]);
   useEffect(() => { if (done && onScore && first.current > 0) onScore(first.current, 'high'); }, [done]);
@@ -23338,6 +23355,7 @@ function ParadeGame({ round, onScore = null, demo = false }) {
   const next = () => { if (k === towns.length - 1) { setDone(true); speak(paradeLine('end', town)); return; } setK(k + 1); setMisses(0); setNote(null); setGone(null); setWrong(null); ask(paradeLine('ask', towns[k + 1], k + 1)); };
   const go = (m) => {
     if (held.current || done || gone !== null) return;
+    if (tappedTwice(lastTap, `${k}${m}`)) return;   // one miss, not two, so she still gets to look at the key herself
     if (m !== town.shape) { const line = paradeLine(misses > 0 ? 'hint' : 'wrong', town, k, m); setMisses(misses + 1); setWrong(m); setNote({ text: line }); speak(line); return; }
     if (misses === 0) first.current += 1; const line = paradeLine('right', town); const walk = prefersReducedMotion() ? 1 : 2300; const start = performance.now(); setWrong(null); setNote({ text: line, right: true }); setGone(0);
     const tick = (now) => { const u = Math.min(1, Math.max(0, (now - start) / walk)); setGone(u * long); if (u < 1) frame.current = requestAnimationFrame(tick); }; frame.current = requestAnimationFrame(tick);
@@ -28259,7 +28277,7 @@ function EduSphereScreens() {
               {open && (
                 <div className={C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash'} data-fold-body="play" style={{ padding: 14 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 }}>
-                    {games.map((g, i) => {
+                    {openFirst(games, isOpen).map((g, i) => {
                       const locked = !isOpen(g); const resting = !locked && restLeft(g) > 0;
                       const restFraction = resting ? restLeft(g) / (restMinutesFor(top) * 60000) : 0;
                       return (

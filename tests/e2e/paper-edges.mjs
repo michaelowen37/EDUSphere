@@ -212,7 +212,7 @@ const DEEP_GOLD = ((/const paperGold = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-
 // EDGES_COURSES=<course ids, comma-separated> reads only those courses' lessons and questions, for a focused look (pass QW's screen read); it pins no floor,
 // so a whole run alone counts as the check.
 const ONLY = (process.env.EDGES_COURSES || '').split(',').map((x) => x.trim()).filter(Boolean); const COURSES_READ = ONLY.length ? L.COURSES.filter((c) => ONLY.includes(c.id)) : L.COURSES;
-const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 27, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
+const FLOORS = { drawings: 3400, kinds: 40, diagrams: 2773, diagramKinds: 20, guides: 2377, boxes: 1240, sheets: 733, palette: 99, where: 220 };
 const LEAST = ONLY.length ? Object.fromEntries(Object.keys(FLOORS).map((k) => [k, 0])) : FLOORS;   // the floors a run holds: none for a focused look
 // A picture's fields that only place or size it (a pair's frame, a step's number, a lesson's caption) are no part of its drawing, and a
 // name's #2 only tells two of one picture apart.

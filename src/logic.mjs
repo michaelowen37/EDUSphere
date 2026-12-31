@@ -33575,7 +33575,7 @@ function HISTORY1_LIBERTY_MODULES() { return [
         { say: 'Uh-oh! Soldiers stopped them on the dark road. William Dawes got away, but he lost his horse. The soldiers asked Paul Revere lots of questions, and later they let him go.', show: { kind: 'civic', show: 'ride.stop' } },
         { say: 'Samuel Prescott knew the land. His horse jumped right over a stone wall! He got all the way to Concord, and he told the people there.', show: { kind: 'civic', show: 'ride.wall' } },
         { say: 'So who got all the way to Concord? Samuel Prescott! And other riders took the news to more and more towns.', show: { kind: 'civic', show: 'ride.pass' } },
-        { say: 'Listen. Seraphina and Bartholomew take the same note to the office. Seraphina goes by the stairs, and Bartholomew goes by the yard. The stairs are closed! Who can keep going the same way? Bartholomew!', show: { kind: 'civic', show: 'ride.kids' } },
+        { say: 'Listen. Seraphina and Bartholomew take the same note to the office. Seraphina goes by the stairs, and Bartholomew goes by the yard. The stairs are closed! Who can keep going the same way? Bartholomew can!', show: { kind: 'civic', show: 'ride.kids' } },
         { say: 'A good alert tells what is coming, and it tells it now. Stop! The floor is wet! That is a good alert here. Look out for the bus? There is no bus! I will tell you tomorrow? Too late!', show: { kind: 'civic', show: 'ride.wet' } },
         { say: 'Put it in order. First, the two lanterns. Next, the boat on the river. Then, the three riders. Last, the jump over the wall.', show: { kind: 'civic', show: 'line.rlights.rrow.rthree.rwall' } },
         { say: 'Your turn, with a grown-up. Knock on the table three times, and tell the story. Which of the three riders are you? What do you say at the door?', show: { kind: 'civic', show: 'ride.three' } },
@@ -60072,7 +60072,7 @@ function om1When3(rng) { const day = OM1_DAY3; let x = rng() * OM1_WHEN3_CELLS.r
   const explain = want === 'now' ? `Now. Gustavo ${om1Does(now)} now.` : want === 'next' ? `Next. ${om1Cap(T)} comes right after ${om1Name(now)}.` : `Later. ${om1Cap(T)} comes some time from now.`;
   const why = { Now: `would mean ${T} is happening now, but now Gustavo ${om1Does(now)}.`, Next: `would mean right after ${om1Name(now)}, and that is ${om1Name(nx)}.`, Later: want === 'now' ? `would mean some time from now, but now Gustavo ${om1Does(now)}.` : `would mean some time from now, but ${T} comes right after ${om1Name(now)}.` };
   return { type: 'choice', story: om1Told(3, now), prompt: `Is ${T} now, next or later?`, choices: ['Now', 'Next', 'Later'], answer, aboutWords: om1KindKey('when', now),
-    explain, visual: { kind: 'day', show: [now] }, explainVisual: null,
+    explain, visual: { kind: 'day', show: [now], size: 94 }, explainVisual: null,
     whyNot: Object.fromEntries(['Now', 'Next', 'Later'].filter((w) => w !== answer).map((w) => [w, { name: w, why: why[w] }])), alsoRight: [] }; }
 // Does the park come next? Does bedtime come later? (pre-K 3) Now is told and drawn. Every question the day
 // allows is listed (OM1_YESNO3_ROWS): next from any now but bedtime, Yes of the thing right after it and No of any other; later from any
@@ -82154,7 +82154,7 @@ export const BETTER3_MOMENTS = [
   ['bus', 'Our note to the bus driver forgot to say thank you.', 'add', 'note thanks', 'Our note forgot to say thank you, so we add it.', 'our note forgot thank you'],
   ['drawing~farmfish', 'A fish is up in the sky of our farm drawing, and it does not belong there.', 'out', 'farm', 'A fish does not belong in the sky, so we take it out.', 'a fish does not belong there'],
   ['drawing~seacow', 'A cow is standing in the water of our sea drawing, and it does not belong there.', 'out', 'sea', 'A cow does not belong in the sea, so we take it out.', 'a cow does not belong there'],
-  ['bus', 'Our note to the bus driver says, Thank you for our bus rides, and we like the moon. The moon does not belong there.', 'out', 'note moon', 'The moon is not about our bus, so we take that part out.', 'the moon is not about our bus'],
+  ['bus', 'Our note says, Thank you for our bus rides, and we like the moon. The moon does not belong there.', 'out', 'note moon', 'The moon is not about our bus, so we take that part out.', 'the moon is not about our bus'],
   ['bus', 'Our note says, Our bus is red. But our bus is yellow.', 'change', 'change bus', 'Our bus is yellow, so we change red to yellow.', 'our bus is a different color'],
   ['ball', 'Our note says, Our ball is blue. But our ball is red.', 'change', 'change ball', 'Our ball is red, so we change blue to red.', 'our ball is a different color'],
   ['fish', 'Our note says, Our fish is yellow. But our fish is blue.', 'change', 'change fish', 'Our fish is blue, so we change yellow to blue.', 'our fish is a different color'],

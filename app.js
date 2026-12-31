@@ -19493,7 +19493,7 @@ const GROWN_UP_CARD_BANKS = new Set(['p3-ls-letter', 'p3-ls-sound', 'p3-ls-first
     'p4-hiw-letter', 'p4-hiw-sound', 'p4-hiw-first', 'p4-hiw-yesno',
     'p3-tap-ab', 'p3-ab-in-word', 'p3-ab-look-alike', 'pl-tap-letter', 'pl-is-letter', 'pl-hear-first', 'pl-hear-more', 'pl-hear-ltf',
     'p3-ls-pic', 'p4-name-pic', 'p4-end-pic', 'p4-soe-pic', 'p4-hiw-pic', 'p4-wbs-end', 'p4-wbs-word',
-    'p4-qvy-letter', 'p4-qvy-sound', 'p4-qvy-pic', 'p4-qvy-first', 'p4-qvy-yesno',
+    'p4-qvy-letter', 'p4-qvy-sound', 'p4-qvy-pic', 'p4-qvy-first', 'p4-qvy-yesno', 'ra4-qvy-hear', 'ra4-qvy-starts', 'ra2-look-names',
     'p4-aei-first', 'p4-aei-pic', 'p4-aei-both', 'p4-aei-or', 'p4-aei-yesno', 'p4-ou-first', 'p4-ou-pic', 'p4-ou-name', 'p4-ou-or', 'p4-ou-yesno',
     'p4-sml-tap', 'p4-sml-big', 'p4-sml-find', 'p4-sml-yesno',
     'p4-kpuy-tap', 'p4-kpuy-big', 'p4-kpuy-find', 'p4-kpuy-yesno', 'p4-eirt-tap', 'p4-eirt-big', 'p4-eirt-find', 'p4-eirt-yesno',
@@ -19634,12 +19634,11 @@ function pictureTitle(pic) { if (pic.startsWith('lesson-')) {
     const mod = MODULES.find((x) => x.id === pic.slice(7));
     return mod ? mod.title : 'Picture';
 } return pic === 'my-name' ? 'My name' : pic.startsWith('letter-') ? `Letter ${pic.slice(-1).toUpperCase()}` : pic.replace(/-/g, ' '); }
-const SORT_IT_AGAIN = true;
 const GAMES = [
     { id: 'dots-kite', kind: 'dots', title: 'Kite', shape: 'kite', after: 'three-dots' },
     { id: 'pairs-shapes', kind: 'pairs', title: 'Pairs', pairs: 3, aloud: true, after: 'remember-it' },
-    SORT_IT_AGAIN ? { id: 'sort-size', kind: 'sort', title: 'Sort It Again', by: 'again', young: true, minGrade: 'K', after: 'sort-by-looks' } : { id: 'sort-size', kind: 'sort', title: 'Big and Small', by: 'size' },
-    { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true },
+    { id: 'sort-size', kind: 'sort', title: 'Sort It Again', by: 'again', young: true, minGrade: 'K', after: 'sort-by-looks' },
+    { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true, after: 'shapes' },
     { id: 'maze-small', kind: 'maze', title: 'Maze', cells: 6 },
     { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K', after: 'first-next-then-last' },
     { id: 'pay-econ-k', kind: 'pay', title: 'Pay the Price', pay: 'coins', young: true, minGrade: 'K', after: 'trading-and-markets' },
@@ -19947,10 +19946,6 @@ const INTROS = {
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you sort the same things in two ways.`, act: 'look' },
         { say: 'First, sort by color. Drag a red thing to the red box, and a yellow thing to the yellow box.', act: 'drag', picks: ['red', 'yellow'] },
         { say: 'When they are all sorted, mix them up. Then sort the same things a new way!', act: 'look' },
-    ] : g.by === 'size' ? [
-        { say: `Welcome to ${spokenTitle(g.title)}! This game helps you sort big things from small things.`, act: 'look' },
-        { say: 'Drag each big shape to the box with the big circle, and each small shape to the box with the little circle.', act: 'drag', picks: ['big', 'small'] },
-        { say: 'When every shape is sorted, you win!', act: 'look' },
     ] : [
         { say: `Welcome to ${spokenTitle(g.title)}! This game helps you sort by color.`, act: 'look' },
         { say: 'Drag each red shape to the red box, and each blue shape to the blue box.', act: 'drag', picks: ['red', 'blue'] },
@@ -20709,6 +20704,8 @@ const DEMO_ROUNDS = {
     'swap-reading-1': 500,
     'ten-counting-k': 501,
     'shade-science-k': 502,
+    'ramp-science-1': 500,
+    'parade-civics-k': 501,
 };
 function demoRoundFor(game) {
     if (!game)
@@ -25027,21 +25024,22 @@ function GRADE1_WRITING_MODULES() {
                 ],
                 keyIdea: 'Ask two things. Is it near or far? Is it one, or more than one?',
                 example: { kind: 'jot', show: 'near.one.hat+far.two.hat', caption: 'This hat is near Tilda. Those hats are far away.' },
+                pictures: [{ serial: 'P698', step: 8, alt: 'A girl of about six with long red hair and light freckled skin in a yellow dress, standing on the grass and pointing at one blue ball that lies far away beside a wooden fence' }],
                 script: [
                     { say: 'Here is Tilda, with her long red hair. She says, this hat is mine. One hat is right beside her, so she says this.', show: { kind: 'jot', show: 'near.one.hat' } },
                     { say: 'Now the hat is far away. Tilda points at it and says, that hat is mine. That is for one thing far away.', show: { kind: 'jot', show: 'far.one.hat' } },
                     { say: 'Here are two hats, right beside her. She says, these hats are mine. These is for more than one, and near.', show: { kind: 'jot', show: 'near.two.hat' } },
                     { say: 'And here are two hats, far away. She says, those hats are mine. Those is for more than one, and far.', show: { kind: 'jot', show: 'far.two.hat' } },
-                    { say: 'So ask two things every time. Is it near or far? Is it one, or more than one?', show: { kind: 'jot', show: 'near.one.hat+far.two.hat' } },
+                    { say: 'So ask two things every time. Is the hat near or far? Is it one hat, or more than one?', show: { kind: 'jot', show: 'near.one.hat+far.two.hat' } },
                     { say: 'Tilda says, I like those drums. Which picture goes with it? Those means more than one, and far away, so it is the last picture.', show: { kind: 'jot', show: 'near.two.drum+far.one.drum+far.two.drum' } },
-                    { say: 'Sometimes only words tell you. The crayon is in your hand, so you say, this crayon. The boots are way over by the gate, so you say, those boots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'boots' }] } },
+                    { say: 'Sometimes only words tell you. The crayon is in your hand, so you say, this crayon. The boots are way over by the gate, so you say, those boots.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'boot' }, { kind: 'icon', name: 'boot' }] } },
                     { say: 'When you move, the word can change. Tilda says, that ball. Then she walks over and picks it up. What does Tilda say now? This ball!', show: { kind: 'jot', show: 'far.one.ball+near.one.ball' } },
                     { say: 'Tilda says, these cups. Then she leaves them there and walks all the way to the gate. Now they are far away, so she says, those cups.', show: { kind: 'jot', show: 'near.two.cup+far.two.cup' } },
                     { say: 'Tilda says, this sock. Then a friend puts one more right beside it. Now there are two, so she says, these socks.', show: { kind: 'jot', show: 'near.one.sock+near.two.sock' } },
                     { say: 'The next word has to agree. We say, this hat, and, these hats. We do not say, these hat.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'this hat' }, b: { kind: 'print', text: 'these hats' } } },
                     { say: 'Which line is right? The top line says, this cup is hot. The bottom line says, these cup is hot. Cup is just one, so the top line is right.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'This cup is hot.' }, b: { kind: 'print', text: 'These cup is hot.' } } },
                     { say: 'Some words do not end in s when there is more than one. We say, this foot, and, these feet.', show: { kind: 'jot', show: 'many.one.foot+many.two.foot' } },
-                    { say: 'Your turn, with a grown-up. Put one toy beside you and two toys across the room. Say this, that, these or those for each one. Then walk over there, and say it again!', show: { kind: 'icon', name: 'ball' } },
+                    { say: 'Your turn, with a grown-up. Put one ball beside you and two toys across the room. Say this, that, these or those for each one. Then walk over there, and say it again!', show: { kind: 'icon', name: 'ball' } },
                 ],
             },
             sources: ['Aligned with Common Core L.1.1.H in part (use determiners (e.g., articles, demonstratives); this lesson teaches the four demonstratives, this, that, these and those, and leaves out the articles, which Words that tell more teaches, and the child using them in a sentence of their own).'],
@@ -25136,6 +25134,7 @@ function GRADE1_WRITING_MODULES() {
                 ],
                 keyIdea: 'He, she and it want an s on the verb. The names of days and months want a capital.',
                 example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'He runs on Monday.' }, b: { kind: 'print', text: 'We run on Monday.' }, caption: 'He runs has an s, and we run does not. Monday has its capital both times.' },
+                pictures: [{ serial: 'P699', step: 6, alt: 'Two children of about six kneeling in a big sandbox and digging together, a boy with deep brown skin and short black curls in a green shirt and a girl with light brown skin and a long black braid in an orange shirt, each holding a small red spade' }],
                 script: [
                     { say: 'The duck swims. We can say, he swims, she swims, or, it swims. Just one swims, so the verb gets its s.', show: { kind: 'jot', show: 'do.duck.swim' } },
                     { say: 'Now two ducks swim. They swim, and the s is gone.', show: { kind: 'jot', show: 'two.duck.swim' } },
@@ -25151,7 +25150,7 @@ function GRADE1_WRITING_MODULES() {
                     { say: 'Which word needs a capital, today, morning or Friday? Friday is the name of a day. Today and morning are not names, so they start small.', show: { kind: 'print', text: 'today   morning   Friday' } },
                     { say: 'Summer, winter, week and month start small, too. We rest in the summer. Which word gets the capital there? Only the first one.', show: { kind: 'print', text: 'We rest in the summer.' } },
                     { say: 'Now you are the checker. This line has one mistake. It says, we plants corn on Monday. Is it the first letter, the verb or the day? It is the verb. We plant.', show: { kind: 'print', text: 'We plants corn on Monday.' } },
-                    { say: 'Your turn, with a grown-up. Find today on a calendar, and write the name of the day with its capital. Then say one thing you do every day, and say it again about somebody else.', show: { kind: 'icon', name: 'pencil' } },
+                    { say: 'Your turn, with a grown-up. Find today on a calendar, and write the name of the day in pencil, with its capital. Then say one thing you do every day, and say it again about somebody else.', show: { kind: 'icon', name: 'pencil' } },
                 ],
             },
             sources: ['Aligned with Texas TEKS English Language Arts and Reading (19 TAC §110.3, Adopted 2017, amended 2019) 1.11D.i in part (complete sentences with subject-verb agreement; this lesson teaches the verb that agrees with he, she, it, I, you, we and they, and leaves out checking that a sentence is complete and editing the child\'s own draft), and Common Core L.1.1.C in part (use singular and plural nouns with matching verbs in basic sentences (e.g., He hops; We hop); this lesson teaches the verb that matches he, we and the other pronouns, and leaves out the nouns, which Doing words teaches, and the child making the sentence) and L.1.2.A in part (capitalize dates and names of people; this lesson teaches the names of days and months, and leaves out the names of people, which Naming words teaches, and the child writing them in a sentence of their own).'],
@@ -26405,6 +26404,7 @@ function WRITINGK_MODULES() {
                 ],
                 keyIdea: 'Out goes with in, and off goes with on. With means together. For tells who gets it.',
                 example: { kind: 'jot', show: 'rel.frog.out.box+rel.frog.off.box', caption: 'The frog hops out of the box. The frog hops off the box.' },
+                pictures: [{ serial: 'P700', step: 8, alt: 'A girl of about six with long red hair and light freckled skin in a yellow apron and a boy of about six with short black hair, round glasses and tan skin in a green shirt, standing at a kitchen table and pressing the edge of one round unbaked pie together' }],
                 script: [
                     { say: 'The frog hops out of the box. It was in the box, and now it is coming out.', show: { kind: 'jot', show: 'rel.frog.out.box' } },
                     { say: 'Now the frog hops off the box. It was on the box, way up on top, and it hops down.', show: { kind: 'jot', show: 'rel.frog.off.box' } },
@@ -26955,7 +26955,7 @@ function PREK3_MODULES() {
                     { say: 'Please tells the other person you are asking kindly, not grabbing.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
                     { say: 'Thank you is what we say when someone gives us something or helps us, like reading us a book.', show: { kind: 'icon', name: 'book' } },
                     { say: 'Thank you shows we are glad, and it makes the other person glad too.', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
-                    { say: 'You want an apple. May I have an apple, please? Then Rosa gives you an apple. Thank you for the apple!', show: { kind: 'icon', name: 'apple' } },
+                    { say: 'You want an apple, so you ask nicely. May I have an apple, please? Then Rosa gives you one, all red and shiny, and you say, Thank you for the apple!', show: { kind: 'icon', name: 'apple' } },
                     { say: 'Priya says, may I have the ball, please? Priya is asking, so she has no ball yet. Theo says, thank you for the teddy! Theo has the teddy now.', show: { kind: 'pair', a: { kind: 'icon', name: 'ball' }, b: { kind: 'icon', name: 'teddy' } } },
                     { say: 'What do you say when you want a turn with the ball? Please! What do you say when a friend shares a toy with you? Thank you!', show: { kind: 'icon', name: 'ball' } },
                     { say: 'When two friends want one ball, they can take turns or share it. That is kind, too.', show: { kind: 'icon', name: 'ball' } },
@@ -27236,8 +27236,8 @@ function PREK3_MODULES() {
                     { say: 'Let\'s add one more each time. One and one more is two. Two and one more is three. Three and one more is four. Four and one more is five. One, two, three, four, five.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 4 }, b: { kind: 'dots', count: 5 } } },
                     { say: 'Now let\'s take one away each time. Five take away one is four. Four take away one is three. Three take away one is two. Two take away one is one.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 2 }, b: { kind: 'dots', count: 1 } } },
                     { say: 'Three dots are one more than two dots. Two dots are one fewer than three dots. Count each group to see.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 2 } } },
-                    { say: 'Two ducks are in the pond. Another duck comes. Now there are more ducks. One, two, three!', show: { kind: 'row', items: [{ kind: 'pic', name: 'duck' }, { kind: 'pic', name: 'duck' }, { kind: 'pic', name: 'duck' }] } },
-                    { say: 'Here are three blocks. You put one block away. How many are left? Two blocks. One, two.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 3 }, b: { kind: 'things', name: 'block', count: 2 } } },
+                    { say: 'Two ducks swim side by side in the big, blue pond. Another duck comes. Now there are more ducks!', show: { kind: 'row', items: [{ kind: 'pic', name: 'duck' }, { kind: 'pic', name: 'duck' }, { kind: 'pic', name: 'duck' }] } },
+                    { say: 'Here are three blocks, and it is time to clean up, so you put one block away. How many are left? Two blocks, one, two, still sitting on the rug.', show: { kind: 'pair', stack: true, a: { kind: 'things', name: 'block', count: 3 }, b: { kind: 'things', name: 'block', count: 2 } } },
                     { say: 'At snack time, your grown-up gives you one more cracker. Now you have more crackers. Try it. Put two crackers on a plate, add one more, and count them.', show: null },
                     { say: 'You eat one cracker. Crunch! Now there are fewer crackers on your plate.', show: null },
                 ],
@@ -27387,7 +27387,7 @@ function PREK3_MODULES() {
                     { say: 'Whisper beside anyone who is asleep, like Grandpa, or a cat. Good night, little cat.', show: { kind: 'pic', name: 'cat~asleep' }, voices: [['Good night, little cat.', 'whisper']] },
                     { say: 'In the classroom, use an inside voice, not too loud and not too soft, when you talk with your teacher. This is an inside voice. May I have a crayon, please?', show: { kind: 'icon', name: 'teacher' }, voices: [['May I have a crayon, please?', 'inside']] },
                     { say: 'On the playground, by the slide, you can use a big outside voice, so a friend far away can hear you. This is a big outside voice. Over here!', show: { kind: 'icon', name: 'slide' }, voices: [['Over here!', 'outside']] },
-                    { say: 'When someone is close to you, use an inside voice. Your friend beside you at lunch, or Grandma at the table, can hear it.', show: { kind: 'icon', name: 'plate' } },
+                    { say: 'When someone is close to you, use an inside voice. Your friend beside you at lunch, or Grandma at the table with her plate, can hear it.', show: { kind: 'icon', name: 'plate' } },
                     { say: 'A whisper or an inside voice is too soft for a friend far away by the slide, so your friend cannot hear it.', show: { kind: 'icon', name: 'slide' } },
                     { say: 'Your voice can sound kind too. When a friend is sad, use a kind, soft voice. Are you okay?', show: { kind: 'face', feeling: 'sad' }, voices: [['Are you okay?', 'kind']] },
                     { say: 'When you ask for a turn, use a kind voice too. May I have a turn on the slide, please?', show: { kind: 'icon', name: 'slide' }, voices: [['May I have a turn on the slide, please?', 'kind']] },
@@ -29181,8 +29181,8 @@ function PREK3_READING_MODULES() {
                     { say: 'Some other letters are hard to tell from A or B, so look closely. The sides of the letter A meet at the top, and B has two round bumps.', show: { kind: 'letters', text: 'A   B' } },
                     { say: 'This is the letter H. It has a bar too, but its sides stand up straight and never meet, so it is not A.', show: { kind: 'letters', text: 'A   H', highlight: 'H' } },
                     { say: 'This is the letter P. It has just one bump, so it is not B.', show: { kind: 'letters', text: 'B   P', highlight: 'P' } },
-                    { say: 'Does bed start with B? Yes, its first letter has two round bumps. Does ant start with B? No, ant starts with A.', show: { kind: 'letters', text: 'Bed Ant', highlight: 'first' } },
-                    { say: 'Here are two words. Which one starts with A? Look at each first letter. This one, because the sides of its first letter meet at the top.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Bus' }, b: { kind: 'letters', text: 'Apple', highlight: 'first' } } },
+                    { say: 'Does bed start with B? Yes, its first letter has two round bumps, just like the B in bus. Does ant start with B? No, its first letter is A.', show: { kind: 'letters', text: 'Bed Ant', highlight: 'first' } },
+                    { say: 'Here are two words, and you can look at each first letter. Which one starts with A? This one does, because the sides of its first letter meet at the top.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Bus' }, b: { kind: 'letters', text: 'Apple', highlight: 'first' } } },
                     { say: 'A and B are the first two letters of the alphabet, so the alphabet song starts with them. Sing it with your grown-up. A, B, C!', show: { kind: 'letters', text: 'A   B   C' } },
                 ],
             },
@@ -29239,7 +29239,7 @@ function PREK3_READING_MODULES() {
                     { say: 'The sun, the moon and the clouds are up in the sky.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sun' }, { kind: 'icon', name: 'moon' }, { kind: 'icon', name: 'cloud' }] } },
                     { say: 'The sun is up in the sky, and a fish is down in the water.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'sun' }, b: { kind: 'icon', name: 'fish' } } },
                     { say: 'When you practice, listen to the word, then find its picture and tap it.', show: { kind: 'row', items: [{ kind: 'icon', name: 'cup' }, { kind: 'icon', name: 'bird' }, { kind: 'icon', name: 'flower' }] } },
-                    { say: 'What is this? A bird! Does it have wings? Yes! Do we drink from it? No!', show: { kind: 'icon', name: 'bird' } },
+                    { say: 'What is this? A bird, singing at the very top of a tree! Does it have wings? Yes, two wings that help it fly up high in the sky! Do we drink from it? No, we drink from a cup!', show: { kind: 'icon', name: 'bird' } },
                 ],
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) II.A.1 (shows understanding of spoken communication by responding to adults and peers using verbal and nonverbal behaviors), in part, since the child shows understanding of a spoken word by responding without words, tapping its picture, while responding to peers, and responding in words, are the child\'s own, with the people around them (EARMARKS E12), II.D.1 (understands (receptive) and uses (expressive) words to label and describe common objects, people, places, actions, and events), in part, its receptive half for words for things, places and actions, while using them, its expressive half, is the child\'s own talk (EARMARKS E12), and VI.D.2 (explores common objects in the sky such as Sun, Moon, clouds, and stars), in part, since the lesson teaches that the sun, the moon and the clouds are up in the sky, the sun shining in the day and the moon seen most often at night, while the stars are taught in Look up at the sky and exploring the real sky is the child\'s own (EARMARKS E12), and Head Start ELOF Goals P-LC 1 (attends to communication and language from others), whose 36 to 48 month progression reads "Shows acknowledgment of comments or questions and is able to attend to conversations, either spoken or signed.", in part, since the lesson teaches acknowledging a question by tapping its answer, while attending to conversations needs a partner to talk with, which the app cannot be (EARMARKS E12), and P-LC 6 (understands and uses a wide variety of words for a variety of purposes), whose 36 to 48 month progression reads "Shows a rapid increase in acquisition of new vocabulary words that describe actions, emotions, things, or ideas that are meaningful within the everyday environment. Uses new vocabulary words to describe relations among things or ideas. Shows repetition of new words offered by adults.", in part, since the lesson teaches new words for things and actions and offers ten of them for the child to say after the voice, sun, moon, fish, tree, flower, cup, cloud, rain, bird and pizza, each in silly voices, while using them to describe relations, and saying them, are the child\'s own talk (EARMARKS E12).'],
@@ -29823,7 +29823,7 @@ function PREK3_READING_MODULES() {
                     { say: 'A book tells a story, with pictures and words.', show: { kind: 'icon', name: 'book' } },
                     { say: 'A drawing can tell an idea too. Ana drew the sun and a ball, and her drawing tells us, I played outside today!', show: { kind: 'icon', name: 'drawing~outside' } },
                     { say: 'Here are two more drawings. A cloud and an umbrella tell us, It rained today. The moon and a bed tell us, It is time for bed.', show: { kind: 'pair', a: { kind: 'icon', name: 'drawing~rain' }, b: { kind: 'icon', name: 'drawing~bedtime' } } },
-                    { say: 'Here are three more. A kite up in the sky tells us, I flew my kite! A tall tower tells us, I built a tall tower! And a dog in the mud tells us, My dog got muddy!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drawing~kite' }, { kind: 'icon', name: 'drawing~tower' }, { kind: 'icon', name: 'drawing~muddy' }] } },
+                    { say: 'Here are three more drawings. A kite up in the sky tells us, I flew my kite! A tall tower tells us, I built a tall tower! And a dog in the mud tells us, My dog got muddy!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drawing~kite' }, { kind: 'icon', name: 'drawing~tower' }, { kind: 'icon', name: 'drawing~muddy' }] } },
                     { say: 'Scribbles, and marks that look a little like letters, can tell an idea too. Leo made some on his paper and said, This is a note for Mom!', show: { kind: 'pair', a: { kind: 'icon', name: 'scribble' }, b: { kind: 'icon', name: 'marks' } } },
                     { say: 'We draw and write with tools. Here are three of them, a crayon, a pencil and a marker.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'marker' }] } },
                     { say: 'A sock is for your foot, a ball is for throwing, and a spoon is for eating. They are not tools for drawing, so we pick a crayon.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sock' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'spoon' }] } },
@@ -29922,7 +29922,7 @@ function PREK3_READING_MODULES() {
                     { say: 'Now you try. Look at S, and draw it in the air with your finger, starting at the top.', show: { kind: 'letters', text: 'S' }, voices: [['Look at S, and draw it in the air with your finger, starting at the top.', 'tell', 'turn']] },
                     { say: 'S starts at the top and curves around. Did you start at the top?', show: { kind: 'trace', text: 'S' } },
                     { say: 'Your name has letters too. A grown-up can write names for you to look at. Here are three, Sam, Mia and Ben. Look closely, because no two of them look just alike.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sam' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Mia' }, b: { kind: 'print', text: 'Ben' } } } },
-                    { say: 'The first letter of a name is the big one at the start. Here are Max, Sofia and Bella. Max starts with M, so Max writes M first. Does Sofia start with B? No, Sofia starts with S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sofia' }, b: { kind: 'print', text: 'Bella' } } } },
+                    { say: 'The first letter of a name is the big one at the start. Here are Max, Sergio and Bella. Max starts with M, so Max writes M first. Does Sergio start with B? No, because the big letter at the start of it is S.', show: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Max' }, b: { kind: 'pair', stack: true, a: { kind: 'print', text: 'Sergio' }, b: { kind: 'print', text: 'Bella' } } } },
                     { say: 'Listen to this name, Ben. Which letter does Ben write first, M or B? It is B, because Ben starts with buh, the sound that B says.', show: { kind: 'pair', a: { kind: 'letters', text: 'M' }, b: { kind: 'letters', text: 'B' } } },
                     { say: 'Is this a real letter? No. These marks look a little like letters, but they are not real letters yet.', show: { kind: 'icon', name: 'marks' } },
                     { say: 'Now you try. Ask a grown-up to write your name with a pencil, and look at its first letter.', show: { kind: 'icon', name: 'pencil' }, voices: [['Ask a grown-up to write your name with a pencil, and look at its first letter.', 'tell', 'turn']] },
@@ -29931,7 +29931,7 @@ function PREK3_READING_MODULES() {
                 ],
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) IV.C.3 (uses letter like forms when writing and begins to include recognizable letters with a model and adult guidance.), in part, since the lesson shows a scribble and marks that look a little like letters as a great start, says that a real letter is a shape we write words with, each with its own name, tells marks from a real letter, M, says to make a letter by looking at one a grown-up writes and making the same shape, says that M, S and B each start at the top, shows M and S drawn from the top, has the child draw S in the air from the top in a turn of their own, says that marks are a great start and real letters come next, and asks which one is a real letter, which letter looks just like a letter shown and whether a picture is a real letter, while the child\'s own writing, with a model and a grown-up on paper, is the child\'s own (EARMARKS E12), and IV.C.1 (attempts to write letters of own name (usually beginning with the first letter) using a model when needed.), in part, since the lesson says that a grown-up can write a name for the child to look at, shows Sam, Mia and Ben written, says that the first letter of a name is the big one at its start and the one a child writes first, has the child ask a grown-up to write their name and look at its first letter in a turn of their own, says to make that letter looking at it, and asks which letter a written name starts with and which letter a name heard is written with first, while the child\'s own attempts to write the letters of their name, and the letters after the first, are the child\'s own (EARMARKS E12), and Head Start ELOF Goal P-LIT 6 (writes for a variety of purposes using increasingly sophisticated marks), whose 36 to 48 month progression reads "Engages in writing activities that consist largely of drawing and scribbling. Begins to convey meaning. With modeling and support, writes some letter-like forms and letters.", in part, since the lesson shows letter-like forms and real letters made with a model and support, while beginning to convey meaning is Draw and tell\'s, and the child\'s own writing activities wait.'],
-            generators: ['p3-look-real', 'p3-look-same', 'p3-look-first', 'p3-look-name', 'p3-look-yesno', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts'],
+            generators: ['p3-look-real', 'p3-look-same', 'p3-look-first', 'p3-look-name', 'p3-look-yesno', 'ra2-look-names', 'ra2-look-twin', 'ra2-look-starts', 'ra2-look-first', 'ra2-look-twin', 'ra2-look-starts'],
         },
         {
             id: 'listen-to-the-story',
@@ -31982,7 +31982,7 @@ function PREK_MODULES() {
                     { say: 'A boat goes on the water, and a rocket goes up into space.', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'rocket' } } },
                     { say: 'A bus and a truck drive on the road too. A bus has seats for lots of people, and a truck carries big loads in the back.', show: { kind: 'pair', a: { kind: 'icon', name: 'bus' }, b: { kind: 'icon', name: 'truck' } } },
                     { say: 'A boat and a ship look a little alike. This boat has sails. A ship is much bigger, and it can carry lots of people over the ocean.', show: { kind: 'pair', a: { kind: 'icon', name: 'boat' }, b: { kind: 'icon', name: 'ship' } } },
-                    { say: 'A plane and a helicopter both fly in the sky. A plane has two wings, and a helicopter has blades that spin on top.', show: { kind: 'pair', a: { kind: 'icon', name: 'plane' }, b: { kind: 'icon', name: 'helicopter' } } },
+                    { say: 'A plane and a helicopter both fly in the sky. The plane has two wings, and the helicopter has blades that spin on top.', show: { kind: 'pair', a: { kind: 'icon', name: 'plane' }, b: { kind: 'icon', name: 'helicopter' } } },
                     { say: 'A sled slides on the snow. It has no wheels at all.', show: { kind: 'icon', name: 'sled' } },
                     { say: 'What is the same about these two? A car and a train are different, but both have wheels.', show: { kind: 'pair', a: { kind: 'icon', name: 'car' }, b: { kind: 'icon', name: 'train' } } },
                     { say: 'Which one can take you over the ocean, high in the sky? A plane can. Which one can take you down a snowy hill? A sled can.', show: { kind: 'pair', a: { kind: 'icon', name: 'plane' }, b: { kind: 'icon', name: 'sled' } } },
@@ -32012,13 +32012,13 @@ function PREK_MODULES() {
                     { say: 'Look closely, because some things are almost alike. A star has points, and a flower has petals.', show: { kind: 'pair', a: { kind: 'art', name: 'star' }, b: { kind: 'art', name: 'flower' } } },
                     { say: 'When you practice, find the two that are the same, then tap the one that is different. Here, the two balls are the same, and the star is different.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'star' }] } },
                     { say: 'A butterfly has wings, and this robot has arms and legs.', show: { kind: 'pair', a: { kind: 'art', name: 'butterfly' }, b: { kind: 'art', name: 'robot' } } },
-                    { say: 'A spoon and a fork are almost alike, and both help you eat. A spoon has a round end for soup, and a fork has points for poking food.', show: { kind: 'pair', a: { kind: 'icon', name: 'spoon' }, b: { kind: 'icon', name: 'fork' } } },
-                    { say: 'A sock and a mitten both keep you warm. A sock goes on your foot, and a mitten goes on your hand.', show: { kind: 'pair', a: { kind: 'icon', name: 'sock' }, b: { kind: 'icon', name: 'mitten' } } },
+                    { say: 'A spoon and a fork are almost alike, and both help you eat. The spoon has a round end for soup, and the fork has points for poking food.', show: { kind: 'pair', a: { kind: 'icon', name: 'spoon' }, b: { kind: 'icon', name: 'fork' } } },
+                    { say: 'A sock and a mitten both keep you warm. The sock goes on your foot, and the mitten goes on your hand.', show: { kind: 'pair', a: { kind: 'icon', name: 'sock' }, b: { kind: 'icon', name: 'mitten' } } },
                     { say: 'A hat and a cap both go on your head. This hat has a brim all the way around, and a cap has a brim only in front.', show: { kind: 'pair', a: { kind: 'icon', name: 'hat' }, b: { kind: 'icon', name: 'cap' } } },
                     { say: 'A key opens a lock, and a clock tells the time.', show: { kind: 'pair', a: { kind: 'icon', name: 'key' }, b: { kind: 'icon', name: 'clock' } } },
-                    { say: 'A book has pages to turn. A kite has a tail, and it flies in the wind.', show: { kind: 'pair', a: { kind: 'icon', name: 'book' }, b: { kind: 'icon', name: 'kite' } } },
+                    { say: 'A book has pages to turn. This kite has a tail, and it flies in the wind.', show: { kind: 'pair', a: { kind: 'icon', name: 'book' }, b: { kind: 'icon', name: 'kite' } } },
                     { say: 'What is the same about these two? A shoe and a boot are different, but both go on your feet.', show: { kind: 'pair', a: { kind: 'icon', name: 'shoe' }, b: { kind: 'icon', name: 'boot' } } },
-                    { say: 'A ball and a button are different, but both are round. A plate is round too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'button' }, { kind: 'icon', name: 'plate' }] } },
+                    { say: 'A ball and a button are different, but both are round. This plate is round too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'ball' }, { kind: 'icon', name: 'button' }, { kind: 'icon', name: 'plate' }] } },
                     { say: 'A pencil and a crayon both help you draw.', show: { kind: 'pair', a: { kind: 'icon', name: 'pencil' }, b: { kind: 'icon', name: 'crayon' } } },
                     { say: 'A chair and a stool are both for sitting on.', show: { kind: 'pair', a: { kind: 'icon', name: 'chair' }, b: { kind: 'icon', name: 'stool' } } },
                     { say: 'You have two arms and two legs, and so does this robot. Can you wiggle yours?', show: { kind: 'art', name: 'robot' } },
@@ -32050,10 +32050,10 @@ function PREK_MODULES() {
                     { say: 'Side by side in the ocean, a whale is huge, and a fish is tiny.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale', size: 120 }, b: { kind: 'pic', name: 'fish', size: 34 } } },
                     { say: 'Many turtles and frogs live in and near the water too.', show: { kind: 'pair', a: { kind: 'pic', name: 'turtle' }, b: { kind: 'pic', name: 'frog' } } },
                     { say: 'A duck lives near the water and swims on top of it.', show: { kind: 'pic', name: 'duck' } },
-                    { say: 'A duck and a goose both have feathers. A goose has a longer neck.', show: { kind: 'pair', a: { kind: 'icon', name: 'duck' }, b: { kind: 'icon', name: 'goose' } } },
-                    { say: 'A shark is a fish with lots of sharp teeth. A little fish and a shark both breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'shark' }, b: { kind: 'icon', name: 'fish' } } },
+                    { say: 'A duck and a goose both have feathers. The goose has a longer neck.', show: { kind: 'pair', a: { kind: 'icon', name: 'duck' }, b: { kind: 'icon', name: 'goose' } } },
+                    { say: 'A shark is a fish with lots of sharp teeth. Both a little fish and a shark breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'shark' }, b: { kind: 'icon', name: 'fish' } } },
                     { say: 'A seal has flippers, and it comes up to breathe air, just like a whale.', show: { kind: 'icon', name: 'seal' } },
-                    { say: 'An otter has thick fur, and it floats on its back. An otter and a seal both have fur, and both come up to breathe air.', show: { kind: 'pair', a: { kind: 'icon', name: 'otter' }, b: { kind: 'icon', name: 'seal' } } },
+                    { say: 'This otter has thick fur, and it floats on its back. An otter and a seal both have fur, and both come up to breathe air.', show: { kind: 'pair', a: { kind: 'icon', name: 'otter' }, b: { kind: 'icon', name: 'seal' } } },
                     { say: 'An octopus has eight arms, and a crab has two big claws. Both breathe under the water.', show: { kind: 'pair', a: { kind: 'icon', name: 'octopus' }, b: { kind: 'icon', name: 'crab' } } },
                     { say: 'This starfish has five arms, and an octopus has eight, so both have arms. A jellyfish has a soft, round top like an umbrella.', show: { kind: 'row', items: [{ kind: 'icon', name: 'starfish' }, { kind: 'icon', name: 'octopus' }, { kind: 'icon', name: 'jellyfish' }] } },
                     { say: 'What is the same about these two? A whale and a fish are different, but both swim.', show: { kind: 'pair', a: { kind: 'pic', name: 'whale' }, b: { kind: 'icon', name: 'fish' } } },
@@ -32091,7 +32091,7 @@ function PREK_MODULES() {
                     { say: 'A pig has a flat, round nose, and this dog has floppy ears.', show: { kind: 'pair', a: { kind: 'icon', name: 'pig' }, b: { kind: 'icon', name: 'dog' } } },
                     { say: 'What is the same about these two? A horse and a cow are different, but both have hooves, which are hard feet. Goats, sheep and zebras have hooves too.', show: { kind: 'pair', a: { kind: 'icon', name: 'horse' }, b: { kind: 'icon', name: 'cow' } } },
                     { say: 'A hen and an owl both have feathers and two legs.', show: { kind: 'pair', a: { kind: 'icon', name: 'hen' }, b: { kind: 'pic', name: 'owl' } } },
-                    { say: 'A dog and a cat both have soft fur and four legs. So do a bear, a fox, a rabbit and a mouse.', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'pic', name: 'cat' } } },
+                    { say: 'A dog and a cat both have soft fur and four legs, and so do foxes, mice and lots of other land animals.', show: { kind: 'pair', a: { kind: 'icon', name: 'dog' }, b: { kind: 'pic', name: 'cat' } } },
                 ],
             },
             sources: ['Aligned with Texas Prekindergarten Guidelines (2027 recommendations) V.D.1 (sorts objects into groups based on shared attributes such as color, shape, or size and describes how the groups are similar and different), in part, since the lesson finds the animal that is the same and the one that is different, by its ears, its face and its color, while describing how the groups are similar and different is the child\'s own talk, for a grown-up to hear (EARMARKS E13), and VI.C.1 (describes the characteristics of living organisms), in part, since the lesson teaches characteristics of animals, a bear\'s round ears, a rabbit\'s long ears, the pointy ears of a fox and a cat, a snail\'s one flat foot and an owl\'s big round eyes, while describing them is the child\'s own talk (EARMARKS E13), and Head Start ELOF Goal P-SCI 3 (compares and categorizes observable phenomena), whose 48 to 60 month progression reads "With increasing independence, sorts objects into groups based on more complex attributes, such as weight, sound, or texture. Uses measurement tools to assess the properties of and compare observable phenomena.", in part, since the lesson sorts animals by their ears, faces and color, while sorting them with increasing independence is the child\'s own, and using measurement tools is taught in part in Which is heavier?, a pan balance read in pictures.'],
@@ -32119,7 +32119,7 @@ function PREK_MODULES() {
                     { say: 'Look for shapes at home. Most doors are rectangles, a window can be a square, and a clock can be a circle.', show: { kind: 'row', items: [{ kind: 'shape', name: 'rectangle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'circle' }] } },
                     { say: 'A plate and a coin are different, but both are round, like a circle. A button is round too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'plate' }, { kind: 'icon', name: 'coin' }, { kind: 'icon', name: 'button' }] } },
                     { say: 'This tent is shaped like a triangle, and both have three corners. A slice of pizza is almost a triangle too.', show: { kind: 'pair', a: { kind: 'icon', name: 'tent' }, b: { kind: 'icon', name: 'pizza' } } },
-                    { say: 'A phone and an envelope are shaped like rectangles. Both have long sides and short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'phone' }, b: { kind: 'icon', name: 'envelope' } } },
+                    { say: 'A phone and an envelope are shaped like rectangles, since both have two long sides and two short sides.', show: { kind: 'pair', a: { kind: 'icon', name: 'phone' }, b: { kind: 'icon', name: 'envelope' } } },
                     { say: 'What is the same about these two? A square and a rectangle are different, but both have four corners.', show: { kind: 'pair', a: { kind: 'shape', name: 'square' }, b: { kind: 'shape', name: 'rectangle' } } },
                     { say: 'Draw a triangle in the air with your finger. One, two, three corners!', show: { kind: 'shape', name: 'triangle' } },
                 ],
@@ -32137,7 +32137,7 @@ function PREK_MODULES() {
             requiresWhy: 'Match the solids tells a cube from a sphere by its flat sides, corners and roundness, after Match the shapes tells flat shapes apart by their corners and sides.',
             lesson: {
                 pictures: [{ serial: 'P17', alt: 'A wooden block, a ball, an ice cream cone lying on its side and a can in a row', step: 3 }],
-                paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Solid shapes are all around us. A cube is like a block, a sphere is like a ball, a cone is like an ice cream cone, and a cylinder is like a can. A sphere is round all over, so it rolls, and a cube has flat sides, so it stacks.', 'A cylinder rolls on its curved side and stands still on its flat end. Try it at home with a ball and two blocks.'],
+                paragraphs: ['Two things match when they look just alike, with the same shape, the same color and the same parts. When one looks different, it is the odd one out.', 'Solid shapes are all around us. A cube is like a block, a sphere is like a ball, a cone is like an ice cream cone, and a cylinder is like a can. A sphere is round all over, so it rolls, and a cube has flat sides, so it stacks.', 'On its curved side, a cylinder rolls, and on its flat end, it stands still. Try it at home with a ball and two blocks.'],
                 keyIdea: 'The same means just alike. Every solid shape looks like something we use.',
                 example: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'solid', name: 'cube' }, caption: 'Two cubes. They are the same.' },
                 script: [
@@ -32149,7 +32149,7 @@ function PREK_MODULES() {
                     { say: 'A cone has a point at the top. This traffic cone has a point too.', show: { kind: 'pair', a: { kind: 'solid', name: 'cone' }, b: { kind: 'icon', name: 'cone' } } },
                     { say: 'A globe and a snowball are round all over, like a sphere.', show: { kind: 'pair', a: { kind: 'icon', name: 'globe' }, b: { kind: 'icon', name: 'snowball' } } },
                     { say: 'A gift box is like a cube. It has six flat sides, and both have corners.', show: { kind: 'pair', a: { kind: 'icon', name: 'gift' }, b: { kind: 'solid', name: 'cube' } } },
-                    { say: 'A cylinder has two flat, round ends. A can and a drum are like a cylinder, so both have flat ends. A log has flat ends too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'can' }, { kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'log' }] } },
+                    { say: 'A cylinder has two flat, round ends. A can and a drum are like a cylinder, so both have flat ends. Logs have flat ends too.', show: { kind: 'row', items: [{ kind: 'icon', name: 'can' }, { kind: 'icon', name: 'drum' }, { kind: 'icon', name: 'log' }] } },
                     { say: 'Spheres roll, and cubes stack. The shape tells you what a thing can do.', show: { kind: 'pair', a: { kind: 'solid', name: 'cube' }, b: { kind: 'solid', name: 'sphere' } } },
                     { say: 'A cylinder rolls on its curved side, and it stands still on its flat end.', show: { kind: 'solid', name: 'cylinder' } },
                     { say: 'What is the same about these two? A sphere and a cylinder are different, but both can roll.', show: { kind: 'pair', a: { kind: 'solid', name: 'sphere' }, b: { kind: 'solid', name: 'cylinder' } } },
@@ -32186,7 +32186,7 @@ function PREK_MODULES() {
                     { say: 'Count each group. One, two, three, and one, two, three, four, five. Five little circles are more than three big circles. Big is not the same as more.', show: { kind: 'pair', stack: true, a: { kind: 'pattern', items: ['circle', 'circle', 'circle'], colour: 'blue', counting: true, size: 80, frame: 3 }, b: { kind: 'pattern', items: ['circle', 'circle', 'circle', 'circle', 'circle'], colour: 'blue', counting: true, size: 30, gap: 27 } } },
                     { say: 'Your fingers can show it too, and five fingers on one hand are more than two fingers on the other.', show: { kind: 'pair', stack: true, a: { kind: 'fingers', count: 5 }, b: { kind: 'fingers', count: 2 } } },
                     { say: 'Which plate has more apples? Count each one. Four apples are more than two apples, so the first plate has more, and the other plate has fewer.', show: { kind: 'twin', show: 'plate.apple.4+plate.apple.2' } },
-                    { say: 'Line up the dogs and the bones, one with one. One dog has no partner. Are there more dogs or more bones? There are more dogs, and there are fewer bones.', show: { kind: 'twin', show: 'match.dog.4.3' } },
+                    { say: 'Line up the dogs and the bones, one with one. One dog has no partner. Are there more dogs or more bones? There are more dogs, and there are fewer bones. You can line up a bird with each nest, a lid with each pot, and a spoon with each cup, too.', show: { kind: 'twin', show: 'match.dog.4.3' } },
                     { say: 'Now just listen. Mei found five shells, and Omar found three shells. Who found more? Mei did, because five is more than three. Omar found fewer.', show: { kind: 'pair', stack: true, a: { kind: 'fingers', count: 5 }, b: { kind: 'fingers', count: 3 } } },
                     { say: 'At snack time, count the strawberries on two plates. Five little strawberries are more strawberries than three big ones, even though the big ones take up more room.', show: null },
                 ],
@@ -32318,8 +32318,8 @@ function PREK_MODULES() {
                     { say: 'Here are three dots and one dot. Count each group. One, two, three, and one. We count past one to get to three, so three dots are more than one dot.', show: { kind: 'pair', stack: true, a: { kind: 'dots', count: 3 }, b: { kind: 'dots', count: 1 } } },
                     { say: 'Hold up one finger. Now two. Now three! One, two, three fingers.', show: { kind: 'dots', count: 3 } },
                     { say: 'Clap three times with me. One, two, three claps.', show: { kind: 'dots', count: 3 } },
-                    { say: 'Listen and count. Knock, knock. How many knocks did you hear? Two! The first knock is one, and the next knock is two.', show: { kind: 'fingers', count: 2 } },
-                    { say: 'Count the strawberries on each plate. One, two, three, and one, two. The first plate has three, so it has more strawberries.', show: { kind: 'twin', show: 'plate.berry.3+plate.berry.2' } },
+                    { say: 'Listen, and count each knock as you hear it. Knock, knock. How many knocks did you hear? Two! The first knock is one, and the next knock is two.', show: { kind: 'fingers', count: 2 } },
+                    { say: 'Count the strawberries on each plate. One, two, three, and one, two. The first plate has three, and the other plate has two, so the first plate has more strawberries.', show: { kind: 'twin', show: 'plate.berry.3+plate.berry.2' } },
                     { say: 'Things can sit in a row or in a pile. Count each one once, and the last number tells how many.', show: { kind: 'dots', count: 3 } },
                     { say: 'You can count circles, squares and triangles the same way you count dots.', show: { kind: 'row', items: [{ kind: 'shape', name: 'circle' }, { kind: 'shape', name: 'square' }, { kind: 'shape', name: 'triangle' }] } },
                 ],
@@ -32473,7 +32473,7 @@ function PREK_MODULES() {
             tagline: 'Who helps, and how',
             lesson: {
                 pictures: [{ serial: 'P121', alt: 'A friendly doctor listening to a child\'s heart with a stethoscope', step: 1 }, { serial: 'P122', alt: 'A teacher reading a story to a class on a rug, a clean whiteboard behind her', step: 2 }, { serial: 'P123', alt: 'A mail carrier with a bag of letters beside a mail truck', step: 3 }, { serial: 'P124', alt: 'A police officer beside a police car, waving to children on the sidewalk', step: 4 }, { serial: 'P140', alt: 'A fire station with its big doors open beside a school', step: 5 }, { serial: 'P141', alt: 'A hospital, a post office and a police station along one street', step: 6 }],
-                paragraphs: ['Helpers are all around us, and every helper has a job. A firefighter puts out fires by spraying water from a hose, rides a fire truck to get there fast and helps keep people safe. A doctor helps sick and hurt people get well and listens to your heart and lungs with a stethoscope.', 'A teacher helps you learn at school, reads stories to the class and writes on a whiteboard so the whole class can see. A mail carrier brings letters, cards and packages to homes, often in a mail truck. A police officer keeps people and cars safe on the street and helps everyone follow the rules.', 'Helpers work in many places. Firefighters work at a fire station, doctors at a doctor\'s office or a hospital, teachers at a school, mail carriers at the post office, and police officers at a police station. You can be a helper too, at home and at school.'],
+                paragraphs: ['Helpers are all around us, and every helper has a job. A firefighter puts out fires by spraying water from a hose, rides a fire truck to get there fast and helps keep people safe. When people are sick or hurt, a doctor helps them get well and listens to their hearts and lungs with a stethoscope.', 'A teacher helps you learn at school, reads stories to the class and writes on a whiteboard so the whole class can see. A mail carrier brings letters, cards and packages to homes, often in a mail truck. A police officer keeps people and cars safe on the street and helps everyone follow the rules.', 'Helpers work in many places. Firefighters work at a fire station, doctors at a doctor\'s office or a hospital, teachers at a school, mail carriers at the post office, and police officers at a police station. You can be a helper too, at home and at school.'],
                 keyIdea: 'Helpers are all around. Every helper has a job, and tools to help do it.',
                 example: { kind: 'flow', steps: ['firefighter', 'doctor', 'teacher'], caption: 'Firefighter, doctor, teacher. Every helper has a job.' },
                 script: [
@@ -32486,10 +32486,10 @@ function PREK_MODULES() {
                     { say: 'Doctors work at a doctor\'s office or a hospital, mail carriers work at the post office, and police officers work at a police station.', show: null },
                     { say: 'Every helper has a job, and every job helps us all.', show: { kind: 'row', items: [{ kind: 'icon', name: 'fire' }, { kind: 'icon', name: 'doctor' }, { kind: 'icon', name: 'whiteboard' }] } },
                     { say: 'Who uses a stethoscope? A doctor uses it to listen to your heart and lungs.', show: { kind: 'icon', name: 'doctor' } },
-                    { say: 'Who puts out fires? A firefighter. And who brings the birthday card Grandma sent you to your home? The mail carrier!', show: { kind: 'pair', a: { kind: 'icon', name: 'fire' }, b: { kind: 'icon', name: 'card' } } },
-                    { say: 'A barn is on fire. Which one will the firefighter use? The hose, because its water puts out the fire.', show: { kind: 'icon', name: 'water~hose' } },
-                    { say: 'A police officer wears a badge. A mail carrier brings a letter in an envelope.', show: { kind: 'pair', a: { kind: 'icon', name: 'badge' }, b: { kind: 'icon', name: 'envelope' } } },
-                    { say: 'Does a teacher put out fires? No, a firefighter does that. Does a teacher read stories to the class? Yes!', show: { kind: 'pair', a: { kind: 'icon', name: 'whiteboard' }, b: { kind: 'icon', name: 'book' } } },
+                    { say: 'Who puts out fires? A firefighter does, with a long hose and lots of water. And who brings the birthday card Grandma sent you to your home? The mail carrier!', show: { kind: 'pair', a: { kind: 'icon', name: 'fire' }, b: { kind: 'icon', name: 'card' } } },
+                    { say: 'A barn is on fire, and smoke goes up and up into the sky. Which one will the firefighter use? The hose, because its water puts out the fire.', show: { kind: 'icon', name: 'water~hose' } },
+                    { say: 'A police officer wears a shiny badge, and a mail carrier brings a letter in an envelope.', show: { kind: 'pair', a: { kind: 'icon', name: 'badge' }, b: { kind: 'icon', name: 'envelope' } } },
+                    { say: 'Does a teacher put out fires? No, a firefighter does that. Does a teacher read stories to the class? Yes, from a book!', show: { kind: 'pair', a: { kind: 'icon', name: 'whiteboard' }, b: { kind: 'icon', name: 'book' } } },
                     { say: 'You can be a helper too. Set the table, put away your toys, or help a friend who drops their crayons.', show: { kind: 'row', items: [{ kind: 'icon', name: 'plate' }, { kind: 'icon', name: 'spoon' }, { kind: 'icon', name: 'teddy' }] } },
                 ],
             },
@@ -35711,7 +35711,7 @@ function PREK_READING_MODULES() {
                     { say: 'Some marks are symbols, and each one tells an idea. An arrow tells which way to go, and a heart means love.', show: { kind: 'pair', a: { kind: 'icon', name: 'arrow' }, b: { kind: 'icon', name: 'heart' } } },
                     { say: 'A drawing tells an idea too. Ana drew the sun and a ball, and her drawing tells us, I played outside today!', show: { kind: 'icon', name: 'drawing~outside' } },
                     { say: 'Here are two more drawings. A cloud and an umbrella tell us, It rained today. The moon and a bed tell us, It is time for bed.', show: { kind: 'pair', a: { kind: 'icon', name: 'drawing~rain' }, b: { kind: 'icon', name: 'drawing~bedtime' } } },
-                    { say: 'Here are three more. A kite up in the sky tells us, I flew a kite! A cake with candles tells us, It was my birthday! A tall tower of blocks tells us, I built a tall tower!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drawing~kite' }, { kind: 'icon', name: 'drawing~cake' }, { kind: 'icon', name: 'drawing~tower' }] } },
+                    { say: 'Here are three more drawings. A kite up in the sky tells us, I flew a kite! This cake with candles tells us, It was my birthday! And a tall tower of blocks tells us, I built a tall tower!', show: { kind: 'row', items: [{ kind: 'icon', name: 'drawing~kite' }, { kind: 'icon', name: 'drawing~cake' }, { kind: 'icon', name: 'drawing~tower' }] } },
                     { say: 'Look at the drawing of the kite. Does it tell us, It rained today? No, it tells us, I flew a kite!', show: { kind: 'icon', name: 'drawing~kite' } },
                     { say: 'Writing starts as scribbles. Then come marks that look a little like letters, and then real letters that make words, like cat.', show: { kind: 'row', items: [{ kind: 'icon', name: 'scribble' }, { kind: 'icon', name: 'marks' }, { kind: 'icon', name: 'word' }] } },
                     { say: 'We draw and write with tools. Here are three of them, a crayon, a pencil and a marker.', show: { kind: 'row', items: [{ kind: 'icon', name: 'crayon' }, { kind: 'icon', name: 'pencil' }, { kind: 'icon', name: 'marker' }] } },
@@ -35949,7 +35949,7 @@ function PREK_READING_MODULES() {
                     { say: 'Now listen to this sound. Huh. Does Y say it? No, it does not, because Y says yuh, and H says huh.', show: { kind: 'pair', a: { kind: 'letters', text: 'Y' }, b: { kind: 'letters', text: 'H' } } },
                     { say: 'Listen to this word, yarn. Which one starts with the same sound, the vest or the yawn? The yawn does, because yarn and yawn both start with yuh. Vest starts with vvv.', show: { kind: 'pair', stack: true, a: { kind: 'icon', name: 'yarn' }, b: { kind: 'row', items: [{ kind: 'icon', name: 'vest' }, { kind: 'icon', name: 'yawn' }] } } },
                     { say: 'Some words have no picture here, so we just listen. Quick. Which letter says the sound quick starts with? It is Q, because quick starts with kwuh.', show: { kind: 'letters', text: 'Q' } },
-                    { say: 'Does volcano start with the sound that V says? Yes, it does, because volcano starts with vvv.', show: { kind: 'pair', a: { kind: 'letters', text: 'V' }, b: { kind: 'icon', name: 'volcano' } } },
+                    { say: 'Does volcano start with the sound that V says? Yes! Listen to the very start of the word, vvv, volcano, and you can hear it.', show: { kind: 'pair', a: { kind: 'letters', text: 'V' }, b: { kind: 'icon', name: 'volcano' } } },
                     { say: 'So Q says kwuh, V says vvv, and Y says yuh. For Q and Y, listen to the start of a word, not to the name.', show: { kind: 'letters', text: 'Q  V  Y' } },
                 ],
             },
@@ -37258,7 +37258,7 @@ function COUNTING_MODULES() {
                     { say: 'Now he turns one green dot over. How many dots are green now? Six. How many dots are yellow now? Two.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 7, b: 1 }, b: { kind: 'parts', a: 6, b: 2 } } },
                     { say: 'How many dots are there in all now? Still eight! Six and two make eight too, because no dot came and no dot went away.', show: { kind: 'parts', a: 6, b: 2 } },
                     { say: 'He turns one more green dot over. Which way comes next? Five and three, and that makes eight too.', show: { kind: 'split', n: 8, rows: [7, 6, 5] } },
-                    { say: 'Go on, one dot at a time. Here is every way to make eight with both colors. Green goes down by one, yellow goes up by one, and we miss none.', show: { kind: 'split', n: 8 } },
+                    { say: 'Go on, one dot at a time. Go in order, and you find every way to make eight with both colors. Green goes down by one, yellow goes up by one, and we miss none.', show: { kind: 'split', n: 8 } },
                     { say: 'One way is missing from this list. Which way is missing? Five and three, because it goes between six and two, and four and four.', show: { kind: 'split', n: 8, gone: 5 } },
                     { say: 'He turns one yellow dot over, and it goes back to green. Three and five was eight, and four and four is still eight.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 3, b: 5 }, b: { kind: 'parts', a: 4, b: 4 } } },
                     { say: 'The two parts can trade places. Six and two make eight, and two and six make eight.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 6, b: 2 }, b: { kind: 'parts', a: 2, b: 6 } } },
@@ -37269,7 +37269,7 @@ function COUNTING_MODULES() {
                     { say: 'Baxter writes, five plus three equals nine. Is it true? No! Five and three make eight, not nine.', show: { kind: 'pair', stack: true, a: { kind: 'parts', a: 5, b: 3 }, b: { kind: 'letters', text: '5 + 3 = 9' } } },
                     { say: 'There are nine dots in all, and four are out. How many dots are under the cloth? Count on from four, and say five, six, seven, eight, nine. That is five more.', show: { kind: 'split', n: 9, shows: 4 } },
                     { say: 'Small numbers have ways, too. Three dots can be two and one, or one and two. How many ways can he make three with both colors? Two, one fewer than the dots.', show: { kind: 'split', n: 3 } },
-                    { say: 'Four dots have three ways, three and one, two and two, and one and three. Two dots have just one way, one and one. Now look at two and two, and at two and three. Which one does not make four? Two and three.', show: { kind: 'split', n: 4 } },
+                    { say: 'Four dots have three ways, three and one, two and two, and one and three. Two dots have just one way, one and one. Now look at two and two, and at two and three. Which one does not make four? Two and three, because that makes five.', show: { kind: 'split', n: 4 } },
                     { say: 'Now you try, with your grown-up. Cut out seven paper dots, and color one side of each. Toss them, and say the way you made.', show: { kind: 'pair', a: { kind: 'item', shape: 'circle', colour: 'green' }, b: { kind: 'item', shape: 'circle', colour: 'yellow' } } },
                 ],
             },
@@ -39151,6 +39151,7 @@ function GRADE1_READING_MODULES() {
                 ],
                 keyIdea: 'Spring starts with three sounds. Shrimp and three start with two, because S and H are a team, and so are T and H.',
                 example: { kind: 'letters', text: 'spring shrimp', caption: 'Spring starts with three letters that say three sounds. Shrimp starts with three letters that say two.' },
+                pictures: [{ serial: 'P701', step: 2, alt: 'A boy of about six with brown skin and short curly black hair in a teal shirt, spraying water from a clear plastic bottle onto one tiny green sprout in a clay pot on a windowsill' }],
                 script: [
                     { say: 'Spring starts with S, P and R in a row, and each one keeps its own sound. Sss, puh, rrr. Spring!', show: { kind: 'pair', a: { kind: 'icon', name: 'spring' }, b: { kind: 'letters', text: 'spring', highlight: 'spr' } } },
                     { say: 'Sprout and spray start that way, too. A sprout is a baby plant, and this bottle can spray water.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sprout' }, { kind: 'icon', name: 'spray' }] } },
@@ -44418,16 +44419,17 @@ function HISTORYK_PILGRIMS_MODULES() {
                 paragraphs: ['A map can show a place the way it was long ago. This one shows Plymouth, the town the Pilgrims built in Massachusetts.', 'The **title** is at the top, and it tells what the whole map shows. A **label** tells the name of one place. A **symbol** is a small picture that stands for a real thing.', 'The land helped people choose where to live. The brook had good water to drink, people could look far out from the hill, the bay was good for boats, and the field was clear, so corn could grow. The Wampanoag people had cleared that land and grown corn there. They called the place **Patuxet**.', 'The hill, the brook and the bay are still there today.'],
                 keyIdea: 'A title tells what the whole map shows, and a label tells the name of one place. An old map shows how a place was long ago, and why people lived there.',
                 example: { kind: 'civic', show: 'pmap.all+pmap.today', caption: 'The same place, long ago and today.' },
+                pictures: [{ serial: 'P703', step: 6, alt: 'A Pilgrim woman with fair skin in a long brown dress and a plain white cap, kneeling on flat stones beside a small clear stream and filling one wooden bucket with water, green grass and a few trees around her' }],
                 script: [
                     { say: 'Thaddea finds an old map in her grandma\'s book. It shows a town by the sea, with two rows of houses and not one car. A map can show a place the way it was long ago!', show: { kind: 'civic', show: 'pmap.all' } },
-                    { say: 'This is Plymouth, in Massachusetts. You know who built it. The Pilgrims did, after they came on the Mayflower.', show: { kind: 'civic', show: 'pmap.street' } },
+                    { say: 'This is Plymouth, in Massachusetts, and the ring is around its street. You know who built it. The Pilgrims did, after they came on the Mayflower.', show: { kind: 'civic', show: 'pmap.street' } },
                     { say: 'What does the whole map show? Thaddea\'s grandma reads the words at the top. They are the title, and a title tells what the whole map shows. This title says, Plymouth long ago.', show: { kind: 'civic', show: 'pmap.title' } },
                     { say: 'What does this one word say? It says hill, and a hill is high land. This word is a label. A label tells the name of one place.', show: { kind: 'civic', show: 'pmap.hill' } },
                     { say: 'See the tiny houses on both sides of the street? Each one is a symbol. A symbol is a small picture that stands for a real thing.', show: { kind: 'civic', show: 'pmap.street' } },
                     { say: 'The label here says brook. A brook is a small stream. The Pilgrims wrote that this water was sweet and good to drink. Why was it good to live near the brook? For water to drink, every day!', show: { kind: 'civic', show: 'pmap.brook' } },
                     { say: 'Why was it good to have a hill? To look far out. From the top, somebody could see over the water and call out, a ship is coming!', show: { kind: 'civic', show: 'pmap.hill' } },
                     { say: 'The label here says bay. A bay is water with land around part of it. This water is salty, so nobody drinks it. Why was it good? For their boats, because they could keep them close by.', show: { kind: 'civic', show: 'pmap.bay' } },
-                    { say: 'And this field was good to grow corn. The land was clear, with no trees in the way. Who cleared it? The Wampanoag people. They lived here and grew corn here before the Mayflower came, and they called this place Patuxet.', show: { kind: 'civic', show: 'pmap.field' } },
+                    { say: 'And this field was good to grow corn. The land was clear, with no trees in the way. Who cleared it? The Wampanoag people long ago. They lived here and grew corn here before the Mayflower came, and they called this place Patuxet.', show: { kind: 'civic', show: 'pmap.field' } },
                     { say: 'So the land itself helped people choose a place to live, long ago. The brook, the hill, the bay and the field were all close together.', show: { kind: 'civic', show: 'pmap.all' } },
                     { say: 'Here is the same place now. This title says, Plymouth today. It has many streets and a parking lot by the water. People today drive cars there! And Wampanoag people still live in Massachusetts today.', show: { kind: 'civic', show: 'pmap.today' } },
                     { say: 'What is on both maps? The hill, the brook and the bay. They are still there today. What is only on the map of long ago? The field of corn, right by the houses.', show: { kind: 'civic', show: 'pmap.all+pmap.today' } },
@@ -50154,6 +50156,7 @@ function AGRIK_MODULES() {
                 paragraphs: ['A farm needs things that come from nature, like the sun, the soil and the water. They are called natural resources. Minerals are natural resources too. They are tiny bits that come from rock, and plants need a little of them to grow strong.', 'When the food is picked, the soil is bare, and wind and rain can take it away. So the farmer plants cover crops. Their leaves cover the soil, and their roots hold it. A row of trees slows the wind down.', 'The farmer saves water too. A pipe with tiny holes drips water right by the roots, so the farmer needs less of it.', 'Old leaves and manure go in a pile, and bit by bit they turn into compost, dark and crumbly. The farmer spreads the compost on the field, and it feeds the soil.'],
                 keyIdea: 'The sun, the soil, the water and minerals are natural resources. A farmer saves the soil and the water, and feeds the soil with compost, so the land can grow food again.',
                 example: { kind: 'farm', show: 'land.bare+land.cover', caption: 'Wind can take bare soil. Cover crops hold it.' },
+                pictures: [{ serial: 'P702', step: 8, alt: 'A girl of about six with brown skin and two black braids in a purple shirt and rubber boots, standing with her uncle, a man with brown skin and a short black beard in a tan hat and a blue shirt, at the edge of a wide field covered with short green plants' }],
                 script: [
                     { say: 'Ignacia is visiting her uncle, and he is a farmer. Today he picks the last of the food. Is his work all done? No! Now he takes care of the land, so that it can grow food again next year.', show: { kind: 'farm', show: 'job.pick' } },
                     { say: 'A farm needs things that come from nature, like the sun, the soil and the water. Nobody made them. Something from nature that we use is called a natural resource.', show: { kind: 'farm', show: 'nat.sun+nat.soil+nat.water' } },
@@ -59112,7 +59115,7 @@ Object.assign(GENERATORS, {
         const [story, , why] = pick(rng, RA4_FAIR.filter((r) => r[1] === answer));
         const wrong = answer === 'Yes' ? 'No' : 'Yes';
         return { type: 'choice', story, prompt: 'Is that taking turns?', choices: yesNo(rng), answer, aboutWords: [story], explain: `${answer}. ${capFirst(why)}.`, visual: null, explainVisual: null,
-            whyNot: { [wrong]: { name: wrong, why: `would not fit, because ${why}.` } }, alsoRight: [] };
+            whyNot: { [wrong]: { name: wrong, why: `would mean it is ${wrong === 'Yes' ? '' : 'not '}taking turns, but ${why}.` } }, alsoRight: [] };
     },
     'ra4-help-scene': (rng) => {
         const [prompt, answer, explain] = pick(rng, RA4_SCENES);
@@ -59134,7 +59137,7 @@ Object.assign(GENERATORS, {
         const act = pick(rng, RA4_DOES[from].filter((x) => yes || x !== 'read stories to the class'));
         const wrong = yes ? 'No' : 'Yes';
         return { type: 'choice', story: null, prompt: `Does ${fsHelperName(h).replace(/^A/, 'a')} ${act}?`, choices: yesNo(rng), answer: yes ? 'Yes' : 'No', ...ra4JobKeys(act), explain: yes ? `Yes. ${fsHelperName(h)} does ${act}.` : `No. ${fsHelperName(h)} does not ${act}. ${fsHelperName(from)} does that.`, visual: null, explainVisual: null,
-            whyNot: { [wrong]: { name: wrong, why: yes ? `would not fit, because that is a job of ${fsHelperName(h).replace(/^A/, 'a')}.` : `would not fit, because ${fsHelperName(from).replace(/^A/, 'a')} does that job.` } }, alsoRight: [] };
+            whyNot: { [wrong]: { name: wrong, why: yes ? `would not fit, because that is a job of ${fsHelperName(h).replace(/^A/, 'a')}.` : `would mean it is the job of ${fsHelperName(h).replace(/^A/, 'a')}, but ${fsHelperName(from).replace(/^A/, 'a')} does that job.` } }, alsoRight: [] };
     },
 });
 Object.assign(GENERATORS, {
@@ -69328,7 +69331,7 @@ const RA4_WRITE = [
     ['list', 'Dad is going to the store for eggs, bread and jam.', 'Which one could help him remember?'], ['list', 'Rosa does not want to forget what to pack.', 'Which one could help her?'], ['list', 'The class needs paper, glue and tape.', 'Which one could help the class remember?'],
     ['card', 'Today is Kai\'s birthday.', 'Which one could you make for Kai?'], ['card', 'Hana\'s friend is sick at home.', 'Which one could Hana make to say, Get well?'], ['card', 'Eli wants to tell Nia, You are a good friend.', 'Which one could Eli make?'],
     ['envelope', 'Priya\'s aunt lives far away, and Priya has news to tell her.', 'Which one could Priya mail?'], ['envelope', 'Luis wrote a letter to his cousin far away.', 'What does the letter go inside?'], ['envelope', 'Zane moved far away and wants to tell his old friend about it.', 'Which one could Zane mail?'],
-    ['stop', 'Children are crossing at the corner, and a car is coming.', 'Which one tells the car what to do?'], ['stop', 'A truck comes to the end of the street.', 'Which one tells it to stop?'], ['stop', 'A bus comes to the corner.', 'Which one tells the driver to stop?'],
+    ['stop', 'Children are crossing at the corner, and a car is coming.', 'Which one tells the car what to do?'], ['stop', 'A truck comes to the end of the street.', 'Which one tells the truck what to do?'], ['stop', 'A bus comes to the corner.', 'Which one tells the driver what to do?'],
 ];
 const RA4_MARKS = { arrow: ['The arrow', 'tells which way to go', [[null, 'Which one tells which way to go?'], ['Omar wants to show the way to the slide.', 'Which mark could Omar draw?'], ['June cannot find the way to the gym.', 'Which mark could help June?']]],
     heart: ['The heart', 'means love', [[null, 'Which one means love?'], ['Priya wants to tell Grandma, I love you.', 'Which mark could Priya draw?'], ['Theo made a card for Mom.', 'Which mark tells Mom that Theo loves her?']]],
@@ -81619,7 +81622,7 @@ function rl2Both(rng) {
     }
     const [seen, gone, name, hid] = hide === 0 ? [b, a, two, one] : [a, b, one, two];
     const near = pick(rng, [gone - 1, gone + 1].filter((x) => x !== seen));
-    return ask({ story: `${all} ${thing} ${where}. ${seen} of them are ${name.split(' ')[0]}, and the rest are ${hid.split(' ')[0]}.`, prompt: `How many ${hid} are there?`, answer: gone, others: [rng() < 0.5 ? all + seen : seen, near], explain: `${seen} + ? = ${all}. The other part is ${gone}, because ${seen} + ${gone} = ${all}.`,
+    return ask({ story: `${all} ${thing} ${where}. ${seen} of them are ${name.split(' ')[0]}, and the rest are ${hid.split(' ')[0]}.`, prompt: `How many ${hid} are there?`, answer: gone, others: [rng() < 0.5 ? all + seen : seen, near], explain: `The other part is ${gone}, because ${seen} + ${gone} = ${all}.`,
         note: (w) => (w === all + seen ? `adds ${seen} and ${all}. But ${all} is all of them already.` : w === seen ? `is how many are ${name.split(' ')[0]}.` : `is one too ${w > gone ? 'many' : 'few'}. Count on from ${seen} to ${all} again.`) });
 }
 const RL2_TEST = {
@@ -106423,7 +106426,7 @@ const qra1Two = (rng, xs, n = 2) => shuffle(rng, xs).slice(0, n);
 const QRA1_POINT = { this: ['near', 1], that: ['far', 1], these: ['near', 2], those: ['far', 2] };
 const qra1Word = (place, n) => Object.keys(QRA1_POINT).find((w) => QRA1_POINT[w][0] === place && QRA1_POINT[w][1] === n);
 const qra1Name = (w, one, many) => `${qucCap(w)} ${QRA1_POINT[w][1] === 2 ? many : one}`;
-const qra1PointWhy = (w, place, n, one, many) => { const [p, m] = QRA1_POINT[w]; return m !== n ? (m === 2 ? `is for more than one, and there is just one ${one}.` : `is for just one, and there are more ${many} than that.`) : p === 'far' ? `is for something far away. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.` : `is for something near. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.`; };
+const qra1PointWhy = (w, place, n, one, many) => { const [p, m] = QRA1_POINT[w]; return m !== n ? (m === 2 ? `is for more than one, and there is just one ${one}.` : `is for just one, and here there is more than one.`) : p === 'far' ? `is for something far away. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.` : `is for something near. Think about where the ${n === 2 ? many : one} ${n === 2 ? 'are' : 'is'}.`; };
 const qra1Point = (rng, place, n, one, many, keep = null) => {
     const right = qra1Word(place, n);
     const rest = Object.keys(QRA1_POINT).filter((w) => w !== right && w !== keep);
@@ -110148,14 +110151,14 @@ Object.assign(GENERATORS, {
         const c = pick(rng, RP1_TINT);
         const choices = shuffle(rng, RP1_TWO[t].slice(0, 2));
         const answer = rp1Tint(t, c);
-        return { type: 'choice', story: RP1_TWO[t][2], prompt: `Tap the ${c} ${t}.`, choices, answer, explain: `This ${t} is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${rp1Else(c)} ${t}`, why: `is ${p3ColorNot(rp1Else(c), c)}.` })), alsoRight: [P3_COLOR_MORE[c]] };
+        return { type: 'choice', namedByColor: true, story: RP1_TWO[t][2], prompt: `Tap the ${c} ${t}.`, choices, answer, explain: `This ${t} is ${c}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${rp1Else(c)} ${t}`, why: `is ${p3ColorNot(rp1Else(c), c)}.` })), alsoRight: [P3_COLOR_MORE[c]] };
     },
     'p3-rb-mat': (rng) => {
         const c = pick(rng, RP1_TINT);
         const [t, u] = shuffle(rng, Object.keys(RP1_TWO));
         const answer = rp1Tint(t, c);
         const choices = shuffle(rng, [answer, rp1Tint(u, rp1Else(c))]);
-        return { type: 'choice', story: `All the ${c} things go on this ${c} mat.`, prompt: 'Which one goes on the mat?', choices, answer, explain: `This ${t} is ${c}, so it goes with the ${c} things.`, visual: { kind: 'swatch', colour: c }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${u}`, why: `is ${rp1Else(c)}, so it goes with the ${rp1Else(c)} things.` })), alsoRight: [`A ${c} circle goes with the ${c} things too.`] };
+        return { type: 'choice', namedByColor: true, story: `All the ${c} things go on this ${c} mat.`, prompt: 'Which one goes on the mat?', choices, answer, explain: `This ${t} is ${c}, so it goes with the ${c} things.`, visual: { kind: 'swatch', colour: c }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${u}`, why: `is ${rp1Else(c)}, so it goes with the ${rp1Else(c)} things.` })), alsoRight: [`A ${c} circle goes with the ${c} things too.`] };
     },
     'p3-rb-like': (rng) => {
         const [what, c, why] = pick(rng, RP1_LIKE);
@@ -110170,7 +110173,7 @@ Object.assign(GENERATORS, {
         const answer = rp1Tint(t, c);
         const wrong = byColor ? rp1Tint(t, rp1Else(c)) : rp1Tint(u, c);
         const choices = shuffle(rng, [answer, wrong]);
-        return { type: 'choice', story: null, prompt: 'Tap the one that matches this one.', choices, answer, explain: `Both are ${c} ${t}s, and they look just alike, so they match.`, visual: { kind: 'icon', name: answer.slice(5), size: 72 }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (byColor ? { name: `The ${rp1Else(c)} ${t}`, why: `is not the same color. It is ${rp1Else(c)}, not ${c}.` } : { name: `The ${c} ${u}`, why: `is the same color, but it is a ${u}, not a ${t}.` })), alsoRight: ['Two socks match when they have the same color and the same stripes or spots.'] };
+        return { type: 'choice', namedByColor: true, story: null, prompt: 'Tap the one that matches this one.', choices, answer, explain: `Both are ${c} ${t}s, and they look just alike, so they match.`, visual: { kind: 'icon', name: answer.slice(5), size: 72 }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (byColor ? { name: `The ${rp1Else(c)} ${t}`, why: `is not the same color. It is ${rp1Else(c)}, not ${c}.` } : { name: `The ${c} ${u}`, why: `is the same color, but it is a ${u}, not a ${t}.` })), alsoRight: ['Two socks match when they have the same color and the same stripes or spots.'] };
     },
     'p3-fm-not': (rng) => {
         const [shape, wrongShape] = shuffle(rng, PATTERN_SHAPES);
@@ -110193,7 +110196,7 @@ Object.assign(GENERATORS, {
         const b = yes ? { shape, colour: c } : byColor ? { shape, colour: c2 } : { shape: other, colour: c };
         const choices = rp1Yes(rng);
         const answer = yes ? 'Yes' : 'No';
-        return { type: 'choice', story: null, prompt: 'Do these two match?', choices, answer, explain: yes ? `Yes. Both are ${c} ${shape}s, the same shape and the same color.` : byColor ? `No. They are the same shape, but one is ${c} and one is ${c2}.` : `No. They are the same color, but one is a ${shape} and one is a ${other}.`, visual: { kind: 'pair', a: { kind: 'item', shape, colour: c }, b: { kind: 'item', ...b } }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean something is different, but the shape and the color are the same.' } : { name: 'Yes', why: `would mean they are just alike, but the ${byColor ? 'colors' : 'shapes'} are not the same.` })), alsoRight: ['A blue triangle matches another blue triangle.'] };
+        return { type: 'choice', story: null, prompt: 'Do these two match?', choices, answer, explain: yes ? `Yes. Both are ${c} ${shape}s, the same shape and the same color.` : byColor ? `No. They are the same shape, but one is ${c} and one is ${c2}.` : `No. They are the same color, but one is a ${shape} and one is a ${other}.`, visual: { kind: 'pair', a: { kind: 'item', shape, colour: c }, b: { kind: 'item', ...b } }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean they do not match, but the shape and the color are the same.' } : { name: 'Yes', why: `would mean they match, but the ${byColor ? 'colors' : 'shapes'} are not the same.` })), alsoRight: ['A blue triangle matches another blue triangle.'] };
     },
     'p3-fm-goes': (rng) => {
         const [shape, other] = shuffle(rng, PATTERN_SHAPES);
@@ -110211,7 +110214,7 @@ Object.assign(GENERATORS, {
         const yes = rng() < 0.5;
         const answer = yes ? 'Yes' : 'No';
         const choices = rp1Yes(rng);
-        return { type: 'choice', story: null, prompt: 'Are these two animals the same?', choices, answer, explain: yes ? `Yes. Both are ${pluralOf(a)}, and they look just alike.` : `No. One is ${aOrAn(a)} ${a} and one is ${aOrAn(b)} ${b}, so they are different.`, visual: { kind: 'pair', a: { kind: 'pic', name: a }, b: { kind: 'pic', name: yes ? a : b } }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean they are different, but they look just alike.' } : { name: 'Yes', why: 'would mean they are the same, but they do not look alike.' })), alsoRight: ['A fox and an owl are different.'] };
+        return { type: 'choice', story: null, prompt: 'Are these two animals the same?', choices, answer, explain: yes ? `Yes. Both are ${pluralOf(a)}, and they look just alike.` : `No. One is ${aOrAn(a)} ${a} and one is ${aOrAn(b)} ${b}, so they are different.`, visual: { kind: 'pair', a: { kind: 'pic', name: a }, b: { kind: 'pic', name: yes ? a : b } }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean they are not the same, but they look just alike.' } : { name: 'Yes', why: 'would mean they are the same, but they do not look alike.' })), alsoRight: ['A fox and an owl are different.'] };
     },
     'p3-ma-two': (rng) => {
         const [a, b] = shuffle(rng, MATCH_THEMES.animals.items);
@@ -110265,7 +110268,7 @@ Object.assign(GENERATORS, {
         const answer = yes ? 'Yes' : 'No';
         const choices = rp1Yes(rng);
         const is = n === 1 ? `There is one ${t}, just one.` : `There are two ${t}s, one, two.`;
-        return { type: 'choice', story: null, prompt: ask === 1 ? `Is there just one ${t}?` : `Are there two ${t}s?`, choices, answer, explain: `${answer}. ${is}`, visual: { kind: 'few', name: t, count: n, near: true }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: ask === 1 ? 'would mean there is not just one, but there is.' : 'would mean there are not two, but there are.' } : { name: 'Yes', why: `would mean there ${ask === 1 ? 'is just one' : 'are two'}, but there ${n === 1 ? 'is just one' : 'are two'}.` })), alsoRight: [n === 1 ? 'Most people have just one nose.' : 'Most people have two hands, one, two.'] };
+        return { type: 'choice', story: null, prompt: ask === 1 ? `Is there just one ${t}?` : `Are there two ${t}s?`, choices, answer, explain: `${answer}. ${is}`, visual: { kind: 'few', name: t, count: n, near: true }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: ask === 1 ? 'would mean there is more than just one, but we count one.' : `would mean there are not two ${t}s, but we count one, two.` } : { name: 'Yes', why: `would mean there ${ask === 1 ? `is just one ${t}` : `are two ${t}s`}, but there ${n === 1 ? 'is just one' : 'are two'}.` })), alsoRight: [n === 1 ? 'Most people have just one nose.' : 'Most people have two hands, one, two.'] };
     },
     'p3-mf-which': (rng) => {
         const t = pick(rng, RP1_COUNT);
@@ -110286,7 +110289,7 @@ Object.assign(GENERATORS, {
         const answer = yes ? 'Yes' : 'No';
         const choices = rp1Yes(rng);
         return { type: 'choice', story: `Count the ${t}s. Count the ${u}s.`, prompt: 'Are they the same number?', choices, answer, explain: yes ? `Yes. ${capFirst(rp1Many(n, t))} and ${rp1Many(m, u)}. They are the same number.` : `No. ${capFirst(rp1Many(Math.max(n, m), n > m ? t : u))} are more than ${rp1Many(Math.min(n, m), n > m ? u : t)}.`, visual: { kind: 'pair', stack: true, a: { kind: 'few', name: t, count: n }, b: { kind: 'few', name: u, count: m } }, explainVisual: null,
-            whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean one group has more, but neither group has more.' } : { name: 'Yes', why: 'would mean neither group has more, but one group does.' })), alsoRight: ['Three circles and three dots are the same number.'] };
+            whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean they are not the same number, but neither group has more.' } : { name: 'Yes', why: 'would mean they are the same number, but one group has more.' })), alsoRight: ['Three circles and three dots are the same number.'] };
     },
     'p3-mf-size': (rng) => {
         const small = randInt(rng, 1, 3);
@@ -110314,7 +110317,7 @@ Object.assign(GENERATORS, {
         const c = pick(rng, ['', '', 'red', 'blue', 'yellow']);
         const answer = yes ? 'Yes' : 'No';
         const choices = rp1Yes(rng);
-        return { type: 'choice', story: null, prompt: 'Is this a triangle?', choices, answer, explain: yes ? 'Yes. Count its corners, one, two, three. It has three straight sides too.' : sh === 'square' ? 'No. It has four corners, so it is a square.' : 'No. It is round, with no corners, so it is a circle.', visual: c ? { kind: 'item', shape: sh, colour: c } : { kind: 'shape', name: sh, variant: look }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean it does not have three corners, but it does.' } : { name: 'Yes', why: `would mean it has three corners, but it ${sh === 'square' ? 'has four' : 'has none'}.` })), alsoRight: [P3_SHAPE_MORE.triangle] };
+        return { type: 'choice', story: null, prompt: 'Is this a triangle?', choices, answer, explain: yes ? 'Yes. Count its corners, one, two, three. It has three straight sides too.' : sh === 'square' ? 'No. It has four corners, so it is a square.' : 'No. It is round, with no corners, so it is a circle.', visual: c ? { kind: 'item', shape: sh, colour: c } : { kind: 'shape', name: sh, variant: look }, explainVisual: null, whyNot: p3WhyNot(choices, answer, () => (yes ? { name: 'No', why: 'would mean it is not a triangle, but it has three corners.' } : { name: 'Yes', why: `would mean it is a triangle, but it has ${sh === 'square' ? 'four corners' : 'no corners'}.` })), alsoRight: [P3_SHAPE_MORE.triangle] };
     },
     'p3-tt-same': (rng) => {
         const sh = pick(rng, ['triangle', 'triangle', 'triangle', 'square', 'circle']);
@@ -110351,6 +110354,11 @@ Object.assign(GENERATORS, {
 });
 function describeChoice(choice, q = null) {
     const raw = String(choice).replace(/#\d+$/, '');
+    if (q && q.namedByColor) {
+        const tint = /^icon:([a-z]+)~(red|blue)-(?:paper|cloth|wood)$/.exec(raw);
+        if (tint)
+            return `the ${tint[2]} ${tint[1]}`;
+    }
     const rpSaid = rp1Said(raw);
     if (rpSaid)
         return rpSaid;
@@ -112278,16 +112286,16 @@ const RP2_PLEASE_GOT = RP2_GOT.flatMap(([x, n]) => [[true, `says, may I have ${x
         wrong: [asking ? [got, 'That one', 'is not so yet, because please is for asking.'] : [wants, 'That one', 'is not so now, because thank you means someone gave it.']] };
 }));
 const RP2_PLEASE_YES = [
-    ['Is it kind to take turns on the slide?', true, 'You take turns, so you both get to play.', 'taking turns is not kind, but it is.'],
+    ['Is it kind to take turns on the slide?', true, 'You take turns, so you both get to play.', 'taking turns is not kind, but you both get to play.'],
     ['Is it kind to push a friend to go first on the slide?', false, 'Pushing can hurt your friend. You can take turns.', 'pushing is kind, but it can hurt your friend.'],
-    ['Is it kind to share a box of blocks?', true, 'You share the blocks, so you can both build.', 'sharing is not kind, but it is.'],
+    ['Is it kind to share a box of blocks?', true, 'You share the blocks, so you can both build.', 'sharing is not kind, but now you can both build.'],
     ['Is it kind to keep all the blocks for yourself?', false, 'Then your friend has nothing to build with.', 'keeping them all is kind, but it leaves your friend with none.'],
-    ['Is it kind to share your crayons with a friend who has none?', true, 'You share, so your friend can draw too.', 'sharing is not kind, but it is.'],
+    ['Is it kind to share your crayons with a friend who has none?', true, 'You share, so your friend can draw too.', 'sharing is not kind, but now your friend can draw too.'],
     ['Is it kind to hide the crayons from a friend?', false, 'Then your friend has nothing to draw with.', 'hiding them is kind, but your friend cannot draw then.'],
     ['Is it kind to grab a new book from a friend?', false, 'Grabbing leaves your friend with no turn.', 'grabbing is kind, but it leaves your friend with no turn.'],
-    ['Is it kind to take turns with the red crayon?', true, 'You take turns, so you both get to use it.', 'taking turns is not kind, but it is.'],
-    ['Do we say please when we ask for a snack?', true, 'Please is the word for asking.', 'please is not for asking, but it is.'],
-    ['Do we say thank you when someone helps us?', true, 'Thank you shows we are glad.', 'we do not say thank you for help, but we do.'],
+    ['Is it kind to take turns with the red crayon?', true, 'You take turns, so you both get to use it.', 'taking turns is not kind, but you both get to use it.'],
+    ['Do we say please when we ask for a snack?', true, 'Please is the word for asking.', 'please is not for asking, but we say it when we want something.'],
+    ['Do we say thank you when someone helps us?', true, 'Thank you shows we are glad.', 'we do not say thank you for help, but it shows that we are glad.'],
     ['Do we say please when someone gives us a snack?', false, 'We say thank you then. Please is for asking.', 'please is for when we get something, but it is for asking.'],
     ['Do we say thank you to ask for a turn?', false, 'We say please to ask for a turn.', 'thank you is for asking, but please is.'],
 ].map(([prompt, yes, explain, why]) => ({ prompt, yes, explain, why }));
@@ -112307,12 +112315,12 @@ const RP2_VOICE_SCENE = [
     ['Grandpa is asleep in his chair.', 'whisper', ['outside'], 'A whisper lets Grandpa keep sleeping.', null],
     ['Your little sister is asleep in her bed.', 'whisper', ['outside'], 'A whisper lets your sister keep sleeping.', rp2Icon('bed')],
     ['You and Mom look for a book in the library.', 'whisper', ['outside'], 'In the library, a whisper lets others read.', rp2Icon('book')],
-    ['You eat lunch beside a friend in the classroom, and you talk.', 'inside', ['outside'], 'Your friend is right beside you, so an inside voice fits.', rp2Icon('plate')],
+    ['You eat lunch from your plate beside a friend in the classroom, and you talk.', 'inside', ['outside'], 'Your friend is right beside you, so an inside voice fits.', rp2Icon('plate')],
     ['You ask your teacher for a pencil in the classroom.', 'inside', ['outside'], 'An inside voice is not too loud and not too soft.', rp2Icon('pencil')],
-    ['You sit with Grandma at the table and tell her about your day.', 'inside', ['outside'], 'Grandma is close, so an inside voice fits.', rp2Icon('cup')],
-    ['You show your drawing to your class in the classroom.', 'inside', ['outside'], 'An inside voice is not too loud and not too soft.', rp2Icon('crayon')],
+    ['You sit with Grandma at the table, each with a cup of milk, and tell her about your day.', 'inside', ['outside'], 'Grandma is close, so an inside voice fits.', rp2Icon('cup')],
+    ['You show your crayon drawing to your class in the classroom.', 'inside', ['outside'], 'An inside voice is not too loud and not too soft.', rp2Icon('crayon')],
     ['Your dog runs far away across the park.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so your dog can hear you.', rp2Icon('dog')],
-    ['Dad is far away on the other side of the park.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so Dad can hear you.', rp2Icon('tree')],
+    ['Dad is far away, by a tall tree on the other side of the park.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so Dad can hear you.', rp2Icon('tree')],
     ['Your friend is far away, flying a kite.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so your friend can hear you.', rp2Icon('kite')],
     ['You want a friend far away on the playground to throw the ball.', 'outside', ['whisper', 'inside'], 'A big outside voice can go far, so your friend can hear you.', rp2Icon('ball')],
 ].map(([story, v, wrong, explain, visual]) => ({ story, prompt: 'Which voice fits?', visual, answer: RP2_VOICE_IS[v], explain,
@@ -112359,7 +112367,7 @@ const RP2_AB = { A: ['Ant', 'Apple', 'Apron', 'Airplane', 'Alligator'], B: ['Bed
 const RP2_AB_SIGN = { A: 'slanted sides that meet at the top', B: 'two round bumps' };
 const RP2_AB_STARTS = ['A', 'B'].flatMap((x) => RP2_AB[x].flatMap((w) => ['A', 'B'].map((ask) => ({ prompt: `Does ${w.toLowerCase()} start with ${ask}?`, about: [w.toLowerCase()], visual: { kind: 'letters', text: w, highlight: 'first' }, yes: ask === x,
     explain: ask === x ? `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.` : `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}, not ${ask}.`,
-    why: ask === x ? `it starts with a different letter, but its first letter is ${x}.` : `its first letter is ${ask}, but it is ${x}.` }))));
+    why: ask === x ? `the word starts with another letter, but its first letter is ${x}.` : `the word starts with ${ask}, but its first letter is ${x}.` }))));
 const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, answer: `print:${right}`,
     explain: `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.`, explainVisual: { kind: 'letters', text: right, highlight: 'first' }, wrong: [[`print:${wrong}`, 'That word', `starts with a letter that has ${RP2_AB_SIGN[x === 'A' ? 'B' : 'A']}.`]] })));
 const RP2_DRAWINGS = { kite: 'I flew my kite!', tower: 'I built a tall tower!', muddy: 'My dog got muddy!' };
@@ -112370,8 +112378,8 @@ const RP2_DRAW_MORE = [['kite', 'Kofi', ['tower', 'muddy']], ['tower', 'Rosa', [
     { story: `${who} wants to tell, ${RP2_DRAWINGS[d]}`, prompt: 'Which drawing could tell it?', answer: `icon:drawing~${d}`, about: [d], explain: `A drawing of ${RP2_DRAWN[d]} tells us, ${RP2_DRAWINGS[d]}`, wrong: others.map((o) => [`icon:drawing~${o}`, `The drawing of ${RP2_DRAWN[o]}`, `tells us, ${RP2_DRAW_ALL[o].replace('!', '.')}`]) }
 ]);
 const RP2_DRAW_DOES = [['kite', 'rain', 'Nia'], ['tower', 'kite', 'Theo'], ['muddy', 'bedtime', 'Mia'], ['outside', 'rain', 'Leo'], ['rain', 'tower', 'Lily'], ['bedtime', 'muddy', 'Diego']].flatMap(([d, o, who]) => [
-    { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `it tells something else, but it shows ${RP2_DRAWN[d]}.` },
-    { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `it shows ${RP2_DRAWN[o]}, but it shows ${RP2_DRAWN[d]}.` }
+    { story: `${who} wants to tell, ${RP2_DRAW_ALL[d]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: true, about: [d], explain: `It shows ${RP2_DRAWN[d]}.`, why: `the drawing tells something else, not ${RP2_DRAWN[d]}.` },
+    { story: `${who} wants to tell, ${RP2_DRAW_ALL[o]}`, prompt: 'Does this drawing tell it?', visual: writeDrawing(d), yes: false, about: [d], explain: `It shows ${RP2_DRAWN[d]}. It tells us, ${RP2_DRAW_ALL[d]}`, why: `the drawing shows ${RP2_DRAWN[o]}, not ${RP2_DRAWN[d]}.` }
 ]);
 const RP2_DRAW_FOR = [
     ['list', 'Grandma needs eggs and bread, and she does not want to forget.', 'What can she write?'], ['list', 'Dad has six things to buy at the store.', 'What can help him remember?'], ['list', 'Nia and Mom plan what to buy for soup.', 'What can they write?'],
@@ -112400,7 +112408,7 @@ const RP2_BOOK_DO = [
     const [w, why] = { front: ['back', 'is where the book ends.'], back: ['front', 'is where the book starts.'], top: ['bottom', 'is where we stop reading.'], bottom: ['top', 'is where we start reading.'] }[a];
     return { prompt, about: [{ top: 'start', bottom: 'stop' }[a] || a], answer: `At the ${a}`, explain, wrong: [[`At the ${w}`, `The ${w}`, why]] };
 });
-const RP2_NAMES = { Max: 'M', Sofia: 'S', Bella: 'B' };
+const RP2_NAMES = { Max: 'M', Sergio: 'S', Bella: 'B' };
 const RP2_ALL_NAMES = { ...LW3_NAMES, ...RP2_NAMES };
 const rp2Others = (x) => LW3_LETTERS.filter((y) => y !== x);
 const rp2Print = (n) => ({ kind: 'print', text: n });
@@ -112416,7 +112424,16 @@ const RP2_TAP = { sun: ['Does it shine in the day?', 'cup'], fish: ['Does it swi
 const RP2_TAP_SAYS = { sun: 'The sun shines in the day', moon: 'The moon is up in the sky', fish: 'A fish swims in the water', tree: 'A tree grows tall, with a trunk', cup: 'We drink from a cup', cloud: 'A cloud floats high in the sky', rain: 'Rain falls from the clouds', bird: 'A bird has wings', pizza: 'We cut a pizza into slices to eat it', flower: 'A flower grows on a plant' };
 const RP2_TAP_WORD = { sun: 'The sun', moon: 'The moon', fish: 'A fish', tree: 'A tree', cup: 'A cup', cloud: 'A cloud', rain: 'Rain', bird: 'A bird', pizza: 'A slice of pizza', flower: 'A flower' };
 const RP2_TAP_NAME = Object.keys(RP2_TAP_WORD).map((x) => ({ prompt: 'What is this?', about: [x], visual: rp2Icon(x), answer: RP2_TAP_WORD[x], explain: `${RP2_TAP_SAYS[x]}.`, wrong: Object.keys(RP2_TAP_WORD).filter((o) => o !== x && !(x === 'rain' && o === 'cloud') && !(x === 'cloud' && o === 'rain')).map((o) => [RP2_TAP_WORD[o], RP2_TAP_WORD[o], `is not in this picture. ${RP2_TAP_SAYS[o]}.`]) }));
-const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${/^Do we/.test(ask) ? 'we do' : /^Is/.test(ask) ? 'it is' : 'it does'} not, but ${RP2_TAP_SAYS[pic].charAt(0).toLowerCase()}${RP2_TAP_SAYS[pic].slice(1)}.` : `${/^Do we/.test(ask) ? 'we do' : /^Is/.test(ask) ? 'it is' : 'it does'}, but this is ${RP2_TAP_WORD[pic].charAt(0).toLowerCase()}${RP2_TAP_WORD[pic].slice(1)}.` })));
+const rp2Small = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+const rp2Tells = (ask, yes) => {
+    const rest = ask.replace(/^(?:Do we|Does it|Is it) /, '').replace(/\?$/, '');
+    if (/^Is/.test(ask))
+        return `it is ${yes ? '' : 'not '}${rest}`;
+    if (/^Do we/.test(ask))
+        return `we ${yes ? '' : 'do not '}${rest}`;
+    return yes ? `it ${rest.replace(/^\w+/, (v) => (v === 'have' ? 'has' : `${v}s`))}` : `it does not ${rest}`;
+};
+const RP2_TAP_CAN = Object.entries(RP2_TAP).flatMap(([x, [ask, no]]) => [[x, true], [no, false]].map(([pic, yes]) => ({ prompt: ask, visual: rp2Icon(pic), yes, explain: `${RP2_TAP_SAYS[pic]}.`, about: [pic], why: yes ? `${rp2Tells(ask, false)}, but ${/^Does/.test(ask) ? `${rp2Small(RP2_TAP_WORD[pic])} does` : /^Do we/.test(ask) ? `we do ${pic === 'cup' ? 'drink from a cup' : 'cut a pizza'}` : rp2Small(RP2_TAP_SAYS[pic])}.` : `${rp2Tells(ask, true)}, but this is ${rp2Small(RP2_TAP_WORD[pic])}.` })));
 const rp2Fair = (rng, rows) => { const yes = rng() < 0.5; return rp2Yes(rng, pick(rng, rows.filter((r) => r.yes === yes))); };
 Object.assign(GENERATORS, {
     'ra2-help-feel': (rng) => rp2Ask(rng, pick(rng, RP2_HELP_FEEL)),
@@ -112440,11 +112457,9 @@ Object.assign(GENERATORS, {
     'ra2-book-which': (rng) => rp2Ask(rng, { story: 'Look at these two.', ...pick(rng, RP2_BOOK_WHICH) }),
     'ra2-book-way': (rng) => rp2Fair(rng, RP2_BOOK_WAY),
     'ra2-book-do': (rng) => rp2Ask(rng, pick(rng, RP2_BOOK_DO)),
+    'ra2-look-first': (rng) => rp2Ask(rng, pick(rng, RP2_LOOK_NAMES.filter((r) => !r.heardName))),
     'ra2-look-names': (rng) => {
-        const row = pick(rng, RP2_LOOK_NAMES);
-        const q = rp2Ask(rng, row);
-        if (!row.heardName)
-            return q;
+        const q = rp2Ask(rng, pick(rng, RP2_LOOK_NAMES.filter((r) => r.heardName)));
         return { ...q, printedStory: 'Listen to the name.', printed: 'Which letter does the name start with?', explainVisual: lsLetter(q.answer), whyNot: Object.fromEntries(Object.entries(q.whyNot).map(([c, w]) => [c, { ...w, printedWhy: 'does not say the sound the name starts with.' }])) };
     },
     'ra2-look-twin': (rng) => rp2Ask(rng, pick(rng, RP2_LOOK_TWIN)),
@@ -124513,7 +124528,7 @@ const WONDER = [
         simple: [
             { voice: 'A scientist says', says: 'My lettuce was gone, and I was mad. Dad and I found tracks and a gap under the fence. Technically, I had my rabbit.' },
             { voice: 'An artist says', says: 'I saw the rabbit at sunrise, with Mom. Light came pink through his ears. I was mad, and I could not stop looking.' },
-            { voice: 'A grandparent of faith says', says: 'A rabbit ate Grandmother\'s peas, and she was mad! That night she gave thanks for what was left. She did not thank the rabbit.' },
+            { voice: 'A grandparent of faith says', says: 'A rabbit ate Grandmother\'s peas, and she was mad! That night she was thankful for what was left. She did not thank the rabbit.' },
             { voice: 'A skeptic says', says: 'I called the rabbit a thief. Then I wondered. Did he know the carrots were mine? I think wrong needs knowing. I stayed sad.' },
         ],
         perspectives: [
@@ -129392,9 +129407,9 @@ const COURSE_GAMES = {
     'listen-and-point-pk3': ['path-circles', 'steps-party'],
     'art-3': ['mix-art-3'],
     'art-4': ['mix-art-4'],
-    'science-k': ['catch-circles', 'shade-science-k', ...(SORT_IT_AGAIN ? ['sort-size'] : [])],
+    'science-k': ['shade-science-k', 'sort-size'],
     'science-1': ['ramp-science-1'],
-    'civics-k': ['parade-civics-k', ...(SORT_IT_AGAIN ? [] : ['sort-size'])],
+    'civics-k': ['parade-civics-k'],
     'history-k': ['pairs-history-k'],
     'civics-1': ['path-goods'],
     'arts-1': ['spot-arts-1'],
@@ -129454,7 +129469,7 @@ const COURSE_GAMES = {
     'science-2': ['pairs-more'],
     'first-steps-pk': ['pairs-first-steps', 'dots-fish', 'drum-first-steps'],
     'first-sounds-pk': ['spot-first-sounds', 'hitch-first-sounds'],
-    'counting-k': ['maze-small', 'ten-counting-k'],
+    'counting-k': ['maze-small', 'ten-counting-k', 'catch-circles'],
     'letters-k': ['swap-letters-k'],
     'stories-k': ['jigsaw-stories-k'],
     'writing-1': ['buckets-writing-1'],
@@ -129462,25 +129477,13 @@ const COURSE_GAMES = {
     'writing-k': ['pairs-writing-k'],
 };
 const GAME_MOVES = [
-    { game: 'jump-sums', from: 'music-1', to: 'adding-1', moved: true },
-    { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k', moved: true },
-    { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1', moved: true },
-    { game: 'catch-circles', from: 'science-k', to: 'counting-k', after: 'shapes', moved: true },
-    { game: 'balance-ten', from: 'science-1', to: 'adding-1', after: 'the-equal-sign', moved: true },
-    { game: 'sort-size', from: 'civics-k', to: 'science-k', after: 'sort-by-looks', moved: true },
+    { game: 'jump-sums', from: 'music-1', to: 'adding-1' },
+    { game: 'pairs-shapes', from: 'letters-k', to: 'psychology-k' },
+    { game: 'jigsaw-9', from: 'reading-1', to: 'shapes-1' },
+    { game: 'catch-circles', from: 'science-k', to: 'counting-k' },
+    { game: 'balance-ten', from: 'science-1', to: 'adding-1' },
+    { game: 'sort-size', from: 'civics-k', to: 'science-k' },
 ];
-function moveGames(moves, courseGames, games) {
-    for (const m of moves)
-        if (m.moved) {
-            courseGames[m.from] = (courseGames[m.from] || []).filter((id) => id !== m.game);
-            if (!(courseGames[m.to] || []).includes(m.game))
-                courseGames[m.to] = [...(courseGames[m.to] || []), m.game];
-            const g = games.find((x) => x.id === m.game);
-            if (g && m.after)
-                g.after = m.after;
-        }
-}
-moveGames(GAME_MOVES, COURSE_GAMES, GAMES);
 const STARTER_GAMES = ['dots-star', 'pong'];
 const DAY_ONE_EXCEPTIONS = ['path-circles'];
 const DAY_ONE_BEFORE_LESSON = [...DAY_ONE_EXCEPTIONS, 'dots-kite'];
@@ -129528,7 +129531,7 @@ function courseGameOpen(progress, course) {
 }
 function keptGames(events, enrolled = null, progress = deriveProgress(events)) {
     const played = new Set(activeEvents(events).filter((e) => e.type === 'played' && e.game).map((e) => e.game));
-    return GAME_MOVES.filter((m) => m.moved && (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseGameOpen(progress, getCourse(m.from)))).map((m) => m.game);
+    return GAME_MOVES.filter((m) => (!enrolled || enrolled.has(m.from)) && (played.has(m.game) || courseGameOpen(progress, getCourse(m.from)))).map((m) => m.game);
 }
 function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
     const progress = deriveProgress(events);
@@ -158112,6 +158115,12 @@ const COLOR_PAGES = {
     'songs-we-stand-for': ['D687', 'A child with a hand over the heart looking up at a flag on a tall pole, with a second child in a wheelchair beside, a drum on the grass and birds above'],
     'they-saw-a-need': ['D688', 'A printer in an apron pulling the long handle of a big wooden printing press, blank sheets of paper hanging on a string across the shop, a pair of round glasses on the table and a cat asleep on a stack of paper'],
     'women-who-served': ['D689', 'Four women in Army jackets and caps in a row beside a big truck, one holding a wrench, one a telephone, one a sack of mail and one a basket of bread, with round hills and a tree behind'],
+    'this-that-these-those': ['D690', 'A girl with long hair standing beside one big hat on a tree stump and pointing at two hats on a fence far across a field, a winding path between them, a dog asleep in the grass and a row of round hills behind'],
+    'he-runs-we-run': ['D691', 'Four children around a raised garden bed full of round cabbages and tall bean plants, one pouring water from a watering can, two digging with small spades and one carrying a basket of tomatoes, a striped hen by the path and a shed behind'],
+    'a-few-more-little-words': ['D692', 'A frog in the middle of a big hop from an open box to the grass, a kite leaning on the box, a drum, three round flowers and a snail on a leaf nearby'],
+    'three-at-the-start': ['D693', 'A shelf by a window with a round fish bowl holding a small squid and a shrimp, a big coil spring, three spotted shells in a row and a little plant sprout in a striped pot'],
+    'care-for-the-land-k': ['D694', 'A farmer in a wide hat and a girl walking beside a field covered with short leafy plants, a row of tall trees along the far edge, a big pile of leaves by a barn and a tractor'],
+    'a-map-of-long-ago': ['D695', 'A girl and her grandmother at a round table looking down at a big old map with small houses, a wavy stream and a hill drawn on it, a stack of books, a striped teapot and a cat on a chair'],
 };
 STORIES["red-and-blue"].audio = ["[cheerful] Mia had a bucket of red balls, red like a strawberry. [playful] Sam had a bucket of blue balls, blue like the sky.", "[excited] They tipped both buckets out on the grass, and the balls rolled together into one jumble.", "[warmly] Time to tidy up, said Mia's mom. [puzzled] Mia looked at the jumble and scratched her head. Which balls are mine? she asked.", "[thoughtful] She picked up one ball and felt it, and then another. [slowly] They were the same size and the same shape, and they felt the same.", "[gently] Colors help us tell things apart, said Mia's mom. [curious] Mia looked again, [delighted] and she grinned. Mine are the red ones! she said.", "[proud] Mia put the red ones together in her bucket, and Sam put the blue ones together in his.", "[slowly, warmly] Red and blue are colors. Colors help us tell things apart and sort them into groups."];
 STORIES["find-the-match"].audio = ["[excited] Snow! Leo wanted to go out, so he needed his mittens. [curious] He found one, and it was red.", "[worried] One mitten, but two hands, so one hand would be cold. [whispering] Where was the other one?", "[rushed] Leo tipped the basket over, and out came mittens and gloves of every kind. [amazed] Blue ones, black ones and striped ones.", "[thoughtful] He held up a blue mitten, the same shape as his, but not the same color. [curious] Then he found a red glove with fingers. [disappointed] Same color, but not the same shape!", "[gasps] At last he saw it, a red mitten, just like the first. He put them side by side, the same shape and the same color. [delighted] A match!", "[happy] Two red mittens meant two warm hands, and Leo ran out to play in the snow with Dad.", "[slowly, warmly] The same means just alike, the same shape and the same color."];
@@ -158540,7 +158549,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-30 11:33 PM CST';
+const BUILD_STAMP = '2026-12-31 04:07 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -200616,14 +200625,13 @@ function PairsGame({ game, round, demo = false }) {
         })),
         react_1.default.createElement(Done, { show: found.length === cards.length })));
 }
-function SortGame({ game, round, demo = false }) {
-    const byColour = game.by === 'color';
-    const binColour = (bin) => (byColour ? (bin === 0 ? SWATCH.red : SWATCH.blue) : B.muted);
-    const binWash = (bin) => (byColour ? (bin === 0 ? '#FAEAEA' : '#E9EFF7') : 'transparent');
+function SortGame({ round, demo = false }) {
+    const binColour = (bin) => (bin === 0 ? SWATCH.red : SWATCH.blue);
+    const binWash = (bin) => (bin === 0 ? '#FAEAEA' : '#E9EFF7');
     const items = (0, react_1.useMemo)(() => {
         const rnd = lcg(round * 104729 + 5);
         const shapes = ['circle', 'square', 'triangle'];
-        const list = [0, 1, 2, 3, 4, 5].map((i) => (game.by === 'size' ? { id: i, bin: i % 2, shape: shapes[i % 3], colour: B.green, big: i % 2 === 0 } : { id: i, bin: i % 2, shape: shapes[i % 3], colour: i % 2 === 0 ? SWATCH.red : SWATCH.blue, big: false }));
+        const list = [0, 1, 2, 3, 4, 5].map((i) => ({ id: i, bin: i % 2, shape: shapes[i % 3], colour: i % 2 === 0 ? SWATCH.red : SWATCH.blue }));
         return shuffle(rnd, list).map((it, k) => ({ ...it, x: 18 + (k % 3) * 32, y: 16 + Math.floor(k / 3) * 24 }));
     }, [game, round]);
     const [placed, setPlaced] = (0, react_1.useState)({});
@@ -200646,8 +200654,7 @@ function SortGame({ game, round, demo = false }) {
         const bin = drag.y > 64 ? (drag.x < 50 ? 0 : 1) : -1;
         if (bin === it.bin) {
             setPlaced({ ...placed, [it.id]: bin });
-            if (byColour)
-                speak(bin === 0 ? 'Red' : 'Blue');
+            speak(bin === 0 ? 'Red' : 'Blue');
         }
         else if (bin !== -1) {
             setShake(it.id);
@@ -200656,21 +200663,22 @@ function SortGame({ game, round, demo = false }) {
         setDrag(null);
     };
     const inBin = (bin) => items.filter((it) => placed[it.id] === bin);
-    const sortWhat = (bin) => (byColour ? (bin === 0 ? 'red' : 'blue') : bin === 0 ? 'big' : 'small');
+    const sortWhat = (bin) => (bin === 0 ? 'red' : 'blue');
     const demoNext = demo ? [0, 1].map((bin) => items.find((it) => placed[it.id] === undefined && it.bin === bin) || null) : [null, null];
     const demoMarked = (it) => !!demoNext[it.bin] && demoNext[it.bin].id === it.id;
     const spot = (it) => { const p = placed[it.id]; if (p !== undefined)
-        return [(p === 0 ? 12 : 60) + inBin(p).indexOf(it) * (byColour ? 14.5 : 12), 84]; if (drag && drag.id === it.id)
+        return [(p === 0 ? 12 : 60) + inBin(p).indexOf(it) * 14.5, 84]; if (drag && drag.id === it.id)
         return [drag.x, drag.y]; return [it.x, it.y]; };
     return (react_1.default.createElement("div", { ref: boxRef, className: "edu-game-box", style: { ...GAME_BOX }, onPointerMove: move, onPointerUp: drop, onPointerCancel: drop },
-        [0, 1].map((bin) => (react_1.default.createElement("div", { key: bin, "data-sort-bin": byColour ? (bin === 0 ? 'red' : 'blue') : bin, "data-demo-drop": demoNext[bin] ? '' : undefined, "data-demo-what": demo ? sortWhat(bin) : undefined, style: { position: 'absolute', left: bin === 0 ? '4%' : '52%', top: '66%', width: '44%', height: '30%', border: `3px dashed ${binColour(bin)}`, background: binWash(bin), borderRadius: 14, boxSizing: 'border-box' } },
-            react_1.default.createElement("span", { style: { position: 'absolute', left: 6, top: 4, opacity: byColour ? 1 : 0.55, lineHeight: 0 } }, game.by === 'size' ? react_1.default.createElement(ShapePic, { name: "circle", size: bin === 0 ? 30 : 16, color: B.muted }) : react_1.default.createElement(Swatch, { colour: bin === 0 ? 'red' : 'blue', size: 22 }))))),
+        [0, 1].map((bin) => (react_1.default.createElement("div", { key: bin, "data-sort-bin": sortWhat(bin), "data-demo-drop": demoNext[bin] ? '' : undefined, "data-demo-what": demo ? sortWhat(bin) : undefined, style: { position: 'absolute', left: bin === 0 ? '4%' : '52%', top: '66%', width: '44%', height: '30%', border: `3px dashed ${binColour(bin)}`, background: binWash(bin), borderRadius: 14, boxSizing: 'border-box' } },
+            react_1.default.createElement("span", { style: { position: 'absolute', left: 6, top: 4, lineHeight: 0 } },
+                react_1.default.createElement(Swatch, { colour: sortWhat(bin), size: 22 }))))),
         items.map((it) => {
             const [x, y] = spot(it);
             const stuck = placed[it.id] !== undefined;
             return (react_1.default.createElement("div", { key: it.id, "data-demo-drag": demoMarked(it) ? '' : undefined, "data-demo-what": demoMarked(it) ? sortWhat(it.bin) : undefined, onPointerDown: (e) => start(it, e), style: { position: 'absolute', left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)', cursor: stuck ? 'default' : 'grab', touchAction: 'none', lineHeight: 0, transition: drag && drag.id === it.id ? 'none' : 'left 0.2s ease, top 0.2s ease' } },
                 react_1.default.createElement("span", { className: shake === it.id ? 'edu-wobble edu-own-edge' : undefined, style: { display: 'inline-block', lineHeight: 0, borderRadius: 999, boxShadow: shake === it.id ? '0 0 0 3px ' + B.clay : 'none' } },
-                    react_1.default.createElement(ShapePic, { name: it.shape, size: it.big ? 58 : byColour ? colourSize : 34, color: it.colour }))));
+                    react_1.default.createElement(ShapePic, { name: it.shape, size: colourSize, color: it.colour }))));
         }),
         react_1.default.createElement(Done, { show: items.every((it) => placed[it.id] !== undefined) })));
 }
@@ -207539,7 +207547,7 @@ function gameInstructionsAll(game) {
     if (game.kind === 'sort' && game.by === 'again')
         return 'Sort the six things into the two boxes. Drag each one, or tap it and then tap a box. Each box has a sign that shows what goes in it: a color, a shape, or what the things are made of. When all six are in, mix them up, and sort the same things a new way. A thing for the other box stays where it was, and you can try again. Two sets, two sorts each.';
     if (game.kind === 'sort')
-        return game.by === 'size' ? 'Drag each big shape to the box with the big circle and each small shape to the box with the little circle. When they are all sorted, you win!' : 'Drag each red shape to the red box and each blue shape to the blue box. When each one is sorted, you win!';
+        return 'Drag each red shape to the red box and each blue shape to the blue box. When each one is sorted, you win!';
     return { sprint: 'Sixty seconds. Questions from your own lessons come one after another; tap the answer and the next one appears. A right answer is a point, a wrong one takes a point away, and three right in a row starts a streak. Beat your best.', order: 'The steps are shuffled. Tap them in the order they happen, first to last. Tap a numbered step to take back its number and the ones after it. When every step has a number, a right order moves on and the steps from the first mistake on come loose to try again. On a timeline, the dates appear once the set is in order, and the clock waits while you read them. Three sets, and the clock counts up, so race yourself.', dots: 'Tap the dots in order, 1, 2, 3, and a picture appears. Count along as each dot says its number. The gold dot is the next one, and a wrong dot gets a red-brown ring.', pairs: `Tap two cards. If the pictures match, they stay up. If not, they turn back over. ${game.aloud ? 'Say what each picture is, out loud, because saying it helps you remember it. ' : ''}Find every pair.`, maze: 'Drag the dot to the star without crossing a wall.', jigsaw: 'Drag each piece to where it belongs until the picture is whole.', pong: 'Slide the paddle to hit the ball back. Miss, and the ball resets. See how many hits you can keep going.' }[game.kind] || 'Tap to play.';
 }
 function FoldEnd({ label, onCollapse }) {

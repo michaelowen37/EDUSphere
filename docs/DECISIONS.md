@@ -11927,6 +11927,15 @@ Its records were finished before the last hours of its delivery, so these are wr
 - George Washington has 19 lines, one over the usual 18, so that three places on one map stay in one lesson.
 - The mazes are plain fun and stand for no lesson.
 
+### The checks
+
+- **What holds the grown banks.** Every pre-K question's answer is worked out again by the test's own table, and a wrong key has a check that fails without it (61,364 questions, each keyed wrong and caught). Whether a wrong choice is fair in a child's own world was judged by eye, by KA, KB and KC with the answers hidden, and only on the 43 lessons they read.
+- **What holds the games.** Each game's rule, its deals and a guesser's score has a check that fails without it, a wrong board planted. How a game looks and feels in a hand was seen by eye on screenshots only, by its maker.
+- **What holds the six new lessons.** Each kind of question is asked on a line first, with a check that fails without it; a lesson line's words match its picture. The facts of the land and of Plymouth were read by eye against a page each (reports/acr.md).
+- **What the join found.** The rules test and tests/scripts, run on the joined tree, found faults no builder had met: reasons with no word of their question, two children with near names, three letters banks silent on a device with no voice, a picture of boots nobody had drawn, a coloring page's painting on the wrong line, and short, even lines in fourteen lessons. Each is mended, and each has a check that fails without it, the one that found it. The new wording itself was read by eye by the joiner alone (JX, Opus 5.6), and no second reader has seen it.
+- **Screen words.** Changed: the questions and reasons of the banks above, the lines of the grown and new lessons, the five games' welcomes, helps and boards, six short stories, the Wonder questions and What's new. READS_RA
+- **The pass packet.** None was made with node tools/pass-packet.mjs --task. In its place the builders had plan-ra.md (21,950 bytes), rules-ra.md (19,268) and the briefs brief-ra1.md to brief-ra4.md (24,623 in all), the parts that touched their work read whole. No reader kept the two counts, so the joiner traced the kinds of fault the join found. Findings traced to a line the packet left out: 3 (one name for one child in all of pre-K; the grown-up's card for a new letters bank; short, even lines in a pre-K lesson). Findings whose rule was in the packet and was missed: 2 (a yes or no reason names a word of its question; a bank says what it is about, by its keys).
+
 ### Tests and tools
 
 - **The scoreboard.** New beside old:

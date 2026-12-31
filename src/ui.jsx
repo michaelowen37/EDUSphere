@@ -3386,6 +3386,7 @@ const ICON_LOOKS = {
   'cup~wood': ({ dk, uid }) => <QRS3Thing look="cup~wood" dk={dk} uid={uid} />,
   'hat~blue-cloth': ({ dk, uid }) => <QRS3Thing look="hat~blue-cloth" dk={dk} uid={uid} />,
   'hat~red-paper': ({ dk, uid }) => <QRS3Thing look="hat~red-paper" dk={dk} uid={uid} />,
+  'hat~red-cloth': ({ dk, uid }) => <QRS3Thing look="hat~red-cloth" dk={dk} uid={uid} />,
   'hat~yellow-paper': ({ dk, uid }) => <QRS3Thing look="hat~yellow-paper" dk={dk} uid={uid} />,
   'plate~blue-glass': ({ dk, uid }) => <QRS3Thing look="plate~blue-glass" dk={dk} uid={uid} />,
   'plate~blue-paper': ({ dk, uid }) => <QRS3Thing look="plate~blue-paper" dk={dk} uid={uid} />,

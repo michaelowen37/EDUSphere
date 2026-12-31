@@ -18290,54 +18290,54 @@ STORIES['travis-at-the-alamo'] = {
 };
 // End of pass QW (writer WQ4), stories.
 // Pass RA (writer SW): six module stories for the six new lessons of engineers RL1 and RL2.
-// Four boots by the door (this-that-these-those, pass RA, writer SW): a girl on the top stair calls for those boots and her little brother brings the wrong things, since those only points; she hops over, touches them and says these, and then finds that the same boots are these to her and those to him. Makena and Jomo are one-offs of this story.
+// Four boots by the door (this-that-these-those, pass RA, writer SW): a girl on the bottom stair calls for those boots and her little brother brings the wrong things, since those only points; she hops over, touches them and says these, and then finds that the same boots are these to her and those to him. Makena and Jomo are one-offs of this story.
 STORIES['this-that-these-those'] = {
   about: 'a rainy day, four boots far down the hall, and a little brother who brought back everything but the right ones',
-  more: [{ serial: 'S6121', after: 1, alt: 'Her little brother coming back up the hall, hugging two big green boots' }, { serial: 'S6122', after: 2, alt: 'The little brother holding up an umbrella, the girl pointing past him' }, { serial: 'S6123', after: 3, alt: 'The girl crouching by the door with one hand on each small red boot' }, { serial: 'S6124', after: 5, alt: 'The little brother on the top stair now, pointing down the hall at the girl and the boots, both of them laughing' }],
+  more: [{ serial: 'S6121', after: 1, alt: 'Her little brother coming back up the hall, hugging two big green boots' }, { serial: 'S6122', after: 2, alt: 'The little brother holding up an umbrella, the girl pointing past him' }, { serial: 'S6123', after: 3, alt: 'The girl crouching by the door with one hand on each small red boot' }, { serial: 'S6124', after: 5, alt: 'The little brother on the bottom stair now, pointing down the hall at the girl and the boots, both of them laughing' }],
   title: 'Four boots by the door', art: 'S6120', cast: [],
-  alt: 'A girl on the top stair with one sock on, pointing down a long hall at four boots by the door',
+  alt: 'A girl on the bottom stair with one sock on, pointing down a long hall at four boots by the door',
   words: [
-    'Rain drummed on the roof. Makena sat on the top stair with one sock on. Four boots stood by the door, way down the hall.',
+    'Rain drummed on the roof. Makena sat on the bottom stair with one sock on. Four boots stood by the door, way down the hall.',
     'Bring me those boots, please! she called. Her little brother Jomo trotted off. He came back with two big green boots, and both were Dad\'s.',
     'Not those boots, said Makena. Those boots! She pointed so hard that her arm shook. Jomo looked along her finger, and he brought her the umbrella.',
     'Makena hopped down the hall on her sock foot, thump, thump, thump. She put one hand on each small red boot. These boots! said Makena. From far away I can only point, but up close I can touch them!',
-    'By now, Jomo sat on the top stair. He pointed down the hall at her. Those boots? he asked.',
+    'By now, Jomo sat on the bottom stair. He pointed down the hall at her. Those boots? he asked.',
     'Makena laughed. They are these boots to me and those boots to you, said Makena. They are the same boots, and we are both right!',
     'These is for more than one, and near. Those is for more than one, and far. When you move, the word can change.',
   ],
   audio: [
-    '[rain drumming on a roof] [cheerful] Rain drummed on the roof. Makena sat on the top stair with one sock on. Four boots stood by the door, way down the hall.',
+    '[rain drumming on a roof] [cheerful] Rain drummed on the roof. Makena sat on the bottom stair with one sock on. Four boots stood by the door, way down the hall.',
     '[in a clear, bossy voice] Bring me those boots, please! she called. [calmly] Her little brother Jomo trotted off. [amused] He came back with two big green boots, and both were Dad\'s.',
     '[in a clear, bossy voice] Not those boots, said Makena. Those boots! [calmly] She pointed so hard that her arm shook. [amused] Jomo looked along her finger, and he brought her the umbrella.',
     '[pause] [calmly] Makena hopped down the hall on her sock foot, thump, thump, thump. She put one hand on each small red boot. [in a clear, bossy voice, delighted] These boots! said Makena. From far away I can only point, but up close I can touch them!',
-    '[calmly] By now, Jomo sat on the top stair. He pointed down the hall at her. [in a small, high voice] Those boots? he asked.',
+    '[calmly] By now, Jomo sat on the bottom stair. He pointed down the hall at her. [in a small, high voice] Those boots? he asked.',
     '[warmly] Makena laughed. [in a clear, bossy voice, delighted] They are these boots to me and those boots to you, said Makena. They are the same boots, and we are both right!',
     '[slowly, warmly] These is for more than one, and near. Those is for more than one, and far. When you move, the word can change.',
   ],
 };
-// The s that fell off (he-runs-we-run, pass RA, writer SW): every line of the rowboat's little book says Grandpa rows, until the day a girl rows with him and writes We rows; it bumps when she reads it out, and she finds that one rows and two row, rubs the s out and saves it for Grandpa naps on Thursday. Rahel is a one-off of this story.
+// A bump in the blue book (he-runs-we-run, pass RA, writer SW): every line of the rowboat's little book says Grandpa rows, until the day a girl rows with him and writes We rows; it bumps when she reads it out, and she finds that one rows and two row, rubs the s out and saves it for Grandpa naps on Thursday. Rahel is a one-off of this story.
 STORIES['he-runs-we-run'] = {
-  about: 'a rowboat, a little blue book with one line a day, and a letter that had to come off',
+  about: 'a rowboat, a little blue book with one line a day, and a line that bumped',
   more: [{ serial: 'S6126', after: 1, alt: 'The girl sitting in the boat with the open book while her grandpa rows' }, { serial: 'S6127', after: 2, alt: 'The girl and her grandpa rowing together, one oar each, toward the lily pads' }, { serial: 'S6128', after: 4, alt: 'The girl frowning at the open book, tapping the pencil on her chin' }, { serial: 'S6129', after: 5, alt: 'The girl holding up the pencil with a grin, her grandpa laughing' }],
-  title: 'The s that fell off', art: 'S6125', cast: [],
+  title: 'A bump in the blue book', art: 'S6125', cast: [],
   alt: 'A small rowboat tied at a dock, a little blue book and a pencil on its seat',
   words: [
     'Grandpa\'s rowboat had a little blue book. Every day, somebody wrote one line in it.',
-    'Rahel read the old lines, and every one was the same. Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. Grandpa always rowed, and Rahel always sat on the back seat and watched the ducks.',
+    'Rahel read the old lines, and every one started the same way. Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. Grandpa always rowed, and Rahel sat in the back in her life vest and watched the ducks.',
     'But on Wednesday, Grandpa handed her an oar. They pulled together, splash, splash, all the way to the lily pads. Then Rahel got the pencil.',
     'She wrote, We rows on Wednesday. She read it out loud, and it bumped like a boat on a rock. She read it louder, and it still bumped!',
     'Rahel tapped the pencil on her chin. Grandpa is just one, so he rows, said Rahel. But we are two. We row, and that s has to come right off!',
     'She rubbed it out. Where did that s go? asked Grandpa. I am saving it, said Rahel. Tomorrow I will write, Grandpa naps on Thursday.',
-    'He, she and it want that s. I, you, we and they go without it. And the name of a day gets a capital, every time.',
+    'He, she and it want that s. I, you, we and they go without it.',
   ],
   audio: [
     '[cheerful] Grandpa\'s rowboat had a little blue book. Every day, somebody wrote one line in it.',
-    '[calmly] Rahel read the old lines, and every one was the same. [slowly] Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. [glum] Grandpa always rowed, and Rahel always sat on the back seat and watched the ducks.',
+    '[calmly] Rahel read the old lines, and every one started the same way. [slowly] Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. [glum] Grandpa always rowed, and Rahel sat in the back in her life vest and watched the ducks.',
     '[delighted] But on Wednesday, Grandpa handed her an oar. [oars splashing in water] They pulled together, splash, splash, all the way to the lily pads. [calmly] Then Rahel got the pencil.',
     '[carefully] She wrote, We rows on Wednesday. [puzzled] She read it out loud, and it bumped like a boat on a rock. She read it louder, and it still bumped!',
     '[pause] [thoughtful] Rahel tapped the pencil on her chin. [in a quick, bright voice, slowly] Grandpa is just one, so he rows, said Rahel. But we are two. [in a quick, bright voice, delighted] We row, and that s has to come right off!',
     '[calmly] She rubbed it out. [in a slow, rumbly voice] Where did that s go? asked Grandpa. [in a quick, bright voice] I am saving it, said Rahel. Tomorrow I will write, Grandpa naps on Thursday.',
-    '[slowly, warmly] He, she and it want that s. I, you, we and they go without it. And the name of a day gets a capital, every time.',
+    '[slowly, warmly] He, she and it want that s. I, you, we and they go without it.',
   ],
 };
 // The snail and the juice cups (a-few-more-little-words, pass RA, writer SW): a girl wants a cup to carry a snail to the shade, asks for a cup of juice twice and drinks both, and finds that of tells what is in it and she wants a cup for her snail. Lerato and Dayo are one-offs of this story.
@@ -18349,19 +18349,19 @@ STORIES['a-few-more-little-words'] = {
   words: [
     'Lerato found a snail on the garden path. It was small and slow, and the path was hot.',
     'I will carry you to the shade, said Lerato. She ran inside to her big brother Dayo, who was stacking the yellow paper cups for juice. A cup of juice, please! she said.',
-    'Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. So Lerato drank it.',
+    'Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. So Lerato drank the juice.',
     'A cup of juice, please! she said again. Here came one more full cup. Lerato drank that one, too, and her tummy sloshed.',
     'Lerato sat down on the back step, as full as a jug. Of tells what is in it, said Lerato, and I do not want juice in it. I want a cup for my snail!',
-    'Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. Now it is a cup of snail! said Lerato.',
+    'Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. Now it is a cup of snail! said Lerato, and she went in to wash her hands.',
     'Of tells what is in it. For tells who gets something. One little word can change the cup!',
   ],
   audio: [
     '[gently] Lerato found a snail on the garden path. It was small and slow, and the path was hot.',
     '[in a sweet, eager voice] I will carry you to the shade, said Lerato. [calmly] She ran inside to her big brother Dayo, who was stacking the yellow paper cups for juice. [in a sweet, eager voice] A cup of juice, please! she said.',
-    '[calmly] Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. [amused] So Lerato drank it.',
+    '[calmly] Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. [amused] So Lerato drank the juice.',
     '[in a sweet, eager voice] A cup of juice, please! she said again. [amused] Here came one more full cup. Lerato drank that one, too, and her tummy sloshed.',
     '[pause] [thoughtful] Lerato sat down on the back step, as full as a jug. [in a sweet, eager voice, slowly] Of tells what is in it, said Lerato, and I do not want juice in it. [in a sweet, eager voice, delighted] I want a cup for my snail!',
-    '[warmly] Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. [in a sweet, eager voice, giggling] Now it is a cup of snail! said Lerato.',
+    '[warmly] Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. [in a sweet, eager voice, giggling] Now it is a cup of snail! said Lerato, and she went in to wash her hands.',
     '[slowly, warmly] Of tells what is in it. For tells who gets something. One little word can change the cup!',
   ],
 };
@@ -18372,7 +18372,7 @@ STORIES['three-at-the-start'] = {
   title: 'Water the spout', art: 'S6135', cast: [],
   alt: 'A boy running past a fridge with a paper note stuck on its door',
   words: [
-    'A note was stuck on the fridge door. Grandma had gone to the shop, and the note was for Leander.',
+    'A note was stuck on the fridge door. It was for Leander, and it was from Grandma. She had gone to the shop, and Dad was out in the yard.',
     'He read it fast, on his way to the yard. Please water the spout, it said. The spout? Well, Grandma always knew best about growing things, so off he went.',
     'Leander found the teapot, and he poured a whole cup of water over its spout. He waited. The spout did not grow one bit, and the table got wet.',
     'He went back to the note and put his finger under the word. Sss, puh, rrr, said Leander, as slowly as a snail. I skipped a sound, and it says sprout!',
@@ -18381,7 +18381,7 @@ STORIES['three-at-the-start'] = {
     'Some words start with three letters in a row. Say every sound, or the word changes.',
   ],
   audio: [
-    '[cheerful] A note was stuck on the fridge door. Grandma had gone to the shop, and the note was for Leander.',
+    '[cheerful] A note was stuck on the fridge door. It was for Leander, and it was from Grandma. She had gone to the shop, and Dad was out in the yard.',
     '[quickly] He read it fast, on his way to the yard. Please water the spout, it said. [puzzled] The spout? [calmly] Well, Grandma always knew best about growing things, so off he went.',
     '[amused] Leander found the teapot, and he poured a whole cup of water over its spout. He waited. [water dripping onto a floor] The spout did not grow one bit, and the table got wet.',
     '[pause] [thoughtful] He went back to the note and put his finger under the word. [in a light, husky voice, slowly] Sss, puh, rrr, said Leander, as slowly as a snail. [in a light, husky voice, delighted] I skipped a sound, and it says sprout!',
@@ -18393,22 +18393,22 @@ STORIES['three-at-the-start'] = {
 // The pile behind the barn (care-for-the-land-k, pass RA, writer SW): a girl rakes old leaves into a pile, wets it and turns it for months and calls it trash; in spring the leaves are gone, and she digs in and finds that nobody took them, they changed into dark, crumbly compost that feeds the bean field. Efua is a one-off of this story.
 STORIES['care-for-the-land-k'] = {
   about: 'a pile of old leaves that looked like trash, a long wait, and what was there in spring',
-  more: [{ serial: 'S6141', after: 1, alt: 'The girl holding her nose beside the pile, her grandmother smiling with a watering can' }, { serial: 'S6142', after: 2, alt: 'The girl poking the pile with a big garden fork on a gray day' }, { serial: 'S6143', after: 4, alt: 'The girl in spring, holding up a gloved handful of dark, crumbly compost with her mouth open' }, { serial: 'S6144', after: 5, alt: 'The girl standing in a row of tall green bean plants that reach above her yellow boots, her grandmother beside her' }],
+  more: [{ serial: 'S6141', after: 1, alt: 'The girl holding her nose beside the pile, her grandmother smiling with a watering can' }, { serial: 'S6142', after: 2, alt: 'The girl and her grandmother turning the pile with a big garden fork on a gray day' }, { serial: 'S6143', after: 4, alt: 'The girl in spring, holding up a gloved handful of dark, crumbly compost with her mouth open' }, { serial: 'S6144', after: 5, alt: 'The girl standing in a row of tall green bean plants that reach above her yellow boots, her grandmother beside her' }],
   title: 'The pile behind the barn', art: 'S6140', cast: [],
   alt: 'A girl raking old brown leaves into a pile behind a red barn, her grandmother bringing a wheelbarrow',
   words: [
-    'At the end of summer, Efua raked old leaves into a pile behind Nana\'s barn. Nana added manure. Phew!',
+    'In the fall, Efua raked old leaves into a pile behind Nana\'s barn. Nana added manure. Phew!',
     'Why do we keep a pile of trash? asked Efua. Nana only smiled. Keep it a little wet, she said, and help me turn it over.',
-    'So Efua did. She sprinkled it, and she poked it with the big fork. It still looked like trash, and it still smelled.',
+    'So Efua did. She sprinkled it, and they turned it with the big fork. It still looked like trash, and it still smelled.',
     'In spring, she went to turn it again. The leaves were gone! Had the wind blown them away? She dug in with her glove to look.',
     'The pile was dark and crumbly now, and it smelled like the woods. Nobody took the leaves, said Efua. They changed, and this is compost!',
     'They spread it on the bean field, and it fed the soil. Efua washed her hands with soap and water. By summer, the beans were taller than her boots.',
     'Compost is old leaves turned dark and crumbly. It feeds the soil, so old leaves help new plants grow.',
   ],
   audio: [
-    '[cheerful] At the end of summer, Efua raked old leaves into a pile behind Nana\'s barn. Nana added manure. [amused] Phew!',
+    '[cheerful] In the fall, Efua raked old leaves into a pile behind Nana\'s barn. Nana added manure. [amused] Phew!',
     '[in a small, firm voice, puzzled] Why do we keep a pile of trash? asked Efua. [calmly] Nana only smiled. [in a low, kind voice] Keep it a little wet, she said, and help me turn it over.',
-    '[calmly] So Efua did. She sprinkled it, and she poked it with the big fork. [glum] It still looked like trash, and it still smelled.',
+    '[calmly] So Efua did. She sprinkled it, and they turned it with the big fork. [glum] It still looked like trash, and it still smelled.',
     '[surprised] In spring, she went to turn it again. The leaves were gone! Had the wind blown them away? She dug in with her glove to look.',
     '[pause] [curious] The pile was dark and crumbly now, and it smelled like the woods. [in a small, firm voice, delighted] Nobody took the leaves, said Efua. They changed, and this is compost!',
     '[warmly] They spread it on the bean field, and it fed the soil. Efua washed her hands with soap and water. By summer, the beans were taller than her boots.',
@@ -18418,7 +18418,7 @@ STORIES['care-for-the-land-k'] = {
 // The barn on the map (a-map-of-long-ago, pass RA, writer SW): a boy follows a map from the kitchen drawer to see the barn it shows and finds a bus stop, so the map is all wrong; then he hears the brook, right where the map puts it, has the title read to him and finds that the map is not wrong but old. Kaito is a one-off of this story.
 STORIES['a-map-of-long-ago'] = {
   about: 'a map from the kitchen drawer, a barn that was not there, and a brook that was',
-  more: [{ serial: 'S6146', after: 1, alt: 'The boy walking down a street with the map held out in front of him, his aunt beside him' }, { serial: 'S6147', after: 2, alt: 'The boy frowning at a bus stop shelter, the map hanging from one hand' }, { serial: 'S6148', after: 3, alt: 'The boy at the edge of a small brook, a green hill rising behind it' }, { serial: 'S6149', after: 5, alt: 'The boy and his aunt bending over the map together by the brook, the boy smiling and pointing at the hill' }],
+  more: [{ serial: 'S6146', after: 1, alt: 'The boy walking down a street with the map held out in front of him, his aunt beside him' }, { serial: 'S6147', after: 2, alt: 'The boy frowning at a bus stop shelter, the map hanging from one hand' }, { serial: 'S6148', after: 3, alt: 'The boy and his aunt at the edge of a small brook, a green hill rising behind it' }, { serial: 'S6149', after: 5, alt: 'The boy and his aunt bending over the map together by the brook, the boy smiling and pointing at the hill' }],
   title: 'The barn on the map', art: 'S6145', cast: [],
   alt: 'A boy holding up an old folded map he has found in an open kitchen drawer',
   words: [

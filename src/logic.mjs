@@ -45927,7 +45927,7 @@ const LV_HELPER_SCENES = [['Who comes to put out the fire when smoke and flames 
 // that turn: no dose asks a job twice, and no first round, later round or Quick Review changes, kindergarten's two lessons included (the
 // rules test holds both). It is not a word asked about (aboutWords), so these lessons are not read as lessons that name their words.
 export const helperAsk = (ask) => String(ask).replace(/^Who /, '').replace(/\?$/, '').toLowerCase();
-const helperChoices = (rng, answer, ask) => shuffle(rng, [answer, ...shuffle(rng, CIV_HELPER_NAMES.filter((x) => x !== answer && !(x === 'Firefighter' && /safe|sick|hurt|well|heal|stethoscope/.test(ask)) && !(x === 'Teacher' && /\brules\b/.test(ask)) && !(x === 'Police officer' && /\bat a school\b/.test(ask)))).slice(0, 2)]);
+const helperChoices = (rng, answer, ask) => shuffle(rng, [answer, ...shuffle(rng, CIV_HELPER_NAMES.filter((x) => x !== answer && !(x === 'Firefighter' && /safe|sick|hurt|well|heal|heart|busy street|whole class|stethoscope/.test(ask)) && !(x === 'Teacher' && /\brules\b/.test(ask)) && !(x === 'Police officer' && /\bat a school\b|whole class/.test(ask)))).slice(0, 2)]);
 Object.assign(GENERATORS, {
   'p4-real-bigger': (rng) => {
     const [ga, gb] = pick(rng, [[LV_TINY, LV_MIDDLE], [LV_TINY, LV_HUGE], [LV_MIDDLE, LV_HUGE]]);
@@ -46087,7 +46087,7 @@ Object.assign(GENERATORS, {
   // Two children and how many each has, heard: who has more, or fewer.
   'ra4-five-told': (rng) => { const [a, b] = pick(rng, [['Mei', 'Omar'], ['Nia', 'Luis'], ['Hana', 'Eli'], ['Priya', 'Zane']]); const [did, one, many] = pick(rng, RA4_DID); const [m, n] = shuffle(rng, [1, 2, 3, 4, 5]).slice(0, 2); const more = rng() < 0.5; const want = more === m > n ? a : b; const other = want === a ? b : a; const wn = want === a ? m : n; const on = want === a ? n : m; const say = (k) => `${NUMBER_NAMES[k]} ${k === 1 ? one : many}`;
     return { type: 'choice', story: `Listen. ${a} ${did} ${say(m)}, and ${b} ${did} ${say(n)}.`, prompt: `Who ${did} ${more ? 'more' : 'fewer'} ${many}?`, choices: shuffle(rng, [a, b]), answer: want, aboutWords: [`${one} ${more}`],
-      explain: `${want} ${did === 'has' ? 'does' : 'did'}, because ${NUMBER_NAMES[wn]} ${wn === 1 ? 'is' : 'are'} ${more ? 'more' : 'fewer'} than ${NUMBER_NAMES[on]}.`, visual: { kind: 'pair', stack: true, a: { kind: 'fingers', count: m }, b: { kind: 'fingers', count: n } }, explainVisual: null,
+      explain: `${want} ${did === 'has' ? 'does' : 'did'}, because ${NUMBER_NAMES[wn]} ${wn === 1 ? 'is' : 'are'} ${more ? 'more' : 'fewer'} than ${NUMBER_NAMES[on]}.`, visual: { kind: 'pair', stack: true, a: { kind: 'fingers', count: m, size: 80 }, b: { kind: 'fingers', count: n, size: 80 } }, explainVisual: null,
       whyNot: { [other]: { name: other, why: `${did} ${say(on)}, and that is ${more ? 'fewer' : 'more'}, not ${more ? 'more' : 'fewer'}.` } }, alsoRight: [] }; },
   // Whose turn is it now: a child who is done, or one who is still using it, told either way round.
   'ra4-turn-now': (rng) => { const [a, b] = ra4Two(rng); const where = pick(rng, RA4_ONE); const done = rng() < 0.5; const flip = rng() < 0.5; const using = done ? `${a} is done ${where}` : `${a} is still ${where}`; const waits = `${b} is waiting`; const want = done ? b : a; const other = done ? a : b;
@@ -80529,7 +80529,7 @@ const RP3 = {
   },
   water: {
     near: { fish: ['shark'], shark: ['fish'], seal: ['otter', 'shark'], otter: ['seal', 'duck'], crab: ['octopus', 'starfish'], octopus: ['jellyfish', 'crab'], jellyfish: ['octopus'], starfish: ['crab', 'octopus'], duck: ['goose'], goose: ['duck'] },
-    fact: { fish: 'is little, with fins and a tail', shark: 'has lots of sharp teeth', seal: 'has flippers', otter: 'has thick fur and paws', crab: 'has two big claws', octopus: 'has eight arms', jellyfish: 'has a soft, round top', starfish: 'has five arms', duck: 'has feathers and a short neck', goose: 'has a long neck' },
+    fact: { fish: 'is little, with fins and a tail', shark: 'has lots of sharp teeth', seal: 'has flippers', otter: 'has thick fur and paws', crab: 'has two big claws', octopus: 'has eight arms', jellyfish: 'has a top like an umbrella', starfish: 'has five arms', duck: 'has feathers and a short neck', goose: 'has a long neck' },
     which: [
       ['Which one has eight arms?', 'octopus', ['starfish', 'fish', 'seal', 'duck'], 'The octopus has eight arms.', 'does not have eight arms'],
       ['Which one has two big claws?', 'crab', ['octopus', 'shark', 'starfish', 'jellyfish', 'fish'], 'The crab has two big claws.', 'has no big claws'],
@@ -91093,7 +91093,7 @@ const rp1Yes = (rng) => shuffle(rng, ['Yes', 'No']);
 const rp1Many = (n, name) => `${NUMBER_NAMES[n]} ${n === 1 ? name : name + 's'}`;
 const rp1Run = (n) => NUMBER_NAMES.slice(1, n + 1).join(', ');
 // Red and blue. Each thing is drawn twice, the same but for its color, and stands in a small scene of its own.
-const RP1_TWO = { ball: ['icon:ball~red-cloth', 'icon:ball~blue-cloth', 'Two balls roll by.'], sock: ['icon:sock~red-cloth', 'icon:sock~blue-cloth', 'Two socks are on the floor.'], hat: ['icon:hat~red-paper', 'icon:hat~blue-cloth', 'Kofi has two hats.'],
+const RP1_TWO = { ball: ['icon:ball~red-cloth', 'icon:ball~blue-cloth', 'Two balls roll by.'], sock: ['icon:sock~red-cloth', 'icon:sock~blue-cloth', 'Two socks are on the floor.'], hat: ['icon:hat~red-cloth', 'icon:hat~blue-cloth', 'Kofi has two hats.'],
   boat: ['icon:boat~red-wood', 'icon:boat~blue-paper', 'Two boats float in the tub.'], plate: ['icon:plate~red-paper', 'icon:plate~blue-paper', 'Two plates are on the table.'], star: ['icon:star~red-paper', 'icon:star~blue-paper', 'Noor cut out two stars.'] };
 const RP1_TINT = ['red', 'blue']; const rp1Tint = (thing, c) => RP1_TWO[thing][RP1_TINT.indexOf(c)]; const rp1Else = (c) => (c === 'red' ? 'blue' : 'red');
 // What color things are, each said on a line of the lesson.
@@ -107150,7 +107150,7 @@ export const WONDER = [
     simple: [
       { voice: 'A scientist says', says: 'At the zoo, I led Dad the wrong way. Technically, my turns were right. I had started from the wrong dot!' },
       { voice: 'An artist says', says: 'I led Mom the wrong way, and I said sorry three times. She said one was plenty. My face stayed hot anyway.' },
-      { voice: 'A grandparent of faith says', says: 'I got us lost. Father told me his own wrong roads. I had thought grown-ups always knew the way.' },
+      { voice: 'A grandparent of faith says', says: 'I got us lost. Father told me about his own wrong roads. I had thought grown-ups always knew the way.' },
       { voice: 'A skeptic says', says: 'I wanted to blame the map. Grandpa and I checked it. The map was right! Saying I was wrong took one second.' },
     ],
     perspectives: [
@@ -107478,7 +107478,7 @@ export const WONDER = [
     ],
     perspectives: [
       { voice: 'A scientist', says: 'I did up my own shirt one morning, and it came out crooked. One side hung lower than the other, and there was a button at the top with no hole to go in. I wanted to find the bad button, so I checked them one at a time. The second one was in a hole. So was the third, and so was every one after it. Then I looked at the very bottom. Technically, I had made only one mistake, on my very first button. Every button after that had done just what I told it to and gone into the next hole up. One small slip at the start had been carried all the way to my chin.' },
-      { voice: 'An artist', says: 'The first time I buttoned my own shirt, I got it one off. One side of my collar stood up by my ear, and the bottom of the shirt made a slanted line, like a roof. My mom asked whether I wanted to fix it. I told her that I did not, and she let it be. I thought the slanted line was the most interesting thing I had ever worn. I wore it that way to the store with her, and a lady smiled at me. By supper I had stopped noticing the slanted line at all. I still knew that the buttons were wrong. To me, wrong had been nice to look at for one whole day.' },
+      { voice: 'An artist', says: 'The first time I buttoned my own shirt, I got it one off. One side of my collar stood up by my ear, and the bottom of the shirt made a slanted line, like a roof. My mom asked whether I wanted to fix it. I told her that I did not, and she let it be. I thought the slanted line was the most interesting thing I had ever worn. I wore it that way to the store with her, and a lady smiled at me. By supper I had stopped noticing the slanted line at all. I still knew that the buttons were wrong. To me, wrong had been nice to look at for most of a day.' },
       { voice: 'A grandparent of faith', says: 'On Sunday mornings my grandmother looked us over at the door, and one Sunday my coat was buttoned all wrong. I had been proud of doing it alone, and my face went hot. She knelt down and undid the buttons, and then she showed me the way her own grandmother had shown her. You begin at the bottom, she said, where your eyes can see both edges meet. Up by your chin you are working blind. I tried it her way, and the coat came out even. I believe a good deal of what I know was handed to me like that, on a doorstep, by somebody kneeling. We were late for church, and she did not mind at all.' },
       { voice: 'A skeptic', says: 'I buttoned my whole shirt by myself, and it came out crooked. Before I could do anything about it, my dad reached down and fixed it. His big fingers undid them all and did them up again in about two seconds. The shirt was straight, and I was mad. I could not say why at first. So I thought about it, and then I undid every button that he had done. It was my mistake, and I had wanted to be the one to fix it. I think a mistake that somebody else fixes for you is only half finished. I started again from the bottom. It took me until my toast was cold, and my dad waited, and he did not help.' },
     ],

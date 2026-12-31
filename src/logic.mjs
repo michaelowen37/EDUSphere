@@ -4107,6 +4107,8 @@ export const DEMO_ROUNDS = {
   'swap-reading-1': 500,
   'ten-counting-k': 501,
   'shade-science-k': 502,
+  'ramp-science-1': 500,
+  'parade-civics-k': 501,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -8496,6 +8498,7 @@ function GRADE1_WRITING_MODULES() { return [
       ],
       keyIdea: 'Ask two things. Is it near or far? Is it one, or more than one?',
       example: { kind: 'jot', show: 'near.one.hat+far.two.hat', caption: 'This hat is near Tilda. Those hats are far away.' },
+      pictures: [{ serial: 'P698', step: 8, alt: 'A girl of about six with long red hair and light freckled skin in a yellow dress, standing on the grass and pointing at one blue ball that lies far away beside a wooden fence' }],
       script: [
         { say: 'Here is Tilda, with her long red hair. She says, this hat is mine. One hat is right beside her, so she says this.', show: { kind: 'jot', show: 'near.one.hat' } },
         { say: 'Now the hat is far away. Tilda points at it and says, that hat is mine. That is for one thing far away.', show: { kind: 'jot', show: 'far.one.hat' } },
@@ -8612,6 +8615,7 @@ function GRADE1_WRITING_MODULES() { return [
       ],
       keyIdea: 'He, she and it want an s on the verb. The names of days and months want a capital.',
       example: { kind: 'pair', stack: true, a: { kind: 'print', text: 'He runs on Monday.' }, b: { kind: 'print', text: 'We run on Monday.' }, caption: 'He runs has an s, and we run does not. Monday has its capital both times.' },
+      pictures: [{ serial: 'P699', step: 6, alt: 'Two children of about six kneeling in a big sandbox and digging together, a boy with deep brown skin and short black curls in a green shirt and a girl with light brown skin and a long black braid in an orange shirt, each holding a small red spade' }],
       script: [
         { say: 'The duck swims. We can say, he swims, she swims, or, it swims. Just one swims, so the verb gets its s.', show: { kind: 'jot', show: 'do.duck.swim' } },
         { say: 'Now two ducks swim. They swim, and the s is gone.', show: { kind: 'jot', show: 'two.duck.swim' } },
@@ -9974,6 +9978,7 @@ function WRITINGK_MODULES() { return [
       ],
       keyIdea: 'Out goes with in, and off goes with on. With means together. For tells who gets it.',
       example: { kind: 'jot', show: 'rel.frog.out.box+rel.frog.off.box', caption: 'The frog hops out of the box. The frog hops off the box.' },
+      pictures: [{ serial: 'P700', step: 9, alt: 'A girl of about six with long red hair and light freckled skin in a yellow apron and a boy of about six with short black hair, round glasses and tan skin in a green shirt, standing at a kitchen table and pressing the edge of one round unbaked pie together' }],
       script: [
         { say: 'The frog hops out of the box. It was in the box, and now it is coming out.', show: { kind: 'jot', show: 'rel.frog.out.box' } },
         { say: 'Now the frog hops off the box. It was on the box, way up on top, and it hops down.', show: { kind: 'jot', show: 'rel.frog.off.box' } },
@@ -26503,6 +26508,7 @@ function GRADE1_READING_MODULES() { return [
       ],
       keyIdea: 'Spring starts with three sounds. Shrimp and three start with two, because S and H are a team, and so are T and H.',
       example: { kind: 'letters', text: 'spring shrimp', caption: 'Spring starts with three letters that say three sounds. Shrimp starts with three letters that say two.' },
+      pictures: [{ serial: 'P701', step: 2, alt: 'A boy of about six with brown skin and short curly black hair in a teal shirt, spraying water from a clear plastic bottle onto one tiny green sprout in a clay pot on a windowsill' }],
       script: [
         { say: 'Spring starts with S, P and R in a row, and each one keeps its own sound. Sss, puh, rrr. Spring!', show: { kind: 'pair', a: { kind: 'icon', name: 'spring' }, b: { kind: 'letters', text: 'spring', highlight: 'spr' } } },
         { say: 'Sprout and spray start that way, too. A sprout is a baby plant, and this bottle can spray water.', show: { kind: 'row', items: [{ kind: 'icon', name: 'sprout' }, { kind: 'icon', name: 'spray' }] } },
@@ -31905,6 +31911,7 @@ function HISTORYK_PILGRIMS_MODULES() { return [
       paragraphs: ['A map can show a place the way it was long ago. This one shows Plymouth, the town the Pilgrims built in Massachusetts.', 'The **title** is at the top, and it tells what the whole map shows. A **label** tells the name of one place. A **symbol** is a small picture that stands for a real thing.', 'The land helped people choose where to live. The brook had good water to drink, people could look far out from the hill, the bay was good for boats, and the field was clear, so corn could grow. The Wampanoag people had cleared that land and grown corn there. They called the place **Patuxet**.', 'The hill, the brook and the bay are still there today.'],
       keyIdea: 'A title tells what the whole map shows, and a label tells the name of one place. An old map shows how a place was long ago, and why people lived there.',
       example: { kind: 'civic', show: 'pmap.all+pmap.today', caption: 'The same place, long ago and today.' },
+      pictures: [{ serial: 'P703', step: 6, alt: 'A Pilgrim woman with fair skin in a long brown dress and a plain white cap, kneeling on flat stones beside a small clear stream and filling one wooden bucket with water, green grass and a few trees around her' }],
       script: [
         { say: 'Thaddea finds an old map in her grandma\'s book. It shows a town by the sea, with two rows of houses and not one car. A map can show a place the way it was long ago!', show: { kind: 'civic', show: 'pmap.all' } },
         { say: 'This is Plymouth, in Massachusetts. You know who built it. The Pilgrims did, after they came on the Mayflower.', show: { kind: 'civic', show: 'pmap.street' } },
@@ -37810,6 +37817,7 @@ function AGRIK_MODULES() { return [
       paragraphs: ['A farm needs things that come from nature, like the sun, the soil and the water. They are called natural resources. Minerals are natural resources too. They are tiny bits that come from rock, and plants need a little of them to grow strong.', 'When the food is picked, the soil is bare, and wind and rain can take it away. So the farmer plants cover crops. Their leaves cover the soil, and their roots hold it. A row of trees slows the wind down.', 'The farmer saves water too. A pipe with tiny holes drips water right by the roots, so the farmer needs less of it.', 'Old leaves and manure go in a pile, and bit by bit they turn into compost, dark and crumbly. The farmer spreads the compost on the field, and it feeds the soil.'],
       keyIdea: 'The sun, the soil, the water and minerals are natural resources. A farmer saves the soil and the water, and feeds the soil with compost, so the land can grow food again.',
       example: { kind: 'farm', show: 'land.bare+land.cover', caption: 'Wind can take bare soil. Cover crops hold it.' },
+      pictures: [{ serial: 'P702', step: 8, alt: 'A girl of about six with brown skin and two black braids in a purple shirt and rubber boots, standing with her uncle, a man with brown skin and a short black beard in a tan hat and a blue shirt, at the edge of a wide field covered with short green plants' }],
       script: [
         { say: 'Ignacia is visiting her uncle, and he is a farmer. Today he picks the last of the food. Is his work all done? No! Now he takes care of the land, so that it can grow food again next year.', show: { kind: 'farm', show: 'job.pick' } },
         { say: 'A farm needs things that come from nature, like the sun, the soil and the water. Nobody made them. Something from nature that we use is called a natural resource.', show: { kind: 'farm', show: 'nat.sun+nat.soil+nat.water' } },

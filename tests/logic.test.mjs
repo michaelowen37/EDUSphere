@@ -22111,7 +22111,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   // each walk as it stood before. Since round four's code read Cut the Fillers' "Tap every filler" taps every filler of its first line
   // (DEMO_SHOWS asks for such a round); near miss, a round whose first line deals three. Since round four's screen read a line that
   // says to check, or to tap Go, Run or Check, taps it; near miss, Shape the Sound's check line as a look.
-  { const NAMED = { red: /\bred\b/i, blue: /\bblue\b/i, big: /\bbig\b/i, small: /\bsmall\b/i, a: /\bon the left\b/i, b: /\bon the right\b/i };
+  { const NAMED = { red: /\bred\b/i, blue: /\bblue\b/i, yellow: /\byellow\b/i, a: /\bon the left\b/i, b: /\bon the right\b/i };
     const SWIPES = { valid: L.argumentRounds, reason: L.reasonRounds, greenred: L.greenredRounds, cite: L.citeRounds, gdp: L.gdpRounds, cause: L.causeRounds, mythfact: L.mythfactRounds };
     const pointerProblems = (intro, roundOf) => { const bad = [];
       for (const g of L.GAMES) { const lines = intro(g); const r = roundOf(g);

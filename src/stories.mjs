@@ -23167,6 +23167,12 @@ export const COLOR_PAGES = {
   'songs-we-stand-for': ['D687', 'A child with a hand over the heart looking up at a flag on a tall pole, with a second child in a wheelchair beside, a drum on the grass and birds above'],
   'they-saw-a-need': ['D688', 'A printer in an apron pulling the long handle of a big wooden printing press, blank sheets of paper hanging on a string across the shop, a pair of round glasses on the table and a cat asleep on a stack of paper'],
   'women-who-served': ['D689', 'Four women in Army jackets and caps in a row beside a big truck, one holding a wrench, one a telephone, one a sack of mail and one a basket of bread, with round hills and a tree behind'],
+  'this-that-these-those': ['D690', 'A girl with long hair standing beside one big hat on a tree stump and pointing at two hats on a fence far across a field, a winding path between them, a dog asleep in the grass and a row of round hills behind'],
+  'he-runs-we-run': ['D691', 'Four children around a raised garden bed full of round cabbages and tall bean plants, one pouring water from a watering can, two digging with small spades and one carrying a basket of tomatoes, a striped hen by the path and a shed behind'],
+  'a-few-more-little-words': ['D692', 'A frog in the middle of a big hop from an open box to the grass, a kite leaning on the box, a drum, three round flowers and a snail on a leaf nearby'],
+  'three-at-the-start': ['D693', 'A shelf by a window with a round fish bowl holding a small squid and a shrimp, a big coil spring, three spotted shells in a row and a little plant sprout in a striped pot'],
+  'care-for-the-land-k': ['D694', 'A farmer in a wide hat and a girl walking beside a field covered with short leafy plants, a row of tall trees along the far edge, a big pile of leaves by a barn and a tractor'],
+  'a-map-of-long-ago': ['D695', 'A girl and her grandmother at a round table looking down at a big old map with small houses, a wavy stream and a hill drawn on it, a stack of books, a striped teapot and a cat on a chair'],
 };
 
 // Audio tags (2026-10-04, pass JH, Mikey). In plain terms: how ElevenLabs' Eleven v4 should perform each story the writing review

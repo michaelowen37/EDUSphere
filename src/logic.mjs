@@ -91621,7 +91621,7 @@ const RP2_PLEASE_SAY = RP2_GIFTS.flatMap(([a, x, who]) => { const ask = `May I h
 const RP2_GOT = [['the ball', 'Priya'], ['the teddy', 'Mei'], ['the crackers', 'Ana'], ['the paint', 'Leo'], ['the truck', 'Amir'], ['the puzzle', 'Nina'], ['the water', 'Jonah']];
 const RP2_PLEASE_GOT = RP2_GOT.flatMap(([x, n]) => [[true, `says, may I have ${x}, please?`], [false, `says, thank you for ${x}!`]].map(([asking, says]) => { const wants = `${n} is asking for ${x}`; const got = `${n} has ${x}`;
   return { story: `${n} ${says}`, prompt: 'What do those words tell you?', about: [x.slice(4)], answer: asking ? wants : got, explain: asking ? `Please is the word for asking, so ${n} does not have ${x} yet.` : `${n} says thank you, because someone gave ${n} ${x}.`,
-    wrong: [asking ? [got, got, 'is not so yet, because please is for asking.'] : [wants, wants, 'is not so now, because thank you means someone gave it.']] }; }));
+    wrong: [asking ? [got, 'That one', 'is not so yet, because please is for asking.'] : [wants, 'That one', 'is not so now, because thank you means someone gave it.']] }; }));
 // Please and thank you: yes or no about the two words, taking turns and sharing, six each way.
 const RP2_PLEASE_YES = [
   ['Is it kind to take turns on the slide?', true, 'You take turns, so you both get to play.', 'taking turns is not kind, but it is.'],

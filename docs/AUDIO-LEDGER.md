@@ -1,6 +1,6 @@
 # Audio ledger
 
-Generated 2026-12-30 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 44139 clips, 4,953,949 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,518 in all, each line a request of its own). 681 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
+Generated 2026-12-31 by tools/audio-ledger.mjs. Every clip the app can play in a recorded voice is a row of docs/AUDIO-LEDGER.csv: its key (the file name, audio/<key>.mp3, that the app already looks for), its group (the story or lesson it belongs to) and the words with their Eleven v4 audio tags. 44808 clips, 5,014,538 characters in all; the longest clip is 608 characters and the longest whole story 3,743, far under Eleven v4's 10,000 a request (the longest lesson's lines come to 13,830 in all, each line a request of its own). 687 stories carry hand-written tags so far (the writing review adds them course by course); the rest open with their age band's voice direction only.
 
 ## How to make the audio
 
@@ -21,7 +21,7 @@ Mikey, opening pass NJ: "When we get all the way through 1st grade, I want to st
 
 | Build | What it holds | Clips | Characters |
 |---|---|---|---|
-| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 39580 | 3,937,896 |
+| 1 | Pre-K 3 to grade 1: their lessons, stories and long stories, the welcomes of every game they can play, and the app's own sounds | 40249 | 3,998,485 |
 | 2 | Grade 2 and up | 4559 | 1,016,053 |
 
 ## Emphasis, sounds and descriptions (pass MW)
@@ -30,8 +30,8 @@ Mikey, opening pass MW: "I'm not reviewing any more audio for now since it's kin
 
 - **Descriptions.** Every row's description column says in plain words what the clip should sound like: the voice for its age, the way a say-it-together saying is said, the voice a lesson shows, the sounds in it, the words to stress. It is for whoever makes the clip and for the listening in the app; Eleven is sent the text column of every row, and a sound effect's text is the prompt that describes the sound, while its description says what to listen for and is never sent.
 - **Emphasis.** Eleven v4 reads capitals as emphasis (ElevenLabs' best practices: "Capitalization increases emphasis"). A lesson line asks for it where the app's own voice draws a word out inside a longer sentence (each word of a list that starts or ends alike: "DOG, LOG and FOG all end with "/ɑɡ/"."), on the say-it-together game's word in the sentence that names it ("Our word is RED."), and on a word a lesson says strong ("I want the RED circle, not the blue one."); a letter named as a letter is its capital, which Eleven is expected to say by its name (undocumented, so each such clip is heard before use), and the letter A, which a voice can read as the word a, is its name in the phonetic alphabet, "/eɪ/", wherever it is not the article; a story names its letters in its description. 195 lesson clips ask for a stressed word, a line's stress list among them (since round one, the words that change in the pass's four lessons: two DOGS, KICKED). The screen never shows the capitals of a list word, the say-along's word, a stressed word or a letter; a word said strong is in capitals on the screen too, as the lesson writes it.
-- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 581 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
-- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 581 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
+- **Speech sounds.** Eleven v4 reads the phonetic alphabet "Enclosed in forward slashes" and "Wrapped in double quotes when passed as a string parameter" (its best practices, IPA with Eleven v4), so every speech sound a lesson line writes as letters (sss, tuh, buh, the ending ig) is sent as its symbols in quotes ("/sː/", "/tʰ/", "/bə̆/", "/ɪɡ/"), and a vowel letter set off beside sounds in a run that blends into a word is sent as its short sound ("Cuh, a, nnn." is "/kʰ/", "/æ/", "/nː/"), never as the letter's name; 595 lesson clips hold one. The guide documents IPA "for names, technical terms, and other words" and says "results can still vary by voice and phrase"; a sound said alone is not documented, so each clip's description names its sounds, every take is heard before it is used, and where a sentence's sound comes out wrong, the sentence is cut at the sound and the sound's own take (sound-<name>) is played between its parts, as the app does today, or the sound is recorded and turned into the lesson voice with the Voice Changer (EARMARKS A41). The stories' sounds stay as their words write them, named in each paragraph's description.
+- **A goal before every sound (pass MX).** Mikey: "Since Eleven doesn't document a sound said alone like "/sː/", those rows in the ledger can include a short descriptor which can also be pasted into Eleven which describes what we are trying to achieve.  Since it is an AI, it allows for some explanatory text and might be able to provide a better output knowing the goal." So each speech sound's symbols follow a short direction in square brackets that says what the sound should be ("[saying just the first sound of moon, a steady hum with the lips closed] "/mː/""), in the sound's own row and in every lesson line that says it, 595 lesson clips in all; pasting the text column, or the generator sending it, gives Eleven the goal with the symbols. ElevenLabs' guide for Eleven v4 says "Because Eleven v4 is trained to generate both vocal delivery styles and sound effects, a tag can occasionally be interpreted as a request for a sound effect rather than a delivery instruction (or vice versa)." and "Writing tags that clearly describe the voice quality you want (e.g. [low, gravelly voice] rather than something that could be read as a sound cue) helps the model deliver what you intended.", so every goal opens with saying, what the voice does, and names its sound by the word it starts or ends ("the first sound of moon"), never by a letter, and none is written as a sound effect of its own ([a snake hissing]), though some name the noise the voice makes (a hum, a hiss, a buzz); ElevenLabs' launch page for Eleven v4 gives the idea in its own words, saying users "can also add specific instructions on how to say certain phrases". A tag carries forward across the line (its tags list: "When you add a tag, its emotion carries forward across the line, meaning you only need to introduce another tag when you want the delivery to shift."), so where two or more words follow a sound, the line's own direction comes again before them. The guide documents no tag for a sound alone, so every take is heard before use; a take that reads a bracket aloud or sounds like a sound effect is deleted and made again as it is (the generator makes only what is missing), and if the new take fails too, it is deleted as well and made with tools/audio-generate.mjs, the voices used before and --only <its key> --no-goals, which sends the same text without the goals (the generator skips every clip already on disk, so the failed take goes first, and --only keeps every other row's goals). The letter A named as a letter ("/eɪ/") takes none, since it is a name, a word the guide documents.
 - **The app's own sounds.** Each sound the app makes itself today has a row of its own, below: what Eleven is asked for, and what to listen for when picking a take.
 
 ## The app's own sounds
@@ -76,7 +76,7 @@ ElevenLabs counts characters, tags included, so this is the size of each part of
 
 | Band | Clips | Characters |
 |---|---|---|
-| Pre-K to grade 2 | 39833 | 3,969,596 |
+| Pre-K to grade 2 | 40502 | 4,030,185 |
 | Grades 3 to 5 | 1375 | 292,747 |
 | Grades 6 to 8 | 1197 | 279,721 |
 | Grades 9 to college | 1734 | 411,885 |
@@ -102,14 +102,14 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 
 | Kind | Clips |
 |---|---|
-| story title | 1110 |
-| story | 7819 |
-| lesson line | 33298 |
+| story title | 1116 |
+| story | 7861 |
+| lesson line | 33901 |
 | long story title | 128 |
 | long story | 1146 |
 | next long story title | 16 |
 | next long story | 195 |
-| game welcome | 388 |
+| game welcome | 406 |
 | game welcome (keyboard) | 8 |
 | speech sound | 29 |
 | sound effect | 2 |
@@ -6432,6 +6432,66 @@ Questions stay warm, pleasant and mildly upbeat, never over-excited. Young learn
 - S5745-6: [footsteps running up stairs] [calmly] Her big brother Hisham ran up the stairs. He pulled once, and out popped Safiya, with braids like a dandelion.
 - S5745-7: [delighted] The next day, a shout came from outside. [in a loud, cheerful voice] I am on the back porch! called Hisham. My foot is stuck in my boot, and I need a pull! [warmly] Safiya came running.
 - S5745-8: [slowly, warmly] A good message for help tells where you are, what is wrong and what you need. Asking for help is not giving up. It can be very brave.
+
+### Four boots by the door (S6120, this-that-these-those)
+
+- S6120-1: [rain drumming on a roof] [cheerful] Rain drummed on the roof. Makena sat on the top stair with one sock on. Four boots stood by the door, way down the hall.
+- S6120-2: [in a clear, bossy voice] Bring me those boots, please! she called. [calmly] Her little brother Jomo trotted off. [amused] He came back with two big green boots, and both were Dad's.
+- S6120-3: [in a clear, bossy voice] Not those boots, said Makena. Those boots! [calmly] She pointed so hard that her arm shook. [amused] Jomo looked along her finger, and he brought her the umbrella.
+- S6120-4: [pause] [calmly] Makena hopped down the hall on her sock foot, thump, thump, thump. She put one hand on each small red boot. [in a clear, bossy voice, delighted] These boots! said Makena. From far away I can only point, but up close I can touch them!
+- S6120-5: [calmly] By now, Jomo sat on the top stair. He pointed down the hall at her. [in a small, high voice] Those boots? he asked.
+- S6120-6: [warmly] Makena laughed. [in a clear, bossy voice, delighted] They are these boots to me and those boots to you, said Makena. They are the same boots, and we are both right!
+- S6120-7: [slowly, warmly] These is for more than one, and near. Those is for more than one, and far. When you move, the word can change.
+
+### The s that fell off (S6125, he-runs-we-run)
+
+- S6125-1: [cheerful] Grandpa's rowboat had a little blue book. Every day, somebody wrote one line in it.
+- S6125-2: [calmly] Rahel read the old lines, and every one was the same. [slowly] Grandpa rows on Monday, said one. Grandpa rows on Tuesday, said the next. [glum] Grandpa always rowed, and Rahel always sat on the back seat and watched the ducks.
+- S6125-3: [delighted] But on Wednesday, Grandpa handed her an oar. [oars splashing in water] They pulled together, splash, splash, all the way to the lily pads. [calmly] Then Rahel got the pencil.
+- S6125-4: [carefully] She wrote, We rows on Wednesday. [puzzled] She read it out loud, and it bumped like a boat on a rock. She read it louder, and it still bumped!
+- S6125-5: [pause] [thoughtful] Rahel tapped the pencil on her chin. [in a quick, bright voice, slowly] Grandpa is just one, so he rows, said Rahel. But we are two. [in a quick, bright voice, delighted] We row, and that s has to come right off!
+- S6125-6: [calmly] She rubbed it out. [in a slow, rumbly voice] Where did that s go? asked Grandpa. [in a quick, bright voice] I am saving it, said Rahel. Tomorrow I will write, Grandpa naps on Thursday.
+- S6125-7: [slowly, warmly] He, she and it want that s. I, you, we and they go without it. And the name of a day gets a capital, every time.
+
+### The snail and the juice cups (S6130, a-few-more-little-words)
+
+- S6130-1: [gently] Lerato found a snail on the garden path. It was small and slow, and the path was hot.
+- S6130-2: [in a sweet, eager voice] I will carry you to the shade, said Lerato. [calmly] She ran inside to her big brother Dayo, who was stacking the yellow paper cups for juice. [in a sweet, eager voice] A cup of juice, please! she said.
+- S6130-3: [calmly] Dayo gave her a cup of juice, full to the top. There was no room in it for a snail. [amused] So Lerato drank it.
+- S6130-4: [in a sweet, eager voice] A cup of juice, please! she said again. [amused] Here came one more full cup. Lerato drank that one, too, and her tummy sloshed.
+- S6130-5: [pause] [thoughtful] Lerato sat down on the back step, as full as a jug. [in a sweet, eager voice, slowly] Of tells what is in it, said Lerato, and I do not want juice in it. [in a sweet, eager voice, delighted] I want a cup for my snail!
+- S6130-6: [warmly] Dayo laughed and gave her an empty cup. Out ran Lerato. In went the snail, and it rode to the shade. [in a sweet, eager voice, giggling] Now it is a cup of snail! said Lerato.
+- S6130-7: [slowly, warmly] Of tells what is in it. For tells who gets something. One little word can change the cup!
+
+### Water the spout (S6135, three-at-the-start)
+
+- S6135-1: [cheerful] A note was stuck on the fridge door. Grandma had gone to the shop, and the note was for Leander.
+- S6135-2: [quickly] He read it fast, on his way to the yard. Please water the spout, it said. [puzzled] The spout? [calmly] Well, Grandma always knew best about growing things, so off he went.
+- S6135-3: [amused] Leander found the teapot, and he poured a whole cup of water over its spout. He waited. [water dripping onto a floor] The spout did not grow one bit, and the table got wet.
+- S6135-4: [pause] [thoughtful] He went back to the note and put his finger under the word. [in a light, husky voice, slowly] Sss, puh, rrr, said Leander, as slowly as a snail. [in a light, husky voice, delighted] I skipped a sound, and it says sprout!
+- S6135-5: [gently] On the windowsill sat a paper cup of soil. One tiny green sprout bent over in it, as thirsty as could be.
+- S6135-6: [warmly] Leander gave it a little water. Then he took a pencil and wrote back on the note. [in a light, husky voice] I did. The teapot got some, too.
+- S6135-7: [slowly, warmly] Some words start with three letters in a row. Say every sound, or the word changes.
+
+### The pile behind the barn (S6140, care-for-the-land-k)
+
+- S6140-1: [cheerful] At the end of summer, Efua raked old leaves into a pile behind Nana's barn. Nana added manure. [amused] Phew!
+- S6140-2: [in a small, firm voice, puzzled] Why do we keep a pile of trash? asked Efua. [calmly] Nana only smiled. [in a low, kind voice] Keep it a little wet, she said, and help me turn it over.
+- S6140-3: [calmly] So Efua did. She sprinkled it, and she poked it with the big fork. [glum] It still looked like trash, and it still smelled.
+- S6140-4: [surprised] In spring, she went to turn it again. The leaves were gone! Had the wind blown them away? She dug in with her glove to look.
+- S6140-5: [pause] [curious] The pile was dark and crumbly now, and it smelled like the woods. [in a small, firm voice, delighted] Nobody took the leaves, said Efua. They changed, and this is compost!
+- S6140-6: [warmly] They spread it on the bean field, and it fed the soil. Efua washed her hands with soap and water. By summer, the beans were taller than her boots.
+- S6140-7: [slowly, warmly] Compost is old leaves turned dark and crumbly. It feeds the soil, so old leaves help new plants grow.
+
+### The barn on the map (S6145, a-map-of-long-ago)
+
+- S6145-1: [cheerful] Kaito found a map in the kitchen drawer. It showed his own town, with a tiny picture of a barn beside the brook.
+- S6145-2: [excited] A barn! Kaito and his aunt put on their shoes and went straight out to see it. They followed the map down the street, step by step.
+- S6145-3: [puzzled] But where the barn should be, there was a bus stop. Where the field should be, there was a shoe shop. [in a bright, sure voice, crossly] This map is all wrong! said Kaito.
+- S6145-4: [pause] [water trickling over stones] [curious] Then he heard water. There was the brook, right where the map put it. Behind it stood the hill, just as high as ever.
+- S6145-5: [thoughtful] Kaito looked at the top of the map, at the words he had skipped. His aunt read them out for him. [in a soft, even voice, slowly] Our town long ago, they said.
+- S6145-6: [in a bright, sure voice, delighted] It is not wrong, said Kaito, and he hugged the map. [in a bright, sure voice, delighted] It is old! The barn is gone, but the brook and the hill are still here.
+- S6145-7: [slowly, warmly] A title tells what the whole map shows. And a map can show a place the way it was long ago.
 
 ### The glitter (S1226, washing-hands)
 

@@ -569,7 +569,9 @@ for (const [w, h, touch] of [[320, 568, true], [844, 390, false]]) {
 { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await ctx.newPage(); page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
   await signIn(page, 'S-93', PHONE_PAGE.href);
-  const WANT = { 'sort-color': ['red', 'blue'], 'sort-size': ['big', 'small'], 'buckets-noun-verb': ['a', 'b'], 'cause-psychology-college': ['right'], 'cite-speech-college': ['right'], 'balance-ten': ['', ''] };
+  // Since pass RA (RG2) sort-size is one of two games, by the switch in src/logic.mjs: Big and Small, or Sort It Again, which drags a red thing and then a yellow one.
+  const AGAIN = /^export const SORT_IT_AGAIN = true;/m.test(readFileSync(new URL('../../src/logic.mjs', import.meta.url), 'utf8'));
+  const WANT = { 'sort-color': ['red', 'blue'], 'sort-size': AGAIN ? ['red', 'yellow'] : ['big', 'small'], 'buckets-noun-verb': ['a', 'b'], 'cause-psychology-college': ['right'], 'cite-speech-college': ['right'], 'balance-ten': ['', ''] };
   const got = {}; const seen = {};
   // What the pointer really pressed and where it let go, read from outside the board's own marks (round one's screen check, pass MS:
   // the check read only data-demo-what, the board's mark): the pressed shape's color and size, and the box under the pointer as it let
@@ -591,7 +593,7 @@ for (const [w, h, touch] of [[320, 568, true], [844, 390, false]]) {
   // (the first) and then a smaller one over the small box.
   const rgb = (s) => (String(s).match(/\d+/g) || []).map(Number); const hue = (s) => { const [r, g, b2] = rgb(s); return r > b2 + 40 ? 'red' : b2 > r + 40 ? 'blue' : 'other'; };
   const colors = (seen['sort-color'] || []).map((x) => `${hue(x.fill)}>${x.bin}`); const sizes = seen['sort-size'] || [];
-  const really = JSON.stringify(colors) === JSON.stringify(['red>red', 'blue>blue']) && sizes.length === 2 && sizes[0].w > sizes[1].w && sizes[0].bin === '0' && sizes[1].bin === '1';
+  const really = JSON.stringify(colors) === JSON.stringify(['red>red', 'blue>blue']) && (AGAIN || (sizes.length === 2 && sizes[0].w > sizes[1].w && sizes[0].bin === '0' && sizes[1].bin === '1'));   // Sort It Again's box wears its sign as data-demo-what, read above
   ok('in Red and Blue the pointer really lets a red shape go over the red box and then a blue one over the blue box, and in Big and Small a big shape over the big box and then a smaller one over the small box (pass MS, round one\'s screen check)', really, { colors, sizes, sortColor: seen['sort-color'] });
   await ctx.close(); }
 // ---- A walk reaches what its words promise (pass MS, round three's final read, Mikey: "These small details should be accurate

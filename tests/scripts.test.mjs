@@ -812,7 +812,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
   // Find the Letter (pass MM) keeps no score, so its tile shows none, though Spot It's tile keeps its seconds; it plays on a board
   // of its own, chosen where the game opens, and has a tile of its own; and the Fish, like the kite, says its name at the end.
   ok("Find the Letter's tile shows no best, its own board and tile are chosen for it, and the Fish says its name when its last dot joins", /if \(game\.kind === 'spot' && game\.spot === 'letters'\) return null;[\s\S]*BEST_SECONDS\.has/.test(body)
-    && /const Game = game\.kind === 'spot' && game\.spot === 'letters' \? FindLetterGame : game\.drum === 'band' \? BandGame : GAME_OF\[game\.kind\];/.test(ui) && /if \(game && game\.kind === 'spot' && game\.spot === 'letters'\) return <svg/.test(ui)
+    && /const Game = game\.kind === 'spot' && game\.spot === 'letters' \? FindLetterGame : game\.drum === 'band' \? BandGame : game\.kind === 'sort' && game\.by === 'again' \? SortAgainGame : GAME_OF\[game\.kind\];/.test(ui) && /if \(game && game\.kind === 'spot' && game\.spot === 'letters'\) return <svg/.test(ui)
     && /const DOT_PICTURE_NAMES = \{ kite: 'A kite!', fish: 'A fish!' \};/.test(ui) && /done && game\.shape === 'fish' && <g data-fish-eye/.test(ui));
   ok('every shape chip on a game board wears a thin dark outline', /const edge = \{ stroke: '#2E2E2E', strokeWidth: 0\.6 \}/.test(chip) && (chip.match(/\{\.\.\.edge\}/g) || []).length === 4); }
 // A connect-the-dots demo draws its numbers after the ink, each with a halo, so a finished picture shows every number its line
@@ -938,7 +938,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     const NEEDS = { tap: /data-demo-tap|mark=\{|data-demo-next|data-demo-aim/, taps: /data-demo-tap|mark=\{|data-demo-next/, drag: /data-demo-drag|<DragCard[^>]*\bdemo\b|<SwipeCard[^>]*\bdemo\b/, key: /data-demo-key/, follow: /data-demo-axis[\s\S]*data-demo-follow|data-demo-follow[\s\S]*data-demo-axis/, replay: /<ReplaySpeaker|data-demo-replay/ };
     for (const act of L.GAME_INTRO_ACTS) if (act !== 'look' && !hands.includes(`act === '${act}'`) && !(act === 'look' && hands.includes("act === 'look'"))) bad.push(`the pointer does not know ${act}`);
     for (const g of L.GAMES) {
-      const name = g.kind === 'spot' && g.spot === 'letters' ? 'FindLetterGame' : g.drum === 'band' ? 'BandGame' : ofKind[g.kind]; const b = name && body(name);   // the two drum games have a board each (pass QZ)
+      const name = g.kind === 'spot' && g.spot === 'letters' ? 'FindLetterGame' : g.drum === 'band' ? 'BandGame' : g.kind === 'sort' && g.by === 'again' ? 'SortAgainGame' : ofKind[g.kind]; const b = name && body(name);   // the two drum games have a board each (pass QZ)
       if (!b) { bad.push(`${g.id}: no board`); continue; }
       if (!/\bdemo = false\b/.test(b.split('\n')[1] || '')) bad.push(`${g.id}: ${name} takes no demo prop`);
       for (const l of L.gameIntro(g)) {

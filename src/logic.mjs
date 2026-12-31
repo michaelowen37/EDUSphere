@@ -2896,12 +2896,17 @@ export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod =
 // the ones that say its rule and show its pictures. All of them are in the course that owns the game. Since pass RA (Mikey's answer
 // to Q170) the game opens as soon as each of them is passed once (GAME_SWITCHES.afterLesson, below, beside unlockedGameIds); a game
 // from pre-K 3 to grade 2 with no after plays the whole course, or something no lesson of it teaches, and waits for the course's end.
+// Big and Small's make-over (pass RA, RG2). Off, it is Big and Small in Me and my community. On, it is Sort It Again in Looking at the world,
+// after Sorting things. A course is never left with no game, so it goes on in the join that gives Me and my community Lead the Parade.
+export const SORT_IT_AGAIN = false;
 export const GAMES = [
   // The early games (2026-09-23, Mikey): titles in capitals, no two of a kind side by side, and the connect-the-dots
   // pictures grow from four dots to twelve down the list, so the last is the most complex. The name game is gone.
   { id: 'dots-kite', kind: 'dots', title: 'Kite', shape: 'kite', after: 'three-dots' },
   { id: 'pairs-shapes', kind: 'pairs', title: 'Pairs', pairs: 3, aloud: true, after: 'remember-it' },
-  { id: 'sort-size', kind: 'sort', title: 'Big and Small', by: 'size' },
+  // Sort It Again (pass RA, RG2) is Big and Small made over under its old id, so a child who had it open keeps it. Big and Small stays in Me
+  // and my community until that course has Lead the Parade; SORT_IT_AGAIN, above, is the one line that turns it over.
+  SORT_IT_AGAIN ? { id: 'sort-size', kind: 'sort', title: 'Sort It Again', by: 'again', young: true, minGrade: 'K', after: 'sort-by-looks' } : { id: 'sort-size', kind: 'sort', title: 'Big and Small', by: 'size' },
   { id: 'catch-circles', kind: 'catch', title: 'Catch the Circles', rule: 'circles', young: true },
   { id: 'maze-small', kind: 'maze', title: 'Maze', cells: 6 },
   { id: 'walk-tech-k', kind: 'walk', title: 'Walk the Robot', walk: 'walk', young: true, minGrade: 'K', after: 'first-next-then-last' },
@@ -3086,6 +3091,8 @@ export const GAMES = [
   { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
   // RG1 (pass RA)
   { id: 'ten-counting-k', kind: 'ten', title: 'Fill the Ten', ten: 'bus', young: true, minGrade: 'K', after: 'making-ten' },   // Counting: every number has a partner that makes ten, and a full bus has ten friends on it
+  // RG2 (pass RA)
+  { id: 'shade-science-k', kind: 'shade', title: 'Keep Him Cool', shade: 'snowman', young: true, minGrade: 'K', after: 'make-some-shade' },   // Looking at the world: something that blocks light, between the sun and the snowman
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3117,7 +3124,9 @@ export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots
   // GD (pass QZ)
   'stall', 'swap',
   // RG1 (pass RA)
-  'ten'];
+  'ten',
+  // RG2 (pass RA)
+  'shade'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
 // one, and only a game that can open then may lead (playList). With no game allowed to lead, the list keeps its order.
 export function funFirst(games, canLead = () => true) {
@@ -3284,7 +3293,12 @@ const INTROS = {
     ...(g.aloud ? [{ say: 'Say what each picture is, out loud. Saying it helps you remember it.', act: 'look' }] : []),
     { say: 'When they do not match, they turn back over, so remember where they were. Find every pair to win.', act: 'look' },
   ],
-  sort: (g) => (g.by === 'size' ? [
+  // RG2 (pass RA). The welcome's round sorts red from yellow first (DEMO_SHOWS), as its second line says.
+  sort: (g) => (g.by === 'again' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! In this game, you sort the same things in two ways.`, act: 'look' },
+    { say: 'First, sort by color. Drag a red thing to the red box, and a yellow thing to the yellow box.', act: 'drag', picks: ['red', 'yellow'] },
+    { say: 'When they are all sorted, mix them up. Then sort the same things a new way!', act: 'look' },
+  ] : g.by === 'size' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you sort big things from small things.`, act: 'look' },
     { say: 'Drag each big shape to the box with the big circle, and each small shape to the box with the little circle.', act: 'drag', picks: ['big', 'small'] },
     { say: 'When every shape is sorted, you win!', act: 'look' },
@@ -3655,6 +3669,13 @@ const INTROS = {
     { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
     { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
   ],
+  // RG2 (pass RA): Keep Him Cool. The welcome's tray holds a net (DEMO_SHOWS), since its third line speaks of one.
+  shade: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! The sun is out, and this snowman wants some shade.`, act: 'look' },
+    { say: 'Pick something that blocks the light. Drag it to the spot between the sun and the snowman.', act: 'drag' },
+    { say: 'A net will not help him, because light comes right through the holes.', act: 'look' },
+    { say: 'Outside, never look right at the sun. It can hurt your eyes.', act: 'look' },
+  ],
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   hitch: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen for words that rhyme.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you find words that rhyme.`, act: 'look' },
@@ -3798,6 +3819,8 @@ export function gameItems(game, round, n = 3) {
     case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
     case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
     case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
+    case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
+    case 'sort': return game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
     case 'recall': return from(recallRounds(round), (q) => q.answer);
     case 'face': return from(feelingRounds(round), (q) => q.answer);
@@ -3863,6 +3886,8 @@ const DEMO_SHOWS = {
   pay: (game, round) => payPrices(round)[0].price >= 5,
   swap: (game, round) => swapRounds(round, game.swap)[0].how === 'swap',   // GD (pass QZ): the first move shown is a letter dragged onto a letter, as the words say
   stall: (game, round) => { const d = stallDay(round); return !stallFill(d.start, d.orders[0]).open; },   // GD (pass QZ): the first order needs no bundle opened, since the welcome speaks of opening after it
+  shade: (game, round) => shadeRounds(round).slice(0, 2).every((q) => q.tray.includes('net')),   // RG2 (pass RA): its third line speaks of a net, by when the board may show its second tray
+  sort: (game, round) => game.by !== 'again' || [...againRounds(round)[0].sorts[0].bins].sort().join() === 'red,yellow',   // RG2 (pass RA): red and yellow, as its line names them
   bits: (game, round) => { const ones = bitsTargets(round, 6)[0].toString(2).replace(/0/g, '').length; return ones >= 1 && ones <= introActTimes(game, 'taps'); },
   balance: (game, round) => { const deck = BALANCE_DECKS[game.balance]; const t = deck ? balanceTargets(deck, round)[0] : null; const set = t ? balanceFewest(deck.weights, t.value) : null; return !!set && set.length === introActTimes(game, 'drag'); },
   shape: (game, round) => dynamicsNearest(DYNAMICS_START, dynamicsPlan(round, 0)).cost <= introActTimes(game, 'taps'),
@@ -4065,6 +4090,7 @@ export const DEMO_ROUNDS = {
   'stall-numbers-1': 501,
   'swap-reading-1': 500,
   'ten-counting-k': 501,
+  'shade-science-k': 502,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -5006,6 +5032,115 @@ export function stepsSay(sign, q) {
   if (sign === 'order') return `You got both! Now try the ${a} first, and then the ${b}.`;
   if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
   return 'Everything is on the table. Time for the party!';
+}
+// ---------- Keep Him Cool (pass RA, RG2; Looking at the world, kindergarten: the lesson Make some shade) ----------
+// In plain terms: the sun shines on a snowman, and he drips. The child picks one of three things and puts it in one of three places: on
+// one side of him, on the other side, or high over him. The rule is the lesson's own: shade is made by something that blocks light, standing
+// between the sun and the spot. A blanket, cardboard and a thick towel block light; clear wrap and a net let it through. So three things
+// and three places make nine tries, and one or two of them are right. Five shades make a round. The first two trays hold two things that
+// work and the others only one, and before the last shade the sun moves on the same day, since shade does not stay in one spot. The shadow
+// and the sunbeams are worked out here from where the sun and the thing are, so what the child sees fall is what really would.
+export const SHADE_BLOCK = ['blanket', 'card', 'towel'];
+export const SHADE_CLEAR = ['wrap', 'net'];
+export const SHADE_HATS = ['top', 'beanie', 'straw', 'cap', 'party'];
+export const SHADE_PLACES = ['l', 'o', 'r'];   // where the sun is, and where a thing goes: low on the left, overhead, low on the right
+export function shadeRounds(round) {
+  const rnd = lcgRandom(round * 52391 + 19); const hats = shuffle(rnd, SHADE_HATS); let suns;
+  // Every place is asked at least once, no two shades in a row are the same, and the last move is the sun's own: up from one side, or down to one.
+  do { suns = Array.from({ length: 5 }, () => SHADE_PLACES[Math.floor(rnd() * 3)]); } while (new Set(suns).size < 3 || suns.some((s, i) => i && s === suns[i - 1]) || (suns[3] !== 'o') === (suns[4] !== 'o'));
+  return suns.map((sun, i) => {
+    const works = i < 2 ? 2 : 1; const tray = shuffle(rnd, [...shuffle(rnd, SHADE_BLOCK).slice(0, works), ...shuffle(rnd, SHADE_CLEAR).slice(0, 3 - works)]);
+    return { sun, tray, hat: hats[Math.min(i, 3)], moved: i === 4 };
+  });
+}
+// What putting a thing in a place does: right, or which half of the rule is missing (the place, the thing, or both).
+export function shadeTry(q, thing, place) {
+  if (!q.tray.includes(thing) || !SHADE_PLACES.includes(place)) return 'none';
+  const between = place === q.sun; const blocks = SHADE_BLOCK.includes(thing);
+  return between && blocks ? 'right' : between ? 'thing' : blocks ? 'place' : 'both';
+}
+const SHADE_NAMES = { blanket: 'blanket', card: 'cardboard', towel: 'thick towel', wrap: 'clear wrap', net: 'net' };
+export const shadeName = (thing) => SHADE_NAMES[thing];
+// The words, said by the voice and printed for a grown-up beside the child. A miss says what the thing did, and which half to mend.
+export function shadeSay(sign, q, thing = 'blanket') {
+  const name = SHADE_NAMES[thing];
+  if (sign === 'start') return q.moved ? 'Look, the sun moved! Make shade for him again.' : 'Make some shade for the snowman!';
+  if (sign === 'again') return 'Find the sun. Then put something between the sun and the snowman. Pick one that blocks the light.';
+  if (sign === 'pick') return `The ${name}. Where will it go?`;
+  if (sign === 'spot') return 'What will you put there?';
+  if (sign === 'on') return 'Put it between the sun and the snowman.';
+  if (sign === 'right') return `Shade! The ${name} is between the sun and him.`;
+  if (sign === 'place') return 'The sun still shines on him. Try a new spot.';
+  if (sign === 'thing') return thing === 'net' ? 'Good spot! But light comes through the holes.' : 'Good spot! But light comes through clear wrap.';
+  if (sign === 'both') return 'The sun still shines on him. Try a new spot, and a new thing.';
+  return 'Here comes the moon, and the snowman is still cool. Look at him dance!';
+}
+// Where everything is, in the board's 100 wide units: the sun as it is drawn; the point its light is worked out from, much farther off on
+// the same line, since real sunlight comes from very far away and its beams run almost side by side; the shape of a thing hung in each
+// place; and the points of the snowman that have to be in the shade.
+export const SHADE_SUN = { l: [9.5, 40], o: [50, 9.5], r: [90.5, 40] }; const SHADE_FAR = { l: [-60, 20], o: [50, -60], r: [160, 20] };
+export const SHADE_SPOT = { l: [[17, 29], [26, 25], [26, 71], [17, 75]], o: [[32, 22], [68, 22], [73, 28], [27, 28]], r: [[74, 25], [83, 29], [83, 75], [74, 71]] };
+export const SHADE_MAN = [[43, 33], [57, 33], [34, 50], [66, 50], [38, 62], [62, 62], [38, 77], [62, 77]];
+export const SHADE_GROUND = 80;
+const SHADE_BEAMS = { l: [[43, 36], [43, 45], [40, 54], [38, 64], [39, 74]], o: [[39, 58], [44, 34], [50, 33], [56, 34], [61, 58]], r: [[57, 36], [57, 45], [60, 54], [62, 64], [61, 74]] };
+// The outside edge of a set of points, in order around it.
+function shadeHull(points) {
+  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const half = (list) => { const h = []; for (const q of list) { while (h.length > 1 && cross(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); } h.pop(); return h; };
+  return [...half(p), ...half([...p].reverse())];
+}
+// The dark behind a thing: its own shape, and the same shape pushed on along the light, away from the sun.
+export function shadeShadow(sun, shape) { const [fx, fy] = SHADE_FAR[sun]; return shadeHull([...shape, ...shape.map(([x, y]) => [x + (x - fx) * 4, y + (y - fy) * 4])]); }
+// Whether the snowman, all of him, is in the shade of a thing held or hung there.
+export function shadeCovers(sun, thing, shape) { if (!SHADE_BLOCK.includes(thing)) return false; const dark = shadeShadow(sun, shape); return SHADE_MAN.every(([x, y]) => insidePolygon(dark, x, y)); }
+// The sunbeams: each runs from the sun to the snowman and stops at the first thing that blocks it. A net and clear wrap stop none.
+export function shadeBeams(sun, thing = null, shape = null) {
+  const [sx, sy] = SHADE_SUN[sun];
+  return SHADE_BEAMS[sun].map(([tx, ty]) => {
+    let end = 1; const dx = tx - sx; const dy = ty - sy;
+    if (shape && SHADE_BLOCK.includes(thing)) shape.forEach(([ax, ay], i) => { const [bx, by] = shape[(i + 1) % shape.length]; const ex = bx - ax; const ey = by - ay; const d = dx * ey - dy * ex; if (!d) return;
+      const t = ((ax - sx) * ey - (ay - sy) * ex) / d; const u = ((ax - sx) * dy - (ay - sy) * dx) / d; if (t > 0 && u >= 0 && u <= 1) end = Math.min(end, t); });
+    const n = Math.hypot(dx, dy); return { from: [sx + (dx / n) * 8.5, sy + (dy / n) * 8.5], to: [sx + dx * end, sy + dy * end], stopped: end < 1 };
+  });
+}
+// ---------- Sort It Again (pass RA, RG2; Looking at the world, kindergarten: the lesson Sorting things) ----------
+// In plain terms: six things go in two boxes one way, by color it may be. Then the child mixes them up and sorts the very same six another
+// way, by shape. That is the lesson's own last line ("Then mix up the piles, and sort the same toys a new way"), and the hard part for a
+// five-year-old is to let the first way go, so when the way changes, some of the six change boxes. Two sets make a round: color and then shape; then
+// one of those and then material, whose signs (stitches, folds, lines) are the lesson's. The things are the lesson's own drawings.
+const AGAIN_KINDS = { color: ['red', 'blue', 'yellow'], shape: ['ball', 'star', 'square'], stuff: ['cloth', 'paper', 'wood'] };
+const AGAIN_KEY = { color: 'color', shape: 'noun', stuff: 'stuff' };
+const againPool = () => QRS3_THINGS.filter((t) => AGAIN_KINDS.color.includes(t.color) && AGAIN_KINDS.shape.includes(t.noun) && AGAIN_KINDS.stuff.includes(t.stuff));
+export function againIs(look, by) { return qrs3Thing(look)[AGAIN_KEY[by]]; }   // what a thing is, by one way of sorting
+export const againName = (look) => qrs3Thing(look).called;
+// Whether two ways of sorting put the same things together (every red one cloth and every blue one paper), so a child could not tell which
+// way was meant. No set is dealt like that.
+export function againTwins(looks, by, other) { const pairs = new Set(looks.map((l) => `${againIs(l, by)} ${againIs(l, other)}`)); const n = (w) => new Set(looks.map((l) => againIs(l, w))).size; return n(other) > 1 && pairs.size === n(by) && pairs.size === n(other); }
+export function againRounds(round) {
+  const rnd = lcgRandom(round * 39119 + 7); const pool = againPool(); const two = (by) => shuffle(rnd, AGAIN_KINDS[by]).slice(0, 2);
+  const set = (first, second, only) => { for (;;) {
+    const a = two(first); const b = two(second); const twos = Math.floor(rnd() * 2);   // which corners hold two things and which hold one, so three go in every box, both ways
+    const corners = a.flatMap((x, i) => b.map((y, j) => ({ x, y, n: (i + j) % 2 === twos ? 2 : 1 })));
+    const dealt = corners.map(({ x, y, n }) => { const fits = shuffle(rnd, pool.filter((t) => t[AGAIN_KEY[first]] === x && t[AGAIN_KEY[second]] === y && (!only || t.stuff === only))); return fits.length ? [fits[0], fits[1] || fits[0]].slice(0, n) : null; });
+    if (dealt.some((d) => !d)) continue;
+    const looks = dealt.flat().map((t) => t.look); const third = Object.keys(AGAIN_KINDS).find((by) => by !== first && by !== second);
+    if (againTwins(looks, first, third) || againTwins(looks, second, third)) continue;
+    return { things: shuffle(rnd, looks), mixed: shuffle(rnd, looks.map((_, i) => i)), sorts: [{ by: first, bins: a }, { by: second, bins: b }] };
+  } };
+  return [set('color', 'shape', 'cloth'), set(rnd() < 0.5 ? 'color' : 'shape', 'stuff', null)];
+}
+// The words. Each box wears its sign, so the voice names the two and never says which side.
+const AGAIN_WORDS = { ball: ['Balls', 'ball'], star: ['Stars', 'star'], square: ['Squares', 'square'], cloth: ['Cloth', 'cloth'], paper: ['Paper', 'paper'], wood: ['Wood', 'wood'], red: ['Red', 'red'], blue: ['Blue', 'blue'], yellow: ['Yellow', 'yellow'] };
+const AGAIN_BY = { color: 'by color', shape: 'by shape', stuff: 'by what they are made of' };
+const AGAIN_SIGN = { cloth: 'It has little stitches, so it is cloth.', paper: 'It has folds, so it is paper.', wood: 'It has lines in it, so it is wood.' };
+export function againSay(sign, sort, { second = false, look = null } = {}) {
+  const [a, b] = sort ? sort.bins.map((v) => AGAIN_WORDS[v]) : [['', ''], ['', '']];
+  if (sign === 'start') return `${second ? (sort.by === 'stuff' ? 'Now sort them' : 'Now sort the same things') : 'Sort these things'} ${AGAIN_BY[sort.by]}. ${a[0]} in one box, ${b[0].toLowerCase()} in the other.`;
+  if (sign === 'lands') return `${AGAIN_WORDS[againIs(look, sort.by)][sort.by === 'shape' ? 1 : 0].replace(/^./, (c) => c.toUpperCase())}.`;
+  if (sign === 'wrong') return sort.by === 'stuff' ? `Look for the sign. ${AGAIN_SIGN[againIs(look, 'stuff')]}` : sort.by === 'color' ? `We sort by color now. This one is ${againIs(look, 'color')}.` : `We sort by shape now. This one is a ${againIs(look, 'shape')}.`;
+  if (sign === 'sorted') return `Sorted ${AGAIN_BY[sort.by]}!`;
+  if (sign === 'mix') return 'Now mix them all up!';
+  return 'The same things, sorted in new ways. Great sorting!';
 }
 // Mean, Median, Mode (2026-09-29, pass GM, psychology 9 to 12): a handful of scores and one of the three averages to
 // find, tapped from four numbers. Every round is built so the median is a whole score, the mode is single and the mean
@@ -112673,9 +112808,9 @@ export const COURSE_GAMES = {
   'listen-and-point-pk3': ['path-circles', 'steps-party'],   // pass MB: circles and squares, as Circle and Square teaches
   'art-3': ['mix-art-3'],
   'art-4': ['mix-art-4'],
-  'science-k': ['catch-circles'],
+  'science-k': ['catch-circles', 'shade-science-k', ...(SORT_IT_AGAIN ? ['sort-size'] : [])],   // pass RA (RG2): shade, as Make some shade teaches, and one set sorted two ways, as Sorting things does
   'science-1': ['balance-ten'],
-  'civics-k': ['sort-size'],
+  'civics-k': [...(SORT_IT_AGAIN ? [] : ['sort-size'])],   // SORT_IT_AGAIN goes on in the join that puts Lead the Parade here (pass RA)
   'history-k': ['pairs-history-k'],   // pass QX: pictures of the course's homes, tools and old stories, two of every board easy to mix up
   'civics-1': ['path-goods'],
   'arts-1': ['spot-arts-1'],   // pass QX: what stands out, by its size or by a color of its own

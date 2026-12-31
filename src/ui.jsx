@@ -15491,6 +15491,10 @@ const KID_ANIMATION = () => `
 @keyframes edu-wobble { 0%, 100% { transform: translateX(0) rotate(0deg); } 20% { transform: translateX(-9px) rotate(-2deg); } 40% { transform: translateX(9px) rotate(2deg); } 60% { transform: translateX(-5px) rotate(-1deg); } 80% { transform: translateX(5px) rotate(1deg); } }
 @keyframes edu-burst { 0% { transform: translate(0, 0) scale(0.2) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(140deg); opacity: 0; } }
 @keyframes edu-rise { 0% { transform: translateY(14px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes edu-drip { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(8px); opacity: 0; } }
+@keyframes edu-dance { 0%, 100% { transform: rotate(-9deg); } 25% { transform: rotate(0deg) translateY(-3px); } 50% { transform: rotate(9deg); } 75% { transform: rotate(0deg) translateY(-3px); } }
+@keyframes edu-scoop { 0% { transform: translateY(-22px); opacity: 0; } 25% { opacity: 1; } 65% { transform: translateY(8px); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+@keyframes edu-mix-invite { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
 @keyframes edu-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes edu-grow { 0%, 55%, 100% { transform: scale(1); color: inherit; } 20%, 35% { transform: scale(1.55); } }
 @keyframes edu-draw { 0% { stroke-dashoffset: 400; } 100% { stroke-dashoffset: 0; } }
@@ -15566,6 +15570,10 @@ g[role="button"] { -webkit-tap-highlight-color: transparent; }
 @media print { .edu-reveal { opacity: 1 !important; transform: none !important; transition: none !important; } }
 /* Pass NO (Mikey's answer to Q110): a page printed while its voice reads prints every word at full ink, the read-along's faint set aside. */
 @media print { [data-read-ahead] { opacity: 1 !important; } }
+.edu-drip { animation: edu-drip 1.7s ease-in infinite both; }
+.edu-dance { animation: edu-dance 1.5s ease-in-out infinite; transform-origin: 0 0; }
+.edu-scoop { animation: edu-scoop 1.1s ease-in both; }
+.edu-mix-invite { animation: edu-mix-invite 1.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .edu-sway { animation: edu-sway 3.2s ease-in-out infinite; }
 .edu-grow { animation: edu-grow 2.2s ease-in-out both; }
 .edu-draw { stroke-dasharray: 400; animation: edu-draw 1.4s ease-out both; }
@@ -22973,6 +22981,217 @@ function TenGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+
+// -----------------------------------------------------------------------------------------------------------------
+// Keep Him Cool and Sort It Again (pass RA, RG2: Looking at the world's two games). In plain terms: both are for a kindergartner who may
+// not read yet, so the voice says everything, each piece moves by a drag or by two taps, a miss costs only a moment, nothing is timed,
+// and the dots at the foot show how far along the round is. What a move does, what is said, and where a shadow falls are decided in
+// logic.mjs (shadeTry, shadeSay, shadeShadow, shadeBeams; againRounds, againIs, againSay); the boards only draw it.
+// -----------------------------------------------------------------------------------------------------------------
+// The five things of Keep Him Cool, drawn on any four-cornered shape (its corners in order from the top left): laid flat on the tray and
+// under the finger, or hung in a place and seen a little from the side. A blanket, cardboard and a towel hide what is behind them; the
+// clear wrap, hung from its stick, only shines, and the net is all holes.
+const SHADE_FLAT = (x, y, w, h) => [[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]];
+const shadeCloth = (thing, quad) => {
+  const at = (u, v) => { const top = [quad[0][0] + (quad[1][0] - quad[0][0]) * u, quad[0][1] + (quad[1][1] - quad[0][1]) * u]; const low = [quad[3][0] + (quad[2][0] - quad[3][0]) * u, quad[3][1] + (quad[2][1] - quad[3][1]) * u]; return `${(top[0] + (low[0] - top[0]) * v).toFixed(2)} ${(top[1] + (low[1] - top[1]) * v).toFixed(2)}`; };
+  const line = (u1, v1, u2, v2) => `M${at(u1, v1)} L${at(u2, v2)}`; const all = `M${quad.map((p) => p.join(' ')).join(' L')} Z`; const edge = { stroke: OH1_INK, strokeWidth: 0.9, strokeLinejoin: 'round' };
+  if (thing === 'net') { const mesh = [0.2, 0.4, 0.6, 0.8].map((a) => `${line(a, 0, a, 1)} ${line(0, a, 1, a)}`).join(' '); return <g fill="none"><path d={`${all} ${mesh}`} stroke={OH1_INK} strokeWidth="1.5" strokeLinejoin="round" /><path d={`${all} ${mesh}`} stroke="#F3E2B8" strokeWidth="0.6" strokeLinejoin="round" /></g>; }
+  if (thing === 'wrap') return <g><path d={all} fill="#EAF6FB" fillOpacity="0.45" stroke="#4A7F99" strokeWidth="0.9" strokeLinejoin="round" /><path d={line(-0.05, 0, 1.05, 0)} stroke={OH1_INK} strokeWidth="2.6" strokeLinecap="round" /><path d={line(-0.05, 0, 1.05, 0)} stroke="#C08A52" strokeWidth="1.4" strokeLinecap="round" /><path d={`${line(0.12, 0.45, 0.4, 0.12)} ${line(0.2, 0.75, 0.72, 0.15)} ${line(0.6, 0.85, 0.9, 0.5)}`} stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" /></g>;
+  if (thing === 'card') return <g><path d={all} fill="#D9AE73" {...edge} /><path d={line(0.5, 0, 0.5, 1)} stroke="#8F6238" strokeWidth="0.9" /><path d={`${line(0.12, 0.18, 0.36, 0.18)} ${line(0.64, 0.82, 0.88, 0.82)}`} stroke="#8F6238" strokeWidth="0.8" strokeLinecap="round" /></g>;
+  if (thing === 'towel') return <g><path d={all} fill="#3D7DD8" {...edge} /><path d={`${line(0, 0.16, 1, 0.16)} ${line(0, 0.3, 1, 0.3)} ${line(0, 0.7, 1, 0.7)} ${line(0, 0.84, 1, 0.84)}`} stroke="#DCE9FA" strokeWidth="1.3" /></g>;
+  return <g><path d={all} fill="#E4473B" {...edge} /><path d={`${line(0, 0.28, 1, 0.28)} ${line(0, 0.72, 1, 0.72)}`} stroke="#F8C9A8" strokeWidth="2.2" /><path d={`${line(0.33, 0, 0.33, 1)} ${line(0.67, 0, 0.67, 1)}`} stroke="#F8C9A8" strokeWidth="1" /></g>;
+};
+// The snowman's hats, one for each day, each sitting on his head (its brim at 0, 0, and no more than nine tall).
+const SHADE_HAT = {
+  top: <g><path d="M-5 0 L-5 -7.4 L5 -7.4 L5 0 Z" fill="#8B93A5" stroke={OH1_INK} strokeWidth="0.7" /><path d="M-5 -2.4 L5 -2.4" stroke="#E4473B" strokeWidth="1.8" /><path d="M-8 0 L8 0" stroke={OH1_INK} strokeWidth="2.8" strokeLinecap="round" /><path d="M-8 0 L8 0" stroke="#8B93A5" strokeWidth="1.5" strokeLinecap="round" /></g>,
+  beanie: <g><path d="M-7 0.6 Q-7 -6.4 0 -6.4 Q7 -6.4 7 0.6 Z" fill="#A07CCB" stroke={OH1_INK} strokeWidth="0.7" /><path d="M-7 0.2 L7 0.2" stroke="#E9DDF5" strokeWidth="2.2" strokeLinecap="round" /><circle cy="-6.8" r="1.7" fill="#E9DDF5" stroke={OH1_INK} strokeWidth="0.6" /></g>,
+  straw: <g stroke={OH1_INK} strokeWidth="0.7"><ellipse cy="0.2" rx="9.4" ry="2.2" fill="#F0CB6B" /><path d="M-5 0 Q-5 -7 0 -7 Q5 -7 5 0 Q0 1.4 -5 0 Z" fill="#F0CB6B" /><path d="M-5 -1.6 Q0 -0.2 5 -1.6" fill="none" stroke="#2F7D57" strokeWidth="1.5" /></g>,
+  cap: <g stroke={OH1_INK} strokeWidth="0.7"><path d="M-7 0.6 Q-7 -6.6 0 -6.6 Q7 -6.6 7 0.6 Z" fill="#5B96E6" /><path d="M2 0.6 Q9 -1.4 12.4 1.4 Q8 2.6 2 1.6 Z" fill="#F5B13D" /><path d="M0 -6.6 L0 0.4" stroke="#DCE9FA" strokeWidth="0.8" /></g>,
+  party: <g stroke={OH1_INK} strokeWidth="0.7" strokeLinejoin="round"><path d="M-5.4 0.8 L0 -7 L5.4 0.8 Q0 2 -5.4 0.8 Z" fill="#F5B13D" /><circle cx="-1.6" cy="-1.4" r="1" fill="#E4473B" stroke="none" /><circle cx="1.9" cy="-1.8" r="1" fill="#3D7DD8" stroke="none" /><circle cx="0.2" cy="-4.2" r="0.8" fill="#4E9A62" stroke="none" /><circle cy="-7.2" r="1.2" fill="#FFFFFF" /></g>,
+};
+// The snowman, standing with his foot at 0, 0. hot: he frowns and drips. low: he has melted a little and sits lower, in a small puddle.
+const shadeMan = (hat, { hot = false, low = false, up = false, calm = false } = {}) => { const st = { stroke: '#4A6075', strokeWidth: 0.9 }; return (
+  <g>
+    {low && <ellipse cy="0.6" rx="16" ry="2.6" fill="#9ACBE6" stroke="#4A7F99" strokeWidth="0.6" />}
+    <g style={{ transform: low ? 'scale(1.05, 0.9)' : 'none', transition: calm ? 'none' : 'transform 0.4s ease' }}>
+      <path d={up ? 'M-9 -23 L-17 -33 M-15.4 -31 L-19 -31.6 M9 -23 L17 -33 M15.4 -31 L19 -31.6' : 'M-9 -21 L-16 -28 M-14 -26 L-17.4 -25.4 M9 -21 L16 -28 M14 -26 L17.4 -25.4'} fill="none" stroke={up ? '#D9AE73' : '#6B4529'} strokeWidth="1.4" strokeLinecap="round" />
+      <circle cy="-12" r="12.4" fill="#FFFFFF" {...st} /><circle cy="-31" r="8.6" fill="#FFFFFF" {...st} />
+      <path d="M-7.4 -24.6 Q0 -20.6 7.4 -24.6 L7.6 -21.6 Q0 -17.6 -7.6 -21.6 Z" fill="#2F9C95" stroke={OH1_INK} strokeWidth="0.6" /><path d="M3.4 -20.6 L6 -13.6 L9 -14.8 L6.6 -21.4 Z" fill="#2F9C95" stroke={OH1_INK} strokeWidth="0.6" strokeLinejoin="round" />
+      <circle cy="-13.6" r="1.1" fill={OH1_INK} /><circle cy="-8.6" r="1.1" fill={OH1_INK} />
+      <circle cx="-3.1" cy="-32.6" r="1.1" fill={OH1_INK} /><circle cx="3.1" cy="-32.6" r="1.1" fill={OH1_INK} /><path d="M-0.6 -31 L5.4 -29.4 L-0.6 -28.4 Z" fill="#F0913A" stroke={OH1_INK} strokeWidth="0.5" strokeLinejoin="round" />
+      <path d={hot ? 'M-2.8 -25.4 Q0 -27.4 2.8 -25.4' : 'M-3.2 -26.8 Q0 -24 3.2 -26.8'} fill="none" stroke={OH1_INK} strokeWidth="0.9" strokeLinecap="round" />
+      <g transform="translate(0 -38)">{SHADE_HAT[hat]}</g>
+    </g>
+    {hot && [[-9.6, -26, 0], [10, -29, 0.5], [-13, -10, 0.9], [13, -12, 0.3]].map(([x, y, wait]) => <path key={x} className={calm ? undefined : 'edu-drip'} style={{ animationDelay: `${wait}s` }} d={`M${x} ${y} Q${x - 2} ${y + 3.2} ${x} ${y + 4.2} Q${x + 2} ${y + 3.2} ${x} ${y} Z`} fill="#6FB6DE" stroke="#2F6F94" strokeWidth="0.5" />)}
+  </g>); };
+// The sun of the yard: a disk and eight short rays, and no face, since nobody should look at it.
+const shadeSunPic = (x, y) => <g>{Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return <path key={i} d={`M${(x + Math.cos(a) * 7).toFixed(2)} ${(y + Math.sin(a) * 7).toFixed(2)} L${(x + Math.cos(a) * 9).toFixed(2)} ${(y + Math.sin(a) * 9).toFixed(2)}`} stroke="#B07608" strokeWidth="1.5" strokeLinecap="round" />; })}<circle cx={x} cy={y} r="5.4" fill="#F8D24A" stroke="#8A5A00" strokeWidth="0.9" /></g>;
+const SHADE_TRAY = [20, 50, 80]; const SHADE_TRAY_Y = 98;
+const SHADE_WHERE = { l: 'The spot on the left', o: 'The spot high over the snowman', r: 'The spot on the right' };
+// Keep Him Cool: drag a thing from the tray to one of the three spots around the snowman, or tap one and then the other, in either order.
+// While a thing is held its shadow falls behind it, away from the sun, and the sunbeams stop at it if it blocks them. A thing that keeps the
+// sun off him stays; any other shows what it does for a moment and goes home, he melts a little, and a scoop of snow mends him. After five
+// shades the moon comes up and he dances. The best counts the shades made on the first try.
+function ShadeGame({ round, onScore = null, demo = false }) {
+  const rounds = useMemo(() => shadeRounds(round), [round]); const uid = useId().replace(/:/g, '');
+  const [k, setK] = useState(0); const [done, setDone] = useState(false); const [words, setWords] = useState('');
+  const [held, setHeld] = useState(null);   // the thing picked by a tap, and the spot picked by a tap
+  const [spot, setSpot] = useState(null); const [drag, setDrag] = useState(null);   // the thing under the finger, and where it is
+  const [hung, setHung] = useState(null);   // the thing hanging in a spot, and what it did
+  const [scoop, setScoop] = useState(false); const [clean, setClean] = useState(true); const [firstTime, setFirstTime] = useState(0);
+  const scene = useRef(null); const downAt = useRef(null); const timers = useRef([]); const calm = prefersReducedMotion(); const voice = canSpeak();
+  const q = rounds[Math.min(k, rounds.length - 1)]; const won = !!hung && hung.sign === 'right';
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms)); const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const say = (text) => { setWords(text); speak(text); };
+  useEffect(() => { setK(0); setDone(false); setFirstTime(0); }, [round]);
+  // A new shade to make: the tray is full, nothing hangs, and the voice asks.
+  useEffect(() => { clear(); setHeld(null); setSpot(null); setDrag(null); setHung(null); setScoop(false); setClean(true); setWords(''); speak(shadeSay('start', q)); return clear; }, [q]);
+  useEffect(() => { if (done && onScore && firstTime > 0) onScore(firstTime, 'high'); }, [done]);
+  // The praise is said to its end, then a beat (afterSaid), and the next shade comes, or the moon.
+  useEffect(() => { if (!won || done) return undefined; return afterSaid(shadeSay('right', q, hung.thing), () => { if (k + 1 >= rounds.length) { setDone(true); speak(shadeSay('end', q)); } else setK(k + 1); }); }, [won]);
+  // A thing put in a spot, handed to the rule in logic.mjs. A miss hangs there long enough to be seen. A tap before it goes home takes over at
+  // once: nothing waits on these timers but the picture.
+  const put = (thing, place) => {
+    const sign = shadeTry(q, thing, place); if (sign === 'none' || won || done) return;
+    clear(); setScoop(false); setHeld(null); setSpot(null); setHung({ thing, place, sign }); if (typeof playTap === 'function') playTap();
+    if (sign === 'right') { setWords(shadeSay('right', q, thing)); setFirstTime((n) => n + (clean ? 1 : 0)); return; }
+    setClean(false); say(shadeSay(sign, q, thing)); later(() => { setHung(null); setScoop(true); }, voice ? 2200 : 3400); later(() => setScoop(false), voice ? 3400 : 4600);
+  };
+  const free = () => { if (won || done) return false; if (hung) { clear(); setHung(null); } return true; };
+  const tapThing = (thing) => { if (!free()) return; if (spot) { put(thing, spot); return; } if (typeof playTap === 'function') playTap(); setHeld(thing); say(shadeSay('pick', q, thing)); };
+  const tapSpot = (place) => { if (!free()) return; if (held) { put(held, place); return; } if (typeof playTap === 'function') playTap(); setSpot(place); say(shadeSay('spot', q)); };
+  const lift = (thing, e) => { if (!free()) return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); downAt.current = [x, y]; setDrag({ thing, x, y }); };
+  const carry = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y }); };
+  // Where a thing was let go: the spot on that side or overhead, on the snowman himself (told where to try, no miss), or home to the tray.
+  const letGo = () => {
+    if (!drag) return; const { thing, x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null);
+    if (Math.hypot(x - x0, y - y0) < 3) { tapThing(thing); return; } if (y > 84) return;
+    const place = x < 32 ? 'l' : x > 68 ? 'r' : y < 38 ? 'o' : null; if (place) put(thing, place); else say(shadeSay('on', q));
+  };
+  const again = () => speak(shadeSay('again', q)); useAskAgain(again, `${k}|${words}|${held}|${spot}|${drag ? 1 : 0}`, demo || won || done);
+  const shown = drag ? { thing: drag.thing, shape: SHADE_FLAT(drag.x, drag.y, 24, 20) } : hung ? { thing: hung.thing, shape: SHADE_SPOT[hung.place] } : null;
+  const dark = shown && SHADE_BLOCK.includes(shown.thing) ? shadeShadow(q.sun, shown.shape) : null; const cool = !!shown && shadeCovers(q.sun, shown.thing, shown.shape);
+  const [sunX, sunY] = SHADE_SUN[q.sun]; const missed = !!hung && !won; const demoThing = demo && !won ? q.tray.find((t) => SHADE_BLOCK.includes(t)) : null; const pts = (list) => list.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+  const heading = done ? `Five shades made${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : words || shadeSay('start', q);
+  return (
+    <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} data-shade-sun={done ? '' : q.sun} data-shade-tray={done ? '' : q.tray.join(' ')} data-right-hold={won && !done ? '' : undefined}>
+      <SpokenRow margin="0 0 6px" minHeight={44} texts={[shadeSay('start', { moved: true }), shadeSay('right', q, 'towel'), shadeSay('both', q), shadeSay('thing', q, 'wrap'), shadeSay('pick', q, 'towel')]} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!won && !done && voice && <HearAgain data-demo-replay="" onClick={again} />}>
+        <p data-demo-look="" data-shade-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: won && !done ? B.green : B.ink, textAlign: 'center' }}>{heading}</p>
+      </SpokenRow>
+      <svg ref={scene} viewBox="0 0 100 112" style={GB_SCENE} role="group" aria-label={done ? 'Night, with the moon up and the snowman dancing' : `A snowman in the snow. The sun is ${q.sun === 'l' ? 'low on the left' : q.sun === 'r' ? 'low on the right' : 'high over him'}.`} onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)}>
+        <defs><clipPath id={`${uid}-yard`}><rect width="100" height="112" rx="5" /></clipPath><clipPath id={`${uid}-air`}><rect width="100" height={SHADE_GROUND + 3} /></clipPath><clipPath id={`${uid}-snow`}><path d={`M0 64 Q30 60 58 63 T100 62 L100 ${SHADE_GROUND + 3} L0 ${SHADE_GROUND + 3} Z`} /></clipPath></defs>
+        <g clipPath={`url(#${uid}-yard)`}>
+          <rect width="100" height="112" fill={done ? '#2B3A5C' : '#CFE8F5'} />
+          {done ? <g>{[[12, 14], [27, 30], [38, 10], [62, 18], [9, 44], [91, 48], [70, 38]].map(([x, y]) => <path key={x} d={`M${x} ${y - 2.4} L${x + 0.7} ${y - 0.7} L${x + 2.4} ${y} L${x + 0.7} ${y + 0.7} L${x} ${y + 2.4} L${x - 0.7} ${y + 0.7} L${x - 2.4} ${y} L${x - 0.7} ${y - 0.7} Z`} fill="#F6E7A8" />)}<path d="M84 8 A11 11 0 1 0 93 26 A9.4 9.4 0 0 1 84 8 Z" fill="#F6E7A8" stroke="#B99A3C" strokeWidth="0.6" /></g> : shadeSunPic(sunX, sunY)}
+          <path d="M0 64 Q30 60 58 63 T100 62 L100 112 L0 112 Z" fill={done ? '#C9D6EA' : '#F5F9FC'} stroke={done ? '#8FA3C4' : '#8FB2C6'} strokeWidth="0.8" />
+        </g>
+        {/* The shade behind the thing, faint in the air and over him, darker on the snow, and the beams that run from the sun to the snowman. */}
+        {!done && dark && <g clipPath={`url(#${uid}-snow)`} style={{ pointerEvents: 'none' }}><polygon points={pts(dark)} fill="#35507A" opacity="0.32" /></g>}
+        {/* The three spots: a frame of poles, an empty shape in dashes, and all the room around it to tap or drop on. */}
+        {!done && <g><path d="M31 27 L31 79 M69 27 L69 79 M21.5 28 L21.5 80 M78.5 28 L78.5 80" stroke={OH1_INK} strokeWidth="2.6" strokeLinecap="round" /><path d="M31 27 L31 79 M69 27 L69 79 M21.5 28 L21.5 80 M78.5 28 L78.5 80" stroke="#C08A52" strokeWidth="1.3" strokeLinecap="round" /></g>}
+        <g transform={done ? 'translate(50 100) scale(1.35)' : `translate(50 ${SHADE_GROUND - 2})`} data-shade-man={done ? 'dancing' : cool ? 'cool' : 'hot'} style={{ pointerEvents: 'none' }}><g className={done && !calm ? 'edu-dance' : undefined}>{shadeMan(q.hat, { hot: !done && !cool, low: missed, up: done, calm })}</g></g>
+        {!done && dark && <g clipPath={`url(#${uid}-air)`} style={{ pointerEvents: 'none' }}><polygon points={pts(dark)} fill="#35507A" opacity="0.2" /></g>}
+        {!done && <g style={{ pointerEvents: 'none' }} data-shade-beams={shadeBeams(q.sun, shown && shown.thing, shown && shown.shape).filter((b) => b.stopped).length}>{shadeBeams(q.sun, shown && shown.thing, shown && shown.shape).map((b, i) => <g key={i} fill="none" strokeLinecap="round"><path d={`M${b.from.map((v) => v.toFixed(1)).join(' ')} L${b.to.map((v) => v.toFixed(1)).join(' ')}`} stroke="#8A5A00" strokeWidth="1.7" strokeDasharray="4 3" /><path d={`M${b.from.map((v) => v.toFixed(1)).join(' ')} L${b.to.map((v) => v.toFixed(1)).join(' ')}`} stroke="#FFC93C" strokeWidth="1" strokeDasharray="4 3" /></g>)}</g>}
+        {!done && SHADE_PLACES.map((p) => { const here = hung && hung.place === p; const box = p === 'o' ? [32, 15, 36, 20] : p === 'l' ? [6, 20, 26, 62] : [68, 20, 26, 62]; const shape = SHADE_SPOT[p]; return (
+          <g key={p} role="button" tabIndex={0} aria-label={here ? `${SHADE_WHERE[p]}, with the ${shadeName(hung.thing)}` : SHADE_WHERE[p]} data-shade-spot={p} data-demo-drop={demoThing && p === q.sun ? '' : undefined} onClick={() => tapSpot(p)} onKeyDown={pressKeys(() => tapSpot(p))} style={{ cursor: won ? 'default' : 'pointer' }}>
+            <rect x={box[0]} y={box[1]} width={box[2]} height={box[3]} fill="transparent" />
+            {here ? shadeCloth(hung.thing, shape) : <polygon points={pts(shape)} fill="#FFFFFF" fillOpacity={spot === p || held || drag ? 0.75 : 0.4} stroke={spot === p ? '#A87B12' : '#4A6075'} strokeWidth={spot === p ? 1.8 : 1} strokeDasharray="3 2" strokeLinejoin="round" />}
+            {/* A miss wears the red-brown dashes, over white so that they show on the red blanket too. */}
+            {here && missed && ['#FFFFFF', B.clay].map((c, n) => <rect key={c} x={p === 'o' ? 26 : p === 'l' ? 14.8 : 71.8} y={box[1] + (p === 'o' ? 4 : 2)} width={p === 'o' ? 48 : 13.4} height={p === 'o' ? 12.4 : 57} rx="2" fill="none" stroke={c} strokeWidth={n ? 1.3 : 2.6} strokeDasharray={n ? '3 2' : undefined} />)}
+          </g>); })}
+        {/* A scoop of snow, which mends him after a miss. */}
+        {scoop && <g className={calm ? undefined : 'edu-scoop'} style={{ pointerEvents: 'none' }}><path d="M40 27 Q38 18 47 19 Q50 13 55 18 Q63 18 60 27 Q50 31 40 27 Z" fill="#FFFFFF" stroke="#4A6075" strokeWidth="0.9" /></g>}
+        {!done && <path d="M2 86 L98 86 L96 111 L4 111 Z" fill="#E7D3AE" stroke="#8A5A26" strokeWidth="1" strokeLinejoin="round" />}
+        {/* The tray's three things. Each has a square of its own to press; the one under the finger is drawn last, over everything. */}
+        {!done && q.tray.map((t, i) => { const lifted = (drag && drag.thing === t) || (hung && hung.thing === t); const x = SHADE_TRAY[i]; return (
+          <g key={`${k}-${t}`} role="button" tabIndex={0} aria-label={shadeName(t)} aria-pressed={held === t} data-shade-thing={t} data-demo-drag={demoThing === t ? '' : undefined} onPointerDown={(e) => lift(t, e)} onKeyDown={pressKeys(() => tapThing(t))} style={{ cursor: won ? 'default' : 'grab', touchAction: 'none' }}>
+            <rect x={x - 14} y={SHADE_TRAY_Y - 11} width="28" height="23" rx="3" fill={held === t ? '#FFF3C4' : '#FBF1DC'} stroke={held === t ? '#A87B12' : '#C9A66B'} strokeWidth={held === t ? 1.8 : 0.8} />
+            {!lifted && shadeCloth(t, SHADE_FLAT(x, SHADE_TRAY_Y + 0.5, 21, 17))}
+          </g>); })}
+        {drag && <g style={{ pointerEvents: 'none' }}>{shadeCloth(drag.thing, SHADE_FLAT(drag.x, drag.y, 24, 20))}</g>}
+      </svg>
+      {gameDots(rounds.length, k, done, 'Shade')}
+      <Done show={done} />
+    </div>
+  );
+}
+// The sign on a box of Sort It Again: a patch of the color, the outline of the shape, or a plain patch that shows only the material's own
+// sign (stitches, folds or lines), as Sorting things draws them. Drawn 24 wide and 12 tall about its middle.
+const againSign = (by, v) => {
+  if (by === 'shape') return <g transform="translate(-8.5 -8.5) scale(0.17)"><path d={QRS3_SHAPES[v]} fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="6" strokeLinejoin="round" /></g>;
+  const box = <rect x="-10" y="-5.4" width="20" height="10.8" rx="2" fill={by === 'color' ? QRS3_INKS[v][0] : v === 'wood' ? '#DDAE72' : v === 'cloth' ? '#DCD3E6' : '#F4F1E8'} stroke={by === 'color' ? QRS3_INKS[v][1] : '#4F4636'} strokeWidth="1" />; const line = { fill: 'none', stroke: '#4F4636', strokeLinecap: 'round' };
+  if (by === 'color') return box;
+  return <g>{box}{v === 'cloth' ? <rect x="-7.8" y="-3.3" width="15.6" height="6.6" rx="1" {...line} strokeWidth="1" strokeDasharray="2 1.7" strokeLinecap="butt" /> : v === 'wood' ? <path d="M-9.4 -2.6 Q-4 -4.4 0 -2.6 T9.4 -2.6 M-9.4 0.2 Q-5 -1.4 -2.4 0.2 M2.4 0.2 Q6 1.4 9.4 0 M-9.4 3 Q-4 1.4 0 3 T9.4 3" {...line} strokeWidth="0.8" /> : <g><path d="M0 -4.9 L9.4 -4.9 L9.4 4.9 L0 4.9 Z" fill="#4F4636" opacity="0.2" /><path d="M0 -5.2 L0 5.2 M0 0 L-9.6 5 M0 0 L9.6 5" {...line} strokeWidth="0.9" /></g>}</g>;
+};
+const AGAIN_AT = [[18, 13], [50, 13], [82, 13], [18, 38], [50, 38], [82, 38]]; const AGAIN_BOX = [[3, 45], [52, 45]];
+// Sort It Again: drag each of six things into its box, or tap the thing and then the box. When all six are in, the child mixes them up (the
+// big button, or either box) and sorts the very same six a new way. A thing for the other box wobbles, hears why, and stays where it was.
+// Two sets, each sorted twice. The best counts the sorts with no miss.
+function SortAgainGame({ round, onScore = null, demo = false }) {
+  const sets = useMemo(() => againRounds(round), [round]); const uid = useId().replace(/:/g, '');
+  const [n, setN] = useState(0);   // which of the four sorts: the first set's two, then the second's
+  const [placed, setPlaced] = useState([]); const [held, setHeld] = useState(null); const [drag, setDrag] = useState(null); const [wrong, setWrong] = useState(null);
+  const [mixing, setMixing] = useState(false); const [done, setDone] = useState(false); const [words, setWords] = useState(''); const [clean, setClean] = useState(true); const [firstTime, setFirstTime] = useState(0);
+  const scene = useRef(null); const downAt = useRef(null); const timer = useRef(null); const calm = prefersReducedMotion();
+  const set = sets[Math.min(Math.floor(n / 2), sets.length - 1)]; const second = n % 2 === 1; const sort = set.sorts[second ? 1 : 0]; const full = placed.length === set.things.length;
+  const say = (text) => { setWords(text); speak(text); }; const binOf = (i) => sort.bins.indexOf(againIs(set.things[i], sort.by));
+  useEffect(() => { setN(0); setDone(false); setFirstTime(0); }, [round]);
+  // A new sort: the boxes are empty, they wear new signs, and the voice says the way to sort. The second sort of a set begins when the child mixes.
+  useEffect(() => { clearTimeout(timer.current); setPlaced([]); setHeld(null); setDrag(null); setWrong(null); setMixing(false); setClean(true); setWords(''); speak(againSay('start', sort, { second })); return () => clearTimeout(timer.current); }, [sort]);
+  useEffect(() => { if (done && onScore && firstTime > 0) onScore(firstTime, 'high'); }, [done]);
+  // All six are in. After a set's first sort the mixing waits for the child, and nothing is timed; after its second the praise is said to its end.
+  useEffect(() => {
+    if (!full || done) return undefined; setFirstTime((c) => c + (clean ? 1 : 0));
+    if (!second) { setMixing(true); say(`${againSay('sorted', sort)} ${againSay('mix')}`); return undefined; }
+    setWords(againSay('sorted', sort)); return afterSaid(againSay('sorted', sort), () => { if (n + 1 >= sets.length * 2) { setDone(true); speak(againSay('end')); } else setN(n + 1); });
+  }, [full]);
+  const mix = () => { if (!mixing) return; if (typeof playTap === 'function') playTap(); setMixing(false); setN(n + 1); };
+  const put = (i, bin) => {
+    if (full || done || placed.includes(i)) return; if (typeof playTap === 'function') playTap(); setHeld(null); const look = set.things[i];
+    if (binOf(i) === bin) { setWrong(null); setPlaced([...placed, i]); if (placed.length + 1 < set.things.length) { setWords(''); speak(againSay('lands', sort, { look })); } return; }
+    setClean(false); setWrong(i); say(againSay('wrong', sort, { look })); clearTimeout(timer.current); timer.current = setTimeout(() => setWrong(null), 2400);
+  };
+  const tapThing = (i) => { if (full || done || placed.includes(i)) return; if (typeof playTap === 'function') playTap(); setWrong(null); setHeld(held === i ? null : i); };
+  const tapBox = (bin) => { if (mixing) { mix(); return; } if (held !== null) put(held, bin); };
+  const lift = (i, e) => { if (full || done || placed.includes(i)) return; grabPointer(scene.current, e); const [x, y] = scenePoint(scene.current, e); downAt.current = [x, y]; setDrag({ i, x, y }); };
+  const carry = (e) => { if (!drag) return; const [x, y] = scenePoint(scene.current, e); setDrag({ ...drag, x, y }); };
+  const letGo = () => { if (!drag) return; const { i, x, y } = drag; const [x0, y0] = downAt.current || [x, y]; setDrag(null); if (Math.hypot(x - x0, y - y0) < 3) { tapThing(i); return; } if (y > 50) put(i, x < 50 ? 0 : 1); };
+  const again = () => speak(mixing ? againSay('mix') : againSay('start', sort, { second })); useAskAgain(again, `${n}|${placed.length}|${words}|${held}|${drag ? 1 : 0}`, demo || (full && !mixing) || done);
+  // Where a thing is: under the finger, in its box in the order it came, or on the mat, in a new place after each mixing.
+  const place = (i) => { if (drag && drag.i === i) return [drag.x, drag.y, 23]; if (placed.includes(i)) { const b = binOf(i); return [AGAIN_BOX[b][0] + 9.7 + placed.filter((j) => binOf(j) === b).indexOf(i) * 12.8, 82.2, 12.2]; } const [x, y] = AGAIN_AT[second ? set.mixed.indexOf(i) : i]; return [x, y, 21]; };
+  const demoNext = demo && !full ? [0, 1].map((b) => set.things.findIndex((_, i) => !placed.includes(i) && binOf(i) === b)) : [-1, -1];
+  const heading = done ? `Two sets sorted two ways${firstTime ? `, ${firstTime} ${firstTime === 1 ? 'sort' : 'sorts'} with no miss` : ''}. Tap the round arrow for more.` : words || againSay('start', sort, { second });
+  const order = set.things.map((_, i) => i).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0));
+  return (
+    <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} data-again-by={done ? '' : sort.by} data-again-bins={done ? '' : sort.bins.join(' ')} data-again-mixing={mixing ? '' : undefined} data-right-hold={full && second && !done ? '' : undefined}>
+      <SpokenRow margin="0 0 6px" minHeight={44} texts={['start', 'sorted'].map((s) => againSay(s, { by: 'stuff', bins: ['cloth', 'paper'] }, { second: true })).concat(againSay('wrong', { by: 'stuff', bins: ['cloth', 'wood'] }, { look: 'star~red-wood' }), `${againSay('sorted', { by: 'color', bins: ['red', 'blue'] })} ${againSay('mix')}`, 'Two sets sorted two ways, 4 sorts with no miss. Tap the round arrow for more.')} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!(full && second) && !done && canSpeak() && <HearAgain data-demo-replay="" onClick={again} />}>
+        <p data-demo-look="" data-again-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: full && !done ? B.green : B.ink, textAlign: 'center' }}>{heading}</p>
+      </SpokenRow>
+      <svg ref={scene} viewBox="0 0 100 96" style={GB_SCENE} role="group" aria-label={done ? 'Everything sorted' : 'Six things on a mat, and two boxes'} onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)}>
+        <rect width="100" height="96" rx="5" fill="#FBF1DC" /><rect x="2" y="1.6" width="96" height="48.4" rx="4" fill="#FFFDF6" stroke="#C9A66B" strokeWidth="0.8" />
+        {/* At the end the first six stand on the mat once more, beside the second six in their boxes. */}
+        {done && sets[0].things.map((look, i) => <g key={i} transform={`translate(${AGAIN_AT[i][0] - 8} ${AGAIN_AT[i][1] - 8}) scale(0.16)`}><QRS3Thing look={look} dk={false} uid={`${uid}e${i}`} /></g>)}
+        {/* The two boxes, each with its sign. All of a box can be tapped, for the thing that is held, or to mix. */}
+        {AGAIN_BOX.map(([x], b) => { const v = sort.bins[b]; return (
+          <g key={b} role="button" tabIndex={0} aria-label={mixing ? 'Mix them all up' : `The box for ${v === 'ball' || v === 'star' || v === 'square' ? `${v}s` : v}`} data-again-box={v} data-demo-drop={demoNext[b] >= 0 ? '' : undefined} data-demo-what={demo ? v : undefined} onClick={() => tapBox(b)} onKeyDown={pressKeys(() => tapBox(b))} style={{ cursor: mixing || held !== null ? 'pointer' : 'default' }}>
+            <path d={`M${x} 53 L${x + 45} 53 L${x + 42.6} 94 L${x + 2.4} 94 Z`} fill="#E7CFA2" stroke={held !== null ? '#A87B12' : '#7A5526'} strokeWidth={held !== null ? 1.8 : 1.1} strokeLinejoin="round" /><path d={`M${x + 2.2} 73 L${x + 42.8} 73 L${x + 41.8} 91.6 L${x + 3.2} 91.6 Z`} fill="#FBF1DC" stroke="#A9783F" strokeWidth="0.6" />
+            <g transform={`translate(${x + 22.5} 63)`}>{againSign(sort.by, v)}</g>
+          </g>); })}
+        {!done && mixing && <g role="button" tabIndex={0} aria-label="Mix them all up" data-again-mix="" onClick={mix} onKeyDown={pressKeys(mix)} style={{ cursor: 'pointer' }}><rect x="18" y="6" width="64" height="40" rx="12" fill="transparent" /><g className={calm ? undefined : 'edu-mix-invite'}><circle cx="50" cy="26" r="17" fill={B.green} stroke="#1F4A33" strokeWidth="1.2" /><path d="M41 28 A9.4 9.4 0 0 1 57 19.6 M59 24 A9.4 9.4 0 0 1 43 32.4" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" /><path d="M58.6 13.6 L59 22 L51.4 20 Z M41.4 38.4 L41 30 L48.6 32 Z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="1" strokeLinejoin="round" /></g></g>}
+        {order.map((i) => { const look = set.things[i]; const [x, y, s] = place(i); const inBox = placed.includes(i); const lifted = drag && drag.i === i; return (
+          <g key={`${Math.floor(n / 2)}-${i}`} role={inBox ? 'img' : 'button'} tabIndex={inBox ? undefined : 0} aria-label={`${againName(look)}, ${qrs3Thing(look).stuff}`} aria-pressed={inBox ? undefined : held === i} data-again-thing={look} data-in-box={inBox ? '' : undefined} data-demo-drag={demoNext.includes(i) ? '' : undefined} data-demo-what={demoNext.includes(i) ? sort.bins[binOf(i)] : undefined}
+            onPointerDown={inBox ? undefined : (e) => lift(i, e)} onKeyDown={inBox ? undefined : pressKeys(() => tapThing(i))}
+            style={{ transform: `translate(${x - s / 2}px, ${y - s / 2}px)`, transition: lifted || calm ? 'none' : 'transform 0.45s ease', cursor: inBox ? 'default' : 'grab', touchAction: 'none', pointerEvents: inBox ? 'none' : undefined }}>
+            <g className={wrong === i && !calm ? 'edu-wobble' : undefined}><rect x={-1.4} y={-1.4} width={s + 2.8} height={s + 2.8} rx="4" fill={held === i ? '#FFF3C4' : 'transparent'} stroke={held === i ? '#A87B12' : 'none'} strokeWidth="1.6" />
+              <g transform={`scale(${s / 100})`}><QRS3Thing look={look} dk={false} uid={`${uid}g${i}`} /></g>
+              {wrong === i && ['#FFFFFF', B.clay].map((c, m) => <rect key={c} x={-1} y={-1} width={s + 2} height={s + 2} rx="4" fill="none" stroke={c} strokeWidth={m ? 1.3 : 2.6} strokeDasharray={m ? '3 2' : undefined} />)}</g>
+          </g>); })}
+      </svg>
+      {gameDots(sets.length * 2, n, done, 'Sort')}
+      <Done show={done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -22980,7 +23199,8 @@ const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGa
   // GD (pass QZ)
   swap: SwapGame, stall: StallGame,
   // RG1 (pass RA)
-  ten: TenGame };
+  ten: TenGame,
+  shade: ShadeGame };   // RG2 (pass RA)
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -23075,6 +23295,9 @@ function gameInstructionsAll(game) {
     if (game.kind === 'path') return `Drag the dot from the top corner to the star, stepping only on ${low(a.label)}. A wrong step gets a red-brown edge and the dot stays put.`;
     if (game.kind === 'buckets') return `Drag each chip into its bucket: ${a.label} on the left, ${b.label} on the right. A chip in the wrong bucket bounces back.`;
   }
+  // RG2 (pass RA)
+  if (game.kind === 'shade') return 'The sun shines on the snowman, so make him some shade. Drag a thing from the tray to the spot between the sun and him, or tap the thing and then the spot. A blanket, cardboard and a thick towel block the light. Clear wrap and a net let it through. If the sun still shines on him, the thing goes back to the tray, and a scoop of snow mends him. The sun moves, so look for it each time. Five shades, and then the moon comes up.';
+  if (game.kind === 'sort' && game.by === 'again') return 'Sort the six things into the two boxes. Drag each one, or tap it and then tap a box. Each box has a sign that shows what goes in it: a color, a shape, or what the things are made of. When all six are in, mix them up, and sort the same things a new way. A thing for the other box stays where it was, and you can try again. Two sets, two sorts each.';
   if (game.kind === 'sort') return game.by === 'size' ? 'Drag each big shape to the box with the big circle and each small shape to the box with the little circle. When they are all sorted, you win!' : 'Drag each red shape to the red box and each blue shape to the blue box. When each one is sorted, you win!';
   return { sprint: 'Sixty seconds. Questions from your own lessons come one after another; tap the answer and the next one appears. A right answer is a point, a wrong one takes a point away, and three right in a row starts a streak. Beat your best.', order: 'The steps are shuffled. Tap them in the order they happen, first to last. Tap a numbered step to take back its number and the ones after it. When every step has a number, a right order moves on and the steps from the first mistake on come loose to try again. On a timeline, the dates appear once the set is in order, and the clock waits while you read them. Three sets, and the clock counts up, so race yourself.', dots: 'Tap the dots in order, 1, 2, 3, and a picture appears. Count along as each dot says its number. The gold dot is the next one, and a wrong dot gets a red-brown ring.', pairs: `Tap two cards. If the pictures match, they stay up. If not, they turn back over. ${game.aloud ? 'Say what each picture is, out loud, because saying it helps you remember it. ' : ''}Find every pair.`, maze: 'Drag the dot to the star without crossing a wall.', jigsaw: 'Drag each piece to where it belongs until the picture is whole.', pong: 'Slide the paddle to hit the ball back. Miss, and the ball resets. See how many hits you can keep going.' }[game.kind] || 'Tap to play.';
 }
@@ -23650,7 +23873,7 @@ function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScor
     const t = setTimeout(() => { const b = document.querySelector('[data-how-pop] button'); if (b) b.focus({ preventScroll: true }); }, 60);
     return () => { window.removeEventListener('keydown', keys, true); clearTimeout(t); const link = document.querySelector('[data-how-link]'); if (link) link.focus({ preventScroll: true }); };
   }, [showHow]);
-  const Game = game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), and Find the Letter (pass MM) has a board of its own
+  const Game = game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : game.kind === 'sort' && game.by === 'again' ? SortAgainGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), Sort It Again one of its own (pass RA), and Find the Letter (pass MM) has a board of its own
   // While a game is open, its learner decides the young voice (pass MQ): a young learner hears its welcome and its spoken questions a
   // little slower, with a rest between sentences; the page's own choice comes back when the game closes.
   React.useLayoutEffect(() => { setYoungVoice('game', !!young); return () => setYoungVoice('game', null); }, [young]);
@@ -23774,7 +23997,9 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   // GD (pass QZ): right the first time.
   swap: ['first try', 'first tries'], stall: ['first try', 'first tries'],
   // RG1 (pass RA): buses filled at the first try.
-  ten: ['first try', 'first tries'] };
+  ten: ['first try', 'first tries'],
+  // RG2 (pass RA): the shades made on the first try, and the sorts with no miss.
+  shade: ['shade', 'shades'], sort: ['sort', 'sorts'] };
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
@@ -23843,6 +24068,9 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'pattern') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="#D9534F" stroke={k} strokeWidth="0.8" /><rect x="15.5" y="9.5" width="9" height="9" rx="2" fill="#4B6B8B" stroke={k} strokeWidth="0.8" /><circle cx="31" cy="14" r="4.5" fill="#D9534F" stroke={k} strokeWidth="0.8" /><rect x="3.5" y="24.5" width="9" height="9" rx="2" fill="#4B6B8B" stroke={k} strokeWidth="0.8" /><circle cx="20" cy="29" r="4.5" fill="#D9534F" stroke={k} strokeWidth="0.8" /><rect x="27" y="24.5" width="9" height="9" rx="2" fill="none" stroke={B.green} strokeWidth="1.2" strokeDasharray="2 1.5" /></svg>;
   if (game && game.kind === 'sense') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="3" y="5" width="34" height="30" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><path d="M8 18q12-10 24 0q-12 10-24 0z" fill="#fff" stroke={k} strokeWidth="1" /><circle cx="20" cy="18" r="4" fill="#4B6B8B" stroke={k} strokeWidth="0.8" /><circle cx="20" cy="18" r="1.6" fill={k} /><path d="M10 30h20" stroke={B.green} strokeWidth="1.5" strokeLinecap="round" /></svg>;
   // GB (pass QZ): a friend with one cup, and the cup, then the ball, each with its number.
+  // RG2 (pass RA): a snowman in the shade of a red blanket, the sun low on its other side; and a red star and a yellow ball with two arrows, sorted and sorted again.
+  if (game && game.kind === 'shade') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M1 32 L39 32 L39 39 L1 39 Z" fill="#F5F9FC" stroke="#8FB2C6" strokeWidth="0.8" /><circle cx="6" cy="12" r="4.4" fill="#F8D24A" stroke="#8A5A00" strokeWidth="1" /><path d="M6 4.4 L6 2.6 M12.6 7.4 L13.8 6 M6 19.6 L6 21.4" stroke="#B07608" strokeWidth="1.2" strokeLinecap="round" /><path d="M14 9 L18 7 L18 33 L14 35 Z" fill="#E4473B" stroke={OH1_INK} strokeWidth="0.9" strokeLinejoin="round" /><g transform="translate(28.6 36) scale(0.6)">{shadeMan('beanie')}</g></svg>;
+  if (game && game.kind === 'sort' && game.by === 'again') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(1 1) scale(0.18)"><path d={QRS3_SHAPES.star} fill={QRS3_INKS.red[0]} stroke={QRS3_INKS.red[1]} strokeWidth="6" strokeLinejoin="round" /></g><g transform="translate(21 21) scale(0.18)"><path d={QRS3_SHAPES.ball} fill={QRS3_INKS.yellow[0]} stroke={QRS3_INKS.yellow[1]} strokeWidth="6" /></g><path d="M23 7 Q33 7 33 17 M29.6 13.6 L33 17.6 L36.4 13.6 M17 33 Q7 33 7 23 M3.6 26.4 L7 22.4 L10.4 26.4" fill="none" stroke={k} strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (game && game.kind === 'set') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M5 27 L35 27 L39 39 L1 39 Z" fill="#F2A7A0" stroke="#B4473C" strokeWidth="0.8" strokeLinejoin="round" /><path d="M12.5 27 L10 39 M20 27 L20 39 M27.5 27 L30 39 M3 33 L37 33" stroke="#FFFFFF" strokeWidth="1.6" /><g transform="translate(3 1) scale(0.29)"><KidFace k={KID_LOOKS[2]} /></g><g transform="translate(30 27) scale(0.62)">{picnicCup('#3E7FD1', true)}</g></svg>;
   if (game && game.kind === 'steps') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="1" y="27" width="38" height="4" rx="1.4" fill="#C98F4E" stroke="#8A5A26" strokeWidth="0.8" /><g transform="translate(0 9)"><IconPic name="hat" size={18} /></g><g transform="translate(22 9)"><IconPic name="ball" size={18} /></g><path d="M18 19h4M20.4 17l2 2-2 2" fill="none" stroke={k} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /><text x="9" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">1</text><text x="31" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">2</text></svg>;
   if (game && game.kind === 'share') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><ellipse cx="12" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><ellipse cx="28" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><circle cx="9" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="15" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="25" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="31" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="20" cy="10" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /></svg>;

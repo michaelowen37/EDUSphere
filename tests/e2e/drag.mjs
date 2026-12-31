@@ -47,7 +47,7 @@ async function dragFirst(page) {
   return { before, mid };
 }
 let page = await setup(false);
-await openGame(page, 'Play Big and Small');
+await openGame(page, 'Play Red and Blue');
 let r = await dragFirst(page);
 ok('a desktop mouse drags a piece across the board', r.mid !== r.before && r.mid.startsWith('25%'));
 ok('the board turns off selection for every browser, Safari included', await page.locator('.edu-game-box').first().evaluate((el) => el.style.userSelect === 'none' && el.style.webkitUserSelect === 'none'));

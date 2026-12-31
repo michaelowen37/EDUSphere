@@ -252,6 +252,7 @@ ok('the coloring line still reads as before', (lines.find((x) => x.key === 'colo
       return { kind: n && n.getAttribute('data-play-news'), words: n && n.textContent.replace(/\u00a0/g, ' '), way: r(way), go: r(go), said: (window.__said || []).join(' ') }; });
     await page.evaluate(() => { window.__said = []; });
     const need = L.roundsToPlayFor(L.getCourse(FINISH).grade); const mods = L.getCourse(FINISH).modules.map((m) => m.id); const seen = [];
+    await log([{ type: 'story_read', at: new Date(Date.now() - 9 * 86400000).toISOString(), moduleId: mods[0] }]);   // its story was read last week, since beside a story still to come the way waits for the story's end (an old day, so the shelf of heard stories below keeps its order)
     for (let i = 0; i < need; i++) { await passRound(mods[0]); seen.push(await news()); if (i < need - 1) { await page.evaluate(() => { window.__said = []; }); await page.getByRole('button', { name: 'Back', exact: true }).first().click(); await screenIs('overview'); await page.waitForTimeout(400); } }
     const last = seen[need - 1]; const near = need > 1 ? seen[need - 2] : null;
     ok("a round that fills the play clock says You've unlocked 5 minutes of play time! in print and aloud, with one quiet way to the games under the larger way on, and the round before it says only that one more will do it (pass RB)", last.kind === 'unlocked' && last.words === "You've unlocked 5 minutes of play time!" && last.said.includes(last.words) && !!last.way && !!last.go && last.way.top >= last.go.bottom && last.way.h < last.go.h

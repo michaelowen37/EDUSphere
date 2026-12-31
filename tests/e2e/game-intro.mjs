@@ -88,9 +88,9 @@ const pressDuringAsk = (page, name, ms = 30000) => page.evaluate(([n, limit]) =>
   const star = L.GAMES.find((g) => g.id === 'dots-star'); const words = L.gameIntro(star);
   const openPlay = async () => { const fold = page.getByRole('button', { name: "Let's Play", exact: true }); if (await fold.count() && (await fold.first().getAttribute('aria-expanded')) !== 'true') { await fold.first().click(); await page.waitForTimeout(300); } };
   await openPlay();
-  // (A tile breathes, so it is never still: the taps are forced.)
+  // (A tile breathes, so it is never still: the taps are forced. A game not yet played says new after its name, pass RB.)
   // 1. A real tap on the tile opens the game on its welcome: the board under a pointing hand, the first line said and shown.
-  await page.getByRole('button', { name: `Play ${star.title}`, exact: true }).first().click({ force: true }); await screenIs('coloring');
+  await page.getByRole('button', { name: new RegExp(`^Play ${star.title}(, new)?$`) }).first().click({ force: true }); await screenIs('coloring');
   await until(page, () => !!document.querySelector('[data-game-intro]'), null, 5000);
   ok('a game opened from its tile opens on its welcome, the board playing itself under a pointing hand on a touch screen', (await pad(page)) === 'intro' && (await page.locator('[data-intro-stage] .edu-game-box').count()) === 1 && (await page.locator('[data-demo-pointer="hand"]').count()) === 1, await pad(page));
   await until(page, () => (window.__said || []).length > 0, null, 5000);
@@ -144,7 +144,7 @@ const pressDuringAsk = (page, name, ms = 30000) => page.evaluate(([n, limit]) =>
   await page.getByRole('button', { name: 'Stop reading' }).click().catch(() => {});
   // 7. Close, and the next visit plays the welcome again.
   await page.getByRole('button', { name: 'Close game' }).click(); await screenIs('overview'); await page.waitForTimeout(400); await openPlay();
-  await page.getByRole('button', { name: `Play ${star.title}`, exact: true }).first().click({ force: true }); await screenIs('coloring'); await page.waitForTimeout(400);
+  await page.getByRole('button', { name: new RegExp(`^Play ${star.title}(, new)?$`) }).first().click({ force: true }); await screenIs('coloring'); await page.waitForTimeout(400);
   ok('leaving the game and coming back plays the welcome again (Mikey: "requires a full exit and re-entrance")', (await pad(page)) === 'intro');
   // 8. Skip ends it at once: Begin, no pointer, the voice hushed.
   await page.waitForTimeout(600);
@@ -153,13 +153,13 @@ const pressDuringAsk = (page, name, ms = 30000) => page.evaluate(([n, limit]) =>
   ok('Skip ends the welcome at once: Begin, no pointer, and nothing more said', (await pad(page)) === 'ready' && (await page.locator('[data-demo-pointer]').count()) === 0 && (await page.evaluate(() => window.__eduIntro.skipped)) === true && (await page.evaluate(() => window.__said.length)) === saidAtSkip);
   // 9. The Instructions link in the welcome ends it and shows the written instructions, as it always has.
   await page.getByRole('button', { name: 'Close game' }).click(); await screenIs('overview'); await page.waitForTimeout(400); await openPlay();
-  await page.getByRole('button', { name: `Play ${star.title}`, exact: true }).first().click({ force: true }); await screenIs('coloring'); await page.waitForTimeout(800);
+  await page.getByRole('button', { name: new RegExp(`^Play ${star.title}(, new)?$`) }).first().click({ force: true }); await screenIs('coloring'); await page.waitForTimeout(800);
   await page.getByRole('button', { name: 'Instructions', exact: true }).click(); await page.waitForTimeout(400);
   ok('the Instructions link shows the written instructions and ends the welcome (Mikey: "just displays the instructions through the popup as it does now")', (await page.getByRole('dialog', { name: 'Instructions' }).count()) === 1 && (await pad(page)) === 'ready');
   await page.getByRole('button', { name: 'Got it' }).click(); await page.waitForTimeout(300);
   // 10. The round arrow in the welcome goes straight to Begin, and the welcome does not start over.
   await page.getByRole('button', { name: 'Close game' }).click(); await screenIs('overview'); await page.waitForTimeout(400); await openPlay();
-  await page.getByRole('button', { name: `Play ${star.title}`, exact: true }).first().click({ force: true }); await screenIs('coloring'); await page.waitForTimeout(800);
+  await page.getByRole('button', { name: new RegExp(`^Play ${star.title}(, new)?$`) }).first().click({ force: true }); await screenIs('coloring'); await page.waitForTimeout(800);
   await page.getByRole('button', { name: 'Play again' }).click(); await page.waitForTimeout(800);
   ok('the round arrow during the welcome goes to Begin and never starts the welcome over', (await pad(page)) === 'ready' && (await page.locator('[data-game-intro]').count()) === 0);
   // 11. Pong moves, so its Begin keeps the moving note; the welcome comes first there too (opened by the test hook, since Pong is

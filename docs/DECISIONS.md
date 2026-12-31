@@ -11984,8 +11984,8 @@ Its records were finished before the last hours of its delivery, so these are wr
   - Games open right after their lessons now, from pre-K to grade 2, and the mazes on the first day of kindergarten and grade 1. No child loses a game, but Big and Small is made over as Sort It Again.
   - Five new games, six small lessons, forty-five Wonder questions, and far fewer repeats in 32 pre-K lessons.
   - Grade 2 is planned lesson by lesson, about 200 lessons.
-  - Pre-K's smaller courses are written down as a must before the pictures. The plan comes to him after January 3.
-  - One question is new, Q171: whether a hard-day Wonder question may come back sooner. Q168 waits, as he said.
+  - Pre-K's smaller courses are written down as a must before the pictures. The plan is drafted, and nothing is built until he answers.
+  - Two questions are new. Q171: whether a hard-day Wonder question may come back sooner. Q172: whether the new course list may be built. Q168 waits, as he said.
 - For future passes: what changed: the docs (RULES-AUDIT sections 7, 9 and 11, EARMARKS, ALGORITHMS, CHARACTERS, NEW-CHAT, HANDOFF, PROJECT-CONTEXT), the briefs (the game brief of docs/INDEPENDENT-CHECKS.md, on when a game opens), the tests (rules, stories, coverage, ledger, scripts, drag, fold check and game intro) and the tools (games-plan.mjs, teks-plans.mjs, untaught.mjs and teks-pdf-check.mjs). What it learned is in RULES-AUDIT section 9's row on pass RA.
 
 ## Open items

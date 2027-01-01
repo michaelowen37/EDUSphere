@@ -130100,9 +130100,9 @@ function summaryParagraph(report) {
     const parts = { lead: `${name} has mastered:`, items: groups.map((g) => `${g.mastered} of ${g.total} in ${called(g)}`), rest: '', titles: groups.map((g) => g.title).filter(Boolean) };
     const strong = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length >= 4);
     const building = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length < 3);
-    const evenly = groups.length > 2 && strong.length === groups.filter((g) => g.confidences.length).length;
+    const evenly = strong.length > 2 && strong.length === groups.filter((g) => g.confidences.length).length;
     if (evenly)
-        text += ' Confidence is strong in all of them so far.';
+        text += ' Confidence is strong in everything practiced so far.';
     else if (strong.length)
         text += ` Confidence is strongest in ${joined(strong.map(called))}.`;
     if (building.length)
@@ -159695,7 +159695,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2027-01-01 11:16 AM CST';
+const BUILD_STAMP = '2027-01-01 04:22 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -209517,27 +209517,28 @@ function LoadGame({ round, onScore = null, demo = false }) {
             react_1.default.createElement("rect", { width: "200", height: "168", rx: "8", fill: "#DDEBF2" }),
             react_1.default.createElement("rect", { y: "88", width: "200", height: "80", fill: "#C7D9A8" }),
             react_1.default.createElement("rect", { y: "84", width: "200", height: "15", fill: "#B9B4AA" }),
-            react_1.default.createElement("g", { key: g.k, className: calm ? undefined : 'edu-rise', style: { transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' } },
-                react_1.default.createElement("g", { "data-load-bed": "", "data-demo-drop": demo && on < q.want ? '' : undefined },
-                    react_1.default.createElement("path", { d: "M4 14 H136 V76 H4 Z", fill: "#F4E7C8", stroke: "#6B4A1E", strokeWidth: "2.4", strokeLinejoin: "round" }),
-                    Array.from({ length: LOAD_PLACES }, (_, i) => { const [x, y] = loadPlace(i); return react_1.default.createElement("rect", { key: i, x: x, y: y, width: "23", height: "23", rx: "3", fill: "#FFFFFF", stroke: "#8A7A58", strokeWidth: "1", strokeDasharray: "3 2.4" }); })),
-                Array.from({ length: on }, (_, i) => { const [x, y] = loadPlace(i); return react_1.default.createElement("g", { key: i, role: "button", tabIndex: 0, "aria-label": `Block ${i + 1}. Tap it to take one out.`, "data-load-block": i, onClick: () => { if (!g.twice('take'))
-                        move('take'); }, onKeyDown: pressKeys(() => move('take')), style: { cursor: 'pointer' } },
-                    react_1.default.createElement("rect", { x: x, y: y, width: "24.6", height: "24.6", fill: "transparent" }),
-                    react_1.default.createElement("g", { transform: `translate(${x + 0.5} ${y + 0.5})` },
-                        react_1.default.createElement(IconPic, { name: "block", size: 22 }))); }),
-                (sign === 'few' || sign === 'many' || sign === 'full') && gbMiss(4, 14, 132, 62),
-                react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": "The driver. Tap when the number is right.", "data-load-go": "", "data-demo-tap": demo && !g.holding && on === q.want ? '' : undefined, onClick: () => { if (!g.twice(`go${on}`))
-                        move('go'); }, onKeyDown: pressKeys(() => move('go')), style: { cursor: 'pointer' } },
-                    react_1.default.createElement("path", { d: "M138 76 V16 Q138 10 144 10 H170 Q177 10 180 18 L186 40 Q194 42 194 50 V76 Z", fill: "#3D7DD8", stroke: "#1F3F70", strokeWidth: "2.4", strokeLinejoin: "round" }),
-                    react_1.default.createElement("path", { d: "M144 42 V18 H168 Q172 18 174 24 L179 42 Z", fill: "#EAF6FA", stroke: "#1F3F70", strokeWidth: "1.6", strokeLinejoin: "round" }),
-                    react_1.default.createElement("g", { transform: "translate(147 17)" },
-                        react_1.default.createElement(StudentPicture, { name: "bear", size: 25 })),
-                    react_1.default.createElement("rect", { x: "149", y: "47", width: "29", height: "25", rx: "5", fill: "#FFFFFF", stroke: "#1F3F70", strokeWidth: "1.6" }),
-                    react_1.default.createElement("text", { x: "163.5", y: "60.5", fontSize: "20", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#2E2E2E" }, g.done ? 10 : q.want)),
-                [30, 104, 166].map((x) => react_1.default.createElement("g", { key: x },
-                    react_1.default.createElement("circle", { cx: x, cy: "82", r: "10", fill: "#33424A", stroke: "#1B252B", strokeWidth: "1.6" }),
-                    react_1.default.createElement("circle", { cx: x, cy: "82", r: "4", fill: "#C9CED3" })))),
+            react_1.default.createElement("g", { key: g.k, style: { transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' } },
+                react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' },
+                    react_1.default.createElement("g", { "data-load-bed": "", "data-demo-drop": demo && on < q.want ? '' : undefined },
+                        react_1.default.createElement("path", { d: "M4 14 H136 V76 H4 Z", fill: "#F4E7C8", stroke: "#6B4A1E", strokeWidth: "2.4", strokeLinejoin: "round" }),
+                        Array.from({ length: LOAD_PLACES }, (_, i) => { const [x, y] = loadPlace(i); return react_1.default.createElement("rect", { key: i, x: x, y: y, width: "23", height: "23", rx: "3", fill: "#FFFFFF", stroke: "#8A7A58", strokeWidth: "1", strokeDasharray: "3 2.4" }); })),
+                    Array.from({ length: on }, (_, i) => { const [x, y] = loadPlace(i); return react_1.default.createElement("g", { key: i, role: "button", tabIndex: 0, "aria-label": `Block ${i + 1}. Tap it to take one out.`, "data-load-block": i, onClick: () => { if (!g.twice('take'))
+                            move('take'); }, onKeyDown: pressKeys(() => move('take')), style: { cursor: 'pointer' } },
+                        react_1.default.createElement("rect", { x: x, y: y, width: "24.6", height: "24.6", fill: "transparent" }),
+                        react_1.default.createElement("g", { transform: `translate(${x + 0.5} ${y + 0.5})` },
+                            react_1.default.createElement(IconPic, { name: "block", size: 22 }))); }),
+                    (sign === 'few' || sign === 'many' || sign === 'full') && gbMiss(4, 14, 132, 62),
+                    react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": "The driver. Tap when the number is right.", "data-load-go": "", "data-demo-tap": demo && !g.holding && on === q.want ? '' : undefined, onClick: () => { if (!g.twice(`go${on}`))
+                            move('go'); }, onKeyDown: pressKeys(() => move('go')), style: { cursor: 'pointer' } },
+                        react_1.default.createElement("path", { d: "M138 76 V16 Q138 10 144 10 H170 Q177 10 180 18 L186 40 Q194 42 194 50 V76 Z", fill: "#3D7DD8", stroke: "#1F3F70", strokeWidth: "2.4", strokeLinejoin: "round" }),
+                        react_1.default.createElement("path", { d: "M144 42 V18 H168 Q172 18 174 24 L179 42 Z", fill: "#EAF6FA", stroke: "#1F3F70", strokeWidth: "1.6", strokeLinejoin: "round" }),
+                        react_1.default.createElement("g", { transform: "translate(147 17)" },
+                            react_1.default.createElement(StudentPicture, { name: "bear", size: 25 })),
+                        react_1.default.createElement("rect", { x: "149", y: "47", width: "29", height: "25", rx: "5", fill: "#FFFFFF", stroke: "#1F3F70", strokeWidth: "1.6" }),
+                        react_1.default.createElement("text", { x: "163.5", y: "60.5", fontSize: "20", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#2E2E2E" }, g.done ? 10 : q.want)),
+                    [30, 104, 166].map((x) => react_1.default.createElement("g", { key: x },
+                        react_1.default.createElement("circle", { cx: x, cy: "82", r: "10", fill: "#33424A", stroke: "#1B252B", strokeWidth: "1.6" }),
+                        react_1.default.createElement("circle", { cx: x, cy: "82", r: "4", fill: "#C9CED3" }))))),
             react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": "A crate of blocks. Tap it to put one block in the truck.", "data-load-pile": "", "data-demo-drag": demo && !g.holding && on < q.want ? '' : undefined, onPointerDown: lift, onKeyDown: pressKeys(() => move('put')), style: { cursor: 'grab', touchAction: 'none' } },
                 react_1.default.createElement("rect", { x: "34", y: "102", width: "132", height: "64", fill: "transparent" }),
                 [[52, 110], [76, 108], [100, 110], [124, 108], [64, 122], [88, 120], [112, 122]].map(([x, y], i) => react_1.default.createElement("g", { key: i, transform: `translate(${x} ${y})` },
@@ -214868,7 +214869,7 @@ function EduSphereScreens() {
         if (plan.reviewTwins) {
             const R3 = 'more-or-fewer';
             const R4 = 'more-and-fewer-5';
-            events.push(makeCoursesEnabledEvent([...new Set([...courseIds, 'very-first-steps-pk3', 'first-steps-pk'])], ago(0)), pass(R3, 26, 1), pass(R3, 25, 1), pass(R4, 26), pass(R4, 25));
+            events.push(makeCoursesEnabledEvent([...new Set([...courseIds, getModule(R3).courseId, getModule(R4).courseId])], ago(0)), pass(R3, 26, 1), pass(R3, 25, 1), pass(R4, 26), pass(R4, 25));
             seeded.reviewTwins = [R3, R4];
         }
         if (plan.finish && getCourse(plan.finish)) {

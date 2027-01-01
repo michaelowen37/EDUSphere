@@ -28356,7 +28356,7 @@ function EduSphereScreens() {
     // the child's Quick Review card offers the two together and names each one's course.
     if (plan.reviewTwins) {
       const R3 = 'more-or-fewer'; const R4 = 'more-and-fewer-5';
-      events.push(makeCoursesEnabledEvent([...new Set([...courseIds, 'very-first-steps-pk3', 'first-steps-pk'])], ago(0)), pass(R3, 26, 1), pass(R3, 25, 1), pass(R4, 26), pass(R4, 25));
+      events.push(makeCoursesEnabledEvent([...new Set([...courseIds, getModule(R3).courseId, getModule(R4).courseId])], ago(0)), pass(R3, 26, 1), pass(R3, 25, 1), pass(R4, 26), pass(R4, 25));
       seeded.reviewTwins = [R3, R4];
     }
     // A course finished a few days ago (pass MB): every module passed on two days, recently enough that no Quick Review is due,

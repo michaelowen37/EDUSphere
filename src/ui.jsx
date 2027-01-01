@@ -23612,6 +23612,84 @@ function ThenGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+// ---------- Load the Truck (Numbers, sizes and time) ----------
+// The truck's ten places, two rows of five, filled from the back row's left; and the whole board, 200 wide and 168 tall.
+const loadPlace = (i) => [8 + (i % 5) * 25, 20 + Math.floor(i / 5) * 25];
+// Load the Truck: the truck with its number and its driver, a bear, and the crate of blocks under it. Drag a block up to the truck or tap the
+// crate, and the voice counts it; tap a block in the truck and it comes out; tap the driver when the number is there.
+function LoadGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => loadRounds(round), [round]); const calm = prefersReducedMotion();
+  const g = useYoungSteps({ steps, askOf: (q) => loadSay('ask', q), end: loadSay('end'), onScore, demo }); const { q } = g;
+  const on = g.at.on === undefined ? q.start : g.at.on; const gone = g.holding; const sign = g.at.sign || null;
+  const scene = useRef(null); const from = useRef([0, 0]); const [drag, setDrag] = useState(null);
+  useEffect(() => { setDrag(null); }, [q]);
+  const move = (what) => {
+    if (!g.open()) return; const r = loadTry(q, on, what); if (r.sign === 'none') return; if (typeof playTap === 'function') playTap();
+    const bad = ['few', 'many', 'full'].includes(r.sign); g.setAt({ on: r.on, sign: bad ? r.sign : null }); const line = loadSay(r.sign, q, r.on);
+    if (r.sign === 'right') g.right(line); else if (r.sign === 'few' || r.sign === 'many') g.wrong(line); else g.tell(line);
+  };
+  const lift = (e) => { if (!g.open()) return; grabPointer(scene.current, e); const p = scenePoint(scene.current, e); from.current = p; setDrag(p); };
+  const carry = (e) => { if (drag) setDrag(scenePoint(scene.current, e)); };
+  const letGo = () => { if (!drag) return; const [x, y] = drag; const tapped = onlyTapped(from.current[0], from.current[1], x, y); setDrag(null); if (tapped ? !g.twice(`put${on}`) : y < 46) move('put'); };
+  return (
+    <div className="edu-game-box" data-load-want={g.done ? '' : q.want} data-load-on={on} data-load-truck={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} lines={[...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')]} />
+      <svg ref={scene} viewBox="0 0 200 168" role="group" aria-label="A truck with ten places, and a crate of blocks" onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.19)))', margin: '0 auto', touchAction: 'none' }}>
+        <rect width="200" height="168" rx="8" fill="#DDEBF2" /><rect y="88" width="200" height="80" fill="#C7D9A8" /><rect y="84" width="200" height="15" fill="#B9B4AA" />
+        <g key={g.k} className={calm ? undefined : 'edu-rise'} style={{ transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' }}>
+          <g data-load-bed="" data-demo-drop={demo && on < q.want ? '' : undefined}><path d="M4 14 H136 V76 H4 Z" fill="#F4E7C8" stroke="#6B4A1E" strokeWidth="2.4" strokeLinejoin="round" />
+            {Array.from({ length: LOAD_PLACES }, (_, i) => { const [x, y] = loadPlace(i); return <rect key={i} x={x} y={y} width="23" height="23" rx="3" fill="#FFFFFF" stroke="#8A7A58" strokeWidth="1" strokeDasharray="3 2.4" />; })}</g>
+          {Array.from({ length: on }, (_, i) => { const [x, y] = loadPlace(i); return <g key={i} role="button" tabIndex={0} aria-label={`Block ${i + 1}. Tap it to take one out.`} data-load-block={i} onClick={() => { if (!g.twice('take')) move('take'); }} onKeyDown={pressKeys(() => move('take'))} style={{ cursor: 'pointer' }}><rect x={x} y={y} width="24.6" height="24.6" fill="transparent" /><g transform={`translate(${x + 0.5} ${y + 0.5})`}><IconPic name="block" size={22} /></g></g>; })}
+          {(sign === 'few' || sign === 'many' || sign === 'full') && gbMiss(4, 14, 132, 62)}
+          {/* The cab: one big button, with the number on its door. */}
+          <g role="button" tabIndex={0} aria-label="The driver. Tap when the number is right." data-load-go="" data-demo-tap={demo && !g.holding && on === q.want ? '' : undefined} onClick={() => { if (!g.twice(`go${on}`)) move('go'); }} onKeyDown={pressKeys(() => move('go'))} style={{ cursor: 'pointer' }}>
+            <path d="M138 76 V16 Q138 10 144 10 H170 Q177 10 180 18 L186 40 Q194 42 194 50 V76 Z" fill="#3D7DD8" stroke="#1F3F70" strokeWidth="2.4" strokeLinejoin="round" /><path d="M144 42 V18 H168 Q172 18 174 24 L179 42 Z" fill="#EAF6FA" stroke="#1F3F70" strokeWidth="1.6" strokeLinejoin="round" />
+            <g transform="translate(147 17)"><StudentPicture name="bear" size={25} /></g><rect x="149" y="47" width="29" height="25" rx="5" fill="#FFFFFF" stroke="#1F3F70" strokeWidth="1.6" /><text x="163.5" y="60.5" fontSize="20" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#2E2E2E">{g.done ? 10 : q.want}</text></g>
+          {[30, 104, 166].map((x) => <g key={x}><circle cx={x} cy="82" r="10" fill="#33424A" stroke="#1B252B" strokeWidth="1.6" /><circle cx={x} cy="82" r="4" fill="#C9CED3" /></g>)}
+        </g>
+        {/* The crate of blocks: all of it can be pressed. */}
+        <g role="button" tabIndex={0} aria-label="A crate of blocks. Tap it to put one block in the truck." data-load-pile="" data-demo-drag={demo && !g.holding && on < q.want ? '' : undefined} onPointerDown={lift} onKeyDown={pressKeys(() => move('put'))} style={{ cursor: 'grab', touchAction: 'none' }}>
+          <rect x="34" y="102" width="132" height="64" fill="transparent" />{[[52, 110], [76, 108], [100, 110], [124, 108], [64, 122], [88, 120], [112, 122]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><IconPic name="block" size={24} /></g>)}
+          <path d="M40 134 H160 L154 163 H46 Z" fill="#D9A25E" stroke="#7A4E24" strokeWidth="2.2" strokeLinejoin="round" /><path d="M43 144 H157 M45 153 H155" stroke="#9C6A33" strokeWidth="1.6" />
+        </g>
+        {drag && <g transform={`translate(${drag[0] * 2 - 14} ${drag[1] * 2 - 14})`} style={{ pointerEvents: 'none' }}><IconPic name="block" size={28} /></g>}
+      </svg>
+      {gameDots(steps.length, g.k, g.done, 'Truck')}
+      <Done show={g.done} />
+    </div>
+  );
+}
+// ---------- Find Teddy (My school, my town, my country) ----------
+// The six places to tap, in the room and on its map (op3Scene's numbers: three things along the wall, two on the floor and the space between),
+// each as [x, y, width, height]; and where the teddy sits in the room, in front of a thing by the wall, on the rug, or up on the table.
+const teddyZones = (q, map) => { const [wall, floor] = [q.room.split('.').slice(0, 3), q.room.split('.').slice(3)]; const top = map ? [2, 48] : [8, 56]; const low = map ? [51, 51] : [65, 37];
+  const a = q.spot === 'between' ? 58 : 65;   // the rug and the table reach to here, so a tap on their edge is theirs; the space between them is made wider when it is the one asked for, for a small finger
+ 
+  return [...wall.map((t, i) => ({ t, box: [7.5 + i * 45, top[0], 45, top[1]] })), { t: floor[0], box: [2, low[0], a - 2, low[1]] }, { t: 'between', box: [a, low[0], 149 - 2 * a, low[1]] }, { t: floor[1], box: [149 - a, low[0], a - 1, low[1]] }]; };
+const teddySeat = (q) => { const parts = q.room.split('.'); const i = parts.indexOf(q.spot); return q.spot === 'between' ? [74.5, 86] : i < 3 ? [30 + i * 45, 56] : [i === 3 ? 38 : 112, q.spot === 'table' ? 66 : 82]; };
+// Find Teddy: the map on top and the room under it (side by side on a phone held sideways). One of the two is tapped, the one with the gold
+// frame; the other shows where the teddy is.
+function TeddyGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => teddyRounds(round), [round]); const calm = prefersReducedMotion();
+  const g = useYoungSteps({ steps, askOf: (q) => teddySay('ask', q), end: teddySay('end'), onScore, demo }); const { q, at } = g; const found = !!at.got || g.done;
+  const pick = (t) => { if (!g.open() || g.twice(t)) return; if (typeof playTap === 'function') playTap(); if (t === q.spot) { g.setAt({ got: t }); g.right(teddySay('right', q)); return; } g.setAt({ miss: t }); g.wrong(teddySay('wrong', q, t)); g.later(() => g.setAt({}), 1600); };
+  const side = (map) => { const mine = (q.way === 'map') === map; const show = map ? `map.${q.room}${q.way === 'room' || found ? `.at.${q.spot}` : ''}` : `photo.${q.room}`; const [tx, ty] = teddySeat(q); return (
+    <div key={map ? 'm' : 'r'} style={{ position: 'relative', width: 'min(100%, max(184px, calc((100vh - 290px) * 0.7)))', lineHeight: 0, borderRadius: 8, boxShadow: mine && !g.done ? `0 0 0 4px ${B.gold}` : 'none' }}>
+      <OP3Place show={show} size={260} paper />
+      <svg viewBox="0 0 150 104" width="100%" height="100%" role="group" aria-label={map ? 'The map' : 'The room'} style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>
+        {!map && (q.way === 'map' || found) && <g className={calm ? undefined : 'edu-rise'} data-teddy-sits={q.spot}><g transform={`translate(${tx - 11} ${ty - 11})`} style={{ pointerEvents: 'none' }}><circle cx="11" cy="11" r="12.5" fill="#FFF6D6" stroke="#8A6A1E" strokeWidth="1.2" /><IconPic name="teddy" size={22} /></g></g>}
+        {mine && !g.done && teddyZones(q, map).map(({ t, box: [x, y, w, h] }) => <g key={t} role="button" tabIndex={0} aria-label={OP3_SPOTS[t]} data-teddy-zone={t} data-demo-tap={demo && !g.holding && t === q.spot ? '' : undefined} onClick={() => pick(t)} onKeyDown={pressKeys(() => pick(t))} style={{ cursor: g.holding ? 'default' : 'pointer' }}><rect x={x} y={y} width={w} height={h} fill="transparent" />{at.miss === t && gbMiss(x + 2, y + 2, w - 4, h - 4)}</g>)}
+      </svg>
+    </div>); };
+  return (
+    <div className="edu-game-box" data-teddy-spot={g.done ? '' : q.spot} data-teddy-way={q.way} data-teddy-room={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
+      <YoungWords g={g} lines={[...['room', 'map'].flatMap((way) => [teddySay('ask', { way }), teddySay('right', { way, spot: 'between' }), teddySay('wrong', { way }, 'between')]), teddySay('end')]} />
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: '4px 0' }}>{side(true)}{side(false)}</div>
+      {gameDots(steps.length, g.k, g.done, 'Room')}
+      <Done show={g.done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23624,7 +23702,7 @@ const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGa
   // RG3 (pass RA)
   ramp: RampGame, parade: ParadeGame };
 // The boards of GB's games (pass RC), each a kind the app had with a board of its own, as Find the Letter has.
-const GB_BOARDS = { 'steps-then-what': ThenGame };
+const GB_BOARDS = { 'steps-then-what': ThenGame, 'set-load': LoadGame, 'spot-teddy': TeddyGame };
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -23634,6 +23712,8 @@ function gameInstructions(game, { keys = true } = {}) {
 }
 function gameInstructionsAll(game) {
   // GB (pass RC)
+  if (game.set === 'load') return 'The voice says a number, and the truck shows it. Tap the crate to put in one block, or drag a block to the truck. The voice counts each one. Stop at the number, and tap the driver. Tap a block in the truck to take one out. Some trucks come with blocks in them already, so count on from there. Six trucks, no clock, and trucks loaded the first time are the better score.';
+  if (game.spot === 'map') return 'A map shows a classroom from above, and under it is the room. The star on the map shows where the class teddy is. Find the same place in the room, and tap it. In the last two rooms you see the teddy, and you tap its place on the map. The gold frame shows which picture to tap. Six rooms, no clock, and places found the first time are the better score.';
   if (game.steps === 'story') return 'A book is open. Listen to the page, and look at its picture for the clue. Then tap the picture that fits the clue, and the story goes on. If it does not fit, you hear the clue again and try once more. The last page is a surprise, so any guess is a good one. There is no clock, and pages guessed the first time are the better score.';
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
@@ -24430,15 +24510,16 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
   // RG3 (pass RA): the flags the marks came near after the first hill, and the places found on the first try.
   ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'] };
-const GB_BEST = { 'steps-then-what': ['page', 'pages'] };   // GB (pass RC): what a board of its own counts
+const GB_BEST = { 'steps-then-what': ['page', 'pages'], 'set-load': ['truck', 'trucks'], 'spot-teddy': ['room', 'rooms'] };   // GB (pass RC): what a board of its own counts
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
   if (game.kind === 'path' && game.young) return null;
   if (game.kind === 'spot' && game.spot === 'letters') return null;   // Find the Letter keeps no score (pass MM)
   if (game.kind === 'catch' && game.young) return kept.run > 0 ? `${kept.run} in a row` : null;   // a young catch shows its longest run (CatchGame), and nothing until it has one
+  if (GB_BEST[game.id]) { const [one, many] = GB_BEST[game.id]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
-  if (BEST_WORDS[game.kind]) { const [one, many] = GB_BEST[game.id] || BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
+  if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;
   const streak = game.kind === 'sprint' && kept.streak ? ' · streak ' + kept.streak : '';
   return 'best ' + kept.best + streak;
@@ -24446,6 +24527,9 @@ function bestLine(game, kept) {
 // A tile's picture in the Let's Play grid: one small drawing per kind of game, no words.
 function GameThumb({ kind, game = null }) {
   const k = '#2E2E2E';
+  // GB (pass RC): a truck with three blocks; a small map with a star over a room's corner with a bear in it.
+  if (game && game.set === 'load') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 12 H25 V29 H2 Z" fill="#F4E7C8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" />{[4, 11, 18].map((x, i) => <rect key={x} x={x} y="20" width="6" height="6.5" rx="1" fill={['#D94F43', '#F0B429', '#4CA36B'][i]} stroke={k} strokeWidth="0.8" />)}<path d="M25 29 V13 H32 L35 20 L38 22 V29 Z" fill="#3D7DD8" stroke={k} strokeWidth="1.2" strokeLinejoin="round" /><path d="M27.5 20 V15.5 H31 L33 20 Z" fill="#EAF6FA" stroke={k} strokeWidth="0.7" />{[9, 31].map((x) => <circle key={x} cx={x} cy="30.5" r="3.6" fill="#33424A" stroke={k} strokeWidth="1" />)}</svg>;
+  if (game && game.spot === 'map') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M3 6 L14 3 L26 6 L37 3 V33 L26 36 L14 33 L3 36 Z" fill="#F6F1E6" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M14 3 V33 M26 6 V36" stroke={k} strokeWidth="0.8" opacity="0.6" /><path d="M20 10 l2.6 5.6 6.1 .7 -4.5 4.2 1.2 6 -5.4 -3 -5.4 3 1.2 -6 -4.5 -4.2 6.1 -.7 Z" fill="#F2B233" stroke={k} strokeWidth="1.1" strokeLinejoin="round" /></svg>;
   // GB (pass RC): an open book with a picture on one page and a question mark on the other.
   if (game && game.steps === 'story') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 8 Q11 5 20 9 Q29 5 38 8 V33 Q29 30 20 34 Q11 30 2 33 Z" fill="#FFFFFF" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M20 9 V34" stroke={k} strokeWidth="1.2" /><circle cx="11" cy="19" r="4.6" fill="#F6C945" stroke={k} strokeWidth="0.9" /><text x="29" y="20" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">?</text></svg>;
   // GC (pass QZ): a little train; four pads, one lit; and a drum under two signs.

@@ -3318,6 +3318,8 @@ export const GAMES = [
   { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
   // GB (pass QZ): pre-K 3's two new games. after names the lesson each one plays, for the day a game may open right after it.
   { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },   // Very First Steps: one cup for each friend, and the last number tells how many
+  { id: 'set-load', kind: 'set', title: 'Load the Truck', set: 'load', young: true, after: 'show-ten' },   // Numbers, sizes and time (pass RC, GB): count as you put them in, and stop at the number
+  { id: 'spot-teddy', kind: 'spot', title: 'Find Teddy', spot: 'map', young: true, after: 'find-it-on-a-map' },   // My school, my town, my country (pass RC, GB): the star on the map is a place in the room
   { id: 'steps-then-what', kind: 'steps', title: 'Then What?', steps: 'story', young: true, after: 'what-happens-next' },   // Story time and first writing (pass RC, GB): a clue helps us guess what comes next
   { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
   // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
@@ -3598,7 +3600,13 @@ const INTROS = {
     { say: 'Four friends sit in a circle, and the friend with the talking stick is talking.', act: 'look' },
     { say: 'Follow the arrow around the circle, and tap the friend whose turn is next.', act: 'tap' },
   ],
-  spot: (g) => (g.spot === 'letters' ? [
+  spot: (g) => (g.spot === 'map' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! The class teddy is hiding, and a map shows you where.`, act: 'look' },
+    { say: 'Look for the star on the map. The star is the teddy.', act: 'look', ask: 'after' },
+    { say: 'Now find the same place in the room, and tap it.', act: 'tap' },
+    { say: 'Later, you see the teddy first, and you tap its place on the map.', act: 'look' },
+    { say: 'Need to hear the question again? Tap the speaker next to the words.', act: 'replay' },
+  ] : g.spot === 'letters' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you know your letters by their shapes.`, act: 'look' },
     { say: 'Listen for the name of a letter.', quiet: 'Find the letter the words ask for.', act: 'look', ask: 'after' },
     { say: 'Then find that letter, and tap it.', act: 'tap' },
@@ -3900,12 +3908,19 @@ const INTROS = {
   ],
   // GB (pass QZ): One Cup Each and First This, Then That. Each drag line drags as many things as its board's first round needs (two
   // cups for two friends, two things for two steps), so the pointer finishes what the words say.
-  set: (g) => [
+  set: (g) => (g.set === 'load' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! The truck needs just the right number of blocks.`, act: 'look' },
+    { say: 'Listen for the number. It is on the truck, too.', quiet: 'Look for the number on the truck.', act: 'look', ask: 'after' },
+    { say: 'Put the blocks in one at a time, and count them. Stop at the number.', act: 'drag', times: 3 },
+    { say: 'Now tap the driver, and off it goes!', act: 'tap', same: true },
+    { say: 'Too many? Tap a block in the truck to take it out.', act: 'look' },
+    { say: 'Need to hear the number again? Tap the speaker next to the words.', act: 'replay' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! Friends are sitting down for a picnic, and every friend needs one cup.`, act: 'look' },
     { say: 'Drag one cup to each friend. The last number we say tells how many.', act: 'drag', times: 2 },
     { say: 'When everyone has a cup, tap the jug, and everybody drinks!', act: 'tap', same: true },
     { say: 'If you tap the jug too soon, a friend with no cup holds up two empty hands.', act: 'look' },
-  ],
+  ]),
   steps: (g) => (g.steps === 'story' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! We are reading a book, and you guess what comes next.`, act: 'look' },
     { say: 'Listen to the page, and look for the clue.', quiet: 'Look at the page, and find the clue.', act: 'look', ask: 'after' },
@@ -4061,7 +4076,7 @@ export function gameItems(game, round, n = 3) {
     case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
     case 'walk': return deckRun(ROBOT_DECKS[game.walk], 'walk');
     case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
-    case 'spot': return game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
+    case 'spot': return game.spot === 'map' ? from(teddyRounds(round), (q) => [q.room, q.spot]) : game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
     case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
     case 'pairs': { if (!game.deck || !PAIR_DECKS[game.deck]) return null; const cards = pairCards(game, round); const keys = []; for (const c of cards) if (!keys.includes(c.key)) keys.push(c.key); return keys.slice(0, n).map((k) => key(cards.filter((c) => c.key === k).map((c) => c.text).sort())); }
     case 'mix': return from(mixOrder(MIX_DECKS[game.deck], round));
@@ -4082,7 +4097,7 @@ export function gameItems(game, round, n = 3) {
     case 'reason': return from(reasonRounds(round), (q) => [q.claim, q.reason]);
     case 'because': return from(becauseRounds(round), (q) => q.claim);
     case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
-    case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
+    case 'set': return game.set === 'load' ? from(loadRounds(round), (q) => [q.start, q.want]) : from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
     case 'steps': return game.steps === 'story' ? from(thenRounds(round), (q) => q.clue) : from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
     case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
     case 'sort': return game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
@@ -4150,6 +4165,7 @@ export function swipeSide(kind, q) { return SWIPE_RIGHT[kind] && q && SWIPE_RIGH
 // pointer flips or weights it drags, which the first round must match.
 const introActTimes = (game, act) => { const l = gameIntro(game).find((x) => x.act === act); return l ? l.times || 1 : 1; };
 const DEMO_SHOWS = {
+  set: (game, round) => game.set !== 'load' || loadRounds(round)[0].want === introActTimes(game, 'drag'),   // GB (pass RC): the pointer puts in as many blocks as the first truck needs
   pay: (game, round) => payPrices(round)[0].price >= 5,
   swap: (game, round) => swapRounds(round, game.swap)[0].how === 'swap',   // GD (pass QZ): the first move shown is a letter dragged onto a letter, as the words say
   parade: (game, round) => paradeTowns(round)[0].crosses,   // RG3 (pass RA): the words speak of a river in between
@@ -4324,8 +4340,8 @@ export const DEMO_ROUNDS = {
   'cite-speech-college': 510,
   'label-health-6': 500,
   'cpr-health-9': 500,
-  'greenred-sexual-health-6': 515,
-  'mythfact-sexual-health-9': 525,
+  'greenred-sexual-health-6': 713,
+  'mythfact-sexual-health-9': 518,
   'deal-business-6': 500,
   'savejar-business-3': 500,
   'relation-agriculture-6': 610,
@@ -4333,7 +4349,7 @@ export const DEMO_ROUNDS = {
   'grow-agriculture-k': 505,
   'room-speech-6': 501,
   'ask-speech-3': 503,
-  'chord-arts-9': 505,
+  'chord-arts-9': 500,
   'bits-tech-9': 500,
   'mix-art-3': 501,
   'mix-art-4': 512,
@@ -4350,6 +4366,8 @@ export const DEMO_ROUNDS = {
   'fix-writing-9': 502,
   'fix-writing-7': 502,
   'set-cups': 500,
+  'set-load': 501,
+  'spot-teddy': 501,
   'steps-then-what': 505,
   'steps-party': 500,
   'drum-first-steps': 500,
@@ -5136,7 +5154,7 @@ export const CHORD_NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A'
 export const CHORD_LIST = [['C', 'major'], ['G', 'major'], ['F', 'major'], ['D', 'major'], ['A', 'major'], ['A', 'minor'], ['E', 'minor'], ['D', 'minor'], ['G', 'minor'], ['C', 'minor']];
 export function chordNotes(root, quality) { const r = CHORD_NOTES.indexOf(root); const third = quality === 'major' ? 4 : 3; return [r, (r + third) % 12, (r + 7) % 12].map((i) => CHORD_NOTES[i]); }
 export function chordRounds(round) {
-  let x = (round * 40503 + 7) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  let x = (round * 40503 + 73) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   const order = CHORD_LIST.slice().sort(() => rnd() - 0.5).slice(0, 5);
   return order.map(([root, quality]) => ({ root, quality, notes: chordNotes(root, quality) }));
 }
@@ -5162,7 +5180,7 @@ export const ARGUMENT_FORMS = [
   { name: 'denying the antecedent', valid: false, second: (p, q, np, nq) => `${np}.`, conclusion: (p, q, np, nq) => `So ${nq}.` },
 ];
 export function argumentRounds(round) {
-  let x = (round * 40503 + 7) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  let x = (round * 40503 + 73) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   return Array.from({ length: 6 }, (_, i) => {
     const [p, q, np, nq] = ARGUMENT_PAIRS[(i * 3 + round) % ARGUMENT_PAIRS.length]; const form = ARGUMENT_FORMS[Math.floor(rnd() * ARGUMENT_FORMS.length)];
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -5344,6 +5362,49 @@ export function thenSay(sign, q) {
   if (sign === 'match') return `${did} Just as you guessed!`;
   if (sign === 'surprise') return `${did} What a surprise! Stories can do that.`;
   return 'The end! You guessed, and then you found out.';
+}
+// ---------- Load the Truck (pass RC, GB; Numbers, sizes and time, pre-K 4: the lesson Show it to ten) ----------
+// In plain terms: a truck has ten places, two rows of five. The voice says a number, the child puts blocks in one at a time while the voice
+// counts, and stops at the number, as the lesson does ("We said eight, so we stop"). Then the child taps the driver. Three trucks come empty. Three come with some
+// blocks in them already, so the child counts on, and the last one is filled to ten. Too few or too many costs nothing: the voice says how many there
+// are and how many we need, and any block can come out again.
+export const LOAD_PLACES = 10;
+export function loadRounds(round) {
+  const rnd = lcgRandom(round * 40503 + 73); const between = (a, b) => a + Math.floor(rnd() * (b - a + 1)); const begun = between(3, 5); const half = between(5, 7);
+  return [{ start: 0, want: between(3, 5) }, { start: 0, want: between(6, 7) }, { start: 0, want: between(8, 9) }, { start: begun, want: begun + between(2, 3) }, { start: half, want: 9 }, { start: between(5, 8), want: LOAD_PLACES }];
+}
+// What one move does: a block put in, a block taken out, or the driver tapped. on is how many blocks are in the truck now.
+export function loadTry(q, on, move) {
+  if (move === 'put') return on < LOAD_PLACES ? { sign: 'lands', on: on + 1 } : { sign: 'full', on };
+  if (move === 'take') return on > 0 ? { sign: 'taken', on: on - 1 } : { sign: 'none', on };
+  return { sign: on === q.want ? 'right' : on < q.want ? 'few' : 'many', on };
+}
+export function loadSay(sign, q, on = 0) {
+  const word = (n) => NUMBER_NAMES[n]; const cap = (n) => word(n).charAt(0).toUpperCase() + word(n).slice(1);
+  if (sign === 'ask') return q.start ? `${cap(q.start)} blocks are in the truck. ${q.want === LOAD_PLACES ? 'Fill it up to ten.' : `Make it ${word(q.want)}.`}` : `Put ${word(q.want)} blocks in the truck.`;
+  if (sign === 'lands') return `${cap(on)}.`;
+  if (sign === 'taken') return on === 0 ? 'Now the truck is empty.' : on === 1 ? 'Now there is one.' : `Now there are ${word(on)}.`;
+  if (sign === 'full') return 'The truck is full. That is ten.';
+  if (sign === 'few') return on === 0 ? `The truck is empty. We need ${word(q.want)}.` : `That is ${word(on)}. We need ${word(q.want)}, so put in more.`;
+  if (sign === 'many') return `That is ${word(on)}. We need ${word(q.want)}, so take some out.`;
+  if (sign === 'right') return `Yes, ${word(q.want)} blocks! Off it goes.`;
+  return 'Every truck is loaded. You counted so well!';
+}
+// ---------- Find Teddy (pass RC, GB; My school, my town, my country, pre-K 4: the lesson Find it on a map) ----------
+// In plain terms: a map of a classroom and the same room as we see it, one above the other. A star on the map shows the class teddy. The child
+// finds that place in the room, taps it, and there the teddy sits. In the last two rooms it goes the other way: the teddy sits in the room, and the child taps its
+// place on the map. Every room is laid out another way, so the map has to be read each time; the six places are the lesson's, each once a game.
+export function teddyRounds(round) {
+  const rnd = lcgRandom(round * 30011 + 53); const rooms = shuffle(rnd, OP3_ROOMS).slice(0, 6); const first = rnd() < 0.5 ? 'rug' : 'table';
+  const spots = [first, ...shuffle(rnd, Object.keys(OP3_SPOTS).filter((s) => s !== first))];
+  return spots.map((spot, i) => ({ room: rooms[i], spot, way: i < 4 ? 'room' : 'map' }));
+}
+export function teddySay(sign, q, spot = null) {
+  const where = OP3_SPOTS[spot || (q && q.spot)];
+  if (sign === 'ask') return q.way === 'room' ? 'The star on the map shows the teddy. Where is the teddy in the room?' : 'The teddy is in the room. Where is that on the map?';
+  if (sign === 'right') return q.way === 'room' ? `Yes! The teddy is ${where}.` : `Yes! The star is ${where}, and so is the teddy.`;
+  if (sign === 'wrong') return q.way === 'room' ? `No teddy ${where}. Look at the star on the map.` : `The teddy is not ${where}. Look at the room again.`;
+  return 'You found the teddy every time. You can read a map!';
 }
 // ---------- Keep Him Cool (pass RA, RG2; Looking at the world, kindergarten: the lesson Make some shade) ----------
 // In plain terms: the sun shines on a snowman, and he drips. The child picks one of three things and puts it in one of three places: on
@@ -5604,7 +5665,7 @@ export function turnRounds(round, ways = false) {
 export const JAR_TEXTURES = ['sandy', 'loam', 'clay'];
 export function jarTexture(sand, silt, clay) { if (sand >= 85) return 'sandy'; if (clay >= 40) return 'clay'; return 'loam'; }
 export function jarRounds(round) {
-  let x = (round * 40503 + 13) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  let x = (round * 40503 + 73) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   const rounds = [];
   while (rounds.length < 6) {
     const kind = rounds.length % 3; // spread the three answers across the round so no texture goes missing
@@ -5881,7 +5942,7 @@ const TEN_TEENS = ['eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixte
 // on the bus itself, the usual mix-up, or a number next door to the other three, turn about, so neither the size of a group nor its place
 // among the four ever gives the answer.
 export function tenBuses(round) {
-  const rnd = lcgRandom(round * 40503 + 977); const pick = (list) => list[Math.floor(rnd() * list.length)];
+  const rnd = lcgRandom(round * 40503 + 73); const pick = (list) => list[Math.floor(rnd() * list.length)];
   const first = pick([6, 7, 8]); const rest = shuffle(rnd, [2, 3, 4, 5, 6, 7, 8].filter((n) => n !== first)); const full = 1 + Math.floor(rnd() * 3); const turn = Math.floor(rnd() * 2);
   return Array.from({ length: TEN_BUSES }, (_, k) => {
     const on = k === 0 ? first : k === full ? TEN_SEATS : rest.pop(); const need = TEN_SEATS - on; let groups;
@@ -6118,7 +6179,7 @@ export function ledgerRounds(round) {
 export const LABEL_FOODS = ['cereal', 'soup', 'crackers', 'yogurt', 'juice drink', 'granola bar', 'canned beans', 'frozen meal'];
 export const LABEL_NUTRIENTS = [['sodium', 'mg', 'less'], ['added sugars', 'g', 'less'], ['fiber', 'g', 'more']];
 export function labelRounds(round) {
-  let x = (round * 40503 + 17) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  let x = (round * 40503 + 73) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   const foods = [...LABEL_FOODS]; for (let j = foods.length - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); [foods[j], foods[k]] = [foods[k], foods[j]]; }
   const gap = { sodium: 80, 'added sugars': 3, fiber: 2 };
   const draw = () => ({ sodium: (5 + Math.floor(rnd() * 86)) * 10, 'added sugars': Math.floor(rnd() * 25), fiber: Math.floor(rnd() * 10) });
@@ -6148,7 +6209,7 @@ export function cprVerdict(rate) { return rate < CPR_TARGET.low ? 'too slow' : r
 // -----------------------------------------------------------------------------------------------------------------
 export const GREENRED_CARDS = [['listens when you talk', 'green'], ['respects your no right away', 'green'], ['is honest with you', 'green'], ['supports your other friendships', 'green'], ['apologizes and changes', 'green'], ['encourages your goals', 'green'], ['checks your phone without asking', 'red'], ['gets angry when you see friends', 'red'], ['pressures you after you say no', 'red'], ['puts you down in front of others', 'red'], ['asks you to keep secrets from your parents', 'red'], ['makes threats when angry', 'red']];
 export function greenredRounds(round) {
-  let x = (round * 40503 + 17) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  let x = (round * 40503 + 73) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   const mix = (arr) => { const a = [...arr]; for (let j = a.length - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); [a[j], a[k]] = [a[k], a[j]]; } return a; };
   const deal = [...mix(GREENRED_CARDS.filter((c) => c[1] === 'green')).slice(0, 4), ...mix(GREENRED_CARDS.filter((c) => c[1] === 'red')).slice(0, 4)];
   return mix(deal).map(([behavior, answer]) => ({ behavior, answer }));
@@ -6273,7 +6334,7 @@ export const MYTHFACT_CARDS = [
   ['Once you say yes, you cannot change your mind.', 'myth', 'Consent can be taken back at any time.'],
 ];
 export function mythfactRounds(round) {
-  let x = (round * 40503 + 17) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
+  let x = (round * 40503 + 73) >>> 0; const rnd = () => { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; };
   const mix = (arr) => { const a = [...arr]; for (let j = a.length - 1; j > 0; j--) { const k = Math.floor(rnd() * (j + 1)); [a[j], a[k]] = [a[k], a[j]]; } return a; };
   const deal = [...mix(MYTHFACT_CARDS.filter((c) => c[1] === 'fact')).slice(0, 3), ...mix(MYTHFACT_CARDS.filter((c) => c[1] === 'myth')).slice(0, 3)];
   return mix(deal).map(([text, answer, why]) => ({ text, answer, why }));
@@ -113432,6 +113493,8 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 // replace), and a course's two games are different kinds. The starter is open from the first day, and so is the first
 // game on a student's list, so there is always something to play.
 export const COURSE_GAMES = {
+  'counting-pk4': ['set-load'],   // pass RC (GB): Load the Truck, after Show it to ten
+  'my-world-pk4': ['spot-teddy'],   // pass RC (GB): Find Teddy, after Find it on a map
   'stories-pk3': ['steps-then-what'],   // pass RC (GB): Then What?, after What happens next?
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],   // the house's nine dots (pass MA; it was pre-K 3's)

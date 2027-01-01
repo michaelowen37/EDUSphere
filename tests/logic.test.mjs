@@ -50245,5 +50245,29 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
   const said = [['big gray clouds', 'rain'], ['clouds went away', 'sun'], ['snow was falling', 'coat'], ['hot, hot day', 'fan'], ['It was night', 'bed'], ['wide awake', 'ball'], ['dropped her ice cream', 'Sad'], ['a new ice cream', 'happy']];
   ok('Then What? asks only what What happens next? says', game.after === 'what-happens-next' && said.every(([a, b]) => heard.includes(a) && heard.includes(b)) && flat.every((q) => !L.thenSay('wrong', q).includes('Yes')) && L.COURSE_GAMES['stories-pk3'].includes(game.id));
 })(); }
+// Pass RC, GB: Load the Truck, pre-K 4's count to ten. A player who counts and stops loads all six; one who fills every truck, or taps the driver
+// whenever the fancy takes her, loads only what chance gives; and no truck can be finished at a wrong number.
+{ await (async () => {
+  const game = L.GAMES.find((g) => g.id === 'set-load'); const games = Array.from({ length: 2000 }, (_, i) => L.loadRounds(i + 1)); let seed = 11; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const play = (q, stop) => { let on = q.start; const at = stop(q); while (on < at) on = L.loadTry(q, on, 'put').on; while (on > at) on = L.loadTry(q, on, 'take').on; return L.loadTry(q, on, 'go').sign; };
+  const won = (stop) => games.map((g) => g.filter((q) => play(q, stop) === 'right').length); const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length;
+  const counts = won((q) => q.want); const fills = won(() => 10); const guess = won((q) => q.start + 1 + Math.floor(rnd() * (10 - q.start))); const forgets = won((q) => Math.min(10, q.start + q.want));
+  ok(`Load the Truck: who counts and stops loads all six, who fills every truck loads one, and a guesser ${mean(guess).toFixed(1)} (2,000 games)`, counts.every((n) => n === 6) && fills.every((n) => n === 1) && mean(guess) < 2 && forgets.every((n) => n <= 4), { guess: mean(guess), forgets: mean(forgets) });
+  const shape = games.every((g) => g.length === 6 && g.every((q) => q.want > q.start && q.want <= L.LOAD_PLACES) && g.slice(0, 3).every((q) => q.start === 0) && g[0].want < g[1].want && g[1].want < g[2].want && g.slice(3).every((q) => q.start > 0) && g[5].want === 10);
+  const q = { start: 0, want: 8 }; const moves = L.loadTry(q, 10, 'put').sign === 'full' && L.loadTry(q, 0, 'take').sign === 'none' && L.loadTry(q, 7, 'go').sign === 'few' && L.loadTry(q, 9, 'go').sign === 'many';
+  const said = L.loadSay('few', q, 7) === 'That is seven. We need eight, so put in more.' && L.loadSay('many', q, 9) === 'That is nine. We need eight, so take some out.' && L.loadSay('ask', { start: 6, want: 10 }) === 'Six blocks are in the truck. Fill it up to ten.' && L.loadSay('taken', q, 1) === 'Now there is one.' && !games.flat().some((x) => ['ask', 'lands', 'taken', 'few', 'many', 'right'].some((s) => /undefined|null/.test(L.loadSay(s, x, x.start + 1))));
+  ok('Load the Truck: three empty trucks and three begun, each bigger number later, the last filled to ten, the counts said right, after the lesson that stops at the number', shape && moves && said && game.after === 'show-ten' && /We said eight, so we stop/.test(JSON.stringify(L.getModule('show-ten').lesson.script)) && L.loadRounds(L.demoRoundFor(game))[0].want === 3);
+})(); }
+// Pass RC, GB: Find Teddy, pre-K 4's map. Who reads the star finds all six; who taps any place finds about one; and who remembers where things stood in the
+// room before is wrong, since every room is laid out anew.
+{ await (async () => {
+  const game = L.GAMES.find((g) => g.id === 'spot-teddy'); const games = Array.from({ length: 2000 }, (_, i) => L.teddyRounds(i + 1)); const spots = Object.keys(L.OP3_SPOTS);
+  const shape = games.every((g) => g.length === 6 && new Set(g.map((q) => q.room)).size === 6 && new Set(g.map((q) => q.spot)).size === 6 && ['rug', 'table'].includes(g[0].spot) && g.every((q, i) => L.OP3_ROOMS.includes(q.room) && q.way === (i < 4 ? 'room' : 'map') && L.op3Of(`place:map.${q.room}.at.${q.spot}`) && L.op3Of(`place:photo.${q.room}`)));
+  const star = (q) => { const sc = L.op3Scene(`map.${q.room}.at.${q.spot}`); const s = sc.pieces.find((p) => p.what === 'star'); const near = sc.pieces.filter((p) => p.what === 'flat').map((p) => [p.t, Math.hypot(p.x - s.x, p.y - s.y)]).sort((a, b) => a[1] - b[1])[0]; return near[1] < 24 ? near[0] : 'between'; };
+  const reads = games.every((g) => g.every((q) => star(q) === q.spot)); let seed = 5; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const guess = games.map((g) => g.filter((q) => spots[Math.floor(rnd() * 6)] === q.spot).length).reduce((a, b) => a + b, 0) / games.length;
+  ok(`Find Teddy: who reads the star finds the teddy in all six rooms, each laid out anew and each place once, and a guesser ${guess.toFixed(1)} of six (2,000 games)`, shape && reads && guess < 1.3, { shape, reads, guess });
+  const heard = JSON.stringify(L.getModule('find-it-on-a-map').lesson.script); ok('Find Teddy asks only the places Find it on a map says', game.after === 'find-it-on-a-map' && spots.every((s) => heard.includes(L.OP3_SPOTS[s]) || heard.includes(L.OP3_SPOTS[s].replace(/^next to/, 'next to'))) && heard.includes('The star shows the teddy'), spots.filter((s) => !heard.includes(L.OP3_SPOTS[s])));
+})(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

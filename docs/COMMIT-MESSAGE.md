@@ -1,17 +1,17 @@
-QZ: every early lesson's questions reread, 8 games, 12 long stories
+RA: games open after their lessons, 5 new games, fuller pre-K questions
 
-- Pass QZ (Opus 5.6 and Fable 5.2): the questions of all 639 lessons from pre-K 3 to grade 1, up to twelve of each kind, were read by somebody who could not see the answer. 93 told a thinking child she was wrong, and 218 more could be better. All are mended, and the mends were read twice more.
-- A last sample of twenty lessons drawn at random still found one such question. It is mended too. Twenty lessons are few, so this is a good sign and not a proof.
-- The facts of 162 lessons were read again. One was false, Katharine Lee Bates's ride up the mountain, and it went out mended in pull request 24.
-- Eight new games, each playing what its lesson teaches: One Cup Each, First This, Then That, All Aboard, Drum It Back, Change One Letter, Word Ladder, Keep the Band Together and The Flower Stall. Pairs and Big Puzzle moved to courses that teach them.
-- Twelve more courses open a second long story when a child earns every star. They ask for 72 paintings.
-- Twenty-four new Wonder questions, most on hard days, and a better order: a young child no longer meets a later grade's question while one of her own waits.
-- Q170 (when a young child's game opens) is answered, and the next pass turns it on. In this one a game still opens when its course is finished.
-- Nobody has heard the games' drums, and no real phone or tablet was used.
-- Pull request 24 (passes QW, QX and QY) is merged, and this one holds pass QZ alone.
-- Tests: check.sh: 54 of 59 steps passed in the whole run of December 30 and 31; four of the other five are mended and one passed when run again, and the three long ones passed whole on the mended code.
+- Pass RA (Opus 5.6 and Fable 5.2): from pre-K 3 to grade 2 a game opens as soon as its lesson is passed, and the mazes are open on the first day of kindergarten and grade 1, at Mikey's answer to Q170. No game a child already had is lost, and Big and Small is made over as Sort It Again.
+- Five new games, each playing what its lesson teaches: Fill the Ten, Keep Him Cool, Sort It Again, How Far Will It Go? and Lead the Parade. Balance the Scale and Catch the Circles moved to the courses that teach them.
+- Thirty-two pre-K lessons had too few questions, so a third to a half came back in four rounds. Now about one in seven does, with 105 new banks.
+- Six small lessons, five additions to older ones and six short stories in kindergarten and grade 1.
+- Forty-five new Wonder questions, 24 of them on hard days.
+- Every new question was read by somebody who could not see the answer. 27 changes had to be made and 22 more were better made. All are in.
+- Grade 2 is planned lesson by lesson, with its health, movement, technology, art and music standards word for word. Nothing of it is built.
+- Pre-K's smaller courses, and evener courses in every grade, are written down as a must before the pictures. Their plan is drafted for Mikey to look over (Q172).
+- Nobody has heard a voice of this pass, and no real phone or tablet was used.
+- Tests: check.sh: Run in three lanes on 3acf215 on December 31 (11:57 to 15:23 UTC), 48 of its 59 steps passed; the eleven that failed are mended, and each ran whole again and passed. No second run of all 59 steps was made.
 
-Passes: QZ
+Passes: RA
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01NP3XVNS69ZS3M4rBnDzHeN

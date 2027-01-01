@@ -26569,6 +26569,7 @@ function EduSphereScreens() {
   const leaveColoring = () => {
     // Back to the overview where the student left it (2026-09-23, Mikey): the fold stays open and the page scrolls back to the tiles.
     if (record && coloring && endVisit(colorLeft)) pendingScroll.current = { screen: 'overview', place: overviewScroll.current };
+    else { setColoring(null); setScreen('overview'); }   // no visit is running, so there is nothing to keep, and the way out still leaves (pass RB's back sweep)
   };
   const overviewScroll = useRef(0);                                   // where the overview was scrolled when a game, a picture or a long story opened
   // Whether Let's Read opened the story on screen (pass MI, the second read of the late fixes): only such a story gives the

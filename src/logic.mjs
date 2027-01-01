@@ -112994,7 +112994,7 @@ export function summaryParagraph(report) {
     const noun = i === 0 ? ` ${g.total === 1 ? 'module' : 'modules'}` : '';
     return `${g.mastered} of ${g.total}${noun} in ${called(g)}`;
   });
-  const titled = groups.some((g) => g.title); const joined = (list) => (titled && list.length > 1 ? `${list.slice(0, -1).join('; ')}; and ${list[list.length - 1]}` : list.join(' and '));
+  const titled = groups.some((g) => g.title); const joined = (list) => (titled && list.length > 2 ? `${list.slice(0, -1).join('; ')}; and ${list[list.length - 1]}` : list.join(' and '));
   const list = phrases.length === 1 ? phrases[0] : titled ? joined(phrases) : `${phrases.slice(0, -1).join(', ')} and ${phrases[phrases.length - 1]}`;
   let text = `${name} has mastered ${list}.`;
   // The same facts as parts, for a screen that wants a bulleted list followed by sentences, and the course titles in them, which the screen sets apart.

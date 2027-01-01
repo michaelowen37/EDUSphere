@@ -12128,6 +12128,7 @@ Its records were finished before the last hours of its delivery, so these are wr
 - **Loosened.** Against pass RA's tree. These allow more than before, each with its reason:
   - One thing at a time's pictures (p3-focus-pic) are let off the read of a child who hears only the question, as the who banks are, since each question asks one thing of its telling. In its place they are read by a tap on the first thing named and on the last.
   - A plant of pass RA that plays a lesson's old banks alone takes their new keys off first, since with keys the old banks do better (A and B 21, under the 22 the plant needs). That bound did not move.
+  - The blind read lets an entry name two choices it was judged on. Talking with a friend's bank on listening needs it: in a long round it now asks as often how to show you are listening, so always tapping Nod and smile does as well as always tapping Listen (75 in 100, as before, of two choices). Neither is ever a wrong choice.
   - A question that is traced passes with no key by its type, where four such banks had been named one by one.
   - check.sh's limits for the fold check, 9,500 to 13,000 seconds, and the paper edges, 14,000 to 19,000, are pass RA's, with their reason in its entry. They are named here too because the newest recorded run still has the older ones.
 - **The floor guard's baseline** is written from pass RA's own tree, so this pass is compared with what came before it.

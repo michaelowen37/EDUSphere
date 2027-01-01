@@ -337,6 +337,11 @@ function FractionBar({ parts, shaded, color = null, height = 44, paper = false }
   const P = paper ? B : C; const fill = color || P.green; const edge = paper && C.mode === 'dark' ? PAPER_GRAY : P.line;
   const w = 320; const gap = parts > 12 ? 2 : 4;
   const partW = (w - gap * (parts - 1)) / parts;
+  // Past forty parts each one would be all edge and no color, so 59 of 84 looked like nothing done (pass RC, the screen read): one bar, filled as far as it goes.
+  if (parts > 40 && !paper) { const done = Math.max(0, Math.min(1, shaded / parts)) * (w - 2); return (
+    <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} role="img" aria-label={`${shaded} of ${parts} parts shaded`} style={{ display: 'block' }}>
+      <rect x="1" y="2" width={w - 2} height={height - 4} rx={(height - 4) / 2} fill={P.surface} stroke={edge} strokeWidth="2" />{shaded > 0 && <rect x="1" y="2" width={Math.max(height - 4, done)} height={height - 4} rx={(height - 4) / 2} fill={fill} />}
+    </svg>); }
   return (
     <svg viewBox={`0 0 ${w} ${height}`} width="100%" height={height} role="img" aria-label={`${shaded} of ${parts} parts shaded`} style={{ display: 'block' }}>
       {Array.from({ length: parts }).map((_, i) => (
@@ -22477,7 +22482,7 @@ function StepsGame({ game, round, onScore = null, demo = false }) {
   // Where a thing is now: under the finger, on its place on the table, or on the shelf.
   const spot = (thing, i) => { if (drag && drag.thing === thing) return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? places[p] : spots[i]; };
   const demoThing = demo && !sign ? q.want[brought.length] : null;
-  const wrong = sign === 'order' || sign === 'wrong';
+  const wrong = sign === 'order' || sign === 'wrong'; const off = (i) => wrong && brought[i] !== q.want[i];   // only a place with the wrong thing in it wears the dashes
   const words = done ? `${W.all}${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice && set !== 'book' ? W.hint : stepsSay('ask', q);
   const all = rounds.flatMap((r) => r.want); const again = () => speak(stepsSay('ask', q)); useAskAgain(again, `${k}|${brought.join()}|${sign}|${drag ? 1 : 0}`, demo || !!sign || done);
   return (
@@ -22521,7 +22526,7 @@ function StepsGame({ game, round, onScore = null, demo = false }) {
         {/* The table and its cloth, with the two places, numbered, first on the left. */}
         {set === 'party' && <g>        <path d="M6 60 L94 60 L99 99 L1 99 Z" fill="#DCEBF7" stroke="#4F7FA8" strokeWidth="1" strokeLinejoin="round" /><path d="M1 99 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0" fill="#DCEBF7" stroke="#4F7FA8" strokeWidth="0.9" /></g>}
         {!done && places.map(([x, y], i) => <g key={`${k}.${x}`} data-steps-place={i + 1} data-demo-drop={demo && !sign && brought.length === i ? '' : undefined} style={roll ? { transform: 'translate(108px, 0)', transition: 'transform 1.3s ease-in' } : undefined}>
-          {set === 'party' ? <ellipse cx={x} cy={y + 1.5} rx="16" ry="10.6" fill="#FFFFFF" stroke={wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={wrong || sign === 'right' ? 1.6 : 0.9} strokeDasharray={wrong ? '3 2' : undefined} /> : <rect x={x - (set === 'book' ? 14 : 11.6)} y={y - (set === 'book' ? 14 : 11.6)} width={set === 'book' ? 28 : 23.2} height={set === 'book' ? 28 : 23.2} rx="2.4" fill={set === 'book' ? '#F4EEDC' : '#FFFFFF'} stroke={wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={wrong || sign === 'right' ? 1.6 : 0.9} strokeDasharray={wrong ? '3 2' : undefined} />}
+          {set === 'party' ? <ellipse cx={x} cy={y + 1.5} rx="16" ry="10.6" fill="#FFFFFF" stroke={off(i) ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={off(i) || sign === 'right' ? 1.6 : 0.9} strokeDasharray={off(i) ? '3 2' : undefined} /> : <rect x={x - (set === 'book' ? 14 : 11.6)} y={y - (set === 'book' ? 14 : 11.6)} width={set === 'book' ? 28 : 23.2} height={set === 'book' ? 28 : 23.2} rx="2.4" fill={set === 'book' ? '#F4EEDC' : '#FFFFFF'} stroke={off(i) ? B.clay : sign === 'right' ? B.green : '#4F7FA8'} strokeWidth={off(i) || sign === 'right' ? 1.6 : 0.9} strokeDasharray={off(i) ? '3 2' : undefined} />}
           <circle cx={x - (set === 'party' ? 15 : 11)} cy={y - (set === 'party' ? 6.4 : set === 'book' ? 18 : 13.5)} r="4" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="0.6" /><text x={x - (set === 'party' ? 15 : 11)} y={y - (set === 'party' ? 6.2 : set === 'book' ? 17.8 : 13.3)} fontSize="5.6" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#2E2E2E">{i + 1}</text>
         </g>)}
         {!done && set === 'party' && taken.map((t, i) => { const [x, y] = partyBack(i); return <g key={t} transform={`translate(${x - 4.6} ${y - 4.6})`} style={{ pointerEvents: 'none' }}><IconPic name={t} size={9.2} /></g>; })}
@@ -22621,7 +22626,7 @@ function HitchCar({ word = null, print = null, paint = GC_PAINT[0], w = 80, engi
           <path d="M38 8 L130 8 L130 80 L38 80 Z" fill="#4FB3A5" {...st} /><path d="M33 8 L135 8 L131 2 L37 2 Z" fill="#F2C230" {...st} /><rect x="46" y="14" width="76" height="60" rx="7" fill="#FFFFFF" {...st} strokeWidth="2" />{[36, 62, 88, 116].map((x) => wheel(x, x === 36 ? 7 : 9))}
         </g> : <g><path d="M-2 76 L102 76" stroke="#2E2E2E" strokeWidth="4" strokeLinecap="round" /><rect x="4" y="6" width="92" height="74" rx="9" fill={paint} {...st} strokeWidth={glow ? 4.4 : 2.4} /><rect x="13" y="14" width="74" height="60" rx="7" fill="#FFFFFF" {...st} strokeWidth="2" />{[26, 74].map((x) => wheel(x))}</g>}
       </svg>
-      {word !== null && <span style={{ position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{print ? <span style={{ fontFamily: FONT, fontWeight: 700, color: B.ink, lineHeight: 1, whiteSpace: 'nowrap', fontSize: Math.round(print.length === 1 ? 44 * u : Math.min(36, 122 / print.length) * u) }}>{print}</span> : hitchPic(word).startsWith('pic:') ? <StudentPicture name={word} size={Math.round(57 * u)} /> : <IconPic name={word} size={Math.round(60 * u)} />}</span>}
+      {word !== null && <span style={{ position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>{print ? <span style={{ fontFamily: FONT, fontWeight: 700, color: B.ink, lineHeight: 1, whiteSpace: 'nowrap', fontSize: Math.round(print.length === 1 ? 44 * u : Math.min(34, (print === print.toUpperCase() ? 84 : 104) / print.length) * u) }}>{print}</span> : hitchPic(word).startsWith('pic:') ? <StudentPicture name={word} size={Math.round(57 * u)} /> : <IconPic name={word} size={Math.round(60 * u)} />}</span>}
     </span>
   );
 }
@@ -22632,7 +22637,7 @@ function HitchGame({ game, round, onScore = null, demo = false }) {
   const q = trains[Math.min(k, trains.length - 1)]; const voice = canSpeak();
   // The words of this train, in the words of its game (hitchLine for the rhymes, trainSay for the two whose cars hook on in order), and what a car or an engine shows.
   const lineOf = (what, t, car = '', n = 0) => (t.mode ? trainSay(what, t, car, n) : hitchLine(what, t.engine, car, [t.engine, ...t.right]));
-  const faceOf = (t, car = null) => (t.mode === 'small' ? (car || t.engine.toUpperCase()) : t.mode === 'two' ? car : null); const asked = (t) => (mode === 'small' ? `This word is ${t.engine}. Find its small letters, in order.` : mode === 'two' ? 'Two words make this word. Which one comes first?' : voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${t.engine}?`);
+  const faceOf = (t, car = null) => (t.mode === 'small' ? (car || t.engine.toUpperCase()) : t.mode === 'two' ? car : null); const asked = (t) => (mode === 'small' ? `This word is ${t.engine}. Find its small letters, in order.` : mode === 'two' ? (on.length ? 'You have the first word. Which one comes last?' : 'Two words make this word. Which one comes first?') : voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${t.engine}?`);
   const tell = (text, isGood = false) => { setLine(voice ? '' : text); setGood(isGood && !voice); };
   // Hear it again does nothing while a car's words are being said (trying) or the train is leaving: it clears what is waiting, and the train
   // waiting to leave went with it, so a child who tapped the train in the praise had a full train that never left (pass QZ, the game read and
@@ -23576,10 +23581,11 @@ function useGaDrag(off, onTap, onDrop) {
   const letGo = () => { if (!drag) return; const { what, x, y } = drag; const [x0, y0] = from.current || [x, y]; setDrag(null); if (onlyTapped(x0, y0, x, y)) onTap(what); else onDrop(what, x, y); };
   return { drag, lift, scene, hands: { onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) } };
 }
-function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100, sceneRef, hands, attrs, children, below = null }) {
-  useAskAgain(again, `${g.k}|${g.words}|${askKey}`, g.demo || g.off);
+// askOnce: a board whose own row of words changes as it plays gives a key that only the child's taps change, so it asks again once and then waits.
+function GaBoard({ g, start, end, texts, again, askKey, askOnce = null, askOff = false, label, dots, high = 100, boxRef = null, sceneRef, hands, attrs, children, below = null }) {
+  useAskAgain(again, askOnce === null ? `${g.k}|${g.words}|${askKey}` : `${g.k}|${askOnce}`, g.demo || g.off || askOff);
   return (
-    <div className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} {...attrs} data-right-hold={g.praise ? '' : undefined}>
+    <div ref={boxRef} className="edu-game-box" style={{ ...GAME_BOX, ...GB_BOX, padding: 12 }} {...attrs} data-right-hold={g.praise ? '' : undefined}>
       <SpokenRow margin="0 0 6px" minHeight={44} texts={texts} sizeAs={(s) => <p style={{ margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' }}>{s}</p>} speaker={!g.off && canSpeak() && <HearAgain data-demo-replay="" onClick={again} />}>
         <p data-demo-look="" data-ga-words="" style={{ margin: 0, fontSize: 18, fontWeight: 700, color: g.praise ? B.green : B.ink, textAlign: 'center' }}>{g.done ? `${end}${g.first ? ` ${g.first} right the first time.` : ''} Tap the round arrow for more.` : g.words || start}</p>
       </SpokenRow>
@@ -23656,10 +23662,10 @@ function PutBackGame({ round, onScore = null, demo = false }) {
 const FEEL_DRAWN = { happy: 'happy', sad: 'sad', mad: 'angry', scared: 'scared' };   // the face each feeling wears in KidFace
 // What happened, drawn 40 wide and 46 tall: a friend with a ball, a balloon on its way up, a hand on the teddy, or a storm.
 const feelScene = (feel, who, calm) => (feel === 'happy' ? <g><g transform="translate(-1 2) scale(0.36)"><KidFace k={KID_LOOKS[(who + 1) % 4]} feel="happy" /></g>{gaPic('ball', 30, 36, 15)}</g>
-  : feel === 'sad' ? <g className={calm ? undefined : 'edu-rise'}>{gaPic('balloon', 24, 17, 30)}</g>
+  : feel === 'sad' ? <g className={calm ? undefined : 'edu-rise'}>{qtceuiThing('balloon', 22, 20, 40, 1)}</g>
     : feel === 'mad' ? <g>{gaPic('teddy', 17, 25, 29)}<path d="M41 34 L27 27" stroke="#2E2E2E" strokeWidth="9" strokeLinecap="round" /><path d="M41 34 L33 30" stroke={KID_LOOKS[(who + 2) % 4].shirt} strokeWidth="7" strokeLinecap="round" /><path d="M31 29 L27 27" stroke={KID_LOOKS[(who + 2) % 4].skin} strokeWidth="7" strokeLinecap="round" /><path d="M27 24 L21.6 23 M26 27 L20.6 27 M27 30 L22 31.4" stroke="#2E2E2E" strokeWidth="4" strokeLinecap="round" /><path d="M27 24 L21.6 23 M26 27 L20.6 27 M27 30 L22 31.4" stroke={KID_LOOKS[(who + 2) % 4].skin} strokeWidth="2.6" strokeLinecap="round" /></g>
       : <g><path d="M8 20 Q-1 20 1 12 Q3 5 11 7 Q14 -1 23 1 Q31 2 31 9 Q40 9 38 16 Q37 20 31 20 Z" fill="#6B7688" stroke="#2E2E2E" strokeWidth="1" strokeLinejoin="round" /><path d="M21 21 L12 33 L18.4 33 L14 45 L28 29.6 L21.4 29.6 L27 21 Z" fill="#F4C52E" stroke="#2E2E2E" strokeWidth="1" strokeLinejoin="round" /></g>);
-const feelHead = (who, feel, x, y, w) => <svg x={x - w / 2} y={y - w * 0.57} width={w} height={w * 1.14} viewBox="20 12 60 68.4"><KidFace k={KID_LOOKS[who]} feel={FEEL_DRAWN[feel]} /></svg>;
+const feelHead = (who, feel, x, y, w) => <svg x={x - w / 2} y={y - w * 0.57} width={w} height={w * 1.14} viewBox="10.5 5 79 90"><KidFace k={KID_LOOKS[who]} feel={FEEL_DRAWN[feel]} /></svg>;
 function FindFeelingGame({ round, onScore = null, demo = false }) {
   const friends = useMemo(() => feelFriends(round), [round]); const g = useGaGame({ items: friends, round, line: feelSay, onScore, demo }); const q = g.q;
   const [part, setPart] = useState(0); const [worn, setWorn] = useState(null); const [wrong, setWrong] = useState(null); const timer = useRef(null); const calm = prefersReducedMotion();
@@ -23684,7 +23690,7 @@ function FindFeelingGame({ round, onScore = null, demo = false }) {
         {wrong && gaMiss(4, 3, 50, 57)}</g>
       {order.map((face) => { const i = q.faces.indexOf(face); const up = d.drag && d.drag.what === face; const [x, y] = up ? [d.drag.x, d.drag.y] : at(i); return (
         <g key={`${g.k}-${face}`} role="button" tabIndex={0} aria-label={`A ${face} face`} data-feel-face={face} data-demo-drag={demo && !g.off && face === p.feel ? '' : undefined} onPointerDown={d.lift(face)} onKeyDown={pressKeys(() => put(face))} style={{ cursor: 'grab', touchAction: 'none', opacity: worn === face && !up ? 0.35 : 1 }}>
-          <rect x={x - 11.6} y={y - 15} width="23.2" height="30" rx="5" fill={up ? 'transparent' : '#FFFFFF'} stroke={up ? 'none' : '#C9A66B'} strokeWidth="0.8" />{feelHead(q.who, face, x, y, up ? 26 : 21)}{wrong === face && gaMiss(x - 11.6, y - 15, 23.2, 30)}
+          <rect x={x - 11.6} y={y - 15} width="23.2" height="30" rx="5" fill={up ? 'transparent' : '#FFFFFF'} stroke={up ? 'none' : '#C9A66B'} strokeWidth="0.8" />{feelHead(q.who, face, x, y, up ? 28 : 22.6)}{wrong === face && gaMiss(x - 11.6, y - 15, 23.2, 30)}
         </g>); })}
     </GaBoard>
   );
@@ -23693,16 +23699,19 @@ function FindFeelingGame({ round, onScore = null, demo = false }) {
 // A child from head to shoes doing one of the five moves of Do what I do, drawn 100 by 100 in real skin: arms up, arms wide, hands on head, a
 // big hug, or down to the toes. pose null stands with the arms at rest.
 const MOVE_ARMS = { up: [[39, 48], [30, 32], [29, 12]], wide: [[39, 48], [24, 47], [8, 46]], head: [[39, 48], [17, 36], [35, 18]], hug: [[39, 48], [30, 60], [57, 58]], toes: [[37, 56], [25, 74], [36, 92]], rest: [[39, 48], [32, 58], [31, 68]] };
-function MoveKid({ who, pose = null }) {
+// Both arms to one side, for a child who pushes a thing or pulls it by a rope: the near arm and the far one (Push It or Pull It). Drawn to the right; side -1 turns them.
+const MOVE_REACH = { push: [[[39, 49], [54, 62], [74, 66]], [[61, 48], [68, 55], [75, 58]]], pull: [[[39, 49], [50, 64], [70, 61]], [[61, 48], [70, 54], [79, 57]]] };
+function MoveKid({ who, pose = null, side = 1 }) {
   const k = KID_LOOKS[who]; const at = MOVE_ARMS[pose] || MOVE_ARMS.rest; const down = pose === 'toes'; const flip = (pts) => pts.map(([x, y]) => [100 - x, y]);
   const arm = (pts, key) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke="#2E2E2E" strokeWidth="9.4" strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={k.shirt} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /><circle cx={pts[2][0]} cy={pts[2][1]} r="5.2" fill={k.skin} stroke="#2E2E2E" strokeWidth="1.3" /></g>; };
-  const arms = <g>{arm(at, 'l')}{arm(flip(at), 'r')}</g>; const over = pose === 'head' || pose === 'hug' || down;
+  const reach = MOVE_REACH[pose] || null; const turn = (pts) => (side < 0 ? flip(pts) : pts);
+  const arms = reach ? <g>{reach.map((pts, i) => arm(turn(pts), i))}</g> : <g>{arm(at, 'l')}{arm(flip(at), 'r')}</g>; const over = pose === 'head' || pose === 'hug' || down || !!reach;
   return (
     <g>
       {[43, 57].map((x) => <g key={x}><path d={`M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`} stroke="#2E2E2E" strokeWidth="10.4" strokeLinecap="round" /><path d={`M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`} stroke={PICNIC_PANTS[who]} strokeWidth="8" strokeLinecap="round" /><ellipse cx={x + (x < 50 ? -4 : 4)} cy="95" rx="7" ry="4" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="1.3" /></g>)}
       <path d={down ? 'M37 50 Q50 40 63 50 L64 70 L36 70 Z' : 'M38 43 Q50 40 62 43 L64 69 L36 69 Z'} fill={k.shirt} stroke="#2E2E2E" strokeWidth="1.3" strokeLinejoin="round" />
       {!over && arms}
-      <svg x="32" y={down ? 40 : 8} width="36" height="37.1" viewBox="18 10 64 66"><KidFace k={k} feel="happy" /></svg>
+      <svg x="27.5" y={down ? 35.5 : 3.5} width="45" height="41.6" viewBox="10 2 80 74"><KidFace k={k} feel="happy" /></svg>
       {over && arms}
     </g>
   );
@@ -23714,22 +23723,24 @@ function MoveKid({ who, pose = null }) {
 const MOVE_CARDS = [['up', 1, 53], ['wide', 34.5, 53], ['head', 68, 53], ['hug', 17.5, 81], ['toes', 51.5, 81]];
 function CopyMovesGame({ round, onScore = null, demo = false }) {
   const turns = useMemo(() => copyRounds(round), [round]); const g = useGaGame({ items: turns, round, line: (s, q) => copySay(s, q), onScore, demo }); const q = g.q;
-  const [shown, setShown] = useState(-1); const [done, setDone] = useState(0); const [turn, setTurn] = useState('show'); const [wrong, setWrong] = useState(null); const [mixed, setMixed] = useState(0); const [beat, setBeat] = useState(0); const stop = useRef(null); const calm = prefersReducedMotion();
+  const [shown, setShown] = useState(-1); const [done, setDone] = useState(0); const [turn, setTurn] = useState('show'); const [wrong, setWrong] = useState(null); const [mixed, setMixed] = useState(0); const [beat, setBeat] = useState(0); const [taps, setTaps] = useState(0); const [asked, setAsked] = useState(false); const stop = useRef(null); const boxRef = useRef(null); const calm = prefersReducedMotion();
   const quiet = () => { if (stop.current) stop.current(); stop.current = null; };
   // The friend does the row: what is coming is said first, then each move with its name, and then it is the child's turn.
   const show = (words) => { quiet(); setTurn('show'); setShown(-1); setDone(0); g.setWords(words); const step = (i) => { setWrong(null); if (i >= q.row.length) { setShown(-1); setTurn('copy'); g.say(copySay('turn', q)); return; } setShown(i); g.setWords(COPY_MOVES[q.row[i]]); stop.current = afterSaid(COPY_MOVES[q.row[i]], () => step(i + 1), { hold: 1100, beat: 250 }); }; stop.current = afterSaid(words, () => step(0), { hold: 900, beat: 200 }); };
-  useEffect(() => { setMixed(0); setWrong(null); show(copySay('watch', q)); return quiet; }, [q]);
+  // In the welcome the friend stands still until the line that says to watch (useDemoBeat), so the move is not over before its words.
+  useEffect(() => { setMixed(0); setWrong(null); setAsked(false); if (demo && g.k === 0) { g.setWords(copySay('watch', q)); return quiet; } show(copySay('watch', q)); return quiet; }, [q]);
+  useDemoBeat(boxRef, demo, () => { show(copySay('watch', q)); return 2600; });
   // A whole row done: both friends do it together while the praise is said.
   useEffect(() => { if (!g.praise || calm) return undefined; setBeat(0); const t = setInterval(() => setBeat((b) => b + 1), 520); return () => clearInterval(t); }, [g.praise]);
   const tap = (move) => {
-    if (g.off || turn !== 'copy') return; if (typeof playTap === 'function') playTap(); const r = copyTry(q.row, done, move); setDone(r.done);
+    if (g.off || turn !== 'copy') return; if (typeof playTap === 'function') playTap(); setTaps(taps + 1); setAsked(false); const r = copyTry(q.row, done, move); setDone(r.done);
     if (r.sign === 'mix') { setWrong(move); setMixed(mixed + 1); g.miss(copySay('mix', q)); show(copySay('mix', q)); return; }
     if (r.sign === 'all') { g.win(copySay('all', q)); return; } speak(COPY_MOVES[move]); g.setWords(COPY_MOVES[move]);
   };
   const again = () => { if (!g.off) show(copySay('watch', q)); }; const dance = g.praise ? q.row[beat % q.row.length] : null; const helps = mixed > 1;
   const lead = g.done ? 'up' : dance || (turn === 'show' && shown >= 0 ? q.row[shown] : null); const mine = g.done ? 'up' : dance || (turn === 'copy' && done > 0 ? q.row[done - 1] : null); const next = q.row[done];
   return (
-    <GaBoard g={g} start={copySay('watch', q)} end="Two whole dances!" again={again} askKey={`${done}|${turn}|${shown}`} label="Two friends who dance, and five moves to pick from" dots="Row" high={108}
+    <GaBoard g={g} start={copySay('watch', q)} end="Two whole dances!" again={again} askOnce={`${taps}|${turn}`} askOff={asked || turn !== 'copy'} boxRef={boxRef} label="Two friends who dance, and five moves to pick from" dots="Row" high={108}
       texts={[...['watch', 'turn', 'mix', 'all'].map((x) => copySay(x, { ...q, last: true })), 'Two whole dances! 6 right the first time. Tap the round arrow for more.']}
       attrs={{ 'data-copy-turn': g.done ? 'done' : turn, 'data-copy-answer': !g.off && turn === 'copy' ? next : '' }}>
       <rect width="100" height="108" rx="5" fill="#FBF1DC" /><path d="M0 5 Q0 0 5 0 H95 Q100 0 100 5 V41 H0 Z" fill="#F6EBD8" /><path d="M0 33 H100 V41 H0 Z" fill="#D9C3E3" /><path d="M50 2 V40" stroke="#C9A66B" strokeWidth="0.8" strokeDasharray="2 2" />
@@ -23751,23 +23762,26 @@ const HIDE_AT = { 2: [[27, 54], [73, 54]], 3: [[26, 36], [74, 36], [50, 72]], 4:
 const hideBush = (x, y, tone) => <g strokeLinejoin="round"><path d={`M${x - 19} ${y + 15} Q${x - 25} ${y + 2} ${x - 14} ${y} Q${x - 13} ${y - 11} ${x - 2} ${y - 9} Q${x + 9} ${y - 14} ${x + 14} ${y - 2} Q${x + 25} ${y} ${x + 20} ${y + 15} Z`} fill={tone} stroke="#2E5A2C" strokeWidth="1.3" /><path d={`M${x - 11} ${y + 6} q3 -4 6 0 M${x + 1} ${y + 1} q3 -4 6 0 M${x + 7} ${y + 9} q3 -4 6 0 M${x - 4} ${y + 11} q3 -4 6 0`} fill="none" stroke="#2E5A2C" strokeWidth="1" strokeLinecap="round" /></g>;
 function HideSeekGame({ round, onScore = null, demo = false }) {
   const boards = useMemo(() => hideRounds(round), [round]); const g = useGaGame({ items: boards, round, line: (s, q) => (s === 'start' ? '' : hideSay(s, q)), onScore, demo }); const q = g.q;
-  const [hid, setHid] = useState(false); const [found, setFound] = useState([]); const [peek, setPeek] = useState(null); const stop = useRef(null); const timer = useRef(null); const calm = prefersReducedMotion();
-  const ask = () => g.say(hideSay('start', q));
-  useEffect(() => { setHid(false); setFound([]); setPeek(null); g.setWords(hideSay('hide', q)); stop.current = afterSaid(hideSay('hide', q), () => { setHid(true); timer.current = setTimeout(ask, calm ? 200 : 700); }, { hold: 1500 }); return () => { if (stop.current) stop.current(); clearTimeout(timer.current); }; }, [q]);
+  const [hid, setHid] = useState(false); const [found, setFound] = useState([]); const [peek, setPeek] = useState(null); const [asked, setAsked] = useState(false); const stop = useRef(null); const timer = useRef(null); const boxRef = useRef(null); const calm = prefersReducedMotion();
+  const ask = () => { setAsked(true); g.say(hideSay('start', q)); };   // a tap counts only once there is a sound to find
+  const hide = () => { setHid(true); timer.current = setTimeout(ask, calm ? 200 : 700); };
+  // In the welcome the animals wait for the line that says to watch where they hide (useDemoBeat).
+  useEffect(() => { setHid(false); setAsked(false); setFound([]); setPeek(null); g.setWords(hideSay('hide', q)); stop.current = demo && g.k === 0 ? null : afterSaid(hideSay('hide', q), hide, { hold: 1500 }); return () => { if (stop.current) stop.current(); clearTimeout(timer.current); }; }, [q]);
   const tap = (animal) => {
-    if (g.off || !hid) return; const r = hideTry(q, found, animal); if (r === 'out') return; clearTimeout(timer.current); if (typeof playTap === 'function') playTap();
+    if (g.off || !asked) return; const r = hideTry(q, found, animal); if (r === 'out') return; clearTimeout(timer.current); if (typeof playTap === 'function') playTap();
     if (r === 'other') { setPeek(animal); g.miss(hideSay('other', { ...q, at: found.length }, animal)); timer.current = setTimeout(() => setPeek(null), 2400); return; }
     setPeek(null); setFound([...found, animal]); if (r === 'all') g.win(hideSay('all', q, animal)); else g.say(hideSay('next', q, animal));
   };
   const again = () => speak(!hid ? hideSay('hide', q) : found.length ? `${HIDE_SOUNDS[q.calls[found.length]]}!` : hideSay('start', q)); const at = HIDE_AT[q.bushes.length];
+  useDemoBeat(boxRef, demo, () => { clearTimeout(timer.current); timer.current = setTimeout(hide, 900); return 1800; });
   const four = { calls: ['frog', 'cat'], at: 0 };
   return (
-    <GaBoard g={g} start={hideSay('hide', q)} end="You found everybody!" again={again} askKey={`${found.length}|${hid}|${peek}`} label={hid ? `${q.bushes.length} bushes with an animal in each` : 'Animals in a meadow, each beside a bush'} dots="Meadow" sceneRef={null} hands={{}}
+    <GaBoard g={g} start={hideSay('hide', q)} end="You found everybody!" again={again} askKey={`${found.length}|${hid}|${peek}`} label={hid ? `${q.bushes.length} bushes with an animal in each` : 'Animals in a meadow, each beside a bush'} dots="Meadow" boxRef={boxRef} sceneRef={null} hands={{}}
       texts={[hideSay('start', four), hideSay('next', four, 'frog'), hideSay('other', four, 'duck'), hideSay('all', four, 'frog'), 'You found everybody! 5 right the first time. Tap the round arrow for more.']}
-      attrs={{ 'data-hide-answer': !g.off && hid ? q.calls[found.length] : '', 'data-hide-bushes': q.bushes.join(' ') }}>
+      attrs={{ 'data-hide-answer': !g.off && asked ? q.calls[found.length] : '', 'data-hide-bushes': q.bushes.join(' ') }}>
       <rect width="100" height="100" rx="5" fill="#CFE8F5" /><path d="M0 26 Q24 16 50 24 T100 22 V95 Q100 100 95 100 H5 Q0 100 0 95 Z" fill="#CDE7B4" /><circle cx="88" cy="9" r="5.4" fill="#F6C945" stroke="#2E2E2E" strokeWidth="0.9" /><path d="M6 62 l1.6 -4 l1.4 4 M48 96 l1.6 -4 l1.4 4 M50 58 l1.6 -4 l1.4 4 M94 60 l1.4 -4 l1.6 4" fill="none" stroke="#6FA24E" strokeWidth="0.9" strokeLinecap="round" />
       {q.bushes.map((animal, i) => { const [x, y] = at[i]; const out = !hid || found.includes(animal) || peek === animal || g.done; const wrong = peek === animal; return (
-        <g key={`${g.k}-${animal}`} role="button" tabIndex={0} aria-label={out ? `The ${animal}` : `Bush ${i + 1}`} data-hide-bush={animal} data-demo-tap={demo && !g.off && hid && q.calls[found.length] === animal ? '' : undefined} onClick={() => tap(animal)} onKeyDown={pressKeys(() => tap(animal))} style={{ cursor: hid && !g.off ? 'pointer' : 'default' }}>
+        <g key={`${g.k}-${animal}`} role="button" tabIndex={0} aria-label={out ? `The ${animal}` : `Bush ${i + 1}`} data-hide-bush={animal} data-demo-tap={demo && !g.off && asked && q.calls[found.length] === animal ? '' : undefined} onClick={() => tap(animal)} onKeyDown={pressKeys(() => tap(animal))} style={{ cursor: asked && !g.off ? 'pointer' : 'default' }}>
           <rect x={x - 24} y={y - 20} width="48" height="44" fill="transparent" />
           <g style={{ transform: `translate(0px, ${out ? 0 : 19}px)`, opacity: out ? 1 : 0, transition: calm ? 'none' : 'transform 0.45s ease, opacity 0.2s ease 0.25s' }}>{gaPic(`pic:${animal}`, x, y - 11, 28)}</g>
           {hideBush(x, y + 9, ['#7DBB58', '#6BAE5A', '#8CC56B', '#74B34F'][i])}{wrong && gaMiss(x - 24, y - 26, 48, 51)}{found.includes(animal) && <circle cx={x + 19} cy={y - 14} r="4.4" fill={B.green} stroke="#FFFFFF" strokeWidth="1" />}{found.includes(animal) && <path d={`M${x + 16.8} ${y - 14} l1.7 1.8 l3 -3.6`} fill="none" stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />}
@@ -23797,8 +23811,8 @@ function PushPullGame({ round, onScore = null, demo = false }) {
     if (r.sign === 'wrong') { setWrong(act); g.miss(pushSay('wrong', q, act, has)); later(() => setWrong(null), 2400); } else if (r.sign === 'home') g.win(pushSay('home', q, act)); else g.say(pushSay(r.sign, q, act));
   };
   const again = () => speak(pushSay(has ? 'got' : 'start', q)); const flip = (x) => (q.side === 'left' ? x : 100 - x); const X = PUSH_X[q.stops].map(flip); const dir = q.side === 'left' ? 1 : -1;
-  const kidX = acting === 'push' ? X[at] - dir * 19 : flip(11); const ease = calm ? 'none' : 'transform 0.4s ease'; const right = pushRight(q, at, has); const hand = acting || g.praise ? [kidX + dir * 17.6, 31] : [kidX + dir * 8, 40.6];   // the hand the rope is in, out wide or at rest
-  const pulls = acting === 'push' ? null : `M${hand[0]} ${hand[1]} Q${(hand[0] + X[at]) / 2} ${acting === 'pull' ? 36 : 49} ${X[at] - dir * 9} ${41}`;
+  const kidX = acting === 'push' ? X[at] - dir * 19 : flip(11); const ease = calm ? 'none' : 'transform 0.4s ease'; const right = pushRight(q, at, has); const hand = acting === 'pull' ? [kidX + dir * 12, 36] : [kidX + dir * 8, 40.6];   // the hand the rope is in, held out or at rest
+  const pulls = acting === 'push' || (g.praise && !acting) ? null : `M${hand[0]} ${hand[1]} Q${(hand[0] + X[at]) / 2} ${acting === 'pull' ? 36 : 49} ${X[at] - dir * 9} ${41}`;
   return (
     <GaBoard g={g} start={pushSay('start', q)} end="Every toy is home!" again={again} askKey={`${at}|${acting}`} label={`A friend at one end of a path, a ${q.toy} on it, and its little house`} dots="Toy" high={60} sceneRef={null} hands={{}}
       texts={[pushSay('start', { load: 1 }), pushSay('wrong', { load: null }, 'pull'), pushSay('home', q, 'pull'), 'Every toy is home! 5 right the first time. Tap the round arrow for more.']}
@@ -23811,10 +23825,10 @@ function PushPullGame({ round, onScore = null, demo = false }) {
       {/* The little house, behind the path, and a dot for each place the toy can stop. */}
       <g data-push-home="" transform={`translate(${X[q.home]} 49)`}><path d="M-10.6 0 V-24 L0 -34 L10.6 -24 V0 Z" fill="#F6C945" stroke="#2E2E2E" strokeWidth="1.2" strokeLinejoin="round" /><path d="M-13 -22.4 L0 -35.6 L13 -22.4" fill="none" stroke="#2E2E2E" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /><path d="M-13 -22.4 L0 -35.6 L13 -22.4" fill="none" stroke="#C9573E" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /><path d="M-8 0 V-15 Q0 -23 8 -15 V0 Z" fill="#7A4E24" stroke="#2E2E2E" strokeWidth="0.9" /></g>
       {X.map((x, i) => <circle key={i} cx={x} cy="55" r="1.4" fill="#B99B62" />)}
-      {q.load !== null && !has && gaPic('teddy', X[q.load], 41, 17)}
       {pulls && <path d={pulls} fill="none" stroke="#7A4E24" strokeWidth="1.5" strokeLinecap="round" />}
+      {q.load !== null && !has && gaPic('teddy', X[q.load], 41, 17)}
       <g data-push-toy="" style={{ transform: `translate(${X[at]}px, 53px)`, transition: ease }}>{has && <g className={calm ? undefined : 'edu-rise'}>{gaPic('teddy', 0, -18, 15)}</g>}{pushToy(q.toy)}</g>
-      <g style={{ transform: `translate(${kidX - 21}px, 12px)`, transition: ease }}><g transform="scale(0.42)"><MoveKid who={q.who} pose={acting || g.praise ? 'wide' : null} /></g></g>
+      <g style={{ transform: `translate(${kidX - 21}px, 12px)`, transition: ease }}><g transform="scale(0.42)"><MoveKid who={q.who} pose={acting || (g.praise ? 'up' : null)} side={dir} /></g></g>
     </GaBoard>
   );
 }
@@ -23826,7 +23840,7 @@ const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGa
 // What the five boards share. In plain terms: a game is a row of steps, one after another. A step's words are asked once as it opens, a right
 // move's praise is said to its end and the next step comes, a miss says why and costs nothing, and after the last step the end line is said.
 // at is the board's own picture of the step in play (what was tapped, what lies where), empty again as each step opens. Taps wait
-// while a praise is said (held). first counts the steps that were right the first time, which is the game's best, and is never shown when it is none.
+// while a praise is said (held). askOf reads the step and the board as it stands, so a line asked again is true now. first counts the steps that were right the first time, which is the game's best, and is never shown when it is none.
 function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
   const [k, setK] = useState(0); const [done, setDone] = useState(false); const [note, setNote] = useState(null); const [first, setFirst] = useState(0);
   const [kept, setKept] = useState({}); const [tries, setTries] = useState(0); const clean = useRef(true); const lastTap = useRef(null);
@@ -23842,10 +23856,10 @@ function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
   const wrong = (line) => { clean.current = false; setTries((n) => n + 1); setNote({ text: line }); speak(line); };
   const tell = (line) => { setTries((n) => n + 1); setNote({ text: line }); speak(line); };
   const open = () => !held.current && !done;
-  const again = () => { if (!open()) return; setNote(null); ask(askOf(q)); };
+  const again = () => { if (!open()) return; setNote(null); ask(askOf(q, at)); };
   useAskAgain(again, `${k}|${tries}|${JSON.stringify(at)}`, demo || done || holding);
   const twice = (what) => tappedTwice(lastTap, `${stamp.current}.${k}.${what}`);
-  return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q) };
+  return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q, at) };
 }
 // The words at the top of the five boards, with the speaker beside them. lines: every line the board can say, so the row keeps one height.
 function YoungWords({ g, lines, speaker }) {
@@ -23857,7 +23871,7 @@ function YoungWords({ g, lines, speaker }) {
 }
 // The red-brown dashes of a miss, over white so that they show on any color.
 const gbMiss = (x, y, w, h, r = 5) => ['#FFFFFF', B.clay].map((c, n) => <rect key={c} x={x} y={y} width={w} height={h} rx={r} fill="none" stroke={c} strokeWidth={n ? 1.8 : 3.4} strokeDasharray={n ? '5 3' : undefined} pointerEvents="none" />);
-// ---------- Then What? (Story time and first writing) ----------
+// ---------- Turn the Page (Story time and first writing) ----------
 // Mia's ice cream: a cone with one scoop, held up, or upside down on the ground with the scoop under it.
 const thenCone = (x, y, k, down) => <g transform={`translate(${x} ${y}) scale(${k}) rotate(${down ? 160 : 0})`} strokeLinejoin="round"><path d="M-8 0 L8 0 L0 24 Z" fill="#D9A25E" stroke="#6E4517" strokeWidth="1.6" /><path d="M-4 1 L3 14 M4 1 L-3 14" stroke="#9C6A33" strokeWidth="1" /><circle cx="0" cy="-6" r="10" fill="#F4A6B8" stroke="#9C4A61" strokeWidth="1.6" /><path d="M-10 -4 Q-7 3 -3 -1 Q0 4 4 -1 Q8 3 10 -4" fill="#F4A6B8" stroke="#9C4A61" strokeWidth="1.4" /></g>;
 const thenIcon = (name, x, y, s) => <g key={`${name}${x}`} transform={`translate(${x} ${y})`}><IconPic name={name} size={s} /></g>;
@@ -23885,7 +23899,7 @@ function ThenArt({ name }) {
   }[name];
   return <g>{art ? art() : null}</g>;
 }
-// Then What?: the open book on top, its left page the clue and its right page empty until a picture is picked, and the pictures under it.
+// Turn the Page: the open book on top, its left page the clue and its right page empty until a picture is picked, and the pictures under it.
 function ThenGame({ round, onScore = null, demo = false }) {
   const steps = useMemo(() => thenRounds(round), [round]); const uid = useId().replace(/:/g, '');
   const g = useYoungSteps({ steps, askOf: (q) => thenSay('ask', q), end: thenSay('end'), onScore, demo }); const { q, at } = g;
@@ -23922,7 +23936,7 @@ const loadPlace = (i) => [8 + (i % 5) * 25, 20 + Math.floor(i / 5) * 25];
 // crate, and the voice counts it; tap a block in the truck and it comes out; tap the driver when the number is there.
 function LoadGame({ round, onScore = null, demo = false }) {
   const steps = useMemo(() => loadRounds(round), [round]); const calm = prefersReducedMotion();
-  const g = useYoungSteps({ steps, askOf: (q) => loadSay('ask', q), end: loadSay('end'), onScore, demo }); const { q } = g;
+  const g = useYoungSteps({ steps, askOf: (q, at = {}) => loadSay(at.on === undefined || at.on === q.start ? 'ask' : 'need', q), end: loadSay('end'), onScore, demo }); const { q } = g;
   const on = g.at.on === undefined ? q.start : g.at.on; const gone = g.holding; const sign = g.at.sign || null;
   const scene = useRef(null); const from = useRef([0, 0]); const [drag, setDrag] = useState(null);
   useEffect(() => { setDrag(null); }, [q]);
@@ -23936,7 +23950,7 @@ function LoadGame({ round, onScore = null, demo = false }) {
   const letGo = () => { if (!drag) return; const [x, y] = drag; const tapped = onlyTapped(from.current[0], from.current[1], x, y); setDrag(null); if (tapped ? !g.twice(`put${on}`) : y < 46) move('put'); };
   return (
     <div className="edu-game-box" data-load-want={g.done ? '' : q.want} data-load-on={on} data-load-truck={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, ...GB_BOX, padding: 10 }}>
-      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')]} />
+      <YoungWords g={g} speaker={<HearAgain data-demo-replay="" onClick={g.again} />} lines={[...steps.flatMap((s) => [loadSay('ask', s), loadSay('need', s)]), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')]} />
       <svg ref={scene} viewBox="0 0 200 168" role="group" aria-label="A truck with ten places, and a crate of blocks" onPointerMove={carry} onPointerUp={letGo} onPointerCancel={() => setDrag(null)} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.19)))', margin: '0 auto', touchAction: 'none' }}>
         <rect width="200" height="168" rx="8" fill="#DDEBF2" /><rect y="88" width="200" height="80" fill="#C7D9A8" /><rect y="84" width="200" height="15" fill="#B9B4AA" />
         <g key={g.k} className={calm ? undefined : 'edu-rise'} style={{ transform: gone && !calm ? 'translateX(230px)' : 'none', transition: gone && !calm ? 'transform 1.6s ease-in 0.9s' : 'none' }}>
@@ -24051,7 +24065,7 @@ function PlanPart({ part, size }) { return part === 'walls' || part === 'roof' ?
 // over and the voice asks whose part it is. In a plan that changes, the friend's new idea is heard first and the cards show the new plan.
 function PlanGame({ round, onScore = null, demo = false }) {
   const steps = useMemo(() => planRounds(round), [round]); const calm = prefersReducedMotion();
-  const g = useYoungSteps({ steps, askOf: (q) => planSay('ask', q), end: planSay('end'), onScore, demo }); const { q, at } = g;
+  const g = useYoungSteps({ steps, askOf: (q, at = {}) => (at.phase === 'who' ? planSay('who', q, q.asks[Math.min((at.did || []).length, q.asks.length - 1)]) : planSay(at.phase === 'change' ? 'change' : 'ask', q)), end: planSay('end'), onScore, demo }); const { q, at } = g;
   const phase = at.phase || 'plan'; const did = at.did || []; const part = q.asks[Math.min(did.length, q.asks.length - 1)]; const shown = g.holding || phase !== 'who' || at.peek; const plan = phase === 'plan' ? q.first : q.plan;
   const click = () => { if (typeof playTap === 'function') playTap(); };
   const ready = () => { if (!g.open() || g.twice('ready')) return; click(); if (phase === 'plan' && q.change) { g.setAt({ phase: 'change' }); g.tell(planSay('change', q)); return; } g.setAt({ phase: 'who', did: [] }); g.tell(planSay('who', q, q.asks[0])); };
@@ -24093,7 +24107,7 @@ function HerdPlace({ land }) {
   const tall = (x, y) => <path key={`${x}.${y}`} d={`M${x} ${y} Q${x - 1} ${y - 6} ${x - 3.4} ${y - 8} M${x} ${y} V${y - 10} M${x} ${y} Q${x + 1} ${y - 6} ${x + 3.4} ${y - 8}`} fill="none" stroke="#4E7F2C" strokeWidth="1.2" strokeLinecap="round" />;
   return <g><rect x="-21.5" y="-16.5" width="43" height="33" rx="4" fill={HERD_LAND[land]} stroke="#2E2E2E" strokeWidth="0.8" />
     {land === 'tall' ? [[-15, -3], [-5, -5], [5, -3], [15, -5], [-10, 7], [0, 6], [10, 7], [-16, 15], [-5, 15], [6, 15], [16, 15]].map(([x, y]) => tall(x, y))
-      : land === 'eaten' ? [[-15, -7], [-4, -9], [8, -6], [16, -9], [-10, 3], [2, 1], [13, 4], [-16, 12], [-3, 11], [8, 12]].map(([x, y]) => <path key={x} d={`M${x - 1.6} ${y} v-1.8 M${x} ${y} v-2.4 M${x + 1.6} ${y} v-1.6`} stroke="#8A6F33" strokeWidth="0.9" strokeLinecap="round" />)
+      : land === 'eaten' ? [[-15, -7], [-4, -9], [8, -6], [16, -9], [-10, 3], [2, 1], [13, 4], [-16, 12], [-3, 11], [8, 12]].map(([x, y]) => <path key={`${x} ${y}`} d={`M${x - 1.6} ${y} v-1.8 M${x} ${y} v-2.4 M${x + 1.6} ${y} v-1.6`} stroke="#8A6F33" strokeWidth="0.9" strokeLinecap="round" />)
         : land === 'forest' ? [[-14, -2], [-1, -4], [12, -2], [-8, 10], [6, 11]].map(([x, y]) => <g key={x}><rect x={x - 1} y={y - 1} width="2" height="5" fill="#7A5328" /><path d={`M${x - 6} ${y} L${x} ${y - 12} L${x + 6} ${y} Z`} fill="#2F7A47" stroke="#2E2E2E" strokeWidth="0.6" strokeLinejoin="round" /></g>)
           : land === 'sand' ? <path d="M-17 -7 Q-9 -12 -1 -7 M3 -3 Q10 -8 17 -3 M-16 5 Q-8 0 0 5 M2 11 Q9 6 17 11" fill="none" stroke="#C39B55" strokeWidth="1.1" strokeLinecap="round" />
             : <path d="M-17 -7 q3.5 -3 7 0 t7 0 M2 -3 q3.5 -3 7 0 t7 0 M-15 5 q3.5 -3 7 0 t7 0 M2 10 q3.5 -3 7 0 t7 0" fill="none" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />}
@@ -24579,6 +24593,7 @@ function makeDemoHands(stage, pointer, ring, keycap, alive, note, hush) {
     else if (el.hasAttribute('data-demo-flick')) { const w = el.getBoundingClientRect().width; points = [[sx + (el.getAttribute('data-demo-flick') === 'left' ? -1 : 1) * w * 0.48, sy]]; }
     else { const to = find(dropAt); if (!to) return false; points = [centre(to)]; }
     flash(); el.dispatchEvent(pointerEvent('pointerdown', sx, sy, 1)); el.classList.add('edu-demo-held');
+    await wait(40); if (!alive()) { el.classList.remove('edu-demo-held'); return false; }   // the board draws the thing as held before it is carried: with motion reduced the whole way is one step, and it came too soon (pass RC)
     for (let i = 0; i < points.length; i++) {
       let [px, py] = pathPts ? onScreen(pathPts[i]) : points[i];
       if (pathPts && !held) { const u = usable(); if (py < u.top + 8 || py > u.bottom - 8) {
@@ -24985,7 +25000,7 @@ function GamePad({ game, name, secondsLeft, onClose, modules = [], onScore = nul
 const BEST_SECONDS = new Set(['order', 'evidence', 'ptable', 'debug', 'mix', 'build', 'fix', 'path', 'buckets', 'jump', 'map', 'balance', 'walk', 'bits', 'pay', 'spot', 'pattern', 'shape', 'chord', 'valid', 'reason', 'because', 'share', 'stat', 'recall', 'face', 'sense', 'filler', 'room', 'ask', 'turn', 'jar', 'relation', 'sprout', 'grow', 'breakeven', 'deal', 'savejar', 'tool', 'ledger', 'label', 'greenred']);
 const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search: ['guess', 'guesses'], cite: ['miss', 'misses'], gdp: ['miss', 'misses'], cause: ['miss', 'misses'], mythfact: ['miss', 'misses'],
   // GC (pass QZ): the trains that left with no wrong car, and the beats or cards that came right the first time.
-  set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], hitch: ['train', 'trains'], drum: ['right', 'right'],
+  set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], 'steps-wagon': ['load', 'loads'], 'steps-book': ['book', 'books'], hitch: ['train', 'trains'], drum: ['right', 'right'],
   // GD (pass QZ): right the first time.
   swap: ['first try', 'first tries'], stall: ['first try', 'first tries'],
   // RG1 (pass RA): buses filled at the first try.
@@ -25006,7 +25021,7 @@ function bestLine(game, kept) {
   if (game.kind === 'catch' && game.young) return kept.run > 0 ? `${kept.run} in a row` : null;   // a young catch shows its longest run (CatchGame), and nothing until it has one
   if (GA_BOARDS[game.id]) return `${kept.best} ${kept.best === 1 ? 'first try' : 'first tries'}`;   // GA (pass RC): these boards keep no clock and count what came right the first time
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
-  if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
+  if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.id] || BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;
   const streak = game.kind === 'sprint' && kept.streak ? ' · streak ' + kept.streak : '';
   return 'best ' + kept.best + streak;
@@ -27925,9 +27940,12 @@ function EduSphereScreens() {
     if (!onEducatorScreen) return undefined;
     // EDUCATOR_IDLE_MS of quiet ends the session, so a student picking up the device meets the PIN
     // screen. A warning shows ten seconds before; any tap or key resets the clock.
+    // The quiet is never counted from before this screen opened: the first tick can come before the sign-in's own time is drawn, on a slow
+    // device with a full class, and it then read a time of zero and sent the educator straight back to the PIN (pass RC, the screen read).
+    const opened = Date.now();
     const tick = setInterval(() => {
       if (tourStep >= 0) { setLastActive(Date.now()); return; }   // reading the tour is not idleness, and no one is signed out mid-card
-      const quiet = educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt);   // a print open, or just closed, is not quiet (pass ON)
+      const quiet = educatorQuietFor(Math.max(lastActive, opened), Date.now(), printTimes.current.openedAt, printTimes.current.closedAt);   // a print open, or just closed, is not quiet (pass ON)
       setNow(Date.now());
       if (quiet >= EDUCATOR_IDLE_MS) { rememberHere(); setIdleWarning(false); setPinInput(''); setScreen('educator-pin'); }
       else if (quiet >= EDUCATOR_IDLE_MS - 10000) setIdleWarning(true);
@@ -32623,7 +32641,7 @@ function EduSphereScreens() {
             <p style={{ margin: '0 0 10px', fontSize: 13, textAlign: 'center' }}>
               {/* The info button hangs just past the link, taking no room in the line, so the link's words sit in the middle as
                   HeadWithInfo's heading does (round three of pass MR, the alignment read: beside it they sat 13 pixels left). */}
-              <span style={{ position: 'relative', display: 'inline-block' }}><button type="button" onClick={() => { const student = findStudent(roster, educatorRecord.name); const starter = recommendedCourseIds([makeCoursesEnabledEvent([], new Date().toISOString())], student ? student.level : null); const keep = COURSES.filter((c) => c.modules.some((m) => rep.modules.find((x) => x.id === m.id && x.attempts > 0))).map((c) => c.id); const unlocked = coursesToUnlock([...educatorRecord.events, makeCoursesEnabledEvent([...new Set([...starter, ...keep])], new Date().toISOString())]); const next = [...new Set([...starter, ...keep, ...unlocked])]; setEnabled(next); setRecommendedIds(next); setSavedCourseIds([]); setShowAllCourses(false); }} style={{ ...linkBtn, fontSize: 13, padding: 0 }}>Back to recommended courses</button><span style={{ position: 'absolute', left: '100%', top: '50%', transform: 'translateY(-50%)', lineHeight: 0 }}><InfoButton onClick={() => setShowRecommendTip(!showRecommendTip)} label="About recommended courses" open={showRecommendTip} /></span></span>
+              <span style={{ position: 'relative', display: 'inline-block' }}><button type="button" onClick={() => { const student = findStudent(roster, educatorRecord.name); const begun = COURSES.filter((c) => c.modules.some((m) => rep.modules.find((x) => x.id === m.id && x.attempts > 0))).map((c) => c.id); const next = backToRecommended(educatorRecord.events, student ? student.level : null, begun, enabled); setEnabled(next); setRecommendedIds(next); setSavedCourseIds([]); setShowAllCourses(false); }} style={{ ...linkBtn, fontSize: 13, padding: 0 }}>Back to recommended courses</button><span style={{ position: 'absolute', left: '100%', top: '50%', transform: 'translateY(-50%)', lineHeight: 0 }}><InfoButton onClick={() => setShowRecommendTip(!showRecommendTip)} label="About recommended courses" open={showRecommendTip} /></span></span>
             </p>
           )}
           {!courseQuery.trim() && showRecommendTip && (

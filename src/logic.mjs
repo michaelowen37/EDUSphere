@@ -3322,23 +3322,23 @@ export const GAMES = [
   { id: 'plan-together', kind: 'plan', title: 'Build It Together', plan: 'parts', young: true, after: 'play-with-a-plan' },   // Good friends and good health (pass RC, GB): a plan says who does each part
   { id: 'load-truck', kind: 'load', title: 'Load the Truck', load: 'blocks', young: true, after: 'show-ten' },   // Numbers, sizes and time (pass RC, GB): count as you put them in, and stop at the number
   { id: 'teddy-map', kind: 'teddy', title: 'Find Teddy', teddy: 'map', young: true, after: 'find-it-on-a-map' },   // My school, my town, my country (pass RC, GB): the star on the map is a place in the room
-  { id: 'book-then-what', kind: 'book', title: 'Then What?', book: 'guess', young: true, after: 'what-happens-next' },   // Story time and first writing (pass RC, GB): a clue helps us guess what comes next
+  { id: 'book-then-what', kind: 'book', title: 'Turn the Page', book: 'guess', young: true, after: 'what-happens-next' },   // Story time and first writing (pass RC, GB): a clue helps us guess what comes next
   { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
   // GC (pass RC): the same two-places board with three places, for pre-K 4. Load the Wagon is heard and then done; The Mixed-Up Book is worked out from its pictures.
-  { id: 'steps-wagon', kind: 'steps', title: 'Load the Wagon', steps: 'wagon', young: true, after: 'three-steps' },   // Listening, words and sentences: hear all three steps, then do them, first, next and last
-  { id: 'steps-book', kind: 'steps', title: 'The Mixed-Up Book', steps: 'book', young: true, after: 'tell-it-again' },   // Stories, books and writing: three loose pages go back first, next and last
   // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
   // lesson each one plays.
   { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },   // First Steps: listen to the whole beat, then copy it, the wait too
+  { id: 'steps-wagon', kind: 'steps', title: 'Load the Wagon', steps: 'wagon', young: true, after: 'three-steps' },   // Listening, words and sentences: hear all three steps, then do them, first, next and last
   { id: 'hitch-first-sounds', kind: 'hitch', title: 'All Aboard', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },   // First Sounds and Letters: words that rhyme end the same way
+  { id: 'steps-book', kind: 'steps', title: 'The Mixed-Up Book', steps: 'book', young: true, after: 'tell-it-again' },   // Stories, books and writing: three loose pages go back first, next and last
   // GC (pass RC): the train again, its cars hooked on in order: a word's small letters, and the two words inside a long one.
-  { id: 'hitch-letters-k', kind: 'hitch', title: 'Small Letter Train', hitch: 'small', young: true, minGrade: 'K', after: ['big-and-small-letters', 'big-and-small-more'] },   // Letters and their sounds: a word in big letters, and the same word in small ones
-  { id: 'hitch-reading-1b', kind: 'hitch', title: 'Two Words, One Train', hitch: 'two', young: true, minGrade: '1', after: 'two-words-in-one' },   // Longer words and sentences: cup and cake make cupcake
   { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },   // Beat, high, low, loud, soft: read the signs, and keep the rest quiet
   // GD (pass QZ): the word games and the flower stall. after names the lesson each game follows, which GA's switch reads.
   { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
+  { id: 'hitch-letters-k', kind: 'hitch', title: 'Small Letter Train', hitch: 'small', young: true, minGrade: 'K', after: ['big-and-small-letters', 'big-and-small-more'] },   // Letters and their sounds: a word in big letters, and the same word in small ones
   { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
   { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
+  { id: 'hitch-reading-1b', kind: 'hitch', title: 'Two Words, One Train', hitch: 'two', young: true, minGrade: '1', after: 'two-words-in-one' },   // Longer words and sentences: cup and cake make cupcake
   // RG1 (pass RA)
   { id: 'ten-counting-k', kind: 'ten', title: 'Fill the Ten', ten: 'bus', young: true, minGrade: 'K', after: 'making-ten' },   // Counting: every number has a partner that makes ten, and a full bus has ten friends on it
   // RG2 (pass RA)
@@ -3664,7 +3664,7 @@ const INTROS = {
   ],
   spot: (g) => (g.spot === 'animals' ? [   // GA (pass RC)
     { say: `Welcome to ${spokenTitle(g.title)}! The animals are going to hide, and each one has a sound of its own.`, act: 'look' },
-    { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'look', ask: 'after' },
+    { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'beat', ask: 'after' },   // the animals wait for this line, and then they hide
     { say: 'Who made that sound? Tap the bush where that animal is.', quiet: 'Tap the bush where that animal is.', act: 'tap' },
     { say: 'If it is a different animal, it peeks out and tells you its own sound.', quiet: 'If it is a different animal, it peeks out, so you can try again.', act: 'look' },
     { say: 'Need to hear the sound again? Tap the speaker next to the words.', act: 'replay' },
@@ -4033,7 +4033,7 @@ const INTROS = {
   ]),
   drum: (g) => (g.drum === 'moves' ? [   // GA (pass RC). The first turn is one move, so one tap finishes it.
     { say: `Welcome to ${spokenTitle(g.title)}! Your friend does the moves, and you copy them.`, act: 'look' },
-    { say: 'First, watch your friend until the moves stop.', act: 'look' },
+    { say: 'First, watch your friend until the moves stop.', act: 'beat' },   // the friend waits for this line, and then does the move
     { say: 'Now tap the picture of the same move.', act: 'tap' },
     { say: 'Your friend adds one more move each time. Do them all in the same order.', act: 'look' },
     { say: 'Need to see the moves again? Tap the speaker next to the words.', quiet: 'After a mix-up, your friend does the moves again.', act: 'replay' },
@@ -4477,16 +4477,16 @@ export const DEMO_ROUNDS = {
   'teddy-map': 501,
   'book-then-what': 505,
   'steps-party': 500,
-  'steps-wagon': 500,
-  'steps-book': 500,
   'drum-first-steps': 500,
+  'steps-wagon': 500,
   'hitch-first-sounds': 500,
-  'hitch-letters-k': 500,
-  'hitch-reading-1b': 500,
+  'steps-book': 500,
   'drum-music-1': 500,
   'swap-letters-k': 500,
+  'hitch-letters-k': 500,
   'stall-numbers-1': 501,
   'swap-reading-1': 500,
+  'hitch-reading-1b': 500,
   'ten-counting-k': 501,
   'shade-science-k': 502,
   'ramp-science-1': 500,
@@ -5624,7 +5624,7 @@ export function stepsSay(sign, q) {
   if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
   return 'Everything is on the table. Time for the party!';
 }
-// ---------- Then What? (pass RC, GB; Story time and first writing, pre-K 3: the lesson What happens next?) ----------
+// ---------- Turn the Page (pass RC, GB; Story time and first writing, pre-K 3: the lesson What happens next?) ----------
 // In plain terms: an open book with a picture on its left page and an empty right page. The voice reads the page, the child looks for the
 // clue and taps the picture that is likely to come next, and the page turns. Every clue, every next page and every reason is the lesson's own. The
 // same two pictures come back in one story with the other one right (rain and then sun, the coat and then the fan), so only the clue
@@ -5683,6 +5683,7 @@ export function loadTry(q, on, move) {
 export function loadSay(sign, q, on = 0) {
   const word = (n) => NUMBER_NAMES[n]; const cap = (n) => word(n).charAt(0).toUpperCase() + word(n).slice(1);
   if (sign === 'ask') return q.start ? `${cap(q.start)} blocks are in the truck. ${q.want === LOAD_PLACES ? 'Fill it up to ten.' : `Make it ${word(q.want)}.`}` : `Put ${word(q.want)} blocks in the truck.`;
+  if (sign === 'need') return `We need ${word(q.want)} blocks. Tap the driver when there are ${word(q.want)}.`;   // asked again once the count has changed, so no older number is said
   if (sign === 'lands') return `${cap(on)}.`;
   if (sign === 'taken') return on === 0 ? 'Now the truck is empty.' : on === 1 ? 'Now there is one.' : `Now there are ${word(on)}.`;
   if (sign === 'full') return 'The truck is full. That is ten.';
@@ -112270,6 +112271,15 @@ export function courseParts(courseId) {
   const row = COURSE_SPLITS.find((s) => s.whole && s.to === courseId); const root = row ? row.from : courseId;
   return [root, ...COURSE_SPLITS.filter((s) => s.whole && s.from === root).map((s) => s.to)];
 }
+// The courses an educator's Back to recommended courses leaves assigned. In plain terms: the recommended courses for the student's level, every
+// course already begun, whatever those open next, and, beside a begun course that was cut in pass RC, each of its other parts that is assigned now.
+// Without the last, one press took the second half of a course away from a child three lessons into the first (pass RC, the code read).
+export function backToRecommended(events, level, begun, on, now = new Date().toISOString()) {
+  const starter = recommendedCourseIds([makeCoursesEnabledEvent([], now)], level);
+  const keep = [...new Set(begun.flatMap((id) => [id, ...courseParts(id).filter((x) => on.includes(x))]))];
+  const unlocked = coursesToUnlock([...events, makeCoursesEnabledEvent([...new Set([...starter, ...keep])], now)]);
+  return [...new Set([...starter, ...keep, ...unlocked])];
+}
 // The courses one setting assigns: the ones it names, and beside each that has since been cut, its other parts, unless the setting says without.
 // A part can have been cut again (civics-1 gave history-1, and history-1 gave texas-1), so the rows are followed to their end (pass RC); a part
 // the setting is without ends its own line there.
@@ -113561,7 +113571,9 @@ export function summaryParagraph(report) {
   // How sure we are, described the way a teacher would say it rather than as a number.
   const strong = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length >= 4);
   const building = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length < 3);
-  if (strong.length) text += ` Confidence is strongest in ${joined(strong.map(called))}.`;
+  const evenly = groups.length > 2 && strong.length === groups.filter((g) => g.confidences.length).length;   // every one of them strong names nothing (pass RC, the screen read: six long titles in a row)
+  if (evenly) text += ' Confidence is strong in all of them so far.';
+  else if (strong.length) text += ` Confidence is strongest in ${joined(strong.map(called))}.`;
   if (building.length) text += ` There is still ground to make up in ${joined(building.map(called))}.`;
   if (!strong.length && !building.length && groups.some((g) => g.confidences.length)) text += ' Confidence is steady across the board so far.';
   if (!groups.some((g) => g.confidences.length)) text += ' There has not been enough practice yet to say much about confidence.';
@@ -113937,7 +113949,7 @@ export const COURSE_GAMES = {
   'feelings-pk4': ['plan-together'],   // pass RC (GB): Build It Together, after Play with a plan
   'counting-pk4': ['load-truck'],   // pass RC (GB): Load the Truck, after Show it to ten
   'my-world-pk4': ['teddy-map'],   // pass RC (GB): Find Teddy, after Find it on a map
-  'stories-pk3': ['book-then-what'],   // pass RC (GB): Then What?, after What happens next?
+  'stories-pk3': ['book-then-what'],   // pass RC (GB): Turn the Page, after What happens next?
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],   // the house's nine dots (pass MA; it was pre-K 3's)
   'adding-1': ['jump-sums', 'balance-ten'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game

@@ -20022,18 +20022,18 @@ const GAMES = [
     { id: 'plan-together', kind: 'plan', title: 'Build It Together', plan: 'parts', young: true, after: 'play-with-a-plan' },
     { id: 'load-truck', kind: 'load', title: 'Load the Truck', load: 'blocks', young: true, after: 'show-ten' },
     { id: 'teddy-map', kind: 'teddy', title: 'Find Teddy', teddy: 'map', young: true, after: 'find-it-on-a-map' },
-    { id: 'book-then-what', kind: 'book', title: 'Then What?', book: 'guess', young: true, after: 'what-happens-next' },
+    { id: 'book-then-what', kind: 'book', title: 'Turn the Page', book: 'guess', young: true, after: 'what-happens-next' },
     { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },
-    { id: 'steps-wagon', kind: 'steps', title: 'Load the Wagon', steps: 'wagon', young: true, after: 'three-steps' },
-    { id: 'steps-book', kind: 'steps', title: 'The Mixed-Up Book', steps: 'book', young: true, after: 'tell-it-again' },
     { id: 'drum-first-steps', kind: 'drum', title: 'Drum It Back', drum: 'copy', young: true, after: 'copy-the-beat' },
+    { id: 'steps-wagon', kind: 'steps', title: 'Load the Wagon', steps: 'wagon', young: true, after: 'three-steps' },
     { id: 'hitch-first-sounds', kind: 'hitch', title: 'All Aboard', hitch: 'rhymes', young: true, after: 'listen-for-rhymes' },
-    { id: 'hitch-letters-k', kind: 'hitch', title: 'Small Letter Train', hitch: 'small', young: true, minGrade: 'K', after: ['big-and-small-letters', 'big-and-small-more'] },
-    { id: 'hitch-reading-1b', kind: 'hitch', title: 'Two Words, One Train', hitch: 'two', young: true, minGrade: '1', after: 'two-words-in-one' },
+    { id: 'steps-book', kind: 'steps', title: 'The Mixed-Up Book', steps: 'book', young: true, after: 'tell-it-again' },
     { id: 'drum-music-1', kind: 'drum', title: 'Keep the Band Together', drum: 'band', young: true, minGrade: '1', after: 'read-a-rhythm' },
     { id: 'swap-letters-k', kind: 'swap', title: 'Change One Letter', swap: 'one', young: true, minGrade: 'K', after: 'change-a-letter' },
+    { id: 'hitch-letters-k', kind: 'hitch', title: 'Small Letter Train', hitch: 'small', young: true, minGrade: 'K', after: ['big-and-small-letters', 'big-and-small-more'] },
     { id: 'stall-numbers-1', kind: 'stall', title: 'The Flower Stall', stall: 'flowers', young: true, minGrade: '1', after: 'break-a-ten' },
     { id: 'swap-reading-1', kind: 'swap', title: 'Word Ladder', swap: 'ladder', young: true, minGrade: '1', after: 'silent-e' },
+    { id: 'hitch-reading-1b', kind: 'hitch', title: 'Two Words, One Train', hitch: 'two', young: true, minGrade: '1', after: 'two-words-in-one' },
     { id: 'ten-counting-k', kind: 'ten', title: 'Fill the Ten', ten: 'bus', young: true, minGrade: 'K', after: 'making-ten' },
     { id: 'shade-science-k', kind: 'shade', title: 'Keep Him Cool', shade: 'snowman', young: true, minGrade: 'K', after: 'make-some-shade' },
     { id: 'ramp-science-1', kind: 'ramp', title: 'How Far Will It Go?', young: true, minGrade: '1', after: 'say-it-then-test-it' },
@@ -20278,7 +20278,7 @@ const INTROS = {
     ],
     spot: (g) => (g.spot === 'animals' ? [
         { say: `Welcome to ${spokenTitle(g.title)}! The animals are going to hide, and each one has a sound of its own.`, act: 'look' },
-        { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'look', ask: 'after' },
+        { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'beat', ask: 'after' },
         { say: 'Who made that sound? Tap the bush where that animal is.', quiet: 'Tap the bush where that animal is.', act: 'tap' },
         { say: 'If it is a different animal, it peeks out and tells you its own sound.', quiet: 'If it is a different animal, it peeks out, so you can try again.', act: 'look' },
         { say: 'Need to hear the sound again? Tap the speaker next to the words.', act: 'replay' },
@@ -20627,7 +20627,7 @@ const INTROS = {
     ]),
     drum: (g) => (g.drum === 'moves' ? [
         { say: `Welcome to ${spokenTitle(g.title)}! Your friend does the moves, and you copy them.`, act: 'look' },
-        { say: 'First, watch your friend until the moves stop.', act: 'look' },
+        { say: 'First, watch your friend until the moves stop.', act: 'beat' },
         { say: 'Now tap the picture of the same move.', act: 'tap' },
         { say: 'Your friend adds one more move each time. Do them all in the same order.', act: 'look' },
         { say: 'Need to see the moves again? Tap the speaker next to the words.', quiet: 'After a mix-up, your friend does the moves again.', act: 'replay' },
@@ -21041,16 +21041,16 @@ const DEMO_ROUNDS = {
     'teddy-map': 501,
     'book-then-what': 505,
     'steps-party': 500,
-    'steps-wagon': 500,
-    'steps-book': 500,
     'drum-first-steps': 500,
+    'steps-wagon': 500,
     'hitch-first-sounds': 500,
-    'hitch-letters-k': 500,
-    'hitch-reading-1b': 500,
+    'steps-book': 500,
     'drum-music-1': 500,
     'swap-letters-k': 500,
+    'hitch-letters-k': 500,
     'stall-numbers-1': 501,
     'swap-reading-1': 500,
+    'hitch-reading-1b': 500,
     'ten-counting-k': 501,
     'shade-science-k': 502,
     'ramp-science-1': 500,
@@ -22278,6 +22278,8 @@ function loadSay(sign, q, on = 0) {
     const cap = (n) => word(n).charAt(0).toUpperCase() + word(n).slice(1);
     if (sign === 'ask')
         return q.start ? `${cap(q.start)} blocks are in the truck. ${q.want === LOAD_PLACES ? 'Fill it up to ten.' : `Make it ${word(q.want)}.`}` : `Put ${word(q.want)} blocks in the truck.`;
+    if (sign === 'need')
+        return `We need ${word(q.want)} blocks. Tap the driver when there are ${word(q.want)}.`;
     if (sign === 'lands')
         return `${cap(on)}.`;
     if (sign === 'taken')
@@ -129023,6 +129025,12 @@ function courseParts(courseId) {
     const root = row ? row.from : courseId;
     return [root, ...COURSE_SPLITS.filter((s) => s.whole && s.from === root).map((s) => s.to)];
 }
+function backToRecommended(events, level, begun, on, now = new Date().toISOString()) {
+    const starter = recommendedCourseIds([makeCoursesEnabledEvent([], now)], level);
+    const keep = [...new Set(begun.flatMap((id) => [id, ...courseParts(id).filter((x) => on.includes(x))]))];
+    const unlocked = coursesToUnlock([...events, makeCoursesEnabledEvent([...new Set([...starter, ...keep])], now)]);
+    return [...new Set([...starter, ...keep, ...unlocked])];
+}
 function coursesOfSetting(e) {
     const named = e.courseIds.filter((id) => getCourse(id));
     const off = e.without || [];
@@ -130092,7 +130100,10 @@ function summaryParagraph(report) {
     const parts = { lead: `${name} has mastered:`, items: groups.map((g) => `${g.mastered} of ${g.total} in ${called(g)}`), rest: '', titles: groups.map((g) => g.title).filter(Boolean) };
     const strong = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length >= 4);
     const building = groups.filter((g) => g.confidences.length && g.confidences.reduce((a, b) => a + b, 0) / g.confidences.length < 3);
-    if (strong.length)
+    const evenly = groups.length > 2 && strong.length === groups.filter((g) => g.confidences.length).length;
+    if (evenly)
+        text += ' Confidence is strong in all of them so far.';
+    else if (strong.length)
         text += ` Confidence is strongest in ${joined(strong.map(called))}.`;
     if (building.length)
         text += ` There is still ground to make up in ${joined(building.map(called))}.`;
@@ -159684,7 +159695,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2027-01-01 10:10 AM CST';
+const BUILD_STAMP = '2027-01-01 11:07 AM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -159731,6 +159742,12 @@ function FractionBar({ parts, shaded, color = null, height = 44, paper = false }
     const w = 320;
     const gap = parts > 12 ? 2 : 4;
     const partW = (w - gap * (parts - 1)) / parts;
+    if (parts > 40 && !paper) {
+        const done = Math.max(0, Math.min(1, shaded / parts)) * (w - 2);
+        return (react_1.default.createElement("svg", { viewBox: `0 0 ${w} ${height}`, width: "100%", height: height, role: "img", "aria-label": `${shaded} of ${parts} parts shaded`, style: { display: 'block' } },
+            react_1.default.createElement("rect", { x: "1", y: "2", width: w - 2, height: height - 4, rx: (height - 4) / 2, fill: P.surface, stroke: edge, strokeWidth: "2" }),
+            shaded > 0 && react_1.default.createElement("rect", { x: "1", y: "2", width: Math.max(height - 4, done), height: height - 4, rx: (height - 4) / 2, fill: fill })));
+    }
     return (react_1.default.createElement("svg", { viewBox: `0 0 ${w} ${height}`, width: "100%", height: height, role: "img", "aria-label": `${shaded} of ${parts} parts shaded`, style: { display: 'block' } }, Array.from({ length: parts }).map((_, i) => (react_1.default.createElement("rect", { key: i, x: i * (partW + gap), y: "2", width: partW, height: height - 4, rx: "6", fill: i < shaded ? fill : P.surface, stroke: edge, strokeWidth: "2" })))));
 }
 function strokeD(st, corners) {
@@ -206933,6 +206950,7 @@ function StepsGame({ game, round, onScore = null, demo = false }) {
         return [drag.x, drag.y]; const p = brought.indexOf(thing); return p >= 0 ? places[p] : spots[i]; };
     const demoThing = demo && !sign ? q.want[brought.length] : null;
     const wrong = sign === 'order' || sign === 'wrong';
+    const off = (i) => wrong && brought[i] !== q.want[i];
     const words = done ? `${W.all}${firstTime ? `, ${firstTime} right the first time` : ''}. Tap the round arrow for more.` : sign ? stepsSay(sign, q) : voice && set !== 'book' ? W.hint : stepsSay('ask', q);
     const all = rounds.flatMap((r) => r.want);
     const again = () => speak(stepsSay('ask', q));
@@ -206981,7 +206999,7 @@ function StepsGame({ game, round, onScore = null, demo = false }) {
                 react_1.default.createElement("path", { d: "M6 60 L94 60 L99 99 L1 99 Z", fill: "#DCEBF7", stroke: "#4F7FA8", strokeWidth: "1", strokeLinejoin: "round" }),
                 react_1.default.createElement("path", { d: "M1 99 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.2 0 q4 4 8.1 0 q4 4 8.2 0", fill: "#DCEBF7", stroke: "#4F7FA8", strokeWidth: "0.9" })),
             !done && places.map(([x, y], i) => react_1.default.createElement("g", { key: `${k}.${x}`, "data-steps-place": i + 1, "data-demo-drop": demo && !sign && brought.length === i ? '' : undefined, style: roll ? { transform: 'translate(108px, 0)', transition: 'transform 1.3s ease-in' } : undefined },
-                set === 'party' ? react_1.default.createElement("ellipse", { cx: x, cy: y + 1.5, rx: "16", ry: "10.6", fill: "#FFFFFF", stroke: wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: wrong || sign === 'right' ? 1.6 : 0.9, strokeDasharray: wrong ? '3 2' : undefined }) : react_1.default.createElement("rect", { x: x - (set === 'book' ? 14 : 11.6), y: y - (set === 'book' ? 14 : 11.6), width: set === 'book' ? 28 : 23.2, height: set === 'book' ? 28 : 23.2, rx: "2.4", fill: set === 'book' ? '#F4EEDC' : '#FFFFFF', stroke: wrong ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: wrong || sign === 'right' ? 1.6 : 0.9, strokeDasharray: wrong ? '3 2' : undefined }),
+                set === 'party' ? react_1.default.createElement("ellipse", { cx: x, cy: y + 1.5, rx: "16", ry: "10.6", fill: "#FFFFFF", stroke: off(i) ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: off(i) || sign === 'right' ? 1.6 : 0.9, strokeDasharray: off(i) ? '3 2' : undefined }) : react_1.default.createElement("rect", { x: x - (set === 'book' ? 14 : 11.6), y: y - (set === 'book' ? 14 : 11.6), width: set === 'book' ? 28 : 23.2, height: set === 'book' ? 28 : 23.2, rx: "2.4", fill: set === 'book' ? '#F4EEDC' : '#FFFFFF', stroke: off(i) ? B.clay : sign === 'right' ? B.green : '#4F7FA8', strokeWidth: off(i) || sign === 'right' ? 1.6 : 0.9, strokeDasharray: off(i) ? '3 2' : undefined }),
                 react_1.default.createElement("circle", { cx: x - (set === 'party' ? 15 : 11), cy: y - (set === 'party' ? 6.4 : set === 'book' ? 18 : 13.5), r: "4", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "0.6" }),
                 react_1.default.createElement("text", { x: x - (set === 'party' ? 15 : 11), y: y - (set === 'party' ? 6.2 : set === 'book' ? 17.8 : 13.3), fontSize: "5.6", fontWeight: "700", fontFamily: FONT, textAnchor: "middle", dominantBaseline: "central", fill: "#2E2E2E" }, i + 1))),
             !done && set === 'party' && taken.map((t, i) => { const [x, y] = partyBack(i); return react_1.default.createElement("g", { key: t, transform: `translate(${x - 4.6} ${y - 4.6})`, style: { pointerEvents: 'none' } },
@@ -207107,7 +207125,7 @@ function HitchCar({ word = null, print = null, paint = GC_PAINT[0], w = 80, engi
             react_1.default.createElement("rect", { x: "4", y: "6", width: "92", height: "74", rx: "9", fill: paint, ...st, strokeWidth: glow ? 4.4 : 2.4 }),
             react_1.default.createElement("rect", { x: "13", y: "14", width: "74", height: "60", rx: "7", fill: "#FFFFFF", ...st, strokeWidth: "2" }),
             [26, 74].map((x) => wheel(x)))),
-        word !== null && react_1.default.createElement("span", { style: { position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, print ? react_1.default.createElement("span", { style: { fontFamily: FONT, fontWeight: 700, color: B.ink, lineHeight: 1, whiteSpace: 'nowrap', fontSize: Math.round(print.length === 1 ? 44 * u : Math.min(36, 122 / print.length) * u) } }, print) : hitchPic(word).startsWith('pic:') ? react_1.default.createElement(StudentPicture, { name: word, size: Math.round(57 * u) }) : react_1.default.createElement(IconPic, { name: word, size: Math.round(60 * u) }))));
+        word !== null && react_1.default.createElement("span", { style: { position: 'absolute', left: (engine ? x0 + 6 : 13) * u, top: 14 * u, width: (engine ? 76 : 74) * u, height: 60 * u, display: 'flex', alignItems: 'center', justifyContent: 'center' } }, print ? react_1.default.createElement("span", { style: { fontFamily: FONT, fontWeight: 700, color: B.ink, lineHeight: 1, whiteSpace: 'nowrap', fontSize: Math.round(print.length === 1 ? 44 * u : Math.min(34, (print === print.toUpperCase() ? 84 : 104) / print.length) * u) } }, print) : hitchPic(word).startsWith('pic:') ? react_1.default.createElement(StudentPicture, { name: word, size: Math.round(57 * u) }) : react_1.default.createElement(IconPic, { name: word, size: Math.round(60 * u) }))));
 }
 function HitchGame({ game, round, onScore = null, demo = false }) {
     const trains = (0, react_1.useMemo)(() => hitchDeal(game, round), [game, round]);
@@ -207133,7 +207151,7 @@ function HitchGame({ game, round, onScore = null, demo = false }) {
     const voice = canSpeak();
     const lineOf = (what, t, car = '', n = 0) => (t.mode ? trainSay(what, t, car, n) : hitchLine(what, t.engine, car, [t.engine, ...t.right]));
     const faceOf = (t, car = null) => (t.mode === 'small' ? (car || t.engine.toUpperCase()) : t.mode === 'two' ? car : null);
-    const asked = (t) => (mode === 'small' ? `This word is ${t.engine}. Find its small letters, in order.` : mode === 'two' ? 'Two words make this word. Which one comes first?' : voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${t.engine}?`);
+    const asked = (t) => (mode === 'small' ? `This word is ${t.engine}. Find its small letters, in order.` : mode === 'two' ? (on.length ? 'You have the first word. Which one comes last?' : 'Two words make this word. Which one comes first?') : voice ? 'Which cars rhyme with the picture on the engine?' : `Which cars rhyme with ${t.engine}?`);
     const tell = (text, isGood = false) => { setLine(voice ? '' : text); setGood(isGood && !voice); };
     const open = (n) => { clear(); trying.current = false; setK(n); setOn([]); setLift(null); setDrag(null); setMiss(null); setGo(false); tell(''); holdNow.current = voice && !demo; if (voice && !demo)
         later(() => { holdNow.current = false; }, 120); speak(lineOf('ask', trains[n])); };
@@ -208810,9 +208828,9 @@ function useGaDrag(off, onTap, onDrop) {
         onDrop(what, x, y); };
     return { drag, lift, scene, hands: { onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null) } };
 }
-function GaBoard({ g, start, end, texts, again, askKey, label, dots, high = 100, sceneRef, hands, attrs, children, below = null }) {
-    useAskAgain(again, `${g.k}|${g.words}|${askKey}`, g.demo || g.off);
-    return (react_1.default.createElement("div", { className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, ...attrs, "data-right-hold": g.praise ? '' : undefined },
+function GaBoard({ g, start, end, texts, again, askKey, askOnce = null, askOff = false, label, dots, high = 100, boxRef = null, sceneRef, hands, attrs, children, below = null }) {
+    useAskAgain(again, askOnce === null ? `${g.k}|${g.words}|${askKey}` : `${g.k}|${askOnce}`, g.demo || g.off || askOff);
+    return (react_1.default.createElement("div", { ref: boxRef, className: "edu-game-box", style: { ...GAME_BOX, ...GB_BOX, padding: 12 }, ...attrs, "data-right-hold": g.praise ? '' : undefined },
         react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: texts, sizeAs: (s) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 18, fontWeight: 700, textAlign: 'center' } }, s), speaker: !g.off && canSpeak() && react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: again }) },
             react_1.default.createElement("p", { "data-demo-look": "", "data-ga-words": "", style: { margin: 0, fontSize: 18, fontWeight: 700, color: g.praise ? B.green : B.ink, textAlign: 'center' } }, g.done ? `${end}${g.first ? ` ${g.first} right the first time.` : ''} Tap the round arrow for more.` : g.words || start)),
         react_1.default.createElement("svg", { ref: sceneRef, viewBox: `0 0 100 ${high}`, style: GB_SCENE, role: "group", "aria-label": label, ...hands }, children),
@@ -208930,7 +208948,7 @@ const feelScene = (feel, who, calm) => (feel === 'happy' ? react_1.default.creat
     react_1.default.createElement("g", { transform: "translate(-1 2) scale(0.36)" },
         react_1.default.createElement(KidFace, { k: KID_LOOKS[(who + 1) % 4], feel: "happy" })),
     gaPic('ball', 30, 36, 15))
-    : feel === 'sad' ? react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' }, gaPic('balloon', 24, 17, 30))
+    : feel === 'sad' ? react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' }, qtceuiThing('balloon', 22, 20, 40, 1))
         : feel === 'mad' ? react_1.default.createElement("g", null,
             gaPic('teddy', 17, 25, 29),
             react_1.default.createElement("path", { d: "M41 34 L27 27", stroke: "#2E2E2E", strokeWidth: "9", strokeLinecap: "round" }),
@@ -208941,7 +208959,7 @@ const feelScene = (feel, who, calm) => (feel === 'happy' ? react_1.default.creat
             : react_1.default.createElement("g", null,
                 react_1.default.createElement("path", { d: "M8 20 Q-1 20 1 12 Q3 5 11 7 Q14 -1 23 1 Q31 2 31 9 Q40 9 38 16 Q37 20 31 20 Z", fill: "#6B7688", stroke: "#2E2E2E", strokeWidth: "1", strokeLinejoin: "round" }),
                 react_1.default.createElement("path", { d: "M21 21 L12 33 L18.4 33 L14 45 L28 29.6 L21.4 29.6 L27 21 Z", fill: "#F4C52E", stroke: "#2E2E2E", strokeWidth: "1", strokeLinejoin: "round" })));
-const feelHead = (who, feel, x, y, w) => react_1.default.createElement("svg", { x: x - w / 2, y: y - w * 0.57, width: w, height: w * 1.14, viewBox: "20 12 60 68.4" },
+const feelHead = (who, feel, x, y, w) => react_1.default.createElement("svg", { x: x - w / 2, y: y - w * 0.57, width: w, height: w * 1.14, viewBox: "10.5 5 79 90" },
     react_1.default.createElement(KidFace, { k: KID_LOOKS[who], feel: FEEL_DRAWN[feel] }));
 function FindFeelingGame({ round, onScore = null, demo = false }) {
     const friends = (0, react_1.useMemo)(() => feelFriends(round), [round]);
@@ -208997,12 +209015,13 @@ function FindFeelingGame({ round, onScore = null, demo = false }) {
             const [x, y] = up ? [d.drag.x, d.drag.y] : at(i);
             return (react_1.default.createElement("g", { key: `${g.k}-${face}`, role: "button", tabIndex: 0, "aria-label": `A ${face} face`, "data-feel-face": face, "data-demo-drag": demo && !g.off && face === p.feel ? '' : undefined, onPointerDown: d.lift(face), onKeyDown: pressKeys(() => put(face)), style: { cursor: 'grab', touchAction: 'none', opacity: worn === face && !up ? 0.35 : 1 } },
                 react_1.default.createElement("rect", { x: x - 11.6, y: y - 15, width: "23.2", height: "30", rx: "5", fill: up ? 'transparent' : '#FFFFFF', stroke: up ? 'none' : '#C9A66B', strokeWidth: "0.8" }),
-                feelHead(q.who, face, x, y, up ? 26 : 21),
+                feelHead(q.who, face, x, y, up ? 28 : 22.6),
                 wrong === face && gaMiss(x - 11.6, y - 15, 23.2, 30)));
         })));
 }
 const MOVE_ARMS = { up: [[39, 48], [30, 32], [29, 12]], wide: [[39, 48], [24, 47], [8, 46]], head: [[39, 48], [17, 36], [35, 18]], hug: [[39, 48], [30, 60], [57, 58]], toes: [[37, 56], [25, 74], [36, 92]], rest: [[39, 48], [32, 58], [31, 68]] };
-function MoveKid({ who, pose = null }) {
+const MOVE_REACH = { push: [[[39, 49], [54, 62], [74, 66]], [[61, 48], [68, 55], [75, 58]]], pull: [[[39, 49], [50, 64], [70, 61]], [[61, 48], [70, 54], [79, 57]]] };
+function MoveKid({ who, pose = null, side = 1 }) {
     const k = KID_LOOKS[who];
     const at = MOVE_ARMS[pose] || MOVE_ARMS.rest;
     const down = pose === 'toes';
@@ -209011,10 +209030,12 @@ function MoveKid({ who, pose = null }) {
         react_1.default.createElement("path", { d: d, fill: "none", stroke: "#2E2E2E", strokeWidth: "9.4", strokeLinecap: "round", strokeLinejoin: "round" }),
         react_1.default.createElement("path", { d: d, fill: "none", stroke: k.shirt, strokeWidth: "7", strokeLinecap: "round", strokeLinejoin: "round" }),
         react_1.default.createElement("circle", { cx: pts[2][0], cy: pts[2][1], r: "5.2", fill: k.skin, stroke: "#2E2E2E", strokeWidth: "1.3" })); };
-    const arms = react_1.default.createElement("g", null,
+    const reach = MOVE_REACH[pose] || null;
+    const turn = (pts) => (side < 0 ? flip(pts) : pts);
+    const arms = reach ? react_1.default.createElement("g", null, reach.map((pts, i) => arm(turn(pts), i))) : react_1.default.createElement("g", null,
         arm(at, 'l'),
         arm(flip(at), 'r'));
-    const over = pose === 'head' || pose === 'hug' || down;
+    const over = pose === 'head' || pose === 'hug' || down || !!reach;
     return (react_1.default.createElement("g", null,
         [43, 57].map((x) => react_1.default.createElement("g", { key: x },
             react_1.default.createElement("path", { d: `M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`, stroke: "#2E2E2E", strokeWidth: "10.4", strokeLinecap: "round" }),
@@ -209022,7 +209043,7 @@ function MoveKid({ who, pose = null }) {
             react_1.default.createElement("ellipse", { cx: x + (x < 50 ? -4 : 4), cy: "95", rx: "7", ry: "4", fill: "#FFFFFF", stroke: "#2E2E2E", strokeWidth: "1.3" }))),
         react_1.default.createElement("path", { d: down ? 'M37 50 Q50 40 63 50 L64 70 L36 70 Z' : 'M38 43 Q50 40 62 43 L64 69 L36 69 Z', fill: k.shirt, stroke: "#2E2E2E", strokeWidth: "1.3", strokeLinejoin: "round" }),
         !over && arms,
-        react_1.default.createElement("svg", { x: "32", y: down ? 40 : 8, width: "36", height: "37.1", viewBox: "18 10 64 66" },
+        react_1.default.createElement("svg", { x: "27.5", y: down ? 35.5 : 3.5, width: "45", height: "41.6", viewBox: "10 2 80 74" },
             react_1.default.createElement(KidFace, { k: k, feel: "happy" })),
         over && arms));
 }
@@ -209037,7 +209058,10 @@ function CopyMovesGame({ round, onScore = null, demo = false }) {
     const [wrong, setWrong] = (0, react_1.useState)(null);
     const [mixed, setMixed] = (0, react_1.useState)(0);
     const [beat, setBeat] = (0, react_1.useState)(0);
+    const [taps, setTaps] = (0, react_1.useState)(0);
+    const [asked, setAsked] = (0, react_1.useState)(false);
     const stop = (0, react_1.useRef)(null);
+    const boxRef = (0, react_1.useRef)(null);
     const calm = prefersReducedMotion();
     const quiet = () => { if (stop.current)
         stop.current(); stop.current = null; };
@@ -209047,7 +209071,11 @@ function CopyMovesGame({ round, onScore = null, demo = false }) {
         g.say(copySay('turn', q));
         return;
     } setShown(i); g.setWords(COPY_MOVES[q.row[i]]); stop.current = afterSaid(COPY_MOVES[q.row[i]], () => step(i + 1), { hold: 1100, beat: 250 }); }; stop.current = afterSaid(words, () => step(0), { hold: 900, beat: 200 }); };
-    (0, react_1.useEffect)(() => { setMixed(0); setWrong(null); show(copySay('watch', q)); return quiet; }, [q]);
+    (0, react_1.useEffect)(() => { setMixed(0); setWrong(null); setAsked(false); if (demo && g.k === 0) {
+        g.setWords(copySay('watch', q));
+        return quiet;
+    } show(copySay('watch', q)); return quiet; }, [q]);
+    useDemoBeat(boxRef, demo, () => { show(copySay('watch', q)); return 2600; });
     (0, react_1.useEffect)(() => { if (!g.praise || calm)
         return undefined; setBeat(0); const t = setInterval(() => setBeat((b) => b + 1), 520); return () => clearInterval(t); }, [g.praise]);
     const tap = (move) => {
@@ -209055,6 +209083,8 @@ function CopyMovesGame({ round, onScore = null, demo = false }) {
             return;
         if (typeof playTap === 'function')
             playTap();
+        setTaps(taps + 1);
+        setAsked(false);
         const r = copyTry(q.row, done, move);
         setDone(r.done);
         if (r.sign === 'mix') {
@@ -209078,7 +209108,7 @@ function CopyMovesGame({ round, onScore = null, demo = false }) {
     const lead = g.done ? 'up' : dance || (turn === 'show' && shown >= 0 ? q.row[shown] : null);
     const mine = g.done ? 'up' : dance || (turn === 'copy' && done > 0 ? q.row[done - 1] : null);
     const next = q.row[done];
-    return (react_1.default.createElement(GaBoard, { g: g, start: copySay('watch', q), end: "Two whole dances!", again: again, askKey: `${done}|${turn}|${shown}`, label: "Two friends who dance, and five moves to pick from", dots: "Row", high: 108, texts: [...['watch', 'turn', 'mix', 'all'].map((x) => copySay(x, { ...q, last: true })), 'Two whole dances! 6 right the first time. Tap the round arrow for more.'], attrs: { 'data-copy-turn': g.done ? 'done' : turn, 'data-copy-answer': !g.off && turn === 'copy' ? next : '' } },
+    return (react_1.default.createElement(GaBoard, { g: g, start: copySay('watch', q), end: "Two whole dances!", again: again, askOnce: `${taps}|${turn}`, askOff: asked || turn !== 'copy', boxRef: boxRef, label: "Two friends who dance, and five moves to pick from", dots: "Row", high: 108, texts: [...['watch', 'turn', 'mix', 'all'].map((x) => copySay(x, { ...q, last: true })), 'Two whole dances! 6 right the first time. Tap the round arrow for more.'], attrs: { 'data-copy-turn': g.done ? 'done' : turn, 'data-copy-answer': !g.off && turn === 'copy' ? next : '' } },
         react_1.default.createElement("rect", { width: "100", height: "108", rx: "5", fill: "#FBF1DC" }),
         react_1.default.createElement("path", { d: "M0 5 Q0 0 5 0 H95 Q100 0 100 5 V41 H0 Z", fill: "#F6EBD8" }),
         react_1.default.createElement("path", { d: "M0 33 H100 V41 H0 Z", fill: "#D9C3E3" }),
@@ -209108,14 +209138,17 @@ function HideSeekGame({ round, onScore = null, demo = false }) {
     const [hid, setHid] = (0, react_1.useState)(false);
     const [found, setFound] = (0, react_1.useState)([]);
     const [peek, setPeek] = (0, react_1.useState)(null);
+    const [asked, setAsked] = (0, react_1.useState)(false);
     const stop = (0, react_1.useRef)(null);
     const timer = (0, react_1.useRef)(null);
+    const boxRef = (0, react_1.useRef)(null);
     const calm = prefersReducedMotion();
-    const ask = () => g.say(hideSay('start', q));
-    (0, react_1.useEffect)(() => { setHid(false); setFound([]); setPeek(null); g.setWords(hideSay('hide', q)); stop.current = afterSaid(hideSay('hide', q), () => { setHid(true); timer.current = setTimeout(ask, calm ? 200 : 700); }, { hold: 1500 }); return () => { if (stop.current)
+    const ask = () => { setAsked(true); g.say(hideSay('start', q)); };
+    const hide = () => { setHid(true); timer.current = setTimeout(ask, calm ? 200 : 700); };
+    (0, react_1.useEffect)(() => { setHid(false); setAsked(false); setFound([]); setPeek(null); g.setWords(hideSay('hide', q)); stop.current = demo && g.k === 0 ? null : afterSaid(hideSay('hide', q), hide, { hold: 1500 }); return () => { if (stop.current)
         stop.current(); clearTimeout(timer.current); }; }, [q]);
     const tap = (animal) => {
-        if (g.off || !hid)
+        if (g.off || !asked)
             return;
         const r = hideTry(q, found, animal);
         if (r === 'out')
@@ -209138,8 +209171,9 @@ function HideSeekGame({ round, onScore = null, demo = false }) {
     };
     const again = () => speak(!hid ? hideSay('hide', q) : found.length ? `${HIDE_SOUNDS[q.calls[found.length]]}!` : hideSay('start', q));
     const at = HIDE_AT[q.bushes.length];
+    useDemoBeat(boxRef, demo, () => { clearTimeout(timer.current); timer.current = setTimeout(hide, 900); return 1800; });
     const four = { calls: ['frog', 'cat'], at: 0 };
-    return (react_1.default.createElement(GaBoard, { g: g, start: hideSay('hide', q), end: "You found everybody!", again: again, askKey: `${found.length}|${hid}|${peek}`, label: hid ? `${q.bushes.length} bushes with an animal in each` : 'Animals in a meadow, each beside a bush', dots: "Meadow", sceneRef: null, hands: {}, texts: [hideSay('start', four), hideSay('next', four, 'frog'), hideSay('other', four, 'duck'), hideSay('all', four, 'frog'), 'You found everybody! 5 right the first time. Tap the round arrow for more.'], attrs: { 'data-hide-answer': !g.off && hid ? q.calls[found.length] : '', 'data-hide-bushes': q.bushes.join(' ') } },
+    return (react_1.default.createElement(GaBoard, { g: g, start: hideSay('hide', q), end: "You found everybody!", again: again, askKey: `${found.length}|${hid}|${peek}`, label: hid ? `${q.bushes.length} bushes with an animal in each` : 'Animals in a meadow, each beside a bush', dots: "Meadow", boxRef: boxRef, sceneRef: null, hands: {}, texts: [hideSay('start', four), hideSay('next', four, 'frog'), hideSay('other', four, 'duck'), hideSay('all', four, 'frog'), 'You found everybody! 5 right the first time. Tap the round arrow for more.'], attrs: { 'data-hide-answer': !g.off && asked ? q.calls[found.length] : '', 'data-hide-bushes': q.bushes.join(' ') } },
         react_1.default.createElement("rect", { width: "100", height: "100", rx: "5", fill: "#CFE8F5" }),
         react_1.default.createElement("path", { d: "M0 26 Q24 16 50 24 T100 22 V95 Q100 100 95 100 H5 Q0 100 0 95 Z", fill: "#CDE7B4" }),
         react_1.default.createElement("circle", { cx: "88", cy: "9", r: "5.4", fill: "#F6C945", stroke: "#2E2E2E", strokeWidth: "0.9" }),
@@ -209148,7 +209182,7 @@ function HideSeekGame({ round, onScore = null, demo = false }) {
             const [x, y] = at[i];
             const out = !hid || found.includes(animal) || peek === animal || g.done;
             const wrong = peek === animal;
-            return (react_1.default.createElement("g", { key: `${g.k}-${animal}`, role: "button", tabIndex: 0, "aria-label": out ? `The ${animal}` : `Bush ${i + 1}`, "data-hide-bush": animal, "data-demo-tap": demo && !g.off && hid && q.calls[found.length] === animal ? '' : undefined, onClick: () => tap(animal), onKeyDown: pressKeys(() => tap(animal)), style: { cursor: hid && !g.off ? 'pointer' : 'default' } },
+            return (react_1.default.createElement("g", { key: `${g.k}-${animal}`, role: "button", tabIndex: 0, "aria-label": out ? `The ${animal}` : `Bush ${i + 1}`, "data-hide-bush": animal, "data-demo-tap": demo && !g.off && asked && q.calls[found.length] === animal ? '' : undefined, onClick: () => tap(animal), onKeyDown: pressKeys(() => tap(animal)), style: { cursor: asked && !g.off ? 'pointer' : 'default' } },
                 react_1.default.createElement("rect", { x: x - 24, y: y - 20, width: "48", height: "44", fill: "transparent" }),
                 react_1.default.createElement("g", { style: { transform: `translate(0px, ${out ? 0 : 19}px)`, opacity: out ? 1 : 0, transition: calm ? 'none' : 'transform 0.45s ease, opacity 0.2s ease 0.25s' } }, gaPic(`pic:${animal}`, x, y - 11, 28)),
                 hideBush(x, y + 9, ['#7DBB58', '#6BAE5A', '#8CC56B', '#74B34F'][i]),
@@ -209215,8 +209249,8 @@ function PushPullGame({ round, onScore = null, demo = false }) {
     const kidX = acting === 'push' ? X[at] - dir * 19 : flip(11);
     const ease = calm ? 'none' : 'transform 0.4s ease';
     const right = pushRight(q, at, has);
-    const hand = acting || g.praise ? [kidX + dir * 17.6, 31] : [kidX + dir * 8, 40.6];
-    const pulls = acting === 'push' ? null : `M${hand[0]} ${hand[1]} Q${(hand[0] + X[at]) / 2} ${acting === 'pull' ? 36 : 49} ${X[at] - dir * 9} ${41}`;
+    const hand = acting === 'pull' ? [kidX + dir * 12, 36] : [kidX + dir * 8, 40.6];
+    const pulls = acting === 'push' || (g.praise && !acting) ? null : `M${hand[0]} ${hand[1]} Q${(hand[0] + X[at]) / 2} ${acting === 'pull' ? 36 : 49} ${X[at] - dir * 9} ${41}`;
     return (react_1.default.createElement(GaBoard, { g: g, start: pushSay('start', q), end: "Every toy is home!", again: again, askKey: `${at}|${acting}`, label: `A friend at one end of a path, a ${q.toy} on it, and its little house`, dots: "Toy", high: 60, sceneRef: null, hands: {}, texts: [pushSay('start', { load: 1 }), pushSay('wrong', { load: null }, 'pull'), pushSay('home', q, 'pull'), 'Every toy is home! 5 right the first time. Tap the round arrow for more.'], attrs: { 'data-push-answer': g.off || acting ? '' : right, 'data-push-at': at }, below: react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 10, maxWidth: 380, marginLeft: 'auto', marginRight: 'auto' } }, (q.side === 'left' ? ['pull', 'push'] : ['push', 'pull']).map((act) => react_1.default.createElement("button", { key: act, type: "button", className: `edu-press${wrong === act && !calm ? ' edu-wobble' : ''}`, "aria-label": act === 'push' ? 'Push' : 'Pull', "data-push-act": act, "data-demo-tap": demo && !g.off && !acting && act === right ? '' : undefined, onClick: () => go(act), style: { fontFamily: FONT, padding: 5, borderRadius: 12, border: wrong === act ? `3px dashed ${B.clay}` : `3px solid ${acting === act ? B.green : B.line}`, background: '#FFFFFF', cursor: 'pointer', minWidth: 0, overflow: 'hidden' } },
             react_1.default.createElement("span", { className: q.arrows ? undefined : 'edu-no-arrow', style: { display: 'block' } },
                 react_1.default.createElement(ON1Move, { show: `${act}.${q.toy}.${q.side}`, size: 150, paper: true }))))) },
@@ -209229,14 +209263,14 @@ function PushPullGame({ round, onScore = null, demo = false }) {
             react_1.default.createElement("path", { d: "M-13 -22.4 L0 -35.6 L13 -22.4", fill: "none", stroke: "#C9573E", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }),
             react_1.default.createElement("path", { d: "M-8 0 V-15 Q0 -23 8 -15 V0 Z", fill: "#7A4E24", stroke: "#2E2E2E", strokeWidth: "0.9" })),
         X.map((x, i) => react_1.default.createElement("circle", { key: i, cx: x, cy: "55", r: "1.4", fill: "#B99B62" })),
-        q.load !== null && !has && gaPic('teddy', X[q.load], 41, 17),
         pulls && react_1.default.createElement("path", { d: pulls, fill: "none", stroke: "#7A4E24", strokeWidth: "1.5", strokeLinecap: "round" }),
+        q.load !== null && !has && gaPic('teddy', X[q.load], 41, 17),
         react_1.default.createElement("g", { "data-push-toy": "", style: { transform: `translate(${X[at]}px, 53px)`, transition: ease } },
             has && react_1.default.createElement("g", { className: calm ? undefined : 'edu-rise' }, gaPic('teddy', 0, -18, 15)),
             pushToy(q.toy)),
         react_1.default.createElement("g", { style: { transform: `translate(${kidX - 21}px, 12px)`, transition: ease } },
             react_1.default.createElement("g", { transform: "scale(0.42)" },
-                react_1.default.createElement(MoveKid, { who: q.who, pose: acting || g.praise ? 'wide' : null })))));
+                react_1.default.createElement(MoveKid, { who: q.who, pose: acting || (g.praise ? 'up' : null), side: dir })))));
 }
 const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame, 'spot-animals': HideSeekGame };
 function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
@@ -209270,10 +209304,10 @@ function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
     const tell = (line) => { setTries((n) => n + 1); setNote({ text: line }); speak(line); };
     const open = () => !held.current && !done;
     const again = () => { if (!open())
-        return; setNote(null); ask(askOf(q)); };
+        return; setNote(null); ask(askOf(q, at)); };
     useAskAgain(again, `${k}|${tries}|${JSON.stringify(at)}`, demo || done || holding);
     const twice = (what) => tappedTwice(lastTap, `${stamp.current}.${k}.${what}`);
-    return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q) };
+    return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q, at) };
 }
 function YoungWords({ g, lines, speaker }) {
     return (react_1.default.createElement(SpokenRow, { margin: "0 0 6px", minHeight: 44, texts: lines, sizeAs: (t) => react_1.default.createElement("p", { style: { margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 } }, t), speaker: !g.holding && !g.done && canSpeak() && speaker },
@@ -209443,7 +209477,7 @@ const loadPlace = (i) => [8 + (i % 5) * 25, 20 + Math.floor(i / 5) * 25];
 function LoadGame({ round, onScore = null, demo = false }) {
     const steps = (0, react_1.useMemo)(() => loadRounds(round), [round]);
     const calm = prefersReducedMotion();
-    const g = useYoungSteps({ steps, askOf: (q) => loadSay('ask', q), end: loadSay('end'), onScore, demo });
+    const g = useYoungSteps({ steps, askOf: (q, at = {}) => loadSay(at.on === undefined || at.on === q.start ? 'ask' : 'need', q), end: loadSay('end'), onScore, demo });
     const { q } = g;
     const on = g.at.on === undefined ? q.start : g.at.on;
     const gone = g.holding;
@@ -209478,7 +209512,7 @@ function LoadGame({ round, onScore = null, demo = false }) {
         return; const [x, y] = drag; const tapped = onlyTapped(from.current[0], from.current[1], x, y); setDrag(null); if (tapped ? !g.twice(`put${on}`) : y < 46)
         move('put'); };
     return (react_1.default.createElement("div", { className: "edu-game-box", "data-load-want": g.done ? '' : q.want, "data-load-on": on, "data-load-truck": g.done ? 'done' : g.k, "data-right-hold": g.holding ? '' : undefined, style: { ...GAME_BOX, ...GB_BOX, padding: 10 } },
-        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: g.again }), lines: [...steps.map((s) => loadSay('ask', s)), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')] }),
+        react_1.default.createElement(YoungWords, { g: g, speaker: react_1.default.createElement(HearAgain, { "data-demo-replay": "", onClick: g.again }), lines: [...steps.flatMap((s) => [loadSay('ask', s), loadSay('need', s)]), ...['few', 'many'].map((w) => loadSay(w, { start: 0, want: 7 }, 8)), loadSay('right', { want: 7 }), loadSay('end')] }),
         react_1.default.createElement("svg", { ref: scene, viewBox: "0 0 200 168", role: "group", "aria-label": "A truck with ten places, and a crate of blocks", onPointerMove: carry, onPointerUp: letGo, onPointerCancel: () => setDrag(null), style: { display: 'block', width: 'min(100%, max(236px, calc((100vh - 250px) * 1.19)))', margin: '0 auto', touchAction: 'none' } },
             react_1.default.createElement("rect", { width: "200", height: "168", rx: "8", fill: "#DDEBF2" }),
             react_1.default.createElement("rect", { y: "88", width: "200", height: "80", fill: "#C7D9A8" }),
@@ -209613,7 +209647,7 @@ function TubGame({ round, onScore = null, demo = false }) {
                     return (react_1.default.createElement("g", { key: w, role: "button", tabIndex: 0, "aria-label": w === 'float' ? 'Top of the water' : 'Bottom of the tub', "data-tub-guess": w, "data-demo-tap": demo && !g.holding && !at.guess && w === tubDoes(q.thing) ? '' : undefined, onClick: () => guess(w), onKeyDown: pressKeys(() => guess(w)), style: { cursor: 'pointer' } },
                         react_1.default.createElement("rect", { x: "12", y: w === 'float' ? 43 : 69, width: "126", height: w === 'float' ? 26 : 30, fill: "transparent" }),
                         react_1.default.createElement("circle", { cx: x, cy: y, r: "10", fill: on ? '#FFFFFF' : 'rgba(255,255,255,0.6)', stroke: on ? '#2E2E2E' : '#1F4A6E', strokeWidth: on ? 1.4 : 1.2, strokeDasharray: on ? undefined : '3 2.2' }),
-                        on ? react_1.default.createElement("path", { className: calm ? undefined : 'edu-rise', d: `M${x} ${y - 7} l2 4.4 4.8 .5 -3.5 3.3 1 4.7 -4.3 -2.4 -4.3 2.4 1 -4.7 -3.5 -3.3 4.8 -.5 Z`, fill: "#F2B233", stroke: "#6B4E00", strokeWidth: "0.9", strokeLinejoin: "round" }) : react_1.default.createElement("path", { d: w === 'float' ? `M${x} ${y + 4} V${y - 4} M${x - 3.4} ${y - 1} L${x} ${y - 4.6} L${x + 3.4} ${y - 1}` : `M${x} ${y - 4} V${y + 4} M${x - 3.4} ${y + 1} L${x} ${y + 4.6} L${x + 3.4} ${y + 1}`, fill: "none", stroke: "#1F4A6E", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" })));
+                        on ? react_1.default.createElement("path", { className: calm ? undefined : 'edu-rise', d: `M${x} ${y - 7} l2 4.4 4.8 0.5 -3.5 3.3 1 4.7 -4.3 -2.4 -4.3 2.4 1 -4.7 -3.5 -3.3 4.8 -0.5 Z`, fill: "#F2B233", stroke: "#6B4E00", strokeWidth: "0.9", strokeLinejoin: "round" }) : react_1.default.createElement("path", { d: w === 'float' ? `M${x} ${y + 4} V${y - 4} M${x - 3.4} ${y - 1} L${x} ${y - 4.6} L${x + 3.4} ${y - 1}` : `M${x} ${y - 4} V${y + 4} M${x - 3.4} ${y + 1} L${x} ${y + 4.6} L${x + 3.4} ${y + 1}`, fill: "none", stroke: "#1F4A6E", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" })));
                 }),
                 !at.tried && react_1.default.createElement("g", { role: "button", tabIndex: 0, "aria-label": `The ${describeChoice(`tryit:${q.thing}.alone`)}`, "data-tub-drop": "", "data-demo-tap": demo && !g.holding && at.guess ? '' : undefined, onClick: drop, onKeyDown: pressKeys(drop), style: { cursor: 'pointer' } },
                     react_1.default.createElement("rect", { x: "40", y: "0", width: "70", height: "42", fill: "transparent" }),
@@ -209645,7 +209679,7 @@ function PlanPart({ part, size }) { return part === 'walls' || part === 'roof' ?
 function PlanGame({ round, onScore = null, demo = false }) {
     const steps = (0, react_1.useMemo)(() => planRounds(round), [round]);
     const calm = prefersReducedMotion();
-    const g = useYoungSteps({ steps, askOf: (q) => planSay('ask', q), end: planSay('end'), onScore, demo });
+    const g = useYoungSteps({ steps, askOf: (q, at = {}) => (at.phase === 'who' ? planSay('who', q, q.asks[Math.min((at.did || []).length, q.asks.length - 1)]) : planSay(at.phase === 'change' ? 'change' : 'ask', q)), end: planSay('end'), onScore, demo });
     const { q, at } = g;
     const phase = at.phase || 'plan';
     const did = at.did || [];
@@ -209715,7 +209749,7 @@ function HerdPlace({ land }) {
     return react_1.default.createElement("g", null,
         react_1.default.createElement("rect", { x: "-21.5", y: "-16.5", width: "43", height: "33", rx: "4", fill: HERD_LAND[land], stroke: "#2E2E2E", strokeWidth: "0.8" }),
         land === 'tall' ? [[-15, -3], [-5, -5], [5, -3], [15, -5], [-10, 7], [0, 6], [10, 7], [-16, 15], [-5, 15], [6, 15], [16, 15]].map(([x, y]) => tall(x, y))
-            : land === 'eaten' ? [[-15, -7], [-4, -9], [8, -6], [16, -9], [-10, 3], [2, 1], [13, 4], [-16, 12], [-3, 11], [8, 12]].map(([x, y]) => react_1.default.createElement("path", { key: x, d: `M${x - 1.6} ${y} v-1.8 M${x} ${y} v-2.4 M${x + 1.6} ${y} v-1.6`, stroke: "#8A6F33", strokeWidth: "0.9", strokeLinecap: "round" }))
+            : land === 'eaten' ? [[-15, -7], [-4, -9], [8, -6], [16, -9], [-10, 3], [2, 1], [13, 4], [-16, 12], [-3, 11], [8, 12]].map(([x, y]) => react_1.default.createElement("path", { key: `${x} ${y}`, d: `M${x - 1.6} ${y} v-1.8 M${x} ${y} v-2.4 M${x + 1.6} ${y} v-1.6`, stroke: "#8A6F33", strokeWidth: "0.9", strokeLinecap: "round" }))
                 : land === 'forest' ? [[-14, -2], [-1, -4], [12, -2], [-8, 10], [6, 11]].map(([x, y]) => react_1.default.createElement("g", { key: x },
                     react_1.default.createElement("rect", { x: x - 1, y: y - 1, width: "2", height: "5", fill: "#7A5328" }),
                     react_1.default.createElement("path", { d: `M${x - 6} ${y} L${x} ${y - 12} L${x + 6} ${y} Z`, fill: "#2F7A47", stroke: "#2E2E2E", strokeWidth: "0.6", strokeLinejoin: "round" })))
@@ -210428,6 +210462,11 @@ function makeDemoHands(stage, pointer, ring, keycap, alive, note, hush) {
         flash();
         el.dispatchEvent(pointerEvent('pointerdown', sx, sy, 1));
         el.classList.add('edu-demo-held');
+        await wait(40);
+        if (!alive()) {
+            el.classList.remove('edu-demo-held');
+            return false;
+        }
         for (let i = 0; i < points.length; i++) {
             let [px, py] = pathPts ? onScreen(pathPts[i]) : points[i];
             if (pathPts && !held) {
@@ -210976,7 +211015,7 @@ function GamePad({ game, name, secondsLeft, onClose, modules = [], onScore = nul
 }
 const BEST_SECONDS = new Set(['order', 'evidence', 'ptable', 'debug', 'mix', 'build', 'fix', 'path', 'buckets', 'jump', 'map', 'balance', 'walk', 'bits', 'pay', 'spot', 'pattern', 'shape', 'chord', 'valid', 'reason', 'because', 'share', 'stat', 'recall', 'face', 'sense', 'filler', 'room', 'ask', 'turn', 'jar', 'relation', 'sprout', 'grow', 'breakeven', 'deal', 'savejar', 'tool', 'ledger', 'label', 'greenred']);
 const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search: ['guess', 'guesses'], cite: ['miss', 'misses'], gdp: ['miss', 'misses'], cause: ['miss', 'misses'], mythfact: ['miss', 'misses'],
-    set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], hitch: ['train', 'trains'], drum: ['right', 'right'],
+    set: ['blanket', 'blankets'], steps: ['pair', 'pairs'], 'steps-wagon': ['load', 'loads'], 'steps-book': ['book', 'books'], hitch: ['train', 'trains'], drum: ['right', 'right'],
     swap: ['first try', 'first tries'], stall: ['first try', 'first tries'],
     ten: ['first try', 'first tries'],
     shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
@@ -210996,7 +211035,7 @@ function bestLine(game, kept) {
     if (BEST_SECONDS.has(game.kind))
         return `${kept.best}s`;
     if (BEST_WORDS[game.kind]) {
-        const [one, many] = BEST_WORDS[game.kind];
+        const [one, many] = BEST_WORDS[game.id] || BEST_WORDS[game.kind];
         return `${kept.best} ${kept.best === 1 ? one : many}`;
     }
     if (BEST_NONE.has(game.kind))
@@ -214370,12 +214409,13 @@ function EduSphereScreens() {
     (0, react_1.useEffect)(() => {
         if (!onEducatorScreen)
             return undefined;
+        const opened = Date.now();
         const tick = setInterval(() => {
             if (tourStep >= 0) {
                 setLastActive(Date.now());
                 return;
             }
-            const quiet = educatorQuietFor(lastActive, Date.now(), printTimes.current.openedAt, printTimes.current.closedAt);
+            const quiet = educatorQuietFor(Math.max(lastActive, opened), Date.now(), printTimes.current.openedAt, printTimes.current.closedAt);
             setNow(Date.now());
             if (quiet >= EDUCATOR_IDLE_MS) {
                 rememberHere();
@@ -218443,7 +218483,7 @@ function EduSphereScreens() {
                     react_1.default.createElement(ClearableInput, { value: courseQuery, onChange: (e) => setCourseQuery(e.target.value), onClear: () => setCourseQuery(''), placeholder: "Search courses, for example: grade 1 math, kinder, fractions", "aria-label": "Search courses", style: { fontFamily: FONT, fontSize: 15, padding: '10px 12px', width: '100%', boxSizing: 'border-box', border: `2px solid ${C.line}`, borderRadius: 10, marginBottom: 10, background: C.surface, color: C.ink, WebkitTextFillColor: C.ink, caretColor: C.ink, textAlign: 'center' } }),
                     !courseQuery.trim() && (react_1.default.createElement("p", { style: { margin: '0 0 10px', fontSize: 13, textAlign: 'center' } },
                         react_1.default.createElement("span", { style: { position: 'relative', display: 'inline-block' } },
-                            react_1.default.createElement("button", { type: "button", onClick: () => { const student = findStudent(roster, educatorRecord.name); const starter = recommendedCourseIds([makeCoursesEnabledEvent([], new Date().toISOString())], student ? student.level : null); const keep = COURSES.filter((c) => c.modules.some((m) => rep.modules.find((x) => x.id === m.id && x.attempts > 0))).map((c) => c.id); const unlocked = coursesToUnlock([...educatorRecord.events, makeCoursesEnabledEvent([...new Set([...starter, ...keep])], new Date().toISOString())]); const next = [...new Set([...starter, ...keep, ...unlocked])]; setEnabled(next); setRecommendedIds(next); setSavedCourseIds([]); setShowAllCourses(false); }, style: { ...linkBtn, fontSize: 13, padding: 0 } }, "Back to recommended courses"),
+                            react_1.default.createElement("button", { type: "button", onClick: () => { const student = findStudent(roster, educatorRecord.name); const begun = COURSES.filter((c) => c.modules.some((m) => rep.modules.find((x) => x.id === m.id && x.attempts > 0))).map((c) => c.id); const next = backToRecommended(educatorRecord.events, student ? student.level : null, begun, enabled); setEnabled(next); setRecommendedIds(next); setSavedCourseIds([]); setShowAllCourses(false); }, style: { ...linkBtn, fontSize: 13, padding: 0 } }, "Back to recommended courses"),
                             react_1.default.createElement("span", { style: { position: 'absolute', left: '100%', top: '50%', transform: 'translateY(-50%)', lineHeight: 0 } },
                                 react_1.default.createElement(InfoButton, { onClick: () => setShowRecommendTip(!showRecommendTip), label: "About recommended courses", open: showRecommendTip }))))),
                     !courseQuery.trim() && showRecommendTip && (react_1.default.createElement(TipText, null, "Sets this student back to the courses we recommend for their level. Any course they have already started stays assigned, so no progress is hidden; an assigned course not yet started, including an elective, is removed.")),

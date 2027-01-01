@@ -22116,7 +22116,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
       && /if \(game\.young && !it\.yes && [^\n]*s\.run = 0; s\.tipUntil[^\n]*continue; \}/.test(board) && !/if \(game\.young && !it\.yes[^\n]*s\.score/.test(board) && /onScore\(s\.score, 'high', game\.young \? \{ run: s\.bestRun \} : null\);/.test(board));
     // The run is kept under a name of its own and shown on the tile only once there is one: a best from before pass QZ was points, and would have
     // read 10 in a row (the code read). And the round waits for a basket that is still tipping, so a wrong one caught last is seen going out.
-    const line = (src) => { const at = src.indexOf('function bestLine(game, kept)'); return new Function('BEST_SECONDS', 'BEST_WORDS', 'BEST_NONE', `${src.slice(at, src.indexOf('\n}\n', at) + 2)}; return bestLine;`)(new Set(), {}, new Set()); }; const kid = { kind: 'catch', young: true };
+    const line = (src) => { const at = src.indexOf('function bestLine(game, kept)'); return new Function('BEST_SECONDS', 'BEST_WORDS', 'BEST_NONE', 'GA_BOARDS', `${src.slice(at, src.indexOf('\n}\n', at) + 2)}; return bestLine;`)(new Set(), {}, new Set(), {}); }; const kid = { kind: 'catch', young: true };
     const reads = (src) => { const f = line(src); return f(kid, { best: 10 }) === null && f(kid, { best: 10, run: 6 }) === '6 in a row' && f({ kind: 'catch' }, { best: 10 }) === 'best 10'; };
     const keeps = (src) => /for \(const key of \['right', 'streak', 'run'\]\)/.test(src) && /next\.run !== cur\.run\)/.test(src);
     ok('a young Catch game shows its longest run and never an older best that was points, and its last tip is seen (the old lines planted, caught)', reads(ui) && !reads(ui.replace("kept.run > 0 ? `${kept.run} in a row` : null", '`${kept.best} in a row`')) && keeps(ui) && !keeps(ui.replace("'streak', 'run'", "'streak'"))
@@ -24312,14 +24312,14 @@ const moreRightProblems = (L) => { const r = {};
     // held as raw. The middle initial's guard takes the no-break space the hold puts before an initial ("Stephen F." held); with the
     // guard back to a plain space alone, planted, the six paragraphs that name Stephen F. Austin are cut after "F." on the page, caught
     // (since pass QW a seventh, stephen-f-austin 8, whose moral names him; four lesson stories' before it: people-who-shaped-us 4, spanish-and-mexican-texas 4, spain-and-mexico-in-texas 5 and revolution-and-republic 5;
-    // and history-4's and history-7's long stories, paragraph 3 of each).
+    // and history-4's and history-7's long stories, paragraph 3 of each; since pass RC an eighth, paragraph 7 of Stories of Texas's long story).
     { const ST = await import('../src/stories.mjs');
       const paras = [ST.STORIES, ST.COURSE_STORIES, ST.MASTERY_STORIES].flatMap((set) => Object.entries(set || {}).flatMap(([id, st]) => [].concat((st && st.words) || []).map((p, i) => [id + ' ' + (i + 1), String(p)])));
       const cuts = (re, t) => t.split(re).filter(Boolean).length;
       const OLD_BREAK = new RegExp(L.SENTENCE_BREAK.source.replace('[A-Z][a-z]+[ \\u00A0][A-Z]', '[A-Z][a-z]+ [A-Z]'));
       const apart = (re) => (keepReal ? paras.filter(([, p]) => cuts(re, keepReal(p)) !== cuts(re, p)).map(([k]) => k) : ['no keepLoneLetters']);
       const now = apart(L.SENTENCE_BREAK); const old = OLD_BREAK.source !== L.SENTENCE_BREAK.source ? apart(OLD_BREAK) : [];
-      ok(`every story paragraph is cut into as many sentences on the page, its lone letters held, as the voice cuts it as written (pass NI's third read; ${paras.length} paragraphs read; the middle initial's guard with a plain space alone, planted, cuts ${old.length} apart)`, paras.length >= 5000 && now.length === 0 && old.length === 7, JSON.stringify({ now: now.slice(0, 4), old })); }
+      ok(`every story paragraph is cut into as many sentences on the page, its lone letters held, as the voice cuts it as written (pass NI's third read; ${paras.length} paragraphs read; the middle initial's guard with a plain space alone, planted, cuts ${old.length} apart)`, paras.length >= 5000 && now.length === 0 && old.length === 8, JSON.stringify({ now: now.slice(0, 4), old })); }
   }
   ok('the duck\'s and the bee\'s outline reads 3 to 1 or better on white, every name picture\'s tint and the dark theme\'s paper and tiles, on the duck\'s body and head and the bee\'s body and wings, and Q56\'s yellow edge or no outline would not pass (pass MQ, Q62)', grounds.length === 9 && lowFor(gild).length === 0 && worn.duckBodyHead === 2 && worn.beeBody === 1 && worn.beeWings === 2 && nearMisses.every(Boolean), JSON.stringify({ gild, low: lowFor(gild), worn, nearMisses }));
 })(); }
@@ -47872,7 +47872,7 @@ for (const cfg of [
   // The two drum games' welcomes play their beats aloud (Mikey, pass RB: "it should also play the sound during the tutorial which is now silent").
   const heard = (src, lines) => lines.every((g) => { const l = g.filter((x) => x.heard); return l.length === 2 && l[0].act === 'beat' && l[1].act === 'taps'; }) && (src.match(/useDemoBeat\(boxRef, demo, \(\) =>/g) || []).length === 2
     && /function playBeats\(list, own = false\) \{\s*if \(demoMute !== 0 && !own\) return;/.test(src) && /playBeats\(\[\{ s, at: 0 \}\], demo\)/.test(src) && /playBeats\(\[\{ s: 'd', at: 0 \}\], demo\)/.test(src) && /if \(line\.heard\) \{ await said;/.test(src);
-  const drums = L.GAMES.filter((g) => g.kind === 'drum').map((g) => L.gameIntro(g));
+  const drums = L.GAMES.filter((g) => g.kind === 'drum' && g.drum !== 'moves').map((g) => L.gameIntro(g));
   ok('both drum games play their beat aloud in their welcome, a beat and then the pads, each after the voice has ended (the silent welcome of pass QZ, and a beat under the voice, planted)', drums.length === 2 && heard(ui, drums) && !heard(ui.replace('if (demoMute !== 0 && !own) return;', 'if (demoMute !== 0) return;'), drums) && !heard(ui, drums.map((g) => g.map((l) => ({ ...l, heard: false })))));
 })(); }
 
@@ -50315,7 +50315,7 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
   const byNumber = (id) => ({ place: L.getModule(id).order, of: L.getCourse(L.getModule(id).courseId).modules.length }); const off = L.modulePlace ? miscounted(L.modulePlace) : ['no place is worked out'];
   ok('the line over a lesson says its place in its course, never its number ("Module 45 of 14"), for every lesson there is (the old line, and the number, planted)', off.length === 0 && !prints(ui) && prints('Module {mod.order} of {course.modules.length}') && miscounted(byNumber).length > 100, off.slice(0, 6).join());
 })(); }
-// Pass RC, GB: Then What?, pre-K 3's book of guesses. Its rule is the lesson's (a good guess fits the clue), so a player who looks at the clue
+// Pass RC, GB: Turn the Page, pre-K 3's book of guesses. Its rule is the lesson's (a good guess fits the clue), so a player who looks at the clue
 // is right on every page, and one who taps anything, or always the same picture, never comes near a whole book; the surprise page is scored for nobody.
 { await (async () => {
   const game = L.GAMES.find((g) => g.id === 'book-then-what'); const heard = JSON.stringify(L.getModule('what-happens-next').lesson.script);
@@ -50326,13 +50326,13 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
   const known = score((q) => knows[q.clue]); const guessed = score((q) => q.choices[Math.floor(rnd() * q.choices.length)]); const firstCard = score((q) => q.choices[0]);
   const habit = { rain: 1, coat: 1, bed: 1, sad: 1 }; const oneFace = score((q) => q.choices.find((c) => habit[c]));   // the same picture of each pair, clue or no clue
   const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length;
-  ok(`Then What?: who looks at the clue is right on all eight pages, and a guesser on ${mean(guessed).toFixed(1)} of eight (2,000 books)`, known.every((n) => n === 8) && mean(guessed) < 4 && mean(firstCard) < 4 && oneFace.every((n) => n <= 4) && guessed.filter((n) => n === 8).length < 20, { guessed: mean(guessed), firstCard: mean(firstCard) });
+  ok(`Turn the Page: who looks at the clue is right on all eight pages, and a guesser on ${mean(guessed).toFixed(1)} of eight (2,000 books)`, known.every((n) => n === 8) && mean(guessed) < 4 && mean(firstCard) < 4 && oneFace.every((n) => n <= 4) && guessed.filter((n) => n === 8).length < 20, { guessed: mean(guessed), firstCard: mean(firstCard) });
   const shape = games.every((g) => g.length === 9 && g[8].surprise && g.slice(0, 8).every((q, i) => q.choices.length === (i < 4 ? 2 : 3) && new Set(q.choices).size === q.choices.length && q.choices.includes(q.next) && q.choices.includes(q.not)) && new Set(g.map((q) => q.clue)).size === 9 && g.findIndex((q) => q.clue === 'clouds') < g.findIndex((q) => q.clue === 'clear') && g.findIndex((q) => q.clue === 'dropped') < g.findIndex((q) => q.clue === 'newcone'));
   const jumps = games.filter((g) => g[8].next === 'jump').length; const any = games.every((g) => g[8].choices.every((c) => ['match', 'surprise'].includes(L.thenTry(g[8], c))));
-  ok('Then What?: eight pages and a surprise, two pictures and then three, the weather and the ice cream in the story\'s order, and the dog jumps about half the time, with no guess called wrong', shape && any && jumps > 800 && jumps < 1200, jumps);
+  ok('Turn the Page: eight pages and a surprise, two pictures and then three, the weather and the ice cream in the story\'s order, and the dog jumps about half the time, with no guess called wrong', shape && any && jumps > 800 && jumps < 1200, jumps);
   // Every clue and every next page is one its lesson says, and no wrong picture is ever one the clue could bring.
   const said = [['big gray clouds', 'rain'], ['clouds went away', 'sun'], ['snow was falling', 'coat'], ['hot, hot day', 'fan'], ['It was night', 'bed'], ['wide awake', 'ball'], ['dropped her ice cream', 'Sad'], ['a new ice cream', 'happy']];
-  ok('Then What? asks only what What happens next? says', game.after === 'what-happens-next' && said.every(([a, b]) => heard.includes(a) && heard.includes(b)) && flat.every((q) => !L.thenSay('wrong', q).includes('Yes')) && L.COURSE_GAMES['stories-pk3'].includes(game.id));
+  ok('Turn the Page asks only what What happens next? says', game.after === 'what-happens-next' && said.every(([a, b]) => heard.includes(a) && heard.includes(b)) && flat.every((q) => !L.thenSay('wrong', q).includes('Yes')) && L.COURSE_GAMES['stories-pk3'].includes(game.id));
 })(); }
 // Pass RC, GB: Load the Truck, pre-K 4's count to ten. A player who counts and stops loads all six; one who fills every truck, or taps the driver
 // whenever the fancy takes her, loads only what chance gives; and no truck can be finished at a wrong number.

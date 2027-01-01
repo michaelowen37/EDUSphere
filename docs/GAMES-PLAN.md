@@ -28,7 +28,7 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 | PK3 | Paint, sing and move | Copy the Moves (drum) |
 | PK3 | Listen and point | Step on the Circles (path), First This, Then That (steps) |
 | PK3 | Rhymes, sounds and first letters | Hide and Seek (spot) |
-| PK3 | Story time and first writing | Then What? (book) |
+| PK3 | Story time and first writing | Turn the Page (book) |
 | PK4 | Shapes, patterns and matching | Look Closely (pairs), Fish (dots) |
 | PK4 | Numbers, sizes and time | Load the Truck (load) |
 | PK4 | Good friends and good health | Build It Together (plan) |

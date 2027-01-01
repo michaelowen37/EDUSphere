@@ -47,7 +47,7 @@ async function dragFirst(page) {
   return { before, mid };
 }
 let page = await setup(false);
-await openGame(page, 'Play Big and Small');
+await openGame(page, 'Play Red and Blue');
 let r = await dragFirst(page);
 ok('a desktop mouse drags a piece across the board', r.mid !== r.before && r.mid.startsWith('25%'));
 ok('the board turns off selection for every browser, Safari included', await page.locator('.edu-game-box').first().evaluate((el) => el.style.userSelect === 'none' && el.style.webkitUserSelect === 'none'));
@@ -170,6 +170,20 @@ ok('a drag still works when the browser refuses pointer capture, as Safari can',
   const both = (await on(words[0])) && (await on(words[1])); const first = await which(); const t0 = Date.now(); let taps = 0;
   while (Date.now() - t0 < 14000 && (await which()) === first) { await train.click({ force: true }); taps += 1; await page.waitForTimeout(100); }
   ok('in All Aboard a full train leaves and the next one comes, though the train is tapped every 100 ms through the praise', both && taps > 8 && first === 'Train 1 of 3' && (await which()) === 'Train 2 of 3');
+  await page.close();
+}
+// Fill the Ten (pass RA): a group let go low on the pavement stays at the stop, one carried up to the bus gets on, and a finger that
+// goes on tapping the stop and the bell never keeps a full bus from driving off.
+{
+  const page = await setup(false);
+  await page.evaluate(() => window.__eduTest.openColoring('play:ten-counting-k')); await page.waitForTimeout(700);
+  const begin = page.getByRole('button', { name: 'Begin', exact: true }); if (await begin.count()) { await begin.first().click({ force: true }); await page.waitForTimeout(500); }
+  const bus = () => page.evaluate(() => { const b = document.querySelector('[data-ten-on]'); return { on: Number(b.getAttribute('data-ten-on')), sign: b.getAttribute('data-ten-sign'), at: document.querySelector('.edu-game-box [role=img][aria-label^="Bus "]').getAttribute('aria-label') }; });
+  const start = await bus(); const group = page.locator(`[data-ten-group][aria-label="${10 - start.on} friends"]`); const from = await group.boundingBox(); const scene = await page.locator('.edu-game-box svg[role=group]').boundingBox();
+  const carry = async (y) => { await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2); await page.mouse.down(); await page.mouse.move(from.x + 40, from.y + from.height / 2 - 12, { steps: 3 }); await page.mouse.move(scene.x + scene.width / 2, y, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(200); };
+  await carry(from.y + from.height * 0.7); const low = await bus(); await carry(scene.y + scene.height * 0.2); const up = await bus();
+  const t0 = Date.now(); while (Date.now() - t0 < 14000 && (await bus()).at === start.at) { await page.locator('[data-ten-bell]').click({ force: true }); await page.locator('[data-ten-group="0"]').click({ force: true }); await page.waitForTimeout(100); }
+  ok('in Fill the Ten a group let go below the bus stays at the stop, one carried up gets on, and the full bus drives off through a storm of taps', low.sign === null && up.sign === 'right' && start.at === 'Bus 1 of 6' && (await bus()).at === 'Bus 2 of 6');
   await page.close();
 }
 await browser.close();

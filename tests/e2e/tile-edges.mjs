@@ -37,7 +37,8 @@ let passed = 0, failed = 0; const ok = (name, cond, info) => { if (cond) { passe
 // Every kind of answer a tile draws as a drawing (choiceFace in ui.jsx): until round one's code check the counted groups, the clocks, the
 // writing and the looks of dots were left out as "read by their own checks", and none was; with them read, dots on a dark tile, bars on a
 // light one and digital clocks on a dark one fell short.
-const KINDS = ['lined', 'jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
+const KINDS = ['few', 'sized',   // since pass RA: a group of one to five real things, and a thing at one of three sizes, in pre-K's grown banks
+  'lined', 'jot',   // since pass QU (engineer C): kindergarten's first writing lessons, an animal doing something or somewhere, a child, or a thing two words tell about
   'coder',   // since pass QS (engineer T1): Tell and show's, First, next, then, last's and Do it again's parts, steps, patterns, loops and paths
   'icon', 'pic', 'face', 'item', 'swatch', 'art', 'shape', 'solid', 'dice', 'shares', 'dots', 'look', 'bar', 'tower', 'tens', 'array', 'clock', 'digital', 'print',
   'parts', 'fingers', 'things',   // since pass OE: the two parts, the hands and the blocks on an answer tile
@@ -130,11 +131,12 @@ const ONLY = (process.env.EDGES_COURSES || '').split(',').map((x) => x.trim()).f
 const FLOORS = { drawings: 3000 };   // 1450 through pass QT; the whole run read 6,786 drawings in pass QU (reader TB), and the floor counts one theme; 978 since pass OI (engineer E1), read alone on its copy (December 14, 2026: 978 drawings in each theme, Copy the pattern's and Copy it again's rows of pieces and their colored circles, green shapes and farm animals on answer tiles); 906 since pass OH (engineer E1), read alone on its copy (December 14, 2026, 395 seconds: 906 drawings in each theme, In, on and under's, Above, below, next to and between's and First, last, in front and behind's pictures with the rest); 819 since pass OF's fix round, read alone by its fix engineer on the fixed tree (17:24 to 17:32, December 8, 2026: 819 drawings in each theme, Make a shape's and Build a shape's sticks with the rest), where the floor had stood at 701 though engineer E1 read 819; 701 since round three's fixes of pass NR, the sitting dog (dog~sit) on Words all around us's tiles, read alone by the fix engineer after its fixes; 700 since pass NR, its two print lessons putting six more drawings on tiles (the milk carton, the cubby's name, the open door, the teacher's empty hands, the love note and the closed box of crayons; read alone after round three's fixes, the ripple read having found the floor still pass NP's); 694 since pass NP, its six lessons putting 31 more drawings on tiles (read alone after round three's fixes); 663 since pass NM, its three lessons putting six more drawings on tiles (read alone after round three's fixes); 262 when the check was written, 416 since round one's code check read every kind, 424 since pass NE, 432 since pass NF's new tile drawings (Hear it in a word's and A104's pictures, and Look and write's marks), 468 since pass NI's (Q, V and Y's six pictures, and Write your name's names in print, each order a try can take); 657 since pass NK, whose lessons put 189 more on tiles, the apple among them for the first time (it read 19.4 percent of its edge at 3 to 1 on the dark tiles until it took a light outline there), and round three's whole read of RULES-AUDIT found the floor still pass NI's
 const LEAST = ONLY.length ? 0 : FLOORS.drawings;   // the floor a run holds: none for a focused look
 // Where each drawing first shows on a tile: a bank, a seed and its module, and the questions that show them all.
-const where = new Map();
+// A kind of drawing no list above names is not skipped in silence: it is kept here and fails below (pass RA, whose few and sized went unread).
+const where = new Map(); const unplacedKinds = new Map();
 for (const c of COURSES_READ) for (const m of c.modules) for (const g of [...new Set(m.generators || [])]) for (let s = 1; s <= 80; s++) {
   let q; try { q = L.generateQuestion(g, s); } catch (e) { continue; }
   if (!q || q.type !== 'choice' || !Array.isArray(q.choices)) continue;
-  for (const ch of q.choices) { const t = String(ch); const k = /^([a-z]+):/.exec(t); if (!k || !KINDS.includes(k[1])) continue; const key = t.split('#')[0]; if (!where.has(key)) where.set(key, { gen: g, seed: s, mid: m.id, token: t }); }
+  for (const ch of q.choices) { const t = String(ch); const k = /^([a-z]+):/.exec(t); if (!k) continue; if (!KINDS.includes(k[1])) { if (/^[a-z]+:\S/.test(t)) unplacedKinds.set(k[1], g); continue; } const key = t.split('#')[0]; if (!where.has(key)) where.set(key, { gen: g, seed: s, mid: m.id, token: t }); }
 }
 const byQ = new Map(); for (const [key, w] of where) { const qk = w.gen + '|' + w.seed + '|' + w.mid; if (!byQ.has(qk)) byQ.set(qk, []); byQ.get(qk).push({ key, token: w.token }); }
 // The painted ink of a print question's drawings (pass NR, round three's screen read, its MUST FIX 2). In plain terms: every tile of a
@@ -383,6 +385,7 @@ ok(`no answer of a print question stands out by its width either (pass NX, EARMA
 const sumScreens = perPart(sumRead.length); const sumPlants = perPart(sumPlant.length); const sumLow = sumRead.length ? Math.min(...sumRead.map((x) => x[1])) : 0;
 ok(`Adding to's and Taking away's four make tiles each draw their story picture at least ${Math.round(SUM_FILL * 100)} percent of the tile's inside wide, at 375 by 667 and 320 by 568 in ${themeWords} (round one's OPA-SS1, pass OM: ${sumRead.length} screens, the lowest ${sumLow.toFixed(3)}; the tile's old ten pixels a side put back, ${sumPlant.map((x) => `${x[0]} ${x[1] === null ? 'unread' : x[1].toFixed(3)}`).join(', ')}, caught)`,
   sumScreens >= 40 && sumLow >= SUM_FILL && ['bird', 'duck'].every((t) => perPart(sumRead.filter((x) => x[0].endsWith(` ${t}`)).length) >= 20) && sumPlants >= 16 && sumPlant.every((x) => x[1] !== null && x[1] < SUM_FILL), { low: sumRead.filter((x) => x[1] < SUM_FILL).slice(0, 6), plant: sumPlant });
+ok('every kind of drawing a bank puts on an answer tile is on the list this test reads (pass RA)', unplacedKinds.size === 0, [...unplacedKinds]);
 ok('no page errors along the way', errors.length === 0, errors);
 console.log(clock.line('the tile edges'));
 console.log(`\n${passed} passed, ${failed} failed`);

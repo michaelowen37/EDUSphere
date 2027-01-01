@@ -29,7 +29,7 @@ const byGrade = (list) => Object.fromEntries(['K', '1', '2', '3', '4', '5', '6',
 const ELAR = { ...byGrade(['110.2', '110.3', '110.4', '110.5', '110.6', '110.7', '110.22', '110.23', '110.24']), E1: '110.36', E2: '110.37', E3: '110.38', E4: '110.39' };
 const SCIENCE = { ...byGrade(['112.2', '112.3', '112.4', '112.5', '112.6', '112.7', '112.26', '112.27', '112.28']), Bio: '112.42', Chem: '112.43', Phys: '112.45', ESS: '112.49' };
 const MATH = { ...byGrade(['111.2', '111.3', '111.4', '111.5', '111.6', '111.7', '111.26', '111.27', '111.28']), A: '111.39', '2A': '111.40', G: '111.41', P: '111.42' };
-const SHORT = { Reading: ELAR, Writing: ELAR, Science: SCIENCE, Math: MATH, Health: { K: '115.12', 1: '115.13', 4: '115.16' } };
+const SHORT = { Reading: ELAR, Writing: ELAR, Science: SCIENCE, Math: MATH, Health: { K: '115.12', 1: '115.13', 2: '115.14', 4: '115.16' } };
 // Social studies' own sections are saved too, but the coverage test's social studies check holds them, so this tool leaves them out.
 export const NOT_HERE = /^113\./;
 

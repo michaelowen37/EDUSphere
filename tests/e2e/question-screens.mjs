@@ -89,7 +89,10 @@ const walk = async (label) => {
   await page.evaluate(() => window.__eduTest.goTo('educator-pick')); await page.waitForTimeout(300); for (const n of ['Skip tour', 'Later', 'Got it']) await tapIf(n);
   await settle(); await page.getByLabel(label).first().click({ force: true }); await screenIs('overview'); await page.waitForTimeout(300); };
 // A question shown as its module asks it (pass MN: a trace from kindergarten up carries the direction rule, so the module is named).
-const show = async (gen, seed, mod = null) => { await page.evaluate(([g, s, m]) => window.__eduTest.showQuestion(g, s, m), [gen, seed, mod]); await screenIs('practice'); await page.waitForTimeout(600); return page.evaluate(() => window.__eduTest.question); };
+// A bank no lesson deals opens nothing, and the page keeps the question before it: until pass RA nothing said so, and two banks the
+// matching lessons had stopped dealing were read as the question left on the screen. So a bank that does not open stops the test by name.
+const opens = (gen, opened) => { if (!opened) throw new Error(`no lesson asks ${gen}, so its question never opened: name a bank a lesson deals`); };
+const show = async (gen, seed, mod = null) => { opens(gen, await page.evaluate(([g, s, m]) => window.__eduTest.showQuestion(g, s, m), [gen, seed, mod])); await screenIs('practice'); await page.waitForTimeout(600); return page.evaluate(() => window.__eduTest.question); };
 await walk('Walk through early years');
 
 
@@ -357,7 +360,7 @@ if (inPart('page')) { const sizesIn = (sel) => page.evaluate((s) => [...document
     rowReads.length === 8 && rowReads.every((r) => r.tiles >= 5 && r.info >= 5 && r.tileLeast >= 1.49 && r.infoLeast >= 1.49) && rowPlants.tileUnits < 1.49 && rowPlants.tileBefore < 1.49 && rowPlants.infoBefore < 1.49, { rowReads, rowPlants });
   const cueSeen = [];
   await page.setViewportSize({ width: 375, height: 667 }); await page.waitForTimeout(300);
-  for (const [gen, seed] of [['pm-same-things', 1], ['ps-find-match', 1], ['pm-different-vehicles', 2]]) {
+  for (const [gen, seed] of [['p4-mt-same', 1], ['ps-find-match', 1], ['p4-mv-odd', 2]]) {
     const q = await show(gen, seed); await page.evaluate(() => (document.scrollingElement || document.documentElement).scrollTo(0, 0)); await page.waitForTimeout(200);
     await settle(); await page.locator(`button[data-choice="${q.choices[0]}"]`).click(); await page.waitForTimeout(700);
     const at = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-practice-next] button')].find((x) => /Check answer/.test(x.textContent)); if (!b) return null; const r = b.getBoundingClientRect(); return { bottom: Math.round(r.bottom), H: window.innerHeight, cue: !!document.querySelector('[data-scroll-cue]') }; });
@@ -1590,8 +1593,8 @@ if (inPart('page')) { const { checkMoreInfoLines } = await import('./more-info-l
 //    ND's round one (the screen read: a 69-pixel sun in a 737-pixel tile) a column of writing as print stands in it too.
 if (inPart('page')) { const column = () => page.evaluate(() => { const b = document.querySelector('button[data-choice]'); if (!b) return null; const grid = b.parentElement; const r = grid.getBoundingClientRect(); const card = grid.parentElement.getBoundingClientRect(); const wrap = document.querySelector('.edu-wrap'); const zoom = (wrap && parseFloat(getComputedStyle(wrap).zoom)) || 1; return { zoom, width: Math.round(r.width), centred: Math.abs((r.left + r.right) / 2 - (card.left + card.right) / 2) <= 1.5, tile: Math.round(b.getBoundingClientRect().width) }; });
   const read = [];
-  for (const [g, w, h] of [['p3-snd-pic', 1280, 900], ['pm-same-things', 1280, 900], ['p4-vfs-pic', 1024, 768], ['p3-snd-pic', 820, 1180], ['p4-sbs-count', 1280, 900], ['p4-space-kind', 1280, 900], ['p4-space-which', 1280, 900]]) {
-    await page.setViewportSize({ width: w, height: h }); await page.evaluate((gen) => window.__eduTest.showQuestion(gen, 1), g); await page.waitForFunction(() => window.__eduTest.screen === 'practice'); await page.waitForTimeout(300);
+  for (const [g, w, h] of [['p3-snd-pic', 1280, 900], ['p4-mt-same', 1280, 900], ['p4-vfs-pic', 1024, 768], ['p3-snd-pic', 820, 1180], ['p4-sbs-count', 1280, 900], ['p4-space-kind', 1280, 900], ['p4-space-which', 1280, 900]]) {
+    await page.setViewportSize({ width: w, height: h }); opens(g, await page.evaluate((gen) => window.__eduTest.showQuestion(gen, 1), g)); await page.waitForFunction(() => window.__eduTest.screen === 'practice'); await page.waitForTimeout(300);
     read.push({ g, w, ...(await column()) }); }
   const plant = await page.evaluate(() => { const b = document.querySelector('button[data-choice]'); const grid = b.parentElement; window.__was = grid.style.maxWidth; grid.style.maxWidth = 'none'; return Math.round(grid.getBoundingClientRect().width); });
   await page.evaluate(() => { const grid = document.querySelector('button[data-choice]').parentElement; grid.style.maxWidth = window.__was; delete window.__was; });
@@ -2010,7 +2013,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   // scale and transform above it reaches, read with the font size the code set. A plant is set, read and put back in one call, so a fitted
   // text never refits between them.
   // Since pass NF (EARMARKS A101) five lines more, by kinds of their own (pair2, stackrun, stackdraw, mixed and printstack, the print read as print).
-  const A93_LINES = [['start-or-end', 1, 'letter'], ['start-or-end', 14, 'run'], ['a-and-b', 2, 'lit'], ['spaces-between-words', 1, 'print'], ['start-or-end', 11, 'pair2'], ['start-or-end', 13, 'stackrun'], ['write-by-sounds', 6, 'stackdraw'], ['look-and-write', 9, 'mixed'], ['look-and-write', 8, 'printstack']];
+  const A93_LINES = [['start-or-end', 1, 'letter'], ['start-or-end', 14, 'run'], ['a-and-b', 2, 'lit'], ['spaces-between-words', 1, 'print'], ['start-or-end', 11, 'pair2'], ['start-or-end', 13, 'stackrun'], ['write-by-sounds', 6, 'stackdraw'], ['ck-ng-wh', 11, 'mixed'], ['look-and-write', 8, 'printstack']];
   const PRINTISH = ['print', 'printstack']; const A101_KINDS = ['pair2', 'stackrun', 'stackdraw', 'mixed', 'printstack'];
   const a93Read = (pg, kind, how = null) => pg.evaluate(([kd, hw]) => { const card = document.querySelector('.edu-wrap .edu-rise'); if (!card) return null;
     const host = kd === 'print' || kd === 'printstack' ? card.querySelector('[data-print] [data-fit-text]') : [...card.querySelectorAll('p')].find((p) => p.style.letterSpacing === '6px'); if (!host) return null;
@@ -2063,7 +2066,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   ok('a walk to a lesson line stands on the line it was sent to though a tap is lost, and says it tapped again (pass QW; a tap swallowed, planted: the walk that only counts its taps stands on line 3 of 4, caught)', goodWalk === 4 && lostSaid.length === 1 && shortWalk === 3, { goodWalk, lostSaid, shortWalk });
   const groupOff = groups.filter((g) => g.r.length < 2 || new Set(g.r.map((x) => x.size)).size !== 1 || g.r.some((x) => x.lines !== 1 || !x.inside));
   ok(`writings a lesson line shows together are drawn at one size, the size the longest needs, each on one line inside its box, at 320 by 568, 375 by 667 and 390 by 844 in both themes (EARMARKS A102, pass NF; ${PRINT_PAIRS.length} lines, ${groups.length} reads; Spaces between words' shorter prints set back to 28 pixels at 320, planted, caught)`,
-    PRINT_PAIRS.length === 104 && groups.length === 624   // 38 lines until pass QV, grade 1's sixty-six added (103 until pass QW counted them again)
+    PRINT_PAIRS.length === 110 && groups.length === 660   // 104 until pass RA, whose grown pre-K lessons added six; 38 lines until pass QV, grade 1's sixty-six added (103 until pass QW counted them again)
       && groupOff.length === 0 && rewalked.length <= 6 && plantGroup === true, { rewalked, groupOff: groupOff.slice(0, 6).map((g) => [g.theme, g.w, g.mod, g.line, g.r]), plantGroup });
   // Section 16c (pass NF, round one's lesson read): the lone letter among pictures read in the page, each plant put back after it is read.
   const tileLetterRead = (pg, plant = '') => pg.evaluate((pl) => { const s = document.querySelector('[data-tile-letter]'); const svg = [...document.querySelectorAll('button[data-choice^="icon:"] svg')][0]; const grid = s && s.closest('button') && s.closest('button').parentElement;
@@ -2104,7 +2107,7 @@ if (inPart('own')) { const openAs = async (theme, w, h) => {
   // from 1. Since pass NY Helping a friend's two lines are its fifth and sixth (Grown-ups have feelings too, and get a grown-up): engineer
   // content-a's fix put a line on the three faces second, and check.sh's first run of the pass found the fourth line, now You can sit
   // beside your friend, with no hyphenated word to read.
-  const HYPHEN_LINES = [['write-by-sounds', 3], ['write-by-sounds', 13], ['say-what-you-need', 1], ['spaces-between-words', 13], ['space-between-words', 13], ['write-to-tell', 12], ['help-a-friend', 5], ['help-a-friend', 6], ['good-friend', 12], ['feelings-show', 11], ['big-bigger-biggest', 2], ['bigger-and-smaller', 11]];
+  const HYPHEN_LINES = [['write-by-sounds', 3], ['write-by-sounds', 13], ['say-what-you-need', 1], ['spaces-between-words', 13], ['space-between-words', 13], ['write-to-tell', L.getModule('write-to-tell').lesson.script.findIndex((l) => /[a-z]-[a-z]/.test(l.say)) + 1], ['help-a-friend', 5], ['help-a-friend', 6], ['good-friend', 12], ['feelings-show', 11], ['big-bigger-biggest', 2], ['bigger-and-smaller', 11]];
   const lineSplits = (pg) => pg.evaluate(() => { const out = []; const host = document.querySelector('.edu-wrap .edu-rise'); if (!host) return ['no line']; let read = 0;
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT); let n; while ((n = walker.nextNode())) { if (n.parentElement && n.parentElement.closest('svg, button, [data-print]')) continue;
       for (const m of n.textContent.matchAll(/[A-Za-z]+-[A-Za-z]+/g)) { read += 1; const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length); const tops = [...new Set([...rg.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)))]; if (tops.length > 1) out.push(m[0] + ' split across lines'); } }

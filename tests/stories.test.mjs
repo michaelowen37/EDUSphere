@@ -541,6 +541,12 @@ for (const [, cs, id] of LONG_ENTRIES) {
     // apples eaten are a story's fox's and a story's frog's, and a pretend one. A pre-K 4 scene is one for children of four and five, the
     // AAP's own line being 4 years of age or older, depending on the child; each pre-K 3 scene keeps every listed food out of a child's mouth.
     'a-and-b apple': 'a whole apple from the fruit bowl, held up high by a three-year-old to say its name, never bitten, Grandma with him (the story, S1405) and drawn whole on the grass beside a ball and a teddy bear (D41); the AAP lists raw fruit chunks, such as apple pieces (pass OD)',
+    // Pass RA's grown pre-K lessons: each food or small thing is named for its shape, its manners or its count.
+    'lesson:please-and-thank-you apple': 'a whole apple asked for and given, for the words please and thank you; nobody eats it on the line',
+    'lesson:match-the-things button': 'a button drawn beside a ball and a plate for its round shape, never handled',
+    'lesson:match-the-shapes coin': 'a coin drawn beside a plate for its round shape, never handled',
+    'lesson:match-the-shapes button': 'a button drawn beside a plate and a coin for its round shape, never handled',
+    'lesson:more-and-fewer-5 apple': 'whole apples on plates, drawn to be counted; nobody eats one',
     'lesson:a-and-b apple': 'the word apple, said for its first letter, A; no apple is eaten (pass OD)',
     'a-e-and-i apple': 'a whole red apple a four-year-old carries in both hands into a pillow igloo for its first sound, never bitten, Grandpa beside her (the story, S4146, S4147, D303); three rows say no apple is in view (pass OD)',
     'lesson:zero-and-five apple': 'whole apples on a plate, drawn to be counted; nobody eats one (pass QX)',

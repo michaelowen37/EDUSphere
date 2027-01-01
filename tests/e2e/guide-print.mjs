@@ -19,11 +19,12 @@ const DAY = 24 * 60 * 60 * 1000; const at = (days, k = 0) => new Date(Date.now()
 const round = (id, when) => L.makeAttemptEvent({ moduleId: id, seed: 1 }, Array.from({ length: L.moduleRules(id).questions || 5 }, () => ({ correct: true, ms: 3000 })), null, when, when);
 const courseLessons = (id) => { const g = L.guideForCourse(id, { plans, fw: 'TEKS' }); return g.lessons.map((x) => x.id); };
 const FIVE = ['care-for-a-living-thing', 'push-and-pull', 'try-it-and-see', 'now-next-later', 'count-to-ten'].filter((id) => L.getModule(id));
-const early = courseLessons('very-first-steps-pk3'); const longest = [...courseLessons('adding-1'), ...courseLessons('shapes-1'), ...courseLessons('numbers-1')];
+const PK3_MATH_ON = ['very-first-steps-pk3', 'counting-pk3', 'feelings-pk3', 'science-pk3', 'my-world-pk3', 'arts-pk3'];   // Very First Steps as it stood until pass RC cut it in six
+const early = PK3_MATH_ON.flatMap(courseLessons); const longest = [...courseLessons('adding-1'), ...courseLessons('shapes-1'), ...courseLessons('numbers-1')];
 const made = {   // by the student's id, with the label the school gave
-  'Student 14': { courses: ['very-first-steps-pk3'], ids: [...FIVE, ...early.filter((id) => !FIVE.includes(id))].slice(0, 5) },
+  'Student 14': { courses: PK3_MATH_ON, ids: [...FIVE, ...early.filter((id) => !FIVE.includes(id))].slice(0, 5) },
   'Student 10': { courses: ['adding-1', 'shapes-1', 'numbers-1'], ids: longest.slice(0, 10) },
-  'Student 30': { courses: ['very-first-steps-pk3', 'first-steps-pk'], ids: early.slice(0, 30) },
+  'Student 30': { courses: [...PK3_MATH_ON, 'first-steps-pk'], ids: early.slice(0, 30) },
   'Student 6': { courses: ['health-1', 'first-sounds-pk'], ids: [] },
   'Student 0': { courses: ['numbers-1'], ids: [] },
   'Student 5': { courses: ['fractions-4', 'history-4', 'science-5'].filter((id) => L.getCourse(id)), ids: [] },

@@ -26421,7 +26421,7 @@ const moreRightProblems = (L) => { const r = {};
   const plant = (from, to) => (STORY.split(from).length === 2 ? vm.runInContext(`(${STORY.replace(from, () => to)})`, ctx) : null);
   const at = (mo, d, h = 12) => new Date(2026, mo, d, h).toISOString();
   const rnd = (id, when, k, n = L.moduleRules(id).questions, wrongMs = 9000) => ({ type: 'attempt_completed', at: when, startedAt: when, moduleId: id, seed: 1, core: Array.from({ length: n }, (_, j) => ({ correct: j < k, timeMs: j < k ? 9000 : wrongMs })), review: null, coreCorrect: k, coreTotal: n });
-  const K = L.getCourse('counting-k'); const on = L.makeCoursesEnabledEvent([K.id], at(9, 1)); const X = 'count-to-10';
+  const K = cutWhole('counting-k'); const on = L.makeCoursesEnabledEvent(cutParts('counting-k'), at(9, 1)); const X = 'count-to-10';
   const G7 = L.COURSES.find((c) => c.grade === '7' && c.modules.length > 1); const g7 = G7.modules[1].id;
   // The lessons of the assigned courses that wait on a lesson: locked, with it among the prerequisites that gate them.
   const waitingOn = (ev, id) => { const en = L.enabledCourseIds(ev); const st = new Map(L.moduleStatuses(L.deriveProgress(ev), en).map((x) => [x.id, x.status])); return L.MODULES.filter((m) => en.includes(m.courseId) && st.get(m.id) === 'locked' && L.gatingPrerequisites(m.id, en).includes(id)); };

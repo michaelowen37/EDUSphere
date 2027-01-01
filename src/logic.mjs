@@ -39,6 +39,10 @@ export const CONFIG = {
   MASTERY_MIN_CORRECT: 4,          // how many of those must be right to count as mastered
   REVIEW_QUESTIONS_PER_ATTEMPT: 2, // memory-check questions from lessons passed (they measure retention and never affect the gate)
   CHOICES_PER_QUESTION: 4,         // options shown for multiple-choice questions
+  // How many finished rounds unlock five minutes of play (pass RB; Mikey's answer to Q174, "Every two finished rounds", in every
+  // grade): prek for a round in a pre-K 3 or pre-K 4 course, later for one from kindergarten up. This line is the whole choice: 2 and 2 is
+  // his; 1 and 1 would be every round, 1 and 2 one in pre-K.
+  ROUNDS_TO_PLAY: { prek: 2, later: 2 },
 };
 
 // ---------------------------------------------------------------------
@@ -2890,7 +2894,7 @@ export const COLORING_PICTURES = DRAWINGS.flatMap((pic, i) => (LETTER_PICTURES[i
 export function pictureTitle(pic) { if (pic.startsWith('lesson-')) { const mod = MODULES.find((x) => x.id === pic.slice(7)); return mod ? mod.title : 'Picture'; } return pic === 'my-name' ? 'My name' : pic.startsWith('letter-') ? `Letter ${pic.slice(-1).toUpperCase()}` : pic.replace(/-/g, ' '); }
 
 // Let's Play: small games that need no words, one to start with, one more after each lesson a young game
-// plays, and one or more for every course mastered from grade 3 up. A game keeps the coloring clock: the play time for the student's age, then its rest (playSecondsFor and restMinutesFor). The list is
+// plays, and one or more for every course mastered from grade 3 up. Every game and coloring page shares one play clock (playClock). The list is
 // in the order they unlock; a game with a minGrade waits for a student whose courses reach it.
 // after (pass QZ, engineer GA) names the lesson a young game plays, by its id, or every lesson it draws on when there are several:
 // the ones that say its rule and show its pictures. All of them are in the course that owns the game. Since pass RA (Mikey's answer
@@ -3223,6 +3227,8 @@ export function pathSize(deck) { const longest = Math.max(...deck.a.items.concat
 //   replay   points at the speaker beside the question, which says the question again
 //   speaker  points at the speaker under the board, which says these words again
 //   wait     lets the board play on by itself for `ms` milliseconds (the words that hide in Hold It in Mind)
+//   beat     has a drum game's board play its beat, seen and heard (pass RB)
+// A line marked heard waits for its words to be said before its act begins, since the act is there to be listened to.
 // A line with quiet has a second wording, the caption's on a device with no voice (round two's second read, pass MP: "Simply listen
 // to the question" and four more asked a child to listen where nothing would be said, while the board shows the words to read).
 // A line marked keys is said only on a device with a keyboard and a mouse or trackpad, since a phone has no keys to press. A line
@@ -3235,7 +3241,7 @@ export function pathSize(deck) { const longest = Math.max(...deck.a.items.concat
 // rest of the changes are named too, each for a kindergartner's words: "the words" for "the text", the drag's line says where the
 // words go ("down to the picture of the sense"), "the picture of the sense that fits best" for "the image that displays the most
 // appropriate sense", and his one sentence of three ways to answer is three lines, each said while the pointer shows it.
-export const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait'];
+export const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait', 'beat'];
 // What the pointer shows matches what the words say (pass MS, Mikey: "A while back I saw a game demo talking about putting the red and
 // blue shapes into the appropriate boxes but when it said to drag the red shape, the demo showed dragging the blue shape.   These
 // small details should be accurate too."). A line that names the things it drags, one and then the other, carries picks, the same
@@ -3683,13 +3689,13 @@ const INTROS = {
   ],
   drum: (g) => (g.drum === 'band' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
-    { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'look' },
-    { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3 },
+    { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
+    { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
     { say: 'Some cards go slowly, and some go fast. After four cards, the band plays them all as one song.', act: 'look' },
   ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen to a beat and copy it.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you watch a beat and copy it.`, act: 'look' },
-    { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'look' },
-    { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3 },
+    { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'beat', heard: true },
+    { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3, heard: true },
     { say: 'After six beats, they all play together as one song.', act: 'look' },
     { say: 'Need the beat again? Tap the speaker next to the words.', act: 'replay' },
   ]),
@@ -6279,22 +6285,6 @@ export function dotsTooClose(points, gap = DOT_GAP) {
 export const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Art', 'Music', 'Pretending', 'My body', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];   // Pass PP: Art, Music and Pretending (Domain VIII) and My body (Domain IX's moving, small hands and healthy choices) after My world. Pass OO: Finding out (VI.A's tools, inquiry and simple investigations) after Moving; Living things (VI.C's babies that grow up, lives in order, and what plants and animals need) after it; Our Earth (VI.D.1's rocks, soil, sand and water, and VI.D.4's caring for the environment) after Living things; Building (VI.E's materials, tools, problems and solutions) after Our Earth; My world (Domain VII's people, needs, stores, places, maps, flags and votes) after Building   // Moving: pass ON (engineer E1, VI.B.2's pushes and pulls, after Sky)   // Sky: pass OM (engineer E6, VI.D.2's sun, moon, clouds and stars, after Light)   // Light: pass OM (engineer E5, VI.B.3's light and shadows, the first of Domain VI)   // Time: pass OM (engineer E1, V.C.4's order of a day, beside the other measures)   // Writing: pass NC (Domain IV begun)   // Feelings: pass MD (E12)
 // The experiments that belong under a lesson: those marked with its module id.
 export function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
-// The play clock by age, the one place its numbers live: a coloring page or a game runs for playSecondsFor and then rests for
-// restMinutesFor, both read from the student's highest grade. The youngest fill more of their day with play; an older student plays
-// for less and waits longer before a picture or a game comes back, so the day tilts toward the lessons. Since pass NY a page or a
-// game runs 3 minutes from pre-K 3 to grade 2, 2.5 for grades 3 to 5, 2 for grades 6 to 8 and 1.5 from grade 9 up (180, 150, 120
-// and 90 seconds), where pass AP gave 300, 240, 180 and 150 (Mikey, under his answer to Q129: "I can complete a page quickly and the
-// timer stays on for quite a long time afterwards so I think they should all be shortened to whatever you recommend"); the rests
-// are as pass AP set them, 15, 30, 45 and 60 minutes. The screens' clock, its bar and a resting picture's fill all read these two,
-// and the rules test holds every band.
-export function playSecondsFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 180 : at <= GRADES.indexOf('5') ? 150 : at <= GRADES.indexOf('8') ? 120 : 90; }
-export function restMinutesFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 15 : at <= GRADES.indexOf('5') ? 30 : at <= GRADES.indexOf('8') ? 45 : 60; }
-// Where a picture's or a game's clock starts as it opens (pass NY): the time it had left, kept on the device when the child last
-// left it early, but never more than the student's play time today. A time saved under a longer clock is cut to today's: pass AP's
-// clock saved a fresh 300 seconds on every picture that ran out, and a child who moves into an older band keeps a younger band's
-// longer time. A picture with no time saved, or one that cannot be read as a number or is not above 0 (a clock that would end with
-// nothing played; round one's code read, pass NY), starts with the whole play time.
-export function playSecondsAtOpen(saved, topGrade) { const full = playSecondsFor(topGrade); return Number.isFinite(saved) && saved > 0 ? Math.min(saved, full) : full; }
 // A page's colors, kept small enough to store (pass NY, round one's code read, its M1 and M2). Since Mikey's answer to Q131 ("Yes, the
 // color pages can keep the colors from the child's previous coloring time even after timer resets.") a page keeps its strokes for good,
 // until Start over, in one stored value per student that the screens write again every five seconds, on the standalone page in
@@ -6311,7 +6301,7 @@ export const ART_STEP = 0.5;
 // a full three-minute visit of steady scribbling at 60 pointer moves a second (10,800 points) took about 418,000 characters with each
 // point's two full-precision numbers and 128,000 with one decimal; with the step rule too, 50,000 to 128,000 as the finger moves 10 to
 // 80 units a second (34 to 275 pixels a second across a phone's picture; at 80 every move passes the step), thinned here to 10,600 to
-// 15,300, its points then 2 to 17 units apart. At the budget a child's 65 Let's Color pictures hold at most about 1,040,000 characters
+// 15,300, its points then 2 to 17 units apart. At the budget a child's 65 coloring pictures hold at most about 1,040,000 characters
 // (each entry's own keys beside its colors), and with every one of the 296 lesson pages painted and opened about 5,800,000. A stroke
 // down to its two ends is about 67 characters, so a page of more than about 235 strokes passes the budget on its strokes' ends alone,
 // and grows by a stroke's ends with each stroke after. Thinned by its bends (thinArt), a page holds where the child drew it until it is full: by round two's
@@ -11344,7 +11334,7 @@ function PREK3_MODULES() { return [
     title: 'Play beside, play with',
     tagline: 'Two good ways to play with friends',
     lesson: {
-      paragraphs: ['There are two good ways to play with a friend. Playing beside a friend is when each friend plays on their own, with their own things, side by side, like Basil and Indira, who each build a tower with their own blocks. Playing with a friend is when friends share the same things and talk about what they make, like Basil and Indira sharing one box of blocks, and then one box of crayons. Friends can sit side by side either way, so what tells the two apart is whether each one plays on their own, or the friends share and talk.', 'Friends who play with each other talk about what they make. Basil wants Indira to see his tower, so he says, look at my tower! Indira likes it, so she says something kind about it, your tower is so tall! Look at my tower would be about her own tower, not her friend\'s.', 'When a friend has something you want, ask for a turn, can I have a turn, please? Grabbing is not kind. When you are done, give your friend a turn, here you go! Two friends who each want the other\'s toy can trade. In a trade, each friend gives a toy and gets a new toy.', 'Playing beside a friend and playing with a friend are both good ways to play, and a child does not have to play with a friend all the time. A child can choose.'],
+      paragraphs: ['There are two good ways to play with a friend. Playing beside a friend is when each friend plays on their own, with their own things, side by side, like Basil and Indira, who each build a tower with their own blocks. Playing with a friend is when friends share the same things and talk about what they make, like Basil and Indira sharing one box of blocks, and then one box of crayons. Friends can sit side by side either way, so what tells the two apart is whether each one plays on their own, or the friends share and talk.', 'Friends who play with each other talk about what they make. Basil wants Indira to see his tower, so he says, look at my tower! Indira likes it, so she says something kind about it, your tower is so tall! Look at my tower would be about her own tower, not her friend\'s.', 'When a friend has something you want, ask for a turn, can I have a turn, please? Grabbing is not kind. When you are done, give your friend a turn, here you go! Two friends who each want the other\'s toy can trade. In a trade, each friend gives a toy and gets a different toy.', 'Playing beside a friend and playing with a friend are both good ways to play, and a child does not have to play with a friend all the time. A child can choose.'],
       keyIdea: 'You can play beside a friend, or play with a friend. Both are good ways to play!',
       example: { kind: 'pair', a: { kind: 'icon', name: 'tower' }, b: { kind: 'icon', name: 'box' }, caption: 'Each with your own blocks, or one box to share.' },
       pictures: [{ serial: 'P212', alt: 'Two small children kneeling side by side on a classroom rug, each building a tower of wooden blocks from their own little pile of blocks, a small boy with short brown hair in a bowl cut and light brown skin in a bright pink t-shirt and a small girl with black hair in a high bun and medium brown skin in a sunflower-yellow dress', step: 1 },
@@ -11360,7 +11350,7 @@ function PREK3_MODULES() { return [
         { say: 'Indira has the red crayon, and Basil wants it too. Grabbing it is not kind, so what can Basil say? He can ask, can I have a turn, please?', show: { kind: 'icon', name: 'crayon' } },
         { say: 'When Indira is done with the red crayon, she does not keep it. She can give Basil a turn, so what can Indira say? Here you go!', show: { kind: 'icon', name: 'crayon' } },
         { say: 'Basil has a car, and Indira has a boat. Now Basil wants the boat, and Indira wants the car. So Basil asks, do you want to trade? And Indira says yes!', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'boat' } } },
-        { say: 'In a trade, each friend gives a toy, and gets a new toy. What does Basil have now? He has the boat, and Indira has the car, so who has the car now? Indira!', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'car' } } },
+        { say: 'In a trade, each friend gives a toy, and gets a different toy. What does Basil have now? He has the boat, and Indira has the car, so who has the car now? Indira!', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'car' } } },
         { say: 'Is playing beside a friend a good way to play? Yes! Is playing with a friend a good way to play? Yes! You do not have to play with a friend all the time. You can choose.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
         { say: 'Now you try with your grown-up. First play beside each other, each with your own toys. Then share the toys, and talk about what you make.', show: null },
         { say: 'You can play beside a friend, or play with a friend. Both are good ways to play!', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
@@ -20931,7 +20921,7 @@ function PREK_MODULES() { return [
         { say: 'Listen. First Horatio\'s hood goes on top, then his arms go in, then he zips up. Now he puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
         { say: 'Listen. First Horatio\'s hood goes on top, then his arms go in, then he zips up. Now he zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
         // The plant.
-        { say: 'The plant in the classroom needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
+        { say: 'The plant across the room needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
         { say: 'Look what happens when a move is missed! He does not fill the cup, so no water comes out when he tips it over the pot. Here he does not walk slowly to the plant, so the water spills on the floor. The plant is still dry in the last one, because he does not pour the water.', show: { kind: 'doit', show: 'plant.no.fill+plant.no.walk+plant.no.pour' } },
         // The two other jobs done right.
         { say: 'Now look at two jobs with all three moves done. When the coat is zipped up and shut, the coat keeps him warm. When the water goes in the pot, the plant gets a drink!', show: { kind: 'doit', show: 'coat.done+plant.done' } },
@@ -39063,7 +39053,7 @@ function qwrWalker(rng) { const t = pick(rng, ['s', 'm', 'f']); const v = qwrV(r
 export const QWR_TEMPO_ROWS = [
   ['The song page says allegro at the top.', 'How should Ondine play it?', 'With a fast beat', 'fast', ['With a slow beat', 'With a loud sound']], ['The song page says largo at the top.', 'How should Barnabas play it?', 'With a slow beat', 'slow', ['With a fast beat', 'With a loud sound']], ['The teacher says, play this one so the back row can hear it.', 'How should Barnabas play it?', 'With a loud sound', 'loud', ['With a fast beat', 'With a slow beat']],
   ['The teacher says, now walk to this one, largo.', 'How does the class walk?', 'With slow steps', 'slow', ['With quick steps', 'With loud steps']], ['The teacher says, now tiptoe to this one, allegro.', 'How does the class tiptoe?', 'With quick steps', 'fast', ['With slow steps', 'With loud steps']], ['The teacher says, now stomp until the windows rattle.', 'How does the class walk?', 'With loud steps', 'loud', ['With quick steps', 'With slow steps']],
-  ['Barnabas makes up a song about a giant who takes long, slow steps.', 'Which word does he write at the top?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['Ondine makes up a song about a race.', 'Which word does she write at the top?', 'Allegro', 'fast', ['Largo', 'Tempo']], ['The band wants the beat to go slowly, like a big ship leaving.', 'Which word tells them how?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['The drummer wants a quick beat, and he wants it soft.', 'Which word tells how fast?', 'Allegro', 'fast', ['Largo', 'Tempo']],
+  ['Barnabas makes up a song about a giant who takes long, slow steps.', 'Which word does he write at the top?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['Ondine makes up a song about a race.', 'Which word does she write at the top?', 'Allegro', 'fast', ['Largo', 'Tempo']], ['The band wants the beat to go slowly, like a big ship leaving.', 'Which word tells them how?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['The drummer wants a quick beat, and he wants it soft.', 'Which word does he write for the beat?', 'Allegro', 'fast', ['Largo', 'Tempo']],
   ['Ondine asks, how fast does the beat of this song go?', 'Which word is she asking about?', 'Tempo', 'tempo', ['Allegro', 'Largo']], ['Barnabas needs one word for how fast a beat goes, whether it is fast or slow.', 'Which word is it?', 'Tempo', 'tempo', ['Allegro', 'Largo']], ['A song starts slowly, and then the beat runs away.', 'Which word names what changed?', 'Tempo', 'tempo', ['Allegro', 'Largo']]];
 const QWR_TEMPO_WHY = { 'With a slow beat': 'is what largo asks for.', 'With a fast beat': 'is what allegro asks for.', 'With a loud sound': 'is about being loud, and this word is about speed.', 'With quick steps': 'is what allegro asks for.', 'With slow steps': 'is what largo asks for.', 'With loud steps': 'is about being loud, and this word is about speed.' };
 const QWR_TEMPO_WORD = { Allegro: { slow: 'means fast, and this beat is slow.', tempo: 'means fast, and this word has to fit a slow beat too.' }, Largo: { fast: 'means slow, and this beat is fast.', tempo: 'means slow, and this word has to fit a fast beat too.' }, Tempo: { fast: 'means how fast the beat goes, so it does not say which way to play.', slow: 'means how fast the beat goes, so it does not say which way to play.' } };
@@ -39105,7 +39095,7 @@ function qwrPartRow(rng) { const at = randInt(rng, 0, 2); const word = pick(rng,
 const QWR_SWELL = { grow: '123345', fade: '543321', both: '135531', same: null };
 function qwrGrowFade(rng) { const right = pick(rng, ['grow', 'fade', 'both', 'same']); const v = qwrV(rng); const tune = v === 'd' ? qwrEven(4, 6) : pick(rng, QWR_SIX); const loud = QWR_SWELL[right] || pick(rng, ['1', '3', '5']); const A = { grow: 'It grows louder', fade: 'It fades', both: 'It grows and then fades', same: 'It stays the same' }; const others = shuffle(rng, Object.keys(A).filter((k) => k !== right)).slice(0, 2);
   const why = { grow: right === 'both' ? 'is only the first part. Look at the dots at the end.' : right === 'fade' ? 'would end on the biggest dots, and these end small.' : 'would end on bigger dots than it started with.', fade: right === 'both' ? 'is only the last part. Look at the dots at the start.' : right === 'grow' ? 'would end on the smallest dots, and these end big.' : 'would end on smaller dots than it started with.', both: 'would have its biggest dots in the middle.', same: 'would have dots of one size, and these change.' };
-  return qtsaAsk(rng, { story: 'Tap to hear it.', prompt: 'What does the music do?', see: qwrSee(qwrC(v, 'm', tune, loud)), answer: A[right], key: `qwr swell ${right} ${v} ${right === 'same' ? loud : tune.slice(0, 3)}`, explain: { grow: 'The dots get bigger and bigger, so the music gets louder.', fade: 'The dots get smaller and smaller, so the music gets softer.', both: 'The dots get bigger, and then they get smaller again.', same: 'All the dots are one size, so it is just as loud at the end.' }[right], wrong: others.map((k) => [A[k], { grow: 'Growing louder', fade: 'Fading', both: 'Growing and then fading', same: 'Staying the same' }[k], why[k]]) }); }
+  return qtsaAsk(rng, { story: 'Tap to hear it.', prompt: 'What happens to how loud it is?', see: qwrSee(qwrC(v, 'm', tune, loud)), answer: A[right], key: `qwr swell ${right} ${v} ${right === 'same' ? loud : tune.slice(0, 3)}`, explain: { grow: 'The dots get bigger and bigger, so the music gets louder.', fade: 'The dots get smaller and smaller, so the music gets softer.', both: 'The dots get bigger, and then they get smaller again.', same: 'All the dots are one size, so it is just as loud at the end.' }[right], wrong: others.map((k) => [A[k], { grow: 'Growing louder', fade: 'Fading', both: 'Growing and then fading', same: 'Staying the same' }[k], why[k]]) }); }
 // First 1 and then 2: how loud, how high or how fast?
 const QWR_FOURS = ['1o3o2o1o', '3o2o1o2o', '1o2o3o3o', '3o1o1o3o', '2o3o1o2o']; const qwrLift = (s, k) => s.replace(/\d/g, (d) => String(Number(d) + k));
 function qwrLoudOrHigh(rng) { const right = pick(rng, ['loud', 'high', 'fast']); const v = pick(rng, ['b', 'p']); const base = pick(rng, QWR_FOURS); const flip = rng() < 0.5; const hold = pick(rng, ['1', '5']); const t = pick(rng, ['m', 'f']); const lift = randInt(rng, 0, 5); const rows = right === 'loud' ? [qwrC(v, t, qwrLift(base, lift), '1'), qwrC(v, t, qwrLift(base, lift), '5')] : right === 'high' ? [qwrC(v, t, base, hold), qwrC(v, t, qwrLift(base, 5), hold)] : [qwrC(v, 's', qwrLift(base, lift), hold), qwrC(v, 'f', qwrLift(base, lift), hold)]; if (flip) rows.reverse();
@@ -39134,7 +39124,7 @@ function qwsChain(rng, first, signs, free) { const step = (row, not) => { for (;
 export const QWS_SIGN_ROWS = [['q', 'Which one is a quarter note?'], ['e', 'Which one is two eighth notes?'], ['r', 'Which one is a quarter rest?'],
   ['q', 'Barnabas hits his drum one time, and that fills the whole beat.'], ['q', 'Ondine claps one time on the beat.'], ['q', 'The bell rings once, and the sound fills one beat.'], ['q', 'Barnabas sings the word sun on one beat.'], ['q', 'Ondine takes one step on the beat.'],
   ['e', 'Ondine claps two quick times inside one beat.'], ['e', 'The drum goes tap tap, and both taps fit in one beat.'], ['e', 'Barnabas sings the word rabbit, both parts on one beat.'], ['e', 'The bell rings twice, quick quick, and only one beat goes by.'], ['e', 'Ondine wants two sounds to share one beat.'],
-  ['r', 'The drum is quiet for one beat, and then it plays again.'], ['r', 'Ondine holds her hands still for one beat.'], ['r', 'Nobody sings on this beat, and the beat goes on.'], ['r', 'Barnabas wants one beat with no sound.'], ['r', 'The bell waits for one beat, and then it rings.']];
+  ['r', 'The drum is quiet on this beat.'], ['r', 'Ondine holds her hands still for one beat.'], ['r', 'Nobody sings on this beat, and the beat goes on.'], ['r', 'Barnabas wants one beat with no sound.'], ['r', 'The bell does not ring on this beat.']];
 function qwsWhichSign(rng) { const want = pick(rng, ['q', 'e', 'r']); const r = pick(rng, QWS_SIGN_ROWS.filter((x) => x[0] === want)); const named = /^Which/.test(r[1]);
   const why = named ? { q: { e: 'has one head and no beam, so it is one note.', r: 'has a head and a stem, so it is a note.' }, e: { q: 'has two heads and a beam, so it is two notes.', r: 'has heads and stems, so it is notes.' }, r: { q: 'has no head and no stem, so it is not a note.', e: 'has no heads and no beam, so it is not notes.' } }
     : { q: { e: 'is only one sound, and this beat has two.', r: 'has a sound, and this beat is quiet.' }, e: { q: 'is two quick sounds, and this beat has just one.', r: 'has two sounds, and this beat is quiet.' }, r: { q: 'has no sound, and this beat has one.', e: 'has no sound, and this beat has two.' } };
@@ -39444,7 +39434,7 @@ function qtbuSpot(rng) { const ps = qtbuThree(rng, 1, 5); const most = rng() < 0
 // Did the stand earn money? Only when somebody paid the stand for a thing or a job. Coins that go out, a gift for luck, a free cup and a
 // neighbor who only looks do not count, so the word coins or pays tells nothing alone.
 export const QTBU_EARNS = [
-  ['y', 'A boy hands over three coins and takes a cup of juice.', 'a boy bought a cup of juice'], ['y', 'The mail carrier buys two cups of juice on her way down the street.', 'the mail carrier bought juice'], ['y', 'A neighbor wants a sun hat, and he pays four coins for it.', 'a neighbor bought a sun hat'], ['y', 'Calista washes a bike, and its owner pays the stand two coins.', 'the stand was paid for a job'], ['y', 'Two friends put their coins together and buy one cup of juice.', 'two friends bought juice'], ['y', 'Grandpa stops by, and he pays for his juice like everybody else.', 'Grandpa paid for his juice'], ['y', 'The bus driver drinks a cup of juice, and she pays for it.', 'the bus driver paid for her juice'], ['y', 'A girl gives the stand five coins for a painting.', 'a girl bought a painting'],
+  ['y', 'A boy hands over three coins and takes a cup of juice.', 'a boy bought a cup of juice'], ['y', 'The mail carrier buys two cups of juice on her way down the street.', 'the mail carrier bought juice'], ['y', 'A neighbor picks a sun hat at the stand, and he pays four coins for it.', 'a neighbor bought a sun hat'], ['y', 'Calista washes a bike, and its owner pays the stand two coins.', 'the stand was paid for a job'], ['y', 'Two friends put their coins together and buy one cup of juice.', 'two friends bought juice'], ['y', 'Grandpa stops by, and he pays for his juice like everybody else.', 'Grandpa paid for his juice'], ['y', 'The bus driver drinks a cup of juice, and she pays for it.', 'the bus driver paid for her juice'], ['y', 'A girl gives the stand five coins for a painting.', 'a girl bought a painting'],
   ['n', 'Calista pays three coins at the store for more cups.', 'those coins went out to the store'], ['n', 'A neighbor asks the price, smiles, and walks on by.', 'the neighbor did not buy a thing'], ['n', 'Calista\'s uncle drinks a cup of juice, and it is free for him.', 'her uncle\'s cup was free'], ['n', 'A friend drops in two coins as a gift and takes no juice.', 'the two coins were a gift'], ['n', 'Nobody comes all morning, because it is raining.', 'nobody came to buy'], ['n', 'Calista buys oranges from the farmer.', 'she paid the farmer'], ['n', 'A cup of juice tips over before anyone can buy it.', 'nobody paid for the juice that spilled'], ['n', 'Grandma gives Calista four coins for her birthday.', 'the four coins were a gift']];
 function qtbuEarned(rng) { const yes = rng() < 0.5; const r = pick(rng, QTBU_EARNS.filter(([k]) => (k === 'y') === yes)); const i = QTBU_EARNS.indexOf(r);
   return qtbuAsk(rng, { story: r[1], prompt: 'Did the stand earn money?', show: 'stand.open', yes, key: `qtbu earn ${i}`, explain: `${yes ? 'Yes' : 'No'}. ${qtbuCap(r[2])}.`, why: `would mean ${yes ? 'nobody paid' : 'somebody paid'} the stand, but ${r[2]}.` }); }
@@ -43231,7 +43221,7 @@ const qsh3SayBank = (rng, bank, prompt, says, now) => { const id = pick(rng, Obj
 const QSH3_BULLY_SAY = {
   stop: { say: 'Stop. That is not kind.', to: 'a kid being mean', now: 'a kid being mean', explain: 'She says stop in a strong voice, and she does not hit.', when: ['Zuleika looks at the kid who is calling names.', 'Zuleika talks to the kid who keeps taking the hat.', 'Zuleika turns to the kid who keeps pushing.'] },
   play: { say: 'Do you want to play with me?', to: 'a kid who is alone', now: 'a kid who is alone', explain: 'When she asks someone to play, that person is not alone.', when: ['Zuleika sees Aurelio sitting alone at recess.', 'Zuleika meets a new girl who has nobody to play with.'] },
-  help: { say: 'Someone keeps hurting my friend.', to: 'a grown-up who can help', now: 'a grown-up who can help', explain: 'She tells the grown-up what is happening, so the grown-up can help.', when: ['Zuleika runs to her teacher.', 'Zuleika finds the bus driver.', 'Zuleika talks to her mom after school.'] },
+  help: { say: 'Someone keeps hurting my friend.', to: 'a grown-up who can help', now: 'a grown-up who can help', explain: 'She tells the grown-up what is happening, so the grown-up can help.', when: ['Kids push Aurelio every day. Zuleika runs to her teacher.', 'A kid hits Aurelio on the bus every day. Zuleika finds the bus driver.', 'A kid trips Aurelio every day. Zuleika talks to her mom after school.'] },
   oops: { say: 'That is okay. It was an accident.', to: 'a friend who did not mean it', now: 'a friend who did not mean it', explain: 'Her friend did not mean it, and said sorry.', when: ['A friend trips on Zuleika\'s foot, and says sorry.', 'A friend knocks over Zuleika\'s blocks, and says sorry.'] },
 };
 const QSH3_TELL = [['A kid hits Aurelio every day.', true], ['A big kid keeps taking someone\'s lunch.', true], ['A girl is crying, because kids keep calling her a mean name.', true], ['A friend fell, and he cannot get up.', true], ['Someone says, do not tell, and it feels wrong.', true], ['A friend used the blue crayon first.', false], ['A boy hums while he draws.', false], ['A girl has two different socks on.', false], ['Someone sits in a new spot on the rug.', false], ['A friend mixes up the words of a song.', false]];
@@ -43582,13 +43572,13 @@ Object.assign(GENERATORS, {
     const c = pickColor(rng);
     const choices = shuffle(rng, [c, ...otherColors(rng, c, 2)].map((x) => `swatch:${x}`));
     return { type: 'choice', story: null, prompt: `Tap the ${c} one.`, choices, answer: `swatch:${c}`,
-      explain: `This one is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, visual: null, explainVisual: null,
+      explain: `This one is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, aboutWords: [`match ${c}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, `swatch:${c}`, (x) => ({ name: `The ${p3SwatchColour(x)} one`, why: `is ${p3ColorNot(p3SwatchColour(x), c)}.` })), alsoRight: [FS_COLOR_MORE[c]] };
   },
   'pc-name-colour': (rng) => {
     const c = pickColor(rng); const choices = shuffle(rng, [c, ...otherColors(rng, c, 2)]);
     return { type: 'choice', story: null, prompt: 'What color is this?', choices, answer: c,
-      explain: `It is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
+      explain: `It is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, aboutWords: [`match ${c}`], visual: { kind: 'swatch', colour: c }, explainVisual: null,
       whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this one is ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [FS_COLOR_MORE[c]] };
   },
   // One sentence each (EARMARKS L11, pass ML), and the other color never green against red or red against green (A11). Until pass NZ
@@ -43600,7 +43590,7 @@ Object.assign(GENERATORS, {
     const c = pickColor(rng); const other = clearOtherColor(rng, c);
     const shapeA = pick(rng, PATTERN_SHAPES); const shapeB = pick(rng, PATTERN_SHAPES); const choices = shuffle(rng, [`item:${shapeA}-${c}`, `item:${shapeB}-${other}`]);
     return { type: 'choice', story: null, prompt: 'Tap the one that is the same color as this one.', choices, answer: `item:${shapeA}-${c}`,
-      explain: `Both are ${c}. To be the same color, only the color has to match, not the shape.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
+      explain: `Both are ${c}. To be the same color, only the color has to match, not the shape.`, aboutWords: [`match ${c}`], visual: { kind: 'swatch', colour: c }, explainVisual: null,
       whyNot: p3WhyNot(choices, `item:${shapeA}-${c}`, (x) => ({ name: `The ${p3Item(x).colour} one`, why: `is ${p3ColorNot(p3Item(x).colour, c)}.` })), alsoRight: ['A red circle and a red square are the same color.'] };
   },
   // The two circles' color and the odd one's (pass NZ, EARMARKS A181): one is red or green and the other blue or yellow, either way
@@ -43612,7 +43602,7 @@ Object.assign(GENERATORS, {
     const choices = shuffle(rng, [`item:circle-${c}#0`, `item:circle-${c}#1`, `item:circle-${other}#2`]);
     const answer = choices.find((x) => x.includes(`-${other}#`));
     return { type: 'choice', story: null, prompt: 'Find the two that are the same color, then tap the one that is different.', choices, answer,
-      explain: `Two are ${c}, and this one is ${other}, so it is different.`, visual: null, explainVisual: null,
+      explain: `Two are ${c}, and this one is ${other}, so it is different.`, aboutWords: [`match ${other}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3ItemName(x), why: `matches the other ${c} circle, so those two are the same color.` })), alsoRight: ['A stop sign and a blueberry are different colors, red and blue.'] };
   },
   'ps-find-match': (rng) => {
@@ -43696,14 +43686,14 @@ Object.assign(GENERATORS, {
   'p3-tap-group': (rng) => {
     const n = randInt(rng, 1, 3); const choices = shuffle(rng, [1, 2, 3].map((c) => `dots:${c}`));
     return { type: 'choice', story: null, prompt: `Tap the group of ${n}.`, choices, answer: `dots:${n}`,
-      explain: n === 1 ? 'This group has one dot, just one.' : `This group has ${NUMBER_WORDS[n - 1]} dots. Count them, ${countUp(n)}.`, visual: null, explainVisual: null,
+      explain: n === 1 ? 'This group has one dot, just one.' : `This group has ${NUMBER_WORDS[n - 1]} dots. Count them, ${countUp(n)}.`, aboutWords: [`dot ${n}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, `dots:${n}`, (x) => { const k = p3DotCount(x); return { name: p3DotsName(k), why: k > n ? `${k === 1 ? 'is' : 'are'} too many, because you want ${fsCount(n)} ${n === 1 ? 'dot' : 'dots'}.` : `${k === 1 ? 'is' : 'are'} not enough, because you want ${fsCount(n)} dots, ${countUp(n)}.` }; }),
       alsoRight: [['Hold up one finger, just one.', 'Hold up two fingers, one, two.', 'Hold up three fingers, one, two, three.'][n - 1]] };
   },
   'p3-tap-one': (rng) => {
     const other = randInt(rng, 2, 3); const choices = shuffle(rng, ['dots:1', `dots:${other}`]);
     return { type: 'choice', story: null, prompt: 'Tap the group with just one dot.', choices, answer: 'dots:1',
-      explain: 'This group has just one dot.', visual: null, explainVisual: null,
+      explain: 'This group has just one dot.', aboutWords: ['dot 1'], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, 'dots:1', (x) => ({ name: p3DotsName(p3DotCount(x)), why: 'are too many, because you want just one dot.' })), alsoRight: ['Most people have just one nose.'] };
   },
   // More by counting (EARMARKS A7, pass ML): the reason is said in counting words, as the lesson's own line says it, never as the
@@ -43712,7 +43702,7 @@ Object.assign(GENERATORS, {
     const [a, b] = shuffle(rng, [1, 2, 3]).slice(0, 2); const big = Math.max(a, b); const small = Math.min(a, b); const choices = shuffle(rng, [`dots:${a}`, `dots:${b}`]);
     return { type: 'choice', story: null, prompt: 'Tap the group with more dots.', choices, answer: `dots:${big}`,
       whyNot: p3WhyNot(choices, `dots:${big}`, () => ({ name: p3DotsName(small), why: `${small === 1 ? 'is' : 'are'} not more than ${fsCount(big)} dots, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Three claps are more than one clap.'],
-      explain: `${capFirst(NUMBER_WORDS[big - 1])} dots are more than ${NUMBER_WORDS[small - 1]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_WORDS[small - 1]} to get to ${NUMBER_WORDS[big - 1]}.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
+      explain: `${capFirst(NUMBER_WORDS[big - 1])} dots are more than ${NUMBER_WORDS[small - 1]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_WORDS[small - 1]} to get to ${NUMBER_WORDS[big - 1]}.`, aboutWords: [`dot ${big}`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
   },
 });
 
@@ -44741,7 +44731,7 @@ const QWA_NEXT = [
   { a: 'hard', k: 'tray', look: 'heat~traywater', s: 'A tray of water goes into the freezer for the night.', e: 'It gets hard. Very cold water freezes into ice every time.' }, { a: 'hard', k: 'pop', look: 'heat~juice', s: 'Tove pours juice into a cup with a stick in it. She puts it in the freezer for the night.', e: 'It gets hard. Juice is mostly water, so it freezes. Now it is an ice pop!' },
   { a: 'hard', k: 'butter', look: 'heat~buttermelt', s: 'A dish of melted butter goes into the fridge for the night.', e: 'It gets hard. Cold makes melted butter hard again.' }, { a: 'hard', k: 'chocolate', look: 'heat~chocmelt', s: 'A bowl of melted chocolate goes into the fridge for the night.', e: 'It gets hard. Cold makes melted chocolate hard again.' },
   { a: 'dry', k: 'puddle', look: 'heat~puddlebig', s: 'A puddle sits on the playground in the sun for days. No more rain comes.', e: 'It dries up. Little by little, its water goes into the air.' }, { a: 'dry', k: 'towel', look: 'heat~towelwet', s: 'A wet towel hangs in the sun all day.', e: 'It dries up. A little water drips, and the rest goes into the air.' }, { a: 'dry', k: 'drop', look: 'heat~panwater', s: 'One spoonful of water sits in a warm pan for a long time. A grown-up works the stove.', e: 'It dries up. The water goes into the air, and the pan is empty.' },
-  { a: 'same', k: 'ice stays', look: 'heat~trayice', s: 'A tray of ice stays in the freezer all day.', e: 'It stays the same. It stays very cold, so it stays ice.' }, { a: 'same', k: 'butter stays', look: 'heat~butterhard', s: 'Hard butter stays in the cold fridge all day.', e: 'It stays the same. It stays cold, so it stays hard.' }, { a: 'same', k: 'chocolate stays', look: 'heat~chochard', s: 'A piece of chocolate stays in the fridge until tomorrow.', e: 'It stays the same. Nothing warms it, so it does not melt.' },
+  { a: 'same', k: 'ice stays', look: 'heat~trayice', s: 'A tray of ice stays in the freezer all day.', e: 'It stays the same. It stays very cold, so it stays ice.' }, { a: 'same', k: 'butter stays', look: 'heat~butterhard', s: 'Hard butter stays in the cold fridge all day.', e: 'It stays the same. It stays cold, so it stays hard.' }, { a: 'same', k: 'chocolate stays', look: 'heat~chochard', s: 'A hard, cold piece of chocolate stays in the fridge until tomorrow.', e: 'It stays the same. Nothing warms it, so it stays hard.' },
 ];
 const qwaNext = (rng) => { const r = qwaRow(rng, QWA_NEXT); const why = (x) => (x === 'same' ? (r.a === 'dry' ? 'does not fit. Water that sits out does not stay forever.' : `does not fit, because ${r.a === 'melt' ? 'something warm changes it' : 'something very cold changes it'}.`) : x === 'dry' && r.a === 'melt' ? (/butter|choc/.test(r.look) ? `is for something wet, and this is ${/butter/.test(r.look) ? 'hard butter' : 'a hard piece of chocolate'}.` : 'comes later, and only when it is water. First something else happens.') : x === 'melt' && r.a === 'hard' ? 'needs heat, and this one is getting cold.' : x === 'hard' && r.a !== 'same' ? 'needs a cold place, and this one is getting warm.' : r.a === 'same' ? (x === 'melt' ? 'needs heat, and this one stays cold.' : x === 'dry' ? 'is for something wet, and this is hard.' : 'cannot happen now. It is hard already.') : `needs something frozen or hard, and this is ${r.k === 'towel' ? 'only wet' : 'water already'}.`);
   const foils = qwaTwo(rng, ['melt', 'hard', 'dry', 'same'].filter((x) => x !== r.a && !(r.a === 'hard' && x === 'dry'))); return qwaAsk(rng, { story: r.s, prompt: 'What happens to it?', look: r.look, size: 116, answer: QWA_DO[r.a], k: `next ${r.k}`, explain: r.e, wrong: foils.map((x) => [QWA_DO[x], why(x), { melt: 'Melting', hard: 'Getting hard', dry: 'Drying up', same: 'Staying the same' }[x]]) }); };
@@ -45362,11 +45352,11 @@ Object.assign(GENERATORS, {
     const notes = (thing) => (w) => (w === '2' ? { name: 'Two', why: `is too many, because there is just one ${thing}.` } : { name: 'One', why: `is not enough, because there are two ${thing}s, one, two.` });
     const more = [n === 1 ? 'Most people have just one nose.' : 'Most people have two hands, one, two.'];
     if (rng() < 0.6) { const shape = pick(rng, PATTERN_SHAPES); const colour = pick(rng, ['red', 'blue']); const choices = shuffle(rng, ['1', '2']);
-      return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices, answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `There are two ${shape}s. Count them, one, two.`, visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
+      return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices, answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `There are two ${shape}s. Count them, one, two.`, aboutWords: [`${shape} ${n}`], visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
         whyNot: p3WhyNot(choices, String(n), notes(shape)), alsoRight: more }; }
     const choices = shuffle(rng, ['1', '2']);
     return { type: 'choice', story: null, prompt: 'How many dots?', choices, answer: String(n),
-      explain: n === 1 ? 'There is one dot, just one.' : 'There are two dots. Count them, one, two.', visual: { kind: 'dots', count: n }, explainVisual: null,
+      explain: n === 1 ? 'There is one dot, just one.' : 'There are two dots. Count them, one, two.', aboutWords: [`dot ${n}`], visual: { kind: 'dots', count: n }, explainVisual: null,
       whyNot: p3WhyNot(choices, String(n), notes('dot')), alsoRight: more };
   },
 
@@ -45428,14 +45418,14 @@ Object.assign(GENERATORS, {
     const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
     return { type: 'choice', story: null, prompt: 'Tap the one with more dots.', choices, answer: `dots:${big}`,
       whyNot: p3WhyNot(choices, `dots:${big}`, () => ({ name: p3DotsName(small), why: `${small === 1 ? 'is' : 'are'} fewer than ${fsCount(big)} dots, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Five fingers are more than two fingers.'],
-      explain: `${capFirst(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
+      explain: `${capFirst(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
   },
   'p4-tap-fewer-5': (rng) => {
     const small = randInt(rng, 1, 4); const big = randInt(rng, small + 1, 5);   // every pair up to five (pass LU)
     const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
     return { type: 'choice', story: null, prompt: 'Tap the one with fewer dots.', choices, answer: `dots:${small}`,
       whyNot: p3WhyNot(choices, `dots:${small}`, () => ({ name: p3DotsName(big), why: `are more than ${fsCount(small)} ${small === 1 ? 'dot' : 'dots'}, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Two fingers are fewer than five fingers.'],
-      explain: `${capFirst(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots. You count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}, so ${NUMBER_NAMES[small]} ${small === 1 ? 'is' : 'are'} not as many.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
+      explain: `${capFirst(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots. You count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}, so ${NUMBER_NAMES[small]} ${small === 1 ? 'is' : 'are'} not as many.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
   },
   'p3-tap-more': (rng) => {
     // Up to five dots (pass MA): PK3.V.A.8 compares sets of objects up to 5, and the lesson counts each group, so the reason is
@@ -45538,7 +45528,7 @@ Object.assign(GENERATORS, {
     const SKY = ['sun', 'moon', 'cloud'];
     const whyNot = p3WhyNot(choices, `icon:${name}`, (t) => { const w = p3PicWord(t); return { name: p3PicName(t), why: SKY.includes(w) && SKY.includes(name) ? `is up in the sky too, but it is not ${name === 'cloud' ? 'a cloud' : 'the ' + name}.` : `${P3_PIC_FACT[w]}, and you are looking for the ${name}.` }; });
     return { type: 'choice', story: null, prompt: `Tap the ${name}.`, choices, answer: `icon:${name}`, whyNot, alsoRight: [],
-      explain: ({ sun: 'This is the sun. It shines in the day.', moon: 'This is the moon. We often see it at night, and sometimes in the day too.', fish: 'This is a fish. It swims in the water.', tree: 'This is a tree. It grows tall, with a trunk.', cloud: 'This is a cloud. Clouds float high in the sky.', rain: 'This is rain. Rain falls from the clouds.', bird: 'This is a bird. A bird has wings, and most birds can fly.', pizza: 'This is a slice of pizza. We cut a pizza into slices to eat it.', cup: 'This is a cup. We drink from it.', flower: 'This is a flower. It grows on a plant.' })[name], visual: null, explainVisual: null };
+      explain: ({ sun: 'This is the sun. It shines in the day.', moon: 'This is the moon. We often see it at night, and sometimes in the day too.', fish: 'This is a fish. It swims in the water.', tree: 'This is a tree. It grows tall, with a trunk.', cloud: 'This is a cloud. Clouds float high in the sky.', rain: 'This is rain. Rain falls from the clouds.', bird: 'This is a bird. A bird has wings, and most birds can fly.', pizza: 'This is a slice of pizza. We cut a pizza into slices to eat it.', cup: 'This is a cup. We drink from it.', flower: 'This is a flower. It grows on a plant.' })[name], aboutWords: [name], visual: null, explainVisual: null };
   },
   // Circle and square (pass MB): a shape in each of its looks, uncolored, so the bank is the tasks a child meets.
   'p3-tap-shape': (rng) => {
@@ -45591,7 +45581,7 @@ Object.assign(GENERATORS, {
   'p3-tap-ab': (rng) => {
     const L = pick(rng, ['A', 'B']); const other = L === 'A' ? 'B' : 'A'; const choices = shuffle(rng, [L, other]);
     return { type: 'choice', story: null, prompt: `Tap the letter ${L}.`, printed: 'Tap the letter you hear.', choices, answer: L,
-      explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, visual: null, explainVisual: null,
+      explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, aboutWords: [`letter ${L}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [p3AbMore(L)] };
   },
   'p3-name-ab': (rng) => {
@@ -45600,11 +45590,11 @@ Object.assign(GENERATORS, {
       const why = L === 'A' ? 'Its two slanted sides meet at the top, with a bar across, so it is A.' : 'It has two round bumps on one side, so it is B.';
       const choices = shuffle(rng, ['A', 'B']); const w = word.toLowerCase();
       // The other letter by its look, against the look of the word's first letter (pass MH).
-      return { type: 'choice', story: null, prompt: `What letter does ${w} start with?`, choices, answer: L, explain: [word, ' starts with ', L, '. Look at the first letter. ', why].join(''), visual: { kind: 'letters', text: word, highlight: 'first' }, explainVisual: null,
+      return { type: 'choice', story: null, prompt: `What letter does ${w} start with?`, choices, answer: L, explain: [word, ' starts with ', L, '. Look at the first letter. ', why].join(''), aboutWords: [w], visual: { kind: 'letters', text: word, highlight: 'first' }, explainVisual: null,
         whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: o === 'B' ? `has two round bumps, and ${w} starts with a letter that has slanted sides.` : `has slanted sides, and ${w} starts with a letter that has two round bumps.` })), alsoRight: [p3AbMore(L, w)] }; }
     const L = pick(rng, ['A', 'B']); const choices = shuffle(rng, ['A', 'B']);
     return { type: 'choice', story: null, prompt: 'What letter is this?', choices, answer: L,
-      explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, visual: { kind: 'letters', text: L }, explainVisual: null,
+      explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, aboutWords: [`letter ${L}`], visual: { kind: 'letters', text: L }, explainVisual: null,
       whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: `${P3_LETTER_LOOK[o]}, and this letter ${P3_LETTER_LOOK[L]}.` })), alsoRight: [p3AbMore(L)] };
   },
   // A or B found by its look (pass MC). Until pass MC the lesson called A tall, with a bar across the middle, which is just as
@@ -45616,7 +45606,7 @@ Object.assign(GENERATORS, {
     const why = { H: 'The other letter has a bar too, but its sides stand up straight and never meet.', V: 'The sides of the other letter meet at the bottom, and it has no bar.', P: 'The other letter has just one bump.', D: 'The other letter has just one bump.' }[twin];
     const choices = shuffle(rng, [L, twin]);
     return { type: 'choice', story: null, prompt: L === 'A' ? 'Tap the letter with two slanted sides that meet at the top.' : 'Tap the letter with two round bumps on one side.', choices, answer: L,
-      explain: [L === 'A' ? 'This is A. Its two slanted sides meet at the top, with a bar across. ' : 'This is B. It has two round bumps on one side. ', why].join(''), visual: null, explainVisual: null,
+      explain: [L === 'A' ? 'This is A. Its two slanted sides meet at the top, with a bar across. ' : 'This is B. It has two round bumps on one side. ', why].join(''), aboutWords: [`letter ${L}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [p3AbMore(L)] };
   },
   // A or B inside a word, the way a sign shows it (pass MC, the lesson check): the lesson says to look for A and B on signs and in
@@ -45627,7 +45617,7 @@ Object.assign(GENERATORS, {
     // Each other letter of the word by name, and by its look where the lesson teaches it (pass MH); two more sign words with the letter.
     const [x, y] = [...new Set(P3_SIGN_WORDS.filter(([w, l]) => l === L && w !== word).map(([w]) => w.toLowerCase()))];
     return { type: 'choice', story: `Here is the word ${word.toLowerCase()}, the way a sign shows it.`, prompt: `Tap the letter ${L}.`, printed: 'Tap the letter you hear.', choices, answer: L,
-      explain: [`This is the letter ${L}, in the word ${word.toLowerCase()}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'].join(''), visual: { kind: 'letters', text: word }, explainVisual: null,
+      explain: [`This is the letter ${L}, in the word ${word.toLowerCase()}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'].join(''), aboutWords: [word.toLowerCase()], visual: { kind: 'letters', text: word }, explainVisual: null,
       whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [`You can find ${L} in ${x} and ${y} too.`] };
   },
   // A or B beside a letter that looks a little like it (pass MC): H has a bar too, but its two sides stand up straight and never
@@ -45640,7 +45630,7 @@ Object.assign(GENERATORS, {
     const why = { H: 'The other letter has a bar too, but its sides stand up straight and never meet.', V: 'The sides of the other letter meet at the bottom, and it has no bar.', P: 'The other letter has just one bump.', D: 'The other letter has just one bump.' }[twin];
     const choices = shuffle(rng, [L, twin]);
     return { type: 'choice', story: `One of these is the letter ${L}, and the other only looks a little like it.`, prompt: `Tap the letter ${L}.`, printedStory: 'One of these is the letter you hear, and the other only looks a little like it.', printed: 'Tap the letter you hear.', choices, answer: L,
-      explain: [`This is ${L}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across. ' : 'It has two round bumps on one side. ', why].join(''), visual: null, explainVisual: null,
+      explain: [`This is ${L}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across. ' : 'It has two round bumps on one side. ', why].join(''), aboutWords: [`letter ${L}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [p3AbMore(L)] };
   },
 
@@ -45673,7 +45663,7 @@ Object.assign(GENERATORS, {
   'p3-tap-by-clue': (rng) => {
     const [clue, a, wrongs, why] = pick(rng, LT_CLUES); const others = shuffle(rng, wrongs).slice(0, 2);
     const choices = shuffle(rng, [a, ...others].map((x) => 'icon:' + x));
-    return { type: 'choice', story: null, prompt: `Tap the one ${clue}.`, choices, answer: 'icon:' + a, explain: why, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `Tap the one ${clue}.`, choices, answer: 'icon:' + a, explain: why, aboutWords: [a], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, 'icon:' + a, (t) => ({ name: p3PicName(t), why: `${P3_PIC_FACT[p3PicWord(t)]}, but ${LT_NOT[a]}.` })), alsoRight: LT_MORE[a] || [] };
   },
   // Up in the sky or down in the water (the lesson's two lines; P-MATH 10's spatial words). A bird, rain and a tall tree are
@@ -45684,13 +45674,13 @@ Object.assign(GENERATORS, {
       const choices = shuffle(rng, [a, ...others].map((x) => 'icon:' + x));
       // A wrong picture by what it is, and where it is not (pass MH); the other two sky things as further examples.
       return { type: 'choice', story: null, prompt: 'Tap the one that is up in the sky.', choices, answer: 'icon:' + a,
-        explain: ({ sun: 'The sun is up in the sky.', moon: 'The moon is up in the sky.', cloud: 'Clouds float high up in the sky.' })[a], visual: null, explainVisual: null,
+        explain: ({ sun: 'The sun is up in the sky.', moon: 'The moon is up in the sky.', cloud: 'Clouds float high up in the sky.' })[a], aboutWords: [a], visual: null, explainVisual: null,
         whyNot: p3WhyNot(choices, 'icon:' + a, (t) => ({ name: p3PicName(t), why: `${LT_UP_NOT[p3PicWord(t)]}.` })),
         alsoRight: [({ sun: 'The moon and the clouds are up in the sky too.', moon: 'The sun and the clouds are up in the sky too.', cloud: 'The sun and the moon are up in the sky too.' })[a]] };
     }
     const others = shuffle(rng, ['sun', 'moon', 'cloud', 'tree', 'pizza']).slice(0, 2);
     const choices = shuffle(rng, ['fish', ...others].map((x) => 'icon:' + x));
-    return { type: 'choice', story: null, prompt: 'Tap the one that is down in the water.', choices, answer: 'icon:fish', explain: 'A fish is down in the water, where it swims.', visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: 'Tap the one that is down in the water.', choices, answer: 'icon:fish', explain: 'A fish is down in the water, where it swims.', aboutWords: ['fish'], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, 'icon:fish', (t) => ({ name: p3PicName(t), why: `${LT_DOWN_NOT[p3PicWord(t)]}.` })), alsoRight: [] };
   },
 });
@@ -45740,6 +45730,15 @@ const luTapThemed = (rng, theme, avoid = {}) => {
     explain: `This is ${aOrAn(a)} ${a}.`, visual: null, explainVisual: null };
 };
 // Find the one picture with a property the lesson named (the second item); wrong choices come from the list beside it.
+// What an older pre-K question is about (pass RB, EARMARKS L83). In plain terms: a round asks about each thing once while it can (aboutWords,
+// buildAttempt), so each question names its thing. aboutNamed finds that thing in the question's own words, the first on the list that they say,
+// one or more of it (a book, the crayons), so a key can never say another thing than its question does; turn and helps stand last, for a
+// question that names no thing. talkAbout does the same for Talking with a friend, whose questions are about a rule and not a thing.
+const ABOUT_THINGS = ['slide', 'swing', 'crayon', 'book', 'blocks', 'ball', 'water', 'bunny', 'shoe', 'story', 'sticker', 'crackers', 'coat', 'toy', 'snack', 'talking', 'helps', 'turn'];
+const aboutNamed = (words) => ABOUT_THINGS.filter((t) => new RegExp(`\\b${t.replace(/s$/, '')}s?\\b`).test(words)).slice(0, 1);
+const talkAbout = (words) => (/\bbye\b/.test(words) ? ['hi', 'bye'] : /\bclose\b/.test(words) ? ['how close'] : /\bturn\b|\bstops\b/.test(words) ? ['turn to talk'] : /\blistening\b/.test(words) ? ['listening'] : ['while a friend talks']);
+// A matching question is about its answer, the shape or the solid to tap (the same one, or the different one).
+const matchAbout = (bank) => (rng) => { const q = bank(rng); return { ...q, aboutWords: [`match ${q.answer.split(':')[1].split('#')[0]}`] }; };
 const luFindBy = (rng, rows, kind, ask) => {
   const [has, a, wrong] = pick(rng, rows); const others = shuffle(rng, wrong).slice(0, 2);
   return { has, a, prompt: `${ask} ${has}?`, choices: shuffle(rng, [a, ...others].map((x) => `${kind}:${x}`)), answer: `${kind}:${a}` };
@@ -45751,7 +45750,7 @@ Object.assign(GENERATORS, {
     const anchor = { red: 'a strawberry', blue: 'the sky on a sunny day', yellow: 'a banana', green: 'the grass' }[c] === thing;
     const choices = shuffle(rng, COLOURS.filter((x) => x !== left));
     return { type: 'choice', story: null, prompt: `What color is ${thing}?`, choices, answer: c,
-      explain: anchor ? `${luCap(thing)} is ${c}.` : `${luCap(thing)} is ${luColourOf(thing, c)}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
+      explain: anchor ? `${luCap(thing)} is ${c}.` : `${luCap(thing)} is ${luColourOf(thing, c)}, ${EARLY_COLOR_LIKE[c]}.`, aboutWords: [`match ${c}`], visual: null, explainVisual: null,
       // A wrong color by the thing it is the color of, and not the color of the thing asked (pass NZ, round one's lesson read L2): "and
       // the ocean is often blue" named the answer while two choices were open, so the rule that holds such a reason back silenced every
       // first wrong tap, and the child heard only "Not that one."
@@ -45767,20 +45766,20 @@ Object.assign(GENERATORS, {
     const others = also ? [also, pick(rng, ['train', 'car'])] : shuffle(rng, LU_VEHICLE_WHERE.filter((x) => x[1] !== v && !(LU_VEHICLE_NOT[v] || []).includes(x[1]))).slice(0, 2).map((x) => x[1]);
     const choices = shuffle(rng, [v, ...others].map((x) => `art:${x}`));
     return { type: 'choice', story: null, prompt: `Which one ${where}?`, choices, answer: `art:${v}`,
-      explain: `A ${v} ${where}.`, visual: null, explainVisual: null,
+      explain: `A ${v} ${where}.`, aboutWords: [`match ${v}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, `art:${v}`, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not the one that ${where}.` })), alsoRight: [] };
   },
   // Since pass NZ (EARMARKS A181) a wrong tap hears where the tapped vehicle goes and that it is not the one asked, never where the
   // answer goes: with two choices still open, "and a boat goes on the water" pointed at the boat by the water drawn under it.
   'pm-tap-vehicle': (rng) => { const q = luTapThemed(rng, MATCH_THEMES.vehicles); const a = p3PicWord(q.answer);
-    return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not ${aOrAn(a)} ${a}.` })), alsoRight: [] }; },
+    return { ...q, aboutWords: [`match ${a}`], whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not ${aOrAn(a)} ${a}.` })), alsoRight: [] }; },
   'pm-thing-part': (rng) => {
     const f = luFindBy(rng, LU_THING_PARTS, 'art', 'Which one');
-    return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `The ${f.a} ${f.has}.`, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `The ${f.a} ${f.has}.`, aboutWords: [`match ${f.a}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(f.choices, f.answer, (t) => ({ name: p3PicName(t), why: `${FS_THING_HAS[p3PicWord(t)]}, and the ${f.a} ${f.has}.` })), alsoRight: [] };
   },
   'pm-tap-water': (rng) => { const q = luTapThemed(rng, MATCH_THEMES.water); const a = p3PicWord(q.answer);
-    return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `does not look like ${aOrAn(a)} ${a}.` })), alsoRight: [] }; },
+    return { ...q, aboutWords: [`match ${a}`], whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `does not look like ${aOrAn(a)} ${a}.` })), alsoRight: [] }; },
   'pm-water-facts': (rng) => {
     const [prompt, a, explain, wrongWhy] = pick(rng, [
       ['Which one breathes air, the whale or the fish?', 'whale', 'A whale breathes air. It comes up to the top of the water to breathe, and a fish breathes under the water.', 'breathes under the water, and a whale comes up to breathe air.'],
@@ -45789,7 +45788,7 @@ Object.assign(GENERATORS, {
       ['Which one is much smaller in real life, the whale or the fish?', 'fish', 'Most fish are much, much smaller than a whale.', 'is much, much bigger than most fish in real life.'],
     ]);
     const choices = shuffle(rng, ['pic:whale', 'pic:fish']);
-    return { type: 'choice', story: null, prompt, choices, answer: `pic:${a}`, explain, visual: null, explainVisual: { kind: 'pic', name: a },
+    return { type: 'choice', story: null, prompt, choices, answer: `pic:${a}`, explain, aboutWords: ['match whale', 'match fish'], visual: null, explainVisual: { kind: 'pic', name: a },
       whyNot: p3WhyNot(choices, `pic:${a}`, (t) => ({ name: p3PicName(t), why: wrongWhy })), alsoRight: [] };
   },
   'pm-land-ears': (rng) => {
@@ -45799,20 +45798,20 @@ Object.assign(GENERATORS, {
     // feathers a child could fairly call pointy ears, so a fox's pointy ears are asked against the bear and the snail alone.
     const EARS = { bear: 'has round ears', rabbit: 'has long ears', fox: 'has pointy ears', cat: 'has pointy ears', snail: 'has no ears and no legs' };
     return { type: 'choice', story: null, prompt: `Which one ${has}?`, choices, answer: `pic:${a}`,
-      explain: why, visual: null, explainVisual: { kind: 'pic', name: a },
+      explain: why, aboutWords: [`match ${a}`, `match ${has.replace(/^has/, 'have')}`], visual: null, explainVisual: { kind: 'pic', name: a },
       whyNot: p3WhyNot(choices, `pic:${a}`, (t) => { const x = p3PicWord(t); return { name: p3PicName(t), why: a === 'snail' ? 'has four legs, and a snail has no legs and slides along on one flat foot.' : `${EARS[x]}, and a ${a} ${has}.` }; }), alsoRight: [] };
   },
   'pm-shape-corners': (rng) => {
     const f = luFindBy(rng, LU_CORNERS, 'shape', 'Which shape'); const lead = f.a === 'rectangle' ? 'A long rectangle' : 'A ' + f.a;
-    return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `${lead} ${f.has}.`, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `${lead} ${f.has}.`, aboutWords: [`match ${f.a}`, `match ${f.has.replace(/^has/, 'have')}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(f.choices, f.answer, (t) => ({ name: `The ${p3ShapeOf(t)}`, why: fsShapeWhy(p3ShapeOf(t), f.a, FS_ASKED[f.a]) })), alsoRight: [] };
   },
   'pm-tap-shape': (rng) => { const q = luTapThemed(rng, MATCH_THEMES.shapes, { rectangle: ['square'] }); const a = p3ShapeOf(q.answer);
-    return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: `The ${p3ShapeOf(t)}`, why: fsShapeWhy(p3ShapeOf(t), a) })), alsoRight: [] }; },
+    return { ...q, aboutWords: [`match ${a}`], whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: `The ${p3ShapeOf(t)}`, why: fsShapeWhy(p3ShapeOf(t), a) })), alsoRight: [] }; },
   'pm-solid-like': (rng) => {
     const [thing, s] = pick(rng, LU_SOLID_LIKE); const others = shuffle(rng, LU_SOLID_LIKE.filter((x) => x[1] !== s)).slice(0, 2).map((x) => x[1]); const choices = shuffle(rng, [s, ...others].map((x) => `solid:${x}`));
     return { type: 'choice', story: null, prompt: `Which shape is like ${thing}?`, choices, answer: `solid:${s}`,
-      explain: `A ${s} is like ${thing}.`, visual: null, explainVisual: null,
+      explain: `A ${s} is like ${thing}.`, aboutWords: [...new Set([`match ${s}`, `match ${thing.split(' ').pop()}`])], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, `solid:${s}`, (t) => { const x = String(t).slice(6); return { name: FS_SOLID_NAME(t), why: `${FS_SOLID_LIKE[x]}, and a ${s} ${FS_SOLID_LIKE[s]}.` }; }), alsoRight: [] };
   },
   'pm-solid-do': (rng) => {
@@ -45829,14 +45828,14 @@ Object.assign(GENERATORS, {
     const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
     return { type: 'choice', story: null, prompt: 'Count each group, because these two are almost the same, then tap the group with more.', choices, answer: `dots:${big}`,
       whyNot: p3WhyNot(choices, `dots:${big}`, () => ({ name: p3DotsName(small), why: `${small === 1 ? 'is' : 'are'} fewer than ${fsCount(big)} dots, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Four dots lined up with three dots, one with one, have one left over, so four dots are more.'],
-      explain: `Count each group, ${countUp(big)}, and ${countUp(small)}. ${luCap(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
+      explain: `Count each group, ${countUp(big)}, and ${countUp(small)}. ${luCap(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
   },
   'p4-fewer-close': (rng) => {
     const small = randInt(rng, 1, 4); const big = small + 1;
     const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
     return { type: 'choice', story: null, prompt: 'Count each group, because these two are almost the same, then tap the group with fewer.', choices, answer: `dots:${small}`,
       whyNot: p3WhyNot(choices, `dots:${small}`, () => ({ name: p3DotsName(big), why: `are more than ${fsCount(small)} ${small === 1 ? 'dot' : 'dots'}, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Four dots lined up with three dots, one with one, have one left over, so three dots are fewer.'],
-      explain: `Count each group, ${countUp(small)}, and ${countUp(big)}. ${luCap(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
+      explain: `Count each group, ${countUp(small)}, and ${countUp(big)}. ${luCap(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
   },
   // A group that looks like more (EARMARKS A7, pass ML; Head Start's 48 to 60 month progression for P-MATH 4, "Counts to determine
   // and compare number amounts even when the larger group's objects are smaller in size"): the two traps the lesson teaches, a
@@ -45860,7 +45859,7 @@ Object.assign(GENERATORS, {
         return { name: fsLookName(t), why: `${verb} ${k < K ? 'fewer' : 'more'}, because you count past ${fsCount(Math.min(k, K))} to get to ${fsCount(Math.max(k, K))}.` }; }),
       // More right answers are the lesson's own examples (round one's screen check, pass MO: "so count to be sure" was a tip).
       alsoRight: [row ? 'Four dots close together are more than three dots in a long row.' : 'Five little strawberries are more than three big ones, even though the big ones take up more room.'],
-      explain: `Count each group, ${countUp(n)}, and ${countUp(m)}. ${compare}. ${close}`, visual: null,
+      explain: `Count each group, ${countUp(n)}, and ${countUp(m)}. ${compare}. ${close}`, aboutWords: [`${lo} and ${hi} dots`], visual: null,
       explainVisual: { kind: 'pair', stack: true, a: lookVisual(tA), b: lookVisual(tB) } };
   },
 });
@@ -45962,9 +45961,9 @@ Object.assign(GENERATORS, {
     const notes = (thing) => (w) => { const k = Number(w); const many = n === 1 ? `there is just one ${thing}` : `there are ${NUMBER_NAMES[n]} ${thing}s, ${countUp(n)}`; return { name: capFirst(NUMBER_NAMES[k]), why: `is ${k > n ? 'too many' : 'not enough'}, because ${many}.` }; };
     const more = [['Hold up one finger, just one.', 'Hold up two fingers, one, two.', 'Clap three times, one, two, three.'][n - 1]];
     if (rng() < 0.6) { const shape = pick(rng, PATTERN_SHAPES); const colour = pick(rng, ['red', 'blue', 'green']);
-      return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} ${shape}s.`, visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
+      return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} ${shape}s.`, aboutWords: [`${shape} ${n}`], visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
         whyNot: p3WhyNot(['1', '2', '3'], String(n), notes(shape)), alsoRight: more }; }
-    return { type: 'choice', story: null, prompt: 'How many dots?', choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? 'There is one dot, just one.' : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} dots.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+    return { type: 'choice', story: null, prompt: 'How many dots?', choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? 'There is one dot, just one.' : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} dots.`, aboutWords: [`dot ${n}`], visual: { kind: 'dots', count: n }, explainVisual: null,
       whyNot: p3WhyNot(['1', '2', '3'], String(n), notes('dot')), alsoRight: more };
   },
   // Zero to three (pass QX, the second lesson read; PK4 V.A.5's zero). In plain terms: half the time a plate holds some crackers or none, and the child taps
@@ -45979,13 +45978,13 @@ Object.assign(GENERATORS, {
   // wording, so one moment is one question however its buttons fall (as the size lessons' animals are, lvList above).
   'pk-turn-or-share': (rng) => { const [story, answer, act, more] = pick(rng, LV_TURN_OR_SHARE); const choices = shuffle(rng, ['Taking turns', 'Sharing']);
     return { type: 'choice', story, prompt: 'Is this taking turns or sharing?', choices, answer,
-      explain: `${act}, so this is ${answer === 'Taking turns' ? 'taking turns' : 'sharing'}.`, visual: null, explainVisual: null,
+      explain: `${act}, so this is ${answer === 'Taking turns' ? 'taking turns' : 'sharing'}.`, aboutWords: aboutNamed(story), visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (w) => ({ name: w, why: w === 'Sharing' ? 'would mean both use it at the same time, but here one goes first.' : 'would mean one goes first, but here both use it at the same time.' })),
       alsoRight: [more] }; },
   // One sentence (EARMARKS L11, pass ML): the moment is said inside the question.
   'pk-while-waiting': (rng) => { const place = pick(rng, LV_WAIT_PLACES); const [answer, why] = pick(rng, LV_WAIT_RIGHT); const wrong = pick(rng, LV_WAIT_WRONG);
     const choices = shuffle(rng, [answer, wrong]);
-    return { type: 'choice', story: null, prompt: `What can you do while your friend has a turn ${place === 'the red crayon' ? 'with' : 'on'} ${place} and you wait?`, choices, answer, explain: why, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `What can you do while your friend has a turn ${place === 'the red crayon' ? 'with' : 'on'} ${place} and you wait?`, choices, answer, explain: why, aboutWords: [answer.toLowerCase()], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (w) => ({ name: LV_WAIT_WRONG_WHY[w][0], why: LV_WAIT_WRONG_WHY[w][1] })), alsoRight: [LV_WAIT_MORE[answer]] }; },
   'pk-helper-where': (rng) => { const [prompt, answer, explain] = pick(rng, LV_HELPER_PLACES); const choices = helperChoices(rng, answer, prompt);
     return { type: 'choice', story: null, prompt, choices, answer, explain, visual: null, explainVisual: null, asksFirstOf: [helperAsk(prompt)],
@@ -53151,7 +53150,7 @@ const talkOwnNews = (said) => TK_SAY_BACK.filter(([s]) => s !== said).map(([s]) 
 // Since pass NZ's round one (its lesson read L3) the listen row asks in its line's words, "When your friend is talking, is it kind to
 // listen?": three No rows said friend is and no Yes row did, so a child who answered No whenever a question said those two words was right
 // 87.5 percent of the time (EARMARKS A178's two-word reads); now 75.9, as its best one word.
-const TK_YESNO = [['When your friend is talking, do you talk at the same time?', 'No', 'No. Wait until your friend stops, and then it is your turn.', 'would mean you talk at the same time, but you wait and listen while your friend talks.'], ['Is it kind to wait until your friend stops talking?', 'Yes', 'Yes. When your friend stops, it is your turn to talk.', 'would mean it is not kind to wait, but it is.'], ['When your friend is talking, is it kind to listen?', 'Yes', 'Yes. Your friend talks, and you listen. Then it is your turn.', 'would mean it is not kind to listen, but it is.'], ['When your teacher stops talking, is it your turn to talk?', 'Yes', 'Yes. You take turns talking with grown-ups you know too, like your teacher. Your teacher talks, and then it is your turn.', 'would mean it is not your turn, but your teacher talks, and then it is your turn.'], ["Is right in your friend's face too close?", 'Yes', "Yes. Right in your friend's face is too close. Stand close enough to hear, and give your friend some room.", "would mean it is not too close, but right in your friend's face is too close."], ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn.', 'would mean it is kind to shout, but shouting while your friend talks is not kind.'], ['When your friend is talking, is it your turn to talk?', 'No', 'No. When your friend is talking, wait and listen. When your friend stops, it is your turn.', 'would mean it is your turn, but your friend is still talking.'], ['Do you say bye to start talking with a friend?', 'No', 'No. Say hi to start talking, and say bye when you are done.', 'would mean bye starts talking, but hi starts it, and bye is for when you are done.']];
+const TK_YESNO = [['When your friend is talking, do you talk at the same time?', 'No', 'No. Wait until your friend stops, and then it is your turn.', 'would mean you talk at the same time, but you wait and listen while your friend talks.'], ['Is it kind to wait until your friend stops talking?', 'Yes', 'Yes. When your friend stops, it is your turn to talk.', 'would mean it is not kind to wait, but it is.'], ['When your friend is talking, is it kind to listen?', 'Yes', 'Yes. Your friend talks, and you listen. Then it is your turn.', 'would mean it is not kind to listen, but it is.'], ['You and your teacher are talking. Your teacher stops. Is it your turn to talk now?', 'Yes', 'Yes. You take turns talking with grown-ups you know too, like your teacher. Your teacher talks, and then it is your turn.', 'would mean it is not your turn, but your teacher talks, and then it is your turn.'], ["Is right in your friend's face too close?", 'Yes', "Yes. Right in your friend's face is too close. Stand close enough to hear, and give your friend some room.", "would mean it is not too close, but right in your friend's face is too close."], ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn.', 'would mean it is kind to shout, but shouting while your friend talks is not kind.'], ['When your friend is talking, is it your turn to talk?', 'No', 'No. When your friend is talking, wait and listen. When your friend stops, it is your turn.', 'would mean it is your turn, but your friend is still talking.'], ['Do you say bye to start talking with a friend?', 'No', 'No. Say hi to start talking, and say bye when you are done.', 'would mean bye starts talking, but hi starts it, and bye is for when you are done.']];
 // Talking with a friend (pass MR, Q70): how close to stand, from the lesson's bubble of space. Two questions with two answers, so
 // the answer is never the same one every time.
 const TK_ROOM = [['How close can you stand when you talk with a friend?', 'Close enough to hear', "Right in your friend's face", "Close enough to hear. Give your friend some room, like a bubble of space around each of you."], ['Your friend is talking with you. Where is too close?', "Right in your friend's face", 'Close enough to hear', "Right in your friend's face is too close. Stand close enough to hear, and give your friend some room."]];
@@ -53672,7 +53671,7 @@ Object.assign(GENERATORS, {
   // Talking with a friend: what to do while a friend talks.
   'p3-talk-listen': (rng) => {
     const [ask, right, wrong, explain] = pick(rng, TK_LISTEN); const choices = shuffle(rng, [right, wrong]);
-    return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, aboutWords: talkAbout(ask), visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: TK_WRONG_WHY[wrong][0], why: TK_WRONG_WHY[wrong][1] } }, alsoRight: [] };
   },
   // Talking with a friend: whose turn it is, with a friend, a teacher or Grandma.
@@ -53680,7 +53679,7 @@ Object.assign(GENERATORS, {
     const [who, theirs] = pick(rng, TK_TURN); const youJust = rng() < 0.5; const answer = youJust ? theirs : 'Your turn'; const choices = shuffle(rng, ['Your turn', theirs]);
     const them = who === 'Grandma' ? 'Grandma' : who;
     return { type: 'choice', story: `You and ${who} are taking turns talking, and ${youJust ? 'you' : them} just stopped talking.`, prompt: 'Whose turn is it now?', choices, answer,
-      explain: youJust ? `${theirs}. You talked, so now ${them} talks, and you listen.` : `Your turn. ${capFirst(them)} talked, so now it is your turn to talk.`, visual: null, explainVisual: null,
+      explain: youJust ? `${theirs}. You talked, so now ${them} talks, and you listen.` : `Your turn. ${capFirst(them)} talked, so now it is your turn to talk.`, aboutWords: talkAbout('Whose turn is it now?'), visual: null, explainVisual: null,
       whyNot: { [youJust ? 'Your turn' : theirs]: { name: youJust ? 'Your turn' : theirs, why: youJust ? 'came before, since you just talked.' : `came before, since ${them} just talked.` } }, alsoRight: [] };
   },
   // Talking with a friend: something to say back about what the friend said. Since pass NY (EARMARKS A181) the wrong reply is another
@@ -53698,20 +53697,20 @@ Object.assign(GENERATORS, {
   'p3-talk-hi-bye': (rng) => {
     const start = rng() < 0.5; const answer = start ? 'Hi!' : 'Bye!'; const choices = shuffle(rng, ['Hi!', 'Bye!']);
     return { type: 'choice', story: null, prompt: start ? 'What can you say to start talking with a friend?' : 'What can you say when you are done talking?', choices, answer,
-      explain: start ? 'Hi! You can say hi to start talking, and your friend says hi back.' : 'Bye! You can say bye when you are done talking.', visual: null, explainVisual: null,
+      explain: start ? 'Hi! You can say hi to start talking, and your friend says hi back.' : 'Bye! You can say bye when you are done talking.', aboutWords: [start ? 'hi' : 'bye'], visual: null, explainVisual: null,
       whyNot: start ? { 'Bye!': { name: 'Bye', why: 'is for when you are done talking.' } } : { 'Hi!': { name: 'Hi', why: 'is for when you start talking.' } }, alsoRight: [] };
   },
   // Talking with a friend: yes or no about each rule.
   'p3-talk-yesno': (rng) => {
     const [ask, answer, explain, why] = pick(rng, TK_YESNO); const choices = yesNo(rng); const wrong = answer === 'Yes' ? 'No' : 'Yes';
-    return { type: 'choice', story: null, prompt: ask, choices, answer, explain, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: ask, choices, answer, explain, aboutWords: talkAbout(ask), visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
   },
   // Talking with a friend (pass MR): how close to stand when you talk, close enough to hear with some room, never right in a friend's
   // face.
   'p3-talk-room': (rng) => {
     const [ask, right, wrong, explain] = pick(rng, TK_ROOM); const choices = shuffle(rng, [right, wrong]);
-    return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, aboutWords: talkAbout(ask), visual: null, explainVisual: null,
       whyNot: { [wrong]: { name: TK_ROOM_WHY[wrong][0], why: TK_ROOM_WHY[wrong][1] } }, alsoRight: [] };
   },
   // Talk about it (pass MR): what a friend is talking about, tapped by its picture, so a child knows what to say something about.
@@ -59043,7 +59042,7 @@ const P4_PLAY_YESNO = [
   ['Can grabbing a friend\'s toy make your friend feel mad?', 'Yes', 'Yes. Grabbing a friend\'s toy is not kind, and it can make your friend feel mad.', 'would mean grabbing cannot make your friend feel mad, but it can.', null],
   ['Is grabbing a friend\'s toy a friendly way to start?', 'No', 'No. Grabbing a friend\'s toy is not kind. Asking is a friendly way to start.', 'would mean grabbing is a friendly way to start, but it is not kind.', 'Shouting while your friend talks is not kind, either.'],
   ['Can a mad face say, I am happy to play with you?', 'No', 'No. A mad face does not say, I am happy to play with you. A happy face with a smile does.', 'would mean a mad face says, I am happy to play, but a smile does.', 'A sad or scared face does not say it, either.'],
-  ['When your friend talks, is it your turn?', 'No', 'No. When your friend talks, listen. Then it is your turn to talk.', 'would mean you talk while your friend talks, but you listen first.', null],
+  ['When your friend talks, is it your turn to talk?', 'No', 'No. When your friend talks, listen. Then it is your turn to talk.', 'would mean you talk while your friend talks, but you listen first.', null],
   ['If a new friend says, no thanks, is it okay to grab the toy?', 'No', 'No. Grabbing is not kind. You can play on the slide near your teacher, play something else, or ask another friend.', 'would mean grabbing the toy is okay, but grabbing is not kind.', 'Shouting while your friend talks is not kind, either.'],
 ];
 // Let's play together (pass MR, Q70): the face that says, I am happy to play with you, the face a kind word brings and the face for
@@ -59418,7 +59417,7 @@ Object.assign(GENERATORS, {
       ['someone hands you a cracker', 'Thank you', 'Please', 'We say thank you when someone gives us something. It shows we are glad.', 'is the word for asking, and someone gave you a cracker.'],
       ['a friend shares a toy with you', 'Thank you', 'Please', 'We say thank you when someone shares with us. It shows we are glad.', 'is the word for asking, and your friend shared a toy with you.']]);
     const choices = shuffle(rng, [c[1], c[2]]);
-    return { type: 'choice', story: null, prompt: `What do you say when ${c[0]}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `What do you say when ${c[0]}?`, choices, answer: c[1], explain: c[3], aboutWords: aboutNamed(c[0]), visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, c[1], (w) => ({ name: `Saying ${w.toLowerCase()}`, why: c[4] })),
       alsoRight: [c[1] === 'Please' ? 'When you would like a snack, hold out your plate and say please.' : 'When you get your snack, say thank you.'] }; },
   // Big and little in the lesson's own words, lots of room and just a little room (pass MH).
@@ -59437,10 +59436,10 @@ Object.assign(GENERATORS, {
   // day, which no line of either lesson said.
   'pk-turn-choice': (rng) => { const c = pick(rng, [['you and a friend both want the slide', 'Take turns', 'Push to go first', 'You take turns on the slide, so you both get to play.', 'Pushing to go first', 'can hurt your friend, so it is not kind.', 'Taking turns works with the swing and a new book too.'], ['you and a friend both want the same book', 'Take turns', 'Grab it', 'You take turns with the book, so you both get to read it.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.', 'Taking turns works with the slide and the swing too.'], ['there is one box of blocks and two of you', 'Share it', 'Keep it all', 'You share the blocks, so you can both build.', 'Keeping it all', 'leaves your friend with nothing to build, so it is not kind.', 'Two friends can share one ball and both play at the same time.'], ['you have a box of crayons and a friend has none', 'Share it', 'Hide it', 'You share the box of crayons, so your friend can draw too.', 'Hiding it', 'leaves your friend with nothing to draw with, so it is not kind.', 'Two friends can share one ball and both play at the same time.'], ['you and a friend both want the swing', 'Take turns', 'Grab it', 'You take turns on the swing, so you both get to play.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.', 'Taking turns works with the slide and a new book too.'], ['you and a friend both want the red crayon', 'Take turns', 'Grab it', 'You take turns with the red crayon, so you both get to draw.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.', 'Taking turns works with the slide, the swing and a new book too.'], ['two friends want to play with one ball', 'Share it', 'Hide it', 'They share the ball, so both friends get to play.', 'Hiding it', 'leaves one friend with no ball to play with, so it is not kind.', 'Two friends can share a box of blocks, so they can both build.']]);
     const choices = shuffle(rng, [c[1], c[2]]);
-    return { type: 'choice', story: null, prompt: `What is the kind thing to do when ${c[0]}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `What is the kind thing to do when ${c[0]}?`, choices, answer: c[1], explain: c[3], aboutWords: aboutNamed(c[0]), visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, c[1], () => ({ name: c[4], why: c[5] })), alsoRight: [c[6]] }; },
   'pk-whose-turn': (rng) => { const first = randInt(rng, 0, 1) === 1; const done = first ? 'Sam' : 'Ana'; const next = first ? 'Ana' : 'Sam';
-    return { type: 'choice', story: null, prompt: `${done} had a turn and is done, so whose turn is next?`, choices: ['Sam', 'Ana'], answer: next, explain: `${done} had a turn, so ${next} is next.`, visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `${done} had a turn and is done, so whose turn is next?`, choices: ['Sam', 'Ana'], answer: next, explain: `${done} had a turn, so ${next} is next.`, aboutWords: ['next turn'], visual: null, explainVisual: null,
       whyNot: p3WhyNot(['Sam', 'Ana'], next, (w) => ({ name: w, why: 'just had a turn, so now it is the other friend\'s turn.' })), alsoRight: ['First one friend swings while the other waits, and then they swap.'] }; },
   'ck-job-tool': (rng) => { const c = pick(rng, [['Who uses a hose?', 'Firefighter'], ['Who uses a stethoscope?', 'Doctor'], ['Who writes on a whiteboard?', 'Teacher'], ['Who drives a mail truck?', 'Mail carrier']]);
     const choices = helperChoices(rng, c[1], c[0]);
@@ -59457,7 +59456,7 @@ Object.assign(GENERATORS, {
       whyNot: p3WhyNot(choices, c[1], (h) => ({ name: fsHelperName(h), why: fsHelperWhy(h) })), alsoRight: CIV_TOOL_WHY[c[1]] ? [CIV_TOOL_WHY[c[1]]] : [] }; },
   // One sentence (EARMARKS L11, pass ML): What is the good choice when someone is talking?
   'ck-good-choice': (rng) => { const c = pick(rng, CIV_GOOD_CHOICES); const choices = shuffle(rng, [c[1], c[2]]);
-    return { type: 'choice', story: null, prompt: `What is the good choice when ${c[0].charAt(0).toLowerCase()}${c[0].slice(1).replace(/\.$/, '')}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `What is the good choice when ${c[0].charAt(0).toLowerCase()}${c[0].slice(1).replace(/\.$/, '')}?`, choices, answer: c[1], explain: c[3], aboutWords: aboutNamed(c[0]), visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, c[1], (w) => ({ name: CIV_GOOD_NOT[w][0], why: CIV_GOOD_NOT[w][1] })), alsoRight: CIV_GOOD_NOT[c[2]][2] ? [CIV_GOOD_NOT[c[2]][2]] : [] }; },
   'c2-then-or-now': (rng) => { const c = pick(rng, CIV_THEN_NOW); return { type: 'choice', story: `${c[0]}.`, prompt: 'Is this from then or from now?', choices: ['Then', 'Now'], answer: c[1], explain: c[1] === 'Then' ? `${c[0]} is how people did it long ago.` : `${c[0]} is something people do today.`, visual: null, explainVisual: null }; },
   'c2-timeline-order': (rng) => { const born = 2010 + randInt(rng, 0, 8); const school = born + 5; const bike = school + randInt(rng, 1, 2);
@@ -63490,7 +63489,7 @@ function oo2Tell(rng) { const s = pick(rng, OO2_SCENES); const S = OO2_SIGHTS[s]
 // often as the next, though the pictures hold more questions of one word than another. The picture is drawn a little small (size), so Check
 // answer stays above a short phone's fold under a story of two sentences (round two's screen read, its M3), and the prints in the sand a
 // little smaller again, since their story takes a third line.
-function oo2Word4(rng) { const w = pick(rng, Object.keys(OO2_WORDS4)); const s = pick(rng, OO2_SCENES.filter((x) => OO2_SIGHTS[x].w === w)); const S = OO2_SIGHTS[s]; const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w)).slice(0, 2);
+function oo2Word4(rng) { const w = pick(rng, Object.keys(OO2_WORDS4)); const s = pick(rng, OO2_SCENES.filter((x) => OO2_SIGHTS[x].w === w)); const S = OO2_SIGHTS[s]; const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w && !(s === 'prints-paw' && x === 'what'))).slice(0, 2); // never What beside the paw prints: what animal made them? is a good question too
   return { type: 'choice', story: `${S.sees} Quinn wants to know ${S.wants}.`, prompt: `Which word asks ${OO2_WORDS4[w]}?`, choices: shuffle(rng, [w, ...others].map(capFirst)), answer: capFirst(w), aboutWords: [`oo2 word ${s}`], ...oo2Across(OO2_B4, 'word', [s]),
     explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s, size: /^prints-/.test(s) ? 136 : 180 }, explainVisual: null,
     whyNot: Object.fromEntries(others.map((x) => [capFirst(x), { name: capFirst(x), why: `asks ${OO2_WORDS4[x]}, and Quinn wants to know ${S.wants}.` }])), alsoRight: [] }; }
@@ -64747,7 +64746,7 @@ function qweThen(rng) { const [k, show, q, a, wrong, say] = pick(rng, QWE_THEN);
 const QWE_HELPS = { grow: ['It gives them food to grow', 'would be right if the parent brought food or milk.'], warm: ['It keeps them warm', 'would be right if the parent held them close, or sat on them.'], safe: ['It keeps them out of danger', 'would be right if the parent kept something dangerous away.'] };
 const QWE_ACTS = [
   ['nest', 'grow', 'zoo.nest', 'A parent bird drops a worm into an open beak.'], ['milk', 'grow', null, 'A mother dog lies down, and her new puppies drink her milk.'], ['whistle', 'grow', null, 'A penguin parent comes back from the sea with fish for its chick.'], ['deermilk', 'grow', null, 'A mother deer comes back to her fawn with milk.'],
-  ['brood', 'warm', 'zoo.brood', 'It is a chilly night. A hen opens her wings, and her chicks go under.'], ['sit', 'warm', null, 'A hen sits on her eggs all day and all night.'], ['pengegg', 'warm', 'zoo.pengegg', 'A father penguin holds an egg on his feet, under a fold of skin.'], ['robin', 'warm', null, 'A mother robin sits on her blue eggs until they hatch.'],
+  ['brood', 'warm', 'zoo.brood', 'It is a chilly night. A hen opens her wings, and her chicks go under.'], ['sit', 'warm', null, 'The night is cold, and so is the straw. A hen sits on her eggs until morning.'], ['pengegg', 'warm', 'zoo.pengegg', 'The ice is very cold. A father penguin holds an egg on his feet, under a fold of skin.'], ['robin', 'warm', null, 'A cold spring wind blows. A mother robin sits down on her blue eggs.'],
   ['guard', 'safe', 'zoo.guard', 'A swan opens its wings and stands in front of its cygnets.'], ['carry', 'safe', 'zoo.carry', 'A dog barks near the kittens. The mother cat carries them away, one by one.'], ['line', 'safe', 'zoo.line', 'A dog walks by the pond. A mother duck leads her ducklings away from it.'], ['chase', 'safe', null, 'A swan chases another animal away from its nest.'],
 ];
 function qweHelps(rng) { const a = pick(rng, Object.keys(QWE_HELPS)); const [k, , show, story] = pick(rng, QWE_ACTS.filter((r) => r[1] === a)); return qweAsk(rng, { k: `help ${k}`, story, prompt: 'How does that help the young ones live?', show, size: 116, a: QWE_HELPS[a][0], say: `${QWE_HELPS[a][0]}. ${{ grow: 'A young animal cannot grow without it.', warm: 'Eggs and little ones can get too cold on their own.', safe: 'Little ones cannot fight, and they cannot run far.' }[a]}`, wrong: Object.keys(QWE_HELPS).filter((x) => x !== a).map((x) => QWE_HELPS[x]) }); }
@@ -65189,7 +65188,7 @@ const QSA1_WAIT = { rainy: ['hay', 'Which job has to wait for a dry day?', 'Rain
 function qsa1Sky(rng) { const r = rng(); if (r < 0.16) { const s = pick(rng, Object.keys(QSA1_WAIT)); const [a, prompt, how, foils] = QSA1_WAIT[s]; return qsa1Ask(rng, { story: 'Look at the sky.', prompt, show: `day.${s}`, answer: qsa1T(`job.${a}`), about: [`qsa1 wait ${s}`], explain: how, wrong: qsa1Some(rng, Object.keys(foils), 2).map((x) => [qsa1T(`job.${x}`), { mend: 'Mending tools', trough: 'Filling the water', gather: 'Gathering eggs', morehay: 'Bringing hay' }[x], foils[x]]) }); }
   const s = pick(rng, Object.keys(QSA1_SKY)); const [job, now, how, foils] = QSA1_SKY[s];
   if (r < 0.6) return qsa1Ask(rng, { story: s === 'dry' ? 'Look at the sky and the soil.' : 'Look at the sky.', prompt: 'Which job is best now?', show: `day.${s}`, answer: qsa1T(`job.${job}`), about: [`qsa1 sky ${s}`], explain: how, wrong: qsa1Some(rng, foils, 2).map((x) => [qsa1T(`job.${x}`), QSA1_BEST[x][0], `is for ${QSA1_BEST[x][1]}, and ${now}.`]) });
-  const days = { hay: ['rainy', 'frosty', 'snowy'], water: ['rainy', 'frosty', 'snowy'], mend: ['sunny', 'dry', 'frosty'], cover: ['sunny', 'dry', 'rainy'], morehay: ['sunny', 'dry', 'rainy'] }[job]; return qsa1Ask(rng, { story: 'Look at the farmer\'s job.', prompt: 'When is this job best?', show: `job.${job}`, answer: qsa1T(`day.${s}`), about: [`qsa1 sky ${s}`], explain: how, wrong: qsa1Some(rng, days, 2).map((x) => [qsa1T(`day.${x}`), { sunny: 'A sunny day', dry: 'Dry soil', rainy: 'A rainy day', frosty: 'A frosty night', snowy: 'A snowy day' }[x], `is best for ${QSA1_BEST[QSA1_SKY[x][0]][0].toLowerCase()}.`]) }); }
+  const days = { hay: ['rainy', 'frosty', 'snowy'], water: ['rainy', 'frosty', 'snowy'], mend: ['sunny', 'dry', 'frosty'], cover: ['sunny', 'dry', 'rainy'], morehay: ['sunny', 'rainy'] }[job]; return qsa1Ask(rng, { story: 'Look at the farmer\'s job.', prompt: 'When is this job best?', show: `job.${job}`, answer: qsa1T(`day.${s}`), about: [`qsa1 sky ${s}`], explain: how, wrong: qsa1Some(rng, days, 2).map((x) => [qsa1T(`day.${x}`), { sunny: 'A sunny day', dry: 'Dry soil', rainy: 'A rainy day', frosty: 'A frosty night', snowy: 'A snowy day' }[x], `is best for ${QSA1_BEST[QSA1_SKY[x][0]][0].toLowerCase()}.`]) }); }
 // Which tool helps the farmer reach the high apples? and What is this tool for? A tractor and a hay fork are never offered together, since a
 // tractor can lift hay too.
 export const QSA1_TOOLS = { tractor: ['pull the plow', 'Pulling the plow', 'The tractor is strong, and it pulls the plow to turn the soil.', 'fork'], ladder: ['reach the high apples', 'Reaching the high apples', 'The farmer climbs the ladder to the top of the tree.'], basket: ['carry the eggs', 'Carrying the eggs', 'The basket holds a lot of eggs at once, so none of them roll away.'], shears: ['cut the wool', 'Cutting the wool', 'The shears are like big scissors, and they cut the wool off in one piece.'], can: ['water a little row', 'Watering a little row', 'The watering can pours soft drops, so the little plants stay up.'], fork: ['lift the hay', 'Lifting the hay', 'The hay fork has long points that hold a big pile of hay.', 'tractor'] };
@@ -66546,7 +66545,7 @@ const QWL_BATES = [
 function qwlBates(rng) { const r = pick(rng, QWL_BATES); return qwlAsk(rng, { prompt: r.q, answer: r.a, wrong: r.w, k: `bates ${r.k}`, explain: r.e }); }
 // Say what you see: the line that tells about this place. Every line is the answer of its own place.
 const QWL_WRITE = {
-  snow: ['It is cold today. Snow fell on the houses all night long.', 'White roofs, soft and still', 'a cold white morning'], lake: ['Osgood is by a lake with his aunt. The sun is just coming up.', 'Pink light on quiet water', 'a lake at sunrise'], city: ['Osgood is high up in the city at night. He sees building after building.', 'A thousand windows, all aglow', 'a city at night'], fall: ['It is October. The wind shakes a tall maple tree.', 'Red leaves dancing down', 'a tree in the fall'],
+  snow: ['Osgood looks out at the cold street. Snow fell on the houses all night long.', 'White roofs, soft and still', 'a cold white morning'], lake: ['Osgood is by a lake with his aunt. The sun is just coming up.', 'Pink light on quiet water', 'a lake at sunrise'], city: ['Osgood is high up in the city at night. He sees building after building.', 'A thousand windows, all aglow', 'a city at night'], fall: ['It is October. Osgood watches the wind shake a tall maple tree.', 'Red leaves dancing down', 'a tree in the fall'],
   desert: ['Osgood stops in the desert. It is hot, and hardly anything grows.', 'Dry sand and one tall cactus', 'a desert'], rain: ['Osgood stands at the window. The garden is getting wet.', 'Drip, drop, on every green leaf', 'a rainy garden'], beach: ['Osgood walks along the beach with his aunt. Birds fly over the sea.', 'Gulls that call above the foam', 'a beach'], farm: ['Osgood wakes up on a farm. It is early, and an animal is making noise.', 'A rooster sings to the barn', 'a farm in the morning'],
 };
 function qwlWrite(rng) { const a = pick(rng, Object.keys(QWL_WRITE)); return qwlAsk(rng, { story: QWL_WRITE[a][0], prompt: 'Which line tells what he sees or hears?', answer: QWL_WRITE[a][1], k: `write ${a}`, explain: `That line is about ${QWL_WRITE[a][2]}, and that is where Osgood is.`, wrong: qwlTwo(rng, QWL_WRITE, a).map((x) => [QWL_WRITE[x][1], `is a line about ${QWL_WRITE[x][2]}.`]) }); }
@@ -66799,7 +66798,7 @@ const QWH_NEEDS = [
   { a: 'photo', q: 'How did the street look back then?', no: 'book', e: 'It shows the street as it was that day.' }, { a: 'photo', q: 'Was there a porch on the store back then?', no: 'book', e: 'You can see the porch in it.' }, { a: 'photo', q: 'What pulled the wagon down the street that day?', no: 'book', e: 'You can see the horse in it.' }, { a: 'photo', q: 'Was the street made of dirt back then?', no: 'book', e: 'You can see the ground in it.' },
   { a: 'letter', q: 'What happened to Great-Grandma\'s lost cow?', no: 'book', e: 'She wrote about the cow herself.' }, { a: 'letter', q: 'What words did Great-Grandma write when she was a girl?', e: 'Her own words are in it.' }, { a: 'letter', q: 'How did Great-Grandma feel when her cow was gone?', no: 'book', e: 'She could write down how she felt.' }, { a: 'letter', q: 'Who helped Great-Grandma look for her cow?', no: 'book', e: 'It tells about the day the cow was lost.' },
   { a: 'boot', q: 'How big was Great-Grandma\'s foot?', e: 'You can measure it.' }, { a: 'boot', q: 'Did Great-Grandma\'s shoes wear out from walking?', e: 'The hole in the bottom tells you.' }, { a: 'boot', q: 'How thick was the bottom of a shoe back then?', e: 'You can hold it and look.' },
-  { a: 'book', q: 'Which one was made later, by somebody who looked back?', e: 'Somebody wrote it long after those days.' }, { a: 'book', q: 'Which one tells a whole story about long ago, from start to end?', e: 'It has many pages, and it tells the whole story.' }, { a: 'book', q: 'Which one was never there, back then?', e: 'It was made after those days were over.' },
+  { a: 'book', q: 'Which one was made later, by somebody who looked back?', e: 'Somebody wrote it long after those days.' }, { a: 'book', q: 'Which one tells a whole story about long ago, from start to end?', e: 'It has many pages, and it tells the whole story.' }, { a: 'book', q: 'Which one was made later, after those days were over?', e: 'Nobody had it back then.' },
 ];
 function qwhWhich(rng) { const r = qwhEven(rng, QWH_NEEDS); const T = (k) => `civic:${QWH_SOURCES[k][0]}`; const own = r.a === 'book'; const two = shuffle(rng, Object.keys(QWH_SOURCES).filter((k) => k !== r.a && k !== r.no)).slice(0, 2); const early = { photo: 'was taken back then, on that very day.', letter: 'was written back then, and it is about one cow.', boot: 'was worn back then, and it has no words.' };
   return qwhAsk(rng, { story: own ? null : 'Pick a source for this question.', prompt: r.q, answer: T(r.a), k: `source ${r.a}`, explain: `${qwhCap(QWH_SOURCES[r.a][1])}. ${r.e}`, wrong: two.map((k) => [T(k), own ? early[k] : QWH_SOURCES[k][2], QWH_SOURCES[k][1]]) }); }
@@ -66992,7 +66991,7 @@ function qwiCrossing(rng) { const r = pick(rng, QWI_CROSS); return qwiAsk(rng, {
 // A rule for one place, or a law for everyone? No row is a rule that is also a law. The laws are Texas's own.
 const QWI_PLACE = [
   ['shoes', 'Take your shoes off at Grandma\'s door.', 0], ['shelf', 'In this classroom, the blue books go on the low shelf.', 0], ['dogs', 'One store has a sign that says no dogs.', 0], ['whisper', 'At this library, we whisper by the big desk.', 0], ['snack', 'At this camp, snack time comes after the hike.', 0], ['couch', 'At our house, nobody eats on the couch.', 0], ['line', 'In our class, the line leader holds the door.', 0], ['hat', 'At this school, Friday is the day for silly hats.', 0],
-  ['stop', 'All drivers stop at a stop sign.', 1], ['belt', 'Everybody in a car buckles up.', 1], ['seat', 'In Texas, a child who is five rides in a car seat or a booster seat.', 1], ['light', 'Drivers stop when the light is red.', 1], ['fast', 'Drivers go no faster than the number on the speed sign.', 1], ['take', 'Nobody takes a thing from a store without paying for it.', 1], ['trash', 'Nobody throws trash out of a car window.', 1], ['side', 'Cars stay on the right side of the road.', 1],
+  ['stop', 'All drivers stop at a stop sign.', 1], ['belt', 'Everybody in a car buckles up.', 1], ['seat', 'A child who is five rides in a car seat or a booster seat.', 1], ['light', 'Drivers stop when the light is red.', 1], ['fast', 'Drivers go no faster than the number on the speed sign.', 1], ['take', 'Nobody takes a thing from a store without paying for it.', 1], ['trash', 'Nobody throws trash out of a car window.', 1], ['side', 'Cars stay on the right side of the road.', 1],
 ];
 function qwiPlace(rng) { const law = rng() < 0.5 ? 1 : 0; const [k, s] = pick(rng, QWI_PLACE.filter((r) => r[2] === law)); const P = 'A rule for one place'; const E = 'A law for everyone'; return qwiAsk(rng, { story: s, prompt: 'Is this a rule for one place, or a law for everyone?', sorted: [P, E], answer: law ? E : P, k: `place ${k}`,
   explain: law ? 'A law for everyone. It is the same all over the state.' : 'A rule for one place. The rule may be different in the next place you go.', wrong: [law ? [P, 'would stop when you leave that place. This one does not.'] : [E, 'would be the same in every town. This one is not.']] }); }
@@ -67447,7 +67446,7 @@ export const QXA_TALES = {
 };
 const QXA_WHO_TELLS = [
   ['owl', 'The Maker makes the rabbit and gives it long ears.'], ['owl', 'Owl sits close by and will not stop looking.'], ['owl', 'Owl has to stay awake at night.'], ['owl', 'The Maker works by day, and Owl gets big ears for listening.'],
-  ['land', 'The animals live up in the sky, and it is crowded.'], ['land', 'A little beetle dives down, down, down.'], ['land', 'Soft mud grows and grows.'], ['land', 'A great buzzard flies low, and his wings make a valley.'],
+  ['land', 'The animals live up in the sky, and it is crowded.'], ['land', 'A little beetle dives down, down, down.'], ['land', 'The beetle\'s soft mud grows and grows.'], ['land', 'A great buzzard flies low, and his wings make a valley.'],
   ['bison', 'Clever Coyote has a plan.'], ['bison', 'A boy finds a little animal, and he wants to keep it.'], ['bison', 'An old woman keeps every bison shut in a pen.'], ['bison', 'A little animal howls, and the gate breaks.'],
 ];
 function qxaTaleWhose(rng) { const t = pick(rng, Object.keys(QXA_TALES)); const s = pick(rng, QXA_WHO_TELLS.filter((r) => r[0] === t))[1]; return qxaAsk(rng, { story: s, prompt: 'Who tells this story?', answer: QXA_TALES[t].who, k: `whose ${t}`, explain: `${QXA_TALES[t].who}. ${{ owl: 'It is their story of the Maker and the owl.', land: 'It is their story of the beetle, the mud and the mountains.', bison: 'It is their story of Coyote and the bison.' }[t]}`, wrong: Object.keys(QXA_TALES).filter((x) => x !== t).map((x) => [QXA_TALES[x].who, `tell another old story. Theirs ${QXA_TALES[x].about}`]) }); }
@@ -67976,7 +67975,7 @@ const QXD_TELLS_ROWS = [['guitar', 'Which portrait tells you about music?'], ['g
 
 // The story of the first flag. Its three parts, in words and in pictures.
 const QXD_THREE = { beg: ['The beginning', 'The beginning', 'is when the men come with a drawing.'], mid: ['The middle', 'The middle', 'is when Betsy cuts a star and sews.'], end: ['The end', 'The end', 'is when the flag goes up on a ship.'] };
-const QXD_THREE_ROWS = [['beg', 'Three men come to Betsy\'s shop.'], ['beg', 'The men have a drawing of a flag.'], ['beg', 'Can you make this flag, they ask.'], ['beg', 'The men ask for a flag, and Betsy says that she will try.'], ['mid', 'Betsy folds a paper and makes one snip.'], ['mid', 'She shows how to cut a star with five points.'], ['mid', 'She sews red stripes and white stripes.'], ['mid', 'She sews white stars on blue.'], ['end', 'The flag goes up on a ship.'], ['end', 'People see the new flag, and they clap.'], ['end', 'The flag is all done, up where everybody can see it.']].map(([a, s]) => ({ a, s, k: `part ${a}`, e: { beg: 'That is the beginning. It starts when the men come to her shop.', mid: 'That is the middle. Betsy is at work on the flag.', end: 'That is the end. The flag is up, for all to see.' }[a] }));
+const QXD_THREE_ROWS = [['beg', 'Three men come to Betsy\'s shop.'], ['beg', 'The men have a drawing of a flag.'], ['beg', 'Can you make this flag, they ask.'], ['beg', 'The men ask for a flag, and Betsy says that she will try.'], ['mid', 'Betsy folds a paper and makes one snip.'], ['mid', 'Betsy shows the men how to cut a star with five points.'], ['mid', 'Betsy sews red stripes and white stripes.'], ['mid', 'Betsy sews white stars on blue.'], ['end', 'The flag goes up on a ship.'], ['end', 'People see the new flag, and they clap.'], ['end', 'The flag is all done, up where everybody can see it.']].map(([a, s]) => ({ a, s, k: `part ${a}`, e: { beg: 'That is the beginning. It starts when the men come to her shop.', mid: 'That is the middle. Betsy is at work on the flag.', end: 'That is the end. The flag is up, for all to see.' }[a] }));
 const QXD_CARD = { visit: ['civic:ross.visit', 'This picture', 'shows the men with their drawing.'], snip: ['civic:ross.snip', 'This picture', 'shows the scissors and the star.'], ship: ['civic:ross.ship', 'This picture', 'shows the flag up on a ship.'] };
 const QXD_CARD_ROWS = [{ a: 'visit', q: 'What happened at the beginning?' }, { a: 'visit', q: 'How did the story start?' }, { a: 'visit', q: 'What happened before Betsy cut the star?' }, { a: 'visit', q: 'When did Betsy say that she would try?' }, { a: 'snip', q: 'What happened in the middle?' }, { a: 'snip', q: 'What happened after the men came with a drawing, and before the flag went up?' }, { a: 'snip', q: 'When did Betsy use her scissors?' }, { a: 'snip', q: 'Which part comes between the beginning and the end?' }, { a: 'ship', q: 'What happened at the end?' }, { a: 'ship', q: 'How did the story end?' }, { a: 'ship', q: 'What happened after Betsy sewed the flag?' }, { a: 'ship', q: 'When did people clap?' }].map((r) => ({ ...r, k: `card ${r.a}`, e: { visit: 'At the beginning, the men came with a drawing.', snip: 'In the middle, Betsy cut a star and sewed.', ship: 'At the end, the flag went up on a ship, and people clapped.' }[r.a] }));
 // How do we know? What her family told, what an old paper tells, and what anybody can see on a flag.
@@ -68175,7 +68174,7 @@ const qwjFacts = (rng, rows, name) => { const r = qwjEven(rng, rows, (x) => x.k)
 // Water at last. What is somebody most thankful for? It is the one thing the story says they went without.
 const QWJ_THANKS = {
   water: { c: 'Something to drink', say: 'They were thirsty, and now they are not.', why: 'is for a person who is thirsty, and nobody in this story is.' }, food: { c: 'Something to eat', say: 'They were hungry, and now they are not.', why: 'is for a person who is hungry, and nobody in this story is.' },
-  roof: { c: 'A dry, warm place', say: 'They were wet or cold, and now they are not.', why: 'is for a person who is wet or cold, and nobody here is.' }, friend: { c: 'Somebody to be with', say: 'They were alone, and now they are not.', why: 'is for somebody who was alone, and nobody in this story was.' },
+  roof: { c: 'A dry, warm place', say: 'They were wet or cold, and now they are not.', why: 'is for a person who is wet or cold, and nobody here is.' }, friend: { c: 'Somebody to be with', say: 'It was lonely before, and now it is not.', why: 'is for somebody who was alone, and nobody in this story was.' },
 };
 const QWJ_THANKS_ROWS = [
   { a: 'water', s: 'Oralia and her dad hike all morning, and their bottles are empty. At noon, they see a park fountain.' }, { a: 'water', s: 'The pipes at home broke, and nobody could get a cupful all day. Now the faucet works again.' }, { a: 'water', s: 'Two cousins play ball for an hour in the hot sun, and their mouths are dry. Then Grandpa brings a big jug.' }, { a: 'water', s: 'A truck stops on a long, dry road. The family sips the last drop. An hour later, they come to a well.' },
@@ -68368,7 +68367,7 @@ const QWJ_RUL_FACTS = [
 ];
 
 Object.assign(GENERATORS, {
-  'qwj-ona-order': (rng) => qwmOrder(rng, 'ona'), 'qwj-ona-thanks': (rng) => qwjFixed(rng, QWJ_THANKS, QWJ_THANKS_ROWS, 'What are they most thankful for now?', 'thanks'), 'qwj-ona-who': (rng) => qwjFixed(rng, QWJ_ONA_WHO, QWJ_ONA_WHO_ROWS, 'Who could say this?', 'ona who', true), 'qwj-ona-where': (rng) => qwjFixed(rng, QWJ_WHERE, QWJ_WHERE_ROWS, 'Where are they now?', 'ona where', true), 'qwj-ona-facts': (rng) => qwjFacts(rng, QWJ_ONA_FACTS, 'ona'),
+  'qwj-ona-order': (rng) => qwmOrder(rng, 'ona'), 'qwj-ona-thanks': (rng) => qwjFixed(rng, QWJ_THANKS, QWJ_THANKS_ROWS, 'What is there to be most thankful for now?', 'thanks'), 'qwj-ona-who': (rng) => qwjFixed(rng, QWJ_ONA_WHO, QWJ_ONA_WHO_ROWS, 'Who could say this?', 'ona who', true), 'qwj-ona-where': (rng) => qwjFixed(rng, QWJ_WHERE, QWJ_WHERE_ROWS, 'Where are they now?', 'ona where', true), 'qwj-ona-facts': (rng) => qwjFacts(rng, QWJ_ONA_FACTS, 'ona'),
   'qwj-pil-map': (rng) => qwjMap(rng), 'qwj-pil-reason': (rng) => qwjTwo(rng, QWJ_REASON, 'Is this a reason to leave, or a hope for the new place?', 'reason', { l: ['A reason to leave', 'It is something hard at home.', 'is something hard at home, and this is something good to come.'], h: ['A hope for the new place', 'It is something good to come.', 'is something good to come, and this is something hard at home.'] }), 'qwj-pil-hope': (rng) => qwjFixed(rng, QWJ_HOPE, QWJ_HOPE_ROWS, 'Which hope of the Pilgrims is this?', 'hope'), 'qwj-pil-ship': (rng) => qwjShip(rng), 'qwj-pil-facts': (rng) => qwjFacts(rng, QWJ_PIL_FACTS, 'pil'),
   'qwj-ply-lasts': (rng) => qwjTwo(rng, QWJ_LASTS, 'Is this help for now, or help that lasts?', 'lasts', { n: ['Help for now', 'It is kind, and next time they will need help again.', 'is over soon. Here, somebody learns to do it alone.'], l: ['Help that lasts', 'Somebody learned to do it, so they can do it again.', 'is when somebody learns to do it. Here, somebody does it for them.'] }), 'qwj-ply-order': (rng) => qwmOrder(rng, 'ply'), 'qwj-ply-because': (rng) => qwjBecause(rng),
   'qwj-ply-tradition': (rng) => { const [w, k, s] = qwjEven(rng, QWJ_TRAD, (r) => r[0]); const y = w === 'y'; return qwjAsk(rng, { story: s, prompt: 'Is this a tradition?', sorted: yesNo(rng), answer: y ? 'Yes' : 'No', k: `tradition ${k}`, explain: y ? 'Yes. They do it again and again.' : 'No. It happened only one time.', wrong: [y ? ['No', 'is for something that happens one time, and this comes back again and again.'] : ['Yes', 'is for something people do again and again, and this happened one time.']] }); },
@@ -68427,7 +68426,7 @@ function qwnLine(rng, name) { const on = QWN_STORIES[name]; const other = (c, wh
   const i = pick(rng, name === 'trav' ? [0, 0, 1, 1, 2, 3, 3, 4, 4] : [0, 1, 2, 3, 4]); const nexts = [i - 1, i + 1].filter((j) => on[j] && ![on[i], on[j]].includes('lnow'));
   if (!nexts.length || rng() < 0.4) { const from = pick(rng, [0, 1, 2].filter((f) => i >= f && i <= f + 2 && !(QWN_AGAIN[on[i]] && f === i))); const at = i - from; const three = on.slice(from, from + 3); const a = three[at]; const shown = three.filter((c) => c !== a);
     const why = (c) => (on.indexOf(c) < from ? (at ? `came before ${qwnCalled(shown[0])}, and the empty place is after it.` : QWN_FAR[0]) : at < 2 ? `came after ${qwnCalled(shown[1])}, and the empty place is before it.` : QWN_FAR[1]);
-    return qwnAsk(rng, { story: qwnStory(name, a), prompt: 'Which picture goes in the empty place?', show: `line.${three.map((c) => (c === a ? 'gap' : c)).join('.')}`, answer: qwnTile(a), k: `line ${a}`, explain: `${qwnUp(QWN_MOMENTS[a][1])}. That came ${at ? `after ${qwnCalled(three[at - 1])}` : ''}${at === 1 ? ' and ' : ''}${at < 2 ? `before ${qwnCalled(three[at + 1])}` : ''}.`, wrong: on.filter((c) => !three.includes(c)).map((c) => other(c, why(c))) }); }
+    return qwnAsk(rng, { story: qwnStory(name, a), prompt: (at === 0 && from > 0) || (at === 2 && from < 2) ? `What goes in the empty place, right ${at ? 'after' : 'before'} ${qwnCalled(three[1])}?` : 'Which picture goes in the empty place?', show: `line.${three.map((c) => (c === a ? 'gap' : c)).join('.')}`, answer: qwnTile(a), k: `line ${a}`, explain: `${qwnUp(QWN_MOMENTS[a][1])}. That came ${at ? `after ${qwnCalled(three[at - 1])}` : ''}${at === 1 ? ' and ' : ''}${at < 2 ? `before ${qwnCalled(three[at + 1])}` : ''}.`, wrong: on.filter((c) => !three.includes(c)).map((c) => other(c, why(c))) }); }
   const b = pick(rng, nexts); const after = i > b; const by = qwnCalled(on[b]); const a = on[i]; const rest = shuffle(rng, on.filter((c) => c !== a && c !== on[b] && !(!after && QWN_AGAIN[a] === c))).sort((c, d) => (d === on[2]) - (c === on[2])).slice(0, 2);
   const why = (c) => { const j = on.indexOf(c); return after ? (j < b ? `came before ${by}, not after.` : QWN_FAR[1]) : j > b ? `came after ${by}, not before.` : QWN_FAR[0]; };
   return qwnAsk(rng, { story: qwnStory(name, a), prompt: `What came right ${after ? 'after' : 'before'} ${by}?`, answer: qwnTile(a), k: `line ${a}`, explain: `${qwnUp(QWN_MOMENTS[a][1])}. That came ${after ? 'next' : 'just before it'}.`, wrong: rest.map((c) => other(c, why(c))) }); }
@@ -69650,7 +69649,7 @@ const QXL_TOOL = { phones: ['A book with headphones', 'helps somebody who learns
 const QXL_TOOL_ROWS = [
   ['phones', 'Uriel mixes up the letters on the page. When he hears the story, he knows it all.', 'He can hear the story and know it as well as anybody.'], ['phones', 'Uriel wants to know the story, and his ears learn faster than his eyes.', 'His ears can do the work.'], ['phones', 'Uriel says, please read it out loud to me. But his teacher is busy.', 'The headphones read it to him.'],
   ['strip', 'Uriel worries when he does not know what comes after lunch.', 'Now he can see what comes next.'], ['strip', 'Uriel keeps asking, what are we doing next?', 'Now he can see what comes next.'], ['strip', 'A new day at camp is easier for Uriel when he can see every part of it in order.', 'Now he can see each part.'],
-  ['big', 'The words in this book are too small for Zenon to see.', 'Now he can see each word.'], ['big', 'Zenon holds the page right up to his nose to see the letters.', 'Now he can see the letters from his chair.'], ['big', 'Zenon can read the sign on the wall, but not the tiny words on the page.', 'Now the words on the page are large, too.'],
+  ['big', 'Zenon wants to read this book himself, but the words are too small for him to see.', 'Now he can see each word.'], ['big', 'Zenon holds the page right up to his nose to see the letters.', 'Now he can see the letters from his chair.'], ['big', 'Zenon can read the sign on the wall, but not the tiny words on the page.', 'Now the words on the page are large, too.'],
   ['timer', 'Everybody else is done. Zenon knows how to do the rest, and he is only halfway.', 'Now he can finish it.'], ['timer', 'Zenon thinks for a long while, and then he gets it right.', 'Now he does not have to hurry.'], ['timer', 'Zenon says, please do not stop yet. I am still working.', 'Now he can finish it.'],
   ['keys', 'Zenon knows just what to write, but holding a pencil hurts his hand.', 'He can press the letters, and his hand will not hurt.'], ['keys', 'Uriel\'s pencil letters come out so shaky that nobody can read them.', 'Now everybody can read what he has to say.'], ['keys', 'Zenon says, I want to write my story without a pencil.', 'He can press the letters.'],
 ];
@@ -69728,7 +69727,7 @@ const QXM_HURT_ROWS = [
 const QXM_PAL = { r: ['Make room in the game', 'is for a child who has nobody to play with.'], n: ['Do not pass it on', 'is for a mean picture or a mean story.'], s: ['Walk beside her', 'is for a girl who is scared to go somewhere alone.'] };
 const QXM_PAL_ROWS = [
   ['r', 'A new girl stands by the fence and watches the kickball game.', 'They make room in the game, and she can kick next.'], ['r', 'Four kids play a board game. A girl asks if she can play, too.', 'They make room in the game, so nobody is left alone.'],
-  ['r', 'A girl plays by herself in the sand every recess, and she looks lonely.', 'They make room in the game, and they ask her to come.'], ['r', 'Some kids always say, you cannot play, to the same girl.', 'They make room in the game, since everybody has a place.'],
+  ['r', 'A girl plays by herself in the sand every recess, and she looks lonely.', 'They make room in the game, and they ask her to come.'], ['r', 'Two teams are picked for kickball, and nobody picks one girl.', 'They make room in the game, since everybody has a place.'],
   ['n', 'A mean drawing of a girl comes down the row of desks to Corvin.', 'He does not pass it on. It stops with him.'], ['n', 'Somebody whispers a mean story about a girl and says, tell the next kid!', 'He does not pass it on. It stops with him.'],
   ['n', 'A kid shows Corvin an unkind picture of a girl and says, show everybody.', 'He does not pass it on, so fewer kids will see it.'], ['n', 'A note says something mean about a girl in class. It lands on Corvin\'s desk.', 'He does not pass it on. He can give it to the teacher.'],
   ['s', 'A girl is scared to go to the bus, since a kid is mean to her there.', 'He walks beside her, so she is not alone.'], ['s', 'Kids bother a girl in the hall on her way to lunch each day.', 'He walks beside her. It is harder to bully two friends.'],
@@ -70843,7 +70842,7 @@ function pp9Now(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3);
   return pp9Ask(rng, { story: told, prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
     wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${but}.`]; }) }); }
 // Listen. Dhruv drank a glass of water. How did his body feel before? The same four, the other way round: from what he did to what his body said.
-const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'went to sleep'] };
+const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['danced and danced', 'danced and threw a ball'], sleepy: ['went to bed', 'went to sleep'] };
 const PP9_WOULD = { hungry: 'food', thirsty: 'a drink', wiggly: 'to play', sleepy: 'his bed' };
 function pp9Before(rng) { const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3); const did = pick(rng, PP9_DID[f]);
   return pp9Ask(rng, { story: `Dhruv ${did}.`, prompt: 'How did his body feel before?', answer: `dhruv.${f}`, key: `pp9 before ${f}`, across: acrossBanks('before', ['now', 'yesno'], [`feels ${f}`]), explain: `He was ${f}, so he ${did}.`,
@@ -72716,7 +72715,7 @@ export const PP8_JOBS = {
     { id: 'zip', does: 'zips up the coat', base: 'zip up the coat', ing: 'zipping up the coat', past: 'zipped up the coat', no: 'The coat flaps in the wind', named: 'the coat flapping in the wind' }],
   done: 'The coat keeps him warm', named: 'the coat keeping him warm', proof: { top: 'the hood is at the top', arms: 'his hands come out of the sleeves', zip: 'the front of the coat is shut' }, mixed: ['132', '312', '321'] },
   plant: { order: 'First Horatio fills the cup, then he walks, then he pours.', moves: [
-    { id: 'fill', does: 'fills the cup', base: 'fill the cup', ing: 'filling the cup', past: 'filled the cup', now: 'The cup is full of water.', no: 'No water comes out', named: 'the cup with no water coming out' },
+    { id: 'fill', does: 'fills the cup', base: 'fill the cup', ing: 'filling the cup', past: 'filled the cup', now: 'The cup is full of water, and the plant is across the room.', no: 'No water comes out', named: 'the cup with no water coming out' },
     { id: 'walk', does: 'walks slowly to the plant', base: 'walk slowly to the plant', ing: 'walking slowly to the plant', past: 'walked to the plant', now: 'Horatio is at the plant now.', state: 'plant.no.pour', no: 'The water spills on the floor', named: 'the water on the floor' },
     { id: 'pour', does: 'pours the water', base: 'pour the water', ing: 'pouring the water', past: 'poured the water', no: 'The plant is still dry', named: 'the plant still dry' }],
   done: 'The plant gets a drink', named: 'the plant getting a drink', proof: { fill: { 2: 'there is water on the floor', 3: 'the cup has water in it' }, walk: { 1: 'he is at the plant', 3: 'the floor is dry' }, pour: 'the cup is tipped over the pot' }, mixed: ['132', '213', '231', '312', '321'] },
@@ -75382,15 +75381,15 @@ Object.assign(GENERATORS, {
   'kt-how-many-tens': (rng) => {
     const n = randInt(rng, 1, 9); const answer = String(n * 10);
     const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
-    return { type: 'choice', story: null, prompt: 'Count by tens. How many are there?', answer,
+    return { type: 'choice', story: null, prompt: 'Count by tens. How many dots are there?', answer,
       ...qq2SlipChoices(rng, answer, [[n, n === 1 ? 'counts the groups. Count what is in the group.' : 'counts the groups. Each group has ten, so count by tens.'], ...near.map((k) => [k * 10, n === 1 ? `is ${countWords(k)} groups. Say one number for each group you see.` : `is ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Say one ten for each group you see.`])], 3),
-      explain: `Each group has ten. Count by tens, ${tensUp(n)}. The last number is ${TEN_WORDS[n]}, so there are ${n * 10}.`, visual: { kind: 'tens', count: n }, explainVisual: null };
+      explain: `Each group has ten. Count by tens, ${tensUp(n)}. The last number is ${TEN_WORDS[n]}, so there are ${n * 10}.`, aboutWords: [`qq2 tens ${n * 10}`], visual: { kind: 'tens', count: n }, explainVisual: null };
   },
   'kt-tap-tens': (rng) => {
     const n = randInt(rng, 1, 9); const answer = `tens:${n}`;
     const choices = shuffle(rng, [n, ...shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 9)).slice(0, 2)].map((c) => `tens:${c}`));
     return { type: 'choice', story: null, prompt: `Tap the picture that shows ${n * 10}.`, choices, answer,
-      explain: `This picture has ${n} ${n === 1 ? 'group' : 'groups'} of ten. Count ${n === 1 ? 'it' : 'them'} by tens, ${tensUp(n)}, so it shows ${n * 10}.`, visual: null, explainVisual: null,
+      explain: `This picture has ${n} ${n === 1 ? 'group' : 'groups'} of ten. Count ${n === 1 ? 'it' : 'them'} by tens, ${tensUp(n)}, so it shows ${n * 10}.`, aboutWords: [`qq2 tens ${n * 10}`], visual: null, explainVisual: null,
       whyNot: p3WhyNot(choices, answer, (c) => { const k = Number(String(c).replace('tens:', '')); return { name: 'That picture', why: `has ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Count by tens, and it shows ${TEN_WORDS[k]}.` }; }) };
   },
   // The picture shows where we begin, seven tens for before 70, and the answer's picture takes one away; it drew the answer itself until pass QQ.
@@ -75416,7 +75415,7 @@ Object.assign(GENERATORS, {
     const n = randInt(rng, 1, 10); const answer = String(n); const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
     return { type: 'choice', story: null, prompt: `How many groups of ten make ${n * 10}?`, answer,
       ...qq2SlipChoices(rng, answer, [[n * 10, 'is how many in all. The question asks how many groups.'], ...near.map((k) => [k, `${k === 1 ? 'group' : 'groups'} of ten ${k === 1 ? 'makes' : 'make'} ${TEN_WORDS[k]}. That is ${k < n ? 'not enough' : 'too many'}.`])], 3),
-      explain: `${capFirst(countWords(n))} ${n === 1 ? 'group' : 'groups'} of ten ${n === 1 ? 'makes' : 'make'} ${TEN_WORDS[n]}. Count by tens, ${tensUp(n)}.`, visual: null, explainVisual: { kind: 'tens', count: n } };
+      explain: `${capFirst(countWords(n))} ${n === 1 ? 'group' : 'groups'} of ten ${n === 1 ? 'makes' : 'make'} ${TEN_WORDS[n]}. Count by tens, ${tensUp(n)}.`, aboutWords: [`qq2 tens ${n * 10}`], visual: null, explainVisual: { kind: 'tens', count: n } };
   },
 });
 
@@ -75988,6 +75987,11 @@ export const qq8Nouns = (v) => { if (!v) return []; if (v.kind === 'lay') { cons
 // a reason are read from the picture's own numbers. The end a child sees is never the answer by itself: in Start apart and On a box the one that
 // reaches farther is right a third of the time, since a third are the same length and a third are longer without reaching farther.
 const QQ8_SAME = 'They are the same';
+// What two ribbons or two towers are about (pass RB): the two lengths in the picture, blue and then orange, so a round never sets the same two again while
+// it can. The picture's token says them (h for ribbons, v for towers, then the two lengths). A pair of things weighed or poured is about the
+// pair, in either order.
+const qq8LayAbout = (token) => { const [way, blue, orange] = String(token).replace(/^lay:/, '').split('.'); return [`qq8 ${qq8Laid(way === 'v')} ${blue} ${orange}`]; };
+const qq8PairAbout = (a, b) => `qq8 pair ${[a, b].sort().join(' ')}`;
 function qq8LayAsk(rng, up, lens, offs) { const thing = qq8Laid(up); const less = rng() < 0.5; const word = up ? (less ? 'shorter' : 'taller') : less ? 'shorter' : 'longer'; const far = up ? 'higher' : 'farther'; const size = up ? 'height' : 'length';
   const same = lens[0] === lens[1]; const best = same ? null : (lens[0] > lens[1]) !== less ? 0 : 1; const name = (i) => `The ${QQ8_SIDES[i]} ${thing}`; const answer = same ? QQ8_SAME : name(best); const late = offs[0] ? 0 : offs[1] ? 1 : null;
   const fix = late === null ? (up ? 'Both towers stand on the floor.' : 'Both ribbons start at the line.') : up ? 'Take the box away.' : `Slide the ${QQ8_SIDES[late]} ribbon back to the line.`;
@@ -75996,7 +76000,7 @@ function qq8LayAsk(rng, up, lens, offs) { const thing = qq8Laid(up); const less 
       : up ? 'stands on the floor. Take the box away from the other one, and look again.' : 'starts at the line. Slide the other one back to it, and look again.');
   const whySame = late === null ? `would mean they end together, and one reaches ${far}.` : up ? 'would mean they end together with the box gone.' : 'would mean they end together after you slide one back.';
   const choices = shuffle(rng, [name(0), name(1), QQ8_SAME]);
-  return { type: 'choice', story: null, prompt: `Which ${thing} is ${word}?`, choices, answer, visual: { kind: 'lay', show: `${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}` }, explainVisual: null, alsoRight: [],
+  return { type: 'choice', story: null, prompt: `Which ${thing} is ${word}?`, choices, answer, aboutWords: qq8LayAbout(`${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}`), visual: { kind: 'lay', show: `${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}` }, explainVisual: null, alsoRight: [],
     explain: `${fix} ${same ? `They end together, so they are the same ${size}.` : `${name(best)} ${less ? (up ? 'does not reach as high' : 'stops sooner') : `reaches ${far}`}, so it is ${word}.`}`,
     whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: `The same ${size}`, why: whySame } : { name: c, why: why(c === name(0) ? 0 : 1) })) }; }
 // Two that start apart, dealt in three equal kinds: the same size; the late one the bigger, which also reaches farther; and the one at the
@@ -76025,14 +76029,14 @@ Object.assign(GENERATORS, {
   // Towers stand in one row and ribbons one picture under another (sideBySide), so each is drawn as large as a phone allows.
   // Which picture shows a fair start? The same two ribbons or towers three times, once lined up and once with each of them starting late.
   'kl-fair-start': (rng) => { const up = rng() < 0.5; const a = randInt(rng, 3, 7); const b = pick(rng, [3, 4, 5, 6, 7].filter((x) => x !== a)); const o = randInt(rng, 2, up ? 3 : 4); const at = (x, y) => `lay:${up ? 'v' : 'h'}.${a}.${b}.${x}.${y}`; const answer = at(0, 0); const choices = shuffle(rng, [answer, at(0, o), at(o, 0)]);
-    return { type: 'choice', story: `Omar wants to know which ${qq8Laid(up)} is ${up ? 'taller' : 'longer'}.`, prompt: 'Which picture shows a fair start?', choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: `Omar wants to know which ${qq8Laid(up)} is ${up ? 'taller' : 'longer'}.`, prompt: 'Which picture shows a fair start?', choices, answer, sideBySide: up, aboutWords: qq8LayAbout(answer), visual: null, explainVisual: null, alsoRight: [],
       explain: up ? 'Both towers stand on the floor, so their tops tell us which one is taller.' : 'Both ribbons start at the line, so their ends tell us which one is longer.',
       whyNot: p3WhyNot(choices, answer, () => ({ name: 'This picture', why: up ? 'has one tower up on a box, so the tops fool us.' : 'has one ribbon starting farther along, so the ends fool us.' })) }; },
   // One picture of each kind, blue longer, orange longer and the same, and any of the three is asked for.
   'kl-show-me': (rng) => { const up = rng() < 0.4; const two = () => { const n = randInt(rng, 2, 6); return [n + randInt(rng, 2, 3), n]; }; const [big, small] = two(); const [big2, small2] = two(); const n = randInt(rng, 3, 8);
     const at = { blue: [big, small], orange: [small2, big2], same: [n, n] }; const tok = (k) => `lay:${up ? 'v' : 'h'}.${at[k].join('.')}.0.0`; const want = pick(rng, ['blue', 'orange', 'same']); const word = up ? 'taller' : 'longer'; const far = up ? 'higher' : 'farther'; const thing = qq8Laid(up); const choices = shuffle(rng, Object.keys(at).map(tok)); const answer = tok(want);
     const why = (k) => (k === 'same' ? `shows two ${thing}s that end together, so neither one is ${word}.` : want === 'same' ? `shows one ${thing} that reaches ${far}, so they do not match.` : `shows the ${want} ${thing} ${up ? 'not reaching as high' : 'stopping sooner'}, so it is not ${word}.`);
-    return { type: 'choice', story: null, prompt: want === 'same' ? `In which picture are the two ${thing}s the same ${up ? 'height' : 'length'}?` : `In which picture is the ${want} ${thing} ${word}?`, choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: null, prompt: want === 'same' ? `In which picture are the two ${thing}s the same ${up ? 'height' : 'length'}?` : `In which picture is the ${want} ${thing} ${word}?`, choices, answer, sideBySide: up, aboutWords: qq8LayAbout(answer), visual: null, explainVisual: null, alsoRight: [],
       explain: want === 'same' ? `The two ${thing}s end together, so they are the same ${up ? 'height' : 'length'}.` : `The ${want} ${thing} reaches ${far}, so it is ${word}.`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: why(Object.keys(at).find((k) => tok(k) === c)) })) }; },
   'kl-find-out': (rng) => qq8Told(rng, QQ8_FIND, 'What does he want to find out?', 'qq8 find'),
@@ -76066,12 +76070,12 @@ Object.assign(GENERATORS, {
   // One balance, asked for the heavier or the lighter, and one in five level.
   'kw-balance': (rng) => { const level = rng() < 0.2; const [a, b] = shuffle(rng, level ? QQ8_LEVEL : pick(rng, QQ8_PAIRS)); const less = rng() < 0.5; const tilt = ok1Tilt(a, b); const heavy = tilt === 'left' ? a : b; const light = heavy === a ? b : a; const word = less ? 'lighter' : 'heavier';
     const answer = level ? QQ8_WEIGH_SAME : qq8The(ok1Name(less ? light : heavy)); const choices = shuffle(rng, [qq8The(ok1Name(a)), qq8The(ok1Name(b)), QQ8_WEIGH_SAME]);
-    return { type: 'choice', story: null, prompt: `Which is ${word}?`, choices, answer, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: null, prompt: `Which is ${word}?`, choices, answer, aboutWords: [qq8PairAbout(a, b)], visual: { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
       explain: level ? 'The two sides stay level, so they weigh the same.' : `${answer} went ${less ? 'up' : 'down'} on the balance, so it is ${word}.`,
       whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_WEIGH_SAME ? { name: 'The same weight', why: 'would mean the two sides stay level, and one side went down.' } : level ? { name: c, why: `stays level with the other side, so it is not ${word}.` } : { name: c, why: less ? 'went down on the balance, so it is the heavier one.' : 'went up on the balance, so it is the lighter one.' })) }; },
   // Two balances, three things. The one in the middle stands on both balances, down on one and up on the other, so a glance at one balance misses.
   'kw-three': (rng) => { const three = pick(rng, QQ8_THREES); const least = rng() < 0.5; const want = least ? three[2] : three[0]; const scales = shuffle(rng, [[three[0], three[1]], [three[1], three[2]]].map((p) => shuffle(rng, p)).map(([a, b]) => `${a}.${b}.${ok1Tilt(a, b)}`)); const choices = shuffle(rng, three.map((t) => `weigh:${t}`)); const answer = `weigh:${want}`;
-    return { type: 'choice', story: 'Look at both balances.', prompt: `Which is the ${least ? 'lightest' : 'heaviest'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'weigh', scales }, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: 'Look at both balances.', prompt: `Which is the ${least ? 'lightest' : 'heaviest'} of the three?`, choices, answer, sideBySide: true, aboutWords: [qq8PairAbout(three[0], three[1]), qq8PairAbout(three[1], three[2])], visual: { kind: 'weigh', scales }, explainVisual: null, alsoRight: [],
       explain: least ? `The ${ok1Name(three[2])} goes up beside the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} goes up beside the ${ok1Name(three[0])}. So the ${ok1Name(three[2])} is the lightest.` : `The ${ok1Name(three[0])} is heavier than the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} is heavier than the ${ok1Name(three[2])}. So the ${ok1Name(three[0])} is the heaviest.`,
       whyNot: p3WhyNot(choices, answer, (c) => ({ name: qq8The(ok1Name(c.slice(6))), why: least ? 'goes down on one balance, so something is lighter than it.' : 'goes up on one balance, so something is heavier than it.' })) }; },
   // Two pours, three containers (pass QQ's fix round, RQ3's S15: one pour of two was pre-K 4's own question). In plain terms: this is
@@ -76082,7 +76086,7 @@ Object.assign(GENERATORS, {
     const why = (t) => { const [a, b] = pours.find((p) => p.includes(t) && (least ? oj1Cap(t) > oj1Cap(p.find((x) => x !== t)) : oj1Cap(t) < oj1Cap(p.find((x) => x !== t)))); const spill = oj1Pour(a, b) === 'spill';
       return spill ? (t === a ? 'made the other one spill over, so something holds less.' : 'spilled over when we poured into it, so something holds more.') : t === a ? 'did not fill the one we poured it into, so something holds more.' : 'still had room after a pour, so something holds less.'; };
     const [s, m, l] = three.map(oj1Name);
-    return { type: 'choice', story: 'Look at both pours.', prompt: `Which one holds the ${least ? 'least' : 'most'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'pair', a: { kind: 'hold', pour: pours[0] }, b: { kind: 'hold', pour: pours[1] } }, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: 'Look at both pours.', prompt: `Which one holds the ${least ? 'least' : 'most'} of the three?`, choices, answer, sideBySide: true, aboutWords: [qq8PairAbout(three[0], three[1]), qq8PairAbout(three[1], three[2])], visual: { kind: 'pair', a: { kind: 'hold', pour: pours[0] }, b: { kind: 'hold', pour: pours[1] } }, explainVisual: null, alsoRight: [],
       explain: least ? `The ${s} holds less than the ${m}, and the ${m} holds less than the ${l}. So the ${s} holds the least.` : `The ${l} holds more than the ${m}, and the ${m} holds more than the ${s}. So the ${l} holds the most.`,
       whyNot: p3WhyNot(choices, answer, (c) => { const t = c.slice(5).split('-')[0]; return { name: qq8The(oj1Name(t)), why: why(t) }; }) }; },
   // One pair, two ways to be bigger: seven times in ten the pair is one of the first three, so the answer to one question is the wrong answer to the other.
@@ -76090,7 +76094,7 @@ Object.assign(GENERATORS, {
     const see = (t) => (pour ? OJ1_POTS[t].h : OK1_LITRES[t]); const know = (t) => (pour ? oj1Cap(t) : ok1G(t)); const read = first ? see : know; const [win, lose] = read(a) > read(b) ? [a, b] : [b, a]; const swapped = (first ? know : see)(lose) > (first ? know : see)(win);
     const word = pour ? (first ? 'is taller' : 'holds more') : first ? 'is bigger' : 'is heavier'; const choices = shuffle(rng, [name(a), name(b)]); const answer = name(win);
     const told = pour ? (first ? 'does not reach as high.' : 'has less room inside. Look at the water.') : first ? 'takes up less room.' : 'went up on the balance.'; const other = pour ? (first ? 'holds more, and that is another question. Look at the tops.' : 'is taller, and that is another question. Look at the water.') : first ? 'is heavier, and that is another question. Look at the sizes.' : 'is bigger, and that is another question. Look at the balance.';
-    return { type: 'choice', story: null, prompt: `Which one ${word}?`, choices, answer, visual: pour ? { kind: 'hold', pour: [a, b] } : { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: null, prompt: `Which one ${word}?`, choices, answer, aboutWords: [qq8PairAbout(a, b)], visual: pour ? { kind: 'hold', pour: [a, b] } : { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
       explain: `${answer} ${pour ? (first ? 'reaches higher, so it is taller.' : 'has more room inside, so it holds more.') : first ? 'takes up more room, so it is bigger.' : 'went down on the balance, so it is heavier.'}`,
       whyNot: { [name(lose)]: { name: name(lose), why: swapped ? other : told } } }; },
   'kw-find-out': (rng) => qq8Told(rng, QQ8_WAY, 'What does she want to find out?', 'qq8 way'),
@@ -76265,12 +76269,12 @@ Object.assign(GENERATORS, {
     if (randInt(rng, 0, 2) < 2) {
       const coin = pick(rng, QQ2_COINS); const others = shuffle(rng, QQ2_COINS.filter((c) => c !== coin)).slice(0, 2);
       const choices = shuffle(rng, [coin, ...others].map((c) => qq2Cents(c))); const answer = qq2Cents(coin);
-      return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, but size does not tell what a coin is worth.' : ''}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
+      return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, but size does not tell what a coin is worth.' : ''}`, aboutWords: [`qq2 worth ${coin}`], visual: { kind: 'icon', name: coin }, explainVisual: null,
         whyNot: p3WhyNot(choices, answer, (c) => { const t = QQ2_COINS.find((k) => qq2Cents(k) === c); return { name: String(c), why: `is what a ${t} is worth. A ${coin} is another coin.` }; }) };
     }
     // Each pair in one order, so a longer round never asks it twice turned round; the coin named first is worth more in half of them.
     const [a, b] = pick(rng, [['nickel', 'penny'], ['penny', 'dime'], ['quarter', 'penny'], ['dime', 'nickel'], ['nickel', 'quarter'], ['dime', 'quarter']]); const best = QQ2_COIN[a].cents > QQ2_COIN[b].cents ? a : b; const low = best === a ? b : a; const choices = shuffle(rng, [`The ${a}`, `The ${b}`]); const answer = `The ${best}`;
-    return { type: 'choice', story: null, prompt: `Which is worth more, a ${a} or a ${b}?`, choices, answer, visual: { kind: 'pair', a: { kind: 'icon', name: a }, b: { kind: 'icon', name: b } }, explainVisual: null,
+    return { type: 'choice', story: null, prompt: `Which is worth more, a ${a} or a ${b}?`, choices, answer, aboutWords: [`qq2 worth ${a}`, `qq2 worth ${b}`], visual: { kind: 'pair', a: { kind: 'icon', name: a }, b: { kind: 'icon', name: b } }, explainVisual: null,
       explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
       whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but bigger does not mean worth more.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
   },
@@ -80432,10 +80436,10 @@ Object.assign(GENERATORS, {
   'pm-different-water': themedDifferent(MATCH_THEMES.water),
   'pm-same-land': themedSame(MATCH_THEMES.land),
   'pm-different-land': themedDifferent(MATCH_THEMES.land),
-  'pm-same-shape': themedSame(MATCH_THEMES.shapes),
-  'pm-different-shape': themedDifferent(MATCH_THEMES.shapes),
-  'pm-same-solid': themedSame(MATCH_THEMES.solids),
-  'pm-different-solid': themedDifferent(MATCH_THEMES.solids),
+  'pm-same-shape': matchAbout(themedSame(MATCH_THEMES.shapes)),
+  'pm-different-shape': matchAbout(themedDifferent(MATCH_THEMES.shapes)),
+  'pm-same-solid': matchAbout(themedSame(MATCH_THEMES.solids)),
+  'pm-different-solid': matchAbout(themedDifferent(MATCH_THEMES.solids)),
   'pd-trace-line': (rng) => {
     const name = pick(rng, FIRST_LINES);
     return { type: 'trace', traceKind: 'line', story: null, prompt: `Draw ${LINE_WORDS[name]}. Start at the dot.`, choices: [], answer: name,
@@ -81719,16 +81723,17 @@ const OT3_WHO = [
 ];
 // One thing at a time: the things of the two stories, each drawing the answer of one row and the wrong choice of another. Owl's crayons
 // are drawn as crayons (crayon~many); "What did Owl keep, because she needed it?" had told the ball from the crayons by its it, so the
-// question now asks what she kept so she could color.
+// question now asks what she kept so she could color. Since pass RB each row tells its bit of the story first, since crayons roll too,
+// and the first thing told is the answer in four rows of the eight, so a child who taps the first thing she hears is right half the time.
 const OT3_PIC = [
-  ['What did Owl color with?', 'crayon~many', 'ball', 'The crayons. Owl colored her picture with her crayons.', 'is what rolled by.', 'k:owl-color owl-ball'],
-  ['What rolled by while Owl was coloring?', 'ball', 'crayon~many', 'The ball. A ball rolled by, and Owl wanted to play with it.', 'is what Owl colored with.', 'k:owl-ball owl-color'],
-  ['Where did Owl put the ball for now?', 'box', 'book', 'The box. Owl put the ball in the box for now.', 'is what the teacher read at story time.', 'k:owl-box teacher-reads'],
-  ['What did the teacher read at story time?', 'book', 'box', 'The book. The teacher read a book to the group.', 'is where Owl put the ball.', 'k:teacher-reads owl-box'],
-  ['What did Owl keep, so she could color?', 'crayon~many', 'ball', 'The crayons. Owl kept her crayons, because she needed them.', 'is what Owl put away for now.', 'k:owl-keep owl-box'],
-  ['What did Owl put away for now?', 'ball', 'crayon~many', 'The ball. Owl put the ball in the box, so it would not pull her away.', 'is what Owl kept, so she could color.', 'k:owl-box owl-keep'],
-  ['Who read a book to the group at story time?', 'teacher', 'duck', 'The teacher. A teacher read a book to the group on the rug.', 'sat in her spot and listened.', 'k:teacher-reads duck-spot'],
-  ['Who turned toward the teacher at story time?', 'duck', 'teacher', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'read the book to the group.', 'k:duck-toward teacher-reads'],
+  ['Owl colored with her crayons, and a ball rolled by.', 'What did Owl color with?', 'crayon~many', 'ball', 'The crayons. Owl colored her picture with her crayons.', 'is what rolled by.', 'k:owl-color owl-ball'],
+  ['Owl colored with her crayons, and a ball rolled by.', 'What rolled by while Owl was coloring?', 'ball', 'crayon~many', 'The ball. A ball rolled by, and Owl wanted to play with it.', 'is what Owl colored with.', 'k:owl-ball owl-color'],
+  ['Owl put the ball in the box, and then the teacher read a book to the group.', 'Where did Owl put the ball for now?', 'box', 'book', 'The box. Owl put the ball in the box for now.', 'is what the teacher read at story time.', 'k:owl-box teacher-reads'],
+  ['Owl put the ball in the box, and then the teacher read a book to the group.', 'What did the teacher read at story time?', 'book', 'box', 'The book. The teacher read a book to the group.', 'is where Owl put the ball.', 'k:teacher-reads owl-box'],
+  ['Owl kept her crayons, and she put the ball in the box.', 'What did Owl keep, so she could color?', 'crayon~many', 'ball', 'The crayons. Owl kept her crayons, because she needed them.', 'is what Owl put away for now.', 'k:owl-keep owl-box'],
+  ['Owl kept her crayons, and she put the ball in the box.', 'What did Owl put away for now?', 'ball', 'crayon~many', 'The ball. Owl put the ball in the box, so it would not pull her away.', 'is what Owl kept, so she could color.', 'k:owl-box owl-keep'],
+  ['The teacher read a book, and Duck sat in her spot and listened.', 'Who read a book to the group at story time?', 'teacher', 'duck', 'The teacher. A teacher read a book to the group on the rug.', 'sat in her spot and listened.', 'k:teacher-reads duck-spot'],
+  ['The teacher read a book, and Duck turned toward her to listen.', 'Who turned toward the teacher at story time?', 'duck', 'teacher', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'read the book to the group.', 'k:duck-toward teacher-reads'],
 ];
 // One thing at a time: yes or no about the lines, six of each. Since pass QZ a row about Owl's or Duck's story tells its bit of the story first.
 const OT3_YESNO = [
@@ -81758,12 +81763,12 @@ const WH4_FEEL = [
   ['Fox wants to throw the ball, and his mouth is wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
   ['Fox is by the bucket, and his mouth is a little wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
   ['The ball misses the bucket, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
-  ['It misses again, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
-  ['Fox throws from the same spot, it misses, and his eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss fox-again'],
+  ['The ball misses again, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
+  ['Fox throws the ball from the same spot, it misses, and his eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss fox-again'],
   ['The ball will not go in, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
   ['The ball goes in the bucket, and Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
   ['The ball goes in, and now Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
-  ['In it goes! Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
+  ['In the ball goes! Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
   ['Fox kept trying, and now he smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy'],
 ];
 // When it is hard: the lesson's six names for what Fox and Cat do, and what each means. Trying another way is a different way, never a
@@ -81820,17 +81825,18 @@ const WH4_WAY = [
 // When it is hard: who did it, Fox or Cat, five rows each. Each reason answers its own question (Cat did not throw a ball.), where a tap
 // on Cat had heard "Cat wanted to open a jar, not throw a ball." beside Who felt a little worried? (LO MF1).
 // Each row tells both, then asks (pass QZ): the one asked about is told first in half the rows, so neither the first name nor the last is a cue.
+// Four rows were turned around in pass RB: a long round asks some rows more often than others, and a tap on the last one named was right 63 times in 100.
 const WH4_WHO = [
   ['Cat turns the lid the same way again, and Fox throws a ball for the very first time.', 'Who tries something new?', 'fox', 'Fox. He throws a ball for the very first time.', 'turns the lid the same way again.', 'k:fox-new'],
-  ['Fox\'s mouth is a little wiggly, and Cat smiles a big smile.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
+  ['Cat smiles a big smile, and Fox\'s mouth is a little wiggly.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
   ['Cat rests a little while, and Fox says one, two, three, four, five, slowly.', 'Who counts to five?', 'fox', 'Fox. He says the numbers slowly, and he feels calm again.', 'rests a little while.', 'k:fox-count'],
-  ['Fox takes a big step closer to the bucket, and Cat turns the lid the same way.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
+  ['Cat turns the lid the same way, and Fox takes a big step closer to the bucket.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
   ['The ball misses, and Fox\'s eyebrows squeeze down. The jar opens, and Cat smiles.', 'Who feels frustrated?', 'fox', 'Fox. The ball misses, and his eyebrows squeeze down.', 'smiles, because the jar opens.', 'k:fox-mad fox-miss'],
-  ['Fox\'s ball misses the bucket, and Cat\'s lid will not come off.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
+  ['Cat\'s lid will not come off, and Fox\'s ball misses the bucket.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
   ['Cat says, can you help me, please? Fox counts to five, slowly.', 'Who asks for help?', 'cat', 'Cat. She asks, can you help me, please?', 'counts to five, slowly.', 'k:cat-help'],
   ['Fox throws the ball, and it misses. Cat turns the lid, and it gets tighter.', 'Whose lid gets tighter?', 'cat', 'Cat. She turns the lid the same way, and it gets tighter.', 'throws a ball, and it misses.', 'k:cat-tighter'],
   ['Cat turns the lid the other way, and Fox throws the ball just like before.', 'Who tries another way?', 'cat', 'Cat. She turns the lid the other way.', 'throws the ball just like before.', 'k:cat-other'],
-  ['Fox\'s ball goes in the bucket, and Cat\'s jar opens.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
+  ['Cat\'s jar opens, and Fox\'s ball goes in the bucket.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
 ];
 // When it is hard: yes or no about the lines, six of each.
 const WH4_YESNO = [
@@ -82276,7 +82282,7 @@ const CYN4 = [
   ['Does the picture on a bin show what goes in it?', 'Yes', 'Yes. The picture on a bin shows what goes in it.', 'would mean the picture on a bin does not show what goes in it, but it does.', ['care bin']],
   ['Do the crayons go in the bin with a block on it?', 'No', 'No. The crayons go in the bin with a crayon on it.', 'would mean the crayons go in the bin with a block on it, but they do not.', ['care bin']],
   ['Do you wait for someone to ask you to clean up?', 'No', 'No. You put things back all by yourself, without being asked.', 'would mean you wait for someone to ask you, but you do it all by yourself.', ['care home']],
-  ['When you are done, do you put things back all by yourself?', 'Yes', 'Yes. You put things back all by yourself, without being asked.', 'would mean you wait to be asked, but you put things back all by yourself.', ['care home']]];
+  ['When you are done, do you put things back without being asked?', 'Yes', 'Yes. You put things back all by yourself, without being asked.', 'would mean you wait to be asked, but you put things back all by yourself.', ['care home']]];
 // A yes or no row: its question, its answer, the explanation, the wrong answer's reason, its keys and, where the question needs one, its setup (in some
 // rooms the jobs change every day, so the job chart's week is told, never remembered).
 const obYesNo = (rng, [ask, answer, explain, why, about, story = null]) => { const wrong = answer === 'Yes' ? 'No' : 'Yes';
@@ -82407,7 +82413,7 @@ const OBB_TRADES = [['car', 'boat'], ['boat', 'car']];
 const OBB_RULE = { beside: ['rule beside', 'way beside blocks', 'way beside crayons'], with: ['rule with', 'way with blocks', 'way with crayons'] };
 // The keys of the turn questions, so the yes or no rows that say how to ask or give hold back the questions they would answer.
 const OBB_TURN_ASK = OBB_TURN_THINGS.map((t) => `turn ask ${t}`); const OBB_TURN_GIVE = OBB_TURN_THINGS.map((t) => `turn give ${t}`);
-// A yes or no row that says what a trade does keeps its own key: it says each friend gets a new toy, never which toy a friend ends with,
+// A yes or no row that says what a trade does keeps its own key: it says each friend gets a different toy, never which toy a friend ends with,
 // so it holds none of a trade question's own words (the car, the boat, who has it), and sharing the trade keys would leave the trade
 // bank nothing to ask after it in 205 of 2,000 rounds (measured as built, and taken back).
 // Yes or no about the two ways to play, a turn and a trade: six Yes rows and six No rows, each idea asked both ways, each answered
@@ -82422,12 +82428,12 @@ const OBB_BESIDE_YESNO = [
   ['When you play beside a friend, do you each play on your own?', 'Yes', 'Yes. When you play beside a friend, you each play on your own, with your own things.', 'would mean you do not each play on your own, but you do.', OBB_RULE.beside],
   ['When friends play with each other, do they talk about what they make?', 'Yes', 'Yes. When friends play with each other, they share the same things, and talk about what they make.', 'would mean they do not talk about what they make, but they do.', OBB_RULE.with],
   ['Is it kind to ask a friend for a turn?', 'Yes', 'Yes. You can ask, can I have a turn, please? Grabbing is not kind.', 'would mean it is not kind to ask, but it is kind to ask for a turn.', OBB_TURN_ASK],
-  ['When two friends trade, does each one get a new toy?', 'Yes', 'Yes. In a trade, each friend gives a toy, and gets a new toy.', 'would mean one friend gets no new toy, but each one gets a new toy.', ['trade rule']],
+  ['When two friends trade, does each one get a different toy?', 'Yes', 'Yes. In a trade, each friend gives a toy, and gets a different toy.', 'would mean one friend gets no toy, but each one gets a different toy.', ['trade rule']],
   ['Do you have to play with a friend all the time?', 'No', 'No. You can play beside a friend, or play with a friend. You can choose.', 'would mean you play with a friend all the time, but you can choose.', ['both good']],
   ['When you play beside a friend, do you play with each other?', 'No', 'No. When you play beside a friend, you each play on your own, with your own things.', 'would mean you play with each other, but each one plays on their own.', OBB_RULE.beside],
   ['When friends play with each other, does each one play on their own?', 'No', 'No. When friends play with each other, they share the same things, and talk about what they make.', 'would mean each one plays on their own, but they talk about what they make.', OBB_RULE.with],
   ['Is grabbing the red crayon kind?', 'No', 'No. Grabbing is not kind. You can ask, can I have a turn, please?', 'would mean grabbing is kind, but grabbing is not kind.', OBB_TURN_ASK],
-  ['When two friends trade, does one friend get both toys?', 'No', 'No. In a trade, each friend gives a toy, and gets a new toy.', 'would mean one friend gets both toys, but each one gets a new toy.', ['trade rule']],
+  ['When two friends trade, does one friend get both toys?', 'No', 'No. In a trade, each friend gives a toy, and gets a different toy.', 'would mean one friend gets both toys, but each one gets just one.', ['trade rule']],
   ['When you are done with the red crayon, do you keep it?', 'No', 'No. When you are done, you can give your friend a turn. Here you go!', 'would mean you keep it, but you give your friend a turn.', OBB_TURN_GIVE]];
 
 // My friends (pre-K 3). The three friends the lines name: Basil and Indira, and their friend Celeste.
@@ -82788,7 +82794,7 @@ const RULES4_YESNO = [
   ['With practice, do you need fewer reminders?', 'Yes', 'Yes. The more you practice the rules, the more you remember them by yourself.', 'would mean practice does not help, but you need fewer reminders.', ['rules practice']],
   ['With practice, do you need more reminders?', 'No', 'No. With practice, you remember the rules by yourself, so you need fewer reminders.', 'would mean you need more reminders with practice, but you need fewer.', ['rules practice']],
   ['Before we do something, do we stop and think?', 'Yes', 'Yes. Stop and think, what is the rule here? Then do it the rule\'s way.', 'would mean we do not stop and think, but we do.', ['rules think', 'rules walk']],
-  ['Did Bertie run to the books?', 'No', 'No. Bertie stopped and thought, and he walked to the books.', 'would mean Bertie did run, but he stopped and walked to the books.', ['rules think', 'rules walk'], 'Bertie wanted to run to the books.']];
+  ['Did Bertie run to the books?', 'No', 'No. Bertie stopped and thought, and he walked to the books.', 'would mean Bertie did run, but he stopped and walked to the books.', ['rules think', 'rules walk'], 'Bertie wanted to run to the books. He stopped, he thought, and then he walked.']];
 // The three-choice maker the rule banks share: the setup, the question, the three rules shuffled, the answer, its explanation, and for
 // each other rule its name and what that rule is for, said beside what the moment is about.
 const rulesWhichQuestion = (rng, story, prompt, answer, explain, ruleFor, about, rest) => { const rules = Object.keys(ruleFor);
@@ -82847,8 +82853,8 @@ const BOOKS3_ASK = [
 // of each, each child with as many of each, every thing one a page draws. Each wrong way's reason says what it is for, beside the moment.
 const BOOKS3_LOOK = 'Look closely'; const BOOKS3_POINT = 'Point to it';
 const BOOKS3_DO = [
-  ['Cosmo wants to find the fish in a picture.', 'Cosmo', BOOKS3_LOOK, 'fish'], ['Cosmo wants to find the starfish in a picture.', 'Cosmo', BOOKS3_LOOK, 'starfish'],
-  ['Haruka wants to find the kite in a picture.', 'Haruka', BOOKS3_LOOK, 'kite'], ['Haruka wants to find the bird in a picture.', 'Haruka', BOOKS3_LOOK, 'bird'], ['You want to find the sun in a picture.', 'you', BOOKS3_LOOK, 'sun'],
+  ['Cosmo cannot find the fish in a picture.', 'Cosmo', BOOKS3_LOOK, 'fish'], ['Cosmo cannot find the starfish in a picture.', 'Cosmo', BOOKS3_LOOK, 'starfish'],
+  ['Haruka cannot find the kite in a picture.', 'Haruka', BOOKS3_LOOK, 'kite'], ['Haruka cannot find the bird in a picture.', 'Haruka', BOOKS3_LOOK, 'bird'], ['You cannot find the sun in a picture.', 'you', BOOKS3_LOOK, 'sun'],
   ['Cosmo likes the tree in a picture, and he wants his grown-up to see it.', 'Cosmo', BOOKS3_POINT, 'tree'], ['Cosmo likes the cloud in a picture, and he wants his grown-up to see it.', 'Cosmo', BOOKS3_POINT, 'cloud'],
   ['Haruka likes the boat in a picture, and she wants her grown-up to see it.', 'Haruka', BOOKS3_POINT, 'boat'], ['Haruka likes the ball in a picture, and she wants her grown-up to see it.', 'Haruka', BOOKS3_POINT, 'ball'],
   ['You like the kite in a picture, and you want your grown-up to see it.', 'you', BOOKS3_POINT, 'kite']];
@@ -85972,7 +85978,7 @@ function qtpsFriendWait(rng) { const i = randInt(rng, 0, QTPS_WAIT.length - 1); 
 
 // I wonder. Two lists of questions, four ways to go after an answer, and nine small ideas, each with the one thing that finds its hole.
 export const QTPS_FIND = ['How many legs does a spider have?', 'What do cows eat?', 'How tall is that tree?', 'What time does the library open?', 'How many steps go up to our door?', 'Which weighs more, a cat or a shoe?', 'What is inside a walnut?', 'Where do ducks sleep?'];
-export const QTPS_WONDER = ['What makes something fair?', 'Is it better to be brave or to be kind?', 'What makes a toy a toy?', 'What makes something beautiful?', 'Is it ever right to break a promise?', 'What makes a day a good day?', 'Can a robot be your friend?', 'When are you all grown up?'];
+export const QTPS_WONDER = ['What makes something fair?', 'Is it better to be brave or to be kind?', 'What makes a toy a toy?', 'What makes something beautiful?', 'Is it ever right to break a promise?', 'What makes a day a good day?', 'Can a robot be your friend?', 'What makes a joke funny?'];
 function qtpsWonderKind(rng) { const find = rng() < 0.5; const s = pick(rng, find ? QTPS_FIND : QTPS_WONDER); const A = 'A finding question'; const B = 'A wondering question';
   return qtpsAsk(rng, { story: `Listen. ${s}`, prompt: 'Which kind of question is it?', answer: find ? A : B, key: `kind ${s}`, explain: find ? 'You can find that out by looking or by asking, and then you know. It is a finding question.' : 'Nobody can just hand you the answer. You think about it, and so does everyone else.', wrong: [find ? [B, 'Wondering', 'is for questions no one can settle, and somebody can find this one out.'] : [A, 'Finding out', 'will not settle this one. People can look all day and still think different things.']] }); }
 export const QTPS_HOW = {
@@ -86401,7 +86407,7 @@ function qua2Magic(rng) { const w = pick(rng, QUA2_PEOPLE); const m = pick(rng, 
   return quaAsk(rng, { k: `magic.${QUA2_MAGIC.indexOf(m)}`, story: `This is a fairy tale about a ${w}.`, prompt: 'Which part is the magic?', answer: qua2Who(m, w), explain: 'That cannot really happen, so it is the magic.', wrong: [a, b].map((s) => [qua2Who(s, w), 'That part', `can really happen. Any ${w} can do that.`]) }); }
 // Which part is only pretend? Animals in the old tales talk and work, and a real one eats, sleeps and looks around.
 const QUA2_REAL = [['took a nap', 'Taking a nap'], ['drank some water', 'Drinking water'], ['ate some lunch', 'Eating'], ['sat in the sun', 'Sitting in the sun'], ['got wet in the rain', 'Getting wet'], ['heard a noise', 'Hearing a noise'], ['went to the pond', 'Going to the pond']];
-const QUA2_PRETEND = [['read a book', 'read a book'], ['baked a pie', 'bake a pie'], ['wrote a letter', 'write a letter'], ['drove a truck', 'drive a truck'], ['said good morning', 'say good morning'], ['sewed a quilt', 'sew a quilt'], ['built a house of bricks', 'build a house of bricks'], ['told a joke', 'tell a joke'], ['swept the floor', 'sweep the floor']]; const QUA2_BEASTS = ['pig', 'hen', 'cow', 'duck', 'goat', 'cat', 'bear', 'zebra', 'puppy', 'turtle', 'elephant', 'frog'];
+const QUA2_PRETEND = [['read a book', 'read a book'], ['baked a pie', 'bake a pie'], ['wrote a letter', 'write a letter'], ['drove a truck', 'drive a truck'], ['said good morning', 'say good morning'], ['sewed a quilt', 'sew a quilt'], ['built a house of bricks', 'build a house of bricks'], ['told a joke', 'tell a joke'], ['bought a hat', 'buy a hat']]; const QUA2_BEASTS = ['pig', 'hen', 'cow', 'duck', 'goat', 'cat', 'bear', 'zebra', 'puppy', 'turtle', 'elephant', 'frog'];
 // A frog takes water in through its skin and does not drink it, so no reason here says that a real frog drinks (pass QU, reader COLDU).
 function qua2Pretend(rng) { const h = pick(rng, QUA2_BEASTS); const n = quaName(h); const [did, can] = pick(rng, QUA2_PRETEND); const [a, b] = shuffle(rng, QUA2_REAL.filter(([x]) => h !== 'frog' || x !== 'drank some water'));
   return quaAsk(rng, { k: `pretend.${can}`, story: `This is a tale about ${n}.`, prompt: 'Which part is only pretend?', answer: `${n} ${did}`, explain: `A real ${h} cannot ${can}. Animals in old tales can do what people do.`, wrong: [a, b].map(([s, name]) => [`${n} ${s}`, name, `is not pretend. A real ${h} can do that, too.`]) }); }
@@ -87003,7 +87009,7 @@ export const QVS3_MOOD = {
   Spooky: ['a little scared', ['The stairs creaked, the hall was dark, and nobody was there', 'A long shadow slid across the wall', 'Fog hid the path, and something went tap, tap, tap', 'The old door opened all by itself']],
   Silly: ['like you want to laugh', ['The cow put on a tie and danced with the broom', 'Dad wore a pancake for a hat', 'The goat burped so loud that its hat fell off', 'Seven ducks tried to fit in one tiny car']],
   Sad: ['like you want to cry', ['The swing hung still, because her best friend had moved away', 'His balloon floated up and up, and he could not get it back', 'The rain washed her picture away, and she wiped her eyes', 'He set out two cups, and his friend could not come']],
-  Exciting: ['like something big is about to happen', ['The drums got faster and faster, and the race was about to start', 'The rocket shook, and we counted three, two, one', 'The whole crowd jumped up, and she ran for the line', 'The gift box wiggled, and something inside said woof']],
+  Exciting: ['like something big is about to happen', ['The drums got faster and faster, and the race was about to start', 'The rocket shook, and we counted three, two, one', 'The whole crowd jumped up, and she ran for the line', 'The box was as tall as Dad, and at last it was time to open it']],
 };
 function qvs3Mood(rng) { const m = pick(rng, Object.keys(QVS3_MOOD)); const line = pick(rng, QVS3_MOOD[m][1]); const off = qvs3Some(rng, Object.keys(QVS3_MOOD).filter((x) => x !== m), 2);
   return qvs1Ask(rng, { k: `mood ${line}`, story: `Listen. ${line}.`, prompt: 'What feeling do the words give you?', answer: m, explain: `Words like these make you feel ${QVS3_MOOD[m][0]}.`, wrong: off.map((x) => [x, x, `words make you feel ${QVS3_MOOD[x][0]}. These words do not do that.`]) }); }
@@ -87472,10 +87478,10 @@ function qvs2Script(rng) { const job = pick(rng, ['say', 'do', 'put']); const h 
 export const QVS2_WAYS = { whisper: ['In a whisper', 'A whisper', 'is for a secret, or when somebody is asleep.'], loud: ['In a big, loud voice', 'A loud voice', 'is for somebody far away.'], sad: ['In a slow, sad voice', 'A sad voice', 'is for when something sad happens.'], sleepy: ['In a sleepy voice', 'A sleepy voice', 'is for the end of a long day.'], laugh: ['With a laugh', 'A laugh', 'is for something funny.'], scared: ['In a shaky, scared voice', 'A scared voice', 'is for something scary.'] };
 export const QVS2_VOICE = [
   ['whisper', 'The baby is asleep', 'Come here', ['loud', 'laugh']], ['whisper', 'It is a secret, and people are close by', 'I know what is in the box', ['loud', 'sad']], ['whisper', 'A deer is near, and {h} does not want it to run', 'Look at that', ['loud', 'sad']], ['whisper', 'Everybody is asleep, and {h} wants some water', 'Where is my cup', ['loud', 'laugh']],
-  ['loud', 'The puppy is far across the field', 'Come here', ['whisper', 'sleepy']], ['loud', 'A friend is way up on top of the hill', 'Look at me', ['whisper', 'sad']], ['loud', 'The bus is about to leave without {o}', 'Wait for me', ['whisper', 'sleepy']], ['loud', 'It is windy, and Dad is far down the beach', 'I am over here', ['whisper', 'sleepy']],
-  ['sad', 'All of {p} ice cream fell on the ground', 'Oh, no', ['laugh', 'sleepy']], ['sad', '{p} best friend is moving away', 'I will miss you', ['laugh', 'scared']], ['sad', 'The rain washed {p} sand castle away', 'It is gone', ['laugh', 'sleepy']], ['sad', 'The party is over, and {s} missed it', 'I am too late', ['laugh', 'scared']],
-  ['sleepy', '{s} played hard all day, and now it is bedtime', 'I am not tired', ['loud', 'scared']], ['sleepy', '{s} can hardly keep {p} eyes open', 'Good night', ['loud', 'scared']], ['sleepy', 'The alarm rings, and it is still dark out', 'Is it time to get up', ['laugh', 'loud']],
-  ['laugh', 'The dog has {p} hat on', 'Look at that', ['sad', 'scared']], ['laugh', 'Grandpa told a very silly joke', 'Tell it again', ['sad', 'sleepy']], ['laugh', '{s} put both boots on the wrong feet', 'Look at me', ['sad', 'sleepy']],
+  ['loud', 'The puppy is far across the field', 'Come here', ['whisper', 'sleepy']], ['loud', 'A friend is way up on top of the hill', 'Look at me', ['whisper', 'sad']], ['loud', 'The bus is about to leave without {h}', 'Wait for me', ['whisper', 'sleepy']], ['loud', 'It is windy, and Dad is far down the beach', 'I am over here', ['whisper', 'sleepy']],
+  ['sad', 'All of {h}\'s ice cream fell on the ground', 'Oh, no', ['laugh', 'sleepy']], ['sad', '{h}\'s best friend is moving away', 'I will miss you', ['laugh', 'scared']], ['sad', 'The rain washed {h}\'s sand castle away', 'It is gone', ['laugh', 'sleepy']], ['sad', 'The party is over, and {h} missed it', 'I am too late', ['laugh', 'scared']],
+  ['sleepy', '{h} played hard all day, and now it is bedtime', 'I am not tired', ['loud', 'scared']], ['sleepy', '{h} can hardly keep {p} eyes open', 'Good night', ['loud', 'scared']], ['sleepy', 'The alarm rings, and it is still dark out', 'Is it time to get up', ['laugh', 'loud']],
+  ['laugh', 'The dog has {h}\'s hat on', 'Look at that', ['sad', 'scared']], ['laugh', 'Grandpa told a very silly joke', 'Tell it again', ['sad', 'sleepy']], ['laugh', '{h} put both boots on the wrong feet', 'Look at me', ['sad', 'sleepy']],
   ['scared', 'It is dark, and something big goes thump', 'Who is there', ['laugh', 'sleepy']], ['scared', 'A giant is coming up the stairs', 'Oh, no', ['laugh', 'sleepy']], ['scared', 'The old bridge is starting to break', 'I want to go back', ['laugh', 'sleepy']],
 ];
 function qvs2Voice(rng) { const i = randInt(rng, 0, QVS2_VOICE.length - 1); const [way, sit, line, no] = QVS2_VOICE[i]; const [h] = qvs2Pair(rng); const say = qvs1Say(sit, h);
@@ -87809,7 +87815,7 @@ const qvs4Tell = (k) => { const R = QVS4_KIND[k]; return R.tell || `${R.kind} th
 // The riddle, three ways: both halves, the group without the mark, or the mark without the group. So the same three pictures can have any one of them for
 // the answer, and only the words tell which. A zebra can swim if it has to, so the seal is never asked the second way.
 function qvs4Riddle(rng) { const k = pick(rng, QVS4_KINDS); const R = QVS4_KIND[k]; const near = pick(rng, R.near); const far = pick(rng, R.far); const ways = k === 'seal' ? [0, 2] : [0, 1, 2]; const way = pick(rng, ways);
-  const me = [k, capFirst(R.is), `is ${qvs4Tell(k)}.`]; const three = [me, near, far]; const [c, n, w] = three[way]; const story = [`It is ${qvs4Tell(k)}.`, `It is ${R.kind}, but it is not one that ${R.mark}.`, `It is one that ${R.mark}, but it is not ${R.kind}.`][way];
+  const me = [k, capFirst(R.is), `is ${qvs4Tell(k)}.`]; const three = [me, near, far]; const [c, n, w] = three[way]; const story = [`It is ${qvs4Tell(k)}.`, `It is ${R.kind}, but it is not one that ${R.mark}.`, `It is something that ${R.mark}, but it is not ${R.kind}.`][way];
   return qvs4Ask(rng, { k, story, prompt: 'What is it?', answer: `icon:${c}`, explain: way ? `Both parts fit. ${n} ${w}` : `It is ${R.is}. It fits both parts, ${R.kind}, and one that ${R.mark}.`, wrong: three.filter((x) => x[0] !== c).map(([c2, n2, w2]) => [`icon:${c2}`, n2, w2]) }); }
 function qvs4WhatIs(rng) { const k = pick(rng, QVS4_KINDS); const R = QVS4_KIND[k];
   return qvs4Ask(rng, { k, icon: k, story: null, prompt: `What is ${R.is}?`, answer: capFirst(qvs4Tell(k)), explain: `${capFirst(R.is)} is ${qvs4Tell(k)}. That names its group, and then what makes it different.`, wrong: R.not.map((x) => [capFirst(qvs4Tell(x)), 'That', `tells what ${QVS4_KIND[x].is} is.`]) }); }
@@ -88093,7 +88099,7 @@ Object.assign(GENERATORS, {
     return { ...stepsQuestion(rng, { story: `Listen. ${mixed.map((n) => `${word[n]}, ${queLow(S[n - 1])}`).join(' ')}`, prompt: 'Tap the beginning, then the middle, and then the end.', steps: [1, 2, 3].map((n) => queT(`${k}.${n}`)), others: [queT(`${queOther(rng, QUE_WHICH, [k])[0]}.${randInt(rng, 1, 3)}`)], explain: `Now it is in order, and one drawing is from another story. ${S.join(' ')}` }), aboutWords: [`plan ${k}`] }; },
   // Two drawings of the story told, and one that got in from another.
   'que-plan-out': (rng) => { const k = pick(rng, QUE_WHICH); const [x] = queOther(rng, QUE_WHICH, [k]); const t = `${x}.${randInt(rng, 1, 3)}`; const own = shuffle(rng, [1, 2, 3]).slice(0, 2);
-    return queAsk(rng, { key: `plan ${k}`, story: `Listen to my story. ${QUE_PLANS[k].say.join(' ')}`, prompt: 'Which drawing does not belong?', answer: queT(t), explain: `${queCap(queName(t))} is not in this story.`, wrong: own.map((n) => [queT(`${k}.${n}`), 'That drawing', `belongs. It goes with these words. ${QUE_PLANS[k].say[n - 1]}`]) }); },
+    return queAsk(rng, { key: `plan ${k}`, story: `Listen to my story. ${QUE_PLANS[k].say.join(' ')}`, prompt: 'Which drawing does not belong?', answer: queT(t), explain: `That drawing is not from this story. It shows ${queName(t)}.`, wrong: own.map((n) => [queT(`${k}.${n}`), 'That drawing', `belongs. It goes with these words. ${QUE_PLANS[k].say[n - 1]}`]) }); },
   // A whole plan with a ring around one box, and the words that go with that box.
   'que-plan-tell': (rng) => { const k = pick(rng, QUE_WHICH); const n = randInt(rng, 1, 3); const P = QUE_PLANS[k];
     return queAsk(rng, { key: `plan ${k}`, story: 'Look for the box with the ring.', prompt: 'Which words go with that box?', heard: true, show: quePlan(k, (i) => (i === n ? `${k}.${n}.ring` : '')), answer: P.say[n - 1], explain: `That box is the ${QUE_BOXES[n - 1]}, and it shows ${P.seen[n - 1]}.`, wrong: [1, 2, 3].filter((i) => i !== n).map((i) => [P.say[i - 1], 'Those words', `go with the ${QUE_BOXES[i - 1]} box, and it has no ring.`]) }); },
@@ -88681,7 +88687,7 @@ function qxgBoth(rng) { const n = pick(rng, QXG_KIDS); const t = pick(rng, QUC_I
     wrong: [[QXG_LOOKS[l2], 'That', `tells about the ${z2} one. The words said which one is ${n}'s.`], [QXG_LOOKS[l3], 'That', 'does not tell about anything in this picture.']] }); }
 // Do the words and the picture agree? The words name one place, and the picture shows that one or another.
 function qxgAgree(rng) { const yes = rng() < 0.5; const at = QXG_SEEN.filter((x) => x.kind.startsWith('at')); const r = pick(rng, at); const said = yes ? r : pick(rng, at.filter((x) => x.kind === r.kind && x !== r)); const why = `The words say ${said.saw.replace(/^The/, 'the')}, and the picture ${yes ? 'shows that too' : `shows it ${r.saw.split(' is ')[1]}`}.`;
-  return qxgAsk(rng, { story: `${said.saw}. It wants to play.`, prompt: 'Do the words and the picture tell the same thing?', show: { ...r.show, size: 160 }, fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `agree ${r.saw}`, explain: `${yes ? 'Yes' : 'No'}. ${why}`, wrong: [[yes ? 'No' : 'Yes', 'That', `does not fit. Look at where the ${r.who} is, and listen to the first sentence again.`]] }); }
+  return qxgAsk(rng, { story: `${said.saw}.`, prompt: 'Do the words and the picture tell the same thing?', show: { ...r.show, size: 160 }, fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `agree ${r.saw}`, explain: `${yes ? 'Yes' : 'No'}. ${why}`, wrong: [[yes ? 'No' : 'Yes', 'That', `does not fit. Look at where the ${r.who} is, and listen to the words again.`]] }); }
 // The first picture and the last one: what changed, the place, the time of day or both.
 const QXG_MOVED = { place: 'Only the place changed', time: 'Only the time of day changed', both: 'The place and the time both changed' }; const QXG_AT = ['barn', 'pond', 'beach', 'garden', 'woods', 'snow'];
 function qxgChanged(rng) { const k = pick(rng, Object.keys(QXG_MOVED)); const [p, q] = qxgSome(rng, QXG_AT, 2); const [d, e] = shuffle(rng, ['day', 'night']); const to = k === 'time' ? p : q; const when = k === 'place' ? d : e; const name = pick(rng, QXG_KIDS); const whys = { place: k === 'time' ? 'is not so. It is the same place in both pictures.' : 'leaves something out. Look at the sky, first and last.', time: k === 'place' ? 'is not so. The sky is the same in both pictures.' : 'leaves something out. Look again at where each picture is.', both: `says too much. The ${k === 'place' ? 'sky' : 'place'} is the same in both pictures.` };
@@ -89683,7 +89689,7 @@ export const QVW4_WONDER = {
 const QVW4_NOSRC = { eyes: { ask: 'is over now. Your eyes cannot see back to then.', book: 'is too far away, or too long ago, to see for yourself.' }, ask: { eyes: 'is right here today, so nobody has to remember it.', book: 'is something nobody you know was there to see.' }, book: { eyes: 'is about this very place, and no book tells about today.', ask: 'is about one person you know, and no book tells it.' } };
 // What somebody has, and the one question it can answer.
 export const QVW4_HAVE = [['a long ruler and a bean plant', 'How tall is our plant today?'], ['a cup of water and a crayon', 'Does a crayon float?'], ['a big box of blocks', 'How high can we build before it falls?'], ['a window and a notebook', 'How many birds come by this morning?'], ['a clock with a second hand', 'How long can I stand on one foot?'], ['a warm, sunny spot and an ice cube', 'How fast does ice melt?'],
-  ['your grandpa on the phone', 'What was school like when you were a boy?'], ['the baker next door', 'What time do you get up to bake?'], ['your big cousin beside you', 'What is your teacher like this year?'], ['the bus driver at the stop', 'Which street do you drive down first?'],
+  ['your grandpa on the phone', 'What was school like when you were a boy?'], ['the baker next door', 'What time do you get up to bake?'], ['your big cousin on the phone', 'What is your teacher like this year?'], ['the bus driver at the stop', 'Which street do you drive down first?'],
   ['a true book about the moon', 'How far away is the moon?'], ['a true book about whales', 'How long is a blue whale?'], ['a true book about trains', 'How did a steam train work?'], ['a true book about dinosaurs', 'Did any dinosaurs have feathers?'], ['a true book about bees', 'How do bees make honey?'], ['a true book about volcanoes', 'What is inside a volcano?'], ['a flashlight and a dark closet', 'Is my lost mitten in there?']];
 // Somebody to ask: one person's question is never a wrong choice for another, since most people could answer both.
 export const QVW4_WHOM = /on the phone|next door|beside you|at the stop/;
@@ -89698,7 +89704,7 @@ export const QVW4_PAGES = [['duck', 'how does a duck swim', 'Its wide, flat feet
   ['flower', 'why do bees go to flowers', 'There is food for them inside', 'A flower can be red, yellow or blue', 'its color'], ['root', 'how does a plant get a drink', 'Its roots soak up water from the soil', 'Its leaves catch the light', 'light'], ['elephant', 'how does an elephant lift a branch', 'Its trunk curls around and pulls up', 'It has a big, flat ear on each side', 'its ears']];
 // People who know a lot about one thing, and what to ask them.
 export const QVW4_PEOPLE = { 'A baker': ['How do you make bread puff up?', 'How do you get a cake out of the pan?'], 'A vet': ['Why does my puppy limp?', 'How do you give a cat its medicine?'], 'A dentist': ['Why is my tooth wiggly?', 'What makes a hole in a tooth?'], 'A firefighter': ['What is it like to slide down the pole?', 'How far can the hose spray?'], 'A librarian': ['Where are the books about space?', 'How many books can I take home?'], 'A gardener': ['When should we plant the seeds?', 'What makes the roses droop?'], 'A pilot': ['How do you land a plane?', 'What do clouds look like from above?'], 'A builder': ['How do you keep a wall from falling down?', 'What holds up a roof?'] };
-const QVW4_KNOWS = { 'A baker': 'bread and cake', 'A vet': 'sick animals', 'A dentist': 'teeth', 'A firefighter': 'fires', 'A librarian': 'books', 'A gardener': 'plants', 'A pilot': 'flying', 'A builder': 'houses' };
+const QVW4_KNOWS = { 'A baker': 'bread and cake', 'A vet': 'sick animals', 'A dentist': 'teeth', 'A firefighter': 'fires, hoses and poles', 'A librarian': 'books', 'A gardener': 'plants', 'A pilot': 'flying', 'A builder': 'houses' };
 // What has happened so far, and what to do now.
 export const QVW4_NOW = { ask: ['Pick one question', 'You want to learn about owls, and that is all you know so far.', 'Your class says, let\'s find out about rain. Nobody has asked anything yet.', 'You open a big book about bears, and you do not know what you are looking for.', 'You like trains, and there are a hundred things you could learn.'],
   look: ['Choose a place to look', 'You wrote, what do bees eat? You have not started yet.', 'Your question is, how tall is our tree? Now you are ready to go.', 'You want to know how Grandma learned to sew, and your question is all ready.', 'You have one good question about the moon, and you have not looked yet.'],
@@ -90079,7 +90085,7 @@ function qsh1Dab(rng) { const d = pick(rng, Object.keys(QSH1_DABS)); const D = Q
 // How a hole starts, one step at a time: sugar, then germs, then a hole, and a brush that stops it. Each row: the picture shown, the story, the
 // question, the tooth that comes next, its card, and why each other tooth does not. Every tooth is right in at least two rows.
 export const QSH1_DECAY = [
-  ['sugar', ['Manolo eats a cookie, and nobody brushes the sugar away.', 'Manolo drinks juice at bedtime, and he does not brush.', 'Manolo sips lemonade all day long, and he does not brush.'], 'What comes next?', 'germs', 'Germs come to eat the sugar.', { clean: 'needs a brush, and nobody brushed this one.', hole: 'comes much later, after a long time.' }],
+  ['sugar', ['Manolo eats a cookie, and nobody brushes the sugar away.', 'Manolo drinks juice at bedtime, and he does not brush.', 'Manolo sips a cup of lemonade, and he does not brush.'], 'What comes next?', 'germs', 'Germs come to eat the sugar.', { clean: 'needs a brush, and nobody brushed this one.', hole: 'comes much later, after a long time.' }],
   ['sugar', ['Manolo eats a cookie, and then he brushes every side.', 'Manolo drinks juice, and then he brushes every side.', 'Manolo eats jam on toast, and then he brushes every side.'], 'What comes next?', 'clean', 'The brush takes the sugar away.', { germs: 'comes when the sugar stays, and he brushed it away.', hole: 'comes after a long time with no brushing.' }],
   ['germs', ['The germs keep making acid, and nobody brushes for a long, long time.', 'Night after night, nobody brushes the germs away.', 'The acid wears the tooth away, a little at a time.'], 'What can come next?', 'hole', 'Acid wears the tooth away until there is a hole.', { clean: 'needs a brush, and nobody brushed this one.', sugar: 'came first, before the germs made acid.' }],
   ['germs', ['Now Manolo brushes every side for two minutes.', 'It is night, and Manolo brushes with his mom.'], 'What comes next?', 'clean', 'Brushing sweeps the germs and the sugar away.', { hole: 'comes after a long time with no brushing.', sugar: 'was there before the germs, and he brushed it away.' }],
@@ -90456,7 +90462,7 @@ function qxnMake(rng) { const [k, J] = qxnJob(rng); const n = randInt(rng, 2, 5)
 export const QXN_TOWNS = {
   farm: { old: 'farmold', now: 'farmnew', before: ['Which picture shows the farm before the wires came?', 'Which picture shows how the farm got light at first?'], after: ['Which picture shows the farm after the wires came?', 'Which picture shows how the farm gets light now?'], oldWhy: 'has lanterns, so the wires are not there yet.', nowWhy: 'has electric lights, so the wires are there.', changed: ['They turn on lights', 'A radio plays'], same: ['They take care of cows', 'A family eats supper'], came: 'Electric wires came to the farm.' },
   shop: { old: 'shopold', now: 'shopnew', before: ['Which picture shows the store before the scanner came?', 'Which picture shows how a worker did prices at first?'], after: ['Which picture shows the store after the scanner came?', 'Which picture shows how a worker does prices now?'], oldWhy: 'shows a price typed by hand, so no scanner is there yet.', nowWhy: 'shows a scanner reading a price.', changed: ['A machine reads prices', 'The worker types less'], same: ['People buy food', 'Bags get carried home'], came: 'A scanner came to the store.' },
-  deaf: { old: 'deafold', now: 'deafnew', before: ['Which picture shows the deaf friends before the typing phone?', 'Which picture shows how the deaf friends met at first?'], after: ['Which picture shows the deaf friends after the typing phone?', 'Which picture shows a deaf girl calling a friend?'], oldWhy: 'shows a long trip to a friend\'s door, with no call.', nowWhy: 'shows words typed over a phone line.', changed: ['She types to friends far away', 'A light flashes for a call'], same: ['They like being together', 'A friend has news to share'], came: 'Phones that type came to two deaf friends.' },
+  deaf: { old: 'deafold', now: 'deafnew', before: ['Which picture shows the deaf friends before the typing phone?', 'Which picture shows how two deaf friends met at first, before phones that type?'], after: ['Which picture shows the deaf friends after the typing phone?', 'Which picture shows a deaf girl calling a friend?'], oldWhy: 'shows a long trip to a friend\'s door, with no call.', nowWhy: 'shows words typed over a phone line.', changed: ['She types to friends far away', 'A light flashes for a call'], same: ['They like being together', 'A friend has news to share'], came: 'Phones that type came to two deaf friends.' },
 };
 function qxnBefore(rng) { const k = pick(rng, Object.keys(QXN_TOWNS)); const T = QXN_TOWNS[k]; const old = rng() < 0.5; const other = QXN_TOWNS[pick(rng, Object.keys(QXN_TOWNS).filter((x) => x !== k))]; const t = (x) => qst2T(`town.${x}`); const far = rng() < 0.5; const o = far ? [other.old, other.oldWhy] : [other.now, other.nowWhy]; const mine = old ? [T.now, T.nowWhy] : [T.old, T.oldWhy];
   return qst2Ask(rng, { prompt: pick(rng, old ? T.before : T.after), answer: t(old ? T.old : T.now), about: `qxn town ${k}`, explain: `This picture ${old ? T.oldWhy : T.nowWhy}`, wrong: [[t(mine[0]), 'That picture', mine[1]], [t(o[0]), 'That picture', o[1]]] }); }
@@ -90489,7 +90495,7 @@ function qxnChart(rng) { const k = pick(rng, Object.keys(QXN_CHARTS)); const C1 
 const QXN_ANIMALS = ['frogs', 'owls', 'whales', 'camels', 'penguins', 'bees']; const QXN_ACTS = { eat: 'What do', sleep: 'Where do', live: 'Where do' };
 function qxnWords(rng) { const n = pick(rng, QXN_ANIMALS); const v = pick(rng, Object.keys(QXN_ACTS)); const story = `Inigo wonders, ${QXN_ACTS[v].toLowerCase()} ${n} ${v}?`; const form = pick(rng, ['type', 'type', 'animal', 'want', 'drop']);
   if (form === 'type') { const v2 = pick(rng, Object.keys(QXN_ACTS).filter((x) => x !== v)); const n2 = pick(rng, QXN_ANIMALS.filter((x) => x !== n)); return qst2Ask(rng, { story, prompt: 'Which words should he type?', answer: `${n} ${v}`, about: `qxn words ${n}`, explain: 'One word names the animal, and one names what he wants to know.', wrong: [[`${n} ${v2}`, 'Those words', 'have the right animal, but they ask for a different thing.'], [`${n2} ${v}`, 'Those words', 'would bring back a different animal.']] }); }
-  const P = { animal: ['Which word tells the search the animal?', n], want: ['Which word tells what he wants to know?', v], drop: ['Which part can he leave out?', QXN_ACTS[v]] }; const why = { [n]: { want: 'names the animal, and he wants to know something about it.', drop: 'names the animal, and the search needs that.' }, [v]: { animal: 'is a thing animals do, and it names no animal.', drop: 'tells what he wants to know, and the search needs that.' }, [QXN_ACTS[v]]: { animal: 'starts the question, and it names no animal.', want: 'is in lots of questions, so it does not help a search much.' } };
+  const P = { animal: ['Which word tells the search the animal?', n], want: [`Which word tells what he wants to know about ${n}?`, v], drop: ['Which part can he leave out?', QXN_ACTS[v]] }; const why = { [n]: { want: 'names the animal, and he wants to know something about it.', drop: 'names the animal, and the search needs that.' }, [v]: { animal: 'is a thing animals do, and it names no animal.', drop: 'tells what he wants to know, and the search needs that.' }, [QXN_ACTS[v]]: { animal: 'starts the question, and it names no animal.', want: 'is in lots of questions, so it does not help a search much.' } };
   return qst2Ask(rng, { story, prompt: P[form][0], answer: P[form][1], about: `qxn words ${n}`, explain: { animal: 'That word names the animal, so it goes in the search.', want: 'That word tells what he wants to find out.', drop: 'Those words are in lots of questions, so a search does not need them.' }[form], wrong: Object.keys(why).filter((x) => x !== P[form][1]).map((x) => [x, 'That', why[x][form]]) }); }
 export const QXN_ADD = { mouse: { animal: 'the one that eats seeds', computer: 'the one you click' }, crane: { bird: 'the one that flies', building: 'the one that lifts steel' }, trunk: { elephant: 'the one that sprays water', car: 'the one that holds bags' }, nail: { finger: 'the one on your hand', hammer: 'the one that holds boards' }, seal: { ocean: 'the one that swims', envelope: 'the one that closes a letter' }, horn: { goat: 'the one on an animal\'s head', band: 'the one you blow to make music' } };
 function qxnAdd(rng) { const w = pick(rng, Object.keys(QXN_ADD)); const [a, b] = shuffle(rng, Object.keys(QXN_ADD[w])); const other = pick(rng, Object.keys(QXN_ADD).filter((x) => x !== w)); const no = ['animal', w === 'horn' ? 'car' : '', w === 'nail' ? 'building' : '']; const c = pick(rng, Object.keys(QXN_ADD[other]).filter((x) => !no.includes(x)));   // a horn is on a car too, a nail is in a building, and a mouse, a seal and a crane are each an animal
@@ -90533,7 +90539,7 @@ const QXN_KEY_GOOD = { shift: 'The first letter is small. Hold shift, and it wil
 export function qxnTyped(rng) { const k = pick(rng, ['shift', 'space', 'back', '5']); const want = pick(rng, k === '5' ? QXN_COUNT : QXN_LINES); const ws = want.split(' '); const i = randInt(rng, 0, ws.length - 2);
   const got = k === 'shift' ? want.charAt(0).toLowerCase() + want.slice(1) : k === 'space' ? [...ws.slice(0, i), ws[i] + ws[i + 1], ...ws.slice(i + 2)].join(' ') : k === 'back' ? want + want.slice(-1) : want.replace('5 ', ''); return { k, want, got }; }
 function qxnKey(rng) { const { k, want, got } = qxnTyped(rng); const foils = qst2Some(rng, Object.keys(QXN_KEY_GOOD).filter((x) => x !== k), 2); const T = (x) => qst2T(`key.${x}`);
-  return qst2Ask(rng, { story: `She wants it to say, ${want.charAt(0).toLowerCase()}${want.slice(1).replace('5', 'five')}. Look at what she typed.`, prompt: 'Which key will fix it?', visual: { kind: 'print', text: got }, answer: T(k), about: `qxn key ${k} ${want}`, explain: QXN_KEY_GOOD[k], wrong: foils.map((x) => [T(x), qst2The(`key.${x}`), QXN_KEY_BAD[x]]) }); }
+  return qst2Ask(rng, { story: `She wants it to say, ${/^I /.test(want) ? 'I' : want.charAt(0).toLowerCase()}${want.slice(1).replace('5', 'five')}. Look at what she typed.`, prompt: 'Which key will fix it?', visual: { kind: 'print', text: got }, answer: T(k), about: `qxn key ${k} ${want}`, explain: QXN_KEY_GOOD[k], wrong: foils.map((x) => [T(x), qst2The(`key.${x}`), QXN_KEY_BAD[x]]) }); }
 export const QXN_BETTER = { 'Make the words bigger': ['helps when words are too small, and these are not.', 'Big words are easy to read from far away.', ['A friend stands at the door and says, I cannot read it from here.', 'Grandpa holds the page close and says, the words are tiny.', 'The class on the rug says, we see dots, not words.']], 'Move the picture': ['helps when a picture is in the way, and nobody said that.', 'Now nothing covers the words.', ['A friend says, the fish is on top of your title.', 'A friend says, the picture hides half of the days.', 'Her teacher says, I see a photo, but where did the list go?']], 'Add the missing day': ['helps when a day is left out, and all of them are there.', 'Now the list has every day.', ['A friend says, I see Monday and Wednesday. Who feeds him Tuesday?', 'A friend counts the school days and finds only four.', 'Her teacher asks, what happens on Friday?']], 'Fix the spelling': ['helps when a word is spelled wrong, and nobody found one.', 'Now the word is right, and nobody gets mixed up.', ['A friend reads, feed the fesh. What is a fesh?', 'The title says, Fsh Food.', 'A friend says, this word has a letter missing.']] };
 function qxnBetter(rng) { const a = pick(rng, Object.keys(QXN_BETTER)); const s = pick(rng, QXN_BETTER[a][2]); const foils = qst2Some(rng, Object.keys(QXN_BETTER).filter((x) => x !== a && !(a === 'Move the picture' && x === 'Add the missing day')), 2);
   return qst2Ask(rng, { story: s, prompt: 'What should she change?', answer: a, about: `qxn better ${s}`, explain: QXN_BETTER[a][1], wrong: foils.map((x) => [x, 'That', QXN_BETTER[x][0]]) }); }
@@ -91039,7 +91045,7 @@ const QTCE_FITS = { sea: { home: 'stilts', good: 'The tall legs hold the house u
   hills: { home: 'stone', good: 'These hills are full of limestone, so people build with it.', no: { steep: 'has a steep roof for lots of snow, and these hills are warm.' } } };
 const qtceHome = (h) => qtceT(`home.${h}`); const qtcePlace = (p) => qtceT(`land.${p}`);
 // What Fintan's cousin writes about the place, one line of three.
-const QTCE_LINES = { sea: ['In big storms, the water here gets very high.', 'Big waves come close to the houses here.', 'People here go out in boats to catch fish.'], snow: ['Heavy snow falls here.', 'Children ride sleds here.', 'It is cold here, and people wear thick coats.'], desert: ['The sun is very hot here.', 'Hardly any rain falls here.', 'There is sand all around here.'], hills: ['There is limestone all through the ground here.', 'The rock in these hills is pale.', 'People here cut limestone out of the hills.'] };
+const QTCE_LINES = { sea: ['In big storms, the water here gets very high.', 'Big waves come close to the houses here.', 'People here go out in boats to catch fish.'], snow: ['Heavy snow falls here.', 'Children ride sleds here.', 'Snow piles up here, and people wear thick coats.'], desert: ['The sun is very hot here.', 'Hardly any rain falls here.', 'There is sand all around here.'], hills: ['There is limestone all through the ground here.', 'The rock in these hills is pale.', 'People here cut limestone out of the hills.'] };
 // The hills are asked half as often, since only the sea offers a stone house as a wrong one.
 function qtceFit(rng) { const p = pick(rng, ['sea', 'sea', 'snow', 'snow', 'desert', 'desert', 'hills']); const F = QTCE_FITS[p]; const wrong = qtceSome(rng, Object.keys(F.no), 2); return qtceAsk(rng, { story: pick(rng, QTCE_LINES[p]), prompt: 'Which house fits this place?', show: `land.${p}`, answer: qtceHome(F.home), key: `qtce fit ${p}`, explain: F.good, wrong: wrong.map((h) => [qtceHome(h), 'This house', F.no[h]]) }); }
 // Does this house fit this place? A place and a house side by side, asked two ways.
@@ -93124,7 +93130,7 @@ const RP2_PLEASE_YES = [
   ['Do we say thank you when someone helps us?', true, 'Thank you shows we are glad.', 'we do not say thank you for help, but it shows that we are glad.'],
   ['Do we say please when someone gives us a snack?', false, 'We say thank you then. Please is for asking.', 'please is for when we get something, but it is for asking.'],
   ['Do we say thank you to ask for a turn?', false, 'We say please to ask for a turn.', 'thank you is for asking, but please is.'],
-].map(([prompt, yes, explain, why]) => ({ prompt, yes, explain, why }));
+].map(([prompt, yes, explain, why]) => ({ prompt, yes, explain, why, about: aboutNamed(prompt) }));
 
 // Talking with a friend: two friends who talk. When one stops, it is the other one's turn; while one talks, the other listens, and it is
 // still the first one's turn. So neither the friend named first nor the one named last is always right.
@@ -93137,7 +93143,7 @@ const RP2_TALK_WHO = RP2_PAIRS.flatMap(([a, b, x]) => [
 const RP2_HI_BYE = [
   ['You come to school and see your friend.', 'Hi!'], ['A friend sits down beside you to talk.', 'Hi!'], ['Grandma just came in the door.', 'Hi!'], ['You see a friend at the park.', 'Hi!'], ['Your teacher meets you in the morning.', 'Hi!'],
   ['You are done talking, and your friend is going home.', 'Bye!'], ['Grandpa puts on his coat to go home.', 'Bye!'], ['School is over, and your friend is leaving.', 'Bye!'], ['You are done at the park, and your friend stays to play.', 'Bye!'], ['You are done talking with your teacher, and it is time to go home.', 'Bye!'],
-].map(([story, a]) => ({ story, prompt: 'What can you say?', answer: a, explain: a === 'Hi!' ? 'Hi! We say hi to start talking.' : 'Bye! We say bye when we are done talking.', wrong: [a === 'Hi!' ? ['Bye!', 'Bye', 'is for when you are done talking.'] : ['Hi!', 'Hi', 'is for when you start talking.']] }));
+].map(([story, a]) => ({ story, prompt: 'What can you say?', about: [a === 'Hi!' ? 'hi' : 'bye'], answer: a, explain: a === 'Hi!' ? 'Hi! We say hi to start talking.' : 'Bye! We say bye when we are done talking.', wrong: [a === 'Hi!' ? ['Bye!', 'Bye', 'is for when you are done talking.'] : ['Hi!', 'Hi', 'is for when you start talking.']] }));
 
 // A voice to fit the place: new places and moments, and the voice that fits each.
 const RP2_VOICE_IS = { whisper: 'A whisper', inside: 'An inside voice', outside: 'A big outside voice' };
@@ -93196,7 +93202,7 @@ const RP2_AB_SIGN = { A: 'slanted sides that meet at the top', B: 'two round bum
 const RP2_AB_STARTS = ['A', 'B'].flatMap((x) => RP2_AB[x].flatMap((w) => ['A', 'B'].map((ask) => ({ prompt: `Does ${w.toLowerCase()} start with ${ask}?`, about: [w.toLowerCase()], visual: { kind: 'letters', text: w, highlight: 'first' }, yes: ask === x,
   explain: ask === x ? `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.` : `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}, not ${ask}.`,
   why: ask === x ? `the word starts with another letter, but its first letter is ${x}.` : `the word starts with ${ask}, but its first letter is ${x}.` }))));
-const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, answer: `print:${right}`,
+const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, about: [right, wrong].map((w) => w.toLowerCase()), answer: `print:${right}`,
   explain: `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.`, explainVisual: { kind: 'letters', text: right, highlight: 'first' }, wrong: [[`print:${wrong}`, 'That word', `starts with a letter that has ${RP2_AB_SIGN[x === 'A' ? 'B' : 'A']}.`]] })));
 
 // Draw and tell: three more drawings, what each tells and which one tells an idea; whether a drawing tells an idea, all six; and new
@@ -93228,7 +93234,7 @@ const RP2_BOOK_WHICH = [
     wrong: [[`icon:book~${b}-${up ? 'down' : 'front'}`, 'The other book', `is ${up ? 'upside down' : 'right side up'}, because ${RP2_BOOK_UP[`${b}-${up ? 'down' : 'front'}`][0]}.`]] }))),
 ];
 const RP2_BOOK_WAY = Object.entries(RP2_BOOK_UP).flatMap(([b, [sign, up]]) => ['right side up', 'upside down'].map((ask) => { const yes = up === (ask === 'right side up');
-  return { story: 'Look at this book.', prompt: `Is it ${ask}?`, visual: rp2Icon(`book~${b}`), yes, explain: yes ? `${capFirst(sign)}.` : `${capFirst(sign)}, so it is ${up ? 'right side up' : 'upside down'}.`, why: yes ? `it is not ${ask}, but ${sign}.` : `it is ${ask}, but ${sign}.` }; }));
+  return { story: 'Look at this book.', prompt: `Is it ${ask}?`, about: [up ? 'up' : 'down'], visual: rp2Icon(`book~${b}`), yes, explain: yes ? `${capFirst(sign)}.` : `${capFirst(sign)}, so it is ${up ? 'right side up' : 'upside down'}.`, why: yes ? `it is not ${ask}, but ${sign}.` : `it is ${ask}, but ${sign}.` }; }));
 const RP2_BOOK_DO = [
   ['Where do we open a book to start?', 'front', 'We start a book at the front, where its name is.'], ['Where do you look to find the book\'s name?', 'front', 'The front has the book\'s name and a picture.'],
   ['Where does a book end?', 'back', 'We start at the front, and the back is where the book ends.'], ['Where is the last page of a book?', 'back', 'The last page is near the back, where the book ends.'],
@@ -108133,6 +108139,13 @@ export const WONDER_EVERY = 2;
 // A question is never offered more than this many times to one student. Once every
 // question in the pool has hit the limit, the reflection is skipped rather than repeated.
 export const WONDER_MAX_REPEATS = 2;
+// How long a question rests before a young child may meet it again (pass RB, Mikey's answer to Q171: "Yes, take turns by theme"). In
+// plain terms: since his answer the four themes take turns from pre-K 3 to grade 2, so a hard-day question met once may come back while
+// curiosity questions she has never met still wait. It rests until this many other Wonder questions have been met, about 200 lessons
+// worked, unless nothing better rested is left. With every question on, each theme holds 80 or more and a question is some 320 others
+// away from its second time, so the rest matters where a school has kept only a few of a theme: those wait their rest, and do not come
+// round every fourth question. The number is Claude's; the turns are Mikey's.
+export const WONDER_REST = 100;
 // A rough patch since the last reflection (Mikey, 2026-09-28): a round that was not passed, or this many misses in a
 // row inside one round. After one, the questions about reframing failure and handling hard feelings come first, ahead
 // of every other question, even ones not yet seen; hard-days questions come next.
@@ -108163,8 +108176,8 @@ export function wonderCloseness(w, courseId) {
 // The reflection a student should meet now, or null if none is due or every question is turned off (since pass NJ every question
 // starts on; until then, none approved).
 // Due means WONDER_EVERY different modules worked since the last reflection was answered. The
-// pool is every question still on for this course or this course's stage, rotated so questions
-// are met evenly, and never more than WONDER_MAX_REPEATS times each.
+// pool is every question still on for this course or this course's stage, rotated so the themes take turns and the
+// questions of a theme are met evenly, and never more than WONDER_MAX_REPEATS times each.
 export function nextWonder(events, courseId, review, preReader = false) {
   const state = wonderReviewState(review);
   const active = activeEvents(events);
@@ -108186,16 +108199,24 @@ export function nextWonder(events, courseId, review, preReader = false) {
   const fresh = pool.filter((w) => (times[w.id] || 0) < WONDER_MAX_REPEATS);
   if (fresh.length === 0) return null;
   // After a rough patch, reframing failure and handling feelings come first, then hard days, then the rest. Otherwise
-  // (and within each of those) the least-answered question comes first, then the theme met longest ago, then the question
-  // answered longest ago. Questions even on all of that go by how close they sit to the child (wonderCloseness, above).
-  const themeLast = {};
-  for (const e of active) if (e.type === 'wonder_answered') { const w = WONDER.find((x) => x.id === e.wonderId); if (w) themeLast[w.theme || 'world'] = e.at; }
+  // (and within each of those) a question still resting comes last, then the theme met longest ago comes first, and inside that
+  // theme the least-answered question, then the one answered longest ago. Questions even on all of that go by how close they sit
+  // to the child (wonderCloseness, above).
+  // From pre-K 3 to grade 2 a question rests for WONDER_REST others, so the themes take turns (pass RB, Mikey's answer to Q171);
+  // after a rough patch a failure or feelings question comes first however lately it was met, and a hard-days one once it has rested.
+  // From grade 3 up it rests until every new one has been met, which is the order every grade had until then: those stages hold
+  // only ten to fourteen questions on hard days, and turns would use both meetings of each in the stage's first year or two.
+  const themeLast = {}; const place = {}; let met = 0;
+  for (const e of active) if (e.type === 'wonder_answered') { met += 1; place[e.wonderId] = met; const w = WONDER.find((x) => x.id === e.wonderId); if (w) themeLast[w.theme || 'world'] = e.at; }
+  const turns = stage === 'early'; const rest = turns ? WONDER_REST : Infinity;
+  const resting = (w) => (times[w.id] && met - place[w.id] < rest ? 1 : 0);
   // Worked out once for each question before the sort, which would ask it thousands of times (pass QZ, the code read).
   const close = new Map(fresh.map((w) => [w, wonderCloseness(w, courseId)]));
-  const comfort = (w) => { if (!roughPatch) return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' ? 1 : 2; };
+  const comfort = (w) => { if (!roughPatch) return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' && !(turns && resting(w)) ? 1 : 2; };
   fresh.sort((a, b) => comfort(a) - comfort(b)
-    || (times[a.id] || 0) - (times[b.id] || 0)
+    || resting(a) - resting(b)
     || String(themeLast[a.theme || 'world'] || '').localeCompare(String(themeLast[b.theme || 'world'] || ''))
+    || (times[a.id] || 0) - (times[b.id] || 0)
     || String(lastAt[a.id] || '').localeCompare(String(lastAt[b.id] || ''))
     || close.get(a) - close.get(b));
   return fresh[0];
@@ -110103,7 +110124,7 @@ export function quickCheckAllowed(events, moduleId) {
 }
 export function quickCheckOutcome(moduleId, results) {
   const right = results.filter((r) => r.correct).length;
-  const rushed = results.filter((r) => typeof r.timeMs === 'number' && r.timeMs < 2000).length;
+  const rushed = results.filter((r) => typeof r.timeMs === 'number' && r.timeMs < RUSHED_ANSWER_MS).length;
   const guessed = rushed >= 3;
   // A quick check is always five questions, so it passes at four of five whatever the module's round size is.
   const need = Math.max(1, Math.round(QUICK_CHECK_QUESTIONS * CONFIG.MASTERY_MIN_CORRECT / CONFIG.CORE_QUESTIONS_PER_ATTEMPT));   // four of five
@@ -111339,7 +111360,7 @@ export function courseTurnedOff(events, courseId) {
 // survive a reset like the course settings do. A removed note stays in the log, hidden.
 // A coloring break leaves a note of when and which picture: never a score, never on the transcript,
 // but an educator wondering where the time went should be able to see it.
-export function makeColoredEvent(picture, at) { return { type: 'colored', at, picture }; }
+export function makeColoredEvent(picture, at, visit = null) { return { type: 'colored', at, picture, ...visitFacts(visit) }; }   // visit: how long it lasted (pass RB)
 // A story opened by a student, once per module: the report can say which stories, and which of the
 // cast, a child has met. Nothing about the child is kept, only that the story was opened.
 export function makeStoryReadEvent(moduleId, at) { return { type: 'story_read', at, moduleId }; }
@@ -111547,7 +111568,7 @@ export function coloringBreaks(events) { return activeEvents(events).filter((e) 
 // The young voice (pass MQ, Mikey: "For the younger learners whose questions/lessons are spoken to them.   I think the speed of the
 // sentences can slow a little bit with small pauses between sentences"): the screens of a read-aloud course where the device's voice
 // reads a little slower and rests between sentences, a lesson, its practice and every result, the Wonder cards and the course's
-// celebration, and for an early learner the overview and Let's Color too; a story's screens keep their own pace and are never here.
+// celebration, and for an early learner the overview and coloring too; a story's screens keep their own pace and are never here.
 // The page asks youngVoiceOn on every screen (ui.jsx), and the rules test reads it part by part (round one's code check moved the
 // rule here from the screens, where taking practice out of the list passed every test).
 export const YOUNG_VOICE_SCREENS = ['lesson', 'practice', 'result', 'wonder', 'wonder-voices', 'course-done', 'light-review-result', 'checkpoint-result', 'quick-result'];
@@ -111588,9 +111609,119 @@ export function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
 // records the visit, never a verdict), and every count of breaks leaves it out (isGameBreak: the report's line, the weekly note,
 // the changes since a report was seen). A visit logged before pass MQ has no begun and counts, as it always did; a game the child
 // opened still stays open on the list (unlockedGameIds reads every visit).
-export function makePlayedEvent(game, at, begun = true) { return { type: 'played', at, game, begun: !!begun }; }
+// Since pass RB a visit says how long it played, in seconds of its own clock (never the time of day), and when it started, so the play
+// clock can be worked out from the log (playClock).
+const visitFacts = (visit) => (visit && Number.isFinite(visit.seconds) ? { seconds: Math.max(0, Math.round(visit.seconds)), startedAt: visit.startedAt } : {});
+export function makePlayedEvent(game, at, begun = true, visit = null) { return { type: 'played', at, game, begun: !!begun, ...visitFacts(visit) }; }
+// The event of one visit to a game or a page, from what the screen counted: { key, startedAt, seconds, begun }.
+export function makeVisitEvent(visit, at) { return visit.key.startsWith('play:') ? makePlayedEvent(visit.key.slice(5), at, visit.begun, visit) : makeColoredEvent(visit.key, at, visit); }
+// A visit the page never got to log, since the tab was closed or the student was signed out in the middle of it: the device keeps its
+// count as it goes, and it joins the log when the student is next here, once, so closing the page never hands play time back. Null when
+// there is nothing to log, and for a visit begun before the log's latest full reset: that play is history, and a fresh start opens whole.
+export function visitLeftOpen(state, events) {
+  const v = state && state.openVisit;
+  if (!v || typeof v.key !== 'string' || typeof v.startedAt !== 'string' || !(v.seconds > 0)) return null;
+  if ((events || []).some((e) => (e.type === 'played' || e.type === 'colored') && e.startedAt === v.startedAt)) return null;
+  const fresh = (events || []).filter((e) => e.type === 'progress_reset').pop();
+  if (fresh && v.startedAt <= String(fresh.at)) return null;
+  return makeVisitEvent(v, v.startedAt);
+}
 export const isGameBreak = (e) => !!e && e.type === 'played' && e.begun !== false;
 export function gameBreaks(events) { return activeEvents(events).filter(isGameBreak).length; }
+// The play clock (pass RB, Mikey's answer to Q173: "I think I like a shared play clock.  They can receive a message like "you've unlocked 5
+// minutes of play time!"" and "5 minutes instead of 3 was on purpose since they are sharing games and coloring"). In plain terms: there is
+// one clock for every game and every coloring page. Finishing rounds adds five minutes to it (PLAY_UNLOCK_SECONDS, the same at every age),
+// it runs only while a child plays or colors, and what is left waits for the next time, at any game or page and on any day. It never holds
+// more than fifteen minutes (PLAY_HELD_SECONDS; Mikey: "Maybe we should cap the amount they can earn at 15 minutes", and then "I meant
+// saved up time"), so play is not saved up into an afternoon, and a day has no limit of its own. A first day, or a fresh start after a reset, opens
+// with five, so nobody meets a locked door. Nothing here is stored: playClock reads the student's log from its start to its end and works
+// the clock out each time, in the order the log holds, by no time of day, so a device with the wrong time gives the same answer, and two
+// devices' logs joined together give one.
+//   How many rounds unlock it: CONFIG.ROUNDS_TO_PLAY, by the course the round is in, so the log alone says it (roundsToPlayFor).
+//   What counts as a round: a finished round, passed or not, so a child who struggles still plays; a Quick Review, a checkpoint and a quick
+//   check, which are rounds too; and a piece of writing handed in, once until an educator has marked it. A round left in the middle logs
+//   nothing, so it counts for nothing.
+//   A round tapped through (roundTappedThrough): three in five of its answers in under two seconds, too fast to have been read (the quick
+//   check's own rule), and the round not passed. It does not count, since play would then cost seconds of tapping. A quick round that is
+//   passed is knowing, not tapping, and counts. A read-aloud course has no such rule: there a question stays until it is right, so the
+//   round has already cost its time, and a three-year-old's quick finger means nothing.
+//   What a visit takes: its own seconds, which its event says. A visit logged before pass RB says none and takes nothing, since it ran on a
+//   clock of its own. A game closed before Begin takes nothing.
+//   Under twenty seconds (PLAY_LEAST_SECONDS) no game opens, since it would end as it began; those seconds are kept and join the next five
+//   minutes.
+export const PLAY_UNLOCK_SECONDS = 300;
+export const PLAY_HELD_SECONDS = 900;
+export const PLAY_LEAST_SECONDS = 20;
+export const RUSHED_ANSWER_MS = 2000;   // an answer faster than this was not read; the quick check reads it too
+export function roundTappedThrough(e) {
+  const m = e && getModule(e.moduleId); const c = m && getCourse(m.courseId); const core = (e && e.core) || [];
+  if (!c || c.readAloud || !core.length || e.coreCorrect >= passMark(e)) return false;
+  return core.filter((r) => typeof r.timeMs === 'number' && r.timeMs < RUSHED_ANSWER_MS).length * 5 >= core.length * 3;
+}
+export function roundsToPlayFor(grade, rule = CONFIG.ROUNDS_TO_PLAY) { return grade === 'PK3' || grade === 'PK4' ? rule.prek : rule.later; }
+// The grade of the course an event's lesson is in; a checkpoint's is read from its first answer, since it asks from many lessons.
+function eventGrade(e) { const m = getModule(e.moduleId || ((e.results || [])[0] || {}).moduleId); const c = m && getCourse(m.courseId); return c ? c.grade : null; }
+export function playClock(events, rule = CONFIG.ROUNDS_TO_PLAY) {
+  let kept = PLAY_UNLOCK_SECONDS; let rounds = 0; let unlocks = 0; let tapped = false; let grade = null; const unmarked = new Set();
+  const finish = (e, counts) => {
+    tapped = !counts; if (!counts) return;
+    grade = eventGrade(e) || grade; rounds += 1;
+    if (rounds >= roundsToPlayFor(grade, rule)) { rounds = 0; unlocks += 1; kept = Math.min(PLAY_HELD_SECONDS, kept + PLAY_UNLOCK_SECONDS); }
+  };
+  for (const e of activeEvents(events || [])) {
+    if (e.type === 'attempt_completed') finish(e, !roundTappedThrough(e));
+    else if (e.type === 'quick_check') finish(e, !e.guessed);
+    else if (e.type === 'light_review_completed' || e.type === 'checkpoint_completed') finish(e, true);
+    else if (e.type === 'writing_submitted') { if (!unmarked.has(e.moduleId)) finish(e, true); unmarked.add(e.moduleId); }
+    else if (e.type === 'writing_marked') unmarked.delete(e.moduleId);
+    else if ((e.type === 'colored' || e.type === 'played') && e.seconds > 0) kept = Math.max(0, kept - e.seconds);
+  }
+  // open: a game or a page can be opened now, and seconds is where its clock starts. kept: all that is held, the few seconds too short to
+  // play among it. rounds: finished since the last five minutes. unlocks: how many times the clock was filled. tapped: the last round was
+  // tapped through. grade: the last counted round's.
+  const open = kept >= PLAY_LEAST_SECONDS;
+  return { open, seconds: open ? kept : 0, kept, rounds, unlocks, tapped, grade };
+}
+// How many more rounds unlock play, for a next round in a course of this grade: never under one.
+export function roundsLeftToPlay(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) { return Math.max(1, roundsToPlayFor(grade || clock.grade, rule) - clock.rounds); }
+const inMinutes = (seconds) => { const n = Math.round(seconds / 60); return seconds < 60 ? 'less than a minute' : `${n * 60 === seconds ? '' : 'about '}${n} ${n === 1 ? 'minute' : 'minutes'}`; };
+// What a child is told as a round ends (e, the round's own event), or null for nothing. unlocked: the clock was filled. full: it was filled
+// up to its fifteen minutes, by less than five. soon: one more round unlocks it. fast: the round was tapped through, so it did not count. A
+// clock already at fifteen minutes says nothing, since nothing is added and nothing is missing.
+export function playNews(events, e, rule = CONFIG.ROUNDS_TO_PLAY) {
+  if (!e || !events) return null;
+  const at = events.findIndex((x) => x === e || (x.type === e.type && x.at === e.at && x.moduleId === e.moduleId)); if (at < 0) return null;
+  const before = playClock(events.slice(0, at), rule); const after = playClock(events.slice(0, at + 1), rule); const held = inMinutes(PLAY_HELD_SECONDS);
+  if (before.kept >= PLAY_HELD_SECONDS) return null;
+  if (after.unlocks > before.unlocks) return after.kept - before.kept >= PLAY_UNLOCK_SECONDS ? { kind: 'unlocked', line: `You've unlocked ${inMinutes(PLAY_UNLOCK_SECONDS)} of play time!` } : { kind: 'full', line: `Your play time is full. You have ${held}!` };
+  if (after.tapped) return { kind: 'fast', line: 'That was a fast round. Take your time on the next one, and it will count toward play time.' };
+  if (after.rounds > before.rounds && roundsLeftToPlay(after, null, rule) === 1) return { kind: 'soon', line: `One more round unlocks ${before.open ? 'more ' : ''}play time.` };
+  return null;
+}
+// What a child reads or hears over the games and pages. With time on the clock: how much. With none: how to get some, and nothing else.
+// Play time is the one name for it, for a game and a page alike, as the round's own news calls it.
+export function playTimeWords(seconds) { return `You have ${inMinutes(seconds)} of play time.`; }
+export function playWaitWords(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) {
+  const n = roundsLeftToPlay(clock, grade, rule); const rounds = n === 1 ? 'one round' : `${NUMBER_NAMES[n] || n} rounds`;
+  return `${clock.tapped ? `Take your time on ${rounds}` : `Finish ${rounds}`} to unlock play time.`;
+}
+// The two sides of Let's Play (Mikey, pass RB: "Instead of two separate let's color and let's play buttons, let's combine those into one
+// "Let's Play"  On that screen they can toggle on the top between games and coloring."). A student has the sides with something on them:
+// games when the list has any (for a young learner, when one is open), and coloring for a young learner. The switch shows only where there
+// are two, so nobody taps a side with nothing behind it. It opens on the side used last since sign-in, games the first time.
+export const PLAY_SIDES = [{ id: 'games', name: 'Games' }, { id: 'color', name: 'Coloring' }];
+export function playSidesFor({ games = false, coloring = false } = {}) { return PLAY_SIDES.filter((x) => (x.id === 'games' ? games : coloring)); }
+export function playSideShown(sides, last) { return (sides.find((x) => x.id === last) || sides[0] || { id: null }).id; }
+// The next lesson from the courses page, for the one tap beside those words: the course of the student's last round goes on where it can,
+// else the first open lesson of the courses the screen shows (nextCourseToStart). Null when nothing is open today.
+export function nextLessonFromHome(courses, statuses, events, now) {
+  const last = [...activeEvents(events || [])].reverse().find((e) => e.type === 'attempt_completed'); const m = last && getModule(last.moduleId);
+  const own = m && (courses || []).filter((c) => c.id === m.courseId);
+  const next = (own && own.length && nextCourseToStart(null, own, statuses, events, now)) || nextCourseToStart(null, courses, statuses, events, now);
+  return next ? next.module : null;
+}
+// The games a child has played, past Begin: any other open one wears a small New on Let's Play and stands first (pass RB).
+export function gamesPlayed(events) { return new Set(activeEvents(events || []).filter(isGameBreak).map((e) => e.game)); }
 // Elective stories (pass MB, Mikey). Every module pairs with a short story and every course with a long one, and a story
 // stays open to read again once it unlocks. The first read of each story is the one the course asks for (story_read, logged
 // once); an elective read is a later read to the end (story_reread). Where the read starts decides the rest: a lesson sends a
@@ -112851,7 +112982,7 @@ export function recentReads(events, now = new Date()) {
 
 // ---------- Coloring pages from lessons (2026-09-24, Mikey) ----------
 // Given the lessons a student has passed, a way to ask whether a page's art exists, and the pages themselves
-// (COLOR_PAGES), this returns the picture ids to show in Let's Color, in the order the lessons were passed.
+// (COLOR_PAGES), this returns the picture ids to show on Let's Play's Coloring side, in the order the lessons were passed.
 export function lessonColorPages(passedIds, hasArt, pages) {
   return passedIds.filter((id) => pages[id] && hasArt(pages[id][0])).map((id) => `lesson-${id}`);
 }
@@ -113109,8 +113240,9 @@ export function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
   return open;
 }
 // The order the tiles stand in (pass RA, the game read): the open games first, then the locked ones, each part in the list's own order. A
-// game that has just opened then stands where the child sees it, where Fill the Ten opened under eighteen locks.
-export function openFirst(games, isOpen) { return [...games.filter(isOpen), ...games.filter((g) => !isOpen(g))]; }
+// game that has just opened then stands where the child sees it, where Fill the Ten opened under eighteen locks. Since pass RB the open
+// games not yet played stand before the ones played (isNew).
+export function openFirst(games, isOpen, isNew = () => false) { const open = games.filter(isOpen); return [...open.filter(isNew), ...open.filter((g) => !isNew(g)), ...games.filter((g) => !isOpen(g))]; }
 // The line a reader sees above Let's Play's tiles while one is locked (pass MC; worded by stage since pass MM, with Q45): it says
 // what opens the locked tiles. From grade 3 up a course's game waits for every star, which a reader's lessons call Mastered. A game of
 // the early years opens after its own lesson since pass RA (Mikey's answer to Q170), or, when it names none, when every module is passed

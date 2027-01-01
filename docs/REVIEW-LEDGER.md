@@ -2,7 +2,7 @@
 
 Generated 2026-12-31 by tools/review-ledger.mjs. What Mikey wants from the review is in docs/FABLE-REVIEW.md; this file is the work list, in order. To mark an item reviewed, add its key to "reviewed" in docs/review-status.json with the pass that did it (keys look like module:saving-investing-and-risk, course-story:econ-9, game:dots-kite, wonder:w-grown-the-rumor), then run the tool again.
 
-Reviewed to the full standard so far: 285 of 2270 items; first pass only (accuracy, punctuation, audio tags): 0 (1116 modules with their lessons, stories and question banks, 128 long stories, 16 next long stories, 182 games and 706 Wonder questions). Colons today: 2273 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
+Reviewed to the full standard so far: 285 of 2270 items; first pass only (accuracy, punctuation, audio tags): 0 (1116 modules with their lessons, stories and question banks, 128 long stories, 34 next long stories, 182 games and 706 Wonder questions). Colons today: 2273 in lessons and 1257 in stories (times like 3:30 and ratios are not counted). Pictures are reviewed through docs/ART-REQUESTS.md as they are painted; a rewritten story keeps each picture beside the paragraph it shows.
 
 ## 1. Every module, in review order (pre-K first, then up through college)
 
@@ -1273,34 +1273,34 @@ Reviewed to the full standard so far: 285 of 2270 items; first pass only (accura
 | yes (MM, new: The paper-cup telephone, the course's next long story (L9), opened at mastery. Frederick's dad's string telephone, three animal sounds in a row, E and F drawn on a back and told apart by counting the lines across, and a whispered clue heard as bat and set right by its first sound, mat; Chloe sets her cup down before she runs; read through the story, flow, picture and accuracy checks and a second read.) | PK4 | First sounds and letters | The paper-cup telephone (CS655) | 0 |
 |  | K | Looking at the world | The boot with a garden in it (CS913) | 0 |
 |  | K | Me and my community | The sign that said no (CS919) | 0 |
-| no | K | Stories from long ago | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Taking care of me | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Stories from long ago | Hold still, Mike (CS1001) | 0 |
+|  | K | Taking care of me | Mike and the night truck (CS1007) | 0 |
 |  | K | Counting | Dark as a pocket (CS901) | 0 |
 |  | K | Letters | The mouse who ate the first letters (CS907) | 0 |
-| no | K | Stories and True Books | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Say It, Draw It, Write It | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Tell, show, step and repeat | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | I can listen, I can say | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | Stories and True Books | Only the true ones (CS1043) | 0 |
+|  | K | Say It, Draw It, Write It | The pears that came back (CS1049) | 0 |
+|  | K | Tell, show, step and repeat | Everybody likes grape (CS1013) | 0 |
+|  | K | I can listen, I can say | Once more around (CS1019) | 0 |
 |  | K | Me and my mind | The word Frederick lost (CS937) | 0 |
-| no | K | I wonder | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | I wonder | A hole to take home (CS1025) | 0 |
 |  | K | Needs, wants, work and saving | The marble that went down the street (CS931) | 0 |
-| no | K | On the farm | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | K | Money and me | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | K | On the farm | The ones with red yarn (CS1031) | 0 |
+|  | K | Money and me | The job nobody asked for (CS1037) | 0 |
 |  | K | Looking and listening | The song with holes in it (CS925) | 0 |
 |  | 1 | Numbers to 120 | The tree with orange leaves (CS943) | 0 |
-| no | 1 | Adding and subtracting to 20 | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | Adding and subtracting to 20 | The can that could count (CS1055) | 0 |
 |  | 1 | Shapes, measuring and graphs | The clubhouse with one step (CS955) | 0 |
 |  | 1 | Reading words and sentences | One brown ear (CS949) | 0 |
-| no | 1 | Stories and Books | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | Stories and Books | The book that forgot its words (CS1061) | 0 |
 |  | 1 | How things move, change and grow | The wall that peeped (CS967) | 0 |
-| no | 1 | Our community | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | Our community | The light on the corner (CS1067) | 0 |
 |  | 1 | Stories of Texas and America | The name nobody knew (CS961) | 0 |
-| no | 1 | Beat, high, low, loud, soft | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | My body, my feelings, my choices | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Loops, searches and pages | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Writing Sentences and Stories | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Making art on purpose | none yet (program item L9 in docs/EARMARKS.md) | |
-| no | 1 | Talking and Listening | none yet (program item L9 in docs/EARMARKS.md) | |
+|  | 1 | Beat, high, low, loud, soft | The bottles that went backward (CS1073) | 0 |
+|  | 1 | My body, my feelings, my choices | Found you! (CS1085) | 0 |
+|  | 1 | Loops, searches and pages | The bell that rang for nobody (CS1091) | 0 |
+|  | 1 | Writing Sentences and Stories | And then? (CS1103) | 0 |
+|  | 1 | Making art on purpose | The empty paint box (CS1079) | 0 |
+|  | 1 | Talking and Listening | Yep and nope (CS1097) | 0 |
 | no | 2 | Numbers to 1,000 | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Reading longer words and stories | none yet (program item L9 in docs/EARMARKS.md) | |
 | no | 2 | Writing sentences | none yet (program item L9 in docs/EARMARKS.md) | |

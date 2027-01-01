@@ -11992,6 +11992,176 @@ Its records were finished before the last hours of its delivery, so these are wr
   - Two questions are new. Q171: whether a hard-day Wonder question may come back sooner. Q172: whether the new course list may be built. Q168 waits, as he said.
 - For future passes: what changed: the docs (RULES-AUDIT sections 7, 9 and 11, EARMARKS, ALGORITHMS, CHARACTERS, NEW-CHAT, HANDOFF, PROJECT-CONTEXT), the briefs (the game brief of docs/INDEPENDENT-CHECKS.md, on when a game opens), the tests (rules, stories, coverage, ledger, scripts, drag, fold check and game intro) and the tools (games-plan.mjs, teks-plans.mjs, untaught.mjs and teks-pdf-check.mjs). What it learned is in RULES-AUDIT section 9's row on pass RA.
 
+## 2026-12-31 (pass RB): a second long story for every course from pre-K 3 to grade 1, a second read of 8,075 questions with the answers hidden, and older banks that name what they ask; the thread on Opus 5.6
+
+- Pass RB was built on December 31, 2026 (UTC), on pass RA's tree, while pass RA's check.sh ran. It goes out after pass RA's pull request, in one of its own. It finishes work that needed no answer from Mikey: EARMARKS L9 for the first band, L83, and one more reading of the band's questions, since he wants the lessons "done and rechecked thoroughly" before the pictures. It was finished on January 1, 2027 (UTC), while pull request 26 (pass RA) waited for Mikey's merge. He merged it at 13:32 UTC that day, and pass RB's own pull request went out right after.
+- **No lesson, course, bank or game is new.** What a child meets that is new: eighteen long stories, better words in some forty places, rounds that ask about more things, and Wonder questions whose four themes take turns.
+
+### Eighteen second long stories (writers MSA and MSB, Fable 5.2; reader and mender SRB, Opus 5.6; reports/msa.md, msb.md and srb.md)
+
+- A next long story opens when a child has earned every star in a course. Sixteen courses had one. Now 34 do, every course from pre-K 3 to grade 1 among them. The 99 courses from grade 2 up have none yet, and wait for their own reviews (EARMARKS L9).
+
+| Course | Story | What it is about |
+|---|---|---|
+| Stories from long ago (history-k) | Hold still, Mike | a camera sees one blink, a painter a whole afternoon |
+| Taking care of me (health-k) | Mike and the night truck | the day goes wrong, and it is the sleep he missed |
+| Tell, show, step and repeat (tech-k) | Everybody likes grape | a question with its answer inside it is not a fair one |
+| I can listen, I can say (speech-k) | Once more around | get your listener first, then say it slowly |
+| I wonder (philosophy-k) | A hole to take home | can you keep a hole? |
+| On the farm (agriculture-k) | The ones with red yarn | the best beans are left for seed |
+| Money and me (business-k) | The job nobody asked for | a job is worth paying for when somebody needs it |
+| Stories and True Books (stories-k) | Only the true ones | the alligator is made up, and the scared is real |
+| Say It, Draw It, Write It (writing-k) | The pears that came back | a reader cannot ask, so the note has to tell |
+| Adding and subtracting to 20 (adding-1) | The can that could count | what goes in and comes out again changes nothing |
+| Stories and Books (stories-1) | The book that forgot its words | the pictures told it all along |
+| Our community (civics-1) | The light on the corner | eleven people saw it, and nobody told |
+| Beat, high, low, loud, soft (music-1) | The bottles that went backward | ask what is shaking |
+| Making art on purpose (arts-1) | The empty paint box | color is everywhere |
+| My body, my feelings, my choices (health-1) | Found you! | his own loud heart gave him away |
+| Loops, searches and pages (tech-1) | The bell that rang for nobody | a bell for a deaf grandpa has to wave |
+| Talking and Listening (speech-1) | Yep and nope | a question that begins with how gets the story |
+| Writing Sentences and Stories (writing-1) | And then? | a correct sentence is no story until something goes wrong |
+
+- **What the read found.** All eighteen stand, and none went back to its writer. SRB put in six musts and about a dozen shoulds. The musts: children ate sandwiches out of a bag a squirrel had been in; a watch wound once more stopped too soon; two stories turned on a coffee can; a note said a thing nobody saw and left Frederick out; bean pods were fat in one paragraph and dry in the next; and children in cars had no booster seat in four picture rows.
+- **One story was written twice.** Grade 1's Stories and Books had the same idea as kindergarten's Only the true ones. MSB found it herself and wrote a new one.
+- **They ask for 108 paintings, CS1001 to CS1108,** six a story, on the early sheet.
+- **Mike's mom is painted for the first time, and her look is the writer's.** Long dark hair in a low bun, olive-toned tan skin, a coral sweater and jeans (CS1010, in Mike and the night truck). It suits Mike, his dad and his sister. It is Mikey's to change, and easy to change now, since nothing is painted. Her words stand in docs/CHARACTERS.md.
+- **New family facts,** also in docs/CHARACTERS.md: the watch that belonged to Mike's great-grandfather, the coffee can trick Georgette played on Mike's uncle, the corner of Alder Street and Second, and a deaf grandpa who has moved onto the street.
+- **Lines a parent may stop at:** Mike stays awake one night to see his dad's truck and pretends to be asleep, and tells his dad himself the next day; bags of pears are left at neighbors' doors, and a neighbor says why they came back.
+
+### The second read with the answers hidden (KD1 to KD5, Opus 5.6; reports/kl-D1.md to kl-D5.md; engineer KM, Opus 5.6; reports/km.md)
+
+- **What was read.** 8,075 questions that no reader had seen, up to three from every bank that still had one: 2,769 banks in 627 of the band's 645 lessons. Each reader wrote the marks down before opening a key.
+
+| Pack | Questions | Musts | Shoulds |
+|---|---|---|---|
+| D1 | 1,622 | 0 | 8 |
+| D2 | 1,619 | 4 | 14 |
+| D3 | 1,620 | 1 | 4 |
+| D4 | 1,618 | 2 | 2 |
+| D5 | 1,596 | 2 | 6 |
+| All | 8,075 | 9 | 34 |
+
+- **No key was wrong.** Nine places told a thinking child she was wrong, 1.1 in a thousand questions. The first read, in pass QZ, had 93 in 29,045, which is 3.2 in a thousand. A finding is counted once, though it may be a rule that strikes many questions. All 43 are mended.
+- **The nine musts.** A gap at the end of a story line, where three pictures all came before (seven history banks share the rule); a Texas law called a rule for one place; tempo beside the words for fast and slow; a book too small to read, with the headphones that would read it called wrong; a box that said woof and was not silly; a teacher who stops talking to a class; One thing at a time's pictures, which only the lesson could answer; whether Bertie ran, which nobody had said; and a full cup, with the plant across the room and nobody saying so.
+- **A mend can make a new fault, and seven of the 43 did.** KM found four. One thing at a time's new setups named the answer first in five rows of eight. Which word asks about someone? gave Who away once What was gone. A line used yet, a word no lesson had said. And a book nobody could read back then was the only thing on the screen to read. All four are mended. Six more blocks of the rules test failed only because they held the old words.
+- **Three more used words their lesson never says,** and the first run of the rules blocks missed them, since it was picked by the bank's name alone. REB listed every bank and lesson the mends had changed, 50 and 48, and ran the 51 parts that name one and had not been run since. A trade's reason said back, a full cup spoke of the room, and Dhruv ran. Now one friend gets no toy, Dhruv danced and threw a ball, and the lesson's own line says the plant across the room needs water.
+- **Nobody but the engineer read the mends again.** KM read each mended question once more, with its key in view. That is less than pass QZ did, whose mends two more rounds of readers read with the key hidden.
+- **How much has been read by eye, now:** about 37,000 of at least 147,000 different questions the band's banks can deal, about one in four. The rest stand on the scripts and on the rules test's own judges, which work every bank's answers out again.
+- **What was not judged, said plainly.** A picture the packet had no words for was not judged: who holds the stick in My turn, your turn, the path in Do it again, which side the house is on in Day and night, and some rows, balances and pours in counting. The voice questions and the lined writing were read from their words. The reasons a child hears after a wrong tap were read whole in the banks that were marked, and in the plain matching, letter and number banks they were skimmed or not read. Two mends rest on a fact from memory, with no page opened (EARMARKS A321).
+- **Is a third whole read worth it?** All five say no for the pack they read. What is left is a row in a long list here and there, so a script that lists the rows would find more for less.
+
+### Older banks name what they ask about (engineer KE, Opus 5.6; reports/ke.md)
+
+- 64 older banks of pre-K and kindergarten Counting did not say what each question is about, so a round could ask about one thing twice while something new waited. Now they do, and the list that let them off, UNKEYED_BANKS, is gone (EARMARKS L83, done). The rules test lets no bank off by name. A question that is traced needs no key, since a trace may come again (Q50).
+- Of 23 lessons played for 600 rounds each, 17 had rounds that asked about one thing twice, Match the solids in 448 of 600 and Listen and tap in 360. Sixteen of them have none now. Colors still has 600 of 600, as it must: it has four colors for five questions. But it asks about all four before one comes back.
+- The share of questions that come back over four rounds hardly moved: at most 0.6 of a point worse by pass RA's measure, 1.5 as the screen builds a round. No round is shorter.
+
+### When it is hard, who did it (records engineer REB, Opus 5.6)
+
+- KM found a fault older than this pass and left it: in p4-hard-who a child who taps the last one named was right 62.9 times in 100 in a long round. Four of its ten rows are turned around, and it is 46.9 now (51.1 and 51.0 in the shorter rounds). The rules test now reads the four who banks of those lessons for a tap on the first or the last one named, under the same 56 in 100, and catches the four rows as they stood.
+
+### Wonder questions take turns by theme (engineer WT, Opus 5.6; reports/wt.md)
+
+- **Mikey answered Q171 on its card on December 31, 2026, at 15:25 UTC: "Yes, take turns by theme".** It is built here. Until now a new question always came before one the child had met. There are 196 early questions on curiosity and 80 on each of the other three themes, so a child who earned every star ran out of the three and met little but curiosity in kindergarten.
+- **What changes, from pre-K 3 to grade 2.** The theme met longest ago comes next, and inside it the question met fewest times. So a hard-day question met once can come back while new curiosity questions wait. None comes back while its own theme has one she has met fewer times, and none comes a third time.
+- **After a round that went badly** failure and feelings still come first, and hard days next. A hard-day question must have rested first, which is new.
+- **A question rests until 100 others have been answered** (WONDER_REST, Claude's number, about 200 rounds). With every question on it hardly matters. It is there for a school that has removed most of a theme, where the few left would come round every fourth question. A question the school removed stays out.
+- **Grades 3 to 12 keep the old order.** Those stages hold only 10 to 14 questions on hard days, and turns would use both meetings of each early on. That is Claude's reading: the card spoke of a young child.
+
+| A child who earns every star | Before: curiosity, failure, feelings, hard days | Now |
+|---|---|---|
+| Pre-K 3 (110 questions) | 28, 28, 27, 27 | the same |
+| Pre-K 4 (137) | 34, 34, 35, 34 | the same |
+| Kindergarten (192) | 135, 19, 19, 19 | 48, 48, 48, 48 |
+| Grade 1 (206) | 51, 52, 51, 52 | 57, 50, 50, 49 |
+
+- **A child who works each lesson once** meets the same as before through kindergarten. In grade 1 it was 28, 25, 25 and 25, and it is 26, 26, 25 and 26. Two questions come back there, where none did.
+- **How long before a question comes back.** The shortest wait is 316 other questions, about 630 rounds. It was 432. With one round in five gone badly it is 224, and it was 266. When every other round goes badly it is 101, and it was 79.
+- **What it costs, said plainly.** The three small themes are nearly used up by the end of grade 1, each question met twice. Grade 2 has few lessons today, and a child who has earned every star before it meets almost only curiosity there. It needs its own questions before its lessons are built (EARMARKS L80).
+- **One older fault is left.** In grade 2's writing course one feelings question can come twice running (w-on-paper). It takes a bad round, and a child who has used up every early question on failure and feelings. It could happen before this pass too, and new questions for grade 2 end it (EARMARKS L80).
+- The walks take every course of a grade in the app's order. No screen changed, and nobody looked at one for this.
+
+### Smaller courses, planned (planner CSP, Opus 5.6; reports/plan-split.md)
+
+- The plan for EARMARKS L82, a must for Mikey, is asked as Q172. Pre-K 3's two courses would become nine, pre-K 4's two ten, and two courses each of kindergarten and grade 1 would be cut in two. Every lesson stays. CSP ran old and new side by side on made-up records and found what breaks, with a test for each. **Nothing of it is in this pass.** Mikey answered on the card at 15:30 UTC on December 31, 2026: "Yes, and open more kindergarten". So the plan is approved as drafted, and it is built after the usage reset of January 3, 2027.
+
+### Decisions of the lead, for Mikey to change (Claude's; none is his word)
+
+- No third whole read of the band.
+- The seven history banks' gap says right before or right after, as KD2 asked, where another reader might have let it stand.
+- When your teacher stops talking, is it your turn to talk? is three short sentences now, where the house has one. A three-year-old holds three short ones better than one long one.
+
+### The shared play clock (engineers GT and GC, Opus 5.6; reports/gt.md and gc.md)
+
+- **What Mikey asked,** December 31, 2026, 15:31 UTC: "Is there another way to introduce the games so they can play more than before but not so much that they lose momentum in their education?  I remember that was an issue before." It was put to him as Q173, and GT built its first choice, one turn for each round, while he thought.
+- **What he answered,** at 17:47 UTC: "I think I like a shared play clock.  They can receive a message like "you've unlocked 5 minutes of play time!"  Then only the games tied to a lesson are available for play but they can choose any (without getting routed to a specific game).  We can also join the clock with the coloring pages so they share a timer.  This solves the pages that are not tied to particular lessons.  Does that sound like a good idea?" And on the length: "5 minutes instead of 3 was on purpose since they are sharing games and coloring". So the turns gave way to one clock, and what GT built under them stayed: play worked out from the log, a visit that says its seconds, and the words for a child with no time left.
+- **What a child meets.** Finished rounds fill one clock, five minutes at a time, for any open game and any coloring page. Up to fifteen minutes are kept, across games, pages and days. The result says "You've unlocked 5 minutes of play time!", aloud for a pre-reader, with one quiet way to the games under the larger way on. No child is sent to a game. On the list, a game not yet played stands first and says New.
+- **How many rounds, and how much is saved.** He tapped "Every two finished rounds" on Q174's card at 20:31 UTC, of every two, every one, or one in pre-K and two after. Then, at 20:38: "Maybe we should cap the amount they can earn at 15 minutes and every two lessons reward three minutes.  Do you think that's appropriate?  How would that change for older grades if at all?  Might just keep it the same across the board?" At 22:10: "I meant saved up time". And at 22:59, "Sounds good!" to five minutes for every two finished rounds, up to fifteen saved, in every grade, with no daily limit. The rounds are one line (CONFIG.ROUNDS_TO_PLAY), and the rules test still holds all three shapes true.
+- **One Let's Play.** At 20:33 UTC: "Instead of two separate let's color and let's play buttons, let's combine those into one "Let's Play"  On that screen they can toggle on the top between games and coloring.  It will match our new earned play time wordage" So Let's Color's fold is gone, and Let's Play has a switch at its top, Games and Coloring. It opens on Games and comes back to the side used last. An older student has games and no coloring, so she sees no switch. Claude's: the words over the tiles say play time, the name the round's own news uses ("You have 5 minutes of play time.", "Finish two rounds to unlock play time."), and the button under a round's result says Let's Play, the name of what it opens.
+- **Minutes of play in a day,** before, then A, B and C: pre-K 3 and pre-K 4, 9, then 15, 30 and 30; kindergarten, 9, then 20, 40 and 20; grade 4, 7.5, then 20, 40 and 20; grade 7, 4, then the same; grade 10, 3, then the same. A first day has five more.
+- **Five minutes at every age.** Until now an older student played for less, 1.5 minutes from grade 9 up, so that the day tilted toward the lessons (pass AP), with times from brain-break guidance of one to five minutes (pass NY). Five is inside that guidance, and the rounds hold the balance now. An older student gains the most by it: grade 10 goes from 3 minutes a day to 20. That was put to him, and he chose the same for every grade.
+- **Claude's choices within his answer.** Under twenty seconds nothing opens, and those seconds join the next five minutes. A round tapped through in a reader's course does not count, and the page says so kindly: "That was a fast round. Take your time on the next one, and it will count toward play time." A clock already full says nothing. Beside a story or a celebration the way to the games waits, so the story still comes first. A pre-K round and a kindergarten round are told apart by the round's own course.
+- **Old records.** A visit logged before this pass took its time from a clock of its own, so it takes none from this one, and an older record opens with five, ten or fifteen minutes.
+- **What it costs, said plainly.** At every two rounds a young child plays about twice as long as with one favorite game. A reader can fill the clock by practicing an easy lesson again. One student open in two tabs can play the same minutes twice; that is left as it is.
+- **A crash caught by looking.** With the clock empty, the first build of the courses page crashed as a game's time ran out: the words over the games asked a lesson for a course it does not carry. No rules test saw it, since each reads the logic or the source. The browser did, on the first walk. The clock's tick also ended a visit from inside a state's updater, which React may run twice; it does not now, and the rules test holds it.
+- For future passes: a new way to play opens on playClock, and a visit's event says its seconds; a browser walk fills the clock by adding rounds to the log (logEvents), never by setting the device's play state.
+
+### Icons for every group, and drums heard in their tutorial (the lead, Opus 5.6)
+
+- **What Mikey found,** on his phone, January 1, 2027, 02:19 UTC: "The drums sound okay but it should also play the sound during the tutorial which is now silent.   Also look at these screenshots.  Many icons need to be added". The screenshots show pre-K's groups from Time to My body with no picture.
+- **Icons.** Fourteen of pre-K's 26 groups had none: each was added after pass NC, and a group with no picture drew nothing, so nothing failed. All 26 have one now. So have the subjects a kindergartner to a second grader sees, which had never had one. Older students' pages are as they were. The drawings are the app's own, simple shapes in the theme's colors; the rules test fails for a group without one.
+- **Drums.** Every game's welcome played its board silently, so a game's sounds would not cover the voice. For Drum It Back and Keep the Band Together the sound is the lesson. Now the voice ends, the board plays its beat aloud, and then the pointer's taps are heard. Push to the Beat stays as it was: it plays no beat in the game either.
+
+### The checks
+
+| | Old (pass RA) | New |
+|---|---|---|
+| Lessons, courses, question banks and games | 1,116, 133, 4,354 and 182 | the same |
+| Next long stories | 16 | 34 |
+| Pictures asked for | | 108 |
+| Lines to record in the audio ledger | 44,801 | 45,057 |
+
+- **What holds the play clock.** Its rule, its fifteen minutes, both new rules above and the one way a visit ends each have a check that fails without it, in the rules test or a browser walk. How the play time feels to a child was read by eye by nobody but its maker and its reader, on screenshots.
+- **What holds the second read's mends.** Every mended bank's answers are worked out again by the rules test, and a wrong key has a check that fails without it. Whether a wrong choice is fair to a child was judged by eye, by the five readers with the answers hidden and by KM with the key in view.
+- **What holds the older banks' keys.** The 64 banks' keys are read back out of their questions, a check that fails without it (four planted faults). That a key names what a child would call the thing was read by eye by its engineer (KE).
+- **What holds the eighteen stories.** Their length, their lines read aloud, their family facts and their pictures' numbers stand on the stories test. Whether each is true to a child and worth hearing was read by eye by SRB.
+
+### Tests and tools
+
+- **Tests before the whole run.** KE's 111 parts of the rules test 5,304 passed, 0 failed. After the second read's mends, the 48 parts that name a mended bank 4,717 passed and 9 failed; all nine settled, 4,726 passed, 0 failed. After p4-hard-who, its three parts 96 passed, 0 failed. Then 51 parts that name a changed bank or its lesson and had been missed: two failed, both mended, and the parts passed when run again. Another 69 parts, most of them those that read the records, passed as well. Stories 10,434, spelling 83 and floor-guard 26 passed, none failed.
+- **check.sh.** Run in three lanes on a copy frozen at 38a8004, January 1, 2027, 00:52 to 04:17 UTC (205 minutes), it ended CHECKS FAILED: 56 of its 59 steps passed. (1) The rules test: 7,190 passed, 1 failed, a check that could not read a bank's keys where its maker sits inside another call; the reader was at fault, not the bank. (2) The blind read's self-test (3f): a friend's bank on listening has two choices that do equally well for a child who taps one thing, as Loosened says below. (3) The back sweep (11): the way out of a coloring screen with no visit running, as above. After the mends, with the icons, the drums heard and this pass's last words built in, these ran again: the blind read 28, the back sweep 25, the dark theme 87, a game's welcome 80 (the two drum games' new check in it), dragging 16, the standalone page 37, games and Let's Read 104, lesson lines and pictures 111, spelling 83, stories 10,434 and the floor guard 26, none failed. The click-through failed once, 390 passed and 1 failed, by the test's own luck: about one round in ten of Match the vehicles draws none of the three pictures it looks for (40 of 400 by a count, and 44 of 400 on pass RA's tree). It shows one such question itself now, and passed, 391 and 0. The whole rules test ran again in its six groups: 7,193 passed, 0 failed. The other steps, among them the fold check, the paper and tile edges, the question screens and the grown-up's card, ran once, before the icons and the drums, and were not run again: neither touches a lesson line, a question or a tile. No second run of all 59 steps was made.
+- **Loosened.** Against pass RA's tree. These allow more than before, each with its reason:
+  - One thing at a time's pictures (p3-focus-pic) are let off the read of a child who hears only the question, as the who banks are, since each question asks one thing of its telling. In its place they are read by a tap on the first thing named and on the last.
+  - A plant of pass RA that plays a lesson's old banks alone takes their new keys off first, since with keys the old banks do better (A and B 21, under the 22 the plant needs). That bound did not move.
+  - The blind read lets an entry name two choices it was judged on. Talking with a friend's bank on listening needs it: in a long round it now asks as often how to show you are listening, so always tapping Nod and smile does as well as always tapping Listen (75 in 100, as before, of two choices). Neither is ever a wrong choice.
+  - A question that is traced passes with no key by its type, where four such banks had been named one by one.
+  - check.sh's limits for the fold check, 9,500 to 13,000 seconds, and the paper edges, 14,000 to 19,000, are pass RA's, with their reason in its entry. They are named here too because the newest recorded run still has the older ones.
+  - The dark theme's step counts 88 to 87 checks. Let's Color is no longer a button of its own, so its strip is not read twice; Let's Play's Coloring side is read in its place.
+- **The floor guard's baseline** is written from pass RA's own tree, so this pass is compared with what came before it.
+- **Tightened.** UNKEYED_BANKS is gone; the 64 banks' keys are read back out of their questions, with four planted faults; What beside the paw prints is refused in Which word asks about someone?; and the who banks' new read, above. This pass moved no limit.
+- **The play clock's read (a fresh reader, Opus 5.6, by its code and its screenshots; reports/pcr.md).** Two musts and four shoulds. The musts: a search and replace had turned a Wonder voice's extra turn into a word that is no word (A skeptic, on leaving the playground), put back, and no other line of the Wonder questions differs from the tree before; and a game left open when a quiet student was signed out kept its minutes unlogged, so the same student found them handed back. The visit ends and is logged first now, and tests/e2e/idle-signout.mjs plays it. Put in too: a visit begun before a full reset is not logged after it, and when the time runs out the child comes back to Let's Play, whose words say how to unlock more, not to the top of the page. Left as they are: a reader's round tapped through without reading counts for nothing, which narrows Mikey's "finished", so he is told; and placement counts for nothing, since it finds where a child starts.
+- **Screen words.** Changed: the questions and reasons the second keyless read mended, the eighteen long stories, the play clock's words, Let's Play's switch and What's new, read by the story read (SRB, Opus 5.6; reports/srb.md), the engineer's second look (KM, Opus 5.6; reports/km.md) and the play clock's screen read (PCR, Opus 5.6; reports/pcr.md), on six of its screens. The alignment read: the short alignment read (made with the records by REB, Opus 5.6; reports/reb.md).
+- **The phone's back button from a game or coloring page.** The whole run's back sweep failed: on a coloring screen opened with nothing chosen, back stayed where it was, since the new way out left only when a visit was running. No tap reaches that screen, but a way out always leaves now, and the sweep is its check.
+- **The pass packet.** None was made with node tools/pass-packet.mjs --task. In its place the builders had eight briefs (21,661 bytes in all), each read whole, which name the rows of RULES-AUDIT each was to read. No reader kept the two counts, so the lead traced the musts of the two reads. Findings traced to a line the packet left out: 1 (compare every field after a scripted rewrite of words). Findings whose rule was in the packet and was missed: 1 (a clock worked out from the log must log every visit).
+- **What nobody did, said plainly.** Nobody has heard one of the eighteen stories read aloud. No picture of them is painted. No real phone or tablet was used. The facts the two writers took from web pages were read by them and by nobody after them.
+- **The preview.** Updated on January 1, 2027 (UTC) at https://claude.ai/artifact/DwcTv8BMwJmEanjf7XG914, the same page as before, from this build, its content security policy line taken out as before. It went up before its pull request, so Mikey could hear the drums and see the icons, and it holds pass RA too.
+- **Usage.** No reading was taken when it began. The last one before it was 88 percent of all models and 57 of Fable, on December 31 at 04:52 UTC, while pass RA was built. Mikey's reading at 15:31 UTC, near its end: "93 and 60% now". At its end: 95 of all models and 60 of Fable at 22:06 UTC on December 31 (his words: "Usage is 95 and 60% now"); none was taken later.
+- **Each model's share of the pass.** Not counted token by token. By run, Fable 5.2 had the two story writers, and Opus 5.6 the rest.
+- **The advisor.** The thread offers no advisor tool, as since pass OG. No line of CLAUDE.md or its parts changed in this pass, so no Fable read of one is owed.
+- **To tell Mikey.**
+  - Every course from pre-K 3 to grade 1 has a second long story now, for the child who earns every star. Eighteen are new, and they ask for 108 paintings.
+  - Mike's mom is in one of them. She has never been painted, so her look is the writer's: long dark hair in a low bun, tan skin, a coral sweater. He can change it with a word.
+  - 8,075 more questions were read with the answers hidden. No answer was wrong. Nine told a thinking child she was wrong, and all are mended. About one question in four has now been read by eye.
+  - Some pictures and some of the words after a wrong tap were not judged in that read.
+  - The four themes of the Wonder questions take turns now, as he chose (Q171). In kindergarten a child who earns every star meets 48 questions on hard days, where she met 19. A question waits for more than 300 others before it comes back, fewer when many rounds go badly.
+  - The smaller courses are approved (Q172), and nothing of them is built. They come after the reset of January 3.
+  - Every game and coloring page shares one play clock now, as he answered Q173. A child who finishes two rounds reads "You've unlocked 5 minutes of play time!" and picks any open game or page.
+  - Every two finished rounds unlock those five minutes, and up to fifteen are saved, in every grade, as he chose (Q174). Games and coloring share one Let's Play, with a switch at the top, as he asked.
+  - A round an older reader taps through too fast and fails does not count toward play time, and the placement check counts for none. That is a little narrower than every finished round.
+  - Every pre-K group has an icon, and so has every subject from kindergarten to grade 2: 26 are new. Two drum games play their drums aloud in the tutorial, once the voice has finished.
+- For future passes: what changed: the docs (RULES-AUDIT sections 2, 3, 6 and 9, EARMARKS L9, L83 and A321, CHARACTERS, NEW-CHAT, HANDOFF, PROJECT-CONTEXT), the briefs (docs/INDEPENDENT-CHECKS.md, The keyless read), the tests (rules) and no tool. What the pass learned: a mended question can break the judge that reads it, so the rules blocks that name a mended bank or its lesson run before the mend is called done (the lesson's name finds the checks on the words it says, which the bank's name alone missed); a test that names a lesson's line by its number goes stale when the lesson grows, so it finds the line by its words; a list of kinds that skips what it does not know hides it, so tests/e2e/tile-edges.mjs now fails on a kind of drawing no list names (both mended in pass RA's branch, found while its check.sh ran); and two writers side by side search each other's stories by idea before they write, since two of eighteen had one idea.
+
 ## Open items
 - Earmarks, and the accuracy items waiting for the review, are in one list, docs/EARMARKS.md (pass KD): kindergarten science (built in pass KK), math graphs and coins (built in pass KL), social studies (built in passes KM and KN), health (built in passes KO and KP), technology (built in passes KQ and KR), the letter strokes (built in pass KS), grade 1 math (E7, found in pass KT; part one, geometry, built in pass KY), grade 1 reading (E8, found in pass KU), science (E9), social studies (E10) and music (E11), built after the grade 1 review in that order, pre-K 3 (E12, found in pass MA, built after Listen and Point's review), the technology standard on digital content owners and tracing all 26 letters, the technology citations of grades 5, 6 and 7, the economics standards' third edition from grade 1 up, and the grade 2 Magnets citation.
 - Mikey to recheck tour cards 1 and 3 in Chrome on his laptop after pass JW (card 1 close under Add someone new, card 3 centered over the Backup classroom link).

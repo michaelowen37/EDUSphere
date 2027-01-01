@@ -1350,29 +1350,32 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     dig(kept) === 'c09eb78b' && rows.length === OPEN_R3.length && OPEN_R3.every((o, k) => rows[k].startsWith(o)) && said === OPEN_R3.length && auditMoved.includes("Corrected in pass NP's round three, under Mikey's answer to Q85, saying so,") && kept.includes(FROM) && dig(planted) !== dig(kept), JSON.stringify({ d: dig(kept), rows: rows.length, said })); }
 // The algorithms note's Reflections paragraph says when a reflection comes and in what order, as nextWonder does (pass NQ, round
 // one's code reads: it said a reflection came "after every WONDER_EVERY (2) finished rounds" and that "the theme met longest ago comes
-// first", where nextWonder counts different modules worked since the last answer and puts the rough patch's themes first, then the
-// fewest answers, then the theme met longest ago, then the question answered longest ago, then the course's own question). The count
+// first", where nextWonder counted different modules worked since the last answer and put the rough patch's themes first, then the
+// fewest answers, then the theme met longest ago, then the question answered longest ago, then the course's own question; since pass RB,
+// Mikey's answer to Q171, a question that has rested may come before new ones, so the theme's turn is read before the fewest answers). The count
 // is read from the paragraph and held to WONDER_EVERY and to nextWonder on logs: one module worked over and over is never due, as
-// many different modules as the paragraph says are, failed rounds too. The order is read as the order the paragraph names its eight
-// keys in (six until pass QZ, which added after them a shared question before another course's, and an earlier grade's or this one's
+// many different modules as the paragraph says are, failed rounds too. The order is read as the order the paragraph names its nine
+// keys in (eight until pass RB, which put a question still resting last, WONDER_REST; six until pass QZ, which added after them a shared question before another course's, and an earlier grade's or this one's
 // before a later grade's), and each key is held above the next by nextWonder on a log where the two disagree, with only two questions turned on
 // (the second pair's case beside a calm one, since the rough patch's order holds only after a rough patch). MISS_STREAK and
-// WONDER_MAX_REPEATS are read too. The old count and the old order, planted in the paragraph, are caught.
+// WONDER_MAX_REPEATS and WONDER_REST are read too. The old count and the old order, planted in the paragraph, are caught.
 { const section = (doc) => { const at = doc.indexOf('\n## Reflections\n'); if (at < 0) return ''; const end = doc.indexOf('\n## ', at + 5); return doc.slice(at, end < 0 ? doc.length : end).replace(/\s+/g, ' '); };
   const KEYS = [['the rough patch\'s failure and feelings', /the failure and feelings questions come first/], ['their ups-and-downs next', /the ups-and-downs ones next/],
-    ['the fewest answers', /the question answered fewest times comes first/], ['the theme met longest ago', /the one whose theme was met longest ago/],
+    ['a question still resting last', /a question still resting comes last/], ['the theme met longest ago', /the one whose theme was met longest ago/], ['the fewest answers', /then the one answered fewest times/],
     ['the question answered longest ago', /then the one answered longest ago/], ['the course\'s own', /then one written for this course before one its stage shares/],
     ['the shared before another course\'s', /then one its stage shares before one written for another course/], ['a later grade\'s last', /one for an earlier grade or this one before one for a later grade/]];
   const at = (text) => KEYS.map(([, re]) => { const m = re.exec(text); return m ? m.index : -1; });
   const inOrder = (text) => { const p = at(text); return p.every((x) => x >= 0) && p.every((x, k) => k === 0 || x > p[k - 1]); };
   const count = (text) => { const m = /reflection is offered once `WONDER_EVERY` \((\d+)\) different modules have been worked since the last one was answered, pass or fail/.exec(text); return m ? Number(m[1]) : null; };
   const numberOf = (text, name) => { const m = new RegExp('`' + name + '` \\((\\d+)\\)').exec(text); return m ? Number(m[1]) : null; };
-  const docRight = (doc) => { const t = section(doc); return count(t) === L.WONDER_EVERY && inOrder(t) && numberOf(t, 'MISS_STREAK') === L.MISS_STREAK && numberOf(t, 'WONDER_MAX_REPEATS') === L.WONDER_MAX_REPEATS; };
+  const docRight = (doc) => { const t = section(doc); return count(t) === L.WONDER_EVERY && inOrder(t) && numberOf(t, 'MISS_STREAK') === L.MISS_STREAK && numberOf(t, 'WONDER_MAX_REPEATS') === L.WONDER_MAX_REPEATS && numberOf(t, 'WONDER_REST') === L.WONDER_REST; };
   // The code: logs a counting-k student could leave, every time an hour of September 1.
   const C = 'counting-k'; const T = (h) => `2026-09-01T${String(h).padStart(2, '0')}:00:00.000Z`;
   const mods = L.getCourse(C).modules.map((m) => m.id);
   const round = (id, h, passed) => { const n = L.moduleRules(id).questions; const flags = Array.from({ length: n }, (_, k) => passed || k === 0); return { type: 'attempt_completed', at: T(h), startedAt: T(h), moduleId: id, seed: 1, core: flags.map((c) => ({ correct: c })), review: null, coreCorrect: flags.filter(Boolean).length, coreTotal: n }; };
   const answered = (id, h) => L.makeWonderEvent(id, mods[0], T(h), 30, 5);
+  // WONDER_REST answers of one question in the hour h, a minute's part each, so that whatever was answered before them has rested.
+  const rested = (id, h) => Array.from({ length: L.WONDER_REST }, (_, k) => ({ ...answered(id, h), at: T(h).replace('00:00.000Z', `${String(Math.floor(k / 60)).padStart(2, '0')}:${String(k % 60).padStart(2, '0')}.000Z`) }));
   const due = (h, rough) => mods.slice(0, L.WONDER_EVERY).map((id, k) => round(id, h + k, !(rough && k === L.WONDER_EVERY - 1)));
   const onlyTwo = (a, b) => L.setWonderOn(L.setWonderOn(L.setAllWonder(L.emptyWonderReview(), false), a.id, true), b.id, true);
   const first = (events, a, b) => (L.nextWonder(events, C, onlyTwo(a, b)) || {}).id || null;
@@ -1392,8 +1395,10 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
   const PAIRS = {
     'a rough patch puts a failure question answered once above a world question never answered, and a calm log does not': first([answered(F.id, 1), ...due(3, true)], F, Wd) === F.id && first([answered(F.id, 1), ...due(3, false)], F, Wd) === Wd.id,
     'a rough patch puts a feelings question answered once above an ups-and-downs question never answered': first([answered(Fe.id, 1), ...due(3, true)], Fe, U) === Fe.id,
-    'a rough patch puts an ups-and-downs question answered once above a world question never answered': first([answered(U.id, 1), ...due(3, true)], U, Wd) === U.id,
-    'the question answered fewest times comes above one whose theme was met longer ago': first([answered(Fe.id, 1), answered(Wd2.id, 5), ...due(7, false)], Wd, Fe) === Wd.id,
+    'a rough patch puts an ups-and-downs question answered once, and rested, above a world question never answered, and one still resting below it': first([answered(U.id, 1), ...rested(Wd2.id, 2), ...due(3, true)], U, Wd) === U.id && first([answered(U.id, 1), ...due(3, true)], U, Wd) === Wd.id,
+    'a question still resting comes below a new one, though its theme was met longer ago': first([answered(Fe.id, 1), answered(Wd2.id, 5), ...due(7, false)], Wd, Fe) === Wd.id,
+    'the theme met longest ago comes above the fewest answers, once a question has rested': first([answered(Fe.id, 1), ...rested(Wd2.id, 5), ...due(7, false)], Wd, Fe) === Fe.id,
+    'the fewest answers come above the question answered longest ago': first([answered(Wd.id, 1), ...rested(Fe.id, 5), ...due(7, false)], Wd, Wd2) === Wd2.id,
     'the theme met longest ago comes above the question answered longest ago': first([answered(Wd.id, 1), answered(Fe.id, 3), answered(Wd2.id, 5), ...due(7, false)], Wd, Fe) === Fe.id,
     'the question answered longest ago comes above the course\'s own': first([answered(Wd.id, 1), answered(own.id, 3), ...due(5, false)], Wd, own) === Wd.id,
     'the course\'s own comes above its stage\'s, though written after it': L.WONDER.indexOf(Wd) < L.WONDER.indexOf(own) && first(due(1, false), Wd, own) === own.id,
@@ -1401,17 +1406,17 @@ for (const w of WORDS) ok(`on screen and in the rules audit: "${w}"`, ui.include
     'a question for this grade or an earlier one comes above one for a later grade, though written after it': !!Nr && first(due(1, false), Lt, Nr) === Nr.id,
   };
   const wrong = Object.entries(PAIRS).filter(([, held]) => !held).map(([name]) => name);
-  // The old paragraph's count and order, planted.
+  // The old paragraph's count, and the order it gave until pass RB (the fewest answers first), planted.
   const NEW_COUNT = 'A reflection is offered once `WONDER_EVERY` (2) different modules have been worked since\nthe last one was answered, pass or fail:';
-  const NEW_ORDER = 'question answered fewest times comes first, then the one whose theme was met longest ago\n(a theme never met first), then the one answered longest ago,';
+  const NEW_ORDER = 'question still resting comes last, then the one whose theme was met longest ago\n(a theme never met first), then the one answered fewest times, then the one answered longest ago,';
   const oldCount = algo.replace(NEW_COUNT, 'A reflection is offered after every `WONDER_EVERY` (2) finished rounds, pass or fail,\nsince the last one was answered:');
-  const oldOrder = algo.replace(NEW_ORDER, 'question whose theme was met longest ago comes first, then the one answered fewest times\n(a theme never met first), then the one answered longest ago,');
-  // A near miss of the order alone: the fifth and sixth keys swapped, every phrase still there.
+  const oldOrder = algo.replace(NEW_ORDER, 'question answered fewest times comes first, then the one whose theme was met longest ago\n(a theme never met first), then the one answered longest ago,');
+  // A near miss of the order alone: two keys side by side swapped, every phrase still there.
   const LAST_TWO = 'then the one answered longest ago, then one written for this\ncourse before one its stage shares,';
   const swapped = algo.replace(LAST_TWO, 'then one written for this\ncourse before one its stage shares, then the one answered longest ago,');
   // Pass QZ's last key left out of the paragraph, planted.
   const noLater = algo.replace('one for an earlier grade or this one before one for a\nlater grade', 'one for any grade');
-  ok(`the algorithms note's Reflections paragraph says a reflection comes once WONDER_EVERY (${L.WONDER_EVERY}) different modules are worked, and names nextWonder's order, rough patch, fewest answers, theme met longest ago, answered longest ago, the course's own, the shared before another course's, a later grade's last, each held above the next by nextWonder (pass NQ, round one's code reads; the old count, the old order, two keys swapped and the later grade's key left out, planted, caught)`,
+  ok(`the algorithms note's Reflections paragraph says a reflection comes once WONDER_EVERY (${L.WONDER_EVERY}) different modules are worked, and names nextWonder's order, rough patch, one still resting last, theme met longest ago, fewest answers, answered longest ago, the course's own, the shared before another course's, a later grade's last, each held above the next by nextWonder (pass NQ, round one's code reads; the old count, the old order, two keys swapped and the later grade's key left out, planted, caught)`,
     !!(F && Fe && U && Wd && Wd2 && own) && docRight(algo) && counted && wrong.length === 0 && oldCount !== algo && !docRight(oldCount) && oldOrder !== algo && !docRight(oldOrder) && swapped !== algo && !docRight(swapped) && noLater !== algo && !docRight(noLater),
     JSON.stringify({ count: count(section(algo)), at: at(section(algo)), counted, wrong, picked: [F, Fe, U, Wd, Wd2, own].map((w) => w && w.id) })); }
 // The README's Confidence paragraph and the plain-English summary's confidence line say what the code does (pass NQ, engineer F2; F's

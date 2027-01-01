@@ -730,9 +730,9 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
 // paper (the Begin line, the shooter's, Catch's and Quick fire's end lines) take paperMuted, whose dark value reads 4.5 to 1 or
 // better on the dark theme's paper (Mikey: the line under Begin looked oddly colored).
 { const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
-  const clock = ui.slice(ui.indexOf('const id = setInterval(() => setColorLeft((n) => {'), ui.indexOf('return () => clearInterval(id);', ui.indexOf('const id = setInterval(() => setColorLeft((n) => {')));
+  const clock = ui.slice(ui.indexOf('const id = setInterval(() => {\n      if (playPaused.current'), ui.indexOf('return () => clearInterval(id);', ui.indexOf('const id = setInterval(() => {\n      if (playPaused.current')));
   const score = ui.slice(ui.indexOf('onScore={(value, better, extra = null) => {'), ui.indexOf('}} name={displayName}', ui.indexOf('onScore={(value, better, extra = null) => {')));
-  ok('the play clock and a game\'s score build the saved play state from the latest (colorStateNow), and the time-up keeps the best', clock.length > 100 && score.length > 100 && !/\.\.\.colorState[,\[]|colorState\[coloring\]/.test(clock + score) && /colorStateNow\.current/.test(clock) && /colorStateNow\.current/.test(score) && /\.\.\.\(latest\[coloring\] \|\| \{\}\), left: playSecs/.test(clock));
+  ok('the play clock and a game\'s score build the saved play state from the latest (colorStateNow), and the time-up keeps the best', clock.length > 100 && score.length > 100 && !/\.\.\.colorState[,\[]|colorState\[coloring\]/.test(clock + score) && /colorStateNow\.current/.test(clock) && /colorStateNow\.current/.test(score) && /\.\.\.\(latest\[coloring\] \|\| \{\}\), art: /.test(clock) && /const latest = colorStateNow\.current; visitNow\.current = null;[\s\S]{0,260}\[coloring\]: \{ \.\.\.\(latest\[coloring\] \|\| \{\}\), art: /.test(ui));
   const dark = (ui.match(/const paperMuted = \(\) => \(C\.mode === 'dark' \? '(#[0-9A-F]{6})'/) || [])[1]; const paper = (ui.match(/mode: 'dark',[\s\S]*?paperBoard: '(#[0-9A-F]{6})'/) || [])[1];
   const lum = (hex) => { const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const ratio = dark && paper ? (Math.max(lum(dark), lum(paper)) + 0.05) / (Math.min(lum(dark), lum(paper)) + 0.05) : 0;
@@ -2428,11 +2428,11 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     notesRight(ui) && wordsRight && !!oldStep && !notesRight(oldStep) && oldChange !== ui && !notesRight(oldChange), JSON.stringify({ sites: noteSites(ui), wordsRight }));
   // A child's colors (MF1).
   const GUARD = 'const saveColors = (state) => { if (record && colorsReadFor.current === record.name) saveColorState(record.name, state); };';
-  const READ_MARK = 'loadColorState(name).then((state) => { colorsReadFor.current = name; setColorState(state); }, () => setColorState({}));';
-  const colorsRight = (src) => [...src.matchAll(/\bsaveColorState\(/g)].length === 2 && src.includes(GUARD) && src.includes(READ_MARK) && [...src.matchAll(/\bsaveColors\(state\)/g)].length >= 5;
-  const oneDirect = ui.replace('setColorState(state); saveColors(state);', () => 'setColorState(state); saveColorState(record.name, state);');
+  const READ_MARK = 'loadColorState(name).then((state) => { colorsReadFor.current = name;';
+  const colorsRight = (src) => [...src.matchAll(/\bsaveColorState\(/g)].length === 2 && src.includes(GUARD) && src.includes(READ_MARK) && [...src.matchAll(/\bsaveColors\((?:state|kept)\)/g)].length >= 4 && src.includes('}, () => setColorState({})); }, [record && record.name]);');
+  const oneDirect = ui.replace('colorStateNow.current = state; saveColors(state);', () => 'colorStateNow.current = state; saveColorState(record.name, state);');
   const unguarded = swapOnce(ui, GUARD, 'const saveColors = (state) => { if (record) saveColorState(record.name, state); };');
-  ok(`a child's colors are saved only for the student whose colors were read whole, every writer through saveColors (${[...ui.matchAll(/\bsaveColors\(state\)/g)].length} writers; pass OA, round one's code read, MF1; one writer put back to saveColorState and saveColors without its guard, each planted, caught)`,
+  ok(`a child's colors are saved only for the student whose colors were read whole, every writer through saveColors (${[...ui.matchAll(/\bsaveColors\((?:state|kept)\)/g)].length} writers; pass OA, round one's code read, MF1; one writer put back to saveColorState and saveColors without its guard, each planted, caught)`,
     colorsRight(ui) && oneDirect !== ui && !colorsRight(oneDirect) && !!unguarded && !colorsRight(unguarded)); }
 // Every drawing's look draws with only the colors it is handed (pass OB, round two's lesson and code read, its MUST FIX 1): drawThing
 // hands a look that is a function the live palette, lookArt({ grey, gold, dk, dkPaper, uid }), and a look reads only the names it takes

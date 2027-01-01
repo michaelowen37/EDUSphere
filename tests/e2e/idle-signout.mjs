@@ -85,6 +85,16 @@ const reopen = async (ago) => { await seed(ago); await page.reload(); await page
   const s = await screen();
   ok('the touch that wakes a device left too long signs the student out and does nothing else: it never opens what stands under it on the sign-in screen', s === 'welcome' && (await note()) === null, s); }
 
+// A game left open ends with the session (pass RB's code read): its seconds are logged as the sign-out comes, so the same student back on
+// the same device does not find those minutes handed back.
+{ await reopen(1);
+  await page.evaluate(() => window.__eduTest.openColoring('play:dots-house')); await waitScreen('coloring'); await page.waitForTimeout(3500);
+  await page.evaluate((ms) => window.__eduTest.quietFor(ms), 16 * MIN);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const gone = await waitScreen('welcome', 20000); await page.waitForTimeout(800);
+  const played = await page.evaluate(() => (JSON.parse(localStorage.getItem('fake:edusphere_v1_learner_t1')).events || []).filter((e) => e.type === 'played'));
+  ok('a game left open when the session ends is logged once, with the seconds it was played, and the sign-in screen shows', gone && played.length === 1 && played[0].seconds >= 2 && played[0].seconds <= 20, { gone, played, s: await screen() }); }
+
 // Since round one's screen read: a tap made right after a sign-out by the clock does what it taps. The overview is scrolled first, so
 // the sign-in screen scrolls to its top; on the product page at 375 by 667 the screen read saw that scroll reach the student's
 // listener before it was taken away, taken for a waking press, and the next real tap on a name held back. Here the tap is on Educator

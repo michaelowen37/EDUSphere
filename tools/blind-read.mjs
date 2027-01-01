@@ -151,7 +151,7 @@ export const BY_DESIGN = {
   'qve4-why': { habit: 'sameChoice', share: 0.565, best: 'A cube is shorter, so more fit', why: 'Cubes and clips (pass QV, fixer GF3): the right answers are the three units\' true sentences and every wrong one is false, and a true sentence about the other unit would answer the question too, so it cannot stand as a wrong choice' },
   'p3-full-which': { habit: 'sameChoice', share: 0.454, why: 'Full and empty (pass OJ): one full container beside two that are not, so the full one is the lesson\'s word itself; tapping any full container is knowing it' },
   'p3-full-empty': { habit: 'sameChoice', share: 0.454, why: 'Full and empty (pass OJ): one empty container beside two that are not, so the empty one is the lesson\'s word itself; tapping any empty container is knowing it' },
-  'p3-talk-listen': { habit: 'sameChoice', share: 0.752, best: 'Listen', why: 'Listen, what the lesson teaches a child to do while a friend talks, answers two of its four questions and is never a wrong choice' },
+  'p3-talk-listen': { habit: 'sameChoice', share: 0.752, best: ['Listen', 'Nod and smile'], why: 'Listen, what the lesson teaches a child to do while a friend talks, answers two of its four questions and is never a wrong choice, and in a long round, which since pass RB asks as often how to show you are listening, Nod and smile does as well and is never a wrong choice either' },
   'p4-play-plan': { habit: 'sameChoice', share: 0.605, why: 'each of its five questions offers one of the lesson\'s ways to plan and play together beside one that is not, and no right answer is ever a wrong choice' },
   'p4-plan-together': { habit: 'sameChoice', share: 0.681, why: 'each of its three questions offers one of the lesson\'s kind things to do or say together beside one that is not, and no right answer is ever a wrong choice' },
   'p3-tap-one': { habit: 'sameChoice', share: 1, best: 'dots:1', why: 'one dot (dots:1) is the lesson\'s "one", shown beside a group of two or three on its single question, and the lesson\'s other banks (p3-tap-group, p3-more) show one dot as a wrong choice, so the habit fails in the round' },
@@ -244,6 +244,9 @@ export const BY_DESIGN = {
   'p3-das-ask': { habit: 'sameChoice', share: 0.756, why: 'each of its eight questions offers one of the lesson\'s two questions about the story a grown-up can ask to help a child draw (What will you draw?, Who is in the story?) beside one that is not about the story (Who is at the door?, What is in your bag?), and a question about the story is never a wrong choice, since a grown-up\'s prompting is about the story, the lesson itself; two right answers, 75 by arithmetic' },
 };
 
+// The choices a by-design entry was judged on: one by name, or a list of them where two read alike and no wrong choice is ever either (pass
+// RB: Talking with a friend's Listen, and Nod and smile). Anything that is not a name gives none, so its row is marked again.
+const bestsOf = (best) => (Array.isArray(best) ? best : [best]).filter((b) => typeof b === 'string');
 // The table's own check (pass NW): every entry names a bank the logic has, the one habit the tool can judge by design, a share over 0
 // and at most 1, and a reason. Returns each problem in words, and an empty list when there is none. Since pass NX a share of 1 is taken
 // (Counting to three's p3-tap-one and Helping a friend's p3-help-grownup read 100.0 in every group, the habit right on every question):
@@ -258,7 +261,7 @@ export function checkByDesign(L, table = BY_DESIGN) {
     if (!e || typeof e.why !== 'string' || !e.why.trim()) problems.push(`BY_DESIGN's ${bank} gives no reason`);
     // A best it names is a choice the bank offers in its first 40 seeds, each read without its # tag (pass NX); one that is not would
     // mark the row again on every read.
-    if (e && e.best !== undefined && Object.hasOwn(L.GENERATORS, bank) && !(typeof e.best === 'string' && Array.from({ length: 40 }, (_, i) => L.generateQuestion(bank, i + 1)).some((q) => q && Array.isArray(q.choices) && q.choices.some((c) => withoutTag(c) === withoutTag(e.best))))) problems.push(`BY_DESIGN's ${bank} names the best ${e.best}, which is no choice of the bank at seeds 1 to 40`);
+    if (e && e.best !== undefined && Object.hasOwn(L.GENERATORS, bank) && !(bestsOf(e.best).length > 0 && bestsOf(e.best).every((b) => Array.from({ length: 40 }, (_, i) => L.generateQuestion(bank, i + 1)).some((q) => q && Array.isArray(q.choices) && q.choices.some((c) => withoutTag(c) === withoutTag(b)))))) problems.push(`BY_DESIGN's ${bank} names the best ${e.best}, which is no choice of the bank at seeds 1 to 40`);
   }
   return problems;
 }
@@ -315,12 +318,12 @@ export function readBank(bank, groups, label = bank, design = null) {
         ...reads.map((r, i) => { if (cells[i] === undefined) return ''; const cap = design.share + marginFor(design.share, r.n); return cells[i] <= cap ? '' : `${r.name} reads ${pc(cells[i])}, past ${shareOf(cap)}`; }).filter(Boolean),
         // The named choice is compared without its # tag on either side (pass NX), and only a best written as words can match, so a
         // broken best still marks the row again.
-        ...(design.best === undefined ? [] : reads.filter((r, i) => cells[i] !== undefined && !(typeof design.best === 'string' && withoutTag(r[key].name) === withoutTag(design.best))).map((r) => `${r.name}'s best choice is ${r[key].name}, where the entry was judged on ${design.best}`)),
+        ...(design.best === undefined ? [] : reads.filter((r, i) => cells[i] !== undefined && !bestsOf(design.best).some((b) => withoutTag(r[key].name) === withoutTag(b))).map((r) => `${r.name}'s best choice is ${r[key].name}, where the entry was judged on ${bestsOf(design.best).join(' and ') || design.best}`)),
       ];
       const held = judged && over.some(Boolean) && !again.length;
       const mark = over.some(Boolean) && !held ? ' <<' : held ? ' by design' : ''; if (mark === ' <<') marks++; if (held) byDesign++;
       lines.push('  ' + [text.padEnd(32), ...cells.map((v, i) => (pc(v) + (over[i] ? '*' : '')).padStart(8)), pc(worst).padStart(8)].join(' ') + mark + named);
-      if (held) lines.push(`  (by design, BY_DESIGN: ${design.why}; read at ${pc(design.share)}${design.best === undefined ? '' : ', judged on ' + design.best}; marked again past that by the margin, if one of the bank's right answers is ever a wrong choice${design.best === undefined ? '' : ', or if another choice reads best'})`);
+      if (held) lines.push(`  (by design, BY_DESIGN: ${design.why}; read at ${pc(design.share)}${design.best === undefined ? '' : ', judged on ' + (bestsOf(design.best).join(' and ') || design.best)}; marked again past that by the margin, if one of the bank's right answers is ever a wrong choice${design.best === undefined ? '' : ', or if another choice reads best'})`);
       else if (judged && over.some(Boolean)) lines.push(`  (BY_DESIGN holds this row by design at ${shareOf(design.share)}, and it is marked again: ${again.join('; ')})`);
       else if (judged) { stale++; lines.push('  (BY_DESIGN names this row, and no group is over its limit now: the entry is stale and can come out)'); }
     }
@@ -499,12 +502,13 @@ async function selfTest() {
   // 13. An entry that names the choice it was judged on is marked again when a group's best is another; an entry of another habit holds
   // nothing (a first button at 100 percent stays marked); and an entry with no share is marked again rather than held.
   const otherBest = readBank('made-listen', [{ name: 'alone', qs: listen }], 'made-listen', { ...entry(0.75), best: 'Nod' });
+  const pairBest = readBank('made-listen', [{ name: 'alone', qs: listen }], 'made-listen', { ...entry(0.75), best: ['Nod', 'Listen'] }); const pairOther = readBank('made-listen', [{ name: 'alone', qs: listen }], 'made-listen', { ...entry(0.75), best: ['Nod', 'Smile'] });
   // Its own plant: a bank whose answer is always the first button and whose right answers are never wrong choices, so no other rule
   // marks the row and only the habit an entry may name keeps it from being held.
   const firstClean = Array.from({ length: 2000 }, (_, i) => ({ type: 'choice', prompt: `Question ${i}`, story: null, choices: [`Right ${i}`, `Wrong ${i}`], answer: `Right ${i}` }));
   const firstHabit = readBank('made-first-clean', [{ name: 'alone', qs: firstClean }], 'made-first-clean', { habit: 'first', share: 0.99, why: 'made' });
   const noShare = readBank('made-listen', [{ name: 'alone', qs: listen }], 'made-listen', { habit: 'sameChoice', why: 'made' });
-  ok('an entry judged on Nod is marked again where Listen reads best; an entry of the first button\'s habit holds nothing; an entry with no share is marked again', otherBest.marks === 1 && otherBest.lines.some((l) => /alone's best choice is Listen, where the entry was judged on Nod/.test(l)) && firstHabit.marks >= 1 && firstHabit.byDesign === 0 && firstHabit.lines.some((l) => /always the first button\s+100\.0\*\s+100\.0 <</.test(l)) && noShare.marks === 1 && noShare.byDesign === 0, { otherBest: otherBest.lines, firstHabit: firstHabit.lines, noShare: noShare.lines });
+  ok('an entry judged on Nod is marked again where Listen reads best, so is one judged on a pair without it, and one judged on a pair with it is held; an entry of the first button\'s habit holds nothing; an entry with no share is marked again', otherBest.marks === 1 && otherBest.lines.some((l) => /alone's best choice is Listen, where the entry was judged on Nod/.test(l)) && firstHabit.marks >= 1 && firstHabit.byDesign === 0 && firstHabit.lines.some((l) => /always the first button\s+100\.0\*\s+100\.0 <</.test(l)) && noShare.marks === 1 && noShare.byDesign === 0 && pairBest.byDesign === 1 && pairBest.marks === 0 && pairOther.marks === 1, { pairBest: pairBest.lines, pairOther: pairOther.lines, otherBest: otherBest.lines, firstHabit: firstHabit.lines, noShare: noShare.lines });
   // 14. A whole read with a table of its own, through a module id: the table's problems first, the module's bank held by its own id's
   // entry, a bank with nothing to tap counted with numbers, an entry over a fair bank stale, and the summary saying each.
   const madeQs = { 'made-listen': madeListen(), 'made-fair': made('fair'), 'made-typed': Array.from({ length: 2000 }, (_, i) => ({ type: 'number', prompt: `What is ${i} and 1?`, story: null, answer: String(i + 1) })) };

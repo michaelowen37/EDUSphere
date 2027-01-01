@@ -17195,6 +17195,7 @@ const CONFIG = {
     MASTERY_MIN_CORRECT: 4,
     REVIEW_QUESTIONS_PER_ATTEMPT: 2,
     CHOICES_PER_QUESTION: 4,
+    ROUNDS_TO_PLAY: { prek: 2, later: 2 },
 };
 const GRADES = ['PK3', 'PK4', 'K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'C'];
 function lowerTitle(title) {
@@ -19910,7 +19911,7 @@ const RULE_DECKS = {
 };
 function ruleDeck(id) { return RULE_DECKS[id] || null; }
 function pathSize(deck) { const longest = Math.max(...deck.a.items.concat(deck.b.items).map((t) => (/^shape:/.test(t) ? 1 : t.length))); return longest > 6 ? 4 : 5; }
-const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait'];
+const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait', 'beat'];
 const GAME_INTRO_CLOSING = 'If you wish to hear these instructions again, simply tap the speaker near the bottom of the page. But most importantly, HAVE FUN!!!';
 const GAME_INTRO_CLOSING_YOUNG = 'To hear this again, tap the speaker at the bottom. But most importantly, HAVE FUN!!!';
 function gameBand(game) {
@@ -20308,13 +20309,13 @@ const INTROS = {
     ],
     drum: (g) => (g.drum === 'band' ? [
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
-        { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'look' },
-        { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3 },
+        { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
+        { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
         { say: 'Some cards go slowly, and some go fast. After four cards, the band plays them all as one song.', act: 'look' },
     ] : [
         { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen to a beat and copy it.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you watch a beat and copy it.`, act: 'look' },
-        { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'look' },
-        { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3 },
+        { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'beat', heard: true },
+        { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3, heard: true },
         { say: 'After six beats, they all play together as one song.', act: 'look' },
         { say: 'Need the beat again? Tap the speaker next to the words.', act: 'replay' },
     ]),
@@ -23023,9 +23024,6 @@ function dotsTooClose(points, gap = DOT_GAP) {
 }
 const SKILL_ORDER = ['Colors', 'Shapes', 'Sizes', 'Time', 'Light', 'Sky', 'Moving', 'Finding out', 'Living things', 'Our Earth', 'Building', 'My world', 'Art', 'Music', 'Pretending', 'My body', 'Matching', 'Patterns', 'Counting', 'Comparing', 'Listening', 'Letters', 'Writing', 'Drawing', 'Feelings', 'Getting along'];
 function experimentsForModule(moduleId) { return Object.values(EXPERIMENTS).flat().filter((e) => e.moduleId === moduleId); }
-function playSecondsFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 180 : at <= GRADES.indexOf('5') ? 150 : at <= GRADES.indexOf('8') ? 120 : 90; }
-function restMinutesFor(topGrade) { const at = GRADES.indexOf(topGrade); return at <= GRADES.indexOf('2') ? 15 : at <= GRADES.indexOf('5') ? 30 : at <= GRADES.indexOf('8') ? 45 : 60; }
-function playSecondsAtOpen(saved, topGrade) { const full = playSecondsFor(topGrade); return Number.isFinite(saved) && saved > 0 ? Math.min(saved, full) : full; }
 const ART_STEP = 0.5;
 const ART_BUDGET = 16000;
 function artPoint(x, y) { return [Math.round(x * 10) / 10, Math.round(y * 10) / 10]; }
@@ -27472,7 +27470,7 @@ function PREK3_MODULES() {
             title: 'Play beside, play with',
             tagline: 'Two good ways to play with friends',
             lesson: {
-                paragraphs: ['There are two good ways to play with a friend. Playing beside a friend is when each friend plays on their own, with their own things, side by side, like Basil and Indira, who each build a tower with their own blocks. Playing with a friend is when friends share the same things and talk about what they make, like Basil and Indira sharing one box of blocks, and then one box of crayons. Friends can sit side by side either way, so what tells the two apart is whether each one plays on their own, or the friends share and talk.', 'Friends who play with each other talk about what they make. Basil wants Indira to see his tower, so he says, look at my tower! Indira likes it, so she says something kind about it, your tower is so tall! Look at my tower would be about her own tower, not her friend\'s.', 'When a friend has something you want, ask for a turn, can I have a turn, please? Grabbing is not kind. When you are done, give your friend a turn, here you go! Two friends who each want the other\'s toy can trade. In a trade, each friend gives a toy and gets a new toy.', 'Playing beside a friend and playing with a friend are both good ways to play, and a child does not have to play with a friend all the time. A child can choose.'],
+                paragraphs: ['There are two good ways to play with a friend. Playing beside a friend is when each friend plays on their own, with their own things, side by side, like Basil and Indira, who each build a tower with their own blocks. Playing with a friend is when friends share the same things and talk about what they make, like Basil and Indira sharing one box of blocks, and then one box of crayons. Friends can sit side by side either way, so what tells the two apart is whether each one plays on their own, or the friends share and talk.', 'Friends who play with each other talk about what they make. Basil wants Indira to see his tower, so he says, look at my tower! Indira likes it, so she says something kind about it, your tower is so tall! Look at my tower would be about her own tower, not her friend\'s.', 'When a friend has something you want, ask for a turn, can I have a turn, please? Grabbing is not kind. When you are done, give your friend a turn, here you go! Two friends who each want the other\'s toy can trade. In a trade, each friend gives a toy and gets a different toy.', 'Playing beside a friend and playing with a friend are both good ways to play, and a child does not have to play with a friend all the time. A child can choose.'],
                 keyIdea: 'You can play beside a friend, or play with a friend. Both are good ways to play!',
                 example: { kind: 'pair', a: { kind: 'icon', name: 'tower' }, b: { kind: 'icon', name: 'box' }, caption: 'Each with your own blocks, or one box to share.' },
                 pictures: [{ serial: 'P212', alt: 'Two small children kneeling side by side on a classroom rug, each building a tower of wooden blocks from their own little pile of blocks, a small boy with short brown hair in a bowl cut and light brown skin in a bright pink t-shirt and a small girl with black hair in a high bun and medium brown skin in a sunflower-yellow dress', step: 1 },
@@ -27488,7 +27486,7 @@ function PREK3_MODULES() {
                     { say: 'Indira has the red crayon, and Basil wants it too. Grabbing it is not kind, so what can Basil say? He can ask, can I have a turn, please?', show: { kind: 'icon', name: 'crayon' } },
                     { say: 'When Indira is done with the red crayon, she does not keep it. She can give Basil a turn, so what can Indira say? Here you go!', show: { kind: 'icon', name: 'crayon' } },
                     { say: 'Basil has a car, and Indira has a boat. Now Basil wants the boat, and Indira wants the car. So Basil asks, do you want to trade? And Indira says yes!', show: { kind: 'pair', a: { kind: 'art', name: 'car' }, b: { kind: 'art', name: 'boat' } } },
-                    { say: 'In a trade, each friend gives a toy, and gets a new toy. What does Basil have now? He has the boat, and Indira has the car, so who has the car now? Indira!', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'car' } } },
+                    { say: 'In a trade, each friend gives a toy, and gets a different toy. What does Basil have now? He has the boat, and Indira has the car, so who has the car now? Indira!', show: { kind: 'pair', a: { kind: 'art', name: 'boat' }, b: { kind: 'art', name: 'car' } } },
                     { say: 'Is playing beside a friend a good way to play? Yes! Is playing with a friend a good way to play? Yes! You do not have to play with a friend all the time. You can choose.', show: { kind: 'pair', a: { kind: 'pic', name: 'rabbit' }, b: { kind: 'pic', name: 'bear' } } },
                     { say: 'Now you try with your grown-up. First play beside each other, each with your own toys. Then share the toys, and talk about what you make.', show: null },
                     { say: 'You can play beside a friend, or play with a friend. Both are good ways to play!', show: { kind: 'pair', a: { kind: 'pic', name: 'bear' }, b: { kind: 'pic', name: 'rabbit' } } },
@@ -34531,7 +34529,7 @@ function PREK_MODULES() {
                     { say: 'Look at Horatio and the coat. Which move did he miss? He did not zip up the coat, so the coat flaps in the wind! Putting his arms in is done, because his hands come out of the sleeves.', show: { kind: 'doit', show: 'coat.no.zip' } },
                     { say: 'Listen. First Horatio\'s hood goes on top, then his arms go in, then he zips up. Now he puts the hood on top. What comes next? He puts his arms in, because now the coat is ready for them!', show: { kind: 'doit', show: 'coat.top+coat.arms' } },
                     { say: 'Listen. First Horatio\'s hood goes on top, then his arms go in, then he zips up. Now he zips up the coat. What comes right before? He puts his arms in, because the sleeves are open and ready then.', show: { kind: 'doit', show: 'coat.arms+coat.zip' } },
-                    { say: 'The plant in the classroom needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
+                    { say: 'The plant across the room needs water, and Horatio can help. First, he fills the cup until it is full. Next, he walks slowly to the plant, with two hands on the cup, and last, he pours the water.', show: { kind: 'doit', show: 'row.plant.123' } },
                     { say: 'Look what happens when a move is missed! He does not fill the cup, so no water comes out when he tips it over the pot. Here he does not walk slowly to the plant, so the water spills on the floor. The plant is still dry in the last one, because he does not pour the water.', show: { kind: 'doit', show: 'plant.no.fill+plant.no.walk+plant.no.pour' } },
                     { say: 'Now look at two jobs with all three moves done. When the coat is zipped up and shut, the coat keeps him warm. When the water goes in the pot, the plant gets a drink!', show: { kind: 'doit', show: 'coat.done+plant.done' } },
                     { say: 'Horatio swung his arm. Is it time to let go of the ball? Yes, because that comes next! Is it time to swing his arm? No! He did that already.', show: { kind: 'doit', show: 'throw.swing' } },
@@ -51396,7 +51394,7 @@ function qwrWalker(rng) {
 const QWR_TEMPO_ROWS = [
     ['The song page says allegro at the top.', 'How should Ondine play it?', 'With a fast beat', 'fast', ['With a slow beat', 'With a loud sound']], ['The song page says largo at the top.', 'How should Barnabas play it?', 'With a slow beat', 'slow', ['With a fast beat', 'With a loud sound']], ['The teacher says, play this one so the back row can hear it.', 'How should Barnabas play it?', 'With a loud sound', 'loud', ['With a fast beat', 'With a slow beat']],
     ['The teacher says, now walk to this one, largo.', 'How does the class walk?', 'With slow steps', 'slow', ['With quick steps', 'With loud steps']], ['The teacher says, now tiptoe to this one, allegro.', 'How does the class tiptoe?', 'With quick steps', 'fast', ['With slow steps', 'With loud steps']], ['The teacher says, now stomp until the windows rattle.', 'How does the class walk?', 'With loud steps', 'loud', ['With quick steps', 'With slow steps']],
-    ['Barnabas makes up a song about a giant who takes long, slow steps.', 'Which word does he write at the top?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['Ondine makes up a song about a race.', 'Which word does she write at the top?', 'Allegro', 'fast', ['Largo', 'Tempo']], ['The band wants the beat to go slowly, like a big ship leaving.', 'Which word tells them how?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['The drummer wants a quick beat, and he wants it soft.', 'Which word tells how fast?', 'Allegro', 'fast', ['Largo', 'Tempo']],
+    ['Barnabas makes up a song about a giant who takes long, slow steps.', 'Which word does he write at the top?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['Ondine makes up a song about a race.', 'Which word does she write at the top?', 'Allegro', 'fast', ['Largo', 'Tempo']], ['The band wants the beat to go slowly, like a big ship leaving.', 'Which word tells them how?', 'Largo', 'slow', ['Allegro', 'Tempo']], ['The drummer wants a quick beat, and he wants it soft.', 'Which word does he write for the beat?', 'Allegro', 'fast', ['Largo', 'Tempo']],
     ['Ondine asks, how fast does the beat of this song go?', 'Which word is she asking about?', 'Tempo', 'tempo', ['Allegro', 'Largo']], ['Barnabas needs one word for how fast a beat goes, whether it is fast or slow.', 'Which word is it?', 'Tempo', 'tempo', ['Allegro', 'Largo']], ['A song starts slowly, and then the beat runs away.', 'Which word names what changed?', 'Tempo', 'tempo', ['Allegro', 'Largo']]
 ];
 const QWR_TEMPO_WHY = { 'With a slow beat': 'is what largo asks for.', 'With a fast beat': 'is what allegro asks for.', 'With a loud sound': 'is about being loud, and this word is about speed.', 'With quick steps': 'is what allegro asks for.', 'With slow steps': 'is what largo asks for.', 'With loud steps': 'is about being loud, and this word is about speed.' };
@@ -51489,7 +51487,7 @@ function qwrGrowFade(rng) {
     const A = { grow: 'It grows louder', fade: 'It fades', both: 'It grows and then fades', same: 'It stays the same' };
     const others = shuffle(rng, Object.keys(A).filter((k) => k !== right)).slice(0, 2);
     const why = { grow: right === 'both' ? 'is only the first part. Look at the dots at the end.' : right === 'fade' ? 'would end on the biggest dots, and these end small.' : 'would end on bigger dots than it started with.', fade: right === 'both' ? 'is only the last part. Look at the dots at the start.' : right === 'grow' ? 'would end on the smallest dots, and these end big.' : 'would end on smaller dots than it started with.', both: 'would have its biggest dots in the middle.', same: 'would have dots of one size, and these change.' };
-    return qtsaAsk(rng, { story: 'Tap to hear it.', prompt: 'What does the music do?', see: qwrSee(qwrC(v, 'm', tune, loud)), answer: A[right], key: `qwr swell ${right} ${v} ${right === 'same' ? loud : tune.slice(0, 3)}`, explain: { grow: 'The dots get bigger and bigger, so the music gets louder.', fade: 'The dots get smaller and smaller, so the music gets softer.', both: 'The dots get bigger, and then they get smaller again.', same: 'All the dots are one size, so it is just as loud at the end.' }[right], wrong: others.map((k) => [A[k], { grow: 'Growing louder', fade: 'Fading', both: 'Growing and then fading', same: 'Staying the same' }[k], why[k]]) });
+    return qtsaAsk(rng, { story: 'Tap to hear it.', prompt: 'What happens to how loud it is?', see: qwrSee(qwrC(v, 'm', tune, loud)), answer: A[right], key: `qwr swell ${right} ${v} ${right === 'same' ? loud : tune.slice(0, 3)}`, explain: { grow: 'The dots get bigger and bigger, so the music gets louder.', fade: 'The dots get smaller and smaller, so the music gets softer.', both: 'The dots get bigger, and then they get smaller again.', same: 'All the dots are one size, so it is just as loud at the end.' }[right], wrong: others.map((k) => [A[k], { grow: 'Growing louder', fade: 'Fading', both: 'Growing and then fading', same: 'Staying the same' }[k], why[k]]) });
 }
 const QWR_FOURS = ['1o3o2o1o', '3o2o1o2o', '1o2o3o3o', '3o1o1o3o', '2o3o1o2o'];
 const qwrLift = (s, k) => s.replace(/\d/g, (d) => String(Number(d) + k));
@@ -51544,7 +51542,7 @@ function qwsChain(rng, first, signs, free) { const step = (row, not) => { for (;
 const QWS_SIGN_ROWS = [['q', 'Which one is a quarter note?'], ['e', 'Which one is two eighth notes?'], ['r', 'Which one is a quarter rest?'],
     ['q', 'Barnabas hits his drum one time, and that fills the whole beat.'], ['q', 'Ondine claps one time on the beat.'], ['q', 'The bell rings once, and the sound fills one beat.'], ['q', 'Barnabas sings the word sun on one beat.'], ['q', 'Ondine takes one step on the beat.'],
     ['e', 'Ondine claps two quick times inside one beat.'], ['e', 'The drum goes tap tap, and both taps fit in one beat.'], ['e', 'Barnabas sings the word rabbit, both parts on one beat.'], ['e', 'The bell rings twice, quick quick, and only one beat goes by.'], ['e', 'Ondine wants two sounds to share one beat.'],
-    ['r', 'The drum is quiet for one beat, and then it plays again.'], ['r', 'Ondine holds her hands still for one beat.'], ['r', 'Nobody sings on this beat, and the beat goes on.'], ['r', 'Barnabas wants one beat with no sound.'], ['r', 'The bell waits for one beat, and then it rings.']];
+    ['r', 'The drum is quiet on this beat.'], ['r', 'Ondine holds her hands still for one beat.'], ['r', 'Nobody sings on this beat, and the beat goes on.'], ['r', 'Barnabas wants one beat with no sound.'], ['r', 'The bell does not ring on this beat.']];
 function qwsWhichSign(rng) {
     const want = pick(rng, ['q', 'e', 'r']);
     const r = pick(rng, QWS_SIGN_ROWS.filter((x) => x[0] === want));
@@ -52098,7 +52096,7 @@ function qtbuSpot(rng) {
         wrong: spots.filter(([p]) => p !== ans).map((s) => [tok(s), 'This spot', most ? `has only ${qtbuPeople(s[0])}, and another spot has more.` : `has ${qtbuPeople(s[0])}, and another spot has fewer.`]) });
 }
 const QTBU_EARNS = [
-    ['y', 'A boy hands over three coins and takes a cup of juice.', 'a boy bought a cup of juice'], ['y', 'The mail carrier buys two cups of juice on her way down the street.', 'the mail carrier bought juice'], ['y', 'A neighbor wants a sun hat, and he pays four coins for it.', 'a neighbor bought a sun hat'], ['y', 'Calista washes a bike, and its owner pays the stand two coins.', 'the stand was paid for a job'], ['y', 'Two friends put their coins together and buy one cup of juice.', 'two friends bought juice'], ['y', 'Grandpa stops by, and he pays for his juice like everybody else.', 'Grandpa paid for his juice'], ['y', 'The bus driver drinks a cup of juice, and she pays for it.', 'the bus driver paid for her juice'], ['y', 'A girl gives the stand five coins for a painting.', 'a girl bought a painting'],
+    ['y', 'A boy hands over three coins and takes a cup of juice.', 'a boy bought a cup of juice'], ['y', 'The mail carrier buys two cups of juice on her way down the street.', 'the mail carrier bought juice'], ['y', 'A neighbor picks a sun hat at the stand, and he pays four coins for it.', 'a neighbor bought a sun hat'], ['y', 'Calista washes a bike, and its owner pays the stand two coins.', 'the stand was paid for a job'], ['y', 'Two friends put their coins together and buy one cup of juice.', 'two friends bought juice'], ['y', 'Grandpa stops by, and he pays for his juice like everybody else.', 'Grandpa paid for his juice'], ['y', 'The bus driver drinks a cup of juice, and she pays for it.', 'the bus driver paid for her juice'], ['y', 'A girl gives the stand five coins for a painting.', 'a girl bought a painting'],
     ['n', 'Calista pays three coins at the store for more cups.', 'those coins went out to the store'], ['n', 'A neighbor asks the price, smiles, and walks on by.', 'the neighbor did not buy a thing'], ['n', 'Calista\'s uncle drinks a cup of juice, and it is free for him.', 'her uncle\'s cup was free'], ['n', 'A friend drops in two coins as a gift and takes no juice.', 'the two coins were a gift'], ['n', 'Nobody comes all morning, because it is raining.', 'nobody came to buy'], ['n', 'Calista buys oranges from the farmer.', 'she paid the farmer'], ['n', 'A cup of juice tips over before anyone can buy it.', 'nobody paid for the juice that spilled'], ['n', 'Grandma gives Calista four coins for her birthday.', 'the four coins were a gift']
 ];
 function qtbuEarned(rng) {
@@ -56165,7 +56163,7 @@ const qsh3SayBank = (rng, bank, prompt, says, now) => { const id = pick(rng, Obj
 const QSH3_BULLY_SAY = {
     stop: { say: 'Stop. That is not kind.', to: 'a kid being mean', now: 'a kid being mean', explain: 'She says stop in a strong voice, and she does not hit.', when: ['Zuleika looks at the kid who is calling names.', 'Zuleika talks to the kid who keeps taking the hat.', 'Zuleika turns to the kid who keeps pushing.'] },
     play: { say: 'Do you want to play with me?', to: 'a kid who is alone', now: 'a kid who is alone', explain: 'When she asks someone to play, that person is not alone.', when: ['Zuleika sees Aurelio sitting alone at recess.', 'Zuleika meets a new girl who has nobody to play with.'] },
-    help: { say: 'Someone keeps hurting my friend.', to: 'a grown-up who can help', now: 'a grown-up who can help', explain: 'She tells the grown-up what is happening, so the grown-up can help.', when: ['Zuleika runs to her teacher.', 'Zuleika finds the bus driver.', 'Zuleika talks to her mom after school.'] },
+    help: { say: 'Someone keeps hurting my friend.', to: 'a grown-up who can help', now: 'a grown-up who can help', explain: 'She tells the grown-up what is happening, so the grown-up can help.', when: ['Kids push Aurelio every day. Zuleika runs to her teacher.', 'A kid hits Aurelio on the bus every day. Zuleika finds the bus driver.', 'A kid trips Aurelio every day. Zuleika talks to her mom after school.'] },
     oops: { say: 'That is okay. It was an accident.', to: 'a friend who did not mean it', now: 'a friend who did not mean it', explain: 'Her friend did not mean it, and said sorry.', when: ['A friend trips on Zuleika\'s foot, and says sorry.', 'A friend knocks over Zuleika\'s blocks, and says sorry.'] },
 };
 const QSH3_TELL = [['A kid hits Aurelio every day.', true], ['A big kid keeps taking someone\'s lunch.', true], ['A girl is crying, because kids keep calling her a mean name.', true], ['A friend fell, and he cannot get up.', true], ['Someone says, do not tell, and it feels wrong.', true], ['A friend used the blue crayon first.', false], ['A boy hums while he draws.', false], ['A girl has two different socks on.', false], ['Someone sits in a new spot on the rug.', false], ['A friend mixes up the words of a song.', false]];
@@ -56513,14 +56511,14 @@ Object.assign(GENERATORS, {
         const c = pickColor(rng);
         const choices = shuffle(rng, [c, ...otherColors(rng, c, 2)].map((x) => `swatch:${x}`));
         return { type: 'choice', story: null, prompt: `Tap the ${c} one.`, choices, answer: `swatch:${c}`,
-            explain: `This one is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, visual: null, explainVisual: null,
+            explain: `This one is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, aboutWords: [`match ${c}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, `swatch:${c}`, (x) => ({ name: `The ${p3SwatchColour(x)} one`, why: `is ${p3ColorNot(p3SwatchColour(x), c)}.` })), alsoRight: [FS_COLOR_MORE[c]] };
     },
     'pc-name-colour': (rng) => {
         const c = pickColor(rng);
         const choices = shuffle(rng, [c, ...otherColors(rng, c, 2)]);
         return { type: 'choice', story: null, prompt: 'What color is this?', choices, answer: c,
-            explain: `It is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
+            explain: `It is ${c}${EARLY_COLOR_LIKE[c] ? ', ' + EARLY_COLOR_LIKE[c] : ''}.`, aboutWords: [`match ${c}`], visual: { kind: 'swatch', colour: c }, explainVisual: null,
             whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, and this one is ${c} ${EARLY_COLOR_LIKE[c]}.` })), alsoRight: [FS_COLOR_MORE[c]] };
     },
     'pc-same-colour': (rng) => {
@@ -56530,7 +56528,7 @@ Object.assign(GENERATORS, {
         const shapeB = pick(rng, PATTERN_SHAPES);
         const choices = shuffle(rng, [`item:${shapeA}-${c}`, `item:${shapeB}-${other}`]);
         return { type: 'choice', story: null, prompt: 'Tap the one that is the same color as this one.', choices, answer: `item:${shapeA}-${c}`,
-            explain: `Both are ${c}. To be the same color, only the color has to match, not the shape.`, visual: { kind: 'swatch', colour: c }, explainVisual: null,
+            explain: `Both are ${c}. To be the same color, only the color has to match, not the shape.`, aboutWords: [`match ${c}`], visual: { kind: 'swatch', colour: c }, explainVisual: null,
             whyNot: p3WhyNot(choices, `item:${shapeA}-${c}`, (x) => ({ name: `The ${p3Item(x).colour} one`, why: `is ${p3ColorNot(p3Item(x).colour, c)}.` })), alsoRight: ['A red circle and a red square are the same color.'] };
     },
     'pc-different-colour': (rng) => {
@@ -56538,7 +56536,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [`item:circle-${c}#0`, `item:circle-${c}#1`, `item:circle-${other}#2`]);
         const answer = choices.find((x) => x.includes(`-${other}#`));
         return { type: 'choice', story: null, prompt: 'Find the two that are the same color, then tap the one that is different.', choices, answer,
-            explain: `Two are ${c}, and this one is ${other}, so it is different.`, visual: null, explainVisual: null,
+            explain: `Two are ${c}, and this one is ${other}, so it is different.`, aboutWords: [`match ${other}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, answer, (x) => ({ name: p3ItemName(x), why: `matches the other ${c} circle, so those two are the same color.` })), alsoRight: ['A stop sign and a blueberry are different colors, red and blue.'] };
     },
     'ps-find-match': (rng) => {
@@ -56634,7 +56632,7 @@ Object.assign(GENERATORS, {
         const n = randInt(rng, 1, 3);
         const choices = shuffle(rng, [1, 2, 3].map((c) => `dots:${c}`));
         return { type: 'choice', story: null, prompt: `Tap the group of ${n}.`, choices, answer: `dots:${n}`,
-            explain: n === 1 ? 'This group has one dot, just one.' : `This group has ${NUMBER_WORDS[n - 1]} dots. Count them, ${countUp(n)}.`, visual: null, explainVisual: null,
+            explain: n === 1 ? 'This group has one dot, just one.' : `This group has ${NUMBER_WORDS[n - 1]} dots. Count them, ${countUp(n)}.`, aboutWords: [`dot ${n}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, `dots:${n}`, (x) => { const k = p3DotCount(x); return { name: p3DotsName(k), why: k > n ? `${k === 1 ? 'is' : 'are'} too many, because you want ${fsCount(n)} ${n === 1 ? 'dot' : 'dots'}.` : `${k === 1 ? 'is' : 'are'} not enough, because you want ${fsCount(n)} dots, ${countUp(n)}.` }; }),
             alsoRight: [['Hold up one finger, just one.', 'Hold up two fingers, one, two.', 'Hold up three fingers, one, two, three.'][n - 1]] };
     },
@@ -56642,7 +56640,7 @@ Object.assign(GENERATORS, {
         const other = randInt(rng, 2, 3);
         const choices = shuffle(rng, ['dots:1', `dots:${other}`]);
         return { type: 'choice', story: null, prompt: 'Tap the group with just one dot.', choices, answer: 'dots:1',
-            explain: 'This group has just one dot.', visual: null, explainVisual: null,
+            explain: 'This group has just one dot.', aboutWords: ['dot 1'], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, 'dots:1', (x) => ({ name: p3DotsName(p3DotCount(x)), why: 'are too many, because you want just one dot.' })), alsoRight: ['Most people have just one nose.'] };
     },
     'p3-more': (rng) => {
@@ -56652,7 +56650,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [`dots:${a}`, `dots:${b}`]);
         return { type: 'choice', story: null, prompt: 'Tap the group with more dots.', choices, answer: `dots:${big}`,
             whyNot: p3WhyNot(choices, `dots:${big}`, () => ({ name: p3DotsName(small), why: `${small === 1 ? 'is' : 'are'} not more than ${fsCount(big)} dots, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Three claps are more than one clap.'],
-            explain: `${capFirst(NUMBER_WORDS[big - 1])} dots are more than ${NUMBER_WORDS[small - 1]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_WORDS[small - 1]} to get to ${NUMBER_WORDS[big - 1]}.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
+            explain: `${capFirst(NUMBER_WORDS[big - 1])} dots are more than ${NUMBER_WORDS[small - 1]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_WORDS[small - 1]} to get to ${NUMBER_WORDS[big - 1]}.`, aboutWords: [`dot ${big}`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
     },
 });
 const PREK_LETTERS = ['A', 'B', 'C', 'D', 'E', 'M', 'S'];
@@ -57772,7 +57770,7 @@ const QWA_NEXT = [
     { a: 'hard', k: 'tray', look: 'heat~traywater', s: 'A tray of water goes into the freezer for the night.', e: 'It gets hard. Very cold water freezes into ice every time.' }, { a: 'hard', k: 'pop', look: 'heat~juice', s: 'Tove pours juice into a cup with a stick in it. She puts it in the freezer for the night.', e: 'It gets hard. Juice is mostly water, so it freezes. Now it is an ice pop!' },
     { a: 'hard', k: 'butter', look: 'heat~buttermelt', s: 'A dish of melted butter goes into the fridge for the night.', e: 'It gets hard. Cold makes melted butter hard again.' }, { a: 'hard', k: 'chocolate', look: 'heat~chocmelt', s: 'A bowl of melted chocolate goes into the fridge for the night.', e: 'It gets hard. Cold makes melted chocolate hard again.' },
     { a: 'dry', k: 'puddle', look: 'heat~puddlebig', s: 'A puddle sits on the playground in the sun for days. No more rain comes.', e: 'It dries up. Little by little, its water goes into the air.' }, { a: 'dry', k: 'towel', look: 'heat~towelwet', s: 'A wet towel hangs in the sun all day.', e: 'It dries up. A little water drips, and the rest goes into the air.' }, { a: 'dry', k: 'drop', look: 'heat~panwater', s: 'One spoonful of water sits in a warm pan for a long time. A grown-up works the stove.', e: 'It dries up. The water goes into the air, and the pan is empty.' },
-    { a: 'same', k: 'ice stays', look: 'heat~trayice', s: 'A tray of ice stays in the freezer all day.', e: 'It stays the same. It stays very cold, so it stays ice.' }, { a: 'same', k: 'butter stays', look: 'heat~butterhard', s: 'Hard butter stays in the cold fridge all day.', e: 'It stays the same. It stays cold, so it stays hard.' }, { a: 'same', k: 'chocolate stays', look: 'heat~chochard', s: 'A piece of chocolate stays in the fridge until tomorrow.', e: 'It stays the same. Nothing warms it, so it does not melt.' },
+    { a: 'same', k: 'ice stays', look: 'heat~trayice', s: 'A tray of ice stays in the freezer all day.', e: 'It stays the same. It stays very cold, so it stays ice.' }, { a: 'same', k: 'butter stays', look: 'heat~butterhard', s: 'Hard butter stays in the cold fridge all day.', e: 'It stays the same. It stays cold, so it stays hard.' }, { a: 'same', k: 'chocolate stays', look: 'heat~chochard', s: 'A hard, cold piece of chocolate stays in the fridge until tomorrow.', e: 'It stays the same. Nothing warms it, so it stays hard.' },
 ];
 const qwaNext = (rng) => {
     const r = qwaRow(rng, QWA_NEXT);
@@ -58389,12 +58387,12 @@ Object.assign(GENERATORS, {
             const shape = pick(rng, PATTERN_SHAPES);
             const colour = pick(rng, ['red', 'blue']);
             const choices = shuffle(rng, ['1', '2']);
-            return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices, answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `There are two ${shape}s. Count them, one, two.`, visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
+            return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices, answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `There are two ${shape}s. Count them, one, two.`, aboutWords: [`${shape} ${n}`], visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
                 whyNot: p3WhyNot(choices, String(n), notes(shape)), alsoRight: more };
         }
         const choices = shuffle(rng, ['1', '2']);
         return { type: 'choice', story: null, prompt: 'How many dots?', choices, answer: String(n),
-            explain: n === 1 ? 'There is one dot, just one.' : 'There are two dots. Count them, one, two.', visual: { kind: 'dots', count: n }, explainVisual: null,
+            explain: n === 1 ? 'There is one dot, just one.' : 'There are two dots. Count them, one, two.', aboutWords: [`dot ${n}`], visual: { kind: 'dots', count: n }, explainVisual: null,
             whyNot: p3WhyNot(choices, String(n), notes('dot')), alsoRight: more };
     },
     'p4-which-came-first': (rng) => {
@@ -58459,7 +58457,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
         return { type: 'choice', story: null, prompt: 'Tap the one with more dots.', choices, answer: `dots:${big}`,
             whyNot: p3WhyNot(choices, `dots:${big}`, () => ({ name: p3DotsName(small), why: `${small === 1 ? 'is' : 'are'} fewer than ${fsCount(big)} dots, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Five fingers are more than two fingers.'],
-            explain: `${capFirst(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
+            explain: `${capFirst(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}, because you count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
     },
     'p4-tap-fewer-5': (rng) => {
         const small = randInt(rng, 1, 4);
@@ -58467,7 +58465,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
         return { type: 'choice', story: null, prompt: 'Tap the one with fewer dots.', choices, answer: `dots:${small}`,
             whyNot: p3WhyNot(choices, `dots:${small}`, () => ({ name: p3DotsName(big), why: `are more than ${fsCount(small)} ${small === 1 ? 'dot' : 'dots'}, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Two fingers are fewer than five fingers.'],
-            explain: `${capFirst(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots. You count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}, so ${NUMBER_NAMES[small]} ${small === 1 ? 'is' : 'are'} not as many.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
+            explain: `${capFirst(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots. You count past ${NUMBER_NAMES[small]} to get to ${NUMBER_NAMES[big]}, so ${NUMBER_NAMES[small]} ${small === 1 ? 'is' : 'are'} not as many.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
     },
     'p3-tap-more': (rng) => {
         const small = randInt(rng, 1, 4);
@@ -58562,7 +58560,7 @@ Object.assign(GENERATORS, {
         const SKY = ['sun', 'moon', 'cloud'];
         const whyNot = p3WhyNot(choices, `icon:${name}`, (t) => { const w = p3PicWord(t); return { name: p3PicName(t), why: SKY.includes(w) && SKY.includes(name) ? `is up in the sky too, but it is not ${name === 'cloud' ? 'a cloud' : 'the ' + name}.` : `${P3_PIC_FACT[w]}, and you are looking for the ${name}.` }; });
         return { type: 'choice', story: null, prompt: `Tap the ${name}.`, choices, answer: `icon:${name}`, whyNot, alsoRight: [],
-            explain: ({ sun: 'This is the sun. It shines in the day.', moon: 'This is the moon. We often see it at night, and sometimes in the day too.', fish: 'This is a fish. It swims in the water.', tree: 'This is a tree. It grows tall, with a trunk.', cloud: 'This is a cloud. Clouds float high in the sky.', rain: 'This is rain. Rain falls from the clouds.', bird: 'This is a bird. A bird has wings, and most birds can fly.', pizza: 'This is a slice of pizza. We cut a pizza into slices to eat it.', cup: 'This is a cup. We drink from it.', flower: 'This is a flower. It grows on a plant.' })[name], visual: null, explainVisual: null };
+            explain: ({ sun: 'This is the sun. It shines in the day.', moon: 'This is the moon. We often see it at night, and sometimes in the day too.', fish: 'This is a fish. It swims in the water.', tree: 'This is a tree. It grows tall, with a trunk.', cloud: 'This is a cloud. Clouds float high in the sky.', rain: 'This is rain. Rain falls from the clouds.', bird: 'This is a bird. A bird has wings, and most birds can fly.', pizza: 'This is a slice of pizza. We cut a pizza into slices to eat it.', cup: 'This is a cup. We drink from it.', flower: 'This is a flower. It grows on a plant.' })[name], aboutWords: [name], visual: null, explainVisual: null };
     },
     'p3-tap-shape': (rng) => {
         const shape = pick(rng, ['circle', 'square']);
@@ -58618,7 +58616,7 @@ Object.assign(GENERATORS, {
         const other = L === 'A' ? 'B' : 'A';
         const choices = shuffle(rng, [L, other]);
         return { type: 'choice', story: null, prompt: `Tap the letter ${L}.`, printed: 'Tap the letter you hear.', choices, answer: L,
-            explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, visual: null, explainVisual: null,
+            explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, aboutWords: [`letter ${L}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [p3AbMore(L)] };
     },
     'p3-name-ab': (rng) => {
@@ -58627,13 +58625,13 @@ Object.assign(GENERATORS, {
             const why = L === 'A' ? 'Its two slanted sides meet at the top, with a bar across, so it is A.' : 'It has two round bumps on one side, so it is B.';
             const choices = shuffle(rng, ['A', 'B']);
             const w = word.toLowerCase();
-            return { type: 'choice', story: null, prompt: `What letter does ${w} start with?`, choices, answer: L, explain: [word, ' starts with ', L, '. Look at the first letter. ', why].join(''), visual: { kind: 'letters', text: word, highlight: 'first' }, explainVisual: null,
+            return { type: 'choice', story: null, prompt: `What letter does ${w} start with?`, choices, answer: L, explain: [word, ' starts with ', L, '. Look at the first letter. ', why].join(''), aboutWords: [w], visual: { kind: 'letters', text: word, highlight: 'first' }, explainVisual: null,
                 whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: o === 'B' ? `has two round bumps, and ${w} starts with a letter that has slanted sides.` : `has slanted sides, and ${w} starts with a letter that has two round bumps.` })), alsoRight: [p3AbMore(L, w)] };
         }
         const L = pick(rng, ['A', 'B']);
         const choices = shuffle(rng, ['A', 'B']);
         return { type: 'choice', story: null, prompt: 'What letter is this?', choices, answer: L,
-            explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, visual: { kind: 'letters', text: L }, explainVisual: null,
+            explain: `This is ${L}. ${L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'}`, aboutWords: [`letter ${L}`], visual: { kind: 'letters', text: L }, explainVisual: null,
             whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: `${P3_LETTER_LOOK[o]}, and this letter ${P3_LETTER_LOOK[L]}.` })), alsoRight: [p3AbMore(L)] };
     },
     'p3-ab-by-look': (rng) => {
@@ -58642,7 +58640,7 @@ Object.assign(GENERATORS, {
         const why = { H: 'The other letter has a bar too, but its sides stand up straight and never meet.', V: 'The sides of the other letter meet at the bottom, and it has no bar.', P: 'The other letter has just one bump.', D: 'The other letter has just one bump.' }[twin];
         const choices = shuffle(rng, [L, twin]);
         return { type: 'choice', story: null, prompt: L === 'A' ? 'Tap the letter with two slanted sides that meet at the top.' : 'Tap the letter with two round bumps on one side.', choices, answer: L,
-            explain: [L === 'A' ? 'This is A. Its two slanted sides meet at the top, with a bar across. ' : 'This is B. It has two round bumps on one side. ', why].join(''), visual: null, explainVisual: null,
+            explain: [L === 'A' ? 'This is A. Its two slanted sides meet at the top, with a bar across. ' : 'This is B. It has two round bumps on one side. ', why].join(''), aboutWords: [`letter ${L}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [p3AbMore(L)] };
     },
     'p3-ab-in-word': (rng) => {
@@ -58650,7 +58648,7 @@ Object.assign(GENERATORS, {
         const choices = word.split('');
         const [x, y] = [...new Set(P3_SIGN_WORDS.filter(([w, l]) => l === L && w !== word).map(([w]) => w.toLowerCase()))];
         return { type: 'choice', story: `Here is the word ${word.toLowerCase()}, the way a sign shows it.`, prompt: `Tap the letter ${L}.`, printed: 'Tap the letter you hear.', choices, answer: L,
-            explain: [`This is the letter ${L}, in the word ${word.toLowerCase()}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'].join(''), visual: { kind: 'letters', text: word }, explainVisual: null,
+            explain: [`This is the letter ${L}, in the word ${word.toLowerCase()}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across.' : 'It has two round bumps on one side.'].join(''), aboutWords: [word.toLowerCase()], visual: { kind: 'letters', text: word }, explainVisual: null,
             whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [`You can find ${L} in ${x} and ${y} too.`] };
     },
     'p3-ab-look-alike': (rng) => {
@@ -58659,7 +58657,7 @@ Object.assign(GENERATORS, {
         const why = { H: 'The other letter has a bar too, but its sides stand up straight and never meet.', V: 'The sides of the other letter meet at the bottom, and it has no bar.', P: 'The other letter has just one bump.', D: 'The other letter has just one bump.' }[twin];
         const choices = shuffle(rng, [L, twin]);
         return { type: 'choice', story: `One of these is the letter ${L}, and the other only looks a little like it.`, prompt: `Tap the letter ${L}.`, printedStory: 'One of these is the letter you hear, and the other only looks a little like it.', printed: 'Tap the letter you hear.', choices, answer: L,
-            explain: [`This is ${L}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across. ' : 'It has two round bumps on one side. ', why].join(''), visual: null, explainVisual: null,
+            explain: [`This is ${L}. `, L === 'A' ? 'Its two slanted sides meet at the top, with a bar across. ' : 'It has two round bumps on one side. ', why].join(''), aboutWords: [`letter ${L}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, L, (o) => ({ name: p3LetterName(o), why: p3LetterWhy(o, L) })), alsoRight: [p3AbMore(L)] };
     },
     'p3-odd-one': (rng) => {
@@ -58693,7 +58691,7 @@ Object.assign(GENERATORS, {
         const [clue, a, wrongs, why] = pick(rng, LT_CLUES);
         const others = shuffle(rng, wrongs).slice(0, 2);
         const choices = shuffle(rng, [a, ...others].map((x) => 'icon:' + x));
-        return { type: 'choice', story: null, prompt: `Tap the one ${clue}.`, choices, answer: 'icon:' + a, explain: why, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `Tap the one ${clue}.`, choices, answer: 'icon:' + a, explain: why, aboutWords: [a], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, 'icon:' + a, (t) => ({ name: p3PicName(t), why: `${P3_PIC_FACT[p3PicWord(t)]}, but ${LT_NOT[a]}.` })), alsoRight: LT_MORE[a] || [] };
     },
     'p3-up-or-down': (rng) => {
@@ -58702,13 +58700,13 @@ Object.assign(GENERATORS, {
             const others = shuffle(rng, ['fish', 'cup', 'flower', 'pizza']).slice(0, 2);
             const choices = shuffle(rng, [a, ...others].map((x) => 'icon:' + x));
             return { type: 'choice', story: null, prompt: 'Tap the one that is up in the sky.', choices, answer: 'icon:' + a,
-                explain: ({ sun: 'The sun is up in the sky.', moon: 'The moon is up in the sky.', cloud: 'Clouds float high up in the sky.' })[a], visual: null, explainVisual: null,
+                explain: ({ sun: 'The sun is up in the sky.', moon: 'The moon is up in the sky.', cloud: 'Clouds float high up in the sky.' })[a], aboutWords: [a], visual: null, explainVisual: null,
                 whyNot: p3WhyNot(choices, 'icon:' + a, (t) => ({ name: p3PicName(t), why: `${LT_UP_NOT[p3PicWord(t)]}.` })),
                 alsoRight: [({ sun: 'The moon and the clouds are up in the sky too.', moon: 'The sun and the clouds are up in the sky too.', cloud: 'The sun and the moon are up in the sky too.' })[a]] };
         }
         const others = shuffle(rng, ['sun', 'moon', 'cloud', 'tree', 'pizza']).slice(0, 2);
         const choices = shuffle(rng, ['fish', ...others].map((x) => 'icon:' + x));
-        return { type: 'choice', story: null, prompt: 'Tap the one that is down in the water.', choices, answer: 'icon:fish', explain: 'A fish is down in the water, where it swims.', visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: 'Tap the one that is down in the water.', choices, answer: 'icon:fish', explain: 'A fish is down in the water, where it swims.', aboutWords: ['fish'], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, 'icon:fish', (t) => ({ name: p3PicName(t), why: `${LT_DOWN_NOT[p3PicWord(t)]}.` })), alsoRight: [] };
     },
 });
@@ -58732,6 +58730,10 @@ const luTapThemed = (rng, theme, avoid = {}) => {
     return { type: 'choice', story: null, prompt: `Tap the ${a}.`, choices: shuffle(rng, [a, ...others].map((x) => `${theme.kind}:${x}`)), answer: `${theme.kind}:${a}`,
         explain: `This is ${aOrAn(a)} ${a}.`, visual: null, explainVisual: null };
 };
+const ABOUT_THINGS = ['slide', 'swing', 'crayon', 'book', 'blocks', 'ball', 'water', 'bunny', 'shoe', 'story', 'sticker', 'crackers', 'coat', 'toy', 'snack', 'talking', 'helps', 'turn'];
+const aboutNamed = (words) => ABOUT_THINGS.filter((t) => new RegExp(`\\b${t.replace(/s$/, '')}s?\\b`).test(words)).slice(0, 1);
+const talkAbout = (words) => (/\bbye\b/.test(words) ? ['hi', 'bye'] : /\bclose\b/.test(words) ? ['how close'] : /\bturn\b|\bstops\b/.test(words) ? ['turn to talk'] : /\blistening\b/.test(words) ? ['listening'] : ['while a friend talks']);
+const matchAbout = (bank) => (rng) => { const q = bank(rng); return { ...q, aboutWords: [`match ${q.answer.split(':')[1].split('#')[0]}`] }; };
 const luFindBy = (rng, rows, kind, ask) => {
     const [has, a, wrong] = pick(rng, rows);
     const others = shuffle(rng, wrong).slice(0, 2);
@@ -58744,7 +58746,7 @@ Object.assign(GENERATORS, {
         const anchor = { red: 'a strawberry', blue: 'the sky on a sunny day', yellow: 'a banana', green: 'the grass' }[c] === thing;
         const choices = shuffle(rng, COLOURS.filter((x) => x !== left));
         return { type: 'choice', story: null, prompt: `What color is ${thing}?`, choices, answer: c,
-            explain: anchor ? `${luCap(thing)} is ${c}.` : `${luCap(thing)} is ${luColourOf(thing, c)}, ${EARLY_COLOR_LIKE[c]}.`, visual: null, explainVisual: null,
+            explain: anchor ? `${luCap(thing)} is ${c}.` : `${luCap(thing)} is ${luColourOf(thing, c)}, ${EARLY_COLOR_LIKE[c]}.`, aboutWords: [`match ${c}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, c, (w) => ({ name: capFirst(w), why: `is ${P3_COLOR_OF[w]}, not the color of ${thing}.` })),
             alsoRight: LU_THING_COLOURS.filter(([t, col]) => col === c && t !== thing).map(([t]) => `${luCap(t)} is ${luColourOf(t, c)} too.`) };
     },
@@ -58754,23 +58756,23 @@ Object.assign(GENERATORS, {
         const others = also ? [also, pick(rng, ['train', 'car'])] : shuffle(rng, LU_VEHICLE_WHERE.filter((x) => x[1] !== v && !(LU_VEHICLE_NOT[v] || []).includes(x[1]))).slice(0, 2).map((x) => x[1]);
         const choices = shuffle(rng, [v, ...others].map((x) => `art:${x}`));
         return { type: 'choice', story: null, prompt: `Which one ${where}?`, choices, answer: `art:${v}`,
-            explain: `A ${v} ${where}.`, visual: null, explainVisual: null,
+            explain: `A ${v} ${where}.`, aboutWords: [`match ${v}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, `art:${v}`, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not the one that ${where}.` })), alsoRight: [] };
     },
     'pm-tap-vehicle': (rng) => {
         const q = luTapThemed(rng, MATCH_THEMES.vehicles);
         const a = p3PicWord(q.answer);
-        return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not ${aOrAn(a)} ${a}.` })), alsoRight: [] };
+        return { ...q, aboutWords: [`match ${a}`], whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `${FS_VEH_DOES[p3PicWord(t)]}, so it is not ${aOrAn(a)} ${a}.` })), alsoRight: [] };
     },
     'pm-thing-part': (rng) => {
         const f = luFindBy(rng, LU_THING_PARTS, 'art', 'Which one');
-        return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `The ${f.a} ${f.has}.`, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `The ${f.a} ${f.has}.`, aboutWords: [`match ${f.a}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(f.choices, f.answer, (t) => ({ name: p3PicName(t), why: `${FS_THING_HAS[p3PicWord(t)]}, and the ${f.a} ${f.has}.` })), alsoRight: [] };
     },
     'pm-tap-water': (rng) => {
         const q = luTapThemed(rng, MATCH_THEMES.water);
         const a = p3PicWord(q.answer);
-        return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `does not look like ${aOrAn(a)} ${a}.` })), alsoRight: [] };
+        return { ...q, aboutWords: [`match ${a}`], whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: p3PicName(t), why: `does not look like ${aOrAn(a)} ${a}.` })), alsoRight: [] };
     },
     'pm-water-facts': (rng) => {
         const [prompt, a, explain, wrongWhy] = pick(rng, [
@@ -58780,7 +58782,7 @@ Object.assign(GENERATORS, {
             ['Which one is much smaller in real life, the whale or the fish?', 'fish', 'Most fish are much, much smaller than a whale.', 'is much, much bigger than most fish in real life.'],
         ]);
         const choices = shuffle(rng, ['pic:whale', 'pic:fish']);
-        return { type: 'choice', story: null, prompt, choices, answer: `pic:${a}`, explain, visual: null, explainVisual: { kind: 'pic', name: a },
+        return { type: 'choice', story: null, prompt, choices, answer: `pic:${a}`, explain, aboutWords: ['match whale', 'match fish'], visual: null, explainVisual: { kind: 'pic', name: a },
             whyNot: p3WhyNot(choices, `pic:${a}`, (t) => ({ name: p3PicName(t), why: wrongWhy })), alsoRight: [] };
     },
     'pm-land-ears': (rng) => {
@@ -58789,26 +58791,26 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [a, ...others].map((x) => `pic:${x}`));
         const EARS = { bear: 'has round ears', rabbit: 'has long ears', fox: 'has pointy ears', cat: 'has pointy ears', snail: 'has no ears and no legs' };
         return { type: 'choice', story: null, prompt: `Which one ${has}?`, choices, answer: `pic:${a}`,
-            explain: why, visual: null, explainVisual: { kind: 'pic', name: a },
+            explain: why, aboutWords: [`match ${a}`, `match ${has.replace(/^has/, 'have')}`], visual: null, explainVisual: { kind: 'pic', name: a },
             whyNot: p3WhyNot(choices, `pic:${a}`, (t) => { const x = p3PicWord(t); return { name: p3PicName(t), why: a === 'snail' ? 'has four legs, and a snail has no legs and slides along on one flat foot.' : `${EARS[x]}, and a ${a} ${has}.` }; }), alsoRight: [] };
     },
     'pm-shape-corners': (rng) => {
         const f = luFindBy(rng, LU_CORNERS, 'shape', 'Which shape');
         const lead = f.a === 'rectangle' ? 'A long rectangle' : 'A ' + f.a;
-        return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `${lead} ${f.has}.`, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: f.prompt, choices: f.choices, answer: f.answer, explain: `${lead} ${f.has}.`, aboutWords: [`match ${f.a}`, `match ${f.has.replace(/^has/, 'have')}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(f.choices, f.answer, (t) => ({ name: `The ${p3ShapeOf(t)}`, why: fsShapeWhy(p3ShapeOf(t), f.a, FS_ASKED[f.a]) })), alsoRight: [] };
     },
     'pm-tap-shape': (rng) => {
         const q = luTapThemed(rng, MATCH_THEMES.shapes, { rectangle: ['square'] });
         const a = p3ShapeOf(q.answer);
-        return { ...q, whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: `The ${p3ShapeOf(t)}`, why: fsShapeWhy(p3ShapeOf(t), a) })), alsoRight: [] };
+        return { ...q, aboutWords: [`match ${a}`], whyNot: p3WhyNot(q.choices, q.answer, (t) => ({ name: `The ${p3ShapeOf(t)}`, why: fsShapeWhy(p3ShapeOf(t), a) })), alsoRight: [] };
     },
     'pm-solid-like': (rng) => {
         const [thing, s] = pick(rng, LU_SOLID_LIKE);
         const others = shuffle(rng, LU_SOLID_LIKE.filter((x) => x[1] !== s)).slice(0, 2).map((x) => x[1]);
         const choices = shuffle(rng, [s, ...others].map((x) => `solid:${x}`));
         return { type: 'choice', story: null, prompt: `Which shape is like ${thing}?`, choices, answer: `solid:${s}`,
-            explain: `A ${s} is like ${thing}.`, visual: null, explainVisual: null,
+            explain: `A ${s} is like ${thing}.`, aboutWords: [...new Set([`match ${s}`, `match ${thing.split(' ').pop()}`])], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, `solid:${s}`, (t) => { const x = String(t).slice(6); return { name: FS_SOLID_NAME(t), why: `${FS_SOLID_LIKE[x]}, and a ${s} ${FS_SOLID_LIKE[s]}.` }; }), alsoRight: [] };
     },
     'pm-solid-do': (rng) => {
@@ -58825,7 +58827,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
         return { type: 'choice', story: null, prompt: 'Count each group, because these two are almost the same, then tap the group with more.', choices, answer: `dots:${big}`,
             whyNot: p3WhyNot(choices, `dots:${big}`, () => ({ name: p3DotsName(small), why: `${small === 1 ? 'is' : 'are'} fewer than ${fsCount(big)} dots, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Four dots lined up with three dots, one with one, have one left over, so four dots are more.'],
-            explain: `Count each group, ${countUp(big)}, and ${countUp(small)}. ${luCap(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
+            explain: `Count each group, ${countUp(big)}, and ${countUp(small)}. ${luCap(NUMBER_NAMES[big])} dots are more than ${NUMBER_NAMES[small]} ${small === 1 ? 'dot' : 'dots'}.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: big }, b: { kind: 'dots', count: small } } };
     },
     'p4-fewer-close': (rng) => {
         const small = randInt(rng, 1, 4);
@@ -58833,7 +58835,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, [`dots:${big}`, `dots:${small}`]);
         return { type: 'choice', story: null, prompt: 'Count each group, because these two are almost the same, then tap the group with fewer.', choices, answer: `dots:${small}`,
             whyNot: p3WhyNot(choices, `dots:${small}`, () => ({ name: p3DotsName(big), why: `are more than ${fsCount(small)} ${small === 1 ? 'dot' : 'dots'}, because you count past ${fsCount(small)} to get to ${fsCount(big)}.` })), alsoRight: ['Four dots lined up with three dots, one with one, have one left over, so three dots are fewer.'],
-            explain: `Count each group, ${countUp(small)}, and ${countUp(big)}. ${luCap(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots.`, visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
+            explain: `Count each group, ${countUp(small)}, and ${countUp(big)}. ${luCap(NUMBER_NAMES[small])} ${small === 1 ? 'dot is' : 'dots are'} fewer than ${NUMBER_NAMES[big]} dots.`, aboutWords: [`${small} and ${big} dots`], visual: null, explainVisual: { kind: 'pair', stack: true, a: { kind: 'dots', count: small }, b: { kind: 'dots', count: big } } };
     },
     'p4-looks-like-more': (rng) => {
         const row = rng() < 0.5;
@@ -58858,7 +58860,7 @@ Object.assign(GENERATORS, {
                 return { name: fsLookName(t), why: `${verb} ${k < K ? 'fewer' : 'more'}, because you count past ${fsCount(Math.min(k, K))} to get to ${fsCount(Math.max(k, K))}.` };
             }),
             alsoRight: [row ? 'Four dots close together are more than three dots in a long row.' : 'Five little strawberries are more than three big ones, even though the big ones take up more room.'],
-            explain: `Count each group, ${countUp(n)}, and ${countUp(m)}. ${compare}. ${close}`, visual: null,
+            explain: `Count each group, ${countUp(n)}, and ${countUp(m)}. ${compare}. ${close}`, aboutWords: [`${lo} and ${hi} dots`], visual: null,
             explainVisual: { kind: 'pair', stack: true, a: lookVisual(tA), b: lookVisual(tB) } };
     },
 });
@@ -58928,10 +58930,10 @@ Object.assign(GENERATORS, {
         if (rng() < 0.6) {
             const shape = pick(rng, PATTERN_SHAPES);
             const colour = pick(rng, ['red', 'blue', 'green']);
-            return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} ${shape}s.`, visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
+            return { type: 'choice', story: null, prompt: `How many ${shape}s?`, choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? `There is one ${shape}, just one.` : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} ${shape}s.`, aboutWords: [`${shape} ${n}`], visual: { kind: 'pattern', items: Array.from({ length: n }, () => shape), colour, counting: true }, explainVisual: null,
                 whyNot: p3WhyNot(['1', '2', '3'], String(n), notes(shape)), alsoRight: more };
         }
-        return { type: 'choice', story: null, prompt: 'How many dots?', choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? 'There is one dot, just one.' : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} dots.`, visual: { kind: 'dots', count: n }, explainVisual: null,
+        return { type: 'choice', story: null, prompt: 'How many dots?', choices: ['1', '2', '3'], answer: String(n), explain: n === 1 ? 'There is one dot, just one.' : `Count them, ${countUp(n)}. There are ${NUMBER_NAMES[n]} dots.`, aboutWords: [`dot ${n}`], visual: { kind: 'dots', count: n }, explainVisual: null,
             whyNot: p3WhyNot(['1', '2', '3'], String(n), notes('dot')), alsoRight: more };
     },
     'p4-zero-to-three': (rng) => {
@@ -58948,7 +58950,7 @@ Object.assign(GENERATORS, {
         const [story, answer, act, more] = pick(rng, LV_TURN_OR_SHARE);
         const choices = shuffle(rng, ['Taking turns', 'Sharing']);
         return { type: 'choice', story, prompt: 'Is this taking turns or sharing?', choices, answer,
-            explain: `${act}, so this is ${answer === 'Taking turns' ? 'taking turns' : 'sharing'}.`, visual: null, explainVisual: null,
+            explain: `${act}, so this is ${answer === 'Taking turns' ? 'taking turns' : 'sharing'}.`, aboutWords: aboutNamed(story), visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, answer, (w) => ({ name: w, why: w === 'Sharing' ? 'would mean both use it at the same time, but here one goes first.' : 'would mean one goes first, but here both use it at the same time.' })),
             alsoRight: [more] };
     },
@@ -58957,7 +58959,7 @@ Object.assign(GENERATORS, {
         const [answer, why] = pick(rng, LV_WAIT_RIGHT);
         const wrong = pick(rng, LV_WAIT_WRONG);
         const choices = shuffle(rng, [answer, wrong]);
-        return { type: 'choice', story: null, prompt: `What can you do while your friend has a turn ${place === 'the red crayon' ? 'with' : 'on'} ${place} and you wait?`, choices, answer, explain: why, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `What can you do while your friend has a turn ${place === 'the red crayon' ? 'with' : 'on'} ${place} and you wait?`, choices, answer, explain: why, aboutWords: [answer.toLowerCase()], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, answer, (w) => ({ name: LV_WAIT_WRONG_WHY[w][0], why: LV_WAIT_WRONG_WHY[w][1] })), alsoRight: [LV_WAIT_MORE[answer]] };
     },
     'pk-helper-where': (rng) => {
@@ -66587,7 +66589,7 @@ const TK_SAY_BACK = [['I have a new puppy dog!', 'What is your puppy called?'], 
 const TK_OFF_TOPIC = ['I see a bus.', 'I like pizza.'];
 const talkElsewhere = (said) => TK_SAY_BACK.filter(([s]) => s !== said).map(([, back]) => back);
 const talkOwnNews = (said) => TK_SAY_BACK.filter(([s]) => s !== said).map(([s]) => s);
-const TK_YESNO = [['When your friend is talking, do you talk at the same time?', 'No', 'No. Wait until your friend stops, and then it is your turn.', 'would mean you talk at the same time, but you wait and listen while your friend talks.'], ['Is it kind to wait until your friend stops talking?', 'Yes', 'Yes. When your friend stops, it is your turn to talk.', 'would mean it is not kind to wait, but it is.'], ['When your friend is talking, is it kind to listen?', 'Yes', 'Yes. Your friend talks, and you listen. Then it is your turn.', 'would mean it is not kind to listen, but it is.'], ['When your teacher stops talking, is it your turn to talk?', 'Yes', 'Yes. You take turns talking with grown-ups you know too, like your teacher. Your teacher talks, and then it is your turn.', 'would mean it is not your turn, but your teacher talks, and then it is your turn.'], ["Is right in your friend's face too close?", 'Yes', "Yes. Right in your friend's face is too close. Stand close enough to hear, and give your friend some room.", "would mean it is not too close, but right in your friend's face is too close."], ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn.', 'would mean it is kind to shout, but shouting while your friend talks is not kind.'], ['When your friend is talking, is it your turn to talk?', 'No', 'No. When your friend is talking, wait and listen. When your friend stops, it is your turn.', 'would mean it is your turn, but your friend is still talking.'], ['Do you say bye to start talking with a friend?', 'No', 'No. Say hi to start talking, and say bye when you are done.', 'would mean bye starts talking, but hi starts it, and bye is for when you are done.']];
+const TK_YESNO = [['When your friend is talking, do you talk at the same time?', 'No', 'No. Wait until your friend stops, and then it is your turn.', 'would mean you talk at the same time, but you wait and listen while your friend talks.'], ['Is it kind to wait until your friend stops talking?', 'Yes', 'Yes. When your friend stops, it is your turn to talk.', 'would mean it is not kind to wait, but it is.'], ['When your friend is talking, is it kind to listen?', 'Yes', 'Yes. Your friend talks, and you listen. Then it is your turn.', 'would mean it is not kind to listen, but it is.'], ['You and your teacher are talking. Your teacher stops. Is it your turn to talk now?', 'Yes', 'Yes. You take turns talking with grown-ups you know too, like your teacher. Your teacher talks, and then it is your turn.', 'would mean it is not your turn, but your teacher talks, and then it is your turn.'], ["Is right in your friend's face too close?", 'Yes', "Yes. Right in your friend's face is too close. Stand close enough to hear, and give your friend some room.", "would mean it is not too close, but right in your friend's face is too close."], ['Is it kind to shout while your friend is talking?', 'No', 'No. Listen while your friend talks, and then it is your turn.', 'would mean it is kind to shout, but shouting while your friend talks is not kind.'], ['When your friend is talking, is it your turn to talk?', 'No', 'No. When your friend is talking, wait and listen. When your friend stops, it is your turn.', 'would mean it is your turn, but your friend is still talking.'], ['Do you say bye to start talking with a friend?', 'No', 'No. Say hi to start talking, and say bye when you are done.', 'would mean bye starts talking, but hi starts it, and bye is for when you are done.']];
 const TK_ROOM = [['How close can you stand when you talk with a friend?', 'Close enough to hear', "Right in your friend's face", "Close enough to hear. Give your friend some room, like a bubble of space around each of you."], ['Your friend is talking with you. Where is too close?', "Right in your friend's face", 'Close enough to hear', "Right in your friend's face is too close. Stand close enough to hear, and give your friend some room."]];
 const TK_ROOM_WHY = { "Right in your friend's face": ["Right in your friend's face", 'is too close. Give your friend some room.'], 'Close enough to hear': ['Close enough to hear', 'is just right, with some room, so it is not too close.'] };
 const TK_TOPIC = [['I have a new puppy dog!', 'dog', 'the new puppy dog'], ['I made a tower!', 'tower', 'the tower'], ['I have a new hat!', 'hat', 'the new hat']];
@@ -67053,7 +67055,7 @@ Object.assign(GENERATORS, {
     'p3-talk-listen': (rng) => {
         const [ask, right, wrong, explain] = pick(rng, TK_LISTEN);
         const choices = shuffle(rng, [right, wrong]);
-        return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, aboutWords: talkAbout(ask), visual: null, explainVisual: null,
             whyNot: { [wrong]: { name: TK_WRONG_WHY[wrong][0], why: TK_WRONG_WHY[wrong][1] } }, alsoRight: [] };
     },
     'p3-talk-turn': (rng) => {
@@ -67063,7 +67065,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, ['Your turn', theirs]);
         const them = who === 'Grandma' ? 'Grandma' : who;
         return { type: 'choice', story: `You and ${who} are taking turns talking, and ${youJust ? 'you' : them} just stopped talking.`, prompt: 'Whose turn is it now?', choices, answer,
-            explain: youJust ? `${theirs}. You talked, so now ${them} talks, and you listen.` : `Your turn. ${capFirst(them)} talked, so now it is your turn to talk.`, visual: null, explainVisual: null,
+            explain: youJust ? `${theirs}. You talked, so now ${them} talks, and you listen.` : `Your turn. ${capFirst(them)} talked, so now it is your turn to talk.`, aboutWords: talkAbout('Whose turn is it now?'), visual: null, explainVisual: null,
             whyNot: { [youJust ? 'Your turn' : theirs]: { name: youJust ? 'Your turn' : theirs, why: youJust ? 'came before, since you just talked.' : `came before, since ${them} just talked.` } }, alsoRight: [] };
     },
     'p3-talk-say-back': (rng) => {
@@ -67081,20 +67083,20 @@ Object.assign(GENERATORS, {
         const answer = start ? 'Hi!' : 'Bye!';
         const choices = shuffle(rng, ['Hi!', 'Bye!']);
         return { type: 'choice', story: null, prompt: start ? 'What can you say to start talking with a friend?' : 'What can you say when you are done talking?', choices, answer,
-            explain: start ? 'Hi! You can say hi to start talking, and your friend says hi back.' : 'Bye! You can say bye when you are done talking.', visual: null, explainVisual: null,
+            explain: start ? 'Hi! You can say hi to start talking, and your friend says hi back.' : 'Bye! You can say bye when you are done talking.', aboutWords: [start ? 'hi' : 'bye'], visual: null, explainVisual: null,
             whyNot: start ? { 'Bye!': { name: 'Bye', why: 'is for when you are done talking.' } } : { 'Hi!': { name: 'Hi', why: 'is for when you start talking.' } }, alsoRight: [] };
     },
     'p3-talk-yesno': (rng) => {
         const [ask, answer, explain, why] = pick(rng, TK_YESNO);
         const choices = yesNo(rng);
         const wrong = answer === 'Yes' ? 'No' : 'Yes';
-        return { type: 'choice', story: null, prompt: ask, choices, answer, explain, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: ask, choices, answer, explain, aboutWords: talkAbout(ask), visual: null, explainVisual: null,
             whyNot: { [wrong]: { name: wrong, why } }, alsoRight: [] };
     },
     'p3-talk-room': (rng) => {
         const [ask, right, wrong, explain] = pick(rng, TK_ROOM);
         const choices = shuffle(rng, [right, wrong]);
-        return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: ask, choices, answer: right, explain, aboutWords: talkAbout(ask), visual: null, explainVisual: null,
             whyNot: { [wrong]: { name: TK_ROOM_WHY[wrong][0], why: TK_ROOM_WHY[wrong][1] } }, alsoRight: [] };
     },
     'p3-talk-topic': (rng) => {
@@ -71524,7 +71526,7 @@ const P4_PLAY_YESNO = [
     ['Can grabbing a friend\'s toy make your friend feel mad?', 'Yes', 'Yes. Grabbing a friend\'s toy is not kind, and it can make your friend feel mad.', 'would mean grabbing cannot make your friend feel mad, but it can.', null],
     ['Is grabbing a friend\'s toy a friendly way to start?', 'No', 'No. Grabbing a friend\'s toy is not kind. Asking is a friendly way to start.', 'would mean grabbing is a friendly way to start, but it is not kind.', 'Shouting while your friend talks is not kind, either.'],
     ['Can a mad face say, I am happy to play with you?', 'No', 'No. A mad face does not say, I am happy to play with you. A happy face with a smile does.', 'would mean a mad face says, I am happy to play, but a smile does.', 'A sad or scared face does not say it, either.'],
-    ['When your friend talks, is it your turn?', 'No', 'No. When your friend talks, listen. Then it is your turn to talk.', 'would mean you talk while your friend talks, but you listen first.', null],
+    ['When your friend talks, is it your turn to talk?', 'No', 'No. When your friend talks, listen. Then it is your turn to talk.', 'would mean you talk while your friend talks, but you listen first.', null],
     ['If a new friend says, no thanks, is it okay to grab the toy?', 'No', 'No. Grabbing is not kind. You can play on the slide near your teacher, play something else, or ask another friend.', 'would mean grabbing the toy is okay, but grabbing is not kind.', 'Shouting while your friend talks is not kind, either.'],
 ];
 const P4_PLAY_FACE = [['Which face can say, I am happy to play with you?', 'happy', ['mad', 'sad', 'scared'], 'A smile can say, I am happy to play with you, without any words.', 'that does not look happy'], ['You say, I like your tower! Which face shows how your friend may feel?', 'happy', ['mad', 'sad', 'scared'], 'Happy. Kind words help friends feel happy.', 'kind words help friends feel happy'], ['Which face can you show a new friend when you say hi?', 'happy', ['mad', 'sad'], 'A smile. First smile and wave, and then say hi.', 'a smile is the friendly way to say hi'], ['You grab your friend\'s toy. Which face may your friend show?', 'mad', ['happy'], 'Mad. Grabbing a friend\'s toy is not kind, and it can make your friend feel mad.', 'grabbing a friend\'s toy is not kind']];
@@ -71917,7 +71919,7 @@ Object.assign(GENERATORS, {
             ['a friend shares a toy with you', 'Thank you', 'Please', 'We say thank you when someone shares with us. It shows we are glad.', 'is the word for asking, and your friend shared a toy with you.']
         ]);
         const choices = shuffle(rng, [c[1], c[2]]);
-        return { type: 'choice', story: null, prompt: `What do you say when ${c[0]}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `What do you say when ${c[0]}?`, choices, answer: c[1], explain: c[3], aboutWords: aboutNamed(c[0]), visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, c[1], (w) => ({ name: `Saying ${w.toLowerCase()}`, why: c[4] })),
             alsoRight: [c[1] === 'Please' ? 'When you would like a snack, hold out your plate and say please.' : 'When you get your snack, say thank you.'] };
     },
@@ -71936,14 +71938,14 @@ Object.assign(GENERATORS, {
     'pk-turn-choice': (rng) => {
         const c = pick(rng, [['you and a friend both want the slide', 'Take turns', 'Push to go first', 'You take turns on the slide, so you both get to play.', 'Pushing to go first', 'can hurt your friend, so it is not kind.', 'Taking turns works with the swing and a new book too.'], ['you and a friend both want the same book', 'Take turns', 'Grab it', 'You take turns with the book, so you both get to read it.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.', 'Taking turns works with the slide and the swing too.'], ['there is one box of blocks and two of you', 'Share it', 'Keep it all', 'You share the blocks, so you can both build.', 'Keeping it all', 'leaves your friend with nothing to build, so it is not kind.', 'Two friends can share one ball and both play at the same time.'], ['you have a box of crayons and a friend has none', 'Share it', 'Hide it', 'You share the box of crayons, so your friend can draw too.', 'Hiding it', 'leaves your friend with nothing to draw with, so it is not kind.', 'Two friends can share one ball and both play at the same time.'], ['you and a friend both want the swing', 'Take turns', 'Grab it', 'You take turns on the swing, so you both get to play.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.', 'Taking turns works with the slide and a new book too.'], ['you and a friend both want the red crayon', 'Take turns', 'Grab it', 'You take turns with the red crayon, so you both get to draw.', 'Grabbing it', 'leaves your friend with no turn, so it is not kind.', 'Taking turns works with the slide, the swing and a new book too.'], ['two friends want to play with one ball', 'Share it', 'Hide it', 'They share the ball, so both friends get to play.', 'Hiding it', 'leaves one friend with no ball to play with, so it is not kind.', 'Two friends can share a box of blocks, so they can both build.']]);
         const choices = shuffle(rng, [c[1], c[2]]);
-        return { type: 'choice', story: null, prompt: `What is the kind thing to do when ${c[0]}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `What is the kind thing to do when ${c[0]}?`, choices, answer: c[1], explain: c[3], aboutWords: aboutNamed(c[0]), visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, c[1], () => ({ name: c[4], why: c[5] })), alsoRight: [c[6]] };
     },
     'pk-whose-turn': (rng) => {
         const first = randInt(rng, 0, 1) === 1;
         const done = first ? 'Sam' : 'Ana';
         const next = first ? 'Ana' : 'Sam';
-        return { type: 'choice', story: null, prompt: `${done} had a turn and is done, so whose turn is next?`, choices: ['Sam', 'Ana'], answer: next, explain: `${done} had a turn, so ${next} is next.`, visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `${done} had a turn and is done, so whose turn is next?`, choices: ['Sam', 'Ana'], answer: next, explain: `${done} had a turn, so ${next} is next.`, aboutWords: ['next turn'], visual: null, explainVisual: null,
             whyNot: p3WhyNot(['Sam', 'Ana'], next, (w) => ({ name: w, why: 'just had a turn, so now it is the other friend\'s turn.' })), alsoRight: ['First one friend swings while the other waits, and then they swap.'] };
     },
     'ck-job-tool': (rng) => {
@@ -71961,7 +71963,7 @@ Object.assign(GENERATORS, {
     'ck-good-choice': (rng) => {
         const c = pick(rng, CIV_GOOD_CHOICES);
         const choices = shuffle(rng, [c[1], c[2]]);
-        return { type: 'choice', story: null, prompt: `What is the good choice when ${c[0].charAt(0).toLowerCase()}${c[0].slice(1).replace(/\.$/, '')}?`, choices, answer: c[1], explain: c[3], visual: null, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `What is the good choice when ${c[0].charAt(0).toLowerCase()}${c[0].slice(1).replace(/\.$/, '')}?`, choices, answer: c[1], explain: c[3], aboutWords: aboutNamed(c[0]), visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, c[1], (w) => ({ name: CIV_GOOD_NOT[w][0], why: CIV_GOOD_NOT[w][1] })), alsoRight: CIV_GOOD_NOT[c[2]][2] ? [CIV_GOOD_NOT[c[2]][2]] : [] };
     },
     'c2-then-or-now': (rng) => { const c = pick(rng, CIV_THEN_NOW); return { type: 'choice', story: `${c[0]}.`, prompt: 'Is this from then or from now?', choices: ['Then', 'Now'], answer: c[1], explain: c[1] === 'Then' ? `${c[0]} is how people did it long ago.` : `${c[0]} is something people do today.`, visual: null, explainVisual: null }; },
@@ -76466,7 +76468,7 @@ function oo2Word4(rng) {
     const w = pick(rng, Object.keys(OO2_WORDS4));
     const s = pick(rng, OO2_SCENES.filter((x) => OO2_SIGHTS[x].w === w));
     const S = OO2_SIGHTS[s];
-    const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w)).slice(0, 2);
+    const others = shuffle(rng, Object.keys(OO2_WORDS4).filter((x) => x !== w && !(s === 'prints-paw' && x === 'what'))).slice(0, 2);
     return { type: 'choice', story: `${S.sees} Quinn wants to know ${S.wants}.`, prompt: `Which word asks ${OO2_WORDS4[w]}?`, choices: shuffle(rng, [w, ...others].map(capFirst)), answer: capFirst(w), aboutWords: [`oo2 word ${s}`], ...oo2Across(OO2_B4, 'word', [s]),
         explain: `${capFirst(w)}. The word ${w} asks ${OO2_WORDS4[w]}. Quinn can ask, ${oo2Low(S.asks)}?`, visual: { kind: 'seen', show: s, size: /^prints-/.test(s) ? 136 : 180 }, explainVisual: null,
         whyNot: Object.fromEntries(others.map((x) => [capFirst(x), { name: capFirst(x), why: `asks ${OO2_WORDS4[x]}, and Quinn wants to know ${S.wants}.` }])), alsoRight: [] };
@@ -78124,7 +78126,7 @@ function qweThen(rng) { const [k, show, q, a, wrong, say] = pick(rng, QWE_THEN);
 const QWE_HELPS = { grow: ['It gives them food to grow', 'would be right if the parent brought food or milk.'], warm: ['It keeps them warm', 'would be right if the parent held them close, or sat on them.'], safe: ['It keeps them out of danger', 'would be right if the parent kept something dangerous away.'] };
 const QWE_ACTS = [
     ['nest', 'grow', 'zoo.nest', 'A parent bird drops a worm into an open beak.'], ['milk', 'grow', null, 'A mother dog lies down, and her new puppies drink her milk.'], ['whistle', 'grow', null, 'A penguin parent comes back from the sea with fish for its chick.'], ['deermilk', 'grow', null, 'A mother deer comes back to her fawn with milk.'],
-    ['brood', 'warm', 'zoo.brood', 'It is a chilly night. A hen opens her wings, and her chicks go under.'], ['sit', 'warm', null, 'A hen sits on her eggs all day and all night.'], ['pengegg', 'warm', 'zoo.pengegg', 'A father penguin holds an egg on his feet, under a fold of skin.'], ['robin', 'warm', null, 'A mother robin sits on her blue eggs until they hatch.'],
+    ['brood', 'warm', 'zoo.brood', 'It is a chilly night. A hen opens her wings, and her chicks go under.'], ['sit', 'warm', null, 'The night is cold, and so is the straw. A hen sits on her eggs until morning.'], ['pengegg', 'warm', 'zoo.pengegg', 'The ice is very cold. A father penguin holds an egg on his feet, under a fold of skin.'], ['robin', 'warm', null, 'A cold spring wind blows. A mother robin sits down on her blue eggs.'],
     ['guard', 'safe', 'zoo.guard', 'A swan opens its wings and stands in front of its cygnets.'], ['carry', 'safe', 'zoo.carry', 'A dog barks near the kittens. The mother cat carries them away, one by one.'], ['line', 'safe', 'zoo.line', 'A dog walks by the pond. A mother duck leads her ducklings away from it.'], ['chase', 'safe', null, 'A swan chases another animal away from its nest.'],
 ];
 function qweHelps(rng) { const a = pick(rng, Object.keys(QWE_HELPS)); const [k, , show, story] = pick(rng, QWE_ACTS.filter((r) => r[1] === a)); return qweAsk(rng, { k: `help ${k}`, story, prompt: 'How does that help the young ones live?', show, size: 116, a: QWE_HELPS[a][0], say: `${QWE_HELPS[a][0]}. ${{ grow: 'A young animal cannot grow without it.', warm: 'Eggs and little ones can get too cold on their own.', safe: 'Little ones cannot fight, and they cannot run far.' }[a]}`, wrong: Object.keys(QWE_HELPS).filter((x) => x !== a).map((x) => QWE_HELPS[x]) }); }
@@ -78653,7 +78655,7 @@ function qsa1Sky(rng) {
     const [job, now, how, foils] = QSA1_SKY[s];
     if (r < 0.6)
         return qsa1Ask(rng, { story: s === 'dry' ? 'Look at the sky and the soil.' : 'Look at the sky.', prompt: 'Which job is best now?', show: `day.${s}`, answer: qsa1T(`job.${job}`), about: [`qsa1 sky ${s}`], explain: how, wrong: qsa1Some(rng, foils, 2).map((x) => [qsa1T(`job.${x}`), QSA1_BEST[x][0], `is for ${QSA1_BEST[x][1]}, and ${now}.`]) });
-    const days = { hay: ['rainy', 'frosty', 'snowy'], water: ['rainy', 'frosty', 'snowy'], mend: ['sunny', 'dry', 'frosty'], cover: ['sunny', 'dry', 'rainy'], morehay: ['sunny', 'dry', 'rainy'] }[job];
+    const days = { hay: ['rainy', 'frosty', 'snowy'], water: ['rainy', 'frosty', 'snowy'], mend: ['sunny', 'dry', 'frosty'], cover: ['sunny', 'dry', 'rainy'], morehay: ['sunny', 'rainy'] }[job];
     return qsa1Ask(rng, { story: 'Look at the farmer\'s job.', prompt: 'When is this job best?', show: `job.${job}`, answer: qsa1T(`day.${s}`), about: [`qsa1 sky ${s}`], explain: how, wrong: qsa1Some(rng, days, 2).map((x) => [qsa1T(`day.${x}`), { sunny: 'A sunny day', dry: 'Dry soil', rainy: 'A rainy day', frosty: 'A frosty night', snowy: 'A snowy day' }[x], `is best for ${QSA1_BEST[QSA1_SKY[x][0]][0].toLowerCase()}.`]) });
 }
 const QSA1_TOOLS = { tractor: ['pull the plow', 'Pulling the plow', 'The tractor is strong, and it pulls the plow to turn the soil.', 'fork'], ladder: ['reach the high apples', 'Reaching the high apples', 'The farmer climbs the ladder to the top of the tree.'], basket: ['carry the eggs', 'Carrying the eggs', 'The basket holds a lot of eggs at once, so none of them roll away.'], shears: ['cut the wool', 'Cutting the wool', 'The shears are like big scissors, and they cut the wool off in one piece.'], can: ['water a little row', 'Watering a little row', 'The watering can pours soft drops, so the little plants stay up.'], fork: ['lift the hay', 'Lifting the hay', 'The hay fork has long points that hold a big pile of hay.', 'tractor'] };
@@ -80212,7 +80214,7 @@ const QWL_BATES = [
 ];
 function qwlBates(rng) { const r = pick(rng, QWL_BATES); return qwlAsk(rng, { prompt: r.q, answer: r.a, wrong: r.w, k: `bates ${r.k}`, explain: r.e }); }
 const QWL_WRITE = {
-    snow: ['It is cold today. Snow fell on the houses all night long.', 'White roofs, soft and still', 'a cold white morning'], lake: ['Osgood is by a lake with his aunt. The sun is just coming up.', 'Pink light on quiet water', 'a lake at sunrise'], city: ['Osgood is high up in the city at night. He sees building after building.', 'A thousand windows, all aglow', 'a city at night'], fall: ['It is October. The wind shakes a tall maple tree.', 'Red leaves dancing down', 'a tree in the fall'],
+    snow: ['Osgood looks out at the cold street. Snow fell on the houses all night long.', 'White roofs, soft and still', 'a cold white morning'], lake: ['Osgood is by a lake with his aunt. The sun is just coming up.', 'Pink light on quiet water', 'a lake at sunrise'], city: ['Osgood is high up in the city at night. He sees building after building.', 'A thousand windows, all aglow', 'a city at night'], fall: ['It is October. Osgood watches the wind shake a tall maple tree.', 'Red leaves dancing down', 'a tree in the fall'],
     desert: ['Osgood stops in the desert. It is hot, and hardly anything grows.', 'Dry sand and one tall cactus', 'a desert'], rain: ['Osgood stands at the window. The garden is getting wet.', 'Drip, drop, on every green leaf', 'a rainy garden'], beach: ['Osgood walks along the beach with his aunt. Birds fly over the sea.', 'Gulls that call above the foam', 'a beach'], farm: ['Osgood wakes up on a farm. It is early, and an animal is making noise.', 'A rooster sings to the barn', 'a farm in the morning'],
 };
 function qwlWrite(rng) { const a = pick(rng, Object.keys(QWL_WRITE)); return qwlAsk(rng, { story: QWL_WRITE[a][0], prompt: 'Which line tells what he sees or hears?', answer: QWL_WRITE[a][1], k: `write ${a}`, explain: `That line is about ${QWL_WRITE[a][2]}, and that is where Osgood is.`, wrong: qwlTwo(rng, QWL_WRITE, a).map((x) => [QWL_WRITE[x][1], `is a line about ${QWL_WRITE[x][2]}.`]) }); }
@@ -80446,7 +80448,7 @@ const QWH_NEEDS = [
     { a: 'photo', q: 'How did the street look back then?', no: 'book', e: 'It shows the street as it was that day.' }, { a: 'photo', q: 'Was there a porch on the store back then?', no: 'book', e: 'You can see the porch in it.' }, { a: 'photo', q: 'What pulled the wagon down the street that day?', no: 'book', e: 'You can see the horse in it.' }, { a: 'photo', q: 'Was the street made of dirt back then?', no: 'book', e: 'You can see the ground in it.' },
     { a: 'letter', q: 'What happened to Great-Grandma\'s lost cow?', no: 'book', e: 'She wrote about the cow herself.' }, { a: 'letter', q: 'What words did Great-Grandma write when she was a girl?', e: 'Her own words are in it.' }, { a: 'letter', q: 'How did Great-Grandma feel when her cow was gone?', no: 'book', e: 'She could write down how she felt.' }, { a: 'letter', q: 'Who helped Great-Grandma look for her cow?', no: 'book', e: 'It tells about the day the cow was lost.' },
     { a: 'boot', q: 'How big was Great-Grandma\'s foot?', e: 'You can measure it.' }, { a: 'boot', q: 'Did Great-Grandma\'s shoes wear out from walking?', e: 'The hole in the bottom tells you.' }, { a: 'boot', q: 'How thick was the bottom of a shoe back then?', e: 'You can hold it and look.' },
-    { a: 'book', q: 'Which one was made later, by somebody who looked back?', e: 'Somebody wrote it long after those days.' }, { a: 'book', q: 'Which one tells a whole story about long ago, from start to end?', e: 'It has many pages, and it tells the whole story.' }, { a: 'book', q: 'Which one was never there, back then?', e: 'It was made after those days were over.' },
+    { a: 'book', q: 'Which one was made later, by somebody who looked back?', e: 'Somebody wrote it long after those days.' }, { a: 'book', q: 'Which one tells a whole story about long ago, from start to end?', e: 'It has many pages, and it tells the whole story.' }, { a: 'book', q: 'Which one was made later, after those days were over?', e: 'Nobody had it back then.' },
 ];
 function qwhWhich(rng) {
     const r = qwhEven(rng, QWH_NEEDS);
@@ -80684,7 +80686,7 @@ const QWI_CROSS = [
 function qwiCrossing(rng) { const r = pick(rng, QWI_CROSS); return qwiAsk(rng, { story: r.s, prompt: r.q, show: r.show, answer: r.a, wrong: r.w, k: `cross ${r.k}`, explain: r.e }); }
 const QWI_PLACE = [
     ['shoes', 'Take your shoes off at Grandma\'s door.', 0], ['shelf', 'In this classroom, the blue books go on the low shelf.', 0], ['dogs', 'One store has a sign that says no dogs.', 0], ['whisper', 'At this library, we whisper by the big desk.', 0], ['snack', 'At this camp, snack time comes after the hike.', 0], ['couch', 'At our house, nobody eats on the couch.', 0], ['line', 'In our class, the line leader holds the door.', 0], ['hat', 'At this school, Friday is the day for silly hats.', 0],
-    ['stop', 'All drivers stop at a stop sign.', 1], ['belt', 'Everybody in a car buckles up.', 1], ['seat', 'In Texas, a child who is five rides in a car seat or a booster seat.', 1], ['light', 'Drivers stop when the light is red.', 1], ['fast', 'Drivers go no faster than the number on the speed sign.', 1], ['take', 'Nobody takes a thing from a store without paying for it.', 1], ['trash', 'Nobody throws trash out of a car window.', 1], ['side', 'Cars stay on the right side of the road.', 1],
+    ['stop', 'All drivers stop at a stop sign.', 1], ['belt', 'Everybody in a car buckles up.', 1], ['seat', 'A child who is five rides in a car seat or a booster seat.', 1], ['light', 'Drivers stop when the light is red.', 1], ['fast', 'Drivers go no faster than the number on the speed sign.', 1], ['take', 'Nobody takes a thing from a store without paying for it.', 1], ['trash', 'Nobody throws trash out of a car window.', 1], ['side', 'Cars stay on the right side of the road.', 1],
 ];
 function qwiPlace(rng) {
     const law = rng() < 0.5 ? 1 : 0;
@@ -81156,7 +81158,7 @@ const QXA_TALES = {
 };
 const QXA_WHO_TELLS = [
     ['owl', 'The Maker makes the rabbit and gives it long ears.'], ['owl', 'Owl sits close by and will not stop looking.'], ['owl', 'Owl has to stay awake at night.'], ['owl', 'The Maker works by day, and Owl gets big ears for listening.'],
-    ['land', 'The animals live up in the sky, and it is crowded.'], ['land', 'A little beetle dives down, down, down.'], ['land', 'Soft mud grows and grows.'], ['land', 'A great buzzard flies low, and his wings make a valley.'],
+    ['land', 'The animals live up in the sky, and it is crowded.'], ['land', 'A little beetle dives down, down, down.'], ['land', 'The beetle\'s soft mud grows and grows.'], ['land', 'A great buzzard flies low, and his wings make a valley.'],
     ['bison', 'Clever Coyote has a plan.'], ['bison', 'A boy finds a little animal, and he wants to keep it.'], ['bison', 'An old woman keeps every bison shut in a pen.'], ['bison', 'A little animal howls, and the gate breaks.'],
 ];
 function qxaTaleWhose(rng) { const t = pick(rng, Object.keys(QXA_TALES)); const s = pick(rng, QXA_WHO_TELLS.filter((r) => r[0] === t))[1]; return qxaAsk(rng, { story: s, prompt: 'Who tells this story?', answer: QXA_TALES[t].who, k: `whose ${t}`, explain: `${QXA_TALES[t].who}. ${{ owl: 'It is their story of the Maker and the owl.', land: 'It is their story of the beetle, the mud and the mountains.', bison: 'It is their story of Coyote and the bison.' }[t]}`, wrong: Object.keys(QXA_TALES).filter((x) => x !== t).map((x) => [QXA_TALES[x].who, `tell another old story. Theirs ${QXA_TALES[x].about}`]) }); }
@@ -81700,7 +81702,7 @@ const QXD_TELLS = { guitar: ['civic:who.guitar', 'This portrait', 'has a guitar,
 const QXD_TELLS_ROWS = [['guitar', 'Which portrait tells you about music?'], ['guitar', 'Which person may have played songs?'], ['guitar', 'Which portrait has a thing with strings?'], ['book', 'Which person may have liked stories?'], ['book', 'Which portrait tells you about reading?'], ['book', 'Which portrait has a thing with pages?'], ['dog', 'Which portrait tells you about a pet?'], ['dog', 'Which person may have had a friend with four legs?'], ['dog', 'Which portrait has something that barks?'],
     ['boat', 'Which person may have sailed on the sea?'], ['boat', 'Which portrait tells you about the water?'], ['boat', 'Which portrait has a thing that floats?'], ['flower', 'Which portrait tells you about a garden?'], ['flower', 'Which person may have planted seeds?'], ['flower', 'Which portrait has a thing that grows?']].map(([a, q]) => ({ a, q, k: `tells ${a}`, no: q.includes('grows') ? ['dog'] : [], e: { guitar: 'There is a guitar in it, and a guitar makes music.', book: 'There is a book in it, and a book has stories.', dog: 'There is a dog in it, and a dog can be a pet.', boat: 'There is a boat in it, and a boat sails on water.', flower: 'There is a flower in it, and a flower grows in a garden.' }[a] }));
 const QXD_THREE = { beg: ['The beginning', 'The beginning', 'is when the men come with a drawing.'], mid: ['The middle', 'The middle', 'is when Betsy cuts a star and sews.'], end: ['The end', 'The end', 'is when the flag goes up on a ship.'] };
-const QXD_THREE_ROWS = [['beg', 'Three men come to Betsy\'s shop.'], ['beg', 'The men have a drawing of a flag.'], ['beg', 'Can you make this flag, they ask.'], ['beg', 'The men ask for a flag, and Betsy says that she will try.'], ['mid', 'Betsy folds a paper and makes one snip.'], ['mid', 'She shows how to cut a star with five points.'], ['mid', 'She sews red stripes and white stripes.'], ['mid', 'She sews white stars on blue.'], ['end', 'The flag goes up on a ship.'], ['end', 'People see the new flag, and they clap.'], ['end', 'The flag is all done, up where everybody can see it.']].map(([a, s]) => ({ a, s, k: `part ${a}`, e: { beg: 'That is the beginning. It starts when the men come to her shop.', mid: 'That is the middle. Betsy is at work on the flag.', end: 'That is the end. The flag is up, for all to see.' }[a] }));
+const QXD_THREE_ROWS = [['beg', 'Three men come to Betsy\'s shop.'], ['beg', 'The men have a drawing of a flag.'], ['beg', 'Can you make this flag, they ask.'], ['beg', 'The men ask for a flag, and Betsy says that she will try.'], ['mid', 'Betsy folds a paper and makes one snip.'], ['mid', 'Betsy shows the men how to cut a star with five points.'], ['mid', 'Betsy sews red stripes and white stripes.'], ['mid', 'Betsy sews white stars on blue.'], ['end', 'The flag goes up on a ship.'], ['end', 'People see the new flag, and they clap.'], ['end', 'The flag is all done, up where everybody can see it.']].map(([a, s]) => ({ a, s, k: `part ${a}`, e: { beg: 'That is the beginning. It starts when the men come to her shop.', mid: 'That is the middle. Betsy is at work on the flag.', end: 'That is the end. The flag is up, for all to see.' }[a] }));
 const QXD_CARD = { visit: ['civic:ross.visit', 'This picture', 'shows the men with their drawing.'], snip: ['civic:ross.snip', 'This picture', 'shows the scissors and the star.'], ship: ['civic:ross.ship', 'This picture', 'shows the flag up on a ship.'] };
 const QXD_CARD_ROWS = [{ a: 'visit', q: 'What happened at the beginning?' }, { a: 'visit', q: 'How did the story start?' }, { a: 'visit', q: 'What happened before Betsy cut the star?' }, { a: 'visit', q: 'When did Betsy say that she would try?' }, { a: 'snip', q: 'What happened in the middle?' }, { a: 'snip', q: 'What happened after the men came with a drawing, and before the flag went up?' }, { a: 'snip', q: 'When did Betsy use her scissors?' }, { a: 'snip', q: 'Which part comes between the beginning and the end?' }, { a: 'ship', q: 'What happened at the end?' }, { a: 'ship', q: 'How did the story end?' }, { a: 'ship', q: 'What happened after Betsy sewed the flag?' }, { a: 'ship', q: 'When did people clap?' }].map((r) => ({ ...r, k: `card ${r.a}`, e: { visit: 'At the beginning, the men came with a drawing.', snip: 'In the middle, Betsy cut a star and sewed.', ship: 'At the end, the flag went up on a ship, and people clapped.' }[r.a] }));
 const QXD_KNOW = { told: ['Her family told it', 'Her family', 'told about the day the men came. This is not about that day.'], paper: ['An old paper tells it', 'An old paper', 'says that Betsy was paid. This is not that.'], see: ['You can see it on the flag', 'The flag', 'has stars and stripes to look at. This is not one of those.'] };
@@ -81913,7 +81915,7 @@ const qwjTwo = (rng, rows, prompt, name, sides, mixed) => { const [w, k, s] = qw
 const qwjFacts = (rng, rows, name) => { const r = qwjEven(rng, rows, (x) => x.k); return qwjAsk(rng, { story: r.s, prompt: r.q, answer: r.a, wrong: r.w, k: `${name} ${r.k}`, explain: `${r.a}. ${r.e}` }); };
 const QWJ_THANKS = {
     water: { c: 'Something to drink', say: 'They were thirsty, and now they are not.', why: 'is for a person who is thirsty, and nobody in this story is.' }, food: { c: 'Something to eat', say: 'They were hungry, and now they are not.', why: 'is for a person who is hungry, and nobody in this story is.' },
-    roof: { c: 'A dry, warm place', say: 'They were wet or cold, and now they are not.', why: 'is for a person who is wet or cold, and nobody here is.' }, friend: { c: 'Somebody to be with', say: 'They were alone, and now they are not.', why: 'is for somebody who was alone, and nobody in this story was.' },
+    roof: { c: 'A dry, warm place', say: 'They were wet or cold, and now they are not.', why: 'is for a person who is wet or cold, and nobody here is.' }, friend: { c: 'Somebody to be with', say: 'It was lonely before, and now it is not.', why: 'is for somebody who was alone, and nobody in this story was.' },
 };
 const QWJ_THANKS_ROWS = [
     { a: 'water', s: 'Oralia and her dad hike all morning, and their bottles are empty. At noon, they see a park fountain.' }, { a: 'water', s: 'The pipes at home broke, and nobody could get a cupful all day. Now the faucet works again.' }, { a: 'water', s: 'Two cousins play ball for an hour in the hot sun, and their mouths are dry. Then Grandpa brings a big jug.' }, { a: 'water', s: 'A truck stops on a long, dry road. The family sips the last drop. An hour later, they come to a well.' },
@@ -82107,7 +82109,7 @@ const QWJ_RUL_FACTS = [
     { k: 'lost', q: 'Your idea did not win the vote. What can you do?', a: 'Keep the rule, and speak up next time', w: [['Break the new rule when nobody is looking', 'is not fair to the others. They voted, too.'], ['Never talk again', 'would be sad. Your ideas still count.']], e: 'You can tell your idea again at the next vote.' },
 ];
 Object.assign(GENERATORS, {
-    'qwj-ona-order': (rng) => qwmOrder(rng, 'ona'), 'qwj-ona-thanks': (rng) => qwjFixed(rng, QWJ_THANKS, QWJ_THANKS_ROWS, 'What are they most thankful for now?', 'thanks'), 'qwj-ona-who': (rng) => qwjFixed(rng, QWJ_ONA_WHO, QWJ_ONA_WHO_ROWS, 'Who could say this?', 'ona who', true), 'qwj-ona-where': (rng) => qwjFixed(rng, QWJ_WHERE, QWJ_WHERE_ROWS, 'Where are they now?', 'ona where', true), 'qwj-ona-facts': (rng) => qwjFacts(rng, QWJ_ONA_FACTS, 'ona'),
+    'qwj-ona-order': (rng) => qwmOrder(rng, 'ona'), 'qwj-ona-thanks': (rng) => qwjFixed(rng, QWJ_THANKS, QWJ_THANKS_ROWS, 'What is there to be most thankful for now?', 'thanks'), 'qwj-ona-who': (rng) => qwjFixed(rng, QWJ_ONA_WHO, QWJ_ONA_WHO_ROWS, 'Who could say this?', 'ona who', true), 'qwj-ona-where': (rng) => qwjFixed(rng, QWJ_WHERE, QWJ_WHERE_ROWS, 'Where are they now?', 'ona where', true), 'qwj-ona-facts': (rng) => qwjFacts(rng, QWJ_ONA_FACTS, 'ona'),
     'qwj-pil-map': (rng) => qwjMap(rng), 'qwj-pil-reason': (rng) => qwjTwo(rng, QWJ_REASON, 'Is this a reason to leave, or a hope for the new place?', 'reason', { l: ['A reason to leave', 'It is something hard at home.', 'is something hard at home, and this is something good to come.'], h: ['A hope for the new place', 'It is something good to come.', 'is something good to come, and this is something hard at home.'] }), 'qwj-pil-hope': (rng) => qwjFixed(rng, QWJ_HOPE, QWJ_HOPE_ROWS, 'Which hope of the Pilgrims is this?', 'hope'), 'qwj-pil-ship': (rng) => qwjShip(rng), 'qwj-pil-facts': (rng) => qwjFacts(rng, QWJ_PIL_FACTS, 'pil'),
     'qwj-ply-lasts': (rng) => qwjTwo(rng, QWJ_LASTS, 'Is this help for now, or help that lasts?', 'lasts', { n: ['Help for now', 'It is kind, and next time they will need help again.', 'is over soon. Here, somebody learns to do it alone.'], l: ['Help that lasts', 'Somebody learned to do it, so they can do it again.', 'is when somebody learns to do it. Here, somebody does it for them.'] }), 'qwj-ply-order': (rng) => qwmOrder(rng, 'ply'), 'qwj-ply-because': (rng) => qwjBecause(rng),
     'qwj-ply-tradition': (rng) => { const [w, k, s] = qwjEven(rng, QWJ_TRAD, (r) => r[0]); const y = w === 'y'; return qwjAsk(rng, { story: s, prompt: 'Is this a tradition?', sorted: yesNo(rng), answer: y ? 'Yes' : 'No', k: `tradition ${k}`, explain: y ? 'Yes. They do it again and again.' : 'No. It happened only one time.', wrong: [y ? ['No', 'is for something that happens one time, and this comes back again and again.'] : ['Yes', 'is for something people do again and again, and this happened one time.']] }); },
@@ -82156,7 +82158,7 @@ function qwnLine(rng, name) {
         const a = three[at];
         const shown = three.filter((c) => c !== a);
         const why = (c) => (on.indexOf(c) < from ? (at ? `came before ${qwnCalled(shown[0])}, and the empty place is after it.` : QWN_FAR[0]) : at < 2 ? `came after ${qwnCalled(shown[1])}, and the empty place is before it.` : QWN_FAR[1]);
-        return qwnAsk(rng, { story: qwnStory(name, a), prompt: 'Which picture goes in the empty place?', show: `line.${three.map((c) => (c === a ? 'gap' : c)).join('.')}`, answer: qwnTile(a), k: `line ${a}`, explain: `${qwnUp(QWN_MOMENTS[a][1])}. That came ${at ? `after ${qwnCalled(three[at - 1])}` : ''}${at === 1 ? ' and ' : ''}${at < 2 ? `before ${qwnCalled(three[at + 1])}` : ''}.`, wrong: on.filter((c) => !three.includes(c)).map((c) => other(c, why(c))) });
+        return qwnAsk(rng, { story: qwnStory(name, a), prompt: (at === 0 && from > 0) || (at === 2 && from < 2) ? `What goes in the empty place, right ${at ? 'after' : 'before'} ${qwnCalled(three[1])}?` : 'Which picture goes in the empty place?', show: `line.${three.map((c) => (c === a ? 'gap' : c)).join('.')}`, answer: qwnTile(a), k: `line ${a}`, explain: `${qwnUp(QWN_MOMENTS[a][1])}. That came ${at ? `after ${qwnCalled(three[at - 1])}` : ''}${at === 1 ? ' and ' : ''}${at < 2 ? `before ${qwnCalled(three[at + 1])}` : ''}.`, wrong: on.filter((c) => !three.includes(c)).map((c) => other(c, why(c))) });
     }
     const b = pick(rng, nexts);
     const after = i > b;
@@ -83398,7 +83400,7 @@ const QXL_TOOL = { phones: ['A book with headphones', 'helps somebody who learns
 const QXL_TOOL_ROWS = [
     ['phones', 'Uriel mixes up the letters on the page. When he hears the story, he knows it all.', 'He can hear the story and know it as well as anybody.'], ['phones', 'Uriel wants to know the story, and his ears learn faster than his eyes.', 'His ears can do the work.'], ['phones', 'Uriel says, please read it out loud to me. But his teacher is busy.', 'The headphones read it to him.'],
     ['strip', 'Uriel worries when he does not know what comes after lunch.', 'Now he can see what comes next.'], ['strip', 'Uriel keeps asking, what are we doing next?', 'Now he can see what comes next.'], ['strip', 'A new day at camp is easier for Uriel when he can see every part of it in order.', 'Now he can see each part.'],
-    ['big', 'The words in this book are too small for Zenon to see.', 'Now he can see each word.'], ['big', 'Zenon holds the page right up to his nose to see the letters.', 'Now he can see the letters from his chair.'], ['big', 'Zenon can read the sign on the wall, but not the tiny words on the page.', 'Now the words on the page are large, too.'],
+    ['big', 'Zenon wants to read this book himself, but the words are too small for him to see.', 'Now he can see each word.'], ['big', 'Zenon holds the page right up to his nose to see the letters.', 'Now he can see the letters from his chair.'], ['big', 'Zenon can read the sign on the wall, but not the tiny words on the page.', 'Now the words on the page are large, too.'],
     ['timer', 'Everybody else is done. Zenon knows how to do the rest, and he is only halfway.', 'Now he can finish it.'], ['timer', 'Zenon thinks for a long while, and then he gets it right.', 'Now he does not have to hurry.'], ['timer', 'Zenon says, please do not stop yet. I am still working.', 'Now he can finish it.'],
     ['keys', 'Zenon knows just what to write, but holding a pencil hurts his hand.', 'He can press the letters, and his hand will not hurt.'], ['keys', 'Uriel\'s pencil letters come out so shaky that nobody can read them.', 'Now everybody can read what he has to say.'], ['keys', 'Zenon says, I want to write my story without a pencil.', 'He can press the letters.'],
 ];
@@ -83475,7 +83477,7 @@ const QXM_HURT_ROWS = [
 const QXM_PAL = { r: ['Make room in the game', 'is for a child who has nobody to play with.'], n: ['Do not pass it on', 'is for a mean picture or a mean story.'], s: ['Walk beside her', 'is for a girl who is scared to go somewhere alone.'] };
 const QXM_PAL_ROWS = [
     ['r', 'A new girl stands by the fence and watches the kickball game.', 'They make room in the game, and she can kick next.'], ['r', 'Four kids play a board game. A girl asks if she can play, too.', 'They make room in the game, so nobody is left alone.'],
-    ['r', 'A girl plays by herself in the sand every recess, and she looks lonely.', 'They make room in the game, and they ask her to come.'], ['r', 'Some kids always say, you cannot play, to the same girl.', 'They make room in the game, since everybody has a place.'],
+    ['r', 'A girl plays by herself in the sand every recess, and she looks lonely.', 'They make room in the game, and they ask her to come.'], ['r', 'Two teams are picked for kickball, and nobody picks one girl.', 'They make room in the game, since everybody has a place.'],
     ['n', 'A mean drawing of a girl comes down the row of desks to Corvin.', 'He does not pass it on. It stops with him.'], ['n', 'Somebody whispers a mean story about a girl and says, tell the next kid!', 'He does not pass it on. It stops with him.'],
     ['n', 'A kid shows Corvin an unkind picture of a girl and says, show everybody.', 'He does not pass it on, so fewer kids will see it.'], ['n', 'A note says something mean about a girl in class. It lands on Corvin\'s desk.', 'He does not pass it on. He can give it to the teacher.'],
     ['s', 'A girl is scared to go to the bus, since a kid is mean to her there.', 'He walks beside her, so she is not alone.'], ['s', 'Kids bother a girl in the hall on her way to lunch each day.', 'He walks beside her. It is harder to bully two friends.'],
@@ -84802,7 +84804,7 @@ function pp9Now(rng) {
     return pp9Ask(rng, { story: told, prompt: 'What helps his body now?', answer: a, key: `pp9 now ${f}`, across: acrossBanks('now', ['before', 'yesno'], [`feels ${f}`]), explain: `${pp9Helping(a)}. ${F.say}`,
         wrong: rest.map((x) => { const t = pp9Helper(rng, x); const helps = PP9_FEEL[x].helps; return [t, pp9Helping(t), `${t === 'beans' ? helps.replace(/^helps/, 'help') : helps}, but ${but}.`]; }) });
 }
-const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['got up and danced', 'got up and threw a ball'], sleepy: ['went to bed', 'went to sleep'] };
+const PP9_DID = { hungry: ['ate his rice', 'ate his beans', 'ate an egg', 'ate a banana'], thirsty: ['drank a glass of water', 'drank some water'], wiggly: ['danced and danced', 'danced and threw a ball'], sleepy: ['went to bed', 'went to sleep'] };
 const PP9_WOULD = { hungry: 'food', thirsty: 'a drink', wiggly: 'to play', sleepy: 'his bed' };
 function pp9Before(rng) {
     const [f, ...rest] = shuffle(rng, PP9_FEELS).slice(0, 3);
@@ -86942,7 +86944,7 @@ const PP8_JOBS = {
         ],
         done: 'The coat keeps him warm', named: 'the coat keeping him warm', proof: { top: 'the hood is at the top', arms: 'his hands come out of the sleeves', zip: 'the front of the coat is shut' }, mixed: ['132', '312', '321'] },
     plant: { order: 'First Horatio fills the cup, then he walks, then he pours.', moves: [
-            { id: 'fill', does: 'fills the cup', base: 'fill the cup', ing: 'filling the cup', past: 'filled the cup', now: 'The cup is full of water.', no: 'No water comes out', named: 'the cup with no water coming out' },
+            { id: 'fill', does: 'fills the cup', base: 'fill the cup', ing: 'filling the cup', past: 'filled the cup', now: 'The cup is full of water, and the plant is across the room.', no: 'No water comes out', named: 'the cup with no water coming out' },
             { id: 'walk', does: 'walks slowly to the plant', base: 'walk slowly to the plant', ing: 'walking slowly to the plant', past: 'walked to the plant', now: 'Horatio is at the plant now.', state: 'plant.no.pour', no: 'The water spills on the floor', named: 'the water on the floor' },
             { id: 'pour', does: 'pours the water', base: 'pour the water', ing: 'pouring the water', past: 'poured the water', no: 'The plant is still dry', named: 'the plant still dry' }
         ],
@@ -90537,16 +90539,16 @@ Object.assign(GENERATORS, {
         const n = randInt(rng, 1, 9);
         const answer = String(n * 10);
         const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
-        return { type: 'choice', story: null, prompt: 'Count by tens. How many are there?', answer,
+        return { type: 'choice', story: null, prompt: 'Count by tens. How many dots are there?', answer,
             ...qq2SlipChoices(rng, answer, [[n, n === 1 ? 'counts the groups. Count what is in the group.' : 'counts the groups. Each group has ten, so count by tens.'], ...near.map((k) => [k * 10, n === 1 ? `is ${countWords(k)} groups. Say one number for each group you see.` : `is ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Say one ten for each group you see.`])], 3),
-            explain: `Each group has ten. Count by tens, ${tensUp(n)}. The last number is ${TEN_WORDS[n]}, so there are ${n * 10}.`, visual: { kind: 'tens', count: n }, explainVisual: null };
+            explain: `Each group has ten. Count by tens, ${tensUp(n)}. The last number is ${TEN_WORDS[n]}, so there are ${n * 10}.`, aboutWords: [`qq2 tens ${n * 10}`], visual: { kind: 'tens', count: n }, explainVisual: null };
     },
     'kt-tap-tens': (rng) => {
         const n = randInt(rng, 1, 9);
         const answer = `tens:${n}`;
         const choices = shuffle(rng, [n, ...shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 9)).slice(0, 2)].map((c) => `tens:${c}`));
         return { type: 'choice', story: null, prompt: `Tap the picture that shows ${n * 10}.`, choices, answer,
-            explain: `This picture has ${n} ${n === 1 ? 'group' : 'groups'} of ten. Count ${n === 1 ? 'it' : 'them'} by tens, ${tensUp(n)}, so it shows ${n * 10}.`, visual: null, explainVisual: null,
+            explain: `This picture has ${n} ${n === 1 ? 'group' : 'groups'} of ten. Count ${n === 1 ? 'it' : 'them'} by tens, ${tensUp(n)}, so it shows ${n * 10}.`, aboutWords: [`qq2 tens ${n * 10}`], visual: null, explainVisual: null,
             whyNot: p3WhyNot(choices, answer, (c) => { const k = Number(String(c).replace('tens:', '')); return { name: 'That picture', why: `has ${countWords(k)} ${k === 1 ? 'group' : 'groups'} of ten. Count by tens, and it shows ${TEN_WORDS[k]}.` }; }) };
     },
     'kt-before-ten': (rng) => {
@@ -90569,7 +90571,7 @@ Object.assign(GENERATORS, {
         const near = shuffle(rng, [n - 2, n - 1, n + 1, n + 2].filter((k) => k >= 1 && k <= 10)).slice(0, 2);
         return { type: 'choice', story: null, prompt: `How many groups of ten make ${n * 10}?`, answer,
             ...qq2SlipChoices(rng, answer, [[n * 10, 'is how many in all. The question asks how many groups.'], ...near.map((k) => [k, `${k === 1 ? 'group' : 'groups'} of ten ${k === 1 ? 'makes' : 'make'} ${TEN_WORDS[k]}. That is ${k < n ? 'not enough' : 'too many'}.`])], 3),
-            explain: `${capFirst(countWords(n))} ${n === 1 ? 'group' : 'groups'} of ten ${n === 1 ? 'makes' : 'make'} ${TEN_WORDS[n]}. Count by tens, ${tensUp(n)}.`, visual: null, explainVisual: { kind: 'tens', count: n } };
+            explain: `${capFirst(countWords(n))} ${n === 1 ? 'group' : 'groups'} of ten ${n === 1 ? 'makes' : 'make'} ${TEN_WORDS[n]}. Count by tens, ${tensUp(n)}.`, aboutWords: [`qq2 tens ${n * 10}`], visual: null, explainVisual: { kind: 'tens', count: n } };
     },
 });
 const QQ6_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
@@ -91428,6 +91430,8 @@ const qq8Nouns = (v) => {
     return g ? [...new Set(g.flat().map((x) => x.shape))] : [];
 };
 const QQ8_SAME = 'They are the same';
+const qq8LayAbout = (token) => { const [way, blue, orange] = String(token).replace(/^lay:/, '').split('.'); return [`qq8 ${qq8Laid(way === 'v')} ${blue} ${orange}`]; };
+const qq8PairAbout = (a, b) => `qq8 pair ${[a, b].sort().join(' ')}`;
 function qq8LayAsk(rng, up, lens, offs) {
     const thing = qq8Laid(up);
     const less = rng() < 0.5;
@@ -91445,7 +91449,7 @@ function qq8LayAsk(rng, up, lens, offs) {
             : up ? 'stands on the floor. Take the box away from the other one, and look again.' : 'starts at the line. Slide the other one back to it, and look again.');
     const whySame = late === null ? `would mean they end together, and one reaches ${far}.` : up ? 'would mean they end together with the box gone.' : 'would mean they end together after you slide one back.';
     const choices = shuffle(rng, [name(0), name(1), QQ8_SAME]);
-    return { type: 'choice', story: null, prompt: `Which ${thing} is ${word}?`, choices, answer, visual: { kind: 'lay', show: `${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}` }, explainVisual: null, alsoRight: [],
+    return { type: 'choice', story: null, prompt: `Which ${thing} is ${word}?`, choices, answer, aboutWords: qq8LayAbout(`${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}`), visual: { kind: 'lay', show: `${up ? 'v' : 'h'}.${lens.join('.')}.${offs.join('.')}` }, explainVisual: null, alsoRight: [],
         explain: `${fix} ${same ? `They end together, so they are the same ${size}.` : `${name(best)} ${less ? (up ? 'does not reach as high' : 'stops sooner') : `reaches ${far}`}, so it is ${word}.`}`,
         whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_SAME ? { name: `The same ${size}`, why: whySame } : { name: c, why: why(c === name(0) ? 0 : 1) })) };
 }
@@ -91488,7 +91492,7 @@ Object.assign(GENERATORS, {
         const at = (x, y) => `lay:${up ? 'v' : 'h'}.${a}.${b}.${x}.${y}`;
         const answer = at(0, 0);
         const choices = shuffle(rng, [answer, at(0, o), at(o, 0)]);
-        return { type: 'choice', story: `Omar wants to know which ${qq8Laid(up)} is ${up ? 'taller' : 'longer'}.`, prompt: 'Which picture shows a fair start?', choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+        return { type: 'choice', story: `Omar wants to know which ${qq8Laid(up)} is ${up ? 'taller' : 'longer'}.`, prompt: 'Which picture shows a fair start?', choices, answer, sideBySide: up, aboutWords: qq8LayAbout(answer), visual: null, explainVisual: null, alsoRight: [],
             explain: up ? 'Both towers stand on the floor, so their tops tell us which one is taller.' : 'Both ribbons start at the line, so their ends tell us which one is longer.',
             whyNot: p3WhyNot(choices, answer, () => ({ name: 'This picture', why: up ? 'has one tower up on a box, so the tops fool us.' : 'has one ribbon starting farther along, so the ends fool us.' })) };
     },
@@ -91507,7 +91511,7 @@ Object.assign(GENERATORS, {
         const choices = shuffle(rng, Object.keys(at).map(tok));
         const answer = tok(want);
         const why = (k) => (k === 'same' ? `shows two ${thing}s that end together, so neither one is ${word}.` : want === 'same' ? `shows one ${thing} that reaches ${far}, so they do not match.` : `shows the ${want} ${thing} ${up ? 'not reaching as high' : 'stopping sooner'}, so it is not ${word}.`);
-        return { type: 'choice', story: null, prompt: want === 'same' ? `In which picture are the two ${thing}s the same ${up ? 'height' : 'length'}?` : `In which picture is the ${want} ${thing} ${word}?`, choices, answer, sideBySide: up, visual: null, explainVisual: null, alsoRight: [],
+        return { type: 'choice', story: null, prompt: want === 'same' ? `In which picture are the two ${thing}s the same ${up ? 'height' : 'length'}?` : `In which picture is the ${want} ${thing} ${word}?`, choices, answer, sideBySide: up, aboutWords: qq8LayAbout(answer), visual: null, explainVisual: null, alsoRight: [],
             explain: want === 'same' ? `The two ${thing}s end together, so they are the same ${up ? 'height' : 'length'}.` : `The ${want} ${thing} reaches ${far}, so it is ${word}.`,
             whyNot: p3WhyNot(choices, answer, (c) => ({ name: 'This picture', why: why(Object.keys(at).find((k) => tok(k) === c)) })) };
     },
@@ -91539,7 +91543,7 @@ Object.assign(GENERATORS, {
         const word = less ? 'lighter' : 'heavier';
         const answer = level ? QQ8_WEIGH_SAME : qq8The(ok1Name(less ? light : heavy));
         const choices = shuffle(rng, [qq8The(ok1Name(a)), qq8The(ok1Name(b)), QQ8_WEIGH_SAME]);
-        return { type: 'choice', story: null, prompt: `Which is ${word}?`, choices, answer, visual: { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
+        return { type: 'choice', story: null, prompt: `Which is ${word}?`, choices, answer, aboutWords: [qq8PairAbout(a, b)], visual: { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
             explain: level ? 'The two sides stay level, so they weigh the same.' : `${answer} went ${less ? 'up' : 'down'} on the balance, so it is ${word}.`,
             whyNot: p3WhyNot(choices, answer, (c) => (c === QQ8_WEIGH_SAME ? { name: 'The same weight', why: 'would mean the two sides stay level, and one side went down.' } : level ? { name: c, why: `stays level with the other side, so it is not ${word}.` } : { name: c, why: less ? 'went down on the balance, so it is the heavier one.' : 'went up on the balance, so it is the lighter one.' })) };
     },
@@ -91550,7 +91554,7 @@ Object.assign(GENERATORS, {
         const scales = shuffle(rng, [[three[0], three[1]], [three[1], three[2]]].map((p) => shuffle(rng, p)).map(([a, b]) => `${a}.${b}.${ok1Tilt(a, b)}`));
         const choices = shuffle(rng, three.map((t) => `weigh:${t}`));
         const answer = `weigh:${want}`;
-        return { type: 'choice', story: 'Look at both balances.', prompt: `Which is the ${least ? 'lightest' : 'heaviest'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'weigh', scales }, explainVisual: null, alsoRight: [],
+        return { type: 'choice', story: 'Look at both balances.', prompt: `Which is the ${least ? 'lightest' : 'heaviest'} of the three?`, choices, answer, sideBySide: true, aboutWords: [qq8PairAbout(three[0], three[1]), qq8PairAbout(three[1], three[2])], visual: { kind: 'weigh', scales }, explainVisual: null, alsoRight: [],
             explain: least ? `The ${ok1Name(three[2])} goes up beside the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} goes up beside the ${ok1Name(three[0])}. So the ${ok1Name(three[2])} is the lightest.` : `The ${ok1Name(three[0])} is heavier than the ${ok1Name(three[1])}, and the ${ok1Name(three[1])} is heavier than the ${ok1Name(three[2])}. So the ${ok1Name(three[0])} is the heaviest.`,
             whyNot: p3WhyNot(choices, answer, (c) => ({ name: qq8The(ok1Name(c.slice(6))), why: least ? 'goes down on one balance, so something is lighter than it.' : 'goes up on one balance, so something is heavier than it.' })) };
     },
@@ -91567,7 +91571,7 @@ Object.assign(GENERATORS, {
             return spill ? (t === a ? 'made the other one spill over, so something holds less.' : 'spilled over when we poured into it, so something holds more.') : t === a ? 'did not fill the one we poured it into, so something holds more.' : 'still had room after a pour, so something holds less.';
         };
         const [s, m, l] = three.map(oj1Name);
-        return { type: 'choice', story: 'Look at both pours.', prompt: `Which one holds the ${least ? 'least' : 'most'} of the three?`, choices, answer, sideBySide: true, visual: { kind: 'pair', a: { kind: 'hold', pour: pours[0] }, b: { kind: 'hold', pour: pours[1] } }, explainVisual: null, alsoRight: [],
+        return { type: 'choice', story: 'Look at both pours.', prompt: `Which one holds the ${least ? 'least' : 'most'} of the three?`, choices, answer, sideBySide: true, aboutWords: [qq8PairAbout(three[0], three[1]), qq8PairAbout(three[1], three[2])], visual: { kind: 'pair', a: { kind: 'hold', pour: pours[0] }, b: { kind: 'hold', pour: pours[1] } }, explainVisual: null, alsoRight: [],
             explain: least ? `The ${s} holds less than the ${m}, and the ${m} holds less than the ${l}. So the ${s} holds the least.` : `The ${l} holds more than the ${m}, and the ${m} holds more than the ${s}. So the ${l} holds the most.`,
             whyNot: p3WhyNot(choices, answer, (c) => { const t = c.slice(5).split('-')[0]; return { name: qq8The(oj1Name(t)), why: why(t) }; }) };
     },
@@ -91586,7 +91590,7 @@ Object.assign(GENERATORS, {
         const answer = name(win);
         const told = pour ? (first ? 'does not reach as high.' : 'has less room inside. Look at the water.') : first ? 'takes up less room.' : 'went up on the balance.';
         const other = pour ? (first ? 'holds more, and that is another question. Look at the tops.' : 'is taller, and that is another question. Look at the water.') : first ? 'is heavier, and that is another question. Look at the sizes.' : 'is bigger, and that is another question. Look at the balance.';
-        return { type: 'choice', story: null, prompt: `Which one ${word}?`, choices, answer, visual: pour ? { kind: 'hold', pour: [a, b] } : { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
+        return { type: 'choice', story: null, prompt: `Which one ${word}?`, choices, answer, aboutWords: [qq8PairAbout(a, b)], visual: pour ? { kind: 'hold', pour: [a, b] } : { kind: 'weigh', on: [a, b] }, explainVisual: null, alsoRight: [],
             explain: `${answer} ${pour ? (first ? 'reaches higher, so it is taller.' : 'has more room inside, so it holds more.') : first ? 'takes up more room, so it is bigger.' : 'went down on the balance, so it is heavier.'}`,
             whyNot: { [name(lose)]: { name: name(lose), why: swapped ? other : told } } };
     },
@@ -91818,7 +91822,7 @@ Object.assign(GENERATORS, {
             const others = shuffle(rng, QQ2_COINS.filter((c) => c !== coin)).slice(0, 2);
             const choices = shuffle(rng, [coin, ...others].map((c) => qq2Cents(c)));
             const answer = qq2Cents(coin);
-            return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, but size does not tell what a coin is worth.' : ''}`, visual: { kind: 'icon', name: coin }, explainVisual: null,
+            return { type: 'choice', story: null, prompt: `How much is a ${coin} worth?`, choices, answer, explain: `A ${coin} is worth ${qq2Cents(coin).toLowerCase()}.${coin === 'dime' ? ' It is the smallest coin, but size does not tell what a coin is worth.' : ''}`, aboutWords: [`qq2 worth ${coin}`], visual: { kind: 'icon', name: coin }, explainVisual: null,
                 whyNot: p3WhyNot(choices, answer, (c) => { const t = QQ2_COINS.find((k) => qq2Cents(k) === c); return { name: String(c), why: `is what a ${t} is worth. A ${coin} is another coin.` }; }) };
         }
         const [a, b] = pick(rng, [['nickel', 'penny'], ['penny', 'dime'], ['quarter', 'penny'], ['dime', 'nickel'], ['nickel', 'quarter'], ['dime', 'quarter']]);
@@ -91826,7 +91830,7 @@ Object.assign(GENERATORS, {
         const low = best === a ? b : a;
         const choices = shuffle(rng, [`The ${a}`, `The ${b}`]);
         const answer = `The ${best}`;
-        return { type: 'choice', story: null, prompt: `Which is worth more, a ${a} or a ${b}?`, choices, answer, visual: { kind: 'pair', a: { kind: 'icon', name: a }, b: { kind: 'icon', name: b } }, explainVisual: null,
+        return { type: 'choice', story: null, prompt: `Which is worth more, a ${a} or a ${b}?`, choices, answer, aboutWords: [`qq2 worth ${a}`, `qq2 worth ${b}`], visual: { kind: 'pair', a: { kind: 'icon', name: a }, b: { kind: 'icon', name: b } }, explainVisual: null,
             explain: `A ${best} is worth ${qq2Cents(best).toLowerCase()} and a ${low} ${qq2Cents(low).toLowerCase()}, so the ${best} is worth more${QQ2_COIN[best].size < QQ2_COIN[low].size ? ', even though it is smaller' : ''}.`,
             whyNot: p3WhyNot(choices, answer, () => ({ name: `The ${low}`, why: `is worth ${qq2Cents(low).toLowerCase()}. ${QQ2_COIN[best].size < QQ2_COIN[low].size ? 'It is bigger, but bigger does not mean worth more.' : `The other coin is worth ${qq2Cents(best).toLowerCase()}.`}` })) };
     },
@@ -96582,10 +96586,10 @@ Object.assign(GENERATORS, {
     'pm-different-water': themedDifferent(MATCH_THEMES.water),
     'pm-same-land': themedSame(MATCH_THEMES.land),
     'pm-different-land': themedDifferent(MATCH_THEMES.land),
-    'pm-same-shape': themedSame(MATCH_THEMES.shapes),
-    'pm-different-shape': themedDifferent(MATCH_THEMES.shapes),
-    'pm-same-solid': themedSame(MATCH_THEMES.solids),
-    'pm-different-solid': themedDifferent(MATCH_THEMES.solids),
+    'pm-same-shape': matchAbout(themedSame(MATCH_THEMES.shapes)),
+    'pm-different-shape': matchAbout(themedDifferent(MATCH_THEMES.shapes)),
+    'pm-same-solid': matchAbout(themedSame(MATCH_THEMES.solids)),
+    'pm-different-solid': matchAbout(themedDifferent(MATCH_THEMES.solids)),
     'pd-trace-line': (rng) => {
         const name = pick(rng, FIRST_LINES);
         return { type: 'trace', traceKind: 'line', story: null, prompt: `Draw ${LINE_WORDS[name]}. Start at the dot.`, choices: [], answer: name,
@@ -97810,14 +97814,14 @@ const OT3_WHO = [
     [['Owl said, first I color, then I play with the ball', 'Duck waited for her turn to talk'], 'Who waited for a turn to talk?', 'duck', 'Duck. She kept a quiet mouth, and she waited for her turn.', 'said, first I color, then I play with the ball.', 'k:duck-quiet owl-first'],
 ];
 const OT3_PIC = [
-    ['What did Owl color with?', 'crayon~many', 'ball', 'The crayons. Owl colored her picture with her crayons.', 'is what rolled by.', 'k:owl-color owl-ball'],
-    ['What rolled by while Owl was coloring?', 'ball', 'crayon~many', 'The ball. A ball rolled by, and Owl wanted to play with it.', 'is what Owl colored with.', 'k:owl-ball owl-color'],
-    ['Where did Owl put the ball for now?', 'box', 'book', 'The box. Owl put the ball in the box for now.', 'is what the teacher read at story time.', 'k:owl-box teacher-reads'],
-    ['What did the teacher read at story time?', 'book', 'box', 'The book. The teacher read a book to the group.', 'is where Owl put the ball.', 'k:teacher-reads owl-box'],
-    ['What did Owl keep, so she could color?', 'crayon~many', 'ball', 'The crayons. Owl kept her crayons, because she needed them.', 'is what Owl put away for now.', 'k:owl-keep owl-box'],
-    ['What did Owl put away for now?', 'ball', 'crayon~many', 'The ball. Owl put the ball in the box, so it would not pull her away.', 'is what Owl kept, so she could color.', 'k:owl-box owl-keep'],
-    ['Who read a book to the group at story time?', 'teacher', 'duck', 'The teacher. A teacher read a book to the group on the rug.', 'sat in her spot and listened.', 'k:teacher-reads duck-spot'],
-    ['Who turned toward the teacher at story time?', 'duck', 'teacher', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'read the book to the group.', 'k:duck-toward teacher-reads'],
+    ['Owl colored with her crayons, and a ball rolled by.', 'What did Owl color with?', 'crayon~many', 'ball', 'The crayons. Owl colored her picture with her crayons.', 'is what rolled by.', 'k:owl-color owl-ball'],
+    ['Owl colored with her crayons, and a ball rolled by.', 'What rolled by while Owl was coloring?', 'ball', 'crayon~many', 'The ball. A ball rolled by, and Owl wanted to play with it.', 'is what Owl colored with.', 'k:owl-ball owl-color'],
+    ['Owl put the ball in the box, and then the teacher read a book to the group.', 'Where did Owl put the ball for now?', 'box', 'book', 'The box. Owl put the ball in the box for now.', 'is what the teacher read at story time.', 'k:owl-box teacher-reads'],
+    ['Owl put the ball in the box, and then the teacher read a book to the group.', 'What did the teacher read at story time?', 'book', 'box', 'The book. The teacher read a book to the group.', 'is where Owl put the ball.', 'k:teacher-reads owl-box'],
+    ['Owl kept her crayons, and she put the ball in the box.', 'What did Owl keep, so she could color?', 'crayon~many', 'ball', 'The crayons. Owl kept her crayons, because she needed them.', 'is what Owl put away for now.', 'k:owl-keep owl-box'],
+    ['Owl kept her crayons, and she put the ball in the box.', 'What did Owl put away for now?', 'ball', 'crayon~many', 'The ball. Owl put the ball in the box, so it would not pull her away.', 'is what Owl kept, so she could color.', 'k:owl-box owl-keep'],
+    ['The teacher read a book, and Duck sat in her spot and listened.', 'Who read a book to the group at story time?', 'teacher', 'duck', 'The teacher. A teacher read a book to the group on the rug.', 'sat in her spot and listened.', 'k:teacher-reads duck-spot'],
+    ['The teacher read a book, and Duck turned toward her to listen.', 'Who turned toward the teacher at story time?', 'duck', 'teacher', 'Duck. She turned toward her teacher, so her teacher knew she was listening.', 'read the book to the group.', 'k:duck-toward teacher-reads'],
 ];
 const OT3_YESNO = [
     ['Owl put the ball in the box, so she could color.', 'Did she put the ball away for now?', 'Yes', 'Yes. Owl put the ball in the box, so it would not pull her away.', 'would mean the ball stayed out, but Owl put it in the box.', 'k:owl-box'],
@@ -97840,12 +97844,12 @@ const WH4_FEEL = [
     ['Fox wants to throw the ball, and his mouth is wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
     ['Fox is by the bucket, and his mouth is a little wiggly.', 'Fox', 'worried', 'Fox has a wiggly mouth', 'k:fox-worried'],
     ['The ball misses the bucket, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
-    ['It misses again, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
-    ['Fox throws from the same spot, it misses, and his eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss fox-again'],
+    ['The ball misses again, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
+    ['Fox throws the ball from the same spot, it misses, and his eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss fox-again'],
     ['The ball will not go in, and Fox\'s eyebrows squeeze down.', 'Fox', 'mad', 'Fox\'s eyebrows squeeze down', 'k:fox-mad fox-miss'],
     ['The ball goes in the bucket, and Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
     ['The ball goes in, and now Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
-    ['In it goes! Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
+    ['In the ball goes! Fox smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy fox-in'],
     ['Fox kept trying, and now he smiles a big smile.', 'Fox', 'happy', 'Fox smiles a big smile', 'k:fox-happy'],
 ];
 const WH4_MEANS = {
@@ -97883,15 +97887,15 @@ const WH4_WAY = [
 ];
 const WH4_WHO = [
     ['Cat turns the lid the same way again, and Fox throws a ball for the very first time.', 'Who tries something new?', 'fox', 'Fox. He throws a ball for the very first time.', 'turns the lid the same way again.', 'k:fox-new'],
-    ['Fox\'s mouth is a little wiggly, and Cat smiles a big smile.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
+    ['Cat smiles a big smile, and Fox\'s mouth is a little wiggly.', 'Who feels a little worried?', 'fox', 'Fox. His mouth is a little wiggly, and that is okay.', 'smiles a big smile, so she feels happy.', 'k:fox-worried'],
     ['Cat rests a little while, and Fox says one, two, three, four, five, slowly.', 'Who counts to five?', 'fox', 'Fox. He says the numbers slowly, and he feels calm again.', 'rests a little while.', 'k:fox-count'],
-    ['Fox takes a big step closer to the bucket, and Cat turns the lid the same way.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
+    ['Cat turns the lid the same way, and Fox takes a big step closer to the bucket.', 'Who tries another way?', 'fox', 'Fox. He takes a big step closer, and that is another way.', 'turns the lid the same way.', 'k:fox-another'],
     ['The ball misses, and Fox\'s eyebrows squeeze down. The jar opens, and Cat smiles.', 'Who feels frustrated?', 'fox', 'Fox. The ball misses, and his eyebrows squeeze down.', 'smiles, because the jar opens.', 'k:fox-mad fox-miss'],
-    ['Fox\'s ball misses the bucket, and Cat\'s lid will not come off.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
+    ['Cat\'s lid will not come off, and Fox\'s ball misses the bucket.', 'Whose jar will not open?', 'cat', 'Cat. Her lid will not come off.', 'has a ball, and it misses the bucket.', 'k:cat-jar'],
     ['Cat says, can you help me, please? Fox counts to five, slowly.', 'Who asks for help?', 'cat', 'Cat. She asks, can you help me, please?', 'counts to five, slowly.', 'k:cat-help'],
     ['Fox throws the ball, and it misses. Cat turns the lid, and it gets tighter.', 'Whose lid gets tighter?', 'cat', 'Cat. She turns the lid the same way, and it gets tighter.', 'throws a ball, and it misses.', 'k:cat-tighter'],
     ['Cat turns the lid the other way, and Fox throws the ball just like before.', 'Who tries another way?', 'cat', 'Cat. She turns the lid the other way.', 'throws the ball just like before.', 'k:cat-other'],
-    ['Fox\'s ball goes in the bucket, and Cat\'s jar opens.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
+    ['Cat\'s jar opens, and Fox\'s ball goes in the bucket.', 'Who opens a jar?', 'cat', 'Cat. Pop, her jar opens!', 'throws a ball, and it goes in the bucket.', 'k:cat-opens']
 ];
 const WH4_YESNO = [
     ['Fox felt worried to try something new. Is that okay?', 'Yes', 'Yes. Trying something new can feel that way, and that is okay.', 'would mean feeling worried is not okay, but it is okay.', 'k:fox-worried'],
@@ -98203,7 +98207,7 @@ const CYN4 = [
     ['Does the picture on a bin show what goes in it?', 'Yes', 'Yes. The picture on a bin shows what goes in it.', 'would mean the picture on a bin does not show what goes in it, but it does.', ['care bin']],
     ['Do the crayons go in the bin with a block on it?', 'No', 'No. The crayons go in the bin with a crayon on it.', 'would mean the crayons go in the bin with a block on it, but they do not.', ['care bin']],
     ['Do you wait for someone to ask you to clean up?', 'No', 'No. You put things back all by yourself, without being asked.', 'would mean you wait for someone to ask you, but you do it all by yourself.', ['care home']],
-    ['When you are done, do you put things back all by yourself?', 'Yes', 'Yes. You put things back all by yourself, without being asked.', 'would mean you wait to be asked, but you put things back all by yourself.', ['care home']]
+    ['When you are done, do you put things back without being asked?', 'Yes', 'Yes. You put things back all by yourself, without being asked.', 'would mean you wait to be asked, but you put things back all by yourself.', ['care home']]
 ];
 const obYesNo = (rng, [ask, answer, explain, why, about, story = null]) => {
     const wrong = answer === 'Yes' ? 'No' : 'Yes';
@@ -98340,12 +98344,12 @@ const OBB_BESIDE_YESNO = [
     ['When you play beside a friend, do you each play on your own?', 'Yes', 'Yes. When you play beside a friend, you each play on your own, with your own things.', 'would mean you do not each play on your own, but you do.', OBB_RULE.beside],
     ['When friends play with each other, do they talk about what they make?', 'Yes', 'Yes. When friends play with each other, they share the same things, and talk about what they make.', 'would mean they do not talk about what they make, but they do.', OBB_RULE.with],
     ['Is it kind to ask a friend for a turn?', 'Yes', 'Yes. You can ask, can I have a turn, please? Grabbing is not kind.', 'would mean it is not kind to ask, but it is kind to ask for a turn.', OBB_TURN_ASK],
-    ['When two friends trade, does each one get a new toy?', 'Yes', 'Yes. In a trade, each friend gives a toy, and gets a new toy.', 'would mean one friend gets no new toy, but each one gets a new toy.', ['trade rule']],
+    ['When two friends trade, does each one get a different toy?', 'Yes', 'Yes. In a trade, each friend gives a toy, and gets a different toy.', 'would mean one friend gets no toy, but each one gets a different toy.', ['trade rule']],
     ['Do you have to play with a friend all the time?', 'No', 'No. You can play beside a friend, or play with a friend. You can choose.', 'would mean you play with a friend all the time, but you can choose.', ['both good']],
     ['When you play beside a friend, do you play with each other?', 'No', 'No. When you play beside a friend, you each play on your own, with your own things.', 'would mean you play with each other, but each one plays on their own.', OBB_RULE.beside],
     ['When friends play with each other, does each one play on their own?', 'No', 'No. When friends play with each other, they share the same things, and talk about what they make.', 'would mean each one plays on their own, but they talk about what they make.', OBB_RULE.with],
     ['Is grabbing the red crayon kind?', 'No', 'No. Grabbing is not kind. You can ask, can I have a turn, please?', 'would mean grabbing is kind, but grabbing is not kind.', OBB_TURN_ASK],
-    ['When two friends trade, does one friend get both toys?', 'No', 'No. In a trade, each friend gives a toy, and gets a new toy.', 'would mean one friend gets both toys, but each one gets a new toy.', ['trade rule']],
+    ['When two friends trade, does one friend get both toys?', 'No', 'No. In a trade, each friend gives a toy, and gets a different toy.', 'would mean one friend gets both toys, but each one gets just one.', ['trade rule']],
     ['When you are done with the red crayon, do you keep it?', 'No', 'No. When you are done, you can give your friend a turn. Here you go!', 'would mean you keep it, but you give your friend a turn.', OBB_TURN_GIVE]
 ];
 const OBB_FRIENDS = ['Basil', 'Indira', 'Celeste'];
@@ -98639,7 +98643,7 @@ const RULES4_YESNO = [
     ['With practice, do you need fewer reminders?', 'Yes', 'Yes. The more you practice the rules, the more you remember them by yourself.', 'would mean practice does not help, but you need fewer reminders.', ['rules practice']],
     ['With practice, do you need more reminders?', 'No', 'No. With practice, you remember the rules by yourself, so you need fewer reminders.', 'would mean you need more reminders with practice, but you need fewer.', ['rules practice']],
     ['Before we do something, do we stop and think?', 'Yes', 'Yes. Stop and think, what is the rule here? Then do it the rule\'s way.', 'would mean we do not stop and think, but we do.', ['rules think', 'rules walk']],
-    ['Did Bertie run to the books?', 'No', 'No. Bertie stopped and thought, and he walked to the books.', 'would mean Bertie did run, but he stopped and walked to the books.', ['rules think', 'rules walk'], 'Bertie wanted to run to the books.']
+    ['Did Bertie run to the books?', 'No', 'No. Bertie stopped and thought, and he walked to the books.', 'would mean Bertie did run, but he stopped and walked to the books.', ['rules think', 'rules walk'], 'Bertie wanted to run to the books. He stopped, he thought, and then he walked.']
 ];
 const rulesWhichQuestion = (rng, story, prompt, answer, explain, ruleFor, about, rest) => {
     const rules = Object.keys(ruleFor);
@@ -98679,8 +98683,8 @@ const BOOKS3_ASK = [
 const BOOKS3_LOOK = 'Look closely';
 const BOOKS3_POINT = 'Point to it';
 const BOOKS3_DO = [
-    ['Cosmo wants to find the fish in a picture.', 'Cosmo', BOOKS3_LOOK, 'fish'], ['Cosmo wants to find the starfish in a picture.', 'Cosmo', BOOKS3_LOOK, 'starfish'],
-    ['Haruka wants to find the kite in a picture.', 'Haruka', BOOKS3_LOOK, 'kite'], ['Haruka wants to find the bird in a picture.', 'Haruka', BOOKS3_LOOK, 'bird'], ['You want to find the sun in a picture.', 'you', BOOKS3_LOOK, 'sun'],
+    ['Cosmo cannot find the fish in a picture.', 'Cosmo', BOOKS3_LOOK, 'fish'], ['Cosmo cannot find the starfish in a picture.', 'Cosmo', BOOKS3_LOOK, 'starfish'],
+    ['Haruka cannot find the kite in a picture.', 'Haruka', BOOKS3_LOOK, 'kite'], ['Haruka cannot find the bird in a picture.', 'Haruka', BOOKS3_LOOK, 'bird'], ['You cannot find the sun in a picture.', 'you', BOOKS3_LOOK, 'sun'],
     ['Cosmo likes the tree in a picture, and he wants his grown-up to see it.', 'Cosmo', BOOKS3_POINT, 'tree'], ['Cosmo likes the cloud in a picture, and he wants his grown-up to see it.', 'Cosmo', BOOKS3_POINT, 'cloud'],
     ['Haruka likes the boat in a picture, and she wants her grown-up to see it.', 'Haruka', BOOKS3_POINT, 'boat'], ['Haruka likes the ball in a picture, and she wants her grown-up to see it.', 'Haruka', BOOKS3_POINT, 'ball'],
     ['You like the kite in a picture, and you want your grown-up to see it.', 'you', BOOKS3_POINT, 'kite']
@@ -102795,7 +102799,7 @@ const QTPS_WAIT = [
 ];
 function qtpsFriendWait(rng) { const i = randInt(rng, 0, QTPS_WAIT.length - 1); const [what, a, wrong] = QTPS_WAIT[i]; return qtpsAsk(rng, { story: what, prompt: 'What can you do?', answer: a, key: `wait ${i}`, explain: 'Everyone is different, and every friend is treated with kindness and respect.', wrong }); }
 const QTPS_FIND = ['How many legs does a spider have?', 'What do cows eat?', 'How tall is that tree?', 'What time does the library open?', 'How many steps go up to our door?', 'Which weighs more, a cat or a shoe?', 'What is inside a walnut?', 'Where do ducks sleep?'];
-const QTPS_WONDER = ['What makes something fair?', 'Is it better to be brave or to be kind?', 'What makes a toy a toy?', 'What makes something beautiful?', 'Is it ever right to break a promise?', 'What makes a day a good day?', 'Can a robot be your friend?', 'When are you all grown up?'];
+const QTPS_WONDER = ['What makes something fair?', 'Is it better to be brave or to be kind?', 'What makes a toy a toy?', 'What makes something beautiful?', 'Is it ever right to break a promise?', 'What makes a day a good day?', 'Can a robot be your friend?', 'What makes a joke funny?'];
 function qtpsWonderKind(rng) {
     const find = rng() < 0.5;
     const s = pick(rng, find ? QTPS_FIND : QTPS_WONDER);
@@ -103386,7 +103390,7 @@ function qua2Magic(rng) {
     return quaAsk(rng, { k: `magic.${QUA2_MAGIC.indexOf(m)}`, story: `This is a fairy tale about a ${w}.`, prompt: 'Which part is the magic?', answer: qua2Who(m, w), explain: 'That cannot really happen, so it is the magic.', wrong: [a, b].map((s) => [qua2Who(s, w), 'That part', `can really happen. Any ${w} can do that.`]) });
 }
 const QUA2_REAL = [['took a nap', 'Taking a nap'], ['drank some water', 'Drinking water'], ['ate some lunch', 'Eating'], ['sat in the sun', 'Sitting in the sun'], ['got wet in the rain', 'Getting wet'], ['heard a noise', 'Hearing a noise'], ['went to the pond', 'Going to the pond']];
-const QUA2_PRETEND = [['read a book', 'read a book'], ['baked a pie', 'bake a pie'], ['wrote a letter', 'write a letter'], ['drove a truck', 'drive a truck'], ['said good morning', 'say good morning'], ['sewed a quilt', 'sew a quilt'], ['built a house of bricks', 'build a house of bricks'], ['told a joke', 'tell a joke'], ['swept the floor', 'sweep the floor']];
+const QUA2_PRETEND = [['read a book', 'read a book'], ['baked a pie', 'bake a pie'], ['wrote a letter', 'write a letter'], ['drove a truck', 'drive a truck'], ['said good morning', 'say good morning'], ['sewed a quilt', 'sew a quilt'], ['built a house of bricks', 'build a house of bricks'], ['told a joke', 'tell a joke'], ['bought a hat', 'buy a hat']];
 const QUA2_BEASTS = ['pig', 'hen', 'cow', 'duck', 'goat', 'cat', 'bear', 'zebra', 'puppy', 'turtle', 'elephant', 'frog'];
 function qua2Pretend(rng) {
     const h = pick(rng, QUA2_BEASTS);
@@ -104251,7 +104255,7 @@ const QVS3_MOOD = {
     Spooky: ['a little scared', ['The stairs creaked, the hall was dark, and nobody was there', 'A long shadow slid across the wall', 'Fog hid the path, and something went tap, tap, tap', 'The old door opened all by itself']],
     Silly: ['like you want to laugh', ['The cow put on a tie and danced with the broom', 'Dad wore a pancake for a hat', 'The goat burped so loud that its hat fell off', 'Seven ducks tried to fit in one tiny car']],
     Sad: ['like you want to cry', ['The swing hung still, because her best friend had moved away', 'His balloon floated up and up, and he could not get it back', 'The rain washed her picture away, and she wiped her eyes', 'He set out two cups, and his friend could not come']],
-    Exciting: ['like something big is about to happen', ['The drums got faster and faster, and the race was about to start', 'The rocket shook, and we counted three, two, one', 'The whole crowd jumped up, and she ran for the line', 'The gift box wiggled, and something inside said woof']],
+    Exciting: ['like something big is about to happen', ['The drums got faster and faster, and the race was about to start', 'The rocket shook, and we counted three, two, one', 'The whole crowd jumped up, and she ran for the line', 'The box was as tall as Dad, and at last it was time to open it']],
 };
 function qvs3Mood(rng) {
     const m = pick(rng, Object.keys(QVS3_MOOD));
@@ -104985,10 +104989,10 @@ function qvs2Script(rng) {
 const QVS2_WAYS = { whisper: ['In a whisper', 'A whisper', 'is for a secret, or when somebody is asleep.'], loud: ['In a big, loud voice', 'A loud voice', 'is for somebody far away.'], sad: ['In a slow, sad voice', 'A sad voice', 'is for when something sad happens.'], sleepy: ['In a sleepy voice', 'A sleepy voice', 'is for the end of a long day.'], laugh: ['With a laugh', 'A laugh', 'is for something funny.'], scared: ['In a shaky, scared voice', 'A scared voice', 'is for something scary.'] };
 const QVS2_VOICE = [
     ['whisper', 'The baby is asleep', 'Come here', ['loud', 'laugh']], ['whisper', 'It is a secret, and people are close by', 'I know what is in the box', ['loud', 'sad']], ['whisper', 'A deer is near, and {h} does not want it to run', 'Look at that', ['loud', 'sad']], ['whisper', 'Everybody is asleep, and {h} wants some water', 'Where is my cup', ['loud', 'laugh']],
-    ['loud', 'The puppy is far across the field', 'Come here', ['whisper', 'sleepy']], ['loud', 'A friend is way up on top of the hill', 'Look at me', ['whisper', 'sad']], ['loud', 'The bus is about to leave without {o}', 'Wait for me', ['whisper', 'sleepy']], ['loud', 'It is windy, and Dad is far down the beach', 'I am over here', ['whisper', 'sleepy']],
-    ['sad', 'All of {p} ice cream fell on the ground', 'Oh, no', ['laugh', 'sleepy']], ['sad', '{p} best friend is moving away', 'I will miss you', ['laugh', 'scared']], ['sad', 'The rain washed {p} sand castle away', 'It is gone', ['laugh', 'sleepy']], ['sad', 'The party is over, and {s} missed it', 'I am too late', ['laugh', 'scared']],
-    ['sleepy', '{s} played hard all day, and now it is bedtime', 'I am not tired', ['loud', 'scared']], ['sleepy', '{s} can hardly keep {p} eyes open', 'Good night', ['loud', 'scared']], ['sleepy', 'The alarm rings, and it is still dark out', 'Is it time to get up', ['laugh', 'loud']],
-    ['laugh', 'The dog has {p} hat on', 'Look at that', ['sad', 'scared']], ['laugh', 'Grandpa told a very silly joke', 'Tell it again', ['sad', 'sleepy']], ['laugh', '{s} put both boots on the wrong feet', 'Look at me', ['sad', 'sleepy']],
+    ['loud', 'The puppy is far across the field', 'Come here', ['whisper', 'sleepy']], ['loud', 'A friend is way up on top of the hill', 'Look at me', ['whisper', 'sad']], ['loud', 'The bus is about to leave without {h}', 'Wait for me', ['whisper', 'sleepy']], ['loud', 'It is windy, and Dad is far down the beach', 'I am over here', ['whisper', 'sleepy']],
+    ['sad', 'All of {h}\'s ice cream fell on the ground', 'Oh, no', ['laugh', 'sleepy']], ['sad', '{h}\'s best friend is moving away', 'I will miss you', ['laugh', 'scared']], ['sad', 'The rain washed {h}\'s sand castle away', 'It is gone', ['laugh', 'sleepy']], ['sad', 'The party is over, and {h} missed it', 'I am too late', ['laugh', 'scared']],
+    ['sleepy', '{h} played hard all day, and now it is bedtime', 'I am not tired', ['loud', 'scared']], ['sleepy', '{h} can hardly keep {p} eyes open', 'Good night', ['loud', 'scared']], ['sleepy', 'The alarm rings, and it is still dark out', 'Is it time to get up', ['laugh', 'loud']],
+    ['laugh', 'The dog has {h}\'s hat on', 'Look at that', ['sad', 'scared']], ['laugh', 'Grandpa told a very silly joke', 'Tell it again', ['sad', 'sleepy']], ['laugh', '{h} put both boots on the wrong feet', 'Look at me', ['sad', 'sleepy']],
     ['scared', 'It is dark, and something big goes thump', 'Who is there', ['laugh', 'sleepy']], ['scared', 'A giant is coming up the stairs', 'Oh, no', ['laugh', 'sleepy']], ['scared', 'The old bridge is starting to break', 'I want to go back', ['laugh', 'sleepy']],
 ];
 function qvs2Voice(rng) {
@@ -105450,7 +105454,7 @@ function qvs4Riddle(rng) {
     const me = [k, capFirst(R.is), `is ${qvs4Tell(k)}.`];
     const three = [me, near, far];
     const [c, n, w] = three[way];
-    const story = [`It is ${qvs4Tell(k)}.`, `It is ${R.kind}, but it is not one that ${R.mark}.`, `It is one that ${R.mark}, but it is not ${R.kind}.`][way];
+    const story = [`It is ${qvs4Tell(k)}.`, `It is ${R.kind}, but it is not one that ${R.mark}.`, `It is something that ${R.mark}, but it is not ${R.kind}.`][way];
     return qvs4Ask(rng, { k, story, prompt: 'What is it?', answer: `icon:${c}`, explain: way ? `Both parts fit. ${n} ${w}` : `It is ${R.is}. It fits both parts, ${R.kind}, and one that ${R.mark}.`, wrong: three.filter((x) => x[0] !== c).map(([c2, n2, w2]) => [`icon:${c2}`, n2, w2]) });
 }
 function qvs4WhatIs(rng) {
@@ -105885,7 +105889,7 @@ Object.assign(GENERATORS, {
         const [x] = queOther(rng, QUE_WHICH, [k]);
         const t = `${x}.${randInt(rng, 1, 3)}`;
         const own = shuffle(rng, [1, 2, 3]).slice(0, 2);
-        return queAsk(rng, { key: `plan ${k}`, story: `Listen to my story. ${QUE_PLANS[k].say.join(' ')}`, prompt: 'Which drawing does not belong?', answer: queT(t), explain: `${queCap(queName(t))} is not in this story.`, wrong: own.map((n) => [queT(`${k}.${n}`), 'That drawing', `belongs. It goes with these words. ${QUE_PLANS[k].say[n - 1]}`]) });
+        return queAsk(rng, { key: `plan ${k}`, story: `Listen to my story. ${QUE_PLANS[k].say.join(' ')}`, prompt: 'Which drawing does not belong?', answer: queT(t), explain: `That drawing is not from this story. It shows ${queName(t)}.`, wrong: own.map((n) => [queT(`${k}.${n}`), 'That drawing', `belongs. It goes with these words. ${QUE_PLANS[k].say[n - 1]}`]) });
     },
     'que-plan-tell': (rng) => {
         const k = pick(rng, QUE_WHICH);
@@ -106796,7 +106800,7 @@ function qxgAgree(rng) {
     const r = pick(rng, at);
     const said = yes ? r : pick(rng, at.filter((x) => x.kind === r.kind && x !== r));
     const why = `The words say ${said.saw.replace(/^The/, 'the')}, and the picture ${yes ? 'shows that too' : `shows it ${r.saw.split(' is ')[1]}`}.`;
-    return qxgAsk(rng, { story: `${said.saw}. It wants to play.`, prompt: 'Do the words and the picture tell the same thing?', show: { ...r.show, size: 160 }, fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `agree ${r.saw}`, explain: `${yes ? 'Yes' : 'No'}. ${why}`, wrong: [[yes ? 'No' : 'Yes', 'That', `does not fit. Look at where the ${r.who} is, and listen to the first sentence again.`]] });
+    return qxgAsk(rng, { story: `${said.saw}.`, prompt: 'Do the words and the picture tell the same thing?', show: { ...r.show, size: 160 }, fixed: yesNo(rng), answer: yes ? 'Yes' : 'No', k: `agree ${r.saw}`, explain: `${yes ? 'Yes' : 'No'}. ${why}`, wrong: [[yes ? 'No' : 'Yes', 'That', `does not fit. Look at where the ${r.who} is, and listen to the words again.`]] });
 }
 const QXG_MOVED = { place: 'Only the place changed', time: 'Only the time of day changed', both: 'The place and the time both changed' };
 const QXG_AT = ['barn', 'pond', 'beach', 'garden', 'woods', 'snow'];
@@ -107979,7 +107983,7 @@ const QVW4_WONDER = {
 };
 const QVW4_NOSRC = { eyes: { ask: 'is over now. Your eyes cannot see back to then.', book: 'is too far away, or too long ago, to see for yourself.' }, ask: { eyes: 'is right here today, so nobody has to remember it.', book: 'is something nobody you know was there to see.' }, book: { eyes: 'is about this very place, and no book tells about today.', ask: 'is about one person you know, and no book tells it.' } };
 const QVW4_HAVE = [['a long ruler and a bean plant', 'How tall is our plant today?'], ['a cup of water and a crayon', 'Does a crayon float?'], ['a big box of blocks', 'How high can we build before it falls?'], ['a window and a notebook', 'How many birds come by this morning?'], ['a clock with a second hand', 'How long can I stand on one foot?'], ['a warm, sunny spot and an ice cube', 'How fast does ice melt?'],
-    ['your grandpa on the phone', 'What was school like when you were a boy?'], ['the baker next door', 'What time do you get up to bake?'], ['your big cousin beside you', 'What is your teacher like this year?'], ['the bus driver at the stop', 'Which street do you drive down first?'],
+    ['your grandpa on the phone', 'What was school like when you were a boy?'], ['the baker next door', 'What time do you get up to bake?'], ['your big cousin on the phone', 'What is your teacher like this year?'], ['the bus driver at the stop', 'Which street do you drive down first?'],
     ['a true book about the moon', 'How far away is the moon?'], ['a true book about whales', 'How long is a blue whale?'], ['a true book about trains', 'How did a steam train work?'], ['a true book about dinosaurs', 'Did any dinosaurs have feathers?'], ['a true book about bees', 'How do bees make honey?'], ['a true book about volcanoes', 'What is inside a volcano?'], ['a flashlight and a dark closet', 'Is my lost mitten in there?']];
 const QVW4_WHOM = /on the phone|next door|beside you|at the stop/;
 const QVW4_SHELF = { eat: (A) => `What ${A} Eat`, grow: (A) => `How ${A} Grow`, live: (A) => `Where ${A} Live` };
@@ -107991,7 +107995,7 @@ const QVW4_PAGES = [['duck', 'how does a duck swim', 'Its wide, flat feet push o
     ['bear', 'where does a bear sleep', 'All curled up, it naps in its den', 'It needs a lot of space', 'how much room it needs'], ['hen', 'where does a hen lay her eggs', 'She sits down in her soft nest, and soon there are three', 'The farmer brings her food every day', 'her food'], ['sheep', 'where does wool come from', 'Once a year the farmer gives the sheep a haircut', 'The farm dog brings the sheep home', 'a farm dog'],
     ['flower', 'why do bees go to flowers', 'There is food for them inside', 'A flower can be red, yellow or blue', 'its color'], ['root', 'how does a plant get a drink', 'Its roots soak up water from the soil', 'Its leaves catch the light', 'light'], ['elephant', 'how does an elephant lift a branch', 'Its trunk curls around and pulls up', 'It has a big, flat ear on each side', 'its ears']];
 const QVW4_PEOPLE = { 'A baker': ['How do you make bread puff up?', 'How do you get a cake out of the pan?'], 'A vet': ['Why does my puppy limp?', 'How do you give a cat its medicine?'], 'A dentist': ['Why is my tooth wiggly?', 'What makes a hole in a tooth?'], 'A firefighter': ['What is it like to slide down the pole?', 'How far can the hose spray?'], 'A librarian': ['Where are the books about space?', 'How many books can I take home?'], 'A gardener': ['When should we plant the seeds?', 'What makes the roses droop?'], 'A pilot': ['How do you land a plane?', 'What do clouds look like from above?'], 'A builder': ['How do you keep a wall from falling down?', 'What holds up a roof?'] };
-const QVW4_KNOWS = { 'A baker': 'bread and cake', 'A vet': 'sick animals', 'A dentist': 'teeth', 'A firefighter': 'fires', 'A librarian': 'books', 'A gardener': 'plants', 'A pilot': 'flying', 'A builder': 'houses' };
+const QVW4_KNOWS = { 'A baker': 'bread and cake', 'A vet': 'sick animals', 'A dentist': 'teeth', 'A firefighter': 'fires, hoses and poles', 'A librarian': 'books', 'A gardener': 'plants', 'A pilot': 'flying', 'A builder': 'houses' };
 const QVW4_NOW = { ask: ['Pick one question', 'You want to learn about owls, and that is all you know so far.', 'Your class says, let\'s find out about rain. Nobody has asked anything yet.', 'You open a big book about bears, and you do not know what you are looking for.', 'You like trains, and there are a hundred things you could learn.'],
     look: ['Choose a place to look', 'You wrote, what do bees eat? You have not started yet.', 'Your question is, how tall is our tree? Now you are ready to go.', 'You want to know how Grandma learned to sew, and your question is all ready.', 'You have one good question about the moon, and you have not looked yet.'],
     more: ['Try one more place', 'You read the whole page about ducks, and it did not tell you.', 'One book says a crab has ten legs, and your friend says it has six.', 'You asked your uncle, and he said, I do not know.', 'You looked out the window for a nest, and there was no nest there.'],
@@ -108478,7 +108482,7 @@ function qsh1Dab(rng) {
     return qsh1Ask(rng, { story, prompt, answer: qsh1T(`dab.${d}`), key: `qsh1 dab ${d}`, explain: D.say, wrong: Object.keys(D.not).map((k) => [qsh1T(`dab.${k}`), 'This brush', D.not[k]]) });
 }
 const QSH1_DECAY = [
-    ['sugar', ['Manolo eats a cookie, and nobody brushes the sugar away.', 'Manolo drinks juice at bedtime, and he does not brush.', 'Manolo sips lemonade all day long, and he does not brush.'], 'What comes next?', 'germs', 'Germs come to eat the sugar.', { clean: 'needs a brush, and nobody brushed this one.', hole: 'comes much later, after a long time.' }],
+    ['sugar', ['Manolo eats a cookie, and nobody brushes the sugar away.', 'Manolo drinks juice at bedtime, and he does not brush.', 'Manolo sips a cup of lemonade, and he does not brush.'], 'What comes next?', 'germs', 'Germs come to eat the sugar.', { clean: 'needs a brush, and nobody brushed this one.', hole: 'comes much later, after a long time.' }],
     ['sugar', ['Manolo eats a cookie, and then he brushes every side.', 'Manolo drinks juice, and then he brushes every side.', 'Manolo eats jam on toast, and then he brushes every side.'], 'What comes next?', 'clean', 'The brush takes the sugar away.', { germs: 'comes when the sugar stays, and he brushed it away.', hole: 'comes after a long time with no brushing.' }],
     ['germs', ['The germs keep making acid, and nobody brushes for a long, long time.', 'Night after night, nobody brushes the germs away.', 'The acid wears the tooth away, a little at a time.'], 'What can come next?', 'hole', 'Acid wears the tooth away until there is a hole.', { clean: 'needs a brush, and nobody brushed this one.', sugar: 'came first, before the germs made acid.' }],
     ['germs', ['Now Manolo brushes every side for two minutes.', 'It is night, and Manolo brushes with his mom.'], 'What comes next?', 'clean', 'Brushing sweeps the germs and the sugar away.', { hole: 'comes after a long time with no brushing.', sugar: 'was there before the germs, and he brushed it away.' }],
@@ -109061,7 +109065,7 @@ function qxnMake(rng) {
 const QXN_TOWNS = {
     farm: { old: 'farmold', now: 'farmnew', before: ['Which picture shows the farm before the wires came?', 'Which picture shows how the farm got light at first?'], after: ['Which picture shows the farm after the wires came?', 'Which picture shows how the farm gets light now?'], oldWhy: 'has lanterns, so the wires are not there yet.', nowWhy: 'has electric lights, so the wires are there.', changed: ['They turn on lights', 'A radio plays'], same: ['They take care of cows', 'A family eats supper'], came: 'Electric wires came to the farm.' },
     shop: { old: 'shopold', now: 'shopnew', before: ['Which picture shows the store before the scanner came?', 'Which picture shows how a worker did prices at first?'], after: ['Which picture shows the store after the scanner came?', 'Which picture shows how a worker does prices now?'], oldWhy: 'shows a price typed by hand, so no scanner is there yet.', nowWhy: 'shows a scanner reading a price.', changed: ['A machine reads prices', 'The worker types less'], same: ['People buy food', 'Bags get carried home'], came: 'A scanner came to the store.' },
-    deaf: { old: 'deafold', now: 'deafnew', before: ['Which picture shows the deaf friends before the typing phone?', 'Which picture shows how the deaf friends met at first?'], after: ['Which picture shows the deaf friends after the typing phone?', 'Which picture shows a deaf girl calling a friend?'], oldWhy: 'shows a long trip to a friend\'s door, with no call.', nowWhy: 'shows words typed over a phone line.', changed: ['She types to friends far away', 'A light flashes for a call'], same: ['They like being together', 'A friend has news to share'], came: 'Phones that type came to two deaf friends.' },
+    deaf: { old: 'deafold', now: 'deafnew', before: ['Which picture shows the deaf friends before the typing phone?', 'Which picture shows how two deaf friends met at first, before phones that type?'], after: ['Which picture shows the deaf friends after the typing phone?', 'Which picture shows a deaf girl calling a friend?'], oldWhy: 'shows a long trip to a friend\'s door, with no call.', nowWhy: 'shows words typed over a phone line.', changed: ['She types to friends far away', 'A light flashes for a call'], same: ['They like being together', 'A friend has news to share'], came: 'Phones that type came to two deaf friends.' },
 };
 function qxnBefore(rng) {
     const k = pick(rng, Object.keys(QXN_TOWNS));
@@ -109137,7 +109141,7 @@ function qxnWords(rng) {
         const n2 = pick(rng, QXN_ANIMALS.filter((x) => x !== n));
         return qst2Ask(rng, { story, prompt: 'Which words should he type?', answer: `${n} ${v}`, about: `qxn words ${n}`, explain: 'One word names the animal, and one names what he wants to know.', wrong: [[`${n} ${v2}`, 'Those words', 'have the right animal, but they ask for a different thing.'], [`${n2} ${v}`, 'Those words', 'would bring back a different animal.']] });
     }
-    const P = { animal: ['Which word tells the search the animal?', n], want: ['Which word tells what he wants to know?', v], drop: ['Which part can he leave out?', QXN_ACTS[v]] };
+    const P = { animal: ['Which word tells the search the animal?', n], want: [`Which word tells what he wants to know about ${n}?`, v], drop: ['Which part can he leave out?', QXN_ACTS[v]] };
     const why = { [n]: { want: 'names the animal, and he wants to know something about it.', drop: 'names the animal, and the search needs that.' }, [v]: { animal: 'is a thing animals do, and it names no animal.', drop: 'tells what he wants to know, and the search needs that.' }, [QXN_ACTS[v]]: { animal: 'starts the question, and it names no animal.', want: 'is in lots of questions, so it does not help a search much.' } };
     return qst2Ask(rng, { story, prompt: P[form][0], answer: P[form][1], about: `qxn words ${n}`, explain: { animal: 'That word names the animal, so it goes in the search.', want: 'That word tells what he wants to find out.', drop: 'Those words are in lots of questions, so a search does not need them.' }[form], wrong: Object.keys(why).filter((x) => x !== P[form][1]).map((x) => [x, 'That', why[x][form]]) });
 }
@@ -109234,7 +109238,7 @@ function qxnKey(rng) {
     const { k, want, got } = qxnTyped(rng);
     const foils = qst2Some(rng, Object.keys(QXN_KEY_GOOD).filter((x) => x !== k), 2);
     const T = (x) => qst2T(`key.${x}`);
-    return qst2Ask(rng, { story: `She wants it to say, ${want.charAt(0).toLowerCase()}${want.slice(1).replace('5', 'five')}. Look at what she typed.`, prompt: 'Which key will fix it?', visual: { kind: 'print', text: got }, answer: T(k), about: `qxn key ${k} ${want}`, explain: QXN_KEY_GOOD[k], wrong: foils.map((x) => [T(x), qst2The(`key.${x}`), QXN_KEY_BAD[x]]) });
+    return qst2Ask(rng, { story: `She wants it to say, ${/^I /.test(want) ? 'I' : want.charAt(0).toLowerCase()}${want.slice(1).replace('5', 'five')}. Look at what she typed.`, prompt: 'Which key will fix it?', visual: { kind: 'print', text: got }, answer: T(k), about: `qxn key ${k} ${want}`, explain: QXN_KEY_GOOD[k], wrong: foils.map((x) => [T(x), qst2The(`key.${x}`), QXN_KEY_BAD[x]]) });
 }
 const QXN_BETTER = { 'Make the words bigger': ['helps when words are too small, and these are not.', 'Big words are easy to read from far away.', ['A friend stands at the door and says, I cannot read it from here.', 'Grandpa holds the page close and says, the words are tiny.', 'The class on the rug says, we see dots, not words.']], 'Move the picture': ['helps when a picture is in the way, and nobody said that.', 'Now nothing covers the words.', ['A friend says, the fish is on top of your title.', 'A friend says, the picture hides half of the days.', 'Her teacher says, I see a photo, but where did the list go?']], 'Add the missing day': ['helps when a day is left out, and all of them are there.', 'Now the list has every day.', ['A friend says, I see Monday and Wednesday. Who feeds him Tuesday?', 'A friend counts the school days and finds only four.', 'Her teacher asks, what happens on Friday?']], 'Fix the spelling': ['helps when a word is spelled wrong, and nobody found one.', 'Now the word is right, and nobody gets mixed up.', ['A friend reads, feed the fesh. What is a fesh?', 'The title says, Fsh Food.', 'A friend says, this word has a letter missing.']] };
 function qxnBetter(rng) {
@@ -110049,7 +110053,7 @@ const QTCE_FITS = { sea: { home: 'stilts', good: 'The tall legs hold the house u
     hills: { home: 'stone', good: 'These hills are full of limestone, so people build with it.', no: { steep: 'has a steep roof for lots of snow, and these hills are warm.' } } };
 const qtceHome = (h) => qtceT(`home.${h}`);
 const qtcePlace = (p) => qtceT(`land.${p}`);
-const QTCE_LINES = { sea: ['In big storms, the water here gets very high.', 'Big waves come close to the houses here.', 'People here go out in boats to catch fish.'], snow: ['Heavy snow falls here.', 'Children ride sleds here.', 'It is cold here, and people wear thick coats.'], desert: ['The sun is very hot here.', 'Hardly any rain falls here.', 'There is sand all around here.'], hills: ['There is limestone all through the ground here.', 'The rock in these hills is pale.', 'People here cut limestone out of the hills.'] };
+const QTCE_LINES = { sea: ['In big storms, the water here gets very high.', 'Big waves come close to the houses here.', 'People here go out in boats to catch fish.'], snow: ['Heavy snow falls here.', 'Children ride sleds here.', 'Snow piles up here, and people wear thick coats.'], desert: ['The sun is very hot here.', 'Hardly any rain falls here.', 'There is sand all around here.'], hills: ['There is limestone all through the ground here.', 'The rock in these hills is pale.', 'People here cut limestone out of the hills.'] };
 function qtceFit(rng) { const p = pick(rng, ['sea', 'sea', 'snow', 'snow', 'desert', 'desert', 'hills']); const F = QTCE_FITS[p]; const wrong = qtceSome(rng, Object.keys(F.no), 2); return qtceAsk(rng, { story: pick(rng, QTCE_LINES[p]), prompt: 'Which house fits this place?', show: `land.${p}`, answer: qtceHome(F.home), key: `qtce fit ${p}`, explain: F.good, wrong: wrong.map((h) => [qtceHome(h), 'This house', F.no[h]]) }); }
 function qtceFitYes(rng) {
     const fits = rng() < 0.5;
@@ -112298,7 +112302,7 @@ const RP2_PLEASE_YES = [
     ['Do we say thank you when someone helps us?', true, 'Thank you shows we are glad.', 'we do not say thank you for help, but it shows that we are glad.'],
     ['Do we say please when someone gives us a snack?', false, 'We say thank you then. Please is for asking.', 'please is for when we get something, but it is for asking.'],
     ['Do we say thank you to ask for a turn?', false, 'We say please to ask for a turn.', 'thank you is for asking, but please is.'],
-].map(([prompt, yes, explain, why]) => ({ prompt, yes, explain, why }));
+].map(([prompt, yes, explain, why]) => ({ prompt, yes, explain, why, about: aboutNamed(prompt) }));
 const RP2_PAIRS = [['Omar', 'Rosa', 'a kite'], ['Mei', 'Kofi', 'a puppy'], ['Theo', 'Nia', 'the park'], ['Lily', 'Amir', 'a snowman'], ['Diego', 'Priya', 'a big truck'], ['Zoe', 'Ben', 'a birthday cake']];
 const RP2_TALK_WHO = RP2_PAIRS.flatMap(([a, b, x]) => [
     { story: `${a} and ${b} are taking turns talking. ${a} just stopped.`, prompt: 'Whose turn is it to talk now?', about: [a, b].map((n) => n.toLowerCase()), answer: b, explain: `${a} talked and stopped, so now it is ${b}'s turn.`, wrong: [[a, a, `just talked, so now it is ${b}'s turn.`]] },
@@ -112308,7 +112312,7 @@ const RP2_TALK_WHO = RP2_PAIRS.flatMap(([a, b, x]) => [
 const RP2_HI_BYE = [
     ['You come to school and see your friend.', 'Hi!'], ['A friend sits down beside you to talk.', 'Hi!'], ['Grandma just came in the door.', 'Hi!'], ['You see a friend at the park.', 'Hi!'], ['Your teacher meets you in the morning.', 'Hi!'],
     ['You are done talking, and your friend is going home.', 'Bye!'], ['Grandpa puts on his coat to go home.', 'Bye!'], ['School is over, and your friend is leaving.', 'Bye!'], ['You are done at the park, and your friend stays to play.', 'Bye!'], ['You are done talking with your teacher, and it is time to go home.', 'Bye!'],
-].map(([story, a]) => ({ story, prompt: 'What can you say?', answer: a, explain: a === 'Hi!' ? 'Hi! We say hi to start talking.' : 'Bye! We say bye when we are done talking.', wrong: [a === 'Hi!' ? ['Bye!', 'Bye', 'is for when you are done talking.'] : ['Hi!', 'Hi', 'is for when you start talking.']] }));
+].map(([story, a]) => ({ story, prompt: 'What can you say?', about: [a === 'Hi!' ? 'hi' : 'bye'], answer: a, explain: a === 'Hi!' ? 'Hi! We say hi to start talking.' : 'Bye! We say bye when we are done talking.', wrong: [a === 'Hi!' ? ['Bye!', 'Bye', 'is for when you are done talking.'] : ['Hi!', 'Hi', 'is for when you start talking.']] }));
 const RP2_VOICE_IS = { whisper: 'A whisper', inside: 'An inside voice', outside: 'A big outside voice' };
 const RP2_VOICE_SCENE = [
     ['The cat is asleep beside you.', 'whisper', ['outside'], 'A whisper lets the cat keep sleeping.', { kind: 'pic', name: 'cat~asleep' }],
@@ -112368,7 +112372,7 @@ const RP2_AB_SIGN = { A: 'slanted sides that meet at the top', B: 'two round bum
 const RP2_AB_STARTS = ['A', 'B'].flatMap((x) => RP2_AB[x].flatMap((w) => ['A', 'B'].map((ask) => ({ prompt: `Does ${w.toLowerCase()} start with ${ask}?`, about: [w.toLowerCase()], visual: { kind: 'letters', text: w, highlight: 'first' }, yes: ask === x,
     explain: ask === x ? `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.` : `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}, not ${ask}.`,
     why: ask === x ? `the word starts with another letter, but its first letter is ${x}.` : `the word starts with ${ask}, but its first letter is ${x}.` }))));
-const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, answer: `print:${right}`,
+const RP2_AB_WORD = [['Ant', 'Bus'], ['Apple', 'Ball'], ['Arrow', 'Bat'], ['Acorn', 'Book'], ['Arm', 'Bed'], ['Apron', 'Bear']].flatMap(([a, b]) => [['A', a, b], ['B', b, a]].map(([x, right, wrong]) => ({ story: 'Look at these two words.', prompt: `Which word starts with ${x}?`, about: [right, wrong].map((w) => w.toLowerCase()), answer: `print:${right}`,
     explain: `Its first letter has ${RP2_AB_SIGN[x]}, so it is ${x}.`, explainVisual: { kind: 'letters', text: right, highlight: 'first' }, wrong: [[`print:${wrong}`, 'That word', `starts with a letter that has ${RP2_AB_SIGN[x === 'A' ? 'B' : 'A']}.`]] })));
 const RP2_DRAWINGS = { kite: 'I flew my kite!', tower: 'I built a tall tower!', muddy: 'My dog got muddy!' };
 const RP2_DRAWN = { kite: 'a kite in the sky', tower: 'a tall tower', muddy: 'a dog in the mud', outside: 'the sun and a ball', rain: 'a cloud and an umbrella', bedtime: 'the moon and a bed' };
@@ -112397,7 +112401,7 @@ const RP2_BOOK_WHICH = [
 ];
 const RP2_BOOK_WAY = Object.entries(RP2_BOOK_UP).flatMap(([b, [sign, up]]) => ['right side up', 'upside down'].map((ask) => {
     const yes = up === (ask === 'right side up');
-    return { story: 'Look at this book.', prompt: `Is it ${ask}?`, visual: rp2Icon(`book~${b}`), yes, explain: yes ? `${capFirst(sign)}.` : `${capFirst(sign)}, so it is ${up ? 'right side up' : 'upside down'}.`, why: yes ? `it is not ${ask}, but ${sign}.` : `it is ${ask}, but ${sign}.` };
+    return { story: 'Look at this book.', prompt: `Is it ${ask}?`, about: [up ? 'up' : 'down'], visual: rp2Icon(`book~${b}`), yes, explain: yes ? `${capFirst(sign)}.` : `${capFirst(sign)}, so it is ${up ? 'right side up' : 'upside down'}.`, why: yes ? `it is not ${ask}, but ${sign}.` : `it is ${ask}, but ${sign}.` };
 }));
 const RP2_BOOK_DO = [
     ['Where do we open a book to start?', 'front', 'We start a book at the front, where its name is.'], ['Where do you look to find the book\'s name?', 'front', 'The front has the book\'s name and a picture.'],
@@ -125550,6 +125554,7 @@ const WONDER_THEMES = {
 };
 const WONDER_EVERY = 2;
 const WONDER_MAX_REPEATS = 2;
+const WONDER_REST = 100;
 const MISS_STREAK = 3;
 function missStreak(event) { let run = 0, best = 0; for (const r of (event && event.core) || []) {
     if (r && r.correct === false) {
@@ -125612,18 +125617,26 @@ function nextWonder(events, courseId, review, preReader = false) {
     if (fresh.length === 0)
         return null;
     const themeLast = {};
+    const place = {};
+    let met = 0;
     for (const e of active)
         if (e.type === 'wonder_answered') {
+            met += 1;
+            place[e.wonderId] = met;
             const w = WONDER.find((x) => x.id === e.wonderId);
             if (w)
                 themeLast[w.theme || 'world'] = e.at;
         }
+    const turns = stage === 'early';
+    const rest = turns ? WONDER_REST : Infinity;
+    const resting = (w) => (times[w.id] && met - place[w.id] < rest ? 1 : 0);
     const close = new Map(fresh.map((w) => [w, wonderCloseness(w, courseId)]));
     const comfort = (w) => { if (!roughPatch)
-        return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' ? 1 : 2; };
+        return 0; const t = w.theme || 'world'; return t === 'failure' || t === 'feelings' ? 0 : t === 'ups-and-downs' && !(turns && resting(w)) ? 1 : 2; };
     fresh.sort((a, b) => comfort(a) - comfort(b)
-        || (times[a.id] || 0) - (times[b.id] || 0)
+        || resting(a) - resting(b)
         || String(themeLast[a.theme || 'world'] || '').localeCompare(String(themeLast[b.theme || 'world'] || ''))
+        || (times[a.id] || 0) - (times[b.id] || 0)
         || String(lastAt[a.id] || '').localeCompare(String(lastAt[b.id] || ''))
         || close.get(a) - close.get(b));
     return fresh[0];
@@ -127231,7 +127244,7 @@ function quickCheckAllowed(events, moduleId) {
 }
 function quickCheckOutcome(moduleId, results) {
     const right = results.filter((r) => r.correct).length;
-    const rushed = results.filter((r) => typeof r.timeMs === 'number' && r.timeMs < 2000).length;
+    const rushed = results.filter((r) => typeof r.timeMs === 'number' && r.timeMs < RUSHED_ANSWER_MS).length;
     const guessed = rushed >= 3;
     const need = Math.max(1, Math.round(QUICK_CHECK_QUESTIONS * CONFIG.MASTERY_MIN_CORRECT / CONFIG.CORE_QUESTIONS_PER_ATTEMPT));
     return { right, total: results.length, guessed, passed: right >= need && !guessed };
@@ -128094,7 +128107,7 @@ function courseTurnedOff(events, courseId) {
     const held = events.filter((e) => e.type === 'courses_enabled').map((e) => coursesOfSetting(e).includes(courseId));
     return held.includes(true) && !held[held.length - 1];
 }
-function makeColoredEvent(picture, at) { return { type: 'colored', at, picture }; }
+function makeColoredEvent(picture, at, visit = null) { return { type: 'colored', at, picture, ...visitFacts(visit) }; }
 function makeStoryReadEvent(moduleId, at) { return { type: 'story_read', at, moduleId }; }
 function storiesRead(events) {
     const seen = new Map();
@@ -128280,9 +128293,113 @@ function oneBreathOn({ screen, moduleId = null, genId = null } = {}) {
         return !!genId && oneBreathGenerators().includes(genId);
     return (screen === 'lesson' || screen === 'story') && ONE_BREATH_LESSONS.includes(moduleId);
 }
-function makePlayedEvent(game, at, begun = true) { return { type: 'played', at, game, begun: !!begun }; }
+const visitFacts = (visit) => (visit && Number.isFinite(visit.seconds) ? { seconds: Math.max(0, Math.round(visit.seconds)), startedAt: visit.startedAt } : {});
+function makePlayedEvent(game, at, begun = true, visit = null) { return { type: 'played', at, game, begun: !!begun, ...visitFacts(visit) }; }
+function makeVisitEvent(visit, at) { return visit.key.startsWith('play:') ? makePlayedEvent(visit.key.slice(5), at, visit.begun, visit) : makeColoredEvent(visit.key, at, visit); }
+function visitLeftOpen(state, events) {
+    const v = state && state.openVisit;
+    if (!v || typeof v.key !== 'string' || typeof v.startedAt !== 'string' || !(v.seconds > 0))
+        return null;
+    if ((events || []).some((e) => (e.type === 'played' || e.type === 'colored') && e.startedAt === v.startedAt))
+        return null;
+    const fresh = (events || []).filter((e) => e.type === 'progress_reset').pop();
+    if (fresh && v.startedAt <= String(fresh.at))
+        return null;
+    return makeVisitEvent(v, v.startedAt);
+}
 const isGameBreak = (e) => !!e && e.type === 'played' && e.begun !== false;
 function gameBreaks(events) { return activeEvents(events).filter(isGameBreak).length; }
+const PLAY_UNLOCK_SECONDS = 300;
+const PLAY_HELD_SECONDS = 900;
+const PLAY_LEAST_SECONDS = 20;
+const RUSHED_ANSWER_MS = 2000;
+function roundTappedThrough(e) {
+    const m = e && getModule(e.moduleId);
+    const c = m && getCourse(m.courseId);
+    const core = (e && e.core) || [];
+    if (!c || c.readAloud || !core.length || e.coreCorrect >= passMark(e))
+        return false;
+    return core.filter((r) => typeof r.timeMs === 'number' && r.timeMs < RUSHED_ANSWER_MS).length * 5 >= core.length * 3;
+}
+function roundsToPlayFor(grade, rule = CONFIG.ROUNDS_TO_PLAY) { return grade === 'PK3' || grade === 'PK4' ? rule.prek : rule.later; }
+function eventGrade(e) { const m = getModule(e.moduleId || ((e.results || [])[0] || {}).moduleId); const c = m && getCourse(m.courseId); return c ? c.grade : null; }
+function playClock(events, rule = CONFIG.ROUNDS_TO_PLAY) {
+    let kept = PLAY_UNLOCK_SECONDS;
+    let rounds = 0;
+    let unlocks = 0;
+    let tapped = false;
+    let grade = null;
+    const unmarked = new Set();
+    const finish = (e, counts) => {
+        tapped = !counts;
+        if (!counts)
+            return;
+        grade = eventGrade(e) || grade;
+        rounds += 1;
+        if (rounds >= roundsToPlayFor(grade, rule)) {
+            rounds = 0;
+            unlocks += 1;
+            kept = Math.min(PLAY_HELD_SECONDS, kept + PLAY_UNLOCK_SECONDS);
+        }
+    };
+    for (const e of activeEvents(events || [])) {
+        if (e.type === 'attempt_completed')
+            finish(e, !roundTappedThrough(e));
+        else if (e.type === 'quick_check')
+            finish(e, !e.guessed);
+        else if (e.type === 'light_review_completed' || e.type === 'checkpoint_completed')
+            finish(e, true);
+        else if (e.type === 'writing_submitted') {
+            if (!unmarked.has(e.moduleId))
+                finish(e, true);
+            unmarked.add(e.moduleId);
+        }
+        else if (e.type === 'writing_marked')
+            unmarked.delete(e.moduleId);
+        else if ((e.type === 'colored' || e.type === 'played') && e.seconds > 0)
+            kept = Math.max(0, kept - e.seconds);
+    }
+    const open = kept >= PLAY_LEAST_SECONDS;
+    return { open, seconds: open ? kept : 0, kept, rounds, unlocks, tapped, grade };
+}
+function roundsLeftToPlay(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) { return Math.max(1, roundsToPlayFor(grade || clock.grade, rule) - clock.rounds); }
+const inMinutes = (seconds) => { const n = Math.round(seconds / 60); return seconds < 60 ? 'less than a minute' : `${n * 60 === seconds ? '' : 'about '}${n} ${n === 1 ? 'minute' : 'minutes'}`; };
+function playNews(events, e, rule = CONFIG.ROUNDS_TO_PLAY) {
+    if (!e || !events)
+        return null;
+    const at = events.findIndex((x) => x === e || (x.type === e.type && x.at === e.at && x.moduleId === e.moduleId));
+    if (at < 0)
+        return null;
+    const before = playClock(events.slice(0, at), rule);
+    const after = playClock(events.slice(0, at + 1), rule);
+    const held = inMinutes(PLAY_HELD_SECONDS);
+    if (before.kept >= PLAY_HELD_SECONDS)
+        return null;
+    if (after.unlocks > before.unlocks)
+        return after.kept - before.kept >= PLAY_UNLOCK_SECONDS ? { kind: 'unlocked', line: `You've unlocked ${inMinutes(PLAY_UNLOCK_SECONDS)} of play time!` } : { kind: 'full', line: `Your play time is full. You have ${held}!` };
+    if (after.tapped)
+        return { kind: 'fast', line: 'That was a fast round. Take your time on the next one, and it will count toward play time.' };
+    if (after.rounds > before.rounds && roundsLeftToPlay(after, null, rule) === 1)
+        return { kind: 'soon', line: `One more round unlocks ${before.open ? 'more ' : ''}play time.` };
+    return null;
+}
+function playTimeWords(seconds) { return `You have ${inMinutes(seconds)} of play time.`; }
+function playWaitWords(clock, grade = null, rule = CONFIG.ROUNDS_TO_PLAY) {
+    const n = roundsLeftToPlay(clock, grade, rule);
+    const rounds = n === 1 ? 'one round' : `${NUMBER_NAMES[n] || n} rounds`;
+    return `${clock.tapped ? `Take your time on ${rounds}` : `Finish ${rounds}`} to unlock play time.`;
+}
+const PLAY_SIDES = [{ id: 'games', name: 'Games' }, { id: 'color', name: 'Coloring' }];
+function playSidesFor({ games = false, coloring = false } = {}) { return PLAY_SIDES.filter((x) => (x.id === 'games' ? games : coloring)); }
+function playSideShown(sides, last) { return (sides.find((x) => x.id === last) || sides[0] || { id: null }).id; }
+function nextLessonFromHome(courses, statuses, events, now) {
+    const last = [...activeEvents(events || [])].reverse().find((e) => e.type === 'attempt_completed');
+    const m = last && getModule(last.moduleId);
+    const own = m && (courses || []).filter((c) => c.id === m.courseId);
+    const next = (own && own.length && nextCourseToStart(null, own, statuses, events, now)) || nextCourseToStart(null, courses, statuses, events, now);
+    return next ? next.module : null;
+}
+function gamesPlayed(events) { return new Set(activeEvents(events || []).filter(isGameBreak).map((e) => e.game)); }
 const STORY_REREAD_SECONDS = 20;
 function makeStoryRereadEvent(storyId, at, from = 'shelf', openedAt = at) { return { type: 'story_reread', at, moduleId: storyId, from, openedAt }; }
 function rereadIsElective(events, storyId, from = 'shelf') {
@@ -129558,7 +129675,7 @@ function unlockedGameIds(events, list = [], switches = GAME_SWITCHES) {
         open.add(id);
     return open;
 }
-function openFirst(games, isOpen) { return [...games.filter(isOpen), ...games.filter((g) => !isOpen(g))]; }
+function openFirst(games, isOpen, isNew = () => false) { const open = games.filter(isOpen); return [...open.filter(isNew), ...open.filter((g) => !isNew(g)), ...games.filter((g) => !isOpen(g))]; }
 function playLockedNote(locked = []) {
     const games = (locked || []).filter((g) => getCourse(gameCourse(g.id)));
     if (!games.length)
@@ -153915,6 +154032,24 @@ const MASTERY_STORIES = {
     'shapes-1': { title: 'The clubhouse with one step', about: 'a new clubhouse with a door one step up, a girl who drew its plans and could not roll in, a board that was a slide, and one ruler for a very long job', art: 'CS955', alt: 'A girl in a green wheelchair stopped at the one step of a small wooden clubhouse, two boys in its doorway and a man with a hammer beside it', cast: ['Mike', 'Frederick'], words: ['The clubhouse was done at last. Mike\'s uncle had built it from Coco\'s plans, and Coco drew the best plans on the street. It had a round window, a flag, and a door with one step up.', 'Coco rolled her wheelchair up to that step and stopped, with her front wheels against the wood. I drew a door, she said, so who added the cliff? That was me, said Mike\'s uncle. I set the floor up on blocks to keep it dry.', 'Easy, said Mike. Frederick and I will lift you in, chair and all. I am not a couch, said Coco. I want to come in when I like, and go out when you two get boring. Do not fix me. Fix the door.', 'So the boys leaned a short board on the step for a ramp. Mike\'s uncle stood right behind the chair while Coco tried it. She pushed hard, got halfway, and rolled straight back into his hands.', 'Too steep, said Coco. That is a slide, and I am going up it. Builders have a rule for this, said Mike\'s uncle. For every inch the step goes up, the ramp runs one whole ruler along the ground, twelve inches.', 'Coco found the ruler\'s zero line, right at its end, and stood that end on the ground. The top of the step came to the six. Six inches, she said, so six rulers. I say it ends at the sandbox. She had Frederick set a flowerpot there, to hold her guess.', 'There was only one ruler. Mike laid it at the step and hopped ahead to lay it again. He left a gap as wide as his shoe. No gaps, called Coco. Start each one where the last one stopped.', 'Frederick scratched a line in the dirt at the ruler\'s end, and Mike moved the ruler up. One, two, three, four, five, six. The last line was far past the flowerpot, over by the lemon tree.', 'The flowerpot lost, said Coco, and look how far it goes! That is a very long ramp for one step, said Mike. It is the right one, said his uncle, and he went for two long boards and his saw.', 'By supper the ramp was done. Coco rolled up it with one easy push and turned around in the doorway. I will take the seat by the window, she said.', 'After that, nobody used the step at all. Mike ran down it, Frederick pulled his wagon of jars up it, and the cat slept on it. Coco said she ought to charge them a cookie a trip.', 'When something does not fit, measure it and change the thing. Start at the zero line, and leave no gaps.'], more: [{ serial: 'CS956', after: 3, alt: 'A girl in a green wheelchair halfway up a short, steep board, a man standing right behind her chair with both hands ready, two boys watching' }, { serial: 'CS957', after: 5, alt: 'A girl leaning from her wheelchair to stand a ruler on the ground against the step, its top beside the edge of the step' }, { serial: 'CS958', after: 6, alt: 'A boy laying a ruler on the ground with a gap behind it as wide as his shoe, a girl in a wheelchair pointing at the gap' }, { serial: 'CS959', after: 7, alt: 'Six short lines scratched in the dirt from a step to a lemon tree, a clay flowerpot standing far short of the last line, two boys and a girl in a wheelchair looking at it' }, { serial: 'CS960', after: 10, alt: 'A long, low wooden ramp up to a clubhouse door, a boy running down the ramp, another boy pulling a wagon of jars up it and a cat asleep on it in the sun' }], audio: ['[cheerful] The clubhouse was done at last. Mike\'s uncle had built it from Coco\'s plans, and Coco drew the best plans on the street. [proudly] It had a round window, a flag, and a door with one step up.', '[calmly] Coco rolled her wheelchair up to that step and stopped, with her front wheels against the wood. [in a dry, sure voice] I drew a door, she said, so who added the cliff? [in a calm, deep voice] That was me, said Mike\'s uncle. I set the floor up on blocks to keep it dry.', '[in a husky little voice] Easy, said Mike. Frederick and I will lift you in, chair and all. [in a dry, sure voice] I am not a couch, said Coco. I want to come in when I like, and go out when you two get boring. Do not fix me. Fix the door.', '[determined] So the boys leaned a short board on the step for a ramp. Mike\'s uncle stood right behind the chair while Coco tried it. [surprised] She pushed hard, got halfway, and rolled straight back into his hands.', '[in a dry, sure voice] Too steep, said Coco. That is a slide, and I am going up it. [in a calm, deep voice] Builders have a rule for this, said Mike\'s uncle. For every inch the step goes up, the ramp runs one whole ruler along the ground, twelve inches.', '[carefully] Coco found the ruler\'s zero line, right at its end, and stood that end on the ground. The top of the step came to the six. [in a dry, sure voice] Six inches, she said, so six rulers. I say it ends at the sandbox. [playful] She had Frederick set a flowerpot there, to hold her guess.', '[calmly] There was only one ruler. Mike laid it at the step and hopped ahead to lay it again. He left a gap as wide as his shoe. [in a dry, sure voice] No gaps, called Coco. Start each one where the last one stopped.', '[calmly] Frederick scratched a line in the dirt at the ruler\'s end, and Mike moved the ruler up. [slowly, counting] One, two, three, four, five, six. [surprised] The last line was far past the flowerpot, over by the lemon tree.', '[in a dry, sure voice] The flowerpot lost, said Coco, and look how far it goes! [in a husky little voice] That is a very long ramp for one step, said Mike. [in a calm, deep voice] It is the right one, said his uncle, and he went for two long boards and his saw.', '[cheerful] By supper the ramp was done. Coco rolled up it with one easy push and turned around in the doorway. [in a dry, sure voice] I will take the seat by the window, she said.', '[amused] After that, nobody used the step at all. Mike ran down it, Frederick pulled his wagon of jars up it, and the cat slept on it. [dryly] Coco said she ought to charge them a cookie a trip.', '[slowly, warmly] When something does not fit, measure it and change the thing. Start at the zero line, and leave no gaps.'] },
     'history-1': { title: 'The name nobody knew', about: 'one worn word on a small bridge, three neighbors with three different stories about it, and a long flat drawer of old papers', art: 'CS961', alt: 'A girl touching a worn metal plate on the side of a small stone bridge over a creek, a woman in a red coat holding her other hand and a boy looking on', cast: ['Mike', 'Chloe', 'Georgette'], words: ['The little bridge over the creek had a metal sign that the rain had rubbed nearly smooth. Chloe traced the one word left on it with her finger, while Georgette held her other hand. Ashby, it said, and nothing more.', 'Who was Ashby? asked Mike. I have crossed this bridge for years and never asked, said Georgette. Let us find out.', 'The baker knew right away. Old Ashby was the richest man in town, he said, and he paid for every stone. How do you know that? asked Chloe. The baker scratched his chin and said that everybody knows it.', 'The mail carrier laughed at that. Ashby was a mule, she said, the strong one that pulled those stones up from the creek. Mike liked that story best. How do you know? he asked. My grandpa told me, she said, and he did love a good story.', 'A man fishing off the bank had a third, about a sea captain who never saw the sea. That made three people and three stories, and every one of them was sure. They cannot all be right, said Mike, and Chloe said that maybe none of them was.', 'Not one of them was there, said Georgette. So let us ask something that was. She took them to the library, where a long flat drawer held the town\'s oldest papers.', 'First came a photograph, brown and stiff. It showed the bridge with pale new stones, and a row of children standing along it. At the end of the row stood a young woman with a school bell in her hand.', 'Next came a letter, and Georgette read it out slowly. Please build us a bridge, it said. There is no way over this creek but through it. Each morning Miss Olive Ashby carries her smallest pupils across on her back.', 'Mike looked from the letter to the photograph. The bell! he said. She is the teacher, and those are her pupils, standing on the bridge with dry feet. The letter and the picture never met, said Chloe, and they tell the same story.', 'That is how I come to know a thing, said Georgette. I ask who was there, and I look for two that agree. A bridge can be a memorial, too, a thing that helps us remember somebody.', 'On the way home they stopped at the bakery. It was not a rich man, said Mike, and it was not a mule, which is a shame. It was a teacher who got her feet wet. How do you know that? asked the baker.', 'Mike had been hoping all afternoon that somebody would ask.', 'A good story is not always a true one. Ask who was there, and look for two that agree.'], more: [{ serial: 'CS962', after: 2, alt: 'A baker in a white apron scratching his chin at the door of his bakery, a girl looking up at him and a woman in a red coat behind her' }, { serial: 'CS963', after: 3, alt: 'A mail carrier laughing beside a boy, and above them, as a story she tells, a strong gray mule pulling a sled of stones up from a creek' }, { serial: 'CS964', after: 6, alt: 'An old brown photograph on a library table of a row of children along a new stone bridge, a young woman with a school bell at the end of the row' }, { serial: 'CS965', after: 8, alt: 'A boy pointing from an old letter to the bell in an old photograph, a girl and a woman in a red coat leaning in over a long flat drawer' }, { serial: 'CS966', after: 10, alt: 'A boy at a bakery counter with one finger in the air, a baker leaning over the counter toward him, smiling' }], audio: ['[calmly] The little bridge over the creek had a metal sign that the rain had rubbed nearly smooth. [curious] Chloe traced the one word left on it with her finger, while Georgette held her other hand. Ashby, it said, and nothing more.', '[in a husky little voice] Who was Ashby? asked Mike. [in a warm, low voice] I have crossed this bridge for years and never asked, said Georgette. Let us find out.', '[cheerful] The baker knew right away. [in a big, jolly voice] Old Ashby was the richest man in town, he said, and he paid for every stone. [in a bright, quick voice] How do you know that? asked Chloe. [amused] The baker scratched his chin and said that everybody knows it.', '[in a loud, merry voice] The mail carrier laughed at that. Ashby was a mule, she said, the strong one that pulled those stones up from the creek. [calmly] Mike liked that story best. [in a husky little voice] How do you know? he asked. [in a loud, merry voice] My grandpa told me, she said, and he did love a good story.', '[amused] A man fishing off the bank had a third, about a sea captain who never saw the sea. [doubtful] That made three people and three stories, and every one of them was sure. [in a husky little voice] They cannot all be right, said Mike, and Chloe said that maybe none of them was.', '[in a warm, low voice] Not one of them was there, said Georgette. So let us ask something that was. [calmly] She took them to the library, where a long flat drawer held the town\'s oldest papers.', '[hushed] First came a photograph, brown and stiff. It showed the bridge with pale new stones, and a row of children standing along it. [curious] At the end of the row stood a young woman with a school bell in her hand.', '[calmly] Next came a letter, and Georgette read it out slowly. [in a warm, low voice] Please build us a bridge, it said. There is no way over this creek but through it. Each morning Miss Olive Ashby carries her smallest pupils across on her back.', '[excited] Mike looked from the letter to the photograph. [in a husky little voice] The bell! he said. She is the teacher, and those are her pupils, standing on the bridge with dry feet. [in a bright, quick voice] The letter and the picture never met, said Chloe, and they tell the same story.', '[in a warm, low voice] That is how I come to know a thing, said Georgette. I ask who was there, and I look for two that agree. A bridge can be a memorial, too, a thing that helps us remember somebody.', '[cheerful] On the way home they stopped at the bakery. [in a husky little voice] It was not a rich man, said Mike, and it was not a mule, which is a shame. It was a teacher who got her feet wet. [in a big, jolly voice] How do you know that? asked the baker.', '[proudly] Mike had been hoping all afternoon that somebody would ask.', '[slowly, warmly] A good story is not always a true one. Ask who was there, and look for two that agree.'] },
     'science-1': { title: 'The wall that peeped', about: 'a bedroom wall that peeped, three guesses, a paper cup, and a test that was to do nothing at all', art: 'CS967', alt: 'A boy sitting up in bed frowning at his bedroom wall, morning light coming in at the window', cast: ['Mike', 'Frederick', 'Chloe'], words: ['Mike\'s bedroom wall was peeping. Peep, peep, peep, it went, and stopped. Mike sat up in bed and frowned at it, because he did not believe in walls that peep.', 'He knocked on it, and it was quiet. He waited, and it peeped again. By breakfast Frederick and Chloe sat on his floor, since a peeping wall was a job for three.', 'Say your guess before we test it, said Frederick, and he opened his notebook. A mouse with a whistle, said Mike. A very small radio, said Chloe. Frederick guessed a water pipe, which was the dullest guess, and he knew it.', 'Chloe held a paper cup against the wall and pressed her ear to it. The peeps came loudest low down, near the window. That is not one thing peeping, she said. That is a lot of little things, all at once.', 'They kept watch all morning, and Frederick made a mark each time the wall peeped. He had five marks, and every one came right after a flutter outside the window. First the flutter, he said, and after it the peeps. It is a pattern.', 'So they went around to the back porch, on the other side of Mike\'s wall. Nothing was there but a broom, a bucket and his dad\'s old work coat on its nail. Just then a small brown bird shot past with something in its beak and dived into the pocket.', 'The pocket peeped. Peep, peep, peep! They are saying, I am hungry! whispered Mike, for the young ones call, and the parent helps. So much for his mouse.', 'Mike\'s hand went up toward the pocket. He wanted to see inside it more than he had ever wanted anything. His dad caught the hand gently. A wren, he said. That coat is her house now, and nobody likes a giant at the door.', 'So the next test was the hardest one, and it was to do nothing. Nobody touched the coat. Mike\'s dad wore his good jacket to work and grumbled, and he did not mean a word.', 'Each morning the wall peeped Mike awake, a little louder than the day before. He lay still and counted the flutters. It was the best alarm clock he had ever had.', 'Twelve mornings later, the wall said nothing at all. Mike ran out to the porch in his pajamas with his heart thumping. The pocket was empty.', 'Along the top of the fence sat four small wrens, round and fluffy, trying out their wings. A bigger one sang beside them. Mike did not take one step closer, and he did not need to.', 'Say your guess, and test it. Some things you find out with your hands in your pockets.'], more: [{ serial: 'CS968', after: 3, alt: 'A girl holding a paper cup against a bedroom wall with her ear pressed to the cup, low down near the window, two boys watching her' }, { serial: 'CS969', after: 5, alt: 'A small brown bird with something in its beak diving into the pocket of an old work coat that hangs on a nail on a back porch, a broom and a bucket beside it' }, { serial: 'CS970', after: 7, alt: 'A dad gently holding back the hand of his boy, who reaches toward the pocket of an old work coat on a porch wall' }, { serial: 'CS971', after: 9, alt: 'A boy lying still in bed in the early morning with his eyes open, smiling at his bedroom wall' }, { serial: 'CS972', after: 11, alt: 'Four small round wrens in a row along the top of a fence, a bigger wren singing beside them, a boy in pajamas standing far back on a porch' }], audio: ['[hushed] Mike\'s bedroom wall was peeping. Peep, peep, peep, it went, and stopped. [doubtful] Mike sat up in bed and frowned at it, because he did not believe in walls that peep.', '[calmly] He knocked on it, and it was quiet. He waited, and it peeped again. [determined] By breakfast Frederick and Chloe sat on his floor, since a peeping wall was a job for three.', '[in a soft, careful voice] Say your guess before we test it, said Frederick, and he opened his notebook. [in a husky little voice] A mouse with a whistle, said Mike. [in a bright, quick voice] A very small radio, said Chloe. [amused] Frederick guessed a water pipe, which was the dullest guess, and he knew it.', '[curious] Chloe held a paper cup against the wall and pressed her ear to it. The peeps came loudest low down, near the window. [in a bright, quick voice] That is not one thing peeping, she said. That is a lot of little things, all at once.', '[calmly] They kept watch all morning, and Frederick made a mark each time the wall peeped. He had five marks, and every one came right after a flutter outside the window. [in a soft, careful voice] First the flutter, he said, and after it the peeps. It is a pattern.', '[eagerly] So they went around to the back porch, on the other side of Mike\'s wall. Nothing was there but a broom, a bucket and his dad\'s old work coat on its nail. [hushed] Just then a small brown bird shot past with something in its beak and dived into the pocket.', '[whispering, amazed] The pocket peeped. Peep, peep, peep! [in a husky little voice] They are saying, I am hungry! whispered Mike, for the young ones call, and the parent helps. [amused] So much for his mouse.', '[excited] Mike\'s hand went up toward the pocket. He wanted to see inside it more than he had ever wanted anything. [gently] His dad caught the hand gently. [in a calm, deep voice] A wren, he said. That coat is her house now, and nobody likes a giant at the door.', '[calmly] So the next test was the hardest one, and it was to do nothing. Nobody touched the coat. Mike\'s dad wore his good jacket to work and grumbled, and he did not mean a word.', '[softly] Each morning the wall peeped Mike awake, a little louder than the day before. He lay still and counted the flutters. [warmly] It was the best alarm clock he had ever had.', '[worried] Twelve mornings later, the wall said nothing at all. Mike ran out to the porch in his pajamas with his heart thumping. [hushed] The pocket was empty.', '[delighted] Along the top of the fence sat four small wrens, round and fluffy, trying out their wings. A bigger one sang beside them. [softly] Mike did not take one step closer, and he did not need to.', '[slowly, warmly] Say your guess, and test it. Some things you find out with your hands in your pockets.'] },
+    'history-k': { title: 'Hold still, Mike', about: 'a picture that took one click, a picture that took all afternoon, a smile that got heavy, and a foot that would not wait', art: 'CS1001', alt: 'A woman in a red coat on a porch with a big open book on her lap, a small boy and a small girl leaning in to look', cast: ['Mike', 'Chloe', 'Georgette'], words: ['In Georgette\'s big book there was a picture of George Washington. Long ago there were no cameras, said Georgette. So he had to sit still while a painter looked at him and painted.', 'That is the slow way, said Mike. He held up Georgette\'s camera, the kind whose picture slides out of the front. Then I will paint you the slow way, said Chloe, and we will see which is better.', 'Mike sat on the porch stool and made his biggest smile. Georgette clicked the camera, and out slid a picture before Chloe had even opened her paints.', 'Chloe looked at Mike, and painted, and looked again. Mike\'s smile got heavy, and first one corner of it fell down, and then the other. Are you done? he asked. I am done with one ear, said Chloe.', 'His nose itched. His foot went to sleep, and then it woke up and began to tap on the stool. This is why they made cameras, said Mike. Nobody could ever sit this long.', 'Chloe leaned close. Your eyes are not just brown, she said. There is gold in them, like tea. I have looked at you every single day, and I never saw that.', 'She looked lower. What is in your pocket? she asked. A bolt, said Mike. I found it on a walk with my dad, and it is the best one I have. Chloe painted a small bump on the pocket.', 'She painted the foot too, with a little blur, because it would not stop tapping. Georgette came out to look, and she laughed. That foot is the truest part, she said.', 'At last Chloe put down her brush, and Mike laid the two pictures side by side on the step. In the camera\'s picture, a boy said cheese. In Chloe\'s picture there was gold in his eyes, a bolt in his pocket and a foot that could not wait.', 'Mike looked for a long time. The fast one is one blink of me, he said. The slow one is the whole afternoon. She had to look and look, so she got more of me in.', 'Then he ran inside to the big book. Somebody looked at George Washington like that, he said. He put his finger by the black ribbon behind the neck. The painter saw this ribbon, because he was right there in the room!', 'And that is how we know what he looked like, said Georgette. Mike stood Chloe\'s painting on the porch rail. Then he took one more fast picture, of Chloe with green paint on her chin.', 'Before cameras, a picture was one person\'s long look at another. A picture can tell you things, if you look.'], more: [{ serial: 'CS1002', after: 2, alt: 'A small boy on a porch stool with a very big smile, a woman in a red coat pointing a camera at him' }, { serial: 'CS1003', after: 3, alt: 'A small girl painting at a little easel, the boy on the stool with his smile sliding off' }, { serial: 'CS1004', after: 5, alt: 'A small girl with a paintbrush leaning close to look at a boy\'s eyes' }, { serial: 'CS1005', after: 8, alt: 'A small square photo and a bigger painted picture lying side by side on a porch step, two children looking down at them' }, { serial: 'CS1006', after: 11, alt: 'A small boy pointing a camera at a small girl who has green paint on her chin, a painting standing on the porch rail' }], audio: ['[calmly] In Georgette\'s big book there was a picture of George Washington. [in a warm, low voice] Long ago there were no cameras, said Georgette. So he had to sit still while a painter looked at him and painted.', '[in a husky little voice] That is the slow way, said Mike. [calmly] He held up Georgette\'s camera, the kind whose picture slides out of the front. [in a bright, quick voice] Then I will paint you the slow way, said Chloe, and we will see which is better.', '[cheerful] Mike sat on the porch stool and made his biggest smile. [camera click] Georgette clicked the camera, and out slid a picture before Chloe had even opened her paints.', '[calmly] Chloe looked at Mike, and painted, and looked again. [amused] Mike\'s smile got heavy, and first one corner of it fell down, and then the other. [in a husky little voice] Are you done? he asked. [in a bright, quick voice] I am done with one ear, said Chloe.', '[amused] His nose itched. His foot went to sleep, and then it woke up and began to tap on the stool. [in a husky little voice] This is why they made cameras, said Mike. Nobody could ever sit this long.', '[hushed] Chloe leaned close. [in a bright, quick voice] Your eyes are not just brown, she said. There is gold in them, like tea. I have looked at you every single day, and I never saw that.', '[calmly] She looked lower. [in a bright, quick voice] What is in your pocket? she asked. [in a husky little voice] A bolt, said Mike. I found it on a walk with my dad, and it is the best one I have. [calmly] Chloe painted a small bump on the pocket.', '[amused] She painted the foot too, with a little blur, because it would not stop tapping. [calmly] Georgette came out to look, and she laughed. [in a warm, low voice] That foot is the truest part, she said.', '[calmly] At last Chloe put down her brush, and Mike laid the two pictures side by side on the step. In the camera\'s picture, a boy said cheese. [pause] [amazed] In Chloe\'s picture there was gold in his eyes, a bolt in his pocket and a foot that could not wait.', '[slowly] Mike looked for a long time. [in a husky little voice] The fast one is one blink of me, he said. The slow one is the whole afternoon. She had to look and look, so she got more of me in.', '[excited] Then he ran inside to the big book. [in a husky little voice] Somebody looked at George Washington like that, he said. [calmly] He put his finger by the black ribbon behind the neck. [in a husky little voice] The painter saw this ribbon, because he was right there in the room!', '[in a warm, low voice] And that is how we know what he looked like, said Georgette. [cheerful] Mike stood Chloe\'s painting on the porch rail. Then he took one more fast picture, of Chloe with green paint on her chin.', '[slowly, warmly] Before cameras, a picture was one person\'s long look at another. A picture can tell you things, if you look.'] },
+    'health-k': { title: 'Mike and the night truck', about: 'a dad who drove his truck at night, a plan not to sleep, a Tuesday when the socks and the toast were wrong, and one boot by the door', art: 'CS1007', alt: 'A small boy sitting up in bed by a dark window at night, looking out at the quiet houses', cast: ['Mike', 'Frederick'], words: ['That winter, Mike\'s dad drove his truck at night. He came home long after bedtime, when the whole street was dark. Mike had never once seen the truck come in.', 'So on Monday night he made a plan, and the plan was not to sleep. He lay down like a sleeping boy. When the house went quiet, he sat up by the window and waited.', 'He counted the porch lights, and he sang very softly to his feet. He waited so long that the moon went from one side of the window to the other. Then two lights turned the corner, and there was the truck! Mike waved in the dark, and nobody saw him.', 'On Tuesday, everything was wrong. His socks were too bumpy, and his toast was too loud. His zipper got stuck on purpose, and he told it so.', 'After school Frederick came over to build. Mike could not remember where the long blocks went. When the tower fell down, he said it was all Frederick\'s fault. I was not even touching it, said Frederick.', 'Then Mike\'s little sister began to howl. She had missed her nap, and now her spoon was wrong and her cup was wrong. She lay down on the kitchen floor and cried at the ceiling, while Mom sat down beside her to wait.', 'Mike stared at her. She is not mad at the spoon, he said slowly. She is tired. My socks are not bumpy either, and my toast was just toast. It is me! I am short on sleep.', 'Dad slept by day that winter, and when he got up, Mike told him about the window. A boy your age needs ten to twelve hours of sleep every night, said Dad. Your body grows then, and your brain sorts out your day.', 'But I want to know you came home, said Mike. He thought hard, and then he ran and got one of his boots. I will leave this by the door, he said. When you come in, turn it around.', 'That night Mike slept all the way to morning, and he ran to the front door. The boot was turned around, and one of Dad\'s big work gloves was sitting in it, like a hand saying hello.', 'On Wednesday the socks were smooth, and the toast was quiet. Frederick came back, and the tower stood up, with the long blocks at the bottom where they belong.', 'Mike\'s sister woke up from her nap and hopped, so Mike hopped too. Every night after that, one boot waited by the door.', 'After a short night, you are tired and grumpy, and it is hard to remember things. After a long night, it is easier to listen, to learn and to be kind.'], more: [{ serial: 'CS1008', after: 2, alt: 'Two bright lights of a truck turning the corner between dark houses, seen from a window, a small boy waving' }, { serial: 'CS1009', after: 4, alt: 'A block tower fallen on the floor, one small boy frowning and pointing, another holding up both empty hands' }, { serial: 'CS1010', after: 5, alt: 'A toddler lying on the kitchen floor crying up at the ceiling, a spoon and a cup beside her, her mom sitting by her and her big brother staring' }, { serial: 'CS1011', after: 8, alt: 'A small boy holding up one boot to his dad by the front door' }, { serial: 'CS1012', after: 9, alt: 'One boot by the front door with a big work glove sitting in the top of it, a small boy crouching to look' }], audio: ['[calmly] That winter, Mike\'s dad drove his truck at night. He came home long after bedtime, when the whole street was dark. [sadly] Mike had never once seen the truck come in.', '[calmly] So on Monday night he made a plan, and the plan was not to sleep. He lay down like a sleeping boy. [hushed] When the house went quiet, he sat up by the window and waited.', '[hushed] He counted the porch lights, and he sang very softly to his feet. He waited so long that the moon went from one side of the window to the other. [excited] Then two lights turned the corner, and there was the truck! [calmly] Mike waved in the dark, and nobody saw him.', '[amused] On Tuesday, everything was wrong. His socks were too bumpy, and his toast was too loud. His zipper got stuck on purpose, and he told it so.', '[calmly] After school Frederick came over to build. Mike could not remember where the long blocks went. When the tower fell down, he said it was all Frederick\'s fault. [in a soft, careful voice] I was not even touching it, said Frederick.', '[worried] Then Mike\'s little sister began to howl. She had missed her nap, and now her spoon was wrong and her cup was wrong. [amused] She lay down on the kitchen floor and cried at the ceiling, while Mom sat down beside her to wait.', '[calmly] Mike stared at her. [pause] [in a husky little voice] She is not mad at the spoon, he said slowly. She is tired. My socks are not bumpy either, and my toast was just toast. It is me! I am short on sleep.', '[calmly] Dad slept by day that winter, and when he got up, Mike told him about the window. [in a calm, deep voice] A boy your age needs ten to twelve hours of sleep every night, said Dad. Your body grows then, and your brain sorts out your day.', '[in a husky little voice] But I want to know you came home, said Mike. [calmly] He thought hard, and then he ran and got one of his boots. [in a husky little voice] I will leave this by the door, he said. When you come in, turn it around.', '[calmly] That night Mike slept all the way to morning, and he ran to the front door. [amazed] The boot was turned around, and one of Dad\'s big work gloves was sitting in it, like a hand saying hello.', '[cheerful] On Wednesday the socks were smooth, and the toast was quiet. Frederick came back, and the tower stood up, with the long blocks at the bottom where they belong.', '[amused] Mike\'s sister woke up from her nap and hopped, so Mike hopped too. [calmly] Every night after that, one boot waited by the door.', '[slowly, warmly] After a short night, you are tired and grumpy, and it is hard to remember things. After a long night, it is easier to listen, to learn and to be kind.'] },
+    'tech-k': { title: 'Everybody likes grape', about: 'ice pops for a street picnic, a girl who was sure about grape, five happy marks on a paper, and a boy on a step who would not be told', art: 'CS1013', alt: 'A woman in a red coat handing a pencil and a paper with three empty boxes to a small girl, a small boy watching', cast: ['Chloe', 'Frederick', 'Mike', 'Georgette'], words: ['Georgette was buying ice pops for the street picnic. The store had grape, lime and cherry, and she had money for two boxes. Get two boxes of grape, said Chloe, because everybody likes grape best.', 'Is that so? asked Georgette. A guess is not data, Chloe. Data is what you collect, by asking people and making a mark for each answer. She gave Chloe a pencil and a paper with three boxes drawn on it.', 'Chloe marched down the sidewalk with Frederick, and Georgette strolled behind them. The man watering his roses was first. You like grape best, right? asked Chloe, with her biggest smile. He smiled back and nodded, so she made one mark for grape.', 'The lady with three small dogs nodded too. So did the boy on the blue bike, and so did both grandpas at their checkers. That made five marks for grape, and none for lime or cherry! See? said Chloe.', 'The rose man had a red ice pop last week, said Frederick. He nodded, said Chloe, and a nod is a yes.', 'Mike sat on his front step, doing nothing, which he was good at. You like grape best, right? asked Chloe. Why are you telling me what I like? said Mike. Ask me, and I will tell you. It is lime.', 'Chloe looked down at her five marks. I did not ask them, she said slowly. I told them, and then I smiled at them. I put my answer inside my question, and they handed it back to me.', 'She turned the paper over, drew three new boxes, and went back up the street. Which one do you like best, grape, lime or cherry? After that she pressed her lips shut, so that not one hint could get out.', 'The rose man said cherry. The lady with the dogs said lime, and the grandpas said cherry and cherry. So did the boy on the bike. Mike said lime again, and Frederick said lime too.', 'I like grape best, said Georgette. So do I, said Chloe, and she made two small marks. Now the paper said four for cherry, three for lime and two for grape.', 'It was not what Chloe had wanted the paper to say. But it was what the street had said, and she carried it home with both hands. One box of cherry and one of lime, said Georgette.', 'On Saturday there was a red or a green ice pop for everyone. And in Georgette\'s freezer stood two paper cups of grape juice, each with a spoon. Two marks, two pops, said Georgette.', 'A guess is not data. To collect data, ask a fair question, make a mark for each answer, and let the marks tell you.'], more: [{ serial: 'CS1014', after: 2, alt: 'A small girl with a very big smile holding up her paper to a man watering his roses' }, { serial: 'CS1015', after: 5, alt: 'A small boy sitting on a front step with his arms folded, a small girl with a paper standing in front of him, a woman in a red coat a few steps behind' }, { serial: 'CS1016', after: 6, alt: 'A small girl looking down at the marks on her paper, very still, a small boy beside her and a woman in a red coat behind them' }, { serial: 'CS1017', after: 7, alt: 'A small girl with her lips pressed tight shut and her pencil ready, a lady with three small dogs thinking it over' }, { serial: 'CS1018', after: 11, alt: 'Two paper cups of frozen purple juice in a freezer, each with a spoon, a woman in a red coat and a small girl looking in' }], audio: ['[calmly] Georgette was buying ice pops for the street picnic. The store had grape, lime and cherry, and she had money for two boxes. [in a bright, quick voice] Get two boxes of grape, said Chloe, because everybody likes grape best.', '[in a warm, low voice] Is that so? asked Georgette. A guess is not data, Chloe. Data is what you collect, by asking people and making a mark for each answer. [calmly] She gave Chloe a pencil and a paper with three boxes drawn on it.', '[cheerful] Chloe marched down the sidewalk with Frederick, and Georgette strolled behind them. The man watering his roses was first. [in a bright, quick voice] You like grape best, right? asked Chloe, with her biggest smile. [calmly] He smiled back and nodded, so she made one mark for grape.', '[calmly] The lady with three small dogs nodded too. So did the boy on the blue bike, and so did both grandpas at their checkers. [excited] That made five marks for grape, and none for lime or cherry! [in a bright, quick voice] See? said Chloe.', '[in a soft, careful voice] The rose man had a red ice pop last week, said Frederick. [in a bright, quick voice] He nodded, said Chloe, and a nod is a yes.', '[calmly] Mike sat on his front step, doing nothing, which he was good at. [in a bright, quick voice] You like grape best, right? asked Chloe. [in a husky little voice] Why are you telling me what I like? said Mike. Ask me, and I will tell you. It is lime.', '[calmly] Chloe looked down at her five marks. [pause] [in a bright, quick voice] I did not ask them, she said slowly. I told them, and then I smiled at them. I put my answer inside my question, and they handed it back to me.', '[calmly] She turned the paper over, drew three new boxes, and went back up the street. [in a bright, quick voice] Which one do you like best, grape, lime or cherry? [amused] After that she pressed her lips shut, so that not one hint could get out.', '[calmly] The rose man said cherry. The lady with the dogs said lime, and the grandpas said cherry and cherry. So did the boy on the bike. [amused] Mike said lime again, and Frederick said lime too.', '[in a warm, low voice] I like grape best, said Georgette. [in a bright, quick voice] So do I, said Chloe, and she made two small marks. [calmly] Now the paper said four for cherry, three for lime and two for grape.', '[sadly] It was not what Chloe had wanted the paper to say. [calmly] But it was what the street had said, and she carried it home with both hands. [in a warm, low voice] One box of cherry and one of lime, said Georgette.', '[cheerful] On Saturday there was a red or a green ice pop for everyone. And in Georgette\'s freezer stood two paper cups of grape juice, each with a spoon. [in a warm, low voice] Two marks, two pops, said Georgette.', '[slowly, warmly] A guess is not data. To collect data, ask a fair question, make a mark for each answer, and let the marks tell you.'] },
+    'speech-k': { title: 'Once more around', about: 'a carousel with loud, jolly music, a green horse, a lunch bag on a bench, and something Frederick had to say on his way past', art: 'CS1019', alt: 'A small boy riding a green carousel horse, holding the pole with both hands', cast: ['Frederick', 'Mike', 'Georgette'], words: ['The carousel in the park had loud, jolly music and one green horse, and Frederick had picked the green horse. He held the pole with both hands. Georgette and Mike sat on a bench to watch, with the lunch bag between them.', 'Mike would not ride. Those horses run and run, he said, and they never get anywhere. Georgette opened her book, and the music began.', 'The first time around, Frederick saw a squirrel on the back of the bench. It was creeping toward the lunch bag, one paw at a time. There is a squirrel, said Frederick, in his everyday voice. The music ate every word, and Georgette just waved.', 'The second time around, the squirrel had its whole head in the bag. So Frederick shouted, as fast and as hard as he could, and all his words came out in one lump.', 'Did he say that a curl is in the bunch? asked Mike. I heard something about a girl and a punch, said Georgette. They both waved this time, and the squirrel\'s tail waved too.', 'Around went the green horse. Frederick had one more turn, and he thought hard. His soft voice was no good here, and a shout had only made mush. And nobody had been listening yet when his words went by.', 'So this time he waited until his horse was right in front of the bench. Georgette! he called, a little louder than talking, and that one word was all. She looked up from her book.', 'Now she was listening. Frederick said the rest slowly, and he said each word all the way to its end. A squirrel is in the lunch.', 'Georgette and Mike turned around. The squirrel sat up in the bag with a cracker in both paws, and it looked right back at them. Then it ran up the nearest tree and ate the cracker where they could all see.', 'It got only the one cracker. The sandwiches were safe in their tin box, and Georgette washed the three plums. When the music stopped, Frederick climbed down and was handed the first sandwich.', 'How did you make us hear you? asked Mike. I said her name first, and I waited, said Frederick. After that I did not have to shout, and I only had to keep my words from running together.', 'Mike looked at the carousel for a while, and then he asked for a ticket. He picked the frog. The first time around he called out, Frederick! and he waited. Look at me, he said, very slowly, and Frederick did.', 'A clear voice is a little louder, and that is not the same as a shout. Talk a little slower, and say each word all the way to its end.'], more: [{ serial: 'CS1020', after: 1, alt: 'A woman in a red coat with an open book and a small boy on a park bench, a brown paper lunch bag between them' }, { serial: 'CS1021', after: 2, alt: 'A squirrel creeping along the back of the bench toward the lunch bag, the woman in the red coat waving the other way' }, { serial: 'CS1022', after: 4, alt: 'The woman and the boy on the bench with puzzled faces, each with a hand up to wave, a squirrel\'s tail sticking out of the bag' }, { serial: 'CS1023', after: 8, alt: 'A squirrel sitting up in the lunch bag with a cracker in both paws, the woman and the boy turned around to stare at it' }, { serial: 'CS1024', after: 11, alt: 'A small boy riding a green frog on the carousel with one hand up, calling out' }], audio: ['[cheerful] The carousel in the park had loud, jolly music and one green horse, and Frederick had picked the green horse. He held the pole with both hands. [calmly] Georgette and Mike sat on a bench to watch, with the lunch bag between them.', '[calmly] Mike would not ride. [in a husky little voice] Those horses run and run, he said, and they never get anywhere. [carousel music starts] Georgette opened her book, and the music began.', '[excited] The first time around, Frederick saw a squirrel on the back of the bench. It was creeping toward the lunch bag, one paw at a time. [in a soft, careful voice] There is a squirrel, said Frederick, in his everyday voice. [calmly] The music ate every word, and Georgette just waved.', '[worried] The second time around, the squirrel had its whole head in the bag. So Frederick shouted, as fast and as hard as he could, and all his words came out in one lump.', '[in a husky little voice] Did he say that a curl is in the bunch? asked Mike. [in a warm, low voice] I heard something about a girl and a punch, said Georgette. [amused] They both waved this time, and the squirrel\'s tail waved too.', '[calmly] Around went the green horse. Frederick had one more turn, and he thought hard. [pause] [slowly] His soft voice was no good here, and a shout had only made mush. And nobody had been listening yet when his words went by.', '[calmly] So this time he waited until his horse was right in front of the bench. [in a soft, careful voice] Georgette! he called, a little louder than talking, and that one word was all. [calmly] She looked up from her book.', '[calmly] Now she was listening. Frederick said the rest slowly, and he said each word all the way to its end. [in a soft, careful voice] A squirrel is in the lunch.', '[excited] Georgette and Mike turned around. The squirrel sat up in the bag with a cracker in both paws, and it looked right back at them. [amused] Then it ran up the nearest tree and ate the cracker where they could all see.', '[cheerful] It got only the one cracker. The sandwiches were safe in their tin box, and Georgette washed the three plums. When the music stopped, Frederick climbed down and was handed the first sandwich.', '[in a husky little voice] How did you make us hear you? asked Mike. [in a soft, careful voice] I said her name first, and I waited, said Frederick. After that I did not have to shout, and I only had to keep my words from running together.', '[amused] Mike looked at the carousel for a while, and then he asked for a ticket. He picked the frog. [calmly] The first time around he called out, Frederick! and he waited. [in a husky little voice] Look at me, he said, very slowly, and Frederick did.', '[slowly, warmly] A clear voice is a little louder, and that is not the same as a shout. Talk a little slower, and say each word all the way to its end.'] },
+    'philosophy-k': { title: 'A hole to take home', about: 'a hole dug for a young apple tree, a boy who wanted to take it home, a bucket, a spade, and a question that lasted all through lunch', art: 'CS1025', alt: 'A small boy with a small spade standing proudly beside a round hole in a garden, a pile of dirt next to it', cast: ['Frederick', 'Mike', 'Chloe', 'Georgette'], words: ['Georgette had a young apple tree to plant, and Frederick had begged to dig its hole. He dug all morning with the small spade. It was round, and cool at the bottom, and it was the best hole he had ever made.', 'Georgette came across the grass with the tree. Wait! said Frederick. I want to keep my hole. I want to take it home and show my dad.', 'You cannot take a hole home, said Mike. Why not? asked Frederick. Because I said so, said Mike. That is an order, Mike, said Georgette, and an order is not a reason.', 'So Frederick tried. He leaned in with a bucket, scooped up some hole from the very bottom, and lifted it out. The bucket was full of dirt.', 'That is not hole, said Mike, that is just plain old dirt. But Frederick was looking down. He had taken a whole bucket out, and now there was more hole than before!', 'How deep is it now? asked Chloe. That was a question they could find out. Frederick stood the spade in the hole, and the grass came just to the top of its handle. It is one spade deep, he said.', 'Then he lay on his stomach and put his arm down inside. He felt the cool air, and all around it he felt the wall of the ground. He was quiet for a long time.', 'I know why I cannot take it, he said. It is because a hole needs its edges, and the edges are the garden. The ground is holding my hole. I would have to carry the whole yard home.', 'Now that is a reason, said Mike, and he lay down to feel the edges too. Georgette set the little tree in, and everybody pushed the dirt back around its roots.', 'So where did the hole go? asked Chloe. It is gone, said Mike, because it is full. It is still there, said Frederick, because the tree is standing in it.', 'Is a full cup still a cup? asked Chloe. Nobody knew, and they all looked at Georgette. I have planted a good many trees, she said, and I cannot hand you that answer. You will have to think about it.', 'They thought about it all through lunch, with a because for every bite. And Frederick did take something home to show his dad. It was a bucket of dirt, from the exact middle of the best hole in the world.', 'Some questions you can find out, by looking or by measuring. Some you have to wonder about together, and a true reason helps everyone think.'], more: [{ serial: 'CS1026', after: 1, alt: 'A woman in a red coat carrying a young tree across the grass, a small boy holding up both hands to stop her' }, { serial: 'CS1027', after: 3, alt: 'A small boy holding a bucket full of dirt beside the hole, another small boy pointing into the bucket' }, { serial: 'CS1028', after: 6, alt: 'A small boy lying on his stomach on the grass with one arm down inside the hole, thinking' }, { serial: 'CS1029', after: 8, alt: 'A woman in a red coat holding a small tree straight in the hole, three small children pushing dirt around its roots with their hands' }, { serial: 'CS1030', after: 11, alt: 'A small boy carrying a bucket of dirt in both arms, a newly planted little tree behind him' }], audio: ['[calmly] Georgette had a young apple tree to plant, and Frederick had begged to dig its hole. He dug all morning with the small spade. [cheerful] It was round, and cool at the bottom, and it was the best hole he had ever made.', '[calmly] Georgette came across the grass with the tree. [in a soft, careful voice] Wait! said Frederick. I want to keep my hole. I want to take it home and show my dad.', '[in a husky little voice] You cannot take a hole home, said Mike. [in a soft, careful voice] Why not? asked Frederick. [in a husky little voice] Because I said so, said Mike. [in a warm, low voice] That is an order, Mike, said Georgette, and an order is not a reason.', '[calmly] So Frederick tried. He leaned in with a bucket, scooped up some hole from the very bottom, and lifted it out. [amused] The bucket was full of dirt.', '[in a husky little voice] That is not hole, said Mike, that is just plain old dirt. [amazed] But Frederick was looking down. He had taken a whole bucket out, and now there was more hole than before!', '[in a bright, quick voice] How deep is it now? asked Chloe. [calmly] That was a question they could find out. Frederick stood the spade in the hole, and the grass came just to the top of its handle. [in a soft, careful voice] It is one spade deep, he said.', '[calmly] Then he lay on his stomach and put his arm down inside. He felt the cool air, and all around it he felt the wall of the ground. [pause] [slowly] He was quiet for a long time.', '[in a soft, careful voice] I know why I cannot take it, he said. It is because a hole needs its edges, and the edges are the garden. The ground is holding my hole. I would have to carry the whole yard home.', '[in a husky little voice] Now that is a reason, said Mike, and he lay down to feel the edges too. [calmly] Georgette set the little tree in, and everybody pushed the dirt back around its roots.', '[in a bright, quick voice] So where did the hole go? asked Chloe. [in a husky little voice] It is gone, said Mike, because it is full. [in a soft, careful voice] It is still there, said Frederick, because the tree is standing in it.', '[in a bright, quick voice] Is a full cup still a cup? asked Chloe. [calmly] Nobody knew, and they all looked at Georgette. [in a warm, low voice] I have planted a good many trees, she said, and I cannot hand you that answer. You will have to think about it.', '[cheerful] They thought about it all through lunch, with a because for every bite. And Frederick did take something home to show his dad. [amused] It was a bucket of dirt, from the exact middle of the best hole in the world.', '[slowly, warmly] Some questions you can find out, by looking or by measuring. Some you have to wonder about together, and a true reason helps everyone think.'] },
+    'agriculture-k': { title: 'The ones with red yarn', about: 'bean-picking day on a small farm, a rule about red yarn, the finest pods left to wrinkle on their plants, and something that went tick', art: 'CS1031', alt: 'A farmer in a straw hat handing baskets to a small girl and a small boy beside rows of bean plants, a woman in a red coat behind them', cast: ['Chloe', 'Frederick', 'Georgette'], words: ['Georgette drove the little green truck out to Mrs. Pruitt\'s farm, with Chloe and Frederick buckled in behind her. It was bean-picking day. Each of them was given a basket.', 'Pick all the green ones you like, said Mrs. Pruitt. But leave every plant that has red yarn tied on it. That is the rule of this row.', 'Chloe picked fast, because she wanted the best beans on the farm for Georgette\'s supper. Soon she saw something. The plants with red yarn had the longest, fattest pods of all, and nobody was allowed to pick them.', 'She is keeping the best ones for herself, Chloe whispered. Frederick looked closer. Then why is she not picking them? he asked. These are going yellow, and those are brown.', 'It was true. Farther down the row, the fine fat pods on the yarn plants hung dry and wrinkled, like old paper. She forgot them, said Chloe, and now they are all spoiled!', 'One brown pod had dropped onto the dirt. Chloe picked it up, and something inside it went tick, tick, tick. She shook it by her ear like a tiny rattle.', 'She cracked the pod open. Five hard, shiny beans lay in a row inside, as white as teeth. You could not eat those, said Frederick. You would break your fork.', 'Chloe rolled one bean in her fingers. It looked just like the beans her class had pushed into cups of dirt last spring. These are not supper, she said, because these are seeds! She did not forget them. She is growing next year.', 'They ran to tell Mrs. Pruitt, and she laughed out loud. That is my secret, she said. I tie yarn on my strongest plants, and I let their pods dry until they rattle. The best ones I never eat.', 'My mother grew these very beans, and so did her mother, she said. In all my life I have not bought one seed for them. Then she gave each of them a few seeds in a little paper bag, to plant when spring came.', 'On the way home the baskets of green beans rode in the back. Chloe held her paper bag in her lap the whole way. What if you forget, and cook them? asked Frederick.', 'So Chloe asked Georgette for a bit of red yarn. She tied it around the top of the bag, and then she tied a bit around her own finger too, just to be sure.', 'A farmer picks most of the harvest to eat. The seeds of the strongest plants are saved, so that the land can grow food again next year.'], more: [{ serial: 'CS1032', after: 2, alt: 'A bean plant with a bit of red yarn tied on its stem and long, fat green pods, a small girl with a basket looking at it' }, { serial: 'CS1033', after: 4, alt: 'Dry, brown, wrinkled pods hanging on a plant with red yarn, a small girl with her hands on her cheeks and a small boy pointing' }, { serial: 'CS1034', after: 5, alt: 'A small girl holding one dry brown pod up beside her ear and shaking it, listening' }, { serial: 'CS1035', after: 6, alt: 'An open brown pod in a small girl\'s hands with five shiny white beans in a row inside, a small boy looking on' }, { serial: 'CS1036', after: 11, alt: 'A small girl in a truck seat holding a little paper bag tied with red yarn, a bit of red yarn tied around her finger too' }], audio: ['[cheerful] Georgette drove the little green truck out to Mrs. Pruitt\'s farm, with Chloe and Frederick buckled in behind her. It was bean-picking day. [calmly] Each of them was given a basket.', '[in a kind, brisk voice] Pick all the green ones you like, said Mrs. Pruitt. But leave every plant that has red yarn tied on it. That is the rule of this row.', '[calmly] Chloe picked fast, because she wanted the best beans on the farm for Georgette\'s supper. Soon she saw something. [worried] The plants with red yarn had the longest, fattest pods of all, and nobody was allowed to pick them.', '[in a bright, quick voice] She is keeping the best ones for herself, Chloe whispered. [calmly] Frederick looked closer. [in a soft, careful voice] Then why is she not picking them? he asked. These are going yellow, and those are brown.', '[sadly] It was true. Farther down the row, the fine fat pods on the yarn plants hung dry and wrinkled, like old paper. [in a bright, quick voice] She forgot them, said Chloe, and now they are all spoiled!', '[calmly] One brown pod had dropped onto the dirt. Chloe picked it up, and something inside it went tick, tick, tick. [amused] She shook it by her ear like a tiny rattle.', '[calmly] She cracked the pod open. Five hard, shiny beans lay in a row inside, as white as teeth. [in a soft, careful voice] You could not eat those, said Frederick. You would break your fork.', '[calmly] Chloe rolled one bean in her fingers. [pause] [slowly] It looked just like the beans her class had pushed into cups of dirt last spring. [in a bright, quick voice] These are not supper, she said, because these are seeds! She did not forget them. She is growing next year.', '[calmly] They ran to tell Mrs. Pruitt, and she laughed out loud. [in a kind, brisk voice] That is my secret, she said. I tie yarn on my strongest plants, and I let their pods dry until they rattle. The best ones I never eat.', '[in a kind, brisk voice] My mother grew these very beans, and so did her mother, she said. In all my life I have not bought one seed for them. [calmly] Then she gave each of them a few seeds in a little paper bag, to plant when spring came.', '[cheerful] On the way home the baskets of green beans rode in the back. Chloe held her paper bag in her lap the whole way. [in a soft, careful voice] What if you forget, and cook them? asked Frederick.', '[amused] So Chloe asked Georgette for a bit of red yarn. She tied it around the top of the bag, and then she tied a bit around her own finger too, just to be sure.', '[slowly, warmly] A farmer picks most of the harvest to eat. The seeds of the strongest plants are saved, so that the land can grow food again next year.'] },
+    'business-k': { title: 'The job nobody asked for', about: 'a magnifying glass that cost four quarters, a morning of jobs that earned nothing, a drawer full of bolts, and a wobbly porch chair', art: 'CS1037', alt: 'A small boy with his nose near a shop window, looking at a little magnifying glass on a stand inside', cast: ['Frederick', 'Mike', 'Georgette'], words: ['The pocket magnifying glass in the shop window cost four quarters, and Frederick had none. I will earn them, he told his dad. I will do jobs all day.', 'He began at once. He lined up every shoe in the house by size, from Dad\'s boots down to his own slippers. He polished the doorknobs, and he watered the fern in the hall, which was plastic.', 'Then he held out his hand. Thank you, said Dad, those are very straight shoes. But no quarter landed in the waiting hand, though Frederick waited.', 'I worked all morning! said Frederick. You did, said Dad. But people pay for work that they need done, and nobody here needed any of that. Then what do you need? asked Frederick. Finding that out is part of the job, said Dad.', 'Dad went out to the garage to fix the wobbly porch chair. Frederick sat on the garage step with his chin in his hands, and Mike came and sat beside him. Just ask everybody for a job, said Mike. I did, said Frederick. They all said no, thank you.', 'In the garage, Dad needed one short bolt. He dug in the big drawer where every bolt, nut and washer in the house lived together. Where are you? Dad grumbled. He pulled the whole drawer out and tipped it over with a clatter, and he grumbled again.', 'Frederick sat up. Did you hear that? he whispered. He would never ask me for this job, because he does not know it is one. But he needs it. The job is hiding in the grumble!', 'He walked into the garage. Dad, I can sort that drawer, he said. Long bolts, short bolts, nuts and washers can each have a jar of their own. Then you will never have to hunt.', 'Dad looked at the heap, and then he looked at Frederick over the top of his glasses. Now that, I need, he said. I will pay you a quarter a jar.', 'Frederick and Mike sorted until supper, and Dad found his short bolt in one look. There were four jars on the shelf, so there were four quarters in Frederick\'s hand. He gave one to Mike, who had earned it. That left three, and the magnifying glass needed one more job.', 'I want a job of my own now, said Mike. Do not ask, said Frederick. Listen.', 'They stood very still on the sidewalk. Next door, Georgette was hunting through her flower bed on her hands and knees. Oh, where are my garden gloves this time? she said. The two boys looked at each other, and then they ran.', 'You earn money by doing work that somebody needs. To find that work, ask, or listen.'], more: [{ serial: 'CS1038', after: 1, alt: 'A long row of shoes lined up along a hall from big boots down to small slippers, a small boy watering a fern in a pot' }, { serial: 'CS1039', after: 4, alt: 'Two small boys sitting on a garage step, one with his chin in his hands' }, { serial: 'CS1040', after: 5, alt: 'A dad tipping a big drawer of bolts and nuts out onto a workbench, frowning at the heap' }, { serial: 'CS1041', after: 9, alt: 'Four glass jars in a row on a garage shelf, each holding one kind of small metal part, two small boys standing proudly under them' }, { serial: 'CS1042', after: 11, alt: 'A woman in a red coat on her hands and knees searching in a flower bed, two small boys on the sidewalk looking at each other' }], audio: ['[calmly] The pocket magnifying glass in the shop window cost four quarters, and Frederick had none. [in a soft, careful voice] I will earn them, he told his dad. I will do jobs all day.', '[cheerful] He began at once. He lined up every shoe in the house by size, from Dad\'s boots down to his own slippers. [amused] He polished the doorknobs, and he watered the fern in the hall, which was plastic.', '[calmly] Then he held out his hand. [in a calm, deep voice] Thank you, said Dad, those are very straight shoes. [sadly] But no quarter landed in the waiting hand, though Frederick waited.', '[in a soft, careful voice] I worked all morning! said Frederick. [in a calm, deep voice] You did, said Dad. But people pay for work that they need done, and nobody here needed any of that. [in a soft, careful voice] Then what do you need? asked Frederick. [in a calm, deep voice] Finding that out is part of the job, said Dad.', '[calmly] Dad went out to the garage to fix the wobbly porch chair. Frederick sat on the garage step with his chin in his hands, and Mike came and sat beside him. [in a husky little voice] Just ask everybody for a job, said Mike. [in a soft, careful voice] I did, said Frederick. They all said no, thank you.', '[calmly] In the garage, Dad needed one short bolt. He dug in the big drawer where every bolt, nut and washer in the house lived together. [in a calm, deep voice] Where are you? Dad grumbled. [metal clattering] He pulled the whole drawer out and tipped it over with a clatter, and he grumbled again.', '[hushed] Frederick sat up. [pause] [in a soft, careful voice] Did you hear that? he whispered. He would never ask me for this job, because he does not know it is one. But he needs it. The job is hiding in the grumble!', '[calmly] He walked into the garage. [in a soft, careful voice] Dad, I can sort that drawer, he said. Long bolts, short bolts, nuts and washers can each have a jar of their own. Then you will never have to hunt.', '[calmly] Dad looked at the heap, and then he looked at Frederick over the top of his glasses. [in a calm, deep voice] Now that, I need, he said. I will pay you a quarter a jar.', '[cheerful] Frederick and Mike sorted until supper, and Dad found his short bolt in one look. There were four jars on the shelf, so there were four quarters in Frederick\'s hand. [calmly] He gave one to Mike, who had earned it. That left three, and the magnifying glass needed one more job.', '[in a husky little voice] I want a job of my own now, said Mike. [in a soft, careful voice] Do not ask, said Frederick. Listen.', '[hushed] They stood very still on the sidewalk. Next door, Georgette was hunting through her flower bed on her hands and knees. [in a warm, low voice] Oh, where are my garden gloves this time? she said. [amused] The two boys looked at each other, and then they ran.', '[slowly, warmly] You earn money by doing work that somebody needs. To find that work, ask, or listen.'] },
+    'stories-k': { title: 'Only the true ones', about: 'a boy with a wiggly tooth who wanted only true books, a page about alligators, a made-up alligator in a striped scarf, and an apple with no bite in it', art: 'CS1043', alt: 'A small boy holding a whole apple he will not bite, one hand on his cheek, looking worried', cast: ['Mike', 'Chloe', 'Georgette'], words: ['Mike had a wiggly tooth, his very first, and he did not like it one bit. He kept his tongue pressed on it, and he would not bite his apple. What if it hurt? What if the gap stayed forever?', 'At Georgette\'s house there were two shelves of books for children. Read me a true one, said Mike. I only like the true ones, because made-up books are about nothing.', 'So Georgette read him a true book about alligators. Under every tooth in an alligator\'s mouth, she read, a small new tooth is growing. When an old tooth falls out, the new one takes its place.', 'Is that really true? asked Mike. It is, said Georgette, because people looked inside and saw. Mike nodded. It was a good fact, and he kept it. But he still did not bite his apple.', 'Then Chloe pulled a book from the other shelf. On its cover a small green alligator in a striped scarf held one paw over his mouth. Read this one, said Chloe.', 'Alligators do not wear scarves, said Mike. That never happened. He turned his back, but he left one ear pointing at the book.', 'Little Gator had a wobbly tooth, read Georgette, and he told nobody. He hid his mouth behind his paw all day. He would not eat his supper, for fear that the tooth would hurt and his smile would be spoiled.', 'Mike turned around a little. Then Little Gator bit a soft, ripe mango, she read, and out came the tooth. It did not hurt at all. And he found that he could whistle through the gap.', 'Mike was quiet for a while. The alligator is made up, he said slowly. The scarf is made up, and the whistle too. But the scared is real, and I have that same scared right here.', 'So a made-up book is not about nothing, he said. It has a true thing hiding inside it. What does this one teach? asked Georgette. A thing can be scary before, said Mike, and fine after.', 'He put one finger on his tooth and wiggled it, for the very first time. It did not hurt. He wiggled it again, and then he took a small, careful bite of his apple.', 'When it was time to go, Mike carried both books to the door. May I borrow these? he asked. This one is to know about teeth, and this one is to know about me.', 'A true book tells about real things. A story is made up, and still it can teach you something true, if you think about what happens in it.'], more: [{ serial: 'CS1044', after: 2, alt: 'A woman in a red coat reading a big book with a drawing of an alligator\'s open jaws, a small boy leaning in' }, { serial: 'CS1045', after: 4, alt: 'A small girl holding up a picture book, on its cover a small green alligator in a striped scarf with one paw over his mouth' }, { serial: 'CS1046', after: 5, alt: 'A small boy sitting with his back turned and his arms folded, his head tipped to listen, a woman in a red coat reading behind him' }, { serial: 'CS1047', after: 10, alt: 'A small boy with one finger on a front tooth and his eyebrows up, an apple in his other hand' }, { serial: 'CS1048', after: 11, alt: 'A small boy at the door hugging two books to his chest, a woman in a red coat smiling down at him' }], audio: ['[calmly] Mike had a wiggly tooth, his very first, and he did not like it one bit. He kept his tongue pressed on it, and he would not bite his apple. [worried] What if it hurt? What if the gap stayed forever?', '[calmly] At Georgette\'s house there were two shelves of books for children. [in a husky little voice] Read me a true one, said Mike. I only like the true ones, because made-up books are about nothing.', '[calmly] So Georgette read him a true book about alligators. [in a warm, low voice] Under every tooth in an alligator\'s mouth, she read, a small new tooth is growing. When an old tooth falls out, the new one takes its place.', '[in a husky little voice] Is that really true? asked Mike. [in a warm, low voice] It is, said Georgette, because people looked inside and saw. [calmly] Mike nodded. It was a good fact, and he kept it. But he still did not bite his apple.', '[cheerful] Then Chloe pulled a book from the other shelf. On its cover a small green alligator in a striped scarf held one paw over his mouth. [in a bright, quick voice] Read this one, said Chloe.', '[in a husky little voice] Alligators do not wear scarves, said Mike. That never happened. [amused] He turned his back, but he left one ear pointing at the book.', '[in a warm, low voice] Little Gator had a wobbly tooth, read Georgette, and he told nobody. He hid his mouth behind his paw all day. He would not eat his supper, for fear that the tooth would hurt and his smile would be spoiled.', '[calmly] Mike turned around a little. [in a warm, low voice] Then Little Gator bit a soft, ripe mango, she read, and out came the tooth. It did not hurt at all. And he found that he could whistle through the gap.', '[calmly] Mike was quiet for a while. [pause] [in a husky little voice] The alligator is made up, he said slowly. The scarf is made up, and the whistle too. But the scared is real, and I have that same scared right here.', '[in a husky little voice] So a made-up book is not about nothing, he said. It has a true thing hiding inside it. [in a warm, low voice] What does this one teach? asked Georgette. [in a husky little voice] A thing can be scary before, said Mike, and fine after.', '[calmly] He put one finger on his tooth and wiggled it, for the very first time. It did not hurt. [amused] He wiggled it again, and then he took a small, careful bite of his apple.', '[cheerful] When it was time to go, Mike carried both books to the door. [in a husky little voice] May I borrow these? he asked. This one is to know about teeth, and this one is to know about me.', '[slowly, warmly] A true book tells about real things. A story is made up, and still it can teach you something true, if you think about what happens in it.'] },
+    'writing-k': { title: 'The pears that came back', about: 'a pear tree gone wild, six paper bags left at six doors, a note with a drawing and two words, and a big boy who turned the note over', art: 'CS1049', alt: 'A kitchen with pears heaped in every bowl, a woman in a red coat with her hands up, a small girl and a small boy looking around', cast: ['Chloe', 'Frederick', 'Georgette'], words: ['Georgette\'s pear tree had gone wild that year, and there were pears in every bowl in her kitchen. Take them to the neighbors, please, said Georgette, before I have to sleep on pears.', 'Chloe and Frederick filled six paper bags. Chloe wanted every bag to be a surprise, so she made a note for each one. She drew a pear, and under it she wrote the two words she knew best, for you.', 'They set a bag by six front doors on Georgette\'s side of the street, as quietly as cats, with Georgette watching from her gate. Then they sat on her porch step to wait for six happy neighbors.', 'Instead, a bag came back. The man from the blue house carried it up the walk. Somebody left these at my door, he said. Whose are they? I thought you would know.', 'Then the lady with the cane brought hers. Is this for me, or for the people upstairs? she asked. And who is it from? I do not eat pears when I cannot tell who sent them.', 'Bag after bag came home, until the step was full of pears again. But I wrote for you! said Chloe.', 'The last bag sat by the green door, two houses down. A big boy came out and picked it up, and Chloe watched him read her note. He looked left and right. Then he turned the note over, and he looked at its empty back.', 'Chloe held her breath. He is looking for the rest, she whispered. He has questions, and I am not there to answer them. When I tell you a thing, Frederick, you can ask me who. A paper cannot be asked.', 'So I have to put the answers on before I walk away, she said. Who is it from? asked Frederick, being the neighbor. What is in it? What am I supposed to do?', 'Georgette helped with the letters, and it took a long time. The new note said this. Chloe and Frederick packed these pears for you. They grew on Georgette\'s tree. Please eat them.', 'Say that they are ripe, said Frederick. So Chloe squeezed in one more line at the bottom. They are ripe today. Out went the six bags again, and this time not one came back.', 'The next morning a paper bag lay on Georgette\'s step, folded flat, with a note on top in tall, careful letters. Georgette read it out. Thank you for the pears, which were ripe and sweet. From the blue house. Chloe made her read it twice, because it had answered everything before she could ask.', 'A reader cannot ask you anything. So tell who, tell what they did, and then say a little more.'], more: [{ serial: 'CS1050', after: 1, alt: 'A small girl drawing a pear on a small paper at a table, a row of paper bags beside her and a small boy putting pears in' }, { serial: 'CS1051', after: 3, alt: 'A man holding out a paper bag with a puzzled face, a small girl and a small boy on a porch step looking up at him' }, { serial: 'CS1052', after: 6, alt: 'A big boy by a green door turning a small note over to look at its empty back, a paper bag at his feet' }, { serial: 'CS1053', after: 9, alt: 'A small girl writing at the kitchen table with the tip of her tongue out, a woman in a red coat helping, a small boy watching' }, { serial: 'CS1054', after: 11, alt: 'A paper bag folded flat on a porch step with a small note on top, a small girl crouching over it' }], audio: ['[cheerful] Georgette\'s pear tree had gone wild that year, and there were pears in every bowl in her kitchen. [in a warm, low voice] Take them to the neighbors, please, said Georgette, before I have to sleep on pears.', '[calmly] Chloe and Frederick filled six paper bags. Chloe wanted every bag to be a surprise, so she made a note for each one. She drew a pear, and under it she wrote the two words she knew best, for you.', '[hushed] They set a bag by six front doors on Georgette\'s side of the street, as quietly as cats, with Georgette watching from her gate. [cheerful] Then they sat on her porch step to wait for six happy neighbors.', '[calmly] Instead, a bag came back. The man from the blue house carried it up the walk. [in a slow, puzzled voice] Somebody left these at my door, he said. Whose are they? I thought you would know.', '[amused] Then the lady with the cane brought hers. [in a brisk, doubtful voice] Is this for me, or for the people upstairs? she asked. And who is it from? I do not eat pears when I cannot tell who sent them.', '[sadly] Bag after bag came home, until the step was full of pears again. [in a bright, quick voice] But I wrote for you! said Chloe.', '[calmly] The last bag sat by the green door, two houses down. A big boy came out and picked it up, and Chloe watched him read her note. He looked left and right. [slowly] Then he turned the note over, and he looked at its empty back.', '[hushed] Chloe held her breath. [pause] [in a bright, quick voice] He is looking for the rest, she whispered. He has questions, and I am not there to answer them. When I tell you a thing, Frederick, you can ask me who. A paper cannot be asked.', '[in a bright, quick voice] So I have to put the answers on before I walk away, she said. [in a soft, careful voice] Who is it from? asked Frederick, being the neighbor. What is in it? What am I supposed to do?', '[calmly] Georgette helped with the letters, and it took a long time. The new note said this. Chloe and Frederick packed these pears for you. They grew on Georgette\'s tree. Please eat them.', '[in a soft, careful voice] Say that they are ripe, said Frederick. [calmly] So Chloe squeezed in one more line at the bottom. They are ripe today. [cheerful] Out went the six bags again, and this time not one came back.', '[cheerful] The next morning a paper bag lay on Georgette\'s step, folded flat, with a note on top in tall, careful letters. Georgette read it out. [in a warm, low voice] Thank you for the pears, which were ripe and sweet. From the blue house. [amused] Chloe made her read it twice, because it had answered everything before she could ask.', '[slowly, warmly] A reader cannot ask you anything. So tell who, tell what they did, and then say a little more.'] },
+    'adding-1': { title: 'The can that could count', about: 'an old coffee can on the tailgate of a truck, a trick that came out the same every time, bolts dropped in as softly as eggs, and two work gloves', art: 'CS1055', alt: 'A man sitting on the tailgate of a truck holding up an old coffee can, a jar of big bolts beside him, a boy looking at the can with his arms folded', cast: ['Frederick', 'Mike', 'Chloe'], words: ['Mike\'s uncle had an old coffee can that could count. That was what he said, anyway. He said it on the tailgate of his truck, beside a jar of big bolts, and Frederick had his doubts.', 'Put some bolts in the can, said Mike\'s uncle, and never tell me how many. He turned his back. Frederick dropped in three, clank, clank, clank.', 'Mike\'s uncle turned around with his eyes shut and put in six bolts, and then four more. Now take yours back out, he said, and he looked away at the fence. Frederick took out his three. Ten, said Mike\'s uncle, without one look inside. Frederick tipped the can out and counted. Ten!', 'You heard my clanks, said Frederick. So the next time he put in nine, as softly as eggs. Nine and six made fifteen, and four more made nineteen. He took his nine away. Ten again!', 'He does it to everybody, said Mike. I think the can has a mirror in it, said Chloe. Frederick thought that a guess wanted a test. And two work gloves were lying on the tailgate.', 'Gloves make no clank at all. When Mike\'s uncle turned his back, Frederick laid both gloves in the can without a sound. In went six bolts, and in went four. Frederick lifted his gloves back out.', 'Ten, said Mike\'s uncle. But Frederick was not listening, because he was looking down into the can. His gloves were gone from it. There lay six bolts and four bolts, and nothing else in the world.', 'Mine only visited, said Frederick slowly. They went in, and they came out again, so they changed nothing. What stays is yours, the six and the four, and six and four make ten every single time!', 'Mike\'s uncle laughed until the tailgate shook. It took me a week, he said, when Georgette first played it on me. I was about your size, and she never did tell me how.', 'Now Frederick wanted a can trick of his own, so he chose new numbers, eight and five. Eight needs two to make ten, he said under his breath, and that leaves three. Thirteen.', 'Chloe went first. She put hers in behind his back, Frederick added eight and then five, and she took hers out. Thirteen, said Frederick, with his eyes shut. Chloe counted twice, and then once more, and her mouth fell open.', 'Mike took a long time over his turn. In went eight, and in went five. Thirteen, said Frederick. I put in none, said Mike, to see if zero would break it. It did not, because nothing in and nothing out changes nothing at all.', 'What goes in and comes out again changes nothing. So look for what stays.'], more: [{ serial: 'CS1056', after: 2, alt: 'A boy tipping a coffee can out onto the tailgate of a truck, bolts spilling from it, a man looking away at a fence with a smile' }, { serial: 'CS1057', after: 5, alt: 'A boy lowering two soft work gloves into a coffee can behind the back of a man who looks the other way, a girl and another boy watching with their hands over their mouths' }, { serial: 'CS1058', after: 6, alt: 'A boy holding two work gloves and staring down into a coffee can with bolts in the bottom of it' }, { serial: 'CS1059', after: 10, alt: 'A boy standing with his eyes shut and a proud smile, a girl beside him looking into a coffee can with her mouth open' }, { serial: 'CS1060', after: 11, alt: 'A boy holding up two empty hands to show that he put in none, another boy laughing beside the coffee can, a man laughing behind them' }], audio: ['[playful] Mike\'s uncle had an old coffee can that could count. That was what he said, anyway. He said it on the tailgate of his truck, beside a jar of big bolts, and Frederick had his doubts.', '[in a calm, deep voice] Put some bolts in the can, said Mike\'s uncle, and never tell me how many. [calmly] He turned his back. Frederick dropped in three, clank, clank, clank.', '[calmly] Mike\'s uncle turned around with his eyes shut and put in six bolts, and then four more. [in a calm, deep voice] Now take yours back out, he said, and he looked away at the fence. [surprised] Frederick took out his three. Ten, said Mike\'s uncle, without one look inside. Frederick tipped the can out and counted. Ten!', '[in a soft, careful voice] You heard my clanks, said Frederick. [hushed] So the next time he put in nine, as softly as eggs. Nine and six made fifteen, and four more made nineteen. He took his nine away. [amazed] Ten again!', '[in a husky little voice] He does it to everybody, said Mike. [in a bright, quick voice] I think the can has a mirror in it, said Chloe. [thoughtful] Frederick thought that a guess wanted a test. And two work gloves were lying on the tailgate.', '[whispering, excited] Gloves make no clank at all. When Mike\'s uncle turned his back, Frederick laid both gloves in the can without a sound. [calmly] In went six bolts, and in went four. Frederick lifted his gloves back out.', '[in a calm, deep voice] Ten, said Mike\'s uncle. [hushed] But Frederick was not listening, because he was looking down into the can. His gloves were gone from it. There lay six bolts and four bolts, and nothing else in the world.', '[in a soft, careful voice] Mine only visited, said Frederick slowly. They went in, and they came out again, so they changed nothing. What stays is yours, the six and the four, and six and four make ten every single time!', '[laughs] Mike\'s uncle laughed until the tailgate shook. [in a calm, deep voice] It took me a week, he said, when Georgette first played it on me. I was about your size, and she never did tell me how.', '[determined] Now Frederick wanted a can trick of his own, so he chose new numbers, eight and five. [in a soft, careful voice] Eight needs two to make ten, he said under his breath, and that leaves three. Thirteen.', '[excited] Chloe went first. She put hers in behind his back, Frederick added eight and then five, and she took hers out. [in a soft, careful voice] Thirteen, said Frederick, with his eyes shut. [amused] Chloe counted twice, and then once more, and her mouth fell open.', '[playful] Mike took a long time over his turn. In went eight, and in went five. Thirteen, said Frederick. [in a husky little voice] I put in none, said Mike, to see if zero would break it. [amused] It did not, because nothing in and nothing out changes nothing at all.', '[slowly, warmly] What goes in and comes out again changes nothing. So look for what stays.'] },
+    'stories-1': { title: 'The book that forgot its words', about: 'a rainy day in Georgette\'s study, a book that Mike said nobody had finished, a fox under a washing line, and two friends who were both sure', art: 'CS1061', alt: 'A boy frowning at an open picture book on his knees, a woman in a red coat beside him, rain on a round window behind them', cast: ['Mike', 'Chloe', 'Frederick', 'Georgette'], words: ['It was raining, so Georgette took a book down from the highest shelf in her study. It had a fox on its cover. Mike opened it, turned three pages, and frowned.', 'Somebody forgot the words, said Mike. Nobody forgot them, said Georgette, because this book never had any. Then how can we know what happens? asked Mike.', 'They looked at the first picture. Snow lay on a farmyard, and six socks hung on a washing line. Under the line stood a fox, with one striped sock in her mouth.', 'She is stealing it, said Frederick, because foxes take things. She is not! said Chloe. It fell in the snow, and she is taking it back to the door.', 'Mike folded his arms. You see? There are two stories, he said, and no words to say who is right. Two stories can fit one picture, said Georgette. So we wait for a clue that fits only one, said Frederick.', 'On the next page the fox trotted across the yard, past the farmhouse. Chloe pointed at its door. Frederick pointed at the sock, and they both began to talk at once.', 'Mike did not hear either of them. He had his nose almost on the page. Look at the snow, he said. Her tracks go right past the door, and she never even slowed down.', 'Then she is not taking it back, said Chloe. Wait, said Mike. He turned back to the first picture and hunted in its corners. Far at the edge, under the roots of a tree, four small ears stuck up out of a hole.', 'He turned the pages forward as fast as he could. The fox ran through the trees and slipped down into the hole. On the last page three cubs lay in a heap, and the smallest one was asleep inside the sock.', 'So she did not steal it for fun, said Frederick. And she did not take it back, said Chloe. It is a blanket, said Mike. Her smallest one was cold. The pictures were saying so the whole time!', 'You have read every page of it, said Georgette, and there is not one word in it. Mike looked at the cover for a while. He did not say again that anybody had forgotten anything.', 'That night he took the book home and read it to his little sister. It took a long time. He showed her the tracks, the ears and the cold cub, and she made him go back for the ears twice.', 'Pictures can tell a whole story. Read them the way you read words, and look for the clue.'], more: [{ serial: 'CS1062', after: 2, alt: 'A picture book page showing a fox under a washing line in a snowy farmyard, one striped sock in her mouth and more socks hanging on the line' }, { serial: 'CS1063', after: 4, alt: 'A boy sitting with his arms folded between a girl and another boy, who each point at an open picture book and talk at once' }, { serial: 'CS1064', after: 6, alt: 'A boy with his nose almost on the page of a picture book, one finger on a line of small tracks in the snow that go past a farmhouse door' }, { serial: 'CS1065', after: 8, alt: 'A picture book page showing three fox cubs in a heap in their den, the smallest one asleep inside a striped sock' }, { serial: 'CS1066', after: 11, alt: 'A boy reading a picture book to his little sister on a couch that night, her finger on the corner of the page where two pairs of ears show' }], audio: ['[calmly] It was raining, so Georgette took a book down from the highest shelf in her study. It had a fox on its cover. Mike opened it, turned three pages, and frowned.', '[in a husky little voice] Somebody forgot the words, said Mike. [in a warm, low voice] Nobody forgot them, said Georgette, because this book never had any. [in a husky little voice] Then how can we know what happens? asked Mike.', '[curious] They looked at the first picture. Snow lay on a farmyard, and six socks hung on a washing line. Under the line stood a fox, with one striped sock in her mouth.', '[in a soft, careful voice] She is stealing it, said Frederick, because foxes take things. [in a bright, quick voice] She is not! said Chloe. It fell in the snow, and she is taking it back to the door.', '[amused] Mike folded his arms. [in a husky little voice] You see? There are two stories, he said, and no words to say who is right. [in a warm, low voice] Two stories can fit one picture, said Georgette. [in a soft, careful voice] So we wait for a clue that fits only one, said Frederick.', '[calmly] On the next page the fox trotted across the yard, past the farmhouse. Chloe pointed at its door. Frederick pointed at the sock, and they both began to talk at once.', '[hushed] Mike did not hear either of them. He had his nose almost on the page. [in a husky little voice] Look at the snow, he said. Her tracks go right past the door, and she never even slowed down.', '[in a bright, quick voice] Then she is not taking it back, said Chloe. [in a husky little voice] Wait, said Mike. [curious] He turned back to the first picture and hunted in its corners. Far at the edge, under the roots of a tree, four small ears stuck up out of a hole.', '[excited] He turned the pages forward as fast as he could. The fox ran through the trees and slipped down into the hole. On the last page three cubs lay in a heap, and the smallest one was asleep inside the sock.', '[in a soft, careful voice] So she did not steal it for fun, said Frederick. [in a bright, quick voice] And she did not take it back, said Chloe. [in a husky little voice] It is a blanket, said Mike. Her smallest one was cold. The pictures were saying so the whole time!', '[in a warm, low voice] You have read every page of it, said Georgette, and there is not one word in it. [thoughtful] Mike looked at the cover for a while. He did not say again that anybody had forgotten anything.', '[warmly] That night he took the book home and read it to his little sister. It took a long time. He showed her the tracks, the ears and the cold cub, and she made him go back for the ears twice.', '[slowly, warmly] Pictures can tell a whole story. Read them the way you read words, and look for the clue.'] },
+    'civics-1': { title: 'The light on the corner', about: 'the oldest rule on Alder Street, a lamp on the corner that stayed dark, a notebook page with two columns, and a boy who needed that lamp more than anybody', art: 'CS1067', alt: 'Three children playing with a ball in a front yard at dusk, a dark streetlight on the corner behind them', cast: ['Mike', 'Frederick', 'Chloe', 'Georgette'], words: ['The rule on Alder Street was older than Mike. You may play outside until the streetlight comes on, and then you go home.', 'One evening the light on the corner stayed dark. So Mike, Chloe and Frederick played on in Mike\'s yard until nobody could see the ball. Then Mike\'s dad came out. The light never came on! said Mike. The sun went off, said his dad.', 'After that there was a new rule, and until the light was mended, everybody went in right after supper. That was much too soon. Now Mike wanted that light mended more than anybody on the street.', 'But who mends a streetlight? The president! said Chloe, who thought the president did most things. The city does, said Frederick. The mayor leads the city, and its workers look after the streets.', 'Then why have they not come? asked Mike. It has been dark for two weeks, and everybody has seen it. He stopped. Everybody had seen it, but had anybody told?', 'Georgette walked the street with them to find out. Frederick ruled two columns in his notebook, one for saw it and one for told. The mail carrier had seen it. Somebody has surely called by now, she said.', 'So had the man with the two dogs, and so had the twins. Each said that somebody must have told. By four o\'clock the first column had eleven marks, and the second had none.', 'Mike stared at the page. Everybody saw it, he said slowly, so everybody thought that somebody else had told. They are all waiting for a somebody. Then I will be the somebody.', 'At the corner, Georgette found the city\'s number and handed Mike her telephone. A streetlight is out, said Mike. It is at Alder Street and Second, on the east side. He read out the number from a small metal tag on the pole.', 'Two days later a truck came. It had a long arm with a bucket at its end, and the arm lifted a worker up to the lamp. The children watched from Georgette\'s steps.', 'That evening they played in the yard again, and Mike kept looking up. The sky went pink, and then gray. The lamp buzzed and blinked, and there it was, round and yellow. All three of them cheered.', 'Then Mike remembered what that light was for. Home time, called his dad from the porch, and he was grinning. Mike had mended the very thing that sent him in.', 'He went in the long way, through the middle of its yellow circle on the sidewalk. It was a good light, and a little of it was his.', 'A street belongs to everybody on it. So when something breaks, somebody has to be the somebody.'], more: [{ serial: 'CS1068', after: 1, alt: 'A dad on a dark porch with his arms folded, a boy on the grass below pointing up at a dark streetlight' }, { serial: 'CS1069', after: 5, alt: 'A boy with a notebook, another boy, a girl and a woman in a red coat on a sidewalk talking with a mail carrier' }, { serial: 'CS1070', after: 7, alt: 'A boy staring at an open notebook page that another boy holds up, one side of the page full of pencil marks and the other side empty, a woman in a red coat behind them' }, { serial: 'CS1071', after: 9, alt: 'A truck with a long arm lifting a worker in a bucket up to a streetlight, three children and a woman in a red coat watching from front steps' }, { serial: 'CS1072', after: 12, alt: 'A boy walking along a sidewalk at dusk through the round yellow circle of light under a streetlight, his dad waiting on a porch' }], audio: ['[calmly] The rule on Alder Street was older than Mike. You may play outside until the streetlight comes on, and then you go home.', '[playful] One evening the light on the corner stayed dark. So Mike, Chloe and Frederick played on in Mike\'s yard until nobody could see the ball. [amused] Then Mike\'s dad came out. [in a husky little voice] The light never came on! said Mike. [in a calm, deep voice] The sun went off, said his dad.', '[dismayed] After that there was a new rule, and until the light was mended, everybody went in right after supper. That was much too soon. Now Mike wanted that light mended more than anybody on the street.', '[curious] But who mends a streetlight? [in a bright, quick voice] The president! said Chloe, who thought the president did most things. [in a soft, careful voice] The city does, said Frederick. The mayor leads the city, and its workers look after the streets.', '[in a husky little voice] Then why have they not come? asked Mike. It has been dark for two weeks, and everybody has seen it. [thoughtful] He stopped. Everybody had seen it, but had anybody told?', '[calmly] Georgette walked the street with them to find out. Frederick ruled two columns in his notebook, one for saw it and one for told. The mail carrier had seen it. [in a loud, merry voice] Somebody has surely called by now, she said.', '[calmly] So had the man with the two dogs, and so had the twins. Each said that somebody must have told. By four o\'clock the first column had eleven marks, and the second had none.', '[amazed] Mike stared at the page. [in a husky little voice] Everybody saw it, he said slowly, so everybody thought that somebody else had told. They are all waiting for a somebody. [determined] Then I will be the somebody.', '[calmly] At the corner, Georgette found the city\'s number and handed Mike her telephone. [in a husky little voice] A streetlight is out, said Mike. It is at Alder Street and Second, on the east side. [carefully] He read out the number from a small metal tag on the pole.', '[excited] Two days later a truck came. It had a long arm with a bucket at its end, and the arm lifted a worker up to the lamp. [calmly] The children watched from Georgette\'s steps.', '[hopeful] That evening they played in the yard again, and Mike kept looking up. The sky went pink, and then gray. The lamp buzzed and blinked, and there it was, round and yellow. All three of them cheered.', '[amused] Then Mike remembered what that light was for. [in a calm, deep voice] Home time, called his dad from the porch, and he was grinning. [playful] Mike had mended the very thing that sent him in.', '[warmly] He went in the long way, through the middle of its yellow circle on the sidewalk. It was a good light, and a little of it was his.', '[slowly, warmly] A street belongs to everybody on it. So when something breaks, somebody has to be the somebody.'] },
+    'music-1': { title: 'The bottles that went backward', about: 'three jam jars and a wooden spoon, three bottles that played the tune upside down, a rule with a pencil hanging over it, and a girl with her chin on the table', art: 'CS1073', alt: 'A boy tapping the first of three jam jars with a wooden spoon on a porch table, each jar holding a different amount of water', cast: ['Frederick', 'Mike', 'Chloe'], words: ['Frederick had three jam jars in a row on Mike\'s porch table. One held a little water, one held more, and one was nearly full. He tapped each of them with a wooden spoon. Ting, tang, tong.', 'The fullest jar sang the lowest. That fits, said Frederick, and he wrote it down. The bigger one sounds lower. So the full jar was mi, the middle one was so, and the jar with a little water was la. He tapped out a tune, so, la, so, mi.', 'Mike wanted to be in the band. He had three bottles, and Frederick filled them to match the jars. Mike took the full one, for mi, and blew across the top. Out came the highest hoot of all.', 'That is wrong, said Mike, and he blew again. It was still high. The bottle with a little water gave a deep, low hoo. When they played the tune together, the bottles sank whenever the jars climbed, like two cats arguing.', 'The same water, said Frederick, and the other way around. He looked at the rule in his notebook, which he had liked so much. He did not cross it out, but his pencil hung over it.', 'Chloe had not said a word. Her chin was on the table, level with the jars. Tap the full one again, she said. Frederick tapped it. Tiny rings ran across the water, and the glass buzzed under her finger.', 'Now blow, she told Mike. He blew his high hoot. The water in the bottle lay as flat as a plate, and the glass hardly buzzed at all.', 'You are not shaking the same thing! said Chloe. When you tap, the jar shakes, and all its water has to shake with it. When you blow, the bottle holds still, and only the air on top shakes.', 'Frederick grabbed his pencil. The full jar has the most to shake, he said, so it is the big one, and it is low. The full bottle has only a sip of air left, so it is the small one, and it is high! His rule had been right both times, and he had only asked it about the wrong thing.', 'So Mike turned his row of bottles around. They played the tune again, so, la, so, mi. The jars went ting, the bottles went hoo, and this time it was one song.', 'Then Chloe got thirsty, and she drank the middle jar down to a little. Now we have two las and no so, said Frederick. Chloe tapped the jar and listened. I did not drink it, she said. I tuned it.', 'The bigger one sounds lower. Only ask first what is doing the shaking.'], more: [{ serial: 'CS1074', after: 2, alt: 'A boy blowing across the top of a nearly full bottle with his eyebrows up in surprise, another boy beside three jam jars looking at him' }, { serial: 'CS1075', after: 4, alt: 'A boy frowning at an open notebook with his pencil held just above the page, jars and bottles on the table in front of him' }, { serial: 'CS1076', after: 5, alt: 'A girl with her chin on a table and one finger on a jam jar, tiny rings on the water inside it, a boy tapping the jar with a wooden spoon' }, { serial: 'CS1077', after: 9, alt: 'Two boys playing together, one tapping jam jars with a spoon and one blowing across a bottle, a girl clapping beside them' }, { serial: 'CS1078', after: 10, alt: 'A girl holding a jam jar with only a little water left in it and tapping it with one finger, a boy beside her with his mouth open' }], audio: ['[cheerful] Frederick had three jam jars in a row on Mike\'s porch table. One held a little water, one held more, and one was nearly full. He tapped each of them with a wooden spoon. Ting, tang, tong.', '[pleased] The fullest jar sang the lowest. [in a soft, careful voice] That fits, said Frederick, and he wrote it down. The bigger one sounds lower. [calmly] So the full jar was mi, the middle one was so, and the jar with a little water was la. He tapped out a tune, so, la, so, mi.', '[eagerly] Mike wanted to be in the band. He had three bottles, and Frederick filled them to match the jars. Mike took the full one, for mi, and blew across the top. [surprised] Out came the highest hoot of all.', '[in a husky little voice] That is wrong, said Mike, and he blew again. It was still high. The bottle with a little water gave a deep, low hoo. [amused] When they played the tune together, the bottles sank whenever the jars climbed, like two cats arguing.', '[doubtful] The same water, said Frederick, and the other way around. He looked at the rule in his notebook, which he had liked so much. He did not cross it out, but his pencil hung over it.', '[hushed] Chloe had not said a word. Her chin was on the table, level with the jars. [in a bright, quick voice] Tap the full one again, she said. [curious] Frederick tapped it. Tiny rings ran across the water, and the glass buzzed under her finger.', '[in a bright, quick voice] Now blow, she told Mike. [calmly] He blew his high hoot. The water in the bottle lay as flat as a plate, and the glass hardly buzzed at all.', '[in a bright, quick voice] You are not shaking the same thing! said Chloe. When you tap, the jar shakes, and all its water has to shake with it. When you blow, the bottle holds still, and only the air on top shakes.', '[excited] Frederick grabbed his pencil. [in a soft, careful voice] The full jar has the most to shake, he said, so it is the big one, and it is low. The full bottle has only a sip of air left, so it is the small one, and it is high! [relieved] His rule had been right both times, and he had only asked it about the wrong thing.', '[cheerful] So Mike turned his row of bottles around. They played the tune again, so, la, so, mi. The jars went ting, the bottles went hoo, and this time it was one song.', '[playful] Then Chloe got thirsty, and she drank the middle jar down to a little. [in a soft, careful voice] Now we have two las and no so, said Frederick. [amused] Chloe tapped the jar and listened. [in a bright, quick voice] I did not drink it, she said. I tuned it.', '[slowly, warmly] The bigger one sounds lower. Only ask first what is doing the shaking.'] },
+    'arts-1': { title: 'The empty paint box', about: 'a paint box with only white left in it, a birthday supper that same night, a bowl of beets, and a boy who said that mud was not a color', art: 'CS1079', alt: 'A girl looking sadly into an open paint box in which every color is used up but the white, a boy beside her', cast: ['Chloe', 'Mike', 'Georgette'], words: ['Chloe opened her paint box, and it was a sorry sight. The red was a dry crumb, and the blue was a hole. Only white was left. And Georgette\'s birthday supper was tonight!', 'I promised her a painting, said Chloe, and I cannot paint white on white. Use a pencil, said Mike. A birthday is not gray, said Chloe.', 'At lunch her mom sliced a bowl of cooked beets, and Chloe carried the bowl to the table. When she looked down, her fingers were pink. She wiped them on her paper napkin, and they left a long pink stripe.', 'That is paint, said Chloe, staring at the stripe. That is beet, said Mike. But Chloe was already pressing a slice onto her paper, and it left a fat pink sun.', 'After that she looked at everything in a new way. What else would leave its color behind? Out in the yard she rubbed a dandelion on the paper, and it gave her yellow. A fistful of grass gave her a long green streak.', 'Mike rubbed his red toy truck on the paper, and nothing came off at all. Its red was staying on the truck. Then Chloe stirred a spoonful of dirt into a little water. Mud is not a color, said Mike. Mud is brown that nobody has asked yet, said Chloe.', 'She still had no black. Her mom said that the charcoal in the grill was cold from last night, and she broke off a small piece. It drew a line as black as a crow.', 'By supper the painting was done. A beet sun shone over yellow hills. A mud road ran through the green grass, and one charcoal crow sat on a fence.', 'Georgette held it up to the lamp, and then she held it up to her nose. It smells like lunch, she said. Chloe showed her ten pink fingers.', 'People painted this way long before anybody sold a box of paints, said Georgette. Deep in some caves there are animals painted with red earth and black charcoal. They are many thousands of years old, and you can see them still.', 'Chloe looked at her black thumb. So I did not find a new way, she said. No, said Georgette. You found the oldest way there is, and you found it by yourself.', 'Mike studied the mud road for a long time. All right, he said, mud is a color. It only wanted asking, said Chloe.', 'Her paint box stayed empty until Saturday, and she hardly missed it. She could not pass a puddle or a berry bush without wondering what color it was keeping.', 'Color was here long before paint boxes. Look around, and ask what leaves a mark.'], more: [{ serial: 'CS1080', after: 2, alt: 'A girl staring at a long pink stripe on a paper napkin, her fingertips pink, a bowl of sliced beets on the table' }, { serial: 'CS1081', after: 4, alt: 'A girl kneeling on the grass rubbing a dandelion on a sheet of paper, a yellow smear under it, a fat pink sun already on the paper' }, { serial: 'CS1082', after: 5, alt: 'A boy rubbing a red toy truck on a sheet of paper that stays clean, a girl beside him stirring mud in a cup with a spoon' }, { serial: 'CS1083', after: 8, alt: 'A woman in a red coat holding a painting up to her nose with her eyes shut, a girl beside her holding up ten pink fingers' }, { serial: 'CS1084', after: 11, alt: 'A boy bending close over a painting on a table and pointing at its mud road, a girl beside him with her arms folded and a grin, a woman in a red coat smiling behind them' }], audio: ['[sadly] Chloe opened her paint box, and it was a sorry sight. The red was a dry crumb, and the blue was a hole. Only white was left. And Georgette\'s birthday supper was tonight!', '[in a bright, quick voice] I promised her a painting, said Chloe, and I cannot paint white on white. [in a husky little voice] Use a pencil, said Mike. [in a bright, quick voice] A birthday is not gray, said Chloe.', '[calmly] At lunch her mom sliced a bowl of cooked beets, and Chloe carried the bowl to the table. When she looked down, her fingers were pink. She wiped them on her paper napkin, and they left a long pink stripe.', '[in a bright, quick voice] That is paint, said Chloe, staring at the stripe. [in a husky little voice] That is beet, said Mike. [excited] But Chloe was already pressing a slice onto her paper, and it left a fat pink sun.', '[eagerly] After that she looked at everything in a new way. What else would leave its color behind? Out in the yard she rubbed a dandelion on the paper, and it gave her yellow. A fistful of grass gave her a long green streak.', '[playful] Mike rubbed his red toy truck on the paper, and nothing came off at all. Its red was staying on the truck. Then Chloe stirred a spoonful of dirt into a little water. [in a husky little voice] Mud is not a color, said Mike. [in a bright, quick voice] Mud is brown that nobody has asked yet, said Chloe.', '[thoughtful] She still had no black. Her mom said that the charcoal in the grill was cold from last night, and she broke off a small piece. It drew a line as black as a crow.', '[calmly] By supper the painting was done. A beet sun shone over yellow hills. A mud road ran through the green grass, and one charcoal crow sat on a fence.', '[warmly] Georgette held it up to the lamp, and then she held it up to her nose. [in a warm, low voice] It smells like lunch, she said. [amused] Chloe showed her ten pink fingers.', '[in a warm, low voice] People painted this way long before anybody sold a box of paints, said Georgette. Deep in some caves there are animals painted with red earth and black charcoal. They are many thousands of years old, and you can see them still.', '[thoughtful] Chloe looked at her black thumb. [in a bright, quick voice] So I did not find a new way, she said. [in a warm, low voice] No, said Georgette. You found the oldest way there is, and you found it by yourself.', '[amused] Mike studied the mud road for a long time. [in a husky little voice] All right, he said, mud is a color. [in a bright, quick voice] It only wanted asking, said Chloe.', '[softly] Her paint box stayed empty until Saturday, and she hardly missed it. She could not pass a puddle or a berry bush without wondering what color it was keeping.', '[slowly, warmly] Color was here long before paint boxes. Look around, and ask what leaves a mark.'] },
+    'health-1': { title: 'Found you!', about: 'a garden full of good places to hide, a boy who was found first every time, a heart that thumped like somebody running down stairs, and a row of bean poles', art: 'CS1085', alt: 'A boy counting with his face against a pear tree in a garden, another boy running away fast toward a wheelbarrow, a woman in a red coat on a bench', cast: ['Frederick', 'Mike', 'Chloe', 'Georgette'], words: ['Frederick was good at a great many things, and hide and seek was not one of them. He was found first every time.', 'Stay inside the fence, said Georgette, and never hide in a thing with a door or a lid. Mike counted at the pear tree. Frederick ran his fastest to the far end of her garden and dived behind the wheelbarrow.', 'He crouched as small as he could. Puff, puff, puff, went his breath, and his heart thumped like somebody running down stairs. Found you, said Mike, in no time at all. You sound like a train!', 'The next round, Frederick picked a better place, behind the thick hedge. He ran even faster, to get there sooner, and he puffed even louder. Mike found him first again.', 'Frederick sat down on the bench and did what he did with every problem. He counted. With one hand flat on his chest, he felt the thumps come too fast to count. He waited, and they slowed.', 'It is not the place, he said. It is me. When I run, my heart and my breath get loud, and I hide while they are still shouting.', 'So the round after that he held his breath, to the count of eight. Out it burst, like a seal coming up for air, and Mike walked straight to it.', 'There had to be a way to turn himself down. Frederick thought about races. Nobody drops flat at the end of one. You walk slowly until your heart settles, and that is the cool-down. A long, slow breath out helps too.', 'He tried both. He ran only as far as the apple tree. From there he walked, as slowly as a cat, to the row of bean poles, and he breathed out long, three times. Under his hand his heart went thump, and a rest, and thump.', 'Mike came by and looked right at the beans. Frederick\'s heart gave one jump. He breathed out slowly, and Mike walked on and found Chloe by her giggle.', 'I give up! called Mike at last. Frederick stood up out of the beans, three steps from Mike\'s elbow, and Mike jumped like a frog.', 'How did you do that? asked Mike. You are the noisiest hider on the street. I was, said Frederick. I ran less, and I slowed down before I hid, so my heart had nothing left to shout about.', 'Then it was Frederick\'s turn to seek. He did not look anywhere at all. He stood quite still and listened for puffing, and he walked straight to the wheelbarrow.', 'Running makes your body loud, and slowing down makes it quiet again. So slow down before you need to be still.'], more: [{ serial: 'CS1086', after: 2, alt: 'A boy crouching behind a wheelbarrow, red in the face and puffing, another boy leaning over the top of it and pointing down at him' }, { serial: 'CS1087', after: 4, alt: 'A boy sitting on a garden bench with one hand flat on his chest and his eyes shut, counting' }, { serial: 'CS1088', after: 8, alt: 'A boy walking slowly on tiptoe from an apple tree toward a row of bean poles, breathing out with round cheeks' }, { serial: 'CS1089', after: 9, alt: 'A boy sitting very still among leafy bean poles with one hand on his chest, another boy walking past on the path and looking the other way' }, { serial: 'CS1090', after: 10, alt: 'A boy standing up out of a row of bean poles with a grin, another boy jumping in surprise beside him, a girl laughing' }], audio: ['[playful] Frederick was good at a great many things, and hide and seek was not one of them. He was found first every time.', '[in a warm, low voice] Stay inside the fence, said Georgette, and never hide in a thing with a door or a lid. [excited] Mike counted at the pear tree. Frederick ran his fastest to the far end of her garden and dived behind the wheelbarrow.', '[hushed] He crouched as small as he could. Puff, puff, puff, went his breath, and his heart thumped like somebody running down stairs. [in a husky little voice] Found you, said Mike, in no time at all. You sound like a train!', '[determined] The next round, Frederick picked a better place, behind the thick hedge. He ran even faster, to get there sooner, and he puffed even louder. [amused] Mike found him first again.', '[thoughtful] Frederick sat down on the bench and did what he did with every problem. He counted. With one hand flat on his chest, he felt the thumps come too fast to count. He waited, and they slowed.', '[in a soft, careful voice] It is not the place, he said. It is me. When I run, my heart and my breath get loud, and I hide while they are still shouting.', '[playful] So the round after that he held his breath, to the count of eight. Out it burst, like a seal coming up for air, and Mike walked straight to it.', '[curious] There had to be a way to turn himself down. Frederick thought about races. Nobody drops flat at the end of one. You walk slowly until your heart settles, and that is the cool-down. A long, slow breath out helps too.', '[hushed] He tried both. He ran only as far as the apple tree. From there he walked, as slowly as a cat, to the row of bean poles, and he breathed out long, three times. Under his hand his heart went thump, and a rest, and thump.', '[whispers, nervous] Mike came by and looked right at the beans. Frederick\'s heart gave one jump. He breathed out slowly, and Mike walked on and found Chloe by her giggle.', '[in a husky little voice] I give up! called Mike at last. [amused] Frederick stood up out of the beans, three steps from Mike\'s elbow, and Mike jumped like a frog.', '[in a husky little voice] How did you do that? asked Mike. You are the noisiest hider on the street. [in a soft, careful voice] I was, said Frederick. I ran less, and I slowed down before I hid, so my heart had nothing left to shout about.', '[playful] Then it was Frederick\'s turn to seek. He did not look anywhere at all. He stood quite still and listened for puffing, and he walked straight to the wheelbarrow.', '[slowly, warmly] Running makes your body loud, and slowing down makes it quiet again. So slow down before you need to be still.'] },
+    'tech-1': { title: 'The bell that rang for nobody', about: 'a new house with a doorbell, a grandpa at his crossword three steps away, a pot and a spoon, and a boy who stopped building to watch', art: 'CS1091', alt: 'Three boys on a front step, one pressing a doorbell, and through the window beside the door a grandpa in an armchair doing a crossword', cast: ['Mike', 'Frederick'], words: ['Dominik\'s grandpa had moved onto their street on Monday, and half his things were still in boxes. On Tuesday, Dominik, Mike and Frederick came to visit. Dominik pushed the doorbell. Ding-dong!', 'They waited. Through the window they could see Grandpa in his chair, three steps away, doing his crossword. Dominik rang again. Grandpa wrote in a word.', 'He is deaf, said Dominik, so that bell is no good to him. They waved their arms at the glass until Grandpa looked up by chance, laughed, and let them in.', 'Mike liked to mend things, and here was a thing to mend. He needs a louder bell, said Mike. He went back out and banged a pot with a spoon. A dog barked two houses away, and Grandpa filled in another word.', 'Louder is still a sound, said Frederick. Dominik thought of a string through the mail slot, with a little bell tied near Grandpa\'s chair. That is still a bell, said Frederick.', 'So Mike stopped building, and he watched. The cat crossed the rug, and Grandpa looked up. A truck rumbled by and shook the floor, and he looked up again.', 'He does not miss one thing that he can see or feel, said Mike. We keep making the door shout, and it has to wave at him!', 'They kept the string and threw out the bell. The string ran from the mail slot, over a hook, to a paper bird above Grandpa\'s crossword. Frederick pulled it ten times. The bird flapped nine times, so they moved the hook, and after that it flapped all ten.', 'Dominik went outside and pulled. Grandpa looked up at once, opened the door and bowed. Then he typed on his phone and held it out. It works, but it dives at my nose. Please hang it by the window.', 'They moved the bird. Grandpa watched them, smiling, and then he opened a box that nobody had unpacked. He lifted out a small white doorbell with a lamp on a cord. When he pushed its button, the lamp flashed.', 'You had one all along! said Dominik. Grandpa typed for a long time. Somebody made this for people who cannot hear a bell, and I think they watched first, the way you did. You three got there in one afternoon.', 'Mike turned the flashing bell over in his hands. Whoever made it had asked his very own question, long before he did. Who is it for?', 'Grandpa put up the flashing bell the next day, and he kept the bird as well. Now the lamp flashed and the bird flapped whenever they came. He typed that it was like living at a fair.', 'A tool is made for somebody. Watch the person first, and build it second.'], more: [{ serial: 'CS1092', after: 3, alt: 'A boy on a front step banging a pot with a spoon as hard as he can, a dog barking far down the street, a grandpa inside the window still looking at his crossword' }, { serial: 'CS1093', after: 5, alt: 'A boy sitting on a rug with his chin in his hands watching a grandpa, who has looked up from his crossword at a cat walking across the rug' }, { serial: 'CS1094', after: 7, alt: 'A paper bird hanging on a string above an armchair, a boy pulling the other end of the string, another boy steadying a hook on the wall' }, { serial: 'CS1095', after: 9, alt: 'A grandpa lifting a small white doorbell with a lamp on a cord out of a moving box, the lamp flashing, three boys staring' }, { serial: 'CS1096', after: 12, alt: 'A grandpa opening his front door to three boys with a bow, a lamp shining and a paper bird flapping by the window behind him' }], audio: ['[calmly] Dominik\'s grandpa had moved onto their street on Monday, and half his things were still in boxes. On Tuesday, Dominik, Mike and Frederick came to visit. Dominik pushed the doorbell. [a doorbell ringing] Ding-dong!', '[amused] They waited. Through the window they could see Grandpa in his chair, three steps away, doing his crossword. Dominik rang again. Grandpa wrote in a word.', '[in a clear, steady voice] He is deaf, said Dominik, so that bell is no good to him. [playful] They waved their arms at the glass until Grandpa looked up by chance, laughed, and let them in.', '[determined] Mike liked to mend things, and here was a thing to mend. [in a husky little voice] He needs a louder bell, said Mike. [amused] He went back out and banged a pot with a spoon. A dog barked two houses away, and Grandpa filled in another word.', '[in a soft, careful voice] Louder is still a sound, said Frederick. [calmly] Dominik thought of a string through the mail slot, with a little bell tied near Grandpa\'s chair. [in a soft, careful voice] That is still a bell, said Frederick.', '[thoughtful] So Mike stopped building, and he watched. The cat crossed the rug, and Grandpa looked up. A truck rumbled by and shook the floor, and he looked up again.', '[in a husky little voice] He does not miss one thing that he can see or feel, said Mike. We keep making the door shout, and it has to wave at him!', '[eagerly] They kept the string and threw out the bell. The string ran from the mail slot, over a hook, to a paper bird above Grandpa\'s crossword. Frederick pulled it ten times. The bird flapped nine times, so they moved the hook, and after that it flapped all ten.', '[excited] Dominik went outside and pulled. Grandpa looked up at once, opened the door and bowed. [calmly] Then he typed on his phone and held it out. It works, but it dives at my nose. Please hang it by the window.', '[calmly] They moved the bird. Grandpa watched them, smiling, and then he opened a box that nobody had unpacked. He lifted out a small white doorbell with a lamp on a cord. When he pushed its button, the lamp flashed.', '[in a clear, steady voice] You had one all along! said Dominik. [warmly] Grandpa typed for a long time. Somebody made this for people who cannot hear a bell, and I think they watched first, the way you did. You three got there in one afternoon.', '[thoughtful] Mike turned the flashing bell over in his hands. Whoever made it had asked his very own question, long before he did. Who is it for?', '[cheerful] Grandpa put up the flashing bell the next day, and he kept the bird as well. Now the lamp flashed and the bird flapped whenever they came. He typed that it was like living at a fair.', '[slowly, warmly] A tool is made for somebody. Watch the person first, and build it second.'] },
+    'speech-1': { title: 'Yep and nope', about: 'a watch whose hands never moved, a girl with a great many questions, a grandpa oiling a bicycle chain, and one question that was not like the others', art: 'CS1097', alt: 'A grandpa sitting on a back step oiling the chain of a small bike, an old watch on his wrist, a girl standing in front of him looking at the watch', cast: ['Chloe', 'Mike', 'Frederick'], words: ['Mike\'s grandpa wore a watch that did not go. Its hands said ten past six at breakfast, and they said ten past six at supper. Chloe had wondered about it for a whole year.', 'One Saturday she made up her mind to find out. Grandpa sat on the back step, oiling the chain of Mike\'s bike. Is your watch broken? asked Chloe. Yep, said Grandpa.', 'Do you know that it is broken? asked Chloe. Yep. Are you ever going to get it mended? Nope.', 'Chloe waited for more, and more did not come. She did not give up. Was the watch a present from somebody? Yep. Is it very old? Yep. Does it tick at all, even a little? Nope. Six questions, said Frederick, who was keeping score, and six words back.', 'You are wasting your time, said Mike. I know all about that watch, because his father gave it to him. Now I have seven facts, said Chloe, and I still have no story.', 'She sat down on the grass to think. Each of her questions was like a door on a chain. It opened a crack, yep or nope, and shut again.', 'She went back over them. Is, do, are, was, does. Every one of them could be answered with a single word. But could anybody answer how with one word?', 'She stood up. Grandpa, she said, how did you come to have your watch? Grandpa\'s hands stopped on the chain. He wiped them on a rag, taking his time, and he sat back against the door.', 'Well, now, he said. My father wore it every working day for thirty years, down at the rail yard. On his last day of work he wound it one more time and let it run down. It stopped the next evening at ten past six.', 'He said that a watch which had worked so hard had earned its rest. He gave it to me that same night. I could get it mended, but a mended watch would only tell me the time. This one tells me about him.', 'Nobody spoke. One question, said Frederick softly, and I stopped counting the words at sixty.', 'Mike was staring at his grandpa. I have known that watch my whole life, he said, and I never knew any of this. You never asked me how, said Grandpa, only if it was broken.', 'Chloe had her next one ready. What was the rail yard like? Grandpa looked at the bike, and then at the sky. Mike, he said, go and tell your dad that we will be late for lunch.', 'Some questions get one word, and some get a story. To get the story, ask how, or ask what it was like.'], more: [{ serial: 'CS1098', after: 3, alt: 'A boy holding up the notebook where he is keeping score, a row of pencil marks on its page, a girl beside him with her hands on her hips, a grandpa oiling a bike chain' }, { serial: 'CS1099', after: 5, alt: 'A girl sitting on the grass with her chin on her fists, thinking hard, a grandpa and a bike on the step behind her' }, { serial: 'CS1100', after: 7, alt: 'A grandpa sitting back against a door and wiping his hands on a rag, looking up at a girl who stands in front of him' }, { serial: 'CS1101', after: 9, alt: 'A grandpa holding out his wrist to show an old watch, a girl and two boys sitting close around him on the grass, listening' }, { serial: 'CS1102', after: 12, alt: 'A boy running toward a house and looking back over his shoulder, a grandpa on a step talking with his hands to a girl and a boy on the grass' }], audio: ['[curious] Mike\'s grandpa wore a watch that did not go. Its hands said ten past six at breakfast, and they said ten past six at supper. Chloe had wondered about it for a whole year.', '[determined] One Saturday she made up her mind to find out. Grandpa sat on the back step, oiling the chain of Mike\'s bike. [in a bright, quick voice] Is your watch broken? asked Chloe. [in a slow, gravelly voice] Yep, said Grandpa.', '[in a bright, quick voice] Do you know that it is broken? asked Chloe. [in a slow, gravelly voice] Yep. [in a bright, quick voice] Are you ever going to get it mended? [in a slow, gravelly voice] Nope.', '[amused] Chloe waited for more, and more did not come. [playful] She did not give up. Was the watch a present from somebody? Yep. Is it very old? Yep. Does it tick at all, even a little? Nope. [in a soft, careful voice] Six questions, said Frederick, who was keeping score, and six words back.', '[in a husky little voice] You are wasting your time, said Mike. I know all about that watch, because his father gave it to him. [in a bright, quick voice] Now I have seven facts, said Chloe, and I still have no story.', '[thoughtful] She sat down on the grass to think. Each of her questions was like a door on a chain. It opened a crack, yep or nope, and shut again.', '[hushed] She went back over them. Is, do, are, was, does. Every one of them could be answered with a single word. But could anybody answer how with one word?', '[in a bright, quick voice] She stood up. Grandpa, she said, how did you come to have your watch? [slowly] Grandpa\'s hands stopped on the chain. He wiped them on a rag, taking his time, and he sat back against the door.', '[in a slow, gravelly voice] Well, now, he said. My father wore it every working day for thirty years, down at the rail yard. On his last day of work he wound it one more time and let it run down. It stopped the next evening at ten past six.', '[in a slow, gravelly voice] He said that a watch which had worked so hard had earned its rest. He gave it to me that same night. I could get it mended, but a mended watch would only tell me the time. This one tells me about him.', '[hushed] Nobody spoke. [in a soft, careful voice] One question, said Frederick softly, and I stopped counting the words at sixty.', '[amazed] Mike was staring at his grandpa. [in a husky little voice] I have known that watch my whole life, he said, and I never knew any of this. [in a slow, gravelly voice] You never asked me how, said Grandpa, only if it was broken.', '[in a bright, quick voice] Chloe had her next one ready. What was the rail yard like? [amused] Grandpa looked at the bike, and then at the sky. [in a slow, gravelly voice] Mike, he said, go and tell your dad that we will be late for lunch.', '[slowly, warmly] Some questions get one word, and some get a story. To get the story, ask how, or ask what it was like.'] },
+    'writing-1': { title: 'And then?', about: 'a long drive to the lake, a little sister with nothing left to do, a story five words long, and a sun hat that fell off', art: 'CS1103', alt: 'A boy and a girl buckled into the back seat of a car beside a small girl in a car seat, the small girl with her arms folded, their dad at the wheel in front', cast: ['Mike', 'Chloe'], words: ['It was a long drive to the lake, and Mike\'s little sister had run out of things to do before the first stoplight. Tell me a story, she said from her car seat. A new one.', 'Mike was learning to write stories at school. He had his notebook and a pencil, so he wrote one on his knee and read it out. A dog had a ball. The end.', 'That is not a story, said his sister. Mike checked it over. It was a whole sentence, with a capital at the start, an end mark at the close and every word spelled right. It is so a story, he said.', 'Tell more about the dog, said Chloe, who was squeezed in beside him. So Mike added three words. A big brown dog had a red ball. The end. That is a picture of a dog, said his sister.', 'Mike added when and where. On Monday, in the park, a big brown dog had a red ball. And then? asked his sister. Nothing, said Mike. He has his ball, and he is happy. She turned away to the window.', 'Mike frowned at his page. What did her best stories have, the ones she asked for every night? There was the goat who could not get up the hill, and the truck that was stuck in the mud. Somebody always wanted something, and something always got in the way.', 'His dog had everything already. Nothing was the matter with him at all. So Mike wrote one small word after the ball, and he stopped right there and read it out. A big brown dog had a red ball, but.', 'But what? cried his sister, and she sat up so fast that her sun hat fell off. Mike wrote as quickly as he could. But a goose sat down on it, as if it were an egg.', 'His sister put both hands over her mouth. Chloe leaned in closer. In the front seat, Mike\'s dad turned the radio down. And then? said his sister.', 'So the dog lay down to wait, read Mike. But the goose would not get up, because she thought that the ball was hers. So the dog went and found her a round white stone, and she liked that even better.', 'The end, said Mike, and this time nobody argued. Again, said his sister. So he read it again, and it came out just the same, word for word. He had written it down.', 'She asked for it four times before the lake. After that she told it to her stuffed rabbit, and she did not leave out one but.', 'Somebody wants something, but something is in the way. Write the but, and the story begins.'], more: [{ serial: 'CS1104', after: 1, alt: 'A boy holding up a notebook with one short line of pencil scribble on it, a small girl in a car seat frowning at it' }, { serial: 'CS1105', after: 5, alt: 'A boy frowning at his notebook with a pencil against his chin, a small girl beside him looking away out of the car window' }, { serial: 'CS1106', after: 7, alt: 'A small girl sitting up straight in her car seat with her mouth open, her sun hat falling off, a boy beside her writing fast' }, { serial: 'CS1107', after: 9, alt: 'A big brown dog lying in the grass with its chin on its paws, watching a white goose that sits on a red ball' }, { serial: 'CS1108', after: 11, alt: 'A small girl in a car seat holding up her stuffed rabbit and telling it the story, a boy and a girl beside her smiling, their dad at the wheel and a lake ahead through the windshield' }], audio: ['[playful] It was a long drive to the lake, and Mike\'s little sister had run out of things to do before the first stoplight. [in a tiny, bossy voice] Tell me a story, she said from her car seat. A new one.', '[calmly] Mike was learning to write stories at school. He had his notebook and a pencil, so he wrote one on his knee and read it out. [in a husky little voice] A dog had a ball. The end.', '[in a tiny, bossy voice] That is not a story, said his sister. [doubtful] Mike checked it over. It was a whole sentence, with a capital at the start, an end mark at the close and every word spelled right. [in a husky little voice] It is so a story, he said.', '[in a bright, quick voice] Tell more about the dog, said Chloe, who was squeezed in beside him. [calmly] So Mike added three words. A big brown dog had a red ball. The end. [in a tiny, bossy voice] That is a picture of a dog, said his sister.', '[determined] Mike added when and where. On Monday, in the park, a big brown dog had a red ball. [in a tiny, bossy voice] And then? asked his sister. [in a husky little voice] Nothing, said Mike. He has his ball, and he is happy. [amused] She turned away to the window.', '[thoughtful] Mike frowned at his page. What did her best stories have, the ones she asked for every night? There was the goat who could not get up the hill, and the truck that was stuck in the mud. Somebody always wanted something, and something always got in the way.', '[hushed] His dog had everything already. Nothing was the matter with him at all. So Mike wrote one small word after the ball, and he stopped right there and read it out. [in a husky little voice] A big brown dog had a red ball, but.', '[in a tiny, bossy voice] But what? cried his sister, and she sat up so fast that her sun hat fell off. [excited] Mike wrote as quickly as he could. But a goose sat down on it, as if it were an egg.', '[amused] His sister put both hands over her mouth. Chloe leaned in closer. In the front seat, Mike\'s dad turned the radio down. [in a tiny, bossy voice] And then? said his sister.', '[in a husky little voice] So the dog lay down to wait, read Mike. But the goose would not get up, because she thought that the ball was hers. So the dog went and found her a round white stone, and she liked that even better.', '[pleased] The end, said Mike, and this time nobody argued. [in a tiny, bossy voice] Again, said his sister. [calmly] So he read it again, and it came out just the same, word for word. He had written it down.', '[warmly] She asked for it four times before the lake. After that she told it to her stuffed rabbit, and she did not leave out one but.', '[slowly, warmly] Somebody wants something, but something is in the way. Write the but, and the story begins.'] },
 };
 function masteryStoryFor(courseId) { return MASTERY_STORIES[courseId] || null; }
 function longStoryFor(storyId) {
@@ -158550,7 +158685,7 @@ function PinInput({ value, onChange, placeholder, style, onEnter = null }) {
             timer.current = setTimeout(() => setReveal(false), 900);
         } }));
 }
-const BUILD_STAMP = '2026-12-31 10:10 AM CST';
+const BUILD_STAMP = '2026-12-31 10:33 PM CST';
 function ContactLine({ onOpen, inline = false }) {
     const [own, setOwn] = (0, react_1.useState)(false);
     return (react_1.default.createElement(react_1.default.Fragment, null,
@@ -195050,10 +195185,118 @@ function SkillIcon({ skill, size = 40 }) {
             react_1.default.createElement("circle", { cx: "68", cy: "50", r: "20", fill: SWATCH.yellow }),
             [[24, 45], [34, 45], [60, 45], [70, 45]].map(([x, y]) => react_1.default.createElement("circle", { key: `${x}${y}`, cx: x, cy: y, r: "2.6", fill: B.ink })),
             react_1.default.createElement("path", { d: "M23 56q9 8 18 0M59 56q9 8 18 0", fill: "none", stroke: B.ink, strokeWidth: "2.6", strokeLinecap: "round" })),
+        Time: react_1.default.createElement("g", null,
+            react_1.default.createElement("circle", { cx: "50", cy: "50", r: "36", fill: "#FFFFFF", stroke: g, strokeWidth: "8" }),
+            react_1.default.createElement("path", { d: "M50 28V50L65 60", fill: "none", stroke: B.ink, strokeWidth: "7", strokeLinecap: "round", strokeLinejoin: "round" })),
+        Light: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 4V13M16 18L23 25M84 18L77 25M5 50H14M95 50H86", stroke: C.gold, strokeWidth: "6", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M36 70C36 60 27 57 27 44a23 23 0 0146 0C73 57 64 60 64 70Z", fill: SWATCH.yellow }),
+            react_1.default.createElement("rect", { x: "37", y: "74", width: "26", height: "8", rx: "3", fill: "#8A9399" }),
+            react_1.default.createElement("rect", { x: "41", y: "85", width: "18", height: "7", rx: "3", fill: "#8A9399" })),
+        Sky: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M64 6V13M37 14L42 20M91 14L86 20M95 41H88", stroke: C.gold, strokeWidth: "6", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "64", cy: "40", r: "20", fill: SWATCH.yellow }),
+            react_1.default.createElement("path", { d: "M24 84a17 17 0 01-1-34 23 23 0 0143-4 19 19 0 0112 38Z", fill: "#7FB2DD" })),
+        Moving: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M8 88V44L94 88Z", fill: g }),
+            react_1.default.createElement("circle", { cx: "48", cy: "45", r: "16", fill: SWATCH.red }),
+            react_1.default.createElement("path", { d: "M12 24L28 32M22 10L40 19", stroke: C.gold, strokeWidth: "6", strokeLinecap: "round" })),
+        'Finding out': react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M62 62L86 86", stroke: C.gold, strokeWidth: "13", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "42", cy: "42", r: "28", fill: "#D5E9F6", stroke: g, strokeWidth: "8" }),
+            react_1.default.createElement("path", { d: "M28 40a15 15 0 0112-12", fill: "none", stroke: "#FFFFFF", strokeWidth: "6", strokeLinecap: "round" })),
+        'Living things': react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 80V40", stroke: "#4E8B52", strokeWidth: "7", strokeLinecap: "round" }),
+            react_1.default.createElement("path", { d: "M50 52C26 54 14 42 12 24 36 22 50 32 50 52Z", fill: SWATCH.green }),
+            react_1.default.createElement("path", { d: "M50 42C50 22 64 12 88 12 88 32 74 44 50 42Z", fill: "#79B36F" }),
+            react_1.default.createElement("path", { d: "M14 92a36 18 0 0172 0Z", fill: "#9A6B45" })),
+        'Our Earth': react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M4 84L36 24 60 68 70 52 96 84Z", fill: "#8A9399" }),
+            react_1.default.createElement("path", { d: "M36 24L23 48 32 44 38 51 49 48Z", fill: "#FFFFFF", stroke: "#8A9399", strokeWidth: "3", strokeLinejoin: "round" }),
+            react_1.default.createElement("rect", { x: "4", y: "82", width: "92", height: "12", rx: "5", fill: "#9A6B45" })),
+        Building: react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "12", y: "54", width: "36", height: "36", rx: "5", fill: SWATCH.blue }),
+            react_1.default.createElement("rect", { x: "52", y: "54", width: "36", height: "36", rx: "5", fill: SWATCH.red }),
+            react_1.default.createElement("rect", { x: "32", y: "14", width: "36", height: "36", rx: "5", fill: SWATCH.yellow })),
+        'My world': react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "18", y: "46", width: "64", height: "44", rx: "4", fill: SWATCH.yellow }),
+            react_1.default.createElement("path", { d: "M6 50L50 10 94 50Z", fill: SWATCH.red }),
+            react_1.default.createElement("path", { d: "M41 90V72a9 9 0 0118 0V90Z", fill: "#7A4E2D" })),
+        Art: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 10C24 10 6 28 6 50s18 40 42 40c8 0 10-6 7-12-4-8 1-16 11-16h12c10 0 16-6 16-16C94 26 76 10 50 10Z", fill: "#D9A877" }),
+            react_1.default.createElement("circle", { cx: "28", cy: "46", r: "8", fill: SWATCH.red }),
+            react_1.default.createElement("circle", { cx: "44", cy: "28", r: "8", fill: SWATCH.yellow }),
+            react_1.default.createElement("circle", { cx: "67", cy: "31", r: "8", fill: SWATCH.blue }),
+            react_1.default.createElement("circle", { cx: "30", cy: "67", r: "8", fill: SWATCH.green })),
+        Music: react_1.default.createElement("g", { fill: C.gold },
+            react_1.default.createElement("path", { d: "M36 22L84 12V26L36 36Z" }),
+            react_1.default.createElement("path", { d: "M36 24V74M81 16V66", stroke: C.gold, strokeWidth: "6" }),
+            react_1.default.createElement("ellipse", { cx: "26", cy: "76", rx: "14", ry: "11" }),
+            react_1.default.createElement("ellipse", { cx: "71", cy: "68", rx: "14", ry: "11" })),
+        Pretending: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M12 76L8 28 32 48 50 16 68 48 92 28 88 76Z", fill: SWATCH.yellow }),
+            react_1.default.createElement("rect", { x: "12", y: "76", width: "76", height: "12", rx: "4", fill: C.gold }),
+            react_1.default.createElement("circle", { cx: "50", cy: "62", r: "7", fill: SWATCH.red }),
+            react_1.default.createElement("circle", { cx: "28", cy: "64", r: "5", fill: SWATCH.blue }),
+            react_1.default.createElement("circle", { cx: "72", cy: "64", r: "5", fill: SWATCH.blue })),
+        'My body': react_1.default.createElement("g", null,
+            react_1.default.createElement("circle", { cx: "50", cy: "20", r: "14", fill: g }),
+            react_1.default.createElement("path", { d: "M50 40V62M50 46L20 28M50 46L80 28M50 62L30 92M50 62L70 92", fill: "none", stroke: g, strokeWidth: "11", strokeLinecap: "round", strokeLinejoin: "round" })),
+        Writing: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M24 62L66 20 80 34 38 76Z", fill: SWATCH.yellow }),
+            react_1.default.createElement("path", { d: "M66 20L74 12a5 5 0 017 0L88 19a5 5 0 010 7L80 34Z", fill: "#E58C8C" }),
+            react_1.default.createElement("path", { d: "M24 62L38 76 14 86Z", fill: "#E9C9A0" }),
+            react_1.default.createElement("path", { d: "M19 74L26 81 14 86Z", fill: B.ink }),
+            react_1.default.createElement("path", { d: "M44 90H88", stroke: g, strokeWidth: "6", strokeLinecap: "round" })),
+        Math: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M27 12V42M12 27H42M58 27H88M15 61L39 85M39 61L15 85M58 65H88M58 82H88", stroke: g, strokeWidth: "9", strokeLinecap: "round" })),
+        Reading: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M50 26C38 16 22 14 6 18V80C22 76 38 78 50 88Z", fill: SWATCH.blue }),
+            react_1.default.createElement("path", { d: "M50 26C62 16 78 14 94 18V80C78 76 62 78 50 88Z", fill: "#7FB2DD" }),
+            react_1.default.createElement("path", { d: "M16 34Q28 32 40 39M16 48Q28 46 40 53M60 39Q72 32 84 34M60 53Q72 46 84 48", fill: "none", stroke: "#FFFFFF", strokeWidth: "4.5", strokeLinecap: "round" })),
+        Science: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M40 12V40L16 80a8 8 0 007 12H77a8 8 0 007-12L60 40V12Z", fill: "#D5E9F6" }),
+            react_1.default.createElement("path", { d: "M31 56H69L84 80a8 8 0 01-7 12H23a8 8 0 01-7-12Z", fill: SWATCH.green }),
+            react_1.default.createElement("path", { d: "M33 12H67", stroke: C.gold, strokeWidth: "8", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "42", cy: "74", r: "6", fill: "#FFFFFF" }),
+            react_1.default.createElement("circle", { cx: "59", cy: "67", r: "4", fill: "#FFFFFF" })),
+        History: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M8 36L50 10 92 36Z", fill: C.gold }),
+            react_1.default.createElement("path", { d: "M22 42V76M41 42V76M59 42V76M78 42V76", stroke: "#B9A27C", strokeWidth: "10" }),
+            react_1.default.createElement("rect", { x: "8", y: "78", width: "84", height: "12", rx: "3", fill: C.gold })),
+        Technology: react_1.default.createElement("g", null,
+            react_1.default.createElement("rect", { x: "16", y: "18", width: "68", height: "48", rx: "7", fill: "#8A9399" }),
+            react_1.default.createElement("rect", { x: "23", y: "25", width: "54", height: "34", rx: "3", fill: "#D5E9F6" }),
+            react_1.default.createElement("path", { d: "M43 33L58 42 43 51Z", fill: SWATCH.blue }),
+            react_1.default.createElement("path", { d: "M6 72H94L88 84H12Z", fill: "#6D767C" })),
+        Health: react_1.default.createElement("path", { d: "M50 88C18 64 8 48 8 34a21 21 0 0142-6 21 21 0 0142 6C92 48 82 64 50 88Z", fill: SWATCH.red }),
+        Economics: react_1.default.createElement("g", null,
+            react_1.default.createElement("ellipse", { cx: "38", cy: "76", rx: "28", ry: "12", fill: "#B98A1E" }),
+            react_1.default.createElement("ellipse", { cx: "38", cy: "66", rx: "28", ry: "12", fill: SWATCH.yellow }),
+            react_1.default.createElement("ellipse", { cx: "38", cy: "54", rx: "28", ry: "12", fill: "#B98A1E" }),
+            react_1.default.createElement("ellipse", { cx: "38", cy: "44", rx: "28", ry: "12", fill: SWATCH.yellow }),
+            react_1.default.createElement("circle", { cx: "74", cy: "34", r: "20", fill: SWATCH.yellow, stroke: "#B98A1E", strokeWidth: "5" })),
+        Philosophy: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M30 34a20 20 0 1131 17C52 57 50 61 50 68", fill: "none", stroke: C.gold, strokeWidth: "11", strokeLinecap: "round" }),
+            react_1.default.createElement("circle", { cx: "50", cy: "86", r: "7.5", fill: C.gold })),
+        Psychology: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M46 10C24 10 12 26 12 44c0 14 6 22 14 28V92H62V80h8c6 0 9-4 9-10V60l9-4-9-17C77 20 64 10 46 10Z", fill: g }),
+            react_1.default.createElement("path", { d: "M45 62C32 52 28 46 28 40a9 9 0 0117-4 9 9 0 0117 4C62 46 58 52 45 62Z", fill: "#FFFFFF" })),
+        Speech: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M18 14H82a10 10 0 0110 10V58a10 10 0 01-10 10H46L26 88V68H18A10 10 0 018 58V24A10 10 0 0118 14Z", fill: g }),
+            [30, 50, 70].map((x) => react_1.default.createElement("circle", { key: x, cx: x, cy: "41", r: "6", fill: "#FFFFFF" }))),
+        Agriculture: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M12 48L50 14 88 48V90H12Z", fill: SWATCH.red }),
+            react_1.default.createElement("path", { d: "M34 90V60H66V90M34 60L66 90M66 60L34 90", fill: "none", stroke: "#FFFFFF", strokeWidth: "5", strokeLinejoin: "round" })),
+        Business: react_1.default.createElement("g", null,
+            react_1.default.createElement("path", { d: "M36 30V20a6 6 0 016-6H58a6 6 0 016 6V30", fill: "none", stroke: "#7A4E2D", strokeWidth: "7" }),
+            react_1.default.createElement("rect", { x: "8", y: "30", width: "84", height: "56", rx: "8", fill: "#9A6B45" }),
+            react_1.default.createElement("path", { d: "M8 56H92", stroke: "#7A4E2D", strokeWidth: "5" }),
+            react_1.default.createElement("rect", { x: "42", y: "49", width: "16", height: "14", rx: "3", fill: SWATCH.yellow })),
     }[skill];
     if (!body)
         return null;
-    return react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, "aria-hidden": "true", style: { display: 'block', flexShrink: 0 } }, body);
+    return react_1.default.createElement("svg", { viewBox: "0 0 100 100", width: size, height: size, "data-skill-icon": skill, "aria-hidden": "true", style: { display: 'block', flexShrink: 0 } }, body);
 }
 const REPLACE_NOTE = "To be replaced with Mikey's provided image.";
 function thingStandIn(picture) {
@@ -197066,7 +197309,7 @@ g[role="button"] { -webkit-tap-highlight-color: transparent; }
   @media (prefers-reduced-motion: reduce) { .edu-sparkle { display: none; } }
   .edu-fit { display: block; width: 100%; min-width: 0; } .edu-fit > svg { width: 100%; height: auto; }
   html[data-theme="dark"] .edu-colorwash-soft { background-image: linear-gradient(120deg, #3D3417, #43291E, #432329, #30264A, #1C2E45, #1E3827, #3D3417); }
-  /* With motion off, the soft wash behind Let's Color's and Let's Play's tiles shows all its jewel tones at once, as the bright
+  /* With motion off, the soft wash behind Let's Play's tiles shows all its jewel tones at once, as the bright
      wash does (pass MH), rather than freezing on its first, olive end. The light theme keeps its look. */
   @media (prefers-reduced-motion: reduce) { html[data-theme="dark"] .edu-colorwash-soft { background-size: 100% 100%; background-position: 50% 50%; } }
   /* The dark theme prints as ink on white paper. Since round three's screen read (pass MS) a gradient goes too, which a background
@@ -197853,6 +198096,62 @@ function StoryCover({ serial, title, label, onClick, disabled = false, attrs = n
                     react_1.default.createElement("path", { d: "M12 7C10 5.6 7 5.1 3.5 5.6v12.2c3.5-.5 6.5 0 8.5 1.4 2-1.4 5-1.9 8.5-1.4V5.6C17 5.1 14 5.6 12 7z", fill: "none", stroke: C.onAccent, strokeWidth: "2", strokeLinejoin: "round" }),
                     react_1.default.createElement("path", { d: "M12 7v12.2", fill: "none", stroke: C.onAccent, strokeWidth: "2", strokeLinecap: "round" })))),
         react_1.default.createElement("span", { style: { fontSize: 13, fontWeight: 600, color: C.ink, textAlign: 'center', lineHeight: 1.25, textWrap: 'balance' } }, title)));
+}
+function PlayWash() { return react_1.default.createElement("span", { "aria-hidden": "true", "data-play-wash": "", style: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: 'rgba(150,158,152,0.72)' } }); }
+const withItsWord = (text) => String(text).replace(/(\d+) (?=minute)/g, '$1\u00a0');
+function PlayBar({ seconds, height = 10, slides = false }) {
+    return (react_1.default.createElement("div", { style: { height, borderRadius: 999, background: C.line, overflow: 'hidden' } },
+        react_1.default.createElement("div", { "data-play-left": seconds, style: { height: '100%', width: `${Math.min(100, Math.max(0, (seconds / PLAY_HELD_SECONDS) * 100))}%`, background: `linear-gradient(90deg, ${CRAYONS[0]}, ${CRAYONS[3]}, ${CRAYONS[4]})`, transition: slides ? 'width 1s linear' : 'none' } })));
+}
+function PlaySwitch({ sides, side, onPick }) {
+    return (react_1.default.createElement("div", { role: "group", "aria-label": "Games or coloring", "data-play-switch": side, style: { background: C.mode === 'dark' ? C.surface : C.greenSoft, padding: '14px 14px 0' } },
+        react_1.default.createElement("div", { style: { display: 'flex', gap: 4, maxWidth: 420, margin: '0 auto', padding: 4, borderRadius: 18, border: `2px solid ${C.green}`, background: C.mode === 'dark' ? C.bg : C.surface } }, sides.map((x) => {
+            const on = x.id === side;
+            return (react_1.default.createElement("button", { key: x.id, type: "button", "aria-pressed": on, "data-play-side": x.id, onClick: () => { speak(x.name); onPick(x.id); }, className: "edu-press", style: { fontFamily: FONT, flex: '1 1 0', minWidth: 0, minHeight: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: 6, borderRadius: 13, border: 'none', cursor: 'pointer', fontSize: 18, fontWeight: 700, background: on ? C.green : 'transparent', color: on ? C.onAccent : C.ink } },
+                react_1.default.createElement("svg", { viewBox: "4 4 40 40", width: "34", height: "34", "aria-hidden": "true", style: { background: C.paperBoard, borderRadius: 9, flex: 'none' } }, x.id === 'games' ? react_1.default.createElement(PlayBall, { x: 24, y: 24, r: 15 }) : react_1.default.createElement(PlayCrayon, { x: 24, y: 24 })),
+                x.name));
+        }))));
+}
+function PlayBall({ x, y, r }) { const k = r / 11; return react_1.default.createElement("g", { transform: `translate(${x} ${y}) scale(${k})` },
+    react_1.default.createElement("circle", { r: "11", fill: CRAYONS[4], stroke: B.ink, strokeWidth: "1.8" }),
+    react_1.default.createElement("path", { d: "M-10.5 -3 Q0 3 10.5 -3 M0 -11 Q-6 0 0 11", fill: "none", stroke: "#FFFFFF", strokeWidth: "2.2" })); }
+function PlayCrayon({ x, y }) { return react_1.default.createElement("g", { transform: `translate(${x} ${y}) rotate(38) translate(-33 -20)` },
+    react_1.default.createElement("rect", { x: "28.5", y: "12", width: "9", height: "24", rx: "1.5", fill: CRAYONS[0], stroke: B.ink, strokeWidth: "1.8" }),
+    react_1.default.createElement("path", { d: "M29.5 12 L33 4 L36.5 12 Z", fill: CRAYONS[0], stroke: B.ink, strokeWidth: "1.8", strokeLinejoin: "round" }),
+    react_1.default.createElement("path", { d: "M28.5 17 H37.5 M28.5 31 H37.5", stroke: B.ink, strokeWidth: "1.4" })); }
+function PlayStrip({ words, seconds = 0, waiting = false, young = false, next = null, onNext = null, busy = false }) {
+    (0, react_1.useEffect)(() => { if (young && waiting)
+        speak(words); }, []);
+    const go = waiting && next ? `Go to your next lesson, ${titleCase(next.title)}` : '';
+    return (react_1.default.createElement("div", { ...(waiting ? { 'data-play-wait': '' } : { 'data-play-time': seconds }), style: { background: C.mode === 'dark' ? C.surface : C.greenSoft, color: C.ink, padding: '14px 16px', textAlign: 'center' } },
+        !waiting && react_1.default.createElement("div", { style: { maxWidth: 280, margin: '0 auto 10px' } },
+            react_1.default.createElement(PlayBar, { seconds: seconds })),
+        react_1.default.createElement("p", { style: { margin: 0, fontSize: young ? 20 : 16, fontWeight: 600, lineHeight: 1.4, textWrap: 'balance' } }, withItsWord(words)),
+        young ? (react_1.default.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, marginTop: 12 } },
+            react_1.default.createElement(SpeakButton, { mini: true, text: words, label: "Hear it" }),
+            go && react_1.default.createElement("button", { type: "button", "data-play-wait-next": "", onClick: onNext, disabled: busy, "aria-label": go, className: "edu-press edu-pulse", style: { width: 72, height: 72, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.gold, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
+                react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "38", height: "38", "aria-hidden": "true" },
+                    react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }))))) : go && react_1.default.createElement("div", { "data-play-wait-next": "", style: { marginTop: 12 } },
+            react_1.default.createElement(Btn, { onClick: onNext, disabled: busy },
+                "Next: ",
+                titleCase(next.title)))));
+}
+function PlayNewsLine({ news }) {
+    if (!news)
+        return null;
+    const good = news.kind === 'unlocked' || news.kind === 'full';
+    return react_1.default.createElement("p", { "data-play-news": news.kind, style: { fontSize: good ? 18 : 16, margin: '12px 0 0', textAlign: 'center', textWrap: 'balance', ...(good ? { fontWeight: 700, color: C.green } : { color: C.muted }) } }, withItsWord(news.line));
+}
+function ShelfButton({ young = false, onClick, busy = false }) {
+    if (!young)
+        return react_1.default.createElement("div", { "data-play-shelf-way": "", className: "edu-no-print", style: { textAlign: 'center' } },
+            react_1.default.createElement(Btn, { kind: "secondary", onClick: onClick, disabled: busy }, "Let's Play"));
+    return (react_1.default.createElement("div", { "data-play-shelf-way": "", className: "edu-no-print", style: { display: 'flex', justifyContent: 'center', margin: '18px auto 14px' } },
+        react_1.default.createElement("button", { type: "button", onClick: onClick, disabled: busy, className: "edu-press", style: { fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 10, padding: '6px 16px 6px 8px', borderRadius: 14, background: C.surface, color: C.ink, border: `2px solid ${C.green}`, fontSize: 16, fontWeight: 600, cursor: 'pointer' } },
+            react_1.default.createElement("svg", { viewBox: "0 0 48 48", width: "44", height: "44", "aria-hidden": "true", style: { background: C.paperBoard, borderRadius: 9 } },
+                react_1.default.createElement(PlayBall, { x: 17, y: 30, r: 11 }),
+                react_1.default.createElement(PlayCrayon, { x: 33, y: 20 })),
+            "Let's Play")));
 }
 function HomeButton({ onClick, disabled = false, invite = false, label = 'Return Home', attrs = null }) {
     return (react_1.default.createElement("button", { type: "button", onClick: onClick, disabled: disabled, "aria-label": label, ...(attrs || {}), className: invite && !disabled ? 'edu-press edu-pulse' : 'edu-press', style: { fontFamily: FONT, display: 'block', width: '100%', minHeight: 58, padding: '14px 18px', borderRadius: 14, border: `2px solid ${C.green}`, background: C.green, color: C.onAccent, fontSize: 19, fontWeight: 700, cursor: disabled ? 'default' : 'pointer', opacity: disabled ? 0.5 : 1 } }, label));
@@ -205665,8 +205964,8 @@ function gcSource(key, samples, at) {
     return gcStart(gcBuffers[key], at);
 }
 function gcStart(buffer, at) { const n = tapAudio.createBufferSource(); n.buffer = buffer; n.connect(tapAudio.destination); n.start(tapAudio.currentTime + 0.01 + at / 1000); gcPlaying.push(n); n.onended = () => { gcPlaying = gcPlaying.filter((x) => x !== n); }; }
-function playBeats(list) {
-    if (demoMute !== 0)
+function playBeats(list, own = false) {
+    if (demoMute !== 0 && !own)
         return;
     try {
         (window.__eduBeats = window.__eduBeats || []).push(list.map((x) => x.s).join(''));
@@ -205694,6 +205993,12 @@ function useGcLater() {
     const after = (line, fn, opts) => { list.current.push(afterSaid(line, fn, opts)); };
     (0, react_1.useEffect)(() => clear, []);
     return { later, after, clear };
+}
+function useDemoBeat(boxRef, demo, play) {
+    const now = (0, react_1.useRef)(play);
+    now.current = play;
+    (0, react_1.useEffect)(() => { const el = boxRef.current; if (!demo || !el)
+        return undefined; const on = (e) => { e.detail.ms = now.current(); }; el.addEventListener('edu-demo-beat', on); return () => el.removeEventListener('edu-demo-beat', on); }, [demo]);
 }
 function useGcWidth(start = 300) {
     const ref = (0, react_1.useRef)(null);
@@ -205924,6 +206229,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
         return;
     } hear(beats[j], voice ? 'Listen!' : 'Watch!'); };
     (0, react_1.useEffect)(() => { slips.current = []; open(0); return clear; }, [beats]);
+    useDemoBeat(boxRef, demo, () => { const list = drumTimes(row); const ms = row.length * DRUM_STEP_MS; to('hear'); setLine(voice ? 'Listen!' : 'Watch!'); playBeats(list, true); list.forEach((x) => { later(() => setLit(x), x.at); later(() => setLit(null), x.at + DRUM_STEP_MS - 130); }); later(() => { to('copy'); setLine('Your turn! Copy the beat.'); }, ms); return ms + 250; });
     const song = () => {
         clear();
         to('song');
@@ -205940,7 +206246,7 @@ function DrumGame({ round, onScore = null, demo = false }) {
     const tap = (s) => {
         if (turnNow.current !== 'copy')
             return;
-        playBeats([{ s, at: 0 }]);
+        playBeats([{ s, at: 0 }], demo);
         setLit({ s, i: -1 });
         later(() => setLit((x) => (x && x.i === -1 && x.s === s ? null : x)), 220);
         if (row[nNow.current] !== s) {
@@ -206056,6 +206362,7 @@ function BandGame({ round, onScore = null, demo = false }) {
     else
         song(); };
     const show = (c, then) => { to('show'); setMarks(null); setTaps([]); playBeats([...[0, 1, 2, 3].map((i) => ({ s: 'k', at: i * c.beat })), ...bandOnsets(c.signs).map((o) => ({ s: 'd', at: o.at * c.beat }))]); lights(c.beat); later(then, 4.4 * c.beat); };
+    useDemoBeat(boxRef, demo, () => { to('show'); playBeats([...[0, 1, 2, 3].map((i) => ({ s: 'k', at: i * q.beat })), ...bandOnsets(q.signs).map((o) => ({ s: 'd', at: o.at * q.beat }))], true); lights(q.beat); later(() => to('play'), 4 * q.beat); return 4 * q.beat + 250; });
     const judge = () => {
         const r = bandJudge(q.signs, q.beat, tapped.current);
         setMarks(r.marks);
@@ -206081,7 +206388,7 @@ function BandGame({ round, onScore = null, demo = false }) {
         const now = performance.now();
         setHit(true);
         later(() => setHit(false), 110);
-        playBeats([{ s: 'd', at: 0 }]);
+        playBeats([{ s: 'd', at: 0 }], demo);
         tapped.current = [...tapped.current, now];
         const first = tapped.current[0];
         if (demo) {
@@ -208131,6 +208438,14 @@ function makeDemoHands(stage, pointer, ring, keycap, alive, note, hush) {
                 ok = await point(await waitFor('[data-demo-replay]'));
             else if (act === 'speaker')
                 ok = await point(outside('[data-intro-speaker]'));
+            else if (act === 'beat') {
+                const box = stage.querySelector('.edu-game-box');
+                const ask = { ms: 0 };
+                if (box)
+                    box.dispatchEvent(new CustomEvent('edu-demo-beat', { detail: ask }));
+                ok = ask.ms > 0;
+                await wait(ask.ms);
+            }
             else if (act === 'wait') {
                 await wait(line.ms || 1000);
                 ok = true;
@@ -208260,7 +208575,14 @@ function GameIntro({ game, Game, gameProps, onEnd, onSize = null }) {
                     over = true;
                     done();
                 } }; stopVoice = speakSequence([line.say], () => { }, end, [line.key], { intro: true, pause: restBefore(INTRO_PAUSE_MS) }); setTimeout(end, introReadMs(line.say) * 3); });
-                await Promise.all([said, hands(line, outside)]);
+                if (line.heard) {
+                    await said;
+                    if (!live)
+                        return;
+                    await hands(line, outside);
+                }
+                else
+                    await Promise.all([said, hands(line, outside)]);
                 const floor = introReadMs(line.say) * 0.6 * introPace() - (Date.now() - started);
                 if (floor > 0)
                     await new Promise((r) => setTimeout(r, floor));
@@ -208324,7 +208646,7 @@ function useBarSlidesAfterFirstFrame() {
     (0, react_1.useEffect)(() => { let next = 0; const first = requestAnimationFrame(() => { next = requestAnimationFrame(() => setSlides(true)); }); return () => { cancelAnimationFrame(first); cancelAnimationFrame(next); }; }, []);
     return slides;
 }
-function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScore = null, best = null, young = false, grade = null, intro = true, onPhase = null }) {
+function GamePad({ game, name, secondsLeft, onClose, modules = [], onScore = null, best = null, young = false, grade = null, intro = true, onPhase = null }) {
     const [round, setRound] = (0, react_1.useState)(1);
     const barSlides = useBarSlidesAfterFirstFrame();
     const [showHow, setShowHow] = (0, react_1.useState)(false);
@@ -208443,8 +208765,8 @@ function GamePad({ game, name, secondsLeft, total, onClose, modules = [], onScor
             react_1.default.createElement("button", { type: "button", "aria-label": "Close game", onClick: onClose, style: { ...iconBtn, margin: '0 -10px 0 0' } },
                 react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "32", height: "32", "aria-hidden": "true" },
                     react_1.default.createElement("path", { d: "M5 5 L19 19 M19 5 L5 19", fill: "none", stroke: "currentColor", strokeWidth: "3.4", strokeLinecap: "round" })))),
-        react_1.default.createElement("div", { style: { margin: '8px 0 12px', height: 10, borderRadius: 5, background: C.line, overflow: 'hidden' } },
-            react_1.default.createElement("div", { "data-play-left": secondsLeft, style: { height: '100%', width: `${Math.min(100, Math.max(0, (secondsLeft / total) * 100))}%`, background: `linear-gradient(90deg, ${CRAYONS[0]}, ${CRAYONS[3]}, ${CRAYONS[4]})`, transition: barSlides ? 'width 1s linear' : 'none' } })),
+        react_1.default.createElement("div", { style: { margin: '8px 0 12px' } },
+            react_1.default.createElement(PlayBar, { seconds: secondsLeft, slides: barSlides })),
         phase === 'intro' ? react_1.default.createElement(GameIntro, { game: game, Game: Game, gameProps: gameProps, onEnd: () => setPhase('ready'), onSize: (size) => { boardSize.current = size; } })
             : phase === 'ready' ? react_1.default.createElement(BeginCover, { onBegin: () => setPhase('play'), moving: gameMoves(game), size: boardSize.current })
                 : react_1.default.createElement(Game, { game: game, name: name, round: round, modules: modules, onScore: onScore, best: best, grade: grade }),
@@ -208979,7 +209301,11 @@ function GameThumb({ kind, game = null }) {
     return react_1.default.createElement("svg", { viewBox: "0 0 40 40", width: "100%", height: "100%", "aria-hidden": "true" }, body);
 }
 const colorKey = (studentId) => `edusphere_v1_coloring:${studentId}`;
-async function loadColorState(studentId) { return safeJson((await storageGet(colorKey(studentId))) || '{}') || {}; }
+async function loadColorState(studentId) {
+    const saved = safeJson((await storageGet(colorKey(studentId))) || '{}') || {};
+    return Object.fromEntries(Object.entries(saved).map(([key, entry]) => { if (!entry || typeof entry !== 'object')
+        return [key, entry]; const { left, restUntil, ...kept } = entry; return [key, kept]; }));
+}
 async function saveColorState(studentId, state) { return storageSet(colorKey(studentId), JSON.stringify(state)); }
 const NIBS = [0.7, 1.1, 1.5, 2.2, 3, 5];
 const PHONE_NIBS = [0.7, 1.5, 2.2, 3, 5];
@@ -209509,7 +209835,7 @@ function paperMove(pxPerMs) { if (paper)
     paper.gain.gain.setTargetAtTime(Math.min(0.3, pxPerMs * 0.25), paper.ctx.currentTime, 0.03); }
 function paperStop() { if (paper)
     paper.gain.gain.setTargetAtTime(0, paper.ctx.currentTime, 0.05); }
-function ColoringPad({ picture, name, secondsLeft, total, saved, onArt, onClose }) {
+function ColoringPad({ picture, name, secondsLeft, saved, onArt, onClose }) {
     const [crayon, setCrayon] = (0, react_1.useState)(CRAYONS[0]);
     const barSlides = useBarSlidesAfterFirstFrame();
     const [nib, setNib] = (0, react_1.useState)(NIB_DEFAULT);
@@ -209584,8 +209910,7 @@ function ColoringPad({ picture, name, secondsLeft, total, saved, onArt, onClose 
                 react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "32", height: "32", "aria-hidden": "true" },
                     react_1.default.createElement("path", { d: "M5 5 L19 19 M19 5 L5 19", fill: "none", stroke: "currentColor", strokeWidth: "3.4", strokeLinecap: "round" })))),
         typeof secondsLeft === 'number' && (react_1.default.createElement("div", { className: "edu-pad-bar edu-pad-col", style: { margin: '8px auto 12px' } },
-            react_1.default.createElement("div", { style: { height: 14, borderRadius: 999, background: C.line, overflow: 'hidden' } },
-                react_1.default.createElement("div", { style: { height: '100%', width: `${Math.min(100, Math.max(0, (secondsLeft / total) * 100))}%`, background: `linear-gradient(90deg, ${CRAYONS[0]}, ${CRAYONS[3]}, ${CRAYONS[4]})`, transition: barSlides ? 'width 1s linear' : 'none' } })))),
+            react_1.default.createElement(PlayBar, { seconds: secondsLeft, height: 14, slides: barSlides }))),
         react_1.default.createElement("div", { className: "edu-picture edu-pad-col", style: { position: 'relative', margin: '0 auto' } },
             BETTER_PAGES[picture] && !betterPainted(BETTER_PAGES[picture][0]) && react_1.default.createElement(ReplaceNote, { style: { top: 10, right: 12, zIndex: 2, background: C.paperBoard, padding: '1px 5px', borderRadius: 4 } }),
             react_1.default.createElement("svg", { ref: svgRef, viewBox: `${view.x} ${view.y} ${span} ${spanY}`, role: "img", "aria-label": `A ${picture} to color`, onPointerDown: start, onPointerMove: move, onPointerUp: stop, onPointerLeave: stop, style: { width: '100%', aspectRatio: `1 / ${tall}`, display: 'block', background: C.paperBoard, border: `2px solid ${C.line}`, borderRadius: 16, clipPath: 'inset(0 round 15px)', touchAction: freeDraw ? 'none' : 'auto' } },
@@ -210916,8 +211241,9 @@ function EduSphereScreens() {
     const [cheer, setCheer] = (0, react_1.useState)(0);
     const [record, setRecord] = (0, react_1.useState)(null);
     const [colorState, setColorState] = (0, react_1.useState)({});
-    const [colorLeft, setColorLeft] = (0, react_1.useState)(() => playSecondsFor(GRADES[0]));
-    const [colorNow, setColorNow] = (0, react_1.useState)(Date.now());
+    const [colorLeft, setColorLeft] = (0, react_1.useState)(PLAY_UNLOCK_SECONDS);
+    const colorLeftNow = (0, react_1.useRef)(colorLeft);
+    colorLeftNow.current = colorLeft;
     const colorArt = (0, react_1.useRef)({ fills: {}, strokes: [] });
     const colorStateNow = (0, react_1.useRef)(colorState);
     colorStateNow.current = colorState;
@@ -210930,64 +211256,83 @@ function EduSphereScreens() {
             return;
         const name = record.name;
         colorsReadFor.current = null;
-        loadColorState(name).then((state) => { colorsReadFor.current = name; setColorState(state); }, () => setColorState({}));
+        loadColorState(name).then((state) => {
+            colorsReadFor.current = name;
+            const open = record.preview ? null : visitLeftOpen(state, record.events);
+            const kept = { ...state, openVisit: null };
+            setColorState(kept);
+            if (open) {
+                addEvent(open);
+                saveColors(kept);
+            }
+        }, () => setColorState({}));
     }, [record && record.name]);
     const saveColors = (state) => { if (record && colorsReadFor.current === record.name)
         saveColorState(record.name, state); };
-    (0, react_1.useEffect)(() => { if (screen !== 'overview')
-        return undefined; const id = setInterval(() => setColorNow(Date.now()), 5000); return () => clearInterval(id); }, [screen]);
+    const visitNow = (0, react_1.useRef)(null);
     react_1.default.useLayoutEffect(() => {
         if (screen !== 'coloring' || !coloring || !record)
             return;
-        const topGrade = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-        setColorLeft(playSecondsAtOpen((colorState[coloring] || {}).left, topGrade));
+        const from = (record.preview ? 0 : clock.seconds) || PLAY_UNLOCK_SECONDS;
+        visitNow.current = { key: coloring, startedAt: new Date().toISOString(), from };
+        setColorLeft(from);
     }, [screen, coloring]);
+    const endVisit = (left) => {
+        const visit = visitNow.current;
+        const latest = colorStateNow.current;
+        visitNow.current = null;
+        if (!visit)
+            return false;
+        const state = { ...latest, openVisit: null, [coloring]: { ...(latest[coloring] || {}), art: keptArt(coloring, colorArt.current) } };
+        setColorState(state);
+        colorStateNow.current = state;
+        saveColors(state);
+        if (!record.preview)
+            addEvent(makeVisitEvent({ ...visit, seconds: visit.from - left, begun: gameBegun.current }, new Date().toISOString()));
+        setColoring(null);
+        setScreen('overview');
+        return true;
+    };
     (0, react_1.useEffect)(() => {
         if (screen !== 'coloring' || !coloring || !record)
             return undefined;
-        const topGrade = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-        const playSecs = playSecondsFor(topGrade);
-        const restMins = restMinutesFor(topGrade);
-        const id = setInterval(() => setColorLeft((n) => {
-            if (playPaused.current)
-                return n;
-            const next = n - 1;
+        const id = setInterval(() => {
+            if (playPaused.current || (typeof document !== 'undefined' && document.hidden))
+                return;
+            const next = colorLeftNow.current - 1;
             if (next <= 0) {
-                const latest = colorStateNow.current;
-                const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: playSecs, restUntil: Date.now() + restMins * 60000, art: keptArt(coloring, colorArt.current) } };
-                setColorState(state);
-                saveColors(state);
-                if (!record.preview)
-                    addEvent(coloring.startsWith('play:') ? makePlayedEvent(coloring.slice(5), new Date().toISOString(), gameBegun.current) : makeColoredEvent(coloring, new Date().toISOString()));
-                setColoring(null);
-                setScreen('overview');
-                return playSecs;
+                if (endVisitNow.current(0)) {
+                    setOpenSubject('__play');
+                    setPlaySide(coloring.startsWith('play:') ? 'games' : 'color');
+                    pendingScroll.current = { screen: 'overview', shelf: true };
+                }
+                return;
             }
-            if (next % 5 === 0) {
+            if (next % 5 === 0 && visitNow.current) {
+                const { from, ...visit } = visitNow.current;
                 const latest = colorStateNow.current;
-                const state = { ...latest, [coloring]: { ...(latest[coloring] || {}), left: next, art: keptArt(coloring, colorArt.current) } };
+                const state = { ...latest, openVisit: { ...visit, seconds: from - next, begun: gameBegun.current }, [coloring]: { ...(latest[coloring] || {}), art: keptArt(coloring, colorArt.current) } };
                 setColorState(state);
                 colorStateNow.current = state;
                 saveColors(state);
             }
-            return next;
-        }), 1000);
+            colorLeftNow.current = next;
+            setColorLeft(next);
+        }, 1000);
         return () => clearInterval(id);
     }, [screen, coloring]);
+    const endVisitNow = (0, react_1.useRef)(endVisit);
+    endVisitNow.current = endVisit;
     (0, react_1.useEffect)(() => () => { playPaused.current = false; gameBegun.current = false; }, [screen, coloring]);
     (0, react_1.useEffect)(() => { if (screen !== 'coloring')
         gameIntroNext.current = true; }, [screen]);
     const leaveColoring = () => {
-        if (record && coloring) {
-            const state = { ...colorState, [coloring]: { ...(colorState[coloring] || {}), left: colorLeft, art: keptArt(coloring, colorArt.current) } };
-            setColorState(state);
-            saveColors(state);
-            if (!record.preview)
-                addEvent(coloring.startsWith('play:') ? makePlayedEvent(coloring.slice(5), new Date().toISOString(), gameBegun.current) : makeColoredEvent(coloring, new Date().toISOString()));
+        if (record && coloring && endVisit(colorLeft))
+            pendingScroll.current = { screen: 'overview', place: overviewScroll.current };
+        else {
+            setColoring(null);
+            setScreen('overview');
         }
-        pendingScroll.current = { screen: 'overview', place: overviewScroll.current };
-        setColoring(null);
-        setScreen('overview');
     };
     const overviewScroll = (0, react_1.useRef)(0);
     const fromShelf = (0, react_1.useRef)(false);
@@ -211097,6 +211442,7 @@ function EduSphereScreens() {
     const [wonderLit, setWonderLit] = (0, react_1.useState)(-1);
     const [wonderStartedAt, setWonderStartedAt] = (0, react_1.useState)(0);
     const [openSubject, setOpenSubject] = (0, react_1.useState)(null);
+    const [playSide, setPlaySide] = (0, react_1.useState)('games');
     const [showFinished, setShowFinished] = (0, react_1.useState)(false);
     const progress = (0, react_1.useMemo)(() => (record ? deriveProgress(record.events) : null), [record]);
     const [licenses, setLicenses] = (0, react_1.useState)({});
@@ -211116,6 +211462,7 @@ function EduSphereScreens() {
     }, [record, roster]);
     const visibleCourses = (0, react_1.useMemo)(() => (record ? COURSES.filter((c) => (record.preview ? enabledCourseIds(record.events) : openCourseIds(enabledCourseIds(record.events), licensedFor(record.name))).includes(c.id)) : []), [record, licenses]);
     const visibleModules = (0, react_1.useMemo)(() => visibleCourses.flatMap((c) => c.modules), [visibleCourses]);
+    const clock = (0, react_1.useMemo)(() => playClock(record ? record.events : []), [record]);
     const subjects = (0, react_1.useMemo)(() => sortSubjects(visibleCourses.map((c) => c.subject)), [visibleCourses]);
     const earlyModuleIds = (0, react_1.useMemo)(() => visibleCourses.filter((c) => stageForGrade(c.grade) === 'early').flatMap((c) => c.modules.map((m) => m.id)), [visibleCourses]);
     const youngLearner = earlyModuleIds.length > 0 && earlyModuleIds.some((id) => !progress.masteredIds.includes(id));
@@ -211248,6 +211595,7 @@ function EduSphereScreens() {
         if (!name.trim())
             return;
         setOpenSubject(null);
+        setPlaySide('games');
         setShowFinished(false);
         setLastActive(0);
         setIdleWarning(false);
@@ -211354,6 +211702,7 @@ function EduSphereScreens() {
         const ids = COURSES.filter((c) => band && band.grades.includes(c.grade)).map((c) => c.id);
         const events = [makeCoursesEnabledEvent(ids, new Date().toISOString())];
         setOpenSubject(null);
+        setPlaySide('games');
         setShowFinished(false);
         setRecord({ name: 'Walk-through', events, preview: true, level });
         setEducatorRecord(null);
@@ -211599,6 +211948,30 @@ function EduSphereScreens() {
     react_1.default.useLayoutEffect(() => { setYoungVoice('page', youngVoiceOn({ screen, readAloud, youngLearner })); }, [readAloud, screen, youngLearner]);
     react_1.default.useLayoutEffect(() => { setOneBreath(oneBreathOn({ screen, moduleId: mod ? mod.id : null, genId: q ? q.genId : null })); }, [screen, mod, q]);
     const nextToStart = (courseId) => nextCourseToStart(courseId, shownCourses, statuses, record ? record.events : [], new Date().toISOString());
+    const gamesOnList = () => playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt: typeof window !== 'undefined' && Array.isArray(window.__eduMapArt) ? window.__eduMapArt : [], events: record.events });
+    const roundNews = (0, react_1.useMemo)(() => {
+        if (!['result', 'story', 'light-review-result', 'checkpoint-result', 'quick-result', 'writing-sent'].includes(screen) || !record || record.preview)
+            return null;
+        const e = screen === 'quick-result' ? quickResult && { type: 'quick_check', at: quickResult.at, moduleId: quickResult.moduleId } : lastEvent;
+        const news = playNews(record.events, e);
+        if (!news || (screen === 'quick-result' && news.kind === 'fast'))
+            return null;
+        if (youngLearner)
+            return news;
+        const list = gamesOnList();
+        const openIds = unlockedGameIds(record.events, list);
+        return list.some((g) => openIds.has(g.id)) ? news : null;
+    }, [screen, lastEvent, quickResult, record]);
+    const goToShelf = () => {
+        setStoryVoiceOn(false);
+        setStoryReward(null);
+        setAttempt(null);
+        setQuickResult(null);
+        setOpenSubject('__play');
+        pendingScroll.current = { screen: 'overview', shelf: true };
+        setScreen('overview');
+    };
+    const shelfWay = () => (roundNews && (roundNews.kind === 'unlocked' || roundNews.kind === 'full') ? react_1.default.createElement(ShelfButton, { young: youngLearner, onClick: goToShelf, busy: busy }) : null);
     const readAloudNext = () => {
         if (!lastEvent || !mod || !record || !progress)
             return;
@@ -211725,6 +212098,8 @@ function EduSphereScreens() {
             if (!live)
                 return;
             live = false;
+            if (endVisitNow.current)
+                endVisitNow.current(colorLeftNow.current);
             hushSpeech();
             setScreen('welcome');
         };
@@ -211814,7 +212189,24 @@ function EduSphereScreens() {
         if (typeof window !== 'undefined' && window.scrollTo) {
             const back = pendingScroll.current;
             pendingScroll.current = null;
-            if (back && back.screen === screen && back.place) {
+            if (back && back.screen === screen && back.shelf) {
+                let touched = false;
+                const mark = () => { touched = true; };
+                const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+                for (const ev of evs)
+                    window.addEventListener(ev, mark, { passive: true, capture: true });
+                const go = () => { const el = document.querySelector('[data-play-shelf]'); if (el && el.scrollIntoView) {
+                    el.style.scrollMarginTop = '12px';
+                    el.scrollIntoView({ block: 'start', behavior: 'auto' });
+                } };
+                for (const wait of [0, 120, 360])
+                    setTimeout(() => { if (!touched)
+                        go(); }, wait);
+                window.__eduSettleUntil = Date.now() + 420;
+                setTimeout(() => { for (const ev of evs)
+                    window.removeEventListener(ev, mark, { capture: true }); }, 500);
+            }
+            else if (back && back.screen === screen && back.place) {
                 let touched = false;
                 const mark = () => { touched = true; };
                 const evs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
@@ -211924,7 +212316,8 @@ function EduSphereScreens() {
         const finished = stage === 'mastered';
         const storyDue = rewardStoryDue(record.events, mod.id, { passed: mastered, readAloud: true, hasStory: !!storyFor(mod.id) });
         const card = mastered ? (lastEvent.dose > 1 ? 'You did it! The tricky one is yours now.' : finished ? 'Well done! That was the whole course.' : stage === 'complete' ? 'Well done! That was every lesson.' : 'Well done!') : 'Good try. Let\'s go again.';
-        return { mastered, nextMod, stage, finished, storyDue, card, spoken: storyDue ? `${card} You earned a story!` : card };
+        const news = roundNews && (!storyDue || roundNews.kind === 'unlocked' || roundNews.kind === 'full') ? roundNews : null;
+        return { mastered, nextMod, stage, finished, storyDue, card, news, spoken: [card, storyDue ? 'You earned a story!' : '', news ? news.line : ''].filter(Boolean).join(' ') };
     };
     const celebrationWords = (courseId, stage = 'mastered') => {
         const cc = getCourse(courseId);
@@ -212193,8 +212586,7 @@ function EduSphereScreens() {
                     return false; const paths = def.strokes.map((s) => s.flatMap((p, i) => (i === 0 ? [p] : Array.from({ length: 8 }, (_, k) => [s[i - 1][0] + ((p[0] - s[i - 1][0]) * (k + 1)) / 8, s[i - 1][1] + ((p[1] - s[i - 1][1]) * (k + 1)) / 8])))); setTracePaths(paths); setGiven(JSON.stringify(paths)); return true; }, openColoring: (pic, opts = null) => { gameIntroNext.current = !!(opts && opts.intro); setColoring(pic); setScreen('coloring'); }, setColoringLeft: (n) => setColorLeft(n), openCertificate: (id, grade) => { setCertFor({ id, grade }); setCertTemplate('classic'); setCertName(''); setCertPhotos([]); setScreen('certificate'); }, visibleModuleIds: () => visibleModules.map((m) => m.id), openStory: (id) => { noteStoryOpen(id, 'shelf'); setModuleId(id); setStoryVoiceOn(canSpeak()); setScreen('story'); }, openCourseStory: (id, part = 'course') => { noteStoryOpen(`${part}:${id}`, 'shelf'); setCourseStoryId(id); setCourseStoryPart(part); setStoryVoiceOn(canSpeak()); setScreen('course-story'); }, openWonderVoices: (id, mid) => { if (mid)
                     setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderVoiceStep(0); setScreen('wonder-voices'); }, openWonder: (id, mid) => { if (mid)
                     setModuleId(mid); setWonder(WONDER.find((w) => w.id === id) || null); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); },
-                seedColoring: (pic, entry) => { const latest = colorStateNow.current; const state = { ...latest, [pic]: { ...(latest[pic] || {}), ...entry } }; setColorState(state); colorStateNow.current = state; if (record && !record.preview)
-                    saveColors(state); return state[pic]; },
+                logEvents: (list) => addEvents(list), clock,
                 showQuestion: (genId, seed = 1, fromModule = null) => { const home = (fromModule && getModule(fromModule)) || COURSES.flatMap((c) => c.modules).find((m) => (m.generators || []).includes(genId)); if (!home)
                     return false; setModuleId(home.id); setAttempt({ moduleId: home.id, seed, core: [moduleQuestion(genId, seed, home.id)], review: null, review2: null }); setQIndex(0); setGiven(''); setChecked(false); setMisses(0); setWrongPicks([]); setTracePaths([]); setWordInks([[]]); setTraceNote(''); setMoreInfo(false); setCoreResults([]); setOrderPicked([]); setReviewResult(null); setReview2Result(null); setStartedAt(new Date().toISOString()); setQShownAt(Date.now()); setScreen('practice'); return true; }, reviewWonder: (id) => { setReviewing(id); setOpenVoices([]); setScreen('wonder-review'); }, crash: () => setBoom(true), quietFor: (ms) => { studentQuietSince.current = Date.now() - Number(ms || 0); return onStudentScreen; }, educatorQuietFor: (ms) => { setLastActive(Date.now() - Number(ms || 0)); return true; }, goTo: (name, arg) => {
                     if (name === 'story' || name === 'lesson') {
@@ -212232,7 +212624,7 @@ function EduSphereScreens() {
                     }
                     setScreen(name);
                 }, goHome: () => { setRecord(null); setModuleId(null); setScreen(educator ? 'educator-pick' : 'welcome'); } };
-    }, [screen, q, isReviewQ, visibleModules, educator, moduleId]);
+    }, [screen, q, isReviewQ, visibleModules, educator, moduleId, clock]);
     (0, react_1.useEffect)(() => { if (!pinAsk || pinTry.length !== PIN_LENGTH)
         return; const st = findStudent(roster, pinAsk); if (!st)
         return; if (pinMatches(st, pinTry)) {
@@ -212474,6 +212866,8 @@ function EduSphereScreens() {
     const placementPending = record && !youngLearner && !record.preview
         ? ['Math', 'Reading', 'Science'].filter((subject) => placementGrades(subject, (findStudent(roster, record.name) || {}).level).length > 0 && !placementDone(record.events, subject) && !activeEvents(record.events).some((e) => e.type === 'attempt_completed' && (getCourse((getModule(e.moduleId) || {}).courseId) || {}).subject === subject))
         : [];
+    const nextFromHome = screen === 'overview' && record && !record.preview && !clock.open ? nextLessonFromHome(shownCourses.filter((c) => youngLearner || !placementPending.includes(c.subject)), statuses, record.events, new Date().toISOString()) : null;
+    const shelfWords = screen !== 'overview' || !record ? '' : clock.open ? playTimeWords(clock.seconds) : playWaitWords(clock, nextFromHome ? (getCourse((getModule(nextFromHome.id) || {}).courseId) || {}).grade || null : null);
     async function skipPlacement(subject) {
         const st = findStudent(roster, record.name);
         const outcome = placementOutcome(subject, st ? st.level : null, []);
@@ -212580,7 +212974,7 @@ function EduSphereScreens() {
                             if (!record.preview)
                                 saveColors(state);
                         }
-                    }, name: displayName, secondsLeft: colorLeft, total: playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3')), onClose: leaveColoring }) : (react_1.default.createElement(ColoringPad, { key: `${coloring}-${displayName}`, picture: coloring, name: displayName, secondsLeft: colorLeft, total: playSecondsFor(visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3')), saved: (colorState[coloring] || {}).art, onArt: (art) => { colorArt.current = art; }, onClose: leaveColoring })),
+                    }, name: displayName, secondsLeft: colorLeft, onClose: leaveColoring }) : (react_1.default.createElement(ColoringPad, { key: `${coloring}-${displayName}`, picture: coloring, name: displayName, secondsLeft: colorLeft, saved: (colorState[coloring] || {}).art, onArt: (art) => { colorArt.current = art; }, onClose: leaveColoring })),
                 (coloring.startsWith('play:') || coloring.startsWith('letter-')) && react_1.default.createElement(VoiceNote, null))));
     }
     if (screen === 'overview') {
@@ -212717,7 +213111,7 @@ function EduSphereScreens() {
                         react_1.default.createElement("button", { type: "button", onClick: () => setOpenSubject(isOpen ? null : sub), "aria-expanded": isOpen, className: "edu-breathe", style: { fontFamily: FONT, width: '100%', textAlign: 'left', background: 'transparent', border: 'none', padding: 16, cursor: 'pointer', color: C.ink, '--beat': youngLearner && !isOpen && subModules.some((m) => ['available', 'passed'].includes(statusOf(m.id))) ? 1 : 0, ...inBeat(2.2) } },
                             react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 } },
                                 react_1.default.createElement("span", { style: { display: 'flex', alignItems: 'center', gap: 12 } },
-                                    react_1.default.createElement(SkillIcon, { skill: sub }),
+                                    youngLearner && react_1.default.createElement(SkillIcon, { skill: sub }),
                                     react_1.default.createElement("span", { style: { fontSize: 21, fontWeight: 600 } }, sub)),
                                 react_1.default.createElement("span", { style: { fontSize: 14, color: C.muted, whiteSpace: 'nowrap' } },
                                     done,
@@ -212753,51 +213147,6 @@ function EduSphereScreens() {
                                     react_1.default.createElement("span", { style: { fontSize: 15, fontWeight: 600 } }, course.modules.filter((m) => statusOf(m.id) === 'mastered').length)),
                                 react_1.default.createElement("span", { style: { fontSize: 14, color: C.muted } }, showFinished ? '▴' : '▾'))))))))));
                 }),
-                (() => {
-                    if (!youngLearner)
-                        return null;
-                    const top = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-                    const unlocked = record.preview ? COLORING_PICTURES.length : coloringUnlocked(record.events);
-                    const open = openSubject === '__coloring';
-                    const restLeft = (pic) => (record.preview ? 0 : Math.max(0, ((colorState[pic] || {}).restUntil || 0) - colorNow));
-                    const anyReady = COLORING_PICTURES.slice(0, unlocked).some((pic) => restLeft(pic) === 0);
-                    if (!anyReady)
-                        return null;
-                    return (react_1.default.createElement("div", { style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
-                        react_1.default.createElement("button", { type: "button", "aria-expanded": open, "aria-label": "Let's Color", onClick: () => setOpenSubject(open ? null : '__coloring'), className: `edu-colorwash${anyReady ? ' edu-press' : ''}`, style: { fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' } },
-                            react_1.default.createElement("span", { className: "edu-sparkle", "aria-hidden": "true" }),
-                            react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-2", "aria-hidden": "true" }),
-                            react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-3", "aria-hidden": "true" }),
-                            react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-4", "aria-hidden": "true" }),
-                            react_1.default.createElement("span", { style: { fontSize: 20, fontWeight: 700, position: 'relative' } }, "Let's Color"),
-                            react_1.default.createElement("span", { "aria-hidden": "true", style: { position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' } }, open ? '▴' : '▾')),
-                        open && (react_1.default.createElement("div", { className: C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash', "data-fold-body": "color", style: { padding: 14 } },
-                            react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, COLORING_PICTURES.map((pic, i) => {
-                                const locked = i >= unlocked;
-                                const resting = !locked && restLeft(pic) > 0;
-                                const restFraction = resting ? restLeft(pic) / (restMinutesFor(top) * 60000) : 0;
-                                return (react_1.default.createElement("button", { key: pic, type: "button", disabled: locked || resting, "aria-label": locked ? 'Locked picture' : resting ? 'Resting picture' : `Color the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${!locked && !resting ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || resting ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || resting ? 'default' : 'pointer', '--beat': locked || resting ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
-                                    react_1.default.createElement("path", { d: "M7 10V8a5 5 0 0110 0v2", fill: "none", stroke: C.muted, strokeWidth: "2", strokeLinecap: "round" }),
-                                    react_1.default.createElement("rect", { x: "5", y: "10", width: "14", height: "10", rx: "2", fill: C.line, stroke: C.muted, strokeWidth: "1.5" }))) : (react_1.default.createElement(react_1.default.Fragment, null,
-                                    react_1.default.createElement("span", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' } },
-                                        react_1.default.createElement(ColorThumb, { picture: pic, name: displayName, size: "100%" })),
-                                    resting && (react_1.default.createElement("span", { "aria-hidden": "true", style: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: `conic-gradient(from 0deg, rgba(150,158,152,0.92) 0 ${(restFraction * 100).toFixed(1)}%, rgba(150,158,152,0) ${(restFraction * 100).toFixed(1)}% 100%)` } }))))));
-                            })),
-                            (() => {
-                                const hasArt = (serial) => typeof window !== 'undefined' && Array.isArray(window.__eduColoringArt) && window.__eduColoringArt.includes(serial);
-                                const pages = lessonColorPages(record.preview ? Object.keys(COLOR_PAGES) : deriveProgress(record.events).passedIds, hasArt, COLOR_PAGES);
-                                if (!pages.length)
-                                    return null;
-                                return (react_1.default.createElement(react_1.default.Fragment, null,
-                                    react_1.default.createElement("p", { style: { margin: '16px 0 8px', fontSize: 14, fontWeight: 700, color: C.muted, textAlign: 'center' } }, "From your lessons"),
-                                    react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, pages.map((pic) => {
-                                        const resting = restLeft(pic) > 0;
-                                        return (react_1.default.createElement("button", { key: pic, type: "button", disabled: resting, "aria-label": resting ? 'Resting picture' : `Color ${pictureTitle(pic)}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${resting ? '' : ' edu-press'}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': resting ? 0 : 1, ...inBeat(2.2) } },
-                                            react_1.default.createElement(ColorThumb, { picture: pic, name: displayName, size: "100%" })));
-                                    }))));
-                            })())),
-                        open && react_1.default.createElement(FoldEnd, { label: "Let's Color", onCollapse: () => setOpenSubject(null) })));
-                })(),
                 (() => {
                     const allWithStory = spreadLeads(visibleCourses.filter((c) => courseStoryFor(c.id)), (c) => courseStoryFor(c.id).title);
                     const longRows = longStoryRows(allWithStory, progress, courseStoryFor, masteryStoryFor, !!record.preview, youngLearner);
@@ -212885,40 +213234,69 @@ function EduSphereScreens() {
                         open && react_1.default.createElement(FoldEnd, { label: "Let's Read", onCollapse: () => setOpenSubject(null) })));
                 })(),
                 (() => {
-                    const top = visibleCourses.reduce((best, c) => (GRADES.indexOf(c.grade) > GRADES.indexOf(best) ? c.grade : best), 'PK3');
-                    const mapArt = typeof window !== 'undefined' && Array.isArray(window.__eduMapArt) ? window.__eduMapArt : [];
-                    const games = playList({ courses: visibleCourses, young: youngLearner, preview: !!record.preview, mapArt, events: record.events });
-                    if (!games.length)
-                        return null;
+                    const games = gamesOnList();
                     const openIds = unlockedGameIds(record.events, games);
                     const isOpen = (g) => record.preview || openIds.has(g.id);
                     const open = openSubject === '__play';
-                    const restLeft = (g) => (record.preview ? 0 : Math.max(0, ((colorState[`play:${g.id}`] || {}).restUntil || 0) - colorNow));
-                    const anyReady = games.filter(isOpen).some((g) => restLeft(g) === 0);
-                    if (youngLearner && !anyReady)
+                    const played = gamesPlayed(record.events);
+                    const isNew = (g) => !record.preview && openIds.has(g.id) && !played.has(g.id);
+                    const waiting = !(record.preview || clock.open);
+                    const sides = playSidesFor({ games: youngLearner ? games.some(isOpen) : games.length > 0, coloring: youngLearner });
+                    const side = playSideShown(sides, playSide);
+                    if (!side || (youngLearner && waiting && !nextFromHome))
                         return null;
-                    return (react_1.default.createElement("div", { style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
-                        react_1.default.createElement("button", { type: "button", "aria-expanded": open, "aria-label": "Let's Play", onClick: () => setOpenSubject(open ? null : '__play'), className: `edu-colorwash${anyReady ? ' edu-press' : ''}`, style: { fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' } },
+                    const coloringTiles = () => {
+                        const unlocked = record.preview ? COLORING_PICTURES.length : coloringUnlocked(record.events);
+                        return (react_1.default.createElement("div", { className: C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash', "data-fold-body": "color", style: { padding: 14 } },
+                            react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, COLORING_PICTURES.map((pic, i) => {
+                                const locked = i >= unlocked;
+                                const waits = !locked && waiting;
+                                return (react_1.default.createElement("button", { key: pic, type: "button", disabled: locked || waits, "aria-label": locked ? 'Locked picture' : `${waits ? 'Waiting for play time: ' : 'Color '}the ${pic === 'my-name' ? 'name' : lowerTitle(pictureTitle(pic))}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${!locked && !waits ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
+                                    react_1.default.createElement("path", { d: "M7 10V8a5 5 0 0110 0v2", fill: "none", stroke: C.muted, strokeWidth: "2", strokeLinecap: "round" }),
+                                    react_1.default.createElement("rect", { x: "5", y: "10", width: "14", height: "10", rx: "2", fill: C.line, stroke: C.muted, strokeWidth: "1.5" }))) : (react_1.default.createElement(react_1.default.Fragment, null,
+                                    react_1.default.createElement("span", { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' } },
+                                        react_1.default.createElement(ColorThumb, { picture: pic, name: displayName, size: "100%" })),
+                                    waits && react_1.default.createElement(PlayWash, null)))));
+                            })),
+                            (() => {
+                                const hasArt = (serial) => typeof window !== 'undefined' && Array.isArray(window.__eduColoringArt) && window.__eduColoringArt.includes(serial);
+                                const pages = lessonColorPages(record.preview ? Object.keys(COLOR_PAGES) : deriveProgress(record.events).passedIds, hasArt, COLOR_PAGES);
+                                if (!pages.length)
+                                    return null;
+                                return (react_1.default.createElement(react_1.default.Fragment, null,
+                                    react_1.default.createElement("p", { style: { margin: '16px 0 8px', fontSize: 14, fontWeight: 700, color: C.muted, textAlign: 'center' } }, "From your lessons"),
+                                    react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, pages.map((pic) => {
+                                        return (react_1.default.createElement("button", { key: pic, type: "button", disabled: waiting, "aria-label": `${waiting ? 'Waiting for play time: ' : 'Color '}${pictureTitle(pic)}`, onClick: () => leaveOverviewTo(() => { setColoring(pic); setScreen('coloring'); }), className: `edu-breathe${waiting ? '' : ' edu-press'}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 6, borderRadius: 12, background: C.paperBoard, border: `2px solid ${C.line}`, '--beat': waiting ? 0 : 1, ...inBeat(2.2) } },
+                                            react_1.default.createElement(ColorThumb, { picture: pic, name: displayName, size: "100%" }),
+                                            waiting && react_1.default.createElement(PlayWash, null)));
+                                    }))));
+                            })()));
+                    };
+                    return (react_1.default.createElement("div", { "data-play-shelf": "", style: { ...card, padding: 0, overflow: 'hidden', marginBottom: 12, ...(C.mode === 'dark' ? { border: 'none' } : {}) } },
+                        react_1.default.createElement("button", { type: "button", "aria-expanded": open, "aria-label": "Let's Play", onClick: () => setOpenSubject(open ? null : '__play'), className: "edu-colorwash edu-press", style: { fontFamily: FONT, width: '100%', border: 'none', padding: 16, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', overflow: 'hidden' } },
                             react_1.default.createElement("span", { className: "edu-sparkle", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-2", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-3", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { className: "edu-sparkle edu-sparkle-4", "aria-hidden": "true" }),
                             react_1.default.createElement("span", { style: { fontSize: 20, fontWeight: 700, position: 'relative' } }, "Let's Play"),
                             react_1.default.createElement("span", { "aria-hidden": "true", style: { position: 'absolute', right: 16, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#24291F' } }, open ? '▴' : '▾')),
+                        open && sides.length > 1 && react_1.default.createElement(PlaySwitch, { sides: sides, side: side, onPick: setPlaySide }),
+                        open && !record.preview && (side === 'color' || games.some(isOpen)) && react_1.default.createElement(PlayStrip, { key: String(waiting), words: shelfWords, seconds: clock.seconds, waiting: waiting, young: youngLearner, next: nextFromHome, onNext: () => openModule(nextFromHome.id), busy: busy }),
                         open && !youngLearner && playLockedNote(games.filter((g) => !isOpen(g))) && (react_1.default.createElement("div", { "data-play-strip": true, style: { background: C.mode === 'dark' ? '#AAD8C5' : C.greenSoft, padding: '12px 16px' } },
                             react_1.default.createElement("p", { "data-play-note": true, style: { margin: 0, fontSize: 14, color: C.mode === 'dark' ? '#16201B' : C.ink, textAlign: 'center' } }, playLockedNote(games.filter((g) => !isOpen(g)))))),
-                        open && (react_1.default.createElement("div", { className: C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash', "data-fold-body": "play", style: { padding: 14 } },
-                            react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, openFirst(games, isOpen).map((g, i) => {
+                        open && side === 'color' && coloringTiles(),
+                        open && side === 'games' && (react_1.default.createElement("div", { className: C.mode === 'dark' ? 'edu-colorwash-soft' : 'edu-colorwash', "data-fold-body": "play", style: { padding: 14 } },
+                            react_1.default.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(96px, 1fr))', gap: 10 } }, openFirst(games, isOpen, isNew).map((g, i) => {
                                 const locked = !isOpen(g);
-                                const resting = !locked && restLeft(g) > 0;
-                                const restFraction = resting ? restLeft(g) / (restMinutesFor(top) * 60000) : 0;
-                                return (react_1.default.createElement("button", { key: g.id, type: "button", disabled: locked || resting, "aria-label": locked ? 'Locked game' : resting ? 'Resting game' : `Play ${g.title}`, onClick: () => leaveOverviewTo(() => { setColoring(`play:${g.id}`); setScreen('coloring'); }), className: `edu-breathe${!locked && !resting ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || resting ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || resting ? 'default' : 'pointer', '--beat': locked || resting ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
+                                const waits = !locked && waiting;
+                                return (react_1.default.createElement("button", { key: g.id, type: "button", disabled: locked || waits, "aria-label": locked ? 'Locked game' : `${waits ? 'Waiting for play time: ' : 'Play '}${g.title}${isNew(g) ? ', new' : ''}`, onClick: () => leaveOverviewTo(() => { setColoring(`play:${g.id}`); setScreen('coloring'); }), className: `edu-breathe${!locked && !waits ? ' edu-press' : ''}`, style: { position: 'relative', overflow: 'hidden', aspectRatio: '1 / 1', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 10, borderRadius: 12, background: locked ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.16)' : 'rgba(255,255,255,0.55)') : C.paperBoard, border: `2px solid ${locked || waits ? (C.mode === 'dark' ? 'rgba(217, 230, 220, 0.35)' : 'rgba(255,255,255,0.7)') : C.mode === 'dark' ? 'rgba(170, 216, 197, 0.7)' : C.ink}`, cursor: locked || waits ? 'default' : 'pointer', '--beat': locked || waits ? 0 : 1, ...inBeat(2.2) } }, locked ? (react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
                                     react_1.default.createElement("path", { d: "M7 10V8a5 5 0 0110 0v2", fill: "none", stroke: C.muted, strokeWidth: "2", strokeLinecap: "round" }),
                                     react_1.default.createElement("rect", { x: "5", y: "10", width: "14", height: "10", rx: "2", fill: C.line, stroke: C.muted, strokeWidth: "1.5" }))) : (react_1.default.createElement(react_1.default.Fragment, null,
                                     react_1.default.createElement("span", { "data-game-thumb": "", style: { display: 'inline-flex', transform: 'scale(1.25)' } },
                                         react_1.default.createElement(GameThumb, { kind: g.kind, game: g })),
-                                    (colorState[`play:${g.id}`] || {}).best !== undefined && !resting && bestLine(g, colorState[`play:${g.id}`] || {}) !== null && (react_1.default.createElement("span", { "data-best-badge": true, style: { position: 'absolute', bottom: 4, right: 6, fontSize: 11, fontWeight: 700, color: B.green, background: 'rgba(255,255,255,0.85)', borderRadius: 8, padding: '1px 6px' } }, bestLine(g, colorState[`play:${g.id}`] || {}))),
-                                    resting && (react_1.default.createElement("span", { "aria-hidden": "true", style: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, pointerEvents: 'none', background: `conic-gradient(from 0deg, rgba(150,158,152,0.92) 0 ${(restFraction * 100).toFixed(1)}%, rgba(150,158,152,0) ${(restFraction * 100).toFixed(1)}% 100%)` } }))))));
+                                    (colorState[`play:${g.id}`] || {}).best !== undefined && !waits && bestLine(g, colorState[`play:${g.id}`] || {}) !== null && (react_1.default.createElement("span", { "data-best-badge": true, style: { position: 'absolute', bottom: 4, right: 6, fontSize: 11, fontWeight: 700, color: B.green, background: 'rgba(255,255,255,0.85)', borderRadius: 8, padding: '1px 6px' } }, bestLine(g, colorState[`play:${g.id}`] || {}))),
+                                    isNew(g) && !waits && react_1.default.createElement("span", { "data-game-new": "", "aria-hidden": "true", style: { position: 'absolute', top: 4, left: 5, fontSize: 11, fontWeight: 700, color: B.onAccent, background: B.green, borderRadius: 8, padding: '1px 7px' } }, "New"),
+                                    waits && react_1.default.createElement(PlayWash, null)))));
                             })))),
                         open && react_1.default.createElement(FoldEnd, { label: "Let's Play", onCollapse: () => setOpenSubject(null) })));
                 })(),
@@ -213090,6 +213468,7 @@ function EduSphereScreens() {
                         react_1.default.createElement("button", { type: "button", onClick: onward, disabled: busy, "aria-label": "Keep going", className: storyVoiceOn ? 'edu-press' : 'edu-press edu-pulse', style: { position: 'relative', width: 84, height: 84, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.gold, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                             react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "46", height: "46", "aria-hidden": "true" },
                                 react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }))))),
+                reward && !storyVoiceOn && !courseCelebrationStage(progress, course, lastEvent) && shelfWay(),
                 !storyVoiceOn && react_1.default.createElement(ScrollCue, { target: "[data-story-next]", watch: `${mod.id}-${storyVoiceOn}` }),
                 react_1.default.createElement(VoiceNote, { keys: storyClipKeys(storyFor(mod.id)) }))));
     }
@@ -213446,9 +213825,11 @@ function EduSphereScreens() {
             react_1.default.createElement("div", { className: "edu-wrap", style: { ...wrap } },
                 react_1.default.createElement("div", { style: { ...card, textAlign: 'center' } },
                     react_1.default.createElement("h1", { style: { fontSize: 24, margin: '12px 0 6px' } }, "Great job!"),
-                    react_1.default.createElement("p", { style: { fontSize: 16, margin: 0 } }, String(lastEvent.prompt || '').startsWith('Typed') ? 'Now you just need to give your teacher your printed or sent file and the next module will open after they check it.' : 'Now you just need to give your teacher the paper and the next module will open after they check it.')),
+                    react_1.default.createElement("p", { style: { fontSize: 16, margin: 0 } }, String(lastEvent.prompt || '').startsWith('Typed') ? 'Now you just need to give your teacher your printed or sent file and the next module will open after they check it.' : 'Now you just need to give your teacher the paper and the next module will open after they check it.'),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { textAlign: 'center' } },
-                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")))));
+                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")),
+                shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()))));
     }
     if (screen === 'quick-result' && quickResult) {
         const qr = quickResult;
@@ -213477,12 +213858,14 @@ function EduSphereScreens() {
                                 qr.total,
                                 " right. Nothing you got wrong counts against you. The lesson is the way in from here."),
                     react_1.default.createElement("p", { style: { fontSize: 15, margin: 0, color: C.muted } }, qr.passed ? 'It is not counted as mastered. The star is still yours to earn, and memory checks will visit it along the way.' : 'The quick check is one try per module. Practice rounds work as usual.'),
-                    qcCheer && react_1.default.createElement("p", { "data-course-finished-line": "", style: { fontSize: 18, fontWeight: 700, color: C.green, margin: '14px 0 0', textAlign: 'center' } }, courseFinishedWords(qcCourse, qcStage).result)),
+                    qcCheer && react_1.default.createElement("p", { "data-course-finished-line": "", style: { fontSize: 18, fontWeight: 700, color: C.green, margin: '14px 0 0', textAlign: 'center' } }, courseFinishedWords(qcCourse, qcStage).result),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { textAlign: 'center', ...(qcCheer ? { display: 'grid', gap: 10 } : {}) } },
                     qcCheer && react_1.default.createElement(Btn, { full: true, halo: true, onClick: qcCelebrate, disabled: busy, style: { background: C.gold, borderColor: C.gold, color: C.onGold } }, "Celebrate!"),
                     qr.passed
                         ? react_1.default.createElement(Btn, { halo: !qcCheer, kind: qcCheer ? 'secondary' : undefined, onClick: () => { setQuickResult(null); setScreen('overview'); } }, "Back to my courses")
-                        : react_1.default.createElement(Btn, { halo: true, onClick: () => { setQuickResult(null); openModule(qr.moduleId); } }, "Open the lesson")))));
+                        : react_1.default.createElement(Btn, { halo: true, onClick: () => { setQuickResult(null); openModule(qr.moduleId); } }, "Open the lesson")),
+                !qcCheer && shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()))));
     }
     if (screen === 'placement-result' && placementResult) {
         const pr = placementResult;
@@ -213514,7 +213897,7 @@ function EduSphereScreens() {
             : lastEvent.outcome === 'clear' ? `You remembered ${title} well. That one is yours to keep!`
                 : lastEvent.outcome === 'bare' ? `You remembered a lot of ${title}. We will look back at it once more soon.`
                     : `${title} is worth another visit. It's open again on your list so you can go back through it any time.`;
-        const spokenLine = `${lastEvent.correct} of ${lastEvent.total}. ${line.replace(/\*/g, '')}`;
+        const spokenLine = `${lastEvent.correct} of ${lastEvent.total}. ${line.replace(/\*/g, '')}${roundNews ? ` ${roundNews.line}` : ''}`;
         return (react_1.default.createElement("div", { style: { ...page } },
             react_1.default.createElement(PageChrome, { idleWarning: idleWarning, logoutIn: logoutIn, walkthrough: !!(record && record.preview) }),
             react_1.default.createElement("div", { className: "edu-wrap", style: { ...wrap } },
@@ -213526,6 +213909,8 @@ function EduSphereScreens() {
                         lastEvent.total),
                     react_1.default.createElement("p", { style: { fontSize: 17, lineHeight: 1.5, margin: '0 0 18px' } },
                         react_1.default.createElement(Emphasized, { text: line })),
+                    roundNews && react_1.default.createElement("div", { style: { margin: '-6px 0 18px' } },
+                        react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                     youngLearner && react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginBottom: 14 } },
                         react_1.default.createElement(SpeakButton, { mini: true, text: spokenLine, label: "Hear it" })),
                     (() => {
@@ -213542,7 +213927,9 @@ function EduSphereScreens() {
                             react_1.default.createElement("p", { "data-course-finished-line": "", style: { fontSize: 18, fontWeight: 700, color: C.green, margin: '0 0 12px' } }, courseFinishedWords(rc, reviewStage).result),
                             react_1.default.createElement("div", { style: { display: 'grid', gap: 10 } },
                                 react_1.default.createElement(Btn, { full: true, halo: true, onClick: celebrate, disabled: busy, style: { background: C.gold, borderColor: C.gold, color: C.onGold } }, "Celebrate!"),
-                                own))) : own;
+                                own))) : react_1.default.createElement(react_1.default.Fragment, null,
+                            own,
+                            !cheer && shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()));
                     })()),
                 youngLearner && react_1.default.createElement(VoiceNote, null))));
     }
@@ -213567,12 +213954,14 @@ function EduSphereScreens() {
                                 "Worth a quick refresher: ",
                                 react_1.default.createElement("strong", null, missed.map((m) => lowerTitle(m.title)).join(', ')),
                                 "."),
-                            react_1.default.createElement("p", { style: { fontSize: 15, margin: 0, color: C.muted } }, "Nothing you passed is lost. A miss here only means the memory needs one more visit, so those modules are marked on your course list."))),
+                            react_1.default.createElement("p", { style: { fontSize: 15, margin: 0, color: C.muted } }, "Nothing you passed is lost. A miss here only means the memory needs one more visit, so those modules are marked on your course list.")),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { textAlign: 'center' } },
-                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")))));
+                    react_1.default.createElement(Btn, { halo: true, onClick: () => setScreen('overview') }, "Back to my courses")),
+                shelfWay() && react_1.default.createElement("div", { style: { marginTop: 14 } }, shelfWay()))));
     }
     if (screen === 'result' && lastEvent && mod && course && course.readAloud) {
-        const { mastered, nextMod, finished, storyDue, card: resultCard, spoken: resultSpoken } = readAloudResultWords();
+        const { mastered, nextMod, stage, finished, storyDue, card: resultCard, news, spoken: resultSpoken } = readAloudResultWords();
         const passedToday = !readAloud && mastered && !(progress.perModule[mod.id] || {}).mastered;
         const next = finished ? nextToStart(mod.courseId) : null;
         const nextCourse = next ? next.course : null;
@@ -213593,6 +213982,7 @@ function EduSphereScreens() {
                     react_1.default.createElement("p", { style: { fontSize: 22, margin: 0 } }, resultCard),
                     passedToday && react_1.default.createElement("p", { style: { fontSize: 15, margin: '8px 0 0', color: C.muted } }, "Passed today. Pass it again another day and the star is yours."),
                     storyDue && react_1.default.createElement("p", { "data-story-reward": "", style: { fontSize: 18, margin: '10px 0 0', fontWeight: 700, color: C.green } }, "You earned a story!"),
+                    react_1.default.createElement(PlayNewsLine, { news: news }),
                     finished && react_1.default.createElement("p", { style: { fontSize: 15, margin: '8px 0 0', color: C.muted } }, nextCourse ? `Next: ${titleCase(nextCourse.title)}.` : everyFinished ? 'Every course here is finished.' : 'What comes next is not open yet.')),
                 react_1.default.createElement("div", { style: { display: 'flex', justifyContent: 'center', marginBottom: 14 } }, canSpeak() && (react_1.default.createElement("button", { type: "button", onClick: () => speak(resultSpoken), "aria-label": "Say it again", className: "edu-press edu-sway", style: { width: 66, height: 66, borderRadius: 999, border: `3px solid ${C.gold}`, background: C.goldSoft, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                     react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "34", height: "34", "aria-hidden": "true" },
@@ -213602,6 +213992,7 @@ function EduSphereScreens() {
                     react_1.default.createElement("span", { style: { position: 'relative', display: 'inline-flex' } }, storyDue ? (react_1.default.createElement(GoldBook, { onClick: openRewardStory, disabled: busy, label: "Hear your story", pulse: true, attrs: { 'data-story-reward-button': '' } })) : (react_1.default.createElement("button", { type: "button", onClick: readAloudNext, disabled: busy, "aria-label": mastered ? 'Keep going' : 'Go again', className: "edu-press edu-pulse", style: { position: 'relative', width: 84, height: 84, borderRadius: 999, border: `3px solid ${mastered ? C.gold : C.green}`, background: mastered ? C.gold : C.green, cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
                         react_1.default.createElement("svg", { viewBox: "0 0 24 24", width: "46", height: "46", "aria-hidden": "true" },
                             react_1.default.createElement("path", { d: "M9 5l7 7-7 7", fill: "none", stroke: C.onAccent, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" })))))),
+                !storyDue && !(stage && celebratedRound.current !== lastEvent.at) && shelfWay(),
                 react_1.default.createElement(VoiceNote, null))));
     }
     if (screen === 'result' && lastEvent && mod) {
@@ -213651,7 +214042,8 @@ function EduSphereScreens() {
                         lastEvent.review2 ? 'checks' : 'check',
                         " from earlier: ",
                         [lastEvent.review, lastEvent.review2].filter(Boolean).map((r) => `${lessonInSentence(r.moduleId, mod.id, assignedIds) || 'earlier'} ${r.correct ? 'correct' : 'missed'}`).join(', '),
-                        " (does not affect mastery).")),
+                        " (does not affect mastery)."),
+                    react_1.default.createElement(PlayNewsLine, { news: roundNews })),
                 react_1.default.createElement("div", { style: { display: 'grid', gap: 10 } },
                     cheer && react_1.default.createElement(Btn, { full: true, halo: true, onClick: celebrate, disabled: busy, style: { background: C.gold, borderColor: C.gold, color: C.onGold } }, "Celebrate!"),
                     FEATURES.reflection && !readAloud && wonderOnFor(findStudent(roster, record.name)) && nextWonder(record.events, mod.courseId, previewReview()) && react_1.default.createElement(WonderButton, { onClick: () => { setWonder(nextWonder(record.events, mod.courseId, previewReview())); setWonderText(''); setWonderPick(''); setWonderStartedAt(Date.now()); setScreen('wonder'); } }, "Wonder for a minute"),
@@ -213663,7 +214055,8 @@ function EduSphereScreens() {
                         lessonInSentence(loopBackTarget(record.events, mod.id), mod.id, assignedIds)),
                     !mastered && !loopBackTarget(record.events, mod.id) && react_1.default.createElement(Btn, { full: true, onClick: () => setScreen('lesson') }, "Review the lesson"),
                     (mastered || !loopBackTarget(record.events, mod.id)) && react_1.default.createElement(Btn, { full: true, kind: "secondary", onClick: startPractice }, mastered ? 'Practice this again' : 'Try a fresh set of questions'),
-                    react_1.default.createElement(Btn, { full: true, kind: "secondary", onClick: () => setScreen('overview') }, "Back to overview")),
+                    react_1.default.createElement(Btn, { full: true, kind: "secondary", onClick: () => setScreen('overview') }, "Back to overview"),
+                    !cheer && shelfWay()),
                 errorMsg && react_1.default.createElement("p", { style: { color: C.clayInk } }, errorMsg))));
     }
     if (screen === 'wonder' && wonder && readAloud) {

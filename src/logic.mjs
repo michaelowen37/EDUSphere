@@ -3341,6 +3341,7 @@ export const GAMES = [
   // RG3 (pass RA): a guess tested on a ramp, and a parade led by a map and its key.
   { id: 'ramp-science-1', kind: 'ramp', title: 'How Far Will It Go?', young: true, minGrade: '1', after: 'say-it-then-test-it' },
   { id: 'parade-civics-k', kind: 'parade', title: 'Lead the Parade', young: true, minGrade: 'K', after: 'maps-and-globes' },
+  { id: 'herd-texas-1', kind: 'herd', title: 'Follow the Bison', young: true, minGrade: '1', after: 'the-comanche' },   // Stories of Texas (pass RC, GC): when the grass is gone the bison move, and the camp moves with them
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3376,7 +3377,9 @@ export const FUN_FIRST = ['pong', 'ship', 'catch', 'jump', 'path', 'maze', 'dots
   // RG2 (pass RA)
   'shade',
   // RG3 (pass RA)
-  'ramp', 'parade'];
+  'ramp', 'parade',
+  // GC (pass RC)
+  'herd'];
 // Since pass MC a list may say which games are allowed to lead (canLead): the front of the list is the game that opens on day
 // one, and only a game that can open then may lead (playList). With no game allowed to lead, the list keeps its order.
 export function funFirst(games, canLead = () => true) {
@@ -3934,6 +3937,13 @@ const INTROS = {
     { say: 'A net will not help him, because light comes right through the holes.', act: 'look' },
     { say: 'Outside, never look right at the sun. It can hurt your eyes.', act: 'look' },
   ],
+  // GC (pass RC): Follow the Bison. The pointer makes one whole move, as the words do: the horse to the grass, then the poles, then the cover.
+  herd: (g) => [
+    { say: `Welcome to ${spokenTitle(g.title)}! Long ago, the Comanche people moved with the bison.`, act: 'look' },
+    { say: 'The bison ate up the grass here. Drag the horse to the place with tall grass.', act: 'drag' },
+    { say: 'Now put up the tipi. First tap the tall poles, and then the cover.', act: 'taps', times: 2, same: true },
+    { say: 'Later, the bison go on ahead. Then look for their tracks!', act: 'look' },
+  ],
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   hitch: (g) => (g.hitch === 'small' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! The engine carries a word in big letters.`, act: 'look' },
@@ -4133,6 +4143,7 @@ export function gameItems(game, round, n = 3) {
     case 'greenred': return from(greenredRounds(round), (q) => q.behavior);
     case 'cite': case 'gdp': case 'cause': case 'mythfact': return from({ cite: citeRounds, gdp: gdpRounds, cause: causeRounds, mythfact: mythfactRounds }[game.kind](round), (q) => q.text);
     // GC (pass QZ)
+    case 'herd': return from(herdRounds(round), (q) => [q.lands, q.go]);
     case 'hitch': return from(hitchDeal(game, round), (q) => q.engine);
     case 'drum': return game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
     default: return null;
@@ -4386,6 +4397,7 @@ export const DEMO_ROUNDS = {
   'shade-science-k': 502,
   'ramp-science-1': 500,
   'parade-civics-k': 501,
+  'herd-texas-1': 501,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -5382,6 +5394,29 @@ export function stepsSay(sign, q) {
   if (sign === 'order') return `You got both! Now try the ${a} first, and then the ${b}.`;
   if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
   return 'Everything is on the table. Time for the party!';
+}
+// ---------- Follow the Bison (pass RC, GC; Stories of Texas, grade 1: the lesson Moving with the bison) ----------
+// In plain terms: the bison have eaten the grass, so they move on, and a Comanche camp moves with them. A move has two parts, both the lesson's
+// own. First the child takes the horse to the place where the herd will find grass. Then the tipi goes up, the tall poles first and the
+// cover after them. Five moves make a round. The places grow from two to four, and some are close to right (grass already eaten). On the last
+// two moves the bison have gone ahead, two places have tall grass, and the tracks on the ground tell which one: follow the herd.
+// lands says what each place is, go which one is right, and tracks whether the herd has gone ahead.
+export const HERD_PLACES = [2, 3, 4, 4, 4];
+export const HERD_LANDS = ['eaten', 'forest', 'sand', 'water'];
+export function herdRounds(round) {
+  const rnd = lcgRandom(round * 30323 + 19); let last = -1;
+  return HERD_PLACES.map((n, k) => {
+    const tracks = k > 2; const others = shuffle(rnd, HERD_LANDS.filter((l) => l !== 'eaten')); const wrong = [...(tracks ? ['tall'] : []), 'eaten', ...others].slice(0, n - 1);
+    const lands = shuffle(rnd, wrong); let go = Math.floor(rnd() * n); if (go === last) go = (go + 1) % n; last = go; lands.splice(go, 0, 'tall');   // never the same corner twice running
+    return { lands, go, tracks };
+  });
+}
+// The judge of each part: a place, by its number, and then the two pieces of the tipi, given what is already up (none or the poles).
+export function herdGo(q, place) { return place === q.go ? 'right' : q.lands[place] === 'tall' ? 'tracks' : q.lands[place]; }
+export function herdBuild(up, piece) { return piece === 'poles' ? (up === 'poles' ? 'none' : 'poles') : up === 'poles' ? 'up' : 'early'; }
+export function herdSay(what, q) {
+  if (what === 'ask') return q.tracks ? 'The bison went on ahead! Follow their tracks to the tall grass.' : 'The grass here is all gone. Where will the bison go next?';
+  return { eaten: 'The grass there is gone, too. Look for tall grass!', forest: 'That is a forest. These bison need the grass of the plains.', sand: 'That is dry sand. Bison need grass.', water: 'That is a lake. Bison need grass.', tracks: 'There is grass, but the tracks go another way.', right: 'Yes! Here is grass for the bison, so here is our new camp.', build: 'Put up the tipi. What goes first?', early: 'The cover has nothing to hold it up. First come the tall poles.', poles: 'The tall poles are up. Now for the cover!', up: 'The tipi is up, and the bison can eat.', end: 'Five camps! Every time the bison moved, the camp moved too.' }[what] || '';
 }
 // ---------- Load the Wagon and The Mixed-Up Book (pass RC, GC; pre-K 4) ----------
 // In plain terms: both are played on First This, Then That's board with three places in the place of two, so the drag, the tap, taking a
@@ -113592,7 +113627,7 @@ export const COURSE_GAMES = {
   'math-4': ['path-even'],
   'multiplication-3': ['catch-multiples-3', 'balance-times'],   // pass MP (round one): multiples of 3 and times facts, which this course teaches
   'very-first-steps-pk3': ['dots-kite', 'sort-color'],   // four dots, as Three Dots teaches (pass MA; it was grade 1's); Red and Blue sorts by color, as the Red and Blue lesson says word for word (pass MB; it was Listen and Point's, which now has Step on the Circles)
-  'letters-k': ['hitch-letters-k'], 'reading-1b': ['hitch-reading-1b'], 'talking-pk4': ['steps-wagon'], 'stories-pk4': ['steps-book'],   // pass RC, GC
+  'texas-1': ['herd-texas-1'], 'letters-k': ['hitch-letters-k'], 'reading-1b': ['hitch-reading-1b'], 'talking-pk4': ['steps-wagon'], 'stories-pk4': ['steps-book'],   // pass RC, GC
   'counting-pk3': ['set-cups'],   // pass RC: it went with Show how many, the lesson it plays
   'listen-and-point-pk3': ['path-circles', 'steps-party'],   // pass MB: circles and squares, as Circle and Square teaches
   'art-3': ['mix-art-3'],

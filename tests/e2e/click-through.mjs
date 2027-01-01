@@ -1270,14 +1270,24 @@ ok('coloring records nothing: the round count is untouched', (await state()).scr
 // Pass LW (Mikey): in a walk-through, a rocket, flower or butterfly drawn in place of its coloring page wears the note on
 // its answer button, and every right answer shows its explanation picture (the vehicles' pairs). The round is answered
 // to its end, and Back returns to the overview for the steps below.
-{ await page.evaluate(() => window.__eduTest.openModule('match-the-vehicles'));
+// About one round in ten holds none of the three pictures (40 of 400 by a count in pass RB, which failed a run with nothing wrong), so
+// one question that holds one is shown first, by itself, and the round after it adds whatever it asks.
+{ let asked = 0, noted = 0, shown = 0, drawn = 0;
+  const stands = (q) => ((q && q.choices) || []).filter((ch) => /^art:(rocket|flower|butterfly)(#|$)/.test(ch)).length;
+  const { getModule } = await import('../../src/logic.mjs');
+  for (const gen of getModule('match-the-vehicles').generators) for (let seed = 1; seed <= 12 && !asked; seed++) {
+    await page.evaluate(([g, s]) => window.__eduTest.showQuestion(g, s, 'match-the-vehicles'), [gen, seed]); await page.waitForTimeout(60);
+    const want = stands((await state()).question);
+    if (want) { await page.waitForTimeout(200); asked++; if ((await page.locator('button[data-choice^="art:"] [data-replace-note]').count()) === want) noted++; }
+  }
+  await page.evaluate(() => window.__eduTest.goTo('overview')); await page.waitForFunction(() => window.__eduTest.screen === 'overview');
+  await page.evaluate(() => window.__eduTest.openModule('match-the-vehicles'));
   await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'lesson');
   for (let i = 0; i < LINES_MOST && !(await page.getByLabel('Start practice').count()); i++) { await page.getByLabel('Next').first().click(); await page.waitForTimeout(120); }
   await page.getByLabel('Start practice').click();
   await page.waitForFunction(() => window.__eduTest && window.__eduTest.screen === 'practice');
-  let asked = 0, noted = 0, shown = 0, drawn = 0;
   for (let k = 0; k < 10 && (await state()).screen === 'practice'; k++) {
-    const q = (await state()).question; const want = ((q && q.choices) || []).filter((ch) => /^art:(rocket|flower|butterfly)(#|$)/.test(ch)).length;
+    const q = (await state()).question; const want = stands(q);
     if (want) { asked++; if ((await page.locator('button[data-choice^="art:"] [data-replace-note]').count()) === want) noted++; }
     await page.locator(`button[data-choice="${q.answer.replace(/"/g, '\\"')}"]`).first().click(); await tap('Check answer');
     const ev = q.explainVisual; if (ev && !Array.isArray(ev) && ev.kind !== 'dots') { shown++; if (await page.locator('[data-explain-picture]').count()) drawn++; }

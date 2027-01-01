@@ -50226,5 +50226,24 @@ function withRows(list, rows, run) { const was = list.splice(0, list.length, ...
   const byNumber = (id) => ({ place: L.getModule(id).order, of: L.getCourse(L.getModule(id).courseId).modules.length }); const off = L.modulePlace ? miscounted(L.modulePlace) : ['no place is worked out'];
   ok('the line over a lesson says its place in its course, never its number ("Module 45 of 14"), for every lesson there is (the old line, and the number, planted)', off.length === 0 && !prints(ui) && prints('Module {mod.order} of {course.modules.length}') && miscounted(byNumber).length > 100, off.slice(0, 6).join());
 })(); }
+// Pass RC, GB: Then What?, pre-K 3's book of guesses. Its rule is the lesson's (a good guess fits the clue), so a player who looks at the clue
+// is right on every page, and one who taps anything, or always the same picture, never comes near a whole book; the surprise page is scored for nobody.
+{ await (async () => {
+  const game = L.GAMES.find((g) => g.id === 'steps-then-what'); const heard = JSON.stringify(L.getModule('what-happens-next').lesson.script);
+  const games = Array.from({ length: 2000 }, (_, i) => L.thenRounds(i + 1)); const flat = games.flatMap((g) => g.slice(0, 8));
+  const score = (pick) => games.map((g) => g.slice(0, 8).filter((q, i) => L.thenTry(q, pick(q, i)) === 'right').length);
+  const knows = { clouds: 'rain', clear: 'sun', snowing: 'coat', hot: 'fan', night: 'bed', morning: 'ball', dropped: 'sad', newcone: 'happy' };
+  let seed = 7; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const known = score((q) => knows[q.clue]); const guessed = score((q) => q.choices[Math.floor(rnd() * q.choices.length)]); const firstCard = score((q) => q.choices[0]);
+  const habit = { rain: 1, coat: 1, bed: 1, sad: 1 }; const oneFace = score((q) => q.choices.find((c) => habit[c]));   // the same picture of each pair, clue or no clue
+  const mean = (a) => a.reduce((n, x) => n + x, 0) / a.length;
+  ok(`Then What?: who looks at the clue is right on all eight pages, and a guesser on ${mean(guessed).toFixed(1)} of eight (2,000 books)`, known.every((n) => n === 8) && mean(guessed) < 4 && mean(firstCard) < 4 && oneFace.every((n) => n <= 4) && guessed.filter((n) => n === 8).length < 20, { guessed: mean(guessed), firstCard: mean(firstCard) });
+  const shape = games.every((g) => g.length === 9 && g[8].surprise && g.slice(0, 8).every((q, i) => q.choices.length === (i < 4 ? 2 : 3) && new Set(q.choices).size === q.choices.length && q.choices.includes(q.next) && q.choices.includes(q.not)) && new Set(g.map((q) => q.clue)).size === 9 && g.findIndex((q) => q.clue === 'clouds') < g.findIndex((q) => q.clue === 'clear') && g.findIndex((q) => q.clue === 'dropped') < g.findIndex((q) => q.clue === 'newcone'));
+  const jumps = games.filter((g) => g[8].next === 'jump').length; const any = games.every((g) => g[8].choices.every((c) => ['match', 'surprise'].includes(L.thenTry(g[8], c))));
+  ok('Then What?: eight pages and a surprise, two pictures and then three, the weather and the ice cream in the story\'s order, and the dog jumps about half the time, with no guess called wrong', shape && any && jumps > 800 && jumps < 1200, jumps);
+  // Every clue and every next page is one its lesson says, and no wrong picture is ever one the clue could bring.
+  const said = [['big gray clouds', 'rain'], ['clouds went away', 'sun'], ['snow was falling', 'coat'], ['hot, hot day', 'fan'], ['It was night', 'bed'], ['wide awake', 'ball'], ['dropped her ice cream', 'Sad'], ['a new ice cream', 'happy']];
+  ok('Then What? asks only what What happens next? says', game.after === 'what-happens-next' && said.every(([a, b]) => heard.includes(a) && heard.includes(b)) && flat.every((q) => !L.thenSay('wrong', q).includes('Yes')) && L.COURSE_GAMES['stories-pk3'].includes(game.id));
+})(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exitCode = fail ? 1 : 0;   // never process.exit(): it can drop the last lines of a piped stdout (2026-09-23)

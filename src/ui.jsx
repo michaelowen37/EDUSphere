@@ -23519,6 +23519,99 @@ function ParadeGame({ round, onScore = null, demo = false }) {
     </div>
   );
 }
+// ---------- GB (pass RC): five games for pre-K's new courses ----------
+// What the five boards share. In plain terms: a game is a row of steps, one after another. A step's words are asked once as it opens, a right
+// move's praise is said to its end and the next step comes, a miss says why and costs nothing, and after the last step the end line is said.
+// at is the board's own picture of the step in play (what was tapped, what lies where), empty again as each step opens. Taps wait
+// while a praise is said (held). first counts the steps that were right the first time, which is the game's best, and is never shown when it is none.
+function useYoungSteps({ steps, askOf, end, onScore = null, demo = false }) {
+  const [k, setK] = useState(0); const [done, setDone] = useState(false); const [note, setNote] = useState(null); const [first, setFirst] = useState(0);
+  const [kept, setKept] = useState({}); const [tries, setTries] = useState(0); const clean = useRef(true); const lastTap = useRef(null);
+  const { held, holding, hold, ask, free } = useSpokenHold(); const timers = useRef([]);
+  const still = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const q = steps[Math.min(k, steps.length - 1)]; const stamp = useRef(0);
+  const at = kept.q === q ? kept.v : {}; const setAt = (v) => setKept({ q, v });
+  useEffect(() => { stamp.current += 1; free(); still(); setK(0); setDone(false); setNote(null); setFirst(0); setKept({}); clean.current = true; ask(askOf(steps[0])); return still; }, [steps]);
+  useEffect(() => { if (done && onScore && first > 0) onScore(first, 'high'); }, [done]);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  const next = () => { still(); setNote(null); clean.current = true; if (k + 1 >= steps.length) { setDone(true); speak(end); return; } setK(k + 1); ask(askOf(steps[k + 1])); };
+  const right = (line, { scored = true } = {}) => { if (scored && clean.current) setFirst((n) => n + 1); setNote({ text: line, good: true }); hold(line, next); };
+  const wrong = (line) => { clean.current = false; setTries((n) => n + 1); setNote({ text: line }); speak(line); };
+  const tell = (line) => { setTries((n) => n + 1); setNote({ text: line }); speak(line); };
+  const open = () => !held.current && !done;
+  const again = () => { if (!open()) return; setNote(null); ask(askOf(q)); };
+  useAskAgain(again, `${k}|${tries}|${JSON.stringify(at)}`, demo || done || holding);
+  const twice = (what) => tappedTwice(lastTap, `${stamp.current}.${k}.${what}`);
+  return { k, q, at, setAt, done, note, first, holding, open, later, right, wrong, tell, again, twice, words: done ? end : note ? note.text : askOf(q) };
+}
+// The words at the top of the five boards, with the speaker beside them. lines: every line the board can say, so the row keeps one height.
+function YoungWords({ g, lines }) {
+  return (
+    <SpokenRow margin="0 0 6px" minHeight={44} texts={lines} sizeAs={(t) => <p style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25 }}>{t}</p>} speaker={!g.holding && !g.done && canSpeak() && <HearAgain data-demo-replay="" onClick={g.again} />}>
+      <p data-demo-look="" data-gb-words="" style={{ margin: 0, fontSize: 16, fontWeight: 700, textAlign: 'center', lineHeight: 1.25, color: g.note && g.note.good ? B.green : B.ink }}>{g.words}</p>
+    </SpokenRow>
+  );
+}
+// The red-brown dashes of a miss, over white so that they show on any color.
+const gbMiss = (x, y, w, h, r = 5) => ['#FFFFFF', B.clay].map((c, n) => <rect key={c} x={x} y={y} width={w} height={h} rx={r} fill="none" stroke={c} strokeWidth={n ? 1.8 : 3.4} strokeDasharray={n ? '5 3' : undefined} pointerEvents="none" />);
+// ---------- Then What? (Story time and first writing) ----------
+// Mia's ice cream: a cone with one scoop, held up, or upside down on the ground with the scoop under it.
+const thenCone = (x, y, k, down) => <g transform={`translate(${x} ${y}) scale(${k}) rotate(${down ? 160 : 0})`} strokeLinejoin="round"><path d="M-8 0 L8 0 L0 24 Z" fill="#D9A25E" stroke="#6E4517" strokeWidth="1.6" /><path d="M-4 1 L3 14 M4 1 L-3 14" stroke="#9C6A33" strokeWidth="1" /><circle cx="0" cy="-6" r="10" fill="#F4A6B8" stroke="#9C4A61" strokeWidth="1.6" /><path d="M-10 -4 Q-7 3 -3 -1 Q0 4 4 -1 Q8 3 10 -4" fill="#F4A6B8" stroke="#9C4A61" strokeWidth="1.4" /></g>;
+const thenIcon = (name, x, y, s) => <g key={`${name}${x}`} transform={`translate(${x} ${y})`}><IconPic name={name} size={s} /></g>;
+const thenKid = (who, feel, x, y, s) => <g transform={`translate(${x} ${y}) scale(${s / 100})`}><KidFace k={who} feel={feel} /></g>;
+const thenPuddle = (x, y, k = 1) => <path d={`M${x - 26 * k} ${y} Q${x - 24 * k} ${y - 8 * k} ${x - 6 * k} ${y - 7 * k} Q${x + 10 * k} ${y - 11 * k} ${x + 25 * k} ${y - 4 * k} Q${x + 31 * k} ${y + 4 * k} ${x + 14 * k} ${y + 7 * k} Q${x - 10 * k} ${y + 11 * k} ${x - 26 * k} ${y} Z`} fill="#6DB9E8" stroke="#2A5488" strokeWidth="1.6" />;
+// Every picture of the book by its name: the clue on the left page, or what comes next on a card and on the right page. 100 by 100.
+function ThenArt({ name }) {
+  const [ava, ben, , dee] = KID_LOOKS; const ground = (c) => <rect y="74" width="100" height="26" fill={c} />; const sky = (c) => <rect width="100" height="100" fill={c} />;
+  const art = {
+    clouds: () => <>{sky('#9AA7B2')}{ground('#7FA865')}{thenIcon('cloud', 2, 2, 44)}{thenIcon('cloud', 50, 0, 48)}{thenIcon('cloud', 26, 20, 46)}{thenIcon('dog', 30, 56, 38)}</>,
+    clear: () => <>{sky('#BFE3F7')}{ground('#8CC56B')}{thenIcon('cloud', 74, 2, 36)}{thenPuddle(34, 88, 0.7)}{thenIcon('dog', 48, 52, 38)}</>,
+    snowing: () => <>{sky('#B9CBDA')}{ground('#FFFFFF')}{[[8, 12], [26, 30], [44, 8], [64, 24], [84, 10], [90, 40], [10, 50], [76, 54]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3" fill="#FFFFFF" stroke="#5E7B92" strokeWidth="0.8" />)}{thenKid(ava, 'happy', 22, 32, 58)}<path d="M0 90 Q24 80 50 90 T100 88 V100 H0 Z" fill="#FFFFFF" stroke="#8FB0C6" strokeWidth="1" /></>,
+    hot: () => <>{sky('#FFE3A3')}{ground('#D9C27A')}{thenIcon('sun', 50, 0, 50)}{thenKid(ava, 'calm', 8, 36, 62)}</>,
+    night: () => <>{sky('#2F3E63')}{[[12, 14], [34, 8], [46, 26], [88, 46], [10, 40]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.6" fill="#FFF3C4" />)}{thenIcon('moon', 56, 2, 42)}{thenKid(ben, 'calm', 14, 38, 62)}</>,
+    morning: () => <>{sky('#FFD9B0')}<g transform="translate(46 2)"><IconPic name="sun" size={54} /></g>{ground('#8CC56B')}{thenKid(ben, 'happy', 8, 36, 62)}</>,
+    dropped: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenKid(dee, 'surprised', 4, 20, 60)}{thenCone(78, 82, 0.95, true)}</>,
+    newcone: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenKid(dee, 'surprised', 4, 26, 60)}<path d="M100 64 L84 60" stroke="#F0B429" strokeWidth="13" strokeLinecap="round" /><circle cx="80" cy="58" r="7" fill="#C48E50" stroke="#8A5E2C" strokeWidth="1.4" />{thenCone(77, 44, 1)}</>,
+    puddle: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenPuddle(66, 86)}{thenIcon('dog', 2, 42, 44)}</>,
+    rain: () => <>{sky('#C9D3DA')}{thenIcon('rain', 14, 14, 72)}</>, sun: () => <>{sky('#BFE3F7')}{thenIcon('sun', 14, 14, 72)}</>,
+    coat: () => <>{sky('#F6F1E6')}{thenIcon('coat', 14, 14, 72)}</>, fan: () => <>{sky('#F6F1E6')}{thenIcon('fan', 14, 14, 72)}</>,
+    bed: () => <>{sky('#F6F1E6')}{thenIcon('bed', 10, 10, 80)}</>, ball: () => <>{sky('#DCEFD0')}{thenIcon('ball', 16, 16, 68)}</>,
+    sad: () => <>{sky('#F6F1E6')}{thenKid(dee, 'sad', 8, 10, 84)}</>, happy: () => <>{sky('#F6F1E6')}{thenKid(dee, 'happy', 8, 10, 84)}</>,
+    jump: () => <>{sky('#CFE8F7')}{ground('#8CC56B')}{thenPuddle(50, 84, 1.3)}{thenIcon('dog', 26, 30, 50)}<path d="M18 74 L10 58 M28 70 L24 54 M82 74 L90 58 M72 70 L78 54" stroke="#2A5488" strokeWidth="3.4" strokeLinecap="round" /></>,
+    around: () => <>{sky('#CFE8F7')}<rect y="52" width="100" height="48" fill="#8CC56B" />{thenPuddle(46, 84, 1.1)}<path d="M10 88 Q2 62 30 62 L52 62" fill="none" stroke="#5E3A16" strokeWidth="3" strokeDasharray="5 4" strokeLinecap="round" />{thenIcon('dog', 52, 24, 44)}</>,
+  }[name];
+  return <g>{art ? art() : null}</g>;
+}
+// Then What?: the open book on top, its left page the clue and its right page empty until a picture is picked, and the pictures under it.
+function ThenGame({ round, onScore = null, demo = false }) {
+  const steps = useMemo(() => thenRounds(round), [round]); const uid = useId().replace(/:/g, '');
+  const g = useYoungSteps({ steps, askOf: (q) => thenSay('ask', q), end: thenSay('end'), onScore, demo }); const { q, at } = g;
+  const pick = (name) => {
+    if (!g.open() || g.twice(name)) return; const r = thenTry(q, name); if (r === 'none') return; if (typeof playTap === 'function') playTap();
+    if (r === 'wrong') { g.setAt({ miss: name }); g.wrong(thenSay('wrong', q)); g.later(() => g.setAt({}), 1400); return; }
+    g.setAt({ got: q.next, pick: name }); g.right(thenSay(r, q), { scored: !q.surprise });
+  };
+  const frame = (x, name, blank) => <g transform={`translate(${x} 6)`}><clipPath id={`${uid}${x}`}><rect width="92" height="92" rx="4" /></clipPath><rect width="92" height="92" rx="4" fill="#FFFFFF" />{blank ? <text x="46" y="48" fontSize="44" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill="#8A7A58">?</text> : <g clipPath={`url(#${uid}${x})`} className={x > 50 && !prefersReducedMotion() ? 'edu-rise' : undefined}><g transform="scale(0.92)"><ThenArt name={name} /></g></g>}<rect width="92" height="92" rx="4" fill="none" stroke="#6E5A34" strokeWidth="1.4" /></g>;
+  const size = q.choices.length > 2 ? 30 : 38;
+  return (
+    <div className="edu-game-box" data-then-next={g.done ? '' : q.next} data-then-page={g.done ? 'done' : g.k} data-right-hold={g.holding ? '' : undefined} style={{ ...GAME_BOX, aspectRatio: 'auto', padding: 10 }}>
+      <YoungWords g={g} lines={steps.flatMap((s) => [thenSay('ask', s), ...(s.surprise ? [thenSay('match', s), thenSay('surprise', s)] : [thenSay('right', s), thenSay('wrong', s)])])} />
+      <svg viewBox="0 0 208 110" role="img" aria-label={g.done ? 'The book is closed.' : `An open book. ${q.say}`} style={{ display: 'block', width: 'min(100%, max(236px, calc((100vh - 330px) * 1.9)))', margin: '0 auto' }}>
+        <path d="M2 4 Q52 -2 104 4 Q156 -2 206 4 V106 Q156 101 104 107 Q52 101 2 106 Z" fill="#B5523B" stroke="#5E2418" strokeWidth="2" strokeLinejoin="round" />
+        {g.done ? <g><path d="M104 4 V107" stroke="#5E2418" strokeWidth="2" />{[['sun', 12], ['happy', 62], ['ball', 112], ['coat', 162]].map(([n, x]) => <g key={n} transform={`translate(${x - 2} 34) scale(0.38)`}><rect width="100" height="100" rx="8" fill="#FFFFFF" /><ThenArt name={n} /><rect width="100" height="100" rx="8" fill="none" stroke="#5E2418" strokeWidth="4" /></g>)}</g>
+          : <g><path d="M104 4 V107" stroke="#5E2418" strokeWidth="2" />{frame(8, q.clue)}{frame(108, at.got, !at.got)}</g>}
+      </svg>
+      {!g.done && <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 10 }}>
+        {q.choices.map((name) => { const miss = at.miss === name; const got = at.pick === name; return (
+          <button key={`${g.k}-${name}`} type="button" className={`edu-press${miss ? ' edu-wobble' : ''}`} data-then-pick={name} data-demo-tap={demo && !g.holding && name === q.next ? '' : undefined} aria-label={`Picture: ${describeChoice(['sad', 'happy'].includes(name) ? `face:${name}` : name === 'jump' ? 'The dog jumps in' : name === 'around' ? 'The dog walks around it' : `icon:${name}`)}`} onClick={() => pick(name)} style={{ width: `${size}%`, maxWidth: 'min(150px, 26vh)', padding: 0, borderRadius: 12, overflow: 'hidden', border: 'none', background: '#FFFFFF', cursor: g.holding ? 'default' : 'pointer', lineHeight: 0 }}>
+            <svg viewBox="0 0 100 100" width="100%" aria-hidden="true" style={{ display: 'block' }}><ThenArt name={name} /><rect x="1.5" y="1.5" width="97" height="97" rx="9" fill="none" stroke={got ? B.green : '#6E5A34'} strokeWidth={got ? 5 : 2.4} />{miss && gbMiss(3, 3, 94, 94, 8)}</svg>
+          </button>); })}
+      </div>}
+      {gameDots(steps.length, g.k, g.done, 'Page')}
+      <Done show={g.done} />
+    </div>
+  );
+}
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23530,6 +23623,8 @@ const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGa
   shade: ShadeGame,   // RG2 (pass RA)
   // RG3 (pass RA)
   ramp: RampGame, parade: ParadeGame };
+// The boards of GB's games (pass RC), each a kind the app had with a board of its own, as Find the Letter has.
+const GB_BOARDS = { 'steps-then-what': ThenGame };
 // How to play, in a line or two, by kind of game (and by deck for the matching games). On a screen with no keyboard (keys false,
 // pass MQ, round one's screen check: Which Sense's help ended "or press its number" on a phone, where no numbers show) the keys
 // are left out, as a game's welcome leaves them out: "tap the box, or press its number" becomes "or tap the box".
@@ -23538,6 +23633,8 @@ function gameInstructions(game, { keys = true } = {}) {
   return keys ? text : text.replace(/, ([^,.]+), or press (?:its number|an arrow key)\./g, ', or $1.').replace(/ On a keyboard, [^.]*\./g, '');
 }
 function gameInstructionsAll(game) {
+  // GB (pass RC)
+  if (game.steps === 'story') return 'A book is open. Listen to the page, and look at its picture for the clue. Then tap the picture that fits the clue, and the story goes on. If it does not fit, you hear the clue again and try once more. The last page is a surprise, so any guess is a good one. There is no clock, and pages guessed the first time are the better score.';
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
   if (game.kind === 'drum' && game.drum === 'band') return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
@@ -24206,7 +24303,7 @@ function GamePad({ game, name, secondsLeft, onClose, modules = [], onScore = nul
     const t = setTimeout(() => { const b = document.querySelector('[data-how-pop] button'); if (b) b.focus({ preventScroll: true }); }, 60);
     return () => { window.removeEventListener('keydown', keys, true); clearTimeout(t); const link = document.querySelector('[data-how-link]'); if (link) link.focus({ preventScroll: true }); };
   }, [showHow]);
-  const Game = game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : game.kind === 'sort' && game.by === 'again' ? SortAgainGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), Sort It Again one of its own (pass RA), and Find the Letter (pass MM) has a board of its own
+  const Game = GB_BOARDS[game.id] ? GB_BOARDS[game.id] : game.kind === 'spot' && game.spot === 'letters' ? FindLetterGame : game.drum === 'band' ? BandGame : game.kind === 'sort' && game.by === 'again' ? SortAgainGame : GAME_OF[game.kind];   // the two drum games have a board each (pass QZ), Sort It Again one of its own (pass RA), and Find the Letter (pass MM) has a board of its own
   // While a game is open, its learner decides the young voice (pass MQ): a young learner hears its welcome and its spoken questions a
   // little slower, with a rest between sentences; the page's own choice comes back when the game closes.
   React.useLayoutEffect(() => { setYoungVoice('game', !!young); return () => setYoungVoice('game', null); }, [young]);
@@ -24333,6 +24430,7 @@ const BEST_WORDS = { ship: ['hit', 'hits'], teach: ['lesson', 'lessons'], search
   shade: ['shade', 'shades'], sort: ['sort', 'sorts'],
   // RG3 (pass RA): the flags the marks came near after the first hill, and the places found on the first try.
   ramp: ['near flag', 'near flags'], parade: ['first try', 'first tries'] };
+const GB_BEST = { 'steps-then-what': ['page', 'pages'] };   // GB (pass RC): what a board of its own counts
 const BEST_NONE = new Set(['loan', 'cpr', 'fund', 'price']);   // dollars (Set the Price's profit; Build the Fund's, which can fall below zero)
 function bestLine(game, kept) {
   // A young path board shows no clock, so its tile shows no seconds (pass MK, the game check: Step on the Circles' tile read 4s).
@@ -24340,7 +24438,7 @@ function bestLine(game, kept) {
   if (game.kind === 'spot' && game.spot === 'letters') return null;   // Find the Letter keeps no score (pass MM)
   if (game.kind === 'catch' && game.young) return kept.run > 0 ? `${kept.run} in a row` : null;   // a young catch shows its longest run (CatchGame), and nothing until it has one
   if (BEST_SECONDS.has(game.kind)) return `${kept.best}s`;
-  if (BEST_WORDS[game.kind]) { const [one, many] = BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
+  if (BEST_WORDS[game.kind]) { const [one, many] = GB_BEST[game.id] || BEST_WORDS[game.kind]; return `${kept.best} ${kept.best === 1 ? one : many}`; }
   if (BEST_NONE.has(game.kind)) return null;
   const streak = game.kind === 'sprint' && kept.streak ? ' · streak ' + kept.streak : '';
   return 'best ' + kept.best + streak;
@@ -24348,6 +24446,8 @@ function bestLine(game, kept) {
 // A tile's picture in the Let's Play grid: one small drawing per kind of game, no words.
 function GameThumb({ kind, game = null }) {
   const k = '#2E2E2E';
+  // GB (pass RC): an open book with a picture on one page and a question mark on the other.
+  if (game && game.steps === 'story') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 8 Q11 5 20 9 Q29 5 38 8 V33 Q29 30 20 34 Q11 30 2 33 Z" fill="#FFFFFF" stroke={k} strokeWidth="1.3" strokeLinejoin="round" /><path d="M20 9 V34" stroke={k} strokeWidth="1.2" /><circle cx="11" cy="19" r="4.6" fill="#F6C945" stroke={k} strokeWidth="0.9" /><text x="29" y="20" fontSize="15" fontWeight="700" textAnchor="middle" dominantBaseline="central" fill={k} fontFamily="sans-serif">?</text></svg>;
   // GC (pass QZ): a little train; four pads, one lit; and a drum under two signs.
   if (kind === 'hitch') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 34h36" stroke={k} strokeWidth="1.4" /><g stroke={k} strokeWidth="1.1" strokeLinejoin="round"><path d="M5 17l-1-6h6l-1 6z" fill="#4A4F55" /><rect x="3" y="17" width="9" height="12" rx="3" fill="#4FB3A5" /><rect x="11" y="10" width="12" height="19" rx="1.5" fill="#4FB3A5" /><rect x="13.2" y="13" width="7.6" height="8" rx="1" fill="#fff" /><rect x="26" y="14" width="12" height="15" rx="2" fill="#F2C230" /><path d="M23 26h3" /><rect x="28.2" y="17" width="7.6" height="7" rx="1" fill="#fff" />{[7, 17, 29, 35].map((x) => <circle key={x} cx={x} cy="30.4" r="3" fill="#4A4F55" />)}</g><circle cx="12" cy="6" r="2.4" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /><circle cx="18" cy="4.4" r="1.8" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /></svg>;
   if (kind === 'drum' && game && game.drum === 'band') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(12 10) scale(0.5)">{qwsuiSign('q', 0, 0)}</g><g transform="translate(26 10) scale(0.5)">{qwsuiSign('e', 0, 0)}</g><g transform="translate(20 29) scale(0.36)">{PP4UI_MAKER.drum('a', pp4uiSt(3), PP4UI)}</g></svg>;

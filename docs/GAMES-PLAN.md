@@ -2,7 +2,7 @@
 
 Written by tools/games-plan.mjs from the app's own lists; run it again after any change to the games. Every course has its own game, or two, chosen to suit its subject and grade; finishing the course unlocks them, and from pre-K 3 to grade 2 a game opens as soon as the lesson it plays is passed (Mikey's answer to Q170, pass RA). Inside a grade the same kind is avoided wherever today's kinds allow. A course that no game suits yet has a quick fire of its own lessons, and so does a history course whose only game is a map still waiting for its painting.
 
-Starters, open from the first day: Star (for the youngest) and Pong (from grade 2 up). Maze is open from the first day with a kindergarten course and Big Maze with a grade 1 course (Q170). A course's own game opens on the first day only when the course owns another game on the student's list, and in the early years only Step on the Circles, Kite and House do, so every course has a new game to bring (until pass QZ, all but Listen and Point, whose one game, Step on the Circles, was open from the first day). Kinds of game: 71. Quick fires still standing in for a game: 8. Kinds repeated inside a grade: 14. Courses holding two games of one kind: none. The rules test holds both numbers as ceilings, so each new kind must bring them down.
+Starters, open from the first day: Star (for the youngest) and Pong (from grade 2 up). Maze is open from the first day with a kindergarten course and Big Maze with a grade 1 course (Q170). A course's own game opens on the first day only when the course owns another game on the student's list, and in the early years only Step on the Circles, Kite and House do, so every course has a new game to bring (until pass QZ, all but Listen and Point, whose one game, Step on the Circles, was open from the first day). Kinds of game: 71. Quick fires still standing in for a game: 8. Kinds repeated inside a grade: 15. Courses holding two games of one kind: none. The rules test holds both numbers as ceilings, so each new kind must bring them down.
 
 ## New kinds, in order
 
@@ -20,10 +20,25 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 
 | Grade | Course | Games |
 |---|---|---|
-| PK3 | Very first steps | Kite (dots), Red and Blue (sort), One Cup Each (set) |
+| PK3 | Colors, shapes and drawing | Kite (dots), Red and Blue (sort) |
+| PK3 | Counting, big and little | One Cup Each (set) |
+| PK3 | Feelings, friends and staying healthy |  |
+| PK3 | Look, ask and try |  |
+| PK3 | My family and my school |  |
+| PK3 | Paint, sing and move |  |
 | PK3 | Listen and point | Step on the Circles (path), First This, Then That (steps) |
-| PK4 | First steps | Look Closely (pairs), Fish (dots), Drum It Back (drum) |
-| PK4 | First sounds and letters | Find the Letter (spot), All Aboard (hitch) |
+| PK3 | Rhymes, sounds and first letters |  |
+| PK3 | Story time and first writing | Then What? (steps) |
+| PK4 | Shapes, patterns and matching | Look Closely (pairs), Fish (dots) |
+| PK4 | Numbers, sizes and time |  |
+| PK4 | Good friends and good health |  |
+| PK4 | Ask, test and find out |  |
+| PK4 | My school, my town, my country |  |
+| PK4 | Make, sing and act | Drum It Back (drum) |
+| PK4 | Rhymes and first sounds | All Aboard (hitch) |
+| PK4 | Listening, words and sentences |  |
+| PK4 | Big letters, small letters | Find the Letter (spot) |
+| PK4 | Stories, books and writing |  |
 | K | Looking at the world | Keep Him Cool (shade), Sort It Again (sort) |
 | K | Me and my community | Lead the Parade (parade) |
 | K | Stories from long ago | Long Ago Pairs (pairs) |
@@ -36,18 +51,22 @@ Each new kind should make the course's idea the rule of the game, so playing is 
 | K | On the farm | Grow the Plant (grow) |
 | K | Money and me | Find the Tool (tool) |
 | K | Looking and listening | Spot It (spot) |
-| K | Counting | Maze (maze), Fill the Ten (ten), Catch the Circles (catch) |
-| K | Letters | Change One Letter (swap) |
+| K | Counting to 100 | Maze (maze), Fill the Ten (ten) |
+| K | Shapes, measuring and sorting | Catch the Circles (catch) |
+| K | Letters and their sounds |  |
+| K | Sounds and first words | Change One Letter (swap) |
 | K | Stories and True Books | Story Place Puzzle (jigsaw) |
 | K | Say It, Draw It, Write It | Little Word Pairs (pairs) |
 | 1 | Numbers to 120 | House (dots), Many Pairs (pairs), The Flower Stall (stall) |
 | 1 | Adding and subtracting to 20 | Frog Jumps: Sums (jump), Balance the Scale (balance) |
 | 1 | Shapes, measuring and graphs | Catch the Hexagons (catch), Big Puzzle (jigsaw) |
-| 1 | Reading words and sentences | Word Ladder (swap) |
+| 1 | Letter teams and reading words | Word Ladder (swap) |
+| 1 | Longer words and sentences |  |
 | 1 | Stories and Books | How a Story Goes (order) |
 | 1 | How things move, change and grow | How Far Will It Go? (ramp) |
 | 1 | Our community | Step on the Goods (path) |
-| 1 | Stories of Texas and America | Symbol Pairs (pairs) |
+| 1 | Stories of America | Symbol Pairs (pairs) |
+| 1 | Stories of Texas |  |
 | 1 | Beat, high, low, loud, soft | Big Maze (maze), Keep the Band Together (drum) |
 | 1 | Making art on purpose | Spot the Design (spot) |
 | 1 | My body, my feelings, my choices | Healthy Pairs (pairs) |

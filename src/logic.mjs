@@ -3318,6 +3318,7 @@ export const GAMES = [
   { id: 'fix-writing-7', kind: 'fix', title: 'Fix it: find the mistake', minGrade: '7', deck: 'usage7' },
   // GB (pass QZ): pre-K 3's two new games. after names the lesson each one plays, for the day a game may open right after it.
   { id: 'set-cups', kind: 'set', title: 'One Cup Each', set: 'cups', young: true, after: 'show-how-many' },   // Very First Steps: one cup for each friend, and the last number tells how many
+  { id: 'steps-then-what', kind: 'steps', title: 'Then What?', steps: 'story', young: true, after: 'what-happens-next' },   // Story time and first writing (pass RC, GB): a clue helps us guess what comes next
   { id: 'steps-party', kind: 'steps', title: 'First This, Then That', steps: 'party', young: true, after: 'two-steps' },   // Listen and Point: hear both steps, then do them in order
   // GC (pass QZ): three games of sound, the train between the two drums so that no two of a kind sit side by side. after is the
   // lesson each one plays.
@@ -3905,12 +3906,18 @@ const INTROS = {
     { say: 'When everyone has a cup, tap the jug, and everybody drinks!', act: 'tap', same: true },
     { say: 'If you tap the jug too soon, a friend with no cup holds up two empty hands.', act: 'look' },
   ],
-  steps: (g) => [
+  steps: (g) => (g.steps === 'story' ? [
+    { say: `Welcome to ${spokenTitle(g.title)}! We are reading a book, and you guess what comes next.`, act: 'look' },
+    { say: 'Listen to the page, and look for the clue.', quiet: 'Look at the page, and find the clue.', act: 'look', ask: 'after' },
+    { say: 'Then tap the picture that fits the clue, and the story goes on.', act: 'tap' },
+    { say: 'The last page is a surprise, so any guess is a good one.', act: 'look' },
+    { say: 'Need to hear the page again? Tap the speaker next to the words.', act: 'replay' },
+  ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! You are getting things for a party, two at a time.`, act: 'look' },
     { say: 'Listen to both steps before you start.', quiet: 'Look at both pictures before you start.', act: 'look', ask: 'after' },
     { say: 'Then do them in order. Drag the first one to the table, and then the other.', act: 'drag', times: 2 },
     { say: 'Need to hear the steps again? Tap the speaker next to the words.', quiet: 'The two pictures stay at the top, so you can look again.', act: 'replay' },
-  ],
+  ]),
   // RG2 (pass RA): Keep Him Cool. The welcome's tray holds a net (DEMO_SHOWS), since its third line speaks of one.
   shade: (g) => [
     { say: `Welcome to ${spokenTitle(g.title)}! The sun is out, and this snowman wants some shade.`, act: 'look' },
@@ -4076,7 +4083,7 @@ export function gameItems(game, round, n = 3) {
     case 'because': return from(becauseRounds(round), (q) => q.claim);
     case 'share': return from(shareRounds(round), (q) => [q.plates, q.cookies]);
     case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
-    case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
+    case 'steps': return game.steps === 'story' ? from(thenRounds(round), (q) => q.clue) : from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
     case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
     case 'sort': return game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
@@ -4343,6 +4350,7 @@ export const DEMO_ROUNDS = {
   'fix-writing-9': 502,
   'fix-writing-7': 502,
   'set-cups': 500,
+  'steps-then-what': 505,
   'steps-party': 500,
   'drum-first-steps': 500,
   'hitch-first-sounds': 500,
@@ -5296,6 +5304,46 @@ export function stepsSay(sign, q) {
   if (sign === 'order') return `You got both! Now try the ${a} first, and then the ${b}.`;
   if (sign === 'wrong') return `Not those two. ${stepsSay('ask', q)}`;
   return 'Everything is on the table. Time for the party!';
+}
+// ---------- Then What? (pass RC, GB; Story time and first writing, pre-K 3: the lesson What happens next?) ----------
+// In plain terms: an open book with a picture on its left page and an empty right page. The voice reads the page, the child looks for the
+// clue and taps the picture that is likely to come next, and the page turns. Every clue, every next page and every reason is the lesson's own. The
+// same two pictures come back in one story with the other one right (rain and then sun, the coat and then the fan), so only the clue
+// tells, never the picture. The last two stories show three pictures, not two. The last page is a surprise, as the lesson says stories
+// have: a dog, a puddle, and no way to know, so either guess is good, and the book says what the dog did. That page is never scored.
+// A page's picture is drawn by the board from its name (ThenArt in src/ui.jsx).
+export const THEN_STORIES = [
+  { who: 'sam', pages: [
+    { clue: 'clouds', say: 'The sky got dark, and big gray clouds came.', ask: 'What will happen next?', next: 'rain', not: 'sun', far: 'bed', yes: 'Then rain began to fall. The clouds were the clue.', no: 'Look for the clue. The sky is dark, and the clouds are big.' },
+    { clue: 'clear', say: 'The rain stopped, and the clouds went away.', ask: 'What will happen next?', next: 'sun', not: 'rain', far: 'bed', yes: 'Then the sun came out!', no: 'Look for the clue. The clouds went away.' }] },
+  { who: 'ava', turns: true, pages: [
+    { clue: 'snowing', say: 'It was very cold, and snow was falling. Ava wanted to play outside.', ask: 'What will Ava get?', next: 'coat', not: 'fan', far: 'bed', yes: 'Ava put on her warm coat. The snow was the clue.', no: 'Look for the clue. Snow is falling, and it is cold.' },
+    { clue: 'hot', say: 'It was a hot, hot day, and Ava felt very warm.', ask: 'What will Ava get?', next: 'fan', not: 'coat', far: 'bed', yes: 'Ava turned on the fan. A fan cools us down.', no: 'Look for the clue. The day is hot, and Ava is warm.' }] },
+  { who: 'ben', turns: true, pages: [
+    { clue: 'night', say: 'It was night, and the moon was up. Ben was sleepy.', ask: 'What will Ben do next?', next: 'bed', not: 'ball', far: 'fan', yes: 'Ben went to bed. The moon was the clue.', no: 'Look for the clue. The moon is up, and Ben is sleepy.' },
+    { clue: 'morning', say: 'The sun came up, and Ben was wide awake.', ask: 'What will Ben do next?', next: 'ball', not: 'bed', far: 'rain', yes: 'Ben played ball. The sun was the clue.', no: 'Look for the clue. The sun is up, and Ben is wide awake.' }] },
+  { who: 'mia', pages: [
+    { clue: 'dropped', say: 'Mia dropped her ice cream on the ground.', ask: 'How will Mia feel?', next: 'sad', not: 'happy', far: 'bed', yes: 'Mia felt sad. Her treat was on the ground.', no: 'Look for the clue. The ice cream is on the ground.' },
+    { clue: 'newcone', say: 'Then her mom got her a new ice cream.', ask: 'How will Mia feel now?', next: 'happy', not: 'sad', far: 'bed', yes: 'Mia felt happy. She had a new treat!', no: 'Look for the clue. Mia has a new ice cream.' }] },
+];
+export const THEN_SURPRISE = { clue: 'puddle', say: 'Here is the last page. The dog saw a big puddle.', ask: 'What will the dog do?', choices: ['jump', 'around'], surprise: true };
+// A whole book, fixed by its round number: the four stories in an order of their own, Ava's and Ben's from either page, and then the
+// surprise, whose end is the book's own and not a rule.
+export function thenRounds(round) {
+  const rnd = lcgRandom(round * 52583 + 37);
+  const book = shuffle(rnd, THEN_STORIES).flatMap((st, n) => { const pages = st.turns && rnd() < 0.5 ? [st.pages[1], st.pages[0]] : st.pages; return pages.map((p) => ({ ...p, who: st.who, choices: shuffle(rnd, n < 2 ? [p.next, p.not] : [p.next, p.not, p.far]) })); });
+  return [...book, { ...THEN_SURPRISE, who: 'dog', choices: shuffle(rnd, THEN_SURPRISE.choices), next: rnd() < 0.5 ? 'jump' : 'around' }];
+}
+// What a tap does: the picture that fits the clue, one that does not, or, on the surprise page, a guess that matched or did not.
+export function thenTry(q, pick) { if (!q.choices.includes(pick)) return 'none'; if (q.surprise) return pick === q.next ? 'match' : 'surprise'; return pick === q.next ? 'right' : 'wrong'; }
+export function thenSay(sign, q) {
+  if (sign === 'ask') return `${q.say} ${q.ask}`;
+  if (sign === 'right') return `Yes! ${q.yes}`;
+  if (sign === 'wrong') return `${q.no} ${q.ask}`;
+  const did = q && q.next === 'jump' ? 'Splash! The dog jumped right in.' : 'The dog walked all the way around it.';
+  if (sign === 'match') return `${did} Just as you guessed!`;
+  if (sign === 'surprise') return `${did} What a surprise! Stories can do that.`;
+  return 'The end! You guessed, and then you found out.';
 }
 // ---------- Keep Him Cool (pass RA, RG2; Looking at the world, kindergarten: the lesson Make some shade) ----------
 // In plain terms: the sun shines on a snowman, and he drips. The child picks one of three things and puts it in one of three places: on
@@ -113384,6 +113432,7 @@ export function lessonColorPages(passedIds, hasArt, pages) {
 // replace), and a course's two games are different kinds. The starter is open from the first day, and so is the first
 // game on a student's list, so there is always something to play.
 export const COURSE_GAMES = {
+  'stories-pk3': ['steps-then-what'],   // pass RC (GB): Then What?, after What happens next?
   'fractions-intro': ['pairs-fractions'],   // pass MP (round one): Fraction twins plays the equal fractions this course teaches, and the times games went to Multiplication and division, where they had been swapped
   'numbers-1': ['dots-house', 'pairs-many', 'stall-numbers-1'],   // the house's nine dots (pass MA; it was pre-K 3's)
   'adding-1': ['jump-sums', 'balance-ten'],   // pass QV: a frog that hops on from the first number, which is counting on; it was music-1's second game

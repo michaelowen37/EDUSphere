@@ -99083,7 +99083,7 @@ export const WONDER = [
       { voice: 'A scientist', says: 'My dad and I ran a test at the playground when I was small. I never believed him when he said we had been there for an hour, because it felt like ten minutes to me. So each time, before we left, I guessed how long we had played, and then we checked his watch. My guess was too short every single time. Fun makes time feel short, at least for me. Now when a good time ends too soon, I take it as a sign that it was a very good time.' },
       { voice: 'An artist', says: 'When I was little, I never wanted to leave the park, so my mom told me something I still think about. She said a day at the park is like a storybook, and leaving is its last page. A story with no ending would just stop in the middle, and nobody would know how it turned out. So on the way to the car, she asked me how our story ended, and I told her, the last swing, the last slide and the gate. At home, I drew that last page. A good ending is part of what makes a story good.' },
       { voice: 'A grandparent of faith', says: 'Saturdays were park days for my grandmother and me, and I never wanted to leave. She did not argue with me. She just held out her hand, and we walked home slowly while she told me stories the whole way. Now that I am old, I can hardly remember the swings, but I can still feel her hand around mine. The leaving turned out to be the part I kept.' },
-      { voice: 'A skeptic', says: 'I asked for one more turn at the playground every time, and I usually got it. After a while, I noticed something. The extrplay time left me just as mad about leaving as before. The mad feeling did not go away. It just waited for me at the end of the next turn. So I tried something different. I picked my own last turn and told my dad which one it was. I think I was mad about being told, not about the slide, so choosing my last turn myself made the leaving mine too.' },
+      { voice: 'A skeptic', says: 'I asked for one more turn at the playground every time, and I usually got it. After a while, I noticed something. The extra turn left me just as mad about leaving as before. The mad feeling did not go away. It just waited for me at the end of the next turn. So I tried something different. I picked my own last turn and told my dad which one it was. I think I was mad about being told, not about the slide, so choosing my last turn myself made the leaving mine too.' },
     ],
     closing: 'What do you like to do last at the playground?',
   },
@@ -111615,11 +111615,13 @@ export function makePlayedEvent(game, at, begun = true, visit = null) { return {
 export function makeVisitEvent(visit, at) { return visit.key.startsWith('play:') ? makePlayedEvent(visit.key.slice(5), at, visit.begun, visit) : makeColoredEvent(visit.key, at, visit); }
 // A visit the page never got to log, since the tab was closed or the student was signed out in the middle of it: the device keeps its
 // count as it goes, and it joins the log when the student is next here, once, so closing the page never hands play time back. Null when
-// there is nothing to log.
+// there is nothing to log, and for a visit begun before the log's latest full reset: that play is history, and a fresh start opens whole.
 export function visitLeftOpen(state, events) {
   const v = state && state.openVisit;
   if (!v || typeof v.key !== 'string' || typeof v.startedAt !== 'string' || !(v.seconds > 0)) return null;
   if ((events || []).some((e) => (e.type === 'played' || e.type === 'colored') && e.startedAt === v.startedAt)) return null;
+  const fresh = (events || []).filter((e) => e.type === 'progress_reset').pop();
+  if (fresh && v.startedAt <= String(fresh.at)) return null;
   return makeVisitEvent(v, v.startedAt);
 }
 export const isGameBreak = (e) => !!e && e.type === 'played' && e.begun !== false;

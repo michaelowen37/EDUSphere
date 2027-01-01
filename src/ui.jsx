@@ -26512,7 +26512,8 @@ function EduSphereScreens() {
       const next = colorLeftNow.current - 1;
       // The time is up. A page keeps the colors the child put on, so it opens with them again (Mikey, pass NY: "Yes, the color pages can
       // keep the colors from the child's previous coloring time even after timer resets.").
-      if (next <= 0) { endVisitNow.current(0); return; }
+      // The child comes back to Let's Play itself, whose words say how to unlock more, and not to the top of the page (pass RB's code read).
+      if (next <= 0) { if (endVisitNow.current(0)) { setOpenSubject('__play'); setPlaySide(coloring.startsWith('play:') ? 'games' : 'color'); pendingScroll.current = { screen: 'overview', shelf: true }; } return; }
       // Every five seconds the colors so far and the seconds played are saved, so a page closed now loses neither.
       if (next % 5 === 0 && visitNow.current) { const { from, ...visit } = visitNow.current; const latest = colorStateNow.current; const state = { ...latest, openVisit: { ...visit, seconds: from - next, begun: gameBegun.current }, [coloring]: { ...(latest[coloring] || {}), art: keptArt(coloring, colorArt.current) } }; setColorState(state); colorStateNow.current = state; saveColors(state); }
       colorLeftNow.current = next; setColorLeft(next);
@@ -27229,6 +27230,9 @@ function EduSphereScreens() {
     let live = true;
     const signOutIdle = () => {
       if (!live) return; live = false;
+      // A game or a page left open ends first, so its minutes are logged before anybody signs in again (pass RB's code read: the same
+      // student back on the same device had them handed back).
+      if (endVisitNow.current) endVisitNow.current(colorLeftNow.current);
       hushSpeech(); setScreen('welcome');   // the welcome screen erases the where-note (the note's effect below)
     };
     // A clock moved back is not quiet (round one's code read): the count starts again from now (quietStart in logic.mjs).

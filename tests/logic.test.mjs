@@ -22221,7 +22221,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
   // each walk as it stood before. Since round four's code read Cut the Fillers' "Tap every filler" taps every filler of its first line
   // (DEMO_SHOWS asks for such a round); near miss, a round whose first line deals three. Since round four's screen read a line that
   // says to check, or to tap Go, Run or Check, taps it; near miss, Shape the Sound's check line as a look.
-  { const NAMED = { red: /\bred\b/i, blue: /\bblue\b/i, yellow: /\byellow\b/i, a: /\bon the left\b/i, b: /\bon the right\b/i };
+  { const NAMED = { red: /\bred\b/i, blue: /\bblue\b/i, yellow: /\byellow\b/i, a: /\bon the left\b/i, b: /\bon the right\b/i, block: /\bblocks\b/i, book: /\bbooks\b/i };
     const SWIPES = { valid: L.argumentRounds, reason: L.reasonRounds, greenred: L.greenredRounds, cite: L.citeRounds, gdp: L.gdpRounds, cause: L.causeRounds, mythfact: L.mythfactRounds };
     const pointerProblems = (intro, roundOf) => { const bad = [];
       for (const g of L.GAMES) { const lines = intro(g); const r = roundOf(g);
@@ -22353,7 +22353,7 @@ ok('older students get longer rounds at the same bar', L.moduleRules('fraction-m
     ok('Find the Letter is the game of Big letters, small letters (First Sounds and Letters\' until pass RC), a young spot game with the letters board', !!game && game.kind === 'spot' && game.spot === 'letters' && game.young && !game.minGrade && L.COURSE_GAMES['letters-pk4'].join() === 'spot-first-sounds' && L.COURSE_GAMES['first-sounds-pk'].join() === 'hitch-first-sounds');
   }
   let repeats = 0; for (const gr of L.GRADES) { const ks = L.COURSES.filter((c) => c.grade === gr).flatMap((c) => (L.COURSE_GAMES[c.id] || []).map(kindOf)); repeats += ks.length - new Set(ks).size; }
-  ok('kinds repeated inside a grade stay at or under 14 (new kinds, timelines, the periodic table and find the evidence, 2026-09-25; world capitals in world geography, 2026-10-02; kindergarten\'s Little Word Pairs beside Pairs, pass QU: one little word apart, not one shape; grade 1\'s Symbol Pairs beside Many Pairs, pass QW: the bell, the statue and flags that look alike, not shapes; kindergarten\'s Long Ago Pairs and grade 1\'s Healthy Pairs beside them, pass QX: homes, tools and old stories, and things and foods from the lessons, not shapes)', repeats <= 14, `${repeats}`);
+  ok('kinds repeated inside a grade stay at or under 15 (pre-K 3\'s Put It Back beside Red and Blue, pass RC: where a thing goes, not its color; new kinds, timelines, the periodic table and find the evidence, 2026-09-25; world capitals in world geography, 2026-10-02; kindergarten\'s Little Word Pairs beside Pairs, pass QU: one little word apart, not one shape; grade 1\'s Symbol Pairs beside Many Pairs, pass QW: the bell, the statue and flags that look alike, not shapes; kindergarten\'s Long Ago Pairs and grade 1\'s Healthy Pairs beside them, pass QX: homes, tools and old stories, and things and foods from the lessons, not shapes)', repeats <= 15, `${repeats}`);
   // Since pass MC the first game on the list opens on day one only when its course owns another game on the list (or it is a
   // starter, or Mikey's exception), so a kindergartner with Counting and Letters starts with the starters and, since
   // pass RA (Q170), the Maze, and each course still has a game to unlock.
@@ -49636,6 +49636,14 @@ for (const cfg of [
   const moved = (pickMove) => dances.reduce((sum, d) => sum + d.filter((q) => { let n = 0; for (let i = 0; i < q.row.length; i += 1) { const r = L.copyTry(q.row, n, pickMove(q, i)); if (r.sign === 'mix') return false; n = r.done; } return n === q.row.length; }).length, 0) / rounds.length;
   const watches = moved((q, i) => q.row[i]); const taps = moved(() => any(Object.keys(L.COPY_MOVES))); const backward = moved((q, i) => q.row[q.row.length - 1 - i]);
   ok('GA: in Copy the Moves a child who watches does all six rows with no miss, one who guesses under a third of one, and one who does the last move first only the row of one', watches === 6 && taps < 0.34 && backward === 1 && L.copyTry(['up', 'toes'], 1, 'hug').done === 0, `${watches} ${taps.toFixed(2)} ${backward}`);
+  // Animal Hide and Seek. A child who knows the sounds goes by the words said; one who guesses taps any bush still shut.
+  const heard = said('spot-animals'); const meadows = rounds.map((r) => L.hideRounds(r));
+  ok('GA: Animal Hide and Seek stands in Rhymes, sounds and first letters after Animal sounds, which says the sound of each animal it hides (a cow planted)', young('spot-animals', 'spot', 'sounds-pk3') && Object.entries(L.HIDE_SOUNDS).every(([a, x]) => heard.includes(`The ${a} says ${x.toLowerCase()}`)) && Object.keys(L.HIDE_SOUNDS).length === 6 && !heard.includes('The cow says moo'));
+  ok('GA: every meadow of 10,000 hides two to four different animals, the one or two that call among them, and no animal calls on two boards in a row', meadows.every((m) => m.length === 5 && m.map((q) => `${q.bushes.length}${q.calls.length}`).join() === '21,31,41,32,42' && m.every((q, i) => new Set(q.bushes).size === q.bushes.length && new Set(q.calls).size === q.calls.length && q.calls.every((a) => q.bushes.includes(a) && (i === 0 || !m[i - 1].calls.includes(a))))));
+  const sought = (pickBush) => meadows.reduce((sum, m) => sum + m.filter((q) => { const out = []; while (out.length < q.calls.length) { const a = pickBush(q, out); if (L.hideTry(q, out, a) === 'other') return false; out.push(a); } return true; }).length, 0) / rounds.length;
+  const byEar = (q) => { const line = L.hideSay('start', q); return Object.entries(L.HIDE_SOUNDS).filter(([, x]) => line.includes(`${x}!`)).sort((a, b) => line.indexOf(a[1]) - line.indexOf(b[1])).map(([a]) => a); };
+  const ears = sought((q, out) => byEar(q)[out.length]); const anyBush = sought((q, out) => any(q.bushes.filter((a) => !out.includes(a)))); const firstBush = sought((q, out) => q.bushes.find((a) => !out.includes(a)));
+  ok('GA: in Animal Hide and Seek a child who knows the sounds finds all five boards with no miss, one who guesses, or takes the bushes in a row, under a third', ears === 5 && anyBush < 1.67 && firstBush < 1.67, `${ears} ${anyBush.toFixed(2)} ${firstBush.toFixed(2)}`);
   // GA:games
 })(); }
 // Pass QZ (engineer GC): All Aboard, Drum It Back and Keep the Band Together, over 2,000 rounds each. In plain terms: every round

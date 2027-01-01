@@ -23661,7 +23661,7 @@ function FindFeelingGame({ round, onScore = null, demo = false }) {
 
 // A child from head to shoes doing one of the five moves of Do what I do, drawn 100 by 100 in real skin: arms up, arms wide, hands on head, a
 // big hug, or down to the toes. pose null stands with the arms at rest.
-const MOVE_ARMS = { up: [[39, 48], [30, 32], [29, 12]], wide: [[39, 48], [24, 47], [8, 46]], head: [[39, 48], [17, 36], [35, 18]], hug: [[39, 48], [30, 60], [57, 58]], toes: [[38, 58], [30, 74], [38, 92]], rest: [[39, 48], [32, 58], [31, 68]] };
+const MOVE_ARMS = { up: [[39, 48], [30, 32], [29, 12]], wide: [[39, 48], [24, 47], [8, 46]], head: [[39, 48], [17, 36], [35, 18]], hug: [[39, 48], [30, 60], [57, 58]], toes: [[37, 56], [25, 74], [36, 92]], rest: [[39, 48], [32, 58], [31, 68]] };
 function MoveKid({ who, pose = null }) {
   const k = KID_LOOKS[who]; const at = MOVE_ARMS[pose] || MOVE_ARMS.rest; const down = pose === 'toes'; const flip = (pts) => pts.map(([x, y]) => [100 - x, y]);
   const arm = (pts, key) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke="#2E2E2E" strokeWidth="9.4" strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={k.shirt} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /><circle cx={pts[2][0]} cy={pts[2][1]} r="5.2" fill={k.skin} stroke="#2E2E2E" strokeWidth="1.3" /></g>; };
@@ -23671,7 +23671,7 @@ function MoveKid({ who, pose = null }) {
       {[43, 57].map((x) => <g key={x}><path d={`M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`} stroke="#2E2E2E" strokeWidth="10.4" strokeLinecap="round" /><path d={`M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`} stroke={PICNIC_PANTS[who]} strokeWidth="8" strokeLinecap="round" /><ellipse cx={x + (x < 50 ? -4 : 4)} cy="95" rx="7" ry="4" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="1.3" /></g>)}
       <path d={down ? 'M37 50 Q50 40 63 50 L64 70 L36 70 Z' : 'M38 43 Q50 40 62 43 L64 69 L36 69 Z'} fill={k.shirt} stroke="#2E2E2E" strokeWidth="1.3" strokeLinejoin="round" />
       {!over && arms}
-      <svg x="32" y={down ? 46 : 8} width="36" height="37.1" viewBox="18 10 64 66"><KidFace k={k} feel="happy" /></svg>
+      <svg x="32" y={down ? 40 : 8} width="36" height="37.1" viewBox="18 10 64 66"><KidFace k={k} feel="happy" /></svg>
       {over && arms}
     </g>
   );
@@ -23711,9 +23711,42 @@ function CopyMovesGame({ round, onScore = null, demo = false }) {
     </GaBoard>
   );
 }
+
+// Animal Hide and Seek (Rhymes, sounds and first letters). The animals stand in the meadow, and then each one ducks into its bush. The voice makes
+// a sound, and the child taps the bush where that animal hid. hideRounds deals the five boards, hideTry judges a tap and hideSay has the words
+// (logic.mjs). On a device with no voice the words ask for the sound in print, for the grown-up beside the child. The best counts the boards
+// with no miss.
+const HIDE_AT = { 2: [[27, 54], [73, 54]], 3: [[26, 36], [74, 36], [50, 72]], 4: [[26, 34], [74, 34], [26, 72], [74, 72]] };
+const hideBush = (x, y, tone) => <g strokeLinejoin="round"><path d={`M${x - 19} ${y + 15} Q${x - 25} ${y + 2} ${x - 14} ${y} Q${x - 13} ${y - 11} ${x - 2} ${y - 9} Q${x + 9} ${y - 14} ${x + 14} ${y - 2} Q${x + 25} ${y} ${x + 20} ${y + 15} Z`} fill={tone} stroke="#2E5A2C" strokeWidth="1.3" /><path d={`M${x - 11} ${y + 6} q3 -4 6 0 M${x + 1} ${y + 1} q3 -4 6 0 M${x + 7} ${y + 9} q3 -4 6 0 M${x - 4} ${y + 11} q3 -4 6 0`} fill="none" stroke="#2E5A2C" strokeWidth="1" strokeLinecap="round" /></g>;
+function HideSeekGame({ round, onScore = null, demo = false }) {
+  const boards = useMemo(() => hideRounds(round), [round]); const g = useGaGame({ items: boards, round, line: (s, q) => (s === 'start' ? '' : hideSay(s, q)), onScore, demo }); const q = g.q;
+  const [hid, setHid] = useState(false); const [found, setFound] = useState([]); const [peek, setPeek] = useState(null); const stop = useRef(null); const timer = useRef(null); const calm = prefersReducedMotion();
+  const ask = () => g.say(hideSay('start', q));
+  useEffect(() => { setHid(false); setFound([]); setPeek(null); g.setWords(hideSay('hide', q)); stop.current = afterSaid(hideSay('hide', q), () => { setHid(true); timer.current = setTimeout(ask, calm ? 200 : 700); }, { hold: 1500 }); return () => { if (stop.current) stop.current(); clearTimeout(timer.current); }; }, [q]);
+  const tap = (animal) => {
+    if (g.off || !hid) return; const r = hideTry(q, found, animal); if (r === 'out') return; clearTimeout(timer.current); if (typeof playTap === 'function') playTap();
+    if (r === 'other') { setPeek(animal); g.miss(hideSay('other', { ...q, at: found.length }, animal)); timer.current = setTimeout(() => setPeek(null), 2400); return; }
+    setPeek(null); setFound([...found, animal]); if (r === 'all') g.win(hideSay('all', q, animal)); else g.say(hideSay('next', q, animal));
+  };
+  const again = () => speak(!hid ? hideSay('hide', q) : found.length ? `${HIDE_SOUNDS[q.calls[found.length]]}!` : hideSay('start', q)); const at = HIDE_AT[q.bushes.length];
+  const four = { calls: ['frog', 'cat'], at: 0 };
+  return (
+    <GaBoard g={g} start={hideSay('hide', q)} end="You found everybody!" again={again} askKey={`${found.length}|${hid}|${peek}`} label={hid ? `${q.bushes.length} bushes with an animal in each` : 'Animals in a meadow, each beside a bush'} dots="Meadow" sceneRef={null} hands={{}}
+      texts={[hideSay('start', four), hideSay('next', four, 'frog'), hideSay('other', four, 'duck'), hideSay('all', four, 'frog'), 'You found everybody! 5 right the first time. Tap the round arrow for more.']}
+      attrs={{ 'data-hide-answer': !g.off && hid ? q.calls[found.length] : '', 'data-hide-bushes': q.bushes.join(' ') }}>
+      <rect width="100" height="100" rx="5" fill="#CFE8F5" /><path d="M0 26 Q24 16 50 24 T100 22 V95 Q100 100 95 100 H5 Q0 100 0 95 Z" fill="#CDE7B4" /><circle cx="88" cy="9" r="5.4" fill="#F6C945" stroke="#2E2E2E" strokeWidth="0.9" /><path d="M6 62 l1.6 -4 l1.4 4 M48 96 l1.6 -4 l1.4 4 M50 58 l1.6 -4 l1.4 4 M94 60 l1.4 -4 l1.6 4" fill="none" stroke="#6FA24E" strokeWidth="0.9" strokeLinecap="round" />
+      {q.bushes.map((animal, i) => { const [x, y] = at[i]; const out = !hid || found.includes(animal) || peek === animal || g.done; const wrong = peek === animal; return (
+        <g key={`${g.k}-${animal}`} role="button" tabIndex={0} aria-label={out ? `The ${animal}` : `Bush ${i + 1}`} data-hide-bush={animal} data-demo-tap={demo && !g.off && hid && q.calls[found.length] === animal ? '' : undefined} onClick={() => tap(animal)} onKeyDown={pressKeys(() => tap(animal))} style={{ cursor: hid && !g.off ? 'pointer' : 'default' }}>
+          <rect x={x - 24} y={y - 20} width="48" height="44" fill="transparent" />
+          <g style={{ transform: `translate(0px, ${out ? 0 : 19}px)`, opacity: out ? 1 : 0, transition: calm ? 'none' : 'transform 0.45s ease, opacity 0.2s ease 0.25s' }}>{gaPic(`pic:${animal}`, x, y - 11, 28)}</g>
+          {hideBush(x, y + 9, ['#7DBB58', '#6BAE5A', '#8CC56B', '#74B34F'][i])}{wrong && gaMiss(x - 24, y - 26, 48, 51)}{found.includes(animal) && <circle cx={x + 19} cy={y - 14} r="4.4" fill={B.green} stroke="#FFFFFF" strokeWidth="1" />}{found.includes(animal) && <path d={`M${x + 16.8} ${y - 14} l1.7 1.8 l3 -3.6`} fill="none" stroke="#FFFFFF" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />}
+        </g>); })}
+    </GaBoard>
+  );
+}
 // GA:end
 // The boards a game has to itself while its kind has others (GA, pass RC), by the game's id.
-const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame };
+const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame, 'spot-animals': HideSeekGame };
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23783,6 +23816,7 @@ function gameInstructionsAll(game) {
   if (game.kind === 'search') return 'Thirty-two cards lie face down in order from smallest to largest, and a number to find is on one of them. Tap a card to turn it over; the board says whether the number is higher or lower. Halve what is left each time and six looks always find it. Four numbers; fewer looks is the better score.';
   if (game.kind === 'price') return 'A lemonade stand with twelve customers, each with a top price in mind you cannot see, a cost for the day and a cost per cup. Tap a price to try it: the people who will pay it light up, each holding a cup, and the profit shows as money in minus money out. Three tries a stand, then the best price is revealed. Four stands; more profit found is the better score.';
   if (game.kind === 'pay') return 'A thing to buy shows its price in dots; a small coin fills one dot and a big coin fills five. Tap coins from the table into the tray until the total matches the price exactly; tap a tray coin to put it back. Too many and the tray empties for another try. Four things, and the clock counts up.';
+  if (game.kind === 'spot' && game.spot === 'animals') return 'Watch where the animals hide. Then listen for a sound, and tap the bush where that animal is: the cat says meow, the duck says quack, the bee says buzz, the frog says ribbit, the owl says hoot and the bear says growl. Later two sounds come, one after the other, so find them in that order. A different animal peeks out and tells you its own sound. Five meadows, no clock, and the dots show how far along you are.';
   if (game.kind === 'spot' && game.spot === 'letters') return 'Listen for the name of a letter, then find that letter and tap it. The right letter gets a green ring, and you hear about its shape. If you tap a different letter, a dashed ring shows around it and it tells you its name, so listen and try again. Find three, and new letters come.';
   if (game.kind === 'spot') return 'A picture made of lines and shapes in six colors, and a voice that asks for one piece at a time: the circle, the zigzag line, the blue shape. Tap the piece it asks for and it lights up; a wrong one gets a red-brown ring. Three to find in every picture, four pictures, and the clock counts up.';
   // GB (pass QZ)
@@ -24612,6 +24646,7 @@ function GameThumb({ kind, game = null }) {
   if (game && game.kind === 'set') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M5 27 L35 27 L39 39 L1 39 Z" fill="#F2A7A0" stroke="#B4473C" strokeWidth="0.8" strokeLinejoin="round" /><path d="M12.5 27 L10 39 M20 27 L20 39 M27.5 27 L30 39 M3 33 L37 33" stroke="#FFFFFF" strokeWidth="1.6" /><g transform="translate(3 1) scale(0.29)"><KidFace k={KID_LOOKS[2]} /></g><g transform="translate(30 27) scale(0.62)">{picnicCup('#3E7FD1', true)}</g></svg>;
   if (game && game.kind === 'steps') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="1" y="27" width="38" height="4" rx="1.4" fill="#C98F4E" stroke="#8A5A26" strokeWidth="0.8" /><g transform="translate(0 9)"><IconPic name="hat" size={18} /></g><g transform="translate(22 9)"><IconPic name="ball" size={18} /></g><path d="M18 19h4M20.4 17l2 2-2 2" fill="none" stroke={k} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /><text x="9" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">1</text><text x="31" y="38.6" fontSize="7.4" fontWeight="700" textAnchor="middle" fill={k} fontFamily="sans-serif">2</text></svg>;
   if (game && game.kind === 'share') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><ellipse cx="12" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><ellipse cx="28" cy="26" rx="10" ry="6" fill={C.paperBoard} stroke={k} strokeWidth="1" /><circle cx="9" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="15" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="25" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="31" cy="24" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /><circle cx="20" cy="10" r="3" fill="#D9A441" stroke={k} strokeWidth="0.7" /></svg>;
+  if (game && game.kind === 'spot' && game.spot === 'animals') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{gaPic('pic:owl', 20, 15, 25)}<g transform="translate(0 9) scale(0.4)">{hideBush(50, 50, '#7DBB58')}</g></svg>;
   if (game && game.kind === 'spot' && game.spot === 'letters') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" />{[['B', 13, true], ['T', 27, false]].map(([ch, x, ringed]) => <g key={ch}><circle cx={x} cy="20" r="7.6" fill={ringed ? B.greenSoft : '#FFFFFF'} stroke={ringed ? B.green : k} strokeWidth={ringed ? 1.8 : 0.8} /><text x={x} y="20.6" fontSize="12" fontWeight="700" fontFamily={FONT} textAnchor="middle" dominantBaseline="central" fill={B.green}>{ch}</text></g>)}</svg>;
   if (game && game.kind === 'spot') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="4" fill={C.paperBoard} stroke={k} strokeWidth="1" /><circle cx="13" cy="14" r="5" fill="#D9534F" stroke={k} strokeWidth="0.7" /><rect x="22" y="9" width="10" height="10" rx="1.5" fill="#4B6B8B" stroke={k} strokeWidth="0.7" /><polygon points="13,23 19,32 7,32" fill="#F2C94C" stroke={k} strokeWidth="0.7" /><polyline points="22,31 25,25 28,31 31,25 34,31" fill="none" stroke="#5BA84A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
   if (game && game.kind === 'pay') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect x="5" y="6" width="30" height="14" rx="3" fill="#fff" stroke={k} strokeWidth="1" />{[0, 1, 2, 3].map((i) => <circle key={i} cx={11 + i * 6} cy="13" r="2" fill={i < 2 ? B.green : '#DDE3DE'} stroke={k} strokeWidth="0.6" />)}<circle cx="13" cy="30" r="6" fill="#E6B84B" stroke="#9C7A1C" strokeWidth="1.2" /><circle cx="27" cy="30" r="4.6" fill="#D7DCDF" stroke="#7B8388" strokeWidth="1.2" /></svg>;

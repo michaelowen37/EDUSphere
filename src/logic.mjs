@@ -3339,6 +3339,7 @@ export const GAMES = [
   { id: 'sort-my-world', kind: 'sort', title: 'Put It Back', by: 'place', young: true, after: 'clean-up-time' },   // My family and my school: every thing has a place where it goes, so everyone can find it
   { id: 'face-feelings', kind: 'face', title: 'Find the Feeling', face: 'put', young: true, after: 'four-feelings' },   // Feelings, friends and staying healthy: a tear, a big smile, eyebrows that squeeze down or wide-open eyes show how somebody feels
   { id: 'drum-moves', kind: 'drum', title: 'Copy the Moves', drum: 'moves', young: true, after: 'move-in-order' },   // Paint, sing and move: first watch, and then do the same moves in the same order, one more each time
+  { id: 'spot-animals', kind: 'spot', title: 'Animal Hide and Seek', spot: 'animals', young: true, after: 'animal-sounds' },   // Rhymes, sounds and first letters: when you hear a sound, you can tell which animal is near
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3606,7 +3607,13 @@ const INTROS = {
     { say: 'Four friends sit in a circle, and the friend with the talking stick is talking.', act: 'look' },
     { say: 'Follow the arrow around the circle, and tap the friend whose turn is next.', act: 'tap' },
   ],
-  spot: (g) => (g.spot === 'letters' ? [
+  spot: (g) => (g.spot === 'animals' ? [   // GA (pass RC)
+    { say: `Welcome to ${spokenTitle(g.title)}! The animals are going to hide, and each one has a sound of its own.`, act: 'look' },
+    { say: 'Watch where they hide. Then listen for a sound.', quiet: 'Watch where they hide. Then look for the animal the words ask for.', act: 'look', ask: 'after' },
+    { say: 'Who made that sound? Tap the bush where that animal is.', quiet: 'Tap the bush where that animal is.', act: 'tap' },
+    { say: 'If it is a different animal, it peeks out and tells you its own sound.', quiet: 'If it is a different animal, it peeks out, so you can try again.', act: 'look' },
+    { say: 'Need to hear the sound again? Tap the speaker next to the words.', act: 'replay' },
+  ] : g.spot === 'letters' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! This game helps you know your letters by their shapes.`, act: 'look' },
     { say: 'Listen for the name of a letter.', quiet: 'Find the letter the words ask for.', act: 'look', ask: 'after' },
     { say: 'Then find that letter, and tap it.', act: 'tap' },
@@ -4074,7 +4081,7 @@ export function gameItems(game, round, n = 3) {
     case 'fix': return deckRun(FIX_DECKS[game.deck], 'fix');
     case 'walk': return deckRun(ROBOT_DECKS[game.walk], 'walk');
     case 'teach': return deckRun(TEACH_DECKS[game.teach], 'teach');
-    case 'spot': return game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
+    case 'spot': return game.spot === 'animals' ? from(hideRounds(round), (q) => [q.bushes, q.calls]) : game.spot === 'letters' ? null : deckRun(spotScenes(game), 'spot');
     case 'buckets': return ruleDeck(game.rule) ? from(bucketDemoOrder(bucketChips(ruleDeck(game.rule), round)), (c) => c.t) : null;
     case 'pairs': { if (!game.deck || !PAIR_DECKS[game.deck]) return null; const cards = pairCards(game, round); const keys = []; for (const c of cards) if (!keys.includes(c.key)) keys.push(c.key); return keys.slice(0, n).map((k) => key(cards.filter((c) => c.key === k).map((c) => c.text).sort())); }
     case 'mix': return from(mixOrder(MIX_DECKS[game.deck], round));
@@ -4377,6 +4384,7 @@ export const DEMO_ROUNDS = {
   'sort-my-world': 500,
   'face-feelings': 500,
   'drum-moves': 500,
+  'spot-animals': 500,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -4464,6 +4472,27 @@ export function copySay(sign, q) {
   return sign === 'watch' ? (q.row.length === 1 ? 'Watch your friend first.' : q.dance === 1 && q.row.length === 2 ? 'A new dance! Watch.' : 'One more move! Watch.')
     : sign === 'turn' ? 'Your turn! Do what your friend did.' : sign === 'mix' ? 'A mix-up, and that is all right! Watch one more time.'
       : sign === 'all' ? (q.last ? 'That is the whole dance! The same moves, in the same order.' : 'You did it! The same as your friend.') : sign === 'end' ? 'Two whole dances! First you watch, and then you do.' : '';
+}
+
+// Animal Hide and Seek (Rhymes, sounds and first letters, after Animal sounds). The animals of the lesson stand in a row and then hide, each in
+// its own bush. A sound comes, and the child taps the bush where that animal is, so the ear finds it and not the eye. Two animals hide, then
+// three, then four; from the fourth board on, two sounds come one after the other, and the animals are found in that order. An animal found
+// comes out and stays out, and one tapped by mistake peeks out and says its own sound.
+export const HIDE_SOUNDS = { cat: 'Meow', duck: 'Quack', bee: 'Buzz', frog: 'Ribbit', owl: 'Hoot', bear: 'Growl' };
+export const HIDE_BOARDS = [[2, 1], [3, 1], [4, 1], [3, 2], [4, 2]];   // how many hide, and how many sounds come
+export function hideRounds(round) {
+  const rnd = lcgRandom(round * 7027 + 521); let last = [];
+  return HIDE_BOARDS.map(([n, calls]) => {
+    const first = shuffle(rnd, Object.keys(HIDE_SOUNDS).filter((a) => !last.includes(a))).slice(0, calls); last = first;
+    return { calls: first, bushes: shuffle(rnd, [...first, ...shuffle(rnd, Object.keys(HIDE_SOUNDS).filter((a) => !first.includes(a))).slice(0, n - calls)]) };
+  });
+}
+export function hideTry(q, found, animal) { return found.includes(animal) ? 'out' : q.calls[found.length] === animal ? (found.length + 1 === q.calls.length ? 'all' : 'yes') : 'other'; }
+export function hideSay(sign, q, animal = null) {
+  const two = q.calls.length > 1; const [a, b] = q.calls.map((x) => HIDE_SOUNDS[x]);
+  return sign === 'hide' ? 'Watch where they hide!' : sign === 'start' ? (two ? `${a}! Then, ${b}! Who came first, and who came next?` : `${a}! ${a}! Who made that sound?`)
+    : sign === 'next' ? `Yes, the ${animal}! Now find who came next. ${b}!` : sign === 'other' ? `That is the ${animal}. The ${animal} says ${HIDE_SOUNDS[animal].toLowerCase()}. Listen again. ${HIDE_SOUNDS[q.calls[q.at || 0]]}!`
+      : sign === 'all' ? `You found the ${animal}! The ${animal} says ${HIDE_SOUNDS[animal].toLowerCase()}.` : 'You found everybody! You know them by their sounds.';
 }
 // GA:end
 
@@ -113631,6 +113660,7 @@ export const COURSE_GAMES = {
   'my-world-pk3': ['sort-my-world'],   // Put It Back: every thing has a place where it goes, as Clean-up time teaches
   'feelings-pk3': ['face-feelings'],   // Find the Feeling: the four faces of Happy, sad, mad and scared, and what happened to somebody
   'arts-pk3': ['drum-moves'],   // Copy the Moves: watch to the end, then do the moves in the same order, as Do what I do teaches
+  'sounds-pk3': ['spot-animals'],   // Animal Hide and Seek: each animal has a sound of its own, as Animal sounds teaches
 };
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says

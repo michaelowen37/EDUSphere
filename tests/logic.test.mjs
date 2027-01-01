@@ -39914,7 +39914,7 @@ const PP6T_OUTCOMES = { a3: 'engages in pretend play by imitating actions, roles
   // itself and in each block that adds to it. Names that a maker builds from a prefix (MADE) are not written out, so they are not read here.
   // wr- joined them with test fixer T4: the writing ladder's banks, made one a lesson from its lesson's own id, and no id is given twice.
   const MADE = /^(?:wr|k5|k10|pl-hear|pl-lines|p3-rect|p4-turn|p4-sml|p4-eirt|p4-kpuy|bs|bm)-/;   // bs- and bm- since pass QR, kindergarten's big and small letters (qr1CaseBanks)
-  const BANK = /(?:^\s*|[{,]\s*)(['"])([a-z0-9][a-z0-9-]*)\1\s*:\s*(?=\(\s*\w*\s*\)\s*=>|\w+\s*=>|function\b|[A-Za-z_]\w*(?:\([^()]*\))?\s*(?:,|$|\}))/g;
+  const BANK = /(?:^\s*|[{,]\s*)(['"])([a-z0-9][a-z0-9-]*)\1\s*:\s*(?=\(\s*\w*\s*\)\s*=>|\w+\s*=>|function\b|[A-Za-z_]\w*(?:\((?:[^()]|\([^()]*\))*\))?\s*(?:,|$|\}))/g;
   const read = (text) => { const at = new Map(); let inside = false; text.split('\n').forEach((line, i) => { if (/^(?:export const GENERATORS = |Object\.assign\(GENERATORS, )\{/.test(line)) inside = true;
     if (inside) for (const m of line.replace(/^\s*\/\/.*/, '').matchAll(BANK)) at.set(m[2], [...(at.get(m[2]) || []), i + 1]); if (/^\}\)?;/.test(line) || /^Object\.assign.*\}\);\s*$/.test(line)) inside = false; }); return at; };
   const twice = (at) => [...at].filter(([, lines]) => lines.length > 1).map(([id, lines]) => `${id} (lines ${lines.join(' and ')})`);
@@ -47842,6 +47842,22 @@ for (const cfg of [
   ok('no habit answers them: one answer, one place, the longest words or one word that tells (a bank that always answers one way, planted)', past.length === 0 && told.length === 0 && share('qwh-photo', () => 'A stove') > 0.42, `${past.map(([n, r]) => `${n} ${r.toFixed(2)}`).join('; ')} ${told.join('; ')}`);
   const again = []; const twice = {}; for (const id of IDS) { twice[id] = 0; for (let s = 1; s <= 120; s++) for (const dose of [1, 3]) { const core = L.buildAttempt(id, s, [], dose > 1 ? { dose } : {}).core; if (core.length !== 5 * dose || new Set(core.map((q) => L.questionKey(q))).size !== core.length) again.push(`${id} ${s} dose ${dose}`); if (dose === 1 && new Set(core.flatMap((q) => q.aboutWords)).size < core.length) twice[id] += 1; } }
   ok(`a round of each is five questions and a triple dose fifteen, none asked twice (${IDS.map((id) => `${id} ${twice[id]}`).join(', ')} of 120 rounds ask of one thing twice)`, again.length === 0 && IDS.every((id) => twice[id] <= 6), `${again.slice(0, 3).join('; ')} ${JSON.stringify(twice)}`);
+})(); }
+
+// Every group on a young learner's courses page has a picture beside its name (Mikey, pass RB, with two screenshots: "Many icons need to be
+// added"): fourteen pre-K groups added since pass NC had none, since a group with no picture drew nothing and no test read it. The pictures
+// are read from SkillIcon's own list; the groups from the pre-K lessons, and the subjects a kindergartner or first grader sees.
+{ await (async () => {
+  const ui = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const from = ui.indexOf('function SkillIcon('); const body = ui.slice(from, ui.indexOf('\n}\n', from));
+  const drawn = (t) => new Set([...t.matchAll(/^ {4}(?:'([^']+)'|(\w+)): </gm)].map((m) => m[1] || m[2]));
+  const needs = new Set([...L.SKILL_ORDER, ...L.COURSES.filter((c) => ['PK3', 'PK4'].includes(c.grade)).flatMap((c) => c.modules.map((m) => m.skill || c.subject)), ...L.COURSES.filter((c) => ['K', '1', '2'].includes(c.grade)).map((c) => c.subject)]);
+  const missing = (t) => [...needs].filter((n) => !drawn(t).has(n));
+  ok(`every group a young learner sees has a picture beside its name: ${needs.size} groups (a group whose picture is taken out, planted, is named)`, from > 0 && needs.size >= 38 && missing(body).length === 0 && missing(body.replace(/^ {4}Time: <.*$/m, '')).join() === 'Time', missing(body).join(', '));
+  // The two drum games' welcomes play their beats aloud (Mikey, pass RB: "it should also play the sound during the tutorial which is now silent").
+  const heard = (src, lines) => lines.every((g) => { const l = g.filter((x) => x.heard); return l.length === 2 && l[0].act === 'beat' && l[1].act === 'taps'; }) && (src.match(/useDemoBeat\(boxRef, demo, \(\) =>/g) || []).length === 2
+    && /function playBeats\(list, own = false\) \{\s*if \(demoMute !== 0 && !own\) return;/.test(src) && /playBeats\(\[\{ s, at: 0 \}\], demo\)/.test(src) && /playBeats\(\[\{ s: 'd', at: 0 \}\], demo\)/.test(src) && /if \(line\.heard\) \{ await said;/.test(src);
+  const drums = L.GAMES.filter((g) => g.kind === 'drum').map((g) => L.gameIntro(g));
+  ok('both drum games play their beat aloud in their welcome, a beat and then the pads, each after the voice has ended (the silent welcome of pass QZ, and a beat under the voice, planted)', drums.length === 2 && heard(ui, drums) && !heard(ui.replace('if (demoMute !== 0 && !own) return;', 'if (demoMute !== 0) return;'), drums) && !heard(ui, drums.map((g) => g.map((l) => ({ ...l, heard: false })))));
 })(); }
 
 // More Info draws a wide picture across its sheet, never in the small box beside its reason (pass QV's last paper read): in that box a row of

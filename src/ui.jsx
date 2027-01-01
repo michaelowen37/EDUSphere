@@ -13579,9 +13579,37 @@ function SkillIcon({ skill, size = 40 }) {
     // 1 on the yellow, a blank disc); Getting along's two faces had the same flaw and take the same ink.
     Feelings: <g><circle cx="36" cy="48" r="25" fill={SWATCH.yellow} /><circle cx="28" cy="43" r="3" fill={B.ink} /><circle cx="44" cy="43" r="3" fill={B.ink} /><path d="M25 54q11 11 22 0" fill="none" stroke={B.ink} strokeWidth="3" strokeLinecap="round" /><circle cx="76" cy="62" r="18" fill={SWATCH.blue} /><circle cx="70" cy="58" r="2.4" fill="#FFFFFF" /><circle cx="82" cy="58" r="2.4" fill="#FFFFFF" /><path d="M68 71q8-7 16 0" fill="none" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" /></g>,
     'Getting along': <g><circle cx="32" cy="50" r="20" fill={SWATCH.yellow} /><circle cx="68" cy="50" r="20" fill={SWATCH.yellow} />{[[24, 45], [34, 45], [60, 45], [70, 45]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.6" fill={B.ink} />)}<path d="M23 56q9 8 18 0M59 56q9 8 18 0" fill="none" stroke={B.ink} strokeWidth="2.6" strokeLinecap="round" /></g>,
+    // The groups since pass NC that had none (Mikey, pass RB, with two screenshots of his phone: "Many icons need to be added").
+    Time: <g><circle cx="50" cy="50" r="36" fill="#FFFFFF" stroke={g} strokeWidth="8" /><path d="M50 28V50L65 60" fill="none" stroke={B.ink} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /></g>,
+    Light: <g><path d="M50 4V13M16 18L23 25M84 18L77 25M5 50H14M95 50H86" stroke={C.gold} strokeWidth="6" strokeLinecap="round" /><path d="M36 70C36 60 27 57 27 44a23 23 0 0146 0C73 57 64 60 64 70Z" fill={SWATCH.yellow} /><rect x="37" y="74" width="26" height="8" rx="3" fill="#8A9399" /><rect x="41" y="85" width="18" height="7" rx="3" fill="#8A9399" /></g>,
+    Sky: <g><path d="M64 6V13M37 14L42 20M91 14L86 20M95 41H88" stroke={C.gold} strokeWidth="6" strokeLinecap="round" /><circle cx="64" cy="40" r="20" fill={SWATCH.yellow} /><path d="M24 84a17 17 0 01-1-34 23 23 0 0143-4 19 19 0 0112 38Z" fill="#7FB2DD" /></g>,
+    Moving: <g><path d="M8 88V44L94 88Z" fill={g} /><circle cx="48" cy="45" r="16" fill={SWATCH.red} /><path d="M12 24L28 32M22 10L40 19" stroke={C.gold} strokeWidth="6" strokeLinecap="round" /></g>,
+    'Finding out': <g><path d="M62 62L86 86" stroke={C.gold} strokeWidth="13" strokeLinecap="round" /><circle cx="42" cy="42" r="28" fill="#D5E9F6" stroke={g} strokeWidth="8" /><path d="M28 40a15 15 0 0112-12" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" /></g>,
+    'Living things': <g><path d="M50 80V40" stroke="#4E8B52" strokeWidth="7" strokeLinecap="round" /><path d="M50 52C26 54 14 42 12 24 36 22 50 32 50 52Z" fill={SWATCH.green} /><path d="M50 42C50 22 64 12 88 12 88 32 74 44 50 42Z" fill="#79B36F" /><path d="M14 92a36 18 0 0172 0Z" fill="#9A6B45" /></g>,
+    'Our Earth': <g><path d="M4 84L36 24 60 68 70 52 96 84Z" fill="#8A9399" /><path d="M36 24L23 48 32 44 38 51 49 48Z" fill="#FFFFFF" stroke="#8A9399" strokeWidth="3" strokeLinejoin="round" /><rect x="4" y="82" width="92" height="12" rx="5" fill="#9A6B45" /></g>,
+    Building: <g><rect x="12" y="54" width="36" height="36" rx="5" fill={SWATCH.blue} /><rect x="52" y="54" width="36" height="36" rx="5" fill={SWATCH.red} /><rect x="32" y="14" width="36" height="36" rx="5" fill={SWATCH.yellow} /></g>,
+    'My world': <g><rect x="18" y="46" width="64" height="44" rx="4" fill={SWATCH.yellow} /><path d="M6 50L50 10 94 50Z" fill={SWATCH.red} /><path d="M41 90V72a9 9 0 0118 0V90Z" fill="#7A4E2D" /></g>,
+    Art: <g><path d="M50 10C24 10 6 28 6 50s18 40 42 40c8 0 10-6 7-12-4-8 1-16 11-16h12c10 0 16-6 16-16C94 26 76 10 50 10Z" fill="#D9A877" /><circle cx="28" cy="46" r="8" fill={SWATCH.red} /><circle cx="44" cy="28" r="8" fill={SWATCH.yellow} /><circle cx="67" cy="31" r="8" fill={SWATCH.blue} /><circle cx="30" cy="67" r="8" fill={SWATCH.green} /></g>,
+    Music: <g fill={C.gold}><path d="M36 22L84 12V26L36 36Z" /><path d="M36 24V74M81 16V66" stroke={C.gold} strokeWidth="6" /><ellipse cx="26" cy="76" rx="14" ry="11" /><ellipse cx="71" cy="68" rx="14" ry="11" /></g>,
+    Pretending: <g><path d="M12 76L8 28 32 48 50 16 68 48 92 28 88 76Z" fill={SWATCH.yellow} /><rect x="12" y="76" width="76" height="12" rx="4" fill={C.gold} /><circle cx="50" cy="62" r="7" fill={SWATCH.red} /><circle cx="28" cy="64" r="5" fill={SWATCH.blue} /><circle cx="72" cy="64" r="5" fill={SWATCH.blue} /></g>,
+    'My body': <g><circle cx="50" cy="20" r="14" fill={g} /><path d="M50 40V62M50 46L20 28M50 46L80 28M50 62L30 92M50 62L70 92" fill="none" stroke={g} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" /></g>,
+    Writing: <g><path d="M24 62L66 20 80 34 38 76Z" fill={SWATCH.yellow} /><path d="M66 20L74 12a5 5 0 017 0L88 19a5 5 0 010 7L80 34Z" fill="#E58C8C" /><path d="M24 62L38 76 14 86Z" fill="#E9C9A0" /><path d="M19 74L26 81 14 86Z" fill={B.ink} /><path d="M44 90H88" stroke={g} strokeWidth="6" strokeLinecap="round" /></g>,
+    // A young learner past pre-K sees subjects, and a kindergartner cannot read their names yet either, so each has a picture too.
+    Math: <g><path d="M27 12V42M12 27H42M58 27H88M15 61L39 85M39 61L15 85M58 65H88M58 82H88" stroke={g} strokeWidth="9" strokeLinecap="round" /></g>,
+    Reading: <g><path d="M50 26C38 16 22 14 6 18V80C22 76 38 78 50 88Z" fill={SWATCH.blue} /><path d="M50 26C62 16 78 14 94 18V80C78 76 62 78 50 88Z" fill="#7FB2DD" /><path d="M16 34Q28 32 40 39M16 48Q28 46 40 53M60 39Q72 32 84 34M60 53Q72 46 84 48" fill="none" stroke="#FFFFFF" strokeWidth="4.5" strokeLinecap="round" /></g>,
+    Science: <g><path d="M40 12V40L16 80a8 8 0 007 12H77a8 8 0 007-12L60 40V12Z" fill="#D5E9F6" /><path d="M31 56H69L84 80a8 8 0 01-7 12H23a8 8 0 01-7-12Z" fill={SWATCH.green} /><path d="M33 12H67" stroke={C.gold} strokeWidth="8" strokeLinecap="round" /><circle cx="42" cy="74" r="6" fill="#FFFFFF" /><circle cx="59" cy="67" r="4" fill="#FFFFFF" /></g>,
+    History: <g><path d="M8 36L50 10 92 36Z" fill={C.gold} /><path d="M22 42V76M41 42V76M59 42V76M78 42V76" stroke="#B9A27C" strokeWidth="10" /><rect x="8" y="78" width="84" height="12" rx="3" fill={C.gold} /></g>,
+    Technology: <g><rect x="16" y="18" width="68" height="48" rx="7" fill="#8A9399" /><rect x="23" y="25" width="54" height="34" rx="3" fill="#D5E9F6" /><path d="M43 33L58 42 43 51Z" fill={SWATCH.blue} /><path d="M6 72H94L88 84H12Z" fill="#6D767C" /></g>,
+    Health: <path d="M50 88C18 64 8 48 8 34a21 21 0 0142-6 21 21 0 0142 6C92 48 82 64 50 88Z" fill={SWATCH.red} />,
+    Economics: <g><ellipse cx="38" cy="76" rx="28" ry="12" fill="#B98A1E" /><ellipse cx="38" cy="66" rx="28" ry="12" fill={SWATCH.yellow} /><ellipse cx="38" cy="54" rx="28" ry="12" fill="#B98A1E" /><ellipse cx="38" cy="44" rx="28" ry="12" fill={SWATCH.yellow} /><circle cx="74" cy="34" r="20" fill={SWATCH.yellow} stroke="#B98A1E" strokeWidth="5" /></g>,
+    Philosophy: <g><path d="M30 34a20 20 0 1131 17C52 57 50 61 50 68" fill="none" stroke={C.gold} strokeWidth="11" strokeLinecap="round" /><circle cx="50" cy="86" r="7.5" fill={C.gold} /></g>,
+    Psychology: <g><path d="M46 10C24 10 12 26 12 44c0 14 6 22 14 28V92H62V80h8c6 0 9-4 9-10V60l9-4-9-17C77 20 64 10 46 10Z" fill={g} /><path d="M45 62C32 52 28 46 28 40a9 9 0 0117-4 9 9 0 0117 4C62 46 58 52 45 62Z" fill="#FFFFFF" /></g>,
+    Speech: <g><path d="M18 14H82a10 10 0 0110 10V58a10 10 0 01-10 10H46L26 88V68H18A10 10 0 018 58V24A10 10 0 0118 14Z" fill={g} />{[30, 50, 70].map((x) => <circle key={x} cx={x} cy="41" r="6" fill="#FFFFFF" />)}</g>,
+    Agriculture: <g><path d="M12 48L50 14 88 48V90H12Z" fill={SWATCH.red} /><path d="M34 90V60H66V90M34 60L66 90M66 60L34 90" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinejoin="round" /></g>,
+    Business: <g><path d="M36 30V20a6 6 0 016-6H58a6 6 0 016 6V30" fill="none" stroke="#7A4E2D" strokeWidth="7" /><rect x="8" y="30" width="84" height="56" rx="8" fill="#9A6B45" /><path d="M8 56H92" stroke="#7A4E2D" strokeWidth="5" /><rect x="42" y="49" width="16" height="14" rx="3" fill={SWATCH.yellow} /></g>,
   }[skill];
   if (!body) return null;
-  return <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" style={{ display: 'block', flexShrink: 0 }}>{body}</svg>;
+  return <svg viewBox="0 0 100 100" width={size} height={size} data-skill-icon={skill} aria-hidden="true" style={{ display: 'block', flexShrink: 0 }}>{body}</svg>;
 }
 
 // "To be replaced" (pass LW, Mikey: people looking at the app today should know which drawings are stand-ins). The words
@@ -22489,7 +22517,9 @@ function StepsGame({ round, onScore = null, demo = false }) {
 //
 // The sounds are played by the browser's own sound engine, the one behind playTap, since it can start a sound at an exact moment: a
 // whole beat is handed over at once, so it stays even on a slow tablet. Where a device plays nothing, the pictures still move in time,
-// so all three games can be played with the sound off. A welcome's own playing makes no sound (demoMute), as its voice makes none.
+// so all three games can be played with the sound off. A welcome's own playing makes no sound (demoMute), as its voice makes none, but for
+// the two drum games', whose sound is what they teach (Mikey, pass RB: "it should also play the sound during the tutorial which is now
+// silent"): they pass own, and their welcome's lines wait for the voice to end before a beat plays or a pad is tapped (heard).
 const gcBuffers = {}; let gcPlaying = [];
 function gcSource(key, samples, at) {
   if (!wakeTapAudio()) return;
@@ -22498,8 +22528,8 @@ function gcSource(key, samples, at) {
 }
 function gcStart(buffer, at) { const n = tapAudio.createBufferSource(); n.buffer = buffer; n.connect(tapAudio.destination); n.start(tapAudio.currentTime + 0.01 + at / 1000); gcPlaying.push(n); n.onended = () => { gcPlaying = gcPlaying.filter((x) => x !== n); }; }
 // Plays a list of sounds, each at its own moment ({ s, at }, a wait being no sound), or stops whatever these games are playing.
-function playBeats(list) {
-  if (demoMute !== 0) return; try { (window.__eduBeats = window.__eduBeats || []).push(list.map((x) => x.s).join('')); } catch (e) { /* only a test reads it */ }
+function playBeats(list, own = false) {
+  if (demoMute !== 0 && !own) return; try { (window.__eduBeats = window.__eduBeats || []).push(list.map((x) => x.s).join('')); } catch (e) { /* only a test reads it */ }
   try { list.forEach((x) => { if (x.s !== 'w') gcSource(x.s, () => beatSamples(x.s), x.at); }); } catch (e) { /* no sound is never a problem */ }
 }
 function playBandSong(cards) { if (demoMute !== 0) return; try { gcSource('song', () => qwrSamples(bandSong(cards)), 0); } catch (e) { /* no sound is never a problem */ } }
@@ -22512,6 +22542,11 @@ function useGcLater() {
   const after = (line, fn, opts) => { list.current.push(afterSaid(line, fn, opts)); };
   useEffect(() => clear, []);
   return { later, after, clear };
+}
+// A drum game's welcome asks its board to play a beat (makeDemoHands' act beat): the board plays it and answers how long it takes.
+function useDemoBeat(boxRef, demo, play) {
+  const now = useRef(play); now.current = play;
+  useEffect(() => { const el = boxRef.current; if (!demo || !el) return undefined; const on = (e) => { e.detail.ms = now.current(); }; el.addEventListener('edu-demo-beat', on); return () => el.removeEventListener('edu-demo-beat', on); }, [demo]);
 }
 // The width inside a board, so its pictures are sized to it.
 function useGcWidth(start = 300) {
@@ -22644,11 +22679,13 @@ function DrumGame({ round, onScore = null, demo = false }) {
   const hear = (r, words) => { clear(); setLit(null); to('hear'); setLine(words); after(words, () => play(r), { hold: 700, beat: 150 }); };
   const open = (j) => { setK(j); setN(0); nNow.current = 0; setMiss(null); setSlipsHere(0); setKept(0); if (demo) { to('copy'); setLine('Your turn! Copy the beat.'); return; } hear(beats[j], voice ? 'Listen!' : 'Watch!'); };
   useEffect(() => { slips.current = []; open(0); return clear; }, [beats]);
+  // The welcome's own beat (an intro line's act beat): the pictures play it, lit and heard, and the board is the child's again.
+  useDemoBeat(boxRef, demo, () => { const list = drumTimes(row); const ms = row.length * DRUM_STEP_MS; to('hear'); setLine(voice ? 'Listen!' : 'Watch!'); playBeats(list, true); list.forEach((x) => { later(() => setLit(x), x.at); later(() => setLit(null), x.at + DRUM_STEP_MS - 130); }); later(() => { to('copy'); setLine('Your turn! Copy the beat.'); }, ms); return ms + 250; });
   // The six beats as one song, a wait's length of quiet between two of them.
   const song = () => { clear(); to('song'); setLine('Here is your song!'); const step = 420; let at = 0; const list = []; beats.forEach((r, j) => { drumTimes(r, step, at).forEach((x) => list.push({ ...x, j })); at += (r.length + 1) * step; });
     after('Here is your song!', () => { playBeats(list); list.forEach((x) => later(() => setLit(x), x.at)); later(() => { setLit(null); to('done'); setLine('You made a song!'); speak('You made a song!'); }, at); }, { hold: 900, beat: 200 }); };
   useEffect(() => { if (turn !== 'done') return; const clean = beats.length - new Set(slips.current).size; if (onScore && clean > 0) onScore(clean, 'high'); }, [turn]);
-  const tap = (s) => { if (turnNow.current !== 'copy') return; playBeats([{ s, at: 0 }]); setLit({ s, i: -1 }); later(() => setLit((x) => (x && x.i === -1 && x.s === s ? null : x)), 220);
+  const tap = (s) => { if (turnNow.current !== 'copy') return; playBeats([{ s, at: 0 }], demo); setLit({ s, i: -1 }); later(() => setLit((x) => (x && x.i === -1 && x.s === s ? null : x)), 220);
     if (row[nNow.current] !== s) { slips.current.push(k); setSlipsHere((x) => x + 1); setKept(Math.max(kept, nNow.current)); nNow.current = 0; setN(0); to('hear'); setMiss(s); const words = voice ? 'Not yet. Listen again.' : 'Not yet. Watch again.'; setLine(words); later(() => setMiss(null), 800); after(words, () => play(row), { hold: 900, beat: 250 }); return; }
     nNow.current += 1; setN(nNow.current); if (nNow.current < row.length) return;
     to('right'); setLine('You copied the beat!'); if (demo) return; later(() => after('You copied the beat!', () => { if (k + 1 < beats.length) open(k + 1); else song(); }), 350); };
@@ -22707,11 +22744,13 @@ function BandGame({ round, onScore = null, demo = false }) {
   const go = () => { if (k + 1 < cards.length) open(k + 1); else song(); };
   // The card as it goes: the sticks on every beat and the drum on every sound.
   const show = (c, then) => { to('show'); setMarks(null); setTaps([]); playBeats([...[0, 1, 2, 3].map((i) => ({ s: 'k', at: i * c.beat })), ...bandOnsets(c.signs).map((o) => ({ s: 'd', at: o.at * c.beat }))]); lights(c.beat); later(then, 4.4 * c.beat); };
+  // The welcome's own beat (an intro line's act beat): the card as it goes, the sticks and the drum heard.
+  useDemoBeat(boxRef, demo, () => { to('show'); playBeats([...[0, 1, 2, 3].map((i) => ({ s: 'k', at: i * q.beat })), ...bandOnsets(q.signs).map((o) => ({ s: 'd', at: o.at * q.beat }))], true); lights(q.beat); later(() => to('play'), 4 * q.beat); return 4 * q.beat + 250; });
   const judge = () => { const r = bandJudge(q.signs, q.beat, tapped.current); setMarks(r.marks); setOn(-1);
     if (r.ok) { to('right'); setLine('You kept the beat!'); after('You kept the beat!', go); return; }
     slips.current.push(k); tries.current += 1; to('miss'); const last = tries.current >= 3; const rest = r.marks.some((m, i) => m === 'extra' && q.signs[i] === 'r');
     const words = last ? 'Hear how this one goes.' : rest ? 'Shh! The rest is quiet. Listen.' : 'Not yet. Listen to the card.'; setLine(words); after(words, () => show(q, () => (last ? go() : count(q))), { hold: 1600, beat: 300 }); };
-  const tap = () => { if (turnNow.current !== 'play') return; const now = performance.now(); setHit(true); later(() => setHit(false), 110); playBeats([{ s: 'd', at: 0 }]);
+  const tap = () => { if (turnNow.current !== 'play') return; const now = performance.now(); setHit(true); later(() => setHit(false), 110); playBeats([{ s: 'd', at: 0 }], demo);
     tapped.current = [...tapped.current, now]; const first = tapped.current[0]; if (demo) { setTaps(bandOnsets(q.signs).slice(0, tapped.current.length).map((o) => o.at)); return; }
     setTaps(tapped.current.map((t) => (t - first) / q.beat)); if (tapped.current.length > 1) return;
     playBeats([1, 2, 3].map((i) => ({ s: 'k', at: i * q.beat }))); lights(q.beat); later(judge, 3.92 * q.beat); };
@@ -23970,6 +24009,7 @@ function makeDemoHands(stage, pointer, ring, keycap, alive, note, hush) {
       else if (act === 'follow') ok = await follow(line.ms || 3000);
       else if (act === 'replay') ok = await point(await waitFor('[data-demo-replay]'));   // a board may hide its speaker while it moves on
       else if (act === 'speaker') ok = await point(outside('[data-intro-speaker]'));
+      else if (act === 'beat') { const box = stage.querySelector('.edu-game-box'); const ask = { ms: 0 }; if (box) box.dispatchEvent(new CustomEvent('edu-demo-beat', { detail: ask })); ok = ask.ms > 0; await wait(ask.ms); }
       else if (act === 'wait') { await wait(line.ms || 1000); ok = true; }
     } catch (e) { ok = false; note(act, false, String(e && e.message), what); return; }
     note(act, ok, ok ? '' : 'nothing marked', what);
@@ -24071,7 +24111,7 @@ function GameIntro({ game, Game, gameProps, onEnd, onSize = null }) {
         // times the line's reading time the welcome goes on as if it had ended. The tests' pace (introPace) stays out of it, since at
         // the tests' pace of 0 the cap was 0 and every line ended at once, never waiting for the voice.
         const said = new Promise((done) => { if (!voiced) { setTimeout(done, introReadMs(line.quiet || line.say)); return; } let over = false; const end = () => { if (!over) { over = true; done(); } }; stopVoice = speakSequence([line.say], () => {}, end, [line.key], { intro: true, pause: restBefore(INTRO_PAUSE_MS) }); setTimeout(end, introReadMs(line.say) * 3); });
-        await Promise.all([said, hands(line, outside)]);
+        if (line.heard) { await said; if (!live) return; await hands(line, outside); } else await Promise.all([said, hands(line, outside)]);   // what is to be heard waits for the voice
         const floor = introReadMs(line.say) * 0.6 * introPace() - (Date.now() - started); if (floor > 0) await new Promise((r) => setTimeout(r, floor));   // a voice that ended at once still leaves the caption up to be read
         if (!live) return;
         if (line.ask === 'after' && voiced) await hands.ask();
@@ -28115,7 +28155,7 @@ function EduSphereScreens() {
                 className="edu-breathe"
                 style={{ fontFamily: FONT, width: '100%', textAlign: 'left', background: 'transparent', border: 'none', padding: 16, cursor: 'pointer', color: C.ink, '--beat': youngLearner && !isOpen && subModules.some((m) => ['available', 'passed'].includes(statusOf(m.id))) ? 1 : 0, ...inBeat(2.2) }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}><SkillIcon skill={sub} /><span style={{ fontSize: 21, fontWeight: 600 }}>{sub}</span></span>
+                  <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>{youngLearner && <SkillIcon skill={sub} />}<span style={{ fontSize: 21, fontWeight: 600 }}>{sub}</span></span>
                   <span style={{ fontSize: 14, color: C.muted, whiteSpace: 'nowrap' }}>{done} of {subModules.length} {isOpen ? '▴' : '▾'}</span>
                 </div>
                 <div style={{ marginTop: 8 }}><FractionBar parts={Math.max(1, subModules.length)} shaded={done} color={C.gold} height={12} /></div>

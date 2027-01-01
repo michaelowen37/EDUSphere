@@ -3227,6 +3227,8 @@ export function pathSize(deck) { const longest = Math.max(...deck.a.items.concat
 //   replay   points at the speaker beside the question, which says the question again
 //   speaker  points at the speaker under the board, which says these words again
 //   wait     lets the board play on by itself for `ms` milliseconds (the words that hide in Hold It in Mind)
+//   beat     has a drum game's board play its beat, seen and heard (pass RB)
+// A line marked heard waits for its words to be said before its act begins, since the act is there to be listened to.
 // A line with quiet has a second wording, the caption's on a device with no voice (round two's second read, pass MP: "Simply listen
 // to the question" and four more asked a child to listen where nothing would be said, while the board shows the words to read).
 // A line marked keys is said only on a device with a keyboard and a mouse or trackpad, since a phone has no keys to press. A line
@@ -3239,7 +3241,7 @@ export function pathSize(deck) { const longest = Math.max(...deck.a.items.concat
 // rest of the changes are named too, each for a kindergartner's words: "the words" for "the text", the drag's line says where the
 // words go ("down to the picture of the sense"), "the picture of the sense that fits best" for "the image that displays the most
 // appropriate sense", and his one sentence of three ways to answer is three lines, each said while the pointer shows it.
-export const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait'];
+export const GAME_INTRO_ACTS = ['look', 'tap', 'taps', 'drag', 'key', 'follow', 'replay', 'speaker', 'wait', 'beat'];
 // What the pointer shows matches what the words say (pass MS, Mikey: "A while back I saw a game demo talking about putting the red and
 // blue shapes into the appropriate boxes but when it said to drag the red shape, the demo showed dragging the blue shape.   These
 // small details should be accurate too."). A line that names the things it drags, one and then the other, carries picks, the same
@@ -3687,13 +3689,13 @@ const INTROS = {
   ],
   drum: (g) => (g.drum === 'band' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
-    { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'look' },
-    { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3 },
+    { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
+    { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
     { say: 'Some cards go slowly, and some go fast. After four cards, the band plays them all as one song.', act: 'look' },
   ] : [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you listen to a beat and copy it.`, quiet: `Welcome to ${spokenTitle(g.title)}! In this game, you watch a beat and copy it.`, act: 'look' },
-    { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'look' },
-    { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3 },
+    { say: 'First, the pictures play a beat for you. The two open hands are a wait, and a wait is quiet.', act: 'beat', heard: true },
+    { say: 'Then tap the same pictures, in the same order.', act: 'taps', times: 3, heard: true },
     { say: 'After six beats, they all play together as one song.', act: 'look' },
     { say: 'Need the beat again? Tap the speaker next to the words.', act: 'replay' },
   ]),

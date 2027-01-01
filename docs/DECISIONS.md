@@ -12107,6 +12107,12 @@ Its records were finished before the last hours of its delivery, so these are wr
 - **A crash caught by looking.** With the clock empty, the first build of the courses page crashed as a game's time ran out: the words over the games asked a lesson for a course it does not carry. No rules test saw it, since each reads the logic or the source. The browser did, on the first walk. The clock's tick also ended a visit from inside a state's updater, which React may run twice; it does not now, and the rules test holds it.
 - For future passes: a new way to play opens on playClock, and a visit's event says its seconds; a browser walk fills the clock by adding rounds to the log (logEvents), never by setting the device's play state.
 
+### Icons for every group, and drums heard in their tutorial (the lead, Opus 5.6)
+
+- **What Mikey found,** on his phone, January 1, 2027, 02:19 UTC: "The drums sound okay but it should also play the sound during the tutorial which is now silent.   Also look at these screenshots.  Many icons need to be added". The screenshots show pre-K's groups from Time to My body with no picture.
+- **Icons.** Fourteen of pre-K's 26 groups had none: each was added after pass NC, and a group with no picture drew nothing, so nothing failed. All 26 have one now. So have the subjects a kindergartner to a second grader sees, which had never had one. Older students' pages are as they were. The drawings are the app's own, simple shapes in the theme's colors; the rules test fails for a group without one.
+- **Drums.** Every game's welcome played its board silently, so a game's sounds would not cover the voice. For Drum It Back and Keep the Band Together the sound is the lesson. Now the voice ends, the board plays its beat aloud, and then the pointer's taps are heard. Push to the Beat stays as it was: it plays no beat in the game either.
+
 ### The checks
 
 | | Old (pass RA) | New |

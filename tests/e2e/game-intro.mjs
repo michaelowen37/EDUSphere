@@ -618,6 +618,16 @@ for (const [w, h, touch] of [[320, 568, true], [844, 390, false]]) {
     if (id === 'shape-arts-6') reached[id].matched = await page.evaluate(() => window.__matchedSeen);
     await page.evaluate(() => clearInterval(window.__reachWatch));
   }
+  // The two drum games' welcomes are heard (Mikey, pass RB: "it should also play the sound during the tutorial which is now silent"): the
+  // board's beat, then the pads the pointer taps, handed to the sound engine (window.__eduBeats), and none while the voice talks.
+  const drums = {};
+  for (const id of ['drum-first-steps', 'drum-music-1']) {
+    await page.evaluate(() => { window.__eduBeats = []; window.__beatTalk = 0; const push = window.__eduBeats.push.bind(window.__eduBeats); window.__eduBeats.push = (x) => { if (window.speechSynthesis && window.speechSynthesis.speaking) window.__beatTalk += 1; return push(x); }; });
+    await page.evaluate((g) => window.__eduTest.openColoring('play:' + g, { intro: true }), id); await page.waitForTimeout(300);
+    await introDone(page);
+    drums[id] = await page.evaluate(() => ({ beats: [...window.__eduBeats], talk: window.__beatTalk, acts: (window.__eduIntro.acts || []).map((x) => `${x.act}:${x.ok}`), done: window.__eduIntro.done }));
+  }
+  ok('each drum game is heard in its welcome: its whole beat played by the board, then the pads the pointer taps, one sound a tap, and nothing under the voice', Object.values(drums).every((d) => d.done && d.beats.length === 4 && d.beats[0].length >= 3 && d.beats.slice(1).every((b) => b.length === 1) && d.talk === 0 && d.acts.every((x) => /true$/.test(x))) && drums['drum-first-steps'].beats.slice(1).join('') === drums['drum-first-steps'].beats[0], JSON.stringify(drums));
   await ctx.close();
   // And in a short laptop window (667 by 375), where an older path's way runs past the part of the window the pointer may use: the
   // pointer lets go, the page brings the rest of the way into view, and the drag goes on to the star, never resting out of sight

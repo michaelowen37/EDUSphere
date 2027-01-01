@@ -23756,7 +23756,7 @@ const PUSH_X = { 3: [35, 61, 87], 4: [32, 51, 70, 89] };
 const pushToy = (toy) => { const st = { stroke: '#2E2E2E', strokeWidth: 1, strokeLinejoin: 'round' }; const wheel = (x) => <g key={x}><circle cx={x} cy="-3" r="3.4" fill="#3B3B3B" {...st} /><circle cx={x} cy="-3" r="1.3" fill="#C9CED3" /></g>;
   return toy === 'box' ? <g><rect x="-9" y="-17" width="18" height="17" rx="1" fill="#C9975A" {...st} /><path d="M-2.4 -17 h4.8 v6 h-4.8 Z" fill="#E9C98E" {...st} strokeWidth="0.7" /></g>
     : toy === 'wagon' ? <g><path d="M-10 -14 H10 L8.6 -5 H-8.6 Z" fill="#D9473B" {...st} /><path d="M-10.6 -14 H10.6" stroke="#2E2E2E" strokeWidth="2.4" strokeLinecap="round" />{[-5.6, 5.6].map(wheel)}</g>
-      : <g><path d="M-10 -5 V-10 Q-10 -12 -7.6 -12 L-5 -12.4 L-2.4 -17 H4 L7 -12 Q10.4 -11.6 10.4 -8.6 V-5 Z" fill="#3D7DD8" {...st} /><path d="M-3 -12 L-1.2 -15.4 H0.6 V-12 Z M2 -12 V-15.4 H3.2 L5 -12 Z" fill="#E8F4FB" stroke="#2E2E2E" strokeWidth="0.6" />{[-5.4, 5.6].map(wheel)}</g>; };
+      : <g><path d="M-10 -5 V-10 Q-10 -12 -7.6 -12 L-5 -12.4 L-2.4 -17 H4 L7 -12 Q10.4 -11.6 10.4 -8.6 V-5 Z" fill={ON1UI_FILL.car} {...st} /><path d="M-3 -12 L-1.2 -15.4 H0.6 V-12 Z M2 -12 V-15.4 H3.2 L5 -12 Z" fill="#E8F4FB" stroke="#2E2E2E" strokeWidth="0.6" />{[-5.4, 5.6].map(wheel)}</g>; };
 function PushPullGame({ round, onScore = null, demo = false }) {
   const toys = useMemo(() => pushRounds(round), [round]); const g = useGaGame({ items: toys, round, line: pushSay, onScore, demo }); const q = g.q; const calm = prefersReducedMotion();
   const [at, setAt] = useState(q.at); const [has, setHas] = useState(false); const [acting, setActing] = useState(null); const [wrong, setWrong] = useState(null); const timers = useRef([]);

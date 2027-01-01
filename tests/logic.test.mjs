@@ -49490,8 +49490,11 @@ for (const cfg of [
 // tries things. Each check is planted: broken on purpose, it must say so.
 { await (async () => {
   const lines = (c) => L.getCourse(c).modules.flatMap((m) => [...(m.lesson.script || []).map((s) => s.say), ...(m.lesson.paragraphs || [])]).join(' ').toLowerCase(); const uiText = readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8'); const icons = uiText.slice(uiText.indexOf('function IconPic('));
-  const said = { one: new Set(lines('letters-k').match(/[a-z]+/g)), ladder: new Set(lines('reading-1').match(/[a-z]+/g)) }; const drawn = (w) => L.swapPicture(w).kind === 'pic' || new RegExp(`\\n    ${w}: `).test(icons);
-  const unTaught = (words, kind) => words.filter((w) => !said[kind].has(w) || !drawn(w));
+  const said = { one: new Set(lines('words-k').match(/[a-z]+/g)), ladder: new Set(lines('reading-1').match(/[a-z]+/g)) }; const drawn = (w) => L.swapPicture(w).kind === 'pic' || new RegExp(`\\n    ${w}: `).test(icons);
+  // Since pass RC Reading, first half, holds the game and its second half says nut and net (one-or-more and its neighbors); kindergarten's change-a-letter, the
+  // same game's first lesson, says both, so these two words alone may be read from there.
+  const metBefore = ['nut', 'net']; const firstSaid = [...(L.getModule('change-a-letter').lesson.script || []).map((s) => s.say), ...(L.getModule('change-a-letter').lesson.paragraphs || [])].join(' ').toLowerCase().match(/[a-z]+/g);
+  const unTaught = (words, kind) => words.filter((w) => !(said[kind].has(w) || (kind === 'ladder' && metBefore.includes(w) && firstSaid.includes(w))) || !drawn(w));
   for (const kind of ['one', 'ladder']) {
     ok(`GD ${kind}: every word is drawn and is said in a lesson of the game's own course`, unTaught(L.SWAP_WORDS[kind], kind).length === 0, unTaught(L.SWAP_WORDS[kind], kind).join(' ')); ok(`GD ${kind}, planted: a word no lesson says, or with no drawing, is named`, unTaught(['zebu', 'cat'], kind).join() === 'zebu');
     // Every move a child could make on a screen, right or wrong, and what is wrong with a screen, if anything is.
@@ -49541,7 +49544,7 @@ for (const cfg of [
   const oldChoice = (b, c) => (L.stallCanOpen(b, c) ? 'open' : b.bundles < 1 ? 'empty' : 'enough'); const lies = saysTrue(L.stallOpenSays);
   ok('GD stall: Open a bundle never says a false thing, wherever the flowers lie, and the board says what it chooses (its old choice planted, caught)', lies.length === 0 && saysTrue(oldChoice).length > 50 && L.stallLine('moved', 5) === 'Every bundle is on the counter. Put one back to open it.' && /const line = stallOpenSays\(bucket, counter\);/.test(uiText), lies.slice(0, 3).join('; '));
   // The three games stand in their own courses and say which lesson each follows; the lesson is that course's.
-  for (const [id, course] of [['swap-letters-k', 'letters-k'], ['swap-reading-1', 'reading-1'], ['stall-numbers-1', 'numbers-1']]) { const g = L.GAMES.find((x) => x.id === id); ok(`GD: ${g.title} belongs to ${course} and follows a lesson of it`, L.gameCourse(id) === course && L.getCourse(course).modules.some((m) => m.id === g.after)); }
+  for (const [id, course] of [['swap-letters-k', 'words-k'], ['swap-reading-1', 'reading-1'], ['stall-numbers-1', 'numbers-1']]) { const g = L.GAMES.find((x) => x.id === id); ok(`GD: ${g.title} belongs to ${course} and follows a lesson of it`, L.gameCourse(id) === course && L.getCourse(course).modules.some((m) => m.id === g.after)); }
   // The welcomes finish what they say: the first move shown is a letter dragged onto a letter, and the first order is on the counter before the bell.
   const shows = (roundOf) => { const d = L.stallDay(roundOf('stall-numbers-1')); const taps = L.gameIntro(L.GAMES.find((g) => g.id === 'stall-numbers-1')).find((l) => l.act === 'taps').times; const n = Math.floor(d.orders[0] / 10) + (d.orders[0] % 10); return ['swap-letters-k', 'swap-reading-1'].every((id) => L.swapRounds(roundOf(id), id === 'swap-letters-k' ? 'one' : 'ladder')[0].how === 'swap') && !L.stallFill(d.start, d.orders[0]).open && n <= taps; };
   const plain = Array.from({ length: 40 }, (_, i) => i + 1).find((r) => L.stallFill(L.stallDay(r).start, L.stallDay(r).orders[0]).open); ok('GD: each welcome shows what its words say (and a round that would not is caught)', shows((id) => L.demoRoundFor(L.GAMES.find((g) => g.id === id))) && !shows(() => plain));
@@ -49653,7 +49656,7 @@ for (const cfg of [
   ok('the band plays every sound of the four cards, a drum and a piano together, and is quiet on each rest', song.length === 2 && song.every((l) => l.notes.length === sounds) && cards[0].every((c, k) => [...c.signs].every((s, i) => s !== 'r' || !song[0].notes.some((x) => x.at >= (k * 4 + i) * L.BAND_SONG_BEAT_MS - 1 && x.at < (k * 4 + i + 1) * L.BAND_SONG_BEAT_MS - 1))));
 
   // Each game's place, the lesson it plays, and the words it takes from that lesson.
-  ok('the three games sit in the courses that teach them, each naming a lesson of its own course', games.every((g) => g && g.young && L.getModule(g.after) && L.getModule(g.after).courseId === L.gameCourse(g.id)) && games.map((g) => L.gameCourse(g.id)).join() === 'first-sounds-pk,first-steps-pk,music-1', games.map((g) => g && L.gameCourse(g.id)).join());
+  ok('the three games sit in the courses that teach them, each naming a lesson of its own course', games.every((g) => g && g.young && L.getModule(g.after) && L.getModule(g.after).courseId === L.gameCourse(g.id)) && games.map((g) => L.gameCourse(g.id)).join() === 'first-sounds-pk,arts-pk4,music-1', games.map((g) => g && L.gameCourse(g.id)).join());
   const beatLesson = L.getModule('copy-the-beat').lesson.script.map((x) => x.say).join(' ').toLowerCase(); const music = L.getCourse('music-1').modules.flatMap((m) => (m.lesson.script || []).map((x) => x.say)).join(' ').toLowerCase();
   ok('the pads carry the names Copy the beat says, never drum as a sound, and the card\'s signs and speeds are the music course\'s', Object.values(L.DRUM_NAMES).join() === 'Clap,Tap,Shake,Wait' && Object.values(L.DRUM_NAMES).every((w) => beatLesson.includes(w.toLowerCase())) && ['largo', 'allegro', 'quarter note', 'two eighth notes', 'quarter rest'].every((w) => music.includes(w)));
   // Both drum games are one kind, so only the one that keeps time says so under Begin.

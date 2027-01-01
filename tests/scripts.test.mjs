@@ -2205,7 +2205,7 @@ ok('the drawn things older lessons show without naming them wait by name, on eve
     "the first-backup nudge's words": "color: C.muted, textWrap: 'balance' }}>A forgotten PIN can be reset",
     'Since you last looked': "textAlign: 'center', textWrap: 'balance' }}>{/* balanced since pass NR",
     // Since round three's screen read of pass NR the summary's lines keep a pre-K grade with its number whole (wholeHyphens).
-    "the summary's first lines": "{first.map((line) => <p key={line} style={{ margin: '2px 0', textWrap: 'balance' }}>{wholeHyphens(line)}</p>)}",
+    "the summary's first lines": "{first.map((line) => <p key={line} style={{ margin: '2px 0', textWrap: 'balance' }}>{marked(line)}</p>)}",
     "the summary's last lines": "{second.map((line) => <p key={line} style={{ margin: '2px 0', textWrap: 'balance' }}>{wholeHyphens(line)}</p>)}",
     'View progress': "lineHeight: 1.7, textWrap: 'pretty' }}><WholeNames text={moduleStory(",
     'the memory-check line': "textAlign: 'center', textWrap: 'balance' }}>Memory {lastEvent.review2",

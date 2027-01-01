@@ -3338,6 +3338,7 @@ export const GAMES = [
   // GA (pass RC): five games for the pre-K 3 courses that had none.
   { id: 'sort-my-world', kind: 'sort', title: 'Put It Back', by: 'place', young: true, after: 'clean-up-time' },   // My family and my school: every thing has a place where it goes, so everyone can find it
   { id: 'face-feelings', kind: 'face', title: 'Find the Feeling', face: 'put', young: true, after: 'four-feelings' },   // Feelings, friends and staying healthy: a tear, a big smile, eyebrows that squeeze down or wide-open eyes show how somebody feels
+  { id: 'drum-moves', kind: 'drum', title: 'Copy the Moves', drum: 'moves', young: true, after: 'move-in-order' },   // Paint, sing and move: first watch, and then do the same moves in the same order, one more each time
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3939,7 +3940,13 @@ const INTROS = {
     { say: 'A car that does not rhyme rolls back. When two cars are on, the train leaves.', act: 'look' },
     { say: 'Need to hear the word on the engine again? Tap the speaker next to the words.', act: 'replay' },
   ],
-  drum: (g) => (g.drum === 'band' ? [
+  drum: (g) => (g.drum === 'moves' ? [   // GA (pass RC). The first turn is one move, so one tap finishes it.
+    { say: `Welcome to ${spokenTitle(g.title)}! Your friend does the moves, and you copy them.`, act: 'look' },
+    { say: 'First, watch your friend until the moves stop.', act: 'look' },
+    { say: 'Now tap the picture of the same move.', act: 'tap' },
+    { say: 'Your friend adds one more move each time. Do them all in the same order.', act: 'look' },
+    { say: 'Need to see the moves again? Tap the speaker next to the words.', quiet: 'After a mix-up, your friend does the moves again.', act: 'replay' },
+  ] : g.drum === 'band' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you read the signs on a card and play them on a drum.`, act: 'look' },
     { say: 'A quarter note is one tap. Two eighth notes are two quick taps. A quarter rest is quiet.', act: 'beat', heard: true },
     { say: 'The sticks tick four times. Then it is your turn, so tap the drum for every sound on the card.', act: 'taps', times: 3, heard: true },
@@ -4119,7 +4126,7 @@ export function gameItems(game, round, n = 3) {
     case 'cite': case 'gdp': case 'cause': case 'mythfact': return from({ cite: citeRounds, gdp: gdpRounds, cause: causeRounds, mythfact: mythfactRounds }[game.kind](round), (q) => q.text);
     // GC (pass QZ)
     case 'hitch': return from(hitchRounds(round), (q) => q.engine);
-    case 'drum': return game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
+    case 'drum': return game.drum === 'moves' ? from(copyRounds(round), (q) => q.row) : game.drum === 'band' ? from(bandRounds(round), (q) => [q.signs, q.tempo]) : from(drumRounds(round));
     default: return null;
   }
 }
@@ -4369,6 +4376,7 @@ export const DEMO_ROUNDS = {
   'parade-civics-k': 501,
   'sort-my-world': 500,
   'face-feelings': 500,
+  'drum-moves': 500,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -4438,6 +4446,24 @@ export function feelSay(sign, q, part = 0, face = null) {
     : p.feel === 'mad' ? (p.sign === 'body' ? `Somebody grabs ${her} toy. ${capFirst(she)} feels hot, and ${her} fists are tight.` : `Somebody grabs ${her} toy, and ${her} eyebrows squeeze down.`)
       : p.sign === 'body' ? `Boom goes the thunder! ${Her} heart beats fast, and ${she} wants to hide.` : `Boom goes the thunder, and ${her} eyes open wide.`;
   return `${told} How does ${she} feel${part ? ' now' : ''}?`;
+}
+
+// Copy the Moves (Paint, sing and move, after Do what I do). A friend does a row of moves, and the child does the same moves in the same order.
+// A round is two dances. The first grows from one move to three and the second from two to four, one more move at the end each time, so a
+// row a child knows is never thrown away. No move comes twice in a dance. A wrong move costs nothing: the friend does the row again.
+export const COPY_MOVES = { up: 'Arms up high!', wide: 'Arms out wide!', head: 'Hands on your head!', hug: 'A big hug!', toes: 'Touch your toes!' };
+export const COPY_TURNS = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [1, 4]];
+export function copyRounds(round) {
+  const rnd = lcgRandom(round * 8161 + 307); const ids = Object.keys(COPY_MOVES); let one; let two;
+  do { one = shuffle(rnd, ids).slice(0, 3); two = shuffle(rnd, ids).slice(0, 4); } while (one[0] === two[0]);
+  return COPY_TURNS.map(([dance, n]) => ({ dance, who: (round + dance) % 4, row: (dance ? two : one).slice(0, n), last: n === (dance ? 4 : 3) }));
+}
+// What one tap does to the moves done so far: right so far, the whole row done, or a mix-up, which starts the row again.
+export function copyTry(row, done, move) { return row[done] !== move ? { sign: 'mix', done: 0 } : { sign: done + 1 === row.length ? 'all' : 'yes', done: done + 1 }; }
+export function copySay(sign, q) {
+  return sign === 'watch' ? (q.row.length === 1 ? 'Watch your friend first.' : q.dance === 1 && q.row.length === 2 ? 'A new dance! Watch.' : 'One more move! Watch.')
+    : sign === 'turn' ? 'Your turn! Do what your friend did.' : sign === 'mix' ? 'A mix-up, and that is all right! Watch one more time.'
+      : sign === 'all' ? (q.last ? 'That is the whole dance! The same moves, in the same order.' : 'You did it! The same as your friend.') : sign === 'end' ? 'Two whole dances! First you watch, and then you do.' : '';
 }
 // GA:end
 
@@ -113604,6 +113630,7 @@ export const COURSE_GAMES = {
   // GA (pass RC): a game for each pre-K 3 course that had none.
   'my-world-pk3': ['sort-my-world'],   // Put It Back: every thing has a place where it goes, as Clean-up time teaches
   'feelings-pk3': ['face-feelings'],   // Find the Feeling: the four faces of Happy, sad, mad and scared, and what happened to somebody
+  'arts-pk3': ['drum-moves'],   // Copy the Moves: watch to the end, then do the moves in the same order, as Do what I do teaches
 };
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says

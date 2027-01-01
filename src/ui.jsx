@@ -23531,7 +23531,7 @@ function useGaGame({ items, round, line, onScore, demo }) {
   const [first, setFirst] = useState(0); const clean = useRef(true); const stop = useRef(null); const q = items[Math.min(k, items.length - 1)];
   const say = (text) => { setWords(text); speak(text); }; const quiet = () => { if (stop.current) stop.current(); stop.current = null; };
   useEffect(() => { setK(0); setDone(false); setFirst(0); }, [round]);
-  useEffect(() => { quiet(); clean.current = true; setPraise(false); setWords(''); speak(line('start', q)); return quiet; }, [q]);
+  useEffect(() => { quiet(); clean.current = true; setPraise(false); setWords(''); const ask = line('start', q); if (ask) speak(ask); return quiet; }, [q]);
   useEffect(() => { if (done && onScore && first > 0) onScore(first, 'high'); }, [done]);
   // win: the screen is right, so its praise is said to its end, and the next screen comes. hold: the same wait, for a step inside one screen.
   const hold = (text, then) => { quiet(); setPraise(true); setWords(text); stop.current = afterSaid(text, () => { setPraise(false); then(); }); };
@@ -23658,9 +23658,62 @@ function FindFeelingGame({ round, onScore = null, demo = false }) {
     </GaBoard>
   );
 }
+
+// A child from head to shoes doing one of the five moves of Do what I do, drawn 100 by 100 in real skin: arms up, arms wide, hands on head, a
+// big hug, or down to the toes. pose null stands with the arms at rest.
+const MOVE_ARMS = { up: [[39, 48], [30, 32], [29, 12]], wide: [[39, 48], [24, 47], [8, 46]], head: [[39, 48], [17, 36], [35, 18]], hug: [[39, 48], [30, 60], [57, 58]], toes: [[38, 58], [30, 74], [38, 92]], rest: [[39, 48], [32, 58], [31, 68]] };
+function MoveKid({ who, pose = null }) {
+  const k = KID_LOOKS[who]; const at = MOVE_ARMS[pose] || MOVE_ARMS.rest; const down = pose === 'toes'; const flip = (pts) => pts.map(([x, y]) => [100 - x, y]);
+  const arm = (pts, key) => { const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x} ${y}`).join(' '); return <g key={key}><path d={d} fill="none" stroke="#2E2E2E" strokeWidth="9.4" strokeLinecap="round" strokeLinejoin="round" /><path d={d} fill="none" stroke={k.shirt} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" /><circle cx={pts[2][0]} cy={pts[2][1]} r="5.2" fill={k.skin} stroke="#2E2E2E" strokeWidth="1.3" /></g>; };
+  const arms = <g>{arm(at, 'l')}{arm(flip(at), 'r')}</g>; const over = pose === 'head' || pose === 'hug' || down;
+  return (
+    <g>
+      {[43, 57].map((x) => <g key={x}><path d={`M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`} stroke="#2E2E2E" strokeWidth="10.4" strokeLinecap="round" /><path d={`M${x} 64 L${x + (x < 50 ? -2 : 2)} 92`} stroke={PICNIC_PANTS[who]} strokeWidth="8" strokeLinecap="round" /><ellipse cx={x + (x < 50 ? -4 : 4)} cy="95" rx="7" ry="4" fill="#FFFFFF" stroke="#2E2E2E" strokeWidth="1.3" /></g>)}
+      <path d={down ? 'M37 50 Q50 40 63 50 L64 70 L36 70 Z' : 'M38 43 Q50 40 62 43 L64 69 L36 69 Z'} fill={k.shirt} stroke="#2E2E2E" strokeWidth="1.3" strokeLinejoin="round" />
+      {!over && arms}
+      <svg x="32" y={down ? 46 : 8} width="36" height="37.1" viewBox="18 10 64 66"><KidFace k={k} feel="happy" /></svg>
+      {over && arms}
+    </g>
+  );
+}
+// Copy the Moves (Paint, sing and move). The friend on the left does a row of moves, each one named, and then the child taps the same moves in the
+// same order while the friend on the right does them. A mix-up wears the dashed edge, the row comes again, and the child starts it again from
+// the first move; after two mix-ups in a row of moves, its pictures stay up to look at. copyRounds deals the two dances, copyTry judges a tap
+// and copySay has the words (logic.mjs). The best counts the rows that came right the first time.
+const MOVE_CARDS = [['up', 1, 53], ['wide', 34.5, 53], ['head', 68, 53], ['hug', 17.5, 81], ['toes', 51.5, 81]];
+function CopyMovesGame({ round, onScore = null, demo = false }) {
+  const turns = useMemo(() => copyRounds(round), [round]); const g = useGaGame({ items: turns, round, line: (s, q) => copySay(s, q), onScore, demo }); const q = g.q;
+  const [shown, setShown] = useState(-1); const [done, setDone] = useState(0); const [turn, setTurn] = useState('show'); const [wrong, setWrong] = useState(null); const [mixed, setMixed] = useState(0); const [beat, setBeat] = useState(0); const stop = useRef(null); const calm = prefersReducedMotion();
+  const quiet = () => { if (stop.current) stop.current(); stop.current = null; };
+  // The friend does the row: what is coming is said first, then each move with its name, and then it is the child's turn.
+  const show = (words) => { quiet(); setTurn('show'); setShown(-1); setDone(0); g.setWords(words); const step = (i) => { setWrong(null); if (i >= q.row.length) { setShown(-1); setTurn('copy'); g.say(copySay('turn', q)); return; } setShown(i); g.setWords(COPY_MOVES[q.row[i]]); stop.current = afterSaid(COPY_MOVES[q.row[i]], () => step(i + 1), { hold: 1100, beat: 250 }); }; stop.current = afterSaid(words, () => step(0), { hold: 900, beat: 200 }); };
+  useEffect(() => { setMixed(0); setWrong(null); show(copySay('watch', q)); return quiet; }, [q]);
+  // A whole row done: both friends do it together while the praise is said.
+  useEffect(() => { if (!g.praise || calm) return undefined; setBeat(0); const t = setInterval(() => setBeat((b) => b + 1), 520); return () => clearInterval(t); }, [g.praise]);
+  const tap = (move) => {
+    if (g.off || turn !== 'copy') return; if (typeof playTap === 'function') playTap(); const r = copyTry(q.row, done, move); setDone(r.done);
+    if (r.sign === 'mix') { setWrong(move); setMixed(mixed + 1); g.miss(copySay('mix', q)); show(copySay('mix', q)); return; }
+    if (r.sign === 'all') { g.win(copySay('all', q)); return; } speak(COPY_MOVES[move]); g.setWords(COPY_MOVES[move]);
+  };
+  const again = () => { if (!g.off) show(copySay('watch', q)); }; const dance = g.praise ? q.row[beat % q.row.length] : null; const helps = mixed > 1;
+  const lead = g.done ? 'up' : dance || (turn === 'show' && shown >= 0 ? q.row[shown] : null); const mine = g.done ? 'up' : dance || (turn === 'copy' && done > 0 ? q.row[done - 1] : null); const next = q.row[done];
+  return (
+    <GaBoard g={g} start={copySay('watch', q)} end="Two whole dances!" again={again} askKey={`${done}|${turn}|${shown}`} label="Two friends who dance, and five moves to pick from" dots="Row" high={108}
+      texts={[...['watch', 'turn', 'mix', 'all'].map((x) => copySay(x, { ...q, last: true })), 'Two whole dances! 6 right the first time. Tap the round arrow for more.']}
+      attrs={{ 'data-copy-turn': g.done ? 'done' : turn, 'data-copy-answer': !g.off && turn === 'copy' ? next : '' }}>
+      <rect width="100" height="108" rx="5" fill="#FBF1DC" /><path d="M0 5 Q0 0 5 0 H95 Q100 0 100 5 V41 H0 Z" fill="#F6EBD8" /><path d="M0 33 H100 V41 H0 Z" fill="#D9C3E3" /><path d="M50 2 V40" stroke="#C9A66B" strokeWidth="0.8" strokeDasharray="2 2" />
+      {[[4, q.who, lead, turn === 'show'], [56, (q.who + 2) % 4, mine, turn === 'copy']].map(([x, who, pose, on], i) => <g key={i} data-copy-kid={i ? 'mine' : 'friend'}>{on && !g.off && <rect x={x - 2} y="1" width="44" height="39.4" rx="4" fill="#FFF3C4" stroke="#A87B12" strokeWidth="1" />}<g transform={`translate(${x} 0.6) scale(0.4)`}><MoveKid who={who} pose={pose} /></g></g>)}
+      {/* The row so far: a place for each move, filled as it is done, with the friend's move left showing once two tries mixed it up. */}
+      {q.row.map((m, i) => { const x = 50 + (i - (q.row.length - 1) / 2) * 12; const has = g.off || i < done; return <g key={i}><rect x={x - 5.2} y="42" width="10.4" height="10" rx="2" fill={has ? '#DDF0DF' : '#FFFFFF'} stroke={has ? B.green : '#A79A7E'} strokeWidth="0.9" strokeDasharray={has ? undefined : '2 1.4'} />{(has || helps) && <g transform={`translate(${x - 4.6} 42.4) scale(0.092)`} opacity={has ? 1 : 0.55}><MoveKid who={q.who} pose={m} /></g>}</g>; })}
+      {MOVE_CARDS.map(([m, x, y]) => <g key={m} role="button" tabIndex={0} aria-label={COPY_MOVES[m]} data-copy-move={m} data-demo-tap={demo && !g.off && turn === 'copy' && m === next ? '' : undefined} onClick={() => tap(m)} onKeyDown={pressKeys(() => tap(m))} style={{ cursor: turn === 'copy' ? 'pointer' : 'default' }}>
+        <rect x={x} y={y} width="31" height="26.4" rx="4" fill="#FFFFFF" stroke="#8A7A5A" strokeWidth="1" /><g opacity={turn === 'copy' || g.off ? 1 : 0.5} transform={`translate(${x + 2.9} ${y + 0.8}) scale(0.25)`}><MoveKid who={(q.who + 2) % 4} pose={m} /></g>{wrong === m && gaMiss(x, y, 31, 26.4)}
+      </g>)}
+    </GaBoard>
+  );
+}
 // GA:end
 // The boards a game has to itself while its kind has others (GA, pass RC), by the game's id.
-const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame };
+const GA_BOARDS = { 'sort-my-world': PutBackGame, 'face-feelings': FindFeelingGame, 'drum-moves': CopyMovesGame };
 const GAME_OF = { ship: ShipGame, dots: DotsGame, pairs: PairsGame, sort: SortGame, maze: MazeGame, jigsaw: JigsawGame, pong: PongGame, sprint: SprintGame, order: OrderGame, build: BuildGame, fix: FixGame, mix: MixGame, debug: DebugGame, ptable: PtableGame, evidence: EvidenceGame, catch: CatchGame, path: PathGame, buckets: BucketsGame, jump: JumpGame, map: MapGame, balance: BalanceGame, walk: WalkGame, teach: TeachGame, bits: BitsGame, pay: PayGame, price: PriceGame, loan: LoanGame, fund: FundGame, search: SearchGame, spot: SpotGame, pattern: PatternGame, shape: ShapeGame, chord: ChordGame, valid: ValidGame, reason: ReasonGame, because: BecauseGame, share: ShareGame, stat: StatGame, recall: RecallGame, face: FaceGame, sense: SenseGame, filler: FillerGame, room: RoomGame, ask: AskGame, turn: TurnGame, jar: JarGame, relation: RelationGame, sprout: SproutGame, grow: GrowGame, breakeven: BreakEvenGame, deal: DealGame, savejar: SaveJarGame, tool: ToolGame, ledger: LedgerGame, label: LabelGame, cpr: CprGame, greenred: GreenRedGame, mythfact: MythFactGame, cause: CauseGame, gdp: GdpGame, cite: CiteGame,
   set: SetGame, steps: StepsGame,   // GB (pass QZ)
   // GC (pass QZ)
@@ -23682,6 +23735,7 @@ function gameInstructions(game, { keys = true } = {}) {
 function gameInstructionsAll(game) {
   // GC (pass QZ): All Aboard, Drum It Back and Keep the Band Together.
   if (game.kind === 'hitch') return 'The engine carries a picture, and six cars wait. Two of them rhyme with it. Tap a car to hear its word, then drag it up to the train, or tap the train. A car that rhymes hooks on, and a car that does not rolls back. When two cars are on, the train leaves. Three trains, and there is no clock. The best counts the trains that left with no wrong car.';
+  if (game.kind === 'drum' && game.drum === 'moves') return 'Watch your friend do the moves. Then tap the same moves in the same order, and the other friend does them with you. Your friend adds one more move each time. After a mix-up your friend does the moves again, and you start from the first one. After two mix-ups the pictures of the moves stay up to help. Two dances, no clock, and six dots show how far along you are.';
   if (game.kind === 'drum' && game.drum === 'band') return 'A card shows four signs. A quarter note is one tap, two eighth notes are two quick taps, and a quarter rest is quiet. Largo is a slow beat, and allegro is a fast one. The sticks tick four times, and then you play the card on the drum. Your own first tap starts it. If a sign gets a red-brown edge, listen to the card and try again. Four cards, and then the band plays them all as one song. The best counts the cards that came right the first time.';
   if (game.kind === 'drum') return 'The pictures play a beat: a clap, a tap on the drum, a shake, or a wait. Then you tap the same pictures in the same order. Take all the time you like. After a wrong picture the beat plays again, and you start it again from the first one. The ones you had right stay in their places, faintly, to help you. Six beats, and then they all play as one song. The best counts the beats that came right the first time.';
   if (game.kind === 'bits') return 'A number sits at the top and eight switches below it, worth 128 down to 1. Tap the switches on and off until the lit places add up to the number; the sum shows as you go. Six numbers, and the clock counts up.';
@@ -24495,6 +24549,7 @@ function GameThumb({ kind, game = null }) {
   const k = '#2E2E2E';
   // GC (pass QZ): a little train; four pads, one lit; and a drum under two signs.
   if (kind === 'hitch') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><path d="M2 34h36" stroke={k} strokeWidth="1.4" /><g stroke={k} strokeWidth="1.1" strokeLinejoin="round"><path d="M5 17l-1-6h6l-1 6z" fill="#4A4F55" /><rect x="3" y="17" width="9" height="12" rx="3" fill="#4FB3A5" /><rect x="11" y="10" width="12" height="19" rx="1.5" fill="#4FB3A5" /><rect x="13.2" y="13" width="7.6" height="8" rx="1" fill="#fff" /><rect x="26" y="14" width="12" height="15" rx="2" fill="#F2C230" /><path d="M23 26h3" /><rect x="28.2" y="17" width="7.6" height="7" rx="1" fill="#fff" />{[7, 17, 29, 35].map((x) => <circle key={x} cx={x} cy="30.4" r="3" fill="#4A4F55" />)}</g><circle cx="12" cy="6" r="2.4" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /><circle cx="18" cy="4.4" r="1.8" fill="#DDE7EE" stroke={k} strokeWidth="0.8" /></svg>;
+  if (kind === 'drum' && game && game.drum === 'moves') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(-3 5) scale(0.27)"><MoveKid who={2} pose="up" /></g><g transform="translate(16 9) scale(0.27)"><MoveKid who={3} pose="wide" /></g></svg>;
   if (kind === 'drum' && game && game.drum === 'band') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><g transform="translate(12 10) scale(0.5)">{qwsuiSign('q', 0, 0)}</g><g transform="translate(26 10) scale(0.5)">{qwsuiSign('e', 0, 0)}</g><g transform="translate(20 29) scale(0.36)">{PP4UI_MAKER.drum('a', pp4uiSt(3), PP4UI)}</g></svg>;
   if (kind === 'drum') return <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true">{['c', 't', 's', 'w'].map((s, i) => <g key={s} transform={`translate(${2 + (i % 2) * 18.5} ${2 + Math.floor(i / 2) * 18.5})`}><rect width="17.5" height="17.5" rx="4" fill={i === 1 ? '#FFE9A8' : '#FFFFFF'} stroke={i === 1 ? '#A87B12' : k} strokeWidth={i === 1 ? 1.8 : 1} /><svg x="1.8" y="2" width="14" height="13.5" viewBox="0 0 96 92"><DrumPic s={s} size={96} skin={GC_SKINS[i % 2]} /></svg></g>)}</svg>;
   // A connect-the-dots tile draws its own shape from the game's points; the name game shows a few dotted letters.

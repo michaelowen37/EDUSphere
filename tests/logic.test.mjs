@@ -49629,6 +49629,13 @@ for (const cfg of [
   const felt = (pickFace) => friends.reduce((sum, f) => sum + f.filter((q) => q.parts.every((p, i) => pickFace(q, i) === p.feel)).length, 0) / rounds.length;
   const reads = felt((q, i) => readSign(L.feelSay('start', q, i))); const luck = felt((q) => any(q.faces)); const smiles = felt(() => 'happy');
   ok('GA: in Find the Feeling a child who knows the signs finds all five friends with no miss, and one who guesses, or always picks the happy face, under a third', reads === 5 && luck < 1.67 && smiles < 1.67, `${reads} ${luck.toFixed(2)} ${smiles.toFixed(2)}`);
+  // Copy the Moves. A child who watches to the end does the whole row; one who taps any move, or only the first one over and over, does not.
+  const copied = said('drum-moves'); const dances = rounds.map((r) => L.copyRounds(r));
+  ok('GA: Copy the Moves stands in Paint, sing and move after Do what I do, which names its five moves and the same order (a move no line names planted)', young('drum-moves', 'drum', 'arts-pk3') && [/arms up high/, /arms out wide/, /hands on her head/, /a big hug/, /touch your toes/, /in the same order/, /mix it up\? Yes, and that is all right/].every((x) => x.test(copied)) && !/hop on one foot/.test(copied));
+  ok('GA: every round of Copy the Moves is two dances that add one move at the end each time, one to three and then two to four, no move twice in a dance and a new first move', dances.every((d) => d.length === 6 && d.map((q) => q.row.length).join() === '1,2,3,2,3,4' && d.every((q, i) => new Set(q.row).size === q.row.length && q.row.every((m) => L.COPY_MOVES[m]) && (i % 3 === 0 || (q.row.slice(0, -1).join() === d[i - 1].row.join()))) && d[0].row[0] !== d[3].row[0] && d.filter((q) => q.last).length === 2));
+  const moved = (pickMove) => dances.reduce((sum, d) => sum + d.filter((q) => { let n = 0; for (let i = 0; i < q.row.length; i += 1) { const r = L.copyTry(q.row, n, pickMove(q, i)); if (r.sign === 'mix') return false; n = r.done; } return n === q.row.length; }).length, 0) / rounds.length;
+  const watches = moved((q, i) => q.row[i]); const taps = moved(() => any(Object.keys(L.COPY_MOVES))); const backward = moved((q, i) => q.row[q.row.length - 1 - i]);
+  ok('GA: in Copy the Moves a child who watches does all six rows with no miss, one who guesses under a third of one, and one who does the last move first only the row of one', watches === 6 && taps < 0.34 && backward === 1 && L.copyTry(['up', 'toes'], 1, 'hug').done === 0, `${watches} ${taps.toFixed(2)} ${backward}`);
   // GA:games
 })(); }
 // Pass QZ (engineer GC): All Aboard, Drum It Back and Keep the Band Together, over 2,000 rounds each. In plain terms: every round

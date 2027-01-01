@@ -12183,20 +12183,24 @@ Its records were finished before the last hours of its delivery, so these are wr
 
 - Fifteen courses had none. Now each has one, a lesson's own rule played: Put It Back, Find the Feeling, Copy the Moves, Hide and Seek, Push It or Pull It, Turn the Page, Load the Truck, Find Teddy, In the Tub, Build It Together, Load the Wagon, The Mixed-Up Book, Small Letter Train, Two Words, One Train, and Follow the Bison. In each, a player who knows the rule wins every round, and one who guesses wins few.
 
-### What two fresh readers found (Opus 5.6; rc-code.md and rc-screen.md)
+### The checks: two fresh readers (Opus 5.6; rc-code.md and rc-screen.md)
 
 - **The code read, three musts.** Back to recommended courses on the educator report took away the second half of a course a child had begun; it keeps every part now (backToRecommended). Build It Together asked again about the first friend when it was another friend's turn, and Load the Truck said an old count; a line asked again is now true of the board as it stands. It played about 170 made-up old records in both apps and found no lesson, star or open lesson lost.
 - **The screen read, five musts.** The sad friend's balloon was a gray disc. Two welcomes showed the hiding and the move before the words that say to watch. With motion reduced, Follow the Bison's welcome showed nothing, since the whole drag came in one step before the board had taken hold of the horse. And a child who has finished pre-K saw a bar with no gold at 59 of 84; past forty lessons it is one bar, filled as far as it goes.
 - **An older fault it found:** on a slow device with a full class, a right PIN could open the classroom and then ask for the PIN again. The first tick of the idle clock read a time of zero. Mended.
 - **Also mended:** hair cut flat in three games, arms that push and pull, a mark only on the picture that is out of place, a line that asked for the first word when the last was left, words that touched a train's window, and a summary that named six courses as strongest when all were.
 
-### The record
+- **What holds the mends.** The three code musts, the PIN, the bar and the welcomes each have a check that fails without it, in the rules test. How the drawings look, and that a welcome shows a thing while the words say it, was read by eye by the screen reader, and the mended boards by the lead on screenshots.
+- **What holds the games.** That a player who knows the rule wins and one who guesses does not is played over 2,000 rounds a game in the rules test, a check that fails without it. Whether a child of that age can tell what to do was judged by eye, by the screen reader.
+- **What holds the cut.** That no record loses anything is read from 88 made records by the rules test, a check that fails without it (RC2's tests failed in twelve places before the cut). Whether each new course's name tells a teacher what is in it was judged by eye.
+
+### Tests and tools
 
 - **Loosened.**
   - The dark theme's step counts 88 to 87 checks, as pass RB's entry says: Let's Color is no button of its own, and the baseline still held the older count.
   - The repeated kinds inside a grade 14 to 16: pre-K 3 has a second sorting game (where a thing goes, not its color) and pre-K 4 a second steps game (pages in order, not steps to do).
-- **Screen words.** Changed: the course names, the fifteen games, the nineteen stories and What's new, read by SR, by the two readers above, and by the lead.
-- **The pass packet.** None was made with node tools/pass-packet.mjs --task. The rules were read whole by one Opus reader at the start (rules-rc.md), at his word of December 28, and each builder had a brief that names its rows.
+- **Screen words.** Changed: the course names, the fifteen games, the nineteen stories and What's new, read by the story read (SR, Opus 5.6; reports/rc-sr.md), the code read (Opus 5.6; reports/rc-code.md) and the screen read (Opus 5.6; reports/rc-screen.md). The alignment read: the short alignment read (made with the records by the lead, Opus 5.6; reports/rc-align.md).
+- **The pass packet.** None was made with node tools/pass-packet.mjs --task. In its place the builders had briefs (18,204 bytes in all), each read whole, and the rules were read whole by one Opus reader at the start (rules-rc.md), at his word of December 28. No reader kept the two counts, so the lead traced the musts of the two reads. Findings traced to a line the packet left out: 0. Findings whose rule was in the packet and was missed: 2 (each welcome read against its own board; and a course that became two stays whole for a child who had it, and the educator's button did not know it).
 - **No Fable accuracy read was owed,** since no lesson or question is new.
 - **What nobody did, said plainly.** Nobody has heard a story or a game with a real voice. No real phone or tablet was used. The home, report and map screens were looked at on a phone's size in the dark theme only. The report's guide sheets and the map's opened grades were not looked at. The mends after the two reads were looked at by the lead alone.
 - **check.sh.** CHECK_SH_RC

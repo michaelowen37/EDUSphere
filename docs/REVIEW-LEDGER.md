@@ -1618,18 +1618,18 @@ Reviewed to the full standard so far: 285 of 2323 items; first pass only (accura
 |  | Build It Together (`plan-together`) | plan | feelings-pk4 |
 |  | Load the Truck (`load-truck`) | load | counting-pk4 |
 |  | Find Teddy (`teddy-map`) | teddy | my-world-pk4 |
-|  | Then What? (`book-then-what`) | book | stories-pk3 |
+|  | Turn the Page (`book-then-what`) | book | stories-pk3 |
 |  | First This, Then That (`steps-party`) | steps | listen-and-point-pk3 |
-|  | Load the Wagon (`steps-wagon`) | steps | talking-pk4 |
-|  | The Mixed-Up Book (`steps-book`) | steps | stories-pk4 |
 |  | Drum It Back (`drum-first-steps`) | drum | arts-pk4 |
+|  | Load the Wagon (`steps-wagon`) | steps | talking-pk4 |
 |  | All Aboard (`hitch-first-sounds`) | hitch | first-sounds-pk |
-|  | Small Letter Train (`hitch-letters-k`) | hitch | letters-k |
-|  | Two Words, One Train (`hitch-reading-1b`) | hitch | reading-1b |
+|  | The Mixed-Up Book (`steps-book`) | steps | stories-pk4 |
 |  | Keep the Band Together (`drum-music-1`) | drum | music-1 |
 |  | Change One Letter (`swap-letters-k`) | swap | words-k |
+|  | Small Letter Train (`hitch-letters-k`) | hitch | letters-k |
 |  | The Flower Stall (`stall-numbers-1`) | stall | numbers-1 |
 |  | Word Ladder (`swap-reading-1`) | swap | reading-1 |
+|  | Two Words, One Train (`hitch-reading-1b`) | hitch | reading-1b |
 |  | Fill the Ten (`ten-counting-k`) | ten | counting-k |
 |  | Keep Him Cool (`shade-science-k`) | shade | science-k |
 |  | How Far Will It Go? (`ramp-science-1`) | ramp | science-1 |

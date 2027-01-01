@@ -75,7 +75,9 @@ export function makeRecords(L) {
     add(`${g}every other lesson`, [on(all), ...cut.flatMap((id, k) => pass(order(id).filter((x, i) => i % 2), k + 1))], good(order(a)[1], 5, 0));
     add(`${g}all passed, no stars`, [on(all), ...all.flatMap((id, k) => pass(order(id), k + 1))], good(order(b)[0], 1 + all.length, 900));
     add(`${g}all starred`, [on(all), ...pass(every, 1), ...pass(every, 3), L.makeStoryReadEvent(`course:${a}`, timeOf(minuteOf(3, 1000)))], good(every[0], 5, 0));
-    add(`${g}one lesson short of all`, [on(all), ...pass(every.filter((id) => id !== order(a)[order(a).length - 1]), 1)], good(order(a)[order(a).length - 1], 2, 0));
+    // Played as the page plays it, so the courses each finish switched on are in the record too.
+    { let full = [on(all)]; const kept = [...full]; for (const r of pass(every.filter((id) => id !== order(a)[order(a).length - 1]), 1)) { const next = playRound(L, full, r).events; kept.push(r, ...next.slice(full.length + 1)); full = next; }
+      add(`${g}one lesson short of all`, kept, good(order(a)[order(a).length - 1], 2, 0)); }
     for (const id of cut) {
       add(`${g}${id} alone, halfway`, [on([id]), ...pass(upTo(id, 0.5), 1)], good(upTo(id, 0.5)[1], 2, 0));
       add(`${g}${id} alone, all passed`, [on([id]), ...pass(order(id), 1)], good(order(id)[2], 2, 0));
@@ -113,8 +115,8 @@ export function pathOf(L, courseId, lessons) {
   return playRound(L, before, rounds[rounds.length - 1]).opens;
 }
 // What a whole grade switched on, from kindergarten up: every course of it assigned, and every lesson passed, course by course.
-export function gradeOf(L, courseIds, lessons) {
-  let events = [L.makeCoursesEnabledEvent(courseIds, timeOf(0))]; const opened = [];
+export function gradeOf(L, setting, lessons) {
+  let events = [setting]; const opened = [];
   lessons.forEach((id, i) => { const asked = L.moduleRules(id).questions; const r = playRound(L, events, [id, minuteOf(1, i), asked, asked]); events = r.events; opened.push(...r.opens); }); return opened;
 }
 
@@ -134,7 +136,7 @@ if (process.argv[1] && process.argv[1].endsWith('records-before-split.mjs')) {
   // The backup files the tests have kept since September, each student read.
   const files = ['backup-v1-2026-09-10.json', 'backup-v1-2026-11-12.json', 'backup-v1-2026-11-30-compact.json'].map((f) => ({ file: f, said: Object.fromEntries(JSON.parse(readFileSync(new URL(`../tests/fixtures/${f}`, import.meta.url), 'utf8')).records.map((r) => [r.name, answersFor(L, S, r.events)])) }));
   const paths = Object.fromEntries(L.COURSES.map((c) => [c.id, pathOf(L, c.id, lessons[c.id])]));
-  const older = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'C']; const grades = Object.fromEntries(older.map((g) => { const ids = L.COURSES.filter((c) => c.grade === g).map((c) => c.id); return [`grade ${g}`, { on: ids, opens: gradeOf(L, ids, ids.flatMap((id) => lessons[id])) }]; }));
+  const older = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'C']; const grades = Object.fromEntries(older.map((g) => { const ids = L.COURSES.filter((c) => c.grade === g).map((c) => c.id); return [`grade ${g}`, { on: ids, opens: gradeOf(L, L.makeCoursesEnabledEvent(ids, timeOf(0)), ids.flatMap((id) => lessons[id])) }]; }));
   const line = (x) => JSON.stringify(x); const rows = (list) => `[\n${list.map((x) => `  ${line(x)}`).join(',\n')}\n ]`;
   console.log(`{"about":${line('Records made up before pass RC cut eight long courses into twenty-seven, and what the app said of each, read from the code at dbe448c by tools/records-before-split.mjs, whose opening words say how to read it. Never made again: it is the proof that no child lost anything.')},\n "lessons":${line(lessons)},\n "paths":${line(paths)},\n "grades":${line(grades)},\n "records":${rows(records)},\n "restore":${line(restore)},\n "files":${rows(files)}}`);
 }

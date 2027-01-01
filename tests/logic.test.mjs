@@ -49606,6 +49606,23 @@ for (const cfg of [
 
 { await (async () => { peakHeap = Math.max(peakHeap, v8Stats.getHeapStatistics().used_heap_size); const limit = v8Stats.getHeapStatistics().heap_size_limit;
   console.log(`memory: ${Math.round(process.resourceUsage().maxRSS / 1024)} MB held at the most (maxRSS), the highest heap read at a check ${Math.round(peakHeap / 1048576)} MB of its ${Math.round(limit / 1048576)} MB limit`); })(); }
+// GA (pass RC): five games for the pre-K 3 courses that had none, each over 2,000 rounds. In plain terms: each game stands in its course
+// after a lesson that says its rule, its rounds deal what the lesson teaches and grow harder, and a child who knows the rule finishes every
+// screen with no miss while one who guesses does not.
+{ await (async () => {
+  const course = (cid) => L.COURSES.find((c) => c.id === cid); const said = (id) => (course(L.gameCourse(L.GAMES.find((g) => g.id === id).id)).modules.find((m) => L.gameLessons(L.GAMES.find((g) => g.id === id)).includes(m.id)).lesson.script || []).map((x) => x.say).join(' ');
+  const rounds = Array.from({ length: 2000 }, (_, i) => i + 1); let seed = 7; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; const any = (list) => list[Math.floor(rnd() * list.length)];
+  const young = (id, kind, cid) => { const g = L.GAMES.find((x) => x.id === id); return !!g && g.kind === kind && g.young === true && !g.minGrade && L.COURSE_GAMES[cid].includes(id) && L.gameLessons(g).every((m) => course(cid).modules.some((x) => x.id === m)); };
+  // Put It Back.
+  const words = said('sort-my-world');
+  ok('GA: Put It Back stands in My family and my school after Clean-up time, which says every place its rooms use (a place no line says planted)', young('sort-my-world', 'sort', 'my-world-pk3') && /The blocks go in the box, the books go on the shelf, and the crayons go in the cup/.test(words) && !/go in the drawer/.test(words));
+  const rooms = rounds.map((r) => L.tidyRooms(r)); const fault = (q, k) => (q.things.length !== L.TIDY_SIZES[k] ? 'size' : new Set(q.things).size !== q.homes.length || !q.things.every((x) => q.homes.includes(L.TIDY_HOMES[x])) ? 'a place with nothing to go in it' : !q.things.includes(q.want) ? 'a want that is not there' : '');
+  ok('GA: every room of 8,000 has a place for each thing, something for each place, and a friend who wants a thing that is there, the last two rooms with no small pictures (two plants caught)', rooms.every((g) => g.length === 4 && g.map((q) => q.things.length).join() === '3,4,5,6' && g.every((q, k) => fault(q, k) === '' && q.signs === (k < 2)) && g.every((q, k) => k === 0 || q.want !== g[k - 1].want)) && fault({ ...rooms[0][1], want: 'kite' }, 1) !== '' && fault({ ...rooms[0][1], homes: ['box', 'shelf'] }, 1) !== '');
+  const tidy = (pickHome) => rooms.reduce((sum, g) => sum + g.filter((q) => { let put = []; for (let i = 0; i < q.things.length; i += 1) { const r = L.tidyTry(q, put, i, pickHome(q, q.things[i])); if (r.sign === 'wrong') return false; put = r.put; } return L.tidyTry(q, put, null, pickHome(q, q.want)).sign === 'found'; }).length, 0) / rounds.length;
+  const knows = tidy((q, x) => L.TIDY_HOMES[x]); const guesses = tidy((q) => any(q.homes)); const same = tidy((q) => q.homes[0]);
+  ok('GA: in Put It Back a child who knows the places keeps all four rooms with no miss, and one who guesses, or always picks the first place, under a fifth of one', knows === 4 && guesses < 0.2 && same < 0.2, `${knows} ${guesses.toFixed(2)} ${same.toFixed(2)}`);
+  // GA:games
+})(); }
 // Pass QZ (engineer GC): All Aboard, Drum It Back and Keep the Band Together, over 2,000 rounds each. In plain terms: every round
 // can be won, there is never a second right answer, every word is said and drawn in the game's own course, and a child who guesses
 // earns far less than one who follows the rule. Each check is shown a planted mistake, so it is known to catch one.

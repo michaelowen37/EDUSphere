@@ -3335,6 +3335,8 @@ export const GAMES = [
   // RG3 (pass RA): a guess tested on a ramp, and a parade led by a map and its key.
   { id: 'ramp-science-1', kind: 'ramp', title: 'How Far Will It Go?', young: true, minGrade: '1', after: 'say-it-then-test-it' },
   { id: 'parade-civics-k', kind: 'parade', title: 'Lead the Parade', young: true, minGrade: 'K', after: 'maps-and-globes' },
+  // GA (pass RC): five games for the pre-K 3 courses that had none.
+  { id: 'sort-my-world', kind: 'sort', title: 'Put It Back', by: 'place', young: true, after: 'clean-up-time' },   // My family and my school: every thing has a place where it goes, so everyone can find it
 ];
 // Older students' games in a spread order (2026-09-23, Mikey): the same kind never sits beside itself while another kind
 // is still waiting, so a list of decks and Quick fire rounds alternates instead of landing in blocks. Once only one kind
@@ -3540,7 +3542,12 @@ const INTROS = {
     { say: 'When they do not match, they turn back over, so remember where they were. Find every pair to win.', act: 'look' },
   ],
   // RG2 (pass RA). The welcome's round sorts red from yellow first (DEMO_SHOWS), as its second line says.
-  sort: (g) => (g.by === 'again' ? [
+  sort: (g) => (g.by === 'place' ? [   // GA (pass RC). The welcome's room has blocks and books to put away (DEMO_SHOWS), as its second line says.
+    { say: `Welcome to ${spokenTitle(g.title)}! It is clean-up time, and every thing has a place where it goes.`, act: 'look' },
+    { say: 'The blocks go in the box, and the books go on the shelf. Drag each thing to its place.', act: 'drag', picks: ['block', 'book'] },
+    { say: 'When the room is clean, a friend wants something. Tap the place where it is.', act: 'look' },
+    { say: 'Need to hear it again? Tap the speaker next to the words.', act: 'replay' },
+  ] : g.by === 'again' ? [
     { say: `Welcome to ${spokenTitle(g.title)}! In this game, you sort the same things in two ways.`, act: 'look' },
     { say: 'First, sort by color. Drag a red thing to the red box, and a yellow thing to the yellow box.', act: 'drag', picks: ['red', 'yellow'] },
     { say: 'When they are all sorted, mix them up. Then sort the same things a new way!', act: 'look' },
@@ -4078,7 +4085,7 @@ export function gameItems(game, round, n = 3) {
     case 'set': return from(setRounds(round), (q) => q.who);       // GB: who sits on the blanket
     case 'steps': return from(stepsRounds(round), (q) => q.want);   // GB: the two things asked for, in order
     case 'shade': return from(shadeRounds(round), (q) => [q.sun, q.tray]);   // RG2 (pass RA)
-    case 'sort': return game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
+    case 'sort': return game.by === 'place' ? from(tidyRooms(round), (q) => [q.homes, q.things, q.want]) : game.by === 'again' ? from(againRounds(round), (q) => q.things) : null;   // RG2 (pass RA)
     case 'stat': return from(statRounds(round), (q) => [q.scores, q.ask]);
     case 'recall': return from(recallRounds(round), (q) => q.answer);
     case 'face': return from(feelingRounds(round), (q) => q.answer);
@@ -4148,7 +4155,7 @@ const DEMO_SHOWS = {
   parade: (game, round) => paradeTowns(round)[0].crosses,   // RG3 (pass RA): the words speak of a river in between
   stall: (game, round) => { const d = stallDay(round); return !stallFill(d.start, d.orders[0]).open; },   // GD (pass QZ): the first order needs no bundle opened, since the welcome speaks of opening after it
   shade: (game, round) => shadeRounds(round).slice(0, 2).every((q) => q.tray.includes('net')),   // RG2 (pass RA): its third line speaks of a net, by when the board may show its second tray
-  sort: (game, round) => game.by !== 'again' || [...againRounds(round)[0].sorts[0].bins].sort().join() === 'red,yellow',   // RG2 (pass RA): red and yellow, as its line names them
+  sort: (game, round) => (game.by === 'place' ? ['block', 'book'].every((t) => tidyRooms(round)[0].things.includes(t)) : game.by !== 'again') || [...againRounds(round)[0].sorts[0].bins].sort().join() === 'red,yellow',   // RG2 (pass RA): red and yellow, as its line names them
   bits: (game, round) => { const ones = bitsTargets(round, 6)[0].toString(2).replace(/0/g, '').length; return ones >= 1 && ones <= introActTimes(game, 'taps'); },
   balance: (game, round) => { const deck = BALANCE_DECKS[game.balance]; const t = deck ? balanceTargets(deck, round)[0] : null; const set = t ? balanceFewest(deck.weights, t.value) : null; return !!set && set.length === introActTimes(game, 'drag'); },
   shape: (game, round) => dynamicsNearest(DYNAMICS_START, dynamicsPlan(round, 0)).cost <= introActTimes(game, 'taps'),
@@ -4354,6 +4361,7 @@ export const DEMO_ROUNDS = {
   'shade-science-k': 502,
   'ramp-science-1': 500,
   'parade-civics-k': 501,
+  'sort-my-world': 501,
 };
 // DEMO_ROUNDS:end
 export function demoRoundFor(game) {
@@ -4362,6 +4370,41 @@ export function demoRoundFor(game) {
   if (!demoRoundMemo.has(game.id)) demoRoundMemo.set(game.id, demoRoundSearch(game));
   return demoRoundMemo.get(game.id);
 }
+// ---------- GA (pass RC): five games for the pre-K 3 courses that had none ----------
+// In plain terms: each game's rule is worked out here, and its board in ui.jsx only draws it and says the words these functions give.
+// Every rule, word and picture is one the lesson named in its after says first.
+//
+// Put It Back (My family and my school, after Clean-up time). Every thing has a place where it goes: the blocks in the box, the books
+// on the shelf and the crayons in the cup. A round is four rooms with three to six things on the rug. The places stand in a new order
+// in every room, and the first two rooms have a small picture on each place, while the last two have none, so the child remembers.
+// When a room is clean a friend wants one of the things, and the child taps the place where it is, which is why we put things back.
+export const TIDY_HOMES = { block: 'box', book: 'shelf', crayon: 'cup' };
+export const TIDY_SIZES = [3, 4, 5, 6];
+export function tidyRooms(round) {
+  const rnd = lcgRandom(round * 9241 + 173); const kinds = Object.keys(TIDY_HOMES); let last = null;
+  return TIDY_SIZES.map((n, k) => {
+    const here = k === 0 ? shuffle(rnd, kinds).slice(0, 2) : kinds;
+    const things = shuffle(rnd, [...here, ...Array.from({ length: n - here.length }, (_, i) => here[i % here.length])]);
+    const want = pick(rnd, here.filter((t) => t !== last)); last = want;
+    return { homes: shuffle(rnd, here.map((t) => TIDY_HOMES[t])), things, want, signs: k < 2, who: (round + k) % 4 };
+  });
+}
+// What one move does: a thing (its place in the list) let go at a home while the room is being cleaned, or a home tapped when the
+// friend wants something. Nothing else counts, and a miss only asks the child to look again.
+export function tidyTry(room, put, thing, home) {
+  if (put.length === room.things.length) return { sign: home === TIDY_HOMES[room.want] ? 'found' : 'notHere', put };
+  if (thing === null || put.includes(thing)) return { sign: 'nothing', put };
+  return TIDY_HOMES[room.things[thing]] === home ? { sign: put.length + 1 === room.things.length ? 'clean' : 'lands', put: [...put, thing] } : { sign: 'wrong', put };
+}
+const TIDY_WORDS = { block: ['The block goes in the box.', 'The blocks go in the box.', 'the blocks', 'a block'], book: ['The book goes on the shelf.', 'The books go on the shelf.', 'the books', 'a book'], crayon: ['The crayon goes in the cup.', 'The crayons go in the cup.', 'the crayons', 'a crayon'] };
+export function tidySay(sign, room, thing = room.want) {
+  const w = TIDY_WORDS[thing];
+  return sign === 'start' ? 'Time to clean up! Put each thing back where it goes.' : sign === 'lands' ? w[0] : sign === 'wrong' ? `Not there. ${w[1]}`
+    : sign === 'want' ? `All clean! Now your friend wants ${TIDY_WORDS[room.want][3]}. Where are ${TIDY_WORDS[room.want][2]}?` : sign === 'notHere' ? `Look again. ${TIDY_WORDS[room.want][1]}`
+      : sign === 'found' ? `Here it is! ${TIDY_WORDS[room.want][1]}` : 'Every room is clean! Now everyone can find things the next time.';
+}
+// GA:end
+
 // ---------- Three games of sound: All Aboard, Drum It Back, Keep the Band Together (pass QZ, engineer GC) ----------
 // In plain terms: what each round of these games deals, and how a child's play is judged. The boards in ui.jsx only draw it.
 //
@@ -113522,6 +113565,8 @@ export const COURSE_GAMES = {
   'writing-1': ['buckets-writing-1'],   // pass QV: naming words in one bucket, doing words in the other
   'stories-1': ['order-stories-1'],   // pass QV: a small story's four parts, put in order
   'writing-k': ['pairs-writing-k'],   // pass QU: one little word makes two pictures different
+  // GA (pass RC): a game for each pre-K 3 course that had none.
+  'my-world-pk3': ['sort-my-world'],   // Put It Back: every thing has a place where it goes, as Clean-up time teaches
 };
 // The games that went from one course to another (pass RA, engineer RG1). In plain terms: a game belongs to the course that teaches its
 // rule, so now and then one moves, and a child who had it open where it was keeps it (keptGames, below). COURSE_GAMES, above, says

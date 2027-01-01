@@ -20351,7 +20351,7 @@ ok('reset: history kept, but nothing counts as mastered afterwards', events.leng
   const k = L.subjectsForGrade('K');
   // Health joined kindergarten on 2026-09-23; it sorts last.
   ok('kindergarten groups into Math, Reading, Science, History, Art, Technology, Health, Economics, Philosophy, Psychology, Speech, Agriculture and Business, in that order (business joined K in pass HH)', k.length === 13 && k[12].subject === 'Business' && k[0].subject === 'Math' && k[1].subject === 'Reading' && k[2].subject === 'Science' && k[3].subject === 'History' && k[4].subject === 'Art' && k[5].subject === 'Technology' && k[6].subject === 'Health' && k[7].subject === 'Economics' && k[8].subject === 'Philosophy' && k[9].subject === 'Psychology' && k[10].subject === 'Speech' && k[11].subject === 'Agriculture');
-  ok('every grade now has courses', L.subjectsForGrade('PK3').length === 2);
+  ok('every grade now has courses, and pre-K six subjects of them since pass RC', L.subjectsForGrade('PK3').length === 6 && L.subjectsForGrade('PK4').length === 6 && L.GRADES.every((g) => L.subjectsForGrade(g).length > 0));
   ok('science runs from kindergarten to grade 12', ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'].every((g) => L.subjectsForGrade(g).some((x) => x.subject === 'Science')));
   ok('pre-K 3 is never a starter; a new early-years student begins at pre-K 4', L.recommendedCourseIds([L.makeCoursesEnabledEvent([], 't')], 'early').every((id) => L.getCourse(id).grade === 'PK4'));
   ok('every course in a grade group really belongs to that grade', L.gradesWithCourses().every((g) => L.subjectsForGrade(g).every((s) => s.courses.every((c) => c.grade === g))));
@@ -26055,13 +26055,13 @@ const moreRightProblems = (L) => { const r = {};
   // Both More and fewer lessons mastered since the last look (two passes on different days each), then only one of them, with both
   // pre-K Math courses assigned and with only its own (since pass NR, the one rule: a title another assigned lesson shares has its
   // course after it, "More and fewer from pre-K 3 math", where it was the list label, "in Very first steps (Pre-K 3 - Math)").
-  const P3 = 'more-or-fewer'; const P4 = 'more-and-fewer-5'; const both = ['very-first-steps-pk3', 'first-steps-pk'];
+  const P3 = 'more-or-fewer'; const P4 = 'more-and-fewer-5'; const both = cutParts('very-first-steps-pk3', 'first-steps-pk');
   const mastered = (ids, courses = both) => [L.makeCoursesEnabledEvent(courses, ago(40)), ...ids.map((id) => rnd(id, ago(5), L.moduleRules(id).questions)), ...ids.map((id) => rnd(id, ago(4), L.moduleRules(id).questions))];
   const TT = (id) => L.titleCase(L.getModule(id).title);   // "More and Fewer", as the weekly note and Who Needs Help write it
   const withCourse = (id) => `${TT(id)} from ${L.courseInSentence(L.getCourse(L.getModule(id).courseId))}`;
   const inOrder = L.MODULES.map((m) => m.id).filter((id) => id === P3 || id === P4);   // the list keeps the app's order of lessons
   const twins = (line, since) => L.getModule(P3).title === L.getModule(P4).title && TT(P3) !== L.getModule(P3).title && words(line, since, mastered([P3, P4])).startsWith(`mastered ${inOrder.map(withCourse).join(', ')}; `)
-    && words(line, since, mastered([P3])).startsWith(`mastered ${withCourse(P3)}; `) && words(line, since, mastered([P3], ['very-first-steps-pk3'])).startsWith(`mastered ${TT(P3)}; `);
+    && words(line, since, mastered([P3])).startsWith(`mastered ${withCourse(P3)}; `) && words(line, since, mastered([P3], cutParts('very-first-steps-pk3'))).startsWith(`mastered ${TT(P3)}; `);
   const OLD_LINE = swap(LINE, "since.questions === 1 ? ' question answered' : ' questions answered'", "' questions answered'");
   const OLD_SINCE = swap(SINCE, 'const mastered = masteredIds.map((id) => `${titleCase(getModule(id).title)}${fromCourse(id, enabled, masteredIds)}`);',
     'const mastered = Object.entries(per).filter(([, p]) => p.mastered && p.masteredAt && new Date(p.masteredAt).getTime() >= since).map(([id]) => (getModule(id) || {}).title).filter(Boolean);');
@@ -26099,11 +26099,11 @@ const moreRightProblems = (L) => { const r = {};
       'View progress (WholeNames)': '<WholeNames text={moduleStory(shownName, educatorRecord.events, storyModule)} names={[shownName]} />', 'WholeNames': ": <React.Fragment key={i}>{wholeHyphens(part)}</React.Fragment>))}</>;",
       'the Practice Reviews card': '<Emphasized text={h.text} />', 'an Action Item': '<Emphasized text={item.sentence} />', 'Emphasized': "<strong key={i}>{wholeHyphens(p.slice(1, -1))}</strong> : <span key={i}>{wholeHyphens(p)}</span>",
       'the weekly note': '<WeeklyNoteBody text={shown} />', "the weekly note's bold": "<strong key={i}>{wholeHyphens(x)}</strong> : <React.Fragment key={i}>{wholeHyphens(x)}</React.Fragment>",
-      "the weekly note's item": "{wholeHyphens(rest.charAt(0).toUpperCase() + rest.slice(1))}", "the summary's list": "<li key={it} style={{ display: 'list-item' }}>{wholeHyphens(it)}</li>",
+      "the weekly note's item": "{wholeHyphens(rest.charAt(0).toUpperCase() + rest.slice(1))}", "the summary's list": "<li key={it} style={{ display: 'list-item' }}>{marked(it)}</li>", "the summary's first lines": "textWrap: 'balance' }}>{marked(line)}</p>)}</div>}", "a course's title in the summary": "style={{ fontWeight: 600 }}>{wholeHyphens(piece)}</strong> : <React.Fragment key={i}>{wholeHyphens(piece)}</React.Fragment>)) : wholeHyphens(line); };",
       "the summary's lines": "textWrap: 'balance' }}>{wholeHyphens(line)}</p>)}</div>}", "the summary's lessons tried": 'onClick={() => setStoryModule(t.id)}>{wholeHyphens(t.title)}</button>',
       "Who Needs Help's lines": '<RichText text={[...lines, tally + next].join(\'\\n\')} size={15} lineGap={4} />', "Who Needs Help's practice": '<RichText text={r.practice} size={14} lineGap={4} />',
       'RichText, by partsWhole': 'const hyphens = (t) => String(t).split(WHOLE_WORD).forEach((w, i) => {', 'wholeHyphens': 'function wholeHyphens(text) { return String(text).split(WHOLE_WORD).map(' };
-    const SITE_COUNTS = { "the summary's lines": 2 };
+    const SITE_COUNTS = {};   // the summary's two lists of lines were one text drawn twice until pass RC, when the first came to draw a course's title heavier
     const unsited = (src) => Object.entries(SITES).filter(([k, t]) => src.split(t).length !== (SITE_COUNTS[k] || 1) + 1).map(([k]) => k);
     const oldSince = swap(ui, 'Since you last looked: {wholeHyphens(sinceLine(since))}.', 'Since you last looked: {sinceLine(since)}.');
     ok(`a pre-K grade with its number is one kept word wherever an educator's sentence prints it (round three's screen read of pass NR, SHOULD CONSIDER 3: ${found} grades in ${texts.length} sentences of ${places.length} kinds, ${places.join(', ')}, each whole in WHOLE_WORD, read from ui.jsx; ${Object.keys(SITES).length} places that print them each draw them through it; the old pattern, a hyphenated word alone, put back, leaves a grade to break in ${oldBroken}; the old Since you last looked line put back, caught)`,
@@ -27012,7 +27012,7 @@ const moreRightProblems = (L) => { const r = {};
         rnd(K[1], ago(20), 1), rnd(K[1], ago(19), 1), rnd(K[2], ago(15), 2, 2000)];
       const r = F.classView([{ id: 's', label: 'Sam', events: ev }], now)[0]; return r.reasons.length === 5 && r.why.includes('but 5 things need attention'); },
     // Two lessons stuck, named in one reason: two things, as the stuck lessons were always counted one by one.
-    'the why line counts each lesson a reason flags': (F) => { const pk = [L.makeCoursesEnabledEvent(['very-first-steps-pk3', 'first-steps-pk'], ago(60)), ...L.prerequisitesOf('more-and-fewer-5').flatMap((id) => [rnd(id, ago(50), full(id)), rnd(id, ago(49), full(id))])];
+    'the why line counts each lesson a reason flags': (F) => { const pk = [L.makeCoursesEnabledEvent(cutParts('very-first-steps-pk3', 'first-steps-pk'), ago(60)), ...L.prerequisitesOf('more-and-fewer-5').flatMap((id) => [rnd(id, ago(50), full(id)), rnd(id, ago(49), full(id))])];
       const r = F.classView([{ id: 's', label: 'Sam', events: [...pk, rnd('more-or-fewer', ago(6), 1), rnd('more-or-fewer', ago(5), 1), rnd('more-and-fewer-5', ago(6, 2), 1), rnd('more-and-fewer-5', ago(5, 2), 1)] }], now)[0];
       return r.reasons.filter((x) => / is stuck on /.test(x)).length === 1 && r.why.includes('but 2 things need attention'); },
     // Moved past: the fresh try's day three weeks after the move, and a week after a bare fresh try, each still to come (not in the queue).
@@ -27031,12 +27031,12 @@ const moreRightProblems = (L) => { const r = {};
     'View progress: a lesson moved past whose lessons that need it wait on another lesson too': (F) => { const ev = movedPast('numbers-1', 'tens-and-ones'); const g = gateOf(ev);   // Teen numbers until pass QV retired it
       return g.get('break-a-ten') === 'available' && g.get('counting-to-120') === 'locked'
         && movedSay(F, ev, 'tens-and-ones') === `Sam was moved past this lesson before mastering it, which counts for the lessons that need it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson moved past whose one lesson that needs it waits on another lesson too': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k');   // the coins come after the graphs since pass QQ, and need Six to ten too
-      return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it, which counts for the lesson that needs it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
+    'View progress: a lesson moved past whose one lesson that needs it waits on another lesson too': (F) => { const ev = movedPast('counting-k', 'count-to-100');   // the coins come after counting to one hundred since pass RC (after the graphs from pass QQ), and need Six to ten too
+      return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'count-to-100') === `Sam was moved past this lesson before mastering it, which counts for the lesson that needs it as a pass does${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson passed once before the move, which opened the lesson that needs it': (F) => { const ev = movedPast('fractions-intro', 'fraction-meaning', 5, [rnd('fraction-meaning', ago(20), full('fraction-meaning'))]);
       return gateOf(ev).get('equivalent-fractions') === 'available' && movedSay(F, ev, 'fraction-meaning') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
-    'View progress: a lesson passed once before the move, the lesson that needs it waiting on another': (F) => { const ev = movedPast('counting-k', 'picture-graphs-k', 5, [rnd('picture-graphs-k', ago(20), full('picture-graphs-k'))]);
-      return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'picture-graphs-k') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
+    'View progress: a lesson passed once before the move, the lesson that needs it waiting on another': (F) => { const ev = movedPast('counting-k', 'count-to-100', 5, [rnd('count-to-100', ago(20), full('count-to-100'))]);
+      return gateOf(ev).get('coins-k') === 'locked' && movedSay(F, ev, 'count-to-100') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
     'View progress: a lesson moved past whose lesson that needs it was opened by hand': (F) => { const ev = movedPast('fractions-intro', 'fraction-meaning', 5, [L.makeUnlockEvent('equivalent-fractions', ago(30))]);
       return gateOf(ev).get('equivalent-fractions') === 'available' && movedSay(F, ev, 'fraction-meaning') === `Sam was moved past this lesson before mastering it${STAYS} from ${day(ago(5), 21)}.`; },
     // The fresh try's day by the queue's own rule (SHOULD CONSIDER 5): due since a day gone, the queue offering it from the start of its
@@ -27128,7 +27128,7 @@ const moreRightProblems = (L) => { const r = {};
     ["const title = mod ? '*' + titleCase(mod.title) + '*' + fromCourse(mod.id, record ? enabledCourseIds(record.events) : []) : 'this lesson';", "const title = mod ? '*' + titleCase(mod.title) + '*' : 'this lesson';"]];
   const held = (src) => SITES.every(([now]) => src.split(now).length === 2);
   const caught = SITES.map(([now, old]) => { const p = ui.replace(now, old); return p !== ui && !held(p); });
-  const R = L.reviewCardNames; const pk3 = 'more-or-fewer', pk4 = 'more-and-fewer-5', c3 = 'very-first-steps-pk3', c4 = 'first-steps-pk';
+  const R = L.reviewCardNames; const pk3 = 'more-or-fewer', pk4 = 'more-and-fewer-5', c3 = L.getModule(pk3).courseId, c4 = L.getModule(pk4).courseId;
   const both = R([pk3, pk4], [c3, c4]), beside = R([pk3, pk4], [c3]), assigned = R([pk3], [c3, c4]), alone = R([pk3], [c3]), none = R(['first-texans', pk3, 'no-such-lesson'], ['history-4', c3]);
   const names = both[0].course === 'pre-K 3 math' && both[1].course === 'pre-K 4 math' && beside[0].course === 'pre-K 3 math' && beside[1].course === 'pre-K 4 math'
     && assigned[0].course === 'pre-K 3 math' && alone[0].course === '' && none[0].course === '' && none[1].course === '' && none[2] === null && both.every((x) => x.title === 'More and fewer');
@@ -27312,7 +27312,7 @@ const moreRightProblems = (L) => { const r = {};
 // place there). The story log's short stories for both pre-K courses read in order; the two screens sort by order in src/ui.jsx; and the
 // story log as it was, unsorted, planted, caught.
 { await (async () => { const ids = cutParts('listen-and-point-pk3', 'first-sounds-pk'); const enabled = [L.makeCoursesEnabledEvent(ids, '2026-12-01T10:00:00.000Z')];
-  const inOrder = (rows) => ids.every((cid) => { const ord = rows.filter((r) => r.courseId === cid).map((r) => L.getModule(r.moduleId).order); return ord.length > 10 && ord.every((o, i) => i === 0 || o > ord[i - 1]); });
+  const inOrder = (rows) => ids.every((cid) => { const ord = rows.filter((r) => r.courseId === cid).map((r) => L.getModule(r.moduleId).order); return ord.length >= 10 && ord.length === L.getCourse(cid).modules.filter((m) => STORIES[m.id]).length && ord.every((o, i) => i === 0 || o > ord[i - 1]); });
   const { STORIES } = await import('../src/stories.mjs'); const storyFor = (id) => STORIES[id] || null;
   let log = null; let threw = null; try { log = L.storyLogAvailable(enabled, storyFor, () => null); } catch (e) { threw = String(e); }
   const enabledNow = log ? ids.filter((cid) => log.shorts.some((r) => r.courseId === cid)).length : 0;
@@ -27320,7 +27320,7 @@ const moreRightProblems = (L) => { const r = {};
   const uiSrc = (await import('node:fs')).readFileSync(new URL('../src/ui.jsx', import.meta.url), 'utf8');
   const uiSorted = uiSrc.includes('const chapters = [...c.modules].sort((a, b) => a.order - b.order).map(') && uiSrc.includes('{[...getCourse(coursePreview).modules].sort((a, b) => a.order - b.order).map(');
   ok(`a course's lessons are listed in the path's order: the story log's short stories in both pre-K courses, and the story book and the educator's course preview sort by the order field (pass OD, round one's code read); the source's order, as the log read it, planted, caught`,
-    !threw && enabledNow === 2 && inOrder(log.shorts) && !inOrder(asWas) && uiSorted, JSON.stringify({ threw, enabledNow, uiSorted })); })(); }
+    !threw && enabledNow === 7 && ids.length === 7 && inOrder(log.shorts) && !inOrder(asWas) && uiSorted, JSON.stringify({ threw, enabledNow, uiSorted })); })(); }
 // Pass OE, engineer E1: Count to ten (pre-K 3) and Count to thirty (pre-K 4), PK3 and PK4 V.A.1 with Head Start's P-MATH 1, their ten
 // banks held from the start, as pass OD's blocks hold theirs. In plain terms, each rule below is one function of the two lessons or their
 // banks, run on the app and on a plant of its own that the rule must fail. Counting by rote is heard, so every number a question offers
